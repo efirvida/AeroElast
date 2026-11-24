@@ -16,23 +16,41 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import l3_torque_sensitivity as l3  # noqa: E402
 import l3_w6_scale as sc  # noqa: E402
 
-FACTORS = Path(__file__).resolve().parents[1] / "logs/chord_scaled/w6/factors.json"
+import os  # noqa: E402
+
+#: ``W6_FACTORS`` overrides the calibration file (L3 v2 closure T2 recalibrates at HEAD into logs/chord_scaled/w6v2/).
+FACTORS = Path(
+    os.environ.get("W6_FACTORS")
+    or Path(__file__).resolve().parents[1] / "logs/chord_scaled/w6/factors.json"
+)
 
 
 def main():
     variant, out = sys.argv[1], Path(sys.argv[2])
     do_g, do_e = variant in ("V1", "V3"), variant in ("V2", "V3")
     transform = sc.make_transform(FACTORS, do_g, do_e) if variant != "base" else None
+    # W6_N: chord divisions of the gmsh mesh (default 20); the rule-9 convergence sequence of the rated loads runs it at
+    # 15/20/30 (odd/tasks/l3-v2-closure.md L38)
+    n_chord = int(os.environ.get("W6_N", "20"))
     p, disp = l3.solve_rated(
-        0.25, "gmsh", wall_flow=True, chord_divisions=20, mesh_transform=transform
+        0.25, "gmsh", wall_flow=True, chord_divisions=n_chord, mesh_transform=transform
     )
     r_ref, tw_ref = p._ref_r, p._ref_twist
     r_def, tw_def = p._compute_deformed_geometry(disp)
     mesh = p._mesh
     tip = np.array([mesh.node_id_to_index[i] for i in mesh.get_node_set("TipNodes").node_ids])
-    cases = {"rigid": l3.evaluate(p, r_ref, tw_ref), "deformed": l3.evaluate(p, r_def, tw_def)}
+    # twist_only / radius_only split the deformed case into its two feedback channels; radius_only bounds what an
+    # axial-stiffness (EA) error can do to the rotor (L3 v2 closure T2/T3: the strip radius is EA's only route)
+    cases = {
+        "rigid": l3.evaluate(p, r_ref, tw_ref),
+        "deformed": l3.evaluate(p, r_def, tw_def),
+        "twist_only": l3.evaluate(p, r_ref, tw_def),
+        "radius_only": l3.evaluate(p, r_def, tw_ref),
+    }
     res = {
         "variant": variant,
+        "chord_divisions": n_chord,
+        "n_nodes": int(p._mesh.node_count),
         "cases": cases,
         "tip_x_edge_m": float(disp[tip, 0].mean()),
         "tip_y_flap_m": float(disp[tip, 1].mean()),
