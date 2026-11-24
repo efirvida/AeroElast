@@ -6,6 +6,12 @@ Same reference, metric and tolerance as ``tests/test_iea15mw_v05_structural_prop
   reference-axis arc length (66,996.9 kg), ``rel_err < 0.05`` (L3 ceiling);
 * guards (not store rows in v1): K and M assemble, K size is a multiple of 6, n_nodes >= 50.
 
+**What this test does and does not cover** (``odd/tasks/l3-v2-closure.md`` S11, Log L16): despite the name
+"structural properties", the only physical quantity compared here is the **total blade mass**.  EA, EI and GJ are
+validated by S-1 (group 38, ``test_v2_iea15mw_s1_sectional.py``) against the same deck; nothing in this file says
+anything about stiffness.  The mesh is whatever ``build_v2_blade`` resolves, including the ``V2_BLADE_*`` overrides,
+and it is printed by ``mesh_identity`` (rule 9 of AGENTS.md: trace every number to its mesh).
+
 Only the mesh differs: ``build_v2_blade(0.25, skin_reference="mid")`` instead of
 ``BladeMesh(...).generate(renumber="rcm")`` + ``build_rust_properties``. The v1 class
 ``TestBeamDynK55K66Consistency`` is deck-vs-deck (no aeroelast code, mesher independent) and is not repeated.
@@ -23,7 +29,7 @@ pytest.importorskip("petsc4py", reason="PETSc not available")
 
 from tests.support.assertions import assert_relative_error  # noqa: E402
 from tests.support.paths import REPO_ROOT  # noqa: E402
-from tests.support.v2_blade import build_v2_blade  # noqa: E402
+from tests.support.v2_blade import build_v2_blade, mesh_identity  # noqa: E402
 
 sys.path.insert(0, str(REPO_ROOT / "tools"))
 
@@ -46,6 +52,7 @@ class TestAssembledStiffnessPropertiesV2:
         from aeroelast.elements import ElementFamily
 
         mesh, properties = build_v2_blade(ELEMENT_SIZE, skin_reference=SKIN_REFERENCE)
+        print(mesh_identity(mesh), flush=True)  # S8: trace every number to its mesh
         model = {
             "elements": {
                 "element_family": ElementFamily.SHELL,
@@ -66,7 +73,12 @@ class TestAssembledStiffnessPropertiesV2:
         assert n_nodes >= 50, f"Only {n_nodes} nodes — blade mesh seems too coarse"
 
     def test_mass_matrix_total_consistent_with_reference(self, assembler):
-        """Total mass from M within 5 % of the official v1.1 BeamDyn deck mass (66,996.9 kg)."""
+        """Total mass from M within 5 % of the official v1.1 BeamDyn deck mass (~66,997 kg).
+
+        This is the **one** mass reference of L3 (S11 of ``odd/tasks/l3-v2-closure.md``): V-03 asserts against the same
+        deck integral, so the two tests can no longer disagree by the 1.4 % that separated it from the IEA tabular
+        xlsx figure.
+        """
         import numpy as np
         from beam_reference import beamdyn_deck_mass, load_beamdyn_blade, reference_axis_length
 
