@@ -128,19 +128,6 @@ output:
 """
 
 
-# Mesh-sizing keys of ``GmshBladeMesh`` that a case YAML may set; forwarded only when present so an absent key keeps the
-# generator's own default.
-_GMSH_SIZING_KEYS = ("chord_divisions", "span_aspect", "h_range", "min_band_elements", "min_band_fraction")
-
-
-def _gmsh_sizing_kwargs(params):
-    """The sizing keys present in ``params`` (``h_range`` as a tuple), for ``GmshBladeMesh``."""
-    kw = {k: params[k] for k in _GMSH_SIZING_KEYS if k in params}
-    if "h_range" in kw:
-        kw["h_range"] = tuple(kw["h_range"])
-    return kw
-
-
 def _element_properties_for(mesh: "MeshModel", generator: object) -> dict | None:
     """Build the deck's section-property map for the coupling mesh, or ``None``.
 
@@ -286,15 +273,11 @@ def _build_mesh(cfg: dict, config_path: Path):
         logging.info("[BEM-FSI] Generating mesh with %s", gen_type)
 
         if gen_type == MeshGeneratorType.GMSH_BLADE.value:
-            from aeroelast.core.mesh.gmsh_blade import GmshBladeMesh  # noqa: PLC0415
+            from aeroelast.core.mesh.gmsh_blade import gmsh_blade_from_config  # noqa: PLC0415
 
-            # same surface as the BladeMesh branch below: the coupling mesh is the aerodynamic (outer mould line) surface
-            generator = GmshBladeMesh(
-                yaml_file=_resolve(params["yaml_file"]),
-                element_size=params.get("element_size", 0.25),
-                skin_reference=params.get("skin_reference", "oml"),
-                **_gmsh_sizing_kwargs(params),
-            )
+            # same surface as the BladeMesh branch below: the coupling mesh is the aerodynamic (outer mould line) surface;
+            # the sizing must be stated (rule 9), no silent element_size=0.25 (odd/tasks/l3-v2-closure.md L38)
+            generator = gmsh_blade_from_config(_resolve(params["yaml_file"]), params, default_skin="oml")
             mesh = generator.generate(renumber=None)
 
         elif gen_type == MeshGeneratorType.BLADE.value:

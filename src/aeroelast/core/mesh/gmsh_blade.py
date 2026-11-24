@@ -14,6 +14,8 @@ mould line (``"oml"``).
 from __future__ import annotations
 
 import json
+import logging
+from pathlib import Path
 from typing import Any, Dict, Optional, Tuple
 
 import numpy as np
@@ -199,6 +201,11 @@ def mesh_from_arrays(arrays: Dict[str, Any], skin_reference: str = "mid", renumb
     return mesh, properties
 
 
+_LOG = logging.getLogger(__name__)
+#: the GmshBladeMesh sizing keys a YAML generator block may set, forwarded only when present (``gmsh_blade_from_config``)
+_GMSH_SIZING_KEYS = ("chord_divisions", "span_aspect", "h_range", "min_band_elements", "min_band_fraction")
+
+
 class GmshBladeMesh:
     """Blade shell mesh from a windIO 2.x YAML with the structured gmsh skin mesher.
 
@@ -272,4 +279,39 @@ class GmshBladeMesh:
         mesh, _ = mesh_from_arrays(arrays, self.skin_reference, renumber=renumber)
         self.mesh = mesh
         self.numad_mesh_data = mesh.numad_mesh_data
+        # AGENTS.md rule 9: every physical analysis states the mesh it actually built
+        _LOG.info("%s -> nodes=%d elements=%d", self.describe(), mesh.node_count, mesh.elements_count)
         return mesh
+
+    def describe(self) -> str:
+        """One line naming the resolved mesh configuration (what ``generate`` builds), for logs and run records."""
+        if self.chord_divisions is not None:
+            mbf = "None" if self.min_band_fraction is None else f"{self.min_band_fraction:g}"
+            sizing = (f"sizing=chord-scaled chord_divisions={self.chord_divisions:g} span_aspect={self.span_aspect:g} "
+                      f"min_band_elements={self.min_band_elements} min_band_fraction={mbf}")
+        else:
+            sizing = f"sizing=uniform element_size={self.element_size:g} h_range={self.h_range}"
+        return (f"GmshBladeMesh yaml={Path(str(self.yaml_file)).name} {sizing} skin_reference={self.skin_reference} "
+                f"eta_bounds={self.eta_bounds}")
+
+
+def gmsh_blade_from_config(yaml_file, params: Dict[str, Any], default_skin: str) -> GmshBladeMesh:
+    """``GmshBladeMesh`` for a YAML ``mesh.generator`` block: the sizing must be stated (AGENTS.md rule 9).
+
+    The production entry points (``FSIRunner`` and the BEM-FSI participant CLI) used to inject ``element_size=0.25`` when
+    the YAML gave no sizing, while ``BladeMesh`` with no sizing builds the chord-scaled N20 mesh: the same mesher, two
+    silent defaults (odd/tasks/l3-v2-closure.md L38).  A mesh is a physical choice, so it is stated or the run stops.
+    ``default_skin`` is the entry point's surface when the block does not name one.
+    """
+    if "element_size" not in params and "chord_divisions" not in params:
+        raise ValueError("GmshBladeMesh: state the mesh sizing in the generator block (element_size or chord_divisions); "
+                         "a physical analysis runs on a mesh demonstrated converged for what it reports (AGENTS.md rule 9)")
+    kw = {k: params[k] for k in _GMSH_SIZING_KEYS if k in params}
+    if "h_range" in kw:
+        kw["h_range"] = tuple(kw["h_range"])
+    if "eta_bounds" in params:
+        kw["eta_bounds"] = tuple(params["eta_bounds"])
+    # element_size is unused when chord_divisions is given (the class docstring); its constructor default stays for the API
+    if "element_size" in params:
+        kw["element_size"] = params["element_size"]
+    return GmshBladeMesh(yaml_file=yaml_file, skin_reference=params.get("skin_reference", default_skin), **kw)

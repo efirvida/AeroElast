@@ -759,12 +759,10 @@ class FSIRunner:
         yaml_file = params.get("yaml_file")
         if yaml_file and self.config_path and not Path(yaml_file).is_absolute():
             yaml_file = str(self.config_path.parent / yaml_file)
-        return GmshBladeMesh(
-            yaml_file=yaml_file,
-            element_size=params.get("element_size", 0.25),
-            skin_reference=_blade_skin_reference(params),
-            **{k: params[k] for k in _GMSH_SIZING_KEYS if k in params},
-        )
+        from aeroelast.core.mesh.gmsh_blade import gmsh_blade_from_config  # noqa: PLC0415
+
+        # the sizing must be stated (rule 9): no silent element_size=0.25 any more (odd/tasks/l3-v2-closure.md L38)
+        return gmsh_blade_from_config(yaml_file, params, default_skin=_blade_skin_reference(params))
 
     def _generate_mesh(self) -> MeshModel:
         """Generate mesh using the configured generator."""
