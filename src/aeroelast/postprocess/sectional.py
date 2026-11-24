@@ -427,6 +427,11 @@ class SectionalExtractor:
         """Tangent-frame EI from the two tip-load displacement fields (see
         ``ei_from_static_response``, ``frame="tangent"``)."""
         dpn = self.dpn
+        # the tip load acts on the last station of the FULL membership (``ei_from_static_response`` loads
+        # ``membership[sts[-1]]``), so the moment arm is measured to that station's centroid, taken before any
+        # ``stations`` selection: measuring it to the last *selected* station shortened every arm by the gap to the
+        # tip and read EI low, ~4 % mid-span on the IEA 15 MW blade (odd/tasks/l3-v2-closure.md L32).
+        tip_c = self.coords[station_nodes[-1]].mean(axis=0)
         sel = select_stations(zs, stations)
         zs = np.asarray(zs)[sel]
         station_nodes = [station_nodes[i] for i in sel]
@@ -445,7 +450,6 @@ class SectionalExtractor:
         edge /= np.linalg.norm(edge, axis=1, keepdims=True)
         flap = np.cross(t, edge)
 
-        tip_c = cen[-1]
         box_mask = box_node_mask(self.mesh) if fit_nodes == "box" else None
         ei = {}
         for name, comp, bend_axis in (("flap", 1, edge), ("edge", 0, flap)):
