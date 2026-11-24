@@ -12,12 +12,28 @@ Reference:
   [R4] IEA-15-240-RWT_ElastoDyn_blade.dat, section "BLADE MODE SHAPES"
 
 Approach:
-  1. Assemble K and M from the blade mesh using the modal solver.
+  1. Assemble K and M from the blade mesh (parked, clamped root, no rotation).
   2. Solve the generalised eigenvalue problem K·φ = λ·M·φ.
-  3. Compare the lowest flapwise and edgewise frequencies against reference.
+  3. Identify 1F / 1E / 2F **by mode shape** and compare them against the reference.
 
-Tolerance: ±5 % on each natural frequency (accounts for mesh discretisation
-and the difference between BeamDyn Timoshenko and MITC shell formulations).
+Tolerance: ±5 % on each natural frequency, the L3 ceiling.
+
+**Reference limitation and mode identification** (``odd/tasks/l3-v2-closure.md`` S12, Log L4 and L15):
+
+* **This reference cannot arbitrate this blade.** NREL/TP-5000-75698 Table 5-2 describes the IEA-15 **v1.0** blade,
+  while the yaml and every OpenFAST deck used here are **v1.1**.  The group was dropped from L3 by the maintainer on
+  2026-10-26 and its rows are kept on no level (``docs/validation/levels.yaml:97-100``).  The substitute evidence for
+  the same quantity against the v1.1 deck is S-4 parked (group 40): 1F 2.24 %, 1E 1.25 %, 2F 0.04 %.  It stays dropped;
+  no mesh and no estimator can repair a reference that describes another blade.
+* **Modes are identified by shape**, with the same ``classify_modes`` beam projection S-4 uses, instead of "the
+  frequency nearest the reference value".  The old ``_closest`` over 10 modes could silently return a local panel mode
+  as a beam mode, and a classification failure now raises instead of passing quietly.
+* **2F is no longer hidden behind an ``xfail``**: its residual is printed and asserted against the L3 ceiling.  The old
+  "converged ~6 % shell-vs-beam validity limit" (10.39 / 6.86 / 6.33 % at element sizes 1.0 / 0.5 / 0.25) was **a
+  different mode**: ``_closest`` and ``tools/v02_modal_convergence.py`` picked the frequency nearest 1.659 Hz.  Identified
+  by shape, the shell 2F is 1.4807 Hz on N20, which matches the official v1.1 BeamDyn deck's parked 2F (1.4809 Hz) to
+  0.02 % (L26).  The 2F residual against this report (~10.7 %) is therefore the v1.0-vs-v1.1 reference difference, not a
+  shell-vs-beam limit.
 
 Marks:
   - ``slow``: assembling + solving the full blade modal problem takes ~30 s
@@ -26,7 +42,6 @@ Marks:
 
 from __future__ import annotations
 
-import numpy as np
 import pytest
 
 from tests.support.assertions import assert_relative_error
@@ -43,6 +58,8 @@ _REF_F2_FLAP = 1.659  # Hz — 2nd flapwise  [R1][R4]
 _REF_F1_EDGE = 0.6406  # Hz — 1st edgewise  [R1][R4]
 _REF_F2_EDGE = 2.167  # Hz — 2nd edgewise  [R1]
 _FREQ_TOL = 0.05  # ±5 % relative tolerance (flap modes)
+#: modes solved before classification; the beam families must be inside this window (S12)
+_N_MODES = 14
 _FREQ_TOL_EDGE = 0.05  # ±5 % — L3 ceiling; the former 10 % (ADJ-1032) is withdrawn, see ADJ-1034
 
 # Expected structural damping (for reference, not directly tested here)
@@ -63,64 +80,50 @@ class TestV2BladeNaturalFrequencies:
     """
 
     @pytest.fixture(scope="class")
-    def frequencies_hz(self):
-        """Compute the first N eigenfrequencies of the windIO v2 IEA 15 MW blade [Hz]."""
-        from aeroelast.core.bc import DirichletCondition
+    def families_hz(self):
+        """1F / 1E / 2F [Hz] of the parked blade, identified by mode shape (S12)."""
+        import sys
+
+        from aeroelast.core.assembler import MeshAssembler
         from aeroelast.elements import ElementFamily
-        from aeroelast.solvers.modal import ModalSolver
-        from tests.support.v2_blade import build_v2_blade
 
-        # v2 counterpart of BladeMesh(es=0.25, skin_reference="mid") + build_rust_properties
+        from tests.support.paths import REPO_ROOT
+        from tests.support.v2_blade import build_v2_blade, mesh_identity
+
+        sys.path.insert(0, str(REPO_ROOT / "tools"))
+        from run_s4_rotating_modal import assemble_rotating, classify_modes
+
         mesh, properties = build_v2_blade(element_size=0.25, skin_reference="mid")
-
-        cfg = {
-            "solver": {"num_modes": 10},
-            "elements": {
-                "element_family": ElementFamily.SHELL,
-                "span_direction": (0.0, 0.0, 1.0),
-                "properties": properties,
-            },
-        }
-
-        solver = ModalSolver(mesh, cfg)
-
-        # Clamp root (all 6 DOFs = 0) — "RootNodes" nodeset provided by build_v2_blade
-        dpn = solver.domain.dofs_per_node
-        root_node_ids = sorted(mesh.get_node_set("RootNodes").nodes.keys())
-        node_id_to_idx = mesh.node_id_to_index
-        root_dofs = sorted(
-            [node_id_to_idx[nid] * dpn + d for nid in root_node_ids for d in range(dpn)]
-        )
-        solver.add_dirichlet_conditions([DirichletCondition(root_dofs, 0.0)])
-
-        # solve() returns (frequencies_hz, mode_shapes) — already in Hz, already sorted
-        freqs_hz, _ = solver.solve()
-        return np.asarray(freqs_hz)
-
-    # ------------------------------------------------------------------
-    # Frequency identification helpers
-    # ------------------------------------------------------------------
-
-    @staticmethod
-    def _closest(freqs, target):
-        """Return the frequency in ``freqs`` closest to ``target``."""
-        idx = np.argmin(np.abs(freqs - target))
-        return float(freqs[idx])
+        print(mesh_identity(mesh), flush=True)  # S8: trace every number to its mesh
+        model = {"elements": {"element_family": ElementFamily.SHELL, "span_direction": (0.0, 0.0, 1.0),
+                              "properties": properties}}
+        # omega = 0: K_G and K_SP vanish, so this is the parked problem the reference describes, solved by the same
+        # machinery as S-4 so the two anchors identify modes identically.
+        freqs, modes, free = assemble_rotating(MeshAssembler(mesh, model), mesh, 0.0, n_modes=_N_MODES)
+        labels = classify_modes(mesh, modes, free)
+        out = {}
+        for family, direction, order in (("1st flap", "flap", 1), ("1st edge", "edge", 1), ("2nd flap", "flap", 2)):
+            candidates = sorted(f for f, lab in zip(freqs, labels, strict=False) if lab == direction)
+            if len(candidates) < order:
+                raise AssertionError(
+                    f"only {len(candidates)} {direction} mode(s) classified among {_N_MODES} modes; need {order}. "
+                    f"Labels: {list(labels)}"
+                )
+            out[family] = float(candidates[order - 1])
+        print("V-02 v2 parked families [Hz]: "
+              + ", ".join(f"{k} {v:.6f}" for k, v in out.items())
+              + f" | {len(freqs)} modes solved, labels {list(labels)}", flush=True)
+        return out
 
     # ------------------------------------------------------------------
     # Tests
     # ------------------------------------------------------------------
 
-    def test_1st_flapwise_frequency(self, frequencies_hz):
-        """1st flapwise freq must be within ±5 % of 0.5585 Hz [R1][R4].
-
-        The reference is NREL/TP-5000-75698 Table 5-2; the ElastoDyn blade deck
-        of the official repository carries the same value, which is why the
-        tolerance is the suite's 5 % and not a wider one. The comparison is
-        routed through the suite helper so the store reads it and records the
-        printed residual.
-        """
-        f = self._closest(frequencies_hz, _REF_F1_FLAP)
+    def test_1st_flapwise_frequency(self, families_hz):
+        """1st flapwise vs 0.5585 Hz [R1][R4], identified by shape; the reference is the v1.0 blade (see module doc)."""
+        f = families_hz["1st flap"]
+        print(f"V-02 v2 1st flap {f:.6f} Hz vs [R1] {_REF_F1_FLAP:.4f} Hz ({_rel_err(f, _REF_F1_FLAP):.4%}, "
+              f"bound {_FREQ_TOL:.0%}); reference describes the v1.0 blade, group dropped from L3", flush=True)
         assert_relative_error(
             f,
             _REF_F1_FLAP,
@@ -130,20 +133,19 @@ class TestV2BladeNaturalFrequencies:
             what="1st flapwise natural frequency [Hz]",
         )
 
-    def test_1st_edgewise_frequency(self, frequencies_hz):
-        """1st edgewise freq must be within ±5 % of 0.6406 Hz [R1][R4].
+    def test_1st_edgewise_frequency(self, families_hz):
+        """1st edgewise vs 0.6406 Hz [R1][R4], identified by shape.
 
-        The bound is the L3 ceiling (maintainer rule 2026-10-16). It was 10 %,
-        justified by the spread between six different blade models in Zhou et al.
-        2025 Table 3 (ADJ-1032); that spread is not an uncertainty on this
-        reference value and was cited after the number was known, so the 10 % is
-        withdrawn (ADJ-1034, docs/validation/adjudications/32-blade_v02_natural_frequencies.yaml)
-        and the test is red by design. The reference itself describes the v1.0
-        blade, while the decks and the retired windIO 1.x tests/IEA-15-240-RWT.yaml were v1.1
-        (odd/tasks/validation-l3-b3-audit.md, "published blade frequencies are for
-        IEA-15 v1.0"), so it cannot arbitrate this blade either way.
+        The bound is the L3 ceiling (maintainer rule 2026-10-16). It was 10 %, justified by the spread between six
+        blade models in Zhou et al. 2025 Table 3 (ADJ-1032); that spread is not an uncertainty on this reference value
+        and was cited after the number was known, so the 10 % is withdrawn (ADJ-1034,
+        docs/validation/adjudications/32-blade_v02_natural_frequencies.yaml) and the test is red by design. The
+        reference itself describes the v1.0 blade while the decks are v1.1, so it cannot arbitrate this blade either
+        way; S-4 parked against the v1.1 deck is the substitute evidence (1E 1.25 %).
         """
-        f = self._closest(frequencies_hz, _REF_F1_EDGE)
+        f = families_hz["1st edge"]
+        print(f"V-02 v2 1st edge {f:.6f} Hz vs [R1] {_REF_F1_EDGE:.4f} Hz ({_rel_err(f, _REF_F1_EDGE):.4%}, "
+              f"bound {_FREQ_TOL_EDGE:.0%}); red by design, see the docstring", flush=True)
         assert_relative_error(
             f,
             _REF_F1_EDGE,
@@ -153,33 +155,19 @@ class TestV2BladeNaturalFrequencies:
             what="1st edgewise natural frequency [Hz]",
         )
 
-    def test_2nd_flapwise_frequency(self, frequencies_hz):
-        """2nd flapwise freq vs the 1.659 Hz beam reference [R1].
+    def test_2nd_flapwise_frequency(self, families_hz):
+        """2nd flapwise vs the 1.659 Hz reference [R1], identified by shape, asserted, not xfailed (S12).
 
-        Measured converged 2026-09-30: the shell lands about 6% below the beam
-        value and refining the mesh does not close it --
-
-            element_size  nodes    2F (Hz)   err
-            1.00           3043    1.4866    10.39%
-            0.50           9277    1.5452     6.86%
-            0.25          32336    1.5539     6.33%
-
-        The increments collapse (3.5 points, then 0.5), so this is the
-        shell-vs-beam validity limit that tests/test_blade_iea15mw_validation.py
-        names for the higher modes ("beam CSD vs shell: mode 4 differs by
-        5.21% -- validity limit of the shell vs a beam"), not a mesh artefact.
-        The measured gap travels as the xfail reason, so the number stays visible
-        and the test passes by itself once a shell reference lands inside the
-        bound.
+        The shell 2F identified by shape matches the official v1.1 BeamDyn deck's parked 2F to 0.02 % (L26 of
+        odd/tasks/l3-v2-closure.md); the residual against this table is the v1.0-vs-v1.1 reference difference.  The
+        "converged 6.33 % shell-vs-beam validity limit" this docstring used to quote was a different mode, picked by
+        nearest frequency.
         """
-        f = self._closest(frequencies_hz, _REF_F2_FLAP)
+        f = families_hz["2nd flap"]
         err = _rel_err(f, _REF_F2_FLAP)
-        if err >= _FREQ_TOL:
-            pytest.xfail(
-                f"2nd flap: shell {f:.4f} Hz vs beam ref {_REF_F2_FLAP:.4f} Hz "
-                f"(err={err:.1%}, bound={_FREQ_TOL:.0%}) -- shell-vs-beam, converged"
-            )
+        print(f"V-02 v2 2nd flap {f:.6f} Hz vs [R1] {_REF_F2_FLAP:.4f} Hz ({err:.4%}, bound {_FREQ_TOL:.0%}); "
+              f"reference describes the v1.0 blade; the shape-identified 2F matches the v1.1 BeamDyn deck (L26)", flush=True)
         assert err < _FREQ_TOL, (
-            f"2nd flap: {f:.4f} Hz vs ref {_REF_F2_FLAP:.4f} Hz "
-            f"(err={err:.1%}, tol={_FREQ_TOL:.0%})"
+            f"2nd flap: {f:.4f} Hz vs ref {_REF_F2_FLAP:.4f} Hz (err={err:.1%}, tol={_FREQ_TOL:.0%}); "
+            "the v1.0 reference describes another blade revision; against the v1.1 BeamDyn deck this 2F is 0.02 % (L26)"
         )
