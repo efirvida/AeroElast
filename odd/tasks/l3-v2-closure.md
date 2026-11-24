@@ -931,3 +931,17 @@ limitations D1/D2/EA/V-02 into the store, `check` at 0 errors, then L5 opens.
   40 plus S-7/S-2 re-measured by group, no `--write` over a moved residual (T17); (6) closure text and the documents
   quoting the biased EI (L39); (7) L5 handoff: rated torque/thrust/flap converged from N15 (L45), tip twist not; the
   twist definition (L43) is the user's decision.
+- L51 (2026-11-24, user decisions, verbatim) Twist definition: "vamos a cerrar aqui todo lo que no tiene que ver con
+  FSIluego vamos a eso en otra sesion" -- the twist definition (L43) moves to the FSI session; this session closes only
+  the non-FSI work. S-7 red: "Primero paridad CalculiX N20" -- before deciding the S-7 contract, measure whether the
+  same N20 mesh in CalculiX gives the same torsional response (shell model vs beam reference).
+- L52 (2026-11-24, **CalculiX N20 parity of S-7**, `tools/l3v2_ccx_s7_parity.py`, SLURM 11758519 (16 tasks, 12 min 37 s,
+  ccx_i8 S8R per-ply composite), `logs/l3v2/ccx_s7_parity_n20.{json}`, `logs/l3v2/ccx_s7_n20.out`) Same N20 mesh, same
+  section, clamp and tip-torque force vector (43 nodes, 1000.000 N.m about the ring normal), same reading; 0 nodes
+  without a ccx displacement. Band 0.20-0.85 (32 rings): shell/beam **1.17629**, ccx/beam **1.17434**, shell/ccx
+  **1.00061**; band 0.30-0.90: 1.12077 / 1.12344 / 0.99759. **Our shell solver reproduces CalculiX within 0.25 %**; the
+  S-7 red (shell 17.6 % softer than the BeamDyn K55) belongs to the shell model of this blade vs the beam reference
+  section, not to the solver, the load or the reading (L47). Consistent with T1 (L6: GJ 8-13 % below K55). The S-7
+  contract (bound/band, or a documented reference limitation) is the closure decision S-7 was waiting for.
+- L53 (2026-11-24) T17 store re-measure of groups 38 and 40 delegated (worker mwuvgzt2-5-d5ek, timed out while waiting);
+  its SLURM jobs 11758523 (t17_g38) and 11758524 (t17_g40) are running.
