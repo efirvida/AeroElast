@@ -77,13 +77,26 @@ The product of this repository is numbers that survive scrutiny, not code that r
    reinforcement outboard (≈30 % less edgewise stiffness; +40–55 % static tip deflection); that
    comparison survives only as history in `docs/blade_input_divergence_utd_vs_official.md`.
 8. **Report negative and null results.** A reference that disagrees is the deliverable.
-9. **Reference mesh: gmsh chord-scaled N20 AR 1** (`chord_divisions` 20, `span_aspect` 1;
-   converged N15-N30, N > 30 out of range for ring-based BEM quantities, AR 2 rejected by the
-   quality gate). **Meshes sized by element size: 0.15-0.25 m, never 0.5 m.** 0.5 m is not converged for this blade (flap tip
-   4.6 % from the 0.25 m value, 0.84 % between 0.25 and 0.125; torsion and twist move too) and its
-   results are not evidence. It may appear only as the coarse point of a convergence study. A new
-   test, tool, campaign case or example with `element_size >= 0.3` is a defect. Evidence, the
-   exceptions and the known debt: `docs/blade_mesh_size_rule.md`.
+9. **Mesh: every physical analysis runs on a mesh demonstrated converged for the quantity it
+   reports.** That is the whole rule, and it is a physical criterion, not a number: no element
+   size and no chord division count is normative by itself. A result on a mesh whose convergence
+   was never shown for *that* quantity is not evidence, however familiar the mesh is — and a mesh
+   converged for one quantity is not thereby converged for another (flap tip, torsion, twist and
+   the ring-based BEM quantities each converge at their own refinement). Consequences:
+   - Every reported number names the mesh it was measured on and where its convergence evidence
+     lives. A coarse mesh may appear only as a point of a convergence study.
+   - **All numbers compared against each other must come from the same mesh configuration.**
+     Comparing an anchor measured on one mesh with a sensitivity measured on another is a defect,
+     not a caveat (L3 v2 closure, `odd/tasks/l3-v2-closure.md` L9).
+   - Before running any analysis, read the configuration the code will actually build — the
+     mesher, the sizing arguments and the environment overrides — and state it. Defaults are not
+     self-evident: the v2 blade tests silently built an unconverged-for-purpose mesh for weeks
+     because nobody set `V2_BLADE_CHORD_DIVISIONS` (same document, L9).
+   - Convergence evidence measured so far, as evidence and not as the rule:
+     `docs/blade_mesh_size_rule.md` (element-size meshes; 0.5 m rejected: flap tip 4.6 % from
+     0.25 m, 0.84 % between 0.25 and 0.125) and `odd/tasks/gmsh-chord-scaled-mesh.md`
+     (chord-scaled meshes: N15-N30 converged, N > 30 out of range for ring-based BEM quantities,
+     AR 2 rejected by the quality gate).
 
 ## Conventions that bite
 

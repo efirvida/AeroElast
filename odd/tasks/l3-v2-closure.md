@@ -34,15 +34,15 @@ re-closes L3 on the current pipeline in one working day, so L5 (FSI) can start. 
 
 | id | S | route | budget | status | commit |
 |---|---|---|---|---|---|
-| T0 | S3 | inline | 30 min | pending | |
-| T1 | S3 R1, S4 | worker, SLURM | 2 h | pending | |
-| T2 | S3 R1-R4, S4 | SLURM (3 jobs, 2-3 min each) | 1 h | pending | |
-| T3 | S3 R4 | inline | 30 min | pending | |
-| T4 | S3 R5 | inline | 20 min | pending | |
-| T5 | S3 R6 | inline/SLURM | 30 min | pending | |
-| T6 | S3, S4, S5 | user decision | 15 min | pending | |
-| T7 | S1 | inline | 1 h | pending | |
-| T8 | S1 | inline | 30 min | pending | |
+| T0 | S3 | inline | 30 min | done (L3) |  |
+| T1 | S3 R1, S4 | inline script, SLURM 11758265/66 | 2 h | done (L6, L30, L31) | 2515954 |
+| T2 | S3 R1-R4, S4 | SLURM 11758267 (calibrate+base) -> 68 V1, 69 V2 | 1 h | done (L8, L10, L11) |  |
+| T3 | S3 R4 | inline | 30 min | done (L12, L25) |  |
+| T4 | S3 R5 | inline | 20 min | done (L4; corrected by L26) |  |
+| T5 | S3 R6 | SLURM 11758270 (S-2 tip class) | 30 min | done (L5, L7) | 2515954 |
+| T6 | S3, S4, S5 | user decision | 15 min | superseded (L24, S13) |  |
+| T7 | S1 | inline | 1 h | open (closure text) |  |
+| T8 | S1 | inline | 30 min | superseded (L5 handoff, L36) |  |
 
 ### T0 -- baseline on HEAD (30 min)
 
@@ -119,6 +119,151 @@ Present the R1-R6 table with: residual at HEAD, cause, cross-check, sensitivity 
 - l3-closure.md T6 (cap chamfer) and T7 (TE closure): only if D-A reopens S5.
 - `tools/l5_s1_ea_gj_diag.py` sweeps `GMSH_STRIP_M`, which no longer has an effect (L-S72/L-S75).
 
+## Specs, phase 2 (the harness repair, user decision 2026-11-24: "el arnes completo necesitamos cerrar la validacion
+## competa hoy y llegar hasta el FSI")
+
+- S7 (one configuration for everything compared): every v2 blade anchor is measured on the **same** mesh configuration as
+  the rotor/BEM sensitivity campaign it is compared against: gmsh chord-scaled **N20 AR 1** (`V2_BLADE_CHORD_DIVISIONS=20`;
+  identical cache key to the explicit `chord_divisions=20, span_aspect=1.0` the w6 tooling uses, verified L13). Under the
+  new AGENTS.md rule 9 this mesh is not normative by itself: it carries convergence evidence for the ring-based quantities
+  (N15-N30) and the closure must **show** convergence for the quantities it reports (T16: N15/N20/N30 for the cheap
+  sectional and mass channels, N15/N20 for the modal ones).
+- S8 (traceability, precondition of rule 9): every v2 validation prints the mesh it actually built (`mesh.v2_info`: mesher,
+  element size or N, AR, skin reference, cache key) and the `V2_BLADE_*` environment overrides in force. A number that
+  cannot be traced to a configuration is not evidence.
+- S9 (S-7 measures the same physics as S-1): the torque is applied about the **ring normal**, as S-1 does, never about the
+  global z axis -- on a pre-bent blade those are different load cases (L14). The twist estimator is
+  `section_contour.ring_section_rotation` over the gmsh rings, weighted by **skin wall length**
+  (`ring_tributary_lengths` over `_skin_wall_edges`), which is the weighting the blade guards already use because equal
+  weights step where the ring node count changes (AGENTS.md "section rotation (twist)"). This is a structural anchor and is
+  **not** the production BEM twist, which keeps equal nodal weights until L5 decides (S8 of the L3 closure, user L31):
+  this task does not touch `BEMFSIParticipant._section_rotation`. The asserted band is **0.2-0.85** of the tip z, the same
+  band as S-1, so the ratio stays out of the region where the FE static-torsion GJ is 7-9 pp softer than Bredt (L6); the
+  old 0.3-0.9 band is printed for continuity, never asserted.
+- S10 (S-2 measures what BeamDyn gives): the asserted tip metric is the **arc-weighted tip-ring mean**, not a single
+  `argmax z` node, because the reference is a reference-axis point and the tip ring is twisted and non-planar (L16; the two
+  differ by 0.02 % on LC3 today, so nothing is hidden by the change). One load distribution per physical case, in both the
+  tip and the station test: **`arc`** for the 1 MN tip force (it is applied over the tip ring's arc) and **`area`** for the
+  5 kN/m distributed load. The 0.25 m z-slab half-width is justified only for element-size meshes, so on N20 it is
+  re-justified by measurement (T16 prints the station mean at half-widths 0.15/0.25/0.35) or the station metric moves to
+  the eta-row ring mean.
+- S11 (one reference per quantity): blade mass is validated against **one** reference, the official v1.1 BeamDyn deck M11
+  integral over the reference-axis arc length (~66 997 kg), in both V-03 and V-05; the IEA tabular xlsx figure
+  (67 921 kg) becomes a printed cross-check with its revision stated, because V-03 and V-05 cannot validate the same
+  quantity against two references 1.4 % apart (L16). V-03's root-reaction check is kept but labelled for what it is: an
+  equilibrium self-check against the same assembled M, not a validation against a reference.
+- S12 (an anchor does not assert what its own audit rejects): S-4 asserts the arbiter the B3-2 audit names (ElastoDyn,
+  `validation-l3-b3-audit.md:999`) and **prints** the rated BeamDyn 1E that the same audit calls an in-plane artefact;
+  parked BeamDyn targets stay asserted. The hub-radius and precone mismatch is recorded in the docstring with its measured
+  size (hub 3.97 vs 0: 1F +0.214 %, 1E +0.121 %, 2F +0.077 %, K10.4). V-02 identifies modes by **shape**
+  (`classify_modes`, as S-4) instead of nearest frequency, and its 2F `xfail` is replaced by an explicit printed residual
+  with the v1.0-vs-v1.1 reference limitation named; V-02 stays dropped from L3 (T4) -- this only stops it from hiding a red.
+
+## Tasks, phase 2
+
+| id | S | route | status | commit |
+|---|---|---|---|---|
+| T11 | S8 | inline (shared surface) | done (L17) | 282c854 |
+| T12 | S10 | writer | done (L17) | 282c854 |
+| T13 | S9 | writer | done (L17, L47, L49) | 7a0b62d |
+| T14 | S12 | writer | done (L17, L26) | e56a5ac |
+| T15 | S11 | writer | done (L17) | d8aa92f |
+| T16 | S7, S10 | inline + SLURM | done (L18-L20, L26, L44, L45, L49) | d782812 |
+| T17 | S7-S12 | store re-measure + closure | open (store + closure) |  |
+
+### T11 -- mesh identity in every v2 validation (S8)
+One helper in `tests/support/v2_blade.py` (e.g. `mesh_identity(mesh) -> str`) that renders `v2_info` plus the `V2_BLADE_*`
+overrides, printed once per test module or class fixture in the seven v2 blade validations. No number changes.
+
+### T12 -- S-2 (S10) | T13 -- S-7 (S9) | T14 -- S-4 and V-02 (S12) | T15 -- V-03 and V-05 (S11)
+Each writer: read this document until `## Log`, implement its spec, keep every existing assertion that the spec does not
+change, and report which `S#` it covered. Tests must fail for the right reason before they pass: the numbers these fixes
+move are re-measured in T16, so a writer does **not** hand-tune a band to make its test green (S4). Store rows are not
+edited by hand (S4, AGENTS.md): T17 re-derives them.
+
+### T16 -- measure everything on one configuration, with convergence (S7)
+SLURM, `V2_BLADE_CHORD_DIVISIONS=20`, `--ntasks=1`, TMPDIR under `$SCRATCH/tmp`: the seven anchors on N20, plus the
+convergence evidence rule 9 now demands (N15/N20/N30 on the sectional and mass channels; N15/N20 on the modal ones), plus
+the S-2 slab-width sweep (S10) and the w6 base/V1/V2 already measured on N20 (L8, L10, L11).
+
+### T17 -- store and closure (S7-S12)
+`tools/validation_matrix.py regression --group` per group, residuals recorded as measured (never `--write` over a moved
+residual), the L3 v2 closure written into `docs/validation_closures.md` and `odd/tasks/thesis-validation-plan.md`, the
+limitations D1/D2/EA/V-02 into the store, `check` at 0 errors, then L5 opens.
+
+## Specs, phase 3 (brackets B and C, user decision 2026-11-24: "pues manda a implementar el solver de seccion para
+## cerrar B y C y lanza BeamDym todo eso lo puedes hacer en paralelo")
+
+- S14 (section tables, the interface between T19 and T20): one JSON per source, `logs/l3v2/sections/<source>.json`:
+  `{"source": str, "provenance": str, "eta": [n], "z_m": [n], "K": [n][6][6], "M": [n][6][6], "notes": [str]}`, with
+  `eta`/`z_m` **exactly the station grid of the official deck** `tests/IEA15MW/reference/IEA-15-240-RWT_BeamDyn_blade.dat`
+  and K, M in **that deck's frame and DOF ordering**, so a blade file can be rewritten station by station. Sources:
+  * `deck` -- the official deck, parsed as is (the identity case for the round trip of S15);
+  * `sonata_yaml` -- SONATA run on the yaml (exports under `logs/chord_scaled/w1/`, tool `tools/l3_w1_sonata_export.py`):
+    full 6x6 where the export carries it; if it carries only scalars, say so in `notes` and build the 6x6 as for
+    `shell_yaml`;
+  * `shell_yaml` -- our shell's own S-1 extraction on the N20 mesh (`compute_s1_v2` with `V2_BLADE_CHORD_DIVISIONS=20`):
+    EA, EI_flap/EI_edge (elastic centre, principal axes), GJ, mass per length, interpolated onto the deck stations and
+    **substituted into the deck's 6x6 by a consistent transform** (decompose the deck K at each station into elastic-
+    centre / principal-axis form, replace the four diagonal stiffnesses, recompose back to the reference frame). The
+    deck's shear stiffnesses, couplings, offsets and principal angle are kept and that is written in `notes`: this source
+    isolates the four stiffnesses, nothing else.
+  Also written: `logs/l3v2/sections/compare.json` + a printed table of EA, EI_flap, EI_edge, GJ, mass per station and
+  source, ratios to the deck, and the mean over eta 0.2-0.85 and 0.8-0.95 -- the section-level check of our extraction
+  against an independent section solver on the same yaml (L25: EA +7 % vs SONATA 0.99, outboard GJ ~14 pp).
+- S15 (BeamDyn runner, with a verification gate before any new number): a blade-file writer from an S14 table plus the
+  existing static pipeline (`tools/bd_static_reference.py` build/run/post, `tools/openfast-env/bin/beamdyn_driver`, same
+  driver settings as `tests/IEA15MW/bd_static`: p60, the 1e-4 / 2e-4 load scales, linear, LC1-LC4, tip and station
+  outputs). **Gate:** fed the `deck` table, the writer + pipeline must reproduce the committed
+  `tests/IEA15MW/bd_static/LC*-p60-*/result.json` tip and station values to 1e-6 relative. If the gate fails, no variant
+  result is reported. Variant outputs go to a new tree `logs/l3v2/bd_variants/<source>/`, never into
+  `tests/IEA15MW/bd_static/`.
+- S16 (the decomposition, closes S13 for the static channels): for LC1-LC4 (tip-ring mean and the station node) and for
+  the S-7 twist integral:
+  B = shell3D - BD(shell_yaml) (beam reduction + extraction consistency, same input);
+  X = BD(shell_yaml) - BD(sonata_yaml) (two section solvers on the same yaml: our extraction checked);
+  C = BD(sonata_yaml) - BD(deck) (yaml vs deck through an independent section solver).
+  shell3D - BD(deck) = B + X + C exactly; every term is reported, none is tuned.
+
+## Tasks, phase 3
+
+| id | S | route | status | commit |
+|---|---|---|---|---|
+| T19 | S14 | writer (sections) | partial (L27, L28, L34; X vs C needs SONATA 6x6) | d782812 |
+| T20 | S15 | writer (BeamDyn writer + gate + runs) | done (L27, L28, L34) | d782812 |
+| T21 | S16 | inline, after T19+T20 | partial (B and X+C only, L34) | d782812 |
+
+## Specs, phase 4 (user decision 2026-11-24, verbatim: "ok vamos a eso despues de pasar todos los arreglos al flujo de
+## produccion. y re comprobar todo lo corregido para evaluar si puede haber quedado algo fuera, por lo que quiero que
+## reanalisses todo nuevamente con una profundidad mayor. Luego cerramos cualquier nuevo hallazgo, cerramos lo faltante
+## e incluimos todo en L5")
+
+- S17 (order of work, from the request): (1) carry every fix with a production consequence into the production flow;
+  (2) re-check everything corrected today; (3) a deeper re-analysis for anything left out; (4) close the new findings;
+  (5) close what is still missing (CalculiX parity on N20, store, closure text); (6) everything enters L5 -- **in a new
+  session** (user, 2026-11-24: "pero L5 lo vamos a lanzar en otra sesion"): this session ends with the L5 handoff
+  written, not with L5 started.
+- S18 (what "a fix with a production consequence" means here, interpretation stated so the user can correct it): a
+  defect found today whose *mechanism also lives in a production code path*, not a validation harness. Candidates:
+  the all-node rigid fit that reads in-plane skin/TE distortion as twist (L31), if the production BEM twist uses it;
+  the same moment-arm / station-selection pattern (L32), wherever production uses it; the mesh rule (AGENTS.md rule 9):
+  every production entry point builds a mesh demonstrated converged for what it reports and states it. **Not** a fix:
+  adding the TE adhesive (a model extension; S5 stands unless the user reopens it).
+- S19 (depth of the re-analysis): adversarial, read-only, per area, with path:line evidence; every claim made today is
+  re-checked against the code and the numbers, including my own changes (T11-T25) and my own tools; a finding is
+  reported with its measured or bounded effect, and nothing is closed on a reading alone.
+
+## Tasks, phase 4
+
+| id | S | route | status | commit |
+|---|---|---|---|---|
+| T26 | S18, S19 | explore: production twist path and every production rigid-fit consumer | done (L37) |  |
+| T27 | S18, S19 | explore: production mesh configuration of every entry point (rule 9) | done (L38) |  |
+| T28 | S19 | explore: adversarial re-audit of T11-T25 (tests, tools, BeamDyn substitution) | done (L42) |  |
+| T29 | S18, S19 | explore: same bug patterns elsewhere + store rows built on the biased extractor | done (L39) |  |
+| T30 | S17 | inline: carry the production fixes (after T26-T29 and the user's twist-definition decision) | T30a done (L41, L48); twist definition awaiting user (L43) | e5a300e, c685f89, d782812 |
+| T31 | S17 | inline + SLURM: re-check, CalculiX N20 parity, store, closure, L5 | open |  |
+
 ## Log
 
 - L1 (2026-11-24) User request, verbatim: see S1 and S2.
@@ -126,3 +271,663 @@ Present the R1-R6 table with: residual at HEAD, cause, cross-check, sensitivity 
   levels.yaml, gmsh-official-mesher.md L-S72/L-S80/L-S83/L-S86 (explorer mwuldbd2-2-fb4w). Gap found: the 2026-11-14
   L3 closure predates the v2 numbers; no user acceptance of the v2 values exists; the L22 sensitivities predate T17
   (centrifugal K_G), L4 T7 (BEM prebend/polars), the pretwist fix and the node weld.
+- L3 (2026-11-24, T0, HEAD 3f637b9, scripts/aeroenv.sh) Baseline. Stored v2 values (rows at 88f985a/92515f2, 2026-11-23;
+  88f985a..HEAD touches src/ only by the ruff style commit fb21050, no number moves): R1 S-1 GJ 12.5776 %, R3 EI_edge
+  8.5733 %, R4 EA 7.0049 % (rows/38, mean |rel err| over 0.2-0.85 tip z, 49 bay centres; EI_flap 4.8803 %, mass 3.428 %);
+  R2 S-7 1.08596 (rows/34:23-28; its tolerance text still quotes 0.909073, stale); R5 V-02 1F 7.1728 / 1E 6.8826 %
+  (rows/32, off L3, levels.yaml:97-100); **R6 not measured on gmsh**: rows/39 LC3 is `not_measured`, its only v2 figure
+  (+12.09 %, 2026-11-03) is on the retired mesher; the test prints both tip-node and tip-ring mean (metric chosen by the
+  maintainer: ring mean, contract.yaml ~3075). gaps.yaml has no D1/D2/EA/V-02 entry (to write in T7).
+  `contract --rows` (logs/check/l3v2_t0_contract_L{1..4}.txt, 4 min): L1 stale 159, L2 stale 83, L3 undecided 4 / stale 22 /
+  unaudited 7 / absent 2, L4 stale 35 / unaudited 2; over ceiling 0 everywhere because the verdicts still carry v1 numbers
+  at 64976d8; stale-by commits are mostly style/docs (fb21050, 2da4bc1, 8fe1260). **Finding:** the S-1 and S-2 v2 tests
+  call `build_v2_blade(0.25)` with no `chord_divisions` (unless V2_BLADE_CHORD_DIVISIONS is set), i.e. the gmsh es 0.25
+  mesh, not the chord-scaled N20 of this plan's title; T1 runs both meshes to settle which one the stored numbers are.
+  T2 plan correction: in tools/l3_w6_run.py V3 = GJ+EI_edge, there is no EA variant; EA is bounded instead by the
+  `radius_only` BEM case (deformed strip radius, rigid twist) added to the run, since the strip radius is EA's only
+  route into the rotor; `W6_FACTORS` lets the run use a calibration re-derived at HEAD (logs/chord_scaled/w6v2/).
+- L4 (2026-11-24, T4 draft, R5) V-02 is declared a reference limitation, not a model residual: NREL/TP-5000-75698
+  tabulates the v1.0 blade while the yaml and the OpenFAST decks are v1.1 (l3-closure.md L12 (2)); the rows were dropped
+  from L3 by the maintainer on 2026-10-26 and stay on no level (levels.yaml:97-100); the shell frequencies are
+  mesh-converged (L-S80). The same quantity against the v1.1 deck is S-4 parked (group 40, L-S86): 1F 2.24 %, 1E 1.25 %,
+  2F 0.04 %, all under 5 %. Verdict: no physics action; group 32 keeps its `check` warning, explained by this entry.
+- L5 (2026-11-24, T5 + T1 partial, HEAD 3f637b9) **S-2 v2 measured** (SLURM 11758270, 2 min 15 s, env
+  V2_BLADE_CHORD_DIVISIONS unset): LC1 -4.8398 %, LC2 tip +4.9455 %, LC4 -4.8106 %, **LC3 edge tip +10.8674 % (ring mean
+  +10.84 %, node vs ring +0.02 %)**, 4 passed (LC3 printed only). LC1/LC4 reproduce the stored rows to 4 decimals, so the
+  stored S-1/S-2 v2 numbers are the plain gmsh es 0.25 mesh (`build_v2_blade(0.25)`, no chord scaling), not N20.
+  R6 = +10.87 % > 5 %: T5 diagnostic submitted (tools/l3v2_t5_lc3_beam.py, SLURM 11758273: Euler-Bernoulli tip
+  compliance with the shell's own S-1 EI vs the deck EI; flap/LC2 as control).
+  T1 default mesh (SLURM 11758265): (a) gmsh rows 12.5776 % (= stored R1 exactly; mid 0.3-0.7 7.16 %, outboard
+  0.8-0.95 14.51 %, all signed negative = shell softer); (b) 0.25 m z strips 10.8430 % (= the old 10.85 %; mid 6.04 %,
+  outboard 20.76 %). Same mesh, same solve: the 10.85 -> 12.58 jump is the ring definition alone (harness), and (a)/(b)
+  differ by > 1 pp in both bands, in opposite directions. Which one is right is decided by (c) thin-wall (N20 job 11758266).
+- L6 (2026-11-24, **T1 RESULT**, HEAD 3f637b9, SLURM 11758265 default / 11758266 N20, tools/l3v2_t1_gj_rings.py) GJ by
+  three independent routes, same mesh and same solve per column (mean |rel err| vs the BeamDyn deck; every station negative
+  = the shell is softer than the deck):
+
+  | mesh | band | (a) gmsh rows | (b) 0.25 m z strips | (c) thin-wall Bredt |
+  |---|---|---|---|---|
+  | es 0.25 (the stored S-1 mesh) | 0.2-0.85 (31 bays) | **12.58 %** | 10.84 % | - |
+  | es 0.25 | mid 0.3-0.7 | 7.16 % | 6.04 % | - |
+  | es 0.25 | outboard 0.8-0.95 | 14.51 % | 20.76 % | - |
+  | gmsh N20 AR 1 | 0.2-0.85 (31 bays) | 12.01 % | **12.10 %** | - |
+  | gmsh N20 | mid 0.3-0.7 | 6.40 % | 6.69 % | - |
+  | gmsh N20 | outboard 0.8-0.95 | 17.89 % | 16.69 % | - |
+  | gmsh N20, 13 common eta stations 0.25-0.85 | mean | 10.00 % | 9.54 % | **8.00 %** |
+  | gmsh N20, common stations | mid 0.3-0.7 | 7.09 % | 7.06 % | 5.69 % |
+  | gmsh N20, common stations | outboard 0.8-0.95 | 20.31 % | 21.22 % | 13.48 % |
+
+  Verdict against the acceptance written in T1: **no harness defect is provable, and R1 is physics.** (i) On the N20 mesh
+  the two ring definitions agree to 0.09 pp, so the ring code is not biased; the 1.73 pp spread exists only on the plain
+  es 0.25 unstructured mesh, where z strips and gmsh rows disagree in opposite directions per band (rows softer mid,
+  strips softer outboard) -- i.e. the 10.85 -> 12.58 jump is this mesh's ring/bay sensitivity, not a change of physics and
+  not a wrong estimator. (ii) The independent thin-wall Bredt route, which never touches the FE extraction, keeps the same
+  sign and order at every station (mid 5.7 %, outboard 13.5 %), so the deck really is stiffer in torsion than the yaml
+  section: D1 stands. (iii) New finding, reported not absorbed: outboard of eta 0.85 the FE static-torsion GJ is 7-9 pp
+  softer than Bredt on the same section (eta 0.90: -19.8 / -18.2 vs -8.6 %; eta 0.95: -20.8 / -34.3 vs -11.7 %), so part
+  of the outboard deficit is extraction-side (short bays at the tip taper, and the single-cell Bredt ignores the webs).
+  That does not change R1's verdict; it bounds how much of the outboard number is trustworthy, and it is L5-irrelevant
+  (the BEM reads twist, not GJ). **Number kept: R1 = 12.58 % on the stored es 0.25 mesh (= the stored row, reproduced),
+  12.0-12.1 % on N20.** No re-measurement of group 38 is needed.
+- L7 (2026-11-24, **T5 RESULT**, R6, SLURM 11758273, tools/l3v2_t5_lc3_beam.py) Euler-Bernoulli tip compliance
+  (delta ~ int (L-z)^2/EI dz) with the shell's own S-1 EI vs the deck EI, same mesh as S-2: edgewise predicts **+15.83 %**
+  tip excess, flapwise **+2.97 %**. Measured S-2: LC3 edge **+10.87 %**, LC2 flap +4.95 %. Reading: R6 is the static face
+  of R3 (EI_edge, D2) -- the sectional edgewise deficit alone already over-predicts the measured edge excess, so nothing
+  unexplained is left to find (the beam estimate ignores the shear and bend-twist coupling the shell carries, both of
+  which stiffen the response; the flap channel shows the same bracket in the other direction). Verdict: declared with D2,
+  not a new finding. Note R6's metric: node and tip-ring mean differ by 0.02 %, so the metric choice is immaterial here.
+- L8 (2026-11-24, T2 partial, SLURM 11758267, calibration re-derived at HEAD into logs/chord_scaled/w6v2/factors.json)
+  Base rated one-way on gmsh N20 AR 1 (10.59 m/s, 7.56 rpm, pitch 0): rigid torque 20.695 MN m, thrust 2.5255 MN; the
+  deformed geometry costs torque -6.63 % and thrust -12.60 %. Split into the two production feedback channels:
+  **twist_only** (elastic twist, rigid radius) -4.75 % torque / -10.92 % thrust; **radius_only** (deformed strip radius,
+  rigid twist) -2.18 % torque / -2.20 % thrust. Tip: flap 18.68 m, edge 1.73 m, twist 3.27 deg; strip radius change
+  -1.289 m at worst (bending shortening dominates; max_dr 0). V1 (GJ) and V2 (EI_edge) pending.
+- L9 (2026-11-24, **configuration audit**, user instruction mid-session, verbatim: "segun entendi se usaron
+  configuraciones viejas del mallador para los resultados. esto apunta que antes de correr cualquier analisis hay que
+  hacer una revision detallada de la configuracion del analisis, para saber que estamos comparando") Audit of what mesh
+  every v2 blade validation actually builds, vs the reference mesh AGENTS.md declares ("Reference mesh: gmsh chord-scaled
+  N20 AR 1", converged N15-N30):
+
+  | consumer | mesh actually built | reference? |
+  |---|---|---|
+  | S-1 (38), S-2 (39), S-4 (40), S-7 (34), V-02 (32), V-03 (41), V-05 (42) | `build_v2_blade(0.25, skin_reference="mid")`: gmsh, **element size 0.25, no chord scaling**, AR default | **no** |
+  | `tools/l3_w6_*.py`, `l3_torque_sensitivity.solve_rated`, the BEM/rotor sensitivity campaign | `chord_divisions=20, es_range=(0.05,0.25)`, AR 1 | yes |
+
+  `V2_BLADE_CHORD_DIVISIONS` is the only switch that would move the tests onto the reference mesh, and **nothing in
+  tests/, tools/, scripts/ or any sbatch sets it** (only `tests/support/test_v2_blade.py:159`, its own unit test). So the
+  whole stored v2 L3 structural set was measured on a non-reference mesh, while the aero/rotor sensitivity tooling it is
+  compared against was measured on the reference one. Two consequences, both measured today, not assumed:
+  (i) the number moves: S-1 GJ 12.58 % (es 0.25) vs 12.01 % (N20); (ii) the es 0.25 mesh is the ill-behaved one -- the
+  ring definition swings it by 1.73 pp there and by 0.09 pp on N20 (L6).
+  Re-measuring on the reference mesh needs **no code change**: `cache_key` drops the element size when `chord_divisions`
+  is set and ignores `es_range` (v2_blade.py:105-125), so `V2_BLADE_CHORD_DIVISIONS=20` reproduces exactly the arrays the
+  w6 tooling uses, and they are already in `$SCRATCH/tmp/v2_blade_cache` (61 entries; T1's N20 job loaded them).
+  Scope of a re-measure: groups 38, 39, 34, 40, 41, 42 (and 32 off-level) -- it invalidates the rows that pass too, not
+  only the reds. Cost: S-1 ~6 min, S-2 ~3 min, S-7/V-03/V-05 small, **S-4 ~25-30 min** (the dominant one). Decision D-C
+  goes to the user in T6.
+- L10 (2026-11-24, **T2 V1 RESULT**, SLURM 11758268, 2 min 42 s) GJ scaled to the deck (V1, outboard of eta 0.6, cap
+  +25 %), rated one-way on gmsh N20 AR 1 vs base: **torque +0.707 %, power +0.707 %, thrust +1.055 %** (deformed case);
+  the whole effect sits in the twist channel (twist_only +0.728 % torque, radius_only +0.009 %), as expected. Tip elastic
+  twist 3.2675 -> 2.8215 deg (-0.446 deg, the stiffer blade untwists less); tip flap 18.685 -> 18.659 m, edge unchanged.
+  Comparison with the pre-T17 figure it replaces (L22, revision 1f6ab2b): +0.54 % torque, +0.90 % thrust -- same order,
+  ~30 % larger at HEAD. Against the T2 acceptance (declarable below 1 % on torque/power): **torque/power pass at 0.71 %;
+  thrust is 1.06 %, above the 1 % line** and is reported as such, not rounded down.
+- L11 (2026-11-24, **T2 V2 RESULT**, SLURM 11758269, 2 min 50 s) EI_edge scaled to the deck (V2, LE/TE zone outboard of
+  eta 0.6): **torque -0.0245 %, power -0.0245 %, thrust -0.0840 %** vs base; twist_only -0.0665 %, radius_only +0.0493 %
+  (the two channels nearly cancel). Tip edge 1.7342 -> 1.7214 m (-0.74 %), flap 18.685 -> 18.579 m, twist 3.2675 ->
+  3.1617 deg. L22's figure it replaces was -0.006 %: same order, still negligible. Acceptance: **declarable** (far below
+  1 % on torque/power and on thrust).
+- L12 (2026-11-24, **T3 RESULT**, R4 = EA 7.00 %) EA has no variant in `tools/l3_w6_run.py` (V3 there is GJ+EI_edge, the
+  plan's "V3 = EA" was wrong), and a pure EA scale is not reachable by scaling ply moduli (E1 moves EI with EA). EA is
+  therefore bounded by its only route into the rotor, the BEM strip radius, measured directly today:
+  (i) the **entire** radius channel costs -2.178 % torque / -2.203 % thrust (L8), and that channel is dominated by
+  bending shortening, not by axial stretch (dr in [-1.289, 0] m: every strip moves inboard, which an axial-stiffness error
+  cannot produce); (ii) the channel is nearly insensitive to outboard stiffness changes of the size of these residuals
+  (radius_only moves +0.009 % for V1 and +0.049 % for V2), so a 7 % EA error cannot move torque by anything near 1 %;
+  (iii) the centrifugal-stretch path EA governs is measured independently by S-4 rated, which **passes** at 1F 1.77 %,
+  1E 1.34 %, 2F 0.06 % (group 40, L-S86); (iv) independent section evidence (L-S83): layup mass 67 740 vs yaml 67 015 kg
+  (+1.08 %), thin-wall EA vs deck +2.9..+10.4 % over eta 0.25-0.8, i.e. the deck under-represents the yaml spar cap
+  (SONATA layer-end rounding), which is the same cause as D1/D2 on a different channel. Not isolated and said so: the
+  axial-stretch sub-part of the radius channel was not separated from the bending part, so (i) is an upper bound, not the
+  EA sensitivity itself. Verdict: **declared** (cause named, independent cross-check, bounded sensitivity below 1 % on
+  torque/power).
+- L13 (2026-11-24, user instruction, verbatim: "no mandes la remedicion completa a lo loco revisa cuidadosamente cada
+  validacion para verificar que estemos midiendo lo que queremos medir en todos los aspectos n osolo con la malla")
+  The three N20 re-measure jobs (11758303/04/05) were cancelled before running. AGENTS.md rule 9 rewritten first: no
+  mesh is declared normative any more; the rule is that every physical analysis runs on a mesh demonstrated converged
+  **for the quantity it reports**, that a mesh converged for one quantity is not converged for another, that all numbers
+  compared against each other must come from the same mesh configuration, and that the configuration the code will
+  actually build (including env overrides) is read and stated before running. The old numbers (0.5 m rejected, N15-N30)
+  stay as evidence in docs/blade_mesh_size_rule.md and odd/tasks/gmsh-chord-scaled-mesh.md, not as the rule.
+  Verified before any re-measure: `V2_BLADE_CHORD_DIVISIONS=20` yields the identical cache key to the explicit
+  `chord_divisions=20, span_aspect=1.0` call the w6 tooling uses (6a32ea374cd4...), and both meshes are already cached,
+  so moving the tests onto N20 regenerates nothing.
+- L14 (2026-11-24, **per-validation audit, S-1 (38) and S-7 (34)**, explorer mwuohelr-2-oyau, read-only) Beyond the mesh,
+  these aspects do not measure what the anchor claims, every one with path:line evidence in the explorer handoff:
+  * **S-7 applies its torque about the global z axis** (1000 N m wall shear flow about (0,0,1), test :47) while **S-1
+    applies its about the ring normal**. On a pre-bent blade those are different load cases, so S-7's ratio and S-1's GJ
+    are not the same physics; the pre-bend projects part of the global-z torque into bending.
+  * **S-7's twist estimator is a third estimator**: 40 equal-z slices over the whole blade, rigid fit about the slice node
+    mean with **equal nodal weights over skin and web nodes**, rotation about **global z** (`tools/run_s7_torsion.py:138`).
+    It is neither S-1's ring-normal measure nor production `ring_section_rotation`. AGENTS.md's twist convention says the
+    weighting choice moves rated torque -0.56 % / thrust -1.10 %, so this is not a free choice. Which estimator S-7
+    validates has to be decided before its number means anything.
+  * **S-7's band 0.3-0.9 x 117.0 m is hard-coded** and reaches outboard of eta 0.85, i.e. into the region where the FE
+    static-torsion GJ is 7-9 pp softer than Bredt (L6). The ratio therefore mixes the model difference it wants to report
+    with an extraction artefact. S-1's band stops at 0.85 and sits just at the edge of it.
+  * **S-1 reads EI about the station centroid against an elastic-centre principal-axes reference**, and the code states
+    bend-twist coupling is not removed. Same name, not strictly the same quantity.
+  * **Stale store text, group 34**: rows/34:20 and contract.yaml:56 quote 0.909073 measured "on the OML skin" while the
+    test now builds `skin_reference="mid"`; groups.yaml:1090-1125 still says "+-30 %", "measured 6.04 %" and "force
+    couples" although the load is now wall shear flow and the bound is 0.05. To be re-derived from a real run, never
+    hand-edited.
+  * Neither test prints the mesh it built, so a stored number cannot be traced to a mesh. Printing `mesh.v2_info` is the
+    cheapest fix and it is a precondition of the new rule 9.
+- L15 (2026-11-24, **per-validation audit, S-4 (40) and V-02 (32)**, explorer mwuohpgu-4-dth8, read-only)
+  * **V-02 is unsalvageable as written, on two counts, not one.** Besides the v1.0-vs-v1.1 reference (R5, L4), the test
+    matches each mode by **nearest frequency** (`_closest`, test:100-103) with **no shape classification at all**, over
+    only 10 modes: a local panel mode can land nearer than the intended beam mode and nobody would see it. 2F sits behind
+    an `xfail` at >= 5 %, i.e. a hidden red. The 2F justification quotes a 6.33 % measurement from an es 0.25 mesh of
+    2026-09-30 that no longer exists. Verdict: T4 stands and is reinforced -- V-02 stays dropped, and it must not be
+    re-measured as if a new mesh could fix it.
+  * **S-4 asserts a target its own audit rejects:** the rated BeamDyn 1E is called an "in-plane artefact" and excluded in
+    `odd/tasks/validation-l3-b3-audit.md:999`, yet the test asserts it (test:44-47). The same audit says ElastoDyn decides
+    pass/fail, but the test only prints ElastoDyn. The test's "same as v1, read its docstring" points at
+    `tests/test_iea15mw_s4_rotating_modal.py`, which no longer exists.
+  * S-4 mode identification is sounder than V-02's (`classify_modes`: rigid-section projection per span bin, family
+    dominance >= 2x, 12 modes, raises when too few are found), but it has no MAC check and its thresholds were calibrated
+    on the es 0.25 mesh -- so moving the mesh re-opens the classifier, it does not just move a number.
+  * **Hub radius: verified, not a new defect.** `validation-l3-b3-audit.md:1225-1231, 1357-1362` (K10.4): the shell runs
+    with `rotation_center=0` (root on the axis) while the MBC3 reference carries HubRad 3.97 m and PreCone -4 deg, and the
+    measured effect of hub 3.97 vs hub 0 is **1F +0.214 %, 1E +0.121 %, 2F +0.077 %**. Known, quantified, below the
+    residuals it would explain. It stays a recorded configuration mismatch.
+- L16 (2026-11-24, **per-validation audit, S-2 (39), V-03 (41), V-05 (42)**, explorer mwuohemm-3-crwg, read-only)
+  * **S-2's tip metric is a single `argmax z` node** (`run_s2_static_cases.py:124`) on a twisted, non-planar tip ring,
+    compared against the BeamDyn **reference-axis** tip point. The tip-ring mean is computed and only printed (today they
+    differ by 0.02 % on LC3, L7, so the fix is free and the metric becomes defensible).
+  * **LC4 is two different load cases in the two tests that share its name**: the tip-node test distributes the 5 kN/m
+    with `equal` shares, the station test with `area` (s2:86-95 vs 212-224). LC2/LC3 have the same split (`equal` at the
+    tip, `arc` at the station). One distribution has to be chosen before the numbers are comparable.
+  * **The asserted station metric is a z-slab mean of half-width 0.25 m, hard-coded**, and justified only for element-size
+    meshes (0.25/0.177/0.15). It does not scale with a chord-scaled mesh, so on N20 it must be re-justified, not assumed.
+  * **V-03 and V-05 validate the same quantity (blade mass) against two references 1.4 % apart**: V-03 uses the IEA
+    tabular xlsx 67 921 kg, V-05 the v1.1 BeamDyn deck M11 integral ~66 997 kg. A shell mass can pass one and fail the
+    other. The xlsx revision was not verified; given R5 it may be the v1.0 blade.
+  * **V-03's reaction check is tautological**: both sides come from the same assembled M, so it verifies equilibrium, not
+    a reference; its tip band [1.2, 4.0] m has no stated origin (S-2 LC1 is the real gravity comparison at -2.2315 m).
+  * **V-05 is named "structural properties" but only compares mass**; EA/EI/GJ live in S-1. The anchor claim exceeds
+    what the test measures.
+  * LC2 is a linear-vs-linear comparison at ~82 m of tip deflection on a 117 m blade (~70 % of span): internally
+    consistent as a linear-stiffness check, and it must never be read as physical behaviour. That is already why the LC2
+    tip is not asserted.
+  * No v2 validation prints the mesh it built (`mesh.v2_info` is available and unused) in any of the seven tests, so no
+    stored number can be traced to a configuration. That is a precondition of the new AGENTS.md rule 9.
+- L17 (2026-11-24, **T11-T15 DONE inline**, HEAD 3f637b9 + working tree) The four writers for T12-T15 could not run: the
+  `gentle-ai-worker` role failed four times with `Model "pi-claude/claude-sonnet-5-5:high" not found` before taking a
+  single turn. Harness unavailability, not a task failure; not retried. Everything was implemented inline instead.
+  * **T11 (S8)**: `tests/support/v2_blade.py` now records the resolved sizing on `mesh.v2_info` (mesher, element size,
+    chord divisions, AR, eta bounds, collapse) and exposes `mesh_identity(mesh)`, which renders it with the `V2_BLADE_*`
+    overrides in force. All seven v2 blade validations print it once per mesh build. Verified: with
+    `V2_BLADE_CHORD_DIVISIONS=20` it prints `mesher=gmsh chord N=20 AR=1 skin=mid nodes=38485 elements=39648
+    cache=6a32ea374cd4c40d env={'V2_BLADE_CHORD_DIVISIONS': '20'}`.
+  * **T13 (S9, S-7)**: torque now applied about the **tip ring's own plane normal** (SVD, oriented along the root->tip
+    span vector), the same construction as `tools/run_s1_sectional.py:216-232`, and the delivered moment about that
+    normal is printed; estimator replaced by `ring_section_rotation` over the **production rings**
+    (`tools/production_rings.ring_profile`) weighted by **skin wall length** (`mesh_corner_edges` restricted to
+    `allOuterShellEls`); asserted band **0.2-0.85 of the tip z** from the mesh's own z range, legacy 0.3-0.9 printed.
+  * **T12 (S10, S-2)**: asserted tip metric is the **arc-weighted tip-ring mean** (single argmax-z node printed with the
+    node-vs-ring delta, plus the unweighted ring mean); **one distribution per case** (`arc` for the 1 MN tip force,
+    `area` for the 5 kN/m), identical in the tip and the station test; the station test prints the slab-mean at
+    half-widths 0.15/0.25/0.35 m so the 0.25 m choice is shown, not assumed.
+  * **T15 (S11, V-03/V-05)**: both now assert blade mass against the **one** reference, the official v1.1 BeamDyn deck
+    M11 integral (~66 997 kg); the IEA tabular 67 921 kg is printed as a cross-check with its revision declared
+    unestablished; V-03's reaction test renamed `test_root_reaction_equilibrium_self_check` and printed as a self-check,
+    not a validation; V-03's unexplained [1.2, 4.0] m tip band replaced by a printed comparison against the BeamDyn LC1
+    value S-2 asserts (-2.2314828 m); V-05's docstring now says it compares mass only and points at S-1 for EA/EI/GJ.
+  * **T14 (S12, S-4/V-02)**: S-4 asserts **both arbiters** (ElastoDyn deciding, per `validation-l3-b3-audit.md:999`,
+    which until now was printed only while BeamDyn was asserted -- the inverse of the audit's rule), with the **rated
+    BeamDyn 1E printed only** as the audit's in-plane artefact, and the hub-radius/precone mismatch recorded in the
+    docstring with its measured size (K10.4). V-02 identifies 1F/1E/2F **by shape** via `classify_modes` over 14 modes
+    (a classification failure raises; `_closest` could return a local panel mode) and its 2F **`xfail` is gone**: the
+    residual is printed and asserted. V-02 stays dropped from L3.
+  * Gate: `ruff check` clean on everything touched; `pytest --collect-only tests/validation/blade/v2/` collects 34 tests.
+    No band, tolerance or expected value was widened or moved (S4).
+  * **Expected reds until T16 measures them**: S-7 (load case, estimator and band all changed, the stored 1.086 cannot
+    survive), S-2 tip rows (metric and distribution changed), V-03 mass (reference changed by 1.4 %), S-4 (ElastoDyn now
+    decides: the stored shell values sit ~-4.6 % on 1F, ~-5.0 % on 1E and ~-8.0 % on 2F against ElastoDyn, so 2F at
+    least is expected red), V-02 2F (xfail removed over a converged ~6 % gap).
+- L18 (2026-11-24, T16 submitted) SLURM, `V2_BLADE_CHORD_DIVISIONS` the only knob: **N20** 11758335 (S-1, S-7, V-05),
+  11758336 (S-2, V-03), 11758337 (S-4, V-02, bigmem 2 h); **convergence evidence for rule 9** on the sectional/mass/
+  torsion channels at **N15** 11758338 and **N30** 11758339. The w6 rotor sensitivities (base/V1/V2) are already on N20
+  (L8, L10, L11), so for the first time every compared number shares one configuration.
+- L19 (2026-11-24, **T16 partial RESULTS**, HEAD 3f637b9 + the T11-T15 repair, `V2_BLADE_CHORD_DIVISIONS` the only knob)
+  * **S-7 repaired, and the residual is bigger, not smaller** (SLURM 11758335, N20): ratio **1.151334 (15.13 %)** over
+    0.20-0.85 z_tip (397 production rings; legacy band 0.30-0.90: 1.120657, printed; tip twist 0.3145 deg, 697 rings,
+    34 NaN). The stored number was 1.08596 (8.60 %). Two measured causes, both from the repair: the tip ring normal is
+    **[0.000964, -0.09805, 0.995181]**, i.e. **9.8 deg off the global z** the old test used, so the old load case put
+    ~1.5 % of the torque into bending instead of torsion and read the rest with a different estimator; and the delivered
+    moment about that normal is now exact (1000.000 N m of 1000 requested). **Reading: the repaired S-7 agrees with S-1
+    instead of under-reporting it** -- a 12.0 % GJ deficit (D1) integrated from the root gives a 15.1 % twist excess,
+    which is the physically coherent pair, and the old 8.60 % was an artefact of the wrong axis and estimator.
+  * **S-1 on N20** (same job): GJ **12.0134 %**, EI_edge **8.8743 %**, EA **7.0168 %**; EI_flap and mass pass.
+  * **V-05 mass on N20**: 67 103.9 kg vs the official v1.1 deck integral 66 996.9 kg = **+0.1598 %** (bound 5 %), and
+    **V-03 now asserts the same reference** (S11), so the 1.4 % disagreement between the two mass anchors is gone.
+  * **Convergence of the sectional channels** (rule 9 evidence, S7): N15 -> N20 moves GJ 11.8134 -> 12.0134 % (+0.20 pp),
+    EI_edge 8.5108 -> 8.8743 % (+0.36 pp), EA 6.9771 -> 7.0168 % (+0.04 pp), V-05 mass 0.1238 -> 0.1598 % (+0.04 pp).
+    N30 was **OOM-killed** on `sequana_cpu` (83 953 nodes, 4.27 GB at the kill, SLURM 11758339) and resubmitted to
+    `sequana_cpu_bigmem` (11758346); S-7 runs separately at N15/N20/N30 (11758342/43/44) after its fix.
+  * **S-7 bug found and fixed during T16** (not a result, a defect of the new code): the production root ring sits at a
+    slightly negative z (mid-surface inset), which is inboard of every BeamDyn station, so `beam_twist_profile_deg`
+    raised `IndexError`. The beam profile is now evaluated only on the rings of the band.
+- L20 (2026-11-24, **convergence closed for the sectional and torsion channels**, rule 9 evidence) Same tests, same
+  code, `V2_BLADE_CHORD_DIVISIONS` 15 / 20 / 30 (SLURM 11758338, 11758335/43, 11758358/59; N30 needed `--ntasks=8`
+  after two OOM kills at 4.27 GB with one task):
+
+  | channel | N15 | N20 | N30 | N20 -> N30 |
+  |---|---|---|---|---|
+  | S-1 GJ | 11.8134 % | 12.0134 % | 11.6189 % | -0.39 pp (non-monotone, band +-0.4 pp) |
+  | S-1 EI_edge | 8.5108 % | 8.8743 % | 9.1221 % | +0.25 pp (monotone, slowing) |
+  | S-1 EA | 6.9771 % | 7.0168 % | 6.9998 % | -0.02 pp |
+  | V-05 / V-03 mass vs deck | +0.1238 % | +0.1598 % | pass | - |
+  | **S-7 ratio** | 1.160991 | 1.151334 | **1.150932** | **-0.04 pp: converged** |
+
+  Every red sits well outside the 5 % line at all three meshes, so no verdict depends on the mesh; the mesh moves each
+  number by at most 0.4 pp. S-7 is converged to 0.04 pp.
+- L21 (2026-11-24, **T18 first pass**, tools/l3v2_t18_section_to_response.py, SLURM 11758376) Beam-theory response from
+  the shell's own S-1 properties vs from the deck's, same stations. **S-7: the GJ deficit predicts +19.36 % twist excess,
+  measured +15.13 %**: the sectional deficit alone over-explains the global red by 4.2 pp, the same pattern as LC3 (L7:
+  predicted +15.83 %, measured +11.93 %). The bending integrals came out NaN because one EI station is invalid; fixed
+  (invalid stations dropped on both sides alike) and resubmitted as 11758388.
+- L22 (2026-11-24, user, verbatim) "ahi tenemos una osa importante estas diferencias que estamos midiendo es contra
+  BeamDyn que es otro metodo numerico que reduce la pala a una viga. Segun entiendo hasta ahora podemos medir la diferencia
+  entre los dos modelos, pero con ninguno de los dos modelos podemos decir cual es mas fisicamente coherente con la
+  realidad." Already recorded by the store as a standing gap: `docs/validation/gaps.yaml:209` `experimental_validation`,
+  "Every reference in this suite is a code, a closed form or a published model; none is a measurement." And sharper for
+  this blade: the IEA 15 MW RWT is a reference design that was never built, so no measurement of it can exist.
+- L23 (2026-11-24, **T18 RESULT**, SLURM 11758388, N20; one invalid EI station at z 115.798 dropped on both sides)
+  Beam response from the shell's own sections vs from the deck's, Euler-Bernoulli on a straight axis on both sides:
+
+  | case | predicted by sections | measured shell vs BeamDyn | unexplained |
+  |---|---|---|---|
+  | LC1 gravity flap | -0.57 % (deck mass) / -2.14 % (shell mass both sides) | -4.75 % | -4.2 / -2.6 pp |
+  | LC2 tip force flap | +2.34 % | +3.42 % | +1.1 pp |
+  | LC3 tip force edge | +16.55 % | +11.93 % | -4.6 pp (sections over-explain) |
+  | LC4 uniform flap | -1.16 % | -5.23 % | **-4.1 pp** |
+  | S-7 tip torque | +25.95 % (was +19.36 % with the tip station in) | +15.13 % | not usable, see below |
+
+  Readings: (i) **the sign flip between LC2 (+) and LC4 (-) is explained** by the EI_flap profile: the shell is stiffer
+  than the deck inboard and softer outboard, and a tip force weights the outboard compliance while a distributed load
+  weights the inboard one. (ii) **About 3-4 pp of the distributed-flap stiffness excess (LC1, LC4) is NOT explained by
+  the sections**: it is a response-level difference between the shell and the beam reduction, with candidates not
+  measured here (BeamDyn's curved, pre-bent reference axis vs a straight-axis integral; where the line load acts relative
+  to the shear centre; the section deforming in its own plane, which a beam cannot do). (iii) **The S-7 prediction is
+  not robust**: it moved from +19.4 % to +26.0 % when one tip station was dropped, because int dz/GJ is dominated by the
+  razor tip where GJ -> 0; it must be restricted to the asserted band before it can explain anything. The earlier claim
+  "S-7 is quantitatively explained" (reply after L21) is withdrawn until that is done.
+- L24 (2026-11-24, user, verbatim) "si para mi esta claro que si comparamos modelos vs modelos debe haber diferencias,
+  pero solo podemos ocnsiderar estas diferencias como aceptables cuando descartemos cualquier error de implementacion o
+  configuracion de los modelos. porque podemos estar aceptando errores de modelo o de implementacion como diferencias
+  entre modelos." **This becomes the acceptance criterion (S13) and supersedes the "declare" proposals made earlier in
+  this session for D1/D2/EA/S-7/LC3/LC4**: none of them is declared until its implementation and configuration
+  brackets are measured.
+- S13 (derived from L24, the acceptance rule for every model-vs-model residual): a residual
+  `shell(yaml) - BeamDyn(deck)` is accepted as a model difference only after it is decomposed and each part measured:
+  (A) **implementation** -- our shell vs another shell code (CalculiX) on the same mesh, layup and load: must agree
+  within the solver tolerance, otherwise it is our bug; (B) **model form** -- shell vs a beam built from the *same* input
+  (section properties computed from the yaml, not the deck); (C) **input/configuration** -- that beam vs BeamDyn on the
+  deck. Only (B) may be accepted as a difference between models, and only (C) may be declared as a difference between the
+  yaml and the deck. Element-level verification that exercises the same physics (L1/L2, including the red MITC4 thin
+  twisted-beam benchmark) is part of (A). Inventory of what exists per bracket: explorer mwuqwfew-9-h9qn.
+- L25 (2026-11-24, **S13 inventory**, explorer mwuqwfew-9-h9qn, read-only) What exists per bracket:
+  * **A (shell vs CalculiX, same mesh/layup/load)**: S-7 `tools/ccx_s7_torsion_gmsh.py` shell/ccx 0.9946 (es 0.25, pre-repair
+    load case); S-2 static T10 ccx S8R LC1 0.00 %, LC4 -0.01 %, LC2 -0.55 % (v1 meshes, es 0.25); modal
+    `test_blade_ccx_parity.py` 0.005-0.12 % (v2 yaml, es 0.25); unit-force reads L-S31 (<1 % tip). **None on N20 and
+    none after today's repair; nothing for the S-1 sectional channels.** ccx 2.20 at `venv/bin/ccx`.
+  * **C (yaml vs deck, through an independent section solver)**: SONATA 2026 on the yaml: **GJ/deck 0.904 (eta 0.5),
+    0.957 (eta 0.8); EI_edge/deck 0.927 / 0.819; EA/deck 0.99** (`l3-outboard-section-stiffness.md:171`). SONATA 2021
+    gave EI_edge ~1.02, so the C evidence itself depends on the section-solver version.
+  * **B (shell vs a beam from the same yaml)**: no in-house beam takes 6x6 from the yaml; BeamDyn driver exists
+    (`tools/openfast-env/bin/beamdyn_driver`, `tools/bd_static_reference.py`) but no blade.dat built from SONATA output.
+  * Element: the red MITC4 thin twisted-beam benchmark (t/L 2.7e-4, 90 deg over 12 m) is judged an unlikely contributor
+    (blade walls 10-50 mm, gentle twist, <1 % shell-vs-ccx on the blade) -- **inference, not measured**; its ccx S8R
+    arbiter is stale. L1 159 / L2 83 rows stale (by 2da4bc1, fb21050, 8fe1260), none over the ceiling.
+  Reading against S13: **mid-span GJ and EI_edge are consistent with C** (yaml softer than the deck by about what the
+  shell reads); **outboard GJ is not** (SONATA: yaml only 4.3 % softer at eta 0.8, the shell reads ~18-20 %), so ~14 pp
+  sit in A or B -- the same region where FE GJ is 7-9 pp below Bredt; **EA is not either** (SONATA: yaml EA = deck, the
+  shell reads +7 %). The EA estimator was checked for the classic hoop-constrained-A11 error and is clean
+  (`laminate_a11_eff` = 1/(A^-1)[0,0], hoop-free, `tools/run_s1_sectional.py:94-101`), so the +7 % is unexplained:
+  **EA, declared earlier in this session, is withdrawn as a suspect.**
+- L26 (2026-11-24, **S-4 and V-02 on N20**, SLURM 11758337, 36 min) vs BeamDyn: parked 1F **+2.19 %**, 1E **-1.29 %**,
+  2F **-0.02 %** (from the V-02 shape-identified families, same mesh/solver at omega 0); rated 1F **+1.72 %**, 1E -1.38 %
+  (printed), 2F **-0.13 %**. vs ElastoDyn: parked 1E -7.39 %, rated 1F -4.49 %, 1E -7.55 %, 2F -8.01 % (failed as
+  asserted in T14). V-02 by shape: labels flap, edge, flap, edge, flap, torsion, edge, local x7; 1F 7.22 %, 1E 6.84 %,
+  **2F 10.75 %** vs the v1.0 report.
+  **Finding that proves L24 on a real case:** the V-02 2F used to be 1.5539 Hz (6.33 %, "converged shell-vs-beam validity
+  limit") with `_closest`, i.e. the mode nearest the 1.659 Hz reference. Identified by shape it is **1.4807 Hz**, which
+  matches BeamDyn's parked 2F (1.4809 Hz) to 0.02 %. The old number was a **different mode**, picked because it sat
+  nearest the target; the "validity limit" explanation in the test docstring (and the es 1.0/0.5/0.25 "convergence"
+  quoted there) was built on a misidentified mode. A harness error had been accepted as a model difference for weeks.
+  For S-4 the picture is coherent under S13: shell vs ccx 0.005-0.12 % (A, es 0.25), shell vs BeamDyn 0.02-2.2 %, and
+  ElastoDyn 6.5-8.7 % above *both* -- an assumed-modes (Rayleigh-Ritz on a polynomial basis) upper bound, a property of
+  that reference model.
+- L27 (2026-11-24, **T19/T20 implementation, inline**) Writers unavailable again: `gentle-ai-worker` model missing
+  (L17) and `jd-fix-agent` is reserved for Judgment Day dispatches; not retried. Format map by explorer
+  mwur2zcb-a-kbas. **No SONATA 6x6 exists on disk**: the w1 exports are section geometry only, so `sonata_yaml` (the
+  independent split of X from C) needs a new SONATA stiffness run in the sonata conda env and is **not done today**.
+  What is done instead, without trusting any new solver: `tools/l3v2_beamdyn.py`.
+  * Substitution (S14 `shell_yaml`): per station, EA, the elastic-centre offset and the principal frame V of the Schur
+    bending block are separated; EA, EI_flap (lo), EI_edge (hi) and GJ about the shear centre are replaced by the shell's
+    S-1 ratios, offsets/V/shear/couplings kept, M scaled by the mass ratio. **Identity check: substituting the deck's own
+    values returns the deck to 1.03e-11 relative** (bound 1e-10).
+  * Writer: **the blade file written from the deck table is byte-identical to the official file** (checked by string
+    equality), so the writer adds nothing.
+  * Gate (S15) submitted: SLURM 11758403, LC1-LC4 at p60, scale 1e-4, nodes 53-61, against the committed
+    `tests/IEA15MW/bd_static/LC*-p60-s0.0001-nodes/result.json` (1e-6). Shell variant: SLURM 11758404 (S-1 on N20 ->
+    table -> LC1-LC4). With these two, B = shell3D - BD(shell sections) and X+C = BD(shell sections) - BD(deck) are
+    measured; X and C are not separated until a SONATA stiffness run exists.
+- L28 (2026-11-24, **GATE PASS + B and X+C measured**, SLURM 11758403/04, N20)
+  * Gate: the deck through the new writer + pipeline reproduces the committed BeamDyn LC1-LC4 tip and node results with
+    **0.000e+00** difference (blade file round trip 0.000e+00). The new code is verified; every variant number below is
+    a section-property effect, not a pipeline effect. One BeamDyn static case takes < 30 s.
+  * BeamDyn with the shell's own S-1 sections (shell_yaml, deck geometry/shear/couplings kept), linear, scale 1e-4:
+
+    | case | BD(deck) | BD(shell sections) | X+C = BD(shell)/BD(deck)-1 | shell3D (T16) | B = shell3D/BD(shell)-1 | total |
+    |---|---|---|---|---|---|---|
+    | LC1 tip uy | -2.231483 | -2.222170 | -0.42 % | -2.125401 | **-4.36 %** | -4.75 % |
+    | LC1 node 56 | -2.158325 | -2.149606 | -0.40 % | -2.059756 | **-4.18 %** | -4.57 % |
+    | LC2 tip uy | 82.273278 | 84.482981 | +2.69 % | 85.086446 | +0.71 % | +3.42 % |
+    | LC2 node 56 | 73.611629 | 74.950014 | +1.82 % | 72.280511 | **-3.56 %** | -1.81 % |
+    | LC3 tip ux | 34.469441 | 40.099099 | **+16.33 %** | 38.581434 | -3.79 % | +11.93 % |
+    | LC3 node 56 | 31.903817 | 36.613680 | +14.76 % | 34.851023 | -4.81 % | +9.24 % |
+    | LC4 tip uy | 9.062631 | 8.974504 | -0.97 % | 8.588775 | **-4.30 %** | -5.23 % |
+    | LC4 node 56 | 8.632019 | 8.532157 | -1.16 % | 8.235775 | -3.47 % | -4.59 % |
+
+    (1+B)(1+X+C) reproduces the total exactly. Reading: **LC3 is a section-property red** (X+C +16.3 %); **LC1 and LC4 are
+    not** (X+C only -0.4 / -1.0 %): their red is B. The straight-axis hypothesis of L23 is ruled out, since BeamDyn
+    carries the curved, pre-bent axis. B is a consistent **-3.5 to -4.8 %** (the 3D shell is stiffer than a beam made
+    of its own extracted sections) everywhere except the LC2 tip.
+- L29 (2026-11-24, **T22: the S-1 extraction itself reads EI low**, tools/l3v2_t22_ei_extraction_check.py, login node
+  < 1 min) S-1 static-response extraction (N20) vs the thin-wall section integral of the same yaml on the same raw N20
+  mesh (`l3_w6_scale.thin_wall`, no FE response involved), shell/thin-wall - 1 [%]:
+
+  | eta | 0.20 | 0.30 | 0.40 | 0.50 | 0.60 | 0.70 | 0.80 | 0.85 | 0.90 | 0.95 |
+  |---|---|---|---|---|---|---|---|---|---|---|
+  | EA | -3.6 | -1.7 | -1.6 | -1.5 | -1.5 | -1.5 | -1.2 | -2.0 | -1.7 | -3.3 |
+  | EI_flap | -1.7 | -1.5 | -3.6 | -3.8 | -4.0 | -5.3 | -7.7 | -8.6 | -13.6 | -22.3 |
+  | EI_edge | -18.6 | -8.4 | -5.8 | -5.5 | -7.8 | -6.8 | -11.2 | -14.2 | -16.3 | -23.7 |
+  | GJ | -17.6 | -6.0 | -1.2 | +0.3 | -0.5 | -4.5 | -6.9 | -2.0 | -12.3 | -10.3 |
+
+  Means over 0.2-0.85: EA -1.72, **EI_flap -3.97**, EI_edge -9.01, GJ -3.37 %. **Two independent measurements agree:**
+  the S-1 EI_flap extraction sits ~4 % below the section integral, and a beam built from the S-1 sections is ~4 % softer
+  than the 3D shell (B, L28). The simplest consistent reading is that **the S-1 static-response extraction under-reads
+  the shell's bending stiffness by ~4 % mid-span and by 9-24 % outboard of eta 0.85** -- an error of our extraction
+  harness, not a difference between models, exactly the case L24 warned about. Not yet proven: thin-wall is itself a
+  model (single wall, no shear lag, no section distortion), so for EI_edge, where the wide TE panels carry real shear
+  lag, part of the 9 % may be physics the shell has and thin-wall lacks. The decisive check is the extractor on a
+  prismatic thin-walled tube/box shell whose EI is exact.
+- L30 (2026-11-24, **tip refinement result**, the purpose of the gmsh mesher; tools/l3v2_t1_gj_rings.py, SLURM 11758406/
+  08/07) S-1 GJ by static torsion (gmsh rows), signed vs the deck, per tip station, against the mesh-independent thin-wall
+  Bredt value of the same section:
+
+  | eta | N15 (23 070 nodes) | N20 (38 485) | N30 (83 953) | Bredt |
+  |---|---|---|---|---|
+  | 0.75 | -21.8 | -21.4 | -22.1 | -18.4 |
+  | 0.80 | -25.9 | -28.4 | -28.6 | -23.1 |
+  | 0.85 | -9.0 | -12.2 | -8.8 | -10.4 |
+  | 0.875 | -23.7 | -21.1 | **-16.2** | -14.0 |
+  | 0.90 | -24.7 | -19.8 | **-10.3** | -8.6 |
+  | 0.925 | -19.1 | -10.4 | +2.9 | -5.9 |
+  | 0.95 | -20.6 | -20.8 | -36.9 | -11.7 |
+
+  Readings: (i) **refinement does what the gmsh mesher was built for between eta 0.85 and 0.9**: the extraction
+  converges onto the independent Bredt value (eta 0.9: gap 16 -> 11 -> 1.7 pp; eta 0.875: 10 -> 7 -> 2 pp). So the
+  outboard GJ "deficit" of N20 is largely **unconverged extraction**, not physics and not the yaml. (ii) **Outboard of
+  eta ~0.925 the extraction does not converge** -- it scatters more as the mesh refines (+2.9, -36.9 %): the stations sit
+  inside the load-introduction zone of the tip torque (the St-Venant end effect decays over about one section depth,
+  which near the tip is of the order of the remaining span), so the static-torsion reading there is ill-posed whatever
+  the mesh. Those stations are not evidence; the asserted S-1 band stops at 0.85 and is unaffected. (iii) At eta
+  0.75-0.80 a **stable 4-5 pp gap** to Bredt remains at all three meshes: not resolution; candidate the all-node fit
+  distortion bias (T23 running) or Bredt's own single-wall limits.
+- L31 (2026-11-24, **T23 RESULT + section-solver cross-check**, SLURM 11758410, N20; `logs/chord_scaled/w1/metrics.txt`)
+  * All-node vs box-node fit (caps + webs; same solves), each vs the thin-wall integral of the same section, mean over
+    0.2-0.85: **EI_flap -3.97 -> -3.79 %** (no change: the -4 % flap under-read is NOT the distortion bias; hypothesis
+    rejected), EI_edge -9.01 -> -9.91 % (no change), **GJ -3.37 -> -0.50 %** (the all-node fit carries ~3 pp of
+    distortion bias in torsion; with the box fit our FE GJ agrees with the independent Bredt integral to 0.5 % on
+    average). Box GJ at eta 0.9 is +65 % (few box nodes inside the tip load-introduction zone, L30): not evidence.
+  * Independent section solvers on the same yaml (metrics.txt, GJ/deck): **eta 0.8: SONATA-2026 with its own TE
+    adhesive 0.957, SONATA without adhesive 0.815, solid 3D section (ccx) bonded 0.810, our Bredt ~0.77, our shell
+    (box fit) ~0.80.** The yaml defines `adhesive` only as a material (`IEA-15-240-RWT.yaml:1087`); **no blade layer uses
+    it**, so "with adhesive" is SONATA's own addition and the deck's (D1 as originally stated holds). Four methods that
+    model the yaml as written agree at ~0.80; the adhesive accounts for the rest. That is S13 satisfied for GJ at
+    eta <= 0.85: extraction checked against an analytic integral (box fit, 0.5 %), input difference identified and
+    cross-checked by three independent section models.
+  * The same file shows the section solvers do **not** agree with each other at the 5 % level elsewhere: eta 0.5 GJ
+    0.68 (SONATA no adhesive) / 0.90 (SONATA-2026) / 0.94 (solid) / 0.98 (SONATA-2021); EI_flap 0.88 (SONATA) vs 1.07
+    (solid); EI_edge at 0.8 is 0.81-0.85 in every model, adhesive or not -- so the edge deficit is not the adhesive.
+    These solvers cannot arbitrate EI to 5 %, and any C statement for EI has to carry that spread.
+  * Consequence for S-1: GJ must be read with the box fit (the all-node reading carries a measured ~3 pp harness bias).
+    The remaining S-1 GJ red with the box fit is estimated ~8.5 % over 0.2-0.85 (Bredt-vs-deck mean 8.0 % times the
+    -0.5 % box-vs-Bredt), concentrated at eta 0.6-0.85 and explained by the deck's adhesive. To be measured, not quoted.
+- L32 (2026-11-24, **IMPLEMENTATION ERROR FOUND AND FIXED in the S-1 EI extractor**, the case L24 asked to rule out)
+  * T25 (tools/l3v2_t25_ei_prismatic.py): the extractor on a **prismatic** rectangular tube (4 x 2 m, t 0.02 m, L 24 m,
+    isotropic, exact EI from the mid-surface strips) read EI_flap **-1 % at the root drifting to -100 % at the last
+    station**, EI_edge -5 % mean: a method bias, not a blade property.
+  * Cause: `SectionalExtractor._ei_tangent_frame` (`src/aeroelast/postprocess/sectional.py`) measured the moment arm
+    of the tip load to `tip_c = cen[-1]`, the centroid of the last **selected** station, while the load acts on the last
+    station of the **full** membership (`ei_from_static_response` loads `membership[sts[-1]]`). Any `stations=` subset
+    -- S-1 passes the 49 bay centres, which stop ~1.2 m short of the tip -- shortened every arm by that gap:
+    M_read/M_true = (L - d - z)/(L - z), worst near the tip, ~4 % mid-span on the blade. GJ has no arm (constant torque),
+    which is why it never showed this drift. The global-frame path (`M = load * (L - zs)` with L from all stations) was
+    already right.
+  * Fix: the arm is measured to the loaded station's centroid, taken before the selection (5 lines).
+  * Test, RED -> GREEN: `tests/software/test_ei_tangent_moment_arm.py` (station subset must not change the EI read at a
+    kept station; subset reading must recover the exact EI of the prismatic tube to 1 % in the clean window 6-14 m):
+    **2 failed on HEAD's sectional.py, 2 passed with the fix** (8.6 s / 9.0 s). Before the fix the subset read EI_flap
+    8.68e9 at z 3.38 m against 1.228e10 with all stations (-29 %); after it, flap is **+0.36 %** of exact from 4 to 15 m
+    and edge **+0.07 %** mean -- the method is right, only the arm was wrong.
+  * Physical end zones seen on the tube and kept out of the test window: the clamped root (+3.6 % at 0.4 m) and the
+    tip load-introduction zone (~1.5 flange widths, equal nodal forces bending the 4 m flanges out of plane).
+  * **Consequence: every EI number taken with `frame="tangent", stations=...` is biased low by the arm error**: S-1
+    EI_flap and EI_edge (groups 38 and earlier), the B and X+C split of L28, T18's predictions and T22's EI rows. The
+    production solvers and the FSI path do not use this extractor. Re-measured with the fix: S-1 N20 SLURM 11758419,
+    BeamDyn shell-sections variant 11758420. Shared-code tests (`test_box_kinematics.py`,
+    `test_s1_station_independence.py`, `test_sectional_tangent_frame.py`) + `check.sh quick` running (job-11).
+  * GJ with the box fit (L31) re-measured on N20 before this fix (SLURM 11758418): **S-1 GJ 12.01 -> 9.46 %**.
+- L33 (2026-11-24) Shared-code check after the L32 fix: `test_box_kinematics.py`, `test_s1_station_independence.py`,
+  `test_sectional_tangent_frame.py`, `test_ei_tangent_moment_arm.py` **22 passed** (105 s); `scripts/check.sh quick`
+  **OK** (ruff clean, 75 passed, 1 xfailed; logs/check/quick-20261124T112304.log). Committed alone as **334b69b**
+  `fix(sectional): measure the tangent-frame EI moment arm to the loaded tip station` (Risk item 3: shared extractor
+  whose EI numbers the validation store consumes).
+- L34 (2026-11-24, **re-measured with the fixed extractor**, SLURM 11758419 S-1 / 11758420 BeamDyn, N20)
+  * S-1 (mean |rel err| 0.2-0.85 vs the deck): **EI_flap 4.45 -> 5.03 %** (the arm bug had been hiding a flap red: the
+    shell is ~4.5 % stiffer than the deck in flap, ratio 1.045, and the low bias cancelled it), **EI_edge 8.87 ->
+    7.75 %** (ratio 0.945), GJ (box fit) 9.46 % (ratio 0.899), EA 7.02 % (no arm, unchanged; ratio 1.064), mass passes.
+  * BeamDyn decomposition, B = shell3D / BD(shell sections) - 1, X+C = BD(shell sections) / BD(deck) - 1:
+
+    | case | X+C tip | B tip | X+C node 56 | **B node 56** | total node 56 |
+    |---|---|---|---|---|---|
+    | LC1 gravity | -2.21 % | -2.61 % | -2.16 % | **-2.46 %** | -4.57 % |
+    | LC2 flap tip force | -2.40 % | +5.96 % | -2.62 % | **+0.84 %** | -1.81 % |
+    | LC3 edge tip force | +11.50 % | +0.38 % | +10.50 % | **-1.14 %** | +9.24 % |
+    | LC4 distributed | -3.59 % | -1.70 % | -3.65 % | **-0.98 %** | -4.59 % |
+
+    Readings: (i) **B fell from -4 % to within +-2.5 % at the interior station for every case**: a beam built from the
+    shell's own (now correctly extracted) sections reproduces the 3D shell, so the reduction to a beam is not where the
+    reds come from. (ii) The reds are now section-property differences carried by X+C, with the expected signs: the
+    shell is stiffer in flap (LC1/LC4 under-deflect, LC2 too) and softer edgewise (LC3 over-deflects +10.5 %).
+    (iii) The LC2 **tip** B of +6 % is the tip load-introduction zone (a 1 MN load into the razor tip; the shell gains
+    12.8 m between node 56 and the tip, the beam 9.5 m) -- the same reason the LC2 tip was never asserted. Tip values are
+    not evidence of the beam reduction; the station values are.
+  * S13 status for the static channels: A (extraction exact on a prismatic tube: flap +0.36 %, edge +0.07 %; GJ box vs
+    Bredt 0.5 %) and B (+-2.5 % at the station) measured; **X vs C not separable** without a SONATA 6x6 (none on disk;
+    and SONATA versions disagree among themselves by up to 30 pp on GJ at eta 0.5, L31).
+- L35 (2026-11-24, user, verbatim) "ok vamos a eso despues de pasar todos los arreglos al flujo de produccion. y re
+  comprobar todo lo corregido para evaluar si puede haber quedado algo fuera, por lo que quiero que reanalisses todo
+  nuevamente con una profundidad mayor. Luego cerramos cualquier nuevo hallazgo, cerramos lo faltante e incluimos todo en
+  L5". Phase 4 specs S17-S19 and tasks T26-T31 written from it.
+- L36 (2026-11-24, user, verbatim) "pero L5 lo vamos a lanzar en otra sesion". S17 (6) amended: L5 starts in a new session from a handoff written here.
+- L37 (2026-11-24, **T26 RESULT**, explorer mwussbk9-b-hq9d, read-only) Production twist path:
+  `BEMFSIParticipant._section_rotation` (`src/aeroelast/solvers/bem/fsi_participant.py:948-986`) is an **equal-weight,
+  all-node affine fit** (plain lstsq, antisymmetric part) over every node of the physical ring -- skin, TE panels, caps
+  and webs (`_find_strip_rings :930-946`, `physical_ring_labels`). It is an unweighted copy of
+  `section_contour.ring_section_rotation`; the twist enters the BEM at `_compute_deformed_geometry :836-838` when
+  `bem.deformed_twist` is true; the radius uses the mean strip displacement, not a fit. No other production consumer
+  (Rust `rotor_fsi.rs`, `fsi/*.py`, `ForceProjector`) fits a section rotation. **So the production twist is exposed to the
+  distortion bias of L31, structurally more than the all-node rigid fit (it also follows node density).** Recorded
+  comparisons of definitions exist only on the **2026-10 es 0.25 mesh** (C5 `core-torsion.md:113-131`; T19
+  `l3-closure.md:868-891`): chord vs production +0.46 % torque / +1.71 % thrust, box +0.25 % / +0.77 %, skin+web arc
+  -0.56 % / -1.10 %; tip strips erratic. Under rule 9 those numbers are **not comparable** with today's N20 evidence, and
+  `l3_torque_sensitivity.ring_rotations` finds the box by a name rule (SPAR/_SW) that v2 meshes do not have (their box
+  comes from `box_node_mask` -> `_v2_box_element_sets`), so its box definition would be empty on v2. No definition is
+  decided as physically right: `core-torsion.md:99-103` says the aerodynamic twist is the chord-line rotation and the
+  beam-equivalent twist is the box rotation. **Needed before the user can choose: the four definitions (equal-weight,
+  skin-arc, box, chord) measured on v2 N20 at rated, with torque/thrust per definition.**
+- L38 (2026-11-24, **T27 RESULT**, explorer mwussbl4-c-0a88, read-only) Production mesh configuration:
+  * **Trap found:** `BladeMesh`/`RotorMesh`/`BladeModel` default to chord-scaled N20 AR 1 when no sizing is given
+    (`core/config.py:316,338`, `core/mesh/generators.py:1073,1163-1165`), but a YAML with `type: GmshBladeMesh` and no
+    sizing keys builds a **uniform 0.25 m** mesh: `runner.py:764` and `cli/run_bem_fsi.py:294` pass
+    `element_size=params.get("element_size", 0.25)` and `GmshBladeMesh.__init__` defaults `element_size=0.25`,
+    `chord_divisions=None` (`gmsh_blade.py:225-236`). Same mesher, two defaults, chosen by which key names the generator
+    -- the production twin of the test-side trap of L9.
+  * No `V2_BLADE_*` or sizing environment variable is read in `src/`; the L5 cases (`cases/l5_oneway_rated/*`,
+    `cases/l5_twoway_rated/*`, solid and fluid, smoke included) set chord-scaled N20 AR 1 explicitly and agree.
+  * Element-size 0.25 cases (not N20): ab_test, frontiersin_2025_yaw*, ch6_prepared_cases, yaw smoke, parked_v50,
+    convergence_b1_b2 fluid files (paired with N20 solids). None >= 0.3; the registry (`scripts/mesh-size-debt.txt`) holds
+    no production case. Stale comments "element_size = 0.5 m" in three `*_h_coarse.yaml` headers that set N20.
+  * **Production logs no mesh identity** (runner prints node/element counts only, `runner.py:194, 535-568`); cheapest
+    place: `GmshBladeMesh.generate` / `_arrays` (`gmsh_blade.py:254-260`), where the resolved sizing is known.
+  * **Convergence evidence for what L5 reports** (`odd/tasks/gmsh-chord-scaled-mesh.md`, N10-N40): modal, S-2 ring
+    means, LC3, S-7 and rated flap deflection converged from N15-N20 (< 0.3-0.4 %); rated twist r <= 90 m +-0.03 deg;
+    r 97-107 m ~1.5 % (above the 1 % criterion); **tip twist r >= 110 m not converged and not well defined** (ring
+    merging below N40); **no N-sequence for absolute rated torque, power or thrust**. Under rule 9 the L5 quantities need
+    that sequence before they are evidence.
+- L39 (2026-11-24, **T29 RESULT**, explorer mwussbmz-e-r759, read-only) Same patterns elsewhere:
+  * Moment arm: `_ei_tangent_frame` is the only extractor with an arm; the global-frame path, GJ and EA have none. Every
+    caller passing `stations=` to the tangent path was biased before 334b69b; **production: none**. Store rows affected:
+    **only group 38**, rows `s1_sectional_edgewise_ei` and `s1_sectional_flapwise_ei` (and their pending twins in
+    `docs/validation/_pending/63-v2_blade_sectional_distribution/`). Documents quoting the biased EI as evidence:
+    this file (R3, L18, L21, L23, L28, L29 -- L32/L34 carry the fixed values), `l3-outboard-section-stiffness.md`
+    (:10, :164, :183, :201, :205), `thesis-validation-plan.md:22,44-46`, and older tasks (l3-closure, beamdyn-arbiter-
+    midsurface, blade-input-audit, gmsh-official-mesher L-S86). The L31 all-vs-box EI comparison used the same arm for
+    both fits, so its *difference* (-3.97 vs -3.79 %) is not affected; its absolute values are.
+  * Nearest-value mode matching, **still present**: `tests/test_iea15mw_sx_campbell_cross.py:56-60,66,77` (`_match`:
+    nearest MBC3 frequency at the same rpm, then asserted) and `tools/v02_modal_convergence.py:46` (the old V-02 logic;
+    it produced the 1.4866/1.5452/1.5539 Hz "convergence" quoted in the V-02 2F docstring, now known to be a wrong mode).
+  * All-node rigid fits: `section_twists_deg` default `all` in ~10 tools; production twist is the equal-weight ring
+    fit (L37). Two references: only the printed xlsx cross-check remains in V-03; the v1 file
+    `test_blade_iea15mw_validation.py:15,107-113` quotes 65 250 kg from TP-75698 (v1.0), assertion status unread.
+- L40 (2026-11-24, submitted) Rule-9 convergence of the rated loads L5 will report: `tools/l3_w6_run.py base` with
+  `W6_N` 15/20/30 (SLURM 11758436/37/38); twist definitions a/b/c/d on v2 N20 with the BEM loads per definition
+  (`tools/l3v2_t30_twist_definitions.py`, SLURM 11758439) for the production twist decision.
+- L41 (2026-11-24, **T30a production fix: no silent mesh, and the mesh is logged**) The trap of L38 is closed in
+  production. New `aeroelast.core.mesh.gmsh_blade.gmsh_blade_from_config(yaml_file, params, default_skin)`: a YAML
+  `GmshBladeMesh` block **must state `element_size` or `chord_divisions`** (ValueError citing rule 9 otherwise); the
+  two production entry points (`FSIRunner._gmsh_blade_generator`, `cli/run_bem_fsi._build_mesh`) call it instead of
+  injecting `element_size=0.25`, each keeping its surface default (runner `_blade_skin_reference` -> mid, BEM-FSI ->
+  oml); the duplicate `_gmsh_sizing_kwargs` / `_GMSH_SIZING_KEYS` of `run_bem_fsi.py` are removed. `GmshBladeMesh.describe()`
+  renders the resolved configuration and **`generate()` logs it with the node and element counts** (rule 9 traceability
+  in production; there was none). Blast radius checked before the change: **155 YAMLs use GmshBladeMesh, 0 omit the
+  sizing**, so no case changes behaviour. Test RED -> GREEN: `tests/software/test_gmsh_blade_from_config.py` (collection
+  error on HEAD, 5 passed with the fix: refusal, uniform, chord-scaled, skin precedence, the logged line). Entry-point
+  tests + quick gate running (job-14).
+- L42 (2026-11-24, **T28 RESULT**, explorer mwussblz-d-j66j, adversarial re-audit of today's changes) Verdicts:
+  * **Correction of my own number (L19):** the tip-ring normal [0.00096, -0.09805, 0.99518] is **5.6 deg** off the global
+    z axis (arccos 0.99518), not 9.8 deg -- 0.098 is a sine. The torque fraction lost to bending by the old global-z load
+    is 1 - cos 5.6 deg = **0.48 %**, not "~1.5 %". The repaired S-7 number (1.1513) is unaffected; the explanation of
+    why the old 8.60 % was low must not lean on the 9.8 deg figure.
+  * S-7 residual defects: (i) torque about the tip-ring normal but rotation read about global z with a constant-M
+    reference: the beam twist about z is int M (n.t)/GJ, so the reference over-states by up to 1 - n.t ~ 0.5 %;
+    (ii) `ring_profile` takes every physical ring (`min_nodes=1`) while the guards drop partial gmsh fragments
+    (`min_nodes=3`, web-edge-excluded weights); fragments at z 27.4-27.8 sit in the band; (iii) `_band_ratio` drops NaN
+    rings while the docstring says "never dropped".
+  * V-02: the docstrings and the 2F assertion message still call 2F a "converged ~6 % shell-vs-beam validity limit" --
+    false since L26 (the 6.33 % was a wrong mode).
+  * S-4: ElastoDyn asserted first hides the BeamDyn assertion when red; and the AGENTS.md S-4 anchor numbers
+    (-1.4 / -5.6 / -1.7 % vs ElastoDyn) are es 0.25 / OML, a different configuration from the v2 mid-surface N20 run.
+  * `l3v2_beamdyn.py`: the shell GJ ratio is taken against K55 but applied to the shear-centre GJ (~0.6 % at eta 0.5;
+    torsion channel only, no LC1-LC4 number moves). The shell EI is read about untwisted global axes while the deck's
+    lo/hi are principal (estimated < 1 % at eta >= 0.2).
+  * `l3v2_t1_gj_rings.py`: the Bredt column's bands were normalised by its own last station (eta 0.95), not the tip, so
+    its json band means are on shifted bands. **L6's table is unaffected**: its common-station means (8.00 / 5.69 /
+    13.48 %) were computed by eta from the per-station table, not from those bands.
+  * `l3v2_t18_section_to_response.py`: superseded by the BeamDyn decomposition (its MEASURED values predate the arm fix).
+  * `mesh_identity` omits min_band_elements / min_band_fraction / eta_bounds (two N20 meshes with different band rules
+    print alike but for the cache prefix).
+  * Correct as written: S-2 load distributions and tip metric; V-03/V-05 one mass reference; V-02 omega = 0 is truly
+    parked; the arm fix 334b69b in every caller; the B and X+C arithmetic of L28/L34 (recomputed to +-0.02 pp).
+  * Small and stated: LC4 integrates q over the projected z (117.0 m) where BeamDyn uses arc length (117.149 m), ~0.1 %.
+- L43 (2026-11-24, **T30 RESULT: twist definitions on v2 N20**, SLURM 11758439, rated one-way 10.59 m/s / 7.56 rpm /
+  pitch 0, deformed radius, production wall flow, 50 strips; `tools/l3v2_t30_twist_definitions.py`)
+
+  | definition | torque vs production | thrust vs production | twist r/R 0.5 / 0.7 / 0.85 / 0.95 / tip [deg] |
+  |---|---|---|---|
+  | a production (equal-weight, all ring nodes) | 0 | 0 | -0.079 / -0.674 / -3.070 / -4.416 / -3.267 |
+  | b chord line (LE-TE vector) | **+3.449 %** | **+7.011 %** | -0.030 / -0.550 / -1.407 / -2.805 / -4.770 |
+  | c box (caps + webs, `box_node_mask`) | +0.133 % | +1.485 % | -0.144 / -0.656 / -2.045 / -2.510 / -10.326 |
+  | d skin arc (guards' weighting) | -0.603 % | -0.860 % | -0.083 / -0.691 / -3.232 / -4.733 / -3.285 |
+
+  Rigid: torque 20.695 MN m, thrust 2.5255 MN. Readings: (i) inboard of r/R 0.7 all four agree within 0.12 deg;
+  (ii) **at r/R 0.85 they spread from -1.4 to -3.2 deg**, and that spread moves rated torque by up to **3.4 %** and
+  thrust by up to **7.0 %** -- far more than the 0.46 % / 1.71 % recorded for chord on the 2026-10 es 0.25 mesh (C5),
+  which under rule 9 was not comparable anyway; (iii) the three structural readings (a, c, d) agree within 0.74 % torque
+  / 2.3 % thrust; the chord line is the outlier because it follows the trailing edge, which deforms in its own plane
+  (a camber change the other three average out); (iv) the tip strip is not evidence in any definition (box -10.3 deg).
+  **This is the largest single open sensitivity of L5 and it is a definition, not a bug**: the BEM needs the rotation of
+  the airfoil's chord reference, and with a deforming section no ring fit is exactly that. User decision; recorded for
+  the L5 handoff.
+- L44 (2026-11-24, **rated loads, rule-9 sequence, partial**, SLURM 11758436/37; 11758438 N30 running) Deformed rated
+  one-way, production twist: N15 (23 070 nodes) torque 19.3858 MN m, thrust 2.21551 MN, tip flap 18.7386 m, tip twist
+  3.3587 deg; N20 (38 485) torque 19.3230 (**-0.32 %**), thrust 2.20726 (**-0.37 %**), flap 18.6846 (-0.29 %), twist
+  3.2675 deg (-2.7 %). Rigid identical. Torque, thrust and flap move < 0.4 % N15 -> N20; tip twist does not meet 1 %.
+- L45 (2026-11-24, **rated loads, rule-9 sequence, complete**, SLURM 11758438, `logs/l3v2/rated/base_n30.json`) N30
+  (83 953 nodes): torque 19.3696 MN m (**+0.24 %** from N20), thrust 2.21348 MN (**+0.28 %**), tip flap 18.6417 m
+  (-0.23 %), tip twist 2.2548 deg (**-31 %**). N15 -> N20 -> N30 is not monotone for torque and thrust (-0.32 %, +0.24 %):
+  scatter of +-0.3 %, inside the 1 % criterion, so **rated torque, thrust and flap tip are converged from N15** on the
+  chord-scaled mesh; **tip twist is not** (3.36 / 3.27 / 2.25 deg), consistent with L38 (tip rings merge below N40). The
+  r/R <= 0.9 strips agree within ~0.1 deg across N. Quick gate after T30a: 75 passed, 1 xfailed
+  (`logs/check/quick-20261124T114854.log`).
+- L46 (2026-11-24, **S-7 after the L42 repairs, found red**, `logs/l3v2/t32_S7_n{15,20,30}.out`, uncommitted test) With
+  rotation about the local tangent, tip torque about the ring normal and the reference M int (n.t)/GJ: N20 ratio
+  **1.177009** over 0.20-0.85 (32 rings, 0 NaN; legacy 0.30-0.90: 1.121724) -- up from 1.1513, while L42 bounded the
+  reference correction at ~0.5 %. **N15 and N30 crash** before the ratio (`IndexError: index -1 is out of bounds for
+  axis 0 with size 0`, traceback line 32 of each log). Both are open: the +2.3 pp move is unexplained and the
+  test is not usable across the N sequence.
+- L47 (2026-11-24, **S-7 decomposition measured**, `tools/l3v2_s7_decompose.py`, `logs/l3v2/s7_decompose_n{15,20}.{out,json}`,
+  one solve per N on the production strip rings, 16 reading combinations) Band 0.20-0.85, N20 (N15 within 0.17 pp):
+  * axis (tangent vs global z): **0.04 pp**; n.t reference on/off: **0.43 pp**; arc length ds = dz/t_z: **0.07 pp**;
+    per-ring vs z-trapezoid mean: **0.96 pp**. Every reading choice together moves the ratio < 1.5 pp: **the L42 repairs
+    did not cause a red, and none is a sign, frame or unit error.**
+  * Correction of L46: S-7 was already red before the repairs (1.1513 is 15 % against the 5 % bound). The 1.1513 ->
+    1.177 move is the ring set (397 physical rings, fragments included -> 50 production strip rings), i.e. how many rings
+    of each span region enter an unweighted mean; the legacy 0.30-0.90 band moved only +0.1 pp.
+  * The physics, per ring (tangent, n.t, dz): ratio ~1.07-1.08 at z/z_tip 0.5-0.6, rising to 1.11-1.18 at 0.7-0.9;
+    inboard of 0.3 the twist is < 5e-4 deg/kN m and the ratio reaches 1.3-2.3 (transition region, near-zero
+    denominator) -- the 0.20 band edge puts that region into the asserted mean. **The red is the shell-vs-BeamDyn
+    torsional stiffness gap already found by T1 (L6: 8-13 %), not a harness defect.**
+  * Test repaired (uncommitted): beam query clamped at z = 0 (the N15/N30 IndexError, the L19 regression) and the arc
+    factor 1/t_z; the asserted per-ring mean and the band are **not** changed. Re-run: N20 login node, N15 SLURM 11758479,
+    N30 SLURM 11758480 (`logs/l3v2/t47_S7_n*.out`).
+- L48 (2026-11-24, **independent verification of e5a300e (Risk item 3)**, gentle-ai-verify mwutwmde-2-pcqv) Callers,
+  surface defaults, key forwarding (probe: identical constructor attributes over 8 param sets; `eta_bounds` is now also
+  forwarded, an addition) and blast radius (155 YAMLs / 155 blocks / 0 without sizing) **pass**. **Fail: six existing
+  tests went red** (four spies patched `runner.GmshBladeMesh`, which the runner no longer builds; two locked in the
+  removed 0.25 default), green at e5a300e^. Fixed in c685f89 (patch target moved to `gmsh_blade`; the two tests are now
+  refusal tests): 20 passed over the entry-point tests. Follow-up, not changed: `core/config.py:327`
+  `GmshBladeMeshParams.element_size = 0.25` still advertises the default (typed params, not on the runner path).
+- L49 (2026-11-24, **S-7 repaired test, N sequence**, `logs/l3v2/t47_S7_n{15,20,30}.out`; N15 SLURM 11758479, N20 login
+  node, N30 SLURM 11758497 with `--ntasks=8` -- two N30 attempts with `--ntasks=1` were OOM-killed at ~1 min 45 s on
+  sequana_cpu and on sequana_cpu_bigmem; the N30 S-7 solve peaks at 8.6 GB RSS, which needs the memory of 8 CPUs)
+  Ratio over 0.20-0.85 (32 rings, 0 NaN): N15 **1.177725**, N20 **1.176294**, N30 **1.176409**; legacy 0.30-0.90:
+  N20 1.120772, N30 1.119876. The IndexError is gone at every N and **the S-7 number is converged in N (0.12 pp)**. It
+  stays red against the 5 % bound: the shell is 7-18 % softer in torsion than the BeamDyn K55 along the span (L47).
+  Whether the bound or the band is the right contract is an accuracy question for the closure, not a harness defect.
+- L50 (2026-11-24, **reconciliation**, explorer mwuv5cyh-3-c5m6) Task tables brought in line with the Log; the
+  uncommitted harness work of T11-T30 committed in work units 282c854, 7a0b62d, e56a5ac, d8aa92f, d782812, 2515954.
+  **Open for T31**, in order: (1) L42 residuals not yet fixed -- V-02 docstrings/2F message still say "converged ~6 %
+  limit"; S-4 asserts ElastoDyn before BeamDyn; AGENTS.md S-4 anchor numbers are es 0.25 / OML; S-7 `_band_ratio`
+  docstring says NaN rings are never dropped; `mesh_identity` omits min_band_* / eta_bounds; `config.py:327` default
+  0.25 (L48); (2) nearest-frequency matching still in `tests/test_iea15mw_sx_campbell_cross.py:56-77` (L39);
+  (3) CalculiX N20 parity (S13 A); (4) SONATA 6x6 to split X from C, or record the gap (L34); (5) store groups 38 and
+  40 plus S-7/S-2 re-measured by group, no `--write` over a moved residual (T17); (6) closure text and the documents
+  quoting the biased EI (L39); (7) L5 handoff: rated torque/thrust/flap converged from N15 (L45), tip twist not; the
+  twist definition (L43) is the user's decision.
