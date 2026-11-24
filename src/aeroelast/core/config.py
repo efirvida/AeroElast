@@ -324,7 +324,10 @@ class GmshBladeMeshParams:
     """Parameters for the GmshBladeMesh generator (gmsh skin mesher, single blade)."""
 
     yaml_file: str  # Path to blade YAML definition (WindIO format)
-    element_size: float = 0.25
+    # No default sizing: the YAML block states element_size or chord_divisions, or gmsh_blade_from_config refuses it
+    # (AGENTS.md rule 9; odd/tasks/l3-v2-closure.md L41, L48).
+    element_size: Optional[float] = None
+    chord_divisions: Optional[int] = None
     skin_reference: str = "mid"  # "mid" | "oml"
 
 
