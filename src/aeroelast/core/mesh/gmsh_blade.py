@@ -303,6 +303,8 @@ def gmsh_blade_from_config(yaml_file, params: Dict[str, Any], default_skin: str)
     silent defaults (odd/tasks/l3-v2-closure.md L38).  A mesh is a physical choice, so it is stated or the run stops.
     ``default_skin`` is the entry point's surface when the block does not name one.
     """
+    # a key left blank in the YAML (``element_size:``) loads as None: that states no sizing either (review R3-001)
+    params = {k: v for k, v in params.items() if not (k in ("element_size", "chord_divisions") and v is None)}
     if "element_size" not in params and "chord_divisions" not in params:
         raise ValueError("GmshBladeMesh: state the mesh sizing in the generator block (element_size or chord_divisions); "
                          "a physical analysis runs on a mesh demonstrated converged for what it reports (AGENTS.md rule 9)")

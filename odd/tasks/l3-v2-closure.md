@@ -35,11 +35,11 @@ re-closes L3 on the current pipeline in one working day, so L5 (FSI) can start. 
 | id | S | route | budget | status | commit |
 |---|---|---|---|---|---|
 | T0 | S3 | inline | 30 min | done (L3) |  |
-| T1 | S3 R1, S4 | inline script, SLURM 11758265/66 | 2 h | done (L6, L30, L31) | 2515954 |
+| T1 | S3 R1, S4 | inline script, SLURM 11758265/66 | 2 h | done (L6, L30, L31) | e74bb9e |
 | T2 | S3 R1-R4, S4 | SLURM 11758267 (calibrate+base) -> 68 V1, 69 V2 | 1 h | done (L8, L10, L11) |  |
 | T3 | S3 R4 | inline | 30 min | done (L12, L25) |  |
 | T4 | S3 R5 | inline | 20 min | done (L4; corrected by L26) |  |
-| T5 | S3 R6 | SLURM 11758270 (S-2 tip class) | 30 min | done (L5, L7) | 2515954 |
+| T5 | S3 R6 | SLURM 11758270 (S-2 tip class) | 30 min | done (L5, L7) | e74bb9e |
 | T6 | S3, S4, S5 | user decision | 15 min | superseded (L24, S13) |  |
 | T7 | S1 | inline | 1 h | open (closure text) |  |
 | T8 | S1 | inline | 30 min | superseded (L5 handoff, L36) |  |
@@ -163,12 +163,12 @@ Present the R1-R6 table with: residual at HEAD, cause, cross-check, sensitivity 
 
 | id | S | route | status | commit |
 |---|---|---|---|---|
-| T11 | S8 | inline (shared surface) | done (L17) | 282c854 |
-| T12 | S10 | writer | done (L17) | 282c854 |
-| T13 | S9 | writer | done (L17, L47, L49) | 7a0b62d |
-| T14 | S12 | writer | done (L17, L26) | e56a5ac |
-| T15 | S11 | writer | done (L17) | d8aa92f |
-| T16 | S7, S10 | inline + SLURM | done (L18-L20, L26, L44, L45, L49) | d782812 |
+| T11 | S8 | inline (shared surface) | done (L17) | d7dfa7c |
+| T12 | S10 | writer | done (L17) | d7dfa7c |
+| T13 | S9 | writer | done (L17, L47, L49) | 2d72106 |
+| T14 | S12 | writer | done (L17, L26) | e25c8f2 |
+| T15 | S11 | writer | done (L17) | afd2759 |
+| T16 | S7, S10 | inline + SLURM | done (L18-L20, L26, L44, L45, L49) | f2c738e |
 | T17 | S7-S12 | store re-measure + closure | open (store + closure) |  |
 
 ### T11 -- mesh identity in every v2 validation (S8)
@@ -229,9 +229,9 @@ limitations D1/D2/EA/V-02 into the store, `check` at 0 errors, then L5 opens.
 
 | id | S | route | status | commit |
 |---|---|---|---|---|
-| T19 | S14 | writer (sections) | partial (L27, L28, L34; X vs C needs SONATA 6x6) | d782812 |
-| T20 | S15 | writer (BeamDyn writer + gate + runs) | done (L27, L28, L34) | d782812 |
-| T21 | S16 | inline, after T19+T20 | partial (B and X+C only, L34) | d782812 |
+| T19 | S14 | writer (sections) | partial (L27, L28, L34; X vs C needs SONATA 6x6) | f2c738e |
+| T20 | S15 | writer (BeamDyn writer + gate + runs) | done (L27, L28, L34) | f2c738e |
+| T21 | S16 | inline, after T19+T20 | partial (B and X+C only, L34) | f2c738e |
 
 ## Specs, phase 4 (user decision 2026-11-24, verbatim: "ok vamos a eso despues de pasar todos los arreglos al flujo de
 ## produccion. y re comprobar todo lo corregido para evaluar si puede haber quedado algo fuera, por lo que quiero que
@@ -261,7 +261,7 @@ limitations D1/D2/EA/V-02 into the store, `check` at 0 errors, then L5 opens.
 | T27 | S18, S19 | explore: production mesh configuration of every entry point (rule 9) | done (L38) |  |
 | T28 | S19 | explore: adversarial re-audit of T11-T25 (tests, tools, BeamDyn substitution) | done (L42) |  |
 | T29 | S18, S19 | explore: same bug patterns elsewhere + store rows built on the biased extractor | done (L39) |  |
-| T30 | S17 | inline: carry the production fixes (after T26-T29 and the user's twist-definition decision) | T30a done (L41, L48); twist definition awaiting user (L43) | e5a300e, c685f89, d782812 |
+| T30 | S17 | inline: carry the production fixes (after T26-T29 and the user's twist-definition decision) | T30a done (L41, L48); twist definition awaiting user (L43) | e5a300e, c685f89, f2c738e |
 | T31 | S17 | inline + SLURM: re-check, CalculiX N20 parity, store, closure, L5 | open |  |
 
 ## Log
@@ -922,7 +922,7 @@ limitations D1/D2/EA/V-02 into the store, `check` at 0 errors, then L5 opens.
   stays red against the 5 % bound: the shell is 7-18 % softer in torsion than the BeamDyn K55 along the span (L47).
   Whether the bound or the band is the right contract is an accuracy question for the closure, not a harness defect.
 - L50 (2026-11-24, **reconciliation**, explorer mwuv5cyh-3-c5m6) Task tables brought in line with the Log; the
-  uncommitted harness work of T11-T30 committed in work units 282c854, 7a0b62d, e56a5ac, d8aa92f, d782812, 2515954.
+  uncommitted harness work of T11-T30 committed in work units d7dfa7c, 2d72106, e25c8f2, afd2759, f2c738e, e74bb9e.
   **Open for T31**, in order: (1) L42 residuals not yet fixed -- V-02 docstrings/2F message still say "converged ~6 %
   limit"; S-4 asserts ElastoDyn before BeamDyn; AGENTS.md S-4 anchor numbers are es 0.25 / OML; S-7 `_band_ratio`
   docstring says NaN rings are never dropped; `mesh_identity` omits min_band_* / eta_bounds; `config.py:327` default
@@ -945,3 +945,58 @@ limitations D1/D2/EA/V-02 into the store, `check` at 0 errors, then L5 opens.
   contract (bound/band, or a documented reference limitation) is the closure decision S-7 was waiting for.
 - L53 (2026-11-24) T17 store re-measure of groups 38 and 40 delegated (worker mwuvgzt2-5-d5ek, timed out while waiting);
   its SLURM jobs 11758523 (t17_g38) and 11758524 (t17_g40) are running.
+- L54 (2026-11-24) T17 jobs 11758523 / 11758524 (`logs/l3v2/t17_store.sbatch`, `regression --group G --json`, no scope)
+  **timed out at 2 h with empty json and empty stderr**, although the S-1 file runs in 3 min (11758419) and the S-4
+  set in 32 min (11758451); g40 also printed `git: command not found` (no `scripts/aeroenv.sh` around git). Nothing
+  written to the store. Re-running group 38 with `--scope` on the login node (900 s timeout) to see whether the hang
+  is the tool or the group's default scope.
+- L55 (2026-11-24) Native review (RDD on): assess over 334b69b..HEAD = 28 paths / 2761 lines, review due (high, the
+  BEM-FSI CLI process boundary). START with lenses risk + reliability stopped at preflight with
+  `lens_context_budget_exceeded` (no authority created). The provider requires smaller candidates; a committed-only
+  review covers base..HEAD, so the production units (e5a300e, c685f89, f75e6fb) cannot be reviewed alone without
+  rewriting history. Independent gentle-ai-verify already covered e5a300e (L48). Human decision.
+- L56 (2026-11-24, user, verbatim) "puedes reordenar la rama si quieres. Una cosa creo que en la ultima revision
+  encontraste nuevos problemas de implementacion y los corregiste lo cual mejoro un poco mas la respuesta fisica. Aun
+  asi creo que si encontraste estos problemas, ahora que estan corregidos deberias hacer una nueva revision profunda.
+  Hay que dejar todo fisicamente conssitente y confiable para poder ir al FSI de lo contrario cuando combinemos dos
+  modelos fisicos diferentes diferentes con posibles errores de interpolacion no vamos a saber donde estan los
+  problemas". Branch reordered (only unpushed commits after origin 3f637b9): the production slice is now 334b69b,
+  e5a300e, c685f89, f75e6fb (was c05f540); later hashes rewritten in this file. Phase 5 specs S20-S22 and tasks T32-T36.
+- L57 (2026-11-24, **T17 group 38, scoped**, login node 5 min, `regression --group 38 --scope
+  tests/validation/blade/v2/test_v2_iea15mw_s1_sectional.py`, N20, `logs/l3v2/t17_g38_login.out`) 5 rows CHANGED, source
+  digest unchanged, **not written**: edgewise EI 8.5733 -> 7.7531 % (arm fix 334b69b), flapwise EI 4.8803 -> 5.0264 %,
+  mass 3.428 -> 3.9696 %, GJ 12.5776 -> 9.4567 %, EA 7.0049 -> 7.0168 %. The 2 h timeout of L54 is the unscoped group
+  (default scope = all the group's source files), not the tool. Every moved row needs its cause named before a write
+  (mass +0.54 pp and GJ -3.12 pp are not explained by the arm fix, which touches EI only).
+
+## Specs, phase 5 (L56)
+
+- S20 (goal, from the request): before FSI, everything the structural side hands to the coupling must be physically
+  consistent and trustworthy, so that a discrepancy in the coupled model can be located; "combinemos dos modelos
+  fisicos diferentes ... con posibles errores de interpolacion".
+- S21 (deep re-review): a new adversarial, read-only review of the state **after** today's fixes, by area, path:line
+  evidence, every claim checked against code and numbers; a finding states its measured or bounded effect. Areas:
+  (a) the structural validation harness and its references (S-1..S-7, V-02/03/05) as it stands now; (b) the production
+  quantities the coupling exchanges -- section kinematics read from the shell (twist, displacement, deformed radius),
+  loads written onto the shell (force projection, moments, root reaction), frames and signs; (c) the interpolation /
+  mapping between BEM strips and shell rings in both directions (conservation of force and moment, consistency of
+  the station sets, ring/strip mismatch, tip and root ends); (d) the store rows and documents that quote numbers.
+- S22 (close): every new finding is fixed or recorded with its effect before L5; moved store rows are written only
+  with a named cause; the native review covers the production slice (334b69b..f75e6fb) as its own candidate.
+
+## Tasks, phase 5
+
+| id | S | route | status | commit |
+|---|---|---|---|---|
+| T32 | S22 | native review of the production slice in worktree `.worktrees/review-prod` (f75e6fb) | done (L58) | review-83050aa0bb0268e1 |
+| T33 | S21 a, d | explore: harness + references + store/doc numbers after the fixes | pending | |
+| T34 | S21 b | explore: production section kinematics and loads, frames, signs | pending | |
+| T35 | S21 c | explore: BEM strip <-> shell ring mapping, conservation, ends | pending | |
+| T36 | S22 | inline: fix or record each finding; T17 store writes with named causes; L5 handoff | pending | |
+- L58 (2026-11-24, **T32 native review of the production slice: approved**, lineage review-83050aa0bb0268e1, worktree
+  `.worktrees/review-prod` at f75e6fb, base 3f637b9, lenses risk + reliability, 10 files / +299 -38; authority burned by
+  the acknowledgement) Three non-blocking findings, handled: R3-001 a blank `element_size:` / `chord_divisions:` (None)
+  passed the refusal and was forwarded as None -- fixed (None counts as absent), RED 4 failed -> GREEN; R3-002
+  `eta_bounds` is now forwarded where the entry points used to drop it -- no tracked YAML sets it (git grep), so no
+  case changes, pinned by a test; R3-003 the log test used a stand-in mesh -- `MeshModel.node_count` / `elements_count`
+  are properties (`core/mesh/model.py:879,884`), pinned. 15 passed (from_config + runner entry tests).

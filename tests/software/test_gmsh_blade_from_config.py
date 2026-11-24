@@ -54,3 +54,29 @@ def test_generate_logs_the_resolved_configuration(monkeypatch, caplog):
         gen.generate()
     assert ("GmshBladeMesh yaml=blade.yaml sizing=chord-scaled chord_divisions=20 span_aspect=1 min_band_elements=2 "
             "min_band_fraction=1 skin_reference=mid eta_bounds=(0.0, 1.0) -> nodes=38485 elements=39648") in caplog.text
+
+
+@pytest.mark.parametrize("params", [{"element_size": None}, {"chord_divisions": None},
+                                    {"element_size": None, "chord_divisions": None}])
+def test_a_blank_sizing_key_is_refused_like_a_missing_one(params):
+    """``element_size:`` left blank loads as None; it states no sizing (native review R3-001)."""
+    with pytest.raises(ValueError, match="element_size or chord_divisions"):
+        gmsh_blade_from_config(YAML, params, default_skin="mid")
+
+
+def test_a_blank_key_beside_a_stated_sizing_keeps_the_stated_one():
+    gen = gmsh_blade_from_config(YAML, {"element_size": None, "chord_divisions": 20}, default_skin="mid")
+    assert gen.chord_divisions == 20 and gen.element_size is not None
+
+
+def test_eta_bounds_reach_the_generator_as_a_tuple():
+    """Forwarded since e5a300e (before, the entry points dropped it silently; no tracked case YAML sets it, R3-002)."""
+    gen = gmsh_blade_from_config(YAML, {"chord_divisions": 20, "eta_bounds": [0.1, 0.9]}, default_skin="mid")
+    assert gen.eta_bounds == (0.1, 0.9)
+
+
+def test_the_real_mesh_model_exposes_the_counts_the_log_line_reads():
+    """``generate()`` logs ``node_count`` / ``elements_count`` of the MeshModel; the logging test uses a stand-in (R3-003)."""
+    from aeroelast.core.mesh.model import MeshModel
+
+    assert isinstance(MeshModel.node_count, property) and isinstance(MeshModel.elements_count, property)
