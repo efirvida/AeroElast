@@ -40,7 +40,8 @@ class _SpyGmsh:
 @pytest.fixture
 def spy(monkeypatch):
     _SpyGmsh.calls = []
-    monkeypatch.setattr("aeroelast.solvers.fsi.runner.GmshBladeMesh", _SpyGmsh)
+    # the runner builds through gmsh_blade_from_config (rule 9), which constructs the class from its own module
+    monkeypatch.setattr("aeroelast.core.mesh.gmsh_blade.GmshBladeMesh", _SpyGmsh)
     return _SpyGmsh
 
 

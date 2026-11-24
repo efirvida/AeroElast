@@ -115,10 +115,11 @@ def _cli_kwargs(monkeypatch, tmp_path, params):
 def _runner_kwargs(monkeypatch, params):
     from types import SimpleNamespace
 
+    import aeroelast.core.mesh.gmsh_blade as gb
     import aeroelast.solvers.fsi.runner as runner
 
     _StubGmsh.calls = []
-    monkeypatch.setattr(runner, "GmshBladeMesh", _StubGmsh)
+    monkeypatch.setattr(gb, "GmshBladeMesh", _StubGmsh)  # the runner builds through gmsh_blade_from_config
     runner.FSIRunner._gmsh_blade_generator(SimpleNamespace(config_path=None), params)
     assert len(_StubGmsh.calls) == 1
     return _StubGmsh.calls[0]
@@ -142,11 +143,26 @@ def test_runner_forwards_chord_sizing_keys_to_gmsh_blade_mesh(monkeypatch):
     assert kw["min_band_fraction"] == 1.0
 
 
-def test_cli_without_chord_keys_keeps_the_previous_kwargs(monkeypatch, tmp_path):
-    kw = _cli_kwargs(monkeypatch, tmp_path, {"yaml_file": "/abs/blade.yaml"})
-    assert kw == {"yaml_file": "/abs/blade.yaml", "element_size": 0.25, "skin_reference": "oml"}
+def test_cli_without_sizing_is_refused_not_defaulted(monkeypatch, tmp_path):
+    """A block with no sizing used to get a silent element_size 0.25; now it stops (AGENTS.md rule 9, l3-v2-closure L41)."""
+    import aeroelast.core.mesh.gmsh_blade as gb
+
+    _StubGmsh.calls = []
+    monkeypatch.setattr(gb, "GmshBladeMesh", _StubGmsh)
+    cfg = {"mesh": {"source": "generator", "generator": {"type": "GmshBladeMesh", "params": {"yaml_file": "/abs/blade.yaml"}}}}
+    with pytest.raises(ValueError, match="element_size or chord_divisions"):
+        _build_mesh(cfg, tmp_path / "case.yaml")
+    assert _StubGmsh.calls == []
 
 
-def test_runner_without_chord_keys_keeps_the_previous_kwargs(monkeypatch):
-    kw = _runner_kwargs(monkeypatch, {"yaml_file": "/abs/blade.yaml"})
-    assert kw == {"yaml_file": "/abs/blade.yaml", "element_size": 0.25, "skin_reference": "mid"}
+def test_runner_without_sizing_is_refused_not_defaulted(monkeypatch):
+    from types import SimpleNamespace
+
+    import aeroelast.core.mesh.gmsh_blade as gb
+    import aeroelast.solvers.fsi.runner as runner
+
+    _StubGmsh.calls = []
+    monkeypatch.setattr(gb, "GmshBladeMesh", _StubGmsh)
+    with pytest.raises(ValueError, match="element_size or chord_divisions"):
+        runner.FSIRunner._gmsh_blade_generator(SimpleNamespace(config_path=None), {"yaml_file": "/abs/blade.yaml"})
+    assert _StubGmsh.calls == []
