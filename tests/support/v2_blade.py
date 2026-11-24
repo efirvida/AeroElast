@@ -379,7 +379,27 @@ def mesh_from_raw(raw: dict, skin_reference: str = "mid"):
         "cache_key": str(raw["key"]), "n_nodes": len(x), "n_elements": len(elements),
         "n_sections": len(layup_names), "skin_reference": skin_reference,
     }
+    mesh.v2_info.update(raw.get("sizing") or {})
     return mesh, properties
+
+
+def mesh_identity(mesh) -> str:
+    """One line naming the mesh a validation actually built, and the ``V2_BLADE_*`` overrides in force.
+
+    AGENTS.md rule 9 (a physical analysis runs on a mesh demonstrated converged for the quantity it reports) needs every
+    reported number to name its mesh; a number that cannot be traced to a configuration is not evidence.  See
+    ``odd/tasks/l3-v2-closure.md`` S8: the v2 anchors were measured for weeks on a mesh nobody intended because the
+    configuration was never printed.
+    """
+    info = dict(getattr(mesh, "v2_info", {}) or {})
+    env = {k: v for k, v in sorted(os.environ.items()) if k.startswith("V2_BLADE_")}
+    sizing = (f"chord N={info['chord_divisions']:g} AR={info.get('span_aspect', 1.0):g} "
+              f"min_band={info.get('min_band_elements')}/{info.get('min_band_fraction')}"
+              if info.get("chord_divisions") else f"element_size={info.get('element_size')}")
+    sizing += f" eta={tuple(info.get('eta_bounds', (0.0, 1.0)))}"
+    return (f"v2 mesh: mesher={info.get('mesher', 'gmsh')} {sizing} skin={info.get('skin_reference')} "
+            f"nodes={info.get('n_nodes')} elements={info.get('n_elements')} sections={info.get('n_sections')} "
+            f"cache={info.get('cache_key', '?')[:16]} env={env or 'none'}")
 
 
 def build_v2_blade(element_size=0.25, collapse_ratio=None, skin_reference="mid", *, eta_bounds=(0.0, 1.0),
@@ -394,6 +414,13 @@ def build_v2_blade(element_size=0.25, collapse_ratio=None, skin_reference="mid",
     raw = load_raw(element_size, collapse_ratio, eta_bounds, yaml_file=yaml_file, min_strip_m=min_strip_m, mesher=mesher,
                    es_range=es_range, chord_divisions=chord_divisions, span_aspect=span_aspect,
                    min_band_elements=min_band_elements, min_band_fraction=min_band_fraction)
+    # the resolved sizing, so ``mesh_identity`` can name the mesh that was really built (S8, l3-v2-closure.md)
+    raw["sizing"] = {
+        "mesher": _resolve_mesher(mesher), "element_size": _resolve_element_size(element_size),
+        "chord_divisions": _resolve_chord_divisions(chord_divisions), "span_aspect": span_aspect,
+        "eta_bounds": tuple(eta_bounds), "collapse_ratio": _resolve_collapse(collapse_ratio),
+        "min_band_elements": min_band_elements, "min_band_fraction": min_band_fraction,
+    }
     memo_key = (raw["key"], skin_reference)
     if memo_key not in _BUILT:
         _BUILT[memo_key] = mesh_from_raw(raw, skin_reference)

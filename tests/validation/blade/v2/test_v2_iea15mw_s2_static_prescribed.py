@@ -1,11 +1,26 @@
 """S-2 on the windIO v2 blade: static prescribed loads vs OpenFAST BeamDyn p60 (v2 counterpart of group 39).
 
-Same cases (LC1 gravity, LC2/LC3 1 MN tip, LC4 5 kN/m distributed), same load definitions
-(``run_s2_static_cases.run_shell_case``: tip ``equal``/``arc``, LC4 ``equal``/``area``, 60 slices), same BeamDyn
-p60 references (tip uy/ux, interior station nodes of tests/IEA15MW/bd_static), same metrics, same tolerance
-(K3 = 5 %, the L3 ceiling) and the same predeclared station rule as ``tests/test_iea15mw_s2_static_prescribed.py``
-(official blade only; there is no UTD input on the v2 side).  Only the mesh differs:
-``build_v2_blade(0.25, skin_reference="mid")`` instead of ``BladeMesh(...).generate(renumber="rcm")``.
+Cases: LC1 gravity, LC2/LC3 1 MN tip force, LC4 5 kN/m distributed, against the OpenFAST BeamDyn p60 references
+(tip uy/ux and interior station nodes of tests/IEA15MW/bd_static, official v1.1 deck, linear vs linear), tolerance
+K3 = 5 % (the L3 ceiling), official blade only (there is no UTD input on the v2 side).
+
+**Configuration, stated because rule 9 of AGENTS.md requires it** (``odd/tasks/l3-v2-closure.md`` S8, S10, Log L16):
+
+* **One load distribution per physical case**, used identically by the tip and the station test: ``arc`` for the 1 MN
+  tip force (it is applied over the tip ring's arc) and ``area`` for the 5 kN/m distributed load, 60 slices.  Until the
+  L3 v2 closure the tip tests used ``equal`` while the station tests used ``arc``/``area``, i.e. the two tests of the
+  same name solved *different* load cases.
+* **Asserted tip metric: the arc-weighted tip-ring mean**, because the BeamDyn value is a reference-axis point while
+  the v2 tip ring is twisted and non-planar (~0.1 m of z spread).  The single ``argmax z`` node that used to be
+  asserted is kept as a printed cross-check, with the node-vs-ring delta (0.02 % on LC3 when the metric changed, so
+  nothing is hidden by it).
+* **Asserted station metric: the area-weighted z-slab mean**, half-width 0.25 m.  That width is justified only for
+  element-size meshes, so the station test prints the mean at 0.15 / 0.25 / 0.35 m and the closure shows whether it is
+  stable on the mesh actually used, instead of assuming it.
+* LC2 is a linear-vs-linear comparison at ~82 m of tip deflection on a 117 m blade: it validates the linear stiffness
+  only and must never be read as physical behaviour, which is why its tip value is printed and not asserted.
+* The mesh is whatever ``build_v2_blade`` resolves, including the ``V2_BLADE_*`` overrides, and it is printed once per
+  run by ``mesh_identity``.
 
 What had to be adapted (v2 rings are constant-eta rows, not constant-z planes: the twisted blade's rings are
 not planar, tip ring spans ~0.1 m in z):
@@ -39,7 +54,7 @@ from tests.support.s2_station import (  # noqa: E402
     pick_station_node,
     ring_mean_at_z,
 )
-from tests.support.v2_blade import build_v2_blade, load_raw  # noqa: E402
+from tests.support.v2_blade import build_v2_blade, load_raw, mesh_identity  # noqa: E402
 
 sys.path.insert(0, str(REPO_ROOT / "tools"))
 
@@ -63,11 +78,15 @@ _BD_SCALE_SPREAD = 1.0e-3
 # vs BeamDyn node 56 (es 0.25, 2026-11-13).  The LC2 tip ring stays reported only.  LC3 stays diagnostic: +10.22 % (open).
 _STATION_ASSERTED = ("LC1", "LC2", "LC4")
 
+# One distribution per physical case, shared by the tip and the station test (S10, Log L16): `arc` for the 1 MN tip
+# force, because it is applied over the tip ring's arc, and `area` for the 5 kN/m distributed load.  Until the L3 v2
+# closure these two tests of the same name solved different load cases (tip: `equal`, station: `arc`/`area`).
 _TIP_CASES = {
     "LC1_gravity": {"type": "gravity", "value": GRAVITY},
-    "LC2_tip_flap": {"type": "tip", "value": (0.0, TIP_FORCE_N, 0.0)},
-    "LC3_tip_edge": {"type": "tip", "value": (TIP_FORCE_N, 0.0, 0.0)},
-    "LC4_distributed": {"type": "distributed", "value": (0.0, DISTRIB_Q_NM, 0.0), "n_slices": 60},
+    "LC2_tip_flap": {"type": "tip", "value": (0.0, TIP_FORCE_N, 0.0), "distribution": "arc"},
+    "LC3_tip_edge": {"type": "tip", "value": (TIP_FORCE_N, 0.0, 0.0), "distribution": "arc"},
+    "LC4_distributed": {"type": "distributed", "value": (0.0, DISTRIB_Q_NM, 0.0), "n_slices": 60,
+                        "distribution": "area"},
 }
 _STATION_CASES = {
     "LC1": ("LC1_gravity", {"type": "gravity", "value": GRAVITY}),
@@ -83,6 +102,8 @@ _CACHE: dict = {}
 def _mesh():
     if "mesh" not in _CACHE:
         _CACHE["mesh"] = build_v2_blade(ELEMENT_SIZE, skin_reference=SKIN_REFERENCE)
+        # S8: a number that cannot be traced to a mesh configuration is not evidence
+        print(mesh_identity(_CACHE["mesh"][0]), flush=True)
     return _CACHE["mesh"]
 
 
@@ -215,8 +236,13 @@ def _tip_results():
         for name, load in _TIP_CASES.items():
             u = _run(mesh, props, load)
             tip = _tip_idxs(mesh)
+            u3 = np.asarray(u).reshape(-1, 6)[:, :3]
+            # the asserted metric: the arc-weighted tip-ring mean, which is what the BeamDyn reference-axis tip point
+            # means on a twisted, non-planar tip ring (S10).  The single argmax-z node is kept as a printed cross-check.
+            ring_nodes, w = ring_arc_weights(mesh, tip)
             out[name] = {"shell": shell_tip_displacement(mesh, u),
-                         "ring": np.asarray(u).reshape(-1, 6)[tip, :3].mean(axis=0)}
+                         "ring": (w[:, None] * u3[ring_nodes]).sum(axis=0) / w.sum(),
+                         "ring_plain": u3[tip].mean(axis=0)}
         _CACHE["tip"] = out
     return _CACHE["tip"]
 
@@ -225,10 +251,13 @@ def _tip_results():
 class TestV2S2StaticPrescribed:
     @pytest.mark.parametrize("case_name", ["LC1_gravity", "LC2_tip_flap", "LC4_distributed"])
     def test_dominant_component_matches_beam(self, case_name):
-        d_shell = _tip_results()[case_name]["shell"][1]
+        res = _tip_results()[case_name]
+        d_shell, d_node = res["ring"][1], res["shell"][1]  # asserted: the arc-weighted ring mean (S10)
         d_bd = _BD_STATIC_UY[case_name]
-        print(f"S-2 v2 {case_name} uy [m]: shell {d_shell:.6f} vs OpenFAST BeamDyn p60 {d_bd:.6f} "
-              f"(signed error: {d_shell / d_bd - 1:+.4%}, bound: {_TOL:.4%})")
+        print(f"S-2 v2 {case_name} uy [m]: shell tip-ring mean (arc-weighted) {d_shell:.6f} vs OpenFAST BeamDyn p60 "
+              f"{d_bd:.6f} (signed error: {d_shell / d_bd - 1:+.4%}, bound: {_TOL:.4%}); single argmax-z node "
+              f"{d_node:.6f} (node vs ring {d_node / d_shell - 1:+.4%}), unweighted ring mean "
+              f"{res['ring_plain'][1]:.6f}")
         if case_name in _NOT_ASSERTED_VS_BD:
             return
         rel = abs(d_shell - d_bd) / abs(d_bd)
@@ -240,10 +269,10 @@ class TestV2S2StaticPrescribed:
     def test_edgewise_lc3_tip_ux(self):
         """LC3 edgewise tip ux vs BeamDyn p60 (K11.3): printed, not asserted (as v1)."""
         res = _tip_results()["LC3_tip_edge"]
-        d_shell, d_ring, d_bd = res["shell"][0], res["ring"][0], _BD_STATIC_LC3_UX
-        print(f"S-2 v2 LC3_tip_edge ux [m]: shell {d_shell:.6f} vs OpenFAST BeamDyn p60 {d_bd:.6f} "
-              f"(signed error: {d_shell / d_bd - 1:+.4%}, bound: {_TOL:.4%}); tip ring mean {d_ring:.6f} "
-              f"(node vs ring {d_shell / d_ring - 1:+.4%})")
+        d_node, d_ring, d_bd = res["shell"][0], res["ring"][0], _BD_STATIC_LC3_UX
+        print(f"S-2 v2 LC3_tip_edge ux [m]: shell tip-ring mean (arc-weighted) {d_ring:.6f} vs OpenFAST BeamDyn p60 "
+              f"{d_bd:.6f} (signed error: {d_ring / d_bd - 1:+.4%}, bound: {_TOL:.4%}); single argmax-z node "
+              f"{d_node:.6f} (node vs ring {d_node / d_ring - 1:+.4%})")
 
 
 @pytest.mark.slow
@@ -274,6 +303,11 @@ class TestV2S2InteriorStation:
         d_bd = node[f"linear_shell_u{comp}_m"]
         d_ring = ring_mean_at_z(profiles[case], node["z"])[k]
         d_shell = _slab_mean(mesh, sol[case], node["z"])[k]
+        # S10: the 0.25 m half-width is justified only for element-size meshes; print the neighbours so the closure can
+        # show whether the station metric is stable on whatever mesh this run built, instead of assuming it.
+        sweep = {hw: float(_slab_mean(mesh, sol[case], node["z"], half_width=hw)[k]) for hw in (0.15, 0.25, 0.35)}
+        print(f"S-2 v2 {case} station slab-width sweep [m]: "
+              + ", ".join(f"{hw:.2f} -> {v:.6f} ({v / d_bd - 1:+.4%})" for hw, v in sweep.items()), flush=True)
         print(f"S-2 v2 {case} station u{comp} [m]: z-slab mean {d_shell:.6f} (asserted metric), eta-row ring mean {d_ring:.6f} "
               f"(comparison, drifts with h), BeamDyn {d_bd:.6f}")
         rel = abs(d_shell - d_bd) / abs(d_bd)

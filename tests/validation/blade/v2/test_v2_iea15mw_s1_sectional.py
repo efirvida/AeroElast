@@ -22,7 +22,7 @@ pytest.importorskip("petsc4py", reason="PETSc not available")
 
 from tests.support.assertions import assert_residual_below  # noqa: E402
 from tests.support.paths import REPO_ROOT  # noqa: E402
-from tests.support.v2_blade import build_v2_blade  # noqa: E402
+from tests.support.v2_blade import build_v2_blade, mesh_identity  # noqa: E402
 from tests.support.v2_sectional import (  # noqa: E402
     V2SectionalExtractor,
     bay_centres_v2,
@@ -50,13 +50,18 @@ def compute_s1_v2(element_size=ELEMENT_SIZE, skin_reference=SKIN_REFERENCE):
     """All S-1 channels of the v2 blade (shared by the test fixture and the sbatch driver)."""
     bd = load_beamdyn_blade(REPO_ROOT / "tests/IEA15MW/reference/IEA-15-240-RWT_BeamDyn_blade.dat")
     mesh, props = build_v2_blade(element_size, skin_reference=skin_reference)
+    print(mesh_identity(mesh), flush=True)  # S8: a number that cannot be traced to a mesh is not evidence
     ring = ring_ids_for_v2_mesh(mesh)
     ext = V2SectionalExtractor(mesh, props, ring_ids=ring)
     stations = bay_centres_v2()
     sec = ext.extract(stations=stations)  # mass path
     z_static, ei_flap, ei_edge = ext.ei_from_static_response(props, frame="tangent", stations=stations)
+    # GJ is read with the box fit (caps + webs): the all-node rigid fit reads the in-plane distortion of the skin and
+    # TE panels as twist, a measured ~3 pp bias on this blade; with the box fit the FE GJ agrees with the independent
+    # thin-wall Bredt integral of the same section to 0.5 % on average over 0.2-0.85 (odd/tasks/l3-v2-closure.md L31).
+    # EI keeps the all-node fit: the box fit does not change it (-3.97 -> -3.79 %, same document).
     z_eg, _ea_resp, gj_static, ea_clt = ea_gj_from_static_response_v2(
-        mesh, props, numad_data=mesh.numad_mesh_data, stations=stations, ring_ids=ring)
+        mesh, props, numad_data=mesh.numad_mesh_data, stations=stations, ring_ids=ring, fit_nodes="box")
     mid = (z_static > 0.2 * z_static.max()) & (z_static < 0.85 * z_static.max())
     return {
         "z": z_static, "mid": mid,
