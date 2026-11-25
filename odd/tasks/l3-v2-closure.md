@@ -984,8 +984,9 @@ limitations D1/D2/EA/V-02 into the store, `check` at 0 errors, then L5 opens.
 - S22 (close): every new finding is fixed or recorded with its effect before L5; moved store rows are written only
   with a named cause; the native review covers the production slice (334b69b..f75e6fb) as its own candidate.
 
-- S23 (user decision L64): the production BEM -> shell load is distributed by skin tributary area, webs unloaded,
-  every strip resultant kept; its convergence in N is shown for torque, thrust and twist before it is quoted.
+- S23 (user decision L70, superseding L64): the production BEM -> shell load stays as it is (Bredt wall flow for the
+  span moment, equal-weight residual); the all-skin realisation gap (~1.4 % rated torque at N30, L69) is carried into L5
+  as a load-introduction model-uncertainty band.
 - S24 (user decision L64): the rigid and deformed BEM paths use one Rtip, max(station r); L4 rows that move are
   re-measured with the cause named.
 
@@ -1001,7 +1002,7 @@ limitations D1/D2/EA/V-02 into the store, `check` at 0 errors, then L5 opens.
 | T37 | S21 b, c | writer: measure BEM -> shell conservation on the production N20 mesh (force, shaft torque, thrust, root flap moment, per strip; T34-F1/F2/F5, T35-F2) | done (L61) | ecea972 |
 | T38 | S21 c | writer: rated one-way N15/N20/N30 with skin-area load weighting vs production (T35-F1, F3) | done (L62); production load choice awaiting user | fde5847 |
 | T39 | S21 a | SLURM: S-1 at HEAD on N15/N30 (T33-2), jobs 11758717/18 | done (L63) | |
-| T40 | S23 | inline: production BEM -> shell load by skin tributary area, webs unloaded; tests; N-sequence | pending | |
+| T40 | S23 | closed without code change: production load kept, all-skin gap carried as an L5 band (L70) | done (L69-L70) | 2b0b8e0 |
 | T41 | S24 | inline: one Rtip = max(station r) on the rigid and deformed BEM paths; L4 re-measure with named cause | done (L66-L68) | 417b0f3 |
 - L58 (2026-11-24, **T32 native review of the production slice: approved**, lineage review-83050aa0bb0268e1, worktree
   `.worktrees/review-prod` at f75e6fb, base 3f637b9, lenses risk + reliability, 10 files / +299 -38; authority burned by
@@ -1125,3 +1126,6 @@ limitations D1/D2/EA/V-02 into the store, `check` at 0 errors, then L5 opens.
     the section reading, ~1.4 % rated torque at N30, not a defect of one of them. L64's "area de piel" was answered on
     L62's incomplete description (L65); recommendation revised: keep production, carry the gap as a model-uncertainty
     band into L5. T40 held for the user.
+- L70 (2026-11-24, **user decision on L69**, verbatim choice) "Mantener producción + banda en L5 (recomendado)".
+  Supersedes L64's first answer; S23 rewritten; T40 closed without code change. L5 carries: rated torque production
+  vs all-skin +1.39 % (N30), thrust +1.99 %, twist r/R 0.85 3.00 vs 2.42 deg, as the load-introduction band.
