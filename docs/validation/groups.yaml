@@ -57,6 +57,22 @@ out_of_scope:
       load path, and the defects they document live in gaps.yaml while they
       are open; the closure record (docs/validation_closures.md, "#19 y #26",
       2026-10-08) names the second of these as its evidence.
+  - files:
+      - tests/validation/bem/test_coupling_diagnostics.py
+    reason: >-
+      The counters of the silent strip paths of the BEM<->shell coupling
+      (empty strips, distribute fallbacks, skipped rings, None twist) and
+      that collecting them leaves the forces bit-identical. Machinery of our
+      own load and twist transfer, no independent reference
+      (odd/tasks/l3-v2-closure.md T42, L71).
+  - files:
+      - tests/validation/bem/test_bem_tip_radius.py
+    reason: >-
+      One tip radius on the rigid and the deformed BEM paths: Rtip is
+      max(rotor_radius, max station r) and the zero-displacement rebuild
+      equals the rigid solver. A consistency property of our own BEM set-up;
+      the rows it can move (V-01, group 59) carry the reference
+      (odd/tasks/l3-v2-closure.md T41, L66-L68).
 
 
   - files:

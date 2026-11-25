@@ -1272,8 +1272,10 @@ def _helper_line(helper: str, *args: Any, **kwargs: Any) -> str:
         ),
         (
             "39",
-            "S-2 v2 LC1_gravity uy [m]: shell -2.190924 vs OpenFAST BeamDyn p60 -2.231483 "
-            "(signed error: -1.8176%, bound: 5.0000%)",
+            # The tip print since d7dfa7c (S10): the asserted ring mean, then the node diagnostics.
+            "S-2 v2 LC1_gravity uy [m]: shell tip-ring mean (arc-weighted) -2.190924 vs OpenFAST "
+            "BeamDyn p60 -2.231483 (signed error: -1.8176%, bound: 5.0000%); single argmax-z node "
+            "-2.190500 (node vs ring -0.0194%), unweighted ring mean -2.191100",
             "1.8176",
         ),
         (
@@ -1362,10 +1364,12 @@ def test_the_s2_tip_prints_of_flap_and_edge_load_cases_are_never_asserted() -> N
     module = _load_tool_module()
     store = module.load_store(REAL_STORE)
     lines = [
-        "S-2 v2 LC2_tip_flap uy [m]: shell 90.829308 vs OpenFAST BeamDyn p60 82.273278 "
-        "(signed error: +10.3995%, bound: 5.0000%)",
-        "S-2 v2 LC3_tip_edge ux [m]: shell 38.637278 vs OpenFAST BeamDyn p60 34.469441 "
-        "(signed error: +12.0914%, bound: 5.0000%); tip ring mean 38.794224 (node vs ring -0.4000%)",
+        "S-2 v2 LC2_tip_flap uy [m]: shell tip-ring mean (arc-weighted) 90.829308 vs OpenFAST "
+        "BeamDyn p60 82.273278 (signed error: +10.3995%, bound: 5.0000%); single argmax-z node "
+        "90.810000 (node vs ring -0.0213%), unweighted ring mean 90.830000",
+        "S-2 v2 LC3_tip_edge ux [m]: shell tip-ring mean (arc-weighted) 38.637278 vs OpenFAST "
+        "BeamDyn p60 34.469441 (signed error: +12.0914%, bound: 5.0000%); single argmax-z node "
+        "38.794224 (node vs ring +0.4062%)",
     ]
     asserted, unasserted = module.extract_residuals(lines, store.residual_patterns["39"])
     assert asserted == []
@@ -1821,6 +1825,34 @@ def test_regression_needs_a_declared_pattern(tmp_path: Path) -> None:
     completed = run(store, "regression", "--group", "3")
     assert completed.returncode == 2
     assert "declares no residual patterns" in completed.stderr
+
+
+def test_regression_refuses_a_group_without_source_files_instead_of_running_the_suite(
+    tmp_path: Path, monkeypatch: Any, capsys: Any
+) -> None:
+    """No `source_files` and no `--scope` is refused before pytest runs.
+
+    The default scope was `" ".join(source_files)`, so a group that declares none (38, 39, 40,
+    ...) handed pytest no path and it collected the whole suite from the repository root: the
+    SLURM jobs 11758523/24 and 11759047 (l3-v2-closure.md L54, T43) ran for 1.5-2 h with empty
+    output and timed out. `extract` already refuses this case with the same message.
+    """
+    module = _load_tool_module()
+    groups = {"version": 1, "groups": [{"id": "3", "title": "t", "slug": "ko2017"}]}
+    store = write_store(tmp_path, [make_row()], groups=groups)
+    write_residual_patterns(store, {"3": {"asserted": "x"}})
+    calls: list[list[str]] = []
+
+    def fake_run(argv: list[str], **kwargs: Any) -> subprocess.CompletedProcess[str]:
+        calls.append(list(argv))
+        return subprocess.CompletedProcess(argv, 0, stdout="", stderr="")
+
+    monkeypatch.setattr(module.subprocess, "run", fake_run)
+    code = module.main(["--store", str(store), "regression", "--group", "3"])
+
+    assert code == 2
+    assert calls == []
+    assert "group 3 declares no source file; pass --scope" in capsys.readouterr().err
 
 
 def test_capture_prints_runs_every_scope_argument(monkeypatch: Any) -> None:

@@ -4883,6 +4883,10 @@ def command_regression(args: argparse.Namespace) -> int:
             f"read; declare them in docs/validation/{RESIDUAL_FILE}"
         )
     scope = args.scope or " ".join(str(item) for item in group.get("source_files") or [])
+    # An empty scope would reach pytest as no path at all, and pytest then collects the whole
+    # suite from the repository root (SLURM 11759047 timed out at 1.5 h on exactly that).
+    if not scope.strip():
+        raise StoreError(f"group {group_id} declares no source file; pass --scope")
     prints = capture_prints(scope)
     if not prints:
         raise StoreError(f"no node output captured for {scope!r}; is the environment active?")
