@@ -1350,3 +1350,12 @@ user. No band, no test, no store row is changed by T44.
   hand-written), placed on level L2 or L3 in `levels.yaml` as the store's existing element-verification groups are;
   `check` 0 errors and the status test green. If the test prints no parsable residual, add a print through the
   existing assertion helper without changing any tolerance.
+- L84 (2026-11-25, **store group 38 measured with the T48a reference**, SLURM 11759366 5:32, scope the S-1 v2 file,
+  N20, no write, `logs/l3v2/t17_g38.json`; reproduces L81 N20) stored (es 0.25 at 88f985a, no mesh identity) -> now:
+  EI_edge 8.5733 -> 7.5774 %, EI_flap 4.8803 -> 4.9663 %, mass 3.428 -> 3.9696 %, **GJ 12.5776 -> 8.1623 %**,
+  EA 7.0049 -> 7.0168 %. Causes, each measured: mesh es 0.25 -> N20 (T33-1, rule 9; the mass move +0.54 pp is inside
+  the N scatter 3.68 / 3.97 / 3.41 % of L63/L81, and EA moves 0.01 pp); EI moment-arm fix 334b69b (L57: EI_edge
+  8.57 -> 7.75 %); box GJ fit (L31, -2.56 pp, L57: 12.58 -> 9.46 %); T48a same-load-case reference (L81: GJ
+  9.46 -> 8.16 %, EI_edge 7.75 -> 7.58 %, EI_flap 5.03 -> 4.97 %). L57's open question (mass +0.54 pp and GJ -3.12 pp
+  not explained by the arm fix) is answered by the mesh change and the box fit. Write deferred until T49a finishes
+  (both write `docs/validation` digests).
