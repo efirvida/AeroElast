@@ -989,20 +989,26 @@ limitations D1/D2/EA/V-02 into the store, `check` at 0 errors, then L5 opens.
   as a load-introduction model-uncertainty band.
 - S24 (user decision L64): the rigid and deformed BEM paths use one Rtip, max(station r); L4 rows that move are
   re-measured with the cause named.
+- S25 (T36, from T35-F2/F6): an empty strip, a strip whose wall-flow realisation falls back to the minimum-norm
+  `_distribute`, a skipped unrealisable ring, and a strip whose twist ring gives None are counted and reported (log
+  line per projection/twist read with the counts, plus a queryable counter on the projector / participant), never
+  silent; the numbers produced do not change.
 
 ## Tasks, phase 5
 
 | id | S | route | status | commit |
 |---|---|---|---|---|
 | T32 | S22 | native review of the production slice in worktree `.worktrees/review-prod` (f75e6fb) | done (L58) | review-83050aa0bb0268e1 |
-| T33 | S21 a, d | explore: harness + references + store/doc numbers after the fixes | pending | |
-| T34 | S21 b | explore: production section kinematics and loads, frames, signs | pending | |
-| T35 | S21 c | explore: BEM strip <-> shell ring mapping, conservation, ends | pending | |
+| T33 | S21 a, d | explore: harness + references + store/doc numbers after the fixes | done (L59) | |
+| T34 | S21 b | explore: production section kinematics and loads, frames, signs | done (L59) | |
+| T35 | S21 c | explore: BEM strip <-> shell ring mapping, conservation, ends | done (L59) | |
 | T36 | S22 | inline: fix or record each finding; T17 store writes with named causes; L5 handoff | pending | |
 | T37 | S21 b, c | writer: measure BEM -> shell conservation on the production N20 mesh (force, shaft torque, thrust, root flap moment, per strip; T34-F1/F2/F5, T35-F2) | done (L61) | ecea972 |
 | T38 | S21 c | writer: rated one-way N15/N20/N30 with skin-area load weighting vs production (T35-F1, F3) | done (L62); production load choice awaiting user | fde5847 |
 | T39 | S21 a | SLURM: S-1 at HEAD on N15/N30 (T33-2), jobs 11758717/18 | done (L63) | |
 | T40 | S23 | closed without code change: production load kept, all-skin gap carried as an L5 band (L70) | done (L69-L70) | 2b0b8e0 |
+| T42 | S25 | worker: counters + log for the silent strip paths; tests | done (L71) | see L71 |
+| T43 | S22 | SLURM: store group 39 (S-2) on N20, no write (T33-1 rule 9), job 11759047 | running | |
 | T41 | S24 | inline: one Rtip = max(station r) on the rigid and deformed BEM paths; L4 re-measure with named cause | done (L66-L68) | 417b0f3 |
 - L58 (2026-11-24, **T32 native review of the production slice: approved**, lineage review-83050aa0bb0268e1, worktree
   `.worktrees/review-prod` at f75e6fb, base 3f637b9, lenses risk + reliability, 10 files / +299 -38; authority burned by
@@ -1129,3 +1135,13 @@ limitations D1/D2/EA/V-02 into the store, `check` at 0 errors, then L5 opens.
 - L70 (2026-11-24, **user decision on L69**, verbatim choice) "Mantener producción + banda en L5 (recomendado)".
   Supersedes L64's first answer; S23 rewritten; T40 closed without code change. L5 carries: rated torque production
   vs all-skin +1.39 % (N30), thrust +1.99 %, twist r/R 0.85 3.00 vs 2.42 deg, as the load-introduction band.
+- L71 (2026-11-24, **T42**, worker mwvgzvvz-4-pihs + verify mwvhn812-5-e7zr, Risk item 3) S25 PASS.
+  `ProjectionDiagnostics` (empty_strips, distribute_fallbacks, skipped_rings) on `ForceProjector.last_projection_diagnostics`,
+  `TwistDiagnostics` (twist_none, empty_strips) on `BEMFSIParticipant.last_twist_diagnostics`; `realise_section_load`
+  takes an optional `diagnostics=None`. Forces bit-identical with and without the collector (tested over the five
+  branches); RED 9/12 -> GREEN. Verify advisory adopted: the counts are fixed by the strip structure and repeat every
+  sub-iteration (production N20 has 6/492 unrealisable ring sections, so `skipped_rings` > 0 there), so the line is a
+  WARNING when the counts first appear or change and DEBUG while unchanged (RED 2 -> GREEN, 82 passed with
+  test_force_projection + rotor_frame). Not counted (init-only, outside S25): a None chord axis
+  (`force_projection.py:652`). test_wall_flow_activation.py: the same 3 known-red ids (known-red-full.txt:30-32) fail
+  at pristine HEAD and with the change.

@@ -241,6 +241,41 @@ def _cells_have_usable_area(
     return all(float(cell.area) > floor for cell in cells)
 
 
+@dataclass
+class ProjectionDiagnostics:
+    """Counters of the strip paths that used to change the shell load without a trace (S25).
+
+    One record per :meth:`ForceProjector.project` call (or per direct
+    :func:`realise_section_load` call that is handed one).  Counting never alters a force.
+
+    Attributes
+    ----------
+    empty_strips : int
+        Strips with no mesh node: ``project`` skips them, their BEM load is not applied.
+    distribute_fallbacks : int
+        Strips whose wall-flow realisation fell back to the minimum-norm
+        :meth:`ForceProjector._distribute` (no ring sections, no realisable ring, several
+        rings without per-ring sections, an unusable contour).
+    skipped_rings : int
+        Unrealisable rings skipped inside an otherwise usable (non-fallback) strip.
+    """
+
+    empty_strips: int = 0
+    distribute_fallbacks: int = 0
+    skipped_rings: int = 0
+
+    def any(self) -> bool:
+        """True when at least one counter is nonzero."""
+        return bool(self.empty_strips or self.distribute_fallbacks or self.skipped_rings)
+
+    def as_dict(self) -> dict[str, int]:
+        return {
+            "empty_strips": self.empty_strips,
+            "distribute_fallbacks": self.distribute_fallbacks,
+            "skipped_rings": self.skipped_rings,
+        }
+
+
 class ForceProjector:
     """Project BEM distributed loads onto shell mesh nodes.
 
@@ -311,6 +346,8 @@ class ForceProjector:
         self._span_dir = span_dir
 
         self._mesh = mesh
+        #: Counters of the last :meth:`project` call (S25); all zero before the first call.
+        self.last_projection_diagnostics = ProjectionDiagnostics()
         #: ``{element_set_name: property}`` (the assembler's own map).  Fed to
         #: :func:`ring_section` so each wall's multi-cell flow sees its laminate's
         #: membrane shear stiffness ``S = G*t``.  When it is ``None``, or a ring's
@@ -862,10 +899,12 @@ class ForceProjector:
         """
         forces = np.zeros((self._n_nodes, 3))
         dr = self.strip_widths(bem_result)
+        diagnostics = ProjectionDiagnostics()
 
         for k, strip in enumerate(self._strips):
             n_k = len(strip.node_indices)
             if n_k == 0:
+                diagnostics.empty_strips += 1
                 continue
 
             # Total strip force in aero frame
@@ -916,9 +955,27 @@ class ForceProjector:
                 self._span_dir,
                 ring_groups=self._strip_ring_groups[k],
                 ring_sections=self._strip_wall_flow_sections[k],
+                diagnostics=diagnostics,
             )
             forces[strip.node_indices] = f_nodes
 
+        self.last_projection_diagnostics = diagnostics
+        if diagnostics.any():
+            # The strip structure is fixed at construction, so a nonzero count repeats every
+            # sub-iteration: WARNING when it first appears or changes, DEBUG while unchanged.
+            counts = tuple(diagnostics.as_dict().values())
+            level = logging.DEBUG if counts == getattr(self, "_last_warned_counts", None) else logging.WARNING
+            self._last_warned_counts = counts
+            logger.log(
+                level,
+                "BEM->shell projection strip diagnostics: empty_strips=%d distribute_fallbacks=%d "
+                "skipped_rings=%d (of %d strips); the loads are applied as before, but these "
+                "strips did not take the full wall-flow path",
+                diagnostics.empty_strips,
+                diagnostics.distribute_fallbacks,
+                diagnostics.skipped_rings,
+                len(self._strips),
+            )
         return forces
 
     def strip_widths(self, bem_result: BEMResult) -> np.ndarray:
@@ -1065,6 +1122,7 @@ def realise_section_load(
     span_dir,
     ring_groups: list[np.ndarray] | None = None,
     ring_sections: list[_RingSection | None] | None = None,
+    diagnostics: ProjectionDiagnostics | None = None,
 ) -> np.ndarray:
     """Realise a strip load with its span moment carried by a wall shear flow.
 
@@ -1155,6 +1213,11 @@ def realise_section_load(
 
     Pure over ``strip``: the ``_Strip`` and its arrays are read-only here.
 
+    ``diagnostics`` is an optional collector (:class:`ProjectionDiagnostics`): a fallback to
+    :meth:`ForceProjector._distribute` increments ``distribute_fallbacks`` and a skipped
+    unrealisable ring ``skipped_rings``.  It is write-only; the returned forces do not depend
+    on it.
+
     Raises
     ------
     ValueError
@@ -1173,7 +1236,7 @@ def realise_section_load(
 
     if ring_sections is not None:
         return _realise_multi_cell_section_load(
-            strip, F_strip, M_strip, span_hat, torsion, list(ring_sections)
+            strip, F_strip, M_strip, span_hat, torsion, list(ring_sections), diagnostics
         )
 
     if ring_groups is None:
@@ -1194,11 +1257,15 @@ def realise_section_load(
         # ring's own wall graph, and only ``ring_sections`` carries it; without it there is
         # no per-ring system to solve, so fall back rather than ship an unvalidated
         # single-cell flow on one arbitrary ring.
+        if diagnostics is not None:
+            diagnostics.distribute_fallbacks += 1
         return ForceProjector._distribute(strip, F_strip, M_strip)
 
     group = groups[0]
     report = contour_report(strip.centroid + strip.offsets[group], span_hat)
     if not report.usable:
+        if diagnostics is not None:
+            diagnostics.distribute_fallbacks += 1
         return ForceProjector._distribute(strip, F_strip, M_strip)
 
     n = len(strip.node_indices)
@@ -1292,6 +1359,7 @@ def _realise_multi_cell_section_load(
     span_hat: np.ndarray,
     torsion: float,
     ring_sections: list[_RingSection | None],
+    diagnostics: ProjectionDiagnostics | None = None,
 ) -> np.ndarray:
     """Multi-cell branch of :func:`realise_section_load`; see its docstring for the design.
 
@@ -1313,7 +1381,11 @@ def _realise_multi_cell_section_load(
         section for section in ring_sections if section is not None and _ring_section_is_realisable(section)
     ]
     if not sections:
+        if diagnostics is not None:
+            diagnostics.distribute_fallbacks += 1
         return ForceProjector._distribute(strip, F_strip, M_strip)
+    if diagnostics is not None:
+        diagnostics.skipped_rings += len(ring_sections) - len(sections)
 
     n = len(strip.node_indices)
     f_shear = np.zeros((n, 3))

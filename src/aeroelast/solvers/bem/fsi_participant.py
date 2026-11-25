@@ -222,6 +222,7 @@ from __future__ import annotations
 import copy
 import logging
 import math
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Optional
 
@@ -237,6 +238,33 @@ from aeroelast.solvers.bem.engine import BEMResult, BEMSolver
 from aeroelast.solvers.bem.force_projection import ForceProjector
 
 logger = logging.getLogger(__name__)
+
+
+@dataclass
+class TwistDiagnostics:
+    """Counters of the strips whose twist read kept the reference twist silently (S25).
+
+    One record per :meth:`BEMFSIParticipant._compute_deformed_geometry` call.  Counting never
+    alters a twist.
+
+    Attributes
+    ----------
+    twist_none : int
+        Strips whose centre ring gave no section rotation (``_section_rotation`` returned
+        ``None``: fewer than three nodes or a rank-deficient fit); they keep the reference twist.
+    empty_strips : int
+        Strips with no mesh node; they keep the reference radius and twist.
+    """
+
+    twist_none: int = 0
+    empty_strips: int = 0
+
+    def any(self) -> bool:
+        """True when at least one counter is nonzero."""
+        return bool(self.twist_none or self.empty_strips)
+
+    def as_dict(self) -> dict[str, int]:
+        return {"twist_none": self.twist_none, "empty_strips": self.empty_strips}
 
 #: Frame the structural partner exchanges at the preCICE boundary: the structural
 #: solver is always the corotational Rust rotor solver, which works in inertial axes.
@@ -423,6 +451,8 @@ class BEMFSIParticipant:
         self._mesh = mesh
         self._blade_aero = blade_aero
         self._bem_cfg = bem_config
+        #: Counters of the last twist read (S25); all zero before the first deformed geometry.
+        self.last_twist_diagnostics = TwistDiagnostics()
         self._participant_name = participant
         self._config_file = str(config_file)
         self._coupling_mesh = coupling_mesh
@@ -815,9 +845,11 @@ class BEMFSIParticipant:
 
         s = self._span_dir
         u_mean = np.zeros((n_strips, 3))
+        diagnostics = TwistDiagnostics()
         for k in range(n_strips):
             idx = self._strip_node_indices[k]
             if len(idx) == 0:
+                diagnostics.empty_strips += 1
                 r_def[k] = self._ref_r[k]
                 twist_def[k] = self._ref_twist[k]
                 continue
@@ -834,10 +866,27 @@ class BEMFSIParticipant:
             # rotation, so that strip keeps its reference twist rather than
             # falling back to a second, disagreeing estimator.
             omega = self._section_rotation(displacements, self._strip_ring_indices[k])
+            if omega is None:
+                diagnostics.twist_none += 1
             twist_def[k] = self._ref_twist[k] + self._twist_mesh_to_bem * (
                 0.0 if omega is None else omega
             )
 
+        self.last_twist_diagnostics = diagnostics
+        if diagnostics.any() and feed_twist:
+            # Fixed by the ring structure, so it repeats every sub-iteration: WARNING when the
+            # counts first appear or change, DEBUG while unchanged.
+            counts = tuple(diagnostics.as_dict().values())
+            level = logging.DEBUG if counts == getattr(self, "_last_warned_twist_counts", None) else logging.WARNING
+            self._last_warned_twist_counts = counts
+            logger.log(
+                level,
+                "BEM twist read diagnostics: twist_none=%d empty_strips=%d (of %d strips); these "
+                "strips keep their reference twist",
+                diagnostics.twist_none,
+                diagnostics.empty_strips,
+                n_strips,
+            )
         if feed_radius:
             r_def -= self._span_shortening(u_mean)
         else:
