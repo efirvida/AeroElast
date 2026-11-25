@@ -993,6 +993,9 @@ limitations D1/D2/EA/V-02 into the store, `check` at 0 errors, then L5 opens.
 | T34 | S21 b | explore: production section kinematics and loads, frames, signs | pending | |
 | T35 | S21 c | explore: BEM strip <-> shell ring mapping, conservation, ends | pending | |
 | T36 | S22 | inline: fix or record each finding; T17 store writes with named causes; L5 handoff | pending | |
+| T37 | S21 b, c | writer: measure BEM -> shell conservation on the production N20 mesh (force, shaft torque, thrust, root flap moment, per strip; T34-F1/F2/F5, T35-F2) | done (L61) | ecea972 |
+| T38 | S21 c | writer: rated one-way N15/N20/N30 with skin-area load weighting vs production (T35-F1, F3) | done (L62); production load choice awaiting user | (see git log: T38) |
+| T39 | S21 a | SLURM: S-1 at HEAD on N15/N30 (T33-2), jobs 11758717/18 | done (L63) | |
 - L58 (2026-11-24, **T32 native review of the production slice: approved**, lineage review-83050aa0bb0268e1, worktree
   `.worktrees/review-prod` at f75e6fb, base 3f637b9, lenses risk + reliability, 10 files / +299 -38; authority burned by
   the acknowledgement) Three non-blocking findings, handled: R3-001 a blank `element_size:` / `chord_divisions:` (None)
@@ -1000,3 +1003,69 @@ limitations D1/D2/EA/V-02 into the store, `check` at 0 errors, then L5 opens.
   `eta_bounds` is now forwarded where the entry points used to drop it -- no tracked YAML sets it (git grep), so no
   case changes, pinned by a test; R3-003 the log test used a stand-in mesh -- `MeshModel.node_count` / `elements_count`
   are properties (`core/mesh/model.py:879,884`), pinned. 15 passed (from_config + runner entry tests).
+- L59 (2026-11-24, **phase-5 deep re-review results**, explorers mwv2euyz-6 (T33), mwv2ev7g-7 (T34), mwv2ev85-8 (T35),
+  read-only, no shell -- every effect below is quoted or bounded, not measured, unless marked)
+  * **T35-F1 (highest for FSI): strip loads reach the shell by a minimum-norm, equal-weight-per-node distribution over
+    every node of the ~2.3 m band, webs included** (`force_projection.py:837-922, 990-1058`): not pressure-equivalent,
+    and the pattern follows mesh density, which changes with N. Measured earlier (gmsh-chord-scaled-mesh.md L31-L32,
+    N20): skin-area-weighted load with the same resultants gives twist 3.26 vs 5.63 deg and distortion 141 vs 261 mm at
+    r 106.6 m; never adopted. Candidate cause of the non-converging tip twist (L45) and of the twist-definition spread
+    (L43), since in-plane distortion is what the definitions disagree on.
+  * **T34-F1: shaft torque / root moment conservation BEM -> nodes not demonstrated at HEAD**; `verify()` checks force
+    only; an old un-attributed -3.4 % power residual (`test_force_projection_load_frame.py`) was never re-measured on
+    the production mesh. T34-F5: the BEM integral thrust/torque are azimuth-averaged, the applied loads are at the
+    current azimuth (tilt -6 gives a 1P term); compare against sum Np dr of the same result.
+  * T34-F2: precone -4 deg in the BEM, none in the shell, no cos(precone) in the projector (<= 0.24 %, CCBlade not
+    checked). T34-F3: deformed out-of-plane position never fed to the BEM precurve (tip ~1.3 m, ~1 % of r).
+    **T34-F4: Rtip differs between the zero-displacement path (rotor_radius 120.675) and the deformed path (gap 0 to
+    the 120.97 tip station)**: one-way vs rigid comparisons carry a tip-loss difference.
+  * T35-F3: the tip strip reads a merged ~1900-node group over z 115.9-117.0 at N20 (not a section). T35-F2/F6: an
+    empty strip, a None twist, a no-ring fallback are silent (no counter); conservation tests run only on es 0.25 and
+    the moment test at 1 %. T35-F4: displacement and load transfers are not adjoint (no W = 1/2 sum f.u interface check).
+  * T33-1: the group-38 moves of L57 are mostly the **mesh change es 0.25 -> N20** (stored rows were es 0.25 at
+    88f985a, no mesh identity) plus the box GJ fit (L31, -2.56 pp); the arm fix explains only part of the EI moves.
+    Group 39 (S-2) is still es 0.25: rule-9 mismatch across store groups. T33-2: EI_flap 5.0264 % flips pass -> fail
+    inside the mesh scatter; no post-fix EI N-sequence. T33-3: S-1 box GJ (deficit ~10 %) and S-7 skin (~15 %) are the
+    same stiffness read by two estimators, production a third: report a range, not two confirmations. T33-4: S-7 per-ring
+    mean is sampling-dependent; a global scalar at 0.85 would be rule-3 conform. T33-5/6: S-1 global vs principal axes
+    (~0.2-0.3 pp), arc vs z (<= 0.25 %), harness fragilities with no number affected.
+  * Found correct: frames R/R^T Python <-> Rust, twist units and sense, hub datum 3.97 on both sides, per-strip force
+    and moment realisation exact by construction, one-way vs two-way identical except T34-F4, S-2 loads/BCs, V-03/V-05.
+- L60 (2026-11-24) **T34-F4 confirmed**: `load_blade_aero(IEA-15 v2)` gives rotor_radius 120.67532 (rotor diameter / 2,
+  the coned-and-prebent projection) while the last station is r 120.97 (hub 3.97 + 117): the zero-displacement / rigid
+  BEM path runs with stations 0.29 m beyond Rtip; the deformed path uses Rtip >= max(r). L4 closed on the rigid path.
+- L61 (2026-11-24, **T37 result**, `logs/l3v2/t37_conservation_n20.json`, N20 38485 nodes, rated 10.59 m/s 7.56 rpm
+  pitch 0, azimuth 0, no solve) The BEM -> node transfer conserves every resultant: force -2e-13 %, shaft torque vs
+  sum Tp r dr -3.5e-4 % (vs the strip AC arm 1e-12 %), root flap moment vs sum Np (r - rhub) dr -7.8e-4 %. **T34-F1
+  closed**: the old -3.4 % power residual does not exist at HEAD. T35-F2 did not occur at N20 (0 empty strips, 0
+  distribute fallback, 0 None twist rings); the silent paths still have no counter. The nodal load vs the BEM *integral*
+  differs by thrust +1.16 %, torque +0.92 %, flap moment +1.47 %: that is T34-F5 (applied load at the current azimuth,
+  integral azimuth-averaged), so a one-way/two-way comparison must use sum Np dr of the same azimuth, never the
+  integral. T34-F2: precone is 0 in this geometry, the projector exercised no cone (no-cone thrust path 843422 vs
+  841839 N, 0.19 %, inside the L59 bound).
+- L62 (2026-11-24, **T38 result**, `tools/l3v2_t38_skin_area.py`, `logs/l3v2/rated/{prodrecheck,skinarea}_n{15,20,30}.json`;
+  production recheck reproduces base_n*.json to every printed digit) Skin-area weighting keeps every strip resultant
+  and unloads the webs. Deformed BEM, rigid 20.695 MN m / 2.5255 MN:
+
+  | N | torque prod / skin (MN m) | thrust prod / skin (MN) | twist 0.85 prod / skin (deg) | 0.95 | tip | distortion max to 0.95 (mm) |
+  |---|---|---|---|---|---|---|
+  | 15 | 19.386 / 19.756 | 2.2155 / 2.2822 | 3.09 / 1.99 | 4.28 / 3.38 | 3.36 / 3.58 | 151 / 120 |
+  | 20 | 19.323 / 19.695 | 2.2073 / 2.2702 | 3.07 / 2.16 | 4.42 / 3.48 | 3.27 / 3.65 | 154 / 114 |
+  | 30 | 19.370 / 19.638 | 2.2135 / 2.2574 | 3.00 / 2.42 | 4.35 / 3.70 | 2.25 / 2.25 | 158 / 110 |
+
+  * **The load distribution is a ~2 % rated-load decision**: skin vs production at N20 torque +1.92 %, thrust +2.85 %;
+    twist at r/R 0.85 -0.9 deg (-30 %), section distortion -26 %. Flap tip moves <= 0.04 %, edge tip <= 0.6 %.
+  * **It does not explain the non-converging tip twist (L45)**: tip twist falls to 2.25 deg at N30 under both loads,
+    so the tip value is a tip-group artefact (T35-F3, merged ~1900-node group at z 115.9-117.0), not a load effect.
+  * Convergence in N: production torque spread 0.33 % (N15-N30, non-monotone), twist 0.85 within 0.09 deg; skin-area
+    torque drifts monotonically -0.60 %, twist 0.85 +0.42 deg (+21 %) from N15 to N30, i.e. not converged at N30
+    for that quantity. Skin-area is the physically closer reading (aero pressure acts on the skin, webs carry none),
+    but neither is the chordwise Cp distribution; which load becomes production is a user decision (rule 1: no
+    independent reference arbitrates it at L3).
+- L63 (2026-11-24, **T39 result**, SLURM 11758717 N15 4:55 / 11758718 N30 18:29, both COMPLETED 0:0,
+  `logs/l3v2/t36_S1_n{15,30}.out`) S-1 mean |rel err| 0.2-0.85 vs the BeamDyn deck, N15 / N20 (L34) / N30:
+  EI_flap 4.95 / 5.03 / 5.37 % (pass / fail / fail), EI_edge 7.43 / 7.75 / 7.93 %, GJ box 9.53 / 9.46 / 9.19 %,
+  EA 6.98 / 7.02 / 7.00 %, mass 3.68 / - / 3.41 % (pass). EI_flap drifts monotonically **away** from the deck with
+  refinement (the shell is stiffer in flap than the deck, L34 ratio 1.045), so its 5 % verdict is not a scatter flip
+  (T33-2) but a converged ~5.4 % flap excess; EI_edge drifts the same way, GJ and EA are converged. Rule 9: the
+  S-1 rows must be quoted at one N with this sequence as their convergence evidence.
