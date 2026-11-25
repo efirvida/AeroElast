@@ -1240,7 +1240,7 @@ user. No band, no test, no store row is changed by T44.
 | T47 | S26 a, S27 | explore: references and comparison harness (BeamDyn deck K/M frames and labels, eta/arc grids, S-1 extractor, S-2/S-4 load and mode matching, w6 V1-V4 and BD substitution tools, store patterns of every v2 group) | pending | |
 | T48a | S28 | writer: S-1 deck reference of the same load case (GJ compliance, EI frame) + re-measure N15/N20/N30 | done (L81) | d8a6fc1 |
 | T48b | S29 | writer: no-FE layup measurements (cap width, section integrals vs deck/ED, gelcoat, offset Steiner) | done (L80) | 3d6c785 |
-| T48c | S30 | writer: composite closed-section verification with a known ABD (multi-ply, sandwich, thickness step) | pending | |
+| T48c | S30 | writer: composite closed-section verification with a known ABD (multi-ply, sandwich, thickness step) | done (L82) | c26ce97 |
 | T49 | S26 | inline: record T48a-c, store with named causes, re-ask the closure | pending | |
 - L79 (2026-11-25, **phase 6 audit results**, explorers mww6m6nl-3 (T45), mww6uai0-4 (T46), mww70afn-5 (T47),
   read-only, nothing executed: every effect below is an estimate until T48 measures it)
@@ -1323,3 +1323,17 @@ user. No band, no test, no store row is changed by T44.
   mass 3.68/3.97/3.41 passes. Signs unchanged. EI_flap converges on the red side (5.36 at N30). Tests: 7 new fast tests
   (`tests/support/test_s1_load_case_reference.py`, RED ImportError/TypeError -> GREEN), 18 passed with
   test_v2_sectional; `check.sh quick` OK. Store group 38 must be re-measured with this reference (T49).
+- L82 (2026-11-25, **T48c result**, worker mww7imp7-8, commit c26ce97, `tests/validation/blade/v2/test_composite_closed_section_abd.py`
+  33 passed in 243 s) Tubes built with the blade's own `v2_blade.mesh_from_raw` + `_inset`, S-1 extractors, closed-form
+  thin-wall reference from the ABD (EA = 2 pi R / a11, GJ = 2 pi R^3 / a66, EI ~ pi R^3 / a11; step wall: smeared
+  annular-sector integral + Bredt); tolerance written before the run (2 % discretisation + per-laminate thin-wall bound).
+  Finest-mesh errors: [0/45/-45/90] EA -0.15, EI +0.44, GJ -0.25 %; [+30/-30] <= 0.25 %; [+30]4 EA/GJ <= 0.21 %;
+  sandwich (E_core/E_face 1e-3) <= 0.25 %; **thickness step (48 / 6 mm) with the blade inset: EA +0.47, EI_flap -0.10,
+  EI_edge -0.91, GJ -1.06 %**, and its uniform control GJ -1.12 %. **The element, the laminate assembly and the
+  inset are verified on closed composite sections to ~1 %**: T45-3 / T46-1 cannot carry the residuals. The test is
+  sensitive: the same step tube with nodes on the OML misses EI_flap by +3.5 %.
+  Side observations for the blade (not measured on it): (i) the flexure transient of these composite tubes lasts far
+  longer than ~3R (EI_edge -16.7 / -0.9 / +0.74 % at L = 32 / 64 / 96 R), relevant to how far from a load or a
+  property change an S-1 station must be; (ii) element aspect matters: EI_flap +0.08 / +2.7 / +13 % at dz = 1 / 2 / 4
+  times the circumferential size -- the blade uses AR 1, but the TE strips reach aspect 31-84 (T46), so the TE share of
+  EI_edge is the place to look for the -1.8 pp the shell adds over its layup (L80).
