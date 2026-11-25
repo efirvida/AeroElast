@@ -1213,3 +1213,29 @@ user. No band, no test, no store row is changed by T44.
   closure rule. (3) Known-red: SLURM 11759298 (`check.sh full --only <S-2 v2 file> --record`, 1 failed 7 passed,
   `logs/check/full-only-20261125T102251.log`) recorded `test_dominant_component_matches_beam[LC4_distributed]` (v2) in
   `scripts/known-red-full.txt`, 32 entries outside the scope kept.
+- L78 (2026-11-25, user, closure question answered "No cerrar todavía", then verbatim) "me gustaria otro ciclo de
+  revision profunda para descartar bugs de implementacion nuevamente, o errores no fisicos de modelo". Opens phase 6
+  (S26-S27, T45-T48). T31 stays open.
+
+## Specs, phase 6 (L78)
+
+- S26 (scope, from the request): a new adversarial read-only cycle whose only goal is to rule out (a) implementation
+  bugs and (b) non-physical modelling errors -- an input, frame, unit, convention or discretisation choice that makes
+  the shell differ from the blade it claims to model -- behind every residual of the L3 v2 table (L77 and the closure
+  question: GJ 9.5 %, EI_edge 7.75 %, EA 7.0 %, EI_flap 5.0-5.4 %, mass 3.4-3.7 %, S-2 LC4 tip 5.23 %, LC3 edge tip
+  11.9 %, S-4 rated 1E -5.6 %). A residual is a deck-model difference only after this cycle finds no such cause.
+  It does not repeat phases 4-5 (L37-L42, L59): those findings are inputs, and each explorer states which earlier
+  claim it re-checks and which premise nobody verified before.
+- S27 (evidence rule, as S19): path:line for every claim; each finding carries its measured or bounded effect on one
+  table residual, or says which measurement would bound it; nothing is closed on a reading alone. The sign pattern of
+  the residuals is itself evidence: mass +, EA +, EI_flap + while EI_edge -, GJ - (one input error that would produce
+  this pattern must be looked for explicitly).
+
+## Tasks, phase 6
+
+| id | S | route | status | commit |
+|---|---|---|---|---|
+| T45 | S26 b, S27 | explore: windIO v2 -> shell model inputs (layup, ply thickness/angle, material frame, reference surface, webs, TE/LE, density) | pending | |
+| T46 | S26 a b, S27 | explore: element and assembly on the N20 blade mesh (MITC4/D on warped/twisted/razor-TE elements, ABD, drilling, root BC; the KO2017 twisted-beam red) | pending | |
+| T47 | S26 a, S27 | explore: references and comparison harness (BeamDyn deck K/M frames and labels, eta/arc grids, S-1 extractor, S-2/S-4 load and mode matching, w6 V1-V4 and BD substitution tools, store patterns of every v2 group) | pending | |
+| T48 | S26 | inline: measure / fix / record each finding; re-ask the closure | pending | |
