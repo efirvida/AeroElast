@@ -1238,7 +1238,7 @@ user. No band, no test, no store row is changed by T44.
 | T45 | S26 b, S27 | explore: windIO v2 -> shell model inputs (layup, ply thickness/angle, material frame, reference surface, webs, TE/LE, density) | pending | |
 | T46 | S26 a b, S27 | explore: element and assembly on the N20 blade mesh (MITC4/D on warped/twisted/razor-TE elements, ABD, drilling, root BC; the KO2017 twisted-beam red) | pending | |
 | T47 | S26 a, S27 | explore: references and comparison harness (BeamDyn deck K/M frames and labels, eta/arc grids, S-1 extractor, S-2/S-4 load and mode matching, w6 V1-V4 and BD substitution tools, store patterns of every v2 group) | pending | |
-| T48a | S28 | writer: S-1 deck reference of the same load case (GJ compliance, EI frame) + re-measure N15/N20/N30 | pending | |
+| T48a | S28 | writer: S-1 deck reference of the same load case (GJ compliance, EI frame) + re-measure N15/N20/N30 | done (L81) | d8a6fc1 |
 | T48b | S29 | writer: no-FE layup measurements (cap width, section integrals vs deck/ED, gelcoat, offset Steiner) | done (L80) | 3d6c785 |
 | T48c | S30 | writer: composite closed-section verification with a known ABD (multi-ply, sandwich, thickness step) | pending | |
 | T49 | S26 | inline: record T48a-c, store with named causes, re-ask the closure | pending | |
@@ -1312,3 +1312,14 @@ user. No band, no test, no store row is changed by T44.
   * Gelcoat is 3.6 pp of mass; the deck matches neither variant, so it does not settle whether the deck includes it.
   * Side finding: `tools/yaml_ei_independent.py` places the caps on the OML (EI_flap 6.35e9 vs 5.24e9 at eta 0.5,
     ~+17 %); its "4 %" docstring covers only the thin skin. Not used by any asserted row (to confirm in T49).
+- L81 (2026-11-25, **T48a result**, worker mww7imgq-6, commit d8a6fc1, SLURM 11759352 N15 2:47 / 11759354 N20 4:23 /
+  11759353 N30 13:48, `logs/l3v2/t48a_S1_n{15,20,30}.out`) S-1 deck references now of the shell's load case:
+  GJ = 1/(K^-1)[5,5] (pure torque, was raw K66), EI_edge/EI_flap = 1/(K^-1)[3,3]/[4,4] (moment about one axis, axial
+  force zero, K45 kept; was the elastic-centre principal eigenvalue), EA stays raw K33 (the shell EA is a uniform
+  axial strain with zero curvature). **T47-2 refuted**: the deck 6x6 is in global-aligned axes, not the twisted frame
+  (K45 principal angle -12 deg at z 17-23 matches the mesh chord angle -13/-11 deg), so no rotation; `sectional.py`
+  untouched. Mean |rel err| 0.2-0.85, N15 / N20 / N30, before (reproduces L63) -> after: EI_flap 4.95/5.03/5.37 ->
+  4.94/4.97/5.36; EI_edge 7.43/7.75/7.93 -> 7.25/7.58/7.76; **GJ 9.53/9.46/9.19 -> 8.26/8.16/7.98**; EA 7.02 unchanged;
+  mass 3.68/3.97/3.41 passes. Signs unchanged. EI_flap converges on the red side (5.36 at N30). Tests: 7 new fast tests
+  (`tests/support/test_s1_load_case_reference.py`, RED ImportError/TypeError -> GREEN), 18 passed with
+  test_v2_sectional; `check.sh quick` OK. Store group 38 must be re-measured with this reference (T49).
