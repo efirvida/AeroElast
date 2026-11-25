@@ -1103,3 +1103,25 @@ limitations D1/D2/EA/V-02 into the store, `check` at 0 errors, then L5 opens.
   known-red entries, re-derived with `--record`). Store group 59 (`regression --write`, cause T41 Rtip 120.675 ->
   120.97, `logs/l3v2/t41_g59_regression.out`): rated thrust 2.1036 -> 1.9032 %, rated torque 2.8754 -> 2.6269 % (both
   closer to the reference), Cp/Ct curve rows move <= 4e-4 pp; `check` 351 rows, 0 errors.
+- L69 (2026-11-24, **T38 split result**, `--load skin-residual`, SLURM 11759030 N15, login N20, 11759037 N30 (11759032
+  OOM at 8 GB on dev, rerun with --ntasks=8), `logs/l3v2/rated/skinresid_n{15,20,30}.json`; the tool's "rigid" torque is
+  20.6951 MN m before and after T41 at 4 decimals (presumably the zero-displacement deformed path, which already used
+  Rtip 120.97; not confirmed in the code), so all three variants share one Rtip). Deformed torque (MN m) / twist r/R 0.85 (deg) /
+  distortion max to 0.95 (mm):
+
+  | N | production (Bredt + equal residual) | Bredt + skin residual | all skin (no Bredt) |
+  |---|---|---|---|
+  | 15 | 19.386 / 3.09 / 151 | 19.556 (+0.88 %) / 2.64 / 183 | 19.756 (+1.91 %) / 1.99 / 120 |
+  | 20 | 19.323 / 3.07 / 154 | 19.415 (+0.47 %) / 2.87 / 181 | 19.695 (+1.92 %) / 2.16 / 114 |
+  | 30 | 19.370 / 3.00 / 158 | 19.339 (-0.16 %) / 3.07 / 175 | 19.638 (+1.39 %) / 2.42 / 110 |
+
+  * The residual weighting is a coarse-mesh effect: Bredt + skin residual converges onto production (+0.88, +0.47,
+    -0.16 %; twist 0.85 within 0.07 deg at N30). T35-F1 as stated (equal weight over webs) has no effect at N30.
+  * The whole ~1.4-1.9 % of "all skin" comes from replacing the Bredt wall flow of the span moment by a skin-weighted
+    minimum-norm couple; and "all skin" is not converged in N (torque -0.6 %, twist 0.85 +0.43 deg N15->N30), so by
+    rule 9 it cannot be quoted at N30. Production is converged (torque 0.33 %, twist 0.85 0.09 deg).
+  * Neither realisation is pressure-equivalent (aero pressure acts normal to the skin; Bredt is a tangential wall
+    traction, the minimum-norm couple circle-tangential): the gap is a load-introduction (Saint-Venant) sensitivity of
+    the section reading, ~1.4 % rated torque at N30, not a defect of one of them. L64's "area de piel" was answered on
+    L62's incomplete description (L65); recommendation revised: keep production, carry the gap as a model-uncertainty
+    band into L5. T40 held for the user.

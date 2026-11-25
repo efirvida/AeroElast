@@ -14,7 +14,12 @@ twist per strip (BEM sense, ``tw_def - tw_ref``, as ``l3_w6_run``), the twist of
 b chord line, c box, d skin arc) at r/R 0.5/0.7/0.85/0.95/tip, and the section distortion: rms over the ring nodes of
 the residual of the in-plane affine fit of the ring displacement (what no rigid rotation + affine strain explains).
 
-    scripts/aeroenv.sh env PYTHONPATH=$PWD W6_N=20 python tools/l3v2_t38_skin_area.py {skin-area,production} <out.json>
+``--load skin-residual`` (L65) separates the two effects ``skin-area`` mixes: production keeps its Bredt multi-cell wall
+flow for each ring's span moment (``realise_section_load``), and only the residual force and transverse moment that
+``ForceProjector._distribute`` spreads uniformly over every band node is spread by skin area instead, webs unloaded.
+
+    scripts/aeroenv.sh env PYTHONPATH=$PWD W6_N=20 python tools/l3v2_t38_skin_area.py \
+        {skin-area,skin-residual,production} <out.json>
 """
 
 import json
@@ -73,6 +78,59 @@ def skin_area_load(participant, mesh, forces):
     return out
 
 
+def skin_area_weights(mesh, x):
+    """Skin area carried by each node (element area split equally among its corners); 0 on web-only nodes."""
+    w = np.zeros(len(x))
+    for e in mesh.get_element_set("allOuterShellEls").elements:
+        e = e if hasattr(e, "node_ids") else mesh.get_element(e)
+        idx = [mesh.node_id_to_index[i] for i in e.node_ids]
+        pts = x[idx]
+        area = 0.5 * np.linalg.norm(np.cross(pts[1] - pts[0], pts[2] - pts[0]))
+        if len(pts) == 4:
+            area += 0.5 * np.linalg.norm(np.cross(pts[2] - pts[0], pts[3] - pts[0]))
+        w[idx] += area / len(pts)
+    return w
+
+
+def install_skin_residual():
+    """Patch ``ForceProjector`` so the residual solve of ``realise_section_load`` is skin-area weighted.
+
+    The wall-flow part is untouched; ``_distribute(strip, F, M)`` becomes ``f = W A^T (A W A^T)^-1 b`` over the
+    strip's skin nodes about the strip centroid (``strip.offsets``), with the force and moment asserted.
+    """
+    from aeroelast.solvers.bem import force_projection as fp
+
+    state = {}
+    init0 = fp.ForceProjector.__init__
+
+    def init(self, mesh, *args, **kwargs):
+        state["w"] = skin_area_weights(mesh, np.asarray(mesh.coords_array, float))
+        init0(self, mesh, *args, **kwargs)
+
+    def distribute(strip, F_strip, M_strip):
+        idx = np.asarray(strip.node_indices, int)
+        w = state["w"][idx]
+        keep = w > 0
+        if keep.sum() < 2:
+            raise RuntimeError(f"strip at r {strip.r_center:.3f} has {int(keep.sum())} skin nodes")
+        dk, wk = np.asarray(strip.offsets, float)[keep], w[keep]
+        a = np.zeros((6, 3 * len(dk)))
+        for j, dj in enumerate(dk):
+            a[:3, 3 * j : 3 * j + 3] = np.eye(3)
+            a[3:, 3 * j : 3 * j + 3] = np.array([[0, -dj[2], dj[1]], [dj[2], 0, -dj[0]], [-dj[1], dj[0], 0]])
+        b = np.concatenate([F_strip, M_strip])
+        wd = np.repeat(wk, 3)
+        lam = np.linalg.solve((a * wd) @ a.T, b)
+        out = np.zeros((len(idx), 3))
+        out[keep] = (wd * (a.T @ lam)).reshape(-1, 3)
+        got = np.concatenate([out.sum(0), np.cross(np.asarray(strip.offsets, float), out).sum(0)])
+        assert np.allclose(got, b, rtol=1e-8, atol=1e-6 * max(1.0, np.abs(b).max()))
+        return out
+
+    fp.ForceProjector.__init__ = init
+    fp.ForceProjector._distribute = staticmethod(distribute)
+
+
 def distortion_rms_mm(participant, disp, ring):
     """rms [mm] of the in-plane affine-fit residual of the ring displacement (None for a ring under 4 nodes)."""
     ring = np.asarray(ring, int)
@@ -99,8 +157,10 @@ def main():
     from aeroelast.solvers.bem.section_contour import ring_section_rotation, ring_tributary_lengths
 
     load, out = sys.argv[1], Path(sys.argv[2])
-    if load not in ("skin-area", "production"):
-        raise SystemExit("load must be skin-area or production")
+    if load not in ("skin-area", "skin-residual", "production"):
+        raise SystemExit("load must be skin-area, skin-residual or production")
+    if load == "skin-residual":
+        install_skin_residual()
     n_chord = int(os.environ.get("W6_N", "20"))
     p, disp = l3.solve_rated(
         0.25,
