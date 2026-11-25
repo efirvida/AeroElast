@@ -40,7 +40,7 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT))
 sys.path.insert(0, str(REPO_ROOT / "tools"))
 
-from tools.beam_reference import load_beamdyn_blade, load_elastodyn_blade  # noqa: E402
+from tools.beam_reference import load_beamdyn_blade, load_beamdyn_load_case, load_elastodyn_blade  # noqa: E402
 
 REF_DIR = REPO_ROOT / "tests" / "IEA15MW" / "reference"
 ELASTODYN_FILE = REF_DIR / "IEA-15-240-RWT_ElastoDyn_blade.dat"
@@ -370,6 +370,19 @@ def main() -> int:
         ea_err = np.nanmean(np.abs(ea_clt[mid2] / ea_bd[mid2] - 1))
         gj_err = np.nanmean(np.abs(gj_static[mid2] / gj_bd[mid2] - 1))
         print(f"\nmid-span mean |rel err| (0.2–0.85R): EA_CLT={ea_err:.2%}  GJ={gj_err:.2%}")
+
+    # S28 (T48a): the deck stiffness of the SAME load case the shell applies, from the full 6x6 (additive: the lines
+    # above keep the raw K / principal-EI reference); raw K44/K55/K66 stay beside the asserted value.
+    lc = load_beamdyn_load_case(BEAMDYN_FILE)
+    ref = {"EI_flap": (z_static, ei_flap_static, _interp(lc.z, lc.k55, z_static), _interp(lc.z, lc.ei_flap_moment, z_static), mid),
+           "EI_edge": (z_static, ei_edge_static, _interp(lc.z, lc.k44, z_static), _interp(lc.z, lc.ei_edge_moment, z_static), mid),
+           "GJ": (zs, gj_static, _interp(lc.z, lc.k66, zs), _interp(lc.z, lc.gj_torque, zs), mid2),
+           "EA_CLT": (zs, ea_clt, _interp(lc.z, lc.k33, zs), _interp(lc.z, lc.ea_strain, zs), mid2)}
+    for name, (_z, shell, raw, lcd, m) in ref.items():
+        if m.any():
+            print(f"[S1 S28] {name}: raw deck {np.nanmean(raw[m])/1e9:.3f} | load-case deck {np.nanmean(lcd[m])/1e9:.3f} | "
+                  f"shell {np.nanmean(shell[m])/1e9:.3f} GN(m2) ; mean|rel| vs raw {np.nanmean(np.abs(shell[m]/raw[m]-1)):.2%}, "
+                  f"vs load case {np.nanmean(np.abs(shell[m]/lcd[m]-1)):.2%}")
 
     out_csv = REPO_ROOT / "docs" / "validation_data" / "generated" / "s1_sectional_properties.csv"
     out_csv.parent.mkdir(parents=True, exist_ok=True)

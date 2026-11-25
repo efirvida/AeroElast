@@ -141,6 +141,105 @@ def load_beamdyn_blade(path: str | Path, blade_length: float = 117.0) -> BeamDyn
     )
 
 
+# ---------------------------------------------------------------------------
+# Deck stiffness of a stated LOAD CASE (S28, odd/tasks/l3-v2-closure.md T48a)
+# ---------------------------------------------------------------------------
+
+def rotate_section_frame(K: np.ndarray, angle: float | np.ndarray) -> np.ndarray:
+    """The 6x6 (or stack (n,6,6)) K expressed in a frame rotated by ``angle`` [rad] about axis 3 (the span).
+
+    New axes = old axes rotated by +angle about axis 3, so v_new = R(angle)^T v_old for forces, moments, strains and
+    curvatures alike: K_new = T K T^T with T = blockdiag(R^T, R^T, ...) on the (1,2) and (4,5) pairs. ``angle`` is a scalar
+    or one value per station.
+    """
+    K = np.asarray(K, dtype=np.float64)
+    ang = np.broadcast_to(np.asarray(angle, dtype=np.float64), K.shape[:-2])
+    c, s = np.cos(ang), np.sin(ang)
+    T = np.zeros(K.shape)
+    T[..., 2, 2] = T[..., 5, 5] = 1.0
+    for o in (0, 3):
+        T[..., o, o] = c
+        T[..., o, o + 1] = s
+        T[..., o + 1, o] = -s
+        T[..., o + 1, o + 1] = c
+    return T @ K @ np.swapaxes(T, -1, -2)
+
+
+def load_case_stiffness(K: np.ndarray, index: int, frame_angle: float | np.ndarray = 0.0) -> np.ndarray:
+    """Stiffness of the load case 'resultant ``index`` (0-based row of the 6x6) alone, every other resultant zero'.
+
+    = 1 / (K^-1)[index, index] of the FULL 6x6, optionally read in a frame rotated by ``frame_angle`` about the span
+    (``rotate_section_frame``; 0 keeps the deck frame). index 5 is a pure torque (shear free: K66 - c^T Ks^-1 c), 3 and 4 a
+    pure moment about axis 1 / 2 (axial force and the other moment zero), 2 a pure axial FORCE. A strain-driven axial
+    stiffness (uniform strain, curvatures zero) is the raw K[2, 2] instead.
+    """
+    K = np.asarray(K, dtype=np.float64)
+    if np.any(np.asarray(frame_angle) != 0.0):
+        K = rotate_section_frame(K, frame_angle)
+    return 1.0 / np.linalg.inv(K)[..., index, index]
+
+
+@dataclass
+class BeamDynLoadCase:
+    """Raw deck diagonals next to the stiffness of the load case the shell S-1 extraction applies (see
+    ``load_case_stiffness``). ``ei_edge_moment`` pairs with K44 (moment about axis 1: edgewise), ``ei_flap_moment`` with K55,
+    ``gj_torque`` with K66, ``ea_strain`` (= K33, the CLT section integral's load case) and ``ea_force`` with K33."""
+    z: np.ndarray
+    k6: np.ndarray            # (n, 6, 6) section stiffness matrices as in the file
+    k33: np.ndarray
+    k44: np.ndarray
+    k55: np.ndarray
+    k66: np.ndarray
+    gj_torque: np.ndarray
+    ei_edge_moment: np.ndarray
+    ei_flap_moment: np.ndarray
+    ea_strain: np.ndarray
+    ea_force: np.ndarray
+
+
+def load_beamdyn_load_case(path: str | Path, blade_length: float = 117.0,
+                           frame_angle: float | np.ndarray = 0.0) -> BeamDynLoadCase:
+    """Parse the BeamDyn deck's full 6x6 K per station and derive the load-case stiffnesses (``frame_angle`` as in
+    ``load_case_stiffness``; the default keeps the deck frame, which is untwisted: its principal angle is the section's own)."""
+    lines = [l.strip() for l in open(path)]
+    i = 0
+    while i < len(lines) and "DISTRIBUTED PROPERTIES" not in lines[i]:
+        i += 1
+    i += 1
+    zs, ks = [], []
+    while i < len(lines):
+        parts = lines[i].split()
+        if len(parts) != 1:
+            i += 1
+            continue
+        try:
+            s = float(parts[0])
+        except ValueError:
+            i += 1
+            continue
+        j = i + 1
+        while j < len(lines) and not lines[j]:
+            j += 1
+        ks.append(np.array([[float(x) for x in lines[j + k].split()] for k in range(6)]))
+        zs.append(s * blade_length)
+        j += 6
+        while j < len(lines) and not lines[j]:
+            j += 1
+        i = j + 6  # skip the mass matrix
+    if not zs:
+        raise ValueError(f"No stations parsed from {path}")
+    k6 = np.asarray(ks)
+    kr = rotate_section_frame(k6, frame_angle) if np.any(np.asarray(frame_angle) != 0.0) else k6
+    return BeamDynLoadCase(
+        z=np.asarray(zs), k6=k6,
+        k33=kr[:, 2, 2].copy(), k44=kr[:, 3, 3].copy(), k55=kr[:, 4, 4].copy(), k66=kr[:, 5, 5].copy(),
+        gj_torque=load_case_stiffness(k6, 5, frame_angle),
+        ei_edge_moment=load_case_stiffness(k6, 3, frame_angle),
+        ei_flap_moment=load_case_stiffness(k6, 4, frame_angle),
+        ea_strain=kr[:, 2, 2].copy(), ea_force=load_case_stiffness(k6, 2, frame_angle),
+    )
+
+
 def reference_axis_length(keypoints: np.ndarray, refine: int = 32) -> float:
     """Arc length of a BeamDyn reference axis through its key points (n x 3, m).
 
