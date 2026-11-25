@@ -2,7 +2,7 @@
 deformed geometry (the two production feedback channels: strip radius, elastic twist). Same construction as
 ``tools/l3_torque_sensitivity.py`` (``solve_rated`` with the production wall flow, as ``diagnose_gc_twist_chord.py``).
 
-    scripts/aeroenv.sh env PYTHONPATH=$PWD python tools/l3_w6_run.py {base,V1,V2,V3} logs/chord_scaled/w6/<variant>.json
+    scripts/aeroenv.sh env PYTHONPATH=$PWD python tools/l3_w6_run.py {base,V1,V2,V3,V4} logs/chord_scaled/w6/<variant>.json
 """
 
 import json
@@ -28,7 +28,8 @@ FACTORS = Path(
 def main():
     variant, out = sys.argv[1], Path(sys.argv[2])
     do_g, do_e = variant in ("V1", "V3"), variant in ("V2", "V3")
-    transform = sc.make_transform(FACTORS, do_g, do_e) if variant != "base" else None
+    do_f = variant == "V4"  # T44: EI_flap scaled to the deck (factors file with fF: W6_FACTORS=logs/l3v2/t44_factors.json)
+    transform = sc.make_transform(FACTORS, do_g, do_e, do_f) if variant != "base" else None
     # W6_N: chord divisions of the gmsh mesh (default 20); the rule-9 convergence sequence of the rated loads runs it at
     # 15/20/30 (odd/tasks/l3-v2-closure.md L38)
     n_chord = int(os.environ.get("W6_N", "20"))
