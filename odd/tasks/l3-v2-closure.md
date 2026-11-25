@@ -1002,7 +1002,7 @@ limitations D1/D2/EA/V-02 into the store, `check` at 0 errors, then L5 opens.
 | T38 | S21 c | writer: rated one-way N15/N20/N30 with skin-area load weighting vs production (T35-F1, F3) | done (L62); production load choice awaiting user | fde5847 |
 | T39 | S21 a | SLURM: S-1 at HEAD on N15/N30 (T33-2), jobs 11758717/18 | done (L63) | |
 | T40 | S23 | inline: production BEM -> shell load by skin tributary area, webs unloaded; tests; N-sequence | pending | |
-| T41 | S24 | inline: one Rtip = max(station r) on the rigid and deformed BEM paths; L4 re-measure with named cause | done (L66-L68) | see L68 |
+| T41 | S24 | inline: one Rtip = max(station r) on the rigid and deformed BEM paths; L4 re-measure with named cause | done (L66-L68) | 417b0f3 |
 - L58 (2026-11-24, **T32 native review of the production slice: approved**, lineage review-83050aa0bb0268e1, worktree
   `.worktrees/review-prod` at f75e6fb, base 3f637b9, lenses risk + reliability, 10 files / +299 -38; authority burned by
   the acknowledgement) Three non-blocking findings, handled: R3-001 a blank `element_size:` / `chord_divisions:` (None)
