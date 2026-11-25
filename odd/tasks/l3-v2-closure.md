@@ -1239,7 +1239,7 @@ user. No band, no test, no store row is changed by T44.
 | T46 | S26 a b, S27 | explore: element and assembly on the N20 blade mesh (MITC4/D on warped/twisted/razor-TE elements, ABD, drilling, root BC; the KO2017 twisted-beam red) | pending | |
 | T47 | S26 a, S27 | explore: references and comparison harness (BeamDyn deck K/M frames and labels, eta/arc grids, S-1 extractor, S-2/S-4 load and mode matching, w6 V1-V4 and BD substitution tools, store patterns of every v2 group) | pending | |
 | T48a | S28 | writer: S-1 deck reference of the same load case (GJ compliance, EI frame) + re-measure N15/N20/N30 | pending | |
-| T48b | S29 | writer: no-FE layup measurements (cap width, section integrals vs deck/ED, gelcoat, offset Steiner) | pending | |
+| T48b | S29 | writer: no-FE layup measurements (cap width, section integrals vs deck/ED, gelcoat, offset Steiner) | done (L80) | 3d6c785 |
 | T48c | S30 | writer: composite closed-section verification with a known ABD (multi-ply, sandwich, thickness step) | pending | |
 | T49 | S26 | inline: record T48a-c, store with named causes, re-ask the closure | pending | |
 - L79 (2026-11-25, **phase 6 audit results**, explorers mww6m6nl-3 (T45), mww6uai0-4 (T46), mww70afn-5 (T47),
@@ -1292,3 +1292,23 @@ user. No band, no test, no store row is changed by T44.
   circumference built with the same node inset as `tests/support/v2_blade.py`; extract EA, EI, GJ with the S-1
   extractor; tolerance written down with its justification (thin-wall error bound h/R) before running; mesh
   convergence shown (rule 9).
+- L80 (2026-11-25, **T48b result**, worker mww7imoj-7, `tools/l3v2_t48b_layup.py`, 21 s, `logs/l3v2/t48b_layup.json`;
+  layers at their true depth below the OML, webs trimmed to the cap inner face; shell values from
+  `logs/l3v2/sections/shell_s1_raw.json` (N20); signed band means over eta 0.2-0.85, vs the deck)
+
+  | | shell N20 | layup (gelcoat) | layup (no gelcoat) | ElastoDyn | shell / layup |
+  |---|---|---|---|---|---|
+  | mass | +3.23 % | +1.35 % | -2.28 % | +3.94 % | +1.90 % |
+  | EA | +6.52 % | +6.14 % | +5.94 % | - | +0.36 % |
+  | EI_flap | +5.33 % | +4.18 % | +4.06 % | +8.71 % | +1.12 % |
+  | EI_edge | -4.66 % | -2.78 % | -3.51 % | +2.17 % | -1.82 % |
+
+  * **The yaml layup itself differs from the deck by most of each residual**, with no FE: EA +6.1 of +6.5 pp, EI_flap
+    +4.2 of +5.3 pp, EI_edge -2.8 of -4.7 pp. So the bulk is C (yaml vs deck), not our model; what the shell adds over
+    its own layup (FE + mesh + modelling) is EA +0.4, EI_flap +1.1, EI_edge -1.8, mass +1.9 pp.
+  * T45-1 ruled out: loft widths vs yaml caps 1.003, LE 1.004 (TE 1.036, peak 1.077 at eta 0.3).
+  * Of the shell-over-layup gap: web-cap overlap +0.39 % mass (of 1.9 pp); the mesh plane off the true laminate plane
+    +0.65 % EI_flap (of 1.1 pp), +0.04 % edge; the Steiner term proper is negligible (0.007 %).
+  * Gelcoat is 3.6 pp of mass; the deck matches neither variant, so it does not settle whether the deck includes it.
+  * Side finding: `tools/yaml_ei_independent.py` places the caps on the OML (EI_flap 6.35e9 vs 5.24e9 at eta 0.5,
+    ~+17 %); its "4 %" docstring covers only the thin skin. Not used by any asserted row (to confirm in T49).
