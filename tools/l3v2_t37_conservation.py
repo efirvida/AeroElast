@@ -248,7 +248,7 @@ def measure(p, az_deg):
     mp_raw = float((Mp * dr).sum())
     mp_signed = float((-sign * Mp * dr).sum())
     # the dr rule itself: CCBlade integrates with the trapezoid on [Rhub, Rtip] (zero load at both ends), the projector with
-    # ``strip_edges`` (mirrored half cells at both ends); T34-F4 puts the last deck station past ``rotor_radius``
+    # ``strip_edges`` (mirrored half cells at both ends); before T41 the last deck station sat past ``rotor_radius`` (T34-F4)
     cos_precone = float(np.cos(rotor.precone))
     T0, _y0, _z0, Q0, M0 = ccblade_integral(rotor, Np, Tp, precone=0.0)
     chain = ccblade_chain(rotor, Np, Tp)

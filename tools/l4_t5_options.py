@@ -127,7 +127,7 @@ def main():
     yb = p.load_blade_aero(str(p.YAML_BLADE))
     out["yaml_blade"] = {
         "Rhub": yb.hub_radius,
-        "Rtip": yb.rotor_radius,
+        "Rtip": yb.tip_radius,
         "r_tip_station": float(yb.r[-1]),
     }
     ry = ours(yb, case, tilt=tilt, precone=cone)

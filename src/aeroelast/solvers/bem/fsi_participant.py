@@ -1052,9 +1052,11 @@ class BEMFSIParticipant:
         # too); the max() only keeps every station at or inside Rtip, because a
         # station past it gives Prandtl factortip < 0 -> exp(+) > 1 -> acos(NaN).
         # It takes no buffer: a buffer would open a tip gap the rigid path does not have.
+        # The reference is ``tip_radius``, the rigid path's own Rtip, so a zero displacement
+        # rebuilds the rigid tip (T34-F4: ``rotor_radius`` can be a projection inside the tip).
         tip = int(np.argmax(self._ref_r))
         rotor_radius = max(
-            ba.rotor_radius + float(r_def[tip] - self._ref_r[tip]),
+            ba.tip_radius + float(r_def[tip] - self._ref_r[tip]),
             float(np.max(r_def)),
         )
 

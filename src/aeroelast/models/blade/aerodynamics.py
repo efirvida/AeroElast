@@ -154,6 +154,18 @@ class BladeAero:
         return np.array([s.r for s in self.stations])
 
     @property
+    def tip_radius(self) -> float:
+        """BEM tip radius ``Rtip`` (m), along the blade like the stations: ``max(rotor_radius, max r)``.
+
+        ``rotor_radius`` from a windIO ``rotor_diameter`` is the coned-and-prebent projection
+        (120.675 m for IEA-15 v2) and can sit inside the last station (120.97 m), which would
+        put that station past CCBlade's ``Rtip``.  Every BEM path takes its tip radius from here
+        (odd/tasks/l3-v2-closure.md T41, S24).  ``rotor_radius`` itself is unchanged: rotor area
+        and power coefficients keep their normalisation.
+        """
+        return max(float(self.rotor_radius), float(np.max(self.r)))
+
+    @property
     def chord(self) -> np.ndarray:
         """Chord at each station (m)."""
         return np.array([s.chord for s in self.stations])

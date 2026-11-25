@@ -288,7 +288,7 @@ class BEMSolver:
             theta=theta_deg,
             af=af_list,
             Rhub=blade_aero.hub_radius,
-            Rtip=blade_aero.rotor_radius,
+            Rtip=blade_aero.tip_radius,
             B=blade_aero.n_blades,
             rho=rho,
             mu=mu,

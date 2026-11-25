@@ -36,5 +36,5 @@ for case in sp.CASES:
     l, _ = s.rotor.distributedAeroLoads(case[0], case[1], case[2], 0.0)
     r = blade.r
     print(
-        f"   ours Np last 3 nodes {np.round(l['Np'][-3:], 1)} N/m at r={np.round(r[-3:], 2)}, Rtip={blade.rotor_radius}; AD Fn last 3 {np.round(ref.fn[-3:], 1)}"
+        f"   ours Np last 3 nodes {np.round(l['Np'][-3:], 1)} N/m at r={np.round(r[-3:], 2)}, Rtip={blade.tip_radius}; AD Fn last 3 {np.round(ref.fn[-3:], 1)}"
     )

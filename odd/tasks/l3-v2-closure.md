@@ -984,6 +984,11 @@ limitations D1/D2/EA/V-02 into the store, `check` at 0 errors, then L5 opens.
 - S22 (close): every new finding is fixed or recorded with its effect before L5; moved store rows are written only
   with a named cause; the native review covers the production slice (334b69b..f75e6fb) as its own candidate.
 
+- S23 (user decision L64): the production BEM -> shell load is distributed by skin tributary area, webs unloaded,
+  every strip resultant kept; its convergence in N is shown for torque, thrust and twist before it is quoted.
+- S24 (user decision L64): the rigid and deformed BEM paths use one Rtip, max(station r); L4 rows that move are
+  re-measured with the cause named.
+
 ## Tasks, phase 5
 
 | id | S | route | status | commit |
@@ -996,6 +1001,8 @@ limitations D1/D2/EA/V-02 into the store, `check` at 0 errors, then L5 opens.
 | T37 | S21 b, c | writer: measure BEM -> shell conservation on the production N20 mesh (force, shaft torque, thrust, root flap moment, per strip; T34-F1/F2/F5, T35-F2) | done (L61) | ecea972 |
 | T38 | S21 c | writer: rated one-way N15/N20/N30 with skin-area load weighting vs production (T35-F1, F3) | done (L62); production load choice awaiting user | fde5847 |
 | T39 | S21 a | SLURM: S-1 at HEAD on N15/N30 (T33-2), jobs 11758717/18 | done (L63) | |
+| T40 | S23 | inline: production BEM -> shell load by skin tributary area, webs unloaded; tests; N-sequence | pending | |
+| T41 | S24 | inline: one Rtip = max(station r) on the rigid and deformed BEM paths; L4 re-measure with named cause | done (L66-L68) | see L68 |
 - L58 (2026-11-24, **T32 native review of the production slice: approved**, lineage review-83050aa0bb0268e1, worktree
   `.worktrees/review-prod` at f75e6fb, base 3f637b9, lenses risk + reliability, 10 files / +299 -38; authority burned by
   the acknowledgement) Three non-blocking findings, handled: R3-001 a blank `element_size:` / `chord_divisions:` (None)
@@ -1069,3 +1076,30 @@ limitations D1/D2/EA/V-02 into the store, `check` at 0 errors, then L5 opens.
   refinement (the shell is stiffer in flap than the deck, L34 ratio 1.045), so its 5 % verdict is not a scatter flip
   (T33-2) but a converged ~5.4 % flap excess; EI_edge drifts the same way, GJ and EA are converged. Rule 9: the
   S-1 rows must be quoted at one N with this sequence as their convergence evidence.
+- L64 (2026-11-24, **user decisions on L62 and L60**, answers to the two questions, verbatim choices) "Área de piel
+  (recomendado)" for the production BEM -> shell load; "Unificar a max(r) (recomendado)" for Rtip (T34-F4). Opens
+  S23/T40 and S24/T41.
+- L65 (2026-11-24, **correction to L59 T35-F1 and to the L64 question**) Production does not spread the whole strip
+  load uniformly: `realise_section_load` (`force_projection.py:1061`) carries each ring's span moment as the Bredt
+  multi-cell wall flow (webs included, `element_properties` given by the CLI, `fsi_participant.py:486-498`), and only
+  the residual force and transverse moment go through the equal-weight `_distribute`. T38 `skin-area` replaced both
+  (wall flow discarded, all six resultants skin-weighted), so L62's +1.9 % torque mixes two effects. The question put
+  to the user described only the second. T40 is held until the split is measured: `--load skin-residual` (wall flow
+  kept, residual skin-weighted), SLURM 11759030/31/32 N15/N20/N30, `logs/l3v2/rated/skinresid_n*.json`.
+- L66 (2026-11-24, **T41**) RED `tests/validation/bem/test_bem_tip_radius.py`: rigid `Rtip` 120.67532 vs last station
+  120.97, zero-displacement rebuild 120.97 vs rigid 120.675 (2 failed, 1 passed). Fix: `BladeAero.tip_radius =
+  max(rotor_radius, max r)` (`models/blade/aerodynamics.py`), used by `BEMSolver` (`engine.py` Rtip) and as the
+  reference of `_rebuild_bem_solver`; `rotor_radius` unchanged, so rotor area / Cp normalisation do not move. GREEN:
+  3 new + test_bem_engine + test_bem_participant_rotor_frame, 70 passed. L4 rows re-measure: background check.
+- L67 (2026-11-24, **T41 independent verify**, gentle-ai-verify mwvfoulp-2-c727, Risk item 3) S24 PASS: only a
+  `BladeAero` with `rotor_radius < max r` moves (the windIO v2 loader path: rigid BEM in fsi_participant, standalone,
+  validation.py:897); Cp/Cq/TSR normalisation read `rotor_radius` and do not move; the L4 OpenFAST parity blade
+  (`tests/support/openfast_bem.py:344`) has `rotor_radius == max r`, so those rows cannot move. Coverage gap closed
+  with a non-zero tip-displacement test (4 passed); stale `Rtip` labels in `tools/l4_t5_options.py`,
+  `tools/l4_t3_pitchshift.py`, `tools/l3v2_t37_conservation.py` fixed. Rows that can move: V-01 and every rigid-path
+  number built from the v2 yaml (L4 measurement pending, background job).
+- L68 (2026-11-24, **T41 L4 re-measure**) `check.sh full --only` V-01 + BEM parity/polars/torque-sense/prebend/
+  load-frame: 69 passed, 1 xfailed (`logs/check/full-only-20261124T221644.log`); 12 parity ids flagged `now-runs` (stale
+  known-red entries, re-derived with `--record`). Store group 59 (`regression --write`, cause T41 Rtip 120.675 ->
+  120.97, `logs/l3v2/t41_g59_regression.out`): rated thrust 2.1036 -> 1.9032 %, rated torque 2.8754 -> 2.6269 % (both
+  closer to the reference), Cp/Ct curve rows move <= 4e-4 pp; `check` 351 rows, 0 errors.
