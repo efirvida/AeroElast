@@ -1008,8 +1008,9 @@ limitations D1/D2/EA/V-02 into the store, `check` at 0 errors, then L5 opens.
 | T39 | S21 a | SLURM: S-1 at HEAD on N15/N30 (T33-2), jobs 11758717/18 | done (L63) | |
 | T40 | S23 | closed without code change: production load kept, all-skin gap carried as an L5 band (L70) | done (L69-L70) | 2b0b8e0 |
 | T42 | S25 | worker: counters + log for the silent strip paths; tests | done (L71) | f1497fe |
-| T43 | S22 | SLURM: store group 39 (S-2) on N20, no write (T33-1 rule 9), job 11759047 | running | |
+| T43 | S22 | SLURM: store group 39 (S-2) on N20 (T33-1 rule 9): 11759047 timed out (L73), 11759268 stale tip pattern (L74), 11759277 measured (L75), 11759290 written (L76) | done | 4af9e08, 9c457f1 |
 | T41 | S24 | inline: one Rtip = max(station r) on the rigid and deformed BEM paths; L4 re-measure with named cause | done (L66-L68) | 417b0f3 |
+| T44 | S2 (plan), S7 | worker: EI_flap torque/power/thrust sensitivity on N20 (the LC4 tip red, L75) | pending | |
 - L58 (2026-11-24, **T32 native review of the production slice: approved**, lineage review-83050aa0bb0268e1, worktree
   `.worktrees/review-prod` at f75e6fb, base 3f637b9, lenses risk + reliability, 10 files / +299 -38; authority burned by
   the acknowledgement) Three non-blocking findings, handled: R3-001 a blank `element_size:` / `chord_divisions:` (None)
@@ -1155,3 +1156,47 @@ limitations D1/D2/EA/V-02 into the store, `check` at 0 errors, then L5 opens.
   sampling, the L70 load-introduction band (torque +1.39 %, thrust +1.99 %, twist 0.85 3.00 vs 2.42 deg), the T34-F5
   rule (compare sum Np dr at the same azimuth); (3) T31 close (`tools/validation_matrix.py check`), L5 handoff.
   Resume: this file from "## Specs, phase 5" + `squeue -u $USER` / `sacct -j 11759047`.
+- L73 (2026-11-25, user: "continuamos cerrando todo la validacion para llegar a L5") **T43 timed out again** (SLURM
+  11759047, 1:30:01 TIMEOUT, empty json/err). Root cause of this and of L54: groups 38-44, 59, 72 declare no
+  `source_files`, so `regression` without `--scope` built an empty scope and `capture_prints` called pytest with no
+  path, which collects the whole suite from the repository root. L57 already showed `--scope` works; the tool now
+  refuses an empty scope like `extract` does (`group G declares no source file; pass --scope`), RED (ran pytest with
+  scope '') -> GREEN in `tools/tests/test_validation_matrix.py`. `logs/l3v2/t17_store.sbatch` takes `SCOPE` and `REV`
+  (compute nodes have no git: the `git: command not found` of 11758524/11759047). Rerun 11759268, sequana_cpu_dev,
+  scope `tests/validation/blade/v2/test_v2_iea15mw_s2_static_prescribed.py`, N20.
+- L74 (2026-11-25) 11759268 COMPLETED in 8:49 (`logs/l3v2/t17_g39_stalepattern.json`): the three interior-station rows
+  `changed` (LC1 4.6547 -> 4.5669 %, LC2 +0.1292 pp, LC4 -0.0705 pp) and both asserted tip rows `unmapped` (0 printed
+  residuals). Cause: d7dfa7c (T12, S10) rewrote the tip print as "shell tip-ring mean (arc-weighted) X ... ; single
+  argmax-z node ...", and the group 39 pattern still expected one token after `shell` and a line ending in `)`; the
+  pattern tests passed because they fed the pre-T12 line. Tests now feed the current f-string (RED 2 -> GREEN), the
+  pattern bounds the first clause with `[^;]` so the node diagnostics are never read as a residual. Also red in
+  `tools/tests/test_validation_matrix.py` (full file 184 passed / 2 failed, 9 min): the T41 and T42 test files were
+  under `tests/validation/` with no group -> declared `out_of_scope` with their reason (GREEN); the other red,
+  `test_every_group_re_derives_to_the_rows_on_disk` (15 stale groups 15-36), is the store debt recorded under "Out of
+  today" (L-S86), not touched by this change. `check` 351 rows, 0 errors. Commit 4af9e08. Native review of the
+  candidate: START blocked at `candidate-view` (`checkout-index` 10 s timeout on Lustre), no lineage created, no retry.
+- L75 (2026-11-25, **T43 group 39 measured on N20**, SLURM 11759277 9:55, `logs/l3v2/t17_g39.json`, current pattern)
+  first v2 N20 measurement of the S-2 rows, mesh + S10 metric + S10 load distribution changed together vs the stored
+  v1 es 0.25 node values (not separable from this run): LC1 tip 4.8398 -> 4.7539 %, **LC4 tip 4.8106 -> 5.2287 %
+  (pass -> FAIL, bound 5 %)**, LC2 tip 3.4193 % and LC3 edge tip 11.9294 % informational, stations LC1 4.5669 /
+  LC2 1.8083 / LC4 4.5904 %. Cause of LC4 already measured (L34 corrected decomposition): (1 + X+C)(1 + B) - 1 with
+  X+C -3.59 % (sections: the shell is stiffer in flap than the deck, the converged EI_flap excess of S-1, 4.95 /
+  5.03 / 5.37 % at N15/N20/N30, L63) and B -1.70 % (beam reduction, inside the +-2.5 % station band). It is the
+  static face of the S-1 EI_flap red, not a new mechanism. Missing for its declaration (plan S2): an EI_flap
+  sensitivity on rated torque/power/thrust (T2 measured GJ, EI_edge, EA only) -> T44. The LC4 v2 test is in no
+  known-red registry (the registry still names the deleted v1 file).
+
+### T44 -- EI_flap sensitivity on N20 (plan S2, the LC4 tip red of L75)
+
+Same recipe as T2/L22 (`tools/l3_w6_scale.py` + `tools/l3_w6_run.py`: rated one-way 10.59 m/s, 7.56 rpm, pitch 0,
+gmsh chord-scaled N20 AR 1, production load and twist), one new variant V4: the shell's flap stiffness scaled to the
+deck's EI_flap over the span (the same per-eta scaling V2 applies to EI_edge, on the min principal EI), every other
+stiffness unchanged (print the per-eta EI_edge/GJ/EA ratios of V4 vs base to show it). Output: torque, power, thrust,
+tip flap/edge, twist r/R 0.85 deltas of V4 vs base, with base reproducing the L8/L10 base to its printed digits.
+Acceptance (closure rule): declarable with D1 when the torque/power sensitivity is below 1 %; above 1 % it goes to the
+user. No band, no test, no store row is changed by T44.
+- L76 (2026-11-25) Group 39 written: SLURM 11759290 (8:19, `regression --group 39 --scope <S-2 v2 file> --write`,
+  N20, `logs/l3v2/t17_g39_write.json`), 5 measurements + source digest, cause recorded in L75 (first v2 N20
+  measurement; mesh, tip metric and load distribution changed together). LC4 tip 5.2287 % is stored as measured,
+  i.e. a red, undeclared until T44. `check` 351 rows, 0 errors. Known-red re-derivation for the v2 S-2 file:
+  SLURM 11759298 (`logs/l3v2/t17_knownred.sbatch`, `check.sh full --only <file> --record`).

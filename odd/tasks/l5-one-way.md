@@ -12,6 +12,30 @@ below is trusted against its independent reference or declared with cause and to
 
 - S5 (user L32, verbatim): "Claro que B, si vamos por A el codigo sera cada vez mas inmanejable" -- B = the Rust RotorFsi K_G rebuild uses static-solve centrifugal membrane stresses (K u = f_cf on the free DOFs, stress recovery, K_G(u) on deformed coords), the same physics as the Python `assemble_geometric_stiffness`; the local sigma = rho w^2 r l_char estimate is removed, not kept as a fallback.
 
+- S6 (carried from the L3 v2 closure, odd/tasks/l3-v2-closure.md L43, L59-L72; every bound below is measured on gmsh
+  chord-scaled N20 AR 1 unless stated, and every L5 number is compared on that same configuration, AGENTS.md rule 9):
+  * **twist definition (L43, the largest open sensitivity, user decision deferred to this session)**: at r/R 0.85 the
+    four ring readings spread -1.4 (chord line) to -3.2 deg (skin arc); rated torque moves up to +3.45 %, thrust up to
+    +7.0 % (chord line vs production); the three structural readings (production, box, skin arc) agree within 0.74 %
+    torque / 2.3 % thrust. Same decision as S4.
+  * **load-introduction band (L69-L70, user: "Mantener producción + banda en L5")**: production (Bredt wall flow + equal
+    residual) vs all-skin, N30: rated torque +1.39 %, thrust +1.99 %, twist r/R 0.85 3.00 vs 2.42 deg. A one-way or
+    two-way residual inside this band is not attributable to the structure.
+  * **compare like with like (T34-F5, L61)**: the applied nodal load is at the current azimuth, the BEM integral is
+    azimuth-averaged (tilt 1P: thrust +1.16 %, torque +0.92 %, flap moment +1.47 % at azimuth 0); one-way/two-way
+    comparisons use sum Np dr of the same azimuth, never the integral.
+  * **tip strip is not evidence (T35-F3, L62)**: the tip strip reads a merged ~1900-node group over z 115.9-117.0 and
+    the tip twist does not converge in N (3.36 / 3.27 / 2.25 deg at N15/N20/N30); quote twist at r/R <= 0.95 only.
+  * **deformed precurve not fed to the BEM (T34-F3)**: out-of-plane tip deflection ~1.3 m (~1 % of r) never reaches
+    the BEM precurve; bound, not measured.
+  * **transfers not adjoint (T35-F4)**: load and displacement transfers are built independently; there is no interface
+    work check W = 1/2 sum f.u. Two-way must add it before a two-way energy claim.
+  * **GJ is a range, not two confirmations (T33-3)**: S-1 box GJ deficit 9.2-9.5 % vs deck (N30/N15), S-7 skin ~15 %,
+    production a third estimator; cite the range.
+  * **S-7 per-ring mean is sampling-dependent (T33-4)**: use a global scalar at r/R 0.85 when S-7 is quoted in L5.
+  * **S-1 EI_flap is a converged excess, not scatter (L63)**: 4.95 / 5.03 / 5.37 % at N15/N20/N30 (shell stiffer than
+    the deck); EI_edge 7.43 / 7.75 / 7.93 %; deck-model differences D1/D2 of the L3 closure.
+
 ## Tasks
 
 - T1 | S1 S2 | parent | pending | BeamDyn under the S-5 AeroDyn loads: deflection OoP/IP and tip twist vs our shell (replaces the ElastoDyn IP apples-to-oranges bound)
