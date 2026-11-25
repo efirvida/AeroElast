@@ -1241,6 +1241,7 @@ user. No band, no test, no store row is changed by T44.
 | T48a | S28 | writer: S-1 deck reference of the same load case (GJ compliance, EI frame) + re-measure N15/N20/N30 | done (L81) | d8a6fc1 |
 | T48b | S29 | writer: no-FE layup measurements (cap width, section integrals vs deck/ED, gelcoat, offset Steiner) | done (L80) | 3d6c785 |
 | T48c | S30 | writer: composite closed-section verification with a known ABD (multi-ply, sandwich, thickness step) | done (L82) | c26ce97 |
+| T49a | S31 | worker: new store group for the T48c closed-section test (analytic reference), rows by `extract` | pending | |
 | T49 | S26 | inline: record T48a-c, store with named causes, re-ask the closure | pending | |
 - L79 (2026-11-25, **phase 6 audit results**, explorers mww6m6nl-3 (T45), mww6uai0-4 (T46), mww70afn-5 (T47),
   read-only, nothing executed: every effect below is an estimate until T48 measures it)
@@ -1337,3 +1338,15 @@ user. No band, no test, no store row is changed by T44.
   property change an S-1 station must be; (ii) element aspect matters: EI_flap +0.08 / +2.7 / +13 % at dz = 1 / 2 / 4
   times the circumferential size -- the blade uses AR 1, but the TE strips reach aspect 31-84 (T46), so the TE share of
   EI_edge is the place to look for the -1.8 pp the shell adds over its layup (L80).
+- L83 (2026-11-25) The T48c file is under `tests/validation/` with no group, so
+  `test_the_real_store_status_reports_no_pending_migration` is red again (same class as L74). It compares against an
+  independent closed-form reference, so it becomes a group, not an `out_of_scope` entry (S31, T49a).
+
+- S31 (store entry for T48c): a new group in `docs/validation/groups.yaml` for
+  `tests/validation/blade/v2/test_composite_closed_section_abd.py`, reference kind the one the store uses for
+  closed-form theory (copy an existing analytic group's declaration; the reference and its source are the formula and
+  the citations in `tests/support/composite_tube.py`), its residual pattern in `residual-patterns.json` tested against
+  the test's real print (as the group 39 tests do), rows derived with `tools/validation_matrix.py extract` (never
+  hand-written), placed on level L2 or L3 in `levels.yaml` as the store's existing element-verification groups are;
+  `check` 0 errors and the status test green. If the test prints no parsable residual, add a print through the
+  existing assertion helper without changing any tolerance.
