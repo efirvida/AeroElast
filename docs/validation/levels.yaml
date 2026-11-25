@@ -73,6 +73,8 @@ levels:
       - '43'
       - '55'
       - '58'
+      # '73' closed composite tubes through the v2 blade's laminate assembly and inset, against ABD beam theory (T49a)
+      - '73'
     depends_on:
       - src/aeroelast/core/assembler.py
       - src/aeroelast/solvers/elasticity

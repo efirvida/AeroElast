@@ -1866,3 +1866,42 @@ groups:
       tests/support/v2_fidelity.py, an analytical (definition) reference; the tolerances were fixed before the first
       number. IEA-3.4 uses 0.1 m, which is NOT certified (one outlier at 0.07 of unknown cause). The 5 % ceiling does not
       apply: these are input-fidelity bounds of 0.5 % and 1 %, not physical residuals.
+
+  - id: '73'
+    title: >-
+      Closed thin-walled composite tubes, built with the v2 blade's laminate assembly and node inset, against beam
+      theory from the ABD
+    slug: composite_closed_section_abd
+    reference_kind: analytical
+    source_files:
+      - tests/validation/blade/v2/test_composite_closed_section_abd.py
+    non_validation_tests:
+      - tests:
+          - test_closed_form_reduces_to_the_isotropic_thick_wall_tube
+          - test_ud30_membrane_compliance_differs_from_the_hoop_constrained_forms
+          - test_ea_load_case_reduces_to_neutral_axis_ea_for_a_symmetric_section
+          - test_stated_tolerances_are_the_documented_bounds
+        reason: >-
+          No-FE checks of the reference itself (the closed form reduces to exact elasticity for an isotropic tube; the
+          A16 compliance form differs from the hoop-constrained ones; the load-case EA reduces to the neutral-axis EA; the stated tolerances equal TOL_DISC plus the thin-wall bound).
+          They validate the reference, not the solver, so they carry no solver residual.
+      - tests:
+          - test_step_length_converged
+        reason: >-
+          A length-convergence guard of the extraction (L = 64 R against 96 R agree within 2 %): two of our own
+          readings compared with each other, not a reference.
+      - tests:
+          - test_step_detects_a_missing_inset
+        reason: >-
+          A sensitivity control: the same tube with nodes on the OML must miss the closed form by more than the
+          tolerance. It asserts that the reference can tell a wrong reference surface, so it is a lower bound on an
+          error, not a residual below a bound.
+    provenance_note: >-
+      Added 2026-11-25 (T49a, S31, odd/tasks/l3-v2-closure.md L82-L83) for the T48c test. Tubes are built with
+      `v2_blade.mesh_from_raw` (build_rust_properties plus the area-weighted inset) and read with the S-1 extractors;
+      the reference is the closed form documented in tests/support/composite_tube.py: membrane compliance a = A^-1
+      (Jones, Mechanics of Composite Materials 2nd ed., Sec. 4.3; Reddy, Mechanics of Laminated Composite Plates and
+      Shells 2nd ed., Sec. 3.3), EA = 2 pi R / a11, GJ by Bredt (4 A_m^2 / sum a66 r dtheta), EI by the smeared
+      annular-sector integral about the neutral axis. Tolerance per quantity = 2 % discretisation + the thin-wall
+      bound of the laminate, written before the run. The analytical kind carries no bibliography key (a citation is
+      only meaningful for a paper reference). Placed on L2 (composite and thin-walled sections against closed forms).

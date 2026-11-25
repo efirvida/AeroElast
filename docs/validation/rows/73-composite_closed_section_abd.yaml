@@ -1,0 +1,646 @@
+group: '73'
+rows:
+- id: composite_closed_section_abd.test_s1_extraction_vs_closed_form_abd.qi_ea_0_02092761988198614
+  group: '73'
+  title: test_s1_extraction_vs_closed_form_abd[qi-ea-0.02092761988198614]
+  tests:
+  - tests/validation/blade/v2/test_composite_closed_section_abd.py::test_s1_extraction_vs_closed_form_abd[qi-ea-0.02092761988198614]
+  validates: Finest-mesh value within ``TOL_DISC + thin-wall bound`` of the closed form, and converged (last change < 2 %).
+  comparisons:
+  - label: rtol at line 227
+    asserted: true
+    reference:
+      kind: analytical
+      label: closed-form thin-wall beam theory from the laminate ABD (Jones 2nd ed. Sec. 4.3, Reddy 2nd ed. Sec. 3.3, Bredt)
+    tolerance:
+      kind: rtol
+      value: 0.02092761988198614
+      source: tests/validation/blade/v2/test_composite_closed_section_abd.py:227
+      justified: true
+      justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+    measured:
+      status: not_measured
+      margin_pct: null
+  flags: []
+  notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
+- id: composite_closed_section_abd.test_s1_extraction_vs_closed_form_abd.qi_ea_clt_0_02092761988198614
+  group: '73'
+  title: test_s1_extraction_vs_closed_form_abd[qi-ea_clt-0.02092761988198614]
+  tests:
+  - tests/validation/blade/v2/test_composite_closed_section_abd.py::test_s1_extraction_vs_closed_form_abd[qi-ea_clt-0.02092761988198614]
+  validates: Finest-mesh value within ``TOL_DISC + thin-wall bound`` of the closed form, and converged (last change < 2 %).
+  comparisons:
+  - label: rtol at line 227
+    asserted: true
+    reference:
+      kind: analytical
+      label: closed-form thin-wall beam theory from the laminate ABD (Jones 2nd ed. Sec. 4.3, Reddy 2nd ed. Sec. 3.3, Bredt)
+    tolerance:
+      kind: rtol
+      value: 0.02092761988198614
+      source: tests/validation/blade/v2/test_composite_closed_section_abd.py:227
+      justified: true
+      justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+    measured:
+      status: not_measured
+      margin_pct: null
+  flags: []
+  notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
+- id: composite_closed_section_abd.test_s1_extraction_vs_closed_form_abd.qi_gj_0_02092761988198614
+  group: '73'
+  title: test_s1_extraction_vs_closed_form_abd[qi-gj-0.02092761988198614]
+  tests:
+  - tests/validation/blade/v2/test_composite_closed_section_abd.py::test_s1_extraction_vs_closed_form_abd[qi-gj-0.02092761988198614]
+  validates: Finest-mesh value within ``TOL_DISC + thin-wall bound`` of the closed form, and converged (last change < 2 %).
+  comparisons:
+  - label: rtol at line 227
+    asserted: true
+    reference:
+      kind: analytical
+      label: closed-form thin-wall beam theory from the laminate ABD (Jones 2nd ed. Sec. 4.3, Reddy 2nd ed. Sec. 3.3, Bredt)
+    tolerance:
+      kind: rtol
+      value: 0.02092761988198614
+      source: tests/validation/blade/v2/test_composite_closed_section_abd.py:227
+      justified: true
+      justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+    measured:
+      status: not_measured
+      margin_pct: null
+  flags: []
+  notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
+- id: composite_closed_section_abd.test_s1_extraction_vs_closed_form_abd.qi_ei_flap_0_027077202748681334
+  group: '73'
+  title: test_s1_extraction_vs_closed_form_abd[qi-ei_flap-0.027077202748681334]
+  tests:
+  - tests/validation/blade/v2/test_composite_closed_section_abd.py::test_s1_extraction_vs_closed_form_abd[qi-ei_flap-0.027077202748681334]
+  validates: Finest-mesh value within ``TOL_DISC + thin-wall bound`` of the closed form, and converged (last change < 2 %).
+  comparisons:
+  - label: rtol at line 227
+    asserted: true
+    reference:
+      kind: analytical
+      label: closed-form thin-wall beam theory from the laminate ABD (Jones 2nd ed. Sec. 4.3, Reddy 2nd ed. Sec. 3.3, Bredt)
+    tolerance:
+      kind: rtol
+      value: 0.027077202748681334
+      source: tests/validation/blade/v2/test_composite_closed_section_abd.py:227
+      justified: true
+      justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+    measured:
+      status: not_measured
+      margin_pct: null
+  flags: []
+  notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
+- id: composite_closed_section_abd.test_s1_extraction_vs_closed_form_abd.qi_ei_edge_0_027077202748681334
+  group: '73'
+  title: test_s1_extraction_vs_closed_form_abd[qi-ei_edge-0.027077202748681334]
+  tests:
+  - tests/validation/blade/v2/test_composite_closed_section_abd.py::test_s1_extraction_vs_closed_form_abd[qi-ei_edge-0.027077202748681334]
+  validates: Finest-mesh value within ``TOL_DISC + thin-wall bound`` of the closed form, and converged (last change < 2 %).
+  comparisons:
+  - label: rtol at line 227
+    asserted: true
+    reference:
+      kind: analytical
+      label: closed-form thin-wall beam theory from the laminate ABD (Jones 2nd ed. Sec. 4.3, Reddy 2nd ed. Sec. 3.3, Bredt)
+    tolerance:
+      kind: rtol
+      value: 0.027077202748681334
+      source: tests/validation/blade/v2/test_composite_closed_section_abd.py:227
+      justified: true
+      justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+    measured:
+      status: not_measured
+      margin_pct: null
+  flags: []
+  notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
+- id: composite_closed_section_abd.test_s1_extraction_vs_closed_form_abd.pm30_ea_0_02059007687390385
+  group: '73'
+  title: test_s1_extraction_vs_closed_form_abd[pm30-ea-0.02059007687390385]
+  tests:
+  - tests/validation/blade/v2/test_composite_closed_section_abd.py::test_s1_extraction_vs_closed_form_abd[pm30-ea-0.02059007687390385]
+  validates: Finest-mesh value within ``TOL_DISC + thin-wall bound`` of the closed form, and converged (last change < 2 %).
+  comparisons:
+  - label: rtol at line 227
+    asserted: true
+    reference:
+      kind: analytical
+      label: closed-form thin-wall beam theory from the laminate ABD (Jones 2nd ed. Sec. 4.3, Reddy 2nd ed. Sec. 3.3, Bredt)
+    tolerance:
+      kind: rtol
+      value: 0.02059007687390385
+      source: tests/validation/blade/v2/test_composite_closed_section_abd.py:227
+      justified: true
+      justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+    measured:
+      status: not_measured
+      margin_pct: null
+  flags: []
+  notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
+- id: composite_closed_section_abd.test_s1_extraction_vs_closed_form_abd.pm30_ea_clt_0_02059007687390385
+  group: '73'
+  title: test_s1_extraction_vs_closed_form_abd[pm30-ea_clt-0.02059007687390385]
+  tests:
+  - tests/validation/blade/v2/test_composite_closed_section_abd.py::test_s1_extraction_vs_closed_form_abd[pm30-ea_clt-0.02059007687390385]
+  validates: Finest-mesh value within ``TOL_DISC + thin-wall bound`` of the closed form, and converged (last change < 2 %).
+  comparisons:
+  - label: rtol at line 227
+    asserted: true
+    reference:
+      kind: analytical
+      label: closed-form thin-wall beam theory from the laminate ABD (Jones 2nd ed. Sec. 4.3, Reddy 2nd ed. Sec. 3.3, Bredt)
+    tolerance:
+      kind: rtol
+      value: 0.02059007687390385
+      source: tests/validation/blade/v2/test_composite_closed_section_abd.py:227
+      justified: true
+      justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+    measured:
+      status: not_measured
+      margin_pct: null
+  flags: []
+  notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
+- id: composite_closed_section_abd.test_s1_extraction_vs_closed_form_abd.pm30_gj_0_02059007687390385
+  group: '73'
+  title: test_s1_extraction_vs_closed_form_abd[pm30-gj-0.02059007687390385]
+  tests:
+  - tests/validation/blade/v2/test_composite_closed_section_abd.py::test_s1_extraction_vs_closed_form_abd[pm30-gj-0.02059007687390385]
+  validates: Finest-mesh value within ``TOL_DISC + thin-wall bound`` of the closed form, and converged (last change < 2 %).
+  comparisons:
+  - label: rtol at line 227
+    asserted: true
+    reference:
+      kind: analytical
+      label: closed-form thin-wall beam theory from the laminate ABD (Jones 2nd ed. Sec. 4.3, Reddy 2nd ed. Sec. 3.3, Bredt)
+    tolerance:
+      kind: rtol
+      value: 0.02059007687390385
+      source: tests/validation/blade/v2/test_composite_closed_section_abd.py:227
+      justified: true
+      justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+    measured:
+      status: not_measured
+      margin_pct: null
+  flags: []
+  notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
+- id: composite_closed_section_abd.test_s1_extraction_vs_closed_form_abd.pm30_ei_flap_0_020002839277212813
+  group: '73'
+  title: test_s1_extraction_vs_closed_form_abd[pm30-ei_flap-0.020002839277212813]
+  tests:
+  - tests/validation/blade/v2/test_composite_closed_section_abd.py::test_s1_extraction_vs_closed_form_abd[pm30-ei_flap-0.020002839277212813]
+  validates: Finest-mesh value within ``TOL_DISC + thin-wall bound`` of the closed form, and converged (last change < 2 %).
+  comparisons:
+  - label: rtol at line 227
+    asserted: true
+    reference:
+      kind: analytical
+      label: closed-form thin-wall beam theory from the laminate ABD (Jones 2nd ed. Sec. 4.3, Reddy 2nd ed. Sec. 3.3, Bredt)
+    tolerance:
+      kind: rtol
+      value: 0.020002839277212813
+      source: tests/validation/blade/v2/test_composite_closed_section_abd.py:227
+      justified: true
+      justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+    measured:
+      status: not_measured
+      margin_pct: null
+  flags: []
+  notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
+- id: composite_closed_section_abd.test_s1_extraction_vs_closed_form_abd.pm30_ei_edge_0_020002839277212813
+  group: '73'
+  title: test_s1_extraction_vs_closed_form_abd[pm30-ei_edge-0.020002839277212813]
+  tests:
+  - tests/validation/blade/v2/test_composite_closed_section_abd.py::test_s1_extraction_vs_closed_form_abd[pm30-ei_edge-0.020002839277212813]
+  validates: Finest-mesh value within ``TOL_DISC + thin-wall bound`` of the closed form, and converged (last change < 2 %).
+  comparisons:
+  - label: rtol at line 227
+    asserted: true
+    reference:
+      kind: analytical
+      label: closed-form thin-wall beam theory from the laminate ABD (Jones 2nd ed. Sec. 4.3, Reddy 2nd ed. Sec. 3.3, Bredt)
+    tolerance:
+      kind: rtol
+      value: 0.020002839277212813
+      source: tests/validation/blade/v2/test_composite_closed_section_abd.py:227
+      justified: true
+      justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+    measured:
+      status: not_measured
+      margin_pct: null
+  flags: []
+  notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
+- id: composite_closed_section_abd.test_s1_extraction_vs_closed_form_abd.ud30_ea_0_02092761988198614
+  group: '73'
+  title: test_s1_extraction_vs_closed_form_abd[ud30-ea-0.02092761988198614]
+  tests:
+  - tests/validation/blade/v2/test_composite_closed_section_abd.py::test_s1_extraction_vs_closed_form_abd[ud30-ea-0.02092761988198614]
+  validates: Finest-mesh value within ``TOL_DISC + thin-wall bound`` of the closed form, and converged (last change < 2 %).
+  comparisons:
+  - label: rtol at line 227
+    asserted: true
+    reference:
+      kind: analytical
+      label: closed-form thin-wall beam theory from the laminate ABD (Jones 2nd ed. Sec. 4.3, Reddy 2nd ed. Sec. 3.3, Bredt)
+    tolerance:
+      kind: rtol
+      value: 0.02092761988198614
+      source: tests/validation/blade/v2/test_composite_closed_section_abd.py:227
+      justified: true
+      justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+    measured:
+      status: not_measured
+      margin_pct: null
+  flags: []
+  notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
+- id: composite_closed_section_abd.test_s1_extraction_vs_closed_form_abd.ud30_ea_clt_0_02092761988198614
+  group: '73'
+  title: test_s1_extraction_vs_closed_form_abd[ud30-ea_clt-0.02092761988198614]
+  tests:
+  - tests/validation/blade/v2/test_composite_closed_section_abd.py::test_s1_extraction_vs_closed_form_abd[ud30-ea_clt-0.02092761988198614]
+  validates: Finest-mesh value within ``TOL_DISC + thin-wall bound`` of the closed form, and converged (last change < 2 %).
+  comparisons:
+  - label: rtol at line 227
+    asserted: true
+    reference:
+      kind: analytical
+      label: closed-form thin-wall beam theory from the laminate ABD (Jones 2nd ed. Sec. 4.3, Reddy 2nd ed. Sec. 3.3, Bredt)
+    tolerance:
+      kind: rtol
+      value: 0.02092761988198614
+      source: tests/validation/blade/v2/test_composite_closed_section_abd.py:227
+      justified: true
+      justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+    measured:
+      status: not_measured
+      margin_pct: null
+  flags: []
+  notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
+- id: composite_closed_section_abd.test_s1_extraction_vs_closed_form_abd.ud30_gj_0_02092761988198614
+  group: '73'
+  title: test_s1_extraction_vs_closed_form_abd[ud30-gj-0.02092761988198614]
+  tests:
+  - tests/validation/blade/v2/test_composite_closed_section_abd.py::test_s1_extraction_vs_closed_form_abd[ud30-gj-0.02092761988198614]
+  validates: Finest-mesh value within ``TOL_DISC + thin-wall bound`` of the closed form, and converged (last change < 2 %).
+  comparisons:
+  - label: rtol at line 227
+    asserted: true
+    reference:
+      kind: analytical
+      label: closed-form thin-wall beam theory from the laminate ABD (Jones 2nd ed. Sec. 4.3, Reddy 2nd ed. Sec. 3.3, Bredt)
+    tolerance:
+      kind: rtol
+      value: 0.02092761988198614
+      source: tests/validation/blade/v2/test_composite_closed_section_abd.py:227
+      justified: true
+      justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+    measured:
+      status: not_measured
+      margin_pct: null
+  flags: []
+  notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
+- id: composite_closed_section_abd.test_s1_extraction_vs_closed_form_abd.sandwich_ea_0_02092761988198614
+  group: '73'
+  title: test_s1_extraction_vs_closed_form_abd[sandwich-ea-0.02092761988198614]
+  tests:
+  - tests/validation/blade/v2/test_composite_closed_section_abd.py::test_s1_extraction_vs_closed_form_abd[sandwich-ea-0.02092761988198614]
+  validates: Finest-mesh value within ``TOL_DISC + thin-wall bound`` of the closed form, and converged (last change < 2 %).
+  comparisons:
+  - label: rtol at line 227
+    asserted: true
+    reference:
+      kind: analytical
+      label: closed-form thin-wall beam theory from the laminate ABD (Jones 2nd ed. Sec. 4.3, Reddy 2nd ed. Sec. 3.3, Bredt)
+    tolerance:
+      kind: rtol
+      value: 0.02092761988198614
+      source: tests/validation/blade/v2/test_composite_closed_section_abd.py:227
+      justified: true
+      justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+    measured:
+      status: not_measured
+      margin_pct: null
+  flags: []
+  notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
+- id: composite_closed_section_abd.test_s1_extraction_vs_closed_form_abd.sandwich_ea_clt_0_02092761988198614
+  group: '73'
+  title: test_s1_extraction_vs_closed_form_abd[sandwich-ea_clt-0.02092761988198614]
+  tests:
+  - tests/validation/blade/v2/test_composite_closed_section_abd.py::test_s1_extraction_vs_closed_form_abd[sandwich-ea_clt-0.02092761988198614]
+  validates: Finest-mesh value within ``TOL_DISC + thin-wall bound`` of the closed form, and converged (last change < 2 %).
+  comparisons:
+  - label: rtol at line 227
+    asserted: true
+    reference:
+      kind: analytical
+      label: closed-form thin-wall beam theory from the laminate ABD (Jones 2nd ed. Sec. 4.3, Reddy 2nd ed. Sec. 3.3, Bredt)
+    tolerance:
+      kind: rtol
+      value: 0.02092761988198614
+      source: tests/validation/blade/v2/test_composite_closed_section_abd.py:227
+      justified: true
+      justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+    measured:
+      status: not_measured
+      margin_pct: null
+  flags: []
+  notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
+- id: composite_closed_section_abd.test_s1_extraction_vs_closed_form_abd.sandwich_gj_0_02092761988198614
+  group: '73'
+  title: test_s1_extraction_vs_closed_form_abd[sandwich-gj-0.02092761988198614]
+  tests:
+  - tests/validation/blade/v2/test_composite_closed_section_abd.py::test_s1_extraction_vs_closed_form_abd[sandwich-gj-0.02092761988198614]
+  validates: Finest-mesh value within ``TOL_DISC + thin-wall bound`` of the closed form, and converged (last change < 2 %).
+  comparisons:
+  - label: rtol at line 227
+    asserted: true
+    reference:
+      kind: analytical
+      label: closed-form thin-wall beam theory from the laminate ABD (Jones 2nd ed. Sec. 4.3, Reddy 2nd ed. Sec. 3.3, Bredt)
+    tolerance:
+      kind: rtol
+      value: 0.02092761988198614
+      source: tests/validation/blade/v2/test_composite_closed_section_abd.py:227
+      justified: true
+      justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+    measured:
+      status: not_measured
+      margin_pct: null
+  flags: []
+  notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
+- id: composite_closed_section_abd.test_s1_extraction_vs_closed_form_abd.sandwich_ei_flap_0_02017335730114147
+  group: '73'
+  title: test_s1_extraction_vs_closed_form_abd[sandwich-ei_flap-0.02017335730114147]
+  tests:
+  - tests/validation/blade/v2/test_composite_closed_section_abd.py::test_s1_extraction_vs_closed_form_abd[sandwich-ei_flap-0.02017335730114147]
+  validates: Finest-mesh value within ``TOL_DISC + thin-wall bound`` of the closed form, and converged (last change < 2 %).
+  comparisons:
+  - label: rtol at line 227
+    asserted: true
+    reference:
+      kind: analytical
+      label: closed-form thin-wall beam theory from the laminate ABD (Jones 2nd ed. Sec. 4.3, Reddy 2nd ed. Sec. 3.3, Bredt)
+    tolerance:
+      kind: rtol
+      value: 0.02017335730114147
+      source: tests/validation/blade/v2/test_composite_closed_section_abd.py:227
+      justified: true
+      justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+    measured:
+      status: not_measured
+      margin_pct: null
+  flags: []
+  notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
+- id: composite_closed_section_abd.test_s1_extraction_vs_closed_form_abd.sandwich_ei_edge_0_02017335730114147
+  group: '73'
+  title: test_s1_extraction_vs_closed_form_abd[sandwich-ei_edge-0.02017335730114147]
+  tests:
+  - tests/validation/blade/v2/test_composite_closed_section_abd.py::test_s1_extraction_vs_closed_form_abd[sandwich-ei_edge-0.02017335730114147]
+  validates: Finest-mesh value within ``TOL_DISC + thin-wall bound`` of the closed form, and converged (last change < 2 %).
+  comparisons:
+  - label: rtol at line 227
+    asserted: true
+    reference:
+      kind: analytical
+      label: closed-form thin-wall beam theory from the laminate ABD (Jones 2nd ed. Sec. 4.3, Reddy 2nd ed. Sec. 3.3, Bredt)
+    tolerance:
+      kind: rtol
+      value: 0.02017335730114147
+      source: tests/validation/blade/v2/test_composite_closed_section_abd.py:227
+      justified: true
+      justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+    measured:
+      status: not_measured
+      margin_pct: null
+  flags: []
+  notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
+- id: composite_closed_section_abd.test_s1_extraction_vs_closed_form_abd.step_ea_0_022418704649287826
+  group: '73'
+  title: test_s1_extraction_vs_closed_form_abd[step-ea-0.022418704649287826]
+  tests:
+  - tests/validation/blade/v2/test_composite_closed_section_abd.py::test_s1_extraction_vs_closed_form_abd[step-ea-0.022418704649287826]
+  validates: Finest-mesh value within ``TOL_DISC + thin-wall bound`` of the closed form, and converged (last change < 2 %).
+  comparisons:
+  - label: rtol at line 227
+    asserted: true
+    reference:
+      kind: analytical
+      label: closed-form thin-wall beam theory from the laminate ABD (Jones 2nd ed. Sec. 4.3, Reddy 2nd ed. Sec. 3.3, Bredt)
+    tolerance:
+      kind: rtol
+      value: 0.022418704649287826
+      source: tests/validation/blade/v2/test_composite_closed_section_abd.py:227
+      justified: true
+      justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+    measured:
+      status: not_measured
+      margin_pct: null
+  flags: []
+  notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
+- id: composite_closed_section_abd.test_s1_extraction_vs_closed_form_abd.step_ea_clt_0_022418704649287826
+  group: '73'
+  title: test_s1_extraction_vs_closed_form_abd[step-ea_clt-0.022418704649287826]
+  tests:
+  - tests/validation/blade/v2/test_composite_closed_section_abd.py::test_s1_extraction_vs_closed_form_abd[step-ea_clt-0.022418704649287826]
+  validates: Finest-mesh value within ``TOL_DISC + thin-wall bound`` of the closed form, and converged (last change < 2 %).
+  comparisons:
+  - label: rtol at line 227
+    asserted: true
+    reference:
+      kind: analytical
+      label: closed-form thin-wall beam theory from the laminate ABD (Jones 2nd ed. Sec. 4.3, Reddy 2nd ed. Sec. 3.3, Bredt)
+    tolerance:
+      kind: rtol
+      value: 0.022418704649287826
+      source: tests/validation/blade/v2/test_composite_closed_section_abd.py:227
+      justified: true
+      justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+    measured:
+      status: not_measured
+      margin_pct: null
+  flags: []
+  notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
+- id: composite_closed_section_abd.test_s1_extraction_vs_closed_form_abd.step_gj_0_03611646614490177
+  group: '73'
+  title: test_s1_extraction_vs_closed_form_abd[step-gj-0.03611646614490177]
+  tests:
+  - tests/validation/blade/v2/test_composite_closed_section_abd.py::test_s1_extraction_vs_closed_form_abd[step-gj-0.03611646614490177]
+  validates: Finest-mesh value within ``TOL_DISC + thin-wall bound`` of the closed form, and converged (last change < 2 %).
+  comparisons:
+  - label: rtol at line 227
+    asserted: true
+    reference:
+      kind: analytical
+      label: closed-form thin-wall beam theory from the laminate ABD (Jones 2nd ed. Sec. 4.3, Reddy 2nd ed. Sec. 3.3, Bredt)
+    tolerance:
+      kind: rtol
+      value: 0.03611646614490177
+      source: tests/validation/blade/v2/test_composite_closed_section_abd.py:227
+      justified: true
+      justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+    measured:
+      status: not_measured
+      margin_pct: null
+  flags: []
+  notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
+- id: composite_closed_section_abd.test_s1_extraction_vs_closed_form_abd.step_ei_flap_0_020005415427543288
+  group: '73'
+  title: test_s1_extraction_vs_closed_form_abd[step-ei_flap-0.020005415427543288]
+  tests:
+  - tests/validation/blade/v2/test_composite_closed_section_abd.py::test_s1_extraction_vs_closed_form_abd[step-ei_flap-0.020005415427543288]
+  validates: Finest-mesh value within ``TOL_DISC + thin-wall bound`` of the closed form, and converged (last change < 2 %).
+  comparisons:
+  - label: rtol at line 227
+    asserted: true
+    reference:
+      kind: analytical
+      label: closed-form thin-wall beam theory from the laminate ABD (Jones 2nd ed. Sec. 4.3, Reddy 2nd ed. Sec. 3.3, Bredt)
+    tolerance:
+      kind: rtol
+      value: 0.020005415427543288
+      source: tests/validation/blade/v2/test_composite_closed_section_abd.py:227
+      justified: true
+      justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+    measured:
+      status: not_measured
+      margin_pct: null
+  flags: []
+  notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
+- id: composite_closed_section_abd.test_s1_extraction_vs_closed_form_abd.step_ei_edge_0_020005415427543288
+  group: '73'
+  title: test_s1_extraction_vs_closed_form_abd[step-ei_edge-0.020005415427543288]
+  tests:
+  - tests/validation/blade/v2/test_composite_closed_section_abd.py::test_s1_extraction_vs_closed_form_abd[step-ei_edge-0.020005415427543288]
+  validates: Finest-mesh value within ``TOL_DISC + thin-wall bound`` of the closed form, and converged (last change < 2 %).
+  comparisons:
+  - label: rtol at line 227
+    asserted: true
+    reference:
+      kind: analytical
+      label: closed-form thin-wall beam theory from the laminate ABD (Jones 2nd ed. Sec. 4.3, Reddy 2nd ed. Sec. 3.3, Bredt)
+    tolerance:
+      kind: rtol
+      value: 0.020005415427543288
+      source: tests/validation/blade/v2/test_composite_closed_section_abd.py:227
+      justified: true
+      justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+    measured:
+      status: not_measured
+      margin_pct: null
+  flags: []
+  notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
+- id: composite_closed_section_abd.test_s1_extraction_vs_closed_form_abd.step_control_ea_0_020036216975902632
+  group: '73'
+  title: test_s1_extraction_vs_closed_form_abd[step_control-ea-0.020036216975902632]
+  tests:
+  - tests/validation/blade/v2/test_composite_closed_section_abd.py::test_s1_extraction_vs_closed_form_abd[step_control-ea-0.020036216975902632]
+  validates: Finest-mesh value within ``TOL_DISC + thin-wall bound`` of the closed form, and converged (last change < 2 %).
+  comparisons:
+  - label: rtol at line 227
+    asserted: true
+    reference:
+      kind: analytical
+      label: closed-form thin-wall beam theory from the laminate ABD (Jones 2nd ed. Sec. 4.3, Reddy 2nd ed. Sec. 3.3, Bredt)
+    tolerance:
+      kind: rtol
+      value: 0.020036216975902632
+      source: tests/validation/blade/v2/test_composite_closed_section_abd.py:227
+      justified: true
+      justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+    measured:
+      status: not_measured
+      margin_pct: null
+  flags: []
+  notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
+- id: composite_closed_section_abd.test_s1_extraction_vs_closed_form_abd.step_control_ea_clt_0_020036216975902632
+  group: '73'
+  title: test_s1_extraction_vs_closed_form_abd[step_control-ea_clt-0.020036216975902632]
+  tests:
+  - tests/validation/blade/v2/test_composite_closed_section_abd.py::test_s1_extraction_vs_closed_form_abd[step_control-ea_clt-0.020036216975902632]
+  validates: Finest-mesh value within ``TOL_DISC + thin-wall bound`` of the closed form, and converged (last change < 2 %).
+  comparisons:
+  - label: rtol at line 227
+    asserted: true
+    reference:
+      kind: analytical
+      label: closed-form thin-wall beam theory from the laminate ABD (Jones 2nd ed. Sec. 4.3, Reddy 2nd ed. Sec. 3.3, Bredt)
+    tolerance:
+      kind: rtol
+      value: 0.020036216975902632
+      source: tests/validation/blade/v2/test_composite_closed_section_abd.py:227
+      justified: true
+      justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+    measured:
+      status: not_measured
+      margin_pct: null
+  flags: []
+  notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
+- id: composite_closed_section_abd.test_s1_extraction_vs_closed_form_abd.step_control_gj_0_020036216975902632
+  group: '73'
+  title: test_s1_extraction_vs_closed_form_abd[step_control-gj-0.020036216975902632]
+  tests:
+  - tests/validation/blade/v2/test_composite_closed_section_abd.py::test_s1_extraction_vs_closed_form_abd[step_control-gj-0.020036216975902632]
+  validates: Finest-mesh value within ``TOL_DISC + thin-wall bound`` of the closed form, and converged (last change < 2 %).
+  comparisons:
+  - label: rtol at line 227
+    asserted: true
+    reference:
+      kind: analytical
+      label: closed-form thin-wall beam theory from the laminate ABD (Jones 2nd ed. Sec. 4.3, Reddy 2nd ed. Sec. 3.3, Bredt)
+    tolerance:
+      kind: rtol
+      value: 0.020036216975902632
+      source: tests/validation/blade/v2/test_composite_closed_section_abd.py:227
+      justified: true
+      justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+    measured:
+      status: not_measured
+      margin_pct: null
+  flags: []
+  notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
+- id: composite_closed_section_abd.test_s1_extraction_vs_closed_form_abd.step_control_ei_flap_0_02000100602710840
+  group: '73'
+  title: test_s1_extraction_vs_closed_form_abd[step_control-ei_flap-0.020001006027108408]
+  tests:
+  - tests/validation/blade/v2/test_composite_closed_section_abd.py::test_s1_extraction_vs_closed_form_abd[step_control-ei_flap-0.020001006027108408]
+  validates: Finest-mesh value within ``TOL_DISC + thin-wall bound`` of the closed form, and converged (last change < 2 %).
+  comparisons:
+  - label: rtol at line 227
+    asserted: true
+    reference:
+      kind: analytical
+      label: closed-form thin-wall beam theory from the laminate ABD (Jones 2nd ed. Sec. 4.3, Reddy 2nd ed. Sec. 3.3, Bredt)
+    tolerance:
+      kind: rtol
+      value: 0.020001006027108408
+      source: tests/validation/blade/v2/test_composite_closed_section_abd.py:227
+      justified: true
+      justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+    measured:
+      status: not_measured
+      margin_pct: null
+  flags: []
+  notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
+- id: composite_closed_section_abd.test_s1_extraction_vs_closed_form_abd.step_control_ei_edge_0_02000100602710840
+  group: '73'
+  title: test_s1_extraction_vs_closed_form_abd[step_control-ei_edge-0.020001006027108408]
+  tests:
+  - tests/validation/blade/v2/test_composite_closed_section_abd.py::test_s1_extraction_vs_closed_form_abd[step_control-ei_edge-0.020001006027108408]
+  validates: Finest-mesh value within ``TOL_DISC + thin-wall bound`` of the closed form, and converged (last change < 2 %).
+  comparisons:
+  - label: rtol at line 227
+    asserted: true
+    reference:
+      kind: analytical
+      label: closed-form thin-wall beam theory from the laminate ABD (Jones 2nd ed. Sec. 4.3, Reddy 2nd ed. Sec. 3.3, Bredt)
+    tolerance:
+      kind: rtol
+      value: 0.020001006027108408
+      source: tests/validation/blade/v2/test_composite_closed_section_abd.py:227
+      justified: true
+      justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+    measured:
+      status: not_measured
+      margin_pct: null
+  flags: []
+  notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'

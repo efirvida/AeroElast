@@ -58,6 +58,7 @@ import pytest
 
 pytest.importorskip("petsc4py", reason="PETSc not available")
 
+from tests.support.assertions import assert_relative_error  # noqa: E402
 from tests.support.composite_tube import (  # noqa: E402
     Arc,
     abd,
@@ -92,6 +93,41 @@ QUANTITIES = {
 }
 NO_BENDING = {"ud30"}  # see the module doc
 PAIRS = [(c, q) for c in CASES for q in QUANTITIES if not (c in NO_BENDING and q.startswith("ei"))]
+
+#: (case, quantity, tolerance): the tolerance of each FE comparison as a stated number, the value of ``tolerance(case, qty)`` =
+#: ``TOL_DISC`` + ``thin_wall_bound`` of the laminate, computed before any FE run (full precision, nothing rounded).  Stated
+#: here so the validation store reads the bound off the parametrisation; ``test_stated_tolerances_are_the_documented_bounds``
+#: ties every number to the formula.
+CASE_TOLERANCES = [
+    ("qi", "ea", 0.02092761988198614),
+    ("qi", "ea_clt", 0.02092761988198614),
+    ("qi", "gj", 0.02092761988198614),
+    ("qi", "ei_flap", 0.027077202748681334),
+    ("qi", "ei_edge", 0.027077202748681334),
+    ("pm30", "ea", 0.02059007687390385),
+    ("pm30", "ea_clt", 0.02059007687390385),
+    ("pm30", "gj", 0.02059007687390385),
+    ("pm30", "ei_flap", 0.020002839277212813),
+    ("pm30", "ei_edge", 0.020002839277212813),
+    ("ud30", "ea", 0.02092761988198614),
+    ("ud30", "ea_clt", 0.02092761988198614),
+    ("ud30", "gj", 0.02092761988198614),
+    ("sandwich", "ea", 0.02092761988198614),
+    ("sandwich", "ea_clt", 0.02092761988198614),
+    ("sandwich", "gj", 0.02092761988198614),
+    ("sandwich", "ei_flap", 0.02017335730114147),
+    ("sandwich", "ei_edge", 0.02017335730114147),
+    ("step", "ea", 0.022418704649287826),
+    ("step", "ea_clt", 0.022418704649287826),
+    ("step", "gj", 0.03611646614490177),
+    ("step", "ei_flap", 0.020005415427543288),
+    ("step", "ei_edge", 0.020005415427543288),
+    ("step_control", "ea", 0.020036216975902632),
+    ("step_control", "ea_clt", 0.020036216975902632),
+    ("step_control", "gj", 0.020036216975902632),
+    ("step_control", "ei_flap", 0.020001006027108408),
+    ("step_control", "ei_edge", 0.020001006027108408),
+]
 
 #: measured findings: (case, quantity) -> reason (filled after a run, never by widening a tolerance)
 XFAIL: dict = {}
@@ -130,9 +166,9 @@ def report(case: str, qty: str) -> str:
             + f" tol={tolerance(case, qty):.3%}")
 
 
-def _mark(case, qty):
+def _mark(case, qty, tol):
     why = XFAIL.get((case, qty))
-    return pytest.param(case, qty, marks=pytest.mark.xfail(strict=True, reason=why)) if why else (case, qty)
+    return pytest.param(case, qty, tol, marks=pytest.mark.xfail(strict=True, reason=why)) if why else (case, qty, tol)
 
 
 # --------------------------------------------------------------------------- no-FE checks of the reference itself
@@ -168,10 +204,17 @@ def test_ea_load_case_reduces_to_neutral_axis_ea_for_a_symmetric_section():
     assert ea_at_point(cf, (0.0, 0.0)) < 0.5 * cf["ea"]  # the S-1 reading is a different stiffness (S28)
 
 
+def test_stated_tolerances_are_the_documented_bounds():
+    """``CASE_TOLERANCES`` covers exactly ``PAIRS`` and every stated number is ``TOL_DISC + thin_wall_bound`` (no FE)."""
+    assert [(c, q) for c, q, _ in CASE_TOLERANCES] == PAIRS
+    for case, qty, tol in CASE_TOLERANCES:
+        assert tol == pytest.approx(tolerance(case, qty), rel=1e-12, abs=0.0), (case, qty)
+
+
 # --------------------------------------------------------------------------- the FE tests (S-1 extractor)
 @pytest.mark.slow
-@pytest.mark.parametrize("case,qty", [_mark(c, q) for c, q in PAIRS])
-def test_s1_extraction_vs_closed_form_abd(case, qty):
+@pytest.mark.parametrize("case,qty,tol", [_mark(c, q, t) for c, q, t in CASE_TOLERANCES])
+def test_s1_extraction_vs_closed_form_abd(case, qty, tol):
     """Finest-mesh value within ``TOL_DISC + thin-wall bound`` of the closed form, and converged (last change < 2 %)."""
     mesh_ladder, _ = SETUP[case]
     ex, cf, _ = QUANTITIES[qty]
@@ -180,7 +223,15 @@ def test_s1_extraction_vs_closed_form_abd(case, qty):
     seq = [res[n][ex][0] for n in mesh_ladder]
     print(report(case, qty), file=sys.stderr)
     assert abs(seq[-1] / seq[-2] - 1) <= CONVERGED, f"not converged: {report(case, qty)}"
-    assert abs(seq[-1] / ref - 1) <= tolerance(case, qty), f"{report(case, qty)}"
+    # Same bound as before (TOL_DISC + thin-wall bound, stated in CASE_TOLERANCES); the helper prints the residual in the form the store reads.
+    assert_relative_error(
+        seq[-1],
+        ref,
+        tol=tol,
+        reference_name="closed-form thin-wall beam theory from the laminate ABD (Jones 2nd ed. Sec. 4.3, Reddy 2nd ed. Sec. 3.3, Bredt)",
+        kind="analytical",
+        what=f"{case}.{qty} finest mesh N={mesh_ladder[-1]}",
+    )
 
 
 @pytest.mark.slow

@@ -1342,6 +1342,36 @@ def _helper_line(helper: str, *args: Any, **kwargs: Any) -> str:
             ),
             "0.0000",
         ),
+        (
+            "73",
+            # The print of test_s1_extraction_vs_closed_form_abd (T49a, S31): the stated values are the
+            # finest-mesh step EI_edge reading of L82 (-0.91 %) against its stated tolerance.
+            _helper_line(
+                "assert_relative_error",
+                0.9909,
+                1.0,
+                tol=0.020005415427543288,
+                kind="analytical",
+                reference_name="closed-form thin-wall beam theory from the laminate ABD "
+                "(Jones 2nd ed. Sec. 4.3, Reddy 2nd ed. Sec. 3.3, Bredt)",
+                what="step.ei_edge finest mesh N=32",
+            ),
+            "0.9100",
+        ),
+        (
+            "73",
+            _helper_line(
+                "assert_relative_error",
+                0.9985,
+                1.0,
+                tol=0.02092761988198614,
+                kind="analytical",
+                reference_name="closed-form thin-wall beam theory from the laminate ABD "
+                "(Jones 2nd ed. Sec. 4.3, Reddy 2nd ed. Sec. 3.3, Bredt)",
+                what="qi.ea finest mesh N=64",
+            ),
+            "0.1500",
+        ),
     ],
 )
 def test_the_residual_patterns_of_the_v2_blade_and_rotor_groups_read_the_real_prints(
