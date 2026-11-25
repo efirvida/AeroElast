@@ -1238,4 +1238,57 @@ user. No band, no test, no store row is changed by T44.
 | T45 | S26 b, S27 | explore: windIO v2 -> shell model inputs (layup, ply thickness/angle, material frame, reference surface, webs, TE/LE, density) | pending | |
 | T46 | S26 a b, S27 | explore: element and assembly on the N20 blade mesh (MITC4/D on warped/twisted/razor-TE elements, ABD, drilling, root BC; the KO2017 twisted-beam red) | pending | |
 | T47 | S26 a, S27 | explore: references and comparison harness (BeamDyn deck K/M frames and labels, eta/arc grids, S-1 extractor, S-2/S-4 load and mode matching, w6 V1-V4 and BD substitution tools, store patterns of every v2 group) | pending | |
-| T48 | S26 | inline: measure / fix / record each finding; re-ask the closure | pending | |
+| T48a | S28 | writer: S-1 deck reference of the same load case (GJ compliance, EI frame) + re-measure N15/N20/N30 | pending | |
+| T48b | S29 | writer: no-FE layup measurements (cap width, section integrals vs deck/ED, gelcoat, offset Steiner) | pending | |
+| T48c | S30 | writer: composite closed-section verification with a known ABD (multi-ply, sandwich, thickness step) | pending | |
+| T49 | S26 | inline: record T48a-c, store with named causes, re-ask the closure | pending | |
+- L79 (2026-11-25, **phase 6 audit results**, explorers mww6m6nl-3 (T45), mww6uai0-4 (T46), mww70afn-5 (T47),
+  read-only, nothing executed: every effect below is an estimate until T48 measures it)
+  * **No single input error produces the whole sign pattern** (T45). Mass/EA/EI_flap + would follow from caps too
+    wide; EI_edge/GJ - look like a separate TE/LE and missing-physics effect.
+  * **T47-1 (harness defect): S-1 compares the shell GJ (pure end torque, all other resultants zero) with raw deck
+    K66** (`tools/beam_reference.py:123`, `test_v2_iea15mw_s1_sectional.py:70`), not with the stiffness of the same
+    load case; `tools/l3v2_beamdyn.py:decompose` already has the shear-free `gj_sc`. Estimated GJ -9.5 -> ~-8 %
+    (0.6 % inboard, 4.9 % at eta 0.8). The same raw K66 feeds the w6 V1 target (sensitivity slightly overstated).
+  * **T47-2 (harness defect): the EI read uses global X as the edge axis** (`src/aeroelast/postprocess/sectional.py`
+    `_ei_tangent_frame`), while the deck frame follows the twist (8.5 deg at z 24 -> -2 deg at z 95); estimated
+    EI_edge ~0.5 pp low, EI_flap ~0.2 pp high over the band, 1-2.5 pp inboard. Same sign as the residuals, small.
+  * T47-3: ElastoDyn as a third reference: ED mass +3.7..4.7 % and ED flap +2.5..14 % above the deck at the same
+    stations, i.e. the shell's mass and flap excess are the size of the ED-deck gap; ED edge is above the shell by
+    8-11 %, so EI_edge -7.75 % is real against both. T47-4: w6 V2 target is raw K44 (V2 overstated, still << 1 %).
+    T47-5: "S-4 rated 1E -5.6 %" (AGENTS, vs ElastoDyn) has no store row; vs BeamDyn p20 the shell is -1.4 / -1.5 %
+    (parked/rated). T47-6: S-2 load-arc and metric differences <= 0.15 % on LC4. T47-7: store patterns of 38, 40
+    match by hand; 41, 42, 44, 59, 71 unconfirmed; 72 has no pattern.
+  * T45-1 (unverified premise): nd_arc -> metre map on our own loft vs the yaml physical widths (cap 0.9 m, LE 0.8,
+    TE 0.75); x % perimeter error scales mass/EA/EI_flap by ~x %. T45-2: no layup-integral baseline (sum rho t ds,
+    E1 t ds, E1 t y^2 ds) against the deck: this separates X from C without SONATA. T45-5: gelcoat 1 mm over the
+    perimeter ~2.8 % mass, unknown whether the deck includes it. T45-4: webs end at the cap mid-surface, ~+0.3-0.5 %
+    mass double count. T45-3 / T46-1: node-averaged inset at thickness steps, laminates centred on their own nodes,
+    no offset constitutive (`laminate.rs:272` never called): Steiner term lost on the transition ring, < ~1 % EI.
+  * T46: element and assembly found correct (Qbar, ABD limits, W blocks, mass, drilling, root clamp set); premise
+    never verified: a multi-ply laminate with a known ABD on a closed section, and a thickness step with the inset.
+    S-4 1E vs ED is reproduced by sqrt(EI/m) of the S-1 residuals. KO2017 twisted beam: passes on main (0.01-0.25 %),
+    so the AGENTS "Suite state" note is stale (not edited mid-session).
+
+## Specs, phase 6b (T48, from L79)
+
+- S28 (one load case on both sides): every S-1 deck reference is the stiffness of the load case the shell
+  extraction applies, from the deck's full 6x6 at the station: GJ = 1/(K^-1)_66 when the shell applies a pure torque
+  with every other resultant zero; EI_flap/EI_edge read in the **same frame** on both sides (the deck's twisted
+  principal frame, or the shell's frame applied to the deck -- one of them, stated); EA likewise if the shell
+  extraction is a pure axial force. Raw K66/K44/K55 stay printed beside the asserted value. The band (5 %) does not
+  move; the numbers are re-measured on N15/N20/N30 (SLURM) and reported as measured (red stays red). Existing
+  consumers of `tools/beam_reference.py` keep their behaviour (new function or optional argument, never a changed
+  default); a production default in `src/aeroelast/postprocess/sectional.py` does not change.
+- S29 (no-FE layup evidence, read-only tool): per eta 0.2-0.95 from the windIO v2 topology the mesher uses: (a) the
+  metre width of the spar caps, LE and TE reinforcement on our loft vs the yaml `width:` values; (b) sum rho t ds,
+  sum E1 t ds and the E1-weighted principal EI about the E1-centroid (thin-wall, from skin and web cells), with and
+  without the gelcoat layer, vs deck M11 / K33 / elastic-centre principal EI, vs the shell S-1 values (L63, N20) and
+  vs ElastoDyn; (c) the web-cap overlap mass; (d) the Steiner term sum A_k e_k^2 lost at thickness steps from the
+  cached N20 arrays, as a fraction of section EI. Output a table, nothing asserted.
+- S30 (closed-section composite verification): a new reference test, closed-form thin-wall beam theory as the
+  independent reference: a circular (or rectangular) prismatic tube with (i) a multi-ply unsymmetric-in-angle
+  laminate with known ABD, (ii) a sandwich with a soft core, (iii) two laminates of different thickness around the
+  circumference built with the same node inset as `tests/support/v2_blade.py`; extract EA, EI, GJ with the S-1
+  extractor; tolerance written down with its justification (thin-wall error bound h/R) before running; mesh
+  convergence shown (rule 9).
