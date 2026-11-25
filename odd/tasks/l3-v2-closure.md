@@ -1145,3 +1145,13 @@ limitations D1/D2/EA/V-02 into the store, `check` at 0 errors, then L5 opens.
   test_force_projection + rotor_frame). Not counted (init-only, outside S25): a None chord axis
   (`force_projection.py:652`). test_wall_flow_activation.py: the same 3 known-red ids (known-red-full.txt:30-32) fail
   at pristine HEAD and with the change.
+- L72 (2026-11-24, **handoff, session closed by the user**: "si solo falta eso creo que seguiremos mañana porque eso
+  puede demorar bastante") Open: **T43** SLURM 11759047 (store group 39, S-2 v2 on N20, `regression --json`, no write;
+  `logs/l3v2/t17_g39.{out,json,err}`; queued on sequana_cpu_bigmem behind the user's ALM/ASM jobs). Then **T36**:
+  (1) read T43; group 39 has never been measured on v2 (`measured = not_measured`), write it only with the cause
+  named (first v2 N20 measurement); (2) record as L5 limitations with their bounds: T34-F3 deformed precurve not fed to
+  the BEM (~1 % r), T35-F3 merged tip group (do not quote tip twist; use r/R <= 0.95), T35-F4 load/displacement
+  transfers not adjoint (no W interface check), T33-3 GJ range (box 9.2-9.5 %, S-7 skin ~15 %), T33-4 S-7 per-ring
+  sampling, the L70 load-introduction band (torque +1.39 %, thrust +1.99 %, twist 0.85 3.00 vs 2.42 deg), the T34-F5
+  rule (compare sum Np dr at the same azimuth); (3) T31 close (`tools/validation_matrix.py check`), L5 handoff.
+  Resume: this file from "## Specs, phase 5" + `squeue -u $USER` / `sacct -j 11759047`.
