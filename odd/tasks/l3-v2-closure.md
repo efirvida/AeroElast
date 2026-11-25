@@ -1241,7 +1241,7 @@ user. No band, no test, no store row is changed by T44.
 | T48a | S28 | writer: S-1 deck reference of the same load case (GJ compliance, EI frame) + re-measure N15/N20/N30 | done (L81) | d8a6fc1 |
 | T48b | S29 | writer: no-FE layup measurements (cap width, section integrals vs deck/ED, gelcoat, offset Steiner) | done (L80) | 3d6c785 |
 | T48c | S30 | writer: composite closed-section verification with a known ABD (multi-ply, sandwich, thickness step) | done (L82) | c26ce97 |
-| T49a | S31 | worker: new store group for the T48c closed-section test (analytic reference), rows by `extract` | pending | |
+| T49a | S31 | worker: new store group for the T48c closed-section test (analytic reference), rows by `extract` | done (L85) | 1401cef |
 | T49 | S26 | inline: record T48a-c, store with named causes, re-ask the closure | pending | |
 - L79 (2026-11-25, **phase 6 audit results**, explorers mww6m6nl-3 (T45), mww6uai0-4 (T46), mww70afn-5 (T47),
   read-only, nothing executed: every effect below is an estimate until T48 measures it)
@@ -1359,3 +1359,10 @@ user. No band, no test, no store row is changed by T44.
   9.46 -> 8.16 %, EI_edge 7.75 -> 7.58 %, EI_flap 5.03 -> 4.97 %). L57's open question (mass +0.54 pp and GJ -3.12 pp
   not explained by the arm fix) is answered by the mesh change and the box fit. Write deferred until T49a finishes
   (both write `docs/validation` digests).
+- L85 (2026-11-25, **T49a**, worker mww8upo5-9, commit 1401cef) Store group 73 `composite_closed_section_abd`, kind
+  analytical (as groups 49-51; Jones 4.3, Reddy 3.3, Bredt in the label and provenance note), level L2, 28 rows by
+  `extract --write` (not_measured), 6 tests declared non_validation with reasons, pattern 73 pinned by two real prints.
+  The test now asserts through `assert_relative_error` with `tol` from a `CASE_TOLERANCES` table equal to
+  TOL_DISC + thin-wall bound to 1e-12 (a new no-FE test ties them); 34 passed, 11 store tests passed, `check` 379 rows
+  0 errors. Writes chained (digest file shared): group 38 SLURM 11759368 (cause L84), then group 73 11759369 (first
+  measurement).
