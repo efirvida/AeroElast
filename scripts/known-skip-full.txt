@@ -12,6 +12,8 @@
 #   at 2026-11-23T16:33:36-03:00, revision 7dfdac1: 57 test(s) re-measured
 # Partially re-derived by: scripts/check.sh full --only tests/validation/bem/test_bem_openfast_parity.py --record
 #   at 2026-11-24T22:24:09-03:00, revision 417b0f3: 26 test(s) re-measured
+# Partially re-derived by: scripts/check.sh full --only tests/validation/blade/v2/test_v2_iea15mw_s2_static_prescribed.py --record
+#   at 2026-11-25T10:31:06-03:00, revision 9c457f1: 8 test(s) re-measured
 tests/software/test_check_git_snapshot.py::test_mesh_size_from_snapshot_matches_the_git_run
 tests/software/test_check_sources_guard.py::test_a_recorded_skip_that_runs_again_is_reported_not_failed
 tests/software/test_check_sources_guard.py::test_full_without_sources_stops_before_pytest

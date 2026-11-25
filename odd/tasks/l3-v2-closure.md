@@ -1010,7 +1010,7 @@ limitations D1/D2/EA/V-02 into the store, `check` at 0 errors, then L5 opens.
 | T42 | S25 | worker: counters + log for the silent strip paths; tests | done (L71) | f1497fe |
 | T43 | S22 | SLURM: store group 39 (S-2) on N20 (T33-1 rule 9): 11759047 timed out (L73), 11759268 stale tip pattern (L74), 11759277 measured (L75), 11759290 written (L76) | done | 4af9e08, 9c457f1 |
 | T41 | S24 | inline: one Rtip = max(station r) on the rigid and deformed BEM paths; L4 re-measure with named cause | done (L66-L68) | 417b0f3 |
-| T44 | S2 (plan), S7 | worker: EI_flap torque/power/thrust sensitivity on N20 (the LC4 tip red, L75) | pending | |
+| T44 | S2 (plan), S7 | worker: EI_flap torque/power/thrust sensitivity on N20 (the LC4 tip red, L75) | done (L77) | f38b1d6 |
 - L58 (2026-11-24, **T32 native review of the production slice: approved**, lineage review-83050aa0bb0268e1, worktree
   `.worktrees/review-prod` at f75e6fb, base 3f637b9, lenses risk + reliability, 10 files / +299 -38; authority burned by
   the acknowledgement) Three non-blocking findings, handled: R3-001 a blank `element_size:` / `chord_divisions:` (None)
@@ -1200,3 +1200,16 @@ user. No band, no test, no store row is changed by T44.
   measurement; mesh, tip metric and load distribution changed together). LC4 tip 5.2287 % is stored as measured,
   i.e. a red, undeclared until T44. `check` 351 rows, 0 errors. Known-red re-derivation for the v2 S-2 file:
   SLURM 11759298 (`logs/l3v2/t17_knownred.sbatch`, `check.sh full --only <file> --record`).
+- L77 (2026-11-25) (1) **Native review of 4af9e08 + 9c457f1, approved** (user: "reintentala"): lineage
+  review-a0b3ed60727778ef, worktree `.worktrees/review-prod` detached at 9c457f1, committed-only base 11b3ece, lens
+  reliability, authority burned by the acknowledgement. (2) **T44 result** (worker mww5arzz-2-c35z, commit f38b1d6,
+  SLURM 11759292 base 3:28 / 11759293 V4 3:03, N20 AR 1, rev 9c457f1, `logs/l3v2/t44_*.json`): base reproduces
+  `logs/chord_scaled/w6v2/base.json` to every stored digit. V4 = shell EI_flap scaled to the deck min(K44, K55) over
+  r/R 0.20-0.95 (spar-cap E1 in a flap-lever zone, thin-wall calibration): rated torque / power **-0.319 %**, thrust
+  -0.291 %, tip flap +5.26 %, tip edge +3.34 %, twist r/R 0.85 -0.0016 deg; the effect rides the deformed-radius
+  channel (-0.356 %), twist channel +0.008 %. Caveat: the cap ply carries EA and EI_edge too, so V4 also moves EA
+  (0.92-0.98) and EI_edge (-1..-2 %); GJ exactly 1.000; the FE EI_flap ratio is not measured (thin-wall only).
+  Reading: the EI_flap excess and its LC4 tip face (5.23 %) cost < 1 % torque/power -> declarable with D1 under the
+  closure rule. (3) Known-red: SLURM 11759298 (`check.sh full --only <S-2 v2 file> --record`, 1 failed 7 passed,
+  `logs/check/full-only-20261125T102251.log`) recorded `test_dominant_component_matches_beam[LC4_distributed]` (v2) in
+  `scripts/known-red-full.txt`, 32 entries outside the scope kept.
