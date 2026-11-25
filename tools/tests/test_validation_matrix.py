@@ -1376,6 +1376,52 @@ def test_the_s2_tip_prints_of_flap_and_edge_load_cases_are_never_asserted() -> N
     assert [item["error"] for item in unasserted] == ["10.3995", "12.0914"]
 
 
+def test_group_39_reads_signed_tips_and_only_the_asserted_station_print() -> None:
+    """Both signs of the tip error, the ring mean as the LC2 value, and no station diagnostic.
+
+    The tip lines follow the f-string of `test_v2_iea15mw_s2_static_prescribed.py` since
+    d7dfa7c (S10); the station lines are its slab sweep, its ring-mean comparison and its S13
+    diagnostic, none of which is a residual, and the `assert_residual_below` station line,
+    which is (l3-v2-closure.md L74).
+    """
+    module = _load_tool_module()
+    pattern = module.load_store(REAL_STORE).residual_patterns["39"]
+    tip = (
+        "S-2 v2 {c} uy [m]: shell tip-ring mean (arc-weighted) {s:.6f} vs OpenFAST BeamDyn p60 "
+        "{b:.6f} (signed error: {e:+.4%}, bound: 5.0000%); single argmax-z node {n:.6f} "
+        "(node vs ring +0.4062%), unweighted ring mean {s:.6f}"
+    )
+    for case, shell, beam in [
+        ("LC1_gravity", -30.5, -29.0),
+        ("LC1_gravity", -28.0, -29.0),
+        ("LC4_distributed", 7.9, 8.2),
+    ]:
+        line = tip.format(c=case, s=shell, b=beam, e=shell / beam - 1, n=shell)
+        asserted, unasserted = module.extract_residuals([line], pattern)
+        assert len(asserted) == 1 and not unasserted, line
+        assert asserted[0]["error"] == f"{abs(shell / beam - 1) * 100:.4f}"
+    for shell, beam in [(70.0, 82.273278), (-30.1, -34.469441)]:
+        line = tip.format(c="LC2_tip_flap", s=shell, b=beam, e=shell / beam - 1, n=shell + 1.0)
+        asserted, unasserted = module.extract_residuals([line], pattern)
+        assert not asserted and unasserted[0]["value"] == f"{shell:.6f}"
+    noise = [
+        "S-2 v2 LC1 station slab-width sweep [m]: 0.15 -> -2.061816 (-4.4715%), "
+        "0.25 -> -2.059756 (-4.5669%)",
+        "S-2 v2 LC1 station uy [m]: z-slab mean -2.059756 (asserted metric), eta-row ring mean "
+        "-2.0 (comparison, drifts with h), BeamDyn -2.158325",
+        "S-2 v2 LC2 station uy [m] diagnostic (S13, not asserted: tip point load without MPC): "
+        "shell 72.28 vs BeamDyn p60 node 56 73.61, signed -1.8083%",
+    ]
+    assert module.extract_residuals(noise, pattern) == ([], [])
+    station = (
+        "S-2 v2 LC1 station uy [m] shell z-slab mean (|dz|<0.25 m, area weighted) -2.059756 "
+        "(BeamDyn -2.158325, signed -4.5669%) vs OpenFAST v5.0.0 BeamDyn p60 node 56 "
+        "(z 114.845 m, 4.33 chords): 4.5669% (bound: 5.0000%)"
+    )
+    asserted, _ = module.extract_residuals([station], pattern)
+    assert len(asserted) == 1 and asserted[0]["error"] == "4.5669"
+
+
 def test_extract_residuals_uses_the_declared_group_patterns() -> None:
     module = _load_tool_module()
     patterns = json.loads((REAL_STORE / module.RESIDUAL_FILE).read_text(encoding="utf-8"))
