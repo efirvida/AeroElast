@@ -1366,3 +1366,10 @@ user. No band, no test, no store row is changed by T44.
   TOL_DISC + thin-wall bound to 1e-12 (a new no-FE test ties them); 34 passed, 11 store tests passed, `check` 379 rows
   0 errors. Writes chained (digest file shared): group 38 SLURM 11759368 (cause L84), then group 73 11759369 (first
   measurement).
+- L86 (2026-11-25) Store written: group 38 SLURM 11759368 (4:07, 5 changed, causes L84), group 73 SLURM 11759369
+  (5:07, 28 new_baseline + 6 declared non-validation, first measurement); `sources.json` digests restamped by the tool;
+  `check` 379 rows, 0 errors. Known-red for the S-1 v2 file already lists EA, EI_edge, GJ (`known-red-full.txt:43-45`),
+  which is what N20 measures (L81: 3 failed, 2 passed), so no re-derivation. Phase 6 closed: no implementation bug
+  behind the residuals; one harness defect fixed (T48a); the residuals are mostly yaml-vs-deck (L80); the shell adds
+  EA +0.4, EI_flap +1.1, EI_edge -1.8, mass +1.9 pp over its own layup, with measured candidates (web-cap overlap
+  0.4 pp mass, mesh plane 0.65 pp flap, TE strips aspect 31-84 for edge).

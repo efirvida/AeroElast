@@ -19,8 +19,13 @@ rows:
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
-      status: not_measured
-      margin_pct: null
+      status: measured
+      run: dd59961
+      date: '2026-11-25'
+      raw: 4254290000.0
+      margin_pct: 0.1456
+      text: 'qi.ea finest mesh N=64 vs closed-form thin-wall beam theory from the laminate ABD (Jones 2nd ed. Sec. 4.3, Reddy 2nd ed. Sec. 3.3, Bredt): 4.25429e+09 vs 4.26049e+09 (error: 0.1456%, bound: 2.0928%)'
+      digest: be3e8f4c2000d498
   flags: []
   notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
 - id: composite_closed_section_abd.test_s1_extraction_vs_closed_form_abd.qi_ea_clt_0_02092761988198614
@@ -42,8 +47,13 @@ rows:
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
-      status: not_measured
-      margin_pct: null
+      status: measured
+      run: dd59961
+      date: '2026-11-25'
+      raw: 4258780000.0
+      margin_pct: 0.0402
+      text: 'qi.ea_clt finest mesh N=64 vs closed-form thin-wall beam theory from the laminate ABD (Jones 2nd ed. Sec. 4.3, Reddy 2nd ed. Sec. 3.3, Bredt): 4.25878e+09 vs 4.26049e+09 (error: 0.0402%, bound: 2.0928%)'
+      digest: e06a75387fb60eb7
   flags: []
   notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
 - id: composite_closed_section_abd.test_s1_extraction_vs_closed_form_abd.qi_gj_0_02092761988198614
@@ -65,8 +75,13 @@ rows:
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
-      status: not_measured
-      margin_pct: null
+      status: measured
+      run: dd59961
+      date: '2026-11-25'
+      raw: 1509060000.0
+      margin_pct: 0.2536
+      text: 'qi.gj finest mesh N=64 vs closed-form thin-wall beam theory from the laminate ABD (Jones 2nd ed. Sec. 4.3, Reddy 2nd ed. Sec. 3.3, Bredt): 1.50906e+09 vs 1.5129e+09 (error: 0.2536%, bound: 2.0928%)'
+      digest: 2f0a04c42d92848b
   flags: []
   notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
 - id: composite_closed_section_abd.test_s1_extraction_vs_closed_form_abd.qi_ei_flap_0_027077202748681334
@@ -88,8 +103,13 @@ rows:
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
-      status: not_measured
-      margin_pct: null
+      status: measured
+      run: dd59961
+      date: '2026-11-25'
+      raw: 2076390000.0
+      margin_pct: 0.4399
+      text: 'qi.ei_flap finest mesh N=64 vs closed-form thin-wall beam theory from the laminate ABD (Jones 2nd ed. Sec. 4.3, Reddy 2nd ed. Sec. 3.3, Bredt): 2.07639e+09 vs 2.0673e+09 (error: 0.4399%, bound: 2.7077%)'
+      digest: cf6e897b3d2dc13a
   flags: []
   notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
 - id: composite_closed_section_abd.test_s1_extraction_vs_closed_form_abd.qi_ei_edge_0_027077202748681334
@@ -111,8 +131,13 @@ rows:
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
-      status: not_measured
-      margin_pct: null
+      status: measured
+      run: dd59961
+      date: '2026-11-25'
+      raw: 2076390000.0
+      margin_pct: 0.4399
+      text: 'qi.ei_edge finest mesh N=64 vs closed-form thin-wall beam theory from the laminate ABD (Jones 2nd ed. Sec. 4.3, Reddy 2nd ed. Sec. 3.3, Bredt): 2.07639e+09 vs 2.0673e+09 (error: 0.4399%, bound: 2.7077%)'
+      digest: cf6e897b3d2dc13a
   flags: []
   notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
 - id: composite_closed_section_abd.test_s1_extraction_vs_closed_form_abd.pm30_ea_0_02059007687390385
@@ -134,8 +159,13 @@ rows:
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
-      status: not_measured
-      margin_pct: null
+      status: measured
+      run: dd59961
+      date: '2026-11-25'
+      raw: 3286160000.0
+      margin_pct: 0.1523
+      text: 'pm30.ea finest mesh N=64 vs closed-form thin-wall beam theory from the laminate ABD (Jones 2nd ed. Sec. 4.3, Reddy 2nd ed. Sec. 3.3, Bredt): 3.28616e+09 vs 3.29117e+09 (error: 0.1523%, bound: 2.0590%)'
+      digest: 29f58b2713161daf
   flags: []
   notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
 - id: composite_closed_section_abd.test_s1_extraction_vs_closed_form_abd.pm30_ea_clt_0_02059007687390385
@@ -157,8 +187,13 @@ rows:
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
-      status: not_measured
-      margin_pct: null
+      status: measured
+      run: dd59961
+      date: '2026-11-25'
+      raw: 3289850000.0
+      margin_pct: 0.0402
+      text: 'pm30.ea_clt finest mesh N=64 vs closed-form thin-wall beam theory from the laminate ABD (Jones 2nd ed. Sec. 4.3, Reddy 2nd ed. Sec. 3.3, Bredt): 3.28985e+09 vs 3.29117e+09 (error: 0.0402%, bound: 2.0590%)'
+      digest: c01328cb3c504ddc
   flags: []
   notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
 - id: composite_closed_section_abd.test_s1_extraction_vs_closed_form_abd.pm30_gj_0_02059007687390385
@@ -180,8 +215,13 @@ rows:
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
-      status: not_measured
-      margin_pct: null
+      status: measured
+      run: dd59961
+      date: '2026-11-25'
+      raw: 1590290000.0
+      margin_pct: 0.2536
+      text: 'pm30.gj finest mesh N=64 vs closed-form thin-wall beam theory from the laminate ABD (Jones 2nd ed. Sec. 4.3, Reddy 2nd ed. Sec. 3.3, Bredt): 1.59029e+09 vs 1.59433e+09 (error: 0.2536%, bound: 2.0590%)'
+      digest: c0dcb23ffc072e58
   flags: []
   notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
 - id: composite_closed_section_abd.test_s1_extraction_vs_closed_form_abd.pm30_ei_flap_0_020002839277212813
@@ -203,8 +243,13 @@ rows:
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
-      status: not_measured
-      margin_pct: null
+      status: measured
+      run: dd59961
+      date: '2026-11-25'
+      raw: 1606420000.0
+      margin_pct: 0.0089
+      text: 'pm30.ei_flap finest mesh N=64 vs closed-form thin-wall beam theory from the laminate ABD (Jones 2nd ed. Sec. 4.3, Reddy 2nd ed. Sec. 3.3, Bredt): 1.60642e+09 vs 1.60656e+09 (error: 0.0089%, bound: 2.0003%)'
+      digest: d2006475a14980b3
   flags: []
   notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
 - id: composite_closed_section_abd.test_s1_extraction_vs_closed_form_abd.pm30_ei_edge_0_020002839277212813
@@ -226,8 +271,13 @@ rows:
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
-      status: not_measured
-      margin_pct: null
+      status: measured
+      run: dd59961
+      date: '2026-11-25'
+      raw: 1606420000.0
+      margin_pct: 0.0089
+      text: 'pm30.ei_edge finest mesh N=64 vs closed-form thin-wall beam theory from the laminate ABD (Jones 2nd ed. Sec. 4.3, Reddy 2nd ed. Sec. 3.3, Bredt): 1.60642e+09 vs 1.60656e+09 (error: 0.0089%, bound: 2.0003%)'
+      digest: d2006475a14980b3
   flags: []
   notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
 - id: composite_closed_section_abd.test_s1_extraction_vs_closed_form_abd.ud30_ea_0_02092761988198614
@@ -249,8 +299,13 @@ rows:
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
-      status: not_measured
-      margin_pct: null
+      status: measured
+      run: dd59961
+      date: '2026-11-25'
+      raw: 2595290000.0
+      margin_pct: 0.1611
+      text: 'ud30.ea finest mesh N=64 vs closed-form thin-wall beam theory from the laminate ABD (Jones 2nd ed. Sec. 4.3, Reddy 2nd ed. Sec. 3.3, Bredt): 2.59529e+09 vs 2.59948e+09 (error: 0.1611%, bound: 2.0928%)'
+      digest: d45a74f1c64c9e00
   flags: []
   notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
 - id: composite_closed_section_abd.test_s1_extraction_vs_closed_form_abd.ud30_ea_clt_0_02092761988198614
@@ -272,8 +327,13 @@ rows:
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
-      status: not_measured
-      margin_pct: null
+      status: measured
+      run: dd59961
+      date: '2026-11-25'
+      raw: 2598440000.0
+      margin_pct: 0.0402
+      text: 'ud30.ea_clt finest mesh N=64 vs closed-form thin-wall beam theory from the laminate ABD (Jones 2nd ed. Sec. 4.3, Reddy 2nd ed. Sec. 3.3, Bredt): 2.59844e+09 vs 2.59948e+09 (error: 0.0402%, bound: 2.0928%)'
+      digest: 572841651ffca509
   flags: []
   notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
 - id: composite_closed_section_abd.test_s1_extraction_vs_closed_form_abd.ud30_gj_0_02092761988198614
@@ -295,8 +355,13 @@ rows:
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
-      status: not_measured
-      margin_pct: null
+      status: measured
+      run: dd59961
+      date: '2026-11-25'
+      raw: 1229590000.0
+      margin_pct: 0.2091
+      text: 'ud30.gj finest mesh N=64 vs closed-form thin-wall beam theory from the laminate ABD (Jones 2nd ed. Sec. 4.3, Reddy 2nd ed. Sec. 3.3, Bredt): 1.22959e+09 vs 1.23216e+09 (error: 0.2091%, bound: 2.0928%)'
+      digest: 8495366e5148eb77
   flags: []
   notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
 - id: composite_closed_section_abd.test_s1_extraction_vs_closed_form_abd.sandwich_ea_0_02092761988198614
@@ -318,8 +383,13 @@ rows:
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
-      status: not_measured
-      margin_pct: null
+      status: measured
+      run: dd59961
+      date: '2026-11-25'
+      raw: 413510000.0
+      margin_pct: 0.0953
+      text: 'sandwich.ea finest mesh N=64 vs closed-form thin-wall beam theory from the laminate ABD (Jones 2nd ed. Sec. 4.3, Reddy 2nd ed. Sec. 3.3, Bredt): 4.1351e+08 vs 4.13904e+08 (error: 0.0953%, bound: 2.0928%)'
+      digest: 3f66aa8befcacb54
   flags: []
   notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
 - id: composite_closed_section_abd.test_s1_extraction_vs_closed_form_abd.sandwich_ea_clt_0_02092761988198614
@@ -341,8 +411,13 @@ rows:
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
-      status: not_measured
-      margin_pct: null
+      status: measured
+      run: dd59961
+      date: '2026-11-25'
+      raw: 413738000.0
+      margin_pct: 0.0402
+      text: 'sandwich.ea_clt finest mesh N=64 vs closed-form thin-wall beam theory from the laminate ABD (Jones 2nd ed. Sec. 4.3, Reddy 2nd ed. Sec. 3.3, Bredt): 4.13738e+08 vs 4.13904e+08 (error: 0.0402%, bound: 2.0928%)'
+      digest: 6c7c4b2021ace95b
   flags: []
   notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
 - id: composite_closed_section_abd.test_s1_extraction_vs_closed_form_abd.sandwich_gj_0_02092761988198614
@@ -364,8 +439,13 @@ rows:
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
-      status: not_measured
-      margin_pct: null
+      status: measured
+      run: dd59961
+      date: '2026-11-25'
+      raw: 487254000.0
+      margin_pct: 0.168
+      text: 'sandwich.gj finest mesh N=64 vs closed-form thin-wall beam theory from the laminate ABD (Jones 2nd ed. Sec. 4.3, Reddy 2nd ed. Sec. 3.3, Bredt): 4.87254e+08 vs 4.88074e+08 (error: 0.1680%, bound: 2.0928%)'
+      digest: e573532441508ea7
   flags: []
   notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
 - id: composite_closed_section_abd.test_s1_extraction_vs_closed_form_abd.sandwich_ei_flap_0_02017335730114147
@@ -387,8 +467,13 @@ rows:
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
-      status: not_measured
-      margin_pct: null
+      status: measured
+      run: dd59961
+      date: '2026-11-25'
+      raw: 201331000.0
+      margin_pct: 0.2462
+      text: 'sandwich.ei_flap finest mesh N=64 vs closed-form thin-wall beam theory from the laminate ABD (Jones 2nd ed. Sec. 4.3, Reddy 2nd ed. Sec. 3.3, Bredt): 2.01331e+08 vs 2.00837e+08 (error: 0.2462%, bound: 2.0173%)'
+      digest: 14d2b6f72f7e06b2
   flags: []
   notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
 - id: composite_closed_section_abd.test_s1_extraction_vs_closed_form_abd.sandwich_ei_edge_0_02017335730114147
@@ -410,8 +495,13 @@ rows:
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
-      status: not_measured
-      margin_pct: null
+      status: measured
+      run: dd59961
+      date: '2026-11-25'
+      raw: 201331000.0
+      margin_pct: 0.2462
+      text: 'sandwich.ei_edge finest mesh N=64 vs closed-form thin-wall beam theory from the laminate ABD (Jones 2nd ed. Sec. 4.3, Reddy 2nd ed. Sec. 3.3, Bredt): 2.01331e+08 vs 2.00837e+08 (error: 0.2462%, bound: 2.0173%)'
+      digest: 14d2b6f72f7e06b2
   flags: []
   notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
 - id: composite_closed_section_abd.test_s1_extraction_vs_closed_form_abd.step_ea_0_022418704649287826
@@ -433,8 +523,13 @@ rows:
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
-      status: not_measured
-      margin_pct: null
+      status: measured
+      run: dd59961
+      date: '2026-11-25'
+      raw: 687598000.0
+      margin_pct: 0.4654
+      text: 'step.ea finest mesh N=32 vs closed-form thin-wall beam theory from the laminate ABD (Jones 2nd ed. Sec. 4.3, Reddy 2nd ed. Sec. 3.3, Bredt): 6.87598e+08 vs 6.84413e+08 (error: 0.4654%, bound: 2.2419%)'
+      digest: 4214529a726a0b48
   flags: []
   notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
 - id: composite_closed_section_abd.test_s1_extraction_vs_closed_form_abd.step_ea_clt_0_022418704649287826
@@ -456,8 +551,13 @@ rows:
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
-      status: not_measured
-      margin_pct: null
+      status: measured
+      run: dd59961
+      date: '2026-11-25'
+      raw: 3594710000.0
+      margin_pct: 0.007
+      text: 'step.ea_clt finest mesh N=32 vs closed-form thin-wall beam theory from the laminate ABD (Jones 2nd ed. Sec. 4.3, Reddy 2nd ed. Sec. 3.3, Bredt): 3.59471e+09 vs 3.59496e+09 (error: 0.0070%, bound: 2.2419%)'
+      digest: b51005912ba4fb00
   flags: []
   notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
 - id: composite_closed_section_abd.test_s1_extraction_vs_closed_form_abd.step_gj_0_03611646614490177
@@ -479,8 +579,13 @@ rows:
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
-      status: not_measured
-      margin_pct: null
+      status: measured
+      run: dd59961
+      date: '2026-11-25'
+      raw: 558706000.0
+      margin_pct: 1.0633
+      text: 'step.gj finest mesh N=32 vs closed-form thin-wall beam theory from the laminate ABD (Jones 2nd ed. Sec. 4.3, Reddy 2nd ed. Sec. 3.3, Bredt): 5.58706e+08 vs 5.6471e+08 (error: 1.0633%, bound: 3.6116%)'
+      digest: 7657e397aa4299a1
   flags: []
   notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
 - id: composite_closed_section_abd.test_s1_extraction_vs_closed_form_abd.step_ei_flap_0_020005415427543288
@@ -502,8 +607,13 @@ rows:
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
-      status: not_measured
-      margin_pct: null
+      status: measured
+      run: dd59961
+      date: '2026-11-25'
+      raw: 515201000.0
+      margin_pct: 0.098
+      text: 'step.ei_flap finest mesh N=32 vs closed-form thin-wall beam theory from the laminate ABD (Jones 2nd ed. Sec. 4.3, Reddy 2nd ed. Sec. 3.3, Bredt): 5.15201e+08 vs 5.15706e+08 (error: 0.0980%, bound: 2.0005%)'
+      digest: 96f274cab682eef3
   flags: []
   notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
 - id: composite_closed_section_abd.test_s1_extraction_vs_closed_form_abd.step_ei_edge_0_020005415427543288
@@ -525,8 +635,13 @@ rows:
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
-      status: not_measured
-      margin_pct: null
+      status: measured
+      run: dd59961
+      date: '2026-11-25'
+      raw: 750018000.0
+      margin_pct: 0.9089
+      text: 'step.ei_edge finest mesh N=32 vs closed-form thin-wall beam theory from the laminate ABD (Jones 2nd ed. Sec. 4.3, Reddy 2nd ed. Sec. 3.3, Bredt): 7.50018e+08 vs 7.56898e+08 (error: 0.9089%, bound: 2.0005%)'
+      digest: 190da3cc9a80938b
   flags: []
   notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
 - id: composite_closed_section_abd.test_s1_extraction_vs_closed_form_abd.step_control_ea_0_020036216975902632
@@ -548,8 +663,13 @@ rows:
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
-      status: not_measured
-      margin_pct: null
+      status: measured
+      run: dd59961
+      date: '2026-11-25'
+      raw: 561006000.0
+      margin_pct: 0.2328
+      text: 'step_control.ea finest mesh N=32 vs closed-form thin-wall beam theory from the laminate ABD (Jones 2nd ed. Sec. 4.3, Reddy 2nd ed. Sec. 3.3, Bredt): 5.61006e+08 vs 5.59703e+08 (error: 0.2328%, bound: 2.0036%)'
+      digest: 5fa717bcc17acc86
   flags: []
   notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
 - id: composite_closed_section_abd.test_s1_extraction_vs_closed_form_abd.step_control_ea_clt_0_020036216975902632
@@ -571,8 +691,13 @@ rows:
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
-      status: not_measured
-      margin_pct: null
+      status: measured
+      run: dd59961
+      date: '2026-11-25'
+      raw: 730812000.0
+      margin_pct: 0.1606
+      text: 'step_control.ea_clt finest mesh N=32 vs closed-form thin-wall beam theory from the laminate ABD (Jones 2nd ed. Sec. 4.3, Reddy 2nd ed. Sec. 3.3, Bredt): 7.30812e+08 vs 7.31988e+08 (error: 0.1606%, bound: 2.0036%)'
+      digest: c70800ade5c5f185
   flags: []
   notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
 - id: composite_closed_section_abd.test_s1_extraction_vs_closed_form_abd.step_control_gj_0_020036216975902632
@@ -594,8 +719,13 @@ rows:
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
-      status: not_measured
-      margin_pct: null
+      status: measured
+      run: dd59961
+      date: '2026-11-25'
+      raw: 280101000.0
+      margin_pct: 1.1235
+      text: 'step_control.gj finest mesh N=32 vs closed-form thin-wall beam theory from the laminate ABD (Jones 2nd ed. Sec. 4.3, Reddy 2nd ed. Sec. 3.3, Bredt): 2.80101e+08 vs 2.83284e+08 (error: 1.1235%, bound: 2.0036%)'
+      digest: 2685b5f5e9eb0a14
   flags: []
   notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
 - id: composite_closed_section_abd.test_s1_extraction_vs_closed_form_abd.step_control_ei_flap_0_02000100602710840
@@ -617,8 +747,13 @@ rows:
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
-      status: not_measured
-      margin_pct: null
+      status: measured
+      run: dd59961
+      date: '2026-11-25'
+      raw: 354631000.0
+      margin_pct: 0.0837
+      text: 'step_control.ei_flap finest mesh N=32 vs closed-form thin-wall beam theory from the laminate ABD (Jones 2nd ed. Sec. 4.3, Reddy 2nd ed. Sec. 3.3, Bredt): 3.54631e+08 vs 3.54334e+08 (error: 0.0837%, bound: 2.0001%)'
+      digest: 4d42b2cde17c1107
   flags: []
   notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
 - id: composite_closed_section_abd.test_s1_extraction_vs_closed_form_abd.step_control_ei_edge_0_02000100602710840
@@ -640,7 +775,12 @@ rows:
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
-      status: not_measured
-      margin_pct: null
+      status: measured
+      run: dd59961
+      date: '2026-11-25'
+      raw: 264392000.0
+      margin_pct: 0.0705
+      text: 'step_control.ei_edge finest mesh N=32 vs closed-form thin-wall beam theory from the laminate ABD (Jones 2nd ed. Sec. 4.3, Reddy 2nd ed. Sec. 3.3, Bredt): 2.64392e+08 vs 2.64205e+08 (error: 0.0705%, bound: 2.0001%)'
+      digest: 6b02ae8f25aa0da5
   flags: []
   notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
