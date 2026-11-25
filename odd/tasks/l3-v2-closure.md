@@ -1007,7 +1007,7 @@ limitations D1/D2/EA/V-02 into the store, `check` at 0 errors, then L5 opens.
 | T38 | S21 c | writer: rated one-way N15/N20/N30 with skin-area load weighting vs production (T35-F1, F3) | done (L62); production load choice awaiting user | fde5847 |
 | T39 | S21 a | SLURM: S-1 at HEAD on N15/N30 (T33-2), jobs 11758717/18 | done (L63) | |
 | T40 | S23 | closed without code change: production load kept, all-skin gap carried as an L5 band (L70) | done (L69-L70) | 2b0b8e0 |
-| T42 | S25 | worker: counters + log for the silent strip paths; tests | done (L71) | see L71 |
+| T42 | S25 | worker: counters + log for the silent strip paths; tests | done (L71) | f1497fe |
 | T43 | S22 | SLURM: store group 39 (S-2) on N20, no write (T33-1 rule 9), job 11759047 | running | |
 | T41 | S24 | inline: one Rtip = max(station r) on the rigid and deformed BEM paths; L4 re-measure with named cause | done (L66-L68) | 417b0f3 |
 - L58 (2026-11-24, **T32 native review of the production slice: approved**, lineage review-83050aa0bb0268e1, worktree
