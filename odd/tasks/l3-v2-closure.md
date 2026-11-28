@@ -1540,7 +1540,7 @@ it; T56/T57 use `sequana_cpu`/`sequana_cpu_bigmem`); outputs under `logs/l3v2/p7
 | T55 | S35 | worker (block A) | done (L93) | see L93 |
 | T56 | S36 | worker (block B) | done (L94) | see L94 |
 | T58 | S35 c d | inline + SLURM: store entry (group or declared) for the two P7 RED tests, `check.sh full --only <file> --record` known-red | pending | |
-| T59 | S38 | explore + worker: wall-flow skipped strips on the production coupling mesh, cause, RED-first fix, re-measure | step 1 (diagnostics, bit-identical) done L100; step 2 (per-ring read z 105, label determinism) pending | step 1: see L100 |
+| T59 | S38 | explore + worker: wall-flow skipped strips on the production coupling mesh, cause, RED-first fix, re-measure | steps 1-2 done (L100, L101); step 3 (force-changing fix) awaits decision D3 | f9764ce (step 1); step 2 see L101 |
 | T60 | S39 | explore (design map) then worker: coned shell structure, RED-first, re-measure | implemented opt-in, measured L100; acceptance (1) not met, decisions D1/D2 open | uncommitted |
 | T57 | S37 | worker (block C) | done (L95) | see L95 |
 - L93 (2026-11-27, **T55 block A**, worker mwzqceu9-4, rev 3289464, gmsh N20 AR 1 skin=mid (cache b2eef6e47cbe93c9,
@@ -1681,4 +1681,31 @@ it; T56/T57 use `sequana_cpu`/`sequana_cpu_bigmem`); outputs under `logs/l3v2/p7
     `test_force_projection_load_frame` x3) + the conservation test.
   * Open decisions: **D1** load frame from the local undeformed tangent (cone + prebend slope; force-changing, the
     AeroDyn convention) vs record the 0.63 % as a limitation; **D2** revert the post-result 1 % widening.
+- L101 (2026-11-28, **T59 step 2, per-ring read**, worker mx0828lx-2 / mx08l9dd-1, diagnostic only, rev f9764ce,
+  `tools/l7f_ring_read.py`, `tools/l7f_read_summary.py`, `logs/l3v2/p7f/`; SLURM 11761902 read, 11761899/11761901
+  seed 0 twice, 11761900 seed 1). L93 configuration rebuilt (`l7d_run.build_shell(0.0)`, gmsh N20 AR 1 skin=mid,
+  38485 nodes, cache b2eef6e47cbe93c9, coupling 33091 nodes; rated K+K_G+K_SP 7.56 rpm, gravity off, no precone,
+  36-azimuth mean load): tip twist -3.213 min-norm / -2.710 wall-flow, L93 reproduced.
+  * A strip holds 17-24 projector ring groups ~0.12 m apart (not ~9, L99 corrected). A skipped ring's wall-flow share
+    is **redistributed, not lost** (`_ring_tributary_weights` renormalised over the remaining rings): strip 44, skipped
+    g9 (z 104.983) weight 0.0445 -> 0, neighbours g8/g10 0.052/0.043 -> 0.0705/0.0684 (+36/+61 %). Conservation exact
+    with or without skips (F <= 1.7e-15, M <= 1.2e-13, T <= 1.5e-12 rel.).
+  * **The two conditions are one defect: an open ring.** All 26 rings are open chains (cycle rank 0, the closing edge
+    missing). Strip 44 z 104.983: 42 nodes, 4 edges leave the group at |dz|/len 0.31-0.38, just above
+    `RING_EDGE_SLOPE = 0.3` (`force_projection.py:100`), so 4 nodes of the physical ring sit in the neighbour group
+    (42 + 50 = 2 x 46). Strip 47 z 113.005: one open chain, the only face area 5.6e-17 m^2. Skin rings of the
+    unstructured mesh are not constant-z (span spread 0.02-0.2 m vs 0.12 m spacing).
+  * **Label non-determinism explained**: it follows the coupling-node order, not the hash seed (seed 0 twice: 11 of 26
+    labels differ, `node_id_order_sha` differs, `element_nodes_sha` identical). The order comes from a set of Node
+    objects with identity hash (`gmsh_blade.py:192`) -> `run_bem_fsi.py:428` -> `model.py:575`; in
+    `section_contour.py` the `lexsort` tie-break (`:432`) and face start (`:449`) make the shoelace area of a degenerate
+    face exactly 0 or 1e-16 (`:511-512`, `force_projection.py:241`). The 26 rings and the forces are order-invariant.
+  * **z 105 co-located; the tip is not a skip effect.** Strip 44's read ring (g10, 50 nodes, the 4 stolen nodes) gives
+    -3.799 deg wall-flow / -2.599 min-norm vs neighbours -3.37 / -2.38: -0.44 / -0.22 deg, polluted in **both**
+    realisations. Mean |anomaly| skipped vs clean strips: 0.173 vs 0.049 deg (wall-flow), 0.105 vs 0.037 (min-norm).
+    The largest tip anomaly is strip 48 (no skip, read ring 43 vs 45 nodes, +0.23 / +0.14 deg). The smooth wall-flow
+    minus min-norm offset (-0.18 deg at strip 38, -1.0 at z 105, +0.50 at the tip) grows at similar rates in skipped
+    and clean strips: **not a skip effect, origin undiagnosed**.
+  * Fix direction (decision D3, force-changing): ring grouping robust to the 0.3 slope threshold and to node order,
+    and the twist read ring chosen on it, before any weight change; then re-run S35 (a)/(b) with both realisations.
 
