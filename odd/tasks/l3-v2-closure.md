@@ -1539,6 +1539,7 @@ it; T56/T57 use `sequana_cpu`/`sequana_cpu_bigmem`); outputs under `logs/l3v2/p7
 |---|---|---|---|---|
 | T55 | S35 | worker (block A) | done (L93) | see L93 |
 | T56 | S36 | worker (block B) | done (L94) | see L94 |
+| T58 | S35 c d | inline + SLURM: store entry (group or declared) for the two P7 RED tests, `check.sh full --only <file> --record` known-red | pending | |
 | T57 | S37 | worker (block C) | done (L95) | see L95 |
 - L93 (2026-11-27, **T55 block A**, worker mwzqceu9-4, rev 3289464, gmsh N20 AR 1 skin=mid (cache b2eef6e47cbe93c9,
   38485 nodes; production coupling mesh 33091 skin nodes, vertex subset), K+K_G+K_SP 7.56 rpm, gravity off, structure
@@ -1587,4 +1588,10 @@ it; T56/T57 use `sequana_cpu`/`sequana_cpu_bigmem`); outputs under `logs/l3v2/p7
   BEM (99.16, 836.90) is +1.7 % edge / +1.4 % flap over it, -1.1 % / +0.8 % vs the matched OpenFAST rigid twin. Side
   finding: the S-5 csv comes from an ElastoDyn deck (no torsion) and is near-rigid (-2.7 % / -0.6 % vs rigid), while the
   BeamDyn-flex deck gives (77.6, 730.5) kN (-22 % edge, -12 % flap vs rigid): S-5 loads are effectively rigid-blade loads.
+- L96 (2026-11-27) Verification (Risk item 3, shared helper; gentle-ai-verify mwzspj26-7, read-only, AST scan): 188 real
+  call sites of `assert_residual_below` in 37 files, 178 non-negative by construction, 10 divide abs(.) by a signed
+  reference that is positive at every site (evidence per site in the verifier report); **no current outcome changes**
+  with e595419. Hardening advisory (not done): `/abs(ref)` at those 10. Open: the two P7 RED tests sit under
+  `tests/validation/bem/` with no store group (the store-status test goes red, L83 class) and are not in the known-red
+  registry -> T58.
 
