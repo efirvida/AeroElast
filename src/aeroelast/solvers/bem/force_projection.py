@@ -101,13 +101,15 @@ logger = logging.getLogger(__name__)
 #: ~0.44 m station spacing.
 RING_GAP_FRACTION = 1e-4
 
-#: An element edge lies **inside** a physical ring when ``|d span| / length`` is below this.
-#: Prebend skews a ring over up to ~0.0126 m of span, which at ``element_size`` 0.25 exceeds
-#: the span-extent gap above (so the gap alone shears a ring into arcs), while the ring spacing
-#: of a graded fine mesh (0.0746 m at the tip) leaves no room for a larger absolute gap.  The
-#: element topology has no such trade-off and is dimensionless: measured on the 0.25 m blade
-#: mesh every in-ring edge has ratio <= 0.088 and every edge between rings >= 0.559; 0.3 sits
-#: between them.
+#: Fallback threshold of the ring grouping: an element edge lies **inside** a physical ring when ``|d span| / length`` is
+#: below this.  It is read only for the nodes the topological grouping cannot place (:func:`physical_ring_labels`: a mesh with no
+#: element, or a connected piece of it with no open boundary to start from); the grouping of a mesh with a boundary loop at its
+#: root does not read it.  Why it was replaced as the primary rule (S41, ``odd/tasks/l3-v2-closure.md`` L100-L102): on the
+#: production coupling mesh (gmsh chord-scaled N20 AR 1, 33091 nodes) the edge slopes form a continuum, 74 edges in 0.3-0.4, 32 in
+#: 0.4-0.5, 29 in 0.5-0.6 (histogram of the 66210 edges, ``logs/l3v2/p7i``), so no value separates the in-ring edges of a skewed
+#: ring from the spanwise edges of a sheared quad: at 0.3 it left 26 rings open and 22 stub groups, and any other value moves the
+#: defect elsewhere.  Measured on the 0.25 m blade mesh of the first version (every in-ring edge <= 0.088, every edge between rings
+#: >= 0.559) it separated the rings, which is why 0.3 stays as the fallback.
 RING_EDGE_SLOPE = 0.3
 
 
@@ -136,22 +138,140 @@ def mesh_corner_edges(mesh: MeshModel, elements=None) -> np.ndarray:
     return np.unique(edges[edges[:, 0] != edges[:, 1]], axis=0)
 
 
-def physical_ring_labels(mesh: MeshModel, span_coords: np.ndarray, gap_tolerance: float) -> np.ndarray:
-    """Label every mesh node with its physical ring (one integer per ring).
+def _corner_rows(mesh: MeshModel) -> tuple[np.ndarray, np.ndarray]:
+    """Positional corner indices of the shell elements: ``(triangles (T, 3), quads (Q, 4))``.
 
-    Two nodes share a ring when either (a) consecutive values of the sorted span
-    coordinate are closer than *gap_tolerance* (single linkage, the rule of
-    :func:`rings_in_band`; it keeps element-less nodes grouped) or (b) a shell element edge
-    joins them with ``|d span| / length < RING_EDGE_SLOPE`` (an in-ring edge; see that
-    constant).  (b) joins the nodes a prebent ring spreads beyond *gap_tolerance*
-    without ever bridging two rings, whose edges are spanwise.  The result is a superset of
-    the (a)-only grouping, so a mesh whose rings (a) already separates is grouped
-    identically.
+    The same corner convention as :func:`mesh_corner_edges` (the corner cycle only, a quadratic element's mid-side
+    nodes are not corners, other element types contribute nothing).
     """
+    triangles: list[list[int]] = []
+    quads: list[list[int]] = []
+    index = mesh.node_id_to_index
+    for element in mesh.elements:
+        if element.element_type in (ElementType.triangle, ElementType.triangle6):
+            triangles.append([index[node_id] for node_id in element.node_ids[:3]])
+        elif element.element_type in (ElementType.quad, ElementType.quad8, ElementType.quad9):
+            quads.append([index[node_id] for node_id in element.node_ids[:4]])
+    return (
+        np.asarray(triangles, dtype=np.intp).reshape(-1, 3),
+        np.asarray(quads, dtype=np.intp).reshape(-1, 4),
+    )
+
+
+def topological_ring_levels(
+    mesh: MeshModel, span_coords: np.ndarray, from_far_end: bool = False
+) -> tuple[np.ndarray, np.ndarray]:
+    """Ring index of every node from the element topology alone: ``(piece, level)``, ``-1`` where it is undefined.
+
+    A thin-walled blade skin is a tube of shell elements between two boundary loops.  Its physical rings are the layers of that
+    tube counted from the root loop, which needs neither a span coordinate nor a slope: ``level`` is the **number of elements
+    crossed** from the nearest node of the root loop (the breadth-first distance in the graph whose edges join every pair of corner
+    nodes that share an element, quad diagonals included), so every node of the root loop is at level 0, a node of the next ring
+    at level 1, and so on.  A ring is then the set of nodes of one ``(piece, level)``: it closes by construction (the layer of a
+    closed tube is a closed loop) whatever the skew of the ring in span, whereas a threshold on ``|d span| / length`` cannot separate
+    the in-ring edges of a skewed ring from the spanwise edges of a sheared quad (:data:`RING_EDGE_SLOPE`).
+
+    ``piece`` numbers the connected pieces of the element graph.  The loop the count starts from is, per piece, the boundary loop
+    (a connected set of edges used by one element only) of **lowest mean** ``span_coords``: the root of a blade (the one of
+    **highest** mean with ``from_far_end``: the tip); the boundary loop at the largest mean layer count (the far end) is one ring of
+    its own, placed past the last counted layer, and any other loop (a hole or slit in the skin) keeps the layer of its nodes.  A piece with
+    fewer than two boundary loops (a closed surface, or a disc: a flat plate, a tube closed at the tip, which has no second end
+    to count layers towards), a node that belongs to no element corner, and a mid-side node of a quadratic element get
+    ``-1`` for both; the caller groups those by the older rule.  The result depends on the connectivity and on which loop is
+    the lowest, never on the order the nodes or the elements are listed in.
+    """
+    from scipy.sparse.csgraph import dijkstra
+
     span = np.asarray(span_coords, dtype=float).ravel()
     n_nodes = len(span)
+    piece = np.full(n_nodes, -1, dtype=np.intp)
+    level = np.full(n_nodes, -1, dtype=np.intp)
+    triangles, quads = _corner_rows(mesh)
+    if len(triangles) + len(quads) == 0:
+        return piece, level
+
+    cycle_edges = [
+        np.stack([rows, np.roll(rows, -1, axis=1)], axis=-1).reshape(-1, 2)
+        for rows in (triangles, quads)
+        if len(rows)
+    ]
+    sides = np.sort(np.concatenate(cycle_edges), axis=1)
+    sides = sides[sides[:, 0] != sides[:, 1]]
+    unique_sides, multiplicity = np.unique(sides, axis=0, return_counts=True)
+    boundary = unique_sides[multiplicity == 1]
+
+    shared: list[np.ndarray] = []  # every pair of corners of one element
+    for rows in (triangles, quads):
+        k = rows.shape[1]
+        for i in range(k):
+            for j in range(i + 1, k):
+                shared.append(np.stack([rows[:, i], rows[:, j]], axis=1))
+    pairs = np.concatenate(shared)
+    pairs = pairs[pairs[:, 0] != pairs[:, 1]]
+    on_element = np.zeros(n_nodes, dtype=bool)
+    on_element[np.unique(np.concatenate([triangles.ravel(), quads.ravel()]))] = True
+    graph = coo_matrix((np.ones(len(pairs)), (pairs[:, 0], pairs[:, 1])), shape=(n_nodes, n_nodes))
+    _, element_piece = connected_components(graph, directed=False)
+
+    if len(boundary) == 0:
+        return piece, level
+    loops = coo_matrix(
+        (np.ones(len(boundary)), (boundary[:, 0], boundary[:, 1])), shape=(n_nodes, n_nodes)
+    )
+    _, loop_of = connected_components(loops, directed=False)
+    loop_nodes = np.unique(boundary)
+    seeds: list[np.ndarray] = []
+    far_loops: list[np.ndarray] = []  # the other boundary loops: candidates for the far end (the tip)
+    for p in np.unique(element_piece[loop_nodes]):
+        in_piece = loop_nodes[element_piece[loop_nodes] == p]
+        loop_ids = np.unique(loop_of[in_piece])
+        if len(loop_ids) < 2:
+            continue  # one boundary loop is a disc (a plate, a capped tube): no root / tip to count layers between
+        mean_span = [float(span[in_piece[loop_of[in_piece] == lid]].mean()) for lid in loop_ids]
+        chosen = int(np.argmax(mean_span) if from_far_end else np.argmin(mean_span))
+        seeds.append(in_piece[loop_of[in_piece] == loop_ids[chosen]])
+        far_loops += [
+            in_piece[loop_of[in_piece] == lid] for i, lid in enumerate(loop_ids) if i != chosen
+        ]
+    if not seeds:
+        return piece, level
+    seed_nodes = np.concatenate(seeds)
+
+    # one virtual source (index n_nodes) joined to every seed: distance 1 = a seed, hence ``level = distance - 1``
+    virtual = np.full(len(seed_nodes), n_nodes, dtype=np.intp)
+    rows = np.concatenate([pairs[:, 0], virtual])
+    cols = np.concatenate([pairs[:, 1], seed_nodes])
+    full = coo_matrix((np.ones(len(rows)), (rows, cols)), shape=(n_nodes + 1, n_nodes + 1)).tocsr()
+    distance = dijkstra(full, directed=False, indices=n_nodes, unweighted=True)[:n_nodes]
+    reached = on_element & np.isfinite(distance)
+    level[reached] = distance[reached].astype(np.intp) - 1
+    piece[reached] = element_piece[reached]
+    # The far end of the tube (the tip) is a closed chain of element edges, hence a ring by construction; the layer count reaches
+    # some of its nodes one layer early (a skewed ring: on the production mesh 5 of the 43 tip nodes sit one layer below the rest,
+    # which left the last layer an open chain), so that loop is placed on one level of its own, past every counted layer of its
+    # piece.  Only ONE loop per piece is the far end: the one at the largest mean layer count.  The other boundary loops are holes
+    # or slits inside the skin (the 0.25 m blade mesh has several 2-node ones, ``test_blade_twist_mechanism`` "free edges"); their
+    # nodes also belong to the ring they sit on, which a level of their own would split into stubs.
+    for p in np.unique(piece[piece >= 0]):
+        candidates = [loop[reached[loop]] for loop in far_loops if len(loop) and reached[loop].any() and piece[loop[reached[loop]][0]] == p]
+        if not candidates:
+            continue
+        tip = max(candidates, key=lambda loop: float(level[loop].mean()))
+        level[tip] = int(level[piece == p].max()) + 1
+    return piece, level
+
+
+def _legacy_ring_labels(
+    mesh: MeshModel, span: np.ndarray, gap_tolerance: float, subset: np.ndarray | None = None
+) -> np.ndarray:
+    """Span-gap plus flat-edge grouping (the pre-S41 rule), over ``subset`` (a boolean node mask) or every node.
+
+    Labels outside ``subset`` are meaningless.  With ``subset=None`` the graph is exactly the one the first version built.
+    """
+    n_nodes = len(span)
     coords = mesh.coords_array
-    order = np.argsort(span, kind="stable")
+    nodes = np.arange(n_nodes) if subset is None else np.flatnonzero(subset)
+    order = nodes[np.argsort(span[nodes], kind="stable")]
     close = np.diff(span[order]) < gap_tolerance
     rows = [order[:-1][close]]
     cols = [order[1:][close]]
@@ -160,12 +280,108 @@ def physical_ring_labels(mesh: MeshModel, span_coords: np.ndarray, gap_tolerance
         a, b = edges[:, 0], edges[:, 1]
         length = np.linalg.norm(coords[a] - coords[b], axis=1)
         in_ring = (length > 0.0) & (np.abs(span[a] - span[b]) < RING_EDGE_SLOPE * length)
+        if subset is not None:
+            in_ring &= subset[a] & subset[b]
         rows.append(a[in_ring])
         cols.append(b[in_ring])
     r = np.concatenate(rows)
     c = np.concatenate(cols)
     graph = coo_matrix((np.ones(len(r)), (r, c)), shape=(n_nodes, n_nodes))
     return connected_components(graph, directed=False)[1]
+
+
+def physical_ring_labels(
+    mesh: MeshModel, span_coords: np.ndarray, gap_tolerance: float
+) -> np.ndarray:
+    """Label every mesh node with its physical ring (one integer per ring).
+
+    **Topological rule** (S41, ``odd/tasks/l3-v2-closure.md`` L102): the rings of a mesh that has a boundary loop at its root are
+    the element layers counted from that loop (:func:`topological_ring_levels`): two nodes share a ring when they are the same
+    number of elements away from the root loop.  The layer count can be started from either end (the unstructured skin has
+    seams where a ring steps up by one row, and the two counts then differ at a few rings); both readings are formed and the one
+    with fewer defective rings (:func:`_ring_defects`: open or disconnected groups first, then extra independent loops) is kept,
+    the reading from the root on a tie.  On the production coupling mesh (33091 nodes) this gives 663 rings, none open, none
+    with fewer than 3 nodes, against 685 groups, 26 open chains and 22 stubs of the former slope rule.  The grouping never reads
+    ``RING_EDGE_SLOPE`` or the span gap and does not depend on the order the nodes are listed in (a connectivity and a
+    comparison of mean spans of whole loops, never of one node).  Nodes the rule cannot place (no element, a mid-side
+    node, a piece of the mesh without an open boundary) are grouped by the **fallback rule**: consecutive values of the sorted span
+    coordinate closer than *gap_tolerance* (single linkage, :func:`rings_in_band`; it keeps element-less nodes grouped) or joined
+    by an element edge with ``|d span| / length < RING_EDGE_SLOPE`` among themselves.  A mesh with no element is therefore grouped
+    exactly as before.
+    """
+    span = np.asarray(span_coords, dtype=float).ravel()
+    n_nodes = len(span)
+    labels = None
+    best_score = None
+    edges = None
+    for from_far_end in (False, True):
+        piece, level = topological_ring_levels(mesh, span, from_far_end)
+        placed = level >= 0
+        if not placed.any():
+            return _legacy_ring_labels(mesh, span, gap_tolerance)
+        if edges is None:
+            edges = mesh_corner_edges(mesh)
+        candidate = np.full(n_nodes, -1, dtype=np.intp)
+        key = piece[placed] * (int(level.max()) + 1) + level[placed]
+        _, candidate[placed] = np.unique(key, return_inverse=True)
+        score = _ring_defects(candidate, edges)
+        if best_score is None or score < best_score:  # a tie keeps the reading from the root
+            best_score, labels = score, candidate
+    placed = labels >= 0
+    if not placed.all():
+        n_placed = int(labels.max()) + 1
+        rest = _legacy_ring_labels(mesh, span, gap_tolerance, subset=~placed)
+        _, compact = np.unique(rest[~placed], return_inverse=True)
+        labels[~placed] = n_placed + compact
+    return labels
+
+
+def _ring_defects(labels: np.ndarray, edges: np.ndarray) -> tuple[int, int]:
+    """``(open rings, extra cycles)`` of a grouping, from the element-edge graph inside every group (``-1`` labels are skipped).
+
+    A ring is one connected loop: ``C = 1`` connected component and cycle rank ``E - V + C >= 1`` (``E`` edges with both ends in
+    the group, ``V`` nodes).  A group with ``C > 1`` or rank 0 is a forest or several pieces, which bounds no cell: it is
+    counted as open.  A rank above 1 means more than one independent loop (a step of the ring that closes a small loop of
+    its own); it is counted, not rejected.  Pure topology.
+    """
+    n_groups = int(labels.max()) + 1
+    a, b = edges[:, 0], edges[:, 1]
+    inside = (labels[a] == labels[b]) & (labels[a] >= 0)
+    n_nodes = len(labels)
+    graph = coo_matrix(
+        (np.ones(int(inside.sum())), (a[inside], b[inside])), shape=(n_nodes, n_nodes)
+    )
+    n_components, component = connected_components(graph, directed=False)
+    placed = np.flatnonzero(labels >= 0)
+    component_group = np.full(n_components, -1, dtype=np.intp)
+    component_group[component[placed]] = labels[placed]
+    live = np.flatnonzero(component_group >= 0)
+    components_per_group = np.bincount(component_group[live], minlength=n_groups)
+    nodes_per_group = np.bincount(labels[placed], minlength=n_groups)
+    edges_per_group = np.bincount(labels[a[inside]], minlength=n_groups)
+    rank = edges_per_group - nodes_per_group + components_per_group
+    open_group = (rank < 1) | (components_per_group != 1)
+    return int(np.sum(open_group & (nodes_per_group > 0))), int(np.sum(np.maximum(rank - 1, 0)))
+
+
+def _drawing_has_crossing(points: np.ndarray, edges, span_dir: np.ndarray) -> bool:
+    """Do two wall edges of a ring cross in the section plane (the ring's drawing is not planar)?
+
+    A ring that steps up by one row (a seam of the unstructured skin) is a helix of one turn; where the surface is steep
+    against the span axis its two ends overlap in the projection on the section plane, and the planar face tracing of
+    :func:`section_cells` then returns no usable cell although the ring is closed.  Edges sharing a node are not tested.
+    """
+    from aeroelast.solvers.bem.section_contour import _in_plane, _segments_intersect
+
+    plane = _in_plane(np.asarray(points, dtype=float), span_dir)
+    pairs = sorted((int(a), int(b)) for a, b in edges)
+    for i, (a, b) in enumerate(pairs):
+        for c, d in pairs[i + 1 :]:
+            if len({a, b, c, d}) == 4 and _segments_intersect(
+                plane[a], plane[b], plane[c], plane[d]
+            ):
+                return True
+    return False
 
 
 def ccblade_prebend_cone(
@@ -300,7 +516,8 @@ class SkippedRing:
     ``strip`` is the BEM strip index (``-1`` for a direct :func:`realise_section_load` call that has no
     strip index), ``z`` the ring's mean span coordinate [m] (NaN when it is unknown), ``condition`` one of
     ``no_closed_cell`` (:func:`ring_section` raised: the ring's walls bound no closed cell on this mesh),
-    ``sliver_cell`` (a cell of round-off area, :func:`_cells_have_usable_area`), ``no_section`` (a ``None``
+    ``sliver_cell`` (a cell of round-off area, :func:`_cells_have_usable_area`), ``projection_crossing`` (the ring is
+    closed but two of its wall edges cross in the section plane, :func:`_drawing_has_crossing`), ``no_section`` (a ``None``
     entry whose cause was not recorded), ``no_element_properties``, ``no_cells`` or
     ``nonpositive_wall_stiffness`` (the :func:`_ring_section_is_realisable` gate).  Descriptive only.
     """
@@ -617,17 +834,22 @@ class ForceProjector:
                         element_properties,
                         coords=coords,
                     )
-                except ValueError:
+                except ValueError as error:
                     sections.append(None)
-                    failures.append("no_closed_cell")
+                    failures.append(getattr(error, "cause", "no_closed_cell"))
                     continue
                 if not _cells_have_usable_area(cells, strip.offsets[local], span_dir):
                     # A face with a round-off-sized area (a self-overlapping loop
                     # the projected, deformed wall graph can trace) makes the
                     # multi-cell solve ill-conditioned and its flows meaningless.  Such
                     # a ring is a failure to extract a usable section, not a section.
+                    # Named by cause (S41): the ring is closed but its drawing in the
+                    # section plane crosses itself, or the cell is a genuine sliver.
                     sections.append(None)
-                    failures.append("sliver_cell")
+                    crossing = _drawing_has_crossing(
+                        strip.offsets[local], edge_length.keys(), span_dir
+                    )
+                    failures.append("projection_crossing" if crossing else "sliver_cell")
                     continue
                 failures.append(None)
                 sections.append(
@@ -650,7 +872,9 @@ class ForceProjector:
         # projector (the strip keeps the wall flow on its other rings).
         self._strip_wall_flow_sections: list[list[_RingSection | None]] = [
             [s for g, s in zip(groups, sections, strict=True) if len(g) >= 3]
-            for groups, sections in zip(self._strip_ring_groups, self._strip_ring_sections, strict=True)
+            for groups, sections in zip(
+                self._strip_ring_groups, self._strip_ring_sections, strict=True
+            )
         ]
         # (ring span z, construction failure or None) aligned with ``_strip_wall_flow_sections``:
         # names a skipped ring in the diagnostics.
@@ -659,7 +883,9 @@ class ForceProjector:
             info: list[tuple[float, str | None]] = []
             if len(strip.node_indices) > 0:
                 strip_span = (strip.centroid + strip.offsets) @ span_dir
-                for group, failure in zip(self._strip_ring_groups[k], self._strip_ring_failures[k], strict=True):
+                for group, failure in zip(
+                    self._strip_ring_groups[k], self._strip_ring_failures[k], strict=True
+                ):
                     if len(group) >= 3:
                         info.append((float(strip_span[group].mean()), failure))
             self._strip_wall_flow_ring_info.append(info)
@@ -1086,7 +1312,11 @@ class ForceProjector:
             # The strip structure is fixed at construction, so a nonzero count repeats every
             # sub-iteration: WARNING when it first appears or changes, DEBUG while unchanged.
             counts = tuple(diagnostics.as_dict().values())
-            level = logging.DEBUG if counts == getattr(self, "_last_warned_counts", None) else logging.WARNING
+            level = (
+                logging.DEBUG
+                if counts == getattr(self, "_last_warned_counts", None)
+                else logging.WARNING
+            )
             self._last_warned_counts = counts
             skipped = diagnostics.skipped_ring_details
             logger.log(
@@ -1099,7 +1329,9 @@ class ForceProjector:
                 diagnostics.skipped_rings,
                 len({ring.strip for ring in skipped}),
                 len(self._strips),
-                (": " + "; ".join(f"strip {r.strip} z={r.z:.3f} {r.condition}" for r in skipped)) if skipped else "",
+                (": " + "; ".join(f"strip {r.strip} z={r.z:.3f} {r.condition}" for r in skipped))
+                if skipped
+                else "",
             )
         return forces
 
@@ -1514,7 +1746,9 @@ def _realise_multi_cell_section_load(
     # rings (tributary weights renormalised over them below) and the skipped ring's nodes
     # take only their share of the minimum-norm residual.
     sections = [
-        section for section in ring_sections if section is not None and _ring_section_is_realisable(section)
+        section
+        for section in ring_sections
+        if section is not None and _ring_section_is_realisable(section)
     ]
     if not sections:
         if diagnostics is not None:
@@ -1527,7 +1761,9 @@ def _realise_multi_cell_section_load(
                 continue
             z, failure = ring_info[index] if ring_info is not None else (float("nan"), None)
             if section is not None:
-                z = float((strip.centroid + strip.offsets[section.local_nodes]).mean(axis=0) @ span_hat)
+                z = float(
+                    (strip.centroid + strip.offsets[section.local_nodes]).mean(axis=0) @ span_hat
+                )
                 condition = _ring_section_condition(section)
             else:
                 condition = failure or "no_section"
@@ -1718,6 +1954,20 @@ def _element_property_by_id(mesh: MeshModel, element_properties: dict | None) ->
     return mapping
 
 
+class RingSectionError(ValueError):
+    """A ring whose wall graph bounds no usable cell; ``cause`` names why (S41).
+
+    ``no_closed_cell``: the in-plane edges bound no face.  ``projection_crossing``: the ring is closed but two of its wall edges
+    cross in the section plane, so the planar face tracing of :func:`section_cells` has no consistent embedding and returns
+    no cell, or one of round-off area, depending on the order the nodes are listed in; the cause is read from the geometry
+    (:func:`_drawing_has_crossing`), never from that tracing.
+    """
+
+    def __init__(self, message: str, cause: str = "no_closed_cell"):
+        super().__init__(message)
+        self.cause = cause
+
+
 def ring_section(
     mesh: MeshModel,
     ring_nodes,
@@ -1791,7 +2041,8 @@ def ring_section(
     ------
     ValueError
         When the ring has fewer than three nodes, when no element joins two ring
-        nodes, or when the wall graph bounds no cell.
+        nodes, or when the wall graph bounds no cell (:class:`RingSectionError`,
+        whose ``cause`` is ``no_closed_cell`` or ``projection_crossing``).
 
     Pure: the mesh and ``element_properties`` are read, never written.
     """
@@ -1806,6 +2057,7 @@ def ring_section(
     element_property = _element_property_by_id(mesh, element_properties)
 
     edge_owner: dict[tuple[int, int], int] = {}
+    inside_elements: set[frozenset[int]] = set()
     for element in mesh.elements:
         if element.element_type in (ElementType.triangle, ElementType.triangle6):
             corner_count = 3
@@ -1819,6 +2071,8 @@ def ring_section(
             continue
         element_indices = [mesh.node_id_to_index[node_id] for node_id in element.node_ids]
         corners = element_indices[:corner_count]
+        if all(c in local_of_global for c in corners):
+            inside_elements.add(frozenset(local_of_global[c] for c in corners))
         for a, b in zip(corners, corners[1:] + corners[:1], strict=True):
             if a not in local_of_global or b not in local_of_global or a == b:
                 continue
@@ -1832,9 +2086,19 @@ def ring_section(
         )
 
     cells = section_cells(ring_points, list(edge_owner), span_dir)
+    # A face of the wall graph that is one shell element is the wall itself, not a cavity: a ring that steps up by one row
+    # (a seam of the unstructured skin) holds an element with every corner in the ring, and its four edges bound a tiny
+    # face beside the real cell.  Such a face carries no Bredt flow of its own and is dropped (S41: 10 rings of the
+    # production coupling mesh; the edges stay walls of the cell they border).
+    cells = [
+        cell for cell in cells if frozenset(int(i) for i in cell.boundary) not in inside_elements
+    ]
     if not cells:
-        raise ValueError(
+        crossing = _drawing_has_crossing(ring_points, edge_owner, span_dir)
+        raise RingSectionError(
             "ring_section found no closed cell: the ring's in-plane edges bound no face"
+            + (" (two wall edges cross in the section plane)" if crossing else ""),
+            "projection_crossing" if crossing else "no_closed_cell",
         )
 
     adjacency = {key: tuple(owners) for key, owners in cell_adjacency(cells).items()}

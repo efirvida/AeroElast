@@ -351,6 +351,7 @@ CONDITIONS = {
     "no_section",  # a ``None`` entry whose cause was not recorded (a hand-built section list)
     "no_closed_cell",  # ``ring_section`` raised: the ring's walls bound no closed cell on this mesh
     "sliver_cell",  # a cell of round-off area (``_cells_have_usable_area``)
+    "projection_crossing",  # a closed ring whose drawing in the section plane crosses itself (S41, ``_drawing_has_crossing``)
     "no_element_properties",  # section built without the property map (uniform S = 1.0)
     "no_cells",  # the ring bounds no cell
     "nonpositive_wall_stiffness",  # a wall with S = G t <= 0
