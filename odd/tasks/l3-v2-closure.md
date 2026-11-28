@@ -1235,14 +1235,14 @@ user. No band, no test, no store row is changed by T44.
 
 | id | S | route | status | commit |
 |---|---|---|---|---|
-| T45 | S26 b, S27 | explore: windIO v2 -> shell model inputs (layup, ply thickness/angle, material frame, reference surface, webs, TE/LE, density) | pending | |
-| T46 | S26 a b, S27 | explore: element and assembly on the N20 blade mesh (MITC4/D on warped/twisted/razor-TE elements, ABD, drilling, root BC; the KO2017 twisted-beam red) | pending | |
-| T47 | S26 a, S27 | explore: references and comparison harness (BeamDyn deck K/M frames and labels, eta/arc grids, S-1 extractor, S-2/S-4 load and mode matching, w6 V1-V4 and BD substitution tools, store patterns of every v2 group) | pending | |
+| T45 | S26 b, S27 | explore: windIO v2 -> shell model inputs (layup, ply thickness/angle, material frame, reference surface, webs, TE/LE, density) | done (L79, read-only) | - |
+| T46 | S26 a b, S27 | explore: element and assembly on the N20 blade mesh (MITC4/D on warped/twisted/razor-TE elements, ABD, drilling, root BC; the KO2017 twisted-beam red) | done (L79, read-only) | - |
+| T47 | S26 a, S27 | explore: references and comparison harness (BeamDyn deck K/M frames and labels, eta/arc grids, S-1 extractor, S-2/S-4 load and mode matching, w6 V1-V4 and BD substitution tools, store patterns of every v2 group) | done (L79, read-only) | - |
 | T48a | S28 | writer: S-1 deck reference of the same load case (GJ compliance, EI frame) + re-measure N15/N20/N30 | done (L81) | d8a6fc1 |
 | T48b | S29 | writer: no-FE layup measurements (cap width, section integrals vs deck/ED, gelcoat, offset Steiner) | done (L80) | 3d6c785 |
 | T48c | S30 | writer: composite closed-section verification with a known ABD (multi-ply, sandwich, thickness step) | done (L82) | c26ce97 |
 | T49a | S31 | worker: new store group for the T48c closed-section test (analytic reference), rows by `extract` | done (L85) | 1401cef |
-| T49 | S26 | inline: record T48a-c, store with named causes, re-ask the closure | pending | |
+| T49 | S26 | inline: record T48a-c, store with named causes, re-ask the closure | done (L87) | this commit |
 - L79 (2026-11-25, **phase 6 audit results**, explorers mww6m6nl-3 (T45), mww6uai0-4 (T46), mww70afn-5 (T47),
   read-only, nothing executed: every effect below is an estimate until T48 measures it)
   * **No single input error produces the whole sign pattern** (T45). Mass/EA/EI_flap + would follow from caps too
@@ -1373,3 +1373,22 @@ user. No band, no test, no store row is changed by T44.
   behind the residuals; one harness defect fixed (T48a); the residuals are mostly yaml-vs-deck (L80); the shell adds
   EA +0.4, EI_flap +1.1, EI_edge -1.8, mass +1.9 pp over its own layup, with measured candidates (web-cap overlap
   0.4 pp mass, mesh plane 0.65 pp flap, TE strips aspect 31-84 for edge).
+- L87 (2026-11-27, **T49, closure table after phase 6**, inline, nothing executed; every number below is already in
+  L10-L12, L77, L80-L86, all on gmsh chord-scaled N20 AR 1 (rule 9: S-1 N15/N20/N30 in L81, sensitivities on N20))
+
+  | residual (N20) | value | cause (measured) | torque / power | thrust | reading |
+  |---|---|---|---|---|---|
+  | GJ (S-1, same load case) | -8.16 % | yaml layup vs deck + TE closure of the deck (D1); T48a harness fix 9.46 -> 8.16 | +0.71 % (V1, L10; upper bound: raw-K66 target, T47-1) | +1.06 % (V1) | declare; thrust above the 1 % line, reported as is |
+  | EI_edge | -7.58 % | yaml vs deck -2.8 pp (L80), shell over layup -1.8 pp (TE strip aspect, candidate) | -0.025 % (V2, L11) | -0.084 % | declare |
+  | EA | +7.02 % | yaml vs deck +6.1 pp, shell +0.4 pp (L80) | radius channel bound << 1 % (L12) | << 1 % | declare (no torque path) |
+  | EI_flap | +4.97 % (N30 5.36) | yaml vs deck +4.2 pp, mesh plane +0.65 pp (L80) | -0.32 % (V4, L77) | -0.29 % | declare (red on N30 side) |
+  | S-2 LC4 tip | 5.23 % | EI_flap face | inside V4 | | declare with EI_flap |
+  | S-2 LC3 edge tip | 11.9 % | informational, EI_edge face | inside V2 | | declare with EI_edge |
+  | mass | +3.97 % | gelcoat/web-cap overlap (L80) | | | pass |
+  | S-4 1E vs BeamDyn | -1.4 / -1.5 % | | | | pass (vs ElastoDyn -5.6 %: ED-deck gap, T47-3) |
+
+  Phase 6 verdict (S26): no implementation bug and no non-physical modelling error behind any residual; one harness
+  defect found and fixed (T48a); the element, laminate and inset verified on closed composite sections to ~1 % (T48c,
+  group 73). The residuals are the yaml layup against the deck (C) plus <= 1.9 pp of shell-over-layup, each named.
+  Every torque/power sensitivity is below 1 %; the GJ thrust sensitivity (1.06 %, upper bound) is the one item above
+  the 1 % line. Closure question re-asked to the user (T31, T36 close with this answer).
