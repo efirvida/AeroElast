@@ -1615,4 +1615,32 @@ it; T56/T57 use `sequana_cpu`/`sequana_cpu_bigmem`); outputs under `logs/l3v2/p7
   under the same loads (S37 a numbers as reference: centrifugal flap moment 4.34 MN m, tip flap +2.4 %); precone 0
   cases (S-4, the v2 L3 tests, Zhou-secondary) unchanged bit-for-bit. Design (mesh rotation vs frame rotation, where
   precone enters the config) mapped by an explorer before any write.
+- L99 (2026-11-27, **T59/T60 maps**, explorers mwztbbm5-8 (T59), mwztbbmt-9 (T60), read-only)
+  * **Correction of L93 (a) and of the premise the user decided on in L97**: "wall-flow skips 26 of 53 strips" is a unit
+    error. `skipped_rings` counts rings (`force_projection.py:1388`; the log text says "of %d strips", `:970-977`);
+    a strip holds ~9 physical rings (L71: 6/492 unrealisable on N20); `distribute_fallbacks=0` in the wall-flow run
+    (`logs/l3v2/p7a/base.json:2359`), so no strip fell back to min-norm. The irregular wall-flow twist profile
+    (-3.75 deg at z 105, -2.71 at the tip) is therefore not explained by skipped strips; it stays open. Skip conditions
+    as coded: < 3 nodes (excluded, not counted, `:517-558`), no closed cell (`ring_section` ValueError, `:1660-1704`),
+    sliver cell area <= 1e-12 r^2 (`:217-241`), wall S <= 0 (`:1303-1322`); a missing property silently becomes S = 1.0
+    (`:1747`, a wrong split, not a skip). Likeliest cause of the 26: open arcs from `physical_ring_labels` on the
+    element subset of the coupling mesh (unconfirmed). Webs and property keying ruled out by reading.
+  * T60 design: **option A**, rotate the mesh about the hub (0, 0, -3.97) by the precone once after generation, in one
+    helper called by both the structure (`runner.py:755-765`) and the fluid participant (`run_bem_fsi.py:276-280`),
+    precone from `bem.precone` as the single source; span_direction = R z and normal_direction derived from the angle.
+    The Rust centrifugal load, K_G, K_SP, Coriolis/Euler use the general radial vector (`assembler.rs:695`,
+    `rotor.py:1782,1831`): no Rust change. `_load_frame` builds n = c x span (`force_projection.py:843-871`), so a coned
+    span carries the cos(cone) by construction (read, not run). Silent breaks if span stays z: composite fibre
+    orientation (`runner.py:1210-1219`), `sectional.py:149,278,368` hard-code (0,0,1). Root clamp by chart eta
+    (`gmsh_blade.py:190`) survives. Precedent: `turbine.py:360-372` cone rotation. Option B (rotate the axis/field)
+    rejected: Rust changes and two geometries.
+
+- S38 refined (L99): first step is diagnostics only, forces bit-identical: per-ring skip reason (strip, ring z,
+  condition) in the projection diagnostics, the log message names rings, a test on the production coupling mesh that
+  every skip is named; then a per-ring weight/position read of the wall-flow twist profile to explain -3.75 deg at
+  z 105; a force-changing fix only after that, as a separate decision.
+- S39 refined (L99): option A; RED tests: (1) axial conservation with the cone and no hand cos(precone) factor
+  (`test_production_load_conservation.py`), (2) coned centrifugal root flap moment on the mesh vs 4.34-4.57 MN m and the
+  sign adding to the thrust moment (L95), (3) `precone = 0` leaves coords and span_direction bit-identical; the cone
+  sign is fixed by test (1)-(2), not by eye; the mesh axis that holds windIO prebend checked before the sign.
 
