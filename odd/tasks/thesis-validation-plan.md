@@ -30,7 +30,7 @@ sensitivity). Work outside the current step needs the user's explicit go-ahead.
 - T1 | S2 S3 | worker | done (L1 157/2, L2 79/4 CLOSED; l1-l2-closure.md L3) | step 1 (odd/tasks/l1-l2-closure.md)
 - T2 | S1-S3 | parent+workers | done (L4; odd/tasks/l3-closure.md, odd/tasks/l3-outboard-section-stiffness.md L30-L35) | step 2: list the L3 rows per torque path, decide close vs declare, sensitivity runs
 - T3 | S2 S3 | parent+workers | done (L5; odd/tasks/l4-bem-rigid-closure.md L14) | step 3: BEM vs AeroDyn (rigid), matched options
-- T4 | S2 S3 | - | pending | step 4: one-way coupling
+- T4 | S2 S3 | parent+workers | open (L10; odd/tasks/l5-one-way.md, reconcile with the L3 v2 results first) | step 4: one-way coupling
 - T5 | S2 S3 | - | pending | step 5: two-way coupling vs OpenFAST and Zhou, flexible-minus-rigid deltas
 
 ## Log
@@ -76,3 +76,9 @@ sensitivity). Work outside the current step needs the user's explicit go-ahead.
   thrust 2.476 MN, torque 19.88 MN m, tip 0.020 m. OpenFAST flexible-minus-rigid: power -2.47 %, torque -2.46 %, thrust
   -11.72 % (the step-5 thesis quantity, OpenFAST side; reference data only, step 4 not closed).
   logs/check/l5_twoway/openfast_means.json.
+- L10 (2026-11-27) Parent: step 2 re-closed on the official windIO v2 blade (odd/tasks/l3-v2-closure.md L87-L89), gmsh
+  chord-scaled N20 AR 1, with declared limitations, each with cause and rated sensitivity: GJ -8.16 % (torque/power
+  +0.60 %, thrust +0.89 %), EI_edge -7.58 % (-0.025 % / -0.084 %), EA +7.02 % (radius channel << 1 %), EI_flap +4.97 %
+  (-0.32 % / -0.29 %); causes: yaml layup vs BeamDyn deck plus <= 1.9 pp shell over its own layup, no implementation
+  bug (phase 6 audit, closed-section composite verification ~1 %). Step 4 (L5 one-way) opens: odd/tasks/l5-one-way.md
+  predates the v2 phases (its T11/T13/T14 overlap them) and is reconciled before new work.

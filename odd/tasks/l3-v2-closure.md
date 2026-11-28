@@ -262,7 +262,7 @@ limitations D1/D2/EA/V-02 into the store, `check` at 0 errors, then L5 opens.
 | T28 | S19 | explore: adversarial re-audit of T11-T25 (tests, tools, BeamDyn substitution) | done (L42) |  |
 | T29 | S18, S19 | explore: same bug patterns elsewhere + store rows built on the biased extractor | done (L39) |  |
 | T30 | S17 | inline: carry the production fixes (after T26-T29 and the user's twist-definition decision) | T30a done (L41, L48); twist definition awaiting user (L43) | e5a300e, c685f89, f2c738e |
-| T31 | S17 | inline + SLURM: re-check, CalculiX N20 parity, store, closure, L5 | open |  |
+| T31 | S17 | inline + SLURM: re-check, CalculiX N20 parity, store, closure, L5 | done (L89, closed) | this commit |
 
 ## Log
 
@@ -1002,7 +1002,7 @@ limitations D1/D2/EA/V-02 into the store, `check` at 0 errors, then L5 opens.
 | T33 | S21 a, d | explore: harness + references + store/doc numbers after the fixes | done (L59) | |
 | T34 | S21 b | explore: production section kinematics and loads, frames, signs | done (L59) | |
 | T35 | S21 c | explore: BEM strip <-> shell ring mapping, conservation, ends | done (L59) | |
-| T36 | S22 | inline: fix or record each finding; T17 store writes with named causes; L5 handoff | pending | |
+| T36 | S22 | inline: fix or record each finding; T17 store writes with named causes; L5 handoff | done (L84-L89) | this commit |
 | T37 | S21 b, c | writer: measure BEM -> shell conservation on the production N20 mesh (force, shaft torque, thrust, root flap moment, per strip; T34-F1/F2/F5, T35-F2) | done (L61) | ecea972 |
 | T38 | S21 c | writer: rated one-way N15/N20/N30 with skin-area load weighting vs production (T35-F1, F3) | done (L62); production load choice awaiting user | fde5847 |
 | T39 | S21 a | SLURM: S-1 at HEAD on N15/N30 (T33-2), jobs 11758717/18 | done (L63) | |
@@ -1403,4 +1403,18 @@ user. No band, no test, no store row is changed by T44.
 
 | id | S | route | status | commit |
 |---|---|---|---|---|
-| T50 | S32 | inline + SLURM dev: `W6_GJ_REF` option + test, calibrate, base + V1 | in progress | |
+| T50 | S32 | inline + SLURM dev: `W6_GJ_REF` option + test, calibrate, base + V1 | done (L89) | a6f4768 |
+- L89 (2026-11-27, **T50 result**, SLURM 11761756 dev 9:49, rev a6f4768, N20 AR 1, `logs/l3v2/t50/`) Calibration with
+  `W6_GJ_REF=load_case`: deck GJ targets 0.955-0.990 of raw K66 at eta 0.65-0.95, fG 1.06-1.27 (was 1.10-1.28), V1 GJ/deck
+  1.000 at every calibrated station, edge/flap/EA untouched. **Base reproduces `logs/chord_scaled/w6v2/base.json` to
+  every stored digit** (same command, same mesh). V1 vs base, deformed: **torque +0.599 %, power +0.599 %, thrust
+  +0.891 %** (raw-K66 V1, L10: +0.707 / +0.707 / +1.055 %); twist_only +0.617 % torque / +0.913 % thrust,
+  radius_only +0.007 % / +0.008 %; tip twist 3.2675 -> 2.9122 deg (-0.355 deg; was -0.446). The GJ residual is
+  declarable on torque, power **and** thrust (all < 1 %); L87's upper-bound caveat is resolved. Scope as L10: GJ
+  scaled outboard of eta 0.6 only (the twist that moves torque lives there).
+  **L3 v2 CLOSED (user L88: re-measure V1, then close)** with declared limitations, all on N20 AR 1, each with cause and
+  sensitivity: GJ -8.16 % (torque/power +0.60 %, thrust +0.89 %), EI_edge -7.58 % (-0.025 % / -0.084 %), EA +7.02 %
+  (radius channel << 1 %), EI_flap +4.97 % and S-2 LC4 tip 5.23 % (-0.32 % / -0.29 %), S-2 LC3 edge tip 11.9 %
+  (informational, inside V2); causes: yaml layup vs BeamDyn deck (L80) plus <= 1.9 pp shell over its own layup, no
+  implementation bug (phase 6). Mass, S-4 vs BeamDyn pass. T31, T36, T49, T50 closed. Next: thesis step 4 (L5 one-way),
+  odd/tasks/l5-one-way.md.
