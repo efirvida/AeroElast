@@ -1489,4 +1489,55 @@ user. No band, no test, no store row is changed by T44.
   * Not checked: Coriolis absent from `assemble_rotating` (1E second order, unbounded); mode classifier on a twisted
     blade; polar Cm reference point vs windIO AC; CCBlade trapezoid vs projector midpoint end weights; TE closure code;
     ring planarity.
+- L92 (2026-11-27, user) measurement blocks chosen: "A: define L5 (recomendado)", "B: integridad de la tabla L3",
+  "C: prepara el paso 5" (all three). Opens S35-S37, T55-T57. Production code (`src/`, `crates/`) is not changed by
+  any of them: a measurement that exposes a defect is reported, not fixed (fix is a separate decision).
+
+## Specs, phase 7b (measurements, L92)
+
+Common to S35-S37: every number names its mesh (gmsh chord-scaled N20 AR 1 unless stated) and revision; base and
+variant run with the same command in the same job; nothing asserted by widening a band; SLURM per AGENTS.md
+(`--ntasks=N` only, TMPDIR under `$SCRATCH/tmp`; `sequana_cpu_dev` admits one job per user at a time, so only T55 uses
+it; T56/T57 use `sequana_cpu`/`sequana_cpu_bigmem`); outputs under `logs/l3v2/p7{a,b,c}/`.
+
+- S35 (block A, defines L5; P7-1, P7-2, P7-4, P7-6, P7-7):
+  (a) rated one-way on the **L5 production load** (windIO polars, 53 stations, tilt -6 / precone -4, K_G as the L5
+  T3 rerun builds it; reuse the `production_loads` recipe of `tools/l5_oneway_bd_parity.py` and the deformed-geometry
+  BEM evaluation of `tools/l3_w6_run.py`) with the min-norm distribution and with the wall-flow realisation: spanwise
+  elastic twist, tip twist, tip flap/edge, rigid/deformed/twist_only/radius_only torque, power, thrust; both twist
+  curves against the BeamDyn twist under the same loads where the L5 tooling already produces it (state the source);
+  (b) V1 (`W6_GJ_REF=load_case`, factors `logs/l3v2/t50/factors.json`) on the same production load, both
+  realisations, to re-state the GJ sensitivity of L89 in the L5 configuration;
+  (c) a test asserting at the rated production load that the nodal resultants the projector hands to the shell equal
+  the BEM integrals: sum F along the rotor axis vs T/3 and sum of (r x f) about the rotor axis vs Q/3, with the cos(cone)
+  term and the strip integration rule stated; tolerance justified before running; RED is a finding, reported;
+  (d) a test applying a rigid bending rotation u = phi ex x (X - X0) and u = phi ey x (X - X0) (phi of the rated tip
+  slope order) to the production rings and reading `BEMFSIParticipant._section_rotation`: expected 0; the read value
+  is the leak, reported per strip;
+  (e) re-read the rated twist about the local deformed tangent (option already in `tools/l3v2_s7_decompose.py` or an
+  equivalent) vs the production global-z fit, and the torque/thrust/power delta of feeding that twist to the BEM.
+- S36 (block B, L3 table integrity; P7-9, P7-10, P7-11, store hygiene):
+  (a) S-4 v2 file re-run with `V2_BLADE_CHORD_DIVISIONS=20`, print the mesh identity and mode labels; 1F/1E/2F parked
+  and rated vs BeamDyn and ElastoDyn as the test prints them; then store group 40 through
+  `tools/validation_matrix.py regression --group 40` with the cause "mesh es 0.25 -> N20 (rule 9)" (L86 precedent);
+  (b) element aspect on the current N20 cache mesh (`element_metrics` or the gate's own metric): distribution, TE
+  strips, and the share of the section EI_edge integral carried by elements of aspect > 5 at eta 0.2-0.85;
+  (c) a 1D beam (Rayleigh-Ritz or FE) of 1F/1E/2F parked with the shell S-1 EI(z), m(z) (N20,
+  `logs/l3v2/sections/shell_s1_raw.json`) vs the same with the deck EI/m, and the cumulative int (m_shell - m_deck) dz
+  per span band, to say whether S-1 and S-4 are consistent;
+  (d) store hygiene through the tool, never hand-written numbers: group 40 rated-1E comparison not asserted;
+  group 41 reference = the deck integral the test asserts (or declared duplicate of 42); `assert_residual_below` takes
+  abs (a test for a negative residual) and prints `.3e` when the bound is < 1e-4 (no tolerance moves), with the
+  regression of every group whose digest that changes (44, 59, 71) written only as `same`.
+- S37 (block C, prepares step 5; P7-3, P7-5): (a) BeamDyn (the L5 deck, same rated loads) with precone -4 and 0:
+  tip flap/edge/twist and root flap moment, which bounds the missing coned-blade centrifugal relief of the straight
+  shell; plus the analytic omega^2 sin(c) int mu r^2 dr from the deck mass; (b) frame and operating point of
+  `s5_ad_blade1_loads.csv` vs the BEM strip loads (the 27-36 % tangential gap of L6): same frame? same rpm/wind/pitch?
+  state the cause with numbers.
+
+| id | S | route | status | commit |
+|---|---|---|---|---|
+| T55 | S35 | worker (block A) | in progress | |
+| T56 | S36 | worker (block B) | in progress | |
+| T57 | S37 | worker (block C) | in progress | |
 
