@@ -1392,3 +1392,15 @@ user. No band, no test, no store row is changed by T44.
   group 73). The residuals are the yaml layup against the deck (C) plus <= 1.9 pp of shell-over-layup, each named.
   Every torque/power sensitivity is below 1 %; the GJ thrust sensitivity (1.06 %, upper bound) is the one item above
   the 1 % line. Closure question re-asked to the user (T31, T36 close with this answer).
+- L88 (2026-11-27, user, closure question) "Remedir V1 antes de cerrar" (re-run V1 against the T48a reference so the
+  GJ thrust figure stops being an upper bound, then close). Opens S32 / T50.
+
+- S32 (V1 against the same-load-case GJ): the W6 calibration takes its deck GJ target from an option
+  `W6_GJ_REF=load_case` = 1/(K^-1)[5,5] per deck station, then interpolated (the shell side, `thin_wall`, is a Bredt
+  pure-torque GJ); the default stays raw K66 so `logs/chord_scaled/w6/`, `w6v2/` reproduce; the factors file records
+  `gj_ref`. Base and V1 re-run in the same job on N20 AR 1 at one revision; torque, power, thrust and tip twist reported
+  as measured against the 1 % declaration line, nothing rounded.
+
+| id | S | route | status | commit |
+|---|---|---|---|---|
+| T50 | S32 | inline + SLURM dev: `W6_GJ_REF` option + test, calibrate, base + V1 | in progress | |

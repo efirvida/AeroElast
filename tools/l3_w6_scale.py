@@ -6,7 +6,7 @@ Scalings (eta = span fraction; the factor is 1 up to 0.60 and ramps linearly to 
              section mean > ZONE_FRAC of the chord, i.e. the LE and TE panels) times fE(eta);
   V3: both.
 The factors come from a closed-form thin-wall calibration on the same gmsh chord-scaled N20 AR 1 mesh cut (mid-surface):
-Bredt multi-cell GJ (``tools/l3_w4_bredt.make``) against the deck K66 and the EA-weighted section EI_edge (pattern of
+Bredt multi-cell GJ (``tools/l3_w4_bredt.make``) against the deck K66 (W6_GJ_REF=load_case: the shear-free 1/(K^-1)[5,5], T50) and the EA-weighted section EI_edge (pattern of
 ``tools/l3_w3_ei_edge.py``) against max(K44, K55); a station already at or above the deck keeps factor 1.
 
     scripts/aeroenv.sh env PYTHONPATH=$PWD python tools/l3_w6_scale.py calibrate logs/chord_scaled/w6/factors.json
@@ -125,6 +125,21 @@ def read_deck(path=DECK):
     return np.array(eta), np.array(K)
 
 
+def deck_gj_targets(deck_eta, K, eta_cal, ref="k66"):
+    """Deck GJ at ``eta_cal``: ``ref='k66'`` the raw diagonal (the stored w6/w6v2 calibrations), ``ref='load_case'`` the
+    shear-free pure-torque 1/(K^-1)[5,5] (T48a, S28: the Bredt GJ of ``thin_wall`` is a pure-torque stiffness). Each is
+    taken per deck station, then interpolated in eta."""
+    if ref == "k66":
+        gj = K[:, 5, 5]
+    elif ref == "load_case":
+        from beam_reference import load_case_stiffness
+
+        gj = load_case_stiffness(K, 5)
+    else:
+        raise ValueError(f"W6_GJ_REF must be 'k66' or 'load_case', got {ref!r}")
+    return {e: float(np.interp(e, deck_eta, gj)) for e in eta_cal}
+
+
 def _g(v, i):
     return float(np.atleast_1d(v)[min(i, np.size(v) - 1)])
 
@@ -207,7 +222,9 @@ def calibrate(out_path):
     lid = np.asarray(raw["layup_id"])
     deck_eta, K = read_deck()
     eta_cal = [0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95]
-    deck_gj = {e: float(np.interp(e, deck_eta, K[:, 5, 5])) for e in eta_cal}
+    # W6_GJ_REF=load_case: same-load-case GJ target (T50); default k66 keeps the stored calibrations reproducible
+    gj_ref = os.environ.get("W6_GJ_REF", "k66")
+    deck_gj = deck_gj_targets(deck_eta, K, eta_cal, gj_ref)
     deck_ed = {
         e: float(max(np.interp(e, deck_eta, K[:, 3, 3]), np.interp(e, deck_eta, K[:, 4, 4])))
         for e in eta_cal
@@ -258,6 +275,7 @@ def calibrate(out_path):
         "fE": fE,
         "zone_frac": ZONE_FRAC,
         "n_chord": N_CHORD,
+        "gj_ref": gj_ref,
         "deck": {"GJ": deck_gj, "edge": deck_ed},
         "target": {"GJ": tgt_gj, "edge": tgt_ed},
         "cap": CAP,
