@@ -231,6 +231,7 @@ def _build_mesh(cfg: dict, config_path: Path):
         (off by default) through :func:`_effective_element_properties`.
     """
     from aeroelast.core.config import MeshGeneratorType, MeshSource
+    from aeroelast.core.mesh.cone import cone_mesh, cone_pivot, structure_precone
     from aeroelast.core.mesh import (
         BladeMesh,
         BoxSurfaceMesh,
@@ -364,6 +365,15 @@ def _build_mesh(cfg: dict, config_path: Path):
 
         else:
             raise ValueError(f"Unknown mesh generator type: '{gen_type}'")
+
+    # S39: the coned structure.  The same helper the structure runner calls (``SolverRunner._setup_mesh``), after
+    # mesh generation and before every consumer (node-set filter, projector, VTU), about the hub; ``bem.precone`` is
+    # the single source and the call is a no-op unless ``bem.cone_structure`` is true.
+    bem_cfg_ = cfg.get("bem", {})
+    cone_deg = structure_precone(bem_cfg_)
+    if cone_deg != 0.0:
+        cone_mesh(mesh, cone_deg, cone_pivot(bem_cfg_.get("hub_radius")))
+        logging.info("[BEM-FSI] Structure coned by bem.precone = %.3f deg about the hub", cone_deg)
 
     # Optional: write full mesh for inspection (before any node-set filter)
     output_file = mesh_cfg.get("output_file")

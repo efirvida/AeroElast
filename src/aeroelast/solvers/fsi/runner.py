@@ -42,6 +42,7 @@ from ...core.mesh import (
     RotorMesh,
     SquareShapeMesh,
 )
+from ...core.mesh.cone import cone_directions, cone_mesh, cone_pivot, structure_precone
 from ...core.mesh.generators import reject_excel_file
 from ...core.mesh.gmsh_blade import GmshBladeMesh
 from ...elements import ElementFamily as ElemFamily
@@ -477,6 +478,10 @@ class FSIRunner:
                 mesh = self._load_mesh_from_file()
             else:
                 mesh = self._generate_mesh()
+            # S39: the coned structure, once, after generation and before every consumer.  Same helper and same
+            # source (``bem.precone`` + ``bem.cone_structure``) as the BEM-FSI fluid participant
+            # (``run_bem_fsi._build_mesh``); the hub is the rotor's rotation centre.  No-op for precone 0 / flag off.
+            self._apply_cone(mesh)
 
         # Renumber mesh if configured
         if self.config.mesh.renumber:
@@ -504,6 +509,25 @@ class FSIRunner:
             self._log_mesh_analysis(mesh)
 
         return mesh
+
+    def _structure_precone(self) -> float:
+        """Precone [deg] of the structure: ``bem.precone`` when ``bem.cone_structure`` is true, else 0 (S39)."""
+        bem = self.config.bem
+        if bem is None:
+            return 0.0
+        params = (self.config.mesh.generator.params if self.config.mesh.generator else None) or {}
+        return structure_precone(
+            {"precone": bem.precone, "cone_structure": bem.cone_structure}, params.get("precone")
+        )
+
+    def _apply_cone(self, mesh: MeshModel) -> None:
+        cone_deg = self._structure_precone()
+        if cone_deg == 0.0:
+            return
+        rotor = self.config.solver.rotor
+        center = cone_pivot(self.config.bem.hub_radius, rotor.rotation_center if rotor is not None else None)
+        cone_mesh(mesh, cone_deg, center)
+        self._console.print(f"      Blade coned by bem.precone = {cone_deg:g} deg about {list(center)}")
 
     def _export_mesh_parts(self, mesh: MeshModel) -> None:
         """Export configured mesh parts into separate files."""
@@ -1216,6 +1240,9 @@ class FSIRunner:
             )
             span_dir = (0.0, 0.0, 1.0)
         if span_dir is not None:
+            cone_deg = self._structure_precone()
+            if cone_deg != 0.0:  # S39: fibres follow the coned span, from the same rotation as the mesh
+                span_dir = cone_directions(cone_deg, span_dir)[0]
             model_config["elements"]["span_direction"] = tuple(float(v) for v in span_dir)
 
         # Add thickness for shell elements

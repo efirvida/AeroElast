@@ -469,6 +469,9 @@ class BEMConfig:
     hub_height: float = 150.0
     shear_exp: float = 0.2
     precone: float = 0.0
+    # S39: build the structure (and the BEM-FSI coupling mesh) with the blade coned by ``precone`` about the hub;
+    # off by default so a case that states ``precone`` for the aerodynamics only keeps its straight structure.
+    cone_structure: bool = False
     tilt: float = 0.0
     yaw: float = 0.0
     polar_source: str = "yaml"

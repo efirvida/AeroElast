@@ -99,6 +99,16 @@ from aeroelast.core.mesh.io import (
 # Main mesh model
 from aeroelast.core.mesh.model import MeshModel
 
+# Blade precone (S39)
+from aeroelast.core.mesh.cone import (
+    cone_directions,
+    cone_mesh,
+    cone_pivot,
+    cone_rotation,
+    resolve_precone,
+    structure_precone,
+)
+
 # Utility functions
 from aeroelast.core.mesh.utils import (
     boolean_union_meshes,
@@ -107,6 +117,13 @@ from aeroelast.core.mesh.utils import (
 )
 
 __all__ = [
+    # Blade precone
+    "cone_mesh",
+    "cone_pivot",
+    "cone_rotation",
+    "cone_directions",
+    "resolve_precone",
+    "structure_precone",
     # Entities
     "Node",
     "MeshElement",

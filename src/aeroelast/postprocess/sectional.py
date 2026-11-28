@@ -151,6 +151,8 @@ class SectionalExtractor:
         from aeroelast.elements import ElementFamily
 
         self.mesh = mesh
+        #: Span axis of the blade (default ``+z``; a coned mesh passes ``cone_directions``): the section tangent.
+        self.span_direction = np.asarray(span_direction, dtype=np.float64)
         if assembler is not None:
             self._assembler = assembler
         else:
@@ -275,7 +277,7 @@ class SectionalExtractor:
         _, evecs = np.linalg.eigh(d.T @ d / max(pts.shape[0], 1))
         chord = evecs[:, 2]
         flap = evecs[:, 0]
-        tangent = np.array([0.0, 0.0, 1.0])
+        tangent = np.array(self.span_direction, dtype=np.float64)
         chord -= (chord @ tangent) * tangent
         chord /= np.linalg.norm(chord)
         flap -= (flap @ tangent) * tangent
@@ -365,7 +367,7 @@ class SectionalExtractor:
             "solver": {},
             "elements": {
                 "element_family": ElementFamily.SHELL,
-                "span_direction": (0.0, 0.0, 1.0),
+                "span_direction": tuple(float(v) for v in self.span_direction),
                 "properties": properties,
             },
         }

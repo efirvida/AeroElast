@@ -228,6 +228,7 @@ from typing import Optional
 
 import numpy as np
 
+from aeroelast.core.mesh.cone import cone_directions, structure_precone
 from aeroelast.core.mesh.model import MeshModel
 from aeroelast.models.blade.aerodynamics import (
     AeroStation,
@@ -393,6 +394,8 @@ class BEMFSIParticipant:
         * ``precone``              – precone angle [deg] (default 0)
         * ``tilt``                 – shaft tilt angle [deg] (default 0)
         * ``yaw``                  – nacelle yaw misalignment angle [deg] (default 0)
+        * ``cone_structure``       – the mesh was coned by ``precone`` about the hub (default false); ``span_direction``
+          and ``normal_direction`` are then the straight-blade vectors and rotate with the cone
         * ``span_direction``       – unit vector along blade span (default Z)
         * ``normal_direction``     – sense reference for the section normal
           the BEM *Np* rides (default Y, the fluid/downwind direction); it
@@ -489,6 +492,13 @@ class BEMFSIParticipant:
             dtype=float,
         )
         self._normal_dir /= np.linalg.norm(self._normal_dir)
+
+        # S39: with ``bem.cone_structure`` the mesh the participant receives was coned about the hub by the CLI
+        # (``run_bem_fsi._build_mesh``), so the configured straight-blade span/normal rotate with it from the one
+        # source, ``bem.precone``.  Off (default) leaves both vectors exactly as configured.
+        _cone_deg = structure_precone(bem_config)
+        if _cone_deg != 0.0:
+            self._span_dir, self._normal_dir = cone_directions(_cone_deg, self._span_dir, self._normal_dir)
 
         self._configured_tangential = bem_config.get("tangential_direction")
         self._tangential_dir = np.asarray(

@@ -1543,6 +1543,9 @@ it; T56/T57 use `sequana_cpu`/`sequana_cpu_bigmem`); outputs under `logs/l3v2/p7
 | T59 | S38 | explore + worker: wall-flow skipped strips on the production coupling mesh, cause, RED-first fix, re-measure | steps 1-2 done (L100, L101); step 3 (force-changing fix) awaits decision D3 | f9764ce (step 1); step 2 see L101 |
 | T60 | S39 | explore (design map) then worker: coned shell structure, RED-first, re-measure | implemented opt-in, measured L100; acceptance (1) not met, decisions D1/D2 open | uncommitted |
 | T57 | S37 | worker (block C) | done (L95) | see L95 |
+| T61 | S39, D2 | inline: revert the post-result widening, commit T60 opt-in implementation with its RED conservation test | done (L103) | see L103 |
+| T62 | S40 | worker: load frame from the local undeformed tangent (cone + prebend), RED-first, re-measure S35 (c) and the coned shell vs BeamDyn | pending | |
+| T63 | S41 | worker: ring grouping robust to the slope threshold and node order, read ring on it, RED-first, re-run S35 (a)/(b) both realisations | pending | |
 - L93 (2026-11-27, **T55 block A**, worker mwzqceu9-4, rev 3289464, gmsh N20 AR 1 skin=mid (cache b2eef6e47cbe93c9,
   38485 nodes; production coupling mesh 33091 skin nodes, vertex subset), K+K_G+K_SP 7.56 rpm, gravity off, structure
   without precone; SLURM 11761787 base / 11761788 V1, `logs/l3v2/p7a/`). Production load F = (99.16, 836.90) kN/blade.
@@ -1708,4 +1711,32 @@ it; T56/T57 use `sequana_cpu`/`sequana_cpu_bigmem`); outputs under `logs/l3v2/p7
     and clean strips: **not a skip effect, origin undiagnosed**.
   * Fix direction (decision D3, force-changing): ring grouping robust to the 0.3 slope threshold and to node order,
     and the twist read ring chosen on it, before any weight change; then re-run S35 (a)/(b) with both realisations.
+- L102 (2026-11-28, user, decisions on L100-L101) D1: "Marco de carga con tangente local (Recommended)" -- "Np normal
+  a la tangente local sin deformar (cono + prebend), la convención de AeroDyn. Cambia fuerzas: tarea nueva RED-first, se
+  re-mide S35(c) y BeamDyn." D2: "Revertir el ensanche y reformular (Recommended)" -- "Se vuelve a la banda estricta.
+  Se queda la aserción previa del 1 % contra el analítico de las masas del propio shell. La banda contra BeamDyn/deck se
+  imprime como informe y deja de ser aserción, porque su borde es justamente el analítico." D3: "Sí, arreglar el
+  agrupamiento (Recommended)" -- "Agrupamiento de anillos robusto al umbral y al orden de nodos, anillo de lectura
+  elegido sobre eso, RED-first. Después se re-corre S35(a)/(b) con ambas realizaciones contra BeamDyn y se elige para L5."
 
+- S40 (D1, L102): the BEM->shell load frame takes Np along the normal to the **local undeformed blade tangent** (cone
+  and windIO prebend slope at the strip), the AeroDyn convention, instead of the blade's global (coned) span.
+  Acceptance: the S35 (c) conservation test passes on the axial force (bound 0.5 % unchanged, the 0.25 % trapezoid
+  part stated); torque conservation stays within its bound; precone 0 and the straight-blade harness tests keep their
+  numbers or each moved anchor is reported; re-measure the coned shell vs BeamDyn precone -4 (L100 numbers as baseline).
+- S41 (D3, L102): the ring grouping of the projector is robust to `RING_EDGE_SLOPE` and to the coupling-node order:
+  every physical ring of the production coupling mesh closes (or each one that cannot is named with its cause), the
+  grouping and every label are invariant under a node-order permutation, and the twist read ring is chosen on the
+  repaired grouping. Acceptance: RED-first test on the production coupling mesh (skipped rings 26 -> 0 or named),
+  order-invariance test, then S35 (a)/(b) with both realisations vs BeamDyn under the same loads; L5's realisation is
+  chosen from those numbers.
+- L103 (2026-11-28, **T61**, inline). D2 applied: `test_cone_mesh.py` asserts the sign and the 1 % agreement with the
+  shell's own point-mass analytic; the scaled L95 band is printed only (the post-result 1 % widening reverted).
+  Verification (Risk item 3, gentle-ai-verify mx08ram5-2, read-only): flag off / precone 0 is a no-op in runner,
+  participant, CLI and `sectional.py` (no `src/` caller passes `span_direction`; 16 focused tests passed); no YAML sets
+  `cone_structure`; one precone source, no double cone. Its one unproven item, the pivot (structure about
+  `solver.rotor.rotation_center`, default [0, 0, 0]; fluid about (0, 0, -hub_radius); never compared), is closed by
+  `cone_pivot(hub_radius, rotation_center)` in `core/mesh/cone.py`, used by both sides: error on disagreement or
+  `hub_radius <= 0`, only when the cone is on (RED import error -> GREEN). Evidence on the final tree: `check.sh quick`
+  OK (75 passed, 1 xfailed); SLURM 11761907 `test_cone_mesh.py` + conservation: 6 passed, 1 failed = the conservation
+  axial +0.628 % (bound 0.5 %), the RED test T62/S40 owns; cone-minus-straight 4.6437 MN m vs shell point mass 4.6438.
