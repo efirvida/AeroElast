@@ -1384,7 +1384,7 @@ groups:
       v5.0.0 MBC3, preserving the source 8% limits without a ceiling exception.
 
   - id: '41'
-    title: V-03 integrated blade mass against the declared IEA table
+    title: V-03 integrated blade mass against the BeamDyn v1.1 deck integral
     slug: blade_total_mass
     reference_kind: code
     non_validation_tests:
@@ -1401,9 +1401,9 @@ groups:
       `tests/validation/blade/v2/test_v2_iea15mw_v03_static_gravity.py`: the v1 test file was deleted at
       c70247c. Every comparison is not_measured until the twin is re-run; the v1 values survive only as
       row history. Reference, tolerance and band are those of the v1 test.
-      Stores only the declared-mass comparison. The source test name and prose
-      claim 2%, but the assertion uses 10%; that conflict and any L3 exception
-      remain unresolved.
+      Corrected 2026-11-27 (L92 S36 d): the one comparison is against the official v1.1 BeamDyn deck
+      integral of M11 (the one mass reference of L3, S11), as the test asserts; the IEA tabular xlsx mass is
+      printed as a cross-check only. It is the same comparison as group 42 (V-05).
 
   - id: '42'
     title: V-05 blade structural-property cross references
