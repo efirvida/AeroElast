@@ -1541,6 +1541,7 @@ it; T56/T57 use `sequana_cpu`/`sequana_cpu_bigmem`); outputs under `logs/l3v2/p7
 | T56 | S36 | worker (block B) | done (L94) | see L94 |
 | T58 | S35 c d | inline + SLURM: store entry (group or declared) for the two P7 RED tests, `check.sh full --only <file> --record` known-red | pending | |
 | T59 | S38 | explore + worker: wall-flow skipped strips on the production coupling mesh, cause, RED-first fix, re-measure | pending | |
+| T60 | S39 | explore (design map) then worker: coned shell structure, RED-first, re-measure | pending | |
 | T57 | S37 | worker (block C) | done (L95) | see L95 |
 - L93 (2026-11-27, **T55 block A**, worker mwzqceu9-4, rev 3289464, gmsh N20 AR 1 skin=mid (cache b2eef6e47cbe93c9,
   38485 nodes; production coupling mesh 33091 skin nodes, vertex subset), K+K_G+K_SP 7.56 rpm, gravity off, structure
@@ -1604,4 +1605,14 @@ it; T56/T57 use `sequana_cpu`/`sequana_cpu_bigmem`); outputs under `logs/l3v2/p7
   every strip it can physically cover (or names each skipped strip and why), fix, then re-run S35 (a)/(b) with both
   realisations against BeamDyn under the same loads; the choice for L5 is made from those numbers. The unattributed
   `gaps.yaml` moment_realization_over_delivers case (+2.58 -> -27.4 deg) is part of the diagnosis.
+- L98 (2026-11-27, user, after the tilt/precone explanation) precone: "Shell cónico (recomendado)".
+
+- S39 (coned shell, L98): the rotor structure is built with each blade at the deck precone (-4 deg, about the hub,
+  rotating with the rotor; distinct from the -6 deg shaft tilt) so that BEM, shell and OpenFAST share one geometry:
+  the centrifugal load, K_G/K_SP and the BEM load projection act on the coned blade; the deformed geometry returned to
+  the BEM is measured relative to the coned reference (no double cone). Acceptance: the S35 (c) conservation test
+  passes on the axial force with the cone in the structure (bound unchanged); BeamDyn precone -4 vs the coned shell
+  under the same loads (S37 a numbers as reference: centrifugal flap moment 4.34 MN m, tip flap +2.4 %); precone 0
+  cases (S-4, the v2 L3 tests, Zhou-secondary) unchanged bit-for-bit. Design (mesh rotation vs frame rotation, where
+  precone enters the config) mapped by an explorer before any write.
 
