@@ -90,6 +90,11 @@ def assert_residual_below(
     length, a force. Exactly one of the two is given, and the store takes the tolerance kind from
     which one it was, so an absolute bound is recorded as an absolute bound instead of being called
     a relative error.
+
+    The bound is on the distance from the reference, so the residual is compared by magnitude: a
+    residual of -20 % fails a 5 % bound (a signed ``residual < limit`` let any negative residual
+    pass). The print keeps the sign. Known limit (P7 audit, T51-F5): ``.4%`` prints ``0.0000%`` for
+    every residual under 5e-7; changing the format restamps ~10 store groups, so it is deferred.
     """
     if (tol is None) == (atol is None):
         raise ValueError("give exactly one of tol (a fraction) or atol (a quantity in unit)")
@@ -103,7 +108,7 @@ def assert_residual_below(
         shown = f"{residual:.6g} {unit}".strip()
         bound = f"{limit:.6g} {unit}".strip()
     print(f"{what} vs {reference_name}: {shown} (bound: {bound})")
-    assert residual < limit, (
+    assert abs(residual) < limit, (
         f"{what}: {shown} against {reference_name}, above the {bound} bound "
         f"(kind {_check_kind(kind)})"
     )
