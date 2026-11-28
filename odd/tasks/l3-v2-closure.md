@@ -1540,6 +1540,7 @@ it; T56/T57 use `sequana_cpu`/`sequana_cpu_bigmem`); outputs under `logs/l3v2/p7
 | T55 | S35 | worker (block A) | done (L93) | see L93 |
 | T56 | S36 | worker (block B) | done (L94) | see L94 |
 | T58 | S35 c d | inline + SLURM: store entry (group or declared) for the two P7 RED tests, `check.sh full --only <file> --record` known-red | pending | |
+| T59 | S38 | explore + worker: wall-flow skipped strips on the production coupling mesh, cause, RED-first fix, re-measure | pending | |
 | T57 | S37 | worker (block C) | done (L95) | see L95 |
 - L93 (2026-11-27, **T55 block A**, worker mwzqceu9-4, rev 3289464, gmsh N20 AR 1 skin=mid (cache b2eef6e47cbe93c9,
   38485 nodes; production coupling mesh 33091 skin nodes, vertex subset), K+K_G+K_SP 7.56 rpm, gravity off, structure
@@ -1594,4 +1595,13 @@ it; T56/T57 use `sequana_cpu`/`sequana_cpu_bigmem`); outputs under `logs/l3v2/p7
   with e595419. Hardening advisory (not done): `/abs(ref)` at those 10. Open: the two P7 RED tests sit under
   `tests/validation/bem/` with no store group (the store-status test goes red, L83 class) and are not in the known-red
   registry -> T58.
+- L97 (2026-11-27, user, closure decisions after phase 7b) torsion realisation: "Arreglar wall-flow antes de L5"; precone:
+  "no se q es el precono" (concept explained, question re-asked); bending leak: "Decidirla junto con S8 en L5
+  (recomendado)" (P7-7 joins the S8 production-twist decision in L5, no change now).
+
+- S38 (wall-flow before L5, L97): find why the wall-flow realisation skips 26 of 53 strips on the production coupling
+  mesh (8 of 50 in the W6 harness, L93), RED-first test on the production coupling mesh that the realisation covers
+  every strip it can physically cover (or names each skipped strip and why), fix, then re-run S35 (a)/(b) with both
+  realisations against BeamDyn under the same loads; the choice for L5 is made from those numbers. The unattributed
+  `gaps.yaml` moment_realization_over_delivers case (+2.58 -> -27.4 deg) is part of the diagnosis.
 
