@@ -21,6 +21,8 @@ preCICE-less blade deck that this test does not need.
 from __future__ import annotations
 
 import logging
+import sys
+from pathlib import Path
 
 import numpy as np
 import pytest
@@ -34,6 +36,9 @@ from tests.validation.bem.test_force_projection import (
     _make_simple_blade_aero,
     _make_uniform_bem_result,
 )
+
+REPO_ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(REPO_ROOT / "tools"))
 
 SPAN = np.array([0.0, 0.0, 1.0])
 MARKER = "BEM->shell projection strip diagnostics"
@@ -336,3 +341,102 @@ def test_an_unchanged_twist_condition_warns_once_then_logs_at_debug(caplog):
             p._compute_deformed_geometry(u)
     levels = [r.levelno for r in caplog.records if "BEM twist read diagnostics" in r.getMessage()]
     assert levels == [logging.WARNING, logging.DEBUG, logging.DEBUG]
+
+
+# ---------------------------------------------------------------------------
+# S38 refined (L99, T59): every skipped ring is named, on the production coupling mesh
+# ---------------------------------------------------------------------------
+
+CONDITIONS = {
+    "no_section",  # a ``None`` entry whose cause was not recorded (a hand-built section list)
+    "no_closed_cell",  # ``ring_section`` raised: the ring's walls bound no closed cell on this mesh
+    "sliver_cell",  # a cell of round-off area (``_cells_have_usable_area``)
+    "no_element_properties",  # section built without the property map (uniform S = 1.0)
+    "no_cells",  # the ring bounds no cell
+    "nonpositive_wall_stiffness",  # a wall with S = G t <= 0
+}
+
+
+def test_a_skipped_ring_of_a_tube_is_named_with_strip_ring_z_and_condition(caplog):
+    mesh = _tube((0.0, 0.5, 1.5, 2.0, 2.5, 3.0))
+    aero = _make_simple_blade_aero(n_stations=2, hub_radius=3.0, span_length=2.0)
+    projector = ForceProjector(mesh, aero, element_properties=PROPS)
+    k = 1
+    groups = projector._strip_ring_groups[k]
+    assert len(groups) >= 2
+    projector._strip_wall_flow_sections[k][1] = None  # one unrealisable ring in an otherwise usable strip
+    strip = projector._strips[k]
+    expected_z = float((strip.centroid + strip.offsets[groups[1]]).mean(axis=0) @ SPAN)
+    with caplog.at_level(logging.WARNING, logger="aeroelast.solvers.bem.force_projection"):
+        projector.project(_bem(aero))
+    diag = projector.last_projection_diagnostics
+    assert (diag.empty_strips, diag.distribute_fallbacks, diag.skipped_rings) == (0, 0, 1)
+    assert len(diag.skipped_ring_details) == 1
+    ring = diag.skipped_ring_details[0]
+    assert ring.strip == k and ring.condition == "no_section"
+    assert ring.z == pytest.approx(expected_z, abs=1e-12)
+    message = _records(caplog)[0].getMessage()
+    assert "skipped_rings=1 (rings" in message and f"strip {k} z={expected_z:.3f} no_section" in message
+
+
+@pytest.fixture(scope="module")
+def production_diagnostics():
+    """The production Fluid participant with the generator's wall-flow property map (as ``l7a_run`` builds the
+    wall-flow realisation): gmsh chord-scaled N20 AR 1 coupling mesh, 53 strips, one load evaluation."""
+    import l7a_common as c
+
+    cfg, cmesh, viz, ep = c.load_coupling()
+    props = c.restrict_props(ep, cmesh)
+    prod = c.make_participant(cfg, cmesh, viz, props)
+    u = np.zeros((len(prod._ref_coords), 3))
+    u[:, 0] = 1e-6
+    records = []
+
+    class _Capture(logging.Handler):
+        def emit(self, record):
+            records.append(record)
+
+    logger = logging.getLogger("aeroelast.solvers.bem.force_projection")
+    handler = _Capture(level=logging.DEBUG)
+    logger.addHandler(handler)
+    old = logger.level
+    logger.setLevel(logging.DEBUG)
+    try:
+        prod._compute_forces(u)
+    finally:
+        logger.removeHandler(handler)
+        logger.setLevel(old)
+    return prod._projector, [r for r in records if MARKER in r.getMessage()]
+
+
+def test_every_skipped_ring_of_the_production_coupling_mesh_is_named(production_diagnostics):
+    projector, records = production_diagnostics
+    diag = projector.last_projection_diagnostics
+    n_strips = len(projector._strips)
+    print(
+        f"\n[production coupling mesh, {n_strips} strips] skipped_rings={diag.skipped_rings} "
+        f"distribute_fallbacks={diag.distribute_fallbacks} empty_strips={diag.empty_strips}"
+    )
+    for ring in diag.skipped_ring_details:
+        print(f"  strip {ring.strip:2d}  z = {ring.z:8.3f} m  {ring.condition}")
+    assert len(diag.skipped_ring_details) == diag.skipped_rings
+    keys = {(ring.strip, round(ring.z, 6)) for ring in diag.skipped_ring_details}
+    assert len(keys) == diag.skipped_rings, "a ring is named twice"
+    for ring in diag.skipped_ring_details:
+        assert 0 <= ring.strip < n_strips
+        strip = projector._strips[ring.strip]
+        z = (strip.centroid + strip.offsets) @ projector._span_dir
+        assert z.min() - 1e-9 <= ring.z <= z.max() + 1e-9, "ring z is outside its strip"
+        assert ring.condition in CONDITIONS, ring.condition
+
+
+def test_the_production_log_and_counter_say_rings_not_strips(production_diagnostics):
+    projector, records = production_diagnostics
+    diag = projector.last_projection_diagnostics
+    assert records, "a nonzero counter must log"
+    message = records[0].getMessage()
+    n = diag.skipped_rings
+    assert f"skipped_rings={n} (rings" in message
+    assert f"skipped_rings={n} (of" not in message, "a ring count must not be read as a strip count"
+    for ring in diag.skipped_ring_details:
+        assert f"strip {ring.strip} z={ring.z:.3f} {ring.condition}" in message

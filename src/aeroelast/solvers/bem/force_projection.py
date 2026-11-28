@@ -56,7 +56,7 @@ selects.
 """
 
 import logging
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import List
 
 import numpy as np
@@ -242,6 +242,23 @@ def _cells_have_usable_area(
 
 
 @dataclass
+class SkippedRing:
+    """One physical ring the wall-flow realisation skipped (S38 refined, L99): where it is and why.
+
+    ``strip`` is the BEM strip index (``-1`` for a direct :func:`realise_section_load` call that has no
+    strip index), ``z`` the ring's mean span coordinate [m] (NaN when it is unknown), ``condition`` one of
+    ``no_closed_cell`` (:func:`ring_section` raised: the ring's walls bound no closed cell on this mesh),
+    ``sliver_cell`` (a cell of round-off area, :func:`_cells_have_usable_area`), ``no_section`` (a ``None``
+    entry whose cause was not recorded), ``no_element_properties``, ``no_cells`` or
+    ``nonpositive_wall_stiffness`` (the :func:`_ring_section_is_realisable` gate).  Descriptive only.
+    """
+
+    strip: int
+    z: float
+    condition: str
+
+
+@dataclass
 class ProjectionDiagnostics:
     """Counters of the strip paths that used to change the shell load without a trace (S25).
 
@@ -257,12 +274,17 @@ class ProjectionDiagnostics:
         :meth:`ForceProjector._distribute` (no ring sections, no realisable ring, several
         rings without per-ring sections, an unusable contour).
     skipped_rings : int
-        Unrealisable rings skipped inside an otherwise usable (non-fallback) strip.
+        Unrealisable **rings** (physical rings, about nine per strip; not strips) skipped inside
+        an otherwise usable (non-fallback) strip.
+    skipped_ring_details : list of SkippedRing
+        One entry per counted skipped ring: strip index, ring span z and the condition.
+        Write-only like the counters.
     """
 
     empty_strips: int = 0
     distribute_fallbacks: int = 0
     skipped_rings: int = 0
+    skipped_ring_details: list[SkippedRing] = field(default_factory=list)
 
     def any(self) -> bool:
         """True when at least one counter is nonzero."""
@@ -509,14 +531,19 @@ class ForceProjector:
         # than raising: :func:`realise_section_load` then skips that ring (and falls
         # back to :meth:`_distribute` only when no ring of the strip is usable).
         self._strip_ring_sections: list[list[_RingSection | None]] = []
+        # Why each ``None`` section is None (parallel to ``_strip_ring_groups``; descriptive only).
+        self._strip_ring_failures: list[list[str | None]] = []
         for k, strip in enumerate(self._strips):
             if len(strip.node_indices) == 0:
                 self._strip_ring_sections.append([])
+                self._strip_ring_failures.append([])
                 continue
             sections: list[_RingSection | None] = []
+            failures: list[str | None] = []
             for group in self._strip_ring_groups[k]:
                 if len(group) < 3:
                     sections.append(None)
+                    failures.append("fewer_than_3_nodes")
                     continue
                 local = np.asarray(group, dtype=np.intp)
                 try:
@@ -529,6 +556,7 @@ class ForceProjector:
                     )
                 except ValueError:
                     sections.append(None)
+                    failures.append("no_closed_cell")
                     continue
                 if not _cells_have_usable_area(cells, strip.offsets[local], span_dir):
                     # A face with a round-off-sized area (a self-overlapping loop
@@ -536,7 +564,9 @@ class ForceProjector:
                     # multi-cell solve ill-conditioned and its flows meaningless.  Such
                     # a ring is a failure to extract a usable section, not a section.
                     sections.append(None)
+                    failures.append("sliver_cell")
                     continue
+                failures.append(None)
                 sections.append(
                     _RingSection(
                         cells,
@@ -548,6 +578,7 @@ class ForceProjector:
                     )
                 )
             self._strip_ring_sections.append(sections)
+            self._strip_ring_failures.append(failures)
 
         # The rings that carry the wall flow: every group of three or more nodes.  A
         # one- or two-node group (a stub the ring labelling leaves on an unstructured
@@ -558,6 +589,17 @@ class ForceProjector:
             [s for g, s in zip(groups, sections, strict=True) if len(g) >= 3]
             for groups, sections in zip(self._strip_ring_groups, self._strip_ring_sections, strict=True)
         ]
+        # (ring span z, construction failure or None) aligned with ``_strip_wall_flow_sections``:
+        # names a skipped ring in the diagnostics.
+        self._strip_wall_flow_ring_info: list[list[tuple[float, str | None]]] = []
+        for k, strip in enumerate(self._strips):
+            info: list[tuple[float, str | None]] = []
+            if len(strip.node_indices) > 0:
+                strip_span = (strip.centroid + strip.offsets) @ span_dir
+                for group, failure in zip(self._strip_ring_groups[k], self._strip_ring_failures[k], strict=True):
+                    if len(group) >= 3:
+                        info.append((float(strip_span[group].mean()), failure))
+            self._strip_wall_flow_ring_info.append(info)
 
         # ------------------------------------------------------------------
         # Per-strip load frames and AC-to-centroid offset vectors.
@@ -948,6 +990,7 @@ class ForceProjector:
             # ``element_properties``, so its walls are only the uniform ``S = 1.0`` -
             # falls back to ``_distribute`` inside ``realise_section_load``; an
             # unrealisable ring of an otherwise usable strip is skipped there.
+            n_named = len(diagnostics.skipped_ring_details)
             f_nodes = realise_section_load(
                 strip,
                 F_strip,
@@ -956,7 +999,10 @@ class ForceProjector:
                 ring_groups=self._strip_ring_groups[k],
                 ring_sections=self._strip_wall_flow_sections[k],
                 diagnostics=diagnostics,
+                ring_info=self._strip_wall_flow_ring_info[k],
             )
+            for ring in diagnostics.skipped_ring_details[n_named:]:
+                ring.strip = k
             forces[strip.node_indices] = f_nodes
 
         self.last_projection_diagnostics = diagnostics
@@ -966,15 +1012,18 @@ class ForceProjector:
             counts = tuple(diagnostics.as_dict().values())
             level = logging.DEBUG if counts == getattr(self, "_last_warned_counts", None) else logging.WARNING
             self._last_warned_counts = counts
+            skipped = diagnostics.skipped_ring_details
             logger.log(
                 level,
                 "BEM->shell projection strip diagnostics: empty_strips=%d distribute_fallbacks=%d "
-                "skipped_rings=%d (of %d strips); the loads are applied as before, but these "
-                "strips did not take the full wall-flow path",
+                "skipped_rings=%d (rings, in %d of %d strips)%s; the loads are applied as before, but "
+                "these strips did not take the full wall-flow path",
                 diagnostics.empty_strips,
                 diagnostics.distribute_fallbacks,
                 diagnostics.skipped_rings,
+                len({ring.strip for ring in skipped}),
                 len(self._strips),
+                (": " + "; ".join(f"strip {r.strip} z={r.z:.3f} {r.condition}" for r in skipped)) if skipped else "",
             )
         return forces
 
@@ -1123,6 +1172,7 @@ def realise_section_load(
     ring_groups: list[np.ndarray] | None = None,
     ring_sections: list[_RingSection | None] | None = None,
     diagnostics: ProjectionDiagnostics | None = None,
+    ring_info: list[tuple[float, str | None]] | None = None,
 ) -> np.ndarray:
     """Realise a strip load with its span moment carried by a wall shear flow.
 
@@ -1216,7 +1266,8 @@ def realise_section_load(
     ``diagnostics`` is an optional collector (:class:`ProjectionDiagnostics`): a fallback to
     :meth:`ForceProjector._distribute` increments ``distribute_fallbacks`` and a skipped
     unrealisable ring ``skipped_rings``.  It is write-only; the returned forces do not depend
-    on it.
+    on it.  ``ring_info`` (optional, one ``(ring span z, construction failure)`` per entry of
+    ``ring_sections``) only names a skipped ring in ``diagnostics.skipped_ring_details``.
 
     Raises
     ------
@@ -1236,7 +1287,7 @@ def realise_section_load(
 
     if ring_sections is not None:
         return _realise_multi_cell_section_load(
-            strip, F_strip, M_strip, span_hat, torsion, list(ring_sections), diagnostics
+            strip, F_strip, M_strip, span_hat, torsion, list(ring_sections), diagnostics, ring_info
         )
 
     if ring_groups is None:
@@ -1311,11 +1362,18 @@ def _ring_section_is_realisable(section: _RingSection) -> bool:
     :func:`_realise_multi_cell_section_load`; a strip with no realisable ring goes to
     :meth:`ForceProjector._distribute`.
     """
+    return _ring_section_condition(section) is None
+
+
+def _ring_section_condition(section: _RingSection) -> str | None:
+    """``None`` when the ring passes the :func:`_ring_section_is_realisable` gate, else the failing condition."""
     if not section.from_element_properties:
-        return False
+        return "no_element_properties"
     if not section.cells:
-        return False
-    return all(float(value) > 0.0 for value in section.edge_shear_stiffness.values())
+        return "no_cells"
+    if not all(float(value) > 0.0 for value in section.edge_shear_stiffness.values()):
+        return "nonpositive_wall_stiffness"
+    return None
 
 
 def _ring_tributary_weights(positions: np.ndarray) -> np.ndarray:
@@ -1360,6 +1418,7 @@ def _realise_multi_cell_section_load(
     torsion: float,
     ring_sections: list[_RingSection | None],
     diagnostics: ProjectionDiagnostics | None = None,
+    ring_info: list[tuple[float, str | None]] | None = None,
 ) -> np.ndarray:
     """Multi-cell branch of :func:`realise_section_load`; see its docstring for the design.
 
@@ -1386,6 +1445,16 @@ def _realise_multi_cell_section_load(
         return ForceProjector._distribute(strip, F_strip, M_strip)
     if diagnostics is not None:
         diagnostics.skipped_rings += len(ring_sections) - len(sections)
+        for index, section in enumerate(ring_sections):
+            if section is not None and _ring_section_is_realisable(section):
+                continue
+            z, failure = ring_info[index] if ring_info is not None else (float("nan"), None)
+            if section is not None:
+                z = float((strip.centroid + strip.offsets[section.local_nodes]).mean(axis=0) @ span_hat)
+                condition = _ring_section_condition(section)
+            else:
+                condition = failure or "no_section"
+            diagnostics.skipped_ring_details.append(SkippedRing(-1, z, condition or "no_section"))
 
     n = len(strip.node_indices)
     f_shear = np.zeros((n, 3))

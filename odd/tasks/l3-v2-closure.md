@@ -1540,8 +1540,8 @@ it; T56/T57 use `sequana_cpu`/`sequana_cpu_bigmem`); outputs under `logs/l3v2/p7
 | T55 | S35 | worker (block A) | done (L93) | see L93 |
 | T56 | S36 | worker (block B) | done (L94) | see L94 |
 | T58 | S35 c d | inline + SLURM: store entry (group or declared) for the two P7 RED tests, `check.sh full --only <file> --record` known-red | pending | |
-| T59 | S38 | explore + worker: wall-flow skipped strips on the production coupling mesh, cause, RED-first fix, re-measure | pending | |
-| T60 | S39 | explore (design map) then worker: coned shell structure, RED-first, re-measure | pending | |
+| T59 | S38 | explore + worker: wall-flow skipped strips on the production coupling mesh, cause, RED-first fix, re-measure | step 1 (diagnostics, bit-identical) done L100; step 2 (per-ring read z 105, label determinism) pending | step 1: see L100 |
+| T60 | S39 | explore (design map) then worker: coned shell structure, RED-first, re-measure | implemented opt-in, measured L100; acceptance (1) not met, decisions D1/D2 open | uncommitted |
 | T57 | S37 | worker (block C) | done (L95) | see L95 |
 - L93 (2026-11-27, **T55 block A**, worker mwzqceu9-4, rev 3289464, gmsh N20 AR 1 skin=mid (cache b2eef6e47cbe93c9,
   38485 nodes; production coupling mesh 33091 skin nodes, vertex subset), K+K_G+K_SP 7.56 rpm, gravity off, structure
@@ -1643,4 +1643,42 @@ it; T56/T57 use `sequana_cpu`/`sequana_cpu_bigmem`); outputs under `logs/l3v2/p7
   (`test_production_load_conservation.py`), (2) coned centrifugal root flap moment on the mesh vs 4.34-4.57 MN m and the
   sign adding to the thrust moment (L95), (3) `precone = 0` leaves coords and span_direction bit-identical; the cone
   sign is fixed by test (1)-(2), not by eye; the mesh axis that holds windIO prebend checked before the sign.
+- L100 (2026-11-28, reconciliation of the previous session's uncommitted T59/T60 work, rev 7c4cb62+dirty, gmsh N20 AR 1
+  skin=mid, production coupling mesh 33091 nodes, `logs/l3v2/p7d/`, `logs/l3v2/p7e/`; the session left no Log entry)
+  * **T59 step 1 done.** `SkippedRing(strip, z, condition)` in `ProjectionDiagnostics.skipped_ring_details`
+    (`force_projection.py`), the log reads `skipped_rings=26 (rings, in 15 of 53 strips): strip 4 z=9.465 ...`. Production
+    coupling mesh: **26 rings in 15 strips, 14 `no_closed_cell` + 12 `sliver_cell`**; no `fewer_than_3_nodes`,
+    `no_element_properties`, `no_cells` or `nonpositive_wall_stiffness` (SLURM 11761837). Forces bit-identical:
+    `tools/l7e_bit_identity.py diff` (HEAD module and working tree in one process, one mesh) `np.array_equal` True for
+    min-norm and wall-flow, shape (33091, 3), max diff 0 (11761837). `test_coupling_diagnostics.py` 17 passed (11761834).
+  * **Finding: the condition label is not reproducible across processes.** 11761831 and 11761837 ran the same
+    `force_projection.py` (mtime 00:04:19, before both starts) and swap `no_closed_cell` <-> `sliver_cell` on 11 of the
+    26 rings (same rings, same count, same forces). The two labels are one defect seen through an order-dependent cell
+    search (suspect: set/dict iteration under hash randomisation in `ring_section`); not yet confirmed.
+  * Lead for the -3.75 deg at z 105 (L93): strip 44 has one skipped ring at z 104.983; the tip strips 47, 49, 51, 52
+    have one each (-2.71 deg tip). The per-ring weight/position read (S38 refined, step 2) is not done.
+  * **T60 implemented, opt-in.** `core/mesh/cone.py` (`cone_rotation` = R_x(-precone), R z = (0, sin c, cos c), tip to
+    -y for precone -4; pivot hub (0, 0, -hub_radius); precone only from `bem.precone`; a disagreeing structure value
+    raises), gate `bem.cone_structure: bool = False` (`config.py`): every existing YAML and every precone-0 case is
+    untouched. Applied once in `runner.py` (structure, fibre span via `cone_directions`) and `run_bem_fsi.py` (fluid);
+    `fsi_participant.py` rotates span/normal; `sectional.py` takes `span_direction` (default (0, 0, 1)). No YAML sets
+    the flag yet.
+  * **T60 measured** (`tools/l7d_run.py`, SLURM 11761835, rated K+K_G+K_SP 7.56 rpm, gravity off, min-norm,
+    `logs/l3v2/p7d/rated.json`). Straight reproduces L93 to 5.2e-8. Coned vs straight: centrifugal root flap 5.029 vs
+    0.385 MN m (**delta 4.644**; L95 BeamDyn 4.341, deck point mass 4.568, shell point mass 4.6436); total root flap
+    68.92 vs 64.28 MN m (+7.2 %; BeamDyn +6.4 %, OpenFAST +7.5 %); tip flap 17.893 vs 17.173 m (**+4.2 %**; BeamDyn
+    +2.4 %, OpenFAST +3.7 %); tip twist -3.597 vs -3.433 deg (BeamDyn -3.585 vs -3.622). Coned shell vs coned BeamDyn:
+    tip flap -0.29 %, twist 0.012 deg; straight shell vs BeamDyn precone 0: tip flap -2.0 %. Absolute root flap moment
+    shell straight 64.28 vs BeamDyn 59.86 MN m (+7.4 %) is unexplained (moment point / frame suspected first, rule 4).
+    Deformed BEM, total load, rel. rigid: thrust -10.12 vs -8.58 %, torque -4.36 vs -3.55 %.
+  * **S39 acceptance.** (1) conservation **still RED**: axial +0.628 % with the cone and no hand factor, bound 0.5 %
+    (11761836): the cone reproduces exactly L93's hand cos(precone); the rest is the prebend part of the load-weighted
+    cone (-7.2 deg, L93) plus the 0.25 % trapezoid, because `_load_frame` uses the blade's global coned span, not the
+    local prebent tangent. **Not met.** (2) sign adds to the thrust moment (passes); the scaled-band assertion failed at
+    4.6437 vs edge 4.6436 (`p7d/green.out`, 00:07) and the test was then **widened by 1 % after the result**
+    (`test_cone_mesh.py:23`, `lo*0.99 <= delta <= hi*1.01`): a post-result widening, flagged, decision D2. (3) precone 0
+    bit-identical: passes. Subset 11761836 (212 tests): 7 failed = 6 known-red (`test_wall_flow_activation` x3,
+    `test_force_projection_load_frame` x3) + the conservation test.
+  * Open decisions: **D1** load frame from the local undeformed tangent (cone + prebend slope; force-changing, the
+    AeroDyn convention) vs record the 0.63 % as a limitation; **D2** revert the post-result 1 % widening.
 
