@@ -1537,7 +1537,54 @@ it; T56/T57 use `sequana_cpu`/`sequana_cpu_bigmem`); outputs under `logs/l3v2/p7
 
 | id | S | route | status | commit |
 |---|---|---|---|---|
-| T55 | S35 | worker (block A) | in progress | |
-| T56 | S36 | worker (block B) | in progress | |
-| T57 | S37 | worker (block C) | in progress | |
+| T55 | S35 | worker (block A) | done (L93) | see L93 |
+| T56 | S36 | worker (block B) | done (L94) | see L94 |
+| T57 | S37 | worker (block C) | done (L95) | see L95 |
+- L93 (2026-11-27, **T55 block A**, worker mwzqceu9-4, rev 3289464, gmsh N20 AR 1 skin=mid (cache b2eef6e47cbe93c9,
+  38485 nodes; production coupling mesh 33091 skin nodes, vertex subset), K+K_G+K_SP 7.56 rpm, gravity off, structure
+  without precone; SLURM 11761787 base / 11761788 V1, `logs/l3v2/p7a/`). Production load F = (99.16, 836.90) kN/blade.
+  (a) min-norm vs wall-flow: tip twist -3.213 vs -2.710 deg; flex-minus-rigid torque -3.17 vs -4.18 %, thrust -7.78 vs
+  -9.34 %; **wall-flow skips 26 of 53 strips on the production coupling mesh** (8 of 50 in the W6 harness), so its
+  profile is irregular (-3.75 deg at z 105, -2.71 at the tip): not usable in production as built. BeamDyn under each
+  realisation's own load: tip -3.43 / -3.26 deg; shell min-norm reproduces L42 (tip -3.213 vs -3.214, mid-span shell
+  0.5-0.9 deg less twist than BeamDyn); tip flap -2.0 %, tip edge +11 % vs BeamDyn. (b) **V1 in the L5 configuration:
+  torque/power +0.29 % (min-norm), +0.36 % (wall-flow); thrust +0.68 / +0.70 %; tip twist +0.31 deg** -- below L89's
+  W6-harness +0.60 / +0.89 %, the GJ declaration holds in the production configuration. (c) **Conservation test RED**
+  (`tests/validation/bem/test_production_load_conservation.py`): nodal torque vs Q/3 +0.069 % (passes); nodal axial force
+  vs T/3 +0.628 % after cos(precone), bound 0.5 % written before the run; the nodal distribution conserves the strip
+  integral exactly; the gap is the straight shell taking the whole Np along the rotor axis while the load-weighted cone
+  (precone + prebend slope) is -7.2 deg (cos 0.9921), plus 0.25 % trapezoid vs midpoint. (d) **Bending-leak test RED**
+  (`test_section_rotation_bending_leak.py`, phi 0.3 rad, bound 0.05 deg/strip): ex 0.105 deg, ey 0.868 deg (planar-ring
+  formula -phi slope/2 confirmed); on the rated deflection field the estimate is <= 0.14 deg at the tip strip,
+  0.05-0.06 deg at z 90.7-114.6 m (~4 % of tip twist). (e) twist about the local deformed tangent (5-strip window):
+  max 0.13 deg at z <= 112 m, tip -3.21 -> -3.92 deg (tip tangents noisy); torque -0.09 %, thrust -0.44 % if fed to the BEM.
+- L94 (2026-11-27, **T56 block B**, worker mwzqcev5-5, rev 3289464, gmsh N20 AR 1). (a) **S-4 on N20** (SLURM 11761772,
+  4 passed, 36 min; labels 11761784): vs BeamDyn p20 parked 1F +2.19 %, 1E -1.29 %, 2F -0.02 %; rated 1F +1.72 %, 1E
+  -1.38 % (printed only), 2F -0.13 %; vs ElastoDyn 1E -7.39 / -7.55 %. Group 40 written (11761773, 5 changed, cause
+  "mesh es 0.25 -> N20 (rule 9)"); P7-9 closed. (b) **Aspect on the current N20 mesh: p50 1.13, p99 3.38, max 5.91, 0
+  elements > 10**; AR > 5 carries 0.000 % of EI_edge/EI_flap in eta 0.2-0.85; P7-11 confirmed, L80/L82's TE-aspect
+  candidate withdrawn; the -1.8 pp shell-over-layup EI_edge stays unattributed (AR > 3 could add <= 0.41 pp, stiff
+  side). (c) 1D EB beam with the S-1 EI/m (`tools/l7b_beam.py`): 1D shell vs BeamDyn 1E -0.73 % vs 3D S-4 -1.29 %
+  (agree within 0.6 pp); 1D shell vs 1D deck -4.30 %, of which -3.2 pp from eta 0-0.4, the root zone where the L82
+  flexure transient biases S-1; mass excess sits at eta 0.4-0.8 (+435 -> +612 kg cumulative). P7-10: S-1 and S-4 are
+  consistent once the 1D method bias is removed; S-1 EI_edge near the root is the suspect reading. (d) group 40 rated 1E
+  `info_only`; group 41 reference = BeamDyn deck integral 66996.9 kg, N20 baseline 67103.9 kg (0.1598 %, 11761805);
+  `assert_residual_below` compares |residual| (8 tests); the `.3e` print for tiny bounds was implemented and **reverted by
+  the parent**: it changes the digest of ~10 groups (12, 18, 24, 25, 28, 29, 30, 57, 58, 71) with identical residuals,
+  which the store rule does not allow to restamp silently -- deferred (T51-F5 stays open). `check` 379 rows 0 errors.
+  Open: `contract.yaml` verdicts of rows 40/41 still quote es 0.25 / xlsx; group 41 has 3 stale non-validation
+  declarations; groups 28/29 `unmapped` (pre-existing, not confirmed). A worker `coherence` probe rewrote 11 row files and
+  restored them from HEAD; the parent checked `git status`: only 40, 41, groups.yaml changed.
+- L95 (2026-11-27, **T57 block C**, worker mwzqcevt-6, rev 3289464, login node, `logs/l3v2/p7c/`). (a) **Cone sign
+  corrected: an upwind precone (-4) pushes the tip downwind, the centrifugal flap moment ADDS to the thrust moment**
+  (P7-3 said relief, and ~9 MN m: both wrong). BeamDyn driver (no-load case reproduces full OpenFAST to 0.02 %), production
+  loads: precone -4 vs 0 tip flap 17.945 vs 17.526 m (+2.4 %), edge +1.6 %, twist -3.585 vs -3.622 deg, root flap moment
+  63.70 vs 59.86 MN m (+6.4 %); centrifugal moment 4.34 MN m (point-mass analytic 4.57). **Full OpenFAST with aero,
+  precone -4 vs 0: tip flap +3.7 %, twist -3.711 vs -3.398 deg, root moment +7.5 %, thrust -0.38 %, torque/power
+  +0.81 %** -- about a third of the OpenFAST flex-minus-rigid power delta (-2.47 %, plan L9). The straight shell
+  cannot reproduce that part in step 5. (b) **P7-5 explained: frame sign, not physics.** L6 mapped the S-5 csv with the
+  pre-T11 chord angle (+BlTwist): (76.79, 827.93) kN. In the current frame the csv gives (97.43, 825.04) kN; production
+  BEM (99.16, 836.90) is +1.7 % edge / +1.4 % flap over it, -1.1 % / +0.8 % vs the matched OpenFAST rigid twin. Side
+  finding: the S-5 csv comes from an ElastoDyn deck (no torsion) and is near-rigid (-2.7 % / -0.6 % vs rigid), while the
+  BeamDyn-flex deck gives (77.6, 730.5) kN (-22 % edge, -12 % flap vs rigid): S-5 loads are effectively rigid-blade loads.
 
