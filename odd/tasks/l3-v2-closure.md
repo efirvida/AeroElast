@@ -1545,8 +1545,8 @@ it; T56/T57 use `sequana_cpu`/`sequana_cpu_bigmem`); outputs under `logs/l3v2/p7
 | T57 | S37 | worker (block C) | done (L95) | see L95 |
 | T61 | S39, D2 | inline: revert the post-result widening, commit T60 opt-in implementation with its RED conservation test | done (L103) | see L103 |
 | T62 | S40 | worker: load frame from the local undeformed tangent (cone + prebend), RED-first, re-measure S35 (c) and the coned shell vs BeamDyn | frame + conservation done (L104); BeamDyn re-measure unsettled -> T64 | see L104 |
-| T64 | S40 | worker: why BeamDyn moves -1.8 % tip flap under the S40 loads while the root moment moves 0.1 % (load mapping to BeamDyn suspected, rule 4) | pending | |
-| T63 | S41 | worker: ring grouping robust to the slope threshold and node order, read ring on it, RED-first, re-run S35 (a)/(b) both realisations | pending | |
+| T64 | S40 | worker: why BeamDyn moves -1.8 % tip flap under the S40 loads while the root moment moves 0.1 % (load mapping to BeamDyn suspected, rule 4) | done (L106): physical, mapping correct | tools in the T64 commit |
+| T63 | S41 | worker: ring grouping robust to the slope threshold and node order, read ring on it, RED-first, re-run S35 (a)/(b) both realisations | grouping done, uncommitted (L105); twist estimator leak worse -> decision D4 | |
 - L93 (2026-11-27, **T55 block A**, worker mwzqceu9-4, rev 3289464, gmsh N20 AR 1 skin=mid (cache b2eef6e47cbe93c9,
   38485 nodes; production coupling mesh 33091 skin nodes, vertex subset), K+K_G+K_SP 7.56 rpm, gravity off, structure
   without precone; SLURM 11761787 base / 11761788 V1, `logs/l3v2/p7a/`). Production load F = (99.16, 836.90) kN/blade.
@@ -1768,3 +1768,56 @@ it; T56/T57 use `sequana_cpu`/`sequana_cpu_bigmem`); outputs under `logs/l3v2/p7
     17.628 m (-1.8 %), twist -3.529 deg, up+0 -1.6 %, while the applied root moment moves 0.1 % and the shell +0.13 %;
     shell vs it: flap +1.63 % (was -0.29 %), edge +14 %, root flap +9 %. The new 44 kN spanwise component in the mapping
     to BeamDyn is the first suspect (rule 4) -> T64. Until then the L95 BeamDyn numbers stay the reference.
+- L105 (2026-11-28, **T63**, workers (killed with the parent) + mx0h07cm-1, rev 3309dad+dirty, `logs/l3v2/p7i/`).
+  * Grouping: `physical_ring_labels` (`force_projection.py`) counts element layers from the root boundary loop (and from
+    the tip), keeps the reading with fewer open rings (`_ring_defects`), reads neither `RING_EDGE_SLOPE` nor node order;
+    0.3 stays only as the fallback for meshes without element topology. New named cause `projection_crossing`
+    (`RingSectionError.cause`, `_drawing_has_crossing`); seam-wall faces of one shell element dropped from the cells;
+    only the far-end boundary loop is a ring (a 0.25 m mesh's 2-node holes had become stub rings).
+  * RED -> GREEN (`test_ring_grouping_production.py`): production coupling mesh **skipped rings 26 -> 1** (strip 39
+    z 92.436, `projection_crossing`, closed and connected), groups 685 -> 663, 0 groups < 3 nodes (was 22), 0 open (was
+    26); RED 11761977 (7 failed), GREEN 11762160 (23 passed, incl. `test_ring_section_rotation.py`). Order invariance:
+    grouping, labels and nodal forces identical under a random permutation (max |dF|/max|F| 2.2e-13).
+  * S35 (a)/(b), same command before 11762004 / after 11762162 (N20 AR 1 skin=mid, rated K+K_G+K_SP 7.56 rpm, gravity
+    off, no precone, S40 frame; BeamDyn under each realisation's own load, `compare.out`): min-norm tip twist -3.224 ->
+    -3.515 deg (BD -3.339), z 105.3 -2.593 -> -2.383 (BD -2.775), rms(shell-BD, z >= 90) **0.404 -> 0.632 deg**;
+    wall-flow tip -2.725 -> -2.926 (BD -3.176), z 105.3 -3.748 -> -3.365 (BD -2.689), rms **0.602 -> 0.503 deg**;
+    roughness (rms 2nd difference) 0.512 -> 0.977 / 0.758 -> 1.221 deg; tip flap/edge 16.813/1.577 (BD 16.844/1.399);
+    flex-minus-rigid torque -3.179 -> -3.119 % / -4.181 -> -4.056 %, thrust -7.792 -> -7.629 % / -9.335 -> -9.102 %.
+    V1 (W6_GJ_REF=load_case): tip twist +0.315 / +0.303 deg, torque/power +0.27 / +0.33 pp, thrust +0.63 pp: GJ
+    declaration holds.
+  * **Finding: the repaired rings are helical (layer-following, not constant-z), and the ring-rotation estimator leaks
+    more bending**: `test_section_rotation_bending_leak.py` (red before and after) ex 0.105 -> 0.658 deg, ey 0.868 ->
+    2.735 deg (bound 0.05). The read ring follows the repaired grouping by inheritance (`_find_strip_rings` reads
+    `_strip_ring_groups`; 50/53 equal to the nearest-mean ring, none open); three alternative read rules (flattest,
+    nearest-mean, strip mean) give min-norm rms 0.73-0.79 deg, none adopted. A tilt-aware estimator (z regressor in the
+    affine fit) is the likely fix; it is the production twist definition (S8, L31), not done.
+  * Known-red (11762161, `tests/validation/bem/` + deformed geometry): 6 failed, 215 passed, 1 xfailed; **2 of 3
+    `test_wall_flow_activation` ids turn green** (`test_factory_participant_realises_every_precomputed_ring`,
+    `test_aero_dispatcher_activates_the_realisation_on_the_campaign_path`); `test_without_the_property_map_every_strip_falls_back`
+    still red (max |dF| 68.5 N vs stored pre-16 forces); 3 `test_force_projection_load_frame` unchanged; the 2
+    bending-leak ids fail at HEAD too (11762080). `check.sh quick` OK (75 passed, 1 xfailed).
+  * Worker recommendation for L5: wall-flow (1 skipped ring, rms 0.503 vs 0.632 deg), small margin, rougher, both
+    limited by the estimator leak.
+- L106 (2026-11-28, **T64**, worker mx0h07da-2, `tools/l7h_*.py`, `logs/l3v2/p7h/`, SLURM 11762154, 10 BeamDyn runs).
+  **The mapping is correct and the -1.8 % is physical.** Both models take the same shell nodal load (`l7c_loads.py:105`,
+  binned by `l5_oneway_bd_parity.py:180-196`, rotated to global by `l7c_cone_beamdyn.py:45`): v3 at precone -4 gives
+  830.157 kN axial / 102.615 kN radial, equal to the coned shell's resultant; the rows' load angle equals the BeamDyn
+  key-point prebend slope (3.080 vs 3.079 deg); nothing applied twice. BeamDyn tip flap precone -4 (0): v2 17.945
+  (17.526), v3 17.628 (17.253) -1.77 % (-1.56 %), v3 without the spanwise force 17.894 (17.472), v2 + spanwise only
+  -1.49 % (-1.26 %), spanwise sign flipped +1.25 % (+1.0 %): the 44 kN outward spanwise force acting through the
+  **deflected** tip (BeamDyn geometric nonlinearity) is -1.3 to -1.5 %, the cos(a) cut of the flap force -0.07 to
+  -0.3 %. Euler-Bernoulli estimate reproduces it (-0.218 vs -0.219 m). The shell (linear about the centrifugal state,
+  load on the undeformed geometry) sees only +0.022 m (moved +0.0235 m). BeamDyn linearised about the centrifugal state
+  (loads x0.01, x100) moves like the shell (+0.07 % / -0.25 %).
+  * **Like-for-like (linearised BeamDyn) vs shell**, precone 0 / -4: tip flap -3.49 / -3.18 % (shell stiffer, consistent
+    with S-4 1F +1.7 %), tip edge +18.4 / +17.1 %, tip twist -20 / -23 % (shell twists more: -3.444 vs -2.867 deg).
+    Against nonlinear BeamDyn: flap -0.33 / +1.63 %, edge +13.0 / +14.3 %, twist +2.5 / -2.3 %. **The earlier flap
+    agreement (-0.29 %) was a cancellation** of the shell's flap stiffness offset against BeamDyn's nonlinear reduction;
+    BeamDyn's nonlinear twist is ~25 % above its linear twist.
+  * L100 +7.4 % root moment answered: same point (blade root) and frame; the applied undeformed moments agree (63.827
+    both). BeamDyn's RootMyr is the deformed reaction: 63.827 - 0.68 (deformed lever arms) - 4.06 (centrifugal force of
+    the deflected mass) + 0.47 (prebend) = 59.556 vs 59.417 (0.23 %). The comparable shell number (K-based root
+    reaction) is not computed.
+  * Open: edge +17-18 % and twist -20 % vs linearised BeamDyn are structural shell-vs-BeamDyn gaps, undiagnosed; the
+    BeamDyn driver applies loads fixed in the global frame (AeroDyn follower behaviour not checked).
