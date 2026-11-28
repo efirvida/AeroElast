@@ -1442,8 +1442,51 @@ user. No band, no test, no store row is changed by T44.
 
 | id | S | route | status | commit |
 |---|---|---|---|---|
-| T51 | S33 a, S34 | explore: store patterns 41/42/44/59/71/72 and the S-4 rotating pipeline (Rust K_G, prestress, mode matching) | in progress | |
-| T52 | S33 b, S34 | explore: BEM loads -> shell nodal forces (projection, frames, conservation, units, radius) | in progress | |
-| T53 | S33 a b, S34 | explore: section rotation estimator, deformed geometry fed back to the BEM, TE strip aspect (twist and EI_edge) | in progress | |
+| T51 | S33 a, S34 | explore: store patterns 41/42/44/59/71/72 and the S-4 rotating pipeline (Rust K_G, prestress, mode matching) | done (L91, read-only) | - |
+| T52 | S33 b, S34 | explore: BEM loads -> shell nodal forces (projection, frames, conservation, units, radius) | done (L91, read-only) | - |
+| T53 | S33 a b, S34 | explore: section rotation estimator, deformed geometry fed back to the BEM, TE strip aspect (twist and EI_edge) | done (L91, read-only) | - |
 | T54 | S33 S34 | inline: record T51-T53, specs for the measurements, closure | pending | |
+- L91 (2026-11-27, **phase 7 audit results**, explorers mwzpwpcx-1 (T51), mwzpwpdq-2 (T52), mwzpwped-3 (T53), read-only,
+  nothing executed; effects are estimates until measured; parent spot-check: `cases/l5_*/*/fluid.yaml` set no
+  `wall_flow_realisation`, `run_bem_fsi.py:205` defaults it off)
+  * **P7-1 (T52-F1, confirmed): L3 sensitivities and L5 production use different torsion realisations.** The W6/V1-V4
+    harness runs `solve_rated(..., wall_flow=True)` (`tools/l3_w6_run.py:36`); every L5 case runs the min-norm
+    `_distribute`. The switch alone moved tip twist -0.311 deg of ~-3.2 (L37, l5-one-way); `run_bem_fsi.py:196`
+    documents an unattributed case where it moves twist +2.58 -> -27.4 deg (`gaps.yaml` moment_realization_over_delivers).
+    No realisation was ever compared with a physical chordwise pressure. Effect on the L87/L89 sensitivities ~+-10 %
+    relative; on L5 the choice is a modelling decision still open.
+  * P7-2 (T52-F2): the L3 rated harness load is not the L5 load (AeroDyn polars, 50 stations, no tilt/precone, no K_G;
+    L5: windIO polars, 53 stations, -6/-4, K_G). Tip twist nearly agrees (3.27 vs 3.2-3.4 deg) by cancellation; the
+    spanwise twist is not compared. Bound on the L3 sensitivities 5-25 % relative.
+  * **P7-3 (T52-F3): precone reaches the BEM, the structure is straight.** No coned-blade centrifugal flap relief
+    (~omega^2 sin c int mu r^2 dr, estimate ~9 MN m vs ~64 MN m thrust root moment, ~14 %, not measured). One-way vs
+    BeamDyn under identical loads is unaffected (L42 both coneless); any comparison against OpenFAST with precone
+    (S-5, step 5 two-way) is.
+  * P7-4 (T52-F5): no test asserts nodal torque = BEM torque at the production load; the existing frame test bounds
+    thrust at 2 % and power > 0 only (`test_force_projection_load_frame.py:119,673-690`); the L37 prebend bug would pass.
+  * P7-5 (T52-F9): the S-5 AeroDyn loads sum (76.7, 827.9) kN vs BEM (104.7, 849.9) kN: 27-36 % gap in tangential force,
+    frame or operating point of `s5_ad_blade1_loads.csv` unexplained in the log read.
+  * P7-6 (T53-F3): twist is the affine fit about global +z; at the rated tip slope (~0.3 rad) torsion about the
+    deformed axis reads ~cos(phi) low, estimate 0.1-0.2 deg outboard, 0.2-0.4 % torque, 0.4-0.8 % thrust. L47's 0.04 pp
+    was measured on S-7 (small deflection) and does not transfer. P7-7 (T53-F4): bending rotation leaks through ring
+    tilt (sweep, edge x prebend slope), estimate <= 0.1 deg; no test applies a bending rotation to production rings.
+    P7-8 (T53-F6): ring at the mesh strip centre, twist assigned at the deck r (datums up to 0.6 m apart), <= 0.07 deg.
+  * **P7-9 (T51-F3, rule 9): S-4 v2 rows were measured on es 0.25** (`ELEMENT_SIZE=0.25`, N20 only if
+    `V2_BLADE_CHORD_DIVISIONS` is exported); L87/L89 put "S-4 vs BeamDyn passes" beside N20 residuals. Defect by rule 9.
+    P7-10 (T51-F1): S-1 does not predict S-4: sqrt(EI/m) of the S-1 residuals gives 1E -5.7 % vs BeamDyn, S-4 measures
+    -1.25/-1.34 % (parked/rated); 1F +0.5 % predicted vs +2.24/+1.77 %. Either S-1 EI_edge is biased (the L82 flexure
+    transient) or the residuals sit where the modes are insensitive.
+  * **P7-11 (T53-F1/F2): L80/L82's "TE strips of aspect 31-84" are from the old numad meshes**; the gmsh path gates
+    max_ar 10 (`gmsh_skin.py:1429-2052`), the only stored N20 metric is p100 7.31 on a pre-current mesh; aspect falls as
+    1/N, and EI_edge moves 0.5 pp over N15-N30 (L81), so the TE share of the -1.8 pp is <= 0.5 pp. L80/L82's candidate is
+    withdrawn until measured on the current N20 mesh.
+  * Store hygiene (T51): rated-1E row of group 40 still `asserted: true` though the test only prints it (F2);
+    group 41 row says xlsx reference while the test asserts the deck integral, 41 and 42 now the same comparison (F4);
+    group 71 prints "0.0000%" for every residual < 5e-7 so `same` cannot discriminate (F5); `assert_residual_below` has
+    no abs (F6, no current caller affected); group 72 hand-driven, unmeasured (F8); dead `compute_centrifugal_prestress`
+    in mitc4/mitc3 (F7). Clean by reading: patterns 41/42/44/59/71 vs prints, reference constants, S-4 omega/axis/K_SP
+    sign/free_dofs/K_G h, Np/Tp frame, strip widths, Mp axis, twist sign, radius datum, one-way switches.
+  * Not checked: Coriolis absent from `assemble_rotating` (1E second order, unbounded); mode classifier on a twisted
+    blade; polar Cm reference point vs windIO AC; CCBlade trapezoid vs projector midpoint end weights; TE closure code;
+    ring planarity.
 
