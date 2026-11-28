@@ -18,6 +18,17 @@ the 50 stations, while the section reading is off by the local twist - up to
 applied on ``_rotor_normal_dir``/``_rotor_tangential_dir``, built once from the
 configured pair.
 
+``Np`` is normal to the **local undeformed blade tangent**, not to the blade's global span
+(S40, D1; ``odd/tasks/l3-v2-closure.md`` L102).  CCBlade integrates
+``T = int Np cos(cone) ds`` (``bem.f90::thrustTorque``) with ``cone`` the total cone angle at
+each station - the precone plus the local prebend slope (``defineCurvature``) - so the load
+vector of strip ``k`` is ``Np (cos(a_k) n0 - sin(a_k) span)``: the rotor normal ``n0`` (normal to
+the blade's own, already coned, span) turned about the tangential axis by the prebend part
+``a_k`` of the cone (:func:`ccblade_prebend_cone`).  The precone part rides in the coned
+structure's ``span_direction`` / ``normal_direction``.  ``Tp`` stays on the rotor tangential (the
+cone and the prebend are about that axis).  A blade with no prebend takes the single frame it took
+before, bit for bit.
+
 The **section** frame and the aerodynamic-centre datum are taken from each strip's
 **station ring** - the physical-ring group nearest ``strip.r_center`` - not from
 the whole BEM band.  A band is ~2.4 m wide on the IEA-15MW blade and holds three
@@ -155,6 +166,47 @@ def physical_ring_labels(mesh: MeshModel, span_coords: np.ndarray, gap_tolerance
     c = np.concatenate(cols)
     graph = coo_matrix((np.ones(len(r)), (r, c)), shape=(n_nodes, n_nodes))
     return connected_components(graph, directed=False)[1]
+
+
+def ccblade_prebend_cone(
+    r: np.ndarray,
+    prebend: np.ndarray,
+    hub_radius: float,
+    tip_radius: float,
+) -> np.ndarray:
+    """The prebend part of CCBlade's cone angle at every station (rad, positive toward the downwind normal).
+
+    Exactly what CCBlade computes (``ccblade/src/bem.f90:166-207``, ``defineCurvature``) with ``precone = 0`` on the
+    arrays it holds: on the path ``[Rhub, r_1 .. r_n, Rtip]`` (hub node at zero prebend, tip node at the last station's
+    prebend) the angle of each segment is ``atan2(-d precurve, d r) = atan2(d prebend, d r)`` (``precurve = -prebend``,
+    ``engine.py``) and the station value is the mean of its two adjacent segment angles.  CCBlade's total cone is
+    ``precone`` plus this, per segment, exactly (the precone is a rotation of the segment vector): the precone part is
+    carried by the coned structure's span, only this part is needed here.
+
+    CCBlade's constructor (``ccblade.py:576-588``) first enforces unique points at hub and tip: a first station sitting
+    on ``Rhub`` (a last one on ``Rtip``) is moved inward to the 1 % (99 %) point of the station span, and the last
+    station's prebend is interpolated at the 99 % point.  The deck stations of the IEA 15 MW blade sit on both, and the moved stations carry the
+    steepest prebend, so the same adjustment is applied here.  Zero for a blade without prebend.
+    """
+    r = np.asarray(r, dtype=float)
+    prebend = np.asarray(prebend, dtype=float)
+    if prebend.shape != r.shape or not np.any(prebend != 0.0):
+        return np.zeros_like(r)
+    r_use, p_use = r.copy(), prebend.copy()
+    r_nd = (r - r[0]) / (r[-1] - r[0])
+    nd_hub = min(0.01, float(r_nd[:2].mean()))
+    nd_tip = max(0.99, float(r_nd[-2:].mean()))
+    if float(hub_radius) == r[0]:
+        r_use[0] = np.interp(nd_hub, r_nd, r)
+    if float(tip_radius) == r[-1]:
+        r_use[-1] = np.interp(nd_tip, r_nd, r)
+    # ``precurveTip`` is the last station's value (``engine.py``), so CCBlade's own test ``precurveTip == precurve[-1]``
+    # always holds and the last station's prebend is interpolated at the 99 % point whether or not ``r[-1]`` moved.
+    p_use[-1] = np.interp(nd_tip, r_nd, prebend)
+    r_full = np.concatenate(([float(hub_radius)], r_use, [float(tip_radius)]))
+    p_full = np.concatenate(([0.0], p_use, [prebend[-1]]))
+    seg = np.arctan2(np.diff(p_full), np.diff(r_full))
+    return 0.5 * (seg[:-1] + seg[1:])
 
 
 @dataclass
@@ -410,6 +462,17 @@ class ForceProjector:
         # the datum for the aerodynamic centre and the pitching-moment axis, which
         # are genuine section quantities (issue #26).
         self._rotor_tangential_dir, self._rotor_normal_dir = self._load_frame(self._tangential_dir)
+
+        # S40: the prebend part of CCBlade's cone angle at each station, in the (span, normal) plane of the
+        # structure the projector is given.  The windIO prebend lies on ``+normal_direction`` (the mesh's +y), as in
+        # CCBlade's ``precurve = -prebend`` (``engine.py``).  Undeformed: the projector is built once on the
+        # reference geometry, a deformed BEM only changes the strip widths.
+        self._strip_prebend_cone = ccblade_prebend_cone(
+            blade_aero.r,
+            getattr(blade_aero, "prebend", np.zeros(len(blade_aero.r))),
+            blade_aero.hub_radius,
+            blade_aero.tip_radius,
+        )
 
         coords = mesh.coords_array  # (N, 3)
         n_nodes = coords.shape[0]
@@ -882,6 +945,18 @@ class ForceProjector:
             if residual >= tol:
                 raise ValueError(f"{message}: residual {residual:.3e} >= {tol}")
 
+    def _strip_load_normal(self, k: int) -> np.ndarray:
+        """The direction ``Np`` rides on strip ``k``: the normal to the local undeformed tangent.
+
+        ``t_k = cos(a_k) span + sin(a_k) n0`` with ``a_k`` the prebend part of CCBlade's cone angle, so
+        ``n_k = cos(a_k) n0 - sin(a_k) span`` (unit, in the span/normal plane, sense of ``n0``).  Its component on the
+        rotor axis is ``cos(precone + a_k)`` on a structure coned by ``precone``.  Without prebend ``n0`` itself.
+        """
+        a = float(self._strip_prebend_cone[k])
+        if a == 0.0:
+            return self._rotor_normal_dir
+        return np.cos(a) * self._rotor_normal_dir - np.sin(a) * self._span_dir
+
     def _load_frame(self, chord_axis: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
         """Fallback frame for a strip with no usable outline geometry.
 
@@ -957,8 +1032,9 @@ class ForceProjector:
             # ``Np`` along the rotor-axis normal, ``Tp`` along the in-plane
             # tangential.  Mounting the pair on the section's own axes - which are
             # this frame rotated by the local twist - would apply the physical
-            # vector rotated by that twist (issue #26).
-            F_strip = F_n * self._rotor_normal_dir + F_t * self._rotor_tangential_dir
+            # vector rotated by that twist (issue #26).  ``Np`` is normal to the strip's local undeformed
+            # tangent (cone + prebend slope, CCBlade's convention: S40/D1), not to the blade's global span.
+            F_strip = F_n * self._strip_load_normal(k) + F_t * self._rotor_tangential_dir
 
             # Moment about strip centroid:
             #   M_centroid = M_AC + (r_AC - r_centroid) x F_strip
@@ -1053,9 +1129,10 @@ class ForceProjector:
 
         The expected force is recomputed from the BEM loads and the *same*
         rotor-plane frame :meth:`project` uses,
-        ``sum_k (Np_k * rotor_normal + Tp_k * rotor_tangential) * dr_k``, with the
-        widths ``dr_k`` :meth:`project` integrates over (:meth:`strip_widths`).  The
-        vector sum is therefore parallel to one frame for the whole blade.
+        ``sum_k (Np_k * n_k + Tp_k * rotor_tangential) * dr_k`` (``n_k`` from
+        :meth:`_strip_load_normal`: the rotor normal turned by the strip's prebend slope,
+        the rotor normal itself on a blade without prebend), with the widths ``dr_k``
+        :meth:`project` integrates over (:meth:`strip_widths`).
         Because the frame is shared with :meth:`project`, ``force_error``
         measures only the fidelity of the per-strip nodal distribution (for
         example a dropped or clamped strip); it does **not** independently
@@ -1076,7 +1153,7 @@ class ForceProjector:
             if len(strip.node_indices) == 0:
                 continue
             F_bem += (
-                float(bem_result.Np[k]) * dr[k] * self._rotor_normal_dir
+                float(bem_result.Np[k]) * dr[k] * self._strip_load_normal(k)
                 + float(bem_result.Tp[k]) * dr[k] * self._rotor_tangential_dir
             )
 

@@ -659,9 +659,16 @@ def test_load_sense_is_downwind_and_driving(blade_case, rated_bem):
         f"the chordwise share |F.x|/|F| = {abs(F[0]) / n_f:.4f} exceeds "
         f"{SENSE_CHORD_SHARE_MAX} (dominance guard)"
     )
-    assert abs(F[2]) <= SENSE_SPAN_SHARE_MAX * n_f, (
-        f"the spanwise share |F.z|/|F| = {abs(F[2]) / n_f:.2e} exceeds {SENSE_SPAN_SHARE_MAX}"
-    )
+    # S40 / D1 (L102): ``Np`` is normal to the LOCAL undeformed tangent, ``t_k = cos(a_k) span + sin(a_k) n0`` with
+    # ``a_k`` the prebend part of CCBlade's cone angle, so the blade-wide share along the global span is the
+    # load-weighted sine of the prebend slope (5.22e-2 on this blade, it was 0.05-bounded as a proxy of "normal to the
+    # blade axis").  The statement itself is per strip and exact; the global share is printed.
+    f_strip = np.array([forces[s.node_indices].sum(axis=0) for s in projector._strips])
+    a_k = np.asarray(projector._strip_prebend_cone)
+    t_k = np.cos(a_k)[:, None] * SPAN_DIR + np.sin(a_k)[:, None] * projector._rotor_normal_dir
+    strip_share = float(np.max(np.abs(np.einsum("ij,ij->i", f_strip, t_k)) / np.linalg.norm(f_strip, axis=1)))
+    print(f"   global |F.z|/|F| = {abs(F[2]) / n_f:.3e} (load-weighted prebend slope);  max strip |F_k.t_k|/|F_k| = {strip_share:.2e}")
+    assert strip_share <= 1e-9, f"the spanwise share along the local tangent, worst strip {strip_share:.2e}"
     assert thrust_rel < SENSE_THRUST_TOL, (
         f"|F| = {n_f:.4f} N is {thrust_rel:.4%} off the per-blade BEM thrust "
         f"{thrust_per_blade:.4f} N (bound {SENSE_THRUST_TOL:.0%})"

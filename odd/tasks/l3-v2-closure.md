@@ -1544,7 +1544,8 @@ it; T56/T57 use `sequana_cpu`/`sequana_cpu_bigmem`); outputs under `logs/l3v2/p7
 | T60 | S39 | explore (design map) then worker: coned shell structure, RED-first, re-measure | implemented opt-in, measured L100; acceptance (1) not met, decisions D1/D2 open | uncommitted |
 | T57 | S37 | worker (block C) | done (L95) | see L95 |
 | T61 | S39, D2 | inline: revert the post-result widening, commit T60 opt-in implementation with its RED conservation test | done (L103) | see L103 |
-| T62 | S40 | worker: load frame from the local undeformed tangent (cone + prebend), RED-first, re-measure S35 (c) and the coned shell vs BeamDyn | pending | |
+| T62 | S40 | worker: load frame from the local undeformed tangent (cone + prebend), RED-first, re-measure S35 (c) and the coned shell vs BeamDyn | frame + conservation done (L104); BeamDyn re-measure unsettled -> T64 | see L104 |
+| T64 | S40 | worker: why BeamDyn moves -1.8 % tip flap under the S40 loads while the root moment moves 0.1 % (load mapping to BeamDyn suspected, rule 4) | pending | |
 | T63 | S41 | worker: ring grouping robust to the slope threshold and node order, read ring on it, RED-first, re-run S35 (a)/(b) both realisations | pending | |
 - L93 (2026-11-27, **T55 block A**, worker mwzqceu9-4, rev 3289464, gmsh N20 AR 1 skin=mid (cache b2eef6e47cbe93c9,
   38485 nodes; production coupling mesh 33091 skin nodes, vertex subset), K+K_G+K_SP 7.56 rpm, gravity off, structure
@@ -1740,3 +1741,30 @@ it; T56/T57 use `sequana_cpu`/`sequana_cpu_bigmem`); outputs under `logs/l3v2/p7
   `hub_radius <= 0`, only when the cone is on (RED import error -> GREEN). Evidence on the final tree: `check.sh quick`
   OK (75 passed, 1 xfailed); SLURM 11761907 `test_cone_mesh.py` + conservation: 6 passed, 1 failed = the conservation
   axial +0.628 % (bound 0.5 %), the RED test T62/S40 owns; cone-minus-straight 4.6437 MN m vs shell point mass 4.6438.
+- L104 (2026-11-28, **T62**, worker mx0918r5-3 / mx0as7iv-4, rev 8cbd939+dirty, `logs/l3v2/p7g/`). **BEM convention**:
+  CCBlade integrates T = int Np cos(cone) ds as a trapezoid over [Rhub, r_i, Rtip] with zero end loads, the cone the
+  undeformed total angle (precone + prebend) per station (`.sources/build/ccblade/ccblade/src/bem.f90:330`), station
+  cone = mean of the two adjacent segment angles (`defineCurvature`, `bem.f90:166-207`); `ccblade.py:576-588` moves the
+  end stations inward when they sit on Rhub/Rtip (the IEA-15 deck does; replicated). **Change**: `force_projection.py`
+  `ccblade_prebend_cone()` and `_strip_load_normal(k)`: Np rides n_k = cos(a_k) n0 - sin(a_k) span in `project()` and
+  `verify()`; Tp unchanged; Mp still about the global span (<= 5.6 deg on a small term, open); a blade with no prebend
+  takes the old frame bit-for-bit. Assumes the windIO prebend lies on +normal_direction.
+  * Tests: new `test_load_frame_local_tangent.py` (6 tests, 3 s, oracle CCBlade's own `definecurvature`);
+    `test_production_load_conservation.py` and `test_force_projection_load_frame.py::test_load_sense_is_downwind_and_driving`
+    replace a global span-share bound (5 %; measured 5.28 / 5.22 % after S40, the strip rule's prediction) by the exact
+    per-strip rule |F_k . t_k|/|F_k| <= 1e-9 (worst 7e-16); every 0.5 % bound untouched.
+    `test_bem_fsi_deformed_geometry.py::test_frozen_projection_conserves_the_deformed_strip_load` reference now
+    sum Np dr cos(a_k) (parent, inline; applied 759151.42 N vs old reference 760459.85 N, -0.172 %; exact under S40,
+    job 11761953).
+  * **RED -> GREEN**: axial +0.628 % (11761907) -> **+0.0607 %**, torque +0.102 % -> **-0.0136 %** (11761919). Remainder
+    is the integration rule (`probe.out`): midpoint vs trapezoid +0.253 % (the 0.25 % of L93), dr vs arc length ds
+    -0.192 %; CCBlade's trapezoid reproduces T to 5e-6. dr kept as the strip width (ds is outside D1, would give +0.25 %).
+  * Subset 11761920 (221 tests): 8 failed = 6 known-red + `test_load_sense_is_downwind_and_driving` (fixed, 11761954) +
+    the deformed-geometry test (fixed above; SLURM 11761959: 22 passed, 3 failed = the 3 known-red `test_force_projection_load_frame` ids).
+  * **Moved anchors** (`rated.json`, 11761921, vs L100): coned tip flap 17.893 -> 17.916 m, twist -3.597 -> -3.609 deg,
+    root flap 68.92 -> 68.856 MN m, deformed/rigid torque -4.363 -> -4.377 %; straight (its mesh carries the prebend)
+    tip flap 17.173 -> 17.197 m, twist -3.433 -> -3.444 deg (straight vs L93 no longer 5e-8, by design).
+  * **BeamDyn under the S40 loads unsettled** (11761922, `cone_beamdyn.json`): BeamDyn coned tip flap 17.945 ->
+    17.628 m (-1.8 %), twist -3.529 deg, up+0 -1.6 %, while the applied root moment moves 0.1 % and the shell +0.13 %;
+    shell vs it: flap +1.63 % (was -0.29 %), edge +14 %, root flap +9 %. The new 44 kN spanwise component in the mapping
+    to BeamDyn is the first suspect (rule 4) -> T64. Until then the L95 BeamDyn numbers stay the reference.

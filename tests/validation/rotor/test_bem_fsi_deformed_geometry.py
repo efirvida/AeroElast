@@ -485,6 +485,11 @@ def test_frozen_projection_conserves_the_deformed_strip_load(fsi):
     the BEM stations.  The end half-cell bias of the strip rule itself (bias E, +0.15 %
     deformed / +0.47 % rigid) is deliberately not covered here: the reference uses the
     same rule.
+
+    S40 (L102 D1, AeroDyn/CCBlade convention): ``Np`` rides the normal to the local undeformed
+    tangent (cone + prebend), so its rotor-normal share is ``Np_k cos(a_k)`` with
+    ``a_k = projector._strip_prebend_cone``; before S40 the reference was ``sum Np_k dr_k``
+    (applied 759151.42 N vs 760459.85 N, -0.172 %, after the frame change).
     """
     participant = fsi["participant"]
     forces, bem = participant._compute_forces(fsi["displacements"])
@@ -497,7 +502,8 @@ def test_frozen_projection_conserves_the_deformed_strip_load(fsi):
 
     n_rotor = participant._projector._rotor_normal_dir
     applied = float((forces @ n_rotor).sum())
-    expected = float(np.sum(np.asarray(bem.Np, dtype=float) * widths))
+    cone = np.asarray(participant._projector._strip_prebend_cone, dtype=float)
+    expected = float(np.sum(np.asarray(bem.Np, dtype=float) * widths * np.cos(cone)))
     assert applied == pytest.approx(expected, rel=1e-9), (
         f"applied normal force {applied / 1e3:.4f} kN vs strip-rule integral on the "
         f"deformed stations {expected / 1e3:.4f} kN ({100.0 * (applied / expected - 1.0):+.3f} %)"

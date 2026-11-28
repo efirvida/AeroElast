@@ -18,9 +18,11 @@ load, is what lets a load-source defect of the L37 kind show.
 
 Integration rules (stated, they differ and the difference is accounted for, not fitted):
 
-* projector: ``F_k = Np_k dr_k`` along the rotor normal, ``dr_k = r_high - r_low`` with interior edges at the station
-  midpoints and the first/last strips extended by a mirrored half cell (``force_projection.strip_edges``); no cone term,
-  because the structure is straight.  The tangential force ``Tp_k dr_k`` rides the rotor tangent (+x).
+* projector: ``F_k = Np_k dr_k n_k`` with ``n_k`` the normal to the strip's **local undeformed tangent** (S40/D1: the
+  rotor normal of the coned span turned by the prebend part of CCBlade's cone angle, ``force_projection.
+  ccblade_prebend_cone``; its rotor-axis component is ``cos(precone + prebend slope)``, CCBlade's ``cos(cone)``),
+  ``dr_k = r_high - r_low`` with interior edges at the station midpoints and the first/last strips extended by a mirrored
+  half cell (``force_projection.strip_edges``).  The tangential force ``Tp_k dr_k`` rides the rotor tangent (+x).
 * CCBlade (``bem.f90::thrustTorque``): trapezoid over arc length ``s`` of ``[Rhub, r_1..r_n, Rtip]`` with zero end loads,
   ``T = int Np cos(cone) ds``, ``Q = int Tp z_az ds``; ``cone`` is the total cone angle (precone plus the local prebend
   slope), ``z_az`` the azimuthal-plane lever arm (``r cos(precone)`` + curvature terms).
@@ -32,6 +34,13 @@ axis **by construction**: the test applies **no** hand ``cos(precone)`` factor (
 after it, +0.872 % without, with the straight structure).  The tangential force rides ``+x`` (the cone is about ``x``), the
 torque arm is ``r cos(precone)``, as CCBlade's ``z_az``.
 
+S40 / T62 (L102 D1): ``F_axial`` was +0.628 % with the coned structure alone (one ``cos(precone)`` for the blade) and is
++0.061 % with ``Np`` normal to the local tangent.  The remainder is the integration rule, not the frame
+(``tools/l7g_conservation_probe.py``, ``logs/l3v2/p7g/probe.out``, same BEM arrays, CCBlade's own end-point adjustment):
+the midpoint strip sum with ``ds`` instead of ``dr`` is +0.253 % off T (the trapezoid-vs-midpoint rule; CCBlade's
+trapezoid reproduces T to 5e-6), and using ``dr`` (the projector's strip width, unchanged by S40) instead of the arc length
+``ds = dr / cos(prebend slope)`` takes -0.192 % of it back.  Torque: +0.102 % before, -0.014 % after.
+
 Tolerance, written before the first run (AGENTS.md rule 2): **0.5 %** on both ``F_axial`` and ``Q_nodal``.  Reason: it is
 (i) below the smallest defect the test exists to catch (L37: -1.1 % thrust, -1.9 % torque), (ii) about twice the cone term
 that is removed, which covers what is *not* modelled in the correction -- the prebend part of ``cone`` (the reference
@@ -40,9 +49,12 @@ axis slope outboard of eta 0.5 is below 0.1 rad: cos 0.995, a weighted share of 
 to zero there).  A tolerance that is exceeded is a finding, not a reason to widen the band.
 
 Further assertions with their own justification:
-* the spanwise share ``|F . span| / |F|`` <= 5 % (same bound as ``test_force_projection_load_frame`` SENSE_SPAN_SHARE_MAX)
-  along the **coned** span ``prod._span_dir``: the load is normal to the blade axis (with the cone the global-z share is
-  ``sin(precone)`` = 7 %, so the global axis no longer measures it);
+* the spanwise share of each strip's net force along the strip's **local undeformed tangent** (cone + prebend slope,
+  ``t_k = cos(a_k) span + sin(a_k) n0``, S40/D1) <= 1e-9 of ``|F_k|``: the load is normal to the blade axis *at the strip*.
+  T55-T61 asserted ``|F . span| / |F|`` <= 5 % along the one global coned span; that premise is the frame S40 replaced
+  (CCBlade's ``Np`` is normal to the local tangent, so the blade-wide share along the global span is the load-weighted
+  sine of the prebend slope, 5.27 % at the rated load, printed below with its prediction from the strip rule), so the
+  bound moved from a loose global proxy to the exact per-strip statement, not wider;
 * ``Q_nodal > 0`` and ``F_axial > 0`` (sense: the load drives the rotor for ``Omega = +omega y``, downwind thrust);
 * the production path and the reference solver agree on T and Q (rebuilt-at-reference vs reference BEM) to 1e-6 relative:
   they are the same geometry; a larger gap means the rebuild lost a station field (the L37 class itself).
@@ -63,7 +75,7 @@ REPO_ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(REPO_ROOT / "tools"))
 
 TOL = 0.005  # relative, see the module docstring
-SPAN_SHARE_MAX = 0.05
+STRIP_SPAN_SHARE_MAX = 1e-9  # per strip, along the local undeformed tangent (S40); an identity of the rule
 SAME_GEOMETRY_TOL = 1e-6
 
 
@@ -95,7 +107,15 @@ def test_nodal_resultants_equal_bem_integrals_at_rated_production_load(productio
     n_blades = int(cfg["bem"]["n_blades"])
     F, f_axial, q_nodal = _resultants(cfg, prod, f_cpl)
     T, Q = float(ref.thrust) / n_blades, float(ref.torque) / n_blades
-    span_share = abs(float(F @ prod._span_dir)) / float(np.linalg.norm(F))
+    span_share = abs(float(F @ prod._span_dir)) / float(np.linalg.norm(F))  # global coned span: printed, not asserted
+    # per-strip share along the local undeformed tangent t_k (S40): exact, the rule itself
+    proj = prod._projector
+    f_strip = np.array([f_cpl[st.node_indices].sum(axis=0) for st in proj._strips])
+    a_k = np.asarray(proj._strip_prebend_cone)
+    t_k = np.cos(a_k)[:, None] * prod._span_dir + np.sin(a_k)[:, None] * proj._rotor_normal_dir
+    strip_share = float(np.max(np.abs(np.einsum("ij,ij->i", f_strip, t_k)) / np.linalg.norm(f_strip, axis=1)))
+    # the global-span share the strip rule predicts: sum_k (F_k . span) / |F|
+    predicted_span_share = abs(float(f_strip.sum(axis=0) @ prod._span_dir)) / float(np.linalg.norm(F))
 
     t_cone, q_cone = f_axial / T - 1.0, q_nodal / Q - 1.0  # no hand cos(precone): the coned structure carries it
     used_T = float(np.mean([r.thrust for r in results])) / n_blades
@@ -107,7 +127,8 @@ def test_nodal_resultants_equal_bem_integrals_at_rated_production_load(productio
         f"  F_axial / (T/{n_blades}) - 1 = {t_cone:+.4%} (bound {TOL:.1%}, coned structure, no hand factor)\n"
         f"  Q/{n_blades} reference solver = {Q:.1f} N m;  production-path solver = {used_Q:.1f} N m\n"
         f"  Q_nodal / (Q/{n_blades}) - 1 = {q_cone:+.4%} (bound {TOL:.1%})\n"
-        f"  |F . span|/|F| = {span_share:.2e}  (span {np.array2string(prod._span_dir, precision=4)})"
+        f"  |F . span|/|F| along the global coned span = {span_share:.3e} (strip rule predicts {predicted_span_share:.3e}; "
+        f"span {np.array2string(prod._span_dir, precision=4)});  max strip |F_k . t_k|/|F_k| = {strip_share:.2e}"
     )
     # attribution of the gap (printed, not asserted): the projector's own rule on the same BEM arrays, azimuth mean
     dr = prod._projector.strip_widths(results[0])
@@ -128,7 +149,7 @@ def test_nodal_resultants_equal_bem_integrals_at_rated_production_load(productio
         f"               sum Tp dr r vs nodal torque: {q_nodal / proj_Q - 1.0:+.4%};  vs Q/{n_blades}: {proj_Q / Q - 1.0:+.4%}"
     )
     assert f_axial > 0.0 and q_nodal > 0.0, f"load sense: F_axial {f_axial:.4e} N, Q {q_nodal:.4e} N m"
-    assert span_share <= SPAN_SHARE_MAX, f"spanwise share along the coned span {span_share:.2e}"
+    assert strip_share <= STRIP_SPAN_SHARE_MAX, f"spanwise share along the local tangent, worst strip {strip_share:.2e}"
     assert abs(used_T / T - 1.0) < SAME_GEOMETRY_TOL and abs(used_Q / Q - 1.0) < SAME_GEOMETRY_TOL, (
         f"the rebuilt solver (the production path) and the reference solver disagree: "
         f"T {used_T / T - 1.0:+.3e}, Q {used_Q / Q - 1.0:+.3e}"
