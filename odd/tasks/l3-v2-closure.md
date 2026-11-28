@@ -1418,3 +1418,32 @@ user. No band, no test, no store row is changed by T44.
   (informational, inside V2); causes: yaml layup vs BeamDyn deck (L80) plus <= 1.9 pp shell over its own layup, no
   implementation bug (phase 6). Mass, S-4 vs BeamDyn pass. T31, T36, T49, T50 closed. Next: thesis step 4 (L5 one-way),
   odd/tasks/l5-one-way.md.
+- L90 (2026-11-27, user, verbatim) "te atreves a hacer otra iteracion completa de revision? en cada iteracion encontramos
+  problemas, entonces creo que podriamos hacer una nueva". Parent: phases 4-5 found implementation bugs, phase 6 only a
+  harness defect (convergence of the audited scope), so a new cycle must aim where nobody audited. Scope offered, user
+  chose "Puntos ciegos + cadena L5 (recomendado)". Opens phase 7 (S33-S34, T51-T54). L3 v2 stays closed unless a finding
+  moves one of its rows.
+
+## Specs, phase 7 (L90)
+
+- S33 (scope): an adversarial read-only cycle over what phases 4-6 did not verify: (a) the blind spots phase 6 left:
+  store residual patterns of groups 41, 42, 44, 59, 71 unconfirmed and 72 without a pattern (T47-7); the TE strips of
+  aspect 31-84 as the unmeasured candidate for the -1.8 pp EI_edge the shell adds over its layup (L80, L82); the S-4
+  rotating pipeline with the Rust K_G (static-solve prestress, spin softening, mode matching); (b) the one-way chain L5
+  consumes, which no L3 row sees: BEM strip loads -> shell nodal forces (projection, frames, tilt/precone/pitch, units,
+  force and moment conservation), the production section-rotation estimator (S8, equal nodal weights), the deformed
+  geometry fed back to the BEM (strip radius, twist sign, prebend/precone), and the rated run harness. Each explorer
+  names which earlier claim it re-checks and which premise nobody verified.
+- S34 (evidence rule, as S19/S27): path:line for every claim; each finding carries its measured or bounded effect on a
+  stored row or on rated torque/power/thrust/tip twist, or names the measurement that would bound it; nothing is
+  closed on a reading alone.
+
+## Tasks, phase 7
+
+| id | S | route | status | commit |
+|---|---|---|---|---|
+| T51 | S33 a, S34 | explore: store patterns 41/42/44/59/71/72 and the S-4 rotating pipeline (Rust K_G, prestress, mode matching) | in progress | |
+| T52 | S33 b, S34 | explore: BEM loads -> shell nodal forces (projection, frames, conservation, units, radius) | in progress | |
+| T53 | S33 a b, S34 | explore: section rotation estimator, deformed geometry fed back to the BEM, TE strip aspect (twist and EI_edge) | in progress | |
+| T54 | S33 S34 | inline: record T51-T53, specs for the measurements, closure | pending | |
+
