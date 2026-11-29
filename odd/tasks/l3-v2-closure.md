@@ -1553,7 +1553,7 @@ it; T56/T57 use `sequana_cpu`/`sequana_cpu_bigmem`); outputs under `logs/l3v2/p7
 | T68 | S44 | worker: re-anchor guard (c) to an independent S42 reference, NaN-twist test | done (L112) | see L112 |
 | T70 | S47 | worker: fix the BeamDyn driver load frame at precone != 0 (L113 ii), RED-first on a closed-form case, rerun the precone -4 BD rows and re-state T67 at precone -4 | done (L115) | tools/l7c_cone_beamdyn.py, tools/l7m_*.py |
 | T71 | S48 | worker: twist remainder: (1) shear-centre / elastic-axis of the shell sections vs the deck 6x6 vs an independent cross-section solve of the yaml layup; (2) S8 weights mesh independence N15/N20/N30; (3) attribution or open | pending | |
-| T69 | S46, S45 | worker: skin wall-length weights in production twist, RED-first, re-measure S35 + anchors | pending (after T68) | |
+| T69 | S46, S45 | worker: skin wall-length weights in production twist, RED-first, re-measure S35 + anchors | done (L114) | see L114 |
 - L93 (2026-11-27, **T55 block A**, worker mwzqceu9-4, rev 3289464, gmsh N20 AR 1 skin=mid (cache b2eef6e47cbe93c9,
   38485 nodes; production coupling mesh 33091 skin nodes, vertex subset), K+K_G+K_SP 7.56 rpm, gravity off, structure
   without precone; SLURM 11761787 base / 11761788 V1, `logs/l3v2/p7a/`). Production load F = (99.16, 836.90) kN/blade.
@@ -1959,6 +1959,25 @@ it; T56/T57 use `sequana_cpu`/`sequana_cpu_bigmem`); outputs under `logs/l3v2/p7
   "mapping correct" is superseded for precone -4 twist. Needs a fix and a rerun before any precone -4 twist verdict.
   (iii) edge and flap remainders close with cause (section principal-axis orientation 3-5 deg beyond the deck pretwist
   at z 25-55, shell and solid agree to 3 % at z45) and sensitivity (-0.01 pp / +0.05 pp). T67 done (L113).
+- L114 (2026-11-29, **T69**, worker mx2bwsdt-8, `logs/l3v2/p7k69/`, SLURM 11763620 after / 11763621 before / 11763689
+  g3b; N20 AR 1 mid, cache b2eef6e47cbe93c9). S46 (D8): `BEMFSIParticipant._section_rotation` weights the ring fit by
+  tributary skin wall length. `skin_wall_edges(mesh)` lives in `fsi_participant.py` (element corner edges minus
+  `allWebEls`/`*_SW`); `tests/support/production_rings.skin_wall_edges` delegates to it. A mesh with no shell elements
+  takes the named, logged fallback `equal_nodal_no_skin_edges`; an empty ring reads None and is counted in `twist_none`.
+  RED: `test_ring_skin_weights.py` 7 failed on HEAD, HEAD reads 0.02 against the arc closed form 0.013496. GREEN: 57
+  passed. The guard reference is rebuilt independently; 1e-6 bound kept (1.18e-13 deg). S35 (before = L109 reproduced):
+  min-norm tip -3.439 -> -3.400 deg, torque/power -3.058 -> -3.657 %, thrust -7.418 -> -8.599 %, rms vs BD z >= 90
+  0.456 -> 0.337 deg; wall-flow tip -2.856 -> -2.826, -3.998 -> -4.988 %, -8.893 -> -10.448 %, rms 0.377 -> 0.852;
+  V1 min-norm -2.798 -> -3.337 %, V1 wall-flow -3.669 -> -4.594 % torque; flap and edge unchanged. Profile moves
+  -0.2 to -1.2 deg over z 95-115 (z 105.3: min-norm -2.322 -> -2.928, wall-flow -3.300 -> -4.124; BD -2.778 / -2.695).
+  S45 spread min-norm minus wall-flow +0.94 -> +1.33 pp torque, 1.48 -> 1.85 pp thrust. Ring node-count steps z < 90
+  <= 0.013 deg both sides; the tip jump at strips 48-49 (45 -> 49 nodes, z 114.6-115.2) persists (-1.90 -> -1.42 deg
+  min-norm). g1 and g3 failure sets unchanged (the fallback WARNING that broke `test_the_twist_read_is_silent_when_every
+  _strip_has_a_ring` was made DEBUG on the no-init path; affected files re-run, 57 passed; full g3 not re-run after it).
+  check.sh quick OK. Not switched: `tools/l7a_common.tangent_twist` still equal weights. Parent note: a weights choice
+  that moves outboard twist by up to 0.8 deg and rated torque by ~1 pp means the outboard rings are far from rigid
+  (section distortion); under S48 that sensitivity is itself a finding T71 must justify physically (mesh independence,
+  aerodynamic meaning of the read), not a number to accept. S46 met; S42, S44 still met.
 - L115 (2026-11-29, **T70**, worker, frozen b8d9a5a, `tools/l7c_cone_beamdyn.py` + `l7h_/l7k_/l7l_` users, `tools/l7m_frame.py`, `logs/l3v2/p7m70/`; login node (sbatch blocked by AssocMaxSubmitJobLimit; 11763706 cancelled)). **S47, L113 (ii).**
   BeamDyn 5.0 driver reads point loads as BLADE-frame components at any root orientation (run: single tip loads at up 4 raw == up 0; D^T rows leave a spurious 698 N flap force); T55-T67's rotation by D^T was an error, and
   GlbRotBladeT0 False adds a spurious moment ~ rigid-rotation displacement x F to interior loads (edge force eta 0.65: twist -0.036 -> -0.573 deg), reduced to sin(cone) r F off-node with T0 True.  Fix (one helper,

@@ -676,8 +676,9 @@ def ring_section_rotation(
     rotation of the frame, with the sense of the shell's rotational DOF about ``+span``.  ``weights`` are per-node
     least-squares weights, normally :func:`ring_tributary_lengths`: they make the fit a wall-length integral that does
     not depend on where the nodes sit.  ``None`` weights every node equally, which follows the node density (l3-closure
-    T19: a step of the order of the true twist increment where the ring node count changes).  The weights decision (S8)
-    is the caller's and is not touched here.  Returns ``None`` when the positively weighted nodes cannot define a 2-D
+    T19: a step of the order of the true twist increment where the ring node count changes).  The weights are the caller's
+    choice; production (``BEMFSIParticipant._section_rotation``) uses the skin tributary lengths since S46 (L3 v2 closure,
+    user D8).  Returns ``None`` when the positively weighted nodes cannot define a 2-D
     section (fewer than three, or a rank-deficient design).
 
     **Tilt and bending (S42, T65).**  A beam section moves as ``u = u0 + theta x (X - Xc)`` plus in-plane deformation.

@@ -236,10 +236,42 @@ from aeroelast.models.blade.aerodynamics import (
     load_blade_aero,
 )
 from aeroelast.solvers.bem.engine import BEMResult, BEMSolver
-from aeroelast.solvers.bem.force_projection import ForceProjector
-from aeroelast.solvers.bem.section_contour import ring_section_rotation, span_section_kinematics
+from aeroelast.solvers.bem.force_projection import ForceProjector, mesh_corner_edges
+from aeroelast.solvers.bem.section_contour import (
+    ring_section_rotation,
+    ring_tributary_lengths,
+    span_section_kinematics,
+)
 
 logger = logging.getLogger(__name__)
+
+#: Section-rotation weight modes (S46, user D8 of the L3 v2 closure; ``BEMFSIParticipant.section_weights_mode``).
+#: ``skin_arc``: least-squares weights = tributary **skin** wall length of every ring node (the criterion of the blade
+#: guards); the production mode.  ``equal_nodal_no_skin_edges``: the named, logged fallback of a mesh that carries no
+#: shell element connectivity (nothing to take wall lengths from); it is never entered silently.
+SECTION_WEIGHTS_SKIN_ARC = "skin_arc"
+SECTION_WEIGHTS_EQUAL_NO_SKIN_EDGES = "equal_nodal_no_skin_edges"
+
+
+def skin_wall_edges(mesh: MeshModel) -> np.ndarray:
+    """``(E, 2)`` corner edges of the skin: every element edge except the shear webs' (positional node indices).
+
+    The webs are the elements of the sets ``allWebEls`` (gmsh / windIO v2 meshes; ``web0``, ``web1`` are subsets of it) and
+    ``*_SW`` (NuMAD stacks); a mesh without such a set has no identifiable web, so every edge is skin.  The single
+    definition of the skin walls: the production twist weights (``BEMFSIParticipant._ring_weights``) and the blade guards
+    (``tests.support.production_rings.skin_wall_edges``) both call it.  Until 2026-11-22 only ``*_SW`` was matched, which on
+    a gmsh mesh matches nothing: the "skin" edges then included every web wall (4 junction nodes of degree 3 on a ring at
+    z 19 m) and the tributary weights were skin+web ones (gmsh-official-mesher T14, L-S64).
+    """
+    edges = mesh_corner_edges(mesh)
+    web_elements = [
+        e for name, members in mesh.element_sets.items() if name.endswith("_SW") or name == "allWebEls" for e in members.elements
+    ]
+    web = mesh_corner_edges(mesh, web_elements)
+    if web.size == 0:
+        return edges
+    n = len(mesh.nodes)
+    return edges[~np.isin(edges[:, 0] * n + edges[:, 1], web[:, 0] * n + web[:, 1])]
 
 
 @dataclass
@@ -433,6 +465,14 @@ class BEMFSIParticipant:
     #: type checker - it is deliberately not created here.
     aero_runtime_context: object | None
 
+    #: Skin wall edges of the section-rotation weights (S46), ``(E, 2)`` positional node indices; ``None`` = the mesh gave
+    #: none (no shell element connectivity), see :meth:`_init_section_weights`.  Class-level so that a participant built
+    #: without ``__init__`` reads the named fallback, never an ``AttributeError`` or an unnamed switch.
+    _skin_edges: np.ndarray | None = None
+    #: Which weights the section rotation reads: ``SECTION_WEIGHTS_SKIN_ARC`` or the named fallback
+    #: ``SECTION_WEIGHTS_EQUAL_NO_SKIN_EDGES`` (logged as a WARNING the first time it is used).
+    section_weights_mode: str = SECTION_WEIGHTS_EQUAL_NO_SKIN_EDGES
+
     def __init__(
         self,
         mesh: MeshModel,
@@ -580,6 +620,8 @@ class BEMFSIParticipant:
         # twist is measured on (a strip spans ~4 mesh stations, so its whole
         # node cloud is not one section).
         self._strip_ring_indices: list[np.ndarray] = self._find_strip_rings(ref_projector._strip_ring_groups)
+        # The weights of the section-rotation fit over those rings: tributary skin wall length (S46).
+        self._init_section_weights(mesh)
 
         # -- Working copy of the mesh for projector reconstruction ----------
         # A single deep copy is made at init time; subsequent iterations
@@ -1006,6 +1048,65 @@ class BEMFSIParticipant:
             rings.append(idx[np.sort(group)])
         return rings
 
+    def _init_section_weights(self, mesh: MeshModel) -> None:
+        """Fix the weights of the section-rotation fit from the mesh topology (S46, D8).
+
+        The weight of a ring node is its tributary **skin** wall length, :func:`section_contour.ring_tributary_lengths` over
+        :func:`skin_wall_edges` of ``mesh``: the shell element connectivity (corner edges) minus the elements of the web sets
+        ``allWebEls`` / ``*_SW``.  No node set is involved and the coupling mesh needs only its elements, which the CLI keeps
+        (``run_bem_fsi._build_mesh``: the ``coupling_node_set`` subset keeps the fully contained elements).  Equal nodal
+        weights step where the ring node count changes and a skin+web fit steps where a web enters (AGENTS.md "section
+        rotation (twist)"); skin arc weights do neither.
+
+        **Missing information.**  A mesh without shell element connectivity (a nodes-only mesh, a direct caller) has no wall to
+        measure: ``section_weights_mode`` becomes ``SECTION_WEIGHTS_EQUAL_NO_SKIN_EDGES`` and a WARNING says so (here, and at
+        DEBUG at the first read of a participant that never ran this method); the twist then equals the pre-S46 estimate, and the mode
+        is an attribute every measurement can print.  A ring none of whose nodes ends an in-ring skin edge has fewer than three
+        weighted nodes, so :meth:`_section_rotation` returns ``None`` for it and the existing ``twist_none`` diagnostics count
+        the strip (it keeps its reference twist, loudly).  Web walls cannot be told from skin ones on a mesh whose web
+        elements are in no ``allWebEls`` / ``*_SW`` set.
+        """
+        edges = skin_wall_edges(mesh)
+        self._ring_weight_cache = {}
+        if edges.size == 0:
+            self._skin_edges = None
+            self.section_weights_mode = SECTION_WEIGHTS_EQUAL_NO_SKIN_EDGES
+            self._warn_no_skin_edges()
+            return
+        self._skin_edges = edges
+        self.section_weights_mode = SECTION_WEIGHTS_SKIN_ARC
+        logger.info("BEM twist weights: %s (%d skin wall edges)", self.section_weights_mode, len(edges))
+        for ring in getattr(self, "_strip_ring_indices", []):
+            self._ring_weights(np.asarray(ring))
+
+    def _warn_no_skin_edges(self, level: int = logging.WARNING) -> None:
+        """Log the named fallback once per participant (``_init_section_weights`` at WARNING; a participant that never ran it
+        -- only reachable without ``__init__`` -- logs it at DEBUG on its first read)."""
+        if self.__dict__.get("_warned_no_skin_edges"):
+            return
+        self._warned_no_skin_edges = True
+        logger.log(
+            level,
+            "BEM section rotation: the mesh has no shell element connectivity, so there are no skin wall lengths to weight "
+            "the ring fit with; falling back to equal nodal weights (section_weights_mode=%s). The twist depends on the "
+            "node count of each ring.",
+            SECTION_WEIGHTS_EQUAL_NO_SKIN_EDGES,
+        )
+
+    def _ring_weights(self, ring_idx: np.ndarray) -> np.ndarray | None:
+        """Skin tributary lengths [m] of the nodes of ``ring_idx`` (cached per ring), ``None`` in the named fallback mode."""
+        if self._skin_edges is None:
+            self._warn_no_skin_edges(logging.DEBUG)  # a real participant warned (WARNING) in _init_section_weights
+            return None
+        ring = np.asarray(ring_idx, dtype=np.intp).ravel()
+        cache = self.__dict__.setdefault("_ring_weight_cache", {})
+        key = ring.tobytes()
+        weights = cache.get(key)
+        if weights is None:
+            weights = ring_tributary_lengths(ring, self._skin_edges, self._ref_coords)
+            cache[key] = weights
+        return weights
+
     def _section_kinematics_table(
         self, displacements: np.ndarray
     ) -> tuple[np.ndarray, np.ndarray, np.ndarray] | None:
@@ -1057,8 +1158,10 @@ class BEMFSIParticipant:
         of the ring's in-plane affine fit, with the section's rigid bending rotation (the slope of the strips'
         centroid line, :meth:`_ring_bending_rotation`) removed first so that a helical or tilted ring does not read
         bending as torsion, and the tangent of that line so that a prebent blade's rigid rotation about the span is
-        not read as bending either; same sense as the shell's rotational DOF about the span axis.  The nodal weights are
-        **equal** (``weights=None``), unchanged until L5 decides the production definition (S8, user L31).  Returns
+        not read as bending either; same sense as the shell's rotational DOF about the span axis.  The least-squares weights
+        are the tributary **skin** wall lengths of the ring nodes (:meth:`_ring_weights`, S46, user D8; L31 had kept
+        them equal until L5 decided); ``section_weights_mode`` names the fallback of a mesh without element connectivity.
+        The bending/tangent table keeps the plain ring mean as centroid (a rigid field is exact for any point).  Returns
         ``None`` when the ring cannot define a 2-D section (fewer than three nodes, or a rank-deficient design); that
         strip then keeps its reference twist, so no second estimator can silently disagree with this one.  ``table``
         is :meth:`_section_kinematics_table` of the same ``displacements`` (built here when omitted; the caller that
@@ -1073,7 +1176,7 @@ class BEMFSIParticipant:
             self._ref_coords[ring_idx],
             displacements[ring_idx],
             self._span_dir,
-            weights=None,
+            weights=self._ring_weights(ring_idx),
             bending=bending,
             tangent=tangent,
         )

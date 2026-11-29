@@ -209,6 +209,9 @@ def _stack_participant(rings):
     p._twist_mesh_to_bem = -1.0
     p._strip_span = centre_z.copy()
     p._root_span = float(centre_z[0]) - 1.0
+    # S46: the production weights are the skin tributary lengths; each 48-node ring is one closed skin polygon
+    p._skin_edges = np.vstack([np.column_stack([n, np.roll(n, -1)]) for n in nodes])
+    p.section_weights_mode = fp.SECTION_WEIGHTS_SKIN_ARC
     return p
 
 
@@ -309,7 +312,8 @@ def test_without_two_readable_rings_there_is_no_table_and_the_section_rotation_i
     assert p._section_kinematics_table(u) is None
     if readable:
         ring = p._strip_ring_indices[0]
-        plain = _old_estimator(p._ref_coords[ring], u[ring])
+        weights = ring_tributary_lengths(ring, p._skin_edges, p._ref_coords)  # S46: the skin arc weights, same fit
+        plain = _old_estimator(p._ref_coords[ring], u[ring], weights)
         assert p._section_rotation(u, ring) == plain
         assert abs(plain - 1.0e-3) > 1e-4, "the helical ring must leak for the fallback to be distinguishable from the S42 value"
         _, twist = p._compute_deformed_geometry(u)

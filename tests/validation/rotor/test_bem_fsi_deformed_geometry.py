@@ -40,7 +40,7 @@ from _aeroelast import PyMeshAssembler  # noqa: E402
 from scipy.sparse import coo_matrix  # noqa: E402
 from scipy.sparse.linalg import spsolve  # noqa: E402
 
-from aeroelast.core.mesh.entities import MeshElement, Node  # noqa: E402
+from aeroelast.core.mesh.entities import ElementType, MeshElement, Node  # noqa: E402
 from aeroelast.models.blade.model import Blade  # noqa: E402
 from aeroelast.solvers.bem.engine import BEMSolver  # noqa: E402
 from aeroelast.solvers.bem.fsi_participant import BEMFSIParticipant  # noqa: E402
@@ -152,6 +152,7 @@ def fsi():
         "displacements": np.column_stack([u[0::6], u[1::6], u[2::6]]),
         "bem_rigid": bem_rigid,
         "strip_rings": strip_rings,
+        "mesh": mesh,
     }
 
 
@@ -174,16 +175,67 @@ def _rigid_section_rotation(coords: np.ndarray, span: np.ndarray, angle_rad: flo
     return angle_rad * np.cross(np.broadcast_to(axis, coords.shape), coords)
 
 
-def _plain_fit_rotation(pts: np.ndarray, disp: np.ndarray) -> float:
-    """Plain affine fit ``u = A (x, y) + t`` of an in-plane field on global ``x, y``; returns ``0.5 (a21 - a12)`` [rad].
+def _plain_fit_rotation(pts: np.ndarray, disp: np.ndarray, weights: np.ndarray | None = None) -> float:
+    """Affine fit ``u = A (x, y) + t`` of an in-plane field on global ``x, y``; returns ``0.5 (a21 - a12)`` [rad].
 
-    This is the pre-S42 (T65) definition and the building block of the S42 reference below.  The span is ``+z`` on
-    this mesh (``blade_validation.SPAN_DIRECTION``), so the section frame is ``(ex, ey)``.
+    ``weights=None`` is the plain (pre-S42, equal nodal weights) definition; with ``weights`` it is the weighted least
+    squares over the nodes of positive weight (rows scaled by ``sqrt(w)``, the others dropped), the building block of the
+    S42/S46 reference below.  The span is ``+z`` on this mesh (``blade_validation.SPAN_DIRECTION``), so the section frame is
+    ``(ex, ey)``.
     """
-    design = np.column_stack([pts[:, 0], pts[:, 1], np.ones(len(pts))])
-    a12 = np.linalg.lstsq(design, disp[:, 0], rcond=None)[0][1]
-    a21 = np.linalg.lstsq(design, disp[:, 1], rcond=None)[0][0]
+    w = np.ones(len(pts)) if weights is None else np.asarray(weights, dtype=float)
+    keep = w > 0.0
+    root = np.sqrt(w[keep])[:, None]
+    design = np.column_stack([pts[keep, 0], pts[keep, 1], np.ones(int(keep.sum()))]) * root
+    a12 = np.linalg.lstsq(design, disp[keep, 0] * root[:, 0], rcond=None)[0][1]
+    a21 = np.linalg.lstsq(design, disp[keep, 1] * root[:, 0], rcond=None)[0][0]
     return float(0.5 * (a21 - a12))
+
+
+def _skin_arc_weights(mesh, coords: np.ndarray, rings: list[np.ndarray]) -> list[np.ndarray]:
+    """Tributary skin wall length [m] of every node of every ring, restated here from the mesh topology (S46).
+
+    The criterion, written from its definition and not through ``fsi_participant.skin_wall_edges`` /
+    ``section_contour.ring_tributary_lengths``: the walls are the corner edges of the shell elements (the corner cycle of
+    triangle / quad families only, each undirected edge once) **except** the edges of the web elements (the sets
+    ``allWebEls`` and ``*_SW``); a wall with both end nodes in the same strip ring puts half its straight length on each end
+    node, so the weights of a ring sum to its skin wall length and do not follow the node density.
+    """
+    index = mesh.node_id_to_index
+
+    def corner_edges(elements) -> set[tuple[int, int]]:
+        edges: set[tuple[int, int]] = set()
+        for element in elements:
+            if element.element_type in (ElementType.triangle, ElementType.triangle6):
+                count = 3
+            elif element.element_type in (ElementType.quad, ElementType.quad8, ElementType.quad9):
+                count = 4
+            else:
+                continue
+            corners = [index[node_id] for node_id in element.node_ids[:count]]
+            for a, b in zip(corners, corners[1:] + corners[:1], strict=True):
+                if a != b:
+                    edges.add((min(a, b), max(a, b)))
+        return edges
+
+    web_elements = [
+        e for name, members in mesh.element_sets.items() if name == "allWebEls" or name.endswith("_SW") for e in members.elements
+    ]
+    skin = corner_edges(mesh.elements) - corner_edges(web_elements)
+    ring_of: dict[int, tuple[int, int]] = {}
+    for k, ring in enumerate(rings):
+        for position, node in enumerate(ring):
+            assert int(node) not in ring_of, f"node {node} belongs to two strip rings"
+            ring_of[int(node)] = (k, position)
+    weights = [np.zeros(len(ring)) for ring in rings]
+    for a, b in skin:
+        ka, kb = ring_of.get(a), ring_of.get(b)
+        if ka is None or kb is None or ka[0] != kb[0]:
+            continue
+        half = 0.5 * float(np.linalg.norm(coords[a] - coords[b]))
+        weights[ka[0]][ka[1]] += half
+        weights[kb[0]][kb[1]] += half
+    return weights
 
 
 def _ring_section_rotation(coords: np.ndarray, disp: np.ndarray, ring: np.ndarray) -> float:
@@ -203,16 +255,19 @@ def _s42_reference_rotations(
     rings: list[np.ndarray],
     span: np.ndarray,
     window: int = 5,
+    weights: list[np.ndarray] | None = None,
 ) -> list[float | None]:
-    r"""S42 section rotation of every strip's ring [rad, mesh sense about ``+span``], built here and nowhere else (S44).
+    r"""S42 section rotation of every strip's ring [rad, mesh sense about ``+span``], built here and nowhere else (S44, S46).
 
     The definition, restated from the physics and not imported: a rigid section moves as ``u = t + theta x (X - Xc)``.
     With ``t_vec = dXc/ds`` the tangent of the ring-centroid line per unit span coordinate ``s = X . span`` (``t = t_vec /
     |t_vec|``), the centroid displacement has ``du/ds = theta x t_vec``, so the part of ``theta`` perpendicular to the
     local tangent is ``theta_perp = (t x du/ds) / |t_vec|``.  Both slopes are least-squares lines through the ``window``
     nearest rings (ordered by centroid span, clipped at the ends).  Only rings of at least three nodes take part and the
-    others read ``None`` (production keeps their reference twist).  The ring's rotation about the span is then the plain
-    affine fit of ``u - (theta_perp + tau t)_xy x (X - Xc)``; the unobserved ``tau`` (the part of ``theta`` along the
+    others read ``None`` (production keeps their reference twist).  The ring's rotation about the span is then the affine
+    fit of ``u - (theta_perp + tau t)_xy x (X - Xc)`` by weighted least squares with the per-ring ``weights`` (the skin
+    tributary lengths, S46; ``None`` = equal nodal weights; a ring with fewer than three positively weighted nodes reads
+    ``None``, as in production) and ``Xc`` the weighted centroid of the ring; the unobserved ``tau`` (the part of ``theta`` along the
     tangent) is fixed by requiring that fit to equal ``theta . span = theta_perp . span + tau t . span``.  The fit is affine in
     ``tau``, so two evaluations solve it exactly.
     """
@@ -235,13 +290,17 @@ def _s42_reference_rotations(
 
         pts = coords[rings[read[i]]]
         d = disp[rings[read[i]]]
-        rel = pts - pts.mean(axis=0)
+        w = None if weights is None else np.asarray(weights[read[i]], dtype=float)
+        if w is not None and int((w > 0.0).sum()) < 3:
+            continue  # out[read[i]] stays None
+        centroid = pts.mean(axis=0) if w is None else (w @ pts) / w.sum()
+        rel = pts - centroid
 
         def xy(v: np.ndarray) -> np.ndarray:
             return v - (v @ s) * s
 
-        t0 = _plain_fit_rotation(pts, d - np.cross(xy(b), rel))
-        t1 = _plain_fit_rotation(pts, d - np.cross(xy(b + t), rel))
+        t0 = _plain_fit_rotation(pts, d - np.cross(xy(b), rel), w)
+        t1 = _plain_fit_rotation(pts, d - np.cross(xy(b + t), rel), w)
         b_span, t_span = float(b @ s), float(t @ s)
         denom = t_span - (t1 - t0)
         tau = (t0 - b_span) / denom
@@ -308,14 +367,16 @@ def test_elastic_twist_matches_the_nodal_section_rotation(fsi):
     """The elastic twist must be the section's rotation, not the strip cloud's (P7).
 
     The production twist is compared against an independent computation of the same
-    physical quantity: the S42 section rotation of the strip's own centre ring
-    (``_s42_reference_rotations``: the plain in-plane affine fit with the rigid bending
+    physical quantity: the S42 section rotation of the strip's own centre ring, weighted by its tributary skin wall length
+    (S46, ``_s42_reference_rotations`` with ``_skin_arc_weights``: the weighted in-plane affine fit with the rigid bending
     ``theta_perp x (X - Xc)`` removed, ``theta_perp`` perpendicular to the local tangent of the
     ring-centroid line, the along-tangent part closed exactly), written in this file from the
-    definition and not through ``span_section_kinematics`` or any production helper.  The
+    definition and not through ``span_section_kinematics``, ``skin_wall_edges``, ``ring_tributary_lengths`` or any other
+    production helper.  The
     1e-6 deg bound is kept because the reference restates production's definition exactly (same
     rings, the same 5-ring least-squares window of the centroid line ordered by span and clipped at
-    the ends, same tangent, the same exact along-tangent closure, equal nodal weights): the two
+    the ends, same tangent, the same exact along-tangent closure, the same skin wall-length weights: the
+    corner edges of the shell elements minus the web elements, half of each in-ring wall on each end node): the two
     differ only by float64 rounding, so it is an exact invariance of the estimator, not a physical
     tolerance, and it fails the moment the twist is taken from another node cloud, another window
     or another slope definition (measured before P7 was fixed: +2.3764 deg at the tip against the
@@ -352,7 +413,12 @@ def test_elastic_twist_matches_the_nodal_section_rotation(fsi):
     mesh_station = participant._ref_r - blade_aero.hub_radius
     outer = np.where(mesh_station >= OUTER_SPAN_FRACTION * blade_aero.blade_length)[0]
 
+    arc = _skin_arc_weights(fsi["mesh"], fsi["coords"], fsi["strip_rings"])
     s42 = _s42_reference_rotations(
+        fsi["coords"], fsi["displacements"], fsi["strip_rings"], participant._span_dir, weights=arc
+    )
+    # reported only: the same S42 estimator with equal nodal weights (the pre-S46 production definition)
+    s42_equal = _s42_reference_rotations(
         fsi["coords"], fsi["displacements"], fsi["strip_rings"], participant._span_dir
     )
     rows = []
@@ -369,6 +435,7 @@ def test_elastic_twist_matches_the_nodal_section_rotation(fsi):
                 float(
                     np.rad2deg(_ring_section_rotation(fsi["coords"], fsi["displacements"], ring))
                 ),
+                float(np.rad2deg(s42_equal[k])),
                 float(np.rad2deg(np.mean(u[6 * ring + 5]))),
             )
         )
@@ -376,21 +443,23 @@ def test_elastic_twist_matches_the_nodal_section_rotation(fsi):
     print("\nP7 twist, outer quarter of the span (degrees about +span):")
     print(
         f"  {'strip':>5} {'r_ref[m]':>9} {'nodes':>6} {'production':>11} "
-        f"{'S42 ring':>10} {'plain ring':>11} {'nodal theta_z':>14}"
+        f"{'S42 skin':>10} {'plain ring':>11} {'S42 equal':>10} {'nodal theta_z':>14}"
     )
-    for k, r_ref, count, prod, reference, plain, nodal in rows:
+    for k, r_ref, count, prod, reference, plain, equal, nodal in rows:
         print(
             f"  {k:>5} {r_ref:>9.2f} {count:>6} {prod:>11.4f} {reference:>10.4f} "
-            f"{plain:>11.4f} {nodal:>14.4f}"
+            f"{plain:>11.4f} {equal:>10.4f} {nodal:>14.4f}"
         )
     gap = np.array([abs(row[3] - row[4]) for row in rows])
     plain_gap = np.array([abs(row[3] - row[5]) for row in rows])
-    nodal_gap = np.array([abs(row[3] - row[6]) for row in rows])
+    equal_gap = np.array([abs(row[3] - row[6]) for row in rows])
+    nodal_gap = np.array([abs(row[3] - row[7]) for row in rows])
     print(
-        f"  production vs the S42 reference: max {gap.max():.3e} deg; vs the plain ring fit "
-        f"(pre-S42, reported): max {plain_gap.max():.4f} deg; vs the nodal drilling rotation: "
-        f"max {nodal_gap.max():.4f} deg (reported)"
+        f"  production vs the S42 skin-weighted reference: max {gap.max():.3e} deg; vs the plain ring fit "
+        f"(pre-S42, reported): max {plain_gap.max():.4f} deg; vs S42 with equal weights (pre-S46, reported): "
+        f"max {equal_gap.max():.4f} deg; vs the nodal drilling rotation: max {nodal_gap.max():.4f} deg (reported)"
     )
+    assert participant.section_weights_mode == "skin_arc", "the guard must read production in its skin-arc mode, not the fallback"
 
     assert float(gap.max()) < TWIST_AGREEMENT_DEG, (
         f"the production elastic twist misses the centre ring's own S42 section rotation by "

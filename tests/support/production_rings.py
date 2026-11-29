@@ -11,7 +11,7 @@ from __future__ import annotations
 
 import numpy as np
 
-from aeroelast.solvers.bem.force_projection import RING_GAP_FRACTION, mesh_corner_edges, physical_ring_labels
+from aeroelast.solvers.bem.force_projection import RING_GAP_FRACTION, physical_ring_labels
 from aeroelast.solvers.bem.section_contour import ring_tributary_lengths
 
 SPAN_Z = np.array([0.0, 0.0, 1.0])
@@ -34,22 +34,15 @@ def mesh_rings(mesh, span_dir=SPAN_Z, min_nodes: int = 1) -> list[np.ndarray]:
 
 
 def skin_wall_edges(mesh) -> np.ndarray:
-    """Corner edges of the skin: every element edge except the shear webs'.
+    """Corner edges of the skin: every element edge except the shear webs' (``fsi_participant.skin_wall_edges``).
 
-    The webs are the elements of the sets ``allWebEls`` (gmsh / windIO v2 meshes; ``web0``, ``web1`` are subsets of it) and
-    ``*_SW`` (NuMAD stacks).  Until 2026-11-22 only ``*_SW`` was matched, which on a gmsh mesh matches nothing: the "skin"
-    edges then included every web wall (4 junction nodes of degree 3 on a ring at z 19 m) and the tributary weights were
-    skin+web ones (gmsh-official-mesher T14, L-S64).
+    The one definition lives in production, where ``BEMFSIParticipant._init_section_weights`` weights the section-rotation fit
+    with it (S46, l3-v2-closure T69); this is only the name the guards import, so the guards and production cannot diverge.
+    The webs are the elements of the sets ``allWebEls`` / ``*_SW``; see the production docstring for the 2026-11-22 history.
     """
-    edges = mesh_corner_edges(mesh)
-    web_elements = [
-        e for name, members in mesh.element_sets.items() if name.endswith("_SW") or name == "allWebEls" for e in members.elements
-    ]
-    web = mesh_corner_edges(mesh, web_elements)
-    if web.size == 0:
-        return edges
-    n = len(mesh.nodes)
-    return edges[~np.isin(edges[:, 0] * n + edges[:, 1], web[:, 0] * n + web[:, 1])]
+    from aeroelast.solvers.bem.fsi_participant import skin_wall_edges as production_skin_wall_edges
+
+    return production_skin_wall_edges(mesh)
 
 
 def ring_ids_and_weights(mesh, span_dir=SPAN_Z, edges=None):
