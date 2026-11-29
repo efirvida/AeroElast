@@ -1972,8 +1972,10 @@ it; T56/T57 use `sequana_cpu`/`sequana_cpu_bigmem`); outputs under `logs/l3v2/p7
   -0.2 to -1.2 deg over z 95-115 (z 105.3: min-norm -2.322 -> -2.928, wall-flow -3.300 -> -4.124; BD -2.778 / -2.695).
   S45 spread min-norm minus wall-flow +0.94 -> +1.33 pp torque, 1.48 -> 1.85 pp thrust. Ring node-count steps z < 90
   <= 0.013 deg both sides; the tip jump at strips 48-49 (45 -> 49 nodes, z 114.6-115.2) persists (-1.90 -> -1.42 deg
-  min-norm). g1 and g3 failure sets unchanged (the fallback WARNING that broke `test_the_twist_read_is_silent_when_every
-  _strip_has_a_ring` was made DEBUG on the no-init path; affected files re-run, 57 passed; full g3 not re-run after it).
+  min-norm). g1 failure set unchanged (4 / 4). g3: the after run had one extra failure (the fallback WARNING that broke `test_the_twist_read_is_silent_when_every
+  _strip_has_a_ring` was made DEBUG on the no-init path; affected files re-run, "57 passed" per the worker report, no log kept; full g3 not re-run after it);
+  `test_zhou_fig11_is_a_section_frame_pair` failed in both before runs (c_hat 33.2 deg off, bound 10) and passed
+  after -- unexplained, not attributed to the change. The guard bound 1.18e-13 deg is likewise worker-reported, no log.
   check.sh quick OK. Not switched: `tools/l7a_common.tangent_twist` still equal weights. Parent note: a weights choice
   that moves outboard twist by up to 0.8 deg and rated torque by ~1 pp means the outboard rings are far from rigid
   (section distortion); under S48 that sensitivity is itself a finding T71 must justify physically (mesh independence,
@@ -1987,6 +1989,11 @@ it; T56/T57 use `sequana_cpu`/`sequana_cpu_bigmem`); outputs under `logs/l3v2/p7
   0.5-0.8 deg move is plausible from non-affine ring distortion, and the strips 48-50 jump is tip-region
   ill-conditioning of the read -> T71 under S48. Native review review-8b0e4d0ac35c79ca approved (one advisory: g3 not
   re-run after the DEBUG change) -> g3 re-run on 546acf7, SLURM 11763773.
+- L114c (2026-11-29, parent) Record check verify mx2hwrn7-c: S35, ring steps, RED, g1 numbers CONFIRMED against
+  logs/l3v2/p7k69/; L114 wording on g3 corrected above; commits 546acf7 / 919de44 contain only their surfaces (T71's
+  tools/l7n_*.py and anbax_BAR00.txt not committed); the DEBUG no-init path is in the committed code
+  (fsi_participant.py:1099) and `test_the_twist_read_is_silent_when_every_strip_has_a_ring` passes. Final g3 on
+  546acf7: SLURM 11763773, pending.
 - L115 (2026-11-29, **T70**, worker, frozen b8d9a5a, `tools/l7c_cone_beamdyn.py` + `l7h_/l7k_/l7l_` users, `tools/l7m_frame.py`, `logs/l3v2/p7m70/`; login node (sbatch blocked by AssocMaxSubmitJobLimit; 11763706 cancelled)). **S47, L113 (ii).**
   BeamDyn 5.0 driver reads point loads as BLADE-frame components at any root orientation (run: single tip loads at up 4 raw == up 0; D^T rows leave a spurious 698 N flap force); T55-T67's rotation by D^T was an error, and
   GlbRotBladeT0 False adds a spurious moment ~ rigid-rotation displacement x F to interior loads (edge force eta 0.65: twist -0.036 -> -0.573 deg), reduced to sin(cone) r F off-node with T0 True.  Fix (one helper,
