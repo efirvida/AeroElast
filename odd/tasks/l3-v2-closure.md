@@ -1547,8 +1547,11 @@ it; T56/T57 use `sequana_cpu`/`sequana_cpu_bigmem`); outputs under `logs/l3v2/p7
 | T62 | S40 | worker: load frame from the local undeformed tangent (cone + prebend), RED-first, re-measure S35 (c) and the coned shell vs BeamDyn | frame + conservation done (L104); BeamDyn re-measure unsettled -> T64 | see L104 |
 | T64 | S40 | worker: why BeamDyn moves -1.8 % tip flap under the S40 loads while the root moment moves 0.1 % (load mapping to BeamDyn suspected, rule 4) | done (L106): physical, mapping correct | tools in the T64 commit |
 | T63 | S41 | worker: ring grouping robust to the slope threshold and node order, read ring on it, RED-first, re-run S35 (a)/(b) both realisations | done (L105), committed with L107 | see L107 |
-| T65 | S42 | worker: tilt-aware section rotation estimator (z regressor), RED-first, re-measure S35 both realisations | in progress (L108): implemented uncommitted, 4 new guard reds to fix | |
+| T65 | S42 | worker: tilt-aware section rotation estimator (z regressor), RED-first, re-measure S35 both realisations | done (L109, verified L111); guard (c) -> T68 | see L109 |
 | T66 | S43 | worker: diagnose shell vs linearised BeamDyn tip edge +17-18 % and twist -20/-23 % (L106) | done (L110), remainders named | tools/l7k_*.py |
+| T67 | S47 | worker: flap->edge cross compliance shell vs BeamDyn, converged BeamDyn twist, remainders re-stated | pending | |
+| T68 | S44 | worker: re-anchor guard (c) to an independent S42 reference, NaN-twist test | pending | |
+| T69 | S46, S45 | worker: skin wall-length weights in production twist, RED-first, re-measure S35 + anchors | pending (after T68) | |
 - L93 (2026-11-27, **T55 block A**, worker mwzqceu9-4, rev 3289464, gmsh N20 AR 1 skin=mid (cache b2eef6e47cbe93c9,
   38485 nodes; production coupling mesh 33091 skin nodes, vertex subset), K+K_G+K_SP 7.56 rpm, gravity off, structure
   without precone; SLURM 11761787 base / 11761788 V1, `logs/l3v2/p7a/`). Production load F = (99.16, 836.90) kN/blade.
@@ -1864,6 +1867,24 @@ it; T56/T57 use `sequana_cpu`/`sequana_cpu_bigmem`); outputs under `logs/l3v2/p7
   pre-existing status on ac0622e is unsettled. T65 does
   not close until the new reds are fixed (no test weakened) and S35 re-measured on the final code. Independent verify mx25s7bs-4-zapt confirmed these claims and requested the precisions above. T66 opens in
   parallel on a frozen ac0622e snapshot so the T65 edits cannot move its numbers.
+- L109 (2026-11-29, **T65**, worker mx25nmz1-2, `logs/l3v2/p7k65/`, SLURM 11763545/11763548/11763553, one chained job on
+  sequana_cpu_bigmem after AssocMaxSubmitJobLimit). Fixed the L108 reds where the guard is not itself the change.
+  (a) an empty or 2-node strip entered the centroid line as NaN (`_ring_bending_rotation`); only rings with >= 3 nodes
+  now do (`_section_kinematics_table`, the `_section_rotation` criterion). (b) the bending was taken against the global
+  span, so a rigid rotation about z of a prebent blade read as -theta(t_x, t_y) bending; it is now taken perpendicular to
+  the local tangent (`span_section_kinematics`, (t_hat x du/ds)/|t_vec|), and the along-tangent part is solved exactly
+  in `ring_section_rotation(tangent=)` (affine in the unknown, two fits, no iteration); without `tangent` the old result
+  is bit-identical. RED -> GREEN: `test_ring_rotation_tilt.py` 6 failed -> 20 passed (prebent rigid rotation read
+  -0.034753 vs -0.034907 before); `test_nose_up_rotation_lowers_theta` 3 passed (dtheta -2.0000 deg); bending leak
+  0.0000 deg on every strip. (c) `test_elastic_twist_matches_the_nodal_section_rotation` asserts production == the plain
+  3-regressor ring fit to 1e-6 deg, which S42 deliberately changes (rated-field gap 0.03-0.12 deg, max 0.1195, strip 37
+  -1.0806 vs -1.1326; on a rigid bending field plain reads up to 0.66 deg, production 0.0000); not edited, parent
+  decision. (d) `test_v2_s7_global_torsion_ratio_within_band` red on ac0622e too (ratio 1.17643, 17.6426 %, 11762253 ==
+  11763553); it calls `ring_section_rotation` without `bending=`, T65 cannot move it. g3 after 11763553: 5 failed, 272
+  passed (4 pre-existing + (c)); g1: the 3 pre-existing reds plus the pre-existing s7. S35 on the final code: min-norm
+  tip -3.439 deg, rms(shell - BD) z >= 90 0.456 deg, torque/thrust -3.058/-7.418 %; wall-flow tip -2.856 deg, rms 0.377
+  deg, -3.998/-8.893 %; flap/edge unchanged (16.813/1.577, 16.810/1.565 m). V1 not re-run. check.sh quick OK (75 passed,
+  1 xfailed). Verdicts: S42 met except guard (c); S8 untouched (equal nodal in production).
 - L110 (2026-11-29, **T66**, worker, frozen ac0622e snapshot (pre-T65 estimator), `tools/l7k_*.py`, `logs/l3v2/p7k66/`, SLURM 11763549 / 11763550 shell precone 0 / -4, 11763551
   BeamDyn; gmsh N20 AR 1 mid, cache b2eef6e47cbe93c9, 38485 nodes). **S43 diagnosis of shell vs linearised BeamDyn.** Chain G = stiff + mass + rotation + cf + load + remainder, exact,
   % of BDlin (precone 0 / -4): flap -3.48 / -3.17 = -3.57 / -3.58 (EI_flap table) -0.04 / -0.15 (mass+rot+cf) +0.14 / +0.56 (rem): closed by stiffness. Edge +18.43 / +17.07 =
@@ -1883,4 +1904,26 @@ it; T56/T57 use `sequana_cpu`/`sequana_cpu_bigmem`); outputs under `logs/l3v2/p7
   (shell 1.6-1.9x BD in tip probes) contrasts with L44 (fe/ff -0.0615 at z45 on converged quantities) and is the
   first lead for the edge remainder. Verdict S43: done as a bounded diagnosis (numbers, no fix); flap closed by
   stiffness; edge and twist partially attributed, remainders named. T66 done.
+- L111 (2026-11-29, user, decisions on L109-L110; verify mx29ly51-5 on the T65 tree: algebra, frames, bit-identity of
+  the default path, S8 weights untouched, tests non-tautological all PASS; advisories: one NaN node displacement spreads
+  to the 5-ring window silently, `tangent=0` returns NaN, the |t_z+L|<1e-8 branch is untested; the twist is about the
+  span, not the local tangent, 1 - t_z ~ 1e-3 on IEA-15). D6 guard (c): "Re-anclar al estimador S42 (Recommended)".
+  D7 L5 realisation: "Ambas, wall-flow principal (Recommended)". D8 S8 weights: "Cambiar a pesos por arco de piel".
+  D9 T66 remainders: "T67 acotado y después declarar (Recommended)".
+
+- S44 (D6, L111): `test_elastic_twist_matches_the_nodal_section_rotation` compares production against an S42 reference
+  built independently in the test (plain ring fit of u - theta_perp x rel, theta_perp from the test's own centroid
+  slope perpendicular to the local tangent), 1e-6 deg only if window and slope definition are identical, plus a
+  pure-rigid assertion production - plain = -leak; no tolerance widened. A test pins that a NaN displacement never reads
+  as a finite or reference twist (advisory A).
+- S45 (D7, L111): L5 reports both realisations; wall-flow is the primary number, the min-norm minus wall-flow spread is
+  declared as model-form uncertainty of the load/read realisation (L109: ~1 pp deformed-vs-rigid torque).
+- S46 (D8, L111): production section rotation (`BEMFSIParticipant._section_rotation`) uses skin wall-length weights
+  (`ring_tributary_lengths` over the skin wall edges, the blade-guard criterion) instead of equal nodal weights.
+  RED-first; then re-measure S35 both realisations and every moved anchor (rated torque/power/thrust, the guards that
+  read production twist), before/after on the same command; every moved anchor reported, none re-banded.
+- S47 (D9, L111): bounded T67: (1) measure the flap->edge cross compliance of the shell and of BeamDyn directly (tip and
+  per-station unit loads, same frame), against the deck 6x6 cross terms; (2) converge BeamDyn twist (element order,
+  quadrature refinement) until the tip twist moves < 1 %; (3) re-state the T66 edge and twist remainders against the
+  converged reference; then each remainder is closed or declared with cause and torque/power sensitivity.
 

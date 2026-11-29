@@ -237,6 +237,7 @@ from aeroelast.models.blade.aerodynamics import (
 )
 from aeroelast.solvers.bem.engine import BEMResult, BEMSolver
 from aeroelast.solvers.bem.force_projection import ForceProjector
+from aeroelast.solvers.bem.section_contour import ring_section_rotation, span_section_kinematics
 
 logger = logging.getLogger(__name__)
 
@@ -856,6 +857,7 @@ class BEMFSIParticipant:
         s = self._span_dir
         u_mean = np.zeros((n_strips, 3))
         diagnostics = TwistDiagnostics()
+        kinematics = self._section_kinematics_table(displacements)
         for k in range(n_strips):
             idx = self._strip_node_indices[k]
             if len(idx) == 0:
@@ -875,7 +877,7 @@ class BEMFSIParticipant:
             # _twist_mesh_to_bem).  A degenerate ring has no measurable section
             # rotation, so that strip keeps its reference twist rather than
             # falling back to a second, disagreeing estimator.
-            omega = self._section_rotation(displacements, self._strip_ring_indices[k])
+            omega = self._section_rotation(displacements, self._strip_ring_indices[k], kinematics)
             if omega is None:
                 diagnostics.twist_none += 1
             twist_def[k] = self._ref_twist[k] + self._twist_mesh_to_bem * (
@@ -1004,41 +1006,77 @@ class BEMFSIParticipant:
             rings.append(idx[np.sort(group)])
         return rings
 
+    def _section_kinematics_table(
+        self, displacements: np.ndarray
+    ) -> tuple[np.ndarray, np.ndarray, np.ndarray] | None:
+        """Centroid-line kinematics of the strip read rings, once per displacement field (S42, T65).
+
+        Returns ``(pos, bending, tangent)`` sorted by the span coordinate ``pos`` of the ring centroids
+        (:func:`section_contour.span_section_kinematics`: the rigid rotation perpendicular to the local tangent of the
+        centroid line, and that tangent).  Only rings of at least three nodes enter -- the same criterion as
+        :meth:`_section_rotation` -- so an empty strip or a 2-node "ring" contributes no (NaN) centroid.  ``None`` when
+        fewer than two rings remain.
+        """
+        rings = [np.asarray(r) for r in getattr(self, "_strip_ring_indices", []) if len(r) >= 3]
+        if len(rings) < 2:
+            return None
+        cen = np.array([self._ref_coords[r].mean(axis=0) for r in rings])
+        dis = np.array([displacements[r].mean(axis=0) for r in rings])
+        theta, tangent = span_section_kinematics(cen, dis, self._span_dir)
+        pos = cen @ self._span_dir
+        order = np.argsort(pos, kind="stable")
+        return pos[order], theta[order], tangent[order]
+
+    def _ring_bending_rotation(
+        self,
+        ring_idx: np.ndarray,
+        table: tuple[np.ndarray, np.ndarray, np.ndarray] | None,
+    ) -> tuple[np.ndarray, np.ndarray] | tuple[None, None]:
+        """Bending rotation vector [rad] (perpendicular to the local tangent) and unit tangent at ``ring_idx``.
+
+        Linear interpolation of :meth:`_section_kinematics_table` in the span coordinate to the ring's own mean
+        (exactly the table entry for a strip read ring); ``(None, None)`` without a table.
+        """
+        if table is None:
+            return None, None
+        pos, theta, tangent = table
+        here = float((self._ref_coords[ring_idx].mean(axis=0)) @ self._span_dir)
+        b = np.array([np.interp(here, pos, theta[:, a]) for a in range(3)])
+        t = np.array([np.interp(here, pos, tangent[:, a]) for a in range(3)])
+        return b, t / np.linalg.norm(t)
+
     def _section_rotation(
         self,
         displacements: np.ndarray,
         ring_idx: np.ndarray,
+        table: tuple[np.ndarray, np.ndarray, np.ndarray] | None = None,
     ) -> float | None:
         r"""Rotation of one physical ring about the span axis [rad].
 
-        The ring's in-plane field is fitted by least squares to ``u = A x + t`` in an
-        orthonormal in-plane basis ``(e1, e2)`` with ``e2 = span x e1``; the antisymmetric
-        part ``0.5 (a21 - a12)`` is the section rotation, invariant to the in-plane origin
-        and with the same sense as the shell's rotational DOF about the span axis.  Returns
-        ``None`` when the ring cannot define a 2-D section (fewer than three nodes, or a
-        rank-deficient design); that strip then keeps its reference twist, so no second
-        estimator can silently disagree with this one.
+        Delegates to :func:`section_contour.ring_section_rotation`, the one estimator (S42): the antisymmetric part
+        of the ring's in-plane affine fit, with the section's rigid bending rotation (the slope of the strips'
+        centroid line, :meth:`_ring_bending_rotation`) removed first so that a helical or tilted ring does not read
+        bending as torsion, and the tangent of that line so that a prebent blade's rigid rotation about the span is
+        not read as bending either; same sense as the shell's rotational DOF about the span axis.  The nodal weights are
+        **equal** (``weights=None``), unchanged until L5 decides the production definition (S8, user L31).  Returns
+        ``None`` when the ring cannot define a 2-D section (fewer than three nodes, or a rank-deficient design); that
+        strip then keeps its reference twist, so no second estimator can silently disagree with this one.  ``table``
+        is :meth:`_section_kinematics_table` of the same ``displacements`` (built here when omitted; the caller that
+        reads every strip builds it once).
         """
         if len(ring_idx) < 3:
             return None
-
-        seed = np.array([1.0, 0.0, 0.0])
-        if abs(seed @ self._span_dir) > 0.9:  # the seed must not be parallel to the span
-            seed = np.array([0.0, 1.0, 0.0])
-        e1 = seed - (seed @ self._span_dir) * self._span_dir
-        e1 = e1 / np.linalg.norm(e1)
-        e2 = np.cross(self._span_dir, e1)
-
-        pts = self._ref_coords[ring_idx]
-        x, y = pts @ e1, pts @ e2
-        disp = displacements[ring_idx]
-        ux, uy = disp @ e1, disp @ e2
-        design = np.column_stack([x, y, np.ones_like(x)])
-        if np.linalg.matrix_rank(design) < 3:
-            return None
-        a12 = float(np.linalg.lstsq(design, ux, rcond=None)[0][1])
-        a21 = float(np.linalg.lstsq(design, uy, rcond=None)[0][0])
-        return 0.5 * (a21 - a12)
+        if table is None:
+            table = self._section_kinematics_table(displacements)
+        bending, tangent = self._ring_bending_rotation(ring_idx, table)
+        return ring_section_rotation(
+            self._ref_coords[ring_idx],
+            displacements[ring_idx],
+            self._span_dir,
+            weights=None,
+            bending=bending,
+            tangent=tangent,
+        )
 
     # -----------------------------------------------------------------------
     # BEM and projector reconstruction on deformed geometry

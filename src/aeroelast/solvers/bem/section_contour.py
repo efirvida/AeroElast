@@ -572,23 +572,145 @@ def ring_tributary_lengths(ring: np.ndarray, edges: np.ndarray, coords: np.ndarr
     return weights
 
 
+def span_section_kinematics(
+    ref_centroids: np.ndarray,
+    centroid_displacements: np.ndarray,
+    span_dir: np.ndarray,
+    window: int = 5,
+) -> tuple[np.ndarray, np.ndarray]:
+    r"""Rigid bending rotation and local tangent of each section from the centroid line, both ``(n, 3)``.
+
+    A rigid section moves as ``u = t + theta x (X - X0)``; with ``t_vec = dX_c/ds`` the tangent of the (prebent, curved)
+    reference centroid line per unit span coordinate ``s = X . span``, its centroid displacement has
+    ``du/ds = theta x t_vec``.  Hence the part of ``theta`` perpendicular to the **local** tangent ``t = t_vec / |t_vec|``
+    is ``theta_perp = (t x du/ds) / |t_vec|`` (the flap and edge slopes along the beam); the part along ``t`` is not
+    observable from the centroid line (it is the twist) and is closed by :func:`ring_section_rotation` (``tangent=``).
+    Taking the slope against the global span instead (``theta_perp = span x du/ds``) reads a rigid rotation about the span
+    of a prebent blade as bending ``-theta (t_x, t_y)``.  Both slopes are those of a least-squares line through the
+    ``window`` nearest sections (clipped at the ends) against ``ref_centroids @ span`` -- exact for a rigid field whatever
+    the curvature (``du/ds`` is the same linear map of ``dX_c/ds``) -- and span-smooth, which a ring's own ``z`` spread
+    is not (see :func:`ring_section_rotation`).  Fewer than two sections give zero rotations and the span as tangent.
+    """
+    c = np.asarray(ref_centroids, dtype=float)
+    d = np.asarray(centroid_displacements, dtype=float)
+    s = np.asarray(span_dir, dtype=float).reshape(3)
+    s = s / np.linalg.norm(s)
+    theta = np.zeros((c.shape[0], 3))
+    tangent = np.tile(s, (c.shape[0], 1))
+    if c.shape[0] < 2:
+        return theta, tangent
+    pos = c @ s
+    order = np.argsort(pos, kind="stable")
+    half = max(int(window), 2) // 2
+    for rank, k in enumerate(order):
+        sel = order[max(0, rank - half) : min(len(order), rank + half + 1)]
+        if sel.size < 2:
+            continue
+        t_vec = np.array([np.polyfit(pos[sel], c[sel, a], 1)[0] for a in range(3)])
+        slope = np.array([np.polyfit(pos[sel], d[sel, a], 1)[0] for a in range(3)])
+        norm = float(np.linalg.norm(t_vec))
+        if not norm > 0.0:
+            continue
+        tangent[k] = t_vec / norm
+        theta[k] = np.cross(tangent[k], slope) / norm
+    return theta, tangent
+
+
+def span_bending_rotations(
+    ref_centroids: np.ndarray,
+    centroid_displacements: np.ndarray,
+    span_dir: np.ndarray,
+    window: int = 5,
+) -> np.ndarray:
+    """Rigid bending rotation vector of each section from the centroid line, ``(n, 3)`` [rad]: see
+    :func:`span_section_kinematics` (the rotation perpendicular to the local tangent; the tangent is its second output)."""
+    return span_section_kinematics(ref_centroids, centroid_displacements, span_dir, window)[0]
+
+
+def _prebent_ring_rotation(
+    design: np.ndarray,
+    d: np.ndarray,
+    rel: np.ndarray,
+    root_w: np.ndarray,
+    u_axis: np.ndarray,
+    v_axis: np.ndarray,
+    span: np.ndarray,
+    bending: np.ndarray,
+    tangent: np.ndarray,
+) -> float:
+    """Twist of one ring with ``bending`` perpendicular to ``tangent`` and the along-tangent part solved (see
+    :func:`ring_section_rotation`)."""
+    t = np.asarray(tangent, dtype=float).reshape(3)
+    t = t / np.linalg.norm(t)
+    t_perp = t - (t @ span) * span
+    b_perp = bending - (bending @ span) * span
+    # one lstsq per in-plane axis with two right-hand sides: [the field with the perpendicular bending removed, the
+    # unit-tau field (rotation about the tangent's span-perpendicular part)]
+    fields = (d - np.cross(b_perp, rel), np.cross(t_perp, rel))
+    block_u = np.column_stack([f @ u_axis for f in fields]) * root_w[:, None]
+    block_v = np.column_stack([f @ v_axis for f in fields]) * root_w[:, None]
+    coef_u = np.linalg.lstsq(design, block_u, rcond=None)[0]
+    coef_v = np.linalg.lstsq(design, block_v, rcond=None)[0]
+    f_b = 0.5 * (coef_v[0, 0] - coef_u[1, 0])  # twist of the field with the perpendicular bending removed
+    gain = 0.5 * (coef_v[0, 1] - coef_u[1, 1])  # twist read from a unit rotation about the tangent's perpendicular part
+    b_span, t_span = float(bending @ span), float(t @ span)
+    denom = t_span + gain
+    if abs(denom) < 1.0e-8:  # tangent ~ perpendicular to the span: not a beam section, keep the perpendicular part only
+        return float(f_b)
+    tau = (f_b - b_span) / denom
+    return float(b_span + tau * t_span)
+
+
 def ring_section_rotation(
     points: np.ndarray,
     displacements: np.ndarray,
     span_dir: np.ndarray,
     weights: np.ndarray | None = None,
+    bending: np.ndarray | None = None,
+    tangent: np.ndarray | None = None,
 ) -> float | None:
-    """Rotation [rad] of one ring about ``span_dir``: the antisymmetric part of its affine fit.
+    r"""Rotation [rad] of one ring about ``span_dir``: the antisymmetric part of its affine fit, tilt-aware via ``bending``.
 
     The in-plane field is fitted by least squares to ``u = A x + t`` in the section frame of
-    :func:`section_plane_axes`; ``0.5 (a21 - a12)`` is the section rotation, invariant to the
-    in-plane origin and to a rotation of the frame, with the sense of the shell's rotational DOF
-    about ``+span``.  ``weights`` are per-node least-squares weights, normally
-    :func:`ring_tributary_lengths`: they make the fit a wall-length integral that does not depend
-    on where the nodes sit.  ``None`` weights every node equally, which follows the node density
-    (l3-closure T19: a step of the order of the true twist increment where the ring node count
-    changes).  Returns ``None`` when the positively weighted nodes cannot define a 2-D section
-    (fewer than three, or a rank-deficient design).
+    :func:`section_plane_axes`; ``0.5 (a21 - a12)`` is the section rotation, invariant to the in-plane origin and to a
+    rotation of the frame, with the sense of the shell's rotational DOF about ``+span``.  ``weights`` are per-node
+    least-squares weights, normally :func:`ring_tributary_lengths`: they make the fit a wall-length integral that does
+    not depend on where the nodes sit.  ``None`` weights every node equally, which follows the node density (l3-closure
+    T19: a step of the order of the true twist increment where the ring node count changes).  The weights decision (S8)
+    is the caller's and is not touched here.  Returns ``None`` when the positively weighted nodes cannot define a 2-D
+    section (fewer than three, or a rank-deficient design).
+
+    **Tilt and bending (S42, T65).**  A beam section moves as ``u = u0 + theta x (X - Xc)`` plus in-plane deformation.
+    With the span along ``z`` and the ring nodes at ``(x, y, z)``::
+
+        u_x = u0x + theta_y (z - zc) - theta_z (y - yc)        u_y = u0y + theta_z (x - xc) - theta_x (z - zc)
+
+    The affine fit on ``(x, y, 1)`` equals ``theta_z`` only if ``z`` is constant on the ring.  On a tilted ring
+    ``z = a x + b y + c`` the bending terms alias into ``a12 -> -theta_z + b theta_y``, ``a21 -> theta_z - a theta_x``:
+    a spurious twist ``-(a theta_x + b theta_y) / 2`` (the planar-ring formula of L93 (d)); the layer-following, helical
+    rings of the repaired grouping (L105) carry such a tilt.  Adding a ``z`` regressor to the ring's own fit separates
+    them (``a_z = theta_y`` on ``u_x``, ``-theta_x`` on ``u_y``; exact for any rigid motion and symmetric in-plane
+    strain) but is **ill-posed ring by ring**: the part of ``z`` that ``x, y, 1`` cannot explain is ~1e-2 of the
+    section radius on these rings, so the non-affine in-plane displacement of the shell (warping, ovalisation) is
+    divided by it -- on the rated field ``a_z`` reads +-4 rad against beam slopes of 0.02-0.3 rad, the twist profile's
+    roughness (rms second difference, z >= 90 m) goes 0.98 -> 4.07 deg (min-norm) and 1.22 -> 5.34 deg (wall-flow)
+    (``tools/l7j_slopes.py``, ``tools/l7j_variants.py``).  The ``z`` coefficient is therefore *given*, not fitted:
+    ``bending`` is the section's rigid rotation vector ``theta`` (shape ``(3,)``, global components, from the span-smooth
+    centroid line, :func:`span_bending_rotations`); its component along ``span_dir`` is ignored, and the field
+    ``theta_perp x (X - Xc)`` is subtracted from ``displacements`` before the fit -- the ``z`` regressor with its
+    coefficient fixed.  A rigid bending rotation then reads zero twist exactly (any tilt, planar or helical), torsion
+    ``theta_z`` and every rigid translation or symmetric in-plane strain are untouched, and the estimate is
+    bit-for-bit the pre-S42 value when ``bending`` is ``None`` or zero (no ``z`` column enters, so a planar ring needs
+    no conditioning guard).
+
+    **Prebent sections (``tangent``, T65 follow-up).**  ``bending`` taken perpendicular to the *span* misreads a rigid
+    rotation about the span of a prebent blade (its centroid line has a slope).  With ``tangent`` (the unit tangent of the
+    centroid line, :func:`span_section_kinematics`), ``bending`` is instead the part of the rotation vector perpendicular
+    to that tangent (its span component is then **kept**) and the unobserved part ``tau * tangent`` is closed
+    self-consistently: removing ``(bending + tau tangent)_perp-to-span x (X - Xc)`` from the field is affine in ``tau``, so
+    ``T(tau) = F(bending) - tau L`` (``F`` and ``L`` are two fits of the same design) must equal the span component of the
+    rotation, ``bending . span + tau tangent . span``; solved exactly, no iteration.  A rigid rotation of any prebend or
+    curvature is then recovered exactly, bending and torsion alike.
     """
     points = _as_points(points)
     disp = np.asarray(displacements, dtype=float)
@@ -601,6 +723,16 @@ def ring_section_rotation(
     design = np.column_stack([pts @ u_axis, pts @ v_axis, np.ones(pts.shape[0])]) * root_w[:, None]
     if np.linalg.matrix_rank(design) < 3:
         return None
+    if bending is not None:
+        span = np.asarray(span_dir, dtype=float).reshape(3)
+        span = span / np.linalg.norm(span)
+        theta = np.asarray(bending, dtype=float).reshape(3)
+        rel = pts - (w[keep] @ pts) / w[keep].sum()
+        if tangent is not None:
+            return _prebent_ring_rotation(design, d, rel, root_w, u_axis, v_axis, span, theta, tangent)
+        theta = theta - (theta @ span) * span
+        if np.any(theta):
+            d = d - np.cross(theta, rel)
     a12 = float(np.linalg.lstsq(design, (d @ u_axis) * root_w, rcond=None)[0][1])
     a21 = float(np.linalg.lstsq(design, (d @ v_axis) * root_w, rcond=None)[0][0])
     return 0.5 * (a21 - a12)
