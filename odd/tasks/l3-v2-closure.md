@@ -1846,7 +1846,8 @@ it; T56/T57 use `sequana_cpu`/`sequana_cpu_bigmem`); outputs under `logs/l3v2/p7
   working tree). T65 is implemented but uncommitted: `ring_section_rotation(..., bending=)` subtracts a GIVEN bending
   rotation `theta_perp x (X - Xc)` before the affine fit, the bending taken from the strip centroid line
   (`span_bending_rotations`, `BEMFSIParticipant._ring_bending_rotation`); the literal S42 per-ring z regressor was
-  rejected as ill-posed (plain 4-regressor variant `logs/l3v2/p7j/after_plain_z`: tip twist -4.01 deg). Design deviation
+  rejected as ill-posed (plain 4-regressor variant, SLURM 11762212 on the earlier tree, `logs/l3v2/p7j/s35-p7j_s35_after-11762212.out` line 20 and
+  `after_plain_z/`: min-norm tip twist -4.010 deg, wall-flow -3.583 deg). Design deviation
   from the S42 wording, intent kept. Evidence (`logs/l3v2/p7j/`, before = HEAD ac0622e snapshot, after = tree, N20 AR 1,
   cache b2eef6e47cbe93c9): `tests/software/test_ring_rotation_tilt.py` 14 passed (login, 48 s);
   `test_section_rotation_bending_leak.py` red before (ex, ey) -> green after. S35 (compare.out): min-norm tip twist
@@ -1856,8 +1857,11 @@ it; T56/T57 use `sequana_cpu`/`sequana_cpu_bigmem`); outputs under `logs/l3v2/p7
   test_the_twist_counters_do_not_change_the_twist_values` (LinAlgError: SVD did not converge in lstsq),
   `test_torque_sense_vs_openfast::test_nose_up_rotation_lowers_theta[default|production]` (rigid rotation recovered up
   to 0.91 % off, rtol 1e-3, outboard indices), `test_bem_fsi_deformed_geometry::
-  test_elastic_twist_matches_the_nodal_section_rotation`. g1: `test_v2_s7_global_torsion_ratio_within_band` red after
-  (11762252) and red in the separate before run 11762253, not in g1 before 11762211 -> provenance unsettled. T65 does
-  not close until the new reds are fixed (no test weakened) and S35 re-measured on the final code. T66 opens in
+  test_elastic_twist_matches_the_nodal_section_rotation` (0.105 deg vs a 1e-6 bound). Common to both sides, not
+  T65-caused: `test_force_projection_load_frame` x3, `test_wall_flow_activation::...falls_back`. The g3 after log lost
+  its summary line to the grep filter, so its pass count is not recoverable; the verdict rests on its FAILED list. g1: `test_v2_s7_global_torsion_ratio_within_band` red after
+  (11762252) and red in the separate before run 11762253, not in g1 before 11762211; it reads 17.6426 % identically with and without T65, so T65 does not move it, but its
+  pre-existing status on ac0622e is unsettled. T65 does
+  not close until the new reds are fixed (no test weakened) and S35 re-measured on the final code. Independent verify mx25s7bs-4-zapt confirmed these claims and requested the precisions above. T66 opens in
   parallel on a frozen ac0622e snapshot so the T65 edits cannot move its numbers.
 

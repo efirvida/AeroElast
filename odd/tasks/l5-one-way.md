@@ -572,8 +572,9 @@ below is trusted against its independent reference or declared with cause and to
   L95, T64 L106; S-5 csv loads are rigid-blade loads, L95b); the open part is S43/T66 there (shell vs linearised and
   nonlinear BeamDyn, both reported). T4 is S42/T65 there for the bending leak; the S8 weights decision stays open. T5
   includes T58 there. T9: L44 settled the coupling on converged quantities; the edge/twist part continues as S43/T66.
-  T10/T11/T13: the pretwist-sign fix is committed (L14) and the v2 L3 rows were re-measured on the fixed blade in the
-  L3 v2 closure (thesis plan L10); no explicit closure note exists here, so they close with T5's verdict table.
+  T11: the pretwist-sign fix is committed (L14) and the v2 L3 rows were re-measured on the fixed blade in the L3 v2
+  closure (thesis plan L10). T10 (twist-sense arbitration): no verdict recorded yet, still open. T13: no closure note
+  exists. None of the three is closed here.
   T17: implemented and passing; owed the known-red re-record and the L40 cleanup. This file's Tasks table is not
   re-statused until those verdicts exist.
 
