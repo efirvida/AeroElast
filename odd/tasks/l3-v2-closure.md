@@ -1548,7 +1548,7 @@ it; T56/T57 use `sequana_cpu`/`sequana_cpu_bigmem`); outputs under `logs/l3v2/p7
 | T64 | S40 | worker: why BeamDyn moves -1.8 % tip flap under the S40 loads while the root moment moves 0.1 % (load mapping to BeamDyn suspected, rule 4) | done (L106): physical, mapping correct | tools in the T64 commit |
 | T63 | S41 | worker: ring grouping robust to the slope threshold and node order, read ring on it, RED-first, re-run S35 (a)/(b) both realisations | done (L105), committed with L107 | see L107 |
 | T65 | S42 | worker: tilt-aware section rotation estimator (z regressor), RED-first, re-measure S35 both realisations | in progress (L108): implemented uncommitted, 4 new guard reds to fix | |
-| T66 | S43 | worker: diagnose shell vs linearised BeamDyn tip edge +17-18 % and twist -20/-23 % (L106) | in progress (L108), frozen ac0622e snapshot | |
+| T66 | S43 | worker: diagnose shell vs linearised BeamDyn tip edge +17-18 % and twist -20/-23 % (L106) | done (L110), remainders named | tools/l7k_*.py |
 - L93 (2026-11-27, **T55 block A**, worker mwzqceu9-4, rev 3289464, gmsh N20 AR 1 skin=mid (cache b2eef6e47cbe93c9,
   38485 nodes; production coupling mesh 33091 skin nodes, vertex subset), K+K_G+K_SP 7.56 rpm, gravity off, structure
   without precone; SLURM 11761787 base / 11761788 V1, `logs/l3v2/p7a/`). Production load F = (99.16, 836.90) kN/blade.
@@ -1864,4 +1864,23 @@ it; T56/T57 use `sequana_cpu`/`sequana_cpu_bigmem`); outputs under `logs/l3v2/p7
   pre-existing status on ac0622e is unsettled. T65 does
   not close until the new reds are fixed (no test weakened) and S35 re-measured on the final code. Independent verify mx25s7bs-4-zapt confirmed these claims and requested the precisions above. T66 opens in
   parallel on a frozen ac0622e snapshot so the T65 edits cannot move its numbers.
+- L110 (2026-11-29, **T66**, worker, frozen ac0622e snapshot (pre-T65 estimator), `tools/l7k_*.py`, `logs/l3v2/p7k66/`, SLURM 11763549 / 11763550 shell precone 0 / -4, 11763551
+  BeamDyn; gmsh N20 AR 1 mid, cache b2eef6e47cbe93c9, 38485 nodes). **S43 diagnosis of shell vs linearised BeamDyn.** Chain G = stiff + mass + rotation + cf + load + remainder, exact,
+  % of BDlin (precone 0 / -4): flap -3.48 / -3.17 = -3.57 / -3.58 (EI_flap table) -0.04 / -0.15 (mass+rot+cf) +0.14 / +0.56 (rem): closed by stiffness. Edge +18.43 / +17.07 =
+  -1.85 / -2.11 (stiff) -3.76 / -5.79 (rotation) +0.24 / +1.34 (cf) +0.92 / +0.88 (load) +22.94 / +22.72 (remainder): not stiffness; the remainder is the flap->edge cross
+  compliance (shell 1.6-1.9x BeamDyn in tip probes; pure-edge compliance 0.998 vs BD with the S-1 table), a term S-1 does not measure. Twist (last ring, HEAD estimator) -30.2 / -33.5 =
+  -11.3 / -9.2 (GJ table; -5.8..-11 depending on z-use of the noisy outboard ratios) +1.1 / -15.2 (rotation) -0.6 / +0.6 (cf) -17.5 / -17.1 (load, estimator-dependent) -2.0 / +7.7 (rem).
+  The tip twist gap is not resolvable by any single-ring estimator: last ring -3.52 (prod) / -5.30 (DOF) / -5.39 (3D rigid fit), ring before -2.58 / -1.31 / -2.57, BD -2.60; rms vs BD z>=90
+  0.51 / 5.5 / 1.9 deg; profile ratio shell/BD 1.12 / 1.27 (deck), 1.03 / 1.20 (S-1 table), non-rotating 0.99 / 0.95. BeamDyn as run (order 10, refine 2) is twist-discretisation
+  sensitive: refined BD twist -2.57..-2.75 vs -2.87 (flap +0.4 %, edge < 0.1 %). Rule 4 clean: coned load = straight load rotated (1e-14), root moments rows = nodes, F+arm+Mp = load (7e-16).
+  Torque/power sensitivity: elastic twist x0.8 -> +0.66 / +0.88 pp, thrust +1.4 / +1.7 pp. Unexplained: the flap->edge cross term (+23 pp edge), the twist load/estimator split, and
+  the precone -4 rotation term on twist (-15 pp, robust across estimators) beyond naming K_G/K_SP vs the coned BeamDyn centrifugal equilibrium.
+  Parent notes: (i) with the HEAD estimator the T63 regrouping moved the shell last-ring twist -3.444 -> -3.74 deg, so
+  the twist gap reads -30 / -33 %, not L106's -20 / -23 %; (ii) rule 9: N20 convergence for the edge response and for
+  ring twist under this load is not re-shown here, and the ring-to-ring scatter at the tip is as large as the gap;
+  (iii) the BeamDyn twist reference itself moves ~10 % with refinement (order 10 -> 16), close to the 5 % tolerance,
+  so a converged BeamDyn twist is a precondition for any twist verdict; (iv) the flap->edge cross compliance
+  (shell 1.6-1.9x BD in tip probes) contrasts with L44 (fe/ff -0.0615 at z45 on converged quantities) and is the
+  first lead for the edge remainder. Verdict S43: done as a bounded diagnosis (numbers, no fix); flap closed by
+  stiffness; edge and twist partially attributed, remainders named. T66 done.
 
