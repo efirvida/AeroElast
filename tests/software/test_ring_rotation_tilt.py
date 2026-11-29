@@ -271,3 +271,66 @@ def test_a_degenerate_strip_does_not_poison_the_centroid_line(hole):
     read = [k for k in range(7) if k != 3]
     np.testing.assert_allclose(twist[read] - p._ref_twist[read], -angle, rtol=1e-9)
     assert twist[3] == p._ref_twist[3]  # keeps its reference twist
+
+
+@pytest.mark.parametrize("bad_ring", [0, 3, 6], ids=["first_ring", "middle_ring", "last_ring"])
+def test_a_nan_node_displacement_never_reads_as_a_finite_or_a_reference_twist(bad_ring):
+    """One NaN displacement poisons the twist of the strips that read it (S44, advisory A of L111): NaN, never a number.
+
+    The centroid line of a strip's ring window averages the nodal displacements, so a single NaN node reaches the bending
+    of every strip whose 5-ring window contains that ring (``window // 2 = 2`` strips each side).  Those strips must read
+    NaN: not 0 and not the reference twist (the ``None`` / empty-strip fallbacks, which would hide the defect), and not a
+    finite value.  The strips farther than the window are not touched and still read the exact rigid twist.
+    """
+    rings = _prebent_stack(n_rings=7)
+    p = _stack_participant(rings)
+    angle = 1.0e-3
+    u = np.cross([0.2, -0.1, angle], p._ref_coords)
+    u[p._strip_ring_indices[bad_ring][7], 0] = np.nan
+    _, twist = p._compute_deformed_geometry(u)
+    affected = np.array([abs(k - bad_ring) <= 2 for k in range(7)])
+    assert np.isnan(twist[bad_ring])
+    assert np.all(np.isnan(twist[affected]))
+    assert not np.any(twist == p._ref_twist), "a NaN displacement read as the reference twist (silent fallback)"
+    assert not np.any(twist[affected] == 0.0)
+    np.testing.assert_allclose(twist[~affected] - p._ref_twist[~affected], -angle, rtol=1e-9)
+
+
+@pytest.mark.parametrize("readable", [0, 1], ids=["no_readable_ring", "one_readable_ring"])
+def test_without_two_readable_rings_there_is_no_table_and_the_section_rotation_is_the_plain_estimator(readable):
+    """Fewer than two rings of >= 3 nodes: no centroid line, so ``_section_kinematics_table`` is None and the strip read
+    falls back to the plain (pre-S42) estimator -- bit for bit, leak included (review finding: missing-table path untested)."""
+    rings = _prebent_stack(n_rings=4)
+    p = _stack_participant(rings)
+    for k in range(4):
+        if k >= readable:
+            p._strip_ring_indices[k] = p._strip_ring_indices[k][:2]  # a 2-node "ring" is not readable
+    u = np.cross([0.3, -0.25, 1.0e-3], p._ref_coords)
+    assert p._section_kinematics_table(u) is None
+    if readable:
+        ring = p._strip_ring_indices[0]
+        plain = _old_estimator(p._ref_coords[ring], u[ring])
+        assert p._section_rotation(u, ring) == plain
+        assert abs(plain - 1.0e-3) > 1e-4, "the helical ring must leak for the fallback to be distinguishable from the S42 value"
+        _, twist = p._compute_deformed_geometry(u)
+        assert twist[0] == p._ref_twist[0] + p._twist_mesh_to_bem * plain
+    else:
+        assert p._section_rotation(u, p._strip_ring_indices[0]) is None
+        _, twist = p._compute_deformed_geometry(u)
+        np.testing.assert_array_equal(twist, p._ref_twist)  # every strip keeps its reference twist
+
+
+def test_a_tangent_without_bending_is_ignored_and_returns_the_plain_estimate_bit_for_bit():
+    """Documented behaviour, pinned (review finding: tangent without bending): ``tangent=`` only acts together with
+    ``bending=``; alone it changes nothing and the along-tangent closure is silently NOT applied."""
+    pts, edges = _ring()
+    rng = np.random.default_rng(11)
+    u = _rigid(pts, (0.3, -0.2, 1.0e-3)) + 1e-4 * rng.standard_normal(pts.shape)
+    w = ring_tributary_lengths(np.arange(len(pts)), edges, pts)
+    tangent = np.array([0.1, -0.03, 1.0])
+    tangent = tangent / np.linalg.norm(tangent)
+    for weights in (None, w):
+        plain = ring_section_rotation(pts, u, SPAN, weights)
+        assert plain == _old_estimator(pts, u, weights)
+        assert ring_section_rotation(pts, u, SPAN, weights, tangent=tangent) == plain
+        assert ring_section_rotation(pts, u, SPAN, weights, bending=None, tangent=tangent) == plain

@@ -1550,7 +1550,7 @@ it; T56/T57 use `sequana_cpu`/`sequana_cpu_bigmem`); outputs under `logs/l3v2/p7
 | T65 | S42 | worker: tilt-aware section rotation estimator (z regressor), RED-first, re-measure S35 both realisations | done (L109, verified L111); guard (c) -> T68 | see L109 |
 | T66 | S43 | worker: diagnose shell vs linearised BeamDyn tip edge +17-18 % and twist -20/-23 % (L106) | done (L110), remainders named | tools/l7k_*.py |
 | T67 | S47 | worker: flap->edge cross compliance shell vs BeamDyn, converged BeamDyn twist, remainders re-stated | pending | |
-| T68 | S44 | worker: re-anchor guard (c) to an independent S42 reference, NaN-twist test | pending | |
+| T68 | S44 | worker: re-anchor guard (c) to an independent S42 reference, NaN-twist test | done (L112) | see L112 |
 | T69 | S46, S45 | worker: skin wall-length weights in production twist, RED-first, re-measure S35 + anchors | pending (after T68) | |
 - L93 (2026-11-27, **T55 block A**, worker mwzqceu9-4, rev 3289464, gmsh N20 AR 1 skin=mid (cache b2eef6e47cbe93c9,
   38485 nodes; production coupling mesh 33091 skin nodes, vertex subset), K+K_G+K_SP 7.56 rpm, gravity off, structure
@@ -1926,4 +1926,18 @@ it; T56/T57 use `sequana_cpu`/`sequana_cpu_bigmem`); outputs under `logs/l3v2/p7
   per-station unit loads, same frame), against the deck 6x6 cross terms; (2) converge BeamDyn twist (element order,
   quadrature refinement) until the tip twist moves < 1 %; (3) re-state the T66 edge and twist remainders against the
   converged reference; then each remainder is closed or declared with cause and torque/power sensitivity.
+- L111b (2026-11-29, parent) Native review of 2c248d1 (lineage review-4a8dc344079adec7, lenses resilience +
+  reliability): approved, authority burned; 7 non-blocking findings (degenerate tangent branches, NaN window spread,
+  missing-table fallback untested, tangent without bending ignored, guard (c) red until T68) forwarded to T68.
+- L112 (2026-11-29, **T68**, worker mx2b5nq2-6, `logs/l3v2/p7k68/`, SLURM 11763607 RED, 11763610 GREEN). Guard (c)
+  re-anchored per S44: the test builds the S42 reference from the definition (5-ring least-squares window of the
+  ring-centroid line, theta_perp perpendicular to the local tangent, along-tangent tau closed from two plain fits)
+  without production helpers; bound 1e-6 deg kept because window, slope and weights are identical by construction;
+  measured gap 6.96e-13 deg. RED: the old test (plain-fit reference) fails at 0.11954 deg; GREEN: file 12 passed in
+  425 s. Added a rigid-bending test (predicted leak -(theta_x a + theta_y b)/2; plain 0.0485 deg, production 9.6e-14
+  deg; production - plain = -leak). `test_ring_rotation_tilt.py` 26 passed: NaN displacement (NaN on the ring's strip
+  and its +/-2 neighbours, never 0 or the reference twist), missing kinematics table (plain fallback bit for bit),
+  `tangent=` without `bending=` (plain bit for bit; raising suggested, not changed). Covers review findings
+  R3-no-test-for-missing-table-path, R3-tangent-without-bending-ignored, R3/R4 NaN-window-spread (pinned as
+  characterisations, no RED). The pre-S42 comparison is reported, not asserted. S44 met.
 

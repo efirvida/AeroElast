@@ -174,13 +174,79 @@ def _rigid_section_rotation(coords: np.ndarray, span: np.ndarray, angle_rad: flo
     return angle_rad * np.cross(np.broadcast_to(axis, coords.shape), coords)
 
 
+def _plain_fit_rotation(pts: np.ndarray, disp: np.ndarray) -> float:
+    """Plain affine fit ``u = A (x, y) + t`` of an in-plane field on global ``x, y``; returns ``0.5 (a21 - a12)`` [rad].
+
+    This is the pre-S42 (T65) definition and the building block of the S42 reference below.  The span is ``+z`` on
+    this mesh (``blade_validation.SPAN_DIRECTION``), so the section frame is ``(ex, ey)``.
+    """
+    design = np.column_stack([pts[:, 0], pts[:, 1], np.ones(len(pts))])
+    a12 = np.linalg.lstsq(design, disp[:, 0], rcond=None)[0][1]
+    a21 = np.linalg.lstsq(design, disp[:, 1], rcond=None)[0][0]
+    return float(0.5 * (a21 - a12))
+
+
 def _ring_section_rotation(coords: np.ndarray, disp: np.ndarray, ring: np.ndarray) -> float:
-    """Independent affine fit of one ring's in-plane field; returns its rotation [rad]."""
-    pts = coords[ring]
-    design = np.column_stack([pts[:, 0], pts[:, 1], np.ones(len(ring))])
-    a12 = np.linalg.lstsq(design, disp[ring, 0], rcond=None)[0][1]
-    a21 = np.linalg.lstsq(design, disp[ring, 1], rcond=None)[0][0]
-    return 0.5 * (a21 - a12)
+    """Independent plain affine fit of one ring's in-plane field (the pre-S42 definition); returns its rotation [rad]."""
+    return _plain_fit_rotation(coords[ring], disp[ring])
+
+
+def _ls_slope(x: np.ndarray, y: np.ndarray) -> np.ndarray:
+    """Slope of the least-squares line of each column of ``y`` against ``x`` (closed form, no ``polyfit``)."""
+    xc = x - x.mean()
+    return xc @ (y - y.mean(axis=0)) / (xc @ xc)
+
+
+def _s42_reference_rotations(
+    coords: np.ndarray,
+    disp: np.ndarray,
+    rings: list[np.ndarray],
+    span: np.ndarray,
+    window: int = 5,
+) -> list[float | None]:
+    r"""S42 section rotation of every strip's ring [rad, mesh sense about ``+span``], built here and nowhere else (S44).
+
+    The definition, restated from the physics and not imported: a rigid section moves as ``u = t + theta x (X - Xc)``.
+    With ``t_vec = dXc/ds`` the tangent of the ring-centroid line per unit span coordinate ``s = X . span`` (``t = t_vec /
+    |t_vec|``), the centroid displacement has ``du/ds = theta x t_vec``, so the part of ``theta`` perpendicular to the
+    local tangent is ``theta_perp = (t x du/ds) / |t_vec|``.  Both slopes are least-squares lines through the ``window``
+    nearest rings (ordered by centroid span, clipped at the ends).  Only rings of at least three nodes take part and the
+    others read ``None`` (production keeps their reference twist).  The ring's rotation about the span is then the plain
+    affine fit of ``u - (theta_perp + tau t)_xy x (X - Xc)``; the unobserved ``tau`` (the part of ``theta`` along the
+    tangent) is fixed by requiring that fit to equal ``theta . span = theta_perp . span + tau t . span``.  The fit is affine in
+    ``tau``, so two evaluations solve it exactly.
+    """
+    s = np.asarray(span, dtype=float)
+    s = s / np.linalg.norm(s)
+    read = [k for k, ring in enumerate(rings) if len(ring) >= 3]
+    cen = np.array([coords[rings[k]].mean(axis=0) for k in read])
+    dis = np.array([disp[rings[k]].mean(axis=0) for k in read])
+    pos = cen @ s
+    order = np.argsort(pos, kind="stable")
+    half = window // 2
+    out: list[float | None] = [None] * len(rings)
+    for rank, i in enumerate(order):
+        sel = order[max(0, rank - half) : rank + half + 1]
+        t_vec = _ls_slope(pos[sel], cen[sel])
+        du_ds = _ls_slope(pos[sel], dis[sel])
+        norm = float(np.linalg.norm(t_vec))
+        t = t_vec / norm
+        b = np.cross(t, du_ds) / norm
+
+        pts = coords[rings[read[i]]]
+        d = disp[rings[read[i]]]
+        rel = pts - pts.mean(axis=0)
+
+        def xy(v: np.ndarray) -> np.ndarray:
+            return v - (v @ s) * s
+
+        t0 = _plain_fit_rotation(pts, d - np.cross(xy(b), rel))
+        t1 = _plain_fit_rotation(pts, d - np.cross(xy(b + t), rel))
+        b_span, t_span = float(b @ s), float(t @ s)
+        denom = t_span - (t1 - t0)
+        tau = (t0 - b_span) / denom
+        out[read[i]] = b_span + tau * t_span
+    return out
 
 
 def test_rigid_path_matches_the_standalone_bem(fsi):
@@ -242,10 +308,20 @@ def test_elastic_twist_matches_the_nodal_section_rotation(fsi):
     """The elastic twist must be the section's rotation, not the strip cloud's (P7).
 
     The production twist is compared against an independent computation of the same
-    physical quantity: the least-squares in-plane section rotation of the strip's own
-    centre ring.  The 1e-6 deg bound is an exact invariance of the estimator, not a
-    physical tolerance, so it fails the moment the twist is taken from another node cloud
-    (measured before the fix: +2.3764 deg at the tip against this reference's -1.5112).
+    physical quantity: the S42 section rotation of the strip's own centre ring
+    (``_s42_reference_rotations``: the plain in-plane affine fit with the rigid bending
+    ``theta_perp x (X - Xc)`` removed, ``theta_perp`` perpendicular to the local tangent of the
+    ring-centroid line, the along-tangent part closed exactly), written in this file from the
+    definition and not through ``span_section_kinematics`` or any production helper.  The
+    1e-6 deg bound is kept because the reference restates production's definition exactly (same
+    rings, the same 5-ring least-squares window of the centroid line ordered by span and clipped at
+    the ends, same tangent, the same exact along-tangent closure, equal nodal weights): the two
+    differ only by float64 rounding, so it is an exact invariance of the estimator, not a physical
+    tolerance, and it fails the moment the twist is taken from another node cloud, another window
+    or another slope definition (measured before P7 was fixed: +2.3764 deg at the tip against the
+    plain ring fit's -1.5112).  Until T65 the reference was that plain fit, the pre-S42
+    definition; S42 deliberately moves it (rated field 0.03-0.12 deg, L109), so that comparison
+    is reported in the table, not asserted.
 
     Also asserted from physics: the outer-span section rotation is nose-down.  Nose-down is a
     **negative** rotation about +span on this frame, fixed by the deck's own geometry - the
@@ -276,15 +352,20 @@ def test_elastic_twist_matches_the_nodal_section_rotation(fsi):
     mesh_station = participant._ref_r - blade_aero.hub_radius
     outer = np.where(mesh_station >= OUTER_SPAN_FRACTION * blade_aero.blade_length)[0]
 
+    s42 = _s42_reference_rotations(
+        fsi["coords"], fsi["displacements"], fsi["strip_rings"], participant._span_dir
+    )
     rows = []
     for k in outer:
         ring = fsi["strip_rings"][k]
+        assert s42[k] is not None, f"strip {k}: the centre ring has fewer than 3 nodes"
         rows.append(
             (
                 k,
                 participant._ref_r[k],
                 len(ring),
                 float(np.rad2deg(section[k])),
+                float(np.rad2deg(s42[k])),
                 float(
                     np.rad2deg(_ring_section_rotation(fsi["coords"], fsi["displacements"], ring))
                 ),
@@ -295,24 +376,72 @@ def test_elastic_twist_matches_the_nodal_section_rotation(fsi):
     print("\nP7 twist, outer quarter of the span (degrees about +span):")
     print(
         f"  {'strip':>5} {'r_ref[m]':>9} {'nodes':>6} {'production':>11} "
-        f"{'ring section':>13} {'nodal theta_z':>14}"
+        f"{'S42 ring':>10} {'plain ring':>11} {'nodal theta_z':>14}"
     )
-    for k, r_ref, count, prod, reference, nodal in rows:
-        print(f"  {k:>5} {r_ref:>9.2f} {count:>6} {prod:>11.4f} {reference:>13.4f} {nodal:>14.4f}")
+    for k, r_ref, count, prod, reference, plain, nodal in rows:
+        print(
+            f"  {k:>5} {r_ref:>9.2f} {count:>6} {prod:>11.4f} {reference:>10.4f} "
+            f"{plain:>11.4f} {nodal:>14.4f}"
+        )
     gap = np.array([abs(row[3] - row[4]) for row in rows])
-    nodal_gap = np.array([abs(row[3] - row[5]) for row in rows])
+    plain_gap = np.array([abs(row[3] - row[5]) for row in rows])
+    nodal_gap = np.array([abs(row[3] - row[6]) for row in rows])
     print(
-        f"  production vs the ring's own section rotation: max {gap.max():.3e} deg; "
-        f"vs the nodal drilling rotation: max {nodal_gap.max():.4f} deg (reported)"
+        f"  production vs the S42 reference: max {gap.max():.3e} deg; vs the plain ring fit "
+        f"(pre-S42, reported): max {plain_gap.max():.4f} deg; vs the nodal drilling rotation: "
+        f"max {nodal_gap.max():.4f} deg (reported)"
     )
 
     assert float(gap.max()) < TWIST_AGREEMENT_DEG, (
-        f"the production elastic twist misses the centre ring's own section rotation by "
+        f"the production elastic twist misses the centre ring's own S42 section rotation by "
         f"{gap.max():.3e} deg: it is not the section's rotation"
     )
     assert all(row[3] < 0.0 for row in rows), (
         "an outer-span section rotates nose-up (+z) under the rated nose-down section torque"
     )
+
+
+def test_a_rigid_bending_field_reads_zero_twist_where_the_plain_fit_leaks(fsi):
+    """A rigid bending rotation of the whole blade (``theta_z = 0``) must read no twist: production 0, plain fit = the leak (S44).
+
+    On a ring that is not planar-normal to the span, ``z`` is correlated with ``x, y``: regressing ``z`` on ``(x, y, 1)``
+    over the ring gives ``z ~ a x + b y + c``, and the rigid field ``u = theta x X`` (``u_x = theta_y z - ...``,
+    ``u_y = -theta_x z + ...``) puts ``a12 = theta_y b`` and ``a21 = -theta_x a`` into the plain affine fit, a spurious twist
+    ``leak = -(theta_x a + theta_y b) / 2`` that is exact for any ring because the fit is linear in the data.  ``leak`` is
+    computed here from the ring's own geometry, not from any estimator.  Production removes the section's rigid bending,
+    so ``production - plain = -leak`` and production reads 0 (float64 rounding only: 1e-9 rad).  The test is not vacuous: the
+    largest leak on the outer span is required to exceed the bound by an order of magnitude.
+    """
+    participant = fsi["participant"]
+    blade_aero = fsi["blade_aero"]
+    coords = fsi["coords"]
+    theta = np.array([0.02, -0.01, 0.0])  # rad about x and y; no rotation about the span
+    rigid = np.cross(theta, coords)
+    _, twist = participant._compute_deformed_geometry(rigid)
+    production = participant._twist_mesh_to_bem * (twist - participant._ref_twist)
+
+    mesh_station = participant._ref_r - blade_aero.hub_radius
+    outer = np.where(mesh_station >= OUTER_SPAN_FRACTION * blade_aero.blade_length)[0]
+    bound = 1e-9
+    leaks, plains = [], []
+    for k in outer:
+        ring = fsi["strip_rings"][k]
+        pts = coords[ring]
+        design = np.column_stack([pts[:, 0], pts[:, 1], np.ones(len(ring))])
+        a, b, _ = np.linalg.lstsq(design, pts[:, 2], rcond=None)[0]
+        leak = -0.5 * (theta[0] * a + theta[1] * b)
+        plain = _ring_section_rotation(coords, rigid, ring)
+        leaks.append(leak)
+        plains.append(plain)
+        assert plain == pytest.approx(leak, abs=bound), f"strip {k}: the plain fit is not the predicted leak"
+        assert abs(production[k]) < bound, f"strip {k}: production reads {production[k]:.3e} rad on a rigid bending field"
+        assert production[k] - plain == pytest.approx(-leak, abs=bound), f"strip {k}: production - plain != -leak"
+    leaks = np.array(leaks)
+    print(
+        f"\nrigid bending (theta = {theta.tolist()} rad), outer span: plain-fit leak max {np.rad2deg(np.abs(leaks).max()):.4f} deg, "
+        f"production max {np.rad2deg(np.abs(production[outer]).max()):.2e} deg"
+    )
+    assert float(np.abs(leaks).max()) > 10.0 * bound, "the rings carry no tilt: the test proves nothing"
 
 
 def test_twist_sense_does_not_follow_the_tangential_force_reference(fsi):
