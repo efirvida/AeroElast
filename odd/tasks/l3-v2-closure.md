@@ -1549,7 +1549,7 @@ it; T56/T57 use `sequana_cpu`/`sequana_cpu_bigmem`); outputs under `logs/l3v2/p7
 | T63 | S41 | worker: ring grouping robust to the slope threshold and node order, read ring on it, RED-first, re-run S35 (a)/(b) both realisations | done (L105), committed with L107 | see L107 |
 | T65 | S42 | worker: tilt-aware section rotation estimator (z regressor), RED-first, re-measure S35 both realisations | done (L109, verified L111); guard (c) -> T68 | see L109 |
 | T66 | S43 | worker: diagnose shell vs linearised BeamDyn tip edge +17-18 % and twist -20/-23 % (L106) | done (L110), remainders named | tools/l7k_*.py |
-| T67 | S47 | worker: flap->edge cross compliance shell vs BeamDyn, converged BeamDyn twist, remainders re-stated | pending | |
+| T67 | S47 | worker: flap->edge cross compliance shell vs BeamDyn, converged BeamDyn twist, remainders re-stated | done (L113); BD precone harness defect open | tools/l7l_*.py |
 | T68 | S44 | worker: re-anchor guard (c) to an independent S42 reference, NaN-twist test | done (L112) | see L112 |
 | T69 | S46, S45 | worker: skin wall-length weights in production twist, RED-first, re-measure S35 + anchors | pending (after T68) | |
 - L93 (2026-11-27, **T55 block A**, worker mwzqceu9-4, rev 3289464, gmsh N20 AR 1 skin=mid (cache b2eef6e47cbe93c9,
@@ -1940,4 +1940,21 @@ it; T56/T57 use `sequana_cpu`/`sequana_cpu_bigmem`); outputs under `logs/l3v2/p7
   `tangent=` without `bending=` (plain bit for bit; raising suggested, not changed). Covers review findings
   R3-no-test-for-missing-table-path, R3-tangent-without-bending-ignored, R3/R4 NaN-window-spread (pinned as
   characterisations, no RED). The pre-S42 comparison is reported, not asserted. S44 met.
+- L113 (2026-11-29, **T67**, worker, frozen 2c248d1, `tools/l7l_*.py`, `logs/l3v2/p7l67/`; SLURM BD 11763611/28/30/37, shell 11763623/24 (N20 production), 11763626/27/58 (compliance N20/N15/N30), BEM 11763647; gmsh N15/N20/N30 AR 1 mid caches f672b20c/b2eef6e4/85cfd818). **S47.**
+  (1) Shell vs BeamDyn unit-load compliance, K0 and K2 vs omega 0 / rated: the work-conjugate (symmetric) shell cross compliance is 1.5-1.8x the BD table and 1.2-1.5x the deck at remote reads (z70..110: edge<-F_flap 1.32/1.41/1.56/1.79, flap<-F_edge 1.42/1.48/1.57/1.89), diagonals 0.95-0.99, torsion 0.99; remote entries N15/N20/N30 within 0.6 %, rho(z) within 1.1 %;
+  the TIP-ring cross is not converged (9.4/11.1/9.3e-7 m/N) and its mean / axis reads break Maxwell by +49 / -35 %: a read artefact of T66's probe, not the cause. Cause: shell section principal axes are rotated 3-5 deg more than the deck pretwist at z 25-55 (rho 0.076 vs 0.041 at z40; at z45 0.0635 vs deck 0.033 vs L44 solid 0.0615); a delta(z) fitted only to the unit loads
+  raises the closed-form production tip edge +0.329 m vs the partition remainder +0.308 m, and the superposed unit loads give 1.682 m vs 1.684 m direct. Frame/sign clean; found that BeamDyn acts as if the deck twist were negated relative to twist_p1.section_frames, and that l7k_closed omitted the prebend slope: with both, closed form = BD omega 0 to 0.02/0.04/0.12 % (flap/edge/twist).
+  (2) BD single-element order 10-48 oscillates in tip twist (+9.4 % at o10, -4.7..+2.3 % steps to o48; member_total > 1 is rejected by the BD 5.0 reader); the exact omega-0 closed form corrects it: lin twist -2.4758 +- 0.0005 for o20-48 and both quadratures; converged o32 r32: lin flap 17.948 edge 1.3486 twist -2.4725; nonlin 17.396 / 1.4143 / -3.307 (+-0.7 %).
+  (3) Partition vs converged BD, precone 0 / -4, wall-flow primary (min-norm): flap -4.18 (stiff -3.57, R -0.58); edge +17.4 / +15.4 (rot -3.8 / -5.8, R +22.8 / +21.9; mn R +23.7); twist eq -24.7 / -23.2 = stiff -6.5, rot +6.2 / -4.0, R -23.3 / -12.8 (mn R -43 / -32), skin -23.4 / -21.5 (R -22.2 / -11.7; mn -42 / -30).
+  (4) Edge R: structural, sensitivity -0.01 pp. Flap R -0.6 %: +0.05 pp. Twist R: GJ and edge->twist agree, flap->twist (elastic-axis) differs, tip-region distortion and realisation unquantified; BEM shell - BD linear: wf-eq -1.5 / skin -2.6 pp torque = power, -1.6 / -3.2 pp thrust (precone -4: -2.3 / -4.0, -2.7 / -5.0); vs BD nonlinear +0.2 / -1.0 pp, +2.4 / +0.8 pp; S46 equal -> skin: -1.1 pp torque/power, -1.7 pp thrust.
+  Harness: BD driver takes rows as blade-frame components; rows_to_global rotates them by the cone angle (spurious), and interior loads at up 4 are not invariant even raw (omega-0 twist +2.7..+6.4 %): BD precone -4 twist unusable to +-8 %. Verdicts: S47 (1) met (cause shown, mesh-converged at remote reads, tip read not), (2) met via the exact-solution correction (raw 1 % criterion not met), (3)-(4) met; edge and flap close, twist declared.
+  Parent notes (L113): (i) the twist remainder is larger than the T66 estimate (<= 1 pp): against converged linear
+  BeamDyn, shell minus BD torque/power is -1.5 pp (equal weights) / -2.6 pp (skin weights) at precone 0, and the S46
+  switch alone moves the shell -1.1 pp torque; against nonlinear BeamDyn skin weights are closer (-1.0 pp) than equal
+  (+0.2 pp is closer still) -- the reference choice (linear vs nonlinear BD) decides which weights agree, so it goes to
+  the user with T69's numbers. (ii) Harness defect in the BeamDyn driver at precone != 0 (rows rotated by the cone in
+  error, `rows_to_global`): every precone -4 BeamDyn number since T57/T64 is suspect to about +/-8 % in twist; L106's
+  "mapping correct" is superseded for precone -4 twist. Needs a fix and a rerun before any precone -4 twist verdict.
+  (iii) edge and flap remainders close with cause (section principal-axis orientation 3-5 deg beyond the deck pretwist
+  at z 25-55, shell and solid agree to 3 % at z45) and sensitivity (-0.01 pp / +0.05 pp). T67 done (L113).
 
