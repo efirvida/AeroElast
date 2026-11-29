@@ -1552,6 +1552,7 @@ it; T56/T57 use `sequana_cpu`/`sequana_cpu_bigmem`); outputs under `logs/l3v2/p7
 | T67 | S47 | worker: flap->edge cross compliance shell vs BeamDyn, converged BeamDyn twist, remainders re-stated | done (L113); BD precone harness defect open | tools/l7l_*.py |
 | T68 | S44 | worker: re-anchor guard (c) to an independent S42 reference, NaN-twist test | done (L112) | see L112 |
 | T70 | S47 | worker: fix the BeamDyn driver load frame at precone != 0 (L113 ii), RED-first on a closed-form case, rerun the precone -4 BD rows and re-state T67 at precone -4 | done (L115) | tools/l7c_cone_beamdyn.py, tools/l7m_*.py |
+| T71 | S48 | worker: twist remainder: (1) shear-centre / elastic-axis of the shell sections vs the deck 6x6 vs an independent cross-section solve of the yaml layup; (2) S8 weights mesh independence N15/N20/N30; (3) attribution or open | pending | |
 | T69 | S46, S45 | worker: skin wall-length weights in production twist, RED-first, re-measure S35 + anchors | pending (after T68) | |
 - L93 (2026-11-27, **T55 block A**, worker mwzqceu9-4, rev 3289464, gmsh N20 AR 1 skin=mid (cache b2eef6e47cbe93c9,
   38485 nodes; production coupling mesh 33091 skin nodes, vertex subset), K+K_G+K_SP 7.56 rpm, gravity off, structure
@@ -1969,4 +1970,20 @@ it; T56/T57 use `sequana_cpu`/`sequana_cpu_bigmem`); outputs under `logs/l3v2/p7
   Parent note (L115): every BeamDyn number at precone != 0 before this entry was produced with the defective mapping
   (rows rotated by D^T, GlbRotBladeT0 False); the table above supersedes them. The precone -4 twist remainder
   (-20 %) now matches precone 0 (-23 %), so the twist limitation is one finding at both cones. T70 done.
+- L116 (2026-11-29, user, on the parent's proposal to freeze and pick the weights closest to BeamDyn), verbatim:
+  "estamos asumiendo a beamdym como la referencia top, mientras que beamdm tambien es un modelo numerico incluso mas
+  simplificado que el nuestro. l oque hay que hacer es tener la validacion fisica mas aceptable no ajustar para machear
+  1:1 con beamdym si son diferentes pero nuestro modelo tiene una represenacio fisica mejor se justifica y se escribe.
+  lo que no podemos presentar son diferencias que no sean justificables o asumidas como correctas. No podemos aceptar
+  errores que peudan ser de implementacion o formulacion de nuestro codigo. pero si podemos aceptar diferencias entre
+  modelos numericos si la fisica lo justifica, es por eso que hemos estado iterando sobre los mismos resultados, no para
+  lograr un 1:1 con beandym o elastodym". Parent: the recommendation to choose the S8 weights by proximity to BeamDyn
+  is withdrawn; D8 (skin arc weights) stands and T69 continues.
+
+- S48 (L116, criterion for closing step 4): BeamDyn/ElastoDyn are numerical models, not ground truth. Every shell vs
+  BeamDyn difference that remains must be (a) shown NOT to be an implementation or formulation error of our code, by a
+  reference with the same physics as the shell or a closed form, and (b) attributed to a named physical difference
+  between the models, justified and written. Choices of definition (e.g. S8 weights) are justified physically (mesh
+  independence, aerodynamic meaning), never by agreement with BeamDyn. An unjustified difference is not declared; it
+  stays open.
 
