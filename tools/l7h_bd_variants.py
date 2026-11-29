@@ -1,6 +1,6 @@
 """T64 (b)/(c): BeamDyn (L5 deck, rated, hub 3.97, K via the deck) under load-set variants, precone -4 (up+4) and 0 (up+0).
 
-Reuses ``tools/l7c_cone_beamdyn`` unmodified for the cone mapping (``rows_to_global``, ``_coned_write_driver``) and copies
+Reuses ``tools/l7c_cone_beamdyn`` for the cone mapping (``rows_to_driver``, ``_coned_write_driver``; T70 / L115: blade-frame rows, ``GlbRotBladeT0 = True``; the T64 numbers used the defective rotated rows) and copies
 ``run_one`` only to also keep every node's deflection and all root channels.  The rows are the cached ``rows_v2_v3.json``
 (``tools/l7h_loads.py``): BeamDyn-frame point loads (eta, F, M) per 0.5 m bin from the L95 (v2, old frame) and the S40 (v3) nodal loads.
 Variants: v2 | v3 | v3_noax (spanwise force zeroed) | v2_axdelta (v2 + the v3-v2 spanwise force only) | v3_axflip (spanwise sign flipped).
@@ -61,7 +61,7 @@ def main():
         for name, rows in variants(r2, r3).items():
             if args.only and name not in args.only:
                 continue
-            res = run_one(args.work, f"up{up:+g}_{name}", up, C.rows_to_global(rows, up))
+            res = run_one(args.work, f"up{up:+g}_{name}", up, C.rows_to_driver(rows, up))
             out[f"up{up:+g}/{name}"] = res
             print(f"up{up:+g} {name:11s} flap {res['tip_flap_m']:8.4f} edge {res['tip_edge_m']:7.4f} twist {res['tip_twist_deg']:8.4f} "
                   f"RootMyr {res['root']['RootMyr'] / 1e6:8.3f} RootFzr {res['root']['RootFzr'] / 1e3:8.2f} kN", flush=True)

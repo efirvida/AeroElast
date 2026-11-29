@@ -183,7 +183,7 @@ def main():
     rows, *_ = p.bin_rows(z["X"], z["f_prod"], kp_bd)
     out = {"loads": str(args.loads), "n_rows": len(rows), "omega_rad_s": C.OMEGA, "hub_radius": C.HUB, "discs": {k: DISCS[k] for k in args.discs}, "cases": {}}
     t0 = time.time()
-    scaled = lambda up: C.rows_to_global(np.column_stack([rows[:, :1], rows[:, 1:] * 0.01]), up)  # noqa: E731
+    scaled = lambda up: C.rows_to_driver(np.column_stack([rows[:, :1], rows[:, 1:] * 0.01]), up)  # noqa: E731
     for dn in args.discs:
         STATE["primary"] = DISCS[dn]
         out["cases"][dn] = {}

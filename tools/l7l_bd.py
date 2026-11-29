@@ -98,15 +98,9 @@ def write_case(work, name, up, rows_global, omega, disc, variant):
         arc, _ = arc_frac(keypoints())
         zfun = lambda e: np.interp(np.asarray(e) * arc[-1], arc, keypoints()[:, 2])  # noqa: E731
         B.rewrite_blade(case / "IEA-15-240-RWT_BeamDyn_blade.dat", None, zfun, props, v["mass"])
-    # driver: twist_p1 writer (rows are already in the GLOBAL frame) with the root orientation of ``up`` (l7c_cone_beamdyn._coned_write_driver)
+    # driver: twist_p1 writer (rows in the BLADE frame, which is how the driver reads them) with the root orientation of ``up`` (l7c_cone_beamdyn.set_root_orientation, the one shared helper)
     C._ORIG_WRITE_DRIVER(case, kp, True, omega, rows_global, 0.01, 0.01)
-    drv = case / "bd_driver.inp"
-    lines = drv.read_text().splitlines()
-    i = next(k for k, ln in enumerate(lines) if "GlbRotBladeT0" in ln)
-    D = C.blade_dcm(up)
-    lines[i - 3:i] = ["  ".join(f"{v:.17g}" for v in D[r]) for r in range(3)]
-    lines[i] = "False   GlbRotBladeT0"
-    drv.write_text("\n".join(lines) + "\n")
+    C.set_root_orientation(case / "bd_driver.inp", up)
     return case
 
 
@@ -162,14 +156,13 @@ def production_rows(loads=LOADS_T66, key="f_prod"):
     return rows
 
 
-def scaled_rows(rows, s, up, frame="global"):
-    """Rows x s for the driver.  ``frame="global"``: rotated by D^T for a coned root as ``l7c_cone_beamdyn`` (T55-T66) does; ``"raw"``: the blade-frame rows as they are.
+def scaled_rows(rows, s, up, frame="blade"):
+    """Rows x s for the driver, in the BLADE frame (how the BeamDyn driver reads them at any root orientation, T70 / L115: ``tools/l7m_frame.py``).
 
-    The driver treats the rows as BLADE-frame components whatever the root orientation (``logs/l3v2/p7l67/summary.txt``: at omega 0 every single load gives the same response
-    at up 4 with raw rows as at up 0 to all printed digits, 0.06174 / 28.76798 / -2.52738; with rows rotated by D^T an axial 1e4 N tip force leaves a spurious 698 N
-    flap component (flap 0.0053 vs 0.0617 m)), so the rotation of ``l7c_cone_beamdyn.rows_to_global`` turns the cone angle into a load-direction error."""
+    ``frame="rotated_legacy"`` reproduces the defective T55-T67 mapping (rows rotated by D^T, which fed the cone angle in as a load-direction error: an axial 1e4 N tip force left a spurious
+    698 N flap component), kept only for the RED of ``tools/l7m_frame.py`` and to rebuild the T57-T67 numbers; ``"raw"`` is a synonym of ``"blade"`` (T67 name)."""
     r = np.column_stack([rows[:, :1], rows[:, 1:] * s])
-    return C.rows_to_global(r, up) if frame == "global" else r
+    return C.rows_rotated_by_cone_legacy(r, up) if frame in ("rotated_legacy", "global") else C.rows_to_driver(r, up)
 
 
 # ------------------------------------------------------------------------------------------------------------------------------
@@ -215,13 +208,11 @@ def mode_collect(a):
 def mode_main(a):
     rows = production_rows()
     d = {"quadrature": a.quadrature, "order_elem": a.order, "refine": a.refine}
-    out = {"loads": str(LOADS_T66), "disc": d, "cases": {}, "frames": "up+N: blade-frame rows (raw, the physical coned blade); up+Ng: rows rotated by D^T as l7c_cone_beamdyn (T55-T66 harness)"}
-    cases = [(0.0, "raw", "up+0")] + [(up, fr, f"up{up:+g}" + ("" if fr == "raw" else "g")) for up in a.ups if up != 0.0 for fr in ("raw", "global")]
+    out = {"loads": str(LOADS_T66), "disc": d, "cases": {}, "frames": "up+N: blade-frame rows as the driver reads them, GlbRotBladeT0 True, GlbPos = hub * D[2] (T70 / L115; T67 used the defective mapping, bd_main_o*.json of p7l67)"}
+    cases = [(up, "blade", f"up{up:+g}") for up in dict.fromkeys([0.0, *a.ups])]
     specs, keys = [], []
     for up, fr, ck in cases:
         for vn in a.variants:
-            if fr == "global" and vn != "deck":
-                continue
             for kind in ("noload", "rot", "stat") + (("x1",) if vn == "deck" else ()):
                 omega = 0.0 if kind == "stat" else C.OMEGA
                 rg = None if kind == "noload" else scaled_rows(rows, 1.0 if kind == "x1" else 0.01, up, fr)
@@ -292,7 +283,7 @@ def main():
     ap.add_argument("--work", type=Path, required=True)
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--ntasks", type=int, default=4)
-    ap.add_argument("--ups", type=float, nargs="+", default=[0.0, 4.0])  # main: up 0 once, each other up in both frames
+    ap.add_argument("--ups", type=float, nargs="+", default=[0.0, 4.0])  # main: up 0 once, each other up
     ap.add_argument("--orders", type=int, nargs="+", default=[10, 16, 20, 24, 28, 32, 40, 48])
     ap.add_argument("--gauss-orders", type=int, nargs="+", default=[10, 16, 24, 32, 40, 48])
     ap.add_argument("--refines", type=int, nargs="+", default=[8, 32])

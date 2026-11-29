@@ -5,11 +5,13 @@ centrifugal flap moment of the coned blade (~ omega^2 sin c int mu r^2 dr) is ab
 same station resultants (``tools/l5_oneway_bd_parity.py``: ``--loads prod`` the production BEM load, ``--loads ad`` the
 S-5 AeroDyn csv, both binned by ``bin_rows`` on the reference gmsh N20 mesh) run with the blade root coned.
 
-Cone in the BeamDyn driver (``Driver_Beam_Subs.f90``): ``GlbRotBladeT0 = False``, ``RootOri = D`` (DCM global -> blade
-root, rows = blade axes), rotor axis = global x (``RootVel(4) = omega``), ``GlbPos = (0, 0, hub radius)`` in the blade
-frame (the driver moves the root to ``D^T GlbPos``), point loads are expressed in the GLOBAL frame (calibrated: an axial
-tip load at 4 deg gives the predicted 698 N flap component) so the blade-frame rows are rotated by ``D^T``.  A tilted
-rotation axis with ``GlbRotBladeT0 = True`` aborts the single-precision driver ("Passed invalid rotation matrix").
+Cone in the BeamDyn driver (``Driver_Beam_Subs.f90``), as of T70 (S47, L115): ``GlbRotBladeT0 = True``, ``RootOri = D`` (DCM global -> blade root, rows = blade axes), rotor axis =
+global x (``RootVel(4) = omega``), ``GlbPos = hub * D[2]`` (the root at the hub radius ALONG the coned blade axis, the ElastoDyn convention; the x component is on the rotor axis and
+moves nothing).  The driver reads the point-load rows as BLADE-frame components (``eta Fx Fy Fz Mx My Mz``), whatever the root orientation: they are passed as they are
+(``rows_to_driver``).  T55-T67 (``GlbRotBladeT0 = False``, ``RootOri = D``, rows rotated by ``D^T``) were wrong twice: the rotation turned the cone angle into a load-direction
+error (an axial tip load of 1e4 N left a spurious 698 N flap force), and with ``GlbRotBladeT0 = False`` an interior point load picks up a spurious moment ~ (rigid-rotation displacement of its node)
+x F (edge force at eta 0.65, 1e4 N: twist -0.036 -> -0.573 deg at precone -4; ``tools/l7m_frame.py``, ``logs/l3v2/p7m70/``), which is absent with ``GlbRotBladeT0 = True``; the rated no-load
+state is bit-identical between the two (L95 reproduces full OpenFAST to 0.02 %).
 ``up`` = upwind tilt of the blade axis = -PreCone (ElastoDyn PreCone -4 -> up = +4): blade z = cos(up) z_g - sin(up) x_g.
 
 Output: JSON under ``logs/l3v2/p7c/``; per run the tip flap/edge/twist (mesh convention: flap = BD x, edge = -BD y, twist
@@ -20,6 +22,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -42,8 +45,25 @@ def blade_dcm(up_deg):
     return np.array([[np.cos(u), 0.0, np.sin(u)], [0.0, 1.0, 0.0], [-np.sin(u), 0.0, np.cos(u)]])
 
 
+LEGACY = {"on": False}  # True reproduces the defective T55-T67 harness exactly (rows rotated by D^T, GlbRotBladeT0 False, GlbPos in the blade frame, no snapping); only ``tools/l7m_frame.py --legacy`` sets it
+
+
+def rows_to_driver(rows, up_deg=None):
+    """BeamDyn point-load rows (eta F M) as the driver takes them: BLADE-frame components, a copy, unrotated whatever ``up_deg`` (kept for call-site symmetry).
+
+    The driver reads the rows in the blade-root frame (``tools/l7m_frame.py``: the same blade-frame load set at precone 0 and -4 gives the same blade-frame response only so)."""
+    if LEGACY["on"]:
+        return rows_rotated_by_cone_legacy(rows, up_deg)
+    return np.array(rows, float)
+
+
 def rows_to_global(rows, up_deg):
-    """BeamDyn point-load rows (eta F M, blade frame) -> global frame: F_g = D^T F_b."""
+    """Legacy name of the T55-T67 harness, which rotated the rows by ``D^T`` (F_g = D^T F_b) and so fed the cone angle in as a load-direction error.  Since T70 it is ``rows_to_driver``."""
+    return rows_to_driver(rows, up_deg)
+
+
+def rows_rotated_by_cone_legacy(rows, up_deg):
+    """The defective T55-T67 mapping (rows -> ``D^T`` rows), kept ONLY to reproduce those numbers / the RED of ``tools/l7m_frame.py``; never use for a result."""
     rows = np.array(rows, float)
     D = blade_dcm(up_deg)
     out = rows.copy()
@@ -52,16 +72,88 @@ def rows_to_global(rows, up_deg):
     return out
 
 
-def _coned_write_driver(case, deck, dynamic, omega, rows, t_final, dt):
-    """``twist_p1.write_driver`` with the root orientation of ``CFG['up']`` (GlbRotBladeT0 False); loads already global."""
-    _ORIG_WRITE_DRIVER(case, deck, dynamic, omega, rows, t_final, dt)
-    f = Path(case) / "bd_driver.inp"
+def gll_eta(order):
+    """eta (0..1 along the single element) of the ``order + 1`` Gauss-Lobatto-Legendre nodes BeamDyn puts its point loads on (``BD_Interp_Pos_CRV``: eta_local = 2 eta - 1)."""
+    from numpy.polynomial import legendre as Lg
+
+    c = np.zeros(order + 1)
+    c[order] = 1.0
+    return (np.concatenate([[-1.0], np.sort(Lg.legroots(Lg.legder(c))), [1.0]]) + 1.0) / 2.0
+
+
+def snap_rows_to_nodes(rows, kp, order):
+    """Move every point-load row onto its nearest GLL node, adding the blade-frame offset moment ``(p_row - p_node) x F`` (rows summed per node).
+
+    Why (T70, L115): the driver maps each row to the nearest BeamDyn node with a lever arm ``r x F`` evaluated from the DEFORMED, root-rotated positions (global frame) while it reads F and M
+    in the blade frame; with the root coned by ``D`` that moment is ``(D r) x F`` instead of ``D^-1 (...)``, i.e. wrong by ~sin(cone) r F (edge force at eta 0.7 at order 10, 1e4 N: twist
+    -0.060 -> -0.674 deg at precone -4).  A row ON a node has r = 0, so nothing is left to be misread; the exact (static) moment transfer is done here, in the blade frame, from the key-point
+    curve (cubic spline of the key points over the arc fraction, the parametrisation of ``l5_oneway_bd_parity.bin_rows``).  Force resultant, and moment about any point, are conserved.
+    """
+    from scipy.interpolate import CubicSpline
+
+    kp = np.asarray(kp, float)
+    arc = np.concatenate([[0.0], np.cumsum(np.linalg.norm(np.diff(kp, axis=0), axis=1))])
+    curve = CubicSpline(arc / arc[-1], kp)
+    eta_n = gll_eta(order)
+    rows = np.asarray(rows, float).reshape(-1, 7)
+    acc = {}
+    for r in rows:
+        j = int(np.argmin(np.abs(eta_n - r[0])))
+        lever = curve(r[0]) - curve(eta_n[j])
+        f = acc.setdefault(j, np.zeros(6))
+        f[:3] += r[1:4]
+        f[3:] += r[4:7] + np.cross(lever, r[1:4])
+    return np.array([[eta_n[j], *acc[j]] for j in sorted(acc)]) if acc else np.zeros((0, 7))
+
+
+SNAP = {"on": True}  # tools/l7m_frame.py switches it off to measure BeamDyn's own transfer at precone 0
+
+
+def _driver_table(lines):
+    """(first, last+1) line indices of the point-load table of a ``twist_p1.write_driver`` input and its NumPointLoads line."""
+    n = next(k for k, ln in enumerate(lines) if "NumPointLoads" in ln)
+    a = n + 3  # NumPointLoads, "eta Fx ...", "(-) (N) ...", then the rows
+    b = next(k for k in range(a, len(lines)) if lines[k].startswith("---"))
+    return n, a, b
+
+
+def set_root_orientation(driver, up_deg, order=None, kp=None):
+    """Rewrite a ``twist_p1.write_driver`` input for the blade root coned by ``up_deg``: ``RootOri = D``, ``GlbRotBladeT0 = True``, ``GlbPos = hub * D[2]``, and the point-load rows snapped
+    onto the GLL nodes of the element of order ``order`` (``snap_rows_to_nodes``; ``order``/``kp`` default to the case's ``bd_primary.dat`` next to the driver; ``SNAP['on']``).
+
+    The hub radius is read from the file (0 for a static case, 3.97 for the dynamic ones); at ``up_deg`` 0 the frame block is the unrotated one.  The single place every tool uses.
+    """
+    f = Path(driver)
     lines = f.read_text().splitlines()
     i = next(k for k, ln in enumerate(lines) if "GlbRotBladeT0" in ln)
-    D = blade_dcm(CFG["up"])
+    D = blade_dcm(up_deg)
     lines[i - 3:i] = ["  ".join(f"{v:.17g}" for v in D[r]) for r in range(3)]
-    lines[i] = "False   GlbRotBladeT0"
+    if LEGACY["on"]:
+        lines[i] = "False   GlbRotBladeT0"
+        f.write_text("\n".join(lines) + "\n")
+        return
+    lines[i] = "True   GlbRotBladeT0"
+    j = next(k for k, ln in enumerate(lines) if "GlbPos(3)" in ln)
+    hub = float(lines[j].split()[0])
+    for k, v in enumerate(hub * D[2]):
+        lines[j - 2 + k] = f"{v:.17g}   GlbPos({k + 1})"
+    n, a, b = _driver_table(lines)
+    if SNAP["on"] and b > a:
+        text = (f.parent / "bd_primary.dat").read_text()
+        if order is None:
+            order = int(re.search(r"^\s*(\d+)\s+order_elem\b", text, flags=re.M).group(1))
+        if kp is None:
+            kp = tp.read_keypoints(text)[:, :3]
+        rows = snap_rows_to_nodes(np.array([[float(v) for v in ln.split()] for ln in lines[a:b]]), kp, order)
+        lines[a:b] = [f"{r[0]:.12f} " + " ".join(f"{v:.8e}" for v in r[1:]) for r in rows]
+        lines[n] = f"{len(rows)}   NumPointLoads"
     f.write_text("\n".join(lines) + "\n")
+
+
+def _coned_write_driver(case, deck, dynamic, omega, rows, t_final, dt):
+    """``twist_p1.write_driver`` with the root orientation of ``CFG['up']`` (``set_root_orientation``); rows in the blade frame."""
+    _ORIG_WRITE_DRIVER(case, deck, dynamic, omega, rows, t_final, dt)
+    set_root_orientation(Path(case) / "bd_driver.inp", CFG["up"])
 
 
 def centrifugal_flap_moment(kp_bd, mu_s, up_deg, omega=OMEGA, hub=HUB):
@@ -121,7 +213,7 @@ def cone_effects(cases, a="up+4", b="up+0"):
     return out
 
 
-def run_one(work, name, up, rows_global):
+def run_one(work, name, up, rows_global):  # rows in the blade frame (name kept)
     """One BeamDyn dynamic run (QuasiStaticInit, first row) -> tip metrics and root channels."""
     import diagnose_radii_beamdyn as dmr
     import l5_oneway_bd_parity as p
@@ -169,7 +261,7 @@ def main():
             for s in args.scales:
                 r = rows.copy()
                 r[:, 1:] *= s
-                res[f"{name}_x{s:g}"], _ = run_one(args.work, f"{tag}_{name}_x{s:g}", up, rows_to_global(r, up))
+                res[f"{name}_x{s:g}"], _ = run_one(args.work, f"{tag}_{name}_x{s:g}", up, rows_to_driver(r, up))
         doc["cases"][tag] = res
     doc["cone_effect_up+4_minus_up+0"] = cone_effects(doc["cases"])
     st, _, M = tp.parse_blade(args.work / "up+4_noload" / "IEA-15-240-RWT_BeamDyn_blade.dat")

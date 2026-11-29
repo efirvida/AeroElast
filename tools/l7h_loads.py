@@ -60,7 +60,7 @@ if __name__ == "__main__":
 
 
 def global_frame():
-    """Integrated root force and moment of the rows in the GLOBAL frame the BD driver receives (x_g = rotor axis), up = +4 and 0."""
+    """Integrated root force and moment of the rows rotated by D^T, the (defective, T70 / L115) T55-T64 mapping, kept to reproduce the L106 numbers; since T70 the driver gets the blade-frame rows."""
     import l7c_cone_beamdyn as C
 
     d = json.loads((OUT / "rows_v2_v3.json").read_text())
@@ -70,7 +70,7 @@ def global_frame():
         D = C.blade_dcm(up)
         for tag in ("rows_v2", "rows_v3"):
             r = np.array(d[tag])
-            g = C.rows_to_global(r, up)
+            g = C.rows_rotated_by_cone_legacy(r, up)
             pos_b = np.column_stack([np.interp(r[:, 0] * arc[-1], arc, kp[:, a]) for a in range(3)]) - kp[0]
             pos_g = pos_b @ D  # blade-frame offsets -> global
             Mg = np.cross(pos_g, g[:, 1:4]) + g[:, 4:7]

@@ -1551,7 +1551,7 @@ it; T56/T57 use `sequana_cpu`/`sequana_cpu_bigmem`); outputs under `logs/l3v2/p7
 | T66 | S43 | worker: diagnose shell vs linearised BeamDyn tip edge +17-18 % and twist -20/-23 % (L106) | done (L110), remainders named | tools/l7k_*.py |
 | T67 | S47 | worker: flap->edge cross compliance shell vs BeamDyn, converged BeamDyn twist, remainders re-stated | done (L113); BD precone harness defect open | tools/l7l_*.py |
 | T68 | S44 | worker: re-anchor guard (c) to an independent S42 reference, NaN-twist test | done (L112) | see L112 |
-| T70 | S47 | worker: fix the BeamDyn driver load frame at precone != 0 (L113 ii), RED-first on a closed-form case, rerun the precone -4 BD rows and re-state T67 at precone -4 | pending | |
+| T70 | S47 | worker: fix the BeamDyn driver load frame at precone != 0 (L113 ii), RED-first on a closed-form case, rerun the precone -4 BD rows and re-state T67 at precone -4 | done (L115) | tools/l7c_cone_beamdyn.py, tools/l7m_*.py |
 | T69 | S46, S45 | worker: skin wall-length weights in production twist, RED-first, re-measure S35 + anchors | pending (after T68) | |
 - L93 (2026-11-27, **T55 block A**, worker mwzqceu9-4, rev 3289464, gmsh N20 AR 1 skin=mid (cache b2eef6e47cbe93c9,
   38485 nodes; production coupling mesh 33091 skin nodes, vertex subset), K+K_G+K_SP 7.56 rpm, gravity off, structure
@@ -1958,4 +1958,15 @@ it; T56/T57 use `sequana_cpu`/`sequana_cpu_bigmem`); outputs under `logs/l3v2/p7
   "mapping correct" is superseded for precone -4 twist. Needs a fix and a rerun before any precone -4 twist verdict.
   (iii) edge and flap remainders close with cause (section principal-axis orientation 3-5 deg beyond the deck pretwist
   at z 25-55, shell and solid agree to 3 % at z45) and sensitivity (-0.01 pp / +0.05 pp). T67 done (L113).
+- L115 (2026-11-29, **T70**, worker, frozen b8d9a5a, `tools/l7c_cone_beamdyn.py` + `l7h_/l7k_/l7l_` users, `tools/l7m_frame.py`, `logs/l3v2/p7m70/`; login node (sbatch blocked by AssocMaxSubmitJobLimit; 11763706 cancelled)). **S47, L113 (ii).**
+  BeamDyn 5.0 driver reads point loads as BLADE-frame components at any root orientation (run: single tip loads at up 4 raw == up 0; D^T rows leave a spurious 698 N flap force); T55-T67's rotation by D^T was an error, and
+  GlbRotBladeT0 False adds a spurious moment ~ rigid-rotation displacement x F to interior loads (edge force eta 0.65: twist -0.036 -> -0.573 deg), reduced to sin(cone) r F off-node with T0 True.  Fix (one helper,
+  `set_root_orientation`): blade-frame rows, GlbRotBladeT0 True, GlbPos = hub D[2], rows snapped onto GLL nodes with the blade-frame offset moment; the rated no-load state is bit-identical.  RED -> GREEN `l7m_frame.py`:
+  omega-0 up 4 vs up 0 prod rows 6.4e-2 -> 3e-7 (twist), CLOSED 6.25e-2 -> 1.14e-3 (same as up 0), 10 FAIL -> 0; `--legacy` rebuilds the old RED.  Converged BD (o32 r32) precone -4: lin 18.704 / 1.4046 / -2.834 (corr.),
+  nonlin 18.075 / 1.466 / -3.577 (T67 -2.37 / -3.32).  Partition precone -4 wf: flap -4.22 (R -0.56), edge +15.7 (R +21.9), twist eq G -11.7 (R -20.4; was -23.2 / -12.8), skin -10.1 (R -19.4), mn R -38; BEM sensitivity shell - BD lin
+  -1.8 / -3.5 pp torque (was -2.3 / -4.0), vs nonlin -0.1 / -1.8.  Earlier: L95 cone -4 vs 0 tip flap +2.4 -> +3.9 %, root moment +6.4 -> +7.2 % (full OpenFAST +3.7 / +7.5 %), centrifugal moment 4.34 unchanged; L104/L106 -1.77 -> -1.55 %
+  (precone 0 -1.56); L110 twist gap -33.5 -> -21.3 %.  Verdict S47: T70 met; edge/flap closed, twist declared at -20 % remainder in both precones.
+  Parent note (L115): every BeamDyn number at precone != 0 before this entry was produced with the defective mapping
+  (rows rotated by D^T, GlbRotBladeT0 False); the table above supersedes them. The precone -4 twist remainder
+  (-20 %) now matches precone 0 (-23 %), so the twist limitation is one finding at both cones. T70 done.
 
