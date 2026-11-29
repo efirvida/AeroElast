@@ -1547,8 +1547,8 @@ it; T56/T57 use `sequana_cpu`/`sequana_cpu_bigmem`); outputs under `logs/l3v2/p7
 | T62 | S40 | worker: load frame from the local undeformed tangent (cone + prebend), RED-first, re-measure S35 (c) and the coned shell vs BeamDyn | frame + conservation done (L104); BeamDyn re-measure unsettled -> T64 | see L104 |
 | T64 | S40 | worker: why BeamDyn moves -1.8 % tip flap under the S40 loads while the root moment moves 0.1 % (load mapping to BeamDyn suspected, rule 4) | done (L106): physical, mapping correct | tools in the T64 commit |
 | T63 | S41 | worker: ring grouping robust to the slope threshold and node order, read ring on it, RED-first, re-run S35 (a)/(b) both realisations | done (L105), committed with L107 | see L107 |
-| T65 | S42 | worker: tilt-aware section rotation estimator (z regressor), RED-first, re-measure S35 both realisations | pending | |
-| T66 | S43 | worker: diagnose shell vs linearised BeamDyn tip edge +17-18 % and twist -20/-23 % (L106) | pending | |
+| T65 | S42 | worker: tilt-aware section rotation estimator (z regressor), RED-first, re-measure S35 both realisations | in progress (L108): implemented uncommitted, 4 new guard reds to fix | |
+| T66 | S43 | worker: diagnose shell vs linearised BeamDyn tip edge +17-18 % and twist -20/-23 % (L106) | in progress (L108), frozen ac0622e snapshot | |
 - L93 (2026-11-27, **T55 block A**, worker mwzqceu9-4, rev 3289464, gmsh N20 AR 1 skin=mid (cache b2eef6e47cbe93c9,
   38485 nodes; production coupling mesh 33091 skin nodes, vertex subset), K+K_G+K_SP 7.56 rpm, gravity off, structure
   without precone; SLURM 11761787 base / 11761788 V1, `logs/l3v2/p7a/`). Production load F = (99.16, 836.90) kN/blade.
@@ -1841,3 +1841,23 @@ it; T56/T57 use `sequana_cpu`/`sequana_cpu_bigmem`); outputs under `logs/l3v2/p7
   +18.4 / +17.1 %, tip twist -20 / -23 %, flap -3.5 / -3.2 %, precone 0 / -4): which part is stiffness (S-1 EI_edge /
   GJ, L94), load application (moment point, edge-load offset / AC arm, Mp about the global span), or the linearisation
   (K_G/K_SP vs BeamDyn's centrifugal state); numbers, not a fix. L5 reports both the linear and the nonlinear reference.
+
+- L108 (2026-11-29, user: "vamos a intentar cerrar todo hasta llegar a L5"; parent reconciliation of the 2026-11-28
+  working tree). T65 is implemented but uncommitted: `ring_section_rotation(..., bending=)` subtracts a GIVEN bending
+  rotation `theta_perp x (X - Xc)` before the affine fit, the bending taken from the strip centroid line
+  (`span_bending_rotations`, `BEMFSIParticipant._ring_bending_rotation`); the literal S42 per-ring z regressor was
+  rejected as ill-posed (plain 4-regressor variant `logs/l3v2/p7j/after_plain_z`: tip twist -4.01 deg). Design deviation
+  from the S42 wording, intent kept. Evidence (`logs/l3v2/p7j/`, before = HEAD ac0622e snapshot, after = tree, N20 AR 1,
+  cache b2eef6e47cbe93c9): `tests/software/test_ring_rotation_tilt.py` 14 passed (login, 48 s);
+  `test_section_rotation_bending_leak.py` red before (ex, ey) -> green after. S35 (compare.out): min-norm tip twist
+  -3.515 -> -3.456 deg, rms(shell - BeamDyn) z >= 90 0.632 -> 0.452 deg, torque/thrust deformed-vs-rigid -3.119/-7.629
+  -> -3.069/-7.439 %; wall-flow tip -2.926 -> -2.870 deg, rms 0.503 -> 0.380 deg, -4.056/-9.102 -> -4.015/-8.920 %;
+  flap/edge unchanged. NEW reds after vs before (g3, 11762240 vs 11762237): `test_coupling_diagnostics::
+  test_the_twist_counters_do_not_change_the_twist_values` (LinAlgError: SVD did not converge in lstsq),
+  `test_torque_sense_vs_openfast::test_nose_up_rotation_lowers_theta[default|production]` (rigid rotation recovered up
+  to 0.91 % off, rtol 1e-3, outboard indices), `test_bem_fsi_deformed_geometry::
+  test_elastic_twist_matches_the_nodal_section_rotation`. g1: `test_v2_s7_global_torsion_ratio_within_band` red after
+  (11762252) and red in the separate before run 11762253, not in g1 before 11762211 -> provenance unsettled. T65 does
+  not close until the new reds are fixed (no test weakened) and S35 re-measured on the final code. T66 opens in
+  parallel on a frozen ac0622e snapshot so the T65 edits cannot move its numbers.
+

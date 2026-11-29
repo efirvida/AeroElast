@@ -566,6 +566,17 @@ below is trusted against its independent reference or declared with cause and to
   Reading: the solid's torsion carries an end (warping-restraint) stiffening that decays slowly with L; the solid
   GJ at z45 cannot arbitrate torsion until its limit is pinned (longer segment or free-warping ends). The T9
   coupling question (edge +11-13 %) is answered on the converged quantities: fe/ff -0.0615 at z45.
+- L45 (2026-11-29) Parent, reconciliation. Since L44 the step-4 work runs in odd/tasks/l3-v2-closure.md (phase 7,
+  S35 "block A, defines L5"; Log L93-L108; tasks T55-T66 there, whose IDs are independent of this file's). Mapping of the
+  open rows here: T1 and T3 are superseded as written by the production-load BeamDyn comparisons there (T55 L93, T57
+  L95, T64 L106; S-5 csv loads are rigid-blade loads, L95b); the open part is S43/T66 there (shell vs linearised and
+  nonlinear BeamDyn, both reported). T4 is S42/T65 there for the bending leak; the S8 weights decision stays open. T5
+  includes T58 there. T9: L44 settled the coupling on converged quantities; the edge/twist part continues as S43/T66.
+  T10/T11/T13: the pretwist-sign fix is committed (L14) and the v2 L3 rows were re-measured on the fixed blade in the
+  L3 v2 closure (thesis plan L10); no explicit closure note exists here, so they close with T5's verdict table.
+  T17: implemented and passing; owed the known-red re-record and the L40 cleanup. This file's Tasks table is not
+  re-statused until those verdicts exist.
+
 ## Handoff (2026-11-16 night, end of session)
 Resume: this file to `## Log`, then L31-L40; one narrow mem_search "T17 K_G rebuild prestress".
 State: branch feat/windio2-support = local main = HEAD (origin/main still at 5acbbd8; push blocked by RDD, see L40).
