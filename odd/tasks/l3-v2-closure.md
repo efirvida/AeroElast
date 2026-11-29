@@ -1978,6 +1978,15 @@ it; T56/T57 use `sequana_cpu`/`sequana_cpu_bigmem`); outputs under `logs/l3v2/p7
   that moves outboard twist by up to 0.8 deg and rated torque by ~1 pp means the outboard rings are far from rigid
   (section distortion); under S48 that sensitivity is itself a finding T71 must justify physically (mesh independence,
   aerodynamic meaning of the read), not a number to accept. S46 met; S42, S44 still met.
+- L114b (2026-11-29, parent) T69 checks on 546acf7: independent verify mx2hfuc4-b PASS on all five items
+  (skin_wall_edges bit-identical to the old definition on meshes with and without webs, 66 210 / 78 134 edges; weights
+  sum to wall length, cache keyed per ring; the centroid choice is inert for the fit (constant column), ~1e-17; closed
+  form re-derived, non-tautological; only equal-weight path left is tools/l7a_common.tangent_twist). Advisories: for a
+  distorted ring the bending slope uses node-density centroids while the fit is arc-weighted (unmeasured, second order);
+  outboard rings are strongly clustered (min/median segment 3 mm / 88 mm at strips 47-49, weight/mean 0.42-1.36), so the
+  0.5-0.8 deg move is plausible from non-affine ring distortion, and the strips 48-50 jump is tip-region
+  ill-conditioning of the read -> T71 under S48. Native review review-8b0e4d0ac35c79ca approved (one advisory: g3 not
+  re-run after the DEBUG change) -> g3 re-run on 546acf7, SLURM 11763773.
 - L115 (2026-11-29, **T70**, worker, frozen b8d9a5a, `tools/l7c_cone_beamdyn.py` + `l7h_/l7k_/l7l_` users, `tools/l7m_frame.py`, `logs/l3v2/p7m70/`; login node (sbatch blocked by AssocMaxSubmitJobLimit; 11763706 cancelled)). **S47, L113 (ii).**
   BeamDyn 5.0 driver reads point loads as BLADE-frame components at any root orientation (run: single tip loads at up 4 raw == up 0; D^T rows leave a spurious 698 N flap force); T55-T67's rotation by D^T was an error, and
   GlbRotBladeT0 False adds a spurious moment ~ rigid-rotation displacement x F to interior loads (edge force eta 0.65: twist -0.036 -> -0.573 deg), reduced to sin(cone) r F off-node with T0 True.  Fix (one helper,
