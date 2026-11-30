@@ -902,6 +902,36 @@ groups:
     source_files:
       - tests/validation/element/test_material_suite.py
       - tests/validation/element/test_production_span_frame.py
+    # Declared 2026-11-30 (T78, S53 c) after `regression --group 28` at 55ca7971 (SLURM 11764274):
+    # the 18 tests no row claims were reported `unclaimed`. Each is a property of our own
+    # matrices, a sign or ordering guard, or a self-consistency check; none has an independent
+    # reference quantity.
+    non_validation_tests:
+      - tests:
+          - test_symmetric_b_is_zero
+          - test_quasi_iso_b_is_zero
+          - test_symmetric_b_zero_exact
+          - test_qbar_45_symmetry
+          - test_cs_positive_definite
+          - test_k_positive_definite
+          - test_k_symmetric
+        reason: >-
+          Identities of our own matrices (B = 0 for a symmetric stack, Qbar symmetry at 45 degrees,
+          positive definiteness and symmetry of Cs and K): no reference quantity.
+      - tests:
+          - test_asymmetric_b_nonzero
+          - test_asymmetric_b11_sign
+          - test_bending_produces_extension_mitc4comp
+          - test_symmetric_no_coupling_under_axial
+          - test_mitc4comp_ply45_out_of_plane
+        reason: >-
+          Sign, non-zero and ordering guards (B11 < 0, Uz < 0, no spurious coupling, [0] > [45] > [90]):
+          direction and inequality asserts, which the site criterion does not read.
+      - tests:
+          - test_n_iso_plies_equal_one_ply_of_the_same_material
+        reason: >-
+          Four plies of h/4 against one ply of h through the same production composite path
+          (kind self, 1 %): a consistency of our own assembly, no independent reference.
 
     provenance_note: >-
       The material suite: a cantilever deflection or displacement against the
@@ -912,6 +942,14 @@ groups:
       are module constants now, each with its own reason kept beside it, because
       the extractor resolves a bound named at module scope and not one a class
       carries.
+      UNMAPPED (declared 2026-11-30, T78, S53 c; measured by `regression --group 28` at 55ca7971, SLURM
+      11764274, 25 same, 12 unmapped, 0 changed). The 12 rows of `test_production_span_frame.py` (tri and
+      quad of six tests) call `assert_relative_error`, which prints nothing, and the file has no print of
+      its own, so `regression` reads 0 printed residuals for 1 asserted comparison per row and reports
+      `unmapped`. Their `measured` blocks are the hand-stamped ones of 7d20c81 (2026-10-22, from
+      logs/check/l3-span-frame-7d20c81.log, no digest) and stay as they are. Mapping them needs a test-side
+      print (or `assert_residual_below`), which is outside the store's surfaces; the cause is the test,
+      not the row.
 
   - id: "29"
     title: >-
@@ -920,6 +958,48 @@ groups:
     slug: rotor_inertial
     source_files:
       - tests/validation/rotor/test_rotor_inertial.py
+    # Declared 2026-11-30 (T78, S53 c) after `regression --group 29` at 55ca7971 (SLURM 11764274): the
+    # 27 tests no row claims were reported `unclaimed`; the provenance note below already classifies them.
+    non_validation_tests:
+      - tests:
+          - test_rotation_matrix_identity_at_zero
+          - test_rotation_matrix_orthogonality
+          - test_rotation_matrix_determinant
+          - test_z_axis_90_degree_rotation
+          - test_round_trip_transformation
+          - test_round_trip_batch_transformation
+          - test_force_transformation
+          - test_displacement_transformation
+          - test_axis_normalization
+          - test_zero_axis_raises_error
+          - test_arbitrary_axis_orthogonality
+          - test_displacement_consistency_over_rotation
+        reason: >-
+          Properties of our own CoordinateTransforms (orthogonality, determinant, round trip,
+          magnitude preserved, input validation): identities, no reference quantity.
+      - tests:
+          - test_centrifugal_force_direction
+          - test_centrifugal_force_zero_omega
+          - test_coriolis_force_perpendicular
+          - test_coriolis_force_zero_omega
+          - test_euler_force_zero_alpha
+          - test_selective_inertial_forces
+        reason: >-
+          Direction, zero-input and component-selection guards of the inertial forces; no quantity
+          is compared against a closed form.
+      - tests:
+          - test_constant_omega
+          - test_constant_omega_repr
+          - test_table_omega_interpolation
+          - test_table_omega_extrapolation
+          - test_table_omega_alpha_computation
+          - test_table_omega_validation
+          - test_function_omega
+          - test_function_omega_numerical_alpha
+          - test_function_omega_initial_omega
+        reason: >-
+          OmegaProvider arithmetic against its own constants and input validation: software, not a
+          comparison against a reference.
     provenance_note: >-
       Unit tests for the co-rotational rotor utilities. The physics is the three
       inertial force laws: the centrifugal magnitude against m omega^2 r, twice;
@@ -929,6 +1009,14 @@ groups:
       is software: the transform properties, the zero components of a principal
       axis node, and the OmegaProvider arithmetic against its own constants,
       which the site criterion does not read.
+      UNMAPPED (declared 2026-11-30, T78, S53 c; `regression --group 29` at 55ca7971, SLURM 11764274: 2 same,
+      3 unmapped, 0 changed). Three rows cannot pair prints with comparisons one to one: the centrifugal
+      magnitude and the Euler direction rows print 3 residuals for 1 comparison (the assert runs once per
+      node of a computed `zip`, which the extractor emits once, `dynamic_multiplicity`); the off-axis row
+      prints 1 residual for 2 asserted comparisons (the direction assert is an `atol` in a dimensionless
+      unit that the pattern's `bound` does not read). Their `measured` blocks stay `not_measured`. The fix is
+      a stated per-node multiplicity in the test or a pattern for the direction print, both outside the
+      store's surfaces; guessing a pairing is what `unmapped` exists to refuse.
 
   - id: "30"
     title: >-
@@ -1387,15 +1475,25 @@ groups:
     title: V-03 integrated blade mass against the BeamDyn v1.1 deck integral
     slug: blade_total_mass
     reference_kind: code
+    # Restated 2026-11-30 (T78, S53 c): the v1 names test_tip_edgewise_deflection_in_range and
+    # test_root_reaction_balances_weight no longer exist (renamed at afd27591, S11), so their
+    # declaration matched nothing and the two real tests were unclaimed.
     non_validation_tests:
       - tests:
-          - test_tip_edgewise_deflection_in_range
-          - test_root_reaction_balances_weight
+          - test_tip_edgewise_deflection_consistent_with_s2_lc1
+        reason: >-
+          Printed consistency check of the argmax-z tip node against the BeamDyn LC1 value; it
+          asserts nothing. The asserted gravity comparison is S-2 LC1 on the tip-ring mean.
+      - tests:
+          - test_root_reaction_equilibrium_self_check
+        reason: >-
+          Equilibrium self-check (2 %): root reaction against the weight of the same assembled
+          M, so both sides share one mass matrix. It catches an assembly or BC error, not a
+          mass error, and has no independent reference.
+      - tests:
           - test_deflection_direction_downward
         reason: >-
-          These are an order-of-magnitude bound, internal equilibrium check
-          and sign guard; none measures the blade against an independent
-          quantitative physical reference.
+          Sign guard (tip edgewise uy < 0); it has no reference quantity.
     provenance_note: >-
       Repointed 2026-11-23 (L-S85, odd/tasks/gmsh-official-mesher.md) to the windIO v2 + gmsh twin
       `tests/validation/blade/v2/test_v2_iea15mw_v03_static_gravity.py`: the v1 test file was deleted at
@@ -1866,6 +1964,15 @@ groups:
       tests/support/v2_fidelity.py, an analytical (definition) reference; the tolerances were fixed before the first
       number. IEA-3.4 uses 0.1 m, which is NOT certified (one outlier at 0.07 of unknown cause). The 5 % ceiling does not
       apply: these are input-fidelity bounds of 0.5 % and 1 %, not physical residuals.
+      DECLARED NOT MEASURED BY `regression` (T78, S53 c, 2026-11-30): the group has no residual pattern and cannot have one
+      without a test-side change (L-S87): the total-mass print carries no bound, the per-material assert prints one line per
+      material for a single comparison, and the fraction of skin elements is printed inside the first line. The comparisons
+      stay not_measured. The tests were run directly at 55ca7971 (SLURM 11764307, `pytest -s`, 6 passed in 18 min, log
+      logs/l3v2/p7v78/g72_pytest.out) and the observed values sit in each row's notes: skin mass +0.007 % (IEA-15, h 0.25),
+      -0.001 % (IEA-22, h 0.177), -0.001 % (IEA-3.4, h 0.1), against the 0.5 % bound; per material <= 0.012 %; elements with
+      more than 5 % areal-mass deviation 0.41 / 0.08 / 0.03 % against 1 %; the quality gate passes on the three blades.
+      Mesh: the element-size meshes named in the rows (certified sizes, IEA-3.4 not certified), because the quantity is the
+      mesher's input fidelity and not a structural response.
 
   - id: '73'
     title: >-

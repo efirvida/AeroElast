@@ -69,7 +69,7 @@ rows:
     expected: 1.4809
   flags: []
   notes: 'Repointed (L-S85, odd/tasks/gmsh-official-mesher.md) from the v1 test tests/test_iea15mw_s4_rotating_modal.py::test_s4_rotating_modal_vs_openfast[0.0], deleted at c70247c, to its windIO v2 + gmsh twin. measured = not_measured: the v1 values live in history only, they came from another test on another mesh. Reference, tolerance and band unchanged. Re-measure with `tools/validation_matrix.py regression --group 40`. Earlier note: Judged against BeamDyn p20 (K8) at 4d64ea8, es 0.25, mid-surface; ElastoDyn printed as comparison only. Parked es 0.125 (SLURM 11619955) moves each family <= 0.14 pp (K7.2), all within 5 % of BeamDyn. Rated 1E is judged in the rated row against the BeamDyn driver (K10). Verdicts in contract.yaml. Re-measured 2026-11-27 (L92 S36 a, SLURM 11761773, gmsh chord-scaled N20 AR 1, V2_BLADE_CHORD_DIVISIONS=20, HEAD 3289464): the moves against the stored values (run 590ee3c, es 0.25) are the cause ''mesh es 0.25 -> N20 (rule 9)'' and the reworded test print; full
-    print in logs/l3v2/p7b/s4_pytest.out.'
+    print in logs/l3v2/p7b/s4_pytest.out. Re-read at 55ca7971 (T78, S53 c; SLURM 11764275, regression --group 40, no --write): the three comparisons are same (printed digests identical to the 3289464 measurement). Mesh: gmsh chord-scaled N20 AR 1, official windIO v2 yaml. The contract.yaml verdict was restated from these rows on 2026-11-30.'
   history:
   - rev: d5d0fd2
     note: 'v1 measurement, NOT the current one (L-S85): taken on tests/test_iea15mw_s4_rotating_modal.py::test_s4_rotating_modal_vs_openfast[0.0] (deleted at c70247c, NuMAD mesh es 0.25 mid-surface), comparison ''First flap frequency'': raw 0.023348, margin 2.3348 %, 2026-10-24. S-4 parked 1F: 0.518922 Hz vs OpenFAST v5.0.0 BeamDyn p20 (official v1.1 deck) 0.507083 (error +2.3348 %, bound 5 %) PASS; blade input audit T9 tree, es 0.25, skin on mid-surface; SLURM 11623360 (logs/check/restamp-d5d0fd2/pytest-s4.log, capture-s4.pkl) at d5d0fd2. es 0.125 and the ElastoDyn comparison are not re-measured here.'
@@ -119,13 +119,8 @@ rows:
       justified: true
       justification: 'Maintainer rule 2026-10-16: every L3 tolerance <= 5 %. Pass/fail is decided against OpenFAST v5 BeamDyn single member p20 on the official v1.1 deck (K8.2: the model that uses the whole deck defines the structure aeroelast must reproduce); ElastoDyn MBC3 is printed as a comparison, not a criterion (maintainer 2026-10-20). The two decks disagree by 6-8 % on this blade (recorded finding about the references).'
     measured:
-      status: measured
-      run: '3289464'
-      date: '2026-11-27'
-      raw: 1.50606
-      margin_pct: 0.1325
-      text: 'S-4 v2 rated 2nd flap vs BeamDyn vs OpenFAST v5.0.0 BeamDyn p20 (official v1.1 deck) rated at 7.56 rpm 2nd flap, Hz: 1.50606 vs 1.50806 (error: 0.1325%, bound: 5.0000%)'
-      digest: 29618a65e284d491
+      status: not_measured
+      margin_pct: null
     expected: 0.699413
   - label: Second flap frequency
     asserted: true
@@ -140,17 +135,17 @@ rows:
       justification: 'Maintainer rule 2026-10-16: every L3 tolerance <= 5 %. Pass/fail is decided against OpenFAST v5 BeamDyn single member p20 on the official v1.1 deck (K8.2: the model that uses the whole deck defines the structure aeroelast must reproduce); ElastoDyn MBC3 is printed as a comparison, not a criterion (maintainer 2026-10-20). The two decks disagree by 6-8 % on this blade (recorded finding about the references).'
     measured:
       status: measured
-      run: 590ee3c
-      date: '2026-11-23'
-      raw: 1.50711
-      margin_pct: 0.0626
-      text: 'S-4 v2 rated 2F vs OpenFAST v5.0.0 BeamDyn p20 (official v1.1 deck) rated second flap at 7.56 rpm, Hz: 1.50711 vs 1.50806 (error: 0.0626%, bound: 5.0000%)'
-      digest: a2e4c8c6f783d516
+      run: '3289464'
+      date: '2026-11-27'
+      raw: 1.50606
+      margin_pct: 0.1325
+      text: 'S-4 v2 rated 2nd flap vs BeamDyn vs OpenFAST v5.0.0 BeamDyn p20 (official v1.1 deck) rated at 7.56 rpm 2nd flap, Hz: 1.50606 vs 1.50806 (error: 0.1325%, bound: 5.0000%)'
+      digest: 29618a65e284d491
     expected: 1.508057
   flags:
   - info_only
   notes: 'Repointed (L-S85, odd/tasks/gmsh-official-mesher.md) from the v1 test tests/test_iea15mw_s4_rotating_modal.py::test_s4_rotating_modal_vs_openfast[7.56], deleted at c70247c, to its windIO v2 + gmsh twin. measured = not_measured: the v1 values live in history only, they came from another test on another mesh. Reference, tolerance and band unchanged. Re-measure with `tools/validation_matrix.py regression --group 40`. Earlier note: Judged against BeamDyn p20 (K8) at 4d64ea8, es 0.25, mid-surface; ElastoDyn printed as comparison only. Parked es 0.125 (SLURM 11619955) moves each family <= 0.14 pp (K7.2), all within 5 % of BeamDyn. Rated 1E is asserted against the OpenFAST v5.0.0 BeamDyn driver (dynamic, p20, hub 0; K10, odd/tasks/validation-l3-b3-audit.md, B3-2.2 K10.3-K10.5 RESULT) at 2eab2c6, +0.121 % es 0.25, +0.204 % es 0.125; the MBC3 rated 1E stays inadmissible (T1/T7 artefact). Verdicts in contract.yaml. Re-measured 2026-11-27 (L92 S36 a, SLURM 11761773, gmsh chord-scaled N20
-    AR 1, HEAD 3289464): the moves against the stored values (run 590ee3c, es 0.25) are the cause ''mesh es 0.25 -> N20 (rule 9)'' and the reworded test print. The rated 1E comparison is info_only since the same session: the test prints it and never asserts it (_PRINTED_ONLY, audit :999), so it carries no measurement; its printed value is in logs/l3v2/p7b/s4_pytest.out.'
+    AR 1, HEAD 3289464): the moves against the stored values (run 590ee3c, es 0.25) are the cause ''mesh es 0.25 -> N20 (rule 9)'' and the reworded test print. The rated 1E comparison is info_only since the same session: the test prints it and never asserts it (_PRINTED_ONLY, audit :999), so it carries no measurement; its printed value is in logs/l3v2/p7b/s4_pytest.out. Restated 2026-11-30 (T78, S53 c): the 3289464 write (SLURM 11761773) put the N20 2F measurement (0.1325 %) on the 1E comparison and left the es 0.25 2F block (run 590ee3c, 0.0626 %) under 2F, because write_measurement (tools/validation_matrix.py) indexes the row comparisons with the index among the ASSERTED comparisons only. The block was moved to 2F by hand (digest 29618a65e284d491, unchanged) and 1E is not_measured, as stated above. Re-read at 55ca7971 (SLURM 11764275, regression --group 40, no --write): rated 1F same, rated 2F same with the moved block. Do not run --write on this group until write_measurement is fixed: it would repeat the shift. The contract.yaml verdict was restated from these rows on 2026-11-30.'
   history:
   - rev: d5d0fd2
     note: 'v1 measurement, NOT the current one (L-S85): taken on tests/test_iea15mw_s4_rotating_modal.py::test_s4_rotating_modal_vs_openfast[7.56] (deleted at c70247c, NuMAD mesh es 0.25 mid-surface), comparison ''First flap frequency'': raw 0.018451, margin 1.8451 %, 2026-10-24. S-4 rated first flap (7.56 rpm): 0.541819 Hz vs OpenFAST v5.0.0 BeamDyn p20 (official v1.1 deck) 0.532003 (error +1.8451 %, bound 5 %) PASS; blade input audit T9 tree, es 0.25, skin on mid-surface; SLURM 11623360 (logs/check/restamp-d5d0fd2/pytest-s4.log, capture-s4.pkl) at d5d0fd2. es 0.125 and the ElastoDyn comparison are not re-measured here.'

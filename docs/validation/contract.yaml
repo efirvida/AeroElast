@@ -2365,67 +2365,83 @@ verdicts:
   - target: blade_rotating_modes.s4_parked_openfast_modes
     class: physics
     verdict: trusted
-    audited_rev: 64976d8
+    audited_rev: 55ca7971
     files:
       - tools/run_s4_rotating_modal.py
       - tests/IEA15MW/reference/upstream/IEA-15-240-RWT.yaml
     arbiters:
       - {kind: reference_model, label: "OpenFAST v5.0.0 BeamDyn p20, official v1.1 deck"}
     note: >-
-      L3 store pass 1 (2026-10-27, SLURM 11625458, logs/check/l3/store-pass1/pyt-s4.txt) at es 0.25 vs
-      BeamDyn p20: 1F 0.518922 vs 0.507083 Hz +2.33 %, 1E 0.697231 vs 0.693376 Hz +0.56 %, 2F 1.483824
-      vs 1.480900 Hz +0.20 %; every value at least 2.6 pp inside the ceiling (K3c), no es 0.125 needed.
-      Moves since ed4acfe (input audit T9 tree): 1F -1.09, 1E +0.36, 2F -1.60 pp. ElastoDyn MBC3
-      (comparison): -4.61 / -5.65 / -7.84 %. Earlier record: judged against OpenFAST v5.0.0 BeamDyn p20 on the official deck, which arbitrates blade
-      frequencies (K8.2); ElastoDyn MBC3 is printed as a comparison only. Per family vs BeamDyn at es
-      0.25 / 0.125: 1F +3.42 / +3.31 %, 1E +0.20 / +0.29 %, 2F +1.80 / +1.66 %; every move is <= 0.14
-      pp (K7.2) and every value is inside 5 % (K7.3). ElastoDyn disagrees with BeamDyn by 6-8 % on
-      this blade (recorded finding about the references, not an aeroelast defect). Honesty note: the
-      arbiter was chosen after the numbers (K8).
-      Restamped 2026-10-28 at 64976d8 (session 19): re-measured at es 0.25 after the additive box-kinematics / S-2 station commits (60d2b34, 4e27c8d, defaults unchanged); value identical to the verdict above (logs/check/l3/close/, logs/check/l3/t15/).
+      Restated 2026-11-30 (T78, S53 c) from the row's current measurement; the es 0.25 verdict of L3 store pass 1 and the
+      v1 test (deleted at c70247c) are superseded. Test: tests/validation/blade/v2/test_v2_iea15mw_s4_rotating_modal.py::
+      test_v2_s4_parked_modal_vs_openfast on the official windIO v2 yaml, gmsh chord-scaled N20 AR 1
+      (V2_BLADE_CHORD_DIVISIONS=20, rule 9), K + K_G + K_SP formulation, shell root clamped at the rotation axis (hub 0).
+      Parked frequencies vs OpenFAST v5.0.0 BeamDyn p20 on the official v1.1 deck, all inside the 5 % ceiling:
+      1F 0.518182 vs 0.507083 Hz +2.19 %, 1E 0.684404 vs 0.693376 Hz -1.29 %, 2F 1.48066 vs 1.4809 Hz -0.02 % (margins to
+      the band 2.81 / 3.71 / 4.98 pp). Measured at 3289464 (SLURM 11761773); re-read at 55ca7971 (SLURM 11764275,
+      `regression --group 40`, no write): the printed digests are identical, `same`. OpenFAST ElastoDyn MBC3 is printed,
+      not asserted (S12): the shell sits below it (parked 1E -7.39 %, L26; rated -4.49 to -8.01 %), because ElastoDyn is an assumed-modes
+      reduction that is 6.5-8.7 % above BeamDyn on this blade (a property of that reference). Known and sized
+      configuration mismatch against the MBC3 reference: hub radius 3.97 m and precone -4 deg are not in the shell; hub
+      3.97 vs 0 moves 1F +0.214 %, 1E +0.121 %, 2F +0.077 % (K10.4). Mesh convergence of these frequencies: the
+      element-size series converged (es 0.25 vs 0.125 <= 0.14 pp per family, K7.2), but NO N15/N30 run of this file exists
+      (S7 planned N15/N20 for the modal channels and L26 ran N20 only): on the chord-scaled series the frequencies are
+      reported on N20 alone and the mode classifier was calibrated on es 0.25. Open for the maintainer under rule 9; the
+      verdict is kept at the band decision of pass 1 because the largest residual (2.19 %) is 2.8 pp inside the ceiling.
+      Superseded record: es 0.25 NuMAD mesh, 1F +2.33 %, 1E +0.56 %, 2F +0.20 % (SLURM 11625458).
   - target: blade_rotating_modes.s4_rated_openfast_modes
     class: physics
     verdict: trusted
-    audited_rev: 64976d8
+    audited_rev: 55ca7971
     files:
       - tools/run_s4_rotating_modal.py
-      - tools/bd_rotating_freevib.py
       - tests/IEA15MW/reference/upstream/IEA-15-240-RWT.yaml
     arbiters:
       - {kind: reference_model, label: "OpenFAST v5.0.0 BeamDyn p20, official v1.1 deck"}
-      - {kind: reference_model, label: "OpenFAST v5.0.0 BeamDyn driver, dynamic, p20, official v1.1 deck, hub 0 (rated 1E)"}
     note: >-
-      L3 store pass 1 (2026-10-27, SLURM 11625458) at 7.56 rpm, es 0.25: 1F 0.541819 vs 0.532003 Hz
-      +1.85 % (BeamDyn p20 MBC3), 1E 0.702508 vs 0.699413 Hz +0.44 % (BeamDyn driver), 2F 1.508960 vs
-      1.508057 Hz +0.06 % (MBC3); all >= 3.1 pp inside (K3c). Centrifugal shift parked -> rated, ours
-      vs BeamDyn: 1F +0.02290 vs +0.02492 Hz (-8.1 % of the shift), 1E +0.00528 vs +0.00604 Hz
-      (-12.6 %), 2F +0.02514 vs +0.02716 Hz (-7.4 %); the MBC3 1F/2F carry HubRad 3.97 m (K10.4, worth
-      +0.21 / +0.08 % of frequency, about half of the 1F shift deficit). No row asserts the shift yet
-      (gap rotating_modal_shift). Earlier record: 7.56 rpm vs BeamDyn p20 MBC3: 1F +2.83 %, 2F +1.62 % at es 0.25 (K8.2), reproduced at 2eab2c6
-      (SLURM 11621312). Rated 1E vs the BeamDyn driver (dynamic free vibration, K10): +0.121 % es 0.25,
-      +0.204 % es 0.125 (SLURM 11621097), move 0.08 pp <= 1 pp -> trusted (K10.5). The driver passes
-      the K10.2 gate (uniform and box beams: parked <= 0.01 %, Southwell K <= 2.8 %) and K10.3 on this
-      blade (parked vs MBC3 <= 0.024 %, p15->p20 +0.116 %, dt->dt/2 +0.004 %, half load -0.005 %). The
-      MBC3 rated 1E stays inadmissible (linearization artefact, beamdyn-arbiter-midsurface T1/T7).
-      K10.4 finding: the shell rotates about the blade root (hub 0); the MBC3 1F/2F carry HubRad 3.97 m,
-      worth +0.21 / +0.08 % in the driver, small against the bound. ElastoDyn 1E -6.14 % (comparison).
-      Restamped 2026-10-28 at 64976d8 (session 19): re-measured at es 0.25 after the additive box-kinematics / S-2 station commits (60d2b34, 4e27c8d, defaults unchanged); value identical to the verdict above (logs/check/l3/close/, logs/check/l3/t15/).
+      Restated 2026-11-30 (T78, S53 c) from the row's current measurement; the es 0.25 verdict of L3 store pass 1 is
+      superseded. Test: tests/validation/blade/v2/test_v2_iea15mw_s4_rotating_modal.py::test_v2_s4_rated_modal_vs_openfast
+      at 7.56 rpm, official windIO v2 yaml, gmsh chord-scaled N20 AR 1 (rule 9), hub 0. Asserted vs OpenFAST v5.0.0 BeamDyn
+      p20 MBC3 on the official v1.1 deck: 1F 0.541152 vs 0.532003 Hz +1.72 % (3.28 pp inside the band), 2F 1.50606 vs 1.50806
+      Hz -0.13 % (4.87 pp inside). The rated 1E is NOT asserted: the test prints it against the BeamDyn driver (-1.38 %)
+      and the row carries it as info_only, because the audit (validation-l3-b3-audit.md:999) calls the rated BeamDyn
+      in-plane frequency an artefact; it therefore no longer arbitrates and the driver arbiter of pass 1 is dropped, and
+      the contract has no asserted rated-edgewise comparison (printed: -1.38 % vs the BeamDyn driver, ElastoDyn -7.55 %).
+      Measured at 3289464 (SLURM 11761773); re-read at 55ca7971 (SLURM 11764275, no write): rated 1F `same`, rated 2F
+      `same` once its block (run 3289464, 0.1325 %) is on the 2F comparison, where it belonged: the 3289464 write had put
+      it on the 1E comparison and left the es 0.25 2F block (590ee3c, 0.0626 %), a defect of `write_measurement` that
+      indexes the row's comparisons with the index among the asserted ones (tools/validation_matrix.py, reported, not
+      fixed here). ElastoDyn MBC3 printed only (rated 1F -4.49 %, 1E -7.55 %, 2F -8.01 %, L26). Same hub-radius
+      mismatch and same mesh-convergence gap as the parked verdict (no N15/N30 modal run on the chord-scaled series; the
+      es 0.25 / 0.125 series moved each family <= 0.14 pp). Superseded record: es 0.25, 1F +1.85 %, 2F +0.06 %, 1E
+      +0.44 % vs the BeamDyn driver (SLURM 11625458).
+
   - target: blade_total_mass.v03_assembled_mass_vs_tabular
     class: physics
     verdict: trusted
-    audited_rev: 64976d8
+    audited_rev: 55ca7971
     files:
       - tests/IEA15MW/reference/upstream/IEA-15-240-RWT.yaml
+      - tests/IEA15MW/reference/IEA-15-240-RWT_BeamDyn_blade.dat
+      - tools/beam_reference.py
     arbiters:
-      - {kind: published_numerical, label: "IEA-15-240-RWT tabular xlsx declared blade mass, 67,921 kg"}
+      - {kind: reference_model, label: "OpenFAST v5.0.0 BeamDyn summary mass of the official v1.1 deck (66,934.6 kg at p60), matched by the deck integral 66,996.9 kg within 0.093 %"}
     note: >-
-      L3 store pass 1 (2026-10-27, SLURM 11625459, logs/check/l3/store-pass1/pyt-mass.txt): assembled
-      mass 67,150.0 kg vs 67,921 kg: -1.14 %, 3.86 pp inside the ceiling (K3c); +468 kg since 9f72c6b
-      (input audit T9 tree). The xlsx is not the BeamDyn deck, so the reference_model decision (L12 (1))
-      does not reach it. Earlier record: 66,682.346 kg, -1.82 %. Single
-      published numerical arbiter (deck integrals of the same pipeline are not independent of it): the
-      contract reports it unarbitrated (level open).
-      Restamped 2026-10-28 at 64976d8 (session 19): re-measured at es 0.25 after the additive box-kinematics / S-2 station commits (60d2b34, 4e27c8d, defaults unchanged); value identical to the verdict above (logs/check/l3/close/, logs/check/l3/t15/).
+      Restated 2026-11-30 (T78, S53 c) from the row's current measurement; the es 0.25 / xlsx verdict of L3 store
+      pass 1 is superseded. Test: tests/validation/blade/v2/test_v2_iea15mw_v03_static_gravity.py::
+      TestBladeMassIntegrationV2 on the official windIO v2 yaml (tests/IEA15MW/reference/upstream/IEA-15-240-RWT.yaml),
+      gmsh chord-scaled N20 AR 1 (V2_BLADE_CHORD_DIVISIONS=20, AGENTS.md rule 9). Assembled shell mass 67,103.9 kg
+      vs the official v1.1 BeamDyn deck integral of M11 over the reference axis, 66,996.9 kg: +0.1598 %, 4.84 pp
+      inside the 5 % ceiling (measured at 3289464, SLURM 11761805; re-read at 55ca7971, SLURM 11764276, printed digest
+      identical: the residual is `same`, so the row keeps its 3289464 stamp). Same comparison as blade_structural_properties.v05_assembled_
+      mass_vs_beam_table (group 42), so it carries the same arbiter. Mesh evidence for this quantity (the rule-9
+      sentence): N15 +0.1238 %, N20 +0.1598 % (+0.04 pp, L19/L20; the deck integral is the same on every N). The IEA
+      tabular xlsx 67,921 kg is a printed cross-check only (-1.2 %); its blade revision is not established in this
+      repository and it no longer arbitrates (S11). The deck integral itself is computed by our tools/beam_reference.py
+      from the deck, which is what the BeamDyn summary mass (66,934.6 kg, -0.093 %) checks independently.
+      Superseded record: L3 store pass 1 (2026-10-27, SLURM 11625459, es 0.25 NuMAD mesh, v1 test deleted at c70247c)
+      judged 67,150.0 kg against the xlsx 67,921 kg (-1.14 %, a single published-numerical arbiter, reported
+      unarbitrated); that comparison no longer exists in the test.
 
 # --- B4 (L4), 2026-10-20: BEM against OpenFAST 5.0.0 AeroDyn, measured at f1a1a18 (criterion K1-K6, odd/tasks/validation-l4-b4-audit.md) ---
   - target: openfast_parity.test_rotor_performance_matches_aerodyn.0

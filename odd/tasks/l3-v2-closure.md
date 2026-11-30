@@ -1558,8 +1558,8 @@ it; T56/T57 use `sequana_cpu`/`sequana_cpu_bigmem`); outputs under `logs/l3v2/p7
 | T74 | S50 | worker: rated deformed-vs-rigid torque/power/thrust convergence N15/N20/N30 (production, both realisations) | done (L121): globals converged at N20 (C1, C2), non-monotone; z >= 90 profile band declared | tools/l7r_*.py |
 | T75 | S51 | worker: thickness-scaling isolating variant (constant membrane stiffness) shell vs solid, z 71-81 window of L120 | done (L125): criterion not met (0/12), caps-only s = 0.25 leaves the residual unchanged, all-laminate s < 1 confounded (GJ premise fails); residual open | tools/l7s_*.py |
 | T76 | S52 | worker: web-cap junction and TE adhesive isolating variants shell vs solid, z 71-81 window, s = 1 | done (L127): TE adhesive ruled out, junction geometry (W2) removes 16-26 % only (not the cause), webs-removed variant inconclusive (GJ premise fails, solid not length-converged); residual open; rated tip-twist effect 0.05-0.06 deg (1.5-2.2 %) | tools/l7t_*.py |
-| T77 | S53 a b | worker A: prebend fallback guard (RED-first) + o1 ring-centre vs deck r measurement | pending | |
-| T78 | S53 c d | worker B: store hygiene o5 + T7/T17 closure text | pending | |
+| T77 | S53 a b | worker A: prebend fallback guard (RED-first) + o1 ring-centre vs deck r measurement | done (L130) | see L130 |
+| T78 | S53 c d | worker B: store hygiene o5 + T7/T17 closure text | partial (L131): 28/29 unmapped and 72 declared (test-side change needed); R2 S-7, groups 34/42, `write_measurement` index defect open | see L131 |
 | T79 | S53 e | inline: L3 closure statement (o2 declared), hand-off to L5 | pending | |
 | T69 | S46, S45 | worker: skin wall-length weights in production twist, RED-first, re-measure S35 + anchors | done (L114, L114b-d) | 546acf7 |
 - L93 (2026-11-27, **T55 block A**, worker mwzqceu9-4, rev 3289464, gmsh N20 AR 1 skin=mid (cache b2eef6e47cbe93c9,
@@ -2283,3 +2283,38 @@ it; T56/T57 use `sequana_cpu`/`sequana_cpu_bigmem`); outputs under `logs/l3v2/p7
   thickness, cap thickness, TE adhesive excluded, web-cap junction geometry ~1/5; rated tip-twist effect -0.05..-0.06
   deg in the z 71-81 window, L127); o3/o4 declared with their bands (L121, L94); 8cbd939 review unavailable stated; the
   remaining advisories listed as L5 follow-ups.
+
+- L130 (2026-11-30, **T77**, worker mx3htluf-4-go0y, S53 a b, snapshot src = HEAD 55ca7971, `tools/l7u_run.py`,
+  `tools/l7u_report.py`, `logs/l3v2/p7u77/` (red.txt, config.md, report.txt, l7u_N20.json), SLURM 11764291 (bit identity,
+  dev) / 11764294 (o1)). (a) R3-silent-zero-prebend-fallback closed: `ccblade_prebend_cone` raises `PrebendShapeError` on
+  `prebend.shape != r.shape`; `ForceProjector(prebend=...)` reads `blade_aero.prebend` by default and raises
+  `MissingPrebendError` if absent, `prebend=None` declares a straight blade. RED on HEAD 12 failed / GREEN 15 passed
+  (`tests/validation/bem/test_prebend_guard.py`, 18 tests; 26 with `test_load_frame_local_tangent.py`). All 65
+  `ForceProjector(` call sites pass a real `BladeAero` (shape always equal), none relies on the silent path. Production
+  nodal forces bit-identical (min-norm and wall-flow `np.array_equal` True, N20 coupling mesh). Sign gap of
+  R3-prod-tests-self-referential closed from mesh geometry: ring-centroid offset along `_normal_dir` -3.990 m at the tip
+  vs `BlCrvAC` -4.0 m, worst gap 0.061 m outboard of z 60. Same-class gap left: `engine.py:281` ignores a mismatched
+  prebend in the BEM solver. `check.sh quick` OK; touched-file failures all known-red. (b) o1/P7-8 measured on N20 at
+  rated load: ring minus deck z max 0.240 m (L91 estimated 0.6 m), strip centre = deck station exactly; twist shift max
+  0.020 deg min-norm / 0.032 deg wall-flow (bound 0.07 deg holds), tip twist unchanged to 0.0007 deg; rated torque
+  +0.002 / +0.004 pp, thrust +0.005 / +0.009 pp, below the L121 mesh band except min-norm thrust (same order as its
+  0.01 pp band). o1 declared with these numbers.
+
+- L131 (2026-11-30, **T78**, worker mx3htlvp-5-cd48, HEAD 55ca7971, `logs/l3v2/p7v78/` (reg_g28/29/40/41.json,
+  g72_pytest.out, closure_T7_T17.md), SLURM 11764274/75/76/77/307; nothing under src/tests/tools). (c) Group 40:
+  `write_measurement` (`tools/validation_matrix.py`) indexes `row["comparisons"]` by the index among asserted comparisons,
+  so the 3289464 write put the N20 rated-2F block (0.1325 %) on the info-only rated-1E comparison; block moved by hand
+  (digest unchanged), rated 1E `not_measured`; do not `--write` group 40 until the tool is fixed. contract.yaml 40
+  restated from the N20 rows (parked 1F +2.19 / 1E -1.29 / 2F -0.02 %, rated 1F +1.72 / 2F -0.13 %), `audited_rev`
+  55ca7971, all five digests `same`. Group 41: `same` 0.1598 %, declarations fixed (2 tests renamed at afd27591), arbiter
+  = group 42's BeamDyn deck mass. Groups 28/29: 25 same + 12 unmapped / 2 same + 3 unmapped, unmapped causes declared
+  (`assert_relative_error` prints nothing; residual multiplicity; unit in the `atol` print), unclaimed tests declared in
+  `non_validation_tests`. Group 72: no residual pattern, declared; direct pytest 6 passed (skin mass +0.007 / -0.001 /
+  -0.001 % vs 0.5 %). `check` 379 rows 0 errors; `contract --level L3` stale 22 -> 19, trusted 3. T51-F5 declared outside
+  L3 (no L3 residual below 1.5e-4); T51-F7 located at `crates/aeroelast-core/src/elements/mitc4.rs:3011`, `mitc3.rs:1596`,
+  deletion already scheduled `odd/tasks/l5-one-way.md:496`. (d) T7/T17 closure text in
+  `logs/l3v2/p7v78/closure_T7_T17.md`: T7 R1 GJ 8.16 %, R3 EI_edge 7.58 %, R4 EA 7.02 %, R5 V-02 (reference limitation,
+  substitute S-4 parked vs BeamDyn), R6 S-2 LC4 5.23 % declared; **R2 S-7 not closed** (store row 8.596 % at 92515f2,
+  pre-S9; the repaired test reads 17.64 %, converged in N, known red; absent from the L87/L89 declared list). T17 open:
+  group 34 (S-7) re-measure, group 42 still quotes es 0.25 (0.1527 % vs 41's 0.1598 % at N20), groups 38/39 run id
+  `unknown`, the `write_measurement` index defect.

@@ -991,3 +991,43 @@ Nth asserted comparison of a row, so a pattern is only usable where each asserte
 - Group 7: a pre-refreshed citation (`label: rtol at line 200`, `source: ...:200`) makes `coherence` pair the
   comparison and keep the measured block and the hand justification; what it still rewrites is the row id
   (`..._beam_th.single` -> `..._beam_the.single`), which orphans `contract.yaml:1681`. Left as is.
+
+### 19.2 Store hygiene o5 (T78, S53 c, 2026-11-30, measured at 55ca7971)
+
+Per-group regressions, no `--write` anywhere (SLURM 11764274 groups 28/29, 11764275 group 40, 11764276 group 41,
+11764307 group 72 by direct pytest; logs in `logs/l3v2/p7v78/`). `check`: 379 rows, 0 errors, the same 2 warnings
+(groups 27 and 32 on no level) before and after.
+
+- **Group 40.** Five of its six comparisons read `same` at 55ca7971 against the 3289464 measurement; the sixth was in the
+  wrong place. `write_measurement` (`tools/validation_matrix.py`, the `regression --write` path) indexes
+  `row["comparisons"]` with the index among the **asserted** comparisons, so a row with an `asserted: false`
+  comparison before an asserted one gets the measurement on the wrong comparison: the 3289464 write put the N20 rated
+  2F value on the rated 1E comparison (`info_only`) and left the es 0.25 2F value under 2F. The block was moved by hand
+  (same digest) and 1E is `not_measured`. **Do not `--write` group 40 until the tool is fixed**; the fix is in `tools/`,
+  outside this task's surfaces. The `contract.yaml` verdicts of the parked and rated rows were restated from the rows
+  (N20, official windIO v2 yaml, BeamDyn p20 on the official v1.1 deck; no es 0.25 text left) and audited at 55ca7971.
+- **Group 41.** `same` at 55ca7971 (0.1598 %, N20). Its `non_validation_tests` named two tests that no longer exist
+  (`test_tip_edgewise_deflection_in_range`, `test_root_reaction_balances_weight`, renamed at afd27591) and left their
+  replacements unclaimed; the three declarations now name the three real tests with their reasons and the run reports
+  3 `declared_non_validation`, 0 stale, 0 unclaimed. The verdict names the arbiter of group 42 (same comparison).
+- **Groups 28 and 29: declared unmapped, with the cause per row** (`groups.yaml` provenance notes). 28: 25 `same`, 12
+  `unmapped`: the 12 rows of `test_production_span_frame.py` call `assert_relative_error`, which prints nothing, so 0
+  prints for 1 asserted comparison. 29: 2 `same`, 3 `unmapped`: centrifugal magnitude and Euler direction print 3
+  residuals for 1 comparison (assert per node of a computed `zip`), off-axis prints 1 for 2 (the dimensionless `atol`
+  print carries a unit the pattern does not read). The earlier "changed" verdicts of the p7b runs were the `.3e` print
+  of the reverted experiment; none remains. The 18 and 27 tests no row claims were `unclaimed` (exit 1) and are now
+  declared in `non_validation_tests` (identities of our own matrices, sign guards, transform and OmegaProvider
+  arithmetic). Mapping the 15 rows needs a test-side print or stated multiplicity: not done here.
+- **Group 72: declared, not measured by `regression`.** No residual pattern exists or can exist without a test-side
+  change (19.1); the six tests were run directly at 55ca7971 and pass (quality gate on the three blades; skin mass
+  +0.007 / -0.001 / -0.001 %, bound 0.5 %; elements over 5 % areal-mass deviation 0.41 / 0.08 / 0.03 %, bound 1 %); the
+  values are in the rows' notes and the comparisons stay `not_measured`.
+- **Out of the L3 validation scope, declared (no `src/` and no digest change here).** T51-F5: the `.4%` print of
+  `assert_residual_below` shows `0.0000%` for any residual below 5e-7; switching to `.3e` changes the digest of groups
+  12, 18, 24, 25, 28, 29, 30, 57, 58 and 71 with identical residuals, which the store rule does not allow to restamp
+  silently. None of them is on L3 (levels.yaml: L1 12/25/28/57, L2 18/24/58, L5 29/30/71) and no L3 residual is below
+  1.5e-4, so `same` still discriminates on every L3 row; it belongs to a batch re-measure of those ten groups.
+  T51-F7: `compute_centrifugal_prestress`, the dead `l_char` kernel, lives at
+  `crates/aeroelast-core/src/elements/mitc4.rs:3011` and `mitc3.rs:1596` (own tests `mitc4.rs:8777,8790`,
+  `mitc3.rs:1938,1948`; no Python or other Rust caller); it computes nothing any validation row reads, and its deletion
+  is already scheduled after the suite in `odd/tasks/l5-one-way.md:496`.
