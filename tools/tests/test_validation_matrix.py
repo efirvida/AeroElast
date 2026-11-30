@@ -1903,6 +1903,52 @@ def test_regression_needs_a_declared_pattern(tmp_path: Path) -> None:
     assert "declares no residual patterns" in completed.stderr
 
 
+def test_regression_write_puts_the_measurement_on_the_asserted_comparison_after_an_info_only_one(
+    tmp_path: Path, monkeypatch: Any
+) -> None:
+    """`--write` indexes the row's comparisons, not the asserted ones (L131, group 40).
+
+    `compare_row` numbers the asserted comparisons only, and `write_measurement` used that
+    number as an index into `row["comparisons"]`. A row with an `asserted: false` comparison
+    *before* an asserted one therefore got the measurement on the info-only comparison and left
+    the asserted one without it (group 40: the N20 rated-2F block landed on the rated 1E line).
+    """
+    module = _load_tool_module()
+    info_only = {
+        "label": "printed and never asserted",
+        "asserted": False,
+        "reference": {"kind": "analytical", "label": "x"},
+        "tolerance": {"kind": "rtol", "value": 0.05, "source": "s", "justified": True},
+        "measured": {"status": "not_measured", "margin_pct": None},
+    }
+    asserted = copy.deepcopy(info_only)
+    asserted.update(label="asserted", asserted=True)
+    row = make_row(flags=["info_only"], comparisons=[info_only, asserted])
+    store = write_store(tmp_path, [row])
+    write_residual_patterns(
+        store,
+        {
+            "3": {
+                "asserted": r"asserted: (?P<value>\S+) \(expected: (?P<expected>\S+), error: (?P<error>\S+)%\)",
+            }
+        },
+    )
+    line = "asserted: 1.0020 (expected: 1.0000, error: 0.2000%)"
+    monkeypatch.setattr(module, "capture_prints", lambda scope: {NODE_ID: [line]})
+
+    code = module.main(["--store", str(store), "regression", "--group", "3", "--write"])
+    assert code == 0
+
+    written = yaml.safe_load((store / "rows" / "3-ko2017.yaml").read_text(encoding="utf-8"))
+    first, second = written["rows"][0]["comparisons"]
+    assert first["asserted"] is False
+    assert first["measured"] == {"status": "not_measured", "margin_pct": None}
+    assert second["asserted"] is True
+    assert second["measured"]["status"] == "measured"
+    assert second["measured"]["margin_pct"] == pytest.approx(0.2)
+    assert second["measured"]["text"] == line
+
+
 def test_regression_refuses_a_group_without_source_files_instead_of_running_the_suite(
     tmp_path: Path, monkeypatch: Any, capsys: Any
 ) -> None:

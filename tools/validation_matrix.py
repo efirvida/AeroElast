@@ -4742,10 +4742,16 @@ def compare_row(
     is the Nth assertion. A count mismatch is reported as `unmapped` instead of guessed:
     attaching a margin to the wrong comparison would manufacture a baseline.
     """
-    comparisons = [item for item in (ref.data.get("comparisons") or []) if isinstance(item, dict)]
-    checked = [
-        item for item in comparisons if isinstance(item.get("asserted"), bool) and item["asserted"]
+    # Each asserted comparison keeps its position in the row's own `comparisons` list: the
+    # result's `comparison` is what `write_measurement` indexes, and an `asserted: false`
+    # comparison before an asserted one would otherwise shift every measurement onto the wrong
+    # comparison (L131, group 40).
+    checked_at = [
+        (position, item)
+        for position, item in enumerate(ref.data.get("comparisons") or [])
+        if isinstance(item, dict) and isinstance(item.get("asserted"), bool) and item["asserted"]
     ]
+    checked = [item for _, item in checked_at]
     if len(checked) != len(asserted):
         return [
             {
@@ -4757,7 +4763,7 @@ def compare_row(
             }
         ]
     results: list[dict[str, Any]] = []
-    for index, (comparison, printed) in enumerate(zip(checked, asserted, strict=True)):
+    for (index, comparison), printed in zip(checked_at, asserted, strict=True):
         current = _float(printed.get("error"))
         measured = comparison.get("measured") or {}
         baseline = _float(measured.get("margin_pct"))
