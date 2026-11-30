@@ -1556,7 +1556,7 @@ it; T56/T57 use `sequana_cpu`/`sequana_cpu_bigmem`); outputs under `logs/l3v2/p7
 | T72 | S48 | worker: shear-centre arbiter independent of the mid-surface shell and of SONATA: CalculiX solid segments of the yaml layup (L44 workflow) at z 55/70/85/100, D_F and D_E; then name the physical cause of the shell vs SONATA gap (mid-surface offset of thick laminates, TE closure) or keep it open | done (L118): taper (Resal) cause, magnitude and z >= 90 open | tools/l7p_*.py |
 | T73 | S49 | worker: CalculiX solid on the true yaml loft z 55-85, taper slope of D_F and D_E vs the shell | done (L120): tip-lever justified, low-lever residual open | tools/l7q_*.py |
 | T74 | S50 | worker: rated deformed-vs-rigid torque/power/thrust convergence N15/N20/N30 (production, both realisations) | done (L121): globals converged at N20 (C1, C2), non-monotone; z >= 90 profile band declared | tools/l7r_*.py |
-| T75 | S51 | worker: thickness-scaling isolating variant (constant membrane stiffness) shell vs solid, z 71-81 window of L120 | pending | |
+| T75 | S51 | worker: thickness-scaling isolating variant (constant membrane stiffness) shell vs solid, z 71-81 window of L120 | done (L125): criterion not met (0/12), caps-only s = 0.25 leaves the residual unchanged, all-laminate s < 1 confounded (GJ premise fails); residual open | tools/l7s_*.py |
 | T69 | S46, S45 | worker: skin wall-length weights in production twist, RED-first, re-measure S35 + anchors | done (L114, L114b-d) | 546acf7 |
 - L93 (2026-11-27, **T55 block A**, worker mwzqceu9-4, rev 3289464, gmsh N20 AR 1 skin=mid (cache b2eef6e47cbe93c9,
   38485 nodes; production coupling mesh 33091 skin nodes, vertex subset), K+K_G+K_SP 7.56 rpm, gravity off, structure
@@ -2171,3 +2171,32 @@ it; T56/T57 use `sequana_cpu`/`sequana_cpu_bigmem`); outputs under `logs/l3v2/p7
   s = 0.25 are <= 1/4 of their s = 1 values; otherwise it is not thickness and stays open with the measured trend. Report
   also the section GJ of shell and solid at each s (must stay within L120's 1.8 % agreement, else the constant-A premise
   failed) and the implication for the rated tip twist (which model L5 should trust at 80 mm caps).
+
+- L125 (2026-11-30, **T75**, worker mx38h67x-2-n2mw, snapshot of `src` = 39d0ab9 = HEAD src at `$SCRATCH/tmp/p7s75/head/src`,
+  `tools/l7s_*.py` (`l7s_scale` / `l7s_loft` / `l7s_shellcomp` / `l7s_report`, l7q files untouched, nothing under `src/` or `tests/`),
+  `logs/l3v2/p7s75/` (report.md, report_s51.txt, summary_s51.json, config.md, jobs.txt), SLURM shell 11764046 (s1) / 72 (s0.5) / 82 (s0.25) / 98 (C),
+  solid 11764068 (s1 x2) / 77 (s0.5 x2) / 84 (s0.25 x2) / 11764100 (C base; its tmax 0.00375 run hit the 19 min limit) / 11764117 (C tmax 0.00375, sequana_cpu) /
+  11764114 (s0.25 z 66-86 and in-plane h/2); 11764115 was an empty job (relative path, 0 s). CalculiX C3D20R ccx_i8_pardiso). S51. Configuration built (printed
+  before the first run, `config.md`): shell = L120 call (gmsh chord-scaled mid-surface N15/N20/N30, keys f672b20c/b2eef6e4/85cfd818, straight blade, K0, rings 71/76/81,
+  loads at 86-117, levers 10/14/24/34/41 m, reads mean and skin-weight); solid = L120 base (62:71:22,71:81:20,81:90:22 elements, hchord 0.036 = 0.124 m, qg 0.01, qt 0.05,
+  59.5k elements). Scaling in the tool only: shell raw arrays copy (ply thickness x s, E1, E2, G12 / s, E3 / G13 / G23 / nu unchanged, isotropic plies as orthotropic, offset x
+  laminate ratio; checked: membrane A <= 8e-10, D = s^2, shear = s, offset = -h/2 to 7e-15 m), solid `l7q_geom.Lev` wrapped (cells and webs); TE adhesive unscaled; solid tmax
+  scaled with s (3 elements in the cap ply at every s; convergence = half tmax, 6). Regression s = 1: BITWISE equal to L120 (shell blocks N15/N20/N30, solid base and tmax 0.015:
+  max relative difference 0): solid b_F -0.0028 / -0.0029 (area / oml), a_F +0.1247 / +0.1265; shell b_F -0.0037..-0.0041, a_F +0.165..+0.174; GJ shell vs solid -1.8..+0.1 %.
+  Per s (D_F over levers 10-41 m, ranges over shell N x 2 reads, solid area / oml; `report.md` has the table, D_E in `report_s51.txt`): s = 1 |b_sh - b_so| 0.0008-0.0013, lever-0
+  offset |a_sh - a_so| 0.039-0.049 m, GJ shell 8.39-8.46e7 (work-conjugate 8.34-8.37e7) vs solid 8.54 / 8.43e7; s = 0.5 shell b -0.0008..-0.0026, a +0.085..+0.144, solid -0.0025 /
+  -0.0024, +0.130 / +0.126, |db| 0.0001-0.0018, offset 0.002-0.045, GJ dev -1.2..+3.4 %; s = 0.25 shell b +0.0015..+0.0090, a -0.211..+0.043, solid -0.00076 / -0.00073, +0.078 / +0.075,
+  |db| 0.0022-0.0098, offset 0.032-0.289, GJ shell 7.3-8.7e7 (work-conjugate 5.7-6.4e7) vs solid 9.2 / 8.9e7 (dev -8.5..-20 %); C (caps only, s = 0.25) shell b -0.0040..-0.0043, a +0.175..+0.185,
+  solid -0.0030 / -0.0032, +0.138 / +0.141, |db| 0.0008-0.0013, offset 0.034-0.047, GJ dev +1.6..+3.7 %. Solid through-thickness (half tmax): |db| <= 1e-5, |da| <= 0.0002 m, GJ <= 0.05 %
+  at every s and in C (converged); in-plane at s = 0.25 (z 66-86): db -0.00012, da +0.0055 m, GJ +0.7 % (s = 1: 1e-5, <= 0.0005); length at s = 0.25 (z 62-90 vs 66-86): db -0.00035 / -0.00046,
+  da +0.013 / +0.017 m, GJ +4.7 / +5.4 % (s = 1: -0.00013 / -0.00010, +0.005 / +0.002, -0.9 / +0.1 %): the solid is NOT length-converged at s = 0.25. VERDICT (S51 criterion unchanged,
+  12 combinations N x read x solid read declared before reading, docstring of `l7s_report.py`): 0/12 satisfy it (|db| alone 0, offset alone 0; same with the half-tmax solid and for D_E):
+  |db| (N20 mean, area) 0.00097 -> 0.00128 -> 0.00782 and offset 0.0445 -> 0.0262 -> 0.2193 m for s = 1 -> 0.5 -> 0.25, ratios s0.25/s1 1.8-12.1 and 0.67-7.4, so not "thick-laminate
+  kinematics"; the residual (slope ratio 0.74, lever-0 offset +0.04 m) stays OPEN. Premise: GJ shell vs solid within 1.8 % holds at s = 1 (1.83 % max = L120's 1.8 %), FAILS at s = 0.5
+  (3.4 %), s = 0.25 (8.5-20 %) and marginally in C (1.6-3.7 %): at s = 0.25 the wall bending stiffness goes as s^2 (1/16), the section distorts under the shell's ring-distributed loads
+  and the reads split (shell N20 mean vs skin-weight GJ 7.9 vs 8.4e7, solid area vs oml 9.2 vs 8.9e7), so the all-laminate points s < 1 are confounded and cannot say more than "not
+  monotone". Variant C, the cleaner test (caps 80 -> 20 mm at constant A, nothing else touched), leaves the residual unchanged (|db| ratio 0.94-1.12, offset ratio 0.87-0.95, 0/12 reach 1/4):
+  the cap laminates and their 80 mm kinematics do not carry it. Implication for L5: no ground to call the shell wrong at 80 mm caps (the +0.04 m D_F offset acts at levers < 25 m, the tip lever
+  agrees 4-5 %, L120; the solid's junction sensitivity a -0.025 m is of the same size); a D_F offset dD changes the window twist by dD * F_out * L / GJ = 4.8e-9 rad per N of flap force outboard
+  of z 81 for dD = 0.04 m (0.27 deg per MN); the rated outboard force and the tip-twist sum were not evaluated. Not tested: kinematics of the web-to-cap junction (shell shared nodes vs
+  bonded solid), skin laminates other than the caps (s = 0.5 lowers some offsets non-monotonically), a solid with a rigid-end-free load introduction matched to the shell's ring loads.
