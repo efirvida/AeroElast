@@ -1556,6 +1556,7 @@ it; T56/T57 use `sequana_cpu`/`sequana_cpu_bigmem`); outputs under `logs/l3v2/p7
 | T72 | S48 | worker: shear-centre arbiter independent of the mid-surface shell and of SONATA: CalculiX solid segments of the yaml layup (L44 workflow) at z 55/70/85/100, D_F and D_E; then name the physical cause of the shell vs SONATA gap (mid-surface offset of thick laminates, TE closure) or keep it open | done (L118): taper (Resal) cause, magnitude and z >= 90 open | tools/l7p_*.py |
 | T73 | S49 | worker: CalculiX solid on the true yaml loft z 55-85, taper slope of D_F and D_E vs the shell | done (L120): tip-lever justified, low-lever residual open | tools/l7q_*.py |
 | T74 | S50 | worker: rated deformed-vs-rigid torque/power/thrust convergence N15/N20/N30 (production, both realisations) | done (L121): globals converged at N20 (C1, C2), non-monotone; z >= 90 profile band declared | tools/l7r_*.py |
+| T75 | S51 | worker: thickness-scaling isolating variant (constant membrane stiffness) shell vs solid, z 71-81 window of L120 | pending | |
 | T69 | S46, S45 | worker: skin wall-length weights in production twist, RED-first, re-measure S35 + anchors | done (L114, L114b-d) | 546acf7 |
 - L93 (2026-11-27, **T55 block A**, worker mwzqceu9-4, rev 3289464, gmsh N20 AR 1 skin=mid (cache b2eef6e47cbe93c9,
   38485 nodes; production coupling mesh 33091 skin nodes, vertex subset), K+K_G+K_SP 7.56 rpm, gravity off, structure
@@ -2153,3 +2154,20 @@ it; T56/T57 use `sequana_cpu`/`sequana_cpu_bigmem`); outputs under `logs/l3v2/p7
   `test_wall_flow_activation::...falls_back`, `test_v2_s7_global_torsion_ratio_within_band` 17.64 % (pre-T65), all
   pre-existing at ac0622e (L114d); (o7) T7 and T17 closure text. Whether o1-o4 are declared residuals of L3 or block
   the L3 closure is a user decision (L116 criterion: accepted only if the physics justifies it).
+
+- L124 (2026-11-30, user, decision on the L123 open items) "Seguir atacando o2" (option text: "Hacer la variante que
+  aísla la cinemática de cáscara (laminados de 80 mm) antes de cerrar L3.").
+
+- S51 (o2, L124): isolate whether the L120 shell vs solid residual (slope b ratio solid/shell 0.74, +0.04 m shell offset
+  at lever 0, D_F up to +0.037 m for levers < 25 m) is thick-laminate kinematics. Same window (z 71-81 of the true yaml
+  loft), same levers (10-41 m), same solid (C3D20R, L120 tooling `tools/l7q_*.py`) and same shell (gmsh N15/N20/N30)
+  as L120; the only change is a thickness scale s in {1, 0.5, 0.25} applied to every laminate (all plies, webs
+  included) with every ply in-plane stiffness scaled by 1/s, so the membrane stiffness A = Q h, hence the section GJ and
+  EI of a thin-walled closed section, stays constant while the wall thickness (transverse shear, through-thickness
+  kinematics, wall-line offsets) shrinks; s = 1 must reproduce L120 (the regression point). Variant C: the same scaling on
+  the spar-cap laminates only, s = 0.25, to say whether the caps carry the residual. Solid through-thickness convergence
+  shown at every s (as L120: elements per laminate, tmax). Criterion written before running: the residual is named
+  "thick-laminate kinematics" if |b_shell - b_solid| and the lever-0 offset both fall monotonically with s and at
+  s = 0.25 are <= 1/4 of their s = 1 values; otherwise it is not thickness and stays open with the measured trend. Report
+  also the section GJ of shell and solid at each s (must stay within L120's 1.8 % agreement, else the constant-A premise
+  failed) and the implication for the rated tip twist (which model L5 should trust at 80 mm caps).
