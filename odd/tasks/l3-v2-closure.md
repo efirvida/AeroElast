@@ -1561,6 +1561,7 @@ it; T56/T57 use `sequana_cpu`/`sequana_cpu_bigmem`); outputs under `logs/l3v2/p7
 | T77 | S53 a b | worker A: prebend fallback guard (RED-first) + o1 ring-centre vs deck r measurement | done (L130) | see L130 |
 | T78 | S53 c d | worker B: store hygiene o5 + T7/T17 closure text | partial (L131): 28/29 unmapped and 72 declared (test-side change needed); R2 S-7, groups 34/42, `write_measurement` index defect open | see L131 |
 | T79 | S53 e | inline: L3 closure statement (o2 declared), hand-off to L5 | pending | |
+| T80 | S54 | worker: decompose the S-7 global torsion gap (17.64 %) vs the S-1 sectional GJ gap (8.16 %) | pending | |
 | T69 | S46, S45 | worker: skin wall-length weights in production twist, RED-first, re-measure S35 + anchors | done (L114, L114b-d) | 546acf7 |
 - L93 (2026-11-27, **T55 block A**, worker mwzqceu9-4, rev 3289464, gmsh N20 AR 1 skin=mid (cache b2eef6e47cbe93c9,
   38485 nodes; production coupling mesh 33091 skin nodes, vertex subset), K+K_G+K_SP 7.56 rpm, gravity off, structure
@@ -2318,3 +2319,21 @@ it; T56/T57 use `sequana_cpu`/`sequana_cpu_bigmem`); outputs under `logs/l3v2/p7
   pre-S9; the repaired test reads 17.64 %, converged in N, known red; absent from the L87/L89 declared list). T17 open:
   group 34 (S-7) re-measure, group 42 still quotes es 0.25 (0.1527 % vs 41's 0.1598 % at N20), groups 38/39 run id
   `unknown`, the `write_measurement` index defect.
+
+- L132 (2026-11-30, user, on R2 S-7 found open by T78 (store 8.596 % pre-S9, repaired test 17.64 %)) "Investigarlo aparte"
+  (option text: "Abrir una tarea propia para S-7 antes de cerrar L3."). Parent: dc5e0f6 assessed medium, not due.
+
+- S54 (R2, L132): S-7 (`tests/validation/blade/v2/test_v2_iea15mw_s7_torsion.py`, group 34) applies the same tip
+  wall-shear-flow torque about the ring normal and reads over the same band (0.2-0.85 z_tip) as S-1, yet its mean
+  theta_shell/theta_beam is off 17.64 % while S-1's sectional GJ is off 8.16 % (R1). Decompose the gap on gmsh N20 (state
+  the mesh; N15/N30 only where a step's convergence is in question): (i) the S-7 ratio as the test reads it (reproduce
+  17.64 %, sign stated); (ii) the same shell twist against theta = M int (n.t)/GJ_shell(z) dz with GJ_shell(z) the
+  shell's own S-1 extraction profile (`tools/run_s1_sectional.py`): if this ratio is 1 within 2 pp, S-7 is R1
+  accumulated with a different weighting and the 8.16 vs 17.64 difference is the weighting (show it); otherwise the
+  remainder is a global effect, read per z-band (root warping restraint near the clamp, taper/Resal coupling of L118-L120,
+  bend-twist coupling under pure torque: report the tip flap/edge displacement under the torque); (iii) an independent
+  shell (CalculiX S8R on the same mesh/layup, the L117 workflow) for the same tip torque, so the remainder is not our
+  implementation; (iv) BeamDyn on the SONATA 6x6 (the L117 BD(SONATA)) as a second beam reference for the same load.
+  Criterion written before running: the gap is attributed when the named terms close it to within 2 pp of the measured
+  ratio; each term carries its number. The test tolerance (5 %) is not touched; the store row of group 34 is re-measured
+  to the current reading (a moved anchor recorded as moved, never widened) only after the decomposition.
