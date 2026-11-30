@@ -1557,6 +1557,7 @@ it; T56/T57 use `sequana_cpu`/`sequana_cpu_bigmem`); outputs under `logs/l3v2/p7
 | T73 | S49 | worker: CalculiX solid on the true yaml loft z 55-85, taper slope of D_F and D_E vs the shell | done (L120): tip-lever justified, low-lever residual open | tools/l7q_*.py |
 | T74 | S50 | worker: rated deformed-vs-rigid torque/power/thrust convergence N15/N20/N30 (production, both realisations) | done (L121): globals converged at N20 (C1, C2), non-monotone; z >= 90 profile band declared | tools/l7r_*.py |
 | T75 | S51 | worker: thickness-scaling isolating variant (constant membrane stiffness) shell vs solid, z 71-81 window of L120 | done (L125): criterion not met (0/12), caps-only s = 0.25 leaves the residual unchanged, all-laminate s < 1 confounded (GJ premise fails); residual open | tools/l7s_*.py |
+| T76 | S52 | worker: web-cap junction and TE adhesive isolating variants shell vs solid, z 71-81 window, s = 1 | pending | |
 | T69 | S46, S45 | worker: skin wall-length weights in production twist, RED-first, re-measure S35 + anchors | done (L114, L114b-d) | 546acf7 |
 - L93 (2026-11-27, **T55 block A**, worker mwzqceu9-4, rev 3289464, gmsh N20 AR 1 skin=mid (cache b2eef6e47cbe93c9,
   38485 nodes; production coupling mesh 33091 skin nodes, vertex subset), K+K_G+K_SP 7.56 rpm, gravity off, structure
@@ -2200,3 +2201,20 @@ it; T56/T57 use `sequana_cpu`/`sequana_cpu_bigmem`); outputs under `logs/l3v2/p7
   agrees 4-5 %, L120; the solid's junction sensitivity a -0.025 m is of the same size); a D_F offset dD changes the window twist by dD * F_out * L / GJ = 4.8e-9 rad per N of flap force outboard
   of z 81 for dD = 0.04 m (0.27 deg per MN); the rated outboard force and the tip-twist sum were not evaluated. Not tested: kinematics of the web-to-cap junction (shell shared nodes vs
   bonded solid), skin laminates other than the caps (s = 0.5 lowers some offsets non-monotonically), a solid with a rigid-end-free load introduction matched to the shell's ring loads.
+
+- L126 (2026-11-30, user, after L125) "Probar unión alma-cap y adhesivo TE" (option text: "Una variante más (T76) sobre la
+  misma ventana para los dos candidatos no probados, antes de declarar.").
+
+- S52 (o2, L126): the two candidates L125 left untested, on the L120/L125 window (z 71-81 true yaml loft, levers 10-41 m,
+  shell gmsh N15/N20/N30, solid C3D20R with the L120 through-thickness and length settings), at s = 1 only (no thickness
+  scaling, so the section is not distorted). Baseline = L125 s = 1 (bitwise L120). Variants, each applied to BOTH models
+  identically: (W) webs removed (web ply stiffness x 1e-3; the skin stays a closed single cell): if the residual lives in
+  the webs or the web-cap junction (shell web spans the cap mid-surfaces, the solid web abuts the cap inner faces, i.e.
+  one cap thickness shorter), it must vanish here; (W2) solid only: webs extended to the cap mid-surfaces (web height =
+  the shell's), to test the junction geometry directly; (A) TE adhesive stiffness x 0.01 and x 100 in the solid, and
+  the matching change of the shell's TE closure laminate if the shell models one (state what the shell has at the TE).
+  Criterion written before running: a candidate is named the cause if in its variant both |b_shell - b_solid| and the
+  lever-0 offset fall to <= 1/4 of their baseline values, with shell vs solid GJ agreeing within 2 % in that variant
+  (like-for-like premise); a variant whose residual stays within 3/4..4/3 of baseline rules the candidate out; anything
+  between is "partial" with its fraction. Report also the rated tip-twist effect of the residual (0.27 deg/MN of flap
+  force outboard of z 81, L125) evaluated with the rated BEM flap distribution of L121 (N20, wall-flow and min-norm).
