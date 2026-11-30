@@ -1554,6 +1554,8 @@ it; T56/T57 use `sequana_cpu`/`sequana_cpu_bigmem`); outputs under `logs/l3v2/p7
 | T70 | S47 | worker: fix the BeamDyn driver load frame at precone != 0 (L113 ii), RED-first on a closed-form case, rerun the precone -4 BD rows and re-state T67 at precone -4 | done (L115) | tools/l7c_cone_beamdyn.py, tools/l7m_*.py |
 | T71 | S48 | worker: twist remainder: (1) shear-centre / elastic-axis of the shell sections vs the deck 6x6 vs an independent cross-section solve of the yaml layup; (2) S8 weights mesh independence N15/N20/N30; (3) attribution or open | done (L117): C (a); shell vs SONATA shear centre (b) open | tools/l7n_*.py |
 | T72 | S48 | worker: shear-centre arbiter independent of the mid-surface shell and of SONATA: CalculiX solid segments of the yaml layup (L44 workflow) at z 55/70/85/100, D_F and D_E; then name the physical cause of the shell vs SONATA gap (mid-surface offset of thick laminates, TE closure) or keep it open | done (L118): taper (Resal) cause, magnitude and z >= 90 open | tools/l7p_*.py |
+| T73 | S49 | worker: CalculiX solid on the true yaml loft z 55-85, taper slope of D_F and D_E vs the shell | pending | |
+| T74 | S50 | worker: rated deformed-vs-rigid torque/power/thrust convergence N15/N20/N30 (production, both realisations) | pending | |
 | T69 | S46, S45 | worker: skin wall-length weights in production twist, RED-first, re-measure S35 + anchors | done (L114, L114b-d) | 546acf7 |
 - L93 (2026-11-27, **T55 block A**, worker mwzqceu9-4, rev 3289464, gmsh N20 AR 1 skin=mid (cache b2eef6e47cbe93c9,
   38485 nodes; production coupling mesh 33091 skin nodes, vertex subset), K+K_G+K_SP 7.56 rpm, gravity off, structure
@@ -2067,4 +2069,16 @@ it; T56/T57 use `sequana_cpu`/`sequana_cpu_bigmem`); outputs under `logs/l3v2/p7
   the taper term, the shell being the better physics there; still open: the taper-slope magnitude (needs a solid on the
   true yaml loft), the solid edge-force taper run for D_E, and z >= 90 (shell profile unconverged, L117). BEM
   sensitivity unchanged from L117 (shell - BD(SONATA) -1.2 / -0.9 pp equal, -2.3 / -2.6 pp skin, torque/thrust).
+- L119 (2026-11-29, user, decisions on L117-L118) D10 taper magnitude: "T73: sólido sobre el loft real (Recommended)".
+  D11 twist profile z >= 90: "Converger los escalares globales (Recommended)".
+
+- S49 (D10, L119): a CalculiX solid on the TRUE yaml loft (the same outer geometry and layup the shell is built from,
+  not an approximate loft) over z 55-85, flap and edge tip loads at several levers, gives the taper slope b of D_F and
+  D_E; compared with the shell (L118 b = -0.0030..-0.0040 /m D_F, -0.009 /m D_E); length/thickness/in-plane
+  convergence shown. If the solid slope matches the shell within its convergence band, the shell vs BD(SONATA) twist
+  difference at z 55-85 is justified (taper/Resal, shell = better physics); otherwise the residual is named or open.
+- S50 (D11, L119, rule 3): the production one-way rated deformed-vs-rigid torque, power and thrust (wall-flow primary,
+  min-norm secondary, skin weights, S40 load frame) on gmsh chord-scaled N15, N20, N30 AR 1; convergence of these global
+  scalars stated (trend and N20-N30 change); if converged, L5 reports them and the tip twist, and the z >= 90 twist
+  profile is declared with its mesh band.
 
