@@ -1552,7 +1552,7 @@ it; T56/T57 use `sequana_cpu`/`sequana_cpu_bigmem`); outputs under `logs/l3v2/p7
 | T67 | S47 | worker: flap->edge cross compliance shell vs BeamDyn, converged BeamDyn twist, remainders re-stated | done (L113); BD precone harness defect open | tools/l7l_*.py |
 | T68 | S44 | worker: re-anchor guard (c) to an independent S42 reference, NaN-twist test | done (L112) | see L112 |
 | T70 | S47 | worker: fix the BeamDyn driver load frame at precone != 0 (L113 ii), RED-first on a closed-form case, rerun the precone -4 BD rows and re-state T67 at precone -4 | done (L115) | tools/l7c_cone_beamdyn.py, tools/l7m_*.py |
-| T71 | S48 | worker: twist remainder: (1) shear-centre / elastic-axis of the shell sections vs the deck 6x6 vs an independent cross-section solve of the yaml layup; (2) S8 weights mesh independence N15/N20/N30; (3) attribution or open | pending | |
+| T71 | S48 | worker: twist remainder: (1) shear-centre / elastic-axis of the shell sections vs the deck 6x6 vs an independent cross-section solve of the yaml layup; (2) S8 weights mesh independence N15/N20/N30; (3) attribution or open | done (L117): C (a); shell vs SONATA shear centre (b) open | tools/l7n_*.py |
 | T69 | S46, S45 | worker: skin wall-length weights in production twist, RED-first, re-measure S35 + anchors | done (L114) | see L114 |
 - L93 (2026-11-27, **T55 block A**, worker mwzqceu9-4, rev 3289464, gmsh N20 AR 1 skin=mid (cache b2eef6e47cbe93c9,
   38485 nodes; production coupling mesh 33091 skin nodes, vertex subset), K+K_G+K_SP 7.56 rpm, gravity off, structure
@@ -2021,4 +2021,27 @@ it; T56/T57 use `sequana_cpu`/`sequana_cpu_bigmem`); outputs under `logs/l3v2/p7
   between the models, justified and written. Choices of definition (e.g. S8 weights) are justified physically (mesh
   independence, aerodynamic meaning), never by agreement with BeamDyn. An unjustified difference is not declared; it
   stays open.
+- L117 (2026-11-29, **T71**, worker mx2h5n9s-a, frozen 88a1771 (src = 2c248d1), `tools/l7n_*.py`, `logs/l3v2/p7n71/`,
+  SLURM ccx 11763767/68/69; SONATA 2026 on the repo yaml at the 26 deck stations, 0.55 interpolated (SONATA fails
+  there); BeamDyn = T70 harness o32 r32). S48. Metric D_F = -phi_F'/phi_M' (chordwise shift of a flap tip force with
+  zero local twist rate; equals -y_sc of a 6x6 to ~0.01 m). D_F (m) at z 55/70/85/100: shell N20 -0.03/-0.01/+0.08/
+  +0.20; CalculiX S8R same mesh and load -0.03/-0.01/+0.08/+0.20; shell Maxwell read -0.11/-0.05/+0.09/+0.21; SONATA
+  (own TE adhesive) +0.05/+0.09/+0.16/+0.14; SONATA yaml as written +0.23/+0.24/+0.26/+0.19; deck +0.08/+0.10/+0.15/
+  +0.12. (a) for our code: CalculiX reproduces the shell (D_F <= 0.006 m, GJ_eff 2 %, D_E <= 0.01 m); N15/N20/N30
+  agree <= 0.01 m at z >= 70 (z 40-55 not converged). Edge force -> twist at z 55-70: shell 20-24 % below BeamDyn for
+  every 6x6, CalculiX reproduces the shell, cause not traced. BeamDyn linear tip twist: deck -2.474, SONATA full 6x6
+  -2.972 (+20.1 %), SONATA diagonals only -2.469 (-0.2 %), deck + SONATA k16/k26 -2.755 (+11.4 %), SONATA yaml as
+  written -6.30 (+155 %); shell wall-flow -3.083 (equal) / -3.051 (skin). C = BD(SONATA) - BD(deck) -20.1 %, carried by
+  the shear-centre terms k16/k26 (11-12 pp), mass (5 pp), other couplings (3 pp); BEM -0.33 / -0.66 pp torque/thrust;
+  verdict (a): input difference, deck vs SONATA on the yaml, no code involved (which is right for the yaml is not
+  decided). Shell - BD(SONATA): tip -3.7 % but the profile differs (z 60: +0.01 vs -0.20 deg; z 100: -2.9 vs -2.0 deg;
+  ratio z >= 90 1.09, rms 0.92 deg; skin weights 1.30): a local shear-centre gap of 0.08-0.27 m at z 55-85 compensates
+  at the tip; BEM -1.19 / -0.91 pp (equal), -2.30 / -2.56 pp (skin); verdict (b) OPEN: implementation cleared, physical
+  cause not named. S8 weights, production rated twist, wall-flow, N15/N20/N30: tip equal -3.18/-3.08/-3.20, skin
+  -3.20/-3.05/-3.09; N15 vs N30 at z >= 90 equal 0.48 deg (17 %), skin 0.24 deg (7.7 %) (min-norm 21.8 % vs 5.6 %);
+  successive differences equal 0.29 -> 0.51 deg (diverging), skin 0.36 -> 0.24; ring roughness lower with skin. The
+  skin read is the mesh-converging definition (S48 physical justification of D8); the twist PROFILE z >= 90 is not
+  converged to 5 % with either, N20 is an outlier at z 105-114 (rule 9 finding for L5), the tip scalar converges within
+  4 %. Parent: the shear-centre gap is the last open S48 item of step 4; arbiter needed with physics independent of
+  both the mid-surface shell and SONATA's 2D section.
 
