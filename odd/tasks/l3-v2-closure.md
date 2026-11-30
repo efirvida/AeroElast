@@ -1554,7 +1554,7 @@ it; T56/T57 use `sequana_cpu`/`sequana_cpu_bigmem`); outputs under `logs/l3v2/p7
 | T70 | S47 | worker: fix the BeamDyn driver load frame at precone != 0 (L113 ii), RED-first on a closed-form case, rerun the precone -4 BD rows and re-state T67 at precone -4 | done (L115) | tools/l7c_cone_beamdyn.py, tools/l7m_*.py |
 | T71 | S48 | worker: twist remainder: (1) shear-centre / elastic-axis of the shell sections vs the deck 6x6 vs an independent cross-section solve of the yaml layup; (2) S8 weights mesh independence N15/N20/N30; (3) attribution or open | done (L117): C (a); shell vs SONATA shear centre (b) open | tools/l7n_*.py |
 | T72 | S48 | worker: shear-centre arbiter independent of the mid-surface shell and of SONATA: CalculiX solid segments of the yaml layup (L44 workflow) at z 55/70/85/100, D_F and D_E; then name the physical cause of the shell vs SONATA gap (mid-surface offset of thick laminates, TE closure) or keep it open | done (L118): taper (Resal) cause, magnitude and z >= 90 open | tools/l7p_*.py |
-| T73 | S49 | worker: CalculiX solid on the true yaml loft z 55-85, taper slope of D_F and D_E vs the shell | pending | |
+| T73 | S49 | worker: CalculiX solid on the true yaml loft z 55-85, taper slope of D_F and D_E vs the shell | done (L120): tip-lever justified, low-lever residual open | tools/l7q_*.py |
 | T74 | S50 | worker: rated deformed-vs-rigid torque/power/thrust convergence N15/N20/N30 (production, both realisations) | pending | |
 | T69 | S46, S45 | worker: skin wall-length weights in production twist, RED-first, re-measure S35 + anchors | done (L114, L114b-d) | 546acf7 |
 - L93 (2026-11-27, **T55 block A**, worker mwzqceu9-4, rev 3289464, gmsh N20 AR 1 skin=mid (cache b2eef6e47cbe93c9,
@@ -2081,4 +2081,21 @@ it; T56/T57 use `sequana_cpu`/`sequana_cpu_bigmem`); outputs under `logs/l3v2/p7
   min-norm secondary, skin weights, S40 load frame) on gmsh chord-scaled N15, N20, N30 AR 1; convergence of these global
   scalars stated (trend and N20-N30 change); if converged, L5 reports them and the tip twist, and the z >= 90 twist
   profile is declared with its mesh band.
+- L120 (2026-11-30, **T73**, worker mx2mpunu-e, snapshot 39d0ab9 src, `tools/l7q_*.py`, `logs/l3v2/p7q73/` (report.md),
+  SLURM 11763872/76/89/90/94 (solid), 11763873/84 (shell), CalculiX C3D20R). S49. Solid on the true yaml loft (template
+  re-evaluated at every z from `skin_points`, per-cell ply laws, web layers, adhesive-closed TE band), z 62-90, windows
+  71-76-81 (yaml topology constant only for z 52-94, TE flat-back below z 62, so L118's 55-70 window is not
+  reproducible); shell re-run on the same windows N15/N20/N30. Geometry equivalence: shell OML nodes 0.024 mm and solid
+  0.0003 mm from the yaml section; laminate thickness 0.05 mm; mid-surface to ply mid-line 0.6 mm; webs 0.05 mm. Window
+  71-81, levers 10-41 m, D_F = a + b * lever: solid b -0.0028..-0.0030 /m (length 20/24/38 m +/-0.0002; tmax, h/2, z
+  <= 1e-5), a +0.125..+0.130 m; shell b -0.0037..-0.0041, a +0.165..+0.174 (N15-N30, two reads); taper gap vs the
+  prismatic reconstruction at the tip lever: solid -0.122..-0.126 m, shell -0.117..-0.123 m (bands overlap, 4-5 %).
+  D_E matches within the read band. T72 x1.4-2.2 explained: its affine loft scaled the chord about the centroid and
+  inclined the webs (yaml webs at constant x +/-0.35 m): height-only -0.0028 (= true loft), chord-only -0.0034, sum
+  -0.0064. Verdict: taper term justified at the tip lever (shell = better physics than a prismatic beam); OPEN: slope
+  ratio solid/shell 0.74 (0.68-0.81) with a +0.04 m shell section-level offset at lever 0 (GJ agrees 1.8 %), shell -
+  solid D_F up to +0.037 m for levers < 25 m; excluded: junction geometry, TE band, ply law, tilt, length, thickness,
+  in-plane, z resolution; missing: a shell-kinematics isolating variant for the 80 mm cap laminates. Parent note: since
+  CalculiX S8R reproduces our shell (L117), a shell-vs-solid residual is shared by two independent shell
+  implementations, i.e. shell-theory kinematics, not our implementation; naming it still needs the isolating variant.
 
