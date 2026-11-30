@@ -1554,7 +1554,7 @@ it; T56/T57 use `sequana_cpu`/`sequana_cpu_bigmem`); outputs under `logs/l3v2/p7
 | T70 | S47 | worker: fix the BeamDyn driver load frame at precone != 0 (L113 ii), RED-first on a closed-form case, rerun the precone -4 BD rows and re-state T67 at precone -4 | done (L115) | tools/l7c_cone_beamdyn.py, tools/l7m_*.py |
 | T71 | S48 | worker: twist remainder: (1) shear-centre / elastic-axis of the shell sections vs the deck 6x6 vs an independent cross-section solve of the yaml layup; (2) S8 weights mesh independence N15/N20/N30; (3) attribution or open | done (L117): C (a); shell vs SONATA shear centre (b) open | tools/l7n_*.py |
 | T72 | S48 | worker: shear-centre arbiter independent of the mid-surface shell and of SONATA: CalculiX solid segments of the yaml layup (L44 workflow) at z 55/70/85/100, D_F and D_E; then name the physical cause of the shell vs SONATA gap (mid-surface offset of thick laminates, TE closure) or keep it open | pending | |
-| T69 | S46, S45 | worker: skin wall-length weights in production twist, RED-first, re-measure S35 + anchors | done (L114) | see L114 |
+| T69 | S46, S45 | worker: skin wall-length weights in production twist, RED-first, re-measure S35 + anchors | done (L114, L114b-d) | 546acf7 |
 - L93 (2026-11-27, **T55 block A**, worker mwzqceu9-4, rev 3289464, gmsh N20 AR 1 skin=mid (cache b2eef6e47cbe93c9,
   38485 nodes; production coupling mesh 33091 skin nodes, vertex subset), K+K_G+K_SP 7.56 rpm, gravity off, structure
   without precone; SLURM 11761787 base / 11761788 V1, `logs/l3v2/p7a/`). Production load F = (99.16, 836.90) kN/blade.
@@ -1995,6 +1995,10 @@ it; T56/T57 use `sequana_cpu`/`sequana_cpu_bigmem`); outputs under `logs/l3v2/p7
   tools/l7n_*.py and anbax_BAR00.txt not committed); the DEBUG no-init path is in the committed code
   (fsi_participant.py:1099) and `test_the_twist_read_is_silent_when_every_strip_has_a_ring` passes. Final g3 on
   546acf7: SLURM 11763773, pending.
+- L114d (2026-11-29, parent) Final g3 on 546acf7 (SLURM 11763773, 52 min, same command + test_ring_skin_weights.py):
+  4 failed, 288 passed, 1 xfailed; the 4 are the pre-existing `test_force_projection_load_frame` x3 and
+  `test_wall_flow_activation::test_without_the_property_map_every_strip_falls_back`, red on ac0622e too (L108). No
+  T69-caused failure; `test_zhou_fig11_is_a_section_frame_pair` passes. T69 done.
 - L115 (2026-11-29, **T70**, worker, frozen b8d9a5a, `tools/l7c_cone_beamdyn.py` + `l7h_/l7k_/l7l_` users, `tools/l7m_frame.py`, `logs/l3v2/p7m70/`; login node (sbatch blocked by AssocMaxSubmitJobLimit; 11763706 cancelled)). **S47, L113 (ii).**
   BeamDyn 5.0 driver reads point loads as BLADE-frame components at any root orientation (run: single tip loads at up 4 raw == up 0; D^T rows leave a spurious 698 N flap force); T55-T67's rotation by D^T was an error, and
   GlbRotBladeT0 False adds a spurious moment ~ rigid-rotation displacement x F to interior loads (edge force eta 0.65: twist -0.036 -> -0.573 deg), reduced to sin(cone) r F off-node with T0 True.  Fix (one helper,
