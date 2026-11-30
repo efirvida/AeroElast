@@ -1558,6 +1558,9 @@ it; T56/T57 use `sequana_cpu`/`sequana_cpu_bigmem`); outputs under `logs/l3v2/p7
 | T74 | S50 | worker: rated deformed-vs-rigid torque/power/thrust convergence N15/N20/N30 (production, both realisations) | done (L121): globals converged at N20 (C1, C2), non-monotone; z >= 90 profile band declared | tools/l7r_*.py |
 | T75 | S51 | worker: thickness-scaling isolating variant (constant membrane stiffness) shell vs solid, z 71-81 window of L120 | done (L125): criterion not met (0/12), caps-only s = 0.25 leaves the residual unchanged, all-laminate s < 1 confounded (GJ premise fails); residual open | tools/l7s_*.py |
 | T76 | S52 | worker: web-cap junction and TE adhesive isolating variants shell vs solid, z 71-81 window, s = 1 | done (L127): TE adhesive ruled out, junction geometry (W2) removes 16-26 % only (not the cause), webs-removed variant inconclusive (GJ premise fails, solid not length-converged); residual open; rated tip-twist effect 0.05-0.06 deg (1.5-2.2 %) | tools/l7t_*.py |
+| T77 | S53 a b | worker A: prebend fallback guard (RED-first) + o1 ring-centre vs deck r measurement | pending | |
+| T78 | S53 c d | worker B: store hygiene o5 + T7/T17 closure text | pending | |
+| T79 | S53 e | inline: L3 closure statement (o2 declared), hand-off to L5 | pending | |
 | T69 | S46, S45 | worker: skin wall-length weights in production twist, RED-first, re-measure S35 + anchors | done (L114, L114b-d) | 546acf7 |
 - L93 (2026-11-27, **T55 block A**, worker mwzqceu9-4, rev 3289464, gmsh N20 AR 1 skin=mid (cache b2eef6e47cbe93c9,
   38485 nodes; production coupling mesh 33091 skin nodes, vertex subset), K+K_G+K_SP 7.56 rpm, gravity off, structure
@@ -2242,3 +2245,41 @@ it; T56/T57 use `sequana_cpu`/`sequana_cpu_bigmem`); outputs under `logs/l3v2/p7
   -0.052..-0.062 deg (flap -0.057..-0.063, edge +0.001..+0.005) = 1.84-2.21 % of the wall-flow tip twist (-2.826 deg) and 1.52-1.84 % of the min-norm one (-3.400 deg), N20 mean / area -0.0625 deg in both; the lever-dependence of the residual (dD_F at lever 41 m -0.002..+0.006 m) halves the constant-offset
   reading of L125 (0.112 deg); with the variants: W2 -0.037..-0.048, A x 0.01 -0.043..-0.053, A x 100 -0.044..-0.058, W -0.060..-0.133 (not interpretable). Implication for L5: the residual of this window moves the rated tip twist by 0.05-0.06 deg, of the order of the N20-N30 mesh band (1.4 % / 2.6 %); the residual of the other windows
   was not measured, so the whole-span effect is not bounded by this number. Process notes: the account admitted one queued job at a time and a baseline-size solid run took 784 s on sdumont6272 (315 s in L125; 340-375 s on sdumont6248/49), so the remaining runs went in three 36-task dev jobs of three 12-cpu srun steps; W1e3_l20 failed once in an MPI/PMI initialisation of its step and was rerun alone.
+
+- L128 (2026-11-30, user, after L127 and the failed START over the whole branch range) "si hay cosas que revisar
+  revisalas . si ya crees que no se necesita otra iteracion de revision entonces cierra todo para dejar limpio el camino
+  a L5".
+
+- L129 (2026-11-30, parent) Native review, phase 7 src commits one candidate each (worktree `.worktrees/review-prod`,
+  committed-only, base = the commit's parent). Already reviewed earlier: 334b69b..f75e6fb (L58), 2c248d1 (L111b), 546acf7
+  (L114). (1) 3309dad (Np along the local tangent), escalated item 6, lenses risk + reliability: **approved**, lineage
+  review-e225c5a54732f482, authority burned; advisories: R3-silent-zero-prebend-fallback (`ccblade_prebend_cone` returns
+  zeros silently on a prebend shape mismatch, and a blade without `prebend` silently takes the single-frame path,
+  `force_projection.py:193-194`), R3-prod-tests-self-referential (the per-strip tangent check uses the projector's own
+  `_strip_prebend_cone`; the prebend sign is checked only on the synthetic mesh vs CCBlade, never on the IEA-15
+  coupling mesh), R3-beamdyn-mapping-unverified (closed since by T64/T70, L106/L115), R3-frozen-check-import-side-effects
+  (`tools/l7g_frozen_check.py` runs at import). (2) ac0622e (topological ring grouping), escalated item 6, lenses
+  reliability + resilience: **approved**, lineage review-b9420e67e84ad677, burned; advisories: quadratic mid-side nodes
+  grouped apart from their ring corners (`force_projection.py:331-336`, production meshes are linear), synthetic tests
+  miss the far-end reading / one-element cell drop / projection_crossing paths, the production-mesh fixture
+  hard-asserts 33091 nodes with no skip marker and no mesher env. (3) 8cbd939 (coned shell, opt-in): **review
+  unavailable**, START failed before any lineage (candidate-view `git checkout-index` timeout 10 s on Lustre, the known
+  /scratch issue); not retried. (4) 417b0f3 (one Rtip): assess medium, not due. f1497fe, f9764ce (diagnostics, forces
+  bit-identical) and 1f34d84 (sizing guards) are the same class, not due.
+
+- S53 (L128, L3 closure; o2 declared, not attributed): (a) R3-silent-zero-prebend-fallback: a prebend whose shape does
+  not match the stations, or a blade object without `prebend` on the production path, raises a named error instead of
+  silently zeroing (RED first; the production IEA-15 path unchanged bit-for-bit); plus one assertion on the real IEA-15
+  coupling mesh that the prebend offset lies on the +normal_direction side the projector assumes (closes the sign gap of
+  R3-prod-tests-self-referential with an independent read of the mesh geometry, not `_strip_prebend_cone`). (b) o1
+  (P7-8): measure the ring-at-strip-centre vs deck r offset bounded <= 0.07 deg in L91 on the production N20 coupling
+  mesh at rated load, as an effect on rated torque/thrust/tip twist; declare it with its number. (c) o5 store hygiene:
+  contract.yaml verdicts of groups 40/41 restated from their current rows (N20, official yaml), group 41's three stale
+  declarations, groups 28/29 mapped or declared unmapped with the reason, group 72 measured or declared with the reason;
+  `tools/validation_matrix.py check` clean; the `.3e` digest (T51-F5) and dead `compute_centrifugal_prestress` (F7)
+  either done or declared out of the L3 scope with a one-line reason. (d) T7 and T17 closure text from their current rows.
+  (e) L3 closure statement: every L3 row with its reference, mesh and band; o2 declared as an open residual (shell vs
+  solid on the true loft: taper justified at the tip lever, slope ratio 0.74 and +0.04 m lever-0 offset unattributed;
+  thickness, cap thickness, TE adhesive excluded, web-cap junction geometry ~1/5; rated tip-twist effect -0.05..-0.06
+  deg in the z 71-81 window, L127); o3/o4 declared with their bands (L121, L94); 8cbd939 review unavailable stated; the
+  remaining advisories listed as L5 follow-ups.
