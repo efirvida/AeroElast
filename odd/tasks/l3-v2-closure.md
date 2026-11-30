@@ -1553,6 +1553,7 @@ it; T56/T57 use `sequana_cpu`/`sequana_cpu_bigmem`); outputs under `logs/l3v2/p7
 | T68 | S44 | worker: re-anchor guard (c) to an independent S42 reference, NaN-twist test | done (L112) | see L112 |
 | T70 | S47 | worker: fix the BeamDyn driver load frame at precone != 0 (L113 ii), RED-first on a closed-form case, rerun the precone -4 BD rows and re-state T67 at precone -4 | done (L115) | tools/l7c_cone_beamdyn.py, tools/l7m_*.py |
 | T71 | S48 | worker: twist remainder: (1) shear-centre / elastic-axis of the shell sections vs the deck 6x6 vs an independent cross-section solve of the yaml layup; (2) S8 weights mesh independence N15/N20/N30; (3) attribution or open | done (L117): C (a); shell vs SONATA shear centre (b) open | tools/l7n_*.py |
+| T72 | S48 | worker: shear-centre arbiter independent of the mid-surface shell and of SONATA: CalculiX solid segments of the yaml layup (L44 workflow) at z 55/70/85/100, D_F and D_E; then name the physical cause of the shell vs SONATA gap (mid-surface offset of thick laminates, TE closure) or keep it open | pending | |
 | T69 | S46, S45 | worker: skin wall-length weights in production twist, RED-first, re-measure S35 + anchors | done (L114) | see L114 |
 - L93 (2026-11-27, **T55 block A**, worker mwzqceu9-4, rev 3289464, gmsh N20 AR 1 skin=mid (cache b2eef6e47cbe93c9,
   38485 nodes; production coupling mesh 33091 skin nodes, vertex subset), K+K_G+K_SP 7.56 rpm, gravity off, structure
