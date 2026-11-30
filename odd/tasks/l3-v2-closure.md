@@ -1561,7 +1561,7 @@ it; T56/T57 use `sequana_cpu`/`sequana_cpu_bigmem`); outputs under `logs/l3v2/p7
 | T77 | S53 a b | worker A: prebend fallback guard (RED-first) + o1 ring-centre vs deck r measurement | done (L130) | see L130 |
 | T78 | S53 c d | worker B: store hygiene o5 + T7/T17 closure text | partial (L131): 28/29 unmapped and 72 declared (test-side change needed); R2 S-7, groups 34/42, `write_measurement` index defect open | see L131 |
 | T79 | S53 e | inline: L3 closure statement (o2 declared), hand-off to L5 | pending | |
-| T80 | S54 | worker: decompose the S-7 global torsion gap (17.64 %) vs the S-1 sectional GJ gap (8.16 %) | pending | |
+| T80 | S54 | worker: decompose the S-7 global torsion gap (17.64 %) vs the S-1 sectional GJ gap (8.16 %) | done (L133): attributed (R1 accumulated from the root, residual 0.4-1.8 pp), not our implementation (ccx 0.06 %) | tools/l7w_*.py |
 | T69 | S46, S45 | worker: skin wall-length weights in production twist, RED-first, re-measure S35 + anchors | done (L114, L114b-d) | 546acf7 |
 - L93 (2026-11-27, **T55 block A**, worker mwzqceu9-4, rev 3289464, gmsh N20 AR 1 skin=mid (cache b2eef6e47cbe93c9,
   38485 nodes; production coupling mesh 33091 skin nodes, vertex subset), K+K_G+K_SP 7.56 rpm, gravity off, structure
@@ -2337,3 +2337,26 @@ it; T56/T57 use `sequana_cpu`/`sequana_cpu_bigmem`); outputs under `logs/l3v2/p7
   Criterion written before running: the gap is attributed when the named terms close it to within 2 pp of the measured
   ratio; each term carries its number. The test tolerance (5 %) is not touched; the store row of group 34 is re-measured
   to the current reading (a moved anchor recorded as moved, never widened) only after the decomposition.
+
+- L133 (2026-11-30, **T80**, worker mx3l6u3n-6-0d12, snapshot of `src` = HEAD 2a6199f3 at `$SCRATCH/tmp/p7w80/head/src` (every job printed `aeroelast.__file__`), `tools/l7w_*.py`
+  (`l7w_decompose` / `l7w_ccx` / `l7w_bd` / `l7w_report`; nothing under `src/`, `tests/`, `docs/validation`, `odd/`), `logs/l3v2/p7w80/` (report.md, config.md, jobs.txt, s54.sbatch, N15|N20|N30),
+  SLURM decompose 11764489 (N15) / 11764423 (N20) / 11764486 (N30), ccx 11764425, BD 11764426 (first set) / 11764491 (8 variants + 1-D; 11764485 crashed after its BD cases in a stamp line, unused)).
+  S54. Configuration built (stated before the first run, `config.md`): `build_v2_blade(0.25, skin_reference="mid")` of the S-7 test with `V2_BLADE_CHORD_DIVISIONS` 20 (N15 / N30 for the terms in
+  question), gmsh chord-scaled AR 1, min band 2/1.0, 38485 nodes (cache b2eef6e4), 1000 N.m wall shear flow on the tip ring about the ring normal, clamped root, linear static; CalculiX S8R same mesh and
+  force vector; BeamDyn T70 harness (order 32, refine 32, omega 0, +-M) with the vector M n in the BD frame. (i) S-7 as the test reads it: **1.176426 = +17.64 %** (sign: shell twists MORE than the BeamDyn
+  deck, i.e. is softer), 32 rings, 0 NaN; N15 1.178330, N30 1.175126; the S-1 extraction of the same job reads 8.1623 % (signed -8.09 %; N15 8.28, N30 8.01), as stored. (ii) theta_shell / (M int (n.t) dz /
+  GJ_shell(z)) with GJ_shell the S-1 profile of the same mesh, the S-7 integrator and weights: **1.0019** (N15 1.0058, N30 0.9982), within 2 pp: **S-7 is R1 accumulated with a different weighting**.
+  Decomposition of the 17.64 pp (band means of theta_x/theta_ref66, exact telescoping): T1 +1.00 reference (S-7 reads raw K66, S-1 reads 1/(K^-1)[5,5]; not a named term); T2 +17.78 S-1 GJ deficit integrated
+  from the root (z < 0.2 z_tip +13.32, 0.2-0.85 +4.46); T3 -1.14 S-7 ring reading minus the S-1 integral (z < 0.2 -5.17, 0.2-0.6 +3.78, 0.6-0.85 +0.25). Chain 8.16 -> 8.09 signed -> +1.70 compliance
+  (convexity) -> +1.83 K66 -> +7.17 accumulation with the unweighted ring mean -> -1.14 estimator -> 17.64. The weighting is the root band: theta_ref66 grows 331-fold across 0.2-0.85, the rings are uniform in
+  z, 8.17 pp of the 17.64 are accumulated in z < 0.2 z_tip (theta < 2.5e-4 deg, GJ_shell 0.12-0.72 of the deck there, not read by S-1). N15 / N20 / N30: T2 +17.25 / +17.78 / +18.34, T3 -0.42 / -1.14 / -1.83.
+  (iii) CalculiX S8R: shell/ccx **1.000620** over 0.2-0.85 (ccx/beam 1.174457; 0.30-0.90 0.9976), per band within 0.5 pp, tip edge / flap 1.3 / 1.7 % apart: not our implementation. (iv) BeamDyn,
+  theta_BD / theta_ref66: deck 0.9568, SONATA own adhesive 1.0066, SONATA yaml as written 1.2203; shell/BD 1.2468 / 1.1924 / 1.0166, the last a coincidence of opposite band terms (shell excess in z < 0.2,
+  as-written excess in 0.2-0.85); 1-D integrals vs the deck K66: SONATA 1.054, as written 1.244; couplings k16/k26 move the BD ratio 0.9 pp; tip flap / edge under the torque are millimetric in every code
+  (shell -1.22 / +0.71 mm, BD -0.70..-1.26 / +0.86..+1.08 mm). Criterion (written before the run): the named terms (S-1 GJ integrated with the S-7 weighting, per-band global effects, ccx, BD) close the gap
+  to within 2 pp: unexplained 0.42 / 1.14 / 1.83 pp at N15 / N20 / N30 (T1 outside the list: +0.58 / -0.14 / -0.83): **attributed**, with three reservations: the closure is an aggregate of terms that do not
+  close per band (-5.2 root vs +3.8 in 0.2-0.6 at N20; root removed the S-7 reading is +12.5 % against the S-1 integral +7.4 %, the 5 pp being skin-weighted ring fit vs the caps+webs box fit); the margin shrinks
+  with N (0.17 pp at N30) because the S-1 root-station GJ is not converged in N; the taper/Resal term was not isolated (bounded by T3b/T3c and the BD couplings, <= 4 pp / <= 1 pp). Reading for L5: no
+  implementation defect and no global torsion effect beyond S-1; the 17.64 % is not a stiffness gap (twist-weighted 12.6 %, value at 0.85 z_tip 15.6 %, root-removed rate 12.5 %, none within 5 %); S-7's
+  band should not be read as the S-1 band; the reference moves 1 pp (K66 vs 1/(K^-1)) and 5 / 24-29 pp (deck vs SONATA vs SONATA as written, the L117 D1 input question, undecided). The store row of
+  group 34 is NOT re-measured here (T17: re-measure to the current reading after this decomposition, never widened).
