@@ -20,8 +20,8 @@ rows:
       justification: 'Maintainer rule 2026-10-16: every L3 tolerance <= 5 %. Reference is the BeamDyn 6x6 deck reduced to the elastic centre and principal axes (sectional arbiter, decision (b)); a pass is not independent confirmation of the layup.'
     measured:
       status: measured
-      run: unknown
-      date: '2026-11-25'
+      run: 841f277e
+      date: '2026-11-30'
       raw: null
       margin_pct: 7.5774
       text: 'S-1 EI_edge mid-span mean |rel err| (windIO v2 mesh) vs BeamDyn blade deck of the official IEA 15 MW reference turbine (IEA-15-240-RWT_BeamDyn_blade.dat, 6x6 section matrices; each stiffness is that of the load case the shell applies, from the full 6x6: GJ = 1/(K^-1)[6,6], EI = 1/(K^-1)[4,4] / [5,5], EA = K33; S28): 7.5774% (bound: 5.0000%)'
@@ -56,8 +56,8 @@ rows:
       justification: 'Maintainer rule 2026-10-16: every L3 tolerance <= 5 %. Reference is the BeamDyn 6x6 deck reduced to the elastic centre and principal axes (sectional arbiter, decision (b)); a pass is not independent confirmation of the layup.'
     measured:
       status: measured
-      run: unknown
-      date: '2026-11-25'
+      run: 841f277e
+      date: '2026-11-30'
       raw: null
       margin_pct: 4.9663
       text: 'S-1 EI_flap mid-span mean |rel err| (windIO v2 mesh) vs BeamDyn blade deck of the official IEA 15 MW reference turbine (IEA-15-240-RWT_BeamDyn_blade.dat, 6x6 section matrices; each stiffness is that of the load case the shell applies, from the full 6x6: GJ = 1/(K^-1)[6,6], EI = 1/(K^-1)[4,4] / [5,5], EA = K33; S28): 4.9663% (bound: 5.0000%)'
@@ -92,8 +92,8 @@ rows:
       justification: 'Maintainer rule 2026-10-16: every L3 tolerance <= 5 %. Reference is the BeamDyn 6x6 deck (sectional arbiter, decision (b)); a pass is not independent confirmation of the layup. Red at 5 %: see odd/tasks/validation-l3-b3-audit.md ''B3-2 S-1 diagnosis''.'
     measured:
       status: measured
-      run: unknown
-      date: '2026-11-25'
+      run: 841f277e
+      date: '2026-11-30'
       raw: null
       margin_pct: 3.9696
       text: 'S-1 m(r) mid-span mean |rel err| (windIO v2 mesh) vs BeamDyn blade deck of the official IEA 15 MW reference turbine (IEA-15-240-RWT_BeamDyn_blade.dat, 6x6 section matrices; each stiffness is that of the load case the shell applies, from the full 6x6: GJ = 1/(K^-1)[6,6], EI = 1/(K^-1)[4,4] / [5,5], EA = K33; S28): 3.9696% (bound: 5.0000%)'
@@ -128,8 +128,8 @@ rows:
       justification: 'Maintainer rule 2026-10-16: every L3 tolerance <= 5 %. Reference is the BeamDyn 6x6 deck (sectional arbiter, decision (b)); a pass is not independent confirmation of the layup. Red at 5 %: see odd/tasks/validation-l3-b3-audit.md ''B3-2 S-1 diagnosis''.'
     measured:
       status: measured
-      run: unknown
-      date: '2026-11-25'
+      run: 841f277e
+      date: '2026-11-30'
       raw: null
       margin_pct: 8.1623
       text: 'S-1 GJ(r) mid-span mean |rel err| (windIO v2 mesh) vs BeamDyn blade deck of the official IEA 15 MW reference turbine (IEA-15-240-RWT_BeamDyn_blade.dat, 6x6 section matrices; each stiffness is that of the load case the shell applies, from the full 6x6: GJ = 1/(K^-1)[6,6], EI = 1/(K^-1)[4,4] / [5,5], EA = K33; S28): 8.1623% (bound: 5.0000%)'
@@ -164,8 +164,8 @@ rows:
       justification: 'Maintainer rule 2026-10-16: every L3 tolerance <= 5 %. Reference is the BeamDyn 6x6 deck (sectional arbiter, decision (b)); a pass is not independent confirmation of the layup. Red at 5 %: see odd/tasks/validation-l3-b3-audit.md ''B3-2 S-1 diagnosis''.'
     measured:
       status: measured
-      run: unknown
-      date: '2026-11-25'
+      run: 841f277e
+      date: '2026-11-30'
       raw: null
       margin_pct: 7.0168
       text: 'S-1 EA(r) CLT mid-span mean |rel err| (windIO v2 mesh) vs BeamDyn blade deck of the official IEA 15 MW reference turbine (IEA-15-240-RWT_BeamDyn_blade.dat, 6x6 section matrices; each stiffness is that of the load case the shell applies, from the full 6x6: GJ = 1/(K^-1)[6,6], EI = 1/(K^-1)[4,4] / [5,5], EA = K33; S28): 7.0168% (bound: 5.0000%)'

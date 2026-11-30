@@ -20,8 +20,8 @@ rows:
       justification: 'Maintainer rule 2026-10-16: every L3 tolerance <= 5 %. Reference is the OpenFAST BeamDyn static driver on the official deck (K8/K9), not our own beam; the in-house EB beam is printed as a comparison only. BeamDyn p40-p60 move <= 0.13 %.'
     measured:
       status: measured
-      run: unknown
-      date: '2026-11-25'
+      run: 841f277e
+      date: '2026-11-30'
       raw: null
       margin_pct: 4.7539
       text: 'S-2 v2 LC1_gravity uy [m]: shell tip-ring mean (arc-weighted) -2.125401 vs OpenFAST BeamDyn p60 -2.231483 (signed error: -4.7539%, bound: 5.0000%); single argmax-z node -2.124234 (node vs ring -0.0549%), unweighted ring mean -2.125370'
@@ -120,8 +120,8 @@ rows:
       justification: 'Maintainer rule 2026-10-16: every L3 tolerance <= 5 %. Reference is the OpenFAST BeamDyn static driver on the official deck (K8/K9), not our own beam; the in-house EB beam is printed as a comparison only. BeamDyn p40-p60 move <= 0.13 %.'
     measured:
       status: measured
-      run: unknown
-      date: '2026-11-25'
+      run: 841f277e
+      date: '2026-11-30'
       raw: null
       margin_pct: 5.2287
       text: 'S-2 v2 LC4_distributed uy [m]: shell tip-ring mean (arc-weighted) 8.588775 vs OpenFAST BeamDyn p60 9.062631 (signed error: -5.2287%, bound: 5.0000%); single argmax-z node 8.585193 (node vs ring -0.0417%), unweighted ring mean 8.588637'
@@ -156,8 +156,8 @@ rows:
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
       status: measured
-      run: unknown
-      date: '2026-11-25'
+      run: 841f277e
+      date: '2026-11-30'
       raw: null
       margin_pct: 4.5669
       text: 'S-2 v2 LC1 station uy [m] shell z-slab mean (|dz|<0.25 m, area weighted) -2.059756 (BeamDyn -2.158325, signed -4.5669%) vs OpenFAST v5.0.0 BeamDyn p60 node 56 (z 114.845 m, 4.33 chords): 4.5669% (bound: 5.0000%)'
@@ -188,8 +188,8 @@ rows:
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
       status: measured
-      run: unknown
-      date: '2026-11-25'
+      run: 841f277e
+      date: '2026-11-30'
       raw: null
       margin_pct: 1.8083
       text: 'S-2 v2 LC2 station uy [m] shell z-slab mean (|dz|<0.25 m, area weighted) 72.280511 (BeamDyn 73.611629, signed -1.8083%) vs OpenFAST v5.0.0 BeamDyn p60 node 56 (z 114.845 m, 4.33 chords): 1.8083% (bound: 5.0000%)'
@@ -248,8 +248,8 @@ rows:
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
       status: measured
-      run: unknown
-      date: '2026-11-25'
+      run: 841f277e
+      date: '2026-11-30'
       raw: null
       margin_pct: 4.5904
       text: 'S-2 v2 LC4 station uy [m] shell z-slab mean (|dz|<0.25 m, area weighted) 8.235775 (BeamDyn 8.632019, signed -4.5904%) vs OpenFAST v5.0.0 BeamDyn p60 node 56 (z 114.845 m, 4.33 chords): 4.5904% (bound: 5.0000%)'

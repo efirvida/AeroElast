@@ -40,26 +40,39 @@ verdicts:
   - target: blade_s7_torsion.test_v2_s7_global_torsion_ratio_within_b.single
     class: physics
     verdict: rejected
-    audited_rev: 64976d8
+    audited_rev: 841f277e
     files:
+      - tests/validation/blade/v2/test_v2_iea15mw_s7_torsion.py
       - tools/run_s7_torsion.py
       - tools/beam_reference.py
       - tests/IEA15MW/reference/IEA-15-240-RWT_BeamDyn_blade.dat
     arbiters:
       - {kind: reference_model, label: "BeamDyn blade deck K[5,5] of the official IEA 15 MW turbine (v1.1), integrated by our own Timoshenko torsion integral"}
     note: >-
-      L3 store pass 1 (2026-10-27, `regression --group 34 --write`, SLURM 11625624): ratio 1.07171 at
-      es 0.25, error 7.17 %, 2.17 pp over the ceiling: rejected (K3a); was 1.0725 at d5d0fd2. The shell
-      now twists 7.2 % more than the beam (GJ soft), the side S-1 GJ reads (-10.74 % signed). Arbiter
-      reclassified to reference_model by the maintainer (l3-closure L12 (1)); the K[5,5] integral that
-      turns the deck into a twist is still our own code. Earlier record: B3-2 batch 1 (criterion K1-K6, odd/tasks/validation-l3-b3-audit.md, fixed before this
-      verdict). Bound 0.30 -> 0.05 at 19ff1a3. Ratio 0.909073 at es 0.25 on the OML skin
-      (`regression --write`, SLURM 11619654; reproduces the B3-1r head value), error 9.09 %, 4.09 pp
-      over the ceiling: rejected (K3a). The shell twists 9.1 % less than the beam. Replaces the
-      `undecided` of the #20 audit (odd/tasks/issue18-closure-audit.md). Open: S-7 still runs on the
-      OML skin while the other blade anchors run mid-surface (maintainer decision).
-      Restamped 2026-10-28 at 64976d8 (session 19): re-measured at es 0.25 after the additive box-kinematics / S-2 station commits (60d2b34, 4e27c8d, defaults unchanged); value identical to the verdict above (logs/check/l3/close/, logs/check/l3/t15/).
-
+      Restated 2026-11-30 (T79, S53 e) from a re-read at HEAD 841f277e (SLURM 11764587, `regression --group 34`, no write,
+      logs/l3v2/p7x79/reg_g34.json). Test: tests/validation/blade/v2/test_v2_iea15mw_s7_torsion.py on the official windIO v2
+      yaml, gmsh chord-scaled N20 AR 1 (V2_BLADE_CHORD_DIVISIONS=20, rule 9): tip wall-shear-flow torque about the ring normal,
+      production rings with skin wall-length weights, band 0.20-0.85 z_tip. Ratio 1.17643 = +17.6426 %, 12.64 pp over the 5 %
+      ceiling (shell twists MORE than the BeamDyn deck, i.e. is softer): rejected, and the test is a known red. MOVED anchor: the
+      stored row value 8.596 % (92515f2, 2026-11-23) predates the S9 repair (T13, 2d72106: torque about the ring normal, which is
+      9.8 deg off the global z; skin-wall-length estimator; band 0.3-0.9 -> 0.20-0.85, L19); it is kept as the recorded baseline and
+      not overwritten (odd/tasks/validation-matrix-store.md 19). Mesh: 1.178330 / 1.176426 / 1.175126 at N15 / N20 / N30 (spread
+      0.32 pp, L133). ATTRIBUTION (L133, T80, logs/l3v2/p7w80/report.md, criterion written before the run: the named terms close the
+      gap within 2 pp): R1 accumulated from the root. theta_shell / (M int (n.t) dz / GJ_shell(z)) = 1.0019 (N15 1.0058, N30
+      0.9982), GJ_shell the S-1 extraction profile of the same mesh: S-7 is the S-1 GJ deficit (8.16 % mean, group 38) integrated
+      with a different weighting, 8.17 pp of the 17.64 accumulated in z < 0.2 z_tip where theta < 2.5e-4 deg and S-1 does not
+      read. Telescoping: +1.00 reference (raw K66 vs 1/(K^-1)[5,5]), +17.78 S-1 GJ deficit integrated from the root, -1.14 S-7
+      ring estimator minus the S-1 integral; unexplained 0.42 / 1.14 / 1.83 pp at N15 / N20 / N30. Independent shell, CalculiX S8R
+      on the same mesh and force: shell/ccx 1.000620 (0.06 %), so not our implementation. BeamDyn theta_BD / theta_ref66: deck
+      0.9568, SONATA own adhesive 1.0066, SONATA yaml as written 1.2203 (the L117 D1 input question, undecided). Reservations of
+      L133: the closure does not close per band (-5.2 pp root vs +3.8 pp in 0.2-0.6 at N20), the margin shrinks with N because the
+      S-1 root-station GJ is not converged in N, the taper/Resal term was not isolated (<= 4 pp). Reading for L5: no implementation
+      defect and no global torsion effect beyond S-1; the 17.64 % is not a stiffness gap (twist-weighted 12.6 %, value at
+      0.85 z_tip 15.6 %, root-removed 12.5 %), and the 5 % band of S-7 must not be read as the S-1 band. Sensitivity: the GJ route
+      of R1 moves rated torque +0.599 %, thrust +0.891 %, tip twist 3.2675 -> 2.9122 deg (L89, V1). The declare-or-decide item
+      (accept R2 as a declared limitation with the R1 sensitivity, or change the S-7 definition/band) is the maintainer's; the band
+      is not widened here. Superseded records: 7.17 % at es 0.25 (L3 store pass 1, SLURM 11625624, 1.07171), 9.09 % on the OML skin
+      (SLURM 11619654), earlier bounds 0.30 -> 0.05 at 19ff1a3.
 # --- PRE-2 (B1/L1), 2026-10-13: G25 mass matrix and G28 material suite, re-measured at 252a9b5 ---
   - target: material_suite.testisotropicanalytical_test_mitc4_out_o.single
     class: physics
@@ -2410,8 +2423,9 @@ verdicts:
       Measured at 3289464 (SLURM 11761773); re-read at 55ca7971 (SLURM 11764275, no write): rated 1F `same`, rated 2F
       `same` once its block (run 3289464, 0.1325 %) is on the 2F comparison, where it belonged: the 3289464 write had put
       it on the 1E comparison and left the es 0.25 2F block (590ee3c, 0.0626 %), a defect of `write_measurement` that
-      indexes the row's comparisons with the index among the asserted ones (tools/validation_matrix.py, reported, not
-      fixed here). ElastoDyn MBC3 printed only (rated 1F -4.49 %, 1E -7.55 %, 2F -8.01 %, L26). Same hub-radius
+      indexes the row's comparisons with the index among the asserted ones (tools/validation_matrix.py), fixed at
+      fc95af9d (T79); the group was then re-read and written at fc95af9d (SLURM 11764586, N20, all five `same`, each block on
+      its own comparison, rated 1E `not_measured`). ElastoDyn MBC3 printed only (rated 1F -4.49 %, 1E -7.55 %, 2F -8.01 %, L26). Same hub-radius
       mismatch and same mesh-convergence gap as the parked verdict (no N15/N30 modal run on the chord-scaled series; the
       es 0.25 / 0.125 series moved each family <= 0.14 pp). Superseded record: es 0.25, 1F +1.85 %, 2F +0.06 %, 1E
       +0.44 % vs the BeamDyn driver (SLURM 11625458).
@@ -3066,7 +3080,7 @@ verdicts:
   - target: blade_structural_properties.v05_assembled_mass_vs_beam_table
     class: physics
     verdict: trusted
-    audited_rev: 64976d8
+    audited_rev: 841f277e
     files:
       - tests/IEA15MW/reference/IEA-15-240-RWT_BeamDyn_blade.dat
       - tools/beam_reference.py
@@ -3074,12 +3088,16 @@ verdicts:
     arbiters:
       - {kind: reference_model, label: "OpenFAST v5.0.0 BeamDyn summary mass of the official v1.1 deck (66,934.6 kg at p60), matched by the deck integral 66,996.9 kg within 0.093 %"}
     note: >-
-      L3 store pass 1 (2026-10-27, SLURM 11625459): shell 67,150.0 kg vs 66,996.9 kg, +0.23 % at es 0.25,
-      4.77 pp inside (K3c); the sign flipped with the +468 kg of the input audit T9 tree. Earlier record:
-      K11.2 (D6). Shell 66,682.3 kg vs 66,996.9 kg: -0.4695 % at es 0.25 (SLURM 11621355), -0.3529 % at es 0.125 (SLURM 11621349),
-      move 0.12 pp. Honesty note: predicted before measuring (about -0.3 % from G41 and the straight-axis 66,912 kg). G41 judges the
-      same shell mass against the xlsx 67,921 kg; the two official representations differ by 1.4 %.
-      Restamped 2026-10-28 at 64976d8 (session 19): re-measured at es 0.25 after the additive box-kinematics / S-2 station commits (60d2b34, 4e27c8d, defaults unchanged); value identical to the verdict above (logs/check/l3/close/, logs/check/l3/t15/).
+      Restated 2026-11-30 (T79, S53 e) from a re-read at HEAD 841f277e (SLURM 11764587, `regression --group 42`, no write,
+      logs/l3v2/p7x79/reg_g42.json). Test: tests/validation/blade/v2/test_v2_iea15mw_v05_structural_properties.py on the
+      official windIO v2 yaml, gmsh chord-scaled N20 AR 1 (V2_BLADE_CHORD_DIVISIONS=20, rule 9). Assembled shell mass 67,103.9 kg
+      vs the official v1.1 BeamDyn deck integral of M11 over the 117.149 m reference axis, 66,996.9 kg: +0.1598 %, 4.84 pp inside
+      the 5 % ceiling. Same comparison and the same printed value as group 41 (blade_total_mass.v03_assembled_mass_vs_tabular,
+      `same` at 55ca7971), so it carries the same arbiter. MOVED anchor: the stored row value 0.1527 % (88f985a, 2026-11-23)
+      predates the N20 configuration of the comparison (cause mesh, L19: N15 +0.1238 %, N20 +0.1598 %, +0.04 pp; the deck integral
+      is the same on every N); the row keeps it as the recorded baseline and it is not overwritten (store rule 19, delta +0.0071
+      pp). The two other tests of the file are declared non-validation in the group. Superseded record: es 0.25 NuMAD mesh,
+      +0.23 % (L3 store pass 1, SLURM 11625459, 67,150.0 kg), -0.4695 % at es 0.25 in K11.2 (D6).
   - target: blade_static_prescribed.s2_official_lc3_tip_edge_displacement
     class: physics
     verdict: rejected

@@ -82,3 +82,10 @@ sensitivity). Work outside the current step needs the user's explicit go-ahead.
   (-0.32 % / -0.29 %); causes: yaml layup vs BeamDyn deck plus <= 1.9 pp shell over its own layup, no implementation
   bug (phase 6 audit, closed-section composite verification ~1 %). Step 4 (L5 one-way) opens: odd/tasks/l5-one-way.md
   predates the v2 phases (its T11/T13/T14 overlap them) and is reconciled before new work.
+- L11 (2026-11-30) Parent: step 2 closed again after the phase 7 review round (user, l3-v2-closure L128: "cierra todo para
+  dejar limpio el camino a L5"); closure statement with every L3 row, its reference, mesh and band, and the declared
+  residuals in odd/tasks/l3-v2-closure.md L134. New since L10: S-7 reads 17.64 % after the S9 repair and is attributed to
+  the S-1 GJ deficit accumulated from the root (CalculiX parity 0.06 %, L133); o2 shell vs solid residual declared
+  (rated tip twist -0.05..-0.06 deg in z 71-81, L127); o1 ring-centre offset <= 0.032 deg twist (L130). The contract still
+  reports L3 open (it requires nothing open). Step 4 (L5 one-way) continues in odd/tasks/l5-one-way.md with the L134
+  carried items.

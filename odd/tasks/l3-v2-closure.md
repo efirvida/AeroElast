@@ -1560,7 +1560,7 @@ it; T56/T57 use `sequana_cpu`/`sequana_cpu_bigmem`); outputs under `logs/l3v2/p7
 | T76 | S52 | worker: web-cap junction and TE adhesive isolating variants shell vs solid, z 71-81 window, s = 1 | done (L127): TE adhesive ruled out, junction geometry (W2) removes 16-26 % only (not the cause), webs-removed variant inconclusive (GJ premise fails, solid not length-converged); residual open; rated tip-twist effect 0.05-0.06 deg (1.5-2.2 %) | tools/l7t_*.py |
 | T77 | S53 a b | worker A: prebend fallback guard (RED-first) + o1 ring-centre vs deck r measurement | done (L130) | see L130 |
 | T78 | S53 c d | worker B: store hygiene o5 + T7/T17 closure text | partial (L131): 28/29 unmapped and 72 declared (test-side change needed); R2 S-7, groups 34/42, `write_measurement` index defect open | see L131 |
-| T79 | S53 e | inline: L3 closure statement (o2 declared), hand-off to L5 | pending | |
+| T79 | S53 e | inline: L3 closure statement (o2 declared), hand-off to L5 | done (L134): L3 v2 closed with declared residuals; write_measurement index defect fixed | fc95af9d, closure commit |
 | T80 | S54 | worker: decompose the S-7 global torsion gap (17.64 %) vs the S-1 sectional GJ gap (8.16 %) | done (L133): attributed (R1 accumulated from the root, residual 0.4-1.8 pp), not our implementation (ccx 0.06 %) | tools/l7w_*.py |
 | T69 | S46, S45 | worker: skin wall-length weights in production twist, RED-first, re-measure S35 + anchors | done (L114, L114b-d) | 546acf7 |
 - L93 (2026-11-27, **T55 block A**, worker mwzqceu9-4, rev 3289464, gmsh N20 AR 1 skin=mid (cache b2eef6e47cbe93c9,
@@ -2360,3 +2360,64 @@ it; T56/T57 use `sequana_cpu`/`sequana_cpu_bigmem`); outputs under `logs/l3v2/p7
   implementation defect and no global torsion effect beyond S-1; the 17.64 % is not a stiffness gap (twist-weighted 12.6 %, value at 0.85 z_tip 15.6 %, root-removed rate 12.5 %, none within 5 %); S-7's
   band should not be read as the S-1 band; the reference moves 1 pp (K66 vs 1/(K^-1)) and 5 / 24-29 pp (deck vs SONATA vs SONATA as written, the L117 D1 input question, undecided). The store row of
   group 34 is NOT re-measured here (T17: re-measure to the current reading after this decomposition, never widened).
+
+- L134 (2026-11-30, parent, **T79**, S53 e; HEAD 841f277e + the uncommitted store work of this entry; regression jobs SLURM
+  11764586 (g40), 11764587 (g34, g42), 11764588 (g38, g39), `logs/l3v2/p7x79/`). **L3 v2 CLOSED for the thesis with declared
+  residuals** (user L128: "cierra todo para dejar limpio el camino a L5"). `tools/validation_matrix.py contract --level L3`
+  still reports L3 open, because it requires nothing open; the reds below are declared, not passed (L4 precedent,
+  thesis-validation-plan L5). Mesh, unless stated: gmsh chord-scaled N20 AR 1 (`V2_BLADE_CHORD_DIVISIONS=20`) on the official
+  windIO v2 yaml, convergence evidence `odd/tasks/gmsh-chord-scaled-mesh.md` (N15-N30) and L19/L121 here. Band 5 %
+  (maintainer rule 2026-10-16) unless stated.
+
+  | group / row | reference (arbiter) | mesh of the stored block | band | margin | contract |
+  |---|---|---|---|---|---|
+  | 5 mesh_convergence | CalculiX, same mesh | 7dfe78d (not re-measured in phase 7) | 1 % / 5 % | 0.51 % / **13.98 % red** | undecided |
+  | 20 anchor_beam | BeamDyn deck EA, GJ; ElastoDyn FlpStff, EdgStff (identity of the input) | 16fce45 | 1 % / 2 % | 0.002 / 0.005 / 1.92 / 1.80 % | trusted |
+  | 23 ccx.0-4 | CalculiX S8R, same mesh | 73b2b19 (not re-measured in phase 7) | 5 % | 0.01-0.12 % | trusted |
+  | 23 beamd.3 / .4 / .5 / .6 / .7 | BeamDyn | 73b2b19 | 5 % | 2.11 / 2.54 / **7.07** / **5.05** / not printed | trusted / trusted / rejected / undecided / undecided |
+  | 34 S-7 | BeamDyn deck K55, own torsion integral | moved anchor: stored 8.596 % (92515f2, pre-S9); N20 at HEAD 17.64 % | 5 % | **17.64 % red** | rejected @841f277e, attributed (L133) |
+  | 38 S-1 EI_edge / EI_flap / m / GJ / EA | BeamDyn 6x6 at the elastic centre | N20, restamped 841f277e | 5 % | **7.58** / 4.97 / 3.97 / **8.16** / **7.02** | rejected / trusted / trusted / rejected / rejected |
+  | 39 S-2 LC1 / LC2 / LC3 / LC4 tip | BeamDyn p60 | N20, restamped 841f277e (LC2, LC3 info-only) | 5 % | 4.75 / - / - / **5.23** | rejected / undecided / rejected / rejected |
+  | 39 S-2 interior station lc1 / lc2 / lc4 | BeamDyn node 56 | N20, restamped 841f277e (lc3 info-only) | 5 % | 4.57 / 1.81 / 4.59 | no verdict |
+  | 40 S-4 parked 1F / 1E / 2F, rated 1F / 1E / 2F | BeamDyn modal p20 (OpenFAST v5 MBC3) | N20, restamped fc95af9d (rated 1E info-only) | 5 % | +2.19 / -1.29 / -0.02, +1.72 / - / -0.13 (2.1888 / 1.2940 / 0.0159, 1.7196 / - / 0.1325) | trusted @55ca7971 |
+  | 41 V-03 mass | BeamDyn deck integral 66,996.9 kg | N20 | 5 % | 0.1598 % | trusted @55ca7971 |
+  | 42 V-05 mass | same deck integral | moved anchor: stored 0.1527 % (88f985a); N20 at HEAD 0.1598 % | 5 % | 0.1598 % | trusted @841f277e |
+  | 72 iea15 / iea22 / iea34 skin mass | windIO yaml laminate, analytical | not in the store (unaudited); direct pytest L131 | 0.5 % / 1 % | +0.007 / -0.001 / -0.001 % | no verdict |
+
+  Declared residuals (each with its number; none is a pass): **R1** S-1 GJ / EI_edge / EA red (deck provenance, the L117 D1
+  input question deck vs SONATA vs yaml as written, undecided; GJ route sensitivity at rated: torque +0.599 %, thrust
+  +0.891 %, tip twist 3.2675 -> 2.9122 deg, L89 V1). **R2** S-7 17.64 %: R1 accumulated from the root (theta_shell / S-1 GJ
+  integral 1.0019; shell/ccx 1.00062; unexplained 1.14 pp at N20), not a stiffness gap, its band not to be read as the S-1
+  band (L133). **S-2** LC4 5.23 % and LC1 rejected inside the band (contract text, unchanged in phase 7). **o1** ring-centre
+  vs deck r: twist shift <= 0.020 / 0.032 deg (bound 0.07), torque +0.002 / +0.004 pp, thrust +0.005 / +0.009 pp (L130).
+  **o2** shell vs solid on the true loft, z 71-81 window: slope ratio ~0.74 and lever-0 offset +0.04 m unattributed; taper
+  justified at the tip lever (4-5 %); thickness scaling (0/12), cap thickness, TE adhesive (12/12) excluded; web-cap junction
+  geometry ~1/5 (16-26 %); rated tip-twist effect -0.052..-0.062 deg (1.5-2.2 %), whole-span effect not bounded (L125, L127).
+  **o3** twist profile at z >= 90 not converged pointwise: mesh band 0.2 / 0.5 / 0.9 deg at z 90-100 / 100-110 / 110-tip;
+  global scalars converge at N20 (torque +-0.11 pp, thrust +-0.14 pp, tip twist +-0.05 deg) (L121). **o4** -1.8 pp EI_edge
+  shell vs layup unattributed, AR > 3 bounded at 0.41 pp (L94). **Groups 5 and 23** were not re-measured on N20 in phase 7:
+  their numbers are on the meshes named in the table. **Review**: 8cbd939 (T60 opt-in coned shell) native review unavailable
+  (START failed before any lineage, `git checkout-index` 10 s timeout on Lustre, not retried, L129); 3309dad and ac0622e
+  approved with advisories; 417b0f3 and dc5e0f6 medium, not due.
+
+  Store work of this entry: `write_measurement` index defect fixed (`compare_row` keeps each asserted comparison's own
+  position in `comparisons`; RED on 841f277e, GREEN with the fix,
+  `tools/tests/test_validation_matrix.py::test_regression_write_puts_the_measurement_on_the_asserted_comparison_after_an_info_only_one`);
+  groups 38 and 39 restamped (`same`, `--write`); groups 34 and 42 MOVED, not written (store rule 19), restated in
+  `contract.yaml` and the row notes/history. Group 40 re-read and written with the fixed tool (SLURM 11764586,
+  all five `same`, each block on its own comparison, run stamp fc95af9d whose `src` equals 841f277e). Real-store tools tests: see
+  carried items. `tools/validation_matrix.py check`: 379 rows, 535 comparisons, 0 errors, 2 warnings (groups 27, 32 on no level).
+
+  Carried to L5 (follow-ups, not L3 blockers): S8 production-twist definition (L97); o2 whole-span effect; o3 band for any
+  pointwise twist comparison; the deck vs SONATA input question (L117 D1); how a re-baseline of a repaired test (G34) and a
+  moved mesh anchor (G42) is recorded in the store; groups 28/29 unmapped (test-side change); store drift: the real-store
+  tools tests `test_every_group_re_derives_to_the_rows_on_disk` and `test_the_real_store_status_reports_no_pending_migration`
+  are red at 841f277e (clean worktree) with the identical set as on this tree: 18 groups whose rows no longer match their
+  tests (15, 16, 18, 20, 22-28, 31, 32, 34, 36, 46, 52, 57) and a contract target `viterna_manual.closed_form` that is no
+  row or node (`logs/l3v2/p7x79/realstore_2tests{,_base841}.log`), pre-existing, re-derived per group, never in bulk;
+  `engine.py:281` ignores a mismatched prebend in the BEM solver (L130); advisories R3-frozen-check-import-side-effects,
+  quadratic mid-side nodes grouped apart from ring corners (`force_projection.py:331-336`, production meshes linear),
+  synthetic-test gaps (far-end reading, one-element cell drop, projection_crossing), 33091-node fixture without a skip
+  marker; known reds o6 (`test_force_projection_load_frame` x3, `test_wall_flow_activation::...falls_back`, L123). Declared
+  outside L3: T51-F5 (`.3e` digest) and T51-F7 (dead `compute_centrifugal_prestress`, deletion scheduled in
+  `odd/tasks/l5-one-way.md`).
