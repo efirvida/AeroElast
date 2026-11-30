@@ -1555,7 +1555,7 @@ it; T56/T57 use `sequana_cpu`/`sequana_cpu_bigmem`); outputs under `logs/l3v2/p7
 | T71 | S48 | worker: twist remainder: (1) shear-centre / elastic-axis of the shell sections vs the deck 6x6 vs an independent cross-section solve of the yaml layup; (2) S8 weights mesh independence N15/N20/N30; (3) attribution or open | done (L117): C (a); shell vs SONATA shear centre (b) open | tools/l7n_*.py |
 | T72 | S48 | worker: shear-centre arbiter independent of the mid-surface shell and of SONATA: CalculiX solid segments of the yaml layup (L44 workflow) at z 55/70/85/100, D_F and D_E; then name the physical cause of the shell vs SONATA gap (mid-surface offset of thick laminates, TE closure) or keep it open | done (L118): taper (Resal) cause, magnitude and z >= 90 open | tools/l7p_*.py |
 | T73 | S49 | worker: CalculiX solid on the true yaml loft z 55-85, taper slope of D_F and D_E vs the shell | done (L120): tip-lever justified, low-lever residual open | tools/l7q_*.py |
-| T74 | S50 | worker: rated deformed-vs-rigid torque/power/thrust convergence N15/N20/N30 (production, both realisations) | pending | |
+| T74 | S50 | worker: rated deformed-vs-rigid torque/power/thrust convergence N15/N20/N30 (production, both realisations) | done (L121): globals converged at N20 (C1, C2), non-monotone; z >= 90 profile band declared | tools/l7r_*.py |
 | T69 | S46, S45 | worker: skin wall-length weights in production twist, RED-first, re-measure S35 + anchors | done (L114, L114b-d) | 546acf7 |
 - L93 (2026-11-27, **T55 block A**, worker mwzqceu9-4, rev 3289464, gmsh N20 AR 1 skin=mid (cache b2eef6e47cbe93c9,
   38485 nodes; production coupling mesh 33091 skin nodes, vertex subset), K+K_G+K_SP 7.56 rpm, gravity off, structure
@@ -2099,3 +2099,30 @@ it; T56/T57 use `sequana_cpu`/`sequana_cpu_bigmem`); outputs under `logs/l3v2/p7
   CalculiX S8R reproduces our shell (L117), a shell-vs-solid residual is shared by two independent shell
   implementations, i.e. shell-theory kinematics, not our implementation; naming it still needs the isolating variant.
 
+- L121 (2026-11-30, **T74**, parent, frozen snapshot 39d0ab9 src first on PYTHONPATH (printed `aeroelast.__file__`),
+  `tools/l7r_run.py` = `tools/l7a_run.py` with shell AND coupling mesh at chord division N, `tools/l7r_report.py`,
+  `logs/l3v2/p7r74/` (report.txt, s50.sbatch), SLURM 11763849/50/87/88/95 (11763868 N30 OOM at 298 s, rerun as 87).
+  S50. Meshes gmsh chord-scaled AR 1: N15 23070 nodes (cache f672b20c), N20 38485 (b2eef6e4), N30 83953 (85cfd818);
+  rigid torque 19996330 N m and rigid thrust 2488962 N identical on the three meshes (spread 0). Criterion declared in
+  the report docstring before reading: C1 |d30 - d20| <= 5 % |d30|, C2 <= 1/4 of the min-norm minus wall-flow spread at
+  N30, C3 monotone (Richardson only if C3). d = deformed/rigid - 1, N15/N20/N30:
+  base wall-flow torque (= power) -4.63/-4.99/-4.87 %, thrust -10.12/-10.45/-10.31 %; base min-norm torque
+  -3.54/-3.66/-3.64 %, thrust -8.50/-8.60/-8.59 %; V1 wall-flow torque -4.25/-4.59/-4.48 %, thrust -9.48/-9.80/-9.67 %;
+  V1 min-norm torque -3.23/-3.34/-3.32 %, thrust -7.86/-7.96/-7.96 %. C1 and C2 hold for every quantity, realisation and
+  variant (worst: wall-flow torque N20-N30 +0.11 pp = 2.3-2.5 % of d30 vs a 1/4 spread of 0.29-0.31 pp). C3 fails
+  everywhere: N20 overshoots (N15->N20 -0.35 pp, N20->N30 +0.11 pp), so no Richardson estimate; the mesh band is the
+  observed N20-N30 difference, not an extrapolated error. N15 fails C1 for wall-flow torque (7.2-7.6 %): N15 is a
+  convergence point only. Tip: flap 16.81/16.79 m (N20/N30, 0.1 %), edge 0.1 %; tip twist wall-flow base -2.83/-2.87 deg
+  (1.4 %), V1 -2.52/-2.52 (0.0 %), min-norm base -3.40/-3.49 (2.6 %), V1 -3.09/-3.14 (1.6 %).
+  Twist profile z >= 90 (53 strips, strip z matched within 0.32 m): NOT converged pointwise. Spread over N15/N20/N30 max
+  0.87-0.91 deg at z 114.6 (25-35 % of |tip|), mean 0.17-0.29 deg; by band: z 90-100 max 0.15-0.18 deg, z 100-110 max
+  0.24-0.48 deg, z 110-tip max 0.87-0.91 deg. N20 is the roughest profile (rms second difference wall-flow 1.00 vs
+  0.41/0.43 deg for N15/N30; min-norm 0.73 vs 0.31/0.29); N20 and N30 agree to 0.01 deg at z 105.3 but differ 0.19 deg at
+  z 111.15. BeamDyn under the same binned loads moves <= 0.08 deg between N, so the profile scatter is the shell
+  section-rotation read, not the load. Verdict on S50/D11: the global scalars L5 consumes (torque, power, thrust deltas
+  and tip twist) are converged at N20 within the declared criteria, band +/-0.11 pp torque and +/-0.14 pp thrust
+  (wall-flow), +/-0.02 / +/-0.01 pp (min-norm), tip twist +/-0.05 deg; the z >= 90 twist profile is declared with a mesh
+  band of 0.2 deg (z 90-100), 0.5 deg (z 100-110) and 0.9 deg (z 110-tip), and L5 must not compare it pointwise at a
+  tighter level. Open, not blocking L5: the N20 profile roughness (candidate: ring node-count steps of the wall-flow read
+  at z >= 100, cf. the open-ring-chain finding in memory); `revision` reads "unknown" in the N20 and N15-V1 JSONs because
+  it records the cwd HEAD, not the snapshot, which the printed `aeroelast.__file__` fixes.
