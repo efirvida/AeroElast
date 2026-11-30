@@ -1445,7 +1445,7 @@ user. No band, no test, no store row is changed by T44.
 | T51 | S33 a, S34 | explore: store patterns 41/42/44/59/71/72 and the S-4 rotating pipeline (Rust K_G, prestress, mode matching) | done (L91, read-only) | - |
 | T52 | S33 b, S34 | explore: BEM loads -> shell nodal forces (projection, frames, conservation, units, radius) | done (L91, read-only) | - |
 | T53 | S33 a b, S34 | explore: section rotation estimator, deformed geometry fed back to the BEM, TE strip aspect (twist and EI_edge) | done (L91, read-only) | - |
-| T54 | S33 S34 | inline: record T51-T53, specs for the measurements, closure | pending | |
+| T54 | S33 S34 | inline: record T51-T53, specs for the measurements, closure | done (L91 record, L92 specs, L123 closure) | see L123 |
 - L91 (2026-11-27, **phase 7 audit results**, explorers mwzpwpcx-1 (T51), mwzpwpdq-2 (T52), mwzpwped-3 (T53), read-only,
   nothing executed; effects are estimates until measured; parent spot-check: `cases/l5_*/*/fluid.yaml` set no
   `wall_flow_realisation`, `run_bem_fsi.py:205` defaults it off)
@@ -1539,9 +1539,9 @@ it; T56/T57 use `sequana_cpu`/`sequana_cpu_bigmem`); outputs under `logs/l3v2/p7
 |---|---|---|---|---|
 | T55 | S35 | worker (block A) | done (L93) | see L93 |
 | T56 | S36 | worker (block B) | done (L94) | see L94 |
-| T58 | S35 c d | inline + SLURM: store entry (group or declared) for the two P7 RED tests, `check.sh full --only <file> --record` known-red | pending | |
-| T59 | S38 | explore + worker: wall-flow skipped strips on the production coupling mesh, cause, RED-first fix, re-measure | steps 1-2 done (L100, L101); step 3 (force-changing fix) awaits decision D3 | f9764ce (step 1); step 2 see L101 |
-| T60 | S39 | explore (design map) then worker: coned shell structure, RED-first, re-measure | implemented opt-in, measured L100; acceptance (1) not met, decisions D1/D2 open | uncommitted |
+| T58 | S35 c d | inline + SLURM: store entry (group or declared) for the two P7 RED tests, `check.sh full --only <file> --record` known-red | done (L122): both green, nothing to register | 865f7afb (measured) |
+| T59 | S38 | explore + worker: wall-flow skipped strips on the production coupling mesh, cause, RED-first fix, re-measure | steps 1-2 done (L100, L101); step 3: D3 decided L102, fix = T63 (S41) done L105 (reconciled L123) | f9764ce (step 1); step 2 see L101 |
+| T60 | S39 | explore (design map) then worker: coned shell structure, RED-first, re-measure | implemented opt-in, measured L100; D1/D2 decided L102, committed via T61 (L103), D1 by T62 (L104) (reconciled L123) | 8cbd939e |
 | T57 | S37 | worker (block C) | done (L95) | see L95 |
 | T61 | S39, D2 | inline: revert the post-result widening, commit T60 opt-in implementation with its RED conservation test | done (L103) | see L103 |
 | T62 | S40 | worker: load frame from the local undeformed tangent (cone + prebend), RED-first, re-measure S35 (c) and the coned shell vs BeamDyn | frame + conservation done (L104); BeamDyn re-measure unsettled -> T64 | see L104 |
@@ -2126,3 +2126,30 @@ it; T56/T57 use `sequana_cpu`/`sequana_cpu_bigmem`); outputs under `logs/l3v2/p7
   tighter level. Open, not blocking L5: the N20 profile roughness (candidate: ring node-count steps of the wall-flow read
   at z >= 100, cf. the open-ring-chain finding in memory); `revision` reads "unknown" in the N20 and N15-V1 JSONs because
   it records the cwd HEAD, not the snapshot, which the printed `aeroelast.__file__` fixes.
+
+- L122 (2026-11-30, **T58**, parent, HEAD 865f7afb, `scripts/check.sh full --only` on the two S35 c/d files, log
+  `logs/check/full-only-20261130T090345.log`, 3 passed in 396 s). Both P7 tests written RED in L93 are now GREEN, with
+  their bounds unchanged (0.5 %, 0.05 deg/strip): conservation F_axial/(T/3) - 1 = +0.0607 % (coned structure, no hand
+  factor; was +0.628 % in L93, S40 load frame L104), Q_nodal/(Q/3) - 1 = -0.0206 % (L104 -0.0136 %; the move stays far
+  inside the bound and was not attributed); bending leak ex and ey max 0.0000 deg (tilt-aware estimator T65, L109;
+  was 0.105 / 0.868 deg). Nothing to add to known-red; no store group: both are pass/fail guards with written bounds,
+  not residual rows, so the store entry S35 c/d asked for is declared "not needed, guarded by the tests".
+
+- L123 (2026-11-30, **T54 phase 7 closure**, parent, from the read-only map of explorer mx37zg6l-1 over L91-L122).
+  Disposition of the L91 audit: P7-1 torsion realisation -> both reported, wall-flow primary, spread as model-form
+  uncertainty (D7/S45, L111, L114); P7-2 L5 load -> re-measured (L93, GJ declaration holds); P7-3 precone -> coned shell
+  opt-in `bem.cone_structure` (T60/T61, L100-L103) and BeamDyn frame (T70, L115); P7-4 conservation -> green (L104,
+  L122); P7-5 S-5 AeroDyn 27-36 % -> frame sign, +1.7/+1.4 % in the current frame (L95); P7-6 global-z twist ->
+  superseded by T65/T69 (L109, L114); P7-7 bending leak -> 0.0000 deg (T65, L109, L122); P7-9 S-4 on es 0.25 -> N20
+  rows (L94); P7-10 S-1 vs S-4 -> declared, root zone (L94); P7-11 TE aspect -> withdrawn by measurement (L94).
+  Rated global scalars converged at N20 (L121). Rows T59/T60 reconciled (decisions in L102, work in T61-T63).
+  STILL OPEN after phase 7 (none was closed by a reading): (o1) P7-8 ring at strip centre vs deck r, bounded <= 0.07 deg
+  in L91, never measured; (o2) twist remainder shell vs BeamDyn: taper (Resal) justified at the tip lever (L120), slope
+  ratio solid/shell 0.74 and the +0.04 m lever-0 offset unexplained, shell-kinematics isolating variant missing; (o3)
+  z >= 90 twist profile declared with mesh band 0.2/0.5/0.9 deg, N20 roughness unattributed (L121); (o4) -1.8 pp
+  EI_edge shell over layup unattributed (L94); (o5) store hygiene: contract.yaml verdicts of groups 40/41 still quote
+  es 0.25 / xlsx, group 41 three stale declarations, groups 28/29 unmapped, group 72 unmeasured, `.3e` digest change
+  deferred (T51-F5), dead `compute_centrifugal_prestress` (F7); (o6) known reds: `test_force_projection_load_frame` x3,
+  `test_wall_flow_activation::...falls_back`, `test_v2_s7_global_torsion_ratio_within_band` 17.64 % (pre-T65), all
+  pre-existing at ac0622e (L114d); (o7) T7 and T17 closure text. Whether o1-o4 are declared residuals of L3 or block
+  the L3 closure is a user decision (L116 criterion: accepted only if the physics justifies it).
