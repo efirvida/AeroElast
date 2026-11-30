@@ -1553,7 +1553,7 @@ it; T56/T57 use `sequana_cpu`/`sequana_cpu_bigmem`); outputs under `logs/l3v2/p7
 | T68 | S44 | worker: re-anchor guard (c) to an independent S42 reference, NaN-twist test | done (L112) | see L112 |
 | T70 | S47 | worker: fix the BeamDyn driver load frame at precone != 0 (L113 ii), RED-first on a closed-form case, rerun the precone -4 BD rows and re-state T67 at precone -4 | done (L115) | tools/l7c_cone_beamdyn.py, tools/l7m_*.py |
 | T71 | S48 | worker: twist remainder: (1) shear-centre / elastic-axis of the shell sections vs the deck 6x6 vs an independent cross-section solve of the yaml layup; (2) S8 weights mesh independence N15/N20/N30; (3) attribution or open | done (L117): C (a); shell vs SONATA shear centre (b) open | tools/l7n_*.py |
-| T72 | S48 | worker: shear-centre arbiter independent of the mid-surface shell and of SONATA: CalculiX solid segments of the yaml layup (L44 workflow) at z 55/70/85/100, D_F and D_E; then name the physical cause of the shell vs SONATA gap (mid-surface offset of thick laminates, TE closure) or keep it open | pending | |
+| T72 | S48 | worker: shear-centre arbiter independent of the mid-surface shell and of SONATA: CalculiX solid segments of the yaml layup (L44 workflow) at z 55/70/85/100, D_F and D_E; then name the physical cause of the shell vs SONATA gap (mid-surface offset of thick laminates, TE closure) or keep it open | done (L118): taper (Resal) cause, magnitude and z >= 90 open | tools/l7p_*.py |
 | T69 | S46, S45 | worker: skin wall-length weights in production twist, RED-first, re-measure S35 + anchors | done (L114, L114b-d) | 546acf7 |
 - L93 (2026-11-27, **T55 block A**, worker mwzqceu9-4, rev 3289464, gmsh N20 AR 1 skin=mid (cache b2eef6e47cbe93c9,
   38485 nodes; production coupling mesh 33091 skin nodes, vertex subset), K+K_G+K_SP 7.56 rpm, gravity off, structure
@@ -2049,4 +2049,22 @@ it; T56/T57 use `sequana_cpu`/`sequana_cpu_bigmem`); outputs under `logs/l3v2/p7
   converged to 5 % with either, N20 is an outlier at z 105-114 (rule 9 finding for L5), the tip scalar converges within
   4 %. Parent: the shear-centre gap is the last open S48 item of step 4; arbiter needed with physics independent of
   both the mid-surface shell and SONATA's 2D section.
+- L118 (2026-11-29, **T72**, worker mx2ie6xo-d, frozen 70597b5 for the shell, `tools/l7p_*.py`, `logs/l3v2/p7p72/`
+  (report.md), SLURM 11763788/92/808/821/827/839, CalculiX C3D20R ccx_i8_pardiso). S48. Solid of the yaml layup (T9d
+  tool). D_F (m) z 55/70/85/100: solid closed TE (SONATA adhesive) +0.068/+0.083/+0.161/+0.147; solid yaml as written
+  +0.40 (not length-converged)/+0.083/+0.176/+0.198; shell N20 -0.029/-0.009/+0.081/+0.204; SONATA own adhesive
+  +0.053/+0.086/+0.163/+0.141; SONATA as written +0.233/+0.239/+0.263/+0.192; deck +0.077/+0.096/+0.149/+0.121;
+  tapered solid, tip lever -0.367/-0.199/-0.018/+0.086. Solid convergence: length 8 -> 16 chords <= 0.0042 m,
+  thickness <= 0.0004 m, in-plane <= 0.0026 m (GJ_eff +0.8..+1.8 % over length, less converged). Section D_E: solid
+  matches deck and SONATA <= 2 %. Cause tests: mid-surface offset <= 0.017 m (not the cause); TE closure dominates the
+  solid (z55 0.324 as written -> 0.068 closed; the yaml lists the adhesive but no bonded-TE layer, so the as-written TE
+  is ill-posed and the adhesive-closed models represent the blade), the shell is insensitive to it (<= 0.035 m).
+  Cause found: non-prismatic taper (cap-inclination / Resal shear, M dlnH/dz) that a prismatic-6x6 beam cannot carry:
+  shell - SONATA = a + b * lever, a 0.02-0.05 m, b -0.0030..-0.0040 /m (D_F), -0.009 /m (D_E z 55-70, the L117 20-24 %
+  edge-to-twist gap), mesh-stable N15/N20/N30; at the 54 m tip lever -0.17 m (D_F), -0.50 m (D_E). The independent
+  tapered solid agrees in sign and linearity (zero at lever 0) with a slope 1.4-2.2x the shell's (its loft is
+  approximate). Verdict: (a) not our code (S8R, lever-0 agreement with SONATA <= 0.05 m); (b) justified at z 55-85 by
+  the taper term, the shell being the better physics there; still open: the taper-slope magnitude (needs a solid on the
+  true yaml loft), the solid edge-force taper run for D_E, and z >= 90 (shell profile unconverged, L117). BEM
+  sensitivity unchanged from L117 (shell - BD(SONATA) -1.2 / -0.9 pp equal, -2.3 / -2.6 pp skin, torque/thrust).
 
