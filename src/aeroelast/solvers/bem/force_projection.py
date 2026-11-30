@@ -384,6 +384,23 @@ def _drawing_has_crossing(points: np.ndarray, edges, span_dir: np.ndarray) -> bo
     return False
 
 
+class PrebendError(ValueError):
+    """The blade prebend the load frame needs cannot be read (S53 a, ``odd/tasks/l3-v2-closure.md`` L129)."""
+
+
+class PrebendShapeError(PrebendError):
+    """The prebend array does not have the shape of the stations: zeros would be a silently straight blade."""
+
+
+class MissingPrebendError(PrebendError):
+    """The blade object has no ``prebend`` and the caller did not declare a straight blade (``prebend=None``)."""
+
+
+#: Default of ``ForceProjector(prebend=...)``: read ``blade_aero.prebend``.  ``None`` declares a straight blade, an array
+#: supplies the per-station prebend for an object that has none.
+_BLADE_PREBEND = object()
+
+
 def ccblade_prebend_cone(
     r: np.ndarray,
     prebend: np.ndarray,
@@ -402,11 +419,22 @@ def ccblade_prebend_cone(
     CCBlade's constructor (``ccblade.py:576-588``) first enforces unique points at hub and tip: a first station sitting
     on ``Rhub`` (a last one on ``Rtip``) is moved inward to the 1 % (99 %) point of the station span, and the last
     station's prebend is interpolated at the 99 % point.  The deck stations of the IEA 15 MW blade sit on both, and the moved stations carry the
-    steepest prebend, so the same adjustment is applied here.  Zero for a blade without prebend.
+    steepest prebend, so the same adjustment is applied here.  Zero for a blade whose prebend is zero at every station.
+
+    Raises
+    ------
+    PrebendShapeError
+        ``prebend.shape != r.shape``.  This used to return zeros, a straight blade that nothing flagged (the L37 bug class:
+        thrust -1.1 %, torque -1.9 % at rated on the IEA 15 MW blade).
     """
     r = np.asarray(r, dtype=float)
     prebend = np.asarray(prebend, dtype=float)
-    if prebend.shape != r.shape or not np.any(prebend != 0.0):
+    if prebend.shape != r.shape:
+        raise PrebendShapeError(
+            f"prebend shape {prebend.shape} does not match the station radii shape {r.shape}: the per-station local tangent "
+            "cannot be built (pass one prebend value per station, or prebend=None to ForceProjector for a straight blade)"
+        )
+    if not np.any(prebend != 0.0):
         return np.zeros_like(r)
     r_use, p_use = r.copy(), prebend.copy()
     r_nd = (r - r[0]) / (r[-1] - r[0])
@@ -617,6 +645,13 @@ class ForceProjector:
         hub_radius : float or None
             Override hub radius for span coordinate calculation.
             If *None*, taken from *blade_aero*.
+        prebend : array-like, None, or omitted
+            Per-station prebend (m, signed along ``+normal_direction``) the local tangent of each strip is built from.
+            Omitted (default): ``blade_aero.prebend``; a blade object without that attribute raises
+            :class:`MissingPrebendError` (it used to take the straight-blade frame without a word).  ``None``: the
+            declared straight blade (zero prebend at every station), for a caller whose blade object carries none on
+            purpose.  An array: one value per station (any other shape raises :class:`PrebendShapeError`), for an object
+            that has no ``prebend`` of its own.
     """
 
     def __init__(
@@ -628,6 +663,7 @@ class ForceProjector:
         tangential_direction=None,
         hub_radius: float | None = None,
         element_properties: dict | None = None,
+        prebend=_BLADE_PREBEND,
     ):
         span_dir = np.asarray(
             span_direction if span_direction is not None else [0.0, 0.0, 1.0],
@@ -684,9 +720,21 @@ class ForceProjector:
         # structure the projector is given.  The windIO prebend lies on ``+normal_direction`` (the mesh's +y), as in
         # CCBlade's ``precurve = -prebend`` (``engine.py``).  Undeformed: the projector is built once on the
         # reference geometry, a deformed BEM only changes the strip widths.
+        if prebend is _BLADE_PREBEND:
+            try:
+                station_prebend = blade_aero.prebend
+            except AttributeError as exc:
+                raise MissingPrebendError(
+                    f"{type(blade_aero).__name__} has no 'prebend': the load frame would silently be the straight blade's. "
+                    "Give the blade a per-station prebend, pass prebend=<array>, or declare a straight blade with prebend=None"
+                ) from exc
+        elif prebend is None:
+            station_prebend = np.zeros(len(blade_aero.r))
+        else:
+            station_prebend = prebend
         self._strip_prebend_cone = ccblade_prebend_cone(
             blade_aero.r,
-            getattr(blade_aero, "prebend", np.zeros(len(blade_aero.r))),
+            station_prebend,
             blade_aero.hub_radius,
             blade_aero.tip_radius,
         )
