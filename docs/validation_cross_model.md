@@ -276,7 +276,7 @@ Models (differences from the IEA-15 table only):
 | column | model | evidence (job; revision) |
 |---|---|---|
 | shell | MITC4/MITC3, N20 above | mass, S-1, S-7, mesh quality 11765412; rated modal 11765414; S-2 11765425 (all rev 78769e8a); parked modal 11765474 (rev 03ed4f65, rerun); S-2 attribution 11765477 (rev 8aba3125); N15 / N30 11765406-09, 11765417, 11765438; `logs/l3xm/iea34/N20/`, `convergence/` |
-| CCX | S8R/S6 composite, same N20 corners; S-2 only | S-2 11765524 (rev 7bacfb29; identity equal to `s2_shell`), `N20/ccx/iea34/N20/s2_ccx/result.json`. **Parked and rated modes: pending (11765548)**: the first run 11765541 was OOM-killed (rc -9); 11765548 (sequana_cpu_bigmem, 32 tasks) was still queued when this section was written |
+| CCX | S8R/S6 composite, same N20 corners; S-2, parked and rated modes (rated: linear `*STATIC` `CENTRIF` + `*STEP, PERTURBATION`, as on IEA-15/22) | S-2 11765524 (rev 7bacfb29; identity equal to `s2_shell`), `N20/ccx/iea34/N20/s2_ccx/result.json`. **Parked and rated modes**: 11765548 (rev 7bacfb29, rc 0, sequana_cpu_bigmem, 32 tasks; ccx 294 s parked / 462 s rated, 8 OMP; both `result.json` carry the same mesh string as the shell, 29 426 nodes, 30 087 S8R + 122 S6), `N20/ccx/iea34/N20/modal_ccx_{parked,rated}/result.json`, `N20/ccx/job_logs/report_ccx.log`; the first run 11765541 was OOM-killed (rc -9) |
 | BD deck | OpenFAST v5 BeamDyn, `IEA-3.4-130-RWT_BeamDyn_Blade_v5.dat`, p20 modal, p60 static | modal 11765564, static 11765571 (rev 7bacfb29); T10b static 11765415 (rev 78769e8a) gave the same four tips (control +0.0000 %) |
 | BD SON-a / SON-w | BeamDyn with the SONATA 6x6 of the `width_m` yaml, own adhesive / `noadh`; 21 stations (eta 0-1, step 0.05), all 21 solved for both variants | SONATA 11765529 / 11765532; BD SON-a static 11765558, modal 11765568; SON-w modal 11765570, static 11765574 (rev 7bacfb29); `logs/l3xm/iea34/bd/iea34/N20/report_bd/results.json`, `sonata/` |
 | ED | OpenFAST v5 ElastoDyn, 2 flap + 1 edge assumed modes, parked, gravity only (ShftTilt +-90, PreCone 0, CompAero 0) | 11765526 (LC1) and `ed_modal_0` on the login node (parked modes); `logs/l3xm/iea34/ed/RESULT.md`. `RESULT.md` prints "n/a (T10c BD worker)" for the deck cells of parked modes and mass: stale, the deck values below come from `report_bd/results.json` |
@@ -287,11 +287,11 @@ Signed % vs the BD deck (absolute values in the evidence files; ED parked values
 | quantity | shell | CCX | BD SON-a | BD SON-w | ED | other |
 |---|---|---|---|---|---|---|
 | mass | -1.20 | - (reaction/g -0.14 vs shell, below) | -2.39 | -3.10 | +1.06 | tabular source not in the repository |
-| parked 1F | -5.57 | pending (11765548) | -1.34 | -0.72 | +5.71 | |
-| parked 1E | -4.98 | pending (11765548) | -1.43 | -2.00 | +4.90 | |
-| parked 2F | -3.57 | pending (11765548) | -1.47 | -0.75 | +6.97 | |
-| parked 2E | -5.50 | pending (11765548) | -1.33 | -2.02 | n/a (no 2nd edge DOF) | |
-| rated 11.63 rpm 1F / 1E / 2F / 2E | 0.752351 / 0.950176 / 2.234976 / 2.935142 Hz | pending (11765548) | n/a (BD rotating modal fails on IEA-15, not attempted here) | n/a | n/a (ED rated not run) | no deck reference: absolute values |
+| parked 1F | -5.57 | -4.58 | -1.34 | -0.72 | +5.71 | |
+| parked 1E | -4.98 | -3.18 | -1.43 | -2.00 | +4.90 | |
+| parked 2F | -3.57 | -2.86 | -1.47 | -0.75 | +6.97 | |
+| parked 2E | -5.50 | -4.11 | -1.33 | -2.02 | n/a (no 2nd edge DOF) | |
+| rated 11.63 rpm 1F / 1E / 2F / 2E | 0.752351 / 0.950176 / 2.234976 / 2.935142 Hz | 0.759741 / 0.968474 / 2.251341 / 2.980450 Hz | n/a (BD rotating modal fails on IEA-15, not attempted here) | n/a | n/a (ED rated not run) | no deck reference: absolute values |
 | S-2 LC1 gravity tip | +9.92 | +8.01 | +2.42 | +1.17 | **-12.62** | |
 | S-2 LC2 tip flap force | **+31.33** | **+30.65** | +1.19 | +1.22 | n/a (no static solve / load input) | |
 | S-2 LC3 tip edge force | +9.34 | +7.71 | +3.21 | +6.96 | n/a | |
@@ -306,7 +306,7 @@ Signed % vs the BD deck (absolute values in the evidence files; ED parked values
 Deck absolute values (parked, Hz): 1F 0.756966, 1E 0.992149, 2F 2.270779, 2E 3.079039; mass 14 424.0 kg (63.0947 m axis); S-2 at the scaled
 loads: LC1 -1.2016 m, LC2 +44.3010 m, LC3 +18.5605 m, LC4 +4.8799 m (`report_bd/results.json`). Shell N20: parked 0.714799 / 0.942775 /
 2.189727 / 2.909839 Hz; mass 14 250.6 kg; LC1-LC4 -1.3208 / +58.1812 / +20.2946 / +5.2077 m (`N20/modal_shell`, `N20/mass`,
-`N20/s2_shell`). CCX S-2: -1.2978 / +57.8779 / +19.9912 / +5.1408 m. BD SON-a: parked 0.746859 / 0.977966 / 2.237348 / 3.038007 Hz, mass
+`N20/s2_shell`). CCX modal: parked 0.722260 / 0.960600 / 2.205842 / 2.952438 Hz, rated 0.759741 / 0.968474 / 2.251341 / 2.980450 Hz (`modal_ccx_{parked,rated}/result.json`; CCX parked vs the deck, computed here from the deck values above: -4.58 / -3.18 / -2.86 / -4.11 %). CCX S-2: -1.2978 / +57.8779 / +19.9912 / +5.1408 m. BD SON-a: parked 0.746859 / 0.977966 / 2.237348 / 3.038007 Hz, mass
 14 079.4 kg, S-2 -1.2306 / +44.8280 / +19.1563 / +4.9904 m; SON-w: 0.751499 / 0.972274 / 2.253821 / 3.016893 Hz, 13 977.0 kg, -1.2156 /
 +44.8430 / +19.8515 / +4.9921 m. ED: parked 0.800204 / 1.040741 / 2.429122 Hz, mass 14 576.9 kg (63 m integral), LC1 -1.049927 m at g 11.5434 m/s^2.
 
@@ -315,37 +315,36 @@ Shell vs the same-input models (solver check and beam-vs-shell on one input; S-2
 | quantity | shell vs CCX | shell vs BD SON-a | shell vs BD SON-w |
 |---|---|---|---|
 | mass | - (CCX LC1 reaction/g 14 230.0 kg vs shell 14 250.6 kg: -0.144 %) | +1.22 | +1.96 |
-| parked 1F / 1E / 2F / 2E | pending (11765548) | -4.29 / -3.60 / -2.13 / -4.22 | -4.88 / -3.03 / -2.84 / -3.55 |
-| rated 1F / 1E / 2F / 2E | pending (11765548) | n/a | n/a |
+| parked 1F / 1E / 2F / 2E | **-1.033** / **-1.856** / -0.731 / **-1.443** | -4.29 / -3.60 / -2.13 / -4.22 | -4.88 / -3.03 / -2.84 / -3.55 |
+| rated 1F / 1E / 2F / 2E | -0.973 / **-1.889** / -0.727 / **-1.520** | n/a | n/a |
 | S-2 LC1 / LC2 / LC3 / LC4 | **+1.77** / +0.52 / **+1.52** / **+1.30** | +7.33 / **+29.79** / +5.94 / +4.35 | +8.65 / **+29.74** / +2.23 / +4.32 |
 
 Shell-vs-CCX check values (`t10d/t10d_extra.json`, computed from the stored S-2 fields): whole-field max relative difference
 2.18 / 2.28 / 2.94 / 2.82 % (LC1-LC4; IEA-22 <= 0.71 %, IEA-15 2.3 % on LC2); CCX reaction balance 6.4e-6 (LC2), 1.5e-6 (LC3), -9.5e-4 (LC4: 183.3 N
 short of the 192 656.0 N applied; the load on the 62 clamped root nodes is 183.6 N, `ccx/job_logs/rootcheck.log`).
+Shell-vs-CCX modal check values (`N20/ccx/job_logs/report_ccx.log`): MAC on corner-node translations, same family, parked 0.9999 / 0.9998 / 0.9999 / 0.9995 and rated 0.9999 / 0.9998 / 0.9998 / 0.9996 (1F / 1E / 2F / 2E; >= 0.9995 everywhere), and the best-MAC shell mode is the same-family shell mode in 8 of 8 pairs; CCX rated preload (linear `*STATIC` CENTRIF, omega^2 = 1.48426 rad^2/s^2) tip uz +0.0200 m, ux -0.0156 m. The `BD deck` columns of that log read `n/a` (the log has no deck values for this blade): the deck comparison above is computed here.
 
 N/A list, with reasons (S2: an empty cell carries its reason):
 
 | quantity | model | reason |
 |---|---|---|
-| parked and rated modes | CCX | **pending (11765548)**: the first run (11765541) was OOM-killed (rc -9); no number exists, none is estimated |
 | LC2-LC4, S-1 EA, GJ, S-7 | ED | no static solve and no external load input without aero (ElastoDyn_Registry.txt:783-788, only TipMass); no axial DOF; no elastic torsion DOF (as on IEA-15, L4) |
 | parked 2E | ED | one edgewise mode DOF only |
 | rated modes | BD (deck, both SONATA) | BD rotating modal fails on IEA-15 (BD_CheckRotMat DBDSQR, `validation-l3-b3-audit.md:605`); not attempted on IEA-3.4 |
 | rated modes | ED | the T10c run was parked only |
 | S-1 GJ, S-7 | shell | not converged at N30 (L25): not compared with any model |
-| S-1, S-7 | CCX, BD SON-a/-w | not run on IEA-3.4 (CCX: S-2 only so far; BD: modes, mass, S-2) |
+| S-1, S-7 | CCX, BD SON-a/-w | not run on IEA-3.4 (CCX: S-2 and modes; BD: modes, mass, S-2) |
 | S-1 EI_flap/EI_edge | ED | the ED blade data against the deck EI was not computed on IEA-3.4 |
 | mass | "other official source" | IEA-3.4 tabular source is not in the repository |
 | L5 one-way rows | all | not run on IEA-3.4 |
 
 Readings:
 
-1. **Solver (S-2 only; modes pending).** Shell and CalculiX agree within 0.52 % on LC2 but differ by +1.77 / +1.52 / +1.30 % on LC1 / LC3 / LC4
-   (shell deflects more), above the 1 % of C1, and the whole-field difference is 2.2-2.9 % (IEA-22 <= 0.71 %). Both solve one mesh and one
+1. **Solver (S-2 and modes).** Shell and CalculiX agree within 0.52 % on LC2 but differ by +1.77 / +1.52 / +1.30 % on LC1 / LC3 / LC4
+   (shell deflects more), above the 1 % of C1, and the whole-field difference is 2.2-2.9 % (IEA-22 <= 0.71 %). The shell is also below CalculiX on all eight modes (parked 1F -1.033 / 1E -1.856 / 2F -0.731 / 2E -1.443 %, rated -0.973 / -1.889 / -0.727 / -1.520 %; `N20/ccx/job_logs/report_ccx.log`, MAC >= 0.9995 between the same families), so five of the eight exceed the 1 % (the edge modes most, 1.4-1.9 %) and the rated gaps are within 0.08 points of the parked ones (IEA-22: parked <= 0.076 %, rated <= 0.344 % except 2E -1.317 %; IEA-15 max 0.57 %). Both solve one mesh and one
    layup, and CCX / shell give LC2 +30.65 / +31.33 % over the deck, so the +31 % is not a MITC4 artefact. The shell moves away from CCX under refinement
    (N20->N30 LC1 +0.234 %, LC2 +0.089 %, LC3 +0.163 %, LC4 +0.126 %, all increasing |tip|), and CCX has N20 only: this is one mesh, not a
-   convergence trend. Cause not diagnosed and no discriminating run was made (a CCX N30 or a shell variant is needed). C1 fails on this evidence
-   whatever the modes give.
+   convergence trend. T16 (reading 8) locates the S-2 gap in the 0-0.2 L flap EI (S8R 5-8 % stiffer than MITC4) and leaves the mechanism open; no CCX N30 was run, and the modal gaps are not separately located. C1 fails on S-2 (3 of 4 cases) and on five of the eight modes.
 2. **ED is mode-shape limited, with the IEA-15 sign.** ED vs BD deck LC1 -12.62 % (IEA-15 -12.58 %, IEA-22 +8.66 %); ED parked modes are
    +4.9..+7.0 % over the deck and +10.4..+11.9 % over the shell, mass +1.06 % over the deck. Unlike IEA-22 there is no 2F artefact: ED 2F 2.4291 Hz
    agrees with a Ritz solve of its own polynomials (2.4110 Hz; `ed/eb_check.json`). The ED run is 5.38 % stiffer than its own Euler-Bernoulli beam
@@ -356,7 +355,7 @@ Readings:
    SON-a (SON-w): K55 (flap) 0.901-1.052 (0.901-1.052), K44 (edge) 0.864-1.073 (0.823-1.052), GJ 0.943-1.050 (0.932-1.050), mass/length 0.923-1.048
    (0.923-1.013); EA 0.987-1.010 at the six printed stations. SON-w differs from SON-a in the edge direction (the adhesive stiffens the TE). SONATA
    solved all 21 stations for both variants, so no station is interpolated (IEA-22 had one).
-4. **LC2: the shell is ~+30 % over SONATA on the same yaml, and the difference is on the EI side, in the outer 15 % of the span.** The T13
+4. **LC2: the shell is ~+30 % over SONATA on the same yaml; the T13 chain puts it on the EI-ratio factor in the outer 15 % of the span, and T16 (reading 8) shows that factor is mostly a reference-sampling and extraction difference, not a shell section deficit.** The T13
    chain on the shell stations (`N20/ei_sonata/table.md`, `result.json`; the identity checks to 2e-16):
 
    | LC | vs | FE_shell / EB_shell | EB_shell / EB_SONATA | EB_SONATA / BD_SONATA | = FE_shell / BD_SONATA |
@@ -367,7 +366,7 @@ Readings:
    | LC3 | SON-w | +8.32 % | -0.28 % | -5.35 % | +2.23 % |
 
    For comparison (same tool, `logs/l3xm/{iea15,iea22}/N20/ei_sonata/result.json`), LC2 SON-a: IEA-15 +10.15 / -5.47 / -3.81 = +0.16 %; IEA-22
-   +8.61 / +0.73 / -1.75 = +7.49 %. **The factor that carries the +30 % is the EI side (+33.5 %).** The shell-only excess over its own EB beam
+   +8.61 / +0.73 / -1.75 = +7.49 %. **The factor that carries the +30 % in this chain is the EI-side ratio (+33.5 %)**, a ratio of two Euler-Bernoulli beams on the T13 stations and not a measured section deficit (reading 8). The shell-only excess over its own EB beam
    (+8.11 %, the tip-region term of the shell, as on IEA-22 +8.6 % and IEA-15 +10.2 %; `N20/lc2_profile`: of the shell LC2 deflection 86.7 %
    is bending and 13.3 % shear, the outer 15 % of the span holds 73.7 % of the bending and 101.4 % of the shear) and the BeamDyn tip above its own EB beam
    (-10.07 %) pull the other way and cancel most of each other.
@@ -379,7 +378,7 @@ Readings:
    0.817 (0.589-0.962), 0.2-0.5 L 1.010, 0.5-0.85 L 1.019, 0.85-1 L **0.630 (0.245-0.937)**; the last five stations (z 58.7-62.5 m) read
    0.554 / 0.626 / 0.660 / 0.394 / 0.245. Edge: 0.843, 0.774, 1.092, 1.022, 0.772. SON-a / deck flap in the same bands is 1.021, 0.971, 0.988, 0.970, 1.000: **SONATA on
    the same yaml agrees with the deck where the shell does not**, so the T10b finding (shell flap EI / deck 0.54-0.81 at z 2.7-11.4 m and 0.24-0.9 beyond
-   z 51 m) is the shell's, not the deck's; mid-span (0.2-0.85 L) the shell is 1-2 % stiffer than SONATA in flap. The inboard 0-0.2 L deficit adds only +0.81 m to
+   z 51 m) is the shell's, not the deck's, at the deck's own 21 stations (reading 8: the SONATA reference between them is the largest single factor of the 0.85-1 L ratio); mid-span (0.2-0.85 L) the shell is 1-2 % stiffer than SONATA in flap. The inboard 0-0.2 L deficit adds only +0.81 m to
    LC2 but it is the weight of the frequencies (reading 6).
 
    *The beam-model factor.* BD+SONATA tips 44.83 m against 42.52 m for an EB beam on its own native stations (-5.16 %) and 40.31 m on the shell stations
@@ -398,13 +397,50 @@ Readings:
    (a thickness or ply-angle reading that conserves mass), cross-section distortion of a thin shell section under the tip load, which a beam 6x6 does not carry, and
    the sectional extraction on the last stations where the chord goes to zero (the tip slope is 17.7 m/m; the EB integrand there is a small-moment ratio). The extraction
    cannot be the whole story: the FE tip itself is +31 % over the deck and CCX reproduces it. A separate check would be the shell EI from a pure moment load on a straight section;
-   not run. The mesher is not changed.
+   not run. The mesher is not changed. **Read with reading 8 (T16):** the reference sampling (0.738) and the extraction (0.842) account for most of the 0.85-1 L ratio, so "the EI deficit" of this reading is partly a reference and measurement difference; the "not a missing layer" result stands (plane-cut CLT of the mesh vs SONATA flap 0.969-1.166 at z >= 53 m except 0.471 at z 59.22 m).
 6. **Frequencies: the shell is below every other model on all four parked modes.** Shell vs SON-a -4.29 / -3.60 / -2.13 / -4.22 %, vs SON-w -4.88 /
    -3.03 / -2.84 / -3.55 %, with +1.2 / +2.0 % more mass: on 1F that is a modal stiffness (f^2 x mass) about 7-8 % below SONATA's. Interpretation, not measured: the
    inboard 0-0.2 L flap and edge EI deficit of reading 4 (0.77-0.84 of SONATA) carries little LC2 deflection (+0.81 m) but much of the bending-mode energy. The IEA-22 shell was
-   below SONATA on 1E and 2E (-1.95 / -1.42 % vs SON-a), the IEA-15 shell was +3.09 % on 1F and -1.08 % on 2E. Not attributed further.
+   below SONATA on 1E and 2E (-1.95 / -1.42 % vs SON-a), the IEA-15 shell was +3.09 % on 1F and -1.08 % on 2E. Not attributed further. T16 (reading 8) splits the inboard 0-0.2 L ratio into section 1.096 / 0.971 (the CLT section of the mesh is not softer than SONATA's) and FE response 0.718 / 0.833 (the FE section reads softer than the CLT of its own mesh); CalculiX parked modes are also below the deck, SON-a and SON-w on all four modes (C4 observation).
 7. **Torsion.** The shell GJ band mean and the S-7 ratio change by 16 % (GJ, N15->N20) and 3.8 % (S-7, N20->N30), so no torsion number is compared here. The
    cause of the non-convergence was not investigated (L25).
+
+8. **T16 diagnosis (L32): where the "+30 %" and the CalculiX gap come from.** Diagnosis only (S13): mesher, solvers and bands unchanged. Files: `logs/l3xm/iea34/t16/` (index `SUMMARY.md`; results `ei/`, `ei_fields/`, `ccx_gap/`, `shear/`, `ccx_s4/`, `geometry/`, `sonata/`; commit 245d5531; SLURM 11765756 / 11765764 / 11765787 dev, the rest on the login node; mesh cache `065dda06`, N20).
+   *(a) Flap EI in 0.85-1 L.* The shell / SON-a flap EI ratio of reading 4 (0.630 arithmetic) is 0.590 as a geometric band mean, and factorises exactly per station as sampling x section x extraction x FE response (`ei/table.md`, geometric [arithmetic]):
+
+   | band (z/L) | total | sampling | section | extraction | FE response |
+   |---|---|---|---|---|---|
+   | 0-0.1 | 0.750 [0.776] | 0.970 | 1.096 | 0.982 | 0.718 |
+   | 0.1-0.2 | 0.804 [0.817] | 0.993 | 0.971 | 1.001 | 0.833 |
+   | 0.2-0.5 | 1.009 [1.010] | 0.995 | 1.041 | 0.997 | 0.977 |
+   | 0.5-0.85 | 1.016 [1.019] | 0.982 | 1.051 | 0.989 | 0.996 |
+   | 0.85-1 | **0.590 [0.630]** | **0.738** [0.824] | 0.987 [1.016] | **0.842** [0.877] | 0.961 [0.964] |
+
+   - *Sampling* (0.738): the reference of reading 4 is the 21-station deck / SONATA set interpolated linearly at the shell stations. SONATA run at 19 extra stations (eta 0.02-0.13 and 0.875-0.995, `sonata/etas.txt`, own-adhesive variant only; `noadh` not run, submit limit) differs from that interpolation by +2.2 / +24.6 / +9.7 % at z 57.60 / 58.69 / 59.50 m, reads 0.928 / 0.844 / 0.848 / 0.770 of it at z 54.22 / 55.39 / 56.47 / 60.62 m, and 0.459 and 0.199 of it (2.2x and 5.0x lower) at the last two stations z 61.59 and 62.53 m (`ei/table.md`, column "sampling").
+   - *Section* (0.987): the plane-cut classical-laminate EI (CLT) of the mesh against SONATA at the same 40 stations (no interpolation) reads 0.969-1.166 for z >= 53 m except 0.471 at z 59.22 m (the cap / web end at z 59.2; `ei/table.md`, last block); chord mesh / yaml 0.998-1.013 except 1.034 (z 5.97 m) and 1.054 (z 59.69 m) (`geometry/table.md`).
+   - *Extraction* (0.842): S-1 applied to a perfect beam carrying the mesh's own CLT EI reads 0.842 of it in the band (station z 58.69 m: 0.392; that station straddles the cap / web end).
+   - *FE response* (0.961): the FE section against the CLT of its own mesh.
+   - *Excluded by measurement:* a missing or misplaced layer and the section geometry (section factor and chord above), mesh resolution (the converged N15 / N20 / N30 of C2).
+   - *LC2 Euler-Bernoulli tips* (`ei/table.md`, m, scaled load, tip = blade length): deck 21 stations 42.515; SONATA 40 stations linear 48.349 / log 50.149; CLT of the mesh 49.256; shell extracted (T13) 53.816; FE shell 58.181; FE CCX 57.878. Dividing those file values: reference sampling +13.7 % (linear) to +18.0 % (log) over the deck-21 beam; FE over the beam of its own CLT +18.1 %, over the extracted one +8.1 % (the T12 tip term). L32 states it as ~+14-18 % reference sampling and ~+18-20 % FE over its own beam: the "+30 %" is not a section deficit of the shell.
+   - *Root side:* in 0-0.2 L the FE section reads softer than the CLT of its own mesh (response 0.718 / 0.833, above). In `ei_fields/table.md` (EI re-read from the stored LC2 fields, flap, band mean) CCX reads 0.809 / 0.883 of SON-a linear against the shell 0.776 / 0.817, so CCX is also below SONATA there; CCX / CLT is not tabulated.
+   - *IEA-22:* the tip collapse there is also mostly sampling (0.475 of 0.642 total in 0.85-1 L, `ei_iea22_contrast/table.md`) but is not separable from the section factor (1.356), because SONATA exists only at the deck stations. The IEA-22 section is not restated.
+
+   *(b) Shell vs CCX on S-2 (+1.77 / +0.52 / +1.52 / +1.30 %): partial.* Excluded: mesh identity (the raw cache arrays of the shell and CCX S-2 runs are identical, `ccx_gap/table.md`), the deck / laminate translation (30 209 elements, 22 432 sections, 0 ply differences against the mesh), load and boundary conditions (nodal loads equal, force balance of the CCX runs 1.5e-6 .. 9.5e-4 on LC2-LC4), the shear-correction factor (5/6 vs 1.0 gives identical tips, `shear/`; `mitc4.rs:704` per L32), a thick shell alone (L32; `ccx_gap/table.md` lists t / edge up to 0.97 in 0-0.05 L); CCX S4 / S3 on the same mesh is unusable as a third reference (+98.6 .. +144.9 % from the shell, +101.6 .. +148.0 % from S8R, `ccx_s4/result.json`). Located: the bending part of the LC1 and LC4 tip gaps lies in 0-0.2 L (LC1 +0.0234 m, 150 % in 0.1-0.2 L; LC4 +0.0614 m) and CCX reads the flap EI 5.2 % / 8.2 % higher than the shell in 0-0.1 / 0.1-0.2 L (shell / CCX 0.951 / 0.924, `ei_fields/table.md`): S8R is 5-8 % stiffer than MITC4 in flap EI in 0-0.2 L, on this blade only (IEA-22 shows no such gap). For LC2 and LC3 most of the +0.303 m tip gap is not bending (+0.164 and +0.390 m, `ccx_gap/table.md`). Open, untested: the transverse-shear laminate treatment, the translation of nu13 / nu23 (the CCX writer sets nu13 = nu31), and the soft balsa core (G 16.7 MPa) under 48-65 mm root laminates (a hypothesis). Proposed next run: CCX LC1 with nu13 = nu23 = nu12; no mesher change is suggested. The modal gaps (parked / rated, 0.7-1.9 %) are of the same sign; they were not separately located.
+
+   *(b, continued) T16b (L33): the CalculiX gap is the through-thickness constitutive law of S8R.* CalculiX expands each
+   S8R shell into 3D elements, so E3, nu13 and nu23 enter its in-plane stiffness; the shell is plane stress. IEA-3.4 has
+   near-incompressible materials (biax, paint, adhesive, balsa, foam nu = 0.49; IEA-22 nu ~ 0.3). LC1, N20, mesh
+   `065dda06` (`logs/l3xm/iea34/t16b/SUMMARY.md`, `report/table.md`; SLURM 11765796-11765836 dev): baseline shell/CCX
+   +1.769 %; nu13 = nu23 = nu12 +2.167 % (wrong way: the writer's reciprocity-scaled nu13 is not the cause); G13 = G23 =
+   G12 deck byte-identical; balsa/foam G13, G23 x10 in both models +1.760 % (transverse shear excluded); **E3 x1e-3 in
+   CalculiX (plane-stress limit, x1e-4 identical) -0.441 %**, i.e. 125 % of the gap closed; E3 soft on the core only +1.064 %,
+   on every non-core material -0.046 %. The shell itself is insensitive to all of these (<= 0.03 %). Remainder: the shell
+   is 0.44 % stiffer than plane-stress CalculiX, untested; a lead is root-region mesh convergence (whole-blade shell LC1
+   tip N20 -> N30 +0.23 %, CalculiX not run at N30; a clamped 0-0.2 L segment is not a clean discriminator). Consequence
+   for C1 on IEA-3.4: the CalculiX reference as written (3D constitutive law) is not the shell's constitutive model for
+   these materials, so the C1 failure measures a model-definition difference, not a solver error. Not yet checked:
+   whether E3-soft CalculiX moves IEA-22 / IEA-15 (the constraint table in `constraint/table.md` predicts small shifts,
+   an upper bound, not a measurement).
 
 ### IEA-3.4 vs criterion (feature document L9, criteria C1-C4 as written)
 
@@ -413,35 +449,34 @@ failure is a finding. This subsection is not the cross-blade verdict (T11).
 
 | criterion | result on IEA-3.4 | numbers |
 |---|---|---|
-| C1 solver (shell vs CCX, same mesh, <= 1 %, parked, rated, each S-2) | **fails on S-2** (modal part: pending (11765548)) | S-2 LC1 +1.77, LC3 +1.52, LC4 +1.30 %; LC2 +0.52 %. Parked and rated: pending (11765548), not estimated. IEA-15 max 0.57 %, IEA-22 fails on rated 2E only |
+| C1 solver (shell vs CCX, same mesh, <= 1 %, parked, rated, each S-2) | **fails on S-2 and on the modes** | S-2 LC1 +1.77, LC3 +1.52, LC4 +1.30 %; LC2 +0.52 %. Modes (shell vs CCX, `N20/ccx/job_logs/report_ccx.log`): parked 1F -1.033, 1E -1.856, 2E -1.443 % fail and 2F -0.731 % passes; rated 1E -1.889, 2E -1.520 % fail, 1F -0.973 and 2F -0.727 % pass (1F by 0.027 points). 5 of 8 modes and 3 of 4 S-2 cases exceed 1 %. IEA-15 max 0.57 %, IEA-22 fails on rated 2E only |
 | C2 mesh (< 1 % N20->N30, modal N15->N20) | passes for the shell on mass, modes, S-2, S-1 EI/EA/mass; **fails on torsion** (S-1 GJ band mean, S-7 ratio); CCX on N20 only | max modal N15->N20 -0.180 % (parked 2E), S-2 <= 0.234 % (LC1), S-1 band means <= 0.567 % (EI_flap, principal); GJ N20->N30 +2.21 / +2.43 %, N15->N20 -16.1 / -16.8 %; S-7 ratio +3.82 % (N20->N30) |
 | C3 shell vs BD+SONATA within 5 % (mass, parked 1F/1E/2F/2E, LC2, LC3) | **fails on LC2**; the rest passes under the L9 reading | mass +1.22 / +1.96; 1F -4.29 / -4.88; 1E -3.60 / -3.03; 2F -2.13 / -2.84; 2E -4.22 / -3.55; LC3 +5.94 / +2.23 (above 5 % against SON-a, inside against SON-w: a pass only through one variant); **LC2 +29.79 / +29.74** |
 | C3 sign-reported cases (LC1, LC4) | the shell deflects **more** than SONATA (softer) | LC1 +7.33 / +8.65; LC4 +4.35 / +4.32 (IEA-15: -5.93 / -5.62 and -9.11 / -9.31; IEA-22: -0.96 / -0.50 and -4.56 / -4.57) |
-| C4 shell inside [min, max] of {deck, SON-a, SON-w, ED} | out on 8 of 9 quantities: parked 1F, 1E, 2F, 2E (below) and LC1, LC2, LC3, LC4 (above) | 1F 0.714799 Hz is 4.29 % below the lowest (SON-a 0.746859); 1E 0.942775 is 3.03 % below (SON-w 0.972274); 2F 2.189727 is 2.13 % below (SON-a 2.237348); 2E 2.909839 is 3.55 % below (SON-w 3.016893); LC1 1.3208 m is 7.33 % above the largest (SON-a 1.2306); LC2 58.1812 m is 29.74 % above (SON-w 44.8430); LC3 20.2946 m is 2.23 % above (SON-w 19.8515); LC4 5.2077 m is 4.32 % above (SON-w 4.9921). Inside: mass (14 250.6 kg in [13 977.0, 14 576.9]). IEA-15 out set: 2E, LC4; IEA-22: 1E, 2E, LC2 |
+| C4 shell inside [min, max] of {deck, SON-a, SON-w, ED} | out on 8 of 9 quantities: parked 1F, 1E, 2F, 2E (below) and LC1, LC2, LC3, LC4 (above) | 1F 0.714799 Hz is 4.29 % below the lowest (SON-a 0.746859); 1E 0.942775 is 3.03 % below (SON-w 0.972274); 2F 2.189727 is 2.13 % below (SON-a 2.237348); 2E 2.909839 is 3.55 % below (SON-w 3.016893); LC1 1.3208 m is 7.33 % above the largest (SON-a 1.2306); LC2 58.1812 m is 29.74 % above (SON-w 44.8430); LC3 20.2946 m is 2.23 % above (SON-w 19.8515); LC4 5.2077 m is 4.32 % above (SON-w 4.9921). Inside: mass (14 250.6 kg in [13 977.0, 14 576.9]). IEA-15 out set: 2E, LC4; IEA-22: 1E, 2E, LC2. CCX does not enter C4 (defined on the shell) and changes nothing in the set; observation: CCX on the same mesh also lies below the lowest of {deck, SON-a, SON-w} on all four parked modes (1F 0.722260 Hz, -3.29 % vs SON-a; 1E 0.960600, -1.20 % vs SON-w; 2F 2.205842, -1.41 % vs SON-a; 2E 2.952438, -2.14 % vs SON-w; vs the deck -4.58 / -3.18 / -2.86 / -4.11 %), so the shell sits a further 0.7-1.9 % below CCX |
 
 Reading of C4 (interpretation): on IEA-3.4 every dynamic and every static quantity lies on the flexible side of the whole model range; the ED row does not
 set any of these limits except the upper end of the three parked modes it has and the lower end of LC1, so removing ED does not change the out set
-(1F, 1E, 2F, 2E, LC1-LC4 are out against the deck and the two SONATA variants alone). The IEA-15 and IEA-22 out sets are {2E, LC4} and {1E, 2E, LC2}; the cross-blade
+(1F, 1E, 2F, 2E, LC1-LC4 are out against the deck and the two SONATA variants alone). The CalculiX parked modes are also below all three beam models (C4 row), so the below-the-beam-models sign of the dynamic out set is shared by the S8R model (the shell is a further 0.7-1.9 % below CCX); that is an observation, not a diagnosis. The IEA-15 and IEA-22 out sets are {2E, LC4} and {1E, 2E, LC2}; the cross-blade
 comparison is T11 and is not made here.
 
 Findings (not criterion changes):
 
-- LC2 is +31.33 % over the deck and +29.8 % over SONATA on the same yaml; the EI side carries it, 96 % of it in 0.85-1 L (reading 4). The deck is not
+- LC2 is +31.33 % over the deck and +29.8 % over SONATA on the same yaml; in the T13 chain the EI-side ratio carries it, 96 % of the EB excess in 0.85-1 L (reading 4); T16 shows that ratio is mostly reference sampling and extraction (reading 8), not a shell section deficit. The deck is not
   the cause: SONATA agrees with the deck in flap EI over the same bands (reading 4), and the T10b open question (yaml or deck) is answered as "neither: the same-yaml
   beam analysis and the deck agree, the shell differs".
-- The shell holds the same mass per band as SONATA (reading 5) where its flap EI is 0.63-0.82 of SONATA's; whether a layer-placement reading, section distortion or the extraction on
-  vanishing sections produces this is not measured.
-- S-2 shell vs CCX is above 1 % on LC1, LC3, LC4 and the whole-field difference is 2-3 % (reading 1); the IEA-15 and IEA-22 solver agreement does not repeat on this blade. Not diagnosed.
+- The shell holds the same mass per band as SONATA (reading 5) where its flap EI is 0.63-0.82 of SONATA's; T16 (reading 8) attributes the 0.85-1 L part to reference sampling (0.738) and extraction (0.842) with the section itself in agreement (0.987), and the inboard 0-0.2 L part to the FE response (0.718 / 0.833); a layer-placement reading is excluded.
+- S-2 shell vs CCX is above 1 % on LC1, LC3, LC4 and the whole-field difference is 2-3 %; the shell is also 0.7-1.9 % below CCX on all eight modes (reading 1); the IEA-15 and IEA-22 solver agreement does not repeat on this blade. T16 (reading 8): S8R is 5-8 % stiffer than MITC4 in flap EI in 0-0.2 L; mechanism open.
 - The shell is softer than SONATA under LC1 and LC4 here (+7.3..+8.7 %, +4.3 %), opposite to IEA-15 and IEA-22.
 - Torsion is not mesh-converged on this blade at N30 (L25): GJ, S-7 and the torsion rows are not compared; the cause is not investigated.
 - ED LC1 -12.62 % vs the deck has the IEA-15 sign, not the IEA-22 one; the ED row is not a structural reference.
-- CCX parked and rated modes are pending (11765548); C1 on modes and the shell-vs-CCX rows of the modal table are open.
+- CCX parked and rated modes (11765548, rev 7bacfb29): below the shell on all eight modes, MAC >= 0.9995, and below all three beam models on the parked modes; C1 fails on five of the eight (reading 1).
 
 Log-vs-file check (feature document, IEA-3.4 entries L23-L28, against the result files): every quoted number agrees with its file except wording: (a) L25 gives the shell
 flap EI / deck as "0.54-0.81 at z 2.7-11.4 m": `N20/s2_attribution/result.json` reads 0.54-0.81 at z 2.7-7.1 and 11.4 m but 0.84 and 0.91 at z 8.6 and 9.9 m; (b) "0.24-0.9 beyond
 z 51 m" reads 0.245-0.938 (z 52-62.5 m; 0.938 at z 56.5 m, 0.915 at 52.1 m). L27's "unit-load S-2" is right: the `table.md` rows are at the unit load, the scaled tips are in
 `s2_tip_at_scaled_load_m` (the signed % are equal). `ed/RESULT.md` prints "n/a (T10c BD worker)" for the deck cells of parked modes and mass (stale; read from `report_bd/results.json`). The
 `todo` entries of the IEA-3.4 `Blade` in `tools/l3xm_blade.py` (`bd_modes_parked`, `bd_mass_kg`, `sonata`) and the printed `[TODO iea34]` lines of `report_ccx.log` still say the BD and SONATA
-runs do not exist: stale since T10c.
+runs do not exist: stale since T10c (the 11765548 `report_ccx.log` still prints them and `n/a` for the BD-deck columns of its modal tables). L32 (T16) against `logs/l3xm/iea34/t16/`: the chain 0.590 = 0.738 x 0.987 x 0.842 x 0.961 and every EB tip, the 5-8 % S8R / MITC4 flap EI gap (0.951 / 0.924), the CCX modal gaps and MAC agree with their files; three wordings differ: (a) "SONATA at 19 extra stations in 0.9-0.995 eta is 18-26 % lower" is not one range in `ei/table.md`: the per-station sampling factor reads +24.6 % (z 58.69 m), +9.7 % (59.50 m) and +2.2 % (57.60 m) above the interpolation and 0.770, 0.459, 0.199 below it at z 60.62, 61.59, 62.53 m (band mean 0.738 geometric, 0.824 arithmetic); (b) "CLT vs SONATA flap 0.97-1.17 for z >= 53" omits z 59.22 m, 0.471 (the cap / web end); (c) "chord 1.00 +- 0.01" has two outliers, 1.034 (z 5.97 m) and 1.054 (z 59.69 m); (d) "CCX S4/S3 100-145 % off" reads +98.6 .. +144.9 % from the shell; (e) "in both codes" for the 0-0.2 L softness is tabulated only as CCX / SON-a 0.809 / 0.883 (CCX / CLT is not).
 
 L5 one-way rows are not available for IEA-3.4.
