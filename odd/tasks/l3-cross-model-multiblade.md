@@ -41,6 +41,13 @@ Extends the L3 v2 closure (odd/tasks/l3-v2-closure.md L134) from "shell vs BeamD
 - S10 (user L20 "si" to: el rated 2E corrido sin el término de ablandamiento por rotación (K_SP), el modo que falla C1 con
   -1,3 %) Locate the cause of the IEA-22 rated 2E shell/CCX -1.317 % (IEA-15 -0.35 %) with shell variants of the rated
   operator on the T7 N20 mesh; no tolerance widened.
+- S11 (user L24, choice "Ancho en metros (Recomendado)" to "¿Con qué lectura del yaml medimos IEA-3.4?") IEA-3.4 numbers
+  use the yaml whose TE_reinforcement_PS/SS honour `width 0.4` as metres of arc about the TE (T10a `width_m`), tracked in the
+  repository with its provenance (official sha, the exact edit, the schema reference).
+- S12 (user L24, choice "Que falle con un error (Recomendado)" to "¿Corregimos también el mallador para que no vuelva a pasar
+  en silencio?", option text: "Si una capa tiene arcos de relleno que contradicen su ancho, el mallador se detiene con un
+  mensaje claro. Cambio chico; no toca IEA-15/22.") The windIO v2 mesher path raises a clear error when a layer's nd_arc
+  arrays contradict its `width`; IEA-15 and IEA-22 meshes stay identical.
 
 ## Tasks
 
@@ -55,11 +62,12 @@ Extends the L3 v2 closure (odd/tasks/l3-v2-closure.md L134) from "shell vs BeamD
 | T7 | S4, S5 | worker: IEA-22 mesh convergence N15/N20/N30 + scaled S-2 loads | done (L13) | 88d7b5ef |
 | T8 | S3 | workers (L14 split): T8a BeamDyn deck + SONATA x2; T8b CalculiX N20; T8c ElastoDyn; T8d parent table | done (L15, L18, L19) | 274e152f, 2d11ff9f, c05fdc75, T8d see L19 |
 | T9 | S6 | worker: IEA-3.4 inputs (pinned download, SONATA on windIO 2.1.1) | done (L11); IEA-3.4 TE-width finding open for T10 | |
-| T10 | S3, S4, S5 | workers (L22 split): T10a TE-width gate (mesher reading + shell mass vs deck); T10b convergence N15/N20/N30 + s2_factors; T10c full set (BD deck, SONATA x2, CCX N20, ED); T10d table | T10a done (L23); T10b waits for the user yaml choice | |
+| T10 | S3, S4, S5 | workers (L22 split): T10a TE-width gate (mesher reading + shell mass vs deck); T10b convergence N15/N20/N30 + s2_factors; T10c full set (BD deck, SONATA x2, CCX N20, ED); T10d table | T10a done (L23); T10b in progress on the width_m yaml (S11, L24) | |
 | T11 | S7 | inline: cross-blade consistency verdict | pending | |
 | T12 | S8 | worker: LC2 shell-only flexibility, bending vs shear along the span, IEA-22 and IEA-15 (L16) | done (L17) | see L17 |
 | T13 | S9 | worker: shell EI vs SONATA EI per station + EB triangle, IEA-15 and IEA-22 (L20) | done (L21) | see L21 |
 | T14 | S10 | worker: rated 2E shell/CCX -1.317 % diagnosis on IEA-22 (K_SP / K_G variants) (L20) | done, cause narrowed (L21) | see L21 |
+| T15 | S12 | worker: mesher fails on a layer whose placeholder nd_arc contradicts its windIO width (L24) | in progress | |
 
 ## Log
 
@@ -299,3 +307,5 @@ Extends the L3 v2 closure (odd/tasks/l3-v2-closure.md L134) from "shell vs BeamD
   1.26 at eta 0.55) is consistent with the same nd misreading (not re-run). The yaml reading for IEA-3.4 is a user decision
   (L22). Possible mesher change (honour `width`, or fail on placeholder arcs that conflict with it) not made: user's call;
   IEA-15/IEA-22 use explicit arrays (unaffected by this path; IEA-15 arrays wider than its declared width is a known finding).
+- L24 (2026-12-01, user answers to the parent's two questions after L23) "Ancho en metros (Recomendado)" (S11) and "Que
+  falle con un error (Recomendado)" (S12). T10b (S11) and T15 (S12) launched as parallel workers with disjoint surfaces.
