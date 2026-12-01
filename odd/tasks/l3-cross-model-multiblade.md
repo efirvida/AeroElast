@@ -350,4 +350,9 @@ Extends the L3 v2 closure (odd/tasks/l3-v2-closure.md L134) from "shell vs BeamD
   **(b) CCX**: S-2 done (11765524, rc 0): ring tip LC1 -1.297813, LC2 +57.8779, LC3 +19.9912, LC4 +5.1408 m. Modal
   parked/rated OOM-killed (rc -9); resubmitted as 11765548 (bigmem, 32 tasks), pending at 16:34. Stray
   `anbax_BAR00.txt` (SONATA run from the repo root) deleted.
+- L28 (2026-12-01, user, after the parent offered to start the IEA-3.4 table with the measured numbers, leaving gaps
+  only for the CalculiX modes, including the analysis of why the shell gives +31 % in LC2 against the deck) "haz eso".
+  T10d launched as one worker: IEA-3.4 section of `docs/validation_cross_model.md` in the IEA-22 format, CCX modal cells
+  marked pending (11765548), T13 shell-EI-vs-SONATA chain (and T12 LC2 profile) extended to IEA-3.4 for the LC2 reading;
+  no torsion number compared (L25/L26).
 
