@@ -199,3 +199,77 @@ def test_writer_constants_follow_the_production_translation():
     ud = V.writer_constants({"name": "ud", "E": [4.2e10, 1.23e10, 1.23e10], "G": [3.47e9] * 3, "nu": [0.31] * 3})
     assert ud["nu13"] == pytest.approx(0.31 * 1.23e10 / 4.2e10) and ud["nu12"] == 0.31 and ud["nu23"] == 0.31  # the card of the production deck: 0.090786
     assert round(ud["nu13"], 6) == 0.090786
+
+
+# ------------------------------------------------------------------------------------------------ T17: blade switch (default IEA-3.4), cases, identity status
+def test_blade_defaults_to_iea34_and_the_t16b_command_lines_parse_unchanged():
+    ap = V.build_parser()
+    for argv, mode in ((["ccx", "--variant", "nu_eq12", "--out-dir", "o"], "ccx"), (["shell", "--variant", "core_gts_x10", "--out-dir", "o"], "shell"),
+                       (["segment", "--variant", "base", "--eta-max", "0.2", "--out-dir", "o"], "segment"), (["report", "--pair", "shell:base:ccx:nu_eq12", "--out-dir", "o"], "report")):
+        a = ap.parse_args(argv)
+        assert (a.mode, a.blade, a.chord_divisions) == (mode, "iea34", 20)
+    # the sbatch of T16b passed the blade explicitly: same namespace
+    assert ap.parse_args(["--blade", "iea34", "--chord-divisions", "20", "ccx", "--variant", "e3_soft", "--out-dir", "o"]) == ap.parse_args(["ccx", "--variant", "e3_soft", "--out-dir", "o"])
+    # the new options default to the old behaviour
+    assert ap.parse_args(["ccx", "--variant", "base", "--out-dir", "o"]).cases == "LC1"
+    assert ap.parse_args(["report", "--out-dir", "o"]).case == "LC1"
+
+
+@pytest.mark.parametrize("blade", ["iea15", "iea22", "iea34"])
+def test_blade_switch_selects_the_blade(blade):
+    a = V.build_parser().parse_args(["--blade", blade, "ccx", "--variant", "e3_soft", "--out-dir", "o"])
+    assert a.blade == blade and V.B.Run.from_args(a).blade is V.B.get_blade(blade)
+
+
+def test_unknown_blade_is_rejected():
+    with pytest.raises(SystemExit):
+        V.build_parser().parse_args(["--blade", "iea99", "ccx", "--variant", "base", "--out-dir", "o"])
+
+
+def test_parse_cases():
+    assert V.parse_cases("LC1") == ("LC1",)
+    assert V.parse_cases("LC1, LC2") == ("LC1", "LC2")
+    for bad in ("", "LC5", "LC1,LC1"):
+        with pytest.raises(SystemExit, match="--cases"):
+            V.parse_cases(bad)
+
+
+def test_mesh_identity_status_separates_the_cache_key_from_a_real_difference():
+    base = "v2 mesh: mesher=gmsh chord N=20 nodes=50075 elements=51749 cache=eceb7ebfac77d90c env={'V2_BLADE_CHORD_DIVISIONS': '20'}"
+    assert V.mesh_identity_status(base, base) == "identical"
+    assert V.mesh_identity_status(base.replace("eceb7ebfac77d90c", "0123456789abcdef"), base) == "cache_key_differs"
+    assert V.mesh_identity_status(base.replace("50075", "50076"), base) == "differs"
+    assert V.mesh_identity_status(base.replace("50075", "50076").replace("eceb7ebfac77d90c", "0123456789abcdef"), base) == "differs"
+
+
+def test_check_identity_adds_nothing_when_identical_and_stops_on_a_real_difference():
+    line = "mesh nodes=1 cache=aa"
+    assert V._check_identity(line, shell=line, ccx=line) == {}  # IEA-3.4 records keep their exact old shape
+    assert V._check_identity(line, shell="mesh nodes=1 cache=bb", ccx=line) == {"mesh_identity_status": {"shell": "cache_key_differs", "ccx": "identical"}}
+    with pytest.raises(SystemExit, match="mesh identity differs"):
+        V._check_identity(line, shell="mesh nodes=2 cache=aa")
+
+
+@pytest.mark.parametrize("layout", ["nested", "flat"])
+def test_stored_base_finds_the_ccx_record_in_both_layouts(tmp_path, monkeypatch, layout):
+    """IEA-22 / IEA-3.4 keep the CalculiX S-2 record under ccx/<blade>/N<N>/s2_ccx, IEA-15 directly under s2_ccx."""
+    import json
+
+    import numpy as np
+
+    monkeypatch.setenv("SCRATCH", str(tmp_path / "scratch"))
+    big = tmp_path / "scratch" / "tmp" / "l3xm" / "iea15" / "N20"
+    big.mkdir(parents=True)
+    np.savez(big / "shell_static_fields.npz", LC1=np.ones((2, 3)), LC2=2 * np.ones((2, 3)))
+    np.savez(big / "ccx_static_LC1_LC2_LC3_LC4_fields.npz", LC1=3 * np.ones((2, 3)), LC2=4 * np.ones((2, 3)))
+    root = tmp_path / "logs"
+    d = root / "iea15" / "N20"
+    (d / "s2_shell").mkdir(parents=True)
+    (d / "s2_shell" / "result.json").write_text(json.dumps({"mesh": "S"}))
+    cdir = d / "ccx" / "iea15" / "N20" / "s2_ccx" if layout == "nested" else d / "s2_ccx"
+    cdir.mkdir(parents=True)
+    (cdir / "result.json").write_text(json.dumps({"mesh": "C"}))
+    run = V.B.Run(V.B.get_blade("iea15"), 20, root)
+    shell, ccx, sdoc, cdoc = V._stored_base(run, "LC2")
+    assert shell[0, 0] == 2.0 and ccx[0, 0] == 4.0 and sdoc["mesh"] == "S" and cdoc["mesh"] == "C"
+    assert V._stored_base(run)[0][0, 0] == 1.0  # default case LC1

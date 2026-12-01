@@ -6,6 +6,15 @@
         scripts/aeroenv.sh python tools/l3xm_t16b_variants.py segment --variant base --eta-max 0.2 --chord-divisions 30 --out-dir logs/l3xm/iea34/t16b/segment_N30
         scripts/aeroenv.sh python tools/l3xm_t16b_variants.py report --pair shell:base:ccx:nu_eq12 --pair shell:core_gts_x10:ccx:core_gts_x10 --out-dir logs/l3xm/iea34/t16b/report
 
+Blade: ``--blade iea34`` (default, the blade T16b measured) / ``iea15`` / ``iea22``, chord N from ``--chord-divisions`` (default 20); T17 (user L34) runs the ``e3_soft`` CalculiX variant on the other two:
+
+    scripts/aeroenv.sh python tools/l3xm_t16b_variants.py --blade iea22 ccx --variant e3_soft --cases LC1,LC2 --out-dir logs/l3xm/iea22/t17/ccx_e3_soft
+    scripts/aeroenv.sh python tools/l3xm_t16b_variants.py --blade iea22 report --case LC2 --pair shell:base:ccx:e3_soft --out-dir logs/l3xm/iea22/t17/report_LC2
+
+``--cases`` (ccx only, default ``LC1``) puts the listed S-2 steps in one deck; ``report --case`` (default ``LC1``) compares one of them.  A blade whose current mesh cache key differs from the stored S-2 runs
+(same counts, sizing and environment) is accepted (``mesh_identity_status``) and the difference is recorded in ``result.json``; ``--variant base`` then reruns the baseline on the current mesh and records its
+distance to the stored CalculiX field, which is the node-level identity check.
+
 Diagnosis only: nothing under ``src/`` or ``crates/`` and not the production CalculiX writer is changed.  The variant CalculiX deck is the production deck
 (``l3xm_t3_common.deck_prefix``) with the ``*ELASTIC, TYPE=ENGINEERING CONSTANTS`` cards rewritten (``rewrite_elastic_cards``); the shell variant wraps
 ``_aeroelast.OrthotropicMaterial`` only while ``build_rust_properties`` runs (as ``l3xm_t16_shell_variants.shear_correction`` does for the Laminate).
@@ -30,6 +39,7 @@ import argparse
 import contextlib
 import json
 import os
+import re
 import shutil
 import tempfile
 import time
@@ -39,6 +49,7 @@ import l3xm_blade as B
 import l3xm_t3_common as C
 import numpy as np
 
+DEFAULT_BLADE = "iea34"
 HEADER = "*ELASTIC, TYPE=ENGINEERING CONSTANTS"
 KEYS = ("e1", "e2", "e3", "nu12", "nu13", "nu23", "g12", "g13", "g23")
 CORE_E = (1.0e7, 1.0e9)  #: Young's modulus range [Pa] that selects the core materials (balsa / foam of IEA-3.4: 50 MPa; paint 4.56 MPa and adhesive 4.56 GPa are outside)
@@ -176,13 +187,34 @@ def _scratch(run):
     return Path(os.environ["SCRATCH"]) / "tmp" / "l3xm_t16b" / run.blade.key / f"N{run.n}"
 
 
-def _stored_base(run):
-    """Stored LC1 fields of the baseline shell and CalculiX (T3) and the identity line both were measured on."""
+_CACHE_TOKEN = re.compile(r"\s*cache=[0-9a-f]+")
+
+
+def mesh_identity_status(now: str, stored: str) -> str:
+    """``identical`` (the identity lines are equal), ``cache_key_differs`` (equal once the ``cache=<hash>`` token is dropped: same mesher, counts, sizing and environment, a different cache key, as the
+    IEA-22 shell and CalculiX S-2 runs of T7/T8b against the current tree, T16) or ``differs``."""
+    if now == stored:
+        return "identical"
+    return "cache_key_differs" if _CACHE_TOKEN.sub("", now) == _CACHE_TOKEN.sub("", stored) else "differs"
+
+
+def _check_identity(ident, **stored):
+    """``{}`` if ``ident`` equals every stored identity line; else ``{"mesh_identity_status": {name: status}}`` for the ones that differ only by the cache key.  Any other difference stops the run."""
+    status = {k: mesh_identity_status(ident, v) for k, v in stored.items()}
+    if "differs" in status.values():
+        raise SystemExit("mesh identity differs:\n  now   " + ident + "".join(f"\n  {k:5s} {v}" for k, v in stored.items()))
+    return {} if all(v == "identical" for v in status.values()) else {"mesh_identity_status": status}
+
+
+def _stored_base(run, lc="LC1"):
+    """Stored ``lc`` fields of the baseline shell and CalculiX (T3) and the identity line both were measured on.  The CalculiX S-2 record lives under ``<blade>/N<N>/ccx/<blade>/N<N>/s2_ccx`` (IEA-22, IEA-3.4)
+    or ``<blade>/N<N>/s2_ccx`` (IEA-15)."""
     d = Path(os.environ["SCRATCH"]) / "tmp" / "l3xm" / run.blade.key / f"N{run.n}"
-    shell = np.load(d / "shell_static_fields.npz")["LC1"]
-    ccx = np.load(d / "ccx_static_LC1_LC2_LC3_LC4_fields.npz")["LC1"]
+    shell = np.load(d / "shell_static_fields.npz")[lc]
+    ccx = np.load(d / "ccx_static_LC1_LC2_LC3_LC4_fields.npz")[lc]
     sdoc = json.loads((run.dir("s2_shell") / "result.json").read_text())
-    cdoc = json.loads((run.dir("ccx") / run.blade.key / f"N{run.n}" / "s2_ccx" / "result.json").read_text())
+    nested = run.dir("ccx") / run.blade.key / f"N{run.n}" / "s2_ccx" / "result.json"
+    cdoc = json.loads((nested if nested.exists() else run.dir("s2_ccx") / "result.json").read_text())
     return shell, ccx, sdoc, cdoc
 
 
@@ -199,14 +231,16 @@ def run_ccx_variant(a):
     mesh, props, ident = C.build_mesh(run)
     n = mesh.node_count
     _, _, sdoc, cdoc = _stored_base(run)
-    if ident != sdoc["mesh"] or ident != cdoc["mesh"]:
-        raise SystemExit(f"mesh identity differs:\n  now   {ident}\n  shell {sdoc['mesh']}\n  ccx   {cdoc['mesh']}")
+    note = _check_identity(ident, shell=sdoc["mesh"], ccx=cdoc["mesh"])
+    cases = parse_cases(a.cases)
     loads = run.blade.s2_load_specs()
-    steps, applied = T.static_steps(mesh, ["LC1"], loads)
+    steps, applied = T.static_steps(mesh, cases, loads)
     out = Path(a.out_dir)
     out.mkdir(parents=True, exist_ok=True)
     doc = {"tool": "l3xm_t16b_variants.py ccx", "variant": a.variant, "rev": os.environ.get("REV"), "blade": run.blade.key, "chord_divisions": run.n, "mesh": ident,
-           "jobid": os.environ.get("SLURM_JOB_ID"), "ccx": ccx, "omp": os.environ.get("OMP_NUM_THREADS")}
+           "jobid": os.environ.get("SLURM_JOB_ID"), "ccx": ccx, "omp": os.environ.get("OMP_NUM_THREADS"), **note}
+    if cases != ("LC1",):
+        doc["cases"] = list(cases)
     with tempfile.TemporaryDirectory(prefix="t16b_ccx_", dir=os.environ.get("TMPDIR")) as tmp:
         deck = Path(tmp) / "blade.inp"
         prefix = C.deck_prefix(mesh, props, deck)
@@ -226,17 +260,35 @@ def run_ccx_variant(a):
         blocks = C.parse_frd_disp_blocks(deck.with_suffix(".frd"), n)
         dat = deck.with_suffix(".dat")
         doc["rf_total_N"] = T.parse_totals(dat)
-    if len(blocks) != 1:
-        raise SystemExit(f"{len(blocks)} DISP blocks for 1 step")
+    if len(blocks) != len(cases):
+        raise SystemExit(f"{len(blocks)} DISP blocks for {len(cases)} step(s)")
     u = blocks[0]
     big = _scratch(run)
     big.mkdir(parents=True, exist_ok=True)
-    np.savez(big / f"ccx_{a.variant}_fields.npz", LC1=u)
+    np.savez(big / f"ccx_{a.variant}_fields.npz", **dict(zip(cases, blocks, strict=True)))
     doc["tip"] = C.tip_readings(mesh, np.nan_to_num(u))
     doc["nan_nodes"] = int(np.isnan(u).any(axis=1).sum())
+    if len(cases) > 1:
+        doc["tips"] = {lc: C.tip_readings(mesh, np.nan_to_num(b)) for lc, b in zip(cases, blocks, strict=True)}
+    if a.variant == "base" and note:  # node-level identity of the current mesh with the stored runs: the baseline rerun against the stored CalculiX field of the same case
+        doc["base_vs_stored_ccx"] = {lc: _vs_stored(run, lc, b) for lc, b in zip(cases, blocks, strict=True)}
     doc["elapsed_s"] = time.time() - t0
     (out / "result.json").write_text(json.dumps(doc, indent=1) + "\n")
     print(json.dumps({"variant": a.variant, "tip_ring": doc["tip"]["ring"], "rf": doc["rf_total_N"]}), flush=True)
+
+
+def parse_cases(text: str) -> tuple:
+    """``("LC1", "LC2")`` from ``"LC1,LC2"``; a case must be one of the S-2 cases, listed once."""
+    cases = tuple(c.strip() for c in text.split(",") if c.strip())
+    if not cases or len(set(cases)) != len(cases) or any(c not in B.S2_CASES for c in cases):
+        raise SystemExit(f"--cases wants distinct S-2 cases of {sorted(B.S2_CASES)}, got {text!r}")
+    return cases
+
+
+def _vs_stored(run, lc, u):
+    """Max |difference| [m] and max |stored| [m] of a fresh CalculiX baseline field against the stored one (same node numbering if ~ 0)."""
+    stored = _stored_base(run, lc)[1]
+    return {"max_abs_diff_m": float(np.nanmax(np.abs(np.nan_to_num(u) - np.nan_to_num(stored)))), "max_abs_stored_m": float(np.nanmax(np.abs(np.nan_to_num(stored))))}
 
 
 def run_shell_variant(a):
@@ -246,8 +298,7 @@ def run_shell_variant(a):
     t0 = time.time()
     mesh, props0, ident = C.build_mesh(run)
     _, _, sdoc, _ = _stored_base(run)
-    if ident != sdoc["mesh"]:
-        raise SystemExit(f"mesh identity differs:\n  now   {ident}\n  shell {sdoc['mesh']}")
+    note = _check_identity(ident, shell=sdoc["mesh"])
     loads = run.blade.s2_load_specs()
     with shell_variant(a.variant):
         props = props0 if a.variant == "base" else build_rust_properties(mesh.numad_mesh_data)
@@ -258,7 +309,7 @@ def run_shell_variant(a):
     out = Path(a.out_dir)
     out.mkdir(parents=True, exist_ok=True)
     doc = {"tool": "l3xm_t16b_variants.py shell", "variant": a.variant, "rev": os.environ.get("REV"), "blade": run.blade.key, "chord_divisions": run.n, "mesh": ident,
-           "jobid": os.environ.get("SLURM_JOB_ID"), "tip": C.tip_readings(mesh, u), "elapsed_s": time.time() - t0}
+           "jobid": os.environ.get("SLURM_JOB_ID"), "tip": C.tip_readings(mesh, u), "elapsed_s": time.time() - t0, **note}
     (out / "result.json").write_text(json.dumps(doc, indent=1) + "\n")
     print(json.dumps({"variant": a.variant, "tip_ring": doc["tip"]["ring"]}), flush=True)
 
@@ -405,25 +456,29 @@ def run_constraint(a):
     print("\n".join(L))
 
 
-def _field(run, kind, variant):
+def _field(run, kind, variant, lc="LC1"):
     if variant == "base":
-        s, c, _, _ = _stored_base(run)
+        s, c, _, _ = _stored_base(run, lc)
         return s if kind == "shell" else c
-    return np.load(_scratch(run) / f"{kind}_{variant}_fields.npz")["LC1"]
+    if variant == "rerun":  # the baseline CalculiX rerun on the current mesh (``ccx --variant base``), not the stored T3 field
+        variant = "base"
+    return np.load(_scratch(run) / f"{kind}_{variant}_fields.npz")[lc]
 
 
 def run_report(a):
     run = B.Run.from_args(a)
     mesh, _, ident = C.build_mesh(run)
-    comp, axis = B.S2_CASES["LC1"]["comp"], 0
+    lc = a.case
+    comp = B.S2_CASES[lc]["comp"]
+    axis = 0 if comp == 1 else 1
     pairs = {}
     for spec in a.pair:
         ks, vs, kc, vc = spec.split(":")
         if (ks, kc) != ("shell", "ccx"):
             raise SystemExit(f"--pair wants shell:<variant>:ccx:<variant>, got {spec!r}")
-        pairs[spec] = compare_fields(mesh, _field(run, "shell", vs), _field(run, "ccx", vc), comp, axis, run.blade.blade_length_m)
+        pairs[spec] = compare_fields(mesh, _field(run, "shell", vs, lc), _field(run, "ccx", vc, lc), comp, axis, run.blade.blade_length_m)
     if "shell:base:ccx:base" not in pairs:
-        pairs["shell:base:ccx:base"] = compare_fields(mesh, _field(run, "shell", "base"), _field(run, "ccx", "base"), comp, axis, run.blade.blade_length_m)
+        pairs["shell:base:ccx:base"] = compare_fields(mesh, _field(run, "shell", "base", lc), _field(run, "ccx", "base", lc), comp, axis, run.blade.blade_length_m)
     g0 = pairs["shell:base:ccx:base"]["gap_pct"]
     for r in pairs.values():
         r["share_of_baseline_gap_closed"] = share_closed(g0, r["gap_pct"])
@@ -431,7 +486,7 @@ def run_report(a):
     out.mkdir(parents=True, exist_ok=True)
     doc = {"blade": run.blade.key, "chord_divisions": run.n, "mesh": ident, "rev": os.environ.get("REV"), "pairs": pairs}
     (out / "result.json").write_text(json.dumps(doc, indent=1) + "\n")
-    L = [f"# T16b report, {run.blade.key} N{run.n}, LC1 (tip, dominant component y)", "", f"mesh: {ident}", "",
+    L = [f"# T16b report, {run.blade.key} N{run.n}, {lc} (tip, dominant component {'xy'[comp]})", "", f"mesh: {ident}", "",
          "| pair (shell : ccx) | tip shell m | tip CCX m | gap % | share of baseline gap closed | max field gap |", "|---|---|---|---|---|---|"]
     for k, r in pairs.items():
         sc = r["share_of_baseline_gap_closed"]
@@ -456,11 +511,14 @@ def run_report(a):
 def build_parser():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     B.add_blade_args(ap)
+    ap.set_defaults(blade=DEFAULT_BLADE)  # T16b measured IEA-3.4: its commands keep working without --blade
     sub = ap.add_subparsers(dest="mode", required=True)
     for name in ("ccx", "shell"):
         p = sub.add_parser(name)
         p.add_argument("--variant", choices=VARIANTS, required=True)
         p.add_argument("--out-dir", required=True)
+        if name == "ccx":
+            p.add_argument("--cases", default="LC1", help="comma-separated S-2 cases solved in one deck (default LC1)")
     p = sub.add_parser("constraint")
     p.add_argument("--out-dir", required=True)
     p = sub.add_parser("segment")
@@ -468,7 +526,8 @@ def build_parser():
     p.add_argument("--eta-max", type=float, default=0.2, help="free end of the root segment as a fraction of the blade (default 0.2)")
     p.add_argument("--out-dir", required=True)
     p = sub.add_parser("report")
-    p.add_argument("--pair", action="append", default=[], metavar="shell:V:ccx:V")
+    p.add_argument("--pair", action="append", default=[], metavar="shell:V:ccx:V", help="ccx variant 'rerun' = the baseline rerun on the current mesh")
+    p.add_argument("--case", default="LC1", choices=sorted(B.S2_CASES), help="S-2 case to compare (default LC1)")
     p.add_argument("--out-dir", required=True)
     return ap
 
