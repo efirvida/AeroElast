@@ -159,3 +159,117 @@ def test_render_table_reports_every_factor():
     for token in ("## LC2 (flap EI)", "## LC3 (edge EI)", "FE/EB_shell", "EB_shell/EB_X", "EB_X/BD_X", "measured FE/BD", "shell / SONATA-adh", "SONATA-noadh / deck"):
         assert token in md
     assert "+11.11 %" in md  # 5.0 / 4.5 = measured FE/BD
+
+
+# ------------------------------------------------------------------------------------------------ IEA-3.4 configuration (T10d, S9 / S11)
+REPO = TOOLS.parent
+
+
+def test_blade_configuration_iea15_iea22_unchanged_and_iea34_added():
+    """IEA-15 / IEA-22 entries are pinned byte-for-byte (the T13 run of those blades must not move); IEA-3.4 reads the blade files of the T10c BD+SONATA runs."""
+    assert T.SONATA_BLADES["iea15"] == {"adh": "logs/l3xm/t2/blades/blade_adh.dat", "noadh": "logs/l3xm/t2/blades/blade_noadh.dat"}
+    assert T.SONATA_BLADES["iea22"] == {"adh": "logs/l3xm/iea22/bd/iea22/N20/bd_prep/blades/blade_adh.dat",
+                                        "noadh": "logs/l3xm/iea22/bd/iea22/N20/bd_prep/blades/blade_noadh.dat"}
+    assert T.BD_RESULTS["iea15"] == "logs/l3xm/t2/results.json"
+    assert T.BD_RESULTS["iea22"] == "logs/l3xm/iea22/bd/iea22/N20/report_bd/results.json"
+    assert T.SONATA_BLADES["iea34"] == {"adh": "logs/l3xm/iea34/bd/iea34/N20/bd_prep/blades/blade_adh.dat",
+                                        "noadh": "logs/l3xm/iea34/bd/iea34/N20/bd_prep/blades/blade_noadh.dat"}
+    assert T.BD_RESULTS["iea34"] == "logs/l3xm/iea34/bd/iea34/N20/report_bd/results.json"
+    assert set(T.SONATA_BLADES) == set(T.BD_RESULTS) == {"iea15", "iea22", "iea34"}
+    assert set(T.SONATA_BLADES["iea34"]) == set(T.VARIANTS)
+
+
+def test_iea34_blade_is_registered_with_s2_factors_for_the_t13_loads():
+    import l3xm_blade as B
+
+    b = B.get_blade("iea34")
+    f = b.require("s2_factors")
+    assert set(f) == {"LC1", "LC2", "LC3", "LC4"}
+    loads = b.s2_load_specs()
+    assert loads["LC2"]["value"][1] == pytest.approx(f["LC2"] * 1.0e6)  # the IEA-15 tip flap force is 1 MN along +Y
+    assert loads["LC3"]["value"][0] == pytest.approx(f["LC3"] * 1.0e6)  # the tip edge force along +X
+
+
+def test_bd_tips_iea34_reads_the_scaled_load_key_not_the_unit_load_table(tmp_path):
+    """The IEA-3.4 report holds unit-load rows in ``table`` and the tips at the scaled loads in ``s2_tip_at_scaled_load_m``; T13 compares with the shell at the scaled loads."""
+    import json
+
+    rel = Path(T.BD_RESULTS["iea34"])
+    (tmp_path / rel).parent.mkdir(parents=True)
+    scaled = {v: {"LC1": -1.0 + k, "LC2": 40.0 + k, "LC3": 18.0 + k, "LC4": 5.0 + k} for k, v in enumerate(("deck", "adh", "noadh"))}
+    table = [{"quantity": f"S-2 {lc} tip", "values": dict.fromkeys(scaled, 1000.0)} for lc in ("LC1", "LC2", "LC3", "LC4")]
+    (tmp_path / rel).write_text(json.dumps({"table": table, "s2_tip_at_scaled_load_m": scaled}))
+    tips, src = T.bd_tips("iea34", tmp_path)
+    assert src == str(tmp_path / rel)
+    assert tips["deck"] == {"LC1": 1.0, "LC2": 40.0, "LC3": 18.0, "LC4": 5.0}  # magnitudes, from the scaled key
+    assert tips["noadh"]["LC2"] == 42.0
+
+
+def test_main_names_every_configured_blade_when_one_is_missing(monkeypatch):
+    monkeypatch.delitem(T.SONATA_BLADES, "iea22")
+    with pytest.raises(SystemExit, match=r"iea22: no BD\+SONATA blade files configured \(iea15, iea34\)"):
+        T.main(["--blade", "iea22", "--chord-divisions", "20"])
+
+
+RESULTS34 = REPO / T.BD_RESULTS["iea34"]
+
+
+@pytest.mark.skipif(not RESULTS34.exists(), reason="IEA-3.4 BeamDyn report (untracked logs/) not present")
+def test_iea34_sonata_files_are_the_ones_the_t10c_bd_runs_read_and_tips_are_at_the_scaled_loads():
+    import hashlib
+    import json
+
+    d = json.loads(RESULTS34.read_text())
+    for v in T.VARIANTS:
+        p = REPO / T.SONATA_BLADES["iea34"][v]
+        assert hashlib.sha256(p.read_bytes()).hexdigest() == d["modal"][v]["blade_sha256"]
+        assert d["modal"][v]["blade_file"] == str(p)
+    tips, _ = T.bd_tips("iea34", REPO)
+    import l3xm_blade as B
+
+    f = B.get_blade("iea34").require("s2_factors")
+    rows = {r["quantity"].split()[1]: r for r in d["table"] if r["quantity"].startswith("S-2 LC")}
+    for v in ("deck", *T.VARIANTS):
+        for lc in ("LC1", "LC2", "LC3", "LC4"):
+            # the table is at the unit load: tip(scaled) = tip(unit) x s2_factor (linear, scale spread <= 3.9e-4)
+            assert tips[v][lc] == pytest.approx(abs(float(rows[lc]["values"][v])) * f[lc], rel=5e-4)
+
+
+def test_mass_band_table_partitions_the_integral_and_ratios_the_first_model():
+    z = np.linspace(1.0, 99.0, 50)
+    m1 = np.full_like(z, 100.0)
+    m2 = np.where(z / L >= 0.85, 50.0, 100.0)
+    rows = T.mass_band_table(z, {"shell": m1, "deck": m2}, L)
+    assert [r["band"] for r in rows] == [list(b) for b in T.BANDS]
+    # constant 100 kg/m over the station range [1, 99]: each band integrates to 100 x covered length
+    for r in rows:
+        assert r["kg"]["shell"] == pytest.approx(100.0 * r["covered_m"], rel=1e-12)
+    assert rows[0]["covered_m"] == pytest.approx(9.0) and rows[-1]["covered_m"] == pytest.approx(14.0)  # clipped to the station range
+    assert rows[1]["first_over"]["deck"] == pytest.approx(1.0)
+    assert rows[4]["first_over"]["deck"] == pytest.approx(2.0, rel=0.05)  # the deck holds half the mass per length over 0.85-1 (smeared by one station spacing)
+
+
+def test_mass_band_table_band_outside_the_stations_is_none():
+    rows = T.mass_band_table(np.array([10.0, 20.0]), {"shell": np.array([1.0, 1.0]), "deck": np.array([2.0, 2.0])}, L)
+    assert rows[4]["covered_m"] == 0.0 and rows[4]["kg"] == {"shell": None, "deck": None} and rows[4]["first_over"] == {"deck": None}
+    assert rows[1]["first_over"]["deck"] == pytest.approx(0.5)
+
+
+def test_mass_profile_flag_writes_only_mass_profile_json(tmp_path, monkeypatch):
+    """``--mass-profile`` runs compute_s1 (stubbed here) and writes ``ei_sonata/mass_profile.json``; result.json / table.md are not created or touched."""
+    import json
+
+    import l3xm_shell_s1 as S1
+
+    zm = np.linspace(1.0, 62.0, 40)
+    monkeypatch.setattr(S1, "compute_s1", lambda run: ("mesh-id", {"z_mass": zm, "mass": np.full_like(zm, 200.0)}))
+    monkeypatch.setattr(T, "load_mass_column", lambda path, length, z: np.full_like(np.asarray(z, float), 100.0))
+    out = tmp_path / "iea34" / "N20" / "ei_sonata"
+    out.mkdir(parents=True)
+    (out / "result.json").write_text("sentinel")
+    T.main(["--blade", "iea34", "--chord-divisions", "20", "--out-root", str(tmp_path), "--mass-profile"])
+    assert (out / "result.json").read_text() == "sentinel" and not (out / "table.md").exists()
+    d = json.loads((out / "mass_profile.json").read_text())
+    assert d["mesh"] == "mesh-id" and set(d["mass_per_length"]) == {"shell", "deck", "adh", "noadh"}
+    assert all(r["first_over"][v] == pytest.approx(2.0) for r in d["bands"] if r["covered_m"] > 0 for v in ("deck", "adh", "noadh"))
+    assert d["blade_length_m"] == 63.0 and d["z_first_m"] == 1.0 and d["z_last_m"] == 62.0

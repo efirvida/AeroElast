@@ -1,6 +1,6 @@
 """Shell EI vs BeamDyn+SONATA EI per station and the LC2 / LC3 Euler-Bernoulli chain (odd/tasks/l3-cross-model-multiblade.md, T13, S9).
 
-    scripts/aeroenv.sh python tools/l3xm_t13_ei_sonata.py [--blade iea15|iea22 --chord-divisions 20] [--reuse-shell]
+    scripts/aeroenv.sh python tools/l3xm_t13_ei_sonata.py [--blade iea15|iea22|iea34 --chord-divisions 20] [--reuse-shell]
 
 1. Shell EI_flap / EI_edge at the yaml bay stations exactly as ``l3xm_shell_s1.compute_s1`` gives them (``V2SectionalExtractor.ei_from_static_response(frame="tangent")``);
    ``--reuse-shell`` reads the arrays stored in an earlier ``ei_sonata/result.json`` instead of re-running the mesh (the analysis below is then recomputed from them).
@@ -35,8 +35,11 @@ N_GRID = 4000  #: ``eb_tip`` integrates on ``np.linspace(0, L, N_GRID + 1)``
 SONATA_BLADES = {
     "iea15": {"adh": "logs/l3xm/t2/blades/blade_adh.dat", "noadh": "logs/l3xm/t2/blades/blade_noadh.dat"},
     "iea22": {"adh": "logs/l3xm/iea22/bd/iea22/N20/bd_prep/blades/blade_adh.dat", "noadh": "logs/l3xm/iea22/bd/iea22/N20/bd_prep/blades/blade_noadh.dat"},
+    # T10c (IEA-3.4, width_m yaml, S11): the blade files that ``report_bd/results.json`` records under modal.<variant>.blade_file (sha256 checked by the tests)
+    "iea34": {"adh": "logs/l3xm/iea34/bd/iea34/N20/bd_prep/blades/blade_adh.dat", "noadh": "logs/l3xm/iea34/bd/iea34/N20/bd_prep/blades/blade_noadh.dat"},
 }
-BD_RESULTS = {"iea15": "logs/l3xm/t2/results.json", "iea22": "logs/l3xm/iea22/bd/iea22/N20/report_bd/results.json"}
+BD_RESULTS = {"iea15": "logs/l3xm/t2/results.json", "iea22": "logs/l3xm/iea22/bd/iea22/N20/report_bd/results.json",
+              "iea34": "logs/l3xm/iea34/bd/iea34/N20/report_bd/results.json"}
 LC_EI = {"LC2": "flap", "LC3": "edge"}
 
 
@@ -111,9 +114,37 @@ def load_ei_columns(path, length, z_eval):
             "z_native": bd.z, "native": (bd.ei_flap_ec, bd.ei_edge_ec)}
 
 
+def mass_band_table(z, mass_by_model, length, bands=BANDS):
+    """Per span band (fractions of ``length``) the mass [kg] of each model's mass-per-length profile (trapezoid between the stations inside the band, the profile
+    linearly interpolated to the band edges clipped to the station range) and the ratio ``first_over`` of the first model of ``mass_by_model`` (the shell) to each of the others.  Mass per length is the quantity of the
+    layup that does not depend on how a section deforms: a ratio far from 1 in a band says the models do not hold the same material there."""
+    z = np.asarray(z, float)
+    names = list(mass_by_model)
+    rows = []
+    for lo, hi in bands:
+        a, b = max(lo * length, z[0]), min(hi * length, z[-1])
+        zz = np.concatenate([[a], z[(z > a) & (z < b)], [b]]) if b > a else np.array([])
+        rec = {"band": [lo, hi], "covered_m": float(max(b - a, 0.0)), "kg": {}}
+        for n in names:
+            rec["kg"][n] = float(np.trapezoid(np.interp(zz, z, np.asarray(mass_by_model[n], float)), zz)) if zz.size > 1 else None
+        ref = rec["kg"][names[0]]
+        rec["first_over"] = {n: (None if ref is None or rec["kg"][n] in (None, 0.0) else ref / rec["kg"][n]) for n in names[1:]}
+        rows.append(rec)
+    return rows
+
+
+def load_mass_column(path, length, z_eval):
+    """Mass per length of one BeamDyn blade file (``load_beamdyn_blade(...).mass_dens``, the deck column of ``compute_s1``) interpolated linearly to ``z_eval``."""
+    from beam_reference import load_beamdyn_blade
+
+    bd = load_beamdyn_blade(path, blade_length=length)
+    return np.interp(z_eval, bd.z, bd.mass_dens)
+
+
 def bd_tips(blade_key, root):
     """``{variant: {LC: |tip| [m]}}`` of the BeamDyn runs at the blade's S-2 loads (deck, adh, noadh) and the file they come from.  IEA-15 (T2 / L5): the table rows
-    at the nominal load times ``s2_factors`` (all 1); IEA-22 (T8a): ``s2_tip_at_scaled_load_m``."""
+    at the nominal load times ``s2_factors`` (all 1); IEA-22 (T8a) and IEA-3.4 (T10c): ``s2_tip_at_scaled_load_m``
+    (the ``table`` rows / ``table.md`` of the IEA-3.4 file are at the UNIT load, not at the scaled ones; the shell and CCX S-2 are at the scaled loads, so only this key is comparable)."""
     path = Path(root) / BD_RESULTS[blade_key]
     d = json.loads(path.read_text())
     if "s2_tip_at_scaled_load_m" in d:
@@ -248,14 +279,33 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     B.add_blade_args(ap)
     ap.add_argument("--reuse-shell", action="store_true", help="read the shell EI arrays from an existing ei_sonata/result.json instead of re-running the mesh")
+    ap.add_argument("--mass-profile", action="store_true", help="only: write ei_sonata/mass_profile.json (shell / deck / SONATA mass per span band) from compute_s1; "
+                    "result.json and table.md are not touched")
     a = ap.parse_args(argv)
     run = B.Run.from_args(a)
     blade = run.blade
     if blade.key not in SONATA_BLADES:
-        raise SystemExit(f"{blade.key}: no BD+SONATA blade files configured (iea15, iea22)")
+        raise SystemExit(f"{blade.key}: no BD+SONATA blade files configured ({', '.join(SONATA_BLADES)})")
     t0 = time.time()
     repo = B.REPO
     out_dir = run.make("ei_sonata")
+    if a.mass_profile:
+        import l3xm_shell_s1 as S1
+
+        ident, r = S1.compute_s1(run)
+        zm = np.asarray(r["z_mass"], float)
+        models = {"shell": np.asarray(r["mass"], float), "deck": load_mass_column(blade.bd_blade, blade.blade_length_m, zm)}
+        for v in VARIANTS:
+            models[v] = load_mass_column(repo / SONATA_BLADES[blade.key][v], blade.blade_length_m, zm)
+        rows = mass_band_table(zm, models, blade.blade_length_m)
+        doc = {"blade": blade.key, "chord_divisions": run.n, "mesh": ident, "jobid": os.environ.get("SLURM_JOB_ID"), "z_mass_m": [float(x) for x in zm],
+               "z_first_m": float(zm[0]), "z_last_m": float(zm[-1]), "blade_length_m": blade.blade_length_m, "bands": rows,
+               "mass_per_length": {k: [float(x) for x in v] for k, v in models.items()},
+               "note": "mass per length of shell (compute_s1 sec.mass_dens at sec.z) and of the BD deck / SONATA blade files interpolated to the same z; kg per band by trapezoid inside the station range"}
+        (out_dir / "mass_profile.json").write_text(json.dumps(doc, indent=1) + "\n")
+        for rec in rows:
+            print(rec["band"], {k: (None if x is None else round(x, 1)) for k, x in rec["kg"].items()}, rec["first_over"])
+        return
     z = None
     if a.reuse_shell:
         old = json.loads((out_dir / "result.json").read_text())
