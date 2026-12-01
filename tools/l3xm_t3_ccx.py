@@ -10,7 +10,9 @@ Element: S8R (quads) / S6 (triangles) on the SAME nodes (corner nodes = shell no
 (quadratic=True)``) with ``*SHELL SECTION, COMPOSITE`` per ply, as tools/l7n_ccx.py and tools/l3v2_ccx_s7_parity.py (L117 / T80).
 Rotating case = what the shell S-4 rated case applies (tools/run_s4_rotating_modal.py::assemble_rotating): rotation axis +y through the
 origin (``rotation_center = 0``: blade root on the axis, no hub radius), no precone/prebend, root clamped, no gravity, no Coriolis;
-the shell additionally carries the spin-softening term K_SP = -w^2 M_perp, which CalculiX's *FREQUENCY does not add.
+the shell carries the spin-softening term K_SP = -w^2 M_perp.  CalculiX's perturbation *FREQUENCY after the CENTRIF preload carries it too,
+measured, not documented in the repo: removing K_SP from the shell moves 1E from +0.07 to +1.5 % (IEA-15) and +0.35 to +2.1 % (IEA-22) off CCX
+(odd/tasks/l3-cross-model-multiblade.md T14, L21).
 S-2 loads: ``Blade.s2_load_specs`` (the same vectors the shell solves; gravity as ``*DLOAD GRAV`` with the blade's g multiplier).
 Outputs: ``logs/l3xm/<blade>/N<N>/s2_ccx/result.json`` and ``.../modal_ccx_parked|modal_ccx_rated/result.json`` (+ the .dat and the step
 cards), fields/modes in ``$SCRATCH/tmp/l3xm/<blade>/N<N>/`` (outside the repo).

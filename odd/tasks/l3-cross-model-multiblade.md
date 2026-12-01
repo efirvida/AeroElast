@@ -58,8 +58,8 @@ Extends the L3 v2 closure (odd/tasks/l3-v2-closure.md L134) from "shell vs BeamD
 | T10 | S3, S4, S5 | workers: IEA-3.4 convergence + full set + table | pending | |
 | T11 | S7 | inline: cross-blade consistency verdict | pending | |
 | T12 | S8 | worker: LC2 shell-only flexibility, bending vs shear along the span, IEA-22 and IEA-15 (L16) | done (L17) | see L17 |
-| T13 | S9 | worker: shell EI vs SONATA EI per station + EB triangle, IEA-15 and IEA-22 (L20) | in progress | |
-| T14 | S10 | worker: rated 2E shell/CCX -1.317 % diagnosis on IEA-22 (K_SP / K_G variants) (L20) | in progress | |
+| T13 | S9 | worker: shell EI vs SONATA EI per station + EB triangle, IEA-15 and IEA-22 (L20) | done (L21) | see L21 |
+| T14 | S10 | worker: rated 2E shell/CCX -1.317 % diagnosis on IEA-22 (K_SP / K_G variants) (L20) | done, cause narrowed (L21) | see L21 |
 
 ## Log
 
@@ -257,3 +257,27 @@ Extends the L3 v2 closure (odd/tasks/l3-v2-closure.md L134) from "shell vs BeamD
   workers with disjoint surfaces. Review note: RDD inspect offered START on the whole accumulated branch range since
   3f637b90 (~200 paths); START stopped with lens_context_budget_exceeded, no authority created; per-commit assess of this
   feature's commits was reviewDue false. Splitting the branch for review or disabling RDD is the user's decision (reported).
+- L21 (2026-12-01, parent; **T13** worker mx4rny6f-7-93cu, `tools/l3xm_t13_ei_sonata.py`, `logs/l3xm/{iea15,iea22}/N20/
+  ei_sonata/`; **T14** worker mx4rzg7b-8-fofw, SLURM 11765334, `tools/l3xm_t14_rated2e.py`, `logs/l3xm/iea22/t14/`)
+  **T13 axes**: shell EI = tangent-frame |M|/kappa about untwisted global-derived axes; deck/SONATA `ei_*_ec` = principal
+  elastic-centre EI (eigenvalues of K[3:5,3:5] - k k^T / K33). Past 0.2 L the load-case column agrees with the principal one
+  to <= 0.6 %, inboard up to 10 % (inboard bands frame-uncertain). Band means shell/SONATA-adh flap (IEA-15 / IEA-22):
+  0.2-0.5 1.144 / 1.070, 0.5-0.85 1.068 / 1.046, 0.85-1 1.054 / 0.843; SONATA is 6-7 % softer than the deck in flap on both.
+  Chain FE_shell / BD_SONATA = (FE/EB_shell) x (EB_shell/EB_SON) x (EB_SON/BD_SON) (algebraic identity, checks inputs):
+  IEA-15 LC2 adh +10.15 / -5.47 / -3.81 = +0.16 %; IEA-15 LC3 adh +7.59 / -4.78 / -7.10 = -4.82 %; IEA-22 LC2 adh +8.61 /
+  +0.73 / -1.75 = +7.49 %; IEA-22 LC3 adh +14.63 / -0.74 / -15.19 = -3.50 %. **S9 answer**: the IEA-15 LC2 agreement IS a
+  compensation: the shell tip-region excess (+10.2 %) is cancelled by a stiffer shell flap EI over 0.2-0.85 L (-5.5 %) and by
+  BeamDyn's own tip above its EB beam (-3.8 %). On IEA-22 the stiffer mid-span shell EI (-3.96 m) is cancelled by the
+  shell-EI collapse in 0.85-1 L (+4.62 m, the L16 extraction artefact at the vanishing tip), so the excess shows. LC3 on both
+  blades: shell excess vs BeamDyn-over-EB residual (-7 % IEA-15, -15 % IEA-22; coupling, not measured). Interpretation: the
+  shell-vs-beam S-2 tip numbers are a sum of three terms of 4-15 % each with blade-dependent signs; a small net difference
+  is not evidence of agreement.
+  **T14** (IEA-22 N20 rated_noKSP, mesh identity equal to s2_shell): shell parked vs CCX <= 0.08 % per family on both blades;
+  under rotation, in units of f_rot^2, the shell K_SP term is -0.97 (IEA-22) / -0.96 (IEA-15) on 2E, as a pure in-plane mode
+  should; CCX does carry spin softening (measured: implied strength 0.89 / 0.94; the `l3xm_t3_ccx.py` docstring said
+  otherwise and is corrected). Removing K_SP closes ~23 % of the IEA-22 2E gap; CCX/noKSP is still +1.02 %. Mode identity
+  (MAC >= 0.9999, runner-up <= 0.57) and mesh (N20->N30 <= 0.16 %) excluded. Remaining: a centrifugal-stiffening (K_G-type)
+  difference specific to edge modes 2E (CCX 2.2x the shell K_G on IEA-22, 1.6x on IEA-15; 1F/1E/2F 1.02-1.07x; 3E same
+  pattern). C1 stays failed (-1.317 %). Interpretation, untested: CalculiX expands shells to 3D and may carry through-thickness
+  / rotary-inertia centrifugal terms the shell's membrane K_G and translational K_SP lack; a discriminating run needs a
+  K_G- or rotary-inertia-isolating variant (not run). 136 harness tests pass.
