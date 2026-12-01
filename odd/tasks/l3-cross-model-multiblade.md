@@ -50,7 +50,7 @@ Extends the L3 v2 closure (odd/tasks/l3-v2-closure.md L134) from "shell vs BeamD
 | T9 | S6 | worker: IEA-3.4 inputs (pinned download, SONATA on windIO 2.1.1) | done (L11); IEA-3.4 TE-width finding open for T10 | |
 | T10 | S3, S4, S5 | workers: IEA-3.4 convergence + full set + table | pending | |
 | T11 | S7 | inline: cross-blade consistency verdict | pending | |
-| T12 | S8 | worker: LC2 shell-only flexibility, bending vs shear along the span, IEA-22 and IEA-15 (L16) | in progress | |
+| T12 | S8 | worker: LC2 shell-only flexibility, bending vs shear along the span, IEA-22 and IEA-15 (L16) | done (L17) | see L17 |
 
 ## Log
 
@@ -206,3 +206,23 @@ Extends the L3 v2 closure (odd/tasks/l3-v2-closure.md L134) from "shell vs BeamD
   LC2 nodal fields are on disk (translations only): `$SCRATCH/tmp/l3xm/{iea22,iea15}/N20/shell_static_fields.npz` key LC2,
   node order = `C.build_mesh(run)` coords. The EB integral uses L = blade_length_m as the arm with EI held constant
   outside the station span; the shell EI/deck EI ratio collapses to 0.09-0.27 in the last ~3 m and dips to 0.60 near z 6.
+- L17 (2026-12-01, **T12**, worker mx4pzb3b-5-0uzx, `tools/l3xm_t12_lc2_profile.py`, `logs/l3xm/{iea22,iea15}/N20/
+  lc2_profile/`; read-only on the T7/T6 LC2 fields, no SLURM) Decomposition of the shell LC2 deflection w(z) into bending
+  w_bend = int theta dz (theta = -rot_x of the all-node rigid fit, sign measured -1 on both blades) and shear w - w_bend.
+  Load check: nodal force sum pure +Y (1.0304 MN / 1 MN), ring uy recomputed equals s2_shell to 6 digits.
+  | blade | FE ring tip | EB (shell EI) | w_bend at last S-1 station | w_shear there | FE vs EB |
+  | IEA-22 | 113.604 m | 104.599 m | 102.945 m (z 137.46) | 3.320 m (3.1 %) | +8.6 % |
+  | IEA-15 | 85.086 m | 77.245 m (computed here, 4.5 min) | 73.450 m (z 115.80) | 2.564 m (3.4 %) | +10.2 % |
+  The theta integral reproduces the EB beam of the same shell EI (-1.6 % / +0.3 % IEA-22, -4.9 % / -2.0 % IEA-15 on S-1 /
+  all bays). The excess over EB accumulates in the outer 15 % of the span on both blades (0.85-1 L holds 95-101 % of the
+  shear and 52-57 % of the bending); inboard of 0.5 L the shear is slightly negative (-0.15 / -0.17 m, ~0.15 % of w,
+  unexplained beyond rotation-fit resolution). In the last 1-1.5 m (chord -> 0) theta is erratic, so the all-bays tip shear
+  (7.9 / 8.6 m) is an upper bound. The spec's check "last-station w within 1 % of the ring tip" fails on the S-1 stations
+  (-6.46 / -10.66 %) because the last S-1 station is 0.35 / 1.2 m short of the tip where the slope is ~13 / 4 m/m (the ring
+  profile interpolated there agrees to 0.000 %); it passes on all bays (-0.68 / -0.92 %). Parent accepts the explanation.
+  **Reading**: the shell-over-its-own-EB excess is not IEA-22-specific (+8.6 % vs +10.2 %, same place, same sign); it is a
+  tip-region effect of the concentrated tip load on a vanishing section, which BeamDyn (point load on a beam node) does not
+  see. So the LC2 difference between blades (shell vs BD+SONATA +7.5 % on IEA-22, +0.2 % on IEA-15) must come from the
+  EI side: shell EI vs SONATA EI, which differs between the blades (not yet measured station by station; next diagnostic).
+  Consequence for C3: LC2 compares a shell under a tip-ring load with a beam under a nodal load; the tip-region term
+  (~9-10 % on both blades) is part of every shell-vs-beam LC2/LC3 number. Not a band change: recorded as a finding.
