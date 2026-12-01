@@ -55,7 +55,7 @@ Extends the L3 v2 closure (odd/tasks/l3-v2-closure.md L134) from "shell vs BeamD
 | T7 | S4, S5 | worker: IEA-22 mesh convergence N15/N20/N30 + scaled S-2 loads | done (L13) | 88d7b5ef |
 | T8 | S3 | workers (L14 split): T8a BeamDyn deck + SONATA x2; T8b CalculiX N20; T8c ElastoDyn; T8d parent table | done (L15, L18, L19) | 274e152f, 2d11ff9f, c05fdc75, T8d see L19 |
 | T9 | S6 | worker: IEA-3.4 inputs (pinned download, SONATA on windIO 2.1.1) | done (L11); IEA-3.4 TE-width finding open for T10 | |
-| T10 | S3, S4, S5 | workers: IEA-3.4 convergence + full set + table | pending | |
+| T10 | S3, S4, S5 | workers (L22 split): T10a TE-width gate (mesher reading + shell mass vs deck); T10b convergence N15/N20/N30 + s2_factors; T10c full set (BD deck, SONATA x2, CCX N20, ED); T10d table | T10a in progress (L22) | |
 | T11 | S7 | inline: cross-blade consistency verdict | pending | |
 | T12 | S8 | worker: LC2 shell-only flexibility, bending vs shear along the span, IEA-22 and IEA-15 (L16) | done (L17) | see L17 |
 | T13 | S9 | worker: shell EI vs SONATA EI per station + EB triangle, IEA-15 and IEA-22 (L20) | done (L21) | see L21 |
@@ -281,3 +281,8 @@ Extends the L3 v2 closure (odd/tasks/l3-v2-closure.md L134) from "shell vs BeamD
   pattern). C1 stays failed (-1.317 %). Interpretation, untested: CalculiX expands shells to 3D and may carry through-thickness
   / rotary-inertia centrifugal terms the shell's membrane K_G and translational K_SP lack; a discriminating run needs a
   K_G- or rotary-inertia-isolating variant (not run). 136 harness tests pass.
+- L22 (2026-12-01, user "ok vamos con eso" to starting T10) T10 split in order, each gated by the previous: T10a decides
+  whether the shell mesh of the official IEA-3.4 yaml is a faithful reading of its TE_reinforcement (L11 finding: width 0.4
+  + placeholder nd_arc arrays; SONATA fails on the official file; a derived yaml runs but its 6x6 at eta 0.55 differs from the
+  deck by mass/length 1.34, EA 1.26, K44 1.20, K55 1.14, GJ 1.07). If the official file cannot be meshed faithfully, which
+  yaml the IEA-3.4 numbers use is a user decision, asked before T10b.
