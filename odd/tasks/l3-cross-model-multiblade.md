@@ -62,7 +62,7 @@ Extends the L3 v2 closure (odd/tasks/l3-v2-closure.md L134) from "shell vs BeamD
 | T7 | S4, S5 | worker: IEA-22 mesh convergence N15/N20/N30 + scaled S-2 loads | done (L13) | 88d7b5ef |
 | T8 | S3 | workers (L14 split): T8a BeamDyn deck + SONATA x2; T8b CalculiX N20; T8c ElastoDyn; T8d parent table | done (L15, L18, L19) | 274e152f, 2d11ff9f, c05fdc75, T8d see L19 |
 | T9 | S6 | worker: IEA-3.4 inputs (pinned download, SONATA on windIO 2.1.1) | done (L11); IEA-3.4 TE-width finding open for T10 | |
-| T10 | S3, S4, S5 | workers (L22 split): T10a TE-width gate (mesher reading + shell mass vs deck); T10b convergence N15/N20/N30 + s2_factors; T10c full set (BD deck, SONATA x2, CCX N20, ED); T10d table | T10a done (L23); T10b done, C2 fails on torsion (L25); T10c a+c done, b CCX modal pending (L27) | 403fe725 |
+| T10 | S3, S4, S5 | workers (L22 split): T10a TE-width gate (mesher reading + shell mass vs deck); T10b convergence N15/N20/N30 + s2_factors; T10c full set (BD deck, SONATA x2, CCX N20, ED); T10d table | T10a done (L23); T10b done, C2 fails on torsion (L25); T10c a+c done, b CCX modal pending (L27); T10d written, CCX modal cells pending (L29) | 403fe725, 9fa9e8c3 |
 | T11 | S7 | inline: cross-blade consistency verdict | pending | |
 | T12 | S8 | worker: LC2 shell-only flexibility, bending vs shear along the span, IEA-22 and IEA-15 (L16) | done (L17) | see L17 |
 | T13 | S9 | worker: shell EI vs SONATA EI per station + EB triangle, IEA-15 and IEA-22 (L20) | done (L21) | see L21 |
@@ -355,4 +355,19 @@ Extends the L3 v2 closure (odd/tasks/l3-v2-closure.md L134) from "shell vs BeamD
   T10d launched as one worker: IEA-3.4 section of `docs/validation_cross_model.md` in the IEA-22 format, CCX modal cells
   marked pending (11765548), T13 shell-EI-vs-SONATA chain (and T12 LC2 profile) extended to IEA-3.4 for the LC2 reading;
   no torsion number compared (L25/L26).
+- L29 (2026-12-01, parent; worker mx54fq4b-2-chy5, SLURM 11765650 / 11765672 dev, commit 9fa9e8c3) **T10d**: IEA-3.4 section of
+  `docs/validation_cross_model.md` in the IEA-22 format; CCX modal cells and C1-modal "pending (11765548)". S-2 compared at
+  the scaled loads (BD `s2_tip_at_scaled_load_m`; the % equal the unit-load ones). **LC2** (`N20/ei_sonata/table.md`,
+  `N20/lc2_profile/`): shell / BD SON-a +29.79 % = FE/EB_shell +8.11 x EB_shell/EB_SON +33.49 x EB_SON/BD_SON -10.07 %
+  (SON-w +29.74); IEA-15 +10.15 / -5.47 / -3.81, IEA-22 +8.61 / +0.73 / -1.75. The EI side carries it: 13.01 of the
+  13.50 m EB excess is in 0.85-1 L (11.8 m beyond z 58 m), shell/SON-a flap EI 0.630 in that band (last stations
+  0.554..0.245); inboard 0-0.2 L 0.78-0.82 (+0.81 m); SONATA flap EI agrees with the deck (0.97-1.02), so the deficit
+  is the shell's. Shell mass per band vs SONATA -1.1..+4.0 % (no missing layer); cause (placement, section distortion,
+  extraction at the vanishing tip) untested, mesher unchanged. The -10 % BD residual is ~half the EB grid (shell stations
+  end 0.47 m short) and ~half BD over its own EB. **C1 fails on S-2**: shell vs CCX LC1 +1.77, LC3 +1.52, LC4 +1.30, LC2
+  +0.52 % (field 2.2-2.9 %; IEA-22 <= 0.088 %), cause not diagnosed. C2 fails on torsion only. C3 fails LC2; LC3 +5.94 /
+  +2.23 passes via SON-w; LC1 +7.33 / +8.65 and LC4 +4.35 / +4.32 % shell softer than SONATA (opposite sign to IEA-15/22).
+  C4 out on 8/9: all four parked modes below (-2.1..-5.6 %), LC1-LC4 above; mass inside. Log-vs-file: L25 "0.54-0.81 at
+  z 2.7-11.4 m" reads 0.84 / 0.91 at z 8.6 / 9.9 m in the file. Stale: `tools/l3xm_blade.py` IEA-3.4 todo strings.
+  Assess medium, review not due.
 
