@@ -46,7 +46,7 @@ Extends the L3 v2 closure (odd/tasks/l3-v2-closure.md L134) from "shell vs BeamD
 | T5 | S7 | inline: write the cross-blade consistency criterion | done (L9, user-approved) | |
 | T6 | S3 | worker: blade-parametrized harness (yaml, decks, loads, rpm, band); IEA-15 numbers unchanged | done (L10) | |
 | T7 | S4, S5 | worker: IEA-22 mesh convergence N15/N20/N30 + scaled S-2 loads | done (L13) | 88d7b5ef |
-| T8 | S3 | workers (L14 split): T8a BeamDyn deck + SONATA x2; T8b CalculiX N20; T8c ElastoDyn; T8d parent table | T8a-c done (L15, L18); T8d pending | 274e152f, 2d11ff9f, T8b see L18 |
+| T8 | S3 | workers (L14 split): T8a BeamDyn deck + SONATA x2; T8b CalculiX N20; T8c ElastoDyn; T8d parent table | done (L15, L18, L19) | 274e152f, 2d11ff9f, c05fdc75, T8d see L19 |
 | T9 | S6 | worker: IEA-3.4 inputs (pinned download, SONATA on windIO 2.1.1) | done (L11); IEA-3.4 TE-width finding open for T10 | |
 | T10 | S3, S4, S5 | workers: IEA-3.4 convergence + full set + table | pending | |
 | T11 | S7 | inline: cross-blade consistency verdict | pending | |
@@ -237,3 +237,10 @@ Extends the L3 v2 closure (odd/tasks/l3-v2-closure.md L134) from "shell vs BeamD
   treatment of edge modes at the larger IEA-22 radius. The tip-flap LC2 excess over the shell's EB beam (L17) is confirmed
   by CCX (113.572 vs 113.604 m): it is shell kinematics, not a solver artefact. Slurm warned that the inherited TMPDIR did
   not exist; the script sets its own TMPDIR under $SCRATCH/tmp, run unaffected.
+- L19 (2026-12-01, **T8d**, worker mx4qproq-6-2d9c) IEA-22 section and "IEA-22 vs criterion" subsection added to
+  `docs/validation_cross_model.md`, every number read from the result files (no Log-vs-file disagreement; three evidence
+  files are stale on one cell each because the BD deck ran after them: `ed/RESULT.md`, `ed/compare.md`, `N20/mass/table.md`).
+  Under L9: C1 fails rated 2E -1.317 %; C2 pass (shell; CCX N20 only); C3 fails LC2 +7.49 % (both SONATA variants), LC1/LC4
+  shell stiffer than SONATA; C4 out set {parked 1E, parked 2E, LC2} vs IEA-15 {2E, LC4}: only 2E common. Not filled, with
+  reasons in the doc: ED rated modes, ED EI, S-1/S-7 for CCX and BD+SONATA, BD rated, L5 one-way rows, xlsx mass. Open:
+  the S-1 rows show principal and load-case references because the IEA-15 row's reference was not identifiable. T8 closed.
