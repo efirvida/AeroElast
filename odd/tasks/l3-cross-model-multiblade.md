@@ -434,4 +434,9 @@ Extends the L3 v2 closure (odd/tasks/l3-v2-closure.md L134) from "shell vs BeamD
   blades in both states. LC3/LC4 and N30 not run. Open for the user: write plane-stress-equivalent E3 in the CCX reference.
 - L36 (2026-12-01, user, answering "¿Cambiamos la referencia de CalculiX?") "Sí, E3 de tensión plana (Recomendado)" (option
   text quoted in S14). T18a launched; T11 waits for T18b.
+- L37 (2026-12-01, user, after T18a stopped with interaction_required: the material writer is
+  `src/aeroelast/core/mesh/io/writers.py`, used by the FSI runner export (`runner.py:349`), ~20 parity/benchmark tests and
+  ~25 tools) "Opción en el writer, solo L3 la usa (Recomendado)" (option text: "Agrego through_thickness='plane_stress'|'3d'
+  al writer con default '3d' (nada más cambia) y la campaña entre modelos la pide explícita. Migrar paridades y runner queda
+  para después, medido."). S14 scope: writer keyword, default '3d'; only the l3xm cross-model campaign opts in.
 
