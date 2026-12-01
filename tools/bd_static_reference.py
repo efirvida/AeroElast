@@ -141,17 +141,30 @@ def reference_points(path):
     return [tuple(values[i:i + 3]) for i in range(0, len(values), 3)]
 
 
-def build(case, order, scale, nodes=()):
-    name = run_name(case, order, scale, nodes)
-    target = INPUTS / name
-    target.mkdir(parents=True, exist_ok=False)
-    prop = replace(PROPERTIES.read_text(), 'damp_type', 0)
+def with_modal_damping(prop):
+    """The blade file text with a MODAL DAMPING block before DISTRIBUTED PROPERTIES, which the v5 reader requires.
+
+    A file that already carries the header (the OpenFAST v5 conversions, e.g. IEA-3.4) is returned as written: a second block would make the
+    reader take the first block's lines as the stiffness matrix.
+    """
+    if re.search(r'^[ \t]*-+ MODAL DAMPING', prop, flags=re.M):
+        if not re.search(r'^[ \t]*-+ DISTRIBUTED PROPERTIES', prop, flags=re.M):
+            raise ValueError('DISTRIBUTED PROPERTIES header not found in the blade file')
+        return prop
     # the IEA-22 deck writes the section header without the leading blank, so match any indentation
     prop, count = re.subn(r'^([ \t]*-+ DISTRIBUTED PROPERTIES)',
                           lambda m: ' ---------------------- MODAL DAMPING ---------------------\n'
                                     '1 n_modes - unused\n0 zeta - unused\n' + m[1], prop, count=1, flags=re.M)
     if count != 1:
         raise ValueError('DISTRIBUTED PROPERTIES header not found in the blade file')
+    return prop
+
+
+def build(case, order, scale, nodes=()):
+    name = run_name(case, order, scale, nodes)
+    target = INPUTS / name
+    target.mkdir(parents=True, exist_ok=False)
+    prop = with_modal_damping(replace(PROPERTIES.read_text(), 'damp_type', 0))
     (target / 'blade.dat').write_text(prop)
     beam = GEOMETRY.read_text()
     beam = re.sub(r'---------------------- PITCH ACTUATOR PARAMETERS.*?'

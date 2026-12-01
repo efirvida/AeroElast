@@ -62,12 +62,12 @@ Extends the L3 v2 closure (odd/tasks/l3-v2-closure.md L134) from "shell vs BeamD
 | T7 | S4, S5 | worker: IEA-22 mesh convergence N15/N20/N30 + scaled S-2 loads | done (L13) | 88d7b5ef |
 | T8 | S3 | workers (L14 split): T8a BeamDyn deck + SONATA x2; T8b CalculiX N20; T8c ElastoDyn; T8d parent table | done (L15, L18, L19) | 274e152f, 2d11ff9f, c05fdc75, T8d see L19 |
 | T9 | S6 | worker: IEA-3.4 inputs (pinned download, SONATA on windIO 2.1.1) | done (L11); IEA-3.4 TE-width finding open for T10 | |
-| T10 | S3, S4, S5 | workers (L22 split): T10a TE-width gate (mesher reading + shell mass vs deck); T10b convergence N15/N20/N30 + s2_factors; T10c full set (BD deck, SONATA x2, CCX N20, ED); T10d table | T10a done (L23); T10b in progress on the width_m yaml (S11, L24) | |
+| T10 | S3, S4, S5 | workers (L22 split): T10a TE-width gate (mesher reading + shell mass vs deck); T10b convergence N15/N20/N30 + s2_factors; T10c full set (BD deck, SONATA x2, CCX N20, ED); T10d table | T10a done (L23); T10b done, C2 fails on torsion (L25); T10c next | |
 | T11 | S7 | inline: cross-blade consistency verdict | pending | |
 | T12 | S8 | worker: LC2 shell-only flexibility, bending vs shear along the span, IEA-22 and IEA-15 (L16) | done (L17) | see L17 |
 | T13 | S9 | worker: shell EI vs SONATA EI per station + EB triangle, IEA-15 and IEA-22 (L20) | done (L21) | see L21 |
 | T14 | S10 | worker: rated 2E shell/CCX -1.317 % diagnosis on IEA-22 (K_SP / K_G variants) (L20) | done, cause narrowed (L21) | see L21 |
-| T15 | S12 | worker: mesher fails on a layer whose placeholder nd_arc contradicts its windIO width (L24) | in progress | |
+| T15 | S12 | worker: mesher fails on a layer whose placeholder nd_arc contradicts its windIO width (L24) | done, verified (L25); native review pending | 03ed4f65, 8aba3125 |
 
 ## Log
 
@@ -309,3 +309,26 @@ Extends the L3 v2 closure (odd/tasks/l3-v2-closure.md L134) from "shell vs BeamD
   IEA-15/IEA-22 use explicit arrays (unaffected by this path; IEA-15 arrays wider than its declared width is a known finding).
 - L24 (2026-12-01, user answers to the parent's two questions after L23) "Ancho en metros (Recomendado)" (S11) and "Que
   falle con un error (Recomendado)" (S12). T10b (S11) and T15 (S12) launched as parallel workers with disjoint surfaces.
+- L25 (2026-12-01, parent) **T15** (commits 03ed4f65, 8aba3125): `normalize_windio` raises `WindIOWidthError` when a
+  layer's own-width median ratio |end-start| x P / width is outside 0.25..4 (IEA-15 medians 1.000-1.019, IEA-22
+  0.993-1.037, IEA-3.4 official TE 16.4); BEM aero loading opts out (it reads no layers), `yaml_to_blade` takes an explicit
+  opt-out used only by the T10a tool; mesh reproducibility test meshes IEA-3.4 from the tracked width_m yaml. IEA-15 / IEA-22
+  / width_m mesh identity and geometry hash identical before/after. `check.sh full --only` (7 files): 1 failed (known red
+  `test_the_grid_and_the_tear_do_not_move_the_section_geometry`), 55 passed, `check[full]: OK`; one known-red now passes
+  (`test_blade_section_frame_tear.py::test_section_frame_invariants_per_station`, not re-recorded: T15 is a no-op for its
+  IEA-15 input). Independent verify (mx4xj95h-e-jrg5): S12 clauses 1-4 pass; one test-path defect (gitignored yaml) fixed in
+  8aba3125 and re-run with the log copy hidden (18 passed). Assess: high (item 3, escalated), review due.
+  **T10b** (worker mx4v1lne-b-t6h3 / mx4verbs-c-e29j; SLURM 11765403 failed, 11765415, 11765406/12/07/08/14/09/17/25/38/74/77)
+  IEA-3.4 on the width_m yaml (S11). BD deck static re-measured: LC1 -1.0211342, LC2 +198.61298, LC3 +61.108479, LC4
+  +7.9792790 m (scale 2e-4 within 3.9e-4); s2_factors LC1 1.176699, LC2 0.223052, LC3 0.303730, LC4 0.611569. Harness fix:
+  `tools/bd_static_reference.py` inserts MODAL DAMPING only when absent (IEA-15/22 generated files byte-identical, tested).
+  Rated 11.6339 rpm x TipRad 64.9085 = 79.08 m/s (< yaml limit 80: a bound, not an equality). Meshes N15 16765 / N20 29426 /
+  N30 66173 nodes, all pass the gate. **C2**: mass, parked + rated 1F/1E/2F/2E (<= 0.180 % N15->N20), S-2 LC1-4 (<= 0.234 %
+  N20->N30), S-1 EI flap/edge/EA/mass (<= 0.567 %) pass; **fails: S-1 GJ band mean (+2.21 / +2.43 % N20->N30, -16 % N15->N20,
+  per-station |error| 30-46 %) and S-7 ratio (1.688 / 1.712 / 1.778, +3.82 % N20->N30)**: torsion is not converged on this
+  blade at N30; no band widened, cause not investigated. Labels: 1F/1E/2F/2E identical at every N, MAC >= 0.99993.
+  **S-2 shell vs BD deck (N20)**: LC1 +9.92, **LC2 +31.33**, LC3 +9.34, LC4 +6.72 %. LC2 attribution: shell-EI EB beam
+  +35.2 % over the deck-EI beam; shell FE +8.1 % over its own EB (IEA-22 +8.6, IEA-15 +10.2: the tip-region term again);
+  shell flap EI / deck 0.54-0.81 at z 2.7-11.4 m and 0.24-0.9 beyond z 51 m, ~1.0 mid-span. Whether the yaml or the deck
+  carries that difference needs SONATA on the same yaml (T10c). Mesh cache keys changed mid-campaign with T15's digest; the
+  cached arrays were compared identical (N15, N20).

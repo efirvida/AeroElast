@@ -302,7 +302,7 @@ IEA22 = Blade(
 
 IEA34 = Blade(
     key="iea34", label="IEA 3.4 MW (130 m)",
-    yaml=REPO / "tests/IEA34/reference/upstream/IEA-3.4-130-RWT.yaml", windio_version="2.1.1",
+    yaml=REPO / "tests/IEA34/reference/derived/IEA-3.4-130-RWT_tewidth_m.yaml", windio_version="2.1.1",
     blade_length_m=63.0, rated_rpm=11.633938548501897, hub_radius_m=2.0, s7_band=(0.2, 0.85), s7_z_cut_m=None,
     # upstream IEAWindSystems/IEA-3.4-130-RWT fa44294b BeamDyn files with the OpenFAST v5 format fixes only (T9,
     # tests/IEA34/reference/openfast/v5/conversion.json); the upstream originals do not load in v5
@@ -313,24 +313,30 @@ IEA34 = Blade(
     bd_modal_ed_dat=REPO / "tests/IEA34/reference/openfast/of_ed_modal/ed_0/ed.dat",
     bd_modal_case=None,
     bd_modes_parked=None, bd_modes_rated=None, bd_mass_kg=None,
-    # earlier campaign (logs/check/bd_static/iea34/LC*-p60-s0.00011/result.json; not tracked by git): provisional
-    bd_static_nominal={"LC1": -1.0211341511818182, "LC2": 198.6207779181818, "LC3": 61.108480969999995, "LC4": 7.979281310181817},
-    xlsx_mass_kg=None, sonata=None, s2_factors=None,
+    # T10b: OpenFAST v5 BeamDyn driver p60 on the v5-format IEA-3.4 deck, scale 1e-4 of the IEA-15 nominal load (SLURM 11765415,
+    # logs/l3xm/iea34/N20/bd_deck/static/result.json); the scale 2e-4 agrees to <= 3.9e-4 (LC2; the others <= 2.7e-6)
+    bd_static_nominal={"LC1": -1.0211342305, "LC2": 198.61297682, "LC3": 61.108479276, "LC4": 7.9792790348},
+    # T10b: scaled_s2_loads(bd_static_nominal, blade_length_m)[lc]['factor']: each LC gives the IEA-15 BD-deck tip deflection / blade length
+    xlsx_mass_kg=None, sonata=None,
+    s2_factors={"LC1": 1.1766991384104513, "LC2": 0.22305186979954075, "LC3": 0.30372983341542176, "LC4": 0.6115688158650218},
     todo={
-        "bd_static_nominal": "provisional: read from the untracked logs/check/bd_static/iea34 campaign (s=1.1e-4, p60); re-measure with `l3xm_t2_run.py static --blade iea34 --variant deck` (T10)",
-        "s2_factors": "set by T10: scaled_s2_loads(bd_static_nominal, blade_length_m) once the deck response is re-measured; not computed here",
         "bd_modes_parked": "no BD deck modal run on IEA-3.4 yet (T10)",
         "bd_modes_rated": "BD rated modal fails (BD_CheckRotMat) on IEA-15; not attempted on IEA-3.4",
         "bd_mass_kg": "computed at run time from the deck (`l3xm_t2_run.py prep`); no recorded constant",
         "xlsx_mass_kg": "IEA-3.4 tabular source is not in the repository",
         "sonata": "SONATA cannot read the official 2.1.1 yaml: TE_reinforcement_PS/SS are defined by width 0.4 + defines with placeholder nd_arc arrays, which SONATA ignores (T9); a derived yaml (logs/l3xm/t9/yaml/IEA-3.4-130-RWT_tewidth.yaml, PS start 0.6, SS end 0.4) runs but its 6x6 at eta 0.55 is far from the deck (mass/length 1.34, EA 1.26): diagnose before use (T10)",
-        "rated_rpm": "yaml control.rated_rotor_speed (rpm); not yet cross-checked against the ElastoDyn main file now in tests/IEA34/reference/openfast (T9)",
-        "hub_radius_m": "yaml hub.diameter / 2; not yet cross-checked against ElastoDyn HubRad (T9 file present)",
         "s7_band": "inherited from IEA-15 (0.2-0.85); the IEA-15 reason is not checked on this blade",
         "s7_z_cut_m": "IEA-15 cuts the deck's razor-tip station at 111.2 m (0.9504 z_tip); the IEA-3.4 deck tip was not inspected (no effect inside the 0.2-0.85 band)",
-        "mesh_convergence": "IEA-3.4 needed element size 0.1 m (v2_blade es_range) for the element-size mesh; the chord-scaled N has no convergence study yet (S4, T10)",
+        "mesh_convergence": "T10b (chord-scaled gmsh N15/N20/N30, AR 1, skin mid; logs/l3xm/iea34/convergence/table.md): C2 passes for mass, parked and rated 1F/1E/2F/2E (N15->N20 <= 0.147 %), S-2 LC1-LC4 (N20->N30 <= 0.234 %) and the S-1 EI/EA/mass band means; C2 FAILS for the S-1 GJ band mean (N20->N30 +2.21 % principal, +2.43 % load_case; N15->N20 -16 %) and the S-7 ratio (1.688 / 1.712 / 1.778, N20->N30 +3.82 %): the shell torsion quantities are not mesh-converged on this blade at N30 and no tolerance was widened",
     },
-    notes={"bd_modal_case": "no ready-made case: built from the decks by l3xm_t2_run.build_modal_case once bd_modal_ed_dat exists"},
+    notes={
+        "bd_modal_case": "no ready-made case: built from the decks by l3xm_t2_run.build_modal_case once bd_modal_ed_dat exists",
+        "rated_rpm": "yaml control.rated_rotor_speed 11.6339 rpm (ElastoDyn RotSpeed 5.0 is only an initial value); cross-check (T10b): 11.6339 rpm x ElastoDyn TipRad 64.9085 m = 79.078 m/s, below the yaml control.max_allowable_blade_tip_speed 80.0 (98.8 %; unlike IEA-22 it is a bound, not an equality); optimal_tsr 8.0175 gives 9.863 m/s at that tip speed",
+        "hub_radius_m": "yaml hub.diameter / 2 = 2.0 = ElastoDyn HubRad 2.0 (T10b); ElastoDyn TipRad 64.9085 - HubRad 2.0 = 62.9085 = 63.0 m x cos(3 deg PreCone) = 62.914 to 5e-3 m",
+        "bd_static_nominal": "T10b re-measurement (SLURM 11765415, deck as is, p60, scale 1e-4 of the nominal load); the earlier untracked campaign (s 1.1e-4, logs/check/bd_static/iea34) agreed to <= 4e-5 (LC2 198.6208 vs 198.6130 m); LC2 at the IEA-15 nominal 1 MN is 3.15 L (far beyond small deflection: a linear reading, as on IEA-15 and IEA-22)",
+        "s2_factors": "T10b: scaled_s2_loads(bd_static_nominal, 63.0 m) against the IEA-15 deck responses and 117 m (target fractions 0.01907 / 0.7032 / 0.2946 / 0.07746 of the length); loads = nominal x factor: 11.543 m/s^2, 223.05 kN, 303.73 kN, 3.0578 kN/m",
+        "yaml": "S11 (user L24): the official windIO 2.1.1 file with TE_reinforcement_PS start_nd_arc / SS end_nd_arc written as explicit arrays that honour `width 0.4` as metres of arc about the TE (PS start = 1 - 0.4/P, SS end = 0.4/P); the official arrays are placeholders that span the whole perimeter (T10a). Official sha 2a25f800, derived sha and the exact edit in tests/IEA34/reference/derived/provenance.json",
+    },
 )
 
 REGISTRY = {"iea15": IEA15, "iea22": IEA22, "iea34": IEA34}

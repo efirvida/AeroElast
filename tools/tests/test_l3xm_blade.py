@@ -4,6 +4,7 @@ output layout, the TODO mechanism, and that importing any ``tools/l3xm_*.py`` mo
 
 from __future__ import annotations
 
+import dataclasses
 import math
 import subprocess
 import sys
@@ -81,7 +82,7 @@ def test_todo_value_raises_with_its_reason():
         B.IEA34.require("xlsx_mass_kg")
     assert B.IEA34.require("ed_case").name == "ed_0"     # supplied by T9 (pinned fa44294b, v5 conversion)
     with pytest.raises(B.MissingBladeInput, match="s2_factors is a TODO"):
-        B.IEA34.s2_load_specs()
+        dataclasses.replace(B.IEA34, s2_factors=None, todo={**B.IEA34.todo, "s2_factors": "withheld by the test"}).s2_load_specs()
     assert B.IEA22.require("bd_static_nominal")["LC1"] < 0.0
 
 
@@ -456,3 +457,82 @@ def test_t7_label_check_reads_the_dominant_direction_and_matches_a_mode_with_its
     assert beam == pytest.approx([1.0, 1.0, 1.0], abs=3e-3)             # rigid sections: the bin means carry the whole translation (to the bin width)
     mac = L.mac_matrix(prof, prof)
     assert np.diag(mac) == pytest.approx([1.0, 1.0, 1.0]) and mac[0, 1] == pytest.approx(0.0, abs=1e-12)
+
+
+# ------------------------------------------------------------------------------------------------ IEA-3.4 derived yaml (S11)
+_DERIVED = REPO_ROOT / "tests/IEA34/reference/derived"
+
+
+def _sha256(path):
+    import hashlib
+
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def test_iea34_uses_the_tracked_width_m_yaml_with_its_provenance():
+    """S11: the IEA-3.4 numbers read the tracked ``width_m`` yaml; the recorded sha256 values match the files on disk (derived and official)."""
+    import json
+
+    prov = json.loads((_DERIVED / "provenance.json").read_text())
+    assert B.IEA34.yaml == _DERIVED / "IEA-3.4-130-RWT_tewidth_m.yaml" and B.IEA34.yaml.is_file()
+    assert B.IEA34.windio_version == "2.1.1" and "yaml" in B.IEA34.notes and "provenance.json" in B.IEA34.notes["yaml"]
+    assert prov["derived_file"] == str(B.IEA34.yaml.relative_to(REPO_ROOT))
+    assert prov["derived_sha256"] == _sha256(B.IEA34.yaml), "the derived yaml was edited without refreshing provenance.json"
+    assert prov["official_sha256"] == _sha256(REPO_ROOT / prov["official_file"])
+    source = json.loads((REPO_ROOT / "tests/IEA34/reference/upstream/IEA-3.4-130-RWT.source.json").read_text())
+    assert prov["official_sha256"] == source["sha256"]
+    assert prov["formula"]["ps_start_nd_arc"] == "1 - 0.4 / P(eta)" and prov["formula"]["ss_end_nd_arc"] == "0.4 / P(eta)"
+    assert {f["layer"] for f in prov["fields_changed"]} == {"TE_reinforcement_PS", "TE_reinforcement_SS"}
+    assert B.IEA15.yaml.name == "IEA-15-240-RWT.yaml" and B.IEA22.yaml.name == "IEA-22-280-RWT.yaml", "IEA-15/22 keep their official files"
+
+
+def test_iea34_derived_yaml_differs_from_the_official_only_in_the_two_te_anchors():
+    """The only structural differences are TE_reinforcement_PS ``start_nd_arc`` and TE_reinforcement_SS ``end_nd_arc``; the recorded per-station values are what the yaml holds
+    (PS start = 1 - 0.4 / P, SS end = 0.4 / P on the layer's thickness grid, so they sum to 1 at every station)."""
+    import json
+
+    prov = json.loads((_DERIVED / "provenance.json").read_text())
+    official_doc, derived_doc = _yaml(REPO_ROOT / prov["official_file"]), _yaml(B.IEA34.yaml)
+    official, derived = official_doc["components"]["blade"]["structure"]["anchors"], derived_doc["components"]["blade"]["structure"]["anchors"]
+    assert [a["name"] for a in official] == [a["name"] for a in derived]
+    changed = []
+    for ao, ad in zip(official, derived, strict=True):
+        for key in sorted(set(ao) | set(ad)):
+            if ao.get(key) != ad.get(key):
+                changed.append((ao["name"], key))
+    assert changed == [("TE_reinforcement_PS", "start_nd_arc"), ("TE_reinforcement_SS", "end_nd_arc")]
+    # nothing else in the document moved: blank the two anchors and compare the whole parsed file
+    for doc in (official_doc, derived_doc):
+        for a in doc["components"]["blade"]["structure"]["anchors"]:
+            if a["name"] == "TE_reinforcement_PS":
+                a.pop("start_nd_arc")
+            if a["name"] == "TE_reinforcement_SS":
+                a.pop("end_nd_arc")
+    assert official_doc == derived_doc
+    by_name = {a["name"]: a for a in _yaml(B.IEA34.yaml)["components"]["blade"]["structure"]["anchors"]}
+    layers = {layer["name"]: layer for layer in _yaml(B.IEA34.yaml)["components"]["blade"]["structure"]["layers"]}
+    ps, ss = by_name["TE_reinforcement_PS"]["start_nd_arc"], by_name["TE_reinforcement_SS"]["end_nd_arc"]
+    v = prov["values_per_station"]
+    assert ps["grid"] == v["eta"] == ss["grid"] == layers["TE_reinforcement_PS"]["thickness"]["grid"]
+    assert ps["values"] == pytest.approx(v["ps_start_nd_arc"], rel=1e-12) and ss["values"] == pytest.approx(v["ss_end_nd_arc"], rel=1e-12)
+    for p, a, b in zip(v["perimeter_m"], ps["values"], ss["values"], strict=True):
+        assert a == pytest.approx(1.0 - 0.4 / p, rel=1e-12) and b == pytest.approx(0.4 / p, rel=1e-12) and a + b == pytest.approx(1.0, rel=1e-12)
+    # the width / defines definition stays as in the official file
+    assert by_name["TE_reinforcement_PS"]["width"] == {"grid": [0.1, 0.8], "values": [0.4, 0.4], "defines": ["start_nd_arc"]}
+    assert by_name["TE_reinforcement_SS"]["width"] == {"grid": [0.1, 0.8], "values": [0.4, 0.4], "defines": ["end_nd_arc"]}
+
+
+def test_iea34_s2_factors_are_the_scaled_loads_of_its_measured_deck_response():
+    """T10b: the stored factors are ``scaled_s2_loads`` of the stored deck response (SLURM 11765415), the todos for them are closed, the load specs build."""
+    out = B.scaled_s2_loads(B.IEA34.bd_static_nominal, B.IEA34.blade_length_m)
+    for lc in B.LCS:
+        assert B.IEA34.s2_factors[lc] == pytest.approx(out[lc]["factor"], rel=1e-14)
+        assert abs(out[lc]["expected_bd_tip_m"]) / B.IEA34.blade_length_m == pytest.approx(abs(B.IEA15.bd_static_nominal[lc]) / B.IEA15.blade_length_m, rel=1e-14)
+    for name in ("bd_static_nominal", "s2_factors", "rated_rpm", "hub_radius_m"):
+        assert name not in B.IEA34.todo and name in B.IEA34.notes
+    loads = B.IEA34.s2_load_specs()
+    assert loads["LC1"]["value"][1] == pytest.approx(-B.GRAVITY_MS2 * B.IEA34.s2_factors["LC1"])
+    assert loads["LC2"]["value"][1] == pytest.approx(B.TIP_FORCE_N * B.IEA34.s2_factors["LC2"])
+    # rated speed against the tip-speed limit of the yaml and the ElastoDyn radius (notes["rated_rpm"])
+    tip_speed = B.IEA34.rated_rpm * 2 * math.pi / 60 * 64.90852112228899
+    assert tip_speed == pytest.approx(79.078, abs=1e-3) and tip_speed < 80.0

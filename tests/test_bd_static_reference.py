@@ -78,3 +78,57 @@ def test_driver_static_clamped_identity():
     assert "1 0 0\n0 1 0\n0 0 1" in text
     assert "10000 TipFx" in text
     assert "0 omega_x\n0 omega_y\n0 omega_z" in text
+
+
+def _old_build_blade(text):
+    """The blade text as ``build`` produced it before the MODAL DAMPING skip (kept verbatim to prove IEA-15/22 are unchanged)."""
+    import re
+
+    from of_bd_blade_modal import replace
+
+    prop = replace(text, 'damp_type', 0)
+    prop, count = re.subn(r'^([ \t]*-+ DISTRIBUTED PROPERTIES)',
+                          lambda m: ' ---------------------- MODAL DAMPING ---------------------\n'
+                                    '1 n_modes - unused\n0 zeta - unused\n' + m[1], prop, count=1, flags=re.M)
+    assert count == 1
+    return prop
+
+
+@pytest.mark.parametrize("blade", ["iea15", "iea22"])
+def test_build_blade_file_is_byte_identical_to_before_for_iea15_and_iea22(tmp_path, monkeypatch, blade):
+    _geometry, properties, _inputs, _logs = bd.BLADES[blade]
+    assert properties.is_file()
+    # the blade file does not depend on the primary file; the IEA-15 primary lives outside the repository, so any tracked primary stands in
+    stand_in = Path(__file__).resolve().parents[1] / "tests/IEA34/reference/openfast/v5/IEA-3.4-130-RWT_BeamDyn_v5.dat"
+    monkeypatch.setattr(bd, "INPUTS", tmp_path)
+    monkeypatch.setattr(bd, "GEOMETRY", stand_in)
+    monkeypatch.setattr(bd, "PROPERTIES", properties)
+    assert 'MODAL DAMPING' not in properties.read_text()
+    name = bd.build("LC1", 15, 0.001)
+    assert (tmp_path / name / 'blade.dat').read_text() == _old_build_blade(properties.read_text())
+
+
+def test_build_skips_the_modal_damping_block_when_the_blade_file_has_one(tmp_path, monkeypatch):
+    v5 = Path(__file__).resolve().parents[1] / "tests/IEA34/reference/openfast/v5/IEA-3.4-130-RWT_BeamDyn_Blade_v5.dat"
+    v5_primary = v5.with_name("IEA-3.4-130-RWT_BeamDyn_v5.dat")
+    monkeypatch.setattr(bd, "INPUTS", tmp_path)
+    monkeypatch.setattr(bd, "GEOMETRY", v5_primary)
+    monkeypatch.setattr(bd, "PROPERTIES", v5)
+    name = bd.build("LC1", 15, 0.001)
+    prop = (tmp_path / name / 'blade.dat').read_text()
+    source = v5.read_text()
+    assert source.count('MODAL DAMPING') == 1 and prop.count('MODAL DAMPING') == 1
+    # only the damp_type line differs (rewritten to 0); everything else, the existing MODAL DAMPING block included, is the file as written
+    diff = [(a, b) for a, b in zip(prop.splitlines(), source.splitlines(), strict=True) if a != b]
+    assert len(prop.splitlines()) == len(source.splitlines()) and len(diff) == 1
+    assert diff[0][0].split()[:2] == ['0', 'damp_type'] and diff[0][1].split()[:2] == ['1', 'damp_type']
+
+
+def test_with_modal_damping_requires_the_properties_header():
+    with pytest.raises(ValueError, match="DISTRIBUTED PROPERTIES"):
+        bd.with_modal_damping("no sections here\n")
+    with pytest.raises(ValueError, match="DISTRIBUTED PROPERTIES"):
+        bd.with_modal_damping(" ---------------------- MODAL DAMPING ----\n1 n\n0 z\n")
+    text = "x\n --- DISTRIBUTED PROPERTIES\n"
+    once = bd.with_modal_damping(text)
+    assert once.count("MODAL DAMPING") == 1 and bd.with_modal_damping(once) == once
