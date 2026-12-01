@@ -551,6 +551,22 @@ def _write_plot3d_internal(mesh: meshio.Mesh, filename: str):
 # ============================================================================
 
 
+#: Through-thickness constitutive laws accepted by ``write_ccx_mesh(through_thickness=...)``.
+THROUGH_THICKNESS_LAWS = ("3d", "plane_stress")
+
+#: Factor applied to E3 of every ``*ELASTIC, TYPE=ENGINEERING CONSTANTS`` card under ``through_thickness="plane_stress"``.
+#: It stands for the limit E3 -> 0 (sigma33 = 0 whatever eps33 the 3D elements develop); see ``write_ccx_mesh``.
+PLANE_STRESS_E3_SCALE = 1.0e-3
+
+
+def _check_through_thickness(through_thickness: str) -> str:
+    """Return ``through_thickness`` if it is one of ``THROUGH_THICKNESS_LAWS``, else raise :class:`ValueError` naming the allowed values."""
+    if not isinstance(through_thickness, str) or through_thickness not in THROUGH_THICKNESS_LAWS:
+        allowed = " or ".join(repr(v) for v in THROUGH_THICKNESS_LAWS)
+        raise ValueError(f"through_thickness must be {allowed}; got {through_thickness!r}")
+    return through_thickness
+
+
 def write_ccx_mesh(
     mesh: "MeshModel",
     filename: str,
@@ -576,6 +592,7 @@ def write_ccx_mesh(
     direct_increments: bool = False,
     rayleigh_damping: Optional[tuple[float, float]] = None,
     output_frequency: Optional[int] = None,
+    through_thickness: str = "3d",
 ) -> None:
     """
     Write the mesh to CalculiX format following CGX conventions.
@@ -680,7 +697,43 @@ def write_ccx_mesh(
         requests become ``*NODE FILE, FREQUENCY=<n>`` / ``*EL FILE,
         FREQUENCY=<n>``; otherwise the writer's ``FREQUENCY=10`` default is
         kept (the existing ``LinearDynamic`` behavior).
+    through_thickness : {"3d", "plane_stress"}, optional
+        Through-thickness constitutive law of the orthotropic
+        ``*ELASTIC, TYPE=ENGINEERING CONSTANTS`` cards (every branch that
+        writes E3: per-ply cards of a Rust laminate, its equivalent-laminate
+        card, per-ply cards of a Python composite property and its
+        equivalent-laminate card).  Anything else raises :class:`ValueError`
+        naming the allowed values, before any file is written.
+
+        * ``"3d"`` (default) — the constants as the writer always wrote them;
+          every deck is byte-identical to the one written before this keyword
+          existed.
+        * ``"plane_stress"`` — E3 is multiplied by
+          ``PLANE_STRESS_E3_SCALE`` (1e-3); E1, E2, nu12, nu13, nu23, G12,
+          G13, G23 and the density are left as the 3D law writes them.
+          Isotropic ``*ELASTIC`` cards carry no E3 and are unchanged.
+
+        Why: the AeroElast shell is plane stress (sigma33 = 0).  CalculiX
+        expands S8R/S6 to 3D solid elements, so E3, nu13 and nu23 enter the
+        in-plane stiffness through eps33; with the 3D law a stiff E3 over a
+        Poisson ratio near 0.5 (balsa, foam, paint, adhesive, biax of IEA-3.4)
+        makes the CalculiX plate stiffer in plane than the plane-stress shell
+        it is meant to reference.  Scaling E3 down drives sigma33 -> 0, the
+        plane-stress limit, without touching the in-plane constants.  nu13 and
+        nu23 are deliberately not changed: with E3 soft they only couple the
+        through-thickness strain, which no longer carries stress.
+
+        Scale and evidence (IEA-3.4 N20, LC1 gravity tip, shell vs CalculiX,
+        ``logs/l3xm/iea34/t16b/report/table.md``): E3 x 1e-3 gives tip
+        -1.3266 m (gap -0.441 %) and E3 x 1e-4 gives -1.3267 m (gap
+        -0.446 %), i.e. the result is converged in the scale to 0.005 percentage
+        points; changing nu13/nu23 alone moved the gap the wrong way
+        (+1.769 % -> +2.167 %).  The shell never reads E3.  T16b/T17 in one
+        line: the 3D law leaves shell/CCX at +1.769 % on IEA-3.4 (nu ~ 0.49
+        materials) and E3 x 1e-3 gives -0.441 %, while IEA-22 LC1 goes
+        +0.001 -> -0.068 % and IEA-15 LC1 +0.034 -> -0.003 %.
     """
+    _check_through_thickness(through_thickness)
 
     # ---- Shell element-type selector ------------------------------------
     # ``None`` keeps the legacy ``quadratic`` mapping untouched.  An explicit
@@ -844,6 +897,7 @@ def write_ccx_mesh(
         output_frequency=output_frequency,
         angle_bucket_sets=angle_bucket_sets,
         quadratic_data=quadratic_data,
+        through_thickness=through_thickness,
     )
 
     print("CalculiX mesh files written:")
@@ -1146,6 +1200,7 @@ def _write_ccx_inp_file(
     output_frequency: Optional[int] = None,
     angle_bucket_sets: Optional[Dict[str, Dict[int, list[int]]]] = None,
     quadratic_data: Optional[Dict] = None,
+    through_thickness: str = "3d",
 ) -> None:
     """Write the main .inp file with *INCLUDE statements and optional material/step."""
     with open(filename, "wt") as f:
@@ -1181,6 +1236,7 @@ def _write_ccx_inp_file(
                 f,
                 properties,
                 rayleigh_damping=(rayleigh_damping if solver_type == "DynamicFSI" else None),
+                through_thickness=through_thickness,
             )
             _write_ccx_orientations(
                 f,
@@ -1265,8 +1321,14 @@ def _write_ccx_materials(
     f,
     properties: Dict,
     rayleigh_damping: Optional[tuple[float, float]] = None,
+    through_thickness: str = "3d",
 ) -> None:
     """Write *MATERIAL blocks for every unique material found in properties.
+
+    *through_thickness* (``"3d"`` | ``"plane_stress"``, see ``write_ccx_mesh``)
+    scales E3 of every engineering-constants card by
+    ``PLANE_STRESS_E3_SCALE`` when ``"plane_stress"``; ``"3d"`` writes the
+    constants untouched.
 
     When *rayleigh_damping* is ``(alpha, beta)`` a ``*DAMPING, ALPHA=...,
     BETA=...`` card is emitted inside **every** material block this call
@@ -1343,6 +1405,12 @@ def _write_ccx_materials(
             if mat.name not in materials_out:
                 materials_out[mat.name] = ("py_iso", mat)
 
+    _check_through_thickness(through_thickness)
+
+    def e3_of(e3: float) -> float:
+        # "3d": the value itself (byte-identical decks); "plane_stress": the limit E3 -> 0.
+        return e3 if through_thickness == "3d" else e3 * PLANE_STRESS_E3_SCALE
+
     f.write("**\n")
     f.write("** ===========================================\n")
     f.write("**           MATERIAL DEFINITIONS\n")
@@ -1364,7 +1432,7 @@ def _write_ccx_materials(
             nu13 = max(-0.99, min(0.99, m["nu31"]))  # nu13 = nu31 in CCX convention
             nu23 = max(-0.99, min(0.99, m["nu23"]))
             f.write(
-                f"{m['e1']:.6E}, {m['e2']:.6E}, {m['e3']:.6E}, "
+                f"{m['e1']:.6E}, {m['e2']:.6E}, {e3_of(m['e3']):.6E}, "
                 f"{nu12:.6f}, {nu13:.6f}, {nu23:.6f}, "
                 f"{m['g12']:.6E}, {m['g13']:.6E}\n"
             )
@@ -1414,7 +1482,7 @@ def _write_ccx_materials(
             nu23 = max(-0.99, min(0.99, float(a[1, 1]) / max(float(a[0, 0]), 1e-30) * nu12))
             f.write("*ELASTIC, TYPE=ENGINEERING CONSTANTS\n")
             f.write(
-                f"{E1:.6E}, {E2:.6E}, {E3:.6E}, {nu12:.6f}, {nu13:.6f}, {nu23:.6f}, {G12:.6E}, {G13:.6E}\n"
+                f"{E1:.6E}, {E2:.6E}, {e3_of(E3):.6E}, {nu12:.6f}, {nu13:.6f}, {nu23:.6f}, {G12:.6E}, {G13:.6E}\n"
             )
             f.write(f"{G23:.6E}\n")
             t_eff = prop.total_thickness if prop.total_thickness > 0.0 else 1.0
@@ -1425,7 +1493,7 @@ def _write_ccx_materials(
             mat = entry[1]
             f.write("*ELASTIC, TYPE=ENGINEERING CONSTANTS\n")
             f.write(
-                f"{mat.E1:.6E}, {mat.E2:.6E}, {mat.E3:.6E}, "
+                f"{mat.E1:.6E}, {mat.E2:.6E}, {e3_of(mat.E3):.6E}, "
                 f"{mat.nu12:.6f}, {mat.nu31:.6f}, {mat.nu23:.6f}, "
                 f"{mat.G12:.6E}, {mat.G31:.6E}\n"
             )
@@ -1449,7 +1517,7 @@ def _write_ccx_materials(
             nu23 = max(-0.99, min(0.99, nu23))
             f.write("*ELASTIC, TYPE=ENGINEERING CONSTANTS\n")
             f.write(
-                f"{E1:.6E}, {E2:.6E}, {E3:.6E}, "
+                f"{E1:.6E}, {E2:.6E}, {e3_of(E3):.6E}, "
                 f"{nu12:.6f}, {nu13:.6f}, {nu23:.6f}, "
                 f"{G12:.6E}, {G13:.6E}\n"
             )

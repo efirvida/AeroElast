@@ -15,9 +15,13 @@ Blade: ``--blade iea34`` (default, the blade T16b measured) / ``iea15`` / ``iea2
 (same counts, sizing and environment) is accepted (``mesh_identity_status``) and the difference is recorded in ``result.json``; ``--variant base`` then reruns the baseline on the current mesh and records its
 distance to the stored CalculiX field, which is the node-level identity check.
 
-Diagnosis only: nothing under ``src/`` or ``crates/`` and not the production CalculiX writer is changed.  The variant CalculiX deck is the production deck
-(``l3xm_t3_common.deck_prefix``) with the ``*ELASTIC, TYPE=ENGINEERING CONSTANTS`` cards rewritten (``rewrite_elastic_cards``); the shell variant wraps
+Diagnosis only: nothing under ``src/`` or ``crates/`` is changed by this tool.  The variant CalculiX deck is the 3D-law deck of the production writer
+(``base_deck_prefix`` = ``l3xm_t3_common.deck_prefix(..., through_thickness="3d")``) with the ``*ELASTIC, TYPE=ENGINEERING CONSTANTS`` cards rewritten (``rewrite_elastic_cards``); the shell variant wraps
 ``_aeroelast.OrthotropicMaterial`` only while ``build_rust_properties`` runs (as ``l3xm_t16_shell_variants.shear_correction`` does for the Laminate).
+
+T18a (S14, user L37): ``deck_prefix`` now defaults to the writer's ``through_thickness="plane_stress"``, which is what ``e3_soft`` rewrites into the cards (E3 x 1e-3,
+``E3_FACTOR`` = ``writers.PLANE_STRESS_E3_SCALE``; tested byte for byte).  The tool keeps its 3D base explicit (``BASE_THROUGH_THICKNESS``) so that ``base`` still reproduces the
+stored 3D baseline and ``e3_soft`` is applied to it exactly once (never x1e-6); ``--variant e3_soft`` therefore equals the campaign's default deck.
 
 Variants (``VARIANTS``; CCX engineering constants E1 E2 E3 nu12 nu13 nu23 G12 G13 G23, windIO order, 1 = fibre):
 
@@ -56,6 +60,12 @@ CORE_E = (1.0e7, 1.0e9)  #: Young's modulus range [Pa] that selects the core mat
 CORE_FACTOR = 10.0
 E3_FACTORS = {"e3_soft": 1.0e-3, "e3_soft_1e2": 1.0e-2, "e3_soft_1e4": 1.0e-4}  #: E3 multipliers: sigma33 ~ 0 whatever eps33 the 3D elements of CalculiX's expanded shell develop (plane stress)
 E3_FACTOR = E3_FACTORS["e3_soft"]
+BASE_THROUGH_THICKNESS = "3d"  #: the law of the stored T16b / T17 baseline; the variants rewrite this deck (``deck_prefix`` defaults to plane stress since T18a)
+
+
+def base_deck_prefix(mesh, props, deck: Path) -> str:
+    """The production CalculiX deck prefix under the 3D through-thickness law, the base every ``ccx_variant`` is applied to."""
+    return C.deck_prefix(mesh, props, deck, through_thickness=BASE_THROUGH_THICKNESS)
 
 
 # ------------------------------------------------------------------------------------------------ constitutive variants (pure)
@@ -243,7 +253,7 @@ def run_ccx_variant(a):
         doc["cases"] = list(cases)
     with tempfile.TemporaryDirectory(prefix="t16b_ccx_", dir=os.environ.get("TMPDIR")) as tmp:
         deck = Path(tmp) / "blade.inp"
-        prefix = C.deck_prefix(mesh, props, deck)
+        prefix = base_deck_prefix(mesh, props, deck)
         doc["label_check_nodes"] = C.check_labels(mesh, deck.with_suffix(".msh"))
         prefix, stats = rewrite_elastic_cards(prefix, a.variant)
         doc["cards"] = stats
@@ -372,7 +382,7 @@ def run_segment(a):
     steps, applied = T.static_steps(mesh, list(B.LCS), loads)
     with tempfile.TemporaryDirectory(prefix="t16b_seg_", dir=os.environ.get("TMPDIR")) as tmp:
         deck = Path(tmp) / "blade.inp"
-        prefix = C.deck_prefix(mesh, props, deck)
+        prefix = base_deck_prefix(mesh, props, deck)
         doc["label_check_nodes"] = C.check_labels(mesh, deck.with_suffix(".msh"))
         prefix, doc["cards"] = rewrite_elastic_cards(prefix, a.variant)
         deck.write_text(prefix + "**\n** ===== cross-model steps =====\n" + steps)

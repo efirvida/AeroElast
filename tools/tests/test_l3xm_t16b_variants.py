@@ -273,3 +273,45 @@ def test_stored_base_finds_the_ccx_record_in_both_layouts(tmp_path, monkeypatch,
     shell, ccx, sdoc, cdoc = V._stored_base(run, "LC2")
     assert shell[0, 0] == 2.0 and ccx[0, 0] == 4.0 and sdoc["mesh"] == "S" and cdoc["mesh"] == "C"
     assert V._stored_base(run)[0][0, 0] == 1.0  # default case LC1
+
+
+# ------------------------------------------------------------------------------------------------ T18a (S14): the writer's plane_stress law vs the e3_soft rewrite
+def _writer_cards(through_thickness):
+    """Material cards of ``write_ccx_mesh`` for IEA-3.4 materials (triax, paint, balsa, ud of ``DECK``: one laminate of four plies) under ``through_thickness``."""
+    import io
+
+    ae = pytest.importorskip("_aeroelast")
+    from aeroelast.core.mesh.io.writers import _write_ccx_materials
+
+    def mat(e1, e2, e3, g, nu12, nu23, nu31, rho):
+        return ae.OrthotropicMaterial(e1, e2, e3, g, g, g, nu12, nu23, nu31, rho)
+
+    triax = mat(2.179e10, 1.467e10, 1.467e10, 9.413e9, 0.48, 0.48, 0.323157, 1845.0)
+    paint = mat(4.56e6, 4.56e6, 4.56e6, 1.530201e6, 0.49, 0.49, 0.49, 1100.0)
+    balsa = mat(5.0e7, 5.0e7, 5.0e7, 1.677852e7, 0.49, 0.49, 0.49, 100.0)
+    ud = mat(4.2e10, 1.23e10, 1.23e10, 3.47e9, 0.31, 0.31, 0.090786, 1920.0)
+    lam = ae.Laminate([ae.Ply(m, 0.004, 0.0) for m in (triax, paint, balsa, ud)], 5.0 / 6.0)
+    buf = io.StringIO()
+    _write_ccx_materials(buf, {"SEC0": lam}, through_thickness=through_thickness)
+    return buf.getvalue()
+
+
+def test_writer_plane_stress_equals_the_e3_soft_rewrite_of_the_3d_deck():
+    d3, ps = _writer_cards("3d"), _writer_cards("plane_stress")
+    assert d3 != ps
+    rewritten, stats = V.rewrite_elastic_cards(d3, "e3_soft")
+    assert stats["cards"] == stats["changed"] > 0  # every card, plies and the equivalent laminate
+    assert rewritten == ps  # byte for byte: the same constants, the same formats
+    assert V.E3_FACTOR == pytest.importorskip("aeroelast.core.mesh.io.writers").PLANE_STRESS_E3_SCALE
+
+
+def test_t16b_variant_base_is_the_3d_deck_of_the_writer(monkeypatch):
+    seen = {}
+
+    def fake(mesh, props, deck, through_thickness="plane_stress"):
+        seen["law"] = through_thickness
+        return DECK
+
+    monkeypatch.setattr(V.C, "deck_prefix", fake)
+    assert V.base_deck_prefix(None, None, Path("x.inp")) == DECK
+    assert seen["law"] == "3d" and V.BASE_THROUGH_THICKNESS == "3d"

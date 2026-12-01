@@ -124,14 +124,19 @@ def parse_frd_disp_blocks(frd: Path, n_nodes: int):
     return blocks
 
 
-def deck_prefix(mesh, props, deck: Path) -> str:
+def deck_prefix(mesh, props, deck: Path, through_thickness: str = "plane_stress") -> str:
     """Model-data part of the deck written by ``write_ccx_mesh`` (quadratic S8R/S6 + ``*SHELL SECTION, COMPOSITE``, per-ply), cut
     before its own ``*BOUNDARY``/``*STEP`` so that this module's steps replace the writer's.  Node labels of the deck are the mesh
-    node index + 1 (checked against ``mesh.coords_array`` by ``check_labels``)."""
+    node index + 1 (checked against ``mesh.coords_array`` by ``check_labels``).
+
+    The cross-model campaign opts in to the writer's ``through_thickness="plane_stress"`` (S14, user L37): the shell is plane stress and CalculiX
+    expands S8R to 3D, so E3 of every orthotropic card is scaled to the plane-stress limit (x1e-3; ``write_ccx_mesh`` documents the scale and its
+    evidence) and the CalculiX reference uses the same constitutive law as the shell.  The writer's own default stays ``"3d"``; pass
+    ``through_thickness="3d"`` to reproduce the decks of T3-T17 (the stored 3D baseline)."""
     from aeroelast.core.mesh.io.writers import write_ccx_mesh
 
     write_ccx_mesh(mesh, str(deck), properties=props, boundary_nodeset="RootNodes", solver_type="Modal", num_modes=N_MODES,
-                   quadratic=True, span_direction=(0.0, 0.0, 1.0))
+                   quadratic=True, span_direction=(0.0, 0.0, 1.0), through_thickness=through_thickness)
     lines = deck.read_text().splitlines(keepends=True)
     cut = next(i for i, ln in enumerate(lines) if ln.startswith("*BOUNDARY"))
     while cut > 0 and lines[cut - 1].startswith("**"):
