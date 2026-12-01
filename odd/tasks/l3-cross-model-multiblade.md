@@ -34,6 +34,13 @@ Extends the L3 v2 closure (odd/tasks/l3-v2-closure.md L134) from "shell vs BeamD
   deflexión contra su viga Euler-Bernoulli a lo largo de la envergadura) Locate along the span where the IEA-22 shell FE
   LC2 tip deflection (113.60 m, N20) exceeds the EB beam built with the shell's own EI(z) (104.60 m, +8.6 %), and say
   whether the IEA-15 shell shows the same decomposition. Read-only on existing fields: no new SLURM run, no band touched.
+- S9 (user L20 "si" to: comparar el EI de flap de la cáscara contra el de SONATA estación por estación en las dos palas,
+  para ver si el buen acuerdo de LC2 en IEA-15 era una compensación) Per station, shell EI flap/edge vs BD+SONATA EI
+  (both variants) on IEA-15 and IEA-22, N20, same axes; close the LC2/LC3 chain FE_shell / BD_SONATA = (FE_shell / EB_shell)
+  x (EB_shell / EB_SONATA) x (EB_SONATA / BD_SONATA) on both blades with measured factors.
+- S10 (user L20 "si" to: el rated 2E corrido sin el término de ablandamiento por rotación (K_SP), el modo que falla C1 con
+  -1,3 %) Locate the cause of the IEA-22 rated 2E shell/CCX -1.317 % (IEA-15 -0.35 %) with shell variants of the rated
+  operator on the T7 N20 mesh; no tolerance widened.
 
 ## Tasks
 
@@ -51,6 +58,8 @@ Extends the L3 v2 closure (odd/tasks/l3-v2-closure.md L134) from "shell vs BeamD
 | T10 | S3, S4, S5 | workers: IEA-3.4 convergence + full set + table | pending | |
 | T11 | S7 | inline: cross-blade consistency verdict | pending | |
 | T12 | S8 | worker: LC2 shell-only flexibility, bending vs shear along the span, IEA-22 and IEA-15 (L16) | done (L17) | see L17 |
+| T13 | S9 | worker: shell EI vs SONATA EI per station + EB triangle, IEA-15 and IEA-22 (L20) | in progress | |
+| T14 | S10 | worker: rated 2E shell/CCX -1.317 % diagnosis on IEA-22 (K_SP / K_G variants) (L20) | in progress | |
 
 ## Log
 
@@ -244,3 +253,7 @@ Extends the L3 v2 closure (odd/tasks/l3-v2-closure.md L134) from "shell vs BeamD
   shell stiffer than SONATA; C4 out set {parked 1E, parked 2E, LC2} vs IEA-15 {2E, LC4}: only 2E common. Not filled, with
   reasons in the doc: ED rated modes, ED EI, S-1/S-7 for CCX and BD+SONATA, BD rated, L5 one-way rows, xlsx mass. Open:
   the S-1 rows show principal and load-case references because the IEA-15 row's reference was not identifiable. T8 closed.
+- L20 (2026-12-01, user "si" to running both diagnostics in parallel before T10) T13 (S9) and T14 (S10) launched as two
+  workers with disjoint surfaces. Review note: RDD inspect offered START on the whole accumulated branch range since
+  3f637b90 (~200 paths); START stopped with lens_context_budget_exceeded, no authority created; per-commit assess of this
+  feature's commits was reviewDue false. Splitting the branch for review or disabling RDD is the user's decision (reported).
