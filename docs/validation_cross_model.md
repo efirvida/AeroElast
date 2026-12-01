@@ -63,6 +63,8 @@ Readings:
 1. **Solver.** Shell and CalculiX on the same problem agree within 0.08 % on parked modes, 0.35 % on rated modes and
    0.6 % on S-2 (whole-field max deviation 2.3 %, LC2). CalculiX includes spin softening in its perturbation step and
    matches the shell with K_SP (1E +0.07 %), not without it (+1.5 %). This closes the solver, not the model.
+   Caveat (S4): the CalculiX numbers exist on N20 only; S8R and MITC4 discretise differently, so the agreement is
+   shown on one mesh, not as a convergence trend.
 2. **The official representations disagree among themselves.** Mass spans 65.6-68.5 t (SONATA -2.1 % to ED +2.3 %);
    ElastoDyn sits 6.5-8.8 % above BeamDyn in every frequency and 12.6 % below it in gravity tip deflection (its own
    tables as an Euler-Bernoulli beam give -8.2 %, the 3-mode basis another -4.75 %, `logs/l3xm/t1/report.md`).

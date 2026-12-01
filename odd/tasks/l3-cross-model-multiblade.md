@@ -90,3 +90,9 @@ Extends the L3 v2 closure (odd/tasks/l3-v2-closure.md L134) from "shell vs BeamD
   the deck; the shell is stiffer than SONATA under root-weighted flap loads (LC4 -9.1 %, LC1 -5.9 %) while matching it under
   the tip flap force (0.2 %), not attributed; torsion: SONATA readings of one yaml span +5.2..+27.5 % vs the deck run, shell
   +24.7 %. L5 one-way rows quoted from l5-one-way L7 (a8cb874, predates phase 6-7 fixes; re-measure in L5).
+- L8 (2026-11-30, parent) Native review of 1149c9ec (lenses reliability, readability; lineage review-345fa456129a31ea):
+  approved with advisories. Applied: the hard-coded BeamDyn geometry path of `tools/l3xm_t2_run.py` is a named default
+  with `L3XM_BD_GEOMETRY` override and a clear error (R2-hardcoded-scratch-path, R3-002); the CCX single-mesh caveat is in
+  the doc (R3-003). Open, follow-up for T6 (harness generalisation): `l3xm_t3_report.py` writes measured numbers as fixed
+  prose in table.md (R3-001) and has dead params (R2-mode-rows-dead-params); `l3xm_t3_rootcheck.py` runs at import
+  (R2-rootcheck-module-level, R3-004); `l3xm_t1_ed_lc1.py:62-70` dead SumPrint branch with contradicting comments.

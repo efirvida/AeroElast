@@ -18,6 +18,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import re
 import subprocess
 import sys
@@ -113,10 +114,17 @@ def blade_path(variant):
     return DECK if variant == "deck" else OUT / f"blades/blade_{variant}.dat"
 
 
+BD_GEOMETRY_DEFAULT = "/scratch/leahk/eduardo.donestevez/ofruns/OpenFAST/IEA-15-240-RWT/IEA-15-240-RWT_BeamDyn.dat"
+
+
 def ref_axis_length():
     from beam_reference import reference_axis_length
 
-    geom = Path("/scratch/leahk/eduardo.donestevez/ofruns/OpenFAST/IEA-15-240-RWT/IEA-15-240-RWT_BeamDyn.dat")
+    # The official BeamDyn primary file (reference-axis key points) lives in the OpenFAST deck checkout outside the
+    # repository; the blade mass of every variant is integrated over this axis (117.149 m for IEA-15).
+    geom = Path(os.environ.get("L3XM_BD_GEOMETRY", BD_GEOMETRY_DEFAULT))
+    if not geom.is_file():
+        raise SystemExit(f"BeamDyn primary file not found: {geom} (set L3XM_BD_GEOMETRY)")
     lines = geom.read_text().splitlines()
     first = next(k for k, line in enumerate(lines) if "kp_xr" in line) + 2
     n_kp = int(re.search(r"(\d+)\s+kp_total", "\n".join(lines)).group(1))
