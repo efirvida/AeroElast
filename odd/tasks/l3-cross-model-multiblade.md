@@ -48,6 +48,11 @@ Extends the L3 v2 closure (odd/tasks/l3-v2-closure.md L134) from "shell vs BeamD
   en silencio?", option text: "Si una capa tiene arcos de relleno que contradicen su ancho, el mallador se detiene con un
   mensaje claro. Cambio chico; no toca IEA-15/22.") The windIO v2 mesher path raises a clear error when a layer's nd_arc
   arrays contradict its `width`; IEA-15 and IEA-22 meshes stay identical.
+- S13 (L31) Before the cross-blade verdict (T11), diagnose on IEA-3.4 N20 (width_m yaml): (a) why the shell flap EI is
+  0.25-0.63 of BD+SONATA's in 0.85-1 L while the mass per band agrees within 4 % (L29), and (b) why shell vs CalculiX
+  differs by +1.30..+1.77 % on S-2 LC1/LC3/LC4 (IEA-22 tip <= 0.088 %). Diagnosis only: the mesher and solvers are not
+  changed and no band is widened; every candidate cause is confirmed or excluded by a measurement, and an unexplained
+  remainder is reported as such.
 
 ## Tasks
 
@@ -68,6 +73,7 @@ Extends the L3 v2 closure (odd/tasks/l3-v2-closure.md L134) from "shell vs BeamD
 | T13 | S9 | worker: shell EI vs SONATA EI per station + EB triangle, IEA-15 and IEA-22 (L20) | done (L21) | see L21 |
 | T14 | S10 | worker: rated 2E shell/CCX -1.317 % diagnosis on IEA-22 (K_SP / K_G variants) (L20) | done, cause narrowed (L21) | see L21 |
 | T15 | S12 | worker: mesher fails on a layer whose placeholder nd_arc contradicts its windIO width (L24) | done, verified (L25); native review consent declined (L26) | 03ed4f65, 8aba3125 |
+| T16 | S13 | worker: IEA-3.4 shell tip flap-EI deficit and shell-vs-CCX S-2 gap diagnosis (L31) | in progress | |
 
 ## Log
 
@@ -375,3 +381,7 @@ Extends the L3 v2 closure (odd/tasks/l3-v2-closure.md L134) from "shell vs BeamD
   acknowledged (lineage review-a2204dfe25b7390e, authority burned). Non-blocking findings applied: L29 mixed IEA-22 metrics
   (now tip <= 0.088 %, field <= 0.71 %, as in the doc); t13 `--mass-profile` + `--reuse-shell` is now an argparse error
   (test added, 4128de67). Left as suggestion: move the mass-profile branch out of main().
+- L31 (2026-12-01, user, answering the parent's question "¿Investigamos la causa antes del veredicto, o lo cerramos
+  documentándolo como hallazgo?") "so claro" (read by the parent as "sí, claro": investigate first). S13 / T16 added;
+  T11 waits for T16 and the CCX modal (11765548).
+
