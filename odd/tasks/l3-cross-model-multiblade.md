@@ -169,3 +169,27 @@ Extends the L3 v2 closure (odd/tasks/l3-v2-closure.md L134) from "shell vs BeamD
   then BD deck parked modes + mass, SONATA base and noadh 6x6, BD+SONATA parked modes + mass + S-2 LC1-LC4. T8b: CalculiX
   on the same N20 mesh, parked + rated modes and S-2 LC1-LC4. T8c: ElastoDyn LC1 gravity and parked modes; N/A with reasons
   as on IEA-15 (L4).
+- L15 (2026-12-01, parent; workers mx4ngc0r-1-zn0z (T8a) and mx4ngc2k-3-4xeh (T8c); commits 274e152f, 2d11ff9f) IEA-22
+  numbers, N20 configuration of L13, loads = T7 s2_factors. **T8a BeamDyn** (OpenFAST v5, p20 parked modal, p60 static
+  driver; `logs/l3xm/iea22/bd/iea22/N20/report_bd/results.json`): deck (SLURM 11765213) parked 1F/1E/2F/2E 0.386700 /
+  0.519225 / 1.066371 / 1.493473 Hz, mass 82816.3 kg (138.2035 m axis); BD+SONATA base (11765216) -1.99 / -0.60 / -1.90 /
+  -1.18 %, mass -1.97 %; noadh (11765218) -1.78 / -0.57 / -1.62 / -1.14 %, mass -2.21 %. S-2 at the scaled loads [m]: deck
+  -2.628 / +96.900 / +40.597 / +10.674 (reproduces T7 to 0.0000 %); SONATA base -2.745 / +105.684 / +43.971 / +11.455;
+  noadh -2.732 / +105.692 / +44.224 / +11.456. Shell N20 vs BD+SONATA base: LC1 -1.0, **LC2 +7.5**, LC3 -3.5, LC4 -4.6 %
+  (LC2 above the C3 5 % band, not attributed). SONATA 6x6 vs deck at six stations (`logs/l3xm/iea22/sonata/
+  sixbysix_vs_deck.txt`): EA 0.94-0.97, K44 0.92-0.93, K55 0.91-0.97, GJ 0.97-1.02, mass/length 0.97-0.985 (outliers at eta
+  0.897: K44 0.82, K55 0.86, GJ 0.89); noadh within ~1 % of base. SONATA fails at deck station eta 0.034483 (and 0.032;
+  UnboundLocalError OriPnt in set_BSplineLst_to_Origin2, not diagnosed); interpolated linearly between 0.030 and 0.036 by the
+  L117 rule (`bd_prep/provenance.json`); the other 29 deck stations are direct. R3 advisories closed: SONATA cache keyed on
+  yaml sha256 / resolution / variant (stale .dat moved aside), v5 MODAL DAMPING branch tested.
+  **T8c ElastoDyn** (SLURM 11765208, `logs/l3xm/iea22/ed/RESULT.md`): LC1 tip at 6.925 m/s^2 -2.855862 m: ED vs BD deck
+  +8.66 %, ED vs shell +5.04 %, shell vs BD +3.45 %; parked 1F 0.397955 Hz (+4.99 % vs shell), 1E 0.543376 (+7.38 %), mass
+  82427.6 kg (+0.42 %). **ED 2F 3.353 Hz vs shell 1.049 Hz is an artefact of the official BldFl2Sh polynomial**: a Ritz
+  solve on the file's polynomials gives 3.42 Hz and tip -4.114 m (the same check on IEA-15 reproduces T1: 1.608 Hz). ED is
+  11.4 % more flexible than its own EB beam on IEA-22 (IEA-15: 4.75 % stiffer); ED vs BD flips sign between blades (+8.66 %
+  vs -12.58 %), so the ED row is mode-shape-limited on both blades, not a structural reference. N/A as in L4: LC2-LC4, EA,
+  GJ, S-7; new: no 2E (one EdgeDOF). Not varied: BldNodes 50, DT.
+  Parent: IEA22 `bd_modes_parked`, `bd_mass_kg`, `sonata` (sections None) wired in `tools/l3xm_blade.py`; four tests that
+  pinned the pre-T8 IEA-22 state moved to IEA-3.4 (still without SONATA/BD modes) or now pin the new constants; 101 tests
+  pass. T8b (CalculiX N20, SLURM 11765198 bigmem) is queued (Priority); its worker timed out waiting and its code edits
+  (`tools/l3xm_t3_{ccx,report}.py`, `tools/tests/test_l3xm_t3_ccx.py`) stay uncommitted until the run is post-processed.
