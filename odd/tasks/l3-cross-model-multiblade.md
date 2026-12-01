@@ -41,8 +41,8 @@ Extends the L3 v2 closure (odd/tasks/l3-v2-closure.md L134) from "shell vs BeamD
 | T4 | S1 d, S2 | inline: IEA-15 cross-model table (docs) incl. L5 one-way rows | done (L7) | |
 | T5 | S7 | inline: write the cross-blade consistency criterion | done (L9, user-approved) | |
 | T6 | S3 | worker: blade-parametrized harness (yaml, decks, loads, rpm, band); IEA-15 numbers unchanged | done (L10) | |
-| T7 | S4, S5 | worker: IEA-22 mesh convergence N15/N20/N30 + scaled S-2 loads | done (L13) | see L13 |
-| T8 | S3 | workers: IEA-22 full set (shell, CCX, BD deck, ED, SONATA x2) + table | pending | |
+| T7 | S4, S5 | worker: IEA-22 mesh convergence N15/N20/N30 + scaled S-2 loads | done (L13) | 88d7b5ef |
+| T8 | S3 | workers (L14 split): T8a BeamDyn deck + SONATA x2; T8b CalculiX N20; T8c ElastoDyn; T8d parent table | in progress (L14) | |
 | T9 | S6 | worker: IEA-3.4 inputs (pinned download, SONATA on windIO 2.1.1) | done (L11); IEA-3.4 TE-width finding open for T10 | |
 | T10 | S3, S4, S5 | workers: IEA-3.4 convergence + full set + table | pending | |
 | T11 | S7 | inline: cross-blade consistency verdict | pending | |
@@ -161,3 +161,11 @@ Extends the L3 v2 closure (odd/tasks/l3-v2-closure.md L134) from "shell vs BeamD
   bending (shear / coupling / section deformation, not yet separated). Not the IEA-15 17 % (that was LC3 vs BD+SONATA, L5):
   which LC carries the large gap differs between blades; T8 (SONATA, CCX) and T11 must explain it. Also open for T8/T11:
   S-7 ratio 1.18 and S-1 GJ band mean -5.4 % (shell vs deck). Harness tests: `tools/tests/test_l3xm_blade.py` 55 passed.
+- L14 (2026-12-01, parent, user "si" to "¿Cierro T7 ahora y sigo con T8?") T8 split into three parallel workers with
+  disjoint edit surfaces; the parent alone edits `tools/l3xm_blade.py` (workers report constants) and writes the table (T8d).
+  Every IEA-22 number uses the T7 mesh configuration: chord-scaled gmsh N20, AR 1, skin mid (C2 passed, L13), and the S-2
+  loads are the T7 s2_factors. T8a: key the SONATA station cache on yaml sha256 / mesh resolution / variant (advisory
+  R3-sonata-stale-cache, L12) with a test, add the test for the v5 MODAL DAMPING branch (R3-untested-modal-damping-skip),
+  then BD deck parked modes + mass, SONATA base and noadh 6x6, BD+SONATA parked modes + mass + S-2 LC1-LC4. T8b: CalculiX
+  on the same N20 mesh, parked + rated modes and S-2 LC1-LC4. T8c: ElastoDyn LC1 gravity and parked modes; N/A with reasons
+  as on IEA-15 (L4).
