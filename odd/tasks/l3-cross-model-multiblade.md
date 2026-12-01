@@ -39,7 +39,7 @@ Extends the L3 v2 closure (odd/tasks/l3-v2-closure.md L134) from "shell vs BeamD
 | T2 | S1 b | worker: IEA-15 BeamDyn + SONATA 6x6 (both variants): parked modes, mass, S-2 LC1-LC4 | done (L5) | |
 | T3 | S1 c | worker: IEA-15 CalculiX N20: parked + rated modes, S-2 LC1-LC4 | done (L6) | |
 | T4 | S1 d, S2 | inline: IEA-15 cross-model table (docs) incl. L5 one-way rows | done (L7) | |
-| T5 | S7 | inline: write the cross-blade consistency criterion | pending | |
+| T5 | S7 | inline: write the cross-blade consistency criterion | done (L9, user-approved) | |
 | T6 | S3 | worker: blade-parametrized harness (yaml, decks, loads, rpm, band); IEA-15 numbers unchanged | pending | |
 | T7 | S4, S5 | worker: IEA-22 mesh convergence N15/N20/N30 + scaled S-2 loads | pending | |
 | T8 | S3 | workers: IEA-22 full set (shell, CCX, BD deck, ED, SONATA x2) + table | pending | |
@@ -96,3 +96,19 @@ Extends the L3 v2 closure (odd/tasks/l3-v2-closure.md L134) from "shell vs BeamD
   the doc (R3-003). Open, follow-up for T6 (harness generalisation): `l3xm_t3_report.py` writes measured numbers as fixed
   prose in table.md (R3-001) and has dead params (R2-mode-rows-dead-params); `l3xm_t3_rootcheck.py` runs at import
   (R2-rootcheck-module-level, R3-004); `l3xm_t1_ed_lc1.py:62-70` dead SumPrint branch with contradicting comments.
+- L9 (2026-11-30, user, **T5**, approved before any IEA-22 number: "Aprobar como está (Recomendado)") Cross-blade
+  consistency criterion (S7), verbatim as approved:
+  C1 Solver (mismo input): cáscara vs CCX misma malla <= 1 % en todos los modos (estacionados y a rpm nominal) y en cada
+  deflexión S-2. IEA-15: máx 0,57 %.
+  C2 Malla: cada cantidad de la cáscara converge < 1 % entre N20 y N30 (modal: N15-N20) en cada pala.
+  C3 Mismo yaml, viga vs cáscara: cáscara vs BD+SONATA (las dos variantes acotan) dentro de 5 % en masa, 1F/1E/2F/2E
+  estacionados y S-2 de carga en punta (LC2/LC3). LC1/LC4 (cargas con peso en la raíz) se reportan con signo; si la cáscara
+  resulta más rígida que SONATA en las tres palas, es un rasgo sistemático a atribuir, no ruido.
+  C4 Dispersión entre modelos: por cantidad, ¿cae la cáscara dentro del rango [mín, máx] de {BD deck, SONATA-a, SONATA-w,
+  ED}? IEA-15 hoy: 2 fuera (2E -3,34 %, LC4 -5,23 %). "Extrapolable" = mismo conjunto de cantidades fuera, con el mismo
+  signo, en 22 y 3.4 que en 15.
+  Ninguna banda se ensancha; un fallo es un hallazgo.
+  Parent reading of C3 "las dos variantes acotan": a quantity passes when the shell is within 5 % of at least one SONATA
+  variant. IEA-15 under C1-C4: C1 pass (max 0.57 %); C2 pass for the shell (N15-N30, gmsh-chord-scaled-mesh.md), CCX on N20
+  only; C3 pass (mass +1.94/+2.26, 1F +3.09/+3.06, 1E +0.68/+0.85, 2F -0.66/-0.14, 2E -1.08/-0.51, LC2 +0.16/-0.13, LC3
+  -4.82/-6.25 %), shell stiffer than SONATA under LC1 (-5.9 %) and LC4 (-9.1 %); C4 out: 2E, LC4.
