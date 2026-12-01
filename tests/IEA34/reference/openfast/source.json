@@ -1,0 +1,59 @@
+{
+ "repository": "https://github.com/IEAWindSystems/IEA-3.4-130-RWT",
+ "commit": "fa44294bd2ac0cfe4b8e426f79f709df4588ecab",
+ "commit_date": "2026-09-14",
+ "recorded": "2026-11-30",
+ "yaml": {
+  "path": "yaml/IEA-3.4-130-RWT.yaml",
+  "git_blob": "77e37880875a7a27f3f6ce9c3b451ac2acf32657",
+  "sha256": "2a25f800fadb2b78c518445fdd9afefa108502ccbcf8ea06872ab50f37247ac1",
+  "bytes": 203759,
+  "repo_copy": "tests/IEA34/reference/upstream/IEA-3.4-130-RWT.yaml",
+  "repo_copy_byte_identical": true
+ },
+ "files": {
+  "IEA-3.4-130-RWT.fst": {
+   "path": "openfast/IEA-3.4-130-RWT.fst",
+   "git_blob": "18b4713428a356f85319f1e2f9ac1ee0c33eb360",
+   "sha256": "68e50a7776262512bc9d8cb49f0f4ee41bec6c3c0d91be5d50e78660a47913bc",
+   "bytes": 7928,
+   "repo_copy_byte_identical": true
+  },
+  "IEA-3.4-130-RWT_ElastoDyn.dat": {
+   "path": "openfast/IEA-3.4-130-RWT_ElastoDyn.dat",
+   "git_blob": "1ba8682ec3d93184cc70fe968a84f56d90f8bc38",
+   "sha256": "6b5a7d31ee19a237488b7f24514b4d877d73289f97bc6e4bdd201cb9bee7257e",
+   "bytes": 14121,
+   "repo_copy_byte_identical": true
+  },
+  "IEA-3.4-130-RWT_ElastoDyn_blade.dat": {
+   "path": "openfast/IEA-3.4-130-RWT_ElastoDyn_blade.dat",
+   "git_blob": "790b3e2be6deb4882fa5c11386fc537dd84941f2",
+   "sha256": "5abe9f9f5ed8d64475a536a185964a6950409f8b47635c4a3b589e996b25b5d8",
+   "bytes": 6491,
+   "repo_copy_byte_identical": true
+  },
+  "IEA-3.4-130-RWT_ElastoDyn_tower.dat": {
+   "path": "openfast/IEA-3.4-130-RWT_ElastoDyn_tower.dat",
+   "git_blob": "43cdeb599db697957550e3fbf80046e98f1ff8f7",
+   "sha256": "b48d148888580e774a2fe2369cdde3c9b71dcbb3a87eda2d0a430f9fe8d77bb3",
+   "bytes": 3991,
+   "repo_copy_byte_identical": true
+  },
+  "IEA-3.4-130-RWT_BeamDyn.dat": {
+   "path": "openfast/IEA-3.4-130-RWT_BeamDyn.dat",
+   "git_blob": "a77d19b2a7e7d6c21e616cab6600539ad3eabc77",
+   "sha256": "f57c2af2a91f2dcabef3f7f759a92399970d5e4824e3efa5c964e7f221f2774a",
+   "bytes": 6725,
+   "repo_copy_byte_identical": true
+  },
+  "IEA-3.4-130-RWT_BeamDyn_Blade.dat": {
+   "path": "openfast/IEA-3.4-130-RWT_BeamDyn_Blade.dat",
+   "git_blob": "7ab625355194bee68dc7639b32970d38c0e38be1",
+   "sha256": "b277ad7f49b08e2b250ff05db833585f448741b56b84473066ad2fd01053bb84",
+   "bytes": 38951,
+   "repo_copy_byte_identical": true
+  }
+ },
+ "note": "unmodified upstream copies; every sha256 was compared with the bytes at the commit by tools/l3xm_t9_pin.py"
+}

@@ -181,6 +181,8 @@ def modal_blade_text():
 
     def process(path):
         t = replace(Path(path).read_text(), "damp_type", 0)
+        if "MODAL DAMPING" in t:       # already v5 (e.g. the IEA-3.4 conversion of T9): leave the block as written
+            return t
         t, n = re.subn(r"^([ \t]*-+ DISTRIBUTED PROPERTIES)",
                        lambda m: " ---------------------- MODAL DAMPING --------------------------------------\n"
                                  "1 n_modes - Number of modal damping coefficients (unused)\n"

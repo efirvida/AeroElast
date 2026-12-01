@@ -43,7 +43,7 @@ Extends the L3 v2 closure (odd/tasks/l3-v2-closure.md L134) from "shell vs BeamD
 | T6 | S3 | worker: blade-parametrized harness (yaml, decks, loads, rpm, band); IEA-15 numbers unchanged | done (L10) | |
 | T7 | S4, S5 | worker: IEA-22 mesh convergence N15/N20/N30 + scaled S-2 loads | pending | |
 | T8 | S3 | workers: IEA-22 full set (shell, CCX, BD deck, ED, SONATA x2) + table | pending | |
-| T9 | S6 | worker: IEA-3.4 inputs (pinned download, SONATA on windIO 2.1.1) | pending | |
+| T9 | S6 | worker: IEA-3.4 inputs (pinned download, SONATA on windIO 2.1.1) | done (L11); IEA-3.4 TE-width finding open for T10 | |
 | T10 | S3, S4, S5 | workers: IEA-3.4 convergence + full set + table | pending | |
 | T11 | S7 | inline: cross-blade consistency verdict | pending | |
 
@@ -121,3 +121,19 @@ Extends the L3 v2 closure (odd/tasks/l3-v2-closure.md L134) from "shell vs BeamD
   `tools/tests/test_l3xm_blade.py` 47 passed. Smoke on IEA-22 only (scratch, not table numbers): ED LC1 runs, BD deck modal
   runs once the deck's OutNd 48 is zeroed at p20. Open for 22/3.4: s2 factors (T7/T10), BD parked/mass constants, SONATA,
   S-7 band unverified, IEA-3.4 ED case waits for T9; mode-classifier thresholds calibrated on IEA-15 only.
+- L11 (2026-11-30, **T9**, worker mx41i5dc-9-h66s, SLURM 11764977/80-83/87-91, `logs/l3xm/t9/`, `tools/l3xm_t9_*.py`)
+  Inputs pinned: IEA-3.4 yaml byte-identical to IEAWindSystems/IEA-3.4-130-RWT fa44294bd2ac0cfe4b8e426f79f709df4588ecab
+  (HEAD aacff396 differs only in README); ED main/tower/.fst copied at that commit, BD files match upstream; ED and BD
+  converted to the v5 format with format-only changes (`tests/IEA34/reference/openfast/{source.json,v5/conversion.json}`);
+  ED parked modal smoke terminates normally (0.8002 / 1.0407 / 2.4291 Hz, smoke only); BD v5 runs. IEA-22: yaml and six
+  OpenFAST files byte-identical to 7c3cf5df (`tests/IEA22MW/reference/openfast/source.json`). SONATA (0.3.6, windIO
+  validate restrictive=False for unknown control/generator keys): IEA-22 runs (station 0.5 fails, Geom2d trimming; 0.55
+  ok; material named `Adhesive`, noadh lookup case-insensitive); ~14 s per station, ~7-10 min per variant per blade.
+  **IEA-3.4 finding**: the official 2.1.1 yaml defines TE_reinforcement_PS/SS by `width 0.4` + `defines` with placeholder
+  nd_arc arrays (PS start_nd_arc is a YAML alias of a fiber-orientation dict, SS end_nd_arc [1, 1]); SONATA ignores width
+  and fails at every station but 0.9. A derived yaml (PS start 0.6, SS end 0.4, as the repo's windIO 2.0 file) runs, but
+  its 6x6 at eta 0.55 vs the deck: mass/length 1.34, EA 1.26, K44 1.20, K55 1.14, GJ 1.07 (IEA-22: -8..+1 %). Not
+  diagnosed; how our shell mesher reads these anchors is unchecked: first T10 step is the IEA-3.4 shell mass vs deck.
+  Parent wired the config (`tools/l3xm_blade.py` IEA34: v5 BD files, ed_case, bd_modal_ed_dat; sonata reason) and made the
+  BD modal blade processing leave an existing MODAL DAMPING block (v5 file) as written; 47 tests pass. OpenFAST binary:
+  `$SCRATCH/tools/openfast-env/bin/openfast` (tools/openfast-env is not in the checkout).

@@ -77,8 +77,9 @@ def test_registry_and_lookup():
 
 # ------------------------------------------------------------------------------------------------ TODO mechanism
 def test_todo_value_raises_with_its_reason():
-    with pytest.raises(B.MissingBladeInput, match=r"iea34: ed_case is a TODO - .*ElastoDyn main file"):
-        B.IEA34.require("ed_case")
+    with pytest.raises(B.MissingBladeInput, match=r"iea34: xlsx_mass_kg is a TODO - .*not in the repository"):
+        B.IEA34.require("xlsx_mass_kg")
+    assert B.IEA34.require("ed_case").name == "ed_0"     # supplied by T9 (pinned fa44294b, v5 conversion)
     with pytest.raises(B.MissingBladeInput, match="s2_factors is a TODO"):
         B.IEA22.s2_load_specs()
     assert B.IEA22.require("bd_static_nominal")["LC1"] < 0.0
@@ -337,10 +338,13 @@ def test_t1_build_writes_the_three_decks(key, tmp_path):
 
 
 def test_t1_build_needs_the_harness_files(tmp_path):
+    import dataclasses
+
     import l3xm_t1_ed_lc1 as T1
 
+    blade = dataclasses.replace(B.IEA34, ed_case=None, todo={**B.IEA34.todo, "ed_case": "withheld by the test"})
     with pytest.raises(B.MissingBladeInput, match="ed_case is a TODO"):
-        T1.build(B.Run(B.IEA34, 20, tmp_path))
+        T1.build(B.Run(blade, 20, tmp_path))
     assert not (tmp_path / "iea34").exists(), "nothing is written before the missing input is detected"
 
 
