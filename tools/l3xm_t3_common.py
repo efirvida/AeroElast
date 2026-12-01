@@ -1,10 +1,12 @@
-"""Shared pieces of the L3 cross-model T3 runs (odd/tasks/l3-cross-model-multiblade.md, T3, S1 c): CalculiX vs the shell on the
-SAME mesh (gmsh chord-scaled N20, AR 1, official windIO v2 IEA-15 yaml, skin on the mid-surface) and the SAME material.
+"""Shared pieces of the L3 cross-model shell / CalculiX runs (odd/tasks/l3-cross-model-multiblade.md, T3 and T6, S1 c, S3): CalculiX vs the
+shell on the SAME mesh (gmsh chord-scaled N, AR 1, the blade's official windIO v2 yaml, skin on the mid-surface) and the SAME material.
 
 Everything that both the shell side (``l3xm_t3_shell.py``) and the CalculiX side (``l3xm_t3_ccx.py``) must agree on lives here:
-the mesh configuration, the S-2 load vectors (replicating ``tools/run_s2_static_cases.py::run_shell_case`` and the test
-``tests/validation/blade/v2/test_v2_iea15mw_s2_static_prescribed.py::_run``), the tip readings of that test, the FRD block reader,
-the deck writer around ``write_ccx_mesh`` and the mode classifier of ``tools/run_s4_rotating_modal.py``.
+the mesh configuration (``build_mesh(run)``, ``run`` = ``l3xm_blade.Run``), the S-2 load vectors (replicating
+``tools/run_s2_static_cases.py::run_shell_case`` and the test ``tests/validation/blade/v2/test_v2_iea15mw_s2_static_prescribed.py::_run``;
+the load specs come from ``Blade.s2_load_specs``), the tip readings of that test, the FRD block reader, the deck writer around
+``write_ccx_mesh`` and the mode classifier of ``tools/run_s4_rotating_modal.py``.  No import-time side effects: the chord-scaled N is
+put in the environment by ``build_mesh``.
 """
 
 from __future__ import annotations
@@ -16,45 +18,29 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
-sys.path.insert(0, str(ROOT / "tools"))
+for _p in (ROOT, ROOT / "tools"):  # the tools import tests.support, tools/* and the package by name
+    if str(_p) not in sys.path:
+        sys.path.insert(0, str(_p))
 
-N_CHORD = "20"
-# The S-4 / S-2 tests call build_v2_blade(0.25, skin_reference="mid"); the chord-scaled N comes from this variable.
-os.environ.setdefault("V2_BLADE_CHORD_DIVISIONS", N_CHORD)
-if os.environ["V2_BLADE_CHORD_DIVISIONS"] != N_CHORD:
-    raise SystemExit(f"T3 is defined on N{N_CHORD}; V2_BLADE_CHORD_DIVISIONS={os.environ['V2_BLADE_CHORD_DIVISIONS']!r}")
-
-OUT_DIR = ROOT / "logs" / "l3xm" / "t3"
-BIG_DIR = Path(os.environ.get("SCRATCH", "/tmp")) / "tmp" / "l3xm_t3"  # npz of fields/modes: outside the repo
-
-RPM_RATED = 7.56
 N_MODES = 12  # as the S-4 test (_measure_families, n_modes=12)
-
-# S-2 constants of the test (tests/validation/blade/v2/test_v2_iea15mw_s2_static_prescribed.py)
-GRAVITY = (0.0, -9.81, 0.0)
-TIP_FORCE_N = 1.0e6
-DISTRIB_Q_NM = 5.0e3
-N_SLICES = 60
-LOADS = {
-    "LC1": {"name": "LC1_gravity", "type": "gravity", "comp": 1},
-    "LC2": {"name": "LC2_tip_flap", "type": "tip", "value": (0.0, TIP_FORCE_N, 0.0), "comp": 1},
-    "LC3": {"name": "LC3_tip_edge", "type": "tip", "value": (TIP_FORCE_N, 0.0, 0.0), "comp": 0},
-    "LC4": {"name": "LC4_distributed", "type": "distributed", "value": (0.0, DISTRIB_Q_NM, 0.0), "comp": 1},
-}
-# OpenFAST v5.0.0 BeamDyn p60, linear static (test constants _BD_STATIC_UY / _BD_STATIC_LC3_UX): the dominant tip component [m]
-BD_STATIC = {"LC1": -2.231483, "LC2": 82.273278, "LC3": 34.469441, "LC4": 9.062631}
-# S-4 v2 test targets (OpenFAST v5.0.0 BeamDyn p20 MBC3 collective; 2E from the parked BD deck of the task statement)
-BD_MODES = {"parked": {"1F": 0.507082680, "1E": 0.693376286, "2F": 1.480900161, "2E": 2.13656},
-            "rated": {"1F": 0.532003414, "1E": 0.699413448, "2F": 1.508057474}}
 FAMILIES = (("1F", "flap", 1), ("1E", "edge", 1), ("2F", "flap", 2), ("2E", "edge", 2))
 
 
-def build_mesh():
-    """(mesh, properties, identity line) exactly as the S-4 / S-2 tests build it (env N20 in force)."""
+def configure_mesh_env(n_chord: int) -> None:
+    """Put ``V2_BLADE_CHORD_DIVISIONS`` = N in the environment (the S-4 / S-2 tests call ``build_v2_blade(0.25, skin_reference="mid")``
+    and take the chord-scaled N from it).  An already set, different value is an error, never silently overridden."""
+    want = str(int(n_chord))
+    have = os.environ.setdefault("V2_BLADE_CHORD_DIVISIONS", want)
+    if have != want:
+        raise SystemExit(f"--chord-divisions {want} but V2_BLADE_CHORD_DIVISIONS={have!r} is set in the environment")
+
+
+def build_mesh(run):
+    """(mesh, properties, identity line) exactly as the S-4 / S-2 tests build it for ``run.blade`` (chord-scaled N in force)."""
     from tests.support.v2_blade import build_v2_blade, mesh_identity
 
-    mesh, props = build_v2_blade(0.25, skin_reference="mid")
+    configure_mesh_env(run.n)
+    mesh, props = build_v2_blade(0.25, skin_reference="mid", yaml_file=run.blade.yaml)
     return mesh, props, mesh_identity(mesh)
 
 
@@ -68,14 +54,14 @@ def tip_indices(mesh):
     return np.array(sorted(idx[nid] for nid in mesh.get_node_set("TipNodes").nodes), dtype=int)
 
 
-def nodal_forces(mesh, lc):
-    """(n, 3) nodal force array of load case ``lc`` (LC2-LC4); the same vector the shell test applies.
+def nodal_forces(mesh, lc, loads):
+    """(n, 3) nodal force array of load case ``lc`` (LC2-LC4) of ``loads`` (``Blade.s2_load_specs``); the same vector the shell test applies.
 
     LC2/LC3: 1 MN over the TipNodes ring with the ``arc`` weights (``ring_arc_weights``); LC4: 5 kN/m over 60 z-slices with the
     ``area`` (tributary-area) share, as ``run_shell_case`` does.  LC1 is a body force (no nodal vector)."""
     import run_s2_static_cases as s2c
 
-    spec = LOADS[lc]
+    spec = loads[lc]
     coords = np.asarray(mesh.coords_array, float)
     f = np.zeros((len(coords), 3))
     if spec["type"] == "tip":
@@ -85,7 +71,7 @@ def nodal_forces(mesh, lc):
     elif spec["type"] == "distributed":
         z = coords[:, 2]
         q = np.asarray(spec["value"], float)
-        edges = np.linspace(z.min(), z.max(), N_SLICES + 1)
+        edges = np.linspace(z.min(), z.max(), spec["n_slices"] + 1)
         area = s2c.nodal_areas(mesh)
         for a, b in zip(edges[:-1], edges[1:], strict=True):
             mask = (z >= a) & (z < b) if b < z.max() else (z >= a) & (z <= b)
@@ -180,11 +166,12 @@ SETS = ("EALLOUTERSHELLELS", "EALLWEBELS")  # skin and web element sets: their u
 
 
 def dload_block(kind: str, *args: float, zero_gravity: bool = False) -> str:
-    """``*DLOAD, OP=NEW`` over every element (skin + web sets)."""
+    """``*DLOAD, OP=NEW`` over every element (skin + web sets).  ``GRAV``: ``args[0]`` = g [m/s^2] (direction -y, the shell LC1 body
+    force); ``CENTRIF``: ``args[0]`` = omega^2."""
     out = "*DLOAD, OP=NEW\n"
     for s in SETS:
         if kind == "GRAV":
-            g = 0.0 if zero_gravity else 9.81
+            g = 0.0 if zero_gravity else args[0]
             out += f"{s}, GRAV, {g:.6f}, 0., -1., 0.\n"
         elif kind == "CENTRIF":
             out += f"{s}, CENTRIF, {args[0]:.12e}, 0., 0., 0., 0., 1., 0.\n"

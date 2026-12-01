@@ -40,7 +40,7 @@ Extends the L3 v2 closure (odd/tasks/l3-v2-closure.md L134) from "shell vs BeamD
 | T3 | S1 c | worker: IEA-15 CalculiX N20: parked + rated modes, S-2 LC1-LC4 | done (L6) | |
 | T4 | S1 d, S2 | inline: IEA-15 cross-model table (docs) incl. L5 one-way rows | done (L7) | |
 | T5 | S7 | inline: write the cross-blade consistency criterion | done (L9, user-approved) | |
-| T6 | S3 | worker: blade-parametrized harness (yaml, decks, loads, rpm, band); IEA-15 numbers unchanged | pending | |
+| T6 | S3 | worker: blade-parametrized harness (yaml, decks, loads, rpm, band); IEA-15 numbers unchanged | done (L10) | |
 | T7 | S4, S5 | worker: IEA-22 mesh convergence N15/N20/N30 + scaled S-2 loads | pending | |
 | T8 | S3 | workers: IEA-22 full set (shell, CCX, BD deck, ED, SONATA x2) + table | pending | |
 | T9 | S6 | worker: IEA-3.4 inputs (pinned download, SONATA on windIO 2.1.1) | pending | |
@@ -112,3 +112,12 @@ Extends the L3 v2 closure (odd/tasks/l3-v2-closure.md L134) from "shell vs BeamD
   variant. IEA-15 under C1-C4: C1 pass (max 0.57 %); C2 pass for the shell (N15-N30, gmsh-chord-scaled-mesh.md), CCX on N20
   only; C3 pass (mass +1.94/+2.26, 1F +3.09/+3.06, 1E +0.68/+0.85, 2F -0.66/-0.14, 2E -1.08/-0.51, LC2 +0.16/-0.13, LC3
   -4.82/-6.25 %), shell stiffer than SONATA under LC1 (-5.9 %) and LC4 (-9.1 %); C4 out: 2E, LC4.
+- L10 (2026-11-30, **T6**, worker mx3yvo8z-8-ant6, SLURM 11764918/27/69, `logs/l3xm/iea15/N20/regression_vs_t123.md`)
+  Blade-parametrized harness: `tools/l3xm_blade.py` (per-blade config iea15/iea22/iea34, unsourced values None + reason,
+  `scaled_s2_loads` for S5), every l3xm tool takes `--blade` and `--chord-divisions`, output `logs/l3xm/<blade>/N<N>/<channel>/`;
+  new runners `l3xm_mass.py`, `l3xm_shell_s1.py` (parity with the S-1 test: max rel diff 0.0), `l3xm_shell_s7.py` (1.1764).
+  Regression IEA-15 N20 through the new harness: 191 pairs equal to T1-T3, max |diff| 4.7e-7 m (CCX FRD last digit, 8 vs 16
+  threads). L8 advisories fixed (report numbers read from results, no import side effects, dead params/branches removed).
+  `tools/tests/test_l3xm_blade.py` 47 passed. Smoke on IEA-22 only (scratch, not table numbers): ED LC1 runs, BD deck modal
+  runs once the deck's OutNd 48 is zeroed at p20. Open for 22/3.4: s2 factors (T7/T10), BD parked/mass constants, SONATA,
+  S-7 band unverified, IEA-3.4 ED case waits for T9; mode-classifier thresholds calibrated on IEA-15 only.

@@ -1,17 +1,21 @@
-"""L3 cross-model T2 / S1 b: BeamDyn with the SONATA 6x6 of the official windIO v2 yaml (both L117 variants) vs the BeamDyn deck.
+"""L3 cross-model T2 / S1 b: BeamDyn deck and BeamDyn with SONATA 6x6 (windIO v2 yaml) for any configured blade.
 
 Variants (ONLY the blade sectional properties change; every other BeamDyn / OpenFAST input is the deck harness):
-  deck   tests/IEA15MW/reference/IEA-15-240-RWT_BeamDyn_blade.dat (control)
-  adh    SONATA 2026 + ANBA4 on tests/IEA15MW/reference/upstream/IEA-15-240-RWT.yaml, SONATA's own TE adhesive  (logs/l3v2/p7n71/sonata + sonata_extra)
-  noadh  the same with the adhesive cells deleted = the yaml as written                                     (logs/l3v2/p7n71/sonata_noadh)
-Deck station 0.55 is a SONATA failure (L117): linear interpolation between the neighbouring SONATA stations 0.50 and 0.555 (same rule as tools/l7n_bd.load_sonata).
+  deck   the official BeamDyn blade file of the blade (``Blade.bd_blade``; the control)
+  adh    SONATA 2026 + ANBA4 on the blade's yaml, SONATA's own TE adhesive        (``Blade.sonata['adh']``; IEA-15: logs/l3v2/p7n71/sonata + sonata_extra)
+  noadh  the same with the adhesive cells deleted = the yaml as written          (``Blade.sonata['noadh']``; IEA-15: logs/l3v2/p7n71/sonata_noadh)
+A blade without ``Blade.sonata`` (IEA-22, IEA-3.4 until T8/T9) has only the ``deck`` variant.
+IEA-15 deck station 0.55 is a SONATA failure (L117): linear interpolation between the neighbouring SONATA stations 0.50 and 0.555 (same
+rule as tools/l7n_bd.load_sonata).
 
-  python tools/l3xm_t2_run.py prep                                  # blade files + provenance + mass          (numpy only)
-  python tools/l3xm_t2_run.py modal  --variant V                    # OpenFAST v5 BD p20 free vibration, bp20_0 harness of tools/of_bd_blade_modal.py (linearize, MBC3)
-  python tools/l3xm_t2_run.py static --variant V [--scales ...]     # BD driver p60, LC1-LC4, tools/bd_static_reference.py harness
-  python tools/l3xm_t2_run.py report                                # logs/l3xm/t2/results.json + report.md tables
+  python tools/l3xm_t2_run.py [--blade B --chord-divisions N] prep                     # blade files + provenance + mass          (numpy only)
+  python tools/l3xm_t2_run.py [...] modal  --variant V                                 # OpenFAST v5 BD p20 free vibration, linearize, MBC3
+  python tools/l3xm_t2_run.py [...] static --variant V [--scales ...]                  # BD driver p60, LC1-LC4, tools/bd_static_reference.py harness
+  python tools/l3xm_t2_run.py [...] report                                             # report_bd/results.json + table.md
 
-Run through ``scripts/aeroenv.sh``.  Outputs only under logs/l3xm/t2/.
+Run through ``scripts/aeroenv.sh``.  Outputs under ``logs/l3xm/<blade>/N<N>/``: ``bd_prep/`` (blade files, provenance, mass), ``bd_<variant>/modal``
+and ``bd_<variant>/static``, ``report_bd/``.  The BeamDyn modal harness is built from the blade's decks (``build_modal_case``); for IEA-15 the
+result is checked against the recorded ``tests/IEA15MW/of_bd_modal/bp20_0/bd.dat`` (the layout template of every blade).
 """
 from __future__ import annotations
 
@@ -29,23 +33,24 @@ import numpy as np
 
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "tools"))
-sys.dont_write_bytecode = True
+import l3xm_blade as B  # noqa: E402
 
-OUT = REPO / "logs/l3xm/t2"
-DECK = REPO / "tests/IEA15MW/reference/IEA-15-240-RWT_BeamDyn_blade.dat"
-P7 = REPO / "logs/l3v2/p7n71"
-SOURCES = {"adh": (P7 / "sonata", P7 / "sonata_extra"), "noadh": (P7 / "sonata_noadh",)}
-SECTIONS = {"adh": P7 / "sections/sonata_yaml.json", "noadh": P7 / "sections/sonata_noadh.json"}
-VARIANTS = ("deck", "adh", "noadh")
-MODAL_CASE = REPO / "tests/IEA15MW/of_bd_modal/bp20_0"  # the deck harness: single member, order 20, Gauss quadrature, 0 rpm, Gravity 0, linearize at 1 s
-MODAL_BLADE_REF = REPO / "tests/IEA15MW/of_bd_modal/bd_blade.dat"
+FST_TEMPLATE = REPO / "tests/IEA15MW/of_bd_modal/bp20_0/case.fst"  # the v5 primary file of the BD modal harness: single member, 0 rpm, Gravity 0, linearize at 1 s; no turbine data
 ORDER, SCALES = 60, (1.0e-4, 2.0e-4)
-DECK_VALUES = {  # recorded deck reference numbers (the control must reproduce them)
-    "modes_hz": [0.507082680, 0.693376286, 1.480900161, 2.136559808],
-    "mass_kg": 66996.9,
-    "LC1": -2.231483, "LC2": 82.273278, "LC3": 34.469441, "LC4": 9.062631,
-}
+MODAL_ORDER = 20
 STATIC_COMPONENT = {"LC1": "linear_shell_uy_m", "LC2": "linear_shell_uy_m", "LC3": "linear_shell_ux_m", "LC4": "linear_shell_uy_m"}  # as the S-2 v2 test
+
+
+def variants(blade):
+    """``deck`` plus the SONATA variants the blade has."""
+    return ("deck", *(blade.sonata or {}))
+
+
+def deck_values(blade):
+    """Recorded deck reference numbers of the blade (the control must reproduce them); ``None`` where none is recorded."""
+    modes = blade.bd_modes_parked
+    return {"modes_hz": None if modes is None else [modes[k] for k in ("1F", "1E", "2F", "2E")], "mass_kg": blade.bd_mass_kg,
+            **{lc: (blade.bd_static_nominal or {}).get(lc) for lc in B.LCS}}
 
 
 def sha(p):
@@ -76,10 +81,10 @@ def write_blade(src, dst, st, K, M):
     Path(dst).write_text("\n".join(out) + "\n")
 
 
-def sonata_tables(variant, deck_eta):
+def sonata_tables(blade, variant, deck_eta):
     """(K, M, interpolated etas, {eta: file}) of SONATA at the deck stations; the rule of tools/l7n_bd.load_sonata."""
     files = {}
-    for d in SOURCES[variant]:
+    for d in (REPO / src for src in blade.require("sonata")[variant]["sources"]):
         for f in sorted(d.glob("eta_*/IEA-15-240-RWT_BeamDyn_Blade.dat")):
             files[float(f.parent.name[4:])] = f
     have = np.array(sorted(files))
@@ -110,21 +115,18 @@ def sonata_tables(variant, deck_eta):
     return np.array(K), np.array(M), interp, used
 
 
-def blade_path(variant):
-    return DECK if variant == "deck" else OUT / f"blades/blade_{variant}.dat"
+def blade_path(run, variant):
+    return run.blade.bd_blade if variant == "deck" else run.dir("bd_prep") / f"blades/blade_{variant}.dat"
 
 
-BD_GEOMETRY_DEFAULT = "/scratch/leahk/eduardo.donestevez/ofruns/OpenFAST/IEA-15-240-RWT/IEA-15-240-RWT_BeamDyn.dat"
-
-
-def ref_axis_length():
+def ref_axis_length(blade):
+    """Arc length [m] of the BeamDyn reference axis (key points of the blade's primary file), the length the mass of every variant is
+    integrated over.  The IEA-15 primary file lives in the OpenFAST deck checkout outside the repository (``L3XM_BD_GEOMETRY`` overrides)."""
     from beam_reference import reference_axis_length
 
-    # The official BeamDyn primary file (reference-axis key points) lives in the OpenFAST deck checkout outside the
-    # repository; the blade mass of every variant is integrated over this axis (117.149 m for IEA-15).
-    geom = Path(os.environ.get("L3XM_BD_GEOMETRY", BD_GEOMETRY_DEFAULT))
+    geom = blade.bd_primary_path()
     if not geom.is_file():
-        raise SystemExit(f"BeamDyn primary file not found: {geom} (set L3XM_BD_GEOMETRY)")
+        raise SystemExit(f"BeamDyn primary file not found: {geom} (set L3XM_BD_GEOMETRY_{blade.key.upper()})")
     lines = geom.read_text().splitlines()
     first = next(k for k, line in enumerate(lines) if "kp_xr" in line) + 2
     n_kp = int(re.search(r"(\d+)\s+kp_total", "\n".join(lines)).group(1))
@@ -132,82 +134,127 @@ def ref_axis_length():
     return reference_axis_length(kp), str(geom), n_kp
 
 
-def mass_of(variant):
+def mass_of(run, variant):
     from beam_reference import beamdyn_deck_mass, load_beamdyn_blade
 
-    deck = load_beamdyn_blade(blade_path(variant), blade_length=1.0)  # z = eta
-    length, _, _ = ref_axis_length()
+    deck = load_beamdyn_blade(blade_path(run, variant), blade_length=1.0)  # z = eta
+    length, _, _ = ref_axis_length(run.blade)
     return beamdyn_deck_mass(deck.z, deck.mass_dens, length), length
 
 
-def prep():
-    (OUT / "blades").mkdir(parents=True, exist_ok=True)
-    eta, Kd, Md = parse_blade(DECK)
-    prov = {"yaml": str(REPO / "tests/IEA15MW/reference/upstream/IEA-15-240-RWT.yaml"),
-            "yaml_sha256": sha(REPO / "tests/IEA15MW/reference/upstream/IEA-15-240-RWT.yaml"),
-            "deck_blade": str(DECK.relative_to(REPO)), "deck_sha256": sha(DECK), "stations_eta": eta.tolist(), "variants": {}}
-    for v in ("adh", "noadh"):
-        K, M, interp, used = sonata_tables(v, eta)
-        js = json.loads(SECTIONS[v].read_text())  # the L117 table, an independent route to the same numbers
+def prep(run):
+    blade = run.blade
+    out = run.make("bd_prep")
+    (out / "blades").mkdir(parents=True, exist_ok=True)
+    eta, _Kd, _Md = parse_blade(blade.bd_blade)
+    prov = {"blade": blade.key, "yaml": str(blade.yaml), "yaml_sha256": sha(blade.yaml), "deck_blade": str(blade.bd_blade.relative_to(REPO)),
+            "deck_sha256": sha(blade.bd_blade), "stations_eta": eta.tolist(), "variants": {}}
+    for v in variants(blade)[1:]:
+        K, M, interp, used = sonata_tables(blade, v, eta)
+        cfg = blade.sonata[v]
+        js = json.loads((REPO / cfg["sections"]).read_text())  # the L117 table, an independent route to the same numbers
         dk = np.max(np.abs(np.array(js["K"]) - K) / (np.abs(K).max() + 1e-300))
         dm = np.max(np.abs(np.array(js["M"]) - M) / (np.abs(M).max() + 1e-300))
         assert dk < 1e-9 and dm < 1e-9, (v, dk, dm)
-        write_blade(DECK, blade_path(v), eta, K, M)
-        stat = json.loads((SOURCES[v][0] / "status.json").read_text())
-        prov["variants"][v] = {"blade_file": str(blade_path(v).relative_to(REPO)), "sha256": sha(blade_path(v)), "section_table": str(SECTIONS[v].relative_to(REPO)),
-                               "section_table_vs_station_files_max_rel": [float(dk), float(dm)], "sonata_status": str(SOURCES[v][0].relative_to(REPO) / "status.json"),
+        write_blade(blade.bd_blade, blade_path(run, v), eta, K, M)
+        src0 = REPO / cfg["sources"][0]
+        stat = json.loads((src0 / "status.json").read_text())
+        prov["variants"][v] = {"blade_file": str(blade_path(run, v)), "sha256": sha(blade_path(run, v)), "section_table": str(cfg["sections"]),
+                               "section_table_vs_station_files_max_rel": [float(dk), float(dm)], "sonata_status": str(Path(cfg["sources"][0]) / "status.json"),
                                "sonata_mesh_resolution": stat.get("mesh_resolution"), "sonata_variant": stat.get("variant"),
                                "failed_station": {k: s for k, s in stat["status"].items() if s.startswith("FAILED")},
                                "interpolated": [{"eta": a, "lo": b, "hi": c} for a, b, c in interp], "station_source": used}
-    # mass
     mass = {}
-    for v in VARIANTS:
-        m, length = mass_of(v)
+    for v in variants(blade):
+        m, length = mass_of(run, v)
         mass[v] = {"mass_kg": m, "axis_length_m": length}
-    (OUT / "provenance.json").write_text(json.dumps(prov, indent=1) + "\n")
-    (OUT / "mass.json").write_text(json.dumps(mass, indent=1) + "\n")
+    (out / "provenance.json").write_text(json.dumps(prov, indent=1) + "\n")
+    (out / "mass.json").write_text(json.dumps(mass, indent=1) + "\n")
     print(json.dumps(mass, indent=1))
+    B.print_todos(blade)
 
 
 def modal_blade_text():
-    """tests/IEA15MW/of_bd_modal/bd_blade.dat recipe of tools/of_bd_blade_modal.build: damp_type 0 + the unused modal-damping block."""
+    """tests/IEA15MW/of_bd_modal/bd_blade.dat recipe of tools/of_bd_blade_modal.build: damp_type 0 + the unused modal-damping block
+    (the header regex accepts a deck whose DISTRIBUTED PROPERTIES line has no leading blank, as the IEA-22 one)."""
     from of_bd_blade_modal import replace
 
     def process(path):
         t = replace(Path(path).read_text(), "damp_type", 0)
-        return t.replace(" ---------------------- DISTRIBUTED PROPERTIES",
-                         " ---------------------- MODAL DAMPING --------------------------------------\n"
-                         "1 n_modes - Number of modal damping coefficients (unused)\n"
-                         "0 zeta - Modal damping coefficients (unused)\n"
-                         " ---------------------- DISTRIBUTED PROPERTIES")
+        t, n = re.subn(r"^([ \t]*-+ DISTRIBUTED PROPERTIES)",
+                       lambda m: " ---------------------- MODAL DAMPING --------------------------------------\n"
+                                 "1 n_modes - Number of modal damping coefficients (unused)\n"
+                                 "0 zeta - Modal damping coefficients (unused)\n" + m[1], t, count=1, flags=re.M)
+        if n != 1:
+            raise ValueError("DISTRIBUTED PROPERTIES header not found in the blade file")
+        return t
     return process
 
 
-def modal(variant):
+def modal_bd_primary(primary: Path, blade_file: Path, order: int = MODAL_ORDER) -> str:
+    """The single-member BeamDyn primary file of the p``order`` parked linearisation (the ``bp<order>_0`` case of tools/of_bd_blade_modal.build):
+    outputs emptied (no output nodes), the v4 pitch-actuator block removed, ``rhoinf`` 0, Gauss quadrature, ``RotStates``, the deck's own member / key points."""
+    from of_bd_blade_modal import empty_outputs, replace
+
+    text = Path(primary).read_text()
+    own = {k: int(re.search(rf"^[ \t]*(\d+)[ \t]+{k}[ \t]", text, flags=re.M)[1]) for k in ("member_total", "kp_total")}
+    if own["member_total"] != 1:
+        raise ValueError(f"{primary}: {own['member_total']} members; the rotating-free BeamDyn harness is single-member")
+    bd = empty_outputs(text)
+    bd = re.sub(r"---------------------- PITCH ACTUATOR PARAMETERS.*?(?=---------------------- OUTPUTS)", "", bd, flags=re.S)
+    for key, value in {"rhoinf": 0, "order_elem": order, "quadrature": 1, "member_total": own["member_total"], "kp_total": own["kp_total"],
+                       "RotStates": "True", "BldFile": f'"{blade_file}"'}.items():
+        bd = replace(bd, key, value)
+    for key in ("NNodeOuts", "OutNd"):  # the IEA-22 / IEA-3.4 decks ask for nodes of their own order (OutNd 48 > 21 at p20 is fatal); the IEA-15 deck asks for none
+        pattern = rf"^([^\n]*?)([ \t]+{key}[ \t]+[^\n]*)$"
+        found = re.findall(pattern, bd, flags=re.M)
+        if len(found) != 1:
+            raise ValueError(f"{key}: expected exactly one parameter, got {len(found)}")
+        if found[0][0].strip() != "0":
+            bd = re.sub(pattern, lambda m: "0" + m[2], bd, count=1, flags=re.M)
+    return bd
+
+
+def build_modal_case(run, variant, d: Path) -> None:
+    """Write ``d/{bd_blade.dat, bd.dat, ed.dat, case.fst}`` of the OpenFAST BD p20 parked linearisation of ``variant``.  bd.dat is built from the
+    blade's primary file; ed.dat is the blade's harness ElastoDyn file (``Blade.bd_modal_ed_dat``); case.fst is the shared v5 template with the two
+    file names replaced.  IEA-15: the recorded ``bp20_0`` bd.dat / ed.dat are the check (``Blade.bd_modal_case``)."""
+    from of_bd_blade_modal import replace
+
+    blade = run.blade
+    ed_src = blade.require("bd_modal_ed_dat")
+    bd_blade = d / "bd_blade.dat"
+    bd_blade.write_text(modal_blade_text()(blade_path(run, variant)))
+    bd_text = modal_bd_primary(blade.bd_primary_path(), bd_blade)
+    rec = blade.bd_modal_case
+    if rec is not None:
+        recorded_blade = rec.parent / "bd_blade.dat"
+        if variant == "deck":
+            assert bd_blade.read_text() == recorded_blade.read_text(), f"the processed deck blade differs from {recorded_blade.relative_to(REPO)}"
+        want = (rec / "bd.dat").read_text().replace(f'"{recorded_blade}"', f'"{bd_blade}"')
+        assert bd_text == want, f"the generated BeamDyn primary file differs from {(rec / 'bd.dat').relative_to(REPO)}"
+        assert ed_src.read_text() == (rec / "ed.dat").read_text()
+    (d / "bd.dat").write_text(bd_text)
+    (d / "ed.dat").write_text(ed_src.read_text())  # ElastoDyn tower / blade files stay the harness ones (blades are BeamDyn)
+    fst = FST_TEMPLATE.read_text()
+    fst = replace(fst, "EDFile", f'"{d / "ed.dat"}"')
+    for i in range(1, 4):
+        fst = replace(fst, f"BDBldFile({i})", f'"{d / "bd.dat"}"')
+    (d / "case.fst").write_text(fst)
+
+
+def modal(run, variant):
     import of_bd_blade_modal as om
 
-    d = OUT / "modal" / f"{variant}_0"
+    d = run.dir(f"bd_{variant}") / "modal" / f"{variant}_0"
     d.mkdir(parents=True, exist_ok=False)
-    blade = d / "bd_blade.dat"
-    blade.write_text(modal_blade_text()(blade_path(variant)))
-    if variant == "deck":
-        assert blade.read_text() == MODAL_BLADE_REF.read_text(), "the processed deck blade differs from tests/IEA15MW/of_bd_modal/bd_blade.dat"
-    bd = (MODAL_CASE / "bd.dat").read_text()
-    old = f'"{MODAL_CASE.parent / "bd_blade.dat"}"'
-    assert bd.count(old) == 1
-    (d / "bd.dat").write_text(bd.replace(old, f'"{blade}"'))
-    (d / "ed.dat").write_text((MODAL_CASE / "ed.dat").read_text())  # ElastoDyn tower / blade files stay the harness ones (blades are BeamDyn)
-    fst = (MODAL_CASE / "case.fst").read_text()
-    for name in ("ed.dat", "bd.dat"):
-        fst = fst.replace(str(MODAL_CASE / name), str(d / name))
-    assert str(MODAL_CASE) not in fst
-    (d / "case.fst").write_text(fst)
+    build_modal_case(run, variant, d)
     t0 = time.time()
     with (d / "openfast.log").open("w") as log:
         subprocess.run([str(om.BINARY), str(d / "case.fst")], cwd=REPO, stdout=log, stderr=subprocess.STDOUT, check=True,
-                       env={**__import__("os").environ, "OPENBLAS_NUM_THREADS": "1", "OMP_NUM_THREADS": "1"})
+                       env={**os.environ, "OPENBLAS_NUM_THREADS": "1", "OMP_NUM_THREADS": "1"})
     run_s = time.time() - t0
-    om.LOGS = OUT / "modal"
+    om.LOGS = d.parent
     import contextlib
     import io
     buf = io.StringIO()
@@ -215,24 +262,23 @@ def modal(variant):
         om.post(f"{variant}_0", 1)
     (d / "post.log").write_text(buf.getvalue())
     rec = json.loads((d / "modes.json").read_text())
-    res = {"variant": variant, "openfast_wall_s": run_s, "binary": rec["binary"], "modes_hz": [m["hz"] for m in rec["modes"][:8]],
+    res = {"blade": run.blade.key, "variant": variant, "openfast_wall_s": run_s, "binary": rec["binary"], "modes_hz": [m["hz"] for m in rec["modes"][:8]],
            "dominant": [m["dominant"][0]["state"] for m in rec["modes"][:8]], "collective_offblock_relative": rec["collective_offblock_relative"],
-           "blade_file": str(blade_path(variant)), "blade_sha256": sha(blade_path(variant))}
+           "blade_file": str(blade_path(run, variant)), "blade_sha256": sha(blade_path(run, variant))}
     (d / "result.json").write_text(json.dumps(res, indent=1) + "\n")
     print(variant, "modal", [round(h, 6) for h in res["modes_hz"][:4]], f"{run_s:.1f}s", flush=True)
 
 
-def static(variant, scales):
-    import os
-
+def static(run, variant, scales):
     import bd_static_reference as bs
 
-    root = OUT / "bd_static" / variant
-    bs.INPUTS, bs.LOGS, bs.PROPERTIES = root / "inputs", root / "out", blade_path(variant)
+    root = run.dir(f"bd_{variant}") / "static"
+    bs.GEOMETRY, bs.INPUTS, bs.LOGS, bs.PROPERTIES = run.blade.bd_primary_path(), root / "inputs", root / "out", blade_path(run, variant)
     bs.INPUTS.mkdir(parents=True, exist_ok=True)
     bs.LOGS.mkdir(parents=True, exist_ok=True)
-    res = {"variant": variant, "order": ORDER, "blade_file": str(blade_path(variant)), "blade_sha256": sha(blade_path(variant)), "binary": str(bs.BINARY), "cases": {}}
-    for case in ("LC1", "LC2", "LC3", "LC4"):
+    res = {"blade": run.blade.key, "variant": variant, "order": ORDER, "blade_file": str(blade_path(run, variant)), "blade_sha256": sha(blade_path(run, variant)),
+           "binary": str(bs.BINARY), "geometry": str(bs.GEOMETRY), "cases": {}}
+    for case in B.LCS:
         for scale in scales:
             name = bs.build(case, ORDER, scale)
             out = bs.LOGS / name
@@ -255,52 +301,72 @@ def static(variant, scales):
 
 
 def pct(a, b):
-    return 100.0 * (a / b - 1.0)
+    return None if a is None or b is None else 100.0 * (a / b - 1.0)
 
 
-def report():
-    mass = json.loads((OUT / "mass.json").read_text())
-    modal_r = {v: json.loads((OUT / "modal" / f"{v}_0" / "result.json").read_text()) for v in VARIANTS}
-    stat = {v: json.loads((OUT / "bd_static" / v / "result.json").read_text()) for v in VARIANTS}
+def _row(label, vals, ref, fmt):
+    """One report row: the values per variant, the recorded deck value (or None), the control check and the signed % vs the deck."""
+    deck = vals["deck"]
+    return {"quantity": label, "values": vals, "deck_recorded": ref, "deck_vs_recorded_pct": pct(deck, ref), "vs_deck_pct": {v: pct(x, deck) for v, x in vals.items() if v != "deck"}, "fmt": fmt}
+
+
+def report(run):
+    blade = run.blade
+    vs = variants(blade)
+    ref = deck_values(blade)
+    prep_dir = run.dir("bd_prep")
+    mass = json.loads((prep_dir / "mass.json").read_text())
+    modal_r = {v: json.loads((run.dir(f"bd_{v}") / "modal" / f"{v}_0" / "result.json").read_text()) for v in vs}
+    stat = {v: json.loads((run.dir(f"bd_{v}") / "static" / "result.json").read_text()) for v in vs}
     rows = []
-    names = ["1F", "1E", "2F", "2E"]
-    for i, n in enumerate(names):
-        rows.append((f"parked {n} [Hz]", *[modal_r[v]["modes_hz"][i] for v in VARIANTS], DECK_VALUES["modes_hz"][i], "{:.6f}"))
-    rows.append(("blade mass [kg]", *[mass[v]["mass_kg"] for v in VARIANTS], DECK_VALUES["mass_kg"], "{:.1f}"))
+    for i, n in enumerate(["1F", "1E", "2F", "2E"]):
+        rows.append(_row(f"parked {n} [Hz]", {v: modal_r[v]["modes_hz"][i] for v in vs}, None if ref["modes_hz"] is None else ref["modes_hz"][i], "{:.6f}"))
+    rows.append(_row("blade mass [kg]", {v: mass[v]["mass_kg"] for v in vs}, ref["mass_kg"], "{:.1f}"))
+    s_lo, s_hi = (f"{min(SCALES):g}", f"{max(SCALES):g}")
     for lc, label in (("LC1", "S-2 LC1 gravity tip uy [m]"), ("LC2", "S-2 LC2 tip flap uy [m]"), ("LC3", "S-2 LC3 tip edge ux [m]"), ("LC4", "S-2 LC4 distributed uy [m]")):
-        rows.append((label, *[stat[v]["cases"][lc]["0.0001"]["value_m"] for v in VARIANTS], DECK_VALUES[lc], "{:+.6f}"))
-    table = []
-    for label, d, a, n, ref, f in rows:
-        table.append({"quantity": label, "deck": d, "adh": a, "noadh": n, "deck_recorded": ref, "deck_vs_recorded_pct": pct(d, ref), "adh_vs_deck_pct": pct(a, d), "noadh_vs_deck_pct": pct(n, d), "fmt": f})
-    spread = {v: {lc: abs(stat[v]["cases"][lc]["0.0002"]["value_m"] / stat[v]["cases"][lc]["0.0001"]["value_m"] - 1) for lc in ("LC1", "LC2", "LC3", "LC4")} for v in VARIANTS}
-    (OUT / "results.json").write_text(json.dumps({"table": table, "scale_spread_2e-4_vs_1e-4": spread, "modal": modal_r, "mass": mass}, indent=1) + "\n")
-    lines = ["| quantity | deck (this run) | deck recorded | deck control (this/recorded - 1) | SONATA own adhesive | SONATA as written (noadh) | own adhesive vs deck | as written vs deck |", "|---|---|---|---|---|---|---|---|"]
-    for r in table:
+        rows.append(_row(label, {v: stat[v]["cases"][lc][s_lo]["value_m"] for v in vs}, ref[lc], "{:+.6f}"))
+    spread = {v: {lc: abs(stat[v]["cases"][lc][s_hi]["value_m"] / stat[v]["cases"][lc][s_lo]["value_m"] - 1) for lc in B.LCS} for v in vs}
+    out = run.make("report_bd")
+    (out / "results.json").write_text(json.dumps({"blade": blade.key, "variants": list(vs), "table": rows, f"scale_spread_{s_hi}_vs_{s_lo}": spread, "modal": modal_r, "mass": mass}, indent=1) + "\n")
+    head = ["quantity", "deck (this run)", "deck recorded", "deck control (this/recorded - 1)"] + [f"{v}" for v in vs[1:]] + [f"{v} vs deck" for v in vs[1:]]
+    lines = ["| " + " | ".join(head) + " |", "|" + "---|" * len(head)]
+    na = lambda x, f: "n/a" if x is None else f.format(x)  # noqa: E731
+    for r in rows:
         f = r["fmt"]
-        lines.append(f"| {r['quantity']} | {f.format(r['deck'])} | {f.format(r['deck_recorded'])} | {r['deck_vs_recorded_pct']:+.4f} % | {f.format(r['adh'])} | {f.format(r['noadh'])} | "
-                     f"{r['adh_vs_deck_pct']:+.2f} % | {r['noadh_vs_deck_pct']:+.2f} % |")
-    (OUT / "table.md").write_text("\n".join(lines) + "\n")
+        cells = [r["quantity"], f.format(r["values"]["deck"]), na(r["deck_recorded"], f), na(r["deck_vs_recorded_pct"], "{:+.4f} %")]
+        cells += [f.format(r["values"][v]) for v in vs[1:]] + [f"{r['vs_deck_pct'][v]:+.2f} %" for v in vs[1:]]
+        lines.append("| " + " | ".join(cells) + " |")
+    (out / "table.md").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
     print(json.dumps(spread))
-    print("modes 5-8 Hz (deck/adh/noadh):", [[round(modal_r[v]["modes_hz"][i], 4) for v in VARIANTS] for i in range(4, 8)])
+    print(f"modes 5-8 Hz ({'/'.join(vs)}):", [[round(modal_r[v]["modes_hz"][i], 4) for v in vs] for i in range(4, 8)])
+    B.print_todos(blade)
 
 
-def main():
+def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    B.add_blade_args(ap)
     ap.add_argument("action", choices=("prep", "modal", "static", "report"))
-    ap.add_argument("--variant", choices=VARIANTS)
+    ap.add_argument("--variant")
     ap.add_argument("--scales", type=float, nargs="+", default=list(SCALES))
-    a = ap.parse_args()
-    if a.action in ("modal", "static") and not a.variant:
-        ap.error("--variant required")
-    if a.action == "prep":
-        prep()
-    elif a.action == "report":
-        report()
-    elif a.action == "modal":
-        modal(a.variant)
-    else:
-        static(a.variant, a.scales)
+    a = ap.parse_args(argv)
+    run = B.Run.from_args(a)
+    if a.action in ("modal", "static"):
+        if not a.variant:
+            ap.error("--variant required")
+        if a.variant not in variants(run.blade):
+            ap.error(f"variant {a.variant!r} not available for {run.blade.key}: {variants(run.blade)} ({run.blade.todo.get('sonata', '')})")
+    try:
+        if a.action == "prep":
+            prep(run)
+        elif a.action == "report":
+            report(run)
+        elif a.action == "modal":
+            modal(run, a.variant)
+        else:
+            static(run, a.variant, a.scales)
+    except B.MissingBladeInput as exc:
+        raise SystemExit(str(exc)) from exc
 
 
 if __name__ == "__main__":

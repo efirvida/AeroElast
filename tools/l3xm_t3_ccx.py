@@ -1,29 +1,33 @@
-"""T3 (odd/tasks/l3-cross-model-multiblade.md, S1 c): CalculiX on the same N20 mesh / material as the shell.
+"""CalculiX on the same chord-scaled mesh / material as the shell (odd/tasks/l3-cross-model-multiblade.md, T3 and T6, S1 c).
 
     CCX_BIN=<ccx_i8> OMP_NUM_THREADS=16 CCX_NPROC_EQUATION_SOLVER=16 TMPDIR=$SCRATCH/tmp/<job> \\
-        scripts/aeroenv.sh python tools/l3xm_t3_ccx.py static LC1 LC2 LC3 LC4
+        scripts/aeroenv.sh python tools/l3xm_t3_ccx.py [--blade iea15 --chord-divisions 20] static [LC1 LC2 LC3 LC4]
         scripts/aeroenv.sh python tools/l3xm_t3_ccx.py modal 0          # parked, no gravity, clamped RootNodes
-        scripts/aeroenv.sh python tools/l3xm_t3_ccx.py modal 7.56       # linear *STATIC + *CENTRIF, then *STEP,PERTURBATION + *FREQUENCY
+        scripts/aeroenv.sh python tools/l3xm_t3_ccx.py modal rated      # the blade's rated rpm: linear *STATIC + *CENTRIF, then *STEP,PERTURBATION + *FREQUENCY
+        scripts/aeroenv.sh python tools/l3xm_t3_ccx.py modal 7.56       # an explicit rpm
 
 Element: S8R (quads) / S6 (triangles) on the SAME nodes (corner nodes = shell nodes, midside nodes inserted by ``write_ccx_mesh
 (quadratic=True)``) with ``*SHELL SECTION, COMPOSITE`` per ply, as tools/l7n_ccx.py and tools/l3v2_ccx_s7_parity.py (L117 / T80).
 Rotating case = what the shell S-4 rated case applies (tools/run_s4_rotating_modal.py::assemble_rotating): rotation axis +y through the
 origin (``rotation_center = 0``: blade root on the axis, no hub radius), no precone/prebend, root clamped, no gravity, no Coriolis;
 the shell additionally carries the spin-softening term K_SP = -w^2 M_perp, which CalculiX's *FREQUENCY does not add.
-Outputs: logs/l3xm/t3/ccx_<case>.json (+ the .dat and the step cards), fields/modes in $SCRATCH/tmp/l3xm_t3/ (outside the repo).
+S-2 loads: ``Blade.s2_load_specs`` (the same vectors the shell solves; gravity as ``*DLOAD GRAV`` with the blade's g multiplier).
+Outputs: ``logs/l3xm/<blade>/N<N>/s2_ccx/result.json`` and ``.../modal_ccx_parked|modal_ccx_rated/result.json`` (+ the .dat and the step
+cards), fields/modes in ``$SCRATCH/tmp/l3xm/<blade>/N<N>/`` (outside the repo).
 """
 
 from __future__ import annotations
 
+import argparse
 import json
 import os
 import re
 import shutil
-import sys
 import tempfile
 import time
 from pathlib import Path
 
+import l3xm_blade as B
 import l3xm_t3_common as C
 import numpy as np
 
@@ -48,20 +52,20 @@ def parse_totals(dat: Path):
     return out
 
 
-def static_steps(mesh, cases):
+def static_steps(mesh, cases, loads):
     tip_label = int(C.tip_indices(mesh)[0]) + 1
     tail = "*BOUNDARY\nNROOTNODES, 1, 6, 0.0\n"
     applied = {}
     for k, lc in enumerate(cases):
-        spec = C.LOADS[lc]
+        spec = loads[lc]
         tail += f"**\n** {lc} {spec['name']}\n*STEP\n*STATIC\n"
         if spec["type"] == "gravity":
-            tail += C.dload_block("GRAV")
+            tail += C.dload_block("GRAV", -spec["value"][1])
             if k > 0:
                 tail += C.cload_block(None, tip_label)
             applied[lc] = [0.0, 0.0, 0.0]  # body force: compared with m g below
         else:
-            f3 = C.nodal_forces(mesh, lc)
+            f3 = C.nodal_forces(mesh, lc, loads)
             if k > 0:
                 tail += C.dload_block("GRAV", zero_gravity=True)
             tail += C.cload_block(f3)
@@ -89,42 +93,78 @@ def parked_steps():
     return f"*BOUNDARY\nNROOTNODES, 1, 6, 0.0\n*STEP\n*FREQUENCY\n{C.N_MODES}\n*NODE FILE, OUTPUT=2D\nU\n*END STEP\n"
 
 
-def main():
-    mode = sys.argv[1]
+def resolve_rpm(arg: str, rated_rpm: float) -> float:
+    """``rated`` -> the blade's rated rpm; anything else is a number in rpm."""
+    return rated_rpm if arg == "rated" else float(arg)
+
+
+def channel_for(mode: str, cases, rpm, rated_rpm):
+    """Result channel: ``s2_ccx`` (all four LC; a subset appends the LC names), ``modal_ccx_parked``, ``modal_ccx_rated``
+    (the blade's rated rpm) or ``modal_ccx_rpm<x>``."""
+    if mode == "static":
+        return "s2_ccx" if tuple(cases) == B.LCS else "s2_ccx_" + "_".join(cases)
+    if rpm == 0.0:
+        return "modal_ccx_parked"
+    return "modal_ccx_rated" if rpm == rated_rpm else f"modal_ccx_rpm{rpm:g}"
+
+
+def build_parser():
+    ap = argparse.ArgumentParser(description="CalculiX on the shell mesh (S-2 and parked / rated modes)")
+    B.add_blade_args(ap)
+    sub = ap.add_subparsers(dest="mode", required=True)
+    st = sub.add_parser("static")
+    st.add_argument("cases", nargs="*", choices=B.LCS, metavar="LC", help="load cases (default: all four)")
+    md = sub.add_parser("modal")
+    md.add_argument("rpm", help="rotor speed in rpm, or 'rated' for the blade's rated rpm (0 = parked)")
+    return ap
+
+
+def main(argv=None):
+    args = build_parser().parse_args(argv)
+    run = B.Run.from_args(args)
+    mode = args.mode
+    cases = (args.cases or list(B.LCS)) if mode == "static" else ()
     ccx = os.environ.get("CCX_BIN") or shutil.which("ccx")
     if not ccx:
         raise SystemExit("set CCX_BIN")
     import aeroelast
     from tests.support.ccx_io import parse_ccx_frequencies, run_ccx
 
-    mesh, props, ident = C.build_mesh()
+    mesh, props, ident = C.build_mesh(run)
     n = mesh.node_count
     stamp(f"aeroelast {aeroelast.__file__}")
-    stamp(f"mesh identity: {ident}")
+    stamp(f"{run.blade.key} mesh identity: {ident}")
     cnt = C.element_counts(mesh)
     stamp(f"elements {cnt}; ccx binary {ccx}")
-    C.OUT_DIR.mkdir(parents=True, exist_ok=True)
-    C.BIG_DIR.mkdir(parents=True, exist_ok=True)
+    run.big(create=True)
 
+    loads = None
+    rpm = None
     if mode == "static":
-        cases = sys.argv[2:] or ["LC1", "LC2", "LC3", "LC4"]
+        loads = run.blade.s2_load_specs()
         name = "static_" + "_".join(cases)
-        steps, applied = static_steps(mesh, cases)
+        steps, applied = static_steps(mesh, cases, loads)
     else:
-        rpm = float(sys.argv[2])
+        rpm = resolve_rpm(args.rpm, run.blade.rated_rpm)
         name = "modal_parked" if rpm == 0.0 else f"modal_rated_{rpm:g}rpm"
         steps, applied = (parked_steps() if rpm == 0.0 else rated_steps(rpm)), None
 
-    out_dir = C.OUT_DIR / name
-    out_dir.mkdir(parents=True, exist_ok=True)
-    doc = {"case": name, "mesh": ident, "nodes": n, "elements": cnt, "ccx": ccx, "jobid": os.environ.get("SLURM_JOB_ID"),
-           "omp": os.environ.get("OMP_NUM_THREADS"), "applied_resultant_N": applied,
+    out_dir = run.make(channel_for(mode, cases, rpm, run.blade.rated_rpm))
+    root_nodes = mesh.get_node_set("RootNodes").nodes
+    doc = {"case": name, "blade": run.blade.key, "chord_divisions": run.n, "mesh": ident, "nodes": n, "elements": cnt, "ccx": ccx,
+           "jobid": os.environ.get("SLURM_JOB_ID"), "omp": os.environ.get("OMP_NUM_THREADS"), "applied_resultant_N": applied,
+           "root_corner_nodes": len(root_nodes), "tip_ring_nodes": int(len(C.tip_indices(mesh))),
            "element": "S8R (quads) / S6 (triangles), *SHELL SECTION COMPOSITE per ply, same corner nodes as the shell"}
-    with tempfile.TemporaryDirectory(prefix="l3xm_t3_", dir=os.environ.get("TMPDIR")) as tmp:
+    if rpm is not None:
+        doc["rpm"] = rpm
+        doc["omega2_rad2_s2"] = (rpm * 2.0 * np.pi / 60.0) ** 2
+    if loads is not None:
+        doc["loads"] = {lc: {"value": list(v["value"]), "type": v["type"]} for lc, v in loads.items() if lc in cases}
+    with tempfile.TemporaryDirectory(prefix="l3xm_ccx_", dir=os.environ.get("TMPDIR")) as tmp:
         deck = Path(tmp) / "blade.inp"
         prefix = C.deck_prefix(mesh, props, deck)
         doc["label_check_nodes"] = C.check_labels(mesh, deck.with_suffix(".msh"))
-        deck.write_text(prefix + "**\n** ===== T3 steps =====\n" + steps)
+        deck.write_text(prefix + "**\n** ===== cross-model steps =====\n" + steps)
         (out_dir / "steps.inp").write_text(steps if len(steps) < 3_000_000 else steps[:3_000_000] + "\n** truncated\n")
         stamp(f"deck written ({deck.stat().st_size / 1e6:.0f} MB); labels checked ({doc['label_check_nodes']} nodes); running ccx")
         t1 = time.time()
@@ -150,9 +190,9 @@ def main():
             for lc, u3 in zip(cases, blocks, strict=True):
                 fields[lc] = u3
                 res[lc] = {"nan_nodes": int(np.isnan(u3).any(axis=1).sum()), **C.tip_readings(mesh, np.nan_to_num(u3)),
-                           "comp": C.LOADS[lc]["comp"]}
+                           "comp": loads[lc]["comp"]}
             doc["tip"] = res
-            np.savez(C.BIG_DIR / f"ccx_{name}_fields.npz", **fields)
+            np.savez(run.big() / f"ccx_{name}_fields.npz", **fields)
         else:
             xyz = np.asarray(mesh.coords_array, float)
             modes = blocks[-C.N_MODES:]
@@ -175,12 +215,13 @@ def main():
                 fracs.append(fr)
             doc.update(freqs_hz=[float(f) for f in freqs], labels=labels, beam_fraction=fracs,
                        families=C.pick_families(freqs, labels), nan_nodes=[int(np.isnan(m).any(axis=1).sum()) for m in modes])
-            np.savez(C.BIG_DIR / f"ccx_{name}_modes.npz", freqs=np.array(freqs), trans=np.stack([np.nan_to_num(m) for m in modes]))
+            np.savez(run.big() / f"ccx_{out_dir.name}_modes.npz", freqs=np.array(freqs), trans=np.stack([np.nan_to_num(m) for m in modes]))
             for f, lab, fr in zip(freqs, labels, fracs, strict=True):
                 stamp(f"mode f={f:.6f} Hz {lab} (beam fraction {fr:.2f})")
     doc["elapsed_s"] = time.time() - T0
     (out_dir / "result.json").write_text(json.dumps(doc, indent=1) + "\n")
     stamp(f"written {out_dir}/result.json")
+    B.print_todos(run.blade)
 
 
 if __name__ == "__main__":
