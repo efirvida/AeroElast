@@ -269,18 +269,19 @@ IEA22 = Blade(
     ed_case=REPO / "tests/IEA22MW/of_ed_modal/ed_0",
     bd_modal_ed_dat=REPO / "tests/IEA22MW/of_ed_modal/ed_0/ed.dat",
     bd_modal_case=None,
-    bd_modes_parked=None, bd_modes_rated=None, bd_mass_kg=None,
+    bd_modes_parked={"1F": 0.38670040961974766, "1E": 0.5192245452979565, "2F": 1.0663706620576434, "2E": 1.4934733156668574},
+    bd_modes_rated=None, bd_mass_kg=82816.28,
     # T7: OpenFAST v5 BeamDyn driver p60 on the official IEA-22 deck, scale 1e-4 of the IEA-15 nominal load (SLURM 11765004,
     # logs/l3xm/iea22/N20/bd_deck/static/result.json); the scale 2e-4 agrees to <= 4.7e-5 (the deck is linear there)
     bd_static_nominal={"LC1": -3.7229593726999997, "LC2": 94.040222466, "LC3": 39.508976042, "LC4": 11.755593587},
     # T7: scaled_s2_loads(bd_static_nominal, blade_length_m)[lc]['factor']: each LC gives the IEA-15 BD-deck tip deflection / blade length
-    xlsx_mass_kg=None, sonata=None, s2_factors={"LC1": 0.705941383126845, "LC2": 1.0304063090489515, "LC3": 1.0275472991014813, "LC4": 0.9079733252945775},
+    xlsx_mass_kg=None, sonata={
+        "adh": {"sources": (REPO / "logs/l3xm/iea22/sonata/base",), "sections": None},
+        "noadh": {"sources": (REPO / "logs/l3xm/iea22/sonata/noadh",), "sections": None},
+    }, s2_factors={"LC1": 0.705941383126845, "LC2": 1.0304063090489515, "LC3": 1.0275472991014813, "LC4": 0.9079733252945775},
     todo={
-        "bd_modes_parked": "no BD deck modal run on IEA-22 yet (T8: `l3xm_t2_run.py modal --blade iea22 --variant deck`)",
         "bd_modes_rated": "BD rated modal fails (BD_CheckRotMat) on IEA-15; not attempted on IEA-22",
-        "bd_mass_kg": "computed at run time from the deck (`l3xm_t2_run.py prep`); no recorded constant",
         "xlsx_mass_kg": "IEA-22 tabular source is not in the repository",
-        "sonata": "SONATA 6x6 of the IEA-22 yaml not generated (T8, both variants)",
         "s7_band": "inherited from IEA-15 (0.2-0.85); the IEA-15 reason (FE torsion GJ artefact outboard of eta 0.85) is not checked on this blade",
         "s7_z_cut_m": "IEA-15 cuts the deck's razor-tip station at 111.2 m (0.9504 z_tip); the IEA-22 deck tip was not inspected (no effect inside the 0.2-0.85 band)",
     },
@@ -291,6 +292,10 @@ IEA22 = Blade(
         "bd_static_nominal": "T7 re-measurement (SLURM 11765004, deck as is, p60, scale 1e-4 of the nominal load); the earlier untracked campaign (s 1.1e-4) agrees to <= 4.7e-6",
         "s2_factors": "T7: scaled_s2_loads(bd_static_nominal, 137.8 m) against the IEA-15 deck responses and 117 m (target fractions 0.01907 / 0.7032 / 0.2946 / 0.07746 of the length); loads = nominal x factor: 6.925 m/s^2, 1.0304 MN, 1.0275 MN, 4.540 kN/m",
         "bd_modal_case": "no ready-made OpenFAST BeamDyn modal case: built from the decks by l3xm_t2_run.build_modal_case (layout of the IEA-15 bp20_0 v5 files); not run on IEA-22 yet",
+        "bd_modes_parked": "T8a: OpenFAST v5 BeamDyn p20 MBC3 collective, parked, official deck (SLURM 11765213, logs/l3xm/iea22/bd/iea22/N20/bd_deck/modal/deck_0/result.json)",
+        "bd_mass_kg": "T8a: integral of M11 of the deck over the 138.2035 m reference axis (logs/l3xm/iea22/bd/iea22/N20/bd_prep/mass.json)",
+        "sonata": "T8a: SONATA 0.3.6 + ANBA4, mesh 400, yaml sha 6b844389, cache keyed on sha/resolution/variant (SLURM 11765201/06/11/12); no L117-style section table (sections None). Deck station eta 0.034483 fails in SONATA (UnboundLocalError OriPnt, also 0.032) and is linearly interpolated between 0.030 and 0.036 (bd_prep/provenance.json); 0.5 is not a deck station",
+        "ed_modes": "T8c: ElastoDyn parked 1F/1E/2F 0.397955/0.543376/3.353068 Hz (SLURM 11765208); the 2F is an artefact of the official BldFl2Sh polynomial (a Ritz run on the file polynomials gives 3.42 Hz), no 2E (one EdgeDOF)",
         "ed_case": "tests/IEA22MW/of_ed_modal/ed_0 from tools/of_ed_modal_iea22.py (IEA-15 v5 layout, IEA-22 values merged)",
     },
 )

@@ -4,11 +4,13 @@ Variants (ONLY the blade sectional properties change; every other BeamDyn / Open
   deck   the official BeamDyn blade file of the blade (``Blade.bd_blade``; the control)
   adh    SONATA 2026 + ANBA4 on the blade's yaml, SONATA's own TE adhesive        (``Blade.sonata['adh']``; IEA-15: logs/l3v2/p7n71/sonata + sonata_extra)
   noadh  the same with the adhesive cells deleted = the yaml as written          (``Blade.sonata['noadh']``; IEA-15: logs/l3v2/p7n71/sonata_noadh)
-A blade without ``Blade.sonata`` (IEA-22, IEA-3.4 until T8/T9) has only the ``deck`` variant.
-IEA-15 deck station 0.55 is a SONATA failure (L117): linear interpolation between the neighbouring SONATA stations 0.50 and 0.555 (same
-rule as tools/l7n_bd.load_sonata).
+A blade without ``Blade.sonata`` has only the ``deck`` variant unless ``--sonata adh=DIR[,DIR] --sonata noadh=DIR[,DIR]`` names the SONATA output
+directories (``tools/l3xm_t9_sonata.py`` layout ``DIR/eta_<eta>/<name>_BeamDyn_Blade.dat`` + ``DIR/status.json``); the status.json yaml sha256 must equal
+the blade's yaml.  IEA-22 (T8a): SONATA was run at the 30 stations of the deck blade file itself, so nothing is interpolated except a failed station.
+A deck station that SONATA failed on (IEA-15 0.55, L117) is linearly interpolated between the neighbouring SONATA stations (same rule as
+tools/l7n_bd.load_sonata) and listed in ``provenance.json`` (``interpolated``, ``failed_station``).
 
-  python tools/l3xm_t2_run.py [--blade B --chord-divisions N] prep                     # blade files + provenance + mass          (numpy only)
+  python tools/l3xm_t2_run.py [--blade B --chord-divisions N --out-root R --sonata ...] prep                     # blade files + provenance + mass          (numpy only)
   python tools/l3xm_t2_run.py [...] modal  --variant V                                 # OpenFAST v5 BD p20 free vibration, linearize, MBC3
   python tools/l3xm_t2_run.py [...] static --variant V [--scales ...]                  # BD driver p60, LC1-LC4, tools/bd_static_reference.py harness
   python tools/l3xm_t2_run.py [...] report                                             # report_bd/results.json + table.md
@@ -20,6 +22,7 @@ result is checked against the recorded ``tests/IEA15MW/of_bd_modal/bp20_0/bd.dat
 from __future__ import annotations
 
 import argparse
+import dataclasses
 import hashlib
 import json
 import os
@@ -81,11 +84,17 @@ def write_blade(src, dst, st, K, M):
     Path(dst).write_text("\n".join(out) + "\n")
 
 
+def _rel(p):
+    """``p`` relative to the repository when it is inside it, else as given (a ``--sonata`` directory may be anywhere)."""
+    p = Path(p)
+    return str(p.relative_to(REPO)) if p.is_relative_to(REPO) else str(p)
+
+
 def sonata_tables(blade, variant, deck_eta):
     """(K, M, interpolated etas, {eta: file}) of SONATA at the deck stations; the rule of tools/l7n_bd.load_sonata."""
     files = {}
     for d in (REPO / src for src in blade.require("sonata")[variant]["sources"]):
-        for f in sorted(d.glob("eta_*/IEA-15-240-RWT_BeamDyn_Blade.dat")):
+        for f in sorted(d.glob("eta_*/*_BeamDyn_Blade.dat")):
             files[float(f.parent.name[4:])] = f
     have = np.array(sorted(files))
     cache = {}
@@ -93,23 +102,23 @@ def sonata_tables(blade, variant, deck_eta):
     def get(e):
         if e not in cache:
             st, k, m = parse_blade(files[e])
-            assert abs(st[0] - e) < 1e-6, (st, e)
+            assert abs(st[0] - e) < 2e-6, (st, e)
             cache[e] = (k[0], m[0])
         return cache[e]
 
     K, M, interp, used = [], [], [], {}
     for e in deck_eta:
-        hit = have[np.abs(have - e) < 1e-9]
+        hit = have[np.abs(have - e) < 1e-6]  # the directory name carries 6 decimals
         if len(hit):
             k, m = get(float(hit[0]))
-            used[f"{e:.6f}"] = str(files[float(hit[0])].relative_to(REPO))
+            used[f"{e:.6f}"] = _rel(files[float(hit[0])])
         else:
             lo, hi = float(have[have < e].max()), float(have[have > e].min())
             w = (e - lo) / (hi - lo)
             (k0, m0), (k1, m1) = get(lo), get(hi)
             k, m = (1 - w) * k0 + w * k1, (1 - w) * m0 + w * m1
             interp.append((float(e), lo, hi))
-            used[f"{e:.6f}"] = f"INTERPOLATED w={w:.6f} between {files[lo].relative_to(REPO)} and {files[hi].relative_to(REPO)}"
+            used[f"{e:.6f}"] = f"INTERPOLATED w={w:.6f} between {_rel(files[lo])} and {_rel(files[hi])}"
         K.append(k)
         M.append(m)
     return np.array(K), np.array(M), interp, used
@@ -152,17 +161,23 @@ def prep(run):
     for v in variants(blade)[1:]:
         K, M, interp, used = sonata_tables(blade, v, eta)
         cfg = blade.sonata[v]
-        js = json.loads((REPO / cfg["sections"]).read_text())  # the L117 table, an independent route to the same numbers
-        dk = np.max(np.abs(np.array(js["K"]) - K) / (np.abs(K).max() + 1e-300))
-        dm = np.max(np.abs(np.array(js["M"]) - M) / (np.abs(M).max() + 1e-300))
-        assert dk < 1e-9 and dm < 1e-9, (v, dk, dm)
+        dk = dm = None
+        if cfg.get("sections"):
+            js = json.loads((REPO / cfg["sections"]).read_text())  # the L117 table, an independent route to the same numbers
+            dk = float(np.max(np.abs(np.array(js["K"]) - K) / (np.abs(K).max() + 1e-300)))
+            dm = float(np.max(np.abs(np.array(js["M"]) - M) / (np.abs(M).max() + 1e-300)))
+            assert dk < 1e-9 and dm < 1e-9, (v, dk, dm)
         write_blade(blade.bd_blade, blade_path(run, v), eta, K, M)
         src0 = REPO / cfg["sources"][0]
         stat = json.loads((src0 / "status.json").read_text())
-        prov["variants"][v] = {"blade_file": str(blade_path(run, v)), "sha256": sha(blade_path(run, v)), "section_table": str(cfg["sections"]),
-                               "section_table_vs_station_files_max_rel": [float(dk), float(dm)], "sonata_status": str(Path(cfg["sources"][0]) / "status.json"),
+        for src in cfg["sources"]:  # a result computed from another yaml is not this blade's (R3-sonata-stale-cache)
+            sha_src = json.loads((REPO / src / "status.json").read_text()).get("sha256")
+            if sha_src != prov["yaml_sha256"]:
+                raise SystemExit(f"{src}/status.json: yaml sha256 {sha_src} differs from {blade.yaml} ({prov['yaml_sha256']})")
+        prov["variants"][v] = {"blade_file": str(blade_path(run, v)), "sha256": sha(blade_path(run, v)), "section_table": None if not cfg.get("sections") else str(cfg["sections"]),
+                               "section_table_vs_station_files_max_rel": None if dk is None else [dk, dm], "sonata_status": str(Path(cfg["sources"][0]) / "status.json"),
                                "sonata_mesh_resolution": stat.get("mesh_resolution"), "sonata_variant": stat.get("variant"),
-                               "failed_station": {k: s for k, s in stat["status"].items() if s.startswith("FAILED")},
+                               "failed_station": {k: s for src in cfg["sources"] for k, s in json.loads((REPO / src / "status.json").read_text())["status"].items() if s.startswith("FAILED")},
                                "interpolated": [{"eta": a, "lo": b, "hi": c} for a, b, c in interp], "station_source": used}
     mass = {}
     for v in variants(blade):
@@ -329,7 +344,11 @@ def report(run):
         rows.append(_row(label, {v: stat[v]["cases"][lc][s_lo]["value_m"] for v in vs}, ref[lc], "{:+.6f}"))
     spread = {v: {lc: abs(stat[v]["cases"][lc][s_hi]["value_m"] / stat[v]["cases"][lc][s_lo]["value_m"] - 1) for lc in B.LCS} for v in vs}
     out = run.make("report_bd")
-    (out / "results.json").write_text(json.dumps({"blade": blade.key, "variants": list(vs), "table": rows, f"scale_spread_{s_hi}_vs_{s_lo}": spread, "modal": modal_r, "mass": mass}, indent=1) + "\n")
+    scaled = None  # S5: the BD response is linear, the tip deflection at the scaled load is factor x the response per nominal load
+    if blade.s2_factors is not None:
+        scaled = {v: {lc: blade.s2_factors[lc] * stat[v]["cases"][lc][s_lo]["value_m"] for lc in B.LCS} for v in vs}
+    (out / "results.json").write_text(json.dumps({"blade": blade.key, "variants": list(vs), "table": rows, f"scale_spread_{s_hi}_vs_{s_lo}": spread, "modal": modal_r, "mass": mass,
+                                                  "s2_factors": None if blade.s2_factors is None else dict(blade.s2_factors), "s2_tip_at_scaled_load_m": scaled}, indent=1) + "\n")
     head = ["quantity", "deck (this run)", "deck recorded", "deck control (this/recorded - 1)"] + [f"{v}" for v in vs[1:]] + [f"{v} vs deck" for v in vs[1:]]
     lines = ["| " + " | ".join(head) + " |", "|" + "---|" * len(head)]
     na = lambda x, f: "n/a" if x is None else f.format(x)  # noqa: E731
@@ -341,18 +360,42 @@ def report(run):
     (out / "table.md").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
     print(json.dumps(spread))
+    if scaled is not None:
+        print("S-2 tip [m] at the scaled loads (factor x linear response):", json.dumps({v: {lc: round(x, 6) for lc, x in d.items()} for v, d in scaled.items()}))
     print(f"modes 5-8 Hz ({'/'.join(vs)}):", [[round(modal_r[v]["modes_hz"][i], 4) for v in vs] for i in range(4, 8)])
     B.print_todos(blade)
+
+
+def sonata_override(blade, items):
+    """``blade`` with ``sonata`` set from ``--sonata VARIANT=DIR[,DIR]`` items (paths relative to the repository or absolute); no items: unchanged."""
+    if not items:
+        return blade
+    cfg = {}
+    for item in items:
+        variant, sep, dirs = item.partition("=")
+        if not sep or not variant or not dirs:
+            raise ValueError(f"--sonata expects VARIANT=DIR[,DIR], got {item!r}")
+        if variant in cfg:
+            raise ValueError(f"--sonata variant {variant!r} given twice")
+        cfg[variant] = {"sources": tuple(Path(d) for d in dirs.split(",")), "sections": None}
+    return dataclasses.replace(blade, sonata=cfg)
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     B.add_blade_args(ap)
+    ap.add_argument("--sonata", action="append", metavar="VARIANT=DIR[,DIR]", help="SONATA output dirs per variant (adh / noadh) for a blade whose configuration has none")
     ap.add_argument("action", choices=("prep", "modal", "static", "report"))
     ap.add_argument("--variant")
     ap.add_argument("--scales", type=float, nargs="+", default=list(SCALES))
     a = ap.parse_args(argv)
     run = B.Run.from_args(a)
+    if run.out_root is not None:  # the OpenFAST / driver subprocesses run in other working directories: a relative root would not resolve
+        run = dataclasses.replace(run, out_root=Path(run.out_root).resolve())
+    try:
+        run = dataclasses.replace(run, blade=sonata_override(run.blade, a.sonata))
+    except ValueError as exc:
+        ap.error(str(exc))
     if a.action in ("modal", "static"):
         if not a.variant:
             ap.error("--variant required")

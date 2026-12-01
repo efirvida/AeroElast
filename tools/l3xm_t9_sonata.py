@@ -12,6 +12,12 @@ BeamDyn transform + twist rotation of ``SONATA.utl.beam_struct_eval``).  Runs in
 ``noadh``: the yaml as WRITTEN, the adhesive cells deleted after meshing (``tools/l3_w1_sonata_variants.py`` procedure: cell deletion
 only, no ply data touched) and ANBA4 runs on the edited mesh through the same ``beam_struct_eval``.  If the yaml defines no
 ``adhesive`` material (any capitalisation), ``noadh`` deletes nothing (``info.adhesive_material`` false) and the base result stands for both.
+
+Station cache (L12 advisory R3-sonata-stale-cache): a station is skipped only when its ``<name>_BeamDyn_Blade.dat`` exists AND the stamp file
+``cache_stamp.json`` next to it records the same yaml sha256, mesh resolution and variant as this run (``cache_key`` / ``cache_status``).  A
+``.dat`` without a stamp (written before the stamp existed) or with a different key is moved aside to ``<dat>.stale`` and the station is
+recomputed; a recompute that fails therefore leaves no ``.dat`` for the readers (``tools/l3xm_t2_run.sonata_tables``) to pick up.
+Importing this module needs neither SONATA nor windIO (they are imported in ``main``).
 """
 import hashlib
 import json
@@ -20,45 +26,111 @@ import sys
 import time
 import traceback
 
-import matplotlib
+STAMP = "cache_stamp.json"
 
-matplotlib.use("Agg")
-import numpy as np  # noqa: E402
-import windIO  # noqa: E402
 
-# windIO.validate defaults to restrictive=True (no property outside the schema).  The official IEA-22 (windIO 2.0) and IEA-3.4
-# (windIO 2.1.1) yamls carry keys outside the turbine schema of the installed windIO 2.1.1 (IEA-22: control.max_allowable_blade_tip_speed,
-# control.peak_thrust_shaving; IEA-3.4: the same tip-speed key plus ~50 generator design keys under components.drivetrain.generator), none of
-# them in the blade.  Validation stays on (required keys, types, enums) with restrictive=False; the yaml is read as is, nothing is edited.
-_validate = windIO.validate
-windIO.validate = lambda *a, **k: _validate(*a, **{**k, "restrictive": False})
-from SONATA.classBlade import Blade  # noqa: E402
-from SONATA.utl.beam_struct_eval import beam_struct_eval  # noqa: E402
+def cache_key(yaml_sha256, mesh_resolution, variant):
+    """What a station result depends on besides the station itself: the yaml bytes, the mesh resolution and the variant."""
+    return {"yaml_sha256": str(yaml_sha256), "mesh_resolution": int(mesh_resolution), "variant": str(variant)}
 
-yaml_path, out_dir = os.path.abspath(sys.argv[1]), os.path.abspath(sys.argv[2])
-name = os.path.basename(yaml_path).rsplit(".", 1)[0]
-etas = [float(s) for s in sys.argv[3].split(",")]
-res = int(sys.argv[4]) if len(sys.argv) > 4 else 400
-variant = sys.argv[5] if len(sys.argv) > 5 else "base"
-os.makedirs(out_dir, exist_ok=True)
-sha = hashlib.sha256(open(yaml_path, "rb").read()).hexdigest()
-print("yaml", yaml_path, "sha256", sha[:12], "mesh", res, flush=True)
-mu = np.array([1e-3] * 6)  # BeamDyn damping line only (irrelevant here, the harness uses its own damping)
-status = {}
-info = {}
-seconds = {}
-for eta in etas:
-    d = os.path.join(out_dir, f"eta_{eta:.6f}")
-    os.makedirs(d, exist_ok=True)
-    if os.path.exists(os.path.join(d, f"{name}_BeamDyn_Blade.dat")):
-        status[f"{eta:.6f}"] = "cached"
-        continue
-    t0 = time.time()
+
+def cache_status(station_dir, name, key):
+    """``(valid, reason)`` of the cached station in ``station_dir``: valid only when the ``.dat`` exists and its stamp equals ``key``."""
+    dat = os.path.join(station_dir, f"{name}_BeamDyn_Blade.dat")
+    if not os.path.exists(dat):
+        return False, "no .dat"
+    stamp = os.path.join(station_dir, STAMP)
+    if not os.path.exists(stamp):
+        return False, "no stamp (result of an unkeyed run)"
     try:
+        with open(stamp) as fh:
+            have = json.load(fh)
+    except (OSError, ValueError):
+        return False, "unreadable stamp"
+    diff = sorted(k for k in key if have.get(k) != key[k])
+    if diff:
+        return False, "stamp differs in " + ", ".join(f"{k} ({have.get(k)!r} != {key[k]!r})" for k in diff)
+    return True, "stamp matches"
+
+
+def invalidate(station_dir, name):
+    """Move a stale ``.dat`` and its stamp aside (``.stale``) so that a failed recompute leaves nothing a reader could take for a result."""
+    for fn in (f"{name}_BeamDyn_Blade.dat", STAMP):
+        path = os.path.join(station_dir, fn)
+        if os.path.exists(path):
+            os.replace(path, path + ".stale")
+
+
+def run_stations(etas, out_dir, name, key, compute):
+    """Run ``compute(eta, station_dir) -> info or None`` on every station whose cache is not valid for ``key``.
+
+    Returns ``(status, seconds, info, why)``: ``status[eta]`` is ``cached`` / ``ok <s>s`` / ``FAILED <Type>: <msg>``, ``why[eta]`` the reason a
+    cached station was recomputed.  The stamp is written only after ``compute`` succeeded."""
+    status, seconds, info, why = {}, {}, {}, {}
+    for eta in etas:
+        tag = f"{eta:.6f}"
+        d = os.path.join(out_dir, f"eta_{tag}")
+        os.makedirs(d, exist_ok=True)
+        valid, reason = cache_status(d, name, key)
+        if valid:
+            status[tag] = "cached"
+            continue
+        if reason != "no .dat":
+            why[tag] = reason
+            print(f"eta {tag}: recompute, {reason}", flush=True)
+        invalidate(d, name)
+        t0 = time.time()
+        try:
+            extra = compute(eta, d)
+            if extra is not None:
+                info[tag] = extra
+            seconds[tag] = round(time.time() - t0, 1)
+            status[tag] = f"ok {time.time() - t0:.0f}s"
+            with open(os.path.join(d, STAMP), "w") as fh:
+                json.dump(key, fh, indent=1)
+        except Exception as e:  # noqa: BLE001
+            traceback.print_exc()
+            status[tag] = f"FAILED {type(e).__name__}: {str(e)[:120]}"
+        print(f"eta {tag}: {status[tag]}", flush=True)
+    return status, seconds, info, why
+
+
+def main(argv=None):
+    argv = sys.argv[1:] if argv is None else list(argv)
+    if len(argv) < 3:
+        raise SystemExit(__doc__)
+    import matplotlib
+
+    matplotlib.use("Agg")
+    import numpy as np
+    import windIO
+
+    # windIO.validate defaults to restrictive=True (no property outside the schema).  The official IEA-22 (windIO 2.0) and IEA-3.4
+    # (windIO 2.1.1) yamls carry keys outside the turbine schema of the installed windIO 2.1.1 (IEA-22: control.max_allowable_blade_tip_speed,
+    # control.peak_thrust_shaving; IEA-3.4: the same tip-speed key plus ~50 generator design keys under components.drivetrain.generator), none of
+    # them in the blade.  Validation stays on (required keys, types, enums) with restrictive=False; the yaml is read as is, nothing is edited.
+    _validate = windIO.validate
+    windIO.validate = lambda *a, **k: _validate(*a, **{**k, "restrictive": False})
+    from SONATA.classBlade import Blade
+    from SONATA.utl.beam_struct_eval import beam_struct_eval
+
+    yaml_path, out_dir = os.path.abspath(argv[0]), os.path.abspath(argv[1])
+    name = os.path.basename(yaml_path).rsplit(".", 1)[0]
+    etas = [float(s) for s in argv[2].split(",")]
+    res = int(argv[3]) if len(argv) > 3 else 400
+    variant = argv[4] if len(argv) > 4 else "base"
+    os.makedirs(out_dir, exist_ok=True)
+    with open(yaml_path, "rb") as fh:
+        sha = hashlib.sha256(fh.read()).hexdigest()
+    print("yaml", yaml_path, "sha256", sha[:12], "mesh", res, "variant", variant, flush=True)
+    mu = np.array([1e-3] * 6)  # BeamDyn damping line only (irrelevant here, the harness uses its own damping)
+
+    def compute(eta, d):
         flags = {"flag_wt_ontology": True, "flag_ref_axes_wt": True, "attribute_str": "MatID", "flag_plotDisplacement": False, "flag_plotTheta11": False,
                  "flag_wf": False, "flag_lft": False, "flag_topo": True, "mesh_resolution": res, "flag_recovery": False, "c2_axis": False}
         job = Blade(name=name, filename=yaml_path, flags=flags, stations=[eta])
         job.blade_gen_section(topo_flag=True, mesh_flag=True, **({"split_quads": True} if variant != "base" else {}))
+        extra = None
         if variant == "noadh":
             cs = job.sections[0][1]
             ids = {getattr(m, "name", k): k for k, m in job.materials.items()}
@@ -67,14 +139,17 @@ for eta in etas:
             if adh:
                 cs.mesh = [c for c in cs.mesh if c.MatID != adh[0]]
             print(f"noadh: materials {sorted(ids)}; cells {n0} -> {len(cs.mesh)}", flush=True)
-            info[f"{eta:.6f}"] = {"cells": n0, "cells_after": len(cs.mesh), "adhesive_material": bool(adh)}
+            extra = {"cells": n0, "cells_after": len(cs.mesh), "adhesive_material": bool(adh)}
         fd = dict(flags, flag_csv_export=False, flag_DeamDyn_def_transform=True, flag_write_BeamDyn=True, flag_write_BeamDyn_unit_convert="")
         beam_struct_eval(name, fd, {"Forces": [1.0, 1.0, 1.0], "Moments": [1.0, 1.0, 1.0]}, [eta], job, d, name, mu)
-        seconds[f"{eta:.6f}"] = round(time.time() - t0, 1)
-        status[f"{eta:.6f}"] = f"ok {time.time() - t0:.0f}s"
-    except Exception as e:  # noqa: BLE001
-        traceback.print_exc()
-        status[f"{eta:.6f}"] = f"FAILED {type(e).__name__}: {str(e)[:120]}"
-    print(f"eta {eta:.6f}: {status[f'{eta:.6f}']}", flush=True)
-json.dump({"yaml": yaml_path, "sha256": sha, "mesh_resolution": res, "variant": variant, "status": status, "seconds": seconds, "info": info, "name": name}, open(os.path.join(out_dir, "status.json"), "w"), indent=1)
-print("done", flush=True)
+        return extra
+
+    status, seconds, info, why = run_stations(etas, out_dir, name, cache_key(sha, res, variant), compute)
+    with open(os.path.join(out_dir, "status.json"), "w") as fh:
+        json.dump({"yaml": yaml_path, "sha256": sha, "mesh_resolution": res, "variant": variant, "status": status, "seconds": seconds, "info": info,
+                   "recomputed_because": why, "name": name}, fh, indent=1)
+    print("done", flush=True)
+
+
+if __name__ == "__main__":
+    main()

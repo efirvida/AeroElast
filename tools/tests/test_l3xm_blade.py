@@ -377,8 +377,9 @@ def test_ed_blade_mass_of_a_uniform_blade(tmp_path):
 def test_t2_variants_and_modal_texts(tmp_path):
     import l3xm_t2_run as T2
 
-    assert T2.variants(B.IEA15) == ("deck", "adh", "noadh") and T2.variants(B.IEA22) == ("deck",) and T2.variants(B.IEA34) == ("deck",)
-    assert T2.deck_values(B.IEA22) == {"modes_hz": None, "mass_kg": None, **{lc: B.IEA22.bd_static_nominal[lc] for lc in B.LCS}}
+    assert T2.variants(B.IEA15) == ("deck", "adh", "noadh") and T2.variants(B.IEA22) == ("deck", "adh", "noadh") and T2.variants(B.IEA34) == ("deck",)
+    assert T2.deck_values(B.IEA34) == {"modes_hz": None, "mass_kg": None, **{lc: B.IEA34.bd_static_nominal[lc] for lc in B.LCS}}
+    assert T2.deck_values(B.IEA22) == {"modes_hz": [0.38670040961974766, 0.5192245452979565, 1.0663706620576434, 1.4934733156668574], "mass_kg": 82816.28, **{lc: B.IEA22.bd_static_nominal[lc] for lc in B.LCS}}
     process = T2.modal_blade_text()
     for blade in (B.IEA15, B.IEA22, B.IEA34):
         text = process(blade.bd_blade)
