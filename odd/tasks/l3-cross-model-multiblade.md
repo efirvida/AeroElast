@@ -1,0 +1,92 @@
+# L3 cross-model spread and multi-blade extension (IEA-15 gaps, IEA-22, IEA-3.4)
+
+Extends the L3 v2 closure (odd/tasks/l3-v2-closure.md L134) from "shell vs BeamDyn deck" to a cross-model table per blade
+(shell, CalculiX same mesh, BeamDyn deck, BeamDyn with SONATA 6x6, ElastoDyn) and repeats it on IEA-22 and IEA-3.4.
+
+## Specs
+
+- S1 (L1, L3 a) "rellena los huecos": the IEA-15 gaps of the cross-model table listed in L2:
+  (a) ElastoDyn: S-2 LC1 gravity tip deflection from a real OpenFAST + ElastoDyn run (parked, gravity only, run to a steady
+  state); LC2-LC4, EA, GJ and torsion declared not applicable, each with its reason (user L3: "LC1 con OpenFAST real,
+  resto N/A"); (b) BeamDyn with the SONATA 6x6 of the official yaml, both variants (SONATA own TE adhesive; yaml as
+  written, `noadh`), for parked modes (1F, 1E, 2F, 2E), blade mass and S-2 LC1-LC4 tip deflection; (c) CalculiX on the
+  same N20 mesh and material as the shell: parked modes, rated 7.56 rpm modes (centrifugal prestress), S-2 LC1-LC4;
+  (d) the L5 one-way rated tip flap / edge / twist rows (shell vs BeamDyn, shell vs ElastoDyn where they exist) in the same
+  table.
+- S2 One cross-model table per blade: quantity x {shell, CCX, BD deck, BD SONATA own adhesive, BD SONATA as written, ED,
+  other official source}, absolute value and signed % vs the BD deck, the mesh and revision of every number, and a column
+  that says whether the pair shares the same input (solver check) or not (model/input difference). An empty cell carries
+  its reason. Negative results are reported, never smoothed.
+- S3 (L1) "me sigue faltando las mismas pruebas para los modelos 3.4, y 22MW asi podemos probar que es consistentes y
+  extrapolable a otrsa palas": the same test set (mass, S-1 sectional, S-2 static, S-4 parked and rated modes, S-7
+  torsion, CCX parity, BD deck, ED, BD SONATA both variants) on IEA-22 (tests/IEA22MW/reference/upstream/IEA-22-280-RWT.yaml)
+  and IEA-3.4 (tests/IEA34/reference/upstream/IEA-3.4-130-RWT.yaml), each with its own official OpenFAST decks.
+- S4 (AGENTS.md rule 9) Every number of S2/S3 is measured on a mesh shown converged for that quantity on that blade:
+  chord-scaled gmsh N15 / N20 / N30 per blade (N15 / N20 for modal), criterion < 1 % between consecutive N, written before
+  the run. All numbers compared against each other on one blade come from the same mesh configuration.
+- S5 (user L3) S-2 loads for IEA-22 and IEA-3.4: the same load-case types as IEA-15 (gravity, tip flap force, tip edge
+  force, distributed), scaled so the BD-deck tip deflection is the same fraction of the blade length as on IEA-15.
+- S6 (user L3) Order: IEA-15 gaps, then IEA-22, then IEA-3.4. IEA-3.4 missing OpenFAST files (ElastoDyn main, .fst) are
+  downloaded from IEAWindSystems/IEA-3.4-130-RWT at a pinned commit recorded with its hash.
+- S7 The cross-blade consistency criterion ("consistente y extrapolable") is written in this document before any IEA-22
+  number is measured, and judged against it after; bands are never widened (AGENTS.md physics discipline).
+
+## Tasks
+
+| ID | Specs | Route | Status | Commit |
+|---|---|---|---|---|
+| T1 | S1 a | worker: IEA-15 ElastoDyn LC1 gravity via OpenFAST; N/A reasons | done (L4) | |
+| T2 | S1 b | worker: IEA-15 BeamDyn + SONATA 6x6 (both variants): parked modes, mass, S-2 LC1-LC4 | done (L5) | |
+| T3 | S1 c | worker: IEA-15 CalculiX N20: parked + rated modes, S-2 LC1-LC4 | done (L6) | |
+| T4 | S1 d, S2 | inline: IEA-15 cross-model table (docs) incl. L5 one-way rows | done (L7) | |
+| T5 | S7 | inline: write the cross-blade consistency criterion | pending | |
+| T6 | S3 | worker: blade-parametrized harness (yaml, decks, loads, rpm, band); IEA-15 numbers unchanged | pending | |
+| T7 | S4, S5 | worker: IEA-22 mesh convergence N15/N20/N30 + scaled S-2 loads | pending | |
+| T8 | S3 | workers: IEA-22 full set (shell, CCX, BD deck, ED, SONATA x2) + table | pending | |
+| T9 | S6 | worker: IEA-3.4 inputs (pinned download, SONATA on windIO 2.1.1) | pending | |
+| T10 | S3, S4, S5 | workers: IEA-3.4 convergence + full set + table | pending | |
+| T11 | S7 | inline: cross-blade consistency verdict | pending | |
+
+## Log
+
+- L1 (2026-11-30, user, after the L3 v2 closure summary and the 17 % S-7 discussion) "rellena los huecos, ademas me sigue
+  faltando las mismas pruebas para los modelos 3.4, y 22MW asi podemos probar que es consistentes y extrapolable a otrsa
+  palas". Preceding user message: "esos resultados son vs beamdyn? o sea todas esas comparaciones ya que comparamos contra
+  CCX da lo smismo resultados. Ahora cual es la diferencia contra elastodyn. cual es la diferencia entre elastodyn y
+  beamdyn. demostrar que todos los modelos tienen diferencias es alg importante. recuerda que estamos solo comparando
+  contra modelos numericos. q nuestro resultado sea igual al de CCX da un aval contra el solver pero no descarta los
+  problemas del modelo,malla,materiales etc etc".
+- L2 (2026-11-30, parent) Existing IEA-15 evidence (explorer, no runs), signed % vs BD deck: mass shell +0.16, ED +2.3,
+  xlsx +1.4; parked 1F/1E/2F shell +2.19/-1.29/-0.02, ED +7.1/+6.8/+8.8; rated 1F/2F shell +1.72/-0.13, ED +6.5/+8.6;
+  EI_flap/EI_edge/EA shell +5.3/-4.7/+6.5, ED +8.7/+2.2/-, yaml layup alone +4.2/-2.8/+6.1; S-7 shell +17.6, ED no torsion
+  DOF, BD SONATA full 6x6 +20 % tip twist (L117). Gaps: ED static tip deflection, EA, GJ, torsion; BD SONATA modes, mass,
+  S-2; CCX on N20 for parked/rated modes and S-2 (only unit loads and es 0.25 parked modal exist); L5 one-way rows. BD
+  rated (7.56 rpm) modal fails (BD_CheckRotMat DBDSQR, validation-l3-b3-audit.md:605): no rotating BD reference. IEA-22
+  has yaml v2.0, BD and ED decks, ED modal case; IEA-3.4 has yaml 2.1.1 (commit not pinned), BD deck, ED blade file only.
+  All v2 physics tests are hard-wired to IEA-15; the mesher takes any yaml. No chord-scaled convergence exists for 22/3.4.
+- L3 (2026-11-30, user, decisions) ED static: "LC1 con OpenFAST real, resto N/A (Recomendado)"; S-2 loads 3.4/22:
+  "Escaladas a igual deflexión relativa (Recomendado)"; SONATA 3.4/22: "Sí, ambas variantes (Recomendado)"; order:
+  "Huecos IEA-15, luego 22, luego 3.4 (Recomendado)".
+- L4 (2026-11-30, **T1**, worker mx3vidj7-5-sfup, SLURM 11764801, `logs/l3xm/t1/`, `tools/l3xm_t1_*.py`) ElastoDyn LC1
+  gravity, real OpenFAST v5 run (ShftTilt +90, PreCone 0, CompAero 0, official 0.48 % damping, 1000 s): tip -1.950734 m,
+  -12.58 % vs BD p60 (-2.231483), -8.22 % vs shell; steady (last 10 s p-p 1.8e-7); checks: mirrored tilt flips the sign,
+  50 % damping gives the same value, root shear = m g. ED data as an EB beam -2.0480 m (-8.2 %), the 3-mode basis -4.75 %
+  more. ED has no prebend (estimate ~0.5 %, unmeasured). N/A with reasons: LC2-LC4 (no static solve, no external load input
+  without aero: ElastoDyn_Registry.txt:783-788, only TipMass), EA (no axial input/DOF), GJ and S-7 (no elastic torsion DOF,
+  StrcTwst is fixed input).
+- L5 (2026-11-30, **T2**, worker mx3vidk6-6-g46r, SLURM 11764804, `logs/l3xm/t2/`, `tools/l3xm_t2_run.py`) BeamDyn with the
+  L117 SONATA 6x6 (own adhesive / as written; station 0.55 interpolated): controls reproduce the deck to 1e-9 Hz, 0.1 kg,
+  4e-7 m. vs deck: 1F -0.88/-0.84, 1E -1.96/-2.12, 2F +0.65/+0.12, 2E -2.28/-2.84 %; mass -1.75/-2.05 %; LC1 +1.25/+0.92,
+  LC2 +3.25/+3.55, LC3 +17.60/+19.39, LC4 +4.27/+4.49 %. Mode labels by frequency order (flap/edge character not resolved).
+- L6 (2026-11-30, **T3**, worker mx3vidkz-7-nfez, SLURM 11764811-14, 11764874, `logs/l3xm/t3/`, `tools/l3xm_t3_*.py`)
+  CalculiX S8R/S6 composite on the N20 corners (38 485 nodes): shell/CCX parked 1F/1E/2F/2E -0.03/+0.03/+0.02/+0.08 %,
+  rated (linear CENTRIF + PERTURBATION) -0.01/-0.07/+0.04/-0.35 %, S-2 LC1-LC4 +0.03/-0.57/-0.31/+0.02 %; MAC >= 0.9999 per
+  family. CCX includes spin softening (matches the shell with K_SP). NLGEOM rated preload diverged (cancelled, cause not
+  diagnosed). LC1 CCX reaction/g 66 972 kg vs shell mass 67 104 kg (-0.20 %, unresolved, likely gravity on clamped nodes).
+  Shell parked 2E 2.06527 Hz (new). One mesh only (N20); no N15/N30 for the CCX numbers.
+- L7 (2026-11-30, parent, **T4**) IEA-15 cross-model table written: `docs/validation_cross_model.md`. Findings: solver
+  closed (shell vs CCX <= 0.08 % modes, <= 0.6 % S-2); official representations disagree among themselves (mass 65.6-68.5 t,
+  ED +6.5..8.8 % frequencies and -12.6 % LC1 vs BD); under the tip edge force every yaml-derived model is 12-19 % softer than
+  the deck; the shell is stiffer than SONATA under root-weighted flap loads (LC4 -9.1 %, LC1 -5.9 %) while matching it under
+  the tip flap force (0.2 %), not attributed; torsion: SONATA readings of one yaml span +5.2..+27.5 % vs the deck run, shell
+  +24.7 %. L5 one-way rows quoted from l5-one-way L7 (a8cb874, predates phase 6-7 fixes; re-measure in L5).
