@@ -62,7 +62,7 @@ Extends the L3 v2 closure (odd/tasks/l3-v2-closure.md L134) from "shell vs BeamD
 | T7 | S4, S5 | worker: IEA-22 mesh convergence N15/N20/N30 + scaled S-2 loads | done (L13) | 88d7b5ef |
 | T8 | S3 | workers (L14 split): T8a BeamDyn deck + SONATA x2; T8b CalculiX N20; T8c ElastoDyn; T8d parent table | done (L15, L18, L19) | 274e152f, 2d11ff9f, c05fdc75, T8d see L19 |
 | T9 | S6 | worker: IEA-3.4 inputs (pinned download, SONATA on windIO 2.1.1) | done (L11); IEA-3.4 TE-width finding open for T10 | |
-| T10 | S3, S4, S5 | workers (L22 split): T10a TE-width gate (mesher reading + shell mass vs deck); T10b convergence N15/N20/N30 + s2_factors; T10c full set (BD deck, SONATA x2, CCX N20, ED); T10d table | T10a done (L23); T10b done, C2 fails on torsion (L25); T10c in progress (L26) | |
+| T10 | S3, S4, S5 | workers (L22 split): T10a TE-width gate (mesher reading + shell mass vs deck); T10b convergence N15/N20/N30 + s2_factors; T10c full set (BD deck, SONATA x2, CCX N20, ED); T10d table | T10a done (L23); T10b done, C2 fails on torsion (L25); T10c a+c done, b CCX modal pending (L27) | 403fe725 |
 | T11 | S7 | inline: cross-blade consistency verdict | pending | |
 | T12 | S8 | worker: LC2 shell-only flexibility, bending vs shear along the span, IEA-22 and IEA-15 (L16) | done (L17) | see L17 |
 | T13 | S9 | worker: shell EI vs SONATA EI per station + EB triangle, IEA-15 and IEA-22 (L20) | done (L21) | see L21 |
@@ -338,3 +338,16 @@ Extends the L3 v2 closure (odd/tasks/l3-v2-closure.md L134) from "shell vs BeamD
   whole branch, not the 9-file range). Candidate-scoped decline respected; T15 stands on the independent verify (L25).
   T10c launched as three workers like T8 (BeamDyn deck + SONATA x2 on the width_m yaml; CalculiX N20; ElastoDyn). Rule 9:
   IEA-3.4 torsion (S-1 GJ, S-7) is not converged at N30 (L25), so no torsion number is compared on this blade.
+- L27 (2026-12-01, parent, new session; L26 workers ended with their session) T10c reconciled from
+  `logs/l3xm/iea34/`. **(a) BD + SONATA done**: `bd/iea34/N20/report_bd/table.md`; SONATA base and noadh 21/21 stations ok.
+  Unit-load S-2 and parked modes, deck / adh / noadh: 1F 0.756966 / -1.34 / -0.72 %, 1E 0.992149 / -1.43 / -2.00 %,
+  2F 2.270779 / -1.47 / -0.75 %, 2E 3.079039 / -1.33 / -2.02 %, mass 14424.0 kg / -2.39 / -3.10 %, LC1 +2.42 / +1.17 %,
+  LC2 +1.19 / +1.22 %, LC3 +3.21 / +6.96 %, LC4 +2.26 / +2.30 %. Deck column equals T10b's constants. SONATA on the same
+  yaml is within ~1-7 % of the deck, so the shell's LC2 +31.33 % over the deck (L25) is not explained by the deck alone (to
+  settle in T10d). Earlier BD failures: group scratch quota (Errno 122, truncated `.lin`), retried. **(c) ED done**
+  (`ed/RESULT.md`): LC1 at g 11.5434 -1.049927 m (-20.51 % vs shell, -12.62 % vs deck), 1F 0.800204 (+11.95 % vs shell),
+  1E 1.040741 (+10.39 %), 2F 2.429122 (+10.93 %), mass 14576.9 kg; BldFlexL readings committed in 403fe725 (17 tests pass).
+  **(b) CCX**: S-2 done (11765524, rc 0): ring tip LC1 -1.297813, LC2 +57.8779, LC3 +19.9912, LC4 +5.1408 m. Modal
+  parked/rated OOM-killed (rc -9); resubmitted as 11765548 (bigmem, 32 tasks), pending at 16:34. Stray
+  `anbax_BAR00.txt` (SONATA run from the repo root) deleted.
+
