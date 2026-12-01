@@ -73,7 +73,7 @@ Extends the L3 v2 closure (odd/tasks/l3-v2-closure.md L134) from "shell vs BeamD
 | T13 | S9 | worker: shell EI vs SONATA EI per station + EB triangle, IEA-15 and IEA-22 (L20) | done (L21) | see L21 |
 | T14 | S10 | worker: rated 2E shell/CCX -1.317 % diagnosis on IEA-22 (K_SP / K_G variants) (L20) | done, cause narrowed (L21) | see L21 |
 | T15 | S12 | worker: mesher fails on a layer whose placeholder nd_arc contradicts its windIO width (L24) | done, verified (L25); native review consent declined (L26) | 03ed4f65, 8aba3125 |
-| T16 | S13 | worker: IEA-3.4 shell tip flap-EI deficit and shell-vs-CCX S-2 gap diagnosis (L31) | in progress | |
+| T16 | S13 | worker: IEA-3.4 shell tip flap-EI deficit and shell-vs-CCX S-2 gap diagnosis (L31) | (a) done, (b) partial (L32) | 245d5531 |
 
 ## Log
 
@@ -384,4 +384,22 @@ Extends the L3 v2 closure (odd/tasks/l3-v2-closure.md L134) from "shell vs BeamD
 - L31 (2026-12-01, user, answering the parent's question "¿Investigamos la causa antes del veredicto, o lo cerramos
   documentándolo como hallazgo?") "so claro" (read by the parent as "sí, claro": investigate first). S13 / T16 added;
   T11 waits for T16 and the CCX modal (11765548).
+- L32 (2026-12-01, parent; worker mx567c15-3-u1ax, SLURM 11765756 / 11765764 / 11765787 dev, commit 245d5531;
+  `logs/l3xm/iea34/t16/SUMMARY.md`) **T16 (a) done**: the 0.85-1 L shell/SONATA flap EI 0.590 (geom. mean; 0.630
+  arithmetic) = reference sampling 0.738 x section 0.987 x extraction 0.842 x FE response 0.961 (exact per station).
+  Sampling: the 21-station deck/SONATA interpolated linearly at the shell stations; SONATA at 19 extra stations in
+  0.9-0.995 eta is 18-26 % lower (2-5x at the last two). Extraction: S-1 on a perfect beam with the mesh's own CLT EI reads
+  0.842 of it in the band; station 58.7 m straddles the cap/web end at z 59.2. Excluded by measurement: missing/misplaced
+  layer and section geometry (plane-cut CLT of the mesh vs SONATA at the same 40 stations: flap 0.97-1.17 for z >= 53,
+  chord 1.00 +- 0.01), mesh resolution. LC2 EB tips (m): deck-21 42.5, SONATA-40 linear/log 48.3/50.1, CLT of mesh 49.3,
+  shell extracted 53.8, FE shell 58.18, FE CCX 57.88: the "+30 %" is ~+14-18 % reference sampling and ~+18-20 % FE over
+  its own beam (T12 tip term). Root side finding: 0-0.2 L FE section softer than CLT (0.72 / 0.83), in both codes.
+  IEA-22 tip collapse also mostly sampling (not separable: SONATA only at deck stations). **T16 (b) partial**: excluded
+  mesh identity (cache bd2cac2d vs 065dda06 arrays identical), deck/laminate translation (30 209 elements, 22 432 sections,
+  every ply), load/BC, shear-correction factor (bit-identical; mitc4.rs:704), thick shell alone; CCX S4/S3 unusable
+  (100-145 % off). The gap is S8R 5-8 % stiffer than MITC4 in flap EI in 0-0.2 L (IEA-3.4 only). Open: transverse-shear
+  laminate treatment, nu13/nu23 translation (writer sets nu13 = nu31), soft balsa core (G 16.7 MPa) with 48-65 mm root
+  laminates (hypothesis). Proposed next run: CCX LC1 with nu13 = nu23 = nu12. No mesher change suggested.
+  **CCX modal done** (11765548, rc 0, 15 min): shell/CCX parked 1F -1.033, 1E -1.856, 2F -0.731, 2E -1.443 %; rated
+  1F -0.973, 1E -1.889, 2F -0.727, 2E -1.520 %; MAC >= 0.9995 same family; CCX LC1 |RF|/g 14 230.0 vs shell 14 250.6 kg.
 
