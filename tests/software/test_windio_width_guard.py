@@ -20,7 +20,7 @@ REPO = Path(__file__).resolve().parents[2]
 IEA15 = REPO / "tests" / "IEA15MW" / "reference" / "upstream" / "IEA-15-240-RWT.yaml"
 IEA22 = REPO / "tests" / "IEA22MW" / "reference" / "upstream" / "IEA-22-280-RWT.yaml"
 IEA34 = REPO / "tests" / "IEA34" / "reference" / "upstream" / "IEA-3.4-130-RWT.yaml"
-IEA34_WIDTH_M = REPO / "logs" / "l3xm" / "iea34" / "t10a" / "yaml" / "IEA-3.4-130-RWT_tewidth_m.yaml"
+IEA34_WIDTH_M = REPO / "tests" / "IEA34" / "reference" / "derived" / "IEA-3.4-130-RWT_tewidth_m.yaml"
 
 CHORD = 2.0  # m; the ellipse below (semi-axes 0.5 x 0.1 per unit chord) has a polyline perimeter of ~2.1 chords = ~4.2 m
 WIDTH = 0.4  # m of arc -> nd 0.095 of the perimeter
