@@ -62,12 +62,12 @@ Extends the L3 v2 closure (odd/tasks/l3-v2-closure.md L134) from "shell vs BeamD
 | T7 | S4, S5 | worker: IEA-22 mesh convergence N15/N20/N30 + scaled S-2 loads | done (L13) | 88d7b5ef |
 | T8 | S3 | workers (L14 split): T8a BeamDyn deck + SONATA x2; T8b CalculiX N20; T8c ElastoDyn; T8d parent table | done (L15, L18, L19) | 274e152f, 2d11ff9f, c05fdc75, T8d see L19 |
 | T9 | S6 | worker: IEA-3.4 inputs (pinned download, SONATA on windIO 2.1.1) | done (L11); IEA-3.4 TE-width finding open for T10 | |
-| T10 | S3, S4, S5 | workers (L22 split): T10a TE-width gate (mesher reading + shell mass vs deck); T10b convergence N15/N20/N30 + s2_factors; T10c full set (BD deck, SONATA x2, CCX N20, ED); T10d table | T10a done (L23); T10b done, C2 fails on torsion (L25); T10c next | |
+| T10 | S3, S4, S5 | workers (L22 split): T10a TE-width gate (mesher reading + shell mass vs deck); T10b convergence N15/N20/N30 + s2_factors; T10c full set (BD deck, SONATA x2, CCX N20, ED); T10d table | T10a done (L23); T10b done, C2 fails on torsion (L25); T10c in progress (L26) | |
 | T11 | S7 | inline: cross-blade consistency verdict | pending | |
 | T12 | S8 | worker: LC2 shell-only flexibility, bending vs shear along the span, IEA-22 and IEA-15 (L16) | done (L17) | see L17 |
 | T13 | S9 | worker: shell EI vs SONATA EI per station + EB triangle, IEA-15 and IEA-22 (L20) | done (L21) | see L21 |
 | T14 | S10 | worker: rated 2E shell/CCX -1.317 % diagnosis on IEA-22 (K_SP / K_G variants) (L20) | done, cause narrowed (L21) | see L21 |
-| T15 | S12 | worker: mesher fails on a layer whose placeholder nd_arc contradicts its windIO width (L24) | done, verified (L25); native review pending | 03ed4f65, 8aba3125 |
+| T15 | S12 | worker: mesher fails on a layer whose placeholder nd_arc contradicts its windIO width (L24) | done, verified (L25); native review consent declined (L26) | 03ed4f65, 8aba3125 |
 
 ## Log
 
@@ -332,3 +332,9 @@ Extends the L3 v2 closure (odd/tasks/l3-v2-closure.md L134) from "shell vs BeamD
   shell flap EI / deck 0.54-0.81 at z 2.7-11.4 m and 0.24-0.9 beyond z 51 m, ~1.0 mid-span. Whether the yaml or the deck
   carries that difference needs SONATA on the same yaml (T10c). Mesh cache keys changed mid-campaign with T15's digest; the
   cached arrays were compared identical (N15, N20).
+- L26 (2026-12-01, parent) Native review of T15: the whole-branch range and the T15+T10b range stopped with
+  lens_context_budget_exceeded; the 9-file T15 range (4513ee6d..8aba3125, linked worktree) reached START and its consent
+  was resolved by the host UI as `declined_this_candidate` (consent screen reported 873 files / 149 680 lines, i.e. the
+  whole branch, not the 9-file range). Candidate-scoped decline respected; T15 stands on the independent verify (L25).
+  T10c launched as three workers like T8 (BeamDyn deck + SONATA x2 on the width_m yaml; CalculiX N20; ElastoDyn). Rule 9:
+  IEA-3.4 torsion (S-1 GJ, S-7) is not converged at N30 (L25), so no torsion number is compared on this blade.
