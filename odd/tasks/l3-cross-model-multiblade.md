@@ -67,13 +67,13 @@ Extends the L3 v2 closure (odd/tasks/l3-v2-closure.md L134) from "shell vs BeamD
 | T7 | S4, S5 | worker: IEA-22 mesh convergence N15/N20/N30 + scaled S-2 loads | done (L13) | 88d7b5ef |
 | T8 | S3 | workers (L14 split): T8a BeamDyn deck + SONATA x2; T8b CalculiX N20; T8c ElastoDyn; T8d parent table | done (L15, L18, L19) | 274e152f, 2d11ff9f, c05fdc75, T8d see L19 |
 | T9 | S6 | worker: IEA-3.4 inputs (pinned download, SONATA on windIO 2.1.1) | done (L11); IEA-3.4 TE-width finding open for T10 | |
-| T10 | S3, S4, S5 | workers (L22 split): T10a TE-width gate (mesher reading + shell mass vs deck); T10b convergence N15/N20/N30 + s2_factors; T10c full set (BD deck, SONATA x2, CCX N20, ED); T10d table | T10a done (L23); T10b done, C2 fails on torsion (L25); T10c a+c done, b CCX modal pending (L27); T10d written, CCX modal cells pending (L29) | 403fe725, 9fa9e8c3 |
+| T10 | S3, S4, S5 | workers (L22 split): T10a TE-width gate (mesher reading + shell mass vs deck); T10b convergence N15/N20/N30 + s2_factors; T10c full set (BD deck, SONATA x2, CCX N20, ED); T10d table | T10a done (L23); T10b done, C2 fails on torsion (L25); T10c done (L27, L32); T10d done, CCX modal cells filled (L29, L33) | 403fe725, 9fa9e8c3 |
 | T11 | S7 | inline: cross-blade consistency verdict | pending | |
 | T12 | S8 | worker: LC2 shell-only flexibility, bending vs shear along the span, IEA-22 and IEA-15 (L16) | done (L17) | see L17 |
 | T13 | S9 | worker: shell EI vs SONATA EI per station + EB triangle, IEA-15 and IEA-22 (L20) | done (L21) | see L21 |
 | T14 | S10 | worker: rated 2E shell/CCX -1.317 % diagnosis on IEA-22 (K_SP / K_G variants) (L20) | done, cause narrowed (L21) | see L21 |
 | T15 | S12 | worker: mesher fails on a layer whose placeholder nd_arc contradicts its windIO width (L24) | done, verified (L25); native review consent declined (L26) | 03ed4f65, 8aba3125 |
-| T16 | S13 | worker: IEA-3.4 shell tip flap-EI deficit and shell-vs-CCX S-2 gap diagnosis (L31) | (a) done, (b) partial (L32) | 245d5531 |
+| T16 | S13 | worker: IEA-3.4 shell tip flap-EI deficit and shell-vs-CCX S-2 gap diagnosis (L31) | (a) done (L32); (b) cause found, 0.44 % remainder open (L33) | 245d5531, 13209281 |
 
 ## Log
 
@@ -402,4 +402,16 @@ Extends the L3 v2 closure (odd/tasks/l3-v2-closure.md L134) from "shell vs BeamD
   laminates (hypothesis). Proposed next run: CCX LC1 with nu13 = nu23 = nu12. No mesher change suggested.
   **CCX modal done** (11765548, rc 0, 15 min): shell/CCX parked 1F -1.033, 1E -1.856, 2F -0.731, 2E -1.443 %; rated
   1F -0.973, 1E -1.889, 2F -0.727, 2E -1.520 %; MAC >= 0.9995 same family; CCX LC1 |RF|/g 14 230.0 vs shell 14 250.6 kg.
+- L33 (2026-12-01, parent; workers mx57n2a6-4-is2r (doc) and mx57n2bo-5-2tyf (T16b), SLURM 11765796-11765836 dev, commit
+  13209281; `logs/l3xm/iea34/t16b/SUMMARY.md`) IEA-3.4 section: CCX modal cells filled (CCX vs deck parked -4.58 / -3.18
+  / -2.86 / -4.11 %; C1 fails on 5 of 8 modes and 3 of 4 S-2; CCX also below every beam model on all parked modes),
+  reading 8 (T16). **T16b**: the shell/CCX gap is CalculiX's 3D through-thickness law (S8R expanded to solids; E3, nu13,
+  nu23 enter in-plane stiffness) acting on IEA-3.4's nu = 0.49 materials. LC1 gap +1.769 %: nu13 = nu23 = nu12 +2.167 %,
+  core G x10 both models +1.760 %, E3 x1e-3 all materials -0.441 % (x1e-4 identical), core only +1.064, non-core only
+  -0.046 %; shell insensitive (<= 0.03 %). Hypotheses nu-translation and transverse shear excluded. Remainder 0.44 %
+  (shell stiffer than plane-stress CCX) untested; lead: root-region mesh (shell LC1 N20->N30 +0.23 %, CCX N30 not run).
+  Worker's 0.85-1 L L32 wording corrections recorded in the doc's log-vs-file paragraph (sampling factor per station
+  1.02-1.25 at z 57.6-59.5 m and 0.20-0.77 beyond; CLT/SON 0.471 at z 59.22 m; chord outliers 1.034 / 1.054). Open for the
+  user: write E3 plane-stress-equivalent in the CCX reference deck (would change IEA-15/22 CCX references; first measure
+  E3-soft CCX on IEA-22 / IEA-15).
 
