@@ -108,9 +108,22 @@ def channel_for(mode: str, cases, rpm, rated_rpm):
     return "modal_ccx_rated" if rpm == rated_rpm else f"modal_ccx_rpm{rpm:g}"
 
 
+def check_expected_mesh(ident: str, ref_json) -> str:
+    """Stop unless the mesh this run built has the identity line recorded in ``ref_json`` (a shell ``result.json``): the CalculiX numbers are
+    only comparable to results measured on the same mesh configuration (AGENTS.md rule 9).  Returns the line."""
+    want = json.loads(Path(ref_json).read_text()).get("mesh")
+    if not want:
+        raise SystemExit(f"{ref_json} has no 'mesh' field to compare the mesh identity with")
+    if ident != want:
+        raise SystemExit(f"mesh identity differs from {ref_json}:\n  built    {ident}\n  recorded {want}")
+    return ident
+
+
 def build_parser():
     ap = argparse.ArgumentParser(description="CalculiX on the shell mesh (S-2 and parked / rated modes)")
     B.add_blade_args(ap)
+    ap.add_argument("--expect-mesh", default=None, metavar="RESULT_JSON",
+                    help="stop before running ccx unless the built mesh identity equals the 'mesh' field of this shell result.json")
     sub = ap.add_subparsers(dest="mode", required=True)
     st = sub.add_parser("static")
     st.add_argument("cases", nargs="*", choices=B.LCS, metavar="LC", help="load cases (default: all four)")
@@ -134,6 +147,9 @@ def main(argv=None):
     n = mesh.node_count
     stamp(f"aeroelast {aeroelast.__file__}")
     stamp(f"{run.blade.key} mesh identity: {ident}")
+    if args.expect_mesh:
+        check_expected_mesh(ident, args.expect_mesh)
+        stamp(f"mesh identity equals the one recorded in {args.expect_mesh}")
     cnt = C.element_counts(mesh)
     stamp(f"elements {cnt}; ccx binary {ccx}")
     run.big(create=True)

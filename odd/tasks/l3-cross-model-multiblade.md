@@ -46,7 +46,7 @@ Extends the L3 v2 closure (odd/tasks/l3-v2-closure.md L134) from "shell vs BeamD
 | T5 | S7 | inline: write the cross-blade consistency criterion | done (L9, user-approved) | |
 | T6 | S3 | worker: blade-parametrized harness (yaml, decks, loads, rpm, band); IEA-15 numbers unchanged | done (L10) | |
 | T7 | S4, S5 | worker: IEA-22 mesh convergence N15/N20/N30 + scaled S-2 loads | done (L13) | 88d7b5ef |
-| T8 | S3 | workers (L14 split): T8a BeamDyn deck + SONATA x2; T8b CalculiX N20; T8c ElastoDyn; T8d parent table | in progress (L14) | |
+| T8 | S3 | workers (L14 split): T8a BeamDyn deck + SONATA x2; T8b CalculiX N20; T8c ElastoDyn; T8d parent table | T8a-c done (L15, L18); T8d pending | 274e152f, 2d11ff9f, T8b see L18 |
 | T9 | S6 | worker: IEA-3.4 inputs (pinned download, SONATA on windIO 2.1.1) | done (L11); IEA-3.4 TE-width finding open for T10 | |
 | T10 | S3, S4, S5 | workers: IEA-3.4 convergence + full set + table | pending | |
 | T11 | S7 | inline: cross-blade consistency verdict | pending | |
@@ -226,3 +226,14 @@ Extends the L3 v2 closure (odd/tasks/l3-v2-closure.md L134) from "shell vs BeamD
   EI side: shell EI vs SONATA EI, which differs between the blades (not yet measured station by station; next diagnostic).
   Consequence for C3: LC2 compares a shell under a tip-ring load with a beam under a nodal load; the tip-region term
   (~9-10 % on both blades) is part of every shell-vs-beam LC2/LC3 number. Not a band change: recorded as a finding.
+- L18 (2026-12-01, **T8b**, worker mx4ngc1q-2-ic51 timed out while its job queued; parent post-processed. SLURM 11765198,
+  rev 362c4349, `logs/l3xm/iea22/N20/ccx/job_logs/report_ccx.log`) CalculiX S8R/S6 composite on the T7 N20 mesh (identity
+  line checked against `s2_shell/result.json` before running, new `--expect-mesh` guard): shell/CCX parked 1F/1E/2F/2E
+  -0.005 / -0.076 / -0.001 / -0.056 %; rated 7.0611 rpm +0.004 / -0.344 / -0.085 / **-1.317 %**; S-2 LC1-LC4 +0.001 /
+  +0.028 / +0.088 / -0.003 %; MAC >= 0.9994 per family; whole-field max rel diff <= 7.1e-3; CCX force balance <= 6.2e-4;
+  LC1 CCX reaction/g 81 976 kg vs shell mass 82 085.6 kg (-0.134 %, the IEA-15 -0.20 % pattern). **C1 fails on rated 2E
+  (-1.317 % > 1 %)**; IEA-15 rated 2E was -0.35 % (L6). Not diagnosed: both models are linear about the centrifugal
+  preload (shell K + K_G + K_SP, CCX CENTRIF + PERTURBATION); candidates are the spin-softening / geometric-stiffness
+  treatment of edge modes at the larger IEA-22 radius. The tip-flap LC2 excess over the shell's EB beam (L17) is confirmed
+  by CCX (113.572 vs 113.604 m): it is shell kinematics, not a solver artefact. Slurm warned that the inherited TMPDIR did
+  not exist; the script sets its own TMPDIR under $SCRATCH/tmp, run unaffected.

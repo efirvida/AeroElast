@@ -2,8 +2,9 @@
 """Shell vs CalculiX report: assemble the ``s2_shell`` / ``modal_shell`` / ``s2_ccx`` / ``modal_ccx_*`` result files of one run (and the npz
 fields/modes in ``$SCRATCH/tmp/l3xm/<blade>/N<N>/``) into one table.
 
-    python tools/l3xm_t3_report.py [--blade iea15 --chord-divisions 20]     (numpy only)
+    python tools/l3xm_t3_report.py [--blade iea15 --chord-divisions 20] [--out-root R] [--shell-root S]     (numpy only)
 
+``--shell-root`` reads the shell results from another output root than the CalculiX ones (default: the same ``--out-root``).
 Writes ``logs/l3xm/<blade>/N<N>/report_ccx/table.md`` and ``report.json``.  Every measured number in the text is read from the result files
 of the run (element counts, clamp-set size, omega^2, preload, force balance, mode identity, the spin-softening comparison); the only fixed text
 is the description of the configuration, which carries no measurement.
@@ -89,9 +90,12 @@ def deck_modes(blade, key):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     B.add_blade_args(ap)
-    run = B.Run.from_args(ap.parse_args(argv))
+    ap.add_argument("--shell-root", default=None, help="output root of the shell results (modal_shell, s2_shell); default = --out-root")
+    args = ap.parse_args(argv)
+    run = B.Run.from_args(args)
+    shell_run = run if args.shell_root is None else B.Run(run.blade, run.n, Path(args.shell_root))
     blade, n = run.blade, run.n
-    sm, ss = load(run.dir("modal_shell") / "result.json"), load(run.dir("s2_shell") / "result.json")
+    sm, ss = load(shell_run.dir("modal_shell") / "result.json"), load(shell_run.dir("s2_shell") / "result.json")
     cp, cr = load(run.dir("modal_ccx_parked") / "result.json"), load(run.dir("modal_ccx_rated") / "result.json")
     cs = load(run.dir("s2_ccx") / "result.json")
     rc = load(run.dir("rootcheck") / "result.json")
