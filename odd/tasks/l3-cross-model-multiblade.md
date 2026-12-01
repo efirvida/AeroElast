@@ -53,6 +53,10 @@ Extends the L3 v2 closure (odd/tasks/l3-v2-closure.md L134) from "shell vs BeamD
   differs by +1.30..+1.77 % on S-2 LC1/LC3/LC4 (IEA-22 tip <= 0.088 %). Diagnosis only: the mesher and solvers are not
   changed and no band is widened; every candidate cause is confirmed or excluded by a measurement, and an unexplained
   remainder is reported as such.
+- S14 (L36) The CalculiX shell reference uses the same constitutive law as the shell: "Cambio el writer de CCX para que
+  use la misma ley constitutiva que la cáscara y vuelvo a correr todas las filas de CalculiX en las tres palas: S-2 LC1–LC4
+  y modos parado/rotando. Tiene impacto en tests: es código compartido." (plane-stress-equivalent through-thickness
+  constants, L33/L35). Every consumer of the writer is listed and its moved numbers are reported, never re-banded.
 
 ## Tasks
 
@@ -75,6 +79,7 @@ Extends the L3 v2 closure (odd/tasks/l3-v2-closure.md L134) from "shell vs BeamD
 | T15 | S12 | worker: mesher fails on a layer whose placeholder nd_arc contradicts its windIO width (L24) | done, verified (L25); native review consent declined (L26) | 03ed4f65, 8aba3125 |
 | T16 | S13 | worker: IEA-3.4 shell tip flap-EI deficit and shell-vs-CCX S-2 gap diagnosis (L31) | (a) done (L32); (b) cause found, 0.44 % remainder open (L33) | 245d5531, 13209281 |
 | T17 | S13 | worker: E3 plane-stress CalculiX LC1 on IEA-22 and IEA-15 N20, no production change (L34) | done (L35) | ba230cf8 |
+| T18 | S14 | T18a worker: CCX writer plane-stress law + consumer map + tests; T18b worker: rerun CCX S-2 LC1-LC4 and parked/rated modes on IEA-15/22/3.4 N20, update the three doc sections (L36) | T18a in progress | |
 
 ## Log
 
@@ -427,4 +432,6 @@ Extends the L3 v2 closure (odd/tasks/l3-v2-closure.md L134) from "shell vs BeamD
   biax nu12 0.688 factor 1.19-1.29), IEA-3.4 has biax/paint/adhesive/balsa/foam nu 0.49 (factor 13). Not compensation:
   the IEA-22/15 agreement does not need the 3D law. Separate finding: root bands 0-0.2 L stay 0.3-3.4 % apart on both
   blades in both states. LC3/LC4 and N30 not run. Open for the user: write plane-stress-equivalent E3 in the CCX reference.
+- L36 (2026-12-01, user, answering "¿Cambiamos la referencia de CalculiX?") "Sí, E3 de tensión plana (Recomendado)" (option
+  text quoted in S14). T18a launched; T11 waits for T18b.
 
