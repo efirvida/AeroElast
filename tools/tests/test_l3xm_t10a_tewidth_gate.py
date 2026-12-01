@@ -103,3 +103,19 @@ def test_replace_te_anchors_changes_only_the_two_arcs():
 def test_replace_te_anchors_rejects_a_file_without_the_placeholders():
     with pytest.raises(AssertionError):
         G.replace_te_anchors("anchors:\n", [0.1, 0.8], [0.9, 0.9], [0.1, 0.1])
+
+
+def test_topology_of_the_official_file_is_still_readable_as_data():
+    """The official placeholder arcs are rejected by the mesher path (S12) but the tool inspects them as data (``check_width=False``)."""
+    topo = G._topology(OFFICIAL)
+    assert G.perimeter(topo, 0.5) == pytest.approx(6.69, rel=0.01)
+
+
+def test_measure_official_no_longer_rebuilds_the_mesh_and_never_overwrites_the_stored_result(capsys):
+    import argparse
+
+    stored = G.OUT / "official" / "result.json"
+    before = stored.read_bytes() if stored.exists() else None
+    G.cmd_measure(argparse.Namespace(label="official"))
+    assert "rejected by the mesher" in capsys.readouterr().out
+    assert (stored.read_bytes() if stored.exists() else None) == before

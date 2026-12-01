@@ -9,7 +9,8 @@ The official windIO 2.1.1 file defines TE_reinforcement_PS/SS by ``width`` 0.4 +
 (PS ``start_nd_arc`` is the YAML alias of a fibre-orientation dictionary, values 0.0; SS ``end_nd_arc`` values 1.0).  Three readings are measured on the
 same chord-scaled gmsh mesh configuration (N20, AR 1, skin mid), each against the BeamDyn deck and the ElastoDyn blade file:
 
-* ``official``  the official file unmodified (what the mesher reads: the explicit arrays, ``width``/``defines`` unused);
+* ``official``  the official file unmodified (what the mesher read: the explicit arrays, ``width``/``defines`` unused).  Since S12 the mesher rejects this
+  file, so ``measure --label official`` no longer runs; its stored results stay as the record;
 * ``derived``   T9's copy (PS start 0.6, SS end 0.4 in nd_arc units, as the repo's windIO 2.0 file read it);
 * ``width_m``   width 0.4 honoured as the windIO 2.1.1 schema defines it: metres of arc, ``nd = 0.4 / P(eta)`` with P the full TE-to-TE outer perimeter
   (PS start = 1 - 0.4/P, SS end = 0.4/P), on the thickness grid of the layer.
@@ -120,10 +121,12 @@ def _topology(yaml_path):
     import warnings
 
     warnings.filterwarnings("ignore")
+    from aeroelast.models.blade.numad.io.yaml_to_blade import yaml_to_blade
     from aeroelast.models.blade.numad.objects.blade import Blade
 
     b = Blade()
-    b.read_yaml(str(yaml_path))
+    # the official file is inspected as data here (its placeholder arcs contradict its width, which the mesher path rejects since S12)
+    yaml_to_blade(b, str(yaml_path), check_width=False)
     return b.windio2_topology
 
 
@@ -198,6 +201,11 @@ def cmd_measure(a):
     from tests.support import v2_blade as v2
 
     yaml_path = YAMLS[a.label]
+    if a.label == "official":
+        # S12 (odd/tasks/l3-cross-model-multiblade.md T15): the mesher stops on the official file's placeholder arcs, so this reading can no longer be
+        # rebuilt.  The numbers of the run that read it silently stay in logs/l3xm/iea34/t10a/official/ and table.md; do not overwrite them with a failure.
+        print("official reading is rejected by the mesher (WindIOWidthError, S12); stored results in", OUT / "official", "are kept, nothing written")
+        return
     blade = dataclasses.replace(B.IEA34, yaml=yaml_path)
     run = B.Run(blade, N_CHORD, OUT / a.label)
     doc = {"label": a.label, "yaml": str(yaml_path.relative_to(ROOT)), "chord_divisions": N_CHORD}

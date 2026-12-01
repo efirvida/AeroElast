@@ -6,6 +6,10 @@ odd/tasks/gmsh-store-campaign.md, L6), tolerances fixed before the first number 
 * R2 material fidelity vs the YAML laminate: assigned mass of every material carrying >= 1 % of the blade mass within
   0.5 %, total skin mass within 0.5 %, at most 1 % of the skin elements with > 5 % areal-mass deviation.
 
+IEA-3.4 is meshed from the tracked ``width_m`` yaml (official file with TE_reinforcement width 0.4 honoured as metres of arc, provenance in
+tests/IEA34/reference/derived/provenance.json): the official file's placeholder arcs contradict its width and the mesher rejects it
+(``WindIOWidthError``, odd/tasks/l3-cross-model-multiblade.md S12).  The R1/R2 gates are the same, nothing is compared with a stored value.
+
 Sizes are the certified ones of gmsh-validation-15-22 L22 (IEA-15 0.25, IEA-22 0.177); IEA-3.4 uses 0.1 m, the best
 available, which is NOT certified (one outlier at 0.07 of unknown cause), and is marked so in its test id.
 Marks: slow (mesh generation, minutes; the raw arrays are cached under $SCRATCH/tmp/v2_blade_cache).
@@ -25,7 +29,7 @@ from tests.support.v2_fidelity import skin_material_balance  # noqa: E402
 BLADES = [
     pytest.param("IEA-15", "tests/IEA15MW/reference/upstream/IEA-15-240-RWT.yaml", 0.25, id="IEA-15-h0.25"),
     pytest.param("IEA-22", "tests/IEA22MW/reference/upstream/IEA-22-280-RWT.yaml", 0.177, id="IEA-22-h0.177"),
-    pytest.param("IEA-3.4", "tests/IEA34/reference/upstream/IEA-3.4-130-RWT.yaml", 0.1, id="IEA-3.4-h0.1-not-certified"),
+    pytest.param("IEA-3.4", "tests/IEA34/reference/derived/IEA-3.4-130-RWT_tewidth_m.yaml", 0.1, id="IEA-3.4-h0.1-not-certified"),
 ]
 ES_RANGE = (0.05, 0.25)
 MASS_TOL = 0.005

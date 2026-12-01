@@ -532,7 +532,8 @@ def load_blade_aero(
     # --- YAML path ---
     with open(blade_path) as f:
         data = yaml.load(f, Loader=yaml.Loader)
-    data = normalize_windio(data)
+    # BEM reads the outer shape and airfoils only, never the layers: a layer/width contradiction (windIO width guard, S12) is not its business
+    data = normalize_windio(data, check_width=False)
 
     # --- Assembly info ---
     assembly = data.get("assembly", {})

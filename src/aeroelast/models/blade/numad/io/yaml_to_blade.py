@@ -17,7 +17,7 @@ from aeroelast.models.blade.numad.utils.misc_utils import _parse_data, full_keys
 from aeroelast.models.blade.windio import normalize_windio
 
 
-def yaml_to_blade(blade, filename: str, write_airfoils: bool = False):
+def yaml_to_blade(blade, filename: str, write_airfoils: bool = False, check_width: bool = True):
     """
     This method writes blade information from a .yaml file to a Blade object.
     The yaml file is expected to be formatted according to the WindIO ontology.
@@ -30,6 +30,9 @@ def yaml_to_blade(blade, filename: str, write_airfoils: bool = False):
         path to .yaml file
     write_airfoils : bool
         Set true to write airfoil files while reading in data. Defaults to false.
+    check_width : bool
+        Stop with ``WindIOWidthError`` when a layer's nd_arc arrays contradict its declared width (default). ``False`` only for callers
+        that inspect such a file as data (tools/l3xm_t10a_tewidth_gate.py); no meshing path passes it.
 
     Returns
     -------
@@ -41,7 +44,7 @@ def yaml_to_blade(blade, filename: str, write_airfoils: bool = False):
     with open(filename, "rb") as blade_yaml:
         source_bytes = blade_yaml.read()
     source = yaml.load(source_bytes, Loader=yaml.Loader)
-    data = normalize_windio(source)
+    data = normalize_windio(source, check_width=check_width)
     blade.windio2_topology = None
 
     # initialize definition
@@ -187,7 +190,7 @@ def yaml_to_blade(blade, filename: str, write_airfoils: bool = False):
     from aeroelast.models.blade.numad.objects.windio2_topology import WindIO2Topology
 
     blade.windio2_topology = WindIO2Topology(
-        source, hashlib.sha256(source_bytes).hexdigest(), blade.definition
+        source, hashlib.sha256(source_bytes).hexdigest(), blade.definition, check_width=check_width
     )
     # save(blade_name)
     # BladeDef_to_NuMADfile(obj,numad_name,matdb_name,numad_af_folder)

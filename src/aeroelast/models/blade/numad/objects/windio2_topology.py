@@ -120,7 +120,7 @@ class WindIO2Topology:
     events, NOT a sufficient mesh-resolution prescription.
     """
 
-    def __init__(self, source, source_sha256, definition):
+    def __init__(self, source, source_sha256, definition, check_width=True):
         self.source = _freeze(source)
         self.source_sha256 = source_sha256
         self._definition = deepcopy(definition)
@@ -140,7 +140,7 @@ class WindIO2Topology:
                         records.append((surface, ("anchor", anchor["name"], handle)))
                         layers.append({"name": f"__topology_probe_{len(records)}",
                                        "start_nd_arc": deepcopy(anchor[handle])})
-        resolved = normalize_windio(probe)["components"]["blade"]["structure"]
+        resolved = normalize_windio(probe, check_width=check_width)["components"]["blade"]["structure"]
         curves = []
 
         def add(surface, identity, data):

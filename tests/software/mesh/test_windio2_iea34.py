@@ -10,6 +10,7 @@ from pathlib import Path
 
 import pytest
 
+from aeroelast.models.blade.numad.io.yaml_to_blade import yaml_to_blade
 from aeroelast.models.blade.numad.objects.blade import Blade
 from aeroelast.models.blade.windio import normalize_windio
 
@@ -26,10 +27,16 @@ def test_iea34_input_is_the_pinned_upstream_file():
     assert pin["windIO_version"] == "2.1.1"
 
 
+def _read_as_data(path):
+    """The official file as data: its TE_reinforcement placeholder arcs contradict its width, so the default (mesher) read raises
+    ``WindIOWidthError`` since S12 (tests/software/test_windio_width_guard.py); the topology of the arrays as written is what is asserted here."""
+    return yaml_to_blade(Blade(), str(path), check_width=False)
+
+
 @pytest.fixture(scope="module")
 def iea34():
     before = IEA34.read_bytes()
-    blade = Blade().read_yaml(str(IEA34))
+    blade = _read_as_data(IEA34)
     assert IEA34.read_bytes() == before
     return blade
 
@@ -40,7 +47,7 @@ def iea34_as_20(tmp_path_factory):
     assert text.startswith("windIO_version: '2.1.1'")
     path = tmp_path_factory.mktemp("iea34") / "IEA-3.4-as-2.0.yaml"
     path.write_text(text.replace("windIO_version: '2.1.1'", "windIO_version: '2.0'", 1))
-    return Blade().read_yaml(str(path))
+    return _read_as_data(path)
 
 
 @pytest.mark.parametrize("eta", [0.1, 0.5, 0.9])
