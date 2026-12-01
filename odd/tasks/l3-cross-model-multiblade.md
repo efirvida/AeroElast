@@ -137,3 +137,8 @@ Extends the L3 v2 closure (odd/tasks/l3-v2-closure.md L134) from "shell vs BeamD
   Parent wired the config (`tools/l3xm_blade.py` IEA34: v5 BD files, ed_case, bd_modal_ed_dat; sonata reason) and made the
   BD modal blade processing leave an existing MODAL DAMPING block (v5 file) as written; 47 tests pass. OpenFAST binary:
   `$SCRATCH/tools/openfast-env/bin/openfast` (tools/openfast-env is not in the checkout).
+- L12 (2026-11-30, parent) Native review of e413ce31 (reliability, lineage review-dd89d679b19d7b6d): approved with
+  advisories, carried to the tasks that use the code: R3-sonata-stale-cache (`l3xm_t9_sonata.py` skips a station whose .dat
+  exists without checking yaml sha / resolution / variant; T8/T10 must key the cache or use fresh output dirs);
+  R3-abs-paths-committed-harness (IEA-3.4 ed_0 case files carry absolute repo paths); R3-untested-modal-damping-skip (add a
+  test for the v5 MODAL DAMPING branch); R3-tewidth-split-offset (suggestion).
