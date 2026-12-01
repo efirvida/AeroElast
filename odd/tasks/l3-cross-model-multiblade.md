@@ -30,6 +30,10 @@ Extends the L3 v2 closure (odd/tasks/l3-v2-closure.md L134) from "shell vs BeamD
   downloaded from IEAWindSystems/IEA-3.4-130-RWT at a pinned commit recorded with its hash.
 - S7 The cross-blade consistency criterion ("consistente y extrapolable") is written in this document before any IEA-22
   number is measured, and judged against it after; bands are never widened (AGENTS.md physics discipline).
+- S8 (user L16 "si haz eso", on the parent's offer: atribuir el 7,5 % de LC2 propio de la cáscara comparando su perfil de
+  deflexión contra su viga Euler-Bernoulli a lo largo de la envergadura) Locate along the span where the IEA-22 shell FE
+  LC2 tip deflection (113.60 m, N20) exceeds the EB beam built with the shell's own EI(z) (104.60 m, +8.6 %), and say
+  whether the IEA-15 shell shows the same decomposition. Read-only on existing fields: no new SLURM run, no band touched.
 
 ## Tasks
 
@@ -46,6 +50,7 @@ Extends the L3 v2 closure (odd/tasks/l3-v2-closure.md L134) from "shell vs BeamD
 | T9 | S6 | worker: IEA-3.4 inputs (pinned download, SONATA on windIO 2.1.1) | done (L11); IEA-3.4 TE-width finding open for T10 | |
 | T10 | S3, S4, S5 | workers: IEA-3.4 convergence + full set + table | pending | |
 | T11 | S7 | inline: cross-blade consistency verdict | pending | |
+| T12 | S8 | worker: LC2 shell-only flexibility, bending vs shear along the span, IEA-22 and IEA-15 (L16) | in progress | |
 
 ## Log
 
@@ -193,3 +198,11 @@ Extends the L3 v2 closure (odd/tasks/l3-v2-closure.md L134) from "shell vs BeamD
   pinned the pre-T8 IEA-22 state moved to IEA-3.4 (still without SONATA/BD modes) or now pin the new constants; 101 tests
   pass. T8b (CalculiX N20, SLURM 11765198 bigmem) is queued (Priority); its worker timed out waiting and its code edits
   (`tools/l3xm_t3_{ccx,report}.py`, `tools/tests/test_l3xm_t3_ccx.py`) stay uncommitted until the run is post-processed.
+- L16 (2026-12-01, user: "si haz eso" to the offer to attribute the IEA-22 LC2 shell-only flexibility by comparing the
+  shell deflection profile with its EB beam along the span; T12, S8). Parent map (explorer mx4pvixd-4-v9ef): the shell
+  EI(z) of `l3xm_t7_s2_attrib.py` is the tangent-frame curvature EI of a separate 1 MN tip-load solve
+  (`sectional.py:298`, `_ei_tangent_frame` :428, rigid rotation `station_rigid_rotation` :122), so an EB beam with that EI
+  recovers only the bending part (int theta dz); the FE deflection also holds shear (w' - theta) and root/tip effects. The
+  LC2 nodal fields are on disk (translations only): `$SCRATCH/tmp/l3xm/{iea22,iea15}/N20/shell_static_fields.npz` key LC2,
+  node order = `C.build_mesh(run)` coords. The EB integral uses L = blade_length_m as the arm with EI held constant
+  outside the station span; the shell EI/deck EI ratio collapses to 0.09-0.27 in the last ~3 m and dips to 0.60 near z 6.
