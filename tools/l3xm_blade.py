@@ -270,12 +270,12 @@ IEA22 = Blade(
     bd_modal_ed_dat=REPO / "tests/IEA22MW/of_ed_modal/ed_0/ed.dat",
     bd_modal_case=None,
     bd_modes_parked=None, bd_modes_rated=None, bd_mass_kg=None,
-    # earlier campaign (logs/check/bd_static/iea22/bdn22-LC*.json, p60, s 1.1e-4; not tracked by git): provisional
-    bd_static_nominal={"LC1": -3.722958817090909, "LC2": 94.04066103636363, "LC3": 39.50912928727273, "LC4": 11.755595915454546},
-    xlsx_mass_kg=None, sonata=None, s2_factors=None,
+    # T7: OpenFAST v5 BeamDyn driver p60 on the official IEA-22 deck, scale 1e-4 of the IEA-15 nominal load (SLURM 11765004,
+    # logs/l3xm/iea22/N20/bd_deck/static/result.json); the scale 2e-4 agrees to <= 4.7e-5 (the deck is linear there)
+    bd_static_nominal={"LC1": -3.7229593726999997, "LC2": 94.040222466, "LC3": 39.508976042, "LC4": 11.755593587},
+    # T7: scaled_s2_loads(bd_static_nominal, blade_length_m)[lc]['factor']: each LC gives the IEA-15 BD-deck tip deflection / blade length
+    xlsx_mass_kg=None, sonata=None, s2_factors={"LC1": 0.705941383126845, "LC2": 1.0304063090489515, "LC3": 1.0275472991014813, "LC4": 0.9079733252945775},
     todo={
-        "bd_static_nominal": "provisional: read from the untracked logs/check/bd_static/iea22 campaign (s=1.1e-4, p60); re-measure with `l3xm_t2_run.py static --blade iea22 --variant deck` (T7)",
-        "s2_factors": "set by T7: scaled_s2_loads(bd_static_nominal, blade_length_m) once the deck response is re-measured; not computed here",
         "bd_modes_parked": "no BD deck modal run on IEA-22 yet (T8: `l3xm_t2_run.py modal --blade iea22 --variant deck`)",
         "bd_modes_rated": "BD rated modal fails (BD_CheckRotMat) on IEA-15; not attempted on IEA-22",
         "bd_mass_kg": "computed at run time from the deck (`l3xm_t2_run.py prep`); no recorded constant",
@@ -287,7 +287,9 @@ IEA22 = Blade(
     notes={
         "blade_length_m": "yaml reference_axis z extent 137.8 m; ElastoDyn TipRad 142 - HubRad 4.2 agrees",
         "hub_radius_m": "yaml hub.diameter / 2 = ElastoDyn HubRad 4.2",
-        "rated_rpm": "yaml control.rated_rotor_speed (rpm); the ElastoDyn deck RotSpeed 3.0 is only an initial value",
+        "rated_rpm": "yaml control.rated_rotor_speed (rpm); the ElastoDyn deck RotSpeed 3.0 is only an initial value (no rated speed in the six OpenFAST files, no ServoDyn file); cross-check (T7): 7.0611 rpm x TipRad 142 m = 105.0005 m/s = yaml control.max_allowable_blade_tip_speed 105.0",
+        "bd_static_nominal": "T7 re-measurement (SLURM 11765004, deck as is, p60, scale 1e-4 of the nominal load); the earlier untracked campaign (s 1.1e-4) agrees to <= 4.7e-6",
+        "s2_factors": "T7: scaled_s2_loads(bd_static_nominal, 137.8 m) against the IEA-15 deck responses and 117 m (target fractions 0.01907 / 0.7032 / 0.2946 / 0.07746 of the length); loads = nominal x factor: 6.925 m/s^2, 1.0304 MN, 1.0275 MN, 4.540 kN/m",
         "bd_modal_case": "no ready-made OpenFAST BeamDyn modal case: built from the decks by l3xm_t2_run.build_modal_case (layout of the IEA-15 bp20_0 v5 files); not run on IEA-22 yet",
         "ed_case": "tests/IEA22MW/of_ed_modal/ed_0 from tools/of_ed_modal_iea22.py (IEA-15 v5 layout, IEA-22 values merged)",
     },

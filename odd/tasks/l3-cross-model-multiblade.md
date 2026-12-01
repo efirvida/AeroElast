@@ -41,7 +41,7 @@ Extends the L3 v2 closure (odd/tasks/l3-v2-closure.md L134) from "shell vs BeamD
 | T4 | S1 d, S2 | inline: IEA-15 cross-model table (docs) incl. L5 one-way rows | done (L7) | |
 | T5 | S7 | inline: write the cross-blade consistency criterion | done (L9, user-approved) | |
 | T6 | S3 | worker: blade-parametrized harness (yaml, decks, loads, rpm, band); IEA-15 numbers unchanged | done (L10) | |
-| T7 | S4, S5 | worker: IEA-22 mesh convergence N15/N20/N30 + scaled S-2 loads | pending | |
+| T7 | S4, S5 | worker: IEA-22 mesh convergence N15/N20/N30 + scaled S-2 loads | done (L13) | see L13 |
 | T8 | S3 | workers: IEA-22 full set (shell, CCX, BD deck, ED, SONATA x2) + table | pending | |
 | T9 | S6 | worker: IEA-3.4 inputs (pinned download, SONATA on windIO 2.1.1) | done (L11); IEA-3.4 TE-width finding open for T10 | |
 | T10 | S3, S4, S5 | workers: IEA-3.4 convergence + full set + table | pending | |
@@ -142,3 +142,22 @@ Extends the L3 v2 closure (odd/tasks/l3-v2-closure.md L134) from "shell vs BeamD
   exists without checking yaml sha / resolution / variant; T8/T10 must key the cache or use fresh output dirs);
   R3-abs-paths-committed-harness (IEA-3.4 ed_0 case files carry absolute repo paths); R3-untested-modal-damping-skip (add a
   test for the v5 MODAL DAMPING branch); R3-tewidth-split-offset (suggestion).
+- L13 (2026-12-01, **T7**, parent, SLURM 11765004 (BD static), 11765019-24 (shell A/R N15/N20/N30), 11765026 (S-2 attribution);
+  `logs/l3xm/iea22/{convergence,labels,N15,N20,N30}/`, `tools/l3xm_t7_{report,labels,s2_attrib}.py`, `tools/l3xm_mesh_quality.py`)
+  Jobs ran on HEAD 96e1127f plus the then-uncommitted `tools/l3xm_blade.py` IEA-22 constants committed with this entry (the
+  sbatch `rev` field is empty: no git on compute nodes). Meshes chord-scaled gmsh AR 1, skin mid: N15 34067 nodes, N20 50075,
+  N30 98965, all pass the quality gate. **C2 (L9) passes on every quantity**: mass +0.158 / +0.091 %; parked and rated
+  1F/1E/2F/2E N15->N20 <= +0.293 % (N20->N30 <= +0.161 %, rated N30 measured after the first table, report regenerated);
+  S-2 LC1-LC4 tip N20->N30 <= 0.284 %; S-1 band means N20->N30 <= 0.353 % (principal and load-case); S-7 ratio -0.319 %.
+  Mode labels: 12 parked + 12 rated per N, classifier and dominant-direction check agree on all; MAC between meshes >= 0.9957.
+  S5 loads: BD deck re-measured (v5 driver p60, scale 1e-4; scale 2e-4 within 4.7e-5, linear), s2_factors = each LC gives the
+  IEA-15 BD-deck tip deflection / length: LC1 0.7059 (6.925 m/s^2), LC2 1.0304 (1.0304 MN), LC3 1.0275 (1.0275 MN), LC4
+  0.9080 (4.540 kN/m). Rated rpm 7.0611 (yaml; 7.0611 rpm x TipRad 142 m = 105.0 m/s = yaml max tip speed).
+  **Finding (reported, no band touched)**: shell N20 vs BD deck at the scaled loads LC1 +3.45, **LC2 +17.24**, LC3 +4.52,
+  LC4 +2.42 % (N30: +3.19 / +17.04 / +4.40 / +2.13). Euler-Bernoulli attribution at N20 (same loads, EI(z) of each model):
+  shell-EI vs deck-EI beam LC2 +9.01 %, LC3 +9.06 %; the shell FE is 8.6 % more flexible than its own EI beam in LC2 while the
+  deck EI beam is within 1 % of the BD driver (LC3 EI beam vs BD driver -16.4 %: the edge case is not EI-only, coupling).
+  So about half of LC2 is the shell's lower flap EI in the attributed band and half is a shell flexibility beyond beam
+  bending (shear / coupling / section deformation, not yet separated). Not the IEA-15 17 % (that was LC3 vs BD+SONATA, L5):
+  which LC carries the large gap differs between blades; T8 (SONATA, CCX) and T11 must explain it. Also open for T8/T11:
+  S-7 ratio 1.18 and S-1 GJ band mean -5.4 % (shell vs deck). Harness tests: `tools/tests/test_l3xm_blade.py` 55 passed.

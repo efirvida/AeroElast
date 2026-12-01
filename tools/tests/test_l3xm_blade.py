@@ -19,7 +19,7 @@ import l3xm_blade as B  # noqa: E402
 
 BLADES = ("iea15", "iea22", "iea34")
 MODULES = ("l3xm_blade", "l3xm_t3_common", "l3xm_t3_shell", "l3xm_t3_ccx", "l3xm_t3_report", "l3xm_t3_rootcheck", "l3xm_t1_ed_lc1", "l3xm_t1_ed_eb_check",
-           "l3xm_t2_run", "l3xm_mass", "l3xm_shell_s1", "l3xm_shell_s7")
+           "l3xm_t2_run", "l3xm_mass", "l3xm_shell_s1", "l3xm_shell_s7", "l3xm_mesh_quality", "l3xm_t7_report", "l3xm_t7_labels", "l3xm_t7_s2_attrib")
 
 
 def _yaml(path):
@@ -81,8 +81,21 @@ def test_todo_value_raises_with_its_reason():
         B.IEA34.require("xlsx_mass_kg")
     assert B.IEA34.require("ed_case").name == "ed_0"     # supplied by T9 (pinned fa44294b, v5 conversion)
     with pytest.raises(B.MissingBladeInput, match="s2_factors is a TODO"):
-        B.IEA22.s2_load_specs()
+        B.IEA34.s2_load_specs()
     assert B.IEA22.require("bd_static_nominal")["LC1"] < 0.0
+
+
+def test_iea22_s2_factors_are_the_scaled_loads_of_its_measured_deck_response():
+    """T7: the stored factors are ``scaled_s2_loads`` of the stored deck response (nothing else), no TODO left for them, and the load specs build."""
+    out = B.scaled_s2_loads(B.IEA22.bd_static_nominal, B.IEA22.blade_length_m)
+    for lc in B.LCS:
+        assert B.IEA22.s2_factors[lc] == pytest.approx(out[lc]["factor"], rel=1e-14)
+        # the scaled load on the deck gives the IEA-15 fraction of the length, with the sign of the deck response
+        assert abs(out[lc]["expected_bd_tip_m"]) / B.IEA22.blade_length_m == pytest.approx(abs(B.IEA15.bd_static_nominal[lc]) / B.IEA15.blade_length_m, rel=1e-14)
+    assert "bd_static_nominal" not in B.IEA22.todo and "s2_factors" not in B.IEA22.todo
+    loads = B.IEA22.s2_load_specs()
+    assert loads["LC1"]["value"][1] == pytest.approx(-B.GRAVITY_MS2 * B.IEA22.s2_factors["LC1"])
+    assert loads["LC2"]["value"][1] == pytest.approx(B.TIP_FORCE_N * B.IEA22.s2_factors["LC2"])
 
 
 @pytest.mark.parametrize("key", ["iea22", "iea34"])
@@ -400,3 +413,45 @@ def test_t2_modal_primary_reproduces_the_recorded_iea15_case():
     rec = B.IEA15.bd_modal_case
     blade_path = rec.parent / "bd_blade.dat"
     assert T2.modal_bd_primary(primary, blade_path) == (rec / "bd.dat").read_text()
+
+
+# ------------------------------------------------------------------------------------------------ T7 pure helpers (convergence report, label check, EB attribution)
+def test_t7_eb_tip_matches_the_closed_forms_for_a_uniform_beam():
+    import numpy as np
+
+    import l3xm_t7_s2_attrib as A
+
+    z, length, ei, mu = np.array([0.0, 100.0]), 100.0, np.full(2, 2.0e9), np.full(2, 50.0)
+    assert A.eb_tip(z, ei, mu, length, "LC2", 1.0e3) == pytest.approx(1.0e3 * length**3 / (3 * 2.0e9), rel=1e-6)
+    assert A.eb_tip(z, ei, mu, length, "LC3", 1.0e3) == pytest.approx(1.0e3 * length**3 / (3 * 2.0e9), rel=1e-6)
+    assert A.eb_tip(z, ei, mu, length, "LC4", 10.0) == pytest.approx(10.0 * length**4 / (8 * 2.0e9), rel=1e-6)
+    assert A.eb_tip(z, ei, mu, length, "LC1", 9.81) == pytest.approx(9.81 * 50.0 * length**4 / (8 * 2.0e9), rel=1e-6)   # g m L^4 / (8 EI)
+    assert A.eb_tip(z, 2.0 * ei, mu, length, "LC2", 1.0e3) == pytest.approx(0.5 * A.eb_tip(z, ei, mu, length, "LC2", 1.0e3), rel=1e-12)
+
+
+def test_t7_convergence_change_is_signed_and_s1_values_are_deck_relative():
+    import l3xm_t7_report as R
+
+    assert R.change_pct("static", 100.0, 100.5) == pytest.approx(0.5)
+    assert R.change_pct("modal", 2.0, 1.98) == pytest.approx(-1.0)
+    assert R.change_pct("s1", -0.05, -0.04) == pytest.approx(100.0 * (0.96 / 0.95 - 1.0))   # change of the shell value, not of the error
+    assert R.change_pct("static", None, 1.0) is None
+    assert R.C2_LIMIT_PCT == 1.0
+
+
+def test_t7_label_check_reads_the_dominant_direction_and_matches_a_mode_with_itself():
+    import numpy as np
+
+    import l3xm_t7_labels as L
+
+    z = np.linspace(0.0, 100.0, 400)
+    coords = np.stack([np.zeros_like(z), np.zeros_like(z), z], axis=1)
+    shape = (z / 100.0) ** 2
+    flap, edge, diag = np.zeros((400, 3)), np.zeros((400, 3)), np.zeros((400, 3))
+    flap[:, 1], edge[:, 0], diag[:, 0], diag[:, 1] = shape, shape, shape, shape
+    prof, beam = L.profile(coords, np.stack([flap, edge, diag]), 20)
+    assert [L.direction(p)[1] for p in prof] == ["flap", "edge", "mixed"]
+    assert L.direction(prof[2])[0] == pytest.approx(0.5)
+    assert beam == pytest.approx([1.0, 1.0, 1.0], abs=3e-3)             # rigid sections: the bin means carry the whole translation (to the bin width)
+    mac = L.mac_matrix(prof, prof)
+    assert np.diag(mac) == pytest.approx([1.0, 1.0, 1.0]) and mac[0, 1] == pytest.approx(0.0, abs=1e-12)
