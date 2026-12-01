@@ -74,7 +74,7 @@ Extends the L3 v2 closure (odd/tasks/l3-v2-closure.md L134) from "shell vs BeamD
 | T14 | S10 | worker: rated 2E shell/CCX -1.317 % diagnosis on IEA-22 (K_SP / K_G variants) (L20) | done, cause narrowed (L21) | see L21 |
 | T15 | S12 | worker: mesher fails on a layer whose placeholder nd_arc contradicts its windIO width (L24) | done, verified (L25); native review consent declined (L26) | 03ed4f65, 8aba3125 |
 | T16 | S13 | worker: IEA-3.4 shell tip flap-EI deficit and shell-vs-CCX S-2 gap diagnosis (L31) | (a) done (L32); (b) cause found, 0.44 % remainder open (L33) | 245d5531, 13209281 |
-| T17 | S13 | worker: E3 plane-stress CalculiX LC1 on IEA-22 and IEA-15 N20, no production change (L34) | in progress | |
+| T17 | S13 | worker: E3 plane-stress CalculiX LC1 on IEA-22 and IEA-15 N20, no production change (L34) | done (L35) | ba230cf8 |
 
 ## Log
 
@@ -418,4 +418,13 @@ Extends the L3 v2 closure (odd/tasks/l3-v2-closure.md L134) from "shell vs BeamD
 - L34 (2026-12-01, user, answering "¿Qué hacemos con la referencia de CalculiX antes del veredicto entre palas (T11)?")
   "Medir primero en IEA-22/15 (Recomendado)" (option text: "Corro CalculiX con E3 de tensión plana en IEA-22 e IEA-15 (LC1,
   unos minutos cada una, sin cambiar nada de producción) y con eso decidimos."). T17 launched.
+- L35 (2026-12-01, parent; worker mx59yxfa-6-c26d, SLURM 11765912/21/34/44/55/57 dev, commit ba230cf8;
+  `logs/l3xm/{iea22,iea15}/t17/SUMMARY.md`) **T17**: CCX baseline rerun on the current N20 meshes (cache keys changed,
+  counts/sizing identical) is bit-identical to the stored CCX fields (max |d| 0.0 m), so one mesh configuration throughout.
+  shell/CCX base -> E3 x1e-3: IEA-22 LC1 +0.001 -> -0.068 %, LC2 +0.028 -> -0.337 %; IEA-15 LC1 +0.034 -> -0.003 %, LC2
+  -0.568 -> -0.761 %; IEA-3.4 LC1 +1.769 -> -0.441 % (L33). Under E3-soft every measured pair is within C1's 1 %, all with
+  CCX slightly stiffer. IEA-15/22 carry almost no nu ~ 0.49 material of structural weight (IEA-15 adhesive only; IEA-22
+  biax nu12 0.688 factor 1.19-1.29), IEA-3.4 has biax/paint/adhesive/balsa/foam nu 0.49 (factor 13). Not compensation:
+  the IEA-22/15 agreement does not need the 3D law. Separate finding: root bands 0-0.2 L stay 0.3-3.4 % apart on both
+  blades in both states. LC3/LC4 and N30 not run. Open for the user: write plane-stress-equivalent E3 in the CCX reference.
 
