@@ -79,7 +79,7 @@ Extends the L3 v2 closure (odd/tasks/l3-v2-closure.md L134) from "shell vs BeamD
 | T15 | S12 | worker: mesher fails on a layer whose placeholder nd_arc contradicts its windIO width (L24) | done, verified (L25); native review consent declined (L26) | 03ed4f65, 8aba3125 |
 | T16 | S13 | worker: IEA-3.4 shell tip flap-EI deficit and shell-vs-CCX S-2 gap diagnosis (L31) | (a) done (L32); (b) cause found, 0.44 % remainder open (L33) | 245d5531, 13209281 |
 | T17 | S13 | worker: E3 plane-stress CalculiX LC1 on IEA-22 and IEA-15 N20, no production change (L34) | done (L35) | ba230cf8 |
-| T18 | S14 | T18a worker: CCX writer plane-stress law + consumer map + tests; T18b worker: rerun CCX S-2 LC1-LC4 and parked/rated modes on IEA-15/22/3.4 N20, update the three doc sections (L36) | T18a in progress | |
+| T18 | S14 | T18a worker: CCX writer plane-stress law + consumer map + tests; T18b worker: rerun CCX S-2 LC1-LC4 and parked/rated modes on IEA-15/22/3.4 N20, update the three doc sections (L36) | T18a done (L38); T18b in progress | b573879d |
 
 ## Log
 
@@ -439,4 +439,12 @@ Extends the L3 v2 closure (odd/tasks/l3-v2-closure.md L134) from "shell vs BeamD
   ~25 tools) "Opción en el writer, solo L3 la usa (Recomendado)" (option text: "Agrego through_thickness='plane_stress'|'3d'
   al writer con default '3d' (nada más cambia) y la campaña entre modelos la pide explícita. Migrar paridades y runner queda
   para después, medido."). S14 scope: writer keyword, default '3d'; only the l3xm cross-model campaign opts in.
+- L38 (2026-12-01, parent; worker mx5c5abf-7-b555 / mx5cc8mp-8-3d2r, commit b573879d) **T18a**: `write_ccx_mesh(...,
+  through_thickness="3d"|"plane_stress")`, default "3d" byte-identical (golden SHA-256, five fixtures); "plane_stress"
+  scales E3 by 1e-3 in all four E3-writing branches, nu13/nu23 unchanged; `l3xm_t3_common.deck_prefix` defaults to
+  "plane_stress", `l3xm_t16b_variants` base pinned to "3d"; writer plane_stress cards = t16b e3_soft rewrite byte for byte.
+  Consumer map: runner.py:349 export, ~20 tests, ~25 tools (none moved: default unchanged). check.sh full --only (6 files)
+  82 passed; quick 75 passed 1 xfailed. Native review (risk, reliability; escalated item 3) approved, lineage
+  review-15b573670d46c0e7 burned; advisory: other `deck_prefix` callers (l3xm_t3_ccx, l3xm_t16_ccx_gap) now get plane
+  stress silently — intended for the T18b rerun; t16_ccx_gap compares plies without E3. T18b launched.
 
