@@ -112,6 +112,18 @@ def ritz_modes(path, length, n=20001):
             'work_J': float(0.5 * force @ q)}
 
 
+def ed_flex_length(ed_dat):
+    """ElastoDyn's flexible blade length BldFlexL = TipRad - HubRad [m] of an ElastoDyn main file (the length the BlFract of the blade file is mapped onto)."""
+    text = Path(ed_dat).read_text()
+    val = {}
+    for key in ('TipRad', 'HubRad'):
+        mt = re.search(rf'^[ \t]*(\S+)[ \t]+{key}[ \t]', text, flags=re.M)
+        if mt is None:
+            raise ValueError(f'{key} not found in {ed_dat}')
+        val[key] = float(mt[1])
+    return val['TipRad'] - val['HubRad']
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     B.add_blade_args(ap)
@@ -128,8 +140,18 @@ def main(argv=None):
     print(f'{run.blade.key} ElastoDyn polynomial modes as a Ritz basis: tip u_x {ritz["tip_ux_m"]:.4f} m, parked 1F/1E/2F '
           f'{ritz["freqs_hz"]["1F"]:.4f} / {ritz["freqs_hz"]["1E"]:.4f} / {ritz["freqs_hz"]["2F"]:.4f} Hz')
     out = run.make('ed_lc1')
-    (out / 'eb_check.json').write_text(json.dumps({'blade': run.blade.key, 'chord_divisions': run.n, 'ed_blade': str(path), 'length_m': length,
-                                                   'gravity_ms2': G, 'tip_ux_m': u, **info, 'ritz': ritz}, indent=1) + '\n')
+    rec = {'blade': run.blade.key, 'chord_divisions': run.n, 'ed_blade': str(path), 'length_m': length,
+           'gravity_ms2': G, 'tip_ux_m': u, **info, 'ritz': ritz}
+    if run.blade.ed_case is not None:
+        # ElastoDyn maps the blade file onto BldFlexL = TipRad - HubRad, which is the yaml length for IEA-15 / IEA-22 and 0.09 m shorter on IEA-3.4
+        # (precone); the same two readings at that length, next to the ones above (which keep the yaml length)
+        flex = ed_flex_length(run.blade.ed_case / 'ed.dat')
+        u_f, info_f = tip_ux(path, flex)
+        rec['ed_flex_length_m'] = flex
+        rec['at_ed_flex_length'] = {'tip_ux_m': u_f, **info_f, 'ritz': ritz_modes(path, flex)}
+        print(f'{run.blade.key} at the ElastoDyn flexible length {flex:.4f} m (yaml length {length} m): EB tip {u_f:.4f} m, blade mass {info_f["mass"]:.1f} kg, '
+              f'Ritz tip {rec["at_ed_flex_length"]["ritz"]["tip_ux_m"]:.4f} m')
+    (out / 'eb_check.json').write_text(json.dumps(rec, indent=1) + '\n')
     B.print_todos(run.blade)
 
 

@@ -280,9 +280,16 @@ def compare(run, shell_root=None):
     rows = {'LC1 tip [m]': {'ed': scaled, 'ed_linear_scaled': ed_res * f, 'eb_ed_data_scaled': eb['tip_ux_m'] * f, 'ritz_ed_modes_scaled': eb['ritz']['tip_ux_m'] * f, 'shell': shell_tip, 'bd': bd}}
     for fam, hz in ed_modes['families'].items():
         rows[f'parked {fam} [Hz]'] = {'ed': hz, 'shell': shell_modal['cases']['parked']['families'][fam], 'bd': (blade.bd_modes_parked or {}).get(fam)}
+    flex = eb.get('at_ed_flex_length')      # the same readings at BldFlexL = TipRad - HubRad (eb_check.json of T10c on; absent in older files)
+    if flex is not None:
+        rows['LC1 tip [m]'].update({'eb_ed_data_flex_length_scaled': flex['tip_ux_m'] * f, 'ritz_ed_modes_flex_length_scaled': flex['ritz']['tip_ux_m'] * f})
     for fam, hz in eb['ritz']['freqs_hz'].items():
         rows[f'parked {fam} [Hz]']['ritz_ed_modes'] = hz
+        if flex is not None:
+            rows[f'parked {fam} [Hz]']['ritz_ed_modes_flex_length'] = flex['ritz']['freqs_hz'][fam]
     rows['blade mass [kg]'] = {'ed': eb['mass'], 'shell': shell_modal['mass_kg'], 'bd': blade.bd_mass_kg}
+    if flex is not None:
+        rows['blade mass [kg]']['ed_flex_length'] = flex['mass']
     for r in rows.values():
         r['ed_vs_shell_pct'], r['ed_vs_bd_pct'], r['shell_vs_bd_pct'] = pct(r['ed'], r['shell']), pct(r['ed'], r['bd']), pct(r['shell'], r['bd'])
     res = {'blade': blade.key, 'chord_divisions': run.n, 'shell_mesh': shell_s2['mesh'], 'shell_jobs': [shell_s2['jobid'], shell_modal['cases']['parked']['jobid']],

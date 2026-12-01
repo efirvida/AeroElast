@@ -57,7 +57,7 @@ def test_modes_build_copies_the_harness_and_leaves_the_repository_case(tmp_path)
     assert {f.name: hashlib.sha256(f.read_bytes()).hexdigest() for f in template.iterdir() if f.is_file()} == before
 
 
-@pytest.mark.parametrize("key", ["iea15", "iea22"])
+@pytest.mark.parametrize("key", ["iea15", "iea22", "iea34"])
 def test_parked_harness_guard_accepts_the_shipped_cases(key):
     blade = B.get_blade(key)
     T1.check_parked_harness((blade.ed_case / "case.fst").read_text(), (blade.ed_case / "ed.dat").read_text())
@@ -158,3 +158,65 @@ def test_ed_mode_shape_coefficients_and_ritz_reproduce_the_uniform_beam(tmp_path
     with pytest.raises(ValueError, match="BldFl1Sh"):
         (tmp_path / "x.dat").write_text("nothing\n")
         EB.read_mode_shapes(tmp_path / "x.dat")
+
+
+def test_iea34_scaled_g_deck_and_modal_copy(tmp_path):
+    """T10c: the IEA-3.4 ElastoDyn harness (v5 layout, PreCone -3 / ShftTilt -5 in the shipped file) builds the same decks as IEA-22: scaled gravity
+    9.81 x 1.176699 = 11.543 m/s^2 (L25), tilt 90, cone 0, the shipped case read only."""
+    template = B.IEA34.ed_case
+    before = {f.name: hashlib.sha256(f.read_bytes()).hexdigest() for f in template.iterdir() if f.is_file()}
+    run = B.Run(B.IEA34, 20, tmp_path)
+    T1.build_scaled_g(run)
+    T1.build_modes(run)
+    d = run.dir(T1.SCALED_CHANNEL) / "ed_lc1_scaled_g"
+    assert float(_param((d / "case.fst").read_text(), "Gravity")[0]) == pytest.approx(11.543, abs=5e-4)
+    ed = (d / "ed.dat").read_text()
+    assert float(_param(ed, "ShftTilt")[0]) == 90.0 and [float(v) for v in (_param(ed, f"PreCone({i})")[0] for i in (1, 2, 3))] == [0.0] * 3
+    assert (run.dir(T1.MODAL_CHANNEL) / "ed.dat").read_text() == (template / "ed.dat").read_text()
+    assert {f.name: hashlib.sha256(f.read_bytes()).hexdigest() for f in template.iterdir() if f.is_file()} == before
+
+
+def test_ed_flex_length_is_tiprad_minus_hubrad():
+    """ElastoDyn maps the blade file onto BldFlexL = TipRad - HubRad: equal to the yaml blade length on IEA-15 / IEA-22 (so the extra eb_check readings
+    repeat the main ones there), 0.0915 m shorter on IEA-3.4 (precone)."""
+    import l3xm_t1_ed_eb_check as EB
+
+    for blade in (B.IEA15, B.IEA22):
+        assert EB.ed_flex_length(blade.ed_case / "ed.dat") == pytest.approx(blade.blade_length_m, abs=1e-9)
+    flex = EB.ed_flex_length(B.IEA34.ed_case / "ed.dat")
+    assert flex == pytest.approx(62.9085211, abs=1e-6) and flex < B.IEA34.blade_length_m
+
+
+def test_eb_check_flex_length_block_repeats_the_main_readings_on_iea22(tmp_path):
+    """PRESERVE: on IEA-22 the new ``at_ed_flex_length`` block equals the existing keys, which keep the yaml length."""
+    import l3xm_t1_ed_eb_check as EB
+
+    EB.main(["--blade", "iea22", "--chord-divisions", "20", "--out-root", str(tmp_path)])
+    rec = json.loads((tmp_path / "iea22/N20/ed_lc1/eb_check.json").read_text())
+    flex = rec["at_ed_flex_length"]
+    assert rec["length_m"] == B.IEA22.blade_length_m and rec["ed_flex_length_m"] == pytest.approx(rec["length_m"], abs=1e-9)
+    assert flex["tip_ux_m"] == pytest.approx(rec["tip_ux_m"], rel=1e-9) and flex["mass"] == pytest.approx(rec["mass"], rel=1e-9)
+    assert flex["ritz"]["tip_ux_m"] == pytest.approx(rec["ritz"]["tip_ux_m"], rel=1e-9)
+
+
+def test_compare_carries_the_flex_length_readings_when_eb_check_has_them(tmp_path):
+    blade = dataclasses.replace(B.IEA22, bd_modes_parked=None, bd_mass_kg=None)
+    run = B.Run(blade, 20, tmp_path / "ed")
+    shell_root = tmp_path / "shell"
+
+    def put(path, obj):
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(obj))
+    f = blade.s2_factors["LC1"]
+    put(run.dir("ed_lc1") / "results.json", {"cases": {"ed_lc1_official": {"TipDxb1_final_m": -1.0}}})
+    put(run.dir(T1.SCALED_CHANNEL) / "results.json", {"cases": {"ed_lc1_scaled_g": {"TipDxb1_final_m": -1.0 * f}}})
+    put(run.dir("ed_lc1") / "eb_check.json", {"tip_ux_m": -1.0, "mass": 80000.0, "ritz": {"tip_ux_m": -1.0, "freqs_hz": {"1F": 0.41, "1E": 0.56, "2F": 3.4}},
+                                                "at_ed_flex_length": {"tip_ux_m": -0.9, "mass": 79000.0, "ritz": {"tip_ux_m": -0.8, "freqs_hz": {"1F": 0.42, "1E": 0.57, "2F": 3.5}}}})
+    put(run.dir(T1.MODAL_CHANNEL) / "modes_summary.json", {"families": {"1F": 0.4, "1E": 0.55, "2F": 1.2}})
+    put(B.Run(blade, 20, shell_root).dir("s2_shell") / "result.json", {"mesh": "synthetic", "jobid": "1", "cases": {"LC1": {"test": {"ring": [0.0, -1.0, 0.0]}}}})
+    put(B.Run(blade, 20, shell_root).dir("modal_shell") / "result.json", {"mass_kg": 100000.0, "cases": {"parked": {"jobid": "2", "families": {"1F": 0.38, "1E": 0.5, "2F": 1.0}}}})
+    T1.compare(run, shell_root)
+    rows = json.loads((run.dir("ed_lc1") / "compare.json").read_text())["rows"]
+    assert rows["LC1 tip [m]"]["eb_ed_data_flex_length_scaled"] == pytest.approx(-0.9 * f)
+    assert rows["LC1 tip [m]"]["ritz_ed_modes_flex_length_scaled"] == pytest.approx(-0.8 * f)
+    assert rows["parked 2F [Hz]"]["ritz_ed_modes_flex_length"] == 3.5 and rows["blade mass [kg]"]["ed_flex_length"] == 79000.0
