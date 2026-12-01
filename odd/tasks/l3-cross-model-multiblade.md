@@ -365,9 +365,13 @@ Extends the L3 v2 closure (odd/tasks/l3-v2-closure.md L134) from "shell vs BeamD
   is the shell's. Shell mass per band vs SONATA -1.1..+4.0 % (no missing layer); cause (placement, section distortion,
   extraction at the vanishing tip) untested, mesher unchanged. The -10 % BD residual is ~half the EB grid (shell stations
   end 0.47 m short) and ~half BD over its own EB. **C1 fails on S-2**: shell vs CCX LC1 +1.77, LC3 +1.52, LC4 +1.30, LC2
-  +0.52 % (field 2.2-2.9 %; IEA-22 <= 0.088 %), cause not diagnosed. C2 fails on torsion only. C3 fails LC2; LC3 +5.94 /
+  +0.52 % (field 2.2-2.9 %; IEA-22 tip <= 0.088 %, field <= 0.71 %), cause not diagnosed. C2 fails on torsion only. C3 fails LC2; LC3 +5.94 /
   +2.23 passes via SON-w; LC1 +7.33 / +8.65 and LC4 +4.35 / +4.32 % shell softer than SONATA (opposite sign to IEA-15/22).
   C4 out on 8/9: all four parked modes below (-2.1..-5.6 %), LC1-LC4 above; mass inside. Log-vs-file: L25 "0.54-0.81 at
   z 2.7-11.4 m" reads 0.84 / 0.91 at z 8.6 / 9.9 m in the file. Stale: `tools/l3xm_blade.py` IEA-3.4 todo strings.
   Assess medium, review not due.
 
+- L30 (2026-12-01, parent) Native review of b8dff553..35867656 (T10d; lenses readability, reliability): approved and
+  acknowledged (lineage review-a2204dfe25b7390e, authority burned). Non-blocking findings applied: L29 mixed IEA-22 metrics
+  (now tip <= 0.088 %, field <= 0.71 %, as in the doc); t13 `--mass-profile` + `--reuse-shell` is now an argparse error
+  (test added, 4128de67). Left as suggestion: move the mass-profile branch out of main().
