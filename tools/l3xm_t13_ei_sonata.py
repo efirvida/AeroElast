@@ -282,6 +282,8 @@ def main(argv=None):
     ap.add_argument("--mass-profile", action="store_true", help="only: write ei_sonata/mass_profile.json (shell / deck / SONATA mass per span band) from compute_s1; "
                     "result.json and table.md are not touched")
     a = ap.parse_args(argv)
+    if a.mass_profile and a.reuse_shell:
+        ap.error("--mass-profile cannot be combined with --reuse-shell (the mass profile always re-runs the shell; it is not stored in result.json)")
     run = B.Run.from_args(a)
     blade = run.blade
     if blade.key not in SONATA_BLADES:

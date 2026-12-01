@@ -273,3 +273,12 @@ def test_mass_profile_flag_writes_only_mass_profile_json(tmp_path, monkeypatch):
     assert d["mesh"] == "mesh-id" and set(d["mass_per_length"]) == {"shell", "deck", "adh", "noadh"}
     assert all(r["first_over"][v] == pytest.approx(2.0) for r in d["bands"] if r["covered_m"] > 0 for v in ("deck", "adh", "noadh"))
     assert d["blade_length_m"] == 63.0 and d["z_first_m"] == 1.0 and d["z_last_m"] == 62.0
+
+
+def test_mass_profile_rejects_reuse_shell(tmp_path, capsys):
+    """``--mass-profile`` always re-runs the shell (the mass profile is not stored in result.json), so combining it with ``--reuse-shell`` is an argparse error, not a silently ignored flag; nothing is written."""
+    with pytest.raises(SystemExit) as exc:
+        T.main(["--blade", "iea34", "--chord-divisions", "20", "--out-root", str(tmp_path), "--mass-profile", "--reuse-shell"])
+    assert exc.value.code == 2
+    assert "--mass-profile cannot be combined with --reuse-shell" in capsys.readouterr().err
+    assert not any(tmp_path.rglob("*.json"))
