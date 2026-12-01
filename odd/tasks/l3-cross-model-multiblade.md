@@ -74,6 +74,7 @@ Extends the L3 v2 closure (odd/tasks/l3-v2-closure.md L134) from "shell vs BeamD
 | T14 | S10 | worker: rated 2E shell/CCX -1.317 % diagnosis on IEA-22 (K_SP / K_G variants) (L20) | done, cause narrowed (L21) | see L21 |
 | T15 | S12 | worker: mesher fails on a layer whose placeholder nd_arc contradicts its windIO width (L24) | done, verified (L25); native review consent declined (L26) | 03ed4f65, 8aba3125 |
 | T16 | S13 | worker: IEA-3.4 shell tip flap-EI deficit and shell-vs-CCX S-2 gap diagnosis (L31) | (a) done (L32); (b) cause found, 0.44 % remainder open (L33) | 245d5531, 13209281 |
+| T17 | S13 | worker: E3 plane-stress CalculiX LC1 on IEA-22 and IEA-15 N20, no production change (L34) | in progress | |
 
 ## Log
 
@@ -414,4 +415,7 @@ Extends the L3 v2 closure (odd/tasks/l3-v2-closure.md L134) from "shell vs BeamD
   1.02-1.25 at z 57.6-59.5 m and 0.20-0.77 beyond; CLT/SON 0.471 at z 59.22 m; chord outliers 1.034 / 1.054). Open for the
   user: write E3 plane-stress-equivalent in the CCX reference deck (would change IEA-15/22 CCX references; first measure
   E3-soft CCX on IEA-22 / IEA-15).
+- L34 (2026-12-01, user, answering "¿Qué hacemos con la referencia de CalculiX antes del veredicto entre palas (T11)?")
+  "Medir primero en IEA-22/15 (Recomendado)" (option text: "Corro CalculiX con E3 de tensión plana en IEA-22 e IEA-15 (LC1,
+  unos minutos cada una, sin cambiar nada de producción) y con eso decidimos."). T17 launched.
 
