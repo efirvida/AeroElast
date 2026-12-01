@@ -19,7 +19,7 @@ import l3xm_blade as B  # noqa: E402
 
 BLADES = ("iea15", "iea22", "iea34")
 MODULES = ("l3xm_blade", "l3xm_t3_common", "l3xm_t3_shell", "l3xm_t3_ccx", "l3xm_t3_report", "l3xm_t3_rootcheck", "l3xm_t1_ed_lc1", "l3xm_t1_ed_eb_check",
-           "l3xm_t2_run", "l3xm_mass", "l3xm_shell_s1", "l3xm_shell_s7", "l3xm_mesh_quality", "l3xm_t7_report", "l3xm_t7_labels", "l3xm_t7_s2_attrib", "l3xm_t12_lc2_profile", "l3xm_t13_ei_sonata", "l3xm_t14_rated2e")
+           "l3xm_t2_run", "l3xm_mass", "l3xm_shell_s1", "l3xm_shell_s7", "l3xm_mesh_quality", "l3xm_t7_report", "l3xm_t7_labels", "l3xm_t7_s2_attrib", "l3xm_t12_lc2_profile", "l3xm_t13_ei_sonata", "l3xm_t14_rated2e", "l3xm_t10a_tewidth_gate")
 
 
 def _yaml(path):

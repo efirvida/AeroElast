@@ -55,7 +55,7 @@ Extends the L3 v2 closure (odd/tasks/l3-v2-closure.md L134) from "shell vs BeamD
 | T7 | S4, S5 | worker: IEA-22 mesh convergence N15/N20/N30 + scaled S-2 loads | done (L13) | 88d7b5ef |
 | T8 | S3 | workers (L14 split): T8a BeamDyn deck + SONATA x2; T8b CalculiX N20; T8c ElastoDyn; T8d parent table | done (L15, L18, L19) | 274e152f, 2d11ff9f, c05fdc75, T8d see L19 |
 | T9 | S6 | worker: IEA-3.4 inputs (pinned download, SONATA on windIO 2.1.1) | done (L11); IEA-3.4 TE-width finding open for T10 | |
-| T10 | S3, S4, S5 | workers (L22 split): T10a TE-width gate (mesher reading + shell mass vs deck); T10b convergence N15/N20/N30 + s2_factors; T10c full set (BD deck, SONATA x2, CCX N20, ED); T10d table | T10a in progress (L22) | |
+| T10 | S3, S4, S5 | workers (L22 split): T10a TE-width gate (mesher reading + shell mass vs deck); T10b convergence N15/N20/N30 + s2_factors; T10c full set (BD deck, SONATA x2, CCX N20, ED); T10d table | T10a done (L23); T10b waits for the user yaml choice | |
 | T11 | S7 | inline: cross-blade consistency verdict | pending | |
 | T12 | S8 | worker: LC2 shell-only flexibility, bending vs shear along the span, IEA-22 and IEA-15 (L16) | done (L17) | see L17 |
 | T13 | S9 | worker: shell EI vs SONATA EI per station + EB triangle, IEA-15 and IEA-22 (L20) | done (L21) | see L21 |
@@ -286,3 +286,16 @@ Extends the L3 v2 closure (odd/tasks/l3-v2-closure.md L134) from "shell vs BeamD
   + placeholder nd_arc arrays; SONATA fails on the official file; a derived yaml runs but its 6x6 at eta 0.55 differs from the
   deck by mass/length 1.34, EA 1.26, K44 1.20, K55 1.14, GJ 1.07). If the official file cannot be meshed faithfully, which
   yaml the IEA-3.4 numbers use is a user decision, asked before T10b.
+- L23 (2026-12-01, **T10a**, worker mx4tbvgm-9-odmm, `tools/l3xm_t10a_tewidth_gate.py`, `logs/l3xm/iea34/t10a/`, login
+  node, no SLURM) **Our shell mesher ignores windIO `width` / `defines`**: only explicit nd_arc arrays are read
+  (`src/aeroelast/models/blade/windio.py:3, 56-80`; `width` reaches only the legacy NuMAD keypoints,
+  `yaml_to_blade.py:751-766`). On the official IEA-3.4 yaml the placeholder arrays (PS start = alias of a 0.0
+  fibre-orientation grid, SS end [1, 1]) make both TE reinforcements span the whole perimeter, silently (no error).
+  windIO 2.1.1 schema: `width` is metres of anchor arc (`turbine_schema.yaml:373-386`), confirmed by the yaml's own LE and
+  spar-cap anchors ((end-start) x perimeter / width = 0.999-1.007). Shell N20 mass (deck 14 424.0 kg, ED file 14 576.9 kg):
+  official as read 20 671.6 kg (+43.3 %); T9 derived (0.4 taken as nd) 18 143.5 kg (+25.8 %); width honoured as 0.4 m of arc
+  about the TE (`width_m`) 14 250.6 kg (-1.20 % deck, -2.24 % ED; bands eta 0.1-0.8 -6.8..+3.7 %). Mesh identities: official
+  29815 nodes (cache 83858b2d), derived 30129 (b9d1108f), width_m 29426 (bd2cac2d). T9's SONATA 6x6 mismatch (mass 1.34, EA
+  1.26 at eta 0.55) is consistent with the same nd misreading (not re-run). The yaml reading for IEA-3.4 is a user decision
+  (L22). Possible mesher change (honour `width`, or fail on placeholder arcs that conflict with it) not made: user's call;
+  IEA-15/IEA-22 use explicit arrays (unaffected by this path; IEA-15 arrays wider than its declared width is a known finding).
