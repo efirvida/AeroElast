@@ -89,6 +89,11 @@ Extends the L3 v2 closure (odd/tasks/l3-v2-closure.md L134) from "shell vs BeamD
   IEA-3.4 shell torsion (S-1 GJ, S-7 ratio, the "mixed" torsion-family modes) does not converge N15/N20/N30 while the
   compared quantities do, whether the cause (mesh region, TE, element quality, extraction) can also affect the compared
   quantities, and whether a mesh on which torsion converges changes any IEA-3.4 number. Diagnosis only.
+- S21 (L53) Independent model-form arbiter for the IEA-3.4 root, user option "Árbitro sólido 3D de la raíz
+  (Recomendado)": "Modelo de sólidos en CalculiX (C3D20R por capas) de la raíz 0-14 m con la misma geometría y laminado.
+  Si coincide con la cáscara, la distorsión de sección es física real y las vigas son las que fallan ahí. Si coincide con
+  las vigas, el problema está en la cáscara. Es la única prueba que separa las dos lecturas." Diagnosis only; the solid
+  model's own convergence (through-thickness and in-plane) is demonstrated before any comparison (rule 9).
 
 ## Tasks
 
@@ -118,6 +123,7 @@ Extends the L3 v2 closure (odd/tasks/l3-v2-closure.md L134) from "shell vs BeamD
 | T22 | S18 | worker: IEA-3.4 root 0-0.2 L FE-vs-CLT flap deficit, candidate by candidate on hand-built geometries | done (L47); 12-14 % remainder open | 61567a34 |
 | T23 | S20 | worker: IEA-3.4 torsion mesh non-convergence, cause and bearing | done (L51) | a167cad0 |
 | T24 | S19 | worker: LC2 review on IEA-22 and IEA-3.4, consistent references | done (L51); C3 reference choice open | 5a009bea, a167cad0 (doc) |
+| T25 | S21 | worker: CalculiX layered-solid arbiter of the IEA-3.4 root 0-14 m vs shell vs CLT/beam | in progress | |
 
 ## Log
 
@@ -601,3 +607,7 @@ Extends the L3 v2 closure (odd/tasks/l3-v2-closure.md L134) from "shell vs BeamD
   some measured values (p80/p100, node counts, extents); R3-004 profile table pairs blades by index, and the "as-written
   solve matches the stored S-2 field to 0.0 m over all nodes" claim is checked only on the scalar ring-tip control.
   T23 tools not natively reviewed (no risk signal of their own).
+- L53 (2026-12-02, user) "me preocupan todavia todos los errores por encima del 10% q me muestras en la pala 3.4mw". Parent
+  answer: every >10 % IEA-3.4 figure is shell vs beam (aeroelast vs CalculiX <= 0.87 % everywhere); the open question is
+  which model form represents the root and tip. Options offered: solid arbiter / root input check / >10 % table. User
+  chose "Árbitro sólido 3D de la raíz (Recomendado)" -> S21, T25.
