@@ -21,6 +21,7 @@ cards), fields/modes in ``$SCRATCH/tmp/l3xm/<blade>/N<N>/`` (outside the repo).
 from __future__ import annotations
 
 import argparse
+import inspect
 import json
 import os
 import re
@@ -110,15 +111,46 @@ def channel_for(mode: str, cases, rpm, rated_rpm):
     return "modal_ccx_rated" if rpm == rated_rpm else f"modal_ccx_rpm{rpm:g}"
 
 
-def check_expected_mesh(ident: str, ref_json) -> str:
-    """Stop unless the mesh this run built has the identity line recorded in ``ref_json`` (a shell ``result.json``): the CalculiX numbers are
-    only comparable to results measured on the same mesh configuration (AGENTS.md rule 9).  Returns the line."""
+_CACHE_TOKEN = re.compile(r"cache=[0-9a-f?]+")
+
+
+def _raw_mesh_arrays_equal(key_a: str, key_b: str, cache_dir) -> None:
+    """Stop unless the raw-mesh cache entries of the two cache-key prefixes exist and hold identical arrays (every array of the ``.npz``)."""
+    if cache_dir is None:
+        from tests.support.v2_blade import cache_dir as _cache_dir
+
+        cache_dir = _cache_dir()
+    paths = []
+    for key in (key_a, key_b):
+        hits = sorted(Path(cache_dir).glob(f"v2blade-{key}*.npz"))
+        if len(hits) != 1:
+            raise SystemExit(f"cannot verify the raw mesh: {len(hits)} cache entries v2blade-{key}*.npz in {cache_dir}")
+        paths.append(hits[0])
+    with np.load(paths[0], allow_pickle=False) as za, np.load(paths[1], allow_pickle=False) as zb:
+        if sorted(za.files) != sorted(zb.files):
+            raise SystemExit(f"raw mesh arrays differ: {paths[0].name} has {sorted(za.files)}, {paths[1].name} has {sorted(zb.files)}")
+        bad = [k for k in za.files if not np.array_equal(za[k], zb[k])]
+    if bad:
+        raise SystemExit(f"raw mesh arrays differ between {paths[0].name} and {paths[1].name}: {bad}")
+
+
+def check_expected_mesh(ident: str, ref_json, cache_dir=None) -> str:
+    """Stop unless the mesh this run built is the mesh recorded in ``ref_json`` (a shell ``result.json``): the CalculiX numbers are
+    only comparable to results measured on the same mesh configuration (AGENTS.md rule 9).  Returns the line.
+
+    The identity line carries the cache key, which moves when the mesher sources change (T15) without the mesh changing (T17).  A line
+    that differs ONLY in the ``cache=`` token is accepted when the raw-mesh cache entries of both keys hold identical arrays; every other
+    difference, a missing cache entry or a differing array stops the run."""
     want = json.loads(Path(ref_json).read_text()).get("mesh")
     if not want:
         raise SystemExit(f"{ref_json} has no 'mesh' field to compare the mesh identity with")
-    if ident != want:
-        raise SystemExit(f"mesh identity differs from {ref_json}:\n  built    {ident}\n  recorded {want}")
-    return ident
+    if ident == want:
+        return ident
+    got_key, want_key = _CACHE_TOKEN.search(ident), _CACHE_TOKEN.search(want)
+    if got_key and want_key and _CACHE_TOKEN.sub("cache=", ident) == _CACHE_TOKEN.sub("cache=", want):
+        _raw_mesh_arrays_equal(want_key.group()[len("cache="):], got_key.group()[len("cache="):], cache_dir)
+        return ident
+    raise SystemExit(f"mesh identity differs from {ref_json}:\n  built    {ident}\n  recorded {want}")
 
 
 def build_parser():
@@ -151,7 +183,7 @@ def main(argv=None):
     stamp(f"{run.blade.key} mesh identity: {ident}")
     if args.expect_mesh:
         check_expected_mesh(ident, args.expect_mesh)
-        stamp(f"mesh identity equals the one recorded in {args.expect_mesh}")
+        stamp(f"mesh identity equals the one recorded in {args.expect_mesh} (same line, or only the cache key moved and the raw arrays are identical)")
     cnt = C.element_counts(mesh)
     stamp(f"elements {cnt}; ccx binary {ccx}")
     run.big(create=True)
@@ -172,6 +204,7 @@ def main(argv=None):
     doc = {"case": name, "blade": run.blade.key, "chord_divisions": run.n, "mesh": ident, "nodes": n, "elements": cnt, "ccx": ccx,
            "jobid": os.environ.get("SLURM_JOB_ID"), "omp": os.environ.get("OMP_NUM_THREADS"), "applied_resultant_N": applied,
            "root_corner_nodes": len(root_nodes), "tip_ring_nodes": int(len(C.tip_indices(mesh))),
+           "through_thickness": inspect.signature(C.deck_prefix).parameters["through_thickness"].default,
            "element": "S8R (quads) / S6 (triangles), *SHELL SECTION COMPOSITE per ply, same corner nodes as the shell"}
     if rpm is not None:
         doc["rpm"] = rpm

@@ -106,7 +106,8 @@ def main(argv=None):
     L += [f"mesh: `{mesh_line}`", ""]
     ref = cs or cp or cr
     if ref:
-        L += [f"CCX element: {ref['element']}; elements {ref['elements']}; ccx binary `{ref['ccx']}`", ""]
+        L += [f"CCX element: {ref['element']}; elements {ref['elements']}; ccx binary `{ref['ccx']}`", "",
+              f"CCX through-thickness law of the deck writer: `{ref.get('through_thickness', '3d (field absent: a run before the writer option, commit b573879d)')}`", ""]
 
     # ----------------------------------------------------------------------------------------- modes
     for title, key, ccx, extra, ccx_npz in (

@@ -8,6 +8,7 @@ import json
 import sys
 from pathlib import Path
 
+import numpy as np
 import pytest
 
 TOOLS = Path(__file__).resolve().parents[1]
@@ -52,6 +53,76 @@ def test_expect_mesh_option_is_optional():
     p = X.build_parser()
     assert p.parse_args(["static"]).expect_mesh is None
     assert p.parse_args(["--expect-mesh", "x.json", "modal", "0"]).expect_mesh == "x.json"
+
+
+# ------------------------------------------------------------------------------------------------ mesh identity: same raw mesh under another cache key (T18b)
+OLD_KEY, NEW_KEY = "eceb7ebfac77d90c", "968177c1813ac8c5"
+
+
+def _write_cache(cache_dir: Path, key: str, nodes):
+    cache_dir.mkdir(parents=True, exist_ok=True)
+    np.savez(cache_dir / f"v2blade-{key}0000000000.npz", nodes=np.asarray(nodes, float), elements=np.arange(8).reshape(2, 4))
+
+
+def _ident(key: str) -> str:
+    return MESH.replace("eceb7ebfac77d90c", key)
+
+
+def test_expect_mesh_accepts_a_new_cache_key_with_identical_arrays(tmp_path):
+    """T18b: the mesher sources changed after the shell runs (cache key moved), the raw mesh did not: accepted, said so."""
+    import l3xm_t3_ccx as X
+
+    ref = tmp_path / "result.json"
+    ref.write_text(json.dumps({"mesh": _ident(OLD_KEY)}))
+    cache = tmp_path / "cache"
+    _write_cache(cache, OLD_KEY, [[0, 0, 0], [1, 0, 0]])
+    _write_cache(cache, NEW_KEY, [[0, 0, 0], [1, 0, 0]])
+    assert X.check_expected_mesh(_ident(NEW_KEY), ref, cache_dir=cache) == _ident(NEW_KEY)
+
+
+def test_expect_mesh_rejects_a_new_cache_key_with_different_arrays(tmp_path):
+    import l3xm_t3_ccx as X
+
+    ref = tmp_path / "result.json"
+    ref.write_text(json.dumps({"mesh": _ident(OLD_KEY)}))
+    cache = tmp_path / "cache"
+    _write_cache(cache, OLD_KEY, [[0, 0, 0], [1, 0, 0]])
+    _write_cache(cache, NEW_KEY, [[0, 0, 0], [1, 0, 1e-9]])
+    with pytest.raises(SystemExit, match="raw mesh arrays differ"):
+        X.check_expected_mesh(_ident(NEW_KEY), ref, cache_dir=cache)
+
+
+def test_expect_mesh_rejects_a_new_cache_key_when_the_recorded_cache_is_missing(tmp_path):
+    import l3xm_t3_ccx as X
+
+    ref = tmp_path / "result.json"
+    ref.write_text(json.dumps({"mesh": _ident(OLD_KEY)}))
+    cache = tmp_path / "cache"
+    _write_cache(cache, NEW_KEY, [[0, 0, 0], [1, 0, 0]])
+    with pytest.raises(SystemExit, match="cannot verify"):
+        X.check_expected_mesh(_ident(NEW_KEY), ref, cache_dir=cache)
+
+
+def test_expect_mesh_new_cache_key_does_not_excuse_other_differences(tmp_path):
+    import l3xm_t3_ccx as X
+
+    ref = tmp_path / "result.json"
+    ref.write_text(json.dumps({"mesh": _ident(OLD_KEY)}))
+    cache = tmp_path / "cache"
+    _write_cache(cache, OLD_KEY, [[0, 0, 0]])
+    _write_cache(cache, NEW_KEY, [[0, 0, 0]])
+    with pytest.raises(SystemExit, match="mesh identity differs"):
+        X.check_expected_mesh(_ident(NEW_KEY).replace("nodes=50075", "nodes=50076"), ref, cache_dir=cache)
+
+
+# ------------------------------------------------------------------------------------------------ writer law of the deck (T18b)
+def test_deck_prefix_defaults_to_the_plane_stress_law():
+    """The CCX campaign's writer law is plane stress (b573879d); the 3D law stays one keyword away."""
+    import inspect
+
+    import l3xm_t3_common as C
+
+    assert inspect.signature(C.deck_prefix).parameters["through_thickness"].default == "plane_stress"
 
 
 # ------------------------------------------------------------------------------------------------ report: shell results in another root
@@ -115,3 +186,19 @@ def test_report_missing_shell_results_say_so(tmp_path, monkeypatch):
     R.main(["--blade", "iea22", "--chord-divisions", "7", "--out-root", str(ccx_root), "--shell-root", str(tmp_path / "nowhere")])
     table = (ccx_root / "iea22" / "N7" / "report_ccx" / "table.md").read_text()
     assert "not available (missing result file)" in table
+
+
+def test_report_names_the_through_thickness_law(tmp_path, monkeypatch):
+    import l3xm_t3_report as R
+
+    monkeypatch.setenv("SCRATCH", str(tmp_path / "scratch"))
+    root = tmp_path / "root"
+    _fake_results(root, root, 7)
+    R.main(["--blade", "iea22", "--chord-divisions", "7", "--out-root", str(root)])
+    table = (root / "iea22" / "N7" / "report_ccx" / "table.md").read_text()
+    assert "through-thickness law of the deck writer: `3d (field absent" in table  # a result written before the option
+    p = root / "iea22" / "N7" / "s2_ccx" / "result.json"
+    p.write_text(json.dumps({**json.loads(p.read_text()), "through_thickness": "plane_stress"}))
+    R.main(["--blade", "iea22", "--chord-divisions", "7", "--out-root", str(root)])
+    table = (root / "iea22" / "N7" / "report_ccx" / "table.md").read_text()
+    assert "through-thickness law of the deck writer: `plane_stress`" in table
