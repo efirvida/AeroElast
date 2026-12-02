@@ -95,7 +95,7 @@ Extends the L3 v2 closure (odd/tasks/l3-v2-closure.md L134) from "shell vs BeamD
 | T8 | S3 | workers (L14 split): T8a BeamDyn deck + SONATA x2; T8b CalculiX N20; T8c ElastoDyn; T8d parent table | done (L15, L18, L19) | 274e152f, 2d11ff9f, c05fdc75, T8d see L19 |
 | T9 | S6 | worker: IEA-3.4 inputs (pinned download, SONATA on windIO 2.1.1) | done (L11); IEA-3.4 TE-width finding open for T10 | |
 | T10 | S3, S4, S5 | workers (L22 split): T10a TE-width gate (mesher reading + shell mass vs deck); T10b convergence N15/N20/N30 + s2_factors; T10c full set (BD deck, SONATA x2, CCX N20, ED); T10d table | T10a done (L23); T10b done, C2 fails on torsion (L25); T10c done (L27, L32); T10d done, CCX modal cells filled (L29, L33) | 403fe725, 9fa9e8c3 |
-| T11 | S7 | worker (context backstop): cross-blade consistency verdict; reopened by L48 (per-blade reading), parent inline | done (L40); reopened (L48) | 76aa6b33 |
+| T11 | S7 | worker (context backstop): cross-blade consistency verdict; reopened by L48 (per-blade reading), parent inline | done (L40); reopened (L48); done (L49) | 76aa6b33, 5a321b72 |
 | T12 | S8 | worker: LC2 shell-only flexibility, bending vs shear along the span, IEA-22 and IEA-15 (L16) | done (L17) | see L17 |
 | T13 | S9 | worker: shell EI vs SONATA EI per station + EB triangle, IEA-15 and IEA-22 (L20) | done (L21) | see L21 |
 | T14 | S10 | worker: rated 2E shell/CCX -1.317 % diagnosis on IEA-22 (K_SP / K_G variants) (L20) | done, cause narrowed (L21) | see L21 |
@@ -556,3 +556,9 @@ Extends the L3 v2 closure (odd/tasks/l3-v2-closure.md L134) from "shell vs BeamD
   beamdym,elastodymsonata calculix o el que fuera. nuestro modelo numerico aeroelast estba cerca de la referencia. Eso es
   a lo que me referia con la extrapolacion. No a comparar las tres palas entre si. la idea es que nuestro aeroelast se
   valide en tres modelos diferentes." S7 rewritten; T11 reopened for the per-blade verdict.
+- L49 (2026-12-02, parent, commit 5a321b72; check.sh quick OK) **T11 per-blade verdict** (S7 as rewritten): vs CalculiX
+  same mesh (C1) aeroelast is validated on all three blades, 35 of 36 pairs (IEA-22 rated 2E -1.220 % the exception);
+  vs BeamDyn + SONATA (C3) mass, parked 1F/1E/2F/2E and LC3 pass on all three, LC2 fails on IEA-22 (+7.49 %) and IEA-3.4
+  (+29.79 %, +14.14 % vs SON-a 40 st). Validated on IEA-15; not on IEA-22 / IEA-3.4 because of LC2 (and the IEA-22 rated
+  2E vs CCX). LC2 gap attributed to the shell tip-region term (T12), beam tip sampling (T16/T19) and the IEA-3.4 root
+  section distortion (T22); C3 not reinterpreted. Old C4 cross-blade verdict kept as history.
