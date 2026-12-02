@@ -11,7 +11,7 @@ of difference:
 Agreement with CalculiX says the solver solves the problem it is given; it says nothing about the mesh, the materials or
 the layup being the right description of the blade. That question is answered only by the spread between models.
 
-Feature document: `odd/tasks/l3-cross-model-multiblade.md` (specs S1-S7, tasks T1-T11). Evidence: `logs/l3xm/t{1,2,3}/`
+Feature document: `odd/tasks/l3-cross-model-multiblade.md` (specs S1-S14, tasks T1-T18). Evidence: `logs/l3xm/t{1,2,3}/`
 (not tracked; scripts `tools/l3xm_t*.py`).
 
 **CalculiX reference law (from L36, S14).** Every CCX number in the three sections below is measured with the shell's
@@ -116,7 +116,7 @@ Readings:
    softer than the BD deck under a tip edge force; the shell is the stiffest of them.
 4. **Flap: the shell is stiffer than SONATA where the load weights the root.** Under a tip flap force the shell matches
    SONATA within 0.2 %, but under the distributed load (-9.1 %) and gravity (-5.9 %, with 1.9 % more mass) it deflects
-   less: root-weighted flap stiffness of the shell exceeds SONATA's. Not attributed yet.
+   less: root-weighted flap stiffness of the shell exceeds SONATA's. Not attributed to a cause; measured later (T13, L21): shell / SON-a flap EI band means 1.144 (0.2-0.5 L) and 1.068 (0.5-0.85 L).
 5. **Frequencies:** the shell sits inside the SONATA-deck band except 1F (+3.1 % vs SONATA, +2.2 % vs deck); ED is outside
    every other model by 6-9 %.
 6. **Torsion has the widest input spread.** Two SONATA readings of the same yaml differ by 22 pp in tip-torque twist
@@ -252,7 +252,7 @@ Readings:
    113.604 m), so it is shell kinematics, not a solver artefact. The +17.24 % LC2 gap to the deck is the product of three factors: shell-EI beam vs deck-EI beam +9.01 %, shell FE
    over its own EB beam +8.6 %, deck-EI beam vs the BD driver -0.97 % (`s2_attribution/result.json`).
    The same term exists on IEA-15 (+10.2 %), where LC2 vs SONATA reads +0.16 %; why LC2 vs SONATA differs between blades
-   is not measured (shell EI vs SONATA EI station by station).
+   was not measured when this reading was written; T13 (L21) measured it (IEA-22 chain +8.61 / +0.73 / -1.75 = +7.49 %, IEA-3.4 reading 4).
 5. **Torsion and GJ.** The S-7 ratio and the S-1 GJ band mean depend on the reference frame: GJ -5.41 % (principal) vs
    -1.23 % (load-case); S-7 +18.51 %. Not attributed.
 
@@ -280,7 +280,7 @@ Findings carried from L15, L17, L18 (not criterion changes):
 - SONATA interpolated at deck station 0.034483 (reading 3); effect on the numbers unmeasured.
 - The LC2 tip-region term is on both blades (IEA-22 +8.61 %, IEA-15 +10.2 %); it is part of every shell-vs-beam LC2/LC3
   number, so the C3 LC2 failure compares a shell under a tip-ring load with a beam under a nodal load (L17). The part
-  of the IEA-22 gap not given by this term, i.e. shell EI vs SONATA EI, is not measured.
+  of the IEA-22 gap not given by this term, i.e. shell EI vs SONATA EI, was not measured at that time; T13 (L21) did (+0.73 % EI side, -1.75 % BeamDyn over its own EB beam).
 - LC2 is confirmed by CalculiX (shell vs CCX -0.337 % with plane stress, +0.028 % with the 3D law): the +7.49 % against SONATA is not a solver problem.
 - The shell is stiffer than SONATA under LC1 and LC4 on both blades measured so far (L9: a systematic feature to be
   attributed if it holds on IEA-3.4; not attributed).
@@ -556,3 +556,39 @@ runs do not exist: stale since T10c (the 11765548 `report_ccx.log` still prints 
 L36 rerun against the feature document and the parent's read: every shell-vs-CCX value above is recomputed from the `result.json` files of `N20/ccx_ps/` and equals the `report_ccx.log` tables; the plane-stress S-2 LC1 / LC2 values -0.441 % (IEA-3.4), -0.068 / -0.337 % (IEA-22) and -0.003 / -0.761 % (IEA-15) equal L35's E3-soft numbers. One wording of L35 disagrees with the files: "under E3-soft every measured pair is within C1's 1 %, all with CCX slightly stiffer" - the S-2 shell/CCX values are negative on every case of every blade, i.e. the CCX tip is the larger one and CCX is the slightly more flexible model (the shell is stiffer; consistent with L33's remainder). The `report_ccx.log` modal tables print `n/a` in the BD-deck columns (stale TODO); the deck percentages above are computed here. The 3D-law LC4 reaction balance prints `-9.5e-4` in this document before L36 while its log reads `+9.515e-04` (sign of the previous text); the plane-stress log reads `+9.531e-04`.
 
 L5 one-way rows are not available for IEA-3.4.
+
+## Cross-blade verdict (T11, criterion C1-C4 of L9)
+
+Criterion as approved in feature document L9 (S7) before any IEA-22 number, applied as written; C3 with the parent reading of L9 (a quantity passes when the shell is within 5 % of at least one SONATA variant, so a pass can rest on one variant). No band is widened or reinterpreted. Every number is on the N20 chord-scaled mesh of its blade section (AGENTS.md rule 9; mesh, convergence and job evidence in those sections); IEA-3.4 torsion (S-1 GJ, S-7) is not converged and enters no comparison. **C1 uses the plane-stress CalculiX reference (L36-L39).** That reference was adopted after the IEA-3.4 3D-law failure, by user decision (L36), because CalculiX's 3D law is not the shell's constitutive model on nu = 0.49 materials (T16b, L33); it did not tighten every pair (IEA-15 max 0.568 -> 0.761 %). The 3D-law C1 results stay in the blade sections: IEA-15 pass (max 0.568 %), IEA-22 fails on rated 2E (-1.317 %), IEA-3.4 fails (5 of 8 modes, 3 of 4 S-2 cases; max 1.889 %).
+
+| criterion | IEA-15 | IEA-22 | IEA-3.4 |
+|---|---|---|---|
+| C1 shell vs CCX, same mesh, <= 1 % (plane-stress CCX) | **pass**: max 0.761 % (S-2 LC2); parked <= 0.142 %, rated <= 0.270 % | **fail**: rated 2E -1.220 %; every other pair <= 0.337 % (parked <= 0.051 %, rated 1F/1E/2F <= 0.242 %) | **pass** (12 of 12): max 0.866 % (S-2 LC2); parked <= 0.631 %, rated <= 0.502 % |
+| C2 shell mesh < 1 % (N20->N30; modal N15->N20) | **pass** (N15-N30, `odd/tasks/gmsh-chord-scaled-mesh.md`; CCX on N20 only) | **pass**: modal <= 0.293 %, S-2 <= 0.284 %, S-1 <= 0.353 %, S-7 -0.319 % (CCX N20 only) | **fail on torsion only**: S-1 GJ N20->N30 +2.21 / +2.43 %, N15->N20 -16.1 / -16.8 %; S-7 +3.82 %. Pass for mass, modes <= 0.180 %, S-2 <= 0.234 %, S-1 EI/EA <= 0.567 % |
+| C3 shell vs BD+SONATA <= 5 % (mass, parked modes, LC2, LC3), SON-a / SON-w | **pass**: mass +1.94 / +2.26, 1F +3.09 / +3.06, 1E +0.68 / +0.85, 2F -0.66 / -0.14, 2E -1.08 / -0.51, LC2 +0.16 / -0.13, LC3 -4.82 / -6.25 (SON-a only) | **fail on LC2: +7.49 / +7.49**; rest pass: mass +1.11 / +1.36, modes -1.98..+0.29, LC3 -3.50 / -4.05 | **fail on LC2: +29.79 / +29.74**; rest pass: mass +1.22 / +1.96, modes -4.88..-2.13 (1F -4.29 / -4.88), LC3 +5.94 / +2.23 (SON-w only) |
+| C3 sign-reported, LC1 / LC4 (SON-a / SON-w) | shell **stiffer**: LC1 -5.93 / -5.62, LC4 -9.11 / -9.31 | shell **stiffer**: LC1 -0.96 / -0.50, LC4 -4.56 / -4.57 | shell **softer**: LC1 +7.33 / +8.65, LC4 +4.35 / +4.32 |
+| C4 shell inside [min, max] of {deck, SON-a, SON-w, ED} | **2 of 9 out**: 2E below (-0.51 % vs SON-w, lowest), LC4 below (-5.23 % vs deck, lowest) | **3 of 9 out**: 1E below (-1.95 %), 2E below (-1.42 %), LC2 above (+7.49 %) | **8 of 9 out**: 1F -4.29, 1E -3.03, 2F -2.13, 2E -3.55 % (below); LC1 +7.33, LC2 +29.74, LC3 +2.23, LC4 +4.32 % (above); mass inside |
+
+Sources: C1 `ccx_ps/job_logs/report_ccx.log` of each blade and the L36 top table; C2, C3, C4 the "vs criterion" subsections (IEA-22, IEA-3.4) and the IEA-15 tables above (IEA-15 C4 distances computed here from the shell-vs-SONATA and shell-vs-deck columns).
+
+**Verdict (criterion C4 of L9: "extrapolable" = the same quantities out, with the same sign, on every blade): NOT MET. "Consistent and extrapolable" is partly supported on the verification side (C1, C2) and not supported on the model side (C3, C4).** The out sets are {2E below, LC4 below}, {1E below, 2E below, LC2 above} and {1F, 1E, 2F, 2E below; LC1-LC4 above}: only 2E below is common to all three, and LC4 changes sign (IEA-15 -5.23 % vs deck, IEA-3.4 +4.32 % above the range). C1 holds on two of three blades (IEA-22 rated 2E -1.220 %), C2 holds for the shell on every quantity except IEA-3.4 torsion, C3 fails on LC2 for IEA-22 and IEA-3.4 (IEA-15 passes, by compensation, below), and the L9 clause on LC1/LC4 does not hold: the shell is stiffer than SONATA on IEA-15 and IEA-22 but softer on IEA-3.4, so "stiffer on all three blades, a systematic feature" is false and no systematic feature exists to attribute. What transfers across the three blades: solver agreement with CalculiX on S-2 and parked modes (<= 0.866 % everywhere), shell mesh convergence of mass, modes, S-2 and EI/EA, mass within 5 % of the beams (+1.11..+2.26 % vs SONATA), and 2E below the beam-model range. What does not: the position of the shell inside the beam-model range (frequencies, LC1-LC4) and the LC2 agreement with SONATA.
+
+Common to the three blades (interpretation marked as such):
+- **Tip-region term of the shell over its own EB beam**: LC2 FE / EB(shell EI) = +10.2 % IEA-15, +8.6 % IEA-22, +8.1 % IEA-3.4 (T12, L17; IEA-3.4 reading 4, `lc2_profile`); same place (outer 15 % of the span, 95-101 % of the shear), same sign; CalculiX reproduces it (IEA-22 113.987 vs 113.604 m). Interpretation: a shell kinematics effect of a ring load on a vanishing section that a BeamDyn nodal load lacks; it is inside every shell-vs-beam LC2/LC3 number.
+- **LC2 shell vs SONATA is a sum of three terms with blade-dependent signs** (T13, L21; shell/EB x EB-shell/EB-SONATA x EB-SONATA/BD-SONATA): IEA-15 +10.15 / -5.47 / -3.81 = +0.16 %; IEA-22 +8.61 / +0.73 / -1.75 = +7.49 %; IEA-3.4 +8.11 / +33.49 / -10.07 = +29.79 %. The IEA-15 pass is a compensation (L21), not evidence of agreement (interpretation).
+- **ED is not a structural reference** (mode-shape limited): ED vs deck LC1 -12.58 % / +8.66 % / -12.62 %; ED vs its own EB beam 4.75 % stiffer / 11.4 % more flexible / 5.38 % stiffer; IEA-22 ED 2F +214 % is a polynomial artefact (IEA-22 reading 2, IEA-3.4 reading 2). Removing ED leaves the C4 out sets unchanged on IEA-22 and IEA-3.4.
+- **Beam-reference station sampling at the tip** (T16, L32): BeamDyn sits above its own EB beam by 3.5 % (IEA-15), 1.66 % (IEA-22), 5.2 % (IEA-3.4 native stations), and the shell stations stop short of the tip, costing the EB reference 0.30 / 0.09 / 5.2 % (IEA-3.4 reading 4). On IEA-3.4 it explains most of the 0.85-1 L flap-EI ratio (0.590 = sampling 0.738 x section 0.987 x extraction 0.842 x FE response 0.961) and ~14-18 points of the +30 % LC2; on IEA-22 the tip collapse is also mostly sampling (0.475 of 0.642) but not separable (SONATA exists only at the deck stations).
+
+Blade-specific:
+- **IEA-3.4 3D-law CCX gap, resolved by plane stress**: CCX S-2 +0.52..+1.77 % and modes 0.7-1.9 % off the shell with the 3D law came from S8R's through-thickness law on nu = 0.49 materials (T16b, L33: E3 x 1e-3 closes LC1 +1.769 -> -0.441 %; non-core only -0.046 %). IEA-15/22 carry almost no such material, so the law moves their max pair by <= 0.4 points (T17, L35; L39 table). Remainder: the shell is 0.44 % stiffer than plane-stress CCX on LC1, untested.
+- **IEA-22 rated 2E -1.220 %** (IEA-15 -0.270 %, IEA-3.4 +0.502 %): a centrifugal-stiffening K_G-type difference specific to edge modes under rotation (T14, L21: CCX 2.2x the shell K_G on IEA-22, 1.6x on IEA-15; removing K_SP closes ~23 %); plane stress moves it by 0.097 points, so the through-thickness part of the interpretation is excluded; the K_G / rotary-inertia variant was not run (IEA-22 reading 1).
+- **Shell vs SONATA under LC1/LC4**: stiffer by 0.5-9.3 % (IEA-15, IEA-22), softer by 4.3-8.7 % (IEA-3.4). IEA-3.4's inboard 0-0.2 L FE section is softer than the CLT of its own mesh (FE response 0.718 / 0.833, T16 `ei`), a candidate for the sign (interpretation; not tested against LC1/LC4, and not attributed on IEA-15/22: T13 shows shell/SON-a flap EI 1.144 / 1.068 in 0.2-0.85 L on IEA-15).
+- **Frequencies vs SONATA**: 1F +3.09 % (IEA-15), +0.01 % (IEA-22), -4.29 % (IEA-3.4); IEA-3.4 1F vs SON-w -4.88 % is 0.12 points inside the 5 % band. Not attributed.
+
+Open items that limit the verdict:
+- IEA-3.4 torsion (S-1 GJ, S-7) not converged at N30 (L25), cause not investigated: C2 fails there and no torsion comparison exists for that blade; IEA-22 S-7 reads +18.51 % against the 5 % test tolerance (outside C1-C4, band inherited from IEA-15).
+- Whole-field shell/CCX differences (1.4-2.7 %: IEA-15 LC2, IEA-3.4 LC2-LC4) exceed the tip gaps (<= 0.87 %) and are not located; CCX exists on N20 only on all blades (no N30, so the 0.44 % IEA-3.4 remainder is untested).
+- T16 `ei_fields` (S8R 5-8 % stiffer than MITC4 in flap EI over 0-0.2 L on IEA-3.4) was derived on 3D-law fields and not redone on plane stress.
+- IEA-15 LC2 shell/CCX -0.761 % (largest S-2 pair, grew from 0.568 % under plane stress) is inside C1 but unexamined; IEA-22 rated 2E K_G variant not run.
+- C3 is read as "within 5 % of at least one variant" (parent reading, L9): under "both variants" IEA-15 LC3 (-6.25 % vs SON-w) and IEA-3.4 LC3 (+5.94 % vs SON-a) would also fail.
+- No beam reference exists for rated modes (BeamDyn rotating modal fails, ED rated not run) and L5 one-way rows are IEA-15 only and pre-fix; IEA-22 SONATA station 0.034483 is interpolated (effect unmeasured).
