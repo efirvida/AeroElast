@@ -72,6 +72,10 @@ Extends the L3 v2 closure (odd/tasks/l3-v2-closure.md L134) from "shell vs BeamD
 - S17 (L43) Root end effect, user option "Probar el efecto de borde en la raíz": "Abro T20 con un worker: alejo el
   empotramiento (raíz extendida o clamp por anillo/RBE) y veo si el déficit FE-vs-CLT en 0-0.2 L baja. Lleva jobs SLURM
   de dev." Diagnosis only, IEA-3.4 N20 mesh configuration of T19.
+- S18 (L46) After T20, user option "Seguir con la raíz de la IEA-3.4": "T22: probar uno por uno los candidatos del
+  déficit 0.48-0.66 (taper de espesor/laminado, transición círculo-perfil, twist, arranque del alma en 6.3 m) sobre
+  geometrías armadas a mano. No cambia el veredicto C4." Diagnosis only, IEA-3.4 N20 mesh configuration of T19/T20;
+  each candidate confirmed or excluded by a measurement, an unexplained remainder reported as such.
 
 ## Tasks
 
@@ -98,6 +102,7 @@ Extends the L3 v2 closure (odd/tasks/l3-v2-closure.md L134) from "shell vs BeamD
 | T19 | S15 | worker: IEA-3.4 shell/CCX-vs-beam-range gap: input or reference (L41) | done (L42); 0-0.2 L FE-vs-CLT flap EI open | 91f53739 |
 | T20 | S17 | worker: IEA-3.4 root clamp end effect on the 0-0.2 L FE-vs-CLT flap EI deficit (runs after T21) | done (L45); cause of the deficit still open | 5f54a12f |
 | T21 | S16 | inline: cross-blade verdict text updated for T19, C3/C4 with the 40-station SON-a reading beside the as-written one | done (L44) | e0e5ab88 |
+| T22 | S18 | worker: IEA-3.4 root 0-0.2 L FE-vs-CLT flap deficit, candidate by candidate on hand-built geometries | in progress | |
 
 ## Log
 
@@ -526,3 +531,6 @@ Extends the L3 v2 closure (odd/tasks/l3-v2-closure.md L134) from "shell vs BeamD
   1.6-3.5 in the blade vs 0.07-0.24 in tubes. Open: what in z 1.5-7.1 m makes the FE section 0.48-0.66 of its CLT
   (wall/layup taper, circle-to-airfoil transition, twist, web start at 6.3 m untested; each needs a layup/loft outside
   the mesher); integrated tip rotation vs CLT integral not compared; no RBE3 clamp, no CCX variant, no IEA-15/22.
+- L46 (2026-12-02, user) after the T20 report, "metele mano"; asked what to, the user chose "Seguir con la raíz de la
+  IEA-3.4" (option text recorded as S18). A native review of the accumulated branch offered by inspect (base 3f637b90,
+  ~300 paths) was not started: not a work-unit candidate; the T20 slice assessed medium, not due. T22 opened.
