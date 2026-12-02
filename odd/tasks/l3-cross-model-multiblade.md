@@ -72,7 +72,7 @@ Extends the L3 v2 closure (odd/tasks/l3-v2-closure.md L134) from "shell vs BeamD
 | T8 | S3 | workers (L14 split): T8a BeamDyn deck + SONATA x2; T8b CalculiX N20; T8c ElastoDyn; T8d parent table | done (L15, L18, L19) | 274e152f, 2d11ff9f, c05fdc75, T8d see L19 |
 | T9 | S6 | worker: IEA-3.4 inputs (pinned download, SONATA on windIO 2.1.1) | done (L11); IEA-3.4 TE-width finding open for T10 | |
 | T10 | S3, S4, S5 | workers (L22 split): T10a TE-width gate (mesher reading + shell mass vs deck); T10b convergence N15/N20/N30 + s2_factors; T10c full set (BD deck, SONATA x2, CCX N20, ED); T10d table | T10a done (L23); T10b done, C2 fails on torsion (L25); T10c done (L27, L32); T10d done, CCX modal cells filled (L29, L33) | 403fe725, 9fa9e8c3 |
-| T11 | S7 | inline: cross-blade consistency verdict | pending | |
+| T11 | S7 | worker (context backstop): cross-blade consistency verdict | done (L40) | 76aa6b33 |
 | T12 | S8 | worker: LC2 shell-only flexibility, bending vs shear along the span, IEA-22 and IEA-15 (L16) | done (L17) | see L17 |
 | T13 | S9 | worker: shell EI vs SONATA EI per station + EB triangle, IEA-15 and IEA-22 (L20) | done (L21) | see L21 |
 | T14 | S10 | worker: rated 2E shell/CCX -1.317 % diagnosis on IEA-22 (K_SP / K_G variants) (L20) | done, cause narrowed (L21) | see L21 |
@@ -459,4 +459,14 @@ Extends the L3 v2 closure (odd/tasks/l3-v2-closure.md L134) from "shell vs BeamD
   Doc also corrected a pre-existing IEA-3.4 bullet (CCX 3D was above, not below, the shell on all eight modes). Open, not
   located: whole-field max difference 1.4-2.7 % vs tip gaps <= 0.87 % (IEA-3.4 LC2-4, IEA-15 LC2); T16 ei_fields (0-0.2 L
   S8R vs MITC4) was on 3D fields, not redone. T11 next.
+- L40 (2026-12-01, parent; worker mx5hczvg-b-pxsg, commit 76aa6b33) **T11 verdict** (`docs/validation_cross_model.md`
+  "Cross-blade verdict"): criterion C4 of L9 (same out-set, same sign, every blade) **NOT MET**. Out sets: IEA-15 {2E below,
+  LC4 below}, IEA-22 {1E below, 2E below, LC2 above}, IEA-3.4 {1F, 1E, 2F, 2E below; LC1-LC4 above}; only 2E below is
+  common; LC4 changes sign. C1 (plane-stress CCX) passes on IEA-15 (0.761 %) and IEA-3.4 (0.866 %), fails on IEA-22 rated
+  2E -1.220 % only. C2 passes except IEA-3.4 torsion. C3 fails LC2 on IEA-22 (+7.49) and IEA-3.4 (+29.79; mostly beam
+  reference sampling + extraction, T16). L9's LC1/LC4 clause: shell stiffer than SONATA on IEA-15/22, softer on IEA-3.4, so
+  no systematic feature. Transfers: CCX agreement on S-2 and parked modes, shell mesh convergence (except IEA-3.4 torsion),
+  mass within 5 %, 2E below the beam range. Does not transfer: the shell's position inside the beam-model range and LC2 vs
+  SONATA. Doc fixes: stale "not measured" for T13 (IEA-15/22 readings) and header S1-S14/T1-T18. Note: the C3 parent
+  reading is lenient (both-variant reading would also fail IEA-15 LC3 -6.25 vs SON-w and IEA-3.4 LC3 +5.94 vs SON-a).
 
