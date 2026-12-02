@@ -79,7 +79,7 @@ Extends the L3 v2 closure (odd/tasks/l3-v2-closure.md L134) from "shell vs BeamD
 | T15 | S12 | worker: mesher fails on a layer whose placeholder nd_arc contradicts its windIO width (L24) | done, verified (L25); native review consent declined (L26) | 03ed4f65, 8aba3125 |
 | T16 | S13 | worker: IEA-3.4 shell tip flap-EI deficit and shell-vs-CCX S-2 gap diagnosis (L31) | (a) done (L32); (b) cause found, 0.44 % remainder open (L33) | 245d5531, 13209281 |
 | T17 | S13 | worker: E3 plane-stress CalculiX LC1 on IEA-22 and IEA-15 N20, no production change (L34) | done (L35) | ba230cf8 |
-| T18 | S14 | T18a worker: CCX writer plane-stress law + consumer map + tests; T18b worker: rerun CCX S-2 LC1-LC4 and parked/rated modes on IEA-15/22/3.4 N20, update the three doc sections (L36) | T18a done (L38); T18b in progress | b573879d |
+| T18 | S14 | T18a worker: CCX writer plane-stress law + consumer map + tests; T18b worker: rerun CCX S-2 LC1-LC4 and parked/rated modes on IEA-15/22/3.4 N20, update the three doc sections (L36) | done (L38, L39) | b573879d, aecfe01d, 6d8682d8 |
 
 ## Log
 
@@ -447,4 +447,16 @@ Extends the L3 v2 closure (odd/tasks/l3-v2-closure.md L134) from "shell vs BeamD
   82 passed; quick 75 passed 1 xfailed. Native review (risk, reliability; escalated item 3) approved, lineage
   review-15b573670d46c0e7 burned; advisory: other `deck_prefix` callers (l3xm_t3_ccx, l3xm_t16_ccx_gap) now get plane
   stress silently — intended for the T18b rerun; t16_ccx_gap compares plies without E3. T18b launched.
+- L39 (2026-12-01, parent; T18b worker mx5cpty6-9-44d0 timed out waiting on SLURM, chain finished by the parent's driver
+  `logs/l3xm/t18b_driver.sh`; doc worker mx5gyscx-a-tmd0; commits aecfe01d, 6d8682d8) **T18b**: plane-stress CCX on all three
+  blades, N20 (`logs/l3xm/<blade>/N20/ccx_ps/`; IEA-3.4 11766007/24/36/52, IEA-22 11766008/53/54/57, IEA-15
+  11766072/100/102/130, all rc 0). Max |shell/CCX| 3D -> plane stress: IEA-15 parked 0.077 -> 0.142, rated 0.347 -> 0.270,
+  S-2 0.568 -> 0.761 %; IEA-22 parked 0.076 -> 0.051, rated 1.317 -> 1.220 (2E), S-2 0.088 -> 0.337 %; IEA-3.4 parked
+  1.856 -> 0.631, rated 1.889 -> 0.502, S-2 1.769 -> 0.866 %. C1: IEA-15 pass, IEA-22 fails on rated 2E only (-1.220 %,
+  T14 K_G-type stands), IEA-3.4 passes 12/12 (was 5/8 modes + 3/4 S-2 failing). LC1/LC2 equal L35. With plane stress the
+  shell is stiffer than CCX on every IEA-3.4 pair. **Correction to L35 (and to the parent's L35 question text)**: negative
+  shell/CCX S-2 means the shell deflects less, i.e. CCX is the slightly MORE flexible model, not "slightly stiffer".
+  Doc also corrected a pre-existing IEA-3.4 bullet (CCX 3D was above, not below, the shell on all eight modes). Open, not
+  located: whole-field max difference 1.4-2.7 % vs tip gaps <= 0.87 % (IEA-3.4 LC2-4, IEA-15 LC2); T16 ei_fields (0-0.2 L
+  S8R vs MITC4) was on 3D fields, not redone. T11 next.
 
