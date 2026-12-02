@@ -80,6 +80,15 @@ Extends the L3 v2 closure (odd/tasks/l3-v2-closure.md L134) from "shell vs BeamD
   déficit 0.48-0.66 (taper de espesor/laminado, transición círculo-perfil, twist, arranque del alma en 6.3 m) sobre
   geometrías armadas a mano. No cambia el veredicto C4." Diagnosis only, IEA-3.4 N20 mesh configuration of T19/T20;
   each candidate confirmed or excluded by a measurement, an unexplained remainder reported as such.
+- S19 (L50) "PODEMOS HACE RUNA NUEVA REVICION DE LC2 EN LAS DOS PALAS": re-examine the failing C3 LC2 (IEA-22 +7.49 %,
+  IEA-3.4 +29.79 %) against references built the same way as the shell case (same load introduction, same tip extent,
+  station density converged for LC2 on the beam side), and say how much of each gap is reference construction, shell
+  tip-region kinematics (T12) and section response. Diagnosis only: C3 and its 5 % band are not changed; the as-written
+  results stay.
+- S20 (L50) "ESTUDIAR LA FALTA DE CONVERGENCIA D EMALLA, SIN ESO NINGUN RESULTADO DE 3.4 SERIA CONFIABLE": find why the
+  IEA-3.4 shell torsion (S-1 GJ, S-7 ratio, the "mixed" torsion-family modes) does not converge N15/N20/N30 while the
+  compared quantities do, whether the cause (mesh region, TE, element quality, extraction) can also affect the compared
+  quantities, and whether a mesh on which torsion converges changes any IEA-3.4 number. Diagnosis only.
 
 ## Tasks
 
@@ -107,6 +116,8 @@ Extends the L3 v2 closure (odd/tasks/l3-v2-closure.md L134) from "shell vs BeamD
 | T20 | S17 | worker: IEA-3.4 root clamp end effect on the 0-0.2 L FE-vs-CLT flap EI deficit (runs after T21) | done (L45); cause of the deficit still open | 5f54a12f |
 | T21 | S16 | inline: cross-blade verdict text updated for T19, C3/C4 with the 40-station SON-a reading beside the as-written one | done (L44) | e0e5ab88 |
 | T22 | S18 | worker: IEA-3.4 root 0-0.2 L FE-vs-CLT flap deficit, candidate by candidate on hand-built geometries | done (L47); 12-14 % remainder open | 61567a34 |
+| T23 | S20 | worker: IEA-3.4 torsion mesh non-convergence, cause and bearing | in progress | |
+| T24 | S19 | worker: LC2 review on IEA-22 and IEA-3.4, consistent references | in progress | |
 
 ## Log
 
@@ -562,3 +573,8 @@ Extends the L3 v2 closure (odd/tasks/l3-v2-closure.md L134) from "shell vs BeamD
   (+29.79 %, +14.14 % vs SON-a 40 st). Validated on IEA-15; not on IEA-22 / IEA-3.4 because of LC2 (and the IEA-22 rated
   2E vs CCX). LC2 gap attributed to the shell tip-region term (T12), beam tip sampling (T16/T19) and the IEA-3.4 root
   section distortion (T22); C3 not reinterpreted. Old C4 cross-blade verdict kept as history.
+- L50 (2026-12-02, user, after the per-blade verdict and the question "¿damos L3 por cerrado?") verbatim: "CREO QUE
+  PODEMOS HACE RUNA NUEVA REVICION DE LC2 EN LAS DOS PALAS, ADEMAS ESTUDIAR LA FALTA DE CONVERGENCIA D EMALLA, SIN ESO
+  NINGUN RESULTADO DE 3.4 SERIA CONFIABLE". Parent note to the user: only IEA-3.4 torsion fails C2 (modes <= 0.18 %, S-2
+  <= 0.23 %, EI/EA <= 0.57 % converge), but a non-converging torsion may signal a mesh defect not yet located. S19 (T24)
+  and S20 (T23) opened, run in parallel (disjoint surfaces; doc text drafted in logs and integrated by the parent).
