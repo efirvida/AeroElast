@@ -567,6 +567,86 @@ R1 x I1 x F1 = total exactly (e.g. 1F 0.9931 x 1.0189 x 0.9459 = 0.9571). R1 is 
 
 **Not explained / open.** (i) The 0.48-0.66 flap EI of the FE section against its own CLT at z 2.7-7.1 m (cause not established; the root clamp end effect and the multi-z rings are candidates; the integrated effect is what F1 measures). (ii) F2: the beam carrying the shell's EI and mass is still 2.2 / 0.3 / 2.2 / 2.0 % off the shell on the modes and 3.4-4.3 % on the tips (shear and the tip-region term of T12 are in BeamDyn's 6x6 and are not the shell's); not attributed. (iii) EA +3.9 % (T4) moves LC3 by -1.3 %, so the EA reading of the shell and its elastic-centre offsets matter at that level; not pursued. (iv) The IEA-15 / IEA-22 counterpart of B0-B2 and F1 was not run (S15 is IEA-3.4 only). (v) CCX was not rerun with any variant: its gap to the shell stays <= 0.866 % (C1).
 
+### T20 IEA-3.4 root end effect (S17)
+
+Diagnosis only: no mesher, solver, criterion or band was changed, and none of the variants below is a production model. Question (S17): is the 0.48-0.66 flap EI of the shell FE against the plane-cut CLT of its own mesh at z 2.7-7.1 m (T19, open item (i)) a root clamp end effect (restrained warping at the fully clamped root ring)? Mesh configuration as T19 throughout (gmsh chord-scaled N20, AR 1, skin mid, the `width_m` yaml, 29 426 corner nodes, mesh cache `065dda06aad3fc05`; convergence evidence is the C2 study above). Tools `tools/l3xm_t20_rootclamp.py` (variants), `tools/l3xm_t20_extraction_bias.py`, `tools/l3xm_t20_report.py` (tables), outputs `logs/l3xm/t20/` (untracked; `report.md` holds every table, `<variant>/result.json` the numbers). SLURM (dev, `--ntasks=2`): base 11766403; `rigid_uz` 11766412; `ext5` and `ext10` 11766427; `rigid_u` and `rigid_uth` 11766439. 11766417 ran an earlier `ext5` (overwritten) and failed its second step (`ext2`, a 2.6 m extension, IndexError: 1 station in the extension region; not rerun); 11766411 was cancelled before it started. Login node (short, 4-30 k DOF or no solve): the prismatic tubes, the taper tubes and the extraction bias.
+
+**Variants.** Every one changes the root support of the same mesh and measures the T19 pure tip moment (uniform M, no shear; same stations, same rigid-fit rotation, same local quadratic window, the CLT of the same mesh): flap EI = M / kappa per station.
+- *Pipeline control* (`base`, own reduced-system solve with the production clamp): flap / edge EI equal the T19 `puremoment` result to 5e-9 / 4e-10 (max over 49 stations), parked modes equal the stored `N20/modal_shell` (0.714799 / 0.942775 / 2.189727 / 2.909839 Hz), the S-2 tips equal `N20/s2_shell` (LC1 -1.32077, LC2 58.18120 m).
+- (a1) `ext5` / `ext10`: the 62-node root ring extruded inboard by 41 / 81 rows of 0.1275 m = 5.23 / 10.33 m (2.1 / 4.1 root diameters; root diameter 2.53 m; root edges 0.128-0.129 m, so the new quads have aspect 0.99-1.00), the layup / normal / offset of the root-band element on each edge copied, the clamp on the new root ring (+2 542 / +5 022 nodes and elements). **The mesh of the original portion is unchanged**: 0 of the 29 426 original nodes missing bit-identical in the extended mesh, the 30 209 original elements are the same, and the CLT of the extended mesh at the 49 stations equals the base one to 3e-15 (the plane cuts see the same elements), so every FE / CLT is the same quantity on the same mesh. The mid-surface coordinates are pre-applied (the mesh identity line reads `skin=oml`; equal to `mid` for the original nodes).
+- (a2) `rigid_uz`, `rigid_u`, `rigid_uth`: the clamp does not restrain the section warping. The 62 root nodes are constrained only through weighted rigid-body projections (null-space elimination, no penalty; weights = the tributary A11 of the ring, which are uniform within 0.3 % at the root): `rigid_uz` u_x = u_y = 0 and rotations 0, u_z only through its rigid-plane projection (3 equations, 59 free u_z combinations); `rigid_u` the 6 rigid-body equations on the ring translations (180 free combinations), rotations 0; `rigid_uth` also the rotations free except their mean (the weakest support: no local edge clamp). The reaction is a traction distributed as weight x rigid mode instead of a nodal clamp.
+- (b) station membership, on the base solutions: (b1a) the multi-z bays dropped, (b1b) replaced by the nearest single-z bay, (b2) membership by node z (slabs of +-0.1 and +-0.3 m about the 49 yaml bay centres for z <= 20 m, T19 bays beyond). A bay is flagged multi-z when its nodes span > 0.3 m in z: the selected ones are z 5.53 and 8.58 m (and 18.3, 31.2, 59.5 m); the other stations of 2.7-7.1 m are single-z bays.
+- Controls added (not asked by S17, they discriminate what the variants cannot): the extraction bias on a perfect CLT beam; prismatic tubes built from the section of the mesh ring at z 2.7, 3.7, 4.7 m (same circumferential nodes and layups, 12 m long, clamped at one end, pure couple at the other: `tube_z*`); and the same tube with an isotropic taper of +-3 / +-6 % of the section size per metre (`taper_z4.7_s*`, 8 m).
+
+**Verdict.** (a) **The root clamp is not the cause: excluded by measurement.** Moving the clamp 5.2 or 10.3 m inboard does not raise the FE / CLT in 0-0.2 L; relaxing the warping restraint lowers it. (b) **Station membership and the extraction explain at most a few per cent**, not the deficit. The deficit exists only in the non-prismatic blade: a prismatic tube of the same section reads FE / CLT 1.01-1.04 (flap), so it is not a property of the section, the laminate or the shell element. **Not located**: what in the blade's variation along z (0-0.2 L) produces it (below).
+
+**(a) FE / CLT flap EI per station, pure tip moment** (the CLT is the one of the same mesh; edge in the band-mean table; `logs/l3xm/t20/report.md`):
+
+| z m | base | ext5 | ext10 | rigid_uz | rigid_u | rigid_uth |
+|---|---|---|---|---|---|---|
+| 0.58 | 1.109 | 1.111 | 1.110 | 1.075 | 1.071 | 1.063 |
+| 1.52 | 0.907 | 0.871 | 0.866 | 0.816 | 0.798 | 0.726 |
+| 2.67 | 0.662 | 0.640 | 0.634 | 0.605 | 0.590 | 0.520 |
+| 3.66 | 0.557 | 0.540 | 0.535 | 0.514 | 0.502 | 0.447 |
+| 4.73 | 0.481 | 0.469 | 0.467 | 0.451 | 0.444 | 0.412 |
+| 5.53 | 0.498 | 0.487 | 0.485 | 0.470 | 0.465 | 0.443 |
+| 7.09 | 0.566 | 0.551 | 0.551 | 0.532 | 0.528 | 0.516 |
+| 8.58 | 0.866 | 0.869 | 0.869 | 0.873 | 0.873 | 0.866 |
+| 9.88 | 0.988 | 1.016 | 1.017 | 1.055 | 1.064 | 1.087 |
+
+| geometric band mean, flap / edge | base | ext5 | ext10 | rigid_uz | rigid_u | rigid_uth |
+|---|---|---|---|---|---|---|
+| 0-0.1 L | 0.668 / 0.854 | 0.651 / 0.806 | 0.648 / 0.795 | 0.622 / 0.843 | 0.611 / 0.829 | 0.566 / 0.699 |
+| 0.1-0.2 L | 0.816 / 0.788 | 0.819 / 0.770 | 0.819 / 0.768 | 0.824 / 0.777 | 0.825 / 0.775 | 0.828 / 0.757 |
+| z 2.7-7.1 m | 0.549 / 0.781 | 0.534 / 0.715 | 0.531 / 0.704 | 0.512 / 0.754 | 0.503 / 0.740 | 0.466 / 0.614 |
+
+The ratio in 0-0.2 L does not go up in any variant: the minimum over 2.7-7.1 m is 0.481 (base), 0.469 / 0.467 (clamp 5.2 / 10.3 m away; the extension length has converged: 0.469 -> 0.467), 0.451 / 0.444 / 0.412 (weaker supports); the edge ratio falls 0.781 -> 0.704 with the clamp moved. The 0.1-0.2 L flap band mean is 0.816 -> 0.819 (+0.4 %), 0.824, 0.825, 0.828 (+1.5 % at the most): inside the 0.1-0.2 L band the flap mean does not move by more than 2 % in any variant. The sign is the opposite of the hypothesis: the nearer and the stiffer the clamp, the higher the ratio (restraint adds some stiffness, 3 % for a clamp 10 m away, 15 % for the weakest support; the lower values of `rigid_uth` near the root include the compliance of the support itself, which the station fit reads). The extension itself is prismatic and exact: in the stations of the extension (z -8.6 .. -1.3 m of `ext10`) FE / CLT is 1.001-1.002 flap and edge (the circular root section carries its CLT).
+
+**Warping residual of u_z** (T19 `section_distortion`, flap pure moment; relative RMS of the departure from a plane; the value at the clamp itself is a ratio of two small numbers):
+
+| z m | base | ext5 | ext10 | rigid_uz | rigid_u | rigid_uth |
+|---|---|---|---|---|---|---|
+| -5 (inside the extension) | - | 0.30 | 0.03 | - | - | - |
+| -2 | - | 0.11 | 0.05 | - | - | - |
+| 0.58 | 0.61 | 0.22 | 0.13 | 0.98 | 0.98 | 0.99 |
+| 2.7 | 0.54 | 0.30 | 0.20 | 0.71 | 0.73 | 0.79 |
+| 4.7 | 0.42 | 0.29 | 0.23 | 0.46 | 0.47 | 0.50 |
+| 7.1 | 0.21 | 0.18 | 0.15 | 0.22 | 0.22 | 0.23 |
+| 9.9 | 0.07 | 0.06 | 0.06 | 0.08 | 0.08 | 0.08 |
+
+Part of the residual of T19 is clamp-born (0.61 -> 0.13 at 0.58 m with the clamp 10 m away; it is 0.03-0.05 inside the extension, away from both ends), but 0.23 remains at 4.7 m and 0.15 at 7.1 m (55-70 % of the base value) and the EI ratio does not move with it: the warping that relaxes with the distance from the clamp is not what lowers the EI. Releasing the warping at the clamp (`rigid_*`) makes the residual larger (0.98 at 0.58 m, 0.46 at 4.7 m) and the ratio smaller. The in-plane distortion measure of the same function (RMS in-plane displacement over the planar u_z amplitude) is 1.6-3.5 over 0.6-7.1 m in the base blade against 0.07-0.24 in the prismatic tubes (below): the section of the real blade ovalizes under bending and the prismatic ones do not; the extension lowers it to 0.4-2.6 (`ext10`) and not to the tube level.
+
+**Parked modes and S-2 tips** (K only, 12 modes and the S-4 classifier for the modes; the T10b scaled S-2 loads, ring reading, m; same mesh and loads as the stored production values). The `ext*` rows are models of a longer blade (a diagnostic, not comparable with the production row except through the last column); the `rigid_*` rows are the same blade with a different support:
+
+| variant | 1F / 1E / 2F / 2E Hz | vs base % | LC1 / LC2 / LC3 / LC4 vs base % | same, tip relative to the z = 0 section (rigid fit of the original root ring) |
+|---|---|---|---|---|
+| base | 0.714799 / 0.942775 / 2.189727 / 2.909839 | - | -1.3208 / 58.181 / 20.295 / 5.208 m | - |
+| ext5 | 0.680178 / 0.857357 / 2.075507 / 2.682614 | -4.8 / -9.1 / -5.2 / -7.8 | +10.9 / +1.0 / +4.5 / +5.1 | +0.52 / +0.09 / +0.75 / +0.33 |
+| ext10 | 0.643430 / 0.782509 / 1.939276 / 2.465498 | -10.0 / -17.0 / -11.4 / -15.3 | +25.4 / +2.2 / +8.9 / +11.0 | +0.65 / +0.11 / +0.86 / +0.40 |
+| rigid_uz | 0.710590 / 0.936701 / 2.187372 / 2.897034 | -0.6 / -0.6 / -0.1 / -0.4 | +0.9 / +0.2 / +0.4 / +0.7 | same |
+| rigid_u | 0.709291 / 0.933838 / 2.185331 / 2.890751 | -0.8 / -1.0 / -0.2 / -0.7 | +1.3 / +0.3 / +0.6 / +0.9 | same |
+| rigid_uth | 0.702045 / 0.905632 / 2.164723 / 2.825666 | -1.8 / -3.9 / -1.1 / -2.9 | +3.4 / +0.5 / +2.1 / +2.0 | same |
+
+The extension adds length, mass and compliance (it is not the blade): its tips are only meaningful against the z = 0 section, and there the blade portion deflects by +0.1 / +0.1 % (LC2) and +0.5-0.9 % (LC1, LC3; the extension's own gravity and the tip force acting through a longer lever are in those) of the production value with the clamp 5-10 m away: the stiffness of the blade portion itself does not change with its support. LC4 puts its 60 slices over the production span (nodes of the extension carry no load), but the tributary area of the 62 original root nodes includes the extension elements; that share is not separated from the +0.33 / +0.40 % of LC4 in the last column. The `rigid_*` supports are softer than the clamp by 0.1-0.8 % on the modes (`rigid_uth` -1.1..-3.9 %) and +0.2-0.9 % on the tips (+0.5-3.4 % for `rigid_uth`), in the direction that would widen, not close, the shell-beam gaps of T19 (modes -3.4..-6.2 %).
+
+**(b) Station membership and extraction** (`logs/l3xm/t20/report.md`, "(b)" and `extraction_bias/table.md`). FE / CLT flap at 4.73 m: bays as T19 0.481, multi-z bays dropped 0.474, replaced by single-z bays 0.476, node-z slabs +-0.1 m 0.457, +-0.3 m 0.469; the minimum over z 2.6-7.2 m is 0.481 / 0.474 / 0.476 / 0.457 / 0.469. The deficit stations 2.67, 3.66 and 4.73 m are single-z bays (110-126 nodes) and read the same in all five memberships (0.66-0.71, 0.53-0.56, 0.46-0.48); the 5.53 m station is the multi-z bay (403 nodes spanning 5.09-6.11 m) and reads 0.47-0.54; the clean station at 7.09 m moves from 0.566 to 0.545-0.632 with the membership of its neighbour (the fit window is +-2.7 m), the largest membership effect measured (+0.07). The T19 curvature extraction (local quadratic over +-2.7 m) applied to the rotation of a perfect beam with the CLT EI of the mesh reads 1.004 / 1.001 / 0.977 / 0.942 / 0.937 / 1.016 / 0.981 at z 0.58 / 1.52 / 2.67 / 3.66 / 4.73 / 5.53 / 7.09 m (edge 0.976-1.020): a window bias of at most 6 % where EI falls fastest, against FE / CLT of 0.48-0.66. Not extraction.
+
+**Controls: prismatic tubes and taper** (`tube_z*`, `taper_z4.7_s*`; same layups and circumferential discretization as the ring they repeat, clamp at one end and pure couple at the other, stations 1.6 m inside both ends):
+
+| section of the ring at z m | taper per m | FE / CLT flap | FE / CLT edge | warping residual (middle) | base blade at that z (flap / edge) |
+|---|---|---|---|---|---|
+| 2.73 | 0 | 1.012-1.014 | 0.986-0.988 | 0.01 | 0.662 / 0.911 |
+| 3.73 | 0 | 1.028-1.030 | 0.969-0.970 | 0.02 | 0.557 / 0.779 |
+| 4.65 | 0 | 1.040-1.042 | 0.950-0.951 | 0.02 | 0.481 / 0.722 |
+| 4.65 | +0.03 | 1.023-1.036 | 0.938-0.949 | 0.07 | |
+| 4.65 | +0.06 | 0.970-1.022 | 0.903-0.940 | 0.15 | |
+| 4.65 | -0.03 | 1.028-1.042 | 0.937-0.950 | 0.03 | |
+| 4.65 | -0.06 | 0.976-1.052 | 0.889-0.958 | 0.04 | |
+
+The shell FE carries the plane-cut CLT of these sections within 1-4 % (flap) / 1-5 % (edge) when the section is prismatic, so the CLT (the laminate A11, the mid-surface geometry, the material axes) and the shell element are consistent at the sections where the blade reads 0.48-0.66. An isotropic cone of 3-6 % per metre (read ad hoc from the principal extents of the mesh rings, not stored: the real section grows about 6 % / m along its major axis over 2.3-4.4 m and shrinks about 7-8 % / m along its minor axis over 4.4-7.8 m) reduces the ratio only to 0.97-1.02 flap and 0.89-0.95 edge, not to 0.5.
+
+**Measured / not established.** Measured: (a) the clamp (position and warping restraint) does not set the 0-0.2 L deficit and relaxing it deepens it; (b) membership and extraction move it by at most 0.07 (membership at the neighbour station) and 6 % (window bias); the FE section is not softer than its CLT in a prismatic setting (tubes 1.01-1.04) nor under an isotropic taper of 3-6 % per metre (0.97-1.02). Not established: **what in the blade between z 1.5 and 7.1 m makes the FE section 0.48-0.66 of its CLT**: only the real variation along z reproduces it, and the ovalization of the section (1.6-3.5 against 0.07-0.24 in the tubes) accompanies it; the candidates left untested are the wall-thickness / layup taper (the 64 mm root build-up drops along z; a thickness-varying tube was not built), the anisotropic circle-to-airfoil transition (major axis growing, minor axis shrinking: the isotropic cone is not that), and the twist and the web start (z 6.3 m; no tube of a section with webs was built); no tube or loft of those was run because each needs a layup or a lofted section built outside the mesher. The integrated effect is still F1 of T19 (B0: 0-0.2 L carries the modal gap and LC1 / LC4); the T20 supports do not move it by more than the 0.1-3.9 % above. The per-station FE EI is read from the rigid-fit rotation of a distorting section; the integrated rotation of the tip under the pure couple against its CLT integral was not compared (the F1 chain of T19 is the integrated measure). Not run: a clamp that is an RBE3-type (area-averaged) constraint other than the rigid-body projections above; `ext2` (1 diameter); CalculiX on any variant; IEA-15 / IEA-22 counterparts.
+
 ### IEA-3.4 vs criterion (feature document L9, criteria C1-C4 as written)
 
 C3 is read as the parent reading in L9 (a quantity passes when the shell is within 5 % of at least one SONATA variant). No band is widened; a
