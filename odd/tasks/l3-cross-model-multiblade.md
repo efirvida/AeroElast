@@ -88,7 +88,7 @@ Extends the L3 v2 closure (odd/tasks/l3-v2-closure.md L134) from "shell vs BeamD
 | T16 | S13 | worker: IEA-3.4 shell tip flap-EI deficit and shell-vs-CCX S-2 gap diagnosis (L31) | (a) done (L32); (b) cause found, 0.44 % remainder open (L33) | 245d5531, 13209281 |
 | T17 | S13 | worker: E3 plane-stress CalculiX LC1 on IEA-22 and IEA-15 N20, no production change (L34) | done (L35) | ba230cf8 |
 | T18 | S14 | T18a worker: CCX writer plane-stress law + consumer map + tests; T18b worker: rerun CCX S-2 LC1-LC4 and parked/rated modes on IEA-15/22/3.4 N20, update the three doc sections (L36) | done (L38, L39) | b573879d, aecfe01d, 6d8682d8 |
-| T19 | S15 | worker: IEA-3.4 shell/CCX-vs-beam-range gap: input or reference (L41) | in progress | |
+| T19 | S15 | worker: IEA-3.4 shell/CCX-vs-beam-range gap: input or reference (L41) | done (L42); 0-0.2 L FE-vs-CLT flap EI open | 91f53739 |
 
 ## Log
 
@@ -481,3 +481,15 @@ Extends the L3 v2 closure (odd/tasks/l3-v2-closure.md L134) from "shell vs BeamD
 - L41 (2026-12-02, user, answering "¿Qué hacemos ahora?" after the T11 verdict) "Diagnosticar IEA-3.4 primero
   (Recomendado)" — option text: "Es la pala atípica (todos los modos abajo, LC1-LC4 arriba, torsión sin converger). Ver si
   es la entrada o la referencia antes de dar el veredicto por cerrado." Recorded as S15; T19 opened.
+- L42 (2026-12-02, parent; worker mx5nn0aw-1-08p1, SLURM 11766194/96/200/201/203/204/205 dev, commit 91f53739)
+  **T19** on N20 (cache 065dda06aad3fc05, convergence = C2 study): the gap is **not in the 3D input** (plane-cut section
+  not softer than SONATA over 0.2-0.85 L; BD with the mesh EI is +1.9..+3.3 % on modes, -1.7..-4.4 % on tips vs SONATA;
+  twist sign, units, EC offsets 0.055 m RMS, mass/EA 0.98-1.06, geometry +-3 %, no mesh tear all excluded). Chain shell
+  FE / BD SON-a 21 st = sampling x input x FE-beyond-section: 1F -4.29 = -0.69 x +1.89 x -5.41; LC2 +29.79 = +13.70 x
+  -1.69 x +16.11 (parent re-multiplied both: identity holds). Reference sampling: SONATA 40 st vs 21 st LC2 +13.7 %,
+  modes -0.5..-1.3 %. FE beyond its section lives in 0-0.2 L (FE flap EI 0.48-0.66 of its own CLT at z 2.7-7.1 m, pure
+  moment = tip force, non-plane-section warping relaxing with distance from the clamp; root-clamp end effect untested)
+  carrying the modal gap and LC1/LC4, and in 0.85-1 L carrying LC2. Torsion: scaling GJ x0.584 moves modes <= 0.36 %,
+  LC1/2/4 <= 0.05 %, LC3 +1.43 % -> N30 torsion non-convergence does not bear. Open: cause of the root-region FE-vs-CLT
+  deficit; +-2.3 % modes / 3.4-4.3 % tips unattributed. Doc header bumped to S15/T19; cross-blade verdict text not
+  updated for T19.
