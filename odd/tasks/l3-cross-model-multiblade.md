@@ -593,3 +593,11 @@ Extends the L3 v2 closure (odd/tasks/l3-v2-closure.md L134) from "shell vs BeamD
   reference (1.104 against S*). T12 tip term falls to +5.6 / +4.3 % with consistent load and reading. Open: whether the
   converged consistent reference becomes the C3 reference (user decision); BD order on IEA-3.4; SON-w refined; IEA-15
   ladder; CCX with consistent load. Linear LC2 tip rotations are several rad at the scaled load (both models linear).
+- L52 (2026-12-02, parent) Native review: the T23+T24 slice (base d0004a13) exceeded the reviewer context budget; the
+  high-risk part (process boundary, tools/l3xm_t24_lc2.py) was reviewed as a167cad0..734ff4a7, lineage
+  review-0a7d95b0808d1d3d, lenses risk + reliability: **approved**, authority burned. Four non-blocking reliability
+  warnings left as follow-ups: R3-001 `--cases` without asw crashes and a failed control can reach the report unflagged;
+  R3-002 bd run dir exist_ok=False (reruns not idempotent), report reads fixed bd dirs only; R3-003 doc prose hardcodes
+  some measured values (p80/p100, node counts, extents); R3-004 profile table pairs blades by index, and the "as-written
+  solve matches the stored S-2 field to 0.0 m over all nodes" claim is checked only on the scalar ring-tip control.
+  T23 tools not natively reviewed (no risk signal of their own).
