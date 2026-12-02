@@ -96,7 +96,7 @@ Extends the L3 v2 closure (odd/tasks/l3-v2-closure.md L134) from "shell vs BeamD
 | T17 | S13 | worker: E3 plane-stress CalculiX LC1 on IEA-22 and IEA-15 N20, no production change (L34) | done (L35) | ba230cf8 |
 | T18 | S14 | T18a worker: CCX writer plane-stress law + consumer map + tests; T18b worker: rerun CCX S-2 LC1-LC4 and parked/rated modes on IEA-15/22/3.4 N20, update the three doc sections (L36) | done (L38, L39) | b573879d, aecfe01d, 6d8682d8 |
 | T19 | S15 | worker: IEA-3.4 shell/CCX-vs-beam-range gap: input or reference (L41) | done (L42); 0-0.2 L FE-vs-CLT flap EI open | 91f53739 |
-| T20 | S17 | worker: IEA-3.4 root clamp end effect on the 0-0.2 L FE-vs-CLT flap EI deficit (runs after T21) | pending | |
+| T20 | S17 | worker: IEA-3.4 root clamp end effect on the 0-0.2 L FE-vs-CLT flap EI deficit (runs after T21) | done (L45); cause of the deficit still open | 5f54a12f |
 | T21 | S16 | inline: cross-blade verdict text updated for T19, C3/C4 with the 40-station SON-a reading beside the as-written one | done (L44) | e0e5ab88 |
 
 ## Log
@@ -514,3 +514,15 @@ Extends the L3 v2 closure (odd/tasks/l3-v2-closure.md L134) from "shell vs BeamD
   gained the T19 attribution (not input, not sampling; F1 in 0-0.2 L for modes / LC1 / LC4, 0.85-1 L for LC2; torsion
   does not bear), the B0 test of the LC1/LC4 sign candidate, and open items (root deficit cause -> T20, F2, no IEA-15/22
   ladder). T20 next.
+- L45 (2026-12-02, parent; worker mx63bzgg-1-7rad, SLURM dev 11766403/12/27/39, 11766417 failed on ext2 (not rerun),
+  11766411 cancelled; commit 5f54a12f; check.sh quick 75 passed, 1 xfailed; RDD assess medium, review not due)
+  **T20**: the root clamp is **not** the cause of the 0-0.2 L FE-vs-CLT flap deficit. Base reproduces T19 (EI to 5e-9,
+  modes, LC1/LC2 tips). (a1) prismatic root extension 5.2 / 10.3 m, original mesh bit-identical (29 426 nodes, 30 209
+  elements): min flap FE/CLT z 2.7-7.1 m 0.481 -> 0.469 / 0.467, warping residual at 4.7 m 0.42 -> 0.23, extension
+  itself 1.001-1.002 (diagnostic model: 1F -5 / -10 %). (a2) supports that free warping (rigid_uz, rigid_u, rigid_uth)
+  lower the band mean 0.549 -> 0.512 / 0.503 / 0.466: restraint adds stiffness, opposite sign. (b) station membership
+  variants min 0.457-0.481 (largest effect +0.07 at 7.09 m); extraction bias on a perfect CLT beam <= 6 %. Controls:
+  prismatic tubes of the z 2.7/3.7/4.7 m sections read 1.01-1.04, isotropic taper +-3/+-6 %/m 0.97-1.02; ovalization
+  1.6-3.5 in the blade vs 0.07-0.24 in tubes. Open: what in z 1.5-7.1 m makes the FE section 0.48-0.66 of its CLT
+  (wall/layup taper, circle-to-airfoil transition, twist, web start at 6.3 m untested; each needs a layup/loft outside
+  the mesher); integrated tip rotation vs CLT integral not compared; no RBE3 clamp, no CCX variant, no IEA-15/22.
