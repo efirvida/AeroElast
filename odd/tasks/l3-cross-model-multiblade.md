@@ -116,8 +116,8 @@ Extends the L3 v2 closure (odd/tasks/l3-v2-closure.md L134) from "shell vs BeamD
 | T20 | S17 | worker: IEA-3.4 root clamp end effect on the 0-0.2 L FE-vs-CLT flap EI deficit (runs after T21) | done (L45); cause of the deficit still open | 5f54a12f |
 | T21 | S16 | inline: cross-blade verdict text updated for T19, C3/C4 with the 40-station SON-a reading beside the as-written one | done (L44) | e0e5ab88 |
 | T22 | S18 | worker: IEA-3.4 root 0-0.2 L FE-vs-CLT flap deficit, candidate by candidate on hand-built geometries | done (L47); 12-14 % remainder open | 61567a34 |
-| T23 | S20 | worker: IEA-3.4 torsion mesh non-convergence, cause and bearing | in progress | |
-| T24 | S19 | worker: LC2 review on IEA-22 and IEA-3.4, consistent references | in progress | |
+| T23 | S20 | worker: IEA-3.4 torsion mesh non-convergence, cause and bearing | done (L51) | a167cad0 |
+| T24 | S19 | worker: LC2 review on IEA-22 and IEA-3.4, consistent references | done (L51); C3 reference choice open | 5a009bea, a167cad0 (doc) |
 
 ## Log
 
@@ -578,3 +578,18 @@ Extends the L3 v2 closure (odd/tasks/l3-v2-closure.md L134) from "shell vs BeamD
   NINGUN RESULTADO DE 3.4 SERIA CONFIABLE". Parent note to the user: only IEA-3.4 torsion fails C2 (modes <= 0.18 %, S-2
   <= 0.23 %, EI/EA <= 0.57 % converge), but a non-converging torsion may signal a mesh defect not yet located. S19 (T24)
   and S20 (T23) opened, run in parallel (disjoint surfaces; doc text drafted in logs and integrated by the parent).
+- L51 (2026-12-02, parent; workers mx6dolfg (T23), mx6dolg7 (T24); commits a167cad0 (both doc subsections + T23
+  tools), 5a009bea (T24 tools); ruff clean; check.sh quick OK) **T23** (SLURM 11766673-11766792, list in the doc): IEA-3.4
+  compared quantities converged to N40 (N40 passes the quality gate; parked modes <= 0.09 %, S-2 <= 0.07 % from N30).
+  S-1 GJ non-convergence is the box station fit (two rings per slab); S-7 is response: 1.688 / 1.712 / 1.778 / 1.766
+  (N15-N40), closing at N40; W converges (-0.08 % N30->N40). Cause: in-plane distortion of the unstiffened non-prismatic
+  wall (rigid diaphragms: S-7 1.03-1.04, N-spread 9.5 -> 2.3 %); element quality, layer resolution, ring sampling
+  excluded. Separate unattributed local hoop-strain concentration at the aft thickness step z 10-12 m (0.2 % of W).
+  S-7 vs deck +76.6 % at N40: section distortion, not mesh. **T24** (sequana_cpu; dev MaxSubmit=1): LC2 chain closes
+  (product = total): IEA-22 +7.49 = a1 sampling +6.04 x a2 tip reading +2.03 x a3 load +0.77 x b tip/root FE +4.39 x
+  c section -5.55; IEA-3.4 +29.79 = +15.04 x +2.90 x +0.78 x +12.38 x -3.19. Against the converged, consistent
+  reference (SONATA 141 / 115 stations, axis load and reading, BD p60): IEA-22 -1.40 % (inside 5 %), IEA-3.4 +8.79 %
+  (outside; BD order not converged, p40-p150 +7.0..+9.0). T13's IEA-22 tip "collapse" (0.843) was the deck-station
+  reference (1.104 against S*). T12 tip term falls to +5.6 / +4.3 % with consistent load and reading. Open: whether the
+  converged consistent reference becomes the C3 reference (user decision); BD order on IEA-3.4; SON-w refined; IEA-15
+  ladder; CCX with consistent load. Linear LC2 tip rotations are several rad at the scaled load (both models linear).
