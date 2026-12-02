@@ -28,8 +28,12 @@ Extends the L3 v2 closure (odd/tasks/l3-v2-closure.md L134) from "shell vs BeamD
   force, distributed), scaled so the BD-deck tip deflection is the same fraction of the blade length as on IEA-15.
 - S6 (user L3) Order: IEA-15 gaps, then IEA-22, then IEA-3.4. IEA-3.4 missing OpenFAST files (ElastoDyn main, .fst) are
   downloaded from IEAWindSystems/IEA-3.4-130-RWT at a pinned commit recorded with its hash.
-- S7 The cross-blade consistency criterion ("consistente y extrapolable") is written in this document before any IEA-22
-  number is measured, and judged against it after; bands are never widened (AGENTS.md physics discipline).
+- S7 (rewritten by L48) "Extrapolable" means: the same method, applied to each blade against that blade's own reference
+  models (BeamDyn, ElastoDyn, SONATA, CalculiX), puts aeroelast close to the reference on every blade; the blades are
+  not compared with each other. User L48: "la idea es que nuestro aeroelast se valide en tres modelos diferentes."
+  Per-blade tests are C1-C3 of L9 with their bands unchanged; C4's "mismo conjunto de cantidades fuera, con el mismo
+  signo" cross-blade definition is withdrawn (kept as history), and the per-blade C4 range check is reported as
+  information. Bands are never widened (AGENTS.md physics discipline).
 - S8 (user L16 "si haz eso", on the parent's offer: atribuir el 7,5 % de LC2 propio de la cáscara comparando su perfil de
   deflexión contra su viga Euler-Bernoulli a lo largo de la envergadura) Locate along the span where the IEA-22 shell FE
   LC2 tip deflection (113.60 m, N20) exceeds the EB beam built with the shell's own EI(z) (104.60 m, +8.6 %), and say
@@ -91,7 +95,7 @@ Extends the L3 v2 closure (odd/tasks/l3-v2-closure.md L134) from "shell vs BeamD
 | T8 | S3 | workers (L14 split): T8a BeamDyn deck + SONATA x2; T8b CalculiX N20; T8c ElastoDyn; T8d parent table | done (L15, L18, L19) | 274e152f, 2d11ff9f, c05fdc75, T8d see L19 |
 | T9 | S6 | worker: IEA-3.4 inputs (pinned download, SONATA on windIO 2.1.1) | done (L11); IEA-3.4 TE-width finding open for T10 | |
 | T10 | S3, S4, S5 | workers (L22 split): T10a TE-width gate (mesher reading + shell mass vs deck); T10b convergence N15/N20/N30 + s2_factors; T10c full set (BD deck, SONATA x2, CCX N20, ED); T10d table | T10a done (L23); T10b done, C2 fails on torsion (L25); T10c done (L27, L32); T10d done, CCX modal cells filled (L29, L33) | 403fe725, 9fa9e8c3 |
-| T11 | S7 | worker (context backstop): cross-blade consistency verdict | done (L40) | 76aa6b33 |
+| T11 | S7 | worker (context backstop): cross-blade consistency verdict; reopened by L48 (per-blade reading), parent inline | done (L40); reopened (L48) | 76aa6b33 |
 | T12 | S8 | worker: LC2 shell-only flexibility, bending vs shear along the span, IEA-22 and IEA-15 (L16) | done (L17) | see L17 |
 | T13 | S9 | worker: shell EI vs SONATA EI per station + EB triangle, IEA-15 and IEA-22 (L20) | done (L21) | see L21 |
 | T14 | S10 | worker: rated 2E shell/CCX -1.317 % diagnosis on IEA-22 (K_SP / K_G variants) (L20) | done, cause narrowed (L21) | see L21 |
@@ -546,3 +550,9 @@ Extends the L3 v2 closure (odd/tasks/l3-v2-closure.md L134) from "shell vs BeamD
   references (rigid section) cannot carry. Remainder 0.066-0.080 (12-14 %), largest at z 7.09 m near the web start;
   web start not neutral in non-prismatic models (x5/x1 0.592 -> 0.802, x4/x3 0.669 -> 0.629). Convergence f 1/1.5/2:
   x4_all 0.629/0.633/0.619 (2.2 % f1.5->f2, not within 1 %), x3 0.023, x1 0.018, others <= 0.008. Not run: list_D/E.
+- L48 (2026-12-02, user, after the parent listed what is closed) verbatim: "cuando me referia extrapolar, no es que las
+  tres palas tuvieran comportamiento similar ya que son modelos completamente diferentes, la extrapolacion me referia a
+  que, si usamos el mismo metodo con las tres palas, comparando con sus  modelos numericos de referencia
+  beamdym,elastodymsonata calculix o el que fuera. nuestro modelo numerico aeroelast estba cerca de la referencia. Eso es
+  a lo que me referia con la extrapolacion. No a comparar las tres palas entre si. la idea es que nuestro aeroelast se
+  valide en tres modelos diferentes." S7 rewritten; T11 reopened for the per-blade verdict.
