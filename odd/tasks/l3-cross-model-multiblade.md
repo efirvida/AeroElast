@@ -57,6 +57,14 @@ Extends the L3 v2 closure (odd/tasks/l3-v2-closure.md L134) from "shell vs BeamD
   use la misma ley constitutiva que la cáscara y vuelvo a correr todas las filas de CalculiX en las tres palas: S-2 LC1–LC4
   y modos parado/rotando. Tiene impacto en tests: es código compartido." (plane-stress-equivalent through-thickness
   constants, L33/L35). Every consumer of the writer is listed and its moved numbers are reported, never re-banded.
+- S15 (L41) After the T11 verdict, "Diagnosticar IEA-3.4 primero (Recomendado)": "Es la pala atípica (todos los modos
+  abajo, LC1-LC4 arriba, torsión sin converger). Ver si es la entrada o la referencia antes de dar el veredicto por
+  cerrado." On IEA-3.4 N20 the shell and CalculiX (same mesh) agree (C1 0.866 %) but both sit outside the beam-model
+  range in the opposite way to IEA-15/22. Locate where that gap is born: in the 3D input (mesher reading of the windIO
+  yaml: layup, arcs, webs, TE, pitch axis, twist, units) or in the beam references (BeamDyn deck, SONATA 6x6 sampling
+  and extraction), and say whether the IEA-3.4 torsion non-convergence at N30 (L25) bears on it. Diagnosis only: no
+  production, mesher, criterion or band change; every candidate cause is confirmed or excluded by a measurement on the
+  same mesh configuration, and an unexplained remainder is reported as such.
 
 ## Tasks
 
@@ -80,6 +88,7 @@ Extends the L3 v2 closure (odd/tasks/l3-v2-closure.md L134) from "shell vs BeamD
 | T16 | S13 | worker: IEA-3.4 shell tip flap-EI deficit and shell-vs-CCX S-2 gap diagnosis (L31) | (a) done (L32); (b) cause found, 0.44 % remainder open (L33) | 245d5531, 13209281 |
 | T17 | S13 | worker: E3 plane-stress CalculiX LC1 on IEA-22 and IEA-15 N20, no production change (L34) | done (L35) | ba230cf8 |
 | T18 | S14 | T18a worker: CCX writer plane-stress law + consumer map + tests; T18b worker: rerun CCX S-2 LC1-LC4 and parked/rated modes on IEA-15/22/3.4 N20, update the three doc sections (L36) | done (L38, L39) | b573879d, aecfe01d, 6d8682d8 |
+| T19 | S15 | worker: IEA-3.4 shell/CCX-vs-beam-range gap: input or reference (L41) | in progress | |
 
 ## Log
 
@@ -469,4 +478,6 @@ Extends the L3 v2 closure (odd/tasks/l3-v2-closure.md L134) from "shell vs BeamD
   mass within 5 %, 2E below the beam range. Does not transfer: the shell's position inside the beam-model range and LC2 vs
   SONATA. Doc fixes: stale "not measured" for T13 (IEA-15/22 readings) and header S1-S14/T1-T18. Note: the C3 parent
   reading is lenient (both-variant reading would also fail IEA-15 LC3 -6.25 vs SON-w and IEA-3.4 LC3 +5.94 vs SON-a).
-
+- L41 (2026-12-02, user, answering "¿Qué hacemos ahora?" after the T11 verdict) "Diagnosticar IEA-3.4 primero
+  (Recomendado)" — option text: "Es la pala atípica (todos los modos abajo, LC1-LC4 arriba, torsión sin converger). Ver si
+  es la entrada o la referencia antes de dar el veredicto por cerrado." Recorded as S15; T19 opened.
