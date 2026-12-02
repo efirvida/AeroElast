@@ -102,7 +102,7 @@ Extends the L3 v2 closure (odd/tasks/l3-v2-closure.md L134) from "shell vs BeamD
 | T19 | S15 | worker: IEA-3.4 shell/CCX-vs-beam-range gap: input or reference (L41) | done (L42); 0-0.2 L FE-vs-CLT flap EI open | 91f53739 |
 | T20 | S17 | worker: IEA-3.4 root clamp end effect on the 0-0.2 L FE-vs-CLT flap EI deficit (runs after T21) | done (L45); cause of the deficit still open | 5f54a12f |
 | T21 | S16 | inline: cross-blade verdict text updated for T19, C3/C4 with the 40-station SON-a reading beside the as-written one | done (L44) | e0e5ab88 |
-| T22 | S18 | worker: IEA-3.4 root 0-0.2 L FE-vs-CLT flap deficit, candidate by candidate on hand-built geometries | in progress | |
+| T22 | S18 | worker: IEA-3.4 root 0-0.2 L FE-vs-CLT flap deficit, candidate by candidate on hand-built geometries | done (L47); 12-14 % remainder open | 61567a34 |
 
 ## Log
 
@@ -534,3 +534,15 @@ Extends the L3 v2 closure (odd/tasks/l3-v2-closure.md L134) from "shell vs BeamD
 - L46 (2026-12-02, user) after the T20 report, "metele mano"; asked what to, the user chose "Seguir con la raíz de la
   IEA-3.4" (option text recorded as S18). A native review of the accumulated branch offered by inspect (base 3f637b90,
   ~300 paths) was not started: not a work-unit candidate; the T20 slice assessed medium, not due. T22 opened.
+- L47 (2026-12-02, parent; workers mx66iblg / mx66rh3h / mx678rm5 / mx69t0te timed out by the 4-min stall watchdog
+  (the last two left the runs), mx6bfiz9 wrote the doc; SLURM dev 11766511, 547, 548, 555, 576, 577, 582, 586, 593, 600;
+  commit 61567a34; report.md regenerated with f = 2; check.sh quick OK; RDD assess medium, not due) **T22**: the root
+  deficit is real flexibility (integrated rotation z 2.67-7.09 m FE / CLT 1.975, equivalent EI 0.506) and is carried by
+  the **non-prismatic loft**, not by layup taper (c1 1.014), twist (c3 1.041) or the web start alone (c4 1.041, c4b
+  1.023-1.026). Shape change alone 0.80, centre-line path alone 0.815 (leans 0.05/0.10/0.20 -> 0.988/0.865/0.620),
+  shape + centre 0.60, real loft 0.61, all features 0.62-0.63 vs real blade 0.553 (integrated 0.578 vs 0.506). Rigid
+  in-plane diaphragms remove it (x2_loft 0.613 -> 1.053 / 1.132; 0.947 of the control with the same diaphragms):
+  interpretation, in-plane section distortion of the unstiffened non-prismatic wall, which plane-cut CLT and the beam
+  references (rigid section) cannot carry. Remainder 0.066-0.080 (12-14 %), largest at z 7.09 m near the web start;
+  web start not neutral in non-prismatic models (x5/x1 0.592 -> 0.802, x4/x3 0.669 -> 0.629). Convergence f 1/1.5/2:
+  x4_all 0.629/0.633/0.619 (2.2 % f1.5->f2, not within 1 %), x3 0.023, x1 0.018, others <= 0.008. Not run: list_D/E.
