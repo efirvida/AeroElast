@@ -65,6 +65,13 @@ Extends the L3 v2 closure (odd/tasks/l3-v2-closure.md L134) from "shell vs BeamD
   and extraction), and say whether the IEA-3.4 torsion non-convergence at N30 (L25) bears on it. Diagnosis only: no
   production, mesher, criterion or band change; every candidate cause is confirmed or excluded by a measurement on the
   same mesh configuration, and an unexplained remainder is reported as such.
+- S16 (L43) Verdict update after T19, user option "Actualizar el veredicto y cerrar L3": "Incorporo T19 al texto del
+  veredicto cross-blade en docs/validation_cross_model.md, recalculo C3 con la referencia de 40 estaciones y dejo el
+  déficit de raíz documentado como hallazgo abierto." The criterion as written (L9) and its as-written results stay; the
+  40-station reading is reported beside them, never in place of them, and no band moves.
+- S17 (L43) Root end effect, user option "Probar el efecto de borde en la raíz": "Abro T20 con un worker: alejo el
+  empotramiento (raíz extendida o clamp por anillo/RBE) y veo si el déficit FE-vs-CLT en 0-0.2 L baja. Lleva jobs SLURM
+  de dev." Diagnosis only, IEA-3.4 N20 mesh configuration of T19.
 
 ## Tasks
 
@@ -89,6 +96,8 @@ Extends the L3 v2 closure (odd/tasks/l3-v2-closure.md L134) from "shell vs BeamD
 | T17 | S13 | worker: E3 plane-stress CalculiX LC1 on IEA-22 and IEA-15 N20, no production change (L34) | done (L35) | ba230cf8 |
 | T18 | S14 | T18a worker: CCX writer plane-stress law + consumer map + tests; T18b worker: rerun CCX S-2 LC1-LC4 and parked/rated modes on IEA-15/22/3.4 N20, update the three doc sections (L36) | done (L38, L39) | b573879d, aecfe01d, 6d8682d8 |
 | T19 | S15 | worker: IEA-3.4 shell/CCX-vs-beam-range gap: input or reference (L41) | done (L42); 0-0.2 L FE-vs-CLT flap EI open | 91f53739 |
+| T20 | S17 | worker: IEA-3.4 root clamp end effect on the 0-0.2 L FE-vs-CLT flap EI deficit (runs after T21) | pending | |
+| T21 | S16 | inline: cross-blade verdict text updated for T19, C3/C4 with the 40-station SON-a reading beside the as-written one | done (L44) | e0e5ab88 |
 
 ## Log
 
@@ -493,3 +502,15 @@ Extends the L3 v2 closure (odd/tasks/l3-v2-closure.md L134) from "shell vs BeamD
   LC1/2/4 <= 0.05 %, LC3 +1.43 % -> N30 torsion non-convergence does not bear. Open: cause of the root-region FE-vs-CLT
   deficit; +-2.3 % modes / 3.4-4.3 % tips unattributed. Doc header bumped to S15/T19; cross-blade verdict text not
   updated for T19.
+- L43 (2026-12-02, user, answering "¿Cómo seguimos?" after T19, whose options were "Actualizar el veredicto y cerrar L3
+  (Recomendado)", "Probar el efecto de borde en la raíz" and "Las dos, en orden") "Las dos, en orden": option text
+  "Primero el veredicto con la referencia de 40 estaciones y después T20 sobre la raíz." Recorded as S16 (T21, done
+  first) and S17 (T20).
+- L44 (2026-12-02, parent, commit e0e5ab88; check.sh quick 75 passed, 1 xfailed) **T21**: verdict unchanged (C4 NOT MET,
+  read on the 21-station references as written). Sensitivity row added for IEA-3.4 from `logs/l3xm/t19/bd/report/table.md`
+  (son40 -> shell FE): C3 1F -3.62, 1E -3.07, 2F -0.86, 2E -3.16, LC3 +3.77 pass, LC2 +14.14 fails, LC1 +5.87 / LC4 +3.32
+  softer; C4 keeps 8 of 9 out with the same signs (son40 sets the limit on 1F, 2F, 2E, LC1, LC2, LC4; SON-w 21 st on 1E,
+  LC3). Not used for the verdict: no 40-station SONATA on IEA-15, IEA-22 SONATA at deck stations only. Verdict text
+  gained the T19 attribution (not input, not sampling; F1 in 0-0.2 L for modes / LC1 / LC4, 0.85-1 L for LC2; torsion
+  does not bear), the B0 test of the LC1/LC4 sign candidate, and open items (root deficit cause -> T20, F2, no IEA-15/22
+  ladder). T20 next.
