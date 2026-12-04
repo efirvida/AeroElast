@@ -621,6 +621,8 @@ groups:
       membrane-bending coupling, and the first five matched modal frequencies.
       Each comparison states its own kind and reference, so the group declares
       neither.
+      2026-12-04 (T22, l5-one-way): `coherence --group 18` refreshed the `<file>:<line>` citations
+      only (source digest equal to the stored one); measured blocks untouched.
 
   - id: "19"
     title: >-
@@ -726,6 +728,8 @@ groups:
       (nx = 8 / 16 / 32 / 64 / 128: 5.29 / 3.60 / 2.02 / 1.39 / 1.20 %). The 1.39 %
       is a compensation: CalculiX S8R NLGEOM reads the plate 3.3 % below the
       elastica and the updated-Lagrangian solve sits 2.0 % above CalculiX.
+      2026-12-04 (T22, l5-one-way): `coherence --group 22` refreshed the `<file>:<line>` citations
+      only (source digest equal to the stored one); measured blocks untouched.
 
   - id: "23"
     title: >-
@@ -830,6 +834,8 @@ groups:
       means the whole array is inside the pair of bounds the comparison used to
       apply entry by entry. One symmetry check is a property and is excluded by
       line.
+      2026-12-04 (T22, l5-one-way): `coherence --group 25` refreshed the `<file>:<line>` citations
+      only (source digest equal to the stored one); measured blocks untouched.
 
   - id: "26"
     title: >-
@@ -875,6 +881,8 @@ groups:
       solution for the same coupon, and one is the element against a
       separately authored CCX deck. Two decoupled controls are excluded by
       line, because they assert that nothing happens.
+      2026-12-04 (T22, l5-one-way): `coherence --group 26` refreshed the `<file>:<line>` citations
+      only (source digest equal to the stored one); measured blocks untouched.
 
   - id: "27"
     title: >-
@@ -1347,6 +1355,8 @@ groups:
       at the loaded free edge (5.8838 -> 6.5803 MPa with refinement), which
       the row deliberately does not read. Evidence:
       `odd/tasks/composite-ply-stress-recovery.md` (T1-T4) and issue #27.
+      2026-12-04 (T22, l5-one-way): `coherence --group 36` refreshed the `<file>:<line>` citations
+      only (source digest equal to the stored one); measured blocks untouched.
 
   - id: '37'
     title: >-
@@ -1588,6 +1598,9 @@ groups:
       Pinched cylinder against the MacNeal-Harder closed form, refined; thin twisted beam
       (b = 0.05 in) against Simo, Fox and Rifai (1989). Added 2026-10-13 to give the Ko rows a
       second arbiter.
+      2026-12-04 (T22, l5-one-way): `coherence --group 46` refreshed the `<file>:<line>` citations
+      only (the edits since the 5e0aa00 measurement are a removed import and `zip(strict=False)`);
+      measured blocks untouched.
 
   - id: '47'
     title: Scordelis-Lo roof against CalculiX S8R, refined
@@ -1678,6 +1691,8 @@ groups:
       b = 0.1 / 0.05 / 0.025, so the elastica is a valid arbiter only here. Bisshopp and Drucker
       1945 via Bathe and Bolourchi 1979; the table values were re-derived by shooting. The default
       updated-Lagrangian scheme is the subject of group 33.
+      2026-12-04 (T22, l5-one-way): `coherence --group 52` refreshed the `<file>:<line>` citations
+      only (source digest equal to the stored one); measured blocks untouched.
 
   - id: '53'
     title: Large-deflection shell strip (b = 0.1) against CalculiX S8R NLGEOM
@@ -1830,6 +1845,12 @@ groups:
       AeroDyn Theory Manual (Moriarty & Hansen 2005, NREL/TP-500-36881,
       p. 22), Viterna equations [98]-[102] and the two limits at 90 deg.
       Source absolute bounds are retained; no measurement or verdict recorded.
+      2026-12-04 (T22, l5-one-way): the hand-imported row id `viterna_manual.closed_form` is now the
+      id the extractor derives (`viterna_manual.test_viterna_matches_aerodyn_theory_manu.single`,
+      `contract.yaml` target renamed with it) and its four citations point at the lines the assertions
+      now sit on (257/258/261/262 -> 263/271/281/289), so `coherence` pairs them and keeps the
+      measured blocks (1f0adaf) and `expected`; the test body is unchanged since 1f0adaf (only the
+      YAML path import above it moved).
 
   - id: '68'
     title: >-
@@ -1881,12 +1902,15 @@ groups:
           - test_projector_rings_are_realisable_on_the_gmsh_mesh
           - test_cli_forwards_chord_sizing_keys_to_gmsh_blade_mesh
           - test_runner_forwards_chord_sizing_keys_to_gmsh_blade_mesh
-          - test_cli_without_chord_keys_keeps_the_previous_kwargs
-          - test_runner_without_chord_keys_keeps_the_previous_kwargs
+          - test_cli_without_sizing_is_refused_not_defaulted
+          - test_runner_without_sizing_is_refused_not_defaulted
         reason: >-
           Wiring and realisability guards of the gmsh coupling mesh (keys forwarded, every ring has a wall-flow section,
-          kwargs unchanged without the keys). No quantity is compared with an independent reference.
+          a block without sizing is refused, not defaulted). No quantity is compared with an independent reference.
     provenance_note: >-
+      2026-12-04 (T22, l5-one-way): the two `non_validation_tests` declarations `test_{cli,runner}_without_chord_keys_keeps_the_previous_kwargs`
+      matched nothing; the tests were renamed to `test_{cli,runner}_without_sizing_is_refused_not_defaulted` at c685f89b
+      (same wiring-guard class, no comparison), so the declarations follow the rename; no row or measured block touched.
       Added to the store 2026-11-23 (L-S85, odd/tasks/gmsh-official-mesher.md) with every comparison not_measured. The
       only comparison is the load realised on a strip with an unrealisable ring against the same strip's own
       realisation without that ring and against the strip's force and moment resultants (atol 1e-9 / 1e-12): a

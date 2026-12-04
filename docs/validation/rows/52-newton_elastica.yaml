@@ -7,7 +7,7 @@ rows:
   - tests/validation/element/test_static_nonlinear_newton_elastica.py::test_newton_scheme_narrow_strip_matches_the_elastica[1.0]
   validates: 'Narrow strip, mesh and step converged: tip deflection and shortening vs the elastica.'
   comparisons:
-  - label: rtol at line 92
+  - label: rtol at line 44
     asserted: true
     reference:
       kind: paper
@@ -16,7 +16,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.01
-      source: tests/validation/element/test_static_nonlinear_newton_elastica.py:92
+      source: tests/validation/element/test_static_nonlinear_newton_elastica.py:44
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -27,7 +27,7 @@ rows:
       margin_pct: 0.3579
       text: 'alpha=1.0 tip w/L, narrow strip, newton scheme vs the elastica reference table of Bisshopp & Drucker (1945), tabulated by Bathe & Bolourchi (1979): 0.3579% (bound: 1.0000%)'
       digest: 983f96689d16fa4a
-  - label: rtol at line 99
+  - label: rtol at line 51
     asserted: true
     reference:
       kind: paper
@@ -36,7 +36,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.01
-      source: tests/validation/element/test_static_nonlinear_newton_elastica.py:99
+      source: tests/validation/element/test_static_nonlinear_newton_elastica.py:51
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -56,7 +56,7 @@ rows:
   - tests/validation/element/test_static_nonlinear_newton_elastica.py::test_newton_scheme_narrow_strip_matches_the_elastica[2.0]
   validates: 'Narrow strip, mesh and step converged: tip deflection and shortening vs the elastica.'
   comparisons:
-  - label: rtol at line 92
+  - label: rtol at line 44
     asserted: true
     reference:
       kind: paper
@@ -65,7 +65,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.01
-      source: tests/validation/element/test_static_nonlinear_newton_elastica.py:92
+      source: tests/validation/element/test_static_nonlinear_newton_elastica.py:44
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -76,7 +76,7 @@ rows:
       margin_pct: 0.388
       text: 'alpha=2.0 tip w/L, narrow strip, newton scheme vs the elastica reference table of Bisshopp & Drucker (1945), tabulated by Bathe & Bolourchi (1979): 0.3880% (bound: 1.0000%)'
       digest: d4834245ed580d83
-  - label: rtol at line 99
+  - label: rtol at line 51
     asserted: true
     reference:
       kind: paper
@@ -85,7 +85,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.01
-      source: tests/validation/element/test_static_nonlinear_newton_elastica.py:99
+      source: tests/validation/element/test_static_nonlinear_newton_elastica.py:51
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:

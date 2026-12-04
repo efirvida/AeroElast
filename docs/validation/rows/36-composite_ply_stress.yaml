@@ -7,7 +7,7 @@ rows:
   - tests/validation/parity/test_composite_ply_stress_parity.py::test_top_fibre_ply_stress_matches_clt[sym_0_90s]
   validates: TOP stress of a composite shell is the topmost ply's stress, not the smeared mean.
   comparisons:
-  - label: rtol at line 394
+  - label: rtol at line 393
     asserted: true
     reference:
       kind: analytical
@@ -15,7 +15,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.05
-      source: tests/validation/parity/test_composite_ply_stress_parity.py:394
+      source: tests/validation/parity/test_composite_ply_stress_parity.py:393
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -35,7 +35,7 @@ rows:
   - tests/validation/parity/test_composite_ply_stress_parity.py::test_top_fibre_ply_stress_matches_clt[sym_90_0s]
   validates: TOP stress of a composite shell is the topmost ply's stress, not the smeared mean.
   comparisons:
-  - label: rtol at line 394
+  - label: rtol at line 393
     asserted: true
     reference:
       kind: analytical
@@ -43,7 +43,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.05
-      source: tests/validation/parity/test_composite_ply_stress_parity.py:394
+      source: tests/validation/parity/test_composite_ply_stress_parity.py:393
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -63,7 +63,7 @@ rows:
   - tests/validation/parity/test_composite_ply_stress_parity.py::test_bottom_fibre_ply_stress_matches_clt[sym_0_90s]
   validates: BOTTOM stress is the bottommost ply's stress — the symmetric-twin claim of the TOP one.
   comparisons:
-  - label: rtol at line 413
+  - label: rtol at line 412
     asserted: true
     reference:
       kind: analytical
@@ -71,7 +71,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.05
-      source: tests/validation/parity/test_composite_ply_stress_parity.py:413
+      source: tests/validation/parity/test_composite_ply_stress_parity.py:412
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -91,7 +91,7 @@ rows:
   - tests/validation/parity/test_composite_ply_stress_parity.py::test_bottom_fibre_ply_stress_matches_clt[sym_90_0s]
   validates: BOTTOM stress is the bottommost ply's stress — the symmetric-twin claim of the TOP one.
   comparisons:
-  - label: rtol at line 413
+  - label: rtol at line 412
     asserted: true
     reference:
       kind: analytical
@@ -99,7 +99,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.05
-      source: tests/validation/parity/test_composite_ply_stress_parity.py:413
+      source: tests/validation/parity/test_composite_ply_stress_parity.py:412
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -119,7 +119,7 @@ rows:
   - tests/validation/parity/test_composite_ply_stress_parity.py::test_production_rust_laminate_top_fibre_matches_clt[sym_0_90s]
   validates: The production section form (Rust ``Laminate``) resolves the same outer ply.
   comparisons:
-  - label: rtol at line 547
+  - label: rtol at line 546
     asserted: true
     reference:
       kind: analytical
@@ -127,7 +127,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.05
-      source: tests/validation/parity/test_composite_ply_stress_parity.py:547
+      source: tests/validation/parity/test_composite_ply_stress_parity.py:546
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -147,7 +147,7 @@ rows:
   - tests/validation/parity/test_composite_ply_stress_parity.py::test_production_rust_laminate_top_fibre_matches_clt[sym_90_0s]
   validates: The production section form (Rust ``Laminate``) resolves the same outer ply.
   comparisons:
-  - label: rtol at line 547
+  - label: rtol at line 546
     asserted: true
     reference:
       kind: analytical
@@ -155,7 +155,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.05
-      source: tests/validation/parity/test_composite_ply_stress_parity.py:547
+      source: tests/validation/parity/test_composite_ply_stress_parity.py:546
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -175,7 +175,7 @@ rows:
   - tests/validation/parity/test_composite_ply_stress_parity.py::test_production_rust_laminate_bottom_fibre_matches_clt[sym_0_90s]
   validates: BOTTOM of the production form is the bottommost ply's stress (same claim, other edge).
   comparisons:
-  - label: rtol at line 564
+  - label: rtol at line 563
     asserted: true
     reference:
       kind: analytical
@@ -183,7 +183,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.05
-      source: tests/validation/parity/test_composite_ply_stress_parity.py:564
+      source: tests/validation/parity/test_composite_ply_stress_parity.py:563
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -203,7 +203,7 @@ rows:
   - tests/validation/parity/test_composite_ply_stress_parity.py::test_production_rust_laminate_bottom_fibre_matches_clt[sym_90_0s]
   validates: BOTTOM of the production form is the bottommost ply's stress (same claim, other edge).
   comparisons:
-  - label: rtol at line 564
+  - label: rtol at line 563
     asserted: true
     reference:
       kind: analytical
@@ -211,7 +211,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.05
-      source: tests/validation/parity/test_composite_ply_stress_parity.py:564
+      source: tests/validation/parity/test_composite_ply_stress_parity.py:563
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -231,7 +231,7 @@ rows:
   - tests/validation/parity/test_composite_ply_stress_parity.py::test_bending_top_and_bottom_match_clt_at_two_stations
   validates: 'Pure bending: the CLT through-thickness profile holds at centre and 3/4 span.'
   comparisons:
-  - label: rtol at line 873 (station=centre)
+  - label: rtol at line 854 (station=centre)
     asserted: true
     reference:
       kind: analytical
@@ -239,7 +239,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.05
-      source: tests/validation/parity/test_composite_ply_stress_parity.py:873
+      source: tests/validation/parity/test_composite_ply_stress_parity.py:854
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -250,7 +250,7 @@ rows:
       margin_pct: 0.0003
       text: '[0/90]s pure bending centre TOP outer-fibre ply sigma_xx vs CLT closed form re-implemented in this test (Jones 1999 / Reddy 2004), pure-bending sigma(z) = Qbar(theta_ply) . (z D^-1 M): 271169 vs 271170 (error: 0.0003%, bound: 5.0000%)'
       digest: 267dcd62432ee62a
-  - label: rtol at line 884 (station=centre)
+  - label: rtol at line 865 (station=centre)
     asserted: true
     reference:
       kind: analytical
@@ -258,7 +258,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.05
-      source: tests/validation/parity/test_composite_ply_stress_parity.py:884
+      source: tests/validation/parity/test_composite_ply_stress_parity.py:865
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -269,7 +269,7 @@ rows:
       margin_pct: 0.0003
       text: '[0/90]s pure bending centre BOTTOM outer-fibre ply sigma_xx vs CLT closed form re-implemented in this test (Jones 1999 / Reddy 2004), pure-bending sigma(z) = Qbar(theta_ply) . (z D^-1 M): -271169 vs -271170 (error: 0.0003%, bound: 5.0000%)'
       digest: 30175b28fcf0fb8c
-  - label: rtol at line 873 (station=three_quarter)
+  - label: rtol at line 854 (station=three_quarter)
     asserted: true
     reference:
       kind: analytical
@@ -277,7 +277,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.05
-      source: tests/validation/parity/test_composite_ply_stress_parity.py:873
+      source: tests/validation/parity/test_composite_ply_stress_parity.py:854
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -288,7 +288,7 @@ rows:
       margin_pct: 0.0012
       text: '[0/90]s pure bending three_quarter TOP outer-fibre ply sigma_xx vs CLT closed form re-implemented in this test (Jones 1999 / Reddy 2004), pure-bending sigma(z) = Qbar(theta_ply) . (z D^-1 M): 271167 vs 271170 (error: 0.0012%, bound: 5.0000%)'
       digest: ad33ceb08d7646d7
-  - label: rtol at line 884 (station=three_quarter)
+  - label: rtol at line 865 (station=three_quarter)
     asserted: true
     reference:
       kind: analytical
@@ -296,7 +296,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.05
-      source: tests/validation/parity/test_composite_ply_stress_parity.py:884
+      source: tests/validation/parity/test_composite_ply_stress_parity.py:865
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -316,7 +316,7 @@ rows:
   - tests/validation/parity/test_composite_ply_stress_parity.py::test_bending_kappa_matches_D_inverse_M
   validates: The recovered curvature is ``kappa = D^-1 M`` from the closed-form ``D`` and applied ``M``.
   comparisons:
-  - label: rtol at line 1013 (station=centre, comp=0)
+  - label: rtol at line 994 (station=centre, comp=0)
     asserted: true
     reference:
       kind: analytical
@@ -324,7 +324,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.05
-      source: tests/validation/parity/test_composite_ply_stress_parity.py:1013
+      source: tests/validation/parity/test_composite_ply_stress_parity.py:994
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -335,7 +335,7 @@ rows:
       margin_pct: 0.0022
       text: '[0/90]s pure bending centre kappa_x (bending) vs CLT closed form re-implemented in this test (Jones 1999 / Reddy 2004), kappa = D^-1 M for the pure bending moment M = [m_x, 0, 0]: 0.000899943 vs 0.000899963 (error: 0.0022%, bound: 5.0000%)'
       digest: 03df453307b3466b
-  - label: rtol at line 1013 (station=centre, comp=1)
+  - label: rtol at line 994 (station=centre, comp=1)
     asserted: true
     reference:
       kind: analytical
@@ -343,7 +343,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.05
-      source: tests/validation/parity/test_composite_ply_stress_parity.py:1013
+      source: tests/validation/parity/test_composite_ply_stress_parity.py:994
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -354,7 +354,7 @@ rows:
       margin_pct: 0.6228
       text: '[0/90]s pure bending centre kappa_y (Poisson-coupled) vs CLT closed form re-implemented in this test (Jones 1999 / Reddy 2004), kappa = D^-1 M for the pure bending moment M = [m_x, 0, 0]: -0.000112971 vs -0.00011368 (error: 0.6228%, bound: 5.0000%)'
       digest: ecf9a52d328fe89d
-  - label: rtol at line 1013 (station=three_quarter, comp=0)
+  - label: rtol at line 994 (station=three_quarter, comp=0)
     asserted: true
     reference:
       kind: analytical
@@ -362,7 +362,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.05
-      source: tests/validation/parity/test_composite_ply_stress_parity.py:1013
+      source: tests/validation/parity/test_composite_ply_stress_parity.py:994
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -373,7 +373,7 @@ rows:
       margin_pct: 0.0108
       text: '[0/90]s pure bending three_quarter kappa_x (bending) vs CLT closed form re-implemented in this test (Jones 1999 / Reddy 2004), kappa = D^-1 M for the pure bending moment M = [m_x, 0, 0]: 0.000899865 vs 0.000899963 (error: 0.0108%, bound: 5.0000%)'
       digest: 647aebe664afef48
-  - label: rtol at line 1013 (station=three_quarter, comp=1)
+  - label: rtol at line 994 (station=three_quarter, comp=1)
     asserted: true
     reference:
       kind: analytical
@@ -381,7 +381,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.05
-      source: tests/validation/parity/test_composite_ply_stress_parity.py:1013
+      source: tests/validation/parity/test_composite_ply_stress_parity.py:994
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -401,7 +401,7 @@ rows:
   - tests/validation/parity/test_composite_ply_stress_parity.py::test_angle_ply_rotates_Qbar_per_ply
   validates: The +45 outer ply and its -45 neighbour carry opposite per-ply shear.
   comparisons:
-  - label: rtol at line 1150
+  - label: rtol at line 1131
     asserted: true
     reference:
       kind: analytical
@@ -409,7 +409,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.05
-      source: tests/validation/parity/test_composite_ply_stress_parity.py:1150
+      source: tests/validation/parity/test_composite_ply_stress_parity.py:1131
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -420,7 +420,7 @@ rows:
       margin_pct: 0.9106
       text: '[+45,-45]s TOP outer-ply sigma_xy vs CLT closed form re-implemented in this test (Jones 1999 / Reddy 2004), per-ply Qbar(theta) . eps0, sigma_xy of the +45 outer ply: 816188 vs 808824 (error: 0.9106%, bound: 5.0000%)'
       digest: b09c376d775256d9
-  - label: rtol at line 1161
+  - label: rtol at line 1142
     asserted: true
     reference:
       kind: analytical
@@ -428,7 +428,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.05
-      source: tests/validation/parity/test_composite_ply_stress_parity.py:1161
+      source: tests/validation/parity/test_composite_ply_stress_parity.py:1142
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -439,7 +439,7 @@ rows:
       margin_pct: 0.9334
       text: '[+45,-45]s MIDDLE neighbour-ply sigma_xy vs CLT closed form re-implemented in this test (Jones 1999 / Reddy 2004), per-ply Qbar(theta) . eps0, sigma_xy of the -45 neighbour ply: -801274 vs -808824 (error: 0.9334%, bound: 5.0000%)'
       digest: d40d34d2b948b461
-  - label: rtol at line 1191 (label=TOP (+45), value=outer['sxx'], ref=float(outer_clt[0]))
+  - label: rtol at line 1172 (label=TOP (+45), value=outer['sxx'], ref=float(outer_clt[0]))
     asserted: true
     reference:
       kind: analytical
@@ -447,7 +447,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.05
-      source: tests/validation/parity/test_composite_ply_stress_parity.py:1191
+      source: tests/validation/parity/test_composite_ply_stress_parity.py:1172
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -458,7 +458,7 @@ rows:
       margin_pct: 0.3218
       text: '[+45,-45]s TOP (+45) sigma_xx vs CLT closed form re-implemented in this test (Jones 1999 / Reddy 2004), per-ply Qbar(theta) . eps0, sigma_xx: 2.00644e+06 vs 2e+06 (error: 0.3218%, bound: 5.0000%)'
       digest: b4f1325615c597bc
-  - label: rtol at line 1191 (label=MIDDLE (-45), value=neighbour['sxx'], ref=float(neighbour_clt[0]))
+  - label: rtol at line 1172 (label=MIDDLE (-45), value=neighbour['sxx'], ref=float(neighbour_clt[0]))
     asserted: true
     reference:
       kind: analytical
@@ -466,7 +466,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.05
-      source: tests/validation/parity/test_composite_ply_stress_parity.py:1191
+      source: tests/validation/parity/test_composite_ply_stress_parity.py:1172
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:

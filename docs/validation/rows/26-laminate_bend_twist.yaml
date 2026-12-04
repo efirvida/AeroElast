@@ -7,7 +7,7 @@ rows:
   - tests/validation/blade/test_laminate_bend_twist.py::test_unbalanced_layup_matches_the_free_edge_reference
   validates: The tip-force coupon must match the free-edge reference, 1:1.
   comparisons:
-  - label: rtol at line 329
+  - label: rtol at line 327
     asserted: true
     reference:
       kind: analytical
@@ -15,7 +15,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.05
-      source: tests/validation/blade/test_laminate_bend_twist.py:329
+      source: tests/validation/blade/test_laminate_bend_twist.py:327
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -35,7 +35,7 @@ rows:
   - tests/validation/blade/test_laminate_bend_twist.py::test_constant_moment_interior_state_is_the_free_edge_state
   validates: The interior of a constant-moment strip must satisfy ``M = D kappa``.
   comparisons:
-  - label: rtol at line 430
+  - label: rtol at line 428
     asserted: true
     reference:
       kind: analytical
@@ -43,7 +43,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.05
-      source: tests/validation/blade/test_laminate_bend_twist.py:430
+      source: tests/validation/blade/test_laminate_bend_twist.py:428
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -63,7 +63,7 @@ rows:
   - tests/validation/blade/test_laminate_bend_twist.py::test_constant_moment_tip_twist_matches_the_free_edge_state
   validates: Tip twist under a constant moment equals the free-edge state, 1:1.
   comparisons:
-  - label: rtol at line 448
+  - label: rtol at line 446
     asserted: true
     reference:
       kind: analytical
@@ -71,7 +71,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.05
-      source: tests/validation/blade/test_laminate_bend_twist.py:448
+      source: tests/validation/blade/test_laminate_bend_twist.py:446
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -91,7 +91,7 @@ rows:
   - tests/validation/blade/test_laminate_bend_twist.py::test_ritz_reference_converges_and_matches_the_element
   validates: The independent Ritz reference vs the element, per layup.
   comparisons:
-  - label: rtol at line 680
+  - label: rtol at line 678
     asserted: true
     reference:
       kind: analytical
@@ -99,7 +99,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.05
-      source: tests/validation/blade/test_laminate_bend_twist.py:680
+      source: tests/validation/blade/test_laminate_bend_twist.py:678
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -110,7 +110,7 @@ rows:
       margin_pct: 0.4613
       text: 'Ritz constant-moment twist against the free-edge CLT vs the free-edge CLT state for the same layup: 0.4613% (bound: 5.0000%)'
       digest: 9d7a8d40dfc9c9f4
-  - label: rtol at line 693
+  - label: rtol at line 691
     asserted: true
     reference:
       kind: self
@@ -118,7 +118,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.05
-      source: tests/validation/blade/test_laminate_bend_twist.py:693
+      source: tests/validation/blade/test_laminate_bend_twist.py:691
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -138,7 +138,7 @@ rows:
   - tests/validation/blade/test_laminate_bend_twist.py::test_independent_ccx_deck_confirms_the_coupon
   validates: The element against an independently authored CalculiX S8R model.
   comparisons:
-  - label: rtol at line 838 (name=[45,0,0,45]s)
+  - label: rtol at line 836 (name=[45,0,0,45]s)
     asserted: true
     reference:
       kind: code
@@ -146,7 +146,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.03
-      source: tests/validation/blade/test_laminate_bend_twist.py:838
+      source: tests/validation/blade/test_laminate_bend_twist.py:836
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -157,7 +157,7 @@ rows:
       margin_pct: 0.1948
       text: '[45,0,0,45]s element twist against the CCX deck vs the independent CCX deck for the same coupon: 0.1948% (bound: 3.0000%)'
       digest: 80a7c7a60508611e
-  - label: rtol at line 838 (name=[60,0,0,60]s)
+  - label: rtol at line 836 (name=[60,0,0,60]s)
     asserted: true
     reference:
       kind: code
@@ -165,7 +165,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.03
-      source: tests/validation/blade/test_laminate_bend_twist.py:838
+      source: tests/validation/blade/test_laminate_bend_twist.py:836
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -176,7 +176,7 @@ rows:
       margin_pct: 1.6721
       text: '[60,0,0,60]s element twist against the CCX deck vs the independent CCX deck for the same coupon: 1.6721% (bound: 3.0000%)'
       digest: 6f3a889c61ee2bb8
-  - label: rtol at line 838 (name=[45,-45,-45,45]s)
+  - label: rtol at line 836 (name=[45,-45,-45,45]s)
     asserted: true
     reference:
       kind: code
@@ -184,7 +184,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.03
-      source: tests/validation/blade/test_laminate_bend_twist.py:838
+      source: tests/validation/blade/test_laminate_bend_twist.py:836
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:

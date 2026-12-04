@@ -7,7 +7,7 @@ rows:
   - tests/validation/parity/test_composite_layup_parity.py::test_axial_extension_matches_ccx[uni_0]
   validates: Mean axial extension under an edge resultant matches CCX S8R.
   comparisons:
-  - label: rtol at line 383
+  - label: rtol at line 381
     asserted: true
     reference:
       kind: analytical
@@ -15,7 +15,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.03
-      source: tests/validation/parity/test_composite_layup_parity.py:383
+      source: tests/validation/parity/test_composite_layup_parity.py:381
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -26,7 +26,7 @@ rows:
       margin_pct: 0.332
       text: 'uni_0 AeroElast mean axial extension vs the independent hand-CLT strip solution, eps_y = (ABD^-1)[y,y] N_y: 0.3320% (bound: 3.0000%)'
       digest: d9d10e871ececf0d
-  - label: rtol at line 391
+  - label: rtol at line 389
     asserted: true
     reference:
       kind: code
@@ -34,7 +34,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.025
-      source: tests/validation/parity/test_composite_layup_parity.py:391
+      source: tests/validation/parity/test_composite_layup_parity.py:389
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -54,7 +54,7 @@ rows:
   - tests/validation/parity/test_composite_layup_parity.py::test_axial_extension_matches_ccx[uni_90]
   validates: Mean axial extension under an edge resultant matches CCX S8R.
   comparisons:
-  - label: rtol at line 383
+  - label: rtol at line 381
     asserted: true
     reference:
       kind: analytical
@@ -62,7 +62,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.03
-      source: tests/validation/parity/test_composite_layup_parity.py:383
+      source: tests/validation/parity/test_composite_layup_parity.py:381
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -73,7 +73,7 @@ rows:
       margin_pct: 1.3551
       text: 'uni_90 AeroElast mean axial extension vs the independent hand-CLT strip solution, eps_y = (ABD^-1)[y,y] N_y: 1.3551% (bound: 3.0000%)'
       digest: b506cae2c822d82a
-  - label: rtol at line 391
+  - label: rtol at line 389
     asserted: true
     reference:
       kind: code
@@ -81,7 +81,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.025
-      source: tests/validation/parity/test_composite_layup_parity.py:391
+      source: tests/validation/parity/test_composite_layup_parity.py:389
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -101,7 +101,7 @@ rows:
   - tests/validation/parity/test_composite_layup_parity.py::test_axial_extension_matches_ccx[sym_0_90s]
   validates: Mean axial extension under an edge resultant matches CCX S8R.
   comparisons:
-  - label: rtol at line 383
+  - label: rtol at line 381
     asserted: true
     reference:
       kind: analytical
@@ -109,7 +109,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.03
-      source: tests/validation/parity/test_composite_layup_parity.py:383
+      source: tests/validation/parity/test_composite_layup_parity.py:381
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -120,7 +120,7 @@ rows:
       margin_pct: 0.9244
       text: 'sym_0_90s AeroElast mean axial extension vs the independent hand-CLT strip solution, eps_y = (ABD^-1)[y,y] N_y: 0.9244% (bound: 3.0000%)'
       digest: 3d38a79b84faaaf3
-  - label: rtol at line 391
+  - label: rtol at line 389
     asserted: true
     reference:
       kind: code
@@ -128,7 +128,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.025
-      source: tests/validation/parity/test_composite_layup_parity.py:391
+      source: tests/validation/parity/test_composite_layup_parity.py:389
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -148,7 +148,7 @@ rows:
   - tests/validation/parity/test_composite_layup_parity.py::test_axial_extension_matches_ccx[asym_0_90]
   validates: Mean axial extension under an edge resultant matches CCX S8R.
   comparisons:
-  - label: rtol at line 383
+  - label: rtol at line 381
     asserted: true
     reference:
       kind: analytical
@@ -156,7 +156,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.03
-      source: tests/validation/parity/test_composite_layup_parity.py:383
+      source: tests/validation/parity/test_composite_layup_parity.py:381
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -167,7 +167,7 @@ rows:
       margin_pct: 0.4899
       text: 'asym_0_90 AeroElast mean axial extension vs the independent hand-CLT strip solution, eps_y = (ABD^-1)[y,y] N_y: 0.4899% (bound: 3.0000%)'
       digest: 5ed2591001b215e4
-  - label: rtol at line 391
+  - label: rtol at line 389
     asserted: true
     reference:
       kind: code
@@ -175,7 +175,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.025
-      source: tests/validation/parity/test_composite_layup_parity.py:391
+      source: tests/validation/parity/test_composite_layup_parity.py:389
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -195,7 +195,7 @@ rows:
   - tests/validation/parity/test_composite_layup_parity.py::test_axial_extension_matches_ccx[quasi_iso]
   validates: Mean axial extension under an edge resultant matches CCX S8R.
   comparisons:
-  - label: rtol at line 383
+  - label: rtol at line 381
     asserted: true
     reference:
       kind: analytical
@@ -203,7 +203,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.03
-      source: tests/validation/parity/test_composite_layup_parity.py:383
+      source: tests/validation/parity/test_composite_layup_parity.py:381
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -214,7 +214,7 @@ rows:
       margin_pct: 0.1194
       text: 'quasi_iso AeroElast mean axial extension vs the independent hand-CLT strip solution, eps_y = (ABD^-1)[y,y] N_y: 0.1194% (bound: 3.0000%)'
       digest: 5b3ffa65c3d43766
-  - label: rtol at line 391
+  - label: rtol at line 389
     asserted: true
     reference:
       kind: code
@@ -222,7 +222,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.025
-      source: tests/validation/parity/test_composite_layup_parity.py:391
+      source: tests/validation/parity/test_composite_layup_parity.py:389
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -242,7 +242,7 @@ rows:
   - tests/validation/parity/test_composite_layup_parity.py::test_transverse_bending_matches_ccx[uni_0]
   validates: Mean out-of-plane bending deflection matches CCX S8R.
   comparisons:
-  - label: rtol at line 405
+  - label: rtol at line 403
     asserted: true
     reference:
       kind: analytical
@@ -250,7 +250,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.03
-      source: tests/validation/parity/test_composite_layup_parity.py:405
+      source: tests/validation/parity/test_composite_layup_parity.py:403
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -261,7 +261,7 @@ rows:
       margin_pct: 0.3238
       text: 'uni_0 AeroElast mean out-of-plane bending deflection vs the independent hand-CLT cantilever strip, w = (ABD^-1)[kappa_y,M_y] F L^3 / (3 B): 0.3238% (bound: 3.0000%)'
       digest: 6857ae4018d33749
-  - label: rtol at line 413
+  - label: rtol at line 411
     asserted: true
     reference:
       kind: code
@@ -269,7 +269,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.01
-      source: tests/validation/parity/test_composite_layup_parity.py:413
+      source: tests/validation/parity/test_composite_layup_parity.py:411
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -289,7 +289,7 @@ rows:
   - tests/validation/parity/test_composite_layup_parity.py::test_transverse_bending_matches_ccx[uni_90]
   validates: Mean out-of-plane bending deflection matches CCX S8R.
   comparisons:
-  - label: rtol at line 405
+  - label: rtol at line 403
     asserted: true
     reference:
       kind: analytical
@@ -297,7 +297,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.03
-      source: tests/validation/parity/test_composite_layup_parity.py:405
+      source: tests/validation/parity/test_composite_layup_parity.py:403
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -308,7 +308,7 @@ rows:
       margin_pct: 0.3672
       text: 'uni_90 AeroElast mean out-of-plane bending deflection vs the independent hand-CLT cantilever strip, w = (ABD^-1)[kappa_y,M_y] F L^3 / (3 B): 0.3672% (bound: 3.0000%)'
       digest: ab31225f269cb263
-  - label: rtol at line 413
+  - label: rtol at line 411
     asserted: true
     reference:
       kind: code
@@ -316,7 +316,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.01
-      source: tests/validation/parity/test_composite_layup_parity.py:413
+      source: tests/validation/parity/test_composite_layup_parity.py:411
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -336,7 +336,7 @@ rows:
   - tests/validation/parity/test_composite_layup_parity.py::test_transverse_bending_matches_ccx[sym_0_90s]
   validates: Mean out-of-plane bending deflection matches CCX S8R.
   comparisons:
-  - label: rtol at line 405
+  - label: rtol at line 403
     asserted: true
     reference:
       kind: analytical
@@ -344,7 +344,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.03
-      source: tests/validation/parity/test_composite_layup_parity.py:405
+      source: tests/validation/parity/test_composite_layup_parity.py:403
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -355,7 +355,7 @@ rows:
       margin_pct: 0.2816
       text: 'sym_0_90s AeroElast mean out-of-plane bending deflection vs the independent hand-CLT cantilever strip, w = (ABD^-1)[kappa_y,M_y] F L^3 / (3 B): 0.2816% (bound: 3.0000%)'
       digest: e348c526b2dfecf7
-  - label: rtol at line 413
+  - label: rtol at line 411
     asserted: true
     reference:
       kind: code
@@ -363,7 +363,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.01
-      source: tests/validation/parity/test_composite_layup_parity.py:413
+      source: tests/validation/parity/test_composite_layup_parity.py:411
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -383,7 +383,7 @@ rows:
   - tests/validation/parity/test_composite_layup_parity.py::test_transverse_bending_matches_ccx[asym_0_90]
   validates: Mean out-of-plane bending deflection matches CCX S8R.
   comparisons:
-  - label: rtol at line 405
+  - label: rtol at line 403
     asserted: true
     reference:
       kind: analytical
@@ -391,7 +391,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.03
-      source: tests/validation/parity/test_composite_layup_parity.py:405
+      source: tests/validation/parity/test_composite_layup_parity.py:403
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -402,7 +402,7 @@ rows:
       margin_pct: 0.2935
       text: 'asym_0_90 AeroElast mean out-of-plane bending deflection vs the independent hand-CLT cantilever strip, w = (ABD^-1)[kappa_y,M_y] F L^3 / (3 B): 0.2935% (bound: 3.0000%)'
       digest: f39ef9c402a3a0b7
-  - label: rtol at line 413
+  - label: rtol at line 411
     asserted: true
     reference:
       kind: code
@@ -410,7 +410,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.01
-      source: tests/validation/parity/test_composite_layup_parity.py:413
+      source: tests/validation/parity/test_composite_layup_parity.py:411
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -430,7 +430,7 @@ rows:
   - tests/validation/parity/test_composite_layup_parity.py::test_transverse_bending_matches_ccx[quasi_iso]
   validates: Mean out-of-plane bending deflection matches CCX S8R.
   comparisons:
-  - label: rtol at line 405
+  - label: rtol at line 403
     asserted: true
     reference:
       kind: analytical
@@ -438,7 +438,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.03
-      source: tests/validation/parity/test_composite_layup_parity.py:405
+      source: tests/validation/parity/test_composite_layup_parity.py:403
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -449,7 +449,7 @@ rows:
       margin_pct: 1.7383
       text: 'quasi_iso AeroElast mean out-of-plane bending deflection vs the independent hand-CLT cantilever strip, w = (ABD^-1)[kappa_y,M_y] F L^3 / (3 B): 1.7383% (bound: 3.0000%)'
       digest: c59e3d3bd95f7cc3
-  - label: rtol at line 413
+  - label: rtol at line 411
     asserted: true
     reference:
       kind: code
@@ -457,7 +457,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.01
-      source: tests/validation/parity/test_composite_layup_parity.py:413
+      source: tests/validation/parity/test_composite_layup_parity.py:411
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -477,7 +477,7 @@ rows:
   - tests/validation/parity/test_composite_layup_parity.py::test_asymmetric_b_coupling_matches_ccx
   validates: The asymmetric [0/90] strip bends out of plane under axial load, as in CCX.
   comparisons:
-  - label: rtol at line 431
+  - label: rtol at line 429
     asserted: true
     reference:
       kind: analytical
@@ -485,7 +485,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.01
-      source: tests/validation/parity/test_composite_layup_parity.py:431
+      source: tests/validation/parity/test_composite_layup_parity.py:429
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -496,7 +496,7 @@ rows:
       margin_pct: 0.0241
       text: 'asym_0_90 AeroElast membrane-bending coupling deflection vs the independent hand-CLT strip solution, w = -kappa_y L^2 / 2: 0.0241% (bound: 1.0000%)'
       digest: ea7604679b73e5bd
-  - label: rtol at line 439
+  - label: rtol at line 437
     asserted: true
     reference:
       kind: code
@@ -504,7 +504,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.02
-      source: tests/validation/parity/test_composite_layup_parity.py:439
+      source: tests/validation/parity/test_composite_layup_parity.py:437
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -524,7 +524,7 @@ rows:
   - tests/validation/parity/test_composite_layup_parity.py::test_symmetric_laminates_have_no_b_coupling[sym_0_90s]
   validates: Symmetric laminates stay flat under axial load, in both codes (B = 0).
   comparisons:
-  - label: rtol at line 457
+  - label: rtol at line 455
     asserted: true
     reference:
       kind: analytical
@@ -532,7 +532,7 @@ rows:
     tolerance:
       kind: rtol
       value: 1.0e-08
-      source: tests/validation/parity/test_composite_layup_parity.py:457
+      source: tests/validation/parity/test_composite_layup_parity.py:455
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -543,7 +543,7 @@ rows:
       margin_pct: 0.0
       text: 'sym_0_90s AeroElast out-of-plane deflection over the asym_0_90 coupled deflection vs classical laminate theory: B = 0 for a symmetric layup, so the strip stays flat: 0.0000% (bound: 0.0000%)'
       digest: 8911219cf0551533
-  - label: rtol at line 464
+  - label: rtol at line 462
     asserted: true
     reference:
       kind: analytical
@@ -551,7 +551,7 @@ rows:
     tolerance:
       kind: rtol
       value: 1.0e-08
-      source: tests/validation/parity/test_composite_layup_parity.py:464
+      source: tests/validation/parity/test_composite_layup_parity.py:462
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -571,7 +571,7 @@ rows:
   - tests/validation/parity/test_composite_layup_parity.py::test_symmetric_laminates_have_no_b_coupling[quasi_iso]
   validates: Symmetric laminates stay flat under axial load, in both codes (B = 0).
   comparisons:
-  - label: rtol at line 457
+  - label: rtol at line 455
     asserted: true
     reference:
       kind: analytical
@@ -579,7 +579,7 @@ rows:
     tolerance:
       kind: rtol
       value: 1.0e-08
-      source: tests/validation/parity/test_composite_layup_parity.py:457
+      source: tests/validation/parity/test_composite_layup_parity.py:455
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -590,7 +590,7 @@ rows:
       margin_pct: 0.0
       text: 'quasi_iso AeroElast out-of-plane deflection over the asym_0_90 coupled deflection vs classical laminate theory: B = 0 for a symmetric layup, so the strip stays flat: 0.0000% (bound: 0.0000%)'
       digest: 8911219cf0551533
-  - label: rtol at line 464
+  - label: rtol at line 462
     asserted: true
     reference:
       kind: analytical
@@ -598,7 +598,7 @@ rows:
     tolerance:
       kind: rtol
       value: 1.0e-08
-      source: tests/validation/parity/test_composite_layup_parity.py:464
+      source: tests/validation/parity/test_composite_layup_parity.py:462
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -618,7 +618,7 @@ rows:
   - tests/validation/parity/test_composite_layup_parity.py::test_modal_frequencies_match_ccx[uni_0]
   validates: First five matched eigenfrequencies match CCX S8R within ``MODAL_TOL``.
   comparisons:
-  - label: rtol at line 479
+  - label: rtol at line 477
     asserted: true
     reference:
       kind: code
@@ -626,7 +626,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.03
-      source: tests/validation/parity/test_composite_layup_parity.py:479
+      source: tests/validation/parity/test_composite_layup_parity.py:477
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -646,7 +646,7 @@ rows:
   - tests/validation/parity/test_composite_layup_parity.py::test_modal_frequencies_match_ccx[uni_90]
   validates: First five matched eigenfrequencies match CCX S8R within ``MODAL_TOL``.
   comparisons:
-  - label: rtol at line 479
+  - label: rtol at line 477
     asserted: true
     reference:
       kind: code
@@ -654,7 +654,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.03
-      source: tests/validation/parity/test_composite_layup_parity.py:479
+      source: tests/validation/parity/test_composite_layup_parity.py:477
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -674,7 +674,7 @@ rows:
   - tests/validation/parity/test_composite_layup_parity.py::test_modal_frequencies_match_ccx[sym_0_90s]
   validates: First five matched eigenfrequencies match CCX S8R within ``MODAL_TOL``.
   comparisons:
-  - label: rtol at line 479
+  - label: rtol at line 477
     asserted: true
     reference:
       kind: code
@@ -682,7 +682,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.03
-      source: tests/validation/parity/test_composite_layup_parity.py:479
+      source: tests/validation/parity/test_composite_layup_parity.py:477
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -702,7 +702,7 @@ rows:
   - tests/validation/parity/test_composite_layup_parity.py::test_modal_frequencies_match_ccx[asym_0_90]
   validates: First five matched eigenfrequencies match CCX S8R within ``MODAL_TOL``.
   comparisons:
-  - label: rtol at line 479
+  - label: rtol at line 477
     asserted: true
     reference:
       kind: code
@@ -710,7 +710,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.03
-      source: tests/validation/parity/test_composite_layup_parity.py:479
+      source: tests/validation/parity/test_composite_layup_parity.py:477
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -730,7 +730,7 @@ rows:
   - tests/validation/parity/test_composite_layup_parity.py::test_modal_frequencies_match_ccx[quasi_iso]
   validates: First five matched eigenfrequencies match CCX S8R within ``MODAL_TOL``.
   comparisons:
-  - label: rtol at line 479
+  - label: rtol at line 477
     asserted: true
     reference:
       kind: code
@@ -738,7 +738,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.03
-      source: tests/validation/parity/test_composite_layup_parity.py:479
+      source: tests/validation/parity/test_composite_layup_parity.py:477
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:

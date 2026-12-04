@@ -2858,7 +2858,7 @@ verdicts:
       Restamped 2026-10-28 at ff27f70 (L4 diagnosis): re-run with OPENFAST_BIN set (23 passed, 1 xfailed, nothing skipped; the earlier stale came from fsi_participant.py / models.blade commits that do not touch the rigid BEM). The test asserts the same bound and passes; this group prints no residual, so the margin was not re-read (group 11 shows the BEM numerics unchanged to 0.011 pp).
       Restamped 2026-11-14 at 1f0adaf (thesis L4 T6, odd/tasks/l4-bem-rigid-closure.md L4): stale by 5acbbd8 5cccc88 2d6f448 5c15e8d 75ba976; the test now prints its residual through assert_residual_below (same bound, same strict comparison) and the store reads it for the first time (regression --write, new baseline, then same); values equal the B4 measurement (rated thrust 2.6708 %, torque 3.3442 %; Viterna residual 0). Verdict unchanged.
       Restamped 2026-11-15 at 1fb16f8 (thesis L4 T7, odd/tasks/l4-bem-rigid-closure.md L10-L12): user decision L10 adds the blade prebend (CCBlade precurve = -BlCrvAC / yaml prebend) and exact polar interpolation (interpolating spline s = 0) to the BEM by default; the residuals move with the model, all below the bound (see L11 table); written with regression --write. Verdict unchanged.
-  - target: viterna_manual.closed_form
+  - target: viterna_manual.test_viterna_matches_aerodyn_theory_manu.single
     class: physics
     verdict: trusted
     audited_rev: 1fb16f8

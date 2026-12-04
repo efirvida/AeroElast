@@ -7,7 +7,7 @@ rows:
   - tests/validation/benchmarks/test_ko2017_second_arbiters.py::test_pinched_cylinder_refined_mesh_reaches_macneal_harder[32]
   validates: N = 32 is the finest mesh the dense global assembly of this module solves in memory.
   comparisons:
-  - label: rtol at line 69
+  - label: rtol at line 68
     asserted: true
     reference:
       kind: analytical
@@ -15,7 +15,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.05
-      source: tests/validation/benchmarks/test_ko2017_second_arbiters.py:69
+      source: tests/validation/benchmarks/test_ko2017_second_arbiters.py:68
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -35,7 +35,7 @@ rows:
   - tests/validation/benchmarks/test_ko2017_second_arbiters.py::test_thin_twisted_beam_against_simo_1989[In-plane]
   validates: thin_twisted_beam_against_simo_1989
   comparisons:
-  - label: rtol at line 122
+  - label: rtol at line 121
     asserted: true
     reference:
       kind: paper
@@ -44,7 +44,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.05
-      source: tests/validation/benchmarks/test_ko2017_second_arbiters.py:122
+      source: tests/validation/benchmarks/test_ko2017_second_arbiters.py:121
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -64,7 +64,7 @@ rows:
   - tests/validation/benchmarks/test_ko2017_second_arbiters.py::test_thin_twisted_beam_against_simo_1989[Out-of-plane]
   validates: thin_twisted_beam_against_simo_1989
   comparisons:
-  - label: rtol at line 122
+  - label: rtol at line 121
     asserted: true
     reference:
       kind: paper
@@ -73,7 +73,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.05
-      source: tests/validation/benchmarks/test_ko2017_second_arbiters.py:122
+      source: tests/validation/benchmarks/test_ko2017_second_arbiters.py:121
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
