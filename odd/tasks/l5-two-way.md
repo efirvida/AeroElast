@@ -27,7 +27,8 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
 - T5 | S5 S6 | parent + worker | pending (after T1-T4) | our two-way rated steady run (production, deformed twist and radius on, skin weights) on the converged mesh: means and tip twist vs OpenFAST (SONATA, deck), flexible-minus-rigid deltas vs both; Zhou secondary
 - T6 | S5 | parent | pending | verdict rows, sensitivities of every red, thesis plan steps 4+5 closed or declared
 
-- T7 | S7 | worker (worktree ../fem-shell-t7) | done in worktree (L8, b290d617 on feat/l5-flap-channel); cherry-pick after SLURM 11771298 ends; L5 cases must set deformed_precurve: true (T5) | implement the flap precurve feedback channel, RED-first, opt-in, default off bit-identical
+- T7 | S7 | worker (worktree ../fem-shell-t7) | done (L8; cherry-picked fe4c1789 on feat/windio2-support, L12); L5 cases must set deformed_precurve: true (T5) | implement the flap precurve feedback channel, RED-first, opt-in, default off bit-identical
+- T8 | S2 S5 | worker | pending (L12) | geometric nonlinearity: can the existing nonlinear (corotational) static solver run the rotating blade (K_G, K_SP / centrifugal, follower or fixed aero loads) under the L5 rated load; its twist and flap vs BeamDyn nl; then use it or declare with sensitivity
 ## Log
 
 - L1 (2026-12-04, user) "mientras espermaos vamos a planificar L5, porque one-way? tenemos alguna referencia one-way para comparar? me gustaria ir directo a two-way"
@@ -145,3 +146,9 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
   overshoot sign is robust, size read-dependent. Shares stable across N15/N20/N30 (gap 42 % a / 1 % b / 57 % c).
   Open: which twist definition is aerodynamically right; whether the wall-flow residual is physical (needs a
   CalculiX/solid reference under the same pressure); channel a beyond z 85.
+- L12 (2026-12-04, user) "Min-norm principal, wall-flow como banda (Recomendado)": every L5 number uses the min-norm
+  realisation; the wall-flow difference is reported as the load-introduction band; the solid arbiter of the wall-flow
+  residual is future work. "Medir si el solver no lineal sirve (Recomendado)": T8 opened. Parent: T7 cherry-picked
+  onto feat/windio2-support (fe4c1789). Full suite 11771298 ended OUT_OF_MEMORY after 4 h 32 (2 oom_kill events, 2
+  tests errored as infrastructure); its known-red/known-skip record is NOT accepted (kept as
+  logs/check/known-*-full.oom-11771298.txt); resubmitted with --ntasks=12, 8 h, on fe4c1789: SLURM 11771736.
