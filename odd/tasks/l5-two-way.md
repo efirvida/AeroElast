@@ -117,3 +117,14 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
   Tests 13 passed (written after the code, no RED). Consequence: the twist that feeds the two-way BEM disagrees in
   shape with both BeamDyn references; it is the channel of the thesis quantity, so its torque/power sensitivity and its
   cause come before T5.
+- L10 (2026-12-04, user) "Sensibilidad primero, después la causa (Recomendado)". T2 sensitivity (worker, c4b8f43a,
+  tools/l5tw_t2s_*.py, 9 tests RED->GREEN; logs/l5_twoway/t2s/): production BEM, twist-only, shell twist replaced by
+  BeamDyn phi_z (production sign theta = ref - omega_mesh). Change of the two-way delta (pp, torque = power / thrust),
+  vs SONATA: wall-flow +0.945 / -0.462, min-norm -0.618 / -2.684; vs deck +0.78 / -1.05 and -0.77 / -3.25. By span
+  (vs SONATA, torque): r/R 0.6-0.95 carries >= 76 % (wall-flow +0.975, min-norm -0.469), inboard < 0.6 is thrust only
+  (-0.5 pp), tip > 0.95 <= 0.09 pp torque. Reading: the twist red is worth 0.6-0.95 pp of torque (2.4-3.6x the L7
+  mesh band, 23-35 % of the OpenFAST -2.72 % delta) and its sign flips with the load realisation: wall-flow and
+  min-norm shells differ by 1.40 pp of torque, more than either gap to BeamDyn (cf. l5-one-way S6 load-introduction
+  band +1.39 % torque). The dominant twist uncertainty is how the sectional aero load (forces + pitching moment) is
+  introduced into the shell, region r/R 0.6-0.95. Twist-only, first order; not additive-proof with radius and the T7
+  flap channel. Next: the cause (user L10).
