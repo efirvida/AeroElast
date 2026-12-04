@@ -21,7 +21,7 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
 ## Tasks
 
 - T1 | S2 S6 | parent | done (L7): flap, edge, W converged at N20; twist at 0.95 R and the wall-flow deltas not converged (mesh band) | gate a: one-way mesh convergence on the frozen b43aa73a src
-- T2 | S2 S6 | worker | pending (after T1) | gate b: shell vs BeamDyn (SONATA 6x6 and deck) under the same production loads on the converged mesh: tip flap, edge, twist at r/R 0.95 and the r/R <= 0.95 profile; reuse l3-v2 phase 7 tools (l7a_run --bd, l7n_sonata); verdict per quantity
+- T2 | S2 S6 | worker | done, gate NOT closed (L9, 3935cb96): flap pass; edge and twist red | gate b: shell vs BeamDyn (SONATA 6x6 and deck) under the same production loads on the converged mesh: tip flap, edge, twist at r/R 0.95 and the r/R <= 0.95 profile; reuse l3-v2 phase 7 tools (l7a_run --bd, l7n_sonata); verdict per quantity
 - T3 | S3 | worker | done (L3) | OpenFAST two-way reference with a SONATA-derived BeamDyn blade (flex + rigid, the L9 deck settings), means over the settled revolutions; deck vs SONATA reference deltas side by side
 - T4 | S4 | worker | measured (L4); implement vs declare: user decision pending | flap slope / precurve feedback channel: its effect on rated torque / power / thrust (OpenFAST with and without it, or our BEM fed the deformed geometry as a diagnostic); then user decision implement vs declare
 - T5 | S5 S6 | parent + worker | pending (after T1-T4) | our two-way rated steady run (production, deformed twist and radius on, skin weights) on the converged mesh: means and tip twist vs OpenFAST (SONATA, deck), flexible-minus-rigid deltas vs both; Zhou secondary
@@ -99,3 +99,21 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
   passed, quick OK, tests/validation/bem + rotor all passed except the 4 documented reds (force_projection_load_frame
   x3, wall_flow_activation falls_back; identical on HEAD, untouched code). Open: the channel's torque effect is 0.7x
   AeroDyn's (L4); the shell field run (two-way) is T5.
+- L9 (2026-12-04, T2, worker, SLURM 11771630 sequana_cpu 8.5 min, commit 3935cb96 tools/l5tw_t2_{run,verdict}.py)
+  One-way gate b on gmsh N20 AR 1 (frozen b43aa73a src; shell numbers equal the T20 N20 json to 8e-15). BeamDyn linear
+  static under the same binned production loads, deck and SONATA blade (T3, only the properties block replaced).
+  rel = shell/BD - 1, deck / SONATA; wall-flow (min-norm):
+  * tip flap 16.810 m vs 16.850 / 17.509: -0.24 % / -3.99 % (-0.23 / -3.98) -> PASS.
+  * tip edge 1.565 m vs 1.398 / 1.664: +11.95 % / -5.94 % (+12.70 / -5.29) -> RED: vs the SONATA arbiter the shell is
+    5.3-5.9 % stiffer in edge, just outside 5 %; mesh converged (0.08 %); model form (L3 declared EI_edge residual).
+  * twist at r/R 0.95 -3.850 deg vs -2.997 / -3.045: +28.5 % / +26.5 %, delta -0.81 deg vs SONATA, 4.5x the L7 mesh
+    band (min-norm -3.274: +5.34 % / +3.45 %, delta -0.11 deg, above its 0.06 deg band) -> RED wall-flow; min-norm
+    passes vs SONATA only within 5 % but outside its mesh band.
+  * twist profile r/R <= 0.95 (47 strips, relative L2) 53.7 % / 48.9 % (43.8 / 36.4) -> RED: shell twist ~0 inboard of
+    r/R 0.6 where BeamDyn has -0.2 to -0.8 deg, overshoot outboard (peak 1.45 deg at z 105, o3 band 0.5 deg there),
+    back near the tip; not mesh (<= 0.18 deg), not input (deck vs SONATA 1.6 % at r/R 0.95); the alternative shell
+    reads (tangent_def best) leave 35-43 %. Cause NOT isolated (shell twist read, shell section kinematics, or the
+    BeamDyn phi_z definition under bending). Deck vs SONATA BeamDyn: flap +3.9 %, edge +19 %, twist 0.95R +1.6 %.
+  Tests 13 passed (written after the code, no RED). Consequence: the twist that feeds the two-way BEM disagrees in
+  shape with both BeamDyn references; it is the channel of the thesis quantity, so its torque/power sensitivity and its
+  cause come before T5.
