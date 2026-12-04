@@ -48,7 +48,7 @@ below is trusted against its independent reference or declared with cause and to
 - T1 | S1 S2 | parent | superseded (L45, L47): run as l3-v2 T55/T57/T64/T66; verdict rows restated in T5 | BeamDyn under the S-5 AeroDyn loads: deflection OoP/IP and tip twist vs our shell (replaces the ElastoDyn IP apples-to-oranges bound)
 - T2 | S1 | parent | done (L12: S-6 3 passed on HEAD, no NaN) | S-6 NaN: reproduce on HEAD (mid-surface vs default OML skin), root cause, close or declare
 - T3 | S1 S3 | parent | superseded (L45, L47): as T1; production-load rows live in l3-v2 L93-L110 | our rigid BEM loads (deck tilt -6 / precone -4, T7 model) through the production load mapping onto the shell, the same loads onto BeamDyn; load conservation check; 5 % on deflection and twist
-- T4 | S4 | parent | open (L47): tilt-aware estimator done (l3-v2 S42/T65, L109/L111); S8 weights decision (equal nodal vs skin arc) is the first L5 decision | twist metric for the one-way deliverable: equal-weight vs skin-weighted estimator on T1/T3, decide or carry to two-way
+- T4 | S4 | parent | decided (L50): skin wall-length weights for every L5 number; production two-way switch still to apply in step 5 | twist metric for the one-way deliverable: equal-weight vs skin-weighted estimator on T1/T3, decide or carry to two-way
 - T5 | S1 S2 | parent | pending (L47): includes l3-v2 T58; rows on the T20 mesh; T6 re-measured on the L5 start HEAD | store rows + verdicts, thesis plan T4 closed or declared
 - T6 | S1 S3 | worker | done (L41: dyn mean vs static_t6 +0.30 % flap, -0.34 % edge, +0.61 % twist on 048bf2f) | S-5 rated run with the production code: `aeroelast-bem-fsi` one-way (`deformed_twist: false`, `deformed_radius: false`), gmsh N20 AR 1, deck tilt -6 / precone -4, rated 10.59 m/s 7.56 rpm, ~100 s; its settled mean tip deflection and twist must match the T3 static solve (same loads, same K_eff) within 1 %
 - T7 | S3 | worker (with T6) | done (L15: L5 cases explicit; legacy cases untouched by user decision) | tilt/precone explicit in every L5/L5-two-way case file: deck -6/-4 for OpenFAST comparisons, 0/0 only for Zhou cases, labelled; no case relies on the 0/0 default
@@ -64,7 +64,7 @@ below is trusted against its independent reference or declared with cause and to
 - T18 | S1 S2 | worker | done (L37, 77d7257); prebend-drop fixed (L39) | aero torsional load: T6 time-mean F_AERO vs T3 `_compute_forces(zeros)` give the same flap but twist -3.20 vs -2.25 deg on the same K_eff (L31); per-strip force and torsional moment about the reference axis, cause (Cm/arm projection, azimuth mean with tilt, BEM config fluid.yaml vs bem_config), fix or declare
 - T8 | S2 | worker | done (ce50b2e, L6) | torque sensitivity harness: a measured spanwise twist difference (shell - BeamDyn) -> delta torque / power / thrust at rated with the production BEM (reuse tools/l3_torque_sensitivity.py), ready for any red of T1/T3
 - T19 | S1 S2 | parent | done (L47, 4037ff1c; handoff rewritten L49) | readiness (L46): re-status this table against L3 v2 (L45, l3-v2-closure L109-L113, L134), fold the L134 carry-list in as tasks, replace the stale 2026-11-16 handoff
-- T20 | S1 S6 S7 | explore + parent | plan ready (L48), jobs not run | one-way mesh convergence per S7: `scripts/slurm/l5_t20_mesh.sbatch <N>` (tools/l7r_run.py base, frozen src snapshot, `--ntasks=8`), N15/N20/N25/N30, after T25/T26 land; W added to the tool output; band per L48 (user to confirm)
+- T20 | S1 S6 S7 | explore + parent | running (L50): SLURM 11771315-18 (N15/N20/N25/N30) on b43aa73a snapshot; band L48 confirmed | one-way mesh convergence per S7: `scripts/slurm/l5_t20_mesh.sbatch <N>` (tools/l7r_run.py base, frozen src snapshot, `--ntasks=8`), N15/N20/N25/N30, after T25/T26 land; W added to the tool output; band per L48 (user to confirm)
 - T21 | S5 | worker | done (0a96f42f, L49) | readiness (L46), T17 cleanup (L40 notes): delete the dead l_char kernels `compute_centrifugal_prestress` (mitc3.rs, mitc4.rs, own tests only), add the K_G regression tests (dense reference + omega^2 scaling with a non-unit axis; out-of-range free_dofs -> ValueError), maturin, quick
 - T22 | S2 | worker | partial (626d58f8, L49): 9 groups + contract target fixed; class-B regressions SLURM 11771297; remainders T31 | readiness (L46): the two red real-store tools tests at 841f277e (18 groups whose rows no longer match their tests, contract target `viterna_manual.closed_form`), per group, never in bulk; mapping fixes vs moved residuals reported
 - T23 | S5 | parent | submitted (L49): SLURM 11771298, snapshot logs/check/git-snapshot-20261204T102752 | readiness (L46): known-red full re-record (`scripts/check.sh full --record`) on SLURM after T21 (crates change needs a full-suite measurement)
@@ -72,7 +72,7 @@ below is trusted against its independent reference or declared with cause and to
 - T25 | S1 S2 | parent | pending | L134 carry: `engine.py:281` ignores a mismatched prebend in the BEM solver (l3-v2 L130): guard or fix, RED-first, before any L5 number
 - T26 | S1 S2 | worker | pending | L134 carry (o6 known reds): `test_force_projection_load_frame` x3 and `test_wall_flow_activation::...falls_back`: cause, fix or declare; force projection is the one-way load path
 - T27 | S2 S6 | parent | pending | L134 carry: o2 whole-span effect of the shell-vs-solid slope ratio ~0.74 (bound it on the rated one-way twist) and o3 band (0.2 / 0.5 / 0.9 deg) for pointwise twist at z >= 90
-- T28 | S2 | user decision | pending | L134 carry: deck vs SONATA input question (l3-v2 L117 D1): which BeamDyn input is the L5 reference
+- T28 | S2 | user decision | decided (L50): both references; SONATA on the yaml arbitrates the model, deck = OpenFAST input difference | L134 carry: deck vs SONATA input question (l3-v2 L117 D1): which BeamDyn input is the L5 reference
 - T29 | S2 | parent | pending | L134 carry: store recording of the G34 re-baseline (repaired test) and the G42 moved mesh anchor
 - T30 | - | worker | pending | L134 advisories (non-blocking): R3 frozen-check import side effects, quadratic mid-side nodes in `force_projection.py:331-336`, synthetic-test gaps, 33091-node fixture without skip marker, T51-F5 `.3e` digest
 - T31 | S2 | parent + user | pending | T22 remainders: read SLURM 11771297 (`logs/l5_oneway/t22/regression_g*.json`); `--write` only where residuals are `same`, a moved one is reported; groups 15/16 rtol/atol extractor call; 34 waits for T29; five bem test files without a group (load_frame_local_tangent, prebend_guard, production_load_conservation, ring_grouping_production, section_rotation_bending_leak) get new groups in the style of 68-72
@@ -631,6 +631,16 @@ below is trusted against its independent reference or declared with cause and to
   files have no group yet, and that keeps the second test red. These remainders are T31. T23: full suite --record
   SLURM 11771298 on 88b52cc3+. Both jobs measure the live tree: do not edit src/ or tests/ until they end.
   T24: multiblade T25 parked (multiblade L54); thesis plan L12.
+
+- L50 (2026-12-04, user) "olvidemosnos del codigo ahora encoquemonos en el cierre fisico". Decisions (questionnaire):
+  (1) T20 band "≤1 % vs N30, deltas ≤0,2 pp (Recomendado)": the L48 band is confirmed before any result is read.
+  (2) S8 "Pesos por longitud de piel (Recomendado)": every L5 twist number uses skin wall-length weights (shell tip
+  -3.051 deg skin vs -3.083 equal, l3-v2 L117). (3) T28 "Ambas; SONATA arbitra el modelo (Recomendado)": SONATA on the
+  yaml (same input as the shell) judges the structural model; the deck is reported as the OpenFAST input difference,
+  quantified, carried to step 5 (BeamDyn linear tip twist deck -2.474, SONATA full 6x6 -2.972, l3-v2 L117). (4) "Sí,
+  lanzar ya (Recomendado)": T20 submitted on the frozen b43aa73a src ($SCRATCH/tmp/l5_t20/b43aa73a; `_aeroelast`
+  from the venv, rebuilt at T21; do not rebuild while they run), no --bd: N15 11771315, N20 11771316 (sequana_cpu),
+  N25 11771317, N30 11771318 (sequana_cpu_bigmem). T25/T26 (code) are deferred; if they move the loads, T20 reruns.
 
 ## Handoff (2026-12-04, L5 ready to start)
 Resume: this file to `## Log`, then L45-L49; one narrow mem_search "l5-one-way".
