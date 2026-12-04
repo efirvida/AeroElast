@@ -104,6 +104,13 @@ increment).  Both default to ``true``, which is the unchanged two-way behaviour;
 a one-way run (BEM loads on the structure, no deformation feedback) sets both to
 ``false``.  Until this was wired they were declared in ``BEMConfig`` but never read.
 
+**Deformed out-of-plane axis** (``bem.deformed_precurve``, default ``false``, opt-in; S7 of
+``odd/tasks/l5-two-way.md``).  With the key on, each strip's prebend is the reference prebend plus the strip-mean
+displacement along the downwind load normal (flap, positive downwind), which the engine passes to CCBlade as
+``precurve = -prebend`` (:meth:`BEMFSIParticipant._compute_deformed_prebend`: derivation, sign and why the axial
+shortening in ``r_def`` is not counted twice).  It is independent of ``deformed_radius`` / ``deformed_twist`` and
+does not feed the edge (sweep) displacement.  Default false leaves every result of the participant bit-identical.
+
 Elastic twist extraction
 ------------------------
 The local aerodynamic twist at strip *k* on the deformed blade is:
@@ -981,6 +988,60 @@ class BEMFSIParticipant:
         out[order] = 0.5 * np.cumsum(0.5 * (g[1:] + g[:-1]) * np.diff(x))
         return out
 
+    def _compute_deformed_prebend(self, displacements: np.ndarray) -> np.ndarray | None:
+        r"""Per-strip prebend of the deformed axis [m]: reference prebend plus the out-of-plane displacement.
+
+        ``None`` unless ``bem.deformed_precurve`` is true (default false), in which case the BEM keeps the
+        stations' reference prebend exactly as before the key existed.
+
+        **What is fed.**  ``prebend_k = prebend_k^ref + mean_i(u_i . n)`` over the strip's nodes, with ``n`` the
+        load-frame downwind axis (``_normal_dir``): the flap displacement, positive downwind, in the same frame
+        and sign as the windIO ``reference_axis.x`` / AeroDyn ``BlCrvAC`` prebend (negative upwind).  The engine
+        passes ``precurve = -prebend`` to CCBlade (``engine.BEMSolver``).  The edge component (along the chord)
+        is **not** fed (the sign of the sweep channel is unresolved, ``odd/tasks/l5-two-way.md`` L4) and neither
+        is the axial component, which belongs to ``r_def``.  An empty strip keeps its reference prebend.
+
+        **No double counting of the axial shortening.**  CCBlade's ``(r, precurve)`` are the two blade-frame
+        coordinates of the axis point (along the coned span, and normal to it; ``x_az = -r sin(precone) +
+        precurve cos(precone)``, ``z_az = r cos(precone) + precurve sin(precone)``).  A material point of the
+        reference axis at ``(z_k, y_k)`` (``y_k`` the prebend) sits after the deformation at
+
+        .. math::
+
+            z_k^{\mathrm{def}} = z_k + \bar u_{s,k} - \tfrac12\!\int_{root}^{s_k}|\bar{\mathbf u}_\perp'|^2 ds,
+            \qquad
+            y_k^{\mathrm{def}} = y_k + \bar{\mathbf u}_k\cdot\hat{\mathbf n},
+
+        the first being ``r_def`` (the span coordinate; the shortening, which the linear solve cannot produce,
+        lives there and only there) and the second the fed prebend.  The pair is the deformed *point*, not a
+        parametrisation by arc length: ``precurve`` is a transverse coordinate and is not corrected by the
+        shortening, and ``r_def`` carries no flap term beyond it, so each effect enters exactly once.  Check: a
+        rigid rotation ``b`` of the blade about its root moves ``(z, y)`` to ``(z cos b - y sin b, z sin b + y
+        cos b)``; the first-order field ``(-b y, b z)`` plus the shortening ``-b^2 z/2`` reproduces it to
+        ``O(b^2 y, b^3 z)``, which is the same blade at precone ``+ b``
+        (``tests/validation/bem/test_deformed_precurve.py``).  The BEM stays one-dimensional in ``r``: the
+        loads are still integrated over the strip widths of the deformed ``r``, and CCBlade derives the local cone
+        angle from ``d precurve / d r`` of the fed curve.
+
+        Parameters
+        ----------
+        displacements : ndarray, shape (n_nodes, 3)
+            Nodal displacements, in the same frame as ``_compute_deformed_geometry``.
+
+        Returns
+        -------
+        ndarray, shape (n_strips,) or None
+            Prebend per strip, in the station order of ``_blade_aero``; ``None`` when the key is off.
+        """
+        if not bool(self._bem_cfg.get("deformed_precurve", False)):
+            return None
+        prebend = np.array([st.prebend for st in self._blade_aero.stations], dtype=float)
+        n = self._normal_dir
+        for k, idx in enumerate(self._strip_node_indices):
+            if len(idx):
+                prebend[k] += float(displacements[idx].mean(axis=0) @ n)
+        return prebend
+
     def _resolve_twist_sense(self) -> float:
         r"""``-1`` when a positive section rotation about :math:`+\hat{e}_s` is nose-up.
 
@@ -1189,6 +1250,7 @@ class BEMFSIParticipant:
         self,
         r_def: np.ndarray,
         twist_def: np.ndarray,
+        prebend: np.ndarray | None = None,
     ) -> tuple[BEMSolver, BladeAero]:
         r"""Construct a new ``BEMSolver`` with deformed strip radii and twist.
 
@@ -1196,7 +1258,9 @@ class BEMFSIParticipant:
 
         * :math:`r_k \leftarrow r_k^{\mathrm{def}}`
         * :math:`\theta_k \leftarrow \theta_k^{\mathrm{def}}`
-        * ``chord``, ``pitch_axis``, ``airfoil``, ``prebend``, ``sweep`` — unchanged from reference.
+        * ``prebend`` (windIO ``reference_axis.x``, metres, negative upwind) <- ``prebend`` when given (the deformed
+          out-of-plane axis, :meth:`_compute_deformed_prebend`), otherwise unchanged from reference;
+        * ``chord``, ``pitch_axis``, ``airfoil``, ``sweep`` — unchanged from reference.
 
         A new ``BladeAero`` is assembled from these stations and passed to
         ``BEMSolver``, which internally rebuilds the ``CCBlade`` rotor object
@@ -1208,6 +1272,9 @@ class BEMFSIParticipant:
             Deformed radial positions [m].
         twist_def : ndarray, shape (n_strips,)
             Deformed aerodynamic twist [rad].
+        prebend : ndarray, shape (n_strips,), optional
+            Per-strip prebend [m] handed to CCBlade as ``precurve = -prebend`` (engine).  ``None``
+            (default) keeps each station's reference prebend, the behaviour before ``deformed_precurve``.
 
         Returns
         -------
@@ -1236,7 +1303,7 @@ class BEMFSIParticipant:
                 airfoil=st.airfoil,
                 # The reference axis curvature is part of the reference geometry: dropping it
                 # ran every coupled step on a straight blade (L5 T18: thrust -1.1 %, torque -1.9 %).
-                prebend=st.prebend,
+                prebend=st.prebend if prebend is None else float(prebend[k]),
                 sweep=st.sweep,
             )
             for k, st in enumerate(ba.stations)
@@ -1337,7 +1404,11 @@ class BEMFSIParticipant:
         # geometry outputs one at a time does not restore contraction - no single
         # output is the lever, their sum is (odd/tasks/coupled-divergence.md, #19).
         r_def, twist_def = self._compute_deformed_geometry(displacements)
-        bem_solver, _ = self._rebuild_bem_solver(r_def, twist_def)
+        prebend_def = self._compute_deformed_prebend(displacements)  # None unless bem.deformed_precurve
+        if prebend_def is None:
+            bem_solver, _ = self._rebuild_bem_solver(r_def, twist_def)
+        else:
+            bem_solver, _ = self._rebuild_bem_solver(r_def, twist_def, prebend=prebend_def)
 
         # _strip_node_indices is intentionally kept as the *reference* assignment and
         # is NOT updated from the deformed geometry.  Updating it would move the

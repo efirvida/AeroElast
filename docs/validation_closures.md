@@ -1925,3 +1925,20 @@ estuvieran en el marco de la envergadura lee mal los triángulos.
 **Re-ejecutar si cambia**: `compute_prestress_membrane_stress` (`mitc3.rs`, `mitc4.rs`),
 `compute_prestress_field` / `assemble_geometric_k_from_disp` (`assembler.rs`), `centrifugal_load`, o el
 modelado del borde de fuga en `BladeMesh`.
+
+### L5 two-way T7: canal de eje fuera de plano `bem.deformed_precurve` (2026-12-04)
+
+Clave opt-in del bloque `bem` (junto a `deformed_twist` / `deformed_radius`; `BEMConfig`, por defecto `false`). Con `true`, el
+precurve que recibe CCBlade por franja es el prebend de referencia más el desplazamiento medio de la franja a lo largo de la normal
+de carga hacia sotavento (flap, + sotavento): `precurve = -(prebend + u·n)` (`BEMFSIParticipant._compute_deformed_prebend`,
+`_rebuild_bem_solver(..., prebend=)`). No se alimenta el borde (sweep: signo sin arbitrar, `odd/tasks/l5-two-way.md` L4) ni
+el axial. **Sin doble conteo**: `(r_def, precurve)` son las dos coordenadas del punto deformado del eje en el marco de la pala;
+el acortamiento axial de segundo orden vive solo en `r_def`, el precurve es una coordenada transversal y no se corrige por él.
+Con la clave apagada el camino es el de antes (verificado bit a bit contra HEAD, `logs/l5_twoway/t7/bitidentity_key_off.json`).
+
+Evidencia: (i) un coning rígido `beta` por el camino nuevo reproduce el BEM rígido con precone `+ beta`
+(`tests/validation/bem/test_deformed_precurve.py`: residual de empuje 1e-5, par 1e-4, carga por franja <= 6e-4 del pico a
+`beta = 0.02`, tolerancia `3 beta^2`; con la clave apagada el residual es 6e-3); (ii) el campo de OpenFAST de L4 por el
+participante de producción (`tools/l5tw_t7_check.py`): empuje -11.326 %, par/potencia -2.686 % del rígido contra -11.33 / -2.69 de L4
+(diferencia 0.004 pp); sin canal -13.212 / -4.846 contra -13.21 / -4.85. Re-ejecutar si cambia `_compute_deformed_geometry`,
+`_rebuild_bem_solver` o el manejo de `precurve` en `engine.py`.

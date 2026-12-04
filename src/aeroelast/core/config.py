@@ -488,6 +488,10 @@ class BEMConfig:
     # were unreachable from a case file.
     deformed_twist: bool = True
     deformed_radius: bool = True
+    # S7 (l5-two-way): feed the BEM the deformed out-of-plane axis, precurve = reference prebend + the strip-mean flap
+    # displacement along the downwind normal (edge/sweep is not fed).  Opt-in: false keeps the reference prebend, so
+    # existing results keep their provenance.
+    deformed_precurve: bool = False
     include_pitching_moment: bool = True
 
 
