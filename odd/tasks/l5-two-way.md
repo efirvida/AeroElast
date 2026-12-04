@@ -128,3 +128,20 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
   band +1.39 % torque). The dominant twist uncertainty is how the sectional aero load (forces + pitching moment) is
   introduced into the shell, region r/R 0.6-0.95. Twist-only, first order; not additive-proof with radius and the T7
   flap channel. Next: the cause (user L10).
+- L11 (2026-12-04, T2 cause, worker, SLURM 11771667/80/79 sequana_cpu, tools/l5tw_t2c_*.py, 16 tests written after
+  the code; logs/l5_twoway/t2c/). Correction to L9: its BeamDyn reference was scale 1 = geometrically NONLINEAR, not
+  linear. Per 0.5 m strip the production load is split into (a) force at the reference axis, (b) pure couple of the
+  strip moment, (c) zero-resultant residual (shell a+b+c = full to 1e-11 m). Twist deg at r/R 0.6 / 0.8 / 0.95, N20,
+  SONATA BD: full shell wall-flow +0.07/-1.74/-3.85, min-norm +0.03/-1.36/-3.27, BD lin -0.29/-1.38/-2.47, BD nl
+  -0.62/-1.98/-3.17; (a) shell +0.60/-0.38/-2.48 (both), BD lin +0.28/-0.47/-1.60, BD nl -0.10/-1.16/-2.37; (b) shell
+  -0.57/-0.97/-0.78 vs BD -0.57/-0.90/-0.88 (L2 5.6-6.1 %; shell GJ 0.94 of SONATA, consistent with S-1); (c) wall-flow
+  +0.05/-0.39/-0.59, min-norm ~0. Cause: (1) torque channel is NOT the cause (<= 0.095 deg); (2) linear shape gap is
+  the force channel (a), shear-centre type, inboard consistent with the l3-v2 L118 taper gap, outboard (z > 85) not
+  explained; (3) BeamDyn geometric nonlinearity in channel a is -0.38/-0.69/-0.78 deg, absent from the linear shell
+  static solve (16.8 m tip flap); (4) the wall-flow vs min-norm spread is 101 % channel (c), a zero-resultant load whose
+  twist is section distortion (reads disagree 0.76/2.33 deg at 0.8/0.95), not torsion; min-norm = strip resultant at
+  the axis is the realisation closest to how BeamDyn/AeroDyn introduce the load. Read check: at 0.6 all rigid-exact
+  reads agree (0.09 deg), the inboard gap is deformation; at 0.8 the gap sign depends on the read; at 0.95 the
+  overshoot sign is robust, size read-dependent. Shares stable across N15/N20/N30 (gap 42 % a / 1 % b / 57 % c).
+  Open: which twist definition is aerodynamically right; whether the wall-flow residual is physical (needs a
+  CalculiX/solid reference under the same pressure); channel a beyond z 85.
