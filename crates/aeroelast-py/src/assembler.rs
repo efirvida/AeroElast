@@ -56,6 +56,9 @@ fn triangle_span_angle(coords: &[f64], conn: &[usize], span: [f64; 3]) -> f64 {
 #[pyclass]
 pub struct PyMeshAssembler {
     inner: MeshAssembler,
+    /// Per element [deg]: angle from the element's strain-frame x axis (projected edge 0->1) to the laminate 0 deg
+    /// direction the stiffness was built with.  Empty = zero everywhere (constructors without `span_direction`).
+    ply_angle_offsets: Vec<f64>,
 }
 
 
@@ -132,7 +135,7 @@ impl PyMeshAssembler {
             .collect::<PyResult<Vec<_>>>()?;
 
         let inner = MeshAssembler::new(topology, rust_materials);
-        Ok(PyMeshAssembler { inner })
+        Ok(PyMeshAssembler { inner, ply_angle_offsets: Vec::new() })
     }
 
     /// Construct a `PyMeshAssembler` from a `MeshModel` already loaded in Rust.
@@ -186,7 +189,7 @@ impl PyMeshAssembler {
             .collect::<PyResult<Vec<_>>>()?;
 
         let inner = MeshAssembler::new(topology, rust_materials);
-        Ok(PyMeshAssembler { inner })
+        Ok(PyMeshAssembler { inner, ply_angle_offsets: Vec::new() })
     }
 
     /// Build a `PyMeshAssembler` directly from a `PyMeshModel` + Python properties map.
@@ -220,7 +223,7 @@ impl PyMeshAssembler {
         fallback_material: Option<Py<PyAny>>,
         py: Python,
     ) -> PyResult<Self> {
-        use aeroelast_mesh::geometry::batch_angle_offsets;
+        use aeroelast_mesh::geometry::{batch_angle_offsets, element_angle_offset};
         use aeroelast_core::materials::laminate::Laminate;
         use std::collections::HashMap;
 
@@ -403,6 +406,7 @@ impl PyMeshAssembler {
         let n_elems = mesh.inner.elements.len();
         let mut rust_materials: Vec<MaterialSpec> = Vec::with_capacity(n_elems);
         let mut rust_elem_types: Vec<ElemType> = Vec::with_capacity(n_elems);
+        let mut ply_angle_offsets: Vec<f64> = vec![0.0; n_elems];
 
         for (i, elem) in mesh.inner.elements.iter().enumerate() {
             let n_nodes_elem = elem.node_ids.len();
@@ -417,6 +421,14 @@ impl PyMeshAssembler {
 
                         let angle_offset = elem_angle_offsets.get(&elem.id).copied().unwrap_or(0.0);
                         let bucket_tenths = (angle_offset * 10.0).round() as i32;
+                        // What the ply stress recovery must add to the ply angle: the fibre-0 direction seen from the
+                        // element's edge-local strain frame.  Quads: the bucketed offset the ABD was built with.
+                        // Triangles: their ABD offset is relative to MITC3's material reference, so the edge-local
+                        // angle of the same direction (the projected span) is computed with the quad rule.
+                        ply_angle_offsets[i] = match (n_nodes_elem, span_dir) {
+                            (3, Some(sd)) => (element_angle_offset(&flat_coords, &connectivity[i], sd) * 10.0).round() / 10.0,
+                            _ => bucket_tenths as f64 / 10.0,
+                        };
 
                         // Use (set_name, bucket) as cache key — pure Rust, no PyO3
                         let spec = if let Some(cached) = abd_cache.get(&(set_name.clone(), bucket_tenths)) {
@@ -473,7 +485,19 @@ impl PyMeshAssembler {
         }
         let topology = MeshTopology::new(flat_coords, connectivity, rust_elem_types);
         let inner = MeshAssembler::new(topology, rust_materials);
-        Ok(PyMeshAssembler { inner })
+        Ok(PyMeshAssembler { inner, ply_angle_offsets })
+    }
+
+    /// Per-element angle [deg] from the element's strain-frame x axis (projected edge 0->1) to the laminate 0 deg
+    /// direction used by the stiffness; zero without `span_direction` and for non-composite elements.  A ply stress
+    /// recovered from the element-local strain must use `ply.angle + ply_angle_offsets[e]`.
+    pub fn ply_angle_offsets<'py>(&self, py: Python<'py>) -> pyo3::Bound<'py, PyArray1<f64>> {
+        let offsets = if self.ply_angle_offsets.is_empty() {
+            vec![0.0; self.inner.topology.n_elems]
+        } else {
+            self.ply_angle_offsets.clone()
+        };
+        Array1::from(offsets).into_pyarray(py)
     }
 
     /// Total number of DOFs in the system.

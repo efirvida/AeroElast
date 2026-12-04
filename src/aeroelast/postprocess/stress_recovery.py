@@ -219,7 +219,10 @@ class StressResult:
     Container for stress computation results.
 
     Plane-stress shell results: only ``sigma_xx``, ``sigma_yy`` and
-    ``sigma_xy`` are non-zero.
+    ``sigma_xy`` are non-zero.  Frame of the components: the element's
+    edge-local frame (x = projected edge 0->1), except composite elements of
+    a model with ``span_direction``, which report in the laminate axes
+    (x = projected span, y = normal x span; ``StressRecovery._to_laminate_axes``).
 
     Attributes
     ----------
@@ -365,6 +368,7 @@ class StressRecovery:
         # Ply-resolution caches (composite sections): element index → normalised
         # ply section, and per-z_factor groups of (element indices, Qbar) built lazily.
         self._ply_section_by_elem: Optional[List[Optional[_PlySection]]] = None
+        self._span_offsets_deg: Optional[np.ndarray] = None  # PyMeshAssembler.ply_angle_offsets, read once
         self._ply_groups_cache: Dict[float, list] = {}
 
     # ------------------------------------------------------------------
@@ -512,6 +516,9 @@ class StressRecovery:
         computed once per distinct ply and the per-element stress evaluation
         is a single vectorised product per group.  Empty for models without
         ply-resolvable composite sections.
+
+        ``Qbar`` is in the LAMINATE axes (ply angle only): the strain it
+        multiplies has been rotated there by ``_to_laminate_axes``.
         """
         cached = self._ply_groups_cache.get(z_factor)
         if cached is not None:
@@ -535,6 +542,35 @@ class StressRecovery:
         ]
         self._ply_groups_cache[z_factor] = groups
         return groups
+
+    def _to_laminate_axes(self, eps_all) -> np.ndarray:
+        """Per-element strains ``(n_elements, 6)`` with the composite elements rotated to the laminate axes.
+
+        The Rust kernel returns the strain in each element's edge-local frame (x = projected edge 0->1).  With
+        ``span_direction`` the stiffness is built with every ply rotated by a per-element offset
+        (``PyMeshAssembler.ply_angle_offsets``), i.e. the laminate x axis is the projected span, at that offset from
+        the local x.  The in-plane strain of those elements is rotated to the laminate axes (x = projected span,
+        y = normal x span), so that (a) a ply stress is ``Qbar(ply angle) . eps`` with the stiffness's own fibre
+        direction and (b) every composite element reports its components in the same physical frame, whatever its
+        first edge is: edge 0->1 is chordwise on 97 % of the area of the IEA-15 gmsh N20 mesh, and without the
+        rotation a 0 deg ply was evaluated along it (tests/validation/parity/test_composite_ply_stress_span_frame.py).
+        Elements with a zero offset (no ``span_direction``, isotropic) are returned unchanged, in the local frame.
+        Shear is the engineering strain.
+        """
+        eps = np.asarray(eps_all, dtype=np.float64)
+        if self._span_offsets_deg is None:
+            self._span_offsets_deg = np.asarray(self.domain._rust.ply_angle_offsets(), dtype=np.float64)
+        idx = np.nonzero(self._span_offsets_deg)[0]
+        if not idx.size:
+            return eps
+        eps = eps.copy()
+        angle = np.radians(self._span_offsets_deg[idx])
+        c, s = np.cos(angle), np.sin(angle)
+        ex, ey, gxy = eps[idx, 0], eps[idx, 1], eps[idx, 3]
+        eps[idx, 0] = c * c * ex + s * s * ey + s * c * gxy
+        eps[idx, 1] = s * s * ex + c * c * ey - s * c * gxy
+        eps[idx, 3] = 2.0 * s * c * (ey - ex) + (c * c - s * s) * gxy
+        return eps
 
     def _element_stress_field(
         self,
@@ -563,7 +599,7 @@ class StressRecovery:
         groups = self._composite_ply_groups(z_factor)
         if not groups:
             return sigma
-        eps = np.asarray(eps_all, dtype=np.float64)
+        eps = self._to_laminate_axes(eps_all)
         cols = list(_INPLANE_COLS)
         for elem_idx, qbar in groups:
             sigma[np.ix_(elem_idx, cols)] = eps[np.ix_(elem_idx, cols)] @ qbar.T
@@ -878,7 +914,7 @@ class StressRecovery:
             }
             z_factor = _Z_FACTOR.get(location, 0.0)
             _, eps_all = _rust.compute_stress_field(self.u, z_factor, 2)
-            return self._build_strain_result(eps_all)
+            return self._build_strain_result(self._to_laminate_axes(eps_all))
 
         raise NotImplementedError(
             "compute_element_strains: non-centroid gauss_point evaluation requires "
@@ -923,6 +959,7 @@ class StressRecovery:
             }
             z_factor = _Z_FACTOR_NE.get(location, 0.0)
             _, eps_elem = _rust.compute_stress_field(self.u, z_factor, 2)
+            eps_elem = self._to_laminate_axes(eps_elem)
             # eps_elem: (n_elems, 6) — one strain state per element
 
             if smoothing == "area_weighted":
