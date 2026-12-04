@@ -36,26 +36,44 @@ below is trusted against its independent reference or declared with cause and to
   * **S-1 EI_flap is a converged excess, not scatter (L63)**: 4.95 / 5.03 / 5.37 % at N15/N20/N30 (shell stiffer than
     the deck); EI_edge 7.43 / 7.75 / 7.93 %; deck-model differences D1/D2 of the L3 closure.
 
+- S7 (repository rule 9, L48): every L5 one-way number is reported on a mesh demonstrated converged for that quantity,
+  on the L5 start HEAD: rated tip flap, tip edge, elastic twist at r/R = 0.95 and the r/R <= 0.95 profile, the global
+  W = 1/2 f.u of the static solve, and the deformed-minus-rigid torque / power / thrust deltas; gmsh chord-scaled AR 1,
+  N15 / N20 / N25 / N30 (N40 out of range: ring merging; AR 2 rejected). Prior evidence (l3-v2 L117, L121 on 39d0ab9):
+  flap/edge N20-N30 0.1 %, deltas +/-0.11 pp torque, tip twist 1.4-2.6 %, N20 overshoots (C3 failed), z >= 90 band
+  0.2 / 0.5 / 0.9 deg; the S6 twist series 3.36 / 3.27 / 2.25 deg is pre-T65 and superseded.
 ## Tasks
 
-- T1 | S1 S2 | parent | pending | BeamDyn under the S-5 AeroDyn loads: deflection OoP/IP and tip twist vs our shell (replaces the ElastoDyn IP apples-to-oranges bound)
+- T1 | S1 S2 | parent | superseded (L45, L47): run as l3-v2 T55/T57/T64/T66; verdict rows restated in T5 | BeamDyn under the S-5 AeroDyn loads: deflection OoP/IP and tip twist vs our shell (replaces the ElastoDyn IP apples-to-oranges bound)
 - T2 | S1 | parent | done (L12: S-6 3 passed on HEAD, no NaN) | S-6 NaN: reproduce on HEAD (mid-surface vs default OML skin), root cause, close or declare
-- T3 | S1 S3 | parent | rerun on the production load (L42): flap pass, edge and twist red | our rigid BEM loads (deck tilt -6 / precone -4, T7 model) through the production load mapping onto the shell, the same loads onto BeamDyn; load conservation check; 5 % on deflection and twist
-- T4 | S4 | parent | pending | twist metric for the one-way deliverable: equal-weight vs skin-weighted estimator on T1/T3, decide or carry to two-way
-- T5 | S1 S2 | parent | pending | store rows + verdicts, thesis plan T4 closed or declared
+- T3 | S1 S3 | parent | superseded (L45, L47): as T1; production-load rows live in l3-v2 L93-L110 | our rigid BEM loads (deck tilt -6 / precone -4, T7 model) through the production load mapping onto the shell, the same loads onto BeamDyn; load conservation check; 5 % on deflection and twist
+- T4 | S4 | parent | open (L47): tilt-aware estimator done (l3-v2 S42/T65, L109/L111); S8 weights decision (equal nodal vs skin arc) is the first L5 decision | twist metric for the one-way deliverable: equal-weight vs skin-weighted estimator on T1/T3, decide or carry to two-way
+- T5 | S1 S2 | parent | pending (L47): includes l3-v2 T58; rows on the T20 mesh; T6 re-measured on the L5 start HEAD | store rows + verdicts, thesis plan T4 closed or declared
 - T6 | S1 S3 | worker | done (L41: dyn mean vs static_t6 +0.30 % flap, -0.34 % edge, +0.61 % twist on 048bf2f) | S-5 rated run with the production code: `aeroelast-bem-fsi` one-way (`deformed_twist: false`, `deformed_radius: false`), gmsh N20 AR 1, deck tilt -6 / precone -4, rated 10.59 m/s 7.56 rpm, ~100 s; its settled mean tip deflection and twist must match the T3 static solve (same loads, same K_eff) within 1 %
 - T7 | S3 | worker (with T6) | done (L15: L5 cases explicit; legacy cases untouched by user decision) | tilt/precone explicit in every L5/L5-two-way case file: deck -6/-4 for OpenFAST comparisons, 0/0 only for Zhou cases, labelled; no case relies on the 0/0 default
-- T9 | S1 S2 | worker | partial (L38, 3c293a5) | flap-edge cross-coupling arbiter (L9): per-station bending compliance of shell and BeamDyn under the same loads, deck 6x6 cross terms and principal angle, and a third reference independent of both
-- T10 | S1 S2 | parent | pending | twist-sense arbitration (L10): is the shell pretwist mirrored or a consistent mirror world; then the correct mesh->BeamDyn map and a rerun of the T1/T3 twist and edge rows
-- T11 | S1 S2 | worker + parent | in progress (fix committed, L14; cache rebuild + L3 re-measure pending) | fix the windIO-v2 pretwist sign (geometry.py:538), RED-first; mesh cache invalidation; then re-measure the orientation-dependent L3 rows (before/after, same reference) and rerun T1/T3
+- T9 | S1 S2 | worker | done (L44 coupling fe/ff -0.0615 at z45; edge/twist remainders in l3-v2 T66/T67, declared L134) | flap-edge cross-coupling arbiter (L9): per-station bending compliance of shell and BeamDyn under the same loads, deck 6x6 cross terms and principal angle, and a third reference independent of both
+- T10 | S1 S2 | parent | done (L12 verdict a: mirrored pretwist; fixed by T11, L14) | twist-sense arbitration (L10): is the shell pretwist mirrored or a consistent mirror world; then the correct mesh->BeamDyn map and a rerun of the T1/T3 twist and edge rows
+- T11 | S1 S2 | worker + parent | done (L14 fix; v2 L3 rows re-measured in the L3 v2 closure, thesis plan L10/L11) | fix the windIO-v2 pretwist sign (geometry.py:538), RED-first; mesh cache invalidation; then re-measure the orientation-dependent L3 rows (before/after, same reference) and rerun T1/T3
 - T12 | S1 S2 | parent | done (L17) | measured orientation audit (tools/l5_orientation_audit.py): physical frame, mesh rings vs yaml vs BeamDyn deck (LE, suction side, chord angle, prebend, sweep, chord), physics-only AoA, response-angle reading of the T1/T3 differences
-- T13 | S1 S2 | worker | in progress (L18-L19) | pre-fix baseline of the v2 L3 rows (worktree ../fem-shell-prefix at ad1aecf, same commands, gmsh N20), for the before/after table
-- T14 | S1 | worker | done for mass/EI (L23); EA/GJ extraction on gmsh open | S-1 v2 sectional extractor on the gmsh mesh: m(r) 72 %, GJ 20 %, EA 1.99e10 % are orientation-free -> diagnose the extraction (login node), real EI_edge/GJ/mass values or a declared defect
+- T13 | S1 S2 | worker | dropped (L47): the L3 v2 closure re-measured every row on the fixed blade against its own references; no before/after table needed | pre-fix baseline of the v2 L3 rows (worktree ../fem-shell-prefix at ad1aecf, same commands, gmsh N20), for the before/after table
+- T14 | S1 | worker | done (L23 mass/EI; EA/GJ in the L3 v2 S-1 row, store group 38, l3-v2 L134) | S-1 v2 sectional extractor on the gmsh mesh: m(r) 72 %, GJ 20 %, EA 1.99e10 % are orientation-free -> diagnose the extraction (login node), real EI_edge/GJ/mass values or a declared defect
 - T15 | S1 | worker | done (L24, 93beb2d) | T6 cost: 11.7 s per preCICE window with a constant K_eff; profile the smoke on the login node, find where the time goes (refactorization, Python callback, BEM, I/O), report before any code change
 - T16 | S2 | worker | done (L22) | torque/power/thrust sensitivity of the current T1/T3 reds (t11 jsons: twist shell - BeamDyn spanwise) with tools/l5_twist_torque_sensitivity.py, ad and bem
-- T17 | S5 S1 | parent | implemented (L34), T6 passes (L41); full suite pending (L41) | Rust K_G rebuild with static-solve prestress (option B): RED test (Rust K_G == Python K_G at X0), port, maturin, quick + rotor tests, full suite on SLURM, rerun T6
+- T17 | S5 S1 | parent | implemented (L34), T6 passes (L41); cleanup T21, known-red re-record T23 | Rust K_G rebuild with static-solve prestress (option B): RED test (Rust K_G == Python K_G at X0), port, maturin, quick + rotor tests, full suite on SLURM, rerun T6
 - T18 | S1 S2 | worker | done (L37, 77d7257); prebend-drop fixed (L39) | aero torsional load: T6 time-mean F_AERO vs T3 `_compute_forces(zeros)` give the same flap but twist -3.20 vs -2.25 deg on the same K_eff (L31); per-strip force and torsional moment about the reference axis, cause (Cm/arm projection, azimuth mean with tilt, BEM config fluid.yaml vs bem_config), fix or declare
 - T8 | S2 | worker | done (ce50b2e, L6) | torque sensitivity harness: a measured spanwise twist difference (shell - BeamDyn) -> delta torque / power / thrust at rated with the production BEM (reuse tools/l3_torque_sensitivity.py), ready for any red of T1/T3
+- T19 | S1 S2 | parent | pending | readiness (L46): re-status this table against L3 v2 (L45, l3-v2-closure L109-L113, L134), fold the L134 carry-list in as tasks, replace the stale 2026-11-16 handoff
+- T20 | S1 S6 S7 | explore + parent | plan ready (L48), jobs not run | one-way mesh convergence per S7: `scripts/slurm/l5_t20_mesh.sbatch <N>` (tools/l7r_run.py base, frozen src snapshot, `--ntasks=8`), N15/N20/N25/N30, after T25/T26 land; W added to the tool output; band per L48 (user to confirm)
+- T21 | S5 | worker | pending | readiness (L46), T17 cleanup (L40 notes): delete the dead l_char kernels `compute_centrifugal_prestress` (mitc3.rs, mitc4.rs, own tests only), add the K_G regression tests (dense reference + omega^2 scaling with a non-unit axis; out-of-range free_dofs -> ValueError), maturin, quick
+- T22 | S2 | worker | pending | readiness (L46): the two red real-store tools tests at 841f277e (18 groups whose rows no longer match their tests, contract target `viterna_manual.closed_form`), per group, never in bulk; mapping fixes vs moved residuals reported
+- T23 | S5 | parent | pending | readiness (L46): known-red full re-record (`scripts/check.sh full --record`) on SLURM after T21 (crates change needs a full-suite measurement)
+- T24 | - | parent | pending | readiness (L46): multiblade T25 parked and declared; thesis plan Log + Engram mirrors say L5 ready to start
+- T25 | S1 S2 | parent | pending | L134 carry: `engine.py:281` ignores a mismatched prebend in the BEM solver (l3-v2 L130): guard or fix, RED-first, before any L5 number
+- T26 | S1 S2 | worker | pending | L134 carry (o6 known reds): `test_force_projection_load_frame` x3 and `test_wall_flow_activation::...falls_back`: cause, fix or declare; force projection is the one-way load path
+- T27 | S2 S6 | parent | pending | L134 carry: o2 whole-span effect of the shell-vs-solid slope ratio ~0.74 (bound it on the rated one-way twist) and o3 band (0.2 / 0.5 / 0.9 deg) for pointwise twist at z >= 90
+- T28 | S2 | user decision | pending | L134 carry: deck vs SONATA input question (l3-v2 L117 D1): which BeamDyn input is the L5 reference
+- T29 | S2 | parent | pending | L134 carry: store recording of the G34 re-baseline (repaired test) and the G42 moved mesh anchor
+- T30 | - | worker | pending | L134 advisories (non-blocking): R3 frozen-check import side effects, quadratic mid-side nodes in `force_projection.py:331-336`, synthetic-test gaps, 33091-node fixture without skip marker, T51-F5 `.3e` digest
 
 ## Log
 
@@ -577,6 +595,29 @@ below is trusted against its independent reference or declared with cause and to
   exists. None of the three is closed here.
   T17: implemented and passing; owed the known-red re-record and the L40 cleanup. This file's Tasks table is not
   re-statused until those verdicts exist.
+
+- L46 (2026-12-04, user) "hoy vamos a dejar todo listo para comenzar con L5". Decisions (questionnaire): multiblade T25
+  (IEA-3.4 root solid arbiter): "Aparcarlo y declararlo (Recomendado)"; scope of "listo": "Reconciliar l5-one-way.md",
+  "Plan de convergencia de malla one-way", "Limpieza de deuda técnica", "Actualizar plan de tesis". Parent: readiness
+  tasks T19-T24 added.
+
+- L47 (2026-12-04, parent, T19) Table re-statused against L45, l3-v2 L93-L113 and L134: T1/T3 superseded, T9/T10/T11/T14
+  done, T13 dropped (the L3 v2 closure re-measured every row on the fixed blade against its own references), T4 open
+  on the S8 weights decision only, T5 carries the verdict rows. L134 carry-list folded in as T25-T30 (groups 28/29 and
+  the real-store drift go to T22; S8 is T4).
+
+- L48 (2026-12-04, parent, T20) One-way mesh convergence plan (S7). Tool: `tools/l7r_run.py <N> base out.json` (wraps the
+  S35 command `tools/l7a_run.py`; sets `V2_BLADE_CHORD_DIVISIONS=N` for the shell and the coupling mesh; rated
+  K+K_G+K_SP 7.56 rpm, gravity off, production BEM loads with tilt -6 / precone -4, skin weights, min-norm and
+  wall-flow). `tools/l7a_run.py` now writes `work_half_f_u_J` per realisation (W = 1/2 f.u on K_eff, aero load only).
+  Job: `scripts/slurm/l5_t20_mesh.sbatch` (frozen `git archive` src snapshot via SNAP, `--ntasks=8`: N30 OOM at 1 task;
+  N20 ~14 min both realisations with `--bd`, logs/l3v2/p7r74). Points N15 / N20 / N25 / N30: N25 is new, to resolve the
+  N20 overshoot that failed monotonicity (l3-v2 L121 C3). Run on the L5 start HEAD after T25 (BEM prebend guard) and
+  T26 (force-projection reds), since both can move the loads; mesh cache keys re-checked there (N15 f672b20c, N20
+  b2eef6e4, N30 85cfd818 at 39d0ab9). Proposed band, declared before reading (user to confirm): a quantity is
+  converged at N when |q(N) - q(N30)| <= 1 % of q(N30) (one fifth of the 5 % comparison band of S1), deltas in pp
+  <= 0.2 pp; twist at r/R = 0.95 is compared as a scalar, the r/R <= 0.95 profile against the l3-v2 o3 band; a quantity
+  that fails is reported on the finest mesh with its N20-N30 spread as its mesh band, never tuned.
 
 ## Handoff (2026-11-16 night, end of session)
 Resume: this file to `## Log`, then L31-L40; one narrow mem_search "T17 K_G rebuild prestress".

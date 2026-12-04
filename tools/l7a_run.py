@@ -224,6 +224,9 @@ def main():
             stamp(f"{tag}: beamdyn done")
         doc["realisations"][tag] = analyse(tag, prod, mesh, idx, f_cpl, u, None, kp_bd, bd, diag)
         r = doc["realisations"][tag]
+        # Global mesh-convergence scalar (AGENTS rule 3): work of the applied aero load on K_eff, W = 1/2 f.u.
+        r["work_half_f_u_J"] = 0.5 * float(f @ u)
+        stamp(f"{tag}: W = 1/2 f.u = {r['work_half_f_u_J']:.6e} J")
         stamp(f"{tag}: tip twist mesh {r['tip_twist_mesh_deg']:+.3f} deg (bem {r['tip_twist_bem_deg']:+.3f}), "
               f"flap {r['tip_flap_y_m']:.3f} m, edge {r['tip_edge_x_m']:.3f} m, "
               f"torque rigid/deformed {r['cases']['rigid']['torque']:.0f}/{r['cases']['deformed']['torque']:.0f}")
