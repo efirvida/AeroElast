@@ -64,7 +64,7 @@ below is trusted against its independent reference or declared with cause and to
 - T18 | S1 S2 | worker | done (L37, 77d7257); prebend-drop fixed (L39) | aero torsional load: T6 time-mean F_AERO vs T3 `_compute_forces(zeros)` give the same flap but twist -3.20 vs -2.25 deg on the same K_eff (L31); per-strip force and torsional moment about the reference axis, cause (Cm/arm projection, azimuth mean with tilt, BEM config fluid.yaml vs bem_config), fix or declare
 - T8 | S2 | worker | done (ce50b2e, L6) | torque sensitivity harness: a measured spanwise twist difference (shell - BeamDyn) -> delta torque / power / thrust at rated with the production BEM (reuse tools/l3_torque_sensitivity.py), ready for any red of T1/T3
 - T19 | S1 S2 | parent | done (L47, 4037ff1c; handoff rewritten L49) | readiness (L46): re-status this table against L3 v2 (L45, l3-v2-closure L109-L113, L134), fold the L134 carry-list in as tasks, replace the stale 2026-11-16 handoff
-- T20 | S1 S6 S7 | explore + parent | running (L50): SLURM 11771315-18 (N15/N20/N25/N30) on b43aa73a snapshot; band L48 confirmed | one-way mesh convergence per S7: `scripts/slurm/l5_t20_mesh.sbatch <N>` (tools/l7r_run.py base, frozen src snapshot, `--ntasks=8`), N15/N20/N25/N30, after T25/T26 land; W added to the tool output; band per L48 (user to confirm)
+- T20 | S1 S6 S7 | explore + parent | running (L51): SLURM 11771335-38 (N15/N20/N25/N30) on b43aa73a snapshot; band L48 confirmed | one-way mesh convergence per S7: `scripts/slurm/l5_t20_mesh.sbatch <N>` (tools/l7r_run.py base, frozen src snapshot, `--ntasks=8`), N15/N20/N25/N30, after T25/T26 land; W added to the tool output; band per L48 (user to confirm)
 - T21 | S5 | worker | done (0a96f42f, L49) | readiness (L46), T17 cleanup (L40 notes): delete the dead l_char kernels `compute_centrifugal_prestress` (mitc3.rs, mitc4.rs, own tests only), add the K_G regression tests (dense reference + omega^2 scaling with a non-unit axis; out-of-range free_dofs -> ValueError), maturin, quick
 - T22 | S2 | worker | partial (626d58f8, L49): 9 groups + contract target fixed; class-B regressions SLURM 11771297; remainders T31 | readiness (L46): the two red real-store tools tests at 841f277e (18 groups whose rows no longer match their tests, contract target `viterna_manual.closed_form`), per group, never in bulk; mapping fixes vs moved residuals reported
 - T23 | S5 | parent | submitted (L49): SLURM 11771298, snapshot logs/check/git-snapshot-20261204T102752 | readiness (L46): known-red full re-record (`scripts/check.sh full --record`) on SLURM after T21 (crates change needs a full-suite measurement)
@@ -641,6 +641,11 @@ below is trusted against its independent reference or declared with cause and to
   lanzar ya (Recomendado)": T20 submitted on the frozen b43aa73a src ($SCRATCH/tmp/l5_t20/b43aa73a; `_aeroelast`
   from the venv, rebuilt at T21; do not rebuild while they run), no --bd: N15 11771315, N20 11771316 (sequana_cpu),
   N25 11771317, N30 11771318 (sequana_cpu_bigmem). T25/T26 (code) are deferred; if they move the loads, T20 reruns.
+
+- L51 (2026-12-04, parent) T20 first submission 11771315-18 failed at import in 7-77 s: `git archive` copies the tracked
+  `src/_aeroelast` shim without its untracked compiled .so, the shim shadowed the venv package ("No module named
+  '_aeroelast._aeroelast'"); the sbatch now drops a .so-less shim; resubmitted 11771335-38. User (thesis plan L13):
+  steps 4 and 5 merged, this file's remaining work is the one-way gate of odd/tasks/l5-two-way.md (T1-T2 there).
 
 ## Handoff (2026-12-04, L5 ready to start)
 Resume: this file to `## Log`, then L45-L49; one narrow mem_search "l5-one-way".

@@ -30,8 +30,8 @@ sensitivity). Work outside the current step needs the user's explicit go-ahead.
 - T1 | S2 S3 | worker | done (L1 157/2, L2 79/4 CLOSED; l1-l2-closure.md L3) | step 1 (odd/tasks/l1-l2-closure.md)
 - T2 | S1-S3 | parent+workers | done (L4; odd/tasks/l3-closure.md, odd/tasks/l3-outboard-section-stiffness.md L30-L35) | step 2: list the L3 rows per torque path, decide close vs declare, sensitivity runs
 - T3 | S2 S3 | parent+workers | done (L5; odd/tasks/l4-bem-rigid-closure.md L14) | step 3: BEM vs AeroDyn (rigid), matched options
-- T4 | S2 S3 | parent+workers | open, ready to start (L12; odd/tasks/l5-one-way.md reconciled L47) | step 4: one-way coupling
-- T5 | S2 S3 | - | pending | step 5: two-way coupling vs OpenFAST and Zhou, flexible-minus-rigid deltas
+- T4 | S2 S3 | parent+workers | merged into T5 as its one-way gate (L13; odd/tasks/l5-one-way.md T20 + odd/tasks/l5-two-way.md T1-T2) | step 4: one-way coupling
+- T5 | S2 S3 | parent+workers | open (L13; odd/tasks/l5-two-way.md) | step 5: two-way coupling vs OpenFAST and Zhou, flexible-minus-rigid deltas
 
 ## Log
 
@@ -96,3 +96,8 @@ sensitivity). Work outside the current step needs the user's explicit go-ahead.
   (T22, 626d58f8); 8 groups are being re-measured on SLURM. A known-red full re-record is queued (T23). The IEA-3.4
   solid arbiter (multiblade T25) is parked and declared (multiblade L54). Step 4 starts with l5-one-way T25/T26, then T20,
   then the S8 decision (T4).
+- L13 (2026-12-04) User: "mientras espermaos vamos a planificar L5, porque one-way? tenemos alguna referencia one-way para
+  comparar? me gustaria ir directo a two-way"; choices "Two-way con one-way como gate (Recomendado)", "OpenFAST con
+  BeamDyn de SONATA + deck (Recomendado)", "Medirlo primero, decidir después (Recomendado)". Parent: the strict order is
+  amended by the user: steps 4 and 5 are merged; the one-way comparison becomes an internal gate of the two-way step,
+  closed before any two-way number is read. Feature document: odd/tasks/l5-two-way.md.

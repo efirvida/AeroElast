@@ -15,6 +15,9 @@ set -u
 cd /scratch/leahk/eduardo.donestevez/fem-shell
 : "${SNAP:?set SNAP to a frozen src snapshot (see usage)}"
 export TMPDIR=$SCRATCH/tmp/l5_t20/job-${SLURM_JOB_ID:-login$$}; mkdir -p "$TMPDIR"
+# git archive copies the tracked src/_aeroelast shim but not its untracked compiled .so, so the shim would shadow
+# the venv package and fail with "No module named '_aeroelast._aeroelast'" (SLURM 11771315-18): drop the shim.
+if ! ls "$SNAP"/src/_aeroelast/*.so >/dev/null 2>&1; then rm -rf "$SNAP/src/_aeroelast"; fi
 export PYTHONPATH=$SNAP/src:$PWD
 export V2_BLADE_MESHER=gmsh
 N=$1; shift
