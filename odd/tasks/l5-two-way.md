@@ -27,7 +27,7 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
 - T5 | S5 S6 | parent + worker | pending (after T1-T4) | our two-way rated steady run (production, deformed twist and radius on, skin weights) on the converged mesh: means and tip twist vs OpenFAST (SONATA, deck), flexible-minus-rigid deltas vs both; Zhou secondary
 - T6 | S5 | parent | pending | verdict rows, sensitivities of every red, thesis plan steps 4+5 closed or declared
 
-- T7 | S7 | worker (worktree ../fem-shell-t7) | in progress (L6) | implement the flap precurve feedback channel, RED-first, opt-in, default off bit-identical
+- T7 | S7 | worker (worktree ../fem-shell-t7) | done in worktree (L8, b290d617 on feat/l5-flap-channel); cherry-pick after SLURM 11771298 ends; L5 cases must set deformed_precurve: true (T5) | implement the flap precurve feedback channel, RED-first, opt-in, default off bit-identical
 ## Log
 
 - L1 (2026-12-04, user) "mientras espermaos vamos a planificar L5, porque one-way? tenemos alguna referencia one-way para comparar? me gustaria ir directo a two-way"
@@ -86,3 +86,16 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
   scatter, ~10 % of the thesis quantity (OpenFAST -2.5 %). N25 rejected by the mesh quality gate (L5). Mesh for L5: N20
   for displacements and W; twist and deltas quoted with the band above until the twist read is made mesh-robust.
   logs/l5_oneway/t20/summary.json.
+- L8 (2026-12-04, T7, worker, worktree ../fem-shell-t7, commit b290d617) `BEMConfig.deformed_precurve` (default false).
+  With it on, `_compute_deformed_prebend` feeds prebend_k + mean(u.n) per strip (n = `_normal_dir`, downwind = flap +;
+  engine passes precurve = -prebend, so downwind flap -> more negative precurve); r_def keeps the axial displacement
+  and the second-order shortening, the fed prebend is the transverse coordinate (no double count; derivation in the
+  docstring); edge/sweep and axial not fed. RED on HEAD 6/6 (rigid coning beta 0.02 misses precone + beta by 6.0e-3),
+  GREEN 6/6: thrust 1e-5, torque 1e-4, per-strip <= 6e-4 of peak vs tolerance 3 beta^2 = 1.2e-3 (strip 0 excluded,
+  hub-loss singularity, 0.7 % of peak). Key off bit-identical to HEAD (18 cases, SHA-256 of Np, Tp, T, Q, P).
+  Acceptance through the production `_compute_forces`, OpenFAST flex field, 36-azimuth mean: with channel thrust
+  -11.326 %, torque/power -2.686 % vs L4 -11.33 / -2.69 (0.004 pp); without -13.212 / -4.846 vs L4 -13.21 / -4.85;
+  production radius path -11.323 / -2.682 (<= 0.008 pp). Checks: new 8 passed, test_bem_fsi_deformed_geometry 12
+  passed, quick OK, tests/validation/bem + rotor all passed except the 4 documented reds (force_projection_load_frame
+  x3, wall_flow_activation falls_back; identical on HEAD, untouched code). Open: the channel's torque effect is 0.7x
+  AeroDyn's (L4); the shell field run (two-way) is T5.
