@@ -65,6 +65,16 @@ def span_domain(record):
 class WindIO2Laminate:
     def __init__(self, source):
         structure = source["components"]["blade"]["structure"]
+        # Optional windIO 2.x fields this reader does not build.  Dropping them would give a shell without the
+        # declared adhesive / flanges and no message, so they are refused (as section_offset_x and weighted airfoil
+        # blends are in ``normalize_windio``).
+        if "trailing_edge_adhesive" in structure:
+            raise ValueError("windIO structure.trailing_edge_adhesive is not supported by the blade laminate reader: "
+                             "the shell has no trailing-edge adhesive; remove the field to build the blade without it")
+        for web in structure.get("webs", ()):
+            if "flanges" in web:
+                raise ValueError(f"windIO web {web['name']}: flanges (and their bondline) are not supported by the "
+                                 "blade laminate reader; remove the field to build the web without them")
         self.materials = {m["name"]: m for m in source["materials"]}
         self.layers = []
         events = set()
