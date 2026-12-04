@@ -42,6 +42,7 @@ below is trusted against its independent reference or declared with cause and to
   N15 / N20 / N25 / N30 (N40 out of range: ring merging; AR 2 rejected). Prior evidence (l3-v2 L117, L121 on 39d0ab9):
   flap/edge N20-N30 0.1 %, deltas +/-0.11 pp torque, tip twist 1.4-2.6 %, N20 overshoots (C3 failed), z >= 90 band
   0.2 / 0.5 / 0.9 deg; the S6 twist series 3.36 / 3.27 / 2.25 deg is pre-T65 and superseded.
+
 ## Tasks
 
 - T1 | S1 S2 | parent | superseded (L45, L47): run as l3-v2 T55/T57/T64/T66; verdict rows restated in T5 | BeamDyn under the S-5 AeroDyn loads: deflection OoP/IP and tip twist vs our shell (replaces the ElastoDyn IP apples-to-oranges bound)
@@ -62,18 +63,19 @@ below is trusted against its independent reference or declared with cause and to
 - T17 | S5 S1 | parent | implemented (L34), T6 passes (L41); cleanup T21, known-red re-record T23 | Rust K_G rebuild with static-solve prestress (option B): RED test (Rust K_G == Python K_G at X0), port, maturin, quick + rotor tests, full suite on SLURM, rerun T6
 - T18 | S1 S2 | worker | done (L37, 77d7257); prebend-drop fixed (L39) | aero torsional load: T6 time-mean F_AERO vs T3 `_compute_forces(zeros)` give the same flap but twist -3.20 vs -2.25 deg on the same K_eff (L31); per-strip force and torsional moment about the reference axis, cause (Cm/arm projection, azimuth mean with tilt, BEM config fluid.yaml vs bem_config), fix or declare
 - T8 | S2 | worker | done (ce50b2e, L6) | torque sensitivity harness: a measured spanwise twist difference (shell - BeamDyn) -> delta torque / power / thrust at rated with the production BEM (reuse tools/l3_torque_sensitivity.py), ready for any red of T1/T3
-- T19 | S1 S2 | parent | pending | readiness (L46): re-status this table against L3 v2 (L45, l3-v2-closure L109-L113, L134), fold the L134 carry-list in as tasks, replace the stale 2026-11-16 handoff
+- T19 | S1 S2 | parent | done (L47, 4037ff1c; handoff rewritten L49) | readiness (L46): re-status this table against L3 v2 (L45, l3-v2-closure L109-L113, L134), fold the L134 carry-list in as tasks, replace the stale 2026-11-16 handoff
 - T20 | S1 S6 S7 | explore + parent | plan ready (L48), jobs not run | one-way mesh convergence per S7: `scripts/slurm/l5_t20_mesh.sbatch <N>` (tools/l7r_run.py base, frozen src snapshot, `--ntasks=8`), N15/N20/N25/N30, after T25/T26 land; W added to the tool output; band per L48 (user to confirm)
-- T21 | S5 | worker | pending | readiness (L46), T17 cleanup (L40 notes): delete the dead l_char kernels `compute_centrifugal_prestress` (mitc3.rs, mitc4.rs, own tests only), add the K_G regression tests (dense reference + omega^2 scaling with a non-unit axis; out-of-range free_dofs -> ValueError), maturin, quick
-- T22 | S2 | worker | pending | readiness (L46): the two red real-store tools tests at 841f277e (18 groups whose rows no longer match their tests, contract target `viterna_manual.closed_form`), per group, never in bulk; mapping fixes vs moved residuals reported
-- T23 | S5 | parent | pending | readiness (L46): known-red full re-record (`scripts/check.sh full --record`) on SLURM after T21 (crates change needs a full-suite measurement)
-- T24 | - | parent | pending | readiness (L46): multiblade T25 parked and declared; thesis plan Log + Engram mirrors say L5 ready to start
+- T21 | S5 | worker | done (0a96f42f, L49) | readiness (L46), T17 cleanup (L40 notes): delete the dead l_char kernels `compute_centrifugal_prestress` (mitc3.rs, mitc4.rs, own tests only), add the K_G regression tests (dense reference + omega^2 scaling with a non-unit axis; out-of-range free_dofs -> ValueError), maturin, quick
+- T22 | S2 | worker | partial (626d58f8, L49): 9 groups + contract target fixed; class-B regressions SLURM 11771297; remainders T31 | readiness (L46): the two red real-store tools tests at 841f277e (18 groups whose rows no longer match their tests, contract target `viterna_manual.closed_form`), per group, never in bulk; mapping fixes vs moved residuals reported
+- T23 | S5 | parent | submitted (L49): SLURM 11771298, snapshot logs/check/git-snapshot-20261204T102752 | readiness (L46): known-red full re-record (`scripts/check.sh full --record`) on SLURM after T21 (crates change needs a full-suite measurement)
+- T24 | - | parent | done (L49) | readiness (L46): multiblade T25 parked and declared; thesis plan Log + Engram mirrors say L5 ready to start
 - T25 | S1 S2 | parent | pending | L134 carry: `engine.py:281` ignores a mismatched prebend in the BEM solver (l3-v2 L130): guard or fix, RED-first, before any L5 number
 - T26 | S1 S2 | worker | pending | L134 carry (o6 known reds): `test_force_projection_load_frame` x3 and `test_wall_flow_activation::...falls_back`: cause, fix or declare; force projection is the one-way load path
 - T27 | S2 S6 | parent | pending | L134 carry: o2 whole-span effect of the shell-vs-solid slope ratio ~0.74 (bound it on the rated one-way twist) and o3 band (0.2 / 0.5 / 0.9 deg) for pointwise twist at z >= 90
 - T28 | S2 | user decision | pending | L134 carry: deck vs SONATA input question (l3-v2 L117 D1): which BeamDyn input is the L5 reference
 - T29 | S2 | parent | pending | L134 carry: store recording of the G34 re-baseline (repaired test) and the G42 moved mesh anchor
 - T30 | - | worker | pending | L134 advisories (non-blocking): R3 frozen-check import side effects, quadratic mid-side nodes in `force_projection.py:331-336`, synthetic-test gaps, 33091-node fixture without skip marker, T51-F5 `.3e` digest
+- T31 | S2 | parent + user | pending | T22 remainders: read SLURM 11771297 (`logs/l5_oneway/t22/regression_g*.json`); `--write` only where residuals are `same`, a moved one is reported; groups 15/16 rtol/atol extractor call; 34 waits for T29; five bem test files without a group (load_frame_local_tangent, prebend_guard, production_load_conservation, ring_grouping_production, section_rotation_bending_leak) get new groups in the style of 68-72
 
 ## Log
 
@@ -618,8 +620,33 @@ below is trusted against its independent reference or declared with cause and to
   converged at N when |q(N) - q(N30)| <= 1 % of q(N30) (one fifth of the 5 % comparison band of S1), deltas in pp
   <= 0.2 pp; twist at r/R = 0.95 is compared as a scalar, the r/R <= 0.95 profile against the l3-v2 o3 band; a quantity
   that fails is reported on the finest mesh with its N20-N30 spread as its mesh band, never tuned.
+- L49 (2026-12-04, parent) Readiness results. T21 (worker + parent, 0a96f42f): dead `compute_centrifugal_prestress`
+  deleted from mitc3.rs/mitc4.rs (grep: no caller outside its own tests); new K_G tests (dense reference with omega^2
+  scaling on a non-unit tilted axis; out-of-range free_dofs -> ValueError) RED under a perturbation of each path
+  (prestress made nonlinear; bounds check disabled, assembler.rs:733) and GREEN restored; cargo elements 133 passed,
+  test file 15 passed, quick OK. T22 (worker, 626d58f8): the two real-store tests stay red. Groups 18, 22, 25, 26, 36,
+  46, 52, 60, 69 and the contract target were identity drift and are re-derived by coherence (no measured value
+  touched; group 60 lost its hand title to the extractor). Class B (number may have moved): 20, 23, 24, 27, 28, 31, 32,
+  57, measured without --write by SLURM 11771297. 34 waits for T29, and 15/16 are a judgement call. Five new bem test
+  files have no group yet, and that keeps the second test red. These remainders are T31. T23: full suite --record
+  SLURM 11771298 on 88b52cc3+. Both jobs measure the live tree: do not edit src/ or tests/ until they end.
+  T24: multiblade T25 parked (multiblade L54); thesis plan L12.
 
-## Handoff (2026-11-16 night, end of session)
+## Handoff (2026-12-04, L5 ready to start)
+Resume: this file to `## Log`, then L45-L49; one narrow mem_search "l5-one-way".
+Running: SLURM 11771297 (T22 class-B regressions, `logs/l5_oneway/t22/`), 11771298 (T23 full --record, log
+`logs/check/full-slurm-11771298.log`). Do not edit src/ or tests/ until both end.
+Next, in order:
+ 1. Read both jobs. T23: review the `scripts/known-red-full.txt` diff; new reds need a cause before the commit. T31 from
+    the regression jsons.
+ 2. T25 (BEM prebend guard, RED-first) and T26 (force-projection known reds): both can move the one-way loads.
+ 3. T20 on the resulting HEAD: `SNAP=$SCRATCH/tmp/l5_t20/<rev>` (git archive <rev> src), then
+    `sbatch --partition=<p> --job-name=l5t20_N<N> --export=ALL,SNAP=$SNAP scripts/slurm/l5_t20_mesh.sbatch <N>` for
+    N15/N20/N25/N30. The user confirms the L48 band before reading.
+ 4. User decisions: S8 weights (T4), BeamDyn reference input deck vs SONATA (T28).
+ 5. T27 and T5 (verdict rows), T6 re-measured on the start HEAD.
+
+## Handoff (2026-11-16 night, superseded by the 2026-12-04 handoff)
 Resume: this file to `## Log`, then L31-L40; one narrow mem_search "T17 K_G rebuild prestress".
 State: branch feat/windio2-support = local main = HEAD (origin/main still at 5acbbd8; push blocked by RDD, see L40).
 Login node: ulimit -t 1800 CPU-s per process; OMP/OPENBLAS=1. Do not edit src/ or crates/ while 11743498 is pending/running.

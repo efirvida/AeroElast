@@ -123,7 +123,7 @@ Extends the L3 v2 closure (odd/tasks/l3-v2-closure.md L134) from "shell vs BeamD
 | T22 | S18 | worker: IEA-3.4 root 0-0.2 L FE-vs-CLT flap deficit, candidate by candidate on hand-built geometries | done (L47); 12-14 % remainder open | 61567a34 |
 | T23 | S20 | worker: IEA-3.4 torsion mesh non-convergence, cause and bearing | done (L51) | a167cad0 |
 | T24 | S19 | worker: LC2 review on IEA-22 and IEA-3.4, consistent references | done (L51); C3 reference choice open | 5a009bea, a167cad0 (doc) |
-| T25 | S21 | worker: CalculiX layered-solid arbiter of the IEA-3.4 root 0-14 m vs shell vs CLT/beam | in progress | |
+| T25 | S21 | worker: CalculiX layered-solid arbiter of the IEA-3.4 root 0-14 m vs shell vs CLT/beam | parked (L54), not started | |
 
 ## Log
 
@@ -611,3 +611,7 @@ Extends the L3 v2 closure (odd/tasks/l3-v2-closure.md L134) from "shell vs BeamD
   answer: every >10 % IEA-3.4 figure is shell vs beam (aeroelast vs CalculiX <= 0.87 % everywhere); the open question is
   which model form represents the root and tip. Options offered: solid arbiter / root input check / >10 % table. User
   chose "Árbitro sólido 3D de la raíz (Recomendado)" -> S21, T25.
+- L54 (2026-12-04, user, l5-one-way L46) T25: "Aparcarlo y declararlo (Recomendado)". Parent: T25 parked, not started
+  (no commit, no job). Declared: the >10 % IEA-3.4 shell-vs-beam differences at the root and tip stay without a
+  model-form arbiter; aeroelast vs CalculiX on the same mesh <= 0.87 % everywhere, so they are not an implementation
+  defect. Side study on IEA-3.4; it does not gate the IEA-15 L5 work. Resume from S21 when the user reopens it.

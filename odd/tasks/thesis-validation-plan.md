@@ -30,7 +30,7 @@ sensitivity). Work outside the current step needs the user's explicit go-ahead.
 - T1 | S2 S3 | worker | done (L1 157/2, L2 79/4 CLOSED; l1-l2-closure.md L3) | step 1 (odd/tasks/l1-l2-closure.md)
 - T2 | S1-S3 | parent+workers | done (L4; odd/tasks/l3-closure.md, odd/tasks/l3-outboard-section-stiffness.md L30-L35) | step 2: list the L3 rows per torque path, decide close vs declare, sensitivity runs
 - T3 | S2 S3 | parent+workers | done (L5; odd/tasks/l4-bem-rigid-closure.md L14) | step 3: BEM vs AeroDyn (rigid), matched options
-- T4 | S2 S3 | parent+workers | open (L10; odd/tasks/l5-one-way.md, reconcile with the L3 v2 results first) | step 4: one-way coupling
+- T4 | S2 S3 | parent+workers | open, ready to start (L12; odd/tasks/l5-one-way.md reconciled L47) | step 4: one-way coupling
 - T5 | S2 S3 | - | pending | step 5: two-way coupling vs OpenFAST and Zhou, flexible-minus-rigid deltas
 
 ## Log
@@ -89,3 +89,10 @@ sensitivity). Work outside the current step needs the user's explicit go-ahead.
   (rated tip twist -0.05..-0.06 deg in z 71-81, L127); o1 ring-centre offset <= 0.032 deg twist (L130). The contract still
   reports L3 open (it requires nothing open). Step 4 (L5 one-way) continues in odd/tasks/l5-one-way.md with the L134
   carried items.
+- L12 (2026-12-04) User: "hoy vamos a dejar todo listo para comenzar con L5". Parent: readiness pass in
+  odd/tasks/l5-one-way.md L46-L49. Its task table is reconciled with L3 v2 (L47). The L134 carry-list is now tasks
+  T25-T30. A one-way mesh convergence plan exists (S7, T20, L48), with jobs ready to run on the L5 start HEAD. The T17
+  dead kernels are deleted and K_G regressions are pinned (T21, 0a96f42f). Store identity drift is fixed for 9 groups
+  (T22, 626d58f8); 8 groups are being re-measured on SLURM. A known-red full re-record is queued (T23). The IEA-3.4
+  solid arbiter (multiblade T25) is parked and declared (multiblade L54). Step 4 starts with l5-one-way T25/T26, then T20,
+  then the S8 decision (T4).
