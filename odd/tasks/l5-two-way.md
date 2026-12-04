@@ -20,7 +20,7 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
   "+ channel" numbers (thrust -11.33 %, torque -2.69 % with the OpenFAST field).
 ## Tasks
 
-- T1 | S2 S6 | parent | running (L5): third submission SLURM 11771399-402 (N15/N20/N26/N30) | gate a: one-way mesh convergence on the frozen b43aa73a src
+- T1 | S2 S6 | parent | done (L7): flap, edge, W converged at N20; twist at 0.95 R and the wall-flow deltas not converged (mesh band) | gate a: one-way mesh convergence on the frozen b43aa73a src
 - T2 | S2 S6 | worker | pending (after T1) | gate b: shell vs BeamDyn (SONATA 6x6 and deck) under the same production loads on the converged mesh: tip flap, edge, twist at r/R 0.95 and the r/R <= 0.95 profile; reuse l3-v2 phase 7 tools (l7a_run --bd, l7n_sonata); verdict per quantity
 - T3 | S3 | worker | done (L3) | OpenFAST two-way reference with a SONATA-derived BeamDyn blade (flex + rigid, the L9 deck settings), means over the settled revolutions; deck vs SONATA reference deltas side by side
 - T4 | S4 | worker | measured (L4); implement vs declare: user decision pending | flap slope / precurve feedback channel: its effect on rated torque / power / thrust (OpenFAST with and without it, or our BEM fed the deformed geometry as a diagnostic); then user decision implement vs declare
@@ -67,3 +67,22 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
   11771399-402.
 - L6 (2026-12-04, user) "implementalo". Parent: T7 opened (S7). Implemented in a separate worktree
   (../fem-shell-t7, branch feat/l5-flap-channel) because the full suite SLURM 11771298 measures the live tree.
+- L7 (2026-12-04, T1 = l5-one-way T20 RESULT) SLURM 11771399-402, frozen b43aa73a src, gmsh AR 1, nodes 23070 / 38485 /
+  61967 / 83953 (N15/N20/N26/N30), rated static one-way with the production loads (deformed = twist + radius feedback
+  evaluated once, no flap channel). Band (L48, declared before reading): |q(N)-q(N30)| <= 1 %, deltas <= 0.2 pp.
+  Values N15 / N20 / N26 / N30, wall-flow (min-norm):
+  * tip flap 16.849 / 16.810 / 16.793 / 16.791 m: N20 +0.11 % (0.10 %) -> CONVERGED at N20.
+  * tip edge 1.5662 / 1.5649 / 1.5639 / 1.5637 m: N20 +0.08 % (-0.02 %) -> CONVERGED at N20.
+  * W = 1/2 f.u 2.8027 / 2.8000 / 2.7989 / 2.7978 MJ: N20 +0.08 % (+0.11 %) -> CONVERGED at N20, monotone.
+  * twist at r/R 0.95 (strip read, linear interpolation, R 120.97 m) -3.438 / -3.850 / -3.822 / -3.667 deg: N20 -5.0 %,
+    N26 -4.3 % (min-norm -3.060 / -3.274 / -3.298 / -3.212: -1.9 %, -2.7 %) -> NOT converged, non-monotone; reported on
+    N30 with mesh band 0.18 deg wall-flow, 0.06 deg min-norm (N20-N30). r/R 0.95 = z ~111 m sits in the o3 z > 110 band.
+  * deformed-minus-rigid torque (= power) -4.629 / -4.988 / -5.136 / -4.875 % (min-norm -3.542 / -3.657 / -3.734 /
+    -3.640): N20 -0.11 pp passes, N26 -0.26 pp fails; thrust -10.118 / -10.448 / -10.733 / -10.309 % (N26 -0.42 pp).
+    Wall-flow deltas NOT demonstrated converged (non-monotone, the finer N26 outside the band); mesh band 0.26 pp
+    torque, 0.42 pp thrust. Min-norm deltas converged at N20 (<= 0.10 pp; N26 0.09 / 0.19 pp).
+  Reading: displacement and energy converge; the twist READ does not (l3-v2 L121: BeamDyn moves <= 0.08 deg across N,
+  the scatter is the shell section-rotation read), and through the twist feedback it carries ~0.26 pp of torque delta
+  scatter, ~10 % of the thesis quantity (OpenFAST -2.5 %). N25 rejected by the mesh quality gate (L5). Mesh for L5: N20
+  for displacements and W; twist and deltas quoted with the band above until the twist read is made mesh-robust.
+  logs/l5_oneway/t20/summary.json.
