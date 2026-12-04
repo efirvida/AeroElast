@@ -115,8 +115,11 @@ class KeyPoints:
                 return b, c  # Preserve the v1 construction exactly.
             grid, b_nd, c_nd = caps[side]
             eta = geometry.ispan[station] / geometry.ispan[-1]
-            # windIO 63dcad6 nd_arc_position includes the open-TE midpoint legs;
-            # reverse its suction-to-pressure direction for NuMAD's arc axis.
+            # windIO nd_arc_position runs TE midpoint -> suction -> LE -> pressure -> TE midpoint and, for an open
+            # TE, includes the two midpoint legs (schema at 63dcad6).  The v2 loft closes the TE at its midpoint
+            # (geometry._build_windio2_surface, S20), so those legs have zero length here and the perimeter below is
+            # the closed one: the arc positions differ from the open-TE ones by up to ~g (nd - 1/2), g the TE gap.
+            # Reverse the suction-to-pressure direction for NuMAD's arc axis.
             arc0 = geometry.arclength[0, station]
             perimeter = geometry.arclength[-1, station] - arc0
             return tuple(arc0 + (1 - np.interp(eta, grid, nd)) * perimeter
@@ -245,7 +248,8 @@ class KeyPoints:
             # Keep d 5 % of the side arc aft of c (NuMAD capped it at 85 % of the arc, which clipped
             # the yaml TE band where the TE panel had room: odd/tasks/blade-input-audit.md, T6).
             # The band is measured from the TE corner ``arclength[ns]``, not from the flat-back face
-            # midpoint ``arclength[0]``: the yaml ``nd_arc`` excludes the flat face (T15).
+            # midpoint ``arclength[0]`` (T15).  windIO's ``nd_arc`` does include the flat face; on the v2 loft the
+            # two points coincide because the TE is closed at its midpoint (see ``cap_edges``).
             d = np.amin(((geometry.arclength[ns, k] + n2), c + 0.05 * geometry.arclength[ns, k]))
             d = np.amax((d, 0.98 * geometry.arclength[ns, k]))
             if str(te_types[k]) == "flat":
@@ -504,7 +508,8 @@ class KeyPoints:
             span = np.asarray(geometry.ispan, dtype=float)
             eta = (span - span[0]) / (span[-1] - span[0])
             # the airfoil arc runs between the trailing-edge corners (ns and nf): index 0 and -1 are
-            # the mid-points of the flat back, which is not part of the yaml's open airfoil arc
+            # the mid-points of the flat back.  windIO's nd_arc includes that face; the v2 loft closes the TE at
+            # its midpoint, so corners and mid-points coincide (see ``cap_edges``)
             arc0 = geometry.arclength[ns, :]
             perimeter = geometry.arclength[nf, :] - arc0
             self.web_attach_arcs = []
