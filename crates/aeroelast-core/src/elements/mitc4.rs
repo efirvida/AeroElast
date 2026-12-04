@@ -3003,41 +3003,6 @@ pub fn compute_k_sigma_global(pre: &Mitc4Precomputed, sigma_membrane: &Vector3<f
     transform_to_global(pre, &k_local)
 }
 
-/// Centrifugal prestress `[sigma_xx, sigma_yy, sigma_xy]` in LOCAL coordinates
-/// (units of stress, Pa): `sigma_cf ~ rho omega^2 r_radial L_char` with
-/// `L_char = sqrt(area)`. The
-/// repository's centrifugal model, not a paper equation.
-#[allow(clippy::too_many_arguments)]
-pub fn compute_centrifugal_prestress(
-    pre: &Mitc4Precomputed,
-    omega: f64,
-    rotation_axis: &Vector3<f64>,
-    rotation_center: &Vector3<f64>,
-    centroid: &Vector3<f64>,
-    rho: f64,
-) -> Vector3<f64> {
-    let axis = rotation_axis.normalize();
-    let r_vec = centroid - rotation_center;
-    let r_parallel = r_vec.dot(&axis) * axis;
-    let r_radial_vec = r_vec - r_parallel;
-    let r_radial = r_radial_vec.norm();
-    if r_radial < 1.0e-10 {
-        return Vector3::zeros();
-    }
-    let radial_dir = r_radial_vec / r_radial;
-    let l_char = element_area(pre).sqrt();
-    let sigma_cf = rho * omega * omega * r_radial * l_char;
-
-    let radial_local = pre.t3 * radial_dir;
-    let cos_theta = radial_local[0];
-    let sin_theta = radial_local[1];
-    Vector3::new(
-        sigma_cf * cos_theta * cos_theta,
-        sigma_cf * sin_theta * sin_theta,
-        sigma_cf * cos_theta * sin_theta,
-    )
-}
-
 /// K_G prestress at the centroid in the element-local frame, [sxx, syy, sxy] (Pa).
 /// Uses the section resultant (A eps_m + B kappa)/h, not the output membrane stress.
 pub fn compute_prestress_membrane_stress(
@@ -3212,7 +3177,7 @@ mod tests {
     use super::{
         b_bending_2017, b_bending_covariant_2017, b_drill_membrane_2025, b_membrane_2017,
         b_membrane_covariant_2017, b_shear_mitc4, build_t24, compute_body_load_global,
-        compute_centrifugal_prestress, compute_fint_global,
+        compute_fint_global,
         compute_fint_global_bounded_superseded, compute_k_sigma_global,
         compute_ke_global, compute_ke_local, compute_ke_local_with_drill, compute_kt_global,
         compute_me_composite_global, compute_me_global, compute_membrane_coefficients_2017,
@@ -8764,36 +8729,6 @@ mod tests {
             (ratio - 10.0).abs() < 1e-9 * 10.0,
             "K_sigma must scale linearly with the thickness: \
              |K(0.1)|/|K(0.01)| = {ratio} (expected 10)"
-        );
-    }
-
-    #[test]
-    fn test_centrifugal_prestress_on_axis() {
-        let pre = make_pre();
-        let axis = Vector3::new(0.0, 0.0, 1.0);
-        // Place center at the centroid (0.5, 0.5, 0) -> r_radial ~ 0
-        let center = Vector3::new(0.5, 0.5, 0.0);
-        let centroid = Vector3::new(0.5, 0.5, 0.0);
-        let sigma = compute_centrifugal_prestress(&pre, 100.0, &axis, &center, &centroid, 7800.0);
-        assert!(
-            sigma.norm() < 1e-6,
-            "element on axis -> zero centrifugal stress"
-        );
-    }
-
-    #[test]
-    fn test_centrifugal_prestress_nonzero() {
-        let pre = make_pre();
-        let axis = Vector3::new(0.0, 0.0, 1.0);
-        let center = Vector3::zeros();
-        let centroid = Vector3::new(0.5, 0.5, 0.0);
-        let sigma = compute_centrifugal_prestress(&pre, 100.0, &axis, &center, &centroid, 7800.0);
-        assert!(sigma[0].is_finite());
-        assert!(sigma[1].is_finite());
-        assert!(sigma[2].is_finite());
-        assert!(
-            sigma[0] + sigma[1] >= 0.0,
-            "centrifugal stress trace must be non-negative"
         );
     }
 

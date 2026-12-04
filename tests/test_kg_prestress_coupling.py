@@ -228,3 +228,44 @@ def test_centrifugal_geometric_k_requires_free_dofs():
     with pytest.raises(ValueError, match="free_dofs"):
         asm.assemble_geometric_stiffness(omega=3.0, rotation_axis=np.array([0., 0., 1.]),
                                          rotation_center=np.zeros(3))
+
+
+# ---------------------------------------------------------------------------
+# T21 (L40 notes): regression pins for the Rust centrifugal K_G entry point.
+# ---------------------------------------------------------------------------
+
+@pytest.mark.parametrize("case", [_composite_case, _isotropic_case],
+                         ids=["composite_plate", "isotropic_hub_offset"])
+def test_centrifugal_geometric_k_dense_reference_omega_squared_non_unit_axis(case):
+    """Non-unit, tilted axis through an off-origin point: dense reference + K_G ~ omega^2."""
+    asm, free, t_scale = case()
+    axis, center = [0.6, 0.0, 3.4], [0.2, -0.3, 0.1]  # |axis| != 1, not aligned with z
+    omega = 7.0
+    ref = _reference_centrifugal_kg(asm, omega, axis, center, free, t_scale)
+    assert np.linalg.norm(ref) > 0.0
+    scale = np.abs(ref).max()
+    got = _binding_kg(asm, omega, axis, center, free)
+    np.testing.assert_allclose(got, ref, rtol=1e-10, atol=1e-10 * scale)
+    # K u = f_cf with f_cf ~ omega^2 and K_G linear in the stress -> K_G ~ omega^2.
+    got2 = _binding_kg(asm, 2.0 * omega, axis, center, free)
+    np.testing.assert_allclose(got2, 4.0 * got, rtol=1e-10, atol=1e-10 * 4.0 * scale)
+    ref2 = _reference_centrifugal_kg(asm, 2.0 * omega, axis, center, free, t_scale)
+    np.testing.assert_allclose(got2, ref2, rtol=1e-10, atol=1e-10 * 4.0 * scale)
+    # The axis is a direction: its magnitude must not matter.
+    unit = list(np.asarray(axis) / np.linalg.norm(axis))
+    np.testing.assert_allclose(_binding_kg(asm, omega, unit, center, free), got,
+                               rtol=1e-10, atol=1e-10 * scale)
+
+
+@pytest.mark.parametrize("bad", [[-1], [10**9], [0, 1, 10**9]],
+                         ids=["negative", "huge", "tail_out_of_range"])
+def test_centrifugal_geometric_k_out_of_range_free_dofs_value_error(bad):
+    asm, free, _ = _isotropic_case()
+    n = asm.dofs_count
+    for dofs in (np.append(free, bad).astype(np.int64),
+                 np.asarray(bad, dtype=np.int64),
+                 np.append(free, n).astype(np.int64)):  # n is one past the last DOF
+        with pytest.raises(ValueError, match="free_dofs entry"):
+            asm.assemble_geometric_stiffness(
+                omega=3.0, rotation_axis=np.array([0., 0., 1.]),
+                rotation_center=np.zeros(3), free_dofs=dofs)

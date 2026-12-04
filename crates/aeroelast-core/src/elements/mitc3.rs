@@ -1577,65 +1577,6 @@ pub fn compute_k_sigma_global(
 }
 
 // ============================================================================
-// Centrifugal prestress
-// ============================================================================
-
-/// Compute centrifugal prestress [σxx, σyy, σxy] in local coordinates.
-///
-/// Returns the membrane stress state due to centrifugal loading:
-///     σ_cf ≈ ρ · ω² · r_radial · L_char
-///
-/// The stress is then projected into the local membrane plane using
-/// the angle of the radial direction.
-///
-/// `omega`           : angular velocity (rad/s)
-/// `rotation_axis`   : unit vector of rotation axis in global coords
-/// `rotation_center` : a point on the rotation axis in global coords
-/// `centroid`        : element centroid in global coords
-/// `rho`             : material density (kg/m³)
-pub fn compute_centrifugal_prestress(
-    pre: &Mitc3Precomputed,
-    omega: f64,
-    rotation_axis: &Vector3<f64>,
-    rotation_center: &Vector3<f64>,
-    centroid: &Vector3<f64>,
-    rho: f64,
-) -> Vector3<f64> {
-    // Normalize rotation axis
-    let axis = rotation_axis.normalize();
-
-    // Vector from rotation center to centroid
-    let r_vec = centroid - rotation_center;
-
-    // Project out the component along the axis → radial vector
-    let r_parallel = r_vec.dot(&axis) * axis;
-    let r_radial_vec = r_vec - r_parallel;
-    let r_radial = r_radial_vec.norm();
-
-    if r_radial < 1.0e-10 {
-        // Element is on the rotation axis — no centrifugal stress
-        return Vector3::zeros();
-    }
-
-    let radial_dir = r_radial_vec / r_radial;
-
-    // Characteristic element length and stress magnitude
-    let l_char = pre.area.sqrt();
-    let sigma_cf = rho * omega * omega * r_radial * l_char;
-
-    // Transform radial direction to local coordinates using the 3×3 rotation part
-    let radial_local = pre.t3 * radial_dir;
-    let cos_theta = radial_local[0];
-    let sin_theta = radial_local[1];
-
-    Vector3::new(
-        sigma_cf * cos_theta * cos_theta,
-        sigma_cf * sin_theta * sin_theta,
-        sigma_cf * cos_theta * sin_theta,
-    )
-}
-
-// ============================================================================
 // Stress / Strain Recovery
 // ============================================================================
 
@@ -1924,33 +1865,6 @@ mod tests {
         let k_global_manual = transform_to_global(&k_local, &pre.t3);
         let diff = k_global_direct - k_global_manual;
         assert!(diff.norm() < 1e-6, "compute_k_sigma_global must equal transform(k_local)");
-    }
-
-    #[test]
-    fn test_centrifugal_prestress_on_axis() {
-        let pre = make_pre();
-        // Centroid at (1/3, 1/3, 0); rotation axis = Z; center = origin
-        // Element is at r_radial = sqrt((1/3)^2+(1/3)^2)
-        // But if we put centroid ON the axis, expect zeros
-        let axis = Vector3::new(0.0, 0.0, 1.0);
-        let center = Vector3::new(1.0 / 3.0, 1.0 / 3.0, 0.0); // same as centroid XY
-        let centroid = Vector3::new(1.0 / 3.0, 1.0 / 3.0, 0.0);
-        let sigma = compute_centrifugal_prestress(&pre, 100.0, &axis, &center, &centroid, 7800.0);
-        assert!(sigma.norm() < 1e-6, "element on axis → zero centrifugal stress");
-    }
-
-    #[test]
-    fn test_centrifugal_prestress_nonzero() {
-        let pre = make_pre();
-        let axis = Vector3::new(0.0, 0.0, 1.0);
-        let center = Vector3::zeros();
-        let centroid = Vector3::new(1.0 / 3.0, 1.0 / 3.0, 0.0);
-        let sigma = compute_centrifugal_prestress(&pre, 100.0, &axis, &center, &centroid, 7800.0);
-        // All components should be finite and the trace (σxx + σyy) ≥ 0
-        assert!(sigma[0].is_finite());
-        assert!(sigma[1].is_finite());
-        assert!(sigma[2].is_finite());
-        assert!(sigma[0] + sigma[1] >= 0.0, "centrifugal stress trace must be non-negative");
     }
 
     // ─────────────────────────────────────────────────────────────────────────
