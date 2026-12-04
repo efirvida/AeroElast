@@ -40,7 +40,9 @@ import twist_p1 as tp  # noqa: E402
 RPM_RATED = 7.56
 OMEGA = RPM_RATED * 2.0 * np.pi / 60.0
 AXIS = np.array([0.0, 1.0, 0.0])  # rotor axis in the mesh frame (flap direction), as run_s6_oneway_dynamic
-DECK_DIR = Path("/scratch/leahk/eduardo.donestevez/ofruns/OpenFAST/IEA-15-240-RWT")
+# The official deck; $SCRATCH/ofruns no longer exists (T20, 2026-12-04), so the tracked copy can be selected with
+# IEA15_DECK_DIR. The default keeps the historical path so past provenance strings stay valid.
+DECK_DIR = Path(os.environ.get("IEA15_DECK_DIR", "/scratch/leahk/eduardo.donestevez/ofruns/OpenFAST/IEA-15-240-RWT"))
 BEAMDYN = os.environ.get("BEAMDYN_DRIVER", "/scratch/leahk/eduardo.donestevez/conda-envs/openfast/bin/beamdyn_driver")
 AD_LOADS = REPO / "tests" / "IEA15MW" / "reference" / "s5_ad_blade1_loads.csv"
 AD_PRIMARY = REPO / "tests" / "reference" / "iea15mw_openfast" / "case" / "IEA-15-240-RWT_AeroDyn15.dat"

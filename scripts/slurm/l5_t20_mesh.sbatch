@@ -20,6 +20,8 @@ export TMPDIR=$SCRATCH/tmp/l5_t20/job-${SLURM_JOB_ID:-login$$}; mkdir -p "$TMPDI
 if ! ls "$SNAP"/src/_aeroelast/*.so >/dev/null 2>&1; then rm -rf "$SNAP/src/_aeroelast"; fi
 export PYTHONPATH=$SNAP/src:$PWD
 export V2_BLADE_MESHER=gmsh
+# BeamDyn key points of the official deck (tracked copy; $SCRATCH/ofruns is gone).
+export IEA15_DECK_DIR="$PWD/tests/IEA15MW/validation papers/github-IEA-15-240-RWT/OpenFAST/IEA-15-240-RWT"
 N=$1; shift
 extra=${*:-}
 out=logs/l5_oneway/t20/N$N

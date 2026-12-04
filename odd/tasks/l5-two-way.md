@@ -14,10 +14,10 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
 
 ## Tasks
 
-- T1 | S2 S6 | parent | running (l5-one-way T20, SLURM 11771335-38) | gate a: one-way mesh convergence on the frozen b43aa73a src
+- T1 | S2 S6 | parent | running (L5): third submission SLURM 11771399-402 (N15/N20/N26/N30) | gate a: one-way mesh convergence on the frozen b43aa73a src
 - T2 | S2 S6 | worker | pending (after T1) | gate b: shell vs BeamDyn (SONATA 6x6 and deck) under the same production loads on the converged mesh: tip flap, edge, twist at r/R 0.95 and the r/R <= 0.95 profile; reuse l3-v2 phase 7 tools (l7a_run --bd, l7n_sonata); verdict per quantity
-- T3 | S3 | worker | pending | OpenFAST two-way reference with a SONATA-derived BeamDyn blade (flex + rigid, the L9 deck settings), means over the settled revolutions; deck vs SONATA reference deltas side by side
-- T4 | S4 | worker | pending | flap slope / precurve feedback channel: its effect on rated torque / power / thrust (OpenFAST with and without it, or our BEM fed the deformed geometry as a diagnostic); then user decision implement vs declare
+- T3 | S3 | worker | done (L3) | OpenFAST two-way reference with a SONATA-derived BeamDyn blade (flex + rigid, the L9 deck settings), means over the settled revolutions; deck vs SONATA reference deltas side by side
+- T4 | S4 | worker | measured (L4); implement vs declare: user decision pending | flap slope / precurve feedback channel: its effect on rated torque / power / thrust (OpenFAST with and without it, or our BEM fed the deformed geometry as a diagnostic); then user decision implement vs declare
 - T5 | S5 S6 | parent + worker | pending (after T1-T4) | our two-way rated steady run (production, deformed twist and radius on, skin weights) on the converged mesh: means and tip twist vs OpenFAST (SONATA, deck), flexible-minus-rigid deltas vs both; Zhou secondary
 - T6 | S5 | parent | pending | verdict rows, sensitivities of every red, thesis plan steps 4+5 closed or declared
 
@@ -30,3 +30,31 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
   +2.7 %). Two-way risks: the OpenFAST flex reference uses the deck, whose elastic twist is ~20 % below SONATA on the same
   yaml; our BEM gets deformed twist and radius but not the deformed flap slope / precurve that AeroDyn uses. User choices:
   S2, S3, S4.
+- L3 (2026-12-04, T3, worker) OpenFAST two-way with a SONATA BeamDyn blade (variant: SONATA own TE adhesive,
+  logs/l3v2/p7n71/sections/sonata_yaml.json, K and M from the same run; "yaml as written" not run: its as-written TE is
+  ill-posed, l3-v2 L118). Writer tools/l5tw_t3_blade.py, test RED (import) -> GREEN 6 passed. BeamDyn-alone sanity
+  SONATA vs deck: 1F 0.513 vs 0.545 Hz (-6.0 %), 1E +1.3 %, 1T -0.4 %, tip twist under tip torque +5.9 %, tip edge
+  under tip force +17.7 % (static twist depends on BeamDyn order/refine because GJ falls to 7e4 N m2 at the tip; the
+  ratio is stable 1.056-1.059; L9 settings kept). Means, last revolution (t 52.06-60 s), drift <= 0.16 %, no
+  instability: SONATA flex P 15.311 MW, thrust 2.1843 MN, torque 19.340 MN m, tip flap 15.035 m, edge -1.567 m, tip
+  rotation -3.995 deg; deck flex reproduces L9 exactly; rigid identical for both blades (P 15.740, thrust 2.476,
+  torque 19.880; 4 printed digits, +/-0.03 pp). Flexible minus rigid: SONATA power -2.73 %, torque -2.72 %, thrust
+  -11.78 %; deck -2.47 / -2.46 / -11.72 %. The input changes the thesis delta by 0.26 pp of torque; tip flap +3.1 %,
+  edge +18.3 %, tip rotation +7.6 % (outside 5 %). Cost: 132 + 99 CPU-s, login node. logs/l5_twoway/t3/.
+- L4 (2026-12-04, T4, worker) Our two-way feedback gives the BEM only (r_def, twist_def) (fsi_participant.py:857-950;
+  out-of-plane u enters only through the axial span shortening, :952); `_rebuild_bem_solver` keeps the reference
+  prebend (:1188, :1239); engine.py:278-283 passes precurve = -prebend, sweep not passed. Channel = deformed
+  out-of-plane axis (prebend + flap, flap + downwind) fed as precurve, twist and radius untouched. Rated, % of rigid
+  (thrust / torque=power): OpenFAST flex-rigid -11.72 / -2.49; channel, our BEM, OpenFAST field +2.27 / +2.32; shell
+  field +2.23 / +1.91; channel in AeroDyn (BlCrvAC + BeamDyn key points, zero-shape control 0.002 %) +2.61 / +3.33.
+  Our twist+radius only (today's two-way) -13.21 / -4.85; plus the channel -11.33 / -2.69. The channel is -134 % of
+  the torque/power delta: without it our two-way would report about -4.8 % torque where OpenFAST has -2.5 %. Our BEM
+  gets 87 % of AeroDyn's thrust effect and 70 % of its torque effect (cause not isolated; cant twist term absent is a
+  candidate). Edge channel (1.3 m): AeroDyn +0.69 / +0.89, ours -0.67 / -2.05 (sign disagrees, 2.3x): unresolved, no
+  sweep feed before arbitration. Worker recommendation: implement the flap channel (precurve = prebend + u_perp per
+  strip, no double counting of the axial shortening). logs/l5_twoway/t4/.
+- L5 (2026-12-04, T1) T20 second submission 11771335-38 failed: (i) tools/l5_oneway_bd_parity.py DECK_DIR points at
+  $SCRATCH/ofruns, which no longer exists (deck key points read even without --bd); now overridable by IEA15_DECK_DIR,
+  set by the sbatch to the tracked official copy (key points identical to the run deck); (ii) N25 rejected by the mesh
+  quality gate (min_angle_below_limit 2): N25 is not admissible; gate not touched, N26 tried instead. Third submission
+  11771399-402.
