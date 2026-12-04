@@ -12,6 +12,12 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
 - S5 (thesis plan step 5 acceptance, carried): 5 % on mean torque / power / thrust and tip twist; the flexible-minus-rigid torque and power deltas compared between the two codes; every red with cause and torque/power sensitivity (thesis plan S3).
 - S6 (carried decisions, l5-one-way L48/L50): mesh band |q(N) - q(N30)| <= 1 %, deltas <= 0.2 pp; skin wall-length weights for twist; SONATA arbitrates the structural model, deck = OpenFAST input difference; rated 10.59 m/s, 7.56 rpm, tilt -6 / precone -4, tower and wake off, UA_Mod 3 in the OpenFAST decks (thesis plan L9).
 
+- S7 (user L6, verbatim): "implementalo" — the flap channel of T4: the BEM receives the deformed out-of-plane axis
+  (precurve = reference prebend + out-of-plane displacement per strip, flap + downwind) in two-way, without counting the
+  axial span shortening twice; edge/sweep NOT fed until its sign is arbitrated (L4). Opt-in key so existing results keep
+  their provenance; the L5 cases switch it on. Physical test: a rigid coning of the blade by beta through the new path
+  equals the rigid BEM with precone + beta; acceptance: the T4 diagnostic through the production path reproduces the L4
+  "+ channel" numbers (thrust -11.33 %, torque -2.69 % with the OpenFAST field).
 ## Tasks
 
 - T1 | S2 S6 | parent | running (L5): third submission SLURM 11771399-402 (N15/N20/N26/N30) | gate a: one-way mesh convergence on the frozen b43aa73a src
@@ -21,6 +27,7 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
 - T5 | S5 S6 | parent + worker | pending (after T1-T4) | our two-way rated steady run (production, deformed twist and radius on, skin weights) on the converged mesh: means and tip twist vs OpenFAST (SONATA, deck), flexible-minus-rigid deltas vs both; Zhou secondary
 - T6 | S5 | parent | pending | verdict rows, sensitivities of every red, thesis plan steps 4+5 closed or declared
 
+- T7 | S7 | worker (worktree ../fem-shell-t7) | in progress (L6) | implement the flap precurve feedback channel, RED-first, opt-in, default off bit-identical
 ## Log
 
 - L1 (2026-12-04, user) "mientras espermaos vamos a planificar L5, porque one-way? tenemos alguna referencia one-way para comparar? me gustaria ir directo a two-way"
@@ -58,3 +65,5 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
   set by the sbatch to the tracked official copy (key points identical to the run deck); (ii) N25 rejected by the mesh
   quality gate (min_angle_below_limit 2): N25 is not admissible; gate not touched, N26 tried instead. Third submission
   11771399-402.
+- L6 (2026-12-04, user) "implementalo". Parent: T7 opened (S7). Implemented in a separate worktree
+  (../fem-shell-t7, branch feat/l5-flap-channel) because the full suite SLURM 11771298 measures the live tree.
