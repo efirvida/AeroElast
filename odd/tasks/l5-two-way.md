@@ -34,7 +34,7 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
 
 - T7 | S7 | worker (worktree ../fem-shell-t7) | done (L8; cherry-picked fe4c1789 on feat/windio2-support, L12); L5 cases must set deformed_precurve: true (T5) | implement the flap precurve feedback channel, RED-first, opt-in, default off bit-identical
 - T8 | S2 S5 | worker | measured at N8 (L13), TL path not usable as is; use vs declare: user decision pending | geometric nonlinearity: can the existing nonlinear (corotational) static solver run the rotating blade (K_G, K_SP / centrifugal, follower or fixed aero loads) under the L5 rated load; its twist and flap vs BeamDyn nl; then use it or declare with sensitivity
-- T9 | S8.1 S2 | worker | pending (L14) | short diagnostic cycle on the T8 TL path, same mesh as T8: K_T(0) vs the production linear K (parked) and the TL centrifugal state K_T(u0) vs production K + K_G + K_SP (rot), compared by response (tip flap/edge, twist r/R 0.6/0.8/0.95, channel a); NL(0.01) with a tight Newton tolerance; the lambda 0.05 failure (root node z -0.01: BC/load placement); verdict: is the TL path the same model as production in the linear limit, and why it stops
+- T9 | S8.1 S2 | worker | done except the eigen gap (L15) | short diagnostic cycle on the T8 TL path, same mesh as T8: K_T(0) vs the production linear K (parked) and the TL centrifugal state K_T(u0) vs production K + K_G + K_SP (rot), compared by response (tip flap/edge, twist r/R 0.6/0.8/0.95, channel a); NL(0.01) with a tight Newton tolerance; the lambda 0.05 failure (root node z -0.01: BC/load placement); verdict: is the TL path the same model as production in the linear limit, and why it stops
 - T10 | S8.2 S2 | worker | pending (L14) | CalculiX linear and NLGEOM on our shell model (same mesh, layup, clamp, min-norm channel a and full loads; parked and rotating with CENTRIF 7.56 rpm): tip flap/edge and twist r/R 0.6/0.8/0.95 by the production strip read; ccx nl - lin vs BeamDyn nl - lin, ccx lin vs our linear shell; element choice justified against the IEA-3.4 S8R through-thickness caveat
 - T11 | S8.3 | worker | pending (after T9, T10) | implement the nonlinear static solver for the rotating blade at rated, designed from T9/T10; acceptance against the T10 CalculiX nl and BeamDyn nl
 ## Log
@@ -194,3 +194,21 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
   Parent: the nonlinear solver exists (TL static path, StaticNonlinearSolver / assemble_fint + assemble_kt); L13 is
   that it does not reach rated on this blade. Opened T9 (diagnostic), T10 (CalculiX lin + nl), T11 (implementation,
   after T9/T10).
+- L15 (2026-12-05, T9, worker, gmsh N8 11095 nodes, 11712 MITC4 + 115 MITC3, channel a, T8 loads; SLURM 11773559
+  completed, 11773540/41/42 cancelled; tools/l5tw_t9_{core,run,report}.py, 10 tests written after the code; results
+  logs/l5_twoway/t9/tables.md). (1) Parked linear limit: assemble_k (mitc4::compute_ke_global, mitc4.rs:1498) and
+  assemble_kt (n_gamma_kt_global, mitc4.rs:1772) are different operators on this warped mesh (||K_T(0)-K||/||K|| 1.8e-2
+  Frobenius, 99.7 % translation-translation) but the same smooth-load response (flap 6e-6, twist <= 2e-4 deg): SAME
+  MODEL in the parked linear limit. (2) Rotating: production K + K_G(u_lin) + K_SP is reproduced to 5e-15; the TL
+  centrifugal state has flap 0.392 vs 0.432 m; K_T(u0) + K_SP matches production in flap (16.972 vs 16.965 m) but
+  recovers only +0.19 deg of the rotating twist stiffening at r/R 0.95 where production gives +0.675 and BeamDyn +0.72:
+  the TL tangent's pre-stress under-delivers torsional stiffening (cause in K_sigma / K_L not isolated). (3) Parked
+  twist at 0.95 per unit load -2.8763 / -2.9139 / -2.9742 / -3.1454 at lambda 0.001 / 0.005 / 0.01 / 0.02, intercept =
+  K_T(0) response, tolerance 1e-10 changes it 4e-7 deg: a real nonlinearity OF THE TL MODEL, slope about -11 deg per
+  unit lambda (10-20x BeamDyn over the whole range); rotating slope -16 to -19. (4) The L13 "root node" peak was a
+  clamped-DOF reaction (wrong attribution). The failure is on free loaded nodes at z 92-114: max nodal rotation 0.092
+  rad at lambda 0.04 and 0.128 rad at 0.04875, localised at z 104-107, while tip flap is only ~0.75 m; backtracking
+  line search stalls (residual 0.18-0.20 down to step 1/128); sub-steps reach 0.04875 and fail at 0.05 from two
+  starts: a barrier at lambda ~0.049, not a step-size or globalisation problem. Reading: localised rotations of
+  0.13 rad under a near-linear global state are not beam-like physics; most likely a TL element/rotation defect, to be
+  confirmed by the smallest eigenpair of K_T near 0.049 (open gap) and by T10 (CalculiX NLGEOM).
