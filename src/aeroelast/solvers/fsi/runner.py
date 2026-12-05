@@ -50,7 +50,7 @@ logger = logging.getLogger(__name__)
 
 
 # GmshBladeMesh sizing keys a case YAML may set; forwarded only when present (absent keys keep the generator default).
-_GMSH_SIZING_KEYS = ("chord_divisions", "span_aspect", "h_range", "min_band_elements", "min_band_fraction")
+_GMSH_SIZING_KEYS = ("chord_divisions", "span_aspect", "h_range", "min_band_elements", "min_band_fraction", "tip_cap")
 # keys forwarded verbatim to BladeMesh / RotorMesh *only when the config gives them* (T6c): an absent size is the S7c reference mesh,
 # and a NuMAD-only key a config still carries reaches BladeMesh so that it raises the S7b error instead of being dropped here.
 _BLADE_MESH_FORWARD_KEYS = (
