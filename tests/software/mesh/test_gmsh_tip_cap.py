@@ -117,7 +117,7 @@ def test_symmetric_sides_give_quads_between_two_end_triangles():
 def test_mesh_sets_and_drop_webs():
     a = tube(7, 9)
     c = add_tip_cap(a)
-    mesh, _ = mesh_from_arrays(c, "mid", renumber=None)
+    mesh, _ = mesh_from_arrays(c, "mid", renumber=None, enforce_gate=False)  # the coarse tube has AR > 10; the sets are the subject
     n_cap = int((c["surfaces"] == "tip_cap").sum())
     assert len(mesh.element_sets["TipCapEls"].elements) == n_cap
     assert len(mesh.element_sets["allOuterShellEls"].elements) == len(a["elements"])
@@ -157,3 +157,67 @@ def test_two_loops_are_rejected():
     two["tables_json"] = a["tables_json"]
     with pytest.raises(ValueError, match="tip cap"):
         add_tip_cap(two)
+
+
+def _crossed_at_te(a, n):
+    """Final coordinates where the first suction / pressure pair next to the TE has crossed (what the mid-surface move does
+    at a trailing edge thinner than the laminate)."""
+    x = a["nodes"].copy()
+    tip = len(x) - n
+    x[tip + 1, 1], x[tip + n - 1, 1] = x[tip + n - 1, 1], x[tip + 1, 1]
+    return x
+
+
+def test_cap_is_not_trimmed_when_every_element_passes():
+    c = add_tip_cap(tube(7, 7))
+    assert c["tip_cap_trim"].tolist() == [0, 0]
+
+
+def test_cap_is_trimmed_where_the_final_ring_crosses_itself():
+    a = tube(7, 7)
+    n = 16
+    full = add_tip_cap(a)
+    c = add_tip_cap(a, _crossed_at_te(a, n))
+    n_te, n_nose = c["tip_cap_trim"].tolist()
+    cap = c["surfaces"] == "tip_cap"
+    assert n_te >= 1 and n_nose == 0
+    assert int(cap.sum()) == int((full["surfaces"] == "tip_cap").sum()) - n_te
+    # the kept elements are the tail of the untrimmed zip, in order
+    assert np.array_equal(np.sort(c["elements"][cap], axis=1), np.sort(full["elements"][full["surfaces"] == "tip_cap"][n_te:], axis=1))
+    # exactly one open edge (the trim boundary); every other non-ring edge is shared by two cap elements
+    ring = set(map(int, ring_nodes(a)))
+    cnt = edge_counts(c["elements"][cap])
+    open_edges = [e for e, m in cnt.items() if m == 1 and not _is_ring_edge(a, e)]
+    assert len(open_edges) == 1 and set(open_edges[0]) <= ring
+    assert max(cnt.values()) == 2
+
+
+def _is_ring_edge(a, edge):
+    ring_edges = set()
+    n = 16
+    tip = len(a["nodes"]) - n
+    for k in range(n):
+        ring_edges.add(frozenset((tip + k, tip + (k + 1) % n)))
+    return edge in ring_edges
+
+
+def test_trimmed_cap_passes_the_final_gate_and_the_untrimmed_one_does_not():
+    from aeroelast.core.mesh.gmsh_blade import final_quality_gate
+
+    a = tube(7, 7)
+    x = _crossed_at_te(a, 16)
+    trimmed = final_quality_gate(add_tip_cap(a, x), x, raise_on_fail=False)
+    assert not any(trimmed["per_surface"]["tip_cap"].values())
+    untrimmed = final_quality_gate(add_tip_cap(a), x, raise_on_fail=False)  # cap built on the array nodes, as before
+    assert any(untrimmed["per_surface"]["tip_cap"].values())
+
+
+def test_no_cap_element_inside_the_limits_is_an_error():
+    with pytest.raises(ValueError, match="no cap element passes"):
+        add_tip_cap(tube(7, 7), limits={"max_ar": 1.0})
+
+
+def test_x_must_match_the_nodes():
+    a = tube(7, 7)
+    with pytest.raises(ValueError, match="shape"):
+        add_tip_cap(a, a["nodes"][:-1])

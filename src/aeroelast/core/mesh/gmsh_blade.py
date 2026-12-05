@@ -139,15 +139,27 @@ def numad_data(tables: Dict[str, Any], layup_names: list) -> Dict[str, Any]:
     return {"materials": materials, "sections": sections}
 
 
-def add_tip_cap(arrays: Dict[str, Any]) -> Dict[str, Any]:
+def add_tip_cap(arrays: Dict[str, Any], x: Optional[np.ndarray] = None,
+                limits: Optional[Dict[str, float]] = None) -> Dict[str, Any]:
     """New arrays with shell elements (surface ``"tip_cap"``) that close the open tip ring; no node is added.
+
+    ``x`` are the coordinates the model is built on (:func:`inset` of ``arrays`` for a mid-surface shell; default: the array
+    nodes).  The cap is zipped, oriented and measured there, because the move to the mid-surface changes the ring: near a sharp
+    trailing edge the two laminate mid-planes come closer than the laminate is thick and cross, and no element can close a ring
+    that crosses itself.  The cap therefore keeps the longest run of consecutive zip elements (TE to nose) that pass the
+    mesher's limits (``gmsh_skin.DEFAULT_LIMITS`` updated with ``limits``) and leaves the rest of the ring open;
+    ``tip_cap_trim`` in the result holds the number of elements dropped at the TE end and at the nose end.
 
     The ring is the set of skin edges whose two nodes both sit at the maximum chart ``eta``; it must be one closed loop.  It is
     split at the trailing-edge node (the periodic seam, chart ``nd`` 0) and at the node farthest from it (the nose) into a suction
     chain (``nd`` increasing from the TE) and a pressure chain, and the two chains are zipped into quads and triangles by
     normalised arc length.  Every cap element points out of the blade.
     """
-    nodes = np.asarray(arrays["nodes"], float)
+    from aeroelast.models.blade.numad.mesh_gen.gmsh_skin import DEFAULT_LIMITS, element_metrics
+
+    nodes = np.asarray(arrays["nodes"] if x is None else x, float)
+    if nodes.shape != np.asarray(arrays["nodes"]).shape:
+        raise ValueError("tip cap: x must have the shape of the array nodes")
     elements, params = np.asarray(arrays["elements"]), np.asarray(arrays["params"], float)
     surfaces = np.array([str(s) for s in arrays["surfaces"]])
     skin = surfaces == "skin"
@@ -274,21 +286,40 @@ def add_tip_cap(arrays: Dict[str, Any]) -> Dict[str, Any]:
         new_par.append(out_pr + [[np.nan, np.nan]] * pad)
         new_layup.append(int(arrays["layup_id"][so if so is not None else po]))
     new_el = np.array(new_el, dtype=np.int64)
+    cap_nrm = np.empty((len(new_el), 3))
+    for k, el in enumerate(new_el):
+        p = nodes[el[el >= 0]]
+        v = np.cross(p[2] - p[0], p[-1] - p[1]) if len(p) == 4 else np.cross(p[1] - p[0], p[2] - p[0])
+        cap_nrm[k] = v / np.maximum(np.linalg.norm(v), 1e-300)
+    # keep the longest run of consecutive zip elements inside the mesher's limits (ties: the first, nearest the TE)
+    lim = {**DEFAULT_LIMITS, **(limits or {})}
+    m = element_metrics(nodes, new_el, cap_nrm)
+    ok = ((m["jacobian"] > lim["min_jacobian"]) & (m["aspect"] <= lim["max_ar"]) & (m["min_angle"] >= lim["min_angle"])
+          & ((m["max_angle"] <= lim["max_quad_angle"]) | m["triangle"]))
+    best, start = (0, 0), None
+    for k, good in enumerate([*ok, False]):
+        if good and start is None:
+            start = k
+        elif not good and start is not None:
+            if k - start > best[1] - best[0]:
+                best = (start, k)
+            start = None
+    if best[1] == best[0]:
+        raise ValueError("tip cap: no cap element passes the mesh quality limits; the tip ring cannot be closed")
+    trim = np.array([best[0], len(new_el) - best[1]], dtype=np.int64)
+    keep = slice(best[0], best[1])
+    new_el, cap_nrm, new_par, new_layup = new_el[keep], cap_nrm[keep], new_par[keep], new_layup[keep]
     ncap = len(new_el)
-    # topology check: ring edges once, internal edges twice
+    # topology check: no ring edge twice, internal edges twice, one open edge per trimmed end and nowhere else
     cnt: Dict[Tuple[int, int], int] = {}
     for el in new_el:
         ids = [int(v) for v in el if v >= 0]
         for a, b in zip(ids, ids[1:] + ids[:1], strict=True):
             cnt[(min(a, b), max(a, b))] = cnt.get((min(a, b), max(a, b)), 0) + 1
-    if any(cnt.get(e, 0) != 1 for e in owner) or any(m != 2 for e, m in cnt.items() if e not in owner):
+    open_edges = sum(1 for e, c in cnt.items() if e not in owner and c == 1)
+    if (any(cnt.get(e, 0) > 1 for e in owner) or any(c > 2 for c in cnt.values()) or open_edges != int((trim > 0).sum())
+            or (not trim.any() and any(cnt.get(e, 0) != 1 for e in owner))):
         raise ValueError("tip cap: the cap elements leave a gap or overlap (edge count check failed)")
-    x_all = nodes
-    cap_nrm = np.empty((ncap, 3))
-    for k, el in enumerate(new_el):
-        p = x_all[el[el >= 0]]
-        v = np.cross(p[2] - p[0], p[-1] - p[1]) if len(p) == 4 else np.cross(p[1] - p[0], p[2] - p[0])
-        cap_nrm[k] = v / np.linalg.norm(v)
     tables = json.loads(bytes(arrays["tables_json"]).decode())
     if "tip_cap" not in tables["surfaces"]:
         tables["surfaces"] = [*tables["surfaces"], "tip_cap"]
@@ -303,6 +334,7 @@ def add_tip_cap(arrays: Dict[str, Any]) -> Dict[str, Any]:
         tables_json=np.frombuffer(json.dumps(tables).encode(), dtype=np.uint8),
     )
     out["areas"] = np.concatenate([np.asarray(arrays["areas"], float), element_areas(nodes, new_el)])
+    out["tip_cap_trim"] = trim
     return out
 
 
@@ -336,8 +368,36 @@ def drop_webs(arrays: Dict[str, Any]) -> Dict[str, Any]:
     return out
 
 
-def mesh_from_arrays(arrays: Dict[str, Any], skin_reference: str = "mid", renumber: Optional[str] = "rcm"):
-    """``(MeshModel, rust_properties)`` from the arrays of :func:`raw_to_arrays`."""
+def final_quality_gate(arrays: Dict[str, Any], x: np.ndarray, limits: Optional[Dict[str, float]] = None,
+                       raise_on_fail: bool = True) -> Dict[str, Any]:
+    """The mesher's gate (``gmsh_skin.quality_gate``, same limits) on the mesh the solver receives.
+
+    The mesher gates the skin on the outer mould line only.  The webs, the tip cap and the move of the nodes to the mid-surface
+    (:func:`inset`) come after it, so this applies the same metrics to every element at the final coordinates ``x``, with the
+    Jacobian sign measured against the stored element normal.  Rejects (``MeshQualityError``); repairs nothing.  The report
+    carries the violation counts of the whole mesh and per surface.
+    """
+    from aeroelast.models.blade.numad.mesh_gen.gmsh_skin import MeshQualityError, element_metrics, quality_gate
+
+    metrics = element_metrics(np.asarray(x, float), np.asarray(arrays["elements"]), np.asarray(arrays["normals"], float))
+    report = quality_gate(metrics, limits, raise_on_fail=False)
+    surfaces = np.array([str(s) for s in arrays["surfaces"]])
+    report["per_surface"] = {
+        s: quality_gate({k: v[surfaces == s] for k, v in metrics.items()}, limits, raise_on_fail=False)["violations"]
+        for s in sorted({str(s) for s in surfaces})}
+    if raise_on_fail and not report["passed"]:
+        bad = {s: v for s, v in report["per_surface"].items() if any(v.values())}
+        raise MeshQualityError(f"quality gate rejected the final mesh (per surface): {bad}", report)
+    return report
+
+
+def mesh_from_arrays(arrays: Dict[str, Any], skin_reference: str = "mid", renumber: Optional[str] = "rcm",
+                     enforce_gate: bool = True):
+    """``(MeshModel, rust_properties)`` from the arrays of :func:`raw_to_arrays`.
+
+    ``enforce_gate`` (default True) runs :func:`final_quality_gate` on the coordinates the model is built on and raises
+    ``MeshQualityError`` on any violation.
+    """
     from aeroelast.core.mesh.entities import ElementSet, ElementType, MeshElement, Node, NodeSet
     from aeroelast.core.mesh.model import MeshModel
     from aeroelast.models.blade.model import build_rust_properties
@@ -346,6 +406,8 @@ def mesh_from_arrays(arrays: Dict[str, Any], skin_reference: str = "mid", renumb
         raise ValueError(f"skin_reference must be one of {SKIN_REFERENCES}, got {skin_reference!r}")
     tables = json.loads(bytes(arrays["tables_json"]).decode())
     x = inset(arrays) if skin_reference == "mid" else np.array(arrays["nodes"], float)
+    if enforce_gate:
+        final_quality_gate(arrays, x)
     mesh = MeshModel()
     for p in x:
         mesh.add_node(Node(p))
@@ -418,7 +480,8 @@ class GmshBladeMesh:
         With ``chord_divisions``: the ``min_band_elements`` floor applies only to a band at least this fraction of c/N wide
         (default 1.0, the S3 rule; narrower bands get their rounded count, >= 1).  None = the floor on every band.
     tip_cap : bool
-        Close the open tip ring with shell elements (:func:`add_tip_cap`, element set ``TipCapEls``; default True).  Applied only
+        Close the open tip ring with shell elements (:func:`add_tip_cap`, element set ``TipCapEls``; default True).  The cap is built on the
+        final coordinates and trimmed where the ring crosses itself near the trailing edge (see :func:`add_tip_cap`).  Applied only
         when ``eta_bounds[1] == 1.0``: a spanwise patch that does not reach the tip gets no cap.
     """
 
@@ -470,7 +533,7 @@ class GmshBladeMesh:
         """
         arrays = self._arrays()
         if self.tip_cap and self.eta_bounds[1] == 1.0:
-            arrays = add_tip_cap(arrays)
+            arrays = add_tip_cap(arrays, inset(arrays) if self.skin_reference == "mid" else None)
         if not include_webs:
             arrays = drop_webs(arrays)
         mesh, _ = mesh_from_arrays(arrays, self.skin_reference, renumber=renumber)
