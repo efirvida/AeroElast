@@ -28,8 +28,7 @@ dependencies = [
     "openpyxl>=3.1.5",
     "rich>=15.0.0",
     "textual>=8.2.8",
-    "textual-plotext>=1.0.1",
-    "plotext>=6.1.0",
+    "textual-plotext>=1.0.1",  # brings plotext < 6 (its own pin); do not add a plotext floor here
 ]
 readme = "README.md"
 requires-python = ">=3.12"
