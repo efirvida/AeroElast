@@ -28,7 +28,7 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
 - T6 | S5 | parent | pending | verdict rows, sensitivities of every red, thesis plan steps 4+5 closed or declared
 
 - T7 | S7 | worker (worktree ../fem-shell-t7) | done (L8; cherry-picked fe4c1789 on feat/windio2-support, L12); L5 cases must set deformed_precurve: true (T5) | implement the flap precurve feedback channel, RED-first, opt-in, default off bit-identical
-- T8 | S2 S5 | worker | pending (L12) | geometric nonlinearity: can the existing nonlinear (corotational) static solver run the rotating blade (K_G, K_SP / centrifugal, follower or fixed aero loads) under the L5 rated load; its twist and flap vs BeamDyn nl; then use it or declare with sensitivity
+- T8 | S2 S5 | worker | measured at N8 (L13), TL path not usable as is; use vs declare: user decision pending | geometric nonlinearity: can the existing nonlinear (corotational) static solver run the rotating blade (K_G, K_SP / centrifugal, follower or fixed aero loads) under the L5 rated load; its twist and flap vs BeamDyn nl; then use it or declare with sensitivity
 ## Log
 
 - L1 (2026-12-04, user) "mientras espermaos vamos a planificar L5, porque one-way? tenemos alguna referencia one-way para comparar? me gustaria ir directo a two-way"
@@ -152,3 +152,30 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
   onto feat/windio2-support (fe4c1789). Full suite 11771298 ended OUT_OF_MEMORY after 4 h 32 (2 oom_kill events, 2
   tests errored as infrastructure); its known-red/known-skip record is NOT accepted (kept as
   logs/check/known-*-full.oom-11771298.txt); resubmitted with --ntasks=12, 8 h, on fe4c1789: SLURM 11771736.
+- L13 (2026-12-05, T8, worker of 2026-12-04 + parent read; tools/l5tw_t8_{core,run,strip,report}.py, 21 tests pass,
+  scripts/slurm/l5_t8_nl.sbatch; logs/l5_twoway/t8/run/; SLURM 11771823 diag, 11771843 N8 all; 11771749/50/92
+  cancelled, N20 has no result). Method: clamped rotating blade, total-Lagrangian Rust path, residual
+  f_int(u) - f_cf0 + K_SP u - lambda f_aero (assemble_fint / assemble_kt, full Newton, MUMPS), dead min-norm load,
+  channel a (strip force at the axis) and full; plus an initial-stress (K_G) fixed-point update; BeamDyn nl at the
+  same scales. Gmsh N8 only (11095 nodes): a coarse mesh, so every number below is a point, not a converged result.
+  * TL Newton converges to lambda 0.04 (5-6 its) and fails at 0.05 (12 its, residual oscillates 3.2 / 9e-2 / 1.3,
+    peak at the root node z -0.01); FD check of K_T 2.8e-8, smallest scaled eigenvalue K_T(0) 431.2 vs K_T(u*) 430.9:
+    not a tangent error, not a loss of definiteness. Rated load not reachable.
+  * In its converged range (lambda 0.01-0.02, tip flap <= 0.37 m) the per-unit-load twist at r/R 0.95 already moves
+    -0.17 (parked) / -0.21 (rot) deg per 0.01 of load (channel a: parked -2.974 -> -3.145, rot -2.839 -> -3.050),
+    while BeamDyn nl moves -0.77 deg over the whole 0 -> 1. Extrapolated it would be 10-20x BeamDyn's geometric
+    effect at rated: not credible as beam-like geometric nonlinearity; cause not isolated (TL element vs the linear
+    production element, Newton tolerance on a differential quantity, or real section distortion).
+  * Linear limit: parked NL(0.01) vs the one-solve linear shell agrees in flap (6e-5) and extrapolates to the linear
+    twist within 0.07 deg; rot extrapolates to -2.63 vs the production rotating linear solve -2.19 deg at 0.95
+    (0.44 deg): the TL centrifugal pre-stress state is not the production K_G/K_SP state.
+  * K_G fixed-point update to lambda 1 is not converged (last change 0.84 / 0.75) and gives tip flap 12.0 / 11.4 m vs
+    BeamDyn 19.3 / 17.5 m, twist up to +16.6 deg: unusable.
+  * BeamDyn reference effect (N8 loads, channel a, nl - lin at lambda 1), parked / rot: twist -0.39/-0.70/-0.77 and
+    -0.38/-0.68/-0.75 deg at r/R 0.6/0.8/0.95, tip flap -0.82 / -0.65 m (consistent with L11 on N20).
+  Reading: the existing TL static path does not deliver a rated nonlinear shell solution; making it do so is solver
+  development (load control past 0.05, pre-stress consistency with production, a linear-limit element check), not a
+  measurement. The alternative within T8 is to declare geometric nonlinearity with the BeamDyn nl - lin sensitivity.
+  Separately: full suite 11771736 (on 953d0d7c) finished 22 failed / 2188 passed / 1 error in 5 h 25; the error
+  (tests/test_rotor_inertial_fixes.py::TestFallbackAssemblerPropagation::test_rebuild_returns_assembler_instance,
+  TypeError Node.__init__() 'id') makes check.sh exit 1, so its known-red/known-skip record is NOT committed.
