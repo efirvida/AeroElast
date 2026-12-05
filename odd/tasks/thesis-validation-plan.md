@@ -101,3 +101,16 @@ sensitivity). Work outside the current step needs the user's explicit go-ahead.
   BeamDyn de SONATA + deck (Recomendado)", "Medirlo primero, decidir después (Recomendado)". Parent: the strict order is
   amended by the user: steps 4 and 5 are merged; the one-way comparison becomes an internal gate of the two-way step,
   closed before any two-way number is read. Feature document: odd/tasks/l5-two-way.md.
+- L14 (2026-12-05) User, on the nonlinear solvers (l5-two-way L13-L17): "No, para la vlaidaicion no, pero para los
+  analisis de produccion cientifica donde vamos a hacer FSI de rotor eolico dinamico rotando si creo que seria
+  necesario" and "si, al parecer necesitamos una refactorizacion de codigo para ganar en eficiencia numerica".
+  FUTURE WORK, out of the validation plan, no task opened: a geometrically nonlinear dynamic solver for production
+  rotating-rotor FSI. Today: linear rotating Newmark (production), frozen-tangent K_G update
+  (StressStiffenedFsiSolver, its "converges to the nonlinear solution as dt -> 0" docstring claim unmeasured), and the
+  TL static solver; all numerics already in Rust (assembler.rs, static_nonlinear.rs, rotor_fsi.rs). The cost is
+  algorithmic (one factorisation per Newton iteration, per step, per preCICE sub-iteration; ~20 s per iteration at
+  gmsh N8), so efficiency needs modified Newton / factorisation reuse, a preconditioned iterative solve, element
+  corotational kinematics on the rotating frame, or model reduction, not a language change. Prerequisites: the TL core
+  arbitrated by l5-two-way T10 (CalculiX) and the static nonlinear solver of l5-two-way T11. Related plan on
+  origin/feat/gmsh-mesh-quality: odd/tasks/python-rust-boundary-refactor.md (08b03264, plan only, behaviour-preserving,
+  "No step changes a number"), which covers the Python/Rust boundary, not these algorithms.
