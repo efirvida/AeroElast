@@ -18,6 +18,11 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
   their provenance; the L5 cases switch it on. Physical test: a rigid coning of the blade by beta through the new path
   equals the rigid BEM with precone + beta; acceptance: the T4 diagnostic through the production path reproduces the L4
   "+ channel" numbers (thrust -11.33 %, torque -2.69 % with the OpenFAST field).
+- S8 (user L14, verbatim): "Pense que ya teniamos un solver no lineat. entonces lo que croe que tenemos que hacer es:
+  1- Otro ciclo corto de medicion antes de deicidir, segun tu misma recomendacion. 2- resolver con calculi no lineal y
+  lineal y comparar, porque calculiz si puede resolver problema no lineal con nuestro modelo, daria una espectativa de
+  que esperar y de la comparacion con beamdym. 3- implementacion de solver no lineal"
+
 ## Tasks
 
 - T1 | S2 S6 | parent | done (L7): flap, edge, W converged at N20; twist at 0.95 R and the wall-flow deltas not converged (mesh band) | gate a: one-way mesh convergence on the frozen b43aa73a src
@@ -29,6 +34,9 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
 
 - T7 | S7 | worker (worktree ../fem-shell-t7) | done (L8; cherry-picked fe4c1789 on feat/windio2-support, L12); L5 cases must set deformed_precurve: true (T5) | implement the flap precurve feedback channel, RED-first, opt-in, default off bit-identical
 - T8 | S2 S5 | worker | measured at N8 (L13), TL path not usable as is; use vs declare: user decision pending | geometric nonlinearity: can the existing nonlinear (corotational) static solver run the rotating blade (K_G, K_SP / centrifugal, follower or fixed aero loads) under the L5 rated load; its twist and flap vs BeamDyn nl; then use it or declare with sensitivity
+- T9 | S8.1 S2 | worker | pending (L14) | short diagnostic cycle on the T8 TL path, same mesh as T8: K_T(0) vs the production linear K (parked) and the TL centrifugal state K_T(u0) vs production K + K_G + K_SP (rot), compared by response (tip flap/edge, twist r/R 0.6/0.8/0.95, channel a); NL(0.01) with a tight Newton tolerance; the lambda 0.05 failure (root node z -0.01: BC/load placement); verdict: is the TL path the same model as production in the linear limit, and why it stops
+- T10 | S8.2 S2 | worker | pending (L14) | CalculiX linear and NLGEOM on our shell model (same mesh, layup, clamp, min-norm channel a and full loads; parked and rotating with CENTRIF 7.56 rpm): tip flap/edge and twist r/R 0.6/0.8/0.95 by the production strip read; ccx nl - lin vs BeamDyn nl - lin, ccx lin vs our linear shell; element choice justified against the IEA-3.4 S8R through-thickness caveat
+- T11 | S8.3 | worker | pending (after T9, T10) | implement the nonlinear static solver for the rotating blade at rated, designed from T9/T10; acceptance against the T10 CalculiX nl and BeamDyn nl
 ## Log
 
 - L1 (2026-12-04, user) "mientras espermaos vamos a planificar L5, porque one-way? tenemos alguna referencia one-way para comparar? me gustaria ir directo a two-way"
@@ -179,3 +187,10 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
   Separately: full suite 11771736 (on 953d0d7c) finished 22 failed / 2188 passed / 1 error in 5 h 25; the error
   (tests/test_rotor_inertial_fixes.py::TestFallbackAssemblerPropagation::test_rebuild_returns_assembler_instance,
   TypeError Node.__init__() 'id') makes check.sh exit 1, so its known-red/known-skip record is NOT committed.
+- L14 (2026-12-05, user, on the T8 decision) "Pense que ya teniamos un solver no lineat. entonces lo que croe que
+  tenemos que hacer es: 1- Otro ciclo corto de medicion antes de deicidir, segun tu misma recomendacion. 2- resolver
+  con calculi no lineal y lineal y comparar, porque calculiz si puede resolver problema no lineal con nuestro modelo,
+  daria una espectativa de que esperar y de la comparacion con beamdym. 3- implementacion de solver no lineal".
+  Parent: the nonlinear solver exists (TL static path, StaticNonlinearSolver / assemble_fint + assemble_kt); L13 is
+  that it does not reach rated on this blade. Opened T9 (diagnostic), T10 (CalculiX lin + nl), T11 (implementation,
+  after T9/T10).
