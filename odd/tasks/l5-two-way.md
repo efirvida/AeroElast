@@ -37,7 +37,7 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
 - T9 | S8.1 S2 | worker | done (L15, L16) | short diagnostic cycle on the T8 TL path, same mesh as T8: K_T(0) vs the production linear K (parked) and the TL centrifugal state K_T(u0) vs production K + K_G + K_SP (rot), compared by response (tip flap/edge, twist r/R 0.6/0.8/0.95, channel a); NL(0.01) with a tight Newton tolerance; the lambda 0.05 failure (root node z -0.01: BC/load placement); verdict: is the TL path the same model as production in the linear limit, and why it stops
 - T10 | S8.2 S2 | worker | pending (L14) | CalculiX linear and NLGEOM on our shell model (same mesh, layup, clamp, min-norm channel a and full loads; parked and rotating with CENTRIF 7.56 rpm): tip flap/edge and twist r/R 0.6/0.8/0.95 by the production strip read; ccx nl - lin vs BeamDyn nl - lin, ccx lin vs our linear shell; element choice justified against the IEA-3.4 S8R through-thickness caveat
 - T11 | S8.3 | worker | pending (after T9, T10) | implement the nonlinear static solver for the rotating blade at rated, designed from T9/T10; acceptance against the T10 CalculiX nl and BeamDyn nl
-- T12 | S8.1 | worker | pending (L17) | tip-cap effect on the L16 localised TE mode: one src snapshot of origin/feat/gmsh-mesh-quality (562b35a0), gmsh N8 parked channel a, tip_cap False vs True: linear field theta_max / location, K_T modes 5-8 at lambda 0 and the TL march limit, twist r/R 0.6/0.8/0.95 and tip flap; tip_cap False vs the L15/L16 numbers on our src as the equivalence check
+- T12 | S8.1 | worker | running (L17, L18) | tip-cap effect on the L16 localised TE mode: one src snapshot of origin/feat/gmsh-mesh-quality (95e9904b, L18), gmsh N8 parked channel a, tip_cap False vs True: linear field theta_max / location, K_T modes 5-8 at lambda 0 and the TL march limit, twist r/R 0.6/0.8/0.95 and tip flap; tip_cap False vs the L15/L16 numbers on our src as the equivalence check
 ## Log
 
 - L1 (2026-12-04, user) "mientras espermaos vamos a planificar L5, porque one-way? tenemos alguna referencia one-way para comparar? me gustaria ir directo a two-way"
@@ -237,3 +237,8 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
   official yaml does not declare; tools/l3_te_closure_sensitivity.py: gelcoat-band fill acts at eta >= 0.85, GJ +6..10 %,
   EI_edge +2.2..3.1 %), feat/l5-flap-channel = T7 already in. Only the tip cap can touch the z 98-115 region. User
   choice: "Medirlo ya en un worktree (Recomendado)" -> T12.
+- L18 (2026-12-05, user) "se hicieron cambios de arreglos en la tapa de la malla que tenia errores". Parent: origin/
+  feat/gmsh-mesh-quality advanced to 95e9904b "fix(mesh): gate the final blade mesh and build the tip cap on the final
+  coordinates" (the 562b35a0 cap, built on the outer mould line, had on IEA-15 N20 2 inverted elements, AR up to 38.5,
+  a 3.6 deg angle next to the TE at the mid-surface; new final_quality_gate on skin, webs and cap; anchors and the
+  nonlinear solver not run by its author). T12 steered to a 95e9904b snapshot; 562b35a0 tip-cap numbers are void.
