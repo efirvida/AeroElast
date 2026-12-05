@@ -34,7 +34,7 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
 
 - T7 | S7 | worker (worktree ../fem-shell-t7) | done (L8; cherry-picked fe4c1789 on feat/windio2-support, L12); L5 cases must set deformed_precurve: true (T5) | implement the flap precurve feedback channel, RED-first, opt-in, default off bit-identical
 - T8 | S2 S5 | worker | measured at N8 (L13), TL path not usable as is; use vs declare: user decision pending | geometric nonlinearity: can the existing nonlinear (corotational) static solver run the rotating blade (K_G, K_SP / centrifugal, follower or fixed aero loads) under the L5 rated load; its twist and flap vs BeamDyn nl; then use it or declare with sensitivity
-- T9 | S8.1 S2 | worker | done except the eigen gap (L15) | short diagnostic cycle on the T8 TL path, same mesh as T8: K_T(0) vs the production linear K (parked) and the TL centrifugal state K_T(u0) vs production K + K_G + K_SP (rot), compared by response (tip flap/edge, twist r/R 0.6/0.8/0.95, channel a); NL(0.01) with a tight Newton tolerance; the lambda 0.05 failure (root node z -0.01: BC/load placement); verdict: is the TL path the same model as production in the linear limit, and why it stops
+- T9 | S8.1 S2 | worker | done (L15, L16) | short diagnostic cycle on the T8 TL path, same mesh as T8: K_T(0) vs the production linear K (parked) and the TL centrifugal state K_T(u0) vs production K + K_G + K_SP (rot), compared by response (tip flap/edge, twist r/R 0.6/0.8/0.95, channel a); NL(0.01) with a tight Newton tolerance; the lambda 0.05 failure (root node z -0.01: BC/load placement); verdict: is the TL path the same model as production in the linear limit, and why it stops
 - T10 | S8.2 S2 | worker | pending (L14) | CalculiX linear and NLGEOM on our shell model (same mesh, layup, clamp, min-norm channel a and full loads; parked and rotating with CENTRIF 7.56 rpm): tip flap/edge and twist r/R 0.6/0.8/0.95 by the production strip read; ccx nl - lin vs BeamDyn nl - lin, ccx lin vs our linear shell; element choice justified against the IEA-3.4 S8R through-thickness caveat
 - T11 | S8.3 | worker | pending (after T9, T10) | implement the nonlinear static solver for the rotating blade at rated, designed from T9/T10; acceptance against the T10 CalculiX nl and BeamDyn nl
 ## Log
@@ -212,3 +212,20 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
   starts: a barrier at lambda ~0.049, not a step-size or globalisation problem. Reading: localised rotations of
   0.13 rad under a near-linear global state are not beam-like physics; most likely a TL element/rotation defect, to be
   confirmed by the smallest eigenpair of K_T near 0.049 (open gap) and by T10 (CalculiX NLGEOM).
+- L16 (2026-12-05, T9 eigen gap, worker, SLURM 11773614 15 min, gmsh N8 parked channel a; tools/l5tw_t9_{eig,
+  eigreport,linfield,shape}.py, 18 T9 tests written after the code; logs/l5_twoway/t9/eig_summary.md). 8 smallest
+  eigenpairs of the symmetrised K_T (SLEPc shift-invert): no eigenvalue goes to zero up to 0.04875 nor at the failed
+  0.05 iterates; global flap/edge w^2 10.5 / 18.5 unchanged. Correction to L13/L15: the "431.2" smallest scaled
+  eigenvalue was an unconverged 6-step inverse-power quotient; the true one is 5.3e-8 and moves +0.7 %. What softens
+  is a local group: modes 5-8 w^2 802 -> 551 -> 429 (-45/-50 %) from lambda 0 to 0.04875, 92-97 % bending rotation,
+  0 % drilling, z 96-117. Rotation core at 0.04875: 0.128 rad at z 107.2 vs ~0.02 rad global slope, 158 nodes z
+  97.9-115.0, ~265 elements, 98 % bending rotation, aft 10 % of the chord (trailing edge), median skin 2.0 mm; no
+  enrichment on warped quads, web junctions, MITC3 or ply drops; load not concentrated (core carries 0.9 %).
+  Core |theta_NL| / (lambda |theta_lin|) 1.30 / 1.47 / 1.55 at 0.04 / 0.04875 / 0.05, whole mesh 1.0000. The LINEAR
+  shell field per unit lambda already has theta_max 1.84 rad at z 100-115: at rated the linear solution rotates the
+  thin outboard TE panels by ~105 deg, so it is locally invalid there while the global quantities are linear.
+  Reading: not a limit point and not a drilling/mesh artefact; local bending of thin outboard TE skin panels under the
+  distributed nodal load, the same region and family as the TE hinge of gmsh-chord-scaled-mesh L33-L36 (z 95.6-117)
+  and the section distortion read as twist (L11 channel c). Newton fails with a regular tangent: strongly curved
+  local residual. Open: physical panel response vs TL accuracy limit at ~0.13 rad (only T10 CalculiX NLGEOM arbitrates);
+  how much of the L5 twist read at r/R 0.8-0.95 is TE panel distortion rather than section rotation.
