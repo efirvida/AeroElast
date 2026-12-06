@@ -41,8 +41,9 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
 - T13 | S8.2 S5 | worker | deferred (L22): ccx NLGEOM fails on the real layup, ccx rotating twist disagrees with shell and BeamDyn | two-way FSI with CalculiX through preCICE (the compiled adapter on the system) as the structural participant on the T10 shell export, our BEM as the aerodynamic participant: rated steady, linear and NLGEOM structure, same loads and settings as T5; the nonlinear two-way expectation for T5/T11 and an independent check of our coupled loop
 - T11a | S8.1 S8.3 | worker | done N8 + N15/N20 refinement (L23, L24) | verify our TL static path against ccx NLGEOM on the T10 uniform-thickness isotropic proxy (same mesh N8, same loads, parked, lambda to 1): linear and nl - lin tip flap/edge and twist; then the same proxy rotating if ccx converges; decides whether the real-model failure (L13-L16) is our implementation or the thin-panel model
 - T11c | S8.1 S8.3 | worker | done (L25) | arbitrate ours vs ccx nonlinear on benchmarks with a published reference: the Sze et al. 2004 cantilever strip under end shear (and one more Sze case with twist if available), our TL static path and ccx S8R NLGEOM vs the tabulated load-deflection; plus the state of the documented-red UL-elastica case; verdict: which code reproduces the reference, and the TL accuracy as a function of rotation
-- T5d | S5 S2 | worker | pending (L27) | two-way flap/edge/twist diagnosis: channel definitions and frames (ours vs OpenFAST OoP/IP/tip twist), our converged mean strip loads applied one-way to BeamDyn (SONATA lin and nl) and AeroDyn flex mean loads applied to our rotating shell, spanwise load distributions vs AeroDyn; load-vs-structure split of each red
+- T5d | S5 S2 | worker | done (L29): T5 ran a straight structure under a coned BEM (bem.cone_structure unset) | two-way flap/edge/twist diagnosis: channel definitions and frames (ours vs OpenFAST OoP/IP/tip twist), our converged mean strip loads applied one-way to BeamDyn (SONATA lin and nl) and AeroDyn flex mean loads applied to our rotating shell, spanwise load distributions vs AeroDyn; load-vs-structure split of each red
 - T5e | S6 | worker | fix committed 589508f9 (L28); reruns N20 11774071, N30 11774070, control 11774072 running | N30 two-way divergence after the late K_G(u) rebuild (rotor_fsi.rs:575-584): root cause, RED-first fix, rebuild, rerun N30 (and N20 if the fix can change it), mesh band
+- T5f | S5 S6 | worker | pending (L29) | the L5 two-way measurement as it should have been: bem.cone_structure true (l3-v2-closure S39/T60-T61) + the K_G revolution-mean fix (589508f9), N20 and N30, rigid twin; T5 table, verdicts, mesh band; supersedes L27
 ## Log
 
 - L1 (2026-12-04, user) "mientras espermaos vamos a planificar L5, porque one-way? tenemos alguna referencia one-way para comparar? me gustaria ir directo a two-way"
@@ -413,3 +414,33 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
   Also: the same instantaneous-u K_G path exists in the deprecated rotor_inertial.rs (not fixed); the start-up impulse
   hit the same thin outboard TE panels as L16, which is now a model weakness seen in three places (L16, L28, the
   gmsh-chord-scaled TE hinge).
+- L29 (2026-12-06, T5d, worker; tools/l5tw_t5d_{core,means,defs,cross,delta,report}.py, 23 tests;
+  logs/l5_twoway/t5d/report.md; SLURM 11774053 cross-application 9.5 min, 11774077 coned two-way pilot cancelled after
+  windows ran; OpenFAST T3 deck rerun with Mm in the AeroDyn OutList reproduces T3). N20 only.
+  * MAIN FINDING (case configuration defect): the T5 yamls left bem.cone_structure unset (default False), so the
+    two-way case ran a STRAIGHT shell under the coned BEM (precone -4); OpenFAST cones the structure, whose centrifugal
+    load adds flap. Every L27 and T5e-rerun number carries this; the L5 measurement must be rerun coned (T5f).
+  * Definitions are not the cause: OpenFAST B1TipTDxr/TDyr (BeamDyn tip node, coned root frame) vs ours in a common
+    axis definition (slab fit at z 117): flap 13.854 -> 13.845 m, edge 1.417 -> 1.413 m (0.8 % of the flap gap).
+    Twist 0.6/0.8/0.95 R: OpenFAST RDzr -0.909/-2.409/-3.672, AeroDyn effective -0.976/-2.541/-3.847; ours production
+    read -0.258/-1.971/-3.939, rigid-slab read -0.295/-2.099/-4.518: 0.6 R gap read-independent, 0.95 R read-dominated.
+  * Loads: AeroDyn Fx/Fy/Mm = our Np/Tp/Mp (Fx integrates to thrust to 3e-5; Mm vs Mp +-0.3 %); thrust +3.4 % same
+    quadrature, by span -6.6 / +0.8 / +6.1 / +3.6 / +5.1 % (0-0.25 / -0.5 / -0.75 / -0.9 / -1 R), torque +1.4 %, AoA
+    0.3-1.2 deg higher; our BEM on the OpenFAST field 2.211 MN vs 2.268 on ours: ~2.6 % of the thrust excess is the
+    field (less nose-down twist), ~1.2 % the aero model.
+  * Tip flap gap 1.19 m split (static cross-application chain): reference closure (OpenFAST vs static BeamDyn on
+    AeroDyn loads) +0.31 m; load -0.78; BeamDyn nl vs lin -0.20; structure (BeamDyn lin vs shell, same loads and cone)
+    +1.18; cone (coned vs straight shell) +0.71; static shell on our mean loads vs coupled -0.02. LINEAR shell vs LINEAR
+    BeamDyn SONATA is -7.5 % in flap: L9's -4 % PASS compared against a NONLINEAR BeamDyn (its ~-4 % softening hid part
+    of the gap); consistent with the L3 shell-vs-beam model-form residual (S-2 official blade +8.1 %).
+  * Edge -0.153 m: no dominant cause (structure +45 %, cone +29 %, nl +34 %, load -41 %, closure +31 %). Twist 0.6 R
+    -0.614 deg: nl 43 %, linear structure 39 %, cone 19 %, load 3 %. Twist 0.8 R: components cancel, read-dependent.
+    Twist 0.95 R +0.85 deg: read dominated.
+  * Torque delta (ours -2.01 vs OpenFAST -2.72 %): aero model -0.06 pp (our BEM on the OpenFAST field -2.78);
+    the rest is the field: cone +0.98 pp, structure +0.14, load -0.24, closure -0.07; twist swap -0.52 pp, radius
+    swap -0.26 pp. Thrust delta +2.9 pp: cone 52 %, structure 39 %, aero model 21 %.
+  * K_G question: the static shell on our own two-way mean loads reproduces the two-way means (flap -0.14 %, edge
+    0.003 m, twist 0.02 / 0.10 / 0.43 deg at 0.6/0.8/0.95): the start-up K_G (L28) cannot explain flap/edge; up to
+    0.1 / 0.4 deg of twist at 0.8 / 0.95 R not isolated.
+  Parent decision: T5f = coned two-way (cone_structure true) with the K_G fix, N20 + N30 + rigid twin, from the T5e
+  fixed snapshot; the running T5e reruns (straight) stay as the K_G-fix stability/isolation evidence.
