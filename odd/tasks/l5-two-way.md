@@ -42,7 +42,7 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
 - T11a | S8.1 S8.3 | worker | done N8 + N15/N20 refinement (L23, L24) | verify our TL static path against ccx NLGEOM on the T10 uniform-thickness isotropic proxy (same mesh N8, same loads, parked, lambda to 1): linear and nl - lin tip flap/edge and twist; then the same proxy rotating if ccx converges; decides whether the real-model failure (L13-L16) is our implementation or the thin-panel model
 - T11c | S8.1 S8.3 | worker | done (L25) | arbitrate ours vs ccx nonlinear on benchmarks with a published reference: the Sze et al. 2004 cantilever strip under end shear (and one more Sze case with twist if available), our TL static path and ccx S8R NLGEOM vs the tabulated load-deflection; plus the state of the documented-red UL-elastica case; verdict: which code reproduces the reference, and the TL accuracy as a function of rotation
 - T5d | S5 S2 | worker | pending (L27) | two-way flap/edge/twist diagnosis: channel definitions and frames (ours vs OpenFAST OoP/IP/tip twist), our converged mean strip loads applied one-way to BeamDyn (SONATA lin and nl) and AeroDyn flex mean loads applied to our rotating shell, spanwise load distributions vs AeroDyn; load-vs-structure split of each red
-- T5e | S6 | worker | pending (L27) | N30 two-way divergence after the late K_G(u) rebuild (rotor_fsi.rs:575-584): root cause, RED-first fix, rebuild, rerun N30 (and N20 if the fix can change it), mesh band
+- T5e | S6 | worker | fix committed 589508f9 (L28); reruns N20 11774071, N30 11774070, control 11774072 running | N30 two-way divergence after the late K_G(u) rebuild (rotor_fsi.rs:575-584): root cause, RED-first fix, rebuild, rerun N30 (and N20 if the fix can change it), mesh band
 ## Log
 
 - L1 (2026-12-04, user) "mientras espermaos vamos a planificar L5, porque one-way? tenemos alguna referencia one-way para comparar? me gustaria ir directo a two-way"
@@ -390,3 +390,26 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
   twist diagnosis: definitions, cross-application of the converged mean loads to both structures, spanwise loads vs
   AeroDyn) and T5e (N30 divergence: root cause in the K_G rebuild path, fix, rerun N30; Rust build only after the
   full-suite job 11773983 releases the shared venv).
+- L28 (2026-12-06, T5e, worker; diagnostic SLURM 11774036 with fields every window; fix 589508f9). Root cause of
+  the N30 divergence: NOT rebuild vs quasi-Newton (the rebuild runs after commit in the converged-window branch,
+  rotor_fsi.rs ~1100, checkpoint consistent; IQN-ILS time-windows-reused 0). K_G(u) was assembled from the
+  instantaneous u of the start-up transient (force_ramp_time 0): N30 rebuilt at steps 1, 2, 3 (def_ratio 0.0254,
+  0.0355, 0.0119), N20 at steps 1 and 4. At step 1 nodes 5639/5642 (z0 ~112.2, the outboard TE region of L16) sat
+  3.0 m off with |rot| 112 / 105 rad while the blade moved 0.33 m; elements stretched up to 40x (|du|/h 41 vs 2.4 in
+  steady state). That K_G stayed ~5640 windows; a local mode grew (ROTY deviation +0.15 rad at 30 s, +0.88 at 40,
+  +10 at 50, +46 at 56; e-fold 3.5-5.6 s) with the BEM strip twist at r 113.5 flat (not a twist feedback). The
+  trigger metric max|u_perp|/max r_perp (rotor_physics.rs:1343) is a single-node maximum: from ~48 s it measured the
+  local mode; the step-5646 rebuild assembled K_G on two folded quads (min corner cos -0.93) and the max displacement
+  went 13.57 -> 1927 m in one window. Not proven: the sign of the K_G eigenvalues (no eigen-solve); the control run
+  11774072 (kg_use_deformed_coords false) tests it.
+  Fix (589508f9): kg_window_update low-passes the converged u with the rotor period, u_mean += (1 - exp(-dt/(2 pi/
+  omega))) (u - u_mean), from the initial/restart state, and runs the unchanged trigger + assembly on it; no new
+  threshold; rotor_inertial.rs untouched (deprecated). RED (pass-through average: rel diff to mean 6.719e-2, to spike
+  0) -> GREEN; cargo petsc::fsi 101 passed (login node, btl self,vader); tools/tests/test_l5tw_t5e_localmode.py 3
+  passed. Reruns from a frozen snapshot $SCRATCH/tmp/l5_t5e/snap_fix (git archive 80ec7c13 src + the diff, release
+  .so from maturin build, shared venv untouched while 11773983 runs): N30 11774070, N20 11774071, control N30
+  11774072, all sequana_cpu_long. Consequence: every T5 number of L27 was measured with a K_G(u) from the transient;
+  they are superseded by the reruns, and T5d is told to separate this from definitions/loads/structure.
+  Also: the same instantaneous-u K_G path exists in the deprecated rotor_inertial.rs (not fixed); the start-up impulse
+  hit the same thin outboard TE panels as L16, which is now a model weakness seen in three places (L16, L28, the
+  gmsh-chord-scaled TE hinge).
