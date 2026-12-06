@@ -40,15 +40,17 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("N")
     ap.add_argument("out", type=Path)
-    ap.add_argument("--t10-json", type=Path, required=True)
+    ap.add_argument("--t10-json", type=Path, default=None, help="T10 run json of the same N: mesh identity, channel-a load, the parked deck and reading are checked against it (when present)")
+    ap.add_argument("--young-json", type=Path, default=None, help="json carrying ``proxy.E_Pa`` (default: --t10-json); T11b uses the N8 proxy for every N")
+    ap.add_argument("--cases", nargs="+", default=["uni_parked_lin_a", "uni_rot_lin_a", "uni_rot_nl_a"], choices=["uni_parked_lin_a", "uni_rot_lin_a", "uni_rot_nl_a", "uni_parked_nl_a"])
     ap.add_argument("--workdir", type=Path, required=True)
     ap.add_argument("--lams", nargs="+", type=float, default=[0.01, 0.1, 0.5, 1.0])
     ap.add_argument("--threads", type=int, default=4)
     ap.add_argument("--nl-timeout", type=float, default=None)
     ap.add_argument("--deck-only", action="store_true")
     args = ap.parse_args()
-    t10 = json.loads(args.t10_json.read_text())
-    young = float(t10["proxy"]["E_Pa"])
+    t10 = json.loads(args.t10_json.read_text()) if args.t10_json else None
+    young = float(json.loads((args.young_json or args.t10_json).read_text())["proxy"]["E_Pa"])
     ccx_lin = os.environ.get("CCX_BIN") or ""
     ccx_nl = os.environ.get("CCX_BIN_NL") or ccx_lin
     if not ccx_lin and not args.deck_only:
@@ -59,9 +61,9 @@ def main():
     from tests.support.v2_blade import mesh_identity  # noqa: PLC0415
 
     ident = mesh_identity(mesh)
-    if ident != t10["mesh"]:
+    if t10 is not None and ident != t10["mesh"]:
         raise SystemExit(f"mesh differs from the T10 run: {ident!r} vs {t10['mesh']!r}")
-    if not np.allclose(ctx["Fa_total"], np.asarray(t10["load_a_F_total"], float), rtol=1e-9, atol=1e-6):
+    if t10 is not None and not np.allclose(ctx["Fa_total"], np.asarray(t10["load_a_F_total"], float), rtol=1e-9, atol=1e-6):
         raise SystemExit(f"channel-a load differs from the T10 run: {ctx['Fa_total']} vs {t10['load_a_F_total']}")
     n_node, idx, tip, prod, strips_r = ctx["n_node"], ctx["idx"], ctx["tip"], ctx["prod"], ctx["strips_r"]
     omega, hub, bp = ctx["omega"], ctx["hub"], ctx["bp"]
@@ -81,8 +83,10 @@ def main():
         (udir / fn).write_text((wd / "s8r_ps" / fn).read_text())
     stamp(f"deck prefix written, {nchk} node labels checked; E = {young:.6e}")
     omega2, point, axis = omega**2, (0.0, 0.0, -hub), tuple(float(x) for x in bp.AXIS)
-    spec = {"uni_parked_lin_a": ("parked", "lin", [1.0]), "uni_rot_lin_a": ("rot", "lin", [1.0]), "uni_rot_nl_a": ("rot", "nl", list(args.lams))}
-    doc = {"N": int(args.N), "mesh": ident, "E_Pa": young, "omega_rad_s": omega, "lams": args.lams, "ccx_bin": ccx_lin, "ccx_bin_nl": ccx_nl, "jobid": os.environ.get("SLURM_JOB_ID"),
+    spec_all = {"uni_parked_lin_a": ("parked", "lin", [1.0]), "uni_rot_lin_a": ("rot", "lin", [1.0]), "uni_rot_nl_a": ("rot", "nl", list(args.lams)),
+                "uni_parked_nl_a": ("parked", "nl", list(args.lams))}
+    spec = {k: spec_all[k] for k in args.cases}
+    doc = {"N": int(args.N), "mesh": ident, "n_nodes": int(n_node), "E_Pa": young, "omega_rad_s": omega, "lams": args.lams, "ccx_bin": ccx_lin, "ccx_bin_nl": ccx_nl, "jobid": os.environ.get("SLURM_JOB_ID"),
            "cases": {}, "ccx": {}}
     jobs = []
     for name, (state, kind, lams) in spec.items():
@@ -92,9 +96,9 @@ def main():
         doc["cases"][name] = {"state": state, "kind": kind, "lams": lams, "labels": labels, "deck": str(deck)}
         jobs.append((name, deck))
     # the regenerated parked linear deck against the T10 deck of the same case
-    old = Path(t10["cases"]["uni_parked_lin_a"]["deck"])
-    mine = (udir / "uni_parked_lin_a.inp").read_text()
-    if old.exists():
+    old = Path(t10["cases"]["uni_parked_lin_a"]["deck"]) if (t10 and "uni_parked_lin_a" in t10.get("cases", {}) and "uni_parked_lin_a" in spec) else None
+    mine = (udir / "uni_parked_lin_a.inp").read_text() if old else ""
+    if old is not None and old.exists():
         theirs = old.read_text()
         doc["deck_vs_t10"] = C11.decks_equivalent(mine, theirs)
         if not doc["deck_vs_t10"]["equivalent"]:
@@ -137,10 +141,14 @@ def main():
             fields[f"{name}_u_{lab:g}"] = b
         stamp(f"  {name}: {len(blocks)} blocks read, sta {cs['sta']}")
 
-    ccx_of = lambda name: ccx_nl if name.endswith("rot_nl_a") else ccx_lin  # noqa: E731
-    timeout_of = lambda name: args.nl_timeout if name.endswith("rot_nl_a") else None  # noqa: E731
-    # linear cases first (serial SPOOLES, seconds), then the NLGEOM case with every thread
-    for batch, par, thr in ((jobs[:2], 2, 1), (jobs[2:], 1, args.threads)):
+    ccx_of = lambda name: ccx_nl if "_nl_" in name else ccx_lin  # noqa: E731
+    timeout_of = lambda name: args.nl_timeout if "_nl_" in name else None  # noqa: E731
+    # linear cases first (SPOOLES), then the NLGEOM cases one at a time with every thread
+    lin_jobs = [j for j in jobs if "_lin_" in j[0]]
+    nl_jobs = [j for j in jobs if "_nl_" in j[0]]
+    for batch, par, thr in ((lin_jobs, max(1, len(lin_jobs)), max(1, args.threads // max(1, len(lin_jobs)))), (nl_jobs, 1, args.threads)):
+        if not batch:
+            continue
         for name, rc, wall in R10.run_ccx_pool(batch, ccx_of, par, thr, timeout_of):
             try:
                 collect(name, rc, wall)
@@ -151,7 +159,7 @@ def main():
             np.savez_compressed(args.out.with_suffix(".npz"), **fields)
     # regression of the regenerated parked linear case against the T10 json
     reg = doc["ccx"].get("uni_parked_lin_a", {}).get("1")
-    if reg is not None:
+    if reg is not None and t10 is not None and "uni_parked_lin_a" in t10.get("ccx", {}):
         old_rd = t10["ccx"]["uni_parked_lin_a"]["1"]
         doc["parked_lin_regression"] = {"tip_flap": [reg["tip_flap"], old_rd["tip_flap"]], "tw0.95": [reg["twist"][0.95] if 0.95 in reg["twist"] else reg["twist"]["0.95"], old_rd["twist"]["0.95"]]}
         stamp(f"parked linear regression (new, T10): {doc['parked_lin_regression']}")

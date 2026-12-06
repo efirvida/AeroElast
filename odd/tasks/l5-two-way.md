@@ -39,7 +39,8 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
 - T11 | S8.3 | worker | pending (after T9, T10) | implement the nonlinear static solver for the rotating blade at rated, designed from T9/T10; acceptance against the T10 CalculiX nl and BeamDyn nl
 - T12 | S8.1 | worker | running (L17, L18) | tip-cap effect on the L16 localised TE mode: one src snapshot of origin/feat/gmsh-mesh-quality (95e9904b, L18), gmsh N8 parked channel a, tip_cap False vs True: linear field theta_max / location, K_T modes 5-8 at lambda 0 and the TL march limit, twist r/R 0.6/0.8/0.95 and tip flap; tip_cap False vs the L15/L16 numbers on our src as the equivalence check
 - T13 | S8.2 S5 | worker | deferred (L22): ccx NLGEOM fails on the real layup, ccx rotating twist disagrees with shell and BeamDyn | two-way FSI with CalculiX through preCICE (the compiled adapter on the system) as the structural participant on the T10 shell export, our BEM as the aerodynamic participant: rated steady, linear and NLGEOM structure, same loads and settings as T5; the nonlinear two-way expectation for T5/T11 and an independent check of our coupled loop
-- T11a | S8.1 S8.3 | worker | done N8 (L23); N20 refinement running (T11b) | verify our TL static path against ccx NLGEOM on the T10 uniform-thickness isotropic proxy (same mesh N8, same loads, parked, lambda to 1): linear and nl - lin tip flap/edge and twist; then the same proxy rotating if ccx converges; decides whether the real-model failure (L13-L16) is our implementation or the thin-panel model
+- T11a | S8.1 S8.3 | worker | done N8 + N15/N20 refinement (L23, L24) | verify our TL static path against ccx NLGEOM on the T10 uniform-thickness isotropic proxy (same mesh N8, same loads, parked, lambda to 1): linear and nl - lin tip flap/edge and twist; then the same proxy rotating if ccx converges; decides whether the real-model failure (L13-L16) is our implementation or the thin-panel model
+- T11c | S8.1 S8.3 | worker | pending (L24) | arbitrate ours vs ccx nonlinear on benchmarks with a published reference: the Sze et al. 2004 cantilever strip under end shear (and one more Sze case with twist if available), our TL static path and ccx S8R NLGEOM vs the tabulated load-deflection; plus the state of the documented-red UL-elastica case; verdict: which code reproduces the reference, and the TL accuracy as a function of rotation
 ## Log
 
 - L1 (2026-12-04, user) "mientras espermaos vamos a planificar L5, porque one-way? tenemos alguna referencia one-way para comparar? me gustaria ir directo a two-way"
@@ -306,3 +307,18 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
     ccx linear perturbation (7.45 m) is its own outlier vs its NLGEOM (10.90 m): ccx limitation.
   Parent decision: refine before closing (AGENTS rule 3): T11b = the same proxy at N20, ours and ccx, parked to lambda
   1 (and the linear gap), so the 22-38 % flap-softening difference is either a coarse-mesh effect or a finding.
+- L24 (2026-12-06, T11b, worker; proxy as L23 (E calibrated at N8), gmsh N8 / N15 (ours only) / N20; outputs
+  logs/l5_twoway/t11a/{N15,N20}, trend.md; tools generalised in tools/l5tw_t11a_*.py + l5tw_t11a_trend.py, 25 tests
+  written after the code; SLURM 11773878 ccx N20 21 min, 11773880 ours N15 19 min, 11773886 ours N20 28 min
+  (11773879 cancelled, 2-CPU batch node)). All TL marches reached lambda 1 with 0 halvings; ccx 0 cutbacks.
+  * Linear gap ours - ccx: N8 flap -3.93 %, edge -1.81 %, twist -0.016/-0.019/-0.018 deg; N20 -1.24 %, -1.04 %,
+    -0.003/-0.004/-0.004 (closes from both sides: ccx 18.665 -> 18.401 m, ours 17.931 -> 18.056 -> 18.172 m).
+  * Relative nonlinear tip-flap effect (q_nl - q_lin)/q_lin at lambda 1: ours -4.59 / -4.27 / -4.37 % (N8/N15/N20,
+    non-monotone, ~0.3 pp band), ccx -3.60 / -3.50 % (N8/N20). D ratio ours/ccx at N20 lambda 1: flap 1.23 (A) / 1.28
+    (B), edge 1.06, twist 0.6/0.8/0.95 0.89 / 0.64 / 0.65 (A; N8 was 1.22 / 0.78 / 0.80). Field L2 (A) 4.33 -> 1.96 %,
+    work gap (A) -3.65 -> -1.74 %; (B) 1.05 -> 0.83 % and -0.03 -> -0.60 %.
+  * FINDING: our TL path's geometric flap softening is 22-28 % larger than ccx NLGEOM and its twist increment 35 %
+    smaller at 0.8-0.95 R on the converged mesh; the difference does not shrink with refinement (not a mesh effect).
+    Which code is right is not established: needs a published reference.
+  Parent: T11c opened (Sze 2004 benchmarks with tabulated references, ours and ccx; link to the documented-red
+  UL-elastica accuracy case of AGENTS Suite state, which already flags TL/UL accuracy as open).

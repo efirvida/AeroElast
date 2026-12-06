@@ -1,5 +1,6 @@
 """L5 two-way T11a: pure helpers of ``tools/l5tw_t11a_core.py`` (comparison rule, scaling law, proxy deck chain) and the pure parts of the drivers."""
 
+import json
 import sys
 from pathlib import Path
 
@@ -151,3 +152,18 @@ def test_uniform_properties_iso_shares_one_dict_over_every_set():
     assert u["SEC0"] == {"type": "isotropic", "e": 6.0e10, "nu": 0.3, "rho": 1900.0, "thickness": 0.05, "shear_correction": 5.0 / 6.0, "drilling_scale": 1.0}
     with pytest.raises(ValueError):
         S.uniform_properties(props, "nope", 1.0)
+
+
+def test_read_ccx_parked_lin_missing_partial_wrong_mesh_and_ok(tmp_path):
+    p = tmp_path / "ccx.json"
+    assert C.read_ccx_parked_lin(p) is None  # not written yet
+    p.write_text('{"ccx": {"uni_parked_')  # half written
+    assert C.read_ccx_parked_lin(p) is None
+    p.write_text(json.dumps({"mesh": "m20", "ccx": {}}))
+    assert C.read_ccx_parked_lin(p) is None  # the linear case is not collected yet
+    doc = {"mesh": "m20", "ccx": {"uni_parked_lin_a": {"1": {"tip_flap": 1.5, "tip_edge": 0.5, "tip_axial": 0.1, "twist": {"0.6": 0.1, "0.8": 0.2, "0.95": 0.3}}}}}
+    p.write_text(json.dumps(doc))
+    rd = C.read_ccx_parked_lin(p, "m20")
+    assert rd["tip_flap"] == 1.5 and rd["twist"][0.95] == 0.3
+    with pytest.raises(ValueError):
+        C.read_ccx_parked_lin(p, "m8")

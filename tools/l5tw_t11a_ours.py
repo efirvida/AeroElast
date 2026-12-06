@@ -117,30 +117,44 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("N")
     ap.add_argument("out", type=Path)
-    ap.add_argument("--t10-json", type=Path, required=True)
+    ap.add_argument("--t10-json", type=Path, default=None, help="T10 run json of the same N: mesh identity and channel-a load are checked against it (skipped when absent)")
+    ap.add_argument("--young-json", type=Path, default=None, help="json carrying ``proxy.E_Pa`` (default: --t10-json); T11b uses the N8 proxy for every N")
+    ap.add_argument("--ccx-json", type=Path, default=None, help="json whose ccx.uni_parked_lin_a.1 is the ccx proxy linear reading of THIS mesh (the modulus ratio s, case B)")
+    ap.add_argument("--ccx-wait-min", type=float, default=0.0, help="poll for --ccx-json this many minutes after the set-up (the ccx job writes it after its linear case)")
     ap.add_argument("--kind", choices=["lam", "iso"], default="lam")
     ap.add_argument("--states", nargs="+", default=["parked", "rot"], choices=["parked", "rot"])
     ap.add_argument("--lams", nargs="+", type=float, default=[0.01, 0.05, 0.1, 0.5, 1.0])
     ap.add_argument("--rot-only-if-parked-reaches", type=float, default=None, help="skip the rotating march unless the parked one reached this load")
-    ap.add_argument("--young", type=float, default=None, help="override E [Pa] (default: proxy.E_Pa of the T10 json)")
+    ap.add_argument("--young", type=float, default=None, help="override E [Pa] (default: proxy.E_Pa of --young-json / --t10-json)")
     args = ap.parse_args()
-    t10 = json.loads(args.t10_json.read_text())
-    young = args.young or float(t10["proxy"]["E_Pa"])
+    yj = json.loads((args.young_json or args.t10_json).read_text())
+    young = args.young or float(yj["proxy"]["E_Pa"])
     A = S11.import_chain(args.N)
     S11.install_proxy(A, args.kind, young)
     import l5tw_t8_run as T8  # noqa: PLC0415
     import l5tw_t9_run as T9  # noqa: PLC0415
 
     S = T9.Setup(str(args.N))
-    if S.ident != t10["mesh"]:
-        raise SystemExit(f"mesh differs from the T10 run: {S.ident!r} vs {t10['mesh']!r}")
-    fa_ref = np.asarray(t10["load_a_F_total"], float)
     fa_tot = S.fa.reshape(-1, S.dpn)[:, :3].sum(0)
-    if not np.allclose(fa_tot, fa_ref, rtol=1e-9, atol=1e-6):
-        raise SystemExit(f"channel-a load differs from the T10 run: {fa_tot} vs {fa_ref}")
-    ccx_lin = C11.reading_from_json(t10["ccx"]["uni_parked_lin_a"]["1"])
-    doc = {"N": int(args.N), "mesh": S.ident, "kind": args.kind, "E_Pa": young, "proxy": t10["proxy"], "jobid": None, "criteria": {"rtol": RTOL, "etol": ETOL, "stall_rel": STALL, "max_it": MAX_IT},
-           "lams": args.lams, "ccx_lin_parked": ccx_lin, "load_a_F_total": fa_tot.tolist(), "strips_r": S.strip_r.tolist()}
+    if args.t10_json is not None:
+        t10 = json.loads(args.t10_json.read_text())
+        if S.ident != t10["mesh"]:
+            raise SystemExit(f"mesh differs from the T10 run: {S.ident!r} vs {t10['mesh']!r}")
+        if not np.allclose(fa_tot, np.asarray(t10["load_a_F_total"], float), rtol=1e-9, atol=1e-6):
+            raise SystemExit(f"channel-a load differs from the T10 run: {fa_tot} vs {t10['load_a_F_total']}")
+    ccx_lin = None
+    if args.ccx_json is not None:
+        waited = 0.0
+        ccx_lin = C11.read_ccx_parked_lin(args.ccx_json, S.ident)
+        while ccx_lin is None:
+            if waited >= args.ccx_wait_min * 60.0:
+                raise SystemExit(f"{args.ccx_json} has no ccx parked linear reading after {args.ccx_wait_min} min")
+            time.sleep(30.0)
+            waited += 30.0
+            ccx_lin = C11.read_ccx_parked_lin(args.ccx_json, S.ident)
+        stamp(f"ccx proxy linear reading read from {args.ccx_json} (waited {waited:.0f} s): flap {ccx_lin['tip_flap']:.5f}")
+    doc = {"N": int(args.N), "mesh": S.ident, "kind": args.kind, "E_Pa": young, "proxy": yj["proxy"], "n_nodes": int(S.n_node), "jobid": None, "criteria": {"rtol": RTOL, "etol": ETOL, "stall_rel": STALL, "max_it": MAX_IT},
+           "lams": args.lams, "ccx_lin_parked": ccx_lin, "ccx_json": str(args.ccx_json) if args.ccx_json else None, "load_a_F_total": fa_tot.tolist(), "strips_r": S.strip_r.tolist()}
     import os  # noqa: PLC0415
 
     doc["jobid"] = os.environ.get("SLURM_JOB_ID")
@@ -159,7 +173,7 @@ def main():
                 stamp(f"rot skipped: the parked march did not reach {args.rot_only_if_parked_reaches}")
                 doc["rot_skipped"] = True
                 continue
-        run_state(S, T8, state, args.lams, ccx_lin["tip_flap"], doc, dump, npz)
+        run_state(S, T8, state, args.lams, ccx_lin["tip_flap"] if ccx_lin else None, doc, dump, npz)
     stamp("done")
     dump()
 

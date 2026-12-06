@@ -18,6 +18,9 @@ Acceptance rule (declared before any result was read, odd/tasks/l5-two-way.md T1
 
 from __future__ import annotations
 
+import json
+from pathlib import Path
+
 import numpy as np
 
 import l5tw_t10_core as K10
@@ -139,6 +142,22 @@ def cload_from_deck(text: str, n_nodes: int) -> np.ndarray:
         node, dof, val = (t.strip() for t in ln.split(","))
         f[int(node) - 1, int(dof) - 1] += float(val)
     return f
+
+
+def read_ccx_parked_lin(path, mesh: str | None = None) -> dict | None:
+    """Reading of ``ccx.uni_parked_lin_a.1`` of a ccx proxy json, or None while the file is missing, half written or lacks the case; ``mesh`` (when given) must equal the
+    json's ``mesh`` (a reading of another mesh is an error, not a missing file)."""
+    path = Path(path)
+    if not path.exists():
+        return None
+    try:
+        doc = json.loads(path.read_text())
+        rd = doc["ccx"]["uni_parked_lin_a"]["1"]
+    except (ValueError, KeyError):
+        return None
+    if mesh is not None and doc.get("mesh") != mesh:
+        raise ValueError(f"{path} is from another mesh: {doc.get('mesh')!r}")
+    return reading_from_json(rd)
 
 
 def decks_equivalent(a: str, b: str, rtol: float = 1e-9) -> dict:
