@@ -1637,6 +1637,36 @@ mod tests {
     }
 
     #[test]
+    fn rotor_kg_mean_is_instantaneous_at_zero_omega() {
+        // Parked (omega = 0): no rotor period, the average is the converged state itself.
+        // (No centrifugal pre-stress exists at omega = 0, so K_G itself is not compared here.)
+        let (mut solver, _asm, free) = plate_solver(true);
+        let n_red = free.len();
+        let tip_y = (0..n_red).rev().find(|&i| free[i] % 6 == 1).unwrap();
+        let mut u_spike = vec![0.0; n_red];
+        u_spike[tip_y] = 0.8;
+        solver.kg_window_update(0.0, &u_spike, 0.01, 1).unwrap();
+        assert_eq!(solver.u_mean_red, u_spike);
+    }
+
+    #[test]
+    fn rotor_kg_mean_time_constant_is_the_rotor_period() {
+        // A constant u held for exactly one rotor period (omega 2 pi rad/s, 100 windows of 0.01 s)
+        // brings the exponential average to (1 - 1/e) of u.
+        let (mut solver, _asm, free) = plate_solver(true);
+        let n_red = free.len();
+        let tip_y = (0..n_red).rev().find(|&i| free[i] % 6 == 1).unwrap();
+        let mut u = vec![0.0; n_red];
+        u[tip_y] = 1e-3;
+        for step in 1..=100 {
+            solver.kg_window_update(2.0 * std::f64::consts::PI, &u, 0.01, step).unwrap();
+        }
+        let ratio = solver.u_mean_red[tip_y] / u[tip_y];
+        let want = 1.0 - (-1.0f64).exp();
+        assert!((ratio - want).abs() < 1e-9, "mean/u = {ratio}, want {want}");
+    }
+
+    #[test]
     fn rotor_kg_deformed_tracks_the_mean_of_a_steady_deflection() {
         // A held deflection must reach K_G(u): after ~12 rotor periods the average has converged
         // on it and the deflection trigger has rebuilt K_G inside its 0.01 band of the steady ratio.
