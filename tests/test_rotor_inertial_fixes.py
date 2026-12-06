@@ -1,5 +1,8 @@
 """
 Regression tests for the three critical bug fixes in LinearDynamicFSIRotorInertialSolver.
+That solver is deprecated (2026-12-05); what stays here exercises the shared helpers of
+fsi/corotational.py (CoordinateTransforms, InertialForcesCalculator) that the corotational
+rotor solver uses.
 
 Fix #1 — a_ref must use R(θ)·X₀ not X₀ (compute_rigid_body_acceleration_inertial)
 Fix #2 — fallback assembler rebuild must propagate into self.domain._rust
@@ -213,55 +216,9 @@ class TestARefUsesRotatedCoords:
 
 class TestFallbackAssemblerPropagation:
     """
-    When the Rust fast path (update_node_coordinates) is not available,
-    _rebuild_assembler_with_rotated_geometry() must return a new assembler
-    whose _rust and _rust_mesh attributes are then assigned to self.domain.
-
-    We test this without instantiating the full solver by directly exercising
-    the helper method on a minimal stub that mimics the domain interface.
+    The rotation helper the geometry rebuild relies on (shared corotational.CoordinateTransforms).
+    The inertial solver's own fallback-rebuild tests were removed with its deprecation (2026-12-05).
     """
-
-    @pytest.fixture
-    def minimal_mesh(self):
-        """Construct a minimal 4-node quad mesh that can be rotated."""
-
-        # 4 nodes in the XY plane forming a unit square
-        node_coords = {
-            1: np.array([0.0, 0.0, 0.0]),
-            2: np.array([1.0, 0.0, 0.0]),
-            3: np.array([1.0, 1.0, 0.0]),
-            4: np.array([0.0, 1.0, 0.0]),
-        }
-
-        try:
-            from aeroelast.core.mesh import Node
-
-            nodes = {nid: Node(coords) for nid, coords in node_coords.items()}  # Node ids are assigned by the mesh, not the constructor
-            return nodes, node_coords
-        except ImportError:
-            pytest.skip("aeroelast.core.mesh not importable without full package")
-
-    def test_rebuild_returns_assembler_instance(self, minimal_mesh):
-        """
-        _rebuild_assembler_with_rotated_geometry must return a MeshAssembler,
-        not None (the old bug discarded the return value entirely).
-        """
-        pytest.importorskip("aeroelast.core.assembler", reason="Rust backend required")
-
-        nodes, node_coords = minimal_mesh
-
-        # A valid rotated coord array — any rotation is fine for the interface test
-        ct = CoordinateTransforms(
-            rotation_axis=[0.0, 0.0, 1.0],
-            rotation_center=[0.0, 0.0, 0.0],
-        )
-        original_coords = np.array(list(node_coords.values()), dtype=np.float64)
-        rotated_coords = ct.rotate_point_cloud(original_coords, theta=np.pi / 4)
-
-        # The key invariant: rotated coords differ from original
-        assert not np.allclose(original_coords, rotated_coords), (
-            "Test setup error: rotated coords should differ from original at θ=π/4"
-        )
 
     def test_rotated_coords_differ_from_reference(self):
         """
@@ -307,20 +264,6 @@ class TestFallbackAssemblerPropagation:
             assert_array_almost_equal(
                 X_back, X0, decimal=10, err_msg=f"Round-trip failed at θ={np.degrees(theta):.0f}°"
             )
-
-    def test_domain_rust_attr_can_be_replaced(self):
-        """
-        The fix assigns new_asm._rust and new_asm._rust_mesh to self.domain.
-        Verify that Python allows attribute assignment on MeshAssembler objects
-        (no __slots__ restriction that would silently discard the assignment).
-        """
-        pytest.importorskip("aeroelast.core.assembler", reason="Rust backend required")
-        from aeroelast.core.assembler import MeshAssembler
-
-        # Check MeshAssembler does NOT use __slots__ (which would prevent assignment)
-        assert not hasattr(MeshAssembler, "__slots__"), (
-            "MeshAssembler uses __slots__ — self.domain._rust = new_asm._rust would silently fail"
-        )
 
 
 # ===========================================================================

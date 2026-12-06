@@ -35,6 +35,7 @@ See docs/rotor_inertial_solver_design.md for full design documentation.
 """
 
 import logging
+import warnings
 from typing import TYPE_CHECKING, Any, Dict, Optional, Tuple
 
 import numpy as np
@@ -76,6 +77,9 @@ _DEFAULT_FLOW_VELOCITY = 1.0  # m/s
 class LinearDynamicFSIRotorInertialSolver(LinearDynamicFSISolver):
     """
     Inertial frame FSI solver for rotating structures (rotors, blades, turbines).
+
+    DEPRECATED (2026-12-05): only the corotational rotor solver carries accepted validation;
+    construction emits a DeprecationWarning.
 
     Solves the inertial-frame equation of motion:
 
@@ -191,6 +195,12 @@ class LinearDynamicFSIRotorInertialSolver(LinearDynamicFSISolver):
         fem_model_properties : Dict[str, Any]
             Configuration dictionary with solver, rotor, coupling, and damping parameters.
         """
+        warnings.warn(
+            "LinearDynamicFSIRotorInertialSolver is deprecated and carries no accepted validation; "
+            "use LinearDynamicFSIRotorCorotationalSolver (solver type LinearDynamicFSIRotor).",
+            DeprecationWarning,
+            stacklevel=2,
+        )
         super().__init__(mesh, fem_model_properties)
         self._init_rotor_config()
         self._init_solver_config()
