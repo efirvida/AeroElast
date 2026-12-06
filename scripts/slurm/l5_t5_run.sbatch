@@ -1,0 +1,60 @@
+#!/bin/bash
+#SBATCH --export=ALL
+#SBATCH --ntasks=8
+#SBATCH --output=logs/l5_twoway/t5/t5-%x-%j.out
+# L5 two-way T5 (odd/tasks/l5-two-way.md S5 S6 S7, L12): the production two-way rated run, BEM participant (aeroelast-bem-fsi)
+# <-> rotor shell (aeroelast) over preCICE, deformed twist + radius + precurve ON, skin wall-length twist weights (production),
+# tilt -6 / precone -4, 10.59 m/s, 7.56 rpm, tower off.  Frozen source snapshot: `git archive <rev> src` (pattern l5_t8_nl.sbatch).
+# usage (repo root; mkdir -p logs/l5_twoway/t5 first):
+#   SNAP=$SCRATCH/tmp/l5_t5/<rev>      # git archive <rev> src | tar -x -C $SNAP --exclude=src/_aeroelast
+#   sbatch --partition=<p> --time=<t> --job-name=l5t5_<tag> \
+#          --export=ALL,SNAP=$SNAP,TAG=<tag>,N=<chord divisions>,WF=<true|false>,MAXT=<seconds> scripts/slurm/l5_t5_run.sbatch
+# Output: $SCRATCH/l5_twoway/t5/<tag>-<jobid>/ (bem_fsi_results/bem_report.csv + <t>/bem_sectional.csv, results/, *.log, case/).
+# Analysis: scripts/aeroenv.sh python tools/l5tw_t5_report.py ... (settled whole revolutions, flexible minus rigid, verdicts).
+set -uo pipefail
+cd /scratch/leahk/eduardo.donestevez/fem-shell
+: "${SNAP:?set SNAP to the frozen src snapshot}" "${TAG:?set TAG}" "${N:?set N (chord divisions)}" "${WF:?set WF true|false}" "${MAXT:?set MAXT (s)}"
+REPO=$PWD
+if ls "$SNAP"/src/_aeroelast/*.so >/dev/null 2>&1; then :; elif [ -d "$SNAP/src/_aeroelast" ]; then
+  echo "snapshot $SNAP carries the tracked _aeroelast shim without its .so: it would shadow the venv package"; exit 2
+fi
+export TMPDIR=$SCRATCH/tmp/l5_t5/job-${SLURM_JOB_ID:-login$$}; mkdir -p "$TMPDIR"
+export PYTHONPATH=$SNAP/src
+RUN=$SCRATCH/l5_twoway/t5/${TAG}-${SLURM_JOB_ID:-login$$}
+mkdir -p "$RUN/case"
+for f in fluid solid; do
+  sed -e "s|@REPO@|$REPO|g" -e "s|@N@|$N|g" -e "s|@WF@|$WF|g" "tools/l5tw_t5_cases/$f.yaml.in" > "$RUN/case/$f.yaml"
+done
+sed -e "s|@MAXT@|$MAXT|g" tools/l5tw_t5_cases/precice-config.xml.in > "$RUN/case/precice-config.xml"
+
+export OMPI_MCA_pml=ob1 OMPI_MCA_btl=self,vader,tcp OMPI_MCA_btl_openib_allow_ib=0
+export OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 RUST_LOG=${RUST_LOG:-info}
+export PETSC_OPTIONS="-pc_factor_mat_solver_type mumps"
+ulimit -n 65535 >/dev/null 2>&1 || true
+cd "$RUN"
+echo "job ${SLURM_JOB_ID:-login} tag=$TAG N=$N wall_flow=$WF max-time=$MAXT snapshot=$SNAP ($(cat "$SNAP/COMMIT" 2>/dev/null || echo 'commit file absent')) run=$RUN start $(date -Is)"
+echo "env overrides that reach the mesher: [$(env | grep -E '^(V2_BLADE|GMSH|IEA15|MESH)' | tr '\n' ' ')]"
+"$REPO/scripts/aeroenv.sh" python -c "
+import aeroelast, yaml
+print('aeroelast from', aeroelast.__file__)
+from aeroelast.core.mesh.gmsh_blade import gmsh_blade_from_config
+for who in ('fluid', 'solid'):
+    cfg = yaml.safe_load(open('case/%s.yaml' % who))
+    p = cfg['mesh']['generator']['params']
+    print(who, 'mesher:', gmsh_blade_from_config(p['yaml_file'], p, default_skin='oml').describe())
+    if who == 'fluid':
+        print('fluid bem flags:', {k: cfg['bem'][k] for k in ('deformed_twist', 'deformed_radius', 'deformed_precurve', 'wall_flow_realisation', 'tilt', 'precone', 'wind_speed', 'shear_exp')})
+" 2>&1 | grep -v -i "openib\|mlx5\|cables\|subnet\|Local \|not what you wanted\|ignored for this job\|them)\.\|but there are no active"
+
+# Solid is the preCICE acceptor: start it first, then the BEM connector (same launch as logs/check/l5_twoway/run-twoway.sh).
+"$REPO/scripts/aeroenv.sh" aeroelast case/solid.yaml --workdir "$RUN" > "$RUN/solid.log" 2>&1 &
+SOLID_PID=$!
+sleep 5
+"$REPO/scripts/aeroenv.sh" aeroelast-bem-fsi case/fluid.yaml --workdir "$RUN" > "$RUN/fluid.log" 2>&1 &
+FLUID_PID=$!
+wait "$FLUID_PID"; FLUID_RC=$?
+wait "$SOLID_PID"; SOLID_RC=$?
+echo "fluid exit $FLUID_RC, solid exit $SOLID_RC, end $(date -Is)"
+grep -c "coupling iter" "$RUN/fluid.log" | sed 's/^/fluid coupling iterations logged: /'
+tail -n 3 "$RUN/solid.log" "$RUN/fluid.log" | cut -c1-300
+[ "$FLUID_RC" -eq 0 ] && [ "$SOLID_RC" -eq 0 ]

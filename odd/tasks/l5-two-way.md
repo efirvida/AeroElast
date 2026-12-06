@@ -29,7 +29,7 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
 - T2 | S2 S6 | worker | done, gate NOT closed (L9, 3935cb96): flap pass; edge and twist red | gate b: shell vs BeamDyn (SONATA 6x6 and deck) under the same production loads on the converged mesh: tip flap, edge, twist at r/R 0.95 and the r/R <= 0.95 profile; reuse l3-v2 phase 7 tools (l7a_run --bd, l7n_sonata); verdict per quantity
 - T3 | S3 | worker | done (L3) | OpenFAST two-way reference with a SONATA-derived BeamDyn blade (flex + rigid, the L9 deck settings), means over the settled revolutions; deck vs SONATA reference deltas side by side
 - T4 | S4 | worker | measured (L4); implement vs declare: user decision pending | flap slope / precurve feedback channel: its effect on rated torque / power / thrust (OpenFAST with and without it, or our BEM fed the deformed geometry as a diagnostic); then user decision implement vs declare
-- T5 | S5 S6 | parent + worker | pending (after T1-T4) | our two-way rated steady run (production, deformed twist and radius on, skin weights) on the converged mesh: means and tip twist vs OpenFAST (SONATA, deck), flexible-minus-rigid deltas vs both; Zhou secondary
+- T5 | S5 S6 | parent + worker | measured (L27): integral loads pass, twist/flap/edge and the two-way delta red, N30 diverged | our two-way rated steady run (production, deformed twist and radius on, skin weights) on the converged mesh: means and tip twist vs OpenFAST (SONATA, deck), flexible-minus-rigid deltas vs both; Zhou secondary
 - T6 | S5 | parent | pending | verdict rows, sensitivities of every red, thesis plan steps 4+5 closed or declared
 
 - T7 | S7 | worker (worktree ../fem-shell-t7) | done (L8; cherry-picked fe4c1789 on feat/windio2-support, L12); L5 cases must set deformed_precurve: true (T5) | implement the flap precurve feedback channel, RED-first, opt-in, default off bit-identical
@@ -41,6 +41,8 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
 - T13 | S8.2 S5 | worker | deferred (L22): ccx NLGEOM fails on the real layup, ccx rotating twist disagrees with shell and BeamDyn | two-way FSI with CalculiX through preCICE (the compiled adapter on the system) as the structural participant on the T10 shell export, our BEM as the aerodynamic participant: rated steady, linear and NLGEOM structure, same loads and settings as T5; the nonlinear two-way expectation for T5/T11 and an independent check of our coupled loop
 - T11a | S8.1 S8.3 | worker | done N8 + N15/N20 refinement (L23, L24) | verify our TL static path against ccx NLGEOM on the T10 uniform-thickness isotropic proxy (same mesh N8, same loads, parked, lambda to 1): linear and nl - lin tip flap/edge and twist; then the same proxy rotating if ccx converges; decides whether the real-model failure (L13-L16) is our implementation or the thin-panel model
 - T11c | S8.1 S8.3 | worker | done (L25) | arbitrate ours vs ccx nonlinear on benchmarks with a published reference: the Sze et al. 2004 cantilever strip under end shear (and one more Sze case with twist if available), our TL static path and ccx S8R NLGEOM vs the tabulated load-deflection; plus the state of the documented-red UL-elastica case; verdict: which code reproduces the reference, and the TL accuracy as a function of rotation
+- T5d | S5 S2 | worker | pending (L27) | two-way flap/edge/twist diagnosis: channel definitions and frames (ours vs OpenFAST OoP/IP/tip twist), our converged mean strip loads applied one-way to BeamDyn (SONATA lin and nl) and AeroDyn flex mean loads applied to our rotating shell, spanwise load distributions vs AeroDyn; load-vs-structure split of each red
+- T5e | S6 | worker | pending (L27) | N30 two-way divergence after the late K_G(u) rebuild (rotor_fsi.rs:575-584): root cause, RED-first fix, rebuild, rerun N30 (and N20 if the fix can change it), mesh band
 ## Log
 
 - L1 (2026-12-04, user) "mientras espermaos vamos a planificar L5, porque one-way? tenemos alguna referencia one-way para comparar? me gustaria ir directo a two-way"
@@ -362,3 +364,29 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
   (edge) -> L5 numbers stay on the current src and mesh (no cap); integrating origin/feat/gmsh-mesh-quality is a
   separate merge (it changes the default mesh and carries an older BEM participant), which needs the mesh convergence
   and anchors re-run and is left to the user.
+- L27 (2026-12-06, T5, worker; frozen src d413157e; GmshBladeMesh chord_divisions 20|30 span_aspect 1
+  min_band_elements 2 min_band_fraction 1 skin_reference mid, no env override; coupling mesh 33091 (N20) / 70681 (N30)
+  nodes; aeroelast + aeroelast-bem-fsi over preCICE; deformed twist, radius and precurve on, skin_arc weights;
+  dt 0.01 s, 60 s, 7.56 rpm, 10.59 m/s, tilt -6 / precone -4, tower off; means over the last whole revolution
+  (settled < 1e-3 %); tools/l5tw_t5_{core,report,rigid}.py, cases tools/l5tw_t5_cases/, 14 tests written after the
+  code; logs/l5_twoway/t5/report.md; SLURM 11773760 N20, 11773761 N20 wall-flow, 11773762 N30 (diverged at 56.46 s,
+  cut at 56.40 s), rigid twin on the login node: +0.52 % thrust, +0.58 % torque/power vs OpenFAST rigid).
+  Means, N20 min-norm / N30 / N20 wall-flow vs OpenFAST SONATA [deck]: power 15.512 / 15.435 / 15.402 vs 15.311
+  [15.351] MW (+1.32 / +0.81 %); thrust 2.268 / 2.242 / 2.245 vs 2.184 [2.186] MN (+3.83 / +2.65 %); torque 19.594 /
+  19.497 / 19.455 vs 19.340 [19.391] MN m; twist 0.6/0.8/0.95 R -0.257/-1.933/-3.917 (N20), -0.361/-2.038/-4.153 (N30)
+  vs -0.909/-2.409/-3.672 deg; tip flap 13.854 / 13.551 / 13.584 vs 15.035 [14.583] m (-7.9 / -9.9 %); tip edge
+  1.417 / 1.394 / 1.389 vs 1.567 [1.324] m. Flexible - rigid: power/torque -2.01 (N20) / -2.50 (N30) / -2.71 (wf) vs
+  -2.72 [-2.46] %; thrust -8.88 / -9.92 / -9.82 vs -11.78 [-11.72] %.
+  Verdicts (S5 5 %): power, torque, thrust PASS (N20 and N30, both references); twist RED at 0.6/0.8/0.95 R; tip flap
+  RED vs SONATA; tip edge RED; flexible-minus-rigid delta RED (torque -26 % of OpenFAST's at N20, -8 % at N30); mesh
+  band N20-N30 0.49 pp torque, 1.04 pp thrust (> 0.2 pp), thrust 1.15 % and tip flap 2.2 % (> 1 %); load-introduction
+  band (wall-flow - min-norm, N20) -0.69 pp torque, -0.95 pp thrust. Zhou not compared (repo numbers at cone/tilt 0).
+  N30 divergence: a K_G(u) rebuild trigger fired at step 5646 (rotor_fsi.rs:575-584; drift 0.0219 - 0.0119 = 0.0100
+  above the 0.01 threshold), 62 s refactorisation, coupling diverged within three windows; N20 rebuilt only at steps
+  1 and 4. Cause (rebuild vs quasi-Newton overshoot) not isolated.
+  Parent reading (to be tested, not a result): ours carries MORE thrust (+3.8 %) yet LESS tip flap (-7.9 %) than
+  OpenFAST, while under the same loads the shell flap matched BeamDyn to -0.2 / -4.0 % (L9): units, signs, frames
+  and definitions first (AGENTS rule 4), then a load-vs-structure split. Parent decisions: T5d (two-way flap/edge/
+  twist diagnosis: definitions, cross-application of the converged mean loads to both structures, spanwise loads vs
+  AeroDyn) and T5e (N30 divergence: root cause in the K_G rebuild path, fix, rerun N30; Rust build only after the
+  full-suite job 11773983 releases the shared venv).
