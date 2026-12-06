@@ -444,3 +444,15 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
     0.1 / 0.4 deg of twist at 0.8 / 0.95 R not isolated.
   Parent decision: T5f = coned two-way (cone_structure true) with the K_G fix, N20 + N30 + rigid twin, from the T5e
   fixed snapshot; the running T5e reruns (straight) stay as the K_G-fix stability/isolation evidence.
+- L30 (2026-12-06, parent, incident) The group scratch quota (lfs quota -g leahk /scratch: 2 TB limit shared by the
+  group, 1.999 TB used) filled at 03:30: OSError [Errno 122] Disk quota exceeded killed T5f 11774087 (N20) / 11774088
+  (N30) and T5e 11774070 (fixed N30) / 11774071 (fixed N20) about 18 min in, and the full-suite runs 11773983 (64 %)
+  and 11774107 (29 %) ended with pytest rc=120 (CPython cannot flush stdout at exit), not a test defect: the stop
+  module test_force_projection_load_frame.py runs in isolation (3 documented-red failures, 3 passed) and the two
+  early failures (test_blade_mesh_gmsh_adapter t6c, test_rotor_aero_participant sectional csv) pass in isolation
+  (order/environment dependent). Our share: every two-way run writes a per-window bem_fsi_results/<t>/ directory
+  (6000 windows, ~21 GB at N20). Parent freed ~80 GB (per-window dirs of the superseded T5 runs, the T5e diagnostic
+  and the T5d cone pilot; CSV/means kept) -> 1.92 TB; cancelled the hung 11774070/87/88; control 11774072 still runs.
+  Rebuilt the shared venv .so with 589508f9 (maturin develop --release). Full suite resubmitted: 11774325 at
+  31952876. Worker (worktree ../fem-shell-t5f, so the suite's live tree stays untouched): make the documented output
+  switch control the per-window fields (RED-first), then relaunch T5f N20/N30 and the T5e fixed N30 with it off.
