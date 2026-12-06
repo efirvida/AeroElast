@@ -264,6 +264,10 @@ pub struct RotorFsiSolver {
     /// so the first non-zero deflection above the high-band threshold triggers
     /// the first deformed-coords K_G assembly.
     deflection_ratio_at_last_kg_rebuild: f64,
+    /// Revolution-averaged reduced displacement the K_G(u) path builds on
+    /// (`kg_window_update`): first-order low-pass of the converged `u` with the
+    /// rotor period as time constant. Starts at the initial (or restart) state.
+    u_mean_red: Vec<f64>,
 
     // ── Optional restart state ────────────────────────────────────────────────
     initial_state: Option<FsiInitialState>,
@@ -356,6 +360,7 @@ impl RotorFsiSolver {
         let transforms = RotorTransforms::new(axis, center);
         let initial_omega = omega_provider.initial_omega();
         let n_inertial = all_node_masses.len() * 3;
+        let n_red_dofs = stepper.n_dofs();
 
         Self {
             stepper,
@@ -383,6 +388,7 @@ impl RotorFsiSolver {
             omega_sq_at_last_kg: f64::NEG_INFINITY,
             last_kg_rebuild_step: 0,
             deflection_ratio_at_last_kg_rebuild: 0.0,
+            u_mean_red: vec![0.0f64; n_red_dofs],
             initial_state: None,
             initial_theta: 0.0,
             inertial_scratch: vec![0.0f64; n_inertial],
@@ -655,6 +661,52 @@ impl RotorFsiSolver {
         Ok(())
     }
 
+    /// Per-converged-window K_G entry point: advance the revolution-averaged
+    /// displacement and run the K_G rebuild logic on it.
+    ///
+    /// K_G(u) (`kg_use_deformed_coords`) models the geometric stiffness of the
+    /// *mean* deformed blade, so it is built on the displacement averaged over
+    /// one rotor period, never on the instantaneous `u` of a window. The
+    /// instantaneous state carries the start-up transient (T5e: at step 1 two
+    /// nodes of the IEA-15 N30 mesh sit 3 m from their neighbours, elements
+    /// stretched up to 40x) and the per-revolution oscillation; K_G assembled
+    /// on that geometry (steps 1-3) left a locally unstable stiffness that grew
+    /// until the late rebuild folded the elements and the coupling diverged.
+    /// The same average drives the deflection trigger, so it fires on a change
+    /// of the mean state, not on a transient or a single-node excursion.
+    fn kg_window_update(
+        &mut self,
+        omega: f64,
+        u_inst: &[f64],
+        dt: f64,
+        time_step: usize,
+    ) -> Result<(), FsiError> {
+        self.update_mean_displacement(u_inst, dt, omega);
+        let u_mean = std::mem::take(&mut self.u_mean_red);
+        let res = self.update_kg_if_needed(omega, &u_mean, time_step);
+        self.u_mean_red = u_mean;
+        res
+    }
+
+    /// First-order low-pass of the converged displacement, time constant = one
+    /// rotor period `2π/|ω|`: `ū += (1 - exp(-dt/τ)) (u - ū)`. At `ω = 0` there
+    /// is no period and the average degenerates to the instantaneous state.
+    fn update_mean_displacement(&mut self, u_inst: &[f64], dt: f64, omega: f64) {
+        if self.u_mean_red.len() != u_inst.len() {
+            self.u_mean_red = u_inst.to_vec();
+            return;
+        }
+        let alpha = if omega.abs() > 1e-12 && dt > 0.0 {
+            let tau = 2.0 * std::f64::consts::PI / omega.abs();
+            1.0 - (-dt / tau).exp()
+        } else {
+            1.0
+        };
+        for (m, &u) in self.u_mean_red.iter_mut().zip(u_inst) {
+            *m += alpha * (u - *m);
+        }
+    }
+
     /// Rebuild K_T (linear or corotational) from current displacement when enabled.
     fn update_kt_if_needed(&mut self, u_red: &[f64], coro_step_counter: u32) -> Result<(), FsiError> {
         if !self.config.should_update_corotational_kt(coro_step_counter) {
@@ -769,6 +821,7 @@ impl RotorFsiSolver {
         // ── Optional restart ──────────────────────────────────────────────────
         if let Some(ref state) = self.initial_state {
             self.stepper.set_state(&state.u, &state.v, &state.a, state.t);
+            self.u_mean_red = state.u.clone();
             self.theta = RotorAngle::new(self.initial_theta);
         }
 
@@ -1099,7 +1152,7 @@ impl RotorFsiSolver {
                 //    conflict with the &mut self borrow inside update_kg_if_needed.
                 let u_red_snapshot = self.stepper.current_u().to_vec();
                 let t_kg = Instant::now();
-                self.update_kg_if_needed(omega_new, &u_red_snapshot, time_step)?;
+                self.kg_window_update(omega_new, &u_red_snapshot, dt, time_step)?;
                 prof.record_since("kg_update_if_needed", t_kg);
 
                 // 7. Optional K_T(u) rebuild in the structural frame.
@@ -1523,5 +1576,101 @@ mod tests {
         }
         // The assembler inside the solver was restored to X0.
         assert_eq!(solver.assembler.as_ref().unwrap().topology.node_coords, x0);
+    }
+
+    // ── T5e (L27): K_G(u) is built on the revolution-averaged displacement ──
+
+    /// Reference K_G(X0 + u_full) through the prestress helper, mapped to the reduced COO.
+    fn kg_reference(
+        solver: &RotorFsiSolver,
+        asm: &mut MeshAssembler,
+        free: &[usize],
+        u_red: &[f64],
+    ) -> Vec<f64> {
+        use crate::petsc::elasticity::prestress::CentrifugalPrestress;
+        let mut u_full = vec![0.0; asm.dofs_count];
+        for (i, &d) in free.iter().enumerate() {
+            u_full[d] = u_red[i];
+        }
+        let x0 = asm.topology.node_coords.clone();
+        let xd = compose_deformed_coords(&x0, &u_full, 6);
+        let cp = CentrifugalPrestress::new(asm, free).unwrap();
+        let (_, _, vals) = cp
+            .geometric_k(asm, 12.0, [0.0, 0.0, 1.0], [0.0, 0.0, 0.0], Some(&xd))
+            .unwrap();
+        crate::petsc::fsi::setup::apply_kg_coo_map(&solver.kg_coo_map, &vals, solver.k_rows.len())
+    }
+
+    fn rel_diff(a: &[f64], b: &[f64]) -> f64 {
+        let n = b.iter().map(|x| x * x).sum::<f64>().sqrt();
+        let d = a.iter().zip(b).map(|(x, y)| (x - y) * (x - y)).sum::<f64>().sqrt();
+        d / n
+    }
+
+    #[test]
+    fn rotor_kg_deformed_uses_revolution_mean_not_the_window_spike() {
+        // Start-up transient: one node thrown 0.8 m (element size 1 m) in the first window.
+        // K_G(u) must see the rotor-period average of u (alpha = 1 - exp(-dt w / 2 pi) of the
+        // spike after one 0.01 s window at 12 rad/s), not the spike itself.
+        let (mut solver, mut asm, free) = plate_solver(true);
+        let n_red = free.len();
+        let tip_y = (0..n_red).rev().find(|&i| free[i] % 6 == 1).unwrap();
+        let mut u_spike = vec![0.0; n_red];
+        u_spike[tip_y] = 0.8;
+        solver.kg_window_update(12.0, &u_spike, 0.01, 1).unwrap();
+        let got = solver.stepper.kg_base_vals().to_vec();
+
+        let alpha = 1.0 - (-0.01 * 12.0 / (2.0 * std::f64::consts::PI)).exp();
+        let u_mean: Vec<f64> = u_spike.iter().map(|u| alpha * u).collect();
+        let want_mean = kg_reference(&solver, &mut asm, &free, &u_mean);
+        let on_spike = kg_reference(&solver, &mut asm, &free, &u_spike);
+        assert!(
+            rel_diff(&on_spike, &want_mean) > 1e-2,
+            "the spike must change K_G(u) visibly, or the test cannot discriminate"
+        );
+        assert!(
+            rel_diff(&got, &want_mean) < 1e-9,
+            "K_G(u) must be assembled on the averaged displacement (rel diff to mean {:.3e}, to spike {:.3e})",
+            rel_diff(&got, &want_mean),
+            rel_diff(&got, &on_spike),
+        );
+    }
+
+    #[test]
+    fn rotor_kg_deformed_tracks_the_mean_of_a_steady_deflection() {
+        // A held deflection must reach K_G(u): after ~12 rotor periods the average has converged
+        // on it and the deflection trigger has rebuilt K_G inside its 0.01 band of the steady ratio.
+        let (mut solver, asm, free) = plate_solver(true);
+        let n_red = free.len();
+        let u_steady: Vec<f64> = (0..n_red)
+            .map(|i| {
+                if free[i] % 6 == 1 {
+                    0.2 * (asm.topology.node_coords[3 * (free[i] / 6)] - 1.0) / 3.0
+                } else {
+                    0.0
+                }
+            })
+            .collect();
+        let mut u_full = vec![0.0; asm.dofs_count];
+        for (i, &d) in free.iter().enumerate() {
+            u_full[d] = u_steady[i];
+        }
+        let steady_ratio = max_radial_deflection_ratio(
+            &u_full,
+            &asm.topology.node_coords,
+            &[0.0, 0.0, 1.0],
+            &[0.0, 0.0, 0.0],
+            6,
+        );
+        assert!(steady_ratio > 0.02, "fixture deflection too small: {steady_ratio}");
+        for step in 1..=600 {
+            solver.kg_window_update(12.0, &u_steady, 0.01, step).unwrap();
+        }
+        assert!(rel_diff(&solver.u_mean_red, &u_steady) < 1e-4);
+        let at_rebuild = solver.deflection_ratio_at_last_kg_rebuild;
+        assert!(
+            (steady_ratio - at_rebuild).abs() <= 0.01 && at_rebuild > 0.5 * steady_ratio,
+            "K_G(u) last rebuilt at ratio {at_rebuild}, steady ratio {steady_ratio}"
+        );
     }
 }
