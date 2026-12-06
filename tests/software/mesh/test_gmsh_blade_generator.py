@@ -32,7 +32,7 @@ def _raw():
     return {
         "nodes": nodes, "elements": elements, "surfaces": np.array(["skin", "skin", "web0"]), "params": params,
         "layup_id": np.array([0, 0, 1], dtype=np.int64),
-        "normals": np.array([[0, -1.0, 0], [0, -1.0, 0], [1.0, 0, 0]]), "offsets": np.array([0.01, 0.01, 0.0]),
+        "normals": np.array([[0, -1.0, 0], [0, -1.0, 0], [0, 0, 1.0]]), "offsets": np.array([0.01, 0.01, 0.0]),
         "areas": gb.element_areas(nodes, elements), "tables_json": np.frombuffer(json.dumps(tables).encode(), dtype=np.uint8),
     }
 

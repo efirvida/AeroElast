@@ -1051,7 +1051,7 @@ class BladeMesh:
         Uniform target element size [m] (the ``GmshBladeMesh`` uniform path).  With neither ``element_size`` nor
         ``chord_divisions`` the mesh is the reference one: ``chord_divisions`` 20, ``span_aspect`` 1 (AGENTS rule 9); there is no
         default element size.
-    chord_divisions, span_aspect, h_range, min_band_elements, min_band_fraction
+    chord_divisions, span_aspect, h_range, min_band_elements, min_band_fraction, tip_cap
         Forwarded to ``GmshBladeMesh`` when given (chord-scaled sizing, see its docstring).
     skin_reference : {"oml", "mid"}, optional
         Reference surface of the skin (default ``"oml"``; the framework entry points pass ``"mid"`` explicitly).
@@ -1087,6 +1087,7 @@ class BladeMesh:
         h_range: tuple[float, float] | None = None,
         min_band_elements: int = 2,
         min_band_fraction: float | None = 1.0,
+        tip_cap: bool = True,
     ):
         if skin_reference not in ("oml", "mid"):
             raise ValueError("skin_reference must be 'oml' or 'mid'")
@@ -1123,6 +1124,7 @@ class BladeMesh:
         self.h_range = h_range
         self.min_band_elements = min_band_elements
         self.min_band_fraction = min_band_fraction
+        self.tip_cap = tip_cap
         self._numad_blade: Any = None
         self._numad_mesh: Any = None
 
@@ -1170,6 +1172,7 @@ class BladeMesh:
             "span_aspect": span_aspect,
             "min_band_elements": self.min_band_elements,
             "min_band_fraction": self.min_band_fraction,
+            "tip_cap": self.tip_cap,
         }
         if tuple(eta_bounds) != (0., 1.):
             kwargs["eta_bounds"] = tuple(eta_bounds)

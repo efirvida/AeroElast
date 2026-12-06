@@ -317,6 +317,7 @@ class BladeMeshParams:
     chord_divisions: Optional[int] = None
     span_aspect: Optional[float] = None
     skin_reference: str = "oml"  # "oml" | "mid"
+    tip_cap: bool = True  # close the open tip ring with shell elements (TipCapEls)
 
 
 @dataclass
@@ -329,6 +330,7 @@ class GmshBladeMeshParams:
     element_size: Optional[float] = None
     chord_divisions: Optional[int] = None
     skin_reference: str = "mid"  # "mid" | "oml"
+    tip_cap: bool = True  # close the open tip ring with shell elements (TipCapEls)
 
 
 @dataclass

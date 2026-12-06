@@ -172,6 +172,10 @@ The single failure in the broader test subset
 
 ### Deferred
 
+> Superseded 2026-12-03 by `odd/tasks/python-rust-boundary-refactor.md`. The list below is
+> stale: `solid.rs` was deleted with 3D solid support, `elements.rs` is now 1,030 lines, and
+> `mitc4.rs` grew to 10,635 lines (7,472 of them tests).
+
 - Split `elements.rs` into `elements_shell.rs` and `elements_solid.rs`
   (~1,412 lines is still too large for one file).
 - Next targets: `mitc4.rs` (2,837), `solid.rs` (1,715),
