@@ -38,6 +38,7 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
 - T10 | S8.2 S2 | worker | pending (L14) | CalculiX linear and NLGEOM on our shell model (same mesh, layup, clamp, min-norm channel a and full loads; parked and rotating with CENTRIF 7.56 rpm): tip flap/edge and twist r/R 0.6/0.8/0.95 by the production strip read; ccx nl - lin vs BeamDyn nl - lin, ccx lin vs our linear shell; element choice justified against the IEA-3.4 S8R through-thickness caveat
 - T11 | S8.3 | worker | pending (after T9, T10) | implement the nonlinear static solver for the rotating blade at rated, designed from T9/T10; acceptance against the T10 CalculiX nl and BeamDyn nl
 - T12 | S8.1 | worker | running (L17, L18) | tip-cap effect on the L16 localised TE mode: one src snapshot of origin/feat/gmsh-mesh-quality (95e9904b, L18), gmsh N8 parked channel a, tip_cap False vs True: linear field theta_max / location, K_T modes 5-8 at lambda 0 and the TL march limit, twist r/R 0.6/0.8/0.95 and tip flap; tip_cap False vs the L15/L16 numbers on our src as the equivalence check
+- T13 | S8.2 S5 | worker | pending (after T10, L21) | two-way FSI with CalculiX through preCICE (the compiled adapter on the system) as the structural participant on the T10 shell export, our BEM as the aerodynamic participant: rated steady, linear and NLGEOM structure, same loads and settings as T5; the nonlinear two-way expectation for T5/T11 and an independent check of our coupled loop
 ## Log
 
 - L1 (2026-12-04, user) "mientras espermaos vamos a planificar L5, porque one-way? tenemos alguna referencia one-way para comparar? me gustaria ir directo a two-way"
@@ -248,3 +249,10 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
   the nonlinear thread; rerun if T11 or the tip-cap integration changes src or mesh. (2) Suite setup error fixed
   (5633bb68, fixture Node(coords)); the full-suite record is re-derived at the end, once src is final, because
   check.sh tests the live tree. (3) The 11771736 registry edits were reverted (recorded with the setup error).
+- L20 (2026-12-05, user, verbatim) "el rotor inercial con el solver inercial fue deprecadp, solo tenemos fisica
+  corrotacional aceptablemente validada". Parent: LinearDynamicFSIRotorInertialSolver now emits a DeprecationWarning
+  naming the corotational solver; its two inertial-specific fallback tests removed (one hollow, revived by 5633bb68);
+  shared corotational helper tests kept (ccaea5b6, RED->GREEN, quick OK, native assess medium, review not due).
+- L21 (2026-12-05, user, verbatim) "otra recomendacion es que tambien puedes hacer FSI utilizando calculix precice que
+  ya esta compilado en alguna parte del sistema, para validar" and "te dejo a cargo ahora voy a salir". Parent: T13
+  opened, launched once T10 delivers the CalculiX shell export and its element choice.
