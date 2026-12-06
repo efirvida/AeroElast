@@ -15,7 +15,7 @@
 # Analysis: scripts/aeroenv.sh python tools/l5tw_t5_report.py ... (settled whole revolutions, flexible minus rigid, verdicts).
 set -uo pipefail
 cd /scratch/leahk/eduardo.donestevez/fem-shell-t5f   # the worktree (templates, aeroenv.sh); the code under test is $SNAP/src
-: "${CONE:=true}" "${OUT:=t5f}"   # CONE=false -> straight structure (T5e K_G-fix stability run, OUT=t5e)
+: "${CONE:=true}" "${OUT:=t5f}" "${PRECURVE:=true}"   # CONE=false -> straight structure (T5e K_G-fix stability run, OUT=t5e); PRECURVE=false -> T4 twin without the flap/precurve channel (L33)
 : "${SNAP:?set SNAP to the frozen src snapshot}" "${TAG:?set TAG}" "${N:?set N (chord divisions)}" "${WF:?set WF true|false}" "${MAXT:?set MAXT (s)}"
 REPO=$PWD
 if ls "$SNAP"/src/_aeroelast/*.so >/dev/null 2>&1; then :; elif [ -d "$SNAP/src/_aeroelast" ]; then
@@ -33,7 +33,10 @@ if [ "$CONE" = true ]; then
   sed -i 's|^\(  precone: -4.0.*\)$|\1\n  cone_structure: true             # S39: the participant mesh is coned about the hub, as the structure|' "$RUN/case/fluid.yaml"
   printf 'bem:\n  precone: -4.0\n  cone_structure: true\n  hub_radius: 3.97\n' >> "$RUN/case/solid.yaml"
 fi
-grep -n "write_vtu" "$RUN/case/fluid.yaml"
+if [ "$PRECURVE" = false ]; then
+  sed -i 's|^\(  deformed_precurve:\) true|\1 false|' "$RUN/case/fluid.yaml"
+fi
+grep -n "deformed_precurve\|write_vtu" "$RUN/case/fluid.yaml"
 grep -n "cone_structure" "$RUN/case/fluid.yaml" "$RUN/case/solid.yaml"
 sed -e "s|@MAXT@|$MAXT|g" tools/l5tw_t5_cases/precice-config.xml.in > "$RUN/case/precice-config.xml"
 
