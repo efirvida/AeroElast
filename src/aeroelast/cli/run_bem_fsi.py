@@ -52,6 +52,8 @@ The YAML file must contain at minimum::
     output:
       folder: "bem_fsi_results"
       log_interval: 10              # windows between diagnostic lines
+      write_vtu: true               # false: no per-window fields.vtu / bem_sections.vtu / results.pvd
+                                    # (bem_sectional.csv and bem_report.csv are always written)
 
 Notes
 -----

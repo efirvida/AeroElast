@@ -464,6 +464,10 @@ class BEMFSIParticipant:
         Directory for CSV diagnostics.
     log_interval : int
         How many time windows between diagnostic log lines.
+    write_vtu : bool
+        ``output.write_vtu``.  ``True`` (default) writes ``<t>/fields.vtu``, ``<t>/bem_sections.vtu`` and the
+        ``results.pvd`` entries every converged window; ``False`` skips those three and keeps
+        ``<t>/bem_sectional.csv`` and ``bem_report.csv``.  No computed number depends on it.
     """
 
     #: Set by the aerodynamic dispatcher (``build_aero_participant_from_config``)
@@ -479,6 +483,9 @@ class BEMFSIParticipant:
     #: Which weights the section rotation reads: ``SECTION_WEIGHTS_SKIN_ARC`` or the named fallback
     #: ``SECTION_WEIGHTS_EQUAL_NO_SKIN_EDGES`` (logged as a WARNING the first time it is used).
     section_weights_mode: str = SECTION_WEIGHTS_EQUAL_NO_SKIN_EDGES
+    #: ``output.write_vtu``: per-window ``fields.vtu`` / ``bem_sections.vtu`` / ``results.pvd`` (L30: a 6000-window run is
+    #: ~21 GB).  Class-level so that a participant built without ``__init__`` keeps the historical "write".
+    _write_vtu: bool = True
 
     def __init__(
         self,
@@ -498,6 +505,7 @@ class BEMFSIParticipant:
         omega_vertex: list[float] | None = None,
         element_properties: dict | None = None,
         theta_data: str = "Theta",
+        write_vtu: bool = True,
     ) -> None:
         self._mesh = mesh
         self._blade_aero = blade_aero
@@ -511,6 +519,7 @@ class BEMFSIParticipant:
         self._force_data = force_data
         self._output_folder = Path(output_folder)
         self._log_interval = log_interval
+        self._write_vtu = bool(write_vtu)
 
         # omega preCICE read config (optional)
         self._omega_mesh: str | None = omega_mesh
@@ -1438,19 +1447,22 @@ class BEMFSIParticipant:
         Structure mirrors the solid solver::
 
             {output_folder}/
-              results.pvd               ← PVD time collection for fields.vtu
+              results.pvd               ← PVD time collection for fields.vtu   (write_vtu only)
               bem_report.csv            ← one row per window (global loads)
               {time}/
-                fields.vtu              ← surface mesh: Force + Displacement
-                bem_sections.vtu        ← strip centroids: BEM spanwise data
+                fields.vtu              ← surface mesh: Force + Displacement   (write_vtu only)
+                bem_sections.vtu        ← strip centroids: BEM spanwise data   (write_vtu only)
                 bem_sectional.csv       ← sectional loads table
+
+        ``output.write_vtu: false`` skips the three VTU/PVD products; both CSVs are always written.
         """
         time_str = f"{time:.6g}"
         ts_dir = self._output_folder / time_str
         ts_dir.mkdir(parents=True, exist_ok=True)
 
-        self._write_fields_vtu(forces, displacements, ts_dir, time_str, time)
-        self._write_sections_vtu(bem_result, ts_dir)
+        if self._write_vtu:
+            self._write_fields_vtu(forces, displacements, ts_dir, time_str, time)
+            self._write_sections_vtu(bem_result, ts_dir)
         self._write_sectional_csv(bem_result, ts_dir)
         self._append_global_csv(bem_result, forces, displacements, step, time, time_str)
 
@@ -1819,6 +1831,10 @@ def build_from_config(
         viterna_confidence_threshold=float(bem_cfg.get("viterna_confidence_threshold", 0.5)),
     )
 
+    write_vtu = output_cfg.get("write_vtu", True)
+    if not isinstance(write_vtu, bool):
+        raise ValueError(f"output.write_vtu must be a boolean (true|false), got {write_vtu!r}")
+
     return BEMFSIParticipant(
         mesh=mesh,
         blade_aero=blade_aero,
@@ -1836,4 +1852,5 @@ def build_from_config(
         omega_vertex=omega_vertex,
         element_properties=element_properties,
         theta_data=theta_data,
+        write_vtu=write_vtu,
     )
