@@ -456,3 +456,12 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
   Rebuilt the shared venv .so with 589508f9 (maturin develop --release). Full suite resubmitted: 11774325 at
   31952876. Worker (worktree ../fem-shell-t5f, so the suite's live tree stays untouched): make the documented output
   switch control the per-window fields (RED-first), then relaunch T5f N20/N30 and the T5e fixed N30 with it off.
+- L31 (2026-12-06, worker in worktree ../fem-shell-t5f + parent). Fix 16fd284e (worktree, detached on a4263fb9; to be
+  cherry-picked after suite 11774325): BEMFSIParticipant honours output.write_vtu (bool-checked in build_from_config;
+  off skips fields.vtu, bem_sections.vtu, results.pvd; bem_sectional.csv and bem_report.csv always written; default
+  write); tests/software/test_fsi_output_switch.py RED 11 failed -> GREEN 14; ring rotation/skin-weight tests pass.
+  Snapshot $SCRATCH/tmp/l5_t5f/snap = git archive a4263fb9 src + the fix + the snap_fix .so (K_G fix; step-1
+  def_ratio 1.3465e-5 confirms it). Submitted with write_vtu false: T5f coned N20 11774343, coned N30 11774344, T5e
+  straight fixed N30 11774345 (sequana_cpu, --ntasks 8); N20 per-window dirs 141 KB. Parent cancelled the control
+  11774072 (K_G at X0, still writing per-window VTU, 3.9 GB): the fixed N30 rerun tests the stability directly and
+  the shared quota (1.919 of 2 TB) protects the L5 runs first.
