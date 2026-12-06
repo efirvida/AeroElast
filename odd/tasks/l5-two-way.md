@@ -36,11 +36,11 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
 - T8 | S2 S5 | worker | measured at N8 (L13), TL path not usable as is; use vs declare: user decision pending | geometric nonlinearity: can the existing nonlinear (corotational) static solver run the rotating blade (K_G, K_SP / centrifugal, follower or fixed aero loads) under the L5 rated load; its twist and flap vs BeamDyn nl; then use it or declare with sensitivity
 - T9 | S8.1 S2 | worker | done (L15, L16) | short diagnostic cycle on the T8 TL path, same mesh as T8: K_T(0) vs the production linear K (parked) and the TL centrifugal state K_T(u0) vs production K + K_G + K_SP (rot), compared by response (tip flap/edge, twist r/R 0.6/0.8/0.95, channel a); NL(0.01) with a tight Newton tolerance; the lambda 0.05 failure (root node z -0.01: BC/load placement); verdict: is the TL path the same model as production in the linear limit, and why it stops
 - T10 | S8.2 S2 | worker | done partial (L22): linear N8+N20; NLGEOM only on a uniform-thickness proxy | CalculiX linear and NLGEOM on our shell model (same mesh, layup, clamp, min-norm channel a and full loads; parked and rotating with CENTRIF 7.56 rpm): tip flap/edge and twist r/R 0.6/0.8/0.95 by the production strip read; ccx nl - lin vs BeamDyn nl - lin, ccx lin vs our linear shell; element choice justified against the IEA-3.4 S8R through-thickness caveat
-- T11 | S8.3 | worker | pending (after T9, T10) | implement the nonlinear static solver for the rotating blade at rated, designed from T9/T10; acceptance against the T10 CalculiX nl and BeamDyn nl
+- T11 | S8.3 | parent | decided (L25): no TL defect to fix; L5 declares geometric nonlinearity with the BeamDyn nl - lin sensitivity; real-model rated nonlinear solve is future work (TE panel modelling) | implement the nonlinear static solver for the rotating blade at rated, designed from T9/T10; acceptance against the T10 CalculiX nl and BeamDyn nl
 - T12 | S8.1 | worker | running (L17, L18) | tip-cap effect on the L16 localised TE mode: one src snapshot of origin/feat/gmsh-mesh-quality (95e9904b, L18), gmsh N8 parked channel a, tip_cap False vs True: linear field theta_max / location, K_T modes 5-8 at lambda 0 and the TL march limit, twist r/R 0.6/0.8/0.95 and tip flap; tip_cap False vs the L15/L16 numbers on our src as the equivalence check
 - T13 | S8.2 S5 | worker | deferred (L22): ccx NLGEOM fails on the real layup, ccx rotating twist disagrees with shell and BeamDyn | two-way FSI with CalculiX through preCICE (the compiled adapter on the system) as the structural participant on the T10 shell export, our BEM as the aerodynamic participant: rated steady, linear and NLGEOM structure, same loads and settings as T5; the nonlinear two-way expectation for T5/T11 and an independent check of our coupled loop
 - T11a | S8.1 S8.3 | worker | done N8 + N15/N20 refinement (L23, L24) | verify our TL static path against ccx NLGEOM on the T10 uniform-thickness isotropic proxy (same mesh N8, same loads, parked, lambda to 1): linear and nl - lin tip flap/edge and twist; then the same proxy rotating if ccx converges; decides whether the real-model failure (L13-L16) is our implementation or the thin-panel model
-- T11c | S8.1 S8.3 | worker | pending (L24) | arbitrate ours vs ccx nonlinear on benchmarks with a published reference: the Sze et al. 2004 cantilever strip under end shear (and one more Sze case with twist if available), our TL static path and ccx S8R NLGEOM vs the tabulated load-deflection; plus the state of the documented-red UL-elastica case; verdict: which code reproduces the reference, and the TL accuracy as a function of rotation
+- T11c | S8.1 S8.3 | worker | done (L25) | arbitrate ours vs ccx nonlinear on benchmarks with a published reference: the Sze et al. 2004 cantilever strip under end shear (and one more Sze case with twist if available), our TL static path and ccx S8R NLGEOM vs the tabulated load-deflection; plus the state of the documented-red UL-elastica case; verdict: which code reproduces the reference, and the TL accuracy as a function of rotation
 ## Log
 
 - L1 (2026-12-04, user) "mientras espermaos vamos a planificar L5, porque one-way? tenemos alguna referencia one-way para comparar? me gustaria ir directo a two-way"
@@ -322,3 +322,29 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
     Which code is right is not established: needs a published reference.
   Parent: T11c opened (Sze 2004 benchmarks with tabulated references, ours and ccx; link to the documented-red
   UL-elastica accuracy case of AGENTS Suite state, which already flags TL/UL accuracy as open).
+- L25 (2026-12-06, T11c, worker; tools/l5tw_t11c_{core,run,annulus,tube,report}.py, 13 tests written after the code;
+  logs/l5_twoway/t11c/tables.md; SLURM 11773947 annulus TIMEOUT (40x4, 80x8 saved), 11773966 cancelled, 11773971 tube).
+  * Sze 2004 strip under end shear (L 10, b 1, h 0.1, E 1.2e6, nu 0 = elastica; exact reference by shooting, equal to
+    Bisshopp-Drucker at alpha 1, 2 to 6e-6, tests/support/strip_cantilever.py:ELASTICA). Errors w/L, u/L %: ours
+    (StaticNonlinearSolver, scheme newton = the assemble_fint/assemble_kt TL pair) nx 8 / 32 / 128 at alpha 4 (tip
+    1.12 rad) +0.28/-0.42, +0.03/-0.04, +0.01/-0.02; ccx S8R NLGEOM -0.21/+0.31, +0.01/-0.01, +0.01/-0.02; at nx >= 16
+    both within 0.1 % up to 1.12 rad, coarse error shrinks ~4x per doubling; rotation DOF tracks the exact tip slope to
+    0.04 %. OUR TL PATH IS VERIFIED against an exact large-rotation reference; no error growth past 0.1-0.2 rad.
+  * Slit annular plate (code vs code, no table): ours - ccx wA at P 0.8 -2.81 % (40x4) -> -0.93 % (80x8), ccx
+    converged (17.498 / 17.497 at 80x8 / 160x16), ours rising towards it. Thin tube (ovalisation): nonlinear part of
+    ours/ccx +0.11 / -0.15 pp. Side observation (not saved): linear MITC4 on a faceted L=100 tube with element aspect
+    >= 5 was 11-32 % soft vs ccx 0.1 % (watch item for meshes with high aspect; the blade N20 linear matches ccx to
+    0.02 %, L22).
+  * tests/validation/element/test_static_nonlinear_ul_elastica.py passes (4 passed with the Newton elastica file,
+    48 s): the "UL-elastica documented red" of AGENTS.md is stale (the default scheme is TL Newton since 2026-10-14);
+    the full-suite --record re-derives the registry.
+  * Robustness (not accuracy): full Newton without line search, step halving only (static_nonlinear.py:250-293); on
+    the annulus the first steps blew up to |R| 1e25-1e31 before halving recovered.
+  * L24 gap reading: our proxy flap increment is 1.23x ccx, and BeamDyn's real-blade increment (-0.826 m) is also
+    1.23x the ccx proxy (-0.672 m): ours sits with beam theory, ccx's expanded-shell proxy is the outlier (hint only,
+    BeamDyn is the real section). Cause of the ccx proxy difference not isolated.
+  Parent decision T11 (user mandate L19): no TL defect found -> no solver correction. For L5 the geometric
+  nonlinearity is DECLARED as a sensitivity: BeamDyn nl - lin on N20 loads, channel a, rotating: tip flap -0.826 m,
+  twist at 0.95 R -0.794 deg (L24/L11), supported by our verified TL on the proxy. The real-blade rated nonlinear solve
+  stays blocked by the thin outboard TE panel response under distributed nodal loads (L16): a load-introduction /
+  panel-modelling question, recorded as future work with the nonlinear dynamic solver (thesis plan L14).
