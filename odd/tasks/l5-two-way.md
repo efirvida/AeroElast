@@ -39,7 +39,7 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
 - T11 | S8.3 | worker | pending (after T9, T10) | implement the nonlinear static solver for the rotating blade at rated, designed from T9/T10; acceptance against the T10 CalculiX nl and BeamDyn nl
 - T12 | S8.1 | worker | running (L17, L18) | tip-cap effect on the L16 localised TE mode: one src snapshot of origin/feat/gmsh-mesh-quality (95e9904b, L18), gmsh N8 parked channel a, tip_cap False vs True: linear field theta_max / location, K_T modes 5-8 at lambda 0 and the TL march limit, twist r/R 0.6/0.8/0.95 and tip flap; tip_cap False vs the L15/L16 numbers on our src as the equivalence check
 - T13 | S8.2 S5 | worker | deferred (L22): ccx NLGEOM fails on the real layup, ccx rotating twist disagrees with shell and BeamDyn | two-way FSI with CalculiX through preCICE (the compiled adapter on the system) as the structural participant on the T10 shell export, our BEM as the aerodynamic participant: rated steady, linear and NLGEOM structure, same loads and settings as T5; the nonlinear two-way expectation for T5/T11 and an independent check of our coupled loop
-- T11a | S8.1 S8.3 | worker | pending (L22) | verify our TL static path against ccx NLGEOM on the T10 uniform-thickness isotropic proxy (same mesh N8, same loads, parked, lambda to 1): linear and nl - lin tip flap/edge and twist; then the same proxy rotating if ccx converges; decides whether the real-model failure (L13-L16) is our implementation or the thin-panel model
+- T11a | S8.1 S8.3 | worker | done N8 (L23); N20 refinement running (T11b) | verify our TL static path against ccx NLGEOM on the T10 uniform-thickness isotropic proxy (same mesh N8, same loads, parked, lambda to 1): linear and nl - lin tip flap/edge and twist; then the same proxy rotating if ccx converges; decides whether the real-model failure (L13-L16) is our implementation or the thin-panel model
 ## Log
 
 - L1 (2026-12-04, user) "mientras espermaos vamos a planificar L5, porque one-way? tenemos alguna referencia one-way para comparar? me gustaria ir directo a two-way"
@@ -283,3 +283,26 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
   our TL path on the SAME proxy vs ccx NLGEOM (T11a): if it matches, our TL implementation is verified and the real-model
   failure belongs to the thin outboard TE panels under nodal loads (L16); if not, the defect is ours. (2) T13 deferred:
   ccx-preCICE two-way could only run a linear ccx, whose rotating twist disagrees with both shell and BeamDyn.
+- L23 (2026-12-05, T11a, worker; proxy N8 (cache 0ab9c58d) E 6.0370e10 Pa, t 0.05 m, nu 0.3, rho 1900, one-ply
+  isotropic laminate through the production composite route; ccx decks regenerated with the T10 code (parked T10
+  numbers reproduced exactly); tools/l5tw_t11a_{core,setup,ours,ccx,report}.py, 20 tests written after the code;
+  logs/l5_twoway/t11a/tables.md; SLURM 11773837 ours 29 min, 11773846 ccx rotating 12 min).
+  * Linear parked, ours - ccx S8R: tip flap -3.93 %, edge -1.81 %, twist -0.016 / -0.019 / -0.018 deg (vs +0.17 % on
+    the real composite N8: a proxy-specific gap, cause not isolated).
+  * Our TL march reaches lambda 1 (and 1.04) in 10 steps, 0 halvings, 3-7 Newton its: NO barrier at 0.049 on a
+    uniform shell. The real-model barrier (L13-L16) is therefore not a defect of the TL code path; it belongs to the
+    real model's thin outboard TE panels under the distributed nodal load.
+  * nl - lin per unit load, ours/ccx at lambda 1 (A same E; B E scaled so the linear flaps match): tip flap D_ccx
+    -0.672 m, ratio 1.22 (A) / 1.38 (B) (1.26 / 1.44 at 0.5); edge 1.01 / 1.12; twist 0.6/0.8/0.95 (D_ccx +0.006 /
+    +0.025 / +0.055 deg) 1.22 / 0.78 / 0.80 (A). Field L2 distance 3.5 -> 4.3 % (A), 0.80 -> 1.05 % (B); work gap (B)
+    +0.94 -> -0.03 %, nonlinear work reduction 4.7 % ours vs 3.8 % ccx. Rule declared before reading (floor = linear
+    gap, band max(floor, 5 % |D_ccx|)): A 20/20 only because the flap floor 0.73 m exceeds the effect; B fails flap at
+    every lambda (7.6-31x). Our geometric flap softening is 22-38 % larger than ccx's; which is closer is NOT
+    established (MITC4 TL with its director update vs S8R expanded C3D20R; N8 is coarse for both).
+  * Rotating proxy (one attempt): ours converges to lambda 1 (centrifugal 8 its, 5 steps, 0 halvings); centrifugal tip
+    flap 1.766 vs ccx NLGEOM 1.816 m (-2.7 %); at lambda 0.01 flap -2.2 %, edge -0.9 %, twist -4..-7 %; increment
+    q(1) - q(0.01) flap -0.205 vs -0.182 (+12 %), edge +1.4 %. Production K+K_G+K_SP and the TL tangent agree on the
+    proxy (0.1 % flap, 1 % twist): the T9 real-model rotating twist under-delivery does not appear on a uniform shell.
+    ccx linear perturbation (7.45 m) is its own outlier vs its NLGEOM (10.90 m): ccx limitation.
+  Parent decision: refine before closing (AGENTS rule 3): T11b = the same proxy at N20, ours and ccx, parked to lambda
+  1 (and the linear gap), so the 22-38 % flap-softening difference is either a coarse-mesh effect or a finding.

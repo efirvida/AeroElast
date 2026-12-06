@@ -1,0 +1,26 @@
+#!/bin/bash
+#SBATCH --export=ALL
+#SBATCH --ntasks=8
+#SBATCH --output=logs/l5_twoway/t11a/t11a-%x-%j.out
+# L5 two-way T11a (odd/tasks/l5-two-way.md S8 S2): OUR total-Lagrangian static path (assemble_fint / assemble_kt Newton, T8 code, T9 sub-stepping) on the T10 uniform-thickness
+# isotropic proxy, N8: linear, TL march to lambda 1, rotating; tools/l5tw_t11a_ours.py.  Frozen source: git archive HEAD src/aeroelast (no _aeroelast shim: the venv extension is used).
+# usage (repo root, after `mkdir -p logs/l5_twoway/t11a/run`):
+#   sbatch --partition=sequana_cpu --time=02:00:00 --job-name=t11aours --export=ALL,KIND=lam,STATES="parked rot",TAG=_lam scripts/slurm/l5_t11a_ours.sbatch
+set -u
+cd /scratch/leahk/eduardo.donestevez/fem-shell
+N=${N:-8}; KIND=${KIND:-lam}; STATES=${STATES:-parked rot}
+SNAP=${SNAP:-$SCRATCH/tmp/l5_t11a/snapshot/aeroelast_6a5a00e7}
+export TMPDIR=$SCRATCH/tmp/l5_t11a/job-${SLURM_JOB_ID:-login$$}; mkdir -p "$TMPDIR"
+if [ ! -d "$SNAP/src/aeroelast" ] || [ -d "$SNAP/src/_aeroelast" ]; then echo "bad snapshot $SNAP (needs src/aeroelast, no src/_aeroelast shim)"; exit 2; fi
+export PYTHONPATH=$SNAP/src:$PWD
+export V2_BLADE_MESHER=gmsh
+export IEA15_DECK_DIR="$PWD/tests/IEA15MW/validation papers/github-IEA-15-240-RWT/OpenFAST/IEA-15-240-RWT"
+out=logs/l5_twoway/t11a/run
+mkdir -p "$out"
+echo "job ${SLURM_JOB_ID:-login} N=$N kind=$KIND states=[$STATES] snapshot $SNAP nodes=${SLURM_JOB_NUM_NODES:-?} nproc=$(nproc) extra=[${EXTRA:-}] start $(date -Is)"
+scripts/aeroenv.sh python -c "import aeroelast; print('aeroelast from', aeroelast.__file__)"
+scripts/aeroenv.sh python -u tools/l5tw_t11a_ours.py "$N" "$out/t11a_ours_N${N}${TAG:-}.json" --t10-json logs/l5_twoway/t10/run/t10_N8.json --kind "$KIND" --states $STATES ${EXTRA:-} 2>&1 \
+  | grep --line-buffered -v "^\s*$" | grep --line-buffered -v -i "openib\|mlx5\|cables\|subnet\|Local \|^---\|not what you wanted\|ignored for this job\|them)\.\|but there are no active" \
+  > "$out/t11a_ours_N${N}${TAG:-}.log"
+tail -n 40 "$out/t11a_ours_N${N}${TAG:-}.log"
+echo "end $(date -Is)"
