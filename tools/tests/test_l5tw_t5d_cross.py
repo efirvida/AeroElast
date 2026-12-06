@@ -42,3 +42,36 @@ def test_bd_total_rescales_a_small_load_run_to_full_load_and_is_exact_for_a_line
     assert tot["root"] == {"RootMyr": 3.0}
     same = X.bd_total(base, {"z": z, "td": base["td"] + delta, "twist_deg": -0.1 * z, "root": {}}, 1.0)
     assert same["td"] == pytest.approx(base["td"] + delta)
+
+
+def test_shell_reads_runs_the_production_twist_on_the_participant_frame_displacement_when_given():
+    """A coned mesh: the common reads use the blade-frame displacement, the production strip read the participant's (rotor-frame) one (``U_prod``)."""
+    zs = np.linspace(0.0, 117.0, 40)
+    n_ring = 30  # slab_groups needs >= 24 nodes per 0.5 m slab
+    ph = 2 * np.pi * np.arange(n_ring) / n_ring
+    X = np.array([[0.5 * np.cos(p), 0.3 * np.sin(p), z + 0.05 * (i % 3)] for z in zs for i, p in enumerate(ph)])  # a non-planar ring per slab (rank 6)
+    ring_of = [np.arange(k * n_ring, (k + 1) * n_ring) for k in range(len(zs))]
+
+    class Prod:
+        _ref_coords = X
+        _strip_ring_indices = ring_of
+
+        @staticmethod
+        def _section_rotation(U, ring):
+            return float(np.radians(U[ring, 0].mean()))  # the stub 'rotation' is the ring's mean x displacement in degrees
+
+    kp = np.column_stack([np.zeros(10), np.zeros(10), np.linspace(0.0, 117.0, 10)])
+    U_blade = np.zeros_like(X)
+    U_rotor = np.zeros_like(X)
+    U_rotor[:, 0] = 2.0
+    idx = np.arange(len(X))
+    base = X.copy()
+    r0 = X5_shell_reads(Prod, idx, base, U_blade, kp, np.zeros_like(X))
+    r1 = X5_shell_reads(Prod, idx, base, U_blade, kp, np.zeros_like(X), U_prod=U_rotor)
+    assert all(v == pytest.approx(0.0) for v in r0["production_twist"].values())  # default: same array as the common reads
+    assert all(v == pytest.approx(2.0) for v in r1["production_twist"].values())
+    assert r0["tip_flap"] == pytest.approx(r1["tip_flap"])  # the common reads never see U_prod
+
+
+def X5_shell_reads(prod, idx, X_blade, U_blade, kp, f3, **kw):  # noqa: N802
+    return X.shell_reads(prod, idx, X_blade, U_blade, kp, f3, "t", **kw)

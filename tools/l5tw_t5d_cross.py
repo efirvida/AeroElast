@@ -96,7 +96,7 @@ def rotating_system(asm, mesh, bp):
     return K, free, f
 
 
-def shell_reads(prod, idx, X_blade, U_blade, kp_bd, f3, tag):
+def shell_reads(prod, idx, X_blade, U_blade, kp_bd, f3, tag, U_prod=None):
     """Common-definition reads of a displacement field (blade frame, full mesh): axis flap/edge profile and rigid-slab twist, production twist, W."""
     sup = np.zeros(len(X_blade), bool)
     sup[idx] = True
@@ -104,7 +104,7 @@ def shell_reads(prod, idx, X_blade, U_blade, kp_bd, f3, tag):
 
     pr = ours_profiles(X_blade[sup], U_blade[sup], kp_bd)
     out = summarize_profile(pr["z"], pr["flap"], pr["edge"], pr["rot_deg"])
-    Uc = U_blade[idx]
+    Uc = (U_blade if U_prod is None else U_prod)[idx]  # the production read runs in the participant's own frame (rotor frame of a coned mesh)
     zr = np.array([float(prod._ref_coords[np.asarray(rg), 2].mean()) for rg in prod._strip_ring_indices])
     th = np.full(len(zr), np.nan)
     for k, ring in enumerate(prod._strip_ring_indices):
