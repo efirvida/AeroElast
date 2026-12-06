@@ -45,7 +45,7 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
 - T5e | S6 | worker | done (L28, L32): fix 589508f9; fixed straight N30 11774345 stable to 60 s (diverged before the fix) | N30 two-way divergence after the late K_G(u) rebuild (rotor_fsi.rs:575-584): root cause, RED-first fix, rebuild, rerun N30 (and N20 if the fix can change it), mesh band
 - T5f | S5 S6 | worker | done (L32, f63cf1e1): integral means PASS; flex-rigid deltas, tip flap/edge, twist RED; N20-N30 converged except twist 0.8 R and the rigid-slab read | the L5 two-way measurement as it should have been: bem.cone_structure true (l3-v2-closure S39/T60-T61) + the K_G revolution-mean fix (589508f9), N20 and N30, rigid twin; T5 table, verdicts, mesh band; supersedes L27
 - T4b | S4 S5 | parent | running SLURM 11774926 | the T5f coned N20 two-way twin with deformed_precurve false (T5f has it true): the flap/precurve channel effect on means, flex-minus-rigid deltas, tip flap/edge and twist in the coned two-way, vs OpenFAST with/without the channel (L4)
-- T14 | S5 S2 | worker | done (L34, f42157ec): torsion 9 %, shear-centre/bend-twist pair 96 %; shell sign supported by the l3-v2 CalculiX solid, magnitude not arbitrated | twist r/R 0.6 gap (coned N20, rigid-slab read -0.483 deg: BeamDyn nonlinearity 51 %, linear structure 47 %, L32): split the linear-structure part into torsional stiffness (shell equivalent GJ vs SONATA K44, S-7), bend-twist coupling (SONATA 6x6 off-diagonals zeroed vs full) and the axis about which the moment is introduced/read, under the same T5f mean loads; nonlinear part left to the T8 solver
+- T14 | S5 S2 | worker | done (L34, f42157ec): torsion 9 %, shear-centre/bend-twist pair 96 %; l3-v2 solid estimated ~70 % toward the shell (not measured at z 30-69) | twist r/R 0.6 gap (coned N20, rigid-slab read -0.483 deg: BeamDyn nonlinearity 51 %, linear structure 47 %, L32): split the linear-structure part into torsional stiffness (shell equivalent GJ vs SONATA K44, S-7), bend-twist coupling (SONATA 6x6 off-diagonals zeroed vs full) and the axis about which the moment is introduced/read, under the same T5f mean loads; nonlinear part left to the T8 solver
 ## Log
 
 - L1 (2026-12-04, user) "mientras espermaos vamos a planificar L5, porque one-way? tenemos alguna referencia one-way para comparar? me gustaria ir directo a two-way"
@@ -517,9 +517,11 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
   * The gap is the shear-centre (elastic-axis) offset: SONATA K36/K46/K56 are exactly zero (null), K16/K26 (shear-
     twist coupling, i.e. shear-centre offset) moves BeamDyn by -0.330 deg, the shell shows ~27 % of it; BeamDyn with
     K16/K26 scaled to the shell's fraction closes 93-95 % of the gap. Frames/signs checked (Mz test 1.0, edge test 1.09).
-  * Arbitration: the independent l3-v2 CalculiX solid (L117/L118/L120) gives shear-centre shift +0.083 at z 70 vs
-    SONATA +0.086 and shell -0.009 and carries a taper term a prismatic 6x6 cannot (slope ~0.74 of the shell's): the
-    shell's smaller twist has the right sign, its magnitude is not arbitrated (shell uncertainty ~0.1 deg at 0.6 R;
-    solid windows z 71-81, not 30-69).
+  * Arbitration (corrected by the worker on the parent's challenge): l3-v2 D_F = -phi_F'/phi_M' (m). The solid's
+    +0.083 at z 70 (= SONATA +0.086) is the lever-0 near-prismatic value; the shell's -0.009 includes taper, so they
+    are not like-for-like. L120 true loft, z 71-81, D_F = a + b*lever: solid a +0.125..+0.130, b -0.0028..-0.0030;
+    shell a +0.165..+0.174, b -0.0037..-0.0041. The taper term (negative) is absent from a prismatic 6x6. Estimate:
+    the solid sits ~70 % of the way from SONATA to the shell (slope ratio 0.74, mean outboard flap lever ~23 m at
+    0.6 R), i.e. ~0.17 of the -0.23 deg on the shell's side. Not measured: the solid under T5f loads, z 30-69.
   Parent: the 0.6 R twist gap = BeamDyn geometric nonlinearity (51 %, T8) + shell-vs-SONATA shear-centre position
   (47 %, model form; the beam reference is not an arbiter here). T6 can declare it with these two numbers.
