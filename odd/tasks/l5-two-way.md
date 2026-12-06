@@ -46,6 +46,7 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
 - T5f | S5 S6 | worker | done (L32, f63cf1e1): integral means PASS; flex-rigid deltas, tip flap/edge, twist RED; N20-N30 converged except twist 0.8 R and the rigid-slab read | the L5 two-way measurement as it should have been: bem.cone_structure true (l3-v2-closure S39/T60-T61) + the K_G revolution-mean fix (589508f9), N20 and N30, rigid twin; T5 table, verdicts, mesh band; supersedes L27
 - T4b | S4 S5 | parent | running SLURM 11774926 | the T5f coned N20 two-way twin with deformed_precurve false (T5f has it true): the flap/precurve channel effect on means, flex-minus-rigid deltas, tip flap/edge and twist in the coned two-way, vs OpenFAST with/without the channel (L4)
 - T14 | S5 S2 | worker | done (L34, f42157ec): torsion 9 %, shear-centre/bend-twist pair 96 %; l3-v2 solid estimated ~70 % toward the shell (not measured at z 30-69) | twist r/R 0.6 gap (coned N20, rigid-slab read -0.483 deg: BeamDyn nonlinearity 51 %, linear structure 47 %, L32): split the linear-structure part into torsional stiffness (shell equivalent GJ vs SONATA K44, S-7), bend-twist coupling (SONATA 6x6 off-diagonals zeroed vs full) and the axis about which the moment is introduced/read, under the same T5f mean loads; nonlinear part left to the T8 solver
+- T15 | S5 S6 | worker | pending (L35) | re-measure on the merged gmsh-mesh-quality mesh (5bf56275: tip_cap default True, web-aware inset, final quality gate): quality gate at N20/N30, the T5f coned two-way N20 + N30 and its cross-application, the full suite --record; old-vs-new mesh delta per T5f quantity; confirm whether the v2 test path (generate_mesh_gmsh, L3 anchors) is untouched
 ## Log
 
 - L1 (2026-12-04, user) "mientras espermaos vamos a planificar L5, porque one-way? tenemos alguna referencia one-way para comparar? me gustaria ir directo a two-way"
@@ -525,3 +526,13 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
     0.6 R), i.e. ~0.17 of the -0.23 deg on the shell's side. Not measured: the solid under T5f loads, z 30-69.
   Parent: the 0.6 R twist gap = BeamDyn geometric nonlinearity (51 %, T8) + shell-vs-SONATA shear-centre position
   (47 %, model form; the beam reference is not an arbiter here). T6 can declare it with these two numbers.
+- L35 (2026-12-06, user, verbatim) "mientras esperamos podemos incluir el origin/feat/gmsh-mesh-quality y mandar a remedir
+  todo. para no estar parado mientras esperamos resultados." Parent: merged 5bf56275 (no conflicts; branch tip
+  95e9904b); its generator-contract test failed on the branch itself (synthetic patch has no tip ring under the new
+  default tip cap) -> fixture opts out, d36c8713; check quick OK on the merge. Incident: a stray
+  `git checkout <branch> --` detached HEAD onto 95e9904b; the fixture commit was made there and re-applied on
+  feat/windio2-support (no work lost; the running T4b uses its own snapshot). The merge touches only
+  core/mesh/gmsh_blade.py (GmshBladeMesh: config/FSI path), not gmsh_skin.generate_mesh_gmsh (tests/support/v2_blade.py,
+  the L3 anchors): the L3 anchor meshes should be unchanged (to confirm), the L5 runs (GmshBladeMesh) change -> T15.
+  User also (verbatim) "me preocupa porque el solver no lineal no pasa, tienes alguna teoria? hay que remedirlo,
+  debuguearlo y corregirlo" -> T8 opens its own feature document.
