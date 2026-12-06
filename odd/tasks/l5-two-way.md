@@ -45,7 +45,7 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
 - T5e | S6 | worker | done (L28, L32): fix 589508f9; fixed straight N30 11774345 stable to 60 s (diverged before the fix) | N30 two-way divergence after the late K_G(u) rebuild (rotor_fsi.rs:575-584): root cause, RED-first fix, rebuild, rerun N30 (and N20 if the fix can change it), mesh band
 - T5f | S5 S6 | worker | done (L32, f63cf1e1): integral means PASS; flex-rigid deltas, tip flap/edge, twist RED; N20-N30 converged except twist 0.8 R and the rigid-slab read | the L5 two-way measurement as it should have been: bem.cone_structure true (l3-v2-closure S39/T60-T61) + the K_G revolution-mean fix (589508f9), N20 and N30, rigid twin; T5 table, verdicts, mesh band; supersedes L27
 - T4b | S4 S5 | parent | running SLURM 11774926 | the T5f coned N20 two-way twin with deformed_precurve false (T5f has it true): the flap/precurve channel effect on means, flex-minus-rigid deltas, tip flap/edge and twist in the coned two-way, vs OpenFAST with/without the channel (L4)
-- T14 | S5 S2 | worker | pending | twist r/R 0.6 gap (coned N20, rigid-slab read -0.483 deg: BeamDyn nonlinearity 51 %, linear structure 47 %, L32): split the linear-structure part into torsional stiffness (shell equivalent GJ vs SONATA K44, S-7), bend-twist coupling (SONATA 6x6 off-diagonals zeroed vs full) and the axis about which the moment is introduced/read, under the same T5f mean loads; nonlinear part left to the T8 solver
+- T14 | S5 S2 | worker | done (L34, f42157ec): torsion 9 %, shear-centre/bend-twist pair 96 %; shell sign supported by the l3-v2 CalculiX solid, magnitude not arbitrated | twist r/R 0.6 gap (coned N20, rigid-slab read -0.483 deg: BeamDyn nonlinearity 51 %, linear structure 47 %, L32): split the linear-structure part into torsional stiffness (shell equivalent GJ vs SONATA K44, S-7), bend-twist coupling (SONATA 6x6 off-diagonals zeroed vs full) and the axis about which the moment is introduced/read, under the same T5f mean loads; nonlinear part left to the T8 solver
 ## Log
 
 - L1 (2026-12-04, user) "mientras espermaos vamos a planificar L5, porque one-way? tenemos alguna referencia one-way para comparar? me gustaria ir directo a two-way"
@@ -503,3 +503,23 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
   The 0.6 R twist gap is half BeamDyn geometric nonlinearity (L32 chain), which only the T8 solver can close, and half
   linear structure (T14). T8 opens its own feature document in a new session (multi-session, design open: TL march
   barrier at lambda 0.04-0.05 on the localised TE-panel mode, L13-L16, L26; TL verified vs ccx and Sze, L23-L25).
+- L34 (2026-12-06, T14, worker; f42157ec tools/l5tw_t14_{core,run,report,closure}.py, 32 tests written after the code;
+  SLURM 11774941 N20 694 s, 11774962 N30 1422 s; logs/l5_twoway/t14/report.md). Linear-structure part of the 0.6 R
+  twist gap (BeamDyn SONATA lin - shell lin, same T5f mean loads, coned), loads split into section-resultant states
+  (torque about the tangent, bending, shear) that add exactly; N20 reproduces the T5f cross-application to 4 decimals.
+  Rigid-slab read N20 / N30: gap -0.228 / -0.230 deg; (a) torsional stiffness -0.021 / -0.024 (9 / 10 %); shear
+  state + bend-twist pair -0.218 / -0.217 (96 / 94 %), the pair converged but its split is not (each part moves
+  +-0.075 deg N20-N30, a cancelling root-region step at z 15-30); load introduction (min-norm vs production) 0.000;
+  preload +0.006, BeamDyn superposition closure +0.005. Production read: gap -0.262, torsion -0.009, pair -0.263.
+  ~80 % of the gap builds between z 30 m and 0.6 R.
+  * Torsion is a tie: shell GJ / SONATA K66 0.98-1.06, shell / Bredt (independent thin wall from the yaml) 0.98-1.02
+    at z 41-70; uniform tip torque BD/shell 0.99.
+  * The gap is the shear-centre (elastic-axis) offset: SONATA K36/K46/K56 are exactly zero (null), K16/K26 (shear-
+    twist coupling, i.e. shear-centre offset) moves BeamDyn by -0.330 deg, the shell shows ~27 % of it; BeamDyn with
+    K16/K26 scaled to the shell's fraction closes 93-95 % of the gap. Frames/signs checked (Mz test 1.0, edge test 1.09).
+  * Arbitration: the independent l3-v2 CalculiX solid (L117/L118/L120) gives shear-centre shift +0.083 at z 70 vs
+    SONATA +0.086 and shell -0.009 and carries a taper term a prismatic 6x6 cannot (slope ~0.74 of the shell's): the
+    shell's smaller twist has the right sign, its magnitude is not arbitrated (shell uncertainty ~0.1 deg at 0.6 R;
+    solid windows z 71-81, not 30-69).
+  Parent: the 0.6 R twist gap = BeamDyn geometric nonlinearity (51 %, T8) + shell-vs-SONATA shear-centre position
+  (47 %, model form; the beam reference is not an arbiter here). T6 can declare it with these two numbers.
