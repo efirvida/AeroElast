@@ -242,3 +242,9 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
   coordinates" (the 562b35a0 cap, built on the outer mould line, had on IEA-15 N20 2 inverted elements, AR up to 38.5,
   a 3.6 deg angle next to the TE at the mid-surface; new final_quality_gate on skin, webs and cap; anchors and the
   nonlinear solver not run by its author). T12 steered to a 95e9904b snapshot; 562b35a0 tip-cap numbers are void.
+- L19 (2026-12-05, user, verbatim) "tengo que salir, te dejo a cargo, toma todas las desiciones basado en tu mejor
+  criterio, si es necesario remide todo antes de cerrar nada, implementa todas las correcciones necesarias, tu mision
+  es entregarle el framework validado". Parent decisions: (1) T5 launched now on HEAD src (no tip cap), independent of
+  the nonlinear thread; rerun if T11 or the tip-cap integration changes src or mesh. (2) Suite setup error fixed
+  (5633bb68, fixture Node(coords)); the full-suite record is re-derived at the end, once src is final, because
+  check.sh tests the live tree. (3) The 11771736 registry edits were reverted (recorded with the setup error).
