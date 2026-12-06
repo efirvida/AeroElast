@@ -70,7 +70,8 @@ def test_an_invalid_surface_is_rejected():
 
 def test_generator_follows_the_blade_mesh_contract(monkeypatch):
     monkeypatch.setattr(gb.GmshBladeMesh, "_arrays", lambda self: _raw())
-    gen = gb.GmshBladeMesh(yaml_file="blade.yaml", element_size=0.25)
+    # the synthetic 3-element patch has no tip ring; the tip cap (default on) has its own tests (test_gmsh_tip_cap.py)
+    gen = gb.GmshBladeMesh(yaml_file="blade.yaml", element_size=0.25, tip_cap=False)
     assert gen.skin_reference == "mid"
     mesh = gen.generate(renumber=None, verbose=False)
     assert mesh.elements_count == 3
