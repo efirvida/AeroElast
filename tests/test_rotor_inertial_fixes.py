@@ -236,7 +236,7 @@ class TestFallbackAssemblerPropagation:
         try:
             from aeroelast.core.mesh import Node
 
-            nodes = {nid: Node(id=nid, coords=coords) for nid, coords in node_coords.items()}
+            nodes = {nid: Node(coords) for nid, coords in node_coords.items()}  # Node ids are assigned by the mesh, not the constructor
             return nodes, node_coords
         except ImportError:
             pytest.skip("aeroelast.core.mesh not importable without full package")
