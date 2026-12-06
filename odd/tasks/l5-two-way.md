@@ -35,10 +35,11 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
 - T7 | S7 | worker (worktree ../fem-shell-t7) | done (L8; cherry-picked fe4c1789 on feat/windio2-support, L12); L5 cases must set deformed_precurve: true (T5) | implement the flap precurve feedback channel, RED-first, opt-in, default off bit-identical
 - T8 | S2 S5 | worker | measured at N8 (L13), TL path not usable as is; use vs declare: user decision pending | geometric nonlinearity: can the existing nonlinear (corotational) static solver run the rotating blade (K_G, K_SP / centrifugal, follower or fixed aero loads) under the L5 rated load; its twist and flap vs BeamDyn nl; then use it or declare with sensitivity
 - T9 | S8.1 S2 | worker | done (L15, L16) | short diagnostic cycle on the T8 TL path, same mesh as T8: K_T(0) vs the production linear K (parked) and the TL centrifugal state K_T(u0) vs production K + K_G + K_SP (rot), compared by response (tip flap/edge, twist r/R 0.6/0.8/0.95, channel a); NL(0.01) with a tight Newton tolerance; the lambda 0.05 failure (root node z -0.01: BC/load placement); verdict: is the TL path the same model as production in the linear limit, and why it stops
-- T10 | S8.2 S2 | worker | pending (L14) | CalculiX linear and NLGEOM on our shell model (same mesh, layup, clamp, min-norm channel a and full loads; parked and rotating with CENTRIF 7.56 rpm): tip flap/edge and twist r/R 0.6/0.8/0.95 by the production strip read; ccx nl - lin vs BeamDyn nl - lin, ccx lin vs our linear shell; element choice justified against the IEA-3.4 S8R through-thickness caveat
+- T10 | S8.2 S2 | worker | done partial (L22): linear N8+N20; NLGEOM only on a uniform-thickness proxy | CalculiX linear and NLGEOM on our shell model (same mesh, layup, clamp, min-norm channel a and full loads; parked and rotating with CENTRIF 7.56 rpm): tip flap/edge and twist r/R 0.6/0.8/0.95 by the production strip read; ccx nl - lin vs BeamDyn nl - lin, ccx lin vs our linear shell; element choice justified against the IEA-3.4 S8R through-thickness caveat
 - T11 | S8.3 | worker | pending (after T9, T10) | implement the nonlinear static solver for the rotating blade at rated, designed from T9/T10; acceptance against the T10 CalculiX nl and BeamDyn nl
 - T12 | S8.1 | worker | running (L17, L18) | tip-cap effect on the L16 localised TE mode: one src snapshot of origin/feat/gmsh-mesh-quality (95e9904b, L18), gmsh N8 parked channel a, tip_cap False vs True: linear field theta_max / location, K_T modes 5-8 at lambda 0 and the TL march limit, twist r/R 0.6/0.8/0.95 and tip flap; tip_cap False vs the L15/L16 numbers on our src as the equivalence check
-- T13 | S8.2 S5 | worker | pending (after T10, L21) | two-way FSI with CalculiX through preCICE (the compiled adapter on the system) as the structural participant on the T10 shell export, our BEM as the aerodynamic participant: rated steady, linear and NLGEOM structure, same loads and settings as T5; the nonlinear two-way expectation for T5/T11 and an independent check of our coupled loop
+- T13 | S8.2 S5 | worker | deferred (L22): ccx NLGEOM fails on the real layup, ccx rotating twist disagrees with shell and BeamDyn | two-way FSI with CalculiX through preCICE (the compiled adapter on the system) as the structural participant on the T10 shell export, our BEM as the aerodynamic participant: rated steady, linear and NLGEOM structure, same loads and settings as T5; the nonlinear two-way expectation for T5/T11 and an independent check of our coupled loop
+- T11a | S8.1 S8.3 | worker | pending (L22) | verify our TL static path against ccx NLGEOM on the T10 uniform-thickness isotropic proxy (same mesh N8, same loads, parked, lambda to 1): linear and nl - lin tip flap/edge and twist; then the same proxy rotating if ccx converges; decides whether the real-model failure (L13-L16) is our implementation or the thin-panel model
 ## Log
 
 - L1 (2026-12-04, user) "mientras espermaos vamos a planificar L5, porque one-way? tenemos alguna referencia one-way para comparar? me gustaria ir directo a two-way"
@@ -256,3 +257,29 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
 - L21 (2026-12-05, user, verbatim) "otra recomendacion es que tambien puedes hacer FSI utilizando calculix precice que
   ya esta compilado en alguna parte del sistema, para validar" and "te dejo a cargo ahora voy a salir". Parent: T13
   opened, launched once T10 delivers the CalculiX shell export and its element choice.
+- L22 (2026-12-05, T10, worker; ccx 2.20 venv/bin/ccx_i8 (linear) and ccx_i8_pardiso (NLGEOM); gmsh N8 (cache
+  0ab9c58d) and N20 (38485 nodes); T8 loads, clamp and strip read; CENTRIF 7.56 rpm about +y through (0,0,-3.97);
+  tools/l5tw_t10_{core,run,probe,report}.py, 35 tests written after the code; logs/l5_twoway/t10/{N8,N20}/tables.md;
+  SLURM 11773626 (parser crash), 27, 28 (OOM, 2 CPUs on the batch node), 77 (N8), 11773728 (N20 linear, sequana_cpu
+  35 min; shell-linear and BeamDyn numbers merged from the OOM'd 11773628 JSON)). Element: S8R/S6 composite,
+  plane-stress law (L3 S14); S8R 3D law differs 0.03 % flap / 0.07 deg twist (IEA-3.4 caveat immaterial on IEA-15);
+  S4/S3 unusable (+629 % flap).
+  * ccx linear - our linear shell, same mesh (tip flap / tip edge / twist 0.6, 0.8, 0.95 deg): N8 parked a +0.17 % /
+    +0.26 % / +0.02, -0.02, -0.20; N20 parked a +0.02 % / +0.10 % / +0.004, -0.009, -0.033; N20 parked full +0.02 % /
+    +0.09 % / +0.002, -0.016, -0.035. Our linear shell is VERIFIED against an independent code at N20 (<= 0.1 %,
+    <= 0.035 deg). N20 rot a vs production K+K_G+K_SP -0.43 % / -3.71 % / -0.02, -0.13, -0.90; vs K+K_G (no spin
+    softening; ccx *STEP,PERTURBATION has no K_SP) -0.39 % / -0.07 % / 0.00, -0.10, -0.86. Rotating twist OPEN:
+    parked -> rotating shift at 0.95 is +0.7 deg for the shell (+0.675) and BeamDyn (+0.72), -0.2 deg for ccx.
+  * ccx NLGEOM on the real composite model does not converge (first correction 11.7 m at an expanded node; lambda
+    2.5e-7 converges to the linear flap): ccx fails when adjacent expanded shells differ in thickness (7339 sections);
+    isotropic per-element thickness, 3D law, S4/S3, translation-only clamp, SPOOLES/PARDISO all fail; uniform 0.05 m
+    converges quadratically; *NODAL THICKNESS ignored for COMPOSITE. Proxy: same geometry, uniform-thickness isotropic
+    shell, E scaled to the shell linear tip flap (18.665 m per unit), parked N8 channel a, NLGEOM to lambda 1: nl - lin
+    tip flap -0.672 m, edge -0.082 m, twist +0.006 / +0.025 / +0.055 deg; BeamDyn N8 -0.824 m, -0.007 m, -0.392 /
+    -0.704 / -0.771 deg (N20 BeamDyn -0.826 m, -0.794 deg at 0.95). The proxy shell carries 82 % of the beam flap
+    softening and none of the TL path's twist nonlinearity (L13), but has neither the layup bend-twist coupling nor
+    the real GJ / shear centre, so its twist is not a reference.
+  Parent decisions: (1) the nonlinear acceptance reference for T11 cannot be the real-layup ccx; the decisive check is
+  our TL path on the SAME proxy vs ccx NLGEOM (T11a): if it matches, our TL implementation is verified and the real-model
+  failure belongs to the thin outboard TE panels under nodal loads (L16); if not, the defect is ours. (2) T13 deferred:
+  ccx-preCICE two-way could only run a linear ccx, whose rotating twist disagrees with both shell and BeamDyn.
