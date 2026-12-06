@@ -42,8 +42,8 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
 - T11a | S8.1 S8.3 | worker | done N8 + N15/N20 refinement (L23, L24) | verify our TL static path against ccx NLGEOM on the T10 uniform-thickness isotropic proxy (same mesh N8, same loads, parked, lambda to 1): linear and nl - lin tip flap/edge and twist; then the same proxy rotating if ccx converges; decides whether the real-model failure (L13-L16) is our implementation or the thin-panel model
 - T11c | S8.1 S8.3 | worker | done (L25) | arbitrate ours vs ccx nonlinear on benchmarks with a published reference: the Sze et al. 2004 cantilever strip under end shear (and one more Sze case with twist if available), our TL static path and ccx S8R NLGEOM vs the tabulated load-deflection; plus the state of the documented-red UL-elastica case; verdict: which code reproduces the reference, and the TL accuracy as a function of rotation
 - T5d | S5 S2 | worker | done (L29): T5 ran a straight structure under a coned BEM (bem.cone_structure unset) | two-way flap/edge/twist diagnosis: channel definitions and frames (ours vs OpenFAST OoP/IP/tip twist), our converged mean strip loads applied one-way to BeamDyn (SONATA lin and nl) and AeroDyn flex mean loads applied to our rotating shell, spanwise load distributions vs AeroDyn; load-vs-structure split of each red
-- T5e | S6 | worker | fix committed 589508f9 (L28); reruns N20 11774071, N30 11774070, control 11774072 running | N30 two-way divergence after the late K_G(u) rebuild (rotor_fsi.rs:575-584): root cause, RED-first fix, rebuild, rerun N30 (and N20 if the fix can change it), mesh band
-- T5f | S5 S6 | worker | pending (L29) | the L5 two-way measurement as it should have been: bem.cone_structure true (l3-v2-closure S39/T60-T61) + the K_G revolution-mean fix (589508f9), N20 and N30, rigid twin; T5 table, verdicts, mesh band; supersedes L27
+- T5e | S6 | worker | done (L28, L32): fix 589508f9; fixed straight N30 11774345 stable to 60 s (diverged before the fix) | N30 two-way divergence after the late K_G(u) rebuild (rotor_fsi.rs:575-584): root cause, RED-first fix, rebuild, rerun N30 (and N20 if the fix can change it), mesh band
+- T5f | S5 S6 | worker | done (L32, f63cf1e1): integral means PASS; flex-rigid deltas, tip flap/edge, twist RED; N20-N30 converged except twist 0.8 R and the rigid-slab read | the L5 two-way measurement as it should have been: bem.cone_structure true (l3-v2-closure S39/T60-T61) + the K_G revolution-mean fix (589508f9), N20 and N30, rigid twin; T5 table, verdicts, mesh band; supersedes L27
 ## Log
 
 - L1 (2026-12-04, user) "mientras espermaos vamos a planificar L5, porque one-way? tenemos alguna referencia one-way para comparar? me gustaria ir directo a two-way"
@@ -465,3 +465,33 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
   straight fixed N30 11774345 (sequana_cpu, --ntasks 8); N20 per-window dirs 141 KB. Parent cancelled the control
   11774072 (K_G at X0, still writing per-window VTU, 3.9 GB): the fixed N30 rerun tests the stability directly and
   the shared quota (1.919 of 2 TB) protects the L5 runs first.
+- L32 (2026-12-06, T5f, worker + parent; tools f63cf1e1, write_vtu fix cherry-picked 0a762bca, registry b1468da0 from
+  suite 11774325 at a4263fb9 check[full] OK). Runs (snapshot $SCRATCH/tmp/l5_t5f/snap, sequana_cpu, write_vtu false):
+  coned N20 11774343 (2h17), coned N30 11774344 (3h09), straight K_G-fixed N30 11774345 (3h46); cross-application
+  11774869 (9.5 min). All three reach 60 s / 6000 windows, last-vs-previous revolution drift < 1e-6. Meshes gmsh
+  chord_divisions 20 (33091 nodes) / 30 (70681), span_aspect 1. Means: integral from per-window csv (last whole
+  revolution); nodal from solid snapshots 54/56/58/60 s (sampling error <= 0.005 % on tip displacement). Rigid twin
+  N20 only (BEM-only record, identical to the straight T5 rigid). Report logs/l5_twoway/t5f/report.{md,json}.
+  * T5e: the K_G fix keeps N30 stable (K_G rebuilt at steps 1 and 136 only): P 15.574 MW, T 2.2845 MN, Q 19.672 MN m,
+    vs SONATA +1.72 / +4.59 / +1.71 % PASS; coned minus straight at N30: thrust -2.6 %, power -1.5 %.
+  * T5f vs OpenFAST SONATA [deck], N20 / N30: power 15.346 / 15.338 MW vs 15.311 [15.351] PASS (+0.23 / +0.18 %);
+    torque PASS (+0.23 / +0.17 %); thrust 2.2265 / 2.2249 MN vs 2.184 [2.186] PASS (+1.93 / +1.86 %).
+    Flex-minus-rigid: torque/power -3.065 / -3.114 % vs -2.72 [-2.46] RED (+12.8 / +14.6 % rel); thrust -10.55 /
+    -10.61 % vs -11.78 [-11.72] RED (-10.5 / -9.9 % rel). Our rigid vs OpenFAST rigid +0.58 % (P, Q), +0.52 % (T).
+    Tip flap (axis read z 117) 14.102 / 14.054 m vs 15.035 RED (-6.2 / -6.5 %); tip node 14.016 / 13.954 vs SONATA
+    RED (-6.8 / -7.2 %), vs deck 14.583 PASS. Tip edge (axis) 1.422 / 1.415 m vs 1.567 RED (-9.2 / -9.7 %).
+    Twist 0.6/0.8/0.95 R production read N20 -0.382/-2.169/-4.303, N30 -0.384/-2.035/-4.319 vs OpenFAST
+    -0.909/-2.409/-3.672: RED -58/-10/+17 % and -58/-16/+18 %; rigid-slab read N20 -0.426/-2.391/-5.403, N30
+    -0.433/-2.618/-5.867 (0.8 R N20 the only PASS, -0.71 %; RED at N30 +8.7 %).
+  * S6 band N20-N30 (1 %, deltas 0.2 pp): integral means 0.05-0.07 %, flex-rigid 0.049 / 0.064 pp, tip flap 0.34 %
+    (axis) / 0.44 % (node), tip edge 0.48 / 0.15 %, production twist 0.6 R -0.38 % and 0.95 R -0.39 % converged;
+    production twist 0.8 R (+6.6 %, 0.134 deg) and every rigid-slab twist (-1.5 / -8.6 / -7.9 %) NOT converged.
+  * L29 tip-flap chain on the coned end point (N20), gap OpenFAST - ours +0.934 m: reference closure +0.460, load
+    -0.315, BeamDyn nl -0.330, structure (BeamDyn lin 15.221 vs shell 14.094 m, same loads, both coned) +1.127,
+    coupled vs static shell -0.008; no cone step. Dominant cause: the shell is ~7 % stiffer in flap than linear
+    BeamDyn SONATA, the L3 shell-vs-beam model-form residual (S-2 +8.1 %), not the coupling.
+  * Worker tool fixes: nodal means from solid snapshots (no per-window fields with write_vtu false; F_AERO rotated
+    back with the rotor_performance.csv angle); per-run coupling mesh read from fluid.log (N30 was labelled N20);
+    cross sbatch defaults to the T5f snapshot. 48 tool tests pass; new tests written after the code (no RED).
+  Parent: T5f closes the L5 two-way measurement (supersedes L27). Next T6: verdict rows and sensitivities of every
+  red; integral loads pass, the reds trace to the structural model-form residual (flap, edge) and the twist read.
