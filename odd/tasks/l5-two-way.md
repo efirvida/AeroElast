@@ -558,3 +558,12 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
   completed full run took 5h33 on one node -> resubmitted 11775739 (--record, 600 min, revision 7200164d = 0c8ffe34 + the T4b
   precurve tool, the nl-rotating-blade doc and the T15 run script; no src/tests change). Main-tree src/ and tests/ frozen until it
   ends. T8 (nl-rotating-blade) T1/T2 results: that document's L3.
+- L38 (2026-12-07, T15 worker; logs/l5_twoway/t15/README.md section 6, report.{md,json}; untracked: logs/ is gitignored). N20 run
+  11775044: 6000 windows, snapshot import, 39667 elements (T5f 39648: +19 cap), settled (growth 1.0000, drift -0.000 %/rev),
+  K_G rebuilt at steps 1 and 560. T15 - T5f at N20: P/Q +0.04 %, T +0.07 %, flex-rigid P/Q -3.065 -> -3.027 %, T -10.546 ->
+  -10.480 %, tip flap (axis) 14.102 -> 14.069 m, edge +0.002 m, twist 0.6 R <= 0.002 deg, 0.8 R +0.052 (production; inside the
+  T5f N20-N30 band 0.134), 0.95 R -0.028 deg. No verdict changes. Cross-application 11775743 FAILED by design guard
+  (tools/l5tw_t5f_cross.py:75 "run mesh is not the coned shell mesh: max distance 7.01e-02"): the cross shell is the v2 raw mesh,
+  the run mesh carries the web-aware inset (5396/38485 nodes moved, up to 7 cm). Parent decision: build the cross shell from the
+  run mesh (GmshBladeMesh, same configuration as the run), not a projection; tools/ edit waits for suite 11775739. Commit
+  953a2bd9 (scripts/slurm/l5_t15_cross.sbatch).
