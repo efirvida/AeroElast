@@ -44,7 +44,7 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
 - T5d | S5 S2 | worker | done (L29): T5 ran a straight structure under a coned BEM (bem.cone_structure unset) | two-way flap/edge/twist diagnosis: channel definitions and frames (ours vs OpenFAST OoP/IP/tip twist), our converged mean strip loads applied one-way to BeamDyn (SONATA lin and nl) and AeroDyn flex mean loads applied to our rotating shell, spanwise load distributions vs AeroDyn; load-vs-structure split of each red
 - T5e | S6 | worker | done (L28, L32): fix 589508f9; fixed straight N30 11774345 stable to 60 s (diverged before the fix) | N30 two-way divergence after the late K_G(u) rebuild (rotor_fsi.rs:575-584): root cause, RED-first fix, rebuild, rerun N30 (and N20 if the fix can change it), mesh band
 - T5f | S5 S6 | worker | done (L32, f63cf1e1): integral means PASS; flex-rigid deltas, tip flap/edge, twist RED; N20-N30 converged except twist 0.8 R and the rigid-slab read | the L5 two-way measurement as it should have been: bem.cone_structure true (l3-v2-closure S39/T60-T61) + the K_G revolution-mean fix (589508f9), N20 and N30, rigid twin; T5 table, verdicts, mesh band; supersedes L27
-- T4b | S4 S5 | parent | running SLURM 11774926 | the T5f coned N20 two-way twin with deformed_precurve false (T5f has it true): the flap/precurve channel effect on means, flex-minus-rigid deltas, tip flap/edge and twist in the coned two-way, vs OpenFAST with/without the channel (L4)
+- T4b | S4 S5 | parent + worker | done (L36): channel +2.03 % torque/power, +1.71 % thrust of rigid; closes 2.0 of 5.1 pp torque delta; structure feedback <= 0.11 m flap, 0.06 deg twist | the T5f coned N20 two-way twin with deformed_precurve false (T5f has it true): the flap/precurve channel effect on means, flex-minus-rigid deltas, tip flap/edge and twist in the coned two-way, vs OpenFAST with/without the channel (L4)
 - T14 | S5 S2 | worker | done (L34, f42157ec): torsion 9 %, shear-centre/bend-twist pair 96 %; l3-v2 solid estimated ~70 % toward the shell (not measured at z 30-69) | twist r/R 0.6 gap (coned N20, rigid-slab read -0.483 deg: BeamDyn nonlinearity 51 %, linear structure 47 %, L32): split the linear-structure part into torsional stiffness (shell equivalent GJ vs SONATA K44, S-7), bend-twist coupling (SONATA 6x6 off-diagonals zeroed vs full) and the axis about which the moment is introduced/read, under the same T5f mean loads; nonlinear part left to the T8 solver
 - T15 | S5 S6 | worker | pending (L35) | re-measure on the merged gmsh-mesh-quality mesh (5bf56275: tip_cap default True, web-aware inset, final quality gate): quality gate at N20/N30, the T5f coned two-way N20 + N30 and its cross-application, the full suite --record; old-vs-new mesh delta per T5f quantity; confirm whether the v2 test path (generate_mesh_gmsh, L3 anchors) is untouched
 ## Log
@@ -536,3 +536,17 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
   the L3 anchors): the L3 anchor meshes should be unchanged (to confirm), the L5 runs (GmshBladeMesh) change -> T15.
   User also (verbatim) "me preocupa porque el solver no lineal no pasa, tienes alguna teoria? hay que remedirlo,
   debuguearlo y corregirlo" -> T8 opens its own feature document.
+- L36 (2026-12-06, T4b, worker; SLURM 11774926 2h06, coned N20 pre-merge mesh (33091 nodes, snapshot
+  $SCRATCH/tmp/l5_t5f/snap), case identical to T5f N20 except deformed_precurve false; tools/l5tw_t4b_report.py,
+  logs/l5_twoway/t4b/report.md). Settled: drift <= 2.2e-6 %. Rigid twin P 15.831 MW, T 2.489 MN, Q 19.996 MN m.
+  ON / OFF: P 15.346 / 15.025 MW, Q 19.384 / 18.978 MN m, T 2.2265 / 2.1839 MN; vs SONATA ON +0.23 / +0.23 / +1.93 %,
+  OFF -1.87 / -1.87 / -0.02 % (all PASS). Channel (ON - OFF, % of rigid): +2.03 torque/power, +1.71 thrust.
+  Flex-minus-rigid: Q/P ON -3.065 pp (+12.6 % rel RED), OFF -5.091 pp (+87 % RED) vs OpenFAST -2.72; T ON -10.546
+  (-10.5 % RED), OFF -12.257 (+4.0 % PASS by cancellation) vs -11.78. Structure feedback ON - OFF: tip flap +0.114 m,
+  edge -0.014 m, twist 0.6 R -0.001, 0.8 R -0.02, 0.95 R -0.05/-0.06 deg; no verdict changes.
+  vs L4 (static/one-way, straight): AeroDyn channel +2.61 / +3.33 (thrust / torque), our BEM OpenFAST field
+  +2.27 / +2.32, shell field +2.23 / +1.91; two-way coned +1.71 / +2.03 (65 % / 61 % of AeroDyn). Not attributed
+  (three changes at once). N20 only.
+  Parent: the channel is needed (without it the torque delta is +87 % off) and stays on in the production L5 case;
+  the remaining torque-delta excess (+12.6 % rel) carries the L4 BEM-vs-AeroDyn channel shortfall (our BEM gives
+  ~61-70 % of AeroDyn's torque effect, cause open).
