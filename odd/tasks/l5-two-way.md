@@ -46,7 +46,7 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
 - T5f | S5 S6 | worker | done (L32, f63cf1e1): integral means PASS; flex-rigid deltas, tip flap/edge, twist RED; N20-N30 converged except twist 0.8 R and the rigid-slab read | the L5 two-way measurement as it should have been: bem.cone_structure true (l3-v2-closure S39/T60-T61) + the K_G revolution-mean fix (589508f9), N20 and N30, rigid twin; T5 table, verdicts, mesh band; supersedes L27
 - T4b | S4 S5 | parent + worker | done (L36): channel +2.03 % torque/power, +1.71 % thrust of rigid; closes 2.0 of 5.1 pp torque delta; structure feedback <= 0.11 m flap, 0.06 deg twist | the T5f coned N20 two-way twin with deformed_precurve false (T5f has it true): the flap/precurve channel effect on means, flex-minus-rigid deltas, tip flap/edge and twist in the coned two-way, vs OpenFAST with/without the channel (L4)
 - T14 | S5 S2 | worker | done (L34, f42157ec): torsion 9 %, shear-centre/bend-twist pair 96 %; l3-v2 solid estimated ~70 % toward the shell (not measured at z 30-69) | twist r/R 0.6 gap (coned N20, rigid-slab read -0.483 deg: BeamDyn nonlinearity 51 %, linear structure 47 %, L32): split the linear-structure part into torsional stiffness (shell equivalent GJ vs SONATA K44, S-7), bend-twist coupling (SONATA 6x6 off-diagonals zeroed vs full) and the axis about which the moment is introduced/read, under the same T5f mean loads; nonlinear part left to the T8 solver
-- T15 | S5 S6 | worker | pending (L35) | re-measure on the merged gmsh-mesh-quality mesh (5bf56275: tip_cap default True, web-aware inset, final quality gate): quality gate at N20/N30, the T5f coned two-way N20 + N30 and its cross-application, the full suite --record; old-vs-new mesh delta per T5f quantity; confirm whether the v2 test path (generate_mesh_gmsh, L3 anchors) is untouched
+- T15 | S5 S6 | worker | in progress (L35, L37: gates + N20 done; N30 and suite resubmitted) | re-measure on the merged gmsh-mesh-quality mesh (5bf56275: tip_cap default True, web-aware inset, final quality gate): quality gate at N20/N30, the T5f coned two-way N20 + N30 and its cross-application, the full suite --record; old-vs-new mesh delta per T5f quantity; confirm whether the v2 test path (generate_mesh_gmsh, L3 anchors) is untouched
 ## Log
 
 - L1 (2026-12-04, user) "mientras espermaos vamos a planificar L5, porque one-way? tenemos alguna referencia one-way para comparar? me gustaria ir directo a two-way"
@@ -550,3 +550,11 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
   Parent: the channel is needed (without it the torque delta is +87 % off) and stays on in the production L5 case;
   the remaining torque-delta excess (+12.6 % rel) carries the L4 BEM-vs-AeroDyn channel shortfall (our BEM gives
   ~61-70 % of AeroDyn's torque effect, cause open).
+- L37 (2026-12-07, parent) T15 state. Mesh tests 98 passed; quality gate N20/N30 0 violations (19/34 cap elements, raw arrays
+  identical to pre-merge; v2 anchor meshes unchanged, cache keys changed only) (logs/l5_twoway/t15/README.md). N20 coned two-way
+  11775044 completed 60 s in 1h39 (bigmem). N30 11775045 TIMEOUT at t 24.4/60 s after 6 h: it ran across nodes
+  (sdumont[6262-..]); single-node N30 runs took 3h09-3h46 (11774344, 11774345) -> resubmitted 11775738 (sequana_cpu, 12 h).
+  Full suite 11775047 TIMEOUT at 4 h around 37 % (4 F so far, no summary; log logs/check/full-20261206T204153.log); the last
+  completed full run took 5h33 on one node -> resubmitted 11775739 (--record, 600 min, revision 7200164d = 0c8ffe34 + the T4b
+  precurve tool, the nl-rotating-blade doc and the T15 run script; no src/tests change). Main-tree src/ and tests/ frozen until it
+  ends. T8 (nl-rotating-blade) T1/T2 results: that document's L3.
