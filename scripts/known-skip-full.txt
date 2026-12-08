@@ -4,6 +4,18 @@
 # A test outside this list that skips is NEW-SKIP. Never hand-edit to make a run green.
 # Partially re-derived by: scripts/check.sh full --only tests/validation/blade/test_sectional_tangent_frame.py --only tests/validation/bem/test_ring_grouping_production.py --only tests/support/test_v2_blade.py::test_full_cached_mesh_has_what_v1_consumers_read --only tests/software/test_gmsh_blade_from_config.py --only tests/software/mesh/test_blade_no_webs.py --record
 #   at 2026-12-07T22:09:10-03:00, revision 75422ca6+dirty (git snapshot taken at submission): 38 test(s) re-measured
+# Partially re-derived by: scripts/check.sh full --only tests/validation/bem/test_torque_sense_vs_openfast.py::test_nose_up_rotation_lowers_theta --record
+#   at 2026-12-08T01:34:29-03:00, revision 5e442dce: 2 test(s) re-measured
+# Partially re-derived by: scripts/check.sh full --only tests/validation/bem/test_wall_flow_activation.py --record
+#   at 2026-12-08T01:43:23-03:00, revision 5e442dce: 7 test(s) re-measured
+# Partially re-derived by: scripts/check.sh full --only tests/validation/bem/test_ring_grouping_production.py --record
+#   at 2026-12-08T01:59:27-03:00, revision 5e442dce: 12 test(s) re-measured
+# Partially re-derived by: scripts/check.sh full --only tests/validation/blade/test_blade_rated_twist.py --record
+#   at 2026-12-08T02:14:46-03:00, revision 5e442dce: 10 test(s) re-measured
+# Partially re-derived by: scripts/check.sh full --only tests/validation/rotor/test_bem_fsi_deformed_geometry.py::test_elastic_twist_matches_the_nodal_section_rotation --record
+#   at 2026-12-08T02:44:02-03:00, revision 5e442dce: 1 test(s) re-measured
+# Partially re-derived by: scripts/check.sh full --only tests/validation/bem/test_tip_cap_ring_topology.py --only tests/software/test_gmsh_blade_from_config.py --only tests/validation/bem/test_force_projection.py --only tests/validation/bem/test_force_projection_load_frame.py --only tests/validation/bem/test_ring_grouping_fine_mesh.py --only tests/software/test_ring_skin_weights.py --only tests/software/test_ring_section_rotation.py --record
+#   at 2026-12-08T03:14:30-03:00, revision 5e442dce: 66 test(s) re-measured
 tests/test_dlc_fsi_bem_dual_solver.py::test_build_fsi_cases_from_reference_configs
 tests/test_dlc_fsi_bem_dual_solver.py::test_ch6_reference_artifacts_exist
 tests/test_dlc_fsi_bem_dual_solver.py::test_reference_simulation_configs_exist_and_match_requested_sources

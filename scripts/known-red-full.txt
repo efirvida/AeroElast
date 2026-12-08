@@ -5,22 +5,23 @@
 # that appears here outside this list. Never hand-edit to make a run green.
 # Partially re-derived by: scripts/check.sh full --only tests/validation/blade/test_sectional_tangent_frame.py --only tests/validation/bem/test_ring_grouping_production.py --only tests/support/test_v2_blade.py::test_full_cached_mesh_has_what_v1_consumers_read --only tests/software/test_gmsh_blade_from_config.py --only tests/software/mesh/test_blade_no_webs.py --record
 #   at 2026-12-07T22:09:10-03:00, revision 75422ca6+dirty (git snapshot taken at submission): 38 test(s) re-measured
+# Partially re-derived by: scripts/check.sh full --only tests/validation/bem/test_torque_sense_vs_openfast.py::test_nose_up_rotation_lowers_theta --record
+#   at 2026-12-08T01:34:28-03:00, revision 5e442dce: 2 test(s) re-measured
+# Partially re-derived by: scripts/check.sh full --only tests/validation/bem/test_wall_flow_activation.py --record
+#   at 2026-12-08T01:43:23-03:00, revision 5e442dce: 7 test(s) re-measured
+# Partially re-derived by: scripts/check.sh full --only tests/validation/bem/test_ring_grouping_production.py --record
+#   at 2026-12-08T01:59:27-03:00, revision 5e442dce: 12 test(s) re-measured
+# Partially re-derived by: scripts/check.sh full --only tests/validation/blade/test_blade_rated_twist.py --record
+#   at 2026-12-08T02:14:46-03:00, revision 5e442dce: 10 test(s) re-measured
+# Partially re-derived by: scripts/check.sh full --only tests/validation/rotor/test_bem_fsi_deformed_geometry.py::test_elastic_twist_matches_the_nodal_section_rotation --record
+#   at 2026-12-08T02:44:02-03:00, revision 5e442dce: 1 test(s) re-measured
+# Partially re-derived by: scripts/check.sh full --only tests/validation/bem/test_tip_cap_ring_topology.py --only tests/software/test_gmsh_blade_from_config.py --only tests/validation/bem/test_force_projection.py --only tests/validation/bem/test_force_projection_load_frame.py --only tests/validation/bem/test_ring_grouping_fine_mesh.py --only tests/software/test_ring_skin_weights.py --only tests/software/test_ring_section_rotation.py --record
+#   at 2026-12-08T03:14:30-03:00, revision 5e442dce: 66 test(s) re-measured
 tests/software/mesh/test_blade_mesh_gmsh_adapter.py::test_runner_gmsh_blade_dispatch_is_unchanged
 tests/test_bd_static_reference.py::test_build_preserves_geometry_and_matrices
-tests/validation/bem/test_force_projection_load_frame.py::test_normal_load_rides_the_rotor_plane_normal
-tests/validation/bem/test_force_projection_load_frame.py::test_tangential_load_rides_the_rotor_plane_tangential
-tests/validation/bem/test_force_projection_load_frame.py::test_load_direction_does_not_follow_the_section_twist
-tests/validation/bem/test_torque_sense_vs_openfast.py::test_nose_up_rotation_lowers_theta[default]
-tests/validation/bem/test_torque_sense_vs_openfast.py::test_nose_up_rotation_lowers_theta[production]
-tests/validation/bem/test_wall_flow_activation.py::test_factory_participant_realises_every_precomputed_ring
-tests/validation/bem/test_wall_flow_activation.py::test_aero_dispatcher_activates_the_realisation_on_the_campaign_path
-tests/validation/bem/test_wall_flow_activation.py::test_without_the_property_map_every_strip_falls_back
 tests/validation/blade/test_blade_iea15mw_validation.py::test_blade_modal_frequencies_match_beamdyn_p20[5]
 tests/validation/blade/test_blade_iea15mw_validation.py::test_blade_modal_frequencies_match_beamdyn_p20[6]
 tests/validation/blade/test_blade_iea15mw_validation.py::test_blade_modal_frequencies_match_beamdyn_p20[7]
-tests/validation/blade/test_blade_rated_twist.py::test_section_moment_as_a_couple_sets_the_physical_sign
-tests/validation/blade/test_blade_rated_twist.py::test_rated_aero_loads_reproduce_the_bem_resultants
-tests/validation/blade/test_blade_rated_twist.py::test_rated_twist_under_production_loads
 tests/validation/blade/test_blade_twist_mechanism.py::test_blade_twist_is_load_path_dominated
 tests/validation/blade/test_blade_twist_mechanism.py::test_mesh_free_edges_document_the_open_finding
 tests/validation/blade/v2/test_v2_iea15mw_s1_sectional.py::TestV2S1SectionalProperties::test_edgewise_ei_matches_beamdyn
@@ -33,6 +34,12 @@ tests/validation/blade/v2/test_v2_iea15mw_v02_natural_frequencies.py::TestV2Blad
 tests/validation/blade/v2/test_v2_iea15mw_v02_natural_frequencies.py::TestV2BladeNaturalFrequencies::test_1st_edgewise_frequency
 tests/validation/blade/v2/test_v2_iea15mw_v02_natural_frequencies.py::TestV2BladeNaturalFrequencies::test_2nd_flapwise_frequency
 tests/validation/parity/test_thin_walled_tube_projection.py::test_production_projector_reproduces_the_exact_twist
+tests/validation/bem/test_wall_flow_activation.py::test_without_the_property_map_every_strip_falls_back
+tests/validation/blade/test_blade_rated_twist.py::test_section_moment_as_a_couple_sets_the_physical_sign
+tests/validation/blade/test_blade_rated_twist.py::test_rated_tip_twist_matches_zhou_with_the_physical_load_path
+tests/validation/blade/test_blade_rated_twist.py::test_rated_twist_with_the_validated_application_and_the_measured_section_distortion
+tests/validation/blade/test_blade_rated_twist.py::test_rated_twist_under_production_loads
 tests/validation/rotor/test_bem_fsi_deformed_geometry.py::test_elastic_twist_matches_the_nodal_section_rotation
-tests/validation/bem/test_ring_grouping_production.py::test_every_group_of_the_production_coupling_mesh_is_a_closed_ring
-tests/validation/bem/test_ring_grouping_production.py::test_wall_flow_projector_skips_no_ring_on_the_production_coupling_mesh
+tests/validation/bem/test_force_projection_load_frame.py::test_normal_load_rides_the_rotor_plane_normal
+tests/validation/bem/test_force_projection_load_frame.py::test_tangential_load_rides_the_rotor_plane_tangential
+tests/validation/bem/test_force_projection_load_frame.py::test_load_direction_does_not_follow_the_section_twist

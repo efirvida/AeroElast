@@ -576,7 +576,7 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
   topology (force_projection.topological_ring_levels) skips a tube closed by the cap, so the whole mesh fell back to the legacy
   slope grouping and the tip ring had no closed cell (665 groups / 4 unrealisable vs 663 / 1). Consequence: the T15 N20 run of L38
   used the legacy grouping. Fix (this commit): force_projection.coupling_elements excludes TipCapEls at one place; back to 663 / 1;
-  gmsh_blade_from_config now passes tip_cap and describe() prints it. 6 of the 9 pass again.
+  gmsh_blade_from_config now passes tip_cap and describe() prints it. 7 of the 9 pass again (verifier count; the two left are in (b)).
   (b) Anchor moved by the cap itself (structure, not BEM; same load to the digit): test_rated_twist_under_production_loads tip
   section rotation -4.087 deg with the cap vs -3.529 without (Zhou -3.60: 13.5 % vs 1.96 %, bound 5 %); the tip-ring distortion
   falls 0.597 -> 0.041; two Zhou guard tests flip with it. Band untouched; red in the registry. Still red by a test-side restatement:
@@ -599,3 +599,26 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
   rcm numbering. Time-domain checks queued (11776916 E, 11776933 A, 11776934 D). Out of T15 scope to fix (crates/): user decision.
   Parent: T15 cannot state N20-N30 convergence on the merged mesh; the T5f pre-merge N20-N30 evidence stands for L5. Open decisions
   for the user: the web-end representation (also nl-rotating-blade S3), whether the cap stays default given (b), and the m_diag lead.
+- L40 (2026-12-08, parent + explorer; logs/l5_twoway/t15/diag/newmark_{E,A,D}.json, diag_newmark.py; README section 8 not yet
+  updated). Time-domain checks of L39 (e) read: homogeneous Newmark, 150 steps, dt 0.01, random 1e-6 m start, no BEM, the stepper's
+  own operators; metric = growth rate of max|v| over the last third. Two mass variants per configuration:
+  production m_diag: E (N20) stable -0.370 /s; A (N30 cap + web-aware inset) UNSTABLE +5.11 /s (pilot 11776746: ~5.2 /s), max|u|
+  at web free-end node 5614; D (N30 no cap, pre-merge inset) stable -0.378 /s. Control (true row-sum lumped mass): E UNSTABLE
+  +71.6 /s (stopped step 59), A UNSTABLE (6.6e3 m/s at step 10), D UNSTABLE +40.5 /s. Negative eigenvalues of K_eff
+  production / control: E 1/1, A 3/2, D 1/1.
+  m_diag lead CONFIRMED in source: crates/aeroelast-py/src/fsi.rs:648-653 fills m_diag[row] from the first n_free VALUES of the
+  reduced M COO by position (no row index); the Python side passes the consistent M (rotor.py:1957 _petsc_to_coo(self.M), not a
+  diagonal). That m_diag is the stepper's M (K_eff a0 M, the RHS, eta_m M damping), not an output quantity. Translational mass the
+  stepper sees: 18.8 kg (E), 37.4 kg (A), 37.7 kg (D) vs 66 717 / 66 862 kg true; median entry 0; 122 393 / 266 786 / 267 025
+  zero entries. The inertial loads and K_SP use the separate, correct m_lumped_full (fsi.rs:664-669). Same positional pattern at
+  fsi.rs:186, 376, 1107 (not audited). Caveat: the emulation takes the COO in PETSc CSR order, as _petsc_to_coo is assumed to; the
+  exact kg figures follow that order, the "mass << true" statement does not.
+  Reading: (1) the production two-way stepper is quasi-static (about 0.05 % of the mass); steady rated means do not depend on M,
+  so the T5f/T15 mean results are not invalidated by this alone, but nothing transient from this path is evidence (settling time,
+  damping, any dynamic anchor through run_rotor_fsi_solver). (2) m_diag does not separate A/B/C from D/E; D and E are stable only
+  under the defective mass. With the true mass every configuration, N20 included, diverges: K + K_G + K_SP is indefinite at the web
+  free ends (L39 e) and the mass defect was masking it. So a mass fix alone turns the stable runs unstable; the web-end
+  indefiniteness has to be resolved first or together. (3) README section 8 "sqrt(-lambda) does not reproduce the pilots" is
+  superseded: the operator-level rate does (5.11 vs 5.2 /s). Not measured: B and C in the time domain (keff C 11776905 running),
+  the same checks after either fix, which dynamic anchors run through the defective path. Open user decisions unchanged from L39,
+  now ordered: web-end representation -> m_diag fix (crates/, rebuild + full suite) -> cap default.
