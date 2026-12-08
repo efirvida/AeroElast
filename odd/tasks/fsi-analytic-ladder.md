@@ -29,19 +29,19 @@ than the blade, so flow errors are separated from model errors. The known blade 
 
 - T0 | S3 | explorer | done (L3) | map: how to drive the production stepper on a simple mesh without a blade, which mesh and
   reference helpers exist, whether the BEM can run pure strip theory or a synthetic aero participant is needed | -
-- T1 | S3.1 S4 S6 | worker (with T2, one unit) | done on a private build (L4, ca7ff689); GREEN on the installed extension pending | case 1 on the stepper as the FSI bindings build it: preCICE-free entry
+- T1 | S3.1 S4 S6 | worker (with T2, one unit) | done (L4, ca7ff689; L7 on the installed extension) | case 1 on the stepper as the FSI bindings build it: preCICE-free entry
   sharing the bindings' reduction + mass construction; closed box cantilever (analytic_beam_helpers.build_box); free-vibration
   period and step-load peak; references parked_reference / Timoshenko and the stepper-vs-own-modal period with the Newmark
   average-acceleration elongation; RED on the current mass | -
-- T2 | S4 | worker (with T1) | fix done, cargo 128/128 (L4, ca7ff689); shared rebuild, differential check and suite pending | fix the stepper mass in Rust at the four positional sites (one shared function, row sum
+- T2 | S4 | worker (with T1) | fix done, rebuilt (L7); full-suite measurement pending (11777459 timed out, resubmitted) | fix the stepper mass in Rust at the four positional sites (one shared function, row sum
   by reduced row index), cargo tests; NO maturin rebuild into the shared environment by the worker (parent rebuilds when no blade
   job runs), then case 1 GREEN, differential check, full-suite measurement | -
-- T3 | S3.2 S6 | worker (worktree ../fem-shell-ladder) | done on a private build (L5, 39cc799b); merge + shared rebuild pending | case 2: rotating uniform box, free vibration on the stepper with K_G + K_SP vs
+- T3 | S3.2 S6 | worker (worktree ../fem-shell-ladder) | done (L5, 39cc799b; merged bcfb7d45, L7) | case 2: rotating uniform box, free vibration on the stepper with K_G + K_SP vs
   rotating_beam_ritz / Wright et al. 1982 (the modal-level check already exists: test_analytic_beam_closed_section.py) | -
-- T4 | S3.3 S6 | worker (worktree ../fem-shell-ladder) | done (L6, d9368bdb): every run inside its declared band; merge pending | case 3: strip-theory torsional divergence through the production coupling flow (synthetic aero at
+- T4 | S3.3 S6 | worker (worktree ../fem-shell-ladder) | done (L6, d9368bdb; merged bcfb7d45, L7): every run inside its declared band | case 3: strip-theory torsional divergence through the production coupling flow (synthetic aero at
   the BEMFSIParticipant._compute_forces seam, production ForceProjector, _section_rotation and the preCICE two-process loop),
   amplification curve vs the closed form | -
-- T5 | S2 S5 | parent | pending | verdict per case, what it clears or implicates (flow vs model), hand back to l5-two-way | -
+- T5 | S2 S5 | parent | verdict written (L7); the suite measurement is the only open item | verdict per case, what it clears or implicates (flow vs model), hand back to l5-two-way | -
 
 ## Log
 
@@ -136,3 +136,20 @@ than the blade, so flow errors are separated from model errors. The known blade 
   (the two-process runs came after); the first window of every two-way run hits the 30-iteration cap (not investigated); one
   mesh for the two-process runs; isotropic box, no bend-twist coupling. Stale statement found: the code uses skin arc weights
   (section_weights_mode = skin_arc) when the mesh has elements, while AGENTS.md says production keeps equal nodal weights.
+- L7 (2026-12-08, parent) Merge bcfb7d45 (feat/fsi-analytic-ladder into feat/windio2-support), extension rebuilt
+  (logs/check/maturin-ladder-merge.log). On the installed extension: tests/validation/fsi_analytic -m "not slow": 76 passed, 3
+  deselected (slow mesh study, measured on SLURM 11777479 on the private build), 290 s (logs/check/ladder-cases-installed.log).
+  Full suite 11777459 (revision 5346fa07, mass fix in): TIMEOUT at 240 min, 74 %, no summary: not a measurement; resubmitted with
+  a longer limit on the merged tree.
+  VERDICT (T5). Case 1: the integrator with the corrected mass reproduces the discrete model to the Newmark elongation and the
+  step-load response; the defect it exposed (three solvers integrating with ~2 % or less of the mass) is fixed. Case 2: the
+  rotating operator (K_G, K_SP, Coriolis) reproduces the rotating-beam reference (Southwell 0.13-0.58 %). Case 3: the production
+  two-way flow reproduces the strip-theory divergence closed form inside the declared bands; the two-process loop equals the
+  static fixed point to 1.5e-8, so feedback, iteration and stepper are cleared; the residual (+0.5 to +0.9 % effective stiffness)
+  sits in the load introduction and the twist read, and is visible one-way.
+  What this clears for l5-two-way: a flow error of the order of the blade reds is not there on a model with a known answer.
+  What it does not clear: the rotating terms inside the preCICE loop (case 3 ran at omega = 0; case 2 is operator-level), the
+  centrifugal/Euler/gravity loads, bend-twist coupled sections, the blade's own ring topology and wall-flow projection on a real
+  airfoil section, and the first-window 30-iteration cap. The blade reds are therefore to be treated as model questions, with the
+  twist-read weights and the load introduction (min-norm vs wall-flow: 1.3 % twist on a box) as the two flow-side sensitivities to
+  carry into the L5 verdict table.
