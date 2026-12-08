@@ -594,12 +594,7 @@ pub(crate) fn run_rotor_fsi_solver(
     let idofs_red: Vec<usize> = setup::remap_interface_dofs(&idofs_global, fd);
 
     // ── m_lumped_full: lump M COO over the full (unreduced) DOF space ─────────
-    let mut m_lumped_full = vec![0.0f64; n_full_dofs];
-    for (&row, &val) in mr.iter().zip(mv.iter()) {
-        if row >= 0 && (row as usize) < n_full_dofs {
-            m_lumped_full[row as usize] += val.abs();
-        }
-    }
+    let m_lumped_full = setup::lump_full_mass_diag(mr, mv, n_full_dofs);
 
     // ── Build OmegaProvider ───────────────────────────────────────────────────
     let omega_provider = match omega_mode {
@@ -1282,20 +1277,30 @@ pub(crate) fn run_inertial_rotor_fsi_solver(
 }
 
 
-/// preCICE-free entry to the production Newmark stepper (fsi-analytic-ladder case 1).
+/// preCICE-free entry to the production Newmark stepper (fsi-analytic-ladder cases 1 and 2).
 ///
 /// Takes the same global K / M COO, free DOFs, Rayleigh coefficients and `dt` as
 /// `run_rotor_fsi_solver`, reduces and lumps them through the SAME code
 /// (`setup::reduce_system`, `setup::build_newmark_stepper`), then advances the stepper
 /// `n_steps` times from `(u0, v0)` under a constant nodal load `f_const` (reduced DOF
-/// space, length `len(free_dofs)`; zero when omitted).  No rotor physics: there is no
-/// Omega, centrifugal/Coriolis term, K_G or K_SP.  Extension point for the rotating
-/// case: apply `stepper.set_initial_geometric_stiffness(..)` / `update_spin_softening(..)`
-/// on the stepper below, exactly as `run_rotor_fsi_solver` does after construction.
+/// space, length `len(free_dofs)`; zero when omitted).
 ///
-/// The initial acceleration is the consistent one,
-/// `a0 = M⁻¹ (f − K u0 − C v0)` with `C = η_k K + η_m M` (the stepper's `set_initial_
-/// conditions` would otherwise assume `a0 = 0`, which is wrong for a deformed start).
+/// **Parked (default, `assembler=None`)**: no rotor physics, bit-identical to the case 1 entry.
+///
+/// **Rotating (`assembler` given)**: the rotating-frame operator of `run_rotor_fsi_solver` is
+/// installed on the stepper by building a `RotorFsiSolver` (no preCICE session is opened) and
+/// calling `install_rotating_operator(omega)`, i.e. the loop's own `apply_ksp`
+/// (`K_SP = −ω² M_lump (I − n nᵀ)` from `lump_full_mass_diag`, and the Coriolis matrix
+/// `G_cor = 2 m Ω̃` from `all_node_masses`) and `update_kg_if_needed` (`K_G` from the centrifugal
+/// static solve at X0).  The flags `include_kg`, `include_ksp`, `include_coriolis` are the
+/// binding's own (`include_coriolis` has effect only together with `include_ksp`, as in the loop).
+/// `all_node_masses` is the per-node mass the binding receives from
+/// `rotor._per_node_translational_masses`; `rotation_axis` / `rotation_center` default to none
+/// (required).  Only the OPERATOR is installed: the load `f_const` is whatever the caller passes
+/// (the centrifugal / Euler / gravity loads of the loop are not applied here).
+///
+/// The initial acceleration is the consistent one
+/// (`setup::consistent_initial_acceleration`), `a0 = M⁻¹ (f − K_t u0 − C v0 − G_cor v0)`.
 ///
 /// Returns `(times, history, m_diag)`:
 /// * `times`   — `n_steps + 1` instants, `t_0 = 0`;
@@ -1304,7 +1309,7 @@ pub(crate) fn run_inertial_rotor_fsi_solver(
 /// * `m_diag`  — the stepper's own lumped mass per reduced DOF (`NewmarkStepper::m_diag`).
 #[pyfunction]
 #[cfg(feature = "fsi")]
-#[pyo3(signature = (k_rows, k_cols, k_vals, m_rows, m_cols, m_vals, free_dofs, eta_k, eta_m, beta, gamma, dt, n_steps, u0=None, v0=None, f_const=None, record_dofs=None))]
+#[pyo3(signature = (k_rows, k_cols, k_vals, m_rows, m_cols, m_vals, free_dofs, eta_k, eta_m, beta, gamma, dt, n_steps, u0=None, v0=None, f_const=None, record_dofs=None, assembler=None, omega=0.0, rotation_axis=None, rotation_center=None, all_node_masses=None, include_kg=true, include_ksp=true, include_coriolis=true, dofs_per_node=6))]
 #[allow(clippy::too_many_arguments)]
 pub(crate) fn run_newmark_reduced_response<'py>(
     py: Python<'py>,
@@ -1325,11 +1330,23 @@ pub(crate) fn run_newmark_reduced_response<'py>(
     v0: Option<PyReadonlyArray1<f64>>,
     f_const: Option<PyReadonlyArray1<f64>>,
     record_dofs: Option<PyReadonlyArray1<usize>>,
+    assembler: Option<&PyMeshAssembler>,
+    omega: f64,
+    rotation_axis: Option<Vec<f64>>,
+    rotation_center: Option<Vec<f64>>,
+    all_node_masses: Option<PyReadonlyArray1<f64>>,
+    include_kg: bool,
+    include_ksp: bool,
+    include_coriolis: bool,
+    dofs_per_node: usize,
 ) -> PyResult<(
     Bound<'py, PyArray1<f64>>,
     Bound<'py, PyArray2<f64>>,
     Bound<'py, PyArray1<f64>>,
 )> {
+    use aeroelast_solvers::petsc::fsi::linear_elastic::FsiConfig;
+    use aeroelast_solvers::petsc::fsi::rotor_fsi::{RotorFsiConfig, RotorFsiSolver};
+    use aeroelast_solvers::petsc::fsi::rotor_physics::OmegaProvider;
     use aeroelast_solvers::petsc::fsi::setup;
     use pyo3::exceptions::{PyRuntimeError, PyValueError};
 
@@ -1351,8 +1368,92 @@ pub(crate) fn run_newmark_reduced_response<'py>(
     // Same reduction + lumped mass + stepper construction as run_rotor_fsi_solver.
     let sys = setup::reduce_system(kr, kc, kv, mr, mc, mv, fd, eta_k, eta_m);
     let n = sys.n_free;
-    let mut stepper = setup::build_newmark_stepper(&sys, beta, gamma, dt)
+    let stepper = setup::build_newmark_stepper(&sys, beta, gamma, dt)
         .map_err(|e| PyRuntimeError::new_err(e.to_string()))?;
+
+    // Rotating operator: owned by a RotorFsiSolver (never `run()`: no preCICE session).
+    let mut rotor: Option<RotorFsiSolver> = None;
+    let mut stepper = Some(stepper);
+    if let Some(asm) = assembler {
+        let geometry = |name: &str, v: &Option<Vec<f64>>| -> PyResult<[f64; 3]> {
+            let v = v
+                .as_ref()
+                .ok_or_else(|| PyValueError::new_err(format!("{name} is required with assembler")))?;
+            <[f64; 3]>::try_from(v.as_slice())
+                .map_err(|_| PyValueError::new_err(format!("{name} must have length 3")))
+        };
+        let axis = geometry("rotation_axis", &rotation_axis)?;
+        let center = geometry("rotation_center", &rotation_center)?;
+        let masses = all_node_masses
+            .as_ref()
+            .ok_or_else(|| PyValueError::new_err("all_node_masses is required with assembler"))?
+            .as_slice()
+            .map_err(err)?
+            .to_vec();
+        let inner = asm.inner().clone();
+        let n_full_dofs = inner.dofs_count;
+        let node_coords = inner.topology.node_coords.clone();
+        let m_lumped_full = setup::lump_full_mass_diag(mr, mv, n_full_dofs);
+        let config = RotorFsiConfig {
+            fsi: FsiConfig {
+                participant_name: String::new(),
+                config_file: String::new(),
+                coupling_mesh: String::new(),
+                write_data: String::new(),
+                read_data: String::new(),
+                ramp_time: 0.0,
+                force_max: None,
+            },
+            rotation_axis: axis,
+            rotation_center: center,
+            gravity: [0.0; 3],
+            include_centrifugal: false,
+            include_coriolis,
+            include_euler: false,
+            include_kg,
+            kg_update_interval: 0,
+            use_corotational_kt: false,
+            kt_coro_update_freq: 1,
+            include_ksp,
+            ksp_omega_threshold: 1.0e-4,
+            omega_rebuild_rel_high: 0.005,
+            omega_rebuild_rel_low: 0.003,
+            kg_use_deformed_coords: false,
+            kg_deflection_rebuild_rel_high: 0.01,
+            kg_deflection_rebuild_rel_low: 0.005,
+            dofs_per_node,
+            fluid_density: 0.0,
+            flow_velocity: 0.0,
+            rotor_radius: 0.0,
+            omega_mesh_name: None,
+            omega_write_data: None,
+            omega_vertex_coord: None,
+        };
+        let mut solver = RotorFsiSolver::new(
+            stepper.take().expect("stepper built above"),
+            config,
+            Vec::new(),
+            Vec::new(),
+            3,
+            OmegaProvider::Constant { omega },
+            node_coords,
+            masses,
+            m_lumped_full,
+            sys.k_rows.clone(),
+            sys.k_cols.clone(),
+            fd.to_vec(),
+            n_full_dofs,
+            Some(inner),
+        );
+        solver.install_rotating_operator(omega).map_err(err)?;
+        rotor = Some(solver);
+    }
+    let stepper: &mut aeroelast_solvers::petsc::elasticity::dynamic_newmark::NewmarkStepper =
+        match (&mut rotor, &mut stepper) {
+            (Some(r), _) => r.stepper_mut(),
+            (None, Some(s)) => s,
+            (None, None) => unreachable!("stepper is either owned here or by the rotor solver"),
+        };
 
     let vec_or_zero = |name: &str, a: &Option<PyReadonlyArray1<f64>>| -> PyResult<Vec<f64>> {
         match a {
@@ -1383,28 +1484,10 @@ pub(crate) fn run_newmark_reduced_response<'py>(
         )));
     }
 
-    // Consistent initial acceleration a0 = M^-1 (f - K u0 - C v0).
+    // Consistent initial acceleration a0 = M^-1 (f - K_t u0 - C v0 - G_cor v0).
     let m_diag = stepper.m_diag().to_vec();
-    let mut resid = f.clone();
-    for ((&r, &c), &k) in sys.k_rows.iter().zip(sys.k_cols.iter()).zip(sys.k_vals.iter()) {
-        let (r, c) = (r as usize, c as usize);
-        resid[r] -= k * u0[c] + eta_k * k * v0[c];
-    }
-    for i in 0..n {
-        resid[i] -= eta_m * m_diag[i] * v0[i];
-    }
-    let mut a0 = vec![0.0f64; n];
-    for i in 0..n {
-        if resid[i] != 0.0 {
-            if !(m_diag[i] > 0.0) {
-                return Err(PyValueError::new_err(format!(
-                    "reduced lumped mass is {} on reduced DOF {i} but the residual force is {:e}",
-                    m_diag[i], resid[i]
-                )));
-            }
-            a0[i] = resid[i] / m_diag[i];
-        }
-    }
+    let a0 = setup::consistent_initial_acceleration(stepper, eta_k, eta_m, &f, &u0, &v0)
+        .map_err(PyValueError::new_err)?;
     stepper.set_initial_conditions_with_acceleration(&u0, &v0, &a0);
 
     let mut times = Vec::with_capacity(n_steps + 1);

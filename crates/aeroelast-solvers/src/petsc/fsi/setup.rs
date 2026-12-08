@@ -236,6 +236,66 @@ pub fn lump_reduced_mass_diag(rows_red: &[i32], vals_red: &[f64], n_free: usize)
     m_diag
 }
 
+/// Row-sum lumped mass over the FULL (unreduced) DOF space: `m_full[i] = Σ_j |M_ij|`.
+///
+/// This is the mass `K_SP = −ω² M (I − n̂ n̂ᵀ)` is built from
+/// (`rotor_physics::build_ksp_vals`); `run_rotor_fsi_solver` and
+/// `run_newmark_reduced_response` both call it.  With nothing constrained it equals
+/// [`lump_reduced_mass_diag`].
+pub fn lump_full_mass_diag(rows: &[i32], vals: &[f64], n_full: usize) -> Vec<f64> {
+    let mut m_full = vec![0.0f64; n_full];
+    for (&row, &v) in rows.iter().zip(vals.iter()) {
+        if row >= 0 && (row as usize) < n_full {
+            m_full[row as usize] += v.abs();
+        }
+    }
+    m_full
+}
+
+/// Consistent initial acceleration of a (possibly rotating) stepper started from
+/// `(u0, v0)` under the constant load `f`:
+/// `a0 = M⁻¹ (f − K_t u0 − C v0 − G_cor v0)`, with `K_t = K + K_G + K_SP` the stepper's own
+/// tangent ([`NewmarkStepper::tangent_k_vals`]), `C = η_k K_t + η_m M` (the tangent-consistent
+/// Rayleigh damping `with_rayleigh_damping` installs) and `G_cor` the gyroscopic matrix in its
+/// LHS form.  Without `K_G`, `K_SP` and `G_cor` this is the T1 expression.
+pub fn consistent_initial_acceleration(
+    stepper: &NewmarkStepper,
+    eta_k: f64,
+    eta_m: f64,
+    f: &[f64],
+    u0: &[f64],
+    v0: &[f64],
+) -> Result<Vec<f64>, String> {
+    let n = stepper.n_dofs();
+    let m_diag = stepper.m_diag();
+    let kt = stepper.tangent_k_vals();
+    let mut resid = f.to_vec();
+    for ((&r, &c), &k) in stepper.k_rows().iter().zip(stepper.k_cols().iter()).zip(kt.iter()) {
+        let (r, c) = (r as usize, c as usize);
+        resid[r] -= k * u0[c] + eta_k * k * v0[c];
+    }
+    let (g_rows, g_cols, g_vals) = stepper.gyroscopic_coo();
+    for ((&r, &c), &g) in g_rows.iter().zip(g_cols.iter()).zip(g_vals.iter()) {
+        resid[r as usize] -= g * v0[c as usize];
+    }
+    for i in 0..n {
+        resid[i] -= eta_m * m_diag[i] * v0[i];
+    }
+    let mut a0 = vec![0.0f64; n];
+    for i in 0..n {
+        if resid[i] != 0.0 {
+            if !(m_diag[i] > 0.0) {
+                return Err(format!(
+                    "reduced lumped mass is {} on reduced DOF {i} but the residual force is {:e}",
+                    m_diag[i], resid[i]
+                ));
+            }
+            a0[i] = resid[i] / m_diag[i];
+        }
+    }
+    Ok(a0)
+}
+
 /// K, lumped M and Rayleigh C on the free DOFs, all on K's reduced sparsity —
 /// exactly what [`NewmarkStepper::new`] consumes.
 pub struct ReducedSystem {
@@ -817,6 +877,45 @@ mod tests {
         }
         assert!(worst < 1e-8, "max |u - phi cos(n theta)| = {worst:e} (ω={omega}, row-sum M)");
         assert_eq!(sys.m_diag, vec![5.0, 3.0]);
+    }
+
+    // ── Case 2 helpers (fsi-analytic-ladder T3) ──────────────────────────────
+
+    /// With nothing constrained the full-space lumping is the reduced one, entry by entry.
+    #[test]
+    fn lump_full_mass_equals_reduced_when_nothing_is_constrained() {
+        let (mr, mc, mv, _, _) = consistent_mass_coo();
+        let all = vec![0i32, 1, 2, 3];
+        let (mr_red, _, mv_red) = reduce_coo(&mr, &mc, &mv, &all);
+        let reduced = lump_reduced_mass_diag(&mr_red, &mv_red, 4);
+        let full = lump_full_mass_diag(&mr, &mv, 4);
+        assert_eq!(full, reduced);
+        for (g, e) in full.iter().zip([7.5, 4.95, 7.7, 2.75]) {
+            assert!((g - e).abs() < 1e-14, "{full:?}"); // hand sums of |M| over the whole row
+        }
+    }
+
+    /// Rows outside `0..n_full` (a stray COO entry) are dropped, not wrapped or panicked on.
+    #[test]
+    fn lump_full_mass_ignores_out_of_range_rows() {
+        let full = lump_full_mass_diag(&[0, 5, -1, 1], &[1.0, 9.0, 9.0, -2.0], 2);
+        assert_eq!(full, vec![1.0, 2.0]);
+    }
+
+    /// Without K_G, K_SP, G_cor and damping the consistent a0 is the T1 one, M a0 = f − K u0.
+    #[test]
+    fn consistent_a0_without_rotation_is_f_minus_k_u0_over_m() {
+        let kr = vec![0i32, 0, 1, 1];
+        let kc = vec![0i32, 1, 0, 1];
+        let kv = vec![2.0, -1.0, -1.0, 1.0];
+        let mv = vec![4.0, 1.0, 1.0, 2.0];
+        let free = vec![0i32, 1];
+        let sys = reduce_system(&kr, &kc, &kv, &kr, &kc, &mv, &free, 0.0, 0.0);
+        let stepper = build_newmark_stepper(&sys, 0.25, 0.5, 0.01).expect("stepper");
+        let (u0, v0, f) = ([0.5, -0.25], [0.0, 0.0], [1.0, 0.0]);
+        let a0 = consistent_initial_acceleration(&stepper, 0.0, 0.0, &f, &u0, &v0).unwrap();
+        // M_lump = diag(5, 3); K u0 = [2*0.5 + 0.25, -0.5 - 0.25] = [1.25, -0.75]
+        assert_eq!(a0, vec![(1.0 - 1.25) / 5.0, (0.0 + 0.75) / 3.0]);
     }
 
     // ── Inertial solver helper tests ─────────────────────────────────────────
