@@ -1453,6 +1453,24 @@ impl NewmarkStepper {
         &self.ksp_diag
     }
 
+    /// The stiffness the integrator sees: `K + K_G_base + K_G_dyn + K_SP` per COO entry (the
+    /// matrix `refactorize` puts in `K_eff`), aligned to the K sparsity pattern.
+    pub fn tangent_k_vals(&self) -> Vec<f64> {
+        self.k_vals
+            .iter()
+            .zip(self.kg_base_vals.iter())
+            .zip(self.kg_vals.iter())
+            .zip(self.ksp_diag.iter())
+            .map(|(((k, kg_base), kg), ksp)| k + kg_base + kg + ksp)
+            .collect()
+    }
+
+    /// The Coriolis gyroscopic matrix `G_cor` (LHS form, `+2 m Ω̃`) as reduced COO triplets;
+    /// empty when none was installed (`update_spin_softening_and_gyroscopic`).
+    pub fn gyroscopic_coo(&self) -> (&[i32], &[i32], &[f64]) {
+        (&self.g_cor_rows, &self.g_cor_cols, &self.g_cor_vals)
+    }
+
     /// Return the number of times `refactorize()` has been called since construction.
     ///
     /// Used in tests to assert the single-refactorization invariant: when K(θ), K_G and

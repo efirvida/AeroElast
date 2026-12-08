@@ -1,0 +1,40 @@
+# FSI analytic ladder, case 3: fluid-side configuration, read by tools/ladder_case3_fluid.py (the synthetic strip participant,
+# SyntheticStripParticipant from tests/support/synthetic_strip_aero.py; the preCICE loop is BEMFSIParticipant.run, untouched).
+# tools/ladder_case3_run.py setup substitutes the numbers (all of them are recorded in case.json as well).
+participant: Fluid
+config_file: precice-config.xml
+coupling_mesh: Fluid-Mesh
+displacement_data: Displacement
+mesh_file: @WING_MESH@
+bem:
+  wind_speed: @V@               # m/s; q = 0.5 rho v^2 = @Q@ Pa
+  air_density: 1.225
+  pitch: 0.0
+  yaw: 0.0
+  omega:
+    initial: 0.0                # parked
+    mesh: GlobalFluidMesh
+    data: AngularVelocity
+    vertex: [0.0, 0.0, 0.0]
+  span_direction: [0.0, 0.0, 1.0]
+  normal_direction: [0.0, 1.0, 0.0]
+  hub_radius: 0.0
+  n_blades: 1
+  deformed_twist: @DEFORMED_TWIST@     # two-way: the production twist read feeds the law; one-way: false
+  deformed_radius: false
+  deformed_precurve: false
+  wall_flow_realisation: @WALL_FLOW@
+synthetic:
+  lift_slope: @LIFT_SLOPE@      # a [1/rad]
+  alpha0: @ALPHA0@              # rad
+  chord: @CHORD@                # m (the box width)
+  span: @SPAN@                  # m
+  n_strips: @N_STRIPS@
+  aerodynamic_center: @AC@      # fraction of chord from the leading edge (+x): 0.25 -> 0.25 c ahead of the elastic axis
+  section_weights: @WEIGHTS@    # production | equal
+  wall: {e: @E@, nu: @NU@, rho: @RHO@, thickness: @WALL@}   # section property of the element set 'walls' (read only when bem.wall_flow_realisation is true)
+output:
+  folder: bem_fsi_results
+  log_interval: 100
+  write_vtu: false
+  dump_every: @DUMP_EVERY@

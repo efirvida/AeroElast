@@ -479,6 +479,26 @@ impl RotorFsiSolver {
         }
     }
 
+    /// Install the rotating-frame operator the way `run()` does, without preCICE: `K_SP` and the
+    /// Coriolis gyroscopic matrix (`apply_ksp`, the loop's initial build) and `K_G` from the
+    /// centrifugal static-solve prestress at `X0` (`update_kg_if_needed`, the loop's rebuild
+    /// at the first converged window; `ω_sq_at_last_kg` starts at −∞ so it always fires).
+    /// Each is subject to the same flags as in the loop: with `include_ksp = false` neither
+    /// `K_SP` nor `G_cor` is installed (the Coriolis matrix is built inside `apply_ksp`), with
+    /// `include_kg = false` or no assembler there is no `K_G`.  The preCICE-free entry
+    /// `run_newmark_reduced_response` (fsi-analytic-ladder case 2) is the only caller.
+    pub fn install_rotating_operator(&mut self, omega: f64) -> Result<(), FsiError> {
+        self.apply_ksp(omega)?;
+        let u_zero = vec![0.0f64; self.stepper.n_dofs()];
+        self.update_kg_if_needed(omega, &u_zero, 1)
+    }
+
+    /// The Newmark stepper this solver drives (for preCICE-free use after
+    /// [`install_rotating_operator`](Self::install_rotating_operator)).
+    pub fn stepper_mut(&mut self) -> &mut NewmarkStepper {
+        &mut self.stepper
+    }
+
     /// Build spin-softening K_SP and Coriolis gyroscopic matrix, apply to stepper.
     ///
     /// K_SP: spin-softening translational block operator
@@ -1469,6 +1489,13 @@ mod tests {
 
     /// Build a RotorFsiSolver on the clamped hub plate (3 x 2 MITC4, hub offset 1 m).
     fn plate_solver(deformed: bool) -> (RotorFsiSolver, MeshAssembler, Vec<usize>) {
+        plate_solver_with(|cfg| cfg.kg_use_deformed_coords = deformed)
+    }
+
+    /// Same fixture with a caller-supplied edit of the configuration.
+    fn plate_solver_with(
+        edit: impl FnOnce(&mut RotorFsiConfig),
+    ) -> (RotorFsiSolver, MeshAssembler, Vec<usize>) {
         use crate::petsc::elasticity::prestress::test_support::hub_plate;
         use std::collections::BTreeMap;
 
@@ -1498,7 +1525,7 @@ mod tests {
         )
         .unwrap();
         let mut cfg = dummy_config(1);
-        cfg.kg_use_deformed_coords = deformed;
+        edit(&mut cfg);
         let n_full = asm.dofs_count;
         let coords = asm.topology.node_coords.clone();
         let solver = RotorFsiSolver::new(
@@ -1702,5 +1729,173 @@ mod tests {
             (steady_ratio - at_rebuild).abs() <= 0.01 && at_rebuild > 0.5 * steady_ratio,
             "K_G(u) last rebuilt at ratio {at_rebuild}, steady ratio {steady_ratio}"
         );
+    }
+
+    // ── fsi-analytic-ladder case 2: the preCICE-free rotating operator ───────
+    //
+    // `install_rotating_operator` is `apply_ksp` (K_SP, G_cor) + the K_G rebuild, i.e. the
+    // construction `run()` performs; these tests pin what each flag puts in the stepper.
+
+    /// The hub-plate rotor with the given flags and Omega, operator installed (axis z, unit
+    /// nodal mass, 6 DOF per node).
+    fn plate_with_operator(
+        omega: f64,
+        include_kg: bool,
+        include_ksp: bool,
+        include_coriolis: bool,
+    ) -> (RotorFsiSolver, Vec<usize>) {
+        let (mut solver, _asm, free) = plate_solver_with(|cfg| {
+            cfg.include_kg = include_kg;
+            cfg.include_ksp = include_ksp;
+            cfg.include_coriolis = include_coriolis;
+        });
+        solver.install_rotating_operator(omega).unwrap();
+        (solver, free)
+    }
+
+    /// K_SP = -w^2 m (I - n n^T) on the 3x3 translational block of each node (n = z, m = 1):
+    /// x and y -144, z 0, nothing on rotations or between nodes.  Expected values are written
+    /// out per (local row, local col), not recomputed with the production function.
+    fn assert_ksp_is_spin_softening(solver: &mut RotorFsiSolver, free: &[usize], w2: f64) {
+        let ksp = solver.stepper.ksp_vals().to_vec();
+        let (rows, cols) = (solver.k_rows.clone(), solver.k_cols.clone());
+        let mut checked_block = 0;
+        for ((&r, &c), &v) in rows.iter().zip(&cols).zip(&ksp) {
+            let (gr, gc) = (free[r as usize], free[c as usize]);
+            let same_node = gr / 6 == gc / 6;
+            let (lr, lc) = (gr % 6, gc % 6);
+            let expected = if same_node && lr == lc && lr < 2 { -w2 } else { 0.0 };
+            assert!((v - expected).abs() < 1e-12, "K_SP[{gr},{gc}] = {v}, expected {expected}");
+            if expected != 0.0 {
+                checked_block += 1;
+            }
+        }
+        assert!(checked_block > 0 || w2 == 0.0, "no K_SP entry found on the K sparsity");
+    }
+
+    #[test]
+    fn install_rotating_operator_puts_ksp_kg_and_coriolis_in_the_stepper() {
+        let (mut solver, free) = plate_with_operator(12.0, true, true, true);
+        assert_ksp_is_spin_softening(&mut solver, &free, 144.0);
+        let kg_norm = solver.stepper.kg_base_vals().iter().map(|x| x * x).sum::<f64>().sqrt();
+        assert!(kg_norm > 1.0, "K_G must be the centrifugal static-solve one, norm {kg_norm}");
+        // G_cor (LHS form 2 m Omega~, axis z): G[x,y] = -2 m w, G[y,x] = +2 m w = 24 in magnitude
+        let (gr, gc, gv) = solver.stepper.gyroscopic_coo();
+        assert!(!gv.is_empty());
+        for ((&r, &c), &v) in gr.iter().zip(gc).zip(gv) {
+            let (a, b) = (free[r as usize], free[c as usize]);
+            assert_eq!(a / 6, b / 6, "Coriolis couples DOFs of one node only");
+            let expected = match (a % 6, b % 6) {
+                (0, 1) => -24.0,
+                (1, 0) => 24.0,
+                other => panic!("unexpected Coriolis block {other:?}"),
+            };
+            assert!((v - expected).abs() < 1e-12, "G_cor[{a},{b}] = {v}, expected {expected}");
+        }
+    }
+
+    #[test]
+    fn install_rotating_operator_honours_each_switch() {
+        // Coriolis off: K_SP and K_G stay, no gyroscopic matrix.
+        let (mut s, free) = plate_with_operator(12.0, true, true, false);
+        assert_ksp_is_spin_softening(&mut s, &free, 144.0);
+        assert!(s.stepper.gyroscopic_coo().2.is_empty());
+        assert!(s.stepper.kg_base_vals().iter().any(|&x| x != 0.0));
+        // K_G off: no prestress stiffness; K_SP and G_cor stay.
+        let (mut s, free) = plate_with_operator(12.0, false, true, true);
+        assert_ksp_is_spin_softening(&mut s, &free, 144.0);
+        assert!(s.stepper.kg_base_vals().iter().all(|&x| x == 0.0));
+        assert!(!s.stepper.gyroscopic_coo().2.is_empty());
+        // K_SP off: the production loop builds the Coriolis matrix inside apply_ksp, so with
+        // include_ksp = false the gyroscopic matrix is NOT installed even if include_coriolis.
+        let (mut s, free) = plate_with_operator(12.0, true, false, true);
+        assert_ksp_is_spin_softening(&mut s, &free, 0.0);
+        assert!(s.stepper.gyroscopic_coo().2.is_empty(), "G_cor is gated by include_ksp");
+        assert!(s.stepper.kg_base_vals().iter().any(|&x| x != 0.0));
+        // Omega = 0: nothing rotating is installed.
+        let (mut s, free) = plate_with_operator(0.0, true, true, true);
+        assert_ksp_is_spin_softening(&mut s, &free, 0.0);
+        assert!(s.stepper.gyroscopic_coo().2.is_empty());
+        assert!(s.stepper.kg_base_vals().iter().all(|&x| x.abs() < 1e-12));
+    }
+
+    /// One node, three translational DOF, zero stiffness, mass m = 2.5, rotation about +y.
+    /// A point at rest in the inertial frame moves in a straight line, so in the rotating frame
+    /// `x + i z = (x0 + i z0) e^{+i Omega t}` (a rotation about +y takes z to x, so the rotating
+    /// axes turn the other way and the point turns from x toward z).  With
+    /// `q(0) = 1`, `q'(0) = i Omega` the exact path is `(cos Omega t, 0, sin Omega t)`.  The
+    /// equation has two ingredients only: K_SP (centrifugal, -Omega^2 m on x and z) and the
+    /// Coriolis matrix; the sign of either one flips the path.
+    /// Metric: max_n |u_n - exact| over 1.5 revolutions at Omega dt = 0.01.  Tolerance 1e-3:
+    /// the average-acceleration phase error is Omega t (Omega dt)^2 / 12 = 8e-5 at the end
+    /// (the double root lambda = i Omega allows a secular term of the same order).
+    fn free_particle_path(include_coriolis: bool) -> (f64, Vec<f64>, Vec<f64>) {
+        let (m, omega, dt) = (2.5, 2.0, 0.005);
+        let k_rows: Vec<i32> = (0..9).map(|i| i / 3).collect();
+        let k_cols: Vec<i32> = (0..9).map(|i| i % 3).collect();
+        let zeros = vec![0.0; 9];
+        let m_vals: Vec<f64> = (0..9).map(|i| if i / 3 == i % 3 { m } else { 0.0 }).collect();
+        let stepper = NewmarkStepper::new(
+            &k_rows, &k_cols, &zeros, &k_rows, &k_cols, &m_vals, &k_rows, &k_cols, &zeros, 3,
+            0.25, 0.5, dt,
+        )
+        .unwrap();
+        let mut cfg = dummy_config(1);
+        cfg.rotation_axis = [0.0, 1.0, 0.0];
+        cfg.dofs_per_node = 3;
+        cfg.include_coriolis = include_coriolis;
+        let mut solver = RotorFsiSolver::new(
+            stepper,
+            cfg,
+            Vec::new(),
+            Vec::new(),
+            3,
+            OmegaProvider::Constant { omega },
+            vec![0.0; 3],
+            vec![m],
+            vec![m; 3],
+            k_rows,
+            k_cols,
+            vec![0, 1, 2],
+            3,
+            None,
+        );
+        solver.install_rotating_operator(omega).unwrap();
+        let stepper = solver.stepper_mut();
+        let (u0, v0) = ([1.0, 0.0, 0.0], [0.0, 0.0, omega]);
+        let a0 = crate::petsc::fsi::setup::consistent_initial_acceleration(
+            stepper, 0.0, 0.0, &[0.0; 3], &u0, &v0,
+        )
+        .unwrap();
+        stepper.set_initial_conditions_with_acceleration(&u0, &v0, &a0);
+        let mut worst = 0.0f64;
+        let n_steps = (1.5 * 2.0 * std::f64::consts::PI / omega / dt) as usize;
+        for n in 1..=n_steps {
+            stepper.step(&[0.0; 3], dt).unwrap();
+            let t = n as f64 * dt;
+            let u = stepper.current_u();
+            let exact = [(omega * t).cos(), 0.0, (omega * t).sin()];
+            for d in 0..3 {
+                worst = worst.max((u[d] - exact[d]).abs());
+            }
+        }
+        (worst, a0, stepper.current_u().to_vec())
+    }
+
+    #[test]
+    fn rotating_frame_free_particle_follows_the_inertial_straight_line() {
+        let (worst, a0, u_end) = free_particle_path(true);
+        // a0 = -Omega^2 (1, 0, 0): K_SP gives +Omega^2, Coriolis -2 Omega^2
+        assert!((a0[0] + 4.0).abs() < 1e-12 && a0[1] == 0.0 && a0[2].abs() < 1e-12, "a0 = {a0:?}");
+        assert!(worst < 1e-3, "max |u - (cos Omega t, 0, sin Omega t)| = {worst:e}");
+        assert!(u_end[1].abs() < 1e-14, "the axis DOF must stay at rest, y = {}", u_end[1]);
+    }
+
+    /// The same system without the Coriolis matrix is NOT the straight line: the check above
+    /// can fail, and the switch really removes the term.
+    #[test]
+    fn rotating_frame_free_particle_without_coriolis_leaves_the_straight_line() {
+        let (worst, _, _) = free_particle_path(false);
+        assert!(worst > 0.5, "without G_cor the path must differ by O(1), got {worst:e}");
     }
 }

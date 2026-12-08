@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--
+  preCICE configuration: FSI analytic ladder, case 3 (torsional divergence of a straight wing, synthetic strip aerodynamics).
+  Same structure as tools/l5tw_t5_cases/precice-config.xml.in (parallel-implicit, IQN-ILS, relative convergence 1e-4 on
+  Displacement and Force, AngularVelocity and Theta exchanged at the hub vertex); only the time-window size (@DT@), the end time
+  (@MAXT@) and the tip watch-point differ.  Both participants run from the case directory (exchange-directory=".").
+-->
+<precice-configuration>
+
+  <profiling mode="off" />
+
+  <log>
+    <sink
+      filter="%Severity% > debug and %Rank% = 0"
+      format="---[precice] %ColorizedSeverity% %Message%"
+      enabled="true" />
+  </log>
+
+  <data:vector name="Force" />
+  <data:vector name="Displacement" />
+  <data:scalar name="AngularVelocity" />
+  <data:scalar name="Theta" />
+
+  <mesh name="Fluid-Mesh" dimensions="3">
+    <use-data name="Force" />
+    <use-data name="Displacement" />
+  </mesh>
+
+  <mesh name="Solid-Mesh" dimensions="3">
+    <use-data name="Force" />
+    <use-data name="Displacement" />
+  </mesh>
+
+  <mesh name="GlobalFluidMesh" dimensions="3">
+    <use-data name="AngularVelocity" />
+    <use-data name="Theta" />
+  </mesh>
+
+  <mesh name="GlobalSolidMesh" dimensions="3">
+    <use-data name="AngularVelocity" />
+    <use-data name="Theta" />
+  </mesh>
+
+  <participant name="Fluid">
+    <provide-mesh name="Fluid-Mesh" />
+    <receive-mesh name="Solid-Mesh" from="Solid" />
+
+    <write-data name="Force"        mesh="Fluid-Mesh" />
+    <read-data  name="Displacement" mesh="Fluid-Mesh" />
+
+    <mapping:nearest-neighbor direction="write"
+                               from="Fluid-Mesh" to="Solid-Mesh"
+                               constraint="conservative" />
+    <mapping:nearest-neighbor direction="read"
+                               from="Solid-Mesh" to="Fluid-Mesh"
+                               constraint="consistent" />
+
+    <provide-mesh name="GlobalFluidMesh" />
+    <receive-mesh name="GlobalSolidMesh" from="Solid" />
+
+    <read-data name="AngularVelocity" mesh="GlobalFluidMesh" />
+    <read-data name="Theta" mesh="GlobalFluidMesh" />
+
+    <mapping:nearest-neighbor direction="read"
+                               from="GlobalSolidMesh" to="GlobalFluidMesh"
+                               constraint="consistent" />
+  </participant>
+
+  <participant name="Solid">
+    <provide-mesh name="Solid-Mesh" />
+
+    <write-data name="Displacement" mesh="Solid-Mesh" />
+    <watch-point mesh="Solid-Mesh" name="tip" coordinate="0.0;0.0;@SPAN@" />
+    <read-data  name="Force"        mesh="Solid-Mesh" />
+
+    <provide-mesh name="GlobalSolidMesh" />
+
+    <write-data name="AngularVelocity" mesh="GlobalSolidMesh" />
+    <write-data name="Theta" mesh="GlobalSolidMesh" />
+  </participant>
+
+  <m2n:sockets acceptor="Solid" connector="Fluid" exchange-directory="." />
+
+  <coupling-scheme:parallel-implicit>
+    <time-window-size value="@DT@" />
+    <max-time value="@MAXT@" />
+
+    <participants first="Fluid" second="Solid" />
+
+    <exchange data="Force"           mesh="Solid-Mesh"       from="Fluid" to="Solid" />
+    <exchange data="Displacement"    mesh="Solid-Mesh"       from="Solid" to="Fluid" />
+    <exchange data="AngularVelocity" mesh="GlobalSolidMesh"  from="Solid" to="Fluid" initialize="true" />
+    <exchange data="Theta" mesh="GlobalSolidMesh"  from="Solid" to="Fluid" initialize="true" />
+
+    <max-iterations value="30" />
+
+    <relative-convergence-measure limit="1e-4" data="Displacement" mesh="Solid-Mesh" />
+    <relative-convergence-measure limit="1e-4" data="Force"        mesh="Solid-Mesh" />
+
+    <acceleration:IQN-ILS>
+      <data name="Displacement" mesh="Solid-Mesh" />
+      <preconditioner type="residual-sum" />
+      <filter type="QR2" limit="1e-2" />
+      <initial-relaxation value="0.5" />
+      <max-used-iterations value="20" />
+      <time-windows-reused value="0" />
+    </acceleration:IQN-ILS>
+  </coupling-scheme:parallel-implicit>
+
+</precice-configuration>
