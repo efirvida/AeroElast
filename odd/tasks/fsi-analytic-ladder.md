@@ -29,11 +29,11 @@ than the blade, so flow errors are separated from model errors. The known blade 
 
 - T0 | S3 | explorer | done (L3) | map: how to drive the production stepper on a simple mesh without a blade, which mesh and
   reference helpers exist, whether the BEM can run pure strip theory or a synthetic aero participant is needed | -
-- T1 | S3.1 S4 S6 | worker (with T2, one unit) | pending | case 1 on the stepper as the FSI bindings build it: preCICE-free entry
+- T1 | S3.1 S4 S6 | worker (with T2, one unit) | done on a private build (L4, ca7ff689); GREEN on the installed extension pending | case 1 on the stepper as the FSI bindings build it: preCICE-free entry
   sharing the bindings' reduction + mass construction; closed box cantilever (analytic_beam_helpers.build_box); free-vibration
   period and step-load peak; references parked_reference / Timoshenko and the stepper-vs-own-modal period with the Newmark
   average-acceleration elongation; RED on the current mass | -
-- T2 | S4 | worker (with T1) | pending | fix the stepper mass in Rust at the four positional sites (one shared function, row sum
+- T2 | S4 | worker (with T1) | fix done, cargo 128/128 (L4, ca7ff689); shared rebuild, differential check and suite pending | fix the stepper mass in Rust at the four positional sites (one shared function, row sum
   by reduced row index), cargo tests; NO maturin rebuild into the shared environment by the worker (parent rebuilds when no blade
   job runs), then case 1 GREEN, differential check, full-suite measurement | -
 - T3 | S3.2 S6 | TBD (needs the T1 entry) | pending | case 2: rotating uniform box, free vibration on the stepper with K_G + K_SP vs
@@ -73,3 +73,24 @@ than the blade, so flow errors are separated from model errors. The known blade 
   Parent decisions: the mass fix is a row sum by reduced row index (the documented intent, and what m_lumped_full at fsi.rs:664-669
   already does); case 1 gets a preCICE-free pyfunction that shares the reduction + mass + stepper construction with the FSI
   bindings, so the test exercises the production construction, not a copy; the full preCICE loop is exercised by case 3.
+- L4 (2026-12-08, T1/T2 worker; commit ca7ff689; cargo job 11777352; private builds $SCRATCH/tmp/ladder/ext/{red,green}).
+  Callers' M per site: fsi.rs:186 run_fsi_solver (linear_dynamic.py:921) CONSISTENT, the "already lumped" comment was stale;
+  :376 stress-stiffened CONSISTENT; :648 production rotor CONSISTENT; :1107 inertial rotor diagonal (assemble_mass_matrix_lumped),
+  unchanged by the fix (pinned on the real assembler output). So three solvers integrated with the positional mass, not one.
+  Fix: setup.rs lump_reduced_mass_diag (row sum of |M| by reduced row index), reduce_system and build_newmark_stepper shared by the
+  four bindings and by the new preCICE-free run_newmark_reduced_response. Cargo RED: m_diag [4.0, 0.25, 1.0] vs row sums
+  [5.5, 4.25, 2.75]; free vibration max error 2.86 vs 1e-8. GREEN: petsc:: 128/128.
+  Case 1, box 40x2 (328 nodes, MITC3, clamped root), tolerances written before the run. RED on the positional mass: stepper mass
+  261 / 233 / 233 kg vs 12 960 kg (-98 %), zero and 1e-16..1e-20 translational entries (the dynamic tests stop on the worker's
+  zero-mass guard, not on a measured period). GREEN: total mass 12 960 kg in x, y, z (1e-10); period elongation N=32 3.2252e-3 vs
+  (omega dt)^2/12 3.2335e-3 (0.26 %, tol 1 %), N=64 8.0397e-4 vs 8.0448e-4 (0.064 %), ratio 4.0116 vs 4.0194 (tol 3 %); tip
+  history vs exact recursion 4e-9; step load peak/static 1.9532 (2 +- 0.061 from the modal content, c1 0.970), mean over whole
+  periods 1.000025 (1 +- 1.8e-4). Mass-independent checks (would not go RED on the old mass): the step peak ratio and (b) below.
+  FINDING (b): the discrete first flap frequency vs Timoshenko is +19.99 % at (40,2), +5.43 % at (80,4), +1.44 % at (160,8),
+  observed order 1.92; the 2 % bound holds only at (160,8). Lumped and consistent frequencies agree to 0.01 %, so it is the
+  stiffness-side discretisation of the box (MITC3), not the mass. The integrator checks compare against the discrete model's own
+  frequency and are not affected; case 2 and case 3 must run on a mesh where (b) is converged.
+  Rotational lumped entries: positive, 3.16e-3..1.05e-2 kg m^2, no row sum <= 0 before abs. Not touched, to audit:
+  solvers.rs:658 compute_rayleigh_auto pairs K's rows with M's values (correct only if K and M share the COO pattern).
+  Consequence: after the rebuild every transient of LinearDynamicFSISolver, StressStiffenedFSISolver and the production rotor
+  solver moves; earlier transients from them are not comparable.

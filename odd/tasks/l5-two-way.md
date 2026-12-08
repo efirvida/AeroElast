@@ -47,7 +47,7 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
 - T4b | S4 S5 | parent + worker | done (L36): channel +2.03 % torque/power, +1.71 % thrust of rigid; closes 2.0 of 5.1 pp torque delta; structure feedback <= 0.11 m flap, 0.06 deg twist | the T5f coned N20 two-way twin with deformed_precurve false (T5f has it true): the flap/precurve channel effect on means, flex-minus-rigid deltas, tip flap/edge and twist in the coned two-way, vs OpenFAST with/without the channel (L4)
 - T14 | S5 S2 | worker | done (L34, f42157ec): torsion 9 %, shear-centre/bend-twist pair 96 %; l3-v2 solid estimated ~70 % toward the shell (not measured at z 30-69) | twist r/R 0.6 gap (coned N20, rigid-slab read -0.483 deg: BeamDyn nonlinearity 51 %, linear structure 47 %, L32): split the linear-structure part into torsional stiffness (shell equivalent GJ vs SONATA K44, S-7), bend-twist coupling (SONATA 6x6 off-diagonals zeroed vs full) and the axis about which the moment is introduced/read, under the same T5f mean loads; nonlinear part left to the T8 solver
 - T15 | S5 S6 | worker | N20 done (L38, L39): no verdict change, cross-application rerun on the run mesh; N30 UNSTABLE on the merged mesh (L39), open; suite triaged (bd4a74f0), cap ring fix (L39) | re-measure on the merged gmsh-mesh-quality mesh (5bf56275: tip_cap default True, web-aware inset, final quality gate): quality gate at N20/N30, the T5f coned two-way N20 + N30 and its cross-application, the full suite --record; old-vs-new mesh delta per T5f quantity; confirm whether the v2 test path (generate_mesh_gmsh, L3 anchors) is untouched
-- T16 | S5 S6 | worker | pending (L42) | web-end thickness floor: sweep the floor between 0.48 and 1 mm (diag scripts, N20 + N30,
+- T16 | S5 S6 | worker | done (L43, b09d8f99): option web_min_thickness, default off; 1 mm recommended; production value and default not decided | web-end thickness floor: sweep the floor between 0.48 and 1 mm (diag scripts, N20 + N30,
   true mass), then implement it in the mesher as an explicit option, default off and bit-identical, RED-first; confirm on the
   production path (no script override) that K + K_G + K_SP has no negative eigenvalue at N20 and N30
 
@@ -651,3 +651,20 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
   teoricos". Parent: T16 opened (the L41 recommendation: thickness floor, threshold swept first). The stepper mass fix (L40) moves
   to fsi-analytic-ladder T1/T2, where case 1 is its RED test. No transient blade number is read before that closes. The floor is
   an option with default off so no existing mesh or anchor moves; whether it becomes the default is a later user decision.
+- L43 (2026-12-08, T16 worker; commit b09d8f99; logs/l5_twoway/t15/README.md section 10, diag/t16_prod_table.md; meshes
+  GmshBladeMesh chord-scaled, cap on, E = N20 38485 / 39667, A = N30 83953 / 85721). Floor sweep, negatives of K + K_G + K_SP and
+  true-mass growth: N20 0.5 mm 1 neg unstable, 0.6 mm 1 neg unstable, 0.65 mm 0 stable; N30 0.5 / 0.6 / 0.75 mm 1 neg unstable,
+  0.85 mm 0 stable; 1 and 2 mm 0 stable at both. Threshold bracket N20 (0.60, 0.65], N30 (0.75, 0.85] mm: it RISES with
+  refinement, so a fixed floor is not mesh-robust in principle; it holds in the N20-N30 range, nothing measured outside.
+  Implementation: gmsh_blade.floor_web_thickness adds the deficit to the core (foam) ply only, on web elements under the floor
+  outboard of the web's thickest element; faces keep their windIO thickness; symmetric stack required. Option web_min_thickness
+  (metres, default None), under mesh.generator.params of a GmshBladeMesh case (type BladeMesh does not forward it: runner.py
+  _BLADE_MESH_FORWARD_KEYS untouched). Off = sha256-identical mesh arrays at N20 and N30 vs the base commit. Production path at
+  1 mm reproduces the L41 script variant to zero relative difference: 8 (N20) / 20 (N30) elements changed, negatives 1 -> 0 and
+  3 -> 0, true-mass growth +71.6 -> -0.571 and +170 -> -0.529 /s (1000 steps -0.123 / -0.124), mass +0.0047 / +0.0044 kg, first
+  flap / edge / torsion <= 0.00013 %. Tests: test_gmsh_web_floor.py 20 passed; mesh tests 278 passed, 1 failed
+  (test_runner_gmsh_blade_dispatch_is_unchanged, FileNotFoundError blade.yaml, also red on the base src); check.sh quick OK.
+  The production-path check caught a first-version bug (staggered gmsh rows at N30, 10 of 20 elements floored), fixed and pinned.
+  Side effect: v2_blade.source_digest() hashes gmsh_blade.py, so the v2 mesh caches regenerate (same arrays).
+  Not measured: any deflection or S-4 anchor under the floor, N outside 20-30, the floor with the Rust mass fix in the two-way
+  loop. Open for the user: the production value (1 mm recommended, 1.18x over the N30 upper bracket) and whether it is the default.
