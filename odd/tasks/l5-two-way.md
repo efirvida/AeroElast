@@ -50,9 +50,12 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
 - T16 | S5 S6 | worker | done (L43, b09d8f99): option web_min_thickness, default off; 1 mm recommended; production value and default not decided | web-end thickness floor: sweep the floor between 0.48 and 1 mm (diag scripts, N20 + N30,
   true mass), then implement it in the mesher as an explicit option, default off and bit-identical, RED-first; confirm on the
   production path (no script override) that K + K_G + K_SP has no negative eigenvalue at N20 and N30
-- T17 | S5 S6 | worker + parent | pending (L44) | re-measure the T5f/T15 coned two-way on the merged mesh with the stepper mass fix
+- T17 | S5 S6 | worker + parent | N20 run done, NOT SETTLED (L45): growing flap oscillation with the real mass; no steady value; diagnosis T18 | re-measure the T5f/T15 coned two-way on the merged mesh with the stepper mass fix
   (ca7ff689) and web_min_thickness 0.001: N20 and N30, same settings as T15 otherwise; T17 - T15 delta per quantity at N20, the
   N20-N30 band, stability at N30; cross-application after the runs
+- T18 | S5 | worker + parent | pending (L45) | isolate the coupled flap oscillation of T17 on a cheaper converged-range mesh (N15):
+  one-way dynamic under frozen mean loads (expected decay at the Rayleigh rate), two-way baseline, two-way with one feedback
+  channel off at a time (deformed twist, deformed radius, deformed precurve); growth rate and frequency per run
 
 ## Log
 
@@ -676,3 +679,24 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
   src and of the installed extension (mass fix in, case 2 refactor not needed), so the suite measurement is not disturbed. The
   floor value 1 mm is the L43 recommendation used for this measurement; it is not made the default. Fixture analytic evidence for
   the flow: odd/tasks/fsi-analytic-ladder.md L4-L6.
+- L45 (2026-12-08, T17 worker + parent; logs/l5_twoway/t17/README.md sections 6-12, settle.{md,json}, report.{md,json},
+  delta_vs_t15.md, cross_vs_t15.md; N20 run 11777597 COMPLETED 3h57, 6000 windows, 0 NaN, 2 K_G rebuilds, every window converged
+  in <= 9 iterations; mesh N20 38485 / 39667 with web_min_thickness 0.001; ring grouping recomputed on the snapshot 663 groups / 1
+  without a closed cell; cross-application 11777872). FINDING: with the real stepper mass the coupled blade does NOT settle. Tip-node
+  flap peak-to-peak 12.7 m (4-8 s), 18 m (20-24 s), 33 m (36-40 s), 43 m (52-60 s), range -13.5 .. +30 m; torque swings -29.7 ..
+  +20.4 MN m; amplitude growth +0.03 /s (e-fold 32 s) from ~6 s to 50 s, then +0.009 /s (saturating); frequency 0.79 Hz early,
+  0.74 Hz late (not 1P 0.126 Hz, not the structural flap 0.542 or edge 0.690 Hz). N30 (11777598, read to 39 s) grows the same way
+  (peak-to-peak within 0.4-11 % of N20): not a mesh effect, and every window converges: not a coupling-iteration failure. The T15
+  settling criterion (growth 0.98 "stable") is blind to it. Revolution means therefore mean nothing: power 1.33 MW over the last
+  revolution (T15 15.352), thrust 1.653 MN (2.228); every T17 verdict row is NOT evidence.
+  Measured: under identical AeroDyn loads the T15 and T17 shells agree statically (tip flap 13.767 -> 13.774 m, +0.05 %; shell vs
+  BeamDyn linear -7.44 vs -7.43 %): the floor and the ring fix do not change the static structure.
+  Reading (parent): the T5f/T15 "steady" numbers were the static fixed point of the coupled equations, reached because the
+  defective mass made the stepper quasi-static; they are a legitimate steady solution only if that fixed point is dynamically
+  stable, which this run denies for OUR coupled model while OpenFAST's is stable. INFERRED, not shown: the Rayleigh decay would
+  be -0.153 /s (zeta 0.03), so the coupling adds about +0.18 /s; the fluid participant reads Displacement only, so the aerodynamic
+  model has no blade-velocity term, i.e. no aerodynamic damping, and a displacement-only feedback through twist/radius/precurve is
+  a non-symmetric (circulatory) stiffness that can drive a flutter-type oscillation. The analytic case 3 (isotropic box, omega 0,
+  real mass) settled to its static fixed point in 12 s, so the ladder did not exercise this. Not isolated: which feedback channel
+  drives it, the effect of the ring fix on the growth, whether a velocity channel removes it. T18 opened.
+  T15 ring count discrepancy noted: the worker counts 665 / 3 on the T15 snapshot, L39 says 665 / 4; not reconciled.
