@@ -1,0 +1,72 @@
+# FSI analytic ladder, case 3 (odd/tasks/fsi-analytic-ladder.md T4): the PRODUCTION rotor solid (LinearDynamicFSIRotor ->
+# LinearDynamicFSIRotorCorotationalSolver, Rust run_rotor_fsi_solver) on the straight isotropic box wing at omega = 0.
+# Template: tools/ladder_case3_run.py setup substitutes @WING_MESH@ (wing.h5 of the case), the box material/thickness and the
+# damping/ramp.  Same keys as tools/l5tw_t5_cases/solid.yaml.in; the differences are the isotropic box instead of the
+# blade mesh, omega = 0 (every rotor term vanishes), Rayleigh damping strong enough to reach the steady state, and a force ramp.
+mesh:
+  source: file
+  file:
+    path: @WING_MESH@
+    format: hdf5
+material:
+  type: isotropic
+  name: aluminium
+  E: @E@
+  nu: @NU@
+  rho: @RHO@
+elements:
+  family: SHELL
+  thickness: @WALL@
+  span_direction: [0.0, 0.0, 1.0]
+solver:
+  type: LinearDynamicFSIRotor
+  solver_type: direct
+  stress_output_interval: 100000   # stress recovery is not read by this case
+  newmark:
+    beta: 0.25
+    gamma: 0.5
+  damping:
+    enabled: true
+    zeta: @ZETA@          # Rayleigh from modes 1 and 2 (flap, edge): only the steady state is read, the damping is a settling device
+    mode_i: 1
+    mode_j: 2
+    num_modes: 10
+  rotor:
+    omega: 0.0                    # parked: centrifugal, Coriolis, Euler, K_G and K_SP carry nothing
+    omega_ramp_time: 0
+    force_ramp_time: @RAMP@
+    rotation_axis: [0.0, 1.0, 0.0]
+    gravity: [0.0, 0.0, 0.0]
+    rotation_center: [0.0, 0.0, 0.0]
+    include_geometric_stiffness: @KG@   # false by default: K_G and K_SP are exactly zero at omega = 0 (||K_G||_F = 0 at every step of the
+    include_spin_softening: @KG@        # smoke run with them on) and with them on K_G is rebuilt and K_eff refactorised every window
+    include_centrifugal: true
+    include_coriolis: true
+    include_euler: true
+    moment_of_inertia: null
+    send_omega_to_precice: true
+    kg_update_interval: 0
+    kg_use_deformed_coords: @KG@
+    use_corotational_kt: false
+    kt_coro_update_freq: 1
+boundary_conditions:
+  dirichlet:
+  - nodeset: RootNodes
+    value: 0.0
+coupling:
+  participant: Solid
+  config_file: precice-config.xml
+  coupling_mesh: Solid-Mesh
+  write_data: Displacement
+  read_data: Force
+  boundaries:
+  - AllNodes
+output:
+  folder: results
+  write_interval: 1000000.0
+  start_from: startTime
+  save_deformed_mesh: false
+  write_vtk: false
+performance:
+  fluid_density: 1.225
+  flow_velocity: 10.0
