@@ -7,6 +7,10 @@ Same load sets, structures and definitions as ``tools/l5tw_t5d_cross.py`` (read 
 (``cone_mesh``, fibre span rotated), the BEM-FSI participant that projects the AeroDyn loads is built with ``cone_structure`` too (the production coned projector), the mean
 fields come from the coned run (rotor frame, coned coordinates), BeamDyn runs with the root coned 4 deg, the loads reach it as blade-frame vectors ``R^T f``.
 The chain is OpenFAST -> BeamDyn nl (AeroDyn loads) -> BeamDyn nl (our loads) -> BeamDyn lin -> shell (our loads) -> ours coupled: no cone step (both are coned).
+
+``--run-case-solid <case/solid.yaml>`` (T15, merged gmsh-mesh-quality mesh): the shell is NOT the v2 raw mesh of ``l5tw_t5d_cross.build_shell`` but the run's own mesh, rebuilt through the
+path the runner takes (``gmsh_blade_from_config`` on the YAML's ``mesh.generator.params``, ``generate(renumber=None)``, composite properties from ``numad_mesh_data``, the coning of
+``bem.precone`` / ``bem.cone_structure`` about the hub, the YAML's ``mesh.renumber``): same web-aware inset, same tip cap. Without the option the T5f construction is unchanged.
 """
 
 from __future__ import annotations
@@ -29,6 +33,40 @@ CONE = -4.0
 HUB = X5.HUB
 
 
+def build_shell_from_run_case(solid_yaml: Path, cone_deg: float):
+    """``(mesh, asm, info)`` of the run's own shell mesh, built as ``FSIRunner`` builds it from the run's ``case/solid.yaml`` (the T15 cross shell).
+
+    ``cone_deg`` must equal the YAML's ``bem.precone`` with ``bem.cone_structure`` true (the run coned its structure the same way); the span direction of the fibres is rotated like
+    ``l5tw_t5d_cross.build_shell`` does. ``info`` carries the mesher ``describe()`` line and the counts for the record.
+    """
+    import yaml
+
+    from aeroelast.core.assembler import MeshAssembler
+    from aeroelast.core.mesh.cone import cone_directions, cone_mesh
+    from aeroelast.core.mesh.gmsh_blade import gmsh_blade_from_config
+    from aeroelast.elements import ElementFamily
+    from aeroelast.models.blade.model import build_rust_properties
+
+    cfg = yaml.safe_load(Path(solid_yaml).read_text())
+    gen = cfg["mesh"]["generator"]
+    if gen.get("type") != "GmshBladeMesh":
+        raise SystemExit(f"--run-case-solid: the run mesh generator is {gen.get('type')!r}, only GmshBladeMesh is rebuilt here")
+    bem = cfg.get("bem", {})
+    if not bem.get("cone_structure") or float(bem.get("precone", 0.0)) != float(cone_deg) or float(bem.get("hub_radius", HUB)) != HUB:
+        raise SystemExit(f"--run-case-solid: the run is not the coned structure of this tool (bem {bem}, cone {cone_deg}, hub {HUB})")
+    params = gen["params"]
+    generator = gmsh_blade_from_config(params["yaml_file"], params, default_skin=params.get("skin_reference", "mid"))
+    mesh = generator.generate(renumber=None)
+    properties = build_rust_properties(generator.numad_mesh_data)
+    cone_mesh(mesh, cone_deg, (0.0, 0.0, -HUB))
+    if cfg["mesh"].get("renumber"):
+        mesh.renumber_mesh(algorithm=cfg["mesh"]["renumber"])
+    span = tuple(float(v) for v in cone_directions(cone_deg, tuple(float(v) for v in cfg["elements"]["span_direction"]))[0])
+    model = {"elements": {"element_family": ElementFamily.SHELL, "span_direction": span, "properties": properties}}
+    info = {"describe": generator.describe(), "nodes": int(mesh.node_count), "elements": int(mesh.elements_count), "solid_yaml": str(solid_yaml), "renumber": cfg["mesh"].get("renumber")}
+    return mesh, MeshAssembler(mesh, model), info
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--means", type=Path, required=True)
@@ -37,6 +75,7 @@ def main(argv=None) -> int:
     ap.add_argument("--work", type=Path, required=True)
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--chord-divisions", type=float, default=20.0)
+    ap.add_argument("--run-case-solid", type=Path, default=None, help="build the shell from the run's own mesh configuration (case/solid.yaml) instead of the v2 raw mesh (T15)")
     a = ap.parse_args(argv)
     t0 = time.time()
     stamp = lambda m: print(f"[{time.time() - t0:6.0f}s] {m}", flush=True)  # noqa: E731
@@ -61,7 +100,12 @@ def main(argv=None) -> int:
     kp_bd = tp.read_keypoints((bp.DECK_DIR / "IEA-15-240-RWT_BeamDyn.dat").read_text())[:, :3]
     doc: dict = {"config": {"coned": CONE, "means": str(a.means), "of_run": str(a.of_run), "sonata": str(a.sonata), "deck_dir": str(bp.DECK_DIR)}}
 
-    mesh, asm = X5.build_shell(CONE)  # coned shell (the cached mesh is copied, never mutated)
+    if a.run_case_solid is None:
+        mesh, asm = X5.build_shell(CONE)  # coned shell (the cached mesh is copied, never mutated)
+    else:
+        mesh, asm, info = build_shell_from_run_case(a.run_case_solid, CONE)
+        doc["config"]["shell_mesh"] = info
+        stamp(f"shell mesh from the run case: {info['describe']} -> nodes={info['nodes']} elements={info['elements']}")
     Xc = np.asarray(mesh.coords_array, float)
     Xb = C.to_blade_frame_points(Xc, CONE, (0.0, 0.0, -HUB))
     cfg = bp.production_cfg()
@@ -73,6 +117,8 @@ def main(argv=None) -> int:
     dist, j = cKDTree(Xc).query(Xv)
     if dist.max() > 1e-6 or len(np.unique(j)) != len(Xv):
         raise RuntimeError(f"run mesh is not the coned shell mesh: max distance {dist.max():.2e}")
+    stamp(f"guard: run mesh vs coned shell max distance {dist.max():.2e} m, {len(np.unique(j))} unique nodes of {mesh.node_count}")
+    doc["config"]["guard_max_distance_m"] = float(dist.max())
     f_ours = np.zeros((mesh.node_count, 3))
     f_ours[j] = Fv
     res0 = prod._bem_solver.compute(float(prod._bem_cfg["wind_speed"]), X5.OMEGA * 60.0 / (2 * np.pi), float(prod._bem_cfg.get("pitch", 0.0)), azimuth=0.0)
