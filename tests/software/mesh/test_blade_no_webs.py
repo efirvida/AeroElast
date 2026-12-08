@@ -64,7 +64,9 @@ def test_no_webs_is_smaller(with_webs, no_webs):
 def test_no_webs_has_no_orphan_nodes_and_the_skin_is_the_webbed_one(with_webs, no_webs):
     used = {id(n) for e in no_webs.elements for n in e.nodes}
     assert len(used) == no_webs.node_count
-    skin = with_webs.element_sets["allOuterShellEls"].elements
+    # the tip cap (default on since 5bf56275) closes the skin ring and is neither skin nor web: it survives ``drop_webs``
+    assert "TipCapEls" in with_webs.element_sets and "TipCapEls" in no_webs.element_sets
+    skin = [*with_webs.element_sets["allOuterShellEls"].elements, *with_webs.element_sets["TipCapEls"].elements]
     skin_nodes = {id(n) for e in skin for n in e.nodes}
     assert len(skin_nodes) == no_webs.node_count
     ref = np.array(sorted(map(tuple, np.round([n.coords for e in skin for n in e.nodes], 9))))

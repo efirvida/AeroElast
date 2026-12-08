@@ -104,7 +104,9 @@ def build(yaml_file: Path):
     from aeroelast.models.blade.model import build_rust_properties
     from tests.support.v2_sectional import V2SectionalExtractor
 
-    gen = BladeMesh(yaml_file=str(yaml_file), element_size=ES, skin_reference="mid")
+    # the prismatic crop keeps its webs to the tip, which a tip cap (default on since 5bf56275) refuses; the S-1 reading
+    # is of the open prismatic segment, so the fixture opts out (same as d36c8713 for the generator-contract test)
+    gen = BladeMesh(yaml_file=str(yaml_file), element_size=ES, skin_reference="mid", tip_cap=False)
     mesh = gen.generate(renumber="rcm", verbose=False)
     props = build_rust_properties(gen.numad_mesh_data)
     # gmsh mesh: unstructured, no constant-z rings; the stations are the production physical rings

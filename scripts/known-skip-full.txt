@@ -1,7 +1,9 @@
 # Known-skip registry for scripts/check.sh (mode: full).
 # Re-derived automatically by: scripts/check.sh full --record
-# Recorded: 2026-12-06T14:27:56-03:00 at revision a4263fb9
+# Recorded: 2026-12-07T13:45:17-03:00 at revision 7200164d
 # A test outside this list that skips is NEW-SKIP. Never hand-edit to make a run green.
+# Partially re-derived by: scripts/check.sh full --only tests/validation/blade/test_sectional_tangent_frame.py --only tests/validation/bem/test_ring_grouping_production.py --only tests/support/test_v2_blade.py::test_full_cached_mesh_has_what_v1_consumers_read --only tests/software/test_gmsh_blade_from_config.py --only tests/software/mesh/test_blade_no_webs.py --record
+#   at 2026-12-07T22:09:10-03:00, revision 75422ca6+dirty (git snapshot taken at submission): 38 test(s) re-measured
 tests/test_dlc_fsi_bem_dual_solver.py::test_build_fsi_cases_from_reference_configs
 tests/test_dlc_fsi_bem_dual_solver.py::test_ch6_reference_artifacts_exist
 tests/test_dlc_fsi_bem_dual_solver.py::test_reference_simulation_configs_exist_and_match_requested_sources

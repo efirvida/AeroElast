@@ -9,7 +9,7 @@ nodes), while real spanwise edges as flat as 0.49 sit below the range of the in-
 groups of 1-2 nodes (the stolen nodes) and a few multi-ring patches (cycle rank 20-224).
 
 What is asserted, on the **production coupling mesh** (``tools/l7a_common.load_coupling``, the mesh ``run_bem_fsi.main`` builds from
-``cases/l5_oneway_rated/fluid/fluid.yaml``; 33091 nodes, 33119 elements are asserted, rule 9: the mesh is named):
+``cases/l5_oneway_rated/fluid/fluid.yaml``; 33091 nodes, 33138 elements (incl. the 19 tip-cap ones) are asserted, rule 9: the mesh is named):
 
 1. every group of the grouping is a ring: >= 3 nodes, one connected piece, its element-edge graph holds a cycle (cycle rank >= 1), and
    ``ring_section`` finds a closed cell of usable area for all but the rings named below (no ``no_closed_cell``, no ``sliver_cell``);
@@ -49,7 +49,7 @@ sys.path.insert(0, str(REPO_ROOT / "tools"))
 
 SPAN = np.array([0.0, 0.0, 1.0])
 N_COUPLING_NODES = 33091
-N_COUPLING_ELEMENTS = 33119
+N_COUPLING_ELEMENTS = 33138  # 33119 skin + web elements + 19 tip-cap elements (tip_cap default True since 5bf56275; no node added)
 FORCE_RTOL = 1e-9  # a permutation reorders float sums (centroids, tributary weights): ~1e-13 relative; 1e-9 is four decades above
 
 

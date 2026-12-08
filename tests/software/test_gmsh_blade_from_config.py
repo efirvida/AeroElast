@@ -44,6 +44,9 @@ def test_skin_reference_in_the_config_wins_over_the_entry_point_default():
 
 def test_generate_logs_the_resolved_configuration(monkeypatch, caplog):
     gen = gmsh_blade_from_config(YAML, {"chord_divisions": 20}, default_skin="mid")
+    # the stubbed ``_arrays`` is empty, so the tip cap (default on since 5bf56275) has nothing to close: opt out.  Set on the
+    # instance because ``gmsh_blade_from_config`` does not forward ``tip_cap`` from the block (gmsh_blade.py:465 lacks the key)
+    gen.tip_cap = False
 
     class _Mesh:
         node_count, elements_count, numad_mesh_data = 38485, 39648, {}
