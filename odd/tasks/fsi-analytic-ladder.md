@@ -36,9 +36,9 @@ than the blade, so flow errors are separated from model errors. The known blade 
 - T2 | S4 | worker (with T1) | fix done, cargo 128/128 (L4, ca7ff689); shared rebuild, differential check and suite pending | fix the stepper mass in Rust at the four positional sites (one shared function, row sum
   by reduced row index), cargo tests; NO maturin rebuild into the shared environment by the worker (parent rebuilds when no blade
   job runs), then case 1 GREEN, differential check, full-suite measurement | -
-- T3 | S3.2 S6 | TBD (needs the T1 entry) | pending | case 2: rotating uniform box, free vibration on the stepper with K_G + K_SP vs
+- T3 | S3.2 S6 | worker (worktree ../fem-shell-ladder) | done on a private build (L5, 39cc799b); merge + shared rebuild pending | case 2: rotating uniform box, free vibration on the stepper with K_G + K_SP vs
   rotating_beam_ritz / Wright et al. 1982 (the modal-level check already exists: test_analytic_beam_closed_section.py) | -
-- T4 | S3.3 S6 | TBD | pending | case 3: strip-theory torsional divergence through the production coupling flow (synthetic aero at
+- T4 | S3.3 S6 | worker (worktree ../fem-shell-ladder) | done (L6, d9368bdb): every run inside its declared band; merge pending | case 3: strip-theory torsional divergence through the production coupling flow (synthetic aero at
   the BEMFSIParticipant._compute_forces seam, production ForceProjector, _section_rotation and the preCICE two-process loop),
   amplification curve vs the closed form | -
 - T5 | S2 S5 | parent | pending | verdict per case, what it clears or implicates (flow vs model), hand back to l5-two-way | -
@@ -94,3 +94,45 @@ than the blade, so flow errors are separated from model errors. The known blade 
   solvers.rs:658 compute_rayleigh_auto pairs K's rows with M's values (correct only if K and M share the COO pattern).
   Consequence: after the rebuild every transient of LinearDynamicFSISolver, StressStiffenedFSISolver and the production rotor
   solver moves; earlier transients from them are not comparable.
+- L5 (2026-12-08, T3 worker; commit 39cc799b on feat/fsi-analytic-ladder; private build $SCRATCH/tmp/ladder/ext/c2; cargo jobs
+  11777468/9, slow mesh study 11777479). Production operator: K_eff = K + K_G + K_SP + a0 M + a1 (C + G_cor)
+  (dynamic_newmark.rs:827-855); Coriolis is on the left-hand side only (compute_coriolis_force is never called by the loop); loads:
+  centrifugal at X0, Euler, gravity, aero. run_newmark_reduced_response now installs the rotating operator through the same code
+  as the rotor binding (install_rotating_operator); parked default bitwise identical to T1 (9 arrays).
+  Uniform isotropic box, rotation axis through the clamped root. (a) stepper vs the discrete rotating model, mesh (40,2), speed
+  ratio k = 0, 0.4, 0.8, 1.2, flap and lag: period elongation 0.9974 (N=32) and 0.9994 (N=64) of (omega dt)^2/12 (tol 1 %); tip
+  history vs exact recursion <= 2.3e-8 (1e-6). (b) Southwell coefficient vs rotating_beam_ritz, meshes (40,2) (80,4) (160,8)
+  (240,12): flap 1.18856 / 1.18902 / 1.18888 / 1.18881 vs 1.19103 (0.17-0.21 %, bound 3 %); lag 0.18822 / 0.18785 / 0.18749 /
+  0.18738 vs 0.18847 (0.13-0.58 %); absolute rotating frequency flap 17.0 / 4.57 / 1.19 / 0.55 %, lag 17.3 / 4.67 / 1.24 / 0.59 %
+  (bound 2 %: inside only from (160,8); reference = Timoshenko parked + EB-Ritz increment, a mixed reference). (c) axis/mode sum
+  rule K(y) - K(x) = 0.9985 / 0.9993 vs 1 (2 %). Coriolis shift of the lag frequency -2.4e-4 / -9.7e-4 / -2.2e-3 at k 0.4 / 0.8 /
+  1.2, equal to the gyroscopic eigenvalue to 3e-9 (the worker's prior of < 1e-3 was wrong; the reference was added after seeing
+  it; Wright neglects the term). RED shown: without K_G flap K = -0.0008 and lag -1.0; without K_SP lag K = 1.188 (+530 %).
+  FINDINGS: (1) K_SP and G_cor use the full-space row-sum mass, the stepper the reduced row sum; they differ by up to 18.75 % on
+  the first free ring next to the clamp; effect on the frequency 6e-8 here. (2) include_ksp = false silently drops G_cor
+  (rotor_fsi.rs:508). Not run: the preCICE loop, Omega > 1.2 omega0, the centrifugal/Euler/gravity loads (operator-only test).
+- L6 (2026-12-08, T4 worker; commit d9368bdb; jobs 11777508 one-way, 11777510 two-way batch, 11777528 K_G on; tables
+  logs/ladder/case3/summary.md). Closed form derived and verified by substitution (sympy, in the test): theta = alpha0 [cos(lz) +
+  tan(ll) sin(lz) - 1], tip alpha0 (1/cos(ll) - 1), q_D = pi^2 GJ / (4 l^2 e c a); e < 0: alpha0 [cosh(mz) - tanh(ml) sinh(mz) -
+  1]. Published statement fetched: Wikipedia "Aeroelasticity", Divergence, citing Hodges and Pierce 2002; the book itself was NOT
+  read. Wing: build_box chord 1.0, depth 0.5, wall 0.01, span 30 m, mesh (160,8) MITC4 5152 nodes, 20 strips; GJ/Bredt 0.9942 /
+  0.9964 / 0.9974 / 0.9976 on (40,2) (80,4) (160,8) (240,16); reference uses the model's measured GJ and e.
+  Production code exercised unchanged: BEMFSIParticipant.run, _compute_forces, _compute_deformed_geometry, _section_rotation,
+  ForceProjector.project, the production rotor solid solver and the two-process preCICE loop. Replaced: BEMSolver (synthetic strip
+  law); faked: a programmatic BladeAero, the end-strip covered-span fraction; the solid needs _blade_properties set because the
+  isotropic YAML path builds no Rust mesh (rotor.py:1435). Runs at omega = 0 with K_G/K_SP off (K_G on gives the same tip twist,
+  11777528): the rotor terms are NOT exercised by this case.
+  Load conservation (force and moment, per strip and total, min-norm and wall-flow, e = +-0.25): < 1e-9.
+  Two-process results, tip twist vs closed form (band declared before the two-process runs = one-way budget 2 % times the
+  closed-form sensitivity): one-way q/q_D 0.4 +0.33 % (2 %); two-way 0.2 +0.60 % (2.5 %), 0.4 +1.04 % (3.4 %), 0.6 +1.88 %
+  (5.0 %), 0.8 +4.37 % (10 %); e = -0.25 at 0.6 -0.11 % (2 %), twist reverses sign as theory says; estimator at 0.6: equal weights
+  -0.58 %, wall-flow load introduction -2.14 %. Amplification theta_tw / theta_ow 1.2606 / 1.6983 / 2.5848 / 5.3312 vs 1.2572 /
+  1.6864 / 2.5455 / 5.1247. Every two-process run equals the preCICE-free static fixed point to <= 1.5e-8.
+  Reading: the feedback, the preCICE iteration and the stepper are not implicated (two-process = static fixed point); the
+  deviation is already in the one-way run, i.e. projection and twist read: min-norm load introduction (+1.3 % twist over wall-flow,
+  not converged in chord), strip load placement, skin vs equal weights (2.5 points on the 0.6 tip); an effective stiffness error
+  of +0.48 to +0.87 %, amplified by the feedback near divergence.
+  Caveats: the 1 % estimator allowance in the one-way budget was fixed after the worker had seen the preCICE-free static numbers
+  (the two-process runs came after); the first window of every two-way run hits the 30-iteration cap (not investigated); one
+  mesh for the two-process runs; isotropic box, no bend-twist coupling. Stale statement found: the code uses skin arc weights
+  (section_weights_mode = skin_arc) when the mesh has elements, while AGENTS.md says production keeps equal nodal weights.
