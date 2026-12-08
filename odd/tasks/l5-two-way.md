@@ -50,6 +50,9 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
 - T16 | S5 S6 | worker | done (L43, b09d8f99): option web_min_thickness, default off; 1 mm recommended; production value and default not decided | web-end thickness floor: sweep the floor between 0.48 and 1 mm (diag scripts, N20 + N30,
   true mass), then implement it in the mesher as an explicit option, default off and bit-identical, RED-first; confirm on the
   production path (no script override) that K + K_G + K_SP has no negative eigenvalue at N20 and N30
+- T17 | S5 S6 | worker + parent | pending (L44) | re-measure the T5f/T15 coned two-way on the merged mesh with the stepper mass fix
+  (ca7ff689) and web_min_thickness 0.001: N20 and N30, same settings as T15 otherwise; T17 - T15 delta per quantity at N20, the
+  N20-N30 band, stability at N30; cross-application after the runs
 
 ## Log
 
@@ -668,3 +671,8 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
   Side effect: v2_blade.source_digest() hashes gmsh_blade.py, so the v2 mesh caches regenerate (same arrays).
   Not measured: any deflection or S-4 anchor under the floor, N outside 20-30, the floor with the Rust mass fix in the two-way
   loop. Open for the user: the production value (1 mm recommended, 1.18x over the N30 upper bracket) and whether it is the default.
+- L44 (2026-12-08) User: "q podemos ir haciendo ya en paralelo?" (after "y tambien puedes hacerlo en paralelo, mientras resuelves
+  los problemas onocidos de la pala"). Parent: T17 opened while the full suite 11777459 runs; the runs use a frozen snapshot of
+  src and of the installed extension (mass fix in, case 2 refactor not needed), so the suite measurement is not disturbed. The
+  floor value 1 mm is the L43 recommendation used for this measurement; it is not made the default. Fixture analytic evidence for
+  the flow: odd/tasks/fsi-analytic-ladder.md L4-L6.
