@@ -1417,6 +1417,13 @@ impl NewmarkStepper {
         self.t = t;
     }
 
+    /// Lumped mass diagonal the stepper integrates with (length `n_dofs`).
+    ///
+    /// Recovered from the `row == col` entries of the M COO the stepper was built with.
+    pub fn m_diag(&self) -> &[f64] {
+        &self.m_diag
+    }
+
     /// Borrow the current elastic stiffness COO values (same COO ordering as `k_rows`/`k_cols`).
     ///
     /// Allows callers to reuse K values when only K_G or K_SP changed, avoiding

@@ -1,7 +1,7 @@
 //! FSI runner bindings — only compiled with the `fsi` feature.
 
-use numpy::ndarray::Array1;
-use numpy::{IntoPyArray, PyReadonlyArray1};
+use numpy::ndarray::{Array1, Array2};
+use numpy::{IntoPyArray, PyArray1, PyArray2, PyReadonlyArray1};
 use pyo3::prelude::*;
 
 use crate::assembler::PyMeshAssembler;
@@ -149,7 +149,6 @@ pub(crate) fn run_fsi_solver(
     // Optional per-step callback: callable(t, time_step, dt, u_red, v_red, a_red)
     step_callback: Option<Py<PyAny>>,
 ) -> PyResult<(Vec<f64>, Vec<f64>, Vec<f64>, Vec<f64>)> {
-    use aeroelast_solvers::petsc::elasticity::dynamic_newmark::NewmarkStepper;
     use aeroelast_solvers::petsc::fsi::linear_elastic::{
         FsiConfig, FsiInitialState, LinearElasticFsiSolver,
     };
@@ -174,34 +173,9 @@ pub(crate) fn run_fsi_solver(
         .to_vec();
 
     // ── 1. BC reduction ───────────────────────────────────────────────────────
-    let (kr_red, kc_red, kv_red) = setup::reduce_coo(kr, kc, kv, fd);
-    let (_, _, mv_red) = setup::reduce_coo(mr, mc, mv, fd);
-    let n_free = fd.len();
-
-    // ── 2. Extract lumped diagonal from the reduced M ─────────────────────────
-    // Python always passes M already row-sum lumped (diagonal COO).
-    // After reduce_coo the diagonal entries are preserved.  We collect
-    // them into a plain f64 vector indexed by reduced DOF.
-    let mut m_diag = vec![0.0f64; n_free];
-    for (row, &v) in (0..).zip(mv_red.iter()) {
-        // The reduced M diagonal has exactly n_free entries in sorted order.
-        if row < n_free {
-            m_diag[row] += v.abs();
-        }
-    }
-
-    // ── 3. Expand diagonal M into K's sparsity (NewmarkStepper requirement) ───
-    // NewmarkStepper requires K, M, C to share the SAME sparsity pattern.
-    // Expanding M_lump (diagonal) to K's full sparsity inserts zeros at
-    // off-diagonal positions, which is semantically correct for lumped M.
-    let mv_expanded = setup::expand_diag_to_sparsity(&m_diag, &kr_red, &kc_red);
-
-    // ── 4. Rayleigh damping C = η_k·K + η_m·M (in K's sparsity) ─────────────
-    let cv_red: Vec<f64> = kv_red
-        .iter()
-        .zip(mv_expanded.iter())
-        .map(|(&k, &m)| eta_k * k + eta_m * m)
-        .collect();
+    // K, lumped M (row sum of |M| by reduced row) and Rayleigh C on the free DOFs: one
+    // implementation shared by every FSI binding (setup::reduce_system).
+    let sys = setup::reduce_system(kr, kc, kv, mr, mc, mv, fd, eta_k, eta_m);
 
     // ── 5. Interface DOF remapping (global → reduced) ─────────────────────────
     let idofs_red: Vec<usize> = setup::remap_interface_dofs(&idofs_global, fd);
@@ -214,14 +188,8 @@ pub(crate) fn run_fsi_solver(
     let read_data_name = read_data_name.to_string();
 
     // ── 7. Build Newmark stepper ──────────────────────────────────────────────
-    // K, M_expanded, and C all share the same sparsity (kr_red/kc_red).
-    let stepper = NewmarkStepper::new(
-        &kr_red, &kc_red, &kv_red,
-        &kr_red, &kc_red, &mv_expanded,
-        &kr_red, &kc_red, &cv_red,
-        n_free, beta, gamma, dt,
-    )
-    .and_then(|stepper| stepper.with_rayleigh_damping(eta_k, eta_m))
+    // K, M_expanded, and C all share K's reduced sparsity (sys.k_rows/k_cols).
+    let stepper = setup::build_newmark_stepper(&sys, beta, gamma, dt)
     .map_err(|e| PyRuntimeError::new_err(e.to_string()))?;
 
     let config = FsiConfig {
@@ -344,7 +312,6 @@ pub(crate) fn run_stress_stiffened_fsi_solver(
     // Optional per-step callback
     step_callback: Option<Py<PyAny>>,
 ) -> PyResult<(Vec<f64>, Vec<f64>, Vec<f64>, Vec<f64>)> {
-    use aeroelast_solvers::petsc::elasticity::dynamic_newmark::NewmarkStepper;
     use aeroelast_solvers::petsc::fsi::linear_elastic::{FsiConfig, FsiInitialState};
     use aeroelast_solvers::petsc::fsi::stress_stiffened::StressStiffenedFsiSolver;
     use aeroelast_solvers::petsc::fsi::setup;
@@ -367,24 +334,10 @@ pub(crate) fn run_stress_stiffened_fsi_solver(
         .to_vec();
 
     // ── BC reduction ──────────────────────────────────────────────────────────
-    let (kr_red, kc_red, kv_red) = setup::reduce_coo(kr, kc, kv, fd);
-    let (_, _, mv_red) = setup::reduce_coo(mr, mc, mv, fd);
-    let n_free = fd.len();
+    // K, lumped M (row sum of |M| by reduced row) and Rayleigh C on the free DOFs: one
+    // implementation shared by every FSI binding (setup::reduce_system).
+    let sys = setup::reduce_system(kr, kc, kv, mr, mc, mv, fd, eta_k, eta_m);
 
-
-    let mut m_diag = vec![0.0f64; n_free];
-    for (row, &v) in (0..).zip(mv_red.iter()) {
-        if row < n_free {
-            m_diag[row] += v.abs();
-        }
-    }
-    let mv_expanded = setup::expand_diag_to_sparsity(&m_diag, &kr_red, &kc_red);
-
-    let cv_red: Vec<f64> = kv_red
-        .iter()
-        .zip(mv_expanded.iter())
-        .map(|(&k, &m)| eta_k * k + eta_m * m)
-        .collect();
 
     let idofs_red: Vec<usize> = setup::remap_interface_dofs(&idofs_global, fd);
 
@@ -394,13 +347,7 @@ pub(crate) fn run_stress_stiffened_fsi_solver(
     let write_data_name = write_data_name.to_string();
     let read_data_name = read_data_name.to_string();
 
-    let stepper = NewmarkStepper::new(
-        &kr_red, &kc_red, &kv_red,
-        &kr_red, &kc_red, &mv_expanded,
-        &kr_red, &kc_red, &cv_red,
-        n_free, beta, gamma, dt,
-    )
-    .and_then(|stepper| stepper.with_rayleigh_damping(eta_k, eta_m))
+    let stepper = setup::build_newmark_stepper(&sys, beta, gamma, dt)
     .map_err(|e| PyRuntimeError::new_err(e.to_string()))?;
 
     let config = FsiConfig {
@@ -598,7 +545,6 @@ pub(crate) fn run_rotor_fsi_solver(
     use_corotational_kt: bool,
     kt_coro_update_freq: u32,
 ) -> PyResult<(Vec<f64>, Vec<f64>, Vec<f64>, Vec<f64>)> {
-    use aeroelast_solvers::petsc::elasticity::dynamic_newmark::NewmarkStepper;
     use aeroelast_solvers::petsc::fsi::linear_elastic::{FsiConfig, FsiInitialState};
     use aeroelast_solvers::petsc::fsi::rotor_fsi::{RotorFsiConfig, RotorFsiSolver};
     use aeroelast_solvers::petsc::fsi::rotor_physics::OmegaProvider;
@@ -641,23 +587,9 @@ pub(crate) fn run_rotor_fsi_solver(
     }
 
     // ── BC reduction ──────────────────────────────────────────────────────────
-    let (kr_red, kc_red, kv_red) = setup::reduce_coo(kr, kc, kv, fd);
-    let (_, _, mv_red) = setup::reduce_coo(mr, mc, mv, fd);
-    let n_free = fd.len();
-
-    let mut m_diag = vec![0.0f64; n_free];
-    for (row, &v) in (0..).zip(mv_red.iter()) {
-        if row < n_free {
-            m_diag[row] += v.abs();
-        }
-    }
-    let mv_expanded = setup::expand_diag_to_sparsity(&m_diag, &kr_red, &kc_red);
-
-    let cv_red: Vec<f64> = kv_red
-        .iter()
-        .zip(mv_expanded.iter())
-        .map(|(&k, &m)| eta_k * k + eta_m * m)
-        .collect();
+    // K, lumped M (row sum of |M| by reduced row) and Rayleigh C on the free DOFs: one
+    // implementation shared by every FSI binding (setup::reduce_system).
+    let sys = setup::reduce_system(kr, kc, kv, mr, mc, mv, fd, eta_k, eta_m);
 
     let idofs_red: Vec<usize> = setup::remap_interface_dofs(&idofs_global, fd);
 
@@ -767,13 +699,7 @@ pub(crate) fn run_rotor_fsi_solver(
     let read_data_name = read_data_name.to_string();
 
     // ── Newmark stepper ───────────────────────────────────────────────────────
-    let mut stepper = NewmarkStepper::new(
-        &kr_red, &kc_red, &kv_red,
-        &kr_red, &kc_red, &mv_expanded,
-        &kr_red, &kc_red, &cv_red,
-        n_free, beta, gamma, dt,
-    )
-    .and_then(|stepper| stepper.with_rayleigh_damping(eta_k, eta_m))
+    let mut stepper = setup::build_newmark_stepper(&sys, beta, gamma, dt)
     .map_err(|e| PyRuntimeError::new_err(e.to_string()))?;
 
     // ── Initial geometric stiffness (centrifugal prestress) ───────────────────
@@ -781,8 +707,8 @@ pub(crate) fn run_rotor_fsi_solver(
         let kg0r_s = kg0r.as_slice().map_err(|e| PyRuntimeError::new_err(e.to_string()))?;
         let kg0c_s = kg0c.as_slice().map_err(|e| PyRuntimeError::new_err(e.to_string()))?;
         let kg0v_s = kg0v.as_slice().map_err(|e| PyRuntimeError::new_err(e.to_string()))?;
-        let kg_coo_map = setup::build_kg_coo_map(kg0r_s, kg0c_s, fd, &kr_red, &kc_red);
-        let kg0_red = setup::apply_kg_coo_map(&kg_coo_map, kg0v_s, kr_red.len());
+        let kg_coo_map = setup::build_kg_coo_map(kg0r_s, kg0c_s, fd, &sys.k_rows, &sys.k_cols);
+        let kg0_red = setup::apply_kg_coo_map(&kg_coo_map, kg0v_s, sys.k_rows.len());
         stepper
             .set_initial_geometric_stiffness(&kg0_red)
             .map_err(|e| PyRuntimeError::new_err(e.to_string()))?;
@@ -851,8 +777,8 @@ pub(crate) fn run_rotor_fsi_solver(
             node_coords,
             node_masses,
             m_lumped_full,
-            kr_red,
-            kc_red,
+            sys.k_rows,
+            sys.k_cols,
             fd.to_vec(),
             n_full_dofs,
             rust_assembler,
@@ -1045,7 +971,6 @@ pub(crate) fn run_inertial_rotor_fsi_solver(
     use_corotational_kt: bool,
     kt_coro_update_freq: u32,
 ) -> PyResult<(Vec<f64>, Vec<f64>, Vec<f64>, Vec<f64>)> {
-    use aeroelast_solvers::petsc::elasticity::dynamic_newmark::NewmarkStepper;
     use aeroelast_solvers::petsc::fsi::linear_elastic::{FsiConfig, FsiInitialState};
     use aeroelast_solvers::petsc::fsi::rotor_inertial::{
         DisplacementMode, InertialRotorFsiConfig, InertialRotorFsiSolver,
@@ -1094,28 +1019,15 @@ pub(crate) fn run_inertial_rotor_fsi_solver(
     };
 
     // ── BC reduction ──────────────────────────────────────────────────────────
-    let (kr_red, kc_red, kv_red) = setup::reduce_coo(kr, kc, kv, fd);
-    let (_, _, mv_red) = setup::reduce_coo(mr, mc, mv, fd);
-    let n_free = fd.len();
+    // K, lumped M (row sum of |M| by reduced row) and Rayleigh C on the free DOFs: one
+    // implementation shared by every FSI binding (setup::reduce_system).
+    let sys = setup::reduce_system(kr, kc, kv, mr, mc, mv, fd, eta_k, eta_m);
+    let n_free = sys.n_free;
 
     // NOTE: k_coo_map is built later from the Rust assembler's own K sparsity
     // (after rust_assembler.assemble_k()), which is the authoritative source.
     // The Python-side COO (kr/kc as i32) was previously used here to build a
     // first map, but it was immediately shadowed → dead code, now removed.
-
-    let mut m_diag = vec![0.0f64; n_free];
-    for (row, &v) in (0..).zip(mv_red.iter()) {
-        if row < n_free {
-            m_diag[row] += v.abs();
-        }
-    }
-    let mv_expanded = setup::expand_diag_to_sparsity(&m_diag, &kr_red, &kc_red);
-
-    let cv_red: Vec<f64> = kv_red
-        .iter()
-        .zip(mv_expanded.iter())
-        .map(|(&k, &m)| eta_k * k + eta_m * m)
-        .collect();
 
     // ── Use full-mesh nodal masses provided by Python ─────────────────────────
     // The inertial solver computes F_ref on the full structural mesh, so it
@@ -1222,13 +1134,7 @@ pub(crate) fn run_inertial_rotor_fsi_solver(
     let read_data_name = read_data_name.to_string();
 
     // ── Newmark stepper ───────────────────────────────────────────────────────
-    let mut stepper = NewmarkStepper::new(
-        &kr_red, &kc_red, &kv_red,
-        &kr_red, &kc_red, &mv_expanded,
-        &kr_red, &kc_red, &cv_red,
-        n_free, beta, gamma, dt,
-    )
-    .and_then(|stepper| stepper.with_rayleigh_damping(eta_k, eta_m))
+    let mut stepper = setup::build_newmark_stepper(&sys, beta, gamma, dt)
     .map_err(|e| PyRuntimeError::new_err(e.to_string()))?;
 
     // ── Resolve include_geometric_stiffness (explicit arg overrides sentinel) ──
@@ -1310,8 +1216,8 @@ pub(crate) fn run_inertial_rotor_fsi_solver(
     // ── Build and configure solver ────────────────────────────────────────────
     let rust_assembler = assembler.inner().clone();
     let (k_full_rows, k_full_cols, _) = rust_assembler.assemble_k();
-    let k_coo_map = setup::build_kg_coo_map(&k_full_rows, &k_full_cols, fd, &kr_red, &kc_red);
-    let k_red_nnz = kr_red.len();
+    let k_coo_map = setup::build_kg_coo_map(&k_full_rows, &k_full_cols, fd, &sys.k_rows, &sys.k_cols);
+    let k_red_nnz = sys.k_rows.len();
     let mut solver = InertialRotorFsiSolver::new(
         config,
         rust_assembler,
@@ -1322,8 +1228,8 @@ pub(crate) fn run_inertial_rotor_fsi_solver(
         fd.to_vec(),
         k_coo_map,
         k_red_nnz,
-        kr_red.to_vec(),
-        kc_red.to_vec(),
+        sys.k_rows.to_vec(),
+        sys.k_cols.to_vec(),
     )
     .map_err(|e| PyRuntimeError::new_err(e.to_string()))?
     .with_initial_state(&initial_state)
@@ -1372,5 +1278,153 @@ pub(crate) fn run_inertial_rotor_fsi_solver(
         result.v_final,
         result.a_final,
         result.times,
+    ))
+}
+
+
+/// preCICE-free entry to the production Newmark stepper (fsi-analytic-ladder case 1).
+///
+/// Takes the same global K / M COO, free DOFs, Rayleigh coefficients and `dt` as
+/// `run_rotor_fsi_solver`, reduces and lumps them through the SAME code
+/// (`setup::reduce_system`, `setup::build_newmark_stepper`), then advances the stepper
+/// `n_steps` times from `(u0, v0)` under a constant nodal load `f_const` (reduced DOF
+/// space, length `len(free_dofs)`; zero when omitted).  No rotor physics: there is no
+/// Omega, centrifugal/Coriolis term, K_G or K_SP.  Extension point for the rotating
+/// case: apply `stepper.set_initial_geometric_stiffness(..)` / `update_spin_softening(..)`
+/// on the stepper below, exactly as `run_rotor_fsi_solver` does after construction.
+///
+/// The initial acceleration is the consistent one,
+/// `a0 = M⁻¹ (f − K u0 − C v0)` with `C = η_k K + η_m M` (the stepper's `set_initial_
+/// conditions` would otherwise assume `a0 = 0`, which is wrong for a deformed start).
+///
+/// Returns `(times, history, m_diag)`:
+/// * `times`   — `n_steps + 1` instants, `t_0 = 0`;
+/// * `history` — `(n_steps + 1, n_rec)` displacements of `record_dofs` (reduced indices;
+///   all free DOFs when `None`); row 0 is `u0`;
+/// * `m_diag`  — the stepper's own lumped mass per reduced DOF (`NewmarkStepper::m_diag`).
+#[pyfunction]
+#[cfg(feature = "fsi")]
+#[pyo3(signature = (k_rows, k_cols, k_vals, m_rows, m_cols, m_vals, free_dofs, eta_k, eta_m, beta, gamma, dt, n_steps, u0=None, v0=None, f_const=None, record_dofs=None))]
+#[allow(clippy::too_many_arguments)]
+pub(crate) fn run_newmark_reduced_response<'py>(
+    py: Python<'py>,
+    k_rows: PyReadonlyArray1<i32>,
+    k_cols: PyReadonlyArray1<i32>,
+    k_vals: PyReadonlyArray1<f64>,
+    m_rows: PyReadonlyArray1<i32>,
+    m_cols: PyReadonlyArray1<i32>,
+    m_vals: PyReadonlyArray1<f64>,
+    free_dofs: PyReadonlyArray1<i32>,
+    eta_k: f64,
+    eta_m: f64,
+    beta: f64,
+    gamma: f64,
+    dt: f64,
+    n_steps: usize,
+    u0: Option<PyReadonlyArray1<f64>>,
+    v0: Option<PyReadonlyArray1<f64>>,
+    f_const: Option<PyReadonlyArray1<f64>>,
+    record_dofs: Option<PyReadonlyArray1<usize>>,
+) -> PyResult<(
+    Bound<'py, PyArray1<f64>>,
+    Bound<'py, PyArray2<f64>>,
+    Bound<'py, PyArray1<f64>>,
+)> {
+    use aeroelast_solvers::petsc::fsi::setup;
+    use pyo3::exceptions::{PyRuntimeError, PyValueError};
+
+    fn err<E: std::fmt::Display>(e: E) -> PyErr {
+        PyRuntimeError::new_err(e.to_string())
+    }
+    let kr = k_rows.as_slice().map_err(err)?;
+    let kc = k_cols.as_slice().map_err(err)?;
+    let kv = k_vals.as_slice().map_err(err)?;
+    let mr = m_rows.as_slice().map_err(err)?;
+    let mc = m_cols.as_slice().map_err(err)?;
+    let mv = m_vals.as_slice().map_err(err)?;
+    let fd = free_dofs.as_slice().map_err(err)?;
+
+    if !(dt > 0.0 && dt.is_finite()) {
+        return Err(PyValueError::new_err(format!("dt must be positive and finite, got {dt}")));
+    }
+
+    // Same reduction + lumped mass + stepper construction as run_rotor_fsi_solver.
+    let sys = setup::reduce_system(kr, kc, kv, mr, mc, mv, fd, eta_k, eta_m);
+    let n = sys.n_free;
+    let mut stepper = setup::build_newmark_stepper(&sys, beta, gamma, dt)
+        .map_err(|e| PyRuntimeError::new_err(e.to_string()))?;
+
+    let vec_or_zero = |name: &str, a: &Option<PyReadonlyArray1<f64>>| -> PyResult<Vec<f64>> {
+        match a {
+            None => Ok(vec![0.0; n]),
+            Some(a) => {
+                let v = a.as_slice().map_err(err)?.to_vec();
+                if v.len() != n {
+                    return Err(PyValueError::new_err(format!(
+                        "{name} has length {}, expected n_free = {n}",
+                        v.len()
+                    )));
+                }
+                Ok(v)
+            }
+        }
+    };
+    let u0 = vec_or_zero("u0", &u0)?;
+    let v0 = vec_or_zero("v0", &v0)?;
+    let f = vec_or_zero("f_const", &f_const)?;
+
+    let rec: Vec<usize> = match &record_dofs {
+        None => (0..n).collect(),
+        Some(r) => r.as_slice().map_err(err)?.to_vec(),
+    };
+    if let Some(&bad) = rec.iter().find(|&&d| d >= n) {
+        return Err(PyValueError::new_err(format!(
+            "record_dofs contains {bad}, outside the reduced space 0..{n}"
+        )));
+    }
+
+    // Consistent initial acceleration a0 = M^-1 (f - K u0 - C v0).
+    let m_diag = stepper.m_diag().to_vec();
+    let mut resid = f.clone();
+    for ((&r, &c), &k) in sys.k_rows.iter().zip(sys.k_cols.iter()).zip(sys.k_vals.iter()) {
+        let (r, c) = (r as usize, c as usize);
+        resid[r] -= k * u0[c] + eta_k * k * v0[c];
+    }
+    for i in 0..n {
+        resid[i] -= eta_m * m_diag[i] * v0[i];
+    }
+    let mut a0 = vec![0.0f64; n];
+    for i in 0..n {
+        if resid[i] != 0.0 {
+            if !(m_diag[i] > 0.0) {
+                return Err(PyValueError::new_err(format!(
+                    "reduced lumped mass is {} on reduced DOF {i} but the residual force is {:e}",
+                    m_diag[i], resid[i]
+                )));
+            }
+            a0[i] = resid[i] / m_diag[i];
+        }
+    }
+    stepper.set_initial_conditions_with_acceleration(&u0, &v0, &a0);
+
+    let mut times = Vec::with_capacity(n_steps + 1);
+    let mut hist = Vec::with_capacity((n_steps + 1) * rec.len());
+    times.push(0.0);
+    hist.extend(rec.iter().map(|&d| u0[d]));
+    for _ in 0..n_steps {
+        let res = stepper
+            .step(&f, dt)
+            .map_err(|e| PyRuntimeError::new_err(e.to_string()))?;
+        times.push(res.t);
+        let u = stepper.current_u();
+        hist.extend(rec.iter().map(|&d| u[d]));
+    }
+
+    let hist = Array2::from_shape_vec((n_steps + 1, rec.len()), hist)
+        .map_err(|e| PyRuntimeError::new_err(e.to_string()))?;
+    Ok((
+        Array1::from(times).into_pyarray(py),
+        hist.into_pyarray(py),
+        Array1::from(m_diag).into_pyarray(py),
     ))
 }

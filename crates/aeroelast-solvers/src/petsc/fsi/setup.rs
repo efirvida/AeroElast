@@ -16,7 +16,9 @@
 use std::collections::HashMap;
 
 use aeroelast_core::assembly::assembler::MeshAssembler;
+use crate::petsc::elasticity::dynamic_newmark::NewmarkStepper;
 use crate::petsc::fsi::rotor_physics::RotorTransforms;
+use crate::petsc::infra::mat::PetscError;
 
 // ── BC reduction ──────────────────────────────────────────────────────────────
 
@@ -208,6 +210,106 @@ pub fn lump_mass_coo(
 
     let indices: Vec<i32> = (0..n_dofs as i32).collect();
     (indices.clone(), indices, diag)
+}
+
+// ── Reduced system for the Newmark stepper (shared by every FSI binding) ──────
+
+/// Row-sum lumping of the **reduced** mass, indexed by the reduced row.
+///
+/// `rows_red`/`vals_red` are the row indices and values returned by
+/// [`reduce_coo`] applied to the mass COO; `m_diag[i] = Σ_j |M_ij|` over the
+/// COO entries whose reduced row is `i`.  The result does not depend on the
+/// order of the COO entries, on how many entries a row has, or on whether the
+/// input is already diagonal (for a diagonal COO of ordered entries it is the
+/// entry's absolute value, exactly).
+///
+/// The rotor FSI callers pass the *consistent* mass in CSR order
+/// (`rotor.py`/`linear_dynamic.py`: `_petsc_to_coo(self.M)`), so entries cannot
+/// be paired to rows by position.
+pub fn lump_reduced_mass_diag(rows_red: &[i32], vals_red: &[f64], n_free: usize) -> Vec<f64> {
+    let mut m_diag = vec![0.0f64; n_free];
+    for (&row, &v) in rows_red.iter().zip(vals_red.iter()) {
+        if row >= 0 && (row as usize) < n_free {
+            m_diag[row as usize] += v.abs();
+        }
+    }
+    m_diag
+}
+
+/// K, lumped M and Rayleigh C on the free DOFs, all on K's reduced sparsity —
+/// exactly what [`NewmarkStepper::new`] consumes.
+pub struct ReducedSystem {
+    /// Reduced K COO (rows, cols, values); M and C share this sparsity.
+    pub k_rows: Vec<i32>,
+    pub k_cols: Vec<i32>,
+    pub k_vals: Vec<f64>,
+    /// Row-sum lumped mass per reduced DOF ([`lump_reduced_mass_diag`]).
+    pub m_diag: Vec<f64>,
+    /// `m_diag` expanded onto K's sparsity (zeros off the diagonal).
+    pub m_expanded: Vec<f64>,
+    /// Rayleigh damping `η_k·K + η_m·M` on K's sparsity.
+    pub c_vals: Vec<f64>,
+    pub eta_k: f64,
+    pub eta_m: f64,
+    pub n_free: usize,
+}
+
+/// Reduce K and M to the free DOFs and build the stepper's lumped mass and
+/// Rayleigh damping.  One implementation for `run_fsi_solver`,
+/// `run_stress_stiffened_fsi_solver`, `run_rotor_fsi_solver`,
+/// `run_inertial_rotor_fsi_solver` and `run_newmark_reduced_response`.
+#[allow(clippy::too_many_arguments)]
+pub fn reduce_system(
+    k_rows: &[i32],
+    k_cols: &[i32],
+    k_vals: &[f64],
+    m_rows: &[i32],
+    m_cols: &[i32],
+    m_vals: &[f64],
+    free_dofs: &[i32],
+    eta_k: f64,
+    eta_m: f64,
+) -> ReducedSystem {
+    let (kr_red, kc_red, kv_red) = reduce_coo(k_rows, k_cols, k_vals, free_dofs);
+    let (mr_red, _, mv_red) = reduce_coo(m_rows, m_cols, m_vals, free_dofs);
+    let n_free = free_dofs.len();
+    let m_diag = lump_reduced_mass_diag(&mr_red, &mv_red, n_free);
+    // NewmarkStepper requires K, M, C on the SAME sparsity; the lumped M is
+    // padded with zeros off the diagonal.
+    let m_expanded = expand_diag_to_sparsity(&m_diag, &kr_red, &kc_red);
+    let c_vals: Vec<f64> = kv_red
+        .iter()
+        .zip(m_expanded.iter())
+        .map(|(&k, &m)| eta_k * k + eta_m * m)
+        .collect();
+    ReducedSystem {
+        k_rows: kr_red,
+        k_cols: kc_red,
+        k_vals: kv_red,
+        m_diag,
+        m_expanded,
+        c_vals,
+        eta_k,
+        eta_m,
+        n_free,
+    }
+}
+
+/// Build the production [`NewmarkStepper`] (tangent-consistent Rayleigh
+/// damping) from a [`ReducedSystem`].
+pub fn build_newmark_stepper(
+    sys: &ReducedSystem,
+    beta: f64,
+    gamma: f64,
+    dt: f64,
+) -> Result<NewmarkStepper, PetscError> {
+    NewmarkStepper::new(
+        &sys.k_rows, &sys.k_cols, &sys.k_vals,
+        &sys.k_rows, &sys.k_cols, &sys.m_expanded,
+        &sys.k_rows, &sys.k_cols, &sys.c_vals,
+        sys.n_free, beta, gamma, dt,
+    )
+    .and_then(|stepper| stepper.with_rayleigh_damping(sys.eta_k, sys.eta_m))
 }
 
 // ── Rayleigh damping ──────────────────────────────────────────────────────────
@@ -548,6 +650,173 @@ mod tests {
         let m = expand_diag_to_sparsity(&diag, &k_rows, &k_cols);
         // (0,0)→10, (0,1)→0, (1,1)→20, (2,2)→30
         assert_eq!(m, vec![10.0, 0.0, 20.0, 30.0]);
+    }
+
+    // ── Stepper reduced lumped mass (fsi-analytic-ladder T1/T2) ──────────────
+    //
+    // Metric: m_diag[i] = Σ_j |M_ij| over the reduced row i.  Reference: the same
+    // sum written as a dense double loop over the global matrix.  Tolerance: exact
+    // (a sum of the same f64 terms in a fixed small order; compared to 1e-15).
+
+    /// The construction used at the four FSI bindings before the fix: the i-th
+    /// entry of the reduced M COO is taken as the mass of reduced DOF i.
+    fn legacy_positional_mass_block(mv_red: &[f64], n_free: usize) -> Vec<f64> {
+        let mut m_diag = vec![0.0f64; n_free];
+        for (row, &v) in (0..).zip(mv_red.iter()) {
+            if row < n_free {
+                m_diag[row] += v.abs();
+            }
+        }
+        m_diag
+    }
+
+    /// 4-DOF consistent mass with negative off-diagonals; DOF 2 constrained.
+    /// Entries are given in a shuffled (non row-major) COO order.
+    fn consistent_mass_coo() -> (Vec<i32>, Vec<i32>, Vec<f64>, Vec<i32>, Vec<f64>) {
+        #[rustfmt::skip]
+        let m: [[f64; 4]; 4] = [
+            [ 4.0, -1.0,  2.0,  0.5],
+            [-1.0,  3.0,  0.7, -0.25],
+            [ 2.0,  0.7,  5.0,  0.0],
+            [ 0.5, -0.25, 0.0,  2.0],
+        ];
+        let free = vec![0i32, 1, 3];
+        // dense reference on the free block: Σ_j |M_ij| over free j
+        let expected: Vec<f64> = free
+            .iter()
+            .map(|&i| free.iter().map(|&j| m[i as usize][j as usize].abs()).sum())
+            .collect();
+        let mut trip: Vec<(i32, i32, f64)> = Vec::new();
+        for i in 0..4 {
+            for j in 0..4 {
+                if m[i][j] != 0.0 {
+                    trip.push((i as i32, j as i32, m[i][j]));
+                }
+            }
+        }
+        // deterministic shuffle: reverse the odd positions
+        let n = trip.len();
+        for k in 0..n / 2 {
+            if k % 2 == 1 {
+                trip.swap(k, n - 1 - k);
+            }
+        }
+        let rows = trip.iter().map(|t| t.0).collect();
+        let cols = trip.iter().map(|t| t.1).collect();
+        let vals = trip.iter().map(|t| t.2).collect();
+        (rows, cols, vals, free, expected)
+    }
+
+    #[test]
+    fn lump_reduced_mass_is_row_sum_by_reduced_row() {
+        let (mr, mc, mv, free, expected) = consistent_mass_coo();
+        assert_eq!(expected, vec![5.5, 4.25, 2.75]); // hand sums of |M| on the free block
+        let (mr_red, _, mv_red) = reduce_coo(&mr, &mc, &mv, &free);
+        let got = lump_reduced_mass_diag(&mr_red, &mv_red, free.len());
+        for (g, e) in got.iter().zip(expected.iter()) {
+            assert!((g - e).abs() < 1e-15, "m_diag {got:?} != row sums {expected:?}");
+        }
+    }
+
+    #[test]
+    fn lump_reduced_mass_does_not_depend_on_coo_order() {
+        let (mr, mc, mv, free, _) = consistent_mass_coo();
+        let (r1, _, v1) = reduce_coo(&mr, &mc, &mv, &free);
+        let a = lump_reduced_mass_diag(&r1, &v1, free.len());
+        let (rr, cc, vv): (Vec<i32>, Vec<i32>, Vec<f64>) =
+            (mr.iter().rev().cloned().collect(), mc.iter().rev().cloned().collect(),
+             mv.iter().rev().cloned().collect());
+        let (r2, _, v2) = reduce_coo(&rr, &cc, &vv, &free);
+        let b = lump_reduced_mass_diag(&r2, &v2, free.len());
+        for (x, y) in a.iter().zip(b.iter()) {
+            assert!((x - y).abs() < 1e-15, "{a:?} vs {b:?}");
+        }
+    }
+
+    /// PRESERVE: for a diagonal COO of ordered entries (what the pre-fix comment
+    /// "Python always passes M already row-sum lumped" assumed) the new function
+    /// returns exactly the old positional result.
+    #[test]
+    fn lump_reduced_mass_matches_legacy_for_ordered_diagonal() {
+        let rows = vec![0i32, 1, 2, 3, 4];
+        let cols = rows.clone();
+        let vals = vec![3.0, -1.5, 7.25, 0.0, 2.0]; // a negative and a zero entry too
+        let free = vec![0i32, 1, 3, 4]; // DOF 2 constrained
+        let (mr_red, _, mv_red) = reduce_coo(&rows, &cols, &vals, &free);
+        let new = lump_reduced_mass_diag(&mr_red, &mv_red, free.len());
+        let old = legacy_positional_mass_block(&mv_red, free.len());
+        assert_eq!(new, old);
+        assert_eq!(new, vec![3.0, 1.5, 0.0, 2.0]);
+    }
+
+    #[test]
+    fn reduce_system_builds_lumped_mass_and_rayleigh_c_on_k_sparsity() {
+        // K on the free block (3x3, full pattern), consistent M from consistent_mass_coo
+        let (mr, mc, mv, free, expected) = consistent_mass_coo();
+        let mut kr = Vec::new();
+        let mut kc = Vec::new();
+        let mut kv = Vec::new();
+        for i in 0..4i32 {
+            for j in 0..4i32 {
+                kr.push(i);
+                kc.push(j);
+                kv.push(10.0 * (i + 1) as f64 + j as f64);
+            }
+        }
+        let (eta_k, eta_m) = (0.01, 0.2);
+        let sys = reduce_system(&kr, &kc, &kv, &mr, &mc, &mv, &free, eta_k, eta_m);
+        assert_eq!(sys.n_free, 3);
+        assert_eq!(sys.k_rows.len(), 9);
+        for (a, b) in sys.m_diag.iter().zip(expected.iter()) {
+            assert!((a - b).abs() < 1e-15);
+        }
+        for e in 0..sys.k_rows.len() {
+            let on_diag = sys.k_rows[e] == sys.k_cols[e];
+            let m_e = if on_diag { expected[sys.k_rows[e] as usize] } else { 0.0 };
+            assert!((sys.m_expanded[e] - m_e).abs() < 1e-15, "m_expanded[{e}]");
+            let c_e = eta_k * sys.k_vals[e] + eta_m * m_e;
+            assert!((sys.c_vals[e] - c_e).abs() < 1e-15, "c_vals[{e}]");
+        }
+    }
+
+    // Stepper-level check (needs PETSc/MPI: run on a compute node, see
+    // scripts/slurm/ladder_cargo.sbatch).
+    //
+    // 2-DOF fixed-free spring chain k=1, consistent mass (m/6)[[4,1],[1,2]], m=6.
+    // Row-sum lumped M = diag(5,3); K φ = λ M φ  =>  15λ² − 11λ + 1 = 0.
+    // Start on mode 1 with the consistent a0 = −ω²φ.  Average-acceleration Newmark
+    // integrates a single mode exactly as u_n = φ cos(nθ), θ = 2 atan(ω dt/2).
+    // Metric: max_n |u_n − φ cos(nθ)| over 200 steps at ω dt = 0.1.  Tolerance 1e-8
+    // (roundoff of a 2x2 LU solve ~1e-15; 1e-8 leaves room for the 1e-16*200 drift
+    // and nothing else: a wrong mass changes ω by O(1)).
+    #[test]
+    fn stepper_free_vibration_uses_row_sum_mass_of_consistent_input() {
+        let kr = vec![0i32, 0, 1, 1];
+        let kc = vec![0i32, 1, 0, 1];
+        let kv = vec![2.0, -1.0, -1.0, 1.0];
+        let mv = vec![4.0, 1.0, 1.0, 2.0]; // consistent, ×(m/6)=1
+        let free = vec![0i32, 1];
+        let sys = reduce_system(&kr, &kc, &kv, &kr, &kc, &mv, &free, 0.0, 0.0);
+
+        let lam = (11.0 - (121.0f64 - 60.0).sqrt()) / 30.0;
+        let omega = lam.sqrt();
+        let phi = [1.0, 2.0 - 5.0 * lam];
+        let dt = 0.1 / omega;
+        let theta = 2.0 * (omega * dt / 2.0).atan();
+
+        let mut stepper = build_newmark_stepper(&sys, 0.25, 0.5, dt).expect("stepper");
+        let a0 = [-lam * phi[0], -lam * phi[1]];
+        stepper.set_initial_conditions_with_acceleration(&phi, &[0.0, 0.0], &a0);
+        let mut worst = 0.0f64;
+        for n in 1..=200 {
+            stepper.step(&[0.0, 0.0], dt).expect("step");
+            let c = (n as f64 * theta).cos();
+            for d in 0..2 {
+                worst = worst.max((stepper.current_u()[d] - phi[d] * c).abs());
+            }
+        }
+        assert!(worst < 1e-8, "max |u - phi cos(n theta)| = {worst:e} (ω={omega}, row-sum M)");
+        assert_eq!(sys.m_diag, vec![5.0, 3.0]);
     }
 
     // ── Inertial solver helper tests ─────────────────────────────────────────

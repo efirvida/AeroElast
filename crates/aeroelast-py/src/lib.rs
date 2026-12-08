@@ -65,6 +65,8 @@ pub fn register_module(m: &Bound<'_, PyModule>) -> PyResult<()> {
     #[cfg(feature = "fsi")]
     m.add_function(wrap_pyfunction!(run_rotor_fsi_solver, m)?)?;
     #[cfg(feature = "fsi")]
+    m.add_function(wrap_pyfunction!(run_newmark_reduced_response, m)?)?;
+    #[cfg(feature = "fsi")]
     m.add_function(wrap_pyfunction!(run_inertial_rotor_fsi_solver, m)?)?;
     #[cfg(feature = "fsi")]
     m.add_function(wrap_pyfunction!(compute_rayleigh_auto, m)?)?;
