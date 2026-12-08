@@ -331,6 +331,7 @@ class GmshBladeMeshParams:
     chord_divisions: Optional[int] = None
     skin_reference: str = "mid"  # "mid" | "oml"
     tip_cap: bool = True  # close the open tip ring with shell elements (TipCapEls)
+    web_min_thickness: Optional[float] = None  # [m] floor on the web laminate at each web's free end (None = off, the default mesh)
 
 
 @dataclass

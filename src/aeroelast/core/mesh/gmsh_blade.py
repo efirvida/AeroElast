@@ -10,6 +10,10 @@ Mesh sets: nodes ``RootNodes`` / ``TipNodes`` (minimum / maximum chart ``eta``),
 open tip ring, see :func:`add_tip_cap`; not part of any web or outer-shell set).  The shell is built on the mid-surface
 (``skin_reference="mid"``, the default and the configuration every structural validation anchor is measured on) or left on the outer
 mould line (``"oml"``).
+
+Opt-in mesher options (all OFF by default: the default mesh is the one every anchor was measured on): ``tip_cap`` (default on, see
+:func:`add_tip_cap`) and ``web_min_thickness`` (:func:`floor_web_thickness`: a floor on the laminate thickness of the web elements at
+the free outboard end of each web, where the windIO layup tapers the whole laminate to zero).
 """
 
 from __future__ import annotations
@@ -139,6 +143,124 @@ def numad_data(tables: Dict[str, Any], layup_names: list) -> Dict[str, Any]:
         materials.append({"name": name, "density": m["rho"], "elastic": elastic})
     sections = [{"elementSet": name, "layup": layup} for name, layup in zip(layup_names, tables["layups"], strict=True)]
     return {"materials": materials, "sections": sections}
+
+
+def check_web_min_thickness(value: Any) -> Optional[float]:
+    """``value`` as a float [m], or None (no floor).  Anything that is not a finite, strictly positive number raises ``ValueError``.
+
+    A bool, a string, NaN, +-inf, zero and negative values are rejected by name instead of being coerced (``float(True)`` is 1.0, and a
+    non-finite or negative floor would silently do nothing or something unphysical); "no floor" is spelled None.
+    """
+    if value is None:
+        return None
+    if isinstance(value, bool) or not isinstance(value, (int, float, np.integer, np.floating)):
+        raise ValueError(f"web_min_thickness must be a number of metres or None, got {value!r} ({type(value).__name__})")
+    v = float(value)
+    if not np.isfinite(v) or v <= 0.0:
+        raise ValueError(f"web_min_thickness must be finite and > 0 metres (None for no floor), got {value!r}")
+    return v
+
+
+def _ply_stack_stiffness(layers, materials) -> Tuple[float, float]:
+    """``(EA, D)`` [N/m, N m] of a ply stack about its own mid-plane: sum E1 t and sum E1 t_k z_k^2 + E1 t_k^3 / 12 (E1 = the ply
+    modulus along its axis; a size indicator for the floor report, not the shell element's ABD matrix)."""
+    t = np.array([float(l[1]) for l in layers])
+    e1 = np.array([float(np.atleast_1d(materials[l[0]]["E"])[0]) for l in layers])
+    z = np.concatenate([[0.0], np.cumsum(t)]) - t.sum() / 2
+    zc = (z[1:] + z[:-1]) / 2
+    return float((e1 * t).sum()), float((e1 * (t * zc**2 + t**3 / 12)).sum())
+
+
+def floor_web_thickness(arrays: Dict[str, Any], min_thickness: float) -> Dict[str, Any]:
+    """New arrays where the web elements at the free outboard end of each web are at least ``min_thickness`` [m] thick.
+
+    Why: the windIO layup tapers the whole web laminate (both biax faces and the foam core) linearly to zero between two ``eta``
+    stations, and the mesher keeps every row of positive thickness, so the last rows are 0.3-0.5 mm thick (IEA-15, N20-N30).  Under the
+    centrifugal geometric stiffness the rotation of those free-end cells is a negative mode of ``K + K_G + K_SP``
+    (odd/tasks/l5-two-way.md L39 e, L41; logs/l5_twoway/t15/README.md sections 8-10).
+
+    Which elements: per web, the elements below the floor (total ply thickness < ``min_thickness``) whose centre lies outboard of the
+    web's thickest element (``eta`` of the element nodes, mean).  The thin inboard start of a web (inboard of its thickest element), the
+    skin, the tip cap and every element at or above the floor are not touched.  Centres, not row edges: the gmsh rows of a web are
+    staggered by ~1e-5 in ``eta`` at N30, so "outboard of every full element" misses the second thin row there.
+
+    How, on the plies: the CORE ply is made thicker and nothing else.  The core is the thickest ply of the web's thickest element (the
+    foam, 20 of 21 mm, on the official IEA-15 blade); it must be the centre ply of a stack that is symmetric in materials (so the shell
+    mid-plane, and with it ``offsets``, does not move).  The deficit ``min_thickness - total`` is added to the core of the element;
+    face plies keep the thickness the windIO layup gives them at that station.  Consequences, reported in ``result["web_floor"]``: added
+    mass (core density x area x deficit), and the membrane (EA) and bending (D) stiffness of the stack of the thinnest element before and
+    after (the bending stiffness grows by the square of the face spacing: the floor is a stiffening of the free-end cells, which is
+    the point, and it is the price).  Node coordinates, connectivity, ``eta`` parameters, areas, normals and offsets are not changed;
+    layups used by no element afterwards are dropped (dense renumbering keeping the order, new layups last).
+
+    Raises ``ValueError`` for an invalid floor (:func:`check_web_min_thickness`), for a web whose elements are all below the floor, and
+    for a web whose core ply cannot be raised as above (the message names the web and the stack).
+    """
+    floor = check_web_min_thickness(min_thickness)
+    if floor is None:
+        raise ValueError("floor_web_thickness: min_thickness is None; do not call it for 'no floor'")
+    tables = json.loads(bytes(arrays["tables_json"]).decode())
+    layups, materials = tables["layups"], tables["materials"]
+    surfaces = np.array([str(s) for s in arrays["surfaces"]])
+    layup_id = np.array(arrays["layup_id"], dtype=np.int64)
+    areas = np.asarray(arrays["areas"], float)
+    params = np.asarray(arrays["params"], float)
+    eta_mid = np.nanmean(params[:, :, 0], axis=1)  # the gmsh rows are staggered by ~1e-5 in eta (N30): compare element centres, not row edges
+    total = np.array([sum(l[1] for l in layups[i]) for i in layup_id])
+    tol = 1e-12  # m: a floored element sums to ``floor`` within float rounding and must not count as below it again
+    index = {json.dumps(l): i for i, l in enumerate(layups)}
+    new_layups = list(layups)
+    changed: Dict[int, int] = {}
+    report: Dict[str, Any] = {"min_thickness_m": floor, "per_web": {}}
+    added_mass = 0.0
+    for web in sorted({s for s in surfaces if s not in ("skin", "tip_cap")}):
+        ids = np.nonzero(surfaces == web)[0]
+        ok = total[ids] >= floor - tol
+        if not ok.any():
+            raise ValueError(f"web_min_thickness {floor:g} m exceeds the thickest element of {web} ({total[ids].max():g} m)")
+        thickest = ids[np.argmax(total[ids])]
+        end = ids[(~ok) & (eta_mid[ids] > eta_mid[thickest])]
+        ref = layups[layup_id[thickest]]
+        core = int(np.argmax([l[1] for l in ref]))
+        mats = [l[0] for l in ref]
+        if len(ref) % 2 == 0 or core != len(ref) // 2 or mats != mats[::-1]:
+            raise ValueError(f"{web}: web_min_thickness raises the core ply, which must be the centre ply of a symmetric stack "
+                             f"(the shell mid-plane must not move); the thickest element's stack is {ref}")
+        thinnest = end[np.argmin(total[end])] if len(end) else None
+        before_ea_d = _ply_stack_stiffness(layups[layup_id[thinnest]], materials) if thinnest is not None else None
+        rho_core = float(materials[ref[core][0]]["rho"])
+        for k in end:
+            layers = layups[layup_id[k]]
+            if [l[0] for l in layers] != mats:
+                raise ValueError(f"{web}: element {int(k)} has the stack {[l[0] for l in layers]}, not the web's {mats}; "
+                                 "web_min_thickness will not guess which ply to raise")
+            deficit = floor - total[k]
+            raised = [[m, round(float(t + deficit) if i == core else float(t), 14), a] for i, (m, t, a) in enumerate(layers)]
+            key = json.dumps(raised)
+            if key not in index:
+                index[key] = len(new_layups)
+                new_layups.append(raised)
+            changed[int(k)] = index[key]
+            added_mass += rho_core * areas[k] * deficit
+        entry: Dict[str, Any] = {"n_elements": int(len(ids)), "n_changed": int(len(end)), "core_ply": core, "core_material": ref[core][0]}
+        if thinnest is not None:
+            after = new_layups[changed[int(thinnest)]]
+            ea1, d1 = _ply_stack_stiffness(after, materials)
+            entry.update(thinnest_before_m=float(total[thinnest]), thinnest_EA_D_before=before_ea_d, thinnest_EA_D_after=(ea1, d1),
+                         eta_centre_range_changed=[float(eta_mid[end].min()), float(eta_mid[end].max())])
+        report["per_web"][web] = entry
+    report["n_changed"] = len(changed)
+    report["added_mass_kg"] = float(added_mass)
+    for k, i in changed.items():
+        layup_id[k] = i
+    used = np.unique(layup_id)
+    dense = {int(old): i for i, old in enumerate(used)}
+    tables["layups"] = [new_layups[int(i)] for i in used]
+    out = dict(arrays)
+    out["layup_id"] = np.array([dense[int(i)] for i in layup_id], dtype=np.int64)
+    out["tables_json"] = np.frombuffer(json.dumps(tables).encode(), dtype=np.uint8)
+    out["web_floor"] = report
+    return out
 
 
 def add_tip_cap(arrays: Dict[str, Any], x: Optional[np.ndarray] = None,
@@ -462,7 +584,7 @@ def mesh_from_arrays(arrays: Dict[str, Any], skin_reference: str = "mid", renumb
 
 _LOG = logging.getLogger(__name__)
 #: the GmshBladeMesh sizing keys a YAML generator block may set, forwarded only when present (``gmsh_blade_from_config``)
-_GMSH_SIZING_KEYS = ("chord_divisions", "span_aspect", "h_range", "min_band_elements", "min_band_fraction", "tip_cap")
+_GMSH_SIZING_KEYS = ("chord_divisions", "span_aspect", "h_range", "min_band_elements", "min_band_fraction", "tip_cap", "web_min_thickness")
 
 
 class GmshBladeMesh:
@@ -490,13 +612,20 @@ class GmshBladeMesh:
         Close the open tip ring with shell elements (:func:`add_tip_cap`, element set ``TipCapEls``; default True).  The cap is built on the
         final coordinates and trimmed where the ring crosses itself near the trailing edge (see :func:`add_tip_cap`).  Applied only
         when ``eta_bounds[1] == 1.0``: a spanwise patch that does not reach the tip gets no cap.
+    web_min_thickness : float, optional
+        Floor [m] on the total laminate thickness of the web elements at the free outboard end of each web (:func:`floor_web_thickness`;
+        default None = OFF: the mesh is then exactly the one without this option).  The windIO layup tapers the whole web laminate to
+        zero, which leaves 0.3-0.5 mm cells at the free end whose rotation is a negative mode of ``K + K_G + K_SP``.  Realised by
+        thickening the core (foam) ply of those elements only; the faces keep their windIO thickness.  Applied to the arrays before the
+        tip cap and the mid-surface inset (neither depends on the web thickness).  Printed by :meth:`describe` only when set.  The value
+        is not chosen here: see logs/l5_twoway/t15/README.md section 10 for the sweep.
     """
 
     def __init__(self, yaml_file: str, element_size: float = 0.25, skin_reference: str = "mid",
                  h_range: Tuple[float, float] = (0.05, 0.25), chord_divisions: Optional[float] = None,
                  span_aspect: float = 1.0, min_band_elements: int = 2,
                  min_band_fraction: Optional[float] = 1.0, eta_bounds: Tuple[float, float] = (0.0, 1.0),
-                 tip_cap: bool = True) -> None:
+                 tip_cap: bool = True, web_min_thickness: Optional[float] = None) -> None:
         if skin_reference not in SKIN_REFERENCES:
             raise ValueError(f"skin_reference must be one of {SKIN_REFERENCES}, got {skin_reference!r}")
         self.yaml_file = yaml_file
@@ -511,6 +640,8 @@ class GmshBladeMesh:
         if not 0.0 <= self.eta_bounds[0] < self.eta_bounds[1] <= 1.0:
             raise ValueError(f"eta_bounds must satisfy 0 <= lo < hi <= 1, got {tuple(eta_bounds)}")
         self.tip_cap = bool(tip_cap)
+        self.web_min_thickness = check_web_min_thickness(web_min_thickness)
+        self.web_floor: Optional[Dict[str, Any]] = None  # the report of floor_web_thickness of the last generate(), None when off
         self.mesh = None
         self.numad_mesh_data: Dict[str, Any] = {}
         self.numad_blade = None
@@ -539,6 +670,12 @@ class GmshBladeMesh:
         webbed mesh, with no web element or node set and no orphan node.
         """
         arrays = self._arrays()
+        self.web_floor = None
+        if self.web_min_thickness is not None:
+            arrays = floor_web_thickness(arrays, self.web_min_thickness)
+            self.web_floor = arrays.pop("web_floor")
+            _LOG.info("web_min_thickness %g m: %d web elements raised, +%.4g kg", self.web_min_thickness, self.web_floor["n_changed"],
+                      self.web_floor["added_mass_kg"])
         if self.tip_cap and self.eta_bounds[1] == 1.0:
             arrays = add_tip_cap(arrays, inset(arrays) if self.skin_reference == "mid" else None)
         if not include_webs:
@@ -558,8 +695,9 @@ class GmshBladeMesh:
                       f"min_band_elements={self.min_band_elements} min_band_fraction={mbf}")
         else:
             sizing = f"sizing=uniform element_size={self.element_size:g} h_range={self.h_range}"
+        floor = "" if self.web_min_thickness is None else f" web_min_thickness={self.web_min_thickness:g}"
         return (f"GmshBladeMesh yaml={Path(str(self.yaml_file)).name} {sizing} skin_reference={self.skin_reference} "
-                f"eta_bounds={self.eta_bounds} tip_cap={self.tip_cap}")
+                f"eta_bounds={self.eta_bounds} tip_cap={self.tip_cap}{floor}")
 
 
 def gmsh_blade_from_config(yaml_file, params: Dict[str, Any], default_skin: str) -> GmshBladeMesh:
