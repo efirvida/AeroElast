@@ -462,7 +462,7 @@ def mesh_from_arrays(arrays: Dict[str, Any], skin_reference: str = "mid", renumb
 
 _LOG = logging.getLogger(__name__)
 #: the GmshBladeMesh sizing keys a YAML generator block may set, forwarded only when present (``gmsh_blade_from_config``)
-_GMSH_SIZING_KEYS = ("chord_divisions", "span_aspect", "h_range", "min_band_elements", "min_band_fraction")
+_GMSH_SIZING_KEYS = ("chord_divisions", "span_aspect", "h_range", "min_band_elements", "min_band_fraction", "tip_cap")
 
 
 class GmshBladeMesh:
@@ -559,7 +559,7 @@ class GmshBladeMesh:
         else:
             sizing = f"sizing=uniform element_size={self.element_size:g} h_range={self.h_range}"
         return (f"GmshBladeMesh yaml={Path(str(self.yaml_file)).name} {sizing} skin_reference={self.skin_reference} "
-                f"eta_bounds={self.eta_bounds}")
+                f"eta_bounds={self.eta_bounds} tip_cap={self.tip_cap}")
 
 
 def gmsh_blade_from_config(yaml_file, params: Dict[str, Any], default_skin: str) -> GmshBladeMesh:

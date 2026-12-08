@@ -113,6 +113,40 @@ RING_GAP_FRACTION = 1e-4
 RING_EDGE_SLOPE = 0.3
 
 
+#: Element sets that close the blade structurally and are **not** aerodynamic section walls: ``TipCapEls`` is the cap of the tip ring
+#: (:func:`aeroelast.core.mesh.gmsh_blade.add_tip_cap`; shell elements over the nodes of the tip ring, no node added).  The BEM
+#: coupling reads the element topology of the mesh for the ring grouping, the ring sections and the skin walls of the twist weights;
+#: a cap turns the tube into a disc (one boundary loop: no root/tip layers to count between) and puts chords across the tip ring (no
+#: closed cell), so none of the three may see it.  Every one of them reads the elements through :func:`coupling_elements`, the single
+#: place the cap is excluded.  A node that only a cap element carries (the gmsh cap creates none) is not on any skin element, so the
+#: topological rule leaves it unplaced and the fallback rule groups it (a stub of its own, never a member of a skin ring); it stays in
+#: its strip by span, takes the strip's residual minimum-norm load, and its displacement is read by no ring fit, so the projected
+#: force and moment are conserved and no coupling node is orphaned.
+CAP_ELEMENT_SETS = ("TipCapEls",)
+
+
+def _cap_element_ids(mesh: MeshModel) -> set:
+    """Ids of the members of :data:`CAP_ELEMENT_SETS` (empty when the mesh has none)."""
+    return {
+        element.id
+        for name in CAP_ELEMENT_SETS
+        if name in mesh.element_sets
+        for element in mesh.element_sets[name].elements
+    }
+
+
+def coupling_elements(mesh: MeshModel) -> list:
+    """The elements of ``mesh`` that bound the BEM sections: every element except the members of :data:`CAP_ELEMENT_SETS`.
+
+    The single definition of what the coupling topology reads (ring levels, ring sections, corner edges and so the skin walls of the
+    twist weights).  A mesh without a cap set returns ``mesh.elements`` unchanged (same order).
+    """
+    cap_ids = _cap_element_ids(mesh)
+    if not cap_ids:
+        return list(mesh.elements)
+    return [element for element in mesh.elements if element.id not in cap_ids]
+
+
 def mesh_corner_edges(mesh: MeshModel, elements=None) -> np.ndarray:
     """``(E, 2)`` undirected corner edges of the shell elements, each once, as ``(min, max)`` rows.
 
@@ -122,10 +156,10 @@ def mesh_corner_edges(mesh: MeshModel, elements=None) -> np.ndarray:
     by two elements (a ring's chordwise edge has one element on each side, except on the end
     rings) is returned once, so a tributary length never counts it twice.  Empty ``(0, 2)``
     for an element-less mesh.  ``elements`` restricts the walk to a subset of ``mesh.elements``
-    (e.g. one element set's members); ``None`` walks them all.
+    (e.g. one element set's members); ``None`` walks :func:`coupling_elements`: all of them but the tip cap's.
     """
     pairs: list[tuple[int, int]] = []
-    for element in mesh.elements if elements is None else elements:
+    for element in coupling_elements(mesh) if elements is None else elements:
         if element.element_type in (ElementType.triangle, ElementType.triangle6):
             corner_count = 3
         elif element.element_type in (ElementType.quad, ElementType.quad8, ElementType.quad9):
@@ -147,7 +181,7 @@ def _corner_rows(mesh: MeshModel) -> tuple[np.ndarray, np.ndarray]:
     triangles: list[list[int]] = []
     quads: list[list[int]] = []
     index = mesh.node_id_to_index
-    for element in mesh.elements:
+    for element in coupling_elements(mesh):
         if element.element_type in (ElementType.triangle, ElementType.triangle6):
             triangles.append([index[node_id] for node_id in element.node_ids[:3]])
         elif element.element_type in (ElementType.quad, ElementType.quad8, ElementType.quad9):
@@ -2092,6 +2126,9 @@ def ring_section(
         nodes, or when the wall graph bounds no cell (:class:`RingSectionError`,
         whose ``cause`` is ``no_closed_cell`` or ``projection_crossing``).
 
+    The elements of the tip cap (:data:`CAP_ELEMENT_SETS`) are not walked: they close the blade structurally and are not walls of
+    any section, so the tip ring is the closed loop of the skin it is on an uncapped blade.
+
     Pure: the mesh and ``element_properties`` are read, never written.
     """
     ring = np.asarray(ring_nodes, dtype=np.intp).ravel()
@@ -2106,7 +2143,10 @@ def ring_section(
 
     edge_owner: dict[tuple[int, int], int] = {}
     inside_elements: set[frozenset[int]] = set()
+    cap_ids = _cap_element_ids(mesh)  # the tip cap is not a wall of any section (see :data:`CAP_ELEMENT_SETS`)
     for element in mesh.elements:
+        if element.id in cap_ids:
+            continue
         if element.element_type in (ElementType.triangle, ElementType.triangle6):
             corner_count = 3
         elif element.element_type in (
