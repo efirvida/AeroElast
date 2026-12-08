@@ -34,6 +34,10 @@ if [ "$CONE" = true ]; then
   sed -i 's|^\(  precone: -4.0.*\)$|\1\n  cone_structure: true             # S39: the participant mesh is coned about the hub, as the structure|' "$RUN/case/fluid.yaml"
   printf 'bem:\n  precone: -4.0\n  cone_structure: true\n  hub_radius: 3.97\n' >> "$RUN/case/solid.yaml"
 fi
+# T15c pilots (L39): TIPCAP=false -> tip_cap: false in both generator blocks; KGU=false -> kg_use_deformed_coords false (L28 control)
+if [ "${TIPCAP:-true}" = false ]; then sed -i 's|^\( *\)chord_divisions: \(.*\)$|\1chord_divisions: \2\n\1tip_cap: false|' "$RUN/case/fluid.yaml" "$RUN/case/solid.yaml"; fi
+if [ "${KGU:-true}" = false ]; then sed -i 's|kg_use_deformed_coords: true|kg_use_deformed_coords: false|' "$RUN/case/solid.yaml"; fi
+grep -n "tip_cap\|kg_use_deformed_coords" "$RUN/case/fluid.yaml" "$RUN/case/solid.yaml"
 if [ "$PRECURVE" = false ]; then
   sed -i 's|^\(  deformed_precurve:\) true|\1 false|' "$RUN/case/fluid.yaml"
 fi

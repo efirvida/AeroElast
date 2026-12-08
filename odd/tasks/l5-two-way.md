@@ -46,7 +46,7 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
 - T5f | S5 S6 | worker | done (L32, f63cf1e1): integral means PASS; flex-rigid deltas, tip flap/edge, twist RED; N20-N30 converged except twist 0.8 R and the rigid-slab read | the L5 two-way measurement as it should have been: bem.cone_structure true (l3-v2-closure S39/T60-T61) + the K_G revolution-mean fix (589508f9), N20 and N30, rigid twin; T5 table, verdicts, mesh band; supersedes L27
 - T4b | S4 S5 | parent + worker | done (L36): channel +2.03 % torque/power, +1.71 % thrust of rigid; closes 2.0 of 5.1 pp torque delta; structure feedback <= 0.11 m flap, 0.06 deg twist | the T5f coned N20 two-way twin with deformed_precurve false (T5f has it true): the flap/precurve channel effect on means, flex-minus-rigid deltas, tip flap/edge and twist in the coned two-way, vs OpenFAST with/without the channel (L4)
 - T14 | S5 S2 | worker | done (L34, f42157ec): torsion 9 %, shear-centre/bend-twist pair 96 %; l3-v2 solid estimated ~70 % toward the shell (not measured at z 30-69) | twist r/R 0.6 gap (coned N20, rigid-slab read -0.483 deg: BeamDyn nonlinearity 51 %, linear structure 47 %, L32): split the linear-structure part into torsional stiffness (shell equivalent GJ vs SONATA K44, S-7), bend-twist coupling (SONATA 6x6 off-diagonals zeroed vs full) and the axis about which the moment is introduced/read, under the same T5f mean loads; nonlinear part left to the T8 solver
-- T15 | S5 S6 | worker | in progress (L35, L37: gates + N20 done; N30 and suite resubmitted) | re-measure on the merged gmsh-mesh-quality mesh (5bf56275: tip_cap default True, web-aware inset, final quality gate): quality gate at N20/N30, the T5f coned two-way N20 + N30 and its cross-application, the full suite --record; old-vs-new mesh delta per T5f quantity; confirm whether the v2 test path (generate_mesh_gmsh, L3 anchors) is untouched
+- T15 | S5 S6 | worker | N20 done (L38, L39): no verdict change, cross-application rerun on the run mesh; N30 UNSTABLE on the merged mesh (L39), open; suite triaged (bd4a74f0), cap ring fix (L39) | re-measure on the merged gmsh-mesh-quality mesh (5bf56275: tip_cap default True, web-aware inset, final quality gate): quality gate at N20/N30, the T5f coned two-way N20 + N30 and its cross-application, the full suite --record; old-vs-new mesh delta per T5f quantity; confirm whether the v2 test path (generate_mesh_gmsh, L3 anchors) is untouched
 ## Log
 
 - L1 (2026-12-04, user) "mientras espermaos vamos a planificar L5, porque one-way? tenemos alguna referencia one-way para comparar? me gustaria ir directo a two-way"
@@ -567,3 +567,35 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
   the run mesh carries the web-aware inset (5396/38485 nodes moved, up to 7 cm). Parent decision: build the cross shell from the
   run mesh (GmshBladeMesh, same configuration as the run), not a projection; tools/ edit waits for suite 11775739. Commit
   953a2bd9 (scripts/slurm/l5_t15_cross.sbatch).
+- L39 (2026-12-07/08, parent + workers; logs/l5_twoway/t15/README.md sections 7-8, logs/l5_twoway/t15/diag/). User: "ok vamos con ese plan,
+  analiza antes los resultados que tenemos hasta ahora para ver si el plan cambiaria en algo. luego continua, haz tareas que pueden
+  ser independientes en paralelo".
+  (a) Suite 11775739 is a valid measurement (31 failed, 2206 passed, 11 errors; the OOM was the one ccx es 0.25 test: 4 tasks over two
+  nodes; it passes on one node, 11776649). The 11 errors and 3 of the new reds were fixtures pinned to the pre-merge mesh
+  (tip cap default, +19 cap elements): fixed, bd4a74f0. The other 9 new reds were ONE src regression of the merge: the BEM ring
+  topology (force_projection.topological_ring_levels) skips a tube closed by the cap, so the whole mesh fell back to the legacy
+  slope grouping and the tip ring had no closed cell (665 groups / 4 unrealisable vs 663 / 1). Consequence: the T15 N20 run of L38
+  used the legacy grouping. Fix (this commit): force_projection.coupling_elements excludes TipCapEls at one place; back to 663 / 1;
+  gmsh_blade_from_config now passes tip_cap and describe() prints it. 6 of the 9 pass again.
+  (b) Anchor moved by the cap itself (structure, not BEM; same load to the digit): test_rated_twist_under_production_loads tip
+  section rotation -4.087 deg with the cap vs -3.529 without (Zhou -3.60: 13.5 % vs 1.96 %, bound 5 %); the tip-ring distortion
+  falls 0.597 -> 0.041; two Zhou guard tests flip with it. Band untouched; red in the registry. Still red by a test-side restatement:
+  test_elastic_twist_matches_the_nodal_section_rotation (its _skin_arc_weights helper counts the cap chords; 2.8e-3 deg on the tip strip).
+  (c) Cross-application on the run mesh (5e442dce, --run-case-solid; 11776621, guard 1.4e-14 m, N20 38485 nodes / 39667 elements):
+  shell tip flap 14.094 -> 14.061 m, edge -1.4246 -> -1.4259, twist 0.6 / 0.8 / 0.95 R -0.4253 / -2.3495 / -5.0123 ->
+  -0.4275 / -2.3374 / -5.0138 deg, W -0.08 % (T5f -> T15); every shell-vs-BeamDyn percentage moves <= 0.6 pp, no verdict change.
+  (d) N30 on the merged mesh did not time out by slowness: it DIVERGES deterministically (11775738 = 11775045: Max Vel e-folds per
+  ~0.2 s from step ~13, K_G rebuilt 418 times from step 238, NaN at t 32 s). 150-step pilots, N30, one change each: K_G(u) off
+  11776710 same growth (not K_G(u)); cap + web-aware inset 11776746 unstable (16 / 210 / 1.3e4 m/s at steps 21 / 71 / 150); no cap +
+  web-aware inset 11776747 unstable (0.49 / 42 / 3.1e4, node 5639); cap + pre-merge inset 11776748 unstable at once (9.4e3 at 21);
+  no cap + pre-merge inset 11776749 stable (0.40 / 0.08 / 0.11 = T5f N30). Both merge features destabilise N30; N20 with both is
+  stable (60 s). (Pilot 11776709 invalid: tip_cap was dropped by gmsh_blade_from_config.)
+  (e) K + K_G + K_SP has negative eigenvalues in EVERY configuration, the stable ones too (A 3, B 2, C 2, D 1, E = N20 1): the free
+  end of each web, z 112.15-112.23, 99.9 % rotation; node 5639 is the web1 free-end node; last web row 0.480 mm at N20, 0.320 mm at
+  N30 (yaml tapers the web foam to zero at eta 0.9592; 32-36 web elements under 1 mm at N30 vs 4 at N20) = nl-rotating-blade L4.
+  The count does not separate stable from unstable. UNVERIFIED lead (source read + N8 probe, not confirmed in the time loop):
+  crates/aeroelast-py/src/fsi.rs:648-653 builds the stepper's m_diag from the first n_free entries of the reduced M COO, not the
+  diagonal or a row sum (N8: 17.5 kg translational vs 65 982 kg true, median 0); if so which web-end DOFs carry mass follows the
+  rcm numbering. Time-domain checks queued (11776916 E, 11776933 A, 11776934 D). Out of T15 scope to fix (crates/): user decision.
+  Parent: T15 cannot state N20-N30 convergence on the merged mesh; the T5f pre-merge N20-N30 evidence stands for L5. Open decisions
+  for the user: the web-end representation (also nl-rotating-blade S3), whether the cap stays default given (b), and the m_diag lead.
