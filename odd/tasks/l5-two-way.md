@@ -47,6 +47,10 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
 - T4b | S4 S5 | parent + worker | done (L36): channel +2.03 % torque/power, +1.71 % thrust of rigid; closes 2.0 of 5.1 pp torque delta; structure feedback <= 0.11 m flap, 0.06 deg twist | the T5f coned N20 two-way twin with deformed_precurve false (T5f has it true): the flap/precurve channel effect on means, flex-minus-rigid deltas, tip flap/edge and twist in the coned two-way, vs OpenFAST with/without the channel (L4)
 - T14 | S5 S2 | worker | done (L34, f42157ec): torsion 9 %, shear-centre/bend-twist pair 96 %; l3-v2 solid estimated ~70 % toward the shell (not measured at z 30-69) | twist r/R 0.6 gap (coned N20, rigid-slab read -0.483 deg: BeamDyn nonlinearity 51 %, linear structure 47 %, L32): split the linear-structure part into torsional stiffness (shell equivalent GJ vs SONATA K44, S-7), bend-twist coupling (SONATA 6x6 off-diagonals zeroed vs full) and the axis about which the moment is introduced/read, under the same T5f mean loads; nonlinear part left to the T8 solver
 - T15 | S5 S6 | worker | N20 done (L38, L39): no verdict change, cross-application rerun on the run mesh; N30 UNSTABLE on the merged mesh (L39), open; suite triaged (bd4a74f0), cap ring fix (L39) | re-measure on the merged gmsh-mesh-quality mesh (5bf56275: tip_cap default True, web-aware inset, final quality gate): quality gate at N20/N30, the T5f coned two-way N20 + N30 and its cross-application, the full suite --record; old-vs-new mesh delta per T5f quantity; confirm whether the v2 test path (generate_mesh_gmsh, L3 anchors) is untouched
+- T16 | S5 S6 | worker | pending (L42) | web-end thickness floor: sweep the floor between 0.48 and 1 mm (diag scripts, N20 + N30,
+  true mass), then implement it in the mesher as an explicit option, default off and bit-identical, RED-first; confirm on the
+  production path (no script override) that K + K_G + K_SP has no negative eigenvalue at N20 and N30
+
 ## Log
 
 - L1 (2026-12-04, user) "mientras espermaos vamos a planificar L5, porque one-way? tenemos alguna referencia one-way para comparar? me gustaria ir directo a two-way"
@@ -642,3 +646,8 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
   Not measured: floors under 1 mm (threshold between 0.48 and 1 mm), B and C, several seeds, any variant in the two-way BEM loop
   or with the m_diag fix in Rust, any deflection or S-4 anchor under a variant (price = mass + three frequencies only), why K_G is
   negative there (membrane state of the end cells: inferred). T15 S5/S6 not closed; N20-N30 statement stays as L39.
+- L42 (2026-12-08) User, after the open/closed review and the proposal of analytic cases (odd/tasks/fsi-analytic-ladder.md): "y
+  tambien puedes hacerlo en paralelo, mientras resuelves los problemas onocidos de la pala, puedes implementar los ejemlos
+  teoricos". Parent: T16 opened (the L41 recommendation: thickness floor, threshold swept first). The stepper mass fix (L40) moves
+  to fsi-analytic-ladder T1/T2, where case 1 is its RED test. No transient blade number is read before that closes. The floor is
+  an option with default off so no existing mesh or anchor moves; whether it becomes the default is a later user decision.
