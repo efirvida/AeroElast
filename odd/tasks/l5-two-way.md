@@ -622,3 +622,23 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
   superseded: the operator-level rate does (5.11 vs 5.2 /s). Not measured: B and C in the time domain (keff C 11776905 running),
   the same checks after either fix, which dynamic anchors run through the defective path. Open user decisions unchanged from L39,
   now ordered: web-end representation -> m_diag fix (crates/, rebuild + full suite) -> cap default.
+- L41 (2026-12-08, T15 worker, diagnosis only, no src change; logs/l5_twoway/t15/README.md section 9, diag/variant_{E,A}_V*.json,
+  diag_variant.py). User (choice): "Diagnóstico del extremo de web primero (recomendado)". Meshes: GmshBladeMesh chord-scaled, cap +
+  web-aware inset, E = N20 38485 nodes / 39667 elements, A = N30 83953 / 85721; variants applied to the mesher arrays in the script.
+  Yaml: the web laminate glass_biax / foam / glass_biax goes linearly to ZERO as a whole (all three plies, 21.04 mm -> 0) between
+  eta 0.9388 (z 109.84) and 0.9592; last row 0.480 mm (N20), 0.320 mm (N30).
+  Attribution (baseline): K and K + K_SP positive definite; K + K_G has the negatives of the full operator (E 1: -1.205e5; A 3:
+  -4.775e5, -3.77e4, -4.84e3), all on web free-end nodes. K_G is the term; K_SP changes nothing.
+  Variants, negative count | growth true mass (150 steps; last third of 1000) | growth production m_diag, 1/s:
+  V0 baseline: E 1 | +71.6 | -0.37; A 3 | +170 | +5.11.
+  V1a faces held at 0.52 mm (worker's assumption), V1b total floor 1 mm, V1c floor 2 mm: E 0 | -0.57; -0.12 | -0.37; A 0 | -0.53;
+  -0.12 | -0.39. V2a web elements under 2 mm removed (16 at N20, 30 at N30; web ends z 112.02): E 0 | -0.46; -0.11 | -0.59;
+  A 0 | -0.28; -0.10 | -0.59. Lowest eigenvalue 11.59-11.60 (0.542 Hz) in all four. Price: mass <= +0.002 %, first flap / edge /
+  torsion <= 0.047 % (V1a), ~0 for V1b/V1c, <= 0.009 % V2a.
+  V2b whole taper removed (web ends z 109.86): FAILS, E 2 negatives (-439), A 4 (-1034), unstable under both masses; the negative
+  modes move to skin nodes z 108.8-113.8 (reading: panels lose the web support; inferred).
+  Result: the N30 instability of L39 and the true-mass instability of L40 are one cause, the vanishing-thickness web end under
+  K_G; a floor or a short truncation removes it at N20 and N30 under both masses. V1a/V1b/V1c/V2a are not separated by this test.
+  Not measured: floors under 1 mm (threshold between 0.48 and 1 mm), B and C, several seeds, any variant in the two-way BEM loop
+  or with the m_diag fix in Rust, any deflection or S-4 anchor under a variant (price = mass + three frequencies only), why K_G is
+  negative there (membrane state of the end cells: inferred). T15 S5/S6 not closed; N20-N30 statement stays as L39.
