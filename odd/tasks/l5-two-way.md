@@ -878,4 +878,18 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
   run (11778983) is read against the OpenFAST means (L9), not before. Flipping the default touches three things that must change
   together or preCICE fails at initialize: bem.structural_velocity (fluid), solver.rotor.send_velocity_to_precice (solid), and the
   Velocity data in every precice-config that the two participants share (templates tools/l5tw_t5_cases, cases/l5_oneway_rated, tests).
+- L61 (2026-12-09) User: "entonces cerramos aqui y volvemos cuando terminen, si es que no tenemos mas nada para hacer". HANDOFF.
+  Running at close (both sequana_cpu, submitted about 11 min before): 11778983 l5t20_n20_sv (N20, 60 s, SV=true, T20 snapshot, expected
+  about 4 h, limit 6 h, run dir $SCRATCH/l5_twoway/t20/n20_sv_on-11778983) and 11778915 l5t19_s_075 (N15, 30 s, twist_feedback_scale
+  0.75, T19 snapshot, expected about 1.5 h, run dir $SCRATCH/l5_twoway/t19/s_075-11778915). Resume, in this order: (1) read the N20 run:
+  `scripts/aeroenv.sh python -I logs/l5_twoway/t18/analyze.py --md logs/l5_twoway/t20/table_n20.md --json
+  logs/l5_twoway/t20/table_n20.json n20_sv_on=$SCRATCH/l5_twoway/t20/n20_sv_on-11778983`, 5 s bin means of bem_report.csv (tip Y, thrust,
+  torque) as in L59, the CCBlade "NaNs at" count and where in time, the residual oscillation (L59 open 1), then the means against the
+  OpenFAST flexible means (thesis plan L9) and the T5f reds; (2) if N20 settles and compares better, apply the L60 default switch (three
+  places together) with tests; (3) read the 0.75 run with the T19 method (L55) to place the twist-gain threshold; (4) decide the K_G(u)
+  rebuild defect (T21, L50/L56): fix or kg_use_deformed_coords false, after measuring its two-way cost; (5) then the list the parent gave
+  the user for the Zhou comparison: re-measure T5f and the one-way gate T2 on the settled case, a two-way + rigid run in Zhou's
+  configuration (the repo's Zhou numbers are at cone / tilt 0), declare the remaining reds. User rule of this session: single-node jobs
+  over 20 min go to sequana_cpu (Engram fem-shell/slurm/single-node-long-jobs-sequana-cpu). Commits of the session: aafef9e4 (T20),
+  15b9c445, aff42e4c (T20 tests), 35a53f68, 52a14f6a and the docs commits between; nothing pushed.
 
