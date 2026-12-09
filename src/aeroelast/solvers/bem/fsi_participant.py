@@ -104,6 +104,18 @@ increment).  Both default to ``true``, which is the unchanged two-way behaviour;
 a one-way run (BEM loads on the structure, no deformation feedback) sets both to
 ``false``.  Until this was wired they were declared in ``BEMConfig`` but never read.
 
+**Twist feedback scale** (``bem.twist_feedback_scale``, default ``1.0``, opt-in diagnostic; T19 / S9 of
+``odd/tasks/l5-two-way.md``).  A finite real number that multiplies **only the elastic part** of the fed twist, so
+:math:`\theta_k^{\mathrm{def}} = \theta_k^{\mathrm{ref}} + s\,\Delta\theta_k` with :math:`\Delta\theta_k` already in the
+BEM's twist sense (``_twist_mesh_to_bem`` applied).  ``1.0`` is the unchanged behaviour (bit-identical: the factor is an
+exact multiplication by one), ``0`` equals ``deformed_twist: false``, ``-1`` reverses the sense of the feedback
+(``ref - elastic``), ``0.5`` halves it.  It is a diagnostic lever for the sign / magnitude hypothesis on the coupled
+flap oscillation (T18), not a model: a value other than ``1.0`` is logged once at construction as a WARNING.  It does
+not act when ``deformed_twist`` is ``false`` (the reference twist is returned before the scale could matter), and a
+non-numeric, boolean or non-finite value raises ``ValueError`` at construction.  The key is read from the raw ``bem``
+block of the fluid yaml by ``aeroelast-bem-fsi``; it is not a ``BEMConfig`` field, so a solid-side yaml that carries it
+is rejected by the config validator.
+
 **Deformed out-of-plane axis** (``bem.deformed_precurve``, default ``false``, opt-in; S7 of
 ``odd/tasks/l5-two-way.md``).  With the key on, each strip's prebend is the reference prebend plus the strip-mean
 displacement along the downwind load normal (flap, positive downwind), which the engine passes to CCBlade as
@@ -510,6 +522,12 @@ class BEMFSIParticipant:
         self._mesh = mesh
         self._blade_aero = blade_aero
         self._bem_cfg = bem_config
+        if self._twist_feedback_scale() != 1.0:
+            logger.warning(
+                "bem.twist_feedback_scale = %g: the elastic twist fed to the BEM is scaled (diagnostic, T19); "
+                "1.0 is the physical two-way behaviour",
+                self._twist_feedback_scale(),
+            )
         #: Counters of the last twist read (S25); all zero before the first deformed geometry.
         self.last_twist_diagnostics = TwistDiagnostics()
         self._participant_name = participant
@@ -911,6 +929,7 @@ class BEMFSIParticipant:
         twist_def = np.empty(n_strips)
         feed_radius = bool(self._bem_cfg.get("deformed_radius", True))
         feed_twist = bool(self._bem_cfg.get("deformed_twist", True))
+        twist_scale = self._twist_feedback_scale()  # bem.twist_feedback_scale, default 1.0 (T19)
 
         s = self._span_dir
         u_mean = np.zeros((n_strips, 3))
@@ -938,8 +957,8 @@ class BEMFSIParticipant:
             omega = self._section_rotation(displacements, self._strip_ring_indices[k], kinematics)
             if omega is None:
                 diagnostics.twist_none += 1
-            twist_def[k] = self._ref_twist[k] + self._twist_mesh_to_bem * (
-                0.0 if omega is None else omega
+            twist_def[k] = self._ref_twist[k] + twist_scale * (
+                self._twist_mesh_to_bem * (0.0 if omega is None else omega)
             )
 
         self.last_twist_diagnostics = diagnostics
@@ -964,6 +983,22 @@ class BEMFSIParticipant:
         if not feed_twist:
             twist_def = self._ref_twist.copy()  # one-way: no twist feedback (deformed_twist: false)
         return r_def, twist_def
+
+    def _twist_feedback_scale(self) -> float:
+        """``bem.twist_feedback_scale`` as a float (default ``1.0``); ``ValueError`` unless a finite real number.
+
+        Multiplies only the elastic part of the twist fed to the BEM (module docstring, "Twist feedback scale").
+        Booleans are rejected: ``True`` would silently read as ``1.0``.
+        """
+        raw = self._bem_cfg.get("twist_feedback_scale", 1.0)
+        if isinstance(raw, bool) or not isinstance(raw, (int, float, np.integer, np.floating)):
+            raise ValueError(
+                f"bem.twist_feedback_scale must be a finite real number, got {raw!r} ({type(raw).__name__})"
+            )
+        scale = float(raw)
+        if not np.isfinite(scale):
+            raise ValueError(f"bem.twist_feedback_scale must be a finite real number, got {raw!r}")
+        return scale
 
     def _span_shortening(self, u_mean: np.ndarray) -> np.ndarray:
         r"""Second-order shortening :math:`\frac12\int_{root}^{s_k}|\bar{\mathbf{u}}_\perp'|^2 ds`.
