@@ -62,7 +62,7 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
 - T18 | S5 | worker + parent | done (L46): driver is deformed_twist; r1 one-way blow-up after a K_G rebuild (new defect, T19 candidate) | isolate the coupled flap oscillation of T17 on a cheaper converged-range mesh (N15):
   one-way dynamic under frozen mean loads (expected decay at the Rayleigh rate), two-way baseline, two-way with one feedback
   channel off at a time (deformed twist, deformed radius, deformed precurve); growth rate and frequency per run
-- T19 | S5 S9 | worker + parent | pending (L47) | hypothesis (a): opt-in twist-feedback scale key in the BEM participant (default 1 = current
+- T19 | S5 S9 | worker + parent | key done (L49, 1e7d0273); runs 11778160 (-1) / 11778162 (0.5) pending | hypothesis (a): opt-in twist-feedback scale key in the BEM participant (default 1 = current
   behaviour, provenance kept), the sign chain shell section rotation -> BEM twist checked against
   odd/tasks/rated-twist-sign-convention.md, N15 runs with scale -1 and 0.5 (T18 r0 otherwise); growth rate and frequency per run
 - T20 | S5 S9 | explore + parent | design delivered (L48), awaiting user approval | hypothesis (b), design only: how AeroDyn / BeamDyn put the blade structural velocity into the
@@ -750,4 +750,16 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
   _to_rotating, flap component subtracted from Vx (cos cone), edge from Vy (sign to arbitrate); a CCBlade inflow hook. Tests: rigid
   uniform flap velocity v == wind change -v to rounding, v = 0 bit-identical, quasi-steady dF/dv vs 1/2 rho c W Cl_alpha with tolerance
   stated first, theta != 0 frame test, coupled T18 r0 on/off. Cost about 200-300 lines + 150 test lines + maturin rebuild.
+- L49 (2026-12-09, T19 worker; commit 1e7d0273; logs/l5_twoway/t19/README.md section 1). Sign chain: NO sign error. Mesh +z rotation
+  (LE at +x, thrust +y) is nose-up; _twist_mesh_to_bem = -1 (fsi_participant.py:626, _resolve_twist_sense :1089-1136); twist_def =
+  ref + s * (factor * omega) (:960) to the BEM (:1345); CCBlade alpha = phi - (theta + pitch) (bem.f90:145,658); AeroDyn BlTwist
+  positive to feather; OpenFAST tip twist 3.40 deg to feather, ours -3.13 deg in BEM sense, same sign (8 % less). Agrees with
+  docs/validation_closures.md after revert 4ee98ab; odd/tasks/rated-twist-sign-convention.md E2 ("+z nose-down") predates the revert
+  and is superseded. Real participant, rigid +2 deg about +z: dtheta -2.0000 deg (no key / 1.0), 0 (0), +2 (-1), -1 (0.5).
+  Key bem.twist_feedback_scale (fluid yaml raw bem block; not a BEMConfig field): tests/bem/test_twist_feedback_scale.py RED 10 failed
+  on the HEAD copy, GREEN 16 passed; differential on the IEA 15 MW participant: absent / 1.0 array_equal to HEAD; neighbouring
+  validation suites 22 passed, 1 failed (test_elastic_twist_matches_the_nodal_section_rotation, known-red-full.txt:42, identical on
+  HEAD); check.sh quick OK. Snapshot $SCRATCH/tmp/l5_t19/snap (T17 snapshot + this file; .so md5 3fa1b653, as T17). Runs N15 = T18 r0
+  plus the key: s_m1 (-1) 11778160 sequana_cpu, s_05 (0.5) 11778162 sequana_cpu_bigmem. Not done: shell section rotation vs BeamDyn
+  under the same load (T14 holds the linear split).
 
