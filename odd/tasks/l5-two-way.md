@@ -65,7 +65,7 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
 - T19 | S5 S9 | worker + parent | key done (L49, 1e7d0273); runs done and analysed (L55): scale 0.5 decays (-0.120 +- 0.020 /s, 0.589 Hz), scale 1 grows (+0.030), scale 0 decays (-0.104): not linear in the scale, sign error not supported, threshold gain between 0.5 and 1 not bracketed; scale -1 (11778160) hit the K_G(u) defect at 12.6 s (-0.054 over 2-12.6 s, not usable beyond); BeamDyn rotation comparison not done | hypothesis (a): opt-in twist-feedback scale key in the BEM participant (default 1 = current
   behaviour, provenance kept), the sign chain shell section rotation -> BEM twist checked against
   odd/tasks/rated-twist-sign-convention.md, N15 runs with scale -1 and 0.5 (T18 r0 otherwise); growth rate and frequency per run
-- T20 | S5 S9 | explore + parent | design delivered (L48); APPROVED by the user (L52); implemented (L53, parent); snapshot, script, dry checks and smoke done (L54); N15 30 s sv_on 11778845 / sv_off 11778846 submitted, not analysed | hypothesis (b), design only: how AeroDyn / BeamDyn put the blade structural velocity into the
+- T20 | S5 S9 | explore + parent | N15 result (L59): the coupled flap growth is gone with bem.structural_velocity (tip pk-pk 21 m -> 0.2 m); N20 60 s run 11778983 pending; production default not decided | hypothesis (b), design only: how AeroDyn / BeamDyn put the blade structural velocity into the
   BEM inflow, what our preCICE case and BEM engine need for it, cost and test plan; no code until the user approves the design
 - T21 | S5 S9 | worker + parent | diagnosis likely (L50); KGU=false control 11778206 done (L56): bounded to 30 s, sigma -0.1010 /s at 0.540 Hz, no rebuild after step 1; consistent with the L50 mechanism, deformed assembly vs rebuild not separated, negative-eigenvalue chain still a proxy | diagnose the T18 r1 blow-up after the 4th K_G(u) rebuild (step 2175): reproduce, compare K_G and
   K + K_G + K_SP before / after (negative eigenvalues, the stress field the rebuild used), root cause; no production fix without the user
@@ -855,3 +855,21 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
   the file at HEAD as well, untouched); check.sh quick OK (75 passed, 1 xfailed). Still untested: the write through preCICE itself
   (participant.write_data with the helper's output, vertex ids), the Rust-written vs Python-read round trip across the extension, and
   the L48 quasi-steady dF/dv magnitude.
+- L59 (2026-12-09, parent; T20 N15 result; logs/l5_twoway/t20/table.md, logs/l5_twoway/t18/analyze.py unchanged, series 'Tip Disp Y [m]' of
+  bem_report.csv, fit 6 s to end). Same snapshot ($SCRATCH/tmp/l5_t20/snap), N15, 30 s, T18 r0 settings. sv_off (11778846) reproduces
+  T18 r0: sigma +0.0301 +- 0.0017 /s at 0.792 Hz, mean 12.80 m, half-amplitude 5.89 -> 10.32 m (r0: +0.0301 +- 0.0016, 0.792 Hz, 12.80 m,
+  5.88 -> 10.31), so the snapshot change (39cc799b mass-lumping refactor + T20 code off) does not move the baseline. sv_on (11778845,
+  bem.structural_velocity true): no growth; the estimator finds only 4 period blocks with half-amplitude >= 0.02 m and returns no fit.
+  5 s bins of bem_report.csv (awk, plain means), sv_on: tip Y mean 14.159 / 14.192 / 14.095 / 14.156 / 14.170 m and peak-to-peak
+  0.308 / 0.189 / 0.202 / 0.230 / 0.228 m for 5-10 ... 25-30 s; thrust 2.231-2.240e6 N, torque 1.938-1.954e7 N m per bin. sv_off same
+  bins: pk-pk 12.7 -> 21.2 m, torque falling 1.59e7 -> 1.09e7 N m. Start-up: sv_on reaches its level without overshoot (tip velocity
+  max +12.3 m/s in 0-2.5 s, never negative there). Max Disp / Tip Disp Mag <= 1.0018 after 20 s; 2 K_G rebuild lines in each solid log,
+  no NaN in the solid logs. OPEN, not explained: (1) the residual 0.19-0.23 m peak-to-peak does not decay between 10 and 30 s; its
+  frequency and source are not identified. (2) The sv_on fluid log holds 6410 CCBlade "NaNs at i/53" lines (stations 45-52, bracket
+  pi/2..pi, i.e. inflow angle beyond 90 deg), none in sv_off; sampled converged windows show zeroed outboard Np only at t 0.3 s (3 of 8
+  stations) and none at 0.05-0.2, 0.5-5, 10, 20, 29.99 s, consistent with the impulsive start where the tip flap velocity exceeds the
+  wind speed (relative axial inflow negative, no BEM solution, CCBlade zeroes the strip); not every window was checked and the log
+  timing of the prints is not reliable (stdout buffering). The means above are N15 numbers of a 30 s run, not validation values: no
+  comparison against OpenFAST is made at N15. Next: N20, 60 s, SV=true, same snapshot (T17 settings: WF=false, CONE=true), job 11778983
+  sequana_cpu_bigmem, run dir $SCRATCH/l5_twoway/t20/n20_sv_on-11778983.
+
