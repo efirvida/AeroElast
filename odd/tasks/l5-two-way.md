@@ -69,6 +69,8 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
   BEM inflow, what our preCICE case and BEM engine need for it, cost and test plan; no code until the user approves the design
 - T21 | S5 S9 | worker + parent | diagnosis likely (L50); KGU=false control 11778206 done (L56): bounded to 30 s, sigma -0.1010 /s at 0.540 Hz, no rebuild after step 1; consistent with the L50 mechanism, deformed assembly vs rebuild not separated, negative-eigenvalue chain still a proxy | diagnose the T18 r1 blow-up after the 4th K_G(u) rebuild (step 2175): reproduce, compare K_G and
   K + K_G + K_SP before / after (negative eigenvalues, the stress field the rebuild used), root cause; no production fix without the user
+- T22 | S5 S6 | worker | open (L64) | settled-case mesh band: the T20 N20 run settings (WF=false, CONE=true, web_min 0.001, structural velocity on, 60 s) at N30 on a snapshot taken after 3c1ac252; stability, last-vs-previous revolution drift, means; N20-N30 band per S6 once it finishes
+- T23 | S5 | worker | open (L64) | read the settled N20 run 11778983 with the T5f report tools: twist at r/R 0.6/0.8/0.95 (production and rigid-slab reads), tip flap/edge by the axis read, and a rigid twin re-measured on the same merged N20 mesh for the flexible-minus-rigid deltas; verdict per quantity against the L32 references, side by side with T5f
 
 ## Log
 
@@ -932,3 +934,7 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
   XMLs already carry Velocity, so any rerun of those cases now includes the structural velocity; external case folders whose
   preCICE configuration lacks Velocity fail at initialize until the data is added or both keys are set false. SV=false sbatch
   path checked for syntax only, not run.
+- L64 (2026-12-09) User, to the parent's proposal (1: twist read of the settled run + rigid re-measured on the same mesh; 2: N30 with
+  structural velocity for the mesh band): "si metele. lo otro es que no se que seria mejor sobre KG? creo que correr con las
+  coordenadas deformadas no seria lo mas eficientenumericamente, pero tal vez si lo fisicamente mas factible. que crees tu?".
+  Parent: T22 and T23 opened. The K_G question is answered in the session as an opinion; T21 stays undecided until the user chooses.
