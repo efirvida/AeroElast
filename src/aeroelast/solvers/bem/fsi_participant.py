@@ -116,6 +116,17 @@ non-numeric, boolean or non-finite value raises ``ValueError`` at construction. 
 block of the fluid yaml by ``aeroelast-bem-fsi``; it is not a ``BEMConfig`` field, so a solid-side yaml that carries it
 is rejected by the config validator.
 
+**Structural velocity in the inflow** (``bem.structural_velocity``, default ``false``, opt-in; T20 / S9 of
+``odd/tasks/l5-two-way.md``).  With the key on the participant also reads the structure's nodal ``Velocity`` on the
+coupling mesh (``velocity_data``, default ``"Velocity"``; the solid must write it: ``solver.rotor.send_velocity_to_precice:
+true``, and the preCICE configuration must exchange it), brings it to the rotating frame with the same rotation as the
+displacement, takes the strip-mean and resolves it on the two directions the BEM loads ride on: ``v_n`` along ``+Np``
+(the strip's load normal) and ``v_t`` along ``+Tp`` (the rotor tangential).  The BEM then runs on the relative inflow
+``Vx - v_n``, ``Vy + v_t`` (:meth:`BEMSolver.compute`), which is how AeroDyn forms it (``DisturbedInflow -
+BladeMotion%TranslationVel``) and is the source of the aerodynamic damping of flap motion.  The velocity is the
+structure's rotating-frame velocity, so the rigid ``Omega r`` is not counted twice.  The torsion rate is not used (no
+unsteady aerodynamics here).  Default false reads nothing and leaves every result of the participant bit-identical.
+
 **Deformed out-of-plane axis** (``bem.deformed_precurve``, default ``false``, opt-in; S7 of
 ``odd/tasks/l5-two-way.md``).  With the key on, each strip's prebend is the reference prebend plus the strip-mean
 displacement along the downwind load normal (flap, positive downwind), which the engine passes to CCBlade as
@@ -510,6 +521,7 @@ class BEMFSIParticipant:
         displacement_data: str = "Displacement",
         force_data: str = "Force",
         output_folder: str | Path = "bem_fsi_results",
+        velocity_data: str = "Velocity",
         log_interval: int = 10,
         viz_mesh: MeshModel | None = None,
         omega_mesh: str | None = None,
@@ -534,6 +546,13 @@ class BEMFSIParticipant:
         self._config_file = str(config_file)
         self._coupling_mesh = coupling_mesh
         self._displacement_data = displacement_data
+        self._velocity_data = velocity_data
+        if self._structural_velocity_enabled():
+            logger.info(
+                "bem.structural_velocity on: reading '%s' from the structure; BEM inflow is relative to the "
+                "moving blade (T20)",
+                velocity_data,
+            )
         self._force_data = force_data
         self._output_folder = Path(output_folder)
         self._log_interval = log_interval
@@ -817,6 +836,11 @@ class BEMFSIParticipant:
             # Read displacements from the structural solver (partner frame;
             # brought to the rotating frame below, once omega is current).
             displacements_read = adapter.read_data(self._coupling_mesh, self._displacement_data)
+            velocities_read = (
+                adapter.read_data(self._coupling_mesh, self._velocity_data)
+                if self._structural_velocity_enabled()
+                else None
+            )
 
             # Live rotor speed and rotor angle from the structure.
             self._read_rotor_state(adapter)
@@ -832,7 +856,9 @@ class BEMFSIParticipant:
                 disp_max = float(np.max(np.linalg.norm(displacements, axis=1)))
 
             # BEM on (possibly deformed) geometry
-            forces, bem_result = self._compute_forces(displacements)
+            # Structural velocity (bem.structural_velocity): same partner-frame rotation as the displacement.
+            velocities = None if velocities_read is None else self._displacements_from_partner(velocities_read)
+            forces, bem_result = self._compute_forces(displacements, velocities=velocities)
             force_norm = float(np.linalg.norm(forces))
             if self._previous_iteration_forces is None:
                 force_delta = 0.0
@@ -983,6 +1009,34 @@ class BEMFSIParticipant:
         if not feed_twist:
             twist_def = self._ref_twist.copy()  # one-way: no twist feedback (deformed_twist: false)
         return r_def, twist_def
+
+    def _structural_velocity_enabled(self) -> bool:
+        """``bem.structural_velocity`` (default ``False``); ``ValueError`` unless a boolean."""
+        raw = self._bem_cfg.get("structural_velocity", False)
+        if not isinstance(raw, bool):
+            raise ValueError(f"bem.structural_velocity must be a boolean (true|false), got {raw!r}")
+        return raw
+
+    def _strip_structural_velocity(self, velocities: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+        """Strip-mean structural velocity on the BEM load directions: ``(v_n, v_t)``, one value per strip (m/s).
+
+        ``velocities`` is the rotating-frame nodal velocity, shape ``(n_nodes, 3)``.  ``v_n`` is the component along
+        the direction ``Np`` is applied on (the projector's strip load normal, flap, positive downwind) and ``v_t``
+        along the direction of ``Tp`` (rotor tangential, the sense of rotation), so the pair is in the frame of
+        CCBlade's ``Vx`` / ``Vy``.  The mean uses the strip's reference node set with equal weights, as the strip-mean
+        displacement of :meth:`_compute_deformed_geometry` does.  A strip without nodes gets zero.
+        """
+        n_strips = len(self._strip_node_indices)
+        v_n = np.zeros(n_strips)
+        v_t = np.zeros(n_strips)
+        tangential = self._projector._rotor_tangential_dir
+        for k, idx in enumerate(self._strip_node_indices):
+            if len(idx) == 0:
+                continue
+            v_mean = velocities[idx].mean(axis=0)
+            v_n[k] = float(v_mean @ self._projector._strip_load_normal(k))
+            v_t[k] = float(v_mean @ tangential)
+        return v_n, v_t
 
     def _twist_feedback_scale(self) -> float:
         """``bem.twist_feedback_scale`` as a float (default ``1.0``); ``ValueError`` unless a finite real number.
@@ -1385,8 +1439,13 @@ class BEMFSIParticipant:
     def _compute_forces(
         self,
         displacements: np.ndarray,
+        velocities: np.ndarray | None = None,
     ) -> tuple[np.ndarray, BEMResult]:
         r"""Evaluate BEM on the (possibly deformed) blade and project forces.
+
+        ``velocities`` (rotating-frame nodal structural velocity, ``(n_nodes, 3)``) is used only with
+        ``bem.structural_velocity: true``: the strip velocity of :meth:`_strip_structural_velocity` is handed
+        to ``BEMSolver.compute`` as ``structural_velocity``.  Otherwise the BEM is called without the argument.
 
         **Pipeline:**
 
@@ -1427,12 +1486,15 @@ class BEMFSIParticipant:
         pitch = float(self._bem_cfg.get("pitch", 0.0))
         # Azimuth from the structure's rotor angle (end of window), not integrated here.
         azimuth = self._azimuth_deg()
+        bem_kwargs: dict = {}
+        if velocities is not None and self._structural_velocity_enabled():
+            bem_kwargs["structural_velocity"] = self._strip_structural_velocity(velocities)
 
         disp_max = float(np.max(np.linalg.norm(displacements, axis=1)))
 
         if disp_max < 1e-12:
             # Zero displacement — use pre-built reference solver and projector
-            bem_result = self._bem_solver.compute(v_inf, omega, pitch, azimuth=azimuth)
+            bem_result = self._bem_solver.compute(v_inf, omega, pitch, azimuth=azimuth, **bem_kwargs)
             forces = self._projector.project(bem_result)
             return forces, bem_result
 
@@ -1461,7 +1523,7 @@ class BEMFSIParticipant:
         # next.  The force application now follows the same rule, which is why it
         # uses the reference projector as well.
 
-        bem_result = bem_solver.compute(v_inf, omega, pitch, azimuth=azimuth)
+        bem_result = bem_solver.compute(v_inf, omega, pitch, azimuth=azimuth, **bem_kwargs)
         forces = self._projector.project(bem_result)
         return forces, bem_result
 
@@ -1878,6 +1940,7 @@ def build_from_config(
         config_file=cfg.get("config_file", str(config_file)),
         coupling_mesh=cfg.get("coupling_mesh", "Fluid-Mesh"),
         displacement_data=cfg.get("displacement_data", "Displacement"),
+        velocity_data=cfg.get("velocity_data", "Velocity"),
         force_data=cfg.get("force_data", "Force"),
         output_folder=output_cfg.get("folder", "bem_fsi_results"),
         log_interval=int(output_cfg.get("log_interval", 10)),

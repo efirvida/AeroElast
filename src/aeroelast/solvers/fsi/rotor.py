@@ -2368,6 +2368,18 @@ class LinearDynamicFSIRotorCorotationalSolver(LinearDynamicFSISolver):
         # initialize().  In that mode the Rust layer writes the constant initial
         # omega every window; the fluid participant receives a fixed value, which
         # is the correct behaviour for constant-speed operation.
+        # Interface velocity write (opt-in, solver.rotor.send_velocity_to_precice): the BEM participant
+        # reads it with bem.structural_velocity (odd/tasks/l5-two-way.md T20).  The preCICE configuration
+        # must declare and exchange the data, or initialize() fails.
+        _rotor_cfg = self.solver_params.get("rotor") or {}
+        _velocity_write_data = (
+            str(_rotor_cfg.get("velocity_write_data", "Velocity"))
+            if bool(_rotor_cfg.get("send_velocity_to_precice", False))
+            else None
+        )
+        if _velocity_write_data is not None:
+            _logger.info("[RotorFSI] interface velocity→preCICE ENABLED: data=%s", _velocity_write_data)
+
         if self._send_omega_to_precice:
             _omega_mesh = self._omega_mesh_name
             _omega_data = self._omega_write_data_name
@@ -2447,6 +2459,7 @@ class LinearDynamicFSIRotorCorotationalSolver(LinearDynamicFSISolver):
             omega_mesh_name=_omega_mesh,
             omega_write_data=_omega_data,
             omega_vertex_coord=_omega_coord,
+            velocity_write_data=_velocity_write_data,
             u0=u0,
             v0=v0,
             a0=a0,

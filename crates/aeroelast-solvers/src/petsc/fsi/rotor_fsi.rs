@@ -152,6 +152,10 @@ pub struct RotorFsiConfig {
     pub omega_write_data: Option<String>,
     /// Single vertex coordinate for the GlobalSolidMesh (typically the rotation center).
     pub omega_vertex_coord: Option<[f64; 3]>,
+    /// Data name to write the interface structural velocity to on the coupling mesh.
+    /// The velocity is the stepper's rotating-frame `v`, written with the same rotation
+    /// to inertial axes as the displacement. `None` (default) writes nothing.
+    pub velocity_write_data: Option<String>,
 }
 
 impl RotorFsiConfig {
@@ -1048,6 +1052,25 @@ impl RotorFsiSolver {
                 &disp_iface_global,
             )?;
 
+            // ── Write interface velocity (opt-in; BEM structural-velocity inflow) ──
+            if let Some(ref vdata) = self.config.velocity_write_data {
+                let v_cur = self.stepper.current_v();
+                let vel_iface_local: Vec<f64> = self
+                    .interface_dofs
+                    .iter()
+                    .map(|&rdof| if rdof < v_cur.len() { v_cur[rdof] } else { 0.0 })
+                    .collect();
+                let vel_iface_global = self
+                    .transforms
+                    .disps_to_inertial(&vel_iface_local, theta_target);
+                participant.write_data(
+                    &self.config.fsi.coupling_mesh,
+                    vdata,
+                    &vertex_ids,
+                    &vel_iface_global,
+                )?;
+            }
+
             // ── Write ω to GlobalSolidMesh (if used) ──────────────────────────
             if let (Some(ref ids), Some(ref mesh), Some(ref wdata)) = (
                 &omega_vertex_ids,
@@ -1306,6 +1329,7 @@ mod tests {
             omega_mesh_name: None,
             omega_write_data: None,
             omega_vertex_coord: None,
+            velocity_write_data: None,
         }
     }
 

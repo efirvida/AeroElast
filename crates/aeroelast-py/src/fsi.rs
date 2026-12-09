@@ -448,7 +448,8 @@ pub(crate) fn run_stress_stiffened_fsi_solver(
     kg0_rows, kg0_cols, kg0_vals,
     step_callback,
     use_corotational_kt=false,
-    kt_coro_update_freq=1
+    kt_coro_update_freq=1,
+    velocity_write_data=None
 ))]
 #[cfg(feature = "fsi")]
 #[allow(clippy::too_many_arguments)]
@@ -544,6 +545,8 @@ pub(crate) fn run_rotor_fsi_solver(
     // ── Optional corotational K_T wiring (backward-compatible defaults) ──────
     use_corotational_kt: bool,
     kt_coro_update_freq: u32,
+    // ── Optional interface velocity write (data name; None = not written) ────
+    velocity_write_data: Option<String>,
 ) -> PyResult<(Vec<f64>, Vec<f64>, Vec<f64>, Vec<f64>)> {
     use aeroelast_solvers::petsc::fsi::linear_elastic::{FsiConfig, FsiInitialState};
     use aeroelast_solvers::petsc::fsi::rotor_fsi::{RotorFsiConfig, RotorFsiSolver};
@@ -747,6 +750,7 @@ pub(crate) fn run_rotor_fsi_solver(
         omega_mesh_name,
         omega_write_data,
         omega_vertex_coord: omega_vertex_coord_arr,
+        velocity_write_data,
     };
 
     // ── Initial state ─────────────────────────────────────────────────────────
@@ -1428,6 +1432,7 @@ pub(crate) fn run_newmark_reduced_response<'py>(
             omega_mesh_name: None,
             omega_write_data: None,
             omega_vertex_coord: None,
+            velocity_write_data: None,
         };
         let mut solver = RotorFsiSolver::new(
             stepper.take().expect("stepper built above"),

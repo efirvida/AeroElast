@@ -65,7 +65,7 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
 - T19 | S5 S9 | worker + parent | key done (L49, 1e7d0273); runs 11778160 (-1) / 11778162 (0.5) pending | hypothesis (a): opt-in twist-feedback scale key in the BEM participant (default 1 = current
   behaviour, provenance kept), the sign chain shell section rotation -> BEM twist checked against
   odd/tasks/rated-twist-sign-convention.md, N15 runs with scale -1 and 0.5 (T18 r0 otherwise); growth rate and frequency per run
-- T20 | S5 S9 | explore + parent | design delivered (L48), awaiting user approval | hypothesis (b), design only: how AeroDyn / BeamDyn put the blade structural velocity into the
+- T20 | S5 S9 | explore + parent | design delivered (L48); APPROVED by the user (L52); implemented (L53, parent); snapshot, script, dry checks and smoke done (L54); N15 30 s sv_on 11778845 / sv_off 11778846 submitted, not analysed | hypothesis (b), design only: how AeroDyn / BeamDyn put the blade structural velocity into the
   BEM inflow, what our preCICE case and BEM engine need for it, cost and test plan; no code until the user approves the design
 - T21 | S5 S9 | worker + parent | diagnosis likely (L50); KGU=false control 11778206 pending | diagnose the T18 r1 blow-up after the 4th K_G(u) rebuild (step 2175): reproduce, compare K_G and
   K + K_G + K_SP before / after (negative eigenvalues, the stress field the rebuild used), root cause; no production fix without the user
@@ -781,4 +781,49 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
   trigger; damping from a positive-definite part; the shell K_G rotation block; or the z 112-114 region itself. Parent: submitted the
   decisive control r1 with kg_use_deformed_coords false (T18 script, KGU=false, ONEWAY=true, N15, 30 s), job 11778206
   sequana_cpu_bigmem, run dir $SCRATCH/l5_twoway/t21/r1kgu-11778206.
+- L51 (2026-12-09, parent, observation only). T19 run 11778160 (twist_feedback_scale -1, N15) FAILED: tip watchpoint diverged at
+  t 14.25 s (displacement ~1e78), solid died with "Newmark stepper error: PETSc error -1 in context 'KSP did not converge in dynamic
+  solve'", the job then hung to its 4 h TIMEOUT. Run dir $SCRATCH/l5_twoway/t19/s_m1-11778160. Growth rate and frequency not yet
+  extracted; to be read together with the 0.5 run (11778162, running) before any conclusion.
+- L52 (2026-12-09) User: "T20 si lo apruebo". Parent: T20 design (L48) approved for implementation: opt-in bem.structural_velocity
+  (default off, bit-identical), Velocity Solid -> Fluid through preCICE, tests as listed in L48.
+- L53 (2026-12-09, parent, T20 implementation, uncommitted at the time of writing). Python: BEMSolver.compute(structural_velocity=(v_n, v_t))
+  offsets CCBlade's inflow for the call (Vx - v_n, Vy + v_t; wraps the name-mangled _CCBlade__windComponents, engine.py); participant
+  key bem.structural_velocity (bool, default false), ctor / yaml velocity_data (default "Velocity"), read each sub-iteration, rotated
+  with _displacements_from_partner, strip mean projected on projector._strip_load_normal(k) (v_n, +Np) and _rotor_tangential_dir
+  (v_t, +Tp) (fsi_participant.py _strip_structural_velocity, _compute_forces(velocities=)). Solid: solver.rotor.send_velocity_to_precice
+  (+ velocity_write_data, default "Velocity") read in rotor.py and passed as run_rotor_fsi_solver(velocity_write_data=...); Rust
+  RotorFsiConfig.velocity_write_data, write after the Displacement write in rotor_fsi.rs (stepper current_v on interface dofs,
+  disps_to_inertial at theta_target), PyO3 keyword with default None (fsi.rs). Tests tests/bem/test_structural_velocity.py (32 passed
+  in tests/bem): no / zero velocity bit-identical; uniform v_n = c equals wind Uinf - c and v_t = dOmega r equals Omega + dOmega (Np, Tp,
+  alpha rtol 1e-9, rotor without cone / tilt / yaw / shear / prebend); downwind flap velocity lowers Np; malformed input rejected;
+  strip projection; key off calls the BEM without the argument. Finding while testing: the engine evaluates the two end stations at
+  radii different from blade_aero.r (rotor.r - blade r = +1.17 m root, -0.29 m tip), so the Omega equivalence holds on rotor.r. NOT
+  done: the L48 quasi-steady dF/dv vs 1/2 rho c W Cl_alpha test (no justified tolerance: the BEM induction responds, the strip value is
+  frozen-wake); a Rust-side test of the velocity write; a theta != 0 frame test. RED was not observed before the implementation (tests
+  and code written in the same step). Remaining: wheel build (logs/check/t20_maturin_build.log, $SCRATCH/tmp/t20_wheel), snapshot
+  $SCRATCH/tmp/l5_t20/snap (T19 snap + engine.py, fsi_participant.py, rotor.py + the new .so), scripts/slurm/l5_t20_run.sbatch (T19 copy
+  + SV=true: fluid bem.structural_velocity, solid solver.rotor.send_velocity_to_precice, Velocity declared / used / written / read /
+  exchanged in the generated precice-config.xml, convergence measures and acceleration data unchanged), login dry generation, coupled
+  T18 r0 with SV=true (N15, 30 s), check.sh quick, commit.
 
+- L54 (2026-12-09, T20 worker; logs/l5_twoway/t20/README.md, scripts/slurm/l5_t20_run.sbatch). Built / installed the L53 extension:
+  plain `maturin develop --release` installed a non-importable .so (the crates/target/release artifact had been patched in place by the
+  parent's `maturin build`: hashed NEEDED names libslepc-9b11be1e / libpetsc-b18a6807, ImportError libslepc-9b11be1e.so.3.25); fixed with
+  CARGO_TARGET_DIR=$SCRATCH/tmp/l5_t20/target, .so md5 204e5b01 (T17 / T19 .so 3fa1b653), run_rotor_fsi_solver signature ends with
+  velocity_write_data=None. Snapshot $SCRATCH/tmp/l5_t20/snap = T19 snapshot + engine.py, fsi_participant.py, rotor.py + the new .so;
+  diff -rq against the working tree (src/aeroelast, tools/l5tw_t5_cases): nothing differs. Rust since the T17 .so (built 12-08 11:37):
+  only 39cc799b (12-08 12:25): lump_full_mass_diag refactor in run_rotor_fsi_solver (same arithmetic) plus code off the FSI path
+  (install_rotating_operator, run_newmark_reduced_response, accessors, tests), and the uncommitted T20 velocity write (inactive when
+  velocity_write_data is None); so SV=false is the T18 r0 baseline up to that refactor; not verified bit-equal to r0-11777893, the
+  same-snapshot sv_off run is the baseline. Script l5_t20_run.sbatch = l5_t19_run.sbatch + SV=true|false (default false) + DRY=true;
+  SV=true patches the generated case only: fluid bem.structural_velocity, solid solver.rotor.send_velocity_to_precice, precice-config
+  Velocity (data, 2 mesh uses, Fluid read, Solid write, Solid -> Fluid exchange), each insertion checked (exit 3), convergence measures
+  and IQN-ILS data untouched. Login dry generation: SV=false cmp-identical to a l5_t19_run.sbatch generation (fluid, solid, precice);
+  SV=true differs by +1 line fluid, +1 line solid, +6 lines precice. Smoke 11778826 (dev, SV=true, MAXT 0.3, N15): COMPLETED 0:0 in 6:26,
+  both exit 0, 30 windows, solid "interface velocity→preCICE ENABLED: data=Velocity", fluid "bem.structural_velocity on", preCICE maps
+  Velocity Solid-Mesh -> Fluid-Mesh each sub-iteration; velocity magnitude at the BEM not checked. Checks: tests/bem 32 passed;
+  check.sh quick OK (75 passed, 1 xfailed, 88 s); ruff clean on the 4 files. Submitted, same snapshot, T18 r0 settings (N15, WF false,
+  30 s, CONE, 8 tasks, 4 h): sv_on 11778845 sequana_cpu_bigmem ($SCRATCH/l5_twoway/t20/sv_on-11778845), sv_off 11778846 sequana_cpu
+  ($SCRATCH/l5_twoway/t20/sv_off-11778846); analysis command in the README section 8. Covers S9 (velocity channel) plumbing and the
+  comparison runs; S5 not closed by this entry.

@@ -4,11 +4,15 @@ Provides a thin interface between the fem-shell aerodynamic data layer
 (``BladeAero``) and the NREL CCBlade BEM solver.
 """
 
+from contextlib import contextmanager
 from dataclasses import dataclass
 
 import numpy as np
 
 from aeroelast.models.blade.aerodynamics import AirfoilAero, BladeAero
+
+#: CCBlade's private wind-component method, as seen from outside the class.
+_WIND_COMPONENTS = "_CCBlade__windComponents"
 
 
 @dataclass
@@ -312,6 +316,60 @@ class BEMSolver:
         return np.asarray(cl), np.asarray(cd), np.asarray(cm)
 
     def compute(
+        self,
+        v_inf: float,
+        omega: float,
+        pitch: float,
+        azimuth: float = 0.0,
+        structural_velocity: tuple[np.ndarray, np.ndarray] | None = None,
+    ) -> BEMResult:
+        """Run BEM analysis, optionally on the inflow relative to a moving blade.
+
+        ``structural_velocity`` is ``(v_n, v_t)``, two arrays of one value per station (m/s): the blade's
+        structural velocity along ``+Np`` (flap, downwind) and along ``+Tp`` (the sense of rotation), in
+        the rotating frame (the rigid ``Omega r`` is not part of it).  CCBlade's blade-aligned inflow
+        becomes ``Vx - v_n`` and ``Vy + v_t`` for this call only, the relative inflow AeroDyn builds as
+        ``DisturbedInflow - BladeMotion%TranslationVel`` (``SetInputsForBEMT``).  The same offset is applied
+        at every azimuth sector of the integrated loads.  ``None`` (default) leaves the inflow untouched.
+        """
+        with self._relative_inflow(structural_velocity):
+            return self._compute(v_inf, omega, pitch, azimuth)
+
+    @contextmanager
+    def _relative_inflow(self, structural_velocity):
+        """Install the ``Vx - v_n`` / ``Vy + v_t`` inflow offset on the CCBlade rotor for the block's duration."""
+        if structural_velocity is None:
+            yield
+            return
+        n = self.blade_aero.r.size
+        try:
+            v_n, v_t = (np.asarray(c, dtype=float) for c in structural_velocity)
+        except (TypeError, ValueError) as exc:
+            raise ValueError("structural_velocity must be a pair (v_n, v_t) of per-station arrays") from exc
+        if v_n.shape != (n,) or v_t.shape != (n,):
+            raise ValueError(
+                f"structural_velocity arrays must have shape ({n},), got {v_n.shape} and {v_t.shape}"
+            )
+        if not (np.all(np.isfinite(v_n)) and np.all(np.isfinite(v_t))):
+            raise ValueError("structural_velocity holds a non-finite value")
+        rotor = self.rotor
+        # CCBlade offers no inflow hook; its (name-mangled) wind-component method is the one place Vx / Vy
+        # are formed for both the distributed and the integrated loads.
+        base = getattr(rotor, _WIND_COMPONENTS, None)
+        if base is None:
+            raise RuntimeError(f"this CCBlade has no {_WIND_COMPONENTS}; structural_velocity is unsupported")
+
+        def relative(Uinf, Omega, azimuth):
+            Vx, Vy, *derivatives = base(Uinf, Omega, azimuth)
+            return (Vx - v_n, Vy + v_t, *derivatives)
+
+        setattr(rotor, _WIND_COMPONENTS, relative)
+        try:
+            yield
+        finally:
+            delattr(rotor, _WIND_COMPONENTS)  # back to the class method
+
+    def _compute(
         self,
         v_inf: float,
         omega: float,
