@@ -65,7 +65,7 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
 - T19 | S5 S9 | worker + parent | pending (L47) | hypothesis (a): opt-in twist-feedback scale key in the BEM participant (default 1 = current
   behaviour, provenance kept), the sign chain shell section rotation -> BEM twist checked against
   odd/tasks/rated-twist-sign-convention.md, N15 runs with scale -1 and 0.5 (T18 r0 otherwise); growth rate and frequency per run
-- T20 | S5 S9 | explore + parent | pending (L47) | hypothesis (b), design only: how AeroDyn / BeamDyn put the blade structural velocity into the
+- T20 | S5 S9 | explore + parent | design delivered (L48), awaiting user approval | hypothesis (b), design only: how AeroDyn / BeamDyn put the blade structural velocity into the
   BEM inflow, what our preCICE case and BEM engine need for it, cost and test plan; no code until the user approves the design
 - T21 | S5 S9 | worker + parent | pending (L47) | diagnose the T18 r1 blow-up after the 4th K_G(u) rebuild (step 2175): reproduce, compare K_G and
   K + K_G + K_SP before / after (negative eigenvalues, the stress field the rebuild used), root cause; no production fix without the user
@@ -733,4 +733,21 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
   only to zeta 0.03 here. r6a (coupling still worth about +0.35 /s at zeta 0.10) says the destabilising term is not a fixed offset.
   Decision for the user: which of (a) / (b) to test first, and whether the K_G rebuild blow-up is opened now as its own task.
 - L47 (2026-12-09) User, on the L46 decision: hypotheses "Las dos en paralelo"; K_G blow-up "Sí, ahora" (S9). T19, T20, T21 opened.
+- L48 (2026-12-09, T20 explorer, read-only; AeroDyn.f90 main https://github.com/OpenFAST/openfast/blob/main/modules/aerodyn/src/AeroDyn.f90,
+  Jonkman https://forums.nlr.gov/t/issues-related-to-the-blade-element-momentum-bem-theory/8819 posts 5 and 7). AeroDyn SetInputsForBEMT
+  forms the relative inflow as DisturbedInflow - BladeMotion%TranslationVel and projects it on orientationAnnulus for Vx / Vy; the
+  disk-average velocity also subtracts the mean elastic velocity; RotationVel enters only as the torsion rate for unsteady aero (UA_Mod 3
+  in our decks). No input flag switches the structural velocity off (not fully read; a cross-check without it needs a source patch).
+  Our side: CCBlade builds Vx / Vy internally with no blade-velocity hook (engine.py:314); the participant reads Displacement only
+  (fsi_participant.py:801); the solid has send_velocity_to_precice (config.py:373-374, stress_stiffened.rs:268,334-345, rotating-frame
+  v) but the production run_rotor_fsi_solver path appears to write no velocity (fsi.rs:455-515 read, tail not read); the case template
+  declares no Velocity data. Estimate (explorer's own, unverified, quasi-steady strip, guessed chord and generalized mass): aerodynamic
+  1st-flap zeta about 0.2-0.3 after induction, sigma about 0.7-1 /s, several times the missing ~0.18 /s; plausible stabiliser, not
+  proof, and r6a (still a coupling of about +0.35 /s at zeta 0.10) warns damping alone may not cure a circulatory flap-twist term.
+  Literature value to fetch: Branlard et al. 2022, doi 10.1088/1742-6596/2265/3/032044. Design (not implemented): opt-in
+  bem.structural_velocity (default off, bit-identical); Velocity exchanged Solid -> Fluid through preCICE (stepper v, no FD lag, no extra
+  checkpoint state); Rust plumbing of velocity_write_data into run_rotor_fsi_solver (rebuild); per-strip mean velocity rotated with
+  _to_rotating, flap component subtracted from Vx (cos cone), edge from Vy (sign to arbitrate); a CCBlade inflow hook. Tests: rigid
+  uniform flap velocity v == wind change -v to rounding, v = 0 bit-identical, quasi-steady dF/dv vs 1/2 rho c W Cl_alpha with tolerance
+  stated first, theta != 0 frame test, coupled T18 r0 on/off. Cost about 200-300 lines + 150 test lines + maturin rebuild.
 
