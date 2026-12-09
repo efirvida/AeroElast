@@ -67,7 +67,7 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
   odd/tasks/rated-twist-sign-convention.md, N15 runs with scale -1 and 0.5 (T18 r0 otherwise); growth rate and frequency per run
 - T20 | S5 S9 | explore + parent | design delivered (L48), awaiting user approval | hypothesis (b), design only: how AeroDyn / BeamDyn put the blade structural velocity into the
   BEM inflow, what our preCICE case and BEM engine need for it, cost and test plan; no code until the user approves the design
-- T21 | S5 S9 | worker + parent | pending (L47) | diagnose the T18 r1 blow-up after the 4th K_G(u) rebuild (step 2175): reproduce, compare K_G and
+- T21 | S5 S9 | worker + parent | diagnosis likely (L50); KGU=false control 11778206 pending | diagnose the T18 r1 blow-up after the 4th K_G(u) rebuild (step 2175): reproduce, compare K_G and
   K + K_G + K_SP before / after (negative eigenvalues, the stress field the rebuild used), root cause; no production fix without the user
 
 ## Log
@@ -762,4 +762,23 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
   HEAD); check.sh quick OK. Snapshot $SCRATCH/tmp/l5_t19/snap (T17 snapshot + this file; .so md5 3fa1b653, as T17). Runs N15 = T18 r0
   plus the key: s_m1 (-1) 11778160 sequana_cpu, s_05 (0.5) 11778162 sequana_cpu_bigmem. Not done: shell section rotation vs BeamDyn
   under the same load (T14 holds the linear split).
+- L50 (2026-12-09, T21 worker, diagnosis only; logs/l5_twoway/t21/README.md, tools/diag_kg_rebuild{,_replay,_amp}.py; dev jobs
+  11778158/177/189 spectral, 11778167/173/197 replay, 11778200 static). Verdict LIKELY, not shown end to end (no checkpoint at step
+  2175; mean displacement reconstructed from 2 s snapshots, proxy within +1.2 % of the logged def_ratio at 13.91 s, 2.3x low at
+  4.5 s, 1.5x high at 21.75 s). Mechanism: the K_G(u) rebuild assembles K_G on X0 + u_mean (rotor_fsi.rs:563-684,
+  prestress.rs:169-190); A = K + K_G(u) + K_SP has a rotation-dominated local mode at z 112-114 m (the web-end / TE region of
+  L16/L28/T16) where K_G is already -1.4e3 against K +3.2e3 at X0; A stays positive definite to 1.3x the 13.91 s state, 1 negative at
+  1.4x, 22-29 negatives at the 21.75 s proxy. The Rayleigh damping is rebuilt from the current A (dynamic_newmark.rs:808-822), so those
+  modes also get negative damping and K_eff is near-singular (amplification 21x / 178x per step at lambda -1.35e4 / -1.57e4; run
+  250x, 12.5x, 16x, 12.5x over steps 2176-2179). Replay from t 20 s with K_G swapped to the 21.75 s proxy reproduces the runaway
+  (7.6x / step), no swap stays bounded. Load and coupling normal to window 2178 (Force norm constant, 2-3 iterations). The per-step
+  rebuilds from 2179 are a symptom (single-node max trigger, rotor_physics.rs:1343). Every rebuild after step 1 in every T18 run is
+  followed by a local acceleration spike (x1.8-x20); only r1 at 2175 went exponential. Ruled out: stale / mixed K_G or KSP reuse,
+  dropped centrifugal stiffening (||K_G|| 1.66-1.67e8, lowest eigenvalue 11.55 vs 11.57), units (K_G(X0) 1.6702e8 vs log 1.670e8),
+  stress sign (tension-dominated, max +26 MPa), transient compressive stress, load / coupling jump. Not tested: the lumped-mass stepper
+  as an independent cause. NOT DIAGNOSED, flagged: 2.4 rad nodal rotations in the linear static solution at z 102.4 m in all runs.
+  A fix would touch (none made): reject a rebuilt K_G unless K + K_G + K_SP is positive definite, hysteresis / a non-single-node
+  trigger; damping from a positive-definite part; the shell K_G rotation block; or the z 112-114 region itself. Parent: submitted the
+  decisive control r1 with kg_use_deformed_coords false (T18 script, KGU=false, ONEWAY=true, N15, 30 s), job 11778206
+  sequana_cpu_bigmem, run dir $SCRATCH/l5_twoway/t21/r1kgu-11778206.
 
