@@ -62,10 +62,10 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
 - T18 | S5 | worker + parent | done (L46): driver is deformed_twist; r1 one-way blow-up after a K_G rebuild (new defect, T19 candidate) | isolate the coupled flap oscillation of T17 on a cheaper converged-range mesh (N15):
   one-way dynamic under frozen mean loads (expected decay at the Rayleigh rate), two-way baseline, two-way with one feedback
   channel off at a time (deformed twist, deformed radius, deformed precurve); growth rate and frequency per run
-- T19 | S5 S9 | worker + parent | key done (L49, 1e7d0273); runs done and analysed (L55): scale 0.5 decays (-0.120 +- 0.020 /s, 0.589 Hz), scale 1 grows (+0.030), scale 0 decays (-0.104): not linear in the scale, sign error not supported, threshold gain between 0.5 and 1 not bracketed; scale -1 (11778160) hit the K_G(u) defect at 12.6 s (-0.054 over 2-12.6 s, not usable beyond); BeamDyn rotation comparison not done | hypothesis (a): opt-in twist-feedback scale key in the BEM participant (default 1 = current
+- T19 | S5 S9 | worker + parent | key done (L49, 1e7d0273); runs done and analysed (L55): scale 0.5 decays (-0.120 +- 0.020 /s, 0.589 Hz), scale 1 grows (+0.030), scale 0 decays (-0.104): not linear in the scale, sign error not supported, threshold gain bracketed between 0.75 (-0.040 +- 0.008 /s) and 1 by the 0.75 run (L62); scale -1 (11778160) hit the K_G(u) defect at 12.6 s (-0.054 over 2-12.6 s, not usable beyond); BeamDyn rotation comparison not done | hypothesis (a): opt-in twist-feedback scale key in the BEM participant (default 1 = current
   behaviour, provenance kept), the sign chain shell section rotation -> BEM twist checked against
   odd/tasks/rated-twist-sign-convention.md, N15 runs with scale -1 and 0.5 (T18 r0 otherwise); growth rate and frequency per run
-- T20 | S5 S9 | explore + parent | N15 result (L59): the coupled flap growth is gone with bem.structural_velocity (tip pk-pk 21 m -> 0.2 m); N20 60 s run 11778983 pending; production default not decided | hypothesis (b), design only: how AeroDyn / BeamDyn put the blade structural velocity into the
+- T20 | S5 S9 | explore + parent | N15 result (L59): the coupled flap growth is gone with bem.structural_velocity (tip pk-pk 21 m -> 0.2 m); N20 60 s run settled (L62): periodic to 1e-6 between revolutions, means within 0.05 % of T5f, verdicts unchanged; default switch per L60 pending | hypothesis (b), design only: how AeroDyn / BeamDyn put the blade structural velocity into the
   BEM inflow, what our preCICE case and BEM engine need for it, cost and test plan; no code until the user approves the design
 - T21 | S5 S9 | worker + parent | diagnosis likely (L50); KGU=false control 11778206 done (L56): bounded to 30 s, sigma -0.1010 /s at 0.540 Hz, no rebuild after step 1; consistent with the L50 mechanism, deformed assembly vs rebuild not separated, negative-eigenvalue chain still a proxy | diagnose the T18 r1 blow-up after the 4th K_G(u) rebuild (step 2175): reproduce, compare K_G and
   K + K_G + K_SP before / after (negative eigenvalues, the stress field the rebuild used), root cause; no production fix without the user
@@ -892,4 +892,25 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
   configuration (the repo's Zhou numbers are at cone / tilt 0), declare the remaining reds. User rule of this session: single-node jobs
   over 20 min go to sequana_cpu (Engram fem-shell/slurm/single-node-long-jobs-sequana-cpu). Commits of the session: aafef9e4 (T20),
   15b9c445, aff42e4c (T20 tests), 35a53f68, 52a14f6a and the docs commits between; nothing pushed.
-
+- L62 (2026-12-09, parent; resume step 1 and 3 of L61). User: "continuamos, ya termino todo en el hpc".
+  * T20 N20 (11778983 COMPLETED 3h36, gmsh N20 merged mesh, 60 s / 6000 windows, bem.structural_velocity true, T17 settings, T20
+    snapshot; logs/l5_twoway/t20/table_n20.{md,json}). SETTLED: the last revolution (52.063-60 s, 794 windows) and the one before
+    give the same means to 6 digits (T 2.22530e6 N, Q 1.93787e7 N m, P 1.53418e7 W, tip Y 13.9914 m), so the 0.16-0.22 m
+    peak-to-peak of the 5 s bins (L59 open 1) is the rotor-periodic response, not a residual instability; estimator sigma
+    -0.0043 +- 0.0044 /s (neutral), f 0.251 Hz (2P = 0.252 Hz), half-amplitude 0.15 -> 0.07 m. Its harmonic content (1P vs 2P) and
+    source (tilt, gravity) are not decomposed. 5 s bins 5-60 s: T 2.2209-2.2310e6, Q 1.9315-1.9481e7, tip Y 13.941-14.042 m. Solid log:
+    0 NaN, 2 K_G rebuild lines. Fluid log: 5894 CCBlade "NaNs at" lines, all in the last 5898 lines of 205866 (flushed at exit), so
+    the log cannot place them in time (L59 open 2 stays: start-up is the hypothesis, not shown).
+  * Against the references of L32 (OpenFAST SONATA [deck]; the references and our rigid twin are the T5f ones, pre-merge mesh, not
+    re-measured here): power 15.342 MW vs 15.311 [15.351] PASS (+0.20 %); thrust 2.2253 MN vs 2.184 PASS (+1.89 %); vs T5f N20
+    (15.346 MW, 2.2265 MN) -0.03 % / -0.05 %. Flex-minus-rigid with the T5f rigid (15.831 MW, 2.4891 MN, derived from the L32
+    percentages): power -3.09 % vs -2.72 RED, thrust -10.60 % vs -11.78 RED, as T5f. Tip node flap (csv Tip Disp Y) 13.991 m vs
+    SONATA 15.035 RED (-6.9 %), vs deck 14.583 PASS (-4.1 %); T5f tip node 14.016 (-0.18 %). Tip Disp X 1.427 m (T5f axis read
+    1.422, OpenFAST 1.567: RED -8.9 %, node vs axis read not the same definition). Twist not read (needs the T5f report tools on
+    the snapshots). Net: with the real mass (ca7ff689) the SV=off case has no steady value (T17, L45); SV=on settles and lands on the
+    T5f values; no verdict of L32 changes. The L60 condition (settles, compares no worse) holds: default switch to be applied.
+  * T19 scale 0.75 (11778915, N15, 30 s; logs/l5_twoway/t19/table_s075.{md,json}): decay, sigma -0.0404 +- 0.0079 /s (halves
+    -0.068 / -0.023), 0.747 Hz, half-amplitude 4.86 -> 1.44 m, mean 15.04 m, no NaN. With L55 (0.5: -0.120, 1: +0.030) the
+    threshold gain is bracketed in (0.75, 1); a straight line through 0.75 and 1 crosses zero at 0.89 (two points, the 0.5-0.75
+    slope differs, so this is an estimate, not a measurement). Production twist feedback (scale 1, SV off) sits about 12 % above
+    the stability limit at N15.
