@@ -445,6 +445,24 @@ impl RotorFsiSolver {
         v_full
     }
 
+    /// Interface velocity to publish this sub-iteration, or `None` when the opt-in
+    /// `velocity_write_data` is not configured (nothing is written then).
+    ///
+    /// Gathers the stepper's rotating-frame velocity on the interface translation dofs
+    /// (`0.0` for an out-of-range, i.e. constrained, dof) and rotates it to the inertial
+    /// frame with `disps_to_inertial(·, theta)`, the same transform the displacement write
+    /// uses. Returns `(data name, flat [vx0, vy0, vz0, …])`.
+    fn interface_velocity_global(&self, theta: f64) -> Option<(&str, Vec<f64>)> {
+        let vdata = self.config.velocity_write_data.as_deref()?;
+        let v_cur = self.stepper.current_v();
+        let vel_iface_local: Vec<f64> = self
+            .interface_dofs
+            .iter()
+            .map(|&rdof| if rdof < v_cur.len() { v_cur[rdof] } else { 0.0 })
+            .collect();
+        Some((vdata, self.transforms.disps_to_inertial(&vel_iface_local, theta)))
+    }
+
     /// Extract per-node translational components from a full-DOF vector.
     ///
     /// Returns a flat array `[vx0,vy0,vz0,…]` of length `n_all_nodes * 3`.
@@ -1053,16 +1071,7 @@ impl RotorFsiSolver {
             )?;
 
             // ── Write interface velocity (opt-in; BEM structural-velocity inflow) ──
-            if let Some(ref vdata) = self.config.velocity_write_data {
-                let v_cur = self.stepper.current_v();
-                let vel_iface_local: Vec<f64> = self
-                    .interface_dofs
-                    .iter()
-                    .map(|&rdof| if rdof < v_cur.len() { v_cur[rdof] } else { 0.0 })
-                    .collect();
-                let vel_iface_global = self
-                    .transforms
-                    .disps_to_inertial(&vel_iface_local, theta_target);
+            if let Some((vdata, vel_iface_global)) = self.interface_velocity_global(theta_target) {
                 participant.write_data(
                     &self.config.fsi.coupling_mesh,
                     vdata,
@@ -1904,6 +1913,87 @@ mod tests {
             }
         }
         (worst, a0, stepper.current_u().to_vec())
+    }
+
+    /// Interface velocity write (T20, S9). Metric: max |written - R(theta) v_gathered| over the
+    /// 6 written components, with R the closed-form Rodrigues rotation about the configured
+    /// axis at theta = 0.7 rad; tolerance 1e-14 absolute (one 3x3 rotation of O(1) inputs,
+    /// rounding only). The out-of-range dof must gather 0 before the rotation.
+    fn velocity_fixture(velocity_write_data: Option<&str>) -> RotorFsiSolver {
+        let n = 5usize; // stepper dofs 0..4; interface dof 5 is out of range
+        let idx: Vec<i32> = (0..n as i32).collect();
+        let ones = vec![1.0; n];
+        let zeros = vec![0.0; n];
+        let mut stepper = NewmarkStepper::new(
+            &idx, &idx, &ones, &idx, &idx, &ones, &idx, &idx, &zeros, n, 0.25, 0.5, 0.01,
+        )
+        .unwrap();
+        stepper.set_state(&[0.0; 5], &[0.3, -1.1, 0.8, 2.0, -0.4], &[0.0; 5], 0.0);
+        let mut cfg = dummy_config(1);
+        cfg.rotation_axis = [1.0, 2.0, 2.0]; // normalised by RotorTransforms to (1/3, 2/3, 2/3)
+        cfg.dofs_per_node = 3;
+        cfg.velocity_write_data = velocity_write_data.map(str::to_string);
+        RotorFsiSolver::new(
+            stepper,
+            cfg,
+            Vec::new(),
+            vec![0, 1, 2, 3, 4, 5],
+            3,
+            OmegaProvider::Constant { omega: 1.0 },
+            vec![0.0; 6],
+            vec![1.0; 2],
+            vec![1.0; 6],
+            idx.clone(),
+            idx,
+            (0..n as i32).collect(),
+            n,
+            None,
+        )
+    }
+
+    #[test]
+    fn interface_velocity_is_rodrigues_rotation_of_the_gathered_velocity() {
+        let theta = 0.7f64;
+        let solver = velocity_fixture(Some("Velocity"));
+        let (name, got) = solver.interface_velocity_global(theta).expect("velocity write enabled");
+        assert_eq!(name, "Velocity");
+        assert_eq!(got.len(), 6);
+        // Gathered rotating-frame velocity; node 1 z-component is the out-of-range dof -> 0.
+        let gathered = [[0.3, -1.1, 0.8], [2.0, -0.4, 0.0]];
+        let k = [1.0 / 3.0, 2.0 / 3.0, 2.0 / 3.0];
+        let (s, c) = (theta.sin(), theta.cos());
+        let mut worst = 0.0f64;
+        for (i, v) in gathered.iter().enumerate() {
+            // Rodrigues: v cos + (k x v) sin + k (k.v)(1 - cos)
+            let kxv = [
+                k[1] * v[2] - k[2] * v[1],
+                k[2] * v[0] - k[0] * v[2],
+                k[0] * v[1] - k[1] * v[0],
+            ];
+            let kdv = k[0] * v[0] + k[1] * v[1] + k[2] * v[2];
+            for j in 0..3 {
+                let exact = v[j] * c + kxv[j] * s + k[j] * kdv * (1.0 - c);
+                worst = worst.max((got[3 * i + j] - exact).abs());
+            }
+        }
+        assert!(worst < 1e-14, "max |written - R v| = {worst:e}");
+        // theta = 0.7 genuinely rotates: the unrotated gather differs by O(1).
+        assert!((got[0] - 0.3).abs() > 0.1);
+    }
+
+    #[test]
+    fn interface_velocity_out_of_range_dof_gathers_zero_before_rotating() {
+        // Node 1 = (2.0, -0.4, <oob>): rotating with its z forced to 0 must equal the rotation
+        // of (2.0, -0.4, 0); at theta = 0 the written vector is the gather itself.
+        let solver = velocity_fixture(Some("Velocity"));
+        let (_, at0) = solver.interface_velocity_global(0.0).unwrap();
+        assert_eq!(at0, vec![0.3, -1.1, 0.8, 2.0, -0.4, 0.0]);
+    }
+
+    #[test]
+    fn interface_velocity_is_not_written_without_velocity_write_data() {
+        let solver = velocity_fixture(None);
+        assert!(solver.interface_velocity_global(0.7).is_none());
     }
 
     #[test]

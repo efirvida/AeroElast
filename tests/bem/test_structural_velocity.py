@@ -196,3 +196,61 @@ def test_key_on_hands_the_strip_velocity_to_the_bem():
 def test_non_boolean_key_is_rejected(bad):
     with pytest.raises(ValueError, match="bem.structural_velocity"):
         _stub({"structural_velocity": bad})._structural_velocity_enabled()
+
+
+# ------------------------------------------------------------------- frames at theta != 0
+
+THETA = 0.7  # rad
+AXIS = (1.0, 2.0, 2.0)  # not parallel to any strip load direction, so the rotation changes v_n and v_t
+
+
+def _nodal_velocity():
+    """8 nodes of O(1) rotating-frame velocity, all different (so the strip means are not trivially symmetric)."""
+    rng = np.random.default_rng(20)
+    return rng.uniform(-1.0, 1.0, size=(8, 3))
+
+
+def _frame_stub():
+    p = _stub({"structural_velocity": True})
+    p._rotation_axis = AXIS
+    p._partner_theta = THETA
+    return p
+
+
+def test_velocity_round_trips_through_the_inertial_write_at_theta_not_zero():
+    """Solid writes ``R(theta) v``; the participant read returns ``v`` and the same ``(v_n, v_t)``, theta = 0.7 rad.
+
+    The solid side is ``RotorTransforms::disps_to_inertial`` (``rotor_physics.rs:128-140``): ``out = R . u`` with
+    ``R = rotation_matrix(theta)`` (``R[j][0] u0 + R[j][1] u1 + R[j][2] u2``), the same transform the Displacement
+    write uses and the one applied to the velocity in ``rotor_fsi.rs``; the Rust side is tested in
+    ``interface_velocity_is_rodrigues_rotation_of_the_gathered_velocity``.  ``fp._to_inertial`` is the same ``R . v``
+    row-wise (``v @ R.T``), so it stands for the solid's write here.  The read is what ``run()`` applies,
+    ``_displacements_from_partner`` (``R^T . v`` with ``_partner_theta``).
+
+    Metric: max |read - v| over the 8x3 components, and max |(v_n, v_t)(read) - (v_n, v_t)(v)|; tolerance 1e-14
+    absolute (two 3x3 rotations of O(1) inputs: rounding only, ~1e-16 expected).
+    """
+    p = _frame_stub()
+    v = _nodal_velocity()
+    written = fp._to_inertial(v, AXIS, THETA)  # what the solid puts on the coupling mesh
+    assert np.max(np.abs(written - v)) > 0.1  # the write really rotates at this theta
+    read = p._displacements_from_partner(written)
+    assert np.max(np.abs(read - v)) < 1e-14
+    for got, want in zip(p._strip_structural_velocity(read), p._strip_structural_velocity(v), strict=True):
+        assert np.max(np.abs(got - want)) < 1e-14
+
+
+def test_skipping_the_read_rotation_changes_the_strip_velocity_at_theta_not_zero():
+    """Without the ``R^T`` on the read, ``v_n`` / ``v_t`` at theta = 0.7 rad differ from the rotating-frame values.
+
+    Metric: max |(v_n, v_t)(written, unrotated) - (v_n, v_t)(v)| over the strips with nodes, which must exceed 1e-2 m/s
+    for O(1) velocities (observed 0.14 for v_n, 0.24 for v_t; the round trip above is 1.1e-16); this is what makes the round-trip test above able to fail.  The strip
+    without nodes is zero in both and excluded.
+    """
+    p = _frame_stub()
+    v = _nodal_velocity()
+    written = fp._to_inertial(v, AXIS, THETA)
+    unrotated_n, unrotated_t = p._strip_structural_velocity(written)
+    v_n, v_t = p._strip_structural_velocity(v)
+    assert np.max(np.abs(unrotated_n[:2] - v_n[:2])) > 1e-2
+    assert np.max(np.abs(unrotated_t[:2] - v_t[:2])) > 1e-2

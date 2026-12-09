@@ -837,3 +837,21 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
   twist_feedback_scale 0.75, T19 snapshot and script, N15, 30 s, job 11778915 sequana_cpu_bigmem, run dir
   $SCRATCH/l5_twoway/t19/s_075-11778915.
 
+- L58 (2026-12-09, T20 worker, uncommitted; covers S9; the two rules L53 left untested). Rust: the inline gather + rotate of the
+  interface velocity in rotor_fsi.rs was extracted unchanged into `RotorFsiSolver::interface_velocity_global(theta) -> Option<(&str,
+  Vec<f64>)>` (None when velocity_write_data is None; stepper current_v on the interface dofs, 0 for an out-of-range dof,
+  disps_to_inertial at theta); the run loop calls it and writes the pair (non-test change: one helper + a 10-line block replaced).
+  3 tests: written = closed-form Rodrigues R(0.7) v about axis (1,2,2)/3, max abs error < 1e-14 (one 3x3 rotation of O(1) inputs);
+  the out-of-range dof gathers 0 (theta 0 returns the gather exactly); None writes nothing. Mutants killed (build + sequana_cpu_dev
+  run, logs/check/t20_rust_red_*): R^T instead of R (1 failed / 2 passed) and theta forced to 0 (same), so the
+  tests can fail; green 3 passed (job 11778952), module rotor_fsi::tests 25 passed (11778956), both COMPLETED 0:0, binary built with
+  $SCRATCH/tmp/t20_cargoenv.sh (ladder cargoenv with the t5e target) and run with scripts/slurm/ladder_cargo.sbatch (the t5e script
+  lacks psm2-compat: libpsm_infinipath not found, job 11778951 exit 127). Extension rebuilt with CARGO_TARGET_DIR=$SCRATCH/tmp/l5_t20/target
+  maturin develop --release (logs/check/t20_maturin_develop_v2.log; .so md5 50e97684, import ok, signature ends velocity_write_data=None);
+  the L54 snapshot of the running jobs is untouched. Python (tests/bem/test_structural_velocity.py, +2): v written as R(0.7) v
+  (fp._to_inertial = v @ R.T = disps_to_inertial, rotor_physics.rs:128-140) and read with _displacements_from_partner comes back as v
+  to 1.1e-16 (bound 1e-14) and gives the same (v_n, v_t); without the read rotation v_n / v_t differ by 0.14 / 0.24 m/s (> 1e-2), and
+  a mutant with no read rotation fails the round trip (0.84). Checks: tests/bem 34 passed; ruff check clean (ruff format --check flags
+  the file at HEAD as well, untouched); check.sh quick OK (75 passed, 1 xfailed). Still untested: the write through preCICE itself
+  (participant.write_data with the helper's output, vertex ids), the Rust-written vs Python-read round trip across the extension, and
+  the L48 quasi-steady dF/dv magnitude.
