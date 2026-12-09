@@ -872,4 +872,10 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
   timing of the prints is not reliable (stdout buffering). The means above are N15 numbers of a 30 s run, not validation values: no
   comparison against OpenFAST is made at N15. Next: N20, 60 s, SV=true, same snapshot (T17 settings: WF=false, CONE=true), job 11778983
   sequana_cpu_bigmem, run dir $SCRATCH/l5_twoway/t20/n20_sv_on-11778983.
+- L60 (2026-12-09) User, on the production default of bem.structural_velocity: "el valor por defecto es el que mejores resultados
+  fisicamente entregue". Parent: decision rule recorded; the default is chosen by the physical result, not by backward compatibility.
+  Evidence so far (L59, N15 only): on removes the coupled flap growth, off does not settle. The switch is applied after the N20 60 s
+  run (11778983) is read against the OpenFAST means (L9), not before. Flipping the default touches three things that must change
+  together or preCICE fails at initialize: bem.structural_velocity (fluid), solver.rotor.send_velocity_to_precice (solid), and the
+  Velocity data in every precice-config that the two participants share (templates tools/l5tw_t5_cases, cases/l5_oneway_rated, tests).
 
