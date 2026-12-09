@@ -53,7 +53,7 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
 - T17 | S5 S6 | worker + parent | N20 run done, NOT SETTLED (L45): growing flap oscillation with the real mass; no steady value; diagnosis T18 | re-measure the T5f/T15 coned two-way on the merged mesh with the stepper mass fix
   (ca7ff689) and web_min_thickness 0.001: N20 and N30, same settings as T15 otherwise; T17 - T15 delta per quantity at N20, the
   N20-N30 band, stability at N30; cross-application after the runs
-- T18 | S5 | worker + parent | pending (L45) | isolate the coupled flap oscillation of T17 on a cheaper converged-range mesh (N15):
+- T18 | S5 | worker + parent | done (L46): driver is deformed_twist; r1 one-way blow-up after a K_G rebuild (new defect, T19 candidate) | isolate the coupled flap oscillation of T17 on a cheaper converged-range mesh (N15):
   one-way dynamic under frozen mean loads (expected decay at the Rayleigh rate), two-way baseline, two-way with one feedback
   channel off at a time (deformed twist, deformed radius, deformed precurve); growth rate and frequency per run
 
@@ -700,3 +700,23 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
   real mass) settled to its static fixed point in 12 s, so the ladder did not exercise this. Not isolated: which feedback channel
   drives it, the effect of the ring fix on the growth, whether a velocity channel removes it. T18 opened.
   T15 ring count discrepancy noted: the worker counts 665 / 3 on the T15 snapshot, L39 says 665 / 4; not reconciled.
+- L46 (2026-12-09, T18 parent; logs/l5_twoway/t18/README.md "Results", table.{md,json}; snapshot of T17 8be48220, N15 23070 / 23987
+  with web_min_thickness 0.001, N15 gate 0 negative eigenvalues, flap 0.5414 / edge 0.6898 Hz; coned two-way, dt 0.01, 30 s; one switch
+  per run). Tip-flap growth rate sigma (fit 6 s to end) and frequency: r0 control +0.0301 +- 0.0016 /s, 0.792 Hz (T17 N20 +0.030,
+  0.79 Hz: N15 reproduces it); r2 deformed_twist off -0.1042 +- 0.0027 /s at 0.563 Hz (Rayleigh flap -0.1015 at 0.5414 Hz);
+  r3 deformed_radius off +0.0403; r4 deformed_precurve off +0.0250; r6a zeta 0.10 -0.156 /s at 0.791 Hz (Rayleigh alone would give
+  -0.51); r6b zeta 0.20 overdamped (half-amplitude 0.28 m at 6 s). r1 one-way (all three off) decays at -0.108 /s, 0.540 Hz over
+  6-20 s (Rayleigh flap -0.1015, +6 %), then blows up numerically at 21.80 s.
+  FINDING 1: the 0.79 Hz growing oscillation is driven by the deformed-twist feedback; with it off the coupled blade decays at the
+  structural Rayleigh rate, with radius or precurve off it still grows. The stepper with the real mass and the Rayleigh damping
+  behave as designed (r1 6-20 s, r2). FINDING 2 (new defect, separate from the oscillation): in r1 the 4th K_G(u) rebuild (step 2175,
+  def_ratio 3.0e-2, ||K_G||_F 1.660e8, as the three before) is followed four steps later by ||K_G||_F 5.7e10 and a runaway
+  (def_ratio 6.4 at step 2181, 4e75 at 2295, then NaN and "KSP did not converge in dynamic solve"); r0 rebuilt only at steps 1 and
+  623 in 30 s, T17 N20 twice in 60 s, so a longer two-way run can reach the same path. Not diagnosed.
+  Not shown (inference, parent): why the twist channel destabilises. Candidates, unranked: (a) sign or magnitude of the twist passed to
+  the BEM (production _section_rotation, equal nodal weights, S8 / user L31 open; odd/tasks/rated-twist-sign-convention.md); (b) the
+  missing aerodynamic damping: the fluid reads Displacement only, no blade velocity enters the BEM inflow (README section 2), while
+  OpenFAST's AeroDyn sees the structural velocity, so a flap-twist circulatory coupling that OpenFAST damps aerodynamically is left
+  only to zeta 0.03 here. r6a (coupling still worth about +0.35 /s at zeta 0.10) says the destabilising term is not a fixed offset.
+  Decision for the user: which of (a) / (b) to test first, and whether the K_G rebuild blow-up is opened now as its own task.
+
