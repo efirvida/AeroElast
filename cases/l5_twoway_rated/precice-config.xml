@@ -3,7 +3,7 @@
   preCICE configuration: L5 TWO-WAY rated run (thesis plan step 5, T5; mirrors cases/l5_oneway_rated).
   Derived from tests/IEA15MW/precice-config.xml.  BEM (Fluid) <-> shell (Solid), with deformation feedback
   (bem.deformed_twist / deformed_radius = true): Displacement from the shell feeds back into the BEM twist and radii.
-  Rated: 10.59 m/s, 7.56 rpm, dt = 1e-2 s, 100 s.  Velocity is not exchanged (the participant never reads it).
+  Rated: 10.59 m/s, 7.56 rpm, dt = 1e-2 s, 100 s.  Velocity (structural, Solid to Fluid) is exchanged for bem.structural_velocity; it is not a convergence measure.
   Both participants run from this directory (exchange-directory=".").
 -->
 
@@ -21,6 +21,7 @@
   <!-- ─── Data fields ─────────────────────────────────────────────────────── -->
   <data:vector name="Force" />
   <data:vector name="Displacement" />
+  <data:vector name="Velocity" />
 
   <!--  AngularVelocity: scalar [rad/s] — Solid writes omega each window so BEM
         uses the live rotor speed. Initialized at t=0 so BEM receives ω before
@@ -38,6 +39,7 @@
   <mesh name="Fluid-Mesh" dimensions="3">
     <use-data name="Force" />
     <use-data name="Displacement" />
+    <use-data name="Velocity" />
   </mesh>
 
   <!--  Solid-Mesh: FEM shell solver registers allOuterShellNods (subset of
@@ -45,6 +47,7 @@
   <mesh name="Solid-Mesh" dimensions="3">
     <use-data name="Force" />
     <use-data name="Displacement" />
+    <use-data name="Velocity" />
   </mesh>
 
   <!--  GlobalFluidMesh / GlobalSolidMesh: single-vertex meshes at the hub
@@ -67,6 +70,7 @@
 
     <write-data name="Force"        mesh="Fluid-Mesh" />
     <read-data  name="Displacement" mesh="Fluid-Mesh" />
+    <read-data name="Velocity" mesh="Fluid-Mesh" />
 
     <!-- Force: conservative (Fluid-Mesh → Solid-Mesh) -->
     <mapping:nearest-neighbor direction="write"
@@ -94,6 +98,7 @@
     <provide-mesh name="Solid-Mesh" />
 
     <write-data name="Displacement" mesh="Solid-Mesh" />
+    <write-data name="Velocity" mesh="Solid-Mesh" />
     <!-- tip time series (nearest Solid-Mesh vertex to the blade-tip axis point), every window -->
     <watch-point mesh="Solid-Mesh" name="tip" coordinate="0.0;0.0;117.0" />
     <read-data  name="Force"        mesh="Solid-Mesh" />
@@ -128,6 +133,7 @@
 
     <exchange data="Force"           mesh="Solid-Mesh"       from="Fluid" to="Solid" />
     <exchange data="Displacement"    mesh="Solid-Mesh"       from="Solid" to="Fluid" />
+    <exchange data="Velocity" mesh="Solid-Mesh" from="Solid" to="Fluid" />
     <!--  initialize="true": Solid writes ω at t=0 so BEM has a valid speed
           before computing the first time window. -->
     <exchange data="AngularVelocity" mesh="GlobalSolidMesh"  from="Solid" to="Fluid" initialize="true" />

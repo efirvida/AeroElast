@@ -40,6 +40,7 @@ bem:
   span_direction: [0.0, 0.0, 1.0]
   normal_direction: [0.0, 1.0, 0.0]
   deformed_twist: false           # one-way: BEM twist stays the reference twist
+  structural_velocity: false     # no Velocity in this precice-config; results keep their provenance (l5-two-way L62)
   deformed_radius: false          # one-way: BEM radii stay the deck radii
   include_pitching_moment: true   # production behaviour (the projector always applies Cm)
 output:

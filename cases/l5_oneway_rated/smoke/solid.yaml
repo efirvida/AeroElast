@@ -41,6 +41,7 @@ solver:
     include_euler: true
     moment_of_inertia: null
     send_omega_to_precice: true
+    send_velocity_to_precice: false   # pairs with bem.structural_velocity: false (l5-two-way L62)
     kg_update_interval: 0
     kg_use_deformed_coords: true
     use_corotational_kt: false

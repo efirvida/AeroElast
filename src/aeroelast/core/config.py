@@ -370,7 +370,9 @@ class RotorConfig:
     kt_coro_update_freq: int = 1
     force_ramp_time: float = 0.0
     send_omega_to_precice: bool = True
-    send_velocity_to_precice: bool = False
+    # None = solver default: on for the corotational rotor solver, off for the inertial and
+    # stress-stiffened solvers (odd/tasks/l5-two-way.md L62).
+    send_velocity_to_precice: Optional[bool] = None
     velocity_write_data: str = "Velocity"
     force_max_magnitude: Optional[float] = None
     force_jump_factor: float = 1000.0

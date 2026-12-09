@@ -174,9 +174,17 @@ def test_strip_velocity_is_the_mean_nodal_velocity_on_the_load_directions():
     np.testing.assert_allclose(v_t, [-2.0, -0.5, 0.0], rtol=0.0, atol=1e-15)
 
 
-@pytest.mark.parametrize("cfg", [{}, {"structural_velocity": False}])
-def test_key_off_calls_the_bem_without_the_argument(cfg):
-    p = _stub(cfg)
+def test_key_absent_is_on():
+    """Default on (odd/tasks/l5-two-way.md L60, L62): an absent key reads the structural velocity."""
+    p = _stub({})
+    assert p._structural_velocity_enabled() is True
+    p._compute_forces(np.zeros((8, 3)), velocities=np.tile([0.0, 2.0, 0.0], (8, 1)))
+    (_, kwargs), = p._bem_solver.calls
+    assert "structural_velocity" in kwargs
+
+
+def test_key_off_calls_the_bem_without_the_argument():
+    p = _stub({"structural_velocity": False})
     assert p._structural_velocity_enabled() is False
     p._compute_forces(np.zeros((8, 3)), velocities=np.ones((8, 3)))
     (_, kwargs), = p._bem_solver.calls

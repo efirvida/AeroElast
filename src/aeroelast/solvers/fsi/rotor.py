@@ -256,6 +256,19 @@ def _per_node_translational_masses(
     return np.ascontiguousarray(row_sums[::dofs_per_node][:n_nodes], dtype=np.float64)
 
 
+def resolve_velocity_write_data(rotor_cfg: dict) -> str | None:
+    """preCICE data name the corotational rotor solver writes the interface velocity to, or ``None`` for no write.
+
+    ``solver.rotor.send_velocity_to_precice`` absent (or ``None``) means on: the coupled blade does not settle without
+    the structural velocity in the BEM inflow (odd/tasks/l5-two-way.md L59, L62).  ``false`` switches the write off and
+    must go together with ``bem.structural_velocity: false`` and a preCICE configuration without the data.
+    """
+    send = rotor_cfg.get("send_velocity_to_precice")
+    if send is not None and not bool(send):
+        return None
+    return str(rotor_cfg.get("velocity_write_data", "Velocity"))
+
+
 class LinearDynamicFSIRotorCorotationalSolver(LinearDynamicFSISolver):
     """
     Co-rotational FSI solver for rotating structures (rotors, blades, turbines).
@@ -2368,15 +2381,10 @@ class LinearDynamicFSIRotorCorotationalSolver(LinearDynamicFSISolver):
         # initialize().  In that mode the Rust layer writes the constant initial
         # omega every window; the fluid participant receives a fixed value, which
         # is the correct behaviour for constant-speed operation.
-        # Interface velocity write (opt-in, solver.rotor.send_velocity_to_precice): the BEM participant
-        # reads it with bem.structural_velocity (odd/tasks/l5-two-way.md T20).  The preCICE configuration
-        # must declare and exchange the data, or initialize() fails.
-        _rotor_cfg = self.solver_params.get("rotor") or {}
-        _velocity_write_data = (
-            str(_rotor_cfg.get("velocity_write_data", "Velocity"))
-            if bool(_rotor_cfg.get("send_velocity_to_precice", False))
-            else None
-        )
+        # Interface velocity write (default on, solver.rotor.send_velocity_to_precice): the BEM participant
+        # reads it with bem.structural_velocity (odd/tasks/l5-two-way.md T20, L60, L62).  The preCICE
+        # configuration must declare and exchange the data, or initialize() fails.
+        _velocity_write_data = resolve_velocity_write_data(self.solver_params.get("rotor") or {})
         if _velocity_write_data is not None:
             _logger.info("[RotorFSI] interface velocity→preCICE ENABLED: data=%s", _velocity_write_data)
 

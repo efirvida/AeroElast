@@ -1,8 +1,8 @@
 #!/bin/bash
 # T20 copy of scripts/slurm/l5_t19_run.sbatch (odd/tasks/l5-two-way.md T20, S9, L48/L52/L53): structural velocity channel, hypothesis (b) of the 0.79 Hz growth.
-# Everything of T19 is kept (the T19 options below still apply); the one addition is SV=true|false (default false = the generated case is byte-identical to l5_t19_run.sbatch without TWSCALE).
-#   SV=true       GENERATED case only (templates under tools/ untouched): fluid.yaml bem.structural_velocity: true (after deformed_twist); solid.yaml solver.rotor.send_velocity_to_precice: true
-#                 (after send_omega_to_precice); precice-config.xml gets the vector data Velocity (declared, used by both meshes, read by Fluid on Fluid-Mesh, written by Solid on Solid-Mesh, exchanged Solid -> Fluid).
+# Everything of T19 is kept (the T19 options below still apply); the one addition is SV=true|false (default true since L62: the templates carry the exchange and the keys default on).
+#   SV=false      GENERATED case only (templates under tools/ untouched): fluid.yaml bem.structural_velocity: false (after deformed_twist); solid.yaml solver.rotor.send_velocity_to_precice: false
+#                 (after send_omega_to_precice); the six Velocity lines of precice-config.xml are removed.  Needs a snapshot taken after L62 (older templates have no Velocity and the SV=true checks stop the job).
 #                 Convergence measures and the IQN-ILS data list are NOT touched. Every insertion is checked in the generated files (exit 3 otherwise).
 #   DRY=true      generate the case, print the case diffs and exit 0 before anything is launched (login-node check).
 # Below: the T19 header, unchanged apart from the paths.
@@ -24,7 +24,7 @@
 # Output: $SCRATCH/l5_twoway/$OUT/<tag>-<jobid>/ (bem_fsi_results/bem_report.csv + <t>/bem_sectional.csv, results/, *.log, case/).
 set -uo pipefail
 cd /scratch/leahk/eduardo.donestevez/fem-shell   # templates and aeroenv.sh unchanged since T15; the code under test is $SNAP/src
-: "${CONE:=true}" "${OUT:=t20}" "${PRECURVE:=true}" "${TWIST:=true}" "${RADIUS:=true}" "${ONEWAY:=false}" "${ZETA:=0.03}" "${WEBMIN:=0.001}" "${GATE_ONLY:=false}" "${RIGID:=false}" "${TWSCALE:=}" "${SV:=false}" "${DRY:=false}"
+: "${CONE:=true}" "${OUT:=t20}" "${PRECURVE:=true}" "${TWIST:=true}" "${RADIUS:=true}" "${ONEWAY:=false}" "${ZETA:=0.03}" "${WEBMIN:=0.001}" "${GATE_ONLY:=false}" "${RIGID:=false}" "${TWSCALE:=}" "${SV:=true}" "${DRY:=false}"
 : "${SNAP:?set SNAP to the frozen src snapshot}" "${TAG:?set TAG}" "${N:?set N (chord divisions)}" "${WF:?set WF true|false}" "${MAXT:?set MAXT (s)}"
 REPO=$PWD
 if ls "$SNAP"/src/_aeroelast/*.so >/dev/null 2>&1; then :; else
@@ -57,12 +57,12 @@ if [ -n "$TWSCALE" ]; then
   grep -q "^  twist_feedback_scale: $TWSCALE" "$RUN/case/fluid.yaml" || { echo "twist_feedback_scale did not reach $RUN/case/fluid.yaml"; exit 3; }
 fi
 case "$SV" in true|false) ;; *) echo "SV=$SV must be true or false"; exit 2;; esac
-if [ "$SV" = true ]; then
-  # T20 (S9): structural velocity of the blade handed to the BEM (generated case only; every insertion is checked below)
-  sed -i 's|^\(  deformed_twist:.*\)$|\1\n  structural_velocity: true   # T20 (S9): BEM inflow = wind - blade structural velocity (Velocity read from preCICE each sub-iteration)|' "$RUN/case/fluid.yaml"
-  grep -q "^  structural_velocity: true" "$RUN/case/fluid.yaml" || { echo "structural_velocity did not reach $RUN/case/fluid.yaml"; exit 3; }
-  sed -i 's|^\(    send_omega_to_precice: true.*\)$|\1\n    send_velocity_to_precice: true   # T20 (S9): the solid writes the interface velocity (data Velocity) every sub-iteration|' "$RUN/case/solid.yaml"
-  grep -q "^    send_velocity_to_precice: true" "$RUN/case/solid.yaml" || { echo "send_velocity_to_precice did not reach $RUN/case/solid.yaml"; exit 3; }
+if [ "$SV" = false ]; then
+  # The exchange is the default since L62 (key absent = on, Velocity in the template); SV=false switches the three places off together
+  sed -i 's|^\(  deformed_twist:.*\)$|\1\n  structural_velocity: false   # SV=false: BEM inflow without the blade structural velocity|' "$RUN/case/fluid.yaml"
+  grep -q "^  structural_velocity: false" "$RUN/case/fluid.yaml" || { echo "structural_velocity did not reach $RUN/case/fluid.yaml"; exit 3; }
+  sed -i 's|^\(    send_omega_to_precice: true.*\)$|\1\n    send_velocity_to_precice: false   # SV=false: the solid does not write the interface velocity|' "$RUN/case/solid.yaml"
+  grep -q "^    send_velocity_to_precice: false" "$RUN/case/solid.yaml" || { echo "send_velocity_to_precice did not reach $RUN/case/solid.yaml"; exit 3; }
 fi
 if [ "$ZETA" != 0.03 ]; then sed -i 's|^\(    zeta:\) 0.03|\1 '"$ZETA"'|' "$RUN/case/solid.yaml"; fi
 grep -n "deformed_\|twist_feedback_scale\|structural_velocity\|write_vtu" "$RUN/case/fluid.yaml"
@@ -71,25 +71,22 @@ diff <(sed -e "s|@REPO@|$REPO|g" -e "s|@N@|$N|g" -e "s|@WF@|$WF|g" "$SNAP/tools/
 diff <(sed -e "s|@REPO@|$REPO|g" -e "s|@N@|$N|g" "$SNAP/tools/l5tw_t5_cases/solid.yaml.in") "$RUN/case/solid.yaml" | grep '^[<>]' | cut -c1-160 | sed 's/^/case diff solid: /'
 grep -n "cone_structure" "$RUN/case/fluid.yaml" "$RUN/case/solid.yaml"
 sed -e "s|@MAXT@|$MAXT|g" "$SNAP/tools/l5tw_t5_cases/precice-config.xml.in" > "$RUN/case/precice-config.xml"
-if [ "$SV" = true ]; then
-  X=$RUN/case/precice-config.xml
-  sed -i \
-    -e 's|^\( *<data:vector name="Displacement" />\)|\1\n  <data:vector name="Velocity" />|' \
-    -e 's|^\( *<use-data name="Displacement" />\)|\1\n    <use-data name="Velocity" />|' \
-    -e 's|^\( *<read-data  *name="Displacement" mesh="Fluid-Mesh" />\)|\1\n    <read-data name="Velocity" mesh="Fluid-Mesh" />|' \
-    -e 's|^\( *<write-data  *name="Displacement" mesh="Solid-Mesh" />\)|\1\n    <write-data name="Velocity" mesh="Solid-Mesh" />|' \
-    -e 's|^\( *<exchange data="Displacement" *mesh="Solid-Mesh" *from="Solid" to="Fluid" />\)|\1\n    <exchange data="Velocity" mesh="Solid-Mesh" from="Solid" to="Fluid" />|' "$X"
-  # each insertion must have reached the file: 1 declaration, 2 mesh uses, 1 read (Fluid), 1 write (Solid), 1 exchange; none in the convergence measures or the IQN data list
-  chk() { [ "$(grep -c -- "$2" "$X")" = "$1" ] || { echo "precice-config.xml: expected $1 x '$2', found $(grep -c -- "$2" "$X")"; exit 3; }; }
+X=$RUN/case/precice-config.xml
+chk() { [ "$(grep -c -- "$2" "$X")" = "$1" ] || { echo "precice-config.xml: expected $1 x '$2', found $(grep -c -- "$2" "$X")"; exit 3; }; }
+if [ "$SV" = false ]; then
+  sed -i '/"Velocity"/d' "$X"
+  chk 0 '"Velocity"'
+else
+  # the template carries Velocity: 1 declaration, 2 mesh uses, 1 read (Fluid), 1 write (Solid), 1 exchange; none in the convergence measures or the IQN data list
   chk 1 '<data:vector name="Velocity" />'
   chk 2 '<use-data name="Velocity" />'
   chk 1 '<read-data name="Velocity" mesh="Fluid-Mesh" />'
   chk 1 '<write-data name="Velocity" mesh="Solid-Mesh" />'
   chk 1 '<exchange data="Velocity" mesh="Solid-Mesh" from="Solid" to="Fluid" />'
   chk 6 '"Velocity"'
-  chk 2 'name="Displacement" mesh="Solid-Mesh"'
-  chk 2 'limit="1e-4" data="'
 fi
+chk 2 'name="Displacement" mesh="Solid-Mesh"'
+chk 2 'limit="1e-4" data="'
 diff <(sed -e "s|@MAXT@|$MAXT|g" "$SNAP/tools/l5tw_t5_cases/precice-config.xml.in") "$RUN/case/precice-config.xml" | grep '^[<>]' | cut -c1-160 | sed 's/^/case diff precice: /'
 if [ "$DRY" = true ]; then echo "DRY=true: case generated in $RUN/case (sv=$SV), nothing launched"; exit 0; fi
 

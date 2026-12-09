@@ -378,6 +378,10 @@ solver:
     send_omega_to_precice: true  # Write ω as "AngularVelocity" on GlobalSolidMesh
                                  # so CFD can update mesh rotation speed
 
+    # --- preCICE interface velocity ---
+    send_velocity_to_precice: true   # Default true: write the nodal structural velocity as
+    velocity_write_data: "Velocity"  # "Velocity" on the coupling mesh (see below)
+
     # --- Displacement transform ---
     transform_displacement_to_inertial: true  # Convert rotating-frame displacements
                                               # to inertial frame for preCICE
@@ -413,6 +417,16 @@ When `send_omega_to_precice: true`, the computed $\omega$ is written as a scalar
 `"AngularVelocity"` on a single-vertex mesh `"GlobalSolidMesh"` at the rotation
 center. The CFD solver reads this to update overset mesh rotation. This is handled
 internally — it does **not** need to be listed in `coupling.write_data`.
+
+`send_velocity_to_precice` (default `true` for `LinearDynamicFSIRotor`, `false` for the
+inertial and stress-stiffened solvers) writes the interface velocity every sub-iteration.
+The built-in BEM participant reads it with `bem.structural_velocity` (fluid yaml, default
+`true`) and forms its inflow relative to the moving blade, which supplies the aerodynamic
+damping of flap motion; without it the rated two-way blade does not reach a steady state.
+The three places go together: the preCICE configuration must declare `Velocity`, use it in
+both coupling meshes, write it from the solid, read it in the fluid and exchange it
+Solid → Fluid, or preCICE fails at initialize. To switch the exchange off, set both keys
+to `false` and remove the data from the preCICE configuration.
 
 ---
 

@@ -65,7 +65,7 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
 - T19 | S5 S9 | worker + parent | key done (L49, 1e7d0273); runs done and analysed (L55): scale 0.5 decays (-0.120 +- 0.020 /s, 0.589 Hz), scale 1 grows (+0.030), scale 0 decays (-0.104): not linear in the scale, sign error not supported, threshold gain bracketed between 0.75 (-0.040 +- 0.008 /s) and 1 by the 0.75 run (L62); scale -1 (11778160) hit the K_G(u) defect at 12.6 s (-0.054 over 2-12.6 s, not usable beyond); BeamDyn rotation comparison not done | hypothesis (a): opt-in twist-feedback scale key in the BEM participant (default 1 = current
   behaviour, provenance kept), the sign chain shell section rotation -> BEM twist checked against
   odd/tasks/rated-twist-sign-convention.md, N15 runs with scale -1 and 0.5 (T18 r0 otherwise); growth rate and frequency per run
-- T20 | S5 S9 | explore + parent | N15 result (L59): the coupled flap growth is gone with bem.structural_velocity (tip pk-pk 21 m -> 0.2 m); N20 60 s run settled (L62): periodic to 1e-6 between revolutions, means within 0.05 % of T5f, verdicts unchanged; default switch per L60 pending | hypothesis (b), design only: how AeroDyn / BeamDyn put the blade structural velocity into the
+- T20 | S5 S9 | explore + parent | N15 result (L59): the coupled flap growth is gone with bem.structural_velocity (tip pk-pk 21 m -> 0.2 m); N20 60 s run settled (L62): periodic to 1e-6 between revolutions, means within 0.05 % of T5f, verdicts unchanged; default switched on (L63) | hypothesis (b), design only: how AeroDyn / BeamDyn put the blade structural velocity into the
   BEM inflow, what our preCICE case and BEM engine need for it, cost and test plan; no code until the user approves the design
 - T21 | S5 S9 | worker + parent | diagnosis likely (L50); KGU=false control 11778206 done (L56): bounded to 30 s, sigma -0.1010 /s at 0.540 Hz, no rebuild after step 1; consistent with the L50 mechanism, deformed assembly vs rebuild not separated, negative-eigenvalue chain still a proxy | diagnose the T18 r1 blow-up after the 4th K_G(u) rebuild (step 2175): reproduce, compare K_G and
   K + K_G + K_SP before / after (negative eigenvalues, the stress field the rebuild used), root cause; no production fix without the user
@@ -914,3 +914,21 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
     threshold gain is bracketed in (0.75, 1); a straight line through 0.75 and 1 crosses zero at 0.89 (two points, the 0.5-0.75
     slope differs, so this is an estimate, not a measurement). Production twist feedback (scale 1, SV off) sits about 12 % above
     the stability limit at N15.
+- L63 (2026-12-09, parent; L61 resume step 2, the L60 default switch). bem.structural_velocity defaults to true
+  (fsi_participant._structural_velocity_enabled); solver.rotor.send_velocity_to_precice is Optional, None = solver default: on in
+  the corotational rotor solver (rotor.resolve_velocity_write_data, the runner hands rotor.to_dict()), off as before in the
+  inertial and stress-stiffened solvers (not measured there; docs/validation_results_v01_v02_v04.md:311 records an anomaly with
+  it on). Velocity added to the three two-way preCICE configurations (cases/l5_twoway_rated, its smoke, tools/l5tw_t5_cases
+  template: declaration, 2 mesh uses, Fluid read, Solid write, exchange; not a convergence measure, not in the IQN list). The
+  one-way cases (cases/l5_oneway_rated, smoke) and tools/ladder_case3_cases set both keys false explicitly and keep their XML, so
+  their results keep their provenance. scripts/slurm/l5_t20_run.sbatch: SV default true, SV=false writes both keys false and removes
+  the six Velocity lines (needs a snapshot after this commit). docs/cli-reference.md documents the two keys. RED first:
+  tests/test_structural_velocity_default.py failed at import (resolve_velocity_write_data absent); GREEN 169 passed, 3 skipped
+  (that file, tests/bem, ch6 and frontiersin prepared-case tests); ruff clean; check.sh quick OK (75 passed, 1 xfailed).
+  Through preCICE: two-way smoke 11779423 (sequana_cpu_dev, 14 min, working tree, no key in either yaml) COMPLETED, 50 windows,
+  solid log "interface velocity->preCICE ENABLED: data=Velocity", fluid log "bem.structural_velocity on". Its fluid log holds 4454
+  CCBlade "NaNs at" lines in 0-0.5 s (the N20 60 s run: 5894 in all), which supports the start-up reading of L59 open 2 (different
+  case and mesh, so support, not proof). NOT changed and to know: the BEM fluid yamls under tests/IEA15MW omit the key and their
+  XMLs already carry Velocity, so any rerun of those cases now includes the structural velocity; external case folders whose
+  preCICE configuration lacks Velocity fail at initialize until the data is added or both keys are set false. SV=false sbatch
+  path checked for syntax only, not run.

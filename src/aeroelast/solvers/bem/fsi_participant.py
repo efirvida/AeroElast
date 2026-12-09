@@ -116,8 +116,8 @@ non-numeric, boolean or non-finite value raises ``ValueError`` at construction. 
 block of the fluid yaml by ``aeroelast-bem-fsi``; it is not a ``BEMConfig`` field, so a solid-side yaml that carries it
 is rejected by the config validator.
 
-**Structural velocity in the inflow** (``bem.structural_velocity``, default ``false``, opt-in; T20 / S9 of
-``odd/tasks/l5-two-way.md``).  With the key on the participant also reads the structure's nodal ``Velocity`` on the
+**Structural velocity in the inflow** (``bem.structural_velocity``, default ``true``; T20 / S9, L60 and L62 of
+``odd/tasks/l5-two-way.md``: without it the two-way blade has no steady state).  With the key on the participant also reads the structure's nodal ``Velocity`` on the
 coupling mesh (``velocity_data``, default ``"Velocity"``; the solid must write it: ``solver.rotor.send_velocity_to_precice:
 true``, and the preCICE configuration must exchange it), brings it to the rotating frame with the same rotation as the
 displacement, takes the strip-mean and resolves it on the two directions the BEM loads ride on: ``v_n`` along ``+Np``
@@ -125,7 +125,8 @@ displacement, takes the strip-mean and resolves it on the two directions the BEM
 ``Vx - v_n``, ``Vy + v_t`` (:meth:`BEMSolver.compute`), which is how AeroDyn forms it (``DisturbedInflow -
 BladeMotion%TranslationVel``) and is the source of the aerodynamic damping of flap motion.  The velocity is the
 structure's rotating-frame velocity, so the rigid ``Omega r`` is not counted twice.  The torsion rate is not used (no
-unsteady aerodynamics here).  Default false reads nothing and leaves every result of the participant bit-identical.
+unsteady aerodynamics here).  ``false`` reads nothing; it must go together with ``send_velocity_to_precice: false`` on
+the solid and a preCICE configuration without the data, or preCICE fails at initialize.
 
 **Deformed out-of-plane axis** (``bem.deformed_precurve``, default ``false``, opt-in; S7 of
 ``odd/tasks/l5-two-way.md``).  With the key on, each strip's prebend is the reference prebend plus the strip-mean
@@ -1011,8 +1012,8 @@ class BEMFSIParticipant:
         return r_def, twist_def
 
     def _structural_velocity_enabled(self) -> bool:
-        """``bem.structural_velocity`` (default ``False``); ``ValueError`` unless a boolean."""
-        raw = self._bem_cfg.get("structural_velocity", False)
+        """``bem.structural_velocity`` (default ``True``); ``ValueError`` unless a boolean."""
+        raw = self._bem_cfg.get("structural_velocity", True)
         if not isinstance(raw, bool):
             raise ValueError(f"bem.structural_velocity must be a boolean (true|false), got {raw!r}")
         return raw

@@ -21,6 +21,7 @@ bem:
   hub_radius: 0.0
   n_blades: 1
   deformed_twist: @DEFORMED_TWIST@     # two-way: the production twist read feeds the law; one-way: false
+  structural_velocity: false     # no Velocity in this precice-config; results keep their provenance (l5-two-way L62)
   deformed_radius: false
   deformed_precurve: false
   wall_flow_realisation: @WALL_FLOW@
