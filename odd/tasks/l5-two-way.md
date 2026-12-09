@@ -23,6 +23,12 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
   lineal y comparar, porque calculiz si puede resolver problema no lineal con nuestro modelo, daria una espectativa de
   que esperar y de la comparacion con beamdym. 3- implementacion de solver no lineal"
 
+- S9 (user L47, verbatim choices): "Las dos en paralelo" — on the T18 twist-driven growth, test (a) the sign / magnitude of the
+  twist passed to the BEM ("invertir el signo o escalar el twist que recibe el BEM (2-3 runs N15 de ~1.5 h) y comparar la
+  rotación de sección con BeamDyn bajo la misma carga") while designing (b) the aerodynamic damping channel ("Agregar el canal
+  de velocidad de la pala al inflow del BEM"); and "Sí, ahora" — the K_G(u) rebuild blow-up of T18 r1 is opened as its own task
+  ("reproducirlo desde el checkpoint del paso 2175 y comparar K_G antes y después").
+
 ## Tasks
 
 - T1 | S2 S6 | parent | done (L7): flap, edge, W converged at N20; twist at 0.95 R and the wall-flow deltas not converged (mesh band) | gate a: one-way mesh convergence on the frozen b43aa73a src
@@ -56,6 +62,13 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
 - T18 | S5 | worker + parent | done (L46): driver is deformed_twist; r1 one-way blow-up after a K_G rebuild (new defect, T19 candidate) | isolate the coupled flap oscillation of T17 on a cheaper converged-range mesh (N15):
   one-way dynamic under frozen mean loads (expected decay at the Rayleigh rate), two-way baseline, two-way with one feedback
   channel off at a time (deformed twist, deformed radius, deformed precurve); growth rate and frequency per run
+- T19 | S5 S9 | worker + parent | pending (L47) | hypothesis (a): opt-in twist-feedback scale key in the BEM participant (default 1 = current
+  behaviour, provenance kept), the sign chain shell section rotation -> BEM twist checked against
+  odd/tasks/rated-twist-sign-convention.md, N15 runs with scale -1 and 0.5 (T18 r0 otherwise); growth rate and frequency per run
+- T20 | S5 S9 | explore + parent | pending (L47) | hypothesis (b), design only: how AeroDyn / BeamDyn put the blade structural velocity into the
+  BEM inflow, what our preCICE case and BEM engine need for it, cost and test plan; no code until the user approves the design
+- T21 | S5 S9 | worker + parent | pending (L47) | diagnose the T18 r1 blow-up after the 4th K_G(u) rebuild (step 2175): reproduce, compare K_G and
+  K + K_G + K_SP before / after (negative eigenvalues, the stress field the rebuild used), root cause; no production fix without the user
 
 ## Log
 
@@ -719,4 +732,5 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
   OpenFAST's AeroDyn sees the structural velocity, so a flap-twist circulatory coupling that OpenFAST damps aerodynamically is left
   only to zeta 0.03 here. r6a (coupling still worth about +0.35 /s at zeta 0.10) says the destabilising term is not a fixed offset.
   Decision for the user: which of (a) / (b) to test first, and whether the K_G rebuild blow-up is opened now as its own task.
+- L47 (2026-12-09) User, on the L46 decision: hypotheses "Las dos en paralelo"; K_G blow-up "Sí, ahora" (S9). T19, T20, T21 opened.
 
