@@ -34,16 +34,6 @@ gmsh = None
 # Distinguish omitted legacy controls from explicit requests on the v2 boundary.
 # Resolve immediately so this sentinel never reaches the unchanged v1 mesher.
 _BLADE_OPTION_UNSET: Any = object()
-_BLADE_LEGACY_DEFAULTS = {
-    "n_samples": 300,
-    "refine_tip": True,
-    "span_grading": "chord",
-    "airfoil_spacing": "cosine",
-    "max_bay_length": None,
-    "laminate_per_row": True,
-}
-
-
 def _import_gmsh():
     """Lazy import of gmsh to avoid loading libGLU on headless systems."""
     global gmsh

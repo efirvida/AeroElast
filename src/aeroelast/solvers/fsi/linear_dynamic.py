@@ -9,12 +9,9 @@ import logging
 from pathlib import Path
 from typing import Dict, Optional, Tuple
 
-import meshio
 import numpy as np
 from petsc4py import PETSc
 from rich.console import Console
-from rich.panel import Panel
-from rich.table import Table
 
 from aeroelast.core.bc import BoundaryConditionManager
 from aeroelast.core.mesh import MeshModel
@@ -565,127 +562,6 @@ class LinearDynamicFSISolver(LinearDynamicSolver):
         """Always True in serial."""
         return True
 
-    def _export_interface_debug_data(
-        self,
-        step: int,
-        time: float,
-        forces_raw: Optional[np.ndarray],
-        forces_applied: np.ndarray,
-        directory: str = "debug_interface",
-    ):
-        """Export interface debugging data (points + vectors) to VTU."""
-        # Only proceed if enabled
-        if not self.solver_params.get("debug_interface", False):
-            return
-
-        # Only proceed if interface coordinates are available
-        if not hasattr(self, "_interface_coords"):
-            return
-
-        out_dir = Path(directory)
-        out_dir.mkdir(exist_ok=True, parents=True)
-
-        points = self._interface_coords
-        n_points = len(points)
-
-        # Prepare point data
-        point_data = {}
-
-        if forces_raw is not None:
-            point_data["Force CFD Raw"] = (
-                forces_raw.reshape(-1, 3) if forces_raw.ndim == 1 else forces_raw
-            )
-
-        if forces_applied is not None:
-            point_data["Force Applied"] = (
-                forces_applied.reshape(-1, 3) if forces_applied.ndim == 1 else forces_applied
-            )
-
-        if not point_data:
-            return
-
-        # Create vertices for point cloud visualization
-        # Note: meshio needs cells. For points, use 'vertex' cells.
-        cells = [("vertex", np.arange(n_points).reshape(-1, 1))]
-
-        mesh = meshio.Mesh(points=points, cells=cells, point_data=point_data)
-
-        # Write VTU file (points only)
-        # Using VTU instead of VTP because Paraview handles UnstructuredGrid of vertices well
-        # and it's consistent with other outputs
-        filename = f"interface_{step:06d}.vtu"
-        full_path = out_dir / filename
-        mesh.write(str(full_path))
-
-        self._update_debug_pvd(out_dir, "interface_forces.pvd", filename, time)
-
-    def _update_debug_pvd(self, folder: Path, pvd_name: str, filename: str, time: float):
-        """Update PVD file for debug stream."""
-        pvd_path = folder / pvd_name
-
-        header = """<?xml version="1.0"?>
-<VTKFile type="Collection" version="0.1" byte_order="LittleEndian" compressor="vtkZLibDataCompressor">
-  <Collection>
-"""
-        footer = """  </Collection>
-</VTKFile>"""
-
-        entry = f'    <DataSet timestep="{time}" group="" part="0" file="{filename}"/>\n'
-
-        if not pvd_path.exists():
-            with open(pvd_path, "w") as f:
-                f.write(header + entry + footer)
-        else:
-            # Read existing content
-            with open(pvd_path, "r") as f:
-                lines = f.readlines()
-
-            # Remove footer lines to append new entry
-            valid_lines = [
-                line for line in lines if "</Collection>" not in line and "</VTKFile>" not in line
-            ]
-
-            # Append new entry and footer
-            with open(pvd_path, "w") as f:
-                f.writelines(valid_lines)
-                f.write(entry)
-                f.write(footer)
-
-    def _expand_interface_forces_to_full(
-        self,
-        interface_forces: np.ndarray,
-    ) -> np.ndarray:
-        """
-        Expand interface forces to full mesh array for visualization.
-
-        Parameters
-        ----------
-        interface_forces : np.ndarray
-            Forces at interface nodes, shape (n_interface_indices, dim).
-
-        Returns
-        -------
-        np.ndarray
-            Full force array, shape (n_nodes, 3) for VTU visualization.
-        """
-        n_nodes = self.domain.node_count
-        full_forces = np.zeros((n_nodes, 3), dtype=np.float64)
-        dim = interface_forces.shape[1]
-
-        # Get the proper node indices from the solver
-        node_id_to_index = self.domain.node_id_to_index
-        interface_node_indices = np.array(
-            [node_id_to_index[nid] for nid in self._interface_node_ids],
-            dtype=np.int64,
-        )
-
-        # Map interface forces to their corresponding mesh node indices
-        for i, node_idx in enumerate(interface_node_indices):
-            if node_idx < n_nodes:
-                full_forces[node_idx, :dim] = interface_forces[i, :]
-
-        return full_forces
-
     def _compute_stress_fields(self, u_full: np.ndarray) -> Dict[str, np.ndarray]:
         """Compute stress and strain fields for checkpoint VTU export."""
         sr = StressRecovery(self.domain, u_full)
@@ -703,42 +579,6 @@ class LinearDynamicFSISolver(LinearDynamicSolver):
     # =========================================================================
     # CSV Report & Probes
     # =========================================================================
-
-    def _init_probes(self) -> None:
-        """Resolve probe node IDs from solver_params['probes'].
-
-        Accepts a list of ``[x, y, z]`` coordinates.  Each coordinate is
-        matched to the nearest mesh node.  Results are written once per
-        converged time window to ``<output_folder>/probes.csv``.
-        """
-        probe_cfg = self.solver_params.get("probes")
-        if not probe_cfg:
-            return
-
-        coords = np.array([[n.x, n.y, n.z] for n in self.domain.nodes])
-        resolved: list[int] = []
-        probe_table = Table(show_header=True, box=None, padding=(0, 1))
-        probe_table.add_column("#", style="bold")
-        probe_table.add_column("Target (x, y, z)")
-        probe_table.add_column("Node ID", justify="right")
-        probe_table.add_column("Distance", justify="right")
-        for i, pt in enumerate(probe_cfg):
-            pt = np.asarray(pt, dtype=float)
-            dists = np.linalg.norm(coords - pt, axis=1)
-            idx = int(np.argmin(dists))
-            node = self.domain.nodes[idx]
-            resolved.append(idx)
-            probe_table.add_row(
-                str(i),
-                f"({pt[0]:.4f}, {pt[1]:.4f}, {pt[2]:.4f})",
-                str(node.id),
-                f"{dists[idx]:.4e}",
-            )
-        self._probe_node_ids = resolved
-        _console.print(Panel(probe_table, title="Probe Monitoring", border_style="cyan"))
-
-        output_folder = self.solver_params.get("output_folder", "results")
-        self._probe_file = str(Path(output_folder) / "probes.csv")
 
     def _log_structural_report(
         self,

@@ -131,7 +131,7 @@ def _get_node_coords(assembler: MeshAssembler) -> np.ndarray:
 def _apply_rotation(coords: np.ndarray, theta: float, axis: list) -> np.ndarray:
     """Rotate coords (n,3) by theta around given axis (using CoordinateTransforms)."""
     ct = CoordinateTransforms(rotation_axis=axis, rotation_center=[0.0, 0.0, 0.0])
-    return ct.rotate_point_cloud(coords, theta)
+    return coords @ ct.rotation_matrix(theta).T
 
 
 def _significant_eigenvalues(matrix: np.ndarray, relative_cutoff: float = 1e-10) -> np.ndarray:

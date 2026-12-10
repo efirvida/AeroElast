@@ -59,20 +59,6 @@ def _prop_is_composite(prop) -> bool:
     return False
 
 
-def _prop_is_isotropic(prop) -> bool:
-    """Return True if *prop* represents a single-layer isotropic shell property."""
-    if isinstance(prop, dict) and prop.get("type") == "isotropic":
-        return True
-    try:
-        from aeroelast.core.properties import ShellProperty as _SP  # noqa: PLC0415
-
-        if isinstance(prop, _SP):
-            return True
-    except ImportError:
-        pass
-    return False
-
-
 def _bucket_elset_name(set_name: str, bucket_tenths: int) -> str:
     """Build deterministic per-angle-bucket ELSET name.
 
@@ -189,90 +175,6 @@ def _build_angle_bucket_sets(
             out[set_name] = buckets
 
     return out
-
-
-def _prop_plies(prop):
-    """Yield (material_name, E1, E2, E3, G12, G23, G31, nu12, nu23, nu31, rho, thickness, angle)
-    tuples for each ply in a composite property.
-
-    Works for both Rust ``Laminate`` and Python ``CompositeShellProperty``.
-    """
-    try:
-        from _aeroelast import Laminate as _RL  # noqa: PLC0415
-
-        if isinstance(prop, _RL):
-            # Prefer direct property when available.
-            plies = getattr(prop, "plies", None)
-            # Compatibility path for older/newer bindings exposing method form.
-            if plies is None and hasattr(prop, "plies_data"):
-                plies = prop.plies_data()
-            if plies is not None:
-                for i, ply in enumerate(plies):
-                    m = ply["material"]
-                    yield (
-                        f"PLY_{i}",
-                        m["e1"],
-                        m["e2"],
-                        m["e3"],
-                        m["g12"],
-                        m["g23"],
-                        m["g13"],
-                        m["nu12"],
-                        m["nu23"],
-                        m["nu31"],
-                        m["rho"],
-                        ply["thickness"],
-                        ply["angle"],
-                    )
-                return
-    except ImportError:
-        pass
-    try:
-        from aeroelast.core.properties import CompositeShellProperty as _CSP  # noqa: PLC0415
-
-        if isinstance(prop, _CSP):
-            for ply in prop.laminate.plies:
-                m = ply.material
-                yield (
-                    m.name,
-                    m.E[0],
-                    m.E[1],
-                    m.E[2],
-                    m.G[0],
-                    m.G[1],
-                    m.G[2],
-                    m.nu[0],
-                    m.nu[1],
-                    m.nu[2],
-                    m.rho,
-                    ply.thickness,
-                    ply.angle,
-                )
-    except ImportError:
-        pass
-
-
-def _prop_isotropic_data(prop) -> dict:
-    """Return isotropic property data as a plain dict with keys:
-    ``name``, ``e``, ``nu``, ``rho``, ``thickness``, ``shear_correction``.
-    """
-    if isinstance(prop, dict):
-        return prop
-    try:
-        from aeroelast.core.properties import ShellProperty as _SP  # noqa: PLC0415
-
-        if isinstance(prop, _SP):
-            return {
-                "name": getattr(prop.material, "name", "MAT"),
-                "e": float(prop.material.E),
-                "nu": float(prop.material.nu),
-                "rho": float(prop.material.rho),
-                "thickness": float(prop.thickness),
-                "shear_correction": float(getattr(prop, "shear_correction", 5.0 / 6.0)),
-            }
-    except ImportError:
-        pass
-    return {}
 
 
 # ============================================================================

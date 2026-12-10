@@ -280,43 +280,6 @@ class CoordinateTransforms:
                     f"Displacement data shape {disp_local.shape} not supported (dim must be 2 or 3)"
                 )
 
-    def rotate_point_cloud(self, coords: NDArray, theta: float) -> NDArray:
-        """
-        Rotate a set of 3D point coordinates about the rotation axis and center.
-
-        This applies a rigid-body rotation to nodal coordinates (the mesh rotated to
-        the angle ``theta``, e.g. to check how K responds to a rotated geometry).
-
-        The transformation is:
-            x_rotated = center + R(θ) · (x_original - center)
-
-        Parameters
-        ----------
-        coords : ndarray, shape (n_nodes, 3)
-            Original node coordinates.
-        theta : float
-            Rotation angle in radians.
-
-        Returns
-        -------
-        coords_rotated : ndarray, shape (n_nodes, 3)
-            Rotated node coordinates.
-
-        Notes
-        -----
-        This preserves pairwise distances, element topology, and total mass.
-        For verification, round-trip rotation should satisfy:
-            ||rotate(rotate(x, θ), -θ) - x|| < 1e-12
-        """
-        if coords.ndim != 2 or coords.shape[1] != 3:
-            raise ValueError(f"coords must be (n_nodes, 3), got shape {coords.shape}")
-
-        R = self.rotation_matrix(theta)
-        # Translate to origin, rotate, translate back
-        centered = coords - self._center
-        rotated = centered @ R.T  # (n, 3) @ (3, 3)
-        return rotated + self._center
-
     @property
     def axis(self) -> NDArray:
         """Return the normalized rotation axis."""

@@ -206,9 +206,6 @@ from .linear_dynamic import LinearDynamicFSISolver
 # Module Constants
 # =============================================================================
 
-# Solver configuration thresholds
-_DOF_THRESHOLD_DIRECT_SOLVER = 20_000
-_OMEGA_CHANGE_THRESHOLD = 1e-4
 _GRAVITY_THRESHOLD = 1e-10
 _MIN_DENOMINATOR = 1e-6
 
@@ -1008,11 +1005,6 @@ class LinearDynamicFSIRotorCorotationalSolver(LinearDynamicFSISolver):
         if self._is_primary_rank():
             print("\n" + "═" * 70, flush=True)
             print(f"  {title}", flush=True)
-            print("═" * 70, flush=True)
-
-    def _print_separator(self) -> None:
-        """Print a section separator."""
-        if self._is_primary_rank():
             print("═" * 70, flush=True)
 
     def _print_phase(self, phase: int, total: int, message: str) -> None:

@@ -422,13 +422,9 @@ class RotorConfig:
     # kg_deflection_rebuild_rel_low:    low-band threshold for hysteresis
     #                                   (default 0.5%) — avoids ping-pong rebuilds
     #                                   under cyclic 1P gravity loading.
-    # kg_initial_prestress_iters:       Nivel 1 — number of static prestress
-    #                                   solves at t=0 to converge K_G(u_static)
-    #                                   before entering the dynamic loop. 0 = off.
     kg_use_deformed_coords: bool = False
     kg_deflection_rebuild_rel_high: float = 0.01
     kg_deflection_rebuild_rel_low: float = 0.005
-    kg_initial_prestress_iters: int = 0
     transform_displacement_to_inertial: bool = True
     gravity: List[float] = field(default_factory=lambda: [0.0, 0.0, -9.81])
     # DEPRECATED: use postprocess.fluid_density / postprocess.flow_velocity instead.
@@ -465,7 +461,6 @@ class RotorConfig:
             "kg_use_deformed_coords": self.kg_use_deformed_coords,
             "kg_deflection_rebuild_rel_high": self.kg_deflection_rebuild_rel_high,
             "kg_deflection_rebuild_rel_low": self.kg_deflection_rebuild_rel_low,
-            "kg_initial_prestress_iters": self.kg_initial_prestress_iters,
         }
         if self.moment_of_inertia is not None:
             d["moment_of_inertia"] = self.moment_of_inertia
@@ -923,15 +918,6 @@ class BoundaryConditionsConfig:
 
     dirichlet: List[DirichletBCConfig] = field(default_factory=list)
     body_forces: List[BodyForceConfig] = field(default_factory=list)
-
-
-@dataclass
-class PreciceInterfaceConfig:
-    """preCICE interface configuration."""
-
-    coupling_mesh: str
-    write_data: List[str] = field(default_factory=lambda: ["Displacement"])
-    read_data: List[str] = field(default_factory=lambda: ["Force"])
 
 
 @dataclass
