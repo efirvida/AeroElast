@@ -628,6 +628,14 @@ passing the element's own `b_membrane` reproduces MITC3+ exactly, which is what 
 the 2014 element available, and passing the smoothed operators gives the smoothed
 element.
 
+**Not implemented: the nonlinear smoothed element.** The smoothed element is linear only (the union stiffness of
+`compute_ke_union_smoothed`). There is no smoothed internal force and no smoothed tangent: the 2019 paper presents the
+smoothed element for nonlinear analysis too, but how the smoothing interacts with the Green-Lagrange terms
+(`K_sigma`, `K_L`) is not extracted from it. A first attempt that added the un-smoothed geometric terms on the
+target's own DOFs had no caller and was deleted on 2026-12-09 (`compute_fint_union_smoothed`,
+`compute_kt_union_smoothed`, `union_force_to_global`); the nonlinear MITC3+ path is the
+un-smoothed one.
+
 **Consumer.** `crates/aeroelast-py::assemble_smoothed_mitc3` assembles a triangular
 mesh of smoothed elements end to end: it builds the frames, the edge-neighbour table,
 the per-Gauss-point smoothed operators, the six-node union stiffness and the global
