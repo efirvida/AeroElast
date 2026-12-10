@@ -71,7 +71,7 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
   K + K_G + K_SP before / after (negative eigenvalues, the stress field the rebuild used), root cause; no production fix without the user
 - T22 | S5 S6 | worker | N30 run 11779446 submitted (L65), band pending | settled-case mesh band: the T20 N20 run settings (WF=false, CONE=true, web_min 0.001, structural velocity on, 60 s) at N30 on a snapshot taken after 3c1ac252; stability, last-vs-previous revolution drift, means; N20-N30 band per S6 once it finishes
 - T23 | S5 | worker | done (L65): no L32 verdict changes; integral means PASS, flex-rigid deltas, tip flap/edge and twist RED | read the settled N20 run 11778983 with the T5f report tools: twist at r/R 0.6/0.8/0.95 (production and rigid-slab reads), tip flap/edge by the axis read, and a rigid twin re-measured on the same merged N20 mesh for the flexible-minus-rigid deltas; verdict per quantity against the L32 references, side by side with T5f
-- T24 | S5 S9 | parent | run 11779467 submitted (L66) | two-way cost of kg_use_deformed_coords: the T23 case (merged N20, structural velocity on, 60 s) with KGU=false, same quantities as T23, against run 11778983 (KGU=true); input to the T21 decision, no default change before the user decides
+- T24 | S5 S9 | worker + parent | measured (L69): means +0.33 / +0.47 %, flex-rigid deltas +0.32 / +0.42 pp, twist +1 to +2 %; early divergence from window 11 unexplained; T21 decision still the user's | two-way cost of kg_use_deformed_coords: the T23 case (merged N20, structural velocity on, 60 s) with KGU=false, same quantities as T23, against run 11778983 (KGU=true); input to the T21 decision, no default change before the user decides
 - S10 (user L67, verbatim): "me da igul lo unico que me importa es que sea fisicmente consistente" — with bem.structural_velocity on, a run whose structure moves while the Velocity it reads is identically zero (nobody writes it) must not finish as if the structural velocity were in the inflow.
 - T25 | S10 | worker | done (L68) | guard in the BEM participant: bem.structural_velocity on, displacement read changing between converged windows, Velocity read identically zero -> stop with an error naming the three places (solid send_velocity_to_precice, fluid key, preCICE Velocity); RED-first, no effect on a run where Velocity is written or the key is false
 
@@ -989,3 +989,22 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
   limit is 1e-4, so run-to-run variation of the implicit coupling is the likely reading; whether two identical runs repeat to
   more digits was NOT measured, so this is not shown. Not exercised: the guard firing in a real coupled run (unit tests only), and
   coupling schemes other than the production one (a Velocity lagging the Displacement by a window would fire it spuriously).
+- L69 (2026-12-10, T24, worker; logs/l5_twoway/t24/{table.md,README.md,report.md}, scripts/slurm/l5_t24_cross.sbatch; SLURM 11779697,
+  11779700, 11779708, 11779709). Twin check: the generated cases differ in kg_use_deformed_coords (true in 11778983, false in
+  11779467), the two velocity keys explicit vs defaulted, one XML comment line; same mesh (merged gmsh N20, 33091 / 33138), same
+  .so md5 204e5b01; snapshots differ (T20 vs T22, default resolution of the velocity keys only, by reading the diff). Reference
+  minus deformed, same mesh, same rigid twin (T23): power 15.3926 vs 15.3418 MW (+0.33 %), torque +0.33 %, thrust 2.2358 vs 2.2253
+  MN (+0.47 %), all PASS on both sides. Flex-minus-rigid power/torque -2.767 vs -3.089 % (+0.32 pp): vs SONATA -2.726 / -2.717 the
+  reference side PASSES (+1.5 / +1.9 % rel), the deformed side is RED (+13.3 / +13.7 %); vs deck both RED. Flex-minus-rigid thrust
+  -10.172 vs -10.593 % (+0.42 pp), RED on both (further from -11.78). Tip flap axis 14.183 vs 14.086 m (+0.69 %), tip edge 1.434
+  vs 1.422 m (+0.81 %), RED on both. Twist production read 0.6/0.8/0.95 R: -0.380/-2.146/-4.268 vs -0.387/-2.182/-4.312 deg
+  (+2.0/+1.6/+1.0 %), RED on both; rigid-slab 0.95 R -5.019 vs -5.396 (+7.0 %). Against the S6 mesh band (1 %, 0.2 pp): means and
+  tip flap/edge inside, the three deltas and every twist outside. Health: both 6000 windows, 0 NaN, revolution drift <= 1e-7, growth
+  neutral (-0.0043 +- 0.0044 and +0.0005 +- 0.0037 /s). K_G rebuilds: deformed at steps 1 and 663 (def_ratio 1.0e-2, ||K_G||_F
+  1.994e8 -> 1.991e8, -0.15 %), reference at step 1 only. Cost: 3:36:02 vs 3:28:33 (different nodes, one sample each), coupling
+  iterations 4.039 vs 4.031 mean, max 20 vs 12. OPEN: (a) the two runs are identical for windows 1-10 and differ from window 11
+  (7e-9), about 1.5e-3 by window 600, i.e. BEFORE the step-663 rebuild: the key changes something other than the rebuild, not
+  identified; no repeat run exists, so no noise floor; (b) a 0.32 pp change of the thesis delta from a 0.15 % change of ||K_G||
+  is large and not explained; (c) one mesh, one operating point, 60 s. The reference side agreeing better with SONATA on the
+  power delta is not by itself evidence that it is the right model (physics discipline 2, 8): thrust delta moves away, and the
+  mechanism is not understood.
