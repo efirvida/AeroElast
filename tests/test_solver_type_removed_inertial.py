@@ -33,6 +33,33 @@ def test_yaml_asking_for_the_inertial_solver_is_rejected_at_load():
     assert "LinearDynamicFSIRotorCorotational" in message
 
 
+def test_removed_solver_type_wins_over_keys_only_the_removed_solver_had():
+    """A yaml of the removed type whose rotor block carries a key of that solver gets the removal message,
+    not a bare TypeError from the rotor dataclass (config load order)."""
+    data = _config_dict(REMOVED)
+    data["solver"].setdefault("rotor", {})["precice_displacement_mode"] = "total"
+    with pytest.raises(ValueError) as err:
+        FSISimulationConfig.from_dict(data, base_path=BASE_YAML.parent)
+    message = str(err.value)
+    assert REMOVED in message
+    assert "removed" in message
+    assert "LinearDynamicFSIRotorCorotational" in message
+
+
+@pytest.mark.parametrize("name", ["LinearDynamicFSIRotor", "LinearDynamicFSIRotorCorotational"])
+def test_removed_rotor_key_is_refused_naming_the_key_for_any_solver_type(name):
+    """rotor.precice_displacement_mode was read only by the removed solver: it fails with a ValueError that names
+    the key, says whose it was and says to delete it (it used to be ignored by the corotational solver)."""
+    data = _config_dict(name)
+    data["solver"].setdefault("rotor", {})["precice_displacement_mode"] = "elastic"
+    with pytest.raises(ValueError) as err:
+        FSISimulationConfig.from_dict(data, base_path=BASE_YAML.parent)
+    message = str(err.value)
+    assert "precice_displacement_mode" in message
+    assert "removed inertial rotor solver" in message
+    assert "delete" in message
+
+
 def test_the_inertial_name_is_no_longer_a_solver_type():
     assert not hasattr(SolverType, "LINEAR_DYNAMIC_FSI_ROTOR_INERTIAL")
     assert REMOVED not in [s.value for s in SolverType]

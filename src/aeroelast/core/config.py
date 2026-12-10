@@ -26,7 +26,7 @@ import xml.etree.ElementTree as ET
 from dataclasses import dataclass, field
 from enum import Enum
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Union
+from typing import Any, Dict, List, Optional, Tuple, Union
 
 import yaml
 
@@ -246,6 +246,26 @@ REMOVED_SOLVER_TYPES: Dict[str, str] = {
         "(alias LinearDynamicFSIRotor), the only rotor solver"
     ),
 }
+
+
+# `solver.rotor` keys that only the removed inertial rotor solver read, refused at config load for every solver type.
+REMOVED_ROTOR_KEYS: Tuple[str, ...] = ("precice_displacement_mode",)
+
+
+def reject_removed_solver_type(solver_type: Any) -> None:
+    """Raise ValueError when ``solver_type`` names a solver that no longer exists."""
+    if solver_type in REMOVED_SOLVER_TYPES:
+        raise ValueError(f"Solver type {solver_type} is no longer available: {REMOVED_SOLVER_TYPES[solver_type]}")
+
+
+def reject_removed_rotor_keys(rotor_data: Dict[str, Any]) -> None:
+    """Raise ValueError naming the first ``solver.rotor`` key that belonged to the removed inertial rotor solver."""
+    for key in REMOVED_ROTOR_KEYS:
+        if key in rotor_data:
+            raise ValueError(
+                f"solver.rotor.{key} belonged to the removed inertial rotor solver and must be deleted "
+                f"from the yaml"
+            )
 
 
 class MeshGeneratorType(str, Enum):
@@ -784,8 +804,7 @@ class SolverConfig:
 
     def __post_init__(self):
         valid_types = [s.value for s in SolverType]
-        if self.type in REMOVED_SOLVER_TYPES:
-            raise ValueError(f"Solver type {self.type} is no longer available: {REMOVED_SOLVER_TYPES[self.type]}")
+        reject_removed_solver_type(self.type)
         if self.type not in valid_types:
             raise ValueError(f"Invalid solver type: {self.type}. Valid: {valid_types}")
         # For FSI solvers, time parameters can be read from preCICE config later
@@ -1174,6 +1193,9 @@ class FSISimulationConfig:
         rotor_config = None
         rotor_data = solver_data.get("rotor")
         if rotor_data:
+            # A removed solver type is reported before its rotor keys, so its message is the one the user sees.
+            reject_removed_solver_type(solver_data.get("type"))
+            reject_removed_rotor_keys(rotor_data)
             rotor_config = RotorConfig(**rotor_data)
 
         # Auto-infer standalone aerodynamic participants when the YAML has an
