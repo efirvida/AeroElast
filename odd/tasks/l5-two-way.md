@@ -1047,3 +1047,21 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
   read in all four. Candidates not yet tested: a different mesh realization (same counts, different coordinates), node hardware
   (sdumont6049 vs 6147 / 6262), environment. Consequence until it is found: the T23 numbers (run 11778983) and the T22 N30 run
   (T22 snapshot) are not known to be the same system; the N20-N30 band must use an N20 run of the T22 snapshot.
+- L73 (2026-12-10, T24 diagnosis, worker; logs/l5_twoway/t24/divergence.md and div_*.py; replicates 11779809, 11779810 (T20
+  snapshot), 11779832, 11779833 (T22 snapshot), 5 s each, run dirs $SCRATCH/l5_twoway/t24diag/). Ruled out as what separates run
+  11778983 from the T22-snapshot runs: mesh (reference nodes equal to 3e-14 m in node order, connectivity and area bit-equal,
+  strips to 7e-9), inputs (cases, preCICE xml byte-equal but one comment, eta_k/eta_m, Newmark, DOFs, nnz, ||K_G||_F, IQN, yaml
+  checksum), environment (same partition and node class Xeon Gold 6252, threads, PETSC_OPTIONS), snapshot (5 files + COMMIT, same
+  .so). Replicates, tip-Y offset against 11779467 over windows 301-400: key false 0 and -1e-4 (two runs); key true -5e-5 (D,
+  11779762), +3.5e-4, +1.0e-3, +1.9e-3 (11778983), +2.2e-3, +2.3e-3 (six runs, both snapshots, the same node giving +1.9e-3 and
+  +3.5e-4). So 11778983 is one draw of a key-true scatter of about +-1e-3 in tip Y before any deflection-triggered rebuild; L72
+  ("the difference belongs to the T20-snapshot run") is CORRECTED: it follows the key, and D was the low end of the spread. All
+  six key-true runs show a coupling burst at windows 22-24 (10, 16-20, 8-12 iterations, QR2 filter deleting columns); the two
+  key-false runs show 6, 6, 6. The first-window difference between the keys is 1.1e-7 (the step-1 K_G on X0 + u_1, 5e-8). The
+  burst moves the accepted tip Y by 5-8e-5 m, the difference then grows about 300 times over windows 100-300 and decays at about
+  0.12 /s (flap envelope 1.1 /s). NOT explained: why a 5e-8 seed gives a burst in every key-true run, and the amplification;
+  candidates: a slow component with little aerodynamic damping, the 1e-4 convergence limit integrated by it, state not restored
+  between sub-iterations (suspicion only). Not measured: whether the scatter survives to 60 s; the key-false floor rests on two
+  runs. Consequence: the settled effect of the key (L69, L72) comes from one pair and carries at least this scatter. Proposed next
+  measurement (not submitted): 5 s copies with the convergence limits at 1e-6, key true twice and false once. N30 run 11779446
+  COMPLETED 5h43, 60 s, 0 NaN in the solid log (last window T 2.2156e6 N, Q 1.9244e7 N m, tip Y 14.034 m); read pending (T22).
