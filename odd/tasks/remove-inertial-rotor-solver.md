@@ -83,3 +83,4 @@ crates, the prepared cases, the tests and the documentation; the corotational ro
   restored to the single commit a773b49d (git reset --soft to the pre-split branch backup-pre-split; tree identical, working tree
   never touched). Lineage review-8157bd4417ce9de1 stays open in correction_required on the detached worktree: abandon is a user
   decision. Net: a bisectable removal commit does not fit the reviewer budget; slices that fit are not bisectable.
+- L6 (2026-12-09) User on abandoning the open lineage: "ac3pto". review-8157bd4417ce9de1 abandoned (reason operator_disposition, actor user), worktree ../fem-shell-rev and branch backup-pre-split removed. a773b49d stays without a closed native review; cover: the independent verify (L3) and the suite 11779519 when it ends.
