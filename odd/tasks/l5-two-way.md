@@ -1143,3 +1143,9 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
   the one non-converged window per 1e-6 run. Informs T21: the +-1e-3 scatter is no argument for A or B (option B's "declare the scatter"
   would name the wrong cause); the key decision rests on the post-rebuild settled effect and on K_G(u) physics, the evidence for which
   (L69) was taken at 1e-4 on single runs; the measurement the data call for is the key pair at 1e-6, 60 s (cost about 1.4-1.9x wall).
+- L80 (2026-12-10) Parent offered: measure the key pair at 1e-6 for 60 s, decide A now, or both. User chose "Medir el par true/false
+  con 1e-6 a 60 s". Submitted with scripts/slurm/l5_t24_tight.sbatch (CONVLIM=1e-6, MAXT=60, T22 snapshot, N20, WF false, CONE true,
+  SV true, sequana_cpu, ntasks 8, 14 h limit): key true 11780238, key false 11780239, run dirs $SCRATCH/l5_twoway/t24/
+  n20_sv_tight60_kgu_{true,false}-<job>. To read on finish: the T23 report recipe (logs/l5_twoway/t23/README.md) on both, the
+  key-true K_G rebuild step, and the L69 quantities (means, flex-minus-rigid deltas against the same rigid twin, tip flap/edge, twist
+  0.6/0.8/0.95 R) key true minus key false, against the 1e-4 single-pair values of L69.
