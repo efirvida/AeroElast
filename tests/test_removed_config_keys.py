@@ -1,17 +1,19 @@
-"""Yaml options that were removed because they never had an effect (odd/tasks/remove-inertial-rotor-solver.md, S5).
+"""Yaml keys that were removed because they never had an effect (odd/tasks/remove-inertial-rotor-solver.md, S5).
 
-A yaml that still sets one of them fails at config load with a ValueError that names the key, says why it went
-and says to delete it; the message of the key that belonged to the removed inertial solver is unchanged.
+A yaml that still sets one of them fails at config load with a ValueError that names the key, says it never
+had an effect and says to delete it; the keys that survive keep loading, and the message of the key that
+belonged to the removed inertial solver is unchanged.
 """
 
 from __future__ import annotations
 
+from dataclasses import fields
 from pathlib import Path
 
 import pytest
 import yaml
 
-from aeroelast.core.config import FSISimulationConfig
+from aeroelast.core.config import FSISimulationConfig, RotorConfig
 from aeroelast.solvers.fsi.linear_dynamic import LinearDynamicFSISolver
 
 REPO = Path(__file__).resolve().parents[1]
@@ -27,6 +29,18 @@ def _config_dict(solver_type: str = "LinearDynamicFSIRotorCorotational") -> dict
 
 def _load(data: dict) -> FSISimulationConfig:
     return FSISimulationConfig.from_dict(data, base_path=BASE_YAML.parent)
+
+
+@pytest.mark.parametrize("name", SOLVER_TYPES)
+def test_rotor_key_kg_deflection_rebuild_rel_low_is_refused_at_load(name):
+    data = _config_dict(name)
+    data["solver"].setdefault("rotor", {})["kg_deflection_rebuild_rel_low"] = 0.005
+    with pytest.raises(ValueError) as err:
+        _load(data)
+    assert str(err.value) == (
+        "solver.rotor.kg_deflection_rebuild_rel_low never had an effect (the solver never read it) "
+        "and must be deleted from the yaml; the live threshold is solver.rotor.kg_deflection_rebuild_rel_high"
+    )
 
 
 @pytest.mark.parametrize("name", SOLVER_TYPES)
@@ -53,7 +67,18 @@ def test_removed_inertial_rotor_key_message_is_unchanged():
     )
 
 
-def test_the_probe_logger_is_gone_from_the_solver():
+def test_the_high_threshold_twin_survives():
+    data = _config_dict()
+    data["solver"].setdefault("rotor", {})["kg_deflection_rebuild_rel_high"] = 0.02
+    rotor = _load(data).solver.rotor
+    assert rotor.kg_deflection_rebuild_rel_high == pytest.approx(0.02)
+    d = rotor.to_dict()
+    assert d["kg_deflection_rebuild_rel_high"] == pytest.approx(0.02)
+    assert "kg_deflection_rebuild_rel_low" not in d
+
+
+def test_removed_fields_are_gone_from_the_python_side():
+    assert "kg_deflection_rebuild_rel_low" not in {f.name for f in fields(RotorConfig)}
     assert not hasattr(LinearDynamicFSISolver, "_log_probe_data")
 
 

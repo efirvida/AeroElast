@@ -127,10 +127,6 @@ pub struct RotorFsiConfig {
     /// rebuild exceeds this value, the next converged window will reassemble
     /// `K_G` with deformed coords. Default `0.01` (1%).
     pub kg_deflection_rebuild_rel_high: f64,
-    /// Low-band relative threshold for the K_G deflection-driven rebuild
-    /// trigger. Reserved for the hysteresis predicate; not consulted by the
-    /// simple drift check. Default `0.005` (0.5%).
-    pub kg_deflection_rebuild_rel_low: f64,
 
     // ── DOF layout ────────────────────────────────────────────────────────────
     /// DOFs per FEM node (typically 6 for shells).
@@ -1323,7 +1319,6 @@ mod tests {
             omega_rebuild_rel_low: 0.003,
             kg_use_deformed_coords: false,
             kg_deflection_rebuild_rel_high: 0.01,
-            kg_deflection_rebuild_rel_low: 0.005,
             dofs_per_node: 6,
             fluid_density: 1.225,
             flow_velocity: 10.0,

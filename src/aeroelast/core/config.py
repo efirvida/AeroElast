@@ -26,7 +26,7 @@ import xml.etree.ElementTree as ET
 from dataclasses import dataclass, field
 from enum import Enum
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple, Union
+from typing import Any, Dict, List, Optional, Union
 
 import yaml
 
@@ -248,8 +248,15 @@ REMOVED_SOLVER_TYPES: Dict[str, str] = {
 }
 
 
-# `solver.rotor` keys that only the removed inertial rotor solver read, refused at config load for every solver type.
-REMOVED_ROTOR_KEYS: Tuple[str, ...] = ("precice_displacement_mode",)
+# `solver.rotor` keys that were removed, refused at config load for every solver type. The value completes the
+# sentence "solver.rotor.<key> ..." so each key says why it went.
+REMOVED_ROTOR_KEYS: Dict[str, str] = {
+    "precice_displacement_mode": "belonged to the removed inertial rotor solver and must be deleted from the yaml",
+    "kg_deflection_rebuild_rel_low": (
+        "never had an effect (the solver never read it) and must be deleted from the yaml; "
+        "the live threshold is solver.rotor.kg_deflection_rebuild_rel_high"
+    ),
+}
 
 # `solver` keys that were removed, same mechanism: the value completes "solver.<key> ...".
 REMOVED_SOLVER_KEYS: Dict[str, str] = {
@@ -268,13 +275,10 @@ def reject_removed_solver_type(solver_type: Any) -> None:
 
 
 def reject_removed_rotor_keys(rotor_data: Dict[str, Any]) -> None:
-    """Raise ValueError naming the first ``solver.rotor`` key that belonged to the removed inertial rotor solver."""
-    for key in REMOVED_ROTOR_KEYS:
+    """Raise ValueError naming the first ``solver.rotor`` key that was removed, with the reason it went."""
+    for key, reason in REMOVED_ROTOR_KEYS.items():
         if key in rotor_data:
-            raise ValueError(
-                f"solver.rotor.{key} belonged to the removed inertial rotor solver and must be deleted "
-                f"from the yaml"
-            )
+            raise ValueError(f"solver.rotor.{key} {reason}")
 
 
 def reject_removed_solver_keys(solver_data: Dict[str, Any]) -> None:
@@ -434,13 +438,10 @@ class RotorConfig:
     # band, capturing the foreshortening contribution that K_G(X₀) misses.
     # kg_use_deformed_coords:           master toggle (default OFF for parity
     #                                   with the explicit-in-geometry baseline).
-    # kg_deflection_rebuild_rel_high:   high-band threshold (default 1%).
-    # kg_deflection_rebuild_rel_low:    low-band threshold for hysteresis
-    #                                   (default 0.5%) — avoids ping-pong rebuilds
-    #                                   under cyclic 1P gravity loading.
+    # kg_deflection_rebuild_rel_high:   rebuild threshold on the deflection-ratio drift
+    #                                   since the last K_G rebuild (default 1%).
     kg_use_deformed_coords: bool = False
     kg_deflection_rebuild_rel_high: float = 0.01
-    kg_deflection_rebuild_rel_low: float = 0.005
     transform_displacement_to_inertial: bool = True
     gravity: List[float] = field(default_factory=lambda: [0.0, 0.0, -9.81])
     # DEPRECATED: use postprocess.fluid_density / postprocess.flow_velocity instead.
@@ -476,7 +477,6 @@ class RotorConfig:
             "omega_rebuild_rel_low": self.omega_rebuild_rel_low,
             "kg_use_deformed_coords": self.kg_use_deformed_coords,
             "kg_deflection_rebuild_rel_high": self.kg_deflection_rebuild_rel_high,
-            "kg_deflection_rebuild_rel_low": self.kg_deflection_rebuild_rel_low,
         }
         if self.moment_of_inertia is not None:
             d["moment_of_inertia"] = self.moment_of_inertia

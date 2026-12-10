@@ -292,15 +292,15 @@ $$
 
 Los valores por defecto son $\varepsilon_{K_{SP},\text{high}} = 0.005$ (0.5%) y $\varepsilon_{K_{SP},\text{low}} = 0.003$ (0.3%). Ademas, $K_{SP}$ no se activa hasta que $\omega$ supera un minimo absoluto $\omega_{\min} = 10^{-4}$ rad/s (`ksp_omega_threshold`), para evitar divisiones por valores nominalmente nulos al arranque.
 
-**K_G (stress stiffening)** sigue una logica analogamente, pero el indicador de cambio es la variacion relativa en la norma de desplazamiento elastico convergido:
+**K_G (stress stiffening)** usa un unico umbral (alto, sin banda baja), y el indicador de cambio es la variacion relativa en la norma de desplazamiento elastico convergido:
 
 $$
 \text{rebuild K\_G si } \frac{\|u_{\text{new}}\| - \|u_{\text{last}}\|}{\|u_{\text{last}}\|} > \varepsilon_{K_G,\text{high}},
 $$
 
-con $\varepsilon_{K_G,\text{high}} = 0.01$ (1%) y $\varepsilon_{K_G,\text{low}} = 0.005$ (0.5%) por defecto.
+con $\varepsilon_{K_G,\text{high}} = 0.01$ (1%) por defecto.
 
-Estos parametros son configurables via YAML en la seccion `solver.rotor`: `omega_rebuild_rel_high`, `omega_rebuild_rel_low`, `kg_deflection_rebuild_rel_high`, `kg_deflection_rebuild_rel_low`, `ksp_omega_threshold`.
+Estos parametros son configurables via YAML en la seccion `solver.rotor`: `omega_rebuild_rel_high`, `omega_rebuild_rel_low`, `kg_deflection_rebuild_rel_high`, `ksp_omega_threshold`.
 
 ## Variables de salida relevantes para validacion
 

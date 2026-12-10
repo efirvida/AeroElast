@@ -482,9 +482,6 @@ class LinearDynamicFSIRotorCorotationalSolver(LinearDynamicFSISolver):
         self._kg_deflection_rebuild_rel_high: float = float(
             rotor_cfg.get("kg_deflection_rebuild_rel_high", 0.01)
         )
-        self._kg_deflection_rebuild_rel_low: float = float(
-            rotor_cfg.get("kg_deflection_rebuild_rel_low", 0.005)
-        )
         self._ksp_omega_threshold: float = float(rotor_cfg.get("ksp_omega_threshold", 1e-4))
         self._omega_rebuild_rel_high: float = float(rotor_cfg.get("omega_rebuild_rel_high", 0.005))
         self._omega_rebuild_rel_low: float = float(rotor_cfg.get("omega_rebuild_rel_low", 0.003))
@@ -2418,7 +2415,6 @@ class LinearDynamicFSIRotorCorotationalSolver(LinearDynamicFSISolver):
             omega_rebuild_rel_low=self._omega_rebuild_rel_low,
             kg_use_deformed_coords=self._kg_use_deformed_coords,
             kg_deflection_rebuild_rel_high=self._kg_deflection_rebuild_rel_high,
-            kg_deflection_rebuild_rel_low=self._kg_deflection_rebuild_rel_low,
             dofs_per_node=self.domain.dofs_per_node,
             fluid_density=self._fluid_density,
             flow_velocity=self._flow_velocity,
