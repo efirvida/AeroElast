@@ -69,8 +69,8 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
   BEM inflow, what our preCICE case and BEM engine need for it, cost and test plan; no code until the user approves the design
 - T21 | S5 S9 | worker + parent | diagnosis likely (L50); KGU=false control 11778206 done (L56): bounded to 30 s, sigma -0.1010 /s at 0.540 Hz, no rebuild after step 1; consistent with the L50 mechanism, deformed assembly vs rebuild not separated, negative-eigenvalue chain still a proxy | diagnose the T18 r1 blow-up after the 4th K_G(u) rebuild (step 2175): reproduce, compare K_G and
   K + K_G + K_SP before / after (negative eigenvalues, the stress field the rebuild used), root cause; no production fix without the user
-- T22 | S5 S6 | worker | open (L64) | settled-case mesh band: the T20 N20 run settings (WF=false, CONE=true, web_min 0.001, structural velocity on, 60 s) at N30 on a snapshot taken after 3c1ac252; stability, last-vs-previous revolution drift, means; N20-N30 band per S6 once it finishes
-- T23 | S5 | worker | open (L64) | read the settled N20 run 11778983 with the T5f report tools: twist at r/R 0.6/0.8/0.95 (production and rigid-slab reads), tip flap/edge by the axis read, and a rigid twin re-measured on the same merged N20 mesh for the flexible-minus-rigid deltas; verdict per quantity against the L32 references, side by side with T5f
+- T22 | S5 S6 | worker | N30 run 11779446 submitted (L65), band pending | settled-case mesh band: the T20 N20 run settings (WF=false, CONE=true, web_min 0.001, structural velocity on, 60 s) at N30 on a snapshot taken after 3c1ac252; stability, last-vs-previous revolution drift, means; N20-N30 band per S6 once it finishes
+- T23 | S5 | worker | done (L65): no L32 verdict changes; integral means PASS, flex-rigid deltas, tip flap/edge and twist RED | read the settled N20 run 11778983 with the T5f report tools: twist at r/R 0.6/0.8/0.95 (production and rigid-slab reads), tip flap/edge by the axis read, and a rigid twin re-measured on the same merged N20 mesh for the flexible-minus-rigid deltas; verdict per quantity against the L32 references, side by side with T5f
 
 ## Log
 
@@ -938,3 +938,23 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
   structural velocity for the mesh band): "si metele. lo otro es que no se que seria mejor sobre KG? creo que correr con las
   coordenadas deformadas no seria lo mas eficientenumericamente, pero tal vez si lo fisicamente mas factible. que crees tu?".
   Parent: T22 and T23 opened. The K_G question is answered in the session as an opinion; T21 stays undecided until the user chooses.
+- L65 (2026-12-09, T22/T23, worker; outputs logs/l5_twoway/t23/{README.md,report.md,table.md}, logs/l5_twoway/t22/README.md; new
+  scripts/slurm/l5_t23_{rigid,cross}.sbatch; no tool change needed). Mesh of every T23 number: merged gmsh N20 (chord_divisions 20,
+  span_aspect 1, tip_cap True, web_min_thickness 0.001, 33091 nodes / 33138 elements), run 11778983; T5f N20 is the pre-merge mesh
+  (side by side, not a same-mesh delta). vs OpenFAST SONATA [deck], 5 % band: power 15.3418 MW +0.20 % PASS [-0.06 PASS]; torque
+  19.3787 MN m +0.20 % PASS; thrust 2.2253 MN +1.88 % PASS [+1.81]. Rigid twin re-measured on the same mesh (11779448): 2.4890 MN,
+  19.9963 MN m, 15.8307 MW (BEM-only, identical to the T5f/T17 rigid). Flex-minus-rigid: power/torque -3.089 % vs -2.726 / -2.717
+  [-2.469 / -2.461] RED (+13.3 / +13.7 % rel); thrust -10.593 % vs -11.780 [-11.723] RED (-10.1 % rel). Tip flap axis read 14.086 m
+  vs 15.035 RED (-6.31 %); tip node 13.991 RED (-6.94 %) [deck 14.583 PASS -4.06 %]. Tip edge axis 1.422 m vs 1.567 RED (-9.21 %);
+  node 1.427 RED [deck 1.324 RED +7.78 %]. Twist 0.6/0.8/0.95 R production read -0.387 / -2.182 / -4.312 deg vs -0.909 / -2.409 /
+  -3.672: RED -57.4 / -9.4 / +17.5 %; rigid-slab read -0.432 / -2.407 / -5.396: RED -52.4 %, PASS -0.06 % (two opposite errors,
+  nonlinearity -0.401 vs structure +0.346 deg, and not mesh-converged in T5f: not agreement), RED +47.0 %. Health: 6000 windows,
+  revolution drift <= 1e-6, K_G rebuilt at steps 1 and 663 only. Sampling spread of the snapshot reads <= 0.0018 m flap, 0.0023 deg
+  twist. Cross-application 11779451 on the run mesh: tip-flap gap +0.949 m = reference closure +0.460, load -0.289, BeamDyn nl
+  -0.328, structure +1.127, coupled-vs-static -0.021 (T5f: +0.934, same split); 0.6 R twist gap -0.476 deg about half nonlinearity,
+  half linear structure. T23 minus T15 (same mesh, SV off, no web floor): power -0.06 %, thrust -0.13 %, flex-rigid power -0.06 pp.
+  No number is claimed mesh-converged until T22. T22: 11779446 (sequana_cpu, ntasks 8, 8 h), run dir
+  $SCRATCH/l5_twoway/t22/n30_sv_on-11779446, snapshot $SCRATCH/tmp/l5_t22/snap = git archive of 3d2c90af with the T20 .so copied in
+  (md5 204e5b01; not rebuilt, the Rust diff to HEAD is test-only by reading the diff); DRY case diff vs the N20 case: chord_divisions
+  20 -> 30, the two velocity keys absent (defaults since L63), one XML comment line. Solid log shows the velocity write ENABLED and
+  the fluid log the structural velocity on (parent check).
