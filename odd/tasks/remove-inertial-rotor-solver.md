@@ -17,6 +17,8 @@ crates, the prepared cases, the tests and the documentation; the corotational ro
 - T4 | S1 | worker | done on branch chore/rm-inertial-dead-code (L4), merge + maturin rebuild after the suite | Rust left reachable only from tests or from nothing after the removal: rotor_physics.rs compute_rigid_body_acceleration_inertial / compute_rigid_body_velocity_inertial / compute_reference_load_vector, setup.rs extract_masses / rotate_mesh_coords / reassemble_k, NewmarkStepper update_elastic_stiffness_and_spin_softening / update_tangent_terms, their tests in fsi_mock_loop.rs, and the stale "inertial solver" comments (topology.rs:140, dynamic_newmark.rs, rotor_physics.rs, setup.rs, corotational.py:288)
 - S4 (user L7, verbatim): "si sacalo" — answer to the parent's question "Sigue pendiente tu respuesta sobre el código muerto que ya existía antes y no tiene que ver con el inercial: ¿lo saco en una pasada aparte después de cerrar L5?"; the parent had said "Varios de esos nombres pueden ser API reservada a propósito (hay un campo marcado \"reserved\"), así que te pasaría la lista confirmada antes de borrar."
 - T5 | S4 | worker | done on the side branch (L8); class C list open for the user; merge + rebuild after the suite | remove the pre-existing dead code listed in L4 (and what the removal chain exposes), on the side branch chore/rm-inertial-dead-code: items with no caller at all go; items called only by their own unit tests go with those tests; anything a validation-matrix row, a theory document or a case yaml presents as an implemented capability is NOT deleted but listed for the user
+- S5 (user L9, verbatim): "si borralos" — answer to "¿Borro los tres primeros?": 1. `kg_deflection_rebuild_rel_low` (documented yaml key that nothing reads); 2. the probes chain (`_log_probe_data`, `_probe_node_ids`; the yaml `probes` option does nothing); 3. the nonlinear path of the smoothed MITC3+ (`compute_kt_union_smoothed`, `compute_fint_union_smoothed`, `union_force_to_global`; zero callers). The rest of the class C list of L8 stays.
+- T6 | S5 | worker | open (L9) | delete the three items on the side branch; a yaml that still sets the removed key or the probes option fails at load with a message, not silently
 
 ## Log
 
@@ -111,3 +113,4 @@ crates, the prepared cases, the tests and the documentation; the corotational ro
   groups 15, 16 call it); the probes chain _log_probe_data / _probe_node_ids (a no-op since 29d7ce74); 10 Python methods with
   dedicated tests; 32 public Python methods with no in-repo reference (possible external use); 17 uncalled PyO3 exports (workstream
   odd/tasks/python-rust-boundary-refactor.md B2, needs typings/_aeroelast.pyi).
+- L9 (2026-12-09) User: "si borralos" (S5). T6 opened on the side branch.
