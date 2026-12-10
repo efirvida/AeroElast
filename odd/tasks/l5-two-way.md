@@ -1112,3 +1112,9 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
   edge structure -6.69 %, load +1.43 % (N20: -6.75 %, +1.57 %). So the tip flap and edge reds are structural at both meshes, the load
   part is under 2.2 %. N20 -> N30 under the same AeroDyn loads: flap -0.10 %, twist 0.6/0.8/0.95 R +0.9/+7.1/+6.2 % (the rigid-slab
   band pattern of L74). Fills T6 draft V6 "PENDING (cross N30)".
+- L78 (2026-12-10, parent; Zhou rigid twin, SLURM 11780192 COMPLETED 5:37, scripts/slurm/l5_t22_rigid.sbatch on the ZHOU00 DRY case
+  $SCRATCH/l5_twoway/zhou/rigid_case_N20 (merged gmsh N20, tilt 0, precone 0, straight; T22 snapshot), logs/l5_twoway/zhou/
+  rigid_zhou00_N20.json). Rigid: thrust 2.5445 MN, torque 20.7099 MN m, power 16.3957 MW. Against Zhou et al. 2025 Table 6 rigid
+  (2.53 MN, 16.11 MW): thrust +0.57 %, power +1.77 %, both inside 5 %. (The older repo figure 16.327 MW / 2.525 MN of
+  composite-bend-twist-verdict.md:873 predates the L4 BEM changes; not mixed.) The flexible Zhou run and the flex-minus-rigid deltas
+  (Zhou -13.04 % thrust / -8.38 % power) wait for the K_G key decision.
