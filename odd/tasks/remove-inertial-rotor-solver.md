@@ -13,8 +13,8 @@ crates, the prepared cases, the tests and the documentation; the corotational ro
 
 - T1 | S1 S2 S3 | worker + parent | done (L2), commit below | delete the solver (Python `solvers/fsi/rotor_inertial.py`, Rust `petsc/fsi/rotor_inertial.rs`, the PyO3 binding, `SolverType` member and runner dispatch, re-exports), its prepared cases and tests, its validation-matrix row and group entries, and the documentation that presents it; a yaml that still asks for `LinearDynamicFSIRotorInertial` fails at config load with a message naming the corotational solver; rebuild the extension; quick gate + touched tests + `tools/validation_matrix.py check`
 - T2 | S2 | parent | open, after T1 | full-suite measurement on SLURM (`scripts/check.sh full`), known-red registry re-derived only if the removed tests appear in it; AGENTS.md and `.pi/skills/fem-shell/SKILL.md` lines that name the inertial solver updated at session close (prompt files are not edited mid-session)
-- T3 | S1 | parent | open, after the suite job 11779519 leaves the working tree (L3) | config load order: reject a removed solver type before RotorConfig is built, and a yaml that still sets rotor.precice_displacement_mode gets a message saying the key belonged to the removed solver instead of a bare TypeError; RED-first
-- T4 | S1 | open, needs a Rust rebuild (L3) | Rust left reachable only from tests or from nothing after the removal: rotor_physics.rs compute_rigid_body_acceleration_inertial / compute_rigid_body_velocity_inertial / compute_reference_load_vector, setup.rs extract_masses / rotate_mesh_coords / reassemble_k, NewmarkStepper update_elastic_stiffness_and_spin_softening / update_tangent_terms, their tests in fsi_mock_loop.rs, and the stale "inertial solver" comments (topology.rs:140, dynamic_newmark.rs, rotor_physics.rs, setup.rs, corotational.py:288)
+- T3 | S1 | worker | done on branch chore/rm-inertial-dead-code (L4), merge after the suite | config load order: reject a removed solver type before RotorConfig is built, and a yaml that still sets rotor.precice_displacement_mode gets a message saying the key belonged to the removed solver instead of a bare TypeError; RED-first
+- T4 | S1 | worker | done on branch chore/rm-inertial-dead-code (L4), merge + maturin rebuild after the suite | Rust left reachable only from tests or from nothing after the removal: rotor_physics.rs compute_rigid_body_acceleration_inertial / compute_rigid_body_velocity_inertial / compute_reference_load_vector, setup.rs extract_masses / rotate_mesh_coords / reassemble_k, NewmarkStepper update_elastic_stiffness_and_spin_softening / update_tangent_terms, their tests in fsi_mock_loop.rs, and the stale "inertial solver" comments (topology.rs:140, dynamic_newmark.rs, rotor_physics.rs, setup.rs, corotational.py:288)
 
 ## Log
 
@@ -52,3 +52,23 @@ crates, the prepared cases, the tests and the documentation; the corotational ro
   checked. -> T3. Dead Rust and stale comments -> T4. Full suite 11779519 (sequana_cpu, check.sh full on the working tree at
   a773b49d) submitted; no source edit until it ends. Native review of a773b49d: assess says due (high, 49 paths, 7210 lines); not
   started, user decision pending.
+- L4 (2026-12-09) User: "no dejes codigo muerto". T3 + T4 done by a worker in the linked worktree ../fem-shell-rm-dead (branch
+  chore/rm-inertial-dead-code, two commits), because the suite 11779519 runs from the main worktree. T3: reject_removed_solver_type and
+  reject_removed_rotor_keys (REMOVED_ROTOR_KEYS = precice_displacement_mode) called in from_dict before RotorConfig is built; RED 3
+  failed (bare TypeError), GREEN 8 passed. T4 (+23 / -1276, 9 files): rotor_physics.rs compute_rigid_body_acceleration_inertial,
+  compute_rigid_body_velocity_inertial, compute_reference_load_vector (+8 tests); setup.rs extract_masses, rotate_mesh_coords,
+  reassemble_k (+5 tests); dynamic_newmark.rs update_elastic_stiffness_and_spin_softening, update_tangent_terms (+tests);
+  prestress.rs CentrifugalPrestress::refresh_operator (only caller was rotor_inertial.rs:763); topology.rs
+  MeshTopology::update_node_coords (no caller); corotational.py InertialForcesCalculator.compute_rigid_body_acceleration_inertial and
+  compute_reference_load_vector (142 lines, no caller); fsi_mock_loop.rs six tests of the removed functions; stale comments. The
+  corotational numeric path has comment-only changes. Checks: solvers lib 113 passed (128 - 15 removed tests) and fsi_mock_loop 4
+  passed, 2 ignored (SLURM 11779537); aeroelast-core 166 passed; Python 67 passed against the worktree package with the venv .so (so
+  the Python tests do not exercise the Rust change); validation_matrix check 0 errors; rustc warning counts unchanged (8 / 10 / 8,
+  every removed symbol was pub). Pending in the main worktree: merge, maturin develop --release, check.sh quick, then
+  tests/IEA15MW/submit_yaw_cases.sh:15,21 (still offers SOLVER_TYPE=inertial) and the wording of
+  tests/validation/fsi_analytic/test_case1_integrator_mass.py:24,240. NOT removed, pre-existing and unrelated to the inertial solver
+  (listed by the worker): Rust pub with no non-test caller (compute_coriolis_force, estimate_moment_of_inertia, lump_mass_coo,
+  rayleigh_c_coo, update_spin_softening, set_initial_conditions, WindowProfiler::time, several PETSc ffi items and constants,
+  nonlinear_static_solve_coo, RotorFsiConfig.kg_deflection_rebuild_rel_low, StressStiffenedFsiSolver.n_full_dofs), core helpers
+  (integrate_fext_2d, compute_kt_union_smoothed, union_force_to_global, pairwise_smoothed, base_vectors, strain_transformation,
+  six MeshModel lookups), Python RotorConfig.kg_initial_prestress_iters, rotate_point_cloud (test-only). User decision.
