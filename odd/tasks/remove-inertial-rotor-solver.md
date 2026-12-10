@@ -18,7 +18,7 @@ crates, the prepared cases, the tests and the documentation; the corotational ro
 - S4 (user L7, verbatim): "si sacalo" — answer to the parent's question "Sigue pendiente tu respuesta sobre el código muerto que ya existía antes y no tiene que ver con el inercial: ¿lo saco en una pasada aparte después de cerrar L5?"; the parent had said "Varios de esos nombres pueden ser API reservada a propósito (hay un campo marcado \"reserved\"), así que te pasaría la lista confirmada antes de borrar."
 - T5 | S4 | worker | done on the side branch (L8); class C list open for the user; merge + rebuild after the suite | remove the pre-existing dead code listed in L4 (and what the removal chain exposes), on the side branch chore/rm-inertial-dead-code: items with no caller at all go; items called only by their own unit tests go with those tests; anything a validation-matrix row, a theory document or a case yaml presents as an implemented capability is NOT deleted but listed for the user
 - S5 (user L9, verbatim): "si borralos" — answer to "¿Borro los tres primeros?": 1. `kg_deflection_rebuild_rel_low` (documented yaml key that nothing reads); 2. the probes chain (`_log_probe_data`, `_probe_node_ids`; the yaml `probes` option does nothing); 3. the nonlinear path of the smoothed MITC3+ (`compute_kt_union_smoothed`, `compute_fint_union_smoothed`, `union_force_to_global`; zero callers). The rest of the class C list of L8 stays.
-- T6 | S5 | worker | open (L9) | delete the three items on the side branch; a yaml that still sets the removed key or the probes option fails at load with a message, not silently
+- T6 | S5 | worker + parent | done on the side branch (L10); merge + rebuild after the suite | delete the three items on the side branch; a yaml that still sets the removed key or the probes option fails at load with a message, not silently
 
 ## Log
 
@@ -114,3 +114,16 @@ crates, the prepared cases, the tests and the documentation; the corotational ro
   dedicated tests; 32 public Python methods with no in-repo reference (possible external use); 17 uncalled PyO3 exports (workstream
   odd/tasks/python-rust-boundary-refactor.md B2, needs typings/_aeroelast.pyi).
 - L9 (2026-12-09) User: "si borralos" (S5). T6 opened on the side branch.
+- L10 (2026-12-10, T6, worker + parent; side branch c4b36961 probes, 21a1927f MITC3+, a0035ba7 kg key). (1) kg_deflection_rebuild_rel_low
+  removed from RotorFsiConfig, the PyO3 signature, RotorConfig, rotor.py forwarding, 03_rotor_corotational.md and the tests that
+  passed it (parent removed the three lines of tests/validation/rotor/test_rotor_rust_parity.py: one attribute, two positional
+  arguments); kg_deflection_rebuild_rel_high is read (rotor_fsi.rs:626) and stays; load message "solver.rotor.kg_deflection_rebuild_rel_low
+  never had an effect (the solver never read it) and must be deleted from the yaml; the live threshold is
+  solver.rotor.kg_deflection_rebuild_rel_high". (2) probes: _log_probe_data, _probe_node_ids, _probe_file, 3 call sites, the always-False
+  term in rotor.py _needs_stress; dead since 29d7ce74 (2026-04-28); preCICE watch-points untouched; load message "solver.probes was
+  removed because it had no effect ... use a <watch-point> of the participant in the preCICE config". (3) compute_fint_union_smoothed,
+  compute_kt_union_smoothed, union_force_to_global and the VecUnion alias; smoothing.rs untouched; shell-elements.md 4.3 now says the
+  nonlinear smoothed element is not implemented. No in-repo yaml set either key. RED 6 failed / 2 passed, GREEN 36 passed (config
+  tests); Rust core 166, solvers lib 108, fsi_mock_loop 4 (SLURM 11779626), doctests 4 passed; rustc warnings 6 -> 6. NOT verified:
+  the new PyO3 signature against a rebuilt extension (read only); the parity test after the parent's three-line edit has not run
+  against any extension (with the venv's old build its positional calls are now one short).
