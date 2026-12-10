@@ -239,13 +239,6 @@ class StressStiffenedFSISolver(LinearDynamicFSISolver):
                 stress_fields=force_fields,
                 applied_force_mag=force_mag,
             )
-            self._log_probe_data(
-                t=t,
-                time_step=time_step,
-                u_full=u_full,
-                v_full=v_full,
-                stress_fields=force_fields,
-            )
             self._handle_checkpoint(
                 t=t,
                 time_step=time_step,

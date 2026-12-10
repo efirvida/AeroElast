@@ -206,9 +206,6 @@ from .linear_dynamic import LinearDynamicFSISolver
 # Module Constants
 # =============================================================================
 
-# Solver configuration thresholds
-_DOF_THRESHOLD_DIRECT_SOLVER = 20_000
-_OMEGA_CHANGE_THRESHOLD = 1e-4
 _GRAVITY_THRESHOLD = 1e-10
 _MIN_DENOMINATOR = 1e-6
 
@@ -484,9 +481,6 @@ class LinearDynamicFSIRotorCorotationalSolver(LinearDynamicFSISolver):
         self._kg_use_deformed_coords: bool = bool(rotor_cfg.get("kg_use_deformed_coords", False))
         self._kg_deflection_rebuild_rel_high: float = float(
             rotor_cfg.get("kg_deflection_rebuild_rel_high", 0.01)
-        )
-        self._kg_deflection_rebuild_rel_low: float = float(
-            rotor_cfg.get("kg_deflection_rebuild_rel_low", 0.005)
         )
         self._ksp_omega_threshold: float = float(rotor_cfg.get("ksp_omega_threshold", 1e-4))
         self._omega_rebuild_rel_high: float = float(rotor_cfg.get("omega_rebuild_rel_high", 0.005))
@@ -1008,11 +1002,6 @@ class LinearDynamicFSIRotorCorotationalSolver(LinearDynamicFSISolver):
         if self._is_primary_rank():
             print("\n" + "═" * 70, flush=True)
             print(f"  {title}", flush=True)
-            print("═" * 70, flush=True)
-
-    def _print_separator(self) -> None:
-        """Print a section separator."""
-        if self._is_primary_rank():
             print("═" * 70, flush=True)
 
     def _print_phase(self, phase: int, total: int, message: str) -> None:
@@ -2146,7 +2135,6 @@ class LinearDynamicFSIRotorCorotationalSolver(LinearDynamicFSISolver):
                     self._checkpoint_manager is not None
                     and self._checkpoint_manager.should_write(t)
                 )
-                or bool(getattr(self, "_probe_node_ids", []))
             )
             stress_fields = self._compute_stress_fields(u_full) if _needs_stress else {}
 
@@ -2344,13 +2332,6 @@ class LinearDynamicFSIRotorCorotationalSolver(LinearDynamicFSISolver):
                 stress_fields=force_fields,
                 applied_force_mag=force_mag,
             )
-            self._log_probe_data(
-                t=t,
-                time_step=time_step,
-                u_full=u_full,
-                v_full=v_full,
-                stress_fields=force_fields,
-            )
             checkpoint_kwargs = {
                 "theta": theta,
                 **self._build_omega_checkpoint_state(t=t, omega=omega, alpha=alpha),
@@ -2434,7 +2415,6 @@ class LinearDynamicFSIRotorCorotationalSolver(LinearDynamicFSISolver):
             omega_rebuild_rel_low=self._omega_rebuild_rel_low,
             kg_use_deformed_coords=self._kg_use_deformed_coords,
             kg_deflection_rebuild_rel_high=self._kg_deflection_rebuild_rel_high,
-            kg_deflection_rebuild_rel_low=self._kg_deflection_rebuild_rel_low,
             dofs_per_node=self.domain.dofs_per_node,
             fluid_density=self._fluid_density,
             flow_velocity=self._flow_velocity,

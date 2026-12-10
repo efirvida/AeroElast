@@ -15,13 +15,13 @@
 ///
 /// # Solver configuration
 /// - Effective stiffness: `K_eff = K + a0·M + a1·C`  where `a0 = 1/(β·dt²)`, `a1 = γ/(β·dt)`
-/// - KSP type: CG + LU (direct, identical to static_linear.rs — always converges for SPD K_eff)
+/// - KSP type: PREONLY + LU (direct — always converges for SPD K_eff)
 ///   K_eff is constant for fixed Δt, so the LU factorization cost amortizes across time steps.
 ///
 /// # Boundary conditions
 /// The caller must pass a pre-reduced system (free DOFs only). No BC handling here.
 use super::super::assembler::{assemble_seq_aij, create_vec, ensure_initialized};
-use super::super::infra::ffi::{self, INSERT_VALUES, PETSC_INFINITY};
+use super::super::infra::ffi::{self, INSERT_VALUES};
 use super::super::infra::handles::PetscKsp;
 use super::super::infra::mat::{check, PetscError, PetscMat};
 use super::super::infra::vec::PetscVec;
@@ -31,9 +31,6 @@ const MATAIJ_STR: &std::ffi::CStr =
     unsafe { std::ffi::CStr::from_bytes_with_nul_unchecked(b"seqaij\0") };
 
 // ── C-string constants ────────────────────────────────────────────────────────
-
-const KSPCG: &std::ffi::CStr =
-    unsafe { std::ffi::CStr::from_bytes_with_nul_unchecked(b"cg\0") };
 
 // PREONLY: apply preconditioner once and return — correct wrapper for direct solvers.
 const KSPPREONLY: &std::ffi::CStr =
@@ -535,8 +532,8 @@ pub struct StepResult {
 ///     1, 0.25, 0.5, 0.01,
 /// ).unwrap();
 ///
-/// let res = stepper.step(&[0.0], 0.01).unwrap();
-/// println!("u = {:?}", res.u);
+/// stepper.step(&[0.0], 0.01).unwrap();
+/// println!("u = {:?}", stepper.current_u());
 /// ```
 pub struct NewmarkStepper {
     // ── COO storage for lazy re-factorization ────────────────────────────────
@@ -559,7 +556,7 @@ pub struct NewmarkStepper {
     /// All zeros until `update_geometric_stiffness` is called.
     kg_vals: Vec<f64>,
     /// Spin-softening contribution at the same COO positions as `k_vals`.
-    /// All zeros until `update_spin_softening` is called.
+    /// All zeros until `update_spin_softening_and_gyroscopic` is called.
     /// For arbitrary rotation axes this may contain off-diagonal translational
     /// couplings, not just diagonal entries.
     ksp_diag: Vec<f64>,
@@ -975,9 +972,8 @@ impl NewmarkStepper {
 
     /// Update the elastic stiffness matrix K and refactorize `K_eff`.
     ///
-    /// This method is used by the **inertial rotor solver** to update K(θ) when
-    /// the structural geometry rotates. The co-rotational solver does NOT use this
-    /// method because its K is constant (evaluated in the rotating frame).
+    /// Used by the co-rotational rotor solver to swap in the tangent `K_T` rebuilt from the
+    /// current displacement (`RotorFsiSolver::update_kt_if_needed`).
     ///
     /// `k_vals` must have the **same length and COO ordering** as the original
     /// stiffness matrix passed to `new()`. After updating K, Rayleigh damping
@@ -992,9 +988,14 @@ impl NewmarkStepper {
     ///
     /// # Example
     /// ```rust,no_run
-    /// // Inertial solver: reassemble K at rotated geometry θ
-    /// let k_theta = assemble_stiffness_at_theta(theta);
-    /// stepper.update_elastic_stiffness(&k_theta)?;
+    /// # use aeroelast_solvers::petsc::elasticity::dynamic_newmark::NewmarkStepper;
+    /// # let mut stepper = NewmarkStepper::new(
+    /// #     &[0], &[0], &[1000.0], &[0], &[0], &[1.0], &[0], &[0], &[0.0],
+    /// #     1, 0.25, 0.5, 0.01,
+    /// # ).unwrap();
+    /// // Swap in a new tangent stiffness, same COO ordering as the original K.
+    /// let k_t = [2000.0];
+    /// stepper.update_elastic_stiffness(&k_t).unwrap();
     /// ```
     pub fn update_elastic_stiffness(&mut self, k_vals: &[f64]) -> Result<(), PetscError> {
         assert_eq!(
@@ -1020,110 +1021,6 @@ impl NewmarkStepper {
         }
 
         // Refactorize K_eff with the new K (and C if Rayleigh is active)
-        self.refactorize(self.dt_last)
-    }
-
-    /// Update K and K_SP simultaneously, then refactorize once.
-    ///
-    /// More efficient than calling [`update_elastic_stiffness`] followed by
-    /// [`update_spin_softening`] when both change together — avoids a double
-    /// factorization of `K_eff`.
-    ///
-    /// Intended for the inertial rotor solver where K(θ) and K_SP(ω,θ) are
-    /// always updated at the same reassembly event.
-    pub fn update_elastic_stiffness_and_spin_softening(
-        &mut self,
-        k_vals: &[f64],
-        ksp_vals: &[f64],
-    ) -> Result<(), PetscError> {
-        assert_eq!(
-            k_vals.len(),
-            self.k_vals.len(),
-            "k_vals length {} != stored k_vals length {}",
-            k_vals.len(),
-            self.k_vals.len(),
-        );
-        assert_eq!(
-            ksp_vals.len(),
-            self.k_vals.len(),
-            "ksp_vals length {} != k_vals length {}",
-            ksp_vals.len(),
-            self.k_vals.len(),
-        );
-
-        self.k_vals.copy_from_slice(k_vals);
-        self.ksp_diag.copy_from_slice(ksp_vals);
-
-        // If Rayleigh damping is active, recompute C = η_k·K + η_m·M
-        if let DampingModel::Rayleigh { eta_k, eta_m } = self.damping_model {
-            for (c, (&k, &m)) in self
-                .c_vals
-                .iter_mut()
-                .zip(self.k_vals.iter().zip(self.m_vals.iter()))
-            {
-                *c = eta_k * k + eta_m * m;
-            }
-        }
-
-        self.refactorize(self.dt_last)
-    }
-
-    /// Update K, runtime K_G, and K_SP simultaneously, then refactorize once.
-    ///
-    /// Intended for the inertial rotor solver where the tangent operator may
-    /// need to refresh the rotated elastic stiffness K(θ), centrifugal
-    /// prestress K_G(θ, ω), and spin-softening K_SP(ω) in the same window.
-    pub fn update_tangent_terms(
-        &mut self,
-        k_vals: &[f64],
-        kg_vals: &[f64],
-        ksp_vals: &[f64],
-    ) -> Result<(), PetscError> {
-        assert_eq!(
-            k_vals.len(),
-            self.k_vals.len(),
-            "k_vals length {} != stored k_vals length {}",
-            k_vals.len(),
-            self.k_vals.len(),
-        );
-        assert_eq!(
-            kg_vals.len(),
-            self.k_vals.len(),
-            "kg_vals length {} != k_vals length {}",
-            kg_vals.len(),
-            self.k_vals.len(),
-        );
-        assert_eq!(
-            ksp_vals.len(),
-            self.k_vals.len(),
-            "ksp_vals length {} != k_vals length {}",
-            ksp_vals.len(),
-            self.k_vals.len(),
-        );
-
-        self.k_vals.copy_from_slice(k_vals);
-        self.kg_vals.copy_from_slice(kg_vals);
-        self.ksp_diag.copy_from_slice(ksp_vals);
-
-        self.refactorize(self.dt_last)
-    }
-
-    /// Update the spin-softening stiffness contribution and refactorize `K_eff`.
-    ///
-    /// `ksp_vals` must have the **same length and COO ordering** as `k_vals`
-    /// For spin-softening: `K_SP = -ω²·M_lump·(I - n̂⊗n̂)` aligned to the K
-    /// sparsity pattern.
-    ///
-    /// After this call `K_eff = (K + K_G_base + K_G_dyn + K_SP) + a₀·M + a₁·C`.
-    pub fn update_spin_softening(&mut self, ksp_vals: &[f64]) -> Result<(), PetscError> {
-        assert_eq!(
-            ksp_vals.len(),
-            self.k_vals.len(),
-            "ksp_vals must have the same COO length as k_vals ({} != {})",
-            ksp_vals.len(),
-            self.k_vals.len(),
-        );
-        self.ksp_diag.copy_from_slice(ksp_vals);
         self.refactorize(self.dt_last)
     }
 
@@ -1367,24 +1264,6 @@ impl NewmarkStepper {
         &self.a
     }
 
-    /// Set initial displacement and velocity conditions.
-    ///
-    /// Recomputes the initial acceleration via `a₀ = 0` (rest assumption).
-    /// For non-zero F₀, call this before the first `step`.
-    ///
-    /// # Arguments
-    /// * `u0` — initial displacement vector (length `n_dofs`)
-    /// * `v0` — initial velocity vector (length `n_dofs`)
-    pub fn set_initial_conditions(&mut self, u0: &[f64], v0: &[f64]) {
-        assert_eq!(u0.len(), self.n_dofs, "u0 length must equal n_dofs");
-        assert_eq!(v0.len(), self.n_dofs, "v0 length must equal n_dofs");
-        self.u = u0.to_vec();
-        self.v = v0.to_vec();
-        // Initial acceleration: for zero force start, a₀ = 0
-        // Caller can step once with F₀ if needed
-        self.t = 0.0;
-    }
-
     /// Set initial conditions with explicit initial acceleration a₀.
     /// Use when a₀ ≠ 0 (e.g., pre-loaded or non-trivial initial state).
     pub fn set_initial_conditions_with_acceleration(
@@ -1441,14 +1320,14 @@ impl NewmarkStepper {
     /// Borrow the current geometric stiffness COO values aligned to the K sparsity pattern.
     ///
     /// Returns the runtime K_G contribution (not the base `kg_base_vals`). Zero until
-    /// `update_geometric_stiffness` or `update_tangent_terms` has been called.
+    /// `update_geometric_stiffness` has been called.
     pub fn kg_vals(&self) -> &[f64] {
         &self.kg_vals
     }
 
     /// Borrow the current spin-softening COO values aligned to the K sparsity pattern.
     ///
-    /// Zero until `update_spin_softening` or `update_tangent_terms` has been called.
+    /// Zero until `update_spin_softening_and_gyroscopic` has been called.
     pub fn ksp_vals(&self) -> &[f64] {
         &self.ksp_diag
     }
@@ -1527,7 +1406,7 @@ mod tests {
         let mut stepper = make_stepper(k, m, 0.0, dt);
 
         // Set initial displacement u₀ = 1, v₀ = 0
-        stepper.set_initial_conditions(&[1.0], &[0.0]);
+        stepper.set_initial_conditions_with_acceleration(&[1.0], &[0.0], &[0.0]);
 
         // Step through n_steps with zero external force
         let mut u_hist: Vec<f64> = Vec::with_capacity(n_steps + 1);
@@ -1572,7 +1451,7 @@ mod tests {
         let dt = 2.0 * std::f64::consts::PI / omega / 100.0;
 
         let mut stepper = make_stepper(k, m, 0.0, dt);
-        stepper.set_initial_conditions(&[1.0], &[0.0]);
+        stepper.set_initial_conditions_with_acceleration(&[1.0], &[0.0], &[0.0]);
 
         // Advance 5 steps before checkpoint
         for _ in 0..5 {
@@ -1644,8 +1523,8 @@ mod tests {
         assert!((stepper.c_vals[0] - (eta_k * 13.0 + eta_m * m)).abs() < 1e-12);
 
         stepper
-            .update_spin_softening(&[2.0])
-            .expect("update_spin_softening failed");
+            .update_spin_softening_and_gyroscopic(&[2.0], &[], &[], &[])
+            .expect("update_spin_softening_and_gyroscopic failed");
         assert!((stepper.c_vals[0] - (eta_k * 15.0 + eta_m * m)).abs() < 1e-12);
     }
 
@@ -1660,30 +1539,9 @@ mod tests {
         assert!((stepper.c_vals[0] - c).abs() < 1e-12);
 
         stepper
-            .update_spin_softening(&[2.0])
-            .expect("update_spin_softening failed");
+            .update_spin_softening_and_gyroscopic(&[2.0], &[], &[], &[])
+            .expect("update_spin_softening_and_gyroscopic failed");
         assert!((stepper.c_vals[0] - c).abs() < 1e-12);
-    }
-
-    #[test]
-    fn test_update_tangent_terms_refreshes_all_contributions() {
-        let eta_k = 0.25f64;
-        let eta_m = 0.5f64;
-        let k = 10.0f64;
-        let m = 2.0f64;
-
-        let mut stepper = make_stepper(k, m, eta_k * k + eta_m * m, 0.01)
-            .with_rayleigh_damping(eta_k, eta_m)
-            .expect("with_rayleigh_damping failed");
-
-        stepper
-            .update_tangent_terms(&[11.0], &[3.0], &[2.0])
-            .expect("update_tangent_terms failed");
-
-        assert!((stepper.k_vals[0] - 11.0).abs() < 1e-12);
-        assert!((stepper.kg_vals[0] - 3.0).abs() < 1e-12);
-        assert!((stepper.ksp_diag[0] - 2.0).abs() < 1e-12);
-        assert!((stepper.c_vals[0] - (eta_k * 16.0 + eta_m * m)).abs() < 1e-12);
     }
 
     /// SC-01: Harmonic oscillator u(t)=cos(t) — m=1, k=1, c=0, u0=1, v0=0
@@ -1713,7 +1571,7 @@ mod tests {
     fn test_checkpoint_restore() {
         let dt = 0.01f64;
         let mut stepper = make_stepper_1dof(0.25, 0.5, dt);
-        stepper.set_initial_conditions(&[1.0], &[0.0]);
+        stepper.set_initial_conditions_with_acceleration(&[1.0], &[0.0], &[0.0]);
 
         for _ in 0..5 {
             stepper.step(&[0.0], dt).expect("step failed");
@@ -1738,7 +1596,7 @@ mod tests {
     fn test_step_under_constant_load() {
         let dt = 0.01f64;
         let mut stepper = make_stepper_1dof(0.25, 0.5, dt);
-        stepper.set_initial_conditions(&[0.0], &[0.0]);
+        stepper.set_initial_conditions_with_acceleration(&[0.0], &[0.0], &[0.0]);
 
         let mut prev_u = 0.0f64;
         for i in 1..=20 {
@@ -2018,7 +1876,7 @@ mod tests {
         );
     }
 
-    // ── Inertial rotor solver: K(θ) update test ───────────────────────────────
+    // ── K update test (co-rotational K_T swap) ────────────────────────────────
 
     /// Test `update_elastic_stiffness()` with a 1-DOF spring-mass system.
     ///
@@ -2045,7 +1903,7 @@ mod tests {
             .with_rayleigh_damping(eta_k, eta_m)
             .expect("with_rayleigh_damping failed");
 
-        stepper.set_initial_conditions(&[0.0], &[0.0]);
+        stepper.set_initial_conditions_with_acceleration(&[0.0], &[0.0], &[0.0]);
 
         // Phase 1: Apply F=10 for 5 steps with K=k₁
         for _ in 0..5 {

@@ -432,7 +432,7 @@ pub(crate) fn run_stress_stiffened_fsi_solver(
     gravity, include_centrifugal, include_coriolis, include_euler,
     include_kg, include_ksp, ksp_omega_threshold,
     omega_rebuild_rel_high, omega_rebuild_rel_low,
-    kg_use_deformed_coords, kg_deflection_rebuild_rel_high, kg_deflection_rebuild_rel_low,
+    kg_use_deformed_coords, kg_deflection_rebuild_rel_high,
     dofs_per_node, fluid_density, flow_velocity, rotor_radius,
     k_rows, k_cols, k_vals,
     m_rows, m_cols, m_vals,
@@ -486,7 +486,6 @@ pub(crate) fn run_rotor_fsi_solver(
     // ── K_G(u) — Nivel 2 deformed-coords K_G ──────────────────────────────────
     kg_use_deformed_coords: bool,
     kg_deflection_rebuild_rel_high: f64,
-    kg_deflection_rebuild_rel_low: f64,
     // ── DOF layout ────────────────────────────────────────────────────────────
     dofs_per_node: usize,
     // ── Performance coefficients ──────────────────────────────────────────────
@@ -742,7 +741,6 @@ pub(crate) fn run_rotor_fsi_solver(
         omega_rebuild_rel_low,
         kg_use_deformed_coords,
         kg_deflection_rebuild_rel_high,
-        kg_deflection_rebuild_rel_low,
         dofs_per_node,
         fluid_density,
         flow_velocity,
@@ -987,7 +985,6 @@ pub(crate) fn run_newmark_reduced_response<'py>(
             omega_rebuild_rel_low: 0.003,
             kg_use_deformed_coords: false,
             kg_deflection_rebuild_rel_high: 0.01,
-            kg_deflection_rebuild_rel_low: 0.005,
             dofs_per_node,
             fluid_density: 0.0,
             flow_velocity: 0.0,

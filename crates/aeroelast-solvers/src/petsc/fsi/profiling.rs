@@ -75,21 +75,6 @@ impl WindowProfiler {
         }
     }
 
-    /// Convenience: time the closure `f` and record the elapsed duration under `name`.
-    ///
-    /// Useful when the timed block is a single expression and doesn't need to
-    /// use `?` early-return. For blocks that propagate errors with `?`, use
-    /// `record_since(name, t)` with an `Instant` taken manually.
-    pub fn time<F, R>(&mut self, name: &'static str, f: F) -> R
-    where
-        F: FnOnce() -> R,
-    {
-        let t = Instant::now();
-        let r = f();
-        self.record(name, t.elapsed());
-        r
-    }
-
     /// Convenience: record the time elapsed since a previously-captured `Instant`.
     ///
     /// Intended for sections that use `?` for error propagation:
@@ -182,20 +167,6 @@ mod tests {
         // Sample count reset, but the section slot is retained (allocation reuse).
         assert_eq!(p.section_count("foo"), Some(0));
         assert_eq!(p.section_total("foo"), Some(Duration::ZERO));
-    }
-
-    #[test]
-    fn test_time_closure_records_elapsed() {
-        let mut p = WindowProfiler::new("Test");
-        p.start_window();
-        let result = p.time("compute", || {
-            sleep(Duration::from_millis(5));
-            42
-        });
-        assert_eq!(result, 42);
-        assert_eq!(p.section_count("compute"), Some(1));
-        // Recorded time is at least the sleep duration.
-        assert!(p.section_total("compute").unwrap() >= Duration::from_millis(5));
     }
 
     #[test]

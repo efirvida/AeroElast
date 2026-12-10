@@ -98,7 +98,7 @@ pub struct FsiConfig {
 /// Final structural state returned by the FSI coupling loop.
 ///
 /// Only the **last converged** displacement, velocity, and acceleration are
-/// retained in memory.  Per-step output (VTK, probes, checkpoints) is handled
+/// retained in memory.  Per-step output (VTK, checkpoints) is handled
 /// entirely by the step callback — accumulating a full history here would cost
 /// O(n_steps × n_dofs) RAM, which is prohibitive for long HPC runs.
 ///
@@ -412,10 +412,5 @@ impl LinearElasticFsiSolver {
     /// Number of free DOFs in the structural system.
     pub fn n_dofs(&self) -> usize {
         self.stepper.n_dofs()
-    }
-
-    /// Number of interface nodes registered with the coupling mesh.
-    pub fn n_interface_nodes(&self) -> usize {
-        self.interface_coords.len() / self.mesh_dims.max(1)
     }
 }

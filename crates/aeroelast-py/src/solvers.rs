@@ -467,7 +467,7 @@ pub(crate) fn modal_solve_coo<'py>(
     //     until enough PHYSICAL modes have converged, or until it reaches the
     //     system size.
     let mut request = n_modes + 5;
-    let mut physical: Vec<(f64, Vec<f64>)> = Vec::new();
+    let mut physical: Vec<(f64, Vec<f64>)>;
     loop {
         let result =
             aeroelast_solvers::petsc::elasticity::modal::modal_solve(&mat_k, &mat_m, request)

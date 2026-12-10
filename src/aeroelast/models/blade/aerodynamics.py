@@ -8,7 +8,7 @@ properties along the span for use by BEM solvers.
 
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, List, Optional
+from typing import List, Optional
 
 import numpy as np
 import yaml
@@ -422,51 +422,6 @@ def _generate_polars_neuralfoil(
             re=re,
         )
     ]
-
-
-def _extract_reference_axis_from_numad_geometry(
-    blade: Any,
-    *,
-    pitch_axes: np.ndarray,
-) -> Optional[tuple[np.ndarray, np.ndarray]]:
-    """Estimate prebend/sweep from NuMAD 3D sections using LE-TE chord lines.
-
-    The reference point at each station is reconstructed on the local chord as
-    ``LE + pitch_axis * (TE - LE)``. This follows the same geometric idea used
-    to build a VLM reference line from TE/LE data.
-    """
-    coords = getattr(getattr(blade, "geometry", None), "coordinates", None)
-    if coords is None or np.size(coords) == 0:
-        try:
-            blade.update_blade()
-        except Exception:
-            return None
-        coords = getattr(getattr(blade, "geometry", None), "coordinates", None)
-        if coords is None or np.size(coords) == 0:
-            return None
-
-    coords = np.asarray(coords, dtype=float)
-    if coords.ndim != 3 or coords.shape[2] != pitch_axes.size:
-        return None
-
-    le_index_raw = getattr(getattr(blade, "geometry", None), "LEindex", None)
-    if le_index_raw is None:
-        return None
-    le_index = int(le_index_raw)
-    if le_index < 0 or le_index >= coords.shape[0]:
-        return None
-
-    ref_points = np.zeros((coords.shape[2], 3), dtype=float)
-    for station_index in range(coords.shape[2]):
-        section = coords[:, :, station_index]
-        te_point = 0.5 * (section[0] + section[-1])
-        le_point = section[le_index]
-        ref_points[station_index] = (
-            le_point + float(pitch_axes[station_index]) * (te_point - le_point)
-        )
-
-    # NuMAD geometry frame uses: x -> sweep direction, y -> prebend direction.
-    return ref_points[:, 1], ref_points[:, 0]
 
 
 def load_blade_aero(

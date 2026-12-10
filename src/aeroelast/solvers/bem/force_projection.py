@@ -1156,19 +1156,6 @@ class ForceProjector:
         norm = float(np.linalg.norm(axis))
         return axis / norm if norm > 1e-12 else None
 
-    @classmethod
-    def _strip_chord_axis(
-        cls,
-        coords: np.ndarray,
-        strip: _Strip,
-        span_dir: np.ndarray,
-    ) -> np.ndarray | None:
-        """Unit principal in-plane axis of a strip's nodes, or *None* if degenerate.
-
-        Kept for existing callers; :meth:`_points_chord_axis` holds the body.
-        """
-        return cls._points_chord_axis(coords[strip.node_indices], span_dir)
-
     def _station_ring_points(
         self,
         k: int,

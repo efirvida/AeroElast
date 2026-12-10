@@ -248,6 +248,46 @@ REMOVED_SOLVER_TYPES: Dict[str, str] = {
 }
 
 
+# `solver.rotor` keys that were removed, refused at config load for every solver type. The value completes the
+# sentence "solver.rotor.<key> ..." so each key says why it went.
+REMOVED_ROTOR_KEYS: Dict[str, str] = {
+    "precice_displacement_mode": "belonged to the removed inertial rotor solver and must be deleted from the yaml",
+    "kg_deflection_rebuild_rel_low": (
+        "never had an effect (the solver never read it) and must be deleted from the yaml; "
+        "the live threshold is solver.rotor.kg_deflection_rebuild_rel_high"
+    ),
+}
+
+# `solver` keys that were removed, same mechanism: the value completes "solver.<key> ...".
+REMOVED_SOLVER_KEYS: Dict[str, str] = {
+    "probes": (
+        "was removed because it had no effect (nothing has filled its node list since 2026-04-28) "
+        "and must be deleted from the yaml; to record a point of the solid over time use a <watch-point> of the "
+        "participant in the preCICE config"
+    ),
+}
+
+
+def reject_removed_solver_type(solver_type: Any) -> None:
+    """Raise ValueError when ``solver_type`` names a solver that no longer exists."""
+    if solver_type in REMOVED_SOLVER_TYPES:
+        raise ValueError(f"Solver type {solver_type} is no longer available: {REMOVED_SOLVER_TYPES[solver_type]}")
+
+
+def reject_removed_rotor_keys(rotor_data: Dict[str, Any]) -> None:
+    """Raise ValueError naming the first ``solver.rotor`` key that was removed, with the reason it went."""
+    for key, reason in REMOVED_ROTOR_KEYS.items():
+        if key in rotor_data:
+            raise ValueError(f"solver.rotor.{key} {reason}")
+
+
+def reject_removed_solver_keys(solver_data: Dict[str, Any]) -> None:
+    """Raise ValueError naming the first ``solver`` key that was removed, with the reason it went."""
+    for key, reason in REMOVED_SOLVER_KEYS.items():
+        if key in solver_data:
+            raise ValueError(f"solver.{key} {reason}")
+
+
 class MeshGeneratorType(str, Enum):
     """Available mesh generators."""
 
@@ -398,17 +438,10 @@ class RotorConfig:
     # band, capturing the foreshortening contribution that K_G(X₀) misses.
     # kg_use_deformed_coords:           master toggle (default OFF for parity
     #                                   with the explicit-in-geometry baseline).
-    # kg_deflection_rebuild_rel_high:   high-band threshold (default 1%).
-    # kg_deflection_rebuild_rel_low:    low-band threshold for hysteresis
-    #                                   (default 0.5%) — avoids ping-pong rebuilds
-    #                                   under cyclic 1P gravity loading.
-    # kg_initial_prestress_iters:       Nivel 1 — number of static prestress
-    #                                   solves at t=0 to converge K_G(u_static)
-    #                                   before entering the dynamic loop. 0 = off.
+    # kg_deflection_rebuild_rel_high:   rebuild threshold on the deflection-ratio drift
+    #                                   since the last K_G rebuild (default 1%).
     kg_use_deformed_coords: bool = False
     kg_deflection_rebuild_rel_high: float = 0.01
-    kg_deflection_rebuild_rel_low: float = 0.005
-    kg_initial_prestress_iters: int = 0
     transform_displacement_to_inertial: bool = True
     gravity: List[float] = field(default_factory=lambda: [0.0, 0.0, -9.81])
     # DEPRECATED: use postprocess.fluid_density / postprocess.flow_velocity instead.
@@ -444,8 +477,6 @@ class RotorConfig:
             "omega_rebuild_rel_low": self.omega_rebuild_rel_low,
             "kg_use_deformed_coords": self.kg_use_deformed_coords,
             "kg_deflection_rebuild_rel_high": self.kg_deflection_rebuild_rel_high,
-            "kg_deflection_rebuild_rel_low": self.kg_deflection_rebuild_rel_low,
-            "kg_initial_prestress_iters": self.kg_initial_prestress_iters,
         }
         if self.moment_of_inertia is not None:
             d["moment_of_inertia"] = self.moment_of_inertia
@@ -784,8 +815,7 @@ class SolverConfig:
 
     def __post_init__(self):
         valid_types = [s.value for s in SolverType]
-        if self.type in REMOVED_SOLVER_TYPES:
-            raise ValueError(f"Solver type {self.type} is no longer available: {REMOVED_SOLVER_TYPES[self.type]}")
+        reject_removed_solver_type(self.type)
         if self.type not in valid_types:
             raise ValueError(f"Invalid solver type: {self.type}. Valid: {valid_types}")
         # For FSI solvers, time parameters can be read from preCICE config later
@@ -904,15 +934,6 @@ class BoundaryConditionsConfig:
 
     dirichlet: List[DirichletBCConfig] = field(default_factory=list)
     body_forces: List[BodyForceConfig] = field(default_factory=list)
-
-
-@dataclass
-class PreciceInterfaceConfig:
-    """preCICE interface configuration."""
-
-    coupling_mesh: str
-    write_data: List[str] = field(default_factory=lambda: ["Displacement"])
-    read_data: List[str] = field(default_factory=lambda: ["Force"])
 
 
 @dataclass
@@ -1164,6 +1185,8 @@ class FSISimulationConfig:
 
         # Parse solver configuration
         solver_data = data.get("solver", {})
+        reject_removed_solver_type(solver_data.get("type"))
+        reject_removed_solver_keys(solver_data)
         newmark_data = solver_data.get("newmark", {})
         damping_data = solver_data.get("damping", {})
 
@@ -1174,6 +1197,9 @@ class FSISimulationConfig:
         rotor_config = None
         rotor_data = solver_data.get("rotor")
         if rotor_data:
+            # A removed solver type is reported before its rotor keys, so its message is the one the user sees.
+            reject_removed_solver_type(solver_data.get("type"))
+            reject_removed_rotor_keys(rotor_data)
             rotor_config = RotorConfig(**rotor_data)
 
         # Auto-infer standalone aerodynamic participants when the YAML has an

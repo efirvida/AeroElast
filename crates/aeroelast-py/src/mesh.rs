@@ -12,7 +12,7 @@ use pyo3::prelude::*;
 ///
 /// Holds the full mesh topology (nodes, elements, sets) loaded from HDF5.
 /// Use `PyMeshModel.from_hdf5(path)` to load, then pass to
-/// `PyMeshAssembler.from_mesh_model(mesh, properties)`.
+/// `PyMeshAssembler.from_model(mesh, properties, span_direction, fallback_material)`.
 #[pyclass(name = "MeshModel")]
 pub(crate) struct PyMeshModel {
     pub(crate) inner: aeroelast_mesh::model::MeshModel,

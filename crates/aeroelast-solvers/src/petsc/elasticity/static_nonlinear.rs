@@ -58,24 +58,14 @@ use super::super::infra::mat::{check, PetscError};
 
 const KSPPREONLY: &std::ffi::CStr =
     unsafe { std::ffi::CStr::from_bytes_with_nul_unchecked(b"preonly\0") };
-const KSPGMRES: &std::ffi::CStr =
-    unsafe { std::ffi::CStr::from_bytes_with_nul_unchecked(b"gmres\0") };
 const KSPFGMRES: &std::ffi::CStr =
     unsafe { std::ffi::CStr::from_bytes_with_nul_unchecked(b"fgmres\0") };
 const PCLU: &std::ffi::CStr =
     unsafe { std::ffi::CStr::from_bytes_with_nul_unchecked(b"lu\0") };
 const PCILU: &std::ffi::CStr =
     unsafe { std::ffi::CStr::from_bytes_with_nul_unchecked(b"ilu\0") };
-const PCGAMG: &std::ffi::CStr =
-    unsafe { std::ffi::CStr::from_bytes_with_nul_unchecked(b"gamg\0") };
 const SNESLINESEARCHBT: &std::ffi::CStr =
     unsafe { std::ffi::CStr::from_bytes_with_nul_unchecked(b"bt\0") };
-// "basic" = no line search, unit step. Correct for exact Jacobian (direct LU):
-// Newton converges quadratically and does not need globalization. Armijo
-// backtracking interferes near the solution by rejecting steps that cause
-// ||R|| to oscillate at O(machine-eps) scale.
-const SNESLINESEARCHBASIC: &std::ffi::CStr =
-    unsafe { std::ffi::CStr::from_bytes_with_nul_unchecked(b"basic\0") };
 
 // Solver selection thresholds:
 // n_dof < LU_SMALL_THRESHOLD      → preonly + LU  (sequential, exact)

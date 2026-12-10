@@ -549,7 +549,6 @@ class TestRotorAutoInertia:
         solver._omega_rebuild_rel_low = 0.003
         solver._kg_use_deformed_coords = False
         solver._kg_deflection_rebuild_rel_high = 0.01
-        solver._kg_deflection_rebuild_rel_low = 0.006
         solver._kg_update_interval = 0
         solver._fluid_density = 1.225
         solver._flow_velocity = 10.0
@@ -880,7 +879,6 @@ class TestRotorRustBinding:
             0.003,  # omega_rebuild_rel_low
             False,  # kg_use_deformed_coords
             0.01,  # kg_deflection_rebuild_rel_high
-            0.006,  # kg_deflection_rebuild_rel_low
             dofs_per_node,
             1.225,  # fluid_density
             10.0,  # flow_velocity
@@ -1019,7 +1017,6 @@ class TestRotorRustBinding:
                 0.003,  # omega_rebuild_rel_low
                 False,  # kg_use_deformed_coords
                 0.01,   # kg_deflection_rebuild_rel_high
-                0.006,  # kg_deflection_rebuild_rel_low
                 3,
                 1.225,
                 10.0,

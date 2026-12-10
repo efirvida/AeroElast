@@ -765,18 +765,6 @@ def _nodes_by_blade(structure: Any, n_blades: int) -> list[np.ndarray]:
     return nodes_by_blade
 
 
-def _node_widths(radii: np.ndarray) -> np.ndarray:
-    widths = np.zeros_like(radii, dtype=float)
-    if len(radii) == 1:
-        widths[0] = 1.0
-        return widths
-    widths[0] = 0.5 * abs(radii[1] - radii[0])
-    widths[-1] = 0.5 * abs(radii[-1] - radii[-2])
-    for index in range(1, len(radii) - 1):
-        widths[index] = 0.5 * abs(radii[index + 1] - radii[index - 1])
-    return widths
-
-
 def _panel_count(sharpy_output: Any) -> int:
     try:
         return int(sum(gamma.size for gamma in sharpy_output.aero.timestep_info[-1].gamma))

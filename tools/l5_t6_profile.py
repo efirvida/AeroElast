@@ -32,7 +32,7 @@ def wrap(cls, name):
 
 for cls in (rotor.LinearDynamicFSIRotorCorotationalSolver, linear_dynamic.LinearDynamicFSISolver):
     for n in ("_compute_stress_fields", "_log_rotor_performance", "_write_restart_state",
-              "_log_structural_report", "_log_probe_data", "_handle_checkpoint"):
+              "_log_structural_report", "_handle_checkpoint"):
         wrap(cls, n)
 
 

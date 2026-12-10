@@ -53,8 +53,6 @@ pub struct StressStiffenedFsiSolver {
     assembler: MeshAssembler,
     /// Reduced DOF indices for every free DOF: `free_dofs_i32[i]` = global DOF index.
     free_dofs_i32: Vec<i32>,
-    /// Total DOF count in the **full** (unreduced) system.
-    n_full_dofs: usize,
     /// Rebuild K_G every N converged steps (1 = every step).
     kg_update_interval: usize,
     /// Precomputed mapping: full K_G COO index → output index in reduced K sparsity
@@ -115,7 +113,6 @@ impl StressStiffenedFsiSolver {
             step_callback: None,
             assembler,
             free_dofs_i32,
-            n_full_dofs,
             kg_update_interval: kg_update_interval.max(1),
             kg_coo_map,
             u_full_buf: vec![0.0; n_full_dofs],

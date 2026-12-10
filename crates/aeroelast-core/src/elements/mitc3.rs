@@ -524,9 +524,6 @@ pub type Mat3Union = SMatrix<f64, 3, { SMOOTHED_UNION_DOFS }>;
 /// The element stiffness of a smoothed element, over the union layout.
 pub type MatUnion = SMatrix<f64, { SMOOTHED_UNION_DOFS }, { SMOOTHED_UNION_DOFS }>;
 
-/// The union displacement vector of a smoothed element.
-pub type VecUnion = SMatrix<f64, { SMOOTHED_UNION_DOFS }, 1>;
-
 fn b_membrane(dh: &Matrix2x3) -> Mat3x18 {
     let mut bm = Mat3x18::zeros();
 
@@ -752,7 +749,6 @@ pub fn compute_ke_union_smoothed(pre: &Mitc3Precomputed, bm_union: &[Mat3Union; 
     k_uu.fixed_view_mut::<18, 18>(0, 0)
         .copy_from(&k_ext.fixed_view::<18, 18>(0, 0));
     let k_uq = k_ext.fixed_view::<18, 2>(0, 18).into_owned();
-    let k_qu = k_ext.fixed_view::<2, 18>(18, 0).into_owned();
     let k_qq = k_ext.fixed_view::<2, 2>(18, 18).into_owned();
 
     let k_mb_uu: SMatrix<f64, U, 18> = k_mb_ext.fixed_view::<U, 18>(0, 0).into_owned();
@@ -796,90 +792,9 @@ pub fn compute_ke_union_smoothed(pre: &Mitc3Precomputed, bm_union: &[Mat3Union; 
 }
 
 
-/// The internal force of a strain-smoothed element, over the union layout.
-///
-/// `u_union` holds the union's **local** DOF components.  The linear part is
-/// `K_union · u_union`, with `K_union` the stiffness of
-/// [`compute_ke_union_smoothed`], so at zero displacement this agrees with it
-/// exactly - which is what keeps `K` and `K_T` consistent.
-///
-/// The geometric (Green-Lagrange) correction is evaluated on the target's own
-/// DOFs and added to the target's own rows: the 2019 paper presents the smoothed
-/// element for nonlinear analysis too, but how the smoothing interacts with the
-/// geometric terms is not extracted from it yet, so those stay on the element's
-/// own field.  That is a documented limitation, not an accident.
-pub fn compute_fint_union_smoothed(
-    pre: &Mitc3Precomputed,
-    u_union: &VecUnion,
-    bm_union: &[Mat3Union; N_GAUSS],
-    nonlinear: bool,
-) -> VecUnion {
-    let mut f = compute_ke_union_smoothed(pre, bm_union) * u_union;
-
-    if nonlinear {
-        // The union vector is already in local components, so the target's own
-        // rows are its local DOFs and no rotation is needed here.
-        let u_local = u_union.fixed_rows::<18>(0).into_owned();
-        let h_mat = displacement_gradient(pre, &u_local);
-        let eps_gl = gl_strain_voigt(&h_mat);
-        let sigma_m = &pre.constitutive.cm_raw * &eps_gl;
-
-        let b_l = compute_b_l(&pre.dh);
-        let b_nl = compute_b_nl(&pre.dh, &h_mat);
-        let b_total = b_l + b_nl;
-
-        let f_nonlinear = (pre.area * pre.thickness) * (b_total.transpose() * &sigma_m);
-        let mut target_rows = f.fixed_rows::<18>(0).into_owned();
-        target_rows += f_nonlinear;
-        f.fixed_rows_mut::<18>(0).copy_from(&target_rows);
-    }
-
-    f
-}
-
-/// The tangent stiffness of a strain-smoothed element, over the union layout.
-///
-/// `u_union` holds the union's **local** DOF components.  The linear part is
-/// exactly [`compute_ke_union_smoothed`], so at zero displacement this equals the
-/// assembled `K` - the consistency the assembler's `K`/`K_T` test checks.
-///
-/// The geometric (K_sigma) and initial-displacement (K_L) terms are evaluated on
-/// the target's own DOFs and added to its own rows, for the reason recorded on
-/// [`compute_fint_union_smoothed`].
-pub fn compute_kt_union_smoothed(
-    pre: &Mitc3Precomputed,
-    u_union: &VecUnion,
-    bm_union: &[Mat3Union; N_GAUSS],
-) -> MatUnion {
-    let k0 = compute_ke_union_smoothed(pre, bm_union);
-
-    // The union vector is already in local components.
-    let u_local = u_union.fixed_rows::<18>(0).into_owned();
-
-    let h_mat = displacement_gradient(pre, &u_local);
-    let eps_gl = gl_strain_voigt(&h_mat);
-    let sigma_m = &pre.constitutive.cm_raw * &eps_gl;
-    let k_sigma_local = compute_k_sigma_local(pre, &sigma_m);
-
-    let dh = &pre.dh;
-    let b_l = compute_b_l(dh);
-    let b_nl = compute_b_nl(dh, &h_mat);
-    let cm_raw = &pre.constitutive.cm_raw;
-    let k_l_local = pre.area
-        * pre.thickness
-        * (b_l.transpose() * cm_raw * &b_nl
-            + b_nl.transpose() * cm_raw * &b_l
-            + b_nl.transpose() * cm_raw * &b_nl);
-
-    let nonlinear_local = k_l_local + k_sigma_local;
-
-    let mut out = k0;
-    let mut target_block = out.fixed_view::<18, 18>(0, 0).into_owned();
-    target_block += nonlinear_local;
-    out.fixed_view_mut::<18, 18>(0, 0).copy_from(&target_block);
-    0.5 * (&out + out.transpose())
-}
-
+// The strain-smoothed element is linear only: there is no internal force and no tangent over the union layout.
+// The 2019 paper presents the smoothed element for nonlinear analysis too, but how the smoothing interacts with the
+// geometric (Green-Lagrange) terms has not been extracted from it, so that path is not implemented.
 
 /// The union's local-to-global rotation: the target's frame for its own nodes
 /// (slots 0..2) and each neighbour's own frame for its unique node (slot 3 + k).
@@ -916,14 +831,6 @@ pub fn transform_union_to_global(
 ) -> MatUnion {
     let t = union_rotation(frames);
     t.transpose() * k_local * t
-}
-
-/// Rotate a union force from the union's local DOFs to global ones.
-pub fn union_force_to_global(
-    f_local: &VecUnion,
-    frames: &[Matrix3<f64>; SMOOTHED_UNION_NODES],
-) -> VecUnion {
-    union_rotation(frames).transpose() * f_local
 }
 
 /// Compute the 18×18 element stiffness in GLOBAL coordinates.

@@ -1,18 +1,15 @@
-/// Rotor physics utilities for FSI solvers (co-rotational and inertial).
+/// Rotor physics utilities for the co-rotational FSI solver.
 ///
 /// Provides:
 /// - [`RotorTransforms`]  — Rodrigues rotation, force/displacement coordinate transforms.
 /// - Rotating-frame inertial forces — centrifugal, Coriolis, Euler (co-rotational solver).
-/// - Inertial-frame physics — [`compute_rigid_body_acceleration_inertial`],
-///   [`compute_rigid_body_velocity_inertial`], [`compute_reference_load_vector`]
-///   (inertial solver).
 /// - [`build_ksp_vals`]   — spin-softening K_SP values aligned to the K sparsity pattern.
 /// - [`compute_torque`]   — scalar torque about the rotation axis from nodal forces.
 /// - [`compute_performance_coefficients`] — Ct, Cp, Cq, TSR.
 /// - [`OmegaProvider`]    — angular-velocity provider (constant, ramped, computed, mixed).
 ///
 /// All coordinate arrays use the flat layout `[x0, y0, z0, x1, y1, z1, …]` with stride 3.
-/// Force arrays returned by the inertial-force functions follow the same layout (n_nodes × 3).
+/// Force arrays returned by the rotating-frame inertial-force functions follow the same layout (n_nodes × 3).
 ///
 /// # Feature gate
 /// Compiled only with `--features fsi`.
@@ -201,50 +198,6 @@ pub fn compute_centrifugal_force(
     out
 }
 
-/// Compute Coriolis forces for all nodes.
-///
-/// `F_cor,i = −2 · m_i · (ω_vec × v_i)`
-///
-/// # Arguments
-/// * `velocities` — flat node velocities `[vx0,vy0,vz0,…]` in the rotating frame
-/// * `masses`     — per-node scalar masses
-/// * `axis`       — rotation axis unit vector
-/// * `omega`      — angular velocity (rad/s)
-///
-/// # Returns
-/// Flat force array, length `n_nodes * 3`.
-pub fn compute_coriolis_force(
-    velocities: &[f64],
-    masses: &[f64],
-    axis: &[f64; 3],
-    omega: f64,
-) -> Vec<f64> {
-    let n = masses.len();
-    let mut out = vec![0.0f64; n * 3];
-    if omega == 0.0 {
-        return out;
-    }
-    // ω_vec = ω · n̂
-    let wx = omega * axis[0];
-    let wy = omega * axis[1];
-    let wz = omega * axis[2];
-    for i in 0..n {
-        let b = i * 3;
-        let vx = velocities[b];
-        let vy = velocities[b + 1];
-        let vz = velocities[b + 2];
-        // ω × v
-        let cx = wy * vz - wz * vy;
-        let cy = wz * vx - wx * vz;
-        let cz = wx * vy - wy * vx;
-        let m = masses[i];
-        out[b] = -2.0 * m * cx;
-        out[b + 1] = -2.0 * m * cy;
-        out[b + 2] = -2.0 * m * cz;
-    }
-    out
-}
-
 /// Compute Euler forces for all nodes (due to angular acceleration α = dω/dt).
 ///
 /// `F_euler,i = −m_i · (α_vec × r_i)`
@@ -312,184 +265,6 @@ pub fn compute_gravity_force(masses: &[f64], g_rot: &[f64; 3]) -> Vec<f64> {
         out[b] = m * g_rot[0];
         out[b + 1] = m * g_rot[1];
         out[b + 2] = m * g_rot[2];
-    }
-    out
-}
-
-// ── Inertial-frame rigid-body acceleration ────────────────────────────────────
-
-/// Compute rigid-body reference acceleration in the INERTIAL (global) frame.
-///
-/// For a node at position `r_i = X_rot_i − center` (where `X_rot_i` is the
-/// node coordinate already rotated by R(θ)), the inertial acceleration is:
-///
-///   `a_ref_i = α × r_i + ω × (ω × r_i)`
-///
-/// This is the reference acceleration field used by the inertial rotor solver
-/// to compute the load vector `F_ref = −M·a_ref` that accounts for the rigid-body
-/// inertial effects without introducing fictitious forces.
-///
-/// # Arguments
-/// * `coords_rotated` — flat node coordinates `[x0,y0,z0,…]` already rotated
-///   to the current angle θ (i.e., `R(θ)·X₀`), in the global frame.
-/// * `axis` — rotation axis unit vector `n̂`
-/// * `center` — rotation center coordinates
-/// * `omega` — angular velocity ω [rad/s]
-/// * `alpha` — angular acceleration α [rad/s²]
-///
-/// # Returns
-/// Flat acceleration array `[ax0,ay0,az0,…]` in the global frame, length `n_nodes * 3`.
-///
-/// # Notes
-/// The two terms:
-/// - `α × r`: tangential acceleration (Euler term)
-/// - `ω × (ω × r)`: centripetal acceleration pointing toward the axis
-///
-/// This is the ONLY inertial reference load needed in the inertial formulation;
-/// centrifugal, Coriolis, and Euler forces are NOT applied separately (they
-/// would be fictitious forces in the rotating frame).
-pub fn compute_rigid_body_acceleration_inertial(
-    coords_rotated: &[f64],
-    axis: &[f64; 3],
-    center: &[f64; 3],
-    omega: f64,
-    alpha: f64,
-) -> Vec<f64> {
-    let n = coords_rotated.len() / 3;
-    let mut out = vec![0.0f64; n * 3];
-
-    // Early return if both ω and α are zero
-    if omega.abs() < 1e-14 && alpha.abs() < 1e-14 {
-        return out;
-    }
-
-    let omega_sq = omega * omega;
-
-    // α_vec = α · n̂
-    let ax = alpha * axis[0];
-    let ay = alpha * axis[1];
-    let az = alpha * axis[2];
-
-    for i in 0..n {
-        let b = i * 3;
-        // r = coords_rotated - center
-        let rx = coords_rotated[b] - center[0];
-        let ry = coords_rotated[b + 1] - center[1];
-        let rz = coords_rotated[b + 2] - center[2];
-
-        // Tangential term: a_tang = α × r
-        let tang_x = ay * rz - az * ry;
-        let tang_y = az * rx - ax * rz;
-        let tang_z = ax * ry - ay * rx;
-
-        // Centripetal term: a_cent = ω×(ω×r) = -ω² · r_perp (radially INWARD)
-        // where r_perp = r - (r·n̂)·n̂ is the component of r perpendicular to the axis.
-        // Note the negative sign: ω×(ω×r) points toward the axis (centripetal),
-        // not away from it (centrifugal).
-        let r_dot_axis = rx * axis[0] + ry * axis[1] + rz * axis[2];
-        let rpx = rx - r_dot_axis * axis[0];
-        let rpy = ry - r_dot_axis * axis[1];
-        let rpz = rz - r_dot_axis * axis[2];
-
-        let cent_x = -omega_sq * rpx;
-        let cent_y = -omega_sq * rpy;
-        let cent_z = -omega_sq * rpz;
-
-        // Total reference acceleration: a_ref = a_tang + a_cent
-        out[b] = tang_x + cent_x;
-        out[b + 1] = tang_y + cent_y;
-        out[b + 2] = tang_z + cent_z;
-    }
-    out
-}
-
-/// Compute rigid-body velocity in the INERTIAL (global) frame.
-///
-/// For a node at position `r_i = X_rot_i − center` (where `X_rot_i` is the
-/// current rigidly rotated coordinate), the rigid-body velocity is:
-///
-///   `v_rigid_i = ω × r_i`
-///
-/// This is needed when the inertial solver exports **total** kinematics to a
-/// CFD participant. In `Elastic` mode the rigid part is intentionally omitted.
-///
-/// # Arguments
-/// * `coords_rotated` — flat node coordinates `[x0,y0,z0,…]` already rotated
-///   to the target angle θ, in the global frame.
-/// * `axis` — rotation axis unit vector `n̂`
-/// * `center` — rotation center coordinates
-/// * `omega` — angular velocity ω [rad/s]
-///
-/// # Returns
-/// Flat velocity array `[vx0,vy0,vz0,…]` in the global frame, length `n_nodes * 3`.
-pub fn compute_rigid_body_velocity_inertial(
-    coords_rotated: &[f64],
-    axis: &[f64; 3],
-    center: &[f64; 3],
-    omega: f64,
-) -> Vec<f64> {
-    let n = coords_rotated.len() / 3;
-    let mut out = vec![0.0f64; n * 3];
-
-    if omega.abs() < 1e-14 {
-        return out;
-    }
-
-    let wx = omega * axis[0];
-    let wy = omega * axis[1];
-    let wz = omega * axis[2];
-
-    for i in 0..n {
-        let b = i * 3;
-        let rx = coords_rotated[b] - center[0];
-        let ry = coords_rotated[b + 1] - center[1];
-        let rz = coords_rotated[b + 2] - center[2];
-
-        out[b] = wy * rz - wz * ry;
-        out[b + 1] = wz * rx - wx * rz;
-        out[b + 2] = wx * ry - wy * rx;
-    }
-
-    out
-}
-
-/// Compute the reference load vector `F_ref = −M_lumped ⊙ a_ref`.
-///
-/// This converts the rigid-body reference acceleration field (computed by
-/// `compute_rigid_body_acceleration_inertial`) into a nodal force vector
-/// ready to be scattered into the reduced-DOF global force vector.
-///
-/// # Arguments
-/// * `a_ref` — flat acceleration array `[ax0,ay0,az0,…]` length `n_nodes * 3`
-/// * `masses` — per-node scalar masses, length `n_nodes`
-///
-/// # Returns
-/// Flat force array `[fx0,fy0,fz0,…]` length `n_nodes * 3`, where each
-/// component is `f[i*3+j] = -masses[i] * a_ref[i*3+j]`.
-///
-/// # Notes
-/// The negative sign is critical: the load vector `F_ref` appears on the RHS
-/// as `−M·a_ref` to account for the d'Alembert inertial force in the global frame.
-pub fn compute_reference_load_vector(
-    a_ref: &[f64],
-    masses: &[f64],
-) -> Vec<f64> {
-    let n = masses.len();
-    assert_eq!(
-        a_ref.len(),
-        n * 3,
-        "a_ref must have length n_nodes * 3 (got {} for {} nodes)",
-        a_ref.len(),
-        n
-    );
-
-    let mut out = vec![0.0f64; n * 3];
-    for i in 0..n {
-        let b = i * 3;
-        let m = masses[i];
-        out[b] = -m * a_ref[b];
-        out[b + 1] = -m * a_ref[b + 1];
-        out[b + 2] = -m * a_ref[b + 2];
     }
     out
 }
@@ -633,7 +408,7 @@ pub fn build_coriolis_matrix(
 /// * `free_dofs`     — sorted free-DOF global indices (length = n_reduced_dofs)
 ///
 /// # Returns
-/// `Vec<f64>` of length `k_rows.len()` ready to pass to `update_spin_softening`.
+/// `Vec<f64>` of length `k_rows.len()` ready to pass to `update_spin_softening_and_gyroscopic`.
 #[allow(clippy::too_many_arguments)]
 pub fn build_ksp_vals(
     m_lumped_full: &[f64],
@@ -1185,16 +960,6 @@ impl OmegaProvider {
             _ => {}
         }
     }
-
-    /// Return the angular velocity at t=0 (used for initial K_SP / K_G assembly).
-    pub fn initial_omega(&self) -> f64 {
-        match self {
-            OmegaProvider::Constant { omega } => *omega,
-            OmegaProvider::Ramped { .. } => 0.0,
-            OmegaProvider::Computed { omega, .. } => *omega,
-            OmegaProvider::RampedComputed { .. } => 0.0,
-        }
-    }
 }
 
 // ── Thrust calculation ──────────────────────────────────────────────────────────
@@ -1217,40 +982,6 @@ pub fn compute_thrust(aero_forces: &[f64], axis: &[f64; 3]) -> f64 {
         fsum[2] += aero_forces[b + 2];
     }
     fsum[0] * axis[0] + fsum[1] * axis[1] + fsum[2] * axis[2]
-}
-
-// ── Moment of inertia ────────────────────────────────────────────────────────────
-
-/// Estimate the moment of inertia about the rotation axis from nodal masses
-/// and coordinates (lumped mass approximation).
-///
-/// `I = Σᵢ mᵢ · |r_⊥,i|²`
-///
-/// # Arguments
-/// * `coords` — flat node coordinates in the rotating frame, length `n_nodes * 3`
-/// * `masses` — per-node scalar masses, length `n_nodes`
-/// * `axis`   — rotation axis unit vector
-/// * `center` — rotation center
-pub fn estimate_moment_of_inertia(
-    coords: &[f64],
-    masses: &[f64],
-    axis: &[f64; 3],
-    center: &[f64; 3],
-) -> f64 {
-    let n = masses.len();
-    let mut inertia = 0.0f64;
-    for i in 0..n {
-        let b = i * 3;
-        let rx = coords[b] - center[0];
-        let ry = coords[b + 1] - center[1];
-        let rz = coords[b + 2] - center[2];
-        let rda = rx * axis[0] + ry * axis[1] + rz * axis[2];
-        let rpx = rx - rda * axis[0];
-        let rpy = ry - rda * axis[1];
-        let rpz = rz - rda * axis[2];
-        inertia += masses[i] * (rpx * rpx + rpy * rpy + rpz * rpz);
-    }
-    inertia
 }
 
 // ── Geometric stiffness K_G(u) helpers ─────────────────────────────────────────
@@ -1518,20 +1249,6 @@ mod tests {
     }
 
     #[test]
-    fn coriolis_force_z_axis() {
-        // Node velocity [1,0,0], axis Z, omega=1 → ω×v=[0,0,1]×[1,0,0]=[0*0-1*0, 1*1-0*0, 0*0-0*1]
-        // ω=[0,0,1], v=[1,0,0] → ω×v = [0*0-1*0, 1*1-0*0, 0*0-0*1] = [0,1,0]
-        // F_cor = -2*1*[0,1,0] = [0,-2,0]
-        let axis = [0.0, 0.0, 1.0];
-        let velocities = vec![1.0, 0.0, 0.0];
-        let masses = vec![1.0];
-        let f = compute_coriolis_force(&velocities, &masses, &axis, 1.0);
-        assert!(f[0].abs() < 1e-14, "fx={}", f[0]);
-        assert!((f[1] + 2.0).abs() < 1e-14, "fy={}", f[1]);
-        assert!(f[2].abs() < 1e-14, "fz={}", f[2]);
-    }
-
-    #[test]
     fn torque_single_node() {
         // Node at [1,0,0], force=[0,0,1] → r×F = [1,0,0]×[0,0,1] = [0*1-0*0, 0*0-1*1, 1*0-0*0] = [0,-1,0]
         // axis=[0,0,1] → τ_scalar = [0,-1,0]·[0,0,1] = 0
@@ -1696,143 +1413,6 @@ mod tests {
         let (w, a) = p.get(0.0);
         assert!((w - 5.0).abs() < 1e-12, "w={w}");
         assert!((a - 1.0).abs() < 1e-12, "a={a}");
-    }
-
-    // ── Inertial-frame physics tests ───────────────────────────────────────────
-
-    #[test]
-    fn rigid_body_acceleration_pure_rotation() {
-        // Pure rotation (ω≠0, α=0) → centripetal only: a = ω×(ω×r) = -ω²·r_perp (inward)
-        // Node at [1,0,0], axis Z, center origin, ω=2.0:
-        //   ω×r = (0,0,2)×(1,0,0) = (0,2,0)
-        //   ω×(ω×r) = (0,0,2)×(0,2,0) = (-4,0,0)  ← inward (-x direction)
-        let coords = vec![1.0, 0.0, 0.0];
-        let axis = [0.0, 0.0, 1.0];
-        let center = [0.0, 0.0, 0.0];
-        let omega = 2.0;
-        let alpha = 0.0;
-
-        let a_ref = compute_rigid_body_acceleration_inertial(&coords, &axis, &center, omega, alpha);
-
-        assert_eq!(a_ref.len(), 3);
-        assert!((a_ref[0] + 4.0).abs() < 1e-13, "ax={}", a_ref[0]);
-        assert!(a_ref[1].abs() < 1e-14, "ay={}", a_ref[1]);
-        assert!(a_ref[2].abs() < 1e-14, "az={}", a_ref[2]);
-    }
-
-    #[test]
-    fn rigid_body_acceleration_pure_angular_acceleration() {
-        // Pure angular acceleration (ω=0, α≠0) → tangential only: a = α×r
-        // Node at [1,0,0], axis Z, center origin, α=3.0 → a = [0,0,3]×[1,0,0] = [0,3,0]
-        let coords = vec![1.0, 0.0, 0.0];
-        let axis = [0.0, 0.0, 1.0];
-        let center = [0.0, 0.0, 0.0];
-        let omega = 0.0;
-        let alpha = 3.0;
-
-        let a_ref = compute_rigid_body_acceleration_inertial(&coords, &axis, &center, omega, alpha);
-
-        assert_eq!(a_ref.len(), 3);
-        assert!(a_ref[0].abs() < 1e-14, "ax={}", a_ref[0]);
-        assert!((a_ref[1] - 3.0).abs() < 1e-13, "ay={}", a_ref[1]);
-        assert!(a_ref[2].abs() < 1e-14, "az={}", a_ref[2]);
-    }
-
-    #[test]
-    fn rigid_body_acceleration_both_components() {
-        // Combined ω and α → tangential + centripetal
-        // Node at [1,0,0], axis Z, ω=1.0, α=2.0
-        // Tangential: α×r = [0,0,2]×[1,0,0] = [0,2,0]
-        // Centripetal: ω×(ω×r) = -ω²·r_perp = -1·[1,0,0] = [-1,0,0]  (inward)
-        // Total: [-1,2,0]
-        let coords = vec![1.0, 0.0, 0.0];
-        let axis = [0.0, 0.0, 1.0];
-        let center = [0.0, 0.0, 0.0];
-        let omega = 1.0;
-        let alpha = 2.0;
-
-        let a_ref = compute_rigid_body_acceleration_inertial(&coords, &axis, &center, omega, alpha);
-
-        assert_eq!(a_ref.len(), 3);
-        assert!((a_ref[0] + 1.0).abs() < 1e-13, "ax={}", a_ref[0]);
-        assert!((a_ref[1] - 2.0).abs() < 1e-13, "ay={}", a_ref[1]);
-        assert!(a_ref[2].abs() < 1e-14, "az={}", a_ref[2]);
-    }
-
-    #[test]
-    fn rigid_body_acceleration_zero_at_rest() {
-        // ω=0, α=0 → early return with zeros
-        let coords = vec![1.0, 0.0, 0.0, 0.0, 1.0, 0.0];
-        let axis = [0.0, 0.0, 1.0];
-        let center = [0.0, 0.0, 0.0];
-
-        let a_ref = compute_rigid_body_acceleration_inertial(&coords, &axis, &center, 0.0, 0.0);
-
-        assert_eq!(a_ref.len(), 6);
-        for v in &a_ref {
-            assert_eq!(*v, 0.0);
-        }
-    }
-
-    #[test]
-    fn rigid_body_velocity_pure_rotation() {
-        // Node at [1,0,0], axis Z, ω=2 → v = [0,0,2]×[1,0,0] = [0,2,0]
-        let coords = vec![1.0, 0.0, 0.0];
-        let axis = [0.0, 0.0, 1.0];
-        let center = [0.0, 0.0, 0.0];
-
-        let v_ref = compute_rigid_body_velocity_inertial(&coords, &axis, &center, 2.0);
-
-        assert_eq!(v_ref.len(), 3);
-        assert!(v_ref[0].abs() < 1e-14, "vx={}", v_ref[0]);
-        assert!((v_ref[1] - 2.0).abs() < 1e-13, "vy={}", v_ref[1]);
-        assert!(v_ref[2].abs() < 1e-14, "vz={}", v_ref[2]);
-    }
-
-    #[test]
-    fn rigid_body_velocity_zero_at_rest() {
-        let coords = vec![1.0, 0.0, 0.0, 0.0, 1.0, 0.0];
-        let axis = [0.0, 0.0, 1.0];
-        let center = [0.0, 0.0, 0.0];
-
-        let v_ref = compute_rigid_body_velocity_inertial(&coords, &axis, &center, 0.0);
-
-        assert_eq!(v_ref.len(), 6);
-        for v in &v_ref {
-            assert_eq!(*v, 0.0);
-        }
-    }
-
-    #[test]
-    fn reference_load_vector_single_node() {
-        // F_ref = -M·a_ref for a_ref=[2,3,4], m=5 → F=[-10,-15,-20]
-        let a_ref = vec![2.0, 3.0, 4.0];
-        let masses = vec![5.0];
-
-        let f_ref = compute_reference_load_vector(&a_ref, &masses);
-
-        assert_eq!(f_ref.len(), 3);
-        assert!((f_ref[0] + 10.0).abs() < 1e-13, "fx={}", f_ref[0]);
-        assert!((f_ref[1] + 15.0).abs() < 1e-13, "fy={}", f_ref[1]);
-        assert!((f_ref[2] + 20.0).abs() < 1e-13, "fz={}", f_ref[2]);
-    }
-
-    #[test]
-    fn reference_load_vector_multi_node() {
-        // Two nodes: a_ref=[1,0,0, 0,2,0], masses=[3,4]
-        // F_ref = [-3,0,0, 0,-8,0]
-        let a_ref = vec![1.0, 0.0, 0.0, 0.0, 2.0, 0.0];
-        let masses = vec![3.0, 4.0];
-
-        let f_ref = compute_reference_load_vector(&a_ref, &masses);
-
-        assert_eq!(f_ref.len(), 6);
-        assert!((f_ref[0] + 3.0).abs() < 1e-13, "fx0={}", f_ref[0]);
-        assert!(f_ref[1].abs() < 1e-14, "fy0={}", f_ref[1]);
-        assert!(f_ref[2].abs() < 1e-14, "fz0={}", f_ref[2]);
-        assert!(f_ref[3].abs() < 1e-14, "fx1={}", f_ref[3]);
-        assert!((f_ref[4] + 8.0).abs() < 1e-13, "fy1={}", f_ref[4]);
-        assert!(f_ref[5].abs() < 1e-14, "fz1={}", f_ref[5]);
     }
 
     #[test]
@@ -2172,7 +1752,6 @@ mod tests_spin_softening {
             "K_SP for Z DOF (along rotation axis) must be zero"
         );
         // X DOF (index 0) is perpendicular to Z → K_SP = -ω²·m·(1 - nz²) = -100·1·1 = -100.
-        let expected_x = -omega * omega * m_lumped[0] * (1.0 - axis[2] * axis[2]);
         let expected_x_actual = -omega * omega * 1.0 * (1.0 - 0.0 * 0.0); // = -100
         // Note: m_lumped[0] = 1.0 applies to DOF 0. For Z axis, projector[0][0] = 1 - nz²·0 = 1.
         // Actually projector = I - n̂⊗n̂ = I - [0,0,1]⊗[0,0,1]; P[0][0] = 1 - 0 = 1.

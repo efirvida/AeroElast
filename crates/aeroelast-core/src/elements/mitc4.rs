@@ -54,9 +54,8 @@
 //   six degrees of freedom at each node - the MITC4/D and MITC4+/D elements",
 //   Computers and Structures 308:107622.
 
-use nalgebra::{DMatrix, DVector, Matrix2, Matrix3, SMatrix, SVector, Vector2, Vector3, Vector4};
+use nalgebra::{Matrix2, Matrix3, SMatrix, SVector, Vector2, Vector3, Vector4};
 
-use crate::elements::corotational_utils;
 use crate::materials::ShellConstitutive;
 
 /// 24×24 element matrix (4 nodes × 6 DOF/node).
@@ -2920,6 +2919,9 @@ pub fn n_gamma_kt_global(pre: &Mitc4Precomputed, u_global: &Vec24) -> Mat24 {
 
 /// Mid-surface area of the element: `sum_g w_g ||g_r x g_s||` under the 2x2
 /// rule of Ko, Lee & Bathe (2017), C&S 182:404-418, p. 410.
+///
+/// Only the tests use it (the mass-matrix checks): production code never needs the area.
+#[cfg(test)]
 fn element_area(pre: &Mitc4Precomputed) -> f64 {
     (0..N_GAUSS)
         .map(|g| surface_measure(pre, GAUSS_XI[g], GAUSS_ETA[g]) * GAUSS_W[g])
@@ -5128,20 +5130,6 @@ mod tests {
                 k += (bg.transpose() * pre.cs_uncorrected * bg) * (GAUSS_W[gi] * sqrt_g);
             }
             k
-        }
-
-        fn drill_block(pre: &Mitc4Precomputed, g: &Geom) -> Mat24 {
-            let cm = &pre.constitutive.cm;
-            let mut m = Mat24::zeros();
-            for gi in 0..4 {
-                let (r, s) = (GAUSS_XI[gi], GAUSS_ETA[gi]);
-                let gr = g.x_r + s * g.x_d;
-                let gs = g.x_s + r * g.x_d;
-                let sqrt_g = gr.cross(&gs).norm();
-                let bmd = drill::b_md_reference(pre, r, s);
-                m += (bmd.transpose() * cm * bmd) * (GAUSS_W[gi] * sqrt_g);
-            }
-            m
         }
 
         /// The full independent reference stiffness (local, 24x24).
@@ -10225,17 +10213,6 @@ mod tests {
 
 
 
-
-    /// Largest absolute entry of an 11x24 operator (diagnostic helper).
-    fn bl_matrix_max(b: &SMatrix<f64, 11, 24>) -> f64 {
-        let mut m = 0.0f64;
-        for a in 0..11 {
-            for j in 0..24 {
-                m = m.max(b[(a, j)].abs());
-            }
-        }
-        m
-    }
 
 
 

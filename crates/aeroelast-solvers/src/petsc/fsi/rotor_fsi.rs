@@ -104,10 +104,10 @@ pub struct RotorFsiConfig {
     pub kt_coro_update_freq: u32,
     /// Enable spin-softening K_SP diagonal update.
     pub include_ksp: bool,
-    /// Rebuild K_SP when |Δω| exceeds this threshold [rad/s].
-    /// Kept for schema backward-compatibility; no longer used as the rebuild
-    /// criterion — the relative predicate `omega_changed_significantly` is used
-    /// instead, with `omega_rebuild_rel_high` / `omega_rebuild_rel_low`.
+    /// Absolute ω floor [rad/s] of the K_G / K_SP rebuild predicate: its square seeds
+    /// the near-zero guard (`eps`) of `omega_changed_significantly`. It is not the
+    /// rebuild criterion itself — that is the relative test with
+    /// `omega_rebuild_rel_high` / `omega_rebuild_rel_low`.
     pub ksp_omega_threshold: f64,
     /// Relative |Δ(ω²)|/ω² threshold to trigger a K_G or K_SP rebuild.
     /// Applied to both matrices (both ∝ ω²). Default: `0.005` (0.5%).
@@ -127,10 +127,6 @@ pub struct RotorFsiConfig {
     /// rebuild exceeds this value, the next converged window will reassemble
     /// `K_G` with deformed coords. Default `0.01` (1%).
     pub kg_deflection_rebuild_rel_high: f64,
-    /// Low-band relative threshold for the K_G deflection-driven rebuild
-    /// trigger. Reserved for the hysteresis predicate; not consulted by the
-    /// simple drift check. Default `0.005` (0.5%).
-    pub kg_deflection_rebuild_rel_low: f64,
 
     // ── DOF layout ────────────────────────────────────────────────────────────
     /// DOFs per FEM node (typically 6 for shells).
@@ -362,7 +358,6 @@ impl RotorFsiSolver {
         let axis = config.rotation_axis;
         let center = config.rotation_center;
         let transforms = RotorTransforms::new(axis, center);
-        let initial_omega = omega_provider.initial_omega();
         let n_inertial = all_node_masses.len() * 3;
         let n_red_dofs = stepper.n_dofs();
 
@@ -769,9 +764,8 @@ impl RotorFsiSolver {
             // The corotational solver operates in the rotating frame:
             // - `all_node_coords` are the reference geometry X0 in the rotating frame (never changes)
             // - `u_full` is the displacement vector in the rotating frame
-            // Both are already consistent — do NOT rotate all_node_coords to inertial before this call.
-            // (Contrast with the inertial solver, which consistently uses coords_rotated = R(θ)·X0
-            // because its u_full is also expressed in the global/inertial frame.)
+            // Both are already consistent — do NOT rotate all_node_coords to the inertial frame
+            // before this call.
             let (_, _, vals) = asm.assemble_kt_corotational(&u_full);
             vals
         };
@@ -828,7 +822,7 @@ impl RotorFsiSolver {
 
         // Rotor angle θ next to ω on the same mesh (D4): published only when the preCICE
         // configuration declares the data, so configs of partners that do not need it
-        // (OpenFOAM today, the inertial solver) keep loading.
+        // (OpenFOAM today) keep loading.
         let theta_data: Option<&str> = match (&self.config.omega_mesh_name, &omega_vertex_ids) {
             (Some(mesh), Some(_))
                 if participant.get_data_dimensions(mesh, THETA_DATA_NAME).is_ok() =>
@@ -1283,11 +1277,6 @@ impl RotorFsiSolver {
         self.stepper.n_dofs()
     }
 
-    /// Number of interface nodes registered with the coupling mesh.
-    pub fn n_interface_nodes(&self) -> usize {
-        self.interface_coords_global.len() / self.mesh_dims.max(1)
-    }
-
     /// Current cumulative rotation angle θ [rad].
     pub fn theta(&self) -> f64 {
         self.theta.committed()
@@ -1330,7 +1319,6 @@ mod tests {
             omega_rebuild_rel_low: 0.003,
             kg_use_deformed_coords: false,
             kg_deflection_rebuild_rel_high: 0.01,
-            kg_deflection_rebuild_rel_low: 0.005,
             dofs_per_node: 6,
             fluid_density: 1.225,
             flow_velocity: 10.0,

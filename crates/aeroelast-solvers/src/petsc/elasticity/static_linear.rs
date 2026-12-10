@@ -64,8 +64,7 @@ pub struct LinearStaticResult {
 /// # Notes
 /// * Dirichlet BCs must already be applied to `k` and `f` by the caller.
 /// * Uses PETSC_COMM_SELF — single-process sequential solve.
-///   For MPI, replace `petsc_comm_self()` with `petsc_comm_world()` and
-///   ensure K is assembled as MPIAIJ.
+///   For MPI, switch to a world communicator and ensure K is assembled as MPIAIJ.
 pub fn linear_static_solve(
     k: &PetscMat,
     f: &PetscVec,
@@ -147,7 +146,7 @@ pub fn linear_static_solve(
             )?;
             check(ffi::KSPSetFromOptions(ksp.as_raw()), "KSPSetFromOptions(gmres)")?;
 
-            let mut u2 = create_vec(n_dof)?;
+            let u2 = create_vec(n_dof)?;
             check(
                 ffi::KSPSolve(ksp.as_raw(), f.as_raw(), u2.as_raw()),
                 "KSPSolve(gmres)",

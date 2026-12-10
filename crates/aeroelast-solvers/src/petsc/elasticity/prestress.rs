@@ -114,17 +114,6 @@ impl CentrifugalPrestress {
         })
     }
 
-    /// Re-read the linear `K` from `asm` (its coordinates changed, e.g. the
-    /// inertial solver's `X_rotated(theta)`); refactorizes on the next solve.
-    pub fn refresh_operator(&mut self, asm: &MeshAssembler) -> Result<(), PetscError> {
-        assert_eq!(asm.dofs_count, self.n_full, "assembler DOF count changed");
-        let k_red = reduced_k(asm, &self.free_dofs)?;
-        let ksp = create_ksp(&k_red)?;
-        self.ksp = ksp;
-        self._k_red = k_red;
-        Ok(())
-    }
-
     /// Static prestress displacement `K u = f_cf` (full DOF vector, zero on
     /// the constrained DOFs).  `mass_per_area` is `asm.mass_per_area_per_elem()`.
     pub fn displacement(
@@ -311,26 +300,5 @@ mod tests {
             .enumerate()
             .flat_map(|(i, p)| (0..3).map(move |d| p[d] + u[6 * i + d]))
             .collect()
-    }
-
-    #[test]
-    fn refresh_operator_tracks_new_coordinates() {
-        let (mut asm, free) = hub_plate(2, 1, 1.0);
-        let mut cp = CentrifugalPrestress::new(&asm, &free).unwrap();
-        let u_a = cp.displacement(&asm, 5.0, AXIS, CENTER).unwrap();
-        // Stretch the mesh 2x in x; the operator must be refreshed to stay consistent.
-        let stretched: Vec<f64> = asm
-            .topology
-            .node_coords
-            .chunks(3)
-            .flat_map(|p| [2.0 * p[0], p[1], p[2]])
-            .collect();
-        asm.update_node_coordinates(&stretched);
-        cp.refresh_operator(&asm).unwrap();
-        let fresh = CentrifugalPrestress::new(&asm, &free).unwrap();
-        let u_b = cp.displacement(&asm, 5.0, AXIS, CENTER).unwrap();
-        let u_c = fresh.displacement(&asm, 5.0, AXIS, CENTER).unwrap();
-        assert_eq!(u_b, u_c);
-        assert_ne!(u_a, u_b);
     }
 }
