@@ -71,7 +71,7 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
   K + K_G + K_SP before / after (negative eigenvalues, the stress field the rebuild used), root cause; no production fix without the user
 - T22 | S5 S6 | worker | done (L74): N30 stable; N20-N30 inside the S6 band for means, deltas, tip flap/edge, production twist 0.6 and 0.95 R; outside for production twist 0.8 R and every rigid-slab twist | settled-case mesh band: the T20 N20 run settings (WF=false, CONE=true, web_min 0.001, structural velocity on, 60 s) at N30 on a snapshot taken after 3c1ac252; stability, last-vs-previous revolution drift, means; N20-N30 band per S6 once it finishes
 - T23 | S5 | worker | done (L65): no L32 verdict changes; integral means PASS, flex-rigid deltas, tip flap/edge and twist RED | read the settled N20 run 11778983 with the T5f report tools: twist at r/R 0.6/0.8/0.95 (production and rigid-slab reads), tip flap/edge by the axis read, and a rigid twin re-measured on the same merged N20 mesh for the flexible-minus-rigid deltas; verdict per quantity against the L32 references, side by side with T5f
-- T24 | S5 S9 | worker + parent | measured (L69): means +0.33 / +0.47 %, flex-rigid deltas +0.32 / +0.42 pp, twist +1 to +2 %; early divergence from window 11 unexplained; T21 decision still the user's | two-way cost of kg_use_deformed_coords: the T23 case (merged N20, structural velocity on, 60 s) with KGU=false, same quantities as T23, against run 11778983 (KGU=true); input to the T21 decision, no default change before the user decides
+- T24 | S5 S9 | worker + parent | measured (L69): means +0.33 / +0.47 %, flex-rigid deltas +0.32 / +0.42 pp, twist +1 to +2 %; early divergence from window 11 unexplained; T21 decision still the user's; user L75 chose (C) measure more: tight-limit replicates running | two-way cost of kg_use_deformed_coords: the T23 case (merged N20, structural velocity on, 60 s) with KGU=false, same quantities as T23, against run 11778983 (KGU=true); input to the T21 decision, no default change before the user decides
 - S10 (user L67, verbatim): "me da igul lo unico que me importa es que sea fisicmente consistente" — with bem.structural_velocity on, a run whose structure moves while the Velocity it reads is identically zero (nobody writes it) must not finish as if the structural velocity were in the inflow.
 - T25 | S10 | worker | done (L68) | guard in the BEM participant: bem.structural_velocity on, displacement read changing between converged windows, Velocity read identically zero -> stop with an error naming the three places (solid send_velocity_to_precice, fluid key, preCICE Velocity); RED-first, no effect on a run where Velocity is written or the key is false
 
@@ -1081,3 +1081,14 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
   not agreement). Caveats: one run per mesh, key-true scatter of L73 (measured on tip Y only, about 1e-3, persistence to 60 s
   unknown); no in-band margin is closer to the limit than that scatter. Twist at 0.8 R is not mesh-converged in either read and
   is not a validation datum at either mesh.
+- L75 (2026-12-10) Parent offered the K_G(u) key decision (T21/T24): (A) reference coordinates as the L5 default, (B) keep deformed
+  coordinates and declare the +-1e-3 scatter, (C) measure more first. User chose "C: medir más antes de decidir". Parent submitted
+  the L73 proposed measurement with scripts/slurm/l5_t24_tight.sbatch (copy of scripts/slurm/l5_t20_run.sbatch at HEAD
+  eea8be6d; the only change: CONVLIM env replaces limit="1e-4" of both relative-convergence-measure lines, checked by chk 2; DRY run
+  showed exactly those two XML lines change). T22 snapshot $SCRATCH/tmp/l5_t22/snap, N20, WF false, CONE true, SV true, MAXT 5,
+  run dirs $SCRATCH/l5_twoway/t24diag/: 1e-6 key true 11780166, 11780167; 1e-6 key false 11780168; and two more key-false 1e-4
+  repeats for the floor (L73 rests on two) 11780169, 11780170. Read per the L73 verdicts (logs/l5_twoway/t24/divergence.md:113-120)
+  against 11779467 over windows 301-400. Also: the CalculiX run of this morning was ccx_modal_gap 11779879 (check.sh full --only
+  test_blade_modal_gap_converges_with_mesh, post-merge check, not an L5 measurement): OUT_OF_MEMORY at 54 min in the es 0.12 deck
+  with --ntasks=8 (MaxRSS 56.9 GB); the L-S80 pass (11757686) used --ntasks=16 (MaxRSS 92 GB). Resubmitted with --ntasks=16,
+  OMP_NUM_THREADS=1 as 11780113.
