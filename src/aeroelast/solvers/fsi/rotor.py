@@ -2138,7 +2138,6 @@ class LinearDynamicFSIRotorCorotationalSolver(LinearDynamicFSISolver):
                     self._checkpoint_manager is not None
                     and self._checkpoint_manager.should_write(t)
                 )
-                or bool(getattr(self, "_probe_node_ids", []))
             )
             stress_fields = self._compute_stress_fields(u_full) if _needs_stress else {}
 
@@ -2335,13 +2334,6 @@ class LinearDynamicFSIRotorCorotationalSolver(LinearDynamicFSISolver):
                 a_full=a_full,
                 stress_fields=force_fields,
                 applied_force_mag=force_mag,
-            )
-            self._log_probe_data(
-                t=t,
-                time_step=time_step,
-                u_full=u_full,
-                v_full=v_full,
-                stress_fields=force_fields,
             )
             checkpoint_kwargs = {
                 "theta": theta,

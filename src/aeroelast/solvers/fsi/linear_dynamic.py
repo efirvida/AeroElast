@@ -136,9 +136,6 @@ class LinearDynamicFSISolver(LinearDynamicSolver):
 
         _fmax = self.solver_params.get("force_max_magnitude", None)
         self._force_max_magnitude: Optional[float] = float(_fmax) if _fmax is not None else None
-        # --- Probe monitoring ---
-        self._probe_node_ids: list[int] = []
-        self._probe_file: Optional[str] = None
 
     # =========================================================================
     # Matrix Assembly Helpers
@@ -286,13 +283,6 @@ class LinearDynamicFSISolver(LinearDynamicSolver):
                 a_full=a_full,
                 stress_fields=force_fields,
                 applied_force_mag=force_mag,
-            )
-            self._log_probe_data(
-                t=t,
-                time_step=time_step,
-                u_full=u_full,
-                v_full=v_full,
-                stress_fields=force_fields,
             )
             self._handle_checkpoint(
                 t=t,
@@ -577,7 +567,7 @@ class LinearDynamicFSISolver(LinearDynamicSolver):
         return out
 
     # =========================================================================
-    # CSV Report & Probes
+    # CSV Report
     # =========================================================================
 
     def _log_structural_report(
@@ -679,69 +669,6 @@ class LinearDynamicFSISolver(LinearDynamicSolver):
                 )
         except Exception as e:
             _console.print(f"  [yellow]⚠ Failed to write structural report: {e}[/yellow]")
-
-    def _log_probe_data(
-        self,
-        t: float,
-        time_step: int,
-        u_full: np.ndarray,
-        v_full: np.ndarray,
-        stress_fields: Dict[str, np.ndarray],
-    ) -> None:
-        """Append probe data for all monitored nodes to ``probes.csv``.
-
-        One row per time step.  For each probe node: displacement (3),
-        velocity magnitude, von Mises TOP.
-        """
-        if not self._probe_node_ids or not self._is_primary_rank():
-            return
-
-        nodes = self.domain.nodes
-        n_nodes = len(nodes)
-        dofs_per_node = u_full.size // n_nodes
-        u_mat = u_full.reshape(n_nodes, dofs_per_node)
-        v_mat = v_full.reshape(n_nodes, dofs_per_node)
-
-        vm_top = stress_fields.get("TOP_von_mises")
-
-        csv_path = self._probe_file
-        write_header = not Path(csv_path).exists()
-
-        try:
-            with open(csv_path, "a") as f:
-                if write_header:
-                    cols = ["Time [s]", "TimeStep"]
-                    for i, nid in enumerate(self._probe_node_ids):
-                        nd = nodes[nid]
-                        tag = f"P{i}(n{nd.id})"
-                        cols.extend(
-                            [
-                                f"{tag} Ux [m]",
-                                f"{tag} Uy [m]",
-                                f"{tag} Uz [m]",
-                                f"{tag} |V| [m/s]",
-                                f"{tag} VonMises TOP [Pa]",
-                            ]
-                        )
-                    f.write(",".join(cols) + "\n")
-
-                parts = [f"{t:.6f}", str(time_step)]
-                for nid in self._probe_node_ids:
-                    ux, uy, uz = float(u_mat[nid, 0]), float(u_mat[nid, 1]), float(u_mat[nid, 2])
-                    vmag = float(np.linalg.norm(v_mat[nid, :3]))
-                    vm = float(vm_top[nid]) if vm_top is not None else 0.0
-                    parts.extend(
-                        [
-                            f"{ux:.6e}",
-                            f"{uy:.6e}",
-                            f"{uz:.6e}",
-                            f"{vmag:.6e}",
-                            f"{vm:.6e}",
-                        ]
-                    )
-                f.write(",".join(parts) + "\n")
-        except Exception as e:
-            _console.print(f"  [yellow]⚠ Failed to write probe data: {e}[/yellow]")
 
     def solve(self):
         """Perform dynamic analysis using improved Newmark-β method."""

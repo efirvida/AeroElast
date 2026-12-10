@@ -98,7 +98,7 @@ pub struct FsiConfig {
 /// Final structural state returned by the FSI coupling loop.
 ///
 /// Only the **last converged** displacement, velocity, and acceleration are
-/// retained in memory.  Per-step output (VTK, probes, checkpoints) is handled
+/// retained in memory.  Per-step output (VTK, checkpoints) is handled
 /// entirely by the step callback — accumulating a full history here would cost
 /// O(n_steps × n_dofs) RAM, which is prohibitive for long HPC runs.
 ///

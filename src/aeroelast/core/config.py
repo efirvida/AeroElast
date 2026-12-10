@@ -251,6 +251,15 @@ REMOVED_SOLVER_TYPES: Dict[str, str] = {
 # `solver.rotor` keys that only the removed inertial rotor solver read, refused at config load for every solver type.
 REMOVED_ROTOR_KEYS: Tuple[str, ...] = ("precice_displacement_mode",)
 
+# `solver` keys that were removed, same mechanism: the value completes "solver.<key> ...".
+REMOVED_SOLVER_KEYS: Dict[str, str] = {
+    "probes": (
+        "was removed because it had no effect (nothing has filled its node list since 2026-04-28) "
+        "and must be deleted from the yaml; to record a point of the solid over time use a <watch-point> of the "
+        "participant in the preCICE config"
+    ),
+}
+
 
 def reject_removed_solver_type(solver_type: Any) -> None:
     """Raise ValueError when ``solver_type`` names a solver that no longer exists."""
@@ -266,6 +275,13 @@ def reject_removed_rotor_keys(rotor_data: Dict[str, Any]) -> None:
                 f"solver.rotor.{key} belonged to the removed inertial rotor solver and must be deleted "
                 f"from the yaml"
             )
+
+
+def reject_removed_solver_keys(solver_data: Dict[str, Any]) -> None:
+    """Raise ValueError naming the first ``solver`` key that was removed, with the reason it went."""
+    for key, reason in REMOVED_SOLVER_KEYS.items():
+        if key in solver_data:
+            raise ValueError(f"solver.{key} {reason}")
 
 
 class MeshGeneratorType(str, Enum):
@@ -1169,6 +1185,8 @@ class FSISimulationConfig:
 
         # Parse solver configuration
         solver_data = data.get("solver", {})
+        reject_removed_solver_type(solver_data.get("type"))
+        reject_removed_solver_keys(solver_data)
         newmark_data = solver_data.get("newmark", {})
         damping_data = solver_data.get("damping", {})
 
