@@ -34,7 +34,6 @@ src/aeroelast/
     fsi/
       linear_dynamic.py              # LinearDynamicFSISolver (preCICE base)
       rotor.py                       # LinearDynamicFSIRotorCorotationalSolver
-      rotor_inertial.py              # LinearDynamicFSIRotorInertialSolver (IN DEVELOPMENT)
       corotational.py                # OmegaProviders, InertialForcesCalculator, CoordinateTransforms
       runner.py                      # FSIRunner — YAML-to-simulation executor
       base.py                        # Adapter, ForceClipper, SolverState
@@ -69,8 +68,7 @@ Solver (ABC)
 ├── LinearDynamicSolver (Newmark-β trapezoidal)
 ├── ModalSolver (SLEPc)
 └── LinearDynamicFSISolver (preCICE)
-    ├── LinearDynamicFSIRotorCorotationalSolver  # production rotor solver
-    └── LinearDynamicFSIRotorInertialSolver       # in development
+    └── LinearDynamicFSIRotorCorotationalSolver  # production rotor solver (the only one)
 ```
 
 The corotational solver is production. See [docs/teoria_formulacion_fsi_rotor.md](../docs/teoria_formulacion_fsi_rotor.md) for the theoretical derivation.
@@ -232,5 +230,4 @@ This project uses SDD for substantial changes. The `.github/agents/`, `.github/s
 ### Documentation Index
 Key docs under `docs/` for context before touching solvers:
 - [teoria_formulacion_fsi_rotor.md](../docs/teoria_formulacion_fsi_rotor.md) — full theoretical derivation of the corotational FSI rotor
-- [rotor_inertial_solver_design.md](../docs/rotor_inertial_solver_design.md) — design doc for the in-development inertial solver
 - [improvement_plan_mitc4_vs_s4r.md](../docs/improvement_plan_mitc4_vs_s4r.md) — MITC4 vs S4R composite shell roadmap

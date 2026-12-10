@@ -316,8 +316,7 @@ pub struct ReducedSystem {
 
 /// Reduce K and M to the free DOFs and build the stepper's lumped mass and
 /// Rayleigh damping.  One implementation for `run_fsi_solver`,
-/// `run_stress_stiffened_fsi_solver`, `run_rotor_fsi_solver`,
-/// `run_inertial_rotor_fsi_solver` and `run_newmark_reduced_response`.
+/// `run_stress_stiffened_fsi_solver`, `run_rotor_fsi_solver` and `run_newmark_reduced_response`.
 #[allow(clippy::too_many_arguments)]
 pub fn reduce_system(
     k_rows: &[i32],

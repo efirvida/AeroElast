@@ -35,7 +35,6 @@ cases:
     description: "Aligned inflow (no yaw) — steady uniform, rated condition"
     fluid_yaml: frontiersin_2025_yaw/fluid_yaw_0.yaml
     solid_corotational_yaml: frontiersin_2025_yaw/solid_corotational_yaw_0.yaml
-    solid_inertial_yaml: frontiersin_2025_yaw/solid_inertial_yaw_0.yaml
     # Same nominal conditions (U=10.59 m/s, Ω=7.55 rpm, yaw=0°) are used in:
     # [R11] Zhou et al. (2025) doi:10.1016/j.energy.2025.138488 — Table 4 tip deflections:
     #   flapwise 13.86 m, edgewise −1.22 m, torsional −3.60 deg (their "Present" model)
@@ -46,28 +45,24 @@ cases:
     description: "10 deg yaw misalignment"
     fluid_yaml: frontiersin_2025_yaw/fluid_yaw_10.yaml
     solid_corotational_yaml: frontiersin_2025_yaw/solid_corotational_yaw_10.yaml
-    solid_inertial_yaml: frontiersin_2025_yaw/solid_inertial_yaw_10.yaml
 
   - yaw_deg: 20
     label: "yaw_20"
     description: "20 deg yaw misalignment (main analysis case in article Section 3.2)"
     fluid_yaml: frontiersin_2025_yaw/fluid_yaw_20.yaml
     solid_corotational_yaml: frontiersin_2025_yaw/solid_corotational_yaw_20.yaml
-    solid_inertial_yaml: frontiersin_2025_yaw/solid_inertial_yaw_20.yaml
 
   - yaw_deg: 30
     label: "yaw_30"
     description: "30 deg yaw misalignment (Section 3.4 yaw sweep)"
     fluid_yaml: frontiersin_2025_yaw/fluid_yaw_30.yaml
     solid_corotational_yaml: frontiersin_2025_yaw/solid_corotational_yaw_30.yaml
-    solid_inertial_yaml: frontiersin_2025_yaw/solid_inertial_yaw_30.yaml
 
   - yaw_deg: 40
     label: "yaw_40"
     description: "40 deg yaw misalignment (Section 3.4 yaw sweep)"
     fluid_yaml: frontiersin_2025_yaw/fluid_yaw_40.yaml
     solid_corotational_yaml: frontiersin_2025_yaw/solid_corotational_yaw_40.yaml
-    solid_inertial_yaml: frontiersin_2025_yaw/solid_inertial_yaw_40.yaml
 
 article_findings:
   - "Flexible blade flapwise tip deflection reaches ~15 m at yaw=20 deg (Figure 11)"

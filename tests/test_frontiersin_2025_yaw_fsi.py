@@ -98,7 +98,9 @@ def _load_results_by_solver_and_yaw() -> tuple[Path, dict[tuple[str, int], dict[
     agg: dict[tuple[str, int], dict[str, float]] = {}
     for row in rows:
         raw_solver = str(row["solver"]).strip().lower()
-        solver = "inertial" if "inert" in raw_solver else "corotational"
+        if "inert" in raw_solver:
+            continue  # rows of the removed inertial solver (2026-12-09) are not evidence of anything here
+        solver = "corotational"
         yaw = int(float(row["yaw_deg"]))
         flap = abs(float(row["tip_flapwise_m"]))
         edge = abs(float(row["tip_edgewise_m"]))
@@ -135,7 +137,6 @@ def test_frontiersin_2025_all_yaml_files_present():
         for stem in (
             f"fluid_yaw_{yaw}",
             f"solid_corotational_yaw_{yaw}",
-            f"solid_inertial_yaw_{yaw}",
         ):
             p = CASES_DIR / f"{stem}.yaml"
             if not p.exists():
@@ -211,58 +212,33 @@ def test_frontiersin_2025_solid_corotational_yaml_parameters(yaw):
 
 
 @pytest.mark.parametrize("yaw", YAW_ANGLES)
-def test_frontiersin_2025_solid_inertial_yaml_parameters(yaw):
-    path = CASES_DIR / f"solid_inertial_yaw_{yaw}.yaml"
-    cfg = _load_yaml(path)
-    rotor = cfg["solver"]["rotor"]
-
-    assert cfg["solver"]["type"] == "LinearDynamicFSIRotorInertial", (
-        f"solid_inertial_yaw_{yaw}: wrong solver type"
-    )
-    assert abs(rotor["omega"] - RATED_OMEGA_RADS) < 1e-4, f"solid_inertial_yaw_{yaw}: wrong omega"
-    assert rotor["omega_ramp_time"] == 0, (
-        f"solid_inertial_yaw_{yaw}: omega_ramp_time must be 0 (fixed omega)"
-    )
-    assert abs(cfg["performance"]["flow_velocity"] - RATED_WIND_SPEED_MPS) < 1e-6, (
-        f"solid_inertial_yaw_{yaw}: wrong flow_velocity"
-    )
-
-
-@pytest.mark.parametrize("yaw", YAW_ANGLES)
 def test_frontiersin_2025_output_folders_are_unique(yaw):
-    """Each solver variant must write to a distinct output sub-directory.
+    """The solid and the fluid participant must write to distinct output sub-directories.
 
     NOTE: yaw-case isolation is achieved via CWD (each case runs from its own
     yaw_N/ working directory), NOT by embedding the yaw angle in the folder
     name. The folder names are solver-type identifiers only.
     """
     corot = _load_yaml(CASES_DIR / f"solid_corotational_yaw_{yaw}.yaml")
-    inert = _load_yaml(CASES_DIR / f"solid_inertial_yaw_{yaw}.yaml")
     fluid = _load_yaml(CASES_DIR / f"fluid_yaw_{yaw}.yaml")
 
     folders = {
         "corotational": corot["output"]["folder"],
-        "inertial": inert["output"]["folder"],
         "fluid": fluid["output"]["folder"],
     }
     unique = set(folders.values())
-    assert len(unique) == 3, f"yaw={yaw}: output folders must all be distinct, got {folders}"
+    assert len(unique) == 2, f"yaw={yaw}: output folders must all be distinct, got {folders}"
 
 
-def test_frontiersin_2025_dual_solver_omega_consistency():
-    """Corotational and inertial YAMLs for the same yaw angle must use the same omega."""
+def test_frontiersin_2025_solid_fluid_omega_consistency():
+    """The corotational solid YAML and the fluid YAML for the same yaw angle must use the same omega."""
     for yaw in YAW_ANGLES:
         corot = _load_yaml(CASES_DIR / f"solid_corotational_yaw_{yaw}.yaml")
-        inert = _load_yaml(CASES_DIR / f"solid_inertial_yaw_{yaw}.yaml")
         fluid = _load_yaml(CASES_DIR / f"fluid_yaw_{yaw}.yaml")
 
         omega_corot = corot["solver"]["rotor"]["omega"]
-        omega_inert = inert["solver"]["rotor"]["omega"]
         omega_fluid = fluid["bem"]["omega"]["initial"]
 
-        assert abs(omega_corot - omega_inert) < 1e-10, (
-            f"yaw={yaw}: corotational and inertial omega differ: {omega_corot} vs {omega_inert}"
-        )
         assert abs(omega_corot - omega_fluid) < 1e-4, (
             f"yaw={yaw}: solid and fluid omega differ: {omega_corot} vs {omega_fluid}"
         )
@@ -300,7 +276,7 @@ def test_frontiersin_2025_simulation_flapwise_within_reference(reference_rows):
         edge_ref = float(row["edgewise_ref_m"])
         edge_tol = float(row["edgewise_tol_m"])
 
-        for solver in ("corotational", "inertial"):
+        for solver in ("corotational",):
             key = (solver, yaw)
             assert key in results, f"Missing result for solver={solver}, yaw={yaw} in {csv_path}"
             flap_val = results[key]["flapwise"]
@@ -320,7 +296,7 @@ def test_frontiersin_2025_simulation_flapwise_decreases_with_yaw():
     """Mean flapwise tip deflection should decrease monotonically with yaw (article Fig 16a)."""
     _, results = _load_results_by_solver_and_yaw()
 
-    for solver in ("corotational", "inertial"):
+    for solver in ("corotational",):
         sorted_yaws = sorted(yaw for (s, yaw) in results if s == solver)
         for i in range(len(sorted_yaws) - 1):
             y0, y1 = sorted_yaws[i], sorted_yaws[i + 1]
@@ -336,7 +312,7 @@ def test_frontiersin_2025_yaw20_flapwise_order_of_magnitude():
     """At yaw=20 deg, article reports ~15 m flapwise (LL-FVW). BEM should be in same order."""
     _, results = _load_results_by_solver_and_yaw()
 
-    for solver in ("corotational", "inertial"):
+    for solver in ("corotational",):
         key = (solver, 20)
         if key not in results:
             pytest.skip(f"No results for {solver}, yaw=20")
@@ -356,40 +332,13 @@ def test_frontiersin_2025_yaw20_flapwise_order_of_magnitude():
 
 
 @pytest.mark.parametrize("yaw", YAW_ANGLES)
-def test_frontiersin_2025_damping_consistency(yaw):
-    """Both solver variants must use the same structural damping ratio.
-
-    Using different zeta would contaminate the corotational-vs-inertial comparison
-    since both represent the same physical blade.
-    """
-    corot = _load_yaml(CASES_DIR / f"solid_corotational_yaw_{yaw}.yaml")
-    inert = _load_yaml(CASES_DIR / f"solid_inertial_yaw_{yaw}.yaml")
-
-    zeta_corot = corot["solver"]["damping"]["zeta"]
-    zeta_inert = inert["solver"]["damping"]["zeta"]
-    assert zeta_corot == zeta_inert, (
-        f"yaw={yaw}: damping zeta mismatch — corotational={zeta_corot}, inertial={zeta_inert}. "
-        "Both solvers must use the same structural damping for a valid comparison."
-    )
-    mode_i_corot = corot["solver"]["damping"]["mode_i"]
-    mode_j_corot = corot["solver"]["damping"]["mode_j"]
-    mode_i_inert = inert["solver"]["damping"]["mode_i"]
-    mode_j_inert = inert["solver"]["damping"]["mode_j"]
-    assert (mode_i_corot, mode_j_corot) == (mode_i_inert, mode_j_inert), (
-        f"yaw={yaw}: Rayleigh calibration modes differ — "
-        f"corotational=({mode_i_corot},{mode_j_corot}), inertial=({mode_i_inert},{mode_j_inert})"
-    )
-
-
-@pytest.mark.parametrize("yaw", YAW_ANGLES)
 def test_frontiersin_2025_geometric_stiffness_enabled(yaw):
     """K_G must be enabled for all solid configs.
 
     At rated conditions flatwise pre-stress stiffening raises the first natural
-    frequency by ~10-20%. Disabling K_G in either solver makes the comparison
-    physically inequivalent.
+    frequency by ~10-20%.
     """
-    for solver_stem in (f"solid_corotational_yaw_{yaw}", f"solid_inertial_yaw_{yaw}"):
+    for solver_stem in (f"solid_corotational_yaw_{yaw}",):
         cfg = _load_yaml(CASES_DIR / f"{solver_stem}.yaml")
         rotor = cfg["solver"]["rotor"]
         assert rotor.get("include_geometric_stiffness") is True, (
@@ -420,34 +369,13 @@ def test_frontiersin_2025_corotational_physics_flags(yaw):
 
 
 @pytest.mark.parametrize("yaw", YAW_ANGLES)
-def test_frontiersin_2025_inertial_velocity_flags(yaw):
-    """Inertial solver: omega to preCICE on, structural-velocity feedback off.
-
-    ``send_omega_to_precice`` feeds the rotational speed to the BEM fluid.
-    ``send_velocity_to_precice`` (the structural-velocity feedback) is the
-    variant with an unresolved mean-power anomaly (see
-    docs/validation_results_v01_v02_v04.md §bem_0_10_full); it must stay off
-    in the campaign configs.
-    """
-    cfg = _load_yaml(CASES_DIR / f"solid_inertial_yaw_{yaw}.yaml")
-    rotor = cfg["solver"]["rotor"]
-    assert rotor.get("send_velocity_to_precice") is False, (
-        f"solid_inertial_yaw_{yaw}: send_velocity_to_precice must be false "
-        "(the velocity-feedback variant has an unresolved power anomaly)"
-    )
-    assert rotor.get("send_omega_to_precice") is True, (
-        f"solid_inertial_yaw_{yaw}: send_omega_to_precice must be true"
-    )
-
-
-@pytest.mark.parametrize("yaw", YAW_ANGLES)
 def test_frontiersin_2025_newmark_parameters(yaw):
-    """Both solvers must use the average-acceleration Newmark scheme (β=0.25, γ=0.5).
+    """The solid YAML must use the average-acceleration Newmark scheme (β=0.25, γ=0.5).
 
     This is the only unconditionally stable, non-dissipative Newmark variant.
     Any other values would either add artificial damping or introduce instability.
     """
-    for solver_stem in (f"solid_corotational_yaw_{yaw}", f"solid_inertial_yaw_{yaw}"):
+    for solver_stem in (f"solid_corotational_yaw_{yaw}",):
         cfg = _load_yaml(CASES_DIR / f"{solver_stem}.yaml")
         newmark = cfg["solver"].get("newmark", {})
         assert abs(newmark.get("beta", 0.0) - 0.25) < 1e-12, (
@@ -455,22 +383,4 @@ def test_frontiersin_2025_newmark_parameters(yaw):
         )
         assert abs(newmark.get("gamma", 0.0) - 0.5) < 1e-12, (
             f"{solver_stem}: Newmark gamma must be 0.5 (average acceleration)"
-        )
-
-
-@pytest.mark.parametrize("yaw", YAW_ANGLES)
-def test_frontiersin_2025_mesh_parameters_consistent(yaw):
-    """All solid YAMLs for a given yaw must use the same mesh parameters.
-
-    Comparing solvers on different meshes would be physically invalid.
-    """
-    corot = _load_yaml(CASES_DIR / f"solid_corotational_yaw_{yaw}.yaml")
-    inert = _load_yaml(CASES_DIR / f"solid_inertial_yaw_{yaw}.yaml")
-
-    params_corot = corot["mesh"]["generator"]["params"]
-    params_inert = inert["mesh"]["generator"]["params"]
-    for key in ("element_size", "n_samples", "span_grading", "airfoil_spacing"):
-        assert params_corot.get(key) == params_inert.get(key), (
-            f"yaw={yaw}: mesh param '{key}' differs — "
-            f"corotational={params_corot.get(key)}, inertial={params_inert.get(key)}"
         )

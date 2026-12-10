@@ -419,7 +419,7 @@ center. The CFD solver reads this to update overset mesh rotation. This is handl
 internally — it does **not** need to be listed in `coupling.write_data`.
 
 `send_velocity_to_precice` (default `true` for `LinearDynamicFSIRotor`, `false` for the
-inertial and stress-stiffened solvers) writes the interface velocity every sub-iteration.
+stress-stiffened solver) writes the interface velocity every sub-iteration.
 The built-in BEM participant reads it with `bem.structural_velocity` (fluid yaml, default
 `true`) and forms its inflow relative to the moving blade, which supplies the aerodynamic
 damping of flap motion; without it the rated two-way blade does not reach a steady state.

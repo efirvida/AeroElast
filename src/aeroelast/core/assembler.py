@@ -821,7 +821,7 @@ class MeshAssembler:
 
                 # Static-solve prestress K u = f_cf -> membrane state -> K_G: one
                 # implementation in Rust (aeroelast-solvers CentrifugalPrestress),
-                # shared with the RotorFsi / InertialRotorFsi K_G rebuilds.
+                # shared with the RotorFsi K_G rebuild.
                 rows, cols, vals = self._rust.assemble_centrifugal_geometric_k(
                     float(omega),
                     list(map(float, rotation_axis)),

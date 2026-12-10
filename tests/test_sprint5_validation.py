@@ -1,5 +1,5 @@
 """
-Sprint 5 validation tests for LinearDynamicFSIRotorInertialSolver.
+Sprint 5 validation tests: K(theta) rotation and update_node_coordinates of the shared assembler.
 
 Covers:
 - A2: Orthotropic K(θ) — eigenvalues invariant under rotation, matrices differ

@@ -6,10 +6,9 @@ alias for it (``rotor.py`` ends with ``LinearDynamicFSIRotorSolver =
 LinearDynamicFSIRotorCorotationalSolver``), so both names dispatch to the same
 class through ``runner.py::_create_solver``.
 
-``LinearDynamicFSIRotorInertialSolver`` is in development and deliberately out of
-scope: a case that silently switches to it would be validating a half-built
-solver. Cases whose filename names the inertial variant may declare it; every
-other case must declare the production solver.
+The inertial-frame solver (``LinearDynamicFSIRotorInertial``) was removed on
+2026-12-09 and its name is refused at config load; a case that still declares it
+fails this guard like any other non-production name.
 
 This guard is fast: no mesh, no preCICE, no solver instantiation.
 """
@@ -24,7 +23,6 @@ TESTS_DIR = REPO_ROOT / "tests"
 
 ALIAS = "LinearDynamicFSIRotor"
 EXPLICIT = "LinearDynamicFSIRotorCorotational"
-INERTIAL = "LinearDynamicFSIRotorInertial"
 
 PRODUCTION_NAMES = {ALIAS, EXPLICIT}
 
@@ -81,7 +79,6 @@ def test_enum_values_match_the_case_yaml_names():
 
     assert SolverType.LINEAR_DYNAMIC_FSI_ROTOR.value == ALIAS
     assert SolverType.LINEAR_DYNAMIC_FSI_ROTOR_COROTATIONAL.value == EXPLICIT
-    assert SolverType.LINEAR_DYNAMIC_FSI_ROTOR_INERTIAL.value == INERTIAL
 
 
 def test_every_case_declares_the_production_solver():
@@ -89,19 +86,15 @@ def test_every_case_declares_the_production_solver():
     assert declarations, "no rotor FSI case found under tests/ - the scan is broken"
 
     off_path = []
-    inertial_cases = []
     for path, declared in declarations:
         rel = path.relative_to(REPO_ROOT).as_posix()
         if declared in PRODUCTION_NAMES:
-            continue
-        if declared == INERTIAL and "inertial" in path.name:
-            inertial_cases.append(rel)
             continue
         off_path.append(f"{rel} -> {declared}")
 
     assert not off_path, (
         "these rotor cases declare a solver outside production "
-        f"({sorted(PRODUCTION_NAMES)}) without naming it in the filename: " + "; ".join(off_path)
+        f"({sorted(PRODUCTION_NAMES)}): " + "; ".join(off_path)
     )
     # The guard is only meaningful if it actually saw the corpus.
     assert len(declarations) >= 60, (

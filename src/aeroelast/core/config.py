@@ -221,8 +221,9 @@ class SolverType(str, Enum):
     - LINEAR_DYNAMIC_FSI_ROTOR: Legacy name, currently maps to corotational solver
     - LINEAR_DYNAMIC_FSI_ROTOR_COROTATIONAL: Explicit corotational formulation
       (rotating reference frame with spin-softening, geometric stiffness, Coriolis terms)
-    - LINEAR_DYNAMIC_FSI_ROTOR_INERTIAL: Explicit inertial formulation
-      (elastic displacement over rigidly-rotated reference, fixed preCICE interface)
+
+    The inertial-frame rotor solver (``LinearDynamicFSIRotorInertial``) was removed on 2026-12-09; the name is
+    refused at config load by ``SolverConfig`` (see ``REMOVED_SOLVER_TYPES``).
     """
 
     LINEAR_STATIC = "LinearStatic"
@@ -231,12 +232,20 @@ class SolverType(str, Enum):
     LINEAR_DYNAMIC_FSI = "LinearDynamicFSI"
     LINEAR_DYNAMIC_FSI_ROTOR = "LinearDynamicFSIRotor"
     LINEAR_DYNAMIC_FSI_ROTOR_COROTATIONAL = "LinearDynamicFSIRotorCorotational"
-    LINEAR_DYNAMIC_FSI_ROTOR_INERTIAL = "LinearDynamicFSIRotorInertial"
     STRESS_STIFFENED_DYNAMIC_FSI = "StressStiffenedDynamicFSI"
     MODAL = "Modal"
     BEM_STANDALONE = "BEMStandalone"
     BEM_FSI = "BEMFSI"
     AERO_FSI = "AeroFSI"
+
+
+# Solver type names that existed once and are refused with a pointer to their replacement.
+REMOVED_SOLVER_TYPES: Dict[str, str] = {
+    "LinearDynamicFSIRotorInertial": (
+        "the inertial rotor solver was removed on 2026-12-09; use LinearDynamicFSIRotorCorotational "
+        "(alias LinearDynamicFSIRotor), the only rotor solver"
+    ),
+}
 
 
 class MeshGeneratorType(str, Enum):
@@ -370,8 +379,8 @@ class RotorConfig:
     kt_coro_update_freq: int = 1
     force_ramp_time: float = 0.0
     send_omega_to_precice: bool = True
-    # None = solver default: on for the corotational rotor solver, off for the inertial and
-    # stress-stiffened solvers (odd/tasks/l5-two-way.md L62).
+    # None = solver default: on for the corotational rotor solver, off for the stress-stiffened
+    # solver (odd/tasks/l5-two-way.md L62).
     send_velocity_to_precice: Optional[bool] = None
     velocity_write_data: str = "Velocity"
     force_max_magnitude: Optional[float] = None
@@ -402,13 +411,6 @@ class RotorConfig:
     kg_initial_prestress_iters: int = 0
     transform_displacement_to_inertial: bool = True
     gravity: List[float] = field(default_factory=lambda: [0.0, 0.0, -9.81])
-    # Controls what displacement the inertial solver writes to preCICE.
-    # "elastic" (default): writes u_e only. Use with inertial-aware CFD participants
-    #   that handle rigid rotation separately via GlobalSolidMesh/AngularVelocity.
-    # "total": writes u_e + u_rigid = x - X_0. Use with standard OpenFOAM adapters
-    #   that expect total displacement from the original reference configuration.
-    # Ignored by the corotational solver.
-    precice_displacement_mode: str = "elastic"
     # DEPRECATED: use postprocess.fluid_density / postprocess.flow_velocity instead.
     # Kept for backward compatibility only.
     fluid_density: Optional[float] = None
@@ -437,7 +439,6 @@ class RotorConfig:
             "velocity_write_data": self.velocity_write_data,
             "force_jump_factor": self.force_jump_factor,
             "transform_displacement_to_inertial": self.transform_displacement_to_inertial,
-            "precice_displacement_mode": self.precice_displacement_mode,
             "gravity": self.gravity,
             "omega_rebuild_rel_high": self.omega_rebuild_rel_high,
             "omega_rebuild_rel_low": self.omega_rebuild_rel_low,
@@ -783,6 +784,8 @@ class SolverConfig:
 
     def __post_init__(self):
         valid_types = [s.value for s in SolverType]
+        if self.type in REMOVED_SOLVER_TYPES:
+            raise ValueError(f"Solver type {self.type} is no longer available: {REMOVED_SOLVER_TYPES[self.type]}")
         if self.type not in valid_types:
             raise ValueError(f"Invalid solver type: {self.type}. Valid: {valid_types}")
         # For FSI solvers, time parameters can be read from preCICE config later
@@ -1314,7 +1317,7 @@ class FSISimulationConfig:
         postprocess_config = None
         postprocess_data = data.get("postprocess")
         # Also accept top-level "performance:" key as alias for postprocess
-        # fluid_density / flow_velocity (used by LinearDynamicFSIRotorInertialSolver).
+        # fluid_density / flow_velocity.
         perf_alias = data.get("performance") or {}
         if postprocess_data:
             postprocess_config = PostprocessConfig(

@@ -36,8 +36,8 @@ ahora `assemble_mass_matrix()` (consistente); las masas nodales para los
 términos explícitos se extraen por suma de filas (partición de la unidad).
 Verificación end-to-end en el login node (caso yaw_0, t=1.9 s estable con
 τ_grav=1.9e7 físico y 0 NaN) y en el cluster (yaw_0/10 a t=0.9 s con
-τ_aero=-5.1e6, Ct=0.31, 0 NaN).  `rotor_inertial.py` mantiene la masa
-lumped deliberadamente (requiere M diagonal para F_ref = -M·a_ref).
+τ_aero=-5.1e6, Ct=0.31, 0 NaN).  `rotor_inertial.py` mantenía la masa
+lumped deliberadamente (requería M diagonal para F_ref = -M·a_ref); ese solver se eliminó el 2026-12-09.
 
 Herramientas de diagnóstico agregadas (reutilizables): `tools/diagnose_fsi_deformed.py`,
 `tools/diagnose_newmark_only.py`, `tools/diagnose_rotating_assembly.py`,

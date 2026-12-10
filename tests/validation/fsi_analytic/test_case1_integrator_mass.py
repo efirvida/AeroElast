@@ -20,8 +20,8 @@ Metrics, references and tolerances, written BEFORE the first run (a miss is a fi
 M1 mass, all DOFs free, n_steps=0. Metric: sum of the stepper's m_diag over the x, y and z DOFs, each
    direction. Reference: rho * perimeter * t * L = 12960 kg (analytic, exact polynomial integral). Tolerance
    1e-10 relative, the bound the existing ``test_exact_closed_section_mass`` uses for the same box.
-P  Preserved behaviour: the inertial rotor caller hands the stepper a diagonal M (``assemble_mass_matrix_lumped``,
-   rotor_inertial.py:1024). For that input the row-sum-by-reduced-row rule must coincide with the positional
+P  Preserved behaviour: a caller that hands the stepper a diagonal M (``assemble_mass_matrix_lumped``; the removed
+   inertial rotor solver was one, 2026-12-09). For that input the row-sum-by-reduced-row rule must coincide with the positional
    rule of the pre-fix code: the reduced COO is an ordered diagonal of n_free entries (rows == 0..n_free-1)
    and the row sums equal the entries' absolute values, exactly.
 M2 mass, clamped. Metric: the stepper's m_diag per reduced DOF. Reference: scipy row sum of |M| on the
@@ -246,7 +246,7 @@ def test_inertial_caller_lumped_mass_is_ordered_diagonal():
     inp = production_inputs(*MESH)
     asm = inp.asm
     k = asm.assemble_stiffness_matrix()
-    m = asm.assemble_mass_matrix_lumped()  # as rotor_inertial.py:1024
+    m = asm.assemble_mass_matrix_lumped()  # a diagonal M, as the removed inertial caller handed it
     force = PETSc.Vec().createMPI(inp.n_dof, comm=asm.comm)
     force.set(0.0)
     manager = BoundaryConditionManager(k, force, m, asm.dofs_per_node)

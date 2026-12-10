@@ -1,4 +1,4 @@
-"""T4.2 — Cantilever beam: inertial and corotational K_SP output parity.
+"""T4.2 — Cantilever beam: K_SP kernel parity between its two import paths (the inertial solver is removed).
 
 Covers spec scenario R2:
   The same ``build_ksp_vals`` inputs (mass diagonal, axis, omega, sparsity)
@@ -18,23 +18,6 @@ import math
 import numpy as np
 import pytest
 from numpy.testing import assert_allclose
-
-
-# ---------------------------------------------------------------------------
-# Optional imports — skip if Rust extension not available
-# ---------------------------------------------------------------------------
-
-try:
-    import _aeroelast  # noqa: F401
-
-    _HAS_RUST = hasattr(_aeroelast, "run_inertial_rotor_fsi_solver")
-except (ImportError, OSError):
-    _HAS_RUST = False
-
-_skip_rust = pytest.mark.skipif(
-    not _HAS_RUST,
-    reason="_aeroelast not available or fsi feature not compiled",
-)
 
 
 # ---------------------------------------------------------------------------

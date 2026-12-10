@@ -176,8 +176,8 @@ Coriolis explicit and lagged, Euler at deformed coordinates — and the relation
 stress stiffening and `[S~2]` spin softening.
 
 **Centrifugal `K_G` (T17, `petsc/elasticity/prestress.rs`, `CentrifugalPrestress`).**
-One implementation serves the `RotorFsi` rebuild (`rotor_fsi.rs` `update_kg_if_needed`),
-the `InertialRotorFsi` rebuild and, through the PyO3 binding
+One implementation serves the `RotorFsi` rebuild (`rotor_fsi.rs` `update_kg_if_needed`)
+and, through the PyO3 binding
 `assemble_centrifugal_geometric_k`, Python `MeshAssembler.assemble_geometric_stiffness`:
 
 ```text

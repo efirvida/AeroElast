@@ -63,8 +63,8 @@ def test_case_velocity_exchange_is_consistent(case, fluid, solid, xml, on):
     assert config.count('"Velocity"') == (6 if on else 0)
 
 
-def test_unset_key_stays_off_for_the_inertial_and_stress_stiffened_solvers():
-    """``RotorConfig`` hands ``None`` when the key is unset; those two solvers read it with ``bool(get(..., False))``."""
+def test_unset_key_stays_off_for_the_stress_stiffened_solver():
+    """``RotorConfig`` hands ``None`` when the key is unset; the stress-stiffened solver reads it with ``bool(get(..., False))``."""
     from aeroelast.core.config import RotorConfig
 
     rotor = RotorConfig().to_dict()

@@ -1264,8 +1264,7 @@ pub fn estimate_moment_of_inertia(
 ///
 /// Used to assemble `K_G(θ, u)` capturing the foreshortening contribution from
 /// the elastic deformation. Call sites:
-/// - `crates/aeroelast-solvers/src/petsc/fsi/rotor_inertial.rs` (inertial solver)
-/// - `crates/aeroelast-solvers/src/petsc/fsi/rotor_fsi.rs`     (corotational solver)
+/// - `crates/aeroelast-solvers/src/petsc/fsi/rotor_fsi.rs` (corotational solver)
 ///
 /// # Arguments
 /// * `coords`         — flat node coordinates `[x0,y0,z0,…]`, length `n_nodes * 3`

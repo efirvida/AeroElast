@@ -312,7 +312,7 @@ La formulacion corrotacional permite validar simultaneamente:
 - coeficientes globales como empuje, potencia y razones adimensionales del rotor;
 - efecto conjunto de $K_G$ y $K_{SP}$ sobre la respuesta dinamica.
 
-> **Nota de implementacion — eje de rotacion por defecto:** Este solver (`LinearDynamicFSIRotorCorotationalSolver`) usa el eje **Z** $(0,0,1)$ como valor por defecto de `rotation_axis`. El solver inercial alternativo (`LinearDynamicFSIRotorInertialSolver`, descrito en el informe 04) usa el eje **Y** $(0,1,0)$ por defecto. Siempre especificar `rotation_axis` explicitamente en el YAML para evitar diferencias silenciosas al comparar ambos solvers.
+> **Nota de implementacion — eje de rotacion por defecto:** Este solver (`LinearDynamicFSIRotorCorotationalSolver`) usa el eje **Z** $(0,0,1)$ como valor por defecto de `rotation_axis`. Especificar `rotation_axis` explicitamente en el YAML para evitar diferencias silenciosas de orientacion.
 
 ## Tratamiento del amortiguamiento
 
@@ -357,41 +357,9 @@ flowchart TD
     Q --> R[Pasar a la siguiente ventana]
 ```
 
-## Relacion con la formulacion inertial
+## Formulacion inertial (retirada)
 
-La formulacion corrotacional y la formulacion inertial (informe 04) son dos vias de discretizacion del mismo problema fisico de rotor elastico. Entender cuando deben coincidir y en que difieren es clave para usarlas como validacion cruzada.
-
-### Condiciones bajo las que ambas formulaciones deben coincidir
-
-En el limite de velocidad angular constante ($\alpha = 0$), pequena deformacion elastica y estado estacionario, los efectos cinematicos de ambos enfoques deben producir el mismo estado de equilibrio. En ese regimen:
-
-- la fuerza centrifuga corrotacional $f_{cf}(X_0)$ es equivalente a la carga de referencia inertial $F_{ref} = -M a_{ref}$ con solo el termino centripeto;
-- la transformacion $R(\theta) u$ del corrotacional coincide con $u_e$ del inertial si la deformacion es pequena;
-- $K_G$ tiene el mismo significado fisico en ambos enfoques: rigidez por prestress centrifugo tensil.
-
-Si las extensiones de rigidez geometrica ($K_G$, $K_{SP}$) estan activadas de forma equivalente en ambos solvers, los desplazamientos estaticos de equilibrio de una pala rotante deben coincidir con precision de orden $\mathcal{O}(|u|^2)$ en los modos de pequena deformacion.
-
-### Diferencias formales entre los enfoques
-
-| Aspecto | Corrotacional (informe 03) | Inertial (informe 04) |
-| --- | --- | --- |
-| Marco de la ecuacion estructural | Rotante local | Inercial global |
-| Efecto centrifugo en el lado izquierdo | $K_{SP}$ (implicito) | Ausente como termino matricial separado |
-| Efecto centrifugo en el lado derecho | $f_{cf}(X_0)$ | $F_{ref} = -M a_{ref}$ (solo termino centripeto) |
-| Fuerzas ficticias explicitas | $f_{euler}$, $G_{cor} \dot{u}$ | Ninguna; efectos inerciales en $F_{ref}$ |
-| Transformacion de fuerzas aerodinamicas | Necesaria ($R^T f_{aero}^{glob}$) | No necesaria (ya en marco global) |
-| Reensamble de rigidez | $K_{SP}$ actualiza con $\omega$; $K_G$ con ventana | $K(\theta)$ reensamble por geometria rotada |
-
-### Protocolo de validacion cruzada
-
-Para verificar la equivalencia en la practica, el caso de referencia recomendado es una pala rotante a velocidad constante con campo de prestress centrifugo y sin acoplamiento aerodinamico activo. En ese caso:
-
-1. ejecutar ambos solvers con las mismas condiciones de borde, material, malla y velocidad angular;
-2. comparar el campo de desplazamiento elastico convergido;
-3. comparar las frecuencias de los modos propios bajo prestress (si ambos soportan un paso modal pos-convergencia);
-4. comparar la evolucion de $\omega$ bajo rampa con $\alpha \neq 0$ para verificar la consistencia de los balances de torque.
-
-Una discrepancia sistematica en los modos bajos seria una senal de diferencia en el tratamiento del termino de spin softening o en el ensamble de $K_G$. Una discrepancia en la evolucion angular indicaria una diferencia en el calculo de torques desde fuerzas nodales.
+El solver inercial (`LinearDynamicFSIRotorInertial`, informe 04) fue eliminado el 2026-12-09 por decision del usuario: el solver corrotacional es el unico solver de rotor y un YAML que pida `LinearDynamicFSIRotorInertial` se rechaza al cargar la configuracion, con un mensaje que nombra `LinearDynamicFSIRotorCorotational`. Por eso ya no existe la validacion cruzada corrotacional-vs-inercial que se describia aqui; la validacion del solver corrotacional se apoya en las referencias independientes de los anclajes (OpenFAST, Zhou; ver `docs/validation_closures.md`).
 
 ## Mensaje central para el articulo
 

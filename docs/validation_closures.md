@@ -159,8 +159,8 @@ fuerzas, o los polares/airfoils.
 
 **Abierto / fuera de alcance declarado:**
 - Anomalía 1P de resultantes del solver inercial (hasta ~58× potencia,
-  ~156× yaw moment): la variante de producción es la corrotacional; queda
-  como trabajo futuro, no bloquea el capítulo.
+  ~156× yaw moment): el solver inercial se eliminó el 2026-12-09 (la corrotacional
+  es el único solver de rotor); la anomalía queda como registro histórico.
 - Campaña pareada K_G/K_SP + Campbell formal: planificada, sin lanzar
   (no hay dir de resultados; el `$SCRATCH/v006_matrix_results` es la matriz
   V-06 de curva de potencia, no esta campaña).
@@ -266,7 +266,7 @@ corregidos en los tests.
 2. **Torsión de secciones de pared delgada**: medir J con un par distribuido en el contorno (no físico) excita el modo blando de cizalla en el plano (flexión de paredes ∝ t³ vs torsión de membrana ∝ t). Usar pares en esquinas o presión física.
 3. **Twist del shell ~5× la viga**: física del modelo (distorsión de sección que la viga no captura). Las referencias beam-based (Zhou/Ma/BeamDyn) son cota inferior. El de-loading FSI absoluto depende del método de reconstrucción del chord (PCA del contorno) — cuantificar con juez externo 3D o documentar la banda.
 4. **BEM cuasiestacionario**: clase de fidelidad intermedia (sin estela sesgada resuelta); los offsets vs LL-FVW son de fidelidad, no de bug.
-5. **Solver inercial**: anomalía 1P en resultantes de rotor (hasta ~58×/156×); la variante de producción es la corrotacional.
+5. **Solver inercial** (eliminado el 2026-12-09): tenía una anomalía 1P en resultantes de rotor (hasta ~58×/156×); la corrotacional es el único solver de rotor.
 6. **Malla**: evitar slivers (aristas <2 cm) — la conversión a 2º orden para CalculiX los invierte; el pipeline de malla volumétrica 3D (`test_vol_mesh`) está fuera de alcance.
 
 ### Pendiente en HPC (batch final)

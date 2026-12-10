@@ -2,7 +2,7 @@
 
 This test suite does two things:
 1. Builds explicit FSI case definitions for Chapter 6 DLCs using local
-   simulation references (corotational + inertial).
+   simulation references (corotational; the inertial solver was removed on 2026-12-09).
 2. Compares per-DLC flapwise/edgewise tip deflection outputs against Chapter 6
    reference envelopes.
 
@@ -29,10 +29,6 @@ CH6_DLC_REFERENCE_FILE = Path("tests/IEA15MW/ch6_dlc_tip_deflection_reference.cs
 COROT_SOLID_REF = Path(
     "/scratch/leahk/eduardo.donestevez/simulations/bem_0_10/solid/simulation_xls.yaml"
 )
-INERTIAL_SOLID_REF_CANDIDATES = [
-    Path("/scratch/leahk/eduardo.donestevez/simulations/bem_0_10_full/solid/simulation_xls.yaml"),
-    Path("/scratch/leahk/eduardo.donestevez/simulations/bem_0_10/solid/simulation_xls.yaml"),
-]
 FLUID_REF = Path("/scratch/leahk/eduardo.donestevez/simulations/bem_0_10/fluid/simulation_xls.yaml")
 
 CH6_MAX_OUT_OF_PLANE_TIP_DEFLECTION_M = 22.8
@@ -51,13 +47,6 @@ def ch6_dlc_reference_rows() -> list[dict[str, str]]:
 
 def _load_yaml(path: Path) -> dict:
     return yaml.safe_load(path.read_text(encoding="utf-8"))
-
-
-def _resolve_inertial_solid_reference() -> Path:
-    for candidate in INERTIAL_SOLID_REF_CANDIDATES:
-        if candidate.exists():
-            return candidate
-    return INERTIAL_SOLID_REF_CANDIDATES[0]
 
 
 def _build_solver_dlc_cases(
@@ -113,7 +102,7 @@ def _candidate_result_files() -> list[Path]:
 def _canonical_solver_name(raw: str) -> str | None:
     val = raw.strip().lower()
     if "inert" in val:
-        return "inertial"
+        return None  # rows of the removed inertial solver are ignored
     if "corot" in val or "rotor" in val:
         return "corotational"
     return None
@@ -186,11 +175,8 @@ def test_ch6_reference_artifacts_exist():
 
 @pytest.mark.skipif(not _HAS_SIM_REFS, reason=_MISSING_SIM_REFS)
 def test_reference_simulation_configs_exist_and_match_requested_sources():
-    inertial_ref = _resolve_inertial_solid_reference()
-
     assert COROT_SOLID_REF.exists(), f"Missing corotational reference config: {COROT_SOLID_REF}"
     assert FLUID_REF.exists(), f"Missing fluid BEM reference config: {FLUID_REF}"
-    assert inertial_ref.exists(), f"Missing inertial reference config: {inertial_ref}"
 
 
 def test_ch6_table_6_1_dlc_settings(ch6_dlc_table):
@@ -209,10 +195,7 @@ def test_ch6_table_6_1_dlc_settings(ch6_dlc_table):
 
 @pytest.mark.skipif(not _HAS_SIM_REFS, reason=_MISSING_SIM_REFS)
 def test_build_fsi_cases_from_reference_configs(ch6_dlc_table):
-    inertial_ref = _resolve_inertial_solid_reference()
-
     corot_solid = _load_yaml(COROT_SOLID_REF)
-    inertial_solid = _load_yaml(inertial_ref)
     fluid_cfg = _load_yaml(FLUID_REF)
 
     corot_cases = _build_solver_dlc_cases(
@@ -222,28 +205,16 @@ def test_build_fsi_cases_from_reference_configs(ch6_dlc_table):
         solver_tag="corotational",
         solver_type="LinearDynamicFSIRotor",
     )
-    inertial_cases = _build_solver_dlc_cases(
-        base_solid_cfg=inertial_solid,
-        base_fluid_cfg=fluid_cfg,
-        dlc_rows=ch6_dlc_table["dlcs"],
-        solver_tag="inertial",
-        solver_type="LinearDynamicFSIRotorInertial",
-    )
 
     assert len(corot_cases) == 3
-    assert len(inertial_cases) == 3
 
-    for case in corot_cases + inertial_cases:
+    for case in corot_cases:
         assert case["dlc"] in {"1.1", "6.1", "6.3"}
         assert "bem" in case["fluid"], "Fluid reference must use BEM for DLC FSI tests"
         assert case["fluid"].get("participant") == "Fluid"
 
-    # Validate the requested dual-solver setup (same DLC set, different structural formulation).
-    assert {c["dlc"] for c in corot_cases} == {c["dlc"] for c in inertial_cases}
+    assert {c["dlc"] for c in corot_cases} == {"1.1", "6.1", "6.3"}
     assert all(c["solid"]["solver"]["type"] == "LinearDynamicFSIRotor" for c in corot_cases)
-    assert all(
-        c["solid"]["solver"]["type"] == "LinearDynamicFSIRotorInertial" for c in inertial_cases
-    )
 
 
 @pytest.mark.skipif(
@@ -253,7 +224,7 @@ def test_build_fsi_cases_from_reference_configs(ch6_dlc_table):
 def test_solver_dlc_results_against_ch6_reference_values(ch6_dlc_reference_rows):
     csv_path, results = _load_solver_results_by_solver_and_dlc()
 
-    for solver in ("corotational", "inertial"):
+    for solver in ("corotational",):
         for ref in ch6_dlc_reference_rows:
             dlc = ref["dlc"]
             key = (solver, dlc)

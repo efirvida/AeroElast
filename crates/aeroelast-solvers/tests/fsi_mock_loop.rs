@@ -667,7 +667,7 @@ fn test_inertial_rotor_a_ref_off_axis_center() {
 // Expected workflow:
 //   1. Assemble K, M, C from the mesh.
 //   2. Drive the Python solver for T=10 s, dt=0.01 s.
-//   3. Drive InertialRotorFsiSolver with identical inputs.
+//   3. Drive the Rust rotor FSI solver (RotorFsiSolver) with identical inputs.
 //   4. Assert max |u_rust - u_python| < 1e-4 across all DOFs and time steps.
 
 /// SC-07 — Python vs. Rust parity — synthetic 3-blade rotor (N_dof ~ 1200).
@@ -680,7 +680,7 @@ fn test_parity_small_blade() {
     // TODO (SC-07): implement once preCICE in-process participant is available.
     //
     // Outline:
-    //   let config = InertialRotorFsiConfig { ... };  // synthetic 3-blade rotor
+    //   let config = RotorFsiConfig { ... };  // synthetic 3-blade rotor
     //   let rust_u = run_rust_solver(&config, T=10.0, dt=0.01);
     //   let py_u   = run_python_solver(&config, T=10.0, dt=0.01);
     //   let max_diff = rust_u.iter().zip(&py_u).map(|(a,b)| (a-b).abs())

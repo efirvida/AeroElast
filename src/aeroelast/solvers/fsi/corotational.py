@@ -24,34 +24,6 @@ Inertial forces in the rotating frame:
 - Centrifugal: F_cf = -m · (ω × (ω × r)) = m · ω² · r_⊥  (radially outward)
 - Coriolis: F_cor = -2m · (ω × v)   [fictitious, d'Alembert sign]
 - Euler: F_euler = -m · (α × r)     [fictitious, d'Alembert sign; α = dω/dt]
-
-Inertial Rotor Solver — Rotated Geometry Strategy
---------------------------------------------------
-For the inertial rotor solver (LinearDynamicFSIRotorInertial), the structural
-geometry rotates rigidly while the preCICE interface mesh remains stationary.
-
-**Phase 1 Design Decision (Initial Implementation)**:
-The rotated structural geometry lives in TEMPORARY node coordinate arrays that
-are fed to a reconstructed assembler instance once per converged FSI time window.
-
-Rationale:
-- The current Rust assembler API (`PyMeshAssembler`) caches geometry at construction
-  and does not expose an `update_node_coords()` method.
-- Reconstructing the assembler per window is straightforward and allows validation
-  of the inertial formulation without premature optimization.
-- Within a single FSI window, θ, ω, and α are frozen (representative values), so
-  the stiffness K(θ) and damping C(θ) do not change across preCICE sub-iterations.
-
-**Phase 2 Optimization Path (Future)**:
-- Option A: Add Rust-side `update_node_coords()` API to refresh geometry without
-  rebuilding topology/material state.
-- Option B: Use global matrix transformation K(θ) = T^T · K₀ · T for rigid rotation,
-  avoiding reassembly entirely.
-
-Decision will be made after Phase 1 validation based on profiling data (geometry
-transfer cost vs. assembly cost vs. solve cost).
-
-See `docs/rotor_inertial_solver_design.md` for full design documentation.
 """
 
 import logging

@@ -16,7 +16,6 @@ __all__ = [
     "LinearDynamicFSISolver",
     "LinearDynamicFSIRotorSolver",  # Legacy alias (points to corotational)
     "LinearDynamicFSIRotorCorotationalSolver",
-    "LinearDynamicFSIRotorInertialSolver",
     "StressStiffenedFSISolver",
     # Co-rotational utilities
     "CoordinateTransforms",
@@ -49,7 +48,6 @@ _LAZY_IMPORTS = {
     "LinearDynamicFSISolver": ".linear_dynamic",
     "LinearDynamicFSIRotorSolver": ".rotor",  # Legacy alias
     "LinearDynamicFSIRotorCorotationalSolver": ".rotor",
-    "LinearDynamicFSIRotorInertialSolver": ".rotor_inertial",
     "StressStiffenedFSISolver": ".stress_stiffened_dynamic",
     # runner
     "FSIRunner": ".runner",

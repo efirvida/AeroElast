@@ -23,7 +23,7 @@ CASES_DIR = Path("tests/IEA15MW/ch6_prepared_cases")
 RUN_MATRIX = CASES_DIR / "ch6_run_matrix.csv"
 
 DLCS = ["1.1", "6.1", "6.3"]
-SOLVERS = ["corotational", "inertial"]
+SOLVERS = ["corotational"]  # the inertial rotor solver was removed on 2026-12-09
 
 # IEA-15 MW asset paths expected inside every YAML (relative to YAML's parent dir)
 # The canonical blade input since 2026-09-08 is the official WindIO yaml
@@ -46,7 +46,6 @@ EXPECTED_PRECICE_CONFIG = "../precice-config.xml"
 # Expected solver types per template
 SOLID_SOLVER_TYPES = {
     "corotational": "LinearDynamicFSIRotor",
-    "inertial": "LinearDynamicFSIRotorInertial",
 }
 
 # DLC 1.1 rated omega (rad/s); parked DLCs must be 0.
@@ -136,11 +135,10 @@ def test_ch6_run_matrix_columns():
     assert required.issubset(rows[0].keys()), f"Missing columns: {required - rows[0].keys()}"
 
 
-def test_ch6_run_matrix_has_both_solvers():
+def test_ch6_run_matrix_has_only_the_corotational_solver():
     rows = _read_matrix()
     solvers = {r["solver"] for r in rows}
-    assert "corotational" in solvers
-    assert "inertial" in solvers
+    assert solvers == {"corotational"}
 
 
 def test_ch6_run_matrix_has_all_dlcs():
@@ -157,9 +155,9 @@ def test_ch6_run_matrix_case_ids_are_unique():
 
 
 def test_ch6_run_matrix_row_count():
-    """192 data rows (96 corotational + 96 inertial) — matches the README."""
+    """96 data rows (all corotational)."""
     rows = _read_matrix()
-    assert len(rows) == 192, f"Expected 192 rows, got {len(rows)}"
+    assert len(rows) == 96, f"Expected 96 rows, got {len(rows)}"
 
 
 # ── Fluid YAMLs ──────────────────────────────────────────────────────────────────
@@ -262,12 +260,6 @@ def test_ch6_solid_yaml_send_omega_to_precice(solver: str, dlc: str):
     )
 
 
-def test_ch6_solid_inertial_dlc11_send_velocity():
-    """Inertial solver DLC 1.1 must also send velocity (needed by inertial coupling)."""
-    cfg = _yaml(_solid_yaml_name("inertial", "1.1"))
-    assert cfg["solver"]["rotor"]["send_velocity_to_precice"] is True
-
-
 @pytest.mark.parametrize("solver", SOLVERS)
 def test_ch6_solid_output_folders_are_unique_across_dlcs(solver: str):
     """Each DLC solid template must write to a distinct output folder."""
@@ -278,13 +270,3 @@ def test_ch6_solid_output_folders_are_unique_across_dlcs(solver: str):
     assert len(set(folders.values())) == len(DLCS), (
         f"{solver}: duplicate solid output folders: {folders}"
     )
-
-
-def test_ch6_solid_corotational_inertial_output_folders_differ():
-    """corotational and inertial must not share output folder names per DLC."""
-    for dlc in DLCS:
-        coro = _yaml(_solid_yaml_name("corotational", dlc))["output"]["folder"]
-        inert = _yaml(_solid_yaml_name("inertial", dlc))["output"]["folder"]
-        assert coro != inert, (
-            f"DLC {dlc}: corotational and inertial share the same output folder '{coro}'"
-        )

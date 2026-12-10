@@ -215,10 +215,7 @@ _MIN_DENOMINATOR = 1e-6
 # Default physics values
 _DEFAULT_GRAVITY = (0.0, 0.0, -9.81)
 # Default rotation axis: Z-axis (0,0,1).
-# NOTE: LinearDynamicFSIRotorInertialSolver uses Y-axis (0,1,0) as its default
-# because its Phase-1 geometry strategy was developed with a horizontal-axis turbine
-# where the rotor shaft is aligned with Y. Always set rotation_axis explicitly in
-# YAML to avoid silent orientation mismatches between the two solver variants.
+# NOTE: set rotation_axis explicitly in the YAML; the default only matters for cases that omit it.
 _DEFAULT_ROTATION_AXIS = (0, 0, 1)
 _DEFAULT_ROTATION_CENTER = (0, 0, 0)
 _DEFAULT_FLUID_DENSITY = 1.225  # kg/m³ (air at sea level)

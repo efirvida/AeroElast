@@ -139,7 +139,6 @@ class FSIRunner:
             SolverType.LINEAR_DYNAMIC_FSI.value,
             SolverType.LINEAR_DYNAMIC_FSI_ROTOR.value,
             SolverType.LINEAR_DYNAMIC_FSI_ROTOR_COROTATIONAL.value,
-            SolverType.LINEAR_DYNAMIC_FSI_ROTOR_INERTIAL.value,
         )
         if self.config.solver.type in fsi_types:
             self._precice_info = self.config.load_precice_config()
@@ -1385,11 +1384,6 @@ class FSIRunner:
             from .rotor import LinearDynamicFSIRotorCorotationalSolver
 
             solver = LinearDynamicFSIRotorCorotationalSolver(self.mesh, model_config)
-
-        elif solver_type == SolverType.LINEAR_DYNAMIC_FSI_ROTOR_INERTIAL.value:
-            from .rotor_inertial import LinearDynamicFSIRotorInertialSolver
-
-            solver = LinearDynamicFSIRotorInertialSolver(self.mesh, model_config)
 
         elif solver_type == SolverType.STRESS_STIFFENED_DYNAMIC_FSI.value:
             from .stress_stiffened_dynamic import StressStiffenedFSISolver
