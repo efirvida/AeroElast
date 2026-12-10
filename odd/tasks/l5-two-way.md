@@ -1118,3 +1118,28 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
   (2.53 MN, 16.11 MW): thrust +0.57 %, power +1.77 %, both inside 5 %. (The older repo figure 16.327 MW / 2.525 MN of
   composite-bend-twist-verdict.md:873 predates the L4 BEM changes; not mixed.) The flexible Zhou run and the flex-minus-rigid deltas
   (Zhou -13.04 % thrust / -8.38 % power) wait for the K_G key decision.
+- L79 (2026-12-10, T24 C, worker; logs/l5_twoway/t24/{tight.md,tight_measure.py,tight_measure.out}; SLURM 11780166, 11780167 (key true, preCICE
+  relative limit 1e-6), 11780168 (key false, 1e-6), 11780169, 11780170 (key false, 1e-4); five 5 s N20 runs on the T22 snapshot, all COMPLETED
+  exit 0, 37-43 min (1e-6) and 24-27 min (1e-4); limit and key of each run checked from case/precice-config.xml and case/solid.yaml; method and
+  definition of L73, offsets to 11779467 over windows 301-400, 500 windows, 0 NaN in bem_report and solid.log). (Correction: L75's list
+  put 11779716 under key true; its yaml is key false, so key true at 1e-4 is six runs: 11779762, 11779832, 11779833, 11779809, 11779810,
+  11778983.) Tip Y offsets: key true 1e-6 +1.74e-3 and +1.74e-3 (difference between them -2.5e-7); key false 1e-6 +1.74e-3 (key true minus
+  key false -1.4e-7 / +1.1e-7); thrust +6.1e-4 and torque +1.2e-3 equal in the three. Key false 1e-4, four runs: 0 (11779467), -9.7e-5
+  (11779716), +4.1e-5 (11780169), +2.54e-3 (11780170: thrust +8.8e-4, torque +1.75e-3, NO window-22 burst, 6/6/6 iterations); so the
+  L71/L73 key-false floor (4e-5 .. 1e-4) was two lucky draws: sd 1.3e-3 (n = 4) against 1.0e-3 for key true at 1e-4 (n = 6, -5e-5 ..
+  +2.3e-3), not separable. Iterations: 1e-4 key false max 12 (window 5, start-up), w22-24 6/6/6, mean 4.36-4.38; 1e-4 key true w22-24
+  burst 10/16-20/8-12 in 6 of 6, mean 4.40-4.46; 1e-6 all three: 14-18 iterations at w22-24 in key true, 30/24/13 in key false, mean
+  7.01, one window each at max-iterations 30 without convergence (key true w29 and w28, key false w22; force residual 2e-6 .. 1.2e-5 against
+  1e-6), 1 K_G rebuild (step 1) in all five. L73 rule: neither branch fires as written: the 1e-6 key-true offsets to 11779467 are
+  not < 1e-4 and the window-22 counts exceed 6, but the key-false run at the same limit has the same offset and worse counts, so
+  the tests (defined against 1e-4) do not apply at 1e-6; and the spread does not persist (2.5e-7 against 1e-3 sd), so a restart-level
+  diagnostic is not called for. Shown: the +-1e-3 pre-rebuild scatter is a property of the 1e-4 coupling convergence, appears with both
+  keys, and vanishes with both at 1e-6, where key true = key false to 2e-7 before any rebuild; 1e-4 moves the answer (the 1e-6 value is
+  1.7-1.8e-3 above three of four key-false 1e-4 runs incl. the reference and 8e-4 below the fourth; ten 1e-4 runs mean +1.0e-3, sd
+  1.1e-3); the key-true window-22-24 burst (6 of 6 against 0 of 4) is neither necessary for the offset (11780170) nor seen as key-specific
+  at 1e-6. NOT shown: that 1e-6 is converged (three runs agree to 3e-7, no 1e-8 run); the mechanism linking the 1e-4 limit to the growth
+  in windows 100-300 (the L73 candidates are not separated); anything at 60 s or after the deflection-triggered rebuild (step ~663, no
+  run here reaches it), so the L69 settled key effect (+0.69 / +0.87 %, single runs at 1e-4) is neither confirmed nor refuted; the cause of
+  the one non-converged window per 1e-6 run. Informs T21: the +-1e-3 scatter is no argument for A or B (option B's "declare the scatter"
+  would name the wrong cause); the key decision rests on the post-rebuild settled effect and on K_G(u) physics, the evidence for which
+  (L69) was taken at 1e-4 on single runs; the measurement the data call for is the key pair at 1e-6, 60 s (cost about 1.4-1.9x wall).
