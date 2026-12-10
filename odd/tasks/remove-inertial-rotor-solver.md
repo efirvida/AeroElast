@@ -16,7 +16,7 @@ crates, the prepared cases, the tests and the documentation; the corotational ro
 - T3 | S1 | worker | done on branch chore/rm-inertial-dead-code (L4), merge after the suite | config load order: reject a removed solver type before RotorConfig is built, and a yaml that still sets rotor.precice_displacement_mode gets a message saying the key belonged to the removed solver instead of a bare TypeError; RED-first
 - T4 | S1 | worker | done on branch chore/rm-inertial-dead-code (L4), merge + maturin rebuild after the suite | Rust left reachable only from tests or from nothing after the removal: rotor_physics.rs compute_rigid_body_acceleration_inertial / compute_rigid_body_velocity_inertial / compute_reference_load_vector, setup.rs extract_masses / rotate_mesh_coords / reassemble_k, NewmarkStepper update_elastic_stiffness_and_spin_softening / update_tangent_terms, their tests in fsi_mock_loop.rs, and the stale "inertial solver" comments (topology.rs:140, dynamic_newmark.rs, rotor_physics.rs, setup.rs, corotational.py:288)
 - S4 (user L7, verbatim): "si sacalo" — answer to the parent's question "Sigue pendiente tu respuesta sobre el código muerto que ya existía antes y no tiene que ver con el inercial: ¿lo saco en una pasada aparte después de cerrar L5?"; the parent had said "Varios de esos nombres pueden ser API reservada a propósito (hay un campo marcado \"reserved\"), así que te pasaría la lista confirmada antes de borrar."
-- T5 | S4 | worker | open (L7) | remove the pre-existing dead code listed in L4 (and what the removal chain exposes), on the side branch chore/rm-inertial-dead-code: items with no caller at all go; items called only by their own unit tests go with those tests; anything a validation-matrix row, a theory document or a case yaml presents as an implemented capability is NOT deleted but listed for the user
+- T5 | S4 | worker | done on the side branch (L8); class C list open for the user; merge + rebuild after the suite | remove the pre-existing dead code listed in L4 (and what the removal chain exposes), on the side branch chore/rm-inertial-dead-code: items with no caller at all go; items called only by their own unit tests go with those tests; anything a validation-matrix row, a theory document or a case yaml presents as an implemented capability is NOT deleted but listed for the user
 
 ## Log
 
@@ -88,3 +88,26 @@ crates, the prepared cases, the tests and the documentation; the corotational ro
 - L6 (2026-12-09) User on abandoning the open lineage: "ac3pto". review-8157bd4417ce9de1 abandoned (reason operator_disposition, actor user), worktree ../fem-shell-rev and branch backup-pre-split removed. a773b49d stays without a closed native review; cover: the independent verify (L3) and the suite 11779519 when it ends.
 - L7 (2026-12-09) User: "si sacalo" (S4). Done on the side branch now rather than after L5, because the Rust rebuild for T4 is
   still pending and one rebuild covers both; the main worktree stays untouched until the suite 11779519 ends.
+- L8 (2026-12-09, T5, worker; branch chore/rm-inertial-dead-code: c61e8089 rust-solvers +39/-443, eed84e84 rust core/mesh/py
+  +9/-151, ddd5f18d python +2/-442). Class A (no caller) deleted: estimate_moment_of_inertia, OmegaProvider::initial_omega,
+  WindowProfiler::time, nine PETSc ffi items, KSPCG/KSPGMRES/PCGAMG/SNESLINESEARCHBASIC, StressStiffenedFsiSolver.n_full_dofs, two
+  n_interface_nodes accessors, the two todo!() parity stubs; six MeshModel lookups and four never-constructed MeshError variants
+  (crates/aeroelast-mesh), PyMeshAssembler.from_mesh_model, unused aliases/imports; Python PreciceInterfaceConfig, three constants,
+  six private functions, LinearDynamicFSISolver._init_probes / _expand_interface_forces_to_full / _export_interface_debug_data /
+  _update_debug_pvd, rotor _print_separator, ForceProjector._strip_chord_axis. Class B (own tests only) deleted: Rust
+  compute_coriolis_force, lump_mass_coo, rayleigh_c_coo, update_spin_softening, set_initial_conditions (their callers in tests moved
+  to the surviving equivalents, assertions unchanged), RotorConfig.kg_initial_prestress_iters, CoordinateTransforms.rotate_point_cloud.
+  Kept (live): ksp_omega_threshold (seeds the eps guard, read from yaml; stale comment fixed). rustc lib warnings 26 -> 6 (the six
+  are pyo3 deprecations / privacy / one unused py). Tests: solvers lib 113 -> 108 (5 tests of removed items), fsi_mock_loop 4
+  passed, core 166, doctests 2 failed -> 4 passed (SLURM 11779591 before, 11779609 after); Python 101 passed 1 xfailed (edited
+  files + quick selection by hand), tests/software + tests/bem 640 passed, 2 skipped, 1 failed
+  (test_runner_gmsh_blade_dispatch_is_unchanged, FileNotFoundError blade.yaml, identical at the branch tip before the change, in
+  the worktree; to recheck in the main worktree); validation_matrix check 0 errors. The Python runs used the venv's older
+  extension: extension-level behaviour is unverified until the rebuild in the main worktree. NOT deleted, class C, user decision:
+  reference.rs generic 2D integrators (doc claims quad.rs uses them, it does not); smoothing.rs primitives (paper Eq. 16, 18) and
+  scaffolding; mitc3.rs compute_kt_union_smoothed / compute_fint_union_smoothed / union_force_to_global (zero callers, the unwired
+  nonlinear path of the smoothed MITC3+); polar_decomposition; failure.rs kernels (materials.md 5.4); Laminate::to_shell_constitutive;
+  kg_deflection_rebuild_rel_low (documented yaml key, passed by tests, read by nothing); nonlinear_static_solve_coo (validation
+  groups 15, 16 call it); the probes chain _log_probe_data / _probe_node_ids (a no-op since 29d7ce74); 10 Python methods with
+  dedicated tests; 32 public Python methods with no in-repo reference (possible external use); 17 uncalled PyO3 exports (workstream
+  odd/tasks/python-rust-boundary-refactor.md B2, needs typings/_aeroelast.pyi).
