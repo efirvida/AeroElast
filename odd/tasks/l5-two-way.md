@@ -1103,3 +1103,12 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
   edge -1.22 m, torsion -3.60 deg). The rigid twin is key-independent and is queued on the DRY case ($SCRATCH/l5_twoway/zhou/
   rigid_case_N20, out logs/l5_twoway/zhou/rigid_zhou00_N20.json; submission waits on AssocMaxSubmitJobLimit); the flexible Zhou
   run waits for the K_G key decision.
+- L77 (2026-12-10, parent; T22 cross-application at N30, SLURM 11780174 COMPLETED 17:48, logs/l5_twoway/t22/cross_n30.json and
+  t22-t22_cross2-11780174.out; the L76 patch: coupling params chord_divisions=30 from the run case, coupling 70681 nodes, guard run mesh
+  vs coned shell 1.42e-14 m). Tip flap / edge [m]: BeamDyn SONATA under our N30 mean loads nl 14.816 / -1.524 (lin 15.142 / -1.486),
+  under AeroDyn loads nl 14.570 / -1.503; our coned N30 shell under our loads 14.008 / -1.422, under AeroDyn loads 13.760 / -1.402;
+  twist 0.6/0.8/0.95 R (cross read) ours-load -0.435/-2.539/-5.295, AD-load -0.448/-2.555/-5.409 deg. Split (shell/BD nl - 1 at our
+  loads = structure; shell ours/AD load - 1 = load): flap structure -5.45 %, load +1.80 % (N20 run 11778983 cross: -5.38 %, +2.12 %);
+  edge structure -6.69 %, load +1.43 % (N20: -6.75 %, +1.57 %). So the tip flap and edge reds are structural at both meshes, the load
+  part is under 2.2 %. N20 -> N30 under the same AeroDyn loads: flap -0.10 %, twist 0.6/0.8/0.95 R +0.9/+7.1/+6.2 % (the rigid-slab
+  band pattern of L74). Fills T6 draft V6 "PENDING (cross N30)".
