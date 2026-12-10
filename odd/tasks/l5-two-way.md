@@ -1035,3 +1035,15 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
   different source snapshots (T20 for 11778983, T22 for 11779467 and the repeat). Measurement submitted to separate it: the
   deformed side on the T22 snapshot, 7 s (job 11779762, KGU=true, run dir $SCRATCH/l5_twoway/t24/n20_sv_kgu1_t22snap-11779762). If it follows
   11778983 the key is the cause and the early mechanism is a defect to find; if it follows the reference runs the snapshot is.
+- L72 (2026-12-10, parent). Deformed side on the T22 snapshot, 7 s (11779762, node sdumont6262; K_G rebuilt at steps 1 and 664,
+  def_ratio 4.7606e-8 and 1.0002e-2). Windows 301-662: against the reference side 11779467 (T22 snapshot) tip Y -2.1e-5, thrust
+  -1.3e-5 (inside the L71 floor); against the original deformed run 11778983 (T20 snapshot, node sdumont6049) tip Y -1.82e-3,
+  thrust -6.0e-4. So before the deflection-triggered rebuild the key has NO effect (as the code trace said), and the early
+  difference of L70 belongs to the T20-snapshot run, not to the key. The L69 table therefore mixes two things and must not be used
+  to decide T21: by these numbers the key alone moves the settled tip flap by about +0.87 % (reference minus deformed), not +0.69 %.
+  What separates 11778983 from the three T22-snapshot runs is NOT identified: the source diff of the snapshots is the default
+  resolution of the two velocity keys only (41 diff lines, read: no numeric path), the .so md5 is the same, the generated cases
+  differ by the explicit keys, one comment and max-time, the logs show the same mesher line and node counts, velocity written and
+  read in all four. Candidates not yet tested: a different mesh realization (same counts, different coordinates), node hardware
+  (sdumont6049 vs 6147 / 6262), environment. Consequence until it is found: the T23 numbers (run 11778983) and the T22 N30 run
+  (T22 snapshot) are not known to be the same system; the N20-N30 band must use an N20 run of the T22 snapshot.
