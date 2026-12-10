@@ -413,9 +413,4 @@ impl LinearElasticFsiSolver {
     pub fn n_dofs(&self) -> usize {
         self.stepper.n_dofs()
     }
-
-    /// Number of interface nodes registered with the coupling mesh.
-    pub fn n_interface_nodes(&self) -> usize {
-        self.interface_coords.len() / self.mesh_dims.max(1)
-    }
 }

@@ -1,4 +1,4 @@
-/// FSI setup utilities: BC reduction, mass lumping, and interface DOF remapping.
+/// FSI setup utilities: BC reduction, reduced mass lumping, and interface DOF remapping.
 ///
 /// These routines bridge the gap between the global assembled COO matrices
 /// (produced by Python via the Rust assembler) and the reduced system that
@@ -6,9 +6,7 @@
 ///
 /// # Workflow
 /// 1. [`reduce_coo`]         — extract the free-DOF sub-system from global COO.
-/// 2. [`lump_mass_coo`]      — convert consistent mass to lumped diagonal form.
-/// 3. [`rayleigh_c_coo`]     — build Rayleigh C = η_k·K + η_m·M from free-DOF COO.
-/// 4. [`remap_interface_dofs`] — translate global DOF indices to reduced indices.
+/// 2. [`remap_interface_dofs`] — translate global DOF indices to reduced indices.
 
 use std::collections::HashMap;
 
@@ -150,62 +148,6 @@ pub fn apply_kg_coo_map(kg_coo_map: &[i32], full_vals: &[f64], n_ref: usize) -> 
 }
 
 // ── Mass lumping ──────────────────────────────────────────────────────────────
-
-/// Convert a consistent mass matrix (COO) to a diagonal (lumped) form.
-///
-/// Uses the **row-sum** lumping method: the lumped diagonal coefficient for
-/// DOF `i` is the sum of the absolute values of all entries in row `i`.
-///
-/// A mass floor of `1e-4 × global_max` is applied after lumping. This is
-/// required to handle rotational DOFs and tip-closure elements whose thickness
-/// → 0: without it those DOFs get M ≈ 0, which makes K_eff = K + a0·0 = K
-/// for those rows and creates extreme ill-conditioning in the Newmark effective
-/// stiffness (ratio of K_eff diagonal entries between translational and
-/// rotational DOFs can reach 1e7+). The Python implementation (`lump_mass_matrix`)
-/// applied the same floor before this logic was migrated to Rust.
-///
-/// Returns diagonal COO triplets: `rows = cols = [0, 1, …, n_dofs-1]`.
-///
-/// # Arguments
-/// * `rows`   — COO row indices (in the **reduced** system, 0-based)
-/// * `cols`   — COO column indices
-/// * `vals`   — matrix values
-/// * `n_dofs` — number of rows/columns in the reduced system
-///
-/// # Returns
-/// `(rows_diag, cols_diag, vals_diag)` — diagonal COO.
-pub fn lump_mass_coo(
-    rows: &[i32],
-    cols: &[i32],
-    vals: &[f64],
-    n_dofs: usize,
-) -> (Vec<i32>, Vec<i32>, Vec<f64>) {
-    let _ = cols; // not needed for row-sum lumping
-    let mut diag = vec![0.0f64; n_dofs];
-
-    for (&r, &v) in rows.iter().zip(vals.iter()) {
-        let idx = r as usize;
-        if idx < n_dofs {
-            diag[idx] += v.abs();
-        }
-    }
-
-    // Apply the same mass floor that the original Python lump_mass_matrix used.
-    // Prevents zero-mass DOFs (rotational DOFs of shell elements, tip-closure
-    // elements) from making K_eff singular/ill-conditioned in the Newmark solve.
-    let m_max = diag.iter().cloned().fold(0.0f64, f64::max);
-    if m_max > 0.0 {
-        let floor = m_max * 1e-4;
-        for v in &mut diag {
-            if *v < floor {
-                *v = floor;
-            }
-        }
-    }
-
-    let indices: Vec<i32> = (0..n_dofs as i32).collect();
-    (indices.clone(), indices, diag)
-}
 
 // ── Reduced system for the Newmark stepper (shared by every FSI binding) ──────
 
@@ -368,45 +310,6 @@ pub fn build_newmark_stepper(
 
 // ── Rayleigh damping ──────────────────────────────────────────────────────────
 
-/// Build Rayleigh damping C = η_k·K + η_m·M from reduced COO triplets.
-///
-/// K and M must share the same sparsity pattern (same `rows` and `cols`
-/// arrays), which is always true for matrices assembled from the same mesh
-/// topology under Rayleigh damping.
-///
-/// Returns COO triplets for C with the same sparsity pattern.
-///
-/// # Arguments
-/// * `k_vals` — stiffness matrix values (reduced)
-/// * `m_vals` — mass matrix values (reduced, same sparsity as K)
-/// * `rows`   — shared row indices
-/// * `cols`   — shared column indices
-/// * `eta_k`  — stiffness-proportional coefficient (α)
-/// * `eta_m`  — mass-proportional coefficient (β)
-///
-/// # Returns
-/// `(rows, cols, c_vals)` — the `rows` and `cols` are cloned from input.
-pub fn rayleigh_c_coo(
-    k_vals: &[f64],
-    m_vals: &[f64],
-    rows: &[i32],
-    cols: &[i32],
-    eta_k: f64,
-    eta_m: f64,
-) -> (Vec<i32>, Vec<i32>, Vec<f64>) {
-    assert_eq!(
-        k_vals.len(),
-        m_vals.len(),
-        "K and M must have the same number of non-zeros for Rayleigh damping"
-    );
-    let c_vals: Vec<f64> = k_vals
-        .iter()
-        .zip(m_vals.iter())
-        .map(|(&k, &m)| eta_k * k + eta_m * m)
-        .collect();
-    (rows.to_vec(), cols.to_vec(), c_vals)
-}
-
 // ── Interface DOF remapping ───────────────────────────────────────────────────
 
 /// Translate global DOF indices to their positions in the reduced system.
@@ -524,39 +427,6 @@ mod tests {
         assert_eq!(r.len(), 4);
         assert!(r.contains(&0) && r.contains(&1));
         let _ = (c, v); // just check lengths
-    }
-
-    #[test]
-    fn test_lump_mass_coo_diagonal() {
-        // 2×2 diagonal mass: [[3, 0], [0, 5]] → lumped = [3, 5]
-        let rows = vec![0i32, 1];
-        let cols = vec![0i32, 1];
-        let vals = vec![3.0, 5.0];
-        let (_, _, v) = lump_mass_coo(&rows, &cols, &vals, 2);
-        assert_eq!(v, vec![3.0, 5.0]);
-    }
-
-    #[test]
-    fn test_lump_mass_coo_consistent() {
-        // 2×2 consistent: [[2, 1], [1, 2]] → row sums = [3, 3]
-        let rows = vec![0i32, 0, 1, 1];
-        let cols = vec![0i32, 1, 0, 1];
-        let vals = vec![2.0, 1.0, 1.0, 2.0];
-        let (_, _, v) = lump_mass_coo(&rows, &cols, &vals, 2);
-        assert!((v[0] - 3.0).abs() < 1e-12);
-        assert!((v[1] - 3.0).abs() < 1e-12);
-    }
-
-    #[test]
-    fn test_rayleigh_c_coo() {
-        let k_vals = vec![1.0, 2.0];
-        let m_vals = vec![3.0, 4.0];
-        let rows = vec![0i32, 1];
-        let cols = vec![0i32, 1];
-        let (_, _, c) = rayleigh_c_coo(&k_vals, &m_vals, &rows, &cols, 0.1, 0.2);
-        // c[0] = 0.1*1 + 0.2*3 = 0.7,  c[1] = 0.1*2 + 0.2*4 = 1.0
-        assert!((c[0] - 0.7).abs() < 1e-12);
-        assert!((c[1] - 1.0).abs() < 1e-12);
     }
 
     #[test]

@@ -319,60 +319,9 @@ fn test_gravity_deflection_step_response() {
     );
 }
 
-// ── SC-07 / SC-08 — Python vs. Rust parity (requires live preCICE) ─────────
-//
-// These tests are marked `#[ignore]` because they require:
-//   - A running preCICE 3 daemon (or in-process participant)
-//   - PETSc matrices assembled from a real mesh (FEM assembly path)
-//   - A CFD coupling partner (mock or real) that can exchange force/displacement
-//
-// To run once the environment is ready:
-//   cargo test -p aeroelast-solvers -- --include-ignored parity
-//
-// Expected workflow:
-//   1. Assemble K, M, C from the mesh.
-//   2. Drive the Python solver for T=10 s, dt=0.01 s.
-//   3. Drive the Rust rotor FSI solver (RotorFsiSolver) with identical inputs.
-//   4. Assert max |u_rust - u_python| < 1e-4 across all DOFs and time steps.
-
-/// SC-07 — Python vs. Rust parity — synthetic 3-blade rotor (N_dof ~ 1200).
-///
-/// Blocked: needs preCICE participant + PETSc matrices assembled from mesh.
-/// Run with: `cargo test -- --include-ignored test_parity_small_blade`
-#[test]
-#[ignore = "requires live preCICE environment — see SC-07 in migration spec"]
-fn test_parity_small_blade() {
-    // TODO (SC-07): implement once preCICE in-process participant is available.
-    //
-    // Outline:
-    //   let config = RotorFsiConfig { ... };  // synthetic 3-blade rotor
-    //   let rust_u = run_rust_solver(&config, T=10.0, dt=0.01);
-    //   let py_u   = run_python_solver(&config, T=10.0, dt=0.01);
-    //   let max_diff = rust_u.iter().zip(&py_u).map(|(a,b)| (a-b).abs())
-    //                        .fold(0.0_f64, f64::max);
-    //   assert!(max_diff < 1e-4, "parity failure: max_diff = {max_diff:.3e}");
-    todo!("SC-07: implement with preCICE in-process participant");
-}
-
-/// SC-08 — Python vs. Rust parity — IEA-15 MW reference turbine (full geometry).
-///
-/// Blocked: needs preCICE participant + IEA-15 mesh loaded and assembled.
-/// Run with: `cargo test -- --include-ignored test_parity_iea15`
-#[test]
-#[ignore = "requires live preCICE environment and IEA-15 mesh — see SC-08 in migration spec"]
-fn test_parity_iea15() {
-    // TODO (SC-08): implement once IEA-15 benchmark case is available.
-    //
-    // Acceptance criteria:
-    //   - max |u_rust - u_python| < 1e-4 across all DOFs and time steps
-    //   - Cp within 2% of Python baseline
-    //   - Ct within 2% of Python baseline
-    todo!("SC-08: implement with IEA-15 mesh and live preCICE environment");
-}
-
 // ── T4.6 — One refactorization per stiffness update ───────────────────────────
 
-/// T4.6 — Calling update_geometric_stiffness and update_spin_softening separately
+/// T4.6 — Calling update_geometric_stiffness and update_spin_softening_and_gyroscopic separately
 /// each counts as exactly one refactorize (regression guard).
 ///
 /// If K_G and K_SP trigger independently (different omega thresholds), each
@@ -414,11 +363,11 @@ fn test_individual_stiffness_updates_each_count_one_refactorize() {
     // Update K_SP alone → 1 more refactorize.
     let ksp_vals = vec![-5.0f64, 0.0, -5.0];
     stepper
-        .update_spin_softening(&ksp_vals)
-        .expect("update_spin_softening failed");
+        .update_spin_softening_and_gyroscopic(&ksp_vals, &[], &[], &[])
+        .expect("update_spin_softening_and_gyroscopic failed");
     assert_eq!(
         stepper.refactorize_count(),
         count_initial + 2,
-        "update_spin_softening should add exactly 1 refactorize"
+        "update_spin_softening_and_gyroscopic should add exactly 1 refactorize"
     );
 }

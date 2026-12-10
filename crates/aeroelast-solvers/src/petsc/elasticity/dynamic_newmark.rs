@@ -15,13 +15,13 @@
 ///
 /// # Solver configuration
 /// - Effective stiffness: `K_eff = K + a0·M + a1·C`  where `a0 = 1/(β·dt²)`, `a1 = γ/(β·dt)`
-/// - KSP type: CG + LU (direct, identical to static_linear.rs — always converges for SPD K_eff)
+/// - KSP type: PREONLY + LU (direct — always converges for SPD K_eff)
 ///   K_eff is constant for fixed Δt, so the LU factorization cost amortizes across time steps.
 ///
 /// # Boundary conditions
 /// The caller must pass a pre-reduced system (free DOFs only). No BC handling here.
 use super::super::assembler::{assemble_seq_aij, create_vec, ensure_initialized};
-use super::super::infra::ffi::{self, INSERT_VALUES, PETSC_INFINITY};
+use super::super::infra::ffi::{self, INSERT_VALUES};
 use super::super::infra::handles::PetscKsp;
 use super::super::infra::mat::{check, PetscError, PetscMat};
 use super::super::infra::vec::PetscVec;
@@ -31,9 +31,6 @@ const MATAIJ_STR: &std::ffi::CStr =
     unsafe { std::ffi::CStr::from_bytes_with_nul_unchecked(b"seqaij\0") };
 
 // ── C-string constants ────────────────────────────────────────────────────────
-
-const KSPCG: &std::ffi::CStr =
-    unsafe { std::ffi::CStr::from_bytes_with_nul_unchecked(b"cg\0") };
 
 // PREONLY: apply preconditioner once and return — correct wrapper for direct solvers.
 const KSPPREONLY: &std::ffi::CStr =
@@ -535,8 +532,8 @@ pub struct StepResult {
 ///     1, 0.25, 0.5, 0.01,
 /// ).unwrap();
 ///
-/// let res = stepper.step(&[0.0], 0.01).unwrap();
-/// println!("u = {:?}", res.u);
+/// stepper.step(&[0.0], 0.01).unwrap();
+/// println!("u = {:?}", stepper.current_u());
 /// ```
 pub struct NewmarkStepper {
     // ── COO storage for lazy re-factorization ────────────────────────────────
@@ -559,7 +556,7 @@ pub struct NewmarkStepper {
     /// All zeros until `update_geometric_stiffness` is called.
     kg_vals: Vec<f64>,
     /// Spin-softening contribution at the same COO positions as `k_vals`.
-    /// All zeros until `update_spin_softening` is called.
+    /// All zeros until `update_spin_softening_and_gyroscopic` is called.
     /// For arbitrary rotation axes this may contain off-diagonal translational
     /// couplings, not just diagonal entries.
     ksp_diag: Vec<f64>,
@@ -991,9 +988,14 @@ impl NewmarkStepper {
     ///
     /// # Example
     /// ```rust,no_run
-    /// // Swap in the tangent stiffness K_T(u) at the current displacement
-    /// let k_t = assemble_tangent_stiffness(&u);
-    /// stepper.update_elastic_stiffness(&k_t)?;
+    /// # use aeroelast_solvers::petsc::elasticity::dynamic_newmark::NewmarkStepper;
+    /// # let mut stepper = NewmarkStepper::new(
+    /// #     &[0], &[0], &[1000.0], &[0], &[0], &[1.0], &[0], &[0], &[0.0],
+    /// #     1, 0.25, 0.5, 0.01,
+    /// # ).unwrap();
+    /// // Swap in a new tangent stiffness, same COO ordering as the original K.
+    /// let k_t = [2000.0];
+    /// stepper.update_elastic_stiffness(&k_t).unwrap();
     /// ```
     pub fn update_elastic_stiffness(&mut self, k_vals: &[f64]) -> Result<(), PetscError> {
         assert_eq!(
@@ -1019,25 +1021,6 @@ impl NewmarkStepper {
         }
 
         // Refactorize K_eff with the new K (and C if Rayleigh is active)
-        self.refactorize(self.dt_last)
-    }
-
-    /// Update the spin-softening stiffness contribution and refactorize `K_eff`.
-    ///
-    /// `ksp_vals` must have the **same length and COO ordering** as `k_vals`
-    /// For spin-softening: `K_SP = -ω²·M_lump·(I - n̂⊗n̂)` aligned to the K
-    /// sparsity pattern.
-    ///
-    /// After this call `K_eff = (K + K_G_base + K_G_dyn + K_SP) + a₀·M + a₁·C`.
-    pub fn update_spin_softening(&mut self, ksp_vals: &[f64]) -> Result<(), PetscError> {
-        assert_eq!(
-            ksp_vals.len(),
-            self.k_vals.len(),
-            "ksp_vals must have the same COO length as k_vals ({} != {})",
-            ksp_vals.len(),
-            self.k_vals.len(),
-        );
-        self.ksp_diag.copy_from_slice(ksp_vals);
         self.refactorize(self.dt_last)
     }
 
@@ -1281,24 +1264,6 @@ impl NewmarkStepper {
         &self.a
     }
 
-    /// Set initial displacement and velocity conditions.
-    ///
-    /// Recomputes the initial acceleration via `a₀ = 0` (rest assumption).
-    /// For non-zero F₀, call this before the first `step`.
-    ///
-    /// # Arguments
-    /// * `u0` — initial displacement vector (length `n_dofs`)
-    /// * `v0` — initial velocity vector (length `n_dofs`)
-    pub fn set_initial_conditions(&mut self, u0: &[f64], v0: &[f64]) {
-        assert_eq!(u0.len(), self.n_dofs, "u0 length must equal n_dofs");
-        assert_eq!(v0.len(), self.n_dofs, "v0 length must equal n_dofs");
-        self.u = u0.to_vec();
-        self.v = v0.to_vec();
-        // Initial acceleration: for zero force start, a₀ = 0
-        // Caller can step once with F₀ if needed
-        self.t = 0.0;
-    }
-
     /// Set initial conditions with explicit initial acceleration a₀.
     /// Use when a₀ ≠ 0 (e.g., pre-loaded or non-trivial initial state).
     pub fn set_initial_conditions_with_acceleration(
@@ -1362,7 +1327,7 @@ impl NewmarkStepper {
 
     /// Borrow the current spin-softening COO values aligned to the K sparsity pattern.
     ///
-    /// Zero until `update_spin_softening` has been called.
+    /// Zero until `update_spin_softening_and_gyroscopic` has been called.
     pub fn ksp_vals(&self) -> &[f64] {
         &self.ksp_diag
     }
@@ -1441,7 +1406,7 @@ mod tests {
         let mut stepper = make_stepper(k, m, 0.0, dt);
 
         // Set initial displacement u₀ = 1, v₀ = 0
-        stepper.set_initial_conditions(&[1.0], &[0.0]);
+        stepper.set_initial_conditions_with_acceleration(&[1.0], &[0.0], &[0.0]);
 
         // Step through n_steps with zero external force
         let mut u_hist: Vec<f64> = Vec::with_capacity(n_steps + 1);
@@ -1486,7 +1451,7 @@ mod tests {
         let dt = 2.0 * std::f64::consts::PI / omega / 100.0;
 
         let mut stepper = make_stepper(k, m, 0.0, dt);
-        stepper.set_initial_conditions(&[1.0], &[0.0]);
+        stepper.set_initial_conditions_with_acceleration(&[1.0], &[0.0], &[0.0]);
 
         // Advance 5 steps before checkpoint
         for _ in 0..5 {
@@ -1558,8 +1523,8 @@ mod tests {
         assert!((stepper.c_vals[0] - (eta_k * 13.0 + eta_m * m)).abs() < 1e-12);
 
         stepper
-            .update_spin_softening(&[2.0])
-            .expect("update_spin_softening failed");
+            .update_spin_softening_and_gyroscopic(&[2.0], &[], &[], &[])
+            .expect("update_spin_softening_and_gyroscopic failed");
         assert!((stepper.c_vals[0] - (eta_k * 15.0 + eta_m * m)).abs() < 1e-12);
     }
 
@@ -1574,8 +1539,8 @@ mod tests {
         assert!((stepper.c_vals[0] - c).abs() < 1e-12);
 
         stepper
-            .update_spin_softening(&[2.0])
-            .expect("update_spin_softening failed");
+            .update_spin_softening_and_gyroscopic(&[2.0], &[], &[], &[])
+            .expect("update_spin_softening_and_gyroscopic failed");
         assert!((stepper.c_vals[0] - c).abs() < 1e-12);
     }
 
@@ -1606,7 +1571,7 @@ mod tests {
     fn test_checkpoint_restore() {
         let dt = 0.01f64;
         let mut stepper = make_stepper_1dof(0.25, 0.5, dt);
-        stepper.set_initial_conditions(&[1.0], &[0.0]);
+        stepper.set_initial_conditions_with_acceleration(&[1.0], &[0.0], &[0.0]);
 
         for _ in 0..5 {
             stepper.step(&[0.0], dt).expect("step failed");
@@ -1631,7 +1596,7 @@ mod tests {
     fn test_step_under_constant_load() {
         let dt = 0.01f64;
         let mut stepper = make_stepper_1dof(0.25, 0.5, dt);
-        stepper.set_initial_conditions(&[0.0], &[0.0]);
+        stepper.set_initial_conditions_with_acceleration(&[0.0], &[0.0], &[0.0]);
 
         let mut prev_u = 0.0f64;
         for i in 1..=20 {
@@ -1938,7 +1903,7 @@ mod tests {
             .with_rayleigh_damping(eta_k, eta_m)
             .expect("with_rayleigh_damping failed");
 
-        stepper.set_initial_conditions(&[0.0], &[0.0]);
+        stepper.set_initial_conditions_with_acceleration(&[0.0], &[0.0], &[0.0]);
 
         // Phase 1: Apply F=10 for 5 steps with K=k₁
         for _ in 0..5 {

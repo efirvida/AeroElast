@@ -45,7 +45,7 @@ pub fn ensure_initialized() -> Result<(), PetscError> {
 /// # Notes
 /// * Duplicate entries at the same (row, col) are SUMMED.
 /// * Uses `PETSC_COMM_SELF` — single-process sequential matrix.
-///   For MPI use, replace with `petsc_comm_world()` and adjust prealloc.
+///   For MPI use, switch to a world communicator and adjust prealloc.
 pub fn assemble_seq_aij(
     rows: &[i32],
     cols: &[i32],

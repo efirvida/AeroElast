@@ -104,10 +104,10 @@ pub struct RotorFsiConfig {
     pub kt_coro_update_freq: u32,
     /// Enable spin-softening K_SP diagonal update.
     pub include_ksp: bool,
-    /// Rebuild K_SP when |Δω| exceeds this threshold [rad/s].
-    /// Kept for schema backward-compatibility; no longer used as the rebuild
-    /// criterion — the relative predicate `omega_changed_significantly` is used
-    /// instead, with `omega_rebuild_rel_high` / `omega_rebuild_rel_low`.
+    /// Absolute ω floor [rad/s] of the K_G / K_SP rebuild predicate: its square seeds
+    /// the near-zero guard (`eps`) of `omega_changed_significantly`. It is not the
+    /// rebuild criterion itself — that is the relative test with
+    /// `omega_rebuild_rel_high` / `omega_rebuild_rel_low`.
     pub ksp_omega_threshold: f64,
     /// Relative |Δ(ω²)|/ω² threshold to trigger a K_G or K_SP rebuild.
     /// Applied to both matrices (both ∝ ω²). Default: `0.005` (0.5%).
@@ -362,7 +362,6 @@ impl RotorFsiSolver {
         let axis = config.rotation_axis;
         let center = config.rotation_center;
         let transforms = RotorTransforms::new(axis, center);
-        let initial_omega = omega_provider.initial_omega();
         let n_inertial = all_node_masses.len() * 3;
         let n_red_dofs = stepper.n_dofs();
 
@@ -1280,11 +1279,6 @@ impl RotorFsiSolver {
     /// Number of free DOFs in the structural system.
     pub fn n_dofs(&self) -> usize {
         self.stepper.n_dofs()
-    }
-
-    /// Number of interface nodes registered with the coupling mesh.
-    pub fn n_interface_nodes(&self) -> usize {
-        self.interface_coords_global.len() / self.mesh_dims.max(1)
     }
 
     /// Current cumulative rotation angle θ [rad].

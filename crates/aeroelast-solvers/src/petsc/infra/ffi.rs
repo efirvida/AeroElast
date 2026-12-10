@@ -68,14 +68,12 @@ pub const MAT_SYMMETRIC: i32 = 1;
 pub const PETSC_TRUE: i32 = 1;
 
 // ── MPI communicator accessors ────────────────────────────────────────────────
-// In OpenMPI, MPI_COMM_WORLD and MPI_COMM_SELF are extern globals, not integer
-// constants. We expose them through extern statics.
+// In OpenMPI, MPI_COMM_SELF is an extern global, not an integer constant. We expose
+// it through an extern static.
 
 extern "C" {
     /// OpenMPI global: MPI_COMM_SELF
     pub static mut ompi_mpi_comm_self: c_void;
-    /// OpenMPI global: MPI_COMM_WORLD
-    pub static mut ompi_mpi_comm_world: c_void;
 }
 
 /// Returns the MPI_COMM_SELF communicator.
@@ -85,15 +83,6 @@ extern "C" {
 #[inline]
 pub unsafe fn petsc_comm_self() -> MPI_Comm {
     &raw mut ompi_mpi_comm_self
-}
-
-/// Returns the MPI_COMM_WORLD communicator.
-///
-/// # Safety
-/// Must be called after MPI/PETSc has been initialized.
-#[inline]
-pub unsafe fn petsc_comm_world() -> MPI_Comm {
-    &raw mut ompi_mpi_comm_world
 }
 
 // ── PETSc extern declarations ─────────────────────────────────────────────────
@@ -116,19 +105,6 @@ extern "C" {
     ) -> PetscErrorCode;
 
     // Preallocation
-    pub fn MatSeqAIJSetPreallocation(
-        mat: Mat,
-        nz: PetscInt,
-        nnz: *const PetscInt,
-    ) -> PetscErrorCode;
-    pub fn MatMPIAIJSetPreallocation(
-        mat: Mat,
-        d_nz: PetscInt,
-        d_nnz: *const PetscInt,
-        o_nz: PetscInt,
-        o_nnz: *const PetscInt,
-    ) -> PetscErrorCode;
-
     // COO-based batch insert (PETSc 3.20+)
     pub fn MatSetPreallocationCOO(
         mat: Mat,
@@ -244,14 +220,8 @@ extern "C" {
     pub fn PCSetType(pc: PC, type_: *const i8) -> PetscErrorCode;
     pub fn PCFactorSetMatSolverType(pc: PC, stype: *const i8) -> PetscErrorCode;
     pub fn PCFactorSetLevels(pc: PC, levels: PetscInt) -> PetscErrorCode;
-    /// Shift type for incomplete factorization.
-    /// MatFactorShiftType: NONE=0, NONZERO=1, POSITIVE_DEFINITE=2, INBLOCKS=3.
-    pub fn PCFactorSetShiftType(pc: PC, ftype: i32) -> PetscErrorCode;
     pub fn MatGetSize(mat: Mat, m: *mut PetscInt, n: *mut PetscInt) -> PetscErrorCode;
     pub fn MatMult(mat: Mat, x: Vec, y: Vec) -> PetscErrorCode;
-    pub fn VecDuplicate(v: Vec, newv: *mut Vec) -> PetscErrorCode;
-    pub fn VecSet(x: Vec, alpha: PetscScalar) -> PetscErrorCode;
-    pub fn VecAXPY(y: Vec, alpha: PetscScalar, x: Vec) -> PetscErrorCode;
     pub fn VecSetValues(
         x: Vec,
         ni: PetscInt,
@@ -320,7 +290,6 @@ extern "C" {
     pub fn SNESGetLinearSolveIterations(snes: SNES, lits: *mut PetscInt) -> PetscErrorCode;
     pub fn SNESGetNumberFunctionEvals(snes: SNES, nfuncs: *mut PetscInt) -> PetscErrorCode;
     pub fn SNESSetApplicationContext(snes: SNES, usrP: *mut c_void) -> PetscErrorCode;
-    pub fn SNESGetApplicationContext(snes: SNES, usrP: *mut *mut c_void) -> PetscErrorCode;
     pub fn SNESDestroy(snes: *mut SNES) -> PetscErrorCode;
     pub fn SNESGetKSP(snes: SNES, ksp: *mut KSP) -> PetscErrorCode;
     pub fn SNESGetLineSearch(snes: SNES, linesearch: *mut SNESLineSearch) -> PetscErrorCode;

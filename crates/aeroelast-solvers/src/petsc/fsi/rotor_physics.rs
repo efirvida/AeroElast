@@ -198,50 +198,6 @@ pub fn compute_centrifugal_force(
     out
 }
 
-/// Compute Coriolis forces for all nodes.
-///
-/// `F_cor,i = −2 · m_i · (ω_vec × v_i)`
-///
-/// # Arguments
-/// * `velocities` — flat node velocities `[vx0,vy0,vz0,…]` in the rotating frame
-/// * `masses`     — per-node scalar masses
-/// * `axis`       — rotation axis unit vector
-/// * `omega`      — angular velocity (rad/s)
-///
-/// # Returns
-/// Flat force array, length `n_nodes * 3`.
-pub fn compute_coriolis_force(
-    velocities: &[f64],
-    masses: &[f64],
-    axis: &[f64; 3],
-    omega: f64,
-) -> Vec<f64> {
-    let n = masses.len();
-    let mut out = vec![0.0f64; n * 3];
-    if omega == 0.0 {
-        return out;
-    }
-    // ω_vec = ω · n̂
-    let wx = omega * axis[0];
-    let wy = omega * axis[1];
-    let wz = omega * axis[2];
-    for i in 0..n {
-        let b = i * 3;
-        let vx = velocities[b];
-        let vy = velocities[b + 1];
-        let vz = velocities[b + 2];
-        // ω × v
-        let cx = wy * vz - wz * vy;
-        let cy = wz * vx - wx * vz;
-        let cz = wx * vy - wy * vx;
-        let m = masses[i];
-        out[b] = -2.0 * m * cx;
-        out[b + 1] = -2.0 * m * cy;
-        out[b + 2] = -2.0 * m * cz;
-    }
-    out
-}
-
 /// Compute Euler forces for all nodes (due to angular acceleration α = dω/dt).
 ///
 /// `F_euler,i = −m_i · (α_vec × r_i)`
@@ -452,7 +408,7 @@ pub fn build_coriolis_matrix(
 /// * `free_dofs`     — sorted free-DOF global indices (length = n_reduced_dofs)
 ///
 /// # Returns
-/// `Vec<f64>` of length `k_rows.len()` ready to pass to `update_spin_softening`.
+/// `Vec<f64>` of length `k_rows.len()` ready to pass to `update_spin_softening_and_gyroscopic`.
 #[allow(clippy::too_many_arguments)]
 pub fn build_ksp_vals(
     m_lumped_full: &[f64],
@@ -1004,16 +960,6 @@ impl OmegaProvider {
             _ => {}
         }
     }
-
-    /// Return the angular velocity at t=0 (used for initial K_SP / K_G assembly).
-    pub fn initial_omega(&self) -> f64 {
-        match self {
-            OmegaProvider::Constant { omega } => *omega,
-            OmegaProvider::Ramped { .. } => 0.0,
-            OmegaProvider::Computed { omega, .. } => *omega,
-            OmegaProvider::RampedComputed { .. } => 0.0,
-        }
-    }
 }
 
 // ── Thrust calculation ──────────────────────────────────────────────────────────
@@ -1036,40 +982,6 @@ pub fn compute_thrust(aero_forces: &[f64], axis: &[f64; 3]) -> f64 {
         fsum[2] += aero_forces[b + 2];
     }
     fsum[0] * axis[0] + fsum[1] * axis[1] + fsum[2] * axis[2]
-}
-
-// ── Moment of inertia ────────────────────────────────────────────────────────────
-
-/// Estimate the moment of inertia about the rotation axis from nodal masses
-/// and coordinates (lumped mass approximation).
-///
-/// `I = Σᵢ mᵢ · |r_⊥,i|²`
-///
-/// # Arguments
-/// * `coords` — flat node coordinates in the rotating frame, length `n_nodes * 3`
-/// * `masses` — per-node scalar masses, length `n_nodes`
-/// * `axis`   — rotation axis unit vector
-/// * `center` — rotation center
-pub fn estimate_moment_of_inertia(
-    coords: &[f64],
-    masses: &[f64],
-    axis: &[f64; 3],
-    center: &[f64; 3],
-) -> f64 {
-    let n = masses.len();
-    let mut inertia = 0.0f64;
-    for i in 0..n {
-        let b = i * 3;
-        let rx = coords[b] - center[0];
-        let ry = coords[b + 1] - center[1];
-        let rz = coords[b + 2] - center[2];
-        let rda = rx * axis[0] + ry * axis[1] + rz * axis[2];
-        let rpx = rx - rda * axis[0];
-        let rpy = ry - rda * axis[1];
-        let rpz = rz - rda * axis[2];
-        inertia += masses[i] * (rpx * rpx + rpy * rpy + rpz * rpz);
-    }
-    inertia
 }
 
 // ── Geometric stiffness K_G(u) helpers ─────────────────────────────────────────
@@ -1333,20 +1245,6 @@ mod tests {
         let f = compute_centrifugal_force(&coords, &masses, &axis, &center, 2.0);
         assert!((f[0] - 4.0).abs() < 1e-13, "fx={}", f[0]);
         assert!(f[1].abs() < 1e-14, "fy={}", f[1]);
-        assert!(f[2].abs() < 1e-14, "fz={}", f[2]);
-    }
-
-    #[test]
-    fn coriolis_force_z_axis() {
-        // Node velocity [1,0,0], axis Z, omega=1 → ω×v=[0,0,1]×[1,0,0]=[0*0-1*0, 1*1-0*0, 0*0-0*1]
-        // ω=[0,0,1], v=[1,0,0] → ω×v = [0*0-1*0, 1*1-0*0, 0*0-0*1] = [0,1,0]
-        // F_cor = -2*1*[0,1,0] = [0,-2,0]
-        let axis = [0.0, 0.0, 1.0];
-        let velocities = vec![1.0, 0.0, 0.0];
-        let masses = vec![1.0];
-        let f = compute_coriolis_force(&velocities, &masses, &axis, 1.0);
-        assert!(f[0].abs() < 1e-14, "fx={}", f[0]);
-        assert!((f[1] + 2.0).abs() < 1e-14, "fy={}", f[1]);
         assert!(f[2].abs() < 1e-14, "fz={}", f[2]);
     }
 
@@ -1854,7 +1752,6 @@ mod tests_spin_softening {
             "K_SP for Z DOF (along rotation axis) must be zero"
         );
         // X DOF (index 0) is perpendicular to Z → K_SP = -ω²·m·(1 - nz²) = -100·1·1 = -100.
-        let expected_x = -omega * omega * m_lumped[0] * (1.0 - axis[2] * axis[2]);
         let expected_x_actual = -omega * omega * 1.0 * (1.0 - 0.0 * 0.0); // = -100
         // Note: m_lumped[0] = 1.0 applies to DOF 0. For Z axis, projector[0][0] = 1 - nz²·0 = 1.
         // Actually projector = I - n̂⊗n̂ = I - [0,0,1]⊗[0,0,1]; P[0][0] = 1 - 0 = 1.
