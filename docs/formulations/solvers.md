@@ -190,9 +190,8 @@ and, through the PyO3 binding
 The prestress is always solved at `X_0` with the linear `K` ("Option A discipline").
 With `kg_use_deformed_coords` only the final `assemble_geometric_k` runs on `X_0 + u`
 (`u` the current displacement, not the prestress one) and `X_0` is restored. The
-inertial solver's geometry rotates with theta, so its helper refreshes the reduced `K`
-at `X_rotated(theta)` on every K_G rebuild (the stress state is frame-invariant:
-`K(theta) = R K R^T`, `f_cf(theta) = R f_cf`). Mass per area comes from
+reduced `K` is factorized once, at `X_0` (the co-rotational solver's geometry does not
+rotate). Mass per area comes from
 `MeshAssembler::mass_per_area_per_elem` (`rho t` isotropic, laminate `mass_per_area`).
 The earlier local estimate `sigma = rho omega^2 r l_char` (`assemble_centrifugal_k`,
 2-3 orders of magnitude too small) is deleted without fallback: it had made the

@@ -975,9 +975,8 @@ impl NewmarkStepper {
 
     /// Update the elastic stiffness matrix K and refactorize `K_eff`.
     ///
-    /// This method is used by the **inertial rotor solver** to update K(θ) when
-    /// the structural geometry rotates. The co-rotational solver does NOT use this
-    /// method because its K is constant (evaluated in the rotating frame).
+    /// Used by the co-rotational rotor solver to swap in the tangent `K_T` rebuilt from the
+    /// current displacement (`RotorFsiSolver::update_kt_if_needed`).
     ///
     /// `k_vals` must have the **same length and COO ordering** as the original
     /// stiffness matrix passed to `new()`. After updating K, Rayleigh damping
@@ -992,9 +991,9 @@ impl NewmarkStepper {
     ///
     /// # Example
     /// ```rust,no_run
-    /// // Inertial solver: reassemble K at rotated geometry θ
-    /// let k_theta = assemble_stiffness_at_theta(theta);
-    /// stepper.update_elastic_stiffness(&k_theta)?;
+    /// // Swap in the tangent stiffness K_T(u) at the current displacement
+    /// let k_t = assemble_tangent_stiffness(&u);
+    /// stepper.update_elastic_stiffness(&k_t)?;
     /// ```
     pub fn update_elastic_stiffness(&mut self, k_vals: &[f64]) -> Result<(), PetscError> {
         assert_eq!(
@@ -1020,91 +1019,6 @@ impl NewmarkStepper {
         }
 
         // Refactorize K_eff with the new K (and C if Rayleigh is active)
-        self.refactorize(self.dt_last)
-    }
-
-    /// Update K and K_SP simultaneously, then refactorize once.
-    ///
-    /// More efficient than calling [`update_elastic_stiffness`] followed by
-    /// [`update_spin_softening`] when both change together — avoids a double
-    /// factorization of `K_eff`.
-    ///
-    /// Intended for the inertial rotor solver where K(θ) and K_SP(ω,θ) are
-    /// always updated at the same reassembly event.
-    pub fn update_elastic_stiffness_and_spin_softening(
-        &mut self,
-        k_vals: &[f64],
-        ksp_vals: &[f64],
-    ) -> Result<(), PetscError> {
-        assert_eq!(
-            k_vals.len(),
-            self.k_vals.len(),
-            "k_vals length {} != stored k_vals length {}",
-            k_vals.len(),
-            self.k_vals.len(),
-        );
-        assert_eq!(
-            ksp_vals.len(),
-            self.k_vals.len(),
-            "ksp_vals length {} != k_vals length {}",
-            ksp_vals.len(),
-            self.k_vals.len(),
-        );
-
-        self.k_vals.copy_from_slice(k_vals);
-        self.ksp_diag.copy_from_slice(ksp_vals);
-
-        // If Rayleigh damping is active, recompute C = η_k·K + η_m·M
-        if let DampingModel::Rayleigh { eta_k, eta_m } = self.damping_model {
-            for (c, (&k, &m)) in self
-                .c_vals
-                .iter_mut()
-                .zip(self.k_vals.iter().zip(self.m_vals.iter()))
-            {
-                *c = eta_k * k + eta_m * m;
-            }
-        }
-
-        self.refactorize(self.dt_last)
-    }
-
-    /// Update K, runtime K_G, and K_SP simultaneously, then refactorize once.
-    ///
-    /// Intended for the inertial rotor solver where the tangent operator may
-    /// need to refresh the rotated elastic stiffness K(θ), centrifugal
-    /// prestress K_G(θ, ω), and spin-softening K_SP(ω) in the same window.
-    pub fn update_tangent_terms(
-        &mut self,
-        k_vals: &[f64],
-        kg_vals: &[f64],
-        ksp_vals: &[f64],
-    ) -> Result<(), PetscError> {
-        assert_eq!(
-            k_vals.len(),
-            self.k_vals.len(),
-            "k_vals length {} != stored k_vals length {}",
-            k_vals.len(),
-            self.k_vals.len(),
-        );
-        assert_eq!(
-            kg_vals.len(),
-            self.k_vals.len(),
-            "kg_vals length {} != k_vals length {}",
-            kg_vals.len(),
-            self.k_vals.len(),
-        );
-        assert_eq!(
-            ksp_vals.len(),
-            self.k_vals.len(),
-            "ksp_vals length {} != k_vals length {}",
-            ksp_vals.len(),
-            self.k_vals.len(),
-        );
-
-        self.k_vals.copy_from_slice(k_vals);
-        self.kg_vals.copy_from_slice(kg_vals);
-        self.ksp_diag.copy_from_slice(ksp_vals);
-
         self.refactorize(self.dt_last)
     }
 
@@ -1441,14 +1355,14 @@ impl NewmarkStepper {
     /// Borrow the current geometric stiffness COO values aligned to the K sparsity pattern.
     ///
     /// Returns the runtime K_G contribution (not the base `kg_base_vals`). Zero until
-    /// `update_geometric_stiffness` or `update_tangent_terms` has been called.
+    /// `update_geometric_stiffness` has been called.
     pub fn kg_vals(&self) -> &[f64] {
         &self.kg_vals
     }
 
     /// Borrow the current spin-softening COO values aligned to the K sparsity pattern.
     ///
-    /// Zero until `update_spin_softening` or `update_tangent_terms` has been called.
+    /// Zero until `update_spin_softening` has been called.
     pub fn ksp_vals(&self) -> &[f64] {
         &self.ksp_diag
     }
@@ -1663,27 +1577,6 @@ mod tests {
             .update_spin_softening(&[2.0])
             .expect("update_spin_softening failed");
         assert!((stepper.c_vals[0] - c).abs() < 1e-12);
-    }
-
-    #[test]
-    fn test_update_tangent_terms_refreshes_all_contributions() {
-        let eta_k = 0.25f64;
-        let eta_m = 0.5f64;
-        let k = 10.0f64;
-        let m = 2.0f64;
-
-        let mut stepper = make_stepper(k, m, eta_k * k + eta_m * m, 0.01)
-            .with_rayleigh_damping(eta_k, eta_m)
-            .expect("with_rayleigh_damping failed");
-
-        stepper
-            .update_tangent_terms(&[11.0], &[3.0], &[2.0])
-            .expect("update_tangent_terms failed");
-
-        assert!((stepper.k_vals[0] - 11.0).abs() < 1e-12);
-        assert!((stepper.kg_vals[0] - 3.0).abs() < 1e-12);
-        assert!((stepper.ksp_diag[0] - 2.0).abs() < 1e-12);
-        assert!((stepper.c_vals[0] - (eta_k * 16.0 + eta_m * m)).abs() < 1e-12);
     }
 
     /// SC-01: Harmonic oscillator u(t)=cos(t) — m=1, k=1, c=0, u0=1, v0=0
@@ -2018,7 +1911,7 @@ mod tests {
         );
     }
 
-    // ── Inertial rotor solver: K(θ) update test ───────────────────────────────
+    // ── K update test (co-rotational K_T swap) ────────────────────────────────
 
     /// Test `update_elastic_stiffness()` with a 1-DOF spring-mass system.
     ///

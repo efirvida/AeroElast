@@ -769,9 +769,8 @@ impl RotorFsiSolver {
             // The corotational solver operates in the rotating frame:
             // - `all_node_coords` are the reference geometry X0 in the rotating frame (never changes)
             // - `u_full` is the displacement vector in the rotating frame
-            // Both are already consistent — do NOT rotate all_node_coords to inertial before this call.
-            // (Contrast with the inertial solver, which consistently uses coords_rotated = R(θ)·X0
-            // because its u_full is also expressed in the global/inertial frame.)
+            // Both are already consistent — do NOT rotate all_node_coords to the inertial frame
+            // before this call.
             let (_, _, vals) = asm.assemble_kt_corotational(&u_full);
             vals
         };
@@ -828,7 +827,7 @@ impl RotorFsiSolver {
 
         // Rotor angle θ next to ω on the same mesh (D4): published only when the preCICE
         // configuration declares the data, so configs of partners that do not need it
-        // (OpenFOAM today, the inertial solver) keep loading.
+        // (OpenFOAM today) keep loading.
         let theta_data: Option<&str> = match (&self.config.omega_mesh_name, &omega_vertex_ids) {
             (Some(mesh), Some(_))
                 if participant.get_data_dimensions(mesh, THETA_DATA_NAME).is_ok() =>
