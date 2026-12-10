@@ -69,7 +69,7 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
   BEM inflow, what our preCICE case and BEM engine need for it, cost and test plan; no code until the user approves the design
 - T21 | S5 S9 | worker + parent | diagnosis likely (L50); KGU=false control 11778206 done (L56): bounded to 30 s, sigma -0.1010 /s at 0.540 Hz, no rebuild after step 1; consistent with the L50 mechanism, deformed assembly vs rebuild not separated, negative-eigenvalue chain still a proxy | diagnose the T18 r1 blow-up after the 4th K_G(u) rebuild (step 2175): reproduce, compare K_G and
   K + K_G + K_SP before / after (negative eigenvalues, the stress field the rebuild used), root cause; no production fix without the user
-- T22 | S5 S6 | worker | N30 run 11779446 submitted (L65), band pending | settled-case mesh band: the T20 N20 run settings (WF=false, CONE=true, web_min 0.001, structural velocity on, 60 s) at N30 on a snapshot taken after 3c1ac252; stability, last-vs-previous revolution drift, means; N20-N30 band per S6 once it finishes
+- T22 | S5 S6 | worker | done (L74): N30 stable; N20-N30 inside the S6 band for means, deltas, tip flap/edge, production twist 0.6 and 0.95 R; outside for production twist 0.8 R and every rigid-slab twist | settled-case mesh band: the T20 N20 run settings (WF=false, CONE=true, web_min 0.001, structural velocity on, 60 s) at N30 on a snapshot taken after 3c1ac252; stability, last-vs-previous revolution drift, means; N20-N30 band per S6 once it finishes
 - T23 | S5 | worker | done (L65): no L32 verdict changes; integral means PASS, flex-rigid deltas, tip flap/edge and twist RED | read the settled N20 run 11778983 with the T5f report tools: twist at r/R 0.6/0.8/0.95 (production and rigid-slab reads), tip flap/edge by the axis read, and a rigid twin re-measured on the same merged N20 mesh for the flexible-minus-rigid deltas; verdict per quantity against the L32 references, side by side with T5f
 - T24 | S5 S9 | worker + parent | measured (L69): means +0.33 / +0.47 %, flex-rigid deltas +0.32 / +0.42 pp, twist +1 to +2 %; early divergence from window 11 unexplained; T21 decision still the user's | two-way cost of kg_use_deformed_coords: the T23 case (merged N20, structural velocity on, 60 s) with KGU=false, same quantities as T23, against run 11778983 (KGU=true); input to the T21 decision, no default change before the user decides
 - S10 (user L67, verbatim): "me da igul lo unico que me importa es que sea fisicmente consistente" — with bem.structural_velocity on, a run whose structure moves while the Velocity it reads is identically zero (nobody writes it) must not finish as if the structural velocity were in the inflow.
@@ -1065,3 +1065,19 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
   runs. Consequence: the settled effect of the key (L69, L72) comes from one pair and carries at least this scatter. Proposed next
   measurement (not submitted): 5 s copies with the convergence limits at 1e-6, key true twice and false once. N30 run 11779446
   COMPLETED 5h43, 60 s, 0 NaN in the solid log (last window T 2.2156e6 N, Q 1.9244e7 N m, tip Y 14.034 m); read pending (T22).
+- L74 (2026-12-10, T22, worker; logs/l5_twoway/t22/{table.md,report.md,README.md}; scripts/slurm/l5_t22_{rigid,cross}.sbatch; SLURM
+  11779889 rigid, 11779898, 11779905; cross-application 11779899 FAILED: tools/l5tw_t5f_cross.py builds the N20 coupling mesh,
+  not patched). N30 run 11779446 (merged gmsh N30, 70681 coupling nodes, kg_use_deformed_coords true, T22 snapshot): 6000 windows,
+  0 NaN, growth neutral (-0.0047 +- 0.0045 /s), revolution drift <= 3.3e-8, K_G rebuilt at steps 1 and 664. Coupling: no burst in
+  windows 15-40 (max 6), but windows 43-46 take 30 / 17 / 12 / 11 iterations and window 43 hit max-iterations 30 WITHOUT converging;
+  N20 has no unconverged window (its burst: 20 at window 23). S6 band N20 (11778983) -> N30, (N20 - N30)/|N30|: power +0.043 %,
+  thrust +0.062 %, torque +0.043 %; flex-minus-rigid power 0.042 pp, thrust 0.056 pp (rigid twin re-run on the N30 mesh: identical
+  to the N20 record, 2.4890 MN / 19.9963 MN m / 15.8307 MW); tip flap axis +0.41 % (14.086 -> 14.029 m), tip node +0.42 %; tip edge
+  axis +0.06 %, node +0.12 %; production twist 0.6 R +0.43 %, 0.95 R +0.32 %: all INSIDE. OUTSIDE: production twist 0.8 R -6.5 %
+  (-2.182 -> -2.048 deg), rigid-slab twist 0.6 / 0.8 / 0.95 R +1.6 / +8.7 / +7.8 %. Same pattern and magnitudes as the T5f band of
+  L32. S5 verdicts at N30 vs SONATA: power +0.16 %, torque +0.16 %, thrust +1.81 % PASS; flex-minus-rigid power -3.131 % vs -2.726
+  RED (+14.8 % rel), thrust -10.649 % vs -11.780 RED; tip flap axis -6.69 % RED, tip edge -9.27 % RED; twist production 0.6 /
+  0.8 / 0.95 R -57.2 / -15.0 / +17.8 % RED; rigid-slab 0.8 R goes PASS (N20) -> RED +9.4 % (N30), confirming L65 (cancellation,
+  not agreement). Caveats: one run per mesh, key-true scatter of L73 (measured on tip Y only, about 1e-3, persistence to 60 s
+  unknown); no in-band margin is closer to the limit than that scatter. Twist at 0.8 R is not mesh-converged in either read and
+  is not a validation datum at either mesh.
