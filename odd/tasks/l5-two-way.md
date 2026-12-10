@@ -1025,3 +1025,13 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
   11779467 (job 11779716, sequana_cpu, run dir \/scratch/leahk/eduardo.donestevez/l5_twoway/t24/n20_sv_kgu0_repeat-11779716): its difference from 11779467 over windows
   1-662 is the noise floor to compare the -0.18 % against.
 
+- L71 (2026-12-10, parent; noise floor). Repeat of the reference side 11779716 (7 s, 700 windows, same snapshot and options as
+  11779467) minus 11779467, relative: windows 1-50 thrust mean +3.8e-6 (max 1.4e-4), tip Y -1.5e-6 (max 1.6e-5); 51-300 thrust
+  -4.9e-5 (max 1.4e-3), tip Y -2.5e-4 (max 1.0e-3); 301-700 thrust -2.4e-5 (max 1.6e-4), tip Y -3.7e-5 (max 1.6e-4). Two runs of
+  the same case therefore differ by up to 1e-3 in the start-up transient and by about 4e-5 (mean) once it decays. The
+  reference-minus-deformed difference of L70 over 301-662 (tip Y -1.80e-3, thrust -5.8e-4, growing since window 51 instead of
+  decaying) is about 50 times that floor: it is NOT run-to-run variation, and the parent's hypothesis of L70 is rejected. Something
+  separates the two runs before the step-663 rebuild that the code trace did not find. Remaining confound: the two sides ran on
+  different source snapshots (T20 for 11778983, T22 for 11779467 and the repeat). Measurement submitted to separate it: the
+  deformed side on the T22 snapshot, 7 s (job 11779762, KGU=true, run dir $SCRATCH/l5_twoway/t24/n20_sv_kgu1_t22snap-11779762). If it follows
+  11778983 the key is the cause and the early mechanism is a defect to find; if it follows the reference runs the snapshot is.
