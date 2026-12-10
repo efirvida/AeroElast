@@ -71,6 +71,7 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
   K + K_G + K_SP before / after (negative eigenvalues, the stress field the rebuild used), root cause; no production fix without the user
 - T22 | S5 S6 | worker | N30 run 11779446 submitted (L65), band pending | settled-case mesh band: the T20 N20 run settings (WF=false, CONE=true, web_min 0.001, structural velocity on, 60 s) at N30 on a snapshot taken after 3c1ac252; stability, last-vs-previous revolution drift, means; N20-N30 band per S6 once it finishes
 - T23 | S5 | worker | done (L65): no L32 verdict changes; integral means PASS, flex-rigid deltas, tip flap/edge and twist RED | read the settled N20 run 11778983 with the T5f report tools: twist at r/R 0.6/0.8/0.95 (production and rigid-slab reads), tip flap/edge by the axis read, and a rigid twin re-measured on the same merged N20 mesh for the flexible-minus-rigid deltas; verdict per quantity against the L32 references, side by side with T5f
+- T24 | S5 S9 | parent | run 11779467 submitted (L66) | two-way cost of kg_use_deformed_coords: the T23 case (merged N20, structural velocity on, 60 s) with KGU=false, same quantities as T23, against run 11778983 (KGU=true); input to the T21 decision, no default change before the user decides
 
 ## Log
 
@@ -958,3 +959,10 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
   (md5 204e5b01; not rebuilt, the Rust diff to HEAD is test-only by reading the diff); DRY case diff vs the N20 case: chord_divisions
   20 -> 30, the two velocity keys absent (defaults since L63), one XML comment line. Solid log shows the velocity write ENABLED and
   the fluid log the structural velocity on (parent check).
+- L66 (2026-12-09) User, on the K_G(u) decision (parent recommended reference coordinates as the consistent linearised model, cost
+  in two-way not measured): "corelo antes de tomat cualquier decision sobre K_G creo qu lo mejor seria medir los dos". Parent: T24
+  opened. The deformed-coordinates side is the settled run 11778983 (kg_use_deformed_coords true, T23); the reference-coordinates
+  twin is 11779467 (sequana_cpu, ntasks 8, 6 h; l5_t20_run.sbatch KGU=false SV=true N=20 WF=false CONE=true MAXT=60 OUT=t24, snapshot
+  $SCRATCH/tmp/l5_t22/snap, run dir $SCRATCH/l5_twoway/t24/n20_sv_kgu0-11779467). The two runs differ in snapshot (T20 vs T22: the
+  L63 default switch, same behaviour by the T22 DRY diff) besides the key. To read on finish: the case echo of kg_use_deformed_coords
+  false, then the T23 report recipe (logs/l5_twoway/t23/README.md).
