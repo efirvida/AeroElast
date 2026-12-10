@@ -73,7 +73,7 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
 - T23 | S5 | worker | done (L65): no L32 verdict changes; integral means PASS, flex-rigid deltas, tip flap/edge and twist RED | read the settled N20 run 11778983 with the T5f report tools: twist at r/R 0.6/0.8/0.95 (production and rigid-slab reads), tip flap/edge by the axis read, and a rigid twin re-measured on the same merged N20 mesh for the flexible-minus-rigid deltas; verdict per quantity against the L32 references, side by side with T5f
 - T24 | S5 S9 | parent | run 11779467 submitted (L66) | two-way cost of kg_use_deformed_coords: the T23 case (merged N20, structural velocity on, 60 s) with KGU=false, same quantities as T23, against run 11778983 (KGU=true); input to the T21 decision, no default change before the user decides
 - S10 (user L67, verbatim): "me da igul lo unico que me importa es que sea fisicmente consistente" — with bem.structural_velocity on, a run whose structure moves while the Velocity it reads is identically zero (nobody writes it) must not finish as if the structural velocity were in the inflow.
-- T25 | S10 | worker | open (L67) | guard in the BEM participant: bem.structural_velocity on, displacement read changing between converged windows, Velocity read identically zero -> stop with an error naming the three places (solid send_velocity_to_precice, fluid key, preCICE Velocity); RED-first, no effect on a run where Velocity is written or the key is false
+- T25 | S10 | worker | done (L68) | guard in the BEM participant: bem.structural_velocity on, displacement read changing between converged windows, Velocity read identically zero -> stop with an error naming the three places (solid send_velocity_to_precice, fluid key, preCICE Velocity); RED-first, no effect on a run where Velocity is written or the key is false
 
 ## Log
 
@@ -977,3 +977,15 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
   XML and an inertial or stress-stiffened solid the BEM reads zeros and logs the structural velocity as on. Other findings (test of
   the inertial default evaluates the expression only; case-consistency test covers six folders; SV sbatch with an old snapshot
   exits 3; external cases) recorded, not acted on.
+- L68 (2026-12-09, T25, worker + parent). BEMFSIParticipant._require_written_structural_velocity (static, pure): at a converged
+  window (inside `if adapter.is_time_window_complete`, after advance), with a previous window stored, the rotating-frame displacement
+  changed and every component of the Velocity read exactly 0.0 -> RuntimeError naming solver.rotor.send_velocity_to_precice,
+  bem.structural_velocity and the Velocity data of the preCICE configuration. No tolerance; never at the first window, with an
+  unchanged displacement, with any nonzero component, or with the key false. RED: 5 tests failed (AttributeError, method absent);
+  GREEN: tests/bem + tests/test_structural_velocity_default.py 50 passed; ruff clean. Through preCICE: two-way smoke 11779492
+  (working tree with the guard) COMPLETED, 50 windows, no RuntimeError or Traceback in either log. At 0.5 s it gives thrust
+  1.090553e6 N, torque 5.834148e6 N m, tip Y 4.925425 m against 1.090378e6 / 5.834704e6 / 4.925207 of smoke 11779423 without the
+  guard: relative differences 1.6e-4 / 1.0e-4 / 4.4e-5. The guard does not enter any numeric path, and the preCICE convergence
+  limit is 1e-4, so run-to-run variation of the implicit coupling is the likely reading; whether two identical runs repeat to
+  more digits was NOT measured, so this is not shown. Not exercised: the guard firing in a real coupled run (unit tests only), and
+  coupling schemes other than the production one (a Velocity lagging the Displacement by a window would fire it spuriously).

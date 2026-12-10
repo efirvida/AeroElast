@@ -125,7 +125,10 @@ displacement, takes the strip-mean and resolves it on the two directions the BEM
 ``Vx - v_n``, ``Vy + v_t`` (:meth:`BEMSolver.compute`), which is how AeroDyn forms it (``DisturbedInflow -
 BladeMotion%TranslationVel``) and is the source of the aerodynamic damping of flap motion.  The velocity is the
 structure's rotating-frame velocity, so the rigid ``Omega r`` is not counted twice.  The torsion rate is not used (no
-unsteady aerodynamics here).  ``false`` reads nothing; it must go together with ``send_velocity_to_precice: false`` on
+unsteady aerodynamics here).  A converged window in which the displacement changed with respect to the previous converged window while the
+velocity read is identically zero raises ``RuntimeError`` (:meth:`_require_written_structural_velocity`; S10): nobody
+writes the ``Velocity``, so the run would otherwise finish as if it were in the inflow.  Exact zeros only, no tolerance.
+``false`` reads nothing; it must go together with ``send_velocity_to_precice: false`` on
 the solid and a preCICE configuration without the data, or preCICE fails at initialize.
 
 **Deformed out-of-plane axis** (``bem.deformed_precurve``, default ``false``, opt-in; S7 of
@@ -699,6 +702,8 @@ class BEMFSIParticipant:
         self._previous_iteration_forces: Optional[np.ndarray] = None
         self._window_count = 0
         self._iteration_count = 0
+        # Rotating-frame displacement of the previous converged window (structural-velocity guard, S10).
+        self._previous_window_displacements: Optional[np.ndarray] = None
         # CCBlade azimuth [deg] at structure angle theta = 0 (static YAML value).
         self._azimuth_offset: float = float(bem_config.get("azimuth", 0.0))
 
@@ -887,6 +892,11 @@ class BEMFSIParticipant:
             adapter.advance(dt)
 
             if adapter.is_time_window_complete:
+                # Converged window only (never a sub-iteration: a checkpoint reload rewinds the structure).
+                self._require_written_structural_velocity(
+                    self._previous_window_displacements, displacements, velocities_read
+                )
+                self._previous_window_displacements = displacements.copy()
                 self._last_forces = forces
                 self._previous_iteration_forces = None
                 self._window_count += 1
@@ -1017,6 +1027,38 @@ class BEMFSIParticipant:
         if not isinstance(raw, bool):
             raise ValueError(f"bem.structural_velocity must be a boolean (true|false), got {raw!r}")
         return raw
+
+    @staticmethod
+    def _require_written_structural_velocity(
+        previous_displacements: Optional[np.ndarray],
+        displacements: np.ndarray,
+        velocities: Optional[np.ndarray],
+    ) -> None:
+        """Stop a run whose structure moves while the ``Velocity`` it reads is identically zero (S10 of l5-two-way).
+
+        Called once per converged window with the displacement of the previous converged window, the current one and
+        the velocity read in this window (``None`` when ``bem.structural_velocity`` is false).  Raises ``RuntimeError``
+        only if all three hold: a previous window exists, the displacement differs from it, and every velocity
+        component is exactly ``0.0``.  No tolerance: a structure at rest has zero velocity legitimately, and any
+        written velocity is nonzero somewhere.  Pure: no state, no preCICE.
+        """
+        if velocities is None or previous_displacements is None:
+            return
+        velocities = np.asarray(velocities)
+        if velocities.size == 0 or np.any(velocities != 0.0):
+            return
+        if np.array_equal(previous_displacements, displacements):
+            return
+        raise RuntimeError(
+            "bem.structural_velocity is on and the structure moved between converged windows, but the Velocity "
+            "read from the solid is identically zero: nobody is writing it, so the structural velocity is not in "
+            "the BEM inflow. Three places must agree: (1) the solid yaml `solver.rotor.send_velocity_to_precice` "
+            "(true; the default only in the corotational rotor solver), (2) the fluid yaml `bem.structural_velocity`, "
+            "(3) the `Velocity` data written by the solid and exchanged in the preCICE configuration (read by the "
+            "fluid on the coupling mesh). To run without the exchange set `bem.structural_velocity: false` on the "
+            "fluid, `solver.rotor.send_velocity_to_precice: false` on the solid, and remove the `Velocity` data "
+            "from the preCICE configuration."
+        )
 
     def _strip_structural_velocity(self, velocities: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
         """Strip-mean structural velocity on the BEM load directions: ``(v_n, v_t)``, one value per strip (m/s).

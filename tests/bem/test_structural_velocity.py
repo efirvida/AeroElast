@@ -262,3 +262,51 @@ def test_skipping_the_read_rotation_changes_the_strip_velocity_at_theta_not_zero
     v_n, v_t = p._strip_structural_velocity(v)
     assert np.max(np.abs(unrotated_n[:2] - v_n[:2])) > 1e-2
     assert np.max(np.abs(unrotated_t[:2] - v_t[:2])) > 1e-2
+
+
+# ------------------------------------------------- S10 / T25: moving structure, nobody writes the Velocity
+
+
+def _moving_pair():
+    previous = np.zeros((8, 3))
+    current = previous.copy()
+    current[3, 1] = 1e-3  # one node moved between two converged windows
+    return previous, current
+
+
+def test_guard_fires_when_the_structure_moves_and_the_velocity_is_all_zero():
+    p = _stub({"structural_velocity": True})
+    previous, current = _moving_pair()
+    with pytest.raises(RuntimeError) as err:
+        p._require_written_structural_velocity(previous, current, np.zeros((8, 3)))
+    msg = str(err.value)
+    assert "solver.rotor.send_velocity_to_precice" in msg
+    assert "bem.structural_velocity" in msg
+    assert "Velocity" in msg and "preCICE" in msg
+    assert "false" in msg  # how to switch the exchange off
+
+
+def test_guard_does_not_fire_at_the_first_window():
+    p = _stub({"structural_velocity": True})
+    _, current = _moving_pair()
+    assert p._require_written_structural_velocity(None, current, np.zeros((8, 3))) is None
+
+
+def test_guard_does_not_fire_for_an_unchanged_displacement_with_zero_velocity():
+    p = _stub({"structural_velocity": True})
+    _, current = _moving_pair()
+    assert p._require_written_structural_velocity(current.copy(), current, np.zeros((8, 3))) is None
+
+
+def test_guard_does_not_fire_with_a_nonzero_velocity():
+    p = _stub({"structural_velocity": True})
+    previous, current = _moving_pair()
+    vel = np.zeros((8, 3))
+    vel[5, 2] = 1e-300  # no tolerance: any nonzero component counts as written
+    assert p._require_written_structural_velocity(previous, current, vel) is None
+
+
+def test_guard_does_not_fire_when_the_key_is_false():
+    p = _stub({"structural_velocity": False})
+    previous, current = _moving_pair()
+    assert p._require_written_structural_velocity(previous, current, None) is None
