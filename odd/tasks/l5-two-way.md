@@ -1092,3 +1092,14 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
   test_blade_modal_gap_converges_with_mesh, post-merge check, not an L5 measurement): OUT_OF_MEMORY at 54 min in the es 0.12 deck
   with --ntasks=8 (MaxRSS 56.9 GB); the L-S80 pass (11757686) used --ntasks=16 (MaxRSS 92 GB). Resubmitted with --ntasks=16,
   OMP_NUM_THREADS=1 as 11780113.
+- L76 (2026-12-10, parent; key-independent work while T24 C runs). (1) T22 cross-application: tools/l5tw_t5f_cross.py with
+  --run-case-solid now builds the coupling mesh from the run's own case/fluid.yaml generator params (the 11779899 failure was the N20
+  production yaml vs the N30 shell: "coupling mesh is not a vertex subset of the shell mesh: max dist 1.311e-01 m"); the N20-only
+  guard applies only without --run-case-solid. Rerun 11780174 (scripts/slurm/l5_t22_cross.sbatch unchanged). (2) Zhou et al. 2025
+  case (S5 secondary, L61 step 5): new opt-in knob ZHOU00=true in scripts/slurm/l5_t20_run.sbatch, requires CONE=false, sets
+  bem.tilt -6 -> 0 and bem.precone -4 -> 0 in the generated fluid.yaml (checked by count); DRY diff shows exactly those two lines
+  besides the usual web floor; CONE=true with ZHOU00 exits 2. Wind 10.59, 7.56 rpm, pitch 0 already equal Zhou's rated point
+  (tests/validation/blade/test_blade_rated_twist.py:71-85: rigid 2.53 MN / 16.11 MW, flexible 2.20 MN / 14.76 MW, tip flap 13.86 m,
+  edge -1.22 m, torsion -3.60 deg). The rigid twin is key-independent and is queued on the DRY case ($SCRATCH/l5_twoway/zhou/
+  rigid_case_N20, out logs/l5_twoway/zhou/rigid_zhou00_N20.json; submission waits on AssocMaxSubmitJobLimit); the flexible Zhou
+  run waits for the K_G key decision.

@@ -91,7 +91,7 @@ def main(argv=None) -> int:
     from run_s5_oneway import solve_static
     from scipy.spatial import cKDTree
 
-    if a.chord_divisions != 20.0:
+    if a.run_case_solid is None and a.chord_divisions != 20.0:
         raise SystemExit("the cross-application is stated for the N20 mesh (the shell build in l5tw_t5d_cross is N20); N30 is read by the common-definition report only")
     sonata_text = a.sonata.read_text()
     mz = np.load(a.means)
@@ -110,6 +110,13 @@ def main(argv=None) -> int:
     Xb = C.to_blade_frame_points(Xc, CONE, (0.0, 0.0, -HUB))
     cfg = bp.production_cfg()
     cfg["bem"]["cone_structure"] = True
+    if a.run_case_solid is not None:
+        # T22 (L76): the coupling mesh follows the run's own fluid case (N, web floor, ...), not the N20 production yaml
+        import yaml
+
+        run_fluid = yaml.safe_load((a.run_case_solid.parent / "fluid.yaml").read_text())
+        cfg["mesh"]["generator"]["params"] = run_fluid["mesh"]["generator"]["params"]
+        stamp(f"coupling mesh params from {a.run_case_solid.parent / 'fluid.yaml'}: chord_divisions={cfg['mesh']['generator']['params'].get('chord_divisions')}")
     cmesh, viz, _ep = _build_mesh(cfg, bp.FLUID_YAML)
     prod = c.make_participant(cfg, cmesh, viz, None)
     idx = c.coupling_index(prod, mesh)

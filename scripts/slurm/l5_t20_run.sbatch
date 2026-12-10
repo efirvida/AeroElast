@@ -12,6 +12,7 @@
 #   PRECURVE=false fluid.yaml bem.deformed_precurve true -> false (fluid.yaml.in:45; fsi_participant.py:1045, default false in the participant)
 #   ONEWAY=true   all three false (loads on the undeformed geometry, the shell still integrates the real mass under them)
 #   ZETA=<z>      solid.yaml solver.damping.zeta 0.03 -> <z> (modes 1-2, Rayleigh auto at start)
+#   ZHOU00=true   fluid.yaml bem.tilt -6 -> 0 and bem.precone -4 -> 0 (Zhou et al. 2025 configuration, L76); requires CONE=false
 #   TWSCALE=<x>   fluid.yaml bem.twist_feedback_scale <x> (new key of T19, fsi_participant.py _twist_feedback_scale; default absent = 1.0 = T18 r0 byte-identical); needs a $SNAP that carries the key
 # OUT default t20, --output dir logs/l5_twoway/t20/, TMPDIR job dir l5_t20.  GATE_ONLY=true builds the meshes through the run path and stops (gate_t17.py of T17, read-only).
 #SBATCH --export=ALL
@@ -40,6 +41,13 @@ done
 if [ "$CONE" = true ]; then
   sed -i 's|^\(  precone: -4.0.*\)$|\1\n  cone_structure: true             # S39: the participant mesh is coned about the hub, as the structure|' "$RUN/case/fluid.yaml"
   printf 'bem:\n  precone: -4.0\n  cone_structure: true\n  hub_radius: 3.97\n' >> "$RUN/case/solid.yaml"
+fi
+if [ "${ZHOU00:-false}" = true ]; then
+  # L76: Zhou et al. 2025 configuration (tilt 0, precone 0), the Zhou-secondary case of fluid.yaml.in:39-40; a straight structure, so CONE=false
+  [ "$CONE" = false ] || { echo "ZHOU00=true needs CONE=false (precone 0: nothing to cone)"; exit 2; }
+  sed -i -e 's|^\(  tilt:\) -6.0 .*$|\1 0.0                       # ZHOU00 (L76): Zhou et al. 2025 configuration, labelled, never mixed with the deck runs|' \
+         -e 's|^\(  precone:\) -4.0 .*$|\1 0.0                    # ZHOU00 (L76): Zhou et al. 2025 configuration|' "$RUN/case/fluid.yaml"
+  [ "$(grep -c '^  tilt: 0.0 \|^  precone: 0.0 ' "$RUN/case/fluid.yaml")" = 2 ] || { echo "ZHOU00: tilt/precone did not reach 0.0 in $RUN/case/fluid.yaml"; exit 3; }
 fi
 if [ "${TIPCAP:-true}" = false ]; then sed -i 's|^\( *\)chord_divisions: \(.*\)$|\1chord_divisions: \2\n\1tip_cap: false|' "$RUN/case/fluid.yaml" "$RUN/case/solid.yaml"; fi
 if [ "${KGU:-true}" = false ]; then sed -i 's|kg_use_deformed_coords: true|kg_use_deformed_coords: false|' "$RUN/case/solid.yaml"; fi
