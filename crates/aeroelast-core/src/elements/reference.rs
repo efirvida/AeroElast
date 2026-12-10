@@ -210,8 +210,8 @@ pub fn integrate_fext_2d<const NODES: usize, E: ReferenceElement2D<NODES>>(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::elements::quad::{Quad4Precomputed, Quad8Precomputed, Quad9Precomputed};
-    use crate::elements::quad::{Quad4Ref, Quad8Ref, Quad9Ref};
+    use crate::elements::quad::Quad4Precomputed;
+    use crate::elements::quad::Quad4Ref;
 
     fn constitutive_plane_strain(e: f64, nu: f64) -> [[f64; 3]; 3] {
         let lambda = e * nu / ((1.0 + nu) * (1.0 - 2.0 * nu));

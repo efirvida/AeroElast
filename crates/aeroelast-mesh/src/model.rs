@@ -76,30 +76,6 @@ impl MeshModel {
         self.elements.len()
     }
 
-    pub fn node_index(&self, id: u64) -> Option<usize> {
-        self.node_id_to_index.get(&id).copied()
-    }
-
-    pub fn element_index(&self, id: u64) -> Option<usize> {
-        self.element_id_to_index.get(&id).copied()
-    }
-
-    pub fn node_by_id(&self, id: u64) -> Option<&Node> {
-        self.node_id_to_index.get(&id).map(|&i| &self.nodes[i])
-    }
-
-    pub fn element_by_id(&self, id: u64) -> Option<&Element> {
-        self.element_id_to_index.get(&id).map(|&i| &self.elements[i])
-    }
-
-    /// All element IDs in the named set.
-    pub fn element_ids_in_set(&self, name: &str) -> Result<&[u64], MeshError> {
-        self.element_sets
-            .get(name)
-            .map(|s| s.element_ids.as_slice())
-            .ok_or_else(|| MeshError::ElementSetNotFound(name.to_string()))
-    }
-
     // -------------------------------------------------------------------------
     // Flat arrays for Rust/Python interop
     // -------------------------------------------------------------------------
@@ -142,10 +118,5 @@ impl MeshModel {
         }
 
         (connectivity, codes)
-    }
-
-    /// Map from node ID → 0-based index in `self.nodes`.
-    pub fn node_id_to_index_map(&self) -> &HashMap<u64, usize> {
-        &self.node_id_to_index
     }
 }

@@ -15,24 +15,12 @@
 // Constitutive matrix: plane strain with Lamé coefficients (matches Python).
 // No thickness multiplier (matching Python reference).
 
-use nalgebra::SMatrix;
 
 use crate::quadrature::{
     GAUSS2_PTS, GAUSS2_W, GAUSS3_PTS, GAUSS3_W,
     GAUSS2X2_PTS, GAUSS2X2_W, GAUSS3X3_PTS, GAUSS3X3_W,
 };
 use super::reference::ReferenceElement2D;
-
-// ============================================================================
-// Type aliases
-// ============================================================================
-
-type Mat8 = SMatrix<f64, 8, 8>;
-type Vec8 = nalgebra::SVector<f64, 8>;
-type Mat16 = SMatrix<f64, 16, 16>;
-type Vec16 = nalgebra::SVector<f64, 16>;
-type Mat18 = SMatrix<f64, 18, 18>;
-type Vec18 = nalgebra::SVector<f64, 18>;
 
 // ============================================================================
 // Constitutive matrix (plane strain — matches Python)
@@ -768,16 +756,5 @@ mod tests {
             (total_fy - expected).abs() < 1e-3,
             "QUAD9 body load: got {total_fy}, expected {expected}"
         );
-    }
-
-    /// Suppress dead-code warnings for the nalgebra type aliases
-    #[allow(dead_code)]
-    fn _use_types() {
-        let _: Mat8 = Mat8::zeros();
-        let _: Vec8 = Vec8::zeros();
-        let _: Mat16 = Mat16::zeros();
-        let _: Vec16 = Vec16::zeros();
-        let _: Mat18 = Mat18::zeros();
-        let _: Vec18 = Vec18::zeros();
     }
 }

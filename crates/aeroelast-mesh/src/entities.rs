@@ -1,7 +1,7 @@
 /// Element type classification — maps to PyMeshAssembler numeric codes.
 ///
 /// The `assembler_code()` values match the codes accepted by `PyMeshAssembler.__init__`
-/// and `PyMeshAssembler.from_mesh_model()`.
+/// and `PyMeshAssembler.from_model()`.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum ElementType {
     // Shell / surface

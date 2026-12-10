@@ -752,7 +752,6 @@ pub fn compute_ke_union_smoothed(pre: &Mitc3Precomputed, bm_union: &[Mat3Union; 
     k_uu.fixed_view_mut::<18, 18>(0, 0)
         .copy_from(&k_ext.fixed_view::<18, 18>(0, 0));
     let k_uq = k_ext.fixed_view::<18, 2>(0, 18).into_owned();
-    let k_qu = k_ext.fixed_view::<2, 18>(18, 0).into_owned();
     let k_qq = k_ext.fixed_view::<2, 2>(18, 18).into_owned();
 
     let k_mb_uu: SMatrix<f64, U, 18> = k_mb_ext.fixed_view::<U, 18>(0, 0).into_owned();
