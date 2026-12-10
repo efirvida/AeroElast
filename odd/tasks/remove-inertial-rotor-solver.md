@@ -72,3 +72,14 @@ crates, the prepared cases, the tests and the documentation; the corotational ro
   nonlinear_static_solve_coo, RotorFsiConfig.kg_deflection_rebuild_rel_low, StressStiffenedFsiSolver.n_full_dofs), core helpers
   (integrate_fext_2d, compute_kt_union_smoothed, union_force_to_global, pairwise_smoothed, base_vectors, strain_transformation,
   six MeshModel lookups), Python RotorConfig.kg_initial_prestress_iters, rotate_point_cloud (test-only). User decision.
+- L5 (2026-12-09) User, on the native review of a773b49d: "revisala". START on a773b49d^..HEAD refused: lens_context_budget_exceeded
+  (49 paths, 7210 lines; no authority created). Parent then split the commit into four slices (same final tree, checked) and
+  reviewed slice 1 (Python wiring + test edits, 379 lines) from a detached worktree ../fem-shell-rev: correction_required, one
+  CRITICAL finding R3-stale-inertial-case-data: the slice rewrites the prepared-case tests (96 rows, corotational only) while the
+  case data they read (run-matrix csv, inertial yamls) changes in later slices, so that commit alone is red. True of the slice, not
+  of the final tree (169 passed on it, L2): an artefact of the parent's slicing. It cannot be corrected inside the 190-line budget
+  (the data it needs is 96 csv rows + 675 yaml lines). One WARNING (alias dispatch test may patch the wrong name) checked against
+  runner.py:1379-1381: the alias branch imports the alias name, the test intercepts it and passes; not a defect. The history is
+  restored to the single commit a773b49d (git reset --soft to the pre-split branch backup-pre-split; tree identical, working tree
+  never touched). Lineage review-8157bd4417ce9de1 stays open in correction_required on the detached worktree: abandon is a user
+  decision. Net: a bisectable removal commit does not fit the reviewer budget; slices that fit are not bisectable.
