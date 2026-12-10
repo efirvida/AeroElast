@@ -1008,3 +1008,20 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
   is large and not explained; (c) one mesh, one operating point, 60 s. The reference side agreeing better with SONATA on the
   power delta is not by itself evidence that it is the right model (physics discipline 2, 8): thrust delta moves away, and the
   mechanism is not understood.
+- L70 (2026-12-10, parent + explore; T24 open (a)). Code trace: Python only forwards kg_use_deformed_coords (rotor.py:484, :2435);
+  in rotor_fsi.rs the flag acts only inside K_G rebuilds (compose_deformed_coords(X0, u_mean) -> CentrifugalPrestress::geometric_k,
+  prestress and stress recovery at X0, only the K_G assembly on X0 + u_mean; Rayleigh C rebuilt from K + K_G in the same
+  refactorization); centrifugal, K_SP, G_cor, mass and loads do not read it; no silent path found. The step-1 rebuild is forced for
+  both keys and with the flag on assembles on X0 + u_1. Logs: step-1 def_ratio 4.7606e-8 (deformed) vs 0 (reference), ||K_G||_F
+  1.994e8 in both at the printed precision; one "K_SP + G_cor updated" line in each (initial); omega_ramp_time and force_ramp_time 0.
+  So the seed of the window-11 difference is a ~5e-8 relative geometry difference in the step-1 K_G. Time history of (reference -
+  deformed) / deformed from bem_report.csv: windows 1-50 thrust mean -4.9e-6, max 1.35e-4 (two nominally identical 0.5 s smokes
+  differed 1.6e-4 at window 50, L68); 51-300 tip Y mean -6.0e-4; 301-662 thrust -5.8e-4, tip Y -1.80e-3 (max 2.2e-3), a steady
+  offset of one sign, before any deflection-triggered rebuild; 663-800 thrust +2.1e-3 (max 1.2e-2), tip Y +2.4e-3; 801-6000
+  thrust +4.7e-3, tip Y +6.9e-3, constant. Reading: the step-663 rebuild on the deformed coordinates shifts the settled state
+  (tip flap about -0.9 % and thrust about -0.5 % relative to the path without it: the deformed-K_G blade is stiffer); the
+  -0.18 % tip offset before it is NOT explained: a 5e-8 seed cannot give it linearly, and the run-to-run floor of the coupled case
+  is known only to window 50. Measurement submitted: repeat of the reference side, 7 s (700 windows), same snapshot and options as
+  11779467 (job 11779716, sequana_cpu, run dir \/scratch/leahk/eduardo.donestevez/l5_twoway/t24/n20_sv_kgu0_repeat-11779716): its difference from 11779467 over windows
+  1-662 is the noise floor to compare the -0.18 % against.
+
