@@ -72,6 +72,8 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
 - T22 | S5 S6 | worker | N30 run 11779446 submitted (L65), band pending | settled-case mesh band: the T20 N20 run settings (WF=false, CONE=true, web_min 0.001, structural velocity on, 60 s) at N30 on a snapshot taken after 3c1ac252; stability, last-vs-previous revolution drift, means; N20-N30 band per S6 once it finishes
 - T23 | S5 | worker | done (L65): no L32 verdict changes; integral means PASS, flex-rigid deltas, tip flap/edge and twist RED | read the settled N20 run 11778983 with the T5f report tools: twist at r/R 0.6/0.8/0.95 (production and rigid-slab reads), tip flap/edge by the axis read, and a rigid twin re-measured on the same merged N20 mesh for the flexible-minus-rigid deltas; verdict per quantity against the L32 references, side by side with T5f
 - T24 | S5 S9 | parent | run 11779467 submitted (L66) | two-way cost of kg_use_deformed_coords: the T23 case (merged N20, structural velocity on, 60 s) with KGU=false, same quantities as T23, against run 11778983 (KGU=true); input to the T21 decision, no default change before the user decides
+- S10 (user L67, verbatim): "me da igul lo unico que me importa es que sea fisicmente consistente" — with bem.structural_velocity on, a run whose structure moves while the Velocity it reads is identically zero (nobody writes it) must not finish as if the structural velocity were in the inflow.
+- T25 | S10 | worker | open (L67) | guard in the BEM participant: bem.structural_velocity on, displacement read changing between converged windows, Velocity read identically zero -> stop with an error naming the three places (solid send_velocity_to_precice, fluid key, preCICE Velocity); RED-first, no effect on a run where Velocity is written or the key is false
 
 ## Log
 
@@ -966,3 +968,12 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
   $SCRATCH/tmp/l5_t22/snap, run dir $SCRATCH/l5_twoway/t24/n20_sv_kgu0-11779467). The two runs differ in snapshot (T20 vs T22: the
   L63 default switch, same behaviour by the T22 DRY diff) besides the key. To read on finish: the case echo of kg_use_deformed_coords
   false, then the T23 report recipe (logs/l5_twoway/t23/README.md).
+- L67 (2026-12-09) Native review of 3c1ac252 (lineage review-b69c872a7819ac09, lenses risk + reliability, user: "correlos"):
+  approved, 5 non-blocking findings; its acknowledgement was refused as not current because the parent had committed L64-L66 and
+  the T23 sbatch files on top before acknowledging (parent ordering error). Offered: leave it, or a new review of 410110d5..HEAD.
+  User: "me da igul lo unico que me importa es que sea fisicmente consistente". Parent: the review is left as it is by the user's
+  disposition (no new lineage). The one finding that is a physical-consistency hole is taken as S10 / T25: the BEM reads Velocity
+  by default with any solid solver, the solid writes it by default only in the corotational solver; with Velocity declared in the
+  XML and an inertial or stress-stiffened solid the BEM reads zeros and logs the structural velocity as on. Other findings (test of
+  the inertial default evaluates the expression only; case-consistency test covers six folders; SV sbatch with an old snapshot
+  exits 3; external cases) recorded, not acted on.
