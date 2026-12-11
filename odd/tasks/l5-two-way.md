@@ -80,7 +80,7 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
 - T28 | S5 S6 S11 | worker | submitted (L86): 11781412 | N30 run with kg_use_deformed_coords false (the T22 N30 case otherwise, 1e-6 limit, 60 s): stability, T23 report quantities, the S6 band N20 (11780239) vs N30 per quantity
 - S12 (user L88, verbatim): "ese enalisis de la forma que lo haces parece una diferencia muy grande pero en realidad no lo es tanto. en numeros brutos la diferencia no es tanta y creo que pudiera ser aceptable considerando la diferencia de metodos numericos. solo tenemos que corroborar que la diferencia es de los metodos numericos diferentes y no de su implementacion. O sea que la diferencia es fisica considerando la fisica que es capaz de representar cada metodo numerico"
 - S13 (user L89, verbatim): "la diferencia de potencia/empuje entre los modelos rigido y flexible en el mismo codigo no tiene porque repetar el 5% ese es uno de los puntos de esta investigacion, son dos fisicas diferentes sobre la misma turbina, si fueran iguales algo estariamos haciendo mal."
-- T31 | S12 | worker | open | the aero-model term of T30 (our BEM vs AeroDyn on the same deformed field F4: thrust +0.606 pp, power -0.051 pp): which channel (flap / precurve, twist, radius) and which model option carries it, reusing the L4 / T4 static machinery; implementation or model difference, with the evidence for each
+- T31 | S12 | worker | measured (L92): thrust term attributed to the twist handed to our BEM on F4 (BeamDyn RDzr vs AeroDyn Theta - BlTwist), remainder -0.118 pp; power remainder -0.482 pp NOT attributed; OpenFAST rigid-twin runs on the deformed geometry launched to settle it | the aero-model term of T30 (our BEM vs AeroDyn on the same deformed field F4: thrust +0.606 pp, power -0.051 pp): which channel (flap / precurve, twist, radius) and which model option carries it, reusing the L4 / T4 static machinery; implementation or model difference, with the evidence for each
 - T30 | S12 S13 S5 | worker | done (L91): closure passes; thrust gap +1.622 pp = structure -0.884 + nonlinearity +2.042 + load feedback -0.145 + aero +0.606; the power agreement is a cancellation (-0.871 + 1.016); aero term not attributed -> T31 | split the flexible-minus-rigid thrust and power / torque delta gap (ours run 11780239 vs OpenFAST + SONATA) into method terms by feeding four mean deformation fields to our BEM statically (same BEM settings as the run): our coupled shell field, BeamDyn linear under our loads, BeamDyn nonlinear under our loads, the OpenFAST coupled field; terms = structure model (shell vs beam), geometric nonlinearity, load feedback, aero model (our BEM vs AeroDyn on the same field); tool closure (static BEM on our mean field vs the coupled means) reported first; every term in pp of rigid and in MN / MW; the implementation evidence that exists for each side cited, nothing new claimed
 - T29 | S11 | worker | done (L87; 41680b8e cases + docs, run template and scripts in the L87 commit) | the code default is already reference coordinates (config.py:443, `kg_use_deformed_coords: bool = False`); the L5 case files opt in to true: set the L5 cases (cases/l5_twoway_rated, cases/l5_oneway_rated, solid and smoke) to false, report every consumer of those files (tests, registry rows, run scripts), leave the non-L5 case YAMLs that set the key (tests/IEA15MW/...) untouched, and fix the docs (solvers.md key description with the L84 evidence; the F_cf deformed-coordinates statement of teoria_formulacion_fsi_rotor.md vs the code)
 
@@ -1322,3 +1322,26 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
   effect, cause open, L4 / L36) -> T31. NOT shown: which structural model is right; the mechanism of the nonlinear twist; UA_Mod 3
   vs steady; the mesh band of any term (N20 only); the F4 frame mapping beyond tip values and sign; structural velocity (zero in
   the static evaluation, inside the closure).
+- L92 (2026-12-11, T31, worker; tools/l5tw_t31_aero_term.py, logs/l5_twoway/t31/{README.md, table.md, repro.json, strips.json,
+  swaps.json}; login-node BEM-only evaluations, no job). Reproduction first: our BEM on F4 gives -11.173399 % / -2.777427 %, equal
+  to T30; our strip rebuild equals CCBlade's to 2e-16; AeroDyn's node-sum thrust matches RtAeroFxh to 7e-5. Inventory: L4 flap
+  channel alone, thrust / torque % of rigid, ours +2.27 / +2.32, AeroDyn +2.61 / +3.33 (ratio 0.87 / 0.70; T4b coned 0.65 / 0.61),
+  edge AeroDyn +0.69 / +0.89 vs ours -0.67 / -2.05 (sign open); all on other fields and meshes, none explains +0.606 pp (the flap
+  shortfall points the other way). Spanwise, flexible-minus-rigid change, ours minus AeroDyn, pp of each code's rigid thrust: r/R
+  0-0.25 +0.001, 0.25-0.5 +0.018, 0.5-0.75 +0.134, 0.75-0.9 +0.263, 0.9-1.0 +0.187, sum +0.604; +0.631 in the load change, -0.028
+  in the projection. Agree: relative velocity to 1 %, cone change to 0.2 deg of about +17, induction to 5 %, dNp/dalpha (mean ratio
+  0.999 for r/R > 0.5). Differ: the angle-of-attack change, 0.075 deg at 0.74 R and 0.165 deg at 0.96 R, because AeroDyn's
+  effective twist (Theta - BlTwist) is 0.03-0.18 deg more nose-down than the BeamDyn RDzr that the T5d / T30 mapping feeds (0.96 R:
+  3.927 vs 3.750 deg). Swap of that single input on F4: thrust gap +0.606 -> -0.118 pp (moves 0.725, 119 % of the term), power gap
+  -0.051 -> -0.482 pp (moves -0.430): the T30 power aero term was itself a cancellation. Thrust remainder -0.118 pp (-0.0029 MN)
+  inside the 0.2 pp band; power remainder -0.482 pp (-0.0763 MW) outside, NOT attributed: it has the sign and thrust-to-power ratio
+  of the L4 flap-channel shortfall (a signature, not a measurement on F4), and AeroDyn's flexible run includes the edge channel
+  that ours does not feed (S7); feeding our edge channel in either sign moves power by more than 1 pp and matches AeroDyn in
+  neither. Consequences (parent): (i) the T30 aero term is mostly the field mapping of the DIAGNOSTIC, not production (F1 uses our
+  own twist); with the AeroDyn twist the load-feedback and aero terms of L91 exchange 0.725 pp of thrust, their sum is unchanged;
+  (ii) the twist rows of the draft (V8-V10, V15) use RDzr as the OpenFAST reference while AeroDyn acts on a twist 0.03-0.18 deg more
+  nose-down: which of the two is the reference for "the twist the aerodynamics sees" is open, mechanism of the difference not
+  identified; (iii) F2 / F3 use the RDzr mapping too: an offset of that size is of the order of the 0.2 pp band on the structure and
+  nonlinearity terms. NOT shown: which twist is right for a bent blade; our shell estimator against Theta; the cause of the
+  remainders; AeroDyn's own flap and edge effect on F4; a per-strip AeroDyn torque (its node-sum does not close at the delta
+  level); no AeroDyn option was switched (AoA34, UA_Mod 3, Skew_Mod 1, losses).
