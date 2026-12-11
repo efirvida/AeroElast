@@ -26,6 +26,11 @@ MEANS=logs/l5_twoway/t28/means.npz logs/l5_twoway/t33/t33.sbatch
 ``field``     the FIELD without an estimator: the same material lines (web-skin junctions, leading / trailing edge) on both meshes at the same heights, the two-point rotation of the
               segments between them, and the 0.5 m rigid-slab translations / rotations.
 ``bem``       the production BEM (``l5tw_t4_run.evaluate``, the settings of the run's own ``case/fluid.yaml``) on the frozen mean field with the twist of each estimator and mesh swapped in.
+
+T35 (odd/tasks/l5-two-way.md, S16): every stage but ``build`` takes ``--pair A B`` (default ``n20 n30``, first minus second; the second is the reference of the S6 band) among the fields of ``FIELDS``: the
+coupled runs ``n20`` / ``n30`` and the static proxies of ``tools/l5tw_t35_static_proxy.py`` (``n20o`` / ``n30o`` under the run's own stored loads, ``n20s`` / ``n30s`` / ``n40s`` under the common strip loads);
+``table`` and ``bem`` read the jsons beside ``--out`` (``logs/l5_twoway/t35/read_pair.sh`` runs the five stages of one pair).  ``trend --tags A B C --dirs <pair directories>`` tabulates every quantity over three
+fields (S6 band of the last two, monotone / oscillating).
 """
 
 from __future__ import annotations
@@ -46,13 +51,23 @@ import l5tw_t5f_core as F  # noqa: E402
 T33 = REPO / "logs/l5_twoway/t33"
 
 
-def structure_path(tag: str) -> Path:
-    """The ring / edge structure file of one mesh, written by ``build``."""
-    return T33 / f"structure_{tag}.npz"
+T35 = REPO / "logs/l5_twoway/t35"
+
+
+def structure_path(mesh: str) -> Path:
+    """The ring / edge structure file of one mesh: ``build`` (T33) for N20 / N30, ``tools/l5tw_t35_static_proxy.py solve`` (T35) for N40."""
+    return (T35 if mesh == "n40" else T33) / f"structure_{mesh}.npz"
 
 
 def cmd_build(a) -> int:
-    """Build the production participant of the run's own case and save what the read needs, in the shell-node indexing of the run's ``fields.vtu``.
+    """Build the production participant of the run's own case and save what the read needs (``build_structure``)."""
+    import l5tw_t30_delta_split as T30
+
+    return build_structure(T30.Setup(a.run, a.snap), a.means, a.out)
+
+
+def build_structure(su, means: Path, out: Path) -> int:
+    """Save what the read needs of the production participant of ``su`` (built here unless ``su.prod`` exists), in the shell-node indexing of ``means`` (``X`` of the run's ``fields.vtu``).
 
     Saved: the coupling-node and wall-edge index maps, the strip centre rings (the production read rings), the skin edges the production weights are made of, every corner
     edge of the full shell mesh and the ones of the web element sets, plus what the participant fed the BEM for the revolution-mean field (radius, twist, prebend).
@@ -60,10 +75,9 @@ def cmd_build(a) -> int:
     import l5tw_t30_delta_split as T30
     from scipy.spatial import cKDTree
 
-    su = T30.Setup(a.run, a.snap)
-    prod = su.participant()
-    pb, r, tw, info, _ = T30.f1_field(su, a.means)
-    X = np.load(a.means)["X"]
+    prod = su.prod if su.prod is not None else su.participant()
+    pb, r, tw, info, _ = T30.f1_field(su, means)
+    X = np.load(means)["X"]
     tree = cKDTree(X)
     d_c, cidx = tree.query(np.asarray(prod._ref_coords))
     viz = prod._viz_mesh
@@ -83,18 +97,18 @@ def cmd_build(a) -> int:
     if any(len(np.unique(labels[np.asarray(g, dtype=np.intp)])) != 1 for g in prod._strip_ring_indices):
         raise RuntimeError("a production strip ring is not one physical-ring label")
     ptr = np.concatenate([[0], np.cumsum([len(g) for g in rings])])
-    a.out.parent.mkdir(parents=True, exist_ok=True)
-    np.savez(a.out, coupling_idx=cidx, ring_label=ring_label, ring_ptr=ptr, ring_idx=np.concatenate(rings), skin_edges=skin_prod, all_edges=all_e, web_edges=web_e, span_dir=prod._span_dir,
+    out.parent.mkdir(parents=True, exist_ok=True)
+    np.savez(out, coupling_idx=cidx, ring_label=ring_label, ring_ptr=ptr, ring_idx=np.concatenate(rings), skin_edges=skin_prod, all_edges=all_e, web_edges=web_e, span_dir=prod._span_dir,
              sense=prod._twist_mesh_to_bem, ref_r=prod._ref_r, ref_twist=prod._ref_twist, strip_centres=prod._strip_centres, strip_widths=prod._strip_widths,
              prod_r=r, prod_twist=tw, prod_prebend=pb)
     key = {tuple(e) for e in all_e.tolist()}
-    meta = {"aeroelast": su.aeroelast_file, "run": str(a.run), "coupling_nodes": int(len(cidx)), "shell_nodes": int(len(X)), "full_mesh_nodes": int(len(vidx)),
+    meta = {"aeroelast": su.aeroelast_file, "run": str(su.fluid_yaml.parent.parent), "coupling_nodes": int(len(cidx)), "shell_nodes": int(len(X)), "full_mesh_nodes": int(len(vidx)),
             "n_all_edges": int(len(all_e)), "n_web_edges": int(len(web_e)), "n_skin_edges_production": int(len(skin_prod)),
             "production_skin_edges_inside_full_mesh": bool(all(tuple(e) in key for e in np.sort(skin_prod, axis=1).tolist())),
             "weights_mode": prod.section_weights_mode, "n_strips": len(rings), "ring_sizes": [len(g) for g in rings], "sense": float(prod._twist_mesh_to_bem),
             "element_sets": {k: len(v.elements) for k, v in viz.element_sets.items() if not k.startswith("SEC")},
             "section_sets": sum(k.startswith("SEC") for k in viz.element_sets), "n_physical_rings": int(labels.max()) + 1, "f1_info": info}
-    a.out.with_suffix(".json").write_text(json.dumps(meta, indent=1) + "\n")
+    out.with_suffix(".json").write_text(json.dumps(meta, indent=1) + "\n")
     print(json.dumps({k: meta[k] for k in meta if k not in ("ring_sizes", "f1_info", "element_sets")}, indent=1))
     print(json.dumps(info["mean_field_vs_mean_of_fed_values"]))
     return 0
@@ -104,9 +118,15 @@ def cmd_build(a) -> int:
 # common: the two meshes, the production read on shell indices, section geometry
 # ---------------------------------------------------------------------------------------------------------------
 SCRATCH = Path(os.environ.get("SCRATCH", ""))
-TAGS = ("n20", "n30")
+TAGS = ("n20", "n30")  # the pair every stage reads (``--pair``), first minus second; the second is the reference of the S6 band
 RUNS = {"n20": SCRATCH / "l5_twoway/t24/n20_sv_tight60_kgu_false-11780239", "n30": SCRATCH / "l5_twoway/t28/n30_sv_tight60_kgu_false-11781412"}
-MEANS = {"n20": REPO / "logs/l5_twoway/t24/tight60_false_means.npz", "n30": REPO / "logs/l5_twoway/t28/means.npz"}
+# field tag -> (mesh whose ring structure it is read with, means file).  n20 / n30 = the coupled runs; the T35 static proxies (``tools/l5tw_t35_static_proxy.py``): ``<mesh>o`` = the production
+# operator under the run's own stored nodal mean loads, ``<mesh>s`` = under the mean strip loads of the N30 run through the production projector of that mesh
+FIELDS = {"n20": ("n20", REPO / "logs/l5_twoway/t24/tight60_false_means.npz"), "n30": ("n30", REPO / "logs/l5_twoway/t28/means.npz"),
+          **{f"{m}{k}": (m, T35 / f"proxy_{m}{k}.npz") for m, k in (("n20", "o"), ("n30", "o"), ("n20", "s"), ("n30", "s"), ("n40", "s"))}}
+COUPLED = {"n20": "n20", "n30": "n30", "n20o": "n20", "n30o": "n30"}  # the coupled run a field is closed against in the loads (same mesh, same loads)
+DESC = {"n20": "N20 11780239", "n30": "N30 11781412", "n20o": "N20o (static proxy, N20 own loads)", "n30o": "N30o (static proxy, N30 own loads)", "n20s": "N20s (static proxy, common strip loads)",
+        "n30s": "N30s (static proxy, common strip loads)", "n40s": "N40s (static proxy, common strip loads)"}
 TABLE_T28 = REPO / "logs/l5_twoway/t28/table.json"
 DEFAULT_SNAP = SCRATCH / "tmp/l5_t22/snap"
 PRECONE = -4.0
@@ -136,6 +156,20 @@ def use_snapshot(snap: Path) -> None:
 
     if (C5.R_ROTOR, C5.R_HUB) != (R_ROTOR, R_HUB):
         raise RuntimeError("R_ROTOR / R_HUB of l5tw_t5_core changed")
+
+
+def tlabel(tag: str) -> str:
+    """Display name of a field tag: ``n20`` -> ``N20``, ``n30o`` -> ``N30o``."""
+    return tag[0].upper() + tag[1:]
+
+
+def load_structure(tag: str) -> dict:
+    """Ring / edge structure of the mesh of field ``tag`` plus what the field itself feeds the BEM (``prod_*``: the ones of the structure file for a coupled run, the proxy's own for a proxy)."""
+    mesh, means = FIELDS[tag]
+    st = dict(np.load(structure_path(mesh)))
+    fed = np.load(means)
+    st.update({k: fed[k] for k in ("prod_r", "prod_twist", "prod_prebend") if k in fed.files})
+    return st
 
 
 def beamdyn_kp() -> np.ndarray:
@@ -174,8 +208,8 @@ class Mesh:
 
     def __init__(self, tag: str):
         self.tag = tag
-        mz = np.load(MEANS[tag])
-        st = np.load(structure_path(tag))
+        mz = np.load(FIELDS[tag][1])
+        st = load_structure(tag)
         self.st = st
         self.X, self.U = mz["X"], mz["U"]
         self.Xb, self.Ub = F.blade_frame_fields(self.X, self.U, PRECONE)
@@ -415,18 +449,19 @@ def profile_at(p: dict, est: str, z) -> np.ndarray:
 
 
 def profile_compare(prof: dict) -> dict:
-    """N20 - N30 per estimator, two ways (the S6 count is per strip against 1 % of |N30|, which blows up near a zero crossing, so the strips outside 1 % of the profile PEAK |N30| are listed too): ``own_ring`` = the production strip rings (each mesh its own ring, what a run feeds the BEM; the slab read is the 0.5 m slab profile at the station,
+    """First minus second field of ``TAGS`` per estimator, two ways (the S6 count is per strip against 1 % of |second|, which blows up near a zero crossing, so the strips outside 1 % of the profile PEAK |second| are listed too): ``own_ring`` = the production strip rings (each mesh its own ring, what a run feeds the BEM; the slab read is the 0.5 m slab profile at the station,
     the T5f report definition) and ``same_z`` = the all-ring profile of each mesh read at the same height ``ref_r - hub``.  Stations r/R 0.6 / 0.8 / 0.95; the S6 count is over the strips
     from r/R 0.5 where both reads exist; ``max`` is the largest absolute difference there."""
-    p20, p30 = prof["n20"], prof["n30"]
-    ref_r = np.array(p20["strips"]["ref_r"])
+    ta, tb = TAGS
+    pa, pb = prof[ta], prof[tb]
+    ref_r = np.array(pa["strips"]["ref_r"])
     zs = ref_r - R_HUB
     zst = {str(x): x * R_ROTOR - R_HUB for x in STATIONS}
     out = {}
     for e in ESTIMATORS:
-        reads = {"own_ring": [np.array(p["strips"]["deg"][e]) for p in (p20, p30)], "same_z": [profile_at(p, e, zs) for p in (p20, p30)]}
-        st_own = [{s: float(profile_at(p, e, zst[s])[0]) if e in SLAB_LIKE else float(np.interp(float(s) * R_ROTOR, ref_r, np.array(p["strips"]["deg"][e]))) for s in zst} for p in (p20, p30)]
-        st_same = [{s: float(profile_at(p, e, zst[s])[0]) for s in zst} for p in (p20, p30)]
+        reads = {"own_ring": [np.array(p["strips"]["deg"][e]) for p in (pa, pb)], "same_z": [profile_at(p, e, zs) for p in (pa, pb)]}
+        st_own = [{s: float(profile_at(p, e, zst[s])[0]) if e in SLAB_LIKE else float(np.interp(float(s) * R_ROTOR, ref_r, np.array(p["strips"]["deg"][e]))) for s in zst} for p in (pa, pb)]
+        st_same = [{s: float(profile_at(p, e, zst[s])[0]) for s in zst} for p in (pa, pb)]
         rec = {}
         for name, (x, y), (sx, sy) in (("own_ring", reads["own_ring"], st_own), ("same_z", reads["same_z"], st_same)):
             d = x - y
@@ -435,32 +470,32 @@ def profile_compare(prof: dict) -> dict:
             core = ok & (ref_r <= CORE_MAX_RR * R_ROTOR)
             peak = float(np.nanmax(np.abs(y[ref_r >= 0.5 * R_ROTOR])))
             k = int(np.flatnonzero(ok)[np.argmax(np.abs(d[ok]))]) if ok.any() else -1
-            rec[name] = {"n20": x.tolist(), "n30": y.tolist(), "diff_deg": d.tolist(), "diff_pct_of_abs_n30": rel.tolist(), "n_strips_ge_0.5R": int(ok.sum()),
+            rec[name] = {ta: x.tolist(), tb: y.tolist(), "diff_deg": d.tolist(), "diff_pct_of_abs_ref": rel.tolist(), "n_strips_ge_0.5R": int(ok.sum()),
                          "n_outside_1pct": int((np.abs(rel[ok]) > BAND_PCT).sum()), "rms_deg": float(np.sqrt(np.mean(d[ok] ** 2))) if ok.any() else float("nan"),
                          "max_abs_deg": float(np.abs(d[k])) if k >= 0 else float("nan"), "max_at_r_over_R": float(ref_r[k] / R_ROTOR) if k >= 0 else float("nan"),
-                         "peak_abs_n30_deg": peak, "core_median_abs_deg": float(np.median(np.abs(d[core]))),
+                         "peak_abs_ref_deg": peak, "core_median_abs_deg": float(np.median(np.abs(d[core]))),
                          "outside_1pct_of_peak_r_over_R": [round(float(v), 3) for v in ref_r[ok & (np.abs(d) > 0.01 * peak)] / R_ROTOR],
-                         "stations": {s: {"n20": sx[s], "n30": sy[s], "diff_deg": sx[s] - sy[s], "diff_pct_of_abs_n30": 100.0 * (sx[s] - sy[s]) / abs(sy[s])} for s in zst}}
+                         "stations": {s: {ta: sx[s], tb: sy[s], "diff_deg": sx[s] - sy[s], "diff_pct_of_abs_ref": 100.0 * (sx[s] - sy[s]) / abs(sy[s])} for s in zst}}
         out[e] = rec
-    out["ring_z_offset_m"] = {"n20_minus_station": (np.array(p20["strips"]["z"]) - zs).tolist(), "n30_minus_station": (np.array(p30["strips"]["z"]) - zs).tolist()}
+    out["ring_z_offset_m"] = {f"{ta}_minus_station": (np.array(pa["strips"]["z"]) - zs).tolist(), f"{tb}_minus_station": (np.array(pb["strips"]["z"]) - zs).tolist()}
     return out
 
 
 def diff_bins(prof: dict, width: float = 5.0) -> dict:
-    """N20 - N30 of every all-ring profile per ``width`` m bin of z, N30 interpolated to the N20 ring heights: ``n`` rings, mean / min / max difference [deg] and the mean |N30| [deg].  A spanwise bias shows
+    """First minus second field of ``TAGS``, every all-ring profile per ``width`` m bin of z, the second interpolated to the ring heights of the first: ``n`` rings, mean / min / max difference [deg] and the mean |N30| [deg].  A spanwise bias shows
     as a mean that stays away from zero over neighbouring bins, a point artefact as a min / max far from a small mean."""
-    p20, p30 = prof["n20"], prof["n30"]
+    pa, pb = (prof[t] for t in TAGS)
     out = {}
     for e in ESTIMATORS:
-        z20, z30 = np.array(p20["rings"]["z"]), np.array(p30["rings"]["z"])
-        a, b = np.array(p20["rings"]["deg"][e], float), np.array(p30["rings"]["deg"][e], float)
+        z20, z30 = np.array(pa["rings"]["z"]), np.array(pb["rings"]["z"])
+        a, b = np.array(pa["rings"]["deg"][e], float), np.array(pb["rings"]["deg"][e], float)
         d = a - interp_nan(z20, z30, b)
         rows = []
         for lo in np.arange(55.0, 120.0, width):
             ok = (z20 >= lo) & (z20 < lo + width) & np.isfinite(d)
             if ok.any():
                 rows.append({"z_from": float(lo), "n": int(ok.sum()), "mean": float(d[ok].mean()), "min": float(d[ok].min()), "max": float(d[ok].max()),
-                             "mean_abs_n30": float(np.abs(interp_nan(z20[ok], z30, b)).mean())})
+                             "mean_abs_ref": float(np.abs(interp_nan(z20[ok], z30, b)).mean())})
         out[e] = rows
     return out
 
@@ -633,18 +668,19 @@ def pair_rotation_deg(Xp, Up, Xq, Uq) -> float:
     return float(np.degrees((d[0] * dl[1] - d[1] * dl[0]) / (d @ d)))
 
 
-def slab_compare(m20: Mesh, m30: Mesh, kp: np.ndarray) -> dict:
-    """Slab translations and rotations of both meshes on the common grid ``z = 0.25 + 0.5 j`` from r/R 0.5 to the last 0.5 m slab (linear in z from each mesh's own slab centres)."""
-    s20, s30 = slab_profile(m20, kp), slab_profile(m30, kp)
+def slab_compare(ma: Mesh, mb: Mesh, kp: np.ndarray) -> dict:
+    """Slab translations and rotations of both fields on the common grid ``z = 0.25 + 0.5 j`` from r/R 0.5 to the last 0.5 m slab (linear in z from each field's own slab centres)."""
+    ta, tb = ma.tag, mb.tag
+    s20, s30 = slab_profile(ma, kp), slab_profile(mb, kp)
     zg = np.arange(Z_MIN + 0.25, min(s20["z"].max(), s30["z"].max()), 0.5)
     q = {}
     for name, key, col in (("flap_m", "t", 0), ("edge_m", "t", 1), ("axial_m", "t", 2), ("wx_deg", "w", 0), ("wy_deg", "w", 1), ("wz_deg", "w", 2)):
         a = np.interp(zg, s20["z"], s20[key][:, col])
         b = np.interp(zg, s30["z"], s30[key][:, col])
-        st = {str(x): {"n20": float(np.interp(x * R_ROTOR - R_HUB, zg, a)), "n30": float(np.interp(x * R_ROTOR - R_HUB, zg, b))} for x in STATIONS}
+        st = {str(x): {ta: float(np.interp(x * R_ROTOR - R_HUB, zg, a)), tb: float(np.interp(x * R_ROTOR - R_HUB, zg, b))} for x in STATIONS}
         for v in st.values():
-            v["diff"] = v["n20"] - v["n30"]
-        q[name] = {"z": zg.tolist(), "n20": a.tolist(), "n30": b.tolist(), "max_abs_diff": float(np.abs(a - b).max()), "rms_diff": float(np.sqrt(np.mean((a - b) ** 2))),
+            v["diff"] = v[ta] - v[tb]
+        q[name] = {"z": zg.tolist(), ta: a.tolist(), tb: b.tolist(), "max_abs_diff": float(np.abs(a - b).max()), "rms_diff": float(np.sqrt(np.mean((a - b) ** 2))),
                    "at_max_z": float(zg[np.argmax(np.abs(a - b))]), "stations": st}
     return q
 
@@ -673,31 +709,33 @@ def on_seam(line, z: np.ndarray):
     return np.column_stack([np.interp(z, zl, X[:, i]) for i in range(3)]), np.column_stack([np.interp(z, zl, U[:, i]) for i in range(3)])
 
 
-def material_points(m20: Mesh, m30: Mesh) -> dict:
-    """The same material lines on both meshes, at the same heights: the displacement of the six seams (web-skin junctions, leading / trailing edge) and the in-plane rotation of the segments
-    between them (the two webs, the two caps, the chord), from the N20 ring heights between r/R 0.5 and the end of the overlap.  No estimator: two points, their reference positions and their
+def material_points(ma: Mesh, mb: Mesh) -> dict:
+    """The same material lines of both fields, at the same heights: the displacement of the six seams (web-skin junctions, leading / trailing edge) and the in-plane rotation of the segments
+    between them (the two webs, the two caps, the chord), from the first field's ring heights between r/R 0.5 and the end of the overlap.  No estimator: two points, their reference positions and their
     displacements.  ``dX`` is the distance of the same seam between the meshes (the identity check of the material point)."""
-    l20, l30 = seam_lines(m20), seam_lines(m30)
+    ta, tb = ma.tag, mb.tag
+    l20, l30 = seam_lines(ma), seam_lines(mb)
     hi = min(min(v[0].max() for v in l20.values()), min(v[0].max() for v in l30.values()))
     lo = max(Z_MIN, max(v[0].min() for v in l20.values()), max(v[0].min() for v in l30.values()))
-    zg = np.array([z for z, _ in m20.groups if lo <= z <= hi])
+    zg = np.array([z for z, _ in ma.groups if lo <= z <= hi])
     p20 = {k: on_seam(l20[k], zg) for k in POINTS}
     p30 = {k: on_seam(l30[k], zg) for k in POINTS}
     rot = lambda p, a, b: [pair_rotation_deg(p[a][0][i], p[a][1][i], p[b][0][i], p[b][1][i]) for i in range(len(zg))]  # noqa: E731
     return {"z": zg.tolist(), "dX_m": {k: np.linalg.norm(p20[k][0] - p30[k][0], axis=1).tolist() for k in POINTS},
-            "dU_bd_m": {k: C.mesh_to_bd(p20[k][1] - p30[k][1]).T.tolist() for k in POINTS}, "U20_bd_m": {k: C.mesh_to_bd(p20[k][1]).T.tolist() for k in POINTS},
-            "rot20_deg": {p: rot(p20, a, b) for p, (a, b) in PAIRS.items()}, "rot30_deg": {p: rot(p30, a, b) for p, (a, b) in PAIRS.items()}}
+            "dU_bd_m": {k: C.mesh_to_bd(p20[k][1] - p30[k][1]).T.tolist() for k in POINTS},
+            "U_bd_m": {ta: {k: C.mesh_to_bd(p20[k][1]).T.tolist() for k in POINTS}, tb: {k: C.mesh_to_bd(p30[k][1]).T.tolist() for k in POINTS}},
+            "rot_deg": {ta: {p: rot(p20, a, b) for p, (a, b) in PAIRS.items()}, tb: {p: rot(p30, a, b) for p, (a, b) in PAIRS.items()}}}
 
 
 def cmd_field(a) -> int:
     use_snapshot(a.snap)
     kp = beamdyn_kp()
-    m20, m30 = Mesh("n20"), Mesh("n30")
-    doc = {"aeroelast": sys.modules["aeroelast"].__file__, "slab": slab_compare(m20, m30, kp), "material_points": material_points(m20, m30)}
+    ma, mb = (Mesh(t) for t in TAGS)
+    doc = {"aeroelast": sys.modules["aeroelast"].__file__, "slab": slab_compare(ma, mb, kp), "material_points": material_points(ma, mb)}
     a.out.parent.mkdir(parents=True, exist_ok=True)
     a.out.write_text(json.dumps(doc, indent=1) + "\n")
     mp = doc["material_points"]
-    print("slab max |N20 - N30|:", {k: round(v["max_abs_diff"], 5) for k, v in doc["slab"].items()})
+    print(f"slab max |{tlabel(TAGS[0])} - {tlabel(TAGS[1])}|:", {k: round(v["max_abs_diff"], 5) for k, v in doc["slab"].items()})
     print("material points:", len(mp["z"]), "rings, max seam distance between the meshes m", max(max(v) for v in mp["dX_m"].values()))
     return 0
 
@@ -726,12 +764,13 @@ def cmd_bem(a) -> int:
     use_snapshot(a.snap)
     import l5tw_t30_delta_split as T30
 
-    prof = json.loads(a.profiles.read_text())
-    st = {t: np.load(structure_path(t)) for t in TAGS}
-    coupled = {t: {q: next(r for r in json.loads(TABLE_T28.read_text()) if r["q"].startswith(f"{q} "))[t] * 1e6 for q in QTY} for t in TAGS}
-    su = T30.Setup(RUNS["n20"], a.snap)
+    ta, tb = TAGS
+    prof = json.loads((a.profiles or a.out.parent / "profiles.json").read_text())
+    st = {t: load_structure(t) for t in TAGS}
+    coupled = {t: {q: next(r for r in json.loads(TABLE_T28.read_text()) if r["q"].startswith(f"{q} "))[COUPLED[t]] * 1e6 for q in QTY} for t in TAGS if t in COUPLED}
+    su = T30.Setup(RUNS["n20"], a.snap)  # the BEM block of the run's fluid.yaml is the same for every mesh (the case differs in chord_divisions only)
     rigid = su.rigid()
-    ref_r = st["n20"]["ref_r"]
+    ref_r = st[ta]["ref_r"]
     pct = lambda e: {q: 100.0 * (e[q] / rigid[q] - 1.0) for q in QTY}  # noqa: E731
     cache: dict[str, dict] = {}
 
@@ -747,16 +786,16 @@ def cmd_bem(a) -> int:
             tw, filled[f"{t}/{est}"] = twist_input(prof, st, t, est)
             run(f"{t} field, {t} {est} twist", t, tw)
         run(f"{t} field, reference twist (scale 0)", t, st[t]["ref_twist"])
-    other = {"n20": "n30", "n30": "n20"}
+    other = {ta: tb, tb: ta}
     for t in TAGS:
         for est in ("production", *[e for e in ESTIMATORS if e != "skin_arc"]):
             run(f"{t} field, {other[t]} {est} twist", t, twist_input(prof, st, other[t], est)[0])
-    base, swap = twist_input(prof, st, "n20", "production")[0], twist_input(prof, st, "n30", "production")[0]
+    base, swap = twist_input(prof, st, ta, "production")[0], twist_input(prof, st, tb, "production")[0]
     for name, (lo, hi) in SWAP_REGIONS.items():
         sel = (ref_r >= lo * R_ROTOR) & (ref_r < hi * R_ROTOR)
-        run(f"n20 field, n30 production twist on {name} only", "n20", np.where(sel, swap, base))
+        run(f"{ta} field, {tb} production twist on {name} only", ta, np.where(sel, swap, base))
     doc = {"aeroelast": sys.modules["aeroelast"].__file__, "bem_settings": {"fluid_yaml": str(su.fluid_yaml), "kw": su.kw, "v_inf": su.v, "rpm": su.rpm, "pitch": su.pitch, "n_az": 36},
-           "rigid": rigid, "coupled_means_t28": coupled, "closure_pp_of_rigid": {t: {q: 100.0 * (cache[f"{t} field, {t} production twist"]["abs"][q] - coupled[t][q]) / rigid[q] for q in QTY} for t in TAGS},
+           "rigid": rigid, "pair": list(TAGS), "coupled_means_t28": coupled, "closure_pp_of_rigid": {t: {q: 100.0 * (cache[f"{t} field, {t} production twist"]["abs"][q] - coupled[t][q]) / rigid[q] for q in QTY} for t in coupled},
            "strips_filled_with_production": filled, "variants": cache,
            "swap_strips": {n: [int(i) for i in np.flatnonzero((ref_r >= lo * R_ROTOR) & (ref_r < hi * R_ROTOR))] for n, (lo, hi) in SWAP_REGIONS.items()}}
     a.out.parent.mkdir(parents=True, exist_ok=True)
@@ -783,55 +822,59 @@ def nearest(z, zq: float) -> int:
 def table_field(f: dict) -> list[str]:
     mp, sl = f["material_points"], f["slab"]
     z = np.array(mp["z"])
+    ta, tb = TAGS
+    A, B = tlabel(ta), tlabel(tb)
     out = ["## 1. FIELD or READ: the same material lines on both meshes, no estimator",
-           (f"Seams on the {len(z)} N20 rings with two webs from z {z.min():.1f} to {z.max():.1f} m (r/R 0.5 to the last overlap); N30 read at the same heights. Distance between the same seam on the two meshes: "
-            f"max {max(max(v) for v in mp['dX_m'].values()) * 1e3:.2f} mm. Blade frame, BeamDyn components (flap +downwind, edge, axial), N20 - N30 [m]."), ""]
+           (f"Seams on the {len(z)} {A} rings with two webs from z {z.min():.1f} to {z.max():.1f} m (r/R 0.5 to the last overlap); {B} read at the same heights. Distance between the same seam on the two meshes: "
+            f"max {max(max(v) for v in mp['dX_m'].values()) * 1e3:.2f} mm. Blade frame, BeamDyn components (flap +downwind, edge, axial), {A} - {B} [m]."), ""]
     rows = []
     for k in POINTS:
-        dU, U = np.array(mp["dU_bd_m"][k]), np.array(mp["U20_bd_m"][k])
+        dU, U = np.array(mp["dU_bd_m"][k]), np.array(mp["U_bd_m"][ta][k])
         cells = []
         for x in STATIONS:
             i = nearest(z, x * R_ROTOR - R_HUB)
             cells.append(f"{dU[0][i]:+.4f} ({100 * dU[0][i] / U[0][i]:+.2f} %)")
         rows.append([k, *cells, f"{np.abs(dU[0]).max():.4f}", f"{np.abs(dU[1]).max():.4f}", f"{np.abs(dU[2]).max():.4f}"])
-    out += md(rows, ["seam", "dflap 0.6 R (% of N20)", "0.8 R", "0.95 R", "max |dflap|", "max |dedge|", "max |daxial|"])
-    out += ["Rigid-slab fit (0.5 m slabs, 6 parameters about the reference axis), common grid z = 0.25 + 0.5 j, N20 - N30:", ""]
-    rows = [[k, *[f"{v['stations'][str(x)]['n20']:+.4f} / {v['stations'][str(x)]['n30']:+.4f} / {v['stations'][str(x)]['diff']:+.4f}" for x in STATIONS], f"{v['max_abs_diff']:.4f} @ z {v['at_max_z']:.2f}", f"{v['rms_diff']:.4f}"]
+    out += md(rows, ["seam", f"dflap 0.6 R (% of {A})", "0.8 R", "0.95 R", "max |dflap|", "max |dedge|", "max |daxial|"])
+    out += [f"Rigid-slab fit (0.5 m slabs, 6 parameters about the reference axis), common grid z = 0.25 + 0.5 j, {A} - {B}:", ""]
+    rows = [[k, *[f"{v['stations'][str(x)][ta]:+.4f} / {v['stations'][str(x)][tb]:+.4f} / {v['stations'][str(x)]['diff']:+.4f}" for x in STATIONS], f"{v['max_abs_diff']:.4f} @ z {v['at_max_z']:.2f}", f"{v['rms_diff']:.4f}"]
             for k, v in sl.items()]
-    out += md(rows, ["slab quantity (m or deg)", "0.6 R N20 / N30 / diff", "0.8 R", "0.95 R", "max |diff|", "rms diff"])
-    out += ["Two-point in-plane rotation of the segments between seams [deg, mesh sense] at the seam heights nearest the stations (N20 / N30 / N20 - N30); `max` over the whole overlap:", ""]
+    out += md(rows, ["slab quantity (m or deg)", f"0.6 R {A} / {B} / diff", "0.8 R", "0.95 R", "max |diff|", "rms diff"])
+    out += [f"Two-point in-plane rotation of the segments between seams [deg, mesh sense] at the seam heights nearest the stations ({A} / {B} / {A} - {B}); `max` over the whole overlap:", ""]
     rows = []
     for k in PAIRS:
-        a, b = np.array(mp["rot20_deg"][k]), np.array(mp["rot30_deg"][k])
+        a, b = np.array(mp["rot_deg"][ta][k]), np.array(mp["rot_deg"][tb][k])
         cells = [f"{a[i]:+.4f} / {b[i]:+.4f} / {a[i] - b[i]:+.4f}" for i in (nearest(z, x * R_ROTOR - R_HUB) for x in STATIONS)]
         rows.append([k, *cells, f"{np.abs(a - b).max():.4f} @ z {z[np.argmax(np.abs(a - b))]:.1f}"])
     return [*out, *md(rows, ["segment", "0.6 R", "0.8 R", "0.95 R", "max |diff|"])]
 
 
 def table_profiles(d: dict) -> list[str]:
-    c, out = d["compare"], ["## 2. Spanwise profile of the section rotation, every strip (N20 11780239 vs N30 11781412)", ""]
+    ta, tb = TAGS
+    A, B = tlabel(ta), tlabel(tb)
+    c, out = d["compare"], [f"## 2. Spanwise profile of the section rotation, every strip ({DESC[ta]} vs {DESC[tb]})", ""]
     out += [("Stations (mesh sense, deg). `own ring` = the production strip ring of each mesh (slab: the 0.5 m slab profile at the station, the T5f report definition); `same z` = each mesh's all-ring profile read at the "
-             "same height. Difference = N20 - N30; % of |N30|; S6 band 1 %."), ""]
+             f"same height. Difference = {A} - {B}; % of |{B}|; S6 band 1 %."), ""]
     rows = []
     for e in ESTIMATORS:
         for name in ("own_ring", "same_z"):
             r = c[e][name]
-            cells = [f"{r['stations'][s]['n20']:+.4f} / {r['stations'][s]['n30']:+.4f} / {r['stations'][s]['diff_deg']:+.4f} ({r['stations'][s]['diff_pct_of_abs_n30']:+.2f} %"
-                     f"{' OUT' if abs(r['stations'][s]['diff_pct_of_abs_n30']) > BAND_PCT else ''})" for s in map(str, STATIONS)]
+            cells = [f"{r['stations'][s][ta]:+.4f} / {r['stations'][s][tb]:+.4f} / {r['stations'][s]['diff_deg']:+.4f} ({r['stations'][s]['diff_pct_of_abs_ref']:+.2f} %"
+                     f"{' OUT' if abs(r['stations'][s]['diff_pct_of_abs_ref']) > BAND_PCT else ''})" for s in map(str, STATIONS)]
             rows.append([f"{e}{' (PRODUCTION)' if e == 'skin_arc' else ''}", name.replace("_", " "), *cells, f"{r['n_outside_1pct']} / {r['n_strips_ge_0.5R']}", f"{r['rms_deg']:.4f}",
-                         f"{r['max_abs_deg']:.4f} @ {r['max_at_r_over_R']:.3f}", f"{r['core_median_abs_deg']:.4f}", f"{len(r['outside_1pct_of_peak_r_over_R'])} (limit {0.01 * r['peak_abs_n30_deg']:.3f} deg): "
+                         f"{r['max_abs_deg']:.4f} @ {r['max_at_r_over_R']:.3f}", f"{r['core_median_abs_deg']:.4f}", f"{len(r['outside_1pct_of_peak_r_over_R'])} (limit {0.01 * r['peak_abs_ref_deg']:.3f} deg): "
                          + " ".join(f"{v:.2f}" for v in r["outside_1pct_of_peak_r_over_R"])])
-    out += md(rows, ["estimator", "read", "0.6 R N20 / N30 / diff", "0.8 R", "0.95 R", "strips > 1 % of |N30| (r/R >= 0.5)", "rms diff", "max |diff| @ r/R", "median |diff| r/R 0.5-0.96", "strips > 1 % of the peak |N30|: r/R"])
-    out += ["Every strip from r/R 0.5, own ring, difference N20 - N30 in deg (production also N20, N30 values; ring z offset to the station [m] N20 / N30):", ""]
-    ref_r = np.array(d["meshes"]["n20"]["strips"]["ref_r"])
+    out += md(rows, ["estimator", "read", f"0.6 R {A} / {B} / diff", "0.8 R", "0.95 R", f"strips > 1 % of |{B}| (r/R >= 0.5)", "rms diff", "max |diff| @ r/R", "median |diff| r/R 0.5-0.96", f"strips > 1 % of the peak |{B}|: r/R"])
+    out += [f"Every strip from r/R 0.5, own ring, difference {A} - {B} in deg (production also {A}, {B} values; ring z offset to the station [m] {A} / {B}):", ""]
+    ref_r = np.array(d["meshes"][ta]["strips"]["ref_r"])
     off = c["ring_z_offset_m"]
     rows = []
     for k in np.flatnonzero(ref_r >= 0.5 * R_ROTOR):
         pr = c["skin_arc"]["own_ring"]
-        rows.append([f"{ref_r[k] / R_ROTOR:.3f}", f"{pr['n20'][k]:+.3f}", f"{pr['n30'][k]:+.3f}", f"{pr['diff_deg'][k]:+.4f}", f"{pr['diff_pct_of_abs_n30'][k]:+.2f} %",
-                     *[g(c[e]["own_ring"]["diff_deg"][k], 4) for e in ESTIMATORS if e != "skin_arc"], f"{off['n20_minus_station'][k]:+.2f} / {off['n30_minus_station'][k]:+.2f}"])
-    out += md(rows, ["r/R", "prod N20", "prod N30", "prod diff", "prod diff %", *[f"{e} diff" for e in ESTIMATORS if e != "skin_arc"], "ring dz"])
-    out += ["N20 - N30 per 5 m bin of z over every N20 ring (N30 interpolated): mean / min / max [deg] and mean |N30|; ring irregularity of the bin (rings, skin-count changes, rings without exactly 4 junctions) N20 | N30:", ""]
+        rows.append([f"{ref_r[k] / R_ROTOR:.3f}", f"{pr[ta][k]:+.3f}", f"{pr[tb][k]:+.3f}", f"{pr['diff_deg'][k]:+.4f}", f"{pr['diff_pct_of_abs_ref'][k]:+.2f} %",
+                     *[g(c[e]["own_ring"]["diff_deg"][k], 4) for e in ESTIMATORS if e != "skin_arc"], f"{off[f'{ta}_minus_station'][k]:+.2f} / {off[f'{tb}_minus_station'][k]:+.2f}"])
+    out += md(rows, ["r/R", f"prod {A}", f"prod {B}", "prod diff", "prod diff %", *[f"{e} diff" for e in ESTIMATORS if e != "skin_arc"], "ring dz"])
+    out += [f"{A} - {B} per 5 m bin of z over every {A} ring ({B} interpolated): mean / min / max [deg] and mean |{B}|; ring irregularity of the bin (rings, skin-count changes, rings without exactly 4 junctions) {A} | {B}:", ""]
     rows = []
     for b in d["diff_bins"]["skin_arc"]:
         lo = b["z_from"]
@@ -840,8 +883,8 @@ def table_profiles(d: dict) -> list[str]:
         for e in ESTIMATORS:
             bb = next((x for x in d["diff_bins"][e] if x["z_from"] == lo), None)
             cells.append("-" if bb is None else f"{bb['mean']:+.3f} [{bb['min']:+.3f}, {bb['max']:+.3f}]")
-        rows.append([f"{lo:.0f}-{lo + 5:.0f}", f"{b['mean_abs_n30']:.2f}", *cells, " | ".join(f"{ft[t]['n_rings']}, {ft[t]['n_skin_count_changes']}, {ft[t]['n_rings_not_4_junctions']}" for t in TAGS)])
-    out += md(rows, ["z bin [m]", "mean |prod N30|", *ESTIMATORS, "rings, changes, not-4 (N20 | N30)"])
+        rows.append([f"{lo:.0f}-{lo + 5:.0f}", f"{b['mean_abs_ref']:.2f}", *cells, " | ".join(f"{ft[t]['n_rings']}, {ft[t]['n_skin_count_changes']}, {ft[t]['n_rings_not_4_junctions']}" for t in TAGS)])
+    out += md(rows, ["z bin [m]", f"mean |prod {B}|", *ESTIMATORS, f"rings, changes, not-4 ({A} | {B})"])
     out += [f"Profile roughness (rms second difference over rings, z >= {Z_MIN} m, deg): " + "; ".join(f"{t} " + ", ".join(f"{e} {d['roughness_deg'][t][e]:.3f}" for e in ESTIMATORS) for t in TAGS), ""]
     out += ["Rings around the 0.8 R station (z 92.81 m), production read, ring node count and junction count, both meshes:", ""]
     rows = []
@@ -868,9 +911,9 @@ def table_decomp(dc: dict) -> list[str]:
                          f"{r['dilation_1e3']:+.2f} / {r['shear1_1e3']:+.2f} / {r['shear2_1e3']:+.2f}", reg, sp("equal"), sp("skin_web")])
     out += md(rows, ["r/R", "mesh", "ring z", "nodes skin+web", "web window", "omega (production)", "bending term", "dilation / shear1 / shear2", "residual rms by region [mm]", "equal - production", "skin+web - production"])
     out += [("Production strip read = affine rotation of the raw field + the bending / tangent term (the removal of the rigid bending field, from the 5-strip centroid line of unweighted ring-mean displacements); "
-             "strips from r/R 0.7, deg, N20 / N30 / N20 - N30:"), ""]
+             f"strips from r/R 0.7, deg, {tlabel(TAGS[0])} / {tlabel(TAGS[1])} / {tlabel(TAGS[0])} - {tlabel(TAGS[1])}:"), ""]
     rows = []
-    a, b = dc["meshes"]["n20"], dc["meshes"]["n30"]
+    a, b = dc["meshes"][TAGS[0]], dc["meshes"][TAGS[1]]
     for k in np.flatnonzero(np.array(a["ref_r"]) >= 0.7 * R_ROTOR):
         ra, rb = a["strips"][k], b["strips"][k]
         raw = (ra["omega_deg"] - ra["bending_term_deg"], rb["omega_deg"] - rb["bending_term_deg"])
@@ -893,8 +936,8 @@ def table_bem(b: dict) -> list[str]:
            f"Closure (BEM on the mean field with the participant's own twist vs the coupled run means, pp of rigid): {closure}",
            (f"Rigid twin on this path: thrust {b['rigid']['thrust'] * 1e-6:.4f} MN, torque {b['rigid']['torque'] * 1e-6:.4f} MN m, power {b['rigid']['power'] * 1e-6:.4f} MW. "
             f"Strips without a value of the estimator keep the production value of the same mesh: {filled}"), "",
-           "Flexible-minus-rigid (% of rigid) and the change against the reference line (n20 field, n20 production twist), pp of rigid:", ""]
-    ref = b["variants"]["n20 field, n20 production twist"]["delta_pct"]
+           f"Flexible-minus-rigid (% of rigid) and the change against the reference line ({TAGS[0]} field, {TAGS[0]} production twist), pp of rigid:", ""]
+    ref = b["variants"][f"{TAGS[0]} field, {TAGS[0]} production twist"]["delta_pct"]
     rows = []
     for lab, v in b["variants"].items():
         dp = v["delta_pct"]
@@ -902,32 +945,33 @@ def table_bem(b: dict) -> list[str]:
         rows.append([lab, f"{dp['thrust']:+.3f}", f"{dp['power']:+.3f}", f"{v['abs']['thrust'] * 1e-6:.4f} / {v['abs']['power'] * 1e-6:.4f}", f"{change[0]:+.3f}", f"{change[1]:+.3f}",
                      "outside" if max(abs(c) for c in change) > BAND_PP else "inside"])
     out += md(rows, ["variant", "thrust delta %", "power = torque delta %", "thrust MN / power MW", "thrust vs reference pp", "power vs reference pp", "0.2 pp band"])
-    out += ["Mesh band of every estimator in the loads: the same frozen field with the estimator's twist of N20 minus of N30 (pp of rigid; S6 0.2 pp):", ""]
+    ta, tb = TAGS
+    A, B = tlabel(ta), tlabel(tb)
+    out += [f"Mesh band of every estimator in the loads: the same frozen field with the estimator's twist of {A} minus of {B} (pp of rigid; S6 0.2 pp):", ""]
     rows = []
     for e in ("production", *[e for e in ESTIMATORS if e != "skin_arc"]):
         cells = []
         for t in TAGS:
-            o = "n30" if t == "n20" else "n20"
+            o = tb if t == ta else ta
             a1, a2 = b["variants"][f"{t} field, {t} {e} twist"]["delta_pct"], b["variants"][f"{t} field, {o} {e} twist"]["delta_pct"]
-            sign = 1.0 if t == "n20" else -1.0
+            sign = 1.0 if t == ta else -1.0
             cells.append(f"{sign * (a1['thrust'] - a2['thrust']):+.3f} / {sign * (a1['power'] - a2['power']):+.3f}")
         both = [abs(float(c.split(" / ")[i])) for c in cells for i in (0, 1)]
         rows.append([e, *cells, "outside" if max(both) > BAND_PP else "inside"])
-    return [*out, *md(rows, ["estimator", "N20 field: thrust / power (twist N20 - N30)", "N30 field: thrust / power (twist N20 - N30)", "0.2 pp band"])]
+    return [*out, *md(rows, ["estimator", f"{A} field: thrust / power (twist {A} - {B})", f"{B} field: thrust / power (twist {A} - {B})", "0.2 pp band"])]
 
 
 def cmd_table(a) -> int:
-    d = {k: json.loads((T33 / f"{k}.json").read_text()) for k in ("profiles", "field", "decomp", "bem")}
-    meta = {t: json.loads(structure_path(t).with_suffix(".json").read_text()) for t in TAGS}
-    n20, n30 = meta["n20"], meta["n30"]
+    d = {k: json.loads((a.out.parent / f"{k}.json").read_text()) for k in ("profiles", "field", "decomp", "bem")}
+    meta = {t: json.loads(structure_path(FIELDS[t][0]).with_suffix(".json").read_text()) for t in TAGS}
     st = {t: d["profiles"]["meshes"][t]["strips"] for t in TAGS}
     closures = "; ".join(f"{t} re-indexed production read vs the participant's own mean-field twist {st[t]['closure_reread_vs_participant_deg']:.1e} deg, participant vs per-window csv mean "
                          f"{st[t]['closure_participant_vs_csv_deg']:.4f} deg, strip ring = whole physical ring {sum(st[t]['ring_is_whole_physical_ring'])} / 53" for t in TAGS)
-    head = ["# L5 T33: twist N20 - N30 diagnosis (odd/tasks/l5-two-way.md T33; S5 S6 S15)", "",
-            (f"Runs: N20 11780239 (merged gmsh chord_divisions 20, {n20['coupling_nodes']} coupling / {n20['shell_nodes']} shell nodes, {n20['n_physical_rings']} physical rings) and N30 11781412 "
-             f"(chord_divisions 30, {n30['coupling_nodes']} / {n30['shell_nodes']}, {n30['n_physical_rings']} rings); kg_use_deformed_coords false, 1e-6, structural velocity on, coned -6 / -4, 60 s; mean field = "
-             "snapshots 54 / 56 / 58 / 60 s. Read code: the frozen T22 snapshot (`aeroelast` imported from it, checked). Mesh sense, deg, rotation about +span; production weights = `skin_arc` "
-             f"(`section_weights_mode` {n20['weights_mode']} / {n30['weights_mode']})."), "",
+    fields = "; ".join(f"{DESC[t]}: merged gmsh {meta[t]['coupling_nodes']} coupling / {meta[t]['shell_nodes']} shell nodes, {meta[t]['n_physical_rings']} physical rings, `section_weights_mode` {meta[t]['weights_mode']}"
+                       for t in TAGS)
+    head = [f"# L5 twist read: {tlabel(TAGS[0])} - {tlabel(TAGS[1])} (tools/l5tw_t33_twist_diag.py; odd/tasks/l5-two-way.md T33 / T35; S5 S6 S15 S16)", "",
+            (f"Fields: {fields}. Coupled runs: kg_use_deformed_coords false, 1e-6, structural velocity on, coned -6 / -4, 60 s, mean field = snapshots 54 / 56 / 58 / 60 s; static proxies: "
+             "logs/l5_twoway/t35/README.md. Read code: the frozen T22 snapshot (`aeroelast` imported from it, checked). Mesh sense, deg, rotation about +span; production weights = `skin_arc`."), "",
             f"Closures: {closures}", "", "Estimators: " + "; ".join(f"`{e}` = {LABEL[e]}" for e in ESTIMATORS) + ".", ""]
     text = [*head, *table_field(d["field"]), *table_profiles(d["profiles"]), *table_decomp(d["decomp"]), *table_bem(d["bem"])]
     a.out.write_text("\n".join(text) + "\n")
@@ -935,7 +979,130 @@ def cmd_table(a) -> int:
     return 0
 
 
+# ---------------------------------------------------------------------------------------------------------------
+# trend: T35, one quantity over three fields
+# ---------------------------------------------------------------------------------------------------------------
+TREND_Z = tuple(range(86, 101))  # m, the grid of the web / chord-line rotation along the onset of the trailing-edge mode
+TIP_RR = (0.98, 0.985, 0.99, 0.995)
+RR_RANGE_TE = (0.70, 0.86)  # strips whose trailing-edge panel residual is listed
+
+
+def trend_class(v) -> str:
+    """Three values in field order: ``monotone, contracting`` / ``monotone, growing`` (successive differences of one sign, the second smaller / not smaller), ``oscillating`` (opposite signs), ``flat``."""
+    d1, d2 = v[1] - v[0], v[2] - v[1]
+    if not (np.isfinite(d1) and np.isfinite(d2)):
+        return "-"
+    if d1 == 0.0 or d2 == 0.0:
+        return "flat"
+    if d1 * d2 < 0.0:
+        return "oscillating"
+    return "monotone, contracting" if abs(d2) < abs(d1) else "monotone, growing"
+
+
+def trend_row(name: str, v, nd: int = 4) -> list:
+    """``name``, the three values, the two successive differences, the last difference as % of |last| and of |middle| (S6 band 1 %: the pair of the last two fields), the band verdict, the trend."""
+    d12 = v[2] - v[1]
+    pl, pm = (100.0 * d12 / abs(v[2]) if v[2] else float("nan")), (100.0 * d12 / abs(v[1]) if v[1] else float("nan"))
+    inside = [abs(x) <= BAND_PCT for x in (pl, pm) if np.isfinite(x)]
+    verdict = "-" if not inside else "inside" if all(inside) else "OUTSIDE" if not any(inside) else "straddles"
+    return [name, *[g(x, nd) for x in v], g(v[1] - v[0], nd), g(d12, nd), g(pl, 2), g(pm, 2), verdict, trend_class(v)]
+
+
+TREND_HEAD = ["quantity", "{0}", "{1}", "{2}", "{1} - {0}", "{2} - {1}", "% of |{2}|", "% of |{1}|", "S6 band 1 %", "trend"]
+
+
+def same(x, y) -> bool:
+    """Two json values equal, numbers to a relative 1e-9 (the BEM evaluation of one field read by two pairs)."""
+    if isinstance(x, dict) and isinstance(y, dict):
+        return x.keys() == y.keys() and all(same(x[k], y[k]) for k in x)
+    if isinstance(x, list) and isinstance(y, list):
+        return len(x) == len(y) and all(same(p, q) for p, q in zip(x, y, strict=True))
+    if isinstance(x, float) and isinstance(y, float):
+        return bool(np.isclose(x, y, rtol=1e-9, atol=0.0, equal_nan=True))
+    return x == y
+
+
+def merged(dirs: list[Path], name: str, key: str) -> dict:
+    """The ``key`` dict of the ``name`` json of several pair directories merged (a field read by two pairs must agree: it is the same field)."""
+    out: dict = {}
+    for d in dirs:
+        for k, v in json.loads((d / f"{name}.json").read_text())[key].items():
+            if k in out and not same(out[k], v):
+                raise RuntimeError(f"{name}.json: {key}.{k} differs between the pair directories")
+            out[k] = v
+    return out
+
+
+def cmd_trend(a) -> int:
+    use_snapshot(a.snap)
+    tags = list(a.tags)
+    head = [h.format(*[tlabel(t) for t in tags]) for h in TREND_HEAD]
+    prof, dec = merged(a.dirs, "profiles", "meshes"), merged(a.dirs, "decomp", "meshes")
+    feats = merged(a.dirs, "profiles", "features")
+    ms = {t: Mesh(t) for t in tags}
+    lines = {t: seam_lines(ms[t]) for t in tags}
+    ref_r = np.array(prof[tags[0]]["strips"]["ref_r"])
+    out, doc = [f"# L5 T35: one quantity over {', '.join(tlabel(t) for t in tags)} (tools/l5tw_t33_twist_diag.py trend; S6 band 1 % on the last two fields)", ""], {"tags": tags}
+
+    def section(title: str, rows: list[list], note: str = "") -> None:
+        out.extend([f"## {title}", "", *([note, ""] if note else []), *md(rows, head)])
+        doc[title] = rows
+
+    def at_strip(vals, x: float) -> float:
+        k = int(np.argmin(np.abs(ref_r / R_ROTOR - x)))
+        return float(vals[k]) if abs(ref_r[k] / R_ROTOR - x) < 5e-4 else float("nan")
+
+    for est in ("skin_arc", "skin_web", "box"):
+        rows = [trend_row(f"{est} {x} R", [float(np.interp(x * R_ROTOR, ref_r, np.array(prof[t]["strips"]["deg"][est], float))) for t in tags]) for x in STATIONS]
+        rows += [trend_row(f"{est} {x} R (tip strip)", [at_strip(prof[t]["strips"]["deg"][est], x) for t in tags]) for x in TIP_RR]
+        section(f"Section rotation, {est}, own ring, deg (mesh sense)", [r for r in rows if r[1] != "nan"])
+    k0, k1 = np.searchsorted(ref_r / R_ROTOR, RR_RANGE_TE[0]), np.searchsorted(ref_r / R_ROTOR, RR_RANGE_TE[1])
+    te = [trend_row(f"strip r/R {ref_r[k] / R_ROTOR:.3f}", [float(dec[t]["strips"][k]["regions"].get("te", {"rms_mm": float("nan")})["rms_mm"]) for t in tags], 1) for k in range(k0, k1)]
+    section("Trailing-edge panel residual rms of the strip ring, mm (non-affine part of the in-plane motion)", te)
+    zs = {x: x * R_ROTOR - R_HUB for x in STATIONS}
+    flap = []
+    for k in POINTS:
+        for x, z in zs.items():
+            flap.append(trend_row(f"flap {k} {x} R", [float(C.mesh_to_bd(on_seam(lines[t][k], np.array([z]))[1])[0, 0]) for t in tags]))
+    section("Flap of the six seams at the station height, m (no estimator)", flap)
+
+    def rot(t, pair, z):
+        (Xp, Up), (Xq, Uq) = (on_seam(lines[t][q], np.array([z])) for q in PAIRS[pair])
+        return pair_rotation_deg(Xp[0], Up[0], Xq[0], Uq[0])
+
+    seg = [trend_row(f"{pair} {x} R", [rot(t, pair, z) for t in tags]) for pair in PAIRS for x, z in zs.items()]
+    section("In-plane rotation of the segments between seams at the station height, deg (mesh sense; no estimator)", seg)
+    along = [trend_row(f"{pair} z {z} m", [rot(t, pair, float(z)) for t in tags]) for pair in ("web_a", "web_b", "chord") for z in TREND_Z]
+    section("Web and chord-line rotation along z 86-100 m, deg (the onset of the trailing-edge mode)", along)
+    irr = []
+    for t in tags:
+        r = prof[t]["rings"]
+        z, ns, nj = np.array(r["z"]), np.array(r["n_skin"]), np.array(r["n_junctions"])
+        bad = (nj != 4) | np.concatenate([[False], np.diff(ns) != 0])
+        sel = bad & (z >= 80.0) & (z <= 100.0)
+        near = bad & (z >= 88.0) & (z <= 98.0)
+        irr.append([tlabel(t), int(sel.sum()), int(near.sum()), " ".join(f"{v:.1f}" for v in z[near])])
+    out += ["## Ring irregularity (rings without exactly 4 web junctions or with a skin node count different from the previous ring)", "",
+            *md(irr, ["field", "rings, z 80-100 m", "rings, z 88-98 m", "z of the irregular rings, 88-98 m"])]
+    doc["irregular_rings"] = irr
+    bins = [[f"{b['z_from']:.0f}-{b['z_from'] + 5:.0f}", *[f"{next(x for x in feats[t]['bins'] if x['z_from'] == b['z_from'])['n_skin_count_changes']} / "
+                                                          f"{next(x for x in feats[t]['bins'] if x['z_from'] == b['z_from'])['n_rings_not_4_junctions']}" for t in tags]] for b in feats[tags[0]]["bins"] if 55 <= b["z_from"] < 120]
+    out += ["Per 5 m bin of z: skin node count changes / rings without 4 junctions:", "", *md(bins, ["z bin [m]", *[tlabel(t) for t in tags]])]
+    doc["ring_bins"] = bins
+    var = merged(a.dirs, "bem", "variants")
+    bem = [[f"{f} field, {tw} twist", f"{var[f'{f} field, {tw} production twist']['delta_pct']['thrust']:+.3f}", f"{var[f'{f} field, {tw} production twist']['delta_pct']['power']:+.3f}"]
+           for f in tags for tw in tags if f"{f} field, {tw} production twist" in var]
+    out += ["## Static BEM, flexible-minus-rigid (% of rigid): the production twist of each field swapped into each field", "", *md(bem, ["variant", "thrust delta %", "power = torque delta %"])]
+    doc["bem"] = bem
+    a.out.parent.mkdir(parents=True, exist_ok=True)
+    a.out.write_text("\n".join(out) + "\n")
+    a.out.with_suffix(".json").write_text(json.dumps(doc, indent=1) + "\n")
+    print(f"written {a.out} ({len(out)} lines)")
+    return 0
+
+
 def main(argv=None) -> int:
+    global TAGS
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
     b = sub.add_parser("build", help="SLURM stage: the production participant of one run -> structure_<tag>.npz")
@@ -945,12 +1112,19 @@ def main(argv=None) -> int:
     for name, fn, extra in (("profiles", cmd_profiles, False), ("field", cmd_field, False), ("decomp", cmd_decomp, False), ("bem", cmd_bem, True), ("table", cmd_table, False)):
         q = sub.add_parser(name)
         q.set_defaults(fn=fn)
+        q.add_argument("--pair", nargs=2, choices=sorted(FIELDS), default=list(TAGS), help="the two fields read, first minus second (the second is the reference of the S6 band)")
         if extra:
-            q.add_argument("--profiles", type=Path, default=T33 / "profiles.json")
+            q.add_argument("--profiles", type=Path, default=None, help="profiles.json of the same pair (default: beside --out)")
+    t = sub.add_parser("trend", help="T35: one table of every quantity over three fields, from the pair directories")
+    t.set_defaults(fn=cmd_trend)
+    t.add_argument("--tags", nargs=3, choices=sorted(FIELDS), required=True)
+    t.add_argument("--dirs", nargs="+", type=Path, required=True, help="pair directories (profiles / decomp / bem json) that together contain the three fields")
     for q in sub.choices.values():
         q.add_argument("--snap", type=Path, default=DEFAULT_SNAP)
         q.add_argument("--out", type=Path, required=True)
     a = ap.parse_args(argv)
+    if a.cmd not in ("build", "trend"):
+        TAGS = tuple(a.pair)
     return a.fn(a)
 
 
