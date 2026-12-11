@@ -1,5 +1,6 @@
 #!/bin/bash
 # T26 (odd/tasks/l5-two-way.md, S5 S11): copy of scripts/slurm/l5_t24_tight.sbatch (the script of reference run 11780239) with ONE addition, ZHOU00=true (block copied verbatim from l5_t20_run.sbatch, commit 9c93d2ff). Nothing else changed.
+# T32 (odd/tasks/l5-two-way.md, S15 S5 S14): GRAVITY=true|false (default false: generated case byte-identical to T26). true sets solid.yaml solver.rotor.gravity to [0.0, 0.0, -9.81] (global frame, -Z = blade vertical at theta 0, rotated by R^T(theta) in the Rust loop) and the header comment; nothing else changes.
 # T20 copy of scripts/slurm/l5_t19_run.sbatch (odd/tasks/l5-two-way.md T20, S9, L48/L52/L53): structural velocity channel, hypothesis (b) of the 0.79 Hz growth.
 # Everything of T19 is kept (the T19 options below still apply); the one addition is SV=true|false (default true since L62: the templates carry the exchange and the keys default on).
 #   SV=false      GENERATED case only (templates under tools/ untouched): fluid.yaml bem.structural_velocity: false (after deformed_twist); solid.yaml solver.rotor.send_velocity_to_precice: false
@@ -53,6 +54,15 @@ if [ "${ZHOU00:-false}" = true ]; then
 fi
 # K_G key of the generated case = KGU (default false: reference coordinates, l5-two-way L84, T29); set in both directions so an old snapshot template cannot decide it
 case "${KGU:-false}" in true|false) sed -i "s|kg_use_deformed_coords: [a-z]*|kg_use_deformed_coords: ${KGU:-false}|" "$RUN/case/solid.yaml";; *) echo "KGU must be true or false"; exit 2;; esac
+# T32 (S15): gravity in the solid, default OFF (the template line is left untouched). Fixed vector, no free value: [0, 0, -9.81] with rotation_axis [0, 1, 0] (the convention of tests/IEA15MW/ab_test/solid_yaml.yaml)
+case "${GRAVITY:-false}" in
+  true)
+    sed -i -e 's|^\(    gravity:\) \[0.0, 0.0, 0.0\]      # gravity off$|\1 [0.0, 0.0, -9.81]   # GRAVITY=true (T32, S15): global frame, rotated to the blade frame by R^T(theta) each step|' \
+           -e '2s|gravity off,|gravity ON (T32),|' "$RUN/case/solid.yaml"
+    [ "$(grep -c '^    gravity: \[0.0, 0.0, -9.81\]' "$RUN/case/solid.yaml")" = 1 ] || { echo "GRAVITY: the gravity line did not reach $RUN/case/solid.yaml"; exit 3; };;
+  false) ;;
+  *) echo "GRAVITY must be true or false"; exit 2;;
+esac
 # T17: the web-end thickness floor, in BOTH yamls (the fluid participant and the solid build their own mesh with the same generator block)
 if [ "$WEBMIN" != none ]; then sed -i 's|^\( *\)chord_divisions: \(.*\)$|\1chord_divisions: \2\n\1web_min_thickness: '"$WEBMIN"'   # T17 (L43): total-thickness floor of the web elements at the free end [m]|' "$RUN/case/fluid.yaml" "$RUN/case/solid.yaml"; fi
 grep -n "tip_cap\|kg_use_deformed_coords\|web_min_thickness" "$RUN/case/fluid.yaml" "$RUN/case/solid.yaml"
