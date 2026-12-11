@@ -1273,3 +1273,24 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
   a result with no pass band; (ii) the gap between the two codes' deltas (power 0.009 pp, thrust 1.62 pp vs SONATA), which T30
   attributes. The T6 text is written that way; the first T30 launch failed at start-up (session temp directory wiped at about
   08:28, cause not confirmed), relaunched unchanged plus a temp-directory rule.
+- L90 (2026-12-11, T26-T28 read preparation and early health, worker; logs/l5_twoway/t26|t27|t28/{README.md, read.sbatch,
+  submit_read.sh, health_early.py, early_health.txt}, t27 and t28 compare.py, t26 zhou_read.py; dry jobs 11781437, 11781446, 11781452,
+  11781453, 11781457; parent spot check: `bash -n` on the six scripts). START-UP health at 08:35, not a verdict: windows done 872 /
+  601 / 360 (T26 / T27 / T28), 0 non-finite, mean iterations 6.9 / 7.3 / 7.5, max-iteration windows 55, 56 / 32 / 43, 44, 45 (all
+  start-up, as 11780239 and the T22 N30 run), Max Disp / Tip Disp <= 1.0029 after 1 s, K_G rebuild at step 1 only in all three; pace
+  ~27 / 20 / 14 windows per minute (about 4 / 5 / 7 h). case/ of each run diffed against 11780239: only the intended lines differ;
+  T22 snapshot in the three job logs. T28 vs 11780239 over the common 360 windows: <= 0.3 % at the last window. T27 vs 11780239 at
+  6 s: tip Y +24 %, thrust +12 %, torque +2.7 %, in the direction expected for removing a nose-down twist, NOT settled: to be read
+  after the run finishes, not quotable. Read on finish (each refuses a run that is not COMPLETED 0:0): logs/l5_twoway/t26|t27|t28/
+  submit_read.sh; T27 dry-tested on 11780239 itself (reproduces L81, differences 0.000), T28 main on the mismatched stand-in
+  11779446 and its chain in 16 min 41 s (dry outputs not quotable), T26 on 11780239 for plumbing only. N20 and N30 rigid twins have
+  identical thrust / torque / power (L74 confirmed); T28 uses logs/l5_twoway/t22/rigid_cone_N30_t22.json. Zhou mapping (T26): the
+  rigid / flexible thrust and power are Zhou Table 6 (tests/validation/blade/test_blade_rated_twist.py:76-80: deltas -13.04 % thrust,
+  -8.38 % power), the tip flap 13.86 m, edge -1.22 m and torsion -3.60 deg are Table 4 (:81-84). Flap compares directly (positive
+  downstream = mesh Y); edge is compared in the BeamDyn frame (-mesh X), the CSV "Tip Disp X" has the opposite sign and is never
+  compared raw; torsion: three candidate reads printed, none declared Zhou's (his station and estimator are not known). Open and
+  declared for T26: whether Zhou's root frame includes the 15.6 deg root twist; his tilt / precone 0 and "fixed condition" are the
+  repository's reading (L61 / L76), the paper was not re-read; his aerodynamics is LL-FVW and his structure a GEBT beam; gravity off
+  in our solid, unknown in his means; one mesh, no S6 band, no cross-application (the tool exits for a straight structure). Scratch
+  left until no job runs: $SCRATCH/tmp/l5_t2x/job-*, $SCRATCH/l5_twoway/t27|t28/bd-read-*, the logs dry directories, the L86
+  *-login* case directories.
