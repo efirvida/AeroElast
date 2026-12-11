@@ -78,7 +78,7 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
 - T26 | S5 S11 | worker | submitted (L86): 11781410 | flexible Zhou-configuration two-way run (ZHOU00=true, CONE=false, tilt / precone 0; L76, L78), merged N20, the settings of run 11780239 otherwise (kg_use_deformed_coords false, 1e-6 limit, structural velocity on, 60 s), against the rigid twin 11780192: means, flexible-minus-rigid deltas, tip flap / edge, tip torsion vs Zhou Table 6 (tests/.../test_blade_rated_twist.py:71-85); fills T6 draft V14
 - T27 | S5 S11 | worker | submitted (L86): 11781411 | twist-feedback 0 run (T19 scale key, 1e7d0273), merged N20, the settings of run 11780239 otherwise: means and flexible-minus-rigid deltas minus run 11780239 = the torque / power / thrust sensitivity of the twist fed to the BEM (thesis plan S3); health as in L81
 - T28 | S5 S6 S11 | worker | submitted (L86): 11781412 | N30 run with kg_use_deformed_coords false (the T22 N30 case otherwise, 1e-6 limit, 60 s): stability, T23 report quantities, the S6 band N20 (11780239) vs N30 per quantity
-- T29 | S11 | worker | open (scope corrected, L85) | the code default is already reference coordinates (config.py:443, `kg_use_deformed_coords: bool = False`); the L5 case files opt in to true: set the L5 cases (cases/l5_twoway_rated, cases/l5_oneway_rated, solid and smoke) to false, report every consumer of those files (tests, registry rows, run scripts), leave the non-L5 case YAMLs that set the key (tests/IEA15MW/...) untouched, and fix the docs (solvers.md key description with the L84 evidence; the F_cf deformed-coordinates statement of teoria_formulacion_fsi_rotor.md vs the code)
+- T29 | S11 | worker | done (L87; 41680b8e cases + docs, run template and scripts in the L87 commit) | the code default is already reference coordinates (config.py:443, `kg_use_deformed_coords: bool = False`); the L5 case files opt in to true: set the L5 cases (cases/l5_twoway_rated, cases/l5_oneway_rated, solid and smoke) to false, report every consumer of those files (tests, registry rows, run scripts), leave the non-L5 case YAMLs that set the key (tests/IEA15MW/...) untouched, and fix the docs (solvers.md key description with the L84 evidence; the F_cf deformed-coordinates statement of teoria_formulacion_fsi_rotor.md vs the code)
 
 ## Log
 
@@ -1234,3 +1234,19 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
   t22_cross2 11780174): they give the key-true band (L74) and the structural split at N30 (L77), not a key comparison. The six
   pending `claude-science-*` jobs (11780073-11780078) are OpenFOAM ALM cases of simulations/iea15-publicacion and phaseVI, not L5.
   The first N30 run with key false is T28.
+- L87 (2026-12-11, T29, worker; spot-checked by the parent: diff, `bash -n` on the 8 scripts). (1) 41680b8e: the four L5 case files
+  (cases/l5_twoway_rated and cases/l5_oneway_rated, solid and smoke) set kg_use_deformed_coords false. Consumers: only
+  tests/test_structural_velocity_default.py:38-42 (reads send_velocity_to_precice) and tools/l5_orientation_audit.py:37 (rotation
+  axis); no test and no registry row pins a number made with the key, no anchor moved. docs/formulations/solvers.md states the L5
+  choice with the L84 (a) evidence. (2) F_cf finding: neither document statement was fully true. rotor_fsi.rs:948-983 evaluates
+  compute_centrifugal_force at X0 when include_ksp is true and at X0 + u only when it is false (comment at :935-941: X0 + u together
+  with K_SP would count the O(omega^2 |u|) term twice); include_spin_softening defaults to true (config.py:413) and is true in the L5
+  cases, so L5 runs F_cf at X0 (L70). teoria_formulacion_fsi_rotor.md corrected to say that. (3) Run generation: the template
+  tools/l5tw_t5_cases/solid.yaml.in is now false, and the scripts l5_t15/t17/t18/t19/t20/t24_tight/t26 set the key in both
+  directions from KGU (default false, KGU=true is the only way to true, any other value exits 2), because t17-t26 read the template
+  from the frozen snapshot, whose copy still says true; l5_t5e (knob KGD) the same. l5_t5d_cone_run and l5_t5f_run have no knob and
+  now generate false from the repository template (historical runners, untouched). RED: DRY generation with l5_t24_tight, no KGU,
+  old script -> key true; GREEN with l5_t24_tight and l5_t26_run: unset -> false, KGU=true -> true, KGU=false -> false.
+  scripts/check.sh quick: ruff clean, 75 passed, 1 xfailed (logs/check/quick-20261211T075424.log, worker). Left as they are: about
+  35 tests/IEA15MW YAMLs and tools/ladder_case3_cases set their own key (not L5). Jobs 11781410-11781412 are not affected (case/
+  generated at 07:44 with KGU=false, scripts copied at submit).
