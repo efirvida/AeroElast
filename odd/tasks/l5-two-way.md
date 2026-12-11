@@ -75,11 +75,12 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
 - S10 (user L67, verbatim): "me da igul lo unico que me importa es que sea fisicmente consistente" — with bem.structural_velocity on, a run whose structure moves while the Velocity it reads is identically zero (nobody writes it) must not finish as if the structural velocity were in the inflow.
 - T25 | S10 | worker | done (L68) | guard in the BEM participant: bem.structural_velocity on, displacement read changing between converged windows, Velocity read identically zero -> stop with an error naming the three places (solid send_velocity_to_precice, fluid key, preCICE Velocity); RED-first, no effect on a run where Velocity is written or the key is false
 - S11 (user L84, verbatim): "ya terminaron las mediciones vamos a cerrar L5"; choices "Referencia (false) (Recomendado)" for the K_G key (`kg_use_deformed_coords`), "Correrlo antes de cerrar (Recomendado)" for the flexible Zhou-configuration run, "Un run con twist-feedback 0 (Recomendado)" for the torque / power sensitivity of the twist reds.
-- T26 | S5 S11 | worker | submitted (L86): 11781410 | flexible Zhou-configuration two-way run (ZHOU00=true, CONE=false, tilt / precone 0; L76, L78), merged N20, the settings of run 11780239 otherwise (kg_use_deformed_coords false, 1e-6 limit, structural velocity on, 60 s), against the rigid twin 11780192: means, flexible-minus-rigid deltas, tip flap / edge, tip torsion vs Zhou Table 6 (tests/.../test_blade_rated_twist.py:71-85); fills T6 draft V14
-- T27 | S5 S11 | worker | submitted (L86): 11781411 | twist-feedback 0 run (T19 scale key, 1e7d0273), merged N20, the settings of run 11780239 otherwise: means and flexible-minus-rigid deltas minus run 11780239 = the torque / power / thrust sensitivity of the twist fed to the BEM (thesis plan S3); health as in L81
-- T28 | S5 S6 S11 | worker | submitted (L86): 11781412 | N30 run with kg_use_deformed_coords false (the T22 N30 case otherwise, 1e-6 limit, 60 s): stability, T23 report quantities, the S6 band N20 (11780239) vs N30 per quantity
+- T26 | S5 S11 | worker | done (L95, Zhou facts L98; submitted L86): 11781410 COMPLETED, steady; tool (S5 5 %): thrust rigid / flexible PASS, flexible power +5.64 % RED, flex-minus-rigid thrust -10.651 % / power -4.900 % vs Zhou -13.04 / -8.38 (gaps +2.392 / +3.480 pp, not attributed), tip flap +0.57 % PASS, edge +16.83 % RED, tip torsion +4.60 % PASS on the strip read and -9.04 % RED on the slab read; one mesh, no S6 band | flexible Zhou-configuration two-way run (ZHOU00=true, CONE=false, tilt / precone 0; L76, L78), merged N20, the settings of run 11780239 otherwise (kg_use_deformed_coords false, 1e-6 limit, structural velocity on, 60 s), against the rigid twin 11780192: means, flexible-minus-rigid deltas, tip flap / edge, tip torsion vs Zhou Table 6 (tests/.../test_blade_rated_twist.py:71-85); fills T6 draft V14
+- T27 | S5 S11 | worker | done (L96; submitted L86): 11781411 COMPLETED, growth neutral; scale 0 minus reference 11780239: power / torque +2.711 %, thrust +11.671 %, flex-minus-rigid power / torque +2.637 pp (96.4 % of the reference delta), thrust +10.486 pp, tip flap +3.280 m (+23.110 %); N20 only | twist-feedback 0 run (T19 scale key, 1e7d0273), merged N20, the settings of run 11780239 otherwise: means and flexible-minus-rigid deltas minus run 11780239 = the torque / power / thrust sensitivity of the twist fed to the BEM (thesis plan S3); health as in L81
+- T28 | S5 S6 S11 | worker | done (L97; submitted L86): 11781412 COMPLETED, stable (growth 0.99937, sigma +0.0003 +- 0.0037 /s); S6 band N20 - N30 inside for 12 of 16 quantities (means, deltas 0.031 / 0.045 pp, tip flap +0.346 %, tip edge), OUTSIDE for production twist 0.8 R -5.721 % and rigid-slab twist 0.6 / 0.8 / 0.95 R +1.587 / +6.694 / +5.044 %, the same four as L74 | N30 run with kg_use_deformed_coords false (the T22 N30 case otherwise, 1e-6 limit, 60 s): stability, T23 report quantities, the S6 band N20 (11780239) vs N30 per quantity
 - S12 (user L88, verbatim): "ese enalisis de la forma que lo haces parece una diferencia muy grande pero en realidad no lo es tanto. en numeros brutos la diferencia no es tanta y creo que pudiera ser aceptable considerando la diferencia de metodos numericos. solo tenemos que corroborar que la diferencia es de los metodos numericos diferentes y no de su implementacion. O sea que la diferencia es fisica considerando la fisica que es capaz de representar cada metodo numerico"
 - S13 (user L89, verbatim): "la diferencia de potencia/empuje entre los modelos rigido y flexible en el mismo codigo no tiene porque repetar el 5% ese es uno de los puntos de esta investigacion, son dos fisicas diferentes sobre la misma turbina, si fueran iguales algo estariamos haciendo mal."
+- S14 (user L94, verbatim): "entonces contra Zhou estamos usando metodos diferentes tanto para el fluido como para la estructura es de epserar una diferencia numerica ya que todos son metodos numericos. Aho volvemos ala comparacion, la validez estaria dada por la consideracion de que tenga un comportamiento tan fisico como el metodo numerico desarrollado pueda entregar. que esten tan cerca en unos aspectos y distantes en otros es aceptale siempre que sea limitaciones del metodo numerico usado. ninguno de los dos e puede considerar verdad absoluta con metodos numericos tan diferentes"
 - T31 | S12 | worker | done (L92 + L93): T30 aero term +0.606 / -0.051 pp split by OpenFAST rigid twins on identical geometry: aero model gap -0.414 / -0.851 pp (flap channel, outside the 0.2 pp band), twist mapping of the diagnostic +0.726 / +0.440, edge channel and flexible-run effects absent from our feed +0.293 / +0.343; the remainders of L92 are cancellations; edge response has the OPPOSITE sign in ours and AeroDyn at equal size, sign arbiter open, edge stays unfed (S7); mechanism of the flap-channel AoA gap NOT shown | the aero-model term of T30 (our BEM vs AeroDyn on the same deformed field F4: thrust +0.606 pp, power -0.051 pp): which channel (flap / precurve, twist, radius) and which model option carries it, reusing the L4 / T4 static machinery; implementation or model difference, with the evidence for each
 - T30 | S12 S13 S5 | worker | done (L91): closure passes; thrust gap +1.622 pp = structure -0.884 + nonlinearity +2.042 + load feedback -0.145 + aero +0.606; the power agreement is a cancellation (-0.871 + 1.016); aero term not attributed -> T31 | split the flexible-minus-rigid thrust and power / torque delta gap (ours run 11780239 vs OpenFAST + SONATA) into method terms by feeding four mean deformation fields to our BEM statically (same BEM settings as the run): our coupled shell field, BeamDyn linear under our loads, BeamDyn nonlinear under our loads, the OpenFAST coupled field; terms = structure model (shell vs beam), geometric nonlinearity, load feedback, aero model (our BEM vs AeroDyn on the same field); tool closure (static BEM on our mean field vs the coupled means) reported first; every term in pp of rigid and in MN / MW; the implementation evidence that exists for each side cited, nothing new claimed
 - T29 | S11 | worker | done (L87; 41680b8e cases + docs, run template and scripts in the L87 commit) | the code default is already reference coordinates (config.py:443, `kg_use_deformed_coords: bool = False`); the L5 case files opt in to true: set the L5 cases (cases/l5_twoway_rated, cases/l5_oneway_rated, solid and smoke) to false, report every consumer of those files (tests, registry rows, run scripts), leave the non-L5 case YAMLs that set the key (tests/IEA15MW/...) untouched, and fix the docs (solvers.md key description with the L84 evidence; the F_cf deformed-coordinates statement of teoria_formulacion_fsi_rotor.md vs the code)
@@ -1385,3 +1386,141 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
   mechanism of the flap-channel AoA gap and which code is closer to the physics; which edge sense (CCBlade presweep vs AeroDyn
   BlSwpAC kinematics) is wrong; the 0.089 | 0.144 pp twin-vs-coupled remainder; UA_Mod 3 vs steady, Skew_Mod, AoA34 (no AeroDyn
   option switched); any mesh band (N20 field only); the non-additivity (+0.40 pp power); scratch $SCRATCH/tmp/t31an (mine).
+- L94 (2026-12-11, parent; user S14 verbatim: "entonces contra Zhou estamos usando metodos diferentes tanto para el fluido como para
+  la estructura es de epserar una diferencia numerica ya que todos son metodos numericos. Aho volvemos ala comparacion, la validez
+  estaria dada por la consideracion de que tenga un comportamiento tan fisico como el metodo numerico desarrollado pueda entregar.
+  que esten tan cerca en unos aspectos y distantes en otros es aceptale siempre que sea limitaciones del metodo numerico usado.
+  ninguno de los dos e puede considerar verdad absoluta con metodos numericos tan diferentes"). Recorded as said; this entry adds no
+  requirement, tolerance or decision to S14.
+- L95 (2026-12-11, T26, worker; logs/l5_twoway/t26/{zhou.md, zhou.json, report.md, report.json, growth.md, cost.json, health.json,
+  means.npz, read_t26_read-11782117.out}; documentation only, no number recomputed). Run 11781410 COMPLETED 0:0 (4 h 23 min 33 s,
+  sequana_cpu), $SCRATCH/l5_twoway/t26/n20_zhou00_kgu_false-11781410; read 11782117 COMPLETED 0:0 (3 min 23 s), its .out ends
+  `end 2026-12-11T15:57:25-03:00`, no traceback (the "error" strings are the OpenFabrics warning and the label "sampling error").
+  Mesh and configuration (case/ and the read): merged gmsh N20 (33091 coupling nodes / 33138 elements), tilt / precone 0 / 0, straight
+  structure (no cone_structure, no solid bem block), kg_use_deformed_coords false (K_G rebuilt at step 1 only, def_ratio 0), 1e-6 limit,
+  structural velocity on, skin_arc weights, 60 s, T22 snapshot, gravity [0, 0, 0] (case/solid.yaml:38); rigid twin 11780192 (same mesh and
+  configuration, BEM-only). HEALTH: 6000 windows to 60.00 s, 0 non-finite cells, iterations mean 5.603, max 30 at windows 55 and 56 (2 not
+  converged, start-up), 119 windows >= 9 its, Max Disp / Tip Disp <= 1.0029 after 1 s, growth last / prev 5 s 1.0000007, drift last vs
+  previous revolution <= 9.1e-7 (power -6.0e-7, thrust -2.8e-7, torque -6.1e-7, tip flap -6.7e-7, edge -9.0e-7), tip flap peak-to-peak in
+  the last revolution 1.0e-4 m, snapshot-phase spread of the axis reads 0.0000: steady; no oscillation block >= 0.02 m, so the growth fit
+  has nothing to fit (growth.md). MEANS (last whole revolution) and tool verdicts (S5 5 %, as printed): rigid twin thrust 2.5445 MN vs Zhou
+  Table 6 2.53 (+0.57 % PASS), power 16.3957 vs 16.11 MW (+1.77 % PASS); flexible thrust 2.2734 vs 2.20 MN (+3.34 % PASS), power 15.5923 vs
+  14.76 MW (+5.64 % RED). FLEX-MINUS-RIGID (% of rigid): thrust -10.651 vs Zhou -13.04 (tool: -18.34 % relative, RED; gap +2.392 pp),
+  power (= torque) -4.900 vs -8.38 (-41.53 % relative, RED; gap +3.480 pp). Per S13 the flexible-minus-rigid delta of one code carries no
+  pass band: the two RED labels are the tool's relative comparison of our delta with Zhou's, and the quantity to carry is the gap in pp,
+  which no run here attributes. TIPS (Zhou Table 4 "Present" row as in test_blade_rated_twist.py:81-84; the second row is in L98): flap
+  +13.9393 m at the axis z 117 (+0.57 % PASS), +13.9412 m tip node (+0.59 % PASS); edge in the BeamDyn / Zhou sign (negative toward the LE)
+  -1.4253 m axis (+16.83 % RED), -1.4299 m node (+17.21 % RED); torsion (nose-down negative, the sense of Zhou's toward-feather, L98)
+  -3.7655 deg production tip strip (r 120.97, skin weights, +4.60 % PASS), -3.2747 deg rigid-slab extrapolated to z 117 (-9.04 % RED),
+  -3.2676 deg last slab z 116.79 (-9.23 % RED); the slab profile tail (z 115.25 / 115.75 / 116.28 / 116.79: -4.95 / -3.78 / -3.25 / -3.27
+  deg) varies slab to slab, so a slab torsion read is only as sharp as that tail; production twist 0.6 / 0.8 / 0.95 R -0.225 / -1.817 /
+  -3.703 deg. Products to read with care: report.md also carries the T5 tables of this run against the OpenFAST SONATA and deck runs, which
+  are -6 / -4 configurations (tip flap -7.28 % RED etc.), and its "Known sensitivities" footer still says no 0/0 two-way case was run and
+  Zhou NOT compared: both are the generic T5 text, not like-for-like, not used here. Not a same-configuration pair with 11780239 (tilt,
+  precone and the rigid twin differ): flex-minus-rigid power -4.900 vs -2.735 %, thrust -10.651 vs -10.157 %; no run separates which of
+  tilt / precone moves it. NOT shown: an S6 mesh band for this configuration (one mesh, no N30); a cross-application or chain (the tool
+  exits for a straight structure); any attribution of the 2.392 / 3.480 pp gaps (no BeamDyn / SONATA reference exists for 0 / 0, the T30
+  machinery was not applied); Zhou's torsion station and estimator (three reads, none declared his, L98); gravity (off in ours, on in
+  Zhou's, L98), so Zhou's 1P deflection fluctuation has no counterpart in this steady run.
+- L96 (2026-12-11, T27, worker; logs/l5_twoway/t27/{sensitivity.md, sensitivity.json, report.md, report.json, cross.json, growth.md,
+  growth.json, health.json, spread.json, cost.json, means.npz, read_t27_read-11782122.out}; documentation only). Run 11781411 COMPLETED
+  0:0 (5 h 48 min 38 s, sequana_cpu), $SCRATCH/l5_twoway/t27/n20_twscale0_kgu_false-11781411; read 11782122 COMPLETED 0:0 (10 min 23 s),
+  .out ends `end 2026-12-11T16:08:27-03:00`, no traceback. Mesh and configuration: merged gmsh N20 (33091 coupling nodes / 33138 elements),
+  coned -6 / -4 with cone_structure, key false, 1e-6, structural velocity on, skin_arc, 60 s, T22 snapshot, gravity off, the rigid twin of
+  11780239 (t23 rigid_cone_N20_t23.json); ONE change vs the reference 11780239: bem.twist_feedback_scale 1 -> 0 (case/fluid.yaml; only the
+  elastic section rotation fed to the BEM is scaled, so the production twist read is 0 by construction and its -100 % RED rows in report.md
+  carry no information). HEALTH: 6000 windows, 0 non-finite, iterations mean 5.908 (reference 5.714), max 30 at window 32 (1 not converged,
+  start-up), 176 windows >= 9 its, K_G rebuilt at step 1 only, Max Disp / Tip Disp <= 1.0022 after 1 s, growth last / prev 5 s 0.99330
+  (reference 0.99935), tip-flap sigma +0.0020 +- 0.0029 /s over 6.0-58.9 s (13.2 cycles; neutral, |sigma| < 2 se; reference +0.0003 +-
+  0.0037), half-amplitude 0.25 -> 0.20 m (max 0.26; reference 0.10 -> 0.07), 0.250 Hz; drift last vs previous revolution <= 1.9e-6 (power
+  -1.43e-6, thrust -3.9e-7, torque -1.43e-6, flap -1.2e-6, edge -1.9e-6; reference <= 5.7e-7); tip flap peak-to-peak in the last revolution
+  0.515 m (reference 0.227 m); 4-snapshot sampling error Y 0.0022 m (0.013 %), snapshot-phase spread flap 0.0045 m, twist 0.95 R 0.0023
+  deg. Settled in the sense of neutral growth and 1e-6 drift, with a larger tip oscillation than the reference; the "NOT settled" of L90
+  (read at 6 s) is closed by these numbers. RESULT, run MINUS reference 11780239 as the tool printed (% of |reference|, pp for deltas):
+  power 15.81519 vs 15.39780 MW (+0.41739, +2.711 %), torque 19.97671 vs 19.44949 MN m (+2.711 %), thrust 2.49714 vs 2.23615 MN (+0.26099,
+  +11.671 %); flex-minus-rigid power / torque -0.09813 vs -2.73472 % of rigid (+2.63659 pp: the twist feedback accounts for 96.4 % of the
+  reference delta), thrust +0.32842 vs -10.15747 % (+10.48589 pp, 103.2 %); gaps to OpenFAST SONATA (-2.7261 / -2.7170 / -11.7799): power
+  reference -0.009 -> +2.628 pp, torque -0.018 -> +2.619, thrust +1.622 -> +12.108 pp; tool S5 verdicts for the deltas power RED
+  (reference PASS), torque RED (reference PASS), thrust RED (reference RED); per S13 these label the gap to OpenFAST's delta, the
+  sensitivity in pp is the quantity (thesis plan S3). Means vs SONATA: power +3.29 % PASS, torque +3.29 % PASS, thrust +14.32 % RED. Tips
+  (axis z 117): flap 17.470 vs 14.191 m (+3.280 m, +23.110 %; +16.20 % vs OpenFAST 15.035 RED), edge -1.599 vs -1.435 m (-0.164 m,
+  -11.462 %; +2.07 % vs OpenFAST PASS); rigid-slab twist 0.6 / 0.8 / 0.95 R -0.219 / -2.010 / -4.790 vs -0.423 / -2.362 / -5.017 deg (the
+  shell still twists; only the BEM does not see it). The cross-application ran (cross.json): shell with our loads on the coned mesh 17.470 /
+  -1.599 m (tip flap / edge, equal to the coupled axis reads), BeamDyn nl / lin with our loads 18.186 / 18.860 m flap, with AeroDyn loads
+  14.575 / 14.882; not read further here. NOT shown: an S6 mesh band (N20 only); any scale between 0 and 1; the mechanism of the +11.7 %
+  thrust (the tool states the difference only); that scale 0 is a physical configuration (it is a sensitivity: the BEM ignores the elastic
+  twist, its S5 verdicts are not validation rows); which twist the BEM should see for a bent blade (open since L92 / L93).
+- L97 (2026-12-11, T28, worker; logs/l5_twoway/t28/{table.md, table.json, report.md, report.json, report_n30_chain.md,
+  report_n30_chain.json, cross_n30.json, growth.md, growth.json, health.json, spread.json, cost.json, means.npz,
+  read_t28_main-11782140.out, read_t28_chain-11782141.out}; documentation only). Run 11781412 COMPLETED 0:0 (7 h 56 min 24 s, sequana_cpu),
+  $SCRATCH/l5_twoway/t28/n30_sv_tight60_kgu_false-11781412; reads: main 11782140 COMPLETED 0:0 (1 min 42 s, `end 2026-12-11T16:10:49-03:00`),
+  chain 11782141 COMPLETED 0:0 (20 min 4 s, `end 2026-12-11T16:31:05-03:00`), no traceback in either. Mesh and configuration: merged gmsh
+  chord_divisions 30 (70681 coupling nodes / 70756 elements, 83953 coned shell nodes), tip_cap True, web_min_thickness 0.001, coned -6 / -4,
+  key false (K_G rebuilt at step 1 only, def_ratio 0, both meshes), 1e-6, structural velocity on, skin_arc, 60 s, T22 snapshot; the only
+  case difference vs the N20 run 11780239 is chord_divisions (L86 read-back); ONE run per mesh, one rigid twin (BEM-only record identical at
+  both meshes, difference 0). HEALTH N30: 6000 windows, 0 non-finite, iterations mean 5.829 (N20 5.714), max 30 at windows 43, 44, 45 (3 not
+  converged, start-up, as the T22 N30 run L74), 159 windows >= 9 its, Max Disp / Tip Disp <= 1.0029 after 1 s, growth last / prev 5 s 0.99937
+  (N20 0.99935), tip-flap sigma +0.0003 +- 0.0037 /s (the same as N20; neutral), half-amplitude 0.09 -> 0.06 m (N20 0.10 -> 0.07), 0.251 Hz,
+  drift last vs previous revolution <= 3.2e-6 (power +2.0e-6, thrust +9.0e-7, torque +2.0e-6, flap +2.4e-6, edge +3.2e-6; N20 <= 5.7e-7),
+  tip flap peak-to-peak 0.221 m (N20 0.227), sampling error Y 0.0009 m (0.006 %), snapshot-phase spread flap 0.0019 m, twist 0.95 R 0.0023
+  deg: stable and settled, no divergence (the N30 divergence of L27 was a different run). S6 BAND (N20 - N30)/|N30| %, limit 1 %, deltas 0.2
+  pp, as the tool printed: INSIDE power +0.032 % (15.398 / 15.393 MW), torque +0.032 %, thrust +0.050 % (2.2361 / 2.2350 MN), flex-minus-rigid
+  power / torque +0.031 pp (-2.7347 / -2.7654 %), thrust +0.045 pp (-10.157 / -10.203 %), tip flap axis +0.346 % (14.191 / 14.142 m), node
+  +0.364 % (14.095 / 14.044), tip edge axis -0.033 % (-1.4345 / -1.4340), node +0.090 % (1.4394 / 1.4381), production twist 0.6 R +0.437 %
+  (-0.37884 / -0.3805 deg), 0.95 R -0.264 % (-4.2702 / -4.259). OUTSIDE (4): production twist 0.8 R -5.721 % (-2.1444 -> -2.0284 deg, 0.116
+  deg); rigid-slab twist 0.6 R +1.587 % (-0.42279 -> -0.42961 deg, 0.007 deg), 0.8 R +6.694 % (-2.3617 -> -2.5312, 0.169 deg), 0.95 R +5.044 %
+  (-5.0172 -> -5.2838, 0.267 deg). Near the limit (within 20 % of it): none; one run per mesh cannot decide that (tool text). Same four outside
+  and same twelve inside as L74 (key true, 1e-4: production 0.8 R -6.5 %, rigid-slab +1.6 / +8.7 / +7.8 %; tip flap +0.41 %): the pattern
+  does not depend on the K_G key. S5 VERDICTS N20 / N30 (tool, 5 %, vs SONATA): means PASS / PASS (power +0.57 / +0.54 %, thrust +2.37 /
+  +2.32 %, torque +0.57 / +0.54 %); flex-minus-rigid power gap -0.009 / -0.039 pp PASS / PASS, torque -0.018 / -0.048 pp PASS / PASS, thrust
+  +1.622 / +1.577 pp RED / RED (S13: labels on the gap to OpenFAST's delta, not a band on our delta); tip flap -5.62 / -5.94 % RED / RED, tip
+  edge -8.43 / -8.46 % RED / RED; rigid-slab twist 0.8 R -1.94 % PASS -> +5.09 % RED, the only S5 verdict that changes with the mesh (the
+  L65 / L74 cancellation); production twist 0.6 / 0.8 / 0.95 R RED at both (N30 -58.12 / -15.78 / +16.00 %). CHAIN at N30 (report_n30_chain.md;
+  the tool prints the fixed labels "n20" and "(N20)" for this run, it is the N30 one: 70681 / 83953 nodes), L29 chain OpenFAST - ours, coned
+  shell, key false: tip flap gap +0.893 m = reference closure +0.466 + load -0.381 + nonlinearity -0.336 + structure +1.144 + ours closure
+  -0.000 (BeamDyn nl / lin with our loads 14.951 / 15.286 m, shell with our loads 14.142, with AeroDyn loads 13.760); tip edge gap -0.132 m =
+  -0.064 +0.033 -0.038 -0.064 +0.000; rigid-slab twist gap 0.6 / 0.8 / 0.95 R -0.479 / +0.123 / +1.612 deg with structure -0.231 / +0.484 /
+  +1.903 and nonlinearity -0.243 / -0.398 / -0.446. The earlier N20 chain (L29, +0.934 m = +0.460 -0.315 -0.330 +1.127 -0.008) is another run
+  and key setting, not a same-run pair. NOT shown: the same chain on the N20 key-false run (not run, so no N20-N30 comparison of the chain
+  terms); run-to-run scatter at N30 (one run); mesh convergence of the twist reads at 0.8 R (production) and of the rigid-slab reads at all
+  three stations (outside the band at N20-N30, no N40); 1e-8 convergence; an independent K_G(u) reference.
+- L98 (2026-12-11, Zhou article re-read, worker; facts read by the parent from the held PDF and verified by the worker against it:
+  .sources/papers/Unsteady aeroelastic performance of the 15 MW floating offshore wind turbine under surge condition.pdf, Zhou, Shen, Ma,
+  Ouyang, Du, Energy 336 (2025) 138488, 26 pages; text extracted with fitz to $SCRATCH/tmp/zhou/z_w.txt, worker scratch; page = PDF page =
+  printed page). Supersedes the "paper was not re-read" of L90 and of the T26 report. (1) METHODS: LL-FVW (bound vortex at 1/4 chord,
+  Vatistas core Eq. 14, p3-4) with the Beddoes-Leishman dynamic stall model (p5); structure GEBT (generalized-alpha, p6); "two-way loose
+  coupling" (p6, 3.3, Fig. 6): at each time step GEBT takes the LL-FVW loads, the profile is updated and the velocities from the blade
+  deflection are fed back to LL-FVW for the NEXT step, with GEBT sub-steps; 50 stations, wake 12 rotations, azimuthal step 6 deg = 0.132 s
+  at 7.55 rpm, GEBT 0.002 s (dt <= 0.005 s), 600 s simulated, ~6.5 h on 64 cores (p6); Table 2: Cp 0.443 at 6 deg / 0.002 s. (2) OPERATING
+  POINT (p8, 4.1): rated 10.59 m/s, 7.55 rpm (ours 7.56), "the blade cone angle and shaft tilt angle are set to zero to ensure the unsteady
+  factor is only the surge motion of the platform"; Table 1 (p3) lists no tilt, precone or pitch, and blade pitch is not stated anywhere (the
+  word pitch appears in the body text only for the wake pitch); "fixed condition" = fixed platform (no surge), the repository's L61 / L76
+  reading holds. (3) GRAVITY IS ON in his flexible case, stated in the results only (nothing in section 3): "the deflections of the blade will
+  be affected by its own gravity" (p12); the 1P (0.126 Hz) fluctuation of the tip deflections under fixed condition, "nearly simple
+  harmonic", "excited by the gravity of the blade"; edgewise "dominated by the gravity of the blade" (p12). All L5 solid runs checked
+  (11780239, 11781410, 11781411, 11781412) have gravity [0, 0, 0] (case/solid.yaml:38). (4) TABLE 4 (p10), "mean tip deflections of the
+  IEA-15 MW blade under rated condition", flap m / edge m / torsion deg: ALM-GEBT 14.10 / -1.27 / -3.77; Present 13.86 / -1.22 / -3.60 (the
+  test constants are the Present row). The text (p8) gives the discrepancy between the two as 1.7 / 3.9 / 4.5 % (arithmetic against the
+  ALM-GEBT row: 1.70 / 3.94 / 4.51). ALM-GEBT = Ref. [67], Chuang Z, Xia L, Qu Y, Li W, Li J, J Mar Sci Eng 2025;13(1):116, "coupling the
+  CFD-based actuator line method (ALM) and GEBT ... under rated condition" (p8); the article states no mesh, blade data, gravity, tilt, cone
+  or averaging for it; [67] is not held in .sources. (5) TABLE 6 (p11), "Mean values of the power and thrust under different conditions":
+  rigid blade power 16.11 MW fixed / 16.67 surge, thrust 2.53 / 2.53 MN; flexible 14.76 / 14.61 MW, 2.20 / 2.16 MN; reduction rate 8.38 /
+  12.36 % power, 13.04 / 14.62 % thrust (reduction = (flexible - rigid) / rigid, checked on the rounded values); surge 2 m, 0.15 Hz.
+  Zhou's own tip-deflection direction conventions (p12, Fig. 19): flap positive downstream, edge positive toward the trailing edge, torsion
+  positive toward stall (so -3.60 deg is toward feather, the sense the airfoil-section text of p12 gives for the aerodynamic moment). (6)
+  NOT STATED, needed by the T26 mapping: the blade structural data source and version (only "technical report of the IEA-15 MW RWT [56] and
+  the repository [57]", p3; no windIO, SONATA or commit, no stiffness table); prebend / precurve / presweep (no occurrence in the text);
+  the torsion station (only "tip" deflection) and the reference axis the section rotates about (Fig. 19 only); whether the GEBT root frame
+  carries the 15.6 deg root twist; whether the Table 4 means are over a revolution, the 600 s or another window, and whether the "Present"
+  row of Table 4 is the fixed-platform or the surge case (the caption says only "under rated condition"); the averaging window of Table 6.
+  His GEBT frequencies (Table 3, p8, Present / Ref. [56] IEA report): 1st flap 0.523 / 0.555 Hz (-5.8 %), 1st edge 0.665 / 0.642 (+3.6 %),
+  2nd flap 1.475, 2nd edge 2.124, 1st torsion 4.072 Hz (the IEA report gives only the first two). CONSEQUENCE FOR THE T26 ROWS (facts, run
+  11781410 of L95, relative differences are arithmetic on the L95 values; no verdict of L95 changes): flap axis 13.9393 m (node 13.9412)
+  vs Present 13.86 (+0.57 %, the tool's PASS) and vs ALM-GEBT 14.10 (-1.14 %); edge magnitude 1.4253 m (node 1.4299) toward the LE vs
+  Present 1.22 (+16.8 %, the tool's RED) and vs ALM-GEBT 1.27 (+12.2 %); torsion production tip strip -3.7655 deg vs Present -3.60
+  (+4.60 % in magnitude, PASS) and vs ALM-GEBT -3.77 (-0.12 %), rigid-slab z 117 -3.2747 vs -3.60 (-9.04 %, RED) and vs -3.77 (-13.1 %),
+  last slab -3.2676 deg vs -3.60 (-9.23 %) and vs -3.77 (-13.3 %). The two Zhou rows, from two codes with a different fluid and structure
+  method each, differ from each other by 1.7 / 3.9 / 4.5 % on these three reads. The T26 gaps to Table 6 (L95) are against the one flexible
+  code the article has; our run differs from his in the aerodynamic method (BEM vs LL-FVW), the structure (shell from the windIO v2 yaml vs
+  GEBT of an unspecified blade file), gravity (off vs on), the coupling (iterated within the time window vs loose per step), and
+  the unstated items above. S14 is the user's rule for reading these gaps; this entry adds no band and attributes none.
