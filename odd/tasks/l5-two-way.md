@@ -78,7 +78,7 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
 - T26 | S5 S11 | worker | open | flexible Zhou-configuration two-way run (ZHOU00=true, CONE=false, tilt / precone 0; L76, L78), merged N20, the settings of run 11780239 otherwise (kg_use_deformed_coords false, 1e-6 limit, structural velocity on, 60 s), against the rigid twin 11780192: means, flexible-minus-rigid deltas, tip flap / edge, tip torsion vs Zhou Table 6 (tests/.../test_blade_rated_twist.py:71-85); fills T6 draft V14
 - T27 | S5 S11 | worker | open | twist-feedback 0 run (T19 scale key, 1e7d0273), merged N20, the settings of run 11780239 otherwise: means and flexible-minus-rigid deltas minus run 11780239 = the torque / power / thrust sensitivity of the twist fed to the BEM (thesis plan S3); health as in L81
 - T28 | S5 S6 S11 | worker | open | N30 run with kg_use_deformed_coords false (the T22 N30 case otherwise, 1e-6 limit, 60 s): stability, T23 report quantities, the S6 band N20 (11780239) vs N30 per quantity
-- T29 | S11 | worker | open | make reference coordinates the default of kg_use_deformed_coords (RED-first; the key stays as an opt-in; case files and docs that describe or rely on the default; the F_cf deformed-coordinates statement of teoria_formulacion_fsi_rotor.md vs the code, L84); own commit (Risk item 3: changes a default existing cases consume)
+- T29 | S11 | worker | open (scope corrected, L85) | the code default is already reference coordinates (config.py:443, `kg_use_deformed_coords: bool = False`); the L5 case files opt in to true: set the L5 cases (cases/l5_twoway_rated, cases/l5_oneway_rated, solid and smoke) to false, report every consumer of those files (tests, registry rows, run scripts), leave the non-L5 case YAMLs that set the key (tests/IEA15MW/...) untouched, and fix the docs (solvers.md key description with the L84 evidence; the F_cf deformed-coordinates statement of teoria_formulacion_fsi_rotor.md vs the code)
 
 ## Log
 
@@ -1211,3 +1211,8 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
   objection: the one-way gate is declared with the L9 reds as written, the 0.6 R twist is declared split (T14), its nonlinear half
   moves to odd/tasks/nl-rotating-blade.md. Open contradiction to fix in T29: teoria_formulacion_fsi_rotor.md l.292 and l.799-801
   say F_cf is evaluated on deformed coordinates; the code and solvers.md:182 evaluate it at X0 (L70).
+- L85 (2026-12-11, parent) Correction to L84 and to what the parent told the user ("el default del código cambia a false"): the
+  code default is already false (src/aeroelast/core/config.py:443, comment "default OFF for parity"). The key is set explicitly in
+  the L5 case files (cases/l5_twoway_rated, cases/l5_oneway_rated) and in about 35 non-L5 case YAMLs under tests/IEA15MW (git grep).
+  T29 is therefore a case-file and documentation change, not a default change; the non-L5 YAMLs belong to other anchors and are
+  out of L5 scope. Runs T26-T28 set the key through the run knob and check it from case/, as L81 did.
