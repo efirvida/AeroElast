@@ -75,9 +75,9 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
 - S10 (user L67, verbatim): "me da igul lo unico que me importa es que sea fisicmente consistente" — with bem.structural_velocity on, a run whose structure moves while the Velocity it reads is identically zero (nobody writes it) must not finish as if the structural velocity were in the inflow.
 - T25 | S10 | worker | done (L68) | guard in the BEM participant: bem.structural_velocity on, displacement read changing between converged windows, Velocity read identically zero -> stop with an error naming the three places (solid send_velocity_to_precice, fluid key, preCICE Velocity); RED-first, no effect on a run where Velocity is written or the key is false
 - S11 (user L84, verbatim): "ya terminaron las mediciones vamos a cerrar L5"; choices "Referencia (false) (Recomendado)" for the K_G key (`kg_use_deformed_coords`), "Correrlo antes de cerrar (Recomendado)" for the flexible Zhou-configuration run, "Un run con twist-feedback 0 (Recomendado)" for the torque / power sensitivity of the twist reds.
-- T26 | S5 S11 | worker | open | flexible Zhou-configuration two-way run (ZHOU00=true, CONE=false, tilt / precone 0; L76, L78), merged N20, the settings of run 11780239 otherwise (kg_use_deformed_coords false, 1e-6 limit, structural velocity on, 60 s), against the rigid twin 11780192: means, flexible-minus-rigid deltas, tip flap / edge, tip torsion vs Zhou Table 6 (tests/.../test_blade_rated_twist.py:71-85); fills T6 draft V14
-- T27 | S5 S11 | worker | open | twist-feedback 0 run (T19 scale key, 1e7d0273), merged N20, the settings of run 11780239 otherwise: means and flexible-minus-rigid deltas minus run 11780239 = the torque / power / thrust sensitivity of the twist fed to the BEM (thesis plan S3); health as in L81
-- T28 | S5 S6 S11 | worker | open | N30 run with kg_use_deformed_coords false (the T22 N30 case otherwise, 1e-6 limit, 60 s): stability, T23 report quantities, the S6 band N20 (11780239) vs N30 per quantity
+- T26 | S5 S11 | worker | submitted (L86): 11781410 | flexible Zhou-configuration two-way run (ZHOU00=true, CONE=false, tilt / precone 0; L76, L78), merged N20, the settings of run 11780239 otherwise (kg_use_deformed_coords false, 1e-6 limit, structural velocity on, 60 s), against the rigid twin 11780192: means, flexible-minus-rigid deltas, tip flap / edge, tip torsion vs Zhou Table 6 (tests/.../test_blade_rated_twist.py:71-85); fills T6 draft V14
+- T27 | S5 S11 | worker | submitted (L86): 11781411 | twist-feedback 0 run (T19 scale key, 1e7d0273), merged N20, the settings of run 11780239 otherwise: means and flexible-minus-rigid deltas minus run 11780239 = the torque / power / thrust sensitivity of the twist fed to the BEM (thesis plan S3); health as in L81
+- T28 | S5 S6 S11 | worker | submitted (L86): 11781412 | N30 run with kg_use_deformed_coords false (the T22 N30 case otherwise, 1e-6 limit, 60 s): stability, T23 report quantities, the S6 band N20 (11780239) vs N30 per quantity
 - T29 | S11 | worker | open (scope corrected, L85) | the code default is already reference coordinates (config.py:443, `kg_use_deformed_coords: bool = False`); the L5 case files opt in to true: set the L5 cases (cases/l5_twoway_rated, cases/l5_oneway_rated, solid and smoke) to false, report every consumer of those files (tests, registry rows, run scripts), leave the non-L5 case YAMLs that set the key (tests/IEA15MW/...) untouched, and fix the docs (solvers.md key description with the L84 evidence; the F_cf deformed-coordinates statement of teoria_formulacion_fsi_rotor.md vs the code)
 
 ## Log
@@ -1216,3 +1216,21 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
   the L5 case files (cases/l5_twoway_rated, cases/l5_oneway_rated) and in about 35 non-L5 case YAMLs under tests/IEA15MW (git grep).
   T29 is therefore a case-file and documentation change, not a default change; the non-L5 YAMLs belong to other anchors and are
   out of L5 scope. Runs T26-T28 set the key through the run knob and check it from case/, as L81 did.
+- L86 (2026-12-11, T26-T28, worker; logs/l5_twoway/t26|t27|t28/README.md, dry.log, readback.txt). Submitted on sequana_cpu,
+  --ntasks=8, T22 snapshot $SCRATCH/tmp/l5_t22/snap (git archive 3d2c90af + the T20 .so, nothing rebuilt): T26 11781410 (14 h limit,
+  $SCRATCH/l5_twoway/t26/n20_zhou00_kgu_false-<job>), T27 11781411 (14 h, t27/n20_twscale0_kgu_false-<job>), T28 11781412 (20 h,
+  t28/n30_sv_tight60_kgu_false-<job>). T26 uses the new scripts/slurm/l5_t26_run.sbatch (l5_t24_tight.sbatch + the ZHOU00 block of
+  l5_t20_run.sbatch, because no existing script had both CONVLIM and ZHOU00); T27 and T28 use l5_t24_tight.sbatch unchanged.
+  Read-back from login-node DRY generations against the case/ of 11780239: the only differences are twist_feedback_scale 0 (T27),
+  tilt / precone 0 with no cone_structure and no solid bem block (T26), chord_divisions 30 (T28). The Zhou rigid twin 11780192 has
+  the T26 mesh and configuration (33091 nodes, skin_arc, tilt / precone 0, same snapshot). To check when each job starts: its own
+  case/ against readback.txt, and the `snapshot=` / `aeroelast from` lines of the job log. T6 draft brought to the decided state
+  by a worker (odd/tasks/l5-two-way-t6-draft.md: L5 column = 11780239, key true as sensitivity, new A10, V6/V7 N30 split from L77,
+  V14a from L78; pending cells T26 / T27 / T28 only; no disagreement found between L81 and the tight60 files).
+  User (verbatim): "estoy seguro de que ayer lanzamos algunas mediciones con N30 para decidir sobre K_G". Checked with sacct
+  (2026-12-09 to 12-11) and the run directories: every K_G key run is N20 ($SCRATCH/l5_twoway/t24/n20_* and t24diag/n20_*: kgu0,
+  repeat, kgu1_t22snap, Arep1-2, Drep1-2, Ttight1-2, Ftight1, Frep3-4, tight60 true / false). The N30 jobs of those days are the
+  T22 mesh-band run 11779446 (key true, 1e-4), its rigid twin (t22_rigid 11779889) and its cross-applications (t22_cross 11779899,
+  t22_cross2 11780174): they give the key-true band (L74) and the structural split at N30 (L77), not a key comparison. The six
+  pending `claude-science-*` jobs (11780073-11780078) are OpenFOAM ALM cases of simulations/iea15-publicacion and phaseVI, not L5.
+  The first N30 run with key false is T28.
