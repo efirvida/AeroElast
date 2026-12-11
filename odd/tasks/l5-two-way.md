@@ -80,7 +80,8 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
 - T28 | S5 S6 S11 | worker | submitted (L86): 11781412 | N30 run with kg_use_deformed_coords false (the T22 N30 case otherwise, 1e-6 limit, 60 s): stability, T23 report quantities, the S6 band N20 (11780239) vs N30 per quantity
 - S12 (user L88, verbatim): "ese enalisis de la forma que lo haces parece una diferencia muy grande pero en realidad no lo es tanto. en numeros brutos la diferencia no es tanta y creo que pudiera ser aceptable considerando la diferencia de metodos numericos. solo tenemos que corroborar que la diferencia es de los metodos numericos diferentes y no de su implementacion. O sea que la diferencia es fisica considerando la fisica que es capaz de representar cada metodo numerico"
 - S13 (user L89, verbatim): "la diferencia de potencia/empuje entre los modelos rigido y flexible en el mismo codigo no tiene porque repetar el 5% ese es uno de los puntos de esta investigacion, son dos fisicas diferentes sobre la misma turbina, si fueran iguales algo estariamos haciendo mal."
-- T30 | S12 S13 S5 | worker | open | split the flexible-minus-rigid thrust and power / torque delta gap (ours run 11780239 vs OpenFAST + SONATA) into method terms by feeding four mean deformation fields to our BEM statically (same BEM settings as the run): our coupled shell field, BeamDyn linear under our loads, BeamDyn nonlinear under our loads, the OpenFAST coupled field; terms = structure model (shell vs beam), geometric nonlinearity, load feedback, aero model (our BEM vs AeroDyn on the same field); tool closure (static BEM on our mean field vs the coupled means) reported first; every term in pp of rigid and in MN / MW; the implementation evidence that exists for each side cited, nothing new claimed
+- T31 | S12 | worker | open | the aero-model term of T30 (our BEM vs AeroDyn on the same deformed field F4: thrust +0.606 pp, power -0.051 pp): which channel (flap / precurve, twist, radius) and which model option carries it, reusing the L4 / T4 static machinery; implementation or model difference, with the evidence for each
+- T30 | S12 S13 S5 | worker | done (L91): closure passes; thrust gap +1.622 pp = structure -0.884 + nonlinearity +2.042 + load feedback -0.145 + aero +0.606; the power agreement is a cancellation (-0.871 + 1.016); aero term not attributed -> T31 | split the flexible-minus-rigid thrust and power / torque delta gap (ours run 11780239 vs OpenFAST + SONATA) into method terms by feeding four mean deformation fields to our BEM statically (same BEM settings as the run): our coupled shell field, BeamDyn linear under our loads, BeamDyn nonlinear under our loads, the OpenFAST coupled field; terms = structure model (shell vs beam), geometric nonlinearity, load feedback, aero model (our BEM vs AeroDyn on the same field); tool closure (static BEM on our mean field vs the coupled means) reported first; every term in pp of rigid and in MN / MW; the implementation evidence that exists for each side cited, nothing new claimed
 - T29 | S11 | worker | done (L87; 41680b8e cases + docs, run template and scripts in the L87 commit) | the code default is already reference coordinates (config.py:443, `kg_use_deformed_coords: bool = False`); the L5 case files opt in to true: set the L5 cases (cases/l5_twoway_rated, cases/l5_oneway_rated, solid and smoke) to false, report every consumer of those files (tests, registry rows, run scripts), leave the non-L5 case YAMLs that set the key (tests/IEA15MW/...) untouched, and fix the docs (solvers.md key description with the L84 evidence; the F_cf deformed-coordinates statement of teoria_formulacion_fsi_rotor.md vs the code)
 
 ## Log
@@ -1294,3 +1295,30 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
   in our solid, unknown in his means; one mesh, no S6 band, no cross-application (the tool exits for a straight structure). Scratch
   left until no job runs: $SCRATCH/tmp/l5_t2x/job-*, $SCRATCH/l5_twoway/t27|t28/bd-read-*, the logs dry directories, the L86
   *-login* case directories.
+- L91 (2026-12-11, T30, worker; tools/l5tw_t30_delta_split.py, logs/l5_twoway/t30/{README.md, table.md, closure.json, terms.json,
+  t30.sbatch}; jobs 11781479 (crashed on a json key, nothing read), 11781493 closure, 11781518 terms; parent spot check: table.md
+  read, ruff clean). All fields on the merged N20 mesh of run 11780239, BEM settings from its case/, T22 snapshot; F2 / F3 from
+  tight60_false_cross.json; F4 mapped with the T5d convention (BeamDyn nodes -> strip z, prebend + TDxr, inextensible axial
+  shortening, twist = ref + radians(-RDzr)); each code's delta relative to its own rigid; OpenFAST rigid known to 4 digits (+-0.03
+  pp). Sense: ours minus OpenFAST, pp of our rigid twin. (0) Tool closure, static BEM on F1 vs the coupled means: thrust -0.0028,
+  torque +0.0018, power +0.0018 pp (limit 0.2, L88): PASS; the production _compute_forces on the same mean displacement gives the
+  same numbers; rigid through this path 2.488962 MN / 15.830721 MW. (1) BEM deltas per field, thrust / power %: F1 -10.160 /
+  -2.733, F2 -9.276 / -1.862, F3 -11.318 / -2.879, F4 -11.173 / -2.777; AeroDyn -11.780 / -2.726. Terms, thrust pp (MN) | power pp
+  (MW): structure F1 - F2 (shell vs SONATA beam, both linear) -0.884 (-0.0220) | -0.871 (-0.1379); geometric nonlinearity F2 - F3
+  +2.042 (+0.0508) | +1.016 (+0.1609); load feedback F3 - F4 -0.145 (-0.0036) | -0.101 (-0.0160); aero model F4 - AeroDyn +0.606
+  (+0.0151) | -0.051 (-0.0081); sum +1.620 | -0.007; total gap +1.622 | -0.009; residual +0.003 | -0.002. (2) Channel swaps: the
+  nonlinearity term is the twist channel (+2.115 thrust, +1.124 power; radius -0.075 / -0.085, flap -0.001 / -0.026, remainder
+  +0.003 / +0.004); the structure term too (twist -1.075 / -1.154, radius +0.235 / +0.265, flap -0.052 / +0.007); the flap /
+  precurve channel carries almost nothing although tip flap differs by 1.2-1.3 m between fields. Tip twist (BEM sense, + nose-down):
+  F1 4.013, F2 4.061, F3 4.396, F4 3.995 deg. FINDINGS: the power-delta agreement with SONATA (0.009 pp, draft V4 PASS) is a
+  cancellation of two terms of about 1 pp of opposite sign, not agreement of the models; the thrust gap is dominated by the twist
+  that BeamDyn's geometric nonlinearity adds. Parent reading against the L88 rule: F2 - F3 is BeamDyn linear vs BeamDyn nonlinear
+  under the same loads through the same BEM, so it does not involve our structural implementation at all: it is the capability our
+  linear solver does not have, as large as BeamDyn says it is; BeamDyn's nonlinear twist has no independent check here (the ccx
+  proxy shows almost none of it, L22; our TL path is verified on benchmarks only, L25; real-blade nonlinear solve blocked, T8).
+  F1 - F2 is shell vs beam section model with our linear shell checked against ccx (L22) and the beam side resting on SONATA +
+  BeamDyn; consistent with the shear-centre split of L34, not re-measured. F4 - AeroDyn (thrust +0.606 pp) is NOT attributed: rigid
+  closure (L4) and rigid coning (L8) are checked, our BEM vs AeroDyn on a deformed field is not (61-70 % of AeroDyn's flap-channel
+  effect, cause open, L4 / L36) -> T31. NOT shown: which structural model is right; the mechanism of the nonlinear twist; UA_Mod 3
+  vs steady; the mesh band of any term (N20 only); the F4 frame mapping beyond tip values and sign; structural velocity (zero in
+  the static evaluation, inside the closure).
