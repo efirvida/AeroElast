@@ -36,7 +36,7 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
 - T3 | S3 | worker | done (L3) | OpenFAST two-way reference with a SONATA-derived BeamDyn blade (flex + rigid, the L9 deck settings), means over the settled revolutions; deck vs SONATA reference deltas side by side
 - T4 | S4 | worker | measured (L4); implemented opt-in by T7; user L33: measure it in the coned two-way -> T4b | flap slope / precurve feedback channel: its effect on rated torque / power / thrust (OpenFAST with and without it, or our BEM fed the deformed geometry as a diagnostic); then user decision implement vs declare
 - T5 | S5 S6 | parent + worker | measured (L27): integral loads pass, twist/flap/edge and the two-way delta red, N30 diverged | our two-way rated steady run (production, deformed twist and radius on, skin weights) on the converged mesh: means and tip twist vs OpenFAST (SONATA, deck), flexible-minus-rigid deltas vs both; Zhou secondary
-- T6 | S5 | parent | blocked on T14, T4b (user L33: no close before the 0.6 R twist is attacked) | verdict rows, sensitivities of every red, thesis plan steps 4+5 closed or declared
+- T6 | S5 S11 | parent | open (L84): decisions taken, closes when T26-T29 are read; was blocked on T14, T4b (user L33: no close before the 0.6 R twist is attacked) | verdict rows, sensitivities of every red, thesis plan steps 4+5 closed or declared
 
 - T7 | S7 | worker (worktree ../fem-shell-t7) | done (L8; cherry-picked fe4c1789 on feat/windio2-support, L12); L5 cases must set deformed_precurve: true (T5) | implement the flap precurve feedback channel, RED-first, opt-in, default off bit-identical
 - T8 | S2 S5 | worker | measured at N8 (L13), TL path not usable as is; user L33: develop the solver now -> own feature document and session (AGENTS one thing per session) | geometric nonlinearity: can the existing nonlinear (corotational) static solver run the rotating blade (K_G, K_SP / centrifugal, follower or fixed aero loads) under the L5 rated load; its twist and flap vs BeamDyn nl; then use it or declare with sensitivity
@@ -67,13 +67,18 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
   odd/tasks/rated-twist-sign-convention.md, N15 runs with scale -1 and 0.5 (T18 r0 otherwise); growth rate and frequency per run
 - T20 | S5 S9 | explore + parent | N15 result (L59): the coupled flap growth is gone with bem.structural_velocity (tip pk-pk 21 m -> 0.2 m); N20 60 s run settled (L62): periodic to 1e-6 between revolutions, means within 0.05 % of T5f, verdicts unchanged; default switched on (L63) | hypothesis (b), design only: how AeroDyn / BeamDyn put the blade structural velocity into the
   BEM inflow, what our preCICE case and BEM engine need for it, cost and test plan; no code until the user approves the design
-- T21 | S5 S9 | worker + parent | diagnosis likely (L50); KGU=false control 11778206 done (L56): bounded to 30 s, sigma -0.1010 /s at 0.540 Hz, no rebuild after step 1; consistent with the L50 mechanism, deformed assembly vs rebuild not separated, negative-eigenvalue chain still a proxy | diagnose the T18 r1 blow-up after the 4th K_G(u) rebuild (step 2175): reproduce, compare K_G and
+- T21 | S5 S9 | worker + parent | key decided (L84): reference coordinates, default change T29; diagnosis likely (L50); KGU=false control 11778206 done (L56): bounded to 30 s, sigma -0.1010 /s at 0.540 Hz, no rebuild after step 1; consistent with the L50 mechanism, deformed assembly vs rebuild not separated, negative-eigenvalue chain still a proxy | diagnose the T18 r1 blow-up after the 4th K_G(u) rebuild (step 2175): reproduce, compare K_G and
   K + K_G + K_SP before / after (negative eigenvalues, the stress field the rebuild used), root cause; no production fix without the user
 - T22 | S5 S6 | worker | done (L74): N30 stable; N20-N30 inside the S6 band for means, deltas, tip flap/edge, production twist 0.6 and 0.95 R; outside for production twist 0.8 R and every rigid-slab twist | settled-case mesh band: the T20 N20 run settings (WF=false, CONE=true, web_min 0.001, structural velocity on, 60 s) at N30 on a snapshot taken after 3c1ac252; stability, last-vs-previous revolution drift, means; N20-N30 band per S6 once it finishes
 - T23 | S5 | worker | done (L65): no L32 verdict changes; integral means PASS, flex-rigid deltas, tip flap/edge and twist RED | read the settled N20 run 11778983 with the T5f report tools: twist at r/R 0.6/0.8/0.95 (production and rigid-slab reads), tip flap/edge by the axis read, and a rigid twin re-measured on the same merged N20 mesh for the flexible-minus-rigid deltas; verdict per quantity against the L32 references, side by side with T5f
 - T24 | S5 S9 | worker + parent | measured (L69): means +0.33 / +0.47 %, flex-rigid deltas +0.32 / +0.42 pp, twist +1 to +2 %; early divergence from window 11 unexplained; T21 decision still the user's; user L75 chose (C) measure more: tight-limit replicates running | two-way cost of kg_use_deformed_coords: the T23 case (merged N20, structural velocity on, 60 s) with KGU=false, same quantities as T23, against run 11778983 (KGU=true); input to the T21 decision, no default change before the user decides
 - S10 (user L67, verbatim): "me da igul lo unico que me importa es que sea fisicmente consistente" — with bem.structural_velocity on, a run whose structure moves while the Velocity it reads is identically zero (nobody writes it) must not finish as if the structural velocity were in the inflow.
 - T25 | S10 | worker | done (L68) | guard in the BEM participant: bem.structural_velocity on, displacement read changing between converged windows, Velocity read identically zero -> stop with an error naming the three places (solid send_velocity_to_precice, fluid key, preCICE Velocity); RED-first, no effect on a run where Velocity is written or the key is false
+- S11 (user L84, verbatim): "ya terminaron las mediciones vamos a cerrar L5"; choices "Referencia (false) (Recomendado)" for the K_G key (`kg_use_deformed_coords`), "Correrlo antes de cerrar (Recomendado)" for the flexible Zhou-configuration run, "Un run con twist-feedback 0 (Recomendado)" for the torque / power sensitivity of the twist reds.
+- T26 | S5 S11 | worker | open | flexible Zhou-configuration two-way run (ZHOU00=true, CONE=false, tilt / precone 0; L76, L78), merged N20, the settings of run 11780239 otherwise (kg_use_deformed_coords false, 1e-6 limit, structural velocity on, 60 s), against the rigid twin 11780192: means, flexible-minus-rigid deltas, tip flap / edge, tip torsion vs Zhou Table 6 (tests/.../test_blade_rated_twist.py:71-85); fills T6 draft V14
+- T27 | S5 S11 | worker | open | twist-feedback 0 run (T19 scale key, 1e7d0273), merged N20, the settings of run 11780239 otherwise: means and flexible-minus-rigid deltas minus run 11780239 = the torque / power / thrust sensitivity of the twist fed to the BEM (thesis plan S3); health as in L81
+- T28 | S5 S6 S11 | worker | open | N30 run with kg_use_deformed_coords false (the T22 N30 case otherwise, 1e-6 limit, 60 s): stability, T23 report quantities, the S6 band N20 (11780239) vs N30 per quantity
+- T29 | S11 | worker | open | make reference coordinates the default of kg_use_deformed_coords (RED-first; the key stays as an opt-in; case files and docs that describe or rely on the default; the F_cf deformed-coordinates statement of teoria_formulacion_fsi_rotor.md vs the code, L84); own commit (Risk item 3: changes a default existing cases consume)
 
 ## Log
 
@@ -1149,3 +1154,60 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
   n20_sv_tight60_kgu_{true,false}-<job>. To read on finish: the T23 report recipe (logs/l5_twoway/t23/README.md) on both, the
   key-true K_G rebuild step, and the L69 quantities (means, flex-minus-rigid deltas against the same rigid twin, tip flap/edge, twist
   0.6/0.8/0.95 R) key true minus key false, against the 1e-4 single-pair values of L69.
+- L81 (2026-12-10, T24, worker; logs/l5_twoway/t24/tight60.md and tight60_*; runs 11780238 key true, 11780239 key false, both
+  COMPLETED 0:0, 1e-6 limit and key checked from case/, N20 T22 snapshot, 60 s, one rigid twin). Key true minus key false at 1e-6
+  (% of |false|): power/torque -0.357 % (1e-4 L69 pair -0.330), thrust -0.482 (-0.469), flex-rigid power delta -0.348 pp (-0.321),
+  flex-rigid thrust -0.433 pp (-0.421), tip flap -0.728 % (-0.686), tip edge -0.848 % (-0.799), twist 0.6/0.8/0.95 R -2.20/-1.72/-0.86 %
+  (-2.04/-1.67/-1.04): the L69 1e-4 single-pair effect is reproduced at 1e-6 (<= 0.05 % on means/tips). Key true rebuilds K_G at step
+  1 and 663 (def_ratio 1.0e-2, ||K_G||_F -0.15 %); before 663 the keys agree to 3.6e-5 in tip Y, the whole effect appears at the
+  rebuild, stable 10-60 s. No growth after the rebuild in either run (Max Disp/Tip <= 1.0019; sigma -0.0041 +- 0.0043 vs +0.0003 +-
+  0.0037 /s). 0 NaN; iterations mean 5.69 / 5.72, max-iter non-converged windows 22, 29 (true) and 22, 23 (false), all start-up. S5
+  (T23 tool, 5 %, nothing widened): RED for both keys; means PASS both; flex-rigid power delta RED key true (+13.1 % rel) / PASS key
+  false (+0.32 %); flex-rigid thrust RED both (false -13.8 %, true -10.1 % rel); tip flap/edge and twist RED both. NOT shown: which key
+  is right (no independent K_G(u) reference; false better on power delta, worse on thrust delta); mechanism (-0.15 % ||K_G|| -> -0.73 %
+  tip flap); 1e-6 converged (no 1e-8, one pair); N30 band; T18 r1 blow-up (4th rebuild) neither reproduced nor excluded; Zhou. Job
+  scratch tmp/l5_t24/job-* and t24/bd-t60-* removed by parent. Key decision (T21) back to the user.
+- L82 (2026-12-10) Parent offered the T21 key decision after L81: (A) reference coordinates as default, (B) keep deformed, (C) diagnose
+  the mechanism first (K_G/eigenvalue diagnostic at the step-663 rebuild: why -0.15 % ||K_G||_F moves tip flap -0.73 %). User chose
+  "C: diagnosticar el mecanismo primero".
+- L83 (2026-12-10, T21/T24 mechanism diagnostic, worker; logs/l5_twoway/t24/kgdiag.md and kgdiag_*; jobs 11780714, 11780726,
+  11780737 COMPLETED, 11780697 cancelled; offline on merged N20, 38485 shell nodes / 230526 free DOF, runs 11780238 / 11780239, T22
+  snapshot; entry written 2026-12-11 from the report, no number recomputed). The key effect is a local torsional effect at z ~93-116 m
+  (r/R 0.8-0.99): dK_G changes the local twist by -0.34 deg at z 100 m, -0.27 at 107 m, +0.24 at 116 m (94-105 % of the dynamic twist
+  change there; sign alternates along the span), dalpha -0.2 to -0.3 deg, load at r/R 0.86-0.92 down 3-4 % (dNp/Np -3.74 / -3.18 %,
+  97 % of the integrated load change), hence tip flap -0.73 %, edge -0.84 %, thrust -0.48 %, torque -0.36 %. ||dK_G||/||K_G|| 0.217 %;
+  94 % of K_G(X0) row fro^2 sits at z < 80 m, the response is set by a region carrying 1e-3 of it; local rotation-dominated modes
+  (3.5-4.3 Hz, z ~93-113 m) soften 2-22 % (mode 7 -21.9 %; K_G(X0) already removes 35-46 % of K there), global modes move 0.03-0.6 %.
+  Fixed-load static effect of dK_G: tip flap +0.052 %, edge -0.160 %, twist 0.6/0.8/0.95 R +0.79 / -0.67 / -0.15 % (coupled, L81:
+  -0.728 %, -0.848 %, -2.20 / -1.72 / -0.86 %): the -0.73 % is the load path, a decomposition from the runs, not a computed closed
+  loop. 0 negative eigenvalues at the 6.63 s rebuild for both keys. Rayleigh C change 4.3e-7 (not the candidate). NOT shown (as
+  written): which K_G is right (no independent K_G(u) reference); whether the local modes and the 2.4 rad rotations at z 102.4 m
+  (L50) are the shell K_G formulation (translations only, no rotation block) rather than physics; the exact u of the rebuild
+  (proxies within 4 % at the tip node); N30, 1e-8; mode pairing 6-12 (overlap 0.64-0.94); whether T18 r1 is the same mechanism.
+- L84 (2026-12-11, T6/T21, parent; user verbatim: "ya terminaron las mediciones vamos a cerrar L5"). Parent first asked the key
+  and the twist definition as open choices; user verbatim: "revisa vien, hemos estado dando vueltas aqui y midiendo y remidiendo y
+  similando y resimulando precisamente para medir cual es lo mejor, no puedes venir ahora a decirme que decida sin un dato de las
+  mediciones que hemos hecho" and "me sigues diciendo que decida sin evaluar los resultados". Evidence review (two read-only
+  explorers over L22-L25, L28, L32, L46, L50, L55-L57, L69-L74, L79, L81, L83, tight60.md, kgdiag.md, the code trace of L70 and
+  docs/formulations/solvers.md:178-198; no new number):
+  (a) KEY. Only test with a known answer: one-way N15 frozen loads 30 s, key false decays at -0.1010 +- 0.0025 /s vs Rayleigh
+  -0.1015 (L56); key true blows up after the 4th rebuild (> 1e6 m at 21.84 s, L46). Key true also died in the scale -1 run (L55)
+  and at N30 before the 589508f9 filter (L28); key false in none. At N20, 1e-6, 60 s both are stable (L81). Formulation: with key
+  true K_G is the only operator on X0 + u; the prestress that feeds it, K, K_SP, M and the loads stay on X0 (solvers.md:178-198,
+  L70). Direction: the fixed-load dK_G effect on tip flap is +0.052 % (L83) against BeamDyn nl - lin -0.826 m (L25): opposite sign,
+  ~1 % of the size, so key true does not supply the geometric nonlinearity; its coupled -0.73 % is the local-twist load path of L83.
+  Agreement with OpenFAST + SONATA is mixed and was NOT used to choose (flex-rigid power: false -2.735 % PASS, true -3.082 % RED,
+  reference -2.726; flex-rigid thrust: true -10.590, false -10.157, reference -11.780, both RED; means both PASS, true nearer; tip
+  flap / edge both RED, false nearer). Missing for key false: the N20-N30 band (L74 is key true only). User chose "Referencia
+  (false) (Recomendado)": reference coordinates are the L5 key and become the code default (T29); the L5 N20 number is run
+  11780239 (1e-6, 60 s, L81), its mesh band is T28. Not established and declared as such: an independent K_G(u) reference.
+  (b) TWIST DEFINITION. No decision was open: production already uses skin wall-length weights since l3-v2-closure D8 / T69
+  (546acf7; section_contour.py:680, fsi_participant.py:1279 sets skin_arc when the mesh has connectivity), carried here as S6; the
+  two-way runs log `weights skin_arc` (t5, t15, t17 reports; t22/t23/t24 run logs, checked by grep). The AGENTS.md row "section
+  rotation (twist)" (equal nodal weights "until L5 decides") is stale and is corrected at the T6 closure. L5 adds only: the
+  production read is inside the S6 band at 0.6 and 0.95 R, outside at 0.8 R; the rigid-slab read is outside at every station (L74).
+  (c) Other draft points: C3 user chose "Correrlo antes de cerrar (Recomendado)" (T26); C4 user chose "Un run con twist-feedback
+  0 (Recomendado)" (T27); C5 and C7 taken by the parent as covered by the instruction to close and stated to the user without
+  objection: the one-way gate is declared with the L9 reds as written, the 0.6 R twist is declared split (T14), its nonlinear half
+  moves to odd/tasks/nl-rotating-blade.md. Open contradiction to fix in T29: teoria_formulacion_fsi_rotor.md l.292 and l.799-801
+  say F_cf is evaluated on deformed coordinates; the code and solvers.md:182 evaluate it at X0 (L70).
