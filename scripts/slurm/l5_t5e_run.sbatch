@@ -22,12 +22,12 @@ export TMPDIR=$SCRATCH/tmp/l5_t5e/job-${SLURM_JOB_ID:-login$$}; mkdir -p "$TMPDI
 export PYTHONPATH=$SNAP/src
 RUN=$SCRATCH/l5_twoway/t5e/${TAG}-${SLURM_JOB_ID:-login$$}
 mkdir -p "$RUN/case"
-: "${WINT:=2.0}" "${KGD:=true}"
+: "${WINT:=2.0}" "${KGD:=false}"
 for f in fluid solid; do
   sed -e "s|@REPO@|$REPO|g" -e "s|@N@|$N|g" -e "s|@WF@|$WF|g" "tools/l5tw_t5_cases/$f.yaml.in" > "$RUN/case/$f.yaml"
 done
-# T5e: structural field output interval WINT (diagnostic runs write every window) and K_G(u) switch KGD=true|false (control run)
-sed -i -e "s|write_interval: 2.0 .*|write_interval: $WINT|" -e "s|kg_use_deformed_coords: true|kg_use_deformed_coords: $KGD|" "$RUN/case/solid.yaml"
+# T5e: structural field output interval WINT (diagnostic runs write every window) and K_G(u) switch KGD=true|false (default false, l5-two-way L84, T29)
+sed -i -e "s|write_interval: 2.0 .*|write_interval: $WINT|" -e "s|kg_use_deformed_coords: [a-z]*|kg_use_deformed_coords: $KGD|" "$RUN/case/solid.yaml"
 sed -e "s|@MAXT@|$MAXT|g" tools/l5tw_t5_cases/precice-config.xml.in > "$RUN/case/precice-config.xml"
 
 export OMPI_MCA_pml=ob1 OMPI_MCA_btl=self,vader,tcp OMPI_MCA_btl_openib_allow_ib=0

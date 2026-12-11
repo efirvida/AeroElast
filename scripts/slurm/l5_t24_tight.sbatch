@@ -42,7 +42,8 @@ if [ "$CONE" = true ]; then
   printf 'bem:\n  precone: -4.0\n  cone_structure: true\n  hub_radius: 3.97\n' >> "$RUN/case/solid.yaml"
 fi
 if [ "${TIPCAP:-true}" = false ]; then sed -i 's|^\( *\)chord_divisions: \(.*\)$|\1chord_divisions: \2\n\1tip_cap: false|' "$RUN/case/fluid.yaml" "$RUN/case/solid.yaml"; fi
-if [ "${KGU:-true}" = false ]; then sed -i 's|kg_use_deformed_coords: true|kg_use_deformed_coords: false|' "$RUN/case/solid.yaml"; fi
+# K_G key of the generated case = KGU (default false: reference coordinates, l5-two-way L84, T29); set in both directions so an old snapshot template cannot decide it
+case "${KGU:-false}" in true|false) sed -i "s|kg_use_deformed_coords: [a-z]*|kg_use_deformed_coords: ${KGU:-false}|" "$RUN/case/solid.yaml";; *) echo "KGU must be true or false"; exit 2;; esac
 # T17: the web-end thickness floor, in BOTH yamls (the fluid participant and the solid build their own mesh with the same generator block)
 if [ "$WEBMIN" != none ]; then sed -i 's|^\( *\)chord_divisions: \(.*\)$|\1chord_divisions: \2\n\1web_min_thickness: '"$WEBMIN"'   # T17 (L43): total-thickness floor of the web elements at the free end [m]|' "$RUN/case/fluid.yaml" "$RUN/case/solid.yaml"; fi
 grep -n "tip_cap\|kg_use_deformed_coords\|web_min_thickness" "$RUN/case/fluid.yaml" "$RUN/case/solid.yaml"
