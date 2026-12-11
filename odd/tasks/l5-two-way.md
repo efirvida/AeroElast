@@ -78,6 +78,8 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
 - T26 | S5 S11 | worker | submitted (L86): 11781410 | flexible Zhou-configuration two-way run (ZHOU00=true, CONE=false, tilt / precone 0; L76, L78), merged N20, the settings of run 11780239 otherwise (kg_use_deformed_coords false, 1e-6 limit, structural velocity on, 60 s), against the rigid twin 11780192: means, flexible-minus-rigid deltas, tip flap / edge, tip torsion vs Zhou Table 6 (tests/.../test_blade_rated_twist.py:71-85); fills T6 draft V14
 - T27 | S5 S11 | worker | submitted (L86): 11781411 | twist-feedback 0 run (T19 scale key, 1e7d0273), merged N20, the settings of run 11780239 otherwise: means and flexible-minus-rigid deltas minus run 11780239 = the torque / power / thrust sensitivity of the twist fed to the BEM (thesis plan S3); health as in L81
 - T28 | S5 S6 S11 | worker | submitted (L86): 11781412 | N30 run with kg_use_deformed_coords false (the T22 N30 case otherwise, 1e-6 limit, 60 s): stability, T23 report quantities, the S6 band N20 (11780239) vs N30 per quantity
+- S12 (user L88, verbatim): "ese enalisis de la forma que lo haces parece una diferencia muy grande pero en realidad no lo es tanto. en numeros brutos la diferencia no es tanta y creo que pudiera ser aceptable considerando la diferencia de metodos numericos. solo tenemos que corroborar que la diferencia es de los metodos numericos diferentes y no de su implementacion. O sea que la diferencia es fisica considerando la fisica que es capaz de representar cada metodo numerico"
+- T30 | S12 S5 | worker | open | split the flexible-minus-rigid thrust and power / torque delta gap (ours run 11780239 vs OpenFAST + SONATA) into method terms by feeding four mean deformation fields to our BEM statically (same BEM settings as the run): our coupled shell field, BeamDyn linear under our loads, BeamDyn nonlinear under our loads, the OpenFAST coupled field; terms = structure model (shell vs beam), geometric nonlinearity, load feedback, aero model (our BEM vs AeroDyn on the same field); tool closure (static BEM on our mean field vs the coupled means) reported first; every term in pp of rigid and in MN / MW; the implementation evidence that exists for each side cited, nothing new claimed
 - T29 | S11 | worker | done (L87; 41680b8e cases + docs, run template and scripts in the L87 commit) | the code default is already reference coordinates (config.py:443, `kg_use_deformed_coords: bool = False`); the L5 case files opt in to true: set the L5 cases (cases/l5_twoway_rated, cases/l5_oneway_rated, solid and smoke) to false, report every consumer of those files (tests, registry rows, run scripts), leave the non-L5 case YAMLs that set the key (tests/IEA15MW/...) untouched, and fix the docs (solvers.md key description with the L84 evidence; the F_cf deformed-coordinates statement of teoria_formulacion_fsi_rotor.md vs the code)
 
 ## Log
@@ -1250,3 +1252,16 @@ compared with OpenFAST BeamDyn + AeroDyn and Zhou et al. 2025; the thesis quanti
   scripts/check.sh quick: ruff clean, 75 passed, 1 xfailed (logs/check/quick-20261211T075424.log, worker). Left as they are: about
   35 tests/IEA15MW YAMLs and tools/ladder_case3_cases set their own key (not L5). Jobs 11781410-11781412 are not affected (case/
   generated at 07:44 with KGU=false, scripts copied at submit).
+- L88 (2026-12-11, parent; user S12 verbatim above). Context: the parent explained the delta verdict (ours -2.735 % vs SONATA
+  -2.726 %, 0.009 pp, PASS; vs deck -2.469 %, 0.265 pp = +10.7 % relative, RED; OpenFAST's own SONATA-vs-deck difference is of the
+  same size, L3) and the thrust delta (-10.157 % vs -11.780 %, 1.62 pp, -13.8 % relative, not attributed in the coned run, draft
+  V5). The plan's step-5 text (thesis-validation-plan.md:25, S5) puts 5 % on the means and tip twist and says the deltas are
+  "compared between the two codes"; the 5 % relative on the deltas was applied by L65. Following S12 the deltas are reported in
+  pp of rigid and in MN / MW, and their verdict is whether the gap is attributed to named method differences (T30), not a relative
+  percentage of a small number. Fixed BEFORE T30 is measured, so that it is not chosen to pass: the split is valid only if its tool
+  closure (static BEM on our mean field vs the coupled run means) and its unattributed residual are each within 0.2 pp of rigid,
+  the S6 band already carried for the deltas (the resolution of our own measurement); a term is called a method difference only if
+  it is tied to a named model capability (geometric nonlinearity: BeamDyn nl - lin; section model: shell vs SONATA beam; aero
+  model: our BEM vs AeroDyn on the same geometry) and the implementation of each side has its own independent check cited (TL
+  path vs the elastica, L25; linear shell vs ccx, L22; rigid coning through the precurve path, S7 / L8; L4 rigid BEM closure). A
+  term without those is reported as unexplained, not as physics. Which structural model is right is not arbitrated by this (A2).
