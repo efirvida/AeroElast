@@ -191,7 +191,16 @@ The prestress is always solved at `X_0` with the linear `K` ("Option A disciplin
 With `kg_use_deformed_coords` only the final `assemble_geometric_k` runs on `X_0 + u`
 (`u` the current displacement, not the prestress one) and `X_0` is restored. The
 reduced `K` is factorized once, at `X_0` (the co-rotational solver's geometry does not
-rotate). Mass per area comes from
+rotate).
+
+**L5 uses reference coordinates (`kg_use_deformed_coords: false`, odd/tasks/l5-two-way.md L84).**
+The only test with a known answer is the one-way N15 frozen-load run of 30 s: with the key
+false it decays at -0.1010 +- 0.0025 /s against the Rayleigh -0.1015, while with the key true
+it blows up after the 4th rebuild (> 1e6 m at 21.84 s). With the key true `K_G` is the only
+operator on `X_0 + u` (the prestress that feeds it, `K`, `K_SP`, `M` and the loads stay on
+`X_0`), and the fixed-load `dK_G` effect on tip flap, +0.052 %, has the opposite sign and about
+1 % of the size of BeamDyn nl - lin (-0.826 m), so the key does not supply the geometric
+nonlinearity. No independent `K_G(u)` reference exists; that is declared, not established. Mass per area comes from
 `MeshAssembler::mass_per_area_per_elem` (`rho t` isotropic, laminate `mass_per_area`).
 The earlier local estimate `sigma = rho omega^2 r l_char` (`assemble_centrifugal_k`,
 2-3 orders of magnitude too small) is deleted without fallback: it had made the

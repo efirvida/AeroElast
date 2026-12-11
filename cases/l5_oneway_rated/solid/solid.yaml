@@ -45,7 +45,7 @@ solver:
     send_omega_to_precice: true
     send_velocity_to_precice: false   # pairs with bem.structural_velocity: false (l5-two-way L62)
     kg_update_interval: 0
-    kg_use_deformed_coords: true
+    kg_use_deformed_coords: false   # reference coordinates: the L5 choice (odd/tasks/l5-two-way.md L84)
     use_corotational_kt: false
     kt_coro_update_freq: 1
 boundary_conditions:

@@ -438,6 +438,9 @@ class RotorConfig:
     # band, capturing the foreshortening contribution that K_G(X₀) misses.
     # kg_use_deformed_coords:           master toggle (default OFF for parity
     #                                   with the explicit-in-geometry baseline).
+    #                                   The L5 cases also run with it OFF (reference
+    #                                   coordinates, odd/tasks/l5-two-way.md L84;
+    #                                   docs/formulations/solvers.md).
     # kg_deflection_rebuild_rel_high:   rebuild threshold on the deflection-ratio drift
     #                                   since the last K_G rebuild (default 1%).
     kg_use_deformed_coords: bool = False

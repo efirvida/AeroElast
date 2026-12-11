@@ -267,7 +267,7 @@ La clasificación de cada término según su tratamiento numérico (implícito/e
 | $[\mathbf{K}_{SP}]\{\mathbf{u}\}$ | LHS | Implícito | Ablandamiento por giro |
 | $[\mathbf{G}_{cor}]\{\dot{\mathbf{u}}\}$ | LHS | Implícito (matriz antisimétrica) | Fuerza de Coriolis giroscópica |
 | $\{\mathbf{F}_{aero}\}$ | RHS | Explícito (vía preCICE) | Fuerzas aerodinámicas externas |
-| $\{\mathbf{F}_{cf}\}$ | RHS | Explícito en $\mathbf{X}_0 + \mathbf{u}$ | Carga centrífuga en geometría deformada |
+| $\{\mathbf{F}_{cf}\}$ | RHS | Explícito en $\mathbf{X}_0$ (con $[\mathbf{K}_{SP}]$ activo, el caso por defecto); en $\mathbf{X}_0 + \mathbf{u}$ solo con $[\mathbf{K}_{SP}]$ apagado | Carga centrífuga (`rotor_fsi.rs:948-983`) |
 | $\{\mathbf{F}_{euler}\}$ | RHS | Explícito en $\mathbf{X}_0 + \mathbf{u}$ | Fuerza de Euler (solo si $\alpha \neq 0$) |
 | $\{\mathbf{F}_g\}$ | RHS | Explícito | Gravedad transformada al marco rotante |
 
@@ -289,9 +289,12 @@ $$\mathbf{r}_{\perp,i} = \mathbf{r}_i - \left(\mathbf{r}_i \cdot \hat{\mathbf{n}
 
 con $\mathbf{c}$ el centro de rotación.
 
-**Nota de implementación:** $\mathbf{F}_{cf}$ se evalúa en las **coordenadas deformadas** $\mathbf{X}_0 + \mathbf{u}$ para garantizar consistencia física. Para grandes deformaciones (u > 5% R), la evaluación en geometría de referencia introduce errores del 2–10% en la magnitud de la fuerza centrífuga. El uso de geometría deformada reduce el error a < 0.1% (error numérico de punto flotante).
+**Nota de implementación:** el código (`crates/aeroelast-solvers/src/petsc/fsi/rotor_fsi.rs:948-983`, `compute_centrifugal_force`) elige las coordenadas según `include_spin_softening` (`include_ksp`):
 
-**Relación con K_SP:** La matriz $[\mathbf{K}_{SP}]$ en el LHS NO representa la variación de $\mathbf{F}_{cf}$ con el desplazamiento cuando se usa geometría deformada. Ambos términos son independientes: $\mathbf{F}_{cf}$ captura la carga centrífuga total en la configuración actual, mientras que $[\mathbf{K}_{SP}]$ modela un efecto de rigidez adicional debido a la sensibilidad de la energía centrífuga al desplazamiento (ver Sección 8).
+- con $[\mathbf{K}_{SP}]$ activo (por defecto y en los casos L5), $\mathbf{F}_{cf}$ se evalúa en las **coordenadas de referencia** $\mathbf{X}_0$ (es decir, con $\mathbf{r}_i = \mathbf{X}_{0,i} - \mathbf{c}$ en la expresión anterior): $[\mathbf{K}_{SP}]\{\mathbf{u}\}$ ya aporta la linealización dependiente del desplazamiento en el LHS, y evaluar también en $\mathbf{X}_0 + \mathbf{u}$ contaría dos veces el término $O(\omega^2|\mathbf{u}|)$;
+- con $[\mathbf{K}_{SP}]$ apagado, $\mathbf{F}_{cf}$ se evalúa en $\mathbf{X}_0 + \mathbf{u}$ (la expresión de arriba tal cual), porque no hay contrapartida en el LHS.
+
+**Relación con K_SP:** $[\mathbf{K}_{SP}]$ en el LHS y la evaluación de $\mathbf{F}_{cf}$ en geometría deformada son alternativas excluyentes, no términos que se sumen: con $[\mathbf{K}_{SP}]$ activo $\mathbf{F}_{cf}$ queda en $\mathbf{X}_0$ y $[\mathbf{K}_{SP}]$ modela la sensibilidad de la energía centrífuga al desplazamiento (ver Sección 8).
 
 ### 6.2 Fuerza de Coriolis
 
@@ -402,7 +405,7 @@ $$U_{cf} = -\frac{1}{2}\sum_i m_i\omega^2 r_{\perp,i}^2$$
 
 $$[\mathbf{K}_{SP}] = \frac{\partial^2 U_{cf}}{\partial \mathbf{u}^2} = -\omega^2[\mathbf{M}](\mathbf{I} - \hat{\mathbf{n}}\otimes\hat{\mathbf{n}})$$
 
-Esta derivación es independiente de cómo se evalúe la fuerza centrífuga $\mathbf{F}_{cf}$ en el RHS. En la implementación actual, $\mathbf{F}_{cf}$ se calcula en la geometría deformada completa $\mathbf{X}_0 + \mathbf{u}$, mientras que $[\mathbf{K}_{SP}]$ proporciona la corrección de rigidez energética.
+Esta derivación es independiente de cómo se evalúe la fuerza centrífuga $\mathbf{F}_{cf}$ en el RHS. En la implementación actual, con $[\mathbf{K}_{SP}]$ activo $\mathbf{F}_{cf}$ se calcula en $\mathbf{X}_0$ y $[\mathbf{K}_{SP}]$ proporciona la corrección de rigidez energética; $\mathbf{X}_0 + \mathbf{u}$ se usa solo con $[\mathbf{K}_{SP}]$ apagado (Sección 6.1).
 
 ---
 
@@ -510,7 +513,7 @@ flowchart TD
     D -- No --> F
     E --> F
 
-    F["Calcular fuerzas inerciales en RHS\nF_cf = mω²r⊥ (geometría deformada X₀+u)\nF_euler = -m(α × r) (si α ≠ 0)\nF_g = m·Rᵀ(θ)·g"]
+    F["Calcular fuerzas inerciales en RHS\nF_cf = mω²r⊥ (X₀ con K_SP activo; X₀+u con K_SP apagado)\nF_euler = -m(α × r) (si α ≠ 0)\nF_g = m·Rᵀ(θ)·g"]
     F --> G["Construir rigidez y fuerza efectivas\nK_eff = K + K_G + K_SP + a₀M + a₁(C + G_cor)\nF_eff = F_total + M(a₀uⁿ + a₂u̇ⁿ + a₃üⁿ)\n       + (C + G_cor)(a₁uⁿ + a₄u̇ⁿ + a₅üⁿ)"]
     G --> H["Resolver sistema lineal\nK_eff · uⁿ⁺¹ = F_eff\n(PETSc: LU o GMRES+ILU)"]
     H --> I["Actualizar velocidad y aceleración\nüⁿ⁺¹ = a₀(uⁿ⁺¹ - uⁿ) - a₂u̇ⁿ - a₃üⁿ\nu̇ⁿ⁺¹ = u̇ⁿ + a₆üⁿ + a₇üⁿ⁺¹"]
@@ -794,13 +797,15 @@ En mayo de 2026 se implementaron correcciones fundamentales al solver para prior
 
 ### 17.2 Cambios implementados
 
-#### 17.2.1 Fuerza centrífuga con geometría deformada
+#### 17.2.1 Fuerza centrífuga con geometría deformada (solo con K_SP apagado)
 
-**Cambio:** La fuerza centrífuga $\mathbf{F}_{cf}$ se calcula ahora en las **coordenadas deformadas** $\mathbf{X}_0 + \mathbf{u}$ en lugar de las coordenadas de referencia $\mathbf{X}_0$.
+**Cambio de mayo de 2026:** la fuerza centrífuga $\mathbf{F}_{cf}$ se calculó en las **coordenadas deformadas** $\mathbf{X}_0 + \mathbf{u}$ en lugar de $\mathbf{X}_0$.
 
-**Justificación física:** La fuerza centrífuga actúa sobre la posición ACTUAL de cada partícula en el marco rotante. Para una pala con deflexión de punta del 5% de la envergadura, la evaluación en geometría de referencia introduce errores del ~10% en la magnitud de la fuerza. El uso de geometría deformada reduce el error a < 0.1% (solo error numérico de punto flotante).
+**Estado actual (verificado en `rotor_fsi.rs:948-983`, odd/tasks/l5-two-way.md L70):** esa rama se conserva únicamente con `include_spin_softening: false`. Con $[\mathbf{K}_{SP}]$ activo (valor por defecto, usado en los casos L5) $\mathbf{F}_{cf}$ se evalúa en $\mathbf{X}_0$, porque $[\mathbf{K}_{SP}]$ ya contiene la linealización en $\mathbf{u}$ y la evaluación deformada la contaría dos veces.
 
-**Costo computacional:** +15% por sub-iteración FSI (recompute de coordenadas deformadas), pero crítico para física correcta en palas flexibles.
+**Justificación física de la rama deformada:** la fuerza centrífuga actúa sobre la posición ACTUAL de cada partícula en el marco rotante; sin $[\mathbf{K}_{SP}]$ la corrección debe aparecer en el vector de fuerzas.
+
+**Costo computacional:** +15% por sub-iteración FSI en esa rama (recompute de coordenadas deformadas).
 
 #### 17.2.2 Coriolis implícito con matriz giroscópica
 
