@@ -17,6 +17,7 @@ Commands (repo root; every package command through ``scripts/aeroenv.sh``; SLURM
     scripts/aeroenv.sh env PYTHONPATH=$SCRATCH/tmp/l5_t22/snap/src:$PWD python tools/l5tw_t38_fluid_term.py ours-rigid   # our BEM on the rigid blade, Zhou configuration -> ours_rigid.npz (a BEM evaluation of seconds; already written, rerun only inside a SLURM job)
     scripts/aeroenv.sh python tools/l5tw_t38_fluid_term.py span                        # spanwise AoA / chord-frame Np Tp: ours, OpenFAST BEM and OLAF, Zhou (line), ALM-GEBT (circles) -> span.json, span.md
     scripts/aeroenv.sh python tools/l5tw_t38_fluid_term.py wake                        # rigid blade, OLAF wake length / regularisation / time stepping vs BEM -> wake.md
+    scripts/aeroenv.sh python tools/l5tw_t38_fluid_term.py converge                    # means.json -> converge.md / converge.json: wake-length series per regularisation set (rigid and twin FLUID term, steps between COMPLETE runs) and the twin-vs-coupled controls
     scripts/aeroenv.sh python tools/l5tw_t38_fluid_term.py table                       # means.json -> table_<wake>.md / .json: the gap to Zhou split into measured terms per quantity (--wake w1 | w2 | wz)
     scripts/aeroenv.sh python tools/l5tw_t38_fluid_term.py digitise                    # red line (Zhou "Present") and blue circles (ALM-GEBT) of Fig. 10 / 11 -> logs/l5_twoway/t38/zhou_fig10_11.json
 """
@@ -157,8 +158,10 @@ def case_table() -> dict[str, dict]:
         "rigid_bem_pp": {"structure": "rigid", "wake": "bem", "gravity": False, "family": "l3", "pitch": 0.5},
         "rigid_bem_pm": {"structure": "rigid", "wake": "bem", "gravity": False, "family": "l3", "pitch": -0.5},
     }
-    for w in ("bem", "w1", "w2", "w4", "w4z", "wz"):  # fixed-geometry twins: the flexible mean shape of flex_bem_lc on ElastoDyn rigid blades, against rigid_ed_<w>
+    for w in ("bem", "w1", "w2", "w4", "w4z", "w6", "w6z", "w8", "w8z", "wz"):  # fixed-geometry twins: the flexible mean shape of flex_bem_lc on ElastoDyn rigid blades, against rigid_ed_<w>
         cases[f"twin_{w}"] = {"structure": "ed", "wake": w, "gravity": False, "family": "coarse", "twin_from": "flex_bem_lc"}
+    for w in ("w1", "w2"):  # control of the twin under OLAF: the mean shape of the COUPLED OLAF run flex_<w> (not of the BEM run) on the same ElastoDyn rigid blade and wake; it must reproduce flex_<w>
+        cases[f"twinc_{w}"] = {"structure": "ed", "wake": w, "gravity": False, "family": "coarse", "twin_from": f"flex_{w}"}
     cases["rigid_ed_wz"] = {"structure": "ed", "wake": "wz", "gravity": False, "family": "coarse"}
     for w in list(WAKE_D) + [f"{k}z" for k in WAKE_D]:
         cases[f"rigid_ed_{w}"] = {"structure": "ed", "wake": w, "gravity": False, "family": "coarse"}
@@ -183,13 +186,31 @@ def tmax_of(wake: str, family: str) -> float:
     return float(np.ceil(p["nNWPanels"] * p["DTfvw"] + 4 * T_REV))
 
 
+def shifted_last_revolution(run_out: Path) -> Path:
+    """``T5D.of_means`` averages the revolution that ends at t = 60 s.  A run that ends at another time (an OLAF run) or that was restarted from a checkpoint (repeated and truncated rows) is copied into ``$TMPDIR``
+    with its rows cleaned (full width, the last occurrence of each time), cut to the last two revolutions and the time shifted so that the run's last revolution ends at 60 s; a run ending at 60 s is read as it is."""
+    lines = run_out.read_text().split("\n")
+    names = lines[6].split()
+    rows = {}
+    for ln in lines[8:]:
+        if len(ln.split()) == len(names):
+            rows[round(float(ln.split(None, 1)[0]), 6)] = ln
+    t_end = max(rows)
+    if abs(t_end - 60.0) < 1e-6:
+        return run_out
+    keep = [t for t in sorted(rows) if t > t_end - 2 * T_REV - 1.0]
+    out = Path(os.environ.get("TMPDIR", "/tmp")) / f"t38_last_rev_{run_out.parent.name}.out"
+    out.write_text("\n".join([*lines[:8], *[f"{t - (t_end - 60.0):.8E} " + rows[t].split(None, 1)[1] for t in keep]]) + "\n")
+    return out
+
+
 def twin_field(run_out: Path) -> dict:
     """Mean deformation of a coupled flexible OpenFAST run on the 50 AeroDyn nodes (BeamDyn nodes at their quadrature arc -> blade z, PCHIP; inextensible axial shortening; elastic twist = Theta - BlTwist), the
     field of ``l5tw_t31_openfast_twin.field`` for another run."""
     import l5tw_t4_shape as S
     import l5tw_t5d_defs as T5D
 
-    of = T5D.of_means(run_out)
+    of = T5D.of_means(shifted_last_revolution(run_out))
     z, zq = np.array(of["ad"]["BlSpn"]), np.array(of["z_qp"])
     flap, edge = S.shape_at(zq, of["bd"]["flap"], z), S.shape_at(zq, of["bd"]["edge"], z)
     return {"z": z, "flap": flap, "edge": edge, "axial": S.inextensible_axial(z, np.array(of["ad"]["BlCrvAC"]), flap, edge), "tw_ad": np.array(of["ad"]["Theta"]) - np.array(of["ad"]["BlTwist"])}
@@ -432,7 +453,7 @@ def cmd_strips(a) -> int:
     variants["alm_chord"] = (*rot(an, at), col["Mp[N.m/m]"])
     means = json.loads((OUT / "means.json").read_text()) if (OUT / "means.json").exists() else {}
     man = json.loads((OUT / "manifest.json").read_text())
-    for case in ("twin_bem", "twin_w1", "twin_w2", "twin_w4", "twin_w4z", "twin_wz"):  # AeroDyn node loads (Fx, Fy rotor plane, Mm) of the FINISHED fixed-geometry twins on our strips: the same shape through BEM and OLAF
+    for case in ("twin_bem", "twin_w1", "twin_w2", "twin_w4", "twin_w4z", "twin_w6", "twin_w6z", "twin_w8", "twin_w8z", "twin_wz"):  # AeroDyn node loads (Fx, Fy rotor plane, Mm) of the FINISHED fixed-geometry twins on our strips: the same shape through BEM and OLAF
         if case in means and means[case]["t_end"] >= man[case]["tmax"] - 0.2:
             sp, xa = means[case]["last"]["span"], np.array(means[case]["BlSpn"]) / L_BLADE
             variants[f"of_{case}"] = tuple(np.interp(x, xa, np.array(sp[c], float)) for c in ("Fx", "Fy", "Mm"))
@@ -747,9 +768,82 @@ def cmd_table(a) -> int:
                    "(the twins are rigid structures: no tip deflection), and the last column then runs from the last source that has one.")]
     (OUT / f"table_{a.wake}.md").write_text("\n".join(lines) + "\n")
     (OUT / f"table_{a.wake}.json").write_text(json.dumps(rec, indent=1))
-    done = [w for w in ("w1", "w2", "w4", "w4z", "w6", "w6z", "wz") if (OUT / f"table_{w}.json").exists()]  # table.md / table.json = every wake written so far
+    done = [w for w in ("w1", "w2", "w4", "w4z", "w6", "w6z", "w8", "w8z", "wz") if (OUT / f"table_{w}.json").exists()]  # table.md / table.json = every wake written so far
     (OUT / "table.md").write_text("\n".join(f"**OLAF wake {w}**\n\n{(OUT / f'table_{w}.md').read_text().strip()}\n" for w in done) + "\n")
     (OUT / "table.json").write_text(json.dumps({w: json.loads((OUT / f"table_{w}.json").read_text()) for w in done}, indent=1))
+    print("\n".join(lines))
+    return 0
+
+
+def is_complete(means: dict, man: dict, name: str) -> bool:
+    """A run is a result only when it reached its TMax (one wake transit + 4 revolutions); a shorter run is a transient and is never read."""
+    return name in means and means[name]["t_end"] >= man[name]["tmax"] - 0.2
+
+
+def cmd_converge(a) -> int:
+    """Wake-length series per regularisation set, from ``means.json``: rigid OLAF thrust / power over the BEM (``rigid_ed_<w>`` vs ``rigid_ed_bem``), the flex-minus-rigid delta of the fixed-geometry twin and its FLUID term
+    (``twin_bem`` delta minus ``twin_<w>`` delta, pp of rigid; positive = the vortex wake moves the delta toward more negative values), the step to the previous COMPLETE row; TRUNCATED rows (t_end < TMax) are listed with the
+    time reached and enter no step.  Then the controls of the twin: coupled run vs twin vs twin built from the coupled OLAF shape (``twinc_<w>``), delta thrust / power."""
+    means = json.loads((OUT / "means.json").read_text())
+    man = json.loads((OUT / "manifest.json").read_text())
+    ref = means["rigid_ed_bem"]["last"]
+    delta = lambda f, r: (100 * (means[f]["last"]["thrust_MN"] / means[r]["last"]["thrust_MN"] - 1), 100 * (means[f]["last"]["power_MW"] / means[r]["last"]["power_MW"] - 1))  # noqa: E731
+    d_bem = delta("twin_bem", "rigid_ed_bem")
+    sets = {"guideline 0.6 / 0.6": ["w1", "w2", "w4", "w6", "w8"], "Zhou 0.7 / 0.4": ["w1z", "w2z", "wz", "w4z", "w6z", "w8z"]}
+    rec: dict = {"sets": {}, "controls": {}}
+    lines = ["| set | wake | length [D] (panels) | state | rigid thrust vs BEM [%] | rigid power vs BEM [%] | step thrust / power to previous COMPLETE row [pp] | twin delta thrust / power [pp of rigid] | FLUID (BEM - OLAF) thrust / power [pp] | step of FLUID to previous COMPLETE twin [pp] |", "|" + "---|" * 10]
+    for label, walks in sets.items():
+        prev = prev_f = None
+        rows = []
+        for w in walks:
+            r = f"rigid_ed_{w}"
+            if r not in means:
+                continue
+            o = man[r]["olaf"]
+            ok = is_complete(means, man, r)
+            rt, rp = 100 * (means[r]["last"]["thrust_MN"] / ref["thrust_MN"] - 1), 100 * (means[r]["last"]["power_MW"] / ref["power_MW"] - 1)
+            state = "COMPLETE" if ok else f"TRUNCATED {means[r]['t_end']:.0f} of {man[r]['tmax']:.0f} s"
+            step = f"{rt - prev[0]:+.3f} / {rp - prev[1]:+.3f}" if ok and prev else "n/a"
+            if ok:
+                prev = (rt, rp)
+            tw = f"twin_{w}"
+            if tw in means and ok and is_complete(means, man, tw):
+                dd = delta(tw, r)
+                fl = (d_bem[0] - dd[0], d_bem[1] - dd[1])
+                fstep = f"{fl[0] - prev_f[0]:+.3f} / {fl[1] - prev_f[1]:+.3f}" if prev_f else "n/a"
+                prev_f = fl
+                tcell, fcell = f"{dd[0]:+.3f} / {dd[1]:+.3f}", f"{fl[0]:+.3f} / {fl[1]:+.3f}"
+            else:
+                tcell = fcell = fstep = "no complete twin" if tw not in means else f"twin {means[tw]['t_end']:.0f} of {man[tw]['tmax']:.0f} s"
+            lines.append(f"| {label} | {w} | {o['wake_length_D']:.2f} ({o['nNWPanels']}) | {state} | {rt:+.3f} | {rp:+.3f} | {step} | {tcell} | {fcell} | {fstep} |")
+            rows.append({"wake": w, "length_D": o["wake_length_D"], "complete": ok, "rigid_thrust_vs_bem_pct": rt, "rigid_power_vs_bem_pct": rp, "t_end": means[r]["t_end"], "tmax": man[r]["tmax"]})
+        rec["sets"][label] = rows
+    lines += ["", f"BEM twin delta (twin_bem / rigid_ed_bem): thrust {d_bem[0]:+.3f} pp, power {d_bem[1]:+.3f} pp.", "", "Twin controls (delta = flexible minus rigid, pp of rigid; coupled = BeamDyn flexible vs BeamDyn x1e3 rigid, loose, DT 0.01; twin = mean shape of the BEM run on ElastoDyn blades; twinc = mean shape of the coupled OLAF run):", "",
+              "| wake | coupled thrust / power | twin thrust / power | twinc thrust / power | twin - coupled [pp] | twinc - coupled [pp] | coupled FLUID (BEM - OLAF) [pp] | twin FLUID [pp] |", "|" + "---|" * 8]
+    cb = delta("flex_bem_lc", "rigid_bem_lc")
+    lines.append(f"| BEM | {cb[0]:+.3f} / {cb[1]:+.3f} | {d_bem[0]:+.3f} / {d_bem[1]:+.3f} | - | {d_bem[0] - cb[0]:+.3f} / {d_bem[1] - cb[1]:+.3f} | - | - | - |")
+    for w in ("w1", "w2"):
+        names = {"c": (f"flex_{w}", f"rigid_{w}"), "t": (f"twin_{w}", f"rigid_ed_{w}"), "tc": (f"twinc_{w}", f"rigid_ed_{w}")}
+        if not all(is_complete(means, man, n) for n in (names["c"][0], names["c"][1], names["t"][0], names["t"][1])):
+            continue
+        c, t = delta(*names["c"]), delta(*names["t"])
+        tc = delta(*names["tc"]) if all(is_complete(means, man, n) for n in names["tc"]) else None
+        tcs = f"{tc[0]:+.3f} / {tc[1]:+.3f}" if tc else "not run"
+        tcd = f"{tc[0] - c[0]:+.3f} / {tc[1] - c[1]:+.3f}" if tc else "not run"
+        lines.append(f"| OLAF {w} | {c[0]:+.3f} / {c[1]:+.3f} | {t[0]:+.3f} / {t[1]:+.3f} | {tcs} | {t[0] - c[0]:+.3f} / {t[1] - c[1]:+.3f} | {tcd} | {cb[0] - c[0]:+.3f} / {cb[1] - c[1]:+.3f} | {d_bem[0] - t[0]:+.3f} / {d_bem[1] - t[1]:+.3f} |")
+        rec["controls"][w] = {"coupled": c, "twin": t, "twinc": tc, "coupled_bem": cb, "twin_bem": d_bem}
+    if (OUT / "proxy.json").exists():  # our shell under the twin loads (proxy stage): tip reads BEM -> OLAF, production twist = -(raw tip-strip rotation - reference) in deg
+        reads = json.loads((OUT / "proxy.json").read_text())["reads"]
+        tw = lambda k: -float(np.degrees(reads[k]["prod_twist_raw_last3"][-1] - reads[k]["tw_ref_last3"][-1]))  # noqa: E731
+        lines += ["", "Our shell under the twin loads (static proxy; BEM -> OLAF changes of the tip reads; the twins are the BEM-run shape; wakes not in the list have no complete twin / proxy yet):", "",
+                  "| loads | flap [m] | edge [m] | production twist [deg] | flap vs BEM [m] | edge vs BEM [m] | twist vs BEM [deg] |", "|" + "---|" * 7]
+        for k in ("bem", "w1", "w2", "w4", "w6", "w8", "wz", "w4z", "w6z", "w8z"):
+            r = reads.get(f"of_twin_{k}")
+            if r:
+                b = reads["of_twin_bem"]
+                lines.append(f"| twin_{k} | {r['flap_m']:.4f} | {r['edge_m']:+.4f} | {tw(f'of_twin_{k}'):+.3f} | {r['flap_m'] - b['flap_m']:+.4f} | {r['edge_m'] - b['edge_m']:+.4f} | {tw(f'of_twin_{k}') - tw('of_twin_bem'):+.3f} |")
+    (OUT / "converge.md").write_text("\n".join(lines) + "\n")
+    (OUT / "converge.json").write_text(json.dumps(rec, indent=1))
     print("\n".join(lines))
     return 0
 
@@ -767,6 +861,8 @@ def main(argv=None) -> int:
     p = sub.add_parser("table")
     p.add_argument("--wake", default="w2", help="OLAF wake of the twin / rigid pair: w1, w2 or wz")
     p.set_defaults(fn=cmd_table)
+    p = sub.add_parser("converge")
+    p.set_defaults(fn=cmd_converge)
     p = sub.add_parser("span")
     p.add_argument("--of-bem", default="flex_bem_lc")
     p.add_argument("--of-olaf", default="flex_w4")
