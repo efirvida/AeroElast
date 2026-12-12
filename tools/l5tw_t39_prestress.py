@@ -101,10 +101,19 @@ def slab_frames(lc, outer_nodes: np.ndarray, zn: np.ndarray) -> dict:
     return {z0: T36M.section_frame(lc, outer_nodes[(zn >= z0) & (zn < z0 + 1.0)]) for z0 in np.arange(BAND[0], BAND[1], 1.0)}
 
 
-def element_stress_table(lc, asm, mesh, u_pre: np.ndarray, frames: dict) -> dict:
-    """Prestress of every shell element with its centroid in the band: region, thickness, membrane resultant / thickness rotated to the span / chord frame (Pa), N_ss = sigma_ss h (N/m)."""
+def local_resultant(sigma: np.ndarray):
+    """``resultant(i, e1, e2, h)`` of ``element_stress_table`` for the production prestress: ``compute_prestress_field`` (section resultant / thickness, element-local ``[sxx, syy, sxy]`` in Pa) times ``h``."""
+    def resultant(i: int, e1: np.ndarray, e2: np.ndarray, h: float) -> np.ndarray:
+        sxx, syy, sxy = sigma[i]
+        return h * (sxx * np.outer(e1, e1) + syy * np.outer(e2, e2) + sxy * (np.outer(e1, e2) + np.outer(e2, e1)))
+
+    return resultant
+
+
+def element_stress_table(lc, asm, mesh, resultant, frames: dict) -> dict:
+    """Membrane state of every shell element with its centroid in the band: region, thickness, the resultant tensor ``N`` (N/m, global frame; ``resultant(i, e1, e2, h)``, ``i`` = index in ``asm.elements``,
+    ``e1`` / ``e2`` the element-local axes) rotated to the span / chord frame; sigma = N / h (Pa), N_ss = span-span component (N/m)."""
     span = lc.prod._span_dir
-    sigma = np.asarray(asm._rust.compute_prestress_field(u_pre))
     layup = {s["elementSet"]: s["layup"] for s in mesh.numad_mesh_data["sections"]}
     sec_of = {e.id: n for n, m in mesh.element_sets.items() if n.startswith("SEC") for e in m.elements}
     web_ids = {e.id for e in mesh.element_sets["allWebEls"].elements}
@@ -125,8 +134,6 @@ def element_stress_table(lc, asm, mesh, u_pre: np.ndarray, frames: dict) -> dict
         s = span - (span @ e3) * e3
         s /= np.linalg.norm(s)
         c = np.cross(e3, s)
-        sxx, syy, sxy = sigma[i]
-        sig = lambda u, v: sxx * (u @ e1) * (v @ e1) + syy * (u @ e2) * (v @ e2) + sxy * ((u @ e1) * (v @ e2) + (u @ e2) * (v @ e1))  # noqa: E731
         h = sum(t for _, t, _ in layup[sec_of[e.id]])
         fr = frames.get(np.floor(zc))
         if e.id in web_ids:
@@ -136,10 +143,34 @@ def element_stress_table(lc, asm, mesh, u_pre: np.ndarray, frames: dict) -> dict
         else:
             cc = float((P.mean(axis=0) - (P.mean(axis=0) @ span) * span) @ fr["e1"])
             region = str(T36M.region_of(np.array([cc]), fr)[0])
-        ss, cc_, sc = sig(s, s), sig(c, c), sig(s, c)
-        rows.append((zc, region, h, ss, cc_, sc, ss * h, area))
-    cols = ("z", "region", "h", "sigma_ss", "sigma_cc", "sigma_sc", "N_ss", "area")
+        N = resultant(i, e1, e2, h)
+        corners = np.vstack([P, np.full((4 - len(P), 3), np.nan)])
+        rows.append((zc, region, h, s @ N @ s / h, c @ N @ c / h, s @ N @ c / h, s @ N @ s, area, N, corners, e3))
+    cols = ("z", "region", "h", "sigma_ss", "sigma_cc", "sigma_sc", "N_ss", "area", "N", "corners", "e3")
     return {k: np.array([r[j] for r in rows]) for j, k in enumerate(cols)}
+
+
+def cut_force(tab: dict, span: np.ndarray, zc: float, regions: tuple = ("te", "cap", "le", "web")) -> dict:
+    """Span-direction force [MN] carried through the plane z = zc, per region, summed over the elements it cuts.  In each cut element the plane meets two edges in p1, p2; with the in-surface normal
+    nu = e3 x (p2 - p1) / |p2 - p1| (oriented outboard) the traction of the constant resultant N is N nu, and the force is |p2 - p1| (span . N nu).  Exact for the element-constant field, independent of
+    the row structure of the mesh (a sum over a slab of element centroids is not: it divides by the slab width, not by the spanwise extent the selected elements cover)."""
+    out = dict.fromkeys(regions, 0.0)
+    cut_elements = 0
+    for k in np.flatnonzero(np.abs(tab["z"] - zc) < 1.0):
+        P = tab["corners"][k]
+        P = P[~np.isnan(P[:, 0])]
+        zz = P @ span - zc
+        pts = [P[a] + (P[(a + 1) % len(P)] - P[a]) * (zz[a] / (zz[a] - zz[(a + 1) % len(P)])) for a in range(len(P)) if zz[a] * zz[(a + 1) % len(P)] < 0]
+        if len(pts) != 2:
+            continue
+        seg = pts[1] - pts[0]
+        length = float(np.linalg.norm(seg))
+        nu = np.cross(tab["e3"][k], seg / length)
+        nu *= np.sign(nu @ span)
+        if tab["region"][k] in out:
+            out[tab["region"][k]] += length * float(span @ tab["N"][k] @ nu) * 1e-6
+        cut_elements += 1
+    return {"by_region_MN": out, "section_force_MN": sum(out.values()), "cut_elements": cut_elements}
 
 
 def prestress_report(tab: dict, f_cf: np.ndarray, lc, dpn: int, mesh) -> dict:
@@ -162,6 +193,8 @@ def prestress_report(tab: dict, f_cf: np.ndarray, lc, dpn: int, mesh) -> dict:
         ring = float((tab["N_ss"][m] * tab["area"][m]).sum() / 0.5)  # section force = integral of N_ss over the arc = sum N A / slab width
         out["closure"][f"{z:.0f}"] = {"by_region_MN": {r: float((tab["N_ss"][m & (tab["region"] == r)] * tab["area"][m & (tab["region"] == r)]).sum() / 0.5 * 1e-6) for r in ("te", "cap", "le", "web")}, "section_force_MN": ring * 1e-6, "hand_estimate_MN": float(sum(f_cf[d::dpn][zn > z].sum() * span[d] for d in range(3))) * 1e-6, "slab_elements": int(m.sum())}
         out["closure"][f"{z:.0f}"]["ratio"] = out["closure"][f"{z:.0f}"]["section_force_MN"] / out["closure"][f"{z:.0f}"]["hand_estimate_MN"]
+        out["closure"][f"{z:.0f}"]["cut"] = cut_force(tab, span, z)
+        out["closure"][f"{z:.0f}"]["cut"]["ratio"] = out["closure"][f"{z:.0f}"]["cut"]["section_force_MN"] / out["closure"][f"{z:.0f}"]["hand_estimate_MN"]
     return out
 
 
@@ -215,6 +248,34 @@ def mode_report(phi: np.ndarray, sub: np.ndarray, lc, te_nodes: np.ndarray, te_p
             "z_of_largest_node": float(z[int(np.argmax(t))]), "z_energy_mean": float((t * z).sum() / t.sum())}
 
 
+def te_node_set(lc, outer: np.ndarray, zn: np.ndarray, frames: dict) -> tuple[np.ndarray, np.ndarray]:
+    """Outer-shell nodes behind the trailing web in every 1 m slab of the band and their chord position from the trailing edge (0) to the trailing web (1)."""
+    nodes, pos = [], []
+    for z0, fr in frames.items():
+        if fr is None:
+            continue
+        slab = outer[(zn[outer] >= z0) & (zn[outer] < z0 + 1.0)]
+        c = (lc.Xc[slab] - np.outer(zn[slab], lc.prod._span_dir)) @ fr["e1"]
+        keep = c < fr["te_web"]
+        nodes.append(slab[keep])
+        pos.append((c[keep] - fr["cmin"]) / (fr["te_web"] - fr["cmin"]))
+    return np.concatenate(nodes).astype(np.intp), np.concatenate(pos)
+
+
+def buckling_sets(A: csr_matrix, Kg: csr_matrix, free: np.ndarray, lc, te_nodes: np.ndarray, te_pos: np.ndarray, zn: np.ndarray, dpn: int, stamp, save) -> dict:
+    """``(A + lambda K_G) phi = 0`` on the TE nodes of the band, on all nodes of the band and globally (the rest held): lambda_cr, nu and the mode of the first; ``save(result)`` after each set."""
+    in_band = (zn >= BAND[0]) & (zn < BAND[1])
+    dof_of = lambda nodes: np.intersect1d(free, (nodes[:, None] * dpn + np.arange(dpn)).ravel())  # noqa: E731
+    out: dict = {}
+    for name, nodes in (("te_nodes_of_band", te_nodes), ("band_88_100", np.flatnonzero(in_band)), ("global", np.arange(lc.Xc.shape[0]))):
+        sub = dof_of(nodes)
+        nu, phi = buckling(A[sub][:, sub].tocsr(), Kg[sub][:, sub].tocsr())
+        out[name] = {"dofs": int(len(sub)), "nu": nu.tolist(), "lambda_cr": lam(nu), "mode": mode_report(phi, sub, lc, te_nodes, te_pos, dpn) if len(nu) else None}
+        stamp(f"buckling {name}: {len(sub)} dofs, nu {np.round(nu, 4).tolist()}, lambda {np.round(lam(nu), 3).tolist()}")
+        save(out)
+    return out
+
+
 def cmd_buckling(a) -> int:
     t0 = time.time()
     stamp = lambda m: print(f"[{time.time() - t0:6.0f}s] {m}", flush=True)  # noqa: E731
@@ -240,8 +301,9 @@ def cmd_buckling(a) -> int:
     outer = np.unique([mesh.node_id_to_index[n] for e in mesh.element_sets["allOuterShellEls"].elements for n in e.node_ids])
     zn = Xc @ span
     frames = slab_frames(lc, outer, zn[outer])
-    tab = element_stress_table(lc, asm, mesh, u_pre, frames)
-    rows, cols, vals = asm._rust.assemble_geometric_k(np.asarray(asm._rust.compute_prestress_field(u_pre)))
+    sigma = np.asarray(asm._rust.compute_prestress_field(u_pre))
+    tab = element_stress_table(lc, asm, mesh, local_resultant(sigma), frames)
+    rows, cols, vals = asm._rust.assemble_geometric_k(sigma)
     Kg_mine = csr_matrix((np.asarray(vals), (np.asarray(rows), np.asarray(cols))), shape=K.shape)
     doc["K_G_control"] = {"max_abs_diff_over_max_abs": float(abs(Kg_mine - Kg).max() / abs(Kg).max())}
     doc["prestress"] = prestress_report(tab, f_cf, lc, dpn, mesh)
@@ -252,25 +314,8 @@ def cmd_buckling(a) -> int:
     sol = T36M.Solver(asm, A, free)
     doc["negative_pivots_K_plus_K_SP"] = sol.negative_pivots
     del sol
-    in_band = (zn >= BAND[0]) & (zn < BAND[1])
-    te_nodes, te_pos = [], []
-    for z0, fr in frames.items():
-        if fr is None:
-            continue
-        slab = outer[(zn[outer] >= z0) & (zn[outer] < z0 + 1.0)]
-        c = (Xc[slab] - np.outer(zn[slab], span)) @ fr["e1"]
-        keep = c < fr["te_web"]
-        te_nodes.append(slab[keep])
-        te_pos.append((c[keep] - fr["cmin"]) / (fr["te_web"] - fr["cmin"]))
-    te_nodes, te_pos = np.concatenate(te_nodes).astype(np.intp), np.concatenate(te_pos)
-    dof_of = lambda nodes: np.intersect1d(free, (nodes[:, None] * dpn + np.arange(dpn)).ravel())  # noqa: E731
-    doc["buckling"] = {}
-    for name, nodes in (("te_nodes_of_band", te_nodes), ("band_88_100", np.flatnonzero(in_band)), ("global", np.arange(Xc.shape[0]))):
-        sub = dof_of(nodes)
-        nu, phi = buckling(A[sub][:, sub].tocsr(), Kg[sub][:, sub].tocsr())
-        doc["buckling"][name] = {"dofs": int(len(sub)), "nu": nu.tolist(), "lambda_cr": lam(nu), "mode": mode_report(phi, sub, lc, te_nodes, te_pos, dpn) if len(nu) else None}
-        stamp(f"buckling {name}: {len(sub)} dofs, nu {np.round(nu, 4).tolist()}, lambda {np.round(lam(nu), 3).tolist()}")
-        (T39 / f"buckling_{a.tag}.json").write_text(json.dumps(doc, indent=1) + "\n")
+    te_nodes, te_pos = te_node_set(lc, outer, zn, frames)
+    doc["buckling"] = buckling_sets(A, Kg, free, lc, te_nodes, te_pos, zn, dpn, stamp, lambda b: (T39 / f"buckling_{a.tag}.json").write_text(json.dumps({**doc, "buckling": b}, indent=1) + "\n"))
     doc["elapsed_s"] = time.time() - t0
     (T39 / f"buckling_{a.tag}.json").write_text(json.dumps(doc, indent=1) + "\n")
     return 0
@@ -298,20 +343,21 @@ def yaml_layers() -> dict:
     return {"length": float(y["components"]["blade"]["reference_axis"]["z"]["values"][-1]), "layers": [layer for layer in st["layers"] if "web" not in layer], "webs": st["webs"], "arc": arc}
 
 
+def layup_at(y: dict, eta: float, a: float) -> list:
+    """Layers ``(name, thickness [m])`` of the yaml shell at span fraction ``eta`` and non-dimensional arc ``a`` (those whose arc range holds ``a`` and whose thickness is positive)."""
+    return [(layer["name"], float(np.interp(eta, layer["thickness"]["grid"], layer["thickness"]["values"]))) for layer in y["layers"]
+            if y["arc"](layer["start_nd_arc"], eta) <= a <= y["arc"](layer["end_nd_arc"], eta) and np.interp(eta, layer["thickness"]["grid"], layer["thickness"]["values"]) > 1e-6]
+
+
 def yaml_panel(z: float, y: dict, n: int = 261) -> dict:
     """Laminate of the TE panel at blade axis ``z`` from the yaml: thickness (sum of the layers whose arc range holds the point) over the arcs behind the trailing web (web1), and the layers at three arcs."""
     eta = z / y["length"]
     web = y["webs"][1]
     lo, hi = y["arc"](web["start_nd_arc"], eta), y["arc"](web["end_nd_arc"], eta)
-
-    def layup(a: float) -> list:
-        return [(layer["name"], float(np.interp(eta, layer["thickness"]["grid"], layer["thickness"]["values"]))) for layer in y["layers"]
-                if y["arc"](layer["start_nd_arc"], eta) <= a <= y["arc"](layer["end_nd_arc"], eta) and np.interp(eta, layer["thickness"]["grid"], layer["thickness"]["values"]) > 1e-6]
-
     arcs = np.concatenate([np.linspace(0.0, lo, n), np.linspace(hi, 1.0, n)])
-    h = np.array([sum(t for _, t in layup(a)) for a in arcs]) * 1e3
+    h = np.array([sum(t for _, t in layup_at(y, eta, a)) for a in arcs]) * 1e3
     return {"z": z, "web1_arcs": [lo, hi], "min_median_max_mm": [float(h.min()), float(np.median(h)), float(h.max())], "fraction_below_2mm": float((h < 2.0).mean()),
-            "layers_at_arc": {str(a): [(nme, round(t * 1e3, 3)) for nme, t in layup(a)] for a in (0.005, 0.05, 0.2)}}
+            "layers_at_arc": {str(a): [(nme, round(t * 1e3, 3)) for nme, t in layup_at(y, eta, a)] for a in (0.005, 0.05, 0.2)}}
 
 
 def cmd_yaml(a) -> int:
