@@ -128,8 +128,13 @@ FIELDS = {"n20": ("n20", REPO / "logs/l5_twoway/t24/tight60_false_means.npz"), "
 # T36 (``tools/l5tw_t36_te_mode.py``) variants of the same operator: ``c`` strip loads redistributed over the cap nodes only, ``f`` centrifugal load alone, ``a`` aero load alone, ``k`` K only under the aero load
 T36 = REPO / "logs/l5_twoway/t36"
 FIELDS |= {f"{m}{k}": (m, T36 / f"var_{m}{k}.npz") for m in ("n20", "n30", "n40") for k in "cdfak"}
+# T37 (``tools/l5tw_t37_load_intro.py``): ``p`` flat-plate pressure-difference law, ``q`` with the camber term that matches the polar cm, ``u`` production loads with the spanwise load linearly interpolated between strip
+# centres, ``v`` the ``q`` law interpolated, ``w`` area-weighted (T36 ``d`` on every mesh); each with ``a`` (K_eff, aero load alone) and ``k`` (K only, aero load alone) appended
+T37 = REPO / "logs/l5_twoway/t37"
+FIELDS |= {f"{m}{v}{x}": (m, T37 / f"var_{m}{v}{x}.npz") for m in ("n20", "n30", "n40") for v in "pquvw" for x in ("", "a", "k")}
 COUPLED = {"n20": "n20", "n30": "n30", "n20o": "n20", "n30o": "n30"}  # the coupled run a field is closed against in the loads (same mesh, same loads)
-DESC = {**{f"{m}{k}": f"{m.upper()}{k} ({what})" for m in ("n20", "n30", "n40") for k, what in (("c", "cap-only load introduction"), ("d", "area-weighted load introduction"), ("f", "centrifugal alone"), ("a", "aero alone"), ("k", "K only, aero"))},
+DESC = {**{f"{m}{v}{x}": f"{m.upper()}{v}{x} (T37 variant {v}{', aero alone, K_eff' if x == 'a' else ', K only' if x == 'k' else ''})" for m in ("n20", "n30", "n40") for v in "pquvw" for x in ("", "a", "k")},
+        **{f"{m}{k}": f"{m.upper()}{k} ({what})" for m in ("n20", "n30", "n40") for k, what in (("c", "cap-only load introduction"), ("d", "area-weighted load introduction"), ("f", "centrifugal alone"), ("a", "aero alone"), ("k", "K only, aero"))},
         "n20": "N20 11780239", "n30": "N30 11781412", "n20o": "N20o (static proxy, N20 own loads)", "n30o": "N30o (static proxy, N30 own loads)", "n20s": "N20s (static proxy, common strip loads)",
         "n30s": "N30s (static proxy, common strip loads)", "n40s": "N40s (static proxy, common strip loads)"}
 TABLE_T28 = REPO / "logs/l5_twoway/t28/table.json"
