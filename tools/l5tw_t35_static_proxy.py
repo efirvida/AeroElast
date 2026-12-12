@@ -28,6 +28,7 @@ import json
 import sys
 import time
 from pathlib import Path
+from types import SimpleNamespace
 
 import numpy as np
 
@@ -105,26 +106,26 @@ def rel(a: np.ndarray, b: np.ndarray) -> float:
     return float(np.linalg.norm(a - b) / np.linalg.norm(b))
 
 
-def cmd_solve(a) -> int:
+def build_case(a, stamp) -> SimpleNamespace:
+    """Everything a static solve of one mesh needs, built from ``a.run`` (run dir with ``case/``), ``a.snap``, ``a.strips_from`` and ``a.like`` (``None`` for a mesh without a run): the production
+    participant, the run's own coned shell mesh (``mesh``, ``asm``), the coupling index ``idx``, the node order of ``--like`` (``order``), and ``f_common`` = the mean strip loads of ``a.strips_from``
+    through the production projector of this mesh (shell indexing)."""
     T33.use_snapshot(a.snap)
     import l5tw_t30_delta_split as T30
     from scipy.spatial import cKDTree
 
-    t0 = time.time()
-    stamp = lambda m: print(f"[{time.time() - t0:6.0f}s] {m}", flush=True)  # noqa: E731
     su = T30.Setup(a.run, a.snap)
     gate = capture_gate()
-    import l5_oneway_bd_parity as bp
     import l5tw_t5d_cross as X5
     import l5tw_t5f_cross as X5F
     import l7a_common as c
-    from run_s5_oneway import solve_static
 
     prod = su.participant()
     mesh, asm, info = X5F.build_shell_from_run_case(a.run / "case/solid.yaml", X5F.CONE)
     stamp(f"{info['describe']} -> shell nodes {info['nodes']} elements {info['elements']}; coupling {len(prod._ref_coords)}; weights {prod.section_weights_mode}; gate {[g['passed'] for g in gate]}")
     Xc = np.asarray(mesh.coords_array, float)
     idx = c.coupling_index(prod, mesh)
+    like = None
     if a.like is None:
         order = np.arange(mesh.node_count)
     else:
@@ -140,6 +141,19 @@ def cmd_solve(a) -> int:
     res0 = prod._bem_solver.compute(float(prod._bem_cfg["wind_speed"]), X5.OMEGA * 60.0 / (2 * np.pi), float(prod._bem_cfg.get("pitch", 0.0)), azimuth=0.0)
     f_common = np.zeros((mesh.node_count, 3))
     f_common[idx] = prod._projector.project(dataclasses.replace(res0, Np=sc["Np[N/m]"], Tp=sc["Tp[N/m]"], Mp=sc["Mp[N.m/m]"]))
+    return SimpleNamespace(su=su, gate=gate, prod=prod, mesh=mesh, asm=asm, info=info, Xc=Xc, idx=idx, order=order, like=like, src=src, sc=sc, res0=res0, f_common=f_common)
+
+
+def cmd_solve(a) -> int:
+    import l5_oneway_bd_parity as bp
+    import l5tw_t30_delta_split as T30
+    import l5tw_t5d_cross as X5
+    from run_s5_oneway import solve_static
+
+    t0 = time.time()
+    stamp = lambda m: print(f"[{time.time() - t0:6.0f}s] {m}", flush=True)  # noqa: E731
+    case = build_case(a, stamp)
+    su, gate, prod, mesh, asm, info, Xc, order, like, src, sc, res0, f_common = (getattr(case, k) for k in ("su", "gate", "prod", "mesh", "asm", "info", "Xc", "order", "like", "src", "sc", "res0", "f_common"))
     loads = {"s": (f_common, src)}
     doc = {"tag": a.tag, "run": str(a.run), "aeroelast": su.aeroelast_file, "mesh": info, "quality_gate_passed": [g["passed"] for g in gate], "strips_from": str(a.strips_from),
            "strip_r_max_abs_diff_vs_ref_r_m": float(np.abs(sc["r[m]"] - np.asarray(res0.r, float)).max()), "resultants": {"strips_projected": resultants(Xc, f_common)}}
@@ -161,7 +175,7 @@ def cmd_solve(a) -> int:
             f[d::dpn] = f3[:, d]
         u = solve_static(asm, K, free, f + f_cf)
         U = np.column_stack([u[d::dpn] for d in range(3)])
-        out = T35 / f"proxy_{a.tag}{suffix}.npz"
+        out = a.out_dir / f"proxy_{a.tag}{suffix}.npz"
         out.parent.mkdir(parents=True, exist_ok=True)
         fields = {"X": Xc[order], "U": U[order], "F": f3[order], "strips": source["strips"], "strip_cols": source["strip_cols"], "times": source["times"]}
         np.savez(out, **fields)
@@ -174,9 +188,9 @@ def cmd_solve(a) -> int:
         doc[f"solve_{suffix}"] = rec
         stamp(f"solved {out.name}: {rec}")
     doc["elapsed_s"] = time.time() - t0
-    (T35 / f"proxy_{a.tag}.json").write_text(json.dumps(doc, indent=1) + "\n")
+    (a.out_dir / f"proxy_{a.tag}.json").write_text(json.dumps(doc, indent=1) + "\n")
     if a.tag == "n40":
-        T33.build_structure(su, T35 / "proxy_n40s.npz", T35 / "structure_n40.npz")
+        T33.build_structure(su, a.out_dir / "proxy_n40s.npz", a.out_dir / "structure_n40.npz")
         stamp("structure_n40.npz written")
     return 0
 
@@ -274,6 +288,7 @@ def main(argv=None) -> int:
     s.add_argument("--tag", choices=("n20", "n30", "n40"), required=True)
     s.add_argument("--strips-from", type=Path, required=True)
     s.add_argument("--like", type=Path, default=None)
+    s.add_argument("--out-dir", type=Path, default=T35, help="where the proxy files are written (default: logs/l5_twoway/t35)")
     s.set_defaults(fn=cmd_solve)
     t = sub.add_parser("table", help="table.md of the meshes, the loads and the closure (login node, numpy)")
     t.add_argument("--out", type=Path, required=True)

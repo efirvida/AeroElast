@@ -28,7 +28,8 @@ MEANS=logs/l5_twoway/t28/means.npz logs/l5_twoway/t33/t33.sbatch
 ``bem``       the production BEM (``l5tw_t4_run.evaluate``, the settings of the run's own ``case/fluid.yaml``) on the frozen mean field with the twist of each estimator and mesh swapped in.
 
 T35 (odd/tasks/l5-two-way.md, S16): every stage but ``build`` takes ``--pair A B`` (default ``n20 n30``, first minus second; the second is the reference of the S6 band) among the fields of ``FIELDS``: the
-coupled runs ``n20`` / ``n30`` and the static proxies of ``tools/l5tw_t35_static_proxy.py`` (``n20o`` / ``n30o`` under the run's own stored loads, ``n20s`` / ``n30s`` / ``n40s`` under the common strip loads);
+coupled runs ``n20`` / ``n30`` and the static proxies of ``tools/l5tw_t35_static_proxy.py`` (``n20o`` / ``n30o`` under the run's own stored loads, ``n20s`` / ``n30s`` / ``n40s`` under the common strip loads) and the
+T36 variants of ``tools/l5tw_t36_te_mode.py`` (``<mesh>c`` ``<mesh>d`` ``<mesh>f`` ``<mesh>a`` ``<mesh>k``);
 ``table`` and ``bem`` read the jsons beside ``--out`` (``logs/l5_twoway/t35/read_pair.sh`` runs the five stages of one pair).  ``trend --tags A B C --dirs <pair directories>`` tabulates every quantity over three
 fields (S6 band of the last two, monotone / oscillating).
 """
@@ -124,8 +125,12 @@ RUNS = {"n20": SCRATCH / "l5_twoway/t24/n20_sv_tight60_kgu_false-11780239", "n30
 # operator under the run's own stored nodal mean loads, ``<mesh>s`` = under the mean strip loads of the N30 run through the production projector of that mesh
 FIELDS = {"n20": ("n20", REPO / "logs/l5_twoway/t24/tight60_false_means.npz"), "n30": ("n30", REPO / "logs/l5_twoway/t28/means.npz"),
           **{f"{m}{k}": (m, T35 / f"proxy_{m}{k}.npz") for m, k in (("n20", "o"), ("n30", "o"), ("n20", "s"), ("n30", "s"), ("n40", "s"))}}
+# T36 (``tools/l5tw_t36_te_mode.py``) variants of the same operator: ``c`` strip loads redistributed over the cap nodes only, ``f`` centrifugal load alone, ``a`` aero load alone, ``k`` K only under the aero load
+T36 = REPO / "logs/l5_twoway/t36"
+FIELDS |= {f"{m}{k}": (m, T36 / f"var_{m}{k}.npz") for m in ("n20", "n30", "n40") for k in "cdfak"}
 COUPLED = {"n20": "n20", "n30": "n30", "n20o": "n20", "n30o": "n30"}  # the coupled run a field is closed against in the loads (same mesh, same loads)
-DESC = {"n20": "N20 11780239", "n30": "N30 11781412", "n20o": "N20o (static proxy, N20 own loads)", "n30o": "N30o (static proxy, N30 own loads)", "n20s": "N20s (static proxy, common strip loads)",
+DESC = {**{f"{m}{k}": f"{m.upper()}{k} ({what})" for m in ("n20", "n30", "n40") for k, what in (("c", "cap-only load introduction"), ("d", "area-weighted load introduction"), ("f", "centrifugal alone"), ("a", "aero alone"), ("k", "K only, aero"))},
+        "n20": "N20 11780239", "n30": "N30 11781412", "n20o": "N20o (static proxy, N20 own loads)", "n30o": "N30o (static proxy, N30 own loads)", "n20s": "N20s (static proxy, common strip loads)",
         "n30s": "N30s (static proxy, common strip loads)", "n40s": "N40s (static proxy, common strip loads)"}
 TABLE_T28 = REPO / "logs/l5_twoway/t28/table.json"
 DEFAULT_SNAP = SCRATCH / "tmp/l5_t22/snap"
