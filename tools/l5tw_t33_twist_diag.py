@@ -29,7 +29,7 @@ MEANS=logs/l5_twoway/t28/means.npz logs/l5_twoway/t33/t33.sbatch
 
 T35 (odd/tasks/l5-two-way.md, S16): every stage but ``build`` takes ``--pair A B`` (default ``n20 n30``, first minus second; the second is the reference of the S6 band) among the fields of ``FIELDS``: the
 coupled runs ``n20`` / ``n30`` and the static proxies of ``tools/l5tw_t35_static_proxy.py`` (``n20o`` / ``n30o`` under the run's own stored loads, ``n20s`` / ``n30s`` / ``n40s`` under the common strip loads) and the
-T36 variants of ``tools/l5tw_t36_te_mode.py`` (``<mesh>c`` ``<mesh>d`` ``<mesh>f`` ``<mesh>a`` ``<mesh>k``);
+T36 variants of ``tools/l5tw_t36_te_mode.py`` (``<mesh>c`` ``<mesh>d`` ``<mesh>f`` ``<mesh>a`` ``<mesh>k``), T37 (``p q u v w`` with ``a`` / ``k``) and T39 (``g`` ``r``);
 ``table`` and ``bem`` read the jsons beside ``--out`` (``logs/l5_twoway/t35/read_pair.sh`` runs the five stages of one pair).  ``trend --tags A B C --dirs <pair directories>`` tabulates every quantity over three
 fields (S6 band of the last two, monotone / oscillating).
 """
@@ -132,8 +132,12 @@ FIELDS |= {f"{m}{k}": (m, T36 / f"var_{m}{k}.npz") for m in ("n20", "n30", "n40"
 # centres, ``v`` the ``q`` law interpolated, ``w`` area-weighted (T36 ``d`` on every mesh); each with ``a`` (K_eff, aero load alone) and ``k`` (K only, aero load alone) appended
 T37 = REPO / "logs/l5_twoway/t37"
 FIELDS |= {f"{m}{v}{x}": (m, T37 / f"var_{m}{v}{x}.npz") for m in ("n20", "n30", "n40") for v in "pquvw" for x in ("", "a", "k")}
+# T39 (``tools/l5tw_t39_prestress.py``): the aero load alone with K + K_G (``g``) and with K + K_SP (``r``); K only (``k``) and K + K_G + K_SP (``a``) are the T36 fields
+T39 = REPO / "logs/l5_twoway/t39"
+FIELDS |= {f"{m}{x}": (m, T39 / f"var_{m}{x}.npz") for m in ("n20", "n30", "n40") for x in "gr"}
 COUPLED = {"n20": "n20", "n30": "n30", "n20o": "n20", "n30o": "n30"}  # the coupled run a field is closed against in the loads (same mesh, same loads)
-DESC = {**{f"{m}{v}{x}": f"{m.upper()}{v}{x} (T37 variant {v}{', aero alone, K_eff' if x == 'a' else ', K only' if x == 'k' else ''})" for m in ("n20", "n30", "n40") for v in "pquvw" for x in ("", "a", "k")},
+DESC = {**{f"{m}{x}": f"{m.upper()}{x} (T39: aero load alone, {'K + K_G' if x == 'g' else 'K + K_SP'})" for m in ("n20", "n30", "n40") for x in "gr"},
+        **{f"{m}{v}{x}": f"{m.upper()}{v}{x} (T37 variant {v}{', aero alone, K_eff' if x == 'a' else ', K only' if x == 'k' else ''})" for m in ("n20", "n30", "n40") for v in "pquvw" for x in ("", "a", "k")},
         **{f"{m}{k}": f"{m.upper()}{k} ({what})" for m in ("n20", "n30", "n40") for k, what in (("c", "cap-only load introduction"), ("d", "area-weighted load introduction"), ("f", "centrifugal alone"), ("a", "aero alone"), ("k", "K only, aero"))},
         "n20": "N20 11780239", "n30": "N30 11781412", "n20o": "N20o (static proxy, N20 own loads)", "n30o": "N30o (static proxy, N30 own loads)", "n20s": "N20s (static proxy, common strip loads)",
         "n30s": "N30s (static proxy, common strip loads)", "n40s": "N40s (static proxy, common strip loads)"}
