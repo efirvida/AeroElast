@@ -9,13 +9,12 @@ Commands (repo root; every package command through ``scripts/aeroenv.sh``; SLURM
 
     scripts/aeroenv.sh python tools/l5tw_t38_fluid_term.py decks                       # write every deck + manifest.json
     scripts/aeroenv.sh python tools/l5tw_t38_fluid_term.py decks --only rigid_bem      # one deck
-    sbatch --partition=sequana_cpu --time=10:00:00 --job-name=t38_flex_w4 --export=ALL,CASES="flex_w4" scripts/slurm/l5_t38_run.sbatch     # OpenFAST cases one after the other (BEM cases ~4 min each)
-    STAGE=login CASES=<case> nohup bash scripts/slurm/l5_t38_run.sbatch                                    # login node: restarts from the checkpoint after the 30-min CPU kill
-    sbatch --partition=sequana_cpu_dev --ntasks=3 --time=00:19:00 --job-name=t38_chain --export=ALL,STAGE=chain,CASES="a b c",CHAIN_N=1 scripts/slurm/l5_t38_run.sbatch   # 19-min slices, one case per task, self-resubmitting
+    sbatch --partition=sequana_cpu_dev --time=00:19:00 --job-name=t38_bem --export=ALL,CASES="flex_bem flex_bem_g" scripts/slurm/l5_t38_run.sbatch     # OpenFAST cases one after the other (BEM cases ~4 min each)
+    sbatch --partition=sequana_cpu --ntasks=11 --time=12:00:00 --job-name=t38_multi --export=ALL,STAGE=multi,CASES="a b ..." scripts/slurm/l5_t38_run.sbatch   # one case per task, continues from the latest checkpoint
     scripts/aeroenv.sh python tools/l5tw_t38_fluid_term.py means                       # last-revolution means of every finished run -> logs/l5_twoway/t38/means.json
     scripts/aeroenv.sh python tools/l5tw_t38_fluid_term.py strips                      # Zhou / ALM-GEBT loads of Fig. 11 on our 53 strips (4 variants) -> logs/l5_twoway/t38/zhou_strips.npz, strips.json
     sbatch --partition=sequana_cpu_dev --time=00:19:00 --job-name=t38_proxy --export=ALL,STAGE=proxy scripts/slurm/l5_t38_run.sbatch   # static proxy of our shell under each load set -> proxy_<name>.npz, proxy.json
-    scripts/aeroenv.sh env PYTHONPATH=$SCRATCH/tmp/l5_t22/snap/src:$PWD python tools/l5tw_t38_fluid_term.py ours-rigid   # our BEM on the rigid blade, Zhou configuration -> ours_rigid.npz (login node, seconds)
+    scripts/aeroenv.sh env PYTHONPATH=$SCRATCH/tmp/l5_t22/snap/src:$PWD python tools/l5tw_t38_fluid_term.py ours-rigid   # our BEM on the rigid blade, Zhou configuration -> ours_rigid.npz (a BEM evaluation of seconds; already written, rerun only inside a SLURM job)
     scripts/aeroenv.sh python tools/l5tw_t38_fluid_term.py span                        # spanwise AoA / chord-frame Np Tp: ours, OpenFAST BEM and OLAF, Zhou (line), ALM-GEBT (circles) -> span.json, span.md
     scripts/aeroenv.sh python tools/l5tw_t38_fluid_term.py wake                        # rigid blade, OLAF wake length / regularisation / time stepping vs BEM -> wake.md
     scripts/aeroenv.sh python tools/l5tw_t38_fluid_term.py table                       # means.json -> table_<wake>.md / .json: the gap to Zhou split into measured terms per quantity (--wake w1 | w2 | wz)
@@ -158,10 +157,10 @@ def case_table() -> dict[str, dict]:
         "rigid_bem_pp": {"structure": "rigid", "wake": "bem", "gravity": False, "family": "l3", "pitch": 0.5},
         "rigid_bem_pm": {"structure": "rigid", "wake": "bem", "gravity": False, "family": "l3", "pitch": -0.5},
     }
-    for w in ("bem", "w1", "w2", "wz"):  # fixed-geometry twins: the flexible mean shape of flex_bem_lc on ElastoDyn rigid blades, against rigid_ed_<w>
+    for w in ("bem", "w1", "w2", "w4", "w4z", "wz"):  # fixed-geometry twins: the flexible mean shape of flex_bem_lc on ElastoDyn rigid blades, against rigid_ed_<w>
         cases[f"twin_{w}"] = {"structure": "ed", "wake": w, "gravity": False, "family": "coarse", "twin_from": "flex_bem_lc"}
     cases["rigid_ed_wz"] = {"structure": "ed", "wake": "wz", "gravity": False, "family": "coarse"}
-    for w in WAKE_D | {"w1z": 0, "w2z": 0}:
+    for w in list(WAKE_D) + [f"{k}z" for k in WAKE_D]:
         cases[f"rigid_ed_{w}"] = {"structure": "ed", "wake": w, "gravity": False, "family": "coarse"}
     return cases
 
@@ -432,8 +431,9 @@ def cmd_strips(a) -> int:
     variants["zhou_plane"] = (zn, zt, col["Mp[N.m/m]"])
     variants["alm_chord"] = (*rot(an, at), col["Mp[N.m/m]"])
     means = json.loads((OUT / "means.json").read_text()) if (OUT / "means.json").exists() else {}
-    for case in ("twin_bem", "twin_w1", "twin_w2", "twin_wz"):  # AeroDyn node loads (Fx, Fy rotor plane, Mm) of the fixed-geometry twins on our strips: the same shape through BEM and through OLAF
-        if case in means:
+    man = json.loads((OUT / "manifest.json").read_text())
+    for case in ("twin_bem", "twin_w1", "twin_w2", "twin_w4", "twin_w4z", "twin_wz"):  # AeroDyn node loads (Fx, Fy rotor plane, Mm) of the FINISHED fixed-geometry twins on our strips: the same shape through BEM and OLAF
+        if case in means and means[case]["t_end"] >= man[case]["tmax"] - 0.2:
             sp, xa = means[case]["last"]["span"], np.array(means[case]["BlSpn"]) / L_BLADE
             variants[f"of_{case}"] = tuple(np.interp(x, xa, np.array(sp[c], float)) for c in ("Fx", "Fy", "Mm"))
     summary = {}
@@ -701,7 +701,7 @@ def cmd_wake(a) -> int:
     ref = means["rigid_ed_bem"]["last"]
     man = json.loads((OUT / "manifest.json").read_text())
     rows = ["| case | wake | panels (rev) | regularisation wing / wake | t_end [s] (tmax) | thrust [MN] | power [MW] | thrust vs BEM [%] | power vs BEM [%] | drift thrust / power [% per rev] |", "|" + "---|" * 10]
-    for name in ("rigid_ed_bem", "rigid_ed_w1", "rigid_ed_w2", "rigid_ed_w4", "rigid_ed_w6", "rigid_ed_w8", "rigid_ed_w1z", "rigid_ed_w2z", "rigid_ed_wz"):
+    for name in ("rigid_ed_bem", "rigid_ed_w1", "rigid_ed_w2", "rigid_ed_w4", "rigid_ed_w6", "rigid_ed_w8", "rigid_ed_w1z", "rigid_ed_w2z", "rigid_ed_w4z", "rigid_ed_w6z", "rigid_ed_w8z", "rigid_ed_wz"):
         if name not in means:
             continue
         r, pv = means[name]["last"], means[name]["prev"]
@@ -747,6 +747,9 @@ def cmd_table(a) -> int:
                    "(the twins are rigid structures: no tip deflection), and the last column then runs from the last source that has one.")]
     (OUT / f"table_{a.wake}.md").write_text("\n".join(lines) + "\n")
     (OUT / f"table_{a.wake}.json").write_text(json.dumps(rec, indent=1))
+    done = [w for w in ("w1", "w2", "w4", "w4z", "w6", "w6z", "wz") if (OUT / f"table_{w}.json").exists()]  # table.md / table.json = every wake written so far
+    (OUT / "table.md").write_text("\n".join(f"**OLAF wake {w}**\n\n{(OUT / f'table_{w}.md').read_text().strip()}\n" for w in done) + "\n")
+    (OUT / "table.json").write_text(json.dumps({w: json.loads((OUT / f"table_{w}.json").read_text()) for w in done}, indent=1))
     print("\n".join(lines))
     return 0
 
