@@ -18,6 +18,7 @@ Commands (repo root; every package command through ``scripts/aeroenv.sh``; SLURM
     scripts/aeroenv.sh python tools/l5tw_t38_fluid_term.py span                        # spanwise AoA / chord-frame Np Tp: ours, OpenFAST BEM and OLAF, Zhou (line), ALM-GEBT (circles) -> span.json, span.md
     scripts/aeroenv.sh python tools/l5tw_t38_fluid_term.py wake                        # rigid blade, OLAF wake length / regularisation / time stepping vs BEM -> wake.md
     scripts/aeroenv.sh python tools/l5tw_t38_fluid_term.py converge                    # means.json -> converge.md / converge.json: wake-length series per regularisation set (rigid and twin FLUID term, steps between COMPLETE runs) and the twin-vs-coupled controls
+    scripts/aeroenv.sh python tools/l5tw_t38_fluid_term.py scan                        # means.json + proxy.json -> scan.md / scan.json: the OLAF regularisation scan at 6 D (README section 13) and its pre-set verdict per row
     scripts/aeroenv.sh python tools/l5tw_t38_fluid_term.py table                       # means.json -> table_<wake>.md / .json: the gap to Zhou split into measured terms per quantity (--wake w1 | w2 | wz)
     scripts/aeroenv.sh python tools/l5tw_t38_fluid_term.py digitise                    # red line (Zhou "Present") and blue circles (ALM-GEBT) of Fig. 10 / 11 -> logs/l5_twoway/t38/zhou_fig10_11.json
 """
@@ -27,6 +28,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import shutil
 import sys
 from pathlib import Path
@@ -124,6 +126,130 @@ GridName  GridType  TStart   TEnd    DTGrid   XStart  XEnd   nX   YStart   YEnd 
 """
 
 
+# ---------------------------------------------------------------------------------------------------------------
+# OLAF regularisation scan (README section 13): points, case names, effect signs and the pre-set decision rule.  Pure functions.
+# ---------------------------------------------------------------------------------------------------------------
+SCAN_D = 6  # wake length of the scan, rotor diameters (README 13.2)
+SCAN_RE = re.compile(r"^w(\d+)s(\d{3})(\d{3})$")  # w<D>s<wing x100><wake x100>, e.g. w6s060025 = 6 D, WingRegFactor 0.60, WakeRegFactor 0.25
+SCAN_PROBES = ((0.6, 0.4, "wake factor alone (guideline -> Zhou's wake value)"), (0.7, 0.6, "wing factor alone (guideline -> Zhou's wing value)"), (0.6, 0.25, "wake factor at the lower end of the guideline range"),
+               (0.6, 1.5, "wake factor above the recommended 0.6"), (0.25, 0.6, "wing factor at the lower end of the guideline range"))
+EPS = 1e-12  # float slack of the inclusive comparisons of the rule, nothing else
+
+
+def scan_key(d: int, wing: float, wake: float) -> str:
+    return f"w{d}s{round(100 * wing):03d}{round(100 * wake):03d}"
+
+
+def wake_base(wake: str) -> str:
+    """Wake length key (``w<D>``) of a wake name: ``w6``, ``w6z`` and ``w6s060025`` all give ``w6``."""
+    m = SCAN_RE.match(wake)
+    return f"w{m[1]}" if m else wake.removesuffix("z")
+
+
+def reg_of(wake: str) -> tuple[float, float]:
+    """(WingRegFactor, WakeRegFactor) of a wake name: Zhou's article for a name ending in ``z`` (incl. ``wz``), the scan values for ``w<D>s<wing><wake>``, the guideline otherwise."""
+    m = SCAN_RE.match(wake)
+    if m:
+        return int(m[2]) / 100, int(m[3]) / 100
+    return (ZHOU_OLAF["reg_wing"], ZHOU_OLAF["reg_wake"]) if wake.endswith("z") else (OLAF_REG, OLAF_REG)
+
+
+def olaf_deck(wake: str, family: str) -> str:
+    """The OLAF.dat text of a wake name: ``olaf_file`` of its wake parameters with its regularisation factors."""
+    wing, wk = reg_of(wake)
+    return olaf_file(olaf_of(wake, family), wing, wk)
+
+
+def scan_points() -> list[dict]:
+    """The scan at ``SCAN_D``: the two cited sets (guideline 0.6 / 0.6, ``w6``; Zhou 0.7 / 0.4, ``w6z``; both already run, rigid and twin) then the probes; wing = WingRegFactor, wake = WakeRegFactor."""
+    pts = [{"key": f"w{SCAN_D}", "wing": OLAF_REG, "wake": OLAF_REG, "role": "guideline (OpenFAST RunningOLAF.rst)", "cited": True, "existing": True},
+           {"key": f"w{SCAN_D}z", "wing": ZHOU_OLAF["reg_wing"], "wake": ZHOU_OLAF["reg_wake"], "role": "Zhou 2025 Eq. 16", "cited": True, "existing": True}]
+    pts += [{"key": scan_key(SCAN_D, w, k), "wing": w, "wake": k, "role": role, "cited": False, "existing": False} for w, k, role in SCAN_PROBES]
+    return pts
+
+
+def scan_case_names() -> list[str]:
+    """The cases the scan adds: the rigid ElastoDyn blade and the fixed-geometry twin at every probe."""
+    return [f"{kind}_{p['key']}" for p in scan_points() if not p["existing"] for kind in ("rigid_ed", "twin")]
+
+
+def wake_line(pts: list[dict] | None = None) -> list[str]:
+    """Keys of the points at WingRegFactor 0.6, ascending in WakeRegFactor: the line along which the plateau is read."""
+    return [p["key"] for p in sorted((q for q in (pts or scan_points()) if q["wing"] == OLAF_REG), key=lambda q: q["wake"])]
+
+
+def effect_rigid(olaf: float, bem: float) -> float:
+    """BEM -> OLAF effect on a rigid thrust / power, in % of the BEM value, positive when it lowers the value (ours is above Zhou: the explaining direction)."""
+    return -100.0 * (olaf / bem - 1.0)
+
+
+def effect_flap(olaf: float, bem: float) -> float:
+    """BEM -> OLAF effect on the tip flap of our shell under the twin loads, in m, positive when it lowers the flap (ours is above Zhou)."""
+    return bem - olaf
+
+
+def scan_gaps() -> dict[str, float]:
+    """Gap ours - Zhou in the explaining direction (positive): rigid thrust / power in % of Zhou (Table 6 vs our rigid twin 11780192), tip flap in m (ours gravity on vs Table 4)."""
+    return {"rigid_thrust": 100 * (OURS["rigid_thrust"] - ZHOU["rigid_thrust"]) / ZHOU["rigid_thrust"], "rigid_power": 100 * (OURS["rigid_power"] - ZHOU["rigid_power"]) / ZHOU["rigid_power"],
+            "tip_flap": OURS["on"]["flap"] - ZHOU["flap"]}
+
+
+def wake_allowance(steps: list[float]) -> float:
+    """Wake-length allowance ``w`` of a row: the largest measured |6 D -> 8 D step| of its effect over the two cited sets (README 12.2); the only uncertainty the rule uses."""
+    return max(abs(s) for s in steps)
+
+
+def scan_verdict(gap: float, effects: dict[str, float | None], w: float) -> dict:
+    """The pre-set rule of README 13.4 for one row; ``effects`` = effect per point key (None = run not complete), ``gap`` > 0 in the explaining direction, ``w`` the allowance.  No other tolerance.
+    DOES: both cited sets within w of the gap, or a plateau whose value is within w of the gap.  DOES NOT: no point reaches the gap (max effect + w < gap) or the plateau value does (e* + w < gap).
+    A rule hit on both sides, or neither: NOT DECIDED, reported with the spread.  A point that matches the gap and is neither cited nor on a plateau is a fitted parameter, not a DOES.
+    Plateau = the two smallest wake factors on the wing 0.6 line differ by <= w (the small-core limit is converged in the regularisation: the only physically preferred value the scan can show)."""
+    pts = scan_points()
+    missing = [p["key"] for p in pts if effects.get(p["key"]) is None]
+    if missing:
+        return {"verdict": "INCOMPLETE", "missing": missing, "reason": "a scan point has no complete run"}
+    e = {p["key"]: float(effects[p["key"]]) for p in pts}
+    near = lambda x: abs(x - gap) <= w + EPS  # noqa: E731
+    within = [k for k, v in e.items() if near(v)]
+    cited = [p["key"] for p in pts if p["cited"]]
+    lo, hi = wake_line(pts)[:2]
+    plateau = abs(e[lo] - e[hi]) <= w + EPS
+    e_star = 0.5 * (e[lo] + e[hi]) if plateau else None
+    does_cited = all(k in within for k in cited)
+    does_plateau = plateau and near(e_star)
+    no_reach = max(e.values()) + w < gap - EPS
+    no_reach_plateau = plateau and e_star + w < gap - EPS
+    out = {"within": within, "plateau": plateau, "e_star": e_star, "spread": max(e.values()) - min(e.values()), "allowance": w, "gap": gap}
+    out["spread_over_gap"] = out["spread"] / gap
+    does, does_not = does_cited or does_plateau, no_reach or no_reach_plateau
+    if does and does_not:
+        out |= {"verdict": "NOT DECIDED", "reason": "conflict: the cited sets or the plateau reach the gap while another criterion says no point does"}
+    elif does:
+        out |= {"verdict": "DOES", "reason": "both cited sets within w of the gap" if does_cited else "the regularisation-converged plateau is within w of the gap"}
+    elif does_not:
+        out |= {"verdict": "DOES NOT", "reason": "the plateau value does not reach the gap" if no_reach_plateau and not no_reach else "no scanned point reaches the gap"}
+    else:
+        out |= {"verdict": "NOT DECIDED", "reason": "the effect depends on the regularisation and no preferred value exists in the scanned range"}
+    return out
+
+
+def factorial_split(effects: dict[str, float]) -> dict[str, float]:
+    """The change guideline -> Zhou's set split by the 2 x 2 of the scan: wake factor alone, wing factor alone, interaction (the remainder); wake_only + wing_only + interaction = effect(Zhou) - effect(guideline)."""
+    a, z = effects[f"w{SCAN_D}"], effects[f"w{SCAN_D}z"]
+    wake_only, wing_only = effects[scan_key(SCAN_D, 0.6, 0.4)] - a, effects[scan_key(SCAN_D, 0.7, 0.6)] - a
+    return {"wake_only": wake_only, "wing_only": wing_only, "interaction": z - a - wake_only - wing_only}
+
+
+def crossing(effects: dict[str, float], gap: float) -> float | None:
+    """WakeRegFactor (wing 0.6) where the linearly interpolated effect first crosses the gap, None if it does not cross between the scanned factors (nothing is extrapolated).  A fit of a free parameter, not a result."""
+    pts = [p for p in scan_points() if p["wing"] == OLAF_REG]
+    xs = sorted((p["wake"], effects[p["key"]]) for p in pts)
+    for (x0, y0), (x1, y1) in zip(xs[:-1], xs[1:], strict=True):
+        if (y0 - gap) * (y1 - gap) <= 0 and y0 != y1:
+            return x0 + (y0 - gap) / (y0 - y1) * (x1 - x0)
+    return None
+
+
 def case_table() -> dict[str, dict]:
     """name -> {structure, wake (``bem`` | ``w<D>``), gravity, family}.
 
@@ -165,6 +291,10 @@ def case_table() -> dict[str, dict]:
     cases["rigid_ed_wz"] = {"structure": "ed", "wake": "wz", "gravity": False, "family": "coarse"}
     for w in list(WAKE_D) + [f"{k}z" for k in WAKE_D]:
         cases[f"rigid_ed_{w}"] = {"structure": "ed", "wake": w, "gravity": False, "family": "coarse"}
+    for p in scan_points():  # the OLAF regularisation scan (README section 13): rigid ElastoDyn blade and fixed-geometry twin at every new point
+        if not p["existing"]:
+            cases[f"rigid_ed_{p['key']}"] = {"structure": "ed", "wake": p["key"], "gravity": False, "family": "coarse"}
+            cases[f"twin_{p['key']}"] = {"structure": "ed", "wake": p["key"], "gravity": False, "family": "coarse", "twin_from": "flex_bem_lc"}
     return cases
 
 
@@ -173,7 +303,7 @@ def olaf_of(wake: str, family: str) -> dict:
     dt = DT_FVW if family == "coarse" else DT_FVW_LC
     if wake == "wz":
         return olaf_params(0.0, dt, ZHOU_OLAF["n_nw"])
-    base = wake.removesuffix("z")
+    base = wake_base(wake)
     return olaf_params(WAKE_D[base], dt, rot_floor=base != "w1")
 
 
@@ -252,8 +382,7 @@ def write_deck(name: str, spec: dict) -> dict:
         p = olaf_of(spec["wake"], fam)
         ad = D.set_key(ad, "Wake_Mod", "3")
         ad = D.set_key(ad, "OLAFInputFileName", '"OLAF.dat"')
-        zhou = spec["wake"].endswith("z")
-        (d / "OLAF.dat").write_text(olaf_file(p, ZHOU_OLAF["reg_wing"], ZHOU_OLAF["reg_wake"]) if zhou else olaf_file(p))
+        (d / "OLAF.dat").write_text(olaf_deck(spec["wake"], fam))
         info["olaf"] = p
     if "twin_from" in spec:  # fixed deformed geometry in the AeroDyn blade file (flap, axial shortening, edge, elastic twist of the coupled run), as the T31 twins: ``l5tw_t31_openfast_twin.ad_blade_text`` r3
         import l5tw_t31_openfast_twin as T31
@@ -453,7 +582,7 @@ def cmd_strips(a) -> int:
     variants["alm_chord"] = (*rot(an, at), col["Mp[N.m/m]"])
     means = json.loads((OUT / "means.json").read_text()) if (OUT / "means.json").exists() else {}
     man = json.loads((OUT / "manifest.json").read_text())
-    for case in ("twin_bem", "twin_w1", "twin_w2", "twin_w4", "twin_w4z", "twin_w6", "twin_w6z", "twin_w8", "twin_w8z", "twin_wz"):  # AeroDyn node loads (Fx, Fy rotor plane, Mm) of the FINISHED fixed-geometry twins on our strips: the same shape through BEM and OLAF
+    for case in [c for c in case_table() if c.startswith("twin_")]:  # (twin_bem ... twin_wz, then the scan twins; twinc_* excluded) AeroDyn node loads (Fx, Fy rotor plane, Mm) of the FINISHED fixed-geometry twins on our strips: the same shape through BEM and OLAF
         if case in means and means[case]["t_end"] >= man[case]["tmax"] - 0.2:
             sp, xa = means[case]["last"]["span"], np.array(means[case]["BlSpn"]) / L_BLADE
             variants[f"of_{case}"] = tuple(np.interp(x, xa, np.array(sp[c], float)) for c in ("Fx", "Fy", "Mm"))
@@ -848,6 +977,62 @@ def cmd_converge(a) -> int:
     return 0
 
 
+def cmd_scan(a) -> int:
+    """The OLAF regularisation scan at 6 D (README section 13): for every point of ``scan_points`` the rigid thrust / power over the BEM (``rigid_ed_<key>`` vs ``rigid_ed_bem``) and the tip flap of our shell under the twin
+    loads (``proxy.json`` ``of_twin_<key>`` vs ``of_twin_bem``), as effects toward Zhou (``effect_rigid`` / ``effect_flap``), the wake allowance from the measured 6 D -> 8 D steps of the two cited sets, then ``scan_verdict`` per row,
+    the 2 x 2 split guideline -> Zhou, the crossing along the wake factor and, for information, the twin FLUID term of the flex-minus-rigid delta.  A point enters only with a COMPLETE run (t_end >= TMax - 0.2 s)."""
+    means = json.loads((OUT / "means.json").read_text())
+    man = json.loads((OUT / "manifest.json").read_text())
+    reads = json.loads((OUT / "proxy.json").read_text())["reads"] if (OUT / "proxy.json").exists() else {}
+    ref = means["rigid_ed_bem"]["last"]
+    pts = scan_points()
+
+    def rigid(key: str, q: str) -> float | None:
+        n = f"rigid_ed_{key}"
+        return effect_rigid(means[n]["last"][q], ref[q]) if is_complete(means, man, n) else None
+
+    def flap(key: str) -> float | None:
+        r, b = reads.get(f"of_twin_{key}"), reads.get("of_twin_bem")
+        return effect_flap(r["flap_m"], b["flap_m"]) if r and b and is_complete(means, man, f"twin_{key}") else None
+
+    eff = {"rigid_thrust": {p["key"]: rigid(p["key"], "thrust_MN") for p in pts}, "rigid_power": {p["key"]: rigid(p["key"], "power_MW") for p in pts}, "tip_flap": {p["key"]: flap(p["key"]) for p in pts}}
+    eff8 = {"rigid_thrust": {k: rigid(k, "thrust_MN") for k in ("w8", "w8z")}, "rigid_power": {k: rigid(k, "power_MW") for k in ("w8", "w8z")}, "tip_flap": {k: flap(k) for k in ("w8", "w8z")}}
+    gaps, units = scan_gaps(), {"rigid_thrust": "% of BEM", "rigid_power": "% of BEM", "tip_flap": "m"}
+    rec: dict = {"wake_D": SCAN_D, "points": pts, "effects": eff, "effects_8D": eff8, "rows": {}}
+    lines = ["| point | wing / wake factor | role | state | rigid thrust over BEM [%] | rigid power over BEM [%] | tip flap OLAF - BEM [m] | effect thrust [%] | effect power [%] | effect flap [m] | twin FLUID delta thrust / power [pp] |", "|" + "---|" * 11]
+    d_bem = (100 * (means["twin_bem"]["last"]["thrust_MN"] / ref["thrust_MN"] - 1), 100 * (means["twin_bem"]["last"]["power_MW"] / ref["power_MW"] - 1)) if "twin_bem" in means else None
+    fmt = lambda v, f: "n/a" if v is None else format(v, f)  # noqa: E731
+    neg = lambda v: None if v is None else -v  # noqa: E731
+    for p in pts:
+        k = p["key"]
+        done = [is_complete(means, man, f"rigid_ed_{k}"), is_complete(means, man, f"twin_{k}")]
+        state = "COMPLETE" if all(done) else ("rigid done, twin missing" if done[0] else "twin done, rigid missing" if done[1] else "not complete")
+        if all(done) and d_bem:
+            tw, rg = means[f"twin_{k}"]["last"], means[f"rigid_ed_{k}"]["last"]
+            fluid = f"{d_bem[0] - 100 * (tw['thrust_MN'] / rg['thrust_MN'] - 1):+.3f} / {d_bem[1] - 100 * (tw['power_MW'] / rg['power_MW'] - 1):+.3f}"
+        else:
+            fluid = "n/a"
+        lines.append(f"| {k} | {p['wing']} / {p['wake']} | {p['role']} | {state} | {fmt(neg(eff['rigid_thrust'][k]), '+.3f')} | {fmt(neg(eff['rigid_power'][k]), '+.3f')} | {fmt(neg(eff['tip_flap'][k]), '+.4f')} | "
+                     f"{fmt(eff['rigid_thrust'][k], '+.3f')} | {fmt(eff['rigid_power'][k], '+.3f')} | {fmt(eff['tip_flap'][k], '+.4f')} | {fluid} |")
+    lines += ["", "Effects are positive when BEM -> OLAF moves ours toward Zhou. Rule and gaps: README 13.4.", "", "| row | gap | allowance w (6 -> 8 D, cited sets) | verdict | reason | spread | spread / gap | plateau e* | within w of the gap | 2 x 2 guideline -> Zhou: wake only / wing only / interaction | crossing (WakeRegFactor, wing 0.6, interpolated) |", "|" + "---|" * 11]
+    for row, label in (("rigid_thrust", "rigid thrust"), ("rigid_power", "rigid power"), ("tip_flap", "tip flap")):
+        have8 = None not in (eff8[row]["w8"], eff8[row]["w8z"], eff[row]["w6"], eff[row]["w6z"])
+        w = wake_allowance([eff8[row]["w8"] - eff[row]["w6"], eff8[row]["w8z"] - eff[row]["w6z"]]) if have8 else None
+        v = scan_verdict(gaps[row], eff[row], w) if w is not None else {"verdict": "INCOMPLETE", "missing": ["8 D rows of the cited sets"], "reason": "the 6 D / 8 D rows of the cited sets are missing"}
+        rec["rows"][row] = v | {"unit": units[row]}
+        if v["verdict"] == "INCOMPLETE":
+            lines.append(f"| {label} | {gaps[row]:+.4f} | {fmt(w, '.4f')} | INCOMPLETE | missing {v['missing']} | | | | | | |")
+            continue
+        fs, cx = factorial_split(eff[row]), crossing(eff[row], gaps[row])
+        rec["rows"][row] |= {"factorial": fs, "crossing_wake_factor": cx}
+        lines.append(f"| {label} | {gaps[row]:+.4f} | {w:.4f} | {v['verdict']} | {v['reason']} | {v['spread']:.4f} | {v['spread_over_gap']:.2f} | {fmt(v['e_star'], '+.4f')} | {', '.join(v['within']) or 'none'} | "
+                     f"{fs['wake_only']:+.4f} / {fs['wing_only']:+.4f} / {fs['interaction']:+.4f} | {'none in range' if cx is None else f'{cx:.3f}'} |")
+    (OUT / "scan.md").write_text("\n".join(lines) + "\n")
+    (OUT / "scan.json").write_text(json.dumps(rec, indent=1))
+    print("\n".join(lines))
+    return 0
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -863,6 +1048,8 @@ def main(argv=None) -> int:
     p.set_defaults(fn=cmd_table)
     p = sub.add_parser("converge")
     p.set_defaults(fn=cmd_converge)
+    p = sub.add_parser("scan")
+    p.set_defaults(fn=cmd_scan)
     p = sub.add_parser("span")
     p.add_argument("--of-bem", default="flex_bem_lc")
     p.add_argument("--of-olaf", default="flex_w4")

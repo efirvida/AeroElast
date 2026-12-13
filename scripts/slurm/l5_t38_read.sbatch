@@ -8,6 +8,7 @@
 #   sbatch --partition=sequana_cpu_dev --ntasks=1 --time=00:19:00 --job-name=t38_read --export=ALL scripts/slurm/l5_t38_read.sbatch                    # means, wake, table (every wake), strips, converge
 #   sbatch --partition=sequana_cpu_dev --ntasks=1 --time=00:10:00 --job-name=t38_conv --export=ALL,STAGES="converge" scripts/slurm/l5_t38_read.sbatch   # a subset: means | wake | table | strips | proxy | converge
 #   sbatch --partition=sequana_cpu --ntasks=8 --time=00:45:00 --job-name=t38_readp --export=ALL,STAGES="means wake table strips proxy converge" scripts/slurm/l5_t38_read.sbatch   # the whole chain in one job (one submit slot)
+#   TMPDIR=$SCRATCH/tmp sbatch --partition=sequana_cpu_bigmem --ntasks=8 --time=01:00:00 --job-name=t38_scan_read --export=ALL,STAGES="means strips proxy scan" scripts/slurm/l5_t38_read.sbatch   # harvest of the OLAF regularisation scan (README section 13): scan.md / scan.json
 # `proxy` runs the STAGE=proxy block of scripts/slurm/l5_t38_run.sbatch inside this allocation (needs `strips` first; ~13 min with 8 cores).
 # Nothing is written outside logs/l5_twoway/t38/ (the tool's OUT) and $TMPDIR.
 set -u
