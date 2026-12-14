@@ -108,7 +108,10 @@ class AeroStation:
         negative = upwind.  ``BEMSolver`` hands it to CCBlade as ``precurve`` unchanged (CCBlade's ``x`` is
         downwind), together with the precone / tilt converted to CCBlade's own frame (L5 T45).
     sweep : float
-        Reference-axis sweep offset in metres.  Not passed to CCBlade by the engine (no presweep channel).
+        Reference-axis sweep offset in metres (windIO ``reference_axis.y``, loaded unchanged; identically zero in the
+        official IEA-15 blade).  ``BEMSolver(use_presweep=True)`` (``bem.deformed_presweep``, default off) hands it to
+        CCBlade as ``presweep``, whose ``+y`` is toward the trailing edge; that this is also the sense of windIO
+        ``reference_axis.y`` is not established here.  Otherwise not passed to CCBlade; every other consumer keeps its meaning.
     airfoil : AirfoilAero
         Reference airfoil for this station.
     """

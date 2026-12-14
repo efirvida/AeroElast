@@ -534,6 +534,10 @@ class BEMConfig:
     # displacement along the downwind normal (edge/sweep is not fed).  Opt-in: false keeps the reference prebend, so
     # existing results keep their provenance.
     deformed_precurve: bool = False
+    # L5 T50 (S7, edge twin of ``deformed_precurve``): feed the BEM the deformed in-plane axis, presweep = reference sweep + the
+    # strip-mean displacement toward the trailing edge (flap and axial are not fed here).  Opt-in, independent of
+    # ``deformed_precurve``: false hands CCBlade no presweep at all.  No coupled result exists yet.
+    deformed_presweep: bool = False
     include_pitching_moment: bool = True
 
 

@@ -136,7 +136,15 @@ the solid and a preCICE configuration without the data, or preCICE fails at init
 displacement along the downwind load normal (flap, positive downwind), which the engine passes to CCBlade as
 ``precurve = +prebend`` (its frame has ``x`` downwind; :meth:`BEMFSIParticipant._compute_deformed_prebend`: derivation, sign and why the axial
 shortening in ``r_def`` is not counted twice).  It is independent of ``deformed_radius`` / ``deformed_twist`` and
-does not feed the edge (sweep) displacement.  Default false leaves every result of the participant bit-identical.
+does not feed the edge (sweep) displacement (that is ``deformed_presweep``, below).  Default false leaves every result of the participant bit-identical.
+
+**Deformed in-plane axis** (``bem.deformed_presweep``, default ``false``, opt-in; T50 / S7 of ``odd/tasks/l5-two-way.md``).
+The edge twin of the key above.  With it on, each strip's sweep is the reference sweep plus the strip-mean displacement
+toward the trailing edge (:meth:`BEMFSIParticipant._compute_deformed_presweep`: direction, sign, what is not fed), which the
+engine hands CCBlade as ``presweep`` (``BEMSolver(use_presweep=True)``; ``presweepTip`` = the last strip).  The structural
+velocity along the sense of rotation (``bem.structural_velocity``) already feeds the in-plane velocity; this adds the position
+term ``dVx = -Omega y sin(c_u)`` only.  Independent of ``deformed_precurve`` / ``deformed_radius`` / ``deformed_twist``.  Default
+false: CCBlade receives no ``presweep`` argument and every result is bit-identical.  No coupled result exists with it yet.
 
 Elastic twist extraction
 ------------------------
@@ -617,6 +625,9 @@ class BEMFSIParticipant:
             "hub_height": bem_config.get("hub_height", 150.0),
             "shear_exp": bem_config.get("shear_exp", 0.2),
         }
+        if bool(bem_config.get("deformed_presweep", False)):
+            # T50: every BEM this participant builds (reference, zero-displacement and rebuilt) carries the sweep; key off adds nothing.
+            self._bem_solver_kwargs["use_presweep"] = True
 
         # -- Reference BEM solver and projector -----------------------------
         self._bem_solver = BEMSolver(blade_aero, **self._bem_solver_kwargs)
@@ -1140,7 +1151,7 @@ class BEMFSIParticipant:
         and sign as the windIO ``reference_axis.x`` / AeroDyn ``BlCrvAC`` prebend (negative upwind).  The engine
         passes ``precurve = +prebend`` to CCBlade (``engine.BEMSolver``: CCBlade's ``x`` is downwind, so the shell's
         sign is its own).  The edge component (along the chord)
-        is **not** fed (the sign of the sweep channel is unresolved, ``odd/tasks/l5-two-way.md`` L4) and neither
+        is **not** fed here (the edge has its own key, ``bem.deformed_presweep``: :meth:`_compute_deformed_presweep`) and neither
         is the axial component, which belongs to ``r_def``.  An empty strip keeps its reference prebend.
 
         **No double counting of the axial shortening.**  CCBlade's ``(r, precurve)`` are the two blade-frame
@@ -1184,6 +1195,67 @@ class BEMFSIParticipant:
             if len(idx):
                 prebend[k] += float(displacements[idx].mean(axis=0) @ n)
         return prebend
+
+    def _compute_deformed_presweep(self, displacements: np.ndarray) -> np.ndarray | None:
+        r"""Per-strip presweep of the deformed axis [m]: reference sweep plus the displacement toward the trailing edge.
+
+        ``None`` unless ``bem.deformed_presweep`` is true (default false), in which case CCBlade receives no
+        ``presweep`` at all, exactly as before the key existed.  The edge twin of :meth:`_compute_deformed_prebend`.
+
+        **What is fed.**  ``presweep_k = sweep_k^ref + mean_i(u_i . e_TE)`` over the strip's nodes, with ``e_TE`` the
+        unit **trailing-edge** direction of the blade frame, orthogonal to the span ``_span_dir`` and to the downwind
+        normal ``_normal_dir`` (both rotated with the cone, so this is the edge direction of the *coned* blade).  CCBlade
+        and AeroDyn take the blade ``+y`` toward the trailing edge (``presweep`` / ``BlSwpAC``), so a displacement toward
+        the trailing edge is positive presweep, in the same sense in CCBlade's frame and in the deck's (the T45 mirror
+        leaves ``y`` where it is; ``engine.BEMSolver``).  The flap component is the other key's business
+        (``deformed_precurve``) and the axial one belongs to ``r_def``; neither is fed here.  An empty strip keeps its
+        reference sweep.
+
+        **Which vector is the edge direction.**  ``self._projector._rotor_tangential_dir`` ``t``: the direction ``+Tp``
+        is applied on, the sense of rotation, i.e. the **leading-edge** side (the projector measures the mesh's leading
+        edge and refuses a configured ``tangential_direction`` that points away from it), hence
+        ``e_TE = -(t - (t.s) s - (t.n) n) / |.|``.  The participant's own ``_tangential_dir`` is only the configured
+        reference (default ``+x``, not cone-aware, its sense is not checked here) and is not used.  The cone rotates
+        the blade about the mesh ``x`` axis, so on a coned blade ``t`` is the same edge axis; projecting it out of the
+        rotated ``s`` and ``n`` makes the result independent of the small components a measured leading edge carries.
+        ``_strip_structural_velocity`` reads the same ``t`` (``v_t``, the in-plane velocity): this is its position
+        twin, ``dVx = -Omega y sin(c_u)`` with ``y`` toward the trailing edge and ``c_u`` the local lean upwind
+        (``tests/validation/bem/test_deformed_presweep.py`` pins the sign against that closed form).
+
+        **No double counting.**  ``r_def`` already subtracts the second-order shortening from the displacement
+        perpendicular to the span, edge component included; no radius change is added here.  As for the flap channel,
+        ``(r_def, presweep)`` are the two coordinates of the deformed point of the axis in the blade frame, and a
+        rigid lag rotation ``g`` of the blade about its root (``u = g (z - z_root)`` toward the trailing edge) is
+        reproduced to ``O(g^3)`` (same test).  The BEM stays one-dimensional in ``r``.
+
+        Parameters
+        ----------
+        displacements : ndarray, shape (n_nodes, 3)
+            Nodal displacements, in the same frame as ``_compute_deformed_geometry``.
+
+        Returns
+        -------
+        ndarray, shape (n_strips,) or None
+            Presweep per strip, in the station order of ``_blade_aero``; ``None`` when the key is off.
+        """
+        if not bool(self._bem_cfg.get("deformed_presweep", False)):
+            return None
+        s, n = self._span_dir, self._normal_dir
+        t = np.asarray(self._projector._rotor_tangential_dir, dtype=float)
+        in_plane = t - float(t @ s) * s
+        in_plane = in_plane - float(in_plane @ n) * n
+        norm = float(np.linalg.norm(in_plane))
+        if norm <= 1e-12:
+            raise ValueError(
+                "bem.deformed_presweep: the rotor tangential direction has no component orthogonal to the span and the "
+                f"normal ({t.tolist()}), so the trailing-edge direction is undefined"
+            )
+        e_te = -in_plane / norm
+        presweep = np.array([st.sweep for st in self._blade_aero.stations], dtype=float)
+        for k, idx in enumerate(self._strip_node_indices):
+            if len(idx):
+                presweep[k] += float(displacements[idx].mean(axis=0) @ e_te)
+        return presweep
 
     def _resolve_twist_sense(self) -> float:
         r"""``-1`` when a positive section rotation about :math:`+\hat{e}_s` is nose-up.
@@ -1394,6 +1466,7 @@ class BEMFSIParticipant:
         r_def: np.ndarray,
         twist_def: np.ndarray,
         prebend: np.ndarray | None = None,
+        presweep: np.ndarray | None = None,
     ) -> tuple[BEMSolver, BladeAero]:
         r"""Construct a new ``BEMSolver`` with deformed strip radii and twist.
 
@@ -1403,7 +1476,10 @@ class BEMFSIParticipant:
         * :math:`\theta_k \leftarrow \theta_k^{\mathrm{def}}`
         * ``prebend`` (windIO ``reference_axis.x``, metres, negative upwind) <- ``prebend`` when given (the deformed
           out-of-plane axis, :meth:`_compute_deformed_prebend`), otherwise unchanged from reference;
-        * ``chord``, ``pitch_axis``, ``airfoil``, ``sweep`` — unchanged from reference.
+        * ``sweep`` (metres, ``+y`` toward the trailing edge) <- ``presweep`` when given (the deformed in-plane axis,
+          :meth:`_compute_deformed_presweep`), otherwise unchanged from reference.  The solver hands it to CCBlade
+          only with ``bem.deformed_presweep`` on (``use_presweep`` in ``_bem_solver_kwargs``);
+        * ``chord``, ``pitch_axis``, ``airfoil`` — unchanged from reference.
 
         A new ``BladeAero`` is assembled from these stations and passed to
         ``BEMSolver``, which internally rebuilds the ``CCBlade`` rotor object
@@ -1418,6 +1494,9 @@ class BEMFSIParticipant:
         prebend : ndarray, shape (n_strips,), optional
             Per-strip prebend [m] handed to CCBlade as ``precurve = +prebend`` (engine; CCBlade's frame, ``x`` downwind).  ``None``
             (default) keeps each station's reference prebend, the behaviour before ``deformed_precurve``.
+        presweep : ndarray, shape (n_strips,), optional
+            Per-strip sweep [m] (CCBlade's ``presweep``, ``+y`` toward the trailing edge).  ``None`` (default) keeps each
+            station's reference sweep, the behaviour before ``deformed_presweep``.
 
         Returns
         -------
@@ -1447,7 +1526,7 @@ class BEMFSIParticipant:
                 # The reference axis curvature is part of the reference geometry: dropping it
                 # ran every coupled step on a straight blade (L5 T18: thrust -1.1 %, torque -1.9 %).
                 prebend=st.prebend if prebend is None else float(prebend[k]),
-                sweep=st.sweep,
+                sweep=st.sweep if presweep is None else float(presweep[k]),
             )
             for k, st in enumerate(ba.stations)
         ]
@@ -1556,10 +1635,13 @@ class BEMFSIParticipant:
         # output is the lever, their sum is (odd/tasks/coupled-divergence.md, #19).
         r_def, twist_def = self._compute_deformed_geometry(displacements)
         prebend_def = self._compute_deformed_prebend(displacements)  # None unless bem.deformed_precurve
-        if prebend_def is None:
-            bem_solver, _ = self._rebuild_bem_solver(r_def, twist_def)
-        else:
-            bem_solver, _ = self._rebuild_bem_solver(r_def, twist_def, prebend=prebend_def)
+        presweep_def = self._compute_deformed_presweep(displacements)  # None unless bem.deformed_presweep
+        rebuild_kwargs: dict = {}
+        if prebend_def is not None:
+            rebuild_kwargs["prebend"] = prebend_def
+        if presweep_def is not None:
+            rebuild_kwargs["presweep"] = presweep_def
+        bem_solver, _ = self._rebuild_bem_solver(r_def, twist_def, **rebuild_kwargs)
 
         # _strip_node_indices is intentionally kept as the *reference* assignment and
         # is NOT updated from the deformed geometry.  Updating it would move the

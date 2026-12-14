@@ -237,6 +237,12 @@ class BEMSolver:
         The AeroDyn cant-twist term
         ``pitch*(1/cos(cant) - 1)`` is NOT modelled (not in the AeroDyn theory
         manual; residual in odd/tasks/l4-bem-rigid-closure.md L8).
+    use_presweep : bool
+        Pass the blade's in-plane sweep (``blade_aero.sweep``, metres, ``+y`` toward the trailing edge, the AeroDyn
+        ``BlSwpAC`` sense) to CCBlade as ``presweep`` (``presweepTip`` = the last station), as ``use_prebend`` does
+        for the precurve.  Default ``False``: CCBlade then receives no ``presweep`` argument at all, exactly as
+        before the option existed, and the engine ignores ``blade_aero.sweep`` (L5 T50).  With ``True`` and an
+        all-zero sweep the arguments are the same as with ``False``.
     polar_interp : {"spline", "linear", "smoothed"}
         Polar table lookup.  ``"spline"`` (default: interpolating cubic, ``s=0``; AeroDyn's
         ``InterpOrd`` default is 3, cubic spline, as the deck's polar files state) and
@@ -262,7 +268,9 @@ class BEMSolver:
     (``logs/l5_twoway/t42/README.md``).  ``yaw`` is unchanged: the mirror leaves it where it is.  The structural
     velocity offsets of :meth:`compute` are along the blade normal (``+Np``) and the sense of rotation (``+Tp``),
     which both frames share, and need no sign change.  ``blade_aero.prebend`` is not modified, and
-    ``self.precurve`` is the array CCBlade holds (``= +prebend``), in CCBlade's frame.
+    ``self.precurve`` is the array CCBlade holds (``= +prebend``), in CCBlade's frame.  ``presweep`` needs no
+    conversion either: the blade ``+y`` is toward the trailing edge in CCBlade and in AeroDyn (``BlSwpAC``), and the
+    mirror leaves it where it is, so ``presweep_ccblade = +sweep`` (only handed over with ``use_presweep``).
     """
 
     def __init__(
@@ -277,6 +285,7 @@ class BEMSolver:
         shear_exp: float = 0.2,
         use_prebend: bool = True,
         polar_interp: str = "spline",
+        use_presweep: bool = False,
     ):
         from ccblade.ccblade import CCBlade  # pyright: ignore[reportMissingImports]
 
@@ -307,6 +316,15 @@ class BEMSolver:
             self.precurve = prebend.copy()
             precurve_kw = {"precurve": self.precurve, "precurveTip": float(self.precurve[-1])}
 
+        # Sweep: only when asked for (the deformed edge channel, L5 T50); otherwise CCBlade gets no presweep argument.
+        self.use_presweep = bool(use_presweep)
+        sweep = np.asarray(blade_aero.sweep, dtype=float)
+        self.presweep: np.ndarray | None = None
+        presweep_kw: dict = {}
+        if self.use_presweep and sweep.size == r.size and np.any(np.abs(sweep) > 0.0):
+            self.presweep = sweep.copy()
+            presweep_kw = {"presweep": self.presweep, "presweepTip": float(self.presweep[-1])}
+
         self.rotor = CCBlade(
             r=r,
             chord=chord,
@@ -323,6 +341,7 @@ class BEMSolver:
             hubHt=hub_height,
             shearExp=shear_exp,
             **precurve_kw,
+            **presweep_kw,
         )
 
     def polar(self, station: int, alpha, re: float = 1.0e7):

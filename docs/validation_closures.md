@@ -1942,3 +1942,23 @@ Evidencia: (i) un coning rígido `beta` por el camino nuevo reproduce el BEM rí
 participante de producción (`tools/l5tw_t7_check.py`): empuje -11.326 %, par/potencia -2.686 % del rígido contra -11.33 / -2.69 de L4
 (diferencia 0.004 pp); sin canal -13.212 / -4.846 contra -13.21 / -4.85. Re-ejecutar si cambia `_compute_deformed_geometry`,
 `_rebuild_bem_solver` o el manejo de `precurve` en `engine.py`.
+
+### L5 two-way T50: in-plane (edge) axis channel `bem.deformed_presweep` (2026-12-14)
+
+Opt-in key of the `bem` block, the edge twin of `deformed_precurve` (`BEMConfig`, default `false`, independent of it). With `true`,
+the presweep CCBlade receives per strip is the reference sweep plus the strip-mean displacement toward the **trailing edge**
+(`BEMFSIParticipant._compute_deformed_presweep`, `_rebuild_bem_solver(..., presweep=)`, `BEMSolver(use_presweep=True)`; `presweepTip`
+= the last strip, as `precurveTip`). Edge direction: the projector's `_rotor_tangential_dir` (the sense of rotation = the leading-edge
+side, where `+Tp` is applied) projected out of the cone-rotated span and normal, negated; CCBlade and AeroDyn (`BlSwpAC`) take the blade
+`+y` toward the trailing edge, so no sign conversion exists (the T45 mirror leaves `y` where it is). Not fed: flap (`deformed_precurve`),
+axial (`r_def`); no radius term is added (the second-order shortening in `r_def` already includes the edge component). The structural
+velocity (`bem.structural_velocity`) already feeds the in-plane velocity; this adds the position term `dVx = -Omega y sin(c_u)` only.
+**Default off: CCBlade is built with exactly the arguments it had before (no `presweep` keyword), pinned by
+`tests/validation/bem/test_deformed_presweep.py` and by the unchanged `tests/bem/data/ccblade_frame_handoff_reference.json`.**
+The reference sweep of the only accepted blade input (windIO v2 `IEA-15-240-RWT.yaml`, 53 stations) is identically zero, so the
+key on with zero displacement equals the key off bit for bit; that `reference_axis.y` positive means toward the trailing edge is
+not established in the repository (moot for that input). **No coupled result exists with this key yet** (the coupled rerun is the next step).
+Evidence: sign against the T42 closed form `dAoA = Vy dVx / (Vx^2 + Vy^2)`, `dVx = -Omega y sin(c_u)` (BEM / closed form 1.10-1.20 on the
+downwind-leaning deformed blade, odd in `y`); a rigid lag rotation `g` through the new path equals CCBlade handed the exactly rotated
+axis to `O(g^3)` (measured 0.58 g^3, tolerance 3 g^3), the key off misses by `O(g)`. Re-run if `_compute_deformed_presweep`,
+`_rebuild_bem_solver` or the `presweep` hand-off in `engine.py` changes.
