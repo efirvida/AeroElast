@@ -221,3 +221,73 @@ def test_rigid_twin_agreement_is_the_largest_relative_difference_of_the_three_lo
     new = {"thrust_N": 3.0e6 * (1 + 1e-12), "torque_Nm": 2.0e7, "power_W": 1.5e7 * (1 - 3e-12)}
     assert K.rigid_twin_agreement(stored, new) == pytest.approx(3e-12, rel=1e-3)
     assert K.rigid_twin_agreement(stored, stored) == 0.0
+
+
+# ---- T51: bem.deformed_presweep read (pre-set in logs/l5_twoway/t51/README.md) ---------------------------------------
+def _cmp_with_pp(thrust=0.0, torque=0.0, power=0.0):
+    """T34 rows with the three flexible-minus-rigid deltas moved by the given pp (all other rows unchanged)."""
+    ref = K.report_rows(_report())
+    new = copy.deepcopy(ref)
+    for r, d in zip(new[3:6], (power, torque, thrust), strict=True):
+        r["value"] += d
+    return K.compare_rows(ref, new)
+
+
+def test_presweep_expectation_confirms_a_negative_change_of_the_static_order():
+    e = K.presweep_expectation(_cmp_with_pp(thrust=-0.42, torque=-1.3, power=-1.3))
+    assert {k: v["reading"] for k, v in e.items()} == {
+        "flex-rigid power % of rigid": "negative, of the static order",
+        "flex-rigid torque %": "negative, of the static order",
+        "flex-rigid thrust %": "negative, of the static order",
+    }
+    assert e["flex-rigid torque %"]["static_pp"] == (-1.43, -1.16) and e["flex-rigid thrust %"]["static_pp"] == (-0.44, -0.40)
+
+
+def test_presweep_expectation_reports_a_positive_change_as_a_finding_not_as_noise():
+    e = K.presweep_expectation(_cmp_with_pp(thrust=0.3, torque=1.0, power=1.0))
+    assert all(v["reading"] == "FINDING: positive change" for v in e.values())
+
+
+def test_presweep_expectation_reports_a_change_outside_a_factor_of_three_and_a_null_change():
+    e = K.presweep_expectation(_cmp_with_pp(thrust=-0.42, torque=-14.0, power=0.0))
+    assert e["flex-rigid torque %"]["reading"] == "FINDING: negative, outside a factor 3 of the static order"
+    assert e["flex-rigid power % of rigid"]["reading"] == "FINDING: no change (IDENTICAL)"
+    assert e["flex-rigid thrust %"]["reading"] == "negative, of the static order"
+    e = K.presweep_expectation(_cmp_with_pp(thrust=-0.42, torque=-0.2, power=-1.3))   # 0.2 pp is below 1.16 / 3 = 0.387
+    assert e["flex-rigid torque %"]["reading"] == "FINDING: negative, outside a factor 3 of the static order"
+
+
+def test_check_presweep_path_accepts_the_active_path_and_names_each_defect():
+    ok = dict(key_on=True, kwarg_on=True, solver_on=True, probe_shift_m=0.05, rebuilt_mismatch_m=0.0)
+    assert K.check_presweep_path(**ok) == []
+    assert len(K.check_presweep_path(**{**ok, "key_on": False})) == 1
+    assert len(K.check_presweep_path(**{**ok, "kwarg_on": False})) == 1
+    assert len(K.check_presweep_path(**{**ok, "solver_on": False})) == 1
+    assert len(K.check_presweep_path(**{**ok, "probe_shift_m": 0.0})) == 1
+    assert len(K.check_presweep_path(**{**ok, "rebuilt_mismatch_m": 1e-3})) == 1
+
+
+# ---- the table: the frame reading (default, T46) is unchanged, the presweep reading is selectable ------------------------
+T24_RUN = Path(__import__("os").environ.get("SCRATCH", "/nonexistent")) / "l5_twoway/t24/n20_sv_tight60_kgu_false-11780239"
+T46_RUN = Path(__import__("os").environ.get("SCRATCH", "/nonexistent")) / "l5_twoway/t46/n20_sv_tight60_kgu_false-11785736"
+
+
+@pytest.mark.skipif(not (T24_RUN.exists() and T46_RUN.exists() and (REPO / "logs/l5_twoway/t46/report.json").exists()), reason="stored runs absent")
+@pytest.mark.parametrize("reading, head, absent", [(None, "# L5 T46: coupled rerun with the BEM frame fixed", "T51"),
+                                                    ("presweep", "# L5 T51: coupled rerun with bem.deformed_presweep on", "Reading aid fixed before the run")])
+def test_table_title_and_reading_follow_the_selected_reading(tmp_path, reading, head, absent):
+    args = ["table", "--new-run", str(T46_RUN), "--new-report", str(REPO / "logs/l5_twoway/t46/report.json"),
+            "--ref-run", str(T24_RUN), "--ref-report", str(REAL_REPORT), "--out", str(tmp_path)]
+    if reading:
+        args += ["--reading", reading]
+    assert K.main(args) == 0
+    md = (tmp_path / "table.md").read_text()
+    assert md.startswith(head)
+    assert absent not in md
+    if reading:
+        sec2 = md.split("## 2.")[1].split("## 3.")[0]
+        assert "flex-rigid torque %" in sec2 and "second order" not in sec2 and "confirmed" not in sec2.replace("negative, of the static order", "")
+        assert "presweep_expectation" in (tmp_path / "table.json").read_text()
+    else:
+        assert "presweep_expectation" not in (tmp_path / "table.json").read_text()
+        assert "IDENTICAL or inside scale: **" in md

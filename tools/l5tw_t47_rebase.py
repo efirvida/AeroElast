@@ -84,9 +84,10 @@ def build_rows(report: dict, refs: dict) -> list[dict]:
     return rows
 
 
-def render(rows: list[dict], report_path: str, refs_path: str) -> str:
-    L = ["# L5 T47: the T46 rows against the artefact-free OpenFAST references of T44 (stored references in the side columns)", "",
-         (f"ours = run 11785736 (T46, N20) and its stored rigid twin, from `{report_path}`; stored reference = t3 flex / rigid at DT 0.01 (same file); artefact-free reference q0 = Richardson value of the "
+def render(rows: list[dict], report_path: str, refs_path: str, ours: str = "run 11785736 (T46, N20)",
+           title: str = "# L5 T47: the T46 rows against the artefact-free OpenFAST references of T44 (stored references in the side columns)") -> str:
+    L = [title, "",
+         (f"ours = {ours} and its stored rigid twin, from `{report_path}`; stored reference = t3 flex / rigid at DT 0.01 (same file); artefact-free reference q0 = Richardson value of the "
           f"DT 0.005 / 0.0025 / 0.00125 runs and loose = ModCoupling 1 at DT 0.01 (corroboration), from `{refs_path}`. rel = 100 (ours / ref - 1), S5 band 5 % (`l5tw_t5_core.verdict`); "
           "gap = ours - reference in the unit of the row (pp for the deltas)."), "",
          "| id | quantity | ours | stored ref | q0 (+- unc.) | loose ref | rel stored | rel q0 | rel loose | gap stored | gap q0 | verdict stored | verdict q0 | verdict loose |", "|" + "---|" * 14]
@@ -105,10 +106,12 @@ def main(argv=None) -> int:
     ap.add_argument("--report", type=Path, default=REPO / "logs/l5_twoway/t46/report.json")
     ap.add_argument("--refs", type=Path, default=REPO / "logs/l5_twoway/t44/dt_refs5.json")
     ap.add_argument("--out", type=Path, default=REPO / "logs/l5_twoway/t47")
+    ap.add_argument("--ours", default="run 11785736 (T46, N20)", help="label of the run the report belongs to (T51 passes its own)")
+    ap.add_argument("--title", default="# L5 T47: the T46 rows against the artefact-free OpenFAST references of T44 (stored references in the side columns)")
     a = ap.parse_args(argv)
     rows = build_rows(json.loads(a.report.read_text()), json.loads(a.refs.read_text()))
     a.out.mkdir(parents=True, exist_ok=True)
-    md = render(rows, str(a.report.relative_to(REPO)) if a.report.is_relative_to(REPO) else str(a.report), str(a.refs.relative_to(REPO)) if a.refs.is_relative_to(REPO) else str(a.refs))
+    md = render(rows, str(a.report.relative_to(REPO)) if a.report.is_relative_to(REPO) else str(a.report), str(a.refs.relative_to(REPO)) if a.refs.is_relative_to(REPO) else str(a.refs), a.ours, a.title)
     (a.out / "table.md").write_text(md)
     (a.out / "table.json").write_text(json.dumps({"rows": rows}, indent=1) + "\n")
     print(md)

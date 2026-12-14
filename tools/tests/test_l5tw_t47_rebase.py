@@ -93,3 +93,22 @@ def test_real_products_reproduce_the_t46_stored_verdicts_and_the_l130_deltas():
     assert rows["D1"]["gap_q0"] == pytest.approx(1.2318, abs=1e-3)
     assert rows["D3"]["gap_q0"] == pytest.approx(2.0153, abs=1e-3)
     assert copy.deepcopy(rows["D1"])["verdict_q0"] == "RED"
+
+
+# ---- T51: the same re-base on another run's report (``--ours`` / ``--title``); the defaults print the T47 text exactly --------
+def test_render_defaults_name_the_t46_run_and_an_ours_label_replaces_it():
+    rows = K.build_rows(_report(), _refs())
+    default = K.render(rows, "a.json", "b.json")
+    assert default.startswith("# L5 T47: the T46 rows against") and "ours = run 11785736 (T46, N20)" in default
+    t51 = K.render(rows, "a.json", "b.json", ours="run <T51 job> (T51, N20, deformed_presweep)", title="# L5 T51: the T51 rows against the artefact-free OpenFAST references of T44")
+    assert t51.startswith("# L5 T51: the T51 rows against") and "ours = run <T51 job> (T51, N20, deformed_presweep) and its stored rigid twin" in t51
+    assert "11785736" not in t51
+    assert t51.split("\n", 3)[3] == default.split("\n", 3)[3].replace("ours = run 11785736 (T46, N20)", "ours = run <T51 job> (T51, N20, deformed_presweep)")
+
+
+def test_main_passes_ours_and_title_to_the_table(tmp_path):
+    if not (REAL_REPORT.exists() and REAL_REFS.exists()):
+        pytest.skip("products of T44 / T46 not in this checkout")
+    assert K.main(["--report", str(REAL_REPORT), "--out", str(tmp_path), "--ours", "run X (T51)", "--title", "# T51 title"]) == 0
+    md = (tmp_path / "table.md").read_text()
+    assert md.startswith("# T51 title") and "ours = run X (T51)" in md

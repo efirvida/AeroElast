@@ -8,6 +8,9 @@
         -> DIR/table.md and DIR/table.json: the 16 quantities of T34's table (same classes, pre-set in ``logs/l5_twoway/t46/README.md``), the pre-set
         expectation, the 1P amplitude / phase of tip flap and tip edge over the last revolutions before / after, and the S5 verdict rows.
 
+T51 (odd/tasks/l5-two-way.md, pre-set in ``logs/l5_twoway/t51/README.md``): ``proof ... --require-presweep --label T51`` also proves the ``bem.deformed_presweep`` path (exit 4 if it is not active);
+``table ... --reading presweep`` replaces the T46 expectation by the reading of the three flexible-minus-rigid deltas against the static whole-channel figures (negative, within a factor 3, else a FINDING).
+
 Classes (the T34 criterion, fixed before any T46 number): IDENTICAL |d| <= 1e-4 (0.01 % / 0.01 pp); otherwise CHANGED, and then against the scales already in
 use (S6: 1 % for the quantities, 0.2 pp for the flexible-minus-rigid deltas): inside / OUTSIDE.  Pure functions are tested in ``tools/tests/test_l5tw_t46_frame_rerun.py``.
 Nothing here changes a tolerance; the S5 verdicts come from ``tools/l5tw_t5f_report.py`` unchanged.
@@ -111,6 +114,47 @@ def expectation(cmp_rows: list[dict]) -> dict:
     return {"integral": integral, "deflection_twist": dt}
 
 
+# T51 pre-set (logs/l5_twoway/t51/README.md, fixed before the run): the static whole-channel figures of the flexible-minus-rigid deltas (L124, L139 / L141),
+# in pp (min, max); "of the static order" = |change| within a factor PRESWEEP_ORDER_FACTOR of that range, negative.
+PRESWEEP_STATIC_PP = {"flex-rigid power % of rigid": (-1.43, -1.16), "flex-rigid torque %": (-1.43, -1.16), "flex-rigid thrust %": (-0.44, -0.40)}
+PRESWEEP_ORDER_FACTOR = 3.0
+
+
+def presweep_expectation(cmp_rows: list[dict]) -> dict:
+    """T51 reading of the three flexible-minus-rigid deltas: negative and of the static order, or a FINDING (positive, null, outside the factor)."""
+    out = {}
+    for r in cmp_rows:
+        if r["name"] not in PRESWEEP_STATIC_PP:
+            continue
+        lo, hi = PRESWEEP_STATIC_PP[r["name"]]
+        d = r["d"]
+        if r["class"] == "IDENTICAL":
+            reading = "FINDING: no change (IDENTICAL)"
+        elif d > 0.0:
+            reading = "FINDING: positive change"
+        elif hi / PRESWEEP_ORDER_FACTOR >= d >= lo * PRESWEEP_ORDER_FACTOR:
+            reading = "negative, of the static order"
+        else:
+            reading = f"FINDING: negative, outside a factor {PRESWEEP_ORDER_FACTOR:g} of the static order"
+        out[r["name"]] = {"d_pp": d, "static_pp": (lo, hi), "reading": reading}
+    return out
+
+
+def check_presweep_path(key_on: bool, kwarg_on: bool, solver_on: bool, probe_shift_m: float, rebuilt_mismatch_m: float) -> list[str]:
+    """T51 in-job proof of ``bem.deformed_presweep``: the config key, the participant's solver kwarg, the BEM solver flag, a probe displacement that moves the presweep, and a rebuilt CCBlade holding it."""
+    problems = []
+    for ok, msg in ((key_on, "bem.deformed_presweep is not true in the participant's config"),
+                    (kwarg_on, "the participant's BEM solver kwargs do not carry use_presweep"),
+                    (solver_on, "the BEM solver was built with use_presweep False")):
+        if ok is not True:
+            problems.append(msg)
+    if not probe_shift_m > 1e-6:
+        problems.append(f"a probe displacement moves the presweep by {probe_shift_m:.3e} m (the channel feeds nothing)")
+    if not rebuilt_mismatch_m <= 1e-12:
+        problems.append(f"the rebuilt CCBlade presweep differs from the requested one by {rebuilt_mismatch_m:.3e} m")
+    return problems
+
+
 def wrap_deg(x: float) -> float:
     """Angle in (-180, 180]."""
     y = ((float(x) + 180.0) % 360.0) - 180.0
@@ -193,7 +237,12 @@ def build_table(ref_report: dict, new_report: dict) -> tuple[list[dict], dict]:
     return cmp_rows, expectation(cmp_rows)
 
 
+READING_AID = ("back 0 = last whole revolution ending at the run's last window. Reading aid fixed before the run (not a criterion): the tilt term was the only 1P source and the error was a pure sin(psi) part of the load, "
+               "so to first order the cos coefficient of the 1P response is unchanged and the sin coefficient moves toward its mirror image (its sign reverses); the geometry feedback and the Coriolis coupling make that approximate.")
+
+
 def cmd_table(a) -> int:
+    presweep = a.reading == "presweep"
     ref_rep, new_rep = (json.loads(Path(p).read_text()) for p in (a.ref_report, a.new_report))
     cmp_rows, exp = build_table(ref_rep, new_rep)
     ref_name, new_name = Path(a.ref_run).name, Path(a.new_run).name
@@ -201,9 +250,14 @@ def cmd_table(a) -> int:
     n_in = sum(r["class"] == "CHANGED (inside scale)" for r in cmp_rows)
     n_out = sum(r["class"] == "CHANGED (OUTSIDE scale)" for r in cmp_rows)
     moved = [r["name"] for r in cmp_rows if r["moved"]]
-    L = [f"# L5 T46: coupled rerun with the BEM frame fixed (HEAD 04bd3a03) {new_name} vs reference {ref_name} (N20, tilt -6, kg false, 1e-6, structural velocity on, 60 s)", "",
-         ("Same rigid twin as the reference (the stored T23 record; it depends only on azimuth-mean loads, identical by T45: `README.md` section 3). "
-          "d = (new - reference) / |reference| in % (pp for the flexible-minus-rigid deltas). IDENTICAL <= 0.01 % (0.01 pp) (T34's 1e-4); otherwise CHANGED, "
+    if presweep:
+        title = f"# L5 T51: coupled rerun with bem.deformed_presweep on (HEAD 4e8b57f4) {new_name} vs reference {ref_name} (T46; N20, tilt -6, kg false, 1e-6, structural velocity on, 60 s)"
+        twin = "Same rigid twin as the reference (the stored T23 record): zero displacement and zero reference sweep, so the presweep path changes nothing there (bit-identical; the in-job proof re-measures it): `README.md` section 3. "
+    else:
+        title = f"# L5 T46: coupled rerun with the BEM frame fixed (HEAD 04bd3a03) {new_name} vs reference {ref_name} (N20, tilt -6, kg false, 1e-6, structural velocity on, 60 s)"
+        twin = "Same rigid twin as the reference (the stored T23 record; it depends only on azimuth-mean loads, identical by T45: `README.md` section 3). "
+    L = [title, "",
+         (twin + "d = (new - reference) / |reference| in % (pp for the flexible-minus-rigid deltas). IDENTICAL <= 0.01 % (0.01 pp) (T34's 1e-4); otherwise CHANGED, "
           "inside / OUTSIDE the S6 scale (1 %, 0.2 pp). Pre-set reading in `README.md` section 2."), "",
          "## 1. The 16 quantities of T34's table", "",
          "| quantity | reference | new | new - reference | d | class | S5 verdict ref / new | error vs OpenFAST ref / new |", "|---|---|---|---|---|---|---|---|"]
@@ -217,12 +271,20 @@ def cmd_table(a) -> int:
     L += ["", f"IDENTICAL {n_id} / CHANGED inside scale {n_in} / CHANGED OUTSIDE scale {n_out} of {len(cmp_rows)} quantities.",
           "CHANGED inside scale: " + ("; ".join(r["name"] for r in cmp_rows if r["class"] == "CHANGED (inside scale)") or "none"),
           "CHANGED OUTSIDE scale: " + ("; ".join(r["name"] for r in cmp_rows if r["class"] == "CHANGED (OUTSIDE scale)") or "none"), "",
-          "## 2. Pre-set expectation (ii), as a result", "",
-          f"- integral means and flexible-minus-rigid deltas (rows 1-6) IDENTICAL or inside scale: **{exp['integral']}**",
-          f"- tip flap / edge and twist means (rows 7-16): **{exp['deflection_twist']}**", ""]
+          "## 2. Pre-set expectation (ii), as a result", ""]
+    if presweep:
+        pe = presweep_expectation(cmp_rows)
+        L += ["Pre-set (`README.md` section 2): the change of each flexible-minus-rigid delta is negative and of the order of the static whole-channel figure (L124, L139 / L141), within a factor "
+              f"{PRESWEEP_ORDER_FACTOR:g}; a positive, null or differently-ordered change is a FINDING, reported, not explained away. The static figures are a different field and a different calculation.", "",
+              "| delta | change (pp) | static range (pp) | reading |", "|---|---|---|---|"]
+        L += [f"| {k} | {v['d_pp']:+.4f} | {v['static_pp'][0]:+.2f} .. {v['static_pp'][1]:+.2f} | {v['reading']} |" for k, v in pe.items()]
+        L += ["The T46 expectation (frame fix) does not apply to this reading; the classes are in section 1.", ""]
+    else:
+        L += [f"- integral means and flexible-minus-rigid deltas (rows 1-6) IDENTICAL or inside scale: **{exp['integral']}**",
+              f"- tip flap / edge and twist means (rows 7-16): **{exp['deflection_twist']}**", ""]
     ref_run, new_run = Path(a.ref_run), Path(a.new_run)
     L += ["## 3. 1P of the tip flap and tip edge, last three revolutions (psi = omega t, `bem_report.csv`, 794 samples per revolution)", "",
-          "back 0 = last whole revolution ending at the run's last window. Reading aid fixed before the run (not a criterion): the tilt term was the only 1P source and the error was a pure sin(psi) part of the load, so to first order the cos coefficient of the 1P response is unchanged and the sin coefficient moves toward its mirror image (its sign reverses); the geometry feedback and the Coriolis coupling make that approximate.", ""]
+          ("back 0 = last whole revolution ending at the run's last window; information only, no criterion (`README.md` section 2)." if presweep else READING_AID), ""]
     blk, one_p_json = _one_p_block(ref_run, new_run)
     L += blk
     L += ["", "## 4. S5 verdict rows (unchanged tolerances)", "", f"Rows whose verdict moved: {('; '.join(moved)) if moved else 'none'}.", "",
@@ -237,7 +299,7 @@ def cmd_table(a) -> int:
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     (out / "table.md").write_text("\n".join(L) + "\n")
-    (out / "table.json").write_text(json.dumps({"rows": cmp_rows, "expectation": exp, "verdict_rows_moved": moved, "one_p": one_p_json}, indent=1) + "\n")
+    (out / "table.json").write_text(json.dumps({"rows": cmp_rows, "expectation": exp, **({"presweep_expectation": pe} if presweep else {}), "verdict_rows_moved": moved, "one_p": one_p_json}, indent=1) + "\n")
     print("\n".join(L))
     return 0
 
@@ -245,6 +307,23 @@ def cmd_table(a) -> int:
 # ---------------------------------------------------------------------------------------------------------------
 # in-job proof (builds the production participant)
 # ---------------------------------------------------------------------------------------------------------------
+def _presweep_proof(part, cfg: dict, label: str) -> list[str]:
+    """T51: the participant has ``bem.deformed_presweep`` true, its BEM solver is built with ``use_presweep``, and a probe displacement reaches a rebuilt CCBlade as ``presweep``."""
+    sweep_ref = np.array([st.sweep for st in part._blade_aero.stations], dtype=float)
+    probe = 0.1 * np.tile(np.asarray(part._projector._rotor_tangential_dir, dtype=float), (len(part._ref_coords), 1))
+    pre = part._compute_deformed_presweep(probe)
+    shift = float("nan") if pre is None else float(np.max(np.abs(pre - sweep_ref)))
+    solver, _ = part._rebuild_bem_solver(part._ref_r, part._ref_twist, presweep=pre)
+    got = getattr(solver.rotor, "presweep", None)
+    mismatch = float("inf") if pre is None or got is None else float(np.max(np.abs(np.asarray(got)[:-1] - pre[:-1])))
+    key = cfg["bem"].get("deformed_presweep")
+    kwarg, flag = part._bem_solver_kwargs.get("use_presweep"), part._bem_solver.use_presweep
+    print(f"{label} PROOF presweep: config deformed_presweep {key!r}, participant solver kwarg use_presweep {kwarg!r}, BEM solver use_presweep {flag!r} "
+          f"(reference sweep max |.| {float(np.max(np.abs(sweep_ref))):.3e} m, so the reference solver's own presweep array is {'absent' if part._bem_solver.presweep is None else 'present'}); "
+          f"a probe of 0.1 m along the rotor tangent moves the presweep by max {shift:.6e} m; the rebuilt CCBlade presweep matches the request to {mismatch:.3e} m")
+    return check_presweep_path(key is True, kwarg is True, flag is True, shift, mismatch)
+
+
 def cmd_proof(a) -> int:
     import yaml
 
@@ -257,7 +336,7 @@ def cmd_proof(a) -> int:
     snap = Path(a.snap).resolve() if a.snap else None
     where = {"aeroelast": aeroelast.__file__, "_aeroelast": _aeroelast.__file__, "engine": engine.__file__}
     for k, v in where.items():
-        print(f"T46 PROOF {k} from {v}")
+        print(f"{a.label} PROOF {k} from {v}")
     problems = []
     if snap is not None:
         problems += [f"{k} not under the snapshot {snap}: {v}" for k, v in where.items() if snap not in Path(v).resolve().parents]
@@ -269,16 +348,18 @@ def cmd_proof(a) -> int:
     mesh, viz_mesh, element_properties = cli._build_mesh(cfg, cfg_path)
     part = build_from_config(mesh, cfg, viz_mesh=viz_mesh, element_properties=cli._effective_element_properties(cfg, element_properties))
     rot = part._bem_solver.rotor
-    print(f"T46 PROOF CCBlade rotor precone {math.degrees(rot.precone):+.6f} deg, tilt {math.degrees(rot.tilt):+.6f} deg (deck bem.precone {cfg['bem']['precone']}, bem.tilt {cfg['bem']['tilt']})")
+    print(f"{a.label} PROOF CCBlade rotor precone {math.degrees(rot.precone):+.6f} deg, tilt {math.degrees(rot.tilt):+.6f} deg (deck bem.precone {cfg['bem']['precone']}, bem.tilt {cfg['bem']['tilt']})")
     problems += check_frame_handoff(rot.precone, rot.tilt, float(cfg["bem"]["precone"]), float(cfg["bem"]["tilt"]))
     _forces, res = part._compute_forces(np.zeros((len(part._ref_coords), 3)))
     new = {"thrust_N": float(res.thrust), "torque_Nm": float(res.torque), "power_W": float(res.power)}
     stored = json.loads(Path(a.stored_rigid).read_text())
     agree = rigid_twin_agreement(stored, new)
-    print(f"T46 PROOF rigid twin on this tree: thrust {new['thrust_N']!r} torque {new['torque_Nm']!r} power {new['power_W']!r}; stored (T23) {stored['thrust_N']!r} / {stored['torque_Nm']!r} / {stored['power_W']!r}; largest relative difference {agree:.3e}")
+    print(f"{a.label} PROOF rigid twin on this tree: thrust {new['thrust_N']!r} torque {new['torque_Nm']!r} power {new['power_W']!r}; stored (T23) {stored['thrust_N']!r} / {stored['torque_Nm']!r} / {stored['power_W']!r}; largest relative difference {agree:.3e}")
+    if a.require_presweep:
+        problems += _presweep_proof(part, cfg, a.label)
     for p in problems:
-        print("T46 PROOF PROBLEM", p)
-    print("T46 PROOF", "FAILED" if problems else "OK (frame hand-off and import path)")
+        print(f"{a.label} PROOF PROBLEM", p)
+    print(f"{a.label} PROOF", "FAILED" if problems else "OK (frame hand-off and import path" + (", presweep path)" if a.require_presweep else ")"))
     return 4 if problems else 0
 
 
@@ -289,6 +370,8 @@ def main(argv=None) -> int:
     p.add_argument("fluid_yaml")
     p.add_argument("--snap")
     p.add_argument("--stored-rigid", default=str(REPO / "logs/l5_twoway/t23/rigid_cone_N20_t23.json"))
+    p.add_argument("--label", default="T46", help="prefix of the proof lines")
+    p.add_argument("--require-presweep", action="store_true", help="T51: also prove the bem.deformed_presweep path (exit 4 if it is not active)")
     p.set_defaults(fn=cmd_proof)
     t = sub.add_parser("table")
     t.add_argument("--new-run", required=True)
@@ -297,6 +380,7 @@ def main(argv=None) -> int:
     t.add_argument("--ref-report", required=True)
     t.add_argument("--out", required=True)
     t.add_argument("--health")
+    t.add_argument("--reading", choices=("frame", "presweep"), default="frame", help="T46 frame reading (default) or the T51 presweep reading")
     t.set_defaults(fn=cmd_table)
     a = ap.parse_args(argv)
     return a.fn(a)
