@@ -81,6 +81,16 @@ def build_solver(su, prebend, r, twist):
     return solver
 
 
+def deck_sign_geometry(cone_rad, x_az, precurve):
+    """CCBlade's own-frame read-backs at the deck sign: ``(cone_deg, x_az, precurve)`` negated (the cone in degrees).
+
+    Since T45 ``BEMSolver`` hands CCBlade its own frame (x downwind: positive cone / precurve = upwind / downwind opposite to the deck).  T31 compares the cone with AeroDyn's
+    ``precone + BlCrvAng`` (deck sign, negative = upwind) and its stored products (``logs/l5_twoway/t31/``, written 2026-12-11, before T45) carry the deck sign, so the
+    read-backs keep it.  Weights (``cos cone``, ``z_az``, path length) are even under the mirror and are not passed through here.
+    """
+    return -np.degrees(np.asarray(cone_rad, float)), -np.asarray(x_az, float), -np.asarray(precurve, float)
+
+
 def our_strips(su, prebend, r, twist) -> dict:
     """Azimuth-mean (the 8 sectors CCBlade integrates over) strip quantities and the strip weights of its own thrust / torque quadrature."""
     from ccblade import _bem
@@ -104,8 +114,9 @@ def our_strips(su, prebend, r, twist) -> dict:
     T = float(np.sum(wT * acc["Np"]))
     Q = float(np.sum(wQ * acc["Tp"]))
     out, _ = rot.evaluate([su.v], [su.rpm], [su.pitch])
-    return {**acc, "wT": wT, "wQ": wQ, "cone_deg": np.degrees(cone[1:-1]), "z_az": z_az[1:-1], "x_az": x_az[1:-1], "ds": ds, "r": np.asarray(rot.r, float),
-            "precurve": np.asarray(rot.precurve, float), "Rtip": float(rot.Rtip), "r_last": float(rot.r[-1]), "T_quad": T, "Q_quad": Q,
+    cone_deg, x_deck, precurve_deck = deck_sign_geometry(cone[1:-1], x_az[1:-1], rot.precurve)  # deck sign, as before T45 (AeroDyn's cone is compared with it)
+    return {**acc, "wT": wT, "wQ": wQ, "cone_deg": cone_deg, "z_az": z_az[1:-1], "x_az": x_deck, "ds": ds, "r": np.asarray(rot.r, float),
+            "precurve": precurve_deck, "Rtip": float(rot.Rtip), "r_last": float(rot.r[-1]), "T_quad": T, "Q_quad": Q,
             "T_ccblade": float(out["T"][0]), "Q_ccblade": float(out["Q"][0]), "nsec": int(nsec),
             "tip_segment_m": float(s[-1] - s[-2]), "tip_segment_thrust_share": float(rot.B * 0.5 * (s[-1] - s[-2]) * np.cos(cone[-1]) * acc["Np"][-1] / T)}
 
@@ -232,6 +243,7 @@ def cmd_strips(a) -> int:
     # --- local cone ----------------------------------------------------------------------------------------------------------
     m50 = np.array([int(np.argmin(np.abs(zs - z))) for z in A["rigid"]["BlSpn"]])
     doc["node_strip_match_max_dz_m"] = float(np.abs(zs[m50] - A["rigid"]["BlSpn"]).max())
+    # ``cone_deg`` of ``our_strips`` is at the deck sign (``deck_sign_geometry``, since T45), the sign of AeroDyn's ``precone + Curve`` in ``adw``
     doc["local_cone_deg"] = {"ours_rigid": O["rigid"]["cone_deg"][m50].tolist(), "ours_F4": O["F4"]["cone_deg"][m50].tolist(), "AD_rigid": adw["rigid"][1].tolist(),
                              "AD_flex": adw["F4"][1].tolist()}
     # --- local quantities at the 50 AeroDyn nodes: our strips at the same z -------------------------------------------------------

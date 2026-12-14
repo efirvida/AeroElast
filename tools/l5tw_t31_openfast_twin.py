@@ -282,6 +282,7 @@ def cmd_strips(a) -> int:
         loc = {}
         for qo, qa in (("alpha", "Alpha"), ("W", "Vrel"), ("a", "AxInd"), ("ap", "TnInd"), ("Np", "Fx"), ("Tp", "Fy")):
             loc[qo] = {"ours": (O[qo][m50] - O0[qo][m50]).tolist(), "AD": (A[qa] - A0[qa]).tolist()}
+        # O["cone_deg"] is at the deck sign (``M.deck_sign_geometry``, since T45), the sign of AeroDyn's ``precone + Curve``: the difference below compares like with like
         loc["cone_deg"] = {"ours": (O["cone_deg"][m50] - O0["cone_deg"][m50]).tolist(), "AD": (A["cone"] - A0["cone"]).tolist()}
         doc["cases"][c] = {"closure": {"AD_thrust_node_sum_vs_RtAeroFxh": Ta / A["rotor"]["thrust"] - 1.0, "AD_torque_node_sum_vs_RtAeroMxh": Qa / A["rotor"]["torque"] - 1.0},
                            "quadrature_vs_ccblade": {"thrust": O["T_quad"] / O["T_ccblade"] - 1.0, "torque": O["Q_quad"] / O["Q_ccblade"] - 1.0}, "regions": reg, "sum_thrust_diff_pp": sum(x["thrust_diff_pp"] for x in reg), "sum_torque_diff_pp": sum(x["torque_diff_pp"] for x in reg), "local": loc}
