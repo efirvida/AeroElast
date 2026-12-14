@@ -19,6 +19,7 @@ Commands (repo root; every package command through ``scripts/aeroenv.sh``; SLURM
     scripts/aeroenv.sh python tools/l5tw_t38_fluid_term.py wake                        # rigid blade, OLAF wake length / regularisation / time stepping vs BEM -> wake.md
     scripts/aeroenv.sh python tools/l5tw_t38_fluid_term.py converge                    # means.json -> converge.md / converge.json: wake-length series per regularisation set (rigid and twin FLUID term, steps between COMPLETE runs) and the twin-vs-coupled controls
     scripts/aeroenv.sh python tools/l5tw_t38_fluid_term.py scan                        # means.json + proxy.json -> scan.md / scan.json: the OLAF regularisation scan at 6 D (README section 13) and its pre-set verdict per row
+    scripts/aeroenv.sh python tools/l5tw_t38_fluid_term.py coupled                     # means.json -> coupled.md / coupled.json: the coupled flexible OLAF at 8 D, the twin-vs-coupled offset and the S17 rows restated (README section 14)
     scripts/aeroenv.sh python tools/l5tw_t38_fluid_term.py table                       # means.json -> table_<wake>.md / .json: the gap to Zhou split into measured terms per quantity (--wake w1 | w2 | wz)
     scripts/aeroenv.sh python tools/l5tw_t38_fluid_term.py digitise                    # red line (Zhou "Present") and blue circles (ALM-GEBT) of Fig. 10 / 11 -> logs/l5_twoway/t38/zhou_fig10_11.json
 """
@@ -288,6 +289,8 @@ def case_table() -> dict[str, dict]:
         cases[f"twin_{w}"] = {"structure": "ed", "wake": w, "gravity": False, "family": "coarse", "twin_from": "flex_bem_lc"}
     for w in ("w1", "w2"):  # control of the twin under OLAF: the mean shape of the COUPLED OLAF run flex_<w> (not of the BEM run) on the same ElastoDyn rigid blade and wake; it must reproduce flex_<w>
         cases[f"twinc_{w}"] = {"structure": "ed", "wake": w, "gravity": False, "family": "coarse", "twin_from": f"flex_{w}"}
+    for w in ("w8", "w8z"):  # coupled flexible OLAF at 8 D (README section 14): the settings of flex_w1 / flex_w2, only the wake length and TMax change
+        cases[f"flex_{w}"] = {"structure": "flex", "wake": w, "gravity": False, "family": "lc"}
     cases["rigid_ed_wz"] = {"structure": "ed", "wake": "wz", "gravity": False, "family": "coarse"}
     for w in list(WAKE_D) + [f"{k}z" for k in WAKE_D]:
         cases[f"rigid_ed_{w}"] = {"structure": "ed", "wake": w, "gravity": False, "family": "coarse"}
@@ -1033,6 +1036,103 @@ def cmd_scan(a) -> int:
     return 0
 
 
+# ---------------------------------------------------------------------------------------------------------------
+# Coupled flexible OLAF at 8 D (README section 14): pre-set readings.  Pure functions.
+# ---------------------------------------------------------------------------------------------------------------
+OFFSET_ALLOWANCE = (1.39, 1.22)  # largest twin-vs-coupled offsets of README 12.3 (twinc, 1 D), thrust / power [pp]: the allowances the L116 verdicts used
+
+
+def offset_reading(o8: float | None, refs: list[float], allowance: float) -> str:
+    """README 14.3 for one component: CONSTANT if the offset at 8 D lies inside the span of the 1 D / 2 D offsets (inclusive); NOT CONSTANT, INSIDE THE L116 ALLOWANCE if it is outside the span, has the sign of
+    the references and |o8| <= allowance; otherwise ALLOWANCE EXCEEDED.  No tolerance."""
+    if o8 is None or not refs:
+        return "NOT READ"
+    if min(refs) - EPS <= o8 <= max(refs) + EPS:
+        return "CONSTANT"
+    if o8 * refs[0] > 0 and abs(o8) <= allowance + EPS:
+        return "NOT CONSTANT, INSIDE THE L116 ALLOWANCE"
+    return "ALLOWANCE EXCEEDED"
+
+
+def coupled_gaps() -> dict[str, float]:
+    """Gaps ours (gravity on) - Zhou in the explaining direction (positive), README 12.5 / 14.4: flexible-minus-rigid thrust / power [pp], flexible power [% of Zhou], tip flap / edge / twist [m, m, deg]."""
+    o = OURS["on"]
+    ours = quantities(o["flex_thrust"], o["flex_power"], OURS["rigid_thrust"], OURS["rigid_power"], o["flap"], o["edge"], o["twist"])
+    zhou = quantities(ZHOU["flex_thrust"], ZHOU["flex_power"], ZHOU["rigid_thrust"], ZHOU["rigid_power"], ZHOU["flap"], ZHOU["edge"], ZHOU["twist"])
+    return {"delta_thrust": ours["delta_thrust_pp"] - zhou["delta_thrust_pp"], "delta_power": ours["delta_power_pp"] - zhou["delta_power_pp"],
+            "flex_power": 100 * (ours["flex_power"] - zhou["flex_power"]) / zhou["flex_power"], "tip_flap": o["flap"] - ZHOU["flap"], "tip_edge": ZHOU["edge"] - o["edge"], "tip_twist": ZHOU["twist"] - o["twist"]}
+
+
+def coupled_term(kind: str, bem: float, olaf: float) -> float:
+    """Coupled BEM -> OLAF term of a row in the explaining direction (positive = moves ours toward Zhou), README 14.4: delta rows BEM minus OLAF delta [pp]; flexible power 100 (BEM - OLAF) / P_Zhou [% of Zhou];
+    tip flap bem - olaf (lowered), tip edge and tip twist olaf - bem (raised) [m, m, deg].  KeyError for any other kind."""
+    return {"delta": lambda: bem - olaf, "flex_power": lambda: 100 * (bem - olaf) / ZHOU["flex_power"], "tip_flap": lambda: bem - olaf, "tip_edge": lambda: olaf - bem, "tip_twist": lambda: olaf - bem}[kind]()
+
+
+def coupled_verdict(gap: float, terms: dict[str, float | None]) -> dict:
+    """The rule of README 14.4 for one row (gap > 0): DOES = the term reaches the gap in EVERY set (an overshoot reaches; the share term / gap is reported); DOES NOT = the larger term is below the gap (every
+    wrong direction included); NOT DECIDED = one set reaches and the other does not.  INCOMPLETE if a set has no term.  No allowance, no tolerance."""
+    missing = [k for k, v in terms.items() if v is None]
+    if missing:
+        return {"verdict": "INCOMPLETE", "missing": missing, "reason": "a set has no complete run"}
+    share = {k: v / gap for k, v in terms.items()}
+    reach = [k for k, v in terms.items() if v >= gap - EPS]
+    if len(reach) == len(terms):
+        return {"verdict": "DOES", "share": share, "reason": "every set reaches the gap"}
+    if not reach:
+        return {"verdict": "DOES NOT", "share": share, "reason": "the larger term is below the gap"}
+    return {"verdict": "NOT DECIDED", "share": share, "reason": f"one set ({', '.join(reach)}) reaches the gap and the other does not"}
+
+
+def cmd_coupled(a) -> int:
+    """README 14: the coupled flexible OLAF at 8 D read with the pre-set rules: (i) the twin-vs-coupled offset against its 1 D / 2 D values (``offset_reading``), (ii) the S17 rows that used the L116 allowance,
+    restated with the coupled fluid term (``coupled_verdict``), the tip reads next to the proxy.  A run enters only if COMPLETE (t_end >= TMax - 0.2 s); a missing run gives INCOMPLETE / NOT READ, never a number."""
+    means = json.loads((OUT / "means.json").read_text())
+    man = json.loads((OUT / "manifest.json").read_text())
+    ok = lambda *names: all(is_complete(means, man, n) for n in names)  # noqa: E731
+    L = lambda n: means[n]["last"]  # noqa: E731
+    delta = lambda f, r: (100 * (L(f)["thrust_MN"] / L(r)["thrust_MN"] - 1), 100 * (L(f)["power_MW"] / L(r)["power_MW"] - 1))  # noqa: E731
+    off = lambda w: tuple(t - c for t, c in zip(delta(f"twin_{w}", f"rigid_ed_{w}"), delta(f"flex_{w}", f"rigid_ed_{w}"), strict=True)) if ok(f"twin_{w}", f"flex_{w}", f"rigid_ed_{w}") else None  # noqa: E731
+    refs = [o for o in (off("w1"), off("w2")) if o]
+    rec: dict = {"offset": {}, "rows": {}, "tips": {}, "gaps": coupled_gaps()}
+    lines = ["| set | wake | o thrust [pp] | o power [pp] | reading thrust | reading power |", "|" + "---|" * 6]
+    for label, w in (("1 D guideline", "w1"), ("2 D guideline", "w2"), ("8 D guideline", "w8"), ("8 D Zhou's set (guideline span applied)", "w8z")):
+        o = off(w)
+        rd = [offset_reading(o[i] if o else None, [r[i] for r in refs], OFFSET_ALLOWANCE[i]) if w in ("w8", "w8z") else "reference" for i in (0, 1)]
+        rec["offset"][w] = {"o": o, "reading": rd}
+        lines.append(f"| {label} | {w} | {fmt_pp(o, 0)} | {fmt_pp(o, 1)} | {rd[0]} | {rd[1]} |")
+    lines += ["", "| row | gap | term guideline 8 D | term Zhou's set 8 D | verdict | reason | share of gap (guideline / Zhou) | L116 verdict (README 12.5) |", "|" + "---|" * 8]
+    l116 = {"delta_thrust": "DOES NOT", "delta_power": "DOES NOT", "flex_power": "DOES NOT", "tip_flap": "NOT DECIDED", "tip_edge": "DOES NOT", "tip_twist": "DOES NOT"}
+    bem = {"flex": "flex_bem_lc", "rigid": "rigid_bem_lc"}
+    for row, label in (("delta_thrust", "flex-minus-rigid thrust"), ("delta_power", "flex-minus-rigid power"), ("flex_power", "flexible power"), ("tip_flap", "tip flap"), ("tip_edge", "tip edge"), ("tip_twist", "tip twist")):
+        terms: dict[str, float | None] = {}
+        for w in ("w8", "w8z"):
+            f, r = f"flex_{w}", f"rigid_ed_{w}"
+            if not ok(f, r, bem["flex"], bem["rigid"]):
+                terms[w] = None
+            elif row.startswith("delta"):
+                i = 0 if row.endswith("thrust") else 1
+                terms[w] = coupled_term("delta", delta(bem["flex"], bem["rigid"])[i], delta(f, r)[i])
+            elif row == "flex_power":
+                terms[w] = coupled_term("flex_power", L(bem["flex"])["power_MW"], L(f)["power_MW"])
+            else:
+                key = {"tip_flap": "tip_flap_m", "tip_edge": "tip_edge_m", "tip_twist": "tip_twist_deg"}[row]
+                terms[w] = coupled_term(row, L(bem["flex"])[key], L(f)[key])
+        v = coupled_verdict(rec["gaps"][row], terms)
+        rec["rows"][row] = v | {"terms": terms, "gap": rec["gaps"][row], "l116": l116[row]}
+        sh = " / ".join("n/a" if t is None else f"{100 * t / rec['gaps'][row]:+.0f} %" for t in terms.values())
+        chg = "" if v["verdict"] in ("INCOMPLETE", l116[row]) else " CHANGED"
+        lines.append(f"| {label} | {rec['gaps'][row]:+.4f} | {fmt_pp(tuple(terms.values()), 0, 4)} | {fmt_pp(tuple(terms.values()), 1, 4)} | {v['verdict']}{chg} | {v['reason']} | {sh} | {l116[row]} |")
+    (OUT / "coupled.md").write_text("\n".join(lines) + "\n")
+    (OUT / "coupled.json").write_text(json.dumps(rec, indent=1))
+    print("\n".join(lines))
+    return 0
+
+
+def fmt_pp(vals, i: int, nd: int = 3) -> str:
+    return "n/a" if vals is None or vals[i] is None else f"{vals[i]:+.{nd}f}"
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -1050,6 +1150,8 @@ def main(argv=None) -> int:
     p.set_defaults(fn=cmd_converge)
     p = sub.add_parser("scan")
     p.set_defaults(fn=cmd_scan)
+    p = sub.add_parser("coupled")
+    p.set_defaults(fn=cmd_coupled)
     p = sub.add_parser("span")
     p.add_argument("--of-bem", default="flex_bem_lc")
     p.add_argument("--of-olaf", default="flex_w4")
