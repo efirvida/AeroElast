@@ -441,14 +441,18 @@ def ccblade_prebend_cone(
     hub_radius: float,
     tip_radius: float,
 ) -> np.ndarray:
-    """The prebend part of CCBlade's cone angle at every station (rad, positive toward the downwind normal).
+    """The prebend part of CCBlade's cone angle at every station, in the shell's frame (rad, positive toward the downwind normal).
 
-    Exactly what CCBlade computes (``ccblade/src/bem.f90:166-207``, ``defineCurvature``) with ``precone = 0`` on the
-    arrays it holds: on the path ``[Rhub, r_1 .. r_n, Rtip]`` (hub node at zero prebend, tip node at the last station's
-    prebend) the angle of each segment is ``atan2(-d precurve, d r) = atan2(d prebend, d r)`` (``precurve = -prebend``,
-    ``engine.py``) and the station value is the mean of its two adjacent segment angles.  CCBlade's total cone is
-    ``precone`` plus this, per segment, exactly (the precone is a rotation of the segment vector): the precone part is
-    carried by the coned structure's span, only this part is needed here.
+    The magnitude is exactly what CCBlade computes (``ccblade/src/bem.f90:166-207``, ``defineCurvature``) with ``precone = 0`` on
+    the arrays it holds, the sign is the shell's.  CCBlade's frame has ``x`` downwind and its cone is positive *upwind*:
+    on the path ``[Rhub, r_1 .. r_n, Rtip]`` (hub node at zero prebend, tip node at the last station's prebend) the angle of
+    each segment is ``atan2(-d precurve, d r) = atan2(-d prebend, d r)`` there (the engine hands CCBlade ``precurve =
+    +prebend``, ``engine.py``), and the station value is the mean of its two adjacent segment angles.  This function returns
+    the opposite sign, ``atan2(d prebend, d r)``: the angle positive toward the downwind normal ``n0`` of the shell and of
+    the deck's sign convention (negative prebend = upwind), the one the load frame rotates ``n0`` by.  CCBlade's total cone
+    is ``precone`` plus its own angle, per segment, exactly (the precone is a rotation of the segment vector): the precone
+    part is carried by the coned structure's span, only this part is needed here.  The shell numerics did not change when
+    the engine's hand-off moved to CCBlade's own frame (L5 T45); only this statement of what CCBlade computes did.
 
     CCBlade's constructor (``ccblade.py:576-588``) first enforces unique points at hub and tip: a first station sitting
     on ``Rhub`` (a last one on ``Rtip``) is moved inward to the 1 % (99 %) point of the station span, and the last
@@ -751,8 +755,8 @@ class ForceProjector:
         self._rotor_tangential_dir, self._rotor_normal_dir = self._load_frame(self._tangential_dir)
 
         # S40: the prebend part of CCBlade's cone angle at each station, in the (span, normal) plane of the
-        # structure the projector is given.  The windIO prebend lies on ``+normal_direction`` (the mesh's +y), as in
-        # CCBlade's ``precurve = -prebend`` (``engine.py``).  Undeformed: the projector is built once on the
+        # structure the projector is given.  The windIO prebend lies on ``+normal_direction`` (the mesh's +y), the shell's own sign; the
+        # engine hands CCBlade the same value as ``precurve = +prebend`` in CCBlade's frame (``engine.py``).  Undeformed: the projector is built once on the
         # reference geometry, a deformed BEM only changes the strip widths.
         if prebend is _BLADE_PREBEND:
             try:

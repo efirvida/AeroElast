@@ -46,7 +46,9 @@ def main():
         # CCBlade's own rule (bem.f90::thrustTorque): trapezoid over arc length of [Rhub, r_1..r_n, Rtip], zero end loads
         rot = sol.rotor  # CCBlade's own (end-point adjusted) arrays
         rfull = np.concatenate(([rot.Rhub], rot.r, [rot.Rtip]))
-        pfull = np.concatenate(([0.0], -rot.precurve, [-rot.precurveTip]))
+        # CCBlade's own precurve (= +prebend since T45, its x is downwind; it was -prebend before): only the arc length is read, and
+        # hypot is even in it, so the sign does not matter here.
+        pfull = np.concatenate(([0.0], rot.precurve, [rot.precurveTip]))
         s_arc = np.concatenate(([0.0], np.cumsum(np.hypot(np.diff(rfull), np.diff(pfull)))))
         g = np.concatenate(([0.0], Np * np.cos(pre + a), [0.0]))
         trap_ds = np.sum(0.5 * (g[:-1] + g[1:]) * np.diff(s_arc))

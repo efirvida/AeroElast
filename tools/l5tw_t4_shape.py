@@ -5,7 +5,8 @@ Frames and signs (the only ones used here)
 -----------------------------------------
 * ``prebend`` / AeroDyn ``BlCrvAC`` / BeamDyn ``kp_xr`` / windIO ``reference_axis.x``: metres, in the **blade root frame**
   (z along the coned span axis, x normal to it, positive downwind = pressure side at zero pitch), so **negative = upwind**;
-  the tip of the IEA 15 MW blade is at -4 m.  Our BEM (``engine.BEMSolver``) passes ``precurve = -prebend`` to CCBlade.
+  the tip of the IEA 15 MW blade is at -4 m.  Our BEM (``engine.BEMSolver``) passes ``precurve = +prebend`` to CCBlade (its frame has x
+  downwind) together with the precone / tilt converted to that frame (L5 T45; before T45 it passed ``-prebend`` next to the deck-sign precone).
 * Flap deflection: BeamDyn ``TDxr`` (m), same frame, **positive downwind**.  The deformed reference axis is
   ``prebend + TDxr`` (``compose_shape``); no sign flip, no cone rotation (``TDxr`` is already normal to the coned axis).
 * Edge deflection: BeamDyn ``TDyr`` (m), IEC blade y, positive toward the trailing edge = AeroDyn ``BlSwpAC`` positive.
@@ -70,8 +71,12 @@ def compose_shape(base, deflection):
 
 
 def to_ccblade_precurve(prebend):
-    """CCBlade ``precurve`` (positive upwind for the production precone) from the windIO prebend: ``-prebend``."""
-    return -np.asarray(prebend, float)
+    """CCBlade ``precurve`` as ``engine.BEMSolver`` hands it over (CCBlade's own frame, x downwind) from the windIO prebend: ``+prebend``.
+
+    Before T45 this was ``-prebend`` (the mirrored frame of the old hand-off, with the deck-sign precone).  No tool calls it; the T4 / T30 / T31 tools
+    build CCBlade through ``BEMSolver`` and need no conversion of their own.
+    """
+    return np.asarray(prebend, float).copy()
 
 
 def crv_ang_deg_after(crv_ang_deg, z, deflection):

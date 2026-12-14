@@ -143,6 +143,18 @@ $$M_p(r_k) = \frac{\sqrt{N_p^2 + T_p^2}}{\sqrt{C_l^2 + C_d^2}}\cdot c_k\cdot C_m
 
 donde el factor $\sqrt{N_p^2 + T_p^2}/\sqrt{C_l^2 + C_d^2}$ representa la presión dinámica por unidad de envergadura $q_c = \tfrac{1}{2}\rho W^2 c$, recuperada a partir del equilibrio de fuerzas para evitar la dependencia explícita de $W$ como salida del solver BEM.
 
+### 2.6 Marco de referencia de CCBlade y convención de las entradas
+
+**Las entradas siguen la convención del deck** (OpenFAST / windIO): `bem.precone` y `bem.tilt` negativos = punta de pala / rotor hacia barlovento, y el prebend (windIO `reference_axis.x`, AeroDyn `BlCrvAC`) negativo = barlovento. Los YAML de los casos, `cone.py` (`structure_precone`, `cone_mesh`), `resolve_precone` y la malla de la estructura usan ese signo y no cambian.
+
+**CCBlade tiene su propio marco**, con $x$ hacia sotavento: $x_{az} = -r\sin(\text{precone}) + \text{precurve}\cos(\text{precone})$ (`bem.f90:187`). Allí `precone` $> 0$ y `tilt` $> 0$ significan punta hacia barlovento / rotor inclinado hacia arriba (`bem.f90:252`), y `precurve` $> 0$ es sotavento. El motor (`BEMSolver.__init__`, `solvers/bem/engine.py`) convierte **en un único punto**, al construir el `CCBlade`:
+
+$$\text{precone}_{CCBlade} = -\text{precone}, \qquad \text{tilt}_{CCBlade} = -\text{tilt}, \qquad \text{precurve}_{CCBlade} = +\text{prebend}$$
+
+(`yaw` no cambia). Con esto el rotor que calcula CCBlade es el de la máquina: la punta del IEA 15 MW queda en $x_{az} = -12.43$ m (barlovento).
+
+**Por qué.** Hasta L5 T45 el motor pasaba los valores del deck sin convertir, de modo que CCBlade calculaba la imagen especular ($x \to -x$) de la máquina (T42, `logs/l5_twoway/t42/README.md`). Esa simetría deja invariantes las medias azimutales de empuje, par y potencia y de cada carga por franja ($3\cdot10^{-16}$), pero la carga por azimut en $\psi$ era la física en $-\psi$ (se invertía la parte $\sin\psi$ del 1P por inclinación, $\approx 3\,\%$ de la media local en $r/R$ 0.5-0.95) y el término de barrido (`presweep`) entraba con el signo contrario, $dV_x = -\Omega\,y\sin(c_u)$ con $c_u$ el cono local hacia barlovento. La malla de la estructura y la proyección de fuerzas (`force_projection.py`) ya estaban en el marco físico y no cambian. Los desplazamientos estructurales que se devuelven al BEM (`deformed_precurve`: prebend + flap hacia sotavento; velocidad estructural $V_x - v_n$, $V_y + v_t$) están expresados a lo largo de la normal de carga y del sentido de giro, que ambos marcos comparten: no necesitan cambio de signo.
+
 ---
 
 ## 3. Modelo estructural: MEF con elementos de lámina

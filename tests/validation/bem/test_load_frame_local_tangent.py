@@ -9,7 +9,9 @@ local prebend slope, the mean of the two adjacent secant angles ``atan2(-d x_az,
 against CCBlade's own ``definecurvature`` as the oracle, never against the projector's code:
 
 * every strip's net ``Np`` force is perpendicular to the local tangent ``t = (0, sin cone, cos cone)`` (coned mesh: tip
-  to ``-y`` for a negative precone), has magnitude ``Np dr`` and the axial (rotor-axis ``+y``) component
+  to ``-y`` for a negative precone), in the shell's frame where ``cone`` is positive toward the downwind ``+y``: minus the
+  cone of CCBlade's own frame (``x`` downwind, positive = upwind; the engine hands CCBlade ``-precone`` and ``precurve =
+  +prebend``, L5 T45), which is what the oracle below converts; has magnitude ``Np dr`` and the axial (rotor-axis ``+y``) component
   ``Np dr cos(cone)``;
 * the axial resultant of the blade is ``sum Np dr cos(cone)`` (the rule stated in the issue);
 * the tangential force stays on ``+x`` (the cone and the prebend are about ``x``), the torque lever is untouched;
@@ -81,10 +83,12 @@ def _prebent_blade(prebend_tip: float, ends_on_hub_and_tip: bool = False) -> Bla
 
 
 def _ccblade_cone(blade: BladeAero, precone_deg: float) -> np.ndarray:
-    """Total cone angle at each station (rad) from the CCBlade rotor the BEM actually builds (oracle).
+    """Total cone angle at each station (rad, positive toward the downwind normal) from the CCBlade rotor the BEM builds (oracle).
 
     The rotor's own ``r`` / ``precurve`` / ``Rhub`` / ``Rtip`` / ``precurveTip`` (after its constructor's end-point
-    adjustment) go to CCBlade's own ``definecurvature``; nothing of the projector's code is used.
+    adjustment) go to CCBlade's own ``definecurvature``; nothing of the projector's code is used.  CCBlade's cone is
+    positive upwind (its ``x`` is downwind and the engine hands it ``-precone``, ``+prebend``); the shell frame of the
+    projector is positive downwind, so the oracle returns minus CCBlade's value.
     """
     rotor = BEMSolver(blade, precone=precone_deg).rotor
     if rotor.precurve is None or not np.any(rotor.precurve):
@@ -94,7 +98,7 @@ def _ccblade_cone(blade: BladeAero, precone_deg: float) -> np.ndarray:
     r = np.concatenate(([rotor.Rhub], rotor.r, [rotor.Rtip]))
     curve = np.concatenate(([0.0], precurve, [rotor.precurveTip]))
     cone = _bem.definecurvature(r, curve, np.zeros_like(r), rotor.precone)[3]
-    return np.asarray(cone)[1:-1]
+    return -np.asarray(cone)[1:-1]
 
 
 def _projector(blade: BladeAero, precone_deg: float):

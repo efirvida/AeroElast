@@ -51,8 +51,11 @@ def make(blade, curve_sign=0.0, sweep_sign=0.0, notip=False):
     r_nd = (blade.r - blade.r[0]) / (blade.r[-1] - blade.r[0])
     nd_tip = max(0.99, r_nd[-2:].mean())
     if curve_sign:
-        rot.precurve = curve_sign * crv.copy()
-        rot.precurveTip = curve_sign * crv[-1]
+        # ``curve_sign`` keeps its pre-T45 meaning: the precurve CCBlade received NEXT TO the deck-sign precone (``-1`` = ``-BlCrvAC``, the
+        # physical, upwind-consistent deck prebend; ``+1`` = the mirrored prebend).  The engine now hands CCBlade the opposite precone / tilt
+        # (its own frame, x downwind), so the same physical geometry needs the opposite precurve: ``-curve_sign * BlCrvAC``.
+        rot.precurve = -curve_sign * crv.copy()
+        rot.precurveTip = -curve_sign * crv[-1]
         rot.precurve[-1] = np.interp(nd_tip, r_nd, rot.precurve)
         rot.rotorR = rot.Rtip * np.cos(rot.precone) + rot.precurveTip * np.sin(rot.precone)
     if sweep_sign:

@@ -134,7 +134,7 @@ the solid and a preCICE configuration without the data, or preCICE fails at init
 **Deformed out-of-plane axis** (``bem.deformed_precurve``, default ``false``, opt-in; S7 of
 ``odd/tasks/l5-two-way.md``).  With the key on, each strip's prebend is the reference prebend plus the strip-mean
 displacement along the downwind load normal (flap, positive downwind), which the engine passes to CCBlade as
-``precurve = -prebend`` (:meth:`BEMFSIParticipant._compute_deformed_prebend`: derivation, sign and why the axial
+``precurve = +prebend`` (its frame has ``x`` downwind; :meth:`BEMFSIParticipant._compute_deformed_prebend`: derivation, sign and why the axial
 shortening in ``r_def`` is not counted twice).  It is independent of ``deformed_radius`` / ``deformed_twist`` and
 does not feed the edge (sweep) displacement.  Default false leaves every result of the participant bit-identical.
 
@@ -1138,13 +1138,15 @@ class BEMFSIParticipant:
         **What is fed.**  ``prebend_k = prebend_k^ref + mean_i(u_i . n)`` over the strip's nodes, with ``n`` the
         load-frame downwind axis (``_normal_dir``): the flap displacement, positive downwind, in the same frame
         and sign as the windIO ``reference_axis.x`` / AeroDyn ``BlCrvAC`` prebend (negative upwind).  The engine
-        passes ``precurve = -prebend`` to CCBlade (``engine.BEMSolver``).  The edge component (along the chord)
+        passes ``precurve = +prebend`` to CCBlade (``engine.BEMSolver``: CCBlade's ``x`` is downwind, so the shell's
+        sign is its own).  The edge component (along the chord)
         is **not** fed (the sign of the sweep channel is unresolved, ``odd/tasks/l5-two-way.md`` L4) and neither
         is the axial component, which belongs to ``r_def``.  An empty strip keeps its reference prebend.
 
         **No double counting of the axial shortening.**  CCBlade's ``(r, precurve)`` are the two blade-frame
         coordinates of the axis point (along the coned span, and normal to it; ``x_az = -r sin(precone) +
-        precurve cos(precone)``, ``z_az = r cos(precone) + precurve sin(precone)``).  A material point of the
+        precurve cos(precone)``, ``z_az = r cos(precone) + precurve sin(precone)``, with CCBlade's own ``precone`` =
+        ``-bem.precone``).  A material point of the
         reference axis at ``(z_k, y_k)`` (``y_k`` the prebend) sits after the deformation at
 
         .. math::
@@ -1414,7 +1416,7 @@ class BEMFSIParticipant:
         twist_def : ndarray, shape (n_strips,)
             Deformed aerodynamic twist [rad].
         prebend : ndarray, shape (n_strips,), optional
-            Per-strip prebend [m] handed to CCBlade as ``precurve = -prebend`` (engine).  ``None``
+            Per-strip prebend [m] handed to CCBlade as ``precurve = +prebend`` (engine; CCBlade's frame, ``x`` downwind).  ``None``
             (default) keeps each station's reference prebend, the behaviour before ``deformed_precurve``.
 
         Returns

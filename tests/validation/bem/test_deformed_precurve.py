@@ -5,12 +5,13 @@ In two-way the participant fed CCBlade ``(r_def, twist_def)`` and kept the refer
 precurve that AeroDyn uses (``BlCrvAC``) were missing: at rated that channel is -134 % of the flexible-minus-rigid
 torque delta (``odd/tasks/l5-two-way.md`` L4).  With ``deformed_precurve: true`` each strip's prebend becomes
 ``prebend_k + mean(u . n)`` over the strip's nodes (``n`` = the load-frame downwind axis), which the engine hands to
-CCBlade as ``precurve = -prebend``.  Edge/sweep is not fed (sign unresolved, L4).
+CCBlade as ``precurve = +prebend`` (CCBlade's ``x`` is downwind; L5 T45).  Edge/sweep is not fed (sign unresolved, L4).
 
 Physical anchor (the mesh-free stub below, the real IEA 15 MW AeroDyn blade at the rated point, tilt -6 / precone -4):
 a **rigid coning** of the blade by ``beta`` about its root, delivered as the displacement field a linear structural
-solve would return, must reproduce the rigid BEM with the precone increased by ``beta`` (CCBlade: positive precone
-carries the blade downwind, ``x_az = -r sin(precone) + precurve cos(precone)``).  The fed pair ``(r_def, precurve)`` is
+solve would return, must reproduce the rigid BEM with the precone increased by ``beta`` (deck sign: a larger precone
+carries the blade downwind; the engine hands CCBlade ``-precone``, whose ``x_az = -r sin(precone) + precurve
+cos(precone)`` then moves downwind too).  The fed pair ``(r_def, precurve)`` is
 the deformed point of the axis in the blade frame, so the equality is exact up to the terms the first-order field and
 the pivot cannot carry:
 
@@ -162,8 +163,8 @@ def test_key_off_or_absent_is_the_head_path_bit_for_bit():
         for name in ("Np", "Tp", "thrust", "torque", "power"):
             np.testing.assert_array_equal(getattr(got, name), getattr(ref, name))
         assert p._compute_deformed_prebend(u) is None
-        np.testing.assert_array_equal(solver.rotor.precurve[:-1], -np.asarray(p._blade_aero.prebend)[:-1])
-        assert solver.rotor.precurveTip == -p._blade_aero.prebend[-1]
+        np.testing.assert_array_equal(solver.rotor.precurve[:-1], np.asarray(p._blade_aero.prebend)[:-1])
+        assert solver.rotor.precurveTip == p._blade_aero.prebend[-1]
 
 
 def test_key_on_feeds_prebend_plus_downwind_displacement_and_nothing_else():
@@ -177,11 +178,11 @@ def test_key_on_feeds_prebend_plus_downwind_displacement_and_nothing_else():
     np.testing.assert_allclose(pre, np.asarray(p._blade_aero.prebend) + u[:n, 1], rtol=0, atol=1e-12)
     r_def, twist_def = p._compute_deformed_geometry(u)
     solver, _ = p._rebuild_bem_solver(r_def, twist_def, prebend=pre)
-    # CCBlade: precurve = -prebend (CCBlade re-interpolates the tip entry; the tip value is precurveTip)
-    np.testing.assert_allclose(solver.rotor.precurve[:-1], -pre[:-1], rtol=0, atol=1e-12)
-    assert solver.rotor.precurveTip == pytest.approx(-pre[-1], abs=1e-12)
-    # downwind flap moves the tip downwind = less upwind precurve (CCBlade precurve is positive upwind)
-    assert solver.rotor.precurveTip < -np.asarray(p._blade_aero.prebend)[-1]
+    # CCBlade: precurve = +prebend (CCBlade re-interpolates the tip entry; the tip value is precurveTip)
+    np.testing.assert_allclose(solver.rotor.precurve[:-1], pre[:-1], rtol=0, atol=1e-12)
+    assert solver.rotor.precurveTip == pytest.approx(pre[-1], abs=1e-12)
+    # downwind flap moves the tip downwind = more positive precurve (CCBlade's x, and its precurve, are positive downwind)
+    assert solver.rotor.precurveTip > np.asarray(p._blade_aero.prebend)[-1]
 
 
 def test_empty_strip_keeps_its_reference_prebend():

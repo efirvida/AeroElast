@@ -1931,7 +1931,7 @@ modelado del borde de fuga en `BladeMesh`.
 Clave opt-in del bloque `bem` (junto a `deformed_twist` / `deformed_radius`; `BEMConfig`, por defecto `false`). Con `true`, el
 precurve que recibe CCBlade por franja es el prebend de referencia más el desplazamiento medio de la franja a lo largo de la normal
 de carga hacia sotavento (flap, + sotavento): `precurve = -(prebend + u·n)` (`BEMFSIParticipant._compute_deformed_prebend`,
-`_rebuild_bem_solver(..., prebend=)`). No se alimenta el borde (sweep: signo sin arbitrar, `odd/tasks/l5-two-way.md` L4) ni
+`_rebuild_bem_solver(..., prebend=)`). **Corrección de signo (T45, 2026-12-14)**: eso era lo que el motor entregaba a CCBlade hasta T44 (junto con `precone` y `tilt` en el signo del deck, es decir, la imagen especular de la máquina; `logs/l5_twoway/t42/README.md`). Desde T45 `BEMSolver` convierte en un único punto y entrega `precurve = +(prebend + u·n)`, `precone_CCBlade = -bem.precone`, `tilt_CCBlade = -bem.tilt` (CCBlade tiene `x` hacia sotavento; `docs/formulations/teoria_formulacion_fsi_rotor.md` 2.6). La geometría física, las medias azimutales y los números de esta sección no cambian (invariantes a 3e-16); sí cambia el signo de la carga por azimut y del barrido. El texto de arriba se conserva como estaba escrito. No se alimenta el borde (sweep: signo sin arbitrar, `odd/tasks/l5-two-way.md` L4) ni
 el axial. **Sin doble conteo**: `(r_def, precurve)` son las dos coordenadas del punto deformado del eje en el marco de la pala;
 el acortamiento axial de segundo orden vive solo en `r_def`, el precurve es una coordenada transversal y no se corrige por él.
 Con la clave apagada el camino es el de antes (verificado bit a bit contra HEAD, `logs/l5_twoway/t7/bitidentity_key_off.json`).

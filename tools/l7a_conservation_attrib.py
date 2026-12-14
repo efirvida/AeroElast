@@ -56,7 +56,9 @@ def main(out):
         "first_strip": {"BladeAero_r0": float(ba.r[0]), "CCBlade_r0": float(rot.r[0]), "Rhub": float(rot.Rhub),
                        "projector_width_dr0": float(hi[0] - lo[0]), "ccblade_trapezoid_weight_station0": float(w_cc),
                        "36az_mean_Np0_dr0_N": float(m36[4]), "36az_mean_Tp0_dr0_r0_Nm": float(m36[5])},
-        "nSector": int(rot.nSector), "precone_rad": float(rot.precone),
+        "nSector": int(rot.nSector),
+        # deck sign (negative = upwind) as before T45; CCBlade's own precone / cone are positive upwind, the opposite (reporting only)
+        "precone_rad": -float(rot.precone),
         "T_evaluate_per_blade": res0.thrust / B, "Q_evaluate_per_blade": res0.torque / B,
         "ccblade_rule_nSector_mean": {"T": m8[0], "Q": m8[1]}, "ccblade_rule_36az_mean": {"T": m36[0], "Q": m36[1]},
         "projector_rule_nSector_mean": {"T": m8[2], "Q": m8[3]}, "projector_rule_36az_mean": {"T": m36[2], "Q": m36[3]},
@@ -77,9 +79,9 @@ def main(out):
         "trapezoid Np dr (CCBlade stations)": trap(Npf, rfull),
         "trapezoid Np ds": trap(Npf, sarc),
         "trapezoid Np cos(cone) ds (= CCBlade T)": trap(Npf * np.cos(cone), sarc),
-        "cone_deg precone / load-weighted mean": [float(np.degrees(rot.precone)),
-                                                    float(np.degrees(np.sum(Npf * cone) / np.sum(Npf)))],
-        "cone_deg min..max over stations": [float(np.degrees(cone[1:-1].min())), float(np.degrees(cone[1:-1].max()))],
+        "cone_deg precone / load-weighted mean": [-float(np.degrees(rot.precone)),
+                                                    -float(np.degrees(np.sum(Npf * cone) / np.sum(Npf)))],
+        "cone_deg min..max over stations": [-float(np.degrees(cone[1:-1].max())), -float(np.degrees(cone[1:-1].min()))],
         "ds/dr min..max": [float((np.diff(sarc) / np.diff(rfull)).min()), float((np.diff(sarc) / np.diff(rfull)).max())],
         "load-weighted cos(cone)": float(np.sum(Npf * np.cos(cone)) / np.sum(Npf)),
     }

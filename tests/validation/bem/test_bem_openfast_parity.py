@@ -579,8 +579,11 @@ def aerodyn_v01_fine() -> list:
 def test_prebend_outboard_alpha_matches_aerodyn(bem_v01_parity, aerodyn_v01_fine, case_index):
     """The BEM carries the deck prebend (BlCrvAC) like AeroDyn: outboard mean alpha offset <= 0.07 deg.
 
-    Independent confirmation of the precurve sign (``precurve = -prebend``): a wrong sign or a
-    straight blade moves the pitched outboard alpha by 0.11 deg or more.
+    Independent confirmation of the prebend sign relative to the precone (CCBlade gets ``precurve = +prebend``
+    together with ``-precone`` since L5 T45; before, ``-prebend`` with the deck-sign precone, the x-mirror of
+    the same blade): a wrong relative sign or a straight blade moves the pitched outboard alpha by 0.11 deg or
+    more.  The azimuth mean is mirror-invariant, so this test cannot tell the two frames apart; the frame itself
+    is pinned by ``tests/bem/test_ccblade_frame_handoff.py``.
     """
     case = V01_CASES[case_index]
     ref = aerodyn_v01_fine[case_index]

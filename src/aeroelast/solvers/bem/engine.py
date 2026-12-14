@@ -217,9 +217,11 @@ class BEMSolver:
     mu : float
         Dynamic viscosity (kg/(m*s)).
     precone : float
-        Hub precone angle (deg).
+        Hub precone angle (deg), **deck convention** (OpenFAST ``PreCone``, the case YAML ``bem.precone``):
+        negative = blade tip upwind.  CCBlade's own frame has the opposite sign (see below).
     tilt : float
-        Nacelle tilt angle (deg).
+        Shaft tilt angle (deg), **deck convention** (OpenFAST ``ShftTilt``, ``bem.tilt``): negative = rotor
+        up for an upwind machine.  CCBlade's own sign is the opposite.
     yaw : float
         Nacelle yaw misalignment angle (deg).  Positive rotates the rotor
         clockwise when viewed from above (i.e. wind comes from the left).
@@ -232,9 +234,7 @@ class BEMSolver:
         negative = upwind: the windIO ``reference_axis.x`` and AeroDyn ``BlCrvAC``
         convention) to CCBlade as ``precurve``.  Default ``True``; it has no effect
         on a blade with zero prebend.  ``False`` runs the blade straight (sensitivity).
-        CCBlade's ``precurve`` is positive upwind for negative precone
-        (``x_az = -r sin(precone) + precurve cos(precone)``), hence
-        ``precurve = -prebend``.  The AeroDyn cant-twist term
+        The AeroDyn cant-twist term
         ``pitch*(1/cos(cant) - 1)`` is NOT modelled (not in the AeroDyn theory
         manual; residual in odd/tasks/l4-bem-rigid-closure.md L8).
     polar_interp : {"spline", "linear", "smoothed"}
@@ -243,6 +243,26 @@ class BEMSolver:
         ``"linear"`` return the table exactly at its nodes; ``"smoothed"`` is CCBlade's
         stock smoothing spline (``s=0.1`` on Cl), kept as an option.  On the IEA 15 MW deck
         ``spline`` and ``linear`` agree with each other to 0.001 in thrust/torque error.
+
+    Frame hand-off (L5 T42 / T45)
+    -----------------------------
+    Every input keeps its documented deck convention (``precone`` / ``tilt`` negative = upwind, ``prebend``
+    negative = upwind, as the decks, the windIO yaml and the case YAMLs write them).  CCBlade's own frame has
+    ``x`` downwind: ``x_az = -r sin(precone) + precurve cos(precone)`` (``bem.f90:187``), so there ``precone > 0``
+    and ``tilt > 0`` mean tip upwind / rotor up (``bem.f90:252``) and ``precurve > 0`` means downwind.  This
+    constructor is the single place where the two meet; it hands CCBlade
+
+    ``precone_ccblade = -precone``,  ``tilt_ccblade = -tilt``,  ``precurve_ccblade = +prebend``
+
+    so that the machine CCBlade runs is the machine of the deck (the IEA 15 MW tip sits at ``x_az = -12.43 m``,
+    upwind), not its x-mirror.  The old hand-off passed the deck values as they were and ran the mirror: the
+    azimuth means of thrust, torque and power and of every strip load are mirror-invariant (3e-16), but the
+    per-azimuth load at ``psi`` was the physical load at ``-psi`` (the ``sin(psi)`` part of the tilt 1P
+    reversed, 3 % of the local mean outboard) and the sweep term ``-Omega y sin(cone)`` had the wrong sign
+    (``logs/l5_twoway/t42/README.md``).  ``yaw`` is unchanged: the mirror leaves it where it is.  The structural
+    velocity offsets of :meth:`compute` are along the blade normal (``+Np``) and the sense of rotation (``+Tp``),
+    which both frames share, and need no sign change.  ``blade_aero.prebend`` is not modified, and
+    ``self.precurve`` is the array CCBlade holds (``= +prebend``), in CCBlade's frame.
     """
 
     def __init__(
@@ -276,14 +296,15 @@ class BEMSolver:
         chord = blade_aero.chord
         theta_deg = np.rad2deg(blade_aero.twist)
 
-        # Prebend: CCBlade precurve is positive upwind (see class docstring).
+        # Prebend: windIO / AeroDyn sign (negative upwind) is CCBlade's precurve as it is (x downwind there);
+        # see "Frame hand-off" in the class docstring.
         self.use_prebend = bool(use_prebend)
         self.polar_interp = polar_interp
         prebend = np.asarray(blade_aero.prebend, dtype=float)
         self.precurve: np.ndarray | None = None
         precurve_kw: dict = {}
         if self.use_prebend and prebend.size == r.size and np.any(np.abs(prebend) > 0.0):
-            self.precurve = -prebend
+            self.precurve = prebend.copy()
             precurve_kw = {"precurve": self.precurve, "precurveTip": float(self.precurve[-1])}
 
         self.rotor = CCBlade(
@@ -296,8 +317,8 @@ class BEMSolver:
             B=blade_aero.n_blades,
             rho=rho,
             mu=mu,
-            precone=precone,
-            tilt=tilt,
+            precone=-precone,  # deck sign (negative = upwind) -> CCBlade's own (positive = upwind)
+            tilt=-tilt,  # deck sign (negative = rotor up) -> CCBlade's own (positive = rotor up)
             yaw=yaw,
             hubHt=hub_height,
             shearExp=shear_exp,

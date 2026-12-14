@@ -112,7 +112,8 @@ def ccblade_chain(rotor, Np, Tp):
         "torque_arm_r_no_cone": trap(tpf * rf), "torque": trap(tpf * z_az),
         "flap_arm_r_no_cone": trap(npf * rf), "flap": trap(npf * z_az),
         "span_covered_path_m": float(s[-1]), "span_covered_dr_m": float(rotor.Rtip - rotor.Rhub),
-        "cone_deg_range": [float(np.rad2deg(cone[1:-1].min())), float(np.rad2deg(cone[1:-1].max()))],
+        # deck sign (positive toward the downwind normal, as reported before T45); CCBlade's own cone is positive upwind, the opposite
+        "cone_deg_range": [float(-np.rad2deg(cone[1:-1].max())), float(-np.rad2deg(cone[1:-1].min()))],
         "mean_cos_cone_np_weighted": float(trap(npf * np.cos(cone)) / trap(npf)),
     }
     t, _y, _z, q, m = ccblade_integral(rotor, Np, Tp)
@@ -282,7 +283,7 @@ def measure(p, az_deg):
             "arm_centroid_minus_station_r_m": (arm_cen - r).tolist(),
         },
         "ccblade_precone": {
-            "precone_deg": float(np.rad2deg(rotor.precone)),
+            "precone_deg": -float(np.rad2deg(rotor.precone)),  # deck sign (negative = upwind); CCBlade's own is the opposite since T45
             "cos_precone": cos_precone,
             "cos_precone_minus1_pct": 100.0 * (cos_precone - 1.0),
             "thrust_with_over_without_precone": float(T_cc / T0),

@@ -3,7 +3,7 @@
 PREPARED, NOT RUN. Step 4 (one-way, SLURM 11741547) is not closed, so this case claims no numbers
 (strict order, odd/tasks/thesis-validation-plan.md). Spec: plan S2, S3 (5 % ceiling, every number an independent reference).
 
-Operating point: 10.59 m/s uniform (no shear), 7.56 rpm fixed, pitch 0, tilt -6, precone -4 (deck values), tower off, wake off,
+Operating point: 10.59 m/s uniform (no shear), 7.56 rpm fixed, pitch 0, tilt -6, precone -4 (deck values: negative = upwind, as written in the YAML; the BEM engine converts them to CCBlade's own frame at its hand-off, `docs/formulations/teoria_formulacion_fsi_rotor.md` 2.6), tower off, wake off,
 gravity off, air 1.225 kg/m3. Mesh: gmsh chord-scaled N20, AR 1, mid skin (reference mesh; same as cases/l5_oneway_rated).
 
 ## Files

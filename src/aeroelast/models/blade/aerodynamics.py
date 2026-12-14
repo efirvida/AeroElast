@@ -104,9 +104,11 @@ class AeroStation:
     pitch_axis : float
         Chordwise pitch-axis position (fraction of chord).
     prebend : float
-        Reference-axis prebend offset in metres.
+        Reference-axis prebend offset in metres, windIO ``reference_axis.x`` / AeroDyn ``BlCrvAC`` sign:
+        negative = upwind.  ``BEMSolver`` hands it to CCBlade as ``precurve`` unchanged (CCBlade's ``x`` is
+        downwind), together with the precone / tilt converted to CCBlade's own frame (L5 T45).
     sweep : float
-        Reference-axis sweep offset in metres.
+        Reference-axis sweep offset in metres.  Not passed to CCBlade by the engine (no presweep channel).
     airfoil : AirfoilAero
         Reference airfoil for this station.
     """

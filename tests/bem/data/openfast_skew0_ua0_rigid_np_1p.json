@@ -1,0 +1,44 @@
+{
+ "provenance": {
+  "what": "AeroDyn node normal force AB1N###Fx 1P harmonic, x = a0 + A cos(psi - phi) with psi = the OpenFAST Azimuth column, of an OpenFAST rigid-structure twin of the T31 r0 deck (BeamDyn x1e3, null geometry), rated 10.59 m/s, 7.56 rpm, tilt -6 / precone -4, shear 0, Skew_Mod 0 and UA_Mod 0 (quasi-steady, no skewed-wake correction), last whole revolution ending 60 s (794 samples)",
+  "copied_from": "logs/l5_twoway/t42/adload_A8_skew0_ua0.json (rows[].AD and rows[].phi_AD_minus_phys), README section 7 A8, odd/tasks/l5-two-way.md L124",
+  "produced_by": "scripts/aeroenv.sh python tools/l5tw_t42_frame_checks.py adload --run $SCRATCH/tmp/t42-of/skew0ua0/run.out --state rigid --tag A8_skew0_ua0 (OpenFAST v5.0.0 via logs/l5_twoway/t42/t42_of_twin.sh)",
+  "tree": "HEAD a5922e58 (the CCBlade side of that file was the PRE-fix engine in two frames; only the AeroDyn numbers are used here)",
+  "agreement_measured_by_T42": "AeroDyn vs CCBlade in its physical frame (rigid state, the L5 windIO blade): phase 0.18-0.63 deg, 1P amplitude 0.14-0.17 % of A, mean 0.4-0.6 %; the pre-fix frame was 88-97 deg away"
+ },
+ "rows": [
+  {
+   "rR": 0.5,
+   "ad_node": 25,
+   "ad_r_m": 61.276088908883025,
+   "ccblade_r_m_at_T42": 61.27612244897959,
+   "mean_N_per_m": 7495.772790992783,
+   "A_N_per_m": 151.37105880597144,
+   "phi_deg": 46.69873285101469,
+   "T42_phi_AD_minus_physical_deg": -0.6285150053645339,
+   "T42_phi_AD_minus_prefix_deg": 94.02598070739384
+  },
+  {
+   "rR": 0.74,
+   "ad_node": 37,
+   "ad_r_m": 89.92913336332452,
+   "ccblade_r_m_at_T42": 89.92918367346938,
+   "mean_N_per_m": 11085.775834479655,
+   "A_N_per_m": 235.52748933814743,
+   "phi_deg": 43.980009072458465,
+   "T42_phi_AD_minus_physical_deg": -0.1833105387975138,
+   "T42_phi_AD_minus_prefix_deg": 88.14332868371434
+  },
+  {
+   "rR": 0.9,
+   "ad_node": 45,
+   "ad_r_m": 109.0311629996189,
+   "ccblade_r_m_at_T42": 109.0312244897959,
+   "mean_N_per_m": 12182.431157130279,
+   "A_N_per_m": 249.74756238183295,
+   "phi_deg": 48.352572046068204,
+   "T42_phi_AD_minus_physical_deg": -0.15310054266598172,
+   "T42_phi_AD_minus_prefix_deg": 96.85824463480236
+  }
+ ]
+}

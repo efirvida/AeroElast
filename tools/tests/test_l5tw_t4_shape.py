@@ -1,7 +1,7 @@
 """L5 two-way T4 / S4: composition and interpolation helpers of ``tools/l5tw_t4_shape.py``.
 
 The sign contract under test: a downwind-positive flap deflection ADDS to the windIO prebend (negative = upwind), the CCBlade
-``precurve`` is ``-prebend``, so a downwind deflection makes ``precurve`` more negative; ``BlCrvAng`` follows the slope.
+``precurve`` is ``+prebend`` (CCBlade's frame has x downwind; ``-prebend`` before T45), so a downwind deflection makes ``precurve`` more positive; ``BlCrvAng`` follows the slope.
 """
 
 import sys
@@ -25,11 +25,11 @@ def test_compose_rejects_shape_mismatch():
         S.compose_shape(np.zeros(3), np.zeros(4))
 
 
-def test_ccblade_precurve_is_minus_prebend_and_zero_deflection_is_identity():
+def test_ccblade_precurve_is_plus_prebend_and_zero_deflection_is_identity():
     prebend = np.array([0.0, -1.0, -4.0])
-    np.testing.assert_allclose(S.to_ccblade_precurve(S.compose_shape(prebend, 0 * prebend)), [0.0, 1.0, 4.0])
-    # +2 m downwind at the tip: the deformed precurve is 4 - 2 = 2 (less upwind), i.e. precurve - flap
-    np.testing.assert_allclose(S.to_ccblade_precurve(S.compose_shape(prebend, np.array([0, 0, 2.0]))), [0.0, 1.0, 2.0])
+    np.testing.assert_allclose(S.to_ccblade_precurve(S.compose_shape(prebend, 0 * prebend)), [0.0, -1.0, -4.0])
+    # +2 m downwind at the tip: the deformed precurve is -4 + 2 = -2 (less upwind), i.e. precurve + flap
+    np.testing.assert_allclose(S.to_ccblade_precurve(S.compose_shape(prebend, np.array([0, 0, 2.0]))), [0.0, -1.0, -2.0])
 
 
 def test_arc_to_z_straight_and_curved_polyline():

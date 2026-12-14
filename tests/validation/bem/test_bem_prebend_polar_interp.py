@@ -9,9 +9,12 @@ Two rules, each tested through the public ``BEMSolver`` interface:
   (``AeroStation.prebend``, negative = upwind, the windIO ``reference_axis.x``
   and AeroDyn ``BlCrvAC`` convention) is passed to CCBlade as ``precurve``
   by default, with ``use_prebend=False`` as the straight-blade switch.  CCBlade's
-  ``precurve`` is positive upwind for negative precone (``x_az = -r sin(precone) +
-  precurve cos(precone)``, ``ccblade/src/*.f90`` ``defineCurvature``), so
-  ``precurve = -prebend``.  The independent confirmation against AeroDyn is
+  frame has ``x`` downwind (``x_az = -r sin(precone) + precurve cos(precone)``,
+  ``ccblade/src/*.f90`` ``defineCurvature``), so ``precurve > 0`` is downwind and
+  ``precurve = +prebend`` (L5 T45: the engine used to hand ``-prebend`` together with the
+  deck-sign precone / tilt, which ran the x-mirror of the machine; it now converts all
+  three at its one hand-off, ``tests/bem/test_ccblade_frame_handoff.py``).  The independent
+  confirmation against AeroDyn is
   ``test_bem_openfast_parity.py::test_prebend_outboard_alpha_matches_aerodyn``.
 """
 
@@ -114,12 +117,12 @@ def test_solution_cl_is_the_table_value_at_the_solved_alpha():
 # ---------------------------------------------------------------- prebend
 
 
-def test_prebend_is_passed_to_ccblade_as_precurve_with_flipped_sign():
-    blade = _blade(prebend_tip=-4.0)  # upwind
+def test_prebend_is_passed_to_ccblade_as_precurve_in_its_own_frame():
+    blade = _blade(prebend_tip=-4.0)  # upwind (negative), CCBlade's x is downwind: precurve = +prebend
     solver = _solver(blade)
-    np.testing.assert_allclose(solver.precurve, -blade.prebend)
-    assert solver.precurve[-1] == pytest.approx(4.0)
-    assert solver.rotor.precurveTip == pytest.approx(4.0)
+    np.testing.assert_allclose(solver.precurve, blade.prebend)
+    assert solver.precurve[-1] == pytest.approx(-4.0)
+    assert solver.rotor.precurveTip == pytest.approx(-4.0)
 
 
 def test_prebend_changes_outboard_inflow_and_loads():
@@ -154,5 +157,5 @@ def test_official_yaml_blade_carries_prebend_into_the_solver():
     blade = load_blade_aero(str(IEA_YAML))
     assert blade.prebend[-1] == pytest.approx(-4.0)
     solver = BEMSolver(blade)
-    assert solver.rotor.precurveTip == pytest.approx(4.0)
+    assert solver.rotor.precurveTip == pytest.approx(-4.0)
     assert BEMSolver(blade, use_prebend=False).rotor.precurveTip == 0.0
