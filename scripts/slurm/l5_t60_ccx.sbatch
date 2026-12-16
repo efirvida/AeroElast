@@ -25,4 +25,7 @@ if [ -z "${REUSE:-}" ] && [ "$C" -lt 12 ]; then echo "only $C CPUs on the batch 
 WORK=${WORK:-$SCRATCH/tmp/l5_t60/ccx_${TAG}_${SLURM_JOB_ID:-login$$}}
 echo "job ${SLURM_JOB_ID:-login} ccx T60 TAG=$TAG N=$N workdir $WORK snapshot $SNAP tree $(git rev-parse --short HEAD) start $(date -Is)"
 scripts/aeroenv.sh python -u tools/l5tw_t60_ccx.py run --tag "$TAG" --chord-divisions "$N" --base-case "$BASE" --snap "$SNAP" --workdir "$WORK" --threads "$C" ${REUSE:+--reuse} ${FLOOR:+--web-floor $FLOOR} 2>&1 | grep --line-buffered -v "^\s*$" | grep --line-buffered -v -i "$FILT"
+# the exit status is the Python stage's (PIPESTATUS[0]), not the filter greps' (grep exits 1 when it keeps no line): a crashed stage must not leave the job COMPLETED 0:0
+rc=${PIPESTATUS[0]}
 echo "end $(date -Is)"
+exit "$rc"

@@ -17,4 +17,7 @@ FILT='openib\|mlx5\|cables\|subnet\|Local \|^---\|not what you wanted\|ignored f
 echo "job ${SLURM_JOB_ID:-login} kg T56 snapshot $SNAP start $(date -Is)"
 scripts/aeroenv.sh python -u tools/l5tw_t56_kg.py run --run $SCRATCH/l5_twoway/t51/n20_sv_tight60_kgu_false-11786724 --like logs/l5_twoway/t51/means.npz --snap "$SNAP" \
   --t40-dat $SCRATCH/tmp/l5_t40/ccx_n20/t40.dat ${F1ONLY:+--f1-only} ${SCANONLY:+--scan-only --scales $SCANONLY} 2>&1 | grep --line-buffered -v "^\s*$" | grep --line-buffered -v -i "$FILT"
+# the exit status is the Python stage's (PIPESTATUS[0]), not the filter greps' (grep exits 1 when it keeps no line): a crashed stage must not leave the job COMPLETED 0:0
+rc=${PIPESTATUS[0]}
 echo "end $(date -Is)"
+exit "$rc"

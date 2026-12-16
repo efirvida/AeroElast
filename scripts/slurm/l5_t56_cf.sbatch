@@ -23,4 +23,7 @@ else
 fi
 scripts/aeroenv.sh python -u tools/l5tw_t56_cf.py "${ARGS[@]}" 2>&1 \
   | grep --line-buffered -v "^\s*$" | grep --line-buffered -v -i "$FILT"
+# the exit status is the Python stage's (PIPESTATUS[0]), not the filter greps' (grep exits 1 when it keeps no line): a crashed stage must not leave the job COMPLETED 0:0
+rc=${PIPESTATUS[0]}
 echo "end $(date -Is)"
+exit "$rc"

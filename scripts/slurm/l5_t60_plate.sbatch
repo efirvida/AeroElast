@@ -21,4 +21,7 @@ echo "job ${SLURM_JOB_ID:-login} plate T60 snapshot $SNAP tree $(git rev-parse -
 mkdir -p logs/l5_twoway/t60/plate
 { scripts/aeroenv.sh python -u tools/l5tw_t60_plate.py spec --modes logs/l5_twoway/t60/modes/modes_n20.json --out logs/l5_twoway/t60/plate/spec.json \
   && scripts/aeroenv.sh python -u tools/l5tw_t60_plate.py run --spec logs/l5_twoway/t60/plate/spec.json --out logs/l5_twoway/t60/plate/plate${LOAD:+_$LOAD}.json --ccx-bin "$CCX" --threads 4 ${LOAD:+--load $LOAD} ${LEVELS:+--levels $LEVELS}; } 2>&1 | grep --line-buffered -v "^\s*$" | grep --line-buffered -v -i "$FILT"
+# the exit status is the Python stage's (PIPESTATUS[0]), not the filter greps' (grep exits 1 when it keeps no line): a crashed stage must not leave the job COMPLETED 0:0
+rc=${PIPESTATUS[0]}
 echo "end $(date -Is)"
+exit "$rc"

@@ -20,4 +20,7 @@ FILT='openib\|mlx5\|cables\|subnet\|Local \|^---\|not what you wanted\|ignored f
 echo "job ${SLURM_JOB_ID:-login} modes T60 TAG=$TAG N=$N snapshot $SNAP tree $(git rev-parse --short HEAD) start $(date -Is)"
 echo "env overrides that reach the mesher: [$(env | grep -E '^(V2_BLADE|GMSH|MESH)' | tr '\n' ' ')]"
 scripts/aeroenv.sh python -u tools/l5tw_t60_modes.py ${STAGE:-run} --tag "$TAG" --chord-divisions "$N" --base-case "$BASE" --snap "$SNAP" ${Q2A:+--q2a} ${FLOOR:+--web-floor $FLOOR} 2>&1 | grep --line-buffered -v "^\s*$" | grep --line-buffered -v -i "$FILT"
+# the exit status is the Python stage's (PIPESTATUS[0]), not the filter greps' (grep exits 1 when it keeps no line): a crashed stage must not leave the job COMPLETED 0:0
+rc=${PIPESTATUS[0]}
 echo "end $(date -Is)"
+exit "$rc"
