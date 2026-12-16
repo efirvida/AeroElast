@@ -539,6 +539,10 @@ class BEMConfig:
     # 2026-12-15, l5-two-way S7); independent of ``deformed_precurve`` and of the other feedback keys, so a case that feeds no
     # deformation to the BEM (one-way) sets it false.  False hands CCBlade no presweep at all, the path before the default.
     deformed_presweep: bool = True
+    # L5 T58 (S5 S11): the strip load normal follows the DEFORMED flap-plane axis the BEM was given (CCBlade's cone of the deformed
+    # path), not the reference blade's; only the direction of ``Np`` changes, the projector is not rebuilt.  Opt-in; needs
+    # ``deformed_precurve: true`` (``ValueError`` otherwise).  False is the reference direction, bit-identical to before the key.
+    deformed_load_direction: bool = False
     include_pitching_moment: bool = True
 
 

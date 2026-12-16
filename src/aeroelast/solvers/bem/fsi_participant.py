@@ -149,6 +149,13 @@ that feeds no deformation to the BEM (a one-way case) sets it ``false``.  ``fals
 every result is bit-identical to the participant before the key existed.  The official blade's reference sweep is identically zero,
 so with no displacement (a rigid step) the default changes nothing.
 
+**Deformed load direction** (``bem.deformed_load_direction``, default ``false``, opt-in; T58 / S5 S11 of ``odd/tasks/l5-two-way.md``).
+The BEM computes ``Np`` normal to the deformed blade it is given, but the projector applies it on the normal of the REFERENCE blade.
+With the key on, the strip load normal ``cos(a_k) n0 - sin(a_k) span`` takes ``a_k`` of the deformed axis
+(:meth:`BEMFSIParticipant._compute_deformed_load_cone`: the angle, its frame, how it composes with the precone and the reference prebend,
+flap plane only).  Only the direction changes; the projector is not rebuilt (see ``_compute_forces``).  Needs ``deformed_precurve: true``
+(``ValueError`` at construction otherwise).  Default false leaves every result of the participant bit-identical.
+
 Elastic twist extraction
 ------------------------
 The local aerodynamic twist at strip *k* on the deformed blade is:
@@ -281,7 +288,7 @@ from aeroelast.models.blade.aerodynamics import (
     load_blade_aero,
 )
 from aeroelast.solvers.bem.engine import BEMResult, BEMSolver
-from aeroelast.solvers.bem.force_projection import ForceProjector, mesh_corner_edges
+from aeroelast.solvers.bem.force_projection import ForceProjector, ccblade_prebend_cone, mesh_corner_edges
 from aeroelast.solvers.bem.section_contour import (
     ring_section_rotation,
     ring_tributary_lengths,
@@ -423,6 +430,22 @@ def _check_theta_source(omega_mesh: str | None, omega_initial: float) -> None:
         )
 
 
+def follower_load_direction_enabled(bem_config: dict) -> bool:
+    """``bem.deformed_load_direction`` (default ``false``): the strip load normal follows the deformed axis.
+
+    The load can follow only an axis the BEM was given, so the key needs ``bem.deformed_precurve: true``; without it ``ValueError``
+    (a silent no-op would let a case believe it applies follower loads).
+    """
+    if not bool(bem_config.get("deformed_load_direction", False)):
+        return False
+    if not bool(bem_config.get("deformed_precurve", False)):
+        raise ValueError(
+            "bem.deformed_load_direction: true needs bem.deformed_precurve: true -- the load direction follows the deformed "
+            "out-of-plane axis the BEM is given, and without that channel the BEM sees the reference axis"
+        )
+    return True
+
+
 def _parse_rotation_axis(bem_config: dict) -> np.ndarray:
     """Read ``rotation_axis`` (default +Y, the solid's ``rotor.rotation_axis``)."""
     axis = np.asarray(bem_config.get("rotation_axis", [0.0, 1.0, 0.0]), dtype=float).reshape(3)
@@ -549,6 +572,7 @@ class BEMFSIParticipant:
         self._mesh = mesh
         self._blade_aero = blade_aero
         self._bem_cfg = bem_config
+        follower_load_direction_enabled(bem_config)  # T58: refuse the key without the deformed precurve at construction
         if self._twist_feedback_scale() != 1.0:
             logger.warning(
                 "bem.twist_feedback_scale = %g: the elastic twist fed to the BEM is scaled (diagnostic, T19); "
@@ -1260,6 +1284,39 @@ class BEMFSIParticipant:
                 presweep[k] += float(displacements[idx].mean(axis=0) @ e_te)
         return presweep
 
+    def _compute_deformed_load_cone(self, deformed_aero: BladeAero) -> np.ndarray | None:
+        r"""Per-strip prebend cone angle of the DEFORMED axis [rad] the load normal follows, or ``None`` (key off).
+
+        ``None`` unless ``bem.deformed_load_direction`` is true (default false): the projector then keeps the reference angle it
+        was built with and every result is bit-identical to the participant before the key existed (T58).
+
+        **Which angle.**  ``a_k^def = ccblade_prebend_cone(r_def, prebend_def, R_hub, R_tip)[k]`` on the arrays of ``deformed_aero``
+        -- the very ``r``, ``precurve`` (= reference prebend + strip-mean ``u . n``), ``Rhub`` and ``Rtip`` the rebuilt BEM hands
+        CCBlade, whose ``defineCurvature`` builds its cone angle from them alone: the mean of the two adjacent secant angles
+        ``atan2(d prebend, d r)`` of the path ``[Rhub, r_1 .. r_n, Rtip]``, positive toward the downwind normal ``n0`` of the shell
+        (``test_deformed_load_direction.py`` pins it against CCBlade's own ``definecurvature`` on the deformed rotor).  So ``Np`` is
+        normal to the deformed blade as CCBlade computed it.
+
+        **Frame and composition.**  ``(r, precurve)`` are the two coordinates of the axis in the *coned* blade frame; the fixed
+        precone is a rotation of that frame and lives in the projector's ``span`` / ``n0`` (``bem.cone_structure``), not in the angle.
+        The angle REPLACES the reference ``a_k`` of :class:`ForceProjector` (the reference prebend slope is already inside the
+        deformed one, because the fed prebend is reference + displacement): nothing is added on top, nothing is counted twice.  With no
+        displacement it equals ``a_k`` (same function, same arrays).
+
+        **Flap plane only.**  ``presweep`` never enters CCBlade's cone (``y_az`` is not in ``defineCurvature``'s angle), so the
+        edge-plane slope of the deformed axis is not used; ``Tp`` stays on the rotor tangential.  (T52 H4d turned the in-plane force
+        by the edge slope as well and moved the applied Fy 1.3 % away from OpenFAST; the flap-plane rotation alone, H4e, matched
+        all three applied components within 0.63 %.)
+        """
+        if not follower_load_direction_enabled(self._bem_cfg):
+            return None
+        return ccblade_prebend_cone(
+            deformed_aero.r,
+            deformed_aero.prebend,
+            deformed_aero.hub_radius,
+            deformed_aero.tip_radius,
+        )
+
     def _resolve_twist_sense(self) -> float:
         r"""``-1`` when a positive section rotation about :math:`+\hat{e}_s` is nose-up.
 
@@ -1644,7 +1701,11 @@ class BEMFSIParticipant:
             rebuild_kwargs["prebend"] = prebend_def
         if presweep_def is not None:
             rebuild_kwargs["presweep"] = presweep_def
-        bem_solver, _ = self._rebuild_bem_solver(r_def, twist_def, **rebuild_kwargs)
+        bem_solver, deformed_aero = self._rebuild_bem_solver(r_def, twist_def, **rebuild_kwargs)
+        # T58 (bem.deformed_load_direction): the load direction, and only it, follows the deformed axis the BEM was just given.  The
+        # projector is NOT rebuilt (the comment above): ``project`` receives the per-strip angle and nothing else changes.  Key off: the
+        # one-argument call of before the key existed.
+        load_cone = self._compute_deformed_load_cone(deformed_aero)
 
         # _strip_node_indices is intentionally kept as the *reference* assignment and
         # is NOT updated from the deformed geometry.  Updating it would move the
@@ -1654,7 +1715,10 @@ class BEMFSIParticipant:
         # uses the reference projector as well.
 
         bem_result = bem_solver.compute(v_inf, omega, pitch, azimuth=azimuth, **bem_kwargs)
-        forces = self._projector.project(bem_result)
+        if load_cone is None:
+            forces = self._projector.project(bem_result)
+        else:
+            forces = self._projector.project(bem_result, prebend_cone=load_cone)
         return forces, bem_result
 
     # -----------------------------------------------------------------------

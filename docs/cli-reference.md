@@ -587,12 +587,22 @@ What the BEM participant takes from the structure each coupling step, one key pe
 | `deformed_radius` | `true` | strip radii follow the deformed nodes |
 | `deformed_precurve` | `false` | flap (out-of-plane) axis displacement as CCBlade `precurve` |
 | `deformed_presweep` | `true` | edge (in-plane) axis displacement toward the trailing edge as CCBlade `presweep` |
+| `deformed_load_direction` | `false` | the strip load normal `Np` follows the deformed flap-plane axis the BEM is given (follower loads); needs `deformed_precurve: true` |
 
 `deformed_presweep` defaults to `true` (user decision 2026-12-15; `odd/tasks/l5-two-way.md` S7, T50 / T51). It is independent of the
 other three keys, so a case that feeds **no** deformation to the BEM (a one-way case: `deformed_twist: false`, `deformed_radius: false`)
 must also set `deformed_presweep: false`, as it sets `structural_velocity: false`; otherwise the edge displacement of the shell reaches
 the BEM. `false` hands CCBlade no `presweep` argument at all (the path before the default). The reference sweep of the official
 IEA-15-240-RWT windIO v2 blade is identically zero, so with no displacement (a rigid run) the default changes nothing.
+
+`deformed_load_direction` (opt-in, `odd/tasks/l5-two-way.md` T58) changes only the **direction** the projector applies `Np` in. The BEM already
+computes `Np` normal to the deformed blade it receives, but the projector applies it on the normal of the reference blade,
+`cos(a_k) n0 - sin(a_k) span` with `a_k` the prebend part of CCBlade's cone angle of the *undeformed* axis. With the key on, `a_k` is replaced
+(not added to) by the same quantity evaluated on the deformed `r` / `precurve` the rebuilt BEM was handed, `ccblade_prebend_cone(r_def, prebend_def,
+Rhub, Rtip)`; the fixed precone stays in `span` / `n0` (the coned structure) and the reference prebend slope is already inside the deformed one, so
+nothing is counted twice. Flap plane only (CCBlade's cone is built from the flap-plane coordinates; `presweep` does not enter it), `Tp` stays on the
+rotor tangential, and the projector (strips, weights, widths) is not rebuilt, which is why the implicit coupling keeps its contraction. Without
+`deformed_precurve: true` the participant raises `ValueError` at construction. Default `false` is bit-identical to the participant before the key.
 
 ---
 

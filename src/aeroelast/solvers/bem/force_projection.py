@@ -27,7 +27,9 @@ the blade's own, already coned, span) turned about the tangential axis by the pr
 ``a_k`` of the cone (:func:`ccblade_prebend_cone`).  The precone part rides in the coned
 structure's ``span_direction`` / ``normal_direction``.  ``Tp`` stays on the rotor tangential (the
 cone and the prebend are about that axis).  A blade with no prebend takes the single frame it took
-before, bit for bit.
+before, bit for bit.  ``project(..., prebend_cone=a_def)`` (``bem.deformed_load_direction``, L5 T58) replaces the per-strip ``a_k``
+of the construction by the prebend cone angle of the DEFORMED axis the BEM was handed, so ``Np`` rides the deformed blade's normal; only the
+direction changes, the projector is not rebuilt.
 
 The **section** frame and the aerodynamic-centre datum are taken from each strip's
 **station ring** - the physical-ring group nearest ``strip.r_center`` - not from
@@ -1244,14 +1246,17 @@ class ForceProjector:
             if residual >= tol:
                 raise ValueError(f"{message}: residual {residual:.3e} >= {tol}")
 
-    def _strip_load_normal(self, k: int) -> np.ndarray:
+    def _strip_load_normal(self, k: int, prebend_cone: np.ndarray | None = None) -> np.ndarray:
         """The direction ``Np`` rides on strip ``k``: the normal to the local undeformed tangent.
 
         ``t_k = cos(a_k) span + sin(a_k) n0`` with ``a_k`` the prebend part of CCBlade's cone angle, so
         ``n_k = cos(a_k) n0 - sin(a_k) span`` (unit, in the span/normal plane, sense of ``n0``).  Its component on the
         rotor axis is ``cos(precone + a_k)`` on a structure coned by ``precone``.  Without prebend ``n0`` itself.
+
+        ``prebend_cone`` (``bem.deformed_load_direction``, :meth:`project`) replaces the reference ``a_k`` of the construction by the
+        caller's per-strip angle; ``None`` is the reference angle, exactly the code before the argument existed.
         """
-        a = float(self._strip_prebend_cone[k])
+        a = float(self._strip_prebend_cone[k] if prebend_cone is None else prebend_cone[k])
         if a == 0.0:
             return self._rotor_normal_dir
         return np.cos(a) * self._rotor_normal_dir - np.sin(a) * self._span_dir
@@ -1287,7 +1292,7 @@ class ForceProjector:
     #  Public API
     # ------------------------------------------------------------------
 
-    def project(self, bem_result: BEMResult) -> np.ndarray:
+    def project(self, bem_result: BEMResult, prebend_cone: np.ndarray | None = None) -> np.ndarray:
         """Map BEM loads onto mesh nodes.
 
         ``Np``/``Tp`` are applied on the **rotor-plane** frame
@@ -1300,11 +1305,23 @@ class ForceProjector:
         ----------
         bem_result : BEMResult
             Output of :pymethod:`BEMSolver.compute`.
+        prebend_cone : ndarray, shape (n_strips,), optional
+            ``bem.deformed_load_direction`` (L5 T58): the prebend part of CCBlade's cone angle of the DEFORMED blade
+            (:func:`ccblade_prebend_cone` on the deformed ``r`` / prebend the BEM was handed), per strip, in the shell's sign
+            (positive toward ``n0``).  It REPLACES the reference ``a_k`` fixed at construction in :meth:`_strip_load_normal`, so
+            ``Np`` rides the normal of the deformed axis; the precone stays in ``span`` / ``n0``.  Only the direction of ``Np``
+            changes: strip membership, widths, weights, the aerodynamic-centre arm (its couple follows the strip force) and the
+            pitching-moment axis are the reference ones.  ``None`` (default) is the reference direction, bit for bit.
 
         Returns
         -------
         forces : ndarray, shape (n_nodes, 3)
             Nodal force vectors in global coordinates.
+
+        Raises
+        ------
+        ValueError
+            ``prebend_cone`` is given with a shape other than ``(n_strips,)``.
 
         Notes
         -----
@@ -1316,6 +1333,12 @@ class ForceProjector:
         forces = np.zeros((self._n_nodes, 3))
         dr = self.strip_widths(bem_result)
         diagnostics = ProjectionDiagnostics()
+        if prebend_cone is not None:
+            prebend_cone = np.asarray(prebend_cone, dtype=float)
+            if prebend_cone.shape != (len(self._strips),):
+                raise ValueError(
+                    f"prebend_cone shape {prebend_cone.shape} does not match the {len(self._strips)} strips of the projector"
+                )
 
         for k, strip in enumerate(self._strips):
             n_k = len(strip.node_indices)
@@ -1333,7 +1356,7 @@ class ForceProjector:
             # this frame rotated by the local twist - would apply the physical
             # vector rotated by that twist (issue #26).  ``Np`` is normal to the strip's local undeformed
             # tangent (cone + prebend slope, CCBlade's convention: S40/D1), not to the blade's global span.
-            F_strip = F_n * self._strip_load_normal(k) + F_t * self._rotor_tangential_dir
+            F_strip = F_n * self._strip_load_normal(k, prebend_cone) + F_t * self._rotor_tangential_dir
 
             # Moment about strip centroid:
             #   M_centroid = M_AC + (r_AC - r_centroid) x F_strip
