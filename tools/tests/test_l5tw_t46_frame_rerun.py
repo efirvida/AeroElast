@@ -291,3 +291,66 @@ def test_table_title_and_reading_follow_the_selected_reading(tmp_path, reading, 
     else:
         assert "presweep_expectation" not in (tmp_path / "table.json").read_text()
         assert "IDENTICAL or inside scale: **" in md
+
+
+# ---- T59: bem.deformed_load_direction read (pre-set in logs/l5_twoway/t59/README.md) -------------------------------------
+def _rows_with_tip_change(flap=0.0, edge_axis=0.0, edge_node=0.0):
+    """T34 rows with the tip rows moved by the given metres (rows 7-10: flap axis read, edge axis read, flap tip node, edge tip node)."""
+    ref = K.report_rows(_report())
+    new = copy.deepcopy(ref)
+    for i, d in ((6, flap), (7, edge_axis), (8, flap), (9, edge_node)):
+        new[i]["value"] += d
+    return K.compare_rows(ref, new), ref
+
+
+def _sgn(x):
+    return 1.0 if x > 0 else -1.0
+
+
+def test_follow_expectation_confirms_the_static_twin_sign_inside_a_factor_of_three():
+    cmp_rows, ref = _rows_with_tip_change()
+    flap0, edge_axis0, edge_node0 = ref[6]["value"], ref[7]["value"], ref[9]["value"]
+    # static twin (T52 4.8): tip flap -0.2711 m; tip edge magnitude -0.0057 m (axis read negative: +0.0057; csv read positive: -0.0057)
+    cmp_rows, _ = _rows_with_tip_change(flap=-0.2711, edge_axis=-0.0057 * _sgn(edge_axis0), edge_node=-0.0057 * _sgn(edge_node0))
+    e = K.follow_expectation(cmp_rows)
+    assert set(e) == {"tip flap m, axis read z 117", "tip edge m, axis read z 117", "tip flap m, tip node (csv)", "tip edge m, tip node (csv)"}
+    assert all(v["reading"] == "confirmed: right sign, within a factor 3 of the static twin" for v in e.values()), e
+    assert flap0 > 0
+
+
+def test_follow_expectation_names_size_sign_and_null_findings():
+    _, ref = _rows_with_tip_change()
+    es = _sgn(ref[7]["value"])
+    big, _ = _rows_with_tip_change(flap=-0.2711 * 4.0, edge_axis=-0.0057 * 4.0 * es, edge_node=-0.0057 * 4.0 * _sgn(ref[9]["value"]))
+    assert all(v["reading"] == "FINDING: right sign, larger than a factor 3 of the static twin" for v in K.follow_expectation(big).values())
+    small, _ = _rows_with_tip_change(flap=-0.2711 / 4.0, edge_axis=-0.0057 / 4.0 * es, edge_node=-0.0057 / 4.0 * _sgn(ref[9]["value"]))
+    assert all(v["reading"] == "FINDING: right sign, smaller than a factor 3 of the static twin" for v in K.follow_expectation(small).values())
+    wrong, _ = _rows_with_tip_change(flap=+0.27, edge_axis=+0.0057 * es, edge_node=+0.0057 * _sgn(ref[9]["value"]))
+    assert all(v["reading"] == "FINDING: opposite sign to the static twin" for v in K.follow_expectation(wrong).values())
+    null, _ = _rows_with_tip_change()
+    assert all(v["reading"] == "FINDING: no change (IDENTICAL)" for v in K.follow_expectation(null).values())
+
+
+def test_check_follow_path_accepts_the_active_path_and_names_each_defect():
+    ok = {"key_on": True, "enabled": True, "zero_identical": True, "cone_err_rad": 1e-5, "beta": 0.02, "span_shift_N": -14000.0, "expected_shift_N": -14500.0}
+    assert K.check_follow_path(**ok) == []
+    assert len(K.check_follow_path(**{**ok, "key_on": False})) == 1
+    assert len(K.check_follow_path(**{**ok, "enabled": False})) == 1
+    assert len(K.check_follow_path(**{**ok, "zero_identical": False})) == 1
+    assert len(K.check_follow_path(**{**ok, "cone_err_rad": 0.02})) == 1       # the angle did not turn by beta (the key feeds nothing)
+    assert len(K.check_follow_path(**{**ok, "span_shift_N": 0.0})) == 1        # the projected load did not turn toward the root
+    assert len(K.check_follow_path(**{**ok, "span_shift_N": +14000.0})) == 1   # turned the wrong way
+
+
+@pytest.mark.skipif(not (T24_RUN.exists() and T46_RUN.exists() and (REPO / "logs/l5_twoway/t46/report.json").exists()), reason="stored runs absent")
+def test_table_follow_reading_has_its_title_the_four_tip_rows_and_no_prior_for_the_integrals(tmp_path):
+    args = ["table", "--new-run", str(T46_RUN), "--new-report", str(REPO / "logs/l5_twoway/t46/report.json"),
+            "--ref-run", str(T24_RUN), "--ref-report", str(REAL_REPORT), "--out", str(tmp_path), "--reading", "follow"]
+    assert K.main(args) == 0
+    md = (tmp_path / "table.md").read_text()
+    assert md.startswith("# L5 T59: coupled rerun with bem.deformed_load_direction on")
+    sec2 = md.split("## 2.")[1].split("## 3.")[0]
+    assert "tip edge m, tip node (csv)" in sec2 and "NO prior" in sec2
+    assert "follow_expectation" in (tmp_path / "table.json").read_text()
+    assert "presweep_expectation" not in (tmp_path / "table.json").read_text()
+    assert "second order" not in sec2

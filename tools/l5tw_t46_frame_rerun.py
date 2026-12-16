@@ -10,6 +10,8 @@
 
 T51 (odd/tasks/l5-two-way.md, pre-set in ``logs/l5_twoway/t51/README.md``): ``proof ... --require-presweep --label T51`` also proves the ``bem.deformed_presweep`` path (exit 4 if it is not active);
 ``table ... --reading presweep`` replaces the T46 expectation by the reading of the three flexible-minus-rigid deltas against the static whole-channel figures (negative, within a factor 3, else a FINDING).
+T59 (pre-set in ``logs/l5_twoway/t59/README.md``): ``proof ... --require-follow --label T59`` also proves that the participant applies the follower load direction (``bem.deformed_load_direction``);
+``table ... --reading follow`` replaces the expectation by the reading of the four tip rows against the static-twin estimate of T52 4.8 (right sign, within a factor 3, else a FINDING).
 
 Classes (the T34 criterion, fixed before any T46 number): IDENTICAL |d| <= 1e-4 (0.01 % / 0.01 pp); otherwise CHANGED, and then against the scales already in
 use (S6: 1 % for the quantities, 0.2 pp for the flexible-minus-rigid deltas): inside / OUTSIDE.  Pure functions are tested in ``tools/tests/test_l5tw_t46_frame_rerun.py``.
@@ -140,6 +142,52 @@ def presweep_expectation(cmp_rows: list[dict]) -> dict:
     return out
 
 
+# T59 pre-set (logs/l5_twoway/t59/README.md, fixed before the run): the static-twin estimate of T52 4.8 (flap-plane follower rotation, shell K_eff, T51 mean loads): the tip flap
+# of the coupled run changes by -0.2711 m (gap -0.9292 -> -1.2003 m) and the tip edge MAGNITUDE by -0.0057 m.  Per table row: the expected signed change ``new - ref`` in m;
+# "right sign, within a factor FOLLOW_ORDER_FACTOR" confirms, anything else is a FINDING.  The thrust / torque / power rows have no prior and are not read here.
+FOLLOW_STATIC_M = {"tip flap m, axis read z 117": -0.2711, "tip flap m, tip node (csv)": -0.2711, "tip edge m, axis read z 117": -0.0057, "tip edge m, tip node (csv)": -0.0057}
+FOLLOW_ORDER_FACTOR = 3.0
+
+
+def follow_expectation(cmp_rows: list[dict]) -> dict:
+    """T59 reading of the four tip rows against the static twin: the flap change is negative, the edge MAGNITUDE shrinks (sign of ``new - ref`` is minus the sign of the reference edge value)."""
+    out = {}
+    for r in cmp_rows:
+        if r["name"] not in FOLLOW_STATIC_M:
+            continue
+        exp = FOLLOW_STATIC_M[r["name"]] * (1.0 if r["name"].startswith("tip flap") else (1.0 if r["ref"] > 0.0 else -1.0))
+        diff = r["diff"]
+        if r["class"] == "IDENTICAL":
+            reading = "FINDING: no change (IDENTICAL)"
+        elif diff * exp < 0.0:
+            reading = "FINDING: opposite sign to the static twin"
+        elif abs(diff) > FOLLOW_ORDER_FACTOR * abs(exp):
+            reading = f"FINDING: right sign, larger than a factor {FOLLOW_ORDER_FACTOR:g} of the static twin"
+        elif abs(diff) < abs(exp) / FOLLOW_ORDER_FACTOR:
+            reading = f"FINDING: right sign, smaller than a factor {FOLLOW_ORDER_FACTOR:g} of the static twin"
+        else:
+            reading = f"confirmed: right sign, within a factor {FOLLOW_ORDER_FACTOR:g} of the static twin"
+        out[r["name"]] = {"change_m": diff, "expected_m": exp, "range_m": sorted((exp / FOLLOW_ORDER_FACTOR, exp * FOLLOW_ORDER_FACTOR)), "reading": reading}
+    return out
+
+
+def check_follow_path(key_on: bool, enabled: bool, zero_identical: bool, cone_err_rad: float, beta: float, span_shift_N: float, expected_shift_N: float) -> list[str]:
+    """T59 in-job proof of ``bem.deformed_load_direction``: the config key, the participant's switch, a zero displacement that leaves the loads untouched, a probe flap rotation ``beta`` that raises the load
+    angle by ``beta`` (``cone_err_rad`` = deviation of the interior-strip mean from it) and turns the projected load toward the root by about ``beta`` times the normal force (``span_shift_N`` against ``expected_shift_N``)."""
+    problems = []
+    if key_on is not True:
+        problems.append("bem.deformed_load_direction is not true in the participant's config")
+    if enabled is not True:
+        problems.append("the participant does not enable the follower load direction")
+    if zero_identical is not True:
+        problems.append("zero displacement changed the loads with the key on (the reference branch must be untouched)")
+    if not cone_err_rad <= 0.05 * beta:
+        problems.append(f"a probe flap rotation of {beta} rad moves the load angle by {beta - cone_err_rad:.3e} rad at best: the deformed angle does not follow the axis (error {cone_err_rad:.3e} rad)")
+    if not (span_shift_N * expected_shift_N > 0.0 and abs(span_shift_N - expected_shift_N) <= 0.2 * abs(expected_shift_N)):
+        problems.append(f"the projected load does not turn toward the root as the rotation requires: span-direction shift {span_shift_N:.4e} N, expected {expected_shift_N:.4e} N within 20 %")
+    return problems
+
+
 def check_presweep_path(key_on: bool, kwarg_on: bool, solver_on: bool, probe_shift_m: float, rebuilt_mismatch_m: float) -> list[str]:
     """T51 in-job proof of ``bem.deformed_presweep``: the config key, the participant's solver kwarg, the BEM solver flag, a probe displacement that moves the presweep, and a rebuilt CCBlade holding it."""
     problems = []
@@ -243,6 +291,7 @@ READING_AID = ("back 0 = last whole revolution ending at the run's last window. 
 
 def cmd_table(a) -> int:
     presweep = a.reading == "presweep"
+    follow = a.reading == "follow"
     ref_rep, new_rep = (json.loads(Path(p).read_text()) for p in (a.ref_report, a.new_report))
     cmp_rows, exp = build_table(ref_rep, new_rep)
     ref_name, new_name = Path(a.ref_run).name, Path(a.new_run).name
@@ -253,6 +302,9 @@ def cmd_table(a) -> int:
     if presweep:
         title = f"# L5 T51: coupled rerun with bem.deformed_presweep on (HEAD 4e8b57f4) {new_name} vs reference {ref_name} (T46; N20, tilt -6, kg false, 1e-6, structural velocity on, 60 s)"
         twin = "Same rigid twin as the reference (the stored T23 record): zero displacement and zero reference sweep, so the presweep path changes nothing there (bit-identical; the in-job proof re-measures it): `README.md` section 3. "
+    elif follow:
+        title = f"# L5 T59: coupled rerun with bem.deformed_load_direction on {new_name} vs reference {ref_name} (T51; N20, tilt -6, kg false, 1e-6, structural velocity on, presweep on, 60 s)"
+        twin = "The rigid twin is the stored T23 record (zero displacement: the follower direction is the reference direction there, bit-identical; the in-job proof re-measures it): `README.md` section 3. "
     else:
         title = f"# L5 T46: coupled rerun with the BEM frame fixed (HEAD 04bd3a03) {new_name} vs reference {ref_name} (N20, tilt -6, kg false, 1e-6, structural velocity on, 60 s)"
         twin = "Same rigid twin as the reference (the stored T23 record; it depends only on azimuth-mean loads, identical by T45: `README.md` section 3). "
@@ -279,12 +331,19 @@ def cmd_table(a) -> int:
               "| delta | change (pp) | static range (pp) | reading |", "|---|---|---|---|"]
         L += [f"| {k} | {v['d_pp']:+.4f} | {v['static_pp'][0]:+.2f} .. {v['static_pp'][1]:+.2f} | {v['reading']} |" for k, v in pe.items()]
         L += ["The T46 expectation (frame fix) does not apply to this reading; the classes are in section 1.", ""]
+    elif follow:
+        fe = follow_expectation(cmp_rows)
+        L += [("Pre-set (`README.md` section 2): the four tip rows change in the sense of the T52 4.8 static twin (flap -0.2711 m, edge magnitude -0.0057 m) within a factor "
+              f"{FOLLOW_ORDER_FACTOR:g}; another size, a null or an opposite sign is a FINDING, reported, not explained away. The thrust / torque / power rows and the three deltas have NO prior: they are the measured classes of section 1."), "",
+              "| row | change (m) | expected (m) | factor-3 range (m) | reading |", "|---|---|---|---|---|"]
+        L += [f"| {k} | {v['change_m']:+.5f} | {v['expected_m']:+.4f} | {v['range_m'][0]:+.4f} .. {v['range_m'][1]:+.4f} | {v['reading']} |" for k, v in fe.items()]
+        L += [""]
     else:
         L += [f"- integral means and flexible-minus-rigid deltas (rows 1-6) IDENTICAL or inside scale: **{exp['integral']}**",
               f"- tip flap / edge and twist means (rows 7-16): **{exp['deflection_twist']}**", ""]
     ref_run, new_run = Path(a.ref_run), Path(a.new_run)
     L += ["## 3. 1P of the tip flap and tip edge, last three revolutions (psi = omega t, `bem_report.csv`, 794 samples per revolution)", "",
-          ("back 0 = last whole revolution ending at the run's last window; information only, no criterion (`README.md` section 2)." if presweep else READING_AID), ""]
+          ("back 0 = last whole revolution ending at the run's last window; information only, no criterion (`README.md` section 2)." if presweep or follow else READING_AID), ""]
     blk, one_p_json = _one_p_block(ref_run, new_run)
     L += blk
     L += ["", "## 4. S5 verdict rows (unchanged tolerances)", "", f"Rows whose verdict moved: {('; '.join(moved)) if moved else 'none'}.", "",
@@ -299,7 +358,7 @@ def cmd_table(a) -> int:
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     (out / "table.md").write_text("\n".join(L) + "\n")
-    (out / "table.json").write_text(json.dumps({"rows": cmp_rows, "expectation": exp, **({"presweep_expectation": pe} if presweep else {}), "verdict_rows_moved": moved, "one_p": one_p_json}, indent=1) + "\n")
+    (out / "table.json").write_text(json.dumps({"rows": cmp_rows, "expectation": exp, **({"presweep_expectation": pe} if presweep else {}), **({"follow_expectation": fe} if follow else {}), "verdict_rows_moved": moved, "one_p": one_p_json}, indent=1) + "\n")
     print("\n".join(L))
     return 0
 
@@ -322,6 +381,48 @@ def _presweep_proof(part, cfg: dict, label: str) -> list[str]:
           f"(reference sweep max |.| {float(np.max(np.abs(sweep_ref))):.3e} m, so the reference solver's own presweep array is {'absent' if part._bem_solver.presweep is None else 'present'}); "
           f"a probe of 0.1 m along the rotor tangent moves the presweep by max {shift:.6e} m; the rebuilt CCBlade presweep matches the request to {mismatch:.3e} m")
     return check_presweep_path(key is True, kwarg is True, flag is True, shift, mismatch)
+
+
+def _follow_proof(part, cfg: dict, label: str) -> list[str]:
+    """T59: the participant has ``bem.deformed_load_direction`` true and really applies it: a probe flap rotation ``beta`` (first-order field, downwind) raises the load angle of the interior strips by ``beta``
+    and turns the projected resultant toward the root by ``beta`` times its normal part; zero displacement is the reference branch (identical with the key on and off)."""
+    from aeroelast.solvers.bem.fsi_participant import follower_load_direction_enabled
+
+    beta = 0.02
+    n_nodes = len(part._ref_coords)
+    span, normal = np.asarray(part._span_dir, float), np.asarray(part._normal_dir, float)
+    z = part._ref_coords @ span
+    probe = np.outer(beta * (z - z.min()), normal)
+    key = cfg["bem"].get("deformed_load_direction")
+    enabled = follower_load_direction_enabled(part._bem_cfg)
+    saved = part._bem_cfg.get("deformed_load_direction")
+
+    def forces(u, on):
+        part._bem_cfg["deformed_load_direction"] = on
+        try:
+            return part._compute_forces(u)[0]
+        finally:
+            part._bem_cfg["deformed_load_direction"] = saved
+
+    zero = np.zeros((n_nodes, 3))
+    zero_identical = bool(np.array_equal(forces(zero, True), forces(zero, False)))
+    f_on, f_off = forces(probe, True), forces(probe, False)
+    r_def, twist_def = part._compute_deformed_geometry(probe)
+    _, deformed = part._rebuild_bem_solver(r_def, twist_def, prebend=part._compute_deformed_prebend(probe), presweep=part._compute_deformed_presweep(probe))
+    cone = part._compute_deformed_load_cone(deformed)
+    cone_ref = np.asarray(part._projector._strip_prebend_cone, float)
+    inner = slice(2, -3)
+    # the mean over the interior strips, not the worst strip: the BEM is fed the strip-MEAN displacement of the real nodes at the station radius, so the secant between two strips follows the
+    # offsets of the node centroids from the stations (worst strip 7.6e-3 rad off beta in the first login-node proof, the projected resultant still turns by beta to 0.06 %)
+    d_cone = None if cone is None else (cone - cone_ref)[inner]
+    cone_err = float("inf") if d_cone is None else float(abs(d_cone.mean() - beta))
+    worst = float("nan") if d_cone is None else float(np.max(np.abs(d_cone - beta)))
+    shift = float((f_on.sum(0) - f_off.sum(0)) @ span)
+    expected = -beta * float(f_off.sum(0) @ normal)
+    print(f"{label} PROOF follow: config deformed_load_direction {key!r}, participant enabled {enabled!r}; zero displacement identical on/off {zero_identical}; a probe flap rotation of {beta} rad "
+          f"raises the interior strips' load angle by {beta:.6f} rad on average (error of the mean {cone_err:.3e} rad; worst single strip {worst:.3e} rad off, strip-mean sampling); the projected resultant turns toward the root by {shift:.5e} N along the span "
+          f"(rotation of the normal part: {expected:.5e} N)")
+    return check_follow_path(key is True, enabled is True, zero_identical, cone_err, beta, shift, expected)
 
 
 def cmd_proof(a) -> int:
@@ -357,9 +458,12 @@ def cmd_proof(a) -> int:
     print(f"{a.label} PROOF rigid twin on this tree: thrust {new['thrust_N']!r} torque {new['torque_Nm']!r} power {new['power_W']!r}; stored (T23) {stored['thrust_N']!r} / {stored['torque_Nm']!r} / {stored['power_W']!r}; largest relative difference {agree:.3e}")
     if a.require_presweep:
         problems += _presweep_proof(part, cfg, a.label)
+    if a.require_follow:
+        problems += _follow_proof(part, cfg, a.label)
     for p in problems:
         print(f"{a.label} PROOF PROBLEM", p)
-    print(f"{a.label} PROOF", "FAILED" if problems else "OK (frame hand-off and import path" + (", presweep path)" if a.require_presweep else ")"))
+    paths = ", ".join(n for n, on in (("presweep", a.require_presweep), ("follow-load", a.require_follow)) if on)
+    print(f"{a.label} PROOF", "FAILED" if problems else "OK (frame hand-off and import path" + (f", {paths} path)" if paths else ")"))
     return 4 if problems else 0
 
 
@@ -372,6 +476,7 @@ def main(argv=None) -> int:
     p.add_argument("--stored-rigid", default=str(REPO / "logs/l5_twoway/t23/rigid_cone_N20_t23.json"))
     p.add_argument("--label", default="T46", help="prefix of the proof lines")
     p.add_argument("--require-presweep", action="store_true", help="T51: also prove the bem.deformed_presweep path (exit 4 if it is not active)")
+    p.add_argument("--require-follow", action="store_true", help="T59: also prove the bem.deformed_load_direction path (exit 4 if the participant does not apply the follower direction)")
     p.set_defaults(fn=cmd_proof)
     t = sub.add_parser("table")
     t.add_argument("--new-run", required=True)
@@ -380,7 +485,7 @@ def main(argv=None) -> int:
     t.add_argument("--ref-report", required=True)
     t.add_argument("--out", required=True)
     t.add_argument("--health")
-    t.add_argument("--reading", choices=("frame", "presweep"), default="frame", help="T46 frame reading (default) or the T51 presweep reading")
+    t.add_argument("--reading", choices=("frame", "presweep", "follow"), default="frame", help="T46 frame reading (default), the T51 presweep reading or the T59 follower-load reading")
     t.set_defaults(fn=cmd_table)
     a = ap.parse_args(argv)
     return a.fn(a)
