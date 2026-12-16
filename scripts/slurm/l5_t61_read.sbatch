@@ -14,6 +14,9 @@
 set -u
 cd /scratch/leahk/eduardo.donestevez/fem-shell
 : "${STEP:=main}" "${RUN:?run dir of the T61 run}" "${OUTDIR:=logs/l5_twoway/t61/long}"
+# The working tree src may carry another writer's uncommitted edits: every python of this read imports aeroelast from the RUN's snapshot (proved below, exit 5 otherwise).
+: "${SNAP:=$SCRATCH/tmp/l5_t61long/snap}"
+export PYTHONPATH=$SNAP/src
 : "${REF:=$SCRATCH/l5_twoway/t51/n20_sv_tight60_kgu_false-11786724}"     # reference run: T51 run 11786724 (same case without the twist_estimator line)
 : "${REFREPORT:=logs/l5_twoway/t51/report.json}"                         # its report (tools/l5tw_t5f_report.py, T51 read)
 mkdir -p "$OUTDIR"
@@ -23,6 +26,8 @@ export OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4
 RIGID=logs/l5_twoway/t23/rigid_cone_N20_t23.json   # the rigid twin of the reference report; re-measured on the snapshot in the run's proof line, equal to 1.9e-16 relative (README section 3)
 FILT='openib\|mlx5\|cables\|subnet\|Local \|^---\|not what you wanted\|ignored for this job\|them)\.\|but there are no active'
 echo "job ${SLURM_JOB_ID:-login} STEP=$STEP of $RUN (reference $REF) start $(date -Is)"
+scripts/aeroenv.sh python -c "import sys, aeroelast, _aeroelast; print('IMPORT PROOF aeroelast', aeroelast.__file__, '| _aeroelast', _aeroelast.__file__); sys.exit(0 if aeroelast.__file__.startswith('$SNAP/src') and _aeroelast.__file__.startswith('$SNAP/src') else 1)" 2>&1 | grep 'IMPORT PROOF'
+[ "${PIPESTATUS[0]}" -eq 0 ] || { echo "aeroelast is not imported from the snapshot $SNAP: not reading"; exit 5; }
 JID=${RUN##*-}; st=$(sacct -j "$JID" -X -n -P -o State,ExitCode 2>/dev/null | head -1)
 [ "$st" = "COMPLETED|0:0" ] || { echo "job $JID is not COMPLETED 0:0 ($st): not reading it"; exit 2; }
 grep -h "kg_use_deformed_coords\|chord_divisions" "$RUN/case/solid.yaml" "$RUN/case/fluid.yaml"; grep -o 'relative-convergence-measure limit="[^"]*" data="[A-Za-z]*"' "$RUN/case/precice-config.xml" | sort -u
@@ -54,3 +59,4 @@ for s in $LIST; do   # a step "fails" if its product is missing or written befor
   [ -s "$OUTDIR/${OUT[$s]}" ] && [ "$(stat -c %Y "$OUTDIR/${OUT[$s]}")" -ge "$t0" ] || { echo "step $s FAILED: $OUTDIR/${OUT[$s]} not written"; exit 1; }
 done
 echo "end $(date -Is)"
+OUTF="logs/l5_twoway/t61/long/read_${SLURM_JOB_NAME:-x}-${SLURM_JOB_ID:-x}.out"; [ -f "$OUTF" ] && echo "tracebacks in this log: $(grep -c Traceback "$OUTF")"

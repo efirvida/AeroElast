@@ -98,6 +98,7 @@ def run(a) -> dict:
     pb, r_ring, tw_ring, info, Uc = T30.f1_field(su, a.means)
     prod._strip_box_indices = box_indices
     r_box, tw_box = prod._compute_deformed_geometry(Uc)
+    runtime_fallbacks = int(getattr(prod, "last_box_skin_runtime_fallbacks", -1))  # strips whose box read was None on this field (-1: the code has no counter)
     if not np.array_equal(r_ring, r_box):
         raise RuntimeError("the radius differs between the estimators (it must not)")
     sense = prod._twist_mesh_to_bem
@@ -136,6 +137,7 @@ def run(a) -> dict:
     doc = {
         "aeroelast": su.aeroelast_file, "run": str(a.run), "means": str(a.means), "field_vs_run_csv": info["mean_field_vs_mean_of_fed_values"],
         "mesh": "N20 chord-scaled, run 11786724 (T51); 33091 coupling nodes; not a convergence claim",
+        "runtime_fallbacks_on_mean_field": runtime_fallbacks,
         "fallback": compare_fallback(prod.box_skin_fallback_strips, st["skin_between_arc"]),
         "fallback_r_over_R": [float(ref_r[k] / T33.R_ROTOR) for k in prod.box_skin_fallback_strips],
         "gates": gates, "gates_pass": gate_pass, "stations": stations,
