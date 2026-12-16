@@ -535,9 +535,10 @@ class BEMConfig:
     # existing results keep their provenance.
     deformed_precurve: bool = False
     # L5 T50 (S7, edge twin of ``deformed_precurve``): feed the BEM the deformed in-plane axis, presweep = reference sweep + the
-    # strip-mean displacement toward the trailing edge (flap and axial are not fed here).  Opt-in, independent of
-    # ``deformed_precurve``: false hands CCBlade no presweep at all.  No coupled result exists yet.
-    deformed_presweep: bool = False
+    # strip-mean displacement toward the trailing edge (flap and axial are not fed here).  On by default (user decision
+    # 2026-12-15, l5-two-way S7); independent of ``deformed_precurve`` and of the other feedback keys, so a case that feeds no
+    # deformation to the BEM (one-way) sets it false.  False hands CCBlade no presweep at all, the path before the default.
+    deformed_presweep: bool = True
     include_pitching_moment: bool = True
 
 

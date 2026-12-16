@@ -242,7 +242,9 @@ class BEMSolver:
         ``BlSwpAC`` sense) to CCBlade as ``presweep`` (``presweepTip`` = the last station), as ``use_prebend`` does
         for the precurve.  Default ``False``: CCBlade then receives no ``presweep`` argument at all, exactly as
         before the option existed, and the engine ignores ``blade_aero.sweep`` (L5 T50).  With ``True`` and an
-        all-zero sweep the arguments are the same as with ``False``.
+        all-zero sweep the arguments are the same as with ``False``.  The engine default stays ``False`` (a direct
+        caller, the rigid and standalone BEM, is not changed); the coupled participant passes ``True`` unless its
+        ``bem.deformed_presweep`` is ``false`` (key default ``true``, user decision 2026-12-15).
     polar_interp : {"spline", "linear", "smoothed"}
         Polar table lookup.  ``"spline"`` (default: interpolating cubic, ``s=0``; AeroDyn's
         ``InterpOrd`` default is 3, cubic spline, as the deck's polar files state) and

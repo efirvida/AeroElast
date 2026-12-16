@@ -577,6 +577,23 @@ Both keys follow the deck convention (OpenFAST `PreCone` / `ShftTilt`, windIO pr
 (`x` downwind: positive = upwind) at its single hand-off, so no case YAML needs a sign change. Derivation and
 the reason (the pre-T45 engine ran the x-mirror of the machine): `docs/formulations/teoria_formulacion_fsi_rotor.md` section 2.6.
 
+### BEM deformation feedback keys (`bem.deformed_*`)
+
+What the BEM participant takes from the structure each coupling step, one key per channel (fluid yaml, `bem:` block):
+
+| key | default | channel |
+|---|---|---|
+| `deformed_twist` | `true` | elastic section rotation added to the twist |
+| `deformed_radius` | `true` | strip radii follow the deformed nodes |
+| `deformed_precurve` | `false` | flap (out-of-plane) axis displacement as CCBlade `precurve` |
+| `deformed_presweep` | `true` | edge (in-plane) axis displacement toward the trailing edge as CCBlade `presweep` |
+
+`deformed_presweep` defaults to `true` (user decision 2026-12-15; `odd/tasks/l5-two-way.md` S7, T50 / T51). It is independent of the
+other three keys, so a case that feeds **no** deformation to the BEM (a one-way case: `deformed_twist: false`, `deformed_radius: false`)
+must also set `deformed_presweep: false`, as it sets `structural_velocity: false`; otherwise the edge displacement of the shell reaches
+the BEM. `false` hands CCBlade no `presweep` argument at all (the path before the default). The reference sweep of the official
+IEA-15-240-RWT windIO v2 blade is identically zero, so with no displacement (a rigid run) the default changes nothing.
+
 ---
 
 ## Complete Examples

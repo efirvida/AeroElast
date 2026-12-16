@@ -1945,7 +1945,7 @@ participante de producción (`tools/l5tw_t7_check.py`): empuje -11.326 %, par/po
 
 ### L5 two-way T50: in-plane (edge) axis channel `bem.deformed_presweep` (2026-12-14)
 
-Opt-in key of the `bem` block, the edge twin of `deformed_precurve` (`BEMConfig`, default `false`, independent of it). With `true`,
+Key of the `bem` block, the edge twin of `deformed_precurve` (`BEMConfig`; opt-in with default `false` when T50 was written, **default `true` since 2026-12-15**, see the end of this section; independent of `deformed_precurve`). With `true`,
 the presweep CCBlade receives per strip is the reference sweep plus the strip-mean displacement toward the **trailing edge**
 (`BEMFSIParticipant._compute_deformed_presweep`, `_rebuild_bem_solver(..., presweep=)`, `BEMSolver(use_presweep=True)`; `presweepTip`
 = the last strip, as `precurveTip`). Edge direction: the projector's `_rotor_tangential_dir` (the sense of rotation = the leading-edge
@@ -1953,12 +1953,28 @@ side, where `+Tp` is applied) projected out of the cone-rotated span and normal,
 `+y` toward the trailing edge, so no sign conversion exists (the T45 mirror leaves `y` where it is). Not fed: flap (`deformed_precurve`),
 axial (`r_def`); no radius term is added (the second-order shortening in `r_def` already includes the edge component). The structural
 velocity (`bem.structural_velocity`) already feeds the in-plane velocity; this adds the position term `dVx = -Omega y sin(c_u)` only.
-**Default off: CCBlade is built with exactly the arguments it had before (no `presweep` keyword), pinned by
+**Explicit `false` (the T50 default): CCBlade is built with exactly the arguments it had before (no `presweep` keyword), pinned by
 `tests/validation/bem/test_deformed_presweep.py` and by the unchanged `tests/bem/data/ccblade_frame_handoff_reference.json`.**
 The reference sweep of the only accepted blade input (windIO v2 `IEA-15-240-RWT.yaml`, 53 stations) is identically zero, so the
 key on with zero displacement equals the key off bit for bit; that `reference_axis.y` positive means toward the trailing edge is
-not established in the repository (moot for that input). **No coupled result exists with this key yet** (the coupled rerun is the next step).
+not established in the repository (moot for that input). **No coupled result existed with this key when T50 was written** (the coupled rerun is T51, `logs/l5_twoway/t51/`).
 Evidence: sign against the T42 closed form `dAoA = Vy dVx / (Vx^2 + Vy^2)`, `dVx = -Omega y sin(c_u)` (BEM / closed form 1.10-1.20 on the
 downwind-leaning deformed blade, odd in `y`); a rigid lag rotation `g` through the new path equals CCBlade handed the exactly rotated
 axis to `O(g^3)` (measured 0.58 g^3, tolerance 3 g^3), the key off misses by `O(g)`. Re-run if `_compute_deformed_presweep`,
 `_rebuild_bem_solver` or the `presweep` hand-off in `engine.py` changes.
+
+#### `bem.deformed_presweep` defaults to `true` (user decision 2026-12-15)
+
+Question "¿Queda `bem.deformed_presweep` como configuración de producción?", answer "Sí, activarlo por defecto (Recomendado)": the T6
+verdict table is rebuilt on T51 and the default passes to `true`; **it changes the production numbers** of every coupled run that does not
+set the key. Where the default lives: `BEMConfig.deformed_presweep` (`core/config.py`) and the two reads of the participant
+(`BEMFSIParticipant.__init__`, `_compute_deformed_presweep`: `bem_config.get("deformed_presweep", True)`); the engine's own
+`BEMSolver(use_presweep=)` stays `False` (a direct caller, the rigid and standalone BEM, is unchanged). What does **not** move: explicit `false`
+(CCBlade receives no `presweep` argument, bit-identical to the T50 default, `test_key_explicit_false_is_the_pre_default_path_bit_for_bit`);
+a step with no displacement and the official blade, whose reference sweep is identically zero (a rigid run: `test_default_on_leaves_a_rigid_step_and_an_all_zero_sweep_untouched`).
+What moves: any step with a non-zero edge displacement, in a case that does not say `false`: the two-way cases (T46 recipe: T51 measured the
+change, `logs/l5_twoway/t51/table.md`) **and any one-way case that omits the key**, because the key does not look at `deformed_twist` /
+`deformed_radius` / `deformed_precurve`; one-way cases therefore pin `deformed_presweep: false` (`tests/test_deformed_presweep_default.py`),
+as they pin `structural_velocity: false`. The generator `scripts/slurm/l5_t24_tight.sbatch` leaves the key unwritten when `PRESWEEP` is unset
+(the case runs on the default of its snapshot), writes it with `PRESWEEP=true|false`, and `ONEWAY=true` writes `false`. A coupled run
+done before this date and stored in `logs/` ran with the key off unless its fluid.yaml says otherwise; re-reading it means setting `deformed_presweep: false`.

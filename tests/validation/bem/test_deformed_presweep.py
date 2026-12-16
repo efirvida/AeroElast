@@ -2,8 +2,9 @@
 
 The edge twin of ``bem.deformed_precurve`` (``test_deformed_precurve.py``).  With the key on, each strip's presweep is
 the reference sweep plus the strip-mean displacement along the **trailing-edge** direction of the blade frame, which
-the engine hands CCBlade as ``presweep`` (``presweepTip`` = the last strip, as ``precurveTip``).  Key off or absent:
-CCBlade is built with exactly the arguments it had before the key existed (no ``presweep`` keyword at all).
+the engine hands CCBlade as ``presweep`` (``presweepTip`` = the last strip, as ``precurveTip``).  The key defaults to
+``true`` (user decision 2026-12-15, ``odd/tasks/l5-two-way.md`` S7); explicit ``false``: CCBlade is built with exactly the
+arguments it had before the key existed (no ``presweep`` keyword at all).
 
 Edge direction.  CCBlade (``bem.f90``) and AeroDyn (``BlSwpAC``) both take the blade ``+y`` toward the trailing edge (T42,
 ``logs/l5_twoway/t42/README.md``), so a section moving toward the trailing edge is positive presweep.  The projector's
@@ -15,8 +16,10 @@ CCBlade's ``y_b = z_b x x_b`` with ``x_b`` = mesh ``+y`` (downwind) and ``z_b`` 
 
 What the tests pin:
 
-* key off / absent: CCBlade receives no ``presweep`` / ``presweepTip`` keyword and the loads are bit-identical to the
-  two-argument rebuild;
+* key absent = on (config dataclass, participant constructor and per-step path); explicit ``false``: CCBlade receives no
+  ``presweep`` / ``presweepTip`` keyword and the loads are bit-identical to the two-argument rebuild (the pre-default path);
+* independence: the default does not look at ``deformed_precurve`` / ``deformed_twist`` / ``deformed_radius``; with no
+  displacement, or an all-zero reference sweep, the default hands CCBlade the arguments the key off does;
 * key on: ``presweep_k = sweep_k^ref - mean_i(u_i . t_perp)``, flap and axial components not fed, empty strip keeps
   its reference, and the direction follows the projector's leading edge (also on a coned frame, with a ``t`` that is not
   exactly orthogonal to ``s`` and ``n``);
@@ -42,6 +45,7 @@ pytest.importorskip("_aeroelast", reason="Rust backend not available")
 
 from aeroelast.core.config import BEMConfig  # noqa: E402
 from aeroelast.core.mesh.cone import cone_directions  # noqa: E402
+from aeroelast.solvers.bem import fsi_participant as fp  # noqa: E402
 from aeroelast.solvers.bem.engine import BEMSolver  # noqa: E402
 
 from tests.bem import ccblade_frame_handoff_states as H  # noqa: E402
@@ -68,7 +72,7 @@ def _participant(ba, **cfg):
     p = H.participant(ba)
     p._bem_cfg = {"wind_speed": H.V_RATED, "omega": H.OMEGA_RADS, "pitch": 0.0, "deformed_twist": False, **cfg}
     p._projector._rotor_tangential_dir = LE_AXIS.copy()
-    if cfg.get("deformed_presweep"):
+    if cfg.get("deformed_presweep", True):  # the production default (the real constructor is pinned below)
         p._bem_solver_kwargs = dict(H.KW, use_presweep=True)
         p._bem_solver = BEMSolver(ba, **p._bem_solver_kwargs)
     return p
@@ -89,12 +93,13 @@ def _edge_field(p, te_amplitude):
 # ---------------------------------------------------------------------------------------------------------------
 # the key and the default-off path
 # ---------------------------------------------------------------------------------------------------------------
-def test_config_key_exists_and_defaults_off():
-    assert BEMConfig.__dataclass_fields__["deformed_presweep"].default is False
-    assert BEMConfig(deformed_presweep=True).deformed_presweep is True
+def test_config_key_exists_and_defaults_on():
+    assert BEMConfig.__dataclass_fields__["deformed_presweep"].default is True
+    assert BEMConfig().deformed_presweep is True
+    assert BEMConfig(deformed_presweep=False).deformed_presweep is False
 
 
-def test_key_off_or_absent_is_the_head_path_bit_for_bit(blade, monkeypatch):
+def test_key_explicit_false_is_the_pre_default_path_bit_for_bit(blade, monkeypatch):
     import ccblade.ccblade as cc
 
     seen = []
@@ -106,7 +111,7 @@ def test_key_off_or_absent_is_the_head_path_bit_for_bit(blade, monkeypatch):
 
     monkeypatch.setattr(cc, "CCBlade", recording)
     u = _edge_field(_participant(blade), lambda z: 0.01 * (z - ROOT_Z))
-    for cfg in ({}, {"deformed_presweep": False}):
+    for cfg in ({"deformed_presweep": False},):
         p = _participant(blade, **cfg)
         r_def, twist_def = p._compute_deformed_geometry(u)
         seen.clear()
@@ -124,6 +129,97 @@ def test_key_off_or_absent_is_the_head_path_bit_for_bit(blade, monkeypatch):
     BEMSolver(blade, **H.KW)  # the engine's default: no presweep argument either
     assert "presweep" not in seen[0] and "presweepTip" not in seen[0]
     np.testing.assert_array_equal(solver.rotor.presweep, np.zeros_like(solver.rotor.presweep))
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# the default is on (user decision 2026-12-15): absent key = the edge channel is fed
+# ---------------------------------------------------------------------------------------------------------------
+def test_key_absent_feeds_the_presweep_through_the_participant_path(blade):
+    """Absent key = key true: per-step presweep from the displacement, CCBlade handed ``presweep``, loads equal the explicit true."""
+    u = _edge_field(_participant(blade), lambda z: 0.01 * (z - ROOT_Z))
+    absent = _participant(blade, deformed_presweep=True)
+    absent._bem_cfg.pop("deformed_presweep")  # the key is not in the config at all
+    explicit = _participant(blade, deformed_presweep=True)
+    pre = absent._compute_deformed_presweep(u)
+    assert pre is not None
+    np.testing.assert_array_equal(pre, explicit._compute_deformed_presweep(u))
+    assert np.max(np.abs(pre - blade.sweep)) > 0.0
+    got, ref = _loads(absent, u), _loads(explicit, u)
+    for name in ("Np", "Tp", "thrust", "torque", "power"):
+        np.testing.assert_array_equal(getattr(got, name), getattr(ref, name))
+    # and the loads differ from the explicit false: the default really changes the production numbers
+    off = _participant(blade, deformed_presweep=False)
+    assert abs(_loads(off, u).torque / got.torque - 1.0) > 1e-4
+
+
+def _constructor_kwargs(monkeypatch, cfg):
+    """``BEMSolver`` keyword arguments the REAL ``BEMFSIParticipant.__init__`` builds its solvers with, for the bem config ``cfg``."""
+    from tests.validation.bem.test_prebend_guard import BEM_CONFIG, _mesh
+    from tests.validation.bem.test_load_frame_local_tangent import _prebent_blade
+
+    seen = []
+
+    class _Recorder:
+        def __init__(self, blade_aero, **kwargs):
+            seen.append(dict(kwargs))
+
+    monkeypatch.setattr(fp, "BEMSolver", _Recorder)
+    part = fp.BEMFSIParticipant(_mesh(), _prebent_blade(-1.5), {**BEM_CONFIG, **cfg})
+    return seen[0], part._bem_solver_kwargs
+
+
+def test_constructor_reads_an_absent_key_as_on_and_explicit_false_as_off(monkeypatch):
+    kw_absent, stored_absent = _constructor_kwargs(monkeypatch, {})
+    assert kw_absent["use_presweep"] is True and stored_absent["use_presweep"] is True
+    kw_true, _ = _constructor_kwargs(monkeypatch, {"deformed_presweep": True})
+    assert kw_true == kw_absent
+    kw_false, stored_false = _constructor_kwargs(monkeypatch, {"deformed_presweep": False})
+    assert "use_presweep" not in kw_false and "use_presweep" not in stored_false  # no new argument at all: the pre-default call
+
+
+def test_the_default_is_independent_of_the_other_feedback_keys(blade):
+    """The edge key does not look at ``deformed_precurve`` / ``deformed_twist`` / ``deformed_radius`` (T50 design).
+
+    So an absent key feeds the edge also in a configuration that feeds no other deformation (a one-way case): that case
+    must say ``deformed_presweep: false`` itself, which ``tests/test_deformed_presweep_default.py`` pins on the case files.
+    """
+    u = _edge_field(_participant(blade), lambda z: 0.01 * (z - ROOT_Z))
+    for other in ({}, {"deformed_precurve": False}, {"deformed_twist": False, "deformed_radius": False, "deformed_precurve": False}):
+        p = _participant(blade, **other)
+        assert p._compute_deformed_presweep(u) is not None, other
+    # and with the flap channel off the prebend is still the reference one: the two keys do not feed each other
+    p = _participant(blade, deformed_precurve=False)
+    assert p._compute_deformed_prebend(u) is None
+    p_both = _participant(blade, deformed_precurve=True)
+    assert p_both._compute_deformed_prebend(u) is not None and p_both._compute_deformed_presweep(u) is not None
+
+
+def test_default_on_leaves_a_rigid_step_and_an_all_zero_sweep_untouched(blade, monkeypatch):
+    """No displacement (the participant's reference solver) and the official blade's identically-zero sweep: the default
+    hands CCBlade the arguments the explicit false does, and the loads are bit-identical."""
+    import ccblade.ccblade as cc
+
+    assert np.all(blade.sweep == 0.0)  # the only accepted blade input
+    seen = []
+    real = cc.CCBlade
+
+    def recording(*args, **kwargs):
+        seen.append(dict(kwargs))
+        return real(*args, **kwargs)
+
+    monkeypatch.setattr(cc, "CCBlade", recording)
+    zero = np.zeros_like(_participant(blade)._ref_coords)
+    on, off = _participant(blade), _participant(blade, deformed_presweep=False)  # on = the default
+    assert on._bem_solver_kwargs.get("use_presweep") is True and "use_presweep" not in off._bem_solver_kwargs
+    seen.clear()
+    got = _loads(on, zero)  # disp_max < 1e-12: the pre-built reference solver, no rebuild
+    ref = _loads(off, zero)
+    for name in ("Np", "Tp", "thrust", "torque", "power"):
+        np.testing.assert_array_equal(getattr(got, name), getattr(ref, name))
+    assert all("presweep" not in k and "presweepTip" not in k for k in seen), seen
+    # the reference BEM the default builds holds no presweep either (all-zero sweep), as the pre-default one
+    np.testing.assert_array_equal(on._bem_solver.rotor.presweep, off._bem_solver.rotor.presweep)
+    assert on._bem_solver.presweep is None and off._bem_solver.presweep is None
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -255,7 +351,7 @@ def test_rigid_lag_rotation_through_the_new_path_equals_ccblade_given_the_rotate
     res = _lag_residual(p, LAG)
     assert res < LAG_TOL, f"lag residual {res:.3e} exceeds {LAG_TOL:.3e}"
     # the channel is what closes it: the same field with the key off misses the rotated axis by O(g)
-    off = _participant(blade)
+    off = _participant(blade, deformed_presweep=False)
     assert _lag_residual(off, LAG) > 5.0 * res
 
 

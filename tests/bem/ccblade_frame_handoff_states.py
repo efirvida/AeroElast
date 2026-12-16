@@ -94,6 +94,9 @@ def participant(ba):
         "pitch": PITCH,
         "deformed_twist": False,
         "deformed_precurve": True,
+        # the recorded states are the flap / structural-velocity / rigid ones, and the stub projector has no edge direction:
+        # the edge channel (default true since 2026-12-15) is pinned off here and is tests/validation/bem/test_deformed_presweep.py's subject
+        "deformed_presweep": False,
     }
     p._blade_aero = ba
     p._bem_solver_kwargs = dict(KW)

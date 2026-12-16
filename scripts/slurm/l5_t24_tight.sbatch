@@ -4,7 +4,9 @@
 #   SV=false      GENERATED case only (templates under tools/ untouched): fluid.yaml bem.structural_velocity: false (after deformed_twist); solid.yaml solver.rotor.send_velocity_to_precice: false
 #                 (after send_omega_to_precice); the six Velocity lines of precice-config.xml are removed.  Needs a snapshot taken after L62 (older templates have no Velocity and the SV=true checks stop the job).
 #                 Convergence measures and the IQN-ILS data list are NOT touched. Every insertion is checked in the generated files (exit 3 otherwise).
-#   PRESWEEP=true T51: fluid.yaml gets bem.deformed_presweep: true on the line after bem.deformed_precurve (opt-in key of T50, src/aeroelast/solvers/bem/fsi_participant.py); default false = the key is NOT written and the generated case is byte-identical to before
+#   PRESWEEP=true|false  fluid.yaml gets bem.deformed_presweep: <value> on the line after bem.deformed_precurve (edge channel of T50 / T51, src/aeroelast/solvers/bem/fsi_participant.py;
+#                 the key defaults to true since the user decision of 2026-12-15).  Unset (default) = the key is NOT written: the case inherits the default of the $SNAP it runs on (true from that decision on,
+#                 false in a snapshot of 4e8b57f4 or older) and is byte-identical to the T46 case.  true needs a snapshot that carries the key; false is how T46 is reproduced on a post-decision snapshot (ONEWAY=true sets it).
 #   DRY=true      generate the case, print the case diffs and exit 0 before anything is launched (login-node check).
 # Below: the T19 header, unchanged apart from the paths.
 # Same frozen snapshot, same case templates, same web_min_thickness 0.001; each run changes ONE existing yaml key of the generated case (patched here, tools/ and src/ untouched):
@@ -25,7 +27,7 @@
 # Output: $SCRATCH/l5_twoway/$OUT/<tag>-<jobid>/ (bem_fsi_results/bem_report.csv + <t>/bem_sectional.csv, results/, *.log, case/).
 set -uo pipefail
 cd /scratch/leahk/eduardo.donestevez/fem-shell   # templates and aeroenv.sh unchanged since T15; the code under test is $SNAP/src
-: "${CONE:=true}" "${OUT:=t20}" "${PRECURVE:=true}" "${TWIST:=true}" "${RADIUS:=true}" "${ONEWAY:=false}" "${ZETA:=0.03}" "${WEBMIN:=0.001}" "${GATE_ONLY:=false}" "${RIGID:=false}" "${TWSCALE:=}" "${SV:=true}" "${PRESWEEP:=false}" "${DRY:=false}"
+: "${CONE:=true}" "${OUT:=t20}" "${PRECURVE:=true}" "${TWIST:=true}" "${RADIUS:=true}" "${ONEWAY:=false}" "${ZETA:=0.03}" "${WEBMIN:=0.001}" "${GATE_ONLY:=false}" "${RIGID:=false}" "${TWSCALE:=}" "${SV:=true}" "${PRESWEEP:=}" "${DRY:=false}"
 : "${SNAP:?set SNAP to the frozen src snapshot}" "${TAG:?set TAG}" "${N:?set N (chord divisions)}" "${WF:?set WF true|false}" "${MAXT:?set MAXT (s)}"
 REPO=$PWD
 if ls "$SNAP"/src/_aeroelast/*.so >/dev/null 2>&1; then :; else
@@ -48,11 +50,16 @@ case "${KGU:-false}" in true|false) sed -i "s|kg_use_deformed_coords: [a-z]*|kg_
 # T17: the web-end thickness floor, in BOTH yamls (the fluid participant and the solid build their own mesh with the same generator block)
 if [ "$WEBMIN" != none ]; then sed -i 's|^\( *\)chord_divisions: \(.*\)$|\1chord_divisions: \2\n\1web_min_thickness: '"$WEBMIN"'   # T17 (L43): total-thickness floor of the web elements at the free end [m]|' "$RUN/case/fluid.yaml" "$RUN/case/solid.yaml"; fi
 grep -n "tip_cap\|kg_use_deformed_coords\|web_min_thickness" "$RUN/case/fluid.yaml" "$RUN/case/solid.yaml"
-if [ "$ONEWAY" = true ]; then TWIST=false; RADIUS=false; PRECURVE=false; fi
+if [ "$ONEWAY" = true ]; then TWIST=false; RADIUS=false; PRECURVE=false; PRESWEEP=false; fi
 if [ "$PRECURVE" = false ]; then sed -i 's|^\(  deformed_precurve:\) true|\1 false|' "$RUN/case/fluid.yaml"; fi
 if [ "$TWIST" = false ]; then sed -i 's|^\(  deformed_twist:\) true|\1 false|' "$RUN/case/fluid.yaml"; fi
 if [ "$RADIUS" = false ]; then sed -i 's|^\(  deformed_radius:\) true|\1 false|' "$RUN/case/fluid.yaml"; fi
-case "$PRESWEEP" in true|false) ;; *) echo "PRESWEEP=$PRESWEEP must be true or false"; exit 2;; esac
+case "$PRESWEEP" in true|false|"") ;; *) echo "PRESWEEP=$PRESWEEP must be true, false or unset"; exit 2;; esac
+if [ "$PRESWEEP" = false ]; then
+  # the edge channel off, written explicitly (the key defaults to true): no snapshot check, an older snapshot ignores it
+  sed -i 's|^\(  deformed_precurve:.*\)$|\1\n  deformed_presweep: false        # the edge channel off (default true)|' "$RUN/case/fluid.yaml"
+  grep -q "^  deformed_presweep: false" "$RUN/case/fluid.yaml" || { echo "deformed_presweep did not reach $RUN/case/fluid.yaml"; exit 3; }
+fi
 if [ "$PRESWEEP" = true ]; then
   # T51: the edge channel, next to deformed_precurve; needs a $SNAP that carries the key (T50, commit 4e8b57f4)
   grep -q "deformed_presweep" "$SNAP/src/aeroelast/solvers/bem/fsi_participant.py" || { echo "snapshot $SNAP has no bem.deformed_presweep"; exit 2; }
@@ -107,7 +114,7 @@ export OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 RUST_LOG=${RUST_LOG:-info}
 export PETSC_OPTIONS="-pc_factor_mat_solver_type mumps"
 ulimit -n 65535 >/dev/null 2>&1 || true
 cd "$RUN"
-echo "job ${SLURM_JOB_ID:-login} tag=$TAG sv=$SV presweep=$PRESWEEP cone=$CONE twist=$TWIST radius=$RADIUS precurve=$PRECURVE oneway=$ONEWAY zeta=$ZETA twist_feedback_scale=${TWSCALE:-unset(1.0)} N=$N wall_flow=$WF web_min=$WEBMIN max-time=$MAXT gate_only=$GATE_ONLY snapshot=$SNAP ($(cat "$SNAP/COMMIT" 2>/dev/null || echo 'commit file absent')) run=$RUN start $(date -Is)"
+echo "job ${SLURM_JOB_ID:-login} tag=$TAG sv=$SV presweep=${PRESWEEP:-unset(default)} cone=$CONE twist=$TWIST radius=$RADIUS precurve=$PRECURVE oneway=$ONEWAY zeta=$ZETA twist_feedback_scale=${TWSCALE:-unset(1.0)} N=$N wall_flow=$WF web_min=$WEBMIN max-time=$MAXT gate_only=$GATE_ONLY snapshot=$SNAP ($(cat "$SNAP/COMMIT" 2>/dev/null || echo 'commit file absent')) run=$RUN start $(date -Is)"
 echo "snapshot .so md5: $(md5sum "$SNAP"/src/_aeroelast/*.so | cut -c1-32)"
 echo "env overrides that reach the mesher: [$(env | grep -E '^(V2_BLADE|GMSH|IEA15|MESH)' | tr '\n' ' ')]"
 FILTER='openib\|mlx5\|cables\|subnet\|Local \|not what you wanted\|ignored for this job\|them)\.\|but there are no active'

@@ -42,6 +42,7 @@ bem:
   deformed_twist: false           # one-way: BEM twist stays the reference twist
   structural_velocity: false     # no Velocity in this precice-config; results keep their provenance (l5-two-way L62)
   deformed_radius: false          # one-way: BEM radii stay the deck radii
+  deformed_presweep: false         # one-way: no edge feedback (key defaults true; l5-two-way L147)
   include_pitching_moment: true   # production behaviour (the projector always applies Cm)
 output:
   folder: bem_fsi_results_smoke

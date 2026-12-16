@@ -51,7 +51,9 @@ V_RATED, RPM_RATED = 10.59, 7.56
 OMEGA_RADS = RPM_RATED * 2.0 * np.pi / 60.0
 PRECONE_DEG = -4.0
 BEM_KWARGS = {"hub_height": 150.0, "shear_exp": 0.0, "precone": PRECONE_DEG, "tilt": -6.0, "yaw": 0.0}
-BASE_CFG = {"wind_speed": V_RATED, "omega": OMEGA_RADS, "pitch": 0.0, "deformed_twist": False}
+# ``deformed_presweep`` is pinned false: this file's subject is the flap channel, and its stub projector has no edge direction (the edge channel is
+# ``test_deformed_presweep.py``'s subject; its key defaults to true since 2026-12-15).
+BASE_CFG = {"wind_speed": V_RATED, "omega": OMEGA_RADS, "pitch": 0.0, "deformed_twist": False, "deformed_presweep": False}
 ROOT_Z = -1.0  # the clamped root station, 1 m inside the first strip (the first strip sits at z = 0 on the deck grid)
 TOL_COEF = 3.0
 AZIMUTHS = (0.0, 90.0)

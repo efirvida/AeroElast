@@ -202,9 +202,9 @@ class SyntheticStripParticipant(_fsi_participant.BEMFSIParticipant):
             functools.partial(SyntheticStripSolver, **self._law_kwargs),
         )
 
-    def _rebuild_bem_solver(self, r_def, twist_def, prebend=None):
+    def _rebuild_bem_solver(self, r_def, twist_def, prebend=None, presweep=None):
         with self._law():
-            return super()._rebuild_bem_solver(r_def, twist_def, prebend)
+            return super()._rebuild_bem_solver(r_def, twist_def, prebend, presweep)
 
     def _write_timestep_output(self, forces, displacements, bem_result, step, time):
         super()._write_timestep_output(forces, displacements, bem_result, step, time)

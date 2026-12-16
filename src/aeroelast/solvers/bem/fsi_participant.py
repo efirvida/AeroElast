@@ -138,13 +138,16 @@ displacement along the downwind load normal (flap, positive downwind), which the
 shortening in ``r_def`` is not counted twice).  It is independent of ``deformed_radius`` / ``deformed_twist`` and
 does not feed the edge (sweep) displacement (that is ``deformed_presweep``, below).  Default false leaves every result of the participant bit-identical.
 
-**Deformed in-plane axis** (``bem.deformed_presweep``, default ``false``, opt-in; T50 / S7 of ``odd/tasks/l5-two-way.md``).
+**Deformed in-plane axis** (``bem.deformed_presweep``, default ``true`` since the user decision of 2026-12-15; T50 / S7 of
+``odd/tasks/l5-two-way.md``).
 The edge twin of the key above.  With it on, each strip's sweep is the reference sweep plus the strip-mean displacement
 toward the trailing edge (:meth:`BEMFSIParticipant._compute_deformed_presweep`: direction, sign, what is not fed), which the
 engine hands CCBlade as ``presweep`` (``BEMSolver(use_presweep=True)``; ``presweepTip`` = the last strip).  The structural
 velocity along the sense of rotation (``bem.structural_velocity``) already feeds the in-plane velocity; this adds the position
-term ``dVx = -Omega y sin(c_u)`` only.  Independent of ``deformed_precurve`` / ``deformed_radius`` / ``deformed_twist``.  Default
-false: CCBlade receives no ``presweep`` argument and every result is bit-identical.  No coupled result exists with it yet.
+term ``dVx = -Omega y sin(c_u)`` only.  Independent of ``deformed_precurve`` / ``deformed_radius`` / ``deformed_twist``, so a case
+that feeds no deformation to the BEM (a one-way case) sets it ``false``.  ``false``: CCBlade receives no ``presweep`` argument and
+every result is bit-identical to the participant before the key existed.  The official blade's reference sweep is identically zero,
+so with no displacement (a rigid step) the default changes nothing.
 
 Elastic twist extraction
 ------------------------
@@ -625,8 +628,8 @@ class BEMFSIParticipant:
             "hub_height": bem_config.get("hub_height", 150.0),
             "shear_exp": bem_config.get("shear_exp", 0.2),
         }
-        if bool(bem_config.get("deformed_presweep", False)):
-            # T50: every BEM this participant builds (reference, zero-displacement and rebuilt) carries the sweep; key off adds nothing.
+        if bool(bem_config.get("deformed_presweep", True)):
+            # T50: every BEM this participant builds (reference, zero-displacement and rebuilt) carries the sweep; key false adds nothing.
             self._bem_solver_kwargs["use_presweep"] = True
 
         # -- Reference BEM solver and projector -----------------------------
@@ -1199,7 +1202,7 @@ class BEMFSIParticipant:
     def _compute_deformed_presweep(self, displacements: np.ndarray) -> np.ndarray | None:
         r"""Per-strip presweep of the deformed axis [m]: reference sweep plus the displacement toward the trailing edge.
 
-        ``None`` unless ``bem.deformed_presweep`` is true (default false), in which case CCBlade receives no
+        ``None`` when ``bem.deformed_presweep`` is false (default true), in which case CCBlade receives no
         ``presweep`` at all, exactly as before the key existed.  The edge twin of :meth:`_compute_deformed_prebend`.
 
         **What is fed.**  ``presweep_k = sweep_k^ref + mean_i(u_i . e_TE)`` over the strip's nodes, with ``e_TE`` the
@@ -1238,7 +1241,7 @@ class BEMFSIParticipant:
         ndarray, shape (n_strips,) or None
             Presweep per strip, in the station order of ``_blade_aero``; ``None`` when the key is off.
         """
-        if not bool(self._bem_cfg.get("deformed_presweep", False)):
+        if not bool(self._bem_cfg.get("deformed_presweep", True)):
             return None
         s, n = self._span_dir, self._normal_dir
         t = np.asarray(self._projector._rotor_tangential_dir, dtype=float)
@@ -1635,7 +1638,7 @@ class BEMFSIParticipant:
         # output is the lever, their sum is (odd/tasks/coupled-divergence.md, #19).
         r_def, twist_def = self._compute_deformed_geometry(displacements)
         prebend_def = self._compute_deformed_prebend(displacements)  # None unless bem.deformed_precurve
-        presweep_def = self._compute_deformed_presweep(displacements)  # None unless bem.deformed_presweep
+        presweep_def = self._compute_deformed_presweep(displacements)  # None when bem.deformed_presweep is false
         rebuild_kwargs: dict = {}
         if prebend_def is not None:
             rebuild_kwargs["prebend"] = prebend_def
