@@ -239,3 +239,114 @@ def test_rel_l2_is_the_relative_frobenius_norm_of_the_difference():
     assert C.rel_l2(a, a) == 0.0
     assert C.rel_l2(a * 1.1, a) == pytest.approx(0.1)
     assert math.isnan(C.rel_l2(a, np.zeros_like(a)))
+
+
+# ------------------------------------------------------------------ follow-up F: pre-stress, buckling, amplification, TL tangent
+
+
+def test_principal_min_of_a_membrane_state():
+    assert C.principal_min(10.0, 10.0, 0.0) == pytest.approx(10.0)
+    assert C.principal_min(10.0, 0.0, 0.0) == pytest.approx(0.0)
+    assert C.principal_min(2.0, 2.0, 3.0) == pytest.approx(-1.0)  # pure shear 3 on top of 2: 2 - 3
+
+
+def _tab(n_ss, n_cc, n_sc):
+    return {"N_ss": np.array(n_ss, float), "N_cc": np.array(n_cc, float), "N_sc": np.array(n_sc, float)}
+
+
+def test_prestress_comparison_is_relative_to_the_window_peak_and_signed():
+    ours = _tab([100.0, 50.0], [10.0, 5.0], [20.0, 10.0])
+    ccx = _tab([103.0, 50.0], [10.0, 5.0], [20.0, 10.0])  # one element differs by 3 N/m of a 103 peak
+    s = C.compare_prestress(ours, ccx, np.array([True, True]))
+    assert s["N_ss"]["peak"] == pytest.approx(103.0)
+    assert s["N_ss"]["max_d"] == pytest.approx(3.0 / 103.0)
+    assert s["N_ss"]["median_signed_diff"] == pytest.approx(-1.5)
+    assert s["N_cc"]["max_d"] == 0.0
+    # a mask selects the elements; an empty mask is reported, not raised
+    assert C.compare_prestress(ours, ccx, np.array([False, True]))["N_ss"]["max_d"] == 0.0
+    assert C.compare_prestress(ours, ccx, np.array([False, False]))["N_ss"]["n"] == 0
+
+
+def test_f1_verdict_needs_every_component_within_5_percent_on_both_subsets():
+    ok = {"N_ss": {"max_d": 0.04}, "N_cc": {"max_d": 0.01}, "N_sc": {"max_d": 0.05}}
+    bad = {"N_ss": {"max_d": 0.04}, "N_cc": {"max_d": 0.0501}, "N_sc": {"max_d": 0.0}}
+    assert C.f1_verdict(ok, ok) == "AGREE"
+    assert C.f1_verdict(ok, bad) == "PRE-STRESS DIFFERS"
+    assert C.f1_verdict(bad, ok) == "PRE-STRESS DIFFERS"
+    assert C.f1_verdict(ok, {"N_ss": {"max_d": float("nan")}, "N_cc": {"max_d": 0.0}, "N_sc": {"max_d": 0.0}}) == "PRE-STRESS DIFFERS"
+
+
+def test_amplification_and_its_ratio():
+    assert C.amplification(2.0) == pytest.approx(2.0)
+    assert math.isinf(C.amplification(1.0)) or C.amplification(1.0) > 1e12
+    assert C.amplification(0.9) < 0  # beyond the critical load
+    assert C.amp_ratio(1.310, 1.059) == pytest.approx((1 - 1 / 1.310) / (1 - 1 / 1.059))
+    assert C.amp_ratio(1.310, 1.059) == pytest.approx(0.2366 / 0.0556, rel=1e-2)
+
+
+def test_f4_follows_inside_the_factor_1p5_window_of_the_measured_ratio():
+    assert C.f4_follows(4.26) is True
+    assert C.f4_follows(3.2) is True and C.f4_follows(7.2) is True
+    assert C.f4_follows(3.19) is False and C.f4_follows(7.3) is False
+    assert C.f4_follows(float("nan")) is False
+
+
+def test_s_star_is_the_kg_scale_that_moves_our_lambda_onto_theirs():
+    assert C.s_star(1.31, 1.059) == pytest.approx(1.31 / 1.059)
+    with pytest.raises(ValueError):
+        C.s_star(1.31, 0.0)
+
+
+@pytest.mark.parametrize(
+    "modes, cls",
+    [
+        ([{"lambda": 0.9, "z": 112.0}], "a_unstable"),
+        ([{"lambda": 0.7, "z": 112.0}, {"lambda": 1.2, "z": 113.0}], "a_unstable"),  # <1 is (a) first
+        ([{"lambda": 1.059, "z": 112.2}], "c_amplifying_in_strip_zone"),
+        ([{"lambda": 1.31, "z": 95.0}, {"lambda": 1.34, "z": 96.0}], "d_not_near_critical"),
+        ([{"lambda": 1.8, "z": 112.0}], "d_not_near_critical"),
+    ],
+)
+def test_f2_class_follows_the_fixed_reading(modes, cls):
+    assert C.f2_class(modes)["class"] == cls
+
+
+def test_f2_class_names_the_o2_match_only_for_lambda_in_0p6_to_0p8():
+    out = C.f2_class([{"lambda": 0.7, "z": 112.0}])
+    assert out["o2_match"] is True
+    assert C.f2_class([{"lambda": 1.059, "z": 112.2}])["o2_match"] is False
+
+
+def test_nu_trend_flags_instability_on_a_nonpositive_or_collapsing_lowest_eigenvalue():
+    mus = [0.1, 0.25, 0.5, 0.625, 0.65625]
+    healthy = C.nu_trend(mus, [1.0, 0.99, 0.97, 0.96, 0.955])
+    assert healthy["verdict"] == "not_an_instability" and healthy["zero_crossing"] is None or healthy["verdict"] == "not_an_instability"
+    neg = C.nu_trend(mus, [1.0, 0.8, 0.5, 0.2, -0.01])
+    assert neg["verdict"] == "tl_instability"
+    # collapsing towards zero near 0.70: last two points 0.30 at 0.625 and 0.20 at 0.65625 -> zero at 0.625 + 0.30 / (0.10 / 0.03125)
+    col = C.nu_trend(mus, [1.0, 0.9, 0.6, 0.30, 0.20])
+    assert col["verdict"] == "tl_instability" and col["zero_crossing"] == pytest.approx(0.65625 + 0.20 / 3.2)
+    far = C.nu_trend(mus, [1.0, 0.9, 0.6, 0.30, 0.25])  # zero crossing at 0.65625 + 0.25 / 1.6 = 0.81 : outside [0.60, 0.80]
+    assert far["verdict"] == "not_an_instability"
+
+
+def test_residual_localisation_share_within_one_metre_of_the_peak():
+    z = np.array([10.0, 10.5, 20.0, 30.0])
+    r = np.array([3.0, 4.0, 1.0, 1.0])  # |R|^2 = 9, 16, 1, 1
+    out = C.residual_localisation(r, z, half_window=1.0)
+    assert out["node"] == 1 and out["z"] == 10.5
+    assert out["share_within"] == pytest.approx(25.0 / 27.0)
+
+
+def test_scan_reading_is_within_30_percent_of_the_ccx_value():
+    assert C.scan_reading(-3.4, -4.5353)["class"] == "reproduces"  # 25 %
+    assert C.scan_reading(-1.65, -4.5353)["class"] == "does_not_reproduce"  # 64 %
+    assert C.scan_reading(-1.65, -4.5353)["difference"] == pytest.approx(1 - 1.65 / 4.5353)
+
+
+def test_equivalent_scale_interpolates_the_k_g_scale_that_hits_a_target_te_rot():
+    s = [1.0, 1.2, 1.28, 1.30]
+    te = [-0.94, -1.37, -3.0, -6.0]
+    assert C.equivalent_scale(s, te, -3.0) == pytest.approx(1.28)
+    assert 1.28 < C.equivalent_scale(s, te, -4.5) < 1.30
+    assert C.equivalent_scale(s, te, -9.0) is None  # beyond the scanned range

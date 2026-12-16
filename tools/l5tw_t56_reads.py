@@ -1,6 +1,6 @@
 """L5 two-way T56 (S5 S15 S16, S8 respected): the 0.95 R reads of the T56 twin fields, through the T53 reads (production machinery of the T51 snapshot; ``tools/l5tw_t53_reads.py`` is reused, not edited).
 
-Fields are the files written by ``tools/l5tw_t56_twin.py`` (``logs/l5_twoway/t56/twin/var_<mesh><set>.npz``), by ``tools/l5tw_t56_ccx.py`` (``ccx_<case>.npz``) and by ``tools/l5tw_t56_nl.py`` (``nl_<case>.npz``): each is
+Fields are the files written by ``tools/l5tw_t56_twin.py`` (``logs/l5_twoway/t56/twin/var_<mesh><set>.npz``), by ``tools/l5tw_t56_ccx.py`` (``ccx_<case>.npz``) and by ``tools/l5tw_t56_nl.py`` (``nl_<case>.npz``) and by ``tools/l5tw_t56_kg.py`` (``kg_<mesh>_s<scale>.npz``): each is
 registered as a T33 field named ``t56_<name>`` with the structure file of its mesh (``structure_n20`` / ``structure_n30``), and ``l5tw_t53_reads.build`` reads it.  For a field the ``closure`` block compares the production re-read with the
 per-window csv of the strips the field carries; it is the A.2 gate only for ``n20o``.
 
@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -22,7 +23,7 @@ import l5tw_t33_twist_diag as T33  # noqa: E402
 import l5tw_t53_reads as R53  # noqa: E402
 
 T56 = REPO / "logs/l5_twoway/t56"
-FILES = (T56 / "twin", T56 / "ccx", T56 / "nl")
+FILES = (T56 / "twin", T56 / "ccx", T56 / "nl", T56 / "kg")
 
 
 def discover() -> dict[str, tuple[str, Path]]:
@@ -34,7 +35,7 @@ def discover() -> dict[str, tuple[str, Path]]:
             if stem.startswith("var_"):
                 name = stem[4:]
                 mesh = name[:3]
-            elif stem.startswith(("ccx_", "nl_")):
+            elif stem.startswith(("ccx_", "nl_")) or re.match(r"kg_n\d\d_s", stem):
                 name = stem
                 mesh = stem.split("_")[1]
             else:

@@ -180,3 +180,111 @@ def rel_l2(a, b) -> float:
     b = np.asarray(b, float)
     n = float(np.linalg.norm(b))
     return float("nan") if n == 0.0 else float(np.linalg.norm(np.asarray(a, float) - b) / n)
+
+
+# ------------------------------------------------------------------ follow-up F (README F.1-F.4)
+F1_TOL = 0.05  # F.1: max |dN| / peak
+F4_WINDOW = (3.2, 7.2)  # F.4: within a factor 1.5 of the measured 4.8
+STRIP_ZONE_Z = (109.0, 114.0)  # F.2 (c): blade-axis z of the two strips bracketing 0.95 R is 109.8 / 112.2 m
+O2_LAMBDA = (0.60, 0.80)  # F.2 (b)
+NU_COLLAPSE = 0.25  # F.3
+NU_ZERO_WINDOW = (0.60, 0.80)  # F.3
+
+
+def principal_min(s_ss, s_cc, s_sc):
+    """Smaller principal value of the in-surface tensor ``[[s_ss, s_sc], [s_sc, s_cc]]`` (negative = compressive)."""
+    s_ss, s_cc, s_sc = (np.asarray(v, float) for v in (s_ss, s_cc, s_sc))
+    return 0.5 * (s_ss + s_cc) - np.sqrt((0.5 * (s_ss - s_cc)) ** 2 + s_sc**2)
+
+
+def compare_prestress(ours: dict, ccx: dict, mask) -> dict:
+    """F.1 per component (``N_ss`` / ``N_cc`` / ``N_sc`` [N/m], one value per element): peak = max |N| of both codes over ``mask``, ``d = |ours - ccx| / peak`` (max, 99th percentile), the median of ``ours - ccx``."""
+    mask = np.asarray(mask, bool)
+    out = {}
+    for k in ("N_ss", "N_cc", "N_sc"):
+        a, b = np.asarray(ours[k], float)[mask], np.asarray(ccx[k], float)[mask]
+        if a.size == 0:
+            out[k] = {"n": 0, "peak": float("nan"), "max_d": float("nan"), "p99_d": float("nan"), "median_signed_diff": float("nan")}
+            continue
+        peak = float(max(np.abs(a).max(), np.abs(b).max()))
+        d = np.abs(a - b) / peak if peak > 0 else np.zeros_like(a)
+        out[k] = {"n": int(a.size), "peak": peak, "max_d": float(d.max()), "p99_d": float(np.percentile(d, 99)), "median_signed_diff": float(np.median(a - b))}
+    return out
+
+
+def f1_verdict(all_elements: dict, compressive: dict, tol: float = F1_TOL) -> str:
+    """F.1 fixed reading: ``AGREE`` iff max d <= 5 % for every component on all elements AND on the compressive subset; NaN never agrees."""
+    ok = lambda s: all(math.isfinite(s[k]["max_d"]) and s[k]["max_d"] <= tol for k in ("N_ss", "N_cc", "N_sc"))  # noqa: E731
+    return "AGREE" if ok(all_elements) and ok(compressive) else "PRE-STRESS DIFFERS"
+
+
+def amplification(lam: float) -> float:
+    """``1 / (1 - 1 / lambda)``: amplification of a linear response by the stress stiffening at ``lambda`` times the rated pre-stress (negative beyond lambda < 1)."""
+    return float("inf") if lam == 1.0 else 1.0 / (1.0 - 1.0 / float(lam))
+
+
+def amp_ratio(lam_ours: float, lam_ccx: float) -> float:
+    """F.4 single-mode prediction of the ccx / ours amplification ratio: ``(1 - 1/lam_ours) / (1 - 1/lam_ccx)``."""
+    return amplification(lam_ccx) / amplification(lam_ours)
+
+
+def f4_follows(pred: float) -> bool:
+    return bool(math.isfinite(pred) and F4_WINDOW[0] <= pred <= F4_WINDOW[1])
+
+
+def s_star(lam_ours: float, lam_ccx: float) -> float:
+    """K_G scale at which our lowest strip-zone lambda equals ccx's (lambda scales as 1 / s)."""
+    if not lam_ccx > 0.0:
+        raise ValueError("lambda must be positive")
+    return float(lam_ours) / float(lam_ccx)
+
+
+def f2_class(modes: list[dict]) -> dict:
+    """F.2 fixed reading on ``modes`` = ``[{lambda, z}]``: ``a_unstable`` (any lambda < 1), ``c_amplifying_in_strip_zone`` (lowest lambda in [1, 1.5] at z in 109-114 m), else ``d_not_near_critical``;
+    ``o2_match`` = some lambda in [0.60, 0.80] (the O2 range; the thin-panel location is read from the mode report)."""
+    lam_min = min(modes, key=lambda m: m["lambda"])
+    o2 = any(O2_LAMBDA[0] <= m["lambda"] <= O2_LAMBDA[1] for m in modes)
+    if lam_min["lambda"] < 1.0:
+        cls = "a_unstable"
+    elif lam_min["lambda"] <= 1.5 and STRIP_ZONE_Z[0] <= lam_min["z"] <= STRIP_ZONE_Z[1]:
+        cls = "c_amplifying_in_strip_zone"
+    else:
+        cls = "d_not_near_critical"
+    return {"class": cls, "o2_match": bool(o2), "lambda_min": float(lam_min["lambda"]), "z_of_lambda_min": float(lam_min["z"])}
+
+
+def nu_trend(mus, nus) -> dict:
+    """F.3 fixed reading: ``tl_instability`` iff some ``nu_min <= 0`` or (``nu(last) <= 0.25 nu(first)`` and the zero of the line through the last two points lies in mu 0.60-0.80); the zero is reported."""
+    mus, nus = np.asarray(mus, float), np.asarray(nus, float)
+    zero = None
+    if len(mus) >= 2 and nus[-1] < nus[-2]:
+        slope = (nus[-1] - nus[-2]) / (mus[-1] - mus[-2])
+        zero = float(mus[-1] - nus[-1] / slope)
+    inst = bool((nus <= 0).any() or (nus[-1] <= NU_COLLAPSE * nus[0] and zero is not None and NU_ZERO_WINDOW[0] <= zero <= NU_ZERO_WINDOW[1]))
+    return {"verdict": "tl_instability" if inst else "not_an_instability", "zero_crossing": zero, "nu_min": nus.tolist(), "mu": mus.tolist()}
+
+
+def residual_localisation(r_node, z, half_window: float = 1.0) -> dict:
+    """Where the residual concentrates: the node of the largest per-node residual norm, its z, and the share of the total |R|^2 within ``half_window`` of that z."""
+    r2 = np.asarray(r_node, float) ** 2
+    z = np.asarray(z, float)
+    k = int(np.argmax(r2))
+    return {"node": k, "z": float(z[k]), "share_within": float(r2[np.abs(z - z[k]) <= half_window].sum() / r2.sum()), "max_norm": float(np.sqrt(r2[k]))}
+
+
+def scan_reading(te_scan: float, te_ccx: float, tol: float = 0.30) -> dict:
+    """F.4 direct test: TE_rot of our ``K + s* K_G`` solve within 30 % of the ccx perturbation value => ``reproduces`` (the near-buckling mechanism inside our own model), else ``does_not_reproduce``."""
+    d = rel_change(te_scan, te_ccx)
+    return {"class": "reproduces" if math.isfinite(d) and d <= tol else "does_not_reproduce", "difference": d}
+
+
+def equivalent_scale(scales, te_rots, target: float):
+    """Linear interpolation (in ``s``) of the K_G scale at which TE_rot equals ``target``; ``None`` outside the scanned range.  ``te_rots`` must be monotone in ``scales`` (they are: |TE_rot| grows towards the pole)."""
+    s, t = np.asarray(scales, float), np.asarray(te_rots, float)
+    order = np.argsort(s)
+    s, t = s[order], t[order]
+    for k in range(len(s) - 1):
+        a, b = t[k], t[k + 1]
+        if (a - target) * (b - target) <= 0 and a != b:
+            return float(s[k] + (target - a) * (s[k + 1] - s[k]) / (b - a))
+    return None
