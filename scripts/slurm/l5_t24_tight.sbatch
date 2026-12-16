@@ -10,6 +10,9 @@
 #   FOLLOW=true|false  fluid.yaml gets bem.deformed_load_direction: true on the line after bem.deformed_precurve (T58, S5 S11: the strip load normal follows the deformed flap-plane axis the BEM is given,
 #                 src/aeroelast/solvers/bem/fsi_participant.py `_compute_deformed_load_cone`; the participant refuses it without deformed_precurve).  Unset or false (default) = NOTHING is written: the generated case
 #                 files are byte-identical to those of the same variables without FOLLOW (T51 / T46 recipe).  true needs a $SNAP that carries the key and PRECURVE true (ONEWAY=true is refused with it).
+#   TWEST=box_skin  fluid.yaml gets bem.twist_estimator: box_skin on the line after bem.deformed_twist (T61, S5 S11: the section rotation that feeds the BEM twist is read on the skin between the outer
+#                 shear-web junctions, src/aeroelast/solvers/bem/fsi_participant.py `_init_twist_estimator`; NOT the T53 `box`, the web nodes are not coupled).  Unset (default) = NOTHING is written:
+#                 the generated case files are byte-identical to those of the same variables without TWEST (T51 / T46 recipe).  box_skin needs a $SNAP that carries the key and TWIST true (ONEWAY=true is refused).
 #   DRY=true      generate the case, print the case diffs and exit 0 before anything is launched (login-node check).
 # Below: the T19 header, unchanged apart from the paths.
 # Same frozen snapshot, same case templates, same web_min_thickness 0.001; each run changes ONE existing yaml key of the generated case (patched here, tools/ and src/ untouched):
@@ -30,7 +33,7 @@
 # Output: $SCRATCH/l5_twoway/$OUT/<tag>-<jobid>/ (bem_fsi_results/bem_report.csv + <t>/bem_sectional.csv, results/, *.log, case/).
 set -uo pipefail
 cd /scratch/leahk/eduardo.donestevez/fem-shell   # templates and aeroenv.sh unchanged since T15; the code under test is $SNAP/src
-: "${CONE:=true}" "${OUT:=t20}" "${PRECURVE:=true}" "${TWIST:=true}" "${RADIUS:=true}" "${ONEWAY:=false}" "${ZETA:=0.03}" "${WEBMIN:=0.001}" "${GATE_ONLY:=false}" "${RIGID:=false}" "${TWSCALE:=}" "${SV:=true}" "${PRESWEEP:=}" "${FOLLOW:=}" "${DRY:=false}"
+: "${CONE:=true}" "${OUT:=t20}" "${PRECURVE:=true}" "${TWIST:=true}" "${RADIUS:=true}" "${ONEWAY:=false}" "${ZETA:=0.03}" "${WEBMIN:=0.001}" "${GATE_ONLY:=false}" "${RIGID:=false}" "${TWSCALE:=}" "${SV:=true}" "${PRESWEEP:=}" "${FOLLOW:=}" "${TWEST:=}" "${DRY:=false}"
 : "${SNAP:?set SNAP to the frozen src snapshot}" "${TAG:?set TAG}" "${N:?set N (chord divisions)}" "${WF:?set WF true|false}" "${MAXT:?set MAXT (s)}"
 REPO=$PWD
 if ls "$SNAP"/src/_aeroelast/*.so >/dev/null 2>&1; then :; else
@@ -77,6 +80,14 @@ if [ "$FOLLOW" = true ]; then
   sed -i 's|^\(  deformed_precurve:.*\)$|\1\n  deformed_load_direction: true   # T58 (S5 S11): Np rides the normal of the DEFORMED flap-plane axis the BEM is given (flap plane only)|' "$RUN/case/fluid.yaml"
   grep -q "^  deformed_load_direction: true" "$RUN/case/fluid.yaml" || { echo "deformed_load_direction did not reach $RUN/case/fluid.yaml"; exit 3; }
 fi
+case "$TWEST" in box_skin|"") ;; *) echo "TWEST=$TWEST must be box_skin or unset"; exit 2;; esac
+if [ "$TWEST" = box_skin ]; then
+  # T61: the box_skin twist estimator, next to deformed_twist; needs a $SNAP that carries the key and the deformed twist channel
+  grep -q "twist_estimator" "$SNAP/src/aeroelast/solvers/bem/fsi_participant.py" || { echo "snapshot $SNAP has no bem.twist_estimator"; exit 2; }
+  [ "$TWIST" = true ] || { echo "TWEST=box_skin needs TWIST=true (ONEWAY=true switches it off)"; exit 2; }
+  sed -i 's|^\(  deformed_twist:.*\)$|\1\n  twist_estimator: box_skin   # T61 (S5 S11): section rotation read on the skin between the outer web junctions (not the T53 box); ring fallback where there is no junction window|' "$RUN/case/fluid.yaml"
+  grep -q "^  twist_estimator: box_skin" "$RUN/case/fluid.yaml" || { echo "twist_estimator did not reach $RUN/case/fluid.yaml"; exit 3; }
+fi
 if [ -n "$TWSCALE" ]; then
   # T19: new opt-in key, inserted after bem.deformed_twist (a number only: the participant rejects anything non-finite at construction)
   if ! printf '%s' "$TWSCALE" | grep -Eq '^[-+]?[0-9]+(\.[0-9]+)?([eE][-+]?[0-9]+)?$'; then echo "TWSCALE=$TWSCALE is not a plain number"; exit 2; fi
@@ -92,7 +103,7 @@ if [ "$SV" = false ]; then
   grep -q "^    send_velocity_to_precice: false" "$RUN/case/solid.yaml" || { echo "send_velocity_to_precice did not reach $RUN/case/solid.yaml"; exit 3; }
 fi
 if [ "$ZETA" != 0.03 ]; then sed -i 's|^\(    zeta:\) 0.03|\1 '"$ZETA"'|' "$RUN/case/solid.yaml"; fi
-grep -n "deformed_\|twist_feedback_scale\|structural_velocity\|write_vtu" "$RUN/case/fluid.yaml"
+grep -n "deformed_\|twist_estimator\|twist_feedback_scale\|structural_velocity\|write_vtu" "$RUN/case/fluid.yaml"
 grep -n "zeta\|mode_i\|mode_j\|send_velocity" "$RUN/case/solid.yaml"
 diff <(sed -e "s|@REPO@|$REPO|g" -e "s|@N@|$N|g" -e "s|@WF@|$WF|g" "$SNAP/tools/l5tw_t5_cases/fluid.yaml.in") "$RUN/case/fluid.yaml" | grep '^[<>]' | cut -c1-160 | sed 's/^/case diff fluid: /'
 diff <(sed -e "s|@REPO@|$REPO|g" -e "s|@N@|$N|g" "$SNAP/tools/l5tw_t5_cases/solid.yaml.in") "$RUN/case/solid.yaml" | grep '^[<>]' | cut -c1-160 | sed 's/^/case diff solid: /'
@@ -125,7 +136,7 @@ export OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 RUST_LOG=${RUST_LOG:-info}
 export PETSC_OPTIONS="-pc_factor_mat_solver_type mumps"
 ulimit -n 65535 >/dev/null 2>&1 || true
 cd "$RUN"
-echo "job ${SLURM_JOB_ID:-login} tag=$TAG sv=$SV presweep=${PRESWEEP:-unset(default)} follow=${FOLLOW:-unset(off)} cone=$CONE twist=$TWIST radius=$RADIUS precurve=$PRECURVE oneway=$ONEWAY zeta=$ZETA twist_feedback_scale=${TWSCALE:-unset(1.0)} N=$N wall_flow=$WF web_min=$WEBMIN max-time=$MAXT gate_only=$GATE_ONLY snapshot=$SNAP ($(cat "$SNAP/COMMIT" 2>/dev/null || echo 'commit file absent')) run=$RUN start $(date -Is)"
+echo "job ${SLURM_JOB_ID:-login} tag=$TAG sv=$SV presweep=${PRESWEEP:-unset(default)} follow=${FOLLOW:-unset(off)} twest=${TWEST:-unset(ring)} cone=$CONE twist=$TWIST radius=$RADIUS precurve=$PRECURVE oneway=$ONEWAY zeta=$ZETA twist_feedback_scale=${TWSCALE:-unset(1.0)} N=$N wall_flow=$WF web_min=$WEBMIN max-time=$MAXT gate_only=$GATE_ONLY snapshot=$SNAP ($(cat "$SNAP/COMMIT" 2>/dev/null || echo 'commit file absent')) run=$RUN start $(date -Is)"
 echo "snapshot .so md5: $(md5sum "$SNAP"/src/_aeroelast/*.so | cut -c1-32)"
 echo "env overrides that reach the mesher: [$(env | grep -E '^(V2_BLADE|GMSH|IEA15|MESH)' | tr '\n' ' ')]"
 FILTER='openib\|mlx5\|cables\|subnet\|Local \|not what you wanted\|ignored for this job\|them)\.\|but there are no active'

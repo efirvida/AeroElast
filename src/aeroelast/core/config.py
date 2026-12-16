@@ -543,6 +543,10 @@ class BEMConfig:
     # path), not the reference blade's; only the direction of ``Np`` changes, the projector is not rebuilt.  Opt-in; needs
     # ``deformed_precurve: true`` (``ValueError`` otherwise).  False is the reference direction, bit-identical to before the key.
     deformed_load_direction: bool = False
+    # L5 T61 (S5 S11): which section-rotation estimator feeds the BEM twist.  ``ring`` (default) is the production estimator, bit-identical to
+    # before the key; ``box_skin`` reads the skin between the outer shear-web junctions (T53 ``skin_between_arc``; not the T53 ``box``, which
+    # needs web displacements the BEM never receives).  Needs ``deformed_twist: true`` (``ValueError`` otherwise).
+    twist_estimator: str = "ring"
     include_pitching_moment: bool = True
 
 

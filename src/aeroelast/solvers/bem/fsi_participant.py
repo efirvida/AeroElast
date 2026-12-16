@@ -156,6 +156,13 @@ With the key on, the strip load normal ``cos(a_k) n0 - sin(a_k) span`` takes ``a
 flap plane only).  Only the direction changes; the projector is not rebuilt (see ``_compute_forces``).  Needs ``deformed_precurve: true``
 (``ValueError`` at construction otherwise).  Default false leaves every result of the participant bit-identical.
 
+**Section-rotation estimator** (``bem.twist_estimator``, ``ring`` (default) | ``box_skin``, opt-in; T61 / S5 S11 of
+``odd/tasks/l5-two-way.md``).  ``ring`` is the estimator described below, untouched.  ``box_skin`` reads the same affine fit on the skin
+nodes of the strip's ring that lie between the outer shear-web junctions (both caps, without the nose and the trailing-edge panel; the
+T53 ``skin_between_arc`` read): :meth:`BEMFSIParticipant._init_twist_estimator` fixes the nodes and the rule for strips without a junction
+window once, on the reference geometry.  It is NOT the T53 ``box`` read: the web interiors are not coupling nodes, so their displacement
+never reaches the participant.  Default ``ring`` is bit-identical to the participant before the key.
+
 Elastic twist extraction
 ------------------------
 The local aerodynamic twist at strip *k* on the deformed blade is:
@@ -279,6 +286,8 @@ from pathlib import Path
 from typing import Optional
 
 import numpy as np
+from scipy.sparse import coo_matrix
+from scipy.sparse.csgraph import connected_components
 
 from aeroelast.core.mesh.cone import cone_directions, structure_precone
 from aeroelast.core.mesh.model import MeshModel
@@ -288,11 +297,20 @@ from aeroelast.models.blade.aerodynamics import (
     load_blade_aero,
 )
 from aeroelast.solvers.bem.engine import BEMResult, BEMSolver
-from aeroelast.solvers.bem.force_projection import ForceProjector, ccblade_prebend_cone, mesh_corner_edges
+from aeroelast.solvers.bem.force_projection import (
+    RING_EDGE_SLOPE,
+    ForceProjector,
+    ccblade_prebend_cone,
+    mesh_corner_edges,
+)
 from aeroelast.solvers.bem.section_contour import (
+    box_window_mask,
+    ring_chord_fractions,
+    ring_edge_positions,
     ring_section_rotation,
     ring_tributary_lengths,
     span_section_kinematics,
+    web_junction_window,
 )
 
 logger = logging.getLogger(__name__)
@@ -303,6 +321,19 @@ logger = logging.getLogger(__name__)
 #: shell element connectivity (nothing to take wall lengths from); it is never entered silently.
 SECTION_WEIGHTS_SKIN_ARC = "skin_arc"
 SECTION_WEIGHTS_EQUAL_NO_SKIN_EDGES = "equal_nodal_no_skin_edges"
+
+#: ``bem.twist_estimator`` values (T61): the production ring read and the box read without the webs (T53 ``skin_between_arc``).
+TWIST_ESTIMATOR_RING = "ring"
+TWIST_ESTIMATOR_BOX_SKIN = "box_skin"
+TWIST_ESTIMATORS = (TWIST_ESTIMATOR_RING, TWIST_ESTIMATOR_BOX_SKIN)
+#: A strip ring with no junction window of its own borrows the window of the nearest ring that has one within this span distance [m]
+#: (the web chord positions vary slowly along the span; the ``WINDOW_BORROW_M`` of ``tools/l5tw_t33_twist_diag.py``).
+BOX_SKIN_WINDOW_BORROW_M = 1.0
+
+
+def _web_elements(mesh: MeshModel) -> list:
+    """Elements of the shear-web sets: ``allWebEls`` (gmsh / windIO v2 meshes) and ``*_SW`` (NuMAD stacks); empty for a mesh without them."""
+    return [e for name, members in mesh.element_sets.items() if name.endswith("_SW") or name == "allWebEls" for e in members.elements]
 
 
 def skin_wall_edges(mesh: MeshModel) -> np.ndarray:
@@ -316,10 +347,7 @@ def skin_wall_edges(mesh: MeshModel) -> np.ndarray:
     z 19 m) and the tributary weights were skin+web ones (gmsh-official-mesher T14, L-S64).
     """
     edges = mesh_corner_edges(mesh)
-    web_elements = [
-        e for name, members in mesh.element_sets.items() if name.endswith("_SW") or name == "allWebEls" for e in members.elements
-    ]
-    web = mesh_corner_edges(mesh, web_elements)
+    web = mesh_corner_edges(mesh, _web_elements(mesh))
     if web.size == 0:
         return edges
     n = len(mesh.nodes)
@@ -428,6 +456,23 @@ def _check_theta_source(omega_mesh: str | None, omega_initial: float) -> None:
             f"from the structure (static omega={omega_initial} rad/s, no bem.omega.mesh); "
             "declare bem.omega.mesh / data / vertex and the Theta data in the preCICE config"
         )
+
+
+def twist_estimator_mode(bem_config: dict) -> str:
+    """``bem.twist_estimator`` (default ``ring``): which section-rotation estimator feeds the BEM twist.
+
+    ``ValueError`` for any other value, and for ``box_skin`` without ``deformed_twist`` (the BEM would be given the reference twist, so
+    the key would be a silent no-op).
+    """
+    mode = bem_config.get("twist_estimator", TWIST_ESTIMATOR_RING)
+    if mode not in TWIST_ESTIMATORS:
+        raise ValueError(f"bem.twist_estimator must be one of {TWIST_ESTIMATORS}, got {mode!r}")
+    if mode == TWIST_ESTIMATOR_BOX_SKIN and not bool(bem_config.get("deformed_twist", True)):
+        raise ValueError(
+            "bem.twist_estimator: box_skin needs bem.deformed_twist: true -- with deformed_twist false the BEM is given the "
+            "reference twist and the estimator would not act"
+        )
+    return mode
 
 
 def follower_load_direction_enabled(bem_config: dict) -> bool:
@@ -544,6 +589,13 @@ class BEMFSIParticipant:
     #: Which weights the section rotation reads: ``SECTION_WEIGHTS_SKIN_ARC`` or the named fallback
     #: ``SECTION_WEIGHTS_EQUAL_NO_SKIN_EDGES`` (logged as a WARNING the first time it is used).
     section_weights_mode: str = SECTION_WEIGHTS_EQUAL_NO_SKIN_EDGES
+    #: ``bem.twist_estimator: box_skin`` (T61): per strip the node indices of the box read, ``None`` = that strip reads the ring.  The
+    #: whole attribute is ``None`` for ``ring`` (default).  Class-level so that a participant built without ``__init__`` reads the ring.
+    _strip_box_indices: list[np.ndarray | None] | None = None
+    #: Strips that read the ring although ``box_skin`` is on: no junction window, or fewer than three box nodes (fixed at construction).
+    box_skin_fallback_strips: tuple[int, ...] = ()
+    #: Strips of the last twist read whose box read was ``None`` (rank-deficient) and fell back to the ring.
+    last_box_skin_runtime_fallbacks: int = 0
     #: ``output.write_vtu``: per-window ``fields.vtu`` / ``bem_sections.vtu`` / ``results.pvd`` (L30: a 6000-window run is
     #: ~21 GB).  Class-level so that a participant built without ``__init__`` keeps the historical "write".
     _write_vtu: bool = True
@@ -573,6 +625,7 @@ class BEMFSIParticipant:
         self._blade_aero = blade_aero
         self._bem_cfg = bem_config
         follower_load_direction_enabled(bem_config)  # T58: refuse the key without the deformed precurve at construction
+        twist_estimator_mode(bem_config)  # T61: refuse a bad twist_estimator at construction
         if self._twist_feedback_scale() != 1.0:
             logger.warning(
                 "bem.twist_feedback_scale = %g: the elastic twist fed to the BEM is scaled (diagnostic, T19); "
@@ -728,6 +781,8 @@ class BEMFSIParticipant:
         # When a coupling_node_set filter is applied in the CLI, the coupling
         # mesh has no elements. viz_mesh keeps the full mesh for ParaView output.
         self._viz_mesh: MeshModel = viz_mesh if viz_mesh is not None else mesh
+        # T61: the box nodes of ``bem.twist_estimator: box_skin`` (nothing at all for the default ``ring``)
+        self._init_twist_estimator()
 
         # -- Tip node index (max span coordinate) --------------------------
         # disp[-1] is NOT guaranteed to be the tip — node ordering in the
@@ -1009,6 +1064,7 @@ class BEMFSIParticipant:
         s = self._span_dir
         u_mean = np.zeros((n_strips, 3))
         diagnostics = TwistDiagnostics()
+        self.last_box_skin_runtime_fallbacks = 0
         kinematics = self._section_kinematics_table(displacements)
         for k in range(n_strips):
             idx = self._strip_node_indices[k]
@@ -1029,7 +1085,7 @@ class BEMFSIParticipant:
             # _twist_mesh_to_bem).  A degenerate ring has no measurable section
             # rotation, so that strip keeps its reference twist rather than
             # falling back to a second, disagreeing estimator.
-            omega = self._section_rotation(displacements, self._strip_ring_indices[k], kinematics)
+            omega = self._strip_rotation(displacements, k, kinematics)
             if omega is None:
                 diagnostics.twist_none += 1
             twist_def[k] = self._ref_twist[k] + twist_scale * (
@@ -1516,6 +1572,119 @@ class BEMFSIParticipant:
             bending=bending,
             tangent=tangent,
         )
+
+    def _strip_rotation(
+        self,
+        displacements: np.ndarray,
+        k: int,
+        table: tuple[np.ndarray, np.ndarray, np.ndarray] | None = None,
+    ) -> float | None:
+        """Section rotation [rad] of strip ``k`` under ``bem.twist_estimator``: the box read when the strip has one, else the ring read.
+
+        ``ring`` (default): exactly :meth:`_section_rotation` on the strip's read ring, as before the key.  ``box_skin``: the same
+        estimator on the strip's box nodes (:meth:`_init_twist_estimator`); a strip without box nodes, or whose box cannot define a
+        section (``None``), reads the ring and the second case is counted in ``last_box_skin_runtime_fallbacks``.
+        """
+        ring = self._strip_ring_indices[k]
+        box = None if self._strip_box_indices is None else self._strip_box_indices[k]
+        if box is None:
+            return self._section_rotation(displacements, ring, table)
+        omega = self._section_rotation(displacements, box, table)
+        if omega is None:
+            self.last_box_skin_runtime_fallbacks += 1
+            return self._section_rotation(displacements, ring, table)
+        return omega
+
+    def _init_twist_estimator(self) -> None:
+        r"""Fix the box nodes of every strip for ``bem.twist_estimator: box_skin`` (T61); nothing for ``ring``.
+
+        **Box nodes** are the skin nodes of the strip's read ring whose chord fraction lies between the outer shear-web junctions of
+        the ring (both caps and the two junction columns; not the nose, not the trailing-edge panel).  The junctions come from the full
+        shell mesh (``viz_mesh``: the coupling mesh keeps only the skin nodes, so its webs are gone): the *full ring* is the ring's skin
+        nodes plus the interior nodes of the web rows that end on its junctions (a web row is a connected component of the flat web
+        edges, ``|d span| < RING_EDGE_SLOPE * length``; its interior nodes are the nodes of ``viz_mesh`` that are not coupling nodes),
+        the chord fraction is :func:`section_contour.ring_chord_fractions` of the full ring, and a junction is a full-ring node of
+        in-ring degree three or more over the corner edges of ``viz_mesh``.  The ring has a window iff it has exactly four junctions
+        (:func:`section_contour.web_junction_window`).  Everything is evaluated on the reference geometry, once.
+
+        **Window rule.**  A strip ring with no window of its own (a seam where it steps has three or five junctions) takes the window of
+        the nearest ring of the blade that has one, by mean span coordinate, within ``BOX_SKIN_WINDOW_BORROW_M``.  **Fallback rule.**  A
+        strip with no window, or fewer than three box nodes, reads the ring (:meth:`_strip_rotation`); those strips are
+        ``box_skin_fallback_strips`` and a WARNING names them.  The estimator on the box nodes is :meth:`_section_rotation`, so the
+        weights are the production skin tributary lengths and the bending / tangent table is the production one.  The web interiors
+        are never read (their displacements are not coupled): this is not the T53 ``box`` read.
+
+        ``ValueError`` when the mesh has no shear-web element set (no junction can exist: the key would be a silent no-op).
+        """
+        self._strip_box_indices = None
+        self.box_skin_fallback_strips = ()
+        if twist_estimator_mode(self._bem_cfg) != TWIST_ESTIMATOR_BOX_SKIN:
+            return
+        full = self._viz_mesh
+        web_elements = _web_elements(full)
+        if not web_elements:
+            raise ValueError(
+                "bem.twist_estimator: box_skin needs the shear webs: the mesh has no web element set (allWebEls / *_SW), so no junction "
+                "window exists"
+            )
+        coords = full.coords_array
+        index_in_full = full.node_id_to_index
+        to_full = np.array([index_in_full[node.id] for node in self._mesh.nodes], dtype=np.intp)
+        n_full = len(coords)
+        is_coupling = np.zeros(n_full, dtype=bool)
+        is_coupling[to_full] = True
+        span_full = coords @ self._span_dir
+        web_edges = mesh_corner_edges(full, web_elements)
+        length = np.linalg.norm(coords[web_edges[:, 0]] - coords[web_edges[:, 1]], axis=1)
+        flat = web_edges[np.abs(span_full[web_edges[:, 0]] - span_full[web_edges[:, 1]]) < RING_EDGE_SLOPE * length]
+        _, row = connected_components(coo_matrix((np.ones(len(flat)), (flat[:, 0], flat[:, 1])), shape=(n_full, n_full)), directed=False)
+        in_row = np.zeros(n_full, dtype=bool)
+        in_row[flat.ravel()] = True
+        touches_web = np.bincount(web_edges.ravel(), minlength=n_full) > 0
+        all_edges = mesh_corner_edges(full)
+
+        def ring_window_and_fractions(ring: np.ndarray) -> tuple[tuple[float, float] | None, np.ndarray, np.ndarray]:
+            """Window, chord fractions and global indices of the full ring of the (coupling-indexed) ``ring``."""
+            skin = to_full[ring]
+            junction = skin[touches_web[skin] & in_row[skin]]
+            interior = np.flatnonzero(np.isin(row, row[junction]) & in_row & ~is_coupling)
+            members = np.union1d(skin, interior)
+            fractions = ring_chord_fractions(coords[members], self._span_dir)
+            return web_junction_window(fractions, ring_edge_positions(members, all_edges)), fractions, members
+
+        donors: list[tuple[float, tuple[float, float]]] = []  # (mean span, window) of every ring of the blade that has a window
+        for k, groups in enumerate(self._projector._strip_ring_groups):
+            for group in groups:
+                ring = self._strip_node_indices[k][np.asarray(group, dtype=np.intp)]
+                if len(ring) >= 3:
+                    window, _, _ = ring_window_and_fractions(ring)
+                    if window is not None:
+                        donors.append((float(self._mesh_span[ring].mean()), window))
+        boxes: list[np.ndarray | None] = []
+        for strip_ring in self._strip_ring_indices:
+            ring = np.asarray(strip_ring, dtype=np.intp)
+            box = None
+            if len(ring) >= 3:
+                window, fractions, members = ring_window_and_fractions(ring)
+                if window is None and donors:
+                    z = float(self._mesh_span[ring].mean())
+                    z_donor, window_donor = min(donors, key=lambda d: abs(d[0] - z))
+                    if abs(z_donor - z) <= BOX_SKIN_WINDOW_BORROW_M:
+                        window = window_donor
+                if window is not None:
+                    keep = ring[box_window_mask(fractions[np.searchsorted(members, to_full[ring])], window)]
+                    box = keep if len(keep) >= 3 else None
+            boxes.append(box)
+        self._strip_box_indices = boxes
+        self.box_skin_fallback_strips = tuple(k for k, box in enumerate(boxes) if box is None)
+        logger.info("BEM twist estimator box_skin: %d of %d strips read the box", len(boxes) - len(self.box_skin_fallback_strips), len(boxes))
+        if self.box_skin_fallback_strips:
+            logger.warning(
+                "BEM twist estimator box_skin: strips %s have no junction window within %.1f m (or fewer than three box nodes) and read "
+                "the ring (production) estimator",
+                list(self.box_skin_fallback_strips),
+                BOX_SKIN_WINDOW_BORROW_M,
+            )
 
     # -----------------------------------------------------------------------
     # BEM and projector reconstruction on deformed geometry

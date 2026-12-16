@@ -588,6 +588,7 @@ What the BEM participant takes from the structure each coupling step, one key pe
 | `deformed_precurve` | `false` | flap (out-of-plane) axis displacement as CCBlade `precurve` |
 | `deformed_presweep` | `true` | edge (in-plane) axis displacement toward the trailing edge as CCBlade `presweep` |
 | `deformed_load_direction` | `false` | the strip load normal `Np` follows the deformed flap-plane axis the BEM is given (follower loads); needs `deformed_precurve: true` |
+| `twist_estimator` | `ring` | which section-rotation estimator feeds the BEM twist: `ring` (production, the whole ring) or `box_skin` (the skin between the outer shear-web junctions); `box_skin` needs `deformed_twist: true` |
 
 `deformed_presweep` defaults to `true` (user decision 2026-12-15; `odd/tasks/l5-two-way.md` S7, T50 / T51). It is independent of the
 other three keys, so a case that feeds **no** deformation to the BEM (a one-way case: `deformed_twist: false`, `deformed_radius: false`)
@@ -603,6 +604,16 @@ Rhub, Rtip)`; the fixed precone stays in `span` / `n0` (the coned structure) and
 nothing is counted twice. Flap plane only (CCBlade's cone is built from the flap-plane coordinates; `presweep` does not enter it), `Tp` stays on the
 rotor tangential, and the projector (strips, weights, widths) is not rebuilt, which is why the implicit coupling keeps its contraction. Without
 `deformed_precurve: true` the participant raises `ValueError` at construction. Default `false` is bit-identical to the participant before the key.
+
+`twist_estimator` (opt-in, `odd/tasks/l5-two-way.md` T61) chooses which nodes of each strip's ring the section rotation (the elastic twist added to the BEM twist) is fitted on. `ring`
+(default; the key may be absent) is the production estimator, unchanged and bit-identical to the participant before the key: the antisymmetric part of the in-plane affine fit over the whole ring,
+weighted by the tributary skin wall length. `box_skin` fits the same estimator, with the same weights and the same bending / tangent table, on the skin nodes of the ring that lie **between the outer
+shear-web junctions** (both caps; not the nose, not the trailing-edge panel). It is **not** the box read (caps plus webs) of `logs/l5_twoway/t53/`: the web interiors are not coupling nodes
+(`coupling_node_set: allOuterShellNods`), so their displacements never reach the participant. The junction window (exactly four junctions of in-ring degree >= 3 on the ring completed with its web
+rows, as a chord-fraction interval) is read once on the reference geometry from the full shell mesh (`viz_mesh`). A ring with no window of its own borrows the window of the nearest ring that has
+one within 1.0 m of span; a strip with none (or with fewer than three box nodes, or whose box fit is rank-deficient) **falls back to the `ring` read**; the construction-time fallback strips are
+logged at WARNING and kept in `box_skin_fallback_strips`, the run-time ones counted in `last_box_skin_runtime_fallbacks`. A value other than `ring` / `box_skin`, `box_skin` with
+`deformed_twist: false`, and `box_skin` on a mesh without a shear-web element set (`allWebEls` / `*_SW`) raise `ValueError` at construction. The production default is not changed by the key.
 
 ---
 

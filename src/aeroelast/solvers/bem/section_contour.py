@@ -542,6 +542,23 @@ def cell_adjacency(cells: list[SectionCell]) -> dict[tuple[int, int], list[int]]
     return adjacency
 
 
+def ring_edge_positions(ring: np.ndarray, edges: np.ndarray) -> np.ndarray:
+    """``(E', 2)`` positions **in** ``ring`` of the edges with both ends in ``ring`` (rows in the order of ``edges``).
+
+    ``ring`` holds global node indices and ``edges`` the ``(E, 2)`` undirected element edges of the mesh in the same index
+    space.  The one lookup of the in-ring walls: :func:`ring_tributary_lengths` and :func:`web_junction_window` both read it.
+    """
+    ring = np.asarray(ring, dtype=np.intp).ravel()
+    edges = np.asarray(edges, dtype=np.intp).reshape(-1, 2)
+    if ring.size == 0 or edges.size == 0:
+        return np.zeros((0, 2), dtype=np.intp)
+    order = np.argsort(ring, kind="stable")
+    sorted_ring = ring[order]
+    pos = np.searchsorted(sorted_ring, edges).clip(max=ring.size - 1)
+    inside = (sorted_ring[pos] == edges).all(axis=1)
+    return order[pos[inside]]
+
+
 def ring_tributary_lengths(ring: np.ndarray, edges: np.ndarray, coords: np.ndarray) -> np.ndarray:
     """Tributary wall length [m] of every node of one ring: half of each in-ring wall edge it ends.
 
@@ -553,23 +570,53 @@ def ring_tributary_lengths(ring: np.ndarray, edges: np.ndarray, coords: np.ndarr
     in-ring edge gets zero.
     """
     ring = np.asarray(ring, dtype=np.intp).ravel()
-    edges = np.asarray(edges, dtype=np.intp).reshape(-1, 2)
     weights = np.zeros(ring.size)
-    if ring.size == 0 or edges.size == 0:
+    local = ring_edge_positions(ring, edges)
+    if local.size == 0:
         return weights
-    order = np.argsort(ring, kind="stable")
-    sorted_ring = ring[order]
-    pos = np.searchsorted(sorted_ring, edges).clip(max=ring.size - 1)
-    inside = (sorted_ring[pos] == edges).all(axis=1)
-    if not inside.any():
-        return weights
-    walls = edges[inside]
     coords = np.asarray(coords, dtype=float)
-    half = 0.5 * np.linalg.norm(coords[walls[:, 0]] - coords[walls[:, 1]], axis=1)
-    local = order[pos[inside]]
+    half = 0.5 * np.linalg.norm(coords[ring[local[:, 0]]] - coords[ring[local[:, 1]]], axis=1)
     np.add.at(weights, local[:, 0], half)
     np.add.at(weights, local[:, 1], half)
     return weights
+
+
+def ring_chord_fractions(points: np.ndarray, span_dir: np.ndarray) -> np.ndarray:
+    """Chord fraction of every node of one ring: ``0`` and ``1`` at the extremes of its principal in-plane axis.
+
+    The nodes are projected on the section plane (:func:`section_plane_axes`), the principal axis of their covariance is the
+    chord line, and the fraction is the coordinate along it scaled to the ring's extent.  Which end is ``0`` is arbitrary
+    (the sign of an eigenvector); the fractions of the web junctions are read as a window, which does not depend on it.
+    """
+    pts = _as_points(points)
+    u_axis, v_axis = section_plane_axes(span_dir)
+    plane = np.column_stack([pts @ u_axis, pts @ v_axis])
+    centred = plane - plane.mean(axis=0)
+    axis = np.linalg.eigh(np.cov(centred.T))[1][:, -1]
+    chord = centred @ axis
+    return (chord - chord.min()) / (chord.max() - chord.min())
+
+
+def web_junction_window(fractions: np.ndarray, wall_positions: np.ndarray) -> tuple[float, float] | None:
+    """Chord-fraction window ``(f_lo, f_hi)`` of the outer shear-web junctions of one full ring, ``None`` without one.
+
+    ``fractions`` are :func:`ring_chord_fractions` of the full ring (skin nodes plus the interior nodes of its web rows) and
+    ``wall_positions`` the ``(E', 2)`` in-ring wall edges as positions in the ring (:func:`ring_edge_positions`).  A junction is a
+    node of in-ring degree three or more (two skin walls and a web wall).  The ring has a window iff it has exactly four
+    junctions (two webs): a seam where the ring steps leaves three or five and no window of its own.
+    """
+    fractions = np.asarray(fractions, dtype=float)
+    degree = np.bincount(np.asarray(wall_positions, dtype=np.intp).ravel(), minlength=fractions.size)
+    junction = degree >= 3
+    if int(junction.sum()) != 4:
+        return None
+    return float(fractions[junction].min()), float(fractions[junction].max())
+
+
+def box_window_mask(fractions: np.ndarray, window: tuple[float, float], tolerance: float = 1.0e-9) -> np.ndarray:
+    """Nodes whose chord fraction lies between the outer web junctions, junctions included (the box between the webs)."""
+    fractions = np.asarray(fractions, dtype=float)
+    return (fractions >= window[0] - tolerance) & (fractions <= window[1] + tolerance)
 
 
 def span_section_kinematics(
