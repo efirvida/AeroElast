@@ -53,3 +53,78 @@ def test_generator_presweep_unset_writes_no_key_and_false_pins_it():
     assert '"${PRESWEEP:=}"' in text
     assert re.search(r'if \[ "\$PRESWEEP" = false \]; then', text)
     assert "deformed_presweep: false" in text
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# the other four case generators (T54: found by the verifier of 7735daa5)
+# ---------------------------------------------------------------------------------------------------------------
+SLURM = REPO / "scripts/slurm"
+ONE_WAY_GENERATORS = ["l5_t18_run.sbatch", "l5_t19_run.sbatch", "l5_t20_run.sbatch", "l5_t26_run.sbatch"]
+TEMPLATE = REPO / "tools/l5tw_t5_cases/fluid.yaml.in"
+
+
+def _feedback_block(script: str) -> str:
+    """The generator lines from the ``ONEWAY=true`` switch to the ``RADIUS=false`` edit: they only touch ``$RUN/case/fluid.yaml``."""
+    lines = (SLURM / script).read_text().splitlines()
+    start = next(i for i, ln in enumerate(lines) if ln.startswith('if [ "$ONEWAY" = true ]; then'))
+    stop = next(i for i, ln in enumerate(lines) if i > start and ln.startswith('if [ "$RADIUS" = false ]'))
+    return "\n".join(lines[start : stop + 1])
+
+
+def _generate(script: str, tmp_path: Path, oneway: str) -> str:
+    """Run the generator's own feedback block on the rendered case template; return the generated fluid.yaml."""
+    import subprocess
+
+    run = tmp_path / oneway
+    (run / "case").mkdir(parents=True)
+    (run / "case/fluid.yaml").write_text(TEMPLATE.read_text())
+    env = {"PATH": "/usr/bin:/bin", "RUN": str(run), "ONEWAY": oneway, "PRECURVE": "true", "TWIST": "true", "RADIUS": "true"}
+    subprocess.run(["bash", "-c", "set -e\n" + _feedback_block(script)], env=env, check=True, capture_output=True, timeout=60)
+    return (run / "case/fluid.yaml").read_text()
+
+
+@pytest.mark.parametrize("script", ONE_WAY_GENERATORS)
+def test_one_way_generators_pin_the_edge_channel_off(script, tmp_path):
+    """``ONEWAY=true`` writes ``deformed_presweep: false`` with the other three keys, once, on the line after ``deformed_precurve``."""
+    text = _generate(script, tmp_path, "true")
+    assert _key(text) == ["false"]
+    for k in ("twist", "radius", "precurve"):
+        assert re.search(rf"^  deformed_{k}: false\b", text, flags=re.MULTILINE), k
+    lines = text.splitlines()
+    i = next(n for n, ln in enumerate(lines) if ln.startswith("  deformed_precurve:"))
+    assert lines[i + 1].startswith("  deformed_presweep: false")
+
+
+@pytest.mark.parametrize("script", ONE_WAY_GENERATORS)
+def test_two_way_generators_leave_the_edge_channel_to_the_default(script, tmp_path):
+    """``ONEWAY=false``: the generated fluid.yaml is the template, byte for byte (no key written, default on)."""
+    assert _generate(script, tmp_path, "false") == TEMPLATE.read_text()
+
+
+def test_real_constructor_key_absent_is_true_and_false_differs_from_both(monkeypatch):
+    """The verifier's second probe: participants built by the real constructor, an edge-only displacement field."""
+    import numpy as np
+
+    pytest.importorskip("_aeroelast", reason="Rust backend not available")
+    from aeroelast.solvers.bem import fsi_participant as fp
+    from tests.validation.bem.test_load_frame_local_tangent import _prebent_blade
+    from tests.validation.bem.test_prebend_guard import BEM_CONFIG, _mesh
+
+    class _Recorder:  # the constructor only stores the solver; the presweep of a displacement field needs no CCBlade
+        def __init__(self, blade_aero, **kwargs):
+            pass
+
+    monkeypatch.setattr(fp, "BEMSolver", _Recorder)
+
+    def build(**cfg):
+        return fp.BEMFSIParticipant(_mesh(), _prebent_blade(-1.5), {**BEM_CONFIG, **cfg})
+
+    absent, on, off = build(), build(deformed_presweep=True), build(deformed_presweep=False)
+    t = on._projector._rotor_tangential_dir  # the leading-edge side: a displacement along -t is toward the trailing edge
+    z = on._ref_coords[:, 2]
+    u = -np.outer(0.01 * (z - z.min()), t)  # edge only: no flap, no axial component
+    p_absent, p_on = absent._compute_deformed_presweep(u), on._compute_deformed_presweep(u)
+    assert p_absent is not None and p_on is not None
+    np.testing.assert_array_equal(p_absent, p_on)
+    assert np.max(np.abs(p_on - on._blade_aero.sweep)) > 0.0  # the field really moved the sweep
+    assert off._compute_deformed_presweep(u) is None  # false: no presweep at all, not the reference sweep

@@ -67,6 +67,11 @@ esac
 if [ "$WEBMIN" != none ]; then sed -i 's|^\( *\)chord_divisions: \(.*\)$|\1chord_divisions: \2\n\1web_min_thickness: '"$WEBMIN"'   # T17 (L43): total-thickness floor of the web elements at the free end [m]|' "$RUN/case/fluid.yaml" "$RUN/case/solid.yaml"; fi
 grep -n "tip_cap\|kg_use_deformed_coords\|web_min_thickness" "$RUN/case/fluid.yaml" "$RUN/case/solid.yaml"
 if [ "$ONEWAY" = true ]; then TWIST=false; RADIUS=false; PRECURVE=false; fi
+if [ "$ONEWAY" = true ]; then
+  # the edge channel is off with the others (bem.deformed_presweep defaults to true since 7735daa5): written explicitly, an older snapshot ignores it
+  sed -i 's|^\(  deformed_precurve:.*\)$|\1\n  deformed_presweep: false        # ONEWAY: the edge channel off (default true)|' "$RUN/case/fluid.yaml"
+  grep -q "^  deformed_presweep: false" "$RUN/case/fluid.yaml" || { echo "deformed_presweep did not reach $RUN/case/fluid.yaml"; exit 3; }
+fi
 if [ "$PRECURVE" = false ]; then sed -i 's|^\(  deformed_precurve:\) true|\1 false|' "$RUN/case/fluid.yaml"; fi
 if [ "$TWIST" = false ]; then sed -i 's|^\(  deformed_twist:\) true|\1 false|' "$RUN/case/fluid.yaml"; fi
 if [ "$RADIUS" = false ]; then sed -i 's|^\(  deformed_radius:\) true|\1 false|' "$RUN/case/fluid.yaml"; fi
