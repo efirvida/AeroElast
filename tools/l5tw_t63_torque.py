@@ -171,6 +171,9 @@ def one_run(run: Path, follow: bool, times, ba, stamp) -> dict:
         sfull = np.concatenate(([0.0], sweep, [rotor.presweepTip]))
         _x_az, y_az, z_az, cone, _s = _bem.definecurvature(rfull, cfull, sfull, rotor.precone)
         cone, z_az, y_az = cone[1:-1], z_az[1:-1], y_az[1:-1]
+        import l5tw_t63_rigid as R63
+
+        rule = R63.rule_set(np_, tp_, R63.rotor_arrays(rotor), dr)  # A: CCBlade, B: trapezoid over dr, C: midpoint over the projector's strip widths (T63 follow-up, Q3)
         t_dr = float((np_ * np.cos(cone) * dr).sum())
         q_dr = float((tp_ * z_az * dr).sum())
         a_k = ccblade_prebend_cone(dba.r, dba.prebend, dba.hub_radius, dba.tip_radius) if follow else ccblade_prebend_cone(ba.r, ba.prebend, ba.hub_radius, ba.tip_radius)
@@ -180,7 +183,7 @@ def one_run(run: Path, follow: bool, times, ba, stamp) -> dict:
         per_snap.append({"t": t, "csv_torque_Nm": csv_q, "csv_thrust_N": csv_t, "bem_torque_per_blade_Nm": bem_q, "bem_thrust_per_blade_N": bem_t, "torque": tt, "thrust": th,
                          "closed_form": {"E_x": cf["E_x"], "E_z": cf["E_z"]}, "ccb_instant": {"T": float(t_ccb), "Q": float(q_ccb), "T_dr": t_dr, "Q_dr": q_dr}, "dr_def_over_dr_csv_sum": float(dr.sum() / dr_csv.sum()),
                          "tangential": {"Fx_nodal": float(F[:, 0].sum()), "Tp_dr_def": float((tp_ * dr).sum()), "lever_nodal_def": float((tt["Qt_ref"] + tt["dQ_z"]) / F[:, 0].sum()), "lever_ccb": float(q_dr / (tp_ * dr).sum())},
-                         "rebuilt_thrust_strip_N": t_strip, "tp_sign_check": sign_tp, "max_cone_deg": float(np.degrees(np.abs(cone).max()))})
+                         "rule": rule, "rebuilt_thrust_strip_N": t_strip, "tp_sign_check": sign_tp, "max_cone_deg": float(np.degrees(np.abs(cone).max()))})
         stamp(f"{run.name} t={t}: nodal Q_ref {tt['Q_ref']:.5e} Q_def {tt['Q_def']:.5e} csv {csv_q:.5e}; CCBlade instant Q {q_ccb:.5e} (Q_dr {q_dr:.5e}); T nodal {th['T']:.5e} csv {csv_t:.5e} ccb {t_ccb:.5e} T_dr {t_dr:.5e}")
     rev = (perf["Time [s]"] > 60.0 - 794 * 0.01 + 1e-9) & (perf["Time [s]"] <= 60.0 + 1e-9)
     revb = (rep["Time [s]"] > 60.0 - 794 * 0.01 + 1e-9) & (rep["Time [s]"] <= 60.0 + 1e-9)
@@ -212,6 +215,9 @@ def summarize(rec: dict) -> dict:
         out[k] = mean(sn, "thrust", k)
     out["ccb_instant"] = {k: mean(sn, "ccb_instant", k) for k in ("T", "Q", "T_dr", "Q_dr")}
     out["rebuilt_thrust_strip_N"] = mean(sn, "rebuilt_thrust_strip_N")
+    out["rule_mean"] = {k: {q: mean(sn, "rule", k, q) for q in ("T", "Q", "M")} for k in ("A", "B", "C")}
+    out["rule_split"] = {q: {"pure_length": 1.0 - out["rule_mean"]["B"][q] / out["rule_mean"]["A"][q], "end_rule": out["rule_mean"]["C"][q] / out["rule_mean"]["B"][q] - 1.0,
+                             "net": out["rule_mean"]["C"][q] / out["rule_mean"]["A"][q] - 1.0} for q in ("T", "Q", "M")}
     out["d_ref_pct"] = pct(out["Q_ref"], q_csv)  # the G1 number
     out["gate_a"] = gate_a([s["torque"]["Q_def"] for s in sn], [s["csv_torque_Nm"] for s in sn], [s["thrust"]["T"] for s in sn], [s["csv_thrust_N"] for s in sn])
     return out
