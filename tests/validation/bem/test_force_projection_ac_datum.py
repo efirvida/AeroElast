@@ -61,6 +61,7 @@ from aeroelast.solvers.bem.force_projection import ForceProjector  # noqa: E402
 from tests.support.openfast_bem import build_blade_aero_from_aerodyn  # noqa: E402
 
 from tests.support.paths import DATA_DIR, V2_BLADE_YAML  # noqa: E402
+from tests.validation.bem.test_load_frame_local_tangent import _ccblade_lengths  # noqa: E402
 
 YAML = V2_BLADE_YAML  # windIO 2.x official file (gmsh-official-mesher T14)
 AD_PRIMARY = DATA_DIR / "reference" / "iea15mw_openfast" / "case" / "IEA-15-240-RWT_AeroDyn15.dat"
@@ -380,8 +381,12 @@ def test_moment_conservation(blade_case, rated_bem, station_rings):
     a wrong AC or a wrong AC->centroid arm is invisible to it.  Here the applied
     moment ``sum_j r_j x f_j`` of the returned nodal forces is compared with
 
-        sum_k [ r_ac_k x F_k + Mp_k dr_k span_dir ],
-        F_k = Np_k dr_k z_rotor + Tp_k dr_k t_rotor,
+        sum_k [ r_ac_k x F_k + Mp_k L_k span_dir ],
+        F_k = Np_k L_k z_rotor + Tp_k L_k t_rotor,
+
+    ``L_k`` is the length CCBlade integrates the station's per-unit-length load over (its trapezoid weight on the path ``[Rhub, r_1 .. r_n,
+    Rtip]``, from CCBlade's own ``definecurvature``; L5 T64 -- until then the radial strip width ``dr_k = strip.dr``, which is still the weight of
+    the chord-axis geometry below).
 
     ``z_rotor``/``t_rotor`` are the rotor-plane frame the BEM pair is defined
     in, built here from the configured reference pair (issue #26); the force is
@@ -407,6 +412,7 @@ def test_moment_conservation(blade_case, rated_bem, station_rings):
     )
     moment_expected = np.zeros(3)
     mp_total = 0.0
+    length = _ccblade_lengths(blade_aero, 0.0)  # the BEM of ``rated_bem`` is built with no precone; the path length does not depend on it
 
     # The rotor-plane frame the BEM pair rides (issue #26): the configured pair,
     # orthonormalised against the span, with the normal's sense taken from
@@ -425,12 +431,12 @@ def test_moment_conservation(blade_case, rated_bem, station_rings):
         ac_frac = blade_aero.stations[k].airfoil.aerodynamic_center
         r_ac = pts[le_i] + ac_frac * (pts[te_i] - pts[le_i])
         F = (
-            float(rated_bem.Np[k]) * strip.dr * rotor_normal
-            + float(rated_bem.Tp[k]) * strip.dr * rotor_tangential
+            float(rated_bem.Np[k]) * length[k] * rotor_normal
+            + float(rated_bem.Tp[k]) * length[k] * rotor_tangential
         )
-        M_ac = float(rated_bem.Mp[k]) * strip.dr * SPAN_DIR
+        M_ac = float(rated_bem.Mp[k]) * length[k] * SPAN_DIR
         moment_expected += np.cross(r_ac, F) + M_ac
-        mp_total += abs(float(rated_bem.Mp[k]) * strip.dr)
+        mp_total += abs(float(rated_bem.Mp[k]) * length[k])
 
     err = float(np.linalg.norm(moment_applied - moment_expected))
     rel = err / float(np.linalg.norm(moment_expected))
@@ -438,7 +444,7 @@ def test_moment_conservation(blade_case, rated_bem, station_rings):
         f"\n|M_applied| = {np.linalg.norm(moment_applied):.6e} N*m\n"
         f"|M_expected| = {np.linalg.norm(moment_expected):.6e} N*m\n"
         f"|M_applied - M_expected| = {err:.6e} N*m ({rel:.4e} relative)\n"
-        f"sum_k |Mp*dr| = {mp_total:.6e} N*m; error = {err / mp_total:.2f} x Mp"
+        f"sum_k |Mp*L| = {mp_total:.6e} N*m; error = {err / mp_total:.2f} x Mp"
     )
     assert rel <= MOMENT_TOL, (
         f"moment error {err:.6e} N*m is {rel:.4f} of |M_expected| (bound {MOMENT_TOL})"

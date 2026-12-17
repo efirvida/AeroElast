@@ -18,11 +18,13 @@ load, is what lets a load-source defect of the L37 kind show.
 
 Integration rules (stated, they differ and the difference is accounted for, not fitted):
 
-* projector: ``F_k = Np_k dr_k n_k`` with ``n_k`` the normal to the strip's **local undeformed tangent** (S40/D1: the
+* projector: ``F_k = Np_k L_k n_k`` with ``n_k`` the normal to the strip's **local undeformed tangent** (S40/D1: the
   rotor normal of the coned span turned by the prebend part of CCBlade's cone angle, ``force_projection.
   ccblade_prebend_cone``; its rotor-axis component is ``cos(precone + prebend slope)``, CCBlade's ``cos(cone)``),
-  ``dr_k = r_high - r_low`` with interior edges at the station midpoints and the first/last strips extended by a mirrored
-  half cell (``force_projection.strip_edges``).  The tangential force ``Tp_k dr_k`` rides the rotor tangent (+x).
+  ``L_k`` CCBlade's own trapezoid weight of the station (L5 T64, ``force_projection.ccblade_strip_lengths``: half of the two
+  adjacent segments of the path ``[Rhub, r_1 .. r_n, Rtip]``, the hub and tip nodes unloaded).  Until T64 it was ``dr_k = r_high - r_low``
+  with interior edges at the station midpoints and the first/last strips extended by a mirrored half cell
+  (``force_projection.strip_edges``): the numbers of the next paragraph.  The tangential force ``Tp_k L_k`` rides the rotor tangent (+x).
 * CCBlade (``bem.f90::thrustTorque``): trapezoid over arc length ``s`` of ``[Rhub, r_1..r_n, Rtip]`` with zero end loads,
   ``T = int Np cos(cone) ds``, ``Q = int Tp z_az ds``; ``cone`` is the total cone angle (precone plus the local prebend
   slope), ``z_az`` the azimuthal-plane lever arm (``r cos(precone)`` + curvature terms).
@@ -33,6 +35,9 @@ it, so the projector's rotor-plane normal is ``c x span`` of the coned blade and
 axis **by construction**: the test applies **no** hand ``cos(precone)`` factor (the T55 version removed it by hand, +0.628 %
 after it, +0.872 % without, with the straight structure).  The tangential force rides ``+x`` (the cone is about ``x``), the
 torque arm is ``r cos(precone)``, as CCBlade's ``z_az``.
+
+L5 T64 (S5 S11): the remainder below is gone.  ``F_axial`` over ``T/3`` is now within the 1e-3 of the last test of this file (it was +0.061 %
+before: the two errors named below, -0.19 % and +0.25 %, cancelling); the 0.5 % bound of the first test is unchanged.
 
 S40 / T62 (L102 D1): ``F_axial`` was +0.628 % with the coned structure alone (one ``cos(precone)`` for the blade) and is
 +0.061 % with ``Np`` normal to the local tangent.  The remainder is the integration rule, not the frame
@@ -75,6 +80,13 @@ REPO_ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(REPO_ROOT / "tools"))
 
 TOL = 0.005  # relative, see the module docstring
+TOL_CCBLADE = 1.0e-3  # L5 T64: nodal resultant over CCBlade's own integral, rigid blade (the task's bound, set before the first run)
+# The rigid blade hides the old rule: its pure-length part (-0.19 %) and end-rule part (+0.25 %) cancel (T63 Q3), so before T64 the 1e-3 bound
+# is met by luck (measured on HEAD: thrust +6.07e-4, strip torque -1.21e-4).  The rule is exact by construction now (the weights ARE CCBlade's
+# trapezoid), so what is left is the azimuth sampling of the mean (36 azimuths against CCBlade's own sector average): 4.2e-6 / 4.8e-6 measured.
+# TOL_RULE pins the exactness 25 x above that and 6 x / 1.2 x below the old rule's accidental cancellation.  Chosen AFTER the RED measurement (disclosed
+# in logs/l5_twoway/t64/README.md); it is not a physical tolerance and is not used for any anchor.
+TOL_RULE = 1.0e-4
 STRIP_SPAN_SHARE_MAX = 1e-9  # per strip, along the local undeformed tangent (S40); an identity of the rule
 SAME_GEOMETRY_TOL = 1e-6
 
@@ -131,7 +143,7 @@ def test_nodal_resultants_equal_bem_integrals_at_rated_production_load(productio
         f"span {np.array2string(prod._span_dir, precision=4)});  max strip |F_k . t_k|/|F_k| = {strip_share:.2e}"
     )
     # attribution of the gap (printed, not asserted): the projector's own rule on the same BEM arrays, azimuth mean
-    dr = prod._projector.strip_widths(results[0])
+    dr = prod._projector.integration_lengths(results[0])  # T64: CCBlade's path weights (the radial strip widths until then)
     proj_T = float(np.mean([np.sum(np.asarray(r.Np) * dr) for r in results]))
     r_arm = np.asarray(results[0].r)
     proj_Q = float(np.mean([np.sum(np.asarray(r.Tp) * dr * r_arm) for r in results]))
@@ -156,3 +168,49 @@ def test_nodal_resultants_equal_bem_integrals_at_rated_production_load(productio
     )
     assert abs(t_cone) < TOL, f"axial force {t_cone:+.4%} off T/{n_blades} (bound {TOL:.1%}, no hand cos(precone) factor)"
     assert abs(q_cone) < TOL, f"torque {q_cone:+.4%} off Q/{n_blades} (bound {TOL:.1%})"
+
+
+def test_nodal_thrust_and_torque_equal_ccblades_integrals_within_1e3_rigid(production):
+    """L5 T64 (S5 S11): the projector applies the load CCBlade integrates -- the 1e-3 statement the 0.5 % test above could not make.
+
+    Same production load and fixture as above (rigid, rated, 36-azimuth mean, N20 coupling mesh).  Compared like with like against CCBlade's
+    own ``T/3`` and ``Q/3`` (``prod._bem_solver``, azimuth-averaged):
+
+    * the nodal axial force ``sum F . axis`` against ``T/3``;
+    * the tangential force of each strip times CCBlade's own lever ``z_az`` (``_bem.definecurvature`` on the arrays the rotor holds) against
+      ``Q/3`` -- the load the projector applies in the definition of CCBlade's ``Q``, which has no radial-force x tangential-offset lever (T63).
+
+    Bound ``1e-3``, set by the task (L169 a) before the first run.  Before T64 the projector multiplied ``Np`` / ``Tp`` by the radial
+    width ``dr`` (midpoint rule, mirrored half cells): the pure-length part (-0.19 %) and the end-rule part (+0.25 %) cancel on the rigid
+    blade to +0.06 % in thrust (T63 Q3), and the strip torque missed by +0.4 %.  Printed, not asserted: the nodal tangential-force-times-radius
+    ``Qt = sum (X_z - X0_z) F_x`` at the node positions, which differs from the strip statement by the lever the mesh carries (the strip
+    centroid of the nodes against CCBlade's station lever), and the total nodal torque.  Those are geometry of the mesh against the BEM
+    stations, not of the integration length; the number is in ``logs/l5_twoway/t64/README.md``.
+    """
+    from ccblade import _bem
+
+    cfg, prod, f_cpl, results, ref = production
+    n_blades = int(cfg["bem"]["n_blades"])
+    axis = np.asarray(cfg["bem"]["normal_direction"], float)
+    x0 = np.array([0.0, 0.0, -float(cfg["bem"]["hub_radius"])])
+    T, Q = float(ref.thrust) / n_blades, float(ref.torque) / n_blades
+    f_axial = float(f_cpl.sum(axis=0) @ axis)
+    rotor = prod._bem_solver.rotor
+    zeros = np.zeros(len(rotor.r))
+    curve = zeros if rotor.precurve is None else np.asarray(rotor.precurve, float)
+    sweep = zeros if rotor.presweep is None else np.asarray(rotor.presweep, float)
+    r_full = np.concatenate(([rotor.Rhub], rotor.r, [rotor.Rtip]))
+    z_az = np.asarray(_bem.definecurvature(r_full, np.concatenate(([0.0], curve, [rotor.precurveTip])), np.concatenate(([0.0], sweep, [rotor.presweepTip])), rotor.precone)[2])[1:-1]
+    t_hat = np.asarray(prod._projector._rotor_tangential_dir, float)
+    q_strip = float(sum(float((f_cpl[s.node_indices] @ t_hat).sum()) * z_az[k] for k, s in enumerate(prod._projector._strips)))
+    qt = float(((np.asarray(prod._ref_coords)[:, 2] - x0[2]) * f_cpl[:, 0]).sum())
+    q_total = float((np.cross(np.asarray(prod._ref_coords) - x0, f_cpl) @ axis).sum())
+    print(
+        f"\n[T64 rigid] F_axial/T - 1 = {f_axial / T - 1.0:+.4e};  Q_strip/Q - 1 = {q_strip / Q - 1.0:+.4e};  "
+        f"(printed) Qt_nodal/Q - 1 = {qt / Q - 1.0:+.4e}, lever Qt/Q_strip - 1 = {qt / q_strip - 1.0:+.4e}, Q_total_nodal/Q - 1 = {q_total / Q - 1.0:+.4e}"
+    )
+    assert abs(f_axial / T - 1.0) <= TOL_CCBLADE, f"nodal axial force {f_axial / T - 1.0:+.4e} off CCBlade's T/{n_blades}"
+    assert abs(q_strip / Q - 1.0) <= TOL_CCBLADE, f"strip tangential force x CCBlade lever {q_strip / Q - 1.0:+.4e} off CCBlade's Q/{n_blades}"
+    # the rule itself, which the cancellation of the old rule's two errors (see TOL_RULE) could not show at 1e-3
+    assert abs(f_axial / T - 1.0) <= TOL_RULE, f"nodal axial force {f_axial / T - 1.0:+.4e} off CCBlade's T/{n_blades} at the exactness bound {TOL_RULE}"
+    assert abs(q_strip / Q - 1.0) <= TOL_RULE, f"strip torque {q_strip / Q - 1.0:+.4e} off CCBlade's Q/{n_blades} at the exactness bound {TOL_RULE}"

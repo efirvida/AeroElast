@@ -62,7 +62,7 @@ AZIMUTHS = (0.0, 90.0)
 class _Projector:
     """``project`` is unused here; the BEM result is what the test reads."""
 
-    def project(self, bem_result):
+    def project(self, bem_result, **kwargs):  # T64: the participant also hands ``strip_lengths``
         return np.zeros((1, 3))
 
 

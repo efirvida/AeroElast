@@ -71,7 +71,7 @@ def make_participant(ba, kw, v, rpm, pitch, cfg_extra):
     from aeroelast.solvers.bem.engine import BEMSolver
 
     class _Projector:
-        def project(self, bem_result):
+        def project(self, bem_result, **kwargs):  # T64: the participant also hands ``strip_lengths`` (and ``prebend_cone``)
             return np.zeros((1, 3))
 
     n = len(ba.stations)

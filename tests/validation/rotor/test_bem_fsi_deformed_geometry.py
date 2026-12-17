@@ -649,9 +649,38 @@ def test_force_projection_geometry_stays_on_the_reference(fsi):
         "the deformed BEM returned the rigid loads, so the feedback this guard "
         "complements is not running"
     )
-    # ... but the distribution is the reference projector's, for those loads.
-    expected = participant._projector.project(bem)
+    # ... but the distribution is the reference projector's, for those loads.  L5 T64: the loads are integrated over the path length of the deformed BEM
+    # the participant hands the projector (``strip_lengths``: CCBlade's own trapezoid weights on the deformed arrays, the tip node moving with the tip
+    # station); this expectation used to call ``project(bem)`` and get the radial widths of ``bem.r``, which is the rule T64 replaced.  The lengths are
+    # rebuilt here from the deformed BEM's own rotor, not read back from the participant's forces.
+    _solver, aero = _rebuild_deformed(participant, displacements)
+    expected = participant._projector.project(bem, strip_lengths=_ccblade_weights(_solver.rotor))
     np.testing.assert_allclose(forces, expected, rtol=1e-12, atol=1e-9)
+
+
+def _rebuild_deformed(participant, displacements):
+    """The deformed BEM solver and ``BladeAero`` the participant builds for ``displacements`` (its own geometry methods, as ``_compute_forces``)."""
+    r_def, twist_def = participant._compute_deformed_geometry(displacements)
+    kw = {}
+    prebend = participant._compute_deformed_prebend(displacements)
+    presweep = participant._compute_deformed_presweep(displacements)
+    if prebend is not None:
+        kw["prebend"] = prebend
+    if presweep is not None:
+        kw["presweep"] = presweep
+    return participant._rebuild_bem_solver(r_def, twist_def, **kw)
+
+
+def _ccblade_weights(rotor) -> np.ndarray:
+    """The weight CCBlade's own trapezoid gives each station (``bem.f90::thrustTorque``): ``(s_{k+1} - s_{k-1}) / 2`` of ``definecurvature`` on the arrays ``rotor`` holds."""
+    from ccblade import _bem
+
+    zeros = np.zeros(len(rotor.r))
+    curve = zeros if rotor.precurve is None else np.asarray(rotor.precurve, dtype=float)
+    sweep = zeros if rotor.presweep is None else np.asarray(rotor.presweep, dtype=float)
+    r = np.concatenate(([rotor.Rhub], rotor.r, [rotor.Rtip]))
+    s = np.asarray(_bem.definecurvature(r, np.concatenate(([0.0], curve, [rotor.precurveTip])), np.concatenate(([0.0], sweep, [rotor.presweepTip])), rotor.precone)[4])
+    return 0.5 * (s[2:] - s[:-2])
 
 
 def _strip_rule_widths(r: np.ndarray) -> np.ndarray:
@@ -692,18 +721,30 @@ def test_frozen_projection_conserves_the_deformed_strip_load(fsi):
     participant = fsi["participant"]
     forces, bem = participant._compute_forces(fsi["displacements"])
 
+    # L5 T64: the reference is CCBlade's own trapezoid weight of each station on the deformed rotor (the rotor the BEM result came from), not the
+    # radial strip rule ``_strip_rule_widths`` (midpoint edges, mirrored end half cells), which is what the projector integrated over until T64
+    # and what this test encoded as its expectation (applied 763.4254 kN against 769.0003 kN of that rule = -0.725 % on the new projector).
+    solver, _aero = _rebuild_deformed(participant, fsi["displacements"])
+    lengths = _ccblade_weights(solver.rotor)
     widths = _strip_rule_widths(bem.r)
-    ref_widths = _strip_rule_widths(participant._ref_r)
-    assert not np.allclose(widths, ref_widths, rtol=1e-6), (
-        "the deformed stations carry the reference widths, so this guard measures nothing"
+    ref_lengths = _ccblade_weights(participant._bem_solver.rotor)
+    assert not np.allclose(lengths, ref_lengths, rtol=1e-6), (
+        "the deformed stations carry the reference lengths, so this guard measures nothing"
     )
 
     n_rotor = participant._projector._rotor_normal_dir
     applied = float((forces @ n_rotor).sum())
     cone = np.asarray(participant._projector._strip_prebend_cone, dtype=float)
-    expected = float(np.sum(np.asarray(bem.Np, dtype=float) * widths * np.cos(cone)))
+    np_ = np.asarray(bem.Np, dtype=float)
+    expected = float(np.sum(np_ * lengths * np.cos(cone)))
+    # where the old -0.725 % comes from (printed): the same Np, cos(cone) with (A) CCBlade's path weights, (B) the trapezoid over the radii of the same
+    # path (no ds / dr factor), (C) the old radial strip widths: pure length = 1 - B / A, end rule = C / B - 1, net = C / A - 1
+    radial = _ccblade_weights(type("R", (), {"r": solver.rotor.r, "precurve": None, "presweep": None, "Rhub": solver.rotor.Rhub, "Rtip": solver.rotor.Rtip,
+                                              "precurveTip": 0.0, "presweepTip": 0.0, "precone": 0.0})())
+    a, b, c = (float(np.sum(np_ * w * np.cos(cone))) for w in (lengths, radial, widths))
+    print(f"\n[T64 attribution of the old strip-rule expectation] pure length (ds vs dr) {1.0 - b / a:+.4%}, end rule (mirrored half cells vs the trapezoid to the unloaded hub / tip nodes) {c / b - 1.0:+.4%}, net {c / a - 1.0:+.4%}")
     assert applied == pytest.approx(expected, rel=1e-9), (
-        f"applied normal force {applied / 1e3:.4f} kN vs strip-rule integral on the "
+        f"applied normal force {applied / 1e3:.4f} kN vs the CCBlade-weight integral on the "
         f"deformed stations {expected / 1e3:.4f} kN ({100.0 * (applied / expected - 1.0):+.3f} %)"
     )
 

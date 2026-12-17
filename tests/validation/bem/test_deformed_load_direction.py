@@ -44,6 +44,7 @@ from tests.validation.bem.test_load_frame_local_tangent import (  # noqa: E402
     PREBEND_TIP,
     SPAN,
     _ccblade_cone,
+    _ccblade_lengths,
     _prebent_blade,
     _strip_forces,
 )
@@ -63,9 +64,9 @@ class _RecordingProjector:
 
 
 class _LegacyProjector:
-    """The signature of HEAD: ``project(bem_result)`` only."""
+    """The signature of HEAD before T58: no ``prebend_cone`` (since T64 the participant always hands ``strip_lengths``)."""
 
-    def project(self, bem_result):
+    def project(self, bem_result, strip_lengths=None):
         return np.zeros((1, 3))
 
 
@@ -192,9 +193,9 @@ def test_parabolic_flap_deflection_gives_the_secant_slope_of_the_deformed_path()
 # --------------------------------------------------------------------------------------------------
 @pytest.mark.parametrize("cfg", [dict(pc.BASE_CFG, deformed_precurve=True), {**pc.BASE_CFG, "deformed_precurve": True, "deformed_load_direction": False}])
 def test_key_off_or_absent_calls_the_projector_exactly_as_before(cfg):
-    p = _stub(cfg, projector=_LegacyProjector())  # a projector that only accepts ``project(bem_result)``
+    p = _stub(cfg, projector=_LegacyProjector())  # a projector without ``prebend_cone`` (T64 corrected: it takes ``strip_lengths``, always handed)
     u = pc._coning_field(p, 0.02)
-    forces, res = p._compute_forces(u)  # a keyword argument to the legacy projector would raise TypeError
+    forces, res = p._compute_forces(u)  # a ``prebend_cone`` keyword to the legacy projector would raise TypeError
     assert forces.shape == (1, 3)
     r_def, twist_def = p._compute_deformed_geometry(u)
     solver, deformed = p._rebuild_bem_solver(r_def, twist_def, prebend=p._compute_deformed_prebend(u))
@@ -222,11 +223,11 @@ def test_key_on_hands_the_projector_the_deformed_angles_and_zero_displacement_do
     p = _stub(CFG_ON, projector=rec)
     u = pc._coning_field(p, 0.02)
     p._compute_forces(u)
-    assert set(rec.calls[-1]) == {"prebend_cone"}
+    assert set(rec.calls[-1]) == {"prebend_cone", "strip_lengths"}  # T64: the integration length is always handed (it was ``{"prebend_cone"}``)
     expected, _ = _deformed_load_cone(p, u)
     np.testing.assert_array_equal(rec.calls[-1]["prebend_cone"], expected)
     p._compute_forces(np.zeros_like(u))  # the zero-displacement branch is the reference one
-    assert rec.calls[-1] == {}
+    assert set(rec.calls[-1]) == {"strip_lengths"}  # no ``prebend_cone`` (it was ``{}``)
 
 
 # --------------------------------------------------------------------------------------------------
@@ -263,7 +264,7 @@ def test_np_of_the_deformed_blade_is_perpendicular_to_ccblades_deformed_tangent_
     np.testing.assert_allclose(total_cone, load_cone + np.radians(PRECONE_DEG), atol=1e-12)
     assert np.ptp(load_cone - projector._strip_prebend_cone) > np.radians(1.0)
     got = _strip_forces(projector, projector.project(bem, prebend_cone=load_cone))
-    dr = projector.strip_widths(bem)
+    dr = _ccblade_lengths(blade, PRECONE_DEG)  # CCBlade's own integration length of the reference blade (the default of ``project``, T64)
     tangent = np.stack([np.zeros_like(total_cone), np.sin(total_cone), np.cos(total_cone)], axis=1)
     np.testing.assert_allclose(np.einsum("ij,ij->i", got, tangent), 0.0, atol=1e-8 * 1000.0 * dr.max())
     np.testing.assert_allclose(np.linalg.norm(got, axis=1), 1000.0 * dr, rtol=1e-9)

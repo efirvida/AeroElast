@@ -66,7 +66,7 @@ def rated_blade():
 
 
 class _Projector:
-    def project(self, bem_result):
+    def project(self, bem_result, **kwargs):  # T64: the participant also hands ``strip_lengths``
         return np.zeros((1, 3))
 
 

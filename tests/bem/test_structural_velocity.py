@@ -140,7 +140,7 @@ class _Projector:
     def _strip_load_normal(self, k):
         return NORMALS[k]
 
-    def project(self, bem_result):
+    def project(self, bem_result, **kwargs):  # T64: the participant also hands ``strip_lengths``
         return np.zeros((8, 3))
 
 
@@ -159,6 +159,8 @@ def _stub(cfg):
     p._strip_node_indices = [np.array([0, 1, 2, 3]), np.array([4, 5, 6, 7]), np.array([], dtype=int)]
     p._projector = _Projector()
     p._bem_solver = _Recorder()
+    p._blade_aero = None  # read only by the integration lengths, which are stubbed next (T64: ``_compute_forces`` hands them to ``project``)
+    p._integration_lengths = lambda aero: np.ones(N_STRIPS)
     p._current_omega = 0.787
     p._azimuth_deg = lambda: 0.0
     return p

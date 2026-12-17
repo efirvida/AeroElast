@@ -60,8 +60,15 @@ def straight_wing_aero(
 ) -> BladeAero:
     """``BladeAero`` of a straight uniform untwisted wing with ``n_strips + 1`` stations from root to tip.
 
-    Station ``k`` sits at ``r = k * span / n_strips`` (root datum: ``hub_radius = 0``, so the projector's anchor
+    Station ``k`` sits at ``r = k * span / n_strips`` (root datum: the first station is at ``r = 0``, so the projector's anchor
     ``r_stations = r + (mesh_span_min - r[0])`` is the identity on a mesh rooted at ``z = 0``).
+
+    L5 T64: the projector integrates each station's ``Np`` over CCBlade's trapezoid weight on the path ``[Rhub, r_0 .. r_n, Rtip]`` (hub and tip nodes
+    unloaded) and no longer over the radial strip width with mirrored end cells.  The law below (:class:`SyntheticStripSolver`) is written for a
+    uniform weight of one spacing at EVERY station, end stations included, so the wing's hub and tip nodes sit one spacing OUTSIDE the first and last
+    station (``hub_radius = -span / n_strips``, ``rotor_radius = span + span / n_strips``): CCBlade's end weight ``(r_1 - r_hub) / 2 + (r_1 - r_0) / 2`` is then
+    the spacing, equal to the old mirrored cell, and no end station is moved by CCBlade's 1 % rule (it only moves a station that sits ON ``Rhub`` /
+    ``Rtip``).  The 17 ``fsi_analytic`` tests that use the law therefore test what they tested before T64.
     """
     outline = np.array(
         [[0.0, 0.0], [0.5, thickness_ratio / 2], [1.0, 0.0], [0.5, -thickness_ratio / 2]]
@@ -91,8 +98,8 @@ def straight_wing_aero(
         airfoils=[airfoil],
         stations=stations,
         blade_length=float(span),
-        hub_radius=0.0,
-        rotor_radius=float(span),
+        hub_radius=-float(span) / n_strips,  # T64: one spacing outside the root station, see the docstring
+        rotor_radius=float(span) * (1.0 + 1.0 / n_strips),  # T64: one spacing outside the tip station
         n_blades=1,
     )
 

@@ -30,9 +30,12 @@ from aeroelast.solvers.bem.force_projection import RING_GAP_FRACTION, ForceProje
 #     ``chord_hat x span_dir = x_hat x z_hat = -y_hat``.  Under the corrected
 #     physics *Np rides y* (negative sense) and *Tp rides x* - the old
 #     expectation "Np on global x, Tp on global y" encoded the defect;
-#   * the integrated magnitude of a uniform load is ``sum_k Np_k * dr_k``,
-#     with the strip widths dr_k rebuilt here from the BEM station grid and
-#     the mesh span datum (:func:`_strip_widths`), so the expected value is
+#   * the integrated magnitude of a uniform load is ``sum_k Np_k * L_k``,
+#     with the lengths L_k rebuilt here as the weights of CCBlade's own trapezoid
+#     over the path ``[Rhub, r_1 .. r_n, Rtip]`` (:func:`_strip_widths`; L5 T64:
+#     ``Np`` is a force per unit length along the blade and CCBlade integrates it so;
+#     the radial midpoint widths with mirrored half cells the projector used until
+#     T64 are not that), so the expected value is
 #     never taken from ``ForceProjector.verify()`` - whose ``force_bem`` is
 #     assembled from the projector's own frames, the suite-audit circularity
 #     (verdict section 22.1).
@@ -114,23 +117,33 @@ def _make_rectangular_mesh(
     return mesh, hub_radius
 
 
-def _strip_widths(blade_aero: BladeAero, mesh: MeshModel, span_dir) -> np.ndarray:
-    """Strip widths ``dr_k`` from the BEM station grid and the mesh span datum.
+def _ccblade_trapezoid_widths(r, hub_radius: float, tip_radius: float) -> np.ndarray:
+    """The weight each station's per-unit-length load gets in CCBlade's trapezoid, on a straight blade (L5 T64).
 
-    The widths are the *discretisation* of the BEM stations onto the mesh
-    span (station midpoints, with the first and last strips extended half a
-    spacing to the mesh ends).  They are geometry, independent of the load
-    frame: reading them back from ``ForceProjector.verify()`` would rebuild
-    the expectation from the code under test (verdict section 22.1).
+    ``bem.f90::thrustTorque`` integrates over the path ``[Rhub, r_1 .. r_n, Rtip]`` with zero loads at the hub and tip nodes, so station ``k``
+    weighs ``(s_{k+1} - s_{k-1}) / 2``; CCBlade's constructor first moves a first (last) station that sits on ``Rhub`` (``Rtip``) to the 1 % (99 %)
+    point of the station span (``ccblade.py:576-588``).  Written from those two statements, not from the projector.
     """
-    span_dir = np.asarray(span_dir, dtype=float)
-    span_dir = span_dir / np.linalg.norm(span_dir)
-    r = np.asarray(blade_aero.r, dtype=float)
-    span_coords = mesh.coords_array @ span_dir
-    r = r + (span_coords.min() - r[0])
-    r_mid = 0.5 * (r[:-1] + r[1:])
-    edges = np.concatenate([[2.0 * r[0] - r_mid[0]], r_mid, [2.0 * r[-1] - r_mid[-1]]])
-    return np.diff(edges)
+    r = np.asarray(r, dtype=float)
+    r_nd = (r - r[0]) / (r[-1] - r[0])
+    r_use = r.copy()
+    if float(hub_radius) == r[0]:
+        r_use[0] = np.interp(min(0.01, float(r_nd[:2].mean())), r_nd, r)
+    if float(tip_radius) == r[-1]:
+        r_use[-1] = np.interp(max(0.99, float(r_nd[-2:].mean())), r_nd, r)
+    full = np.concatenate(([float(hub_radius)], r_use, [float(tip_radius)]))
+    return 0.5 * (full[2:] - full[:-2])
+
+
+def _strip_widths(blade_aero: BladeAero, mesh: MeshModel, span_dir) -> np.ndarray:
+    """Integration length ``L_k`` of each strip: CCBlade's trapezoid weights on the BEM station grid (L5 T64).
+
+    The name and signature are the ones the tests imported when this was the radial midpoint width (midpoints, mirrored half cells at both ends:
+    the rule the projector used until T64); ``mesh`` and ``span_dir`` are kept for those callers and are not used.  The lengths are geometry of
+    the BEM stations and of CCBlade's integration, independent of the load frame: reading them back from ``ForceProjector.verify()`` would
+    rebuild the expectation from the code under test (verdict section 22.1).
+    """
+    return _ccblade_trapezoid_widths(blade_aero.r, blade_aero.hub_radius, blade_aero.tip_radius)
 
 
 def _make_simple_blade_aero(n_stations: int, hub_radius: float, span_length: float):
@@ -464,16 +477,20 @@ class TestSingleNodeStrip:
         projector = ForceProjector(mesh, blade_aero, span_direction=[0, 0, 1])
         forces = projector.project(bem_result)
 
-        # Each node should get the full strip force (F = Np * dr)
+        # Each node should get the full strip force (F = Np * L, L the strip's integration length)
         assert forces.shape == (n_stations, 3)
         # A single-node strip has no chordwise extent, so the section frame
         # falls back to the configured sense vectors: normal = +Y (the fluid
         # direction), chord = +X.  The normal force per node is therefore
-        # +Np * dr on y and ~0 elsewhere.  The sign is asserted, not
+        # +Np * L on y and ~0 elsewhere.  The sign is asserted, not
         # |force| > 0, so a sign error fails here.
-        dr = span_length / (n_stations - 1)
+        # L5 T64: ``L`` is CCBlade's trapezoid weight of the station, not the uniform radial width ``dr = 2.5`` m this test
+        # used to expect at every node: the end stations weigh half a spacing (the hub and tip nodes are unloaded) and CCBlade's
+        # constructor moves them 1 % of the span inward, which takes 0.05 m off each neighbour.
+        length = _strip_widths(blade_aero, mesh, [0, 0, 1])
+        np.testing.assert_allclose(length, [1.25, 2.45, 2.5, 2.45, 1.25], rtol=1e-12)
         assert np.all(forces[:, 1] > 0), f"normal force must be positive, got {forces[:, 1]}"
-        assert np.allclose(forces[:, 1], 1000.0 * dr, rtol=1e-6)
+        assert np.allclose(forces[:, 1], 1000.0 * length, rtol=1e-6)
         assert np.allclose(forces[:, [0, 2]], 0.0, atol=1e-9)
         # Total force conservation
         verification = projector.verify(bem_result, forces)
@@ -562,12 +579,14 @@ class TestPrebentRingGrouping:
 
 
 class TestStripWidthsFollowTheBEMStations:
-    """``project()`` integrates each strip over the width of the stations the BEM ran on.
+    """``project()`` integrates each strip over the length of the stations the BEM ran on.
 
     The projector's node grid stays frozen on its reference stations; a BEM result
     evaluated on deformed (here: shrunk) stations must be integrated over the deformed
-    strip widths, not the reference ones.  The expected widths are rebuilt in the test
-    with the strip rule (midpoint edges, mirrored end half-cells).
+    strip lengths, not the reference ones.  The expected lengths are rebuilt in the test
+    as CCBlade's trapezoid weights on those stations (L5 T64; until T64 the rule was the radial
+    midpoint edges with mirrored end half-cells), with the reference hub and tip radii a
+    standalone caller gets by default (the participant hands the deformed path instead).
     """
 
     @pytest.fixture
@@ -582,11 +601,8 @@ class TestStripWidthsFollowTheBEMStations:
         return mesh, blade_aero, projector
 
     @staticmethod
-    def _rule_widths(r):
-        r = np.asarray(r, dtype=float)
-        r_mid = 0.5 * (r[:-1] + r[1:])
-        edges = np.concatenate([[2.0 * r[0] - r_mid[0]], r_mid, [2.0 * r[-1] - r_mid[-1]]])
-        return np.diff(edges)
+    def _rule_widths(r, blade_aero):
+        return _ccblade_trapezoid_widths(r, blade_aero.hub_radius, blade_aero.tip_radius)
 
     def test_shrunk_stations_integrate_over_shrunk_widths(self, setup):
         mesh, blade_aero, projector = setup
@@ -598,12 +614,27 @@ class TestStripWidthsFollowTheBEMStations:
 
         forces = projector.project(bem)
 
-        expected = float(np.sum(bem.Np * self._rule_widths(r_shrunk)))
-        frozen = float(np.sum(bem.Np * self._rule_widths(r_ref)))
-        assert abs(frozen / expected - 1.0) > 1e-2, "the shrink must move the integral"
+        # Default (no ``strip_lengths``): the stations of the BEM result with the REFERENCE hub and tip nodes.  Since T64 the lengths are CCBlade's
+        # trapezoid over ``[Rhub, r, Rtip]``, whose path ends are fixed, so shrinking the stations inside them moves the DISTRIBUTION of the
+        # length (the end segments grow, the interior ones shrink), not the total (the radial-width rule this test used to pin made the total
+        # shrink by 3 %): the pinned statements are that the result's own stations are used, strip by strip.
+        length_shrunk = self._rule_widths(r_shrunk, blade_aero)
+        length_ref = self._rule_widths(r_ref, blade_aero)
+        expected = float(np.sum(bem.Np * length_shrunk))
+        frozen = float(np.sum(bem.Np * length_ref))
+        assert np.max(np.abs(length_shrunk / length_ref - 1.0)) > 1e-2, "the shrink must move the strip lengths"
+        assert abs(frozen / expected - 1.0) > 1e-4, "and the integral of this load with them"
         np.testing.assert_allclose(forces[:, 1].sum(), expected, rtol=1e-9)
-        # verify() reconstructs the strip load with the same widths project() used.
+        # verify() reconstructs the strip load with the same lengths project() used.
         assert projector.verify(bem, forces)["force_error"] < 1e-6
+
+        # A caller that moves the tip node with the tip station (the participant does) hands its own lengths: the whole path shrinks.
+        tip = float(r_shrunk[-1])
+        length_path = _ccblade_trapezoid_widths(r_shrunk, blade_aero.hub_radius, tip)
+        forces_path = projector.project(bem, strip_lengths=length_path)
+        np.testing.assert_allclose(forces_path[:, 1].sum(), float(np.sum(bem.Np * length_path)), rtol=1e-9)
+        assert abs(float(np.sum(bem.Np * length_path)) / frozen - 1.0) > 1e-2, "a shortened path carries a shorter integral"
+        assert projector.verify(bem, forces_path, strip_lengths=length_path)["force_error"] < 1e-6
 
     def test_reference_stations_leave_the_forces_unchanged(self, setup):
         mesh, blade_aero, projector = setup
