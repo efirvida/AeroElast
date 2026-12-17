@@ -12,8 +12,13 @@ export IEA15_DECK_DIR="$PWD/tests/IEA15MW/validation papers/github-IEA-15-240-RW
 export OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 PYTHONPATH="$PWD/tools"
 F='openib\|mlx5\|cables\|subnet\|Local \|not what you wanted\|ignored for this job\|them)\.\|but there are no active'
 echo "job ${SLURM_JOB_ID:-login} start $(date -Is)"
+rc=0
 for v in old length_only end_only new; do
   echo "=== T64_VARIANT=$v $(date -Is)"
-  T64_VARIANT=$v scripts/aeroenv.sh python -m pytest tests/validation/blade/test_blade_rated_twist.py -k "test_rated_twist_under_production_loads or the_two_moment_applications_agree_in_sign" -p l5tw_t64_variant -v -s -p no:cacheprovider --basetemp="$TMPDIR/bt_$v" --no-header 2>&1 | grep -v -i "$F" | grep -E 'T64 variant|tip torsion|production projector|_section_couples|passed|failed'
+  T64_VARIANT=$v scripts/aeroenv.sh python -m pytest tests/validation/blade/test_blade_rated_twist.py -k "test_rated_twist_under_production_loads or the_two_moment_applications_agree_in_sign" -p l5tw_t64_variant -v -s -p no:cacheprovider --basetemp="$TMPDIR/bt_$v" --no-header 2>&1 | grep -v -i "$F" | grep -E 'T64 variant|tip torsion|production projector|_section_couples|passed|failed|error|Error|ERROR|^E |no tests ran'
+  vrc=${PIPESTATUS[0]}
+  echo "pytest exit ($v): $vrc"
+  [ "$vrc" -ne 0 ] && rc=$vrc
 done
 echo "end $(date -Is)"
+exit "$rc"

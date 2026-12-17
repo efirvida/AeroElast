@@ -16,10 +16,15 @@ export OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2
 F='openib\|mlx5\|cables\|subnet\|Local \|not what you wanted\|ignored for this job\|them)\.\|but there are no active'
 ON=$SCRATCH/l5_twoway/t59/n20_sv_tight60_follow_kgu_false-11789095; OFF=$SCRATCH/l5_twoway/t51/n20_sv_tight60_kgu_false-11786724
 echo "job ${SLURM_JOB_ID:-login} MODE=$MODE start $(date -Is)"
+rc=0
 if [ "$MODE" = before ]; then
   : "${SNAPSRC:?the HEAD src copy}"; export PYTHONPATH="$SNAPSRC"
   scripts/aeroenv.sh python -u tools/l5tw_t64_ladder.py --rigid-only --on "$ON" --out logs/l5_twoway/t64/ladder_before_rigid.json 2>&1 | grep -v -i "$F"
+  rc=${PIPESTATUS[0]}
 else
   scripts/aeroenv.sh python -u tools/l5tw_t64_ladder.py --off "$OFF" --on "$ON" --out logs/l5_twoway/t64/ladder_after.json 2>&1 | grep -v -i "$F"
+  rc=${PIPESTATUS[0]}
 fi
+echo "ladder exit: $rc"
 echo "end $(date -Is)"
+exit "$rc"

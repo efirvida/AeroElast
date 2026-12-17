@@ -12,4 +12,7 @@ export OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2
 F='openib\|mlx5\|cables\|subnet\|Local \|not what you wanted\|ignored for this job\|them)\.\|but there are no active'
 echo "job ${SLURM_JOB_ID:-login} start $(date -Is)"
 scripts/aeroenv.sh python -u tools/l5tw_t64_tip.py --off "$SCRATCH/l5_twoway/t51/n20_sv_tight60_kgu_false-11786724" --out logs/l5_twoway/t64/tip.json 2>&1 | grep -v -i "$F"
+rc=${PIPESTATUS[0]}
+echo "tip exit: $rc"
 echo "end $(date -Is)"
+exit "$rc"

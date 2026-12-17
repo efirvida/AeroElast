@@ -2,6 +2,8 @@
 
 ``T64_VARIANT`` = ``new`` (the corrected rule, a sanity run), ``old`` (the radial strip widths of ``strip_widths``: the rule before T64), ``length_only`` (the old widths scaled station by station by the ratio of CCBlade's path weight to its radial-trapezoid
 weight: the length factor ``ds / dr`` with the OLD mirrored end cells), ``end_only`` (the radial trapezoid with CCBlade's end rule, no ``ds / dr`` factor).  Measurement aid only; nothing in ``src/`` is touched.
+
+Importing the module patches nothing: the swap is made by ``pytest_configure`` (the hook pytest calls on a ``-p`` plugin) and undone by ``pytest_unconfigure``.
 """
 
 import os
@@ -10,8 +12,7 @@ import numpy as np
 
 from aeroelast.solvers.bem import force_projection as fpm
 
-VARIANT = os.environ.get("T64_VARIANT", "new")
-_ORIG = fpm.ForceProjector.integration_lengths
+VARIANT = "new"  # set from T64_VARIANT by pytest_configure
 
 
 def variant_lengths(old: np.ndarray, new: np.ndarray, radial: np.ndarray, variant: str) -> np.ndarray:
@@ -28,7 +29,7 @@ def variant_lengths(old: np.ndarray, new: np.ndarray, radial: np.ndarray, varian
 
 
 def _patched(self, bem_result, strip_lengths=None):
-    new = _ORIG(self, bem_result, strip_lengths)
+    new = _patched._t64_orig(self, bem_result, strip_lengths)
     if VARIANT == "new":
         return new
     r = np.asarray(bem_result.r, dtype=float)
@@ -36,5 +37,18 @@ def _patched(self, bem_result, strip_lengths=None):
     return variant_lengths(self.strip_widths(bem_result), new, radial, VARIANT)
 
 
-fpm.ForceProjector.integration_lengths = _patched
-print(f"[T64 variant] integration lengths = {VARIANT}")
+def pytest_configure(config):
+    """Swap in the variant; idempotent (an already patched method is unwrapped first, so a second call or a reload never double-wraps)."""
+    global VARIANT
+    VARIANT = os.environ.get("T64_VARIANT", "new")
+    current = fpm.ForceProjector.integration_lengths
+    _patched._t64_orig = getattr(current, "_t64_orig", current)
+    fpm.ForceProjector.integration_lengths = _patched
+    print(f"[T64 variant] integration lengths = {VARIANT}")
+
+
+def pytest_unconfigure(config):
+    """Put the original method back, if this plugin's patch is the one in place."""
+    current = fpm.ForceProjector.integration_lengths
+    if hasattr(current, "_t64_orig"):
+        fpm.ForceProjector.integration_lengths = current._t64_orig
