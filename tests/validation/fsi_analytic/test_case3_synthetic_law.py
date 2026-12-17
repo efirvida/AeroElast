@@ -40,7 +40,8 @@ MESH = (40, 4)  # 4 rings per strip
 @pytest.fixture(scope="module")
 def case():
     logging.disable(logging.WARNING)
-    return build_wing(*MESH)
+    yield build_wing(*MESH)
+    logging.disable(logging.NOTSET)
 
 
 def test_law_values_by_hand_including_the_end_strips():

@@ -35,7 +35,8 @@ MESH = (80, 4)
 @pytest.fixture(scope="module")
 def case():
     logging.disable(logging.WARNING)
-    return build_wing(*MESH)
+    yield build_wing(*MESH)
+    logging.disable(logging.NOTSET)
 
 
 def _cover():
