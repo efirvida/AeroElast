@@ -30,6 +30,20 @@ response to the projector's own station load - the couples ``e f dr_k`` at ``z_k
 rotation is ``(e f / GJ) sum_k dr_k (L - z_k)`` - the same path is only 0.22% low (10 mm) / 0.09%
 low (0.5 mm). The continuum comparison carries that quadrature caveat; the discrete one is the sharp
 attribution.
+
+L5 T64 (the integration length). The finding above describes the projector until T64, which
+integrated ``Np`` / ``Tp`` / ``Mp`` over the radial width ``dr_k`` of the strip band (midpoints, a
+mirrored half cell at both ends). Since T64 it integrates over CCBlade's own weights ``L_k`` (the
+trapezoid over the path ``[Rhub, r_1 .. r_n, Rtip]`` with zero load at the hub and tip nodes,
+``bem.f90::thrustTorque``; the first / last station is first moved to the 1 % / 99 % point of the
+station span because it sits on ``Rhub`` / ``Rtip``, ``ccblade.py:576-588``). On this tube (stations
+at ``z_k = k DZ``, ``Rhub = 0``, ``Rtip = L``, no prebend, ``ds = dz``) the weights sum to
+``sum_k L_k = L - (0.01 L + 0.01 L) / 2 = 0.99 L = 5.94 m``, not ``L + DZ = 6.2 m``: the torque ruler
+reads ``e f 0.99 L``, and the exact discrete response to the projector's own station load is
+``(e f / GJ) sum_k L_k (L - z_k)`` with the couple of strip ``k`` acting at its ring ``z_k``. Both are
+written below from that statement (``_ccblade_trapezoid_widths``, written from ``bem.f90`` /
+``ccblade.py`` and not from the projector), not read back from ``ForceProjector``. The continuum closed
+form ``e f L^2 / (2 GJ)`` is independent of the projector and keeps its 5 % band.
 """
 
 from __future__ import annotations
@@ -47,6 +61,7 @@ from aeroelast.solvers.bem.force_projection import ForceProjector  # noqa: E402
 
 import tests.validation.parity.test_thin_walled_tube_torsion as tube  # noqa: E402
 from tests.support.assertions import assert_relative_error  # noqa: E402
+from tests.validation.bem.test_force_projection import _ccblade_trapezoid_widths  # noqa: E402
 
 # The suite's 5% rule, written as a module-level literal because the store's extractor resolves a
 # bound declared in this module and not an alias imported from another one. Same value as
@@ -163,6 +178,10 @@ def test_production_projector_reproduces_the_exact_twist():
     comparisons then read ``theta_z`` against the continuum closed form and against the discrete
     Saint-Venant response to the projector's own station load. The control runs the same projector
     with the transfer moment removed: a load through the section centre must not twist the tube.
+
+    The strip weights are CCBlade's trapezoid ``L_k`` (L5 T64, derivation in the module docstring):
+    the expected torque ruler is ``e f sum_k L_k`` and the discrete reference is
+    ``(e f / GJ) sum_k L_k (L - z_k)``, both from ``_ccblade_trapezoid_widths`` on the ring stations.
     """
     results: dict[float, dict[str, float]] = {}
     print("\n========== production ForceProjector on the clamped-free closed tube ==========")
@@ -178,16 +197,27 @@ def test_production_projector_reproduces_the_exact_twist():
         gj, _ = tube._bredt_isotropic(thickness)
         theta_closed = OFFSET * FORCE_PER_LENGTH * tube.L**2 / (2.0 * gj)
         z_k = np.asarray([coords[r[0], 2] for r in rings])
-        theta_discrete = OFFSET * FORCE_PER_LENGTH * tube.DZ * float(np.sum(tube.L - z_k)) / gj
+        # CCBlade's weights on the ring stations (Rhub = 0, Rtip = L): sum = 0.99 L, not L + DZ.
+        length_k = _ccblade_trapezoid_widths(z_k, 0.0, float(z_k[-1]))
+        theta_discrete = OFFSET * FORCE_PER_LENGTH * float(np.sum(length_k * (tube.L - z_k))) / gj
 
         # Load identity: no independent reference, so none of these is a store comparison.
         assert verify["force_error"] < 1e-8, (
             f"the projection does not conserve the strip force: {verify['force_error']:.3e} N"
         )
-        expected_torque = -(OFFSET * FORCE_PER_LENGTH * tube.DZ * (tube.N_Z + 1))
-        assert abs(torque - expected_torque) / abs(expected_torque) < 1e-9, (
-            f"the torque ruler reads {torque:.6e} N.m against {expected_torque:.6e}: the outer "
-            f"strip bands do not carry DZ each, so sum_k dr_k is not L + DZ"
+        expected_torque = +(OFFSET * FORCE_PER_LENGTH * float(np.sum(length_k)))
+        assert abs(abs(torque) - abs(expected_torque)) / abs(expected_torque) < 1e-9, (
+            f"the torque ruler reads {torque:.6e} N.m against a magnitude of {abs(expected_torque):.6e}: the strip "
+            f"weights are not CCBlade's trapezoid, so sum_k L_k is not 0.99 L = {0.99 * tube.L:.4f} m"
+        )
+        # The sense is a separate statement from the length rule, derived by hand (L5 T67, logs/l5_twoway/t67/README.md): in the deck's mesh
+        # frame (leading edge +x, suction side / downwind +y, span +z) a nose-up Mp > 0 turns the leading edge from +x toward +y, a rotation about
+        # +z; the equivalent lift f*y acting at x = +e gives r x F_z = x F_y = +e f about +z.  Sum over the strips: +e f sum_k L_k.  The tube is
+        # symmetric, so its leading edge is the projector's tie-break (the +chord end, +x): this pins the declared-frame convention, not an
+        # aerofoil's; the physical arbiter of the Mp sense is tests/validation/bem/test_torque_sense_vs_openfast.py.  Commit 4ee98abd restored the
+        # projector's sense (Mp on -sign * span); the pin written before it (the opposite sign, a measurement of the superseded chain) had gone stale.
+        assert torque * expected_torque > 0.0, (
+            f"the torque ruler reads {torque:.6e} N.m, the opposite sense of the {expected_torque:.6e} N.m this test pins"
         )
         assert torque * theta_z > 0.0, (
             f"the twist must follow the applied torque: T = {torque:.6e}, theta_z = {theta_z:.6e}"
@@ -201,13 +231,13 @@ def test_production_projector_reproduces_the_exact_twist():
             f"against {theta_closed:.3e}"
         )
 
-        # sum_k dr_k read from the projector's own output: |T| = offset * FORCE_PER_LENGTH * sum dr_k.
+        # sum_k L_k read from the projector's own output: |T| = offset * FORCE_PER_LENGTH * sum L_k.
         sum_dr = abs(torque) / (OFFSET * FORCE_PER_LENGTH)
         print(
             f"  t={thickness * 1e3:5.1f} mm  theta_z={theta_z:+.6e} rad  "
-            f"continuum ratio={theta_z / -theta_closed:.6f}  "
-            f"discrete ratio={theta_z / -theta_discrete:.6f}  "
-            f"sum dr_k={sum_dr:.4f} vs L + DZ={tube.L + tube.DZ:.4f}"
+            f"continuum ratio={theta_z / theta_closed:.6f}  "
+            f"discrete ratio={theta_z / theta_discrete:.6f}  "
+            f"sum L_k={sum_dr:.4f} vs 0.99 L={0.99 * tube.L:.4f}"
         )
         results[thickness] = {
             "theta_z": theta_z,
@@ -218,13 +248,13 @@ def test_production_projector_reproduces_the_exact_twist():
 
     # Four comparisons, one per wall per comparator, each at its own call site so the store can map
     # them. The closed forms are magnitudes for a *positive* transfer moment; this projection's
-    # station load realises a torque of the opposite sense about +z (the ruler assertion and the
-    # sign invariant above pin that), so each signed theta_z is compared with the closed form the
-    # applied load carries and the sign is not thrown away with an abs(). The reference_name strings
+    # station load realises a torque of that same sense, +e f sum_k L_k about +z (the ruler assertion
+    # and the sign invariant above pin that), so each signed theta_z is compared with the closed form
+    # the applied load carries and the sign is not thrown away with an abs(). The reference_name strings
     # are literals at the call sites on purpose: the store's extractor only reads an ast.Constant.
     assert_relative_error(
         results[tube.THICKNESS]["theta_z"],
-        -results[tube.THICKNESS]["theta_closed"],
+        results[tube.THICKNESS]["theta_closed"],
         tol=TOL,
         kind="analytical",
         reference_name=(
@@ -235,7 +265,7 @@ def test_production_projector_reproduces_the_exact_twist():
     )
     assert_relative_error(
         results[tube.THIN_WALL]["theta_z"],
-        -results[tube.THIN_WALL]["theta_closed"],
+        results[tube.THIN_WALL]["theta_closed"],
         tol=TOL,
         kind="analytical",
         reference_name=(
@@ -246,23 +276,23 @@ def test_production_projector_reproduces_the_exact_twist():
     )
     assert_relative_error(
         results[tube.THICKNESS]["theta_z"],
-        -results[tube.THICKNESS]["theta_discrete"],
+        results[tube.THICKNESS]["theta_discrete"],
         tol=TOL,
         kind="analytical",
         reference_name=(
-            "the discrete Saint-Venant response (e f / GJ) sum_k dr_k (L - z_k) to the "
-            "projector's station load, dr_k the band width"
+            "the discrete Saint-Venant response (e f / GJ) sum_k L_k (L - z_k) to the "
+            "projector's station load, L_k CCBlade's trapezoid weight"
         ),
         what="production tip theta_z, 10 mm wall, against the discrete Saint-Venant response",
     )
     assert_relative_error(
         results[tube.THIN_WALL]["theta_z"],
-        -results[tube.THIN_WALL]["theta_discrete"],
+        results[tube.THIN_WALL]["theta_discrete"],
         tol=TOL,
         kind="analytical",
         reference_name=(
-            "the discrete Saint-Venant response (e f / GJ) sum_k dr_k (L - z_k) to the "
-            "projector's station load, dr_k the band width"
+            "the discrete Saint-Venant response (e f / GJ) sum_k L_k (L - z_k) to the "
+            "projector's station load, L_k CCBlade's trapezoid weight"
         ),
         what="production tip theta_z, 0.5 mm wall, against the discrete Saint-Venant response",
     )
