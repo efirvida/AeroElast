@@ -614,17 +614,33 @@ En el lado estructural, el checkpoint persiste no solo el estado de Newmark $(\m
 
 Las cargas distribuidas del BEM ($N_p(r_k)$, $T_p(r_k)$ en N/m) deben proyectarse sobre los nodos de la malla MEF tridimensional de la pala. El procedimiento de proyección asegura la conservación de la fuerza total integrada y del momento sobre cada franja.
 
-La pala se divide en $K$ franjas radiales de ancho $\Delta r_k$. Los límites de cada franja se calculan como el punto medio entre estaciones BEM adyacentes. Cada nodo MEF se asigna a la franja $k$ en función de su coordenada radial $s_i = \mathbf{x}_i \cdot \hat{\mathbf{e}}_s$ (proyección sobre la dirección de la envergadura):
+La pala se divide en $K$ franjas radiales de ancho $\Delta r_k$. Los límites de cada franja se calculan como el punto medio entre estaciones BEM adyacentes (la primera y la última franja se extienden media celda espejada). Cada nodo MEF se asigna a la franja $k$ en función de su coordenada radial $s_i = \mathbf{x}_i \cdot \hat{\mathbf{e}}_s$ (proyección sobre la dirección de la envergadura):
 
 $$s_i \in \left[r_k - \tfrac{\Delta r_k}{2},\; r_k + \tfrac{\Delta r_k}{2}\right) \implies \text{nodo } i \in \text{franja } k$$
+
+El ancho radial $\Delta r_k$ **solo decide qué nodos pertenecen a la franja**; no es la longitud sobre la que se integra la carga (§12.1b).
+
+### 12.1b Longitud de integración de la carga (L5 T64)
+
+$N_p$, $T_p$ y $M_p$ son fuerzas (momentos) **por unidad de longitud a lo largo de la pala** (`ccblade.py`, "force per unit length ... (N/m)"). CCBlade los integra con la regla del trapecio sobre la longitud de camino $s$ de la trayectoria $[R_{hub}, r_1, \ldots, r_n, R_{tip}]$, con carga nula en los nodos de cubo y punta (`bem.f90`, `thrustTorque`, líneas 290-360):
+
+$$ds_j = \sqrt{\Delta r_j^2 + \Delta c_j^2 + \Delta w_j^2}, \qquad T = \int N_p \cos\gamma\, ds, \qquad Q = \int T_p\, z_{az}\, ds$$
+
+con $c$ el `precurve`, $w$ el `presweep` (el precone **no** entra en $ds$) y $\gamma$ el ángulo de cono total en la estación. Estación por estación el trapecio es $\sum_k f_k L_k$ con
+
+$$L_k = \tfrac{1}{2}\left(ds_{k-1,k} + ds_{k,k+1}\right)$$
+
+(`force_projection.ccblade_strip_lengths`). **Regla de extremos:** la primera y la última estación pesan la mitad del segmento que las une con el nodo de cubo o de punta (sin carga) más la mitad del segmento hacia su vecina; CCBlade además mueve una primera (última) estación que coincide con $R_{hub}$ ($R_{tip}$) al punto del 1 % (99 %) del tramo de estaciones (`ccblade.py:576-588`, la misma corrección que usa `ccblade_prebend_cone`). La carga de un extremo se integra, por tanto, sobre **media** longitud de segmento; la media celda espejada del ancho radial (que da el segmento entero) ya no se usa para integrar.
+
+Las longitudes se construyen con las mismas matrices $r$, $c$, $w$, $R_{hub}$, $R_{tip}$ que se entregaron al CCBlade de esa evaluación: la pala de referencia con desplazamiento nulo; con desplazamiento, $r^{def}$ (§13.1), el `prebend` más el flap y el `sweep` más el desplazamiento de borde (`BEMFSIParticipant._integration_lengths`). Así $\sum_k N_{p,k} L_k \cos\gamma_k$ es el empuje $T$ del CCBlade reconstruido. **Antes de T64** se integraba sobre $\Delta r_k$ (longitud del eje desenrollado, con medias celdas espejadas en los extremos): 0.19 % menos empuje que CCBlade en la pala rígida y 0.7-0.9 % menos con 14 m de flap, con el extremo compensando a +0.25 % en la rígida (`logs/l5_twoway/t63/README.md`, Q3; `logs/l5_twoway/t64/README.md`). **No cambia:** la dirección de $N_p$ (normal a la tangente local de la pala), la de $T_p$ (tangente del rotor), el eje y el signo de $M_p$ y el brazo del centro aerodinámico; $M_p$ se multiplica por la misma longitud $L_k$ porque es un momento por unidad de longitud de la misma carga.
 
 ### 12.2 Distribución momento-conservativa
 
 Para cada franja $k$ con conjunto de nodos $\mathcal{I}_k$, la fuerza total de la franja en dirección normal y tangencial es:
 
-$$F_{N,k} = N_p(r_k)\cdot\Delta r_k\cdot\hat{\mathbf{e}}_N, \qquad F_{T,k} = T_p(r_k)\cdot\Delta r_k\cdot\hat{\mathbf{e}}_T$$
+$$F_{N,k} = N_p(r_k)\cdot L_k\cdot\hat{\mathbf{e}}_N, \qquad F_{T,k} = T_p(r_k)\cdot L_k\cdot\hat{\mathbf{e}}_T$$
 
-$$\mathbf{F}_{total,k} = F_{N,k} + F_{T,k} + M_{p,k}\,\hat{\mathbf{e}}_s$$
+$$\mathbf{F}_{total,k} = F_{N,k} + F_{T,k} + M_{p,k}\,L_k\,\hat{\mathbf{e}}_s$$
 
 donde $\hat{\mathbf{e}}_N$, $\hat{\mathbf{e}}_T$, $\hat{\mathbf{e}}_s$ son las direcciones normal, tangencial y de envergadura, respectivamente.
 

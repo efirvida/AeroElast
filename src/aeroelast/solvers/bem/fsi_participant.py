@@ -243,14 +243,21 @@ about the span axis :math:`\hat{\mathbf{e}}_s`.  It is passed to the
 minimum-norm force distribution creates nodal forces whose net moment
 about the strip centroid matches the aerodynamic pitching moment.
 
-Consistent deformed strip widths
----------------------------------
-The projector is not rebuilt on the deformed ``BladeAero``; only its
-per-strip width :math:`\Delta r_k`, used to convert force-per-span into total
-strip force, follows the stations the BEM result carries.  ``project()``
-recomputes it from :math:`r_k^{\mathrm{def}}` with the same strip rule that
-built the reference grid, so the deformed loads are integrated over the
-deformed (shortened) span rather than the reference widths.
+Strip integration length (T64)
+-------------------------------
+The projector is not rebuilt on the deformed ``BladeAero``; only the length
+:math:`L_k`, used to convert force-per-unit-length into total strip force,
+follows the BEM.  :math:`N_p` and :math:`T_p` are forces per unit length ALONG THE
+BLADE, and CCBlade integrates them by the trapezoid over the path length of
+:math:`[R_{hub}, r_1 \ldots r_n, R_{tip}]` (``bem.f90::thrustTorque``), so
+:math:`L_k` is that trapezoid's weight of station *k*: half of the two adjacent path segments
+:math:`\sqrt{\Delta r^2 + \Delta\mathrm{precurve}^2 + \Delta\mathrm{presweep}^2}`, with the hub and tip
+nodes carrying no load.  ``_integration_lengths`` builds it from the very arrays the BEM was handed
+(the reference blade at zero displacement, the deformed ``BladeAero`` otherwise: deformed radius,
+fed prebend and sweep), so ``sum_k N_p L_k cos(cone_k)`` is the rebuilt CCBlade's ``T``.  Until T64 the
+radial strip width of the reference grid rule (midpoints, mirrored half cells) was used: 0.19 % short of
+CCBlade's thrust on the rigid blade, 0.7-0.9 % at 14 m of flap, partly hidden at the ends
+(``logs/l5_twoway/t63/README.md`` Q3).
 
 Checkpoint strategy
 -------------------
@@ -301,6 +308,7 @@ from aeroelast.solvers.bem.force_projection import (
     RING_EDGE_SLOPE,
     ForceProjector,
     ccblade_prebend_cone,
+    ccblade_strip_lengths,
     mesh_corner_edges,
 )
 from aeroelast.solvers.bem.section_contour import (
@@ -599,6 +607,9 @@ class BEMFSIParticipant:
     #: ``output.write_vtu``: per-window ``fields.vtu`` / ``bem_sections.vtu`` / ``results.pvd`` (L30: a 6000-window run is
     #: ~21 GB).  Class-level so that a participant built without ``__init__`` keeps the historical "write".
     _write_vtu: bool = True
+    #: The per-strip integration length (m) the last :meth:`_compute_forces` handed to ``ForceProjector.project`` (T64): what the written
+    #: section force and the ``L_applied`` outputs are built from.  ``None`` until a window has been computed (a bare participant).
+    _applied_lengths: np.ndarray | None = None
 
     def __init__(
         self,
@@ -1257,8 +1268,8 @@ class BEMFSIParticipant:
         cos b)``; the first-order field ``(-b y, b z)`` plus the shortening ``-b^2 z/2`` reproduces it to
         ``O(b^2 y, b^3 z)``, which is the same blade at precone ``+ b``
         (``tests/validation/bem/test_deformed_precurve.py``).  The BEM stays one-dimensional in ``r``: the
-        loads are still integrated over the strip widths of the deformed ``r``, and CCBlade derives the local cone
-        angle from ``d precurve / d r`` of the fed curve.
+        loads are integrated over the path length CCBlade itself uses (``_integration_lengths``: the deformed ``r`` and the fed
+        precurve / presweep), and CCBlade derives the local cone angle from ``d precurve / d r`` of the fed curve.
 
         Parameters
         ----------
@@ -1789,6 +1800,17 @@ class BEMFSIParticipant:
 
         return BEMSolver(deformed_aero, **self._bem_solver_kwargs), deformed_aero
 
+    def _integration_lengths(self, aero: BladeAero) -> np.ndarray:
+        """The length CCBlade integrates each strip's loads over, on the arrays the BEM built on ``aero`` holds (T64).
+
+        ``ccblade_strip_lengths`` of ``aero.r``, its prebend (CCBlade's ``precurve``), its sweep when the BEM was handed one
+        (``use_presweep`` of ``_bem_solver_kwargs``: the engine passes ``presweep`` to CCBlade only then), ``Rhub`` and ``Rtip``: the
+        arrays ``ccblade_prebend_cone`` is evaluated on in :meth:`_compute_deformed_load_cone`, plus the edge coordinate, which is
+        part of the path ``ds`` but not of the cone angle.
+        """
+        sweep = aero.sweep if bool(self._bem_solver_kwargs.get("use_presweep", False)) else None
+        return ccblade_strip_lengths(aero.r, aero.prebend, sweep, aero.hub_radius, aero.tip_radius)
+
     def _compute_forces(
         self,
         displacements: np.ndarray,
@@ -1848,7 +1870,8 @@ class BEMFSIParticipant:
         if disp_max < 1e-12:
             # Zero displacement — use pre-built reference solver and projector
             bem_result = self._bem_solver.compute(v_inf, omega, pitch, azimuth=azimuth, **bem_kwargs)
-            forces = self._projector.project(bem_result)
+            self._applied_lengths = self._integration_lengths(self._blade_aero)
+            forces = self._projector.project(bem_result, strip_lengths=self._applied_lengths)
             return forces, bem_result
 
         # -- Deformed geometry pipeline ------------------------------------
@@ -1884,10 +1907,12 @@ class BEMFSIParticipant:
         # uses the reference projector as well.
 
         bem_result = bem_solver.compute(v_inf, omega, pitch, azimuth=azimuth, **bem_kwargs)
+        lengths = self._integration_lengths(deformed_aero)
+        self._applied_lengths = lengths
         if load_cone is None:
-            forces = self._projector.project(bem_result)
+            forces = self._projector.project(bem_result, strip_lengths=lengths)
         else:
-            forces = self._projector.project(bem_result, prebend_cone=load_cone)
+            forces = self._projector.project(bem_result, prebend_cone=load_cone, strip_lengths=lengths)
         return forces, bem_result
 
     # -----------------------------------------------------------------------
@@ -1913,6 +1938,10 @@ class BEMFSIParticipant:
                 fields.vtu              ← surface mesh: Force + Displacement   (write_vtu only)
                 bem_sections.vtu        ← strip centroids: BEM spanwise data   (write_vtu only)
                 bem_sectional.csv       ← sectional loads table
+
+        ``dr`` (csv ``dr[m]``, vtu ``dr_m``) is the reference radial width of the strip band.  The length the loads were integrated over in
+        this window (CCBlade's path weight, T64) is ``L_applied`` (csv ``L_applied[m]``, the LAST column; vtu ``L_applied_m``), and
+        ``Force_section`` is built from it, so its magnitude is the strip resultant the projector applied.
 
         ``output.write_vtu: false`` skips the three VTU/PVD products; both CSVs are always written.
         """
@@ -2004,11 +2033,13 @@ class BEMFSIParticipant:
         centroids = np.array([s.centroid for s in strips])
         dr = np.array([s.dr for s in strips])
 
-        # Integrated force vectors at each strip centroid
+        # Integrated force vectors at each strip centroid: ``Np`` / ``Tp`` times the length the projector integrated over in this window (T64),
+        # not the radial width ``dr`` (a bare participant that never computed a window has no applied length: the radial width stands in).
+        length = dr if self._applied_lengths is None else np.asarray(self._applied_lengths, dtype=float)
         F_section = np.zeros((n_strips, 3))
-        for k, strip in enumerate(strips):
-            F_n = float(bem_result.Np[k]) * strip.dr
-            F_t = float(bem_result.Tp[k]) * strip.dr
+        for k in range(n_strips):
+            F_n = float(bem_result.Np[k]) * length[k]
+            F_t = float(bem_result.Tp[k]) * length[k]
             F_section[k] = F_n * self._normal_dir + F_t * self._tangential_dir
 
         point_data: dict[str, np.ndarray] = {
@@ -2040,6 +2071,8 @@ class BEMFSIParticipant:
             point_data["chord_m"] = bem_result.chord.astype(float)
         if bem_result.twist_deg is not None:
             point_data["twist_deg"] = bem_result.twist_deg.astype(float)
+        if self._applied_lengths is not None:
+            point_data["L_applied_m"] = length.astype(float)
 
         cells = [("vertex", np.arange(n_strips).reshape(-1, 1))]
         # meshio's stubs want ArrayLike and ndarray is one, but they are invariant, so
@@ -2095,6 +2128,10 @@ class BEMFSIParticipant:
             if val is not None:
                 names.append(col_name)
                 cols.append(val)
+        if self._applied_lengths is not None:
+            # last column, so that positional readers of the columns above keep working (T64)
+            names.append("L_applied[m]")
+            cols.append(np.asarray(self._applied_lengths, dtype=float))
         data = np.column_stack(cols)
         np.savetxt(
             ts_dir / "bem_sectional.csv",

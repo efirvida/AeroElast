@@ -476,7 +476,28 @@ def ccblade_prebend_cone(
         )
     if not np.any(prebend != 0.0):
         return np.zeros_like(r)
+    r_full, p_full, _ = _ccblade_path(r, prebend, None, hub_radius, tip_radius)
+    seg = np.arctan2(np.diff(p_full), np.diff(r_full))
+    return 0.5 * (seg[:-1] + seg[1:])
+
+
+def _ccblade_path(
+    r: np.ndarray,
+    prebend: np.ndarray,
+    sweep: np.ndarray | None,
+    hub_radius: float,
+    tip_radius: float,
+) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """The path ``[Rhub, r_1 .. r_n, Rtip]`` CCBlade builds from the arrays it holds: ``(r, precurve, presweep)`` of the ``n + 2`` nodes.
+
+    CCBlade's constructor (``ccblade.py:576-588``) first enforces unique points at hub and tip: a first station sitting on ``Rhub``
+    (a last one on ``Rtip``) is moved inward to the 1 % (99 %) point of the station span, and the last station's precurve / presweep
+    is interpolated at the 99 % point (``precurveTip`` / ``presweepTip`` are the last station's value, ``engine.py``, so its own test
+    ``precurveTip == precurve[-1]`` always holds).  The hub node sits at precurve / presweep zero, the tip node at the last station's
+    value.  ``sweep=None`` is a blade with no presweep.  ``prebend`` is CCBlade's ``precurve`` (the engine hands it ``+prebend``).
+    """
     r_use, p_use = r.copy(), prebend.copy()
+    w_use = np.zeros_like(r) if sweep is None else np.asarray(sweep, dtype=float).copy()
     r_nd = (r - r[0]) / (r[-1] - r[0])
     nd_hub = min(0.01, float(r_nd[:2].mean()))
     nd_tip = max(0.99, float(r_nd[-2:].mean()))
@@ -487,10 +508,49 @@ def ccblade_prebend_cone(
     # ``precurveTip`` is the last station's value (``engine.py``), so CCBlade's own test ``precurveTip == precurve[-1]``
     # always holds and the last station's prebend is interpolated at the 99 % point whether or not ``r[-1]`` moved.
     p_use[-1] = np.interp(nd_tip, r_nd, prebend)
+    w_tip = float(w_use[-1])
+    w_use[-1] = np.interp(nd_tip, r_nd, w_use)
     r_full = np.concatenate(([float(hub_radius)], r_use, [float(tip_radius)]))
     p_full = np.concatenate(([0.0], p_use, [prebend[-1]]))
-    seg = np.arctan2(np.diff(p_full), np.diff(r_full))
-    return 0.5 * (seg[:-1] + seg[1:])
+    w_full = np.concatenate(([0.0], w_use, [w_tip]))
+    return r_full, p_full, w_full
+
+
+def ccblade_strip_lengths(
+    r: np.ndarray,
+    prebend: np.ndarray,
+    sweep: np.ndarray | None,
+    hub_radius: float,
+    tip_radius: float,
+) -> np.ndarray:
+    """The length (m) CCBlade integrates each station's ``Np`` / ``Tp`` over: ``L_k = (ds_{k-1,k} + ds_{k,k+1}) / 2`` along the path.
+
+    ``bem.f90::thrustTorque`` integrates the per-unit-length loads by the trapezoid over the path length ``s`` of
+    ``[Rhub, r_1 .. r_n, Rtip]`` (``defineCurvature``: ``ds = sqrt(d precurve^2 + d presweep^2 + d r^2)``, the precone does not enter)
+    with zero loads at the hub and tip nodes.  Station by station that trapezoid is ``sum_k f_k L_k`` with the ``L_k`` returned here, so
+    ``sum_k Np_k L_k cos(cone_k)`` is CCBlade's ``T`` exactly.  The end stations weigh half of their neighbouring segment on the node side
+    (the hub / tip nodes carry no load), which is not the mirrored half cell the radial strip widths use (:func:`strip_edges`).
+    The arrays are the ones the CCBlade holds (:func:`_ccblade_path`); ``sweep=None`` is a blade with no presweep.
+
+    Raises
+    ------
+    PrebendShapeError
+        ``prebend.shape != r.shape`` (as :func:`ccblade_prebend_cone`).
+    ValueError
+        ``sweep`` given with a shape other than ``r.shape``.
+    """
+    r = np.asarray(r, dtype=float)
+    prebend = np.asarray(prebend, dtype=float)
+    if prebend.shape != r.shape:
+        raise PrebendShapeError(
+            f"prebend shape {prebend.shape} does not match the station radii shape {r.shape}: the path length of a strip "
+            "cannot be built (pass one prebend value per station)"
+        )
+    if sweep is not None and np.shape(sweep) != r.shape:
+        raise ValueError(f"sweep shape {np.shape(sweep)} does not match the station radii shape {r.shape}")
+    r_full, p_full, w_full = _ccblade_path(r, prebend, sweep, hub_radius, tip_radius)
+    ds = np.sqrt(np.diff(p_full) ** 2 + np.diff(w_full) ** 2 + np.diff(r_full) ** 2)
+    return 0.5 * (ds[:-1] + ds[1:])
 
 
 @dataclass
@@ -509,8 +569,9 @@ def strip_edges(r_stations: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
 
     Interior edges sit at the midpoints between stations; the first and last strips
     are extended by a mirrored half-cell.  The strip widths ``r_high - r_low`` are
-    invariant to a shift of the span datum of ``r_stations``.  The single rule the
-    projector uses both to build its node grid and to integrate a BEM result.
+    invariant to a shift of the span datum of ``r_stations``.  The rule the
+    projector uses to build its node grid (which nodes belong to which strip).  Since L5 T64 it is
+    NOT the length a BEM result is integrated over: that is :func:`ccblade_strip_lengths`.
     """
     r = np.asarray(r_stations, dtype=float)
     r_mid = 0.5 * (r[:-1] + r[1:])
@@ -759,7 +820,7 @@ class ForceProjector:
         # S40: the prebend part of CCBlade's cone angle at each station, in the (span, normal) plane of the
         # structure the projector is given.  The windIO prebend lies on ``+normal_direction`` (the mesh's +y), the shell's own sign; the
         # engine hands CCBlade the same value as ``precurve = +prebend`` in CCBlade's frame (``engine.py``).  Undeformed: the projector is built once on the
-        # reference geometry, a deformed BEM only changes the strip widths.
+        # reference geometry, a deformed BEM only changes the integration lengths (T64).
         if prebend is _BLADE_PREBEND:
             try:
                 station_prebend = blade_aero.prebend
@@ -778,6 +839,11 @@ class ForceProjector:
             blade_aero.hub_radius,
             blade_aero.tip_radius,
         )
+        # What :meth:`integration_lengths` needs when the caller does not hand the path of the BEM it ran (T64): the reference prebend and
+        # the reference hub / tip radii, the arrays the cone angle above was built on.
+        self._reference_prebend = np.asarray(station_prebend, dtype=float).copy()
+        self._reference_hub_radius = float(blade_aero.hub_radius)
+        self._reference_tip_radius = float(blade_aero.tip_radius)
 
         coords = mesh.coords_array  # (N, 3)
         n_nodes = coords.shape[0]
@@ -997,7 +1063,7 @@ class ForceProjector:
         # discontinuous wherever the twisting section rotates through the
         # reference direction, and the resulting 180 deg jump destroys
         # global force conservation - a uniform ``Np`` would no longer
-        # integrate to ``sum_k Np_k dr_k`` (the guard
+        # integrate to ``sum_k Np_k L_k`` (the guard
         # ``tests/test_force_projection_load_frame.py`` pins that).  A single
         # global flip merely mirrors the whole load, which changes no
         # magnitude, and leaves every station's normal parallel to its
@@ -1292,7 +1358,12 @@ class ForceProjector:
     #  Public API
     # ------------------------------------------------------------------
 
-    def project(self, bem_result: BEMResult, prebend_cone: np.ndarray | None = None) -> np.ndarray:
+    def project(
+        self,
+        bem_result: BEMResult,
+        prebend_cone: np.ndarray | None = None,
+        strip_lengths: np.ndarray | None = None,
+    ) -> np.ndarray:
         """Map BEM loads onto mesh nodes.
 
         ``Np``/``Tp`` are applied on the **rotor-plane** frame
@@ -1310,8 +1381,12 @@ class ForceProjector:
             (:func:`ccblade_prebend_cone` on the deformed ``r`` / prebend the BEM was handed), per strip, in the shell's sign
             (positive toward ``n0``).  It REPLACES the reference ``a_k`` fixed at construction in :meth:`_strip_load_normal`, so
             ``Np`` rides the normal of the deformed axis; the precone stays in ``span`` / ``n0``.  Only the direction of ``Np``
-            changes: strip membership, widths, weights, the aerodynamic-centre arm (its couple follows the strip force) and the
+            changes: strip membership, weights, the aerodynamic-centre arm (its couple follows the strip force) and the
             pitching-moment axis are the reference ones.  ``None`` (default) is the reference direction, bit for bit.
+        strip_lengths : ndarray, shape (n_strips,), optional
+            The length each station's ``Np`` / ``Tp`` / ``Mp`` is integrated over (:func:`ccblade_strip_lengths` on the ``r`` / prebend /
+            sweep / ``Rhub`` / ``Rtip`` of the CCBlade that made ``bem_result``; the participant hands the reference or the deformed ones).
+            ``None`` builds them from ``bem_result.r`` and the reference prebend (:meth:`integration_lengths`).
 
         Returns
         -------
@@ -1321,17 +1396,23 @@ class ForceProjector:
         Raises
         ------
         ValueError
-            ``prebend_cone`` is given with a shape other than ``(n_strips,)``.
+            ``prebend_cone`` or ``strip_lengths`` is given with a shape other than ``(n_strips,)``.
 
         Notes
         -----
         The node grid, AC arm and moment axis stay on the reference stations the
-        projector was built on; the per-strip integration width follows the stations
-        the BEM result carries (:meth:`strip_widths`).  A BEM run on a deformed,
-        shortened span is thus integrated over its own widths, not the reference ones.
+        projector was built on; the per-strip integration length is the one CCBlade's
+        own trapezoid uses (T64, :func:`ccblade_strip_lengths`): ``Np`` and ``Tp`` are forces per unit length ALONG THE BLADE
+        (``ccblade.py`` ``distributedAeroLoads``) and ``bem.f90::thrustTorque`` integrates them over the path ``ds``, so
+        ``sum_k Np_k L_k cos(cone_k)`` is CCBlade's ``T`` and ``sum_k Tp_k L_k z_az_k`` its ``Q``.  Until T64 the projector used the
+        radial width ``dr`` of :func:`strip_edges` (the length of the unrolled axis, with mirrored half cells at both ends): 0.19 % short
+        on the rigid IEA 15 MW blade and 0.7-0.9 % at 14 m of flap, partly hidden at the ends by the half cells (T63 Q3).  The
+        pitching moment ``Mp`` is a per-unit-length moment of the same loading and takes the same length; its axis, sign and the
+        aerodynamic-centre arm are unchanged, as are the directions of ``Np`` (:meth:`_strip_load_normal`) and ``Tp`` (the rotor tangent).
+        A BEM run on a deformed, shortened span is integrated over its own path when the caller hands it (the participant does).
         """
         forces = np.zeros((self._n_nodes, 3))
-        dr = self.strip_widths(bem_result)
+        length = self.integration_lengths(bem_result, strip_lengths)
         diagnostics = ProjectionDiagnostics()
         if prebend_cone is not None:
             prebend_cone = np.asarray(prebend_cone, dtype=float)
@@ -1347,8 +1428,8 @@ class ForceProjector:
                 continue
 
             # Total strip force in aero frame
-            F_n = float(bem_result.Np[k]) * dr[k]  # normal (N)
-            F_t = float(bem_result.Tp[k]) * dr[k]  # tangential (N)
+            F_n = float(bem_result.Np[k]) * length[k]  # normal (N)
+            F_t = float(bem_result.Tp[k]) * length[k]  # tangential (N)
 
             # Strip force on the rotor-plane frame the BEM pair is defined in:
             # ``Np`` along the rotor-axis normal, ``Tp`` along the in-plane
@@ -1371,7 +1452,7 @@ class ForceProjector:
             # of the strip nodes and is always present regardless of Mp availability.
             M_ac = (
                 float(bem_result.Mp[k])
-                * dr[k]
+                * length[k]
                 * (-self._strip_moment_axis_sign[k] * self._span_dir)
                 if bem_result.Mp is not None
                 else np.zeros(3)
@@ -1431,12 +1512,37 @@ class ForceProjector:
             )
         return forces
 
+    def integration_lengths(self, bem_result: BEMResult, strip_lengths: np.ndarray | None = None) -> np.ndarray:
+        """Per-strip length (m) the BEM loads are integrated over: CCBlade's own trapezoid weights (T64).
+
+        ``strip_lengths`` as handed by the caller (checked against the strip count), else :func:`ccblade_strip_lengths` on the
+        stations of ``bem_result`` with the projector's reference prebend and hub / tip radii and no presweep.
+
+        Raises
+        ------
+        ValueError
+            ``bem_result.r`` does not carry one station per strip, or ``strip_lengths`` has a shape other than ``(n_strips,)``.
+        """
+        n = len(self._strips)
+        if strip_lengths is not None:
+            length = np.asarray(strip_lengths, dtype=float)
+            if length.shape != (n,):
+                raise ValueError(f"strip_lengths shape {length.shape} does not match the {n} strips of the projector")
+            return length
+        r = np.asarray(bem_result.r, dtype=float)
+        if r.ndim != 1 or len(r) != n:
+            raise ValueError(
+                f"BEM result carries {r.size} stations but the projector has {n} strips; the loads cannot be paired with the strips"
+            )
+        return ccblade_strip_lengths(r, self._reference_prebend, None, self._reference_hub_radius, self._reference_tip_radius)
+
     def strip_widths(self, bem_result: BEMResult) -> np.ndarray:
-        """Per-strip integration widths (m) on the stations ``bem_result.r``.
+        """Per-strip RADIAL widths (m) on the stations ``bem_result.r``: midpoints, mirrored half cells at both ends.
 
         The same rule (:func:`strip_edges`) that built the reference strip grid, applied
         to the stations the BEM was evaluated on.  On the reference stations this
-        reproduces ``strip.dr``.
+        reproduces ``strip.dr``.  Since T64 this is NOT what :meth:`project` integrates over (that is
+        :meth:`integration_lengths`, CCBlade's own path weights); it stays as the radial width of the strip band.
 
         Raises
         ------
@@ -1452,15 +1558,15 @@ class ForceProjector:
         r_low, r_high = strip_edges(r)
         return r_high - r_low
 
-    def verify(self, bem_result: BEMResult, forces: np.ndarray) -> dict:
+    def verify(self, bem_result: BEMResult, forces: np.ndarray, strip_lengths: np.ndarray | None = None) -> dict:
         """Check global force conservation across the discretised strips.
 
         The expected force is recomputed from the BEM loads and the *same*
         rotor-plane frame :meth:`project` uses,
         ``sum_k (Np_k * n_k + Tp_k * rotor_tangential) * dr_k`` (``n_k`` from
         :meth:`_strip_load_normal`: the rotor normal turned by the strip's prebend slope,
-        the rotor normal itself on a blade without prebend), with the widths ``dr_k``
-        :meth:`project` integrates over (:meth:`strip_widths`).
+        the rotor normal itself on a blade without prebend), with the lengths ``dr_k``
+        :meth:`project` integrates over (:meth:`integration_lengths`, ``strip_lengths`` as handed to ``project``).
         Because the frame is shared with :meth:`project`, ``force_error``
         measures only the fidelity of the per-strip nodal distribution (for
         example a dropped or clamped strip); it does **not** independently
@@ -1476,7 +1582,7 @@ class ForceProjector:
         """
         # Discrete strip sum with the same per-strip frames as project().
         F_bem = np.zeros(3)
-        dr = self.strip_widths(bem_result)
+        dr = self.integration_lengths(bem_result, strip_lengths)
         for k, strip in enumerate(self._strips):
             if len(strip.node_indices) == 0:
                 continue

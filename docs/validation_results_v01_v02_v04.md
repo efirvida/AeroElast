@@ -771,6 +771,7 @@ La concordancia de escala entre `bem_90_50_S` (**8.35 m**) y las deflexiones par
 ### 5.9 Distribución spanwise de cargas aerodinámicas {#v-04-9}
 
 **Fuente de datos**: `bem_report.csv` por paso de tiempo y, dentro de cada directorio `fluid/<t>/`, `bem_sectional.csv` con 53 estaciones radiales (r, dr, chord, twist, $N_p$, $T_p$, $M_p$, AoA, $C_l$, $C_d$, $a$, $a'$, W, Re, $C_m$).
+*(Nota T64, 2026-12-17: `dr` es el ancho radial de la franja de referencia. Desde T64 los archivos de ventana añaden la longitud de integración aplicada, `L_applied[m]` como ÚLTIMA columna de `bem_sectional.csv` y `L_applied_m` en `bem_sections.vtu`; `Force_section` se calcula con ella, de modo que su módulo es la resultante de franja aplicada por el proyector. Las columnas anteriores no cambian de posición ni de significado.)*
 **Script**: `docs/validation_plots/plot_spanwise_loads.py`. Promedio temporal sobre la ventana de régimen permanente $t \in [20, 60]$ s, una muestra cada 0.5 s ($n = 81$ muestras). La comparación externa usa una digitalización aproximada de Zhou Fig. 11 guardada en `docs/validation_data/zhou_2025_fig11_loads.csv`.
 
 Zhou et al. 2025 publica explícitamente la **Figure 11** ("Comparison of spanwise distributions of the loads along the IEA-15 MW blade under rated condition") como validación cruzada entre métodos.
