@@ -79,6 +79,39 @@ def variant_deltas(flex: dict, rigid: dict) -> dict:
     return {"D1": C5.delta_pct(flex["power"], rigid["power"]), "D2": C5.delta_pct(flex["torque"], rigid["torque"]), "D3": C5.delta_pct(flex["thrust"], rigid["thrust"])}
 
 
+ONE_SCALAR_TOL = 0.15
+
+
+def blend_cone(a_ref, a_def, lam: float) -> np.ndarray:
+    """Item B (README 6.2): the per-strip cone angle of a PARTIAL follower, ``a_ref + lambda (a_def - a_ref)``; lambda = 0 is the reference angle (production), 1 the deformed one (the T58 key)."""
+    if not 0.0 <= lam <= 1.0:
+        raise ValueError(f"lambda {lam} outside [0, 1]")
+    a_ref, a_def = np.asarray(a_ref, float), np.asarray(a_def, float)
+    return a_ref + lam * (a_def - a_ref)
+
+
+def lambda_star(lams, values, ref: float):
+    """The lambda at which ``values`` cross ``ref`` (linear between adjacent scan points, the first point if it is on ``ref``); ``None`` if there is no sign change inside the scan."""
+    lams, v = np.asarray(lams, float), np.asarray(values, float) - float(ref)
+    if v[0] == 0.0:
+        return float(lams[0])
+    for i in range(len(v) - 1):
+        if v[i] * v[i + 1] <= 0.0 and v[i] != v[i + 1]:
+            return float(lams[i] + (lams[i + 1] - lams[i]) * (0.0 - v[i]) / (v[i + 1] - v[i]))
+    return None
+
+
+def scan_error(lams, values, ref: float) -> list[dict]:
+    """``100 (value / ref - 1)`` and the S5 band colour (``l5tw_t5_core.verdict``) at every lambda."""
+    return [{"lambda": float(lam), "error_pct": C5.pct(v, ref), "verdict": C5.verdict(C5.pct(v, ref))} for lam, v in zip(lams, values, strict=True)]
+
+
+def one_scalar(lams, d1, ref1: float, d3, ref3: float) -> dict:
+    """R-B2: the crossings of D1 and D3 with their references, and whether both exist and differ by <= 0.15 in lambda."""
+    a, b = lambda_star(lams, d1, ref1), lambda_star(lams, d3, ref3)
+    return {"lambda_D1": a, "lambda_D3": b, "one_scalar": bool(a is not None and b is not None and abs(a - b) <= ONE_SCALAR_TOL + 1e-12)}
+
+
 # ------------------------------------------------------------------------------------------------------------
 # the participant run
 # ------------------------------------------------------------------------------------------------------------
@@ -104,6 +137,21 @@ def run_job(a, stamp) -> dict:
         part._bem_cfg["deformed_load_direction"] = True
         stamp("FOLLOW ON: bem.deformed_load_direction set on the participant (post-hoc diagnostic, no closure reference)")
     xp = np.asarray(part._ref_coords, float)
+    orig_cone = part._compute_deformed_load_cone  # the participant's own (reads bem.deformed_load_direction at call time)
+
+    def set_lambda(lam: float) -> None:
+        """Item B: lambda = 0 -> the production reference angle (None); lambda > 0 -> a_ref + lambda (a_def - a_ref) with the key on for the participant's own deformed angle."""
+        if lam == 0.0:
+            part._bem_cfg["deformed_load_direction"] = False
+            part._compute_deformed_load_cone = lambda deformed_aero: None
+            return
+
+        def cone(deformed_aero, lam=lam):
+            part._bem_cfg["deformed_load_direction"] = True
+            return blend_cone(part._projector._strip_prebend_cone, orig_cone(deformed_aero), lam)
+
+        part._compute_deformed_load_cone = cone
+
     of = json.load(open(a.of))
     stored = json.load(open(T23_RIGID))
     omega = float(stored["omega_rad_s"])
@@ -232,13 +280,14 @@ def run_job(a, stamp) -> dict:
 
         dax = interp_table(z_node, z_qp, tab["axial"])
         extra = np.column_stack([np.zeros(len(z_node)), np.zeros(len(z_node)), dax]) @ rot.T  # the axial increment on the evaluation positions, mesh frame
-        variants, conv_hist = {}, {}
+        variants, conv_hist, ups = {}, {}, {}
         for vname, which in (("V1_twist", ("twist",)), ("V2_flap", ("flap",)), ("V3_edge", ("edge",)), ("V5_all3", ("twist", "flap", "edge"))):
             if "twist" in which:
                 up, d_used, hist = converge(which)
                 conv_hist[vname] = hist
             else:
                 up = build(which, d_om)
+            ups[vname] = up
             ev = evaluate(up, extra=extra)
             h = handoffs(up)
             variants[vname] = {"fed": ev["fed"], "axial": ev["axial"], "D_fed": variant_deltas(ev["fed"], rigid["fed"]), "D_axial": variant_deltas(ev["axial"], rigid["fed"]),
@@ -255,7 +304,16 @@ def run_job(a, stamp) -> dict:
               "twist (V5)": gate_increment(np.asarray(variants["V5_all3"]["omega_fed_deg"])[valid], om_of[valid], GATE_TWIST_DEG),
               "flap -> prebend (V2)": gate_increment(np.asarray(variants["V2_flap"]["handoff_change"]["prebend"]), zk_tab(tab["flap"]), GATE_PREBEND_M) if variants["V2_flap"]["handoff_change"]["prebend"] is not None else None,
               "edge -> presweep (V3, magnitude)": gate_increment(np.abs(np.asarray(variants["V3_edge"]["handoff_change"]["presweep"])), np.abs(zk_tab(tab["edge"])), GATE_PREBEND_M) if variants["V3_edge"]["handoff_change"]["presweep"] is not None else None}
-        sets_out[sname] = {"variants": variants, "gates_B3b": gb, "increments": {"z_qp": z_qp.tolist(), "flap": tab["flap"].tolist(), "edge": tab["edge"].tolist(), "axial": tab["axial"].tolist(), "strip_z": z_k.tolist(), "twist_deg_per_strip": d_om.tolist(), "twist_fed_increment_deg_per_strip": d_fed.tolist(), "estimator_gain": gain.tolist()},
+        scan = {}
+        for lam in a.lambdas:
+            set_lambda(lam)
+            e0, e5 = evaluate(up0, extra=extra), evaluate(ups["V5_all3"], extra=extra)
+            scan[f"{lam:g}"] = {"V0": {"fed": e0["fed"], "axial": e0["axial"], "D_fed": variant_deltas(e0["fed"], rigid["fed"]), "D_axial": variant_deltas(e0["axial"], rigid["fed"])},
+                                "V5": {"fed": e5["fed"], "axial": e5["axial"], "D_fed": variant_deltas(e5["fed"], rigid["fed"]), "D_axial": variant_deltas(e5["axial"], rigid["fed"])}}
+            stamp(f"{sname} scan lambda {lam:g}: V0 D_axial {scan[f'{lam:g}']['V0']['D_axial']} V5 D_axial {scan[f'{lam:g}']['V5']['D_axial']}")
+        if a.lambdas:
+            set_lambda(0.0)
+        sets_out[sname] = {"scan": scan, "variants": variants, "gates_B3b": gb, "increments": {"z_qp": z_qp.tolist(), "flap": tab["flap"].tolist(), "edge": tab["edge"].tolist(), "axial": tab["axial"].tolist(), "strip_z": z_k.tolist(), "twist_deg_per_strip": d_om.tolist(), "twist_fed_increment_deg_per_strip": d_fed.tolist(), "estimator_gain": gain.tolist()},
                            "axial_variant_is_null": bool(post["class"] != "carries"), "twist_convergence_max_residual_deg": conv_hist}
     return {"config": {"run": str(a.run), "follow": bool(a.follow), "src": proof, "azimuths_deg": azs.tolist(), "omega_rad_s": omega, "means": str(a.means), "note": "static replay of the mean field at every azimuth; nodal definition"},
             "gates": gates, "rigid": rigid, "V0": v0, "sets": sets_out, "ours_profile_tip": {"axial": float(pr["axial"][-1]), "flap": float(pr["flap"][-1]), "edge": float(pr["edge"][-1]), "z": float(pr["z"][-1])}}
@@ -310,6 +368,32 @@ def render(doc: dict, reading: dict) -> str:
     return "\n".join(L) + "\n"
 
 
+def render_scan(doc: dict, refs: dict) -> tuple[str, dict]:
+    """README 6.2 R-B1 / R-B2 / R-B3: D1, D2, D3 of V0 and V5 against the set's own reference at every lambda, the crossings and the one-scalar reading."""
+    L = ["# L5 T68 item B: the partial follower (lambda: 0 = production, 1 = the T58 key) at fixed OpenFAST deformation and at our own field (README 6.2)\n"]
+    out: dict = {}
+    for sname, sd in doc["sets"].items():
+        if not sd.get("scan"):
+            continue
+        ref = {k: refs[k]["q0" if sname == "carrier_fo" else "stored"] for k in ("D1", "D2", "D3")}
+        lams = sorted(float(k) for k in sd["scan"])
+        key = lambda lam: f"{lam:g}"  # noqa: E731
+        out[sname] = {}
+        L += [f"## set `{sname}` (reference: {'q0' if sname == 'carrier_fo' else 'stored'}: D1 {ref['D1']:+.4f}, D2 {ref['D2']:+.4f}, D3 {ref['D3']:+.4f})\n", "| variant | lambda | D1 | error D1 | D3 | error D3 | D1 colour | D3 colour |", "|---|---|---|---|---|---|---|---|"]
+        for vname in ("V0", "V5"):
+            which = "D_fed" if vname == "V0" else "D_axial"  # V0 = OUR field as it is; V5 = OpenFAST's deformation including its axial lever
+            d1 = [sd["scan"][key(lam)][vname][which]["D1"] for lam in lams]
+            d3 = [sd["scan"][key(lam)][vname][which]["D3"] for lam in lams]
+            e1, e3 = scan_error(lams, d1, ref["D1"]), scan_error(lams, d3, ref["D3"])
+            for lam, a1, a3, x1, x3 in zip(lams, d1, d3, e1, e3, strict=True):
+                L.append(f"| {vname} | {lam:g} | {a1:+.4f} | {x1['error_pct']:+.2f} % | {a3:+.4f} | {x3['error_pct']:+.2f} % | {x1['verdict']} | {x3['verdict']} |")
+            sc = one_scalar(lams, d1, ref["D1"], d3, ref["D3"])
+            both = [lam for lam, x1, x3 in zip(lams, e1, e3, strict=True) if x1["verdict"] == "PASS" and x3["verdict"] == "PASS"]
+            out[sname][vname] = {"D1": d1, "D3": d3, "lambdas": lams, "one_scalar": sc, "lambdas_with_D1_and_D3_inside_band": both}
+            L.append(f"\n{vname}: lambda*(D1) {sc['lambda_D1']}, lambda*(D3) {sc['lambda_D3']}, one scalar {sc['one_scalar']}; scan points with D1 AND D3 inside the S5 band: {both}\n")
+    return "\n".join(L) + "\n", out
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -319,6 +403,7 @@ def main(argv=None) -> int:
     r.add_argument("--of", type=Path, default=REPO / "logs/l5_twoway/t68/of_sets.json")
     r.add_argument("--snap-src", required=True, help="the src directory of the run's own snapshot: aeroelast must be imported from under it (exit 5 otherwise)")
     r.add_argument("--follow", action="store_true", help="README 2.8: set bem.deformed_load_direction on the participant (post-hoc diagnostic)")
+    r.add_argument("--lambdas", type=float, nargs="*", default=[], help="item B (README 6.2): the partial-follower scan of V0 and V5 at these lambdas in [0, 1] (0 = production)")
     r.add_argument("--sets", nargs="+", default=["stored", "carrier_fo"], choices=["stored", "carrier_fo"])
     r.add_argument("--out", type=Path, required=True)
     p = sub.add_parser("report", help="render the reading from the job's json (login node)")
@@ -326,7 +411,23 @@ def main(argv=None) -> int:
     p.add_argument("--of", type=Path, default=REPO / "logs/l5_twoway/t68/of_sets.json")
     p.add_argument("--rebase", type=Path, default=REPO / "logs/l5_twoway/t64/long/rebase/table.json")
     p.add_argument("--out", type=Path, default=REPO / "logs/l5_twoway/t68")
+    q = sub.add_parser("scan", help="render the partial-follower scan (item B) from the job's json (login node)")
+    q.add_argument("--doc", type=Path, nargs="+", required=True)
+    q.add_argument("--rebase", type=Path, default=REPO / "logs/l5_twoway/t64/long/rebase/table.json")
+    q.add_argument("--out", type=Path, default=REPO / "logs/l5_twoway/t68")
     a = ap.parse_args(argv)
+    if a.cmd == "scan":
+        docs = [json.load(open(p)) for p in a.doc]
+        doc = docs[0]
+        for extra in docs[1:]:
+            doc["sets"].update(extra["sets"])
+        rows = {r["id"]: r for r in json.load(open(a.rebase))["rows"]}
+        text, reading = render_scan(doc, {k: {"stored": rows[k]["stored"], "q0": rows[k]["q0"]} for k in ("D1", "D2", "D3")})
+        a.out.mkdir(parents=True, exist_ok=True)
+        (a.out / "follow_scan.md").write_text(text)
+        (a.out / "follow_scan.json").write_text(json.dumps(reading))
+        print(text)
+        return 0
     if a.cmd == "run":
         stamp = _stamper()
         doc = run_job(a, stamp)

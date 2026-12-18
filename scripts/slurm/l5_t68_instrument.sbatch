@@ -8,7 +8,8 @@
 #SBATCH --output=logs/l5_twoway/t68/job-%x-%j.out
 set -uo pipefail
 cd /scratch/leahk/eduardo.donestevez/fem-shell || exit 2
-: "${SETS:=stored carrier_fo}" "${TAG:=all}" "${FOLLOW:=}"   # FOLLOW=--follow: the post-hoc follow-on replay (README 2.8)
+: "${SETS:=stored carrier_fo}" "${TAG:=all}" "${FOLLOW:=}" "${LAMBDAS:=}"   # LAMBDAS="0 0.25 0.5 0.75 1": item B, the partial-follower scan (README 6.2)
+:   # FOLLOW=--follow: the post-hoc follow-on replay (README 2.8)
 RUN=$SCRATCH/l5_twoway/t64/n20_sv_tight60_t64_kgu_false-11790528
 SNAP=$SCRATCH/tmp/l5_t64/snap60
 export PYTHONPATH=$SNAP/src
@@ -21,7 +22,7 @@ scripts/aeroenv.sh python -c "import sys, aeroelast, _aeroelast; print('IMPORT P
 st=$(sacct -j "${RUN##*-}" -X -n -P -o State,ExitCode 2>/dev/null | head -1); echo "run job state: $st"
 [ "$st" = "COMPLETED|0:0" ] || { echo "run ${RUN##*-} is not COMPLETED 0:0"; exit 2; }
 # shellcheck disable=SC2086
-scripts/aeroenv.sh python -u tools/l5tw_t68_instrument.py run --run "$RUN" --snap-src "$SNAP/src" $FOLLOW --sets $SETS --out logs/l5_twoway/t68/instrument_${TAG}.json 2>&1 | grep -v -i 'openib\|mlx5\|^---\|not what you wanted\|ignored for this job\|but there are no active\|WARNING: There\|Local host\|^$'
+scripts/aeroenv.sh python -u tools/l5tw_t68_instrument.py run --run "$RUN" --snap-src "$SNAP/src" $FOLLOW ${LAMBDAS:+--lambdas $LAMBDAS} --sets $SETS --out logs/l5_twoway/t68/instrument_${TAG}.json 2>&1 | grep -v -i 'openib\|mlx5\|^---\|not what you wanted\|ignored for this job\|but there are no active\|WARNING: There\|Local host\|^$'
 rc=${PIPESTATUS[0]}
 echo "instrument rc $rc end $(date -Is)"
 exit "$rc"

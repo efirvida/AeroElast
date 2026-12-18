@@ -58,3 +58,32 @@ def test_variant_deltas_are_in_the_nodal_definition_against_the_rigid_twin_of_th
     d = K.variant_deltas(flex, rigid)
     assert d == pytest.approx({"D1": -6.25, "D2": -5.0, "D3": -12.0})
     assert C5.BAND_PCT == 5.0  # the band is not an input of this module
+
+
+# ------------------------------------------------------------------------------------------------------------
+# item B (README 6.2): the partial follower scan
+# ------------------------------------------------------------------------------------------------------------
+def test_blend_cone_is_the_reference_angle_at_zero_and_the_deformed_angle_at_one():
+    ref, deformed = np.array([0.0, 0.02]), np.array([0.1, 0.12])
+    assert K.blend_cone(ref, deformed, 0.0) == pytest.approx(ref)
+    assert K.blend_cone(ref, deformed, 1.0) == pytest.approx(deformed)
+    assert K.blend_cone(ref, deformed, 0.25) == pytest.approx([0.025, 0.045])
+    with pytest.raises(ValueError, match="lambda"):
+        K.blend_cone(ref, deformed, 1.5)
+
+
+def test_lambda_star_is_the_linear_crossing_inside_the_scan_or_none():
+    lams = [0.0, 0.5, 1.0]
+    assert K.lambda_star(lams, [-1.0, 0.0, 1.0], 0.0) == pytest.approx(0.5)
+    assert K.lambda_star(lams, [-1.0, -0.5, 1.0], 0.0) == pytest.approx(0.5 + 0.5 * 0.5 / 1.5)
+    assert K.lambda_star(lams, [-3.0, -2.0, -1.0], 0.0) is None  # no sign change: no crossing
+    assert K.lambda_star(lams, [-1.0, -2.0, -3.0], -1.0) == pytest.approx(0.0)  # the first point is on the reference
+
+
+def test_scan_errors_use_the_s5_band_and_the_one_scalar_reading_needs_both_crossings_within_015():
+    err = K.scan_error([0.0, 1.0], [-4.0, -3.0], -3.9618)
+    assert err[0]["error_pct"] == pytest.approx(100 * (-4.0 / -3.9618 - 1))
+    assert err[0]["verdict"] == "PASS" and err[1]["verdict"] == "RED"
+    assert K.one_scalar([0.0, 1.0], [-4.0, -3.0], -3.5, [-12.0, -11.0], -11.5) == {"lambda_D1": 0.5, "lambda_D3": 0.5, "one_scalar": True}
+    assert K.one_scalar([0.0, 1.0], [-4.0, -3.0], -3.5, [-12.0, -11.0], -11.9)["one_scalar"] is False
+    assert K.one_scalar([0.0, 1.0], [-4.0, -3.0], -5.0, [-12.0, -11.0], -11.5)["one_scalar"] is False  # D1 never crosses
