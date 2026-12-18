@@ -167,33 +167,96 @@ def _gates(strip_pass=True, g1=True):
             "strip_torque_nodal_weights": {"max_rel": 1.5e-6, "limit": 1e-6, "pass": strip_pass, "preset_limit": 1e-9, "preset_pass": False}}
 
 
-def test_failed_nodal_gates_lists_only_gates_with_pass_false_and_not_the_preset_line():
-    assert K.failed_nodal_gates({"production": _gates(), "follow": _gates(strip_pass=False)}) == {"follow": ["strip_torque_nodal_weights"]}
+def test_failed_nodal_gates_lists_the_gates_with_pass_false_but_not_the_strip_identity_which_is_only_reported():
+    """README T69 3 (G-N), L181 (g): the strip identity guards the lever split, not the D1-D3 values."""
+    assert K.failed_nodal_gates({"production": _gates(), "follow": _gates(strip_pass=False)}) == {}
     assert K.failed_nodal_gates({"production": _gates()}) == {}
-    assert K.failed_nodal_gates({"x": _gates(strip_pass=False, g1=False)}) == {"x": ["G1prime_flexible", "strip_torque_nodal_weights"]}
+    assert K.failed_nodal_gates({"x": _gates(strip_pass=False, g1=False)}) == {"x": ["G1prime_flexible"]}
     assert K.failed_nodal_gates({"x": None}) == {"x": ["nodal_gates absent"]}  # a run without recorded gates is not a pass
 
 
 def test_render_gates_shows_every_run_every_gate_with_pass_fail_and_the_preset_limit():
     md = K.render_gates({"production": _gates(), "follow": _gates(strip_pass=False)})
-    assert "strip_torque_nodal_weights" in md and "FAIL" in md and "PASS" in md and "1e-09" in md and "production" in md and "follow" in md
+    assert "strip_torque_nodal_weights" in md and "FAIL" in md and "PASS" in md and "1e-9" in md and "production" in md and "follow" in md
     assert "nodal_gates absent" in K.render_gates({"box": None})
+    row = next(l for l in md.splitlines() if l.startswith("| follow | strip_torque_nodal_weights"))
+    assert "FAILED against the pre-set 1e-9" in row and "recorded, not pre-set" in row and "lever split" in row and "not a refusal" in row
 
 
 def test_exit_code_distinguishes_a_failed_gate_from_success():
     assert K.EXIT_GATE_FAILED not in (0, 1, 2)
-    assert K.exit_code({}) == 0 and K.exit_code({"follow": ["strip_torque_nodal_weights"]}) == K.EXIT_GATE_FAILED
+    assert K.exit_code({}) == 0 and K.exit_code({"follow": ["G1prime_flexible"]}) == K.EXIT_GATE_FAILED
+    assert K.exit_code(K.failed_nodal_gates({"follow": _gates(strip_pass=False)})) == 0
 
 
-@pytest.mark.skipif(not (T68 / "nodal_follow" / "table.json").exists(), reason="stored T68 tables not present")
-def test_main_on_the_stored_tables_writes_the_products_and_exits_with_the_gate_code_for_the_follower(tmp_path):
-    """The follower's strip-identity gate is known failed (1.50e-6 against 1e-6, L181 g): inputs read from the stored directory, products written to ``tmp_path`` (the stored ones are the evidence of L181)."""
-    rc = K.main(["--src", str(T68), "--out", str(tmp_path)])
+def _stored_tree(tmp_path):
+    """The stored T68 inputs copied into ``tmp_path/t68`` (+ the production tables the loader reads at ``../t64`` / ``../t65``), so that a test can edit the recorded gates of a copy."""
+    import shutil
+
+    dst = tmp_path / "t68"
+    dst.mkdir()
+    for n in K.RUNS[1:]:
+        shutil.copytree(T68 / f"nodal_{n}", dst / f"nodal_{n}")
+        shutil.copytree(T68 / f"long_{n}/rebase", dst / f"long_{n}/rebase")
+    shutil.copy(T68 / "follow_scan.json", dst / "follow_scan.json")
+    (tmp_path / "t64/long").mkdir(parents=True)
+    shutil.copytree(REPO / "logs/l5_twoway/t64/long/rebase", tmp_path / "t64/long/rebase")
+    (tmp_path / "t65").mkdir()
+    shutil.copy(REPO / "logs/l5_twoway/t65/table.json", tmp_path / "t65/table.json")
+    return dst
+
+
+def _edit_gates(path, fn):
+    d = json.loads(path.read_text())
+    fn(d["gates"])
+    path.write_text(json.dumps(d))
+
+
+needs_stored = pytest.mark.skipif(not (T68 / "nodal_follow" / "table.json").exists(), reason="stored T68 tables not present")
+
+
+@needs_stored
+def test_main_with_only_the_strip_identity_failed_writes_the_products_reports_it_and_exits_0(tmp_path):
+    """The stored follower fails the strip identity alone (1.50e-6 against 1e-6, L181 g): reported in coupled.md / .json, not a refusal.  Inputs read from a copy, products to ``tmp_path/out``."""
+    src = _stored_tree(tmp_path)
+    assert json.loads((src / "nodal_follow/table.json").read_text())["gates"]["strip_torque_nodal_weights"]["pass"] is False
+    rc = K.main(["--src", str(src), "--out", str(tmp_path / "out")])
+    assert rc == 0
+    doc = json.loads((tmp_path / "out/coupled.json").read_text())
+    md = (tmp_path / "out/coupled.md").read_text()
+    assert doc["failed_gates"] == {} and doc["lever_split_guard"]["follow"]["pass"] is False and doc["lever_split_guard"]["follow"]["preset_pass"] is False
+    assert doc["lever_split_guard"]["production"]["pass"] is True
+    assert "FAILED against the pre-set 1e-9" in md and "OVERSHOOT" in md  # box share 2.77
+
+
+@needs_stored
+def test_main_with_another_gate_failed_besides_the_strip_identity_exits_3_and_still_writes_the_products(tmp_path):
+    src = _stored_tree(tmp_path)
+    _edit_gates(src / "nodal_box/table.json", lambda g: g["G1prime_flexible"].__setitem__("pass", False))
+    rc = K.main(["--src", str(src), "--out", str(tmp_path / "out")])
     assert rc == K.EXIT_GATE_FAILED
-    doc = json.loads((tmp_path / "coupled.json").read_text())
-    md = (tmp_path / "coupled.md").read_text()
-    assert K.failed_nodal_gates({n: g["nodal_gates"] for n, g in doc["gates"].items()}) == {"follow": ["strip_torque_nodal_weights"]}
-    assert "Nodal gates" in md and "strip_torque_nodal_weights" in md and "FAIL" in md and "OVERSHOOT" in md  # box share 2.77
+    doc = json.loads((tmp_path / "out/coupled.json").read_text())
+    assert doc["failed_gates"] == {"box": ["G1prime_flexible"]} and (tmp_path / "out/coupled.md").exists()
+
+
+@needs_stored
+def test_main_with_a_table_without_gates_exits_3(tmp_path):
+    src = _stored_tree(tmp_path)
+    d = json.loads((src / "nodal_both/table.json").read_text())
+    del d["gates"]
+    (src / "nodal_both/table.json").write_text(json.dumps(d))
+    assert K.main(["--src", str(src), "--out", str(tmp_path / "out")]) == K.EXIT_GATE_FAILED
+
+
+@needs_stored
+def test_main_with_a_foreign_lever_block_exits_3(tmp_path):
+    src = _stored_tree(tmp_path)
+    t65 = json.loads((tmp_path / "t65/table.json").read_text())
+    d = json.loads((src / "nodal_box/table.json").read_text())
+    d["lever"] = t65["lever"]  # the T65 block copied into another run's table (the defect of L181 g)
+    (src / "nodal_box/table.json").write_text(json.dumps(d))
+    assert K.main(["--src", str(src), "--out", str(tmp_path / "out")]) == K.EXIT_GATE_FAILED
+    assert "lever block is not the run's own" in json.loads((tmp_path / "out/coupled.json").read_text())["failed_gates"]["box"]
 
 
 # ------------------------------------------------------------------------------------------------------------

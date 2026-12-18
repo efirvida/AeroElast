@@ -324,8 +324,8 @@ def test_a_table_whose_gates_all_pass_exits_zero_without_banner_and_records_the_
 
 
 @pytest.mark.parametrize("kw, failed", [({"g1_ok": False}, ["G1prime_flexible"]), ({"r_ok": False}, ["R_rigid_ccblade_vs_stored_twin"]), ({"n_ok": False}, ["N_rigid_nodal_vs_ccblade"]),
-                                        ({"strip_rel": 1.5e-6}, ["strip_torque_nodal_weights"]), ({"ccb_off": 1e-6}, ["ccblade_column_vs_existing_table"]),
-                                        ({"g1_ok": False, "strip_rel": 1.5e-6}, ["G1prime_flexible", "strip_torque_nodal_weights"])])
+                                        ({"ccb_off": 1e-6}, ["ccblade_column_vs_existing_table"]),
+                                        ({"g1_ok": False, "strip_rel": 1.5e-6}, ["G1prime_flexible"]), ({"r_ok": False, "n_ok": False, "g1_ok": False}, ["G1prime_flexible", "R_rigid_ccblade_vs_stored_twin", "N_rigid_nodal_vs_ccblade"])])
 def test_a_failed_gate_still_writes_the_table_names_the_gate_in_the_json_and_a_top_banner_and_exits_with_the_gate_code(tmp_path, monkeypatch, capsys, kw, failed):
     argv, out = _table_case(tmp_path, monkeypatch, **kw)
     assert K.main(argv) == K.EXIT_GATE_FAILED
@@ -339,11 +339,37 @@ def test_a_failed_gate_still_writes_the_table_names_the_gate_in_the_json_and_a_t
     assert all(g in err for g in failed)
 
 
-def test_the_strip_identity_gate_passes_at_its_recorded_1e6_limit_and_the_preset_1e9_is_not_the_exit_criterion(tmp_path, monkeypatch):
-    argv, out = _table_case(tmp_path, monkeypatch, strip_rel=7.7e-7)
+@pytest.mark.parametrize("strip_rel, recorded_pass", [(7.7e-7, True), (1.5e-6, False), (2.0e-6, False)])
+def test_the_strip_identity_is_reported_against_the_preset_and_the_recorded_limit_and_never_refuses_the_d_rows(tmp_path, monkeypatch, capsys, strip_rel, recorded_pass):
+    """README T69 3 (G-N): FAILED against the pre-set 1e-9 whatever its value, the recorded 1e-6 printed beside it, guards the lever split and not D1-D3: exit 0, no failed gate, D rows written."""
+    argv, out = _table_case(tmp_path, monkeypatch, strip_rel=strip_rel)
     assert K.main(argv) == 0
-    g = json.loads((out / "table.json").read_text())["gates"]["strip_torque_nodal_weights"]
-    assert g["pass"] is True and g["limit"] == 1e-6 and g["preset_pass"] is False
+    doc = json.loads((out / "table.json").read_text())
+    assert doc["failed_gates"] == [] and set(doc["rows"]["nodal"]) == {"D1", "D2", "D3"}
+    g = doc["lever_split_guard"]
+    assert g["max_rel"] == strip_rel and g["preset_limit"] == 1e-9 and g["preset_pass"] is False and g["recorded_limit"] == 1e-6 and g["recorded_pass"] is recorded_pass
+    assert doc["gates"]["strip_torque_nodal_weights"]["max_rel"] == strip_rel  # the stored key is unchanged
+    md = (out / "table.md").read_text()
+    line = next(l for l in md.splitlines() if "Strip identity" in l)
+    assert "FAILED against the pre-set 1e-9" in line and "recorded, not pre-set" in line and "lever split" in line and "not D1-D3" in line
+    assert ("NOT to be read as a result" in line) is (not recorded_pass)
+    assert "GATE FAILED" not in md and "GATE FAILED" not in capsys.readouterr().err
+
+
+def test_the_omega_consistency_values_are_printed_as_recorded_with_no_preset_limit(tmp_path, monkeypatch):
+    argv, out = _table_case(tmp_path, monkeypatch)
+    assert K.main(argv) == 0
+    md = (out / "table.md").read_text()
+    line = next(l for l in md.splitlines() if "omega" in l and "no pre-set limit" in l)
+    assert "recorded, no pre-set limit" in line and line.count("0.000e+00") == 2
+    doc = json.loads((out / "table.json").read_text())
+    assert doc["gates"]["omega_rigid"] == 0.0 and "flex_power_over_omega_blades_torque" in doc["gates"] and doc["failed_gates"] == []
+
+
+def test_the_lever_split_gate_name_is_the_one_the_consumers_exempt_from_refusal():
+    import l5tw_t68_coupled as C68
+
+    assert K.GATE_STRIP_NAME == C68.LEVER_SPLIT_GATE
 
 
 def test_a_measure_of_another_run_is_refused_and_nothing_is_written(tmp_path, monkeypatch, capsys):
@@ -407,8 +433,7 @@ def test_measure_and_flex_still_write_their_product_when_a_gate_fails_and_exit_w
         assert K.main([cmd, "--run", RUN_A, "--out", str(out)]) == 0
 
 
-def test_measure_failed_gates_lists_r_n_and_the_strip_identity_at_the_recorded_limit():
+def test_measure_failed_gates_lists_r_and_n_and_not_the_strip_identity():
     assert K.measure_failed_gates(_measure_doc(RUN_A)) == []
-    assert K.measure_failed_gates(_measure_doc(RUN_A, strip_rel=1.0e-6)) == []        # at the limit: passes (<=)
-    assert K.measure_failed_gates(_measure_doc(RUN_A, strip_rel=1.0000001e-6)) == ["strip_torque_nodal_weights"]
+    assert K.measure_failed_gates(_measure_doc(RUN_A, strip_rel=1.0000001e-6)) == []   # the strip identity is reported (lever_split_guard), not a refusing gate
     assert K.measure_failed_gates(_measure_doc(RUN_A, r_ok=False, n_ok=False)) == ["R_rigid_ccblade_vs_stored_twin", "N_rigid_nodal_vs_ccblade"]

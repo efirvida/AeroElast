@@ -3,8 +3,9 @@
     scripts/aeroenv.sh python -I tools/l5tw_t68_coupled.py [--src logs/l5_twoway/t68] [--out logs/l5_twoway/t68]
         -> OUT/coupled.md and OUT/coupled.json (the inputs are read from SRC, default OUT)
 
-Exit code: 0; ``EXIT_GATE_FAILED`` (3) when a recorded nodal gate of any run has ``pass`` false or a run's nodal table carries a lever block that is not its own (the products are written first: a failed gate is evidence);
-an exception (non-finite input, missing row) is the interpreter's own 1.
+Exit code: 0; ``EXIT_GATE_FAILED`` (3) when a recorded nodal gate of any run has ``pass`` false (G1', R, N, ...), a run has no gates recorded, or a run's nodal table carries a lever block that is not its own (the products are
+written first: a failed gate is evidence).  The STRIP IDENTITY (``LEVER_SPLIT_GATE``) is reported, not a refusal (README logs/l5_twoway/t69/README.md section 3, G-N; L181 g "no reading changes class by it"): it guards the split of the lever
+terms, not the D1-D3 values; coupled.md prints it as FAILED against the pre-set 1e-9 with the recorded 1e-6 beside it, coupled.json holds it under ``lever_split_guard``; an exception (non-finite input, missing row) is the interpreter's own 1.
 
 Rows of each run are the inventory's (``l5tw_t68_inventory.build``: D1-D3 nodal with the CCBlade diagnostic, the other rows from the re-based table, the verdict recomputed with the S5 band).  Nothing is measured here: every
 number comes from ``logs/l5_twoway/t64/long/rebase/table.json`` + ``logs/l5_twoway/t65/table.json`` (production) and ``logs/l5_twoway/t68/{long,nodal}_<v>/`` (the three runs); the bands are those of ``l5tw_t5_core``.
@@ -30,6 +31,7 @@ REPLAY_BAND = (0.75, 1.25, 0.5)  # README 8, R1: confirmed iff 0.75 <= r <= 1.25
 CCB_GATE_LIMIT = 1e-9
 SHARE_TERM, SHARE_PARTLY = 0.8, 0.5  # README 8.2 R-Qr
 EXIT_GATE_FAILED = 3
+LEVER_SPLIT_GATE = "strip_torque_nodal_weights"  # reported, not a refusal (README T69 3, G-N): the name the nodal tables record it under
 N_BLADES = 3
 LEVER_OWN_TOL = 2e-3  # |3 Q_nodal(snapshot-mean lever block) / flexible nodal torque(revolution mean) - 1|: +2.5e-4 .. +2.9e-4 in the four stored tables, -1.1e-2 .. -3.3e-2 in the T65 blocks copied into the T68 tables
 
@@ -135,14 +137,31 @@ def radial_share(prod_table: dict, run_table: dict) -> dict:
     return {"delta_definition_gap_pp": dd, "delta_radial_pp": dr, "delta_lever_pp": dl, "share": share, "class": cls, "overshoot": bool(share is not None and share > 1.0)}
 
 
+def _lim(x: float) -> str:
+    return f"{x:.0e}".replace("e-0", "e-")
+
+
+def strip_identity_text(g: dict) -> str:
+    """The strip-identity gate as the contract words it (README T69 3, G-N): value against the pre-set limit, the recorded post-hoc limit beside it as not pre-set, reported only; the lever block is not a result when it exceeds the recorded limit."""
+    pre = "PASSED" if g["preset_pass"] else "FAILED"
+    rec = "PASS" if g["pass"] else "FAILED"
+    return (f"max relative {g['max_rel']:.3e} = {pre} against the pre-set {_lim(g['preset_limit'])}; recorded {_lim(g['limit'])} (recorded, not pre-set): {rec}; reported only, not a refusal: it guards the lever split, not D1-D3"
+            + ("" if g["pass"] else f"; the lever block is NOT to be read as a result (exceeds the recorded {_lim(g['limit'])})"))
+
+
+def lever_split_guards(nodal_gates: dict) -> dict:
+    """Per run, the recorded strip-identity gate as the table holds it (None when the run has none)."""
+    return {run: (gates.get(LEVER_SPLIT_GATE) if isinstance(gates, dict) else None) for run, gates in nodal_gates.items()}
+
+
 def failed_nodal_gates(nodal_gates: dict) -> dict[str, list[str]]:
-    """Per run, the recorded gates whose ``pass`` is False (the ``strip_torque_nodal_weights`` ``preset_pass`` line is reported, not judged here: the table's own limit is the ``pass`` one); a run with no gates recorded is listed."""
+    """Per run, the recorded gates whose ``pass`` is False, except the strip identity (``LEVER_SPLIT_GATE``: reported by :func:`lever_split_guards` and rendered, not a refusal); a run with no gates recorded is listed."""
     out = {}
     for run, gates in nodal_gates.items():
         if not isinstance(gates, dict):
             out[run] = ["nodal_gates absent"]
             continue
-        failed = [name for name, g in gates.items() if isinstance(g, dict) and g.get("pass") is False]
+        failed = [name for name, g in gates.items() if name != LEVER_SPLIT_GATE and isinstance(g, dict) and g.get("pass") is False]
         if failed:
             out[run] = failed
     return out
@@ -195,13 +214,15 @@ def _cell(r: dict, s: str) -> str:
 
 def render_gates(nodal_gates: dict, lever_blocks: dict | None = None) -> str:
     """The recorded nodal gates of every run (PASS / FAIL with the values) and, when given, whether the run's lever block is its own."""
-    L = ["", "## Nodal gates of each run (as recorded in `nodal_<run>/table.json`; a FAIL is reported, the products are still written, exit code " + str(EXIT_GATE_FAILED) + ")", "", "| run | gate | state | values |", "|---|---|---|---|"]
+    L = ["", "## Nodal gates of each run (as recorded in `nodal_<run>/table.json`; a FAIL is reported, the products are still written, exit code " + str(EXIT_GATE_FAILED) + "; the strip identity is reported only, no exit code)", "", "| run | gate | state | values |", "|---|---|---|---|"]
     for run, gates in nodal_gates.items():
         if not isinstance(gates, dict):
             L.append(f"| {run} | nodal_gates absent | FAIL | no gates recorded in the table |")
             continue
         for name, g in gates.items():
-            if isinstance(g, dict):
+            if name == LEVER_SPLIT_GATE and isinstance(g, dict):
+                L.append(f"| {run} | {name} | REPORTED | {strip_identity_text(g)} |")
+            elif isinstance(g, dict):
                 vals = ", ".join(f"{k} {v:.3g}" if isinstance(v, float) else f"{k} {v}" for k, v in g.items() if k != "pass")
                 L.append(f"| {run} | {name} | {'PASS' if g.get('pass') else 'FAIL'} | {vals} |")
             else:
@@ -269,7 +290,7 @@ def main(argv=None) -> int:
     for n, reasons in lever_blocks.items():
         if reasons:
             failed.setdefault(n, []).append("lever block is not the run's own")
-    doc = {"gates": gates, "lever_block_foreign_reasons": lever_blocks, "failed_gates": failed, "rows": runs,
+    doc = {"gates": gates, "lever_block_foreign_reasons": lever_blocks, "failed_gates": failed, "lever_split_guard": lever_split_guards({n: g["nodal_gates"] for n, g in gates.items()}), "rows": runs,
            "colour_changes": {n: colour_changes(prod, runs[n]) for n in RUNS[1:]},
            "key_shifts": {n: key_shifts(prod, runs[n]) for n in RUNS[1:]},
            "R1": {"rows": r1, "D1_and_D3_both_inside_band": both_inside},

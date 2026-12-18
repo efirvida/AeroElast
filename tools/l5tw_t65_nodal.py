@@ -16,7 +16,11 @@ A gate that fails is evidence and stays on record (README T69 3: "a gate that fa
 its product, which carries ``failed_gates`` (names); ``table.md`` opens with a banner naming them; the exit code says it.  ``table`` refuses (nothing written) a ``--measure`` or ``--flex`` file that records another run than ``--run``;
 ``--allow-foreign-measure`` (T68's use of T65's rigid twin) lets a foreign MEASURE through and is printed in the banner and recorded in ``table.json``.  The averaged window (``averaging_window``) is written to ``flex.json`` and ``table.json``.
 
-Exit codes: 0 all gates pass; 6 a gate failed (product written, its numbers are not results); 7 ``--measure`` / ``--flex`` of another run (nothing written); 5 is the sbatch's import proof; 2 argparse.
+The STRIP IDENTITY (``GATE_STRIP_NAME``) is reported, not a refusal (README T69 3, G-N: pre-set 1e-9, KNOWN to fail at about 1e-6, "reported as FAILED against the pre-set 1e-9 whatever its value, the post-hoc 1e-6 printed beside it as
+recorded, not pre-set, it guards the split of the lever terms, not the D1-D3 values"): ``table.json["lever_split_guard"]`` and a line of ``table.md``; it is not in ``failed_gates`` and does not set exit 6.  The omega consistency values have no
+limit: printed as "recorded, no pre-set limit".
+
+Exit codes: 0 all gates (G1', R, N, the CCBlade column) pass; 6 a gate failed (product written, its numbers are not results); 7 ``--measure`` / ``--flex`` of another run (nothing written); 5 is the sbatch's import proof; 2 argparse.
 
 Measurement only; nothing in ``src/`` is touched.  The helpers at the top are pure (``tools/tests/test_l5tw_t65_nodal.py``)."""
 
@@ -52,7 +56,7 @@ GATE_STRIP_TORQUE = 1e-6  # = T64.GATE_SNAPSHOT.  The preset 1e-9 did not hold (
 GATE_STRIP_NAME = "strip_torque_nodal_weights"
 T_END = 60.0  # end of the averaged revolution (s): the existing tables' window; a run that does not end here is refused (:func:`window_info`)
 EXIT_GATE_FAILED, EXIT_FOREIGN_INPUT = 6, 7
-EXIT_CODES_HELP = "exit codes: 0 all gates pass; 6 a gate failed (the product is written and lists failed_gates; its numbers are not results); 7 --measure / --flex records another run than --run (nothing written); 2 argparse error"
+EXIT_CODES_HELP = "exit codes: 0 all gates pass (the strip identity is reported, not a gate); 6 a gate failed (the product is written and lists failed_gates; its numbers are not results); 7 --measure / --flex records another run than --run (nothing written); 2 argparse error"
 CHANNELS = (("D1", "power", "delta_power"), ("D2", "torque", "delta_torque"), ("D3", "thrust", "delta_thrust"))
 
 
@@ -176,16 +180,36 @@ class ForeignInput(Exception):
 
 
 def failed_gates(gates: dict, ccb_column: dict) -> list[str]:
-    """Names of the gates of a table that did not pass: each dict of ``gates`` without ``pass: true`` (the float entries are consistency numbers, not gates), then the CCBlade column against the existing table."""
-    out = [k for k, g in gates.items() if isinstance(g, dict) and not g.get("pass", False)]
+    """Names of the gates of a table that did not pass: each dict of ``gates`` without ``pass: true`` except the strip identity (reported, :func:`lever_split_guard`; the float entries are consistency numbers, not gates), then the CCBlade column against the existing table."""
+    out = [k for k, g in gates.items() if k != GATE_STRIP_NAME and isinstance(g, dict) and not g.get("pass", False)]
     return out + (["ccblade_column_vs_existing_table"] if not ccb_column["pass"] else [])
 
 
 def measure_failed_gates(doc: dict) -> list[str]:
-    """Gates R, N and the strip identity (recorded limit ``GATE_STRIP_TORQUE``) of a ``measure`` product."""
+    """Gates R and N of a ``measure`` product (the strip identity is reported by :func:`lever_split_guard`, not a refusal)."""
     rg = doc["rigid"]
-    out = [n for n, g in (("R_rigid_ccblade_vs_stored_twin", rg["gate_R_stored_twin"]), ("N_rigid_nodal_vs_ccblade", rg["gate_N_nodal_vs_ccblade"])) if not g["pass"]]
-    return out + ([GATE_STRIP_NAME] if not doc["lever"]["mean"]["gate_strip_torque_max_rel"] <= GATE_STRIP_TORQUE else [])
+    return [n for n, g in (("R_rigid_ccblade_vs_stored_twin", rg["gate_R_stored_twin"]), ("N_rigid_nodal_vs_ccblade", rg["gate_N_nodal_vs_ccblade"])) if not g["pass"]]
+
+
+def lever_split_guard(max_rel: float) -> dict:
+    """The strip identity as reported (README T69 3, G-N): against the pre-set 1e-9 and against the recorded post-hoc 1e-6; it guards the split of the lever terms, not the D1-D3 values."""
+    return {"gate": GATE_STRIP_NAME, "max_rel": float(max_rel), "preset_limit": GATE_STRIP_TORQUE_PRESET, "preset_pass": bool(max_rel <= GATE_STRIP_TORQUE_PRESET), "recorded_limit": GATE_STRIP_TORQUE, "recorded_pass": bool(max_rel <= GATE_STRIP_TORQUE),
+            "role": "guards the split of the lever terms, not the D1-D3 values; reported, not a refusal"}
+
+
+def _lim(x: float) -> str:
+    return f"{x:.0e}".replace("e-0", "e-")
+
+
+def render_reported(doc: dict) -> str:
+    """Two lines under the banner of ``table.md``: the strip identity (FAILED against the pre-set, the recorded limit beside it as not pre-set, the lever block not a result above it) and the omega consistency values (no limit)."""
+    g = doc["lever_split_guard"]
+    strip = (f"**Strip identity (lever split guard): max relative {g['max_rel']:.3e} = {'PASSED' if g['preset_pass'] else 'FAILED'} against the pre-set {_lim(g['preset_limit'])}; recorded {_lim(g['recorded_limit'])} (recorded, not pre-set): "
+             f"{'PASS' if g['recorded_pass'] else 'FAILED'}; reported only, not a refusal: it guards the lever split, not D1-D3"
+             + ("" if g["recorded_pass"] else f"; the lever block is NOT to be read as a result (exceeds the recorded {_lim(g['recorded_limit'])})") + ".**")
+    om = (f"Consistency values (recorded, no pre-set limit): rigid-twin omega |P / (Q omega) - 1| = {doc['gates']['omega_rigid']:.3e}; flexible power / (omega x blades x torque) - 1 = "
+          f"{doc['gates']['flex_power_over_omega_blades_torque']:.3e}.")
+    return strip + "\n\n" + om + "\n\n"
 
 
 def flex_failed_gates(doc: dict) -> list[str]:
@@ -449,11 +473,12 @@ def table(a, stamp) -> dict:
                      "ratio_reconstruction": recon, "sampling_of_snapshots": fl["sampling"]},
            "context_t63_nodal_key_off_old_projector": t63}
     doc["failed_gates"] = failed_gates(doc["gates"], gate_tab)
+    doc["lever_split_guard"] = lever_split_guard(lv["gate_strip_torque_max_rel"])
     doc["inputs"] = {"measure_run": meas["config"]["run"], "flex_run": fl["config"]["run"], "measure_is_foreign": foreign_measure is not None, "allow_foreign_measure": bool(a.allow_foreign_measure)}
     doc["averaging_window"] = windows
     a.out.mkdir(parents=True, exist_ok=True)
     (a.out / "table.json").write_text(json.dumps(doc, indent=1, default=float) + "\n")
-    (a.out / "table.md").write_text(render_banner(doc["failed_gates"], foreign_measure, a.run) + render_table(doc))
+    (a.out / "table.md").write_text(render_banner(doc["failed_gates"], foreign_measure, a.run) + render_reported(doc) + render_table(doc))
     stamp(f"wrote {a.out}/table.json and table.md")
     return doc
 

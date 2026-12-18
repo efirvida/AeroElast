@@ -10,7 +10,8 @@ PRE-SET RULE (README 2, fixed before the N30 run): change ``c = N30 - N20``, gap
 ``rho > MESH_X`` (0.25, strict), else NOT MESH-DEPENDENT; direction TOWARD q0 iff ``c * g < 0``; CLOSES iff TOWARD and ``rho >= CLOSE_SHARE`` (0.8).  The S6 band (1 % of the N30 value, D rows 0.2 pp) is printed for every row.
 The same arithmetic is printed for every row and every reference set; only the RED reported rows against q0 get a class.  Gates read from the files (README 3: a gate that fails is reported as failed and the numbers it guards are not read as results): the health file, read FIRST, must be the 6000-window one (``windows_expected``) and HEALTHY, else exit 3;
 exit 4 (no class emitted, no mesh_table.* left in OUT, an earlier one is removed at the start) when the N30 node / element counts are not the merged mesh's, the CCBlade column differs from the N30 long read, any gate of the N20 or N30
-nodal table failed (``pass`` false in ``gates`` or the CCBlade-column gate; the strip identity at its recorded 1e-6), or the N30 tables are the N20 ones (same run recorded in the nodal tables, or the same files).  ``--no-gates`` reads the tables
+nodal table failed (``pass`` false in ``gates`` or the CCBlade-column gate) or a nodal table records no ``gates`` at all, or the N30 tables are the N20 ones (same run recorded in the nodal tables, or the same files).  The STRIP IDENTITY (K.LEVER_SPLIT_GATE) is NOT a refusal here (README 3, G-N: it guards the lever split, not the D1-D3 values): it is printed in the header as FAILED against the pre-set 1e-9 with the recorded 1e-6
+beside it, and recorded in ``mesh_table.json["reported_gates"]``, as are the omega consistency values of each nodal table ("recorded, no pre-set limit").  ``--no-gates`` reads the tables
 only and says so in the header of the rendered table.
 Every input of a side names the SAME run (paths compared resolved), recorded in ``mesh_table.json["runs"]`` and printed in the header: health ``new.run`` = the N30 nodal table's ``run`` = the N30 long read's run, health ``ref.run`` =
 the N20 nodal table's ``run`` = the N20 long read's run.  A long read's run is ``base.runs.n20.run_dir`` of its ``report.json`` (``<long>/report.json``, one level above ``<long>/rebase/table.json``, which records no run; the report
@@ -126,11 +127,33 @@ def require_healthy(path: Path) -> dict:
 
 
 def nodal_failed_gates(table: dict) -> list[str]:
-    """Gates of a nodal table (``l5tw_t65_nodal.py table``) that did not pass: each dict of ``gates`` without ``pass: true`` (the float entries are consistency numbers), the CCBlade-column gate, and any name the table lists in ``failed_gates``."""
-    out = [k for k, g in (table.get("gates") or {}).items() if isinstance(g, dict) and not g.get("pass", False)]
+    """Gates of a nodal table (``l5tw_t65_nodal.py table``) that did not pass: ``gates absent`` when it records none; each dict of ``gates`` without ``pass: true`` except the strip identity (reported, :func:`reported_gates`; the float
+    entries are consistency numbers), the CCBlade-column gate, and any name the table lists in ``failed_gates``."""
+    if not table.get("gates"):
+        return ["gates absent"]
+    out = [k for k, g in table["gates"].items() if k != K.LEVER_SPLIT_GATE and isinstance(g, dict) and not g.get("pass", False)]
     if not table.get("gate_ccblade_column_vs_existing_table", {}).get("pass", False):
         out.append("ccblade_column_vs_existing_table")
     return out + [g for g in table.get("failed_gates", []) if g not in out]
+
+
+def reported_gates(table: dict) -> dict:
+    """What a nodal table records that is reported and not judged: the strip identity (as recorded) and the omega consistency values (no pre-set limit); None where absent."""
+    g = table.get("gates") or {}
+    return {K.LEVER_SPLIT_GATE: g.get(K.LEVER_SPLIT_GATE), "omega_rigid": g.get("omega_rigid"), "flex_power_over_omega_blades_torque": g.get("flex_power_over_omega_blades_torque")}
+
+
+def render_reported(reported: dict) -> list[str]:
+    """Header lines of the reported gates of each side."""
+    L = []
+    for side in ("n20", "n30"):
+        r = reported[side]
+        g = r[K.LEVER_SPLIT_GATE]
+        L.append(f"Strip identity of the {side.upper()} nodal table (lever split guard, reported, not a refusal): " + ("not recorded" if g is None else K.strip_identity_text(g)) + ".")
+        f = lambda v: "not recorded" if v is None else f"{v:.3e}"  # noqa: E731
+        L.append(f"Consistency values of the {side.upper()} nodal table (recorded, no pre-set limit): rigid-twin omega |P / (Q omega) - 1| = {f(r['omega_rigid'])}; flexible power / (omega x blades x torque) - 1 = "
+                 f"{f(r['flex_power_over_omega_blades_torque'])}.")
+    return L
 
 
 def require_distinct_runs(nd20: dict, nd30: dict, files20: tuple[Path, Path], files30: tuple[Path, Path]) -> None:
@@ -203,12 +226,12 @@ def render_runs(runs: dict) -> str:
             f"N20 health ref.run {runs['health_ref']}; N20 nodal table {runs['n20_nodal']}; N20 long read {runs['n20_long']}.")
 
 
-def render(rows: list[dict], changes: list[dict], gates: dict | None, runs: dict | None = None) -> str:
+def render(rows: list[dict], changes: list[dict], gates: dict | None, runs: dict | None = None, reported: dict | None = None) -> str:
     L = []
     if gates is None:
         L += ["**GATES NOT CHECKED (--no-gates): health, mesh counts, nodal gates, CCBlade column and N20 / N30 distinctness were not verified; this is not a result.**", ""]
     L += [f"# L5 T69: N20 (run 11790528) against N30 (T69 run), S5 rows; PRE-SET rule X = {MESH_X} (README logs/l5_twoway/t69/README.md section 2): MESH-DEPENDENT iff |N30 - N20| > {MESH_X} |N20 - q0|, CLOSES iff toward q0 and >= {CLOSE_SHARE}",
-         "", *([render_runs(runs), ""] if runs else []), "Change = N30 - N20 in the row's unit (D rows pp), gap = N20 - q0, rho = |change| / |gap|; S6 = N20 against N30 inside 1 % of N30 (D rows 0.2 pp).  Class only for the rows RED against q0 at N20 in the reported definition.", "",
+         "", *([render_runs(runs), ""] if runs else []), *([*render_reported(reported), ""] if reported else []), "Change = N30 - N20 in the row's unit (D rows pp), gap = N20 - q0, rho = |change| / |gap|; S6 = N20 against N30 inside 1 % of N30 (D rows 0.2 pp).  Class only for the rows RED against q0 at N20 in the reported definition.", "",
          "| id | definition | N20 | N30 | change | S6 change | S6 | gap (q0) | rho | direction | q0 N20 -> N30 | class |", "|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for r in rows:
         q = r["sets"]["q0"]
@@ -250,6 +273,7 @@ def main(argv=None) -> int:
             return 3
     rb20, nd20 = json.loads(a.n20_rebase.read_text()), json.loads(a.n20_nodal.read_text())
     rb30, nd30 = json.loads(a.n30_rebase.read_text()), json.loads(a.n30_nodal.read_text())
+    reported = {"n20": reported_gates(nd20), "n30": reported_gates(nd30)}
     runs = input_runs(a.health, nd20, nd30, a.n20_rebase, a.n30_rebase)
     gates = None
     if not a.no_gates:
@@ -277,8 +301,8 @@ def main(argv=None) -> int:
     rows = build(INV.build(rb20["rows"], nd20), INV.build(rb30["rows"], nd30))
     changes = colour_changes(rows)
     a.out.mkdir(parents=True, exist_ok=True)
-    (a.out / "mesh_table.json").write_text(json.dumps({"rule": {"MESH_X": MESH_X, "CLOSE_SHARE": CLOSE_SHARE}, "rows": rows, "colour_changes": changes, "gates": gates, "runs": runs}, indent=1, default=str))
-    (a.out / "mesh_table.md").write_text(render(rows, changes, gates, runs))
+    (a.out / "mesh_table.json").write_text(json.dumps({"rule": {"MESH_X": MESH_X, "CLOSE_SHARE": CLOSE_SHARE}, "rows": rows, "colour_changes": changes, "gates": gates, "runs": runs, "reported_gates": reported}, indent=1, default=str))
+    (a.out / "mesh_table.md").write_text(render(rows, changes, gates, runs, reported))
     print((a.out / "mesh_table.md").read_text())
     return 0
 

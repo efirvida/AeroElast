@@ -166,7 +166,7 @@ def test_a_health_file_of_1000_windows_or_without_the_window_count_is_refused(tm
     assert M.require_healthy(p)["healthy"] is True
 
 
-def _case(tmp_path, d20, d30, w3=(6.0, 6.0), run20=RUN20, run30=RUN30, health=None, rigid=(70681, 70756), ccb_off=0.0, gates30=None, gates20=None, long20=None, long30=None, h_new=None, h_ref=None):
+def _case(tmp_path, d20, d30, w3=(6.0, 6.0), run20=RUN20, run30=RUN30, health=None, rigid=(70681, 70756), ccb_off=0.0, gates30=None, gates20=None, long20=None, long30=None, h_new=None, h_ref=None, no_gates_key=()):
     q0 = {"D1": -4.0, "D2": -4.0, "D3": -10.0}
 
     def tables(d, w3v, run, gates, off):
@@ -177,8 +177,11 @@ def _case(tmp_path, d20, d30, w3=(6.0, 6.0), run20=RUN20, run30=RUN30, health=No
         for r in rb:
             if r["id"] in D_NAMES:
                 r["ours"] = ccb[r["id"]]["ours"] * (1.0 + off)
-        gates = {"G1prime_flexible": {"pass": True}, "strip_torque_nodal_weights": {"pass": True, "preset_pass": False}, "omega_rigid": 0.0} if gates is None else gates
-        return {"rows": rb}, {"run": run, "rows": {"nodal": nodal, "ccb": ccb}, "gates": gates, "gate_ccblade_column_vs_existing_table": {"pass": True}}
+        gates = {"G1prime_flexible": {"pass": True}, "strip_torque_nodal_weights": _strip(7.7e-7), "omega_rigid": 0.0, "flex_power_over_omega_blades_torque": 8.0e-6} if gates is None else gates
+        nd = {"run": run, "rows": {"nodal": nodal, "ccb": ccb}, "gates": gates, "gate_ccblade_column_vs_existing_table": {"pass": True}}
+        if run in no_gates_key:
+            del nd["gates"]
+        return {"rows": rb}, nd
 
     rb20, nd20 = tables(d20, w3[0], run20, gates20, 0.0)
     rb30, nd30 = tables(d30, w3[1], run30, gates30, ccb_off)
@@ -243,7 +246,7 @@ def test_a_refusal_removes_the_mesh_table_of_an_earlier_invocation(tmp_path):
     _assert_nothing_written(out)
 
 
-@pytest.mark.parametrize("kw", [{"rigid": (33091, 33138)}, {"ccb_off": 1e-6}, {"gates30": {"G1prime_flexible": {"pass": False}}}, {"gates20": {"strip_torque_nodal_weights": {"pass": False, "preset_pass": False}}},
+@pytest.mark.parametrize("kw", [{"rigid": (33091, 33138)}, {"ccb_off": 1e-6}, {"gates30": {"G1prime_flexible": {"pass": False}}}, {"gates20": {"G1prime_flexible": {"pass": False}}},
                                 {"run30": RUN20}])
 def test_a_failed_mesh_ccblade_or_nodal_gate_or_n30_tables_of_the_n20_run_exit_4_and_write_no_table(tmp_path, kw):
     argv, out, _ = _case(tmp_path, STILL, STILL, **kw)
@@ -372,3 +375,64 @@ def test_no_gates_records_the_runs_it_can_read_and_none_for_the_rest(tmp_path):
     runs = json.loads((out / "mesh_table.json").read_text())["runs"]
     assert runs["n20_nodal"] == RUN20 and runs["n30_nodal"] == RUN30 and runs["n20_long"] == RUN20
     assert runs["health_new"] is None and runs["health_ref"] is None and runs["n30_long"] is None
+
+
+# ------------------------------------------------------------------------------------------------------------
+# README T69 3 (G-N): the strip identity is reported (FAILED against the pre-set 1e-9, the recorded 1e-6 beside it), it guards the lever split, not D1-D3: no refusal.
+# A nodal table with no gates at all is not a pass.  The omega consistency values have no limit: printed as recorded.
+# ------------------------------------------------------------------------------------------------------------
+def _strip(max_rel):
+    return {"max_rel": max_rel, "limit": 1e-6, "pass": max_rel <= 1e-6, "preset_limit": 1e-9, "preset_pass": max_rel <= 1e-9}
+
+
+@pytest.mark.parametrize("side", ["n20", "n30"])
+def test_a_strip_identity_failure_in_a_nodal_table_is_reported_in_the_header_and_the_json_and_does_not_refuse(tmp_path, side):
+    gates = {"G1prime_flexible": {"pass": True}, "strip_torque_nodal_weights": _strip(2.0e-6), "omega_rigid": 0.0, "flex_power_over_omega_blades_torque": 8.0e-6}
+    argv, out, _ = _case(tmp_path, STILL, STILL, **{f"gates{side[1:]}": gates})
+    assert M.main(argv) == 0
+    md = (out / "mesh_table.md").read_text()
+    line = next(l for l in md.splitlines() if "Strip identity" in l and side.upper() in l)
+    assert "FAILED against the pre-set 1e-9" in line and "recorded, not pre-set" in line and "2.000e-06" in line and "lever split" in line and "not D1-D3" in line
+    rep = json.loads((out / "mesh_table.json").read_text())["reported_gates"]
+    assert rep[side]["strip_torque_nodal_weights"]["max_rel"] == 2.0e-6 and rep[side]["strip_torque_nodal_weights"]["preset_pass"] is False and rep[side]["strip_torque_nodal_weights"]["pass"] is False
+    assert json.loads((out / "mesh_table.json").read_text())["gates"]["nodal_failed_gates"][side] == []
+
+
+def test_the_omega_consistency_values_are_printed_in_the_header_as_recorded_with_no_preset_limit(tmp_path):
+    gates = {"G1prime_flexible": {"pass": True}, "strip_torque_nodal_weights": _strip(7.7e-7), "omega_rigid": 0.0, "flex_power_over_omega_blades_torque": 8.0004e-06}
+    argv, out, _ = _case(tmp_path, STILL, STILL, gates20=gates)
+    assert M.main(argv) == 0
+    md = (out / "mesh_table.md").read_text()
+    line = next(l for l in md.splitlines() if "omega" in l and "N20" in l)
+    assert "recorded, no pre-set limit" in line and "0.000e+00" in line and "8.000e-06" in line
+    assert json.loads((out / "mesh_table.json").read_text())["reported_gates"]["n20"]["flex_power_over_omega_blades_torque"] == 8.0004e-06
+
+
+def test_the_strip_identity_within_the_recorded_limit_is_still_reported_as_failed_against_the_preset(tmp_path):
+    gates = {"G1prime_flexible": {"pass": True}, "strip_torque_nodal_weights": _strip(7.7e-7), "omega_rigid": 0.0}
+    argv, out, _ = _case(tmp_path, STILL, STILL, gates20=gates)
+    assert M.main(argv) == 0
+    line = next(l for l in (out / "mesh_table.md").read_text().splitlines() if "Strip identity" in l and "N20" in l)
+    assert "FAILED against the pre-set 1e-9" in line and "NOT to be read" not in line
+
+
+@pytest.mark.parametrize("run", [RUN20, RUN30])
+def test_a_nodal_table_with_no_gates_key_exits_4_and_writes_no_table(tmp_path, run, capsys):
+    argv, out, _ = _case(tmp_path, STILL, STILL, no_gates_key=(run,))
+    assert M.main(argv) == 4
+    assert "gates absent" in capsys.readouterr().err
+    _assert_nothing_written(out)
+
+
+def test_another_failed_nodal_gate_still_exits_4_next_to_a_strip_identity_failure(tmp_path):
+    gates = {"G1prime_flexible": {"pass": False}, "strip_torque_nodal_weights": _strip(2.0e-6)}
+    argv, out, _ = _case(tmp_path, STILL, STILL, gates30=gates)
+    assert M.main(argv) == 4
+    _assert_nothing_written(out)
+
+
+def test_the_unchecked_read_reports_the_strip_identity_too(tmp_path):
+    gates = {"strip_torque_nodal_weights": _strip(2.0e-6)}
+    argv, out, _ = _case(tmp_path, STILL, STILL, gates30=gates)
+    assert M.main([*argv, "--no-gates"]) == 0
+    assert "Strip identity" in (out / "mesh_table.md").read_text()
