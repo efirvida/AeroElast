@@ -32,6 +32,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 RESULT_ARRAYS = ("Np", "Tp", "alpha", "cl", "cd", "a", "ap", "cm", "Mp", "cn", "ct", "W", "Re")
 RESULT_SCALARS = ("thrust", "torque", "power", "CP", "CT", "CQ", "Mb")
 T66_FIELDS = ("failed_strips", "failed_sector_strips", "n_failed_evaluations")
+OBSERVABLE = "root_search_observable"  # False = the engine could not observe CCBlade's root search: the T66 failure fields are None (unavailable) and are not dumped
 
 
 # ------------------------------------------------------------------------------------------------------------
@@ -39,12 +40,15 @@ T66_FIELDS = ("failed_strips", "failed_sector_strips", "n_failed_evaluations")
 # ------------------------------------------------------------------------------------------------------------
 def compare(old: dict, new: dict) -> dict:
     """``old`` / ``new``: case -> field -> array.  Per case the fields that differ bit for bit (``array_equal`` with NaN equal NaN), the largest absolute difference of each, and the fields present on one side only
-    (listed, not compared).  ``bit_identical`` iff every case exists on both sides and no common field differs."""
+    (listed, not compared).  When BOTH sides of a case are unobservable (``root_search_observable`` False) their failure fields are not compared: the loads only.  ``bit_identical`` iff every case exists on both
+    sides and no compared field differs."""
     missing = sorted(set(old) ^ set(new))
     cases = {}
     for c in sorted(set(old) & set(new)):
         o, n = old[c], new[c]
         common = sorted(set(o) & set(n))
+        if OBSERVABLE in o and OBSERVABLE in n and not bool(o[OBSERVABLE]) and not bool(n[OBSERVABLE]):
+            common = [k for k in common if k not in T66_FIELDS]
         diff, mx = [], {}
         for k in common:
             a, b = np.asarray(o[k]), np.asarray(n[k])
@@ -67,9 +71,12 @@ def dump(forces, res, part) -> dict:
     for k in RESULT_SCALARS:
         v = getattr(res, k, None)
         out[k] = np.asarray(np.nan if v is None else v, float)
-    for k in T66_FIELDS:
-        if hasattr(res, k):
-            out[k] = np.asarray(getattr(res, k), dtype=int)
+    if hasattr(res, OBSERVABLE):
+        out[OBSERVABLE] = np.asarray(bool(getattr(res, OBSERVABLE)))
+    if getattr(res, OBSERVABLE, True):  # unobservable: the fields are None, never dumped as zeros
+        for k in T66_FIELDS:
+            if hasattr(res, k):
+                out[k] = np.asarray(getattr(res, k), dtype=int)
     return out
 
 
