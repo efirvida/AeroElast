@@ -149,7 +149,14 @@ def additivity_residual(singles, total: float) -> float:
 
 
 def row_verdict(terms: dict[str, float], gap: float, gates_ok: bool) -> dict:
-    """README 2.3: CAUSE MEASURED (gates passed and one term of the sign of the gap carries >= 80 %), UNKNOWN (no term carries 50 %), else CAUSE CONSISTENT BUT NOT ISOLATED."""
+    """README 2.3: CAUSE MEASURED (gates passed and one term of the sign of the gap carries >= 80 %), UNKNOWN (no term carries 50 %), else CAUSE CONSISTENT BUT NOT ISOLATED.
+
+    The class rule is the pre-set one, unchanged.  Beside it, ``overshoot`` (with ``overshoot_reason``) is ``True`` when a share is above 1 (the term is larger than the gap and the other terms cancel it) or when two terms
+    each reach 0.8 of the gap in magnitude (opposed terms that cancel): the rule labels such a row CAUSE MEASURED by its literal text and the flag says what the label hides; it never changes ``class``.
+    A non-finite gap or term raises: a NaN share fails every threshold and would otherwise read as a diagnosis.
+    """
+    if not all(np.isfinite(v) for v in (gap, *terms.values())):
+        raise ValueError(f"a gap or term is not finite (gap {gap}, terms {terms}): there is no verdict on a non-measurement")
     if gap == 0.0:
         raise ValueError("the row has no gap")
     shares = {k: v / gap for k, v in terms.items()}
@@ -161,7 +168,12 @@ def row_verdict(terms: dict[str, float], gap: float, gates_ok: bool) -> dict:
         cls = "CAUSE MEASURED"
     else:
         cls = "CAUSE CONSISTENT BUT NOT ISOLATED"
-    return {"class": cls, "term": term, "share": best, "shares": shares}
+    reasons = []
+    if best > 1.0:
+        reasons.append(f"share > 1 ({best:+.2f}): the term is larger than the gap and the other terms cancel it")
+    if sum(abs(v) >= SHARE_MEASURED for v in shares.values()) >= 2:
+        reasons.append(f"two terms each reach {SHARE_MEASURED} of the gap: opposed terms cancel")
+    return {"class": cls, "term": term, "share": best, "shares": shares, "overshoot": bool(reasons), "overshoot_reason": "; ".join(reasons) or None}
 
 
 # ------------------------------------------------------------------------------------------------------------

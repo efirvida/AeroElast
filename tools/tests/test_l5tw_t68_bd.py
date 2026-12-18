@@ -99,3 +99,69 @@ def test_total_axis_shortening_is_the_prebend_term_plus_the_second_order_term():
     w = 0.1 * z**2 / 100.0
     total = SP.shortening_estimate_total(z, x_ref, np.zeros_like(z), w, np.zeros_like(z))
     assert total[-1] == pytest.approx(K.prebend_axial(z, np.gradient(x_ref, z), w)[-1] + SP.shortening_estimate(z, w, np.zeros_like(z))[-1], rel=1e-3)
+
+
+# ------------------------------------------------------------------------------------------------------------
+# H1: the rows BeamDyn is handed (``bin_rows`` output, BD frame) against an independently formed blade-frame resultant
+# ------------------------------------------------------------------------------------------------------------
+HUB = 3.97
+KP_BD = np.column_stack([np.zeros(5), np.zeros(5), np.linspace(0.0, 120.0, 5)])  # straight reference axis, BD frame (x_bd, y_bd, z)
+
+
+def _synthetic_field(seed: int = 7, n: int = 600):
+    """Rotor-frame nodes of a blade coned by -4 deg about (0, 0, -HUB) and arbitrary nodal forces, with the blade-frame fields the harness hands to ``bin_rows`` (``to_blade_frame_*`` of l5tw_t5d_core)."""
+    rng = np.random.default_rng(seed)
+    x_rotor = np.column_stack([rng.uniform(-1.0, 1.0, n), rng.uniform(-0.5, 0.5, n), rng.uniform(0.2, 9.0, n)])
+    f_rotor = rng.normal(size=(n, 3)) * np.array([2.0, 30.0, 5.0]) + np.array([0.0, 10.0, 1.0])
+    return x_rotor, f_rotor
+
+
+def _harness_rows(x_rotor, f_rotor, precone_deg):
+    import l5_oneway_bd_parity as bp
+    import l5tw_t5d_core as C5D
+
+    xb = C5D.to_blade_frame_points(x_rotor, precone_deg, (0.0, 0.0, -HUB))
+    fb = C5D.to_blade_frame_vectors(f_rotor, precone_deg)
+    rows, f_all, m_all, z_all = bp.bin_rows(xb, fb, KP_BD)
+    return rows, f_all, m_all, z_all, fb
+
+
+def test_bin_rows_hand_the_blade_frame_resultant_through_mesh_to_bd_to_beamdyn():
+    """The rows' force sum is ``MESH_TO_BD @ fb.sum(0)`` (mesh (x, y, z) -> BD (y, -x, z)); this is what the stored G-A3 (``f_all`` before the map) cannot see."""
+    import twist_p1 as tp
+
+    x_rotor, f_rotor = _synthetic_field()
+    rows, f_all, _m, _z, fb = _harness_rows(x_rotor, f_rotor, -4.0)
+    assert rows[:, 1:4].sum(0) == pytest.approx(tp.MESH_TO_BD @ fb.sum(0), rel=1e-12)
+    assert f_all.sum(0) == pytest.approx(fb.sum(0), rel=1e-12)  # the stored gate's own comparison: true by construction of the binning
+
+
+def test_rows_identity_passes_on_the_rows_the_harness_builds():
+    x_rotor, f_rotor = _synthetic_field()
+    rows, _f, _m, z_all, _fb = _harness_rows(x_rotor, f_rotor, -4.0)
+    g = K.rows_identity(rows, z_all, KP_BD, x_rotor, f_rotor, -4.0, HUB)
+    assert g["pass"] is True and g["force_rel"] < 1e-12 and g["moment_rel"] < 1e-12 and g["limits"] == [K.GATE_A3_FORCE_REL, K.GATE_A3_MOMENT_REL]
+    assert np.allclose(g["force_rows_BD_N"], g["force_independent_BD_N"], rtol=1e-12)
+
+
+def test_rows_identity_fails_on_a_wrong_cone_sign_that_the_stored_gate_a3_passes():
+    """Rows built with the cone sign flipped (+4 for a blade coned -4): the stored G-A3 comparison (``f_all`` against ``fb``, both formed with the same wrong rotation) still passes, the rows gate does not."""
+    x_rotor, f_rotor = _synthetic_field()
+    rows, f_all, m_all, z_all, fb = _harness_rows(x_rotor, f_rotor, +4.0)
+    assert K.load_identity(f_all.sum(0), fb.sum(0), 1.0, 1.0)["pass"] is True
+    g = K.rows_identity(rows, z_all, KP_BD, x_rotor, f_rotor, -4.0, HUB)
+    assert g["pass"] is False and g["force_rel"] > 1e-3
+
+
+def test_rows_identity_fails_on_an_axis_swap_in_the_mesh_to_bd_map():
+    """The transposed map (x, y, z) -> (-y, x, z) in place of (y, -x, z): force and moment columns of the rows both change."""
+    x_rotor, f_rotor = _synthetic_field()
+    rows, f_all, m_all, z_all, _fb = _harness_rows(x_rotor, f_rotor, -4.0)
+    swap = np.array([[0.0, -1.0, 0.0], [1.0, 0.0, 0.0], [0.0, 0.0, 1.0]])
+    bad = rows.copy()
+    bad[:, 1:4], bad[:, 4:7] = f_all @ swap.T, m_all @ swap.T
+    g = K.rows_identity(bad, z_all, KP_BD, x_rotor, f_rotor, -4.0, HUB)
+    assert g["pass"] is False and g["force_rel"] > 0.1 and g["moment_rel"] > 5e-3
+    swapped_xy_only = rows.copy()
+    swapped_xy_only[:, [1, 2]] = rows[:, [2, 1]]
+    assert K.rows_identity(swapped_xy_only, z_all, KP_BD, x_rotor, f_rotor, -4.0, HUB)["pass"] is False

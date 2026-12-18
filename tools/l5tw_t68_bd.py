@@ -52,11 +52,47 @@ def station_gate(new: dict, stored: dict, keys, tol: float) -> dict:
 
 
 def load_identity(force_rows, force_field, moment_rows: float, moment_field: float) -> dict:
-    """G-A3: the resultant force of the rows handed to BeamDyn equals that of the nodal field (1e-9 relative) and the root moments agree to 5e-3."""
+    """G-A3 as stored in ``bd_t64.json``: the resultant force of the per-strip resultants ``bin_rows`` builds (``f_all`` / ``m_all``, MESH frame, BEFORE ``MESH_TO_BD``) equals that of the blade-frame nodal field (1e-9 relative) and the root moments
+    agree to 5e-3.  It proves the strip binning (and the moment transfer to the reference axis) loses nothing.  It does NOT see the cone rotation or the ``MESH_TO_BD`` map: both operands are formed with the same ``to_blade_frame_*``
+    and neither is the row array BeamDyn reads (``rows[:, 1:7]``): that is :func:`rows_identity` (G-A3b)."""
     fr, ff = np.asarray(force_rows, float), np.asarray(force_field, float)
     f_rel = float(np.linalg.norm(fr - ff) / np.linalg.norm(ff))
     m_rel = abs(moment_rows / moment_field - 1.0)
     return {"force_rel": f_rel, "moment_rel": float(m_rel), "limits": [GATE_A3_FORCE_REL, GATE_A3_MOMENT_REL], "pass": bool(f_rel <= GATE_A3_FORCE_REL and m_rel <= GATE_A3_MOMENT_REL)}
+
+
+def _cone_to_blade(v, precone_deg: float, center=None) -> np.ndarray:
+    """Rotor-frame rows as blade-frame components of a blade coned by ``precone_deg`` (deck sign, negative = upwind): ``center + R_x(-precone)^T (v - center)`` written out, independent of ``cone_rotation`` and ``to_blade_frame_*``."""
+    a = np.radians(-float(precone_deg))
+    ca, sa = np.cos(a), np.sin(a)
+    c = np.zeros(3) if center is None else np.asarray(center, float)
+    d = np.asarray(v, float) - c
+    return np.column_stack([d[:, 0], ca * d[:, 1] + sa * d[:, 2], -sa * d[:, 1] + ca * d[:, 2]]) + c
+
+
+def _mesh_to_bd(v) -> np.ndarray:
+    """Mesh (x, y, z) -> BeamDyn blade frame (y, -x, z), written out (``twist_p1.MESH_TO_BD``)."""
+    v = np.asarray(v, float)
+    return np.column_stack([v[:, 1], -v[:, 0], v[:, 2]])
+
+
+def rows_identity(rows, z_rows, kp_bd, x_rotor, f_rotor, precone_deg: float, hub_radius: float) -> dict:
+    """G-A3b: the rows BeamDyn is handed (``bin_rows`` output ``[eta, F_bd, M_bd]``, columns 1:4 and 4:7, BD frame; ``z_rows`` the strip heights, ``kp_bd`` the BeamDyn key points) against a blade-frame resultant formed independently
+    from the ROTOR-frame field ``x_rotor`` / ``f_rotor``: explicit cone rotation by ``precone_deg`` about ``(0, 0, -hub_radius)`` and the explicit map (x, y, z) -> (y, -x, z).  Force: ``sum rows[:, 1:4]`` against ``sum f_bd``
+    (relative L2 of the difference, limit 1e-9); moment about the root reference point ``kp_bd`` at z = 0: ``sum (rows[:, 4:7] + (r0_i - root) x rows[:, 1:4])`` against ``sum (x_bd - root) x f_bd`` (relative L2, limit 5e-3,
+    the G-A3 limits).  A wrong cone sign or an axis swap in the map changes ``rows`` and not the independent side, so it fails here while the stored G-A3 (mesh-frame ``f_all`` against ``fb``) passes."""
+    rows, z_rows, kp = np.asarray(rows, float), np.asarray(z_rows, float), np.asarray(kp_bd, float)
+    r_of = lambda z: np.column_stack([np.interp(z, kp[:, 2], kp[:, a]) for a in range(3)])  # noqa: E731
+    root = r_of(np.array([0.0]))[0]
+    f_rows = rows[:, 1:4].sum(0)
+    m_rows = (rows[:, 4:7] + np.cross(r_of(z_rows) - root, rows[:, 1:4])).sum(0)
+    f_bd = _mesh_to_bd(_cone_to_blade(f_rotor, precone_deg))
+    x_bd = _mesh_to_bd(_cone_to_blade(x_rotor, precone_deg, (0.0, 0.0, -float(hub_radius))))
+    f_ind, m_ind = f_bd.sum(0), np.cross(x_bd - root, f_bd).sum(0)
+    f_rel = float(np.linalg.norm(f_rows - f_ind) / np.linalg.norm(f_ind))
+    m_rel = float(np.linalg.norm(m_rows - m_ind) / np.linalg.norm(m_ind))
+    return {"force_rel": f_rel, "moment_rel": m_rel, "limits": [GATE_A3_FORCE_REL, GATE_A3_MOMENT_REL], "pass": bool(f_rel <= GATE_A3_FORCE_REL and m_rel <= GATE_A3_MOMENT_REL),
+            "force_rows_BD_N": f_rows.tolist(), "force_independent_BD_N": f_ind.tolist(), "moment_rows_BD_Nm": m_rows.tolist(), "moment_independent_BD_Nm": m_ind.tolist(), "n_rows": int(len(rows))}
 
 
 def lever_prediction(theta: float, y_ref: float, y_cen: float) -> float:
@@ -111,7 +147,7 @@ def slab_axial_stats(X, U, r0) -> dict:
 # command: run (BeamDyn, a job)
 # ------------------------------------------------------------------------------------------------------------
 def load_identity_of_field(B, h, field: str) -> dict:
-    """G-A3 on a field: the rows ``bin_rows`` hands to BeamDyn against the nodal field rotated into the blade frame, force and moment about the root reference point."""
+    """G-A3 on a field (the stored definition, see :func:`load_identity`): the mesh-frame strip resultants ``bin_rows`` returns against the nodal field rotated into the blade frame, force and moment about the root reference point."""
     import l5tw_t5d_core as C5D
 
     mz = np.load(B.MEANS[field])
@@ -125,6 +161,18 @@ def load_identity_of_field(B, h, field: str) -> dict:
     out = load_identity(f_all.sum(0), fb.sum(0), float(np.linalg.norm(m_rows)), float(np.linalg.norm(m_field)))
     out.update({"force_field_N": fb.sum(0).tolist(), "moment_field_Nm": m_field.tolist(), "moment_rows_Nm": m_rows.tolist(), "n_rows": int(len(z_all))})
     return out
+
+
+def rows_identity_of_field(B, bp, kp_bd, field: str) -> dict:
+    """G-A3b on a field: the rows ``bin_rows`` returns for the harness' blade-frame field (``B.PRECONE`` / ``B.HUB`` of T53, as :func:`load_identity_of_field`) against the independent resultant formed with this module's own cone
+    (``SP.PRECONE_DEG``) and hub radius (``SP.R_HUB``) from the rotor-frame field in the file."""
+    import l5tw_t5d_core as C5D
+
+    mz = np.load(B.MEANS[field])
+    xb = C5D.to_blade_frame_points(mz["X"], B.PRECONE, (0.0, 0.0, -B.HUB))
+    fb = C5D.to_blade_frame_vectors(mz["F"], B.PRECONE)
+    rows, _f, _m, z_all = bp.bin_rows(xb, fb, kp_bd)
+    return rows_identity(rows, z_all, kp_bd, mz["X"], mz["F"], SP.PRECONE_DEG, SP.R_HUB)
 
 
 def cmd_run(a) -> int:
@@ -232,9 +280,9 @@ def render_read(doc: dict) -> str:
         for k, v in t.items():
             if k != "stations" and k != "BD tangent":
                 L.append(f"| {k} | " + " | ".join(f"{x:+.3f}" for x in v) + " |")
-    L += ["", "## Three-term split of the gap, shell - OpenFAST (README 6.1)\n", "| row | gap | terms | best term (share) | class by the rule | terms >= 0.8 |", "|---|---|---|---|---|---|"]
+    L += ["", "## Three-term split of the gap, shell - OpenFAST (README 6.1)\n", "| row | gap | terms | best term (share) | class by the rule | terms >= 0.8 | overshoot / cancellation (flag; the class is the pre-set rule's) |", "|---|---|---|---|---|---|---|"]
     for k, r in doc["rows"].items():
-        L.append(f"| {k} | {r['terms']['gap']:+.4f} | " + "; ".join(f"{a} {b:+.4f}" for a, b in r["terms"].items() if a != "gap") + f" | {r['term']} ({r['share']:+.2f}) | {r['class']} | {', '.join(r['terms_carrying_80pct']) or 'none'} |")
+        L.append(f"| {k} | {r['terms']['gap']:+.4f} | " + "; ".join(f"{a} {b:+.4f}" for a, b in r["terms"].items() if a != "gap") + f" | {r['term']} ({r['share']:+.2f}) | {r['class']} | {', '.join(r['terms_carrying_80pct']) or 'none'} | " + (f"OVERSHOOT: {r['overshoot_reason']}" if r.get("overshoot") else "-") + " |")
     ax = doc["axial"]
     L += ["", "## Axial tip displacement\n", f"twin {ax['twin_tip']:+.4f} m, centrifugal alone {ax['stretch_tip']:+.4f} m; BeamDyn tip axial minus its centrifugal base: linear {doc['bd_tip']['lin_minus_base']:+.4f} m, nonlinear {doc['bd_tip']['nl_minus_base']:+.4f} m (base {doc['bd_tip']['base_tip']:+.4f} m)", "", "```", json.dumps({k: v for k, v in ax.items() if k != "fields"}, indent=1, default=float), "```"]
     return "\n".join(L) + "\n"
@@ -262,6 +310,11 @@ def cmd_read(a) -> int:
     gates["G-A2 BeamDyn pipeline reproduces T53's t51 stations"] = {"nl": ga2["nl"], "lin": ga2["lin"], "pass": bool(ga2["nl"]["pass"] and ga2["lin"]["pass"])}
     ga3 = bd["gate_A3_load_identity"]["t64"]
     gates["G-A3 load identity (t64 rows against the nodal field)"] = ga3
+    import l5_oneway_bd_parity as bp
+    import l5tw_t53_bd as B53
+
+    B53.MEANS["t64"] = FIELD_T64
+    gates["G-A3b rows handed to BeamDyn against an independent blade-frame resultant (t64, recomputed from the field)"] = rows_identity_of_field(B53, bp, kp[:, :3], "t64")
     gates_ok = all(g["pass"] for g in gates.values())
     # shell twin profiles (straight blade frame, rigid slabs) and the reads
     twin = np.load(a.twin_dir / "var_n20o.npz")

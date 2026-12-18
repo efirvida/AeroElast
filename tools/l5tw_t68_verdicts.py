@@ -34,13 +34,23 @@ def twist_terms(ring: float, box: float, ref: float) -> dict:
     return {"gap": ring - ref, "read definition": ring - box, "remainder": box - ref}
 
 
+def _passed(gate) -> bool:
+    return isinstance(gate, dict) and gate.get("pass") is True
+
+
+def gates_b3(instrument: dict, sname: str) -> bool:
+    """The guarding gates of the D rows of one OpenFAST set: G-B3a, G-B3c and every G-B3b gate of the set.  A gate that is missing (``None``, absent, without a ``pass`` field, or no G-B3b gate at all) does not pass: the rule
+    says CAUSE MEASURED needs "a decomposition whose pipeline gates all passed" (README 2.3), and an unevaluated gate has not."""
+    gates, b3b = instrument.get("gates", {}), instrument["sets"][sname].get("gates_B3b") or {}
+    return bool(_passed(gates.get("G-B3a replay closure")) and _passed(gates.get("G-B3c rigid twin against T65")) and b3b and all(_passed(g) for g in b3b.values()))
+
+
 def build(reading: dict, instrument: dict, profiles: dict, loads: dict) -> dict:
     out: dict = {"rows": {}}
-    gates_b3 = lambda sname: bool(instrument["gates"]["G-B3a replay closure"]["pass"] and instrument["gates"]["G-B3c rigid twin against T65"]["pass"] and all(g["pass"] for g in instrument["sets"][sname]["gates_B3b"].values() if g))  # noqa: E731
     for sname, rows in reading.items():
         for k, r in rows.items():
             terms = {"deformation (V0 - V5)": r["ours"] - r["V5_all"], "aero response (V5 - reference)": r["V5_all"] - r["ref"]}
-            v = SP.row_verdict(terms, r["gap"], gates_b3(sname))
+            v = SP.row_verdict(terms, r["gap"], gates_b3(instrument, sname))
             out["rows"][f"{k} / {sname}"] = {"gap_pp": r["gap"], "terms_pp": terms, "channel_effects_pp": r["singles"], **v}
     st = profiles["stations"]["twist"]
     ring, box = profiles["twist"]["ours"]["production ring (skin_arc)"], profiles["twist"]["ours"]["box_skin (skin_between_arc)"]
@@ -60,11 +70,11 @@ def build(reading: dict, instrument: dict, profiles: dict, loads: dict) -> dict:
 
 
 def render(doc: dict) -> str:
-    L = ["# L5 T68: per-row verdict classes (README 2.3) from the measured terms\n", "| row / OpenFAST set | gap | terms | best term | share | class |", "|---|---|---|---|---|---|"]
+    L = ["# L5 T68: per-row verdict classes (README 2.3) from the measured terms\n", "| row / OpenFAST set | gap | terms | best term | share | class | overshoot / cancellation (flag; the class is the pre-set rule's) |", "|---|---|---|---|---|---|---|"]
     for k, r in doc["rows"].items():
         gap = r.get("gap_pp", r.get("gap_deg", r.get("gap_log")))
         terms = r.get("terms_pp", r.get("terms_deg", r.get("terms_log")))
-        L.append(f"| {k} | {gap:+.4f} | " + "; ".join(f"{n} {v:+.4f}" for n, v in terms.items()) + f" | {r['term']} | {r['share']:+.2f} | {r['class']} |")
+        L.append(f"| {k} | {gap:+.4f} | " + "; ".join(f"{n} {v:+.4f}" for n, v in terms.items()) + f" | {r['term']} | {r['share']:+.2f} | {r['class']} | {'OVERSHOOT: ' + r['overshoot_reason'] if r.get('overshoot') else '-'} |")
     return "\n".join(L) + "\n"
 
 

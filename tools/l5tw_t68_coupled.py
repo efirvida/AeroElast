@@ -1,7 +1,10 @@
 """L5 T68 (odd/tasks/l5-two-way.md S5 S11; README logs/l5_twoway/t68/README.md section 8): the S5 table of the four N20 runs (production 11790528 and the three coupled T68 runs), the colour changes, the readings R1-R3.
 
-    scripts/aeroenv.sh python -I tools/l5tw_t68_coupled.py [--out logs/l5_twoway/t68]
-        -> OUT/coupled.md and OUT/coupled.json
+    scripts/aeroenv.sh python -I tools/l5tw_t68_coupled.py [--src logs/l5_twoway/t68] [--out logs/l5_twoway/t68]
+        -> OUT/coupled.md and OUT/coupled.json (the inputs are read from SRC, default OUT)
+
+Exit code: 0; ``EXIT_GATE_FAILED`` (3) when a recorded nodal gate of any run has ``pass`` false or a run's nodal table carries a lever block that is not its own (the products are written first: a failed gate is evidence);
+an exception (non-finite input, missing row) is the interpreter's own 1.
 
 Rows of each run are the inventory's (``l5tw_t68_inventory.build``: D1-D3 nodal with the CCBlade diagnostic, the other rows from the re-based table, the verdict recomputed with the S5 band).  Nothing is measured here: every
 number comes from ``logs/l5_twoway/t64/long/rebase/table.json`` + ``logs/l5_twoway/t65/table.json`` (production) and ``logs/l5_twoway/t68/{long,nodal}_<v>/`` (the three runs); the bands are those of ``l5tw_t5_core``.
@@ -11,6 +14,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import sys
 from pathlib import Path
 
@@ -25,6 +29,15 @@ LIMIT_PP, LIMIT_PCT = 0.2, 1.0  # README 2.1 A5 (c)
 REPLAY_BAND = (0.75, 1.25, 0.5)  # README 8, R1: confirmed iff 0.75 <= r <= 1.25, smaller iff 0.5 <= r < 0.75
 CCB_GATE_LIMIT = 1e-9
 SHARE_TERM, SHARE_PARTLY = 0.8, 0.5  # README 8.2 R-Qr
+EXIT_GATE_FAILED = 3
+N_BLADES = 3
+LEVER_OWN_TOL = 2e-3  # |3 Q_nodal(snapshot-mean lever block) / flexible nodal torque(revolution mean) - 1|: +2.5e-4 .. +2.9e-4 in the four stored tables, -1.1e-2 .. -3.3e-2 in the T65 blocks copied into the T68 tables
+
+
+def _finite(**values) -> None:
+    bad = {k: v for k, v in values.items() if not math.isfinite(v)}
+    if bad:
+        raise ValueError(f"non-finite input {bad}: there is no class for a non-measurement")
 
 
 def rows_of(rebase: dict, nodal: dict) -> list[dict]:
@@ -70,7 +83,8 @@ def interaction(prod: list[dict], box: list[dict], follow: list[dict], both: lis
 
 
 def shift_class(shift: float, replay: float) -> str:
-    """README 8 R1: ratio of the coupled shift to the replay shift."""
+    """README 8 R1: ratio of the coupled shift to the replay shift; a non-finite input raises (a NaN ratio would fall through every threshold to "SAME SIGN, LARGER")."""
+    _finite(shift=shift, replay=replay)
     r = shift / replay
     lo, hi, small = REPLAY_BAND
     if r < small:
@@ -109,14 +123,48 @@ def r2_box(prod: list[dict], box: list[dict]) -> dict:
 
 def radial_share(prod_table: dict, run_table: dict) -> dict:
     """README 8.2 R-Qr: change of the nodal-minus-CCBlade definition gap of D2 between production and a run, and the share carried by the change of the radial-force term of the lever blocks
-    (each table's own, so the run's ``measure`` step must have been read); >= 0.8 the term, 0.5-0.8 partly, else not shown to be."""
+    (each table's own, so the run's ``measure`` step must have been read); >= 0.8 the term, 0.5-0.8 partly, else not shown to be.  The thresholds and class names are the pre-set ones; ``overshoot`` is ``True`` for a share
+    above 1 (the term is larger than the change it is a share of: not a meaningful share, README 9.4 box run), and a non-finite input raises."""
     lp, lr = prod_table["lever"], run_table["lever"]
     dd = lr["definition_gap_D2_pp"] - lp["definition_gap_D2_pp"]
     dr = lr["components"]["radial_force_effect_pp"] - lp["components"]["radial_force_effect_pp"]
     dl = lr["effect_on_D1_D2"]["effect_pp"] - lp["effect_on_D1_D2"]["effect_pp"]
+    _finite(delta_definition_gap_pp=dd, delta_radial_pp=dr, delta_lever_pp=dl)
     share = dr / dd if dd else None
     cls = "NOT SHOWN TO BE" if share is None or share < SHARE_PARTLY else ("PARTLY" if share < SHARE_TERM else "THE RADIAL-FORCE TERM")
-    return {"delta_definition_gap_pp": dd, "delta_radial_pp": dr, "delta_lever_pp": dl, "share": share, "class": cls}
+    return {"delta_definition_gap_pp": dd, "delta_radial_pp": dr, "delta_lever_pp": dl, "share": share, "class": cls, "overshoot": bool(share is not None and share > 1.0)}
+
+
+def failed_nodal_gates(nodal_gates: dict) -> dict[str, list[str]]:
+    """Per run, the recorded gates whose ``pass`` is False (the ``strip_torque_nodal_weights`` ``preset_pass`` line is reported, not judged here: the table's own limit is the ``pass`` one); a run with no gates recorded is listed."""
+    out = {}
+    for run, gates in nodal_gates.items():
+        if not isinstance(gates, dict):
+            out[run] = ["nodal_gates absent"]
+            continue
+        failed = [name for name, g in gates.items() if isinstance(g, dict) and g.get("pass") is False]
+        if failed:
+            out[run] = failed
+    return out
+
+
+def exit_code(failed: dict) -> int:
+    return EXIT_GATE_FAILED if failed else 0
+
+
+def foreign_lever_block(table: dict, production: dict, is_production: bool = False) -> list[str]:
+    """Reasons why the lever block of a nodal table is not the run's own (empty = own).  The tables record their own run, not the block's: the block is read against what the table holds -- (a) the snapshot-mean nodal torque
+    of one blade times the blade count equals the table's flexible nodal torque (revolution mean) to ``LEVER_OWN_TOL``; (b) for another run than production its ``Q_nodal`` and ``Qr`` are not bit-identical to production's (a copy)."""
+    lev = table["lever"]["flex_snapshot_means"]
+    reasons = []
+    rel = N_BLADES * lev["Q_nodal"] / table["values"]["flex"]["nodal"]["torque"] - 1.0
+    if not abs(rel) <= LEVER_OWN_TOL:
+        reasons.append(f"{N_BLADES} Q_nodal of the lever block is {rel:+.3e} of the table's flexible nodal torque (limit {LEVER_OWN_TOL}): the block belongs to another field")
+    if not is_production:
+        pl = production["lever"]["flex_snapshot_means"]
+        if lev["Q_nodal"] == pl["Q_nodal"] and lev["Qr"] == pl["Qr"]:
+            reasons.append(f"Q_nodal {lev['Q_nodal']} and Qr {lev['Qr']} are identical to production's: the lever block is a copy of the T65 one (README 8.2)")
+    return reasons
 
 
 def key_shifts(prod: list[dict], run: list[dict]) -> list[dict]:
@@ -145,6 +193,33 @@ def _cell(r: dict, s: str) -> str:
     return f"{r[f'rel_{s}']:+.2f} % {r[f'verdict_{s}']}"
 
 
+def render_gates(nodal_gates: dict, lever_blocks: dict | None = None) -> str:
+    """The recorded nodal gates of every run (PASS / FAIL with the values) and, when given, whether the run's lever block is its own."""
+    L = ["", "## Nodal gates of each run (as recorded in `nodal_<run>/table.json`; a FAIL is reported, the products are still written, exit code " + str(EXIT_GATE_FAILED) + ")", "", "| run | gate | state | values |", "|---|---|---|---|"]
+    for run, gates in nodal_gates.items():
+        if not isinstance(gates, dict):
+            L.append(f"| {run} | nodal_gates absent | FAIL | no gates recorded in the table |")
+            continue
+        for name, g in gates.items():
+            if isinstance(g, dict):
+                vals = ", ".join(f"{k} {v:.3g}" if isinstance(v, float) else f"{k} {v}" for k, v in g.items() if k != "pass")
+                L.append(f"| {run} | {name} | {'PASS' if g.get('pass') else 'FAIL'} | {vals} |")
+            else:
+                L.append(f"| {run} | {name} | - | {g:.3g} |")
+    if lever_blocks is not None:
+        L += ["", "Lever block of each run's table against the table's own fields: " + "; ".join(f"{n}: " + ("own" if not r else "NOT OWN (" + " / ".join(r) + ")") for n, r in lever_blocks.items()), ""]
+    return "\n".join(L) + "\n"
+
+
+def render_radial(r_qr: dict) -> str:
+    """R-Qr of the three runs; ``OVERSHOOT`` marks a share above 1 beside the pre-set class (the class is not renamed)."""
+    L = ["", "## Radial-force share of the definition-gap change (README 8.2 R-Qr; classes pre-set: >= 0.8 the term, 0.5-0.8 partly, else not shown to be)", "", "| run | change of the definition gap (pp) | change of the radial-force term (pp) | share | class | flag |", "|---|---|---|---|---|---|"]
+    for n, r in r_qr.items():
+        share = "n/a" if r["share"] is None else f"{r['share']:.3f}"
+        L.append(f"| {n} | {r['delta_definition_gap_pp']:+.4f} | {r['delta_radial_pp']:+.4f} | {share} | {r['class']} | " + ("OVERSHOOT: share > 1, not a meaningful share" if r["overshoot"] else "-") + " |")
+    return "\n".join(L) + "\n"
+
+
 def render(runs: dict[str, list[dict]]) -> str:
     p = runs["production"]
     lines = ["## Values and errors (error = 100 (ours / ref - 1), band 5 %): ours | error vs q0, verdict | error vs stored, verdict, per run", "",
@@ -169,17 +244,19 @@ def _load(base: Path, run: str) -> tuple[dict, dict]:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--src", type=Path, default=None, help="directory the inputs are read from (default: --out)")
     ap.add_argument("--out", type=Path, default=REPO / "logs/l5_twoway/t68")
     a = ap.parse_args(argv)
+    src = a.out if a.src is None else a.src
     runs, gates, tables = {}, {}, {}
     for n in RUNS:
-        rebase, nodal = _load(a.out, n)
+        rebase, nodal = _load(src, n)
         tables[n] = nodal
         runs[n] = rows_of(rebase, nodal)
         gates[n] = {"ccblade_column_vs_long_read": ccblade_gate(rebase["rows"], nodal), "nodal_gates": nodal.get("gates")}
         if gates[n]["ccblade_column_vs_long_read"] > CCB_GATE_LIMIT:
             raise ValueError(f"run {n}: the CCBlade column of the nodal table differs from the long read by {gates[n]['ccblade_column_vs_long_read']:.3g} (limit {CCB_GATE_LIMIT})")
-    scan = json.load(open(a.out / "follow_scan.json"))
+    scan = json.load(open(src / "follow_scan.json"))
     prod = runs["production"]
     nod = {n: {r["id"]: r for r in rows if r["definition"] == INV.DEF_NODAL} for n, rows in runs.items()}
     r1 = {}
@@ -187,7 +264,12 @@ def main(argv=None) -> int:
         sh, rep = nod["follow"][d]["ours"] - nod["production"][d]["ours"], replay_shift(scan, d)
         r1[d] = {"coupled_shift_pp": sh, "replay_shift_pp": rep, "ratio": sh / rep, "class": shift_class(sh, rep)}
     both_inside = {s: all(nod["follow"][d][f"verdict_{s}"] == "PASS" for d in ("D1", "D3")) for s in ("q0", "stored")}
-    doc = {"gates": gates, "rows": runs,
+    lever_blocks = {n: foreign_lever_block(tables[n], tables["production"], is_production=(n == "production")) for n in RUNS}
+    failed = failed_nodal_gates({n: g["nodal_gates"] for n, g in gates.items()})
+    for n, reasons in lever_blocks.items():
+        if reasons:
+            failed.setdefault(n, []).append("lever block is not the run's own")
+    doc = {"gates": gates, "lever_block_foreign_reasons": lever_blocks, "failed_gates": failed, "rows": runs,
            "colour_changes": {n: colour_changes(prod, runs[n]) for n in RUNS[1:]},
            "key_shifts": {n: key_shifts(prod, runs[n]) for n in RUNS[1:]},
            "R1": {"rows": r1, "D1_and_D3_both_inside_band": both_inside},
@@ -195,11 +277,14 @@ def main(argv=None) -> int:
            "R3": interaction(prod, runs["box"], runs["follow"], runs["both"]),
            "R_Qr": {n: radial_share(tables["production"], tables[n]) for n in RUNS[1:]},
            "red_everywhere": {s: red_everywhere(runs, s) for s in SETS}}
+    md = render(runs) + render_radial(doc["R_Qr"]) + render_gates({n: g["nodal_gates"] for n, g in gates.items()}, lever_blocks)
+    a.out.mkdir(parents=True, exist_ok=True)
     (a.out / "coupled.json").write_text(json.dumps(doc, indent=1))
-    md = render(runs)
     (a.out / "coupled.md").write_text(md)
     print(md)
-    return 0
+    if failed:
+        print(f"FAILED GATES (exit {EXIT_GATE_FAILED}): {failed}", file=sys.stderr)
+    return exit_code(failed)
 
 
 if __name__ == "__main__":

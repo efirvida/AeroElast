@@ -131,6 +131,40 @@ def test_row_verdict_classes_follow_the_preset_thresholds():
         K.row_verdict({"a": 1.0}, 0.0, True)
 
 
+@pytest.mark.parametrize("bad", [float("nan"), float("inf"), float("-inf")])
+def test_row_verdict_raises_on_a_non_finite_gap_or_term_instead_of_returning_a_class(bad):
+    """A NaN share compares False against every threshold and used to fall through to "CAUSE CONSISTENT BUT NOT ISOLATED": a non-measurement must never read as a diagnosis."""
+    with pytest.raises(ValueError, match="finite"):
+        K.row_verdict({"a": -0.5, "b": bad}, -1.0, True)
+    with pytest.raises(ValueError, match="finite"):
+        K.row_verdict({"a": -0.5}, bad, True)
+
+
+def test_row_verdict_threshold_shares_are_inclusive_with_the_gates_passed():
+    """Exactly 0.8 with the gates True is CAUSE MEASURED; just below is not; exactly 0.5 is not UNKNOWN (README 2.3: 'accounts for 50 %'), just below is."""
+    assert K.row_verdict({"a": -0.8}, -1.0, True)["class"] == "CAUSE MEASURED"
+    assert K.row_verdict({"a": -0.8}, -1.0, False)["class"] == "CAUSE CONSISTENT BUT NOT ISOLATED"
+    assert K.row_verdict({"a": -0.7999}, -1.0, True)["class"] == "CAUSE CONSISTENT BUT NOT ISOLATED"
+    assert K.row_verdict({"a": -0.5}, -1.0, True)["class"] == "CAUSE CONSISTENT BUT NOT ISOLATED"
+    assert K.row_verdict({"a": -0.4999}, -1.0, True)["class"] == "UNKNOWN"
+
+
+def test_row_verdict_flags_an_overshoot_or_a_cancellation_beside_the_unchanged_class():
+    """README 2.3 labels any share >= 0.8 CAUSE MEASURED, also a share > 1 (the other terms cancel it) and two terms of opposite sign that each reach 0.8; the class stays, an explicit flag says so."""
+    plain = K.row_verdict({"a": -0.85, "b": -0.1}, -1.0, True)
+    assert plain["overshoot"] is False and plain["class"] == "CAUSE MEASURED"
+    over = K.row_verdict({"a": -1.45, "b": +0.45}, -1.0, True)  # share 1.45 of the term, the other term cancels
+    assert over["class"] == "CAUSE MEASURED" and over["overshoot"] is True and "share > 1" in over["overshoot_reason"]
+    assert K.row_verdict({"a": -1.0}, -1.0, True)["overshoot"] is False  # exactly 1 is a full closure, not an overshoot
+    cancel = K.row_verdict({"slab: linear": -0.9, "slab: nonlinearity": +0.9}, 1.0, True)  # shares +-0.9: two terms each at the 0.8 threshold, no share > 1
+    assert cancel["overshoot"] is True and "cancel" in cancel["overshoot_reason"]
+    # BeamDyn W2 0.8 R slab read (bd_read.md): gap +0.0013 deg, terms -0.3746 / +0.3951 / -0.0192: shares +296 against the pre-set rule, class CAUSE MEASURED, flagged
+    w2 = K.row_verdict({"linear": -0.3746, "nonlinearity": +0.3951, "loads": -0.0192}, 0.0013, True)
+    assert w2["class"] == "CAUSE MEASURED" and w2["term"] == "nonlinearity" and w2["overshoot"] is True
+    assert K.row_verdict({"a": -0.6, "b": -0.3}, -1.0, True)["overshoot"] is False
+    assert K.row_verdict({"a": +0.9}, -1.0, True)["overshoot"] is False  # a term of the wrong sign explains nothing and does not overshoot
+
+
 # ------------------------------------------------------------------------------------------------------------
 # the OpenFAST reader (same window rule and conventions as the existing table tools)
 # ------------------------------------------------------------------------------------------------------------

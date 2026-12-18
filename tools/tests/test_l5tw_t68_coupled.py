@@ -3,6 +3,7 @@
 Pure helpers of ``tools/l5tw_t68_coupled.py``: the colour change of a run against production, the interaction of two keys, the R1 classes of the follower shift against the replay,
 the CCBlade-column gate of the nodal tables, the A5 / R2 checks."""
 
+import json
 import sys
 from pathlib import Path
 
@@ -13,6 +14,8 @@ import l5tw_t5_core as C5  # noqa: E402
 import l5tw_t68_coupled as K  # noqa: E402
 import l5tw_t68_inventory as INV  # noqa: E402
 
+REPO = Path(__file__).resolve().parents[2]
+T68 = REPO / "logs/l5_twoway/t68"
 DEF = "T64 table definition"
 NOD = "nodal at X+U (reported)"
 
@@ -127,3 +130,93 @@ def test_radial_force_share_of_the_definition_gap_change_uses_the_pre_set_thresh
 def test_radial_share_of_a_run_without_a_definition_gap_change_is_undefined():
     out = K.radial_share(_tab(-0.5, -1.0, 0.4), _tab(-0.5, -1.0, 0.4))
     assert out["share"] is None and out["class"] == "NOT SHOWN TO BE"
+
+
+# ------------------------------------------------------------------------------------------------------------
+# E1 / E2: non-finite input raises; a share above 1 is flagged, the pre-set classes keep their names
+# ------------------------------------------------------------------------------------------------------------
+@pytest.mark.parametrize("bad", [float("nan"), float("inf"), float("-inf")])
+@pytest.mark.parametrize("where", ["gap", "radial", "lever"])
+def test_radial_share_raises_on_a_non_finite_input(bad, where):
+    prod = _tab(-0.5, -1.0, 0.4)
+    run = {"gap": _tab(bad, -0.5, 0.4), "radial": _tab(0.0, bad, 0.4), "lever": _tab(0.0, -0.5, bad)}[where]
+    with pytest.raises(ValueError, match="finite"):
+        K.radial_share(prod, run)
+
+
+def test_radial_share_flags_a_share_above_one_and_keeps_the_class_names():
+    """Stored coupled.json, box run: delta gap -0.0318, delta radial -0.0881, share 2.77 labelled THE RADIAL-FORCE TERM while README 9.4 calls it not meaningful: the class stays (pre-set), the flag says so."""
+    out = K.radial_share(_tab(-0.5, -1.0, 0.4), _tab(-0.5318, -1.0881, 0.4493))
+    assert out["share"] == pytest.approx(2.77, abs=0.01) and out["class"] == "THE RADIAL-FORCE TERM" and out["overshoot"] is True
+    for radial, flag in ((0.5, False), (0.4, False), (0.55, True), (0.4999, False)):  # delta gap 0.5: share 1.0 is not above 1
+        assert K.radial_share(_tab(-0.5, -1.0, 0.4), _tab(0.0, -1.0 + radial, 0.4))["overshoot"] is flag
+    assert K.radial_share(_tab(-0.5, -1.0, 0.4), _tab(-0.5, -1.0, 0.4))["overshoot"] is False  # share None
+
+
+@pytest.mark.parametrize(("shift", "replay"), [(float("nan"), 1.0), (1.0, float("nan")), (float("inf"), 1.0), (1.0, float("-inf"))])
+def test_shift_class_raises_on_a_non_finite_input(shift, replay):
+    with pytest.raises(ValueError, match="finite"):
+        K.shift_class(shift, replay)
+
+
+# ------------------------------------------------------------------------------------------------------------
+# E3: the per-run nodal gates are rendered, and a failed one is a distinct exit code (the products are still written)
+# ------------------------------------------------------------------------------------------------------------
+def _gates(strip_pass=True, g1=True):
+    return {"G1prime_flexible": {"max_torque_rel": 7e-8, "max_thrust_rel": 6e-8, "pass": g1}, "omega_rigid": 0.0,
+            "strip_torque_nodal_weights": {"max_rel": 1.5e-6, "limit": 1e-6, "pass": strip_pass, "preset_limit": 1e-9, "preset_pass": False}}
+
+
+def test_failed_nodal_gates_lists_only_gates_with_pass_false_and_not_the_preset_line():
+    assert K.failed_nodal_gates({"production": _gates(), "follow": _gates(strip_pass=False)}) == {"follow": ["strip_torque_nodal_weights"]}
+    assert K.failed_nodal_gates({"production": _gates()}) == {}
+    assert K.failed_nodal_gates({"x": _gates(strip_pass=False, g1=False)}) == {"x": ["G1prime_flexible", "strip_torque_nodal_weights"]}
+    assert K.failed_nodal_gates({"x": None}) == {"x": ["nodal_gates absent"]}  # a run without recorded gates is not a pass
+
+
+def test_render_gates_shows_every_run_every_gate_with_pass_fail_and_the_preset_limit():
+    md = K.render_gates({"production": _gates(), "follow": _gates(strip_pass=False)})
+    assert "strip_torque_nodal_weights" in md and "FAIL" in md and "PASS" in md and "1e-09" in md and "production" in md and "follow" in md
+    assert "nodal_gates absent" in K.render_gates({"box": None})
+
+
+def test_exit_code_distinguishes_a_failed_gate_from_success():
+    assert K.EXIT_GATE_FAILED not in (0, 1, 2)
+    assert K.exit_code({}) == 0 and K.exit_code({"follow": ["strip_torque_nodal_weights"]}) == K.EXIT_GATE_FAILED
+
+
+@pytest.mark.skipif(not (T68 / "nodal_follow" / "table.json").exists(), reason="stored T68 tables not present")
+def test_main_on_the_stored_tables_writes_the_products_and_exits_with_the_gate_code_for_the_follower(tmp_path):
+    """The follower's strip-identity gate is known failed (1.50e-6 against 1e-6, L181 g): inputs read from the stored directory, products written to ``tmp_path`` (the stored ones are the evidence of L181)."""
+    rc = K.main(["--src", str(T68), "--out", str(tmp_path)])
+    assert rc == K.EXIT_GATE_FAILED
+    doc = json.loads((tmp_path / "coupled.json").read_text())
+    md = (tmp_path / "coupled.md").read_text()
+    assert K.failed_nodal_gates({n: g["nodal_gates"] for n, g in doc["gates"].items()}) == {"follow": ["strip_torque_nodal_weights"]}
+    assert "Nodal gates" in md and "strip_torque_nodal_weights" in md and "FAIL" in md and "OVERSHOOT" in md  # box share 2.77
+
+
+# ------------------------------------------------------------------------------------------------------------
+# E4: a run's nodal table that carries a lever block of another run is detected from the fields the table holds
+# ------------------------------------------------------------------------------------------------------------
+def _table(q_nodal, qr, torque):
+    return {"values": {"flex": {"nodal": {"torque": torque}}}, "lever": {"flex_snapshot_means": {"Q_nodal": q_nodal, "Qr": qr}}}
+
+
+def test_a_lever_block_of_the_run_itself_is_accepted_and_one_copied_from_production_is_not():
+    prod = _table(6377514.9, -59430.5, 3 * 6377514.9 * 1.00025)
+    own = _table(6452513.3, -65221.8, 3 * 6452513.3 * 1.00029)
+    assert K.foreign_lever_block(own, prod) == []
+    copied = _table(6377514.9, -59430.5, 3 * 6452513.3 * 1.00029)  # production's block under the box run's own flexible torque
+    reasons = K.foreign_lever_block(copied, prod)
+    assert any("identical to production" in r for r in reasons) and any("flexible nodal torque" in r for r in reasons)
+    assert K.foreign_lever_block(prod, prod, is_production=True) == []
+
+
+@pytest.mark.skipif(not (T68 / "nodal_both" / "table_T65_lever_block.json").exists(), reason="stored T68 tables not present")
+def test_the_stored_tables_carry_their_own_block_and_the_T65_copies_kept_beside_them_do_not():
+    prod = json.load(open(T68 / "../t65/table.json"))
+    assert K.foreign_lever_block(prod, prod, is_production=True) == []
+    for n in ("box", "follow", "both"):
+        assert K.foreign_lever_block(json.load(open(T68 / f"nodal_{n}/table.json")), prod) == [], n
+        assert K.foreign_lever_block(json.load(open(T68 / f"nodal_{n}/table_T65_lever_block.json")), prod) != [], n
