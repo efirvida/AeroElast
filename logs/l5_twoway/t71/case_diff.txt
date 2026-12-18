@@ -1,0 +1,84 @@
+# L5 T71 three-way case diff (written 2026-12-18 by the writer of T71 from the files named; every section is the output of the command shown)
+# T32 = /scratch/leahk/eduardo.donestevez/l5_twoway/t32/n20_zhou00_grav_kgu_false-11782182/case (gravity ON, tilt 0 / precone 0, OLD projector, T22 snapshot, run 11782182)
+# PROD = /scratch/leahk/eduardo.donestevez/l5_twoway/t64/n20_sv_tight60_t64_kgu_false-11790528/case (production case on the corrected projector, N20, coned -6 / -4, gravity off, run 11790528)
+# NEW = /scratch/leahk/eduardo.donestevez/l5_twoway/t71/n20_zhou00_grav_t71_kgu_false-login2570472/case (DRYONLY look of scripts/slurm/l5_t71_run.sbatch, GRAVITY=true PRESWEEP=true; byte-identical copy in logs/l5_twoway/t71/dry_case/)
+
+## diff -r T32 NEW   (< = T32, > = NEW)
+diff -r $SCRATCH/l5_twoway/t32/n20_zhou00_grav_kgu_false-11782182/case/fluid.yaml $SCRATCH/l5_twoway/t71/n20_zhou00_grav_t71_kgu_false-login2570472/case/fluid.yaml
+46a47
+>   deformed_presweep: true         # T51 (S7): BEM presweep = reference sweep + edge displacement toward the trailing edge
+diff -r $SCRATCH/l5_twoway/t32/n20_zhou00_grav_kgu_false-11782182/case/solid.yaml $SCRATCH/l5_twoway/t71/n20_zhou00_grav_t71_kgu_false-login2570472/case/solid.yaml
+47a48
+>     # reference coordinates: the L5 choice (odd/tasks/l5-two-way.md L84)
+
+## diff -r PROD NEW   (< = PROD, > = NEW)
+diff -r $SCRATCH/l5_twoway/t64/n20_sv_tight60_t64_kgu_false-11790528/case/fluid.yaml $SCRATCH/l5_twoway/t71/n20_zhou00_grav_t71_kgu_false-login2570472/case/fluid.yaml
+40,42c40,41
+<   tilt: -6.0                      # deck value (OpenFAST comparison, L5 S3). Zhou-secondary cases would be 0/0, labelled, never mixed
+<   precone: -4.0                   # deck value (OpenFAST comparison, L5 S3). Zhou-secondary cases would be 0/0, labelled
+<   cone_structure: true             # S39: the participant mesh is coned about the hub, as the structure
+---
+>   tilt: 0.0                       # ZHOU00 (L76): Zhou et al. 2025 configuration, labelled, never mixed with the deck runs
+>   precone: 0.0                    # ZHOU00 (L76): Zhou et al. 2025 configuration
+diff -r $SCRATCH/l5_twoway/t64/n20_sv_tight60_t64_kgu_false-11790528/case/solid.yaml $SCRATCH/l5_twoway/t71/n20_zhou00_grav_t71_kgu_false-login2570472/case/solid.yaml
+2c2
+< # Production rotor solver: K + K_G + K_SP rotating at 7.56 rpm, gravity off, dt = 1e-2 s (the precice time window), 100 s.
+---
+> # Production rotor solver: K + K_G + K_SP rotating at 7.56 rpm, gravity ON (T32), dt = 1e-2 s (the precice time window), 100 s.
+38c38
+<     gravity: [0.0, 0.0, 0.0]      # gravity off
+---
+>     gravity: [0.0, 0.0, -9.81]   # GRAVITY=true (T32, S15): global frame, rotated to the blade frame by R^T(theta) each step
+73,76d72
+< bem:
+<   precone: -4.0
+<   cone_structure: true
+<   hub_radius: 3.97
+
+## diff -r T32 PROD   (< = T32, > = PROD)
+diff -r $SCRATCH/l5_twoway/t32/n20_zhou00_grav_kgu_false-11782182/case/fluid.yaml $SCRATCH/l5_twoway/t64/n20_sv_tight60_t64_kgu_false-11790528/case/fluid.yaml
+40,41c40,42
+<   tilt: 0.0                       # ZHOU00 (L76): Zhou et al. 2025 configuration, labelled, never mixed with the deck runs
+<   precone: 0.0                    # ZHOU00 (L76): Zhou et al. 2025 configuration
+---
+>   tilt: -6.0                      # deck value (OpenFAST comparison, L5 S3). Zhou-secondary cases would be 0/0, labelled, never mixed
+>   precone: -4.0                   # deck value (OpenFAST comparison, L5 S3). Zhou-secondary cases would be 0/0, labelled
+>   cone_structure: true             # S39: the participant mesh is coned about the hub, as the structure
+46a48
+>   deformed_presweep: true         # T51 (S7): BEM presweep = reference sweep + edge displacement toward the trailing edge
+diff -r $SCRATCH/l5_twoway/t32/n20_zhou00_grav_kgu_false-11782182/case/solid.yaml $SCRATCH/l5_twoway/t64/n20_sv_tight60_t64_kgu_false-11790528/case/solid.yaml
+2c2
+< # Production rotor solver: K + K_G + K_SP rotating at 7.56 rpm, gravity ON (T32), dt = 1e-2 s (the precice time window), 100 s.
+---
+> # Production rotor solver: K + K_G + K_SP rotating at 7.56 rpm, gravity off, dt = 1e-2 s (the precice time window), 100 s.
+38c38
+<     gravity: [0.0, 0.0, -9.81]   # GRAVITY=true (T32, S15): global frame, rotated to the blade frame by R^T(theta) each step
+---
+>     gravity: [0.0, 0.0, 0.0]      # gravity off
+47a48
+>     # reference coordinates: the L5 choice (odd/tasks/l5-two-way.md L84)
+71a73,76
+> bem:
+>   precone: -4.0
+>   cone_structure: true
+>   hub_radius: 3.97
+
+## T26 case (gravity OFF, run 11781410) vs T32 case: the original single-knob difference (< T26, > T32)
+diff -r $SCRATCH/l5_twoway/t26/n20_zhou00_kgu_false-11781410/case/solid.yaml $SCRATCH/l5_twoway/t32/n20_zhou00_grav_kgu_false-11782182/case/solid.yaml
+2c2
+< # Production rotor solver: K + K_G + K_SP rotating at 7.56 rpm, gravity off, dt = 1e-2 s (the precice time window), 100 s.
+---
+> # Production rotor solver: K + K_G + K_SP rotating at 7.56 rpm, gravity ON (T32), dt = 1e-2 s (the precice time window), 100 s.
+38c38
+<     gravity: [0.0, 0.0, 0.0]      # gravity off
+---
+>     gravity: [0.0, 0.0, -9.81]   # GRAVITY=true (T32, S15): global frame, rotated to the blade frame by R^T(theta) each step
+
+## precice-config.xml
+T32 == NEW (byte-identical)
+PROD == NEW (byte-identical)
+
+## SUMMARY (keys, by hand from the sections above)
+T32 -> NEW: ONE key, bem.deformed_presweep (T32 absent: the T22 code has no such key = no edge channel; NEW true = the production value) + one template comment line in solid.yaml (no effect).
+PROD -> NEW: tilt -6.0 -> 0.0, precone -4.0 -> 0.0, cone_structure true -> absent, solid.yaml bem block (precone -4.0 / cone_structure true / hub_radius 3.97) -> absent, gravity [0,0,0] -> [0,0,-9.81] + its header comment: the Zhou configuration and S15, nothing else.
+precice-config.xml: byte-identical across T32, PROD and NEW (limits 1e-6 on Displacement and Force, six Velocity lines).
