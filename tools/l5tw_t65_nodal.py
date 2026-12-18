@@ -12,6 +12,12 @@ flexible and rigid twin in the same definition, CCBlade's integral kept as a dia
 * ``flex``: the gate G1' of T63 on this run (the torque / thrust of the stored nodal forces at ``X + U`` against the run's own ``Aero Torque`` / ``Aero Thrust``).
 * ``table``: D1-D3 in both definitions against both reference sets, the CCBlade column checked against the existing table (``l5tw_t47_rebase.build_rows`` of the run's ``report.json``), the lever-offset effect on D1 / D2.
 
+A gate that fails is evidence and stays on record (README T69 3: "a gate that fails is reported as failed and the numbers it guards are not read as results; no limit is changed after a number is seen"): every subcommand still writes
+its product, which carries ``failed_gates`` (names); ``table.md`` opens with a banner naming them; the exit code says it.  ``table`` refuses (nothing written) a ``--measure`` or ``--flex`` file that records another run than ``--run``;
+``--allow-foreign-measure`` (T68's use of T65's rigid twin) lets a foreign MEASURE through and is printed in the banner and recorded in ``table.json``.  The averaged window (``averaging_window``) is written to ``flex.json`` and ``table.json``.
+
+Exit codes: 0 all gates pass; 6 a gate failed (product written, its numbers are not results); 7 ``--measure`` / ``--flex`` of another run (nothing written); 5 is the sbatch's import proof; 2 argparse.
+
 Measurement only; nothing in ``src/`` is touched.  The helpers at the top are pure (``tools/tests/test_l5tw_t65_nodal.py``)."""
 
 from __future__ import annotations
@@ -43,6 +49,10 @@ GATE_RIGID_STORED, GATE_RIGID_NODAL = R63.GATE_RIGID_STORED, R63.GATE_NODAL_RIGI
 GATE_CCB_TABLE = 1e-9  # the CCBlade column against the existing table (same arithmetic, same files)
 GATE_STRIP_TORQUE_PRESET = 1e-9  # sum_k w_k z_az_k against CCBlade's Q on the rebuilt rotor, as written before the first run (T64 got 5.6e-16 on re-projected loads)
 GATE_STRIP_TORQUE = 1e-6  # = T64.GATE_SNAPSHOT.  The preset 1e-9 did not hold (measured 7.7e-7); replaced AFTER the first run, README "A2".  Candidate cause (not isolated): the stored F_AERO is rotated back by the csv ``Angle``, printed to 4 decimals (5e-5 deg = 8.7e-7 rad)
+GATE_STRIP_NAME = "strip_torque_nodal_weights"
+T_END = 60.0  # end of the averaged revolution (s): the existing tables' window; a run that does not end here is refused (:func:`window_info`)
+EXIT_GATE_FAILED, EXIT_FOREIGN_INPUT = 6, 7
+EXIT_CODES_HELP = "exit codes: 0 all gates pass; 6 a gate failed (the product is written and lists failed_gates; its numbers are not results); 7 --measure / --flex records another run than --run (nothing written); 2 argparse error"
 CHANNELS = (("D1", "power", "delta_power"), ("D2", "torque", "delta_torque"), ("D3", "thrust", "delta_thrust"))
 
 
@@ -159,6 +169,60 @@ def shortening_part(w, sh, precone: float) -> float:
 def term_effects(q_nodal_flex: float, q_nodal_rigid: float, q_ccb_flex: float, q_ccb_rigid: float, terms_flex: dict, terms_rigid: dict) -> dict:
     """:func:`lever_effect` for each named term (fractions of CCBlade's torque of that run) taken off alone; a run without the term contributes zero."""
     return {k: lever_effect(q_nodal_flex, q_nodal_rigid, q_ccb_flex, q_ccb_rigid, terms_flex.get(k, 0.0), terms_rigid.get(k, 0.0))["effect_pp"] for k in sorted(set(terms_flex) | set(terms_rigid))}
+
+
+class ForeignInput(Exception):
+    """A ``--measure`` / ``--flex`` file that does not belong to ``--run`` (or records no run)."""
+
+
+def failed_gates(gates: dict, ccb_column: dict) -> list[str]:
+    """Names of the gates of a table that did not pass: each dict of ``gates`` without ``pass: true`` (the float entries are consistency numbers, not gates), then the CCBlade column against the existing table."""
+    out = [k for k, g in gates.items() if isinstance(g, dict) and not g.get("pass", False)]
+    return out + (["ccblade_column_vs_existing_table"] if not ccb_column["pass"] else [])
+
+
+def measure_failed_gates(doc: dict) -> list[str]:
+    """Gates R, N and the strip identity (recorded limit ``GATE_STRIP_TORQUE``) of a ``measure`` product."""
+    rg = doc["rigid"]
+    out = [n for n, g in (("R_rigid_ccblade_vs_stored_twin", rg["gate_R_stored_twin"]), ("N_rigid_nodal_vs_ccblade", rg["gate_N_nodal_vs_ccblade"])) if not g["pass"]]
+    return out + ([GATE_STRIP_NAME] if not doc["lever"]["mean"]["gate_strip_torque_max_rel"] <= GATE_STRIP_TORQUE else [])
+
+
+def flex_failed_gates(doc: dict) -> list[str]:
+    """Gate G1' of a ``flex`` product."""
+    return [] if doc["gate_G1prime"]["pass"] else ["G1prime_flexible"]
+
+
+def require_same_run(run: Path, product: dict, label: str, allow_foreign: bool = False) -> str | None:
+    """The run recorded in a measure / flex product (``config.run``) must be ``run`` (resolved paths).  Returns the recorded run when ``allow_foreign`` let a foreign one through, else None; raises :class:`ForeignInput`."""
+    rec = product.get("config", {}).get("run")
+    if rec is None:
+        raise ForeignInput(f"{label} file records no run (config.run): it cannot be shown to belong to {run}")
+    if Path(rec).resolve() == Path(run).resolve():
+        return None
+    if allow_foreign:
+        return str(rec)
+    raise ForeignInput(f"{label} file is of run {rec}, not of --run {run}: its rigid twin / gates / lever block are not this run's (T68 tables carried T65's lever block that way, L181 g); nothing written"
+                       + ("; --allow-foreign-measure admits a foreign MEASURE (printed in the banner)" if label == "measure" else ""))
+
+
+def window_info(t, t_end: float = T_END, t_rev: float = T_REV) -> dict:
+    """The samples ``l5tw_t5_core.rev_mean`` averages for ``t_end``: first / last time and count.  The series must end at ``t_end`` (the constant is the existing tables' 60 s; a shorter or longer run would average another window)."""
+    t = np.asarray(t, float)
+    if abs(t[-1] - t_end) > 1e-6:
+        raise ValueError(f"the run ends at t = {t[-1]} s, not at the averaging end time {t_end} s: the table averages the last revolution to {t_end} s")
+    m = C5.rev_mask(t, t_end, t_rev)
+    return {"t_end_requested": t_end, "t_rev_s": t_rev, "t_start": float(t[m][0]), "t_end": float(t[m][-1]), "n_windows": int(m.sum())}
+
+
+def render_banner(failed: list[str], foreign_measure: str | None, run: Path) -> str:
+    """Top lines of ``table.md``: failed gates and a foreign MEASURE, one line each; empty when neither."""
+    L = []
+    if failed:
+        L.append(f"**GATE FAILED: {', '.join(failed)}. The numbers these gates guard are NOT read as results (README T69 3); exit code {EXIT_GATE_FAILED}.**")
+    if foreign_measure:
+        L.append(f"**--allow-foreign-measure USED: the rigid twin, gates R / N and the lever block are of run {foreign_measure}, not of run {run}.**")
+    return "\n".join(L + [""]) + "\n" if L else ""
 
 
 def render_rows(nodal: dict, ccb: dict) -> str:
@@ -286,11 +350,13 @@ def measure(a, stamp) -> dict:
     gate_omega = abs(stored["power_W"] / stored["torque_Nm"] / omega - 1.0)
     stamp(f"rigid twin: nodal rotor T {nodal_rigid['thrust']:.6f} Q {nodal_rigid['torque']:.6f}; CCBlade (stored twin equal) T {rr['thrust']:.6f} Q {rr['torque']:.6f}; gate R {gate_r}; gate N {gate_n}; omega gate {gate_omega:.1e}")
     lev = lever_run(a.run, part, ref_rotor, TIMES, stamp)
-    return {"config": {"run": str(a.run), "src": proof, "snapshot_commit": _read_commit(proof["aeroelast"]), "azimuths_deg": azs.tolist(), "stored_rigid": str(a.stored_rigid), "omega_rad_s": omega, "times_s": TIMES},
+    doc = {"config": {"run": str(a.run), "src": proof, "snapshot_commit": _read_commit(proof["aeroelast"]), "azimuths_deg": azs.tolist(), "stored_rigid": str(a.stored_rigid), "omega_rad_s": omega, "times_s": TIMES},
             "rigid": {"nodal_rotor": nodal_rigid, "ccblade_rotor": {"torque": rr["torque"], "thrust": rr["thrust"], "power": rr["power"]}, "gate_R_stored_twin": gate_r, "gate_N_nodal_vs_ccblade": gate_n, "gate_omega": gate_omega,
                       "ladder": rig["ladder"], "ladder_met_t64_bound": rig["met"], "nodal_mean_single_blade": rig["nodal_mean_single_blade"], "ccblade_mean_single_blade": rig["ccblade_mean_single_blade"],
                       "eps_Qt": rig["ladder"]["Qt_nodal"], "qr_over_Qccb": rig["nodal_mean_single_blade"]["Qr"] / rig["ccblade_mean_single_blade"]["Q"]},
-            "lever": lev}
+           "lever": lev}
+    doc["failed_gates"] = measure_failed_gates(doc)
+    return doc
 
 
 def _read_commit(aeroelast_file: str) -> str:
@@ -310,13 +376,16 @@ def flex(a, stamp) -> dict:
         stamp(f"t={t}: nodal torque {n['torque']:.6e} csv {snaps[-1]['csv_torque']:.6e}; thrust {n['thrust']:.6f} csv {snaps[-1]['csv_thrust']:.6f}")
     gate = flexible_gate([s["torque_nodal"] for s in snaps], [s["csv_torque"] for s in snaps], [s["thrust_nodal"] for s in snaps], [s["csv_thrust"] for s in snaps])
     t = perf["Time [s]"]
-    rev_q, rev_t = C5.rev_mean(t, perf["Aero Torque [Nm]"], 60.0, T_REV), C5.rev_mean(t, perf["Aero Thrust [N]"], 60.0, T_REV)
+    window = window_info(t)
+    rev_q, rev_t = C5.rev_mean(t, perf["Aero Torque [Nm]"], T_END, T_REV), C5.rev_mean(t, perf["Aero Thrust [N]"], T_END, T_REV)
     snap_q, snap_t = float(np.mean([s["csv_torque"] for s in snaps])), float(np.mean([s["csv_thrust"] for s in snaps]))
-    omega_ratio = C5.rev_mean(t, perf["Aero Power Rotor Equivalent [W]"], 60.0, T_REV) / (BLADES * rev_q)
+    omega_ratio = C5.rev_mean(t, perf["Aero Power Rotor Equivalent [W]"], T_END, T_REV) / (BLADES * rev_q)
     stamp(f"gate G1': {gate}")
-    return {"config": {"run": str(a.run), "src": proof, "times_s": TIMES}, "snapshots": snaps, "gate_G1prime": gate,
-            "sampling": {"csv_torque_snapshot_mean_over_revolution_mean": snap_q / rev_q - 1.0, "csv_thrust_snapshot_mean_over_revolution_mean": snap_t / rev_t - 1.0},
-            "power_over_blades_torque_rev_mean": omega_ratio}
+    doc = {"config": {"run": str(a.run), "src": proof, "times_s": TIMES}, "snapshots": snaps, "gate_G1prime": gate, "averaging_window": window,
+           "sampling": {"csv_torque_snapshot_mean_over_revolution_mean": snap_q / rev_q - 1.0, "csv_thrust_snapshot_mean_over_revolution_mean": snap_t / rev_t - 1.0},
+           "power_over_blades_torque_rev_mean": omega_ratio}
+    doc["failed_gates"] = flex_failed_gates(doc)
+    return doc
 
 
 def _git(*args) -> str:
@@ -333,9 +402,12 @@ def table(a, stamp) -> dict:
     refs = json.loads(a.refs.read_text())
     ref = reference_sets(report, refs)
     meas, fl = json.loads(a.measure.read_text()), json.loads(a.flex.read_text())
+    foreign_measure = require_same_run(a.run, meas, "measure", a.allow_foreign_measure)
+    require_same_run(a.run, fl, "flex")
     perf = C5.read_csv_columns(a.run / "results" / "rotor_performance.csv")
     bem = C5.read_csv_columns(a.run / "bem_fsi_results" / "bem_report.csv")
-    flexv = flexible_values(perf, bem, t_end=60.0)
+    windows = {"nodal": window_info(perf["Time [s]"]), "ccb": window_info(bem["Time [s]"])}
+    flexv = flexible_values(perf, bem, t_end=T_END)
     stored = json.loads(a.stored_rigid.read_text())
     rigid = {"ccb": rigid_ccblade(stored), "nodal": meas["rigid"]["nodal_rotor"]}
     rows = {"nodal": definition_rows(flexv["nodal"], rigid["nodal"], ref), "ccb": definition_rows(flexv["ccb"], rigid["ccb"], ref)}
@@ -371,14 +443,17 @@ def table(a, stamp) -> dict:
                          "src_of_the_run_and_rigid_twin": meas["config"]["snapshot_commit"], "imported_by_measure": meas["config"]["src"]["aeroelast"], "imported_by_flex": fl["config"]["src"]["aeroelast"]},
            "run": str(a.run), "values": {"flex": flexv, "rigid": rigid}, "references": ref, "rows": rows, "gate_ccblade_column_vs_existing_table": gate_tab,
            "gates": {"G1prime_flexible": fl["gate_G1prime"], "R_rigid_ccblade_vs_stored_twin": rg["gate_R_stored_twin"], "N_rigid_nodal_vs_ccblade": rg["gate_N_nodal_vs_ccblade"], "omega_rigid": rg["gate_omega"],
-                     "strip_torque_nodal_weights": {"max_rel": lv["gate_strip_torque_max_rel"], "limit": GATE_STRIP_TORQUE, "pass": bool(lv["gate_strip_torque_max_rel"] <= GATE_STRIP_TORQUE), "preset_limit": GATE_STRIP_TORQUE_PRESET,
+                     GATE_STRIP_NAME: {"max_rel": lv["gate_strip_torque_max_rel"], "limit": GATE_STRIP_TORQUE, "pass": bool(lv["gate_strip_torque_max_rel"] <= GATE_STRIP_TORQUE), "preset_limit": GATE_STRIP_TORQUE_PRESET,
                                                    "preset_pass": bool(lv["gate_strip_torque_max_rel"] <= GATE_STRIP_TORQUE_PRESET)}, "flex_power_over_omega_blades_torque": abs(fl["power_over_blades_torque_rev_mean"] / meas["config"]["omega_rad_s"] - 1.0)},
            "lever": {"flex_snapshot_means": lv, "rigid": {k: rg[k] for k in ("eps_Qt", "qr_over_Qccb", "ladder", "ladder_met_t64_bound")}, "effect_on_D1_D2": eff, "effect_rows": effect_rows, "components": comp, "definition_gap_D2_pp": gap,
                      "ratio_reconstruction": recon, "sampling_of_snapshots": fl["sampling"]},
            "context_t63_nodal_key_off_old_projector": t63}
+    doc["failed_gates"] = failed_gates(doc["gates"], gate_tab)
+    doc["inputs"] = {"measure_run": meas["config"]["run"], "flex_run": fl["config"]["run"], "measure_is_foreign": foreign_measure is not None, "allow_foreign_measure": bool(a.allow_foreign_measure)}
+    doc["averaging_window"] = windows
     a.out.mkdir(parents=True, exist_ok=True)
     (a.out / "table.json").write_text(json.dumps(doc, indent=1, default=float) + "\n")
-    (a.out / "table.md").write_text(render_table(doc))
+    (a.out / "table.md").write_text(render_banner(doc["failed_gates"], foreign_measure, a.run) + render_table(doc))
     stamp(f"wrote {a.out}/table.json and table.md")
     return doc
 
@@ -403,27 +478,35 @@ def render_table_rows(doc: dict) -> str:
 
 
 def main(argv=None) -> int:
-    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0], epilog=EXIT_CODES_HELP)
     sub = ap.add_subparsers(dest="cmd", required=True)
     for name in ("measure", "flex", "table"):
-        p = sub.add_parser(name)
+        p = sub.add_parser(name, epilog=EXIT_CODES_HELP)
         p.add_argument("--run", type=Path, required=True)
         p.add_argument("--stored-rigid", type=Path, default=REPO / "logs/l5_twoway/t23/rigid_cone_N20_t23.json")
         p.add_argument("--out", type=Path, required=True)
         if name == "table":
             p.add_argument("--measure", type=Path, required=True)
             p.add_argument("--flex", type=Path, required=True)
+            p.add_argument("--allow-foreign-measure", action="store_true", help="admit a --measure file of another run (T68: T65's rigid twin); printed in the table banner, default off; a foreign --flex is always refused")
             p.add_argument("--report", type=Path, default=REPO / "logs/l5_twoway/t64/long/report.json")
             p.add_argument("--refs", type=Path, default=REPO / "logs/l5_twoway/t44/dt_refs5.json")
     a = ap.parse_args(argv)
     stamp = _stamper()
-    if a.cmd == "table":
-        table(a, stamp)
-        return 0
-    doc = measure(a, stamp) if a.cmd == "measure" else flex(a, stamp)
-    a.out.parent.mkdir(parents=True, exist_ok=True)
-    a.out.write_text(json.dumps(doc, indent=1, default=float) + "\n")
-    stamp(f"wrote {a.out}")
+    try:
+        if a.cmd == "table":
+            doc = table(a, stamp)
+        else:
+            doc = measure(a, stamp) if a.cmd == "measure" else flex(a, stamp)
+            a.out.parent.mkdir(parents=True, exist_ok=True)
+            a.out.write_text(json.dumps(doc, indent=1, default=float) + "\n")
+            stamp(f"wrote {a.out}")
+    except ForeignInput as e:
+        print(e, file=sys.stderr)
+        return EXIT_FOREIGN_INPUT
+    if doc["failed_gates"]:
+        print(f"GATE FAILED: {', '.join(doc['failed_gates'])}: the product is written, the numbers these gates guard are not read as results (exit {EXIT_GATE_FAILED})", file=sys.stderr)
+        return EXIT_GATE_FAILED
     return 0
 
 

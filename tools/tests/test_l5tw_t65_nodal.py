@@ -244,3 +244,171 @@ def test_term_effects_are_the_lever_effect_of_each_named_term_and_zero_where_a_r
     assert e["T3"] == pytest.approx(K.lever_effect(q_nf, q_nr, q_cf, q_cr, 0.004, 0.0)["effect_pp"])
     assert e["T1"] == pytest.approx(K.lever_effect(q_nf, q_nr, q_cf, q_cr, 0.0, -0.001)["effect_pp"])
     assert set(e) == {"T1", "T2", "T3"}
+
+
+# ------------------------------------------------------------------------------------------------------------
+# T69 N30-read guards (review findings A1-A4): the nodal definition in sign and frame, a failed gate is on record and stops the exit code,
+# the measure / flex of another run is refused, the averaged window is written
+# ------------------------------------------------------------------------------------------------------------
+def test_nodal_resultant_sign_and_frame_on_negative_and_rotated_layouts():
+    c = K.CENTER
+    # a tangential force against the rotation: torque = z' F_x with F_x < 0; the axial force is the plain sum of F_y
+    X = np.array([[c[0], 0.0, c[2] + 10.0]])
+    r = K.nodal_resultants(X, np.zeros((1, 3)), np.array([[-100.0, -5.0, 0.0]]))
+    assert r["torque"] == pytest.approx(-1000.0) and r["thrust"] == pytest.approx(-5.0) and r["Qr"] == pytest.approx(0.0)
+    # blade swung a quarter turn to x' = +10 / -10 (z' = 0): only the radial force F_z lever counts, torque = -x' F_z (one sign each side)
+    Xr = np.array([[c[0] + 10.0, 0.0, c[2]], [c[0] - 10.0, 0.0, c[2]]])
+    r = K.nodal_resultants(Xr, np.zeros((2, 3)), np.array([[0.0, 0.0, -50.0], [0.0, 0.0, 50.0]]))
+    assert r["Qt"] == pytest.approx(0.0) and r["Qr"] == pytest.approx(500.0 + 500.0) and r["torque"] == pytest.approx(1000.0)
+    # the displacement moves the lever of the deformed position: x' = 10 - 4, z' = 0 + 2
+    r = K.nodal_resultants(Xr[:1], np.array([[-4.0, 0.0, 2.0]]), np.array([[30.0, 0.0, -50.0]]))
+    assert r["torque"] == pytest.approx(2.0 * 30.0 + 6.0 * 50.0)
+
+
+RUN_A, RUN_B = "/synthetic/l5_twoway/n20_a-1", "/synthetic/l5_twoway/n20_b-2"
+
+
+def test_exit_codes_are_distinct_and_documented():
+    assert K.EXIT_GATE_FAILED not in (0, 1, 2, 5) and K.EXIT_FOREIGN_INPUT not in (0, 1, 2, 5) and K.EXIT_GATE_FAILED != K.EXIT_FOREIGN_INPUT
+    assert f"{K.EXIT_GATE_FAILED}" in K.__doc__ and f"{K.EXIT_FOREIGN_INPUT}" in K.__doc__
+    assert str(K.EXIT_GATE_FAILED) in K.EXIT_CODES_HELP and str(K.EXIT_FOREIGN_INPUT) in K.EXIT_CODES_HELP
+
+
+def _gate(ok=True):
+    return {"thrust_rel": 0.0, "torque_rel": 0.0, "pass": ok}
+
+
+def _measure_doc(run, strip_rel=7.0e-7, r_ok=True, n_ok=True):
+    lever = {"eps_Qt": 1.0e-3, "qr_over_Qccb": 2.0e-3, "rho_nodal_over_ccb": 1.003, "gate_strip_torque_max_rel": strip_rel,
+             "split_over_Qccb": {"T1": 1.0e-4, "T2": 2.0e-4, "T3": 3.0e-4, "T3a": 1.0e-4, "T3b": 2.0e-4}}
+    rigid = {"nodal_rotor": {"power": 2.4e6, "torque": 3.0e6, "thrust": 7.0e5}, "gate_R_stored_twin": _gate(r_ok), "gate_N_nodal_vs_ccblade": _gate(n_ok), "gate_omega": 0.0, "ladder": {}, "ladder_met_t64_bound": True,
+             "eps_Qt": 5.0e-4, "qr_over_Qccb": 1.0e-3}
+    return {"config": {"run": run, "src": {"aeroelast": "/syn/aeroelast"}, "snapshot_commit": "abc", "omega_rad_s": 0.8, "times_s": K.TIMES}, "rigid": rigid, "lever": {"mean": lever}}
+
+
+def _flex_doc(run, ok=True):
+    return {"config": {"run": run, "src": {"aeroelast": "/syn/aeroelast"}, "times_s": K.TIMES}, "gate_G1prime": {"max_torque_rel": 1e-8, "max_thrust_rel": 1e-8, "pass": ok},
+            "sampling": {"csv_torque_snapshot_mean_over_revolution_mean": 0.0, "csv_thrust_snapshot_mean_over_revolution_mean": 0.0}, "power_over_blades_torque_rev_mean": 0.8}
+
+
+def _table_case(tmp_path, monkeypatch, measure_run=RUN_A, flex_run=RUN_A, g1_ok=True, strip_rel=7.0e-7, r_ok=True, n_ok=True, ccb_off=0.0, extra=()):
+    """A synthetic run: csvs (6000 windows to t = 60 s), references, the existing-table rows the CCBlade column is checked against, measure and flex of the given runs; returns ``(argv, out)``."""
+    import l5tw_t47_rebase as T47
+
+    perf, bem = _csvs()
+    monkeypatch.setattr(C5, "read_csv_columns", lambda p: perf if "rotor_performance" in str(p) else bem)
+    stored = {"power_W": 2.5e6, "torque_Nm": 3.2e6, "thrust_N": 7.5e5, "omega_rad_s": 0.8}
+    report = {"base": {"vs": {"n20": {"sonata": {"delta_vs_of": {"power_MW": {"of_pp": -2.7}, "torque_MNm": {"of_pp": -2.7}, "thrust_MN": {"of_pp": -11.78}}}}}}}
+    refs = {"table": {rk: {"richardson": {"q0_last": q0}, "loose_values": [q0]} for rk, q0 in (("delta_power", -3.96), ("delta_torque", -3.96), ("delta_thrust", -12.17))}}
+    ccb_rows = K.definition_rows(K.flexible_values(perf, bem, t_end=60.0)["ccb"], K.rigid_ccblade(stored), K.reference_sets(report, refs))
+    existing = [dict(ccb_rows[k], id=k, ours=ccb_rows[k]["ours"] * (1.0 + ccb_off)) for k in ("D1", "D2", "D3")]
+    monkeypatch.setattr(T47, "build_rows", lambda rep, rf: existing)
+    paths = {n: tmp_path / f"{n}.json" for n in ("report", "refs", "stored", "measure", "flex")}
+    for n, doc in (("report", report), ("refs", refs), ("stored", stored), ("measure", _measure_doc(measure_run, strip_rel, r_ok, n_ok)), ("flex", _flex_doc(flex_run, g1_ok))):
+        paths[n].write_text(json.dumps(doc))
+    out = tmp_path / "out"
+    argv = ["table", "--run", RUN_A, "--measure", str(paths["measure"]), "--flex", str(paths["flex"]), "--report", str(paths["report"]), "--refs", str(paths["refs"]), "--stored-rigid", str(paths["stored"]), "--out", str(out), *extra]
+    return argv, out
+
+
+def test_a_table_whose_gates_all_pass_exits_zero_without_banner_and_records_the_window(tmp_path, monkeypatch):
+    argv, out = _table_case(tmp_path, monkeypatch)
+    assert K.main(argv) == 0
+    doc = json.loads((out / "table.json").read_text())
+    assert doc["failed_gates"] == []
+    md = (out / "table.md").read_text()
+    assert "GATE FAILED" not in md and "another run" not in md
+    w = doc["averaging_window"]
+    assert w["nodal"]["n_windows"] == 794 and w["ccb"]["n_windows"] == 794 and w["nodal"]["t_end"] == pytest.approx(60.0) and w["nodal"]["t_start"] == pytest.approx(52.07)
+    assert w["nodal"]["t_end_requested"] == 60.0 and w["nodal"]["t_rev_s"] == K.T_REV
+
+
+@pytest.mark.parametrize("kw, failed", [({"g1_ok": False}, ["G1prime_flexible"]), ({"r_ok": False}, ["R_rigid_ccblade_vs_stored_twin"]), ({"n_ok": False}, ["N_rigid_nodal_vs_ccblade"]),
+                                        ({"strip_rel": 1.5e-6}, ["strip_torque_nodal_weights"]), ({"ccb_off": 1e-6}, ["ccblade_column_vs_existing_table"]),
+                                        ({"g1_ok": False, "strip_rel": 1.5e-6}, ["G1prime_flexible", "strip_torque_nodal_weights"])])
+def test_a_failed_gate_still_writes_the_table_names_the_gate_in_the_json_and_a_top_banner_and_exits_with_the_gate_code(tmp_path, monkeypatch, capsys, kw, failed):
+    argv, out = _table_case(tmp_path, monkeypatch, **kw)
+    assert K.main(argv) == K.EXIT_GATE_FAILED
+    doc = json.loads((out / "table.json").read_text())
+    assert doc["failed_gates"] == failed
+    md = (out / "table.md").read_text()
+    first = md.splitlines()[0]
+    assert "GATE FAILED" in first and all(g in first for g in failed)
+    assert "NOT read as results" in first
+    err = capsys.readouterr().err
+    assert all(g in err for g in failed)
+
+
+def test_the_strip_identity_gate_passes_at_its_recorded_1e6_limit_and_the_preset_1e9_is_not_the_exit_criterion(tmp_path, monkeypatch):
+    argv, out = _table_case(tmp_path, monkeypatch, strip_rel=7.7e-7)
+    assert K.main(argv) == 0
+    g = json.loads((out / "table.json").read_text())["gates"]["strip_torque_nodal_weights"]
+    assert g["pass"] is True and g["limit"] == 1e-6 and g["preset_pass"] is False
+
+
+def test_a_measure_of_another_run_is_refused_and_nothing_is_written(tmp_path, monkeypatch, capsys):
+    argv, out = _table_case(tmp_path, monkeypatch, measure_run=RUN_B)
+    assert K.main(argv) == K.EXIT_FOREIGN_INPUT
+    err = capsys.readouterr().err
+    assert RUN_A in err and RUN_B in err and "measure" in err
+    assert not out.exists()
+
+
+def test_a_flex_of_another_run_is_refused_even_with_the_measure_opt_in(tmp_path, monkeypatch, capsys):
+    argv, out = _table_case(tmp_path, monkeypatch, flex_run=RUN_B, extra=("--allow-foreign-measure",))
+    assert K.main(argv) == K.EXIT_FOREIGN_INPUT
+    assert "flex" in capsys.readouterr().err and not out.exists()
+
+
+def test_a_measure_without_a_recorded_run_is_refused(tmp_path, monkeypatch):
+    argv, out = _table_case(tmp_path, monkeypatch)
+    p = Path(argv[argv.index("--measure") + 1])
+    d = json.loads(p.read_text())
+    del d["config"]["run"]
+    p.write_text(json.dumps(d))
+    assert K.main(argv) == K.EXIT_FOREIGN_INPUT and not out.exists()
+
+
+def test_the_foreign_measure_opt_in_is_printed_in_the_banner_and_recorded(tmp_path, monkeypatch):
+    argv, out = _table_case(tmp_path, monkeypatch, measure_run=RUN_B, extra=("--allow-foreign-measure",))
+    assert K.main(argv) == 0
+    md = (out / "table.md").read_text()
+    assert "--allow-foreign-measure" in md.splitlines()[0] and RUN_B in md.splitlines()[0]
+    doc = json.loads((out / "table.json").read_text())
+    assert doc["inputs"]["measure_is_foreign"] is True and doc["inputs"]["measure_run"] == RUN_B and doc["inputs"]["flex_run"] == RUN_A
+
+
+def test_a_run_that_does_not_end_at_the_averaging_end_time_is_refused_before_anything_is_written(tmp_path, monkeypatch):
+    argv, out = _table_case(tmp_path, monkeypatch)
+    perf, bem = _csvs(n=5000)  # ends at 50 s, the constant 60 s would average an empty / wrong window
+    monkeypatch.setattr(C5, "read_csv_columns", lambda p: perf if "rotor_performance" in str(p) else bem)
+    with pytest.raises(ValueError, match="60"):
+        K.main(argv)
+    assert not out.exists()
+
+
+def test_window_info_reports_first_last_and_count_of_the_averaged_samples():
+    perf, _ = _csvs()
+    w = K.window_info(perf["Time [s]"])
+    assert w == {"t_end_requested": 60.0, "t_rev_s": K.T_REV, "t_start": pytest.approx(52.07), "t_end": pytest.approx(60.0), "n_windows": 794}
+
+
+def test_measure_and_flex_still_write_their_product_when_a_gate_fails_and_exit_with_the_gate_code(tmp_path, monkeypatch):
+    docs = {"measure": _measure_doc(RUN_A, r_ok=False), "flex": _flex_doc(RUN_A, ok=False)}
+    docs["measure"]["failed_gates"] = K.measure_failed_gates(docs["measure"])
+    docs["flex"]["failed_gates"] = K.flex_failed_gates(docs["flex"])
+    assert docs["measure"]["failed_gates"] == ["R_rigid_ccblade_vs_stored_twin"] and docs["flex"]["failed_gates"] == ["G1prime_flexible"]
+    for cmd in ("measure", "flex"):
+        monkeypatch.setattr(K, cmd, lambda a, stamp, _d=docs[cmd]: _d)
+        out = tmp_path / f"{cmd}.json"
+        assert K.main([cmd, "--run", RUN_A, "--out", str(out)]) == K.EXIT_GATE_FAILED
+        assert json.loads(out.read_text())["failed_gates"] == docs[cmd]["failed_gates"]
+        docs[cmd]["failed_gates"] = []
+        assert K.main([cmd, "--run", RUN_A, "--out", str(out)]) == 0
+
+
+def test_measure_failed_gates_lists_r_n_and_the_strip_identity_at_the_recorded_limit():
+    assert K.measure_failed_gates(_measure_doc(RUN_A)) == []
+    assert K.measure_failed_gates(_measure_doc(RUN_A, strip_rel=1.0e-6)) == []        # at the limit: passes (<=)
+    assert K.measure_failed_gates(_measure_doc(RUN_A, strip_rel=1.0000001e-6)) == ["strip_torque_nodal_weights"]
+    assert K.measure_failed_gates(_measure_doc(RUN_A, r_ok=False, n_ok=False)) == ["R_rigid_ccblade_vs_stored_twin", "N_rigid_nodal_vs_ccblade"]
