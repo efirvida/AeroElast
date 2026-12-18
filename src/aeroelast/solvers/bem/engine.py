@@ -4,6 +4,7 @@ Provides a thin interface between the fem-shell aerodynamic data layer
 (``BladeAero``) and the NREL CCBlade BEM solver.
 """
 
+import logging
 from contextlib import contextmanager
 from dataclasses import dataclass
 
@@ -13,6 +14,9 @@ from aeroelast.models.blade.aerodynamics import AirfoilAero, BladeAero
 
 #: CCBlade's private wind-component method, as seen from outside the class.
 _WIND_COMPONENTS = "_CCBlade__windComponents"
+
+logger = logging.getLogger(__name__)
+_UNOBSERVABLE_WARNED = False  # one warning per process (a participant rebuilds the solver every sub-iteration)
 
 
 @dataclass
@@ -82,6 +86,17 @@ class BEMResult:
     CQ: float | None = None
     # Blade root flap bending moment (N*m)
     Mb: float | None = None
+    # CCBlade root-search failures (T66): strips whose inflow-angle search raised.  CCBlade loads such a strip at ``phi = 0`` (zeroed with ``NaNs at``
+    # printed when that load is NaN, finite otherwise); the loads are NOT changed, these fields only say which strips it happened to.
+    # ``failed_strips``: the real-azimuth call (the loads that are projected); ``failed_sector_strips``: the other calls of the same ``compute``
+    # (the sector calls of ``evaluate`` feeding ``thrust`` / ``torque`` / ``power``), sorted union; ``n_failed_evaluations``: (call, strip) pairs
+    # over all calls (>= the ``NaNs at`` lines CCBlade prints).
+    # ``root_search_observable`` False = the hook could not see CCBlade's root search (no module-level ``brentq`` to spy on, or the spy was never called):
+    # the three fields are then ``None`` (UNAVAILABLE, not "no failure") and CCBlade's loads are returned as they are.
+    failed_strips: tuple[int, ...] | None = ()
+    failed_sector_strips: tuple[int, ...] | None = ()
+    n_failed_evaluations: int | None = 0
+    root_search_observable: bool = True
 
 
 POLAR_INTERP_MODES = ("linear", "spline", "smoothed")
@@ -411,6 +426,71 @@ class BEMSolver:
         finally:
             delattr(rotor, _WIND_COMPONENTS)  # back to the class method
 
+    @contextmanager
+    def _watch_root_searches(self, failed: list):
+        """Append, for each ``distributedAeroLoads`` call of the block, the tuple of strips whose root search failed (call order).
+
+        CCBlade solves each strip's inflow angle with ``brentq`` and, when it raises ``ValueError``, loads the strip at ``phi = 0`` and says nothing
+        (a ``UserWarning`` once per process); when that load is NaN it zeroes the strip and prints ``NaNs at i/n``.  Both kinds are seen here, by
+        spying on ``ccblade.ccblade.brentq`` (re-raising what it raised: CCBlade behaves as before).  ``rotor.evaluate`` calls
+        ``self.distributedAeroLoads`` for its azimuth sectors, so an instance attribute sees every call; loads and exceptions are CCBlade's own.
+        Both hooks are removed on exit.
+
+        Yields a ``dict`` whose ``"observable"`` entry is read AFTER the block: True iff the spy was installed and was called at least once.  A CCBlade
+        without the module-level name (nothing to spy on, nothing installed, the name is not re-created) or that does not call it (a rotor always
+        searches every strip, so zero calls means the spy is bypassed) leaves ``failed`` empty by blindness, not by absence of failures: the caller
+        must report that as unavailable, never as "no failure".
+
+        Not thread-safe: it swaps a module attribute for the duration of the block.  Acceptable here because nothing calls the engine concurrently: the
+        BEM participant runs one preCICE coupling loop in one thread (``BEMFSIParticipant.run`` calls ``_compute_forces`` sequentially, one process per
+        participant; ``src/aeroelast/solvers/bem`` starts no thread or pool).  A caller that evaluates two ``BEMSolver`` from two threads would see the
+        spy of one count the searches of the other; give each its own process.
+        """
+        import ccblade.ccblade as ccmod  # pyright: ignore[reportMissingImports]
+
+        rotor = self.rotor
+        original = type(rotor).distributedAeroLoads
+        real_brentq = getattr(ccmod, "brentq", None)
+        current: set[int] = set()
+        status = {"observable": False, "brentq_calls": 0}
+
+        def spy(f, a, b, args=(), **kwargs):
+            status["brentq_calls"] += 1
+            try:
+                return real_brentq(f, a, b, args=args, **kwargs)
+            except ValueError:
+                current.add(int(np.argmin(np.abs(np.asarray(rotor.r) - args[0]))))  # args[0] is rotor.r[i]
+                raise
+
+        def watched(*args, **kwargs):
+            current.clear()
+            try:
+                return original(rotor, *args, **kwargs)
+            finally:
+                failed.append(tuple(sorted(current)))
+
+        if real_brentq is not None:
+            ccmod.brentq = spy
+        rotor.distributedAeroLoads = watched
+        try:
+            yield status
+        finally:
+            del rotor.distributedAeroLoads
+            if real_brentq is not None:
+                ccmod.brentq = real_brentq
+            status["observable"] = real_brentq is not None and status["brentq_calls"] > 0
+
+    @staticmethod
+    def _warn_unobservable() -> None:
+        """One WARNING per process: the failed-strip fields of ``BEMResult`` are unavailable (``None``) because the ``brentq`` spy saw nothing."""
+        global _UNOBSERVABLE_WARNED
+        if not _UNOBSERVABLE_WARNED:
+            _UNOBSERVABLE_WARNED = True
+            logger.warning(
+                "CCBlade root search not observable: ccblade.ccblade has no module-level brentq, or it was never called during a compute; "
+                "BEMResult.failed_strips / failed_sector_strips / n_failed_evaluations are None (unavailable, NOT 'no failure'). Loads are unchanged."
+            )
+
     def _compute(
         self,
         v_inf: float,
@@ -442,11 +522,26 @@ class BEMSolver:
         _OMEGA_EPS = 1e-3  # RPM
         omega_bem = omega if abs(omega) > _OMEGA_EPS else _OMEGA_EPS
 
-        # Distributed loads at the given azimuth
-        loads, _ = self.rotor.distributedAeroLoads(v_inf, omega_bem, pitch, azimuth)
+        failed: list[tuple[int, ...]] = []  # strips whose root search failed, per CCBlade call; call 0 is the real-azimuth one (T66)
+        with self._watch_root_searches(failed) as watch:
+            # Distributed loads at the given azimuth
+            loads, _ = self.rotor.distributedAeroLoads(v_inf, omega_bem, pitch, azimuth)
 
-        # Integrated loads (azimuth-averaged)
-        outputs, _ = self.rotor.evaluate([v_inf], [omega_bem], [pitch])
+            # Integrated loads (azimuth-averaged)
+            outputs, _ = self.rotor.evaluate([v_inf], [omega_bem], [pitch])
+
+            # Integrated coefficients
+            try:
+                out_coef, _ = self.rotor.evaluate([v_inf], [omega_bem], [pitch], coefficients=True)
+                CP = float(out_coef["CP"][0])
+                CT = float(out_coef["CT"][0])
+                CQ = float(out_coef["CQ"][0])
+            except Exception:
+                CP = CT = CQ = None
+
+        observable = watch["observable"]
+        if not observable:
+            self._warn_unobservable()
 
         # -- Aerodynamic pitching moment per unit span ----------------------
         # Try to get Cm directly from CCBlade output; fall back to polar
@@ -460,15 +555,7 @@ class BEMSolver:
         W = loads.get("W")
         Re = loads.get("Re")
 
-        # Integrated coefficients
         Mb = float(outputs["Mb"][0]) if "Mb" in outputs else None
-        try:
-            out_coef, _ = self.rotor.evaluate([v_inf], [omega_bem], [pitch], coefficients=True)
-            CP = float(out_coef["CP"][0])
-            CT = float(out_coef["CT"][0])
-            CQ = float(out_coef["CQ"][0])
-        except Exception:
-            CP = CT = CQ = None
 
         try:
             cm = loads["Cm"]
@@ -519,4 +606,8 @@ class BEMSolver:
             CT=CT,
             CQ=CQ,
             Mb=Mb,
+            failed_strips=failed[0] if observable else None,
+            failed_sector_strips=tuple(sorted(set().union(*failed[1:]))) if observable else None,
+            n_failed_evaluations=sum(len(f) for f in failed) if observable else None,
+            root_search_observable=observable,
         )

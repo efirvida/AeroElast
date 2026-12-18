@@ -895,6 +895,7 @@ class BEMFSIParticipant:
         from aeroelast.solvers.fsi.base import Adapter
 
         self._output_folder.mkdir(parents=True, exist_ok=True)
+        self._init_root_failure_csv()
 
         _coupling_meshes = {self._coupling_mesh: self._ref_coords}
         if self._omega_mesh is not None:
@@ -994,8 +995,10 @@ class BEMFSIParticipant:
             )
 
             adapter.advance(dt)
+            converged = adapter.is_time_window_complete
+            self._record_root_failures(bem_result, converged, dt)
 
-            if adapter.is_time_window_complete:
+            if converged:
                 # Converged window only (never a sub-iteration: a checkpoint reload rewinds the structure).
                 self._require_written_structural_velocity(
                     self._previous_window_displacements, displacements, velocities_read
@@ -1024,6 +1027,56 @@ class BEMFSIParticipant:
 
         adapter.finalize()
         logger.info("[BEM-FSI] Finalized after %d time windows.", self._window_count)
+
+    # -----------------------------------------------------------------------
+    # CCBlade root-search failures (T66)
+    # -----------------------------------------------------------------------
+    _ROOT_FAILURE_HEADER = "Time [s],Window,Iteration,Converged,Real-azimuth strips,Sector strips,Evaluations"
+    #: ``Evaluations`` of a sub-iteration whose root search the engine could not observe (``BEMResult.root_search_observable`` False).
+    _NOT_OBSERVABLE = "not observable"
+
+    def _init_root_failure_csv(self) -> None:
+        """Create ``bem_root_failures.csv`` (header only) so that "recorded, none" differs from "not recorded" (a run written before T66)."""
+        csv_path = self._output_folder / "bem_root_failures.csv"
+        if not csv_path.exists():
+            csv_path.write_text(self._ROOT_FAILURE_HEADER + "\n")
+
+    def _record_root_failures(self, bem_result: BEMResult, converged: bool, dt: float) -> None:
+        """Record and log the strips whose CCBlade root search failed in this sub-iteration; nothing for a sub-iteration without one.
+
+        A sub-iteration the engine could not observe (``root_search_observable`` False) gets a row with ``Evaluations`` = ``not observable`` and no strips,
+        never a missing row.
+
+        Called after ``advance``: ``converged`` is ``is_time_window_complete`` (this sub-iteration closes the window).  ``Time`` is the end time of the
+        window (the ``Time [s]`` of ``bem_report.csv``), ``Window`` and ``Iteration`` are 1-based (``Step`` of ``bem_report.csv`` and the iterations
+        log of preCICE; the ``coupling iter`` log lines count from 0).  The loads are not touched: they are CCBlade's own (a failed strip is zeroed when its ``phi = 0`` load is NaN).
+        """
+        if bem_result.root_search_observable and bem_result.n_failed_evaluations == 0:
+            return
+        window, iteration = self._window_count + 1, self._iteration_count + 1
+        time = window * dt
+        if not bem_result.root_search_observable:
+            # The engine's spy saw nothing (it warned once): say so per sub-iteration, a file without rows would read as "no failure".
+            with open(self._output_folder / "bem_root_failures.csv", "a") as f:
+                f.write(f"{time:.6f},{window},{iteration},{int(converged)},,,{self._NOT_OBSERVABLE}\n")
+            return
+        real, sector = list(bem_result.failed_strips), list(bem_result.failed_sector_strips)
+        logger.warning(
+            "[BEM-FSI] CCBlade root search failed: t=%.6f s | window=%d | iteration=%d | converged=%s "
+            "| real-azimuth strips=%s | sector-call strips=%s | evaluations=%d",
+            time,
+            window,
+            iteration,
+            converged,
+            real,
+            sector,
+            bem_result.n_failed_evaluations,
+        )
+        with open(self._output_folder / "bem_root_failures.csv", "a") as f:
+            f.write(
+                f"{time:.6f},{window},{iteration},{int(converged)},"
+                f"{';'.join(map(str, real))},{';'.join(map(str, sector))},{bem_result.n_failed_evaluations}\n"
+            )
 
     # -----------------------------------------------------------------------
     # Deformed geometry extraction
