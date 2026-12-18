@@ -16,6 +16,8 @@
 #   at 2026-12-08T02:44:02-03:00, revision 5e442dce: 1 test(s) re-measured
 # Partially re-derived by: scripts/check.sh full --only tests/validation/bem/test_tip_cap_ring_topology.py --only tests/software/test_gmsh_blade_from_config.py --only tests/validation/bem/test_force_projection.py --only tests/validation/bem/test_force_projection_load_frame.py --only tests/validation/bem/test_ring_grouping_fine_mesh.py --only tests/software/test_ring_skin_weights.py --only tests/software/test_ring_section_rotation.py --record
 #   at 2026-12-08T03:14:30-03:00, revision 5e442dce: 66 test(s) re-measured
+# Partially re-derived by: scripts/check.sh full --only tests/validation/parity/test_thin_walled_tube_projection.py --only tests/validation/blade/test_blade_rated_twist.py::test_rated_twist_under_production_loads --record
+#   at 2026-12-17T21:37:47-03:00, revision 66ab20bc+dirty (git snapshot taken at submission): 2 test(s) re-measured
 tests/test_dlc_fsi_bem_dual_solver.py::test_build_fsi_cases_from_reference_configs
 tests/test_dlc_fsi_bem_dual_solver.py::test_ch6_reference_artifacts_exist
 tests/test_dlc_fsi_bem_dual_solver.py::test_reference_simulation_configs_exist_and_match_requested_sources

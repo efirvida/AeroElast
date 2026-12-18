@@ -17,6 +17,8 @@
 #   at 2026-12-08T02:44:02-03:00, revision 5e442dce: 1 test(s) re-measured
 # Partially re-derived by: scripts/check.sh full --only tests/validation/bem/test_tip_cap_ring_topology.py --only tests/software/test_gmsh_blade_from_config.py --only tests/validation/bem/test_force_projection.py --only tests/validation/bem/test_force_projection_load_frame.py --only tests/validation/bem/test_ring_grouping_fine_mesh.py --only tests/software/test_ring_skin_weights.py --only tests/software/test_ring_section_rotation.py --record
 #   at 2026-12-08T03:14:30-03:00, revision 5e442dce: 66 test(s) re-measured
+# Partially re-derived by: scripts/check.sh full --only tests/validation/parity/test_thin_walled_tube_projection.py --only tests/validation/blade/test_blade_rated_twist.py::test_rated_twist_under_production_loads --record
+#   at 2026-12-17T21:37:47-03:00, revision 66ab20bc+dirty (git snapshot taken at submission): 2 test(s) re-measured
 tests/software/mesh/test_blade_mesh_gmsh_adapter.py::test_runner_gmsh_blade_dispatch_is_unchanged
 tests/test_bd_static_reference.py::test_build_preserves_geometry_and_matrices
 tests/validation/blade/test_blade_iea15mw_validation.py::test_blade_modal_frequencies_match_beamdyn_p20[5]
@@ -33,12 +35,10 @@ tests/validation/blade/v2/test_v2_iea15mw_s7_torsion.py::test_v2_s7_global_torsi
 tests/validation/blade/v2/test_v2_iea15mw_v02_natural_frequencies.py::TestV2BladeNaturalFrequencies::test_1st_flapwise_frequency
 tests/validation/blade/v2/test_v2_iea15mw_v02_natural_frequencies.py::TestV2BladeNaturalFrequencies::test_1st_edgewise_frequency
 tests/validation/blade/v2/test_v2_iea15mw_v02_natural_frequencies.py::TestV2BladeNaturalFrequencies::test_2nd_flapwise_frequency
-tests/validation/parity/test_thin_walled_tube_projection.py::test_production_projector_reproduces_the_exact_twist
 tests/validation/bem/test_wall_flow_activation.py::test_without_the_property_map_every_strip_falls_back
 tests/validation/blade/test_blade_rated_twist.py::test_section_moment_as_a_couple_sets_the_physical_sign
 tests/validation/blade/test_blade_rated_twist.py::test_rated_tip_twist_matches_zhou_with_the_physical_load_path
 tests/validation/blade/test_blade_rated_twist.py::test_rated_twist_with_the_validated_application_and_the_measured_section_distortion
-tests/validation/blade/test_blade_rated_twist.py::test_rated_twist_under_production_loads
 tests/validation/rotor/test_bem_fsi_deformed_geometry.py::test_elastic_twist_matches_the_nodal_section_rotation
 tests/validation/bem/test_force_projection_load_frame.py::test_normal_load_rides_the_rotor_plane_normal
 tests/validation/bem/test_force_projection_load_frame.py::test_tangential_load_rides_the_rotor_plane_tangential
