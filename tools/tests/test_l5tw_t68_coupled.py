@@ -1,0 +1,129 @@
+"""L5 T68 (odd/tasks/l5-two-way.md S5 S11; README logs/l5_twoway/t68/README.md section 8): the reading of the three coupled runs.
+
+Pure helpers of ``tools/l5tw_t68_coupled.py``: the colour change of a run against production, the interaction of two keys, the R1 classes of the follower shift against the replay,
+the CCBlade-column gate of the nodal tables, the A5 / R2 checks."""
+
+import sys
+from pathlib import Path
+
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import l5tw_t5_core as C5  # noqa: E402
+import l5tw_t68_coupled as K  # noqa: E402
+import l5tw_t68_inventory as INV  # noqa: E402
+
+DEF = "T64 table definition"
+NOD = "nodal at X+U (reported)"
+
+
+def _row(rid, ours, q0, stored=None, definition=DEF):
+    stored = q0 if stored is None else stored
+    d = {"id": rid, "name": rid, "unit": "u", "definition": definition, "ours": ours, "stored": stored, "q0": q0, "loose": q0}
+    for k, ref in (("stored", stored), ("q0", q0), ("loose", q0)):
+        rel = C5.pct(ours, ref)
+        d[f"rel_{k}"], d[f"verdict_{k}"], d[f"gap_{k}"] = rel, C5.verdict(rel), ours - ref
+    return d
+
+
+def test_colour_change_lists_only_rows_whose_verdict_differs_in_a_set():
+    prod = [_row("F1", 94.0, 100.0), _row("P1", 100.0, 100.0)]
+    run = [_row("F1", 98.0, 100.0), _row("P1", 100.5, 100.0)]
+    ch = K.colour_changes(prod, run)
+    assert ch == [{"id": "F1", "definition": DEF, "set": s, "from": "RED", "to": "PASS"} for s in ("stored", "q0", "loose")]
+
+
+def test_colour_change_matches_rows_by_id_and_definition_not_by_position():
+    prod = [_row("D1", -4.1, -4.0, definition=NOD), _row("D1", -3.8, -4.0, definition="CCBlade integral (diagnostic)")]
+    run = [_row("D1", -3.8, -4.0, definition="CCBlade integral (diagnostic)"), _row("D1", -3.0, -4.0, definition=NOD)]
+    ch = K.colour_changes(prod, run)
+    assert {(c["id"], c["definition"]) for c in ch} == {("D1", NOD)} and ch[0]["from"] == "PASS" and ch[0]["to"] == "RED"
+
+
+def test_colour_change_with_a_missing_row_is_an_error():
+    with pytest.raises(ValueError, match="P1"):
+        K.colour_changes([_row("F1", 1.0, 1.0)], [_row("P1", 1.0, 1.0)])
+
+
+def test_interaction_is_both_minus_box_minus_follow_plus_production_with_the_limits_of_a5():
+    prod = [_row("D1", -4.0, -4.0, definition=NOD), _row("F1", 100.0, 100.0)]
+    box = [_row("D1", -3.0, -4.0, definition=NOD), _row("F1", 105.0, 100.0)]
+    fol = [_row("D1", -2.0, -4.0, definition=NOD), _row("F1", 100.0, 100.0)]
+    both = [_row("D1", -0.5, -4.0, definition=NOD), _row("F1", 105.9, 100.0)]
+    out = {(r["id"], r["definition"]): r for r in K.interaction(prod, box, fol, both)}
+    d, f = out[("D1", NOD)], out[("F1", DEF)]
+    assert d["I"] == pytest.approx(-0.5 + 3.0 + 2.0 - 4.0) and d["unit"] == "pp" and d["limit"] == 0.2 and d["ok"] is False
+    assert f["I"] == pytest.approx(0.9) and f["unit"] == "% of production" and f["limit"] == 1.0 and f["ok"] is True and f["value"] == pytest.approx(0.9)
+
+
+def test_interaction_of_a_delta_inside_the_limit_is_additive():
+    prod = [_row("D3", -10.0, -10.0, definition=NOD)]
+    out = K.interaction(prod, [_row("D3", -9.0, -10.0, definition=NOD)], [_row("D3", -9.5, -10.0, definition=NOD)], [_row("D3", -8.6, -10.0, definition=NOD)])
+    assert out[0]["I"] == pytest.approx(-0.1) and out[0]["ok"] is True
+
+
+@pytest.mark.parametrize("shift,cls", [(1.8948, "CONFIRMED"), (1.41, "SAME SIGN, SMALLER"), (0.95, "SAME SIGN, SMALLER"), (3.0, "SAME SIGN, LARGER"), (0.5, "NOT CONFIRMED"), (-1.0, "NOT CONFIRMED"), (1.43, "CONFIRMED"), (2.36, "CONFIRMED"), (2.38, "SAME SIGN, LARGER")])
+def test_follower_shift_classes_against_the_replay(shift, cls):
+    assert K.shift_class(shift, 1.8948) == cls
+
+
+def test_follower_shift_class_of_a_replay_with_negative_sign_uses_the_ratio():
+    assert K.shift_class(-0.4, -0.48) == "CONFIRMED" and K.shift_class(0.4, -0.48) == "NOT CONFIRMED"
+
+
+def test_replay_shift_is_lambda_one_minus_lambda_zero_of_the_V0_field():
+    scan = {"carrier_fo": {"V0": {"lambdas": [0.0, 0.5, 1.0], "D1": [-4.0, -3.0, -2.0], "D3": [-11.0, -10.0, -10.5]}}}
+    assert K.replay_shift(scan, "D1") == pytest.approx(2.0) and K.replay_shift(scan, "D3") == pytest.approx(0.5)
+
+
+def test_replay_shift_requires_lambda_zero_and_one():
+    scan = {"carrier_fo": {"V0": {"lambdas": [0.0, 0.5], "D1": [-4.0, -3.0], "D3": [-1.0, -1.0]}}}
+    with pytest.raises(ValueError, match="lambda"):
+        K.replay_shift(scan, "D1")
+
+
+def test_ccblade_column_gate_is_the_max_relative_difference_to_the_long_read_rows():
+    rebase = [_row("D1", -3.0, -4.0), _row("P1", 10.0, 10.0)]
+    nodal = {"rows": {"ccb": {"D1": {"ours": -3.0 * (1 + 1e-12)}}}}
+    assert K.ccblade_gate(rebase, nodal) == pytest.approx(1e-12, rel=1e-3)
+    nodal_bad = {"rows": {"ccb": {"D1": {"ours": -3.3}}}}
+    assert K.ccblade_gate(rebase, nodal_bad) == pytest.approx(0.1)
+
+
+def test_r2_checks_are_reported_separately():
+    prod = [_row("F1", 94.0, 100.0), _row("W3", 117.7, 100.0), _row("D1", -4.3, -3.96, definition=NOD), _row("D2", -4.3, -3.96, definition=NOD), _row("D3", -11.1, -12.17, definition=NOD)]
+    box = [_row("F1", 99.0, 100.0), _row("W3", 90.0, 100.0), _row("D1", -3.2, -3.96, definition=NOD), _row("D2", -3.2, -3.96, definition=NOD), _row("D3", -9.0, -12.17, definition=NOD)]
+    r = K.r2_box(prod, box)
+    assert r["i_F1_pass_all_sets"] is True and r["ii_W3_sign_flip_not_pass"] is True and r["iii_D_farther_none_inside"] is True and r["reproduced"] == "REPRODUCED"
+    box2 = [_row("F1", 94.0, 100.0)] + box[1:]
+    r2 = K.r2_box(prod, box2)
+    assert r2["i_F1_pass_all_sets"] is False and r2["reproduced"] == "PARTIAL"
+    box3 = [_row("F1", 94.0, 100.0), _row("W3", 117.0, 100.0)] + box[2:]
+    assert K.r2_box(prod, box3)["reproduced"] == "PARTIAL"
+    box4 = [_row("F1", 94.0, 100.0), _row("W3", 117.0, 100.0)] + prod[2:]
+    assert K.r2_box(prod, box4)["reproduced"] == "NOT REPRODUCED"
+
+
+def test_the_inventory_build_is_what_loads_a_run():
+    """The run loader is the inventory's own ``build`` (no second copy of the D1-D3 rule): same call on the same files gives the same rows."""
+    rebase, nodal = {"rows": [_row("P1", 1.0, 1.0)]}, {"rows": {"nodal": {}, "ccb": {}}}
+    assert K.rows_of(rebase, nodal) == INV.build(rebase["rows"], nodal)
+
+
+def _tab(def_gap, radial, lever):
+    return {"lever": {"definition_gap_D2_pp": def_gap, "components": {"radial_force_effect_pp": radial}, "effect_on_D1_D2": {"effect_pp": lever}}}
+
+
+@pytest.mark.parametrize("radial,cls", [(0.41, "THE RADIAL-FORCE TERM"), (0.39, "PARTLY"), (0.26, "PARTLY"), (0.24, "NOT SHOWN TO BE"), (0.0, "NOT SHOWN TO BE"), (-0.3, "NOT SHOWN TO BE")])
+def test_radial_force_share_of_the_definition_gap_change_uses_the_pre_set_thresholds(radial, cls):
+    """README 8.2 R-Qr: share = d(radial-force effect) / d(definition gap), >= 0.8 the term, 0.5 <= share < 0.8 partly, else not shown to be (production radial -1.0, definition gap -0.5; delta 0.5)."""
+    prod = _tab(-0.5, -1.0, 0.4)
+    run = _tab(0.0, -1.0 + radial, 0.4)
+    out = K.radial_share(prod, run)
+    assert out["delta_definition_gap_pp"] == pytest.approx(0.5) and out["delta_radial_pp"] == pytest.approx(radial) and out["delta_lever_pp"] == pytest.approx(0.0)
+    assert out["class"] == cls
+
+
+def test_radial_share_of_a_run_without_a_definition_gap_change_is_undefined():
+    out = K.radial_share(_tab(-0.5, -1.0, 0.4), _tab(-0.5, -1.0, 0.4))
+    assert out["share"] is None and out["class"] == "NOT SHOWN TO BE"
