@@ -18,6 +18,8 @@ cd /scratch/leahk/eduardo.donestevez/fem-shell
 : "${SNAP:=$SCRATCH/tmp/l5_t61long/snap}"
 export PYTHONPATH=$SNAP/src
 : "${REF:=$SCRATCH/l5_twoway/t51/n20_sv_tight60_kgu_false-11786724}"     # reference run: T51 run 11786724 (same case without the twist_estimator line)
+# labels of the rebase table (T61 defaults; a T64 read passes its own OURS (no comma: --export splits on commas) and TITLE)
+: "${OURS:=T61, N20, bem.twist_estimator box_skin}" "${TITLE:=# L5 T61: the T61 rows against the artefact-free OpenFAST references of T44 (stored references in the side columns; reference run 11786724 = logs/l5_twoway/t51/rebase/table.md)}"
 : "${REFREPORT:=logs/l5_twoway/t51/report.json}"                         # its report (tools/l5tw_t5f_report.py, T51 read)
 mkdir -p "$OUTDIR"
 export TMPDIR=$SCRATCH/tmp/l5_t61long/job-${SLURM_JOB_ID:-login$$}; mkdir -p "$TMPDIR"
@@ -49,7 +51,7 @@ run_step() { case "$1" in
   table)
     scripts/aeroenv.sh python tools/l5tw_t46_frame_rerun.py table --new-run "$RUN" --new-report $OUTDIR/report.json --ref-run "$REF" --ref-report "$REFREPORT" --out "$OUTDIR" --health $OUTDIR/health.json 2>&1 | grep -v -i "$FILT" ;;
   rebase)   # the same rows against the artefact-free q0 references (T47); stored references are in the table step
-    scripts/aeroenv.sh python tools/l5tw_t47_rebase.py --report $OUTDIR/report.json --out $OUTDIR/rebase --ours "run ${RUN##*/} (T61, N20, bem.twist_estimator box_skin)" --title "# L5 T61: the T61 rows against the artefact-free OpenFAST references of T44 (stored references in the side columns; reference run 11786724 = logs/l5_twoway/t51/rebase/table.md)" 2>&1 | grep -v -i "$FILT" | tail -n 40 ;;
+    scripts/aeroenv.sh python tools/l5tw_t47_rebase.py --report $OUTDIR/report.json --out $OUTDIR/rebase --ours "run ${RUN##*/} ($OURS)" --title "$TITLE" 2>&1 | grep -v -i "$FILT" | tail -n 40 ;;
   *) echo "unknown STEP=$1"; return 2 ;;
 esac; }
 declare -A OUT=([core]=means.npz [spread]=spread.json [health]=health.json [report]=report.json [table]=table.md [rebase]=rebase/table.md)
@@ -59,4 +61,6 @@ for s in $LIST; do   # a step "fails" if its product is missing or written befor
   [ -s "$OUTDIR/${OUT[$s]}" ] && [ "$(stat -c %Y "$OUTDIR/${OUT[$s]}")" -ge "$t0" ] || { echo "step $s FAILED: $OUTDIR/${OUT[$s]} not written"; exit 1; }
 done
 echo "end $(date -Is)"
-OUTF="logs/l5_twoway/t61/long/read_${SLURM_JOB_NAME:-x}-${SLURM_JOB_ID:-x}.out"; [ -f "$OUTF" ] && echo "tracebacks in this log: $(grep -c Traceback "$OUTF")"
+# the log sits in OUTDIR only when the job was submitted with --output=$OUTDIR/read_%x-%j.out (the #SBATCH --output above is the T61 path); a missing log must not turn a finished read into exit 1
+OUTF="$OUTDIR/read_${SLURM_JOB_NAME:-x}-${SLURM_JOB_ID:-x}.out"; if [ -f "$OUTF" ]; then echo "tracebacks in this log: $(grep -c Traceback "$OUTF")"; fi
+exit 0
