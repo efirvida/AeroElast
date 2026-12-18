@@ -23,6 +23,11 @@ N20_REBASE, N20_NODAL = REPO / "logs/l5_twoway/t64/long/rebase/table.json", REPO
 DEF, NOD, DIAG = "T64 table definition", "nodal at X+U (reported)", "CCBlade integral (diagnostic)"
 D_NAMES = ("D1", "D2", "D3")
 RUNS = {"n15": "/synthetic/n15-1", "n20": "/synthetic/n20-2", "n30": "/synthetic/n30-3"}
+N20_HEALTH_REF = "/synthetic/n11-0"   # the N20 health file is read against another run than the N20 one that N15 / N30 use (logs/l5_twoway/t64/health60.json: run 11786724)
+# README 2.3-A (i), (iii): the texts of the amendment
+NOT_SHOWN = "NOT SHOWN: the three meshes do not bound the discretisation error (non-converging by README 2.3, or order <= 1 with equal steps in 1/N)"
+CAVEAT = "three meshes, asymptotic range not proven, time-averaging noise of the 54-60 s means not in u"
+STEP_LABEL = "step size, not an error bound"
 
 
 # ------------------------------------------------------------------------------------------------------------
@@ -133,14 +138,14 @@ def _rows3(rid, q15, q20, q30, q0, **kw):
     return [[_row(rid, q, q0, **kw)] for q in (q15, q20, q30)]
 
 
-def test_the_gap_is_resolved_iff_it_is_strictly_more_than_twice_u():
-    # ZERO STEP row: q15 = q20, d2 = 1, u = 1; q20 10 against q0 9 is RED (11 %)
-    exact = T.build(*_rows3("F1", 10.0, 10.0, 11.0, 9.0))[0]          # G = q30 - q0 = 2 = 2u
-    assert exact["u"] == 1.0 and exact["statement"]["G"] == 2.0 and exact["statement"]["two_u"] == 2.0
+def test_an_oscillating_gap_is_resolved_iff_it_is_strictly_more_than_twice_u():
+    # OSCILLATING row (README 2.3-A ii keeps the test): d1 = -1, d2 = +1, u = 1; q20 = 10 against q0 = 9 is RED (11 %)
+    exact = T.build(*_rows3("F1", 11.0, 10.0, 11.0, 9.0))[0]          # G = q30 - q0 = 2 = 2u
+    assert exact["class"] == "OSCILLATING" and exact["u"] == 1.0 and exact["statement"]["G"] == 2.0 and exact["statement"]["two_u"] == 2.0
     assert exact["statement"]["resolved"] is False and exact["statement"]["text"] == "NOT RESOLVED AGAINST MESH"
-    more = T.build(*_rows3("F1", 10.0, 10.0, 11.0, 8.9))[0]           # G = 2.1
+    more = T.build(*_rows3("F1", 11.0, 10.0, 11.0, 8.9))[0]           # G = 2.1
     assert more["statement"]["resolved"] is True and more["statement"]["text"] == "RESOLVED AGAINST MESH"
-    below = T.build(*_rows3("F1", 10.0, 10.0, 11.0, 9.1))[0]          # G = 1.9
+    below = T.build(*_rows3("F1", 11.0, 10.0, 11.0, 9.1))[0]          # G = 1.9
     assert below["statement"]["text"] == "NOT RESOLVED AGAINST MESH"
 
 
@@ -181,6 +186,94 @@ def test_the_d_rows_print_the_gap_in_pp_at_each_mesh_and_whether_it_is_above_the
     assert d["gap"] == {"n15": -0.25, "n20": -0.125, "n30": 0.0} and d["unit"] == "pp" and d["resolution_pp"] == 0.2
     assert d["above_resolution"] == {"n15": True, "n20": False, "n30": False}
     assert T.build(*_rows3("F1", 94.0, 95.0, 96.0, 100.0))[0]["d_gaps"] is None
+
+
+# ------------------------------------------------------------------------------------------------------------
+# README 2.3-A (amendment, review F1): what three meshes with equal steps in 1/N can and cannot bound
+# ------------------------------------------------------------------------------------------------------------
+def test_a_diverging_row_with_a_large_gap_is_not_shown_and_the_old_statement_is_kept_as_superseded():
+    row = T.build(*_rows3("F1", 10.0, 10.1, 10.3, 9.59))[0]            # d1 = 0.1, d2 = 0.2, G = 0.71, 2u = 0.4: README 2.3 step 5 said RESOLVED
+    assert row["class"] == "DIVERGING" and row["u"] == pytest.approx(0.2) and row["u_label"] == STEP_LABEL
+    st = row["statement"]
+    assert st["text"] == NOT_SHOWN and st["resolved"] is None and st["two_u"] is None and st["G"] == pytest.approx(0.71)
+    assert "caveat" not in st or st["caveat"] is None
+    old = row["statement_2_3_superseded"]
+    assert old["resolved"] is True and old["text"] == "RESOLVED AGAINST MESH" and old["two_u"] == pytest.approx(0.4)
+
+
+def test_an_exact_first_order_sequence_is_classed_as_before_and_gets_no_resolved_statement():
+    # q_N = q_inf + 60 / N is exact in doubles: q15 = 11, q20 = 10, q30 = 9 (q_inf = 7): d1 = d2 = -1, true error at N30 = 2 = 2u
+    row = T.build(*_rows3("F1", 11.0, 10.0, 9.0, 6.5))[0]               # G = 2.5 > 2u = 2: the old statement was RESOLVED
+    assert row["class"] == "DIVERGING" and row["d1"] == row["d2"] == -1.0 and row["u"] == 1.0
+    assert row["statement"]["text"] == NOT_SHOWN and row["statement_2_3_superseded"]["text"] == "RESOLVED AGAINST MESH"
+
+
+def test_an_order_just_below_one_is_not_shown_and_just_above_one_keeps_a_proper_resolved_test():
+    for p, cls in ((0.999, "DIVERGING"), (1.001, "CONVERGING")):
+        q15, q20, q30 = _manufactured(p, 600.0, 7.0)
+        err = abs(q30 - 7.0)
+        row = T.build(*_rows3("F1", q15, q20, q30, q30 - 5.0 * err))[0]
+        assert row["class"] == cls
+        if cls == "DIVERGING":
+            assert row["statement"]["text"] == NOT_SHOWN
+        else:
+            assert row["u"] == pytest.approx(1.25 * err, rel=1e-3) and row["statement"]["text"] == "RESOLVED AGAINST MESH"      # the GCI bound, 1.25 x the true error
+
+
+def test_a_zero_step_row_is_not_shown_even_with_u_zero_and_a_gap():
+    for q in ((10.0, 10.0, 10.0), (10.0, 10.0, 11.0), (10.0, 11.0, 11.0)):
+        row = T.build(*_rows3("F1", *q, 8.0))[0]
+        assert row["class"] == "ZERO STEP" and row["statement"]["text"] == NOT_SHOWN and row["u_label"] == STEP_LABEL
+        assert row["statement_2_3_superseded"]["resolved"] is True
+
+
+def test_the_u_label_of_each_class_says_what_u_is():
+    labels = {}
+    for cls, q in (("OSCILLATING", (11.0, 10.0, 11.0)), ("CONVERGING", _manufactured(2.0, 50.0, 100.0)), ("DIVERGING", (10.0, 10.1, 10.3)), ("ZERO STEP", (10.0, 10.0, 10.0))):
+        row = T.build(*_rows3("F1", *q, 1.0))[0]
+        assert row["class"] == cls
+        labels[cls] = row["u_label"]
+    assert labels["DIVERGING"] == labels["ZERO STEP"] == STEP_LABEL
+    assert "half-range" in labels["OSCILLATING"] and "GCI" in labels["CONVERGING"] and STEP_LABEL not in (labels["OSCILLATING"], labels["CONVERGING"])
+    assert "NOT SHOWN" in T.build(*_rows3("F1", 0.0, 4.0, 5.0, 1.0))[0]["u_label"]       # CONVERGING with the extrapolation not shown: a step, not the GCI
+
+
+def test_every_resolved_statement_carries_the_caveat_and_no_other_statement_does():
+    q15, q20, q30 = _manufactured(2.0, 5e4, 100.0)
+    u = 1.25 * 5e4 * 30**-2
+    resolved_conv = T.build(*_rows3("F1", q15, q20, q30, q30 - 2.05 * u))[0]["statement"]
+    not_resolved = T.build(*_rows3("F1", q15, q20, q30, q30 - 1.95 * u))[0]["statement"]
+    resolved_osc = T.build(*_rows3("F1", 11.0, 10.0, 11.0, 8.9))[0]["statement"]
+    for st in (resolved_conv, resolved_osc):
+        assert st["resolved"] is True and st["caveat"] == CAVEAT
+    assert not_resolved["resolved"] is False and not_resolved.get("caveat") is None
+
+
+def test_the_rendered_table_prints_the_caveat_beside_resolved_and_the_not_shown_text_and_never_the_superseded_statement(tmp_path):
+    p, C = 2.0, 50.0
+    d15 = {"F1": C * (15**-p - 20**-p), "W1": -0.01}
+    d30 = {"F1": C * (30**-p - 20**-p), "W1": 0.05}
+    argv, out, _ = _case(tmp_path, d15, d30)
+    assert T.main(argv) == 0
+    md = (out / "mesh3_table.md").read_text()
+    lines = {line.split("|")[1].strip(): line for line in md.split("## Rows RED")[1].split("## D1-D3")[0].splitlines() if line.startswith("| ") and "---" not in line}
+    assert f"RESOLVED AGAINST MESH ({CAVEAT})" in lines["F1"]
+    assert lines["W1"].count(NOT_SHOWN) == 1 and "RESOLVED AGAINST MESH" not in lines["W1"]
+    assert "superseded" not in md and STEP_LABEL in md
+    doc = json.loads((out / "mesh3_table.json").read_text())
+    assert "statement_2_3_superseded" in next(r for r in doc["rows"] if r["id"] == "W1")
+
+
+def test_a_render_failure_leaves_neither_file(tmp_path, monkeypatch):
+    argv, out, _ = _case(tmp_path)
+
+    def boom(*a, **k):
+        raise RuntimeError("render failed")
+
+    monkeypatch.setattr(T, "render", boom)
+    with pytest.raises(RuntimeError, match="render failed"):
+        T.main(argv)
+    _nothing_written(out)
 
 
 def test_a_row_missing_from_one_table_or_a_pair_in_only_some_is_an_error_naming_the_row():
@@ -287,8 +380,8 @@ def _side(tmp_path, side, delta=None, run=None, long_run=None, ccb_off=0.0, gate
     p["nd"].write_text(json.dumps(nd))
     n, e = rigid or T.COUNTS[side]
     p["rigid"].write_text(json.dumps({"nodes": n, "elements": e}))
-    if side != "n20":
-        p["health"].write_text(json.dumps(health or {"windows_expected": 6000, "verdict": {"healthy": True}, "new": {"run": h_new or run}, "ref": {"run": h_ref or RUNS["n20"]}}))
+    ref = N20_HEALTH_REF if side == "n20" else RUNS["n20"]
+    p["health"].write_text(json.dumps(health or {"windows_expected": 6000, "verdict": {"healthy": True}, "new": {"run": h_new or run}, "ref": {"run": h_ref or ref}}))
     return p
 
 
@@ -300,7 +393,7 @@ def _case(tmp_path, d15=None, d30=None, **kw):
     argv = ["--out", str(out)]
     for s in ("n15", "n20", "n30"):
         argv += [f"--{s}-rebase", str(p[s]["rb"]), f"--{s}-nodal", str(p[s]["nd"]), f"--{s}-rigid", str(p[s]["rigid"])]
-    for s in ("n15", "n30"):
+    for s in ("n15", "n20", "n30"):
         argv += [f"--{s}-health", str(p[s]["health"])]
     return argv, out, p
 
@@ -332,6 +425,8 @@ def test_the_end_to_end_read_gives_the_class_and_the_statement_of_each_row(tmp_p
     assert f1["class"] == "CONVERGING" and f1["p"] == pytest.approx(p, rel=1e-6) and f1["q_inf"] == pytest.approx(Q20["F1"] - C * 20**-p, rel=1e-9)
     assert f1["statement"]["G"] == pytest.approx(Q20["F1"] + d30["F1"] - q0_f1) and f1["statement"]["text"] == "RESOLVED AGAINST MESH"
     assert rows[("E1", DEF)]["class"] == "OSCILLATING" and rows[("W1", DEF)]["class"] == "DIVERGING" and rows[("W2", DEF)]["class"] == "ZERO STEP"
+    assert rows[("W1", DEF)]["statement"]["text"] == NOT_SHOWN and rows[("W2", DEF)]["statement"]["text"] == NOT_SHOWN        # README 2.3-A (i)
+    assert rows[("E1", DEF)]["statement"]["text"] in ("RESOLVED AGAINST MESH", "NOT RESOLVED AGAINST MESH")                 # README 2.3-A (ii)
     w3 = rows[("W3", DEF)]                                     # d1 = 0.40, d2 = 0.10: ratio 4 > 35/13
     assert w3["class"] == "CONVERGING" and w3["p"] is None and w3["u"] == pytest.approx(0.40)
     d1 = rows[("D1", NOD)]                                     # d1 = 0.06, d2 = 0.05
@@ -350,12 +445,12 @@ def test_a_ratio_above_35_over_13_is_not_shown_in_the_table_and_u_is_the_larger_
     assert "F1 (T64 table definition) NOT SHOWN" in md
 
 
-def test_three_equal_values_are_a_zero_step_with_u_zero_and_every_red_gap_is_resolved(tmp_path):
+def test_three_equal_values_are_a_zero_step_with_u_zero_and_no_statement_against_the_mesh(tmp_path):
     argv, out, _ = _case(tmp_path)
     assert T.main(argv) == 0
     rows = _rows(out).values()
     assert {r["class"] for r in rows} == {"ZERO STEP"} and {r["u"] for r in rows} == {0.0}
-    assert {r["statement"]["text"] for r in rows if r["statement"]} == {"RESOLVED AGAINST MESH"}
+    assert {r["statement"]["text"] for r in rows if r["statement"]} == {NOT_SHOWN} and {r["u_label"] for r in rows} == {STEP_LABEL}   # README 2.3-A (i): u = 0 is a step size
 
 
 def test_the_d_rows_have_the_gap_in_pp_at_each_mesh_and_no_verdict_colour_outside_the_diagnostic_column(tmp_path):
@@ -368,7 +463,7 @@ def test_the_d_rows_have_the_gap_in_pp_at_each_mesh_and_no_verdict_colour_outsid
     assert gap["above_resolution"] == {"n15": True, "n20": True, "n30": False}                 # N15 0.47, N20 0.37, N30 0.17 pp
     d_lines = [line for line in md.split("## D1-D3")[1].splitlines() if line.startswith("| D")]
     assert len(d_lines) == 6 and all(" pp |" in line and "PASS" not in line and "RED" not in line for line in d_lines)    # nodal and CCBlade rows of D1-D3, no colour
-    assert next(line for line in d_lines if line.startswith("| D1 | nodal")).endswith("| yes / yes / no | NOT RESOLVED AGAINST MESH |")     # d1 = 0.10, d2 = 0.20: DIVERGING, u = 0.2, |G| = 0.17 < 0.4
+    assert next(line for line in d_lines if line.startswith("| D1 | nodal")).endswith(f"| yes / yes / no | {NOT_SHOWN} |")     # d1 = 0.10, d2 = 0.20: DIVERGING, README 2.3-A (i)
     statement_lines = [line for line in md.split("## Rows RED")[1].split("## D1-D3")[0].splitlines() if line.startswith("| ")]
     assert statement_lines and all("PASS" not in line and " RED " not in line for line in statement_lines)    # the statement table prints no colour
     head = next(line for line in md.splitlines() if line.startswith("| id | definition | q15"))
@@ -386,7 +481,7 @@ def test_the_header_states_the_reading_the_runs_and_the_reported_gates(tmp_path)
         assert must in head
     for run in RUNS.values():
         assert run in head
-    assert head.count("/synthetic/n15-1") == 3 and head.count("/synthetic/n30-3") == 3 and head.count("/synthetic/n20-2") == 4     # N15 / N30: health new, nodal, long; N20: both health refs, nodal, long
+    assert head.count("/synthetic/n15-1") == 3 and head.count("/synthetic/n30-3") == 3 and head.count("/synthetic/n20-2") == 5     # N15 / N30: health new, nodal, long; N20: both health refs, health new, nodal, long
     line = next(l for l in head.splitlines() if "Strip identity" in l and "N15" in l)
     assert "FAILED against the pre-set 1e-9" in line and "2.000e-06" in line and "recorded, not pre-set" in line
     line = next(l for l in head.splitlines() if "omega" in l and "N15" in l)
@@ -399,12 +494,12 @@ def test_the_header_states_the_reading_the_runs_and_the_reported_gates(tmp_path)
 
 
 # ------------------------------------------------------------------------------------------------------------
-# exit 3: a run NOT HEALTHY (read FIRST, before any table), N15 and N30 alike
+# exit 3: a run NOT HEALTHY (read FIRST, before any table), N15, N20 and N30 alike (README 2.3-A iv)
 # ------------------------------------------------------------------------------------------------------------
 UNHEALTHY = [{"windows_expected": 6000, "verdict": {"healthy": False, "converged": 10}, "new": {"run": "x"}, "ref": {"run": "y"}}, {"windows_expected": 1000, "verdict": {"healthy": True}}, {"verdict": {"healthy": True}}]
 
 
-@pytest.mark.parametrize("side", ["n15", "n30"])
+@pytest.mark.parametrize("side", ["n15", "n20", "n30"])
 @pytest.mark.parametrize("health", UNHEALTHY)
 def test_a_not_healthy_run_exits_3_names_its_side_and_writes_nothing(tmp_path, side, health, capsys):
     argv, out, _ = _case(tmp_path, **{side: {"health": health}})
@@ -417,7 +512,7 @@ def test_a_not_healthy_run_exits_3_names_its_side_and_writes_nothing(tmp_path, s
     _nothing_written(out)
 
 
-@pytest.mark.parametrize("side", ["n15", "n30"])
+@pytest.mark.parametrize("side", ["n15", "n20", "n30"])
 def test_the_health_check_runs_before_any_table_is_loaded_and_an_absent_health_file_is_exit_3(tmp_path, side, capsys):
     argv, out, p = _case(tmp_path)
     for s in ("n15", "n20", "n30"):
@@ -436,7 +531,7 @@ def test_an_unhealthy_n15_refuses_the_whole_table_even_if_n30_and_the_tables_are
     _nothing_written(out)
 
 
-@pytest.mark.parametrize("side", ["n15", "n30"])
+@pytest.mark.parametrize("side", ["n15", "n20", "n30"])
 @pytest.mark.parametrize("drop", ["new", "ref"])
 def test_a_health_file_without_its_run_exits_3_before_the_tables_are_loaded(tmp_path, side, drop, capsys):
     argv, out, p = _case(tmp_path)
@@ -450,13 +545,38 @@ def test_a_health_file_without_its_run_exits_3_before_the_tables_are_loaded(tmp_
     _nothing_written(out)
 
 
-@pytest.mark.parametrize("side", ["n15", "n30"])
-@pytest.mark.parametrize("kw", [{"h_new": "/synthetic/other-9"}, {"h_ref": "/synthetic/other-9"}])
-def test_a_health_run_that_is_not_the_tables_run_exits_3(tmp_path, side, kw, capsys):
-    argv, out, _ = _case(tmp_path, **{side: kw})
+@pytest.mark.parametrize("side", ["n15", "n20", "n30"])
+def test_a_health_run_that_is_not_the_tables_run_exits_3(tmp_path, side, capsys):
+    argv, out, _ = _case(tmp_path, **{side: {"h_new": "/synthetic/other-9"}})
     assert T.main(argv) == 3
     err = capsys.readouterr().err
     assert "/synthetic/other-9" in err and side.upper() in err
+    _nothing_written(out)
+
+
+@pytest.mark.parametrize("side", ["n15", "n30"])
+def test_the_health_reference_of_n15_and_n30_must_be_the_n20_run_of_the_tables(tmp_path, side, capsys):
+    argv, out, _ = _case(tmp_path, **{side: {"h_ref": "/synthetic/other-9"}})
+    assert T.main(argv) == 3
+    err = capsys.readouterr().err
+    assert "/synthetic/other-9" in err and side.upper() in err and "ref.run" in err
+    _nothing_written(out)
+
+
+def test_the_n20_health_reference_is_recorded_and_is_not_required_to_be_the_n20_run(tmp_path):
+    argv, out, _ = _case(tmp_path, n20={"h_ref": "/synthetic/other-9"})       # the N20 run is itself the reference of the other two: its own reference is another run
+    assert T.main(argv) == 0
+    runs = json.loads((out / "mesh3_table.json").read_text())["runs"]
+    assert runs["health_n20_new"] == RUNS["n20"] and runs["health_n20_ref"] == "/synthetic/other-9" and runs["health_n15_ref"] == RUNS["n20"]
+    gates = json.loads((out / "mesh3_table.json").read_text())["gates"]
+    assert set(gates["health"]) == {"n15", "n20", "n30"}
+    line = next(x for x in (out / "mesh3_table.md").read_text().splitlines() if x.startswith("* N20: health"))
+    assert "/synthetic/other-9" in line and "N15 / N30" in line and "reference" in line
+
+
+def test_an_unhealthy_n20_refuses_the_whole_table_even_if_n15_n30_and_the_tables_are_fine(tmp_path):
+    argv, out, _ = _case(tmp_path, n20={"health": UNHEALTHY[0]})
+    assert T.main(argv) == 3
     _nothing_written(out)
 
 
@@ -589,6 +709,6 @@ def test_the_defaults_are_the_readme_paths():
     L5 = REPO / "logs/l5_twoway"
     assert vars(T.parser().parse_args([])) == {
         "n15_rebase": L5 / "t70/long/rebase/table.json", "n15_nodal": L5 / "t70/nodal/table.json", "n15_health": L5 / "t70/health.json", "n15_rigid": L5 / "t70/rigid_cone_N15_t70.json",
-        "n20_rebase": L5 / "t64/long/rebase/table.json", "n20_nodal": L5 / "t65/table.json", "n20_rigid": L5 / "t23/rigid_cone_N20_t23.json",
+        "n20_rebase": L5 / "t64/long/rebase/table.json", "n20_nodal": L5 / "t65/table.json", "n20_health": L5 / "t64/health60.json", "n20_rigid": L5 / "t23/rigid_cone_N20_t23.json",
         "n30_rebase": L5 / "t69/long/rebase/table.json", "n30_nodal": L5 / "t69/nodal/table.json", "n30_health": L5 / "t69/health.json", "n30_rigid": L5 / "t69/rigid_cone_N30_t69.json",
         "out": L5 / "t70"}
