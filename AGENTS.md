@@ -13,13 +13,15 @@ SLURM scripts. Grep and import `aeroelast`, never `fem_shell`.
 
   ```bash
   scripts/aeroenv.sh python -c "import aeroelast"     # or: source scripts/aeroenv.sh
-  scripts/check.sh quick      # ~13 s smoke gate; exit 1 only for failures outside known-red
+  scripts/check.sh quick      # smoke gate, 75-98 s on the login node (not ~13 s); exit 1 only for failures outside known-red
   scripts/check.sh full       # the real suite (~25+ min); log kept under logs/check/
   scripts/check.sh full --only <file|node id> [--only ...] [--record]   # a few tests vs the registry
   ```
 
 - `check.sh quick` is a **smoke gate**: it never says anything about physics. Escalate by what
-  changed (table in §Validation anchors).
+  changed (table in §Validation anchors). Measured 2026-12-17/18 on the login node: 75-98 s per run
+  (75 passed, 1 xfailed; one run took 140 s; `logs/check/quick-*.log`), so it does not fit a 30 s
+  synchronous call: run it in the background and read the summary line, or `scripts/check_sbatch.sh quick`.
 - `.pi/skills/fem-shell/SKILL.md` carries the same workflow in detail — bootstrap, canonical
   commands, landmark map, memory protocol, validity rules. Load it instead of re-deriving.
 - **Validation follows a strict order** set by the user for the PhD: `odd/tasks/thesis-validation-plan.md`
@@ -45,7 +47,7 @@ Measured here: 94 % of the billed tokens are accumulated conversation history, t
   at most one detail.
 - **Bound every tool output**: `--stat`, `tail`, `grep -c`, `-q`, or redirect to `logs/check/`
   and read the summary line. Never paste a log you can summarise.
-- **Price the verification before running it.** `scripts/check.sh quick` is ~13 s; the full suite
+- **Price the verification before running it.** `scripts/check.sh quick` is 75-98 s on the login node; the full suite
   is 25+ min and gets killed on a login node. State which one you are choosing and why.
 - **Do not edit `AGENTS.md` or a skill mid-session** unless asked: the prompt is the front of the
   request prefix, and Pi documents a prompt change as a checkpoint that can invalidate the
@@ -59,7 +61,7 @@ The product of this repository is numbers that survive scrutiny, not code that r
    deflection with no reference is not evidence. If the tolerance is not written down, the task
    is to find or justify it — not to pick one that passes.
 2. **Never widen a pass band to make a test green.** A moved anchor is a finding to report.
-   Three of the four documented-red tests here are accuracy questions, not bugs.
+   A documented-red test (`scripts/known-red-full.txt`) is a finding, not a bug to patch away.
 3. **Convergence, not single values.** Prefer a mesh-refinement trend or a global scalar such as
    the work done by the load (`W = ½ Σ f·u`) over one node's displacement, which moves with node
    count (`docs/origin_main_integration_2026-09-30.md` §B).
@@ -110,7 +112,11 @@ The product of this repository is numbers that survive scrutiny, not code that r
 | frames and signs | rotating frame with explicit Coriolis; `CoordinateTransforms` (Rodrigues), `InertialForcesCalculator` and the Omega providers live in `fsi/corotational.py`. Sign conventions are recorded in `odd/tasks/rated-twist-sign-convention.md`. |
 | centrifugal `K_G` | solved **statically** (`K u = f_cf` on free DOFs), then membrane stresses recovered from `u`; `assemble_geometric_stiffness` **requires `free_dofs`** (clamped-root elimination). The old local `σ = ρω²r·l_char` was 2–3 orders of magnitude too small, so rotating modes looked ≈ parked. |
 | solver naming | `LinearDynamicFSIRotorSolver` is an alias of `LinearDynamicFSIRotorCorotationalSolver` (`rotor.py`); the ~66 case YAMLs that still use the alias are correct, not stale. |
-| section rotation (twist) | one estimator, `section_contour.ring_section_rotation` (antisymmetric part of the ring's in-plane affine fit). The production BEM twist (`BEMFSIParticipant._section_rotation`) keeps **equal nodal weights** until L5 decides its definition (S8, user L31); the blade guards weight it by **skin** wall length (`ring_tributary_lengths` over `_skin_wall_edges`), because equal weights step where the ring node count changes and a skin+web fit steps where a web enters (z 9.551). Do not switch production without that decision: skin+web arc weights move rated torque −0.56 %, thrust −1.10 % (`odd/tasks/l3-closure.md` "T19 RESULT"). |
+| section rotation (twist) | one estimator, `section_contour.ring_section_rotation` (antisymmetric part of the ring's in-plane affine fit). Production (`BEMFSIParticipant._section_rotation`, `bem.twist_estimator: ring`, the default) and the blade guards both weight it by **skin** wall length (`ring_tributary_lengths`; S46 in `odd/tasks/l3-v2-closure.md`, commit 546acf7a), because equal weights step where the ring node count changes and a skin+web fit steps where a web enters (z 9.551; `odd/tasks/l3-closure.md` "T19 RESULT"). `bem.twist_estimator: box_skin` is an opt-in read (skin between the outer web junctions, T61). Measured in coupled N20 runs (`odd/tasks/l5-two-way.md` L171, L181): it turns the tip-flap row PASS through a load change, not a stiffness closure; it flips the sign of the 0.95 R twist gap (still RED), opens the 0.8 R gap and moves D1-D3 away from OpenFAST. Which estimator is production is the user's open L5 decision: do not change the default. |
+| strip integration length | the force projector integrates CCBlade's `Np`/`Tp`/`Mp` over CCBlade's own path weights, `ccblade_strip_lengths` (`solvers/bem/force_projection.py`; trapezoid on `[Rhub, r..., Rtip]`, end stations carry half weight), not the radial width `dr`; the section outputs report it as `L_applied[m]`. Pointer: `odd/tasks/l5-two-way.md` L172-L175. |
+| torque / thrust definitions | CCBlade's integral and the nodal resultant at X+U are different numbers: the offset traces to the second-order span shortening the BEM radius carries and a linear shell's node positions do not (L176). L5 judges D1-D3 in the nodal definition (user decision L169, L176); CCBlade's integral is the diagnostic. Say which one a torque, thrust or delta is. |
+| axial tip displacement | the linear shell's is outward (first-order coupling of the pre-bent axis with the flap deflection); OpenFAST / BeamDyn nonlinear is inward (second-order shortening). Not a defect (L180). |
+| CCBlade root-search failures | observed and recorded: `bem_fsi_results/bem_root_failures.csv`, and a health criterion of `tools/l5tw_t61_health.py`. Header only = "recorded, none"; no file, or the status `not observable`, = unknown, never zero (L179). |
 | hot-loop boundary | inside a converged preCICE window the loop never re-enters Python: the KSP is factorized once and reused (`solve_with_cached_ksp`, `dynamic_newmark.rs`) because `K_eff` is constant for fixed Δt. Refactorization happens only when `K_G`/`K_SP` change. |
 
 ## Where things live
@@ -118,9 +124,8 @@ The product of this repository is numbers that survive scrutiny, not code that r
 | need | path |
 |---|---|
 | YAML → solver dispatch | `src/aeroelast/solvers/fsi/runner.py` (keys on `SolverType`) |
-| production rotor solver | `src/aeroelast/solvers/fsi/rotor.py` (`:259`) |
-| inertial variant (WIP) | `src/aeroelast/solvers/fsi/rotor_inertial.py` |
-| stress-stiffened base (`_solve_via_rust`) | `src/aeroelast/solvers/fsi/stress_stiffened_dynamic.py` |
+| production rotor solver | `src/aeroelast/solvers/fsi/rotor.py` (`:266`; the inertial-frame solver was removed in a773b49d) |
+| stress-stiffened (non-rotor) FSI solver | `src/aeroelast/solvers/fsi/stress_stiffened_dynamic.py` (`StressStiffenedFSISolver`, own `_solve_via_rust`) |
 | solver ABC and re-exports | `src/aeroelast/solvers/solver.py`, `solvers/__init__.py` (aliases live here) |
 | config dataclasses, `SolverType` | `src/aeroelast/core/config.py` (loads preCICE XML via `auto_complete_from_precice()`) |
 | assembler, DOF conventions, `K_G` helpers | `src/aeroelast/core/assembler.py` |
@@ -135,11 +140,11 @@ The product of this repository is numbers that survive scrutiny, not code that r
 | closures and re-run triggers | `docs/validation_closures.md` |
 | consolidated rotor validation report | `docs/validation_corotational_rotor_solver.md` |
 | validation matrix (`tools/validation_matrix.py check`) | `odd/tasks/validation-matrix-store.md` |
-| feature/ODD documents | `odd/tasks/*.md` (up to 156 kB — read the section, not the file) |
+| feature/ODD documents | `odd/tasks/*.md` (up to 747 kB: `l5-two-way.md`; read the section, not the file; that one from the top to `## Log` plus the entries named) |
 
 `solver.py` defines the ABC; `StaticLinearSolver`, `StaticNonlinearSolver`, `DynamicNewmarkSolver`
 (aliased `LinearDynamicSolver`), and `ModalSolver` build on it; `LinearDynamicFSISolver`
-(`fsi/linear_dynamic.py`) is the preCICE base for the two rotor solvers.
+(`fsi/linear_dynamic.py`) is the preCICE base for the corotational rotor solver and `StressStiffenedFSISolver`.
 
 ### Rotor FSI hot loop
 
@@ -150,7 +155,7 @@ FSIRunner.run() → rotor.solve()
     → _aeroelast.run_rotor_fsi_solver()    # Rust owns the loop from here
       ├─ per preCICE sub-iteration: read_data → transform forces →
       │  centrifugal/coriolis/euler → Newmark step → write_data
-      └─ per converged window: calls back into Python `_step_cb` (rotor.py:2021)
+      └─ per converged window: calls back into Python `_step_cb` (rotor.py:2070)
            logging, metrics, stress recovery, checkpoints
            (it re-computes inertial forces for output — known wart)
 ```
@@ -162,7 +167,7 @@ deltas live in the documents listed here — do not duplicate numbers into this 
 
 | anchor | what it closes | where its deltas are recorded |
 |---|---|---|
-| S-0, S-1, S-3 | omega-zero consistency, sectional, Newmark transient | the `tests/test_iea15mw_s*.py` docstrings |
+| S-0, S-1, S-3 | omega-zero consistency, sectional, Newmark transient | the docstrings of `tests/test_iea15mw_s*.py` and `tests/validation/blade/v2/test_v2_iea15mw_s*.py` |
 | S-2 | static prescribed (gravity and LC sets) vs beam references | `docs/origin_main_integration_2026-09-30.md`; official blade closes at +8.1 % |
 | S-4 | rotating modal vs OpenFAST v5 MBC3 at 7.56 rpm | converged es 0.25 (0.125 within 0.35 %): 1st flap −1.4 %, 1st edge −5.6 % (rejected at 5 %), 2nd flap −1.7 %; one ElastoDyn arbiter, see `odd/tasks/validation-l3-b3-audit.md` "B3-2 RESULT" |
 | S-5, S-6 | one-way 100 s rated run; one-way dynamic (S-6 NaN open) | `docs/validation_closures.md` |
@@ -174,6 +179,18 @@ Minimum evidence by change type: docs/refactor → `check.sh quick`; element, DO
 BC → quick **plus** the matching reference test; solver formulation → the anchor number with its
 reference, never "it runs"; anything under `crates/` → `maturin develop --release`, then a
 full-suite measurement before a merge.
+
+## L5 two-way state (pointers; the numbers live in `odd/tasks/l5-two-way.md`)
+
+- Resume from the handoff entry L183 of that document (tasks T6, T68, T69) and `logs/l5_twoway/t69/README.md` §6.
+- On the corrected projector P1-P3 and R1-R3 pass; D1-D3 (nodal), E1 and W1-W3 are RED under every
+  configuration measured (production, `box_skin`, follower, both). Per-row re-diagnosis: L181 and
+  `logs/l5_twoway/t68/README.md`. Everything so far is one mesh (N20); nothing is mesh-converged.
+- T69 (N30 coupled run of the production case, job 11791945) was in flight when the session closed;
+  its mesh-dependence rule is pre-set in its README §2.
+- Pending with the user, not for an agent to decide: the production twist estimator, follower load
+  direction, what is accepted as the linear-shell formulation limit. The linear-stiffness difference
+  against SONATA/BeamDyn belongs to L3.
 
 ## Build, environment, dependencies
 
@@ -190,6 +207,7 @@ full-suite measurement before a merge.
 - **Temporary directory**: `$SCRATCH/tmp` is the only TMPDIR. The one inherited from a login shell is
   per-session and disappears mid-job (SLURM 11619021: 152 pytest setup errors). `scripts/check.sh` sets
   `TMPDIR=$SCRATCH/tmp/check-<mode>-<jobid>` and `--basetemp`; do the same in any sbatch you write.
+  Helper scratch under node-local `/tmp` is invisible to the compute nodes: use `$SCRATCH/tmp`.
 - **SLURM requests**: ask for `--ntasks=N` and nothing else (no `--nodes`, `--ntasks-per-node`,
   `--cpus-per-task` or `--mem`); the scheduler finds the resources and the job starts sooner. A
   whole node (cpu=48, mem=750G) rarely starts. Under 20 min go to `sequana_cpu_dev`. Longer jobs go
@@ -199,6 +217,22 @@ full-suite measurement before a merge.
   when `AssocMaxSubmitJobLimit` blocks. Measured: prestress/buckle diagnostics 2-4 min, blade
   modes es 0.25 about 15-18 min, the S-4 test 24-32 min. Move a pending job with
   `scontrol update JobId=<id> Partition=<p>` (not into dev if `--time` exceeds 20).
+  Coupled 60 s runs: N20 4:22-5:29 h (jobs 11786724, 11790528, T68's three runs 4:43-5:02), N30 7:56 h
+  on the old projector (T28), 8-10 h expected; the script is not restart-safe (a requeue starts at t = 0).
+  Exceptions and traps measured: an allocation split across nodes can be OOM-killed, so a coupled
+  N20/N30 run takes `--nodes=1 --ntasks=8` (the one documented exception to `--ntasks` only, L145);
+  never edit a job script while its job is pending or running (bash reads it by offset: job 11789095
+  failed 2:0 after the simulation completed, L166); `AssocMaxSubmitJobLimit` refuses a submission:
+  resubmit one job at a time when a slot frees.
+- **cargo** is on the login node only (`/prj/leahk/eduardo.donestevez/.cargo/bin`); compute nodes have
+  none (P0 jobs 11791960/11791963/11791972). Building `aeroelast-mesh` (HDF5) needs a scratch directory of
+  symlinks to `libhdf5.so*` on `LD_LIBRARY_PATH`; putting the venv `lib/` first breaks cargo-clippy itself
+  (`odd/tasks/python-rust-boundary-refactor.md`, P0 follow-up).
+- **Sibling worktrees**: `aeroelast` is an editable install of the main checkout, and
+  `PYTHONPATH=<worktree>/src` is shadowed by the tracked `src/_aeroelast/__init__.py`. To import a
+  worktree's package use `VENV_DIR=/scratch/leahk/eduardo.donestevez/venv` and a `PYTHONPATH` directory
+  holding a symlink `aeroelast -> <worktree>/src/aeroelast` (e.g. `$SCRATCH/tmp/refactor_p0/pp`); print
+  `aeroelast.__file__` to prove it.
 - OpenFAST S-4/S-5 reference decks, the v4.2→v5 conversions and the ROSCO build are recorded in
   Engram (`config/openfast-5-0-0-corriendo-iea-15-mw-deck-v4-2-v5-0-convertido`); the `/tmp`
   paths in older notes do not survive a reboot, so rebuild rather than reuse them.
@@ -219,23 +253,41 @@ full-suite measurement before a merge.
 - Store rows are re-measured per group, never by the whole suite:
   `tools/validation_matrix.py regression --group G [--scope <node>]`; `--write` only when the
   residuals are `same` (a source-digest restamp), never over a moved one.
-- The four documented-red tests: `test_corotational_is_frame_objective_tl_is_not` (deliberate —
-  the MITC4 path of `assemble_kt_corotational` now uses upstream's total-Lagrangian tangent, so
-  the asserted property no longer differs), the D-Tube and UL-elastica accuracy cases, and
-  `test_iea15mw_s2[LC1_gravity-utd]` (the disowned UTD input).
+- Registries today (re-read them; do not trust this line): `scripts/known-red-quick.txt` holds no
+  entry. `scripts/known-red-full.txt` holds 24 entries in 12 files: v2 blade S-1 sectional (4), V-02
+  natural frequencies (3), S-7 torsion (1), S-2 LC4 (1), BeamDyn p20 modal (3), rated twist (3), blade
+  twist mechanism (2), BEM load-frame guards (3), wall-flow fallback (1), deformed-geometry twist (1),
+  gmsh adapter dispatch (1), BeamDyn static reference build (1). Recorded 2026-12-07 at 7200164d and
+  partially re-derived since; the last partial stamp (2026-12-17, 66ab20bc+dirty) removed the tube
+  projection and `test_rated_twist_under_production_loads` ids. The BEM suite
+  `tests/validation/bem tests/bem` closes at 4 known-red failures: 3 in
+  `test_force_projection_load_frame.py`, 1 in `test_wall_flow_activation.py` (job 11791407, L181).
+- The older "four documented-red tests" no longer describe the tree:
+  `test_corotational_is_frame_objective_tl_is_not` was replaced by
+  `test_tangent_is_frame_objective_under_rigid_rotation`; `test_iea15mw_s2[LC1_gravity-utd]` no longer
+  exists (S-2 lives in `tests/validation/blade/v2/test_v2_iea15mw_s2_static_prescribed.py`); the D-Tube
+  and UL-elastica accuracy cases are in neither registry (their current state was not re-measured).
 - `tests/validation/benchmarks/test_ko2017_performance.py`: measured 2026-10-13 (HEAD 890d4e6,
   ~2 min) 29 passed, 2 failed — both `test_3_5_twisted_beam_tables_12_to_13` at t=0.0002667
   (MITC4 thin twisted beam, 8.5 % / 8.7 % vs a 1 % bound). The older "8 failures on coarse
   distributed meshes" figure no longer holds on this tree.
 - Removed in the 2026-09-30 merge and therefore absent: 3D solid support and its tests
   (`test_vol_mesh.py`, `test_solid_elements.py`, `test_beam_4cases_parity.py`), plus
-  `test_blade_mesh.py` and `test_rotor_inertial.py`. CalculiX helpers read
-  `tests/support/ccx_io.py`.
+  `tests/test_blade_mesh.py` and `tests/test_rotor_inertial.py` (the module of that name under
+  `tests/validation/rotor/` exists: it tests the corotational solver's calculators and Omega providers).
+  CalculiX helpers read `tests/support/ccx_io.py`.
 
 ## Adjacent workflows
 
 - **SDD**: `.github/agents/`, `.github/skills/` and `openspec/` carry the Spec-Driven
   Development flow; Engram is the active artifact store. Prefer it for substantial changes.
+- **Review**: receipt-driven development is OFF for this clone (user decision 2026-12-18). The reviewer
+  context budget does not take ranges beyond roughly one work unit: review per commit, not per range.
+- **Python/Rust boundary refactor**: plan `odd/tasks/python-rust-boundary-refactor.md`, executed on branch
+  `refactor/boundary-p2` in the worktree `/scratch/leahk/eduardo.donestevez/fem-shell-refactor` (P0 guard
+  rails and the Python-only part of P2; 14 commits ahead of main, not merged, not pushed). The VLM/SHARPy
+  backends, the article draft and the SHARPy results are deleted THERE only; on this branch they are
+  still present. Anything under `crates/` waits for a window where no job loads the installed extension.
 - **OpenFOAM + preCICE cases** live in a `simulations/` workspace outside this tree
   (`precice-config.xml`, `solid/simulation.yaml`, `fluid/`, `runAll.srm`). Pitfalls:
   `.github/instructions/openfoam-fsi.instructions.md`; SLURM lifecycle:

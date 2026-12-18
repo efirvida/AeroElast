@@ -29,10 +29,16 @@ source scripts/aeroenv.sh                           # export into the current sh
 Treat a bare `python -m pytest` or a bare `import aeroelast` failure as *your* mistake,
 not a broken tree. Do not start a diagnosis loop over it.
 
+Sibling worktrees: `aeroelast` is an editable install of the main checkout, and
+`PYTHONPATH=<worktree>/src` is shadowed by the tracked `src/_aeroelast/__init__.py`. Use
+`VENV_DIR=/scratch/leahk/eduardo.donestevez/venv` and a `PYTHONPATH` directory holding a symlink
+`aeroelast -> <worktree>/src/aeroelast`; print `aeroelast.__file__` to prove which tree you test.
+
 ## 1. Canonical commands
 
 ```bash
-scripts/check.sh quick                     # ~13 s gate: Ruff on changed files + fast subset
+scripts/check.sh quick                     # smoke gate: Ruff on changed files + fast subset; 75-98 s on the login node (not ~13 s)
+scripts/check_sbatch.sh quick              # the same on SLURM
 scripts/check.sh full                      # the documented suite (~25 min), log kept
 scripts/check.sh --list                    # the selections and the known-red registry
 scripts/check.sh quick --record            # re-derive known-red-quick.txt from a real run
@@ -46,7 +52,11 @@ cd crates/aeroelast-py && maturin develop --release   # after any crates/ change
 Rebuild rules: `pip install -e .` does **not** recompile Rust; use `maturin develop
 --release` from `crates/aeroelast-py/` (`scripts/aeroenv.sh` exports the `VIRTUAL_ENV`
 maturin requires). On the SDumont cluster the module/libstdc++ handling is in
-`.github/skills/build-aeroelast/SKILL.md`.
+`.github/skills/build-aeroelast/SKILL.md`. `cargo` exists on the login node only; compute nodes have none.
+
+`check.sh quick` measured 2026-12-17/18 on the login node: 75-98 s (75 passed, 1 xfailed; one run 140 s;
+`logs/check/quick-*.log`). It does not fit a 30 s synchronous call: run it in the background and read the
+summary line.
 
 ## 2. What "verified" means here
 
@@ -57,7 +67,7 @@ physics. Escalate by what changed:
 |---|---|
 | docs, comments, pure refactor | `check.sh quick` |
 | element / DOF / convention / BC | quick + the matching unit test + one CalculiX or beam reference |
-| solver formulation (rotor, corotational, inertial) | the relevant anchor below, with numbers, not "it runs" |
+| solver formulation (rotor, corotational) | the relevant anchor below, with numbers, not "it runs" |
 | anything touching `crates/` | `maturin develop --release` first, then a full-suite measurement before a merge |
 
 Physical anchors: **S-2** static prescribed, **S-4** rotating modal vs OpenFAST v5 MBC3,
@@ -66,11 +76,15 @@ An anchor that moves is a finding to report, never a tolerance to widen.
 
 ## 3. Known-red tests
 
-`scripts/known-red-quick.txt` lists tests that are red by documented decision. `check.sh` prints
-them as `KNOWN-RED` and exits non-zero only for anything else. The current entry is
-`test_corotational_is_frame_objective_tl_is_not` — deliberate: the MITC4 path of
-`assemble_kt_corotational` uses the upstream total-Lagrangian tangent, so the property the
-test asserts no longer differs (`docs/origin_main_integration_2026-09-30.md` §C).
+`scripts/known-red-<mode>.txt` lists tests that are red by documented decision. `check.sh` prints
+them as `KNOWN-RED` and exits non-zero only for anything else. Today `known-red-quick.txt` holds no
+entry (`test_corotational_is_frame_objective_tl_is_not` was replaced by the green
+`test_tangent_is_frame_objective_under_rigid_rotation`; the history is in
+`docs/origin_main_integration_2026-09-30.md` §C) and `known-red-full.txt` holds 24 entries in 12 files
+(blade v2 S-1 / S-2 / S-7 / V-02, BeamDyn modal and static reference, rated twist, twist mechanism,
+BEM load-frame guards, wall-flow fallback, deformed-geometry twist, gmsh adapter dispatch); the BEM suite
+`tests/validation/bem tests/bem` closes at 4 of them (3 in `test_force_projection_load_frame.py`, 1 in
+`test_wall_flow_activation.py`). Re-read the file; do not trust this paragraph for the count.
 
 Rules: never hand-edit the registry to make a run green; re-derive with `--record` and say
 which run produced it. A red test outside the registry is a regression. A registry entry
@@ -78,14 +92,14 @@ that now passes is stale — re-record.
 
 ## 4. Landmark map
 
-Read the file before the directory. Whole-doc reads of `odd/tasks/*.md` (up to 156 kB) are
-the single worst read in this repo; use the section you need.
+Read the file before the directory. Whole-doc reads of `odd/tasks/*.md` (up to 747 kB:
+`l5-two-way.md`) are the single worst read in this repo; use the section you need.
 
 | need | path |
 |---|---|
 | solver dispatch, YAML → solver | `src/aeroelast/solvers/fsi/runner.py` |
 | production rotor solver | `src/aeroelast/solvers/fsi/rotor.py` |
-| inertial variant (WIP) | `src/aeroelast/solvers/fsi/rotor_inertial.py` |
+| L5 two-way handoff | `odd/tasks/l5-two-way.md` entry L183 + `logs/l5_twoway/t69/README.md` §6 (the inertial-frame rotor solver was removed in a773b49d) |
 | config dataclasses, `SolverType` | `src/aeroelast/core/config.py` |
 | Rust per-iteration FSI loop | `crates/aeroelast-solvers/src/petsc/fsi/rotor_fsi.rs` |
 | PyO3 crate (maturin root) | `crates/aeroelast-py/Cargo.toml` |

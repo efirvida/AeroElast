@@ -22,7 +22,7 @@ src/aeroelast/
   cli/           # YAML-driven entry points (fem-shell-fsi, aeroelast, fem-shell-bem-fsi)
   core/
     config.py    # FSISimulationConfig — 30+ dataclasses, preCICE XML parsing
-    mesh/        # MeshModel, entities, 13 generators (Gmsh), I/O, quality checks
+    mesh/        # MeshModel, entities, generators (generators.py, gmsh_blade.py), I/O, quality checks
     material.py  # IsotropicMaterial, OrthotropicMaterial
     bc.py        # DirichletCondition, BodyForce
     laminate.py  # Classical Laminate Theory (CLT)
@@ -40,8 +40,7 @@ src/aeroelast/
     bem/                             # CCBlade-based BEM aero engine
   postprocess/   # StressRecovery, watchpoint plots
   constitutive/  # Composite failure criteria (Tsai-Wu, Hashin, Max Stress)
-  models/        # Domain models (Blade, NuMAD integration)
-  cfd_openfoam/  # OpenFOAM blockMeshDict generator from blade geometry
+  models/        # Domain models (blade: windIO, NuMAD integration)
 ```
 
 ### Rust workspace (`crates/`)
@@ -50,7 +49,7 @@ The hot path of FSI rotor simulations runs in Rust. `_aeroelast` is the PyO3 ext
 
 ```
 crates/
-  aeroelast-core/      # Element kernels (MITC3/4, HEXA, TETRA, ...)
+  aeroelast-core/      # Element kernels (MITC3/4, QUAD, corotational utils)
   aeroelast-mesh/      # Mesh data structures
   aeroelast-solvers/   # PETSc assembly + Newmark stepper + FSI rotor loop
     src/petsc/fsi/rotor_fsi.rs            # per-sub-iteration FSI loop
@@ -68,10 +67,11 @@ Solver (ABC)
 ├── LinearDynamicSolver (Newmark-β trapezoidal)
 ├── ModalSolver (SLEPc)
 └── LinearDynamicFSISolver (preCICE)
-    └── LinearDynamicFSIRotorCorotationalSolver  # production rotor solver (the only one)
+    ├── LinearDynamicFSIRotorCorotationalSolver  # production rotor solver (the only rotor solver; the inertial-frame one was removed in a773b49d)
+    └── StressStiffenedFSISolver                 # non-rotor, K_G updated per step (fsi/stress_stiffened_dynamic.py)
 ```
 
-The corotational solver is production. See [docs/teoria_formulacion_fsi_rotor.md](../docs/teoria_formulacion_fsi_rotor.md) for the theoretical derivation.
+The corotational solver is production. See [docs/formulations/teoria_formulacion_fsi_rotor.md](../docs/formulations/teoria_formulacion_fsi_rotor.md) for the theoretical derivation.
 
 ### Data Flow
 
@@ -91,7 +91,7 @@ Assembly pipeline: `MeshModel` → generators (Gmsh) → `MeshAssembler`
 
 ## CLI: `fem-shell-fsi`
 
-Registered via `pyproject.toml` as `fem-shell-fsi = "fem_shell.cli.run_fsi:main"`.
+Registered via `pyproject.toml` as `aeroelast-fsi = "aeroelast.cli.run_fsi:main"`; `fem-shell-fsi` is the deprecated alias of the same entry point.
 
 ```sh
 fem-shell-fsi --template > simulation.yaml  # generate template
@@ -108,24 +108,24 @@ Full reference: [docs/cli-reference.md](../docs/cli-reference.md)
 ## Build and Test
 
 ```sh
-# Editable install (also triggers Rust build via setuptools shim)
-pip install -e .
-pip install -e .[dev]   # adds pytest stack
+# Every command that imports the package needs the GCC 14 environment (else: CXXABI_1.3.15 not found)
+scripts/aeroenv.sh python -c "import aeroelast"
 
-# Full test suite (excludes two stale-import modules)
-python -m pytest tests/ -q --tb=short \
-    --ignore=tests/test_blade_mesh.py \
-    --ignore=tests/test_rotor_inertial.py
+# Editable install (build backend is maturin; there is no setup.py). It does not replace a
+# rebuild of the Rust extension: after any crates/ change run
+pip install -e .[dev]                                  # adds pytest stack
+(cd crates/aeroelast-py && maturin develop --release)
 
-# Skip slow / benchmark tests
-pytest tests/ -m "not slow and not benchmark"
+scripts/check.sh quick     # smoke gate, 75-98 s on the login node: run it in the background
+scripts/check.sh full      # the documented suite (~25+ min), log kept under logs/check/
+scripts/aeroenv.sh python -m pytest tests/ -m "not slow and not benchmark"   # skip slow / benchmark tests
 
-ruff check                               # lint (line-length=100)
+ruff check                 # lint (line-length=100)
 ```
 
-Known failures (NOT regressions):
-- `tests/test_blade_mesh.py` and `tests/test_rotor_inertial.py` — stale imports, always excluded
-- `tests/test_ko2017_performance.py` — 8 pre-existing failures with tight tolerances on coarse meshes
+Known failures (NOT regressions) are the registry `scripts/known-red-full.txt` (24 entries today;
+`known-red-quick.txt` is empty); `check.sh` prints them as `KNOWN-RED`. Never hand-edit the registry:
+re-derive it with `--record`. Details: `AGENTS.md` §Suite state.
 
 For HPC system-level installs (PETSc, SLEPc, preCICE, OpenFOAM) use `Makefile.fedora`, `Makefile.sdumont`, or `Makefile.wsl`. **Never run `make all` casually** — compiles from source, takes hours.
 
@@ -146,8 +146,7 @@ For HPC system-level installs (PETSc, SLEPc, preCICE, OpenFOAM) use `Makefile.fe
 | `SHELL` | 6 | MITC3, MITC4, MITC3Composite, MITC4Composite | 3D surface |
 
 ### Naming
-- Element files: UPPERCASE (`MITC3.py`, `QUAD.py`)
-- Element classes: UPPERCASE + node count (`QUAD4`, `QUAD8`, `MITC3`)
+- Element kernels live in Rust (`crates/aeroelast-core/src/elements/`, lowercase files: `mitc3.rs`, `mitc4.rs`, `quad.rs`); `aeroelast.elements` re-exports only `ElementFamily`
 - Core/solver files: lowercase snake_case
 - `@cached_property` for expensive element computations (K, M)
 - `@dataclass` for data-oriented types (materials, plies, configs)
@@ -203,7 +202,7 @@ not configured in `coupling.write_data`.
 
 ## Simulations Workspace
 
-The `simulations/` folder contains OpenFOAM + preCICE FSI cases. Each case has:
+The `simulations/` workspace (outside this tree: `/scratch/leahk/eduardo.donestevez/simulations`) contains OpenFOAM + preCICE FSI cases. Each case has:
 - `precice-config.xml` — coupling scheme, data mappings, convergence
 - `solid/solid.py` — legacy Python script (being replaced by `simulation.yaml`)
 - `solid/simulation.yaml` — YAML config for `fem-shell-fsi` (new approach)
@@ -229,5 +228,6 @@ This project uses SDD for substantial changes. The `.github/agents/`, `.github/s
 
 ### Documentation Index
 Key docs under `docs/` for context before touching solvers:
-- [teoria_formulacion_fsi_rotor.md](../docs/teoria_formulacion_fsi_rotor.md) — full theoretical derivation of the corotational FSI rotor
-- [improvement_plan_mitc4_vs_s4r.md](../docs/improvement_plan_mitc4_vs_s4r.md) — MITC4 vs S4R composite shell roadmap
+- [teoria_formulacion_fsi_rotor.md](../docs/formulations/teoria_formulacion_fsi_rotor.md) — full theoretical derivation of the corotational FSI rotor
+- [shell-elements.md](../docs/formulations/shell-elements.md) — shell element formulations (MITC4+/D)
+- [validation_closures.md](../docs/validation_closures.md) — validation closures and re-run triggers
