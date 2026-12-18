@@ -1,0 +1,5691 @@
+{
+ "rows": {
+  "production": [
+   {
+    "id": "P1",
+    "definition": "T64 table definition",
+    "kind": "rep",
+    "channel": "power",
+    "unit": "MW",
+    "stored": 15.234837947103273,
+    "q0": 15.254792300064402,
+    "gap_q0": -0.019954352961129018,
+    "verdict_q0": "PASS",
+    "u_ref": 0.00017147689814045464,
+    "leakage_per_rev": [
+     7.3014747030697436e-06,
+     6.993394082499549e-06,
+     -1.3330978985592878e-05,
+     7.168803598744944e-06,
+     7.642693152121183e-06
+    ],
+    "leakage_all_windows_per_rev": [
+     7.3014747030697436e-06,
+     6.993394082499549e-06,
+     -1.3330978985592878e-05,
+     7.168803598744944e-06,
+     7.642693152121183e-06
+    ],
+    "n_windows_rev0": 794,
+    "rev_means": [
+     15.234837947103273,
+     15.234837531486145,
+     15.234818902900379,
+     15.234946095717882,
+     15.234750264483628
+    ],
+    "drift_last_prev": 4.1561712826876374e-07,
+    "slope_per_rev": 6.680100753811195e-06,
+    "slope_se": 2.5364528442091822e-05,
+    "slope_significant": false,
+    "window_means": {
+     "1": 15.234837947103273,
+     "2": 15.234837739294711,
+     "3": 15.234831465770684
+    },
+    "harmonic_amp": {
+     "1": 0.17527304234354638,
+     "2": 0.006642921699365837,
+     "3": 0.00015717140347537814
+    },
+    "resid_rms_after_1_2_3P": 0.0005384532372065957,
+    "leak_bound": {
+     "1": 7.708619614521892e-05,
+     "2": 2.921596322060358e-06,
+     "3": 6.912480440674782e-08,
+     "sum": 8.007691727168603e-05
+    },
+    "u_a": 2.5364528442091822e-05,
+    "u_b": 1.3330978985592878e-05,
+    "u_c": 6.481332588847977e-06,
+    "value": 15.234837947103273,
+    "u_d": 0.00017364570347449244,
+    "u_d_bound": 0.00017364570347449244,
+    "u_d_how": "res_force_max x kappa x |value| (Cauchy-Schwarz bound)",
+    "u_e": 3.211369084322221e-05,
+    "pair": {
+     "a_10s_run": 15.012092392947103,
+     "b_60s_run_same_window": 15.012046977329975
+    },
+    "u_e_how": "stored identical-configuration pair 11789731 / 11790528 on the revolution ending at 10 s: |a - b| / sqrt(2) (start-up transient only; one pair)",
+    "u_W": 2.5364528442091822e-05,
+    "u_row": 0.00017840257503134617,
+    "missing": [],
+    "complete": true,
+    "u_comb_with_ref": 0.0002474506119889117,
+    "resolution_with_ref": {
+     "ratio": -80.63973978784573,
+     "resolved": true
+    },
+    "resolution": {
+     "ratio": -111.8501398178975,
+     "resolved": true
+    }
+   },
+   {
+    "id": "P2",
+    "definition": "T64 table definition",
+    "kind": "rep",
+    "channel": "torque",
+    "unit": "MN m",
+    "stored": 19.243648879093197,
+    "q0": 19.268854103417354,
+    "gap_q0": -0.02520522432415717,
+    "verdict_q0": "PASS",
+    "u_ref": 0.00021634615330867746,
+    "leakage_per_rev": [
+     9.2293043074676e-06,
+     8.830747358246072e-06,
+     -1.6834840586454902e-05,
+     9.052022949873617e-06,
+     9.655765428107088e-06
+    ],
+    "leakage_all_windows_per_rev": [
+     9.2293043074676e-06,
+     8.830747358246072e-06,
+     -1.6834840586454902e-05,
+     9.052022949873617e-06,
+     9.655765428107088e-06
+    ],
+    "n_windows_rev0": 794,
+    "rev_means": [
+     19.243648879093197,
+     19.243648337531486,
+     19.243625157629253,
+     19.24378565491184,
+     19.243538173803525
+    ],
+    "drift_last_prev": 5.415617110315907e-07,
+    "slope_per_rev": 8.409319896812973e-06,
+    "slope_se": 3.2051243783460414e-05,
+    "slope_significant": false,
+    "window_means": {
+     "1": 19.243648879093197,
+     "2": 19.24364860831234,
+     "3": 19.24364079798404
+    },
+    "harmonic_amp": {
+     "1": 0.22139346008747599,
+     "2": 0.008390894029954717,
+     "3": 0.00019844062033230224
+    },
+    "resid_rms_after_1_2_3P": 0.0006802501521924572,
+    "leak_bound": {
+     "1": 9.737024850701612e-05,
+     "2": 3.6903649096231566e-06,
+     "3": 8.727522159572098e-08,
+     "sum": 0.000101147888638235
+    },
+    "u_a": 3.2051243783460414e-05,
+    "u_b": 1.6834840586454902e-05,
+    "u_c": 8.081109157842548e-06,
+    "value": 19.243648879093197,
+    "u_d": 0.000219337872751159,
+    "u_d_bound": 0.000219337872751159,
+    "u_d_how": "res_force_max x kappa x |value| (Cauchy-Schwarz bound)",
+    "u_e": 4.0671998358159304e-05,
+    "pair": {
+     "a_10s_run": 18.962291423173802,
+     "b_60s_run_same_window": 18.962233904282115
+    },
+    "u_e_how": "stored identical-configuration pair 11789731 / 11790528 on the revolution ending at 10 s: |a - b| / sqrt(2) (start-up transient only; one pair)",
+    "u_W": 3.2051243783460414e-05,
+    "u_row": 0.0002253676908998194,
+    "missing": [],
+    "complete": true,
+    "u_comb_with_ref": 0.00031240399189667585,
+    "resolution_with_ref": {
+     "ratio": -80.68150528785023,
+     "resolved": true
+    },
+    "resolution": {
+     "ratio": -111.84045159055836,
+     "resolved": true
+    }
+   },
+   {
+    "id": "P3",
+    "definition": "T64 table definition",
+    "kind": "rep",
+    "channel": "thrust",
+    "unit": "MN",
+    "stored": 2.223212955919396,
+    "q0": 2.1814553488058337,
+    "gap_q0": 0.041757607113562134,
+    "verdict_q0": "PASS",
+    "u_ref": 1.719854452497671e-05,
+    "leakage_per_rev": [
+     3.0841379672352787e-06,
+     3.054018189896368e-06,
+     -5.725800921840829e-06,
+     3.077441252496982e-06,
+     3.074655202439658e-06
+    ],
+    "leakage_all_windows_per_rev": [
+     3.0841379672352787e-06,
+     3.054018189896368e-06,
+     -5.725800921840829e-06,
+     3.077441252496982e-06,
+     3.074655202439658e-06
+    ],
+    "n_windows_rev0": 794,
+    "rev_means": [
+     2.223212955919396,
+     2.223212942065491,
+     2.2232042774274907,
+     2.223219841309824,
+     2.223212682619647
+    ],
+    "drift_last_prev": 1.385390469010872e-08,
+    "slope_per_rev": -6.352644837625623e-07,
+    "slope_se": 1.982411039257993e-06,
+    "slope_significant": false,
+    "window_means": {
+     "1": 2.223212955919396,
+     "2": 2.2232129489924435,
+     "3": 2.223210060898782
+    },
+    "harmonic_amp": {
+     "1": 0.02185509655576422,
+     "2": 0.0003928711236917836,
+     "3": 7.0942426219479045e-06
+    },
+    "resid_rms_after_1_2_3P": 1.198577636994272e-05,
+    "leak_bound": {
+     "1": 9.612010137692298e-06,
+     "2": 1.7278704792368846e-07,
+     "3": 3.120084969738055e-09,
+     "sum": 9.787917270585725e-06
+    },
+    "u_a": 1.982411039257993e-06,
+    "u_b": 5.725800921840829e-06,
+    "u_c": 2.8950206139022328e-06,
+    "value": 2.223212955919396,
+    "u_d": 2.7752390793455756e-06,
+    "u_d_bound": 2.7752390793455756e-06,
+    "u_d_how": "res_force_max x kappa x |value| (Cauchy-Schwarz bound)",
+    "u_e": 2.200580423371229e-06,
+    "pair": {
+     "a_10s_run": 2.2081490554156167,
+     "b_60s_run_same_window": 2.208145943324937
+    },
+    "u_e_how": "stored identical-configuration pair 11789731 / 11790528 on the revolution ending at 10 s: |a - b| / sqrt(2) (start-up transient only; one pair)",
+    "u_W": 5.725800921840829e-06,
+    "u_row": 6.732703940008417e-06,
+    "missing": [],
+    "complete": true,
+    "u_comb_with_ref": 1.8469413529438644e-05,
+    "resolution_with_ref": {
+     "ratio": 2260.905959304237,
+     "resolved": true
+    },
+    "resolution": {
+     "ratio": 6202.204565304252,
+     "resolved": true
+    }
+   },
+   {
+    "id": "D1",
+    "definition": "nodal at X+U (reported)",
+    "kind": "dnodal",
+    "channel": "power",
+    "unit": "%",
+    "stored": -4.3363038650054495,
+    "q0": -3.961826764454784,
+    "gap_q0": -0.3744771005506653,
+    "verdict_q0": "RED",
+    "u_ref": 0.0010813161493898882,
+    "leakage_per_rev": [
+     -7.06725478138992e-08,
+     -6.593897445839048e-07,
+     1.1459153803627942e-06,
+     -1.3824583717791938e-06,
+     -6.69315907675383e-06
+    ],
+    "leakage_all_windows_per_rev": [
+     -7.06725478138992e-08,
+     -6.593897445839048e-07,
+     1.1459153803627942e-06,
+     -1.3824583717791938e-06,
+     -6.69315907675383e-06
+    ],
+    "n_windows_rev0": 794,
+    "rev_means": [
+     -4.336303865005449,
+     -4.336345397511335,
+     -4.336071572293158,
+     -4.335955055607357,
+     -4.3375492036685275
+    ],
+    "drift_last_prev": 4.153250588601054e-05,
+    "slope_per_rev": 0.0002100335422181731,
+    "slope_se": 0.00019895211767384776,
+    "slope_significant": false,
+    "window_means": {
+     "1": -4.336303865005449,
+     "2": -4.3363246312583925,
+     "3": -4.336240349125073
+    },
+    "harmonic_amp": {
+     "1": 0.0004913623372030467,
+     "2": 0.0005512132513626602,
+     "3": 0.0015180399704753527
+    },
+    "resid_rms_after_1_2_3P": 0.0072148586842027485,
+    "leak_bound": {
+     "1": 2.1610427363818686e-07,
+     "2": 2.4242685383538656e-07,
+     "3": 6.676419101721173e-07,
+     "sum": 1.1261730376456907e-06
+    },
+    "u_a": 0.00019895211767384776,
+    "u_b": 6.69315907675383e-06,
+    "u_c": 6.351588037567524e-05,
+    "value": -4.336303865005449,
+    "u_d": 0.0010903686583348077,
+    "u_d_bound": 0.0010903686583348077,
+    "u_d_how": "res_force_max x kappa, propagated into D = 100 (flex / rigid - 1) (bound)",
+    "u_e": 5.58102935238137e-05,
+    "pair": {
+     "a_10s_run": -13.491021022977245,
+     "b_60s_run_same_window": -13.491099950651266
+    },
+    "u_e_how": "stored identical-configuration pair 11789731 / 11790528 on the revolution ending at 10 s: |a - b| / sqrt(2) (start-up transient only; one pair)",
+    "u_W": 0.00019895211767384776,
+    "u_row": 0.001109774997496777,
+    "missing": [],
+    "complete": true,
+    "u_comb_with_ref": 0.0015494660886900193,
+    "resolution_with_ref": {
+     "ratio": -241.68137869171647,
+     "resolved": true
+    },
+    "resolution": {
+     "ratio": -337.4351570321378,
+     "resolved": true
+    },
+    "u_row_over_0p2pp": 0.005548874987483885
+   },
+   {
+    "id": "D1",
+    "definition": "CCBlade integral (diagnostic)",
+    "kind": "dccb",
+    "channel": "power",
+    "unit": "%",
+    "stored": -3.7640941508522046,
+    "q0": -3.961826764454784,
+    "gap_q0": 0.19773261360257965,
+    "verdict_q0": "PASS",
+    "u_ref": 0.0010813161493898882,
+    "leakage_per_rev": [
+     4.612218617205954e-05,
+     4.417609277052037e-05,
+     -8.420954939625247e-05,
+     4.5284125143485454e-05,
+     4.827760564785066e-05
+    ],
+    "leakage_all_windows_per_rev": [
+     4.612218617205954e-05,
+     4.417609277052037e-05,
+     -8.420954939625247e-05,
+     4.5284125143485454e-05,
+     4.827760564785066e-05
+    ],
+    "n_windows_rev0": 794,
+    "rev_means": [
+     -3.764094150852207,
+     -3.7640967762356206,
+     -3.7642144498749643,
+     -3.763410994265349,
+     -3.76464802719525
+    ],
+    "drift_last_prev": 2.6253834133349585e-06,
+    "slope_per_rev": 4.2197071581796015e-05,
+    "slope_se": 0.00016022345492357646,
+    "slope_significant": false,
+    "window_means": {
+     "1": -3.764094150852207,
+     "2": -3.764095463543914,
+     "3": -3.7641350923387575
+    },
+    "harmonic_amp": {
+     "1": 1.107170293470327,
+     "2": 0.04196221774350995,
+     "3": 0.0009928252889563492
+    },
+    "resid_rms_after_1_2_3P": 0.0034013184268779214,
+    "leak_bound": {
+     "1": 0.00048694052015897893,
+     "2": 1.845523198574479e-05,
+     "3": 4.3664974920155665e-07,
+     "sum": 0.0005058324018939253
+    },
+    "u_a": 0.00016022345492357646,
+    "u_b": 8.420954939625247e-05,
+    "u_c": 4.09414865503166e-05,
+    "value": -3.764094150852207,
+    "u_d": 0.0010968906678694068,
+    "u_d_bound": 0.0010968906678694068,
+    "u_d_how": "res_force_max x kappa, propagated into D = 100 (flex / rigid - 1) (bound)",
+    "u_e": 0.0002028567772890481,
+    "pair": {
+     "a_10s_run": -5.171140307333666,
+     "b_60s_run_same_window": -5.171427190139328
+    },
+    "u_e_how": "stored identical-configuration pair 11789731 / 11790528 on the revolution ending at 10 s: |a - b| / sqrt(2) (start-up transient only; one pair)",
+    "u_W": 0.00016022345492357646,
+    "u_row": 0.0011269390244634974,
+    "missing": [],
+    "complete": true,
+    "u_comb_with_ref": 0.0015618054231529978,
+    "resolution_with_ref": {
+     "ratio": 126.60515239049042,
+     "resolved": true
+    },
+    "resolution": {
+     "ratio": 175.45990449369197,
+     "resolved": true
+    },
+    "u_row_over_0p2pp": 0.005634695122317486
+   },
+   {
+    "id": "D2",
+    "definition": "nodal at X+U (reported)",
+    "kind": "dnodal",
+    "channel": "torque",
+    "unit": "%",
+    "stored": -4.33553850984319,
+    "q0": -3.961818721508695,
+    "gap_q0": -0.3737197883344945,
+    "verdict_q0": "RED",
+    "u_ref": 0.001067433137042606,
+    "leakage_per_rev": [
+     0.000789329035105979,
+     0.0007860646889668033,
+     -0.0014695983472909901,
+     0.0007883259068943715,
+     0.0007902995395481227
+    ],
+    "leakage_all_windows_per_rev": [
+     0.000789329035105979,
+     0.0007860646889668033,
+     -0.0014695983472909901,
+     0.0007883259068943715,
+     0.0007902995395481227
+    ],
+    "n_windows_rev0": 794,
+    "rev_means": [
+     -4.335538509843191,
+     -4.335548581861567,
+     -4.337786717700015,
+     -4.334887683605044,
+     -4.3361212696457
+    ],
+    "drift_last_prev": 1.0072018375772984e-05,
+    "slope_per_rev": 5.0462134849917906e-05,
+    "slope_se": 0.0004013665216074066,
+    "slope_significant": false,
+    "window_means": {
+     "1": -4.335538509843191,
+     "2": -4.335543545852379,
+     "3": -4.336290641726036
+    },
+    "harmonic_amp": {
+     "1": 2.8505392689004525,
+     "2": 0.03658313942494591,
+     "3": 0.0011617863224634528
+    },
+    "resid_rms_after_1_2_3P": 0.003768395637258642,
+    "leak_bound": {
+     "1": 0.0012536852573792276,
+     "2": 1.6089481470712892e-05,
+     "3": 5.109596944924005e-07,
+     "sum": 0.001270285698544433
+    },
+    "u_a": 0.0004013665216074066,
+    "u_b": 0.0014695983472909901,
+    "u_c": 0.0007521318828445089,
+    "value": -4.335538509843191,
+    "u_d": 0.0010903773818037425,
+    "u_d_bound": 0.0010903773818037425,
+    "u_d_how": "res_force_max x kappa, propagated into D = 100 (flex / rigid - 1) (bound)",
+    "u_e": 0.0001840226653634921,
+    "pair": {
+     "a_10s_run": -5.764810167358617,
+     "b_60s_run_same_window": -5.7650704147077585
+    },
+    "u_e_how": "stored identical-configuration pair 11789731 / 11790528 on the revolution ending at 10 s: |a - b| / sqrt(2) (start-up transient only; one pair)",
+    "u_W": 0.0014695983472909901,
+    "u_row": 0.0018391591770363647,
+    "missing": [],
+    "complete": true,
+    "u_comb_with_ref": 0.002126480656045029,
+    "resolution_with_ref": {
+     "ratio": -175.74567973242867,
+     "resolved": true
+    },
+    "resolution": {
+     "ratio": -203.2014373746102,
+     "resolved": true
+    },
+    "u_row_over_0p2pp": 0.009195795885181823
+   },
+   {
+    "id": "D2",
+    "definition": "CCBlade integral (diagnostic)",
+    "kind": "dccb",
+    "channel": "torque",
+    "unit": "%",
+    "stored": -3.7640944572467685,
+    "q0": -3.961818721508695,
+    "gap_q0": 0.19772426426192657,
+    "verdict_q0": "PASS",
+    "u_ref": 0.001067433137042606,
+    "leakage_per_rev": [
+     4.615499188309613e-05,
+     4.416184134647949e-05,
+     -8.418965335366124e-05,
+     4.526842237861928e-05,
+     4.82876888789896e-05
+    ],
+    "leakage_all_windows_per_rev": [
+     4.615499188309613e-05,
+     4.416184134647949e-05,
+     -8.418965335366124e-05,
+     4.526842237861928e-05,
+     4.82876888789896e-05
+    ],
+    "n_windows_rev0": 794,
+    "rev_means": [
+     -3.7640944572467734,
+     -3.764097165552364,
+     -3.7642130863372176,
+     -3.763410452625517,
+     -3.7646480852965754
+    ],
+    "drift_last_prev": 2.7083055904597586e-06,
+    "slope_per_rev": 4.205431727601733e-05,
+    "slope_se": 0.00016028563442519372,
+    "slope_significant": false,
+    "window_means": {
+     "1": -3.7640944572467734,
+     "2": -3.7640958113995686,
+     "3": -3.764134870209126
+    },
+    "harmonic_amp": {
+     "1": 1.107170487604824,
+     "2": 0.04196217101857738,
+     "3": 0.0009923852235152212
+    },
+    "resid_rms_after_1_2_3P": 0.0034018750707387182,
+    "leak_bound": {
+     "1": 0.0004869406055405626,
+     "2": 1.8455211435842608e-05,
+     "3": 4.3645620612138107e-07,
+     "sum": 0.0005058322731825266
+    },
+    "u_a": 0.00016028563442519372,
+    "u_b": 8.418965335366124e-05,
+    "u_c": 4.041296235257619e-05,
+    "value": -3.7640944572467734,
+    "u_d": 0.001096890664377141,
+    "u_d_bound": 0.001096890664377141,
+    "u_d_how": "res_force_max x kappa, propagated into D = 100 (flex / rigid - 1) (bound)",
+    "u_e": 0.00020339731912934292,
+    "pair": {
+     "a_10s_run": -5.171139956867436,
+     "b_60s_run_same_window": -5.171427604114699
+    },
+    "u_e_how": "stored identical-configuration pair 11789731 / 11790528 on the revolution ending at 10 s: |a - b| / sqrt(2) (start-up transient only; one pair)",
+    "u_W": 0.00016028563442519372,
+    "u_row": 0.0011270452890766265,
+    "missing": [],
+    "complete": true,
+    "u_comb_with_ref": 0.0015523029941626847,
+    "resolution_with_ref": {
+     "ratio": 127.37478765772751,
+     "resolved": true
+    },
+    "resolution": {
+     "ratio": 175.43595291003743,
+     "resolved": true
+    },
+    "u_row_over_0p2pp": 0.005635226445383132
+   },
+   {
+    "id": "D3",
+    "definition": "nodal at X+U (reported)",
+    "kind": "dnodal",
+    "channel": "thrust",
+    "unit": "%",
+    "stored": -11.159444800648023,
+    "q0": -12.171476522026612,
+    "gap_q0": 1.0120317213785892,
+    "verdict_q0": "RED",
+    "u_ref": 0.0005236401422177295,
+    "leakage_per_rev": [
+     5.390857886666822e-05,
+     5.458222531551371e-05,
+     -0.00010142266239121511,
+     5.389898809582405e-05,
+     5.565482833347346e-05
+    ],
+    "leakage_all_windows_per_rev": [
+     5.390857886666822e-05,
+     5.458222531551371e-05,
+     -0.00010142266239121511,
+     5.389898809582405e-05,
+     5.565482833347346e-05
+    ],
+    "n_windows_rev0": 794,
+    "rev_means": [
+     -11.159444800648023,
+     -11.159441597602406,
+     -11.15959253863136,
+     -11.159160594865819,
+     -11.15945079687086
+    ],
+    "drift_last_prev": -3.203045617183875e-06,
+    "slope_per_rev": -2.6901029090878007e-05,
+    "slope_se": 5.532787663636359e-05,
+    "slope_significant": false,
+    "window_means": {
+     "1": -11.159444800648023,
+     "2": -11.159443199125212,
+     "3": -11.159492937146371
+    },
+    "harmonic_amp": {
+     "1": 0.6964029196045868,
+     "2": 0.030518651459229225,
+     "3": 0.001958104544223704
+    },
+    "resid_rms_after_1_2_3P": 0.0011296067905448212,
+    "leak_bound": {
+     "1": 0.0003062824227785131,
+     "2": 1.3422283731876291e-05,
+     "3": 8.611846088695874e-07,
+     "sum": 0.000320565891119259
+    },
+    "u_a": 5.532787663636359e-05,
+    "u_b": 0.00010142266239121511,
+    "u_c": 4.8136498348227974e-05,
+    "value": -11.159444800648023,
+    "u_d": 0.00011089975882136699,
+    "u_d_bound": 0.00011089975882136699,
+    "u_d_how": "res_force_max x kappa, propagated into D = 100 (flex / rigid - 1) (bound)",
+    "u_e": 8.990882860099495e-05,
+    "pair": {
+     "a_10s_run": -11.787162318230788,
+     "b_60s_run_same_window": -11.787289468515572
+    },
+    "u_e_how": "stored identical-configuration pair 11789731 / 11790528 on the revolution ending at 10 s: |a - b| / sqrt(2) (start-up transient only; one pair)",
+    "u_W": 0.00010142266239121511,
+    "u_row": 0.00017512541338584432,
+    "missing": [],
+    "complete": true,
+    "u_comb_with_ref": 0.0005521484482957159,
+    "resolution_with_ref": {
+     "ratio": 1832.897881905433,
+     "resolved": true
+    },
+    "resolution": {
+     "ratio": 5778.896973386922,
+     "resolved": true
+    },
+    "u_row_over_0p2pp": 0.0008756270669292215
+   },
+   {
+    "id": "D3",
+    "definition": "CCBlade integral (diagnostic)",
+    "kind": "dccb",
+    "channel": "thrust",
+    "unit": "%",
+    "stored": -10.677100467219715,
+    "q0": -12.171476522026612,
+    "gap_q0": 1.4943760548068976,
+    "verdict_q0": "RED",
+    "u_ref": 0.0005236401422177295,
+    "leakage_per_rev": [
+     0.00012391262160882377,
+     0.00012270248749324253,
+     -0.00023004775100154973,
+     0.00012364356507355012,
+     0.0001235316288781263
+    ],
+    "leakage_all_windows_per_rev": [
+     0.00012391262160882377,
+     0.00012270248749324253,
+     -0.00023004775100154973,
+     0.00012364356507355012,
+     0.0001235316288781263
+    ],
+    "n_windows_rev0": 794,
+    "rev_means": [
+     -10.677100467219722,
+     -10.677101023833472,
+     -10.67744914639526,
+     -10.676823830185999,
+     -10.67711144769097
+    ],
+    "drift_last_prev": 5.566137506463065e-07,
+    "slope_per_rev": -2.5523270496613487e-05,
+    "slope_se": 7.964810641168297e-05,
+    "slope_significant": false,
+    "window_means": {
+     "1": -10.677100467219722,
+     "2": -10.677100745526598,
+     "3": -10.677216781599192
+    },
+    "harmonic_amp": {
+     "1": 0.8780807923649573,
+     "2": 0.01578453733701769,
+     "3": 0.0002850281702855895
+    },
+    "resid_rms_after_1_2_3P": 0.00048155724158786015,
+    "leak_bound": {
+     "1": 0.0003861855039802511,
+     "2": 6.942133042702839e-06,
+     "3": 1.2535687845079978e-07,
+     "sum": 0.0003932529939014047
+    },
+    "u_a": 7.964810641168297e-05,
+    "u_b": 0.00023004775100154973,
+    "u_c": 0.00011631437947023926,
+    "value": -10.677100467219722,
+    "u_d": 0.00011150186976187178,
+    "u_d_bound": 0.00011150186976187178,
+    "u_d_how": "res_force_max x kappa, propagated into D = 100 (flex / rigid - 1) (bound)",
+    "u_e": 8.841358339564033e-05,
+    "pair": {
+     "a_10s_run": -11.282328710284881,
+     "b_60s_run_same_window": -11.282453745973617
+    },
+    "u_e_how": "stored identical-configuration pair 11789731 / 11790528 on the revolution ending at 10 s: |a - b| / sqrt(2) (start-up transient only; one pair)",
+    "u_W": 0.00023004775100154973,
+    "u_row": 0.0002705024887688139,
+    "missing": [],
+    "complete": true,
+    "u_comb_with_ref": 0.0005893815359950855,
+    "resolution_with_ref": {
+     "ratio": 2535.498592238489,
+     "resolved": true
+    },
+    "resolution": {
+     "ratio": 5524.444753201781,
+     "resolved": true
+    },
+    "u_row_over_0p2pp": 0.0013525124438440693
+   },
+   {
+    "id": "F1",
+    "definition": "T64 table definition",
+    "kind": "snap",
+    "channel": "flap",
+    "unit": "m",
+    "stored": 14.119510077310043,
+    "q0": 14.999205182911462,
+    "gap_q0": -0.8796951056014191,
+    "verdict_q0": "RED",
+    "u_ref": 0.0005206194754237004,
+    "proxy": {
+     "series": "bem_report Tip Disp Y scaled by row / proxy = 1.006781",
+     "scale": 1.006781177769986
+    },
+    "sampling_leak_per_group": [
+     0.0009583400260506636,
+     0.0009996840768113913,
+     0.0010250324201805938,
+     0.0010467511160499043,
+     0.0010528955383293237
+    ],
+    "leakage_per_rev": null,
+    "rev_means": [
+     14.119510077310025,
+     14.119557505707876,
+     14.119585050879486,
+     14.119743073016044,
+     14.119603475133383
+    ],
+    "drift_last_prev": -4.742839785087938e-05,
+    "slope_per_rev": -3.7236295489514646e-05,
+    "slope_se": 2.3616198455718868e-05,
+    "slope_significant": false,
+    "window_means": {
+     "1": 14.119510077310025,
+     "2": 14.11953379150895,
+     "3": 14.119550877965795
+    },
+    "harmonic_amp": {
+     "1": 0.1301130441492785,
+     "2": 0.0030490670567000647,
+     "3": 2.2853577968856188e-05
+    },
+    "resid_rms_after_1_2_3P": 0.00010613852412625209,
+    "leak_bound": {
+     "1": 5.722454239530758e-05,
+     "2": 1.3409977569690036e-06,
+     "3": 1.0051122991588115e-08,
+     "sum": 5.8575591275268175e-05
+    },
+    "u_a": 4.742839785087938e-05,
+    "u_b": 0.0010528955383293237,
+    "u_c": 4.080065576950176e-05,
+    "value": 14.119510077310025,
+    "u_d": 1.4108338410307636e-05,
+    "u_d_bound": 0.001298831061179379,
+    "u_d_how": "res_disp_max x |value| (shape-preserving estimate); bound res_disp_max x ||U||_2",
+    "u_e": 0.00011884264007860223,
+    "pair": {
+     "a_10s_run": 14.078341857169756,
+     "b_60s_run_same_window": 14.078173788296368
+    },
+    "u_e_how": "stored identical-configuration pair 11789731 / 11790528 on the revolution ending at 10 s: |a - b| / sqrt(2) (start-up transient only; one pair)",
+    "u_W": 0.0010528955383293237,
+    "u_row": 0.0010596752488132148,
+    "missing": [],
+    "complete": true,
+    "u_comb_with_ref": 0.0011806592527642333,
+    "resolution_with_ref": {
+     "ratio": -745.0880544423142,
+     "resolved": true
+    },
+    "resolution": {
+     "ratio": -830.1553769295217,
+     "resolved": true
+    }
+   },
+   {
+    "id": "E1",
+    "definition": "T64 table definition",
+    "kind": "snap",
+    "channel": "edge",
+    "unit": "m",
+    "stored": -1.425481806904047,
+    "q0": -1.5602187915139003,
+    "gap_q0": 0.1347369846098534,
+    "verdict_q0": "RED",
+    "u_ref": 0.00011166001857887409,
+    "proxy": {
+     "series": "bem_report Tip Disp X scaled by row / proxy = -0.996775",
+     "scale": -0.9967748284041442
+    },
+    "sampling_leak_per_group": [
+     -0.0002706043340598985,
+     -0.00027459997446843687,
+     -0.00027196754704839066,
+     -0.0002525790374710013,
+     -0.0004008445428516083
+    ],
+    "leakage_per_rev": null,
+    "rev_means": [
+     -1.4254818069040454,
+     -1.4254856091924228,
+     -1.4254847634642946,
+     -1.425475738272871,
+     -1.4255767882991015
+    ],
+    "drift_last_prev": 3.802288377485752e-06,
+    "slope_per_rev": 1.80091870562115e-05,
+    "slope_se": 1.1557930415005495e-05,
+    "slope_significant": false,
+    "window_means": {
+     "1": -1.4254818069040454,
+     "2": -1.425483708048234,
+     "3": -1.4254840598535876
+    },
+    "harmonic_amp": {
+     "1": 0.030076048352828205,
+     "2": 0.0006420556425412765,
+     "3": 2.567534966064588e-05
+    },
+    "resid_rms_after_1_2_3P": 0.0002896463743884608,
+    "leak_bound": {
+     "1": 1.3227636900687196e-05,
+     "2": 2.823798757082697e-07,
+     "3": 1.1292152924275692e-08,
+     "sum": 1.352130892931974e-05
+    },
+    "u_a": 1.1557930415005495e-05,
+    "u_b": 0.0004008445428516083,
+    "u_c": 2.25294954225852e-06,
+    "value": -1.4254818069040454,
+    "u_d": 1.424353934337823e-06,
+    "u_d_bound": 0.001298831061179379,
+    "u_d_how": "res_disp_max x |value| (shape-preserving estimate); bound res_disp_max x ||U||_2",
+    "u_e": 1.0046927558938101e-05,
+    "pair": {
+     "a_10s_run": -1.444391327143434,
+     "b_60s_run_same_window": -1.44437711864222
+    },
+    "u_e_how": "stored identical-configuration pair 11789731 / 11790528 on the revolution ending at 10 s: |a - b| / sqrt(2) (start-up transient only; one pair)",
+    "u_W": 0.0004008445428516083,
+    "u_row": 0.00040097296301798164,
+    "missing": [],
+    "complete": true,
+    "u_comb_with_ref": 0.00041622983653319975,
+    "resolution_with_ref": {
+     "ratio": 323.7081361876526,
+     "resolved": true
+    },
+    "resolution": {
+     "ratio": 336.0251115081071,
+     "resolved": true
+    }
+   },
+   {
+    "id": "W1",
+    "definition": "T64 table definition",
+    "kind": "twist",
+    "channel": null,
+    "unit": "deg",
+    "stored": -0.39463493589897697,
+    "q0": -0.9080926389310003,
+    "gap_q0": 0.5134577030320233,
+    "verdict_q0": "RED",
+    "u_ref": 8.27537112912946e-06,
+    "leakage_per_rev": [
+     9.192235485133704e-05,
+     9.152809288354158e-05,
+     9.229386039005805e-05,
+     9.187916034775201e-05,
+     8.992102827837245e-05
+    ],
+    "leakage_all_windows_per_rev": [
+     1.3779892076792866e-05,
+     1.372477760358537e-05,
+     -2.566636829953728e-05,
+     1.3778778846229578e-05,
+     1.3502027251477422e-05
+    ],
+    "n_windows_rev0": 794,
+    "rev_means": [
+     -0.3946349358989771,
+     -0.39463515373477476,
+     -0.39463387345124623,
+     -0.39462461471006877,
+     -0.39462508744165303
+    ],
+    "drift_last_prev": 2.1783579767786776e-07,
+    "slope_per_rev": -3.023593935343662e-06,
+    "slope_se": 9.12035957779735e-07,
+    "slope_significant": true,
+    "window_means": {
+     "1": -0.3946349358989771,
+     "2": -0.39471326703055687,
+     "3": -0.39468642574235074
+    },
+    "harmonic_amp": {
+     "1": 0.0575167878814579,
+     "2": 0.00031805790280918495,
+     "3": 1.3223235120737516e-05
+    },
+    "resid_rms_after_1_2_3P": 0.00011572743457985313,
+    "leak_bound": {
+     "1": 2.529624825923076e-05,
+     "2": 1.398837501183033e-07,
+     "3": 5.815647892261847e-09,
+     "sum": 2.5441947657241324e-05
+    },
+    "u_a": 9.12035957779735e-07,
+    "u_b": 9.229386039005805e-05,
+    "u_c": 7.833113157978966e-05,
+    "value": -0.3946349358989771,
+    "u_d": 3.943226920557252e-07,
+    "u_d_bound": null,
+    "u_d_how": "res_disp_max x |value| (shape-preserving estimate); bound NOT AVAILABLE (gradient of the ring read not stored)",
+    "u_e": 5.908729388134465e-06,
+    "pair": {
+     "a_10s_run": -0.4122188759886742,
+     "b_60s_run_same_window": -0.4122272321939113
+    },
+    "u_e_how": "stored identical-configuration pair 11789731 / 11790528 on the revolution ending at 10 s: |a - b| / sqrt(2) (start-up transient only; one pair)",
+    "u_W": 9.229386039005805e-05,
+    "u_row": 9.248364849565139e-05,
+    "missing": [],
+    "complete": true,
+    "u_comb_with_ref": 9.285314753088357e-05,
+    "resolution_with_ref": {
+     "ratio": 5529.7824218747555,
+     "resolved": true
+    },
+    "resolution": {
+     "ratio": 5551.8755086329265,
+     "resolved": true
+    }
+   },
+   {
+    "id": "W2",
+    "definition": "T64 table definition",
+    "kind": "twist",
+    "channel": null,
+    "unit": "deg",
+    "stored": -2.1862562011772346,
+    "q0": -2.407142396549959,
+    "gap_q0": 0.22088619537272436,
+    "verdict_q0": "RED",
+    "u_ref": 2.977538340642738e-05,
+    "leakage_per_rev": [
+     0.00016487589295710592,
+     0.00016417160206216863,
+     0.00016567822838942092,
+     0.0001648765756026016,
+     0.00016186496986447807
+    ],
+    "leakage_all_windows_per_rev": [
+     2.476681802798808e-05,
+     2.4633276929808545e-05,
+     -4.6084477050456485e-05,
+     2.4745461220110343e-05,
+     2.4314328134433794e-05
+    ],
+    "n_windows_rev0": 794,
+    "rev_means": [
+     -2.186256201177235,
+     -2.1862560107191724,
+     -2.186253626139538,
+     -2.1862350242341346,
+     -2.186246876247805
+    ],
+    "drift_last_prev": -1.9045806265438614e-07,
+    "slope_per_rev": -3.963634389566702e-06,
+    "slope_se": 2.335499853864274e-06,
+    "slope_significant": false,
+    "window_means": {
+     "1": -2.186256201177235,
+     "2": -2.1863964082939185,
+     "3": -2.1863480369300223
+    },
+    "harmonic_amp": {
+     "1": 0.1174551028780226,
+     "2": 0.0004108890551455022,
+     "3": 2.784410220110155e-05
+    },
+    "resid_rms_after_1_2_3P": 0.0001576965079908021,
+    "leak_bound": {
+     "1": 5.1657499508483286e-05,
+     "2": 1.807114409315641e-07,
+     "3": 1.2245981622440371e-08,
+     "sum": 5.185045693103729e-05
+    },
+    "u_a": 2.335499853864274e-06,
+    "u_b": 0.00016567822838942092,
+    "u_c": 0.00014020711668338848,
+    "value": -2.186256201177235,
+    "u_d": 2.1845263871732272e-06,
+    "u_d_bound": null,
+    "u_d_how": "res_disp_max x |value| (shape-preserving estimate); bound NOT AVAILABLE (gradient of the ring read not stored)",
+    "u_e": 1.2164509585659432e-05,
+    "pair": {
+     "a_10s_run": -2.213597789148028,
+     "b_60s_run_same_window": -2.2136149923624635
+    },
+    "u_e_how": "stored identical-configuration pair 11789731 / 11790528 on the revolution ending at 10 s: |a - b| / sqrt(2) (start-up transient only; one pair)",
+    "u_W": 0.00016567822838942092,
+    "u_row": 0.0001661385650932768,
+    "missing": [],
+    "complete": true,
+    "u_comb_with_ref": 0.00016878565184355192,
+    "resolution_with_ref": {
+     "ratio": 1308.678747038668,
+     "resolved": true
+    },
+    "resolution": {
+     "ratio": 1329.5299333343228,
+     "resolved": true
+    }
+   },
+   {
+    "id": "W3",
+    "definition": "T64 table definition",
+    "kind": "twist",
+    "channel": null,
+    "unit": "deg",
+    "stored": -4.322485138337675,
+    "q0": -3.6706051072804122,
+    "gap_q0": -0.6518800310572628,
+    "verdict_q0": "RED",
+    "u_ref": 5.659819675152278e-07,
+    "leakage_per_rev": [
+     0.00020305022810429563,
+     0.00019950826574977043,
+     0.0002057416135166079,
+     0.00020178885768817878,
+     0.00019749834007143363
+    ],
+    "leakage_all_windows_per_rev": [
+     3.0242732480978418e-05,
+     3.0131925092824474e-05,
+     -5.629450521027479e-05,
+     3.0253527159018745e-05,
+     2.97169317802215e-05
+    ],
+    "n_windows_rev0": 794,
+    "rev_means": [
+     -4.322485138337676,
+     -4.322494682349287,
+     -4.322485332350832,
+     -4.32254613730619,
+     -4.322490696337247
+    ],
+    "drift_last_prev": 9.544011611239966e-06,
+    "slope_per_rev": 6.257095604619887e-06,
+    "slope_se": 8.731539911664696e-06,
+    "slope_significant": false,
+    "window_means": {
+     "1": -4.322485138337676,
+     "2": -4.322660445411579,
+     "3": -4.3226016214296115
+    },
+    "harmonic_amp": {
+     "1": 0.1570432317833231,
+     "2": 0.0003472983041178157,
+     "3": 3.001344488403957e-05
+    },
+    "resid_rms_after_1_2_3P": 0.00020681010670827593,
+    "leak_bound": {
+     "1": 6.906860979111696e-05,
+     "2": 1.527438518604358e-07,
+     "3": 1.320006986835205e-08,
+     "sum": 6.923455371284575e-05
+    },
+    "u_a": 9.544011611239966e-06,
+    "u_b": 0.0002057416135166079,
+    "u_c": 0.00017530707390278621,
+    "value": -4.322485138337676,
+    "u_d": 4.31906509300155e-06,
+    "u_d_bound": null,
+    "u_d_how": "res_disp_max x |value| (shape-preserving estimate); bound NOT AVAILABLE (gradient of the ring read not stored)",
+    "u_e": 4.5783993190992596e-05,
+    "pair": {
+     "a_10s_run": -4.349302523126553,
+     "b_60s_run_same_window": -4.349237774782443
+    },
+    "u_e_how": "stored identical-configuration pair 11789731 / 11790528 on the revolution ending at 10 s: |a - b| / sqrt(2) (start-up transient only; one pair)",
+    "u_W": 0.0002057416135166079,
+    "u_row": 0.00021081849987182743,
+    "missing": [],
+    "complete": true,
+    "u_comb_with_ref": 0.00021081925961305163,
+    "resolution_with_ref": {
+     "ratio": -3092.12750416521,
+     "resolved": true
+    },
+    "resolution": {
+     "ratio": -3092.138647479183,
+     "resolved": true
+    }
+   },
+   {
+    "id": "R1",
+    "definition": "T64 table definition",
+    "kind": "rigid",
+    "channel": "power",
+    "unit": "MW",
+    "stored": 15.830721,
+    "q0": 15.88421050159358,
+    "gap_q0": -0.0534895015935799,
+    "verdict_q0": "PASS",
+    "u_ref": 0.0003631584922043629,
+    "value": 15.830721,
+    "u_a": null,
+    "u_b": null,
+    "u_c": null,
+    "u_d": null,
+    "u_d_how": "not applicable: steady rigid computation, no time series",
+    "u_e": 3.5151262340316794e-15,
+    "u_e_how": "gate R of T65: the rigid CCBlade value against the stored twin, relative difference x value",
+    "u_W": null,
+    "u_row": 3.5151262340316794e-15,
+    "missing": [
+     "a",
+     "b",
+     "c",
+     "d"
+    ],
+    "complete": false,
+    "u_comb_with_ref": 0.0003631584922043629,
+    "resolution_with_ref": {
+     "ratio": -147.28968960329132,
+     "resolved": true
+    },
+    "note": "deterministic constant (round-off only): gap / u_row is not meaningful, the reference's own uncertainty is the error bar (resolution_with_ref)"
+   },
+   {
+    "id": "R2",
+    "definition": "T64 table definition",
+    "kind": "rigid",
+    "channel": "torque",
+    "unit": "MN m",
+    "stored": 19.99632936395772,
+    "q0": 20.063892242605206,
+    "gap_q0": -0.067562878647486,
+    "verdict_q0": "PASS",
+    "u_ref": 0.00046138627683944833,
+    "value": 19.99632936395772,
+    "u_a": null,
+    "u_b": null,
+    "u_c": null,
+    "u_d": null,
+    "u_d_how": "not applicable: steady rigid computation, no time series",
+    "u_e": 4.4400771090328596e-15,
+    "u_e_how": "gate R of T65: the rigid CCBlade value against the stored twin, relative difference x value",
+    "u_W": null,
+    "u_row": 4.4400771090328596e-15,
+    "missing": [
+     "a",
+     "b",
+     "c",
+     "d"
+    ],
+    "complete": false,
+    "u_comb_with_ref": 0.00046138627683944833,
+    "resolution_with_ref": {
+     "ratio": -146.4345214389554,
+     "resolved": true
+    },
+    "note": "deterministic constant (round-off only): gap / u_row is not meaningful, the reference's own uncertainty is the error bar (resolution_with_ref)"
+   },
+   {
+    "id": "R3",
+    "definition": "T64 table definition",
+    "kind": "rigid",
+    "channel": "thrust",
+    "unit": "MN",
+    "stored": 2.488962,
+    "q0": 2.4837685372854934,
+    "gap_q0": 0.0051934627145064916,
+    "verdict_q0": "PASS",
+    "u_ref": 1.1749371691571753e-05,
+    "value": 2.488962,
+    "u_a": null,
+    "u_b": null,
+    "u_c": null,
+    "u_d": null,
+    "u_d_how": "not applicable: steady rigid computation, no time series",
+    "u_e": 0.0,
+    "u_e_how": "gate R of T65: the rigid CCBlade value against the stored twin, relative difference x value",
+    "u_W": null,
+    "u_row": 0.0,
+    "missing": [
+     "a",
+     "b",
+     "c",
+     "d"
+    ],
+    "complete": false,
+    "u_comb_with_ref": 1.1749371691571753e-05,
+    "resolution_with_ref": {
+     "ratio": 442.02046295224017,
+     "resolved": true
+    },
+    "note": "deterministic constant (round-off only): gap / u_row is not meaningful, the reference's own uncertainty is the error bar (resolution_with_ref)"
+   }
+  ],
+  "box": [
+   {
+    "id": "P1",
+    "definition": "T64 table definition",
+    "kind": "rep",
+    "channel": "power",
+    "unit": "MW",
+    "stored": 15.417445806045338,
+    "q0": 15.254792300064402,
+    "gap_q0": 0.16265350598093598,
+    "verdict_q0": "PASS",
+    "u_ref": 0.00017147689814045464,
+    "leakage_per_rev": [
+     1.2542529464809604e-05,
+     1.2372189583942372e-05,
+     -2.3130067541288213e-05,
+     1.2433071914230709e-05,
+     1.2622411100338127e-05
+    ],
+    "leakage_all_windows_per_rev": [
+     1.2542529464809604e-05,
+     1.2372189583942372e-05,
+     -2.3130067541288213e-05,
+     1.2433071914230709e-05,
+     1.2622411100338127e-05
+    ],
+    "n_windows_rev0": 794,
+    "rev_means": [
+     15.417445806045338,
+     15.417444911838789,
+     15.417386040353092,
+     15.417457581863978,
+     15.417388564231736
+    ],
+    "drift_last_prev": 8.942065488071194e-07,
+    "slope_per_rev": 1.0181360200575626e-05,
+    "slope_se": 1.1103889233546249e-05,
+    "slope_significant": false,
+    "window_means": {
+     "1": 15.417445806045338,
+     "2": 15.417445358942063,
+     "3": 15.417425602687949
+    },
+    "harmonic_amp": {
+     "1": 0.19965934883013467,
+     "2": 0.007598866362223458,
+     "3": 0.00017437656348511513
+    },
+    "resid_rms_after_1_2_3P": 0.00037256168410060124,
+    "leak_bound": {
+     "1": 8.781144847123235e-05,
+     "2": 3.342026448666347e-06,
+     "3": 7.669172366917066e-08,
+     "sum": 9.123016664356786e-05
+    },
+    "u_a": 1.1103889233546249e-05,
+    "u_b": 2.3130067541288213e-05,
+    "u_c": 2.0203357388837162e-05,
+    "value": 15.417445806045338,
+    "u_d": 0.00017771549589885318,
+    "u_d_bound": 0.00017771549589885318,
+    "u_d_how": "res_force_max x kappa x |value| (Cauchy-Schwarz bound)",
+    "u_e": 3.211369084322221e-05,
+    "pair": {
+     "a_10s_run": 15.012092392947103,
+     "b_60s_run_same_window": 15.012046977329975
+    },
+    "u_e_how": "stored identical-configuration pair 11789731 / 11790528 on the revolution ending at 10 s: |a - b| / sqrt(2) (start-up transient only; one pair)",
+    "u_W": 2.3130067541288213e-05,
+    "u_row": 0.00018206890631465304,
+    "missing": [],
+    "complete": true,
+    "u_comb_with_ref": 0.00025010680367092326,
+    "resolution_with_ref": {
+     "ratio": 650.3361907537169,
+     "resolved": true
+    },
+    "resolution": {
+     "ratio": 893.3623498558112,
+     "resolved": true
+    }
+   },
+   {
+    "id": "P2",
+    "definition": "T64 table definition",
+    "kind": "rep",
+    "channel": "torque",
+    "unit": "MN m",
+    "stored": 19.474307052896727,
+    "q0": 19.268854103417354,
+    "gap_q0": 0.20545294947937265,
+    "verdict_q0": "PASS",
+    "u_ref": 0.00021634615330867746,
+    "leakage_per_rev": [
+     1.5841579266151484e-05,
+     1.5625940804397942e-05,
+     -2.9217887025367872e-05,
+     1.5708573666728398e-05,
+     1.5943441827204197e-05
+    ],
+    "leakage_all_windows_per_rev": [
+     1.5841579266151484e-05,
+     1.5625940804397942e-05,
+     -2.9217887025367872e-05,
+     1.5708573666728398e-05,
+     1.5943441827204197e-05
+    ],
+    "n_windows_rev0": 794,
+    "rev_means": [
+     19.474307052896727,
+     19.474306007556674,
+     19.47423189155107,
+     19.474322015113348,
+     19.474234785894204
+    ],
+    "drift_last_prev": 1.0453400527410395e-06,
+    "slope_per_rev": 1.2852644834722182e-05,
+    "slope_se": 1.3999691416617962e-05,
+    "slope_significant": false,
+    "window_means": {
+     "1": 19.474307052896727,
+     "2": 19.4743065302267,
+     "3": 19.47428167156657
+    },
+    "harmonic_amp": {
+     "1": 0.25219678441326576,
+     "2": 0.009598400285607838,
+     "3": 0.0002203030864675789
+    },
+    "resid_rms_after_1_2_3P": 0.00047062077871962095,
+    "leak_bound": {
+     "1": 0.00011091774599524042,
+     "2": 4.221433315219119e-06,
+     "3": 9.689044842473439e-08,
+     "sum": 0.00011523606975888426
+    },
+    "u_a": 1.3999691416617962e-05,
+    "u_b": 2.9217887025367872e-05,
+    "u_c": 2.5381330157614457e-05,
+    "value": 19.474307052896727,
+    "u_d": 0.0002244785666011569,
+    "u_d_bound": 0.0002244785666011569,
+    "u_d_how": "res_force_max x kappa x |value| (Cauchy-Schwarz bound)",
+    "u_e": 4.0671998358159304e-05,
+    "pair": {
+     "a_10s_run": 18.962291423173802,
+     "b_60s_run_same_window": 18.962233904282115
+    },
+    "u_e_how": "stored identical-configuration pair 11789731 / 11790528 on the revolution ending at 10 s: |a - b| / sqrt(2) (start-up transient only; one pair)",
+    "u_W": 2.9217887025367872e-05,
+    "u_row": 0.00022999678962103647,
+    "missing": [],
+    "complete": true,
+    "u_comb_with_ref": 0.0003157596891426217,
+    "resolution_with_ref": {
+     "ratio": 650.6623756732104,
+     "resolved": true
+    },
+    "resolution": {
+     "ratio": 893.286162028155,
+     "resolved": true
+    }
+   },
+   {
+    "id": "P3",
+    "definition": "T64 table definition",
+    "kind": "rep",
+    "channel": "thrust",
+    "unit": "MN",
+    "stored": 2.2742014811083124,
+    "q0": 2.1814553488058337,
+    "gap_q0": 0.09274613230247875,
+    "verdict_q0": "PASS",
+    "u_ref": 1.719854452497671e-05,
+    "leakage_per_rev": [
+     3.512765455404576e-06,
+     3.489239476017758e-06,
+     -6.524674454055912e-06,
+     3.504237137352817e-06,
+     3.4959009829194088e-06
+    ],
+    "leakage_all_windows_per_rev": [
+     3.512765455404576e-06,
+     3.489239476017758e-06,
+     -6.524674454055912e-06,
+     3.504237137352817e-06,
+     3.4959009829194088e-06
+    ],
+    "n_windows_rev0": 794,
+    "rev_means": [
+     2.2742014811083124,
+     2.274201385390428,
+     2.274189820933165,
+     2.2742019949622168,
+     2.2742015277078083
+    ],
+    "drift_last_prev": 9.571788428530681e-08,
+    "slope_per_rev": -7.027707835573811e-08,
+    "slope_se": 1.9245614335763898e-06,
+    "slope_significant": false,
+    "window_means": {
+     "1": 2.2742014811083124,
+     "2": 2.27420143324937,
+     "3": 2.2741975657286853
+    },
+    "harmonic_amp": {
+     "1": 0.022711478684018405,
+     "2": 0.00043825504542662614,
+     "3": 8.00152625645826e-06
+    },
+    "resid_rms_after_1_2_3P": 9.217164113099714e-06,
+    "leak_bound": {
+     "1": 9.988652431516742e-06,
+     "2": 1.9274716559809202e-07,
+     "3": 3.5191130523930294e-09,
+     "sum": 1.0184918710167228e-05
+    },
+    "u_a": 1.9245614335763898e-06,
+    "u_b": 6.524674454055912e-06,
+    "u_c": 3.9153796271840235e-06,
+    "value": 2.2742014811083124,
+    "u_d": 2.842318029039009e-06,
+    "u_d_bound": 2.842318029039009e-06,
+    "u_d_how": "res_force_max x kappa x |value| (Cauchy-Schwarz bound)",
+    "u_e": 2.200580423371229e-06,
+    "pair": {
+     "a_10s_run": 2.2081490554156167,
+     "b_60s_run_same_window": 2.208145943324937
+    },
+    "u_e_how": "stored identical-configuration pair 11789731 / 11790528 on the revolution ending at 10 s: |a - b| / sqrt(2) (start-up transient only; one pair)",
+    "u_W": 6.524674454055912e-06,
+    "u_row": 7.449342434694133e-06,
+    "missing": [],
+    "complete": true,
+    "u_comb_with_ref": 1.8742535487146373e-05,
+    "resolution_with_ref": {
+     "ratio": 4948.4303959879935,
+     "resolved": true
+    },
+    "resolution": {
+     "ratio": 12450.24418135597,
+     "resolved": true
+    }
+   },
+   {
+    "id": "D1",
+    "definition": "nodal at X+U (reported)",
+    "kind": "dnodal",
+    "channel": "power",
+    "unit": "%",
+    "stored": -3.2147858548583046,
+    "q0": -3.961826764454784,
+    "gap_q0": 0.7470409095964796,
+    "verdict_q0": "RED",
+    "u_ref": 0.0010813161493898882,
+    "leakage_per_rev": [
+     -3.3342650773704463e-07,
+     -3.0204730183669426e-07,
+     1.0035515436435105e-06,
+     -1.4347432566452767e-06,
+     -5.6103148335928665e-06
+    ],
+    "leakage_all_windows_per_rev": [
+     -3.3342650773704463e-07,
+     -3.0204730183669426e-07,
+     1.0035515436435105e-06,
+     -1.4347432566452767e-06,
+     -5.6103148335928665e-06
+    ],
+    "n_windows_rev0": 794,
+    "rev_means": [
+     -3.2147858548581754,
+     -3.2148194309453095,
+     -3.2149159678897257,
+     -3.2147172705285323,
+     -3.2156270870128347
+    ],
+    "drift_last_prev": 3.3576087134168375e-05,
+    "slope_per_rev": 0.0001580303892546427,
+    "slope_se": 0.00010088784023294421,
+    "slope_significant": false,
+    "window_means": {
+     "1": -3.2147858548581754,
+     "2": -3.2148026429017427,
+     "3": -3.2148403861673747
+    },
+    "harmonic_amp": {
+     "1": 0.0003394365203591741,
+     "2": 0.0004005758347649443,
+     "3": 0.0014117759007462318
+    },
+    "resid_rms_after_1_2_3P": 0.005164140769844622,
+    "leak_bound": {
+     "1": 1.4928633540787813e-07,
+     "2": 1.7617562550334485e-07,
+     "3": 6.209064171176113e-07,
+     "sum": 9.463683780288343e-07
+    },
+    "u_a": 0.00010088784023294421,
+    "u_b": 5.6103148335928665e-06,
+    "u_c": 5.45313091993016e-05,
+    "value": -3.2147858548581754,
+    "u_d": 0.001115634362777276,
+    "u_d_bound": 0.001115634362777276,
+    "u_d_how": "res_force_max x kappa, propagated into D = 100 (flex / rigid - 1) (bound)",
+    "u_e": 5.58102935238137e-05,
+    "pair": {
+     "a_10s_run": -13.491021022977245,
+     "b_60s_run_same_window": -13.491099950651266
+    },
+    "u_e_how": "stored identical-configuration pair 11789731 / 11790528 on the revolution ending at 10 s: |a - b| / sqrt(2) (start-up transient only; one pair)",
+    "u_W": 0.00010088784023294421,
+    "u_row": 0.0011215762018603732,
+    "missing": [],
+    "complete": true,
+    "u_comb_with_ref": 0.001557940240031984,
+    "resolution_with_ref": {
+     "ratio": 479.50549732327545,
+     "resolved": true
+    },
+    "resolution": {
+     "ratio": 666.0634456734665,
+     "resolved": true
+    },
+    "u_row_over_0p2pp": 0.005607881009301866
+   },
+   {
+    "id": "D1",
+    "definition": "CCBlade integral (diagnostic)",
+    "kind": "dccb",
+    "channel": "power",
+    "unit": "%",
+    "stored": -2.6105910560717023,
+    "q0": -3.961826764454784,
+    "gap_q0": 1.351235708383082,
+    "verdict_q0": "RED",
+    "u_ref": 0.0010813161493898882,
+    "leakage_per_rev": [
+     7.922904655011109e-05,
+     7.815303819747044e-05,
+     -0.00014610874170850607,
+     7.853762163501088e-05,
+     7.973364539326511e-05
+    ],
+    "leakage_all_windows_per_rev": [
+     7.922904655011109e-05,
+     7.815303819747044e-05,
+     -0.00014610874170850607,
+     7.853762163501088e-05,
+     7.973364539326511e-05
+    ],
+    "n_windows_rev0": 794,
+    "rev_means": [
+     -2.6105910560717045,
+     -2.610596704623895,
+     -2.6109685858854377,
+     -2.6105166702083396,
+     -2.6109526429690226
+    ],
+    "drift_last_prev": 5.648552190429257e-06,
+    "slope_per_rev": 6.431393790852769e-05,
+    "slope_se": 7.014139845857347e-05,
+    "slope_significant": false,
+    "window_means": {
+     "1": -2.6105910560717045,
+     "2": -2.6105938803477997,
+     "3": -2.6107186772782267
+    },
+    "harmonic_amp": {
+     "1": 1.261214485026564,
+     "2": 0.04800075920297112,
+     "3": 0.0011015073874825435
+    },
+    "resid_rms_after_1_2_3P": 0.002353409421130076,
+    "leak_bound": {
+     "1": 0.0005546901330290553,
+     "2": 2.1111018297399642e-05,
+     "3": 4.844487039542574e-07,
+     "sum": 0.0005762856000304092
+    },
+    "u_a": 7.014139845857347e-05,
+    "u_b": 0.00014610874170850607,
+    "u_c": 0.00012762120652221043,
+    "value": -2.6105910560717045,
+    "u_d": 0.0011225988612834903,
+    "u_d_bound": 0.0011225988612834903,
+    "u_d_how": "res_force_max x kappa, propagated into D = 100 (flex / rigid - 1) (bound)",
+    "u_e": 0.0002028567772890481,
+    "pair": {
+     "a_10s_run": -5.171140307333666,
+     "b_60s_run_same_window": -5.171427190139328
+    },
+    "u_e_how": "stored identical-configuration pair 11789731 / 11790528 on the revolution ending at 10 s: |a - b| / sqrt(2) (start-up transient only; one pair)",
+    "u_W": 0.00014610874170850607,
+    "u_row": 0.0011500986217932488,
+    "missing": [],
+    "complete": true,
+    "u_comb_with_ref": 0.0015785979395596921,
+    "resolution_with_ref": {
+     "ratio": 855.9720461563336,
+     "resolved": true
+    },
+    "resolution": {
+     "ratio": 1174.8868164681544,
+     "resolved": true
+    },
+    "u_row_over_0p2pp": 0.005750493108966244
+   },
+   {
+    "id": "D2",
+    "definition": "nodal at X+U (reported)",
+    "kind": "dnodal",
+    "channel": "torque",
+    "unit": "%",
+    "stored": -3.213838269549562,
+    "q0": -3.961818721508695,
+    "gap_q0": 0.7479804519591329,
+    "verdict_q0": "RED",
+    "u_ref": 0.001067433137042606,
+    "leakage_per_rev": [
+     0.0009449012278071045,
+     0.0009426204373648162,
+     -0.0017600862157896024,
+     0.0009439979881431526,
+     0.0009442333235964995
+    ],
+    "leakage_all_windows_per_rev": [
+     0.0009449012278071045,
+     0.0009426204373648162,
+     -0.0017600862157896024,
+     0.0009439979881431526,
+     0.0009442333235964995
+    ],
+    "n_windows_rev0": 794,
+    "rev_means": [
+     -3.213838269549429,
+     -3.2138469432012777,
+     -3.2166992498070703,
+     -3.2137635136306666,
+     -3.2142127483265073
+    ],
+    "drift_last_prev": 8.673651848756236e-06,
+    "slope_per_rev": 6.655279835473053e-05,
+    "slope_se": 0.00045745030694684075,
+    "slope_significant": false,
+    "window_means": {
+     "1": -3.213838269549429,
+     "2": -3.2138426063753536,
+     "3": -3.2147940210084283
+    },
+    "harmonic_amp": {
+     "1": 3.1208861772519025,
+     "2": 0.042314907285195484,
+     "3": 0.0011237797246135977
+    },
+    "resid_rms_after_1_2_3P": 0.0027324141689085697,
+    "leak_bound": {
+     "1": 0.0013725855430465788,
+     "2": 1.8610346935830084e-05,
+     "3": 4.942441941886272e-07,
+     "sum": 0.0013916901341765975
+    },
+    "u_a": 0.00045745030694684075,
+    "u_b": 0.0017600862157896024,
+    "u_c": 0.0009557514589992877,
+    "value": -3.213838269549429,
+    "u_d": 0.0011156452855069661,
+    "u_d_bound": 0.0011156452855069661,
+    "u_d_how": "res_force_max x kappa, propagated into D = 100 (flex / rigid - 1) (bound)",
+    "u_e": 0.0001840226653634921,
+    "pair": {
+     "a_10s_run": -5.764810167358617,
+     "b_60s_run_same_window": -5.7650704147077585
+    },
+    "u_e_how": "stored identical-configuration pair 11789731 / 11790528 on the revolution ending at 10 s: |a - b| / sqrt(2) (start-up transient only; one pair)",
+    "u_W": 0.0017600862157896024,
+    "u_row": 0.00209199240712149,
+    "missing": [],
+    "complete": true,
+    "u_comb_with_ref": 0.002348583771874145,
+    "resolution_with_ref": {
+     "ratio": 318.4814869781087,
+     "resolved": true
+    },
+    "resolution": {
+     "ratio": 357.5445347759786,
+     "resolved": true
+    },
+    "u_row_over_0p2pp": 0.01045996203560745
+   },
+   {
+    "id": "D2",
+    "definition": "CCBlade integral (diagnostic)",
+    "kind": "dccb",
+    "channel": "torque",
+    "unit": "%",
+    "stored": -2.6105918982317666,
+    "q0": -3.961818721508695,
+    "gap_q0": 1.3512268232769284,
+    "verdict_q0": "RED",
+    "u_ref": 0.001067433137042606,
+    "leakage_per_rev": [
+     7.922243517199945e-05,
+     7.814404495221083e-05,
+     -0.0001461162502707225,
+     7.855728511696469e-05,
+     7.973184146070622e-05
+    ],
+    "leakage_all_windows_per_rev": [
+     7.922243517199945e-05,
+     7.814404495221083e-05,
+     -0.0001461162502707225,
+     7.855728511696469e-05,
+     7.973184146070622e-05
+    ],
+    "n_windows_rev0": 794,
+    "rev_means": [
+     -2.610591898231774,
+     -2.610597125891402,
+     -2.610967773940494,
+     -2.610517073416852,
+     -2.6109532995684934
+    ],
+    "drift_last_prev": 5.22765962784888e-06,
+    "slope_per_rev": 6.42750198890126e-05,
+    "slope_se": 7.00113055116644e-05,
+    "slope_significant": false,
+    "window_means": {
+     "1": -2.610591898231774,
+     "2": -2.6105945120615885,
+     "3": -2.6107188281766547
+    },
+    "harmonic_amp": {
+     "1": 1.2612153794465204,
+     "2": 0.048000810503814134,
+     "3": 0.0011017176187987318
+    },
+    "resid_rms_after_1_2_3P": 0.0023535358128737023,
+    "leak_bound": {
+     "1": 0.0005546905264006273,
+     "2": 2.1111040859814347e-05,
+     "3": 4.845411647854923e-07,
+     "sum": 0.0005762861084252272
+    },
+    "u_a": 7.00113055116644e-05,
+    "u_b": 0.0001461162502707225,
+    "u_c": 0.00012692994488050502,
+    "value": -2.610591898231774,
+    "u_d": 0.001122598851575988,
+    "u_d_bound": 0.001122598851575988,
+    "u_d_how": "res_force_max x kappa, propagated into D = 100 (flex / rigid - 1) (bound)",
+    "u_e": 0.00020339731912934292,
+    "pair": {
+     "a_10s_run": -5.171139956867436,
+     "b_60s_run_same_window": -5.171427604114699
+    },
+    "u_e_how": "stored identical-configuration pair 11789731 / 11790528 on the revolution ending at 10 s: |a - b| / sqrt(2) (start-up transient only; one pair)",
+    "u_W": 0.0001461162502707225,
+    "u_row": 0.0011501950311064238,
+    "missing": [],
+    "complete": true,
+    "u_comb_with_ref": 0.0015691915471472966,
+    "resolution_with_ref": {
+     "ratio": 861.0974394638972,
+     "resolved": true
+    },
+    "resolution": {
+     "ratio": 1174.7806126210814,
+     "resolved": true
+    },
+    "u_row_over_0p2pp": 0.005750975155532119
+   },
+   {
+    "id": "D3",
+    "definition": "nodal at X+U (reported)",
+    "kind": "dnodal",
+    "channel": "thrust",
+    "unit": "%",
+    "stored": -9.05846395421646,
+    "q0": -12.171476522026612,
+    "gap_q0": 3.113012567810152,
+    "verdict_q0": "RED",
+    "u_ref": 0.0005236401422177295,
+    "leakage_per_rev": [
+     0.000103364848536458,
+     0.00010440886979345976,
+     -0.0001937416137405279,
+     0.00010325264063304473,
+     0.00010494608345723577
+    ],
+    "leakage_all_windows_per_rev": [
+     0.000103364848536458,
+     0.00010440886979345976,
+     -0.0001937416137405279,
+     0.00010325264063304473,
+     0.00010494608345723577
+    ],
+    "n_windows_rev0": 794,
+    "rev_means": [
+     -9.058463954216476,
+     -9.058469252145008,
+     -9.058834995799504,
+     -9.05844639059667,
+     -9.058459612647535
+    ],
+    "drift_last_prev": 5.297928531433627e-06,
+    "slope_per_rev": -3.154468621067261e-06,
+    "slope_se": 6.131965693081159e-05,
+    "slope_significant": false,
+    "window_means": {
+     "1": -9.058463954216476,
+     "2": -9.058466603180742,
+     "3": -9.05858929757246
+    },
+    "harmonic_amp": {
+     "1": 0.7787773806119711,
+     "2": 0.03173787113192429,
+     "3": 0.0020082360796259595
+    },
+    "resid_rms_after_1_2_3P": 0.0010686835034939529,
+    "leak_bound": {
+     "1": 0.0003425112334026001,
+     "2": 1.3958503767688181e-05,
+     "3": 8.832327200568985e-07,
+     "sum": 0.00035735296989034514
+    },
+    "u_a": 6.131965693081159e-05,
+    "u_b": 0.0001937416137405279,
+    "u_c": 0.00012534335598424207,
+    "value": -9.058463954216476,
+    "u_d": 0.00011365957222288902,
+    "u_d_bound": 0.00011365957222288902,
+    "u_d_how": "res_force_max x kappa, propagated into D = 100 (flex / rigid - 1) (bound)",
+    "u_e": 8.990882860099495e-05,
+    "pair": {
+     "a_10s_run": -11.787162318230788,
+     "b_60s_run_same_window": -11.787289468515572
+    },
+    "u_e_how": "stored identical-configuration pair 11789731 / 11790528 on the revolution ending at 10 s: |a - b| / sqrt(2) (start-up transient only; one pair)",
+    "u_W": 0.0001937416137405279,
+    "u_row": 0.0002419460863768561,
+    "missing": [],
+    "complete": true,
+    "u_comb_with_ref": 0.00057683351779771,
+    "resolution_with_ref": {
+     "ratio": 5396.726216075842,
+     "resolved": true
+    },
+    "resolution": {
+     "ratio": 12866.554753695467,
+     "resolved": true
+    },
+    "u_row_over_0p2pp": 0.0012097304318842805
+   },
+   {
+    "id": "D3",
+    "definition": "CCBlade integral (diagnostic)",
+    "kind": "dccb",
+    "channel": "thrust",
+    "unit": "%",
+    "stored": -8.62851447789833,
+    "q0": -12.171476522026612,
+    "gap_q0": 3.5429620441282825,
+    "verdict_q0": "RED",
+    "u_ref": 0.0005236401422177295,
+    "leakage_per_rev": [
+     0.00014113375644164705,
+     0.00014018854393427205,
+     -0.0002621444064452305,
+     0.00014079111086218177,
+     0.00014045618592994913
+    ],
+    "leakage_all_windows_per_rev": [
+     0.00014113375644164705,
+     0.00014018854393427205,
+     -0.0002621444064452305,
+     0.00014079111086218177,
+     0.00014045618592994913
+    ],
+    "n_windows_rev0": 794,
+    "rev_means": [
+     -8.628514477898335,
+     -8.628518323593335,
+     -8.628982953331798,
+     -8.628493832588338,
+     -8.628512605652086
+    ],
+    "drift_last_prev": 3.845694999782268e-06,
+    "slope_per_rev": -2.823549749418594e-06,
+    "slope_se": 7.7323860097556e-05,
+    "slope_significant": false,
+    "window_means": {
+     "1": -8.628514477898335,
+     "2": -8.628516400745836,
+     "3": -8.628671787642379
+    },
+    "harmonic_amp": {
+     "1": 0.912487993258621,
+     "2": 0.017607944973578954,
+     "3": 0.0003214804609749926
+    },
+    "resid_rms_after_1_2_3P": 0.0003703216202746785,
+    "leak_bound": {
+     "1": 0.000401318009249933,
+     "2": 7.744078524779306e-06,
+     "3": 1.4138878634476754e-07,
+     "sum": 0.0004092034765610571
+    },
+    "u_a": 7.7323860097556e-05,
+    "u_b": 0.0002621444064452305,
+    "u_c": 0.00015730974404348785,
+    "value": -8.628514477898335,
+    "u_d": 0.00011419692705194285,
+    "u_d_bound": 0.00011419692705194285,
+    "u_d_how": "res_force_max x kappa, propagated into D = 100 (flex / rigid - 1) (bound)",
+    "u_e": 8.841358339564033e-05,
+    "pair": {
+     "a_10s_run": -11.282328710284881,
+     "b_60s_run_same_window": -11.282453745973617
+    },
+    "u_e_how": "stored identical-configuration pair 11789731 / 11790528 on the revolution ending at 10 s: |a - b| / sqrt(2) (start-up transient only; one pair)",
+    "u_W": 0.0002621444064452305,
+    "u_row": 0.0002992951548346328,
+    "missing": [],
+    "complete": true,
+    "u_comb_with_ref": 0.0006031389460557913,
+    "resolution_with_ref": {
+     "ratio": 5874.20538384625,
+     "resolved": true
+    },
+    "resolution": {
+     "ratio": 11837.685932757073,
+     "resolved": true
+    },
+    "u_row_over_0p2pp": 0.0014964757741731639
+   },
+   {
+    "id": "F1",
+    "definition": "T64 table definition",
+    "kind": "snap",
+    "channel": "flap",
+    "unit": "m",
+    "stored": 14.835278411904726,
+    "q0": 14.999205182911462,
+    "gap_q0": -0.1639267710067358,
+    "verdict_q0": "PASS",
+    "u_ref": 0.0005206194754237004,
+    "proxy": {
+     "series": "bem_report Tip Disp Y scaled by row / proxy = 1.006794",
+     "scale": 1.0067941411299717
+    },
+    "sampling_leak_per_group": [
+     0.0010004983920843813,
+     0.0010752875690869246,
+     0.0011406466726917586,
+     0.0011365257412183638,
+     0.0011630010136194358
+    ],
+    "leakage_per_rev": null,
+    "rev_means": [
+     14.83527841190474,
+     14.835333443981176,
+     14.83536335945753,
+     14.835404247453868,
+     14.835437433484213
+    ],
+    "drift_last_prev": -5.503207643542396e-05,
+    "slope_per_rev": -3.888466316475821e-05,
+    "slope_se": 2.2333821173216933e-06,
+    "slope_significant": true,
+    "window_means": {
+     "1": 14.83527841190474,
+     "2": 14.835305927942958,
+     "3": 14.83532507178115
+    },
+    "harmonic_amp": {
+     "1": 0.1556641738317927,
+     "2": 0.0032525681069855384,
+     "3": 1.9501349084880904e-05
+    },
+    "resid_rms_after_1_2_3P": 5.3123343605644994e-05,
+    "leak_bound": {
+     "1": 6.846209135379258e-05,
+     "2": 1.4304987246089228e-06,
+     "3": 8.576795214348773e-09,
+     "sum": 6.990116687361586e-05
+    },
+    "u_a": 5.503207643542396e-05,
+    "u_b": 0.0011630010136194358,
+    "u_c": 4.665987640883884e-05,
+    "value": 14.83527841190474,
+    "u_d": 1.483122146765855e-05,
+    "u_d_bound": 0.0013623177475826265,
+    "u_d_how": "res_disp_max x |value| (shape-preserving estimate); bound res_disp_max x ||U||_2",
+    "u_e": 0.00011884264007860223,
+    "pair": {
+     "a_10s_run": 14.078341857169756,
+     "b_60s_run_same_window": 14.078173788296368
+    },
+    "u_e_how": "stored identical-configuration pair 11789731 / 11790528 on the revolution ending at 10 s: |a - b| / sqrt(2) (start-up transient only; one pair)",
+    "u_W": 0.0011630010136194358,
+    "u_row": 0.0011691513571436805,
+    "missing": [],
+    "complete": true,
+    "u_comb_with_ref": 0.001279827931442879,
+    "resolution_with_ref": {
+     "ratio": -128.08500813224526,
+     "resolved": true
+    },
+    "resolution": {
+     "ratio": -140.21005065351034,
+     "resolved": true
+    }
+   },
+   {
+    "id": "E1",
+    "definition": "T64 table definition",
+    "kind": "snap",
+    "channel": "edge",
+    "unit": "m",
+    "stored": -1.4712337591764075,
+    "q0": -1.5602187915139003,
+    "gap_q0": 0.08898503233749278,
+    "verdict_q0": "RED",
+    "u_ref": 0.00011166001857887409,
+    "proxy": {
+     "series": "bem_report Tip Disp X scaled by row / proxy = -0.996956",
+     "scale": -0.9969562422899854
+    },
+    "sampling_leak_per_group": [
+     -0.00030626095050045876,
+     -0.0003109661408722264,
+     -0.00032163869844414883,
+     -0.0003014515853223543,
+     -0.000387273975077429
+    ],
+    "leakage_per_rev": null,
+    "rev_means": [
+     -1.471233759176409,
+     -1.4712359555684253,
+     -1.471242907268655,
+     -1.4712249177262917,
+     -1.4712899915942095
+    ],
+    "drift_last_prev": 2.1963920162626493e-06,
+    "slope_per_rev": 1.0142699346864387e-05,
+    "slope_se": 7.3258756429172875e-06,
+    "slope_significant": false,
+    "window_means": {
+     "1": -1.471233759176409,
+     "2": -1.4712348573724172,
+     "3": -1.4712375406711633
+    },
+    "harmonic_amp": {
+     "1": 0.03445233671363349,
+     "2": 0.0007046021479178018,
+     "3": 2.1893980619887553e-05
+    },
+    "resid_rms_after_1_2_3P": 0.00018288216103957202,
+    "leak_bound": {
+     "1": 1.5152356289695372e-05,
+     "2": 3.098881993549612e-07,
+     "3": 9.629087063995969e-09,
+     "sum": 1.5471873576114327e-05
+    },
+    "u_a": 7.3258756429172875e-06,
+    "u_b": 0.000387273975077429,
+    "u_c": 3.7814947542180732e-06,
+    "value": -1.471233759176409,
+    "u_d": 1.4708314267652223e-06,
+    "u_d_bound": 0.0013623177475826265,
+    "u_d_how": "res_disp_max x |value| (shape-preserving estimate); bound res_disp_max x ||U||_2",
+    "u_e": 1.0046927558938101e-05,
+    "pair": {
+     "a_10s_run": -1.444391327143434,
+     "b_60s_run_same_window": -1.44437711864222
+    },
+    "u_e_how": "stored identical-configuration pair 11789731 / 11790528 on the revolution ending at 10 s: |a - b| / sqrt(2) (start-up transient only; one pair)",
+    "u_W": 0.000387273975077429,
+    "u_row": 0.000387407067399052,
+    "missing": [],
+    "complete": true,
+    "u_comb_with_ref": 0.000403177622915469,
+    "resolution_with_ref": {
+     "ratio": 220.70925388671571,
+     "resolved": true
+    },
+    "resolution": {
+     "ratio": 229.69387970878955,
+     "resolved": true
+    }
+   },
+   {
+    "id": "W1",
+    "definition": "T64 table definition",
+    "kind": "twist",
+    "channel": null,
+    "unit": "deg",
+    "stored": -0.4436594337808284,
+    "q0": -0.9080926389310003,
+    "gap_q0": 0.46443320515017195,
+    "verdict_q0": "RED",
+    "u_ref": 8.27537112912946e-06,
+    "leakage_per_rev": [
+     9.680048576898859e-05,
+     9.643438807538374e-05,
+     9.712432093739176e-05,
+     9.67784006538075e-05,
+     9.54626034545547e-05
+    ],
+    "leakage_all_windows_per_rev": [
+     1.4505673719966694e-05,
+     1.4452993274183257e-05,
+     -2.7000290350298606e-05,
+     1.4481519278686239e-05,
+     1.4318358129428166e-05
+    ],
+    "n_windows_rev0": 794,
+    "rev_means": [
+     -0.44365943378082834,
+     -0.44366091049776935,
+     -0.4436624575771903,
+     -0.44366058621740356,
+     -0.4436539855155521
+    ],
+    "drift_last_prev": 1.476716941006817e-06,
+    "slope_per_rev": -1.1220810917772376e-06,
+    "slope_se": 9.956020459916612e-07,
+    "slope_significant": false,
+    "window_means": {
+     "1": -0.44365943378082834,
+     "2": -0.44374254788083567,
+     "3": -0.4437154902453555
+    },
+    "harmonic_amp": {
+     "1": 0.057278979517352314,
+     "2": 0.0003418823904948495,
+     "3": 1.2267367935263835e-05
+    },
+    "resid_rms_after_1_2_3P": 6.834587269394061e-05,
+    "leak_bound": {
+     "1": 2.5191658631782603e-05,
+     "2": 1.5036190096028217e-07,
+     "3": 5.395252510063408e-09,
+     "sum": 2.5347415785252948e-05
+    },
+    "u_a": 1.476716941006817e-06,
+    "u_b": 9.712432093739176e-05,
+    "u_c": 8.3114100007331e-05,
+    "value": -0.44365943378082834,
+    "u_d": 4.4353810801011006e-07,
+    "u_d_bound": null,
+    "u_d_how": "res_disp_max x |value| (shape-preserving estimate); bound NOT AVAILABLE (gradient of the ring read not stored)",
+    "u_e": 5.908729388134465e-06,
+    "pair": {
+     "a_10s_run": -0.4122188759886742,
+     "b_60s_run_same_window": -0.4122272321939113
+    },
+    "u_e_how": "stored identical-configuration pair 11789731 / 11790528 on the revolution ending at 10 s: |a - b| / sqrt(2) (start-up transient only; one pair)",
+    "u_W": 9.712432093739176e-05,
+    "u_row": 9.730489980769179e-05,
+    "missing": [],
+    "complete": true,
+    "u_comb_with_ref": 9.765615850477516e-05,
+    "resolution_with_ref": {
+     "ratio": 4755.800476500028,
+     "resolved": true
+    },
+    "resolution": {
+     "ratio": 4772.968330146302,
+     "resolved": true
+    }
+   },
+   {
+    "id": "W2",
+    "definition": "T64 table definition",
+    "kind": "twist",
+    "channel": null,
+    "unit": "deg",
+    "stored": -1.8128757325900107,
+    "q0": -2.407142396549959,
+    "gap_q0": 0.5942666639599483,
+    "verdict_q0": "RED",
+    "u_ref": 2.977538340642738e-05,
+    "leakage_per_rev": [
+     0.00017140354344036268,
+     0.0001705316608782148,
+     0.0001718226800258016,
+     0.0001711118269478451,
+     0.00016907899967222306
+    ],
+    "leakage_all_windows_per_rev": [
+     2.5693271887394786e-05,
+     2.5579665897224046e-05,
+     -4.7797676115290955e-05,
+     2.564125405046802e-05,
+     2.5383939436185443e-05
+    ],
+    "n_windows_rev0": 794,
+    "rev_means": [
+     -1.8128757325900116,
+     -1.8128777959120388,
+     -1.812880932779624,
+     -1.8128778017279963,
+     -1.8128701553209616
+    ],
+    "drift_last_prev": 2.063322027234804e-06,
+    "slope_per_rev": -1.1148722139467967e-06,
+    "slope_se": 1.3094089589774875e-06,
+    "slope_significant": false,
+    "window_means": {
+     "1": -1.8128757325900116,
+     "2": -1.8130226014417592,
+     "3": -1.812974631326022
+    },
+    "harmonic_amp": {
+     "1": 0.11162336170018473,
+     "2": 0.000503576799244254,
+     "3": 2.2411791822672784e-05
+    },
+    "resid_rms_after_1_2_3P": 9.635994367374086e-05,
+    "leak_bound": {
+     "1": 4.9092662735570894e-05,
+     "2": 2.2147605995226342e-07,
+     "3": 9.856823136339174e-09,
+     "sum": 4.93239956186595e-05
+    },
+    "u_a": 2.063322027234804e-06,
+    "u_b": 0.0001718226800258016,
+    "u_c": 0.00014686885174763908,
+    "value": -1.8128757325900116,
+    "u_d": 1.8123799727149231e-06,
+    "u_d_bound": null,
+    "u_d_how": "res_disp_max x |value| (shape-preserving estimate); bound NOT AVAILABLE (gradient of the ring read not stored)",
+    "u_e": 1.2164509585659432e-05,
+    "pair": {
+     "a_10s_run": -2.213597789148028,
+     "b_60s_run_same_window": -2.2136149923624635
+    },
+    "u_e_how": "stored identical-configuration pair 11789731 / 11790528 on the revolution ending at 10 s: |a - b| / sqrt(2) (start-up transient only; one pair)",
+    "u_W": 0.0001718226800258016,
+    "u_row": 0.00017226228079842115,
+    "missing": [],
+    "complete": true,
+    "u_comb_with_ref": 0.0001748166663761606,
+    "resolution_with_ref": {
+     "ratio": 3399.3707595432516,
+     "resolved": true
+    },
+    "resolution": {
+     "ratio": 3449.778217295002,
+     "resolved": true
+    }
+   },
+   {
+    "id": "W3",
+    "definition": "T64 table definition",
+    "kind": "twist",
+    "channel": null,
+    "unit": "deg",
+    "stored": -3.2642954327822,
+    "q0": -3.6706051072804122,
+    "gap_q0": 0.4063096744982122,
+    "verdict_q0": "RED",
+    "u_ref": 5.659819675152278e-07,
+    "leakage_per_rev": [
+     0.00022074155992024558,
+     0.0002193447335687715,
+     0.00021764156050307903,
+     0.0002163764993978745,
+     0.00021478642359085143
+    ],
+    "leakage_all_windows_per_rev": [
+     3.266062529760916e-05,
+     3.236108923498904e-05,
+     -6.073942148887568e-05,
+     3.2664401172777247e-05,
+     3.2222749374533066e-05
+    ],
+    "n_windows_rev0": 794,
+    "rev_means": [
+     -3.2642954327822,
+     -3.2642946525060057,
+     -3.2642962122356813,
+     -3.264297132893816,
+     -3.2642988028371813
+    ],
+    "drift_last_prev": -7.802761943231928e-07,
+    "slope_per_rev": 9.220497774163244e-07,
+    "slope_se": 2.46483356527189e-07,
+    "slope_significant": true,
+    "window_means": {
+     "1": -3.2642954327822,
+     "2": -3.2644808249991213,
+     "3": -3.2644205360875365
+    },
+    "harmonic_amp": {
+     "1": 0.15096724831398067,
+     "2": 0.0005491322680343727,
+     "3": 1.936501003596125e-05
+    },
+    "resid_rms_after_1_2_3P": 0.0001336177869826395,
+    "leak_bound": {
+     "1": 6.639635370866249e-05,
+     "2": 2.415116250379774e-07,
+     "3": 8.516832588316427e-09,
+     "sum": 6.664638216628878e-05
+    },
+    "u_a": 7.802761943231928e-07,
+    "u_b": 0.00022074155992024558,
+    "u_c": 0.00018539221692126517,
+    "value": -3.2642954327822,
+    "u_d": 3.263402758967379e-06,
+    "u_d_bound": null,
+    "u_d_how": "res_disp_max x |value| (shape-preserving estimate); bound NOT AVAILABLE (gradient of the ring read not stored)",
+    "u_e": 4.5783993190992596e-05,
+    "pair": {
+     "a_10s_run": -4.349302523126553,
+     "b_60s_run_same_window": -4.349237774782443
+    },
+    "u_e_how": "stored identical-configuration pair 11789731 / 11790528 on the revolution ending at 10 s: |a - b| / sqrt(2) (start-up transient only; one pair)",
+    "u_W": 0.00022074155992024558,
+    "u_row": 0.00022546321231212745,
+    "missing": [],
+    "complete": true,
+    "u_comb_with_ref": 0.00022546392270536548,
+    "resolution_with_ref": {
+     "ratio": 1802.1050535396503,
+     "resolved": true
+    },
+    "resolution": {
+     "ratio": 1802.1107316422156,
+     "resolved": true
+    }
+   },
+   {
+    "id": "R1",
+    "definition": "T64 table definition",
+    "kind": "rigid",
+    "channel": "power",
+    "unit": "MW",
+    "stored": 15.830721,
+    "q0": 15.88421050159358,
+    "gap_q0": -0.0534895015935799,
+    "verdict_q0": "PASS",
+    "u_ref": 0.0003631584922043629,
+    "value": 15.830721,
+    "u_a": null,
+    "u_b": null,
+    "u_c": null,
+    "u_d": null,
+    "u_d_how": "not applicable: steady rigid computation, no time series",
+    "u_e": 3.5151262340316794e-15,
+    "u_e_how": "gate R of T65: the rigid CCBlade value against the stored twin, relative difference x value",
+    "u_W": null,
+    "u_row": 3.5151262340316794e-15,
+    "missing": [
+     "a",
+     "b",
+     "c",
+     "d"
+    ],
+    "complete": false,
+    "u_comb_with_ref": 0.0003631584922043629,
+    "resolution_with_ref": {
+     "ratio": -147.28968960329132,
+     "resolved": true
+    },
+    "note": "deterministic constant (round-off only): gap / u_row is not meaningful, the reference's own uncertainty is the error bar (resolution_with_ref)"
+   },
+   {
+    "id": "R2",
+    "definition": "T64 table definition",
+    "kind": "rigid",
+    "channel": "torque",
+    "unit": "MN m",
+    "stored": 19.99632936395772,
+    "q0": 20.063892242605206,
+    "gap_q0": -0.067562878647486,
+    "verdict_q0": "PASS",
+    "u_ref": 0.00046138627683944833,
+    "value": 19.99632936395772,
+    "u_a": null,
+    "u_b": null,
+    "u_c": null,
+    "u_d": null,
+    "u_d_how": "not applicable: steady rigid computation, no time series",
+    "u_e": 4.4400771090328596e-15,
+    "u_e_how": "gate R of T65: the rigid CCBlade value against the stored twin, relative difference x value",
+    "u_W": null,
+    "u_row": 4.4400771090328596e-15,
+    "missing": [
+     "a",
+     "b",
+     "c",
+     "d"
+    ],
+    "complete": false,
+    "u_comb_with_ref": 0.00046138627683944833,
+    "resolution_with_ref": {
+     "ratio": -146.4345214389554,
+     "resolved": true
+    },
+    "note": "deterministic constant (round-off only): gap / u_row is not meaningful, the reference's own uncertainty is the error bar (resolution_with_ref)"
+   },
+   {
+    "id": "R3",
+    "definition": "T64 table definition",
+    "kind": "rigid",
+    "channel": "thrust",
+    "unit": "MN",
+    "stored": 2.488962,
+    "q0": 2.4837685372854934,
+    "gap_q0": 0.0051934627145064916,
+    "verdict_q0": "PASS",
+    "u_ref": 1.1749371691571753e-05,
+    "value": 2.488962,
+    "u_a": null,
+    "u_b": null,
+    "u_c": null,
+    "u_d": null,
+    "u_d_how": "not applicable: steady rigid computation, no time series",
+    "u_e": 0.0,
+    "u_e_how": "gate R of T65: the rigid CCBlade value against the stored twin, relative difference x value",
+    "u_W": null,
+    "u_row": 0.0,
+    "missing": [
+     "a",
+     "b",
+     "c",
+     "d"
+    ],
+    "complete": false,
+    "u_comb_with_ref": 1.1749371691571753e-05,
+    "resolution_with_ref": {
+     "ratio": 442.02046295224017,
+     "resolved": true
+    },
+    "note": "deterministic constant (round-off only): gap / u_row is not meaningful, the reference's own uncertainty is the error bar (resolution_with_ref)"
+   }
+  ],
+  "follow": [
+   {
+    "id": "P1",
+    "definition": "T64 table definition",
+    "kind": "rep",
+    "channel": "power",
+    "unit": "MW",
+    "stored": 15.2498961209068,
+    "q0": 15.254792300064402,
+    "gap_q0": -0.00489617915760121,
+    "verdict_q0": "PASS",
+    "u_ref": 0.00017147689814045464,
+    "leakage_per_rev": [
+     1.1818475055491717e-05,
+     1.1596696099402948e-05,
+     -2.1748092837725608e-05,
+     1.1735467865037208e-05,
+     1.2025827293982161e-05
+    ],
+    "leakage_all_windows_per_rev": [
+     1.1818475055491717e-05,
+     1.1596696099402948e-05,
+     -2.1748092837725608e-05,
+     1.1735467865037208e-05,
+     1.2025827293982161e-05
+    ],
+    "n_windows_rev0": 794,
+    "rev_means": [
+     15.2498961209068,
+     15.24982934508816,
+     15.249798272383353,
+     15.249835365239294,
+     15.249735994962215
+    ],
+    "drift_last_prev": 6.677581863989701e-05,
+    "slope_per_rev": 3.142317380154876e-05,
+    "slope_se": 1.1206822473905201e-05,
+    "slope_significant": true,
+    "window_means": {
+     "1": 15.2498961209068,
+     "2": 15.24986273299748,
+     "3": 15.249841264174716
+    },
+    "harmonic_amp": {
+     "1": 0.16449647842394977,
+     "2": 0.006255266955064575,
+     "3": 0.00014354484963802327
+    },
+    "resid_rms_after_1_2_3P": 0.0005247259109039085,
+    "leak_bound": {
+     "1": 7.234659495515547e-05,
+     "2": 2.7511034686991724e-06,
+     "3": 6.313177483573726e-08,
+     "sum": 7.516083019869038e-05
+    },
+    "u_a": 6.677581863989701e-05,
+    "u_b": 2.1748092837725608e-05,
+    "u_c": 5.485673208482922e-05,
+    "value": 15.2498961209068,
+    "u_d": 0.00017071942365389279,
+    "u_d_bound": 0.00017071942365389279,
+    "u_d_how": "res_force_max x kappa x |value| (Cauchy-Schwarz bound)",
+    "u_e": 3.211369084322221e-05,
+    "pair": {
+     "a_10s_run": 15.012092392947103,
+     "b_60s_run_same_window": 15.012046977329975
+    },
+    "u_e_how": "stored identical-configuration pair 11789731 / 11790528 on the revolution ending at 10 s: |a - b| / sqrt(2) (start-up transient only; one pair)",
+    "u_W": 6.677581863989701e-05,
+    "u_row": 0.00018610593947351547,
+    "missing": [],
+    "complete": true,
+    "u_comb_with_ref": 0.00025306075812577434,
+    "resolution_with_ref": {
+     "ratio": -19.347840391625432,
+     "resolved": true
+    },
+    "resolution": {
+     "ratio": -26.308559369207988,
+     "resolved": true
+    }
+   },
+   {
+    "id": "P2",
+    "definition": "T64 table definition",
+    "kind": "rep",
+    "channel": "torque",
+    "unit": "MN m",
+    "stored": 19.262669622166246,
+    "q0": 19.268854103417354,
+    "gap_q0": -0.006184481251107599,
+    "verdict_q0": "PASS",
+    "u_ref": 0.00021634615330867746,
+    "leakage_per_rev": [
+     1.4927655133334383e-05,
+     1.4646277332275304e-05,
+     -2.7474323641030196e-05,
+     1.482776509575956e-05,
+     1.5189840421925282e-05
+    ],
+    "leakage_all_windows_per_rev": [
+     1.4927655133334383e-05,
+     1.4646277332275304e-05,
+     -2.7474323641030196e-05,
+     1.482776509575956e-05,
+     1.5189840421925282e-05
+    ],
+    "n_windows_rev0": 794,
+    "rev_means": [
+     19.262669622166246,
+     19.262585314861457,
+     19.262546179066835,
+     19.262592871536523,
+     19.2624670906801
+    ],
+    "drift_last_prev": 8.430730478892201e-05,
+    "slope_per_rev": 3.975062972106091e-05,
+    "slope_se": 1.4159003874929402e-05,
+    "slope_significant": true,
+    "window_means": {
+     "1": 19.262669622166246,
+     "2": 19.262627468513852,
+     "3": 19.262600394792102
+    },
+    "harmonic_amp": {
+     "1": 0.20778110690774165,
+     "2": 0.007901332247285592,
+     "3": 0.00018141389303006885
+    },
+    "resid_rms_after_1_2_3P": 0.000662685035677308,
+    "leak_bound": {
+     "1": 9.138344920701737e-05,
+     "2": 3.4750527369982754e-06,
+     "3": 7.97867779702984e-08,
+     "sum": 9.493828872198594e-05
+    },
+    "u_a": 8.430730478892201e-05,
+    "u_b": 2.7474323641030196e-05,
+    "u_c": 6.922737414427615e-05,
+    "value": 19.262669622166246,
+    "u_d": 0.00021564159059570215,
+    "u_d_bound": 0.00021564159059570215,
+    "u_d_how": "res_force_max x kappa x |value| (Cauchy-Schwarz bound)",
+    "u_e": 4.0671998358159304e-05,
+    "pair": {
+     "a_10s_run": 18.962291423173802,
+     "b_60s_run_same_window": 18.962233904282115
+    },
+    "u_e_how": "stored identical-configuration pair 11789731 / 11790528 on the revolution ending at 10 s: |a - b| / sqrt(2) (start-up transient only; one pair)",
+    "u_W": 8.430730478892201e-05,
+    "u_row": 0.00023508132355817363,
+    "missing": [],
+    "complete": true,
+    "u_comb_with_ref": 0.0003194822166214021,
+    "resolution_with_ref": {
+     "ratio": -19.3578262868898,
+     "resolved": true
+    },
+    "resolution": {
+     "ratio": -26.307837464498434,
+     "resolved": true
+    }
+   },
+   {
+    "id": "P3",
+    "definition": "T64 table definition",
+    "kind": "rep",
+    "channel": "thrust",
+    "unit": "MN",
+    "stored": 2.2226402795969773,
+    "q0": 2.1814553488058337,
+    "gap_q0": 0.041184930791143604,
+    "verdict_q0": "PASS",
+    "u_ref": 1.719854452497671e-05,
+    "leakage_per_rev": [
+     3.3104753902613027e-06,
+     3.282759655220957e-06,
+     -6.143424242655016e-06,
+     3.3037187496809395e-06,
+     3.2939494563066773e-06
+    ],
+    "leakage_all_windows_per_rev": [
+     3.3104753902613027e-06,
+     3.282759655220957e-06,
+     -6.143424242655016e-06,
+     3.3037187496809395e-06,
+     3.2939494563066773e-06
+    ],
+    "n_windows_rev0": 794,
+    "rev_means": [
+     2.2226402795969773,
+     2.2226356183879092,
+     2.2226264148802017,
+     2.222635517632242,
+     2.2226348677581864
+    ],
+    "drift_last_prev": 4.661209068057559e-06,
+    "slope_per_rev": 1.0924433246783677e-06,
+    "slope_se": 1.7248413561802404e-06,
+    "slope_significant": false,
+    "window_means": {
+     "1": 2.2226402795969773,
+     "2": 2.2226379489924435,
+     "3": 2.2226341075178495
+    },
+    "harmonic_amp": {
+     "1": 0.021276527913264957,
+     "2": 0.0003727395273026394,
+     "3": 6.615930655215108e-06
+    },
+    "resid_rms_after_1_2_3P": 1.1674197710026621e-05,
+    "leak_bound": {
+     "1": 9.357551977653328e-06,
+     "2": 1.6393305255394893e-07,
+     "3": 2.9097208677785594e-09,
+     "sum": 9.524394751075056e-06
+    },
+    "u_a": 4.661209068057559e-06,
+    "u_b": 6.143424242655016e-06,
+    "u_c": 6.1720791277863896e-06,
+    "value": 2.2226402795969773,
+    "u_d": 2.7669517955654166e-06,
+    "u_d_bound": 2.7669517955654166e-06,
+    "u_d_how": "res_force_max x kappa x |value| (Cauchy-Schwarz bound)",
+    "u_e": 2.200580423371229e-06,
+    "pair": {
+     "a_10s_run": 2.2081490554156167,
+     "b_60s_run_same_window": 2.208145943324937
+    },
+    "u_e_how": "stored identical-configuration pair 11789731 / 11790528 on the revolution ending at 10 s: |a - b| / sqrt(2) (start-up transient only; one pair)",
+    "u_W": 6.1720791277863896e-06,
+    "u_row": 7.1128852934912275e-06,
+    "missing": [],
+    "complete": true,
+    "u_comb_with_ref": 1.8611369400878865e-05,
+    "resolution_with_ref": {
+     "ratio": 2212.8909433821013,
+     "resolved": true
+    },
+    "resolution": {
+     "ratio": 5790.186273470572,
+     "resolved": true
+    }
+   },
+   {
+    "id": "D1",
+    "definition": "nodal at X+U (reported)",
+    "kind": "dnodal",
+    "channel": "power",
+    "unit": "%",
+    "stored": -2.4034474771704692,
+    "q0": -3.961826764454784,
+    "gap_q0": 1.558379287284315,
+    "verdict_q0": "RED",
+    "u_ref": 0.0010813161493898882,
+    "leakage_per_rev": [
+     -2.835395105371674e-07,
+     -3.6668251990334966e-07,
+     1.0586637877452176e-06,
+     -1.2143005472253776e-06,
+     -7.416611480071111e-06
+    ],
+    "leakage_all_windows_per_rev": [
+     -2.835395105371674e-07,
+     -3.6668251990334966e-07,
+     1.0586637877452176e-06,
+     -1.2143005472253776e-06,
+     -7.416611480071111e-06
+    ],
+    "n_windows_rev0": 794,
+    "rev_means": [
+     -2.4034474771701984,
+     -2.4036090720350534,
+     -2.4035971937941554,
+     -2.4036486950004385,
+     -2.4046832681307735
+    ],
+    "drift_last_prev": 0.00016159486485500807,
+    "slope_per_rev": 0.00025112048865359943,
+    "slope_se": 0.00011169245319703615,
+    "slope_significant": true,
+    "window_means": {
+     "1": -2.4034474771701984,
+     "2": -2.4035282746026256,
+     "3": -2.4035512283694813
+    },
+    "harmonic_amp": {
+     "1": 0.0003960143305925352,
+     "2": 0.0004947588730714621,
+     "3": 0.0013618399883317941
+    },
+    "resid_rms_after_1_2_3P": 0.0066125883994840795,
+    "leak_bound": {
+     "1": 1.7416961533958198e-07,
+     "2": 2.1759788377609565e-07,
+     "3": 5.98944341942395e-07,
+     "sum": 9.907118410580725e-07
+    },
+    "u_a": 0.00016159486485500807,
+    "u_b": 7.416611480071111e-06,
+    "u_c": 0.00010375119928296428,
+    "value": -2.4034474771701984,
+    "u_d": 0.001092573160184493,
+    "u_d_bound": 0.001092573160184493,
+    "u_d_how": "res_force_max x kappa, propagated into D = 100 (flex / rigid - 1) (bound)",
+    "u_e": 5.58102935238137e-05,
+    "pair": {
+     "a_10s_run": -13.491021022977245,
+     "b_60s_run_same_window": -13.491099950651266
+    },
+    "u_e_how": "stored identical-configuration pair 11789731 / 11790528 on the revolution ending at 10 s: |a - b| / sqrt(2) (start-up transient only; one pair)",
+    "u_W": 0.00016159486485500807,
+    "u_row": 0.0011058678942650665,
+    "missing": [],
+    "complete": true,
+    "u_comb_with_ref": 0.0015466701052576231,
+    "resolution_with_ref": {
+     "ratio": 1007.5705749964964,
+     "resolved": true
+    },
+    "resolution": {
+     "ratio": 1409.1911840156793,
+     "resolved": true
+    },
+    "u_row_over_0p2pp": 0.005529339471325332
+   },
+   {
+    "id": "D1",
+    "definition": "CCBlade integral (diagnostic)",
+    "kind": "dccb",
+    "channel": "power",
+    "unit": "%",
+    "stored": -3.6689742026487613,
+    "q0": -3.961826764454784,
+    "gap_q0": 0.2928525618060229,
+    "verdict_q0": "RED",
+    "u_ref": 0.0010813161493898882,
+    "leakage_per_rev": [
+     7.465531675610038e-05,
+     7.32543764292437e-05,
+     -0.00013737904018684688,
+     7.413097432218407e-05,
+     7.596512594520988e-05
+    ],
+    "leakage_all_windows_per_rev": [
+     7.465531675610038e-05,
+     7.32543764292437e-05,
+     -0.00013737904018684688,
+     7.413097432218407e-05,
+     7.596512594520988e-05
+    ],
+    "n_windows_rev0": 794,
+    "rev_means": [
+     -3.6689742026487666,
+     -3.669396014250435,
+     -3.669592295294227,
+     -3.669357985969485,
+     -3.66998569127638
+    ],
+    "drift_last_prev": 0.00042181160166832044,
+    "slope_per_rev": 0.00019849489742823582,
+    "slope_se": 7.079161040019069e-05,
+    "slope_significant": true,
+    "window_means": {
+     "1": -3.6689742026487666,
+     "2": -3.669185108449601,
+     "3": -3.6693207233877736
+    },
+    "harmonic_amp": {
+     "1": 1.0390965539041774,
+     "2": 0.03951346800267965,
+     "3": 0.0009067486430012402
+    },
+    "resid_rms_after_1_2_3P": 0.003314605218230053,
+    "leak_bound": {
+     "1": 0.00045700125756405446,
+     "2": 1.7378257341118313e-05,
+     "3": 3.9879279059414755e-07,
+     "sum": 0.0004747783076957669
+    },
+    "u_a": 0.00042181160166832044,
+    "u_b": 0.00013737904018684688,
+    "u_c": 0.00034652073900698355,
+    "value": -3.6689742026487666,
+    "u_d": 0.0010784058510120646,
+    "u_d_bound": 0.0010784058510120646,
+    "u_d_how": "res_force_max x kappa, propagated into D = 100 (flex / rigid - 1) (bound)",
+    "u_e": 0.0002028567772890481,
+    "pair": {
+     "a_10s_run": -5.171140307333666,
+     "b_60s_run_same_window": -5.171427190139328
+    },
+    "u_e_how": "stored identical-configuration pair 11789731 / 11790528 on the revolution ending at 10 s: |a - b| / sqrt(2) (start-up transient only; one pair)",
+    "u_W": 0.00042181160166832044,
+    "u_row": 0.0011755998804402574,
+    "missing": [],
+    "complete": true,
+    "u_comb_with_ref": 0.001597272579687801,
+    "resolution_with_ref": {
+     "ratio": 183.345388589381,
+     "resolved": true
+    },
+    "resolution": {
+     "ratio": 249.10904354324265,
+     "resolved": true
+    },
+    "u_row_over_0p2pp": 0.005877999402201287
+   },
+   {
+    "id": "D2",
+    "definition": "nodal at X+U (reported)",
+    "kind": "dnodal",
+    "channel": "torque",
+    "unit": "%",
+    "stored": -2.4023377330592552,
+    "q0": -3.961818721508695,
+    "gap_q0": 1.5594809884494398,
+    "verdict_q0": "RED",
+    "u_ref": 0.001067433137042606,
+    "leakage_per_rev": [
+     0.0008013765103540571,
+     0.0007986121332841378,
+     -0.0014920855321056692,
+     0.0008007732892880703,
+     0.0008009472077321611
+    ],
+    "leakage_all_windows_per_rev": [
+     0.0008013765103540571,
+     0.0007986121332841378,
+     -0.0014920855321056692,
+     0.0008007732892880703,
+     0.0008009472077321611
+    ],
+    "n_windows_rev0": 794,
+    "rev_means": [
+     -2.402337733058994,
+     -2.4028135745125754,
+     -2.4050864139898214,
+     -2.4027807884865253,
+     -2.403401719915906
+    ],
+    "drift_last_prev": 0.0004758414535812605,
+    "slope_per_rev": 0.00020951876877768887,
+    "slope_se": 0.00037387681144910277,
+    "slope_significant": false,
+    "window_means": {
+     "1": -2.402337733058994,
+     "2": -2.4025756537857847,
+     "3": -2.4034118708549994
+    },
+    "harmonic_amp": {
+     "1": 2.8434987820652506,
+     "2": 0.03784623655967958,
+     "3": 0.00108120329655525
+    },
+    "resid_rms_after_1_2_3P": 0.003464854969210279,
+    "leak_bound": {
+     "1": 0.0012505888065966115,
+     "2": 1.664499907429915e-05,
+     "3": 4.755188586836077e-07,
+     "sum": 0.0012677093245295943
+    },
+    "u_a": 0.0004758414535812605,
+    "u_b": 0.0014920855321056692,
+    "u_c": 0.0010741377960052922,
+    "value": -2.402337733058994,
+    "u_d": 0.0010925855835396138,
+    "u_d_bound": 0.0010925855835396138,
+    "u_d_how": "res_force_max x kappa, propagated into D = 100 (flex / rigid - 1) (bound)",
+    "u_e": 0.0001840226653634921,
+    "pair": {
+     "a_10s_run": -5.764810167358617,
+     "b_60s_run_same_window": -5.7650704147077585
+    },
+    "u_e_how": "stored identical-configuration pair 11789731 / 11790528 on the revolution ending at 10 s: |a - b| / sqrt(2) (start-up transient only; one pair)",
+    "u_W": 0.0014920855321056692,
+    "u_row": 0.0018584743296169415,
+    "missing": [],
+    "complete": true,
+    "u_comb_with_ref": 0.002143207954422939,
+    "resolution_with_ref": {
+     "ratio": 727.6386713809728,
+     "resolved": true
+    },
+    "resolution": {
+     "ratio": 839.1189286810711,
+     "resolved": true
+    },
+    "u_row_over_0p2pp": 0.009292371648084706
+   },
+   {
+    "id": "D2",
+    "definition": "CCBlade integral (diagnostic)",
+    "kind": "dccb",
+    "channel": "torque",
+    "unit": "%",
+    "stored": -3.668973285309396,
+    "q0": -3.961818721508695,
+    "gap_q0": 0.29284543619929915,
+    "verdict_q0": "RED",
+    "u_ref": 0.001067433137042606,
+    "leakage_per_rev": [
+     7.465197575795557e-05,
+     7.324482850989966e-05,
+     -0.00013739683317970375,
+     7.415243388031456e-05,
+     7.596314279512129e-05
+    ],
+    "leakage_all_windows_per_rev": [
+     7.465197575795557e-05,
+     7.324482850989966e-05,
+     -0.00013739683317970375,
+     7.415243388031456e-05,
+     7.596314279512129e-05
+    ],
+    "n_windows_rev0": 794,
+    "rev_means": [
+     -3.668973285309393,
+     -3.6693948992076155,
+     -3.6695906140982077,
+     -3.669357108897048,
+     -3.6699861286164306
+    ],
+    "drift_last_prev": 0.0004216138982227058,
+    "slope_per_rev": 0.00019878963035144235,
+    "slope_se": 7.080801401260721e-05,
+    "slope_significant": true,
+    "window_means": {
+     "1": -3.668973285309393,
+     "2": -3.669184092258504,
+     "3": -3.6693194857145666
+    },
+    "harmonic_amp": {
+     "1": 1.0390962287649255,
+     "2": 0.039513912802566005,
+     "3": 0.0009072359604705941
+    },
+    "resid_rms_after_1_2_3P": 0.003314033367514276,
+    "leak_bound": {
+     "1": 0.0004570011145657484,
+     "2": 1.737845296674373e-05,
+     "3": 3.9900711536320994e-07,
+     "sum": 0.0004747785746478553
+    },
+    "u_a": 0.0004216138982227058,
+    "u_b": 0.00013739683317970375,
+    "u_c": 0.0003462004051737466,
+    "value": -3.668973285309393,
+    "u_d": 0.0010784058612814886,
+    "u_d_bound": 0.0010784058612814886,
+    "u_d_how": "res_force_max x kappa, propagated into D = 100 (flex / rigid - 1) (bound)",
+    "u_e": 0.00020339731912934292,
+    "pair": {
+     "a_10s_run": -5.171139956867436,
+     "b_60s_run_same_window": -5.171427604114699
+    },
+    "u_e_how": "stored identical-configuration pair 11789731 / 11790528 on the revolution ending at 10 s: |a - b| / sqrt(2) (start-up transient only; one pair)",
+    "u_W": 0.0004216138982227058,
+    "u_row": 0.0011756223671952738,
+    "missing": [],
+    "complete": true,
+    "u_comb_with_ref": 0.0015879236292424262,
+    "resolution_with_ref": {
+     "ratio": 184.42035297315348,
+     "resolved": true
+    },
+    "resolution": {
+     "ratio": 249.0982175661998,
+     "resolved": true
+    },
+    "u_row_over_0p2pp": 0.005878111835976369
+   },
+   {
+    "id": "D3",
+    "definition": "nodal at X+U (reported)",
+    "kind": "dnodal",
+    "channel": "thrust",
+    "unit": "%",
+    "stored": -10.703025752804345,
+    "q0": -12.171476522026612,
+    "gap_q0": 1.468450769222267,
+    "verdict_q0": "RED",
+    "u_ref": 0.0005236401422177295,
+    "leakage_per_rev": [
+     4.453974698570562e-05,
+     4.5308579800007465e-05,
+     -8.376105450480509e-05,
+     4.4538647030023526e-05,
+     4.601795638059514e-05
+    ],
+    "leakage_all_windows_per_rev": [
+     4.453974698570562e-05,
+     4.5308579800007465e-05,
+     -8.376105450480509e-05,
+     4.4538647030023526e-05,
+     4.601795638059514e-05
+    ],
+    "n_windows_rev0": 794,
+    "rev_means": [
+     -10.703025752804342,
+     -10.703218998163143,
+     -10.703339268991334,
+     -10.70322450861603,
+     -10.703247521967477
+    ],
+    "drift_last_prev": 0.000193245358801164,
+    "slope_per_rev": 4.490487791688942e-05,
+    "slope_se": 3.2754167028419584e-05,
+    "slope_significant": false,
+    "window_means": {
+     "1": -10.703025752804342,
+     "2": -10.70312237548374,
+     "3": -10.70319461259064
+    },
+    "harmonic_amp": {
+     "1": 0.7168099129811404,
+     "2": 0.030928731863816648,
+     "3": 0.0019568302449213025
+    },
+    "resid_rms_after_1_2_3P": 0.001133210476389783,
+    "leak_bound": {
+     "1": 0.00031525754794964935,
+     "2": 1.3602639523501233e-05,
+     "3": 8.606241653786827e-07,
+     "sum": 0.00032972081163852926
+    },
+    "u_a": 0.000193245358801164,
+    "u_b": 8.376105450480509e-05,
+    "u_c": 0.0001688597862976593,
+    "value": -10.703025752804342,
+    "u_d": 0.00011116527739551221,
+    "u_d_bound": 0.00011116527739551221,
+    "u_d_how": "res_force_max x kappa, propagated into D = 100 (flex / rigid - 1) (bound)",
+    "u_e": 8.990882860099495e-05,
+    "pair": {
+     "a_10s_run": -11.787162318230788,
+     "b_60s_run_same_window": -11.787289468515572
+    },
+    "u_e_how": "stored identical-configuration pair 11789731 / 11790528 on the revolution ending at 10 s: |a - b| / sqrt(2) (start-up transient only; one pair)",
+    "u_W": 0.000193245358801164,
+    "u_row": 0.0002403852846099671,
+    "missing": [],
+    "complete": true,
+    "u_comb_with_ref": 0.0005761805998112214,
+    "resolution_with_ref": {
+     "ratio": 2548.5946068010394,
+     "resolved": true
+    },
+    "resolution": {
+     "ratio": 6108.738193375172,
+     "resolved": true
+    },
+    "u_row_over_0p2pp": 0.0012019264230498355
+   },
+   {
+    "id": "D3",
+    "definition": "CCBlade integral (diagnostic)",
+    "kind": "dccb",
+    "channel": "thrust",
+    "unit": "%",
+    "stored": -10.700109108598836,
+    "q0": -12.171476522026612,
+    "gap_q0": 1.4713674134277763,
+    "verdict_q0": "RED",
+    "u_ref": 0.0005236401422177295,
+    "leakage_per_rev": [
+     0.0001330062690954037,
+     0.0001318927231412914,
+     -0.000246826767067887,
+     0.0001327348049073862,
+     0.00013234230016756499
+    ],
+    "leakage_all_windows_per_rev": [
+     0.0001330062690954037,
+     0.0001318927231412914,
+     -0.000246826767067887,
+     0.0001327348049073862,
+     0.00013234230016756499
+    ],
+    "n_windows_rev0": 794,
+    "rev_means": [
+     -10.70010910859884,
+     -10.700296383825075,
+     -10.70066615676658,
+     -10.700300431925072,
+     -10.70032654217007
+    ],
+    "drift_last_prev": 0.00018727522623507298,
+    "slope_per_rev": 4.389152424592164e-05,
+    "slope_se": 6.92996281608219e-05,
+    "slope_significant": false,
+    "window_means": {
+     "1": -10.70010910859884,
+     "2": -10.700202746211959,
+     "3": -10.70035708664447
+    },
+    "harmonic_amp": {
+     "1": 0.8548354129292262,
+     "2": 0.014975702287314381,
+     "3": 0.00026581084266208925
+    },
+    "resid_rms_after_1_2_3P": 0.0004690388234747066,
+    "leak_bound": {
+     "1": 0.0003759620386104849,
+     "2": 6.586402595572584e-06,
+     "3": 1.1690499735906578e-07,
+     "sum": 0.00038266534620341654
+    },
+    "u_a": 0.00018727522623507298,
+    "u_b": 0.000246826767067887,
+    "u_c": 0.00024797804563014836,
+    "value": -10.70010910859884,
+    "u_d": 0.00011116890830870833,
+    "u_d_bound": 0.00011116890830870833,
+    "u_d_how": "res_force_max x kappa, propagated into D = 100 (flex / rigid - 1) (bound)",
+    "u_e": 8.841358339564033e-05,
+    "pair": {
+     "a_10s_run": -11.282328710284881,
+     "b_60s_run_same_window": -11.282453745973617
+    },
+    "u_e_how": "stored identical-configuration pair 11789731 / 11790528 on the revolution ending at 10 s: |a - b| / sqrt(2) (start-up transient only; one pair)",
+    "u_W": 0.00024797804563014836,
+    "u_row": 0.000285777184215178,
+    "missing": [],
+    "complete": true,
+    "u_comb_with_ref": 0.0005965463917917531,
+    "resolution_with_ref": {
+     "ratio": 2466.4760925105256,
+     "resolved": true
+    },
+    "resolution": {
+     "ratio": 5148.652498164092,
+     "resolved": true
+    },
+    "u_row_over_0p2pp": 0.00142888592107589
+   },
+   {
+    "id": "F1",
+    "definition": "T64 table definition",
+    "kind": "snap",
+    "channel": "flap",
+    "unit": "m",
+    "stored": 13.826214260638642,
+    "q0": 14.999205182911462,
+    "gap_q0": -1.1729909222728203,
+    "verdict_q0": "RED",
+    "u_ref": 0.0005206194754237004,
+    "proxy": {
+     "series": "bem_report Tip Disp Y scaled by row / proxy = 1.006764",
+     "scale": 1.0067644850621367
+    },
+    "sampling_leak_per_group": [
+     0.0008216515557410986,
+     0.0008427710631977448,
+     0.000881343171787563,
+     0.0009180178681074125,
+     0.0009083931037459081
+    ],
+    "leakage_per_rev": null,
+    "rev_means": [
+     13.826214260638643,
+     13.826143605285589,
+     13.826185486043812,
+     13.826210292765694,
+     13.826195628550384
+    ],
+    "drift_last_prev": 7.06553530545051e-05,
+    "slope_per_rev": -2.9423303598348093e-06,
+    "slope_se": 1.019513303737491e-05,
+    "slope_significant": false,
+    "window_means": {
+     "1": 13.826214260638643,
+     "2": 13.826178932962115,
+     "3": 13.826181117322681
+    },
+    "harmonic_amp": {
+     "1": 0.11587874981413504,
+     "2": 0.002824488783117446,
+     "3": 1.6125072915128466e-05
+    },
+    "resid_rms_after_1_2_3P": 9.130181574344873e-05,
+    "leak_bound": {
+     "1": 5.096420942888978e-05,
+     "2": 1.2422269016424565e-06,
+     "3": 7.091891315187103e-09,
+     "sum": 5.221352822184742e-05
+    },
+    "u_a": 7.06553530545051e-05,
+    "u_b": 0.0009180178681074125,
+    "u_c": 3.532767652814073e-05,
+    "value": 13.826214260638643,
+    "u_d": 1.3817649584562464e-05,
+    "u_d_bound": 0.0012740844471770406,
+    "u_d_how": "res_disp_max x |value| (shape-preserving estimate); bound res_disp_max x ||U||_2",
+    "u_e": 0.00011884264007860223,
+    "pair": {
+     "a_10s_run": 14.078341857169756,
+     "b_60s_run_same_window": 14.078173788296368
+    },
+    "u_e_how": "stored identical-configuration pair 11789731 / 11790528 on the revolution ending at 10 s: |a - b| / sqrt(2) (start-up transient only; one pair)",
+    "u_W": 0.0009180178681074125,
+    "u_row": 0.0009257814573134269,
+    "missing": [],
+    "complete": true,
+    "u_comb_with_ref": 0.0010621280266031121,
+    "resolution_with_ref": {
+     "ratio": -1104.3780908637434,
+     "resolved": true
+    },
+    "resolution": {
+     "ratio": -1267.0278854761073,
+     "resolved": true
+    }
+   },
+   {
+    "id": "E1",
+    "definition": "T64 table definition",
+    "kind": "snap",
+    "channel": "edge",
+    "unit": "m",
+    "stored": -1.4363033395227593,
+    "q0": -1.5602187915139003,
+    "gap_q0": 0.12391545199114096,
+    "verdict_q0": "RED",
+    "u_ref": 0.00011166001857887409,
+    "proxy": {
+     "series": "bem_report Tip Disp X scaled by row / proxy = -0.996808",
+     "scale": -0.9968075831373046
+    },
+    "sampling_leak_per_group": [
+     -0.0002625381243142044,
+     -0.00026327208465515284,
+     -0.0002653916945594137,
+     -0.0002499035317122811,
+     -0.0003964890860399528
+    ],
+    "leakage_per_rev": null,
+    "rev_means": [
+     -1.4363033395227571,
+     -1.436292636517452,
+     -1.4362955617927744,
+     -1.4362732436169898,
+     -1.4363933407710925
+    ],
+    "drift_last_prev": -1.0703005305146007e-05,
+    "slope_per_rev": 1.6060959621036428e-05,
+    "slope_se": 1.4443328096413589e-05,
+    "slope_significant": false,
+    "window_means": {
+     "1": -1.4363033395227571,
+     "2": -1.4362979880201046,
+     "3": -1.4362971792776615
+    },
+    "harmonic_amp": {
+     "1": 0.029279249378121618,
+     "2": 0.0006253955534682726,
+     "3": 2.5882852144308466e-05
+    },
+    "resid_rms_after_1_2_3P": 0.00027875389016042185,
+    "leak_bound": {
+     "1": 1.2877199655853218e-05,
+     "2": 2.750526698245194e-07,
+     "3": 1.1383413600708713e-08,
+     "sum": 1.3163635739278447e-05
+    },
+    "u_a": 1.4443328096413589e-05,
+    "u_b": 0.0003964890860399528,
+    "u_c": 6.1602450955877686e-06,
+    "value": -1.4363033395227571,
+    "u_d": 1.4354136185464831e-06,
+    "u_d_bound": 0.0012740844471770406,
+    "u_d_how": "res_disp_max x |value| (shape-preserving estimate); bound res_disp_max x ||U||_2",
+    "u_e": 1.0046927558938101e-05,
+    "pair": {
+     "a_10s_run": -1.444391327143434,
+     "b_60s_run_same_window": -1.44437711864222
+    },
+    "u_e_how": "stored identical-configuration pair 11789731 / 11790528 on the revolution ending at 10 s: |a - b| / sqrt(2) (start-up transient only; one pair)",
+    "u_W": 0.0003964890860399528,
+    "u_row": 0.00039661895632259935,
+    "missing": [],
+    "complete": true,
+    "u_comb_with_ref": 0.0004120370811753021,
+    "resolution_with_ref": {
+     "ratio": 300.73859284140707,
+     "resolved": true
+    },
+    "resolution": {
+     "ratio": 312.429474223999,
+     "resolved": true
+    }
+   },
+   {
+    "id": "W1",
+    "definition": "T64 table definition",
+    "kind": "twist",
+    "channel": null,
+    "unit": "deg",
+    "stored": -0.40969212529319,
+    "q0": -0.9080926389310003,
+    "gap_q0": 0.49840051363781035,
+    "verdict_q0": "RED",
+    "u_ref": 8.27537112912946e-06,
+    "leakage_per_rev": [
+     8.972386032246593e-05,
+     8.938473782138523e-05,
+     9.013634895699285e-05,
+     8.974444396053771e-05,
+     8.78220530630136e-05
+    ],
+    "leakage_all_windows_per_rev": [
+     1.346981653060908e-05,
+     1.3401477519658922e-05,
+     -2.506351144232477e-05,
+     1.3458352461526157e-05,
+     1.3189044825001606e-05
+    ],
+    "n_windows_rev0": 794,
+    "rev_means": [
+     -0.40969212529319,
+     -0.4097017056573401,
+     -0.4097000851458955,
+     -0.4097044269118788,
+     -0.4096912879111558
+    ],
+    "drift_last_prev": 9.58036415010799e-06,
+    "slope_per_rev": 1.0464904705294116e-07,
+    "slope_se": 2.151065507002087e-06,
+    "slope_significant": false,
+    "window_means": {
+     "1": -0.40969212529319,
+     "2": -0.4097732861681845,
+     "3": -0.4097485083688328
+    },
+    "harmonic_amp": {
+     "1": 0.05653212669045593,
+     "2": 0.0003089330406150487,
+     "3": 1.2624676095919755e-05
+    },
+    "resid_rms_after_1_2_3P": 0.0001108894112303581,
+    "leak_bound": {
+     "1": 2.4863188019668156e-05,
+     "2": 1.3587058166138154e-07,
+     "3": 5.5523985059133756e-09,
+     "sum": 2.500461099983545e-05
+    },
+    "u_a": 9.58036415010799e-06,
+    "u_b": 9.013634895699285e-05,
+    "u_c": 8.116087499449032e-05,
+    "value": -0.40969212529319,
+    "u_d": 4.094383406867929e-07,
+    "u_d_bound": null,
+    "u_d_how": "res_disp_max x |value| (shape-preserving estimate); bound NOT AVAILABLE (gradient of the ring read not stored)",
+    "u_e": 5.908729388134465e-06,
+    "pair": {
+     "a_10s_run": -0.4122188759886742,
+     "b_60s_run_same_window": -0.4122272321939113
+    },
+    "u_e_how": "stored identical-configuration pair 11789731 / 11790528 on the revolution ending at 10 s: |a - b| / sqrt(2) (start-up transient only; one pair)",
+    "u_W": 9.013634895699285e-05,
+    "u_row": 9.033073743767299e-05,
+    "missing": [],
+    "complete": true,
+    "u_comb_with_ref": 9.07090066826809e-05,
+    "resolution_with_ref": {
+     "ratio": 5494.498637619522,
+     "resolved": true
+    },
+    "resolution": {
+     "ratio": 5517.507415254969,
+     "resolved": true
+    }
+   },
+   {
+    "id": "W2",
+    "definition": "T64 table definition",
+    "kind": "twist",
+    "channel": null,
+    "unit": "deg",
+    "stored": -2.2104216940458614,
+    "q0": -2.407142396549959,
+    "gap_q0": 0.19672070250409757,
+    "verdict_q0": "RED",
+    "u_ref": 2.977538340642738e-05,
+    "leakage_per_rev": [
+     0.00016156948315648734,
+     0.00016086329503783858,
+     0.00016239086501679267,
+     0.00016156640524922494,
+     0.0001583926214059339
+    ],
+    "leakage_all_windows_per_rev": [
+     2.42812171586948e-05,
+     2.4145472902414866e-05,
+     -4.515241302360806e-05,
+     2.424116151766853e-05,
+     2.3826383654945715e-05
+    ],
+    "n_windows_rev0": 794,
+    "rev_means": [
+     -2.2104216940458614,
+     -2.210439539158718,
+     -2.210436623183879,
+     -2.2104431381271006,
+     -2.210430116419112
+    ],
+    "drift_last_prev": 1.7845112856740286e-05,
+    "slope_per_rev": 2.0443714884496963e-06,
+    "slope_se": 2.8609209744372868e-06,
+    "slope_significant": false,
+    "window_means": {
+     "1": -2.2104216940458614,
+     "2": -2.210568148455756,
+     "3": -2.2105235846410554
+    },
+    "harmonic_amp": {
+     "1": 0.11595856536655667,
+     "2": 0.0004020479472151592,
+     "3": 2.5720979750103554e-05
+    },
+    "resid_rms_after_1_2_3P": 0.0001512547885593452,
+    "leak_bound": {
+     "1": 5.099931281528136e-05,
+     "2": 1.7682306928107563e-07,
+     "3": 1.1312221276018305e-08,
+     "sum": 5.1187448105838456e-05
+    },
+    "u_a": 1.7845112856740286e-05,
+    "u_b": 0.00016239086501679267,
+    "u_c": 0.0001464544098945808,
+    "value": -2.2104216940458614,
+    "u_d": 2.2090524439066413e-06,
+    "u_d_bound": null,
+    "u_d_how": "res_disp_max x |value| (shape-preserving estimate); bound NOT AVAILABLE (gradient of the ring read not stored)",
+    "u_e": 1.2164509585659432e-05,
+    "pair": {
+     "a_10s_run": -2.213597789148028,
+     "b_60s_run_same_window": -2.2136149923624635
+    },
+    "u_e_how": "stored identical-configuration pair 11789731 / 11790528 on the revolution ending at 10 s: |a - b| / sqrt(2) (start-up transient only; one pair)",
+    "u_W": 0.00016239086501679267,
+    "u_row": 0.00016286082477705223,
+    "missing": [],
+    "complete": true,
+    "u_comb_with_ref": 0.00016556032647968975,
+    "resolution_with_ref": {
+     "ratio": 1188.2116125703003,
+     "resolved": true
+    },
+    "resolution": {
+     "ratio": 1207.9068294870647,
+     "resolved": true
+    }
+   },
+   {
+    "id": "W3",
+    "definition": "T64 table definition",
+    "kind": "twist",
+    "channel": null,
+    "unit": "deg",
+    "stored": -4.332670090671979,
+    "q0": -3.6706051072804122,
+    "gap_q0": -0.6620649833915664,
+    "verdict_q0": "RED",
+    "u_ref": 5.659819675152278e-07,
+    "leakage_per_rev": [
+     0.000196775967734375,
+     0.0002017526579933815,
+     0.00019630613291976573,
+     0.0001988694322188067,
+     0.00018745378789386535
+    ],
+    "leakage_all_windows_per_rev": [
+     3.002333443635763e-05,
+     2.9806393506248696e-05,
+     -5.57870540935923e-05,
+     2.9947840508803836e-05,
+     2.9483876227587302e-05
+    ],
+    "n_windows_rev0": 794,
+    "rev_means": [
+     -4.332670090671979,
+     -4.332623658338394,
+     -4.332631263954646,
+     -4.332630347068424,
+     -4.332630548930694
+    ],
+    "drift_last_prev": -4.643233358425647e-05,
+    "slope_per_rev": -7.239475253816704e-06,
+    "slope_se": 5.377444417157228e-06,
+    "slope_significant": false,
+    "window_means": {
+     "1": -4.332670090671979,
+     "2": -4.332814774578705,
+     "3": -4.33275266510162
+    },
+    "harmonic_amp": {
+     "1": 0.15626078422428422,
+     "2": 0.00034899732626281134,
+     "3": 3.258663775783953e-05
+    },
+    "resid_rms_after_1_2_3P": 0.0001985778057683575,
+    "leak_bound": {
+     "1": 6.87244843899546e-05,
+     "2": 1.534910918663495e-07,
+     "3": 1.433177353816196e-08,
+     "sum": 6.889230725535911e-05
+    },
+    "u_a": 4.643233358425647e-05,
+    "u_b": 0.0002017526579933815,
+    "u_c": 0.000144683906726506,
+    "value": -4.332670090671979,
+    "u_d": 4.329986209518972e-06,
+    "u_d_bound": null,
+    "u_d_how": "res_disp_max x |value| (shape-preserving estimate); bound NOT AVAILABLE (gradient of the ring read not stored)",
+    "u_e": 4.5783993190992596e-05,
+    "pair": {
+     "a_10s_run": -4.349302523126553,
+     "b_60s_run_same_window": -4.349237774782443
+    },
+    "u_e_how": "stored identical-configuration pair 11789731 / 11790528 on the revolution ending at 10 s: |a - b| / sqrt(2) (start-up transient only; one pair)",
+    "u_W": 0.0002017526579933815,
+    "u_row": 0.0002069276632557422,
+    "missing": [],
+    "complete": true,
+    "u_comb_with_ref": 0.00020692843728223868,
+    "resolution_with_ref": {
+     "ratio": -3199.4876687177953,
+     "resolved": true
+    },
+    "resolution": {
+     "ratio": -3199.49963661127,
+     "resolved": true
+    }
+   },
+   {
+    "id": "R1",
+    "definition": "T64 table definition",
+    "kind": "rigid",
+    "channel": "power",
+    "unit": "MW",
+    "stored": 15.830721,
+    "q0": 15.88421050159358,
+    "gap_q0": -0.0534895015935799,
+    "verdict_q0": "PASS",
+    "u_ref": 0.0003631584922043629,
+    "value": 15.830721,
+    "u_a": null,
+    "u_b": null,
+    "u_c": null,
+    "u_d": null,
+    "u_d_how": "not applicable: steady rigid computation, no time series",
+    "u_e": 3.5151262340316794e-15,
+    "u_e_how": "gate R of T65: the rigid CCBlade value against the stored twin, relative difference x value",
+    "u_W": null,
+    "u_row": 3.5151262340316794e-15,
+    "missing": [
+     "a",
+     "b",
+     "c",
+     "d"
+    ],
+    "complete": false,
+    "u_comb_with_ref": 0.0003631584922043629,
+    "resolution_with_ref": {
+     "ratio": -147.28968960329132,
+     "resolved": true
+    },
+    "note": "deterministic constant (round-off only): gap / u_row is not meaningful, the reference's own uncertainty is the error bar (resolution_with_ref)"
+   },
+   {
+    "id": "R2",
+    "definition": "T64 table definition",
+    "kind": "rigid",
+    "channel": "torque",
+    "unit": "MN m",
+    "stored": 19.99632936395772,
+    "q0": 20.063892242605206,
+    "gap_q0": -0.067562878647486,
+    "verdict_q0": "PASS",
+    "u_ref": 0.00046138627683944833,
+    "value": 19.99632936395772,
+    "u_a": null,
+    "u_b": null,
+    "u_c": null,
+    "u_d": null,
+    "u_d_how": "not applicable: steady rigid computation, no time series",
+    "u_e": 4.4400771090328596e-15,
+    "u_e_how": "gate R of T65: the rigid CCBlade value against the stored twin, relative difference x value",
+    "u_W": null,
+    "u_row": 4.4400771090328596e-15,
+    "missing": [
+     "a",
+     "b",
+     "c",
+     "d"
+    ],
+    "complete": false,
+    "u_comb_with_ref": 0.00046138627683944833,
+    "resolution_with_ref": {
+     "ratio": -146.4345214389554,
+     "resolved": true
+    },
+    "note": "deterministic constant (round-off only): gap / u_row is not meaningful, the reference's own uncertainty is the error bar (resolution_with_ref)"
+   },
+   {
+    "id": "R3",
+    "definition": "T64 table definition",
+    "kind": "rigid",
+    "channel": "thrust",
+    "unit": "MN",
+    "stored": 2.488962,
+    "q0": 2.4837685372854934,
+    "gap_q0": 0.0051934627145064916,
+    "verdict_q0": "PASS",
+    "u_ref": 1.1749371691571753e-05,
+    "value": 2.488962,
+    "u_a": null,
+    "u_b": null,
+    "u_c": null,
+    "u_d": null,
+    "u_d_how": "not applicable: steady rigid computation, no time series",
+    "u_e": 0.0,
+    "u_e_how": "gate R of T65: the rigid CCBlade value against the stored twin, relative difference x value",
+    "u_W": null,
+    "u_row": 0.0,
+    "missing": [
+     "a",
+     "b",
+     "c",
+     "d"
+    ],
+    "complete": false,
+    "u_comb_with_ref": 1.1749371691571753e-05,
+    "resolution_with_ref": {
+     "ratio": 442.02046295224017,
+     "resolved": true
+    },
+    "note": "deterministic constant (round-off only): gap / u_row is not meaningful, the reference's own uncertainty is the error bar (resolution_with_ref)"
+   }
+  ],
+  "both": [
+   {
+    "id": "P1",
+    "definition": "T64 table definition",
+    "kind": "rep",
+    "channel": "power",
+    "unit": "MW",
+    "stored": 15.437706221662467,
+    "q0": 15.254792300064402,
+    "gap_q0": 0.18291392159806463,
+    "verdict_q0": "PASS",
+    "u_ref": 0.00017147689814045464,
+    "leakage_per_rev": [
+     1.8146497387405702e-05,
+     1.793189044541066e-05,
+     -3.350096399046265e-05,
+     1.795764071843564e-05,
+     1.819972144190274e-05
+    ],
+    "leakage_all_windows_per_rev": [
+     1.8146497387405702e-05,
+     1.793189044541066e-05,
+     -3.350096399046265e-05,
+     1.795764071843564e-05,
+     1.819972144190274e-05
+    ],
+    "n_windows_rev0": 794,
+    "rev_means": [
+     15.437706221662467,
+     15.43769997481108,
+     15.437648423707438,
+     15.437710931989924,
+     15.437645012594457
+    ],
+    "drift_last_prev": 6.2468513863933595e-06,
+    "slope_per_rev": 1.11460957153851e-05,
+    "slope_se": 9.999766844955896e-06,
+    "slope_significant": false,
+    "window_means": {
+     "1": 15.437706221662467,
+     "2": 15.437703098236774,
+     "3": 15.437684888702224
+    },
+    "harmonic_amp": {
+     "1": 0.18477362372756348,
+     "2": 0.007047181293687915,
+     "3": 0.00017203068468748083
+    },
+    "resid_rms_after_1_2_3P": 0.00036179684772884876,
+    "leak_bound": {
+     "1": 8.126461211991557e-05,
+     "2": 3.0993920868428548e-06,
+     "3": 7.565999391768434e-08,
+     "sum": 8.443966420067612e-05
+    },
+    "u_a": 9.999766844955896e-06,
+    "u_b": 3.350096399046265e-05,
+    "u_c": 2.1332960242759214e-05,
+    "value": 15.437706221662467,
+    "u_d": 0.00017345906284688332,
+    "u_d_bound": 0.00017345906284688332,
+    "u_d_how": "res_force_max x kappa x |value| (Cauchy-Schwarz bound)",
+    "u_e": 3.211369084322221e-05,
+    "pair": {
+     "a_10s_run": 15.012092392947103,
+     "b_60s_run_same_window": 15.012046977329975
+    },
+    "u_e_how": "stored identical-configuration pair 11789731 / 11790528 on the revolution ending at 10 s: |a - b| / sqrt(2) (start-up transient only; one pair)",
+    "u_W": 3.350096399046265e-05,
+    "u_row": 0.00017955960072238783,
+    "missing": [],
+    "complete": true,
+    "u_comb_with_ref": 0.00024828607856151576,
+    "resolution_with_ref": {
+     "ratio": 736.7063133696623,
+     "resolved": true
+    },
+    "resolution": {
+     "ratio": 1018.680821644635,
+     "resolved": true
+    }
+   },
+   {
+    "id": "P2",
+    "definition": "T64 table definition",
+    "kind": "rep",
+    "channel": "torque",
+    "unit": "MN m",
+    "stored": 19.49989855163728,
+    "q0": 19.268854103417354,
+    "gap_q0": 0.23104444821992587,
+    "verdict_q0": "PASS",
+    "u_ref": 0.00021634615330867746,
+    "leakage_per_rev": [
+     2.292190711727926e-05,
+     2.2653509692105445e-05,
+     -4.231446297353614e-05,
+     2.2679936282798963e-05,
+     2.2987154224551887e-05
+    ],
+    "leakage_all_windows_per_rev": [
+     2.292190711727926e-05,
+     2.2653509692105445e-05,
+     -4.231446297353614e-05,
+     2.2679936282798963e-05,
+     2.2987154224551887e-05
+    ],
+    "n_windows_rev0": 794,
+    "rev_means": [
+     19.49989855163728,
+     19.49989086901763,
+     19.499825939470362,
+     19.499904798488664,
+     19.49982166246851
+    ],
+    "drift_last_prev": 7.682619649784783e-06,
+    "slope_per_rev": 1.3984886648726169e-05,
+    "slope_se": 1.2609975468362685e-05,
+    "slope_significant": false,
+    "window_means": {
+     "1": 19.49989855163728,
+     "2": 19.499894710327457,
+     "3": 19.49987180596388
+    },
+    "harmonic_amp": {
+     "1": 0.23339399095674543,
+     "2": 0.008901502828143485,
+     "3": 0.0002172980460291757
+    },
+    "resid_rms_after_1_2_3P": 0.00045701518708064537,
+    "leak_bound": {
+     "1": 0.00010264815812772124,
+     "2": 3.914933684375143e-06,
+     "3": 9.556881593977964e-08,
+     "sum": 0.00010665866062803617
+    },
+    "u_a": 1.2609975468362685e-05,
+    "u_b": 4.231446297353614e-05,
+    "u_c": 2.674567339866485e-05,
+    "value": 19.49989855163728,
+    "u_d": 0.00021910211788005187,
+    "u_d_bound": 0.00021910211788005187,
+    "u_d_how": "res_force_max x kappa x |value| (Cauchy-Schwarz bound)",
+    "u_e": 4.0671998358159304e-05,
+    "pair": {
+     "a_10s_run": 18.962291423173802,
+     "b_60s_run_same_window": 18.962233904282115
+    },
+    "u_e_how": "stored identical-configuration pair 11789731 / 11790528 on the revolution ending at 10 s: |a - b| / sqrt(2) (start-up transient only; one pair)",
+    "u_W": 4.231446297353614e-05,
+    "u_row": 0.0002268269456804218,
+    "missing": [],
+    "complete": true,
+    "u_comb_with_ref": 0.00031345832472303364,
+    "resolution_with_ref": {
+     "ratio": 737.0818702105703,
+     "resolved": true
+    },
+    "resolution": {
+     "ratio": 1018.5934811530115,
+     "resolved": true
+    }
+   },
+   {
+    "id": "P3",
+    "definition": "T64 table definition",
+    "kind": "rep",
+    "channel": "thrust",
+    "unit": "MN",
+    "stored": 2.273123732997481,
+    "q0": 2.1814553488058337,
+    "gap_q0": 0.09166838419164725,
+    "verdict_q0": "PASS",
+    "u_ref": 1.719854452497671e-05,
+    "leakage_per_rev": [
+     3.7751182748735346e-06,
+     3.749622513815609e-06,
+     -7.011287477709516e-06,
+     3.764444905129949e-06,
+     3.757477830212963e-06
+    ],
+    "leakage_all_windows_per_rev": [
+     3.7751182748735346e-06,
+     3.749622513815609e-06,
+     -7.011287477709516e-06,
+     3.764444905129949e-06,
+     3.757477830212963e-06
+    ],
+    "n_windows_rev0": 794,
+    "rev_means": [
+     2.273123732997481,
+     2.2731233337531487,
+     2.2731125119798237,
+     2.273123843828715,
+     2.273123404282116
+    ],
+    "drift_last_prev": 3.992443322609063e-07,
+    "slope_per_rev": 1.4735516120000865e-08,
+    "slope_se": 1.8088712740987451e-06,
+    "slope_significant": false,
+    "window_means": {
+     "1": 2.273123732997481,
+     "2": 2.273123533375315,
+     "3": 2.273119862662747
+    },
+    "harmonic_amp": {
+     "1": 0.02189178506936593,
+     "2": 0.00040997301687931945,
+     "3": 7.584984552142343e-06
+    },
+    "resid_rms_after_1_2_3P": 8.743172615463446e-06,
+    "leak_bound": {
+     "1": 9.628145978766103e-06,
+     "2": 1.8030856187465728e-07,
+     "3": 3.335915834569612e-09,
+     "sum": 9.81179045647533e-06
+    },
+    "u_a": 1.8088712740987451e-06,
+    "u_b": 7.011287477709516e-06,
+    "u_c": 3.870334734035197e-06,
+    "value": 2.273123732997481,
+    "u_d": 2.821655524034899e-06,
+    "u_d_bound": 2.821655524034899e-06,
+    "u_d_how": "res_force_max x kappa x |value| (Cauchy-Schwarz bound)",
+    "u_e": 2.200580423371229e-06,
+    "pair": {
+     "a_10s_run": 2.2081490554156167,
+     "b_60s_run_same_window": 2.208145943324937
+    },
+    "u_e_how": "stored identical-configuration pair 11789731 / 11790528 on the revolution ending at 10 s: |a - b| / sqrt(2) (start-up transient only; one pair)",
+    "u_W": 7.011287477709516e-06,
+    "u_row": 7.87162284355187e-06,
+    "missing": [],
+    "complete": true,
+    "u_comb_with_ref": 1.8914343233872384e-05,
+    "resolution_with_ref": {
+     "ratio": 4846.501041996779,
+     "resolved": true
+    },
+    "resolution": {
+     "ratio": 11645.42382346716,
+     "resolved": true
+    }
+   },
+   {
+    "id": "D1",
+    "definition": "nodal at X+U (reported)",
+    "kind": "dnodal",
+    "channel": "power",
+    "unit": "%",
+    "stored": -1.0117789751263833,
+    "q0": -3.961826764454784,
+    "gap_q0": 2.950047789328401,
+    "verdict_q0": "RED",
+    "u_ref": 0.0010813161493898882,
+    "leakage_per_rev": [
+     -5.212839710999617e-07,
+     -5.545280354901649e-07,
+     1.3380869803292228e-06,
+     -1.2476290256469014e-06,
+     -6.283222862446536e-06
+    ],
+    "leakage_all_windows_per_rev": [
+     -5.212839710999617e-07,
+     -5.545280354901649e-07,
+     1.3380869803292228e-06,
+     -1.2476290256469014e-06,
+     -6.283222862446536e-06
+    ],
+    "n_windows_rev0": 794,
+    "rev_means": [
+     -1.0117789751263642,
+     -1.011790273240992,
+     -1.0117793091354188,
+     -1.011774360403488,
+     -1.0124847094696752
+    ],
+    "drift_last_prev": 1.1298114627855682e-05,
+    "slope_per_rev": 0.00013955558491175686,
+    "slope_se": 8.202629566240537e-05,
+    "slope_significant": false,
+    "window_means": {
+     "1": -1.0117789751263642,
+     "2": -1.011784624183678,
+     "3": -1.011782853989109
+    },
+    "harmonic_amp": {
+     "1": 0.0003036370712089316,
+     "2": 0.00034776625194145116,
+     "3": 0.0013479645734268313
+    },
+    "resid_rms_after_1_2_3P": 0.0047389879338848575,
+    "leak_bound": {
+     "1": 1.3354151052101784e-07,
+     "2": 1.5294965808581702e-07,
+     "3": 5.928418619736501e-07,
+     "sum": 8.79333030580485e-07
+    },
+    "u_a": 8.202629566240537e-05,
+    "u_b": 6.283222862446536e-06,
+    "u_c": 5.649057313927841e-06,
+    "value": -1.0117789751263642,
+    "u_d": 0.0011122380362285243,
+    "u_d_bound": 0.0011122380362285243,
+    "u_d_how": "res_force_max x kappa, propagated into D = 100 (flex / rigid - 1) (bound)",
+    "u_e": 5.58102935238137e-05,
+    "pair": {
+     "a_10s_run": -13.491021022977245,
+     "b_60s_run_same_window": -13.491099950651266
+    },
+    "u_e_how": "stored identical-configuration pair 11789731 / 11790528 on the revolution ending at 10 s: |a - b| / sqrt(2) (start-up transient only; one pair)",
+    "u_W": 8.202629566240537e-05,
+    "u_row": 0.0011166541771187688,
+    "missing": [],
+    "complete": true,
+    "u_comb_with_ref": 0.001554400580998402,
+    "resolution_with_ref": {
+     "ratio": 1897.8684294067655,
+     "resolved": true
+    },
+    "resolution": {
+     "ratio": 2641.8633895591743,
+     "resolved": true
+    },
+    "u_row_over_0p2pp": 0.0055832708855938435
+   },
+   {
+    "id": "D1",
+    "definition": "CCBlade integral (diagnostic)",
+    "kind": "dccb",
+    "channel": "power",
+    "unit": "%",
+    "stored": -2.482609422360571,
+    "q0": -3.961826764454784,
+    "gap_q0": 1.4792173420942132,
+    "verdict_q0": "RED",
+    "u_ref": 0.0010813161493898882,
+    "leakage_per_rev": [
+     0.00011462836823694644,
+     0.00011327273232986101,
+     -0.00021161994813789775,
+     0.0001134353924485687,
+     0.00011496457562021334
+    ],
+    "leakage_all_windows_per_rev": [
+     0.00011462836823694644,
+     0.00011327273232986101,
+     -0.00021161994813789775,
+     0.0001134353924485687,
+     0.00011496457562021334
+    ],
+    "n_windows_rev0": 794,
+    "rev_means": [
+     -2.4826094223605755,
+     -2.4826488826688413,
+     -2.482974522309633,
+     -2.4825796680152297,
+     -2.482996069735925
+    ],
+    "drift_last_prev": 3.9460308265848454e-05,
+    "slope_per_rev": 7.040800970897342e-05,
+    "slope_se": 6.316684325234707e-05,
+    "slope_significant": false,
+    "window_means": {
+     "1": -2.4826094223605755,
+     "2": -2.4826291525147086,
+     "3": -2.4827441790780744
+    },
+    "harmonic_amp": {
+     "1": 1.1671838662276468,
+     "2": 0.04451585752575606,
+     "3": 0.0010866888661530067
+    },
+    "resid_rms_after_1_2_3P": 0.002285409762509018,
+    "leak_bound": {
+     "1": 0.0005133348702489285,
+     "2": 1.957833789204947e-05,
+     "3": 4.779314408526276e-07,
+     "sum": 0.0005333911395818306
+    },
+    "u_a": 6.316684325234707e-05,
+    "u_b": 0.00021161994813789775,
+    "u_c": 0.00013475671749896279,
+    "value": -2.4826094223605755,
+    "u_d": 0.0010957116904540525,
+    "u_d_bound": 0.0010957116904540525,
+    "u_d_how": "res_force_max x kappa, propagated into D = 100 (flex / rigid - 1) (bound)",
+    "u_e": 0.0002028567772890481,
+    "pair": {
+     "a_10s_run": -5.171140307333666,
+     "b_60s_run_same_window": -5.171427190139328
+    },
+    "u_e_how": "stored identical-configuration pair 11789731 / 11790528 on the revolution ending at 10 s: |a - b| / sqrt(2) (start-up transient only; one pair)",
+    "u_W": 0.00021161994813789775,
+    "u_row": 0.0011342477609145466,
+    "missing": [],
+    "complete": true,
+    "u_comb_with_ref": 0.001567087297527179,
+    "resolution_with_ref": {
+     "ratio": 943.9278490919924,
+     "resolved": true
+    },
+    "resolution": {
+     "ratio": 1304.1395302394221,
+     "resolved": true
+    },
+    "u_row_over_0p2pp": 0.0056712388045727325
+   },
+   {
+    "id": "D2",
+    "definition": "nodal at X+U (reported)",
+    "kind": "dnodal",
+    "channel": "torque",
+    "unit": "%",
+    "stored": -1.0108064386181468,
+    "q0": -3.961818721508695,
+    "gap_q0": 2.9510122828905483,
+    "verdict_q0": "RED",
+    "u_ref": 0.001067433137042606,
+    "leakage_per_rev": [
+     0.0009596920572279011,
+     0.0009570231991142819,
+     -0.001787055270570992,
+     0.0009582515910597778,
+     0.0009583743378442922
+    ],
+    "leakage_all_windows_per_rev": [
+     0.0009596920572279011,
+     0.0009570231991142819,
+     -0.001787055270570992,
+     0.0009582515910597778,
+     0.0009583743378442922
+    ],
+    "n_windows_rev0": 794,
+    "rev_means": [
+     -1.0108064386181297,
+     -1.010849277765711,
+     -1.013596642208395,
+     -1.01077251878138,
+     -1.0111924633674938
+    ],
+    "drift_last_prev": 4.2839147581297254e-05,
+    "slope_per_rev": 6.952905143984775e-05,
+    "slope_se": 0.00044196006339763705,
+    "slope_significant": false,
+    "window_means": {
+     "1": -1.0108064386181297,
+     "2": -1.0108278581919201,
+     "3": -1.0117500109533921
+    },
+    "harmonic_amp": {
+     "1": 3.099473203935133,
+     "2": 0.04376365299073266,
+     "3": 0.0011069518003111241
+    },
+    "resid_rms_after_1_2_3P": 0.0025151373308314605,
+    "leak_bound": {
+     "1": 0.0013631679815147063,
+     "2": 1.924751388080585e-05,
+     "3": 4.868431851611659e-07,
+     "sum": 0.0013829023385806734
+    },
+    "u_a": 0.00044196006339763705,
+    "u_b": 0.001787055270570992,
+    "u_c": 0.0009435723352624326,
+    "value": -1.0108064386181297,
+    "u_d": 0.00111224896371146,
+    "u_d_bound": 0.00111224896371146,
+    "u_d_how": "res_force_max x kappa, propagated into D = 100 (flex / rigid - 1) (bound)",
+    "u_e": 0.0001840226653634921,
+    "pair": {
+     "a_10s_run": -5.764810167358617,
+     "b_60s_run_same_window": -5.7650704147077585
+    },
+    "u_e_how": "stored identical-configuration pair 11789731 / 11790528 on the revolution ending at 10 s: |a - b| / sqrt(2) (start-up transient only; one pair)",
+    "u_W": 0.001787055270570992,
+    "u_row": 0.002112943122452723,
+    "missing": [],
+    "complete": true,
+    "u_comb_with_ref": 0.0023672646959680874,
+    "resolution_with_ref": {
+     "ratio": 1246.5915991214233,
+     "resolved": true
+    },
+    "resolution": {
+     "ratio": 1396.6359300126296,
+     "resolved": true
+    },
+    "u_row_over_0p2pp": 0.010564715612263614
+   },
+   {
+    "id": "D2",
+    "definition": "CCBlade integral (diagnostic)",
+    "kind": "dccb",
+    "channel": "torque",
+    "unit": "%",
+    "stored": -2.482610917547324,
+    "q0": -3.961818721508695,
+    "gap_q0": 1.479207803961371,
+    "verdict_q0": "RED",
+    "u_ref": 0.001067433137042606,
+    "leakage_per_rev": [
+     0.0001146305725283625,
+     0.00011328833907642277,
+     -0.0002116111495711337,
+     0.00011342049627183215,
+     0.00011495686794615878
+    ],
+    "leakage_all_windows_per_rev": [
+     0.0001146305725283625,
+     0.00011328833907642277,
+     -0.0002116111495711337,
+     0.00011342049627183215,
+     0.00011495686794615878
+    ],
+    "n_windows_rev0": 794,
+    "rev_means": [
+     -2.4826109175473294,
+     -2.4826493376964063,
+     -2.482974045022804,
+     -2.4825796775572613,
+     -2.482995433957346
+    ],
+    "drift_last_prev": 3.8420149076845433e-05,
+    "slope_per_rev": 6.993726808894243e-05,
+    "slope_se": 6.306145033299369e-05,
+    "slope_significant": false,
+    "window_means": {
+     "1": -2.4826109175473294,
+     "2": -2.4826301276218676,
+     "3": -2.482744670460567
+    },
+    "harmonic_amp": {
+     "1": 1.1671841556183056,
+     "2": 0.04451568362840239,
+     "3": 0.001086689658685676
+    },
+    "resid_rms_after_1_2_3P": 0.0022854953679433865,
+    "leak_bound": {
+     "1": 0.0005133349975247765,
+     "2": 1.9578261410962997e-05,
+     "3": 4.779317894126363e-07,
+     "sum": 0.0005333911907251522
+    },
+    "u_a": 6.306145033299369e-05,
+    "u_b": 0.0002116111495711337,
+    "u_c": 0.00013375291323747263,
+    "value": -2.4826109175473294,
+    "u_d": 0.0010957116736540376,
+    "u_d_bound": 0.0010957116736540376,
+    "u_d_how": "res_force_max x kappa, propagated into D = 100 (flex / rigid - 1) (bound)",
+    "u_e": 0.00020339731912934292,
+    "pair": {
+     "a_10s_run": -5.171139956867436,
+     "b_60s_run_same_window": -5.171427604114699
+    },
+    "u_e_how": "stored identical-configuration pair 11789731 / 11790528 on the revolution ending at 10 s: |a - b| / sqrt(2) (start-up transient only; one pair)",
+    "u_W": 0.0002116111495711337,
+    "u_row": 0.0011343429022273436,
+    "missing": [],
+    "complete": true,
+    "u_comb_with_ref": 0.0015576094895352211,
+    "resolution_with_ref": {
+     "ratio": 949.6653775541361,
+     "resolved": true
+    },
+    "resolution": {
+     "ratio": 1304.021738979339,
+     "resolved": true
+    },
+    "u_row_over_0p2pp": 0.005671714511136718
+   },
+   {
+    "id": "D3",
+    "definition": "nodal at X+U (reported)",
+    "kind": "dnodal",
+    "channel": "thrust",
+    "unit": "%",
+    "stored": -8.673086226656407,
+    "q0": -12.171476522026612,
+    "gap_q0": 3.4983902953702053,
+    "verdict_q0": "RED",
+    "u_ref": 0.0005236401422177295,
+    "leakage_per_rev": [
+     8.945648506042403e-05,
+     9.041913812346536e-05,
+     -0.0001677046208978794,
+     8.929576179461662e-05,
+     9.100935296757484e-05
+    ],
+    "leakage_all_windows_per_rev": [
+     8.945648506042403e-05,
+     9.041913812346536e-05,
+     -0.0001677046208978794,
+     8.929576179461662e-05,
+     9.100935296757484e-05
+    ],
+    "n_windows_rev0": 794,
+    "rev_means": [
+     -8.673086226656421,
+     -8.673100769394342,
+     -8.673360597415684,
+     -8.673081945808724,
+     -8.673096503726955
+    ],
+    "drift_last_prev": 1.4542737920564264e-05,
+    "slope_per_rev": 1.7305554547040414e-07,
+    "slope_se": 4.405303641678383e-05,
+    "slope_significant": false,
+    "window_means": {
+     "1": -8.673086226656421,
+     "2": -8.67309349802538,
+     "3": -8.67318245636915
+    },
+    "harmonic_amp": {
+     "1": 0.8015841724449406,
+     "2": 0.032147071269279695,
+     "3": 0.002013362979310951
+    },
+    "resid_rms_after_1_2_3P": 0.0010599102053444813,
+    "leak_bound": {
+     "1": 0.0003525418051617956,
+     "2": 1.4138472412568981e-05,
+     "3": 8.85487557324376e-07,
+     "sum": 0.00036756576513168895
+    },
+    "u_a": 4.405303641678383e-05,
+    "u_b": 0.0001677046208978794,
+    "u_c": 9.622971272804648e-05,
+    "value": -8.673086226656421,
+    "u_d": 0.00011336518421802047,
+    "u_d_bound": 0.00011336518421802047,
+    "u_d_how": "res_force_max x kappa, propagated into D = 100 (flex / rigid - 1) (bound)",
+    "u_e": 8.990882860099495e-05,
+    "pair": {
+     "a_10s_run": -11.787162318230788,
+     "b_60s_run_same_window": -11.787289468515572
+    },
+    "u_e_how": "stored identical-configuration pair 11789731 / 11790528 on the revolution ending at 10 s: |a - b| / sqrt(2) (start-up transient only; one pair)",
+    "u_W": 0.0001677046208978794,
+    "u_row": 0.00022149515191915658,
+    "missing": [],
+    "complete": true,
+    "u_comb_with_ref": 0.0005685587927958675,
+    "resolution_with_ref": {
+     "ratio": 6153.084500139372,
+     "resolved": true
+    },
+    "resolution": {
+     "ratio": 15794.432812900037,
+     "resolved": true
+    },
+    "u_row_over_0p2pp": 0.0011074757595957829
+   },
+   {
+    "id": "D3",
+    "definition": "CCBlade integral (diagnostic)",
+    "kind": "dccb",
+    "channel": "thrust",
+    "unit": "%",
+    "stored": -8.671815586759317,
+    "q0": -12.171476522026612,
+    "gap_q0": 3.499660935267295,
+    "verdict_q0": "RED",
+    "u_ref": 0.0005236401422177295,
+    "leakage_per_rev": [
+     0.0001516744086451638,
+     0.00015065005544556698,
+     -0.0002816952489137492,
+     0.00015124558051482495,
+     0.0001509656615770183
+    ],
+    "leakage_all_windows_per_rev": [
+     0.0001516744086451638,
+     0.00015065005544556698,
+     -0.0002816952489137492,
+     0.00015124558051482495,
+     0.0001509656615770183
+    ],
+    "n_windows_rev0": 794,
+    "rev_means": [
+     -8.671815586759323,
+     -8.671831627355571,
+     -8.672266417989961,
+     -8.671811133849321,
+     -8.671828793685572
+    ],
+    "drift_last_prev": 1.604059624860099e-05,
+    "slope_per_rev": 5.920346252438041e-07,
+    "slope_se": 7.26757311563985e-05,
+    "slope_significant": false,
+    "window_means": {
+     "1": -8.671815586759323,
+     "2": -8.671823607057448,
+     "3": -8.671971086717038
+    },
+    "harmonic_amp": {
+     "1": 0.8795548411760373,
+     "2": 0.016471646812043227,
+     "3": 0.000304744901429332
+    },
+    "resid_rms_after_1_2_3P": 0.0003512778778343466,
+    "leak_bound": {
+     "1": 0.0003868338000003306,
+     "2": 7.244327860877359e-06,
+     "3": 1.3402839981992176e-07,
+     "sum": 0.00039421215626102784
+    },
+    "u_a": 7.26757311563985e-05,
+    "u_b": 0.0002816952489137492,
+    "u_c": 0.0001554999577155769,
+    "value": -8.671815586759323,
+    "u_d": 0.00011336676147843646,
+    "u_d_bound": 0.00011336676147843646,
+    "u_d_how": "res_force_max x kappa, propagated into D = 100 (flex / rigid - 1) (bound)",
+    "u_e": 8.841358339564033e-05,
+    "pair": {
+     "a_10s_run": -11.282328710284881,
+     "b_60s_run_same_window": -11.282453745973617
+    },
+    "u_e_how": "stored identical-configuration pair 11789731 / 11790528 on the revolution ending at 10 s: |a - b| / sqrt(2) (start-up transient only; one pair)",
+    "u_W": 0.0002816952489137492,
+    "u_row": 0.00031626128058544515,
+    "missing": [],
+    "complete": true,
+    "u_comb_with_ref": 0.000611735397160692,
+    "resolution_with_ref": {
+     "ratio": 5720.873684129801,
+     "resolved": true
+    },
+    "resolution": {
+     "ratio": 11065.726821787728,
+     "resolved": true
+    },
+    "u_row_over_0p2pp": 0.0015813064029272256
+   },
+   {
+    "id": "F1",
+    "definition": "T64 table definition",
+    "kind": "snap",
+    "channel": "flap",
+    "unit": "m",
+    "stored": 14.472961399772904,
+    "q0": 14.999205182911462,
+    "gap_q0": -0.5262437831385576,
+    "verdict_q0": "PASS",
+    "u_ref": 0.0005206194754237004,
+    "proxy": {
+     "series": "bem_report Tip Disp Y scaled by row / proxy = 1.006773",
+     "scale": 1.0067727786323353
+    },
+    "sampling_leak_per_group": [
+     0.0008105743633457507,
+     0.0008731571810471905,
+     0.0009184816344998126,
+     0.0009669761405639576,
+     0.001006778843240852
+    ],
+    "leakage_per_rev": null,
+    "rev_means": [
+     14.4729613997729,
+     14.47301244439811,
+     14.473059832414481,
+     14.473118050495174,
+     14.473135342889615
+    ],
+    "drift_last_prev": -5.104462520932884e-05,
+    "slope_per_rev": -4.534923304812593e-05,
+    "slope_se": 3.7903941319320557e-06,
+    "slope_significant": true,
+    "window_means": {
+     "1": 14.4729613997729,
+     "2": 14.472986922085505,
+     "3": 14.473011225528497
+    },
+    "harmonic_amp": {
+     "1": 0.13772730430982555,
+     "2": 0.0029863513741004476,
+     "3": 2.8089945980565902e-05
+    },
+    "resid_rms_after_1_2_3P": 4.417024886543707e-05,
+    "leak_bound": {
+     "1": 6.0573342327051726e-05,
+     "2": 1.3134150281772375e-06,
+     "3": 1.2354105001085082e-08,
+     "sum": 6.189911146023005e-05
+    },
+    "u_a": 5.104462520932884e-05,
+    "u_b": 0.001006778843240852,
+    "u_c": 4.982575559608904e-05,
+    "value": 14.4729613997729,
+    "u_d": 1.4449993171855495e-05,
+    "u_d_bound": 0.001329512194275301,
+    "u_d_how": "res_disp_max x |value| (shape-preserving estimate); bound res_disp_max x ||U||_2",
+    "u_e": 0.00011884264007860223,
+    "pair": {
+     "a_10s_run": 14.078341857169756,
+     "b_60s_run_same_window": 14.078173788296368
+    },
+    "u_e_how": "stored identical-configuration pair 11789731 / 11790528 on the revolution ending at 10 s: |a - b| / sqrt(2) (start-up transient only; one pair)",
+    "u_W": 0.001006778843240852,
+    "u_row": 0.0010138717939665285,
+    "missing": [],
+    "complete": true,
+    "u_comb_with_ref": 0.0011397283241156007,
+    "resolution_with_ref": {
+     "ratio": -461.7273888906016,
+     "resolved": true
+    },
+    "resolution": {
+     "ratio": -519.043715655365,
+     "resolved": true
+    }
+   },
+   {
+    "id": "E1",
+    "definition": "T64 table definition",
+    "kind": "snap",
+    "channel": "edge",
+    "unit": "m",
+    "stored": -1.482065581449833,
+    "q0": -1.5602187915139003,
+    "gap_q0": 0.07815321006406739,
+    "verdict_q0": "RED",
+    "u_ref": 0.00011166001857887409,
+    "proxy": {
+     "series": "bem_report Tip Disp X scaled by row / proxy = -0.996979",
+     "scale": -0.9969791292520471
+    },
+    "sampling_leak_per_group": [
+     -0.00029155395956736996,
+     -0.0002985568425679652,
+     -0.0003002197531156714,
+     -0.0002910343256581349,
+     -0.00038456378992468565
+    ],
+    "leakage_per_rev": null,
+    "rev_means": [
+     -1.4820655814498336,
+     -1.4820722534513966,
+     -1.482073998175344,
+     -1.4820629963504328,
+     -1.4821345897941547
+    ],
+    "drift_last_prev": 6.6720015630128415e-06,
+    "slope_per_rev": 1.2875958767984146e-05,
+    "slope_se": 7.952877341874854e-06,
+    "slope_significant": false,
+    "window_means": {
+     "1": -1.4820655814498336,
+     "2": -1.482068917450615,
+     "3": -1.4820706110255246
+    },
+    "harmonic_amp": {
+     "1": 0.03330169923989099,
+     "2": 0.0006816733716085783,
+     "3": 2.3276687774363915e-05
+    },
+    "resid_rms_after_1_2_3P": 0.00017759771385688028,
+    "leak_bound": {
+     "1": 1.4646298627849696e-05,
+     "2": 2.9980398768334577e-07,
+     "3": 1.0237208894631416e-08,
+     "sum": 1.4956339824427674e-05
+    },
+    "u_a": 7.952877341874854e-06,
+    "u_b": 0.00038456378992468565,
+    "u_c": 5.029575691040122e-06,
+    "value": -1.4820655814498336,
+    "u_d": 1.4797135804237123e-06,
+    "u_d_bound": 0.001329512194275301,
+    "u_d_how": "res_disp_max x |value| (shape-preserving estimate); bound res_disp_max x ||U||_2",
+    "u_e": 1.0046927558938101e-05,
+    "pair": {
+     "a_10s_run": -1.444391327143434,
+     "b_60s_run_same_window": -1.44437711864222
+    },
+    "u_e_how": "stored identical-configuration pair 11789731 / 11790528 on the revolution ending at 10 s: |a - b| / sqrt(2) (start-up transient only; one pair)",
+    "u_W": 0.00038456378992468565,
+    "u_row": 0.00038469785394110585,
+    "missing": [],
+    "complete": true,
+    "u_comb_with_ref": 0.0004005750848167256,
+    "resolution_with_ref": {
+     "ratio": 195.10252391215167,
+     "resolved": true
+    },
+    "resolution": {
+     "ratio": 203.15478566727856,
+     "resolved": true
+    }
+   },
+   {
+    "id": "W1",
+    "definition": "T64 table definition",
+    "kind": "twist",
+    "channel": null,
+    "unit": "deg",
+    "stored": -0.4597069288469846,
+    "q0": -0.9080926389310003,
+    "gap_q0": 0.44838571008401573,
+    "verdict_q0": "RED",
+    "u_ref": 8.27537112912946e-06,
+    "leakage_per_rev": [
+     9.422436546607793e-05,
+     9.384691145375434e-05,
+     9.456850350308965e-05,
+     9.422293286576178e-05,
+     9.292531357879552e-05
+    ],
+    "leakage_all_windows_per_rev": [
+     1.4130018390179355e-05,
+     1.4065226260018271e-05,
+     -2.6296701166772518e-05,
+     1.4114741769488681e-05,
+     1.3937878919068059e-05
+    ],
+    "n_windows_rev0": 794,
+    "rev_means": [
+     -0.4597069288469846,
+     -0.4597078370899722,
+     -0.4597074773538899,
+     -0.45970812493698293,
+     -0.45970113408662755
+    ],
+    "drift_last_prev": 9.082429875961751e-07,
+    "slope_per_rev": -1.130167370294091e-06,
+    "slope_se": 8.443642250622158e-07,
+    "slope_significant": false,
+    "window_means": {
+     "1": -0.4597069288469846,
+     "2": -0.45978757129839204,
+     "3": -0.4597604961059171
+    },
+    "harmonic_amp": {
+     "1": 0.05608030209763677,
+     "2": 0.0003294629614491584,
+     "3": 1.1079779866384446e-05
+    },
+    "resid_rms_after_1_2_3P": 6.675505745852545e-05,
+    "leak_bound": {
+     "1": 2.4664472696880393e-05,
+     "2": 1.4489976248205134e-07,
+     "3": 4.872945072693382e-09,
+     "sum": 2.481424540443514e-05
+    },
+    "u_a": 9.082429875961751e-07,
+    "u_b": 9.456850350308965e-05,
+    "u_c": 8.064245140743109e-05,
+    "value": -0.4597069288469846,
+    "u_d": 4.5897738544357764e-07,
+    "u_d_bound": null,
+    "u_d_how": "res_disp_max x |value| (shape-preserving estimate); bound NOT AVAILABLE (gradient of the ring read not stored)",
+    "u_e": 5.908729388134465e-06,
+    "pair": {
+     "a_10s_run": -0.4122188759886742,
+     "b_60s_run_same_window": -0.4122272321939113
+    },
+    "u_e_how": "stored identical-configuration pair 11789731 / 11790528 on the revolution ending at 10 s: |a - b| / sqrt(2) (start-up transient only; one pair)",
+    "u_W": 9.456850350308965e-05,
+    "u_row": 9.47540268169983e-05,
+    "missing": [],
+    "complete": true,
+    "u_comb_with_ref": 9.511470635691024e-05,
+    "resolution_with_ref": {
+     "ratio": 4714.157539439639,
+     "resolved": true
+    },
+    "resolution": {
+     "ratio": 4732.1018973684195,
+     "resolved": true
+    }
+   },
+   {
+    "id": "W2",
+    "definition": "T64 table definition",
+    "kind": "twist",
+    "channel": null,
+    "unit": "deg",
+    "stored": -1.8423011289231965,
+    "q0": -2.407142396549959,
+    "gap_q0": 0.5648412676267625,
+    "verdict_q0": "RED",
+    "u_ref": 2.977538340642738e-05,
+    "leakage_per_rev": [
+     0.00016681623423497882,
+     0.00016615122007590521,
+     0.00016761380694885197,
+     0.0001669770385832603,
+     0.00016474546383116184
+    ],
+    "leakage_all_windows_per_rev": [
+     2.5033182120326458e-05,
+     2.491098032098016e-05,
+     -4.658474990071326e-05,
+     2.5009368002759658e-05,
+     2.472352021154478e-05
+    ],
+    "n_windows_rev0": 794,
+    "rev_means": [
+     -1.8423011289231972,
+     -1.8423030770929827,
+     -1.8423020528905525,
+     -1.8423023888304506,
+     -1.8422955225703317
+    ],
+    "drift_last_prev": 1.948169785492837e-06,
+    "slope_per_rev": -1.1900968260815817e-06,
+    "slope_se": 8.769191957026068e-07,
+    "slope_significant": false,
+    "window_means": {
+     "1": -1.8423011289231972,
+     "2": -1.8424440464454999,
+     "3": -1.8423960340002268
+    },
+    "harmonic_amp": {
+     "1": 0.10965880676583009,
+     "2": 0.00048543544506277265,
+     "3": 1.681767095122328e-05
+    },
+    "resid_rms_after_1_2_3P": 9.40568538420123e-05,
+    "leak_bound": {
+     "1": 4.822863901017171e-05,
+     "2": 2.1349738489744982e-07,
+     "3": 7.3964995500117775e-09,
+     "sum": 4.844953289461917e-05
+    },
+    "u_a": 1.948169785492837e-06,
+    "u_b": 0.00016761380694885197,
+    "u_c": 0.00014291752230266574,
+    "value": -1.8423011289231972,
+    "u_d": 1.8393774430891243e-06,
+    "u_d_bound": null,
+    "u_d_how": "res_disp_max x |value| (shape-preserving estimate); bound NOT AVAILABLE (gradient of the ring read not stored)",
+    "u_e": 1.2164509585659432e-05,
+    "pair": {
+     "a_10s_run": -2.213597789148028,
+     "b_60s_run_same_window": -2.2136149923624635
+    },
+    "u_e_how": "stored identical-configuration pair 11789731 / 11790528 on the revolution ending at 10 s: |a - b| / sqrt(2) (start-up transient only; one pair)",
+    "u_W": 0.00016761380694885197,
+    "u_row": 0.0001680647104026445,
+    "missing": [],
+    "complete": true,
+    "u_comb_with_ref": 0.00017068192739632545,
+    "resolution_with_ref": {
+     "ratio": 3309.320888527315,
+     "resolved": true
+    },
+    "resolution": {
+     "ratio": 3360.855864824521,
+     "resolved": true
+    }
+   },
+   {
+    "id": "W3",
+    "definition": "T64 table definition",
+    "kind": "twist",
+    "channel": null,
+    "unit": "deg",
+    "stored": -3.3039446934558567,
+    "q0": -3.6706051072804122,
+    "gap_q0": 0.3666604138245555,
+    "verdict_q0": "RED",
+    "u_ref": 5.659819675152278e-07,
+    "leakage_per_rev": [
+     0.00021431153264162006,
+     0.00021617524670114463,
+     0.00021517941445203803,
+     0.00020986080205354085,
+     0.00021476600981795713
+    ],
+    "leakage_all_windows_per_rev": [
+     3.172641965898393e-05,
+     3.154644573299947e-05,
+     -5.907413982875198e-05,
+     3.175997394944119e-05,
+     3.1332973726705404e-05
+    ],
+    "n_windows_rev0": 794,
+    "rev_means": [
+     -3.3039446934558554,
+     -3.3039406894711694,
+     -3.3039421031944287,
+     -3.3039513113931482,
+     -3.3039403151828513
+    ],
+    "drift_last_prev": -4.0039846860295825e-06,
+    "slope_per_rev": 1.8653759730148737e-07,
+    "slope_se": 1.648911527954661e-06,
+    "slope_significant": false,
+    "window_means": {
+     "1": -3.3039446934558554,
+     "2": -3.304125163955416,
+     "3": -3.3040652275204048
+    },
+    "harmonic_amp": {
+     "1": 0.14852990393676171,
+     "2": 0.0005224293622468835,
+     "3": 1.2744364233913616e-05
+    },
+    "resid_rms_after_1_2_3P": 0.0001280978918128198,
+    "leak_bound": {
+     "1": 6.532439418640192e-05,
+     "2": 2.2976752886046258e-07,
+     "3": 5.605037974326149e-09,
+     "sum": 6.555976675323671e-05
+    },
+    "u_a": 4.0039846860295825e-06,
+    "u_b": 0.00021617524670114463,
+    "u_c": 0.00018047049956049221,
+    "value": -3.3039446934558554,
+    "u_d": 3.2987014158259584e-06,
+    "u_d_bound": null,
+    "u_d_how": "res_disp_max x |value| (shape-preserving estimate); bound NOT AVAILABLE (gradient of the ring read not stored)",
+    "u_e": 4.5783993190992596e-05,
+    "pair": {
+     "a_10s_run": -4.349302523126553,
+     "b_60s_run_same_window": -4.349237774782443
+    },
+    "u_e_how": "stored identical-configuration pair 11789731 / 11790528 on the revolution ending at 10 s: |a - b| / sqrt(2) (start-up transient only; one pair)",
+    "u_W": 0.00021617524670114463,
+    "u_row": 0.00022099500616494565,
+    "missing": [],
+    "complete": true,
+    "u_comb_with_ref": 0.00022099573092128255,
+    "resolution_with_ref": {
+     "ratio": 1659.1289446906007,
+     "resolved": true
+    },
+    "resolution": {
+     "ratio": 1659.1343858281055,
+     "resolved": true
+    }
+   },
+   {
+    "id": "R1",
+    "definition": "T64 table definition",
+    "kind": "rigid",
+    "channel": "power",
+    "unit": "MW",
+    "stored": 15.830721,
+    "q0": 15.88421050159358,
+    "gap_q0": -0.0534895015935799,
+    "verdict_q0": "PASS",
+    "u_ref": 0.0003631584922043629,
+    "value": 15.830721,
+    "u_a": null,
+    "u_b": null,
+    "u_c": null,
+    "u_d": null,
+    "u_d_how": "not applicable: steady rigid computation, no time series",
+    "u_e": 3.5151262340316794e-15,
+    "u_e_how": "gate R of T65: the rigid CCBlade value against the stored twin, relative difference x value",
+    "u_W": null,
+    "u_row": 3.5151262340316794e-15,
+    "missing": [
+     "a",
+     "b",
+     "c",
+     "d"
+    ],
+    "complete": false,
+    "u_comb_with_ref": 0.0003631584922043629,
+    "resolution_with_ref": {
+     "ratio": -147.28968960329132,
+     "resolved": true
+    },
+    "note": "deterministic constant (round-off only): gap / u_row is not meaningful, the reference's own uncertainty is the error bar (resolution_with_ref)"
+   },
+   {
+    "id": "R2",
+    "definition": "T64 table definition",
+    "kind": "rigid",
+    "channel": "torque",
+    "unit": "MN m",
+    "stored": 19.99632936395772,
+    "q0": 20.063892242605206,
+    "gap_q0": -0.067562878647486,
+    "verdict_q0": "PASS",
+    "u_ref": 0.00046138627683944833,
+    "value": 19.99632936395772,
+    "u_a": null,
+    "u_b": null,
+    "u_c": null,
+    "u_d": null,
+    "u_d_how": "not applicable: steady rigid computation, no time series",
+    "u_e": 4.4400771090328596e-15,
+    "u_e_how": "gate R of T65: the rigid CCBlade value against the stored twin, relative difference x value",
+    "u_W": null,
+    "u_row": 4.4400771090328596e-15,
+    "missing": [
+     "a",
+     "b",
+     "c",
+     "d"
+    ],
+    "complete": false,
+    "u_comb_with_ref": 0.00046138627683944833,
+    "resolution_with_ref": {
+     "ratio": -146.4345214389554,
+     "resolved": true
+    },
+    "note": "deterministic constant (round-off only): gap / u_row is not meaningful, the reference's own uncertainty is the error bar (resolution_with_ref)"
+   },
+   {
+    "id": "R3",
+    "definition": "T64 table definition",
+    "kind": "rigid",
+    "channel": "thrust",
+    "unit": "MN",
+    "stored": 2.488962,
+    "q0": 2.4837685372854934,
+    "gap_q0": 0.0051934627145064916,
+    "verdict_q0": "PASS",
+    "u_ref": 1.1749371691571753e-05,
+    "value": 2.488962,
+    "u_a": null,
+    "u_b": null,
+    "u_c": null,
+    "u_d": null,
+    "u_d_how": "not applicable: steady rigid computation, no time series",
+    "u_e": 0.0,
+    "u_e_how": "gate R of T65: the rigid CCBlade value against the stored twin, relative difference x value",
+    "u_W": null,
+    "u_row": 0.0,
+    "missing": [
+     "a",
+     "b",
+     "c",
+     "d"
+    ],
+    "complete": false,
+    "u_comb_with_ref": 1.1749371691571753e-05,
+    "resolution_with_ref": {
+     "ratio": 442.02046295224017,
+     "resolved": true
+    },
+    "note": "deterministic constant (round-off only): gap / u_row is not meaningful, the reference's own uncertainty is the error bar (resolution_with_ref)"
+   }
+  ]
+ },
+ "gates": {
+  "production": {
+   "P1|T64 table definition": {
+    "ours": 15.234837947103273,
+    "stored": 15.234837947103273,
+    "rel": 0.0,
+    "limit": 1e-09,
+    "pass": true
+   },
+   "P2|T64 table definition": {
+    "ours": 19.243648879093197,
+    "stored": 19.243648879093197,
+    "rel": 0.0,
+    "limit": 1e-09,
+    "pass": true
+   },
+   "P3|T64 table definition": {
+    "ours": 2.223212955919396,
+    "stored": 2.223212955919396,
+    "rel": 0.0,
+    "limit": 1e-09,
+    "pass": true
+   },
+   "D1|nodal at X+U (reported)": {
+    "ours": -4.336303865005449,
+    "stored": -4.3363038650054495,
+    "rel": 2.220446049250313e-16,
+    "limit": 1e-09,
+    "pass": true
+   },
+   "D1|CCBlade integral (diagnostic)": {
+    "ours": -3.764094150852207,
+    "stored": -3.7640941508522046,
+    "rel": 6.661338147750939e-16,
+    "limit": 1e-09,
+    "pass": true
+   },
+   "D2|nodal at X+U (reported)": {
+    "ours": -4.335538509843191,
+    "stored": -4.33553850984319,
+    "rel": 4.440892098500626e-16,
+    "limit": 1e-09,
+    "pass": true
+   },
+   "D2|CCBlade integral (diagnostic)": {
+    "ours": -3.7640944572467734,
+    "stored": -3.7640944572467685,
+    "rel": 1.3322676295501878e-15,
+    "limit": 1e-09,
+    "pass": true
+   },
+   "D3|nodal at X+U (reported)": {
+    "ours": -11.159444800648023,
+    "stored": -11.159444800648023,
+    "rel": 0.0,
+    "limit": 1e-09,
+    "pass": true
+   },
+   "D3|CCBlade integral (diagnostic)": {
+    "ours": -10.677100467219722,
+    "stored": -10.677100467219715,
+    "rel": 6.661338147750939e-16,
+    "limit": 1e-09,
+    "pass": true
+   },
+   "F1|T64 table definition": {
+    "ours": 14.119510077310025,
+    "stored": 14.119510077310043,
+    "rel": 1.2212453270876722e-15,
+    "limit": 1e-09,
+    "pass": true
+   },
+   "E1|T64 table definition": {
+    "ours": -1.4254818069040454,
+    "stored": -1.425481806904047,
+    "rel": 1.1102230246251565e-15,
+    "limit": 1e-09,
+    "pass": true
+   },
+   "W1|T64 table definition": {
+    "ours": -0.3946349358989771,
+    "stored": -0.39463493589897697,
+    "rel": 2.220446049250313e-16,
+    "limit": 1e-09,
+    "pass": true
+   },
+   "W2|T64 table definition": {
+    "ours": -2.186256201177235,
+    "stored": -2.1862562011772346,
+    "rel": 2.220446049250313e-16,
+    "limit": 1e-09,
+    "pass": true
+   },
+   "W3|T64 table definition": {
+    "ours": -4.322485138337676,
+    "stored": -4.322485138337675,
+    "rel": 2.220446049250313e-16,
+    "limit": 1e-09,
+    "pass": true
+   }
+  },
+  "box": {
+   "P1|T64 table definition": {
+    "ours": 15.417445806045338,
+    "stored": 15.417445806045338,
+    "rel": 0.0,
+    "limit": 1e-09,
+    "pass": true
+   },
+   "P2|T64 table definition": {
+    "ours": 19.474307052896727,
+    "stored": 19.474307052896727,
+    "rel": 0.0,
+    "limit": 1e-09,
+    "pass": true
+   },
+   "P3|T64 table definition": {
+    "ours": 2.2742014811083124,
+    "stored": 2.2742014811083124,
+    "rel": 0.0,
+    "limit": 1e-09,
+    "pass": true
+   },
+   "D1|nodal at X+U (reported)": {
+    "ours": -3.2147858548581754,
+    "stored": -3.2147858548583046,
+    "rel": 4.0190073491430667e-14,
+    "limit": 1e-09,
+    "pass": true
+   },
+   "D1|CCBlade integral (diagnostic)": {
+    "ours": -2.6105910560717045,
+    "stored": -2.6105910560717023,
+    "rel": 8.881784197001252e-16,
+    "limit": 1e-09,
+    "pass": true
+   },
+   "D2|nodal at X+U (reported)": {
+    "ours": -3.213838269549429,
+    "stored": -3.213838269549562,
+    "rel": 4.141131881851834e-14,
+    "limit": 1e-09,
+    "pass": true
+   },
+   "D2|CCBlade integral (diagnostic)": {
+    "ours": -2.610591898231774,
+    "stored": -2.6105918982317666,
+    "rel": 2.886579864025407e-15,
+    "limit": 1e-09,
+    "pass": true
+   },
+   "D3|nodal at X+U (reported)": {
+    "ours": -9.058463954216476,
+    "stored": -9.05846395421646,
+    "rel": 1.7763568394002505e-15,
+    "limit": 1e-09,
+    "pass": true
+   },
+   "D3|CCBlade integral (diagnostic)": {
+    "ours": -8.628514477898335,
+    "stored": -8.62851447789833,
+    "rel": 6.661338147750939e-16,
+    "limit": 1e-09,
+    "pass": true
+   },
+   "F1|T64 table definition": {
+    "ours": 14.83527841190474,
+    "stored": 14.835278411904726,
+    "rel": 8.881784197001252e-16,
+    "limit": 1e-09,
+    "pass": true
+   },
+   "E1|T64 table definition": {
+    "ours": -1.471233759176409,
+    "stored": -1.4712337591764075,
+    "rel": 1.1102230246251565e-15,
+    "limit": 1e-09,
+    "pass": true
+   },
+   "W1|T64 table definition": {
+    "ours": -0.44365943378082834,
+    "stored": -0.4436594337808284,
+    "rel": 1.1102230246251565e-16,
+    "limit": 1e-09,
+    "pass": true
+   },
+   "W2|T64 table definition": {
+    "ours": -1.8128757325900116,
+    "stored": -1.8128757325900107,
+    "rel": 4.440892098500626e-16,
+    "limit": 1e-09,
+    "pass": true
+   },
+   "W3|T64 table definition": {
+    "ours": -3.2642954327822,
+    "stored": -3.2642954327822,
+    "rel": 0.0,
+    "limit": 1e-09,
+    "pass": true
+   }
+  },
+  "follow": {
+   "P1|T64 table definition": {
+    "ours": 15.2498961209068,
+    "stored": 15.2498961209068,
+    "rel": 0.0,
+    "limit": 1e-09,
+    "pass": true
+   },
+   "P2|T64 table definition": {
+    "ours": 19.262669622166246,
+    "stored": 19.262669622166246,
+    "rel": 0.0,
+    "limit": 1e-09,
+    "pass": true
+   },
+   "P3|T64 table definition": {
+    "ours": 2.2226402795969773,
+    "stored": 2.2226402795969773,
+    "rel": 0.0,
+    "limit": 1e-09,
+    "pass": true
+   },
+   "D1|nodal at X+U (reported)": {
+    "ours": -2.4034474771701984,
+    "stored": -2.4034474771704692,
+    "rel": 1.1268763699945339e-13,
+    "limit": 1e-09,
+    "pass": true
+   },
+   "D1|CCBlade integral (diagnostic)": {
+    "ours": -3.6689742026487666,
+    "stored": -3.6689742026487613,
+    "rel": 1.5543122344752192e-15,
+    "limit": 1e-09,
+    "pass": true
+   },
+   "D2|nodal at X+U (reported)": {
+    "ours": -2.402337733058994,
+    "stored": -2.4023377330592552,
+    "rel": 1.0869083411080283e-13,
+    "limit": 1e-09,
+    "pass": true
+   },
+   "D2|CCBlade integral (diagnostic)": {
+    "ours": -3.668973285309393,
+    "stored": -3.668973285309396,
+    "rel": 8.881784197001252e-16,
+    "limit": 1e-09,
+    "pass": true
+   },
+   "D3|nodal at X+U (reported)": {
+    "ours": -10.703025752804342,
+    "stored": -10.703025752804345,
+    "rel": 3.3306690738754696e-16,
+    "limit": 1e-09,
+    "pass": true
+   },
+   "D3|CCBlade integral (diagnostic)": {
+    "ours": -10.70010910859884,
+    "stored": -10.700109108598836,
+    "rel": 2.220446049250313e-16,
+    "limit": 1e-09,
+    "pass": true
+   },
+   "F1|T64 table definition": {
+    "ours": 13.826214260638643,
+    "stored": 13.826214260638642,
+    "rel": 2.220446049250313e-16,
+    "limit": 1e-09,
+    "pass": true
+   },
+   "E1|T64 table definition": {
+    "ours": -1.4363033395227571,
+    "stored": -1.4363033395227593,
+    "rel": 1.5543122344752192e-15,
+    "limit": 1e-09,
+    "pass": true
+   },
+   "W1|T64 table definition": {
+    "ours": -0.40969212529319,
+    "stored": -0.40969212529319,
+    "rel": 0.0,
+    "limit": 1e-09,
+    "pass": true
+   },
+   "W2|T64 table definition": {
+    "ours": -2.2104216940458614,
+    "stored": -2.2104216940458614,
+    "rel": 0.0,
+    "limit": 1e-09,
+    "pass": true
+   },
+   "W3|T64 table definition": {
+    "ours": -4.332670090671979,
+    "stored": -4.332670090671979,
+    "rel": 0.0,
+    "limit": 1e-09,
+    "pass": true
+   }
+  },
+  "both": {
+   "P1|T64 table definition": {
+    "ours": 15.437706221662467,
+    "stored": 15.437706221662467,
+    "rel": 0.0,
+    "limit": 1e-09,
+    "pass": true
+   },
+   "P2|T64 table definition": {
+    "ours": 19.49989855163728,
+    "stored": 19.49989855163728,
+    "rel": 0.0,
+    "limit": 1e-09,
+    "pass": true
+   },
+   "P3|T64 table definition": {
+    "ours": 2.273123732997481,
+    "stored": 2.273123732997481,
+    "rel": 0.0,
+    "limit": 1e-09,
+    "pass": true
+   },
+   "D1|nodal at X+U (reported)": {
+    "ours": -1.0117789751263642,
+    "stored": -1.0117789751263833,
+    "rel": 1.887379141862766e-14,
+    "limit": 1e-09,
+    "pass": true
+   },
+   "D1|CCBlade integral (diagnostic)": {
+    "ours": -2.4826094223605755,
+    "stored": -2.482609422360571,
+    "rel": 1.7763568394002505e-15,
+    "limit": 1e-09,
+    "pass": true
+   },
+   "D2|nodal at X+U (reported)": {
+    "ours": -1.0108064386181297,
+    "stored": -1.0108064386181468,
+    "rel": 1.687538997430238e-14,
+    "limit": 1e-09,
+    "pass": true
+   },
+   "D2|CCBlade integral (diagnostic)": {
+    "ours": -2.4826109175473294,
+    "stored": -2.482610917547324,
+    "rel": 2.220446049250313e-15,
+    "limit": 1e-09,
+    "pass": true
+   },
+   "D3|nodal at X+U (reported)": {
+    "ours": -8.673086226656421,
+    "stored": -8.673086226656407,
+    "rel": 1.5543122344752192e-15,
+    "limit": 1e-09,
+    "pass": true
+   },
+   "D3|CCBlade integral (diagnostic)": {
+    "ours": -8.671815586759323,
+    "stored": -8.671815586759317,
+    "rel": 6.661338147750939e-16,
+    "limit": 1e-09,
+    "pass": true
+   },
+   "F1|T64 table definition": {
+    "ours": 14.4729613997729,
+    "stored": 14.472961399772904,
+    "rel": 2.220446049250313e-16,
+    "limit": 1e-09,
+    "pass": true
+   },
+   "E1|T64 table definition": {
+    "ours": -1.4820655814498336,
+    "stored": -1.482065581449833,
+    "rel": 4.440892098500626e-16,
+    "limit": 1e-09,
+    "pass": true
+   },
+   "W1|T64 table definition": {
+    "ours": -0.4597069288469846,
+    "stored": -0.4597069288469846,
+    "rel": 0.0,
+    "limit": 1e-09,
+    "pass": true
+   },
+   "W2|T64 table definition": {
+    "ours": -1.8423011289231972,
+    "stored": -1.8423011289231965,
+    "rel": 4.440892098500626e-16,
+    "limit": 1e-09,
+    "pass": true
+   },
+   "W3|T64 table definition": {
+    "ours": -3.3039446934558554,
+    "stored": -3.3039446934558567,
+    "rel": 4.440892098500626e-16,
+    "limit": 1e-09,
+    "pass": true
+   }
+  }
+ },
+ "convergence_inputs": {
+  "production": {
+   "windows": [
+    2033,
+    6000
+   ],
+   "res_force_max": 9.95065187e-07,
+   "res_force_median": 1.57235071e-07,
+   "res_disp_max": 9.99208778e-07,
+   "res_disp_median": 7.507318010000001e-08,
+   "kappa_torque": 11.454461334777749,
+   "kappa_thrust": 1.254491737576565,
+   "norm_U": 1299.8595386432632,
+   "norm_F": 5090.133616426083,
+   "n_nodes": 33091,
+   "n_iter_mean": 5.560987903225806
+  },
+  "box": {
+   "windows": [
+    2033,
+    6000
+   ],
+   "res_force_max": 9.99241039e-07,
+   "res_force_median": 1.47535412e-07,
+   "res_disp_max": 9.99726534e-07,
+   "res_disp_median": 7.69997544e-08,
+   "kappa_torque": 11.53566418928816,
+   "kappa_thrust": 1.2507585188393704,
+   "norm_U": 1362.6903970747528,
+   "norm_F": 5201.275868326422,
+   "n_nodes": 33091,
+   "n_iter_mean": 5.681199596774194
+  },
+  "follow": {
+   "windows": [
+    2033,
+    6000
+   ],
+   "res_force_max": 9.99323674e-07,
+   "res_force_median": 1.5389009499999998e-07,
+   "res_disp_max": 9.99380548e-07,
+   "res_disp_median": 7.94501433e-08,
+   "kappa_torque": 11.20236901465851,
+   "kappa_thrust": 1.2457366353562769,
+   "norm_U": 1274.8741705317248,
+   "norm_F": 5079.340852650077,
+   "n_nodes": 33091,
+   "n_iter_mean": 5.563256048387097
+  },
+  "both": {
+   "windows": [
+    2033,
+    6000
+   ],
+   "res_force_max": 9.98976766e-07,
+   "res_force_median": 1.4295679749999998e-07,
+   "res_disp_max": 9.98413025e-07,
+   "res_disp_median": 6.83071945e-08,
+   "kappa_torque": 11.247573400053705,
+   "kappa_thrust": 1.2425833465300133,
+   "norm_U": 1331.625450574727,
+   "norm_F": 5187.321641453052,
+   "n_nodes": 33091,
+   "n_iter_mean": 5.705141129032258
+  }
+ },
+ "config": {
+  "K_REV": 5,
+  "T_REV": 7.936507936507937,
+  "T_END": 60.0,
+  "TRANSIENT_CUT": 20.317460317460316,
+  "GROUP_SNAPS": 4,
+  "GROUP_SPAN": 8.0,
+  "COVERAGE": 2.0,
+  "RESOLUTION_PP": 0.2,
+  "GATE_REL": 1e-09,
+  "PAIR_T_END": 10.0,
+  "runs": {
+   "production": "/scratch/leahk/eduardo.donestevez/l5_twoway/t64/n20_sv_tight60_t64_kgu_false-11790528",
+   "box": "/scratch/leahk/eduardo.donestevez/l5_twoway/t68/n20_sv_tight60_t68_box_kgu_false-11791379",
+   "follow": "/scratch/leahk/eduardo.donestevez/l5_twoway/t68/n20_sv_tight60_t68_follow_kgu_false-11791380",
+   "both": "/scratch/leahk/eduardo.donestevez/l5_twoway/t68/n20_sv_tight60_t68_both_kgu_false-11791401",
+   "pair_a": "/scratch/leahk/eduardo.donestevez/l5_twoway/t64/n20_sv_tight10_t64_kgu_false-11789731"
+  }
+ },
+ "replay": {
+  "status": "ok",
+  "order_check_before_build": {
+   "torque": 0.001997190040665009,
+   "thrust": 0.006187121867127665
+  },
+  "states": {
+   "reference": {
+    "max_node_N": 93.27108141338144,
+    "n_nodes_differing": 33090,
+    "rel_l2": 0.8145740821802199,
+    "dT_N": 1.3096723705530167e-10,
+    "rel_T": 1.5527510743606672e-16,
+    "dQ_index_wise_Nm": 144186.85976638974,
+    "rel_Q_index_wise": 0.022403786093698117,
+    "sorted_rows_max_diff_N": 9.592326932761353e-13,
+    "dQ_bound_if_values_differ_Nm": 2.29191714035765e-06,
+    "rel_Q_bound_if_values_differ": 3.561185911132681e-13,
+    "relabelled": true,
+    "before_sum_Fy_N": 843452.8831945995,
+    "before_sum_ell_F_Nm": 6435825.586057865,
+    "after_sum_ell_F_Nm": 6580012.445824254
+   },
+   "startup_s0.5": {
+    "max_node_N": 55.38501576395337,
+    "n_nodes_differing": 33090,
+    "rel_l2": 0.8411915211436762,
+    "dT_N": 3.1650415621697903e-10,
+    "rel_T": 5.4525921461025e-16,
+    "dQ_index_wise_Nm": 399969.9610878911,
+    "rel_Q_index_wise": 0.09659665543779598,
+    "sorted_rows_max_diff_N": 1.3073986337985843e-12,
+    "dQ_bound_if_values_differ_Nm": 3.1237981764874634e-06,
+    "rel_Q_bound_if_values_differ": 7.544277957540602e-13,
+    "relabelled": true,
+    "before_sum_Fy_N": 580465.4882232765,
+    "before_sum_ell_F_Nm": 4140619.1474761176,
+    "after_sum_ell_F_Nm": 4540589.108564009
+   },
+   "startup_s0.96": {
+    "max_node_N": 48.70528934979189,
+    "n_nodes_differing": 33090,
+    "rel_l2": 0.9424329996983933,
+    "dT_N": 3.019522409886122e-10,
+    "rel_T": 6.991337484244315e-16,
+    "dQ_index_wise_Nm": 450562.3252932252,
+    "rel_Q_index_wise": 0.1565784644836462,
+    "sorted_rows_max_diff_N": 8.739675649849232e-13,
+    "dQ_bound_if_values_differ_Nm": 2.0881911723258586e-06,
+    "rel_Q_bound_if_values_differ": 7.256837710483211e-13,
+    "relabelled": true,
+    "before_sum_Fy_N": 431894.81507521565,
+    "before_sum_ell_F_Nm": 2877549.775309516,
+    "after_sum_ell_F_Nm": 3328112.100602741
+   },
+   "startup_s0.98": {
+    "max_node_N": 48.36556261779688,
+    "n_nodes_differing": 33066,
+    "rel_l2": 0.9478663590599681,
+    "dT_N": 5.711626727133989e-10,
+    "rel_T": 1.340383806546076e-15,
+    "dQ_index_wise_Nm": 447490.68112971366,
+    "rel_Q_index_wise": 0.15708242836234965,
+    "sorted_rows_max_diff_N": 3.027800232757727e-12,
+    "dQ_bound_if_values_differ_Nm": 7.234394010628915e-06,
+    "rel_Q_bound_if_values_differ": 2.5394856850442923e-12,
+    "relabelled": true,
+    "before_sum_Fy_N": 426118.75040864653,
+    "before_sum_ell_F_Nm": 2848763.453652914,
+    "after_sum_ell_F_Nm": 3296254.134782627
+   },
+   "startup_s1": {
+    "max_node_N": 47.20330948841563,
+    "n_nodes_differing": 33088,
+    "rel_l2": 0.952923424731602,
+    "dT_N": 4.6202330850064754e-10,
+    "rel_T": 1.0990661239188391e-15,
+    "dQ_index_wise_Nm": 440927.31869188964,
+    "rel_Q_index_wise": 0.15609257190995438,
+    "sorted_rows_max_diff_N": 4.728661906483467e-12,
+    "dQ_bound_if_values_differ_Nm": 1.129830264376308e-05,
+    "rel_Q_bound_if_values_differ": 3.999709346914764e-12,
+    "relabelled": true,
+    "before_sum_Fy_N": 420378.08139627986,
+    "before_sum_ell_F_Nm": 2824780.9187630583,
+    "after_sum_ell_F_Nm": 3265708.237454948
+   },
+   "startup_s1.2": {
+    "max_node_N": 48.84910286242089,
+    "n_nodes_differing": 33051,
+    "rel_l2": 1.000602560380021,
+    "dT_N": -5.929905455559492e-10,
+    "rel_T": -1.6033856152615664e-15,
+    "dQ_index_wise_Nm": 395679.98072240036,
+    "rel_Q_index_wise": 0.1461223006942571,
+    "sorted_rows_max_diff_N": 1.5871748360041238e-12,
+    "dQ_bound_if_values_differ_Nm": 3.792274009091778e-06,
+    "rel_Q_bound_if_values_differ": 1.4004645927747685e-12,
+    "relabelled": true,
+    "before_sum_Fy_N": 369836.51338247315,
+    "before_sum_ell_F_Nm": 2707868.537810063,
+    "after_sum_ell_F_Nm": 3103548.518532463
+   },
+   "startup_s1.5": {
+    "max_node_N": 59.94865143103787,
+    "n_nodes_differing": 33090,
+    "rel_l2": 1.067886893781212,
+    "dT_N": 7.639755494892597e-10,
+    "rel_T": 2.3964492300991964e-15,
+    "dQ_index_wise_Nm": 408335.5823970989,
+    "rel_Q_index_wise": 0.15495717139074638,
+    "sorted_rows_max_diff_N": 1.1475265182525618e-12,
+    "dQ_bound_if_values_differ_Nm": 2.741811986427855e-06,
+    "rel_Q_bound_if_values_differ": 1.0404761382977693e-12,
+    "relabelled": true,
+    "before_sum_Fy_N": 318794.798526834,
+    "before_sum_ell_F_Nm": 2635151.2403864358,
+    "after_sum_ell_F_Nm": 3043486.8227835344
+   },
+   "stored_t2": {
+    "max_node_N": 65.8003295422854,
+    "n_nodes_differing": 33090,
+    "rel_l2": 0.8212992470128513,
+    "dT_N": -4.001776687800884e-11,
+    "rel_T": -5.732070912734435e-17,
+    "dQ_index_wise_Nm": 312868.7412982841,
+    "rel_Q_index_wise": 0.05504944040817793,
+    "sorted_rows_max_diff_N": 9.876544027065393e-13,
+    "dQ_bound_if_values_differ_Nm": 2.359825796368247e-06,
+    "rel_Q_bound_if_values_differ": 4.152127470829803e-13,
+    "relabelled": true,
+    "before_sum_Fy_N": 698138.028772549,
+    "before_sum_ell_F_Nm": 5683413.654679141,
+    "after_sum_ell_F_Nm": 5996282.395977425
+   },
+   "stored_t20": {
+    "max_node_N": 74.79086894431731,
+    "n_nodes_differing": 33090,
+    "rel_l2": 0.8278324112648822,
+    "dT_N": 6.83940015733242e-10,
+    "rel_T": 9.190611681384042e-16,
+    "dQ_index_wise_Nm": 260668.80994571824,
+    "rel_Q_index_wise": 0.04032867049669441,
+    "sorted_rows_max_diff_N": 1.2434497875801753e-12,
+    "dQ_bound_if_values_differ_Nm": 2.97100370046362e-06,
+    "rel_Q_bound_if_values_differ": 4.596508086464497e-13,
+    "relabelled": true,
+    "before_sum_Fy_N": 744172.4658203005,
+    "before_sum_ell_F_Nm": 6463610.29846209,
+    "after_sum_ell_F_Nm": 6724279.1084078085
+   },
+   "stored_t60": {
+    "max_node_N": 74.85491296325748,
+    "n_nodes_differing": 33090,
+    "rel_l2": 0.8291454502804337,
+    "dT_N": 7.785274647176266e-10,
+    "rel_T": 1.048283766187238e-15,
+    "dQ_index_wise_Nm": 260570.83069518482,
+    "rel_Q_index_wise": 0.04003862940282867,
+    "sorted_rows_max_diff_N": 1.6555645743210334e-12,
+    "dQ_bound_if_values_differ_Nm": 3.955679212617277e-06,
+    "rel_Q_bound_if_values_differ": 6.078192774222254e-13,
+    "relabelled": true,
+    "before_sum_Fy_N": 742668.6264056585,
+    "before_sum_ell_F_Nm": 6507985.77727478,
+    "after_sum_ell_F_Nm": 6768556.607969965
+   }
+  },
+  "bit_identity_max_abs_diff": {
+   "reference": {
+    "forces": 93.27108141338144
+   },
+   "startup_s0.5": {
+    "Np": 1.4415491023100913e-10,
+    "forces": 55.38501576395337,
+    "power": 9.778887033462524e-08,
+    "thrust": 1.6996636986732483e-08,
+    "torque": 1.2293457984924316e-07
+   },
+   "startup_s0.96": {
+    "Np": 9.652012522565201e-11,
+    "forces": 48.70528934979189,
+    "power": 9.313225746154785e-09,
+    "thrust": 1.6298145055770874e-09,
+    "torque": 1.1175870895385742e-08
+   },
+   "startup_s0.98": {
+    "Np": 9.731593308970332e-11,
+    "forces": 48.36556261779688,
+    "power": 2.2351741790771484e-08,
+    "thrust": 2.3283064365386963e-09,
+    "torque": 2.7939677238464355e-08
+   },
+   "startup_s1": {
+    "Np": 1.0368239600211382e-10,
+    "forces": 47.20330948841563,
+    "power": 1.862645149230957e-08,
+    "thrust": 2.0954757928848267e-09,
+    "torque": 2.3283064365386963e-08
+   },
+   "startup_s1.2": {
+    "Np": 4.1109160520136356e-10,
+    "forces": 48.84910286242089,
+    "power": 1.4901161193847656e-08,
+    "thrust": 2.3283064365386963e-10,
+    "torque": 1.862645149230957e-08
+   },
+   "startup_s1.5": {
+    "Np": 1.9326762412674725e-10,
+    "forces": 59.94865143103787,
+    "power": 2.7939677238464355e-09,
+    "torque": 3.725290298461914e-09
+   },
+   "stored_t2": {
+    "Np": 1.5643308870494366e-10,
+    "forces": 65.8003295422854,
+    "power": 1.862645149230957e-09,
+    "thrust": 4.656612873077393e-10,
+    "torque": 3.725290298461914e-09
+   },
+   "stored_t20": {
+    "Np": 1.9463186617940664e-10,
+    "forces": 74.79086894431731,
+    "power": 3.725290298461914e-09,
+    "thrust": 1.3969838619232178e-09,
+    "torque": 3.725290298461914e-09
+   },
+   "stored_t60": {
+    "Np": 1.6643753042444587e-10,
+    "forces": 74.85491296325748,
+    "power": 1.862645149230957e-09,
+    "thrust": 1.3969838619232178e-09,
+    "torque": 3.725290298461914e-09
+   }
+  }
+ }
+}
