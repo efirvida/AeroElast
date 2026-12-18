@@ -129,6 +129,41 @@ def prebend_axial(z, alpha, flap) -> np.ndarray:
     return np.concatenate([[0.0], np.cumsum(0.5 * (integrand[1:] + integrand[:-1]) * np.diff(z))])
 
 
+def stretch_term(centrifugal_axial: float, centrifugal_prebend: float) -> float:
+    """The true axial elongation of the centrifugal load: its tip axial minus the prebend coupling of its own flap (README 11).  A field that carries the centrifugal load has that flap in its profile, so
+    ``prebend_axial`` on it already holds ``centrifugal_prebend``; adding the whole ``centrifugal_axial`` counted it twice (L180 c)."""
+    return centrifugal_axial - centrifugal_prebend
+
+
+def prebend_readings(stats: dict) -> dict:
+    """H-preb (README 6.3) per field: prediction = prebend integral on the field's flap profile + the stretch term of the loads the field carries.  The twin carries the centrifugal load: it gets :func:`stretch_term`.  The aero-alone
+    operator fields (T36 ``a`` = ``s`` - ``f``) carry none: their stretch term is 0.  ``prediction_with_stretch_L180`` is the value of L180 (prebend + the WHOLE centrifugal tip axial for every non-centrifugal field), kept for the record."""
+    cent = stats[CENTRIFUGAL_KEY]
+    stretch = stretch_term(cent["reference_point_axial"], cent["prebend_term_tip"])
+    out = {}
+    for name, v in stats.items():
+        pb, tot = v["prebend_term_tip"], v["reference_point_axial"]
+        if name == CENTRIFUGAL_KEY:
+            applied, pred, pred_l180 = None, pb, pb
+        else:
+            applied = stretch if name == TWIN_KEY else 0.0
+            pred, pred_l180 = pb + applied, pb + cent["reference_point_axial"]
+        out[name] = {"prebend_term": pb, "second_order_term_if_it_were_nonlinear": v["second_order_term_tip"], "stretch_term": applied, "prediction_with_stretch": pred, "prediction_with_stretch_L180": pred_l180,
+                     "tip_axial": tot, "class": None if name == CENTRIFUGAL_KEY else lever_class(tot, pred), "ratio": None if name == CENTRIFUGAL_KEY else pred / tot,
+                     "class_L180": None if name == CENTRIFUGAL_KEY else lever_class(tot, pred_l180), "ratio_L180": None if name == CENTRIFUGAL_KEY else pred_l180 / tot}
+    return out
+
+
+def stretch_decomposition(stats: dict) -> dict:
+    """The named terms of the centrifugal tip axial and R-ax1 / R-ax2 re-read with the true stretch term (the pre-set R-ax1 / R-ax2 of :func:`axial_analysis`, which use the whole centrifugal tip axial, are left as they were)."""
+    cent, twin = stats[CENTRIFUGAL_KEY], stats[TWIN_KEY]
+    stretch = stretch_term(cent["reference_point_axial"], cent["prebend_term_tip"])
+    extra = twin["reference_point_axial"] - stretch
+    return {"stretch_term": {"centrifugal_tip_axial": cent["reference_point_axial"], "prebend_coupling_of_centrifugal_flap": cent["prebend_term_tip"], "stretch_term": stretch, "counted_twice_in_L180": cent["prebend_term_tip"]},
+            "R_ax1_with_stretch_term": {"share_of_twin_tip": stretch / twin["reference_point_axial"], "explains": stretch_explains(stretch, twin["reference_point_axial"])},
+            "R_ax2_with_stretch_term": {"extra_to_explain": extra, "lever_prediction": twin["lever_prediction"], "ratio": twin["lever_prediction"] / extra, "class": lever_class(extra, twin["lever_prediction"])}}
+
+
 def bd_axial_reading(bd_lin_minus_base: float, twin_ref_point: float) -> bool:
     """R-ax4: BeamDyn's linear axial tip is within 0.1 m of zero while the twin's reference point is outward by more than 0.5 m."""
     return bool(abs(bd_lin_minus_base) <= BD_AXIAL_ZERO_M and twin_ref_point > SHELL_OUTWARD_M)
@@ -204,8 +239,10 @@ def cmd_run(a) -> int:
 # ------------------------------------------------------------------------------------------------------------
 # command: read (login node)
 # ------------------------------------------------------------------------------------------------------------
+TWIN_KEY = "twin (K_eff, run 11790528 loads)"  # total load: centrifugal + aero (T56: the ``o`` field includes the centrifugal load)
+CENTRIFUGAL_KEY = "centrifugal alone (T36 f)"
 OPERATOR_FIELDS = {
-    "centrifugal alone (T36 f)": REPO / "logs/l5_twoway/t36/var_n20f.npz",
+    CENTRIFUGAL_KEY: REPO / "logs/l5_twoway/t36/var_n20f.npz",
     "K only, aero alone (T36 k)": REPO / "logs/l5_twoway/t36/var_n20k.npz",
     "K + K_G, aero alone (T39 g)": REPO / "logs/l5_twoway/t39/var_n20g.npz",
     "K + K_SP, aero alone (T39 r)": REPO / "logs/l5_twoway/t39/var_n20r.npz",
@@ -239,9 +276,9 @@ def tip_slab_stats(path: Path, kp, slab_width: float = 0.5) -> dict:
 
 def axial_analysis(twin_path: Path, kp, bd: dict | None, of: dict | None = None) -> dict:
     """README 6.1 R-ax1 .. R-ax4 on the twin field, the five operator fields and (if given) BeamDyn's axial tip."""
-    fields = {"twin (K_eff, run 11790528 loads)": twin_path, **OPERATOR_FIELDS}
+    fields = {TWIN_KEY: twin_path, **OPERATOR_FIELDS}
     stats = {k: tip_slab_stats(p, kp) for k, p in fields.items()}
-    twin = stats["twin (K_eff, run 11790528 loads)"]
+    twin = stats[TWIN_KEY]
     stretch = stats["centrifugal alone (T36 f)"]["reference_point_axial"]
     extra = twin["reference_point_axial"] - stretch
     out = {"fields": stats, "stretch_tip": stretch, "twin_tip": twin["reference_point_axial"],
@@ -249,13 +286,8 @@ def axial_analysis(twin_path: Path, kp, bd: dict | None, of: dict | None = None)
            "R_ax2": {"extra_to_explain": extra, "lever_prediction": twin["lever_prediction"], "class": lever_class(extra, twin["lever_prediction"]), "ratio": twin["lever_prediction"] / extra,
                      "centroid_axial_twin": twin["centroid_axial"], "centroid_minus_stretch": twin["centroid_axial"] - stats["centrifugal alone (T36 f)"]["centroid_axial"],
                      "centroid_read_says_point_not_section": bool(abs(twin["centroid_axial"] - stats["centrifugal alone (T36 f)"]["centroid_axial"]) <= BD_AXIAL_ZERO_M and twin["reference_point_axial"] > SHELL_OUTWARD_M)}}
-    stretch_by_code = stats["centrifugal alone (T36 f)"]["reference_point_axial"]
-    out["R_ax5_prebend"] = {}
-    for name, v in stats.items():
-        pred = v["prebend_term_tip"] + (stretch_by_code if "centrifugal" not in name else 0.0)
-        tot = v["reference_point_axial"]
-        out["R_ax5_prebend"][name] = {"prebend_term": v["prebend_term_tip"], "second_order_term_if_it_were_nonlinear": v["second_order_term_tip"], "prediction_with_stretch": pred, "tip_axial": tot,
-                                      "class": None if "centrifugal" in name else lever_class(tot, pred), "ratio": None if "centrifugal" in name else pred / tot}
+    out["R_ax5_prebend"] = prebend_readings(stats)
+    out.update(stretch_decomposition(stats))
     k_eff = stats["K_eff, aero alone (T36 a)"]["reference_point_axial"]
     out["R_ax3"] = operator_sequence(stats["K only, aero alone (T36 k)"]["reference_point_axial"], stats["K + K_G, aero alone (T39 g)"]["reference_point_axial"], stats["K + K_SP, aero alone (T39 r)"]["reference_point_axial"], k_eff)
     if of is not None:

@@ -165,3 +165,77 @@ def test_rows_identity_fails_on_an_axis_swap_in_the_mesh_to_bd_map():
     swapped_xy_only = rows.copy()
     swapped_xy_only[:, [1, 2]] = rows[:, [2, 1]]
     assert K.rows_identity(swapped_xy_only, z_all, KP_BD, x_rotor, f_rotor, -4.0, HUB)["pass"] is False
+
+
+# ------------------------------------------------------------------------------------------------------------
+# H-preb prediction: the stretch term must not count the prebend coupling of the centrifugal flap twice (logs/l5_twoway/t68/README.md 11; L180 c)
+# ------------------------------------------------------------------------------------------------------------
+Z = np.linspace(0.0, 100.0, 2001)
+ALPHA = np.full_like(Z, -0.05)  # constant upwind prebend slope: u_z(tip) = 0.05 * w(tip)
+S0 = 0.004  # the TRUE axial elongation under the centrifugal load, known by construction
+W_CF, W_AERO = 0.02 * Z**2 / 100.0, 0.08 * Z**2 / 100.0  # flap response of the centrifugal load alone (tip 2 m) and of the aero load alone (tip 8 m)
+
+
+def _stats(flap, stretch=0.0):
+    """Tip statistics of a field whose axial displacement is exactly the first-order prebend coupling of its flap plus ``stretch`` (the layout of ``tip_slab_stats``)."""
+    pb = float(K.prebend_axial(Z, ALPHA, flap)[-1])
+    return {"prebend_term_tip": pb, "reference_point_axial": pb + stretch, "second_order_term_tip": -1.0, "centroid_axial": pb + stretch, "lever_prediction": 0.0035}
+
+
+def _hand_stats():
+    """Twin = centrifugal + aero load (T56: total fields include the centrifugal load); the four operator fields carry the AERO load alone (T36 ``a`` = ``s`` - ``f``)."""
+    stats = {K.CENTRIFUGAL_KEY: _stats(W_CF, S0), K.TWIN_KEY: _stats(W_CF + W_AERO, S0)}
+    for name in K.OPERATOR_FIELDS:
+        if name != K.CENTRIFUGAL_KEY:
+            stats[name] = _stats(W_AERO)
+    return stats
+
+
+def test_stretch_term_is_the_centrifugal_axial_minus_the_prebend_coupling_of_its_own_flap():
+    assert K.stretch_term(0.0692, 0.0657) == pytest.approx(0.0035)
+    assert K.stretch_term(0.1 + S0, 0.1) == pytest.approx(S0)
+
+
+def test_twin_prediction_counts_the_centrifugal_prebend_coupling_once():
+    """The twin's flap already holds the centrifugal flap, so ``prebend(twin flap)`` already carries 0.05 * 2 = 0.1 m of the centrifugal axial; the whole centrifugal axial (0.104) added on top counts it twice.  Exact answer: 0.5 + 0.004."""
+    r = K.prebend_readings(_hand_stats())[K.TWIN_KEY]
+    assert r["tip_axial"] == pytest.approx(0.504)
+    assert r["stretch_term"] == pytest.approx(S0)
+    assert r["prediction_with_stretch"] == pytest.approx(0.504) and r["ratio"] == pytest.approx(1.0)
+    assert r["prediction_with_stretch_L180"] == pytest.approx(0.604) and r["ratio_L180"] == pytest.approx(0.604 / 0.504)  # the old value, kept for the record: overshoots by the double count 0.1
+
+
+def test_aero_alone_field_has_no_centrifugal_stretch_to_add():
+    """An aero-alone field holds neither the centrifugal flap nor the centrifugal elongation: its prebend term is the whole prediction (0.4 against 0.4); L180 added 0.104 to it."""
+    r = K.prebend_readings(_hand_stats())["K only, aero alone (T36 k)"]
+    assert r["stretch_term"] == 0.0
+    assert r["prediction_with_stretch"] == pytest.approx(0.4) and r["ratio"] == pytest.approx(1.0) and r["class"] == "CONFIRMED"
+    assert r["prediction_with_stretch_L180"] == pytest.approx(0.504) and r["class_L180"] == "PARTIAL"
+
+
+def test_centrifugal_alone_entry_stays_unclassified_and_is_its_own_prebend_term():
+    r = K.prebend_readings(_hand_stats())[K.CENTRIFUGAL_KEY]
+    assert r["class"] is None and r["ratio"] is None
+    assert r["prediction_with_stretch"] == pytest.approx(0.1) and r["prediction_with_stretch_L180"] == pytest.approx(0.1)
+
+
+def test_stretch_decomposition_names_the_terms_and_rereads_r_ax1_and_r_ax2_with_the_true_stretch():
+    d = K.stretch_decomposition(_hand_stats())
+    assert d["stretch_term"] == {"centrifugal_tip_axial": pytest.approx(0.104), "prebend_coupling_of_centrifugal_flap": pytest.approx(0.1), "stretch_term": pytest.approx(S0), "counted_twice_in_L180": pytest.approx(0.1)}
+    assert d["R_ax1_with_stretch_term"] == {"share_of_twin_tip": pytest.approx(S0 / 0.504), "explains": False}
+    assert d["R_ax2_with_stretch_term"]["extra_to_explain"] == pytest.approx(0.5)
+    assert d["R_ax2_with_stretch_term"]["class"] == "REFUTED" and d["R_ax2_with_stretch_term"]["ratio"] == pytest.approx(0.0035 / 0.5)
+
+
+def test_axial_analysis_keeps_every_pre_set_reading_and_adds_the_corrected_ones(monkeypatch):
+    """PRESERVE: R-ax1 (the centrifugal-only field's tip axial, 0.104 of 0.504), R-ax2 (extra = twin - that), R-ax3 are the pre-set values; the new keys sit beside them."""
+    stats = _hand_stats()
+    stats[K.TWIN_KEY]["theta_tip"] = 0.3
+    by_path = {p: n for n, p in {K.TWIN_KEY: Path("twin.npz"), **K.OPERATOR_FIELDS}.items()}
+    monkeypatch.setattr(K, "tip_slab_stats", lambda path, kp: stats[by_path[path]])
+    out = K.axial_analysis(Path("twin.npz"), np.zeros((2, 3)), None, None)
+    assert out["stretch_tip"] == pytest.approx(0.104) and out["R_ax1_stretch_explains"] is False
+    assert out["R_ax2"]["extra_to_explain"] == pytest.approx(0.504 - 0.104) and out["R_ax2"]["class"] == "REFUTED"
+    assert out["R_ax3"]["K only"] == pytest.approx(1.0)
+    assert out["R_ax5_prebend"][K.TWIN_KEY]["ratio"] == pytest.approx(1.0)
+    assert out["R_ax1_with_stretch_term"]["explains"] is False and out["stretch_term"]["stretch_term"] == pytest.approx(S0)
