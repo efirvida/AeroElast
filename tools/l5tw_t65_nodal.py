@@ -386,8 +386,8 @@ def table(a, stamp) -> dict:
 def render_table(doc: dict) -> str:
     v = doc["values"]
     L = [f"# L5 T65: D1-D3 as the nodal resultants at the deformed positions (S5, user decision L169 b), run {Path(doc['run']).name}", "",
-         "D = 100 (flexible - rigid) / rigid, flexible and rigid twin in the SAME definition. Error = 100 (ours / reference - 1), band 5 % (`l5tw_t5_core.verdict`, unchanged), margin = 5 - |error| in pp of error. "
-         "stored = OpenFAST t3 flex / rigid at DT 0.01; q0 = artefact-free Richardson value of T44 (loose = ModCoupling 1 corroboration).", "", render_table_rows(doc), "",
+         ("D = 100 (flexible - rigid) / rigid, flexible and rigid twin in the SAME definition. Error = 100 (ours / reference - 1), band 5 % (`l5tw_t5_core.verdict`, unchanged), margin = 5 - |error| in pp of error. "
+          "stored = OpenFAST t3 flex / rigid at DT 0.01; q0 = artefact-free Richardson value of T44 (loose = ModCoupling 1 corroboration)."), "", render_table_rows(doc), "",
          "## Values (rotor, last-revolution mean; rigid = 24-azimuth twin)", "",
          "| definition | side | power (MW) | torque (MN m) | thrust (MN) |", "|---|---|---|---|---|"]
     for d in ("nodal", "ccb"):
