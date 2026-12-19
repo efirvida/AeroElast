@@ -170,3 +170,104 @@ Also (F3, tool only, not a reading rule): the tool renders the md and the json b
 ## Contradictions checked
 
 None with a pre-set clause that is left standing.  Two points stated openly: (a) clause (i) supersedes the two-valued outcome of 2.3 step 5 for the DIVERGING and ZERO STEP classes (it is the purpose of the amendment); section 7's test list ("the identity u(q) = 0 for three equal values (a ZERO STEP row, u = 0)") is unaffected, the row now prints NOT SHOWN instead of RESOLVED; (b) section 3 G-H defines HEALTHY for the N15 run against run 11790528 and says nothing about an N20 health file; (iv) adds it, with its own reference, as section 7 asked.
+
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------------
+# 8. RESULT (appended 2026-12-19 by the read worker; sections 1-7 and 2.3-A are not edited; every number is read from the files named; the readings are the PRE-SET ones of 2.3 with amendment 2.3-A, and for D1-D3 the user's rule of L185 (1); N15 is a convergence point only and is never a reported value: the N15 columns below are the coarsest point of the reading, labelled as such)
+
+## 8.1 Jobs and states (`sacct -j 11791945,11791946,11792236,11792237 -X -n -o JobID,JobName,State,ExitCode,Elapsed,Start,End`, read 2026-12-19; 11793328 and 11793340 by `sacct -j`)
+
+| job | what | State | ExitCode | Elapsed | Start -> End |
+|---|---|---|---|---|---|
+| 11792236 | N15 production run (`l5t70_n15`) | COMPLETED | 0:0 | 03:16:45 | 2026-12-18T16:37:18 -> 19:54:03 (sdumont6023) |
+| 11792237 | N15 CCBlade rigid twin | COMPLETED | 0:0 | 00:03:31 | 2026-12-18T16:36:53 -> 16:40:24 |
+| 11793328 | long read (`scripts/slurm/l5_t70_read.sbatch`, dev, 8 tasks) | COMPLETED | 0:0 | 00:01:24 | `tracebacks in this log: 0`; log `logs/l5_twoway/t70/long/read_t70_long-11793328.out` |
+| 11793340 | nodal `STEP=all` (`scripts/slurm/l5_t70_nodal.sbatch`, dev, 4 tasks, 19 min) | COMPLETED | 0:0 | 00:02:38 | `rc 0`; log `logs/l5_twoway/t70/job-t70_nodal-11793340.out` |
+
+The N30 side of the three-mesh table is T69's (jobs 11791945 / 11791946 / 11793326 / 11793329, `logs/l5_twoway/t69/README.md` section 8).  `AssocMaxSubmitJobLimit` refused the first submissions (other jobs of the user held the allowed slots); each job was resubmitted one at a time when a slot freed.  No script under `scripts/slurm/l5_t70_*.sbatch` was edited, no coupled run was started, the Rust extension was not rebuilt.  `TMPDIR` of the login-node python calls: `$SCRATCH/tmp/l5_t69_t70_read` (scratch left in place, not deleted).
+
+## 8.2 Commands run (section 6 recipe, in its order) and their observed results
+
+1. `scripts/aeroenv.sh python -I tools/l5tw_t61_health.py --run $RUN --ref $SCRATCH/l5_twoway/t64/n20_sv_tight60_t64_kgu_false-11790528 --windows 6000 --out logs/l5_twoway/t70/health.json` (also `logs/l5_twoway/t70/health_cmd.out`): exit 0, `healthy` true.  The 1000-window look (6.1) was not run: the run had finished; the 6000-window file is G-H.
+2. `sbatch ... scripts/slurm/l5_t70_read.sbatch` -> 11793328 COMPLETED 0:0 (all six steps; import proof from `$SCRATCH/tmp/l5_t69/snap`).
+3. `sbatch ... STEP=all scripts/slurm/l5_t70_nodal.sbatch` -> 11793340 COMPLETED 0:0 (measure, flex, table; no gate banner).
+4. `scripts/aeroenv.sh python -I tools/l5tw_t70_mesh3.py` (defaults: N20 health `logs/l5_twoway/t64/health60.json`, per 2.3-A (iv)): exit 0, `logs/l5_twoway/t70/mesh3_table.{md,json}`, `mesh3_cmd.out`.  `tools/l5tw_t69_mesh.py` (T69's N20-N30 reading) is unchanged and was run in T69.
+5. Read-time checks (6.6): `diff $RUN/case/fluid.yaml $SCRATCH/l5_twoway/t70/n15_sv_tight60_t70_kgu_false-login2557871/case/fluid.yaml`: empty; `grep -c . $RUN/bem_fsi_results/bem_root_failures.csv`: 411 (a header plus 410 rows: NOT "recorded, none", see G-H); `T70 PROOF OK` (line 39), both `case diff OK` lines (51 and 63) present; `diff <(sed -n 4,5p logs/l5_twoway/t69/run-l5t69_n30-11791945.out) <(grep -m2 -e '^HEAD 1d906bfa' -e '^snapshot .so md5 (T34)' logs/l5_twoway/t70/run-l5t70_n15-11792236.out)`: empty; the digest line `2d8ffa789ec9aa0bf656701bf56fdf13` is in the T70 log (line 5) and the digest recomputed at read time by the same method (sorted md5s of every non-`.pyc` file under `src tools scripts COMMIT` of `$SCRATCH/tmp/l5_t69/snap`) is the same value; the read job's `diff -r` against run 11790528's case lists only the two `chord_divisions` lines (20 -> 15).  The run's own log prints no node counts: its fluid and solid mesher parameters both print `chord_divisions: 15` (lines 37-38); the counts below are from the rigid twin, the nodal `measure` and the mesh tool.
+6. Tool tests: `scripts/aeroenv.sh python -m pytest tools/tests/test_l5tw_t70_mesh3.py tools/tests/test_l5tw_t69_mesh.py -q -p no:cacheprovider -x`: 178 passed in 14.26 s.
+
+## 8.3 Gates of section 3 and of 2.3-A (iv) (all applied as written; none failed; no limit changed)
+
+* G-C PASS (items of 8.2 step 5).
+* G-M PASS: N15 19803 nodes / 19843 elements (rigid twin 11792237, nodal table); N20 33091 / 33138 and N30 70681 / 70756 pass in the mesh tool.
+* G-H N15 PASS (HEALTHY): 6000 windows, t_end 60 s; converged 6000 (minimum 5999); mean iterations 5.701 against the reference's 5.550 (ratio 1.0272, limit 1.5), max 18, no window at the cap; non-finite 0; growth 0.99989 (limit 1.001); T66: root-search record present (410 rows, 40 of them converged, 48 windows with a failure, strips 42 and 44-52, first t = 0.02 s, last t = 6.72 s), converged failures inside 54-60 s: 0 -> `root_search_ok` true; `fluid_log_nan_lines` 9687 (reported, not a criterion, not diagnosed).  T51 drift (iv): power 9.39e-06, thrust 4.34e-06, torque 9.41e-06 (limit 1e-4).
+* G-H N30 PASS (T69 README 8.3).  G-H N20 (2.3-A (iv)) PASS: `logs/l5_twoway/t64/health60.json`, 6000 windows, converged 6000 (minimum 5998), ratio 0.958, growth 0.99987, no non-finite; its `ref.run` is the T51 N20 run 11786724 (NOT 11790528, as 2.3-A (iv) states); the N15 and N30 files' `ref.run` is the N20 run 11790528 (the tool checks it).
+* G-N PASS on every gate with a limit, N15: G1' torque 6.24e-08 / thrust 6.75e-08 (limits 5e-4 / 1e-6); gate R thrust 0.0 / torque -2.2e-16 (limit 1e-9); gate N thrust +4.22e-06 / torque -2.11e-04 (limit 0.3 %); CCBlade column against the long read 7.5e-15 (N20 3.2e-15, N30 5.3e-15; limit 1e-9); omega consistency of the twin 0.0, flexible power / (omega x blades x torque) - 1 = 1.174e-05 (N20 8.000e-06, N30 8.730e-06; printed as recorded, no limit).  STRIP IDENTITY max relative: N15 2.216e-07, N20 7.736e-07, N30 6.695e-07: all FAILED against the pre-set 1e-9, all pass the post-hoc 1e-6 (recorded, not pre-set); it guards the lever split, not D1-D3.  `nodal_failed_gates` empty for the three sides.
+* Pairwise-distinct runs and files, `new.run` / `ref.run` of the health files equal to the tables' runs (the tool refuses otherwise, exit 3 / 4): passed (exit 0).
+* G-S: a reading.
+
+## 8.4 The per-row table (`tools/l5tw_t70_mesh3.py`, `logs/l5_twoway/t70/mesh3_table.md`; q0 = T44 artefact-free OpenFAST; units MW, MN m, MN, m, deg; D rows in % of rigid, steps and gaps in pp; q15 is the convergence point of the coarsest mesh, never a reported value; N20 = run 11790528 on the snap60 revision by the carried assumption of T69 README 1.2; "u" is the uncertainty of 2.3 steps 3-4: for every CONVERGING row here `d1 / d2` is outside [g(0.5), g(4)] = [0.843, 2.692], so the extrapolation is NOT SHOWN and u = max(|d1|, |d2|) = |d1|, labelled "max step (extrapolation NOT SHOWN), not the GCI")
+
+| id | definition | q15 (convergence point only) | q20 | q30 | d1 = q20-q15 | d2 = q30-q20 | d1/d2 | class (2.3) | p / q_inf | u (label) | q0 | G = q30 - q0 | 2u | statement (2.3 step 5 with 2.3-A) | q30 vs q20 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| P1 [MW] | T64 table definition | +15.27 | +15.23 | +15.23 | -0.0368 | -0.002221 | 16.566 | CONVERGING | NOT SHOWN | 0.0368 (max step (extrapolation NOT SHOWN), not the GCI) | +15.25 | - | - | - (not a RED row: no statement) | - |
+| P2 [MN m] | T64 table definition | +19.29 | +19.24 | +19.24 | -0.04649 | -0.002806 | 16.567 | CONVERGING | NOT SHOWN | 0.04649 (max step (extrapolation NOT SHOWN), not the GCI) | +19.27 | - | - | - (not a RED row: no statement) | - |
+| P3 [MN] | T64 table definition | +2.231 | +2.223 | +2.222 | -0.007839 | -0.0009041 | 8.671 | CONVERGING | NOT SHOWN | 0.007839 (max step (extrapolation NOT SHOWN), not the GCI) | +2.181 | - | - | - (not a RED row: no statement) | - |
+| D1 [%] | nodal at X+U (reported) | -4.113 | -4.336 | -4.349 | -0.2228 | -0.01244 | 17.914 | CONVERGING | NOT SHOWN | 0.2228 (max step (extrapolation NOT SHOWN), not the GCI) | -3.962 | -0.3869 | 0.4457 | NOT RESOLVED AGAINST MESH | AWAY |
+| D1 [%] | CCBlade integral (diagnostic) | -3.532 | -3.764 | -3.778 | -0.2325 | -0.01403 | 16.566 | CONVERGING | NOT SHOWN | 0.2325 (max step (extrapolation NOT SHOWN), not the GCI) | -3.962 | - | - | - (not a RED row: no statement) | - |
+| D2 [%] | nodal at X+U (reported) | -4.112 | -4.336 | -4.348 | -0.2232 | -0.01237 | 18.045 | CONVERGING | NOT SHOWN | 0.2232 (max step (extrapolation NOT SHOWN), not the GCI) | -3.962 | -0.3861 | 0.4464 | NOT RESOLVED AGAINST MESH | AWAY |
+| D2 [%] | CCBlade integral (diagnostic) | -3.532 | -3.764 | -3.778 | -0.2325 | -0.01403 | 16.567 | CONVERGING | NOT SHOWN | 0.2325 (max step (extrapolation NOT SHOWN), not the GCI) | -3.962 | - | - | - (not a RED row: no statement) | - |
+| D3 [%] | nodal at X+U (reported) | -10.84 | -11.16 | -11.2 | -0.3219 | -0.04259 | 7.559 | CONVERGING | NOT SHOWN | 0.3219 (max step (extrapolation NOT SHOWN), not the GCI) | -12.17 | +0.9694 | 0.6439 | RESOLVED AGAINST MESH (+caveat) | TOWARD |
+| D3 [%] | CCBlade integral (diagnostic) | -10.36 | -10.68 | -10.71 | -0.315 | -0.03632 | 8.671 | CONVERGING | NOT SHOWN | 0.315 (max step (extrapolation NOT SHOWN), not the GCI) | -12.17 | - | - | - (not a RED row: no statement) | - |
+| F1 [m] | T64 table definition | +14.26 | +14.12 | +14.07 | -0.1399 | -0.05049 | 2.771 | CONVERGING | NOT SHOWN | 0.1399 (max step (extrapolation NOT SHOWN), not the GCI) | +15 | -0.9302 | 0.2797 | RESOLVED AGAINST MESH (+caveat) | AWAY |
+| E1 [m] | T64 table definition | -1.434 | -1.425 | -1.425 | +0.008539 | +0.0004124 | 20.708 | CONVERGING | NOT SHOWN | 0.008539 (max step (extrapolation NOT SHOWN), not the GCI) | -1.56 | +0.1351 | 0.01708 | RESOLVED AGAINST MESH (+caveat) | AWAY |
+| W1 [deg] | T64 table definition | -0.4027 | -0.3946 | -0.3961 | +0.008034 | -0.001502 | -5.347 | OSCILLATING | NOT SHOWN | 0.008034 (max step: half-range bound argument (alternating sequence assumed, not shown)) | -0.9081 | +0.512 | 0.01607 | RESOLVED AGAINST MESH (+caveat) | TOWARD |
+| W2 [deg] | T64 table definition | -2.087 | -2.186 | -2.069 | -0.09947 | +0.1171 | -0.850 | OSCILLATING | NOT SHOWN | 0.1171 (max step: half-range bound argument (alternating sequence assumed, not shown)) | -2.407 | +0.3379 | 0.2341 | RESOLVED AGAINST MESH (+caveat) | AWAY |
+| W3 [deg] | T64 table definition | -4.029 | -4.322 | -4.31 | -0.2936 | +0.0127 | -23.120 | OSCILLATING | NOT SHOWN | 0.2936 (max step: half-range bound argument (alternating sequence assumed, not shown)) | -3.671 | -0.6392 | 0.5873 | RESOLVED AGAINST MESH (+caveat) | TOWARD |
+| R1 [MW] | T64 table definition | +15.83 | +15.83 | +15.83 | +0 | +0 | n/a | ZERO STEP | NOT SHOWN | 0 (step size, not an error bound) | +15.88 | - | - | - (not a RED row: no statement) | - |
+| R2 [MN m] | T64 table definition | +20 | +20 | +20 | +0 | +0 | n/a | ZERO STEP | NOT SHOWN | 0 (step size, not an error bound) | +20.06 | - | - | - (not a RED row: no statement) | - |
+| R3 [MN] | T64 table definition | +2.489 | +2.489 | +2.489 | +0 | +0 | n/a | ZERO STEP | NOT SHOWN | 0 (step size, not an error bound) | +2.484 | - | - | - (not a RED row: no statement) | - |
+
+## 8.5 The reading each row gets under the pre-set rule
+
+Classes (2.3 step 2, from the signs and moduli of d1, d2 above): CONVERGING P1, P2, P3, D1, D2, D3 (nodal and CCBlade diagnostic), F1, E1; OSCILLATING W1, W2, W3; ZERO STEP R1, R2, R3 (CCBlade rigid integral, mesh-independent by 1.2); DIVERGING: none.  So the 2.3-A (i) text "NOT SHOWN: the three meshes do not bound the discretisation error..." was not triggered for any RED row (R1-R3 are PASS rows and get no statement).  No CONVERGING row has an observed order p or q_inf SHOWN: the second step is smaller than the first by a factor of 2.8 (F1) to 21 (E1), always above the factor 35 / 13 = 2.69 of the guard; this is a fact of the three values, not a diagnosis (an order above 4, or a non-asymptotic N15 point, 2.1 and 2.3 "cannot show" (a), (b), are both compatible with it and the reading does not separate them).
+
+Statements for the RED rows (2.3 step 5, G = q30 - q0, RESOLVED AGAINST MESH iff |G| > 2 u; every RESOLVED carries the caveat "three meshes, asymptotic range not proven, time-averaging noise of the 54-60 s means not in u"):
+
+| row | class | G | 2u | statement | q30 vs q20 | the margin |
+|---|---|---|---|---|---|---|
+| D1 (nodal) | CONVERGING | -0.3869 pp | 0.4457 | NOT RESOLVED AGAINST MESH | AWAY | |G| / 2u = 0.87 |
+| D2 (nodal) | CONVERGING | -0.3861 pp | 0.4464 | NOT RESOLVED AGAINST MESH | AWAY | 0.86 |
+| D3 (nodal) | CONVERGING | +0.9694 pp | 0.6439 | RESOLVED AGAINST MESH (+caveat) | TOWARD | 1.51 |
+| F1 | CONVERGING | -0.9302 m | 0.2797 | RESOLVED AGAINST MESH (+caveat) | AWAY | 3.3 |
+| E1 | CONVERGING | +0.1351 m | 0.01708 | RESOLVED AGAINST MESH (+caveat) | AWAY | 7.9 |
+| W1 | OSCILLATING | +0.5120 deg | 0.01607 | RESOLVED AGAINST MESH (+caveat) | TOWARD | 32 |
+| W2 | OSCILLATING | +0.3379 deg | 0.2341 | RESOLVED AGAINST MESH (+caveat) | AWAY | 1.44 |
+| W3 | OSCILLATING | -0.6392 deg | 0.5873 | RESOLVED AGAINST MESH (+caveat) | TOWARD | 1.09 |
+
+* For the OSCILLATING rows u is the half-range bound argument of 2.3-A (ii) (an alternating convergent sequence is assumed, not shown).  W3's margin (1.09) and W2's (1.44) are the smallest of the RESOLVED statements: W3's statement would flip with a 9 % larger u.
+* The N20 5 % colour against q0 (diagnostic column of the table) is RED for D1, D2, D3, F1, E1, W1, W2, W3 and PASS for P1-P3, R1-R3 and the CCBlade diagnostic D1 / D2, as in T69's table.
+* AGAINST T69's reading (both are printed, neither replaces the other; disagreements are reported, not resolved): D3, F1, E1, W1, W3 are NOT MESH-DEPENDENT by T69 (rho <= 0.057) and RESOLVED here: consistent (the gap is larger than the mesh part of either reading).  D1 and D2: NOT MESH-DEPENDENT by T69 and NOT RESOLVED AGAINST MESH here: this is the effect of u = |d1| = 0.223 pp, the N15 -> N20 step (N15 -> N20 moves D1 by -0.223 pp, N20 -> N30 by -0.012 pp), against a gap of 0.387 pp; it is a statement about the three-mesh uncertainty estimate and NOT the "not resolved" of the 0.2 pp rule of L185 (1), which is a different test (below).  W2: MESH-DEPENDENT by T69 (rho 0.530, S6 OUTSIDE, AWAY) and RESOLVED here (|G| 0.338 deg > 2u 0.234 deg): the two readings answer different questions (T69: how much of the N20 gap the N20 -> N30 change is; T70: whether the N30 gap exceeds twice the largest step); W2 is OSCILLATING (-2.087, -2.186, -2.069 deg: N20 is the extreme point), so its N30 value moved AWAY from q0 relative to N20 while N15 lies between.  Not a contradiction found, not resolved by this task.
+
+## 8.6 D1-D3 under the user's rule of L185 (1) (gap in pp with its cause; at or below 0.2 pp declared not resolved; no PASS / RED by percentage)
+
+| id | definition | q15 - q0 (point only) | q20 - q0 | q30 - q0 | above 0.2 pp at N15 / N20 / N30 | 2.3 result |
+|---|---|---|---|---|---|---|
+| D1 | nodal at X+U (reported) | -0.1516 pp | -0.3745 pp | -0.3869 pp | no / yes / yes | NOT RESOLVED AGAINST MESH |
+| D1 | CCBlade integral (diagnostic) | +0.4302 pp | +0.1977 pp | +0.1837 pp | yes / no / no | - (diagnostic row) |
+| D2 | nodal at X+U (reported) | -0.1505 pp | -0.3737 pp | -0.3861 pp | no / yes / yes | NOT RESOLVED AGAINST MESH |
+| D2 | CCBlade integral (diagnostic) | +0.4302 pp | +0.1977 pp | +0.1837 pp | yes / no / no | - (diagnostic row) |
+| D3 | nodal at X+U (reported) | +1.3340 pp | +1.0120 pp | +0.9694 pp | yes / yes / yes | RESOLVED AGAINST MESH |
+| D3 | CCBlade integral (diagnostic) | +1.8093 pp | +1.4944 pp | +1.4581 pp | yes / yes / yes | - (diagnostic row) |
+
+* Nodal at X + U, the definition S5 reports: D1 -0.3869 pp, D2 -0.3861 pp, D3 +0.9694 pp at N30, all ABOVE 0.2 pp: resolved gaps, still to be explained.  At the coarse point N15 (not a reported value) the D1 / D2 gaps would be -0.152 / -0.151 pp, i.e. below 0.2 pp: the gap appears only from N20 on, which is the N15 -> N20 step above.
+* CCBlade integral (diagnostic): D1 / D2 +0.1837 pp at N30 (+0.1977 at N20), at or below 0.2 pp: not resolved; at N15 (+0.4302 pp) above; D3 +1.458 pp (resolved).
+* Cause: not attributed by this task.  The N20 term decompositions on file (T68 task line of the feature document: D1 / D2 our aero response -1.10 pp with the load direction a +1.93 pp lever, D3 our deformation +0.93 pp) are N20 quantities and are NOT re-measured on N15 or N30; T69 shows the N20 -> N30 change of each D row (0.012-0.043 pp) is small against its gap.
+
+## 8.7 NOT SHOWN (in addition to section 4, which stands)
+
+* Any observed order, extrapolated value or GCI for any row: the guard of 2.3 step 3 refused every CONVERGING row (d1 / d2 outside [0.843, 2.692]) and OSCILLATING rows have none by rule; the u values are step sizes (labelled so), not error bounds.
+* That the asymptotic range is reached at N15-N30 for any row; that N30 is converged; whether N40 would change a class (N > 30 is out of range for ring-based BEM quantities).
+* Whether a non-monotone W row is an N15 artefact or N20 / N30 being the odd mesh (2.3 "cannot show" (b)).
+* The effect of the 54-60 s sampling noise in u (`long/spread.json` of the three runs exists but was not read for this result and is not in u); the code-revision effect at N20 (assumed zero, T69 README 1.2, no coupled N20 run on HEAD).
+* The cause of any gap; the independent review of this read; `fluid_log_nan_lines` 9687 (N15), 8559 (N30) not diagnosed; the root-search state of the N20 run ("not recorded") against the recorded 410 (N15) and 384 (N30) rows, all outside the read window (last t = 6.72 s and 32.45 s): not comparable.
+* The reported mesh of the S5 table: not decided by this task.
