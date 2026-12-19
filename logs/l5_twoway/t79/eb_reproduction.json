@@ -1,0 +1,48 @@
+{
+ "diagonal_entries": {
+  "flap_shell_vs_sonata_pct": -8.145369767244759,
+  "flap_shell_vs_deck_pct": -4.007922090207183,
+  "flap_deck_vs_sonata_pct": -4.310197015347117,
+  "edge_shell_vs_sonata_pct": -4.100852844760627,
+  "edge_shell_vs_deck_pct": 6.334384747066091,
+  "edge_deck_vs_sonata_pct": -9.813606028425003,
+  "tip_m": {
+   "flap_deck": 14.528292580438013,
+   "edge_deck": 0.5926247936324098,
+   "flap_shell": 13.946009932776706,
+   "edge_shell": 0.630163928167593,
+   "flap_sonata": 15.182696721371784,
+   "edge_sonata": 0.6571110868665995
+  }
+ },
+ "principal_ei": {
+  "flap_shell_vs_sonata_pct": -8.440043322710089,
+  "flap_shell_vs_deck_pct": -4.197781045656068,
+  "flap_deck_vs_sonata_pct": -4.428146157111179,
+  "edge_shell_vs_sonata_pct": -2.822894121955688,
+  "edge_shell_vs_deck_pct": 7.560839554914245,
+  "edge_deck_vs_sonata_pct": -9.653823566121023,
+  "tip_m": {
+   "flap_deck": 14.678234366452225,
+   "edge_deck": 0.6367538558419235,
+   "flap_shell": 14.062074226380318,
+   "edge_shell": 0.6848977932418613,
+   "flap_sonata": 15.35832337267609,
+   "edge_sonata": 0.704793363677034
+  }
+ },
+ "clt_spliced_into": {
+  "deck": {
+   "flap_pct": -4.208498109108283,
+   "edge_pct": 1.986547537196648
+  },
+  "shell": {
+   "flap_pct": -0.24112703261025548,
+   "edge_pct": -1.6889395542720398
+  },
+  "sonata": {
+   "flap_pct": -8.515525390777434,
+   "edge_pct": -7.8349900604031575
+  }
+ }
+}
