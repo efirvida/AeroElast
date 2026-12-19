@@ -79,3 +79,80 @@ Record here (parent): job ids, partition chosen and the RUNNING counts that just
    * `tools/l5tw_t46_frame_rerun.py table` (the read's `table` step, `logs/l5_twoway/t77/long/table.md`) prints the 16 quantities of T34's table for T77 against 11790528 with its own classes (IDENTICAL |d| <= 1e-4 else CHANGED, inside / OUTSIDE S6): it covers the `report.json` quantities, not the nodal D rows or the whole S5 inventory, and its thresholds are not section 2's.  Useful as a cross-check only.
    * `tools/l5tw_t74_budget.py` has `PAIR_T_END` (T74 2.6) but takes the 10 s / 60 s pair of run 11790528; it needs the T77 pair as an input to give (e) per T74 definition.
    * **A small tool is needed later** (`tools/l5tw_t77_repeat.py`, name suggested; NOT written here: the edit surface is `scripts/slurm/l5_t77_*.sbatch` and `logs/l5_twoway/t77/**`): inputs the four tables above + both q0 checks, `INV.build` / T69's `_key` pairing and `REF_TOL` reused, output per row `q_11790528`, `q_T77`, `delta_r`, `B_r`, `|delta_r| / B_r`, HOLDS / REFUTED (threshold 0.1 as section 2 (a)), `u_e,r = |delta_r|` and `|delta_r| / sqrt(2)` beside; refusals as T69's (health file 6000 windows HEALTHY with ref 11790528 -> exit 3; a nodal / CCBlade-column / count gate (33091 / 33138) failed or the two runs identical -> exit 4); tests: one per verdict, the boundary `|delta| = 0.1 B` (HOLDS), D rows' 0.2 pp, missing row, differing q0, identical runs.
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------------
+# 7. RESULT (2026-12-19; appended; sections 1-6 above are the pre-set text and are not edited; section 2 was applied as written, no band, threshold, row set or gate limit changed)
+
+Written by the T77 read worker, NOT independently reviewed.  The meshes of this section: N20 chord-scaled (`chord_divisions` 20 fluid and solid, 33091 nodes / 33138 elements of the fluid coupling subset) for BOTH runs; this task is a repeat, not a mesh point, and no statement here is a convergence statement.  Definitions: D1-D3 are named per row (nodal at X+U reported; CCBlade integral diagnostic); every other row is the T64 table definition (the re-based S5 row); R1-R3 are the CCBlade rigid twin's integral.
+
+## 7.1 Jobs and states (`sacct -X -n -P -o JobID,JobName,Partition,State,ExitCode,Elapsed,NNodes,NCPUS,NodeList`, 2026-12-19)
+
+| job | what | partition | state | elapsed | nodes / cpus |
+|---|---|---|---|---|---|
+| 11790528 | first N20 production run (reference), snap60 | sequana_cpu | COMPLETED 0:0 | 05:29:08 | 2 / 8 (sdumont[6259,6274]) |
+| 11792329 | T77 run, snapshot HEAD 1d906bfa | sequana_cpu | COMPLETED 0:0 | 04:41:27 | 1 / 8 (sdumont6191) |
+| 11792330 | T77 rigid twin | sequana_cpu_dev | COMPLETED 0:0 | 00:05:47 | 1 / 2 |
+| 11793325 | T77 long read (`l5_t77_read.sbatch`, STEP main) | sequana_cpu_dev | COMPLETED 0:0 | 00:01:11 | 1 / 8 |
+| 11793337 | T77 nodal (`l5_t77_nodal.sbatch`, STEP all) | sequana_cpu_dev | COMPLETED 0:0 | 00:04:31 | 2 / 4 |
+
+Submission of 11793325 and 11793337 was refused by `AssocMaxSubmitJobLimit` (other workers' dev jobs were running) and was retried until a slot freed; no job script was edited; the only submissions are the two read jobs above.  The T77 health read (README 6 step 2) ran on the login node: `scripts/aeroenv.sh python -I tools/l5tw_t61_health.py --run $RUN --ref $REF --windows 6000 --out logs/l5_twoway/t77/health.json`, exit 0 (output `health_cmd.out`).
+
+## 7.2 Gates (section 3), each as observed
+
+* **G-C PASS.**  Job log `run-l5t77_n20-11792329.out`: `T77 PROOF OK` (line 39), `case diff OK: EMPTY` (41), `case diff OK: only chord_divisions 30 -> 20 ...` (53); `diff` of the `HEAD 1d906bfa` and `snapshot .so md5 (T34)` lines of the N15 job log (11792236) and this log: empty (exit 0); digest `2d8ffa789ec9aa0bf656701bf56fdf13` present (1 line); `.so` md5 8d1ae33ad5c32e2b6310420b5b270fb6 and frozen generator md5 490fef2fe5b717c3e4bc068237a9393a as README 1.1; `diff -r $REF/case $RUN/case`: 0 lines.  The read jobs print their import proof (snapshot `src`) and the job was COMPLETED 0:0.
+* **G-M PASS.**  Rigid twin 11792330: 33091 nodes / 33138 elements (`rigid_cone_N20_t77.json`); the run's own `fluid.log`: `Mesh ready: 33091 nodes, 33138 elements`.  The nodal `measure` prints NO node count; what it records is gate R (the T77 CCBlade rigid twin against the stored N20 twin: thrust 0.0, torque -2.2e-16 relative, pass), which is indirect evidence only.
+* **G-H PASS** (`health.json`, 6000 windows, reference 11790528, `new.run` and `ref.run` are the runs of the tables): healthy true; 6000 windows converged (minimum 5999); mean iterations per window 5.6583 against the reference's 5.5503 (ratio 1.0195, limit 1.5); non-finite 0; growth (last 5 s over previous 5 s) 0.999874 (limit 1.001; reference 0.999870); root-search record `recorded`: 385 rows, 41 converged rows, 50 windows with a failure, first 0.02 s, last 49.64 s, **0 converged failures in 54-60 s**; the reference's record is "not recorded", so the comparison is one-sided as README 3 states; the health tool counts 8594 `NaNs at` lines of `fluid.log` as information (not a criterion; the reference's count was not looked at).  T51 drift (iv), `long/health.json`, last revolution against the previous one: power -3.117e-06, thrust -1.456e-06, torque -3.132e-06 (limit 1e-4); the largest drift of any listed quantity is tip edge -4.383e-06.
+* **G-N PASS with one reported FAILURE that README 3 pre-set as known**: G1' torque 7.800e-08 (<= 5e-4) and thrust 5.931e-08 (<= 1e-6); gate R 0.0 / -2.220e-16 (<= 1e-9); gate N thrust 4.217e-06, torque -8.942e-05 (<= 0.3 %); omega gate 0.0; CCBlade column against the long read's re-based rows 3.331e-15 (<= 1e-9; the nodal table's own `gate_ccblade_column_vs_existing_table` pass true); the reference nodal table (T65) passes the same gates (`nodal_failed_gates` empty for both).  **STRIP IDENTITY: FAILED against the pre-set 1e-9** (T77 1.056e-07, reference table 7.736e-07; recorded limit 1e-6, PASS; "recorded, not pre-set"); reported only: it guards the lever split, which this reading does not use.  The reference run's nodal table is T65's (11790528's own run); the T77 `measure` is the T77 run's own (README 3).
+* Distinctness: the two runs are recorded as different runs in every input (health `new.run` / `ref.run`, nodal tables, long reads; checked by the tool, which would exit 4 otherwise).
+
+## 7.3 The tool (README 6 item 6: "a small tool is needed")
+
+`tools/l5tw_t77_repeat.py`, tests `tools/tests/test_l5tw_t77_repeat.py` (27 tests; neither is committed; the surface was in the allowed list).  Pairing, references check (`REF_TOL` 1e-9) and the gate helpers are `l5tw_t69_mesh`'s, imported unchanged; the S6 bands are `l5tw_t5_core`'s.  RED: collection error `ModuleNotFoundError: No module named 'l5tw_t77_repeat'`, then (after the module existed) 5 failed / 21 passed, all five from defects in my test fixtures (a missing `preset_*` key in the strip fixture, a regex on the wrong reference set, a wrong key name), corrected without touching a limit; one more test (band column carries the row's unit, not a percent sign) failed before the fix to `render` (RED 1 failed / 26 passed) and passed after.  GREEN: 27 passed; with `tools/tests/test_l5tw_t69_mesh.py` 77 passed; `ruff check` of the two files clean.  It writes to `logs/l5_twoway/t77/repeat/` by default and never under `t69` (a test pins that).  Run: `scripts/aeroenv.sh python -I tools/l5tw_t77_repeat.py`, exit 0, output `logs/l5_twoway/t77/repeat/repeat_table.{md,json}`.
+
+## 7.4 Repeatability of every S5 row, T77 against 11790528 (both N20; section 2 (a))
+
+Inputs: `logs/l5_twoway/t77/long/rebase/table.json` + `logs/l5_twoway/t77/nodal/table.json` (T77); `logs/l5_twoway/t64/long/rebase/table.json` + `logs/l5_twoway/t65/table.json` (11790528).  delta = T77 - 11790528 in the row's unit (D rows pp); B = S6 band of the row from the 11790528 value; HOLDS iff abs(delta) <= 0.1 B.  The q0 references of the two tables agree (the tool refuses otherwise).  17 rows (the inventory of T68: P1-P3, D1-D3 nodal and CCBlade diagnostic, F1, E1, W1-W3, R1-R3).
+
+| id | definition | unit | q 11790528 (N20, snap60) | q T77 (N20, HEAD 1d906bfa) | delta = T77 - 11790528 | B = S6 band | abs(delta)/B | verdict (HOLDS iff <= 0.1) | u_e = abs(delta) | abs(delta)/sqrt 2 (info) | q0 verdict 11790528 -> T77 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| P1 | T64 table definition | MW | +15.234838 | +15.234841 | +3.1108e-06 | 0.1523 | 2.042e-05 | HOLDS | 3.111e-06 | 2.200e-06 | PASS -> PASS |
+| P2 | T64 table definition | MN m | +19.243649 | +19.243653 | +4.0302e-06 | 0.1924 | 2.094e-05 | HOLDS | 4.030e-06 | 2.850e-06 | PASS -> PASS |
+| P3 | T64 table definition | MN | +2.223213 | +2.2232132 | +2.5567e-07 | 0.02223 | 1.150e-05 | HOLDS | 2.557e-07 | 1.808e-07 | PASS -> PASS |
+| D1 | nodal at X+U (reported) | pp | -4.3363039 | -4.3363123 | -8.4338e-06 | 0.2 | 4.217e-05 | HOLDS | 8.434e-06 | 5.964e-06 | RED -> RED |
+| D1 | CCBlade integral (diagnostic) | pp | -3.7640942 | -3.7640745 | +1.9651e-05 | 0.2 | 9.825e-05 | HOLDS | 1.965e-05 | 1.390e-05 | PASS -> PASS |
+| D2 | nodal at X+U (reported) | pp | -4.3355385 | -4.3355205 | +1.7990e-05 | 0.2 | 8.995e-05 | HOLDS | 1.799e-05 | 1.272e-05 | RED -> RED |
+| D2 | CCBlade integral (diagnostic) | pp | -3.7640945 | -3.7640743 | +2.0155e-05 | 0.2 | 1.008e-04 | HOLDS | 2.015e-05 | 1.425e-05 | PASS -> PASS |
+| D3 | nodal at X+U (reported) | pp | -11.159445 | -11.159431 | +1.3784e-05 | 0.2 | 6.892e-05 | HOLDS | 1.378e-05 | 9.747e-06 | RED -> RED |
+| D3 | CCBlade integral (diagnostic) | pp | -10.6771 | -10.67709 | +1.0272e-05 | 0.2 | 5.136e-05 | HOLDS | 1.027e-05 | 7.263e-06 | RED -> RED |
+| F1 | T64 table definition | m | +14.11951 | +14.119522 | +1.2086e-05 | 0.1412 | 8.559e-05 | HOLDS | 1.209e-05 | 8.546e-06 | RED -> RED |
+| E1 | T64 table definition | m | -1.4254818 | -1.4254825 | -6.9383e-07 | 0.01425 | 4.867e-05 | HOLDS | 6.938e-07 | 4.906e-07 | RED -> RED |
+| W1 | T64 table definition | deg | -0.39463494 | -0.39463407 | +8.6850e-07 | 0.003946 | 2.201e-04 | HOLDS | 8.685e-07 | 6.141e-07 | RED -> RED |
+| W2 | T64 table definition | deg | -2.1862562 | -2.1862541 | +2.0539e-06 | 0.02186 | 9.395e-05 | HOLDS | 2.054e-06 | 1.452e-06 | RED -> RED |
+| W3 | T64 table definition | deg | -4.3224851 | -4.3225002 | -1.5013e-05 | 0.04322 | 3.473e-04 | HOLDS | 1.501e-05 | 1.062e-05 | RED -> RED |
+| R1 | T64 table definition | MW | +15.830721 | +15.830721 | +0.0000e+00 | 0.1583 | 0.000e+00 | HOLDS | 0.000e+00 | 0.000e+00 | PASS -> PASS |
+| R2 | T64 table definition | MN m | +19.996329 | +19.996329 | +0.0000e+00 | 0.2 | 0.000e+00 | HOLDS | 0.000e+00 | 0.000e+00 | PASS -> PASS |
+| R3 | T64 table definition | MN | +2.488962 | +2.488962 | +0.0000e+00 | 0.02489 | 0.000e+00 | HOLDS | 0.000e+00 | 0.000e+00 | PASS -> PASS |
+
+**17 of 17 rows HOLD; REFUTED: none.**  The largest abs(delta)/B is 3.473e-04 (W3, T64 table definition; delta -1.501e-05 deg against B 0.04322 deg), 288 times below the 0.1 threshold; the smallest non-zero is 1.150e-05 (P3).  The q0 verdict of no row changes between the two runs.  R1-R3 (the rigid twin's CCBlade integral) have delta exactly 0: they are not coupled-run quantities, so their HOLDS tests nothing about the repeatability of the coupled run; the coupled rows are the other 14.
+
+## 7.5 The reading (section 2, applied as written; nothing else is read into it)
+
+(a) **The assumption of T69 README 1.2 (N20 at snap60 and N15 / N30 at HEAD 1d906bfa are one code revision) is NOT REFUTED for any of the 17 rows**: every |delta_r| is at most 3.473e-04 of the row's S6 band, against the pre-set limit 0.1.  By section 2 (a) a refutation would have made T77 the N20 point of the three-mesh table for all rows; there is none, so that instruction does not apply.  What it does NOT show (as pre-set): |delta_r| is the COMBINED effect of the code revision (snap60 -> HEAD 1d906bfa), the allocation (two nodes -> one node) and run-to-run scatter in the 54-60 s read window; the pair cannot separate them, and the deltas are not zero (they are of the order of 1e-5 relative), so the two runs are not bit-identical.  Nothing is stated about which of the three produced any delta.
+(b) **Term (e) of the T74 budget**: `u_e,r = |delta_r|` per row is in the table above (column u_e), without the 1 / sqrt 2 (printed beside as information, not used).  It replaces the start-up-pair estimate (T74 1.4 (e)) and is far smaller than it on every production row: P1 3.211e-05 -> 3.11e-06 MW, D1 nodal 5.58e-05 -> 8.43e-06 pp, D3 nodal 8.99e-05 -> 1.38e-05 pp, F1 1.19e-04 -> 1.21e-05 m, W3 4.58e-05 -> 1.50e-05 deg.  The T74 combination rule applied UNCHANGED (`l5tw_t74_budget.combine` / `resolution`, the stored production terms u_a..u_d of `logs/l5_twoway/t74/budget.json`; arithmetic only, `logs/l5_twoway/t77/budget_ue.md`, the T74 tool itself was NOT re-run; `combine` on the stored T74 terms reproduces the stored `u_row` to 0.0 relative): **the RESOLVED flag of none of the 14 production rows with a complete T74 budget changes** (all stay resolved: abs(gap / u_row) with the T77 term between 178 and 6706); u_row is set by u_W and u_d, not by u_e.  R1-R3 have no T74 terms (u_a..u_d missing as stored), so no combination is formed for them.  The structure rows F1 / E1 / W1-W3, which had only the start-up revolution, now have a read-window term (section 2 (b) (ii)).  Inheritance of the term to the other three T74 runs (`box`, `follow`, `both`) is stated as section 2 (b) (iv) says, not shown, and not computed.
+(c) **Which run is the reported N20 value is NOT decided here** (user's choice; both are in the table).  Neither value replaces a Spec, band or S5 verdict.
+
+## 7.6 NOT SHOWN
+
+* That the revision, the allocation or the scatter produce any particular delta, or that they are separately small (one pair, one degree of freedom; two values are not a distribution).
+* That the code-revision effect is zero (only that the combined |delta| is <= 3.473e-04 of the band on every row, on this pair).
+* The repeatability of the T68 keys (`follow`, `box_skin`) and of the other three T74 runs; the T74 budget re-run with the T77 pair by the T74 tool (only the arithmetic above on the stored production terms); any change of a T74 resolution flag for those three runs.
+* The node count in the nodal `measure` (not printed; G-M is shown by the rigid twin and the run's `fluid.log`, and indirectly by gate R).
+* The first-1000-window health look (README 6 step 1, "while it runs") was not made; the 6000-window health read covers the run.
+* The comparison of the root-search record with the reference's (the reference has none) and of the 8594 `NaNs at` lines of `fluid.log` with the reference's.
+* Scatter at the level of single windows, 1P content or a revolution-mean spread (this reading is the 54-60 s read-window value per row, as pre-set).
+* Anything about mesh convergence, the N15 or N30 rows, the three-mesh table (T70) or any Zhou row (T71): not read here.
+* That an N20 value from either run is the reported one (user's choice, 7.5 (c)).
+
+## 7.7 Files
+
+Read outputs: `logs/l5_twoway/t77/health.json`, `health_cmd.out`, `long/` (read_t77_long-11793325.out, report, table, rebase, means.npz, health.json, spread, growth, cost), `nodal/{measure,flex,table}.{json,md}`, `job-t77_nodal-11793337.out`, `repeat/repeat_table.{md,json}`, `repeat_cmd.out`, `repeat_cmd.err`, `budget_ue.md`; proposed log entry `log_entry_proposed.md`.  `logs/` is gitignored: add with `git add -f`.  Nothing under `src/`, `tests/` (other than the new tools test), the feature document, `t69` or `t70` was edited by this read.
