@@ -1,0 +1,19 @@
+dict_keys(['webs', 'layers', 'root', 'joint', 'anchors', 'elastic_properties'])
+UV_protection  start {'anchor': {'name': 'UV_protection', 'handle': 'start_nd_arc'}} end {'anchor': {'name': 'UV_protection', 'handle': 'end_nd_arc'}} w None th 0.001 anch {}
+Shell_skin  start {'anchor': {'name': 'Shell_skin', 'handle': 'start_nd_arc'}} end {'anchor': {'name': 'Shell_skin', 'handle': 'end_nd_arc'}} w None th 0.00186 anch {}
+Spar_Cap_SS  start {'anchor': {'name': 'Spar_Cap_SS', 'handle': 'start_nd_arc'}} end {'anchor': {'name': 'Spar_Cap_SS', 'handle': 'end_nd_arc'}} w None th 0.02685 anch {}
+Spar_Cap_PS  start {'anchor': {'name': 'Spar_Cap_PS', 'handle': 'start_nd_arc'}} end {'anchor': {'name': 'Spar_Cap_PS', 'handle': 'end_nd_arc'}} w None th 0.02685 anch {}
+LE_reinforcement  start {'anchor': {'name': 'LE_reinforcement', 'handle': 'start_nd_arc'}} end {'anchor': {'name': 'LE_reinforcement', 'handle': 'end_nd_arc'}} w None th 0.0 anch {}
+TE_reinforcement_SS  start {'anchor': {'name': 'TE', 'handle': 'start_nd_arc'}} end {'anchor': {'name': 'TE_reinforcement_SS', 'handle': 'end_nd_arc'}} w None th 0.0 anch {}
+TE_reinforcement_PS  start {'anchor': {'name': 'TE_reinforcement_PS', 'handle': 'start_nd_arc'}} end {'anchor': {'name': 'TE', 'handle': 'end_nd_arc'}} w None th 0.0 anch {}
+TE_SS_filler  start {'anchor': {'name': 'TE_reinforcement_SS', 'handle': 'end_nd_arc'}} end {'anchor': {'name': 'Spar_Cap_SS', 'handle': 'start_nd_arc'}} w None th 0.0 anch {}
+LE_SS_filler  start {'anchor': {'name': 'Spar_Cap_SS', 'handle': 'end_nd_arc'}} end {'anchor': {'name': 'LE_reinforcement', 'handle': 'start_nd_arc'}} w None th 0.0 anch {}
+LE_PS_filler  start {'anchor': {'name': 'LE_reinforcement', 'handle': 'end_nd_arc'}} end {'anchor': {'name': 'Spar_Cap_PS', 'handle': 'start_nd_arc'}} w None th 0.0 anch {}
+TE_PS_filler  start {'anchor': {'name': 'Spar_Cap_PS', 'handle': 'end_nd_arc'}} end {'anchor': {'name': 'TE_reinforcement_PS', 'handle': 'start_nd_arc'}} w None th 0.0 anch {}
+Shell_skin_inner  start {'anchor': {'name': 'Shell_skin_inner', 'handle': 'start_nd_arc'}} end {'anchor': {'name': 'Shell_skin_inner', 'handle': 'end_nd_arc'}} w None th 0.00186 anch {}
+web0_skinLE web start {'anchor': {'name': 'web0_shell_attachment', 'handle': 'start_nd_arc'}} end {'anchor': {'name': 'web0_shell_attachment', 'handle': 'end_nd_arc'}} w None th 0.00073 anch {}
+web0_filler web start {'anchor': {'name': 'web0_shell_attachment', 'handle': 'start_nd_arc'}} end {'anchor': {'name': 'web0_shell_attachment', 'handle': 'end_nd_arc'}} w None th 0.02 anch {}
+web0_skinTE web start {'anchor': {'name': 'web0_shell_attachment', 'handle': 'start_nd_arc'}} end {'anchor': {'name': 'web0_shell_attachment', 'handle': 'end_nd_arc'}} w None th 0.00073 anch {}
+web1_skinLE web start {'anchor': {'name': 'web1_shell_attachment', 'handle': 'start_nd_arc'}} end {'anchor': {'name': 'web1_shell_attachment', 'handle': 'end_nd_arc'}} w None th 0.00073 anch {}
+web1_filler web start {'anchor': {'name': 'web1_shell_attachment', 'handle': 'start_nd_arc'}} end {'anchor': {'name': 'web1_shell_attachment', 'handle': 'end_nd_arc'}} w None th 0.02 anch {}
+web1_skinTE web start {'anchor': {'name': 'web1_shell_attachment', 'handle': 'start_nd_arc'}} end {'anchor': {'name': 'web1_shell_attachment', 'handle': 'end_nd_arc'}} w None th 0.00073 anch {}

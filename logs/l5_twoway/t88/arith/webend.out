@@ -1,0 +1,24 @@
+N20 all z 111.0-112.0: nodes   520 edge min   24.3 mm  median len  100.3 mm  ratio p50 1.22 p99 4.48 max 4.60
+N20 all z 112.0-112.5: nodes   248 edge min   24.0 mm  median len   97.6 mm  ratio p50 1.24 p99 4.67 max 4.76
+N20 all z 112.5-113.5: nodes   481 edge min   23.4 mm  median len   99.4 mm  ratio p50 1.22 p99 4.28 max 4.91
+N20 all z 100-111: nodes  5200 edge min   25.0 mm  median len  105.2 mm  ratio p50 1.16 p99 4.29 max 5.21
+N20 web z 111.0-112.0: nodes   100 edge min   74.4 mm  median len  100.1 mm  ratio p50 1.24 p99 1.38 max 1.38
+N20 web z 112.0-112.5: nodes    30 edge min   73.4 mm  median len   87.3 mm  ratio p50 1.33 p99 1.49 max 1.49
+N20 web z 100-111: nodes  1000 edge min   46.1 mm  median len  100.9 mm  ratio p50 1.16 p99 1.72 max 3.24
+N20 web nodes z max 112.254
+N30 all z 111.0-112.0: nodes  1143 edge min   24.6 mm  median len   63.4 mm  ratio p50 1.12 p99 2.66 max 2.83
+N30 all z 112.0-112.5: nodes   494 edge min   24.3 mm  median len   69.1 mm  ratio p50 1.09 p99 2.98 max 2.98
+N30 all z 112.5-113.5: nodes  1036 edge min   23.6 mm  median len   62.9 mm  ratio p50 1.11 p99 2.94 max 3.13
+N30 all z 100-111: nodes 11168 edge min   25.2 mm  median len   71.7 mm  ratio p50 1.18 p99 2.83 max 3.26
+N30 web z 111.0-112.0: nodes   192 edge min   58.3 mm  median len   62.9 mm  ratio p50 1.11 p99 1.23 max 1.23
+N30 web z 112.0-112.5: nodes    48 edge min   57.8 mm  median len   70.8 mm  ratio p50 1.19 p99 1.26 max 1.26
+N30 web z 100-111: nodes  2034 edge min   40.4 mm  median len   71.4 mm  ratio p50 1.17 p99 1.37 max 2.27
+N30 web nodes z max 112.254
+N40 all z 111.0-112.0: nodes  3207 edge min    5.3 mm  median len   31.4 mm  ratio p50 1.62 p99 6.50 max 6.57
+N40 all z 112.0-112.5: nodes  1542 edge min    5.3 mm  median len   31.3 mm  ratio p50 1.65 p99 6.40 max 6.43
+N40 all z 112.5-113.5: nodes  3001 edge min    5.3 mm  median len   29.9 mm  ratio p50 1.56 p99 6.29 max 6.36
+N40 all z 100-111: nodes 36096 edge min    5.4 mm  median len   32.6 mm  ratio p50 1.72 p99 7.32 max 8.25
+N40 web z 111.0-112.0: nodes   528 edge min   29.3 mm  median len   31.4 mm  ratio p50 1.49 p99 1.70 max 1.70
+N40 web z 112.0-112.5: nodes   131 edge min   29.3 mm  median len   37.4 mm  ratio p50 1.44 p99 1.68 max 1.69
+N40 web z 100-111: nodes  6315 edge min   23.1 mm  median len   32.4 mm  ratio p50 1.58 p99 1.77 max 2.22
+N40 web nodes z max 112.254

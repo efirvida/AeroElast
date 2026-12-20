@@ -1,0 +1,22 @@
+== effective rows refinement vs N20: chord [1.         1.57527957 2.10095725] span [1.         1.39349112 2.78994083]
+ joint exact p=1.0: L=1.3342 a_c=-0.111 b_s=6.835 (a h_c-term at N20 -0.0114, b h_s-term at N20 0.2022)
+ joint exact p=2.0: L=1.3938 a_c=-9.074 b_s=259.241 (a h_c-term at N20 -0.0957, b h_s-term at N20 0.2269)
+ gm s_eff [1.    1.482 2.421] p=2.0: L=1.3890 resid%=[-0.41  1.24 -0.86]
+  chord-only: no p in (0.05,8) fits (steps ratio d1/d2=0.748; chord-only n-ratios imply ratio 3.384 at p=2)
+  span-only exact: p=0.90 L=1.3192
+  weight on chord w=0: predicted d2/d1 at p=2 = 0.797   (measured 1.338)
+  weight on chord w=0.25: predicted d2/d1 at p=2 = 0.652   (measured 1.338)
+  weight on chord w=0.5: predicted d2/d1 at p=2 = 0.523   (measured 1.338)
+  weight on chord w=0.75: predicted d2/d1 at p=2 = 0.406   (measured 1.338)
+  weight on chord w=1: predicted d2/d1 at p=2 = 0.296   (measured 1.338)
+== stored convention refinement vs N20: chord [1.         1.57527957 2.10095725] span [1.         1.31912531 3.49306683]
+ joint exact p=1.0: L=1.3360 a_c=0.571 b_s=4.580 (a h_c-term at N20 0.0586, b h_s-term at N20 0.1304)
+ joint exact p=2.0: L=1.3931 a_c=-1.747 b_s=185.446 (a h_c-term at N20 -0.0184, b h_s-term at N20 0.1503)
+ gm s_eff [1.    1.442 2.709] p=2.0: L=1.3906 resid%=[-0.37  0.96 -0.6 ]
+  chord-only: no p in (0.05,8) fits (steps ratio d1/d2=0.748; chord-only n-ratios imply ratio 3.384 at p=2)
+  span-only exact: p=1.71 L=1.3848
+  weight on chord w=0: predicted d2/d1 at p=2 = 1.158   (measured 1.338)
+  weight on chord w=0.25: predicted d2/d1 at p=2 = 0.886   (measured 1.338)
+  weight on chord w=0.5: predicted d2/d1 at p=2 = 0.665   (measured 1.338)
+  weight on chord w=0.75: predicted d2/d1 at p=2 = 0.473   (measured 1.338)
+  weight on chord w=1: predicted d2/d1 at p=2 = 0.296   (measured 1.338)

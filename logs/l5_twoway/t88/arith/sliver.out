@@ -1,0 +1,33 @@
+N 20
+  z 88-93: chord-like edges   1640  <20 mm:     0 (0.0%)  <12 mm:     0  min 57.6 mm  p1 58.2 mm
+  z 93-95: chord-like edges    659  <20 mm:     0 (0.0%)  <12 mm:     0  min 49.9 mm  p1 56.3 mm
+  z 95-97: chord-like edges    784  <20 mm:     0 (0.0%)  <12 mm:     0  min 31.1 mm  p1 32.9 mm
+  z 97-100: chord-like edges   1093  <20 mm:     0 (0.0%)  <12 mm:     0  min 31.3 mm  p1 31.8 mm
+  z 100-105: chord-like edges   1910  <20 mm:     0 (0.0%)  <12 mm:     0  min 28.8 mm  p1 30.0 mm
+  z 105-110: chord-like edges   2229  <20 mm:     0 (0.0%)  <12 mm:     0  min 25.7 mm  p1 27.1 mm
+  z 110-115: chord-like edges   2315  <20 mm:     0 (0.0%)  <12 mm:     0  min 22.3 mm  p1 23.9 mm
+  node edge-ratio z 94-97: p50 1.16 p95 2.40 p99 4.03 max 4.70; n>5: 0  n>8: 0
+  node edge-ratio z 97-100: p50 1.07 p95 2.48 p99 4.44 max 4.50; n>5: 0  n>8: 0
+  node edge-ratio z 100-110: p50 1.14 p95 2.66 p99 4.29 max 5.21; n>5: 4  n>8: 0
+N 30
+  z 88-93: chord-like edges   3499  <20 mm:     0 (0.0%)  <12 mm:     0  min 47.4 mm  p1 48.2 mm
+  z 93-95: chord-like edges   1493  <20 mm:     0 (0.0%)  <12 mm:     0  min 23.1 mm  p1 47.7 mm
+  z 95-97: chord-like edges   1589  <20 mm:     0 (0.0%)  <12 mm:     0  min 20.4 mm  p1 33.5 mm
+  z 97-100: chord-like edges   2380  <20 mm:     0 (0.0%)  <12 mm:     0  min 31.6 mm  p1 32.6 mm
+  z 100-105: chord-like edges   4138  <20 mm:     0 (0.0%)  <12 mm:     0  min 28.9 mm  p1 30.9 mm
+  z 105-110: chord-like edges   4679  <20 mm:     0 (0.0%)  <12 mm:     0  min 25.8 mm  p1 27.9 mm
+  z 110-115: chord-like edges   4909  <20 mm:     2 (0.0%)  <12 mm:     0  min 15.0 mm  p1 24.6 mm
+  node edge-ratio z 94-97: p50 1.09 p95 2.05 p99 2.74 max 5.59; n>5: 4  n>8: 0
+  node edge-ratio z 97-100: p50 1.07 p95 1.84 p99 2.68 max 2.76; n>5: 0  n>8: 0
+  node edge-ratio z 100-110: p50 1.15 p95 1.86 p99 2.81 max 3.25; n>5: 0  n>8: 0
+N 40
+  z 88-93: chord-like edges   6012  <20 mm:     0 (0.0%)  <12 mm:     0  min 40.3 mm  p1 47.6 mm
+  z 93-95: chord-like edges   2537  <20 mm:     2 (0.1%)  <12 mm:     0  min 17.4 mm  p1 44.1 mm
+  z 95-97: chord-like edges   4790  <20 mm:    96 (2.0%)  <12 mm:    90  min 5.4 mm  p1 5.4 mm
+  z 97-100: chord-like edges   8223  <20 mm:   186 (2.3%)  <12 mm:   186  min 5.5 mm  p1 5.5 mm
+  z 100-105: chord-like edges  13949  <20 mm:   318 (2.3%)  <12 mm:   318  min 5.5 mm  p1 5.5 mm
+  z 105-110: chord-like edges  14412  <20 mm:   324 (2.2%)  <12 mm:   324  min 5.4 mm  p1 5.5 mm
+  z 110-115: chord-like edges  14471  <20 mm:   342 (2.4%)  <12 mm:   340  min 5.2 mm  p1 5.3 mm
+  node edge-ratio z 94-97: p50 1.87 p95 2.25 p99 8.85 max 9.05; n>5: 136  n>8: 86
+  node edge-ratio z 97-100: p50 1.92 p95 2.24 p99 8.53 max 8.81; n>5: 279  n>8: 186
+  node edge-ratio z 100-110: p50 1.72 p95 2.25 p99 7.39 max 8.25; n>5: 962  n>8: 86

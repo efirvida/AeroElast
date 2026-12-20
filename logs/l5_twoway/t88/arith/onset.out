@@ -1,0 +1,26 @@
+tiny edges: count 1547 z min 5.995059839287547 z max 117.01209321204291 first 5 z [5.99505984 6.06629589 6.13755346 6.20883706 6.28014559]
+z 93.5-94.0: tiny    0  span-edge median 66.5 mm  n 652
+z 94.0-94.5: tiny    0  span-edge median 70.9 mm  n 654
+z 94.5-95.0: tiny    0  span-edge median 69.8 mm  n 640
+z 95.0-95.5: tiny    0  span-edge median 50.3 mm  n 844
+z 95.5-96.0: tiny   30  span-edge median 33.5 mm  n 1301
+z 96.0-96.5: tiny   30  span-edge median 33.4 mm  n 1315
+z 96.5-97.0: tiny   30  span-edge median 33.2 mm  n 1333
+z 97.0-97.5: tiny   30  span-edge median 33.2 mm  n 1327
+z 97.5-98.0: tiny   30  span-edge median 32.6 mm  n 1332
+tiny length stats mm [ 4.85576805  5.42639008  5.49609791  5.54323597 11.98834738]
+tiny edges in z 100-101: 62  rows there ~ 2732.0
+---- fine
+first tiny edges z>90: [95.515 95.515 95.548 95.548 95.582 95.582]
+span-edge lengths vs z (bins 0.1 m) around onset:
+  94.9: median 65.6 mm n=149
+  95.0: median 63.6 mm n=126
+  95.1: median 59.0 mm n=154
+  95.2: median 50.5 mm n=170
+  95.3: median 45.7 mm n=181
+  95.4: median 41.0 mm n=213
+  95.5: median 35.3 mm n=259
+  95.6: median 34.1 mm n=257
+  95.7: median 33.6 mm n=260
+  95.8: median 33.5 mm n=262
+  95.9: median 33.5 mm n=263

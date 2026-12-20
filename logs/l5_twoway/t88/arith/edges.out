@@ -1,0 +1,33 @@
+N 20 edges 66210
+  z 90-93 c/N 0.1426  span-edge med 0.1267 (0.89) n=974  chord-edge med 0.1367 (0.96) p10 0.0966 p90 0.1740 n=984  span p10 0.1245 p90 0.1541
+  z 93-94 c/N 0.1386  span-edge med 0.1497 (1.08) n=329  chord-edge med 0.1188 (0.86) p10 0.0961 p90 0.1522 n=322  span p10 0.1316 p90 0.1523
+  z 94-95 c/N 0.1366  span-edge med 0.1426 (1.04) n=334  chord-edge med 0.1169 (0.86) p10 0.0931 p90 0.1443 n=337  span p10 0.1275 p90 0.1454
+  z 95-96 c/N 0.1346  span-edge med 0.1125 (0.84) n=415  chord-edge med 0.1189 (0.88) p10 0.0961 p90 0.1407 n=412  span p10 0.0968 p90 0.1228
+  z 96-97 c/N 0.1325  span-edge med 0.1246 (0.94) n=368  chord-edge med 0.1233 (0.93) p10 0.0967 p90 0.1373 n=372  span p10 0.1240 p90 0.1252
+  z 97-100 c/N 0.1283  span-edge med 0.1250 (0.97) n=1104  chord-edge med 0.1204 (0.94) p10 0.0962 p90 0.1318 n=1093  span p10 0.1222 p90 0.1293
+  z 100-105 c/N 0.1196  span-edge med 0.1236 (1.03) n=1886  chord-edge med 0.1152 (0.96) p10 0.0957 p90 0.1203 n=1910  span p10 0.1140 p90 0.1253
+  z 105-110 c/N 0.1082  span-edge med 0.1003 (0.93) n=2254  chord-edge med 0.0985 (0.91) p10 0.0835 p90 0.1174 n=2229  span p10 0.0982 p90 0.1135
+  z 110-112 c/N 0.0999  span-edge med 0.0999 (1.00) n=920  chord-edge med 0.0854 (0.85) p10 0.0524 p90 0.1177 n=920  span p10 0.0993 p90 0.1004
+  z 112-115 c/N 0.0939  span-edge med 0.0998 (1.06) n=1382  chord-edge med 0.0861 (0.92) p10 0.0641 p90 0.1034 n=1395  span p10 0.0970 p90 0.1012
+N 30 edges 141403
+  z 90-93 c/N 0.0950  span-edge med 0.0984 (1.04) n=2139  chord-edge med 0.0871 (0.92) p10 0.0501 p90 0.1160 n=2146  span p10 0.0900 p90 0.0999
+  z 93-94 c/N 0.0924  span-edge med 0.0926 (1.00) n=758  chord-edge med 0.0872 (0.94) p10 0.0499 p90 0.1016 n=762  span p10 0.0853 p90 0.0948
+  z 94-95 c/N 0.0911  span-edge med 0.0954 (1.05) n=748  chord-edge med 0.0874 (0.96) p10 0.0499 p90 0.0944 n=731  span p10 0.0758 p90 0.0965
+  z 95-96 c/N 0.0897  span-edge med 0.0838 (0.93) n=815  chord-edge med 0.0874 (0.97) p10 0.0492 p90 0.0975 n=833  span p10 0.0690 p90 0.0920
+  z 96-97 c/N 0.0884  span-edge med 0.0903 (1.02) n=769  chord-edge med 0.0867 (0.98) p10 0.0493 p90 0.0961 n=756  span p10 0.0864 p90 0.0909
+  z 97-100 c/N 0.0856  span-edge med 0.0854 (1.00) n=2380  chord-edge med 0.0829 (0.97) p10 0.0493 p90 0.0921 n=2380  span p10 0.0830 p90 0.0886
+  z 100-105 c/N 0.0797  span-edge med 0.0831 (1.04) n=4164  chord-edge med 0.0746 (0.94) p10 0.0490 p90 0.0879 n=4138  span p10 0.0725 p90 0.0839
+  z 105-110 c/N 0.0721  span-edge med 0.0713 (0.99) n=4667  chord-edge med 0.0691 (0.96) p10 0.0456 p90 0.0879 n=4679  span p10 0.0661 p90 0.0725
+  z 110-112 c/N 0.0666  span-edge med 0.0656 (0.99) n=1916  chord-edge med 0.0689 (1.03) p10 0.0529 p90 0.0726 n=1914  span p10 0.0625 p90 0.0712
+  z 112-115 c/N 0.0626  span-edge med 0.0625 (1.00) n=2997  chord-edge med 0.0638 (1.02) p10 0.0523 p90 0.0702 n=2995  span p10 0.0617 p90 0.0688
+N 40 edges 309914
+  z 90-93 c/N 0.0713  span-edge med 0.0713 (1.00) n=3629  chord-edge med 0.0668 (0.94) p10 0.0572 p90 0.0870 n=3659  span p10 0.0708 p90 0.0725
+  z 93-94 c/N 0.0693  span-edge med 0.0688 (0.99) n=1276  chord-edge med 0.0681 (0.98) p10 0.0499 p90 0.0770 n=1262  span p10 0.0615 p90 0.0739
+  z 94-95 c/N 0.0683  span-edge med 0.0701 (1.03) n=1294  chord-edge med 0.0665 (0.97) p10 0.0493 p90 0.0701 n=1275  span p10 0.0594 p90 0.0712
+  z 95-96 c/N 0.0673  span-edge med 0.0342 (0.51) n=2145  chord-edge med 0.0652 (0.97) p10 0.0490 p90 0.0700 n=2149  span p10 0.0334 p90 0.0590
+  z 96-97 c/N 0.0663  span-edge med 0.0333 (0.50) n=2648  chord-edge med 0.0642 (0.97) p10 0.0488 p90 0.0700 n=2641  span p10 0.0331 p90 0.0334
+  z 97-100 c/N 0.0642  span-edge med 0.0325 (0.51) n=8199  chord-edge med 0.0617 (0.96) p10 0.0485 p90 0.0701 n=8223  span p10 0.0312 p90 0.0331
+  z 100-105 c/N 0.0598  span-edge med 0.0313 (0.52) n=13961  chord-edge med 0.0559 (0.94) p10 0.0479 p90 0.0702 n=13949  span p10 0.0311 p90 0.0323
+  z 105-110 c/N 0.0541  span-edge med 0.0312 (0.58) n=14397  chord-edge med 0.0503 (0.93) p10 0.0438 p90 0.0588 n=14412  span p10 0.0298 p90 0.0313
+  z 110-112 c/N 0.0499  span-edge med 0.0311 (0.62) n=5640  chord-edge med 0.0482 (0.97) p10 0.0356 p90 0.0589 n=5633  span p10 0.0295 p90 0.0313
+  z 112-115 c/N 0.0469  span-edge med 0.0294 (0.63) n=8825  chord-edge med 0.0450 (0.96) p10 0.0396 p90 0.0539 n=8838  span p10 0.0282 p90 0.0302
