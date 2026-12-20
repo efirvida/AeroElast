@@ -1,0 +1,128 @@
+{
+ "flap": {
+  "q0_old": 14.998962348487677,
+  "q0_new": 14.150891866846017,
+  "shell": 14.119445144642066,
+  "BDlin": 14.454022760000006,
+  "BDnl": 14.1737452,
+  "lin_m": -0.33457761535794006,
+  "nl_m": 0.28027756000000537,
+  "clo_new_m": 0.022853333153983968,
+  "gap_new_m": -0.03144672220395073,
+  "sum_check_m": 0.0,
+  "lin_pct_q0old": -2.2306717463803425,
+  "nl_pct_q0old": 1.8686463335796382,
+  "clo_new_pct_q0old": 0.15236609455378916,
+  "gap_new_pct_q0old": -0.20965931824691497,
+  "lin_pct_q0new": -2.3643570914552643,
+  "nl_pct_q0new": 1.9806353029710082,
+  "clo_new_pct_q0new": 0.16149747569993672,
+  "gap_new_pct_q0new": -0.22222431278431953
+ },
+ "edge": {
+  "q0_old": -1.5601693485626449,
+  "q0_new": -1.476044522213191,
+  "shell": -1.4254630259368233,
+  "BDlin": -1.4092474419000005,
+  "BDnl": -1.45248055,
+  "lin_m": -0.016215584036822772,
+  "nl_m": 0.04323310809999947,
+  "clo_new_m": 0.023563972213191064,
+  "gap_new_m": 0.050581496276367766,
+  "sum_check_m": 0.0,
+  "lin_pct_q0old": 1.0393476869521818,
+  "nl_pct_q0old": -2.7710522668471427,
+  "clo_new_pct_q0old": -1.5103470809050386,
+  "gap_new_pct_q0old": -3.2420516607999996,
+  "lin_pct_q0new": 1.0985836668740192,
+  "nl_pct_q0new": -2.9289840143287456,
+  "clo_new_pct_q0new": -1.5964269274113145,
+  "gap_new_pct_q0new": -3.426827274866041
+ },
+ "verdicts": {
+  "P1|T64 table definition": {
+   "production": "-0.13 PASS -> -0.18 PASS",
+   "box": "+1.07 PASS -> +1.02 PASS",
+   "follow": "-0.03 PASS -> -0.08 PASS",
+   "both": "+1.20 PASS -> +1.15 PASS"
+  },
+  "P2|T64 table definition": {
+   "production": "-0.13 PASS -> -0.18 PASS",
+   "box": "+1.07 PASS -> +1.02 PASS",
+   "follow": "-0.03 PASS -> -0.08 PASS",
+   "both": "+1.20 PASS -> +1.15 PASS"
+  },
+  "P3|T64 table definition": {
+   "production": "+1.91 PASS -> +2.13 PASS",
+   "box": "+4.25 PASS -> +4.48 PASS",
+   "follow": "+1.89 PASS -> +2.11 PASS",
+   "both": "+4.20 PASS -> +4.43 PASS"
+  },
+  "D1|nodal at X+U (reported)": {
+   "production": "+9.45 RED -> +10.79 RED",
+   "box": "-18.86 RED -> -17.87 RED",
+   "follow": "-39.33 RED -> -38.60 RED",
+   "both": "-74.46 RED -> -74.15 RED"
+  },
+  "D1|CCBlade integral (diagnostic)": {
+   "production": "-4.99 PASS -> -3.83 PASS",
+   "box": "-34.11 RED -> -33.30 RED",
+   "follow": "-7.39 RED -> -6.26 RED",
+   "both": "-37.34 RED -> -36.57 RED"
+  },
+  "D2|nodal at X+U (reported)": {
+   "production": "+9.43 RED -> +10.77 RED",
+   "box": "-18.88 RED -> -17.89 RED",
+   "follow": "-39.36 RED -> -38.62 RED",
+   "both": "-74.49 RED -> -74.18 RED"
+  },
+  "D2|CCBlade integral (diagnostic)": {
+   "production": "-4.99 PASS -> -3.83 PASS",
+   "box": "-34.11 RED -> -33.30 RED",
+   "follow": "-7.39 RED -> -6.26 RED",
+   "both": "-37.34 RED -> -36.57 RED"
+  },
+  "D3|nodal at X+U (reported)": {
+   "production": "-8.31 RED -> -9.72 RED",
+   "box": "-25.58 RED -> -26.71 RED",
+   "follow": "-12.06 RED -> -13.41 RED",
+   "both": "-28.74 RED -> -29.83 RED"
+  },
+  "D3|CCBlade integral (diagnostic)": {
+   "production": "-12.28 RED -> -13.62 RED",
+   "box": "-29.11 RED -> -30.19 RED",
+   "follow": "-12.09 RED -> -13.43 RED",
+   "both": "-28.75 RED -> -29.84 RED"
+  },
+  "F1|T64 table definition": {
+   "production": "-5.86 RED -> -0.22 PASS",
+   "box": "-1.09 PASS -> +4.84 PASS",
+   "follow": "-7.82 RED -> -2.29 PASS",
+   "both": "-3.51 PASS -> +2.28 PASS"
+  },
+  "E1|T64 table definition": {
+   "production": "-8.64 RED -> -3.43 PASS",
+   "box": "-5.70 RED -> -0.33 PASS",
+   "follow": "-7.94 RED -> -2.69 PASS",
+   "both": "-5.01 RED -> +0.41 PASS"
+  },
+  "W1|T64 table definition": {
+   "production": "-56.54 RED -> -58.00 RED",
+   "box": "-51.14 RED -> -52.78 RED",
+   "follow": "-54.88 RED -> -56.39 RED",
+   "both": "-49.38 RED -> -51.07 RED"
+  },
+  "W2|T64 table definition": {
+   "production": "-9.18 RED -> -13.04 RED",
+   "box": "-24.69 RED -> -27.89 RED",
+   "follow": "-8.17 RED -> -12.08 RED",
+   "both": "-23.47 RED -> -26.72 RED"
+  },
+  "W3|T64 table definition": {
+   "production": "+17.76 RED -> +13.95 RED",
+   "box": "-11.07 RED -> -13.95 RED",
+   "follow": "+18.04 RED -> +14.22 RED",
+   "both": "-9.99 RED -> -12.90 RED"
+  }
+ }
+}
