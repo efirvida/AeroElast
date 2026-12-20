@@ -1,0 +1,182 @@
+{
+ "patch_meshes": [
+  20,
+  30,
+  40
+ ],
+ "gates": {
+  "lambda_te_95_patch_N20_vs_full_stored": {
+   "reference": 1.5321306180442573,
+   "value": 1.525046730149584,
+   "rel": -0.004623553508587781,
+   "tol": 0.02,
+   "pass": true
+  },
+  "lambda_tip_skin_patch_N20_vs_full_stored": {
+   "reference": 1.3102277908801863,
+   "value": 1.3101654756566583,
+   "rel": -4.756060279113084e-05,
+   "tol": 0.02,
+   "pass": true
+  },
+  "lambda_te_95_patch_N30_vs_full_stored": {
+   "reference": 1.4788,
+   "value": 1.4720945255204925,
+   "rel": -0.004534402542269018,
+   "tol": 0.02,
+   "pass": true
+  },
+  "lambda_tip_skin_patch_N30_vs_full_stored": {
+   "reference": 1.2447,
+   "value": 1.24446697004746,
+   "rel": -0.00018721776535705916,
+   "tol": 0.02,
+   "pass": true
+  },
+  "lambda_te_95_full_N20_reproduces_T60": {
+   "reference": 1.5321306180442573,
+   "value": 1.5321306180442573,
+   "rel": 0.0,
+   "tol": 0.001,
+   "pass": true
+  },
+  "amplitude_K_eff_patch_N20_vs_full_N20": {
+   "reference": 385.60805351978377,
+   "value": 384.62315227912296,
+   "rel": -0.002554151117101275,
+   "tol": 0.03,
+   "pass": true
+  }
+ },
+ "gates_all_pass": true,
+ "patch_table": {
+  "20": {
+   "nodes": 14754,
+   "te_95": 1.525046730149584,
+   "tip_skin": 1.3101654756566583,
+   "web_end": null,
+   "lowest": 1.3101654756566583,
+   "elapsed_s": 126.99487614631653,
+   "A_K_mm": 166.51370257055785,
+   "A_Keff_mm": 384.62315227912296,
+   "Keff_over_K": 2.3098588665166715,
+   "lobe_te_95": {
+    "n_nodes": 229,
+    "span_extent_m": 4.39782086455665,
+    "chord_extent_m": 1.3243684450302147,
+    "median_edge_span_m": 0.12521909384801858,
+    "median_edge_chord_m": 0.13597280841181433,
+    "elements_per_half_wave_span": 35.12100854119253,
+    "elements_per_half_wave_chord": 9.739950659981687,
+    "regions": [
+     "te"
+    ],
+    "peak_node_z": 95.34167806998308
+   }
+  },
+  "30": {
+   "nodes": 31076,
+   "te_95": 1.4720945255204925,
+   "tip_skin": 1.24446697004746,
+   "web_end": 1.223763200077828,
+   "lowest": 1.223763200077828,
+   "elapsed_s": 280.2474398612976,
+   "A_K_mm": 169.75111210290027,
+   "A_Keff_mm": 413.61188617214225,
+   "Keff_over_K": 2.436578359035537,
+   "lobe_te_95": {
+    "n_nodes": 486,
+    "span_extent_m": 4.191660895703421,
+    "chord_extent_m": 1.3663389212332517,
+    "median_edge_span_m": 0.09047577409801459,
+    "median_edge_chord_m": 0.08905207461948869,
+    "elements_per_half_wave_span": 46.32909679404891,
+    "elements_per_half_wave_chord": 15.343145312127675,
+    "regions": [
+     "te"
+    ],
+    "peak_node_z": 95.3433079173164
+   }
+  },
+  "40": {
+   "nodes": 83739,
+   "te_95": 1.4012646798897175,
+   "tip_skin": 1.1891522634784792,
+   "web_end": 0.5992459199442687,
+   "lowest": 0.5992459199442687,
+   "elapsed_s": 746.9929366111755,
+   "A_K_mm": 175.60048534841093,
+   "A_Keff_mm": 470.4024522255667,
+   "Keff_over_K": 2.6788220504757483,
+   "lobe_te_95": {
+    "n_nodes": 1269,
+    "span_extent_m": 4.138461150139634,
+    "chord_extent_m": 1.3235019013848464,
+    "median_edge_span_m": 0.03373368348440798,
+    "median_edge_chord_m": 0.06467710856346694,
+    "elements_per_half_wave_span": 122.68038122941624,
+    "elements_per_half_wave_chord": 20.463219998248817,
+    "regions": [
+     "te"
+    ],
+    "peak_node_z": 95.43919364856166
+   }
+  }
+ },
+ "reading": {
+  "finest_pair": [
+   30,
+   40
+  ],
+  "finest_pair_ratio_ok": true,
+  "lambda_steps": [
+   {
+    "from": 20,
+    "to": 30,
+    "pct": -3.472169316667283
+   },
+   {
+    "from": 30,
+    "to": 40,
+    "pct": -4.8115011911841385
+   }
+  ],
+  "amplitude_steps": [
+   {
+    "from": 20,
+    "to": 30,
+    "pct": 7.5369185971368715
+   },
+   {
+    "from": 30,
+    "to": 40,
+    "pct": 13.730399911618752
+   }
+  ],
+  "H-R": {
+   "verdict": "NOT DECIDED",
+   "moved_before": true
+  },
+  "H-B": {
+   "verdict": "NOT SUPPORTED",
+   "follows": [
+    {
+     "from": 20,
+     "to": 30,
+     "measured": 1.0753691859713688,
+     "predicted": 1.0944204269520517,
+     "deviation": -0.017407607270032766
+    },
+    {
+     "from": 30,
+     "to": 40,
+     "measured": 1.1373039991161875,
+     "predicted": 1.1584988095191096,
+     "deviation": -0.01829506446512441
+    }
+   ],
+   "lambda_settled_from_first_pair": false
+  }
+ },
+ "order_te_95_last3": null
+}
