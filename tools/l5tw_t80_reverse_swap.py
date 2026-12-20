@@ -16,6 +16,7 @@ length, lumped by ``Lump_Line2_to_Point`` (element length = distance between the
 from __future__ import annotations
 
 import argparse
+import dataclasses
 import json
 import os
 import re
@@ -241,6 +242,58 @@ def add_node_outputs(text: str, names) -> str:
     return T44.add_nodal_outputs(T44.set_switch(text, "BldNd_BladesOut", str(BLADES)), names)
 
 
+# ---- T80b: ours {dead, follower} x {forces + moment, forces only} (README section 8) ----------------------------------------
+T80B_TOL_PP = 0.2  # the parent's pre-set: within 0.2 pp of AeroDyn's value (S5 / L185 (1) resolution)
+GATE_R1_REL, GATE_R1_PP = 1e-9, 1e-6
+GATE_R2_REL, GATE_R2_SWITCH = 1e-9, 1e-6
+T68_INSTRUMENT = REPO / "logs/l5_twoway/t68/instrument_all.json"
+T68_FOLLOW = REPO / "logs/l5_twoway/t68/instrument_follow.json"
+T23_RIGID = REPO / "logs/l5_twoway/t23/rigid_cone_N20_t23.json"
+MODES = ("dead", "follow")
+MPS = ("mp", "no_mp")
+
+
+def without_pitching_moment(project):
+    """The projector's ``project`` with ``Mp`` set to None in the ``BEMResult`` it receives (``force_projection.py:1453-1459``: the moment about the strip centroid is then only ``-ac_offset x F_strip``, the force acts at the aerodynamic centre
+    and nothing else); every other argument is passed on, the caller's result is not modified (T18's ``tools/l5_t18_loads.py:72`` precedent)."""
+
+    def wrapped(bem_result, *args, **kwargs):
+        return project(dataclasses.replace(bem_result, Mp=None), *args, **kwargs)
+
+    return wrapped
+
+
+def t80b_table(values: dict) -> dict:
+    """``values[mode][mp][case]`` -> ``{torque, thrust}`` of rigid / flex (nodal rotor values) -> ``{mode: {mp: {D1, D3}}}`` with each cell's D taken between its OWN rigid and flexible values (the SAME definition, S5)."""
+    return {m: {mp: {k: v for k, v in d_pp(cells["flex"], cells["rigid"]).items() if k in ("D1", "D3")} for mp, cells in by_mp.items()} for m, by_mp in values.items()}
+
+
+def moment_share(torque_with_mp: float, torque_without_mp: float) -> float:
+    """What the pitching moment adds to the torque, % of the torque without it."""
+    return 100.0 * (torque_with_mp / torque_without_mp - 1.0)
+
+
+def reading_t80b(a1_d1: float, a1_d3: float, a2_d1: float, b1: float, b2: float, b3: float, tol: float = T80B_TOL_PP) -> dict:
+    """README 8.4: A1 = ours(follower, forces + moment), A2 = ours(follower, forces only); B1 / B2 = AeroDyn's D1 (forces + moment / forces only), B3 = its D3.  Within ``tol`` of all three -> P1_P2_EXPLAIN; both D1 cells in and D3 out ->
+    P1_P2_DO_NOT_EXPLAIN_D3; exactly one D1 cell in -> ONE_D1_CELL; both D1 cells out -> NOT_EXPLAINED (the remainders are the aero-model difference, not attributed further)."""
+    inn = lambda x, ref: bool(round(abs(x - ref), 9) <= tol)  # noqa: E731
+    a1, a2, d3 = inn(a1_d1, b1), inn(a2_d1, b2), inn(a1_d3, b3)
+    branch = ("P1_P2_EXPLAIN" if d3 else "P1_P2_DO_NOT_EXPLAIN_D3") if a1 and a2 else "ONE_D1_CELL" if a1 or a2 else "NOT_EXPLAINED"
+    return {"branch": branch, "A1_D1_in": a1, "A2_D1_in": a2, "A1_D3_in": d3, "remainder_A1_D1": a1_d1 - b1, "remainder_A2_D1": a2_d1 - b2, "remainder_D3": a1_d3 - b3, "tol_pp": tol}
+
+
+def replay_gates(meas: dict, stored: dict) -> dict:
+    """README 8.2: G-R1 the Mp-as-produced cells reproduce the stored ones (rigid values 1e-9 relative, D1 / D3 of the dead and the follower field 1e-6 pp); G-R2 the switch acts and only on couples (thrust with and without Mp equal to
+    1e-9 relative in every evaluation, the rigid torque differs by more than 1e-6 relative)."""
+    rel = {k: meas["rigid_on"][k] / stored["rigid"][k] - 1.0 for k in ("power", "torque", "thrust")}
+    dpp = {f"{m}/{k}": meas[f"D_{m}_on"][k] - stored[f"D_{m}"][k] for m in ("dead", "follow") for k in ("D1", "D3")}
+    r1 = bool(max(abs(v) for v in rel.values()) <= GATE_R1_REL and max(abs(v) for v in dpp.values()) <= GATE_R1_PP)
+    thr = meas["thrust_on_vs_off_rel"]
+    r2 = bool(max(abs(v) for v in thr.values()) <= GATE_R2_REL and abs(meas["torque_rigid_on_vs_off_rel"]) > GATE_R2_SWITCH)
+    return {"G-R1": {"rigid_rel": rel, "D_pp": dpp, "limits": {"rel": GATE_R1_REL, "pp": GATE_R1_PP}, "pass": r1},
+            "G-R2": {"thrust_on_vs_off_rel": thr, "torque_rigid_on_vs_off_rel": meas["torque_rigid_on_vs_off_rel"], "limits": {"thrust_rel": GATE_R2_REL, "switch_rel": GATE_R2_SWITCH}, "pass": r2}}
+
+
 # ---- jobs ------------------------------------------------------------------------------------------------------------
 def _stamper():
     t0 = time.time()
@@ -280,6 +333,88 @@ def run_field(a, stamp) -> dict:
            "strips": {k: np.asarray(v, float).tolist() for k, v in fed.items()}, "gate_T80a": gate,
            "tips": {"flap_m": float(fed["flap"][-1]), "edge_m": float(fed["edge"][-1]), "axial_m": float(fed["axial"][-1]), "tw_ad_deg": float(fed["tw_ad"][-1]), "z_last": float(fed["z"][-1])}}
     return doc
+
+
+def run_replay(a, stamp) -> dict:
+    """T80b job: the T68 static replay (participant of the run's own case on snap60, ``means.npz`` mean field at 24 azimuths of 15 deg, rotor = 3 x the single-blade mean, nodal resultants at ``X + U``, ``l5tw_t68_instrument.run_job``'s
+    ``evaluate``) for {rigid, flexible} x {dead, follower} x {Mp as produced, Mp None}; follower = the T58 key on the participant (lambda 1), Mp None = ``without_pitching_moment`` on its projector."""
+    import l5tw_t68_span as SP
+
+    proof = {m: SP.import_proof(m, a.snap_src) for m in ("aeroelast", "_aeroelast", "aeroelast.solvers.bem.force_projection")}  # FIRST: the tools below edit sys.path
+    import l5tw_t58_axial as T58
+    import l5tw_t65_nodal as N65
+
+    part, _cfg = T58.build_participant(a.run)
+    xp = np.asarray(part._ref_coords, float)
+    mz = np.load(a.means)
+    up0 = mz["U"][T58.match_nodes(xp, mz["X"])]
+    omega = float(json.load(open(T23_RIGID))["omega_rad_s"])
+    azs = np.arange(0.0, 360.0, 15.0)
+    project0 = part._projector.project
+
+    def evaluate(up, collect: bool = False) -> dict:
+        tq, th, mps = [], [], []
+        for az in azs:
+            part._partner_theta = np.radians(az)
+            f, res = part._compute_forces(up)
+            n = N65.nodal_resultants(xp, up, f)
+            tq.append(n["torque"]), th.append(n["thrust"])
+            if collect and getattr(res, "Mp", None) is not None:
+                mps.append(np.asarray(res.Mp, float))
+        out = {"values": N65.rotor_values(float(np.mean(tq)), float(np.mean(th)), omega)}
+        if mps:
+            out["Mp_mean_N_m_per_m"] = np.mean(mps, axis=0).tolist()
+        return out
+
+    values: dict = {}
+    extra: dict = {}
+    for mode in MODES:
+        part._bem_cfg["deformed_load_direction"] = mode == "follow"
+        for mp in MPS:
+            part._projector.project = project0 if mp == "mp" else without_pitching_moment(project0)
+            rigid = evaluate(np.zeros_like(up0), collect=True)
+            flex = evaluate(up0, collect=True)
+            values.setdefault(mode, {})[mp] = {"rigid": rigid["values"], "flex": flex["values"]}
+            if mp == "mp" and mode == "dead":
+                extra = {"Mp_mean_rigid": rigid.get("Mp_mean_N_m_per_m"), "Mp_mean_flex_dead": flex.get("Mp_mean_N_m_per_m")}
+            stamp(f"{mode}/{mp}: rigid {rigid['values']} flex {flex['values']}")
+    part._projector.project = project0
+    part._bem_cfg["deformed_load_direction"] = False
+    return {"config": {"run": str(a.run), "means": str(a.means), "src": proof, "azimuths_deg": azs.tolist(), "omega_rad_s": omega, "note": "static replay of the mean field; nodal definition (T65); follower = bem.deformed_load_direction lambda 1"},
+            "values": values, "extra": extra}
+
+
+def build_t80b(replay: dict, rebuild: dict) -> dict:
+    """The T80b table, gates and reading from the replay json and T80's ``rebuild.json`` (AeroDyn on the same field)."""
+    v = replay["values"]
+    table = t80b_table(v)
+    inst, fol = json.load(open(T68_INSTRUMENT)), json.load(open(T68_FOLLOW))
+    stored = {"rigid": inst["rigid"]["fed"], "D_dead": {k: d_pp(inst["V0"]["fed"], inst["rigid"]["fed"])[k] for k in ("D1", "D3")}, "D_follow": {k: d_pp(fol["V0"]["fed"], fol["rigid"]["fed"])[k] for k in ("D1", "D3")}}
+    meas = {"rigid_on": v["dead"]["mp"]["rigid"], "D_dead_on": table["dead"]["mp"], "D_follow_on": table["follow"]["mp"],
+            "thrust_on_vs_off_rel": {f"{m}/{c}": v[m]["mp"][c]["thrust"] / v[m]["no_mp"][c]["thrust"] - 1.0 for m in MODES for c in ("flex", "rigid")},
+            "torque_rigid_on_vs_off_rel": v["dead"]["mp"]["rigid"]["torque"] / v["dead"]["no_mp"]["rigid"]["torque"] - 1.0}
+    gates = replay_gates(meas, stored)
+    b1, b2, b3 = rebuild["D_channel"]["D1"], rebuild["D_rebuilt_force_only_nodal"]["D1"], rebuild["D_channel"]["D3"]
+    reading = reading_t80b(table["follow"]["mp"]["D1"], table["follow"]["mp"]["D3"], table["follow"]["no_mp"]["D1"], b1, b2, b3)
+    shares = {m: {c: moment_share(v[m]["mp"][c]["torque"], v[m]["no_mp"][c]["torque"]) for c in ("rigid", "flex")} for m in MODES}
+    aero_shares = {c: moment_share(rebuild["values"]["rebuilt_full"][c]["torque"], rebuild["values"]["rebuilt_force_only"][c]["torque"]) for c in ("rigid", "flex")}
+    return {"AeroDyn_same_field": {"D1_forces_moment": b1, "D1_forces_only": b2, "D3": b3}, "ours": table, "values": v, "gates": gates, "reading": reading, "moment_share_pct_of_torque": {"ours": shares, "AeroDyn": aero_shares}, "stored": stored}
+
+
+def cmd_t80b_replay(a) -> int:
+    stamp = _stamper()
+    doc = run_replay(a, stamp)
+    a.out.parent.mkdir(parents=True, exist_ok=True)
+    a.out.write_text(json.dumps(doc, indent=1) + "\n")
+    stamp(f"wrote {a.out}")
+    return 0
+
+
+def cmd_t80b_table(a) -> int:
+    doc = build_t80b(json.load(open(a.replay)), json.load(open(a.rebuild)))
+    a.out.write_text(json.dumps(doc, indent=1) + "\n")
+    print(json.dumps({k: doc[k] for k in ("AeroDyn_same_field", "ours", "gates", "reading", "moment_share_pct_of_torque")}, indent=1))
+    return 0
 
 
 def _t31():
@@ -414,7 +549,20 @@ def main(argv=None) -> int:
     rb = sub.add_parser("rebuild")
     rb.add_argument("--rundir", type=Path, default=RUNDIR)
     rb.add_argument("--field", type=Path, default=OUT / "field.json")
+    rp = sub.add_parser("replay", help="T80b job: the static replay with and without Mp, dead and follower")
+    rp.add_argument("--run", type=Path, required=True)
+    rp.add_argument("--means", type=Path, default=REPO / "logs/l5_twoway/t64/long/means.npz")
+    rp.add_argument("--snap-src", required=True)
+    rp.add_argument("--out", type=Path, default=OUT / "t80b_replay.json")
+    tb = sub.add_parser("t80b", help="T80b table, gates and reading from the replay json and rebuild.json (login node)")
+    tb.add_argument("--replay", type=Path, default=OUT / "t80b_replay.json")
+    tb.add_argument("--rebuild", type=Path, default=OUT / "rebuild.json")
+    tb.add_argument("--out", type=Path, default=OUT / "t80b.json")
     a = ap.parse_args(argv)
+    if a.cmd == "replay":
+        return cmd_t80b_replay(a)
+    if a.cmd == "t80b":
+        return cmd_t80b_table(a)
     if a.cmd == "field":
         stamp = _stamper()
         doc = run_field(a, stamp)

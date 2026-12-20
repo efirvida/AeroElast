@@ -306,3 +306,99 @@ def test_field_imposed_check_compares_the_node_theta_change_with_the_imposed_twi
     tw = np.array([0.0, 0.5, 2.0, 4.0])
     r = K.field_imposed_check(np.array([1.0, 1.5, 3.0, 5.002]), np.array([1.0, 1.0, 1.0, 1.0]), tw)
     assert r["max_abs_deg"] == pytest.approx(0.002) and r["worst_node"] == 3
+
+
+# ---- T80b: ours {dead, follower} x {forces + moment, forces only} against AeroDyn on the same field (README 8) ----------
+import dataclasses  # noqa: E402
+
+
+@dataclasses.dataclass
+class _Res:
+    Np: float
+    Mp: object
+
+
+def test_without_pitching_moment_hands_the_projector_the_same_result_with_mp_none_and_keeps_the_rest():
+    seen = []
+
+    def project(res, strip_lengths=None, prebend_cone=None):
+        seen.append((res, strip_lengths, prebend_cone))
+        return "forces"
+
+    wrapped = K.without_pitching_moment(project)
+    res = _Res(Np=3.0, Mp=[1.0, 2.0])
+    assert wrapped(res, strip_lengths="L", prebend_cone="a") == "forces"
+    assert seen[0][0].Mp is None and seen[0][0].Np == 3.0 and seen[0][1:] == ("L", "a")
+    assert res.Mp == [1.0, 2.0]  # the caller's result is not changed
+
+
+def test_t80b_table_is_d_of_flexible_minus_rigid_in_the_same_definition_per_cell():
+    v = {"dead": {"mp": {"rigid": {"torque": 100.0, "thrust": 100.0}, "flex": {"torque": 96.0, "thrust": 89.0}}, "no_mp": {"rigid": {"torque": 99.0, "thrust": 100.0}, "flex": {"torque": 96.0, "thrust": 89.0}}}}
+    t = K.t80b_table(v)
+    assert t["dead"]["mp"] == {"D1": pytest.approx(-4.0), "D3": pytest.approx(-11.0)}
+    assert t["dead"]["no_mp"]["D1"] == pytest.approx(100.0 * (96.0 / 99.0 - 1.0))
+    assert t["dead"]["no_mp"]["D3"] == pytest.approx(-11.0)
+
+
+def test_moment_share_is_torque_with_mp_over_torque_without_in_percent():
+    assert K.moment_share(100.45, 100.0) == pytest.approx(0.45)
+    assert K.moment_share(99.0, 100.0) == pytest.approx(-1.0)
+
+
+B1, B2, B3 = -3.5811, -3.0349, -10.6135
+
+
+@pytest.mark.parametrize(
+    "a1d1, a1d3, a2d1, branch",
+    [
+        (B1 + 0.2, B3 - 0.2, B2 + 0.2, "P1_P2_EXPLAIN"),  # all three on the boundary: inclusive
+        (B1 + 0.2001, B3, B2, "ONE_D1_CELL"),  # A1 out, A2 in
+        (B1, B3, B2 - 0.2001, "ONE_D1_CELL"),  # A1 in, A2 out
+        (B1 + 1.1, B3, B2 + 0.5, "NOT_EXPLAINED"),  # both D1 cells out
+        (B1, B3 + 0.2001, B2, "P1_P2_DO_NOT_EXPLAIN_D3"),  # D1 cells in, D3 out
+    ],
+)
+def test_reading_t80b_follows_the_pre_set_rule(a1d1, a1d3, a2d1, branch):
+    r = K.reading_t80b(a1d1, a1d3, a2d1, B1, B2, B3)
+    assert r["branch"] == branch
+
+
+def test_reading_t80b_reports_the_remainders_with_sign_ours_minus_aerodyn():
+    r = K.reading_t80b(-2.4626, -10.6714, -2.0, B1, B2, B3)
+    assert r["remainder_A1_D1"] == pytest.approx(-2.4626 - B1) and r["remainder_A2_D1"] == pytest.approx(-2.0 - B2) and r["remainder_D3"] == pytest.approx(-10.6714 - B3)
+    assert r["A1_D3_in"] is True and r["A1_D1_in"] is False
+
+
+def test_replay_gates_identity_switch_and_couples_have_no_resultant_force():
+    stored = {"rigid": {"power": 15.0e6, "torque": 20.0e6, "thrust": 2.5e6}, "D_dead": {"D1": -4.3574, "D3": -11.1513}, "D_follow": {"D1": -2.4626, "D3": -10.6714}}
+    meas = {"rigid_on": {"power": 15.0e6, "torque": 20.0e6, "thrust": 2.5e6}, "D_dead_on": {"D1": -4.3574, "D3": -11.1513}, "D_follow_on": {"D1": -2.4626, "D3": -10.6714},
+            "thrust_on_vs_off_rel": {"rigid": 0.0, "dead": 1e-13, "follow": 0.0}, "torque_rigid_on_vs_off_rel": 4.5e-3}
+    g = K.replay_gates(meas, stored)
+    assert g["G-R1"]["pass"] and g["G-R2"]["pass"]
+    bad = {**meas, "D_follow_on": {"D1": -2.4626 + 2e-6, "D3": -10.6714}}
+    assert K.replay_gates(bad, stored)["G-R1"]["pass"] is False
+    inert = {**meas, "torque_rigid_on_vs_off_rel": 0.0}
+    assert K.replay_gates(inert, stored)["G-R2"]["pass"] is False  # the switch did nothing
+    force = {**meas, "thrust_on_vs_off_rel": {"rigid": 0.0, "dead": 1e-6, "follow": 0.0}}
+    assert K.replay_gates(force, stored)["G-R2"]["pass"] is False  # a couple must not change the resultant force
+
+
+def test_build_t80b_on_the_stored_t68_cells_passes_the_identity_gate_and_reads_the_known_follower_cell():
+    """With the replay cells set to the STORED T68 values (Mp as produced) and the Mp-None cells equal to them with the torque 0.4 % lower and the thrust unchanged (a made-up switch effect), G-R1 / G-R2 pass and the A1 cell is the stored V0f: D1 -2.4626, D3 -10.6714."""
+    import json
+
+    inst, fol = json.load(open(K.T68_INSTRUMENT)), json.load(open(K.T68_FOLLOW))
+
+    def off(c):
+        return {**c, "torque": c["torque"] * 0.996}
+
+    v = {"dead": {"mp": {"rigid": inst["rigid"]["fed"], "flex": inst["V0"]["fed"]}}, "follow": {"mp": {"rigid": fol["rigid"]["fed"], "flex": fol["V0"]["fed"]}}}
+    for m in v:
+        v[m]["no_mp"] = {"rigid": off(v[m]["mp"]["rigid"]), "flex": {**off(v[m]["mp"]["flex"])}}
+    rebuild = {"D_channel": {"D1": B1, "D3": B3}, "D_rebuilt_force_only_nodal": {"D1": B2}, "values": {"rebuilt_full": {"rigid": {"torque": 100.45}, "flex": {"torque": 99.888}}, "rebuilt_force_only": {"rigid": {"torque": 100.0}, "flex": {"torque": 100.0}}}}
+    doc = K.build_t80b({"values": v}, rebuild)
+    assert doc["gates"]["G-R1"]["pass"] is True
+    assert doc["gates"]["G-R2"]["pass"] is True  # thrust unchanged by the (made-up) switch, rigid torque changed by 0.4 %
+    assert doc["ours"]["follow"]["mp"]["D1"] == pytest.approx(-2.4626, abs=5e-5) and doc["ours"]["follow"]["mp"]["D3"] == pytest.approx(-10.6714, abs=5e-5)
+    assert doc["reading"]["A1_D1_in"] is False and doc["reading"]["A1_D3_in"] is True
+    assert doc["moment_share_pct_of_torque"]["AeroDyn"]["rigid"] == pytest.approx(0.45) and doc["moment_share_pct_of_torque"]["ours"]["dead"]["rigid"] == pytest.approx(100.0 * (1 / 0.996 - 1.0))
