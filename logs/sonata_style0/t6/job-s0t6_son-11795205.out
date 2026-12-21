@@ -1,0 +1,209 @@
+job 11795205 start 2026-12-21T16:56:42-03:00 host sdumont6259 nproc 4
+logs/sonata_style0/t6/README.md: OK
+SONATA c067e7a ANBA4 9204862
+yaml /scratch/leahk/eduardo.donestevez/fem-shell/tests/IEA34/reference/derived/IEA-3.4-130-RWT_tewidth_m.yaml sha256 533658eab233 mesh 400 variant base cutoff_style 0
+eta 0.000000: ok 10s
+eta 0.050000: ok 7s
+eta 0.100000: ok 12s
+eta 0.150000: ok 11s
+eta 0.200000: ok 11s
+eta 0.250000: ok 11s
+eta 0.300000: ok 11s
+eta 0.350000: ok 11s
+eta 0.400000: ok 11s
+eta 0.450000: ok 11s
+eta 0.500000: ok 10s
+eta 0.550000: ok 11s
+eta 0.600000: ok 11s
+eta 0.650000: ok 10s
+eta 0.700000: ok 10s
+eta 0.750000: ok 10s
+eta 0.800000: ok 10s
+eta 0.850000: ok 9s
+eta 0.900000: ok 9s
+eta 0.950000: ok 7s
+eta 1.000000: ok 6s
+done
+iea34 base exit 0 2026-12-21T17:00:17-03:00
+yaml /scratch/leahk/eduardo.donestevez/fem-shell/tests/IEA34/reference/derived/IEA-3.4-130-RWT_tewidth_m.yaml sha256 533658eab233 mesh 400 variant noadh cutoff_style 0
+noadh: materials ['adhesive', 'balsa', 'biax', 'foam', 'paint', 'resin', 'steel', 'triax', 'ud']; cells 1520 -> 1520
+eta 0.000000: ok 10s
+noadh: materials ['adhesive', 'balsa', 'biax', 'foam', 'paint', 'resin', 'steel', 'triax', 'ud']; cells 1552 -> 1552
+eta 0.050000: ok 7s
+noadh: materials ['adhesive', 'balsa', 'biax', 'foam', 'paint', 'resin', 'steel', 'triax', 'ud']; cells 4830 -> 4830
+eta 0.100000: ok 12s
+noadh: materials ['adhesive', 'balsa', 'biax', 'foam', 'paint', 'resin', 'steel', 'triax', 'ud']; cells 4072 -> 4072
+eta 0.150000: ok 11s
+noadh: materials ['adhesive', 'balsa', 'biax', 'foam', 'paint', 'resin', 'steel', 'triax', 'ud']; cells 3994 -> 3994
+eta 0.200000: ok 12s
+noadh: materials ['adhesive', 'balsa', 'biax', 'foam', 'paint', 'resin', 'steel', 'triax', 'ud']; cells 3940 -> 3893
+eta 0.250000: ok 11s
+noadh: materials ['adhesive', 'balsa', 'biax', 'foam', 'paint', 'resin', 'steel', 'triax', 'ud']; cells 3899 -> 3859
+eta 0.300000: ok 11s
+noadh: materials ['adhesive', 'balsa', 'biax', 'foam', 'paint', 'resin', 'steel', 'triax', 'ud']; cells 3890 -> 3855
+eta 0.350000: ok 11s
+noadh: materials ['adhesive', 'balsa', 'biax', 'foam', 'paint', 'resin', 'steel', 'triax', 'ud']; cells 3897 -> 3844
+eta 0.400000: ok 11s
+noadh: materials ['adhesive', 'balsa', 'biax', 'foam', 'paint', 'resin', 'steel', 'triax', 'ud']; cells 3839 -> 3784
+eta 0.450000: ok 11s
+noadh: materials ['adhesive', 'balsa', 'biax', 'foam', 'paint', 'resin', 'steel', 'triax', 'ud']; cells 3758 -> 3701
+eta 0.500000: ok 11s
+noadh: materials ['adhesive', 'balsa', 'biax', 'foam', 'paint', 'resin', 'steel', 'triax', 'ud']; cells 3705 -> 3642
+eta 0.550000: ok 11s
+noadh: materials ['adhesive', 'balsa', 'biax', 'foam', 'paint', 'resin', 'steel', 'triax', 'ud']; cells 3617 -> 3554
+eta 0.600000: ok 11s
+noadh: materials ['adhesive', 'balsa', 'biax', 'foam', 'paint', 'resin', 'steel', 'triax', 'ud']; cells 3564 -> 3504
+eta 0.650000: ok 11s
+noadh: materials ['adhesive', 'balsa', 'biax', 'foam', 'paint', 'resin', 'steel', 'triax', 'ud']; cells 3500 -> 3442
+eta 0.700000: ok 10s
+noadh: materials ['adhesive', 'balsa', 'biax', 'foam', 'paint', 'resin', 'steel', 'triax', 'ud']; cells 3443 -> 3385
+eta 0.750000: ok 10s
+noadh: materials ['adhesive', 'balsa', 'biax', 'foam', 'paint', 'resin', 'steel', 'triax', 'ud']; cells 3384 -> 3318
+eta 0.800000: ok 10s
+noadh: materials ['adhesive', 'balsa', 'biax', 'foam', 'paint', 'resin', 'steel', 'triax', 'ud']; cells 2897 -> 2828
+eta 0.850000: ok 9s
+noadh: materials ['adhesive', 'balsa', 'biax', 'foam', 'paint', 'resin', 'steel', 'triax', 'ud']; cells 3092 -> 3017
+eta 0.900000: ok 9s
+noadh: materials ['adhesive', 'balsa', 'biax', 'foam', 'paint', 'resin', 'steel', 'triax', 'ud']; cells 1616 -> 1616
+eta 0.950000: ok 7s
+noadh: materials ['adhesive', 'balsa', 'biax', 'foam', 'paint', 'resin', 'steel', 'triax', 'ud']; cells 1611 -> 1611
+eta 1.000000: ok 6s
+done
+iea34 noadh exit 0 2026-12-21T17:00:20-03:00
+yaml /scratch/leahk/eduardo.donestevez/fem-shell/tests/IEA22MW/reference/upstream/IEA-22-280-RWT.yaml sha256 6b844389cdf3 mesh 400 variant noadh cutoff_style 0
+noadh: materials ['Adhesive', 'carbon_uniax', 'cast_iron', 'gelcoat', 'glass_biax', 'glass_triax', 'glass_uniax', 'medium_density_foam', 'resin', 'steel', 'steel_drive']; cells 2316 -> 2316
+eta 0.000000: ok 12s
+Traceback (most recent call last):
+UnboundLocalError: local variable 'OriPnt' referenced before assignment
+eta 0.034483: FAILED UnboundLocalError: local variable 'OriPnt' referenced before assignment
+noadh: materials ['Adhesive', 'carbon_uniax', 'cast_iron', 'gelcoat', 'glass_biax', 'glass_triax', 'glass_uniax', 'medium_density_foam', 'resin', 'steel', 'steel_drive']; cells 6459 -> 6459
+eta 0.068966: ok 21s
+noadh: materials ['Adhesive', 'carbon_uniax', 'cast_iron', 'gelcoat', 'glass_biax', 'glass_triax', 'glass_uniax', 'medium_density_foam', 'resin', 'steel', 'steel_drive']; cells 6222 -> 6222
+eta 0.103448: ok 21s
+noadh: materials ['Adhesive', 'carbon_uniax', 'cast_iron', 'gelcoat', 'glass_biax', 'glass_triax', 'glass_uniax', 'medium_density_foam', 'resin', 'steel', 'steel_drive']; cells 5898 -> 5898
+eta 0.137931: ok 21s
+noadh: materials ['Adhesive', 'carbon_uniax', 'cast_iron', 'gelcoat', 'glass_biax', 'glass_triax', 'glass_uniax', 'medium_density_foam', 'resin', 'steel', 'steel_drive']; cells 5531 -> 5531
+eta 0.172414: ok 19s
+ERROR:	 IndexError: list index out of range Node: 618 @ [-0.077,0.012]
+noadh: materials ['Adhesive', 'carbon_uniax', 'cast_iron', 'gelcoat', 'glass_biax', 'glass_triax', 'glass_uniax', 'medium_density_foam', 'resin', 'steel', 'steel_drive']; cells 5438 -> 5407
+eta 0.206897: ok 19s
+ERROR:	 IndexError: list index out of range Node: 595 @ [-0.080,-0.006]
+noadh: materials ['Adhesive', 'carbon_uniax', 'cast_iron', 'gelcoat', 'glass_biax', 'glass_triax', 'glass_uniax', 'medium_density_foam', 'resin', 'steel', 'steel_drive']; cells 5302 -> 5277
+eta 0.241379: ok 19s
+noadh: materials ['Adhesive', 'carbon_uniax', 'cast_iron', 'gelcoat', 'glass_biax', 'glass_triax', 'glass_uniax', 'medium_density_foam', 'resin', 'steel', 'steel_drive']; cells 5311 -> 5280
+eta 0.275862: ok 18s
+noadh: materials ['Adhesive', 'carbon_uniax', 'cast_iron', 'gelcoat', 'glass_biax', 'glass_triax', 'glass_uniax', 'medium_density_foam', 'resin', 'steel', 'steel_drive']; cells 5253 -> 5222
+eta 0.310345: ok 18s
+noadh: materials ['Adhesive', 'carbon_uniax', 'cast_iron', 'gelcoat', 'glass_biax', 'glass_triax', 'glass_uniax', 'medium_density_foam', 'resin', 'steel', 'steel_drive']; cells 5252 -> 5221
+eta 0.344828: ok 18s
+noadh: materials ['Adhesive', 'carbon_uniax', 'cast_iron', 'gelcoat', 'glass_biax', 'glass_triax', 'glass_uniax', 'medium_density_foam', 'resin', 'steel', 'steel_drive']; cells 5187 -> 5159
+eta 0.379310: ok 18s
+noadh: materials ['Adhesive', 'carbon_uniax', 'cast_iron', 'gelcoat', 'glass_biax', 'glass_triax', 'glass_uniax', 'medium_density_foam', 'resin', 'steel', 'steel_drive']; cells 5171 -> 5137
+eta 0.413793: ok 17s
+noadh: materials ['Adhesive', 'carbon_uniax', 'cast_iron', 'gelcoat', 'glass_biax', 'glass_triax', 'glass_uniax', 'medium_density_foam', 'resin', 'steel', 'steel_drive']; cells 5088 -> 5054
+eta 0.448276: ok 16s
+noadh: materials ['Adhesive', 'carbon_uniax', 'cast_iron', 'gelcoat', 'glass_biax', 'glass_triax', 'glass_uniax', 'medium_density_foam', 'resin', 'steel', 'steel_drive']; cells 4985 -> 4951
+eta 0.482759: ok 16s
+noadh: materials ['Adhesive', 'carbon_uniax', 'cast_iron', 'gelcoat', 'glass_biax', 'glass_triax', 'glass_uniax', 'medium_density_foam', 'resin', 'steel', 'steel_drive']; cells 4651 -> 4613
+eta 0.517241: ok 16s
+noadh: materials ['Adhesive', 'carbon_uniax', 'cast_iron', 'gelcoat', 'glass_biax', 'glass_triax', 'glass_uniax', 'medium_density_foam', 'resin', 'steel', 'steel_drive']; cells 4557 -> 4524
+eta 0.551724: ok 15s
+noadh: materials ['Adhesive', 'carbon_uniax', 'cast_iron', 'gelcoat', 'glass_biax', 'glass_triax', 'glass_uniax', 'medium_density_foam', 'resin', 'steel', 'steel_drive']; cells 4588 -> 4551
+eta 0.586207: ok 15s
+noadh: materials ['Adhesive', 'carbon_uniax', 'cast_iron', 'gelcoat', 'glass_biax', 'glass_triax', 'glass_uniax', 'medium_density_foam', 'resin', 'steel', 'steel_drive']; cells 4642 -> 4597
+eta 0.620690: ok 15s
+noadh: materials ['Adhesive', 'carbon_uniax', 'cast_iron', 'gelcoat', 'glass_biax', 'glass_triax', 'glass_uniax', 'medium_density_foam', 'resin', 'steel', 'steel_drive']; cells 4606 -> 4557
+eta 0.655172: ok 15s
+noadh: materials ['Adhesive', 'carbon_uniax', 'cast_iron', 'gelcoat', 'glass_biax', 'glass_triax', 'glass_uniax', 'medium_density_foam', 'resin', 'steel', 'steel_drive']; cells 4581 -> 4532
+eta 0.689655: ok 15s
+noadh: materials ['Adhesive', 'carbon_uniax', 'cast_iron', 'gelcoat', 'glass_biax', 'glass_triax', 'glass_uniax', 'medium_density_foam', 'resin', 'steel', 'steel_drive']; cells 4578 -> 4523
+eta 0.724138: ok 15s
+ERROR:	 IndexError: list index out of range Node: 12 @ [-1.858,0.014]
+noadh: materials ['Adhesive', 'carbon_uniax', 'cast_iron', 'gelcoat', 'glass_biax', 'glass_triax', 'glass_uniax', 'medium_density_foam', 'resin', 'steel', 'steel_drive']; cells 4312 -> 4275
+eta 0.758621: ok 15s
+ERROR:	 IndexError: list index out of range Node: 14 @ [-1.692,0.016]
+noadh: materials ['Adhesive', 'carbon_uniax', 'cast_iron', 'gelcoat', 'glass_biax', 'glass_triax', 'glass_uniax', 'medium_density_foam', 'resin', 'steel', 'steel_drive']; cells 4264 -> 4221
+eta 0.793103: ok 14s
+ERROR:	 IndexError: list index out of range Node: 14 @ [-1.541,0.017]
+noadh: materials ['Adhesive', 'carbon_uniax', 'cast_iron', 'gelcoat', 'glass_biax', 'glass_triax', 'glass_uniax', 'medium_density_foam', 'resin', 'steel', 'steel_drive']; cells 4192 -> 4149
+eta 0.827586: ok 14s
+ERROR:	 IndexError: list index out of range Node: 14 @ [-1.400,0.018]
+noadh: materials ['Adhesive', 'carbon_uniax', 'cast_iron', 'gelcoat', 'glass_biax', 'glass_triax', 'glass_uniax', 'medium_density_foam', 'resin', 'steel', 'steel_drive']; cells 4112 -> 4069
+eta 0.862069: ok 14s
+ERROR:	 IndexError: list index out of range Node: 16 @ [-1.265,0.017]
+noadh: materials ['Adhesive', 'carbon_uniax', 'cast_iron', 'gelcoat', 'glass_biax', 'glass_triax', 'glass_uniax', 'medium_density_foam', 'resin', 'steel', 'steel_drive']; cells 3989 -> 3940
+eta 0.896552: ok 14s
+ERROR:	 IndexError: list index out of range Node: 19 @ [-1.131,0.016]
+noadh: materials ['Adhesive', 'carbon_uniax', 'cast_iron', 'gelcoat', 'glass_biax', 'glass_triax', 'glass_uniax', 'medium_density_foam', 'resin', 'steel', 'steel_drive']; cells 3893 -> 3835
+eta 0.931034: ok 14s
+ERROR:	 IndexError: list index out of range Node: 381 @ [-0.934,0.012]
+noadh: materials ['Adhesive', 'carbon_uniax', 'cast_iron', 'gelcoat', 'glass_biax', 'glass_triax', 'glass_uniax', 'medium_density_foam', 'resin', 'steel', 'steel_drive']; cells 2720 -> 2720
+eta 0.965517: ok 12s
+ERROR:	 IndexError: list index out of range Node: 355 @ [-0.254,0.005]
+noadh: materials ['Adhesive', 'carbon_uniax', 'cast_iron', 'gelcoat', 'glass_biax', 'glass_triax', 'glass_uniax', 'medium_density_foam', 'resin', 'steel', 'steel_drive']; cells 3524 -> 3524
+eta 1.000000: ok 12s
+noadh: materials ['Adhesive', 'carbon_uniax', 'cast_iron', 'gelcoat', 'glass_biax', 'glass_triax', 'glass_uniax', 'medium_density_foam', 'resin', 'steel', 'steel_drive']; cells 2338 -> 2338
+eta 0.030000: ok 11s
+Traceback (most recent call last):
+UnboundLocalError: local variable 'OriPnt' referenced before assignment
+eta 0.032000: FAILED UnboundLocalError: local variable 'OriPnt' referenced before assignment
+ERROR:	 IndexError: list index out of range Node: 393 @ [-2.965,-0.042]
+noadh: materials ['Adhesive', 'carbon_uniax', 'cast_iron', 'gelcoat', 'glass_biax', 'glass_triax', 'glass_uniax', 'medium_density_foam', 'resin', 'steel', 'steel_drive']; cells 2399 -> 2399
+eta 0.036000: ok 12s
+noadh: materials ['Adhesive', 'carbon_uniax', 'cast_iron', 'gelcoat', 'glass_biax', 'glass_triax', 'glass_uniax', 'medium_density_foam', 'resin', 'steel', 'steel_drive']; cells 2399 -> 2399
+eta 0.038000: ok 12s
+done
+iea22 noadh exit 0 2026-12-21T17:05:26-03:00
+yaml /scratch/leahk/eduardo.donestevez/fem-shell/tests/IEA22MW/reference/upstream/IEA-22-280-RWT.yaml sha256 6b844389cdf3 mesh 400 variant base cutoff_style 0
+eta 0.000000: ok 12s
+Traceback (most recent call last):
+UnboundLocalError: local variable 'OriPnt' referenced before assignment
+eta 0.034483: FAILED UnboundLocalError: local variable 'OriPnt' referenced before assignment
+eta 0.068966: ok 21s
+eta 0.103448: ok 21s
+eta 0.137931: ok 21s
+eta 0.172414: ok 19s
+ERROR:	 IndexError: list index out of range Node: 618 @ [-0.077,0.012]
+eta 0.206897: ok 19s
+ERROR:	 IndexError: list index out of range Node: 595 @ [-0.080,-0.006]
+eta 0.241379: ok 19s
+eta 0.275862: ok 18s
+eta 0.310345: ok 18s
+eta 0.344828: ok 18s
+eta 0.379310: ok 18s
+eta 0.413793: ok 17s
+eta 0.448276: ok 17s
+eta 0.482759: ok 16s
+eta 0.517241: ok 16s
+eta 0.551724: ok 15s
+eta 0.586207: ok 15s
+eta 0.620690: ok 15s
+eta 0.655172: ok 15s
+eta 0.689655: ok 15s
+eta 0.724138: ok 15s
+ERROR:	 IndexError: list index out of range Node: 12 @ [-1.858,0.014]
+eta 0.758621: ok 15s
+ERROR:	 IndexError: list index out of range Node: 14 @ [-1.692,0.016]
+eta 0.793103: ok 14s
+ERROR:	 IndexError: list index out of range Node: 14 @ [-1.541,0.017]
+eta 0.827586: ok 14s
+ERROR:	 IndexError: list index out of range Node: 14 @ [-1.400,0.018]
+eta 0.862069: ok 14s
+ERROR:	 IndexError: list index out of range Node: 16 @ [-1.265,0.017]
+eta 0.896552: ok 14s
+ERROR:	 IndexError: list index out of range Node: 19 @ [-1.131,0.016]
+eta 0.931034: ok 14s
+ERROR:	 IndexError: list index out of range Node: 381 @ [-0.934,0.012]
+eta 0.965517: ok 12s
+ERROR:	 IndexError: list index out of range Node: 355 @ [-0.254,0.005]
+eta 1.000000: ok 12s
+eta 0.030000: ok 12s
+Traceback (most recent call last):
+UnboundLocalError: local variable 'OriPnt' referenced before assignment
+eta 0.032000: FAILED UnboundLocalError: local variable 'OriPnt' referenced before assignment
+ERROR:	 IndexError: list index out of range Node: 393 @ [-2.965,-0.042]
+eta 0.036000: ok 12s
+eta 0.038000: ok 12s
+done
+iea22 base exit 0 2026-12-21T17:05:28-03:00
+end 2026-12-21T17:05:28-03:00

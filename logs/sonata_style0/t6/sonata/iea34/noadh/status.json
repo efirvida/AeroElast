@@ -1,0 +1,162 @@
+{
+ "yaml": "/scratch/leahk/eduardo.donestevez/fem-shell/tests/IEA34/reference/derived/IEA-3.4-130-RWT_tewidth_m.yaml",
+ "sha256": "533658eab23376ecce11af0ad0ff4486a1c5118307f89eb4803f382fb2a428bf",
+ "mesh_resolution": 400,
+ "variant": "noadh",
+ "cutoff_style": 0,
+ "status": {
+  "0.000000": "ok 10s",
+  "0.050000": "ok 7s",
+  "0.100000": "ok 12s",
+  "0.150000": "ok 11s",
+  "0.200000": "ok 12s",
+  "0.250000": "ok 11s",
+  "0.300000": "ok 11s",
+  "0.350000": "ok 11s",
+  "0.400000": "ok 11s",
+  "0.450000": "ok 11s",
+  "0.500000": "ok 11s",
+  "0.550000": "ok 11s",
+  "0.600000": "ok 11s",
+  "0.650000": "ok 11s",
+  "0.700000": "ok 10s",
+  "0.750000": "ok 10s",
+  "0.800000": "ok 10s",
+  "0.850000": "ok 9s",
+  "0.900000": "ok 9s",
+  "0.950000": "ok 7s",
+  "1.000000": "ok 6s"
+ },
+ "seconds": {
+  "0.000000": 9.6,
+  "0.050000": 6.8,
+  "0.100000": 12.2,
+  "0.150000": 10.8,
+  "0.200000": 12.2,
+  "0.250000": 11.3,
+  "0.300000": 11.3,
+  "0.350000": 10.6,
+  "0.400000": 10.8,
+  "0.450000": 10.5,
+  "0.500000": 10.7,
+  "0.550000": 10.7,
+  "0.600000": 11.0,
+  "0.650000": 10.8,
+  "0.700000": 10.4,
+  "0.750000": 10.4,
+  "0.800000": 10.0,
+  "0.850000": 9.4,
+  "0.900000": 8.9,
+  "0.950000": 6.7,
+  "1.000000": 6.2
+ },
+ "info": {
+  "0.000000": {
+   "cells": 1520,
+   "cells_after": 1520,
+   "adhesive_material": true
+  },
+  "0.050000": {
+   "cells": 1552,
+   "cells_after": 1552,
+   "adhesive_material": true
+  },
+  "0.100000": {
+   "cells": 4830,
+   "cells_after": 4830,
+   "adhesive_material": true
+  },
+  "0.150000": {
+   "cells": 4072,
+   "cells_after": 4072,
+   "adhesive_material": true
+  },
+  "0.200000": {
+   "cells": 3994,
+   "cells_after": 3994,
+   "adhesive_material": true
+  },
+  "0.250000": {
+   "cells": 3940,
+   "cells_after": 3893,
+   "adhesive_material": true
+  },
+  "0.300000": {
+   "cells": 3899,
+   "cells_after": 3859,
+   "adhesive_material": true
+  },
+  "0.350000": {
+   "cells": 3890,
+   "cells_after": 3855,
+   "adhesive_material": true
+  },
+  "0.400000": {
+   "cells": 3897,
+   "cells_after": 3844,
+   "adhesive_material": true
+  },
+  "0.450000": {
+   "cells": 3839,
+   "cells_after": 3784,
+   "adhesive_material": true
+  },
+  "0.500000": {
+   "cells": 3758,
+   "cells_after": 3701,
+   "adhesive_material": true
+  },
+  "0.550000": {
+   "cells": 3705,
+   "cells_after": 3642,
+   "adhesive_material": true
+  },
+  "0.600000": {
+   "cells": 3617,
+   "cells_after": 3554,
+   "adhesive_material": true
+  },
+  "0.650000": {
+   "cells": 3564,
+   "cells_after": 3504,
+   "adhesive_material": true
+  },
+  "0.700000": {
+   "cells": 3500,
+   "cells_after": 3442,
+   "adhesive_material": true
+  },
+  "0.750000": {
+   "cells": 3443,
+   "cells_after": 3385,
+   "adhesive_material": true
+  },
+  "0.800000": {
+   "cells": 3384,
+   "cells_after": 3318,
+   "adhesive_material": true
+  },
+  "0.850000": {
+   "cells": 2897,
+   "cells_after": 2828,
+   "adhesive_material": true
+  },
+  "0.900000": {
+   "cells": 3092,
+   "cells_after": 3017,
+   "adhesive_material": true
+  },
+  "0.950000": {
+   "cells": 1616,
+   "cells_after": 1616,
+   "adhesive_material": true
+  },
+  "1.000000": {
+   "cells": 1611,
+   "cells_after": 1611,
+   "adhesive_material": true
+  }
+ },
+ "recomputed_because": {},
+ "name": "IEA-3.4-130-RWT_tewidth_m"
+}

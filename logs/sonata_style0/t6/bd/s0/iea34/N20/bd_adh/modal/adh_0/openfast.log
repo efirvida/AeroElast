@@ -1,0 +1,41 @@
+
+ **************************************************************************************************
+ OpenFAST
+
+ Copyright (C) 2026 National Renewable Energy Laboratory
+ Copyright (C) 2026 Envision Energy USA LTD
+
+ This program is licensed under Apache License Version 2.0 and comes with ABSOLUTELY NO WARRANTY.
+ See the "LICENSE" file distributed with this software for details.
+ **************************************************************************************************
+
+ OpenFAST-v5.0.0
+ Compile Info:
+  - Compiler: GCC version 14.3.0
+  - Architecture: 64 bit
+  - Precision: single
+  - OpenMP: No
+  - Date: Apr 11 2026
+  - Time: 22:27:10
+ Execution Info:
+  - Date: 12/21/2026
+  - Time: 17:10:40-0300
+
+ OpenFAST input file heading:
+     IEA 15 MW offshore reference model monopile configuration
+
+  Running ElastoDyn.
+  Running BeamDyn.
+  Running BeamDyn.
+  Running BeamDyn.
+  Time: 0 of 1.01 seconds.
+                                                                                                   Performing linearization 1 at simulation time 1 s. (RotSpeed=0 rpm, BldPitch1=0 deg)             
+                                                                                                  
+  Total Real Time:       12.604 seconds
+  Total CPU Time:        11.955 seconds
+  Simulation CPU Time:   7.7313 seconds
+  Simulated Time:        1.01 seconds
+  Time Ratio (Sim/CPU):  0.13064
+
+  OpenFAST terminated normally.
+

@@ -1,0 +1,22 @@
+| quantity | deck (this run) | deck recorded | deck control (this/recorded - 1) | adh | noadh | adh vs deck | noadh vs deck |
+|---|---|---|---|---|---|---|---|
+| parked 1F [Hz] | 0.756966 | n/a | n/a | 0.747817 | 0.752338 | -1.21 % | -0.61 % |
+| parked 1E [Hz] | 0.992149 | n/a | n/a | 0.975412 | 0.970216 | -1.69 % | -2.21 % |
+| parked 2F [Hz] | 2.270779 | n/a | n/a | 2.230379 | 2.246274 | -1.78 % | -1.08 % |
+| parked 2E [Hz] | 3.079039 | n/a | n/a | 3.041349 | 3.021173 | -1.22 % | -1.88 % |
+| blade mass [kg] | 14424.0 | n/a | n/a | 14408.0 | 14305.5 | -0.11 % | -0.82 % |
+| S-2 LC1 gravity tip uy [m] | -1.021134 | -1.021134 | +0.0000 % | -1.046890 | -1.034485 | +2.52 % | +1.31 % |
+| S-2 LC2 tip flap uy [m] | +198.612977 | +198.612977 | +0.0000 % | +197.871104 | +197.937302 | -0.37 % | -0.34 % |
+| S-2 LC3 tip edge ux [m] | +61.108479 | +61.108479 | +0.0000 % | +61.045745 | +63.168872 | -0.10 % | +3.37 % |
+| S-2 LC4 distributed uy [m] | +7.979279 | +7.979279 | +0.0000 % | +7.938585 | +7.941254 | -0.51 % | -0.48 % |
+{"deck": {"LC1": 1.4248861290866444e-07, "LC2": 0.000388822856574933, "LC3": 7.619891797538969e-07, "LC4": 2.6261395182913816e-06}, "adh": {"LC1": 1.3903083029287444e-07, "LC2": 0.00038877452792007716, "LC3": 9.153299651565305e-07, "LC4": 2.6395886347785336e-06}, "noadh": {"LC1": 1.4069807385830302e-07, "LC2": 0.0003888327218246612, "LC3": 6.634280236283985e-07, "LC4": 2.6387395175575534e-06}}
+S-2 tip [m] at the scaled loads (factor x linear response): {"deck": {"LC1": -1.201568, "LC2": 44.300996, "LC3": 18.560468, "LC4": 4.879878}, "adh": {"LC1": -1.231875, "LC2": 44.13552, "LC3": 18.541414, "LC4": 4.854991}, "noadh": {"LC1": -1.217277, "LC2": 44.150285, "LC3": 19.186271, "LC4": 4.856623}}
+modes 5-8 Hz (deck/adh/noadh): [[5.0159, 5.0086, 5.0407], [6.9096, 6.837, 6.7971], [8.0957, 8.0608, 8.102], [8.7472, 8.6179, 8.9704]]
+[TODO iea34] bd_mass_kg: computed at run time from the deck (`l3xm_t2_run.py prep`); no recorded constant
+[TODO iea34] bd_modes_parked: no BD deck modal run on IEA-3.4 yet (T10)
+[TODO iea34] bd_modes_rated: BD rated modal fails (BD_CheckRotMat) on IEA-15; not attempted on IEA-3.4
+[TODO iea34] mesh_convergence: T10b (chord-scaled gmsh N15/N20/N30, AR 1, skin mid; logs/l3xm/iea34/convergence/table.md): C2 passes for mass, parked and rated 1F/1E/2F/2E (N15->N20 <= 0.147 %), S-2 LC1-LC4 (N20->N30 <= 0.234 %) and the S-1 EI/EA/mass band means; C2 FAILS for the S-1 GJ band mean (N20->N30 +2.21 % principal, +2.43 % load_case; N15->N20 -16 %) and the S-7 ratio (1.688 / 1.712 / 1.778, N20->N30 +3.82 %): the shell torsion quantities are not mesh-converged on this blade at N30 and no tolerance was widened
+[TODO iea34] s7_band: inherited from IEA-15 (0.2-0.85); the IEA-15 reason is not checked on this blade
+[TODO iea34] s7_z_cut_m: IEA-15 cuts the deck's razor-tip station at 111.2 m (0.9504 z_tip); the IEA-3.4 deck tip was not inspected (no effect inside the 0.2-0.85 band)
+[TODO iea34] sonata: SONATA cannot read the official 2.1.1 yaml: TE_reinforcement_PS/SS are defined by width 0.4 + defines with placeholder nd_arc arrays, which SONATA ignores (T9); a derived yaml (logs/l3xm/t9/yaml/IEA-3.4-130-RWT_tewidth.yaml, PS start 0.6, SS end 0.4) runs but its 6x6 at eta 0.55 is far from the deck (mass/length 1.34, EA 1.26): diagnose before use (T10)
+[TODO iea34] xlsx_mass_kg: IEA-3.4 tabular source is not in the repository

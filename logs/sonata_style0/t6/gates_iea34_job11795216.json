@@ -1,0 +1,18 @@
+{
+ "adh": [
+  {
+   "root": "/scratch/leahk/eduardo.donestevez/fem-shell/logs/sonata_style0/t6/sonata/iea34/base",
+   "ok": true,
+   "problems": [],
+   "failed": []
+  }
+ ],
+ "noadh": [
+  {
+   "root": "/scratch/leahk/eduardo.donestevez/fem-shell/logs/sonata_style0/t6/sonata/iea34/noadh",
+   "ok": true,
+   "problems": [],
+   "failed": []
+  }
+ ]
+}

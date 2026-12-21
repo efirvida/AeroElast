@@ -1,0 +1,241 @@
+{
+ "yaml": "/scratch/leahk/eduardo.donestevez/fem-shell/tests/IEA22MW/reference/upstream/IEA-22-280-RWT.yaml",
+ "sha256": "6b844389cdf34df398a51d201efb849c4317b8e84b977af2a788b2c61f95231a",
+ "mesh_resolution": 400,
+ "variant": "noadh",
+ "cutoff_style": 0,
+ "status": {
+  "0.000000": "ok 12s",
+  "0.034483": "FAILED UnboundLocalError: local variable 'OriPnt' referenced before assignment",
+  "0.068966": "ok 21s",
+  "0.103448": "ok 21s",
+  "0.137931": "ok 21s",
+  "0.172414": "ok 19s",
+  "0.206897": "ok 19s",
+  "0.241379": "ok 19s",
+  "0.275862": "ok 18s",
+  "0.310345": "ok 18s",
+  "0.344828": "ok 18s",
+  "0.379310": "ok 18s",
+  "0.413793": "ok 17s",
+  "0.448276": "ok 16s",
+  "0.482759": "ok 16s",
+  "0.517241": "ok 16s",
+  "0.551724": "ok 15s",
+  "0.586207": "ok 15s",
+  "0.620690": "ok 15s",
+  "0.655172": "ok 15s",
+  "0.689655": "ok 15s",
+  "0.724138": "ok 15s",
+  "0.758621": "ok 15s",
+  "0.793103": "ok 14s",
+  "0.827586": "ok 14s",
+  "0.862069": "ok 14s",
+  "0.896552": "ok 14s",
+  "0.931034": "ok 14s",
+  "0.965517": "ok 12s",
+  "1.000000": "ok 12s",
+  "0.030000": "ok 11s",
+  "0.032000": "FAILED UnboundLocalError: local variable 'OriPnt' referenced before assignment",
+  "0.036000": "ok 12s",
+  "0.038000": "ok 12s"
+ },
+ "seconds": {
+  "0.000000": 11.5,
+  "0.068966": 21.2,
+  "0.103448": 20.9,
+  "0.137931": 20.9,
+  "0.172414": 18.8,
+  "0.206897": 18.8,
+  "0.241379": 18.8,
+  "0.275862": 18.4,
+  "0.310345": 18.0,
+  "0.344828": 17.7,
+  "0.379310": 17.9,
+  "0.413793": 16.9,
+  "0.448276": 16.5,
+  "0.482759": 16.1,
+  "0.517241": 15.6,
+  "0.551724": 15.1,
+  "0.586207": 15.0,
+  "0.620690": 15.2,
+  "0.655172": 14.8,
+  "0.689655": 14.5,
+  "0.724138": 15.1,
+  "0.758621": 14.6,
+  "0.793103": 14.3,
+  "0.827586": 14.2,
+  "0.862069": 14.2,
+  "0.896552": 14.0,
+  "0.931034": 14.2,
+  "0.965517": 11.7,
+  "1.000000": 11.8,
+  "0.030000": 11.5,
+  "0.036000": 12.0,
+  "0.038000": 11.9
+ },
+ "info": {
+  "0.000000": {
+   "cells": 2316,
+   "cells_after": 2316,
+   "adhesive_material": true
+  },
+  "0.068966": {
+   "cells": 6459,
+   "cells_after": 6459,
+   "adhesive_material": true
+  },
+  "0.103448": {
+   "cells": 6222,
+   "cells_after": 6222,
+   "adhesive_material": true
+  },
+  "0.137931": {
+   "cells": 5898,
+   "cells_after": 5898,
+   "adhesive_material": true
+  },
+  "0.172414": {
+   "cells": 5531,
+   "cells_after": 5531,
+   "adhesive_material": true
+  },
+  "0.206897": {
+   "cells": 5438,
+   "cells_after": 5407,
+   "adhesive_material": true
+  },
+  "0.241379": {
+   "cells": 5302,
+   "cells_after": 5277,
+   "adhesive_material": true
+  },
+  "0.275862": {
+   "cells": 5311,
+   "cells_after": 5280,
+   "adhesive_material": true
+  },
+  "0.310345": {
+   "cells": 5253,
+   "cells_after": 5222,
+   "adhesive_material": true
+  },
+  "0.344828": {
+   "cells": 5252,
+   "cells_after": 5221,
+   "adhesive_material": true
+  },
+  "0.379310": {
+   "cells": 5187,
+   "cells_after": 5159,
+   "adhesive_material": true
+  },
+  "0.413793": {
+   "cells": 5171,
+   "cells_after": 5137,
+   "adhesive_material": true
+  },
+  "0.448276": {
+   "cells": 5088,
+   "cells_after": 5054,
+   "adhesive_material": true
+  },
+  "0.482759": {
+   "cells": 4985,
+   "cells_after": 4951,
+   "adhesive_material": true
+  },
+  "0.517241": {
+   "cells": 4651,
+   "cells_after": 4613,
+   "adhesive_material": true
+  },
+  "0.551724": {
+   "cells": 4557,
+   "cells_after": 4524,
+   "adhesive_material": true
+  },
+  "0.586207": {
+   "cells": 4588,
+   "cells_after": 4551,
+   "adhesive_material": true
+  },
+  "0.620690": {
+   "cells": 4642,
+   "cells_after": 4597,
+   "adhesive_material": true
+  },
+  "0.655172": {
+   "cells": 4606,
+   "cells_after": 4557,
+   "adhesive_material": true
+  },
+  "0.689655": {
+   "cells": 4581,
+   "cells_after": 4532,
+   "adhesive_material": true
+  },
+  "0.724138": {
+   "cells": 4578,
+   "cells_after": 4523,
+   "adhesive_material": true
+  },
+  "0.758621": {
+   "cells": 4312,
+   "cells_after": 4275,
+   "adhesive_material": true
+  },
+  "0.793103": {
+   "cells": 4264,
+   "cells_after": 4221,
+   "adhesive_material": true
+  },
+  "0.827586": {
+   "cells": 4192,
+   "cells_after": 4149,
+   "adhesive_material": true
+  },
+  "0.862069": {
+   "cells": 4112,
+   "cells_after": 4069,
+   "adhesive_material": true
+  },
+  "0.896552": {
+   "cells": 3989,
+   "cells_after": 3940,
+   "adhesive_material": true
+  },
+  "0.931034": {
+   "cells": 3893,
+   "cells_after": 3835,
+   "adhesive_material": true
+  },
+  "0.965517": {
+   "cells": 2720,
+   "cells_after": 2720,
+   "adhesive_material": true
+  },
+  "1.000000": {
+   "cells": 3524,
+   "cells_after": 3524,
+   "adhesive_material": true
+  },
+  "0.030000": {
+   "cells": 2338,
+   "cells_after": 2338,
+   "adhesive_material": true
+  },
+  "0.036000": {
+   "cells": 2399,
+   "cells_after": 2399,
+   "adhesive_material": true
+  },
+  "0.038000": {
+   "cells": 2399,
+   "cells_after": 2399,
+   "adhesive_material": true
+  }
+ },
+ "recomputed_because": {},
+ "name": "IEA-22-280-RWT"
+}

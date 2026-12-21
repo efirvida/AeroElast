@@ -1,0 +1,29 @@
+{
+ "blade": "iea34",
+ "variant": "noadh",
+ "openfast_wall_s": 12.478029251098633,
+ "binary": "/scratch/leahk/eduardo.donestevez/tools/openfast-env/bin/openfast",
+ "modes_hz": [
+  0.7523383900142273,
+  0.9702161081555863,
+  2.2462735340942968,
+  3.0211734776237322,
+  5.040695765946637,
+  6.7971244788787715,
+  8.101993542697397,
+  8.970444541847993
+ ],
+ "dominant": [
+  "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in X, m",
+  "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in Y, m",
+  "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in X, m",
+  "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in Y, m",
+  "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in X, m",
+  "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in Y, m",
+  "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in X, m",
+  "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in X, m"
+ ],
+ "collective_offblock_relative": 1.8783704565089154e-13,
+ "blade_file": "/scratch/leahk/eduardo.donestevez/fem-shell/logs/sonata_style0/t6/bd/s0/iea34/N20/bd_prep/blades/blade_noadh.dat",
+ "blade_sha256": "6642b1b078ed855e6f1b3dd142440948c9458aa96f42038fd4b32e7e3fde1644"
+}

@@ -1,0 +1,22 @@
+{
+ "deck": {
+  "mass_kg": 14423.99741373011,
+  "axis_length_m": 63.09468328979595
+ },
+ "adh": {
+  "mass_kg": 14079.445842566121,
+  "axis_length_m": 63.09468328979595
+ },
+ "noadh": {
+  "mass_kg": 13976.97588582915,
+  "axis_length_m": 63.09468328979595
+ }
+}
+[TODO iea34] bd_mass_kg: computed at run time from the deck (`l3xm_t2_run.py prep`); no recorded constant
+[TODO iea34] bd_modes_parked: no BD deck modal run on IEA-3.4 yet (T10)
+[TODO iea34] bd_modes_rated: BD rated modal fails (BD_CheckRotMat) on IEA-15; not attempted on IEA-3.4
+[TODO iea34] mesh_convergence: T10b (chord-scaled gmsh N15/N20/N30, AR 1, skin mid; logs/l3xm/iea34/convergence/table.md): C2 passes for mass, parked and rated 1F/1E/2F/2E (N15->N20 <= 0.147 %), S-2 LC1-LC4 (N20->N30 <= 0.234 %) and the S-1 EI/EA/mass band means; C2 FAILS for the S-1 GJ band mean (N20->N30 +2.21 % principal, +2.43 % load_case; N15->N20 -16 %) and the S-7 ratio (1.688 / 1.712 / 1.778, N20->N30 +3.82 %): the shell torsion quantities are not mesh-converged on this blade at N30 and no tolerance was widened
+[TODO iea34] s7_band: inherited from IEA-15 (0.2-0.85); the IEA-15 reason is not checked on this blade
+[TODO iea34] s7_z_cut_m: IEA-15 cuts the deck's razor-tip station at 111.2 m (0.9504 z_tip); the IEA-3.4 deck tip was not inspected (no effect inside the 0.2-0.85 band)
+[TODO iea34] sonata: SONATA cannot read the official 2.1.1 yaml: TE_reinforcement_PS/SS are defined by width 0.4 + defines with placeholder nd_arc arrays, which SONATA ignores (T9); a derived yaml (logs/l3xm/t9/yaml/IEA-3.4-130-RWT_tewidth.yaml, PS start 0.6, SS end 0.4) runs but its 6x6 at eta 0.55 is far from the deck (mass/length 1.34, EA 1.26): diagnose before use (T10)
+[TODO iea34] xlsx_mass_kg: IEA-3.4 tabular source is not in the repository

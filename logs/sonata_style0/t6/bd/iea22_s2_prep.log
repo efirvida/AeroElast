@@ -1,0 +1,18 @@
+{
+ "deck": {
+  "mass_kg": 82816.28318240763,
+  "axis_length_m": 138.2034804729847
+ },
+ "adh": {
+  "mass_kg": 81185.47386453669,
+  "axis_length_m": 138.2034804729847
+ },
+ "noadh": {
+  "mass_kg": 80982.38763138362,
+  "axis_length_m": 138.2034804729847
+ }
+}
+[TODO iea22] bd_modes_rated: BD rated modal fails (BD_CheckRotMat) on IEA-15; not attempted on IEA-22
+[TODO iea22] s7_band: inherited from IEA-15 (0.2-0.85); the IEA-15 reason (FE torsion GJ artefact outboard of eta 0.85) is not checked on this blade
+[TODO iea22] s7_z_cut_m: IEA-15 cuts the deck's razor-tip station at 111.2 m (0.9504 z_tip); the IEA-22 deck tip was not inspected (no effect inside the 0.2-0.85 band)
+[TODO iea22] xlsx_mass_kg: IEA-22 tabular source is not in the repository

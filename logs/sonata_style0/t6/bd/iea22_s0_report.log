@@ -1,0 +1,18 @@
+| quantity | deck (this run) | deck recorded | deck control (this/recorded - 1) | adh | noadh | adh vs deck | noadh vs deck |
+|---|---|---|---|---|---|---|---|
+| parked 1F [Hz] | 0.386700 | 0.386700 | +0.0000 % | 0.384147 | 0.384895 | -0.66 % | -0.47 % |
+| parked 1E [Hz] | 0.519225 | 0.519225 | +0.0000 % | 0.514733 | 0.514927 | -0.86 % | -0.83 % |
+| parked 2F [Hz] | 1.066371 | 1.066371 | +0.0000 % | 1.050905 | 1.053588 | -1.45 % | -1.20 % |
+| parked 2E [Hz] | 1.493473 | 1.493473 | +0.0000 % | 1.473968 | 1.474442 | -1.31 % | -1.27 % |
+| blade mass [kg] | 82816.3 | 82816.3 | +0.0000 % | 82469.6 | 82288.6 | -0.42 % | -0.64 % |
+| S-2 LC1 gravity tip uy [m] | -3.722959 | -3.722959 | +0.0000 % | -3.804892 | -3.789070 | +2.20 % | +1.78 % |
+| S-2 LC2 tip flap uy [m] | +94.040222 | +94.040222 | +0.0000 % | +99.613927 | +99.621536 | +5.93 % | +5.94 % |
+| S-2 LC3 tip edge ux [m] | +39.508976 | +39.508976 | +0.0000 % | +42.036483 | +42.247465 | +6.40 % | +6.93 % |
+| S-2 LC4 distributed uy [m] | +11.755594 | +11.755594 | +0.0000 % | +12.142338 | +12.143243 | +3.29 % | +3.30 % |
+{"deck": {"LC1": 4.6904890027565926e-07, "LC2": 4.664524269482051e-05, "LC3": 3.806947561479923e-05, "LC4": 2.2776391341849944e-06}, "adh": {"LC1": 3.824418483011627e-07, "LC2": 5.2075700058606955e-05, "LC3": 3.921454364985699e-05, "LC4": 2.3968612781199994e-06}, "noadh": {"LC1": 3.8405206426173066e-07, "LC2": 5.216522649331701e-05, "LC3": 3.945959845719216e-05, "LC4": 2.4925385171403747e-06}}
+S-2 tip [m] at the scaled loads (factor x linear response): {"deck": {"LC1": -2.628191, "LC2": 96.899639, "LC3": 40.597342, "LC4": 10.673765}, "adh": {"LC1": -2.686031, "LC2": 102.642819, "LC3": 43.194475, "LC4": 11.024919}, "noadh": {"LC1": -2.674861, "LC2": 102.650659, "LC3": 43.411268, "LC4": 11.02574}}
+modes 5-8 Hz (deck/adh/noadh): [[2.2252, 2.1646, 2.1686], [3.2103, 3.1357, 3.1366], [3.6923, 3.634, 3.6403], [3.9901, 3.9786, 4.0122]]
+[TODO iea22] bd_modes_rated: BD rated modal fails (BD_CheckRotMat) on IEA-15; not attempted on IEA-22
+[TODO iea22] s7_band: inherited from IEA-15 (0.2-0.85); the IEA-15 reason (FE torsion GJ artefact outboard of eta 0.85) is not checked on this blade
+[TODO iea22] s7_z_cut_m: IEA-15 cuts the deck's razor-tip station at 111.2 m (0.9504 z_tip); the IEA-22 deck tip was not inspected (no effect inside the 0.2-0.85 band)
+[TODO iea22] xlsx_mass_kg: IEA-22 tabular source is not in the repository

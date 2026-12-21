@@ -1,0 +1,69 @@
+--------- BEAMDYN with OpenFAST INPUT FILE -------------------------------------------
+IEA-22-280-RWT blade
+---------------------- SIMULATION CONTROL --------------------------------------
+True          Echo            - Echo input data to "<RootName>.ech" (flag)
+True          QuasiStaticInit - Use quasistatic pre-conditioning with centripetal accelerations in initialization (flag) [dynamic solve only]
+ 0            rhoinf          - Numerical damping parameter for generalized-alpha integrator
+ 2            quadrature      - Quadrature method: 1=Gaussian; 2=Trapezoidal (switch)
+"DEFAULT"     refine          - Refinement factor for trapezoidal quadrature (-). DEFAULT = 1 [used only when quadrature=2]
+"DEFAULT"     n_fact          - Factorization frequency (-). DEFAULT = 5
+"DEFAULT"     DTBeam          - Time step size (s).
+"DEFAULT"     load_retries    - Number of factored load retries before quitting the aimulation
+"DEFAULT"     NRMax           - Max number of iterations in Newton-Ralphson algorithm (-). DEFAULT = 10
+"DEFAULT"     stop_tol        - Tolerance for stopping criterion (-)
+"DEFAULT"     tngt_stf_fd     - Flag to use finite differenced tangent stiffness matrix (-)
+"DEFAULT"     tngt_stf_comp   - Flag to compare analytical finite differenced tangent stiffness matrix  (-)
+"DEFAULT"     tngt_stf_pert   - perturbation size for finite differencing (-)
+"DEFAULT"     tngt_stf_difftol- Maximum allowable relative difference between analytical and fd tangent stiffness (-)
+True          RotStates       - Orient states in the rotating frame during linearization? (flag) [used only when linearizing]
+---------------------- GEOMETRY PARAMETER --------------------------------------
+          1   member_total    - Total number of members (-)
+         30   kp_total        - Total number of key points (-) [must be at least 3]
+     1     30                 - Member number; Number of key points in this member
+		 kp_xr 			 kp_yr 			 kp_zr 		 initial_twist
+		  (m)  			  (m)  			  (m)  		   (deg)
+	 0.00000e+00 	 -0.00000e+00 	 -8.07794e-28 	 1.20000e+01 
+	 -1.39419e-05 	 0.00000e+00 	 4.75172e+00 	 1.19942e+01 
+	 -1.63299e-04 	 0.00000e+00 	 9.50345e+00 	 1.19548e+01 
+	 -8.06784e-04 	 0.00000e+00 	 1.42552e+01 	 1.18221e+01 
+	 -2.53229e-03 	 0.00000e+00 	 1.90069e+01 	 1.14880e+01 
+	 -6.21371e-03 	 0.00000e+00 	 2.37586e+01 	 1.06989e+01 
+	 -1.28645e-02 	 0.00000e+00 	 2.85103e+01 	 8.86777e+00 
+	 -2.37703e-02 	 0.00000e+00 	 3.32621e+01 	 7.23022e+00 
+	 -4.06197e-02 	 0.00000e+00 	 3.80138e+01 	 6.15912e+00 
+	 -6.49665e-02 	 0.00000e+00 	 4.27655e+01 	 5.29901e+00 
+	 -9.90924e-02 	 0.00000e+00 	 4.75172e+01 	 4.52943e+00 
+	 -1.44938e-01 	 0.00000e+00 	 5.22690e+01 	 3.79107e+00 
+	 -2.05406e-01 	 0.00000e+00 	 5.70207e+01 	 3.05568e+00 
+	 -2.82776e-01 	 0.00000e+00 	 6.17724e+01 	 2.30905e+00 
+	 -3.80377e-01 	 0.00000e+00 	 6.65241e+01 	 1.54603e+00 
+	 -5.01297e-01 	 0.00000e+00 	 7.12759e+01 	 7.67064e-01 
+	 -6.48826e-01 	 0.00000e+00 	 7.60276e+01 	 -2.38133e-02 
+	 -8.26940e-01 	 0.00000e+00 	 8.07793e+01 	 -8.20131e-01 
+	 -1.03902e+00 	 0.00000e+00 	 8.55310e+01 	 -1.61369e+00 
+	 -1.29025e+00 	 0.00000e+00 	 9.02828e+01 	 -2.39478e+00 
+	 -1.58364e+00 	 0.00000e+00 	 9.50345e+01 	 -3.15324e+00 
+	 -1.92533e+00 	 0.00000e+00 	 9.97862e+01 	 -3.87683e+00 
+	 -2.31869e+00 	 0.00000e+00 	 1.04538e+02 	 -4.55599e+00 
+	 -2.77015e+00 	 0.00000e+00 	 1.09290e+02 	 -5.17950e+00 
+	 -3.28417e+00 	 0.00000e+00 	 1.14041e+02 	 -5.73831e+00 
+	 -3.86659e+00 	 0.00000e+00 	 1.18793e+02 	 -6.21691e+00 
+	 -4.52346e+00 	 0.00000e+00 	 1.23545e+02 	 -6.56892e+00 
+	 -5.25995e+00 	 0.00000e+00 	 1.28297e+02 	 -6.66426e+00 
+	 -6.08443e+00 	 -0.00000e+00 	 1.33048e+02 	 -6.29360e+00 
+	 -7.00000e+00 	 -0.00000e+00 	 1.37800e+02 	 -4.95261e+00 
+---------------------- MESH PARAMETER ------------------------------------------
+          10   order_elem     - Order of interpolation (basis) function (-)
+---------------------- MATERIAL PARAMETER --------------------------------------
+"IEA-22-280-RWT_BeamDyn_Blade.dat"    BldFile - Name of file containing properties for blade (quoted string)
+---------------------- OUTPUTS -------------------------------------------------
+False          SumPrint       - Print summary data to "<RootName>.sum" (flag)
+"ES10.3E2"    OutFmt         - Format used for text tabular output, excluding the time channel.
+          1   NNodeOuts      - Number of nodes to output to file [0 - 9] (-)
+          1,          2,          3,          4,          5,          6    OutNd          - Nodes whose values will be output  (-)
+          OutList            - The next line(s) contains a list of output parameters. See OutListParameters.xlsx for a listing of available output channels, (-)
+"RootFxr, RootFyr, RootFzr"
+"RootMxr, RootMyr, RootMzr"
+"TipTDxr, TipTDyr, TipTDzr"
+END of input file (the word "END" must appear in the first 3 columns of this last OutList line)
+---------------------------------------------------------------------------------------

@@ -1,0 +1,294 @@
+{
+ "blade": "iea22",
+ "variants": [
+  "deck",
+  "adh",
+  "noadh"
+ ],
+ "table": [
+  {
+   "quantity": "parked 1F [Hz]",
+   "values": {
+    "deck": 0.38670040961974766,
+    "adh": 0.38414730056590995,
+    "noadh": 0.3848949265896848
+   },
+   "deck_recorded": 0.38670040961974766,
+   "deck_vs_recorded_pct": 0.0,
+   "vs_deck_pct": {
+    "adh": -0.6602292085359451,
+    "noadh": -0.46689452225774364
+   },
+   "fmt": "{:.6f}"
+  },
+  {
+   "quantity": "parked 1E [Hz]",
+   "values": {
+    "deck": 0.5192245452979565,
+    "adh": 0.514733495286452,
+    "noadh": 0.5149267155985611
+   },
+   "deck_recorded": 0.5192245452979565,
+   "deck_vs_recorded_pct": 0.0,
+   "vs_deck_pct": {
+    "adh": -0.8649533332302894,
+    "noadh": -0.8277400863106577
+   },
+   "fmt": "{:.6f}"
+  },
+  {
+   "quantity": "parked 2F [Hz]",
+   "values": {
+    "deck": 1.0663706620576434,
+    "adh": 1.0509052794036582,
+    "noadh": 1.0535881990975131
+   },
+   "deck_recorded": 1.0663706620576434,
+   "deck_vs_recorded_pct": 0.0,
+   "vs_deck_pct": {
+    "adh": -1.4502820833558583,
+    "noadh": -1.1986885437625938
+   },
+   "fmt": "{:.6f}"
+  },
+  {
+   "quantity": "parked 2E [Hz]",
+   "values": {
+    "deck": 1.4934733156668574,
+    "adh": 1.4739676058770619,
+    "noadh": 1.4744417645952346
+   },
+   "deck_recorded": 1.4934733156668574,
+   "deck_vs_recorded_pct": 0.0,
+   "vs_deck_pct": {
+    "adh": -1.3060634954221384,
+    "noadh": -1.274314771611762
+   },
+   "fmt": "{:.6f}"
+  },
+  {
+   "quantity": "blade mass [kg]",
+   "values": {
+    "deck": 82816.28318240763,
+    "adh": 82469.55224551314,
+    "noadh": 82288.580003333
+   },
+   "deck_recorded": 82816.28,
+   "deck_vs_recorded_pct": 3.842731932657273e-06,
+   "vs_deck_pct": {
+    "adh": -0.418674834912347,
+    "noadh": -0.6371973708507617
+   },
+   "fmt": "{:.1f}"
+  },
+  {
+   "quantity": "S-2 LC1 gravity tip uy [m]",
+   "values": {
+    "deck": -3.7229593726999997,
+    "adh": -3.8048921851,
+    "noadh": -3.7890695967
+   },
+   "deck_recorded": -3.7229593726999997,
+   "deck_vs_recorded_pct": 0.0,
+   "vs_deck_pct": {
+    "adh": 2.2007441983064258,
+    "noadh": 1.7757439010690934
+   },
+   "fmt": "{:+.6f}"
+  },
+  {
+   "quantity": "S-2 LC2 tip flap uy [m]",
+   "values": {
+    "deck": 94.040222466,
+    "adh": 99.613927305,
+    "noadh": 99.62153620999999
+   },
+   "deck_recorded": 94.040222466,
+   "deck_vs_recorded_pct": 0.0,
+   "vs_deck_pct": {
+    "adh": 5.926937105040508,
+    "noadh": 5.935028222650041
+   },
+   "fmt": "{:+.6f}"
+  },
+  {
+   "quantity": "S-2 LC3 tip edge ux [m]",
+   "values": {
+    "deck": 39.508976042,
+    "adh": 42.036483063999995,
+    "noadh": 42.24746488
+   },
+   "deck_recorded": 39.508976042,
+   "deck_vs_recorded_pct": 0.0,
+   "vs_deck_pct": {
+    "adh": 6.397298222340986,
+    "noadh": 6.931308052855778
+   },
+   "fmt": "{:+.6f}"
+  },
+  {
+   "quantity": "S-2 LC4 distributed uy [m]",
+   "values": {
+    "deck": 11.755593587,
+    "adh": 12.142338092000001,
+    "noadh": 12.143242639
+   },
+   "deck_recorded": 11.755593587,
+   "deck_vs_recorded_pct": 0.0,
+   "vs_deck_pct": {
+    "adh": 3.2898764502005573,
+    "noadh": 3.2975710595225527
+   },
+   "fmt": "{:+.6f}"
+  }
+ ],
+ "scale_spread_0.0002_vs_0.0001": {
+  "deck": {
+   "LC1": 4.6904890027565926e-07,
+   "LC2": 4.664524269482051e-05,
+   "LC3": 3.806947561479923e-05,
+   "LC4": 2.2776391341849944e-06
+  },
+  "adh": {
+   "LC1": 3.824418483011627e-07,
+   "LC2": 5.2075700058606955e-05,
+   "LC3": 3.921454364985699e-05,
+   "LC4": 2.3968612781199994e-06
+  },
+  "noadh": {
+   "LC1": 3.8405206426173066e-07,
+   "LC2": 5.216522649331701e-05,
+   "LC3": 3.945959845719216e-05,
+   "LC4": 2.4925385171403747e-06
+  }
+ },
+ "modal": {
+  "deck": {
+   "blade": "iea22",
+   "variant": "deck",
+   "openfast_wall_s": 12.234374284744263,
+   "binary": "/scratch/leahk/eduardo.donestevez/tools/openfast-env/bin/openfast",
+   "modes_hz": [
+    0.38670040961974766,
+    0.5192245452979565,
+    1.0663706620576434,
+    1.4934733156668574,
+    2.2251932368941683,
+    3.210290803596175,
+    3.692285202377403,
+    3.9901351595799066
+   ],
+   "dominant": [
+    "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in X, m",
+    "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in Y, m",
+    "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in X, m",
+    "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in Y, m",
+    "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in X, m",
+    "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in Y, m",
+    "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in X, m",
+    "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in X, m"
+   ],
+   "collective_offblock_relative": 1.1318775583347808e-13,
+   "blade_file": "/scratch/leahk/eduardo.donestevez/fem-shell/tests/IEA22MW/reference/openfast/IEA-22-280-RWT_BeamDyn_Blade.dat",
+   "blade_sha256": "e2bbc081008549440129cef9362e275ca9ee059a53754779a0f3ec6975e78a0f"
+  },
+  "adh": {
+   "blade": "iea22",
+   "variant": "adh",
+   "openfast_wall_s": 12.045542478561401,
+   "binary": "/scratch/leahk/eduardo.donestevez/tools/openfast-env/bin/openfast",
+   "modes_hz": [
+    0.38414730056590995,
+    0.514733495286452,
+    1.0509052794036582,
+    1.4739676058770619,
+    2.164595376634536,
+    3.135677437197812,
+    3.63404289789762,
+    3.9786268662483537
+   ],
+   "dominant": [
+    "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in X, m",
+    "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in Y, m",
+    "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in X, m",
+    "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in Y, m",
+    "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in X, m",
+    "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in Y, m",
+    "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in X, m",
+    "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in X, m"
+   ],
+   "collective_offblock_relative": 6.428959617381738e-13,
+   "blade_file": "/scratch/leahk/eduardo.donestevez/fem-shell/logs/sonata_style0/t6/bd/s0/iea22/N20/bd_prep/blades/blade_adh.dat",
+   "blade_sha256": "0a92e9fd3d48db06ee44ab686fa6c428219c0d4d231c6ab4039404b84b385659"
+  },
+  "noadh": {
+   "blade": "iea22",
+   "variant": "noadh",
+   "openfast_wall_s": 12.10450530052185,
+   "binary": "/scratch/leahk/eduardo.donestevez/tools/openfast-env/bin/openfast",
+   "modes_hz": [
+    0.3848949265896848,
+    0.5149267155985611,
+    1.0535881990975131,
+    1.4744417645952346,
+    2.168604570808736,
+    3.1366280260696047,
+    3.640316977611472,
+    4.012203088013693
+   ],
+   "dominant": [
+    "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in X, m",
+    "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in Y, m",
+    "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in X, m",
+    "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in Y, m",
+    "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in X, m",
+    "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in Y, m",
+    "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in X, m",
+    "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in X, m"
+   ],
+   "collective_offblock_relative": 1.8687199806236997e-13,
+   "blade_file": "/scratch/leahk/eduardo.donestevez/fem-shell/logs/sonata_style0/t6/bd/s0/iea22/N20/bd_prep/blades/blade_noadh.dat",
+   "blade_sha256": "b5913a4d72323dac671d09e87c5968c8fe896486c7fd2bd9611d0077b3e99092"
+  }
+ },
+ "mass": {
+  "deck": {
+   "mass_kg": 82816.28318240763,
+   "axis_length_m": 138.2034804729847
+  },
+  "adh": {
+   "mass_kg": 82469.55224551314,
+   "axis_length_m": 138.2034804729847
+  },
+  "noadh": {
+   "mass_kg": 82288.580003333,
+   "axis_length_m": 138.2034804729847
+  }
+ },
+ "s2_factors": {
+  "LC1": 0.705941383126845,
+  "LC2": 1.0304063090489515,
+  "LC3": 1.0275472991014813,
+  "LC4": 0.9079733252945775
+ },
+ "s2_tip_at_scaled_load_m": {
+  "deck": {
+   "LC1": -2.628191088888889,
+   "LC2": 96.89963853333334,
+   "LC3": 40.59734162222224,
+   "LC4": 10.6737654
+  },
+  "adh": {
+   "LC1": -2.686030851798017,
+   "LC2": 102.64281916421562,
+   "LC3": 43.19447463613836,
+   "LC4": 11.024919094244257
+  },
+  "noadh": {
+   "LC1": -2.6748610318582746,
+   "LC2": 102.65065942793255,
+   "LC3": 43.41126843132869,
+   "LC4": 11.025740398791731
+  }
+ }
+}
