@@ -1,0 +1,47 @@
+{
+ "control": {
+  "bd": 0.3226117751900236,
+  "shell": 0.0663778772279736,
+  "load_control": 0.003504658266933366,
+  "applied_root_flap_moment_MNm": 0.001686835084555338,
+  "openfast_common": 0.0,
+  "ok_bd": false
+ },
+ "factors": {
+  "up4_noload": {
+   "tip_flap": 0.9735,
+   "tip_edge": 0.96999,
+   "twist_0.6": 1.033,
+   "twist_0.8": 1.03996,
+   "twist_0.95": 1.03493
+  },
+  "up4_ours_nl": {
+   "tip_flap": 0.94998,
+   "tip_edge": 0.95009,
+   "twist_0.6": 1.03366,
+   "twist_0.8": 1.04457,
+   "twist_0.95": 1.03286
+  },
+  "up4_ours_lin": {
+   "tip_flap": 0.94773,
+   "tip_edge": 0.94506,
+   "twist_0.6": 1.06063,
+   "twist_0.8": 1.06035,
+   "twist_0.95": 1.04109
+  },
+  "up4_ad_nl": {
+   "tip_flap": 0.94457,
+   "tip_edge": 0.94808,
+   "twist_0.6": 1.03531,
+   "twist_0.8": 1.04528,
+   "twist_0.95": 1.0347
+  },
+  "up4_ad_lin": {
+   "tip_flap": 0.94217,
+   "tip_edge": 0.94328,
+   "twist_0.6": 1.06138,
+   "twist_0.8": 1.06078,
+   "twist_0.95": 1.04283
+  }
+ }
+}

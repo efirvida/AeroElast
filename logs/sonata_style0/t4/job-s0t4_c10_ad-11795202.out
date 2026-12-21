@@ -12,3 +12,17 @@ ignored for this job.
 --------------------------------------------------------------------------
 aeroelast from /scratch/leahk/eduardo.donestevez/tmp/l5_t5f/snap/src/aeroelast/__init__.py
 WARNING: There is at least non-excluded one OpenFabrics device found,
+[   203s] coned shell 38485 nodes, coupling 33091, weights skin_arc
+[   203s] guard: run mesh vs coned shell max distance 1.42e-14 m, 38485 unique nodes of 38485
+WARNING:aeroelast.solvers.bem.force_projection:BEM->shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=53 skipped_rings=0 (rings, in 0 of 53 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+[   203s] loads: resultant ours [ 97084.84483193 734156.89842281  87861.20038589] AD [ 98578.91284128 721871.91397015  86067.36597229]
+[   204s] BD up4_ours_nl: tip flap 14.146 edge -1.453
+[   204s] BD up4_ours_lin: tip flap 14.425 edge -1.409
+[   205s] BD up4_ad_nl: tip flap 13.788 edge -1.428
+[   205s] BD up4_ad_lin: tip flap 14.044 edge -1.386
+[   205s] saved after bd
+[   291s] shell coned load none: tip flap 1.085 edge -0.061 twist -0.210/-0.428/-0.574
+[   309s] shell coned load ours: tip flap 14.094 edge -1.425 twist -0.425/-2.349/-5.012
+[   328s] shell coned load ad: tip flap 13.718 edge -1.401 twist -0.446/-2.390/-5.107
+[   328s] saved after shell
+c10 adopted rc 0 end 2026-12-21T16:56:36-03:00

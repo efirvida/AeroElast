@@ -192,3 +192,57 @@ SONATA / deck - 1 (BeamDyn against BeamDyn, tip flap, wall_flow): +3.908 % -> -1
 **Reading assigned by the pre-set map: A** (G11-1 and G11-2 pass AND the adopted SONATA BeamDyn rated-load tip flap over the old is in [0.92, 0.97]): the D10 factor holds at the rated-load field of the one-way gate. Shell / SONATA tip flap -3.99 % -> +1.09 %; the README's expectation "about +1.3 %" (no range written) is 0.21 pp above the measured value; the arithmetic prediction `(1 + r) / f - 1` equals the measurement exactly here (shell and deck are identical in both jobs, so it is an identity of the same two numbers, not an independent test). The shell now sits 1.1 % above the adopted SONATA BeamDyn in tip flap and 1.0 % below it in tip edge (wall_flow), and still 20 % above it in the 0.95 R twist (old 26 %).
 
 Not verified: that this is the whole T2 chain (only the N20 base case of the gate was run); whether the C11 BeamDyn case is linear or nonlinear; the L11 uncertainty (EI_edge not mesh-converged at eta 0.45-0.50, mass excess unmeasured in stiffness) acts on the adopted edge and twist rows and was not propagated; one load field, one mesh.
+
+## 11. C10 read as the both-at-HEAD pair (control job 11795165 `c10/cross_old.json`, adopted job 11795202 `c10/cross_adopted.json`), exactly per `README_c10_pair.md` (sha256 `5cbdeb74...`, checked OK before this reading)
+
+Products: `c10/cross_adopted.json`, `c10/read/c10.json` (reader output; its `control_old_vs_stored` block is the failed G10-1 of section 8 and is not this reading's gate), `c10/cmd_read.out`, `c10/cmd_pair_check.out` (every V-check and number below), `c10/ad_path_B_head_adopted.{json,log}` (V4b). Caption as above: one load mesh (N20), SONATA mesh 400, nothing mesh-converged; L11 uncertainty applies to the adopted numbers.
+
+### 11.1 Validity conditions V1-V6 (each with its measured value)
+| V | measured | result |
+|---|---|---|
+| V1 same tree | old tree `b1127788`, adopted tree `b2dde7fc` (job logs; HEAD at submission 560428e3); `git diff --name-only b1127788 b2dde7fc` (and to 560428e3) over `src tools cases tests/IEA15MW crates` + the sbatch lists only `tools/sonata_style0_t6.py` and `tools/tests/test_sonata_style0_t6.py` (not imported by the cross tool) | holds |
+| V2 same script | sbatch sha256 `14efbe2b3a1f24fe...` (unchanged, equals the pre-set value) | holds |
+| V3 same configuration lines | env-that-reaches-the-mesher line equal apart from the blade / AeroDyn-run fields; snapshot dir equal; `coned shell 38485 nodes, coupling 33091, weights skin_arc` equal; guard distance 1.4211e-14 m in both; projector `empty_strips=0 distribute_fallbacks=53 skipped_rings=0` equal; `aeroelast from` lines equal | holds |
+| V4a old AD resultant = HEAD value of section 9 | [98514.36845393607, 724059.7336343215, 86399.75827317042] N, max relative difference 0.0 | holds |
+| V4b adopted AD resultant = login recomputation (`RUNOUT` = the C04 adopted run.out, same env as `ad_path_B_head`, 2.9 min) | job [98578.91284128, 721871.91397015, 86067.36597229] N, login [98578.91284129, 721871.91397014, 86067.36597229] N, max relative 1.5e-14 (limit 1e-9) | holds |
+| V4c `ours` resultant equal between the sides | identical, and identical to the stored `cross_n20.json` | holds |
+| V5 inputs | `config.means` equal; `of_run` and blade differ only as designed; old-side `ours` + no-load BeamDyn leaves against the stored `cross_n20.json`: 0.0 over 423 leaves (section 8 said "427 / 418": an arithmetic slip, the leaf counts are 5 + 209 + 209 = 423 and 209 + 209 = 418 for `ours`) | holds |
+| V6 health | `sacct` 11795165 and 11795202 COMPLETED 0:0 (7:02, 5:32); every number of both jsons finite; same top-level, `bd` and `shell` keys | holds |
+All six hold: the pair is read (not C').
+
+### 11.2 The eight tip factors (adopted / old, BeamDyn SONATA, coned N20 loads), against the pre-set bounds
+Bounds (unchanged): flap within [0.92, 0.97] and within 0.02 of D10's 0.9476 -> [0.9276, 0.9676]; edge within 0.02 of D10's 0.9450 -> [0.9250, 0.9650].
+
+| load set, BeamDyn | tip flap (old -> adopted, m) | factor | tip edge (m) | factor | all inside |
+|---|---|---|---|---|---|
+| ours, nonlinear | 14.89049 -> 14.14565 | **0.94998** | -1.52896 -> -1.45266 | **0.95009** | yes |
+| ours, linear | 15.22089 -> 14.42523 | **0.94773** | -1.49111 -> -1.40918 | **0.94506** | yes |
+| ad, nonlinear | 14.59739 -> 13.78831 | **0.94457** | -1.50584 -> -1.42766 | **0.94808** | yes |
+| ad, linear | 14.90575 -> 14.04368 | **0.94217** | -1.46968 -> -1.38633 | **0.94328** | yes |
+
+D10's `t64` factors for comparison: BDlin flap 0.94761, edge 0.94499; BDnl 0.94987, 0.95003. For the pure-structural `ours` set the differences are +1.2e-4 (flap lin), +7e-5 (edge lin), +1.1e-4 (flap nl), +6e-5 (edge nl): D10's factors reproduce on the T5f coned loads to the fourth digit. Twist (reported, no bound): factors at 0.6 / 0.8 / 0.95 R, ours nl 1.0337 / 1.0446 / 1.0329, ours lin 1.0606 / 1.0604 / 1.0411, ad nl 1.0353 / 1.0453 / 1.0347, ad lin 1.0614 / 1.0608 / 1.0428 (D10: 1.03-1.06): amplitude rises, as before.
+
+### 11.3 The load change beside the `ad` factors (the two `ad` rows differ in their loads: old = stored OpenFAST run on the old blade, adopted = C04 run on the adopted blade)
+AD resultant old -> adopted [N]: [98514.37, 724059.73, 86399.76] -> [98578.91, 721871.91, 86067.37], ratios **1.00066, 0.99698, 0.99615**; `rel_norm_ad_vs_ours` 0.06397 -> 0.06459; applied root flap moment `ad` 53.046 -> 52.827 MN m (**-0.41 %**; `ours` 54.0098 in both). The `ad` factors sit 0.0054 (flap, nl) and 0.0056 (flap, lin) below the `ours` ones, edge 0.0020 / 0.0018 below: the ad/ours ratios are 0.9943 (flap nl), 0.9941 (flap lin), 0.9979, 0.9981 (edge), of the size of the -0.4 % in root moment and in the resultant's 0.3 % y / z components. This is attribution by comparison of magnitudes, not a separate run; the pair cannot split structure and load (README_c10_pair section 5).
+Shell columns (old -> adopted): `ours` identical in every printed digit (tip flap 14.09362, edge -1.42461, twist 0.95 R -5.01232); `ad` moves with the loads alone (tip flap 13.79570 -> 13.71792, edge -1.40354 -> -1.40079, twist -5.10054 -> -5.10747). Shell / BeamDyn - 1 (%), old -> adopted, tip flap: ours nl -5.35 -> -0.37, ours lin -7.41 -> -2.30, ad nl -5.49 -> -0.51, ad lin -7.45 -> -2.32; tip edge: ours nl -6.83 -> -1.93, ours lin -4.46 -> +1.10, ad nl -6.79 -> -1.88, ad lin -4.50 -> +1.04; twist 0.95 R: ours nl +32.0 -> +27.8, ours lin +50.3 -> +44.4. (The first addendum's `(1 + r) / f - 1` check is an identity for `ours` here, as for C11.)
+
+### 11.4 Assigned reading: **A**
+V1-V6 hold and all eight tip factors are inside the pre-set bounds (so B-ours and B-ad do not apply): D10's `t64` BeamDyn factor transfers to the T5f coned loads (structural, the `ours` set, to 1e-4) and, combined with AeroDyn's load change, to AeroDyn's loads; the BeamDyn tip quantities of the D16 members that quote BeamDyn on those fields are predicted by it on the structure side. No other D16 member was re-run. This reading says nothing about the stored `cross_n20.json` `ad` numbers (superseded weighting, section 9) and the first addendum's G10-1 stays FAILED. Not verified: the physical rightness of HEAD's path-length weighting against OpenFAST's integral; whether the `ad` combined factor can be split; mesh convergence; the L11 uncertainty acts on the adopted edge and twist rows and was not propagated.
+
+## 12. T4 state
+
+**Per D-item** (M = re-measured by BeamDyn / OpenFAST / the shell here; R = recomputed on stored products at the login node; D = derived by labelled arithmetic, never a measurement; N = not done):
+* D10 T68 terms and the `t51` / `t64` transfer: **M** (BeamDyn, job 11794977); BDlin tip scale 0.9476 / 0.9450, F1 linear term -7.56 % -> -2.23 %, equal to T84's to 1.4e-6.
+* D12 T75 flap-stiffness swap: no calibrated f was ever stored (job FAILED); **D** arithmetic only (the table delivered 0.69 of the swap, 1.0237 still needed). Not re-run.
+* D13 T76 parked / rotating profiles (C08): **M**; shell / SONATA tip flap -7.61 % -> -2.29 %.
+* D14 T79 arbiter and Euler-Bernoulli tips: **R** on the stored tables; SONATA / CLT flap 0.869 -> 0.940.
+* D15 T82 discretisation (C09): **M**; changes differ from the stored ones by <= 0.151 pp / 0.019 deg, T82's sentence stays true.
+* D16 couplings (N09 / Q8): **D**, band-mean ratios 1.025-1.094, diagonal-driven. D16 C04: **M**, control FAILED (below). D16 C10 (T5f cross): **M**, same-code pair, reading A (section 11). D16 C11 (T2 gate): **M**, reading A (section 10). D16 T5d, T14, T15, T17, T22-T24, T27, T28: **N**, no recorded duration (N10) or sources not all verified; the D10 factor now predicts their BeamDyn tip part on the structure side where they use these fields (D, unmeasured); BDnl and closure parts not estimable.
+* D17 T47 re-base, T30 / T31 splits: **N**, not costed; 107 rigid decks of which the BeamDyn-reading ones are not tabulated (N07); the q0 re-base is T84 / T3.
+* C05 (DT 0.00125 + AeroDyn Mm, T52 H-E1a): **N**, sbatch and decks ready, not submitted; recommended not to run alone (needs T52's cross runs).
+
+**Controls and outcomes:** items 1-3 (D10, D15, D13) old-blade controls **PASS** at 0.0; tools tests **49 passed**, `ruff` clean; stored-product manifest 884 files **identical** before / after (re-made after C10 / C11: `checksums_after_final.json`, `checksums_compare_final.out`); C04 pre-set byte control **FAILED** (2.2 % of tokens, 4th-digit floor; adopted run = T3's adopted run in all 1436 common channels; cause not established); C11 G11-1 **PASS**, G11-2 **PASS** -> reading A; C10 G10-1 **FAILED** for the `ad` set (cause established: `30b9324c` strip weighting, reverted in memory it returns the stored resultant to 5e-15), the `ours` and no-load sets bit-identical; the same-code pair V1-V6 **all hold** -> reading A.
+
+**Expectations outside the written line (7 of 41, section 3):** 1b.order (edge factor 0.94499 not closer to 1 than flap 0.94761, README already flagged), 3d.centrifugal (+0.197 pp against +0.526 +- 0.3), 4b GJ over CLT at 0.20-0.85 (1.0225 against T84's printed 1.043), 4c.edge Euler-Bernoulli (-0.173 % against +0.5 .. +2.5), 4d station count (3 of 9 against "none"), 5b.start (0.1021 % against 0.1 %), 6b.old_bytes. The three checks added later (C10 pair, C11) had their lines pre-set in the addenda and all fell inside.
+
+**Remains unverified:** the cause of the C04 control difference; that HEAD's path-length weighting is physically right against OpenFAST (taken from the repository's recorded rule); that the whole BeamDyn `ad` difference of the failed control is the propagation of the resultant change; the split of the `ad` factor into structure and load parts; the T2 case beyond N20 and whether its BeamDyn is the nonlinear case; every number is one load mesh (N20) and one SONATA mesh (400), with the L11 uncertainty (EI_edge not converged at 0.45-0.50, mass excess unmeasured in stiffness, eta 0.1 scatter, `noadh` unscreened) not propagated; D-labelled rows are arithmetic.

@@ -1,0 +1,45 @@
+V6 finite old/adopted: True True | same top keys: True | bd keys same: True | shell keys same: True
+V4a old ad resultant vs HEAD value of section 9, max rel: 0.0
+V4b adopted ad resultant (job) vs login recomputation, max rel: 1.454392162258955e-14 | job [98578.9128412847, 721871.913970148, 86067.36597229345] | login [98578.91284128508, 721871.9139701419, 86067.3659722947]
+V4c ours resultant old == adopted: True (and == stored: True )
+V5 config old: {'means': '/scratch/leahk/eduardo.donestevez/l5_twoway/t5f/n20_means.npz', 'of_run': '/scratch/leahk/eduardo.donestevez/l5_twoway/t5d/of_flex/run.out', 'sonata': 'logs/l5_twoway/t3/IEA-15-240-RWT_BeamDyn_blade_sonata.dat'}
+V5 config adopted: {'means': '/scratch/leahk/eduardo.donestevez/l5_twoway/t5f/n20_means.npz', 'of_run': '/scratch/leahk/eduardo.donestevez/tmp/sonata_style0/t4/c04/adopted/flex/run.out', 'sonata': 'logs/sonata_style0/t2/products/IEA-15-240-RWT_BeamDyn_blade_sonata_style0_t2.dat'}
+V5 old ours+noload BD leaves vs stored: 0.0 423
+guard distance old/adopted: 1.4211288389453755e-14 1.4211288389453755e-14
+
+AD resultant old -> adopted [N]: [98514.36845393607, 724059.7336343215, 86399.75827317042] -> [98578.9128412847, 721871.913970148, 86067.36597229345] ratio [1.0006551773955574, 0.9969783989323753, 0.9961528561245966]
+rel_norm_ad_vs_ours old -> adopted: 0.06396603520032743 0.064592214486428
+root flap moment old -> adopted: {'ours': 54.00982534530573, 'ad': 53.046315747960655} {'ours': 54.00982534530573, 'ad': 52.82723677360256}
+
+BeamDyn factors adopted/old (cross_factors):
+  up4_ours_nl {'tip_flap': 0.94998, 'tip_edge': 0.95009, 'twist_0.6': 1.03366, 'twist_0.8': 1.04457, 'twist_0.95': 1.03286}
+  up4_ours_lin {'tip_flap': 0.94773, 'tip_edge': 0.94506, 'twist_0.6': 1.06063, 'twist_0.8': 1.06035, 'twist_0.95': 1.04109}
+  up4_ad_nl {'tip_flap': 0.94457, 'tip_edge': 0.94808, 'twist_0.6': 1.03531, 'twist_0.8': 1.04528, 'twist_0.95': 1.0347}
+  up4_ad_lin {'tip_flap': 0.94217, 'tip_edge': 0.94328, 'twist_0.6': 1.06138, 'twist_0.8': 1.06078, 'twist_0.95': 1.04283}
+
+BD tip values old -> adopted:
+  up4_ours_nl {'tip_flap': (14.89049, 14.14565), 'tip_edge': (-1.52896, -1.45266), 'twist_0.95': (-3.7959, -3.92064)}
+  up4_ours_lin {'tip_flap': (15.22089, 14.42523), 'tip_edge': (-1.49111, -1.40918), 'twist_0.95': (-3.33516, -3.4722)}
+  up4_ad_nl {'tip_flap': (14.59739, 13.78831), 'tip_edge': (-1.50584, -1.42766), 'twist_0.95': (-3.75849, -3.88892)}
+  up4_ad_lin {'tip_flap': (14.90575, 14.04368), 'tip_edge': (-1.46968, -1.38633), 'twist_0.95': (-3.31208, -3.45394)}
+
+shell columns old -> adopted (tip flap, tip edge, twist 0.95):
+  cone-4_ours {'tip_flap': (14.09362, 14.09362), 'tip_edge': (-1.42461, -1.42461), 'twist_0.95': (-5.01232, -5.01232)}
+  cone-4_ad {'tip_flap': (13.7957, 13.71792), 'tip_edge': (-1.40354, -1.40079), 'twist_0.95': (-5.10054, -5.10747)}
+
+shell/BD-1 [%] old -> adopted:
+  ours nl {'tip_flap': (-5.352, -0.368), 'tip_edge': (-6.825, -1.931), 'twist_0.95': (32.045, 27.844)}
+  ours lin {'tip_flap': (-7.406, -2.299), 'tip_edge': (-4.46, 1.095), 'twist_0.95': (50.287, 44.355)}
+  ad nl {'tip_flap': (-5.492, -0.511), 'tip_edge': (-6.794, -1.882), 'twist_0.95': (35.707, 31.334)}
+  ad lin {'tip_flap': (-7.447, -2.32), 'tip_edge': (-4.501, 1.043), 'twist_0.95': (53.998, 47.874)}
+
+bounds: flap [0.92,0.97] and within 0.02 of 0.9476 -> [0.9276, 0.9676]; edge within 0.02 of 0.9450 -> [0.9250, 0.9650]
+  up4_ours_nl/tip_flap (0.94998, True)
+  up4_ours_nl/tip_edge (0.95009, True)
+  up4_ours_lin/tip_flap (0.94773, True)
+  up4_ours_lin/tip_edge (0.94506, True)
+  up4_ad_nl/tip_flap (0.94457, True)
+  up4_ad_nl/tip_edge (0.94808, True)
+  up4_ad_lin/tip_flap (0.94217, True)
+  up4_ad_lin/tip_edge (0.94328, True)
+all inside: True | ours inside: True | ad inside: True
