@@ -1,0 +1,12 @@
+C11: old = control job 11795170, adopted = job 11795196; N20 shell (gmsh, chord N=20), rated loads of the one-way gate, SONATA mesh 400
+realisation quantity | shell old/adopted | BD deck old/adopted | BD SONATA old -> adopted (factor adopted/old) | shell/SONATA-1 old -> adopted [%] | shell/deck-1 [%]
+wall_flow tip_flap_m | 16.809553/16.809553 | 16.850219/16.850219 | 17.508692 -> 16.628202 (x0.94971) | -3.993 -> +1.091 | -0.241 -> -0.241 | pred (1+r)/f-1 = +1.091
+wall_flow tip_edge_m | 1.564891/1.564891 | 1.397859/1.397859 | 1.663763 -> 1.581305 (x0.95044) | -5.943 -> -1.038 | +11.949 -> +11.949 | pred (1+r)/f-1 = -1.038
+wall_flow twist_095_deg | -3.850265/-3.850265 | -2.997318/-2.997318 | -3.044671 -> -3.199120 (x1.05073) | +26.459 -> +20.354 | +28.457 -> +28.457 | pred (1+r)/f-1 = +20.354
+wall_flow tip_twist_deg_informational | -2.825635/-2.825635 | -3.209235/-3.209235 | -3.598078 -> -3.771900 (x1.04831) | -21.468 -> -25.087 | -11.953 -> -11.953 | pred (1+r)/f-1 = -25.087
+min_norm tip_flap_m | 16.812566/16.812566 | 16.850540/16.850540 | 17.509046 -> 16.628545 (x0.94971) | -3.978 -> +1.107 | -0.225 -> -0.225 | pred (1+r)/f-1 = +1.107
+min_norm tip_edge_m | 1.577206/1.577206 | 1.399449/1.399449 | 1.665278 -> 1.582694 (x0.95041) | -5.289 -> -0.347 | +12.702 -> +12.702 | pred (1+r)/f-1 = -0.347
+min_norm twist_095_deg | -3.274165/-3.274165 | -3.108060/-3.108060 | -3.164901 -> -3.313426 (x1.04693) | +3.452 -> -1.185 | +5.344 -> +5.344 | pred (1+r)/f-1 = -1.185
+min_norm tip_twist_deg_informational | -3.400327/-3.400327 | -3.353148/-3.353148 | -3.754683 -> -3.921419 (x1.04441) | -9.438 -> -13.288 | +1.407 -> +1.407 | pred (1+r)/f-1 = -13.288
+wall_flow twist profile keys ['metrics', 'rel', 'verdict', 'rel_signed_integral']
+min_norm twist profile keys ['metrics', 'rel', 'verdict', 'rel_signed_integral']

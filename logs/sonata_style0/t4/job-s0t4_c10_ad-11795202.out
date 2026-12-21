@@ -1,0 +1,14 @@
+logs/sonata_style0/t4/README_c10_c11_c05.md: OK
+job 11795202 T4 C10 adopted start 2026-12-21T16:51:04-03:00; host sdumont6048; tree b2dde7fc; snapshot /scratch/leahk/eduardo.donestevez/tmp/l5_t5f/snap (HEAD a4263fb9 src (git archive) + uncommitted diff of fsi_pa)
+blade sha256 1891864880f08d07; AeroDyn run /scratch/leahk/eduardo.donestevez/tmp/sonata_style0/t4/c04/adopted/flex/run.out; env that reaches the mesher: [V2_BLADE_MESHER=gmsh V2_BLADE_CHORD_DIVISIONS=20 IEA15_DECK_DIR=/scratch/leahk/eduardo.donestevez/fem-shell/tests/IEA15MW/validation papers/github-IEA-15-240-RWT/OpenFAST/IEA-15-240-RWT ]
+--------------------------------------------------------------------------
+WARNING: There is at least non-excluded one OpenFabrics device found,
+but there are no active ports detected (or Open MPI was unable to use
+them).  This is most certainly not what you wanted.  Check your
+cables, subnet manager configuration, etc.  The openib BTL will be
+ignored for this job.
+
+  Local host: sdumont6048
+--------------------------------------------------------------------------
+aeroelast from /scratch/leahk/eduardo.donestevez/tmp/l5_t5f/snap/src/aeroelast/__init__.py
+WARNING: There is at least non-excluded one OpenFabrics device found,

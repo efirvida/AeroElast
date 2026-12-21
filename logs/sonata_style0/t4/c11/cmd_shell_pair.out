@@ -1,0 +1,5 @@
+adopted vs old (same code, same loads, shell side): max_rel 2.358e-08 at realisations/min_norm/bending_leak_rated/slope_a/14, n 2199, numeric leaves differing 1725, missing []
+adopted vs stored: max_rel 1.665e-08 at realisations/min_norm/bending_leak_rated/slope_a/14, n 2199, numeric leaves differing 1730, missing []
+old vs stored: max_rel 6.936e-09 at realisations/min_norm/bending_leak_rated/slope_a/14, n 2199, numeric leaves differing 1710, missing []
+G11-2 adopted BeamDyn deck columns vs stored: 0.0 510 missing []
+adopted: revision b2dde7fc jobid 11795196 | old: revision d96aef55 jobid 11795170 | mesh strings equal: True

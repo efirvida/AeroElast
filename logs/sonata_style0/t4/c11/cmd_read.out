@@ -1,0 +1,12 @@
+{
+ "old_vs_stored": {
+  "run": Infinity,
+  "bd_deck": 0.0,
+  "bd_sonata": 0.0
+ },
+ "adopted_vs_stored": {
+  "run": Infinity,
+  "bd_deck": 0.0,
+  "bd_sonata": 0.9224266460061952
+ }
+}

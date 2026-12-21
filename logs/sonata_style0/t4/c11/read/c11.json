@@ -1,0 +1,54 @@
+{
+ "old_vs_stored": {
+  "run": {
+   "max_rel": Infinity,
+   "where": "mesh",
+   "n": 2199,
+   "missing": []
+  },
+  "bd_deck": {
+   "max_rel": 0.0,
+   "where": "",
+   "n": 510,
+   "missing": []
+  },
+  "bd_sonata": {
+   "max_rel": 0.0,
+   "where": "",
+   "n": 510,
+   "missing": []
+  },
+  "skipped": [
+   "min_norm/sonata/sha256",
+   "wall_flow/sonata/sha256",
+   "min_norm/deck/sha256",
+   "wall_flow/deck/sha256"
+  ]
+ },
+ "adopted_vs_stored": {
+  "run": {
+   "max_rel": Infinity,
+   "where": "mesh",
+   "n": 2199,
+   "missing": []
+  },
+  "bd_deck": {
+   "max_rel": 0.0,
+   "where": "",
+   "n": 510,
+   "missing": []
+  },
+  "bd_sonata": {
+   "max_rel": 0.9224266460061952,
+   "where": "wall_flow/twist_rad/1",
+   "n": 510,
+   "missing": []
+  },
+  "skipped": [
+   "min_norm/sonata/sha256",
+   "wall_flow/sonata/sha256",
+   "min_norm/deck/sha256",
+   "wall_flow/deck/sha256"
+  ]
+ }
+}
