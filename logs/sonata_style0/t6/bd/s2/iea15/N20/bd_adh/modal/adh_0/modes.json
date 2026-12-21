@@ -1,0 +1,4097 @@
+{
+  "case": "adh_0",
+  "binary": "/scratch/leahk/eduardo.donestevez/tools/openfast-env/bin/openfast",
+  "deck": "/scratch/leahk/eduardo.donestevez/fem-shell/tests/IEA15MW/of_bd_modal/adh_0/case.fst",
+  "lin_files": [
+    "/scratch/leahk/eduardo.donestevez/fem-shell/logs/sonata_style0/t6/bd/s2/iea15/N20/bd_adh/modal/adh_0/case.1.lin"
+  ],
+  "rpm": 0.0,
+  "azimuth_deg": [
+    0.0
+  ],
+  "collective_offblock_relative": 2.641011044174836e-13,
+  "modes": [
+    {
+      "hz": 0.5026436196662069,
+      "damped_hz": 0.5026436196662069,
+      "damping": -7.917827627950862e-14,
+      "dominant": [
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in X, m",
+          "amplitude": 1.0
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) translational displacement in X, m",
+          "amplitude": 0.981978275474096
+        },
+        {
+          "state": "BD_1 finite element node 19 (number of elements = 1; element order = 20) translational displacement in X, m",
+          "amplitude": 0.9399151383342839
+        },
+        {
+          "state": "BD_1 finite element node 18 (number of elements = 1; element order = 20) translational displacement in X, m",
+          "amplitude": 0.8751958668362468
+        },
+        {
+          "state": "BD_1 finite element node 17 (number of elements = 1; element order = 20) translational displacement in X, m",
+          "amplitude": 0.7905494640629732
+        },
+        {
+          "state": "BD_1 finite element node 16 (number of elements = 1; element order = 20) translational displacement in X, m",
+          "amplitude": 0.6905405206424081
+        }
+      ]
+    },
+    {
+      "hz": 0.6798115997827895,
+      "damped_hz": 0.6798115997827895,
+      "damping": -7.984780868845432e-14,
+      "dominant": [
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in Y, m",
+          "amplitude": 1.0
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) translational displacement in Y, m",
+          "amplitude": 0.9825032555223865
+        },
+        {
+          "state": "BD_1 finite element node 19 (number of elements = 1; element order = 20) translational displacement in Y, m",
+          "amplitude": 0.9418868343199867
+        },
+        {
+          "state": "BD_1 finite element node 18 (number of elements = 1; element order = 20) translational displacement in Y, m",
+          "amplitude": 0.8795548019459755
+        },
+        {
+          "state": "BD_1 finite element node 17 (number of elements = 1; element order = 20) translational displacement in Y, m",
+          "amplitude": 0.7981034145567019
+        },
+        {
+          "state": "BD_1 finite element node 16 (number of elements = 1; element order = 20) translational displacement in Y, m",
+          "amplitude": 0.7019134720052396
+        }
+      ]
+    },
+    {
+      "hz": 1.4905729387610933,
+      "damped_hz": 1.4905729387610933,
+      "damping": 2.982560065610326e-14,
+      "dominant": [
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in X, m",
+          "amplitude": 1.0
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) translational displacement in X, m",
+          "amplitude": 0.9574087725162533
+        },
+        {
+          "state": "BD_1 finite element node 19 (number of elements = 1; element order = 20) translational displacement in X, m",
+          "amplitude": 0.8579156584544491
+        },
+        {
+          "state": "BD_1 finite element node 18 (number of elements = 1; element order = 20) translational displacement in X, m",
+          "amplitude": 0.7060639966011535
+        },
+        {
+          "state": "BD_1 finite element node 17 (number of elements = 1; element order = 20) translational displacement in X, m",
+          "amplitude": 0.5159181823349323
+        },
+        {
+          "state": "BD_1 finite element node 16 (number of elements = 1; element order = 20) translational displacement in X, m",
+          "amplitude": 0.31116533752765235
+        }
+      ]
+    },
+    {
+      "hz": 2.0878637769686645,
+      "damped_hz": 2.0878637769686645,
+      "damping": 6.365627663736549e-14,
+      "dominant": [
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in Y, m",
+          "amplitude": 1.0
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) translational displacement in Y, m",
+          "amplitude": 0.9575628299012999
+        },
+        {
+          "state": "BD_1 finite element node 19 (number of elements = 1; element order = 20) translational displacement in Y, m",
+          "amplitude": 0.8591544076822694
+        },
+        {
+          "state": "BD_1 finite element node 18 (number of elements = 1; element order = 20) translational displacement in Y, m",
+          "amplitude": 0.7095761847966734
+        },
+        {
+          "state": "BD_1 finite element node 17 (number of elements = 1; element order = 20) translational displacement in Y, m",
+          "amplitude": 0.5205065292594869
+        },
+        {
+          "state": "BD_1 finite element node 16 (number of elements = 1; element order = 20) translational displacement in Y, m",
+          "amplitude": 0.3152176473783538
+        }
+      ]
+    },
+    {
+      "hz": 2.9676717513251063,
+      "damped_hz": 2.9676717513251063,
+      "damping": 2.1493168109663242e-14,
+      "dominant": [
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in X, m",
+          "amplitude": 1.0
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) translational displacement in X, m",
+          "amplitude": 0.9306330745205723
+        },
+        {
+          "state": "BD_1 finite element node 19 (number of elements = 1; element order = 20) translational displacement in X, m",
+          "amplitude": 0.7670559535878728
+        },
+        {
+          "state": "BD_1 finite element node 18 (number of elements = 1; element order = 20) translational displacement in X, m",
+          "amplitude": 0.5227348704889645
+        },
+        {
+          "state": "BD_1 finite element node 17 (number of elements = 1; element order = 20) translational displacement in X, m",
+          "amplitude": 0.24101918188374818
+        },
+        {
+          "state": "BD_1 finite element node 14 (number of elements = 1; element order = 20) translational displacement in X, m",
+          "amplitude": 0.18462127140013168
+        }
+      ]
+    },
+    {
+      "hz": 4.09852962855638,
+      "damped_hz": 4.09852962855638,
+      "damping": 9.437845056739502e-15,
+      "dominant": [
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 1.0
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.9998713309446347
+        },
+        {
+          "state": "BD_1 finite element node 19 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.9963563915406684
+        },
+        {
+          "state": "BD_1 finite element node 18 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.9860758995311316
+        },
+        {
+          "state": "BD_1 finite element node 17 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.9650517339216317
+        },
+        {
+          "state": "BD_1 finite element node 16 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.933353142643854
+        }
+      ]
+    },
+    {
+      "hz": 4.220929843301921,
+      "damped_hz": 4.220929843301921,
+      "damping": -2.1239744387434968e-14,
+      "dominant": [
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in Y, m",
+          "amplitude": 1.0
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) translational displacement in Y, m",
+          "amplitude": 0.9323137613706146
+        },
+        {
+          "state": "BD_1 finite element node 19 (number of elements = 1; element order = 20) translational displacement in Y, m",
+          "amplitude": 0.775109039855
+        },
+        {
+          "state": "BD_1 finite element node 18 (number of elements = 1; element order = 20) translational displacement in Y, m",
+          "amplitude": 0.5397204739751049
+        },
+        {
+          "state": "BD_1 finite element node 17 (number of elements = 1; element order = 20) translational displacement in Y, m",
+          "amplitude": 0.2595522768978305
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in X, m",
+          "amplitude": 0.25522530397314863
+        }
+      ]
+    },
+    {
+      "hz": 4.889913676715484,
+      "damped_hz": 4.889913676715484,
+      "damping": -4.6869924913029254e-14,
+      "dominant": [
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in X, m",
+          "amplitude": 1.0
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) translational displacement in X, m",
+          "amplitude": 0.9030631241012943
+        },
+        {
+          "state": "BD_1 finite element node 19 (number of elements = 1; element order = 20) translational displacement in X, m",
+          "amplitude": 0.6728451992473274
+        },
+        {
+          "state": "BD_1 finite element node 18 (number of elements = 1; element order = 20) translational displacement in X, m",
+          "amplitude": 0.34028698950140673
+        },
+        {
+          "state": "BD_1 finite element node 16 (number of elements = 1; element order = 20) translational displacement in X, m",
+          "amplitude": 0.19657667876452517
+        },
+        {
+          "state": "BD_1 finite element node 15 (number of elements = 1; element order = 20) translational displacement in X, m",
+          "amplitude": 0.1898276974791249
+        }
+      ]
+    },
+    {
+      "hz": 6.81988725902097,
+      "damped_hz": 6.81988725902097,
+      "damping": -1.8607303835628778e-14,
+      "dominant": [
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in X, m",
+          "amplitude": 1.0
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) translational displacement in X, m",
+          "amplitude": 0.874435108806654
+        },
+        {
+          "state": "BD_1 finite element node 19 (number of elements = 1; element order = 20) translational displacement in X, m",
+          "amplitude": 0.5741309110475971
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in Y, m",
+          "amplitude": 0.4398495758978147
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) translational displacement in Y, m",
+          "amplitude": 0.396831589575647
+        },
+        {
+          "state": "BD_1 finite element node 19 (number of elements = 1; element order = 20) translational displacement in Y, m",
+          "amplitude": 0.29796784748057964
+        }
+      ]
+    },
+    {
+      "hz": 7.2498314305598415,
+      "damped_hz": 7.2498314305598415,
+      "damping": -1.2467934766151981e-14,
+      "dominant": [
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in Y, m",
+          "amplitude": 1.0
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) translational displacement in Y, m",
+          "amplitude": 0.9064498405318614
+        },
+        {
+          "state": "BD_1 finite element node 19 (number of elements = 1; element order = 20) translational displacement in Y, m",
+          "amplitude": 0.6885177611067784
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in X, m",
+          "amplitude": 0.4112558088290128
+        },
+        {
+          "state": "BD_1 finite element node 18 (number of elements = 1; element order = 20) translational displacement in Y, m",
+          "amplitude": 0.36968939544822665
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) translational displacement in X, m",
+          "amplitude": 0.3591537607906478
+        }
+      ]
+    },
+    {
+      "hz": 7.892768220676098,
+      "damped_hz": 7.892768220676098,
+      "damping": 5.067357104776121e-15,
+      "dominant": [
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in X, m",
+          "amplitude": 1.0
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) translational displacement in X, m",
+          "amplitude": 0.8750440997478516
+        },
+        {
+          "state": "BD_1 finite element node 18 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.6495845635432841
+        },
+        {
+          "state": "BD_1 finite element node 19 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.6484613011932149
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.6429665150600737
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.6406448909547091
+        }
+      ]
+    },
+    {
+      "hz": 9.101097433262085,
+      "damped_hz": 9.101097433262085,
+      "damping": -4.2970283629292226e-15,
+      "dominant": [
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in X, m",
+          "amplitude": 1.0
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) translational displacement in X, m",
+          "amplitude": 0.8476721443975803
+        },
+        {
+          "state": "BD_1 finite element node 19 (number of elements = 1; element order = 20) translational displacement in X, m",
+          "amplitude": 0.4744730153688712
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.45200961284925184
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.4492539747603449
+        },
+        {
+          "state": "BD_1 finite element node 19 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.4261891652591509
+        }
+      ]
+    },
+    {
+      "hz": 10.449303267054905,
+      "damped_hz": 10.449303267054905,
+      "damping": 2.8446386765826055e-14,
+      "dominant": [
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in Y, m",
+          "amplitude": 1.0
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) translational displacement in Y, m",
+          "amplitude": 0.8818162900137406
+        },
+        {
+          "state": "BD_1 finite element node 19 (number of elements = 1; element order = 20) translational displacement in Y, m",
+          "amplitude": 0.608499622683252
+        },
+        {
+          "state": "BD_1 finite element node 16 (number of elements = 1; element order = 20) translational displacement in Y, m",
+          "amplitude": 0.2690197479080084
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in X, m",
+          "amplitude": 0.2619762014551325
+        },
+        {
+          "state": "BD_1 finite element node 18 (number of elements = 1; element order = 20) translational displacement in Y, m",
+          "amplitude": 0.2227126117664364
+        }
+      ]
+    },
+    {
+      "hz": 10.92371830834087,
+      "damped_hz": 10.92371830834087,
+      "damping": -1.380398745585861e-14,
+      "dominant": [
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in X, m",
+          "amplitude": 1.0
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) translational displacement in X, m",
+          "amplitude": 0.8396209136054992
+        },
+        {
+          "state": "BD_1 finite element node 19 (number of elements = 1; element order = 20) translational displacement in X, m",
+          "amplitude": 0.44805625392496107
+        },
+        {
+          "state": "BD_1 finite element node 18 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.2725810068145913
+        },
+        {
+          "state": "BD_1 finite element node 19 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.25343943008890674
+        },
+        {
+          "state": "BD_1 finite element node 17 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.2529908412870742
+        }
+      ]
+    },
+    {
+      "hz": 12.172880966149203,
+      "damped_hz": 12.172880966149203,
+      "damping": -1.5552175974259389e-16,
+      "dominant": [
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 1.0
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.9969148593369676
+        },
+        {
+          "state": "BD_1 finite element node 19 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.9624285840881909
+        },
+        {
+          "state": "BD_1 finite element node 18 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.8694279172552574
+        },
+        {
+          "state": "BD_1 finite element node 17 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.7103075507903601
+        },
+        {
+          "state": "BD_1 finite element node 16 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.4979206115066321
+        }
+      ]
+    },
+    {
+      "hz": 13.332040911807345,
+      "damped_hz": 13.332040911807345,
+      "damping": 4.704272119093581e-15,
+      "dominant": [
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in X, m",
+          "amplitude": 1.0
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) translational displacement in X, m",
+          "amplitude": 0.8112178956529948
+        },
+        {
+          "state": "BD_1 finite element node 19 (number of elements = 1; element order = 20) translational displacement in X, m",
+          "amplitude": 0.35794862201820127
+        },
+        {
+          "state": "BD_1 finite element node 17 (number of elements = 1; element order = 20) translational displacement in X, m",
+          "amplitude": 0.2679184118529889
+        },
+        {
+          "state": "BD_1 finite element node 15 (number of elements = 1; element order = 20) translational displacement in X, m",
+          "amplitude": 0.1709948538907488
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.16860747522958636
+        }
+      ]
+    },
+    {
+      "hz": 14.264028778800936,
+      "damped_hz": 14.264028778800936,
+      "damping": -1.1934181539170141e-14,
+      "dominant": [
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in Y, m",
+          "amplitude": 1.0
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) translational displacement in Y, m",
+          "amplitude": 0.8566966313663229
+        },
+        {
+          "state": "BD_1 finite element node 19 (number of elements = 1; element order = 20) translational displacement in Y, m",
+          "amplitude": 0.528401788179921
+        },
+        {
+          "state": "BD_1 finite element node 17 (number of elements = 1; element order = 20) translational displacement in Y, m",
+          "amplitude": 0.24905542960072816
+        },
+        {
+          "state": "BD_1 finite element node 16 (number of elements = 1; element order = 20) translational displacement in Y, m",
+          "amplitude": 0.22648650483422214
+        },
+        {
+          "state": "BD_1 finite element node 14 (number of elements = 1; element order = 20) translational displacement in Y, m",
+          "amplitude": 0.1671580768407264
+        }
+      ]
+    },
+    {
+      "hz": 15.794329991223945,
+      "damped_hz": 15.794329991223945,
+      "damping": 6.409165135460019e-15,
+      "dominant": [
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in X, m",
+          "amplitude": 1.0
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) translational displacement in X, m",
+          "amplitude": 0.7988215593796093
+        },
+        {
+          "state": "BD_1 finite element node 19 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.39529491374547526
+        },
+        {
+          "state": "BD_1 finite element node 18 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.3948631638382579
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.36981943095906444
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.3582116680797336
+        }
+      ]
+    },
+    {
+      "hz": 15.979491127613699,
+      "damped_hz": 15.979491127613699,
+      "damping": -5.065208657498944e-15,
+      "dominant": [
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 1.0
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.9902822342712148
+        },
+        {
+          "state": "BD_1 finite element node 19 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.9320427035128198
+        },
+        {
+          "state": "BD_1 finite element node 18 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.7798261365677364
+        },
+        {
+          "state": "BD_1 finite element node 17 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.5471475237036457
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in X, m",
+          "amplitude": 0.4116535216267252
+        }
+      ]
+    },
+    {
+      "hz": 18.110646327236612,
+      "damped_hz": 18.110646327236612,
+      "damping": -4.9275908003127975e-15,
+      "dominant": [
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in X, m",
+          "amplitude": 1.0
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) translational displacement in X, m",
+          "amplitude": 0.7889779411315705
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in Y, m",
+          "amplitude": 0.3606386827785672
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) translational displacement in Y, m",
+          "amplitude": 0.3010817225691249
+        },
+        {
+          "state": "BD_1 finite element node 18 (number of elements = 1; element order = 20) translational displacement in X, m",
+          "amplitude": 0.2734783826434435
+        },
+        {
+          "state": "BD_1 finite element node 16 (number of elements = 1; element order = 20) translational displacement in X, m",
+          "amplitude": 0.2260868515146721
+        }
+      ]
+    },
+    {
+      "hz": 18.414305322367916,
+      "damped_hz": 18.414305322367916,
+      "damping": -4.1967387471608745e-15,
+      "dominant": [
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in Y, m",
+          "amplitude": 1.0
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) translational displacement in Y, m",
+          "amplitude": 0.8346451584669118
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in X, m",
+          "amplitude": 0.49652741087410157
+        },
+        {
+          "state": "BD_1 finite element node 19 (number of elements = 1; element order = 20) translational displacement in Y, m",
+          "amplitude": 0.4553812388831021
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) translational displacement in X, m",
+          "amplitude": 0.39095264597893387
+        },
+        {
+          "state": "BD_1 finite element node 17 (number of elements = 1; element order = 20) translational displacement in Y, m",
+          "amplitude": 0.30200904032474024
+        }
+      ]
+    },
+    {
+      "hz": 19.77267139093021,
+      "damped_hz": 19.77267139093021,
+      "damping": 1.3726385978465584e-15,
+      "dominant": [
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 1.0
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.9885084199529606
+        },
+        {
+          "state": "BD_1 finite element node 19 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.9219029378692866
+        },
+        {
+          "state": "BD_1 finite element node 18 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.7216904747960365
+        },
+        {
+          "state": "BD_1 finite element node 17 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.3915530774785152
+        },
+        {
+          "state": "BD_1 finite element node 15 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.25924736624266465
+        }
+      ]
+    },
+    {
+      "hz": 20.927417309318884,
+      "damped_hz": 20.927417309318884,
+      "damping": -4.85913176451512e-16,
+      "dominant": [
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in X, m",
+          "amplitude": 1.0
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) translational displacement in X, m",
+          "amplitude": 0.765289438826009
+        },
+        {
+          "state": "BD_1 finite element node 18 (number of elements = 1; element order = 20) translational displacement in X, m",
+          "amplitude": 0.3143608092716724
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.21251919075781864
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.2048738212517013
+        },
+        {
+          "state": "BD_1 finite element node 16 (number of elements = 1; element order = 20) translational displacement in X, m",
+          "amplitude": 0.20237750550239259
+        }
+      ]
+    },
+    {
+      "hz": 21.874139716129296,
+      "damped_hz": 21.874139716129296,
+      "damping": -2.8124075984156927e-14,
+      "dominant": [
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 1.0
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 0.9904811548494282
+        },
+        {
+          "state": "BD_1 finite element node 19 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 0.9689046240713322
+        },
+        {
+          "state": "BD_1 finite element node 17 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 0.947607081682227
+        },
+        {
+          "state": "BD_1 finite element node 18 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 0.9469958987865353
+        },
+        {
+          "state": "BD_1 finite element node 16 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 0.9362281028950972
+        }
+      ]
+    },
+    {
+      "hz": 22.858931316683837,
+      "damped_hz": 22.858931316683837,
+      "damping": 3.847554307396818e-15,
+      "dominant": [
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in Y, m",
+          "amplitude": 1.0
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) translational displacement in Y, m",
+          "amplitude": 0.8133170888224021
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in X, m",
+          "amplitude": 0.4446498305114085
+        },
+        {
+          "state": "BD_1 finite element node 19 (number of elements = 1; element order = 20) translational displacement in Y, m",
+          "amplitude": 0.3829675902453953
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) translational displacement in X, m",
+          "amplitude": 0.31925458460770684
+        },
+        {
+          "state": "BD_1 finite element node 17 (number of elements = 1; element order = 20) translational displacement in Y, m",
+          "amplitude": 0.3049013264605309
+        }
+      ]
+    },
+    {
+      "hz": 23.509811238772123,
+      "damped_hz": 23.509811238772123,
+      "damping": 3.0785142431160377e-15,
+      "dominant": [
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in X, m",
+          "amplitude": 1.0
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) translational displacement in X, m",
+          "amplitude": 0.7130149044512276
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.5576735070809331
+        },
+        {
+          "state": "BD_1 finite element node 19 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.5527085247024868
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.4825681715757071
+        },
+        {
+          "state": "BD_1 finite element node 18 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.4712755368544454
+        }
+      ]
+    },
+    {
+      "hz": 23.746583186319956,
+      "damped_hz": 23.746583186319956,
+      "damping": -1.561333079925391e-15,
+      "dominant": [
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 1.0
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.9313405013803171
+        },
+        {
+          "state": "BD_1 finite element node 19 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.81964983374527
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in X, m",
+          "amplitude": 0.6575803090440416
+        },
+        {
+          "state": "BD_1 finite element node 18 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.5197914301327916
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) translational displacement in X, m",
+          "amplitude": 0.44516185095817956
+        }
+      ]
+    },
+    {
+      "hz": 27.286182333480692,
+      "damped_hz": 27.286182333480692,
+      "damping": -3.8090123410838805e-16,
+      "dominant": [
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in Y, m",
+          "amplitude": 1.0
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) translational displacement in Y, m",
+          "amplitude": 0.7911189217436336
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.5412904046239816
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.5154352655418577
+        },
+        {
+          "state": "BD_1 finite element node 19 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.4416774079704429
+        },
+        {
+          "state": "BD_1 finite element node 19 (number of elements = 1; element order = 20) translational displacement in Y, m",
+          "amplitude": 0.317071265461446
+        }
+      ]
+    },
+    {
+      "hz": 27.709339506763296,
+      "damped_hz": 27.709339506763296,
+      "damping": 2.447423554245271e-15,
+      "dominant": [
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 1.0
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.9682437215724644
+        },
+        {
+          "state": "BD_1 finite element node 19 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.873585127798595
+        },
+        {
+          "state": "BD_1 finite element node 18 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.541831593528614
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in Y, m",
+          "amplitude": 0.49393067863365553
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) translational displacement in Y, m",
+          "amplitude": 0.3891760253567993
+        }
+      ]
+    },
+    {
+      "hz": 28.705867366540975,
+      "damped_hz": 28.705867366540975,
+      "damping": -1.4637291073594354e-15,
+      "dominant": [
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in X, m",
+          "amplitude": 1.0
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) translational displacement in X, m",
+          "amplitude": 0.6589729057221118
+        },
+        {
+          "state": "BD_1 finite element node 18 (number of elements = 1; element order = 20) translational displacement in X, m",
+          "amplitude": 0.3174668045710235
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.2626916885007498
+        },
+        {
+          "state": "BD_1 finite element node 17 (number of elements = 1; element order = 20) translational displacement in X, m",
+          "amplitude": 0.24689544296953767
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.22296973224405697
+        }
+      ]
+    },
+    {
+      "hz": 31.366528369525724,
+      "damped_hz": 31.366528369525724,
+      "damping": -1.8612483394295797e-15,
+      "dominant": [
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 1.0
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.9869230818813183
+        },
+        {
+          "state": "BD_1 finite element node 19 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.7937323943756336
+        },
+        {
+          "state": "BD_1 finite element node 18 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.4194886265963604
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in Y, m",
+          "amplitude": 0.36037714305718577
+        },
+        {
+          "state": "BD_1 finite element node 16 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.34980485848648846
+        }
+      ]
+    },
+    {
+      "hz": 32.123174910199424,
+      "damped_hz": 32.123174910199424,
+      "damping": 7.128807566101807e-16,
+      "dominant": [
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 1.0
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in Y, m",
+          "amplitude": 0.9430048676263281
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.9417792672137099
+        },
+        {
+          "state": "BD_1 finite element node 19 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.9098285246141465
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) translational displacement in Y, m",
+          "amplitude": 0.7226269582545891
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in X, m",
+          "amplitude": 0.7011397134860607
+        }
+      ]
+    },
+    {
+      "hz": 32.61562001971022,
+      "damped_hz": 32.61562001971022,
+      "damping": -1.0661782440917657e-15,
+      "dominant": [
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in X, m",
+          "amplitude": 1.0
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) translational displacement in X, m",
+          "amplitude": 0.6970866612273223
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in Y, m",
+          "amplitude": 0.4124657508246875
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) translational displacement in Y, m",
+          "amplitude": 0.31688246111572305
+        },
+        {
+          "state": "BD_1 finite element node 19 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.29103032287693703
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.26066391201097994
+        }
+      ]
+    },
+    {
+      "hz": 35.652832647325276,
+      "damped_hz": 35.652832647325276,
+      "damping": 5.550774198036437e-16,
+      "dominant": [
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 1.0
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.9551395981214494
+        },
+        {
+          "state": "BD_1 finite element node 19 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.7358430225648932
+        },
+        {
+          "state": "BD_1 finite element node 16 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.3096048164869937
+        },
+        {
+          "state": "BD_1 finite element node 18 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.2884409573838074
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in X, m",
+          "amplitude": 0.24811665710733335
+        }
+      ]
+    },
+    {
+      "hz": 37.558726231490965,
+      "damped_hz": 37.558726231490965,
+      "damping": 7.979472081232987e-16,
+      "dominant": [
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in Y, m",
+          "amplitude": 1.0
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) translational displacement in Y, m",
+          "amplitude": 0.741165775585393
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.5328709933959652
+        },
+        {
+          "state": "BD_1 finite element node 19 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.44426026584550965
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in X, m",
+          "amplitude": 0.4230014666116858
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.3986197671607874
+        }
+      ]
+    },
+    {
+      "hz": 39.46340840069937,
+      "damped_hz": 39.46340840069937,
+      "damping": 5.753801465829485e-17,
+      "dominant": [
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 1.0
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in X, m",
+          "amplitude": 0.8908991898524947
+        },
+        {
+          "state": "BD_1 finite element node 19 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.8658029617922738
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.7696572724356877
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) translational displacement in X, m",
+          "amplitude": 0.6188325412330299
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in Y, m",
+          "amplitude": 0.3865058235475208
+        }
+      ]
+    },
+    {
+      "hz": 41.46812840939276,
+      "damped_hz": 41.46812840939276,
+      "damping": 2.242373929785794e-15,
+      "dominant": [
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in X, m",
+          "amplitude": 1.0
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) translational displacement in X, m",
+          "amplitude": 0.670269931415046
+        },
+        {
+          "state": "BD_1 finite element node 19 (number of elements = 1; element order = 20) translational displacement in X, m",
+          "amplitude": 0.3996039480887261
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.3151337493967737
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.30446195115400754
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.2501578273363576
+        }
+      ]
+    },
+    {
+      "hz": 42.74768778839214,
+      "damped_hz": 42.74768778839214,
+      "damping": -3.816045360631501e-15,
+      "dominant": [
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in Y, m",
+          "amplitude": 1.0
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in X, m",
+          "amplitude": 0.7934920904562965
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) translational displacement in Y, m",
+          "amplitude": 0.7360186966310611
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.5956148119376005
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.5563941962187574
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) translational displacement in X, m",
+          "amplitude": 0.5182814246714784
+        }
+      ]
+    },
+    {
+      "hz": 45.16978598099965,
+      "damped_hz": 45.16978598099965,
+      "damping": -9.235880725538887e-16,
+      "dominant": [
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 1.0
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in X, m",
+          "amplitude": 0.9717525557244573
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.9396089577750998
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) translational displacement in X, m",
+          "amplitude": 0.6108557497244764
+        },
+        {
+          "state": "BD_1 finite element node 19 (number of elements = 1; element order = 20) translational displacement in X, m",
+          "amplitude": 0.5073607284388667
+        },
+        {
+          "state": "BD_1 finite element node 19 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.4447856462634991
+        }
+      ]
+    },
+    {
+      "hz": 47.409790833828055,
+      "damped_hz": 47.409790833828055,
+      "damping": 2.682619519896185e-15,
+      "dominant": [
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in Y, m",
+          "amplitude": 1.0
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.8953592105393248
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.7872378290283013
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) translational displacement in Y, m",
+          "amplitude": 0.7352125915452158
+        },
+        {
+          "state": "BD_1 finite element node 19 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.4385160114144025
+        },
+        {
+          "state": "BD_1 finite element node 17 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.3543168022256136
+        }
+      ]
+    },
+    {
+      "hz": 48.62460586762638,
+      "damped_hz": 48.62460586762638,
+      "damping": -7.724331727108205e-17,
+      "dominant": [
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 1.0
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in X, m",
+          "amplitude": 0.8201117781974282
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.720964606235896
+        },
+        {
+          "state": "BD_1 finite element node 19 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.6600870091058331
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) translational displacement in X, m",
+          "amplitude": 0.4453040313658395
+        },
+        {
+          "state": "BD_1 finite element node 17 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.41472011470308373
+        }
+      ]
+    },
+    {
+      "hz": 51.753473853156045,
+      "damped_hz": 51.753473853156045,
+      "damping": 1.1943350547575613e-16,
+      "dominant": [
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 1.0
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.9011584406099137
+        },
+        {
+          "state": "BD_1 finite element node 19 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.5158257559448063
+        },
+        {
+          "state": "BD_1 finite element node 17 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.36130295366865084
+        },
+        {
+          "state": "BD_1 finite element node 16 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.2135343656104029
+        },
+        {
+          "state": "BD_1 finite element node 19 (number of elements = 1; element order = 20) translational displacement in X, m",
+          "amplitude": 0.18027626912525796
+        }
+      ]
+    },
+    {
+      "hz": 52.29639768796605,
+      "damped_hz": 52.29639768796605,
+      "damping": 2.1063250116244087e-15,
+      "dominant": [
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 1.0
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 0.9928302953561904
+        },
+        {
+          "state": "BD_1 finite element node 19 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 0.9694734791115687
+        },
+        {
+          "state": "BD_1 finite element node 18 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 0.9454265613449412
+        },
+        {
+          "state": "BD_1 finite element node 17 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 0.8868046610236495
+        },
+        {
+          "state": "BD_1 finite element node 16 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 0.7967415055698914
+        }
+      ]
+    },
+    {
+      "hz": 59.096943312473506,
+      "damped_hz": 59.096943312473506,
+      "damping": -1.0716015771363604e-15,
+      "dominant": [
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in Y, m",
+          "amplitude": 1.0
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.6753011869950665
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) translational displacement in Y, m",
+          "amplitude": 0.6598532311646194
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.6503616748284007
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in X, m",
+          "amplitude": 0.4908407841809536
+        },
+        {
+          "state": "BD_1 finite element node 19 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.3942479472456087
+        }
+      ]
+    },
+    {
+      "hz": 60.76337931203105,
+      "damped_hz": 60.76337931203105,
+      "damping": -6.432407731115391e-16,
+      "dominant": [
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in Y, m",
+          "amplitude": 1.0
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) translational displacement in Y, m",
+          "amplitude": 0.6510900585267032
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in X, rad",
+          "amplitude": 0.39287932951580107
+        },
+        {
+          "state": "BD_1 finite element node 18 (number of elements = 1; element order = 20) translational displacement in Y, m",
+          "amplitude": 0.31051414281731154
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) rotational displacement in X, rad",
+          "amplitude": 0.28645452410257427
+        },
+        {
+          "state": "BD_1 finite element node 17 (number of elements = 1; element order = 20) translational displacement in Y, m",
+          "amplitude": 0.23557409042705119
+        }
+      ]
+    },
+    {
+      "hz": 64.76852472039707,
+      "damped_hz": 64.76852472039707,
+      "damping": 2.6750417475486095e-15,
+      "dominant": [
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 1.0
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.6188924572738511
+        },
+        {
+          "state": "BD_1 finite element node 19 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.3775789417921315
+        },
+        {
+          "state": "BD_1 finite element node 18 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.28307352533600105
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in X, m",
+          "amplitude": 0.19019090018402668
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in X, rad",
+          "amplitude": 0.1724531377967863
+        }
+      ]
+    },
+    {
+      "hz": 65.23553913249157,
+      "damped_hz": 65.23553913249157,
+      "damping": -3.2891469498199847e-15,
+      "dominant": [
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 1.0
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.6515036669683479
+        },
+        {
+          "state": "BD_1 finite element node 19 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.3836527206606465
+        },
+        {
+          "state": "BD_1 finite element node 18 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.30773335144757824
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in Y, m",
+          "amplitude": 0.15609056465171228
+        },
+        {
+          "state": "BD_1 finite element node 19 (number of elements = 1; element order = 20) translational displacement in X, m",
+          "amplitude": 0.11880277268329124
+        }
+      ]
+    },
+    {
+      "hz": 75.50826561366543,
+      "damped_hz": 75.50826561366543,
+      "damping": -3.107955689051114e-20,
+      "dominant": [
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 1.0
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 0.9981942676777676
+        },
+        {
+          "state": "BD_1 finite element node 19 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 0.9743535699987995
+        },
+        {
+          "state": "BD_1 finite element node 18 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 0.9077932732429123
+        },
+        {
+          "state": "BD_1 finite element node 17 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 0.787268751901383
+        },
+        {
+          "state": "BD_1 finite element node 16 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 0.6188356497911367
+        }
+      ]
+    },
+    {
+      "hz": 82.8344930760132,
+      "damped_hz": 82.8344930760132,
+      "damping": 6.252230217143848e-16,
+      "dominant": [
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in X, m",
+          "amplitude": 1.0
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.7740259182544855
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.3410620683934515
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.23717525295645583
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.21295369478311674
+        },
+        {
+          "state": "BD_1 finite element node 18 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.18343592293130945
+        }
+      ]
+    },
+    {
+      "hz": 88.80967103678962,
+      "damped_hz": 88.80967103678962,
+      "damping": -1.422180252173672e-15,
+      "dominant": [
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in X, m",
+          "amplitude": 1.0
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.999575447398329
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.36952094164343324
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.3067548486336969
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.2325912482439742
+        },
+        {
+          "state": "BD_1 finite element node 18 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.1411309523296729
+        }
+      ]
+    },
+    {
+      "hz": 90.24336387793139,
+      "damped_hz": 90.24336387793139,
+      "damping": 7.763512874821162e-16,
+      "dominant": [
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 1.0
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in X, m",
+          "amplitude": 0.7758586275705283
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.44295514874779623
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.3088640183757766
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.18155861623533182
+        },
+        {
+          "state": "BD_1 finite element node 18 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.13828487629232844
+        }
+      ]
+    },
+    {
+      "hz": 98.32995632082888,
+      "damped_hz": 98.32995632082888,
+      "damping": 1.0120620990476906e-15,
+      "dominant": [
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in Y, m",
+          "amplitude": 1.0
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) translational displacement in Y, m",
+          "amplitude": 0.5731832338676436
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) rotational displacement in X, rad",
+          "amplitude": 0.48643331335652495
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.45995903127978244
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in X, rad",
+          "amplitude": 0.35368569405277256
+        },
+        {
+          "state": "BD_1 finite element node 19 (number of elements = 1; element order = 20) translational displacement in Y, m",
+          "amplitude": 0.3320674532388296
+        }
+      ]
+    },
+    {
+      "hz": 98.92798301900334,
+      "damped_hz": 98.92798301900334,
+      "damping": -7.315957177788958e-16,
+      "dominant": [
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 1.0
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 0.9956944864242474
+        },
+        {
+          "state": "BD_1 finite element node 19 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 0.9606401976714283
+        },
+        {
+          "state": "BD_1 finite element node 18 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 0.8512611716100085
+        },
+        {
+          "state": "BD_1 finite element node 17 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 0.6520347220651852
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in Y, m",
+          "amplitude": 0.4171862460814875
+        }
+      ]
+    },
+    {
+      "hz": 108.70455461931824,
+      "damped_hz": 108.70455461931824,
+      "damping": 6.762012217030411e-17,
+      "dominant": [
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in Y, m",
+          "amplitude": 1.0
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) translational displacement in Y, m",
+          "amplitude": 0.5313803976416953
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.456817465037041
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) rotational displacement in X, rad",
+          "amplitude": 0.4410391546602181
+        },
+        {
+          "state": "BD_1 finite element node 19 (number of elements = 1; element order = 20) translational displacement in Y, m",
+          "amplitude": 0.35603298651431636
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.290952887130974
+        }
+      ]
+    },
+    {
+      "hz": 111.45248993357563,
+      "damped_hz": 111.45248993357563,
+      "damping": 1.1156504298028653e-15,
+      "dominant": [
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 1.0
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in X, m",
+          "amplitude": 0.9160184683035398
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.5868642982987973
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.36939513043399363
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.11782691122231541
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in X, rad",
+          "amplitude": 0.11728782114416285
+        }
+      ]
+    },
+    {
+      "hz": 116.3890969280905,
+      "damped_hz": 116.3890969280905,
+      "damping": 1.2934738639274736e-16,
+      "dominant": [
+        {
+          "state": "BD_1 finite element node 9 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 1.0
+        },
+        {
+          "state": "BD_1 finite element node 8 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 0.9739525594231487
+        },
+        {
+          "state": "BD_1 finite element node 9 (number of elements = 1; element order = 20) rotational displacement in X, rad",
+          "amplitude": 0.9160561354997662
+        },
+        {
+          "state": "BD_1 finite element node 10 (number of elements = 1; element order = 20) rotational displacement in X, rad",
+          "amplitude": 0.8632401062322094
+        },
+        {
+          "state": "BD_1 finite element node 10 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 0.7139310327267471
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 0.6874012783518738
+        }
+      ]
+    },
+    {
+      "hz": 120.47751452064243,
+      "damped_hz": 120.47751452064243,
+      "damping": 8.823323238095968e-16,
+      "dominant": [
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 1.0
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 0.9970474328853561
+        },
+        {
+          "state": "BD_1 finite element node 19 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 0.935251506397014
+        },
+        {
+          "state": "BD_1 finite element node 18 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 0.7692593710735828
+        },
+        {
+          "state": "BD_1 finite element node 17 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 0.5023047886997986
+        },
+        {
+          "state": "BD_1 finite element node 14 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 0.23299076943460292
+        }
+      ]
+    },
+    {
+      "hz": 139.62381045843918,
+      "damped_hz": 139.62381045843918,
+      "damping": -4.0572745178999156e-16,
+      "dominant": [
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in X, m",
+          "amplitude": 1.0
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.4909092007460304
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.31992799716653775
+        },
+        {
+          "state": "BD_1 finite element node 19 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.1662362313905701
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.16525801413524321
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 0.15301980896824574
+        }
+      ]
+    },
+    {
+      "hz": 140.4110142599829,
+      "damped_hz": 140.4110142599829,
+      "damping": 8.326247129810828e-16,
+      "dominant": [
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 1.0
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 0.9996558656131695
+        },
+        {
+          "state": "BD_1 finite element node 19 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 0.9215285429750698
+        },
+        {
+          "state": "BD_1 finite element node 18 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 0.6966269883155386
+        },
+        {
+          "state": "BD_1 finite element node 17 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 0.36188867814798314
+        },
+        {
+          "state": "BD_1 finite element node 14 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 0.25957297877184954
+        }
+      ]
+    },
+    {
+      "hz": 146.63770676429766,
+      "damped_hz": 146.63770676429766,
+      "damping": 4.51511061377647e-16,
+      "dominant": [
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 1.0
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 0.987973381893464
+        },
+        {
+          "state": "BD_1 finite element node 19 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 0.9003605735815571
+        },
+        {
+          "state": "BD_1 finite element node 18 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 0.6657139707265773
+        },
+        {
+          "state": "BD_1 finite element node 11 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 0.37295645413549927
+        },
+        {
+          "state": "BD_1 finite element node 11 (number of elements = 1; element order = 20) rotational displacement in X, rad",
+          "amplitude": 0.358999883713456
+        }
+      ]
+    },
+    {
+      "hz": 148.3776403684106,
+      "damped_hz": 148.3776403684106,
+      "damping": 4.530322995338241e-16,
+      "dominant": [
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in X, m",
+          "amplitude": 1.0
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.5602095517650609
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.4465909217519052
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in Y, m",
+          "amplitude": 0.19869319752576753
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) translational displacement in X, m",
+          "amplitude": 0.14939088879035145
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 0.10989252893750873
+        }
+      ]
+    },
+    {
+      "hz": 158.2931222250083,
+      "damped_hz": 158.2931222250083,
+      "damping": -2.757343376760331e-16,
+      "dominant": [
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in Y, m",
+          "amplitude": 1.0
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) rotational displacement in X, rad",
+          "amplitude": 0.4875277127722903
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in X, m",
+          "amplitude": 0.4457958462991293
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in X, rad",
+          "amplitude": 0.4197459338462087
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 0.3432760686661077
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) translational displacement in Y, m",
+          "amplitude": 0.3117201353624084
+        }
+      ]
+    },
+    {
+      "hz": 161.5430297063074,
+      "damped_hz": 161.5430297063074,
+      "damping": -3.176236587848005e-16,
+      "dominant": [
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in Y, m",
+          "amplitude": 1.0
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) rotational displacement in X, rad",
+          "amplitude": 0.5068340812546661
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 0.5019035092574776
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in X, rad",
+          "amplitude": 0.4935132275111647
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in X, m",
+          "amplitude": 0.47051370917740454
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 0.4254350641287017
+        }
+      ]
+    },
+    {
+      "hz": 167.91587274816035,
+      "damped_hz": 167.91587274816035,
+      "damping": 3.366019843051589e-16,
+      "dominant": [
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in X, m",
+          "amplitude": 1.0
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.592368014684041
+        },
+        {
+          "state": "BD_1 finite element node 7 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.2650924498479939
+        },
+        {
+          "state": "BD_1 finite element node 6 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.24797317732128982
+        },
+        {
+          "state": "BD_1 finite element node 8 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.2256936161481711
+        },
+        {
+          "state": "BD_1 finite element node 5 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.20710235444615924
+        }
+      ]
+    },
+    {
+      "hz": 172.26530842506722,
+      "damped_hz": 172.26530842506722,
+      "damping": 1.7118221102119854e-16,
+      "dominant": [
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 1.0
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 0.976311507226413
+        },
+        {
+          "state": "BD_1 finite element node 19 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 0.8559476635202719
+        },
+        {
+          "state": "BD_1 finite element node 18 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 0.5483090454685515
+        },
+        {
+          "state": "BD_1 finite element node 15 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 0.29912007791271517
+        },
+        {
+          "state": "BD_1 finite element node 12 (number of elements = 1; element order = 20) rotational displacement in X, rad",
+          "amplitude": 0.2623473724213148
+        }
+      ]
+    },
+    {
+      "hz": 178.78988076731227,
+      "damped_hz": 178.78988076731227,
+      "damping": 4.0480640426019887e-16,
+      "dominant": [
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 1.0
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 0.9927499477409728
+        },
+        {
+          "state": "BD_1 finite element node 19 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 0.8514028314194624
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in Y, m",
+          "amplitude": 0.8138099987110385
+        },
+        {
+          "state": "BD_1 finite element node 18 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 0.525518823802053
+        },
+        {
+          "state": "BD_1 finite element node 12 (number of elements = 1; element order = 20) rotational displacement in X, rad",
+          "amplitude": 0.4311942118484303
+        }
+      ]
+    },
+    {
+      "hz": 193.978036680164,
+      "damped_hz": 193.978036680164,
+      "damping": -1.1386436148108361e-20,
+      "dominant": [
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 1.0
+        },
+        {
+          "state": "BD_1 finite element node 9 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.8437985475073018
+        },
+        {
+          "state": "BD_1 finite element node 8 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.7663854544857581
+        },
+        {
+          "state": "BD_1 finite element node 10 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.7097694650637042
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 0.6034663028459749
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 0.5320088303391928
+        }
+      ]
+    },
+    {
+      "hz": 194.32837077904176,
+      "damped_hz": 194.32837077904176,
+      "damping": -7.394205592996537e-16,
+      "dominant": [
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 1.0
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 0.9827761594659965
+        },
+        {
+          "state": "BD_1 finite element node 19 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 0.8315191169206941
+        },
+        {
+          "state": "BD_1 finite element node 18 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 0.44962341616284085
+        },
+        {
+          "state": "BD_1 finite element node 16 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 0.3209618423417892
+        },
+        {
+          "state": "BD_1 finite element node 15 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 0.23959973694084913
+        }
+      ]
+    },
+    {
+      "hz": 202.91922963679795,
+      "damped_hz": 202.91922963679795,
+      "damping": -8.916760699743665e-17,
+      "dominant": [
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 1.0
+        },
+        {
+          "state": "BD_1 finite element node 12 (number of elements = 1; element order = 20) rotational displacement in X, rad",
+          "amplitude": 0.3653208705190431
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in X, rad",
+          "amplitude": 0.29056487689591926
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 0.25545797987483626
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 0.23848139147156588
+        },
+        {
+          "state": "BD_1 finite element node 13 (number of elements = 1; element order = 20) rotational displacement in X, rad",
+          "amplitude": 0.20440804793842968
+        }
+      ]
+    },
+    {
+      "hz": 212.43861609641274,
+      "damped_hz": 212.43861609641274,
+      "damping": -6.64740857626801e-16,
+      "dominant": [
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 1.0
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.15890717180333686
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in X, m",
+          "amplitude": 0.12464130986266987
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in X, rad",
+          "amplitude": 0.10417860681232119
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.10229634317336071
+        },
+        {
+          "state": "BD_1 finite element node 19 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.07116753207204765
+        }
+      ]
+    },
+    {
+      "hz": 216.44982969809652,
+      "damped_hz": 216.44982969809652,
+      "damping": 3.1347602952238184e-16,
+      "dominant": [
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 1.0
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 0.7424600122926968
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 0.7400205091277151
+        },
+        {
+          "state": "BD_1 finite element node 19 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 0.5911042554823565
+        },
+        {
+          "state": "BD_1 finite element node 18 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 0.2615614692287069
+        },
+        {
+          "state": "BD_1 finite element node 16 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 0.2610394136050011
+        }
+      ]
+    },
+    {
+      "hz": 222.86758210466007,
+      "damped_hz": 222.86758210466007,
+      "damping": 3.2474569907406927e-16,
+      "dominant": [
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 1.0
+        },
+        {
+          "state": "BD_1 finite element node 10 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.6272117519501497
+        },
+        {
+          "state": "BD_1 finite element node 11 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.5744879669811043
+        },
+        {
+          "state": "BD_1 finite element node 9 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.4010813629906184
+        },
+        {
+          "state": "BD_1 finite element node 12 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.36976168013544486
+        },
+        {
+          "state": "BD_1 finite element node 7 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.23856532390903865
+        }
+      ]
+    },
+    {
+      "hz": 225.81718023234146,
+      "damped_hz": 225.81718023234146,
+      "damping": -1.3020471261334158e-16,
+      "dominant": [
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 1.0
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in X, rad",
+          "amplitude": 0.17845096711265182
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in Y, m",
+          "amplitude": 0.17180070638673123
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 0.1326375339882626
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 0.12903721763402082
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.12340051422758101
+        }
+      ]
+    },
+    {
+      "hz": 238.3577656720618,
+      "damped_hz": 238.3577656720618,
+      "damping": -2.535287188039368e-17,
+      "dominant": [
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 1.0
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.10539547924147183
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in X, rad",
+          "amplitude": 0.10232169371589964
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in X, m",
+          "amplitude": 0.09879992226099121
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.09623066864913327
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.04871547867037044
+        }
+      ]
+    },
+    {
+      "hz": 243.37665282387997,
+      "damped_hz": 243.37665282387997,
+      "damping": 1.8586234523669546e-17,
+      "dominant": [
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 1.0
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 0.9605827676755525
+        },
+        {
+          "state": "BD_1 finite element node 19 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 0.7408112186677225
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.5559806699656176
+        },
+        {
+          "state": "BD_1 finite element node 16 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 0.3123525010399826
+        },
+        {
+          "state": "BD_1 finite element node 17 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 0.2766940340860142
+        }
+      ]
+    },
+    {
+      "hz": 249.97477686710064,
+      "damped_hz": 249.97477686710064,
+      "damping": 2.186056761636699e-16,
+      "dominant": [
+        {
+          "state": "BD_1 finite element node 12 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 1.0
+        },
+        {
+          "state": "BD_1 finite element node 11 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.9796242491040998
+        },
+        {
+          "state": "BD_1 finite element node 13 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.6571542169071357
+        },
+        {
+          "state": "BD_1 finite element node 10 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.5120422781865219
+        },
+        {
+          "state": "BD_1 finite element node 8 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.47290538265522686
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.3661489012500027
+        }
+      ]
+    },
+    {
+      "hz": 255.57874223236536,
+      "damped_hz": 255.57874223236536,
+      "damping": 2.645194999321552e-16,
+      "dominant": [
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 1.0
+        },
+        {
+          "state": "BD_1 finite element node 13 (number of elements = 1; element order = 20) rotational displacement in X, rad",
+          "amplitude": 0.3941677878895906
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in X, rad",
+          "amplitude": 0.2437597080395406
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in Y, m",
+          "amplitude": 0.21037888448434075
+        },
+        {
+          "state": "BD_1 finite element node 8 (number of elements = 1; element order = 20) rotational displacement in X, rad",
+          "amplitude": 0.2032011748398066
+        },
+        {
+          "state": "BD_1 finite element node 12 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 0.1882164459314467
+        }
+      ]
+    },
+    {
+      "hz": 263.38650572644286,
+      "damped_hz": 263.38650572644286,
+      "damping": 6.069255639372143e-18,
+      "dominant": [
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 1.0
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 0.9616263331782012
+        },
+        {
+          "state": "BD_1 finite element node 19 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 0.6828457878759937
+        },
+        {
+          "state": "BD_1 finite element node 17 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 0.345258438129954
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.34071764659075704
+        },
+        {
+          "state": "BD_1 finite element node 13 (number of elements = 1; element order = 20) rotational displacement in X, rad",
+          "amplitude": 0.2534654742021696
+        }
+      ]
+    },
+    {
+      "hz": 274.28002077339767,
+      "damped_hz": 274.28002077339767,
+      "damping": 2.0336105127004725e-16,
+      "dominant": [
+        {
+          "state": "BD_1 finite element node 13 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 1.0
+        },
+        {
+          "state": "BD_1 finite element node 12 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.9955653493875203
+        },
+        {
+          "state": "BD_1 finite element node 14 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.6163325092063668
+        },
+        {
+          "state": "BD_1 finite element node 11 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.42281596687811385
+        },
+        {
+          "state": "BD_1 finite element node 9 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.3610953755317075
+        },
+        {
+          "state": "BD_1 finite element node 10 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.27215826788259245
+        }
+      ]
+    },
+    {
+      "hz": 282.1813564817611,
+      "damped_hz": 282.1813564817611,
+      "damping": 3.1388261373208276e-16,
+      "dominant": [
+        {
+          "state": "BD_1 finite element node 13 (number of elements = 1; element order = 20) rotational displacement in X, rad",
+          "amplitude": 1.0
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in Y, m",
+          "amplitude": 0.6924857852071802
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.6743242457461452
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 0.6641338522605661
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 0.6541454953917674
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in X, rad",
+          "amplitude": 0.4431475881832163
+        }
+      ]
+    },
+    {
+      "hz": 297.3809079311085,
+      "damped_hz": 297.3809079311085,
+      "damping": 3.388305559000076e-16,
+      "dominant": [
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in Y, m",
+          "amplitude": 1.0
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in X, rad",
+          "amplitude": 0.9380450005979359
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) rotational displacement in X, rad",
+          "amplitude": 0.3653469094631736
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.12158692634102976
+        },
+        {
+          "state": "BD_1 finite element node 19 (number of elements = 1; element order = 20) translational displacement in Y, m",
+          "amplitude": 0.055142261032124315
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) translational displacement in Y, m",
+          "amplitude": 0.053704954905093936
+        }
+      ]
+    },
+    {
+      "hz": 301.955595826047,
+      "damped_hz": 301.955595826047,
+      "damping": 2.661235740406149e-16,
+      "dominant": [
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in X, rad",
+          "amplitude": 1.0
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in Y, m",
+          "amplitude": 0.9152961337004818
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 0.45407243189555746
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 0.45233536348486536
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) rotational displacement in X, rad",
+          "amplitude": 0.32956778360908506
+        },
+        {
+          "state": "BD_1 finite element node 19 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 0.2834045539551297
+        }
+      ]
+    },
+    {
+      "hz": 303.49950845904493,
+      "damped_hz": 303.49950845904493,
+      "damping": 2.3846921241641905e-16,
+      "dominant": [
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in X, rad",
+          "amplitude": 1.0
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in Y, m",
+          "amplitude": 0.9014261080849295
+        },
+        {
+          "state": "BD_1 finite element node 13 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.4946428823500982
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 0.47295758223447687
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 0.4572715683037116
+        },
+        {
+          "state": "BD_1 finite element node 14 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.44901666945875807
+        }
+      ]
+    },
+    {
+      "hz": 315.174915913473,
+      "damped_hz": 315.174915913473,
+      "damping": -2.007048895300543e-18,
+      "dominant": [
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in X, rad",
+          "amplitude": 1.0
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in Y, m",
+          "amplitude": 0.8025277059389845
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.44641416593490196
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.4339970833576745
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 0.3985191229612998
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 0.35681711185913434
+        }
+      ]
+    },
+    {
+      "hz": 324.2968176433106,
+      "damped_hz": 324.2968176433106,
+      "damping": -1.1152333165821666e-16,
+      "dominant": [
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in X, rad",
+          "amplitude": 1.0
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in Y, m",
+          "amplitude": 0.9750680903319138
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 0.8867533382595943
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 0.7660371964368341
+        },
+        {
+          "state": "BD_1 finite element node 19 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 0.4941179075001741
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.36019270005768594
+        }
+      ]
+    },
+    {
+      "hz": 332.4596726853594,
+      "damped_hz": 332.4596726853594,
+      "damping": -4.0661674062357245e-17,
+      "dominant": [
+        {
+          "state": "BD_1 finite element node 14 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 1.0
+        },
+        {
+          "state": "BD_1 finite element node 15 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.6646563062823317
+        },
+        {
+          "state": "BD_1 finite element node 13 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.6181348105856921
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.511197388202331
+        },
+        {
+          "state": "BD_1 finite element node 11 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.41555318577947037
+        },
+        {
+          "state": "BD_1 finite element node 12 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.3074459876817195
+        }
+      ]
+    },
+    {
+      "hz": 341.92906802173525,
+      "damped_hz": 341.92906802173525,
+      "damping": -3.223096027967222e-16,
+      "dominant": [
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in X, rad",
+          "amplitude": 1.0
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in Y, m",
+          "amplitude": 0.7740471195062695
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.6131222883548327
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.46462802518248497
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 0.43699301618001013
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 0.39963186817261964
+        }
+      ]
+    },
+    {
+      "hz": 343.7474457402883,
+      "damped_hz": 343.7474457402883,
+      "damping": 1.0527392010841592e-16,
+      "dominant": [
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 1.0
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.8159446060122085
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in X, m",
+          "amplitude": 0.6717369469409391
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 0.31648660170544335
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in Y, m",
+          "amplitude": 0.2745430057034808
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in X, rad",
+          "amplitude": 0.2349114358738841
+        }
+      ]
+    },
+    {
+      "hz": 354.9151013693517,
+      "damped_hz": 354.9151013693517,
+      "damping": -1.3729358582666833e-16,
+      "dominant": [
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 1.0
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in X, m",
+          "amplitude": 0.4859913341580702
+        },
+        {
+          "state": "BD_1 finite element node 14 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.3991646638326459
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in X, rad",
+          "amplitude": 0.371449997404283
+        },
+        {
+          "state": "BD_1 finite element node 15 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.3449615944893501
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in Y, m",
+          "amplitude": 0.2350172214403437
+        }
+      ]
+    },
+    {
+      "hz": 370.0271653998124,
+      "damped_hz": 370.0271653998124,
+      "damping": 5.867835839024757e-16,
+      "dominant": [
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in X, rad",
+          "amplitude": 1.0
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in Y, m",
+          "amplitude": 0.9184716737182256
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) rotational displacement in X, rad",
+          "amplitude": 0.3081895762205713
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.13570625797804634
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) translational displacement in Y, m",
+          "amplitude": 0.11721178685283197
+        },
+        {
+          "state": "BD_1 finite element node 2 (number of elements = 1; element order = 20) translational displacement in Y, m",
+          "amplitude": 0.041942186509997724
+        }
+      ]
+    },
+    {
+      "hz": 373.482445915807,
+      "damped_hz": 373.482445915807,
+      "damping": -1.5139451654409361e-16,
+      "dominant": [
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in X, rad",
+          "amplitude": 1.0
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in Y, m",
+          "amplitude": 0.797969153830784
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.3101010800365423
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) rotational displacement in X, rad",
+          "amplitude": 0.22242181596121074
+        },
+        {
+          "state": "BD_1 finite element node 14 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.2059436406720929
+        },
+        {
+          "state": "BD_1 finite element node 15 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.19873885877950973
+        }
+      ]
+    },
+    {
+      "hz": 379.63038594973153,
+      "damped_hz": 379.63038594973153,
+      "damping": -2.2043527261285176e-16,
+      "dominant": [
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in X, rad",
+          "amplitude": 1.0
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in Y, m",
+          "amplitude": 0.8638118312538458
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 0.432822435202496
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 0.38059693345773415
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.32005090903840777
+        },
+        {
+          "state": "BD_1 finite element node 15 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.26188150056644494
+        }
+      ]
+    },
+    {
+      "hz": 381.7961659180793,
+      "damped_hz": 381.7961659180793,
+      "damping": -1.3328807213411181e-17,
+      "dominant": [
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 1.0
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 0.8178280620222592
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in X, rad",
+          "amplitude": 0.7594184741742677
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in Y, m",
+          "amplitude": 0.4644830050819468
+        },
+        {
+          "state": "BD_1 finite element node 19 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 0.44158555080668527
+        },
+        {
+          "state": "BD_1 finite element node 18 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 0.38073779486594556
+        }
+      ]
+    },
+    {
+      "hz": 403.16608005605457,
+      "damped_hz": 403.16608005605457,
+      "damping": -1.4024789567928844e-18,
+      "dominant": [
+        {
+          "state": "BD_1 finite element node 15 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 1.0
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in X, rad",
+          "amplitude": 0.6325250722378525
+        },
+        {
+          "state": "BD_1 finite element node 16 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.6042300422696218
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 0.522097622500593
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 0.4739322806855841
+        },
+        {
+          "state": "BD_1 finite element node 13 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.43694011630028795
+        }
+      ]
+    },
+    {
+      "hz": 409.78668484988884,
+      "damped_hz": 409.78668484988884,
+      "damping": -1.2832327812894385e-16,
+      "dominant": [
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in X, rad",
+          "amplitude": 1.0
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 0.8537667269365131
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 0.8377899724362717
+        },
+        {
+          "state": "BD_1 finite element node 15 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.3790865486758579
+        },
+        {
+          "state": "BD_1 finite element node 18 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 0.32258253707561135
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in Y, m",
+          "amplitude": 0.3215975578496935
+        }
+      ]
+    },
+    {
+      "hz": 423.17164876750826,
+      "damped_hz": 423.17164876750826,
+      "damping": 4.375977502118436e-17,
+      "dominant": [
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in X, rad",
+          "amplitude": 1.0
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in Y, m",
+          "amplitude": 0.5067056894955895
+        },
+        {
+          "state": "BD_1 finite element node 14 (number of elements = 1; element order = 20) rotational displacement in X, rad",
+          "amplitude": 0.2568919346545784
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.1950335666260934
+        },
+        {
+          "state": "BD_1 finite element node 15 (number of elements = 1; element order = 20) rotational displacement in X, rad",
+          "amplitude": 0.16801453504280048
+        },
+        {
+          "state": "BD_1 finite element node 16 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.15717461381944103
+        }
+      ]
+    },
+    {
+      "hz": 445.951692121433,
+      "damped_hz": 445.951692121433,
+      "damping": -1.6229400115812129e-16,
+      "dominant": [
+        {
+          "state": "BD_1 finite element node 16 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 1.0
+        },
+        {
+          "state": "BD_1 finite element node 15 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.816813083926727
+        },
+        {
+          "state": "BD_1 finite element node 17 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.41868021501331903
+        },
+        {
+          "state": "BD_1 finite element node 12 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.3452277955852583
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in X, rad",
+          "amplitude": 0.32548867476435556
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.29345348295144136
+        }
+      ]
+    },
+    {
+      "hz": 468.23124090499635,
+      "damped_hz": 468.23124090499635,
+      "damping": 1.9327703915139952e-16,
+      "dominant": [
+        {
+          "state": "BD_1 finite element node 16 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 1.0
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.8250724611529419
+        },
+        {
+          "state": "BD_1 finite element node 17 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.7710225416854729
+        },
+        {
+          "state": "BD_1 finite element node 15 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.7317663452505998
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in X, rad",
+          "amplitude": 0.6767951371286502
+        },
+        {
+          "state": "BD_1 finite element node 14 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.5702554065740237
+        }
+      ]
+    },
+    {
+      "hz": 474.6431435440155,
+      "damped_hz": 474.6431435440155,
+      "damping": 1.5248358631478033e-16,
+      "dominant": [
+        {
+          "state": "BD_1 finite element node 16 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 1.0
+        },
+        {
+          "state": "BD_1 finite element node 17 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.7960295339966796
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.747908542953809
+        },
+        {
+          "state": "BD_1 finite element node 15 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.6085695184912366
+        },
+        {
+          "state": "BD_1 finite element node 14 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.5820263995858512
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in X, rad",
+          "amplitude": 0.4735493706177843
+        }
+      ]
+    },
+    {
+      "hz": 493.86201140181817,
+      "damped_hz": 493.86201140181817,
+      "damping": 2.297148795119066e-17,
+      "dominant": [
+        {
+          "state": "BD_1 finite element node 16 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 1.0
+        },
+        {
+          "state": "BD_1 finite element node 17 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.7018203797089939
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 0.6784795230199749
+        },
+        {
+          "state": "BD_1 finite element node 15 (number of elements = 1; element order = 20) rotational displacement in X, rad",
+          "amplitude": 0.6232974945209615
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 0.6102991679929037
+        },
+        {
+          "state": "BD_1 finite element node 18 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.5000511193533933
+        }
+      ]
+    },
+    {
+      "hz": 499.13072089326243,
+      "damped_hz": 499.13072089326243,
+      "damping": 6.345345379840097e-17,
+      "dominant": [
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 1.0
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 0.8114089073220944
+        },
+        {
+          "state": "BD_1 finite element node 18 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 0.40567099512029003
+        },
+        {
+          "state": "BD_1 finite element node 15 (number of elements = 1; element order = 20) rotational displacement in X, rad",
+          "amplitude": 0.2806615374731165
+        },
+        {
+          "state": "BD_1 finite element node 17 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 0.2698494735179533
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.23892296156518725
+        }
+      ]
+    },
+    {
+      "hz": 504.1622791664805,
+      "damped_hz": 504.1622791664805,
+      "damping": -0.0,
+      "dominant": [
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 1.0
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 0.8481046860325665
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.8024056921522061
+        },
+        {
+          "state": "BD_1 finite element node 16 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.6614696289631161
+        },
+        {
+          "state": "BD_1 finite element node 15 (number of elements = 1; element order = 20) rotational displacement in X, rad",
+          "amplitude": 0.5934257366081999
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.5800598532465576
+        }
+      ]
+    },
+    {
+      "hz": 530.4891845259015,
+      "damped_hz": 530.4891845259015,
+      "damping": -3.939090979253493e-17,
+      "dominant": [
+        {
+          "state": "BD_1 finite element node 17 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 1.0
+        },
+        {
+          "state": "BD_1 finite element node 18 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.8981090658987099
+        },
+        {
+          "state": "BD_1 finite element node 16 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.8034997980385631
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.5314394995671656
+        },
+        {
+          "state": "BD_1 finite element node 19 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.4734525480766352
+        },
+        {
+          "state": "BD_1 finite element node 15 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.3647043809937771
+        }
+      ]
+    },
+    {
+      "hz": 557.0956247887945,
+      "damped_hz": 557.0956247887945,
+      "damping": 7.180819506164424e-17,
+      "dominant": [
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in X, rad",
+          "amplitude": 1.0
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.761507883501521
+        },
+        {
+          "state": "BD_1 finite element node 19 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.6411877060079852
+        },
+        {
+          "state": "BD_1 finite element node 16 (number of elements = 1; element order = 20) rotational displacement in X, rad",
+          "amplitude": 0.560748755753292
+        },
+        {
+          "state": "BD_1 finite element node 17 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.5446825842145634
+        },
+        {
+          "state": "BD_1 finite element node 18 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.5328891025653313
+        }
+      ]
+    },
+    {
+      "hz": 583.2113990830311,
+      "damped_hz": 583.2113990830311,
+      "damping": 1.2406756643827798e-16,
+      "dominant": [
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 1.0
+        },
+        {
+          "state": "BD_1 finite element node 19 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.9996180438981846
+        },
+        {
+          "state": "BD_1 finite element node 18 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.794322415567853
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.691510441811047
+        },
+        {
+          "state": "BD_1 finite element node 17 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.5443060234099256
+        },
+        {
+          "state": "BD_1 finite element node 17 (number of elements = 1; element order = 20) rotational displacement in X, rad",
+          "amplitude": 0.3317467530761963
+        }
+      ]
+    },
+    {
+      "hz": 588.7850668517324,
+      "damped_hz": 588.7850668517324,
+      "damping": -1.9985133157451092e-16,
+      "dominant": [
+        {
+          "state": "BD_1 finite element node 19 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 1.0
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.8595307019276629
+        },
+        {
+          "state": "BD_1 finite element node 18 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.8131608029472678
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.6994467942270847
+        },
+        {
+          "state": "BD_1 finite element node 17 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.439759921115813
+        },
+        {
+          "state": "BD_1 finite element node 16 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.23504414415346636
+        }
+      ]
+    },
+    {
+      "hz": 617.3259848539836,
+      "damped_hz": 617.3259848539836,
+      "damping": 4.408485309260669e-17,
+      "dominant": [
+        {
+          "state": "BD_1 finite element node 18 (number of elements = 1; element order = 20) rotational displacement in X, rad",
+          "amplitude": 1.0
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in X, rad",
+          "amplitude": 0.5659316284556054
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) rotational displacement in X, rad",
+          "amplitude": 0.5072021240681913
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 0.45320859665267726
+        },
+        {
+          "state": "BD_1 finite element node 19 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.4408301192272511
+        },
+        {
+          "state": "BD_1 finite element node 18 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.43747370786630563
+        }
+      ]
+    },
+    {
+      "hz": 640.6192899718429,
+      "damped_hz": 640.6192899718429,
+      "damping": 1.790081314497379e-17,
+      "dominant": [
+        {
+          "state": "BD_1 finite element node 19 (number of elements = 1; element order = 20) rotational displacement in X, rad",
+          "amplitude": 1.0
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 0.5851325677809055
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 0.5238969251390526
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.4420241412658062
+        },
+        {
+          "state": "BD_1 finite element node 17 (number of elements = 1; element order = 20) rotational displacement in X, rad",
+          "amplitude": 0.41448793897890684
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) rotational displacement in X, rad",
+          "amplitude": 0.40446073214597106
+        }
+      ]
+    },
+    {
+      "hz": 649.3120908493737,
+      "damped_hz": 649.3120908493737,
+      "damping": 9.23766438972313e-17,
+      "dominant": [
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 1.0
+        },
+        {
+          "state": "BD_1 finite element node 19 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.7810120963861574
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.5318738097813691
+        },
+        {
+          "state": "BD_1 finite element node 18 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.4800766237013058
+        },
+        {
+          "state": "BD_1 finite element node 17 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.27725186801977814
+        },
+        {
+          "state": "BD_1 finite element node 15 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.07542146871885215
+        }
+      ]
+    },
+    {
+      "hz": 672.4459610032129,
+      "damped_hz": 672.4459610032129,
+      "damping": -0.0,
+      "dominant": [
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 1.0
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.10757742134663545
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in X, rad",
+          "amplitude": 0.09925678418294068
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in X, m",
+          "amplitude": 0.08564363816003065
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.035571827259609314
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 0.03508434957277461
+        }
+      ]
+    },
+    {
+      "hz": 712.7071885691025,
+      "damped_hz": 712.7071885691025,
+      "damping": -2.948256590270572e-17,
+      "dominant": [
+        {
+          "state": "BD_1 finite element node 19 (number of elements = 1; element order = 20) rotational displacement in X, rad",
+          "amplitude": 1.0
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in X, rad",
+          "amplitude": 0.8489071819908708
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 0.7762157805118386
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) rotational displacement in X, rad",
+          "amplitude": 0.6299700202778027
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 0.6233801778185473
+        },
+        {
+          "state": "BD_1 finite element node 19 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 0.4858189554570985
+        }
+      ]
+    },
+    {
+      "hz": 732.4521524836699,
+      "damped_hz": 732.4521524836699,
+      "damping": -3.4354077473017566e-17,
+      "dominant": [
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 1.0
+        },
+        {
+          "state": "BD_1 finite element node 19 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.7155022315175743
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.7145927907754837
+        },
+        {
+          "state": "BD_1 finite element node 18 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.2048250498618986
+        },
+        {
+          "state": "BD_1 finite element node 17 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.1259328741854918
+        },
+        {
+          "state": "BD_1 finite element node 16 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.10072944188815999
+        }
+      ]
+    },
+    {
+      "hz": 807.5258372447638,
+      "damped_hz": 807.5258372447638,
+      "damping": -1.1093333465729793e-16,
+      "dominant": [
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) rotational displacement in X, rad",
+          "amplitude": 1.0
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in Y, m",
+          "amplitude": 0.34813996508813894
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 0.2748621039280085
+        },
+        {
+          "state": "BD_1 finite element node 19 (number of elements = 1; element order = 20) rotational displacement in X, rad",
+          "amplitude": 0.23418833474328515
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in X, rad",
+          "amplitude": 0.20708636446337003
+        },
+        {
+          "state": "BD_1 finite element node 18 (number of elements = 1; element order = 20) rotational displacement in X, rad",
+          "amplitude": 0.1998278065710052
+        }
+      ]
+    },
+    {
+      "hz": 932.5206358883138,
+      "damped_hz": 932.5206358883138,
+      "damping": -3.659811503509489e-18,
+      "dominant": [
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 1.0
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.5306834258111089
+        },
+        {
+          "state": "BD_1 finite element node 18 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.1668250561081803
+        },
+        {
+          "state": "BD_1 finite element node 17 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.08814397892041358
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.04489186481303854
+        },
+        {
+          "state": "BD_1 finite element node 16 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.03624078952974992
+        }
+      ]
+    },
+    {
+      "hz": 968.6353762848171,
+      "damped_hz": 968.6353762848171,
+      "damping": 3.246073246907429e-17,
+      "dominant": [
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 1.0
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) rotational displacement in X, rad",
+          "amplitude": 0.6140875220443167
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.49684284872089984
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in X, rad",
+          "amplitude": 0.48048244585709865
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 0.30601698846553504
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in Y, m",
+          "amplitude": 0.24537416813734655
+        }
+      ]
+    },
+    {
+      "hz": 1204.7944001810654,
+      "damped_hz": 1204.7944001810654,
+      "damping": -1.2544743237663137e-16,
+      "dominant": [
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in X, rad",
+          "amplitude": 1.0
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) rotational displacement in X, rad",
+          "amplitude": 0.41849392624659687
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.17385362411587357
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in Y, m",
+          "amplitude": 0.15422615198719053
+        },
+        {
+          "state": "BD_1 finite element node 19 (number of elements = 1; element order = 20) rotational displacement in X, rad",
+          "amplitude": 0.11279329060797472
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 0.08161079824039157
+        }
+      ]
+    },
+    {
+      "hz": 1375.0104843083307,
+      "damped_hz": 1375.0104843083307,
+      "damping": -2.373714292605413e-17,
+      "dominant": [
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 1.0
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.4677479056189092
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in X, rad",
+          "amplitude": 0.2567320550263493
+        },
+        {
+          "state": "BD_1 finite element node 19 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.14320438698977545
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) rotational displacement in X, rad",
+          "amplitude": 0.055894266810819965
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.04209218675081268
+        }
+      ]
+    },
+    {
+      "hz": 1392.1915582482957,
+      "damped_hz": 1392.1915582482957,
+      "damping": 1.1728205424274395e-16,
+      "dominant": [
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in X, rad",
+          "amplitude": 1.0
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) rotational displacement in X, rad",
+          "amplitude": 0.1882771125355043
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 0.17690584480941943
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.12359355186725765
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.08907791404103892
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in Y, m",
+          "amplitude": 0.07556044633744832
+        }
+      ]
+    },
+    {
+      "hz": 1562.7077408895864,
+      "damped_hz": 1562.7077408895864,
+      "damping": 4.407999275740293e-18,
+      "dominant": [
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in X, rad",
+          "amplitude": 1.0
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in Z, m",
+          "amplitude": 0.4578146660155526
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.3161593329569536
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) rotational displacement in X, rad",
+          "amplitude": 0.1265999562827115
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+          "amplitude": 0.09306469302188271
+        },
+        {
+          "state": "BD_1 finite element node 19 (number of elements = 1; element order = 20) rotational displacement in X, rad",
+          "amplitude": 0.053168726861084085
+        }
+      ]
+    },
+    {
+      "hz": 1774.14453562719,
+      "damped_hz": 1774.14453562719,
+      "damping": 2.202392907813596e-17,
+      "dominant": [
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 1.0
+        },
+        {
+          "state": "BD_1 finite element node 20 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.18686569784750556
+        },
+        {
+          "state": "BD_1 finite element node 19 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.0668773987465017
+        },
+        {
+          "state": "BD_1 finite element node 18 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.023605647821242033
+        },
+        {
+          "state": "BD_1 finite element node 17 (number of elements = 1; element order = 20) rotational displacement in Y, rad",
+          "amplitude": 0.010179200220041698
+        },
+        {
+          "state": "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in X, rad",
+          "amplitude": 0.0049613489879876006
+        }
+      ]
+    }
+  ],
+  "all_mbc_hz": [
+    0.502643619660212,
+    0.5026436196659371,
+    0.5026436196696723,
+    0.6798115997804604,
+    0.6798115997804733,
+    0.679811599785175,
+    1.4905729387568036,
+    1.4905729387600732,
+    1.49057293876219,
+    2.0878637769668202,
+    2.087863776968872,
+    2.087863776974683,
+    2.9676717513252138,
+    2.967671751326543,
+    2.9676717513331767,
+    4.098529628555668,
+    4.098529628556211,
+    4.098529628556246,
+    4.220929843298847,
+    4.220929843298903,
+    4.220929843304461,
+    4.889913676708937,
+    4.889913676712903,
+    4.889913676720733,
+    6.819887259018086,
+    6.819887259022761,
+    6.819887259022852,
+    7.249831430556036,
+    7.249831430560009,
+    7.249831430563506,
+    7.892768220675102,
+    7.892768220676376,
+    7.892768220678494,
+    9.101097433260206,
+    9.101097433262453,
+    9.101097433266222,
+    10.449303267053361,
+    10.44930326705567,
+    10.449303267058204,
+    10.923718308338909,
+    10.92371830834006,
+    10.923718308343487,
+    12.1728809661492,
+    12.172880966149217,
+    12.172880966149416,
+    13.332040911805942,
+    13.332040911806038,
+    13.33204091181089,
+    14.264028778798988,
+    14.264028778800464,
+    14.264028778803317,
+    15.794329991222202,
+    15.794329991223469,
+    15.794329991226524,
+    15.9794911276134,
+    15.979491127613521,
+    15.979491127613796,
+    18.110646327234516,
+    18.110646327235276,
+    18.11064632723923,
+    18.4143053223663,
+    18.41430532236692,
+    18.414305322370016,
+    19.77267139092981,
+    19.772671390930135,
+    19.7726713909303,
+    20.927417309318034,
+    20.92741730931812,
+    20.927417309321115,
+    21.87413971612842,
+    21.874139716129186,
+    21.874139716130227,
+    22.858931316682593,
+    22.85893131668284,
+    22.858931316686004,
+    23.509811238769707,
+    23.509811238771775,
+    23.509811238773512,
+    23.74658318631825,
+    23.746583186318805,
+    23.746583186322386,
+    27.286182333479935,
+    27.286182333480383,
+    27.286182333481975,
+    27.709339506762735,
+    27.70933950676312,
+    27.709339506763627,
+    28.705867366535593,
+    28.70586736653856,
+    28.70586736654962,
+    31.366528369525447,
+    31.366528369526158,
+    31.366528369526446,
+    32.12317491019766,
+    32.1231749101992,
+    32.123174910201094,
+    32.615620019706654,
+    32.61562001970904,
+    32.615620019714356,
+    35.65283264732402,
+    35.652832647324686,
+    35.65283264732609,
+    37.55872623148909,
+    37.55872623149026,
+    37.558726231492926,
+    39.46340840069786,
+    39.46340840069838,
+    39.46340840070047,
+    41.46812840938969,
+    41.4681284093915,
+    41.46812840939702,
+    42.74768778839085,
+    42.74768778839105,
+    42.74768778839377,
+    45.16978598099576,
+    45.16978598099775,
+    45.1697859810045,
+    47.40979083382738,
+    47.40979083382767,
+    47.409790833828836,
+    48.624605867624965,
+    48.62460586762543,
+    48.624605867627444,
+    51.75347385315443,
+    51.75347385315559,
+    51.75347385315717,
+    52.296397687965865,
+    52.29639768796656,
+    52.29639768796666,
+    59.09694331247298,
+    59.09694331247371,
+    59.09694331247391,
+    60.76337931202512,
+    60.76337931202967,
+    60.76337931203858,
+    64.7685247203963,
+    64.76852472039647,
+    64.76852472039874,
+    65.23553913248837,
+    65.23553913249036,
+    65.235539132496,
+    75.50826561366425,
+    75.50826561366513,
+    75.50826561366574,
+    82.83449307601029,
+    82.834493076012,
+    82.83449307601606,
+    88.80967103678593,
+    88.80967103678786,
+    88.80967103679497,
+    90.24336387793039,
+    90.24336387793093,
+    90.24336387793203,
+    98.32995632082803,
+    98.32995632082815,
+    98.32995632082975,
+    98.92798301900326,
+    98.92798301900402,
+    98.92798301900412,
+    108.70455461931358,
+    108.7045546193147,
+    108.70455461932586,
+    111.45248993355497,
+    111.45248993358288,
+    111.45248993358737,
+    116.38909692808951,
+    116.38909692809094,
+    116.38909692809189,
+    120.47751452064175,
+    120.47751452064192,
+    120.47751452064277,
+    139.62381045843745,
+    139.6238104584398,
+    139.62381045844035,
+    140.41101425998218,
+    140.41101425998298,
+    140.41101425998397,
+    146.63770676429678,
+    146.637706764297,
+    146.63770676429777,
+    148.3776403684103,
+    148.3776403684116,
+    148.37764036841205,
+    158.29312222500673,
+    158.2931222250071,
+    158.29312222501036,
+    161.54302970630633,
+    161.54302970630746,
+    161.54302970630846,
+    167.9158727481592,
+    167.91587274816004,
+    167.91587274816115,
+    172.26530842506642,
+    172.26530842506727,
+    172.26530842506835,
+    178.78988076731127,
+    178.78988076731272,
+    178.78988076731443,
+    193.97803668016053,
+    193.9780366801653,
+    193.97803668016545,
+    194.32837077904054,
+    194.32837077904296,
+    194.32837077904364,
+    202.9192296367952,
+    202.9192296367983,
+    202.91922963679986,
+    212.43861609640808,
+    212.43861609641345,
+    212.4386160964181,
+    216.44982969809493,
+    216.44982969809547,
+    216.44982969809746,
+    222.86758210466013,
+    222.86758210466124,
+    222.86758210466363,
+    225.81718023234012,
+    225.81718023234217,
+    225.81718023234285,
+    238.35776567206108,
+    238.35776567206148,
+    238.35776567206213,
+    243.37665282387596,
+    243.37665282387903,
+    243.37665282388005,
+    249.974776867098,
+    249.97477686710286,
+    249.9747768671029,
+    255.57874223236368,
+    255.57874223236573,
+    255.57874223236698,
+    263.38650572644246,
+    263.38650572644303,
+    263.38650572644497,
+    274.2800207733894,
+    274.28002077339585,
+    274.2800207734028,
+    282.1813564817556,
+    282.18135648176235,
+    282.18135648176633,
+    297.380907931097,
+    297.3809079311097,
+    297.38090793112,
+    301.9555958260389,
+    301.9555958260469,
+    301.9555958260536,
+    303.4995084590375,
+    303.4995084590408,
+    303.49950845905744,
+    315.174915913472,
+    315.17491591347306,
+    315.17491591347533,
+    324.2968176433059,
+    324.29681764331116,
+    324.29681764331497,
+    332.45967268535645,
+    332.45967268536174,
+    332.4596726853644,
+    341.929068021732,
+    341.9290680217349,
+    341.9290680217401,
+    343.7474457402841,
+    343.7474457402885,
+    343.74744574029177,
+    354.9151013693495,
+    354.9151013693509,
+    354.9151013693529,
+    370.0271653998118,
+    370.02716539981225,
+    370.0271653998166,
+    373.4824459158023,
+    373.48244591580544,
+    373.48244591580755,
+    379.6303859497294,
+    379.6303859497306,
+    379.63038594973386,
+    381.79616591807354,
+    381.7961659180833,
+    381.79616591808707,
+    403.16608005604536,
+    403.16608005605366,
+    403.1660800560645,
+    409.78668484988276,
+    409.7866848498867,
+    409.786684849899,
+    423.1716487675061,
+    423.1716487675073,
+    423.1716487675104,
+    445.9516921214267,
+    445.9516921214288,
+    445.951692121444,
+    468.2312409049906,
+    468.231240904995,
+    468.23124090499687,
+    474.64314354401097,
+    474.6431435440162,
+    474.64314354402325,
+    493.8620114018147,
+    493.86201140181976,
+    493.8620114018204,
+    499.1307208932606,
+    499.1307208932607,
+    499.1307208932664,
+    504.16227916648046,
+    504.1622791664833,
+    504.1622791664838,
+    530.4891845258744,
+    530.4891845258852,
+    530.4891845259466,
+    557.0956247887834,
+    557.095624788797,
+    557.0956247888028,
+    583.2113990829789,
+    583.2113990830287,
+    583.2113990830752,
+    588.7850668516543,
+    588.7850668517492,
+    588.7850668517933,
+    617.3259848539661,
+    617.3259848539836,
+    617.3259848540034,
+    640.6192899718251,
+    640.6192899718397,
+    640.61928997186,
+    649.3120908492745,
+    649.3120908493862,
+    649.3120908494627,
+    672.4459610032108,
+    672.4459610032112,
+    672.4459610032146,
+    712.707188569088,
+    712.7071885690923,
+    712.7071885691246,
+    732.452152483509,
+    732.4521524837146,
+    732.4521524837886,
+    807.5258372447565,
+    807.525837244767,
+    807.525837244771,
+    932.5206358882101,
+    932.5206358883627,
+    932.5206358883715,
+    968.6353762848041,
+    968.6353762848258,
+    968.6353762848278,
+    1204.7944001810642,
+    1204.7944001810654,
+    1204.7944001810727,
+    1375.0104843083284,
+    1375.0104843083318,
+    1375.010484308333,
+    1392.1915582482102,
+    1392.1915582482536,
+    1392.191558248438,
+    1562.707740889395,
+    1562.7077408896616,
+    1562.707740889685,
+    1774.1445356271447,
+    1774.1445356271524,
+    1774.1445356272836
+  ]
+}

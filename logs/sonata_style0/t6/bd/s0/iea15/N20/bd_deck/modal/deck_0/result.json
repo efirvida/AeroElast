@@ -1,0 +1,29 @@
+{
+ "blade": "iea15",
+ "variant": "deck",
+ "openfast_wall_s": 12.963802814483643,
+ "binary": "/scratch/leahk/eduardo.donestevez/tools/openfast-env/bin/openfast",
+ "modes_hz": [
+  0.5070826801327625,
+  0.6933762862891106,
+  1.4809001613500026,
+  2.136559807900816,
+  2.9354556620258827,
+  4.093666297438815,
+  4.37979117388676,
+  4.844769665707778
+ ],
+ "dominant": [
+  "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in X, m",
+  "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in Y, m",
+  "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in X, m",
+  "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in Y, m",
+  "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in X, m",
+  "BD_1 finite element node 21 (number of elements = 1; element order = 20) rotational displacement in Z, rad",
+  "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in Y, m",
+  "BD_1 finite element node 21 (number of elements = 1; element order = 20) translational displacement in X, m"
+ ],
+ "collective_offblock_relative": 2.941832608967375e-13,
+ "blade_file": "/scratch/leahk/eduardo.donestevez/fem-shell/tests/IEA15MW/reference/IEA-15-240-RWT_BeamDyn_blade.dat",
+ "blade_sha256": "bbc76b78ba2a09fbe863663dbb807e9cdbe000af423441580874e694bce28608"
+}

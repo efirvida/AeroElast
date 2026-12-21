@@ -1,0 +1,563 @@
+{
+ "blade": "iea15",
+ "shell_mesh": "v2 mesh: mesher=gmsh chord N=20 AR=1 min_band=2/1.0 eta=(0.0, 1.0) skin=mid nodes=38485 elements=39648 sections=33017 cache=b2eef6e47cbe93c9 env={'V2_BLADE_CHORD_DIVISIONS': '20'}",
+ "control": {
+  "adh": {
+   "max_rel": 0.0,
+   "class": "PASS",
+   "by_quantity": {
+    "mass": 0.0,
+    "1F": 0.0,
+    "1E": 0.0,
+    "2F": 0.0,
+    "2E": 0.0,
+    "LC1": 0.0,
+    "LC2": 0.0,
+    "LC3": 0.0,
+    "LC4": 0.0
+   }
+  },
+  "noadh": {
+   "max_rel": 0.0,
+   "class": "PASS",
+   "by_quantity": {
+    "mass": 0.0,
+    "1F": 0.0,
+    "1E": 0.0,
+    "2F": 0.0,
+    "2E": 0.0,
+    "LC1": 0.0,
+    "LC2": 0.0,
+    "LC3": 0.0,
+    "LC4": 0.0
+   }
+  }
+ },
+ "verdicts": {
+  "style 2 (stored)": {
+   "band_pct": 5.0,
+   "pass": true,
+   "failed": [],
+   "both_variants_failed": [
+    "LC3"
+   ],
+   "sign_reported": [
+    "LC1",
+    "LC4"
+   ]
+  },
+  "style 2 (control, this unit)": {
+   "band_pct": 5.0,
+   "pass": true,
+   "failed": [],
+   "both_variants_failed": [
+    "LC3"
+   ],
+   "sign_reported": [
+    "LC1",
+    "LC4"
+   ]
+  },
+  "style 0 (this unit)": {
+   "band_pct": 5.0,
+   "pass": true,
+   "failed": [],
+   "both_variants_failed": [],
+   "sign_reported": [
+    "LC1",
+    "LC4"
+   ]
+  }
+ },
+ "rows": {
+  "style 2 (stored)": [
+   {
+    "quantity": "mass",
+    "kind": "criterion",
+    "shell": 67103.91622789054,
+    "bd": {
+     "adh": 65823.78912757993,
+     "noadh": 65621.1841836802
+    },
+    "pct": {
+     "adh": 1.9447788060779292,
+     "noadh": 2.2595325924933407
+    },
+    "inside": {
+     "adh": true,
+     "noadh": true
+    }
+   },
+   {
+    "quantity": "1F",
+    "kind": "criterion",
+    "shell": 0.5181815085277524,
+    "bd": {
+     "adh": 0.5026436196662069,
+     "noadh": 0.5028112679239543
+    },
+    "pct": {
+     "adh": 3.0912336800104745,
+     "noadh": 3.0568608112662154
+    },
+    "inside": {
+     "adh": true,
+     "noadh": true
+    }
+   },
+   {
+    "quantity": "1E",
+    "kind": "criterion",
+    "shell": 0.6844040187046525,
+    "bd": {
+     "adh": 0.6798115997827895,
+     "noadh": 0.6786586526519695
+    },
+    "pct": {
+     "adh": 0.6755428891372706,
+     "noadh": 0.8465767039486094
+    },
+    "inside": {
+     "adh": true,
+     "noadh": true
+    }
+   },
+   {
+    "quantity": "2F",
+    "kind": "criterion",
+    "shell": 1.4806645725041734,
+    "bd": {
+     "adh": 1.4905729387610933,
+     "noadh": 1.4827443636558404
+    },
+    "pct": {
+     "adh": -0.6647354181242182,
+     "noadh": -0.14026633333740213
+    },
+    "inside": {
+     "adh": true,
+     "noadh": true
+    }
+   },
+   {
+    "quantity": "2E",
+    "kind": "criterion",
+    "shell": 2.06527032380908,
+    "bd": {
+     "adh": 2.0878637769686645,
+     "noadh": 2.0758303846571486
+    },
+    "pct": {
+     "adh": -1.0821325322472708,
+     "noadh": -0.5087150147777053
+    },
+    "inside": {
+     "adh": true,
+     "noadh": true
+    }
+   },
+   {
+    "quantity": "LC2",
+    "kind": "criterion",
+    "shell": 85.08644575663693,
+    "bd": {
+     "adh": 84.94779467599999,
+     "noadh": 85.197640583
+    },
+    "pct": {
+     "adh": 0.16321916438888362,
+     "noadh": -0.13051397386378838
+    },
+    "inside": {
+     "adh": true,
+     "noadh": true
+    }
+   },
+   {
+    "quantity": "LC3",
+    "kind": "criterion",
+    "shell": 38.58143429000672,
+    "bd": {
+     "adh": 40.534478612,
+     "noadh": 41.152145714
+    },
+    "pct": {
+     "adh": -4.818229785778206,
+     "noadh": -6.246846620973933
+    },
+    "inside": {
+     "adh": true,
+     "noadh": false
+    }
+   },
+   {
+    "quantity": "LC1",
+    "kind": "sign",
+    "shell": -2.125400532190601,
+    "bd": {
+     "adh": -2.2594751498999996,
+     "noadh": -2.2519123739999998
+    },
+    "pct": {
+     "adh": -5.93388326113401,
+     "noadh": -5.617973561941048
+    },
+    "inside": {
+     "adh": false,
+     "noadh": false
+    },
+    "reading": {
+     "adh": "shell stiffer",
+     "noadh": "shell stiffer"
+    }
+   },
+   {
+    "quantity": "LC4",
+    "kind": "sign",
+    "shell": 8.588775447395484,
+    "bd": {
+     "adh": 9.4492523931,
+     "noadh": 9.4699673355
+    },
+    "pct": {
+     "adh": -9.10629656090941,
+     "noadh": -9.305120671337452
+    },
+    "inside": {
+     "adh": false,
+     "noadh": false
+    },
+    "reading": {
+     "adh": "shell stiffer",
+     "noadh": "shell stiffer"
+    }
+   }
+  ],
+  "style 2 (control, this unit)": [
+   {
+    "quantity": "mass",
+    "kind": "criterion",
+    "shell": 67103.91622789054,
+    "bd": {
+     "adh": 65823.78912757993,
+     "noadh": 65621.1841836802
+    },
+    "pct": {
+     "adh": 1.9447788060779292,
+     "noadh": 2.2595325924933407
+    },
+    "inside": {
+     "adh": true,
+     "noadh": true
+    }
+   },
+   {
+    "quantity": "1F",
+    "kind": "criterion",
+    "shell": 0.5181815085277524,
+    "bd": {
+     "adh": 0.5026436196662069,
+     "noadh": 0.5028112679239543
+    },
+    "pct": {
+     "adh": 3.0912336800104745,
+     "noadh": 3.0568608112662154
+    },
+    "inside": {
+     "adh": true,
+     "noadh": true
+    }
+   },
+   {
+    "quantity": "1E",
+    "kind": "criterion",
+    "shell": 0.6844040187046525,
+    "bd": {
+     "adh": 0.6798115997827895,
+     "noadh": 0.6786586526519695
+    },
+    "pct": {
+     "adh": 0.6755428891372706,
+     "noadh": 0.8465767039486094
+    },
+    "inside": {
+     "adh": true,
+     "noadh": true
+    }
+   },
+   {
+    "quantity": "2F",
+    "kind": "criterion",
+    "shell": 1.4806645725041734,
+    "bd": {
+     "adh": 1.4905729387610933,
+     "noadh": 1.4827443636558404
+    },
+    "pct": {
+     "adh": -0.6647354181242182,
+     "noadh": -0.14026633333740213
+    },
+    "inside": {
+     "adh": true,
+     "noadh": true
+    }
+   },
+   {
+    "quantity": "2E",
+    "kind": "criterion",
+    "shell": 2.06527032380908,
+    "bd": {
+     "adh": 2.0878637769686645,
+     "noadh": 2.0758303846571486
+    },
+    "pct": {
+     "adh": -1.0821325322472708,
+     "noadh": -0.5087150147777053
+    },
+    "inside": {
+     "adh": true,
+     "noadh": true
+    }
+   },
+   {
+    "quantity": "LC2",
+    "kind": "criterion",
+    "shell": 85.08644575663693,
+    "bd": {
+     "adh": 84.94779467599999,
+     "noadh": 85.197640583
+    },
+    "pct": {
+     "adh": 0.16321916438888362,
+     "noadh": -0.13051397386378838
+    },
+    "inside": {
+     "adh": true,
+     "noadh": true
+    }
+   },
+   {
+    "quantity": "LC3",
+    "kind": "criterion",
+    "shell": 38.58143429000672,
+    "bd": {
+     "adh": 40.534478612,
+     "noadh": 41.152145714
+    },
+    "pct": {
+     "adh": -4.818229785778206,
+     "noadh": -6.246846620973933
+    },
+    "inside": {
+     "adh": true,
+     "noadh": false
+    }
+   },
+   {
+    "quantity": "LC1",
+    "kind": "sign",
+    "shell": -2.125400532190601,
+    "bd": {
+     "adh": -2.2594751498999996,
+     "noadh": -2.2519123739999998
+    },
+    "pct": {
+     "adh": -5.93388326113401,
+     "noadh": -5.617973561941048
+    },
+    "inside": {
+     "adh": false,
+     "noadh": false
+    },
+    "reading": {
+     "adh": "shell stiffer",
+     "noadh": "shell stiffer"
+    }
+   },
+   {
+    "quantity": "LC4",
+    "kind": "sign",
+    "shell": 8.588775447395484,
+    "bd": {
+     "adh": 9.4492523931,
+     "noadh": 9.4699673355
+    },
+    "pct": {
+     "adh": -9.10629656090941,
+     "noadh": -9.305120671337452
+    },
+    "inside": {
+     "adh": false,
+     "noadh": false
+    },
+    "reading": {
+     "adh": "shell stiffer",
+     "noadh": "shell stiffer"
+    }
+   }
+  ],
+  "style 0 (this unit)": [
+   {
+    "quantity": "mass",
+    "kind": "criterion",
+    "shell": 67103.91622789054,
+    "bd": {
+     "adh": 67303.34704504258,
+     "noadh": 67101.86261375554
+    },
+    "pct": {
+     "adh": -0.2963163437006644,
+     "noadh": 0.003060442817837128
+    },
+    "inside": {
+     "adh": true,
+     "noadh": true
+    }
+   },
+   {
+    "quantity": "1F",
+    "kind": "criterion",
+    "shell": 0.5181815085277524,
+    "bd": {
+     "adh": 0.5091534261540556,
+     "noadh": 0.5092009525837823
+    },
+    "pct": {
+     "adh": 1.7731555774634256,
+     "noadh": 1.7636565482450628
+    },
+    "inside": {
+     "adh": true,
+     "noadh": true
+    }
+   },
+   {
+    "quantity": "1E",
+    "kind": "criterion",
+    "shell": 0.6844040187046525,
+    "bd": {
+     "adh": 0.6802237270327266,
+     "noadh": 0.6790370935146939
+    },
+    "pct": {
+     "adh": 0.6145465831015828,
+     "noadh": 0.7903729032208595
+    },
+    "inside": {
+     "adh": true,
+     "noadh": true
+    }
+   },
+   {
+    "quantity": "2F",
+    "kind": "criterion",
+    "shell": 1.4806645725041734,
+    "bd": {
+     "adh": 1.4975491533514815,
+     "noadh": 1.4892393376472641
+    },
+    "pct": {
+     "adh": -1.1274809116963436,
+     "noadh": -0.5757815366761232
+    },
+    "inside": {
+     "adh": true,
+     "noadh": true
+    }
+   },
+   {
+    "quantity": "2E",
+    "kind": "criterion",
+    "shell": 2.06527032380908,
+    "bd": {
+     "adh": 2.101578051928299,
+     "noadh": 2.0881727840056414
+    },
+    "pct": {
+     "adh": -1.7276411925745472,
+     "noadh": -1.096770361724031
+    },
+    "inside": {
+     "adh": true,
+     "noadh": true
+    }
+   },
+   {
+    "quantity": "LC2",
+    "kind": "criterion",
+    "shell": 85.08644575663693,
+    "bd": {
+     "adh": 81.135071814,
+     "noadh": 81.381769851
+    },
+    "pct": {
+     "adh": 4.870118253787159,
+     "noadh": 4.5522184052027015
+    },
+    "inside": {
+     "adh": true,
+     "noadh": true
+    }
+   },
+   {
+    "quantity": "LC3",
+    "kind": "criterion",
+    "shell": 38.58143429000672,
+    "bd": {
+     "adh": 38.735282141999996,
+     "noadh": 39.317482151
+    },
+    "pct": {
+     "adh": -0.39717756909394275,
+     "noadh": -1.8720625551922887
+    },
+    "inside": {
+     "adh": true,
+     "noadh": true
+    }
+   },
+   {
+    "quantity": "LC1",
+    "kind": "sign",
+    "shell": -2.125400532190601,
+    "bd": {
+     "adh": -2.2138506756,
+     "noadh": -2.2074236767
+    },
+    "pct": {
+     "adh": -3.9953075600018595,
+     "noadh": -3.71578620702393
+    },
+    "inside": {
+     "adh": true,
+     "noadh": true
+    },
+    "reading": {
+     "adh": "shell stiffer",
+     "noadh": "shell stiffer"
+    }
+   },
+   {
+    "quantity": "LC4",
+    "kind": "sign",
+    "shell": 8.588775447395484,
+    "bd": {
+     "adh": 8.917259401599999,
+     "noadh": 8.937624516
+    },
+    "pct": {
+     "adh": -3.683687323770979,
+     "noadh": -3.9031519838410245
+    },
+    "inside": {
+     "adh": true,
+     "noadh": true
+    },
+    "reading": {
+     "adh": "shell stiffer",
+     "noadh": "shell stiffer"
+    }
+   }
+  ]
+ }
+}

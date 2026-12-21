@@ -1,0 +1,26 @@
+
+ **************************************************************************************************
+ BeamDyn Driver
+
+ Copyright (C) 2026 National Renewable Energy Laboratory
+ Copyright (C) 2026 Envision Energy USA LTD
+
+ This program is licensed under Apache License Version 2.0 and comes with ABSOLUTELY NO WARRANTY.
+ See the "LICENSE" file distributed with this software for details.
+ **************************************************************************************************
+
+  Running BeamDyn Driver a part of OpenFAST - v5.0.0
+  linked with NWTC Subroutine Library
+
+  Running BeamDyn.
+ BD_Init:BD_ValidateInputData:QuasiStaticInit option only valid with dynamic solve.  Ignoring.
+  Time: 0 of 10 seconds.
+                                                                                                  
+  Total Real Time:       29.901 seconds
+  Total CPU Time:        29.722 seconds
+  Simulation CPU Time:   0.98175 seconds
+  Simulated Time:        9 seconds
+  Time Ratio (Sim/CPU):  9.1673
+
+  Program terminated normally.
+

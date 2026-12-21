@@ -1,0 +1,515 @@
+{
+ "iea15": {
+  "0.250000": {
+   "yaml_a_off": 0.15113675687532935,
+   "t_yaml": 0.08474355937669713,
+   "style2": {
+    "status": "ok 13s",
+    "cap_layers_found": true,
+    "material_total": 0.138720867956022,
+    "material_deficit": -0.0821500287289414,
+    "layers_cells": 0.13872086795602195,
+    "layers_deficit": -0.08215002872894173,
+    "layers_region": 0.1388745257065258,
+    "layer_ids": [
+     3,
+     4
+    ],
+    "lost_over_t2": 1.7288782713954671
+   },
+   "style0": {
+    "status": "ok 9s",
+    "cap_layers_found": true,
+    "material_total": 0.15112043645175416,
+    "material_deficit": -0.00010798447652715648,
+    "layers_cells": 0.1511204364517541,
+    "layers_deficit": -0.00010798447652748955,
+    "layers_region": 0.15113937263742283,
+    "layer_ids": [
+     3,
+     4
+    ],
+    "lost_over_t2": 0.002272573947994424
+   }
+  },
+  "0.400000": {
+   "yaml_a_off": 0.1740015980056328,
+   "t_yaml": 0.09782590988777051,
+   "style2": {
+    "status": "ok 10s",
+    "cap_layers_found": true,
+    "material_total": 0.1576853993208393,
+    "material_deficit": -0.09377039562743161,
+    "layers_cells": 0.1576853993208393,
+    "layers_deficit": -0.09377039562743161,
+    "layers_region": 0.15778969071637783,
+    "layer_ids": [
+     3,
+     4
+    ],
+    "lost_over_t2": 1.7049482173152277
+   },
+   "style0": {
+    "status": "ok 9s",
+    "cap_layers_found": true,
+    "material_total": 0.17416136568263615,
+    "material_deficit": 0.0009181966075861858,
+    "layers_cells": 0.17416136568263627,
+    "layers_deficit": 0.000918196607586852,
+    "layers_region": 0.17417455033735962,
+    "layer_ids": [
+     3,
+     4
+    ],
+    "lost_over_t2": -0.01669479646294764
+   }
+  },
+  "0.500000": {
+   "yaml_a_off": 0.16092941192378885,
+   "t_yaml": 0.09074609606538175,
+   "style2": {
+    "status": "ok 10s",
+    "cap_layers_found": true,
+    "material_total": 0.14643008072038585,
+    "material_deficit": -0.09009745968791227,
+    "layers_cells": 0.14643008072038594,
+    "layers_deficit": -0.09009745968791172,
+    "layers_region": 0.146505992564256,
+    "layer_ids": [
+     3,
+     4
+    ],
+    "lost_over_t2": 1.7607271834436014
+   },
+   "style0": {
+    "status": "ok 9s",
+    "cap_layers_found": true,
+    "material_total": 0.1606006000159585,
+    "material_deficit": -0.002043205799981851,
+    "layers_cells": 0.1606006000159585,
+    "layers_deficit": -0.002043205799981851,
+    "layers_region": 0.16060061551366922,
+    "layer_ids": [
+     3,
+     4
+    ],
+    "lost_over_t2": 0.03992929440917764
+   }
+  },
+  "0.600000": {
+   "yaml_a_off": 0.14498232023989255,
+   "t_yaml": 0.08188469400440333,
+   "style2": {
+    "status": "ok 10s",
+    "cap_layers_found": true,
+    "material_total": 0.13300804912365538,
+    "material_deficit": -0.08259125041194082,
+    "layers_cells": 0.13300804912365533,
+    "layers_deficit": -0.08259125041194126,
+    "layers_region": 0.13308914564927576,
+    "layer_ids": [
+     3,
+     4
+    ],
+    "lost_over_t2": 1.785844440551446
+   },
+   "style0": {
+    "status": "ok 9s",
+    "cap_layers_found": true,
+    "material_total": 0.14458277374634565,
+    "material_deficit": -0.0027558290754747805,
+    "layers_cells": 0.14458277374634565,
+    "layers_deficit": -0.0027558290754747805,
+    "layers_region": 0.14458401658632766,
+    "layer_ids": [
+     3,
+     4
+    ],
+    "lost_over_t2": 0.059588418979005936
+   }
+  },
+  "0.800000": {
+   "yaml_a_off": 0.05928584754110133,
+   "t_yaml": 0.03318778853765072,
+   "style2": {
+    "status": "ok 10s",
+    "cap_layers_found": true,
+    "material_total": 0.057093126505173356,
+    "material_deficit": -0.03698557289592297,
+    "layers_cells": 0.057093126505173335,
+    "layers_deficit": -0.0369855728959233,
+    "layers_region": 0.057133955275935844,
+    "layer_ids": [
+     3,
+     4
+    ],
+    "lost_over_t2": 1.9907959775195485
+   },
+   "style0": {
+    "status": "ok 8s",
+    "cap_layers_found": true,
+    "material_total": 0.05903014351874951,
+    "material_deficit": -0.004313070200684055,
+    "layers_cells": 0.059030143518749516,
+    "layers_deficit": -0.004313070200683944,
+    "layers_region": 0.059030843295924285,
+    "layer_ids": [
+     3,
+     4
+    ],
+    "lost_over_t2": 0.23215654467332897
+   }
+  }
+ },
+ "iea15_control_vs_t84": {
+  "style2": {
+   "0.250000": {
+    "new": 0.138720867956022,
+    "t84": 0.138720867956022,
+    "rel": 0.0,
+    "class": "PASS"
+   },
+   "0.400000": {
+    "new": 0.1576853993208393,
+    "t84": 0.1576853993208393,
+    "rel": 0.0,
+    "class": "PASS"
+   },
+   "0.500000": {
+    "new": 0.14643008072038585,
+    "t84": 0.14643008072038585,
+    "rel": 0.0,
+    "class": "PASS"
+   },
+   "0.600000": {
+    "new": 0.13300804912365538,
+    "t84": 0.13300804912365538,
+    "rel": 0.0,
+    "class": "PASS"
+   },
+   "0.800000": {
+    "new": 0.057093126505173356,
+    "t84": 0.057093126505173356,
+    "rel": 0.0,
+    "class": "PASS"
+   }
+  },
+  "style0": {
+   "0.250000": {
+    "new": 0.15112043645175416,
+    "t84": 0.15112043645175416,
+    "rel": 0.0,
+    "class": "PASS"
+   },
+   "0.400000": {
+    "new": 0.17416136568263615,
+    "t84": 0.17416136568263615,
+    "rel": 0.0,
+    "class": "PASS"
+   },
+   "0.500000": {
+    "new": 0.1606006000159585,
+    "t84": 0.1606006000159585,
+    "rel": 0.0,
+    "class": "PASS"
+   },
+   "0.600000": {
+    "new": 0.14458277374634565,
+    "t84": 0.14458277374634565,
+    "rel": 0.0,
+    "class": "PASS"
+   },
+   "0.800000": {
+    "new": 0.05903014351874951,
+    "t84": 0.05903014351874951,
+    "rel": 0.0,
+    "class": "PASS"
+   }
+  }
+ },
+ "iea22": {
+  "0.250000": {
+   "yaml_a_off": 0.15481052428131747,
+   "t_yaml": 0.08058470510827036,
+   "style2": {
+    "status": "ok 15s",
+    "cap_layers_found": false,
+    "material_total": 0.14518126679185964,
+    "material_deficit": -0.0622002769783262,
+    "lost_over_t2": 1.482817005537924
+   },
+   "style0": {
+    "status": "ok 14s",
+    "cap_layers_found": false,
+    "material_total": 0.15417355410149974,
+    "material_deficit": -0.004114514712580175,
+    "lost_over_t2": 0.09808754368530857
+   }
+  },
+  "0.400000": {
+   "yaml_a_off": 0.14532901198845816,
+   "t_yaml": 0.07510902638727185,
+   "style2": {
+    "status": "ok 16s",
+    "cap_layers_found": false,
+    "material_total": 0.13655718178396875,
+    "material_deficit": -0.060358424546270606,
+    "lost_over_t2": 1.5549124885255745
+   },
+   "style0": {
+    "status": "ok 14s",
+    "cap_layers_found": false,
+    "material_total": 0.14609514760733916,
+    "material_deficit": 0.0052717321090840485,
+    "lost_over_t2": -0.13580676026909982
+   }
+  },
+  "0.500000": {
+   "yaml_a_off": 0.130501014037249,
+   "t_yaml": 0.06702629789256279,
+   "style2": {
+    "status": "FAILED RuntimeError: Standard_ConstructionError: Geom2d_BSplineCurve::InsertKnots raised from method Segment of class Geom2d_BSplineCurve"
+   },
+   "style0": {
+    "status": "ok 12s",
+    "cap_layers_found": true,
+    "material_total": 0.13069214027450893,
+    "material_deficit": 0.0014645574876941403,
+    "layers_cells": 0.13069214027450896,
+    "layers_deficit": 0.0014645574876943623,
+    "layers_region": 0.13069612891468552,
+    "layer_ids": [
+     3,
+     4
+    ],
+    "lost_over_t2": -0.04254316979572958
+   }
+  },
+  "0.600000": {
+   "yaml_a_off": 0.10998339731645641,
+   "t_yaml": 0.05586510072959211,
+   "style2": {
+    "status": "ok 14s",
+    "cap_layers_found": true,
+    "material_total": 0.10463329237259755,
+    "material_deficit": -0.04864465977955701,
+    "layers_cells": 0.1046332923725975,
+    "layers_deficit": -0.04864465977955745,
+    "layers_region": 0.10470657973221087,
+    "layer_ids": [
+     3,
+     4
+    ],
+    "lost_over_t2": 1.7142775139601163
+   },
+   "style0": {
+    "status": "ok 11s",
+    "cap_layers_found": true,
+    "material_total": 0.1100074706726432,
+    "material_deficit": 0.00021888172918971271,
+    "layers_cells": 0.11000747067264316,
+    "layers_deficit": 0.00021888172918926863,
+    "layers_region": 0.11002201183194238,
+    "layer_ids": [
+     3,
+     4
+    ],
+    "lost_over_t2": -0.007713570785907925
+   }
+  },
+  "0.800000": {
+   "yaml_a_off": 0.056978999745620984,
+   "t_yaml": 0.028924967978619234,
+   "style2": {
+    "status": "ok 13s",
+    "cap_layers_found": true,
+    "material_total": 0.05535000616778591,
+    "material_deficit": -0.0285893677514103,
+    "layers_cells": 0.055350006167785876,
+    "layers_deficit": -0.028589367751410966,
+    "layers_region": 0.055383822175178565,
+    "layer_ids": [
+     3,
+     4
+    ],
+    "lost_over_t2": 1.9470342825833729
+   },
+   "style0": {
+    "status": "ok 11s",
+    "cap_layers_found": true,
+    "material_total": 0.05680840915509576,
+    "material_deficit": -0.0029939204143072384,
+    "layers_cells": 0.05680840915509581,
+    "layers_deficit": -0.0029939204143064613,
+    "layers_region": 0.05681000878957976,
+    "layer_ids": [
+     3,
+     4
+    ],
+    "lost_over_t2": 0.20389627838807847
+   }
+  }
+ },
+ "iea34": {
+  "0.250000": {
+   "yaml_a_off": 0.08183169588373967,
+   "t_yaml": 0.0519,
+   "style2": {
+    "status": "ok 11s",
+    "cap_layers_found": true,
+    "material_total": 0.08377300303448504,
+    "material_deficit": 0.02372316899680804,
+    "layers_cells": 0.07733328384023241,
+    "layers_deficit": -0.054971511893121106,
+    "layers_region": 0.07744037374046542,
+    "layer_ids": [
+     3,
+     4
+    ],
+    "lost_over_t2": 1.6700309411931422
+   },
+   "style0": {
+    "status": "ok 8s",
+    "cap_layers_found": true,
+    "material_total": 0.0884185726707853,
+    "material_deficit": 0.08049297666278066,
+    "layers_cells": 0.0818531276945766,
+    "layers_deficit": 0.0002619010959687973,
+    "layers_region": 0.08202069347947738,
+    "layer_ids": [
+     3,
+     4
+    ],
+    "lost_over_t2": -0.00795653819109956
+   }
+  },
+  "0.400000": {
+   "yaml_a_off": 0.0808947312935146,
+   "t_yaml": 0.05118788307521995,
+   "style2": {
+    "status": "ok 8s",
+    "cap_layers_found": true,
+    "material_total": 0.08183807151147819,
+    "material_deficit": 0.011661330755161625,
+    "layers_cells": 0.07643141798499334,
+    "layers_deficit": -0.05517433876288913,
+    "layers_region": 0.0765241610756906,
+    "layer_ids": [
+     3,
+     4
+    ],
+    "lost_over_t2": 1.70342507264264
+   },
+   "style0": {
+    "status": "ok 7s",
+    "cap_layers_found": true,
+    "material_total": 0.08649511002517048,
+    "material_deficit": 0.06923045100843139,
+    "layers_cells": 0.08097464544321092,
+    "layers_deficit": 0.0009878783008299141,
+    "layers_region": 0.08097596050665201,
+    "layer_ids": [
+     3,
+     4
+    ],
+    "lost_over_t2": -0.03049926295600744
+   }
+  },
+  "0.500000": {
+   "yaml_a_off": 0.07668545995105217,
+   "t_yaml": 0.0485731925764802,
+   "style2": {
+    "status": "ok 8s",
+    "cap_layers_found": true,
+    "material_total": 0.07930868895051428,
+    "material_deficit": 0.03420764511468666,
+    "layers_cells": 0.07307182582768473,
+    "layers_deficit": -0.04712280692681492,
+    "layers_region": 0.0731279768001798,
+    "layer_ids": [
+     3,
+     4
+    ],
+    "lost_over_t2": 1.5316194750630971
+   },
+   "style0": {
+    "status": "ok 8s",
+    "cap_layers_found": true,
+    "material_total": 0.08357690882893362,
+    "material_deficit": 0.08986643468370947,
+    "layers_cells": 0.07716192602492357,
+    "layers_deficit": 0.0062132518234294665,
+    "layers_region": 0.07716556566193322,
+    "layer_ids": [
+     3,
+     4
+    ],
+    "lost_over_t2": -0.2019475943149025
+   }
+  },
+  "0.600000": {
+   "yaml_a_off": 0.06507330839118945,
+   "t_yaml": 0.04114931880378357,
+   "style2": {
+    "status": "ok 8s",
+    "cap_layers_found": true,
+    "material_total": 0.06524982391469568,
+    "material_deficit": 0.002712564150651353,
+    "layers_cells": 0.06223026810520413,
+    "layers_deficit": -0.04368980702340097,
+    "layers_region": 0.06226462542880462,
+    "layer_ids": [
+     3,
+     4
+    ],
+    "lost_over_t2": 1.6790271289599845
+   },
+   "style0": {
+    "status": "ok 8s",
+    "cap_layers_found": true,
+    "material_total": 0.06820713077314688,
+    "material_deficit": 0.048158338025760195,
+    "layers_cells": 0.06516354860514253,
+    "layers_deficit": 0.0013867469809680788,
+    "layers_region": 0.06516344973110755,
+    "layer_ids": [
+     3,
+     4
+    ],
+    "lost_over_t2": -0.053293570301226986
+   }
+  },
+  "0.800000": {
+   "yaml_a_off": 0.04771060223512942,
+   "t_yaml": 0.03006,
+   "style2": {
+    "status": "ok 8s",
+    "cap_layers_found": true,
+    "material_total": 0.04854693063642225,
+    "material_deficit": 0.0175291939760307,
+    "layers_cells": 0.046029092095058996,
+    "layers_deficit": -0.03524395126650326,
+    "layers_region": 0.04605809216087042,
+    "layer_ids": [
+     3,
+     4
+    ],
+    "lost_over_t2": 1.8608935821752202
+   },
+   "style0": {
+    "status": "ok 7s",
+    "cap_layers_found": true,
+    "material_total": 0.05013034432108496,
+    "material_deficit": 0.050717072780394945,
+    "layers_cells": 0.04760124080454012,
+    "layers_deficit": -0.002292182983780866,
+    "layers_region": 0.047600786009937224,
+    "layer_ids": [
+     3,
+     4
+    ],
+    "lost_over_t2": 0.12102810412586071
+   }
+  }
+ }
+}

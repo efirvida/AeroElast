@@ -1,0 +1,107 @@
+{
+ "blade": "iea15",
+ "variant": "adh",
+ "order": 60,
+ "blade_file": "/scratch/leahk/eduardo.donestevez/fem-shell/logs/sonata_style0/t6/bd/s2/iea15/N20/bd_prep/blades/blade_adh.dat",
+ "blade_sha256": "0ef3b6cbaee1de1b31b5910a40b7b0a3eb9bf5eb0ee5097bbacb37ac36bec9af",
+ "binary": "/scratch/leahk/eduardo.donestevez/tools/openfast-env/bin/beamdyn_driver",
+ "geometry": "/scratch/leahk/eduardo.donestevez/fem-shell/tests/IEA15MW/validation papers/github-IEA-15-240-RWT/OpenFAST/IEA-15-240-RWT/IEA-15-240-RWT_BeamDyn.dat",
+ "cases": {
+  "LC1": {
+   "0.0001": {
+    "tip_bd_m": {
+     "TipTDxr": -0.00022594751499,
+     "TipTDyr": 1.2924294424e-05,
+     "TipTDzr": -1.2702663298e-05
+    },
+    "linear_shell_uy_m": -2.2594751498999996,
+    "linear_shell_ux_m": -0.12924294424,
+    "wall_s": 30.03833317756653,
+    "value_m": -2.2594751498999996
+   },
+   "0.0002": {
+    "tip_bd_m": {
+     "TipTDxr": -0.00045189497177,
+     "TipTDyr": 2.5848456062e-05,
+     "TipTDzr": -2.5405919587e-05
+    },
+    "linear_shell_uy_m": -2.25947485885,
+    "linear_shell_ux_m": -0.12924228030999999,
+    "wall_s": 29.965638637542725,
+    "value_m": -2.25947485885
+   }
+  },
+  "LC2": {
+   "0.0001": {
+    "tip_bd_m": {
+     "TipTDxr": 0.0084947794676,
+     "TipTDyr": -0.00016500429774,
+     "TipTDzr": 0.00064740504604
+    },
+    "linear_shell_uy_m": 84.94779467599999,
+    "linear_shell_ux_m": 1.6500429774,
+    "wall_s": 29.962149620056152,
+    "value_m": 84.94779467599999
+   },
+   "0.0002": {
+    "tip_bd_m": {
+     "TipTDxr": 0.01699000597,
+     "TipTDyr": -0.00033007489401,
+     "TipTDzr": 0.0012932132231
+    },
+    "linear_shell_uy_m": 84.95002984999999,
+    "linear_shell_ux_m": 1.65037447005,
+    "wall_s": 29.94975519180298,
+    "value_m": 84.95002984999999
+   }
+  },
+  "LC3": {
+   "0.0001": {
+    "tip_bd_m": {
+     "TipTDxr": 0.0001647711033,
+     "TipTDyr": -0.0040534478612,
+     "TipTDzr": -7.1692397796e-06
+    },
+    "linear_shell_uy_m": 1.647711033,
+    "linear_shell_ux_m": 40.534478612,
+    "wall_s": 30.054013967514038,
+    "value_m": 40.534478612
+   },
+   "0.0002": {
+    "tip_bd_m": {
+     "TipTDxr": 0.00032914197072,
+     "TipTDyr": -0.0081069152802,
+     "TipTDzr": -1.4703950001e-05
+    },
+    "linear_shell_uy_m": 1.6457098535999999,
+    "linear_shell_ux_m": 40.534576400999995,
+    "wall_s": 30.009790658950806,
+    "value_m": 40.534576400999995
+   }
+  },
+  "LC4": {
+   "0.0001": {
+    "tip_bd_m": {
+     "TipTDxr": 0.00094492523931,
+     "TipTDyr": -4.5807704737e-05,
+     "TipTDzr": 6.0865018895e-05
+    },
+    "linear_shell_uy_m": 9.4492523931,
+    "linear_shell_ux_m": 0.45807704737,
+    "wall_s": 29.88360095024109,
+    "value_m": 9.4492523931
+   },
+   "0.0002": {
+    "tip_bd_m": {
+     "TipTDxr": 0.0018898528069,
+     "TipTDyr": -9.161599155e-05,
+     "TipTDzr": 0.00012171750859
+    },
+    "linear_shell_uy_m": 9.449264034499999,
+    "linear_shell_ux_m": 0.45807995774999993,
+    "wall_s": 29.91312527656555,
+    "value_m": 9.449264034499999
+   }
+  }
+ }
+}

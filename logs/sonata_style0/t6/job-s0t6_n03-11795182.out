@@ -1,0 +1,17 @@
+job 11795182 start 2026-12-21T16:29:27-03:00 host sdumont6275 nproc 2
+logs/sonata_style0/t6/README.md: OK
+SONATA c067e7a ANBA4 9204862
+yaml /scratch/leahk/eduardo.donestevez/fem-shell/tests/IEA34/reference/derived/IEA-3.4-130-RWT_tewidth_m.yaml sha256 533658eab233 mesh 400 variant base cutoff_style 2
+eta 0.250000: ok 14s
+eta 0.500000: ok 9s
+eta 0.800000: ok 8s
+done
+iea34 exit 0 2026-12-21T16:31:35-03:00
+yaml /scratch/leahk/eduardo.donestevez/fem-shell/tests/IEA22MW/reference/upstream/IEA-22-280-RWT.yaml sha256 6b844389cdf3 mesh 400 variant base cutoff_style 2
+eta 0.206897: ok 15s
+eta 0.517241: ok 13s
+ERROR:	 IndexError: list index out of range Node: 16 @ [-1.266,0.017]
+eta 0.896552: ok 11s
+done
+iea22 exit 0 2026-12-21T16:31:42-03:00
+end 2026-12-21T16:31:42-03:00

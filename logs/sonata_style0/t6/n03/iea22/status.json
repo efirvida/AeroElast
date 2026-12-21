@@ -1,0 +1,20 @@
+{
+ "yaml": "/scratch/leahk/eduardo.donestevez/fem-shell/tests/IEA22MW/reference/upstream/IEA-22-280-RWT.yaml",
+ "sha256": "6b844389cdf34df398a51d201efb849c4317b8e84b977af2a788b2c61f95231a",
+ "mesh_resolution": 400,
+ "variant": "base",
+ "cutoff_style": 2,
+ "status": {
+  "0.206897": "ok 15s",
+  "0.517241": "ok 13s",
+  "0.896552": "ok 11s"
+ },
+ "seconds": {
+  "0.206897": 14.8,
+  "0.517241": 13.3,
+  "0.896552": 11.0
+ },
+ "info": {},
+ "recomputed_because": {},
+ "name": "IEA-22-280-RWT"
+}

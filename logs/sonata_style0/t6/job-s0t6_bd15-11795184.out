@@ -1,0 +1,17 @@
+job 11795184 start 2026-12-21T16:32:00-03:00 host sdumont6259 blade iea15 ntasks 5
+logs/sonata_style0/t6/README.md: OK
+gate ok 2026-12-21T16:32:25-03:00
+prep s0 rc=0
+prep s2 rc=0
+s2 adh modal rc=0 2026-12-21T16:34:01-03:00
+s0 adh modal rc=0 2026-12-21T16:34:01-03:00
+s0 deck modal rc=0 2026-12-21T16:34:01-03:00
+s0 noadh modal rc=0 2026-12-21T16:34:01-03:00
+s2 noadh modal rc=0 2026-12-21T16:34:01-03:00
+s2 noadh static rc=0 2026-12-21T16:38:03-03:00
+s0 deck static rc=0 2026-12-21T16:38:03-03:00
+s0 adh static rc=0 2026-12-21T16:38:03-03:00
+s0 noadh static rc=0 2026-12-21T16:38:03-03:00
+s2 adh static rc=0 2026-12-21T16:38:03-03:00
+report s0 rc=0
+end 2026-12-21T16:38:04-03:00
