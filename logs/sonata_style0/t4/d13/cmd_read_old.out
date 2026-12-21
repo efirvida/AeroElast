@@ -1,0 +1,26 @@
+{
+ "deck_cases_vs_stored": {
+  "max_rel": 0.0,
+  "where": "",
+  "n": 1242,
+  "missing": []
+ },
+ "base_deck_vs_stored": {
+  "max_rel": 0.0,
+  "where": "",
+  "n": 408,
+  "missing": []
+ },
+ "sonata_cases_vs_stored": {
+  "max_rel": 0.0,
+  "where": "",
+  "n": 1242,
+  "missing": []
+ },
+ "control_report_vs_stored": {
+  "max_rel": 0.0,
+  "where": "",
+  "n": 532,
+  "missing": []
+ }
+}

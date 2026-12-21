@@ -1,0 +1,14 @@
+logs/l5_twoway/t2
+logs/l5_twoway/t5d
+logs/l5_twoway/t5f
+logs/l5_twoway/t68
+logs/l5_twoway/t75
+logs/l5_twoway/t76
+logs/l5_twoway/t79
+logs/l5_twoway/t82
+logs/l5_twoway/t84
+logs/l5_twoway/t87
+logs/sonata_style0/t2/products
+logs/sonata_style0/t3
+/scratch/leahk/eduardo.donestevez/l5_twoway/t5d/of_flex
+/scratch/leahk/eduardo.donestevez/l5_twoway/t5f/n20_means.npz

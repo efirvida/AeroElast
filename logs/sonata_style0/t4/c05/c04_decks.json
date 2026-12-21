@@ -1,0 +1,21 @@
+{
+ "old": {
+  "dst": "/scratch/leahk/eduardo.donestevez/tmp/sonata_style0/t4/c05/old/flex",
+  "differing": [],
+  "expected": [],
+  "ok": true,
+  "blade_sha256": "7fd81ce352951c9ed9b78ebff4ff65365d363d82bd279d978776c8072c223f2f"
+ },
+ "adopted": {
+  "dst": "/scratch/leahk/eduardo.donestevez/tmp/sonata_style0/t4/c05/adopted/flex",
+  "differing": [
+   "IEA-15-240-RWT_BeamDyn_blade.dat"
+  ],
+  "expected": [
+   "IEA-15-240-RWT_BeamDyn_blade.dat"
+  ],
+  "ok": true,
+  "blade_sha256": "1891864880f08d07755d31fa745dc6231545d9ff6ae8a227c1cef2edafee853b"
+ },
+ "ok": true
+}

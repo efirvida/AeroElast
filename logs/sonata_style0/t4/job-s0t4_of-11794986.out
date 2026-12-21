@@ -1,0 +1,17 @@
+slurmstepd: error: Unable to create TMPDIR [/tmp/gpptw5r5/ga5qWeMg]: No such file or directory
+slurmstepd: error: Setting TMPDIR to /tmp
+logs/sonata_style0/t4/README.md: OK
+job 11794986 T4 C04 OpenFAST start 2026-12-21T12:06:20-03:00; host sdumont6259; tree 3bc1c296; runs: old/flex adopted/flex
+openfast old/flex exit 0 wall 198 s 2026-12-21T12:09:38-03:00
+openfast adopted/flex exit 0 wall 200 s 2026-12-21T12:09:40-03:00
+== old/flex
+
+  OpenFAST terminated normally.
+
+-rw-r--r-- 1 eduardo.donestevez leahk 117925045 Dec 21 12:09 /scratch/leahk/eduardo.donestevez/tmp/sonata_style0/t4/c04/old/flex/run.out
+== adopted/flex
+
+  OpenFAST terminated normally.
+
+-rw-r--r-- 1 eduardo.donestevez leahk 117925045 Dec 21 12:09 /scratch/leahk/eduardo.donestevez/tmp/sonata_style0/t4/c04/adopted/flex/run.out
+end 2026-12-21T12:09:40-03:00

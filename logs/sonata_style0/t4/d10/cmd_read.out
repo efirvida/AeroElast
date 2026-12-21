@@ -1,0 +1,81 @@
+# T4 D10: the T68 same-load terms (BeamDyn standalone, field t64 = run 11790528 means, N20, 7.56 rpm, root coned 4 deg, q0's discretisation) on three blades
+
+> DECLARED UNCERTAINTY of the adopted style-0 table (odd/tasks/sonata-style0-adoption.md L11): style-0 EI_edge is not mesh-converged at eta 0.45-0.50 (+1.41 % from SONATA mesh 300 to 400, +1.95 % from 400 to 500; 600 and 800 do not mesh); eta 0.1 scatters run to run (K 1.26e-5); the net mesh excess in the mass is within 0.5 % at 22 of 26 stations (0.10 +1.65 %, 0.15 -0.62 %, 0.20 +1.21 %, 1.00 -0.89 %) with its stiffness effect unmeasured; the `noadh` table is unscreened; SONATA mesh 400 throughout; mesh evidence only at the stations of L6 and L8. Everything here is ONE load mesh (N20) and ONE SONATA mesh (400): nothing is mesh-converged.
+
+Gate G-B1 (old blade through this chain vs the stored T68 `bd_t64.json`): max rel 0.000e+00 (limit 1e-06) -> PASS.  Adopted vs T84's style-0 blade, whole profiles: max rel 1.065e-06 at `t64_all_lin/axial`.
+
+Shell = the stored twin of T68 (`bd_read.json`, not re-run); q0 old = the stored OpenFAST of T68; q0 new = the corrected Richardson q0 of T84 (`of_style0/q0_table.json`). Tip rows m, twist rows deg.
+
+| row | blade | shell | BDlin | BDnl | lin = shell-BDlin | nl = BDlin-BDnl | clo = BDnl - q0 (old q0 for `old`, corrected q0 for the others) | gap = shell - q0 | lin % q0old | nl % q0old |
+|---|---|---|---|---|---|---|---|---|---|---|
+| flap | old (style 2) | +14.1194 | +15.2532 | +14.9218 | -1.1338 | +0.3314 | -0.0772 | -0.8795 | -7.56 | +2.21 |
+| flap | T84 style 0 | +14.1194 | +14.4540 | +14.1737 | -0.3346 | +0.2803 | +0.0229 | -0.0314 | -2.23 | +1.87 |
+| flap | ADOPTED style 0 | +14.1194 | +14.4540 | +14.1737 | -0.3346 | +0.2803 | +0.0229 | -0.0314 | -2.23 | +1.87 |
+| edge | old (style 2) | -1.4255 | -1.4913 | -1.5289 | +0.0658 | +0.0376 | +0.0313 | +0.1347 | -4.22 | -2.41 |
+| edge | T84 style 0 | -1.4255 | -1.4092 | -1.4525 | -0.0162 | +0.0432 | +0.0236 | +0.0506 | +1.04 | -2.77 |
+| edge | ADOPTED style 0 | -1.4255 | -1.4092 | -1.4525 | -0.0162 | +0.0432 | +0.0236 | +0.0506 | +1.04 | -2.77 |
+| twist_0.6 | old (style 2) | -0.4377 | -0.6611 | -0.9004 | +0.2234 | +0.2393 | +0.0077 | +0.4704 | - | - |
+| twist_0.6 | T84 style 0 | -0.4377 | -0.7009 | -0.9310 | +0.2631 | +0.2301 | +0.0085 | +0.5018 | -28.98 | -25.34 |
+| twist_0.6 | ADOPTED style 0 | -0.4377 | -0.7009 | -0.9310 | +0.2631 | +0.2301 | +0.0085 | +0.5018 | -28.98 | -25.34 |
+| twist_0.8 | old (style 2) | -2.4058 | -2.0312 | -2.4263 | -0.3746 | +0.3951 | -0.0192 | +0.0013 | - | - |
+| twist_0.8 | T84 style 0 | -2.4058 | -2.1531 | -2.5349 | -0.2527 | +0.3818 | -0.0208 | +0.1083 | +10.50 | -15.86 |
+| twist_0.8 | ADOPTED style 0 | -2.4058 | -2.1531 | -2.5349 | -0.2527 | +0.3818 | -0.0208 | +0.1083 | +10.50 | -15.86 |
+| twist_0.95 | old (style 2) | -5.1030 | -3.3689 | -3.8170 | -1.7341 | +0.4481 | -0.1464 | -1.4324 | - | - |
+| twist_0.95 | T84 style 0 | -5.1030 | -3.5065 | -3.9430 | -1.5964 | +0.4365 | -0.1496 | -1.3096 | +43.49 | -11.89 |
+| twist_0.95 | ADOPTED style 0 | -5.1030 | -3.5065 | -3.9430 | -1.5964 | +0.4365 | -0.1496 | -1.3096 | +43.49 | -11.89 |
+
+## Adopted over old: BDlin / BDnl scale per field (the D10 transfer factor of INVENTORY, measured)
+
+| field | row | BDlin adopted/old | BDnl adopted/old | BDlin T84/old |
+|---|---|---|---|---|
+| t64 | flap | 0.94761 | 0.94987 | 0.94761 |
+| t64 | edge | 0.94499 | 0.95003 | 0.94499 |
+| t64 | flap_0.6 | 0.94895 | 0.95026 | 0.94895 |
+| t64 | edge_0.6 | 0.95606 | 0.95712 | 0.95606 |
+| t64 | twist_0.6 | 1.06017 | 1.03401 | 1.06017 |
+| t64 | flap_0.8 | 0.94454 | 0.94637 | 0.94454 |
+| t64 | edge_0.8 | 0.94924 | 0.95124 | 0.94924 |
+| t64 | twist_0.8 | 1.06001 | 1.04475 | 1.06001 |
+| t64 | flap_0.95 | 0.94663 | 0.94879 | 0.94663 |
+| t64 | edge_0.95 | 0.94598 | 0.95014 | 0.94598 |
+| t64 | twist_0.95 | 1.04087 | 1.03301 | 1.04087 |
+| t51 | flap_0.6 | 0.94897 | 0.95026 | 0.94897 |
+| t51 | edge_0.6 | 0.95607 | 0.95712 | 0.95607 |
+| t51 | twist_0.6 | 1.06027 | 1.03416 | 1.06027 |
+| t51 | flap_0.8 | 0.94456 | 0.94637 | 0.94456 |
+| t51 | edge_0.8 | 0.94925 | 0.95124 | 0.94925 |
+| t51 | twist_0.8 | 1.06021 | 1.04488 | 1.06021 |
+| t51 | flap_0.95 | 0.94667 | 0.94881 | 0.94667 |
+| t51 | edge_0.95 | 0.94599 | 0.95014 | 0.94599 |
+| t51 | twist_0.95 | 1.04102 | 1.03311 | 1.04102 |
+
+## Adopted minus T84 (same loads)
+
+| row | dBDlin | dBDnl | dlin | dnl |
+|---|---|---|---|---|
+| flap | -1.200e-07 | -1.000e-06 | +1.200e-07 | +8.800e-07 |
+| edge | +2.980e-08 | +1.100e-07 | -2.980e-08 | -8.020e-08 |
+| twist_0.6 | -1.411e-06 | -4.265e-07 | +1.411e-06 | -9.847e-07 |
+| twist_0.8 | -1.227e-07 | -4.256e-07 | +1.227e-07 | +3.030e-07 |
+| twist_0.95 | -4.903e-08 | -4.560e-07 | +4.903e-08 | +4.070e-07 |
+
+## Pre-set rules of T84 README 4, applied to the adopted blade (reported, not changed)
+
+* F1_linear_pct_q0: -2.230670946325002
+* F1_linear_pct_bdlin: -2.3147707990440827
+* F1_linear_class: between 2 % and 4 %: partly the cause, not alone
+* F1_linear_class_bdlin_ruler: between 2 % and 4 %: partly the cause, not alone
+* rulers_agree: True
+* F1_linear_stored_pct: -7.558947539276041
+* E1_linear_pct_q0: 1.0393495970013302
+* E1_linear_stored_pct: -4.218717706755033
+* dF1_lin_pp: 5.328276592951038
+* dE1_lin_pp: 5.258067303756363
+* E1_moves_less_than_F1: True
+* nl_F1_pct: 1.8686522006521817
+* nl_F1_stored_pct: 2.20971246076521
+* nl_F1_within_0p3pp: False
+* nl_E1_pct: -2.7710471263796213
+* nl_E1_stored_pct: -2.4099552740629924
+* nl_E1_within_0p3pp: False
+

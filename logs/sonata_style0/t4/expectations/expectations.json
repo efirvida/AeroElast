@@ -1,0 +1,412 @@
+[
+ {
+  "id": "1a.profiles",
+  "text": "adopted BeamDyn whole profiles equal T84's bd_style0.json, max relative difference <= 1e-5",
+  "measured": 1.064842845675332e-06,
+  "lo": 0.0,
+  "hi": 1e-05,
+  "source": "d10/d10.json adopted_vs_t84",
+  "note": "",
+  "inside": true
+ },
+ {
+  "id": "1a.terms",
+  "text": "every term of the five rows equals T84's to the digits printed there (half a unit of the 4th decimal: 5e-5 m or deg)",
+  "measured": 1.4111934240057522e-06,
+  "lo": 0.0,
+  "hi": 5e-05,
+  "source": "d10/d10.json adopted_vs_t84_terms",
+  "note": "",
+  "inside": true
+ },
+ {
+  "id": "1a.closure",
+  "text": "closure against the corrected q0: F1 +0.0229 m, E1 +0.0236 m",
+  "measured": 4.7666846017060255e-05,
+  "lo": 0.0,
+  "hi": 5e-05,
+  "source": "d10/d10.json closure.adopted",
+  "note": "",
+  "inside": true
+ },
+ {
+  "id": "1b.range",
+  "text": "BDlin tip flap adopted / old between 1/1.081 = 0.925 and 1.0",
+  "measured": 0.9476053721952444,
+  "lo": 0.9250693802035153,
+  "hi": 1.0,
+  "source": "d10/d10.json factors_adopted_over_old.t64.flap",
+  "note": "",
+  "inside": true
+ },
+ {
+  "id": "1b.order",
+  "text": "'EI_edge rose less than EI_flap, so the edge tip factor should be closer to 1 than the flap one': edge factor minus flap factor >= 0",
+  "measured": -0.0026149178351111413,
+  "lo": 0.0,
+  "hi": Infinity,
+  "source": "d10/d10.json factors_adopted_over_old.t64",
+  "note": "README 1b already stated that T84's stored numbers contradict this ordering",
+  "inside": false
+ },
+ {
+  "id": "1c.t51",
+  "text": "t51 flap / edge factors at 0.95 R within +-0.01 of the t64 factors",
+  "measured": 3.754238080111438e-05,
+  "lo": 0.0,
+  "hi": 0.01,
+  "source": "d10/d10.json factors_adopted_over_old.t51",
+  "note": "",
+  "inside": true
+ },
+ {
+  "id": "2a.control",
+  "text": "the old blade reproduces all 15 stored T82 variants (<= 1e-6)",
+  "measured": 0.0,
+  "lo": 0.0,
+  "hi": 1e-06,
+  "source": "d15/control.out",
+  "note": "failed variants: []",
+  "inside": true
+ },
+ {
+  "id": "2b.V0",
+  "text": "adopted V0 = the item-1 adopted BDnl (F1, E1, W3 at 0.95 R) to 1e-6",
+  "measured": 0.0,
+  "lo": 0.0,
+  "hi": 1e-06,
+  "source": "d15/read_adopted/d15.json, d10/d10.json",
+  "note": "",
+  "inside": true
+ },
+ {
+  "id": "2c.F1_E1",
+  "text": "each variant's change dF1, dE1 differs from the stored one by <= 0.3 pp",
+  "measured": 0.15108997013510794,
+  "lo": 0.0,
+  "hi": 0.3,
+  "source": "d15/read_adopted/d15.json shift",
+  "note": "",
+  "inside": true
+ },
+ {
+  "id": "2c.W3",
+  "text": "each variant's change dW3 differs from the stored one by <= 0.03 deg",
+  "measured": 0.01903432149885287,
+  "lo": 0.0,
+  "hi": 0.03,
+  "source": "d15/read_adopted/d15.json shift",
+  "note": "",
+  "inside": true
+ },
+ {
+  "id": "2d.sentence",
+  "text": "T82's sentence (W3 > 0.15 deg => discretisation-limited) stays TRUE, carried by the same variants (O6, G2, G3, G4)",
+  "measured": 1.0,
+  "lo": 1.0,
+  "hi": 1.0,
+  "source": "d15/read_adopted/d15.json shift",
+  "note": "class changes (new vs stored, listed not tuned): {'O8': {'E1': ['outside', 'within']}}",
+  "inside": true
+ },
+ {
+  "id": "3a.deck",
+  "text": "the deck columns of the adopted run equal the stored ones (blade-independent)",
+  "measured": 0.0,
+  "lo": 0.0,
+  "hi": 1e-06,
+  "source": "d13/read_adopted/d13.json",
+  "note": "",
+  "inside": true
+ },
+ {
+  "id": "3a.control",
+  "text": "old-blade control: the SONATA cases and the whole report equal the stored ones (<= 1e-12)",
+  "measured": 0.0,
+  "lo": 0.0,
+  "hi": 1e-12,
+  "source": "d13/read_old/d13.json",
+  "note": "",
+  "inside": true
+ },
+ {
+  "id": "3b.c_rot",
+  "text": "BeamDyn SONATA tip-flap increment adopted / old, load case c rotating, 0.9476 +- 0.01",
+  "measured": 0.9455037072939619,
+  "lo": 0.9376,
+  "hi": 0.9576,
+  "source": "d13/read_adopted/d13.json rows_new / rows_stored",
+  "note": "all six: {'a/parked': 0.9498, 'a/rot': 0.9533, 'b/parked': 0.9434, 'b/rot': 0.9469, 'c/parked': 0.942, 'c/rot': 0.9455}",
+  "inside": true
+ },
+ {
+  "id": "3b.all_min",
+  "text": "each of the six cases in [0.92, 0.97] (smallest)",
+  "measured": 0.9420228329295746,
+  "lo": 0.92,
+  "hi": 0.97,
+  "source": "d13/read_adopted/d13.json",
+  "note": "",
+  "inside": true
+ },
+ {
+  "id": "3b.all_max",
+  "text": "each of the six cases in [0.92, 0.97] (largest)",
+  "measured": 0.9532596660811616,
+  "lo": 0.92,
+  "hi": 0.97,
+  "source": "d13/read_adopted/d13.json",
+  "note": "",
+  "inside": true
+ },
+ {
+  "id": "3c.c_rot",
+  "text": "shell / SONATA tip flap, c rotating: -7.61 % -> 'about -2.5 %' (no range written)",
+  "measured": -2.288498424601626,
+  "lo": null,
+  "hi": null,
+  "source": "d13/read_adopted/d13.json rows_new",
+  "note": "",
+  "inside": null
+ },
+ {
+  "id": "3c.c_parked",
+  "text": "shell / SONATA tip flap, c parked: -8.14 % -> 'about -3.1 %' (no range written)",
+  "measured": -2.485911768857463,
+  "lo": null,
+  "hi": null,
+  "source": "d13/read_adopted/d13.json rows_new",
+  "note": "",
+  "inside": null
+ },
+ {
+  "id": "3c.deck_sign",
+  "text": "deck / SONATA tip flap, c parked, 'changes sign to about +1.0 %': the sign is the written claim (magnitude has no range)",
+  "measured": 1.5761097914022137,
+  "lo": 0.0,
+  "hi": Infinity,
+  "source": "d13/read_adopted/d13.json rows_new",
+  "note": "magnitude +1.58 % against the 'about +1.0 %'",
+  "inside": true
+ },
+ {
+  "id": "3d.band",
+  "text": "band mean shell / SONATA section ratio 1.0976 -> 'about 1.03' (no range written)",
+  "measured": 1.0286795471069687,
+  "lo": null,
+  "hi": null,
+  "source": "d13/read_adopted/d13.json report.section_ratio",
+  "note": "",
+  "inside": null
+ },
+ {
+  "id": "3d.bare",
+  "text": "'bare' term of the split -8.89 pp -> 'about -3 pp' (no range written)",
+  "measured": -2.7879962411643477,
+  "lo": null,
+  "hi": null,
+  "source": "d13/read_adopted/d13.json report.split_c_rot_vs_sonata_pp",
+  "note": "",
+  "inside": null
+ },
+ {
+  "id": "3d.centrifugal",
+  "text": "centrifugal term within +-0.3 pp of its stored value (+0.526 pp)",
+  "measured": 0.1974133442558368,
+  "lo": 0.2260893387535881,
+  "hi": 0.8260893387535881,
+  "source": "d13/read_adopted/d13.json, d13/read_old/d13.json report.split_c_rot_vs_sonata_pp",
+  "note": "",
+  "inside": false
+ },
+ {
+  "id": "4a.tables",
+  "text": "the old table through the reader reproduces the stored T79 tables.md byte for byte (caption line removed)",
+  "measured": 1.0,
+  "lo": 1.0,
+  "hi": 1.0,
+  "source": "d14/tables_old.md, logs/l5_twoway/t79/tables.md",
+  "note": "",
+  "inside": true
+ },
+ {
+  "id": "4a.eb",
+  "text": "the old table reproduces the stored Euler-Bernoulli tips flap -8.145 %, edge -4.101 % (3 decimals)",
+  "measured": 0.00036976724475934475,
+  "lo": 0.0,
+  "hi": 0.0005,
+  "source": "d14/d14_old.json eb_diag",
+  "note": "",
+  "inside": true
+ },
+ {
+  "id": "4b.0.25-0.65",
+  "text": "SONATA / CLT band mean 0.25-0.65 equals T84's printed ratios within +-0.01",
+  "measured": 0.007692560495643375,
+  "lo": 0.0,
+  "hi": 0.01,
+  "source": "d14/d14_adopted.json band_over_clt, logs/l5_twoway/t84/RESULT.md",
+  "note": "differences (mine minus T84): {'ea': -0.0003, 'edge': 0.0002, 'flap': 0.0001, 'gj': -0.0077}; T84's GJ definition is not stated in its RESULT",
+  "inside": true
+ },
+ {
+  "id": "4b.0.2-0.85",
+  "text": "SONATA / CLT band mean 0.2-0.85 equals T84's printed ratios within +-0.01",
+  "measured": 0.02049332314953234,
+  "lo": 0.0,
+  "hi": 0.01,
+  "source": "d14/d14_adopted.json band_over_clt, logs/l5_twoway/t84/RESULT.md",
+  "note": "differences (mine minus T84): {'ea': -0.0001, 'edge': 0.0004, 'flap': -0.0, 'gj': -0.0205}; T84's GJ definition is not stated in its RESULT",
+  "inside": false
+ },
+ {
+  "id": "4b.branch",
+  "text": "band-mean SONATA flap / CLT 0.25-0.65 lies OUTSIDE the 0.88-0.92 branch (above 0.92)",
+  "measured": 0.9400737295855449,
+  "lo": 0.92,
+  "hi": Infinity,
+  "source": "d14/d14_adopted.json band_over_clt",
+  "note": "",
+  "inside": true
+ },
+ {
+  "id": "4c.flap",
+  "text": "Euler-Bernoulli flap tip shell / SONATA: -8.145 % -> about -3.1 % (range -4 .. -2)",
+  "measured": -2.345237137670042,
+  "lo": -4.0,
+  "hi": -2.0,
+  "source": "d14/d14_adopted.json eb_diag (diagonal K[4,4], the definition that reproduces -8.145)",
+  "note": "",
+  "inside": true
+ },
+ {
+  "id": "4c.edge",
+  "text": "Euler-Bernoulli edge tip shell / SONATA: -4.101 % -> about +1.5 % (range +0.5 .. +2.5)",
+  "measured": -0.17250741983467766,
+  "lo": 0.5,
+  "hi": 2.5,
+  "source": "d14/d14_adopted.json eb_diag (diagonal K[3,3], the definition that reproduces -4.101)",
+  "note": "the principal-axes variant gives 1.612 % (the old table: -2.823 %, not the stored -4.101)",
+  "inside": false
+ },
+ {
+  "id": "4d.count",
+  "text": "SONATA flap / CLT inside 0.88-0.92 at none of the 9 stations of 0.25-0.65",
+  "measured": 3.0,
+  "lo": 0.0,
+  "hi": 0.0,
+  "source": "d14/clt_stations_adopted.json",
+  "note": "adopted 3 of 9; the old table 1 of 9 (the README's 'none' was not true of the old table either)",
+  "inside": false
+ },
+ {
+  "id": "5a.found",
+  "text": "no calibrated f exists in the stored T75 products",
+  "measured": 0.0,
+  "lo": 0.0,
+  "hi": 0.0,
+  "source": "d12/d12.json stored_calibration",
+  "note": "",
+  "inside": true
+ },
+ {
+  "id": "5b.start",
+  "text": "secant start BDlin / shell on the old blade within 0.1 % of the style factor EI_flap x1.081 (0.25-0.65)",
+  "measured": 0.0010214406695998601,
+  "lo": 0.0,
+  "hi": 0.001,
+  "source": "d12/d12.json arith_adopted",
+  "note": "",
+  "inside": false
+ },
+ {
+  "id": "5b.effective",
+  "text": "factor the table change delivered at the tip, 1.0553 (4 decimals)",
+  "measured": 1.0552916111939898,
+  "lo": 1.0552499999999998,
+  "hi": 1.05535,
+  "source": "d12/d12.json arith_adopted",
+  "note": "",
+  "inside": true
+ },
+ {
+  "id": "5b.share",
+  "text": "share of the swap the old blade needed that the table delivered, 'about 0.69'",
+  "measured": 0.6885798816886095,
+  "lo": 0.6849999999999999,
+  "hi": 0.695,
+  "source": "d12/d12.json arith_adopted",
+  "note": "tolerance = half a unit of the written digit, not a README tolerance",
+  "inside": true
+ },
+ {
+  "id": "5b.needed",
+  "text": "factor still needed on the adopted blade, 'about 1.024'",
+  "measured": 1.0236962211992378,
+  "lo": 1.0235,
+  "hi": 1.0245,
+  "source": "d12/d12.json arith_adopted",
+  "note": "tolerance = half a unit of the written digit, not a README tolerance",
+  "inside": true
+ },
+ {
+  "id": "6a.ratio_min",
+  "text": "band-mean ratio of the five off-diagonal entries between 0.8 and 1.3, same sign (smallest)",
+  "measured": 1.0248249035754409,
+  "lo": 0.8,
+  "hi": 1.3,
+  "source": "d6a/couplings.json band",
+  "note": "",
+  "inside": true
+ },
+ {
+  "id": "6a.ratio_max",
+  "text": "band-mean ratio of the five off-diagonal entries between 0.8 and 1.3 (largest)",
+  "measured": 1.0942811603301792,
+  "lo": 0.8,
+  "hi": 1.3,
+  "source": "d6a/couplings.json band",
+  "note": "",
+  "inside": true
+ },
+ {
+  "id": "6a.coef",
+  "text": "dimensionless coefficient K_ij / sqrt(K_ii K_jj) changes by <= 0.05 absolute",
+  "measured": 0.008115976922489665,
+  "lo": 0.0,
+  "hi": 0.05,
+  "source": "d6a/couplings.json coef",
+  "note": "",
+  "inside": true
+ },
+ {
+  "id": "6b.tip_flap",
+  "text": "C04 adopted mean tip flap equals T3's adopted flexible run to 0.01 %",
+  "measured": 0.0,
+  "lo": 0.0,
+  "hi": 0.0001,
+  "source": "c04/c04.json means, logs/sonata_style0/t3/reads.json one_dt_flex.t3_new_flex",
+  "note": "",
+  "inside": true
+ },
+ {
+  "id": "6b.power_thrust",
+  "text": "C04 adopted power / thrust within 0.01 % of that run",
+  "measured": 0.0,
+  "lo": 0.0,
+  "hi": 0.0001,
+  "source": "c04/c04.json means, reads.json",
+  "note": "",
+  "inside": true
+ },
+ {
+  "id": "6b.old_bytes",
+  "text": "the old-blade copy's run.out data lines are byte-identical to the stored run (the pre-set control)",
+  "measured": 0.0,
+  "lo": 1.0,
+  "hi": 1.0,
+  "source": "c04/c04.json control_old_vs_stored",
+  "note": "",
+  "inside": false
+ }
+]

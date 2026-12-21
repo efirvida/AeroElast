@@ -1,0 +1,24 @@
+{
+ "stored_calibration": {
+  "found": false,
+  "scanned": [
+   "bd_cases_FAILED_negative_scale.json",
+   "dec_openfast.json",
+   "fields.json",
+   "twin_records.json"
+  ],
+  "values": []
+ },
+ "arith_adopted": {
+  "shell_tip_flap": 14.119445144642066,
+  "bdlin_old": 15.253208840000015,
+  "bdlin_new": 14.454022640000007,
+  "f_start_old": 1.0802980346425426,
+  "f_start_new": 1.0236962211992378,
+  "f_effective_tip": 1.0552916111939898,
+  "share_of_needed_swap": 0.6885798816886095,
+  "residual_after_adoption_pct": 2.3696221199237755
+ },
+ "style_ratio_EI_flap_0.25_0.65": 1.0814026232621545,
+ "style_ratio_EI_flap_0.20_0.85": 1.0661258377253238
+}

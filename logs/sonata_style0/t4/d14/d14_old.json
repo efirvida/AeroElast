@@ -1,0 +1,66 @@
+{
+ "table": "logs/l3v2/p7n71/sections/sonata_yaml.json",
+ "table_sha256": "cad5495fe1cffb9f4d54ac899cd9b8c561e910c69a9cf4243d52701f2804fd99",
+ "eb_diag": {
+  "flap_shell_vs_sonata_pct": -8.145369767244759,
+  "flap_shell_vs_deck_pct": -4.007922090207183,
+  "flap_deck_vs_sonata_pct": -4.310197015347117,
+  "edge_shell_vs_sonata_pct": -4.100852844760627,
+  "edge_shell_vs_deck_pct": 6.334384747066091,
+  "edge_deck_vs_sonata_pct": -9.813606028425003,
+  "tip_m": {
+   "flap_deck": 14.528292580438013,
+   "edge_deck": 0.5926247936324098,
+   "flap_shell": 13.946009932776706,
+   "edge_shell": 0.630163928167593,
+   "flap_sonata": 15.182696721371784,
+   "edge_sonata": 0.6571110868665995
+  }
+ },
+ "eb_principal": {
+  "flap_shell_vs_sonata_pct": -8.440043322710089,
+  "flap_shell_vs_deck_pct": -4.197781045656068,
+  "flap_deck_vs_sonata_pct": -4.428146157111179,
+  "edge_shell_vs_sonata_pct": -2.822894121955688,
+  "edge_shell_vs_deck_pct": 7.560839554914245,
+  "edge_deck_vs_sonata_pct": -9.653823566121023,
+  "tip_m": {
+   "flap_deck": 14.678234366452225,
+   "edge_deck": 0.6367538558419235,
+   "flap_shell": 14.062074226380318,
+   "edge_shell": 0.6848977932418613,
+   "flap_sonata": 15.35832337267609,
+   "edge_sonata": 0.704793363677034
+  }
+ },
+ "band_over_clt": {
+  "0.25-0.65": {
+   "edge": 0.8804329812200904,
+   "flap": 0.8694577491199653,
+   "gj": 0.9495840027544248,
+   "ea": 0.9171199618315065
+  },
+  "0.2-0.85": {
+   "edge": 0.9031764943592754,
+   "flap": 0.9137473408798487,
+   "gj": 1.0102600503474417,
+   "ea": 0.9325562197911876
+  }
+ },
+ "band_over_old": {
+  "0.25-0.65": {
+   "edge": 1.0,
+   "flap": 1.0,
+   "gj": 1.0,
+   "ea": 1.0,
+   "mass": 1.0
+  },
+  "0.2-0.85": {
+   "edge": 1.0,
+   "flap": 1.0,
+   "gj": 1.0,
+   "ea": 1.0,
+   "mass": 1.0
+  }
+ }
+}

@@ -1,0 +1,106 @@
+slurmstepd: error: Unable to create TMPDIR [/tmp/gpptw5r5/ga5qWeMg]: No such file or directory
+slurmstepd: error: Setting TMPDIR to /tmp
+logs/sonata_style0/t4/README.md: OK
+job 11794977 T4 BeamDyn start 2026-12-21T11:57:59-03:00; host sdumont6259; tree abdd29fd
+blade sha256: old 7fd81ce352951c9e adopted 1891864880f08d07
+== D10 control: OLD blade 2026-12-21T11:57:59-03:00
+blade: /scratch/leahk/eduardo.donestevez/fem-shell/logs/l5_twoway/t3/IEA-15-240-RWT_BeamDyn_blade_sonata.dat
+WARNING: There was an error initializing an OpenFabrics device.
+[     9s] base 0.95 R rdzr -0.442615 tangent -0.447788
+[     9s] t64_all_nl: 0.95 R rdzr -3.816999 tangent -3.918726
+[    10s] t64_all_lin: 0.95 R rdzr -3.368858 tangent -3.480767
+[    10s] t51_all_nl: 0.95 R rdzr -3.787966 tangent -3.889280
+[    11s] t51_all_lin: 0.95 R rdzr -3.341254 tangent -3.452542
+[    11s] written logs/sonata_style0/t4/d10/bd_old.json
+G-A3: {'t64': (8.880088079693422e-15, 4.440892098500626e-15, True), 't51': (4.165866646732093e-16, 2.886579864025407e-15, True)}
+d10 old rc 0
+{"max_rel": 0.0, "where": "", "n": 8, "limit": 1e-06, "ok": true}
+== D10 control PASS; adopted 2026-12-21T11:58:15-03:00
+blade: /scratch/leahk/eduardo.donestevez/fem-shell/logs/sonata_style0/t2/products/IEA-15-240-RWT_BeamDyn_blade_sonata_style0_t2.dat
+WARNING: There is at least non-excluded one OpenFabrics device found,
+[     3s] base 0.95 R rdzr -0.458075 tangent -0.463091
+[     4s] t64_all_nl: 0.95 R rdzr -3.943000 tangent -4.038512
+[     4s] t64_all_lin: 0.95 R rdzr -3.506541 tangent -3.612078
+[     5s] t51_all_nl: 0.95 R rdzr -3.913381 tangent -4.008517
+[     5s] t51_all_lin: 0.95 R rdzr -3.478324 tangent -3.583274
+[     5s] written logs/sonata_style0/t4/d10/bd_adopted.json
+G-A3: {'t64': (8.880088079693422e-15, 4.440892098500626e-15, True), 't51': (4.165866646732093e-16, 2.886579864025407e-15, True)}
+d10 adopted rc 0
+== D15 control: OLD blade 2026-12-21T11:58:22-03:00
+WARNING: There is at least non-excluded one OpenFabrics device found,
+[     4s] V0: F1 +14.92177 E1 -1.52888 W3 -3.81700 nodes 51 G-D3 True
+G-D1 True G-D2 True {'nl': 0.0, 'lin': 0.0}
+[     4s] O6: F1 +14.77612 E1 -1.51485 W3 -4.25462 nodes 51 G-D3 True
+[     5s] O8: F1 +14.83496 E1 -1.52106 W3 -3.92049 nodes 51 G-D3 True
+[     7s] O12: F1 +14.98748 E1 -1.53384 W3 -3.74775 nodes 51 G-D3 True
+[     8s] O14: F1 +15.01759 E1 -1.53516 W3 -3.70641 nodes 51 G-D3 True
+[     9s] R1: F1 +15.04417 E1 -1.54978 W3 -3.85249 nodes 26 G-D3 True
+[    11s] R4: F1 +14.89232 E1 -1.52405 W3 -3.80966 nodes 101 G-D3 True
+[    12s] R8: F1 +14.88500 E1 -1.52286 W3 -3.80783 nodes 201 G-D3 True
+[    14s] O14R4: F1 +14.98832 E1 -1.53036 W3 -3.70641 nodes 101 G-D3 True
+[    16s] G1: F1 +15.00043 E1 -1.52537 W3 -3.83232 nodes 11 G-D3 True
+[    18s] G2: F1 +14.98992 E1 -1.52203 W3 -3.64798 nodes 22 G-D3 True
+[    20s] G3: F1 +15.04094 E1 -1.53036 W3 -3.62952 nodes 33 G-D3 True
+[    24s] G4: F1 +15.04376 E1 -1.53288 W3 -3.61599 nodes 44 G-D3 True
+[    25s] V0dt: F1 +14.92177 E1 -1.52888 W3 -3.81700 nodes 51 G-D3 True
+[    26s] G1dt01: F1 +15.00043 E1 -1.52537 W3 -3.83232 nodes 11 G-D3 True
+d15 old rc 0
+control: {'ok': True, 'max_rel': 0.0, 'where': '', 'limit': 1e-06, 'failed': []}
+== D15 control PASS; adopted 2026-12-21T11:58:51-03:00
+WARNING: There was an error initializing an OpenFabrics device.
+[     4s] V0: F1 +14.17374 E1 -1.45248 W3 -3.94300 nodes 51 G-D3 True
+G-D1 True G-D2 True {'nl': 0.0, 'lin': 0.0}
+[     5s] O6: F1 +14.04772 E1 -1.43953 W3 -4.39965 nodes 51 G-D3 True
+[     6s] O8: F1 +14.09247 E1 -1.44531 W3 -4.04968 nodes 51 G-D3 True
+[     7s] O12: F1 +14.23630 E1 -1.45725 W3 -3.87780 nodes 51 G-D3 True
+[     9s] O14: F1 +14.26523 E1 -1.45859 W3 -3.83715 nodes 51 G-D3 True
+[    10s] R1: F1 +14.29239 E1 -1.47260 W3 -3.97736 nodes 26 G-D3 True
+[    11s] R4: F1 +14.14538 E1 -1.44785 W3 -3.93604 nodes 101 G-D3 True
+[    12s] R8: F1 +14.13833 E1 -1.44672 W3 -3.93430 nodes 201 G-D3 True
+[    16s] O14R4: F1 +14.23705 E1 -1.45399 W3 -3.83743 nodes 101 G-D3 True
+[    17s] G1: F1 +14.26987 E1 -1.44972 W3 -3.95759 nodes 11 G-D3 True
+[    19s] G2: F1 +14.23725 E1 -1.44550 W3 -3.77557 nodes 22 G-D3 True
+[    21s] G3: F1 +14.28736 E1 -1.45390 W3 -3.75969 nodes 33 G-D3 True
+[    25s] G4: F1 +14.29051 E1 -1.45678 W3 -3.74484 nodes 44 G-D3 True
+[    27s] V0dt: F1 +14.17374 E1 -1.45248 W3 -3.94300 nodes 51 G-D3 True
+[    29s] G1dt01: F1 +14.26987 E1 -1.44972 W3 -3.95759 nodes 11 G-D3 True
+d15 adopted rc 0
+== D13 control: OLD blade 2026-12-21T11:59:21-03:00
+[     1s] G-A3 c: True  G-A3b c: True
+[     1s] G-A3 a: True  G-A3b a: True
+[     1s] G-A3 b: True  G-A3b b: True
+WARNING: There is at least non-excluded one OpenFabrics device found,
+[     5s] G-R R2: 15.253208840 vs stored 15.253208840: {'new': 15.253208840000015, 'stored': 15.253208840000015, 'rel': 0.0, 'limit': 1e-06, 'pass': True}
+[     7s] sonata rot a: tip flap increment 62.142945
+[     8s] sonata rot b: tip flap increment 8.424557
+[     8s] sonata parked a: tip flap increment 67.639344
+[     9s] sonata parked b: tip flap increment 9.301204
+[     9s] sonata parked c: tip flap increment 15.611618
+[    10s] deck rot a: tip flap increment 60.070503
+[    10s] deck rot b: tip flap increment 8.098328
+[    10s] deck rot c: tip flap increment 13.523710
+[    11s] deck parked a: tip flap increment 65.301811
+[    11s] deck parked b: tip flap increment 8.926020
+[    12s] deck parked c: tip flap increment 14.938291
+[    12s] done
+d13 old rc 0
+== D13 control PASS; adopted 2026-12-21T11:59:36-03:00
+[     1s] G-A3 c: True  G-A3b c: True
+[     1s] G-A3 a: True  G-A3b a: True
+[     1s] G-A3 b: True  G-A3b b: True
+WARNING: There is at least non-excluded one OpenFabrics device found,
+[     4s] G-R R2: 14.454022640 vs stored 15.253208840: {'new': 14.454022640000007, 'stored': 15.253208840000015, 'rel': 0.052394627804755574, 'limit': 1e-06, 'pass': True, 'note': "recorded, not blocking: the stored value is the OLD blade's (T4 README D13)"}
+[     5s] sonata rot a: tip flap increment 59.238363
+[     5s] sonata rot b: tip flap increment 7.977116
+[     6s] sonata parked a: tip flap increment 64.243018
+[     6s] sonata parked b: tip flap increment 8.774928
+[     6s] sonata parked c: tip flap increment 14.706501
+[     7s] deck rot a: tip flap increment 60.070503
+[     7s] deck rot b: tip flap increment 8.098328
+[     8s] deck rot c: tip flap increment 13.523710
+[     8s] deck parked a: tip flap increment 65.301811
+[     9s] deck parked b: tip flap increment 8.926020
+[     9s] deck parked c: tip flap increment 14.938291
+[     9s] done
+d13 adopted rc 0
+end 2026-12-21T11:59:47-03:00 rc 0

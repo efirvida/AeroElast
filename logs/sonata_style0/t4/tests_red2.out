@@ -1,0 +1,19 @@
+                              ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'sonata_style0_t4' has no attribute 'check_expectations'
+________ test_every_expectation_item_names_where_its_number_comes_from _________
+tools/tests/test_sonata_style0_t4.py:425: in test_every_expectation_item_names_where_its_number_comes_from
+    assert "expectations" in S.COMMANDS
+E   AssertionError: assert 'expectations' in {'c04-decks': <function cmd_c04_decks at 0x7f8e226d7e20>, 'c04-read': <function cmd_c04_read at 0x7f8e226d7c40>, 'c10-read': <function cmd_c10_read at 0x7f8e226d7ce0>, 'c11-read': <function cmd_c11_read at 0x7f8e226d7d80>, ...}
+E    +  where {'c04-decks': <function cmd_c04_decks at 0x7f8e226d7e20>, 'c04-read': <function cmd_c04_read at 0x7f8e226d7c40>, 'c10-read': <function cmd_c10_read at 0x7f8e226d7ce0>, 'c11-read': <function cmd_c11_read at 0x7f8e226d7d80>, ...} = S.COMMANDS
+=========================== short test summary info ============================
+FAILED tools/tests/test_sonata_style0_t4.py::test_runout_common_matches_channels_by_name_and_counts_the_extra_ones
+FAILED tools/tests/test_sonata_style0_t4.py::test_runout_common_scales_a_difference_by_the_range_of_the_channel_not_by_the_value
+FAILED tools/tests/test_sonata_style0_t4.py::test_runout_common_refuses_a_different_number_of_rows_and_a_channel_that_is_constant_zero_but_moves
+FAILED tools/tests/test_sonata_style0_t4.py::test_profile_shift_is_scaled_by_the_range_of_the_reference_profile
+FAILED tools/tests/test_sonata_style0_t4.py::test_expectations_cover_every_item_and_report_inside_and_outside
+FAILED tools/tests/test_sonata_style0_t4.py::test_every_expectation_item_names_where_its_number_comes_from
+========================= 6 failed, 42 passed in 6.09s =========================
+E   TypeError: runout_common() got an unexpected keyword argument 'only'
+=========================== short test summary info ============================
+FAILED tools/tests/test_sonata_style0_t4.py::test_runout_common_can_be_restricted_to_named_channels
+======================= 1 failed, 48 deselected in 0.49s =======================

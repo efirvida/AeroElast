@@ -1,0 +1,83 @@
+{
+ "control_old_vs_stored": {
+  "identical": false,
+  "n_lines": 6001,
+  "n_lines_stored": 6001,
+  "max_rel": 3.283e+282,
+  "where": "line 3304 column 611"
+ },
+ "adopted_vs_stored": {
+  "identical": false,
+  "n_lines": 6001,
+  "n_lines_stored": 6001,
+  "max_rel": 2.499e+300,
+  "where": "line 43 column 977"
+ },
+ "old_vs_stored_means": {
+  "max_rel": 1.6079574600304338e-06,
+  "where": "tip/TDyr",
+  "n": 8,
+  "missing": []
+ },
+ "adopted_over_stored_means": {
+  "tip_flap": 0.9431344331285527,
+  "tip_edge": 0.9454645147907967,
+  "power_MW": 0.999818209785907,
+  "thrust_MN": 0.9975679761617844,
+  "torque_MNm": 0.9998091932390589
+ },
+ "ad_loads_adopted_vs_stored": {
+  "Fn": 1.1583515872548242,
+  "Ft": 0.09319845001941686,
+  "Mm": 0.003161650615151941,
+  "Cl": 1.1109717333503915,
+  "Cd": 0.0039525355151879115,
+  "Cm": 0.004241104968724654,
+  "Theta": 0.1436990324294658,
+  "Curve": 0.10347459316738519
+ }
+}
+{
+ "stored": {
+  "tip": {
+   "TDxr": 15.035239294710326,
+   "TDyr": -1.5665163727959697,
+   "TDzr": -0.6128593198992444
+  },
+  "tip_rdzr_deg": -3.9946937297986493,
+  "rotor": {
+   "power_MW": 15.310919395465994,
+   "thrust_MN": 2.184329974811083,
+   "torque_MNm": 19.339861460957177
+  },
+  "n_samples": 794
+ },
+ "old": {
+  "tip": {
+   "TDxr": 15.035251889168766,
+   "TDyr": -1.5665188916876576,
+   "TDzr": -0.6128595717884131
+  },
+  "tip_rdzr_deg": -3.9946879586778143,
+  "rotor": {
+   "power_MW": 15.310906801007555,
+   "thrust_MN": 2.184331234256927,
+   "torque_MNm": 19.33984886649874
+  },
+  "n_samples": 794
+ },
+ "adopted": {
+  "tip": {
+   "TDxr": 14.180251889168764,
+   "TDyr": -1.4810856423173804,
+   "TDzr": -0.4929996221662468
+  },
+  "tip_rdzr_deg": -4.127280993444059,
+  "rotor": {
+   "power_MW": 15.308136020151132,
+   "thrust_MN": 2.1790176322418136,
+   "torque_MNm": 19.336171284634762
+  },
+  "n_samples": 794
+ }
+}

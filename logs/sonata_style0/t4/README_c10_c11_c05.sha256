@@ -1,0 +1,2 @@
+21f0202c3086e137267b8f64a1dba875058004cc85f5bbdac5201b543429102a  README_c10_c11_c05.md
+written 2026-12-21T16:10:13-03:00, before any run of C10 / C11 / C05; embedded in scripts/slurm/sonata_style0_t4_{c10,c11,c05}.sbatch (checked at job start); README.md and its sha are untouched
