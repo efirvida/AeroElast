@@ -1,0 +1,125 @@
+{
+ "gates": {
+  "G-R0 rigid construction on the OLD blade = stored rigid blade file": {
+   "ok": true,
+   "sha256_built": "fc143a7dc32c11556b0c860e02d0d3cad9954c9319df940bc45ae930b6850d5f",
+   "sha256_stored": "fc143a7dc32c11556b0c860e02d0d3cad9954c9319df940bc45ae930b6850d5f",
+   "stored": "/scratch/leahk/eduardo.donestevez/l5_twoway/t3/rigid/IEA-15-240-RWT_BeamDyn_blade.dat"
+  },
+  "T84 style-0 deck carries T84's blade": {
+   "ok": true
+  },
+  "G-T0 `l5tw_t3_run.decks` with the OLD blade reproduces the stored t3 inputs": {
+   "differing": {
+    "flex": [],
+    "rigid": []
+   },
+   "common_identical": true,
+   "ok": true
+  }
+ },
+ "cases": {
+  "rig_dt010": {
+   "dst": "/scratch/leahk/eduardo.donestevez/tmp/sonata_style0/t3/runs/rig_dt010/rigid",
+   "differing": [
+    "IEA-15-240-RWT_BeamDyn_blade.dat"
+   ],
+   "expected": [
+    "IEA-15-240-RWT_BeamDyn_blade.dat"
+   ],
+   "ok": true,
+   "blade_sha256": "e13e017e8bd1513a13877b244ad75b924957602b490c7c4c01c683e5e5abd183"
+  },
+  "rig_dt005": {
+   "dst": "/scratch/leahk/eduardo.donestevez/tmp/sonata_style0/t3/runs/rig_dt005/rigid",
+   "differing": [
+    "IEA-15-240-RWT_BeamDyn_blade.dat"
+   ],
+   "expected": [
+    "IEA-15-240-RWT_BeamDyn_blade.dat"
+   ],
+   "ok": true,
+   "blade_sha256": "e13e017e8bd1513a13877b244ad75b924957602b490c7c4c01c683e5e5abd183"
+  },
+  "rig_dt0025": {
+   "dst": "/scratch/leahk/eduardo.donestevez/tmp/sonata_style0/t3/runs/rig_dt0025/rigid",
+   "differing": [
+    "IEA-15-240-RWT_BeamDyn_blade.dat"
+   ],
+   "expected": [
+    "IEA-15-240-RWT_BeamDyn_blade.dat"
+   ],
+   "ok": true,
+   "blade_sha256": "e13e017e8bd1513a13877b244ad75b924957602b490c7c4c01c683e5e5abd183"
+  },
+  "rig_dt00125": {
+   "dst": "/scratch/leahk/eduardo.donestevez/tmp/sonata_style0/t3/runs/rig_dt00125/rigid",
+   "differing": [
+    "IEA-15-240-RWT_BeamDyn_blade.dat"
+   ],
+   "expected": [
+    "IEA-15-240-RWT_BeamDyn_blade.dat"
+   ],
+   "ok": true,
+   "blade_sha256": "e13e017e8bd1513a13877b244ad75b924957602b490c7c4c01c683e5e5abd183"
+  },
+  "x1_flex_dt010": {
+   "dst": "/scratch/leahk/eduardo.donestevez/tmp/sonata_style0/t3/runs/x1_flex_dt010/flex",
+   "differing": [
+    "IEA-15-240-RWT_BeamDyn_blade.dat"
+   ],
+   "expected": [
+    "IEA-15-240-RWT_BeamDyn_blade.dat"
+   ],
+   "ok": true,
+   "blade_sha256": "1891864880f08d07755d31fa745dc6231545d9ff6ae8a227c1cef2edafee853b",
+   "differing_from_T84_deck": [
+    "IEA-15-240-RWT_BeamDyn_blade.dat"
+   ],
+   "ok_vs_T84": true
+  },
+  "k0_rigid_dt010": {
+   "dst": "/scratch/leahk/eduardo.donestevez/tmp/sonata_style0/t3/runs/k0_rigid_dt010/rigid",
+   "differing": [],
+   "expected": [],
+   "ok": true,
+   "blade_sha256": "fc143a7dc32c11556b0c860e02d0d3cad9954c9319df940bc45ae930b6850d5f"
+  },
+  "k1_flex_dt010": {
+   "dst": "/scratch/leahk/eduardo.donestevez/tmp/sonata_style0/t3/runs/k1_flex_dt010/flex",
+   "differing": [
+    "IEA-15-240-RWT_BeamDyn_blade.dat"
+   ],
+   "expected": [
+    "IEA-15-240-RWT_BeamDyn_blade.dat"
+   ],
+   "ok": true,
+   "blade_sha256": "cb24f9449ef23a0d24bea0a9e1381e2f1214f88343d5584793f9d1faa47bbbf0",
+   "differing_from_T84_deck": [],
+   "ok_vs_T84": true
+  },
+  "t3_flex": {
+   "dst": "/scratch/leahk/eduardo.donestevez/tmp/sonata_style0/t3/runs/t3/flex",
+   "differing": [
+    "IEA-15-240-RWT_BeamDyn_blade.dat"
+   ],
+   "expected": [
+    "IEA-15-240-RWT_BeamDyn_blade.dat"
+   ],
+   "ok": true,
+   "blade_sha256": "1891864880f08d07755d31fa745dc6231545d9ff6ae8a227c1cef2edafee853b"
+  },
+  "t3_rigid": {
+   "dst": "/scratch/leahk/eduardo.donestevez/tmp/sonata_style0/t3/runs/t3/rigid",
+   "differing": [
+    "IEA-15-240-RWT_BeamDyn_blade.dat"
+   ],
+   "expected": [
+    "IEA-15-240-RWT_BeamDyn_blade.dat"
+   ],
+   "ok": true,
+   "blade_sha256": "e13e017e8bd1513a13877b244ad75b924957602b490c7c4c01c683e5e5abd183"
+  }
+ },
+ "ok": true
+}

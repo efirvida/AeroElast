@@ -1,0 +1,47 @@
+slurmstepd: error: Unable to create TMPDIR [/tmp/gpptw5r5/gaMkeTsY]: No such file or directory
+slurmstepd: error: Setting TMPDIR to /tmp
+logs/sonata_style0/t3/README.md: OK
+job 11794931 T3 OpenFAST start 2026-12-21T11:18:45-03:00; host sdumont6259; tree 9ff75b4e; runs: rig_dt010/rigid rig_dt005/rigid t3/flex t3/rigid x1_flex_dt010/flex k0_rigid_dt010/rigid k1_flex_dt010/flex
+openfast k0_rigid_dt010/rigid exit 0 wall 174 s 2026-12-21T11:21:40-03:00
+openfast t3/rigid exit 0 wall 174 s 2026-12-21T11:21:40-03:00
+openfast rig_dt010/rigid exit 0 wall 175 s 2026-12-21T11:21:41-03:00
+openfast k1_flex_dt010/flex exit 0 wall 199 s 2026-12-21T11:22:05-03:00
+openfast t3/flex exit 0 wall 199 s 2026-12-21T11:22:05-03:00
+openfast x1_flex_dt010/flex exit 0 wall 201 s 2026-12-21T11:22:07-03:00
+openfast rig_dt005/rigid exit 0 wall 326 s 2026-12-21T11:24:12-03:00
+== rig_dt010/rigid
+
+  OpenFAST terminated normally.
+
+-rw-r--r-- 1 eduardo.donestevez leahk 129261185 Dec 21 11:21 /scratch/leahk/eduardo.donestevez/tmp/sonata_style0/t3/runs/rig_dt010/rigid/run.out
+== rig_dt005/rigid
+
+  OpenFAST terminated normally.
+
+-rw-r--r-- 1 eduardo.donestevez leahk 258477185 Dec 21 11:24 /scratch/leahk/eduardo.donestevez/tmp/sonata_style0/t3/runs/rig_dt005/rigid/run.out
+== t3/flex
+
+  OpenFAST terminated normally.
+
+-rw-r--r-- 1 eduardo.donestevez leahk 94815445 Dec 21 11:22 /scratch/leahk/eduardo.donestevez/tmp/sonata_style0/t3/runs/t3/flex/run.out
+== t3/rigid
+
+  OpenFAST terminated normally.
+
+-rw-r--r-- 1 eduardo.donestevez leahk 94815445 Dec 21 11:21 /scratch/leahk/eduardo.donestevez/tmp/sonata_style0/t3/runs/t3/rigid/run.out
+== x1_flex_dt010/flex
+
+  OpenFAST terminated normally.
+
+-rw-r--r-- 1 eduardo.donestevez leahk 129261185 Dec 21 11:22 /scratch/leahk/eduardo.donestevez/tmp/sonata_style0/t3/runs/x1_flex_dt010/flex/run.out
+== k0_rigid_dt010/rigid
+
+  OpenFAST terminated normally.
+
+-rw-r--r-- 1 eduardo.donestevez leahk 129261185 Dec 21 11:21 /scratch/leahk/eduardo.donestevez/tmp/sonata_style0/t3/runs/k0_rigid_dt010/rigid/run.out
+== k1_flex_dt010/flex
+
+  OpenFAST terminated normally.
+
+-rw-r--r-- 1 eduardo.donestevez leahk 129261185 Dec 21 11:22 /scratch/leahk/eduardo.donestevez/tmp/sonata_style0/t3/runs/k1_flex_dt010/flex/run.out
+end 2026-12-21T11:24:12-03:00

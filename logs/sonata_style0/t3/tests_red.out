@@ -1,0 +1,8 @@
+tools/tests/test_sonata_style0_t3.py:16: in <module>
+    import sonata_style0_t3 as S  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ModuleNotFoundError: No module named 'sonata_style0_t3'
+=========================== short test summary info ============================
+ERROR tools/tests/test_sonata_style0_t3.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+=============================== 1 error in 0.53s ===============================

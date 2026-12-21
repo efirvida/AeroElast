@@ -1,0 +1,2 @@
+{"flex rows of the new table = T84's stored q0 (same machinery)": True, 'G-K0 rigid control, OLD rigid blade, DT 0.01 vs the stored run': True, "G-K1 flexible control, T84's blade, DT 0.01 vs T84's stored run": True}
+G-K0 {'max_rel': 0.0, 'where': '', 'n': 19} G-K1 {'max_rel': 0.0, 'where': '', 'n': 19}

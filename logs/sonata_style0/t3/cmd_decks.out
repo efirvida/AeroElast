@@ -1,0 +1,16 @@
+decks under /scratch/leahk/eduardo.donestevez/tmp/sonata_style0/t3/runs/t3
+decks under /scratch/leahk/eduardo.donestevez/tmp/sonata_style0/t3/gates/t3_oldblade
+{
+ "G-R0 rigid construction on the OLD blade = stored rigid blade file": true,
+ "T84 style-0 deck carries T84's blade": true,
+ "G-T0 `l5tw_t3_run.decks` with the OLD blade reproduces the stored t3 inputs": true,
+ "rig_dt010": true,
+ "rig_dt005": true,
+ "rig_dt0025": true,
+ "rig_dt00125": true,
+ "x1_flex_dt010": true,
+ "k0_rigid_dt010": true,
+ "k1_flex_dt010": true,
+ "t3_flex": true,
+ "t3_rigid": true
+}

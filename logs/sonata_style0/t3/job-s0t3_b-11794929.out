@@ -1,0 +1,17 @@
+slurmstepd: error: Unable to create TMPDIR [/tmp/gpptw5r5/gaMkeTsY]: No such file or directory
+slurmstepd: error: Setting TMPDIR to /tmp
+logs/sonata_style0/t3/README.md: OK
+job 11794929 T3 OpenFAST start 2026-12-21T11:18:49-03:00; host sdumont6048; tree 9ff75b4e; runs: rig_dt0025/rigid rig_dt00125/rigid
+openfast rig_dt0025/rigid exit 0 wall 562 s 2026-12-21T11:28:11-03:00
+openfast rig_dt00125/rigid exit 0 wall 1124 s 2026-12-21T11:37:33-03:00
+== rig_dt0025/rigid
+
+  OpenFAST terminated normally.
+
+-rw-r--r-- 1 eduardo.donestevez leahk 516909185 Dec 21 11:28 /scratch/leahk/eduardo.donestevez/tmp/sonata_style0/t3/runs/rig_dt0025/rigid/run.out
+== rig_dt00125/rigid
+
+  OpenFAST terminated normally.
+
+-rw-r--r-- 1 eduardo.donestevez leahk 258477185 Dec 21 11:37 /scratch/leahk/eduardo.donestevez/tmp/sonata_style0/t3/runs/rig_dt00125/rigid/run.out
+end 2026-12-21T11:37:33-03:00
