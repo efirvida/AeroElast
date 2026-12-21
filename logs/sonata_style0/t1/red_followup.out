@@ -1,0 +1,45 @@
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE <class 'SystemExit'>
+----------------------------- Captured stdout call -----------------------------
+cutoff_style 0
+MatID 1 CarbonUD area 1.00000
+MatID 2 adhesive area 0.50000
+MatID 3 medium_density_foam area 0.25000
+total 1.75000
+LAYER seg0 id1001 S=[0.1000,0.2000] t=0.01000 mat1 test
+LAYER seg0 id1001 S=[0.1000,0.2000] t=0.01000 mat1 test
+__________ test_readback_names_requested_and_actual_and_covers_layers __________
+tools/tests/test_sonata_style0_resume.py:212: in test_readback_names_requested_and_actual_and_covers_layers
+    L7.verify_cutoff_style(job, 0, 0.5)
+    ^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'l7n_sonata' has no attribute 'verify_cutoff_style'. Did you mean: 'parse_cutoff_style'?
+________ test_readback_rejects_the_string_that_sonata_would_turn_into_2 ________
+tools/tests/test_sonata_style0_resume.py:222: in test_readback_rejects_the_string_that_sonata_would_turn_into_2
+    L7.verify_cutoff_style(job, 0, 0.5)
+    ^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'l7n_sonata' has no attribute 'verify_cutoff_style'. Did you mean: 'parse_cutoff_style'?
+=========================== short test summary info ============================
+FAILED tools/tests/test_sonata_style0_resume.py::test_an_interrupted_run_is_resumed_only_by_its_own_style[style2_run-dat_written_then_interrupted-l7n]
+FAILED tools/tests/test_sonata_style0_resume.py::test_an_interrupted_run_is_resumed_only_by_its_own_style[style2_run-dat_written_then_interrupted-t9]
+FAILED tools/tests/test_sonata_style0_resume.py::test_an_interrupted_run_is_resumed_only_by_its_own_style[style0_run-dat_written_then_interrupted-l7n]
+FAILED tools/tests/test_sonata_style0_resume.py::test_an_interrupted_run_is_resumed_only_by_its_own_style[style0_run-dat_written_then_interrupted-t9]
+FAILED tools/tests/test_sonata_style0_resume.py::test_a_station_interrupted_while_writing_leaves_no_dat_for_a_reader[l7n]
+FAILED tools/tests/test_sonata_style0_resume.py::test_a_station_interrupted_while_writing_leaves_no_dat_for_a_reader[t9]
+FAILED tools/tests/test_sonata_style0_resume.py::test_l7n_refuses_a_directory_built_with_another_variant_or_mesh[first0-second0]
+FAILED tools/tests/test_sonata_style0_resume.py::test_l7n_refuses_a_directory_built_with_another_variant_or_mesh[first1-second1]
+FAILED tools/tests/test_sonata_style0_resume.py::test_l7n_refuses_a_directory_built_with_another_variant_or_mesh[first2-second2]
+FAILED tools/tests/test_sonata_style0_resume.py::test_l7n_refuses_a_directory_built_from_another_yaml
+FAILED tools/tests/test_sonata_style0_resume.py::test_the_cache_key_and_status_are_one_copy_shared_by_both_drivers
+FAILED tools/tests/test_sonata_style0_resume.py::test_a_blade_that_does_not_take_the_style_stops_the_station_drivers_with_no_product[l7n-force2]
+FAILED tools/tests/test_sonata_style0_resume.py::test_a_blade_that_does_not_take_the_style_stops_the_station_drivers_with_no_product[l7n-ignore]
+FAILED tools/tests/test_sonata_style0_resume.py::test_a_blade_that_does_not_take_the_style_stops_the_station_drivers_with_no_product[t9-force2]
+FAILED tools/tests/test_sonata_style0_resume.py::test_a_blade_that_does_not_take_the_style_stops_the_station_drivers_with_no_product[t9-ignore]
+FAILED tools/tests/test_sonata_style0_resume.py::test_w1_export_stops_with_no_product[force2]
+FAILED tools/tests/test_sonata_style0_resume.py::test_w1_export_stops_with_no_product[ignore]
+FAILED tools/tests/test_sonata_style0_resume.py::test_w1_variants_stop_with_no_product[force2]
+FAILED tools/tests/test_sonata_style0_resume.py::test_w1_variants_stop_with_no_product[ignore]
+FAILED tools/tests/test_sonata_style0_resume.py::test_w2_cap_stops_with_no_product[force2]
+FAILED tools/tests/test_sonata_style0_resume.py::test_w2_cap_stops_with_no_product[ignore]
+FAILED tools/tests/test_sonata_style0_resume.py::test_readback_names_requested_and_actual_and_covers_layers
+FAILED tools/tests/test_sonata_style0_resume.py::test_readback_rejects_the_string_that_sonata_would_turn_into_2
+========================= 23 failed, 7 passed in 1.42s =========================

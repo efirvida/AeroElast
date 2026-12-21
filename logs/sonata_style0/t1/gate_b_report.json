@@ -1,0 +1,223 @@
+{
+ "gate": "G-b",
+ "cutoff_style": 2,
+ "tolerance": 1e-09,
+ "new_dir": "logs/sonata_style0/t1/gate_b",
+ "ref_table": "logs/l3v2/p7n71/sections/sonata_yaml.json",
+ "ref_station_dirs": "logs/l3v2/p7n71/sonata,logs/l3v2/p7n71/sonata_extra",
+ "status_failed": {
+  "0.550000": "FAILED RuntimeError: Standard_ConstructionError: Geom2d_BSplineCurve::InsertKnots raised from method Segment of class Geom2d_BSplineCurve"
+ },
+ "table": {
+  "eta_equal": true,
+  "interp_equal": true,
+  "interp_new": "deck stations SONATA could not build and filled by linear interpolation of the neighbouring SONATA stations: [0.55]",
+  "interp_ref": "deck stations SONATA could not build and filled by linear interpolation of the neighbouring SONATA stations: [0.55]",
+  "K": {
+   "max": 4.3024800696909066e-14,
+   "eta": 0.1,
+   "bitwise_zero": false
+  },
+  "K_per_station": {
+   "0.000": 0.0,
+   "0.010": 0.0,
+   "0.020": 0.0,
+   "0.030": 0.0,
+   "0.040": 0.0,
+   "0.050": 0.0,
+   "0.075": 0.0,
+   "0.100": 4.3024800696909066e-14,
+   "0.150": 0.0,
+   "0.200": 0.0,
+   "0.250": 0.0,
+   "0.300": 0.0,
+   "0.350": 0.0,
+   "0.400": 0.0,
+   "0.450": 0.0,
+   "0.500": 0.0,
+   "0.550": 0.0,
+   "0.600": 0.0,
+   "0.650": 0.0,
+   "0.700": 0.0,
+   "0.750": 0.0,
+   "0.800": 0.0,
+   "0.850": 0.0,
+   "0.900": 0.0,
+   "0.950": 0.0,
+   "1.000": 0.0
+  },
+  "M": {
+   "max": 0.0,
+   "eta": 0.0,
+   "bitwise_zero": true
+  },
+  "M_per_station": {
+   "0.000": 0.0,
+   "0.010": 0.0,
+   "0.020": 0.0,
+   "0.030": 0.0,
+   "0.040": 0.0,
+   "0.050": 0.0,
+   "0.075": 0.0,
+   "0.100": 0.0,
+   "0.150": 0.0,
+   "0.200": 0.0,
+   "0.250": 0.0,
+   "0.300": 0.0,
+   "0.350": 0.0,
+   "0.400": 0.0,
+   "0.450": 0.0,
+   "0.500": 0.0,
+   "0.550": 0.0,
+   "0.600": 0.0,
+   "0.650": 0.0,
+   "0.700": 0.0,
+   "0.750": 0.0,
+   "0.800": 0.0,
+   "0.850": 0.0,
+   "0.900": 0.0,
+   "0.950": 0.0,
+   "1.000": 0.0
+  }
+ },
+ "station_files": {
+  "only_new": [],
+  "only_ref": [],
+  "compared": 26,
+  "stations": {
+   "0.000000": {
+    "K": 0.0,
+    "M": 0.0
+   },
+   "0.010000": {
+    "K": 0.0,
+    "M": 0.0
+   },
+   "0.020000": {
+    "K": 0.0,
+    "M": 0.0
+   },
+   "0.030000": {
+    "K": 0.0,
+    "M": 0.0
+   },
+   "0.040000": {
+    "K": 0.0,
+    "M": 0.0
+   },
+   "0.050000": {
+    "K": 0.0,
+    "M": 0.0
+   },
+   "0.075000": {
+    "K": 0.0,
+    "M": 0.0
+   },
+   "0.100000": {
+    "K": 4.3024800696909066e-14,
+    "M": 0.0
+   },
+   "0.150000": {
+    "K": 0.0,
+    "M": 0.0
+   },
+   "0.200000": {
+    "K": 0.0,
+    "M": 0.0
+   },
+   "0.250000": {
+    "K": 0.0,
+    "M": 0.0
+   },
+   "0.300000": {
+    "K": 0.0,
+    "M": 0.0
+   },
+   "0.350000": {
+    "K": 0.0,
+    "M": 0.0
+   },
+   "0.400000": {
+    "K": 0.0,
+    "M": 0.0
+   },
+   "0.450000": {
+    "K": 0.0,
+    "M": 0.0
+   },
+   "0.500000": {
+    "K": 0.0,
+    "M": 0.0
+   },
+   "0.555000": {
+    "K": 0.0,
+    "M": 0.0
+   },
+   "0.600000": {
+    "K": 0.0,
+    "M": 0.0
+   },
+   "0.650000": {
+    "K": 0.0,
+    "M": 0.0
+   },
+   "0.700000": {
+    "K": 0.0,
+    "M": 0.0
+   },
+   "0.750000": {
+    "K": 0.0,
+    "M": 0.0
+   },
+   "0.800000": {
+    "K": 0.0,
+    "M": 0.0
+   },
+   "0.850000": {
+    "K": 0.0,
+    "M": 0.0
+   },
+   "0.900000": {
+    "K": 0.0,
+    "M": 0.0
+   },
+   "0.950000": {
+    "K": 0.0,
+    "M": 0.0
+   },
+   "1.000000": {
+    "K": 0.0,
+    "M": 0.0
+   }
+  },
+  "K_max": 4.3024800696909066e-14,
+  "M_max": 0.0
+ },
+ "verdict": {
+  "table_eta_equal": true,
+  "table_interp_equal": true,
+  "table_K_ok": true,
+  "table_M_ok": true,
+  "files_K_ok": true,
+  "files_M_ok": true,
+  "style_recorded": true,
+  "failed_stations_as_expected": true,
+  "PASS": true
+ },
+ "worst_over_everything": 4.3024800696909066e-14,
+ "reading": "PASS",
+ "discrimination_vs_other_style": {
+  "K": {
+   "max": 0.08473690790700311,
+   "eta": 0.4,
+   "bitwise_zero": false
+  },
+  "M": {
+   "max": 0.06260159186340099,
+   "eta": 0.5,
+   "bitwise_zero": false
+  },
+  "other_table": "logs/l5_twoway/t84/sonata_style0_table.json",
+  "discriminates": true
+ }
+}

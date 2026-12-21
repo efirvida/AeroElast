@@ -1,0 +1,12 @@
+blade attr: ABSENT
+RESULT {'cutoff_style': 0} section: 0 layers: {'0': 19}
+blade attr: ABSENT
+RESULT {'cutoff_style': 2} section: 2 layers: {'2': 19}
+blade attr: ABSENT
+RESULT {} section: None layers: {'2': 19}
+blade attr: ABSENT
+RESULT {'cutoff_style': '0'} section: '0' layers: {'2': 19}
+
+real	0m34.489s
+user	0m42.943s
+sys	0m1.334s

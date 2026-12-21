@@ -12,7 +12,11 @@ BeamDyn transform + twist rotation of ``SONATA.utl.beam_struct_eval``).  Runs in
 Without the option the adopted value 0 is passed (odd/tasks/sonata-style0-adoption.md T1); ``--cutoff-style 2`` is the control (SONATA's former default, the style of the stored sets
 ``logs/l3xm/*/sonata*``).  It is printed in the run header, part of the station cache key and stored in ``status.json`` and in every ``cache_stamp.json``.  The run is REFUSED, before SONATA is
 loaded or anything is written, when ``<out_dir>`` already holds a ``status.json`` or a station not recorded with the requested style; the stored sets predate the record (``unrecorded``, style 2 by
-default), so they are never overwritten by either style: give a new ``<out_dir>``.  Option parsing and guards: ``tools/l7n_sonata.py``.
+default), so they are never overwritten by either style: give a new ``<out_dir>``.  Option parsing, guards, cache key / status and the read-back: ``tools/l7n_sonata.py``.
+After each station is meshed the style is READ BACK from what SONATA built (the section and its layers, not ``Blade``, which keeps none); a mismatch or an absent attribute stops the run
+with exit 1, naming requested and actual, before anything of that station is written.  A station is built in ``eta_*/.partial`` and moved next to its stamp only when complete (stamp first,
+``.dat`` last), so an interrupted run leaves no ``.dat`` without a stamp and is resumed by its own style only (another style is refused; before this, an interrupted write left an unstamped
+``.dat`` that blocked even its own style's resume as ``unrecorded``).
 
 ``variant`` = ``base``: SONATA as it meshes the yaml (its own TE adhesive, when the yaml defines an ``adhesive`` material);
 ``noadh``: the yaml as WRITTEN, the adhesive cells deleted after meshing (``tools/l3_w1_sonata_variants.py`` procedure: cell deletion
@@ -29,36 +33,21 @@ Importing this module needs neither SONATA nor windIO (they are imported in ``ma
 import hashlib
 import json
 import os
+import shutil
 import sys
 import time
 import traceback
 
-from l7n_sonata import STAMP, check_output_dir, split_cutoff_style
-from l7n_sonata import parse_cutoff_style as _parse_style
-
-
-def cache_key(yaml_sha256, mesh_resolution, variant, cutoff_style):
-    """What a station result depends on besides the station itself: the yaml bytes, the mesh resolution, the variant and the SONATA ``cutoff_style`` (required: no silent default)."""
-    return {"yaml_sha256": str(yaml_sha256), "mesh_resolution": int(mesh_resolution), "variant": str(variant), "cutoff_style": _parse_style(cutoff_style)}
-
-
-def cache_status(station_dir, name, key):
-    """``(valid, reason)`` of the cached station in ``station_dir``: valid only when the ``.dat`` exists and its stamp equals ``key``."""
-    dat = os.path.join(station_dir, f"{name}_BeamDyn_Blade.dat")
-    if not os.path.exists(dat):
-        return False, "no .dat"
-    stamp = os.path.join(station_dir, STAMP)
-    if not os.path.exists(stamp):
-        return False, "no stamp (result of an unkeyed run)"
-    try:
-        with open(stamp) as fh:
-            have = json.load(fh)
-    except (OSError, ValueError):
-        return False, "unreadable stamp"
-    diff = sorted(k for k in key if have.get(k) != key[k])
-    if diff:
-        return False, "stamp differs in " + ", ".join(f"{k} ({have.get(k)!r} != {key[k]!r})" for k in diff)
-    return True, "stamp matches"
+from l7n_sonata import (  # noqa: F401  (cache_key / cache_status are re-exported: the one copy lives in l7n_sonata)
+    STAMP,
+    cache_key,
+    cache_status,
+    check_output_dir,
+    publish_station,
+    split_cutoff_style,
+    start_partial,
+    verify_cutoff_style,
+)
 
 
 def invalidate(station_dir, name):
@@ -88,17 +77,19 @@ def run_stations(etas, out_dir, name, key, compute):
             print(f"eta {tag}: recompute, {reason}", flush=True)
         invalidate(d, name)
         t0 = time.time()
+        partial = start_partial(d)
         try:
-            extra = compute(eta, d)
+            extra = compute(eta, partial)
             if extra is not None:
                 info[tag] = extra
             seconds[tag] = round(time.time() - t0, 1)
+            publish_station(d, key, partial)
             status[tag] = f"ok {time.time() - t0:.0f}s"
-            with open(os.path.join(d, STAMP), "w") as fh:
-                json.dump(key, fh, indent=1)
         except Exception as e:  # noqa: BLE001
             traceback.print_exc()
             status[tag] = f"FAILED {type(e).__name__}: {str(e)[:120]}"
+        finally:
+            shutil.rmtree(partial, ignore_errors=True)  # nothing of an unfinished station stays (also on KeyboardInterrupt / SystemExit)
         print(f"eta {tag}: {status[tag]}", flush=True)
     return status, seconds, info, why
 
@@ -145,6 +136,7 @@ def main(argv=None):
                  "flag_wf": False, "flag_lft": False, "flag_topo": True, "mesh_resolution": res, "flag_recovery": False, "c2_axis": False}
         job = Blade(name=name, filename=yaml_path, flags=flags, stations=[eta], cutoff_style=style)
         job.blade_gen_section(topo_flag=True, mesh_flag=True, **({"split_quads": True} if variant != "base" else {}))
+        verify_cutoff_style(job, style, eta)
         extra = None
         if variant == "noadh":
             cs = job.sections[0][1]

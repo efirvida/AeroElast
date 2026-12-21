@@ -1,0 +1,9 @@
+{
+ "yaml": "/scratch/leahk/eduardo.donestevez/fem-shell/tests/IEA15MW/reference/upstream/IEA-15-240-RWT.yaml",
+ "sha256": "af51499e4d4b35293f9c6bca7701a9af6df0b3884c532891b1cc133efd420978",
+ "cutoff_style": 0,
+ "mesh_resolution": 400,
+ "status": {
+  "0.100000": "ok 16s"
+ }
+}
