@@ -1,0 +1,25 @@
+logs/sonata_style0/t4/README_c10_c11_c05.md: OK
+job 11795165 T4 C10 old start 2026-12-21T16:14:33-03:00; host sdumont6048; tree b1127788; snapshot /scratch/leahk/eduardo.donestevez/tmp/l5_t5f/snap (HEAD a4263fb9 src (git archive) + uncommitted diff of fsi_pa)
+blade sha256 7fd81ce352951c9e; AeroDyn run /scratch/leahk/eduardo.donestevez/l5_twoway/t5d/of_flex/run.out; env that reaches the mesher: [V2_BLADE_MESHER=gmsh V2_BLADE_CHORD_DIVISIONS=20 IEA15_DECK_DIR=/scratch/leahk/eduardo.donestevez/fem-shell/tests/IEA15MW/validation papers/github-IEA-15-240-RWT/OpenFAST/IEA-15-240-RWT ]
+--------------------------------------------------------------------------
+WARNING: There was an error initializing an OpenFabrics device.
+
+  Local host:   sdumont6048
+  Local device: mlx5_0
+--------------------------------------------------------------------------
+aeroelast from /scratch/leahk/eduardo.donestevez/tmp/l5_t5f/snap/src/aeroelast/__init__.py
+WARNING: There is at least non-excluded one OpenFabrics device found,
+[   241s] coned shell 38485 nodes, coupling 33091, weights skin_arc
+[   241s] guard: run mesh vs coned shell max distance 1.42e-14 m, 38485 unique nodes of 38485
+WARNING:aeroelast.solvers.bem.force_projection:BEM->shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=53 skipped_rings=0 (rings, in 0 of 53 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+[   242s] loads: resultant ours [ 97084.84483193 734156.89842281  87861.20038589] AD [ 98514.36845394 724059.73363432  86399.75827317]
+[   245s] BD up4_ours_nl: tip flap 14.890 edge -1.529
+[   246s] BD up4_ours_lin: tip flap 15.221 edge -1.491
+[   246s] BD up4_ad_nl: tip flap 14.597 edge -1.506
+[   246s] BD up4_ad_lin: tip flap 14.906 edge -1.470
+[   246s] saved after bd
+[   335s] shell coned load none: tip flap 1.085 edge -0.061 twist -0.210/-0.428/-0.574
+[   353s] shell coned load ours: tip flap 14.094 edge -1.425 twist -0.425/-2.349/-5.012
+[   371s] shell coned load ad: tip flap 13.796 edge -1.404 twist -0.441/-2.382/-5.101
+[   371s] saved after shell
+c10 old rc 0 end 2026-12-21T16:21:35-03:00

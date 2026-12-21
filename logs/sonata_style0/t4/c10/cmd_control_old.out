@@ -1,0 +1,26 @@
+C10 control old vs stored cross_n20.json
+bd {'max_rel': 0.3226117751900236, 'where': 'up4_ad_lin/profile/twist_deg/2', 'n': 841, 'missing': []}
+shell {'max_rel': 0.0663778772279736, 'where': 'cone-4_ad/profile/twist_deg/61', 'n': 2850, 'missing': []}
+load_control {'max_rel': 0.003504658266933366, 'where': 'rel_norm_ad_vs_ours', 'n': 7, 'missing': []}
+applied_root_flap_moment_MNm {'max_rel': 0.001686835084555338, 'where': 'ad', 'n': 2, 'missing': []}
+openfast_common {'max_rel': 0.0, 'where': '', 'n': 5, 'missing': []}
+ok_bd False
+
+scalars (new = control run 11795165, stored = logs/l5_twoway/t5f/cross_n20.json):
+  up4_noload tip flap / edge identical
+  up4_ours_nl tip flap / edge identical
+  up4_ours_lin tip flap / edge identical
+  up4_ad_nl tip_flap: new 14.597385 stored 14.575275 rel 1.52e-03
+  up4_ad_nl tip_edge: new -1.505844 stored -1.502869 rel 1.98e-03
+  up4_ad_nl twist_0.6: new -0.905954 stored -0.904964 rel 1.09e-03
+  up4_ad_nl twist_0.8: new -2.418183 stored -2.415282 rel 1.20e-03
+  up4_ad_nl twist_0.95: new -3.758493 stored -3.756672 rel 4.85e-04
+  up4_ad_lin tip_flap: new 14.905749 stored 14.882194 rel 1.58e-03
+  up4_ad_lin tip_edge: new -1.469684 stored -1.466627 rel 2.08e-03
+  up4_ad_lin twist_0.6: new -0.666277 stored -0.666350 rel 1.11e-04
+  up4_ad_lin twist_0.8: new -2.022900 stored -2.021535 rel 6.75e-04
+  up4_ad_lin twist_0.95: new -3.312080 stored -3.311788 rel 8.83e-05
+shell cone-4_ad tip flap/edge new 13.795702038595628 -1.4035410609277694 stored 13.774331462534407 -1.4005942180669342
+ad resultant N new [98514.36845393607, 724059.7336343215, 86399.75827317042] stored [98353.69645461187, 723191.462930751, 86267.6421106492]
+ours resultant identical: True
+applied root flap moment MNm new {'ours': 54.00982534530573, 'ad': 53.046315747960655} stored {'ours': 54.00982534530573, 'ad': 52.95698604592608}

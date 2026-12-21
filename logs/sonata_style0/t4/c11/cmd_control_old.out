@@ -1,0 +1,4 @@
+C11 control old vs stored t2_N20_base(_bd).json
+run {'max_rel': inf, 'where': 'mesh', 'n': 2199, 'missing': []}
+bd_deck {'max_rel': 0.0, 'where': '', 'n': 510, 'missing': []}
+bd_sonata {'max_rel': 0.0, 'where': '', 'n': 510, 'missing': []}

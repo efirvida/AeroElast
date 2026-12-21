@@ -1,0 +1,42 @@
+--------------------------------------------------------------------------
+WARNING: There was an error initializing an OpenFabrics device.
+
+  Local host:   sdumont18
+  Local device: mlx5_0
+--------------------------------------------------------------------------
+WARNING:aeroelast.solvers.bem.force_projection:BEM->shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=53 skipped_rings=0 (rings, in 0 of 53 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+{
+ "label": "C_head_revert_c1",
+ "revert_c1": true,
+ "aeroelast": "/scratch/leahk/eduardo.donestevez/fem-shell/src/aeroelast/__init__.py",
+ "n_strips": 53,
+ "r_first": 3.97,
+ "r_last": 120.97,
+ "resultant_N": [
+  98353.69645461209,
+  723191.4629307525,
+  86267.64211064878
+ ],
+ "stored_N": [
+  98353.69645461187,
+  723191.462930751,
+  86267.6421106492
+ ],
+ "control_N": [
+  98514.36845393607,
+  724059.7336343215,
+  86399.75827317042
+ ],
+ "fx_sum_per_length_strip": 314496.48405370937,
+ "wall_s": 170.4877655506134,
+ "ratio_to_stored": [
+  1.0000000000000022,
+  1.000000000000002,
+  0.9999999999999951
+ ],
+ "ratio_to_control": [
+  0.9983690501005535,
+  0.9988008300099623,
+  0.9984708734704567
+ ]
+}

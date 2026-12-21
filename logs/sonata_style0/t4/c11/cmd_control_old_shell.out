@@ -1,0 +1,66 @@
+string / non-numeric leaves that differ:
+  mesh | new: v2 mesh: mesher=gmsh chord N=20 AR=1 min_band=2/1.0 eta=(0.0, 1.0) skin=mid nodes=38485 elements=39648 section | stored: v2 mesh: mesher=gmsh chord N=20 AR=1 min_band=2/1.0 eta=(0.0, 1.0) skin=mid nodes=38485 elements=39648 section
+  revision | new: d96aef55 | stored: dcdfa086
+  jobid | new: 11795170 | stored: 11771630
+numeric leaves (mesh string skipped): {'max_rel': inf, 'where': 'revision', 'n': 2199, 'missing': []}
+numeric leaves differing: 1710 of 2199
+keys ['variant', 'mesh', 'chord_divisions', 'n_nodes', 'n_coupling_nodes', 'rpm', 'hub_radius', 'tilt', 'precone', 'revision', 'realisations', 'jobid']
+mesh tail new   : 7 cache=077490331d0e3e7f env={'V2_BLADE_CHORD_DIVISIONS': '20', 'V2_BLADE_MESHER': 'gmsh'}
+mesh tail stored: 7 cache=45fcb27e0f0b27e5 env={'V2_BLADE_CHORD_DIVISIONS': '20', 'V2_BLADE_MESHER': 'gmsh'}
+group  n  n_diff  max|d|  max|ref|  range-scaled
+chord_divisions  1  0  0.000e+00  2.000e+01  0.00e+00
+hub_radius  1  0  0.000e+00  3.970e+00  0.00e+00
+n_coupling_nodes  1  0  0.000e+00  3.309e+04  0.00e+00
+n_nodes  1  0  0.000e+00  3.848e+04  0.00e+00
+precone  1  0  0.000e+00  4.000e+00  0.00e+00
+realisations/min_norm/W_shell  1  1  2.794e-09  2.795e+06  1.00e-15
+realisations/min_norm/beamdyn_compare  64  32  9.970e-13  1.170e+02  8.52e-15
+realisations/min_norm/bending_leak_rated  266  257  1.286e-12  5.484e-01  2.34e-12
+realisations/min_norm/cases  12  9  6.706e-08  2.000e+07  3.35e-15
+realisations/min_norm/cases_rel_to_rigid  12  9  4.441e-15  8.599e-02  5.16e-14
+realisations/min_norm/load_resultant_N  3  3  1.665e-08  8.353e+05  1.99e-14
+realisations/min_norm/max_dr_m  1  0  0.000e+00  3.884e-06  0.00e+00
+realisations/min_norm/min_dr_m  1  1  1.421e-14  9.481e-01  1.50e-14
+realisations/min_norm/strips  160  76  9.970e-13  1.210e+02  8.24e-15
+realisations/min_norm/tangent_reads  569  460  7.078e-08  1.966e+07  3.60e-15
+realisations/min_norm/tip_edge_x_m  1  1  1.354e-14  1.577e+00  8.59e-15
+realisations/min_norm/tip_flap_y_m  1  1  6.395e-14  1.681e+01  3.80e-15
+realisations/min_norm/tip_twist_bem_deg  1  1  9.965e-13  3.400e+00  2.93e-13
+realisations/min_norm/tip_twist_mesh_deg  1  1  9.970e-13  3.400e+00  2.93e-13
+realisations/min_norm/tip_z_m  1  1  6.883e-15  1.100e+00  6.26e-15
+realisations/min_norm/twist_sense_mesh_to_bem  1  0  0.000e+00  1.000e+00  0.00e+00
+realisations/min_norm/work_half_f_u_J  1  1  1.863e-09  2.795e+06  6.67e-16
+realisations/wall_flow/W_shell  1  1  1.397e-09  2.800e+06  4.99e-16
+realisations/wall_flow/beamdyn_compare  64  36  1.140e-12  1.170e+02  9.75e-15
+realisations/wall_flow/bending_leak_rated  266  256  1.287e-12  5.520e-01  2.33e-12
+realisations/wall_flow/cases  12  9  6.706e-08  2.000e+07  3.35e-15
+realisations/wall_flow/cases_rel_to_rigid  12  9  7.550e-15  1.045e-01  7.23e-14
+realisations/wall_flow/load_resultant_N  3  3  1.077e-09  8.353e+05  1.29e-15
+realisations/wall_flow/max_dr_m  1  0  0.000e+00  3.884e-06  0.00e+00
+realisations/wall_flow/min_dr_m  1  1  2.842e-14  9.431e-01  3.01e-14
+realisations/wall_flow/strips  160  76  1.160e-12  1.210e+02  9.59e-15
+realisations/wall_flow/tangent_reads  569  459  8.941e-08  1.951e+07  4.58e-15
+realisations/wall_flow/tip_edge_x_m  1  1  2.132e-14  1.565e+00  1.36e-14
+realisations/wall_flow/tip_flap_y_m  1  1  1.066e-14  1.681e+01  6.34e-16
+realisations/wall_flow/tip_twist_bem_deg  1  1  1.140e-12  2.826e+00  4.04e-13
+realisations/wall_flow/tip_twist_mesh_deg  1  1  1.140e-12  2.826e+00  4.04e-13
+realisations/wall_flow/tip_z_m  1  1  6.661e-15  1.098e+00  6.06e-15
+realisations/wall_flow/twist_sense_mesh_to_bem  1  0  0.000e+00  1.000e+00  0.00e+00
+realisations/wall_flow/work_half_f_u_J  1  1  1.397e-09  2.800e+06  4.99e-16
+rpm  1  0  0.000e+00  7.560e+00  0.00e+00
+tilt  1  0  0.000e+00  6.000e+00  0.00e+00
+scalars with a difference (first 14):
+  realisations/min_norm/load_resultant_N/0: new 99160.003 stored 99160.003 rel 8.66e-15
+  realisations/min_norm/load_resultant_N/1: new 835293.22 stored 835293.22 rel 1.99e-14
+  realisations/min_norm/load_resultant_N/2: new 44455.828 stored 44455.828 rel 6.55e-15
+  realisations/min_norm/W_shell: new 2794542.5 stored 2794542.5 rel 1.00e-15
+  realisations/min_norm/tip_flap_y_m: new 16.812566 stored 16.812566 rel 3.80e-15
+  realisations/min_norm/tip_edge_x_m: new 1.5772064 stored 1.5772064 rel 8.59e-15
+  realisations/min_norm/tip_z_m: new 1.0996911 stored 1.0996911 rel 6.26e-15
+  realisations/min_norm/tip_twist_mesh_deg: new -3.4003268 stored -3.4003268 rel 2.93e-13
+  realisations/min_norm/tip_twist_bem_deg: new 3.4003268 stored 3.4003268 rel 2.93e-13
+  realisations/min_norm/min_dr_m: new -0.94813014 stored -0.94813014 rel 1.50e-14
+  realisations/min_norm/bending_leak_rated/max_abs_leak_deg: new 0.54842498 stored 0.54842498 rel 4.21e-13
+  realisations/min_norm/work_half_f_u_J: new 2794542.5 stored 2794542.5 rel 6.67e-16
+  realisations/wall_flow/load_resultant_N/0: new 99160.003 stored 99160.003 rel 1.09e-14
+  realisations/wall_flow/load_resultant_N/1: new 835293.22 stored 835293.22 rel 9.76e-16

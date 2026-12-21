@@ -1,0 +1,28 @@
+logs/sonata_style0/t4/README_c10_c11_c05.md: OK
+job 11795170 T4 C11 old start 2026-12-21T16:21:55-03:00; host sdumont6048; tree d96aef55; snapshot /scratch/leahk/eduardo.donestevez/tmp/l5_t20/b43aa73a; blade sha256 7fd81ce352951c9e
+--------------------------------------------------------------------------
+WARNING: There is at least non-excluded one OpenFabrics device found,
+but there are no active ports detected (or Open MPI was unable to use
+them).  This is most certainly not what you wanted.  Check your
+cables, subnet manager configuration, etc.  The openib BTL will be
+ignored for this job.
+
+  Local host: sdumont6048
+--------------------------------------------------------------------------
+aeroelast from /scratch/leahk/eduardo.donestevez/tmp/l5_t20/b43aa73a/src/aeroelast/__init__.py
+WARNING: There was an error initializing an OpenFabrics device.
+[     7s] variant base: shell mesh v2 mesh: mesher=gmsh chord N=20 AR=1 min_band=2/1.0 eta=(0.0, 1.0) skin=mid nodes=38485 elements=39648 sections=33017 cache=077490331d0e3e7f env={'V2_BLADE_CHORD_DIVISIONS': '20', 'V2_BLADE_MESHER': 'gmsh'}
+[   127s] coupling mesh 33091 nodes; ep from generator 26549 sets, from build_v2_blade(base) 26549 sets, same keys True
+[   184s] K_eff assembled
+[   286s] min_norm: shell solved, F = [ 99160.00304081 835293.21508392  44455.82839247]
+[   287s] min_norm: beamdyn done
+[   290s] min_norm: W = 1/2 f.u = 2.794542e+06 J
+[   290s] min_norm: tip twist mesh -3.400 deg (bem +3.400), flap 16.813 m, edge 1.577 m, torque rigid/deformed 19996330/19265066
+[   433s] wall_flow: shell solved, F = [ 99160.00304081 835293.21508391  44455.82839247]
+[   434s] wall_flow: beamdyn done
+[   437s] wall_flow: W = 1/2 f.u = 2.800013e+06 J
+[   437s] wall_flow: tip twist mesh -2.826 deg (bem +2.826), flap 16.810 m, edge 1.565 m, torque rigid/deformed 19996330/18998966
+[   437s] written /scratch/leahk/eduardo.donestevez/tmp/sonata_style0/t4/c11/old/t2_N20_base.json
+written /scratch/leahk/eduardo.donestevez/tmp/sonata_style0/t4/c11/old/t2_N20_base_bd.json
+c11 old rc 0
+end 2026-12-21T16:29:21-03:00

@@ -1,0 +1,25 @@
+logs/sonata_style0/t4/README_c10_c11_c05.md: OK
+job 11795196 T4 C11 adopted start 2026-12-21T16:43:14-03:00; host sdumont6048; tree d96aef55; snapshot /scratch/leahk/eduardo.donestevez/tmp/l5_t20/b43aa73a; blade sha256 1891864880f08d07
+--------------------------------------------------------------------------
+WARNING: There was an error initializing an OpenFabrics device.
+
+  Local host:   sdumont6048
+  Local device: mlx5_0
+--------------------------------------------------------------------------
+aeroelast from /scratch/leahk/eduardo.donestevez/tmp/l5_t20/b43aa73a/src/aeroelast/__init__.py
+WARNING: There was an error initializing an OpenFabrics device.
+[    15s] variant base: shell mesh v2 mesh: mesher=gmsh chord N=20 AR=1 min_band=2/1.0 eta=(0.0, 1.0) skin=mid nodes=38485 elements=39648 sections=33017 cache=077490331d0e3e7f env={'V2_BLADE_CHORD_DIVISIONS': '20', 'V2_BLADE_MESHER': 'gmsh'}
+[   134s] coupling mesh 33091 nodes; ep from generator 26549 sets, from build_v2_blade(base) 26549 sets, same keys True
+[   191s] K_eff assembled
+[   293s] min_norm: shell solved, F = [ 99160.00304081 835293.2150839   44455.82839247]
+[   294s] min_norm: beamdyn done
+[   297s] min_norm: W = 1/2 f.u = 2.794542e+06 J
+[   297s] min_norm: tip twist mesh -3.400 deg (bem +3.400), flap 16.813 m, edge 1.577 m, torque rigid/deformed 19996330/19265066
+[   441s] wall_flow: shell solved, F = [ 99160.00304081 835293.21508391  44455.82839247]
+[   443s] wall_flow: beamdyn done
+[   446s] wall_flow: W = 1/2 f.u = 2.800013e+06 J
+[   446s] wall_flow: tip twist mesh -2.826 deg (bem +2.826), flap 16.810 m, edge 1.565 m, torque rigid/deformed 19996330/18998966
+[   446s] written /scratch/leahk/eduardo.donestevez/tmp/sonata_style0/t4/c11/adopted/t2_N20_base.json
+written /scratch/leahk/eduardo.donestevez/tmp/sonata_style0/t4/c11/adopted/t2_N20_base_bd.json
+c11 adopted rc 0
+end 2026-12-21T16:50:45-03:00

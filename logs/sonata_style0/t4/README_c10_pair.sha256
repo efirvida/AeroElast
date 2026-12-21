@@ -1,0 +1,2 @@
+5cbdeb747573a91f2600c8b0601413c0747fbd07a7ac987c70615701776dffee  README_c10_pair.md
+written 2026-12-21T16:50:39-03:00, before the adopted C10 job exists; README.md and README_c10_c11_c05.md and their sha files are untouched; the unchanged sbatch does not check this file: run sha256sum -c before submitting
