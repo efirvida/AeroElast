@@ -1,0 +1,105 @@
+== 0. what the three tables are (read back from the stored files) ==
+stations 26: [0.0, 0.01, 0.02, 0.03, 0.04, 0.05, 0.075, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95, 1.0]
+style 2 (A04) notes: deck stations SONATA could not build and filled by linear interpolation of the neighbouring SONATA stations: [0.55]
+style 0 (T2 r1) notes: deck stations SONATA could not build and filled by linear interpolation of the neighbouring SONATA stations: []
+style 0 T2 replicate 1 vs T84 table, max |ratio-1| over the 5 quantities per station (nonzero only where the table differs): {'0.100': 2.2614443380697402e-05}
+deck mass column == yaml mass column is a T2 massprobe fact (not recomputed here); deck M[0,0] at 0.55 = 350.48 kg/m
+
+== 1. band means of the per-station ratios (EA, EI_edge, EI_flap, GJ, mass) ==
+band 0.25-0.65 (n=9): s2/deck [0.986, 0.884, 0.931, 0.938, 0.968] | s0/deck [1.07, 0.932, 1.007, 0.951, 1.021] | s0/s2 [1.085, 1.054, 1.081, 1.014, 1.055]
+   without 0.55 (style 2 interpolates it): s2/deck [0.985, 0.872, 0.932, 0.937, 0.964] | s0/deck [1.068, 0.919, 1.006, 0.949, 1.017] | s0/s2 [1.085, 1.054, 1.079, 1.013, 1.055]
+band 0.20-0.85 (n=14): s2/deck [0.989, 0.872, 0.956, 0.951, 0.971] | s0/deck [1.059, 0.919, 1.019, 0.964, 1.016] | s0/s2 [1.071, 1.054, 1.066, 1.014, 1.046]
+   without 0.55 (style 2 interpolates it): s2/deck [0.988, 0.863, 0.959, 0.951, 0.969] | s0/deck [1.057, 0.91, 1.019, 0.963, 1.013] | s0/s2 [1.07, 1.054, 1.064, 1.013, 1.045]
+
+== 2. checks against INVENTORY 1.4 (3-decimal quotes: a difference above 0.0015 is a disagreement) ==
+  [agrees] inventory 1.4 band 0.25-0.65 s2/deck (INVENTORY.md 1.4): mine [0.9863, 0.884, 0.9309, 0.9378, 0.9676] quoted [0.986, 0.884, 0.931, 0.938, 0.968] diff [0.0003, -0.0, -0.0001, -0.0002, -0.0004] (tol 0.0015)
+  [agrees] inventory 1.4 band 0.25-0.65 s0/deck (INVENTORY.md 1.4): mine [1.0698, 0.9323, 1.0065, 0.9512, 1.0212] quoted [1.07, 0.932, 1.007, 0.951, 1.021] diff [-0.0002, 0.0003, -0.0005, 0.0002, 0.0002] (tol 0.0015)
+  [agrees] inventory 1.4 band 0.25-0.65 s0/s2 (INVENTORY.md 1.4): mine [1.0847, 1.0543, 1.0814, 1.0143, 1.0553] quoted [1.085, 1.054, 1.081, 1.014, 1.055] diff [-0.0003, 0.0003, 0.0004, 0.0003, 0.0003] (tol 0.0015)
+  [agrees] inventory 1.4 band 0.20-0.85 s2/deck (INVENTORY.md 1.4): mine [0.989, 0.8719, 0.9563, 0.9506, 0.9709] quoted [0.989, 0.872, 0.956, 0.951, 0.971] diff [0.0, -0.0001, 0.0003, -0.0004, -0.0001] (tol 0.0015)
+  [agrees] inventory 1.4 band 0.20-0.85 s0/deck (INVENTORY.md 1.4): mine [1.0588, 0.9189, 1.0188, 0.9635, 1.0159] quoted [1.059, 0.919, 1.019, 0.964, 1.016] diff [-0.0002, -0.0001, -0.0002, -0.0005, -0.0001] (tol 0.0015)
+  [agrees] inventory 1.4 band 0.20-0.85 s0/s2 (INVENTORY.md 1.4): mine [1.0706, 1.0537, 1.0661, 1.0136, 1.0463] quoted [1.071, 1.054, 1.066, 1.014, 1.046] diff [-0.0004, -0.0003, 0.0001, -0.0004, 0.0003] (tol 0.0015)
+  [agrees] inventory 1.4 station 0.30 s2/deck (INVENTORY.md 1.4): mine [0.9744, 0.8182, 0.9111, 0.9045, 0.9348] quoted [0.974, 0.818, 0.911, 0.905, 0.935] diff [0.0004, 0.0002, 0.0001, -0.0005, -0.0002] (tol 0.0015)
+  [agrees] inventory 1.4 station 0.30 s0/deck (INVENTORY.md 1.4): mine [1.0582, 0.8525, 0.9897, 0.9136, 0.9826] quoted [1.058, 0.852, 0.99, 0.914, 0.983] diff [0.0002, 0.0005, -0.0003, -0.0004, -0.0004] (tol 0.0015)
+  [agrees] inventory 1.4 station 0.40 s2/deck (INVENTORY.md 1.4): mine [0.9817, 0.8622, 0.9059, 0.9306, 0.9595] quoted [0.982, 0.862, 0.906, 0.931, 0.959] diff [-0.0003, 0.0002, -0.0001, -0.0004, 0.0005] (tol 0.0015)
+  [agrees] inventory 1.4 station 0.40 s0/deck (INVENTORY.md 1.4): mine [1.0726, 0.904, 0.9859, 0.9419, 1.0163] quoted [1.073, 0.904, 0.986, 0.942, 1.016] diff [-0.0004, -0.0, -0.0001, -0.0001, 0.0003] (tol 0.0015)
+  [agrees] inventory 1.4 station 0.50 s2/deck (INVENTORY.md 1.4): mine [0.9892, 0.9368, 0.8808, 0.9063, 0.9815] quoted [0.989, 0.937, 0.881, 0.906, 0.982] diff [0.0002, -0.0002, -0.0002, 0.0003, -0.0005] (tol 0.0015)
+  [agrees] inventory 1.4 station 0.50 s0/deck (INVENTORY.md 1.4): mine [1.0772, 1.0208, 0.9504, 0.9175, 1.0436] quoted [1.077, 1.021, 0.95, 0.918, 1.044] diff [0.0002, -0.0002, 0.0004, -0.0005, -0.0004] (tol 0.0015)
+  [agrees] inventory 1.4 station 0.60 s2/deck (INVENTORY.md 1.4): mine [0.9915, 0.9398, 0.8787, 0.9052, 0.9875] quoted [0.991, 0.94, 0.879, 0.905, 0.987] diff [0.0005, -0.0002, -0.0003, 0.0002, 0.0005] (tol 0.0015)
+  [agrees] inventory 1.4 station 0.60 s0/deck (INVENTORY.md 1.4): mine [1.0686, 0.9788, 0.9387, 0.918, 1.0386] quoted [1.069, 0.979, 0.939, 0.918, 1.039] diff [-0.0004, -0.0002, -0.0003, -0.0, -0.0004] (tol 0.0015)
+  [agrees] inventory 1.4 station 0.80 s2/deck (INVENTORY.md 1.4): mine [0.9905, 0.8109, 0.9989, 0.9618, 0.9794] quoted [0.991, 0.811, 0.999, 0.962, 0.979] diff [-0.0005, -0.0001, -0.0001, -0.0002, 0.0004] (tol 0.0015)
+  [agrees] inventory 1.4 station 0.80 s0/deck (INVENTORY.md 1.4): mine [1.0219, 0.8511, 1.0231, 0.9744, 1.001] quoted [1.022, 0.851, 1.023, 0.974, 1.001] diff [-0.0001, 0.0001, 0.0001, 0.0004, 0.0] (tol 0.0015)
+
+== 3. checks against T5 D18 (EI_flap, EI_edge, GJ, EA) and T84 (EA, EI_edge, EI_flap, GJ) ==
+  [agrees] T5 D18 band 0.20-0.85 s2/deck (flap, edge, GJ, EA) (t5/RESULT.md section 2): mine [0.9563, 0.8719, 0.9506, 0.989] quoted [0.956, 0.872, 0.951, 0.989] diff [0.0003, -0.0001, -0.0004, 0.0] (tol 0.0015)
+  [agrees] T5 D18 band 0.20-0.85 s0/deck (flap, edge, GJ, EA) (t5/RESULT.md section 2): mine [1.0188, 0.9189, 0.9635, 1.0588] quoted [1.019, 0.919, 0.964, 1.059] diff [-0.0002, -0.0001, -0.0005, -0.0002] (tol 0.0015)
+  [agrees] T5 D18 band 0.20-0.85 s0/s2 (flap, edge, GJ, EA) (t5/RESULT.md section 2): mine [1.0661, 1.0537, 1.0136, 1.0706] quoted [1.066, 1.054, 1.014, 1.071] diff [0.0001, -0.0003, -0.0004, -0.0004] (tol 0.0015)
+  [agrees] T5 D18 band 0.25-0.65 s0/deck (flap, edge, GJ, EA) (t5/RESULT.md section 2): mine [1.0065, 0.9323, 0.9512, 1.0698] quoted [1.007, 0.932, 0.951, 1.07] diff [-0.0005, 0.0003, 0.0002, -0.0002] (tol 0.0015)
+  [agrees] T84 new/old SONATA band 0.25-0.65 (EA, edge, flap, GJ) (t84/RESULT.md section 1): mine [1.0847, 1.0543, 1.0814, 1.0143] quoted [1.085, 1.054, 1.081, 1.014] diff [-0.0003, 0.0003, 0.0004, 0.0003] (tol 0.0015)
+  [agrees] T84 new/old SONATA band 0.20-0.85 (EA, edge, flap, GJ) (t84/RESULT.md section 1): mine [1.0706, 1.0537, 1.0661, 1.0136] quoted [1.071, 1.054, 1.066, 1.014] diff [-0.0004, -0.0003, 0.0001, -0.0004] (tol 0.0015)
+
+  INVENTORY 1.4 reading sentences, recomputed (percent):
+    over the FIVE stations of the inventory's station table (0.30 0.40 0.50 0.60 0.80) | over every grid station in the same eta range (0.30, 0.35 ... 0.80):
+    deck EA above style-2 EA: 0.9 .. 2.6 | 0.2 .. 2.6 (quoted 1-3); deck EA below style-0 EA: 2.1 .. 7.2 | 2.1 .. 7.6 (quoted 2-7)
+    deck EI_flap above style 2 over 0.30-0.60: 9.8 .. 13.8 | 3.5 .. 13.8 (quoted 10-14); above style 0: 1.0 .. 6.5 | -4.6 .. 6.5 (quoted 1-6.5); at 0.80 deck/s2 1.001, s0/deck 1.023
+    deck mass above style 2 over 0.30-0.60: 1.3 .. 7.0 | 0.2 .. 7.0 (quoted 1.3-7); below style 0 over 0.40-0.60: 1.6 .. 4.2 | 1.6 .. 5.4 (quoted 1.6-4.2); deck above style 0 at 0.30: 1.8 (quoted 1.8)
+
+== 4. mass against the deck / yaml mass column, band 0.20-0.85 (T2 RESULT 6: style 0 mean |rel| 2.48 %, worst 0.55 +5.76 %; style 2 mean 2.91 %, worst 0.30 -6.52 %) ==
+  style 0: mean |rel| 2.48 %, worst 0.55 +5.76 %; style 2: mean |rel| 2.91 %, worst 0.30 -6.52 %
+  [agrees] T2 mass gate (s0 mean|rel|, s0 worst, s2 mean|rel|, s2 worst), % (t2/RESULT.md section 6): mine [2.4844, 5.7573, 2.9077, -6.5167] quoted [2.48, 5.76, 2.91, -6.52] diff [0.0044, -0.0027, -0.0023, 0.0033] (tol 0.006)
+
+== 5. model / T79 thin-wall laminate integral (variant a), the 14 stations of T79: EA, EI_edge, EI_flap, GJ(shear centre), mass ==
+band 0.25-0.65 (n=9): deck [0.93, 0.999, 0.934, 1.011, 0.976] | s2 [0.917, 0.88, 0.869, 0.95, 0.944] | s0 [0.995, 0.928, 0.94, 0.962, 0.996]
+band 0.20-0.85 (n=14): deck [0.943, 1.043, 0.954, 1.062, 0.987] | s2 [0.933, 0.903, 0.914, 1.01, 0.958] | s0 [0.998, 0.951, 0.973, 1.023, 1.002]
+
+  tally per quantity over the 14 T79 stations 0.20-0.85 (closest to the integral | within 5 % of it), models deck / style 2 / style 0; bands 0.25-0.65 in the second line:
+    0.20-0.85 EA: closest [0, 0, 14], within 5 % [3, 4, 14] of n=14
+    0.20-0.85 EI_edge: closest [7, 1, 6], within 5 % [5, 3, 6] of n=14
+    0.20-0.85 EI_flap: closest [5, 2, 7], within 5 % [5, 5, 7] of n=14
+    0.20-0.85 GJ(sc): closest [9, 5, 0], within 5 % [8, 4, 3] of n=14
+    0.20-0.85 mass: closest [1, 3, 10], within 5 % [13, 7, 14] of n=14
+    0.25-0.65 EA: closest [0, 0, 9], within 5 % [0, 0, 9] of n=9
+    0.25-0.65 EI_edge: closest [7, 0, 2], within 5 % [4, 0, 1] of n=9
+    0.25-0.65 EI_flap: closest [4, 0, 5], within 5 % [0, 0, 3] of n=9
+    0.25-0.65 GJ(sc): closest [8, 1, 0], within 5 % [8, 4, 3] of n=9
+    0.25-0.65 mass: closest [1, 0, 8], within 5 % [8, 2, 9] of n=9
+  [agrees] T5 D18 model/CLT deck band 0.20-0.85 (edge, flap, GJ, EA, mass) (t5/RESULT.md section 2): mine [1.0434, 0.9545, 1.0618, 0.9429, 0.987] quoted [1.043, 0.954, 1.062, 0.943, 0.987] diff [0.0004, 0.0005, -0.0002, -0.0001, 0.0] (tol 0.0015)
+  [agrees] T5 D18 model/CLT deck band 0.25-0.65 (edge, flap, GJ, EA) (t5/RESULT.md section 2): mine [0.9995, 0.934, 1.011, 0.9299] quoted [0.999, 0.934, 1.011, 0.93] diff [0.0005, -0.0, 0.0, -0.0001] (tol 0.0015)
+  [agrees] T5 D18 model/CLT s2 band 0.20-0.85 (edge, flap, GJ, EA, mass) (t5/RESULT.md section 2): mine [0.9032, 0.9137, 1.0103, 0.9326, 0.958] quoted [0.903, 0.914, 1.01, 0.933, 0.958] diff [0.0002, -0.0003, 0.0003, -0.0004, 0.0] (tol 0.0015)
+  [agrees] T5 D18 model/CLT s2 band 0.25-0.65 (edge, flap, GJ, EA) (t5/RESULT.md section 2): mine [0.8804, 0.8695, 0.9496, 0.9171] quoted [0.88, 0.869, 0.95, 0.917] diff [0.0004, 0.0005, -0.0004, 0.0001] (tol 0.0015)
+  [agrees] T5 D18 model/CLT s0 band 0.20-0.85 (edge, flap, GJ, EA, mass) (t5/RESULT.md section 2): mine [0.9514, 0.973, 1.0225, 0.9979, 1.0021] quoted [0.951, 0.973, 1.023, 0.998, 1.002] diff [0.0004, -0.0, -0.0005, -0.0001, 0.0001] (tol 0.0015)
+  [agrees] T5 D18 model/CLT s0 band 0.25-0.65 (edge, flap, GJ, EA) (t5/RESULT.md section 2): mine [0.9282, 0.9401, 0.9623, 0.9947] quoted [0.928, 0.94, 0.962, 0.995] diff [0.0002, 0.0001, 0.0003, -0.0003] (tol 0.0015)
+  [DISAGREES] T84 style0/T79 band 0.25-0.65 (EA, edge, flap, GJ) (t84/RESULT.md section 1): mine [0.9947, 0.9282, 0.9401, 0.9623] quoted [0.995, 0.928, 0.94, 0.97] diff [-0.0003, 0.0002, 0.0001, -0.0077] (tol 0.0015)
+  [DISAGREES] T84 style0/T79 band 0.20-0.85 (EA, edge, flap, GJ) (t84/RESULT.md section 1): mine [0.9979, 0.9514, 0.973, 1.0225] quoted [0.998, 0.951, 0.973, 1.043] diff [-0.0001, 0.0004, -0.0, -0.0205] (tol 0.0015)
+  GJ definition candidates, style 0 / T79 (columns gj_sc/gj, K66/gj, torsion_raw/gj, gj_sc/gj_closed, K66/gj_closed), bands 0.25-0.65 and 0.20-0.85; T84 quoted 0.970 and 1.043:
+    0.25-0.65: [0.9623, 0.9698, 0.9698, 0.9759, 0.9835]
+    0.20-0.85: [1.0225, 1.0425, 1.0425, 1.0355, 1.0558]
+  [agrees] T4 D14 SONATA/CLT s2 band 0.25-0.65 (edge, flap, GJ, EA) (t4/RESULT.md section 2 (D14)): mine [0.8804, 0.8695, 0.9496, 0.9171] quoted [0.88, 0.869, 0.95, 0.917] diff [0.0004, 0.0005, -0.0004, 0.0001] (tol 0.0015)
+  [agrees] T4 D14 SONATA/CLT s0 band 0.25-0.65 (edge, flap, GJ, EA) (t4/RESULT.md section 2 (D14)): mine [0.9282, 0.9401, 0.9623, 0.9947] quoted [0.928, 0.94, 0.962, 0.995] diff [0.0002, 0.0001, 0.0003, -0.0003] (tol 0.0015)
+  [agrees] T4 D14 SONATA/CLT s2 band 0.20-0.85 (edge, flap, GJ, EA) (t4/RESULT.md section 2 (D14)): mine [0.9032, 0.9137, 1.0103, 0.9326] quoted [0.903, 0.914, 1.01, 0.933] diff [0.0002, -0.0003, 0.0003, -0.0004] (tol 0.0015)
+  [agrees] T4 D14 SONATA/CLT s0 band 0.20-0.85 (edge, flap, GJ, EA) (t4/RESULT.md section 2 (D14)): mine [0.9514, 0.973, 1.0225, 0.9979] quoted [0.951, 0.973, 1.0225, 0.998] diff [0.0004, -0.0, 0.0, -0.0001] (tol 0.0015)
+  [agrees] T79 s2/CLT band 0.20-0.85 (edge, flap, GJ) (t79/RESULT.md section 5): mine [0.9032, 0.9137, 1.0103] quoted [0.903, 0.914, 1.01] diff [0.0002, -0.0003, 0.0003] (tol 0.0015)
+  [agrees] T79 deck/CLT band 0.20-0.85 (edge, flap, GJ) (t79/RESULT.md section 5): mine [1.0434, 0.9545, 1.0618] quoted [1.043, 0.954, 1.062] diff [0.0004, 0.0005, -0.0002] (tol 0.0015)
+  [agrees] T79 s2/CLT band 0.25-0.65 (edge, flap, GJ) (t79/RESULT.md section 5): mine [0.8804, 0.8695, 0.9496] quoted [0.88, 0.869, 0.95] diff [0.0004, 0.0005, -0.0004] (tol 0.0015)
+  [agrees] T79 deck/CLT band 0.25-0.65 (edge, flap, GJ) (t79/RESULT.md section 5): mine [0.9995, 0.934, 1.011] quoted [0.999, 0.934, 1.011] diff [0.0005, -0.0, 0.0] (tol 0.0015)
+
+== 6. shell / SONATA and shell / deck from the T79 stored shell table (14 stations, raw diagonals; T5 D18 order EI_flap, EI_edge, GJ, EA) ==
+  [agrees] T5 D18 shell/style2 band 0.20-0.85 (t5/RESULT.md section 2): mine [1.096, 1.095, 0.9511, 1.0758] quoted [1.096, 1.095, 0.951, 1.076] diff [0.0, 0.0, 0.0001, -0.0002] (tol 0.0015)
+  [agrees] T5 D18 shell/style0 band 0.20-0.85 (t5/RESULT.md section 2): mine [1.0272, 1.039, 0.9383, 1.0047] quoted [1.027, 1.039, 0.938, 1.005] diff [0.0002, -0.0, 0.0003, -0.0003] (tol 0.0015)
+  [agrees] T5 D18 shell/deck band 0.20-0.85 (t5/RESULT.md section 2): mine [1.0441, 0.9533, 0.9012, 1.0639] quoted [1.044, 0.953, 0.901, 1.064] diff [0.0001, 0.0003, 0.0002, -0.0001] (tol 0.0015)
+  T79 stored 'sonata' table equals A04 at the 14 stations: max |ratio-1| 0.00e+00
+
+== 7. CarbonUD (cap) area against the yaml A_off, mesh 400 ==
+  IEA-15 s2 mesh 400, eta 0.45-0.65 (mesh05/areas.json): [-9.13, -9.01, -8.21, -8.26, -7.28] % (min -9.13, max -7.28)
+  IEA-15 s0 mesh 400, eta 0.45-0.65 (mesh05/areas.json): [0.11, -0.2, 0.23, 0.17, -0.28, 0.13] % (min -0.28, max +0.23)
+  iea15 style2: 0.25: layers -8.22 / material -8.22, 0.40: layers -9.38 / material -9.38, 0.50: layers -9.01 / material -9.01, 0.60: layers -8.26 / material -8.26, 0.80: layers -3.70 / material -3.70
+  iea15 style0: 0.25: layers -0.01 / material -0.01, 0.40: layers +0.09 / material +0.09, 0.50: layers -0.20 / material -0.20, 0.60: layers -0.28 / material -0.28, 0.80: layers -0.43 / material -0.43
+  iea22 style2: 0.25: layers None / material -6.22002769783262, 0.40: layers None / material -6.03584245462706, 0.60: layers -4.86 / material -4.86, 0.80: layers -2.86 / material -2.86
+  iea22 style0: 0.25: layers None / material -0.4114514712580175, 0.40: layers None / material 0.5271732109084049, 0.50: layers +0.15 / material +0.15, 0.60: layers +0.02 / material +0.02, 0.80: layers -0.30 / material -0.30
+  iea34 style2: 0.25: layers -5.50 / material +2.37, 0.40: layers -5.52 / material +1.17, 0.50: layers -4.71 / material +3.42, 0.60: layers -4.37 / material +0.27, 0.80: layers -3.52 / material +1.75
+  iea34 style0: 0.25: layers +0.03 / material +8.05, 0.40: layers +0.10 / material +6.92, 0.50: layers +0.62 / material +8.99, 0.60: layers +0.14 / material +4.82, 0.80: layers -0.23 / material +5.07
+  [agrees] T6 N04 iea15_style2 at eta 0.25 .40 .50 .60 .80 (%) (t6/RESULT.md section 6): mine [-8.215, -9.377, -9.0097, -8.2591, -3.6986] quoted [-8.22, -9.38, -9.01, -8.26, -3.7] diff [0.005, 0.003, 0.0003, 0.0009, 0.0014] (tol 0.011)
+  [agrees] T6 N04 iea15_style0 at eta 0.25 .40 .50 .60 .80 (%) (t6/RESULT.md section 6): mine [-0.0108, 0.0918, -0.2043, -0.2756, -0.4313] quoted [-0.01, 0.09, -0.2, -0.28, -0.43] diff [-0.0008, 0.0018, -0.0043, 0.0044, -0.0013] (tol 0.011)
+
+== SUMMARY: 44 quoted vectors checked, 2 disagree ==
+  DISAGREES: T84 style0/T79 band 0.25-0.65 (EA, edge, flap, GJ) [t84/RESULT.md section 1]: diff [-0.0003, 0.0002, 0.0001, -0.0077]
+  DISAGREES: T84 style0/T79 band 0.20-0.85 (EA, edge, flap, GJ) [t84/RESULT.md section 1]: diff [-0.0001, 0.0004, -0.0, -0.0205]
