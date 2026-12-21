@@ -143,6 +143,76 @@ def diag_spread(reps: dict, etas, bound: float = BOUND_SCATTERED) -> dict:
 
 
 # ------------------------------------------------------------------------------------------------------------
+# mass probe: the exact region of a layer between its two boundaries, and the per-layer row
+# ------------------------------------------------------------------------------------------------------------
+def _shoelace(p) -> float:
+    x, y = p[:, 0], p[:, 1]
+    return 0.5 * float(np.dot(x, np.roll(y, -1)) - np.dot(y, np.roll(x, -1)))
+
+
+def _length(p) -> float:
+    return float(np.hypot(*np.diff(p, axis=0).T).sum())
+
+
+def _project(b, pt):
+    """``(segment index, parameter in [0, 1], projected point)`` of ``pt`` on the polyline ``b`` (nearest point of the nearest segment)."""
+    d = b[1:] - b[:-1]
+    ll = np.einsum("ij,ij->i", d, d)
+    t = np.clip(np.einsum("ij,ij->i", pt - b[:-1], d) / np.where(ll > 0, ll, 1.0), 0.0, 1.0)
+    q = b[:-1] + t[:, None] * d
+    i = int(np.argmin(np.hypot(*(q - pt).T)))
+    return i, float(t[i]), q[i]
+
+
+def _path(b, s0, t0, p0, s1, t1, p1, closed):
+    """The points of ``b`` from the projection ``p0`` forward to ``p1`` (wrapping once when ``b`` is closed)."""
+    if (s0, t0) <= (s1, t1):
+        return np.vstack([p0, b[s0 + 1:s1 + 1], p1])
+    if not closed:
+        raise ValueError("the end projection precedes the start on an open boundary")
+    return np.vstack([p0, b[s0 + 1:], b[1:s1 + 1], p1])
+
+
+def region_area(a_pts, b_pts) -> dict:
+    """Area of the region a SONATA layer occupies between its ``a`` boundary (the offset curve with the cut-off connectors, ``Layer.a_BSplineLst``) and its ``b`` boundary
+    (``Layer.b_BSplineLst``), from the discretised boundaries.  A closed ``a`` (a whole-contour layer) gives the area between the two nested closed curves.  An open ``a``
+    is closed by the part of ``b`` between the projections of its two end points (when ``b`` is closed, the way round whose length is nearer to that of ``a``).
+    Returns ``{"area", "L_a", "L_b", "closed"}`` with ``L_b`` the length of the part of ``b`` used."""
+    a, b = np.asarray(a_pts, float), np.asarray(b_pts, float)
+    scale = max(_length(a), 1e-12)
+    closed_a = bool(np.hypot(*(a[0] - a[-1])) < 1e-9 * scale)
+    closed_b = bool(np.hypot(*(b[0] - b[-1])) < 1e-9 * scale)
+    if closed_a:
+        bb = b if closed_b else np.vstack([b, b[:1]])
+        return {"area": abs(abs(_shoelace(bb[:-1])) - abs(_shoelace(a[:-1]))), "L_a": _length(a), "L_b": _length(bb), "closed": True}
+    s0, t0, p0 = _project(b, a[0])
+    s1, t1, p1 = _project(b, a[-1])
+    cands = []  # (closing path from the projection of a's last point back to the projection of its first point, its length)
+    for q, flip in (((s0, t0, p0, s1, t1, p1), True), ((s1, t1, p1, s0, t0, p0), False)):
+        try:
+            pth = _path(b, *q, closed_b)
+        except ValueError:
+            continue
+        cands.append((pth[::-1] if flip else pth, _length(pth)))
+    closing, lb = min(cands, key=lambda c: abs(c[1] - _length(a)))
+    return {"area": abs(_shoelace(np.vstack([a, closing]))), "L_a": _length(a), "L_b": lb, "closed": False}
+
+
+def layer_row(rec: dict, minlen: float, rho: float) -> dict:
+    """One layer of the mass probe: ``rec`` carries the SONATA cell area of the layer (``cells_area``), its cell count and the exact region area between its boundaries (``region_area``, ``None``
+    when it could not be computed).  ``ratio`` = cells / region, ``excess_cell_equivalents`` = excess area / (thickness x ``minlen``): the excess in units of one cell of the layer's own
+    size, the scale at which an end or corner defect acts (one cell per defect at most; README of the probe, section 2)."""
+    row = dict(rec)
+    reg = rec.get("region_area")
+    if reg is None or reg <= 0:
+        row.update({"ratio": None, "excess_area": None, "excess_cell_equivalents": None, "excess_mass": None})
+        return row
+    ex = rec["cells_area"] - reg
+    row.update({"ratio": rec["cells_area"] / reg, "excess_area": ex, "excess_cell_equivalents": ex / (rec["thickness"] * minlen), "excess_mass": ex * rho})
+    return row
+
+
+# ------------------------------------------------------------------------------------------------------------
 # read-back gate
 # ------------------------------------------------------------------------------------------------------------
 def _json(path):

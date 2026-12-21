@@ -1,0 +1,431 @@
+{
+ "refL": 8.902204988132166,
+ "minLen": 0.02226,
+ "mesh": 400,
+ "deflection": 1.0682645985758599e-05,
+ "n_cells": 4438,
+ "layers": [
+  {
+   "id": 1,
+   "segment": 0,
+   "matid": 1,
+   "material": "Gelcoat",
+   "thickness": 0.001,
+   "S1": 0.0,
+   "S2": 1.0,
+   "n_cells_in_layer_list": 454,
+   "cells_area_in_layer_list": 0.004449968646241031,
+   "n_cells": 455,
+   "cells_area": 0.004451215904826763,
+   "cell_matids": [
+    1
+   ],
+   "region_area": 0.008899736006708014,
+   "L_a": 8.895527055030637,
+   "L_b": 8.902196892999065,
+   "closed": true
+  },
+  {
+   "id": 2,
+   "segment": 0,
+   "matid": 8,
+   "material": "glass_triax",
+   "thickness": 0.002,
+   "S1": 0.01,
+   "S2": 0.99,
+   "n_cells_in_layer_list": 443,
+   "cells_area_in_layer_list": 0.008766274034097828,
+   "n_cells": 443,
+   "cells_area": 0.008766274034097826,
+   "cell_matids": [
+    8
+   ],
+   "region_area": 0.017429032659848076,
+   "L_a": 8.71514489327238,
+   "L_b": 8.717616416619922,
+   "closed": false
+  },
+  {
+   "id": 3,
+   "segment": 0,
+   "matid": 6,
+   "material": "CarbonUD",
+   "thickness": 0.09074337455444184,
+   "S1": 0.289000795045186,
+   "S2": 0.39025471939481515,
+   "n_cells_in_layer_list": 62,
+   "cells_area_in_layer_list": 0.04083862802684131,
+   "n_cells": 62,
+   "cells_area": 0.04083862802684131,
+   "cell_matids": [
+    6
+   ],
+   "region_area": 0.08045270577565444,
+   "L_a": 1.0542237828859773,
+   "L_b": 0.9004517313084077,
+   "closed": false
+  },
+  {
+   "id": 4,
+   "segment": 0,
+   "matid": 6,
+   "material": "CarbonUD",
+   "thickness": 0.09074337455444184,
+   "S1": 0.6091779182508991,
+   "S2": 0.7103766765898496,
+   "n_cells_in_layer_list": 61,
+   "cells_area_in_layer_list": 0.04080879912576843,
+   "n_cells": 61,
+   "cells_area": 0.04080879912576843,
+   "cell_matids": [
+    6
+   ],
+   "region_area": 0.08014790973801478,
+   "L_a": 1.0480027202488686,
+   "L_b": 0.8999609697417597,
+   "closed": false
+  },
+  {
+   "id": 5,
+   "segment": 0,
+   "matid": 5,
+   "material": "glass_uni",
+   "thickness": 0.002428571428571428,
+   "S1": 0.4558648870779394,
+   "S2": 0.5458207585432359,
+   "n_cells_in_layer_list": 42,
+   "cells_area_in_layer_list": 0.0009706850114903553,
+   "n_cells": 42,
+   "cells_area": 0.0009706850114903553,
+   "cell_matids": [
+    5
+   ],
+   "region_area": 0.0019368392619679986,
+   "L_a": 0.7999042061988206,
+   "L_b": 0.7999744122653294,
+   "closed": false
+  },
+  {
+   "id": 6,
+   "segment": 0,
+   "matid": 5,
+   "material": "glass_uni",
+   "thickness": 0.03,
+   "S1": 0.009627503556228299,
+   "S2": 0.08697594707294419,
+   "n_cells_in_layer_list": 39,
+   "cells_area_in_layer_list": 0.011111132798746277,
+   "n_cells": 39,
+   "cells_area": 0.011111132798746277,
+   "cell_matids": [
+    5
+   ],
+   "region_area": 0.02080504103452263,
+   "L_a": 0.7604981181812736,
+   "L_b": 0.6878613677663518,
+   "closed": false
+  },
+  {
+   "id": 7,
+   "segment": 0,
+   "matid": 5,
+   "material": "glass_uni",
+   "thickness": 0.03,
+   "S1": 0.9130240529270558,
+   "S2": 0.9903724964437717,
+   "n_cells_in_layer_list": 36,
+   "cells_area_in_layer_list": 0.010970564228870187,
+   "n_cells": 36,
+   "cells_area": 0.010970564228870187,
+   "cell_matids": [
+    5
+   ],
+   "region_area": 0.020934549320954066,
+   "L_a": 0.7691213337461601,
+   "L_b": 0.6878610056590719,
+   "closed": false
+  },
+  {
+   "id": 8,
+   "segment": 0,
+   "matid": 9,
+   "material": "medium_density_foam",
+   "thickness": 0.028571428571428567,
+   "S1": 0.0919759470729442,
+   "S2": 0.289000795045186,
+   "n_cells_in_layer_list": 85,
+   "cells_area_in_layer_list": 0.025029836281781848,
+   "n_cells": 85,
+   "cells_area": 0.025029836281781848,
+   "cell_matids": [
+    9
+   ],
+   "region_area": 0.049990544099472345,
+   "L_a": 1.8043150252796942,
+   "L_b": 1.7521443104889722,
+   "closed": false
+  },
+  {
+   "id": 9,
+   "segment": 0,
+   "matid": 9,
+   "material": "medium_density_foam",
+   "thickness": 0.028571428571428567,
+   "S1": 0.39025471939481515,
+   "S2": 0.4558648870779394,
+   "n_cells_in_layer_list": 32,
+   "cells_area_in_layer_list": 0.008334665326047971,
+   "n_cells": 32,
+   "cells_area": 0.008334665326047971,
+   "cell_matids": [
+    9
+   ],
+   "region_area": 0.01650799182448992,
+   "L_a": 0.6292052736669987,
+   "L_b": 0.5834712447700944,
+   "closed": false
+  },
+  {
+   "id": 10,
+   "segment": 0,
+   "matid": 9,
+   "material": "medium_density_foam",
+   "thickness": 0.028571428571428567,
+   "S1": 0.5458207585432359,
+   "S2": 0.6091779182508991,
+   "n_cells_in_layer_list": 31,
+   "cells_area_in_layer_list": 0.008049041796929807,
+   "n_cells": 31,
+   "cells_area": 0.008049041796929807,
+   "cell_matids": [
+    9
+   ],
+   "region_area": 0.015950569570247097,
+   "L_a": 0.6102406764598826,
+   "L_b": 0.5634353505766283,
+   "closed": false
+  },
+  {
+   "id": 11,
+   "segment": 0,
+   "matid": 9,
+   "material": "medium_density_foam",
+   "thickness": 0.028571428571428567,
+   "S1": 0.7103766765898496,
+   "S2": 0.9130240529270558,
+   "n_cells_in_layer_list": 84,
+   "cells_area_in_layer_list": 0.025686860819464384,
+   "n_cells": 84,
+   "cells_area": 0.025686860819464384,
+   "cell_matids": [
+    9
+   ],
+   "region_area": 0.051475663818113304,
+   "L_a": 1.8583066031145563,
+   "L_b": 1.8021448400613693,
+   "closed": false
+  },
+  {
+   "id": 12,
+   "segment": 0,
+   "matid": 8,
+   "material": "glass_triax",
+   "thickness": 0.002,
+   "S1": 0.08,
+   "S2": 0.92,
+   "n_cells_in_layer_list": 396,
+   "cells_area_in_layer_list": 0.007700100832886867,
+   "n_cells": 402,
+   "cells_area": 0.007742195500870292,
+   "cell_matids": [
+    8
+   ],
+   "region_area": 0.015281564348074816,
+   "L_a": 7.680897320403103,
+   "L_b": 7.986617898629886,
+   "closed": false
+  },
+  {
+   "id": 1001,
+   "segment": 1,
+   "matid": 7,
+   "material": "glass_biax",
+   "thickness": 0.0012941176470588234,
+   "S1": 0.6103254194967673,
+   "S2": 0.3893744641807262,
+   "n_cells_in_layer_list": 52,
+   "cells_area_in_layer_list": 0.0006631627558274481,
+   "n_cells": 52,
+   "cells_area": 0.0006631627558274481,
+   "cell_matids": [
+    7
+   ],
+   "region_area": 0.00127872557360309,
+   "L_a": 0.9918744515430326,
+   "L_b": 0.9918966896222483,
+   "closed": false
+  },
+  {
+   "id": 2001,
+   "segment": 2,
+   "matid": 9,
+   "material": "medium_density_foam",
+   "thickness": 0.001,
+   "S1": 0.0,
+   "S2": 1.0,
+   "n_cells_in_layer_list": 84,
+   "cells_area_in_layer_list": 0.0008641923726867063,
+   "n_cells": 84,
+   "cells_area": 0.0008641923726867063,
+   "cell_matids": [
+    9
+   ],
+   "region_area": 0.0017286840848132201,
+   "L_a": 1.7246640934412023,
+   "L_b": 1.7327779414415276,
+   "closed": true
+  },
+  {
+   "id": 3001,
+   "segment": 3,
+   "matid": 7,
+   "material": "glass_biax",
+   "thickness": 0.0012941176470588234,
+   "S1": 0.36937446418072617,
+   "S2": 0.6303254194967673,
+   "n_cells_in_layer_list": 50,
+   "cells_area_in_layer_list": 0.0006464368070203224,
+   "n_cells": 50,
+   "cells_area": 0.0006464368070203224,
+   "cell_matids": [
+    7
+   ],
+   "region_area": 0.0012928757943833497,
+   "L_a": 0.9993941596787334,
+   "L_b": 1.0012763674584906,
+   "closed": false
+  },
+  {
+   "id": 3002,
+   "segment": 3,
+   "matid": 7,
+   "material": "glass_biax",
+   "thickness": 0.0012941176470588234,
+   "S1": 0.6892880802841012,
+   "S2": 0.3102103580920235,
+   "n_cells_in_layer_list": 55,
+   "cells_area_in_layer_list": 0.0007073775977829259,
+   "n_cells": 55,
+   "cells_area": 0.0007073775977829259,
+   "cell_matids": [
+    7
+   ],
+   "region_area": 0.0013598108131292613,
+   "L_a": 1.0507649358341127,
+   "L_b": 1.053038440238246,
+   "closed": false
+  },
+  {
+   "id": 4001,
+   "segment": 4,
+   "matid": 9,
+   "material": "medium_density_foam",
+   "thickness": 0.001,
+   "S1": 0.0,
+   "S2": 1.0,
+   "n_cells_in_layer_list": 90,
+   "cells_area_in_layer_list": 0.0009097158382201415,
+   "n_cells": 90,
+   "cells_area": 0.0009097158382201415,
+   "cell_matids": [
+    9
+   ],
+   "region_area": 0.0018360154492389064,
+   "L_a": 1.8319982395164427,
+   "L_b": 1.840032769865545,
+   "closed": true
+  },
+  {
+   "id": 5001,
+   "segment": 5,
+   "matid": 7,
+   "material": "glass_biax",
+   "thickness": 0.0012941176470588234,
+   "S1": 0.2902103580920235,
+   "S2": 0.7092880802841012,
+   "n_cells_in_layer_list": 53,
+   "cells_area_in_layer_list": 0.0006635001551135577,
+   "n_cells": 53,
+   "cells_area": 0.0006635001551135577,
+   "cell_matids": [
+    7
+   ],
+   "region_area": 0.0013532115707810544,
+   "L_a": 1.04714338910986,
+   "L_b": 1.0484653517026479,
+   "closed": false
+  },
+  {
+   "id": 6001,
+   "segment": 6,
+   "matid": 11,
+   "material": "adhesive",
+   "thickness": 0.0005,
+   "S1": 0.0,
+   "S2": 1.0,
+   "n_cells_in_layer_list": 14,
+   "cells_area_in_layer_list": 5.8017574941555814e-05,
+   "n_cells": 15,
+   "cells_area": 5.879423251474016e-05,
+   "cell_matids": [
+    11
+   ],
+   "region_area": 0.00011568567484255068,
+   "L_a": 0.2297553163159537,
+   "L_b": 0.23358159555647198,
+   "closed": true
+  }
+ ],
+ "core_cells": {
+  "adhesive": {
+   "n": 26,
+   "area": 0.0032829445698186687
+  },
+  "medium_density_foam": {
+   "n": 552,
+   "area": 0.10956942541645909
+  },
+  "glass_biax": {
+   "n": 197,
+   "area": 0.0025908724302008165
+  },
+  "glass_triax": {
+   "n": 826,
+   "area": 0.016284752934044102
+  },
+  "glass_uni": {
+   "n": 102,
+   "area": 0.021573865779169085
+  },
+  "CarbonUD": {
+   "n": 111,
+   "area": 0.07895317286334876
+  },
+  "Gelcoat": {
+   "n": 453,
+   "area": 0.004432141716260293
+  }
+ },
+ "total_area_by_material": {
+  "adhesive": 0.003341738802333409,
+  "glass_biax": 0.00527134974594507,
+  "medium_density_foam": 0.17844373785158993,
+  "glass_triax": 0.032793222469012215,
+  "glass_uni": 0.04462624781827592,
+  "CarbonUD": 0.1606006000159585,
+  "Gelcoat": 0.008883357621087055
+ },
+ "eta": 0.5,
+ "cutoff_style": 0,
+ "yaml_sha256": "af51499e4d4b35293f9c6bca7701a9af6df0b3884c532891b1cc133efd420978"
+}

@@ -1,0 +1,42 @@
+slurmstepd: error: Unable to create TMPDIR [/tmp/gpptw5r5/gaqEynIn]: No such file or directory
+slurmstepd: error: Setting TMPDIR to /tmp
+job 11794912 start 2026-12-21T10:46:51-03:00 host sdumont6259 nproc 1
+logs/sonata_style0/t2/massprobe/README.md: OK
+SONATA c067e7a ANBA4 9204862
+== style 0 2026-12-21T10:46:51-03:00
+yaml /scratch/leahk/eduardo.donestevez/fem-shell/tests/IEA15MW/reference/upstream/IEA-15-240-RWT.yaml sha256 af51499e4d4b mesh 400 cutoff_style 0
+eta 0.400000: ok 8s
+eta 0.450000: ok 8s
+eta 0.500000: ok 8s
+eta 0.530000: ok 8s
+eta 0.540000: ok 8s
+eta 0.550000: ok 8s
+eta 0.555000: ok 8s
+eta 0.560000: ok 8s
+eta 0.570000: ok 8s
+eta 0.580000: ok 8s
+eta 0.600000: ok 8s
+eta 0.650000: ok 8s
+done
+style 0 exit 0 2026-12-21T10:48:33-03:00
+== style 2 2026-12-21T10:48:33-03:00
+yaml /scratch/leahk/eduardo.donestevez/fem-shell/tests/IEA15MW/reference/upstream/IEA-15-240-RWT.yaml sha256 af51499e4d4b mesh 400 cutoff_style 2
+eta 0.400000: ok 9s
+eta 0.450000: ok 9s
+eta 0.500000: ok 9s
+eta 0.530000: ok 9s
+Traceback (most recent call last):
+RuntimeError: Standard_ConstructionError: Geom2d_BSplineCurve::InsertKnots raised from method Segment of class Geom2d_BSplineCurve
+eta 0.540000: FAILED RuntimeError: Standard_ConstructionError: Geom2d_BSplineCurve::InsertKnots raised from method Segment of class Geom2d_BSplineCurve
+Traceback (most recent call last):
+RuntimeError: Standard_ConstructionError: Geom2d_BSplineCurve::InsertKnots raised from method Segment of class Geom2d_BSplineCurve
+eta 0.550000: FAILED RuntimeError: Standard_ConstructionError: Geom2d_BSplineCurve::InsertKnots raised from method Segment of class Geom2d_BSplineCurve
+eta 0.555000: ok 9s
+eta 0.560000: ok 9s
+eta 0.570000: ok 9s
+eta 0.580000: ok 9s
+eta 0.600000: ok 9s
+eta 0.650000: ok 9s
+done
+style 2 exit 0 2026-12-21T10:50:21-03:00
+end 2026-12-21T10:50:21-03:00

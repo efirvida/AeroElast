@@ -1,0 +1,13 @@
+eta 0.4: mass a 444.601  notrunc 444.601  webfull 448.563 gate vs stored 0.00e+00
+eta 0.45: mass a 421.074  notrunc 421.074  webfull 424.671 gate vs stored 0.00e+00
+eta 0.5: mass a 397.209  notrunc 397.290  webfull 400.414 gate vs stored 0.00e+00
+eta 0.53: mass a 380.674  notrunc 383.080  webfull 383.647 (not stored)
+eta 0.54: mass a 375.162  notrunc 378.494  webfull 378.062 (not stored)
+eta 0.55: mass a 369.327  notrunc 373.678  webfull 372.158 gate vs stored 0.00e+00
+eta 0.555: mass a 365.111  notrunc 369.309  webfull 367.901 (not stored)
+eta 0.56: mass a 360.041  notrunc 363.938  webfull 362.798 (not stored)
+eta 0.57: mass a 350.583  notrunc 353.816  webfull 353.265 (not stored)
+eta 0.58: mass a 341.072  notrunc 343.669  webfull 343.682 (not stored)
+eta 0.6: mass a 321.405  notrunc 322.736  webfull 323.868 gate vs stored 0.00e+00
+eta 0.65: mass a 267.965  notrunc 267.965  webfull 270.124 gate vs stored 0.00e+00
+gate: max relative difference to the stored T79 values over the stored stations: 0.0

@@ -1,0 +1,19 @@
+{
+ "yaml_sha256": "af51499e4d4b35293f9c6bca7701a9af6df0b3884c532891b1cc133efd420978",
+ "mesh_resolution": 400,
+ "cutoff_style": 2,
+ "status": {
+  "0.400000": "ok 9s",
+  "0.450000": "ok 9s",
+  "0.500000": "ok 9s",
+  "0.530000": "ok 10s",
+  "0.540000": "FAILED RuntimeError: Standard_ConstructionError: Geom2d_BSplineCurve::InsertKnots raised from method Segment of class Geom2d_BSplineCurve",
+  "0.550000": "FAILED RuntimeError: Standard_ConstructionError: Geom2d_BSplineCurve::InsertKnots raised from method Segment of class Geom2d_BSplineCurve",
+  "0.555000": "ok 9s",
+  "0.560000": "ok 9s",
+  "0.570000": "ok 9s",
+  "0.580000": "ok 9s",
+  "0.600000": "ok 9s",
+  "0.650000": "ok 9s"
+ }
+}

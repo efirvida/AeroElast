@@ -1,0 +1,6 @@
+JobID|JobName|Partition|State|ExitCode|Elapsed|NodeList
+11794898|s0t2_massprobe|sequana_cpu_dev|COMPLETED|0:0|00:05:20|sdumont6259
+JobID|JobName|Partition|State|ExitCode|Elapsed|NodeList
+11794909|s0t2_massprobe2|sequana_cpu_dev|COMPLETED|0:0|00:03:38|sdumont6259
+JobID|JobName|Partition|State|ExitCode|Elapsed|NodeList
+11794912|s0t2_massprobe3|sequana_cpu_dev|COMPLETED|0:0|00:03:30|sdumont6259

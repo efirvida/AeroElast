@@ -486,3 +486,56 @@ def test_manifest_command_takes_extra_paths_and_never_overwrites(tmp_path):
     assert str((extra / "x.txt").absolute()) in m and any(k.endswith("tools/l7n_sonata.py") for k in m)  # the stored paths of the unit are still there
     with pytest.raises(FileExistsError):
         S.main(["manifest", str(out), str(extra)])
+
+
+# ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+# mass probe (2026-12-21): the exact region between a layer's two boundaries (``region_area``) and the per-layer row (``layer_row``)
+# ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+def circle(r, n=4000, a0=0.0, a1=2 * np.pi, centre=(0.0, 0.0)):
+    th = np.linspace(a0, a1, n)
+    return np.column_stack([centre[0] + r * np.cos(th), centre[1] + r * np.sin(th)])
+
+
+def test_region_area_of_two_closed_curves_is_the_annulus():
+    r = S.region_area(circle(0.9), circle(1.0))
+    assert r["area"] == pytest.approx(np.pi * (1.0 - 0.81), rel=1e-5) and r["closed"] is True
+    assert r["L_a"] == pytest.approx(2 * np.pi * 0.9, rel=1e-5) and r["L_b"] == pytest.approx(2 * np.pi, rel=1e-5)
+
+
+def test_region_area_of_an_open_layer_with_square_ends_is_the_annular_sector():
+    th0, th1 = np.deg2rad(30), np.deg2rad(150)
+    arc = circle(0.9, 800, th0, th1)
+    a = np.vstack([[np.cos(th0), np.sin(th0)], arc, [np.cos(th1), np.sin(th1)]])  # connector to the outer boundary at both ends, as cutoff style 0 builds
+    r = S.region_area(a, circle(1.0))
+    assert r["area"] == pytest.approx(0.5 * (1.0 - 0.81) * (th1 - th0), rel=1e-4) and r["closed"] is False
+
+
+def test_region_area_takes_the_long_way_round_when_the_layer_spans_more_than_half_the_boundary():
+    th0, th1 = np.deg2rad(-100), np.deg2rad(170)  # 270 degrees
+    a = np.vstack([[np.cos(th0), np.sin(th0)], circle(0.9, 1500, th0, th1), [np.cos(th1), np.sin(th1)]])
+    assert S.region_area(a, circle(1.0))["area"] == pytest.approx(0.5 * (1.0 - 0.81) * (th1 - th0), rel=1e-4)
+    assert S.region_area(a[::-1], circle(1.0))["area"] == pytest.approx(0.5 * (1.0 - 0.81) * (th1 - th0), rel=1e-4)  # orientation of a does not matter
+
+
+def test_region_area_projects_on_the_segments_of_a_sparse_boundary_not_on_its_vertices():
+    square = np.array([[0.0, 0.0], [2.0, 0.0], [2.0, 2.0], [0.0, 2.0], [0.0, 0.0]])  # four vertices only: the nearest vertex of the strip's ends is 0.5 away
+    a = np.array([[0.5, 2.0], [0.5, 1.9], [1.5, 1.9], [1.5, 2.0]])
+    r = S.region_area(a, square)
+    assert r["area"] == pytest.approx(0.1, rel=1e-9) and r["L_b"] == pytest.approx(1.0, rel=1e-9)
+
+
+def test_region_area_with_an_open_boundary():
+    b = np.array([[0.0, 0.0], [1.0, 0.0], [3.0, 0.0], [4.0, 0.0]])
+    a = np.array([[1.0, 0.0], [1.0, 0.2], [3.0, 0.2], [3.0, 0.0]])
+    assert S.region_area(a, b)["area"] == pytest.approx(0.4, rel=1e-9)
+
+
+def test_layer_row_ratio_excess_cell_equivalents_and_mass():
+    row = S.layer_row({"id": 3001, "segment": 3, "matid": 7, "material": "glass_biax", "thickness": 0.0012, "cells_area": 0.0102, "n_cells": 40, "region_area": 0.0010}, minlen=0.02, rho=1940.0)
+    assert row["ratio"] == pytest.approx(10.2) and row["excess_area"] == pytest.approx(0.0092)
+    assert row["excess_cell_equivalents"] == pytest.approx(0.0092 / (0.0012 * 0.02)) and row["excess_mass"] == pytest.approx(0.0092 * 1940.0)
+
+
+def test_layer_row_without_a_region_reports_none_not_zero():
+    row = S.layer_row({"id": 1, "segment": 0, "matid": 1, "material": "Gelcoat", "thickness": 0.001, "cells_area": 0.01, "n_cells": 9, "region_area": None}, minlen=0.02, rho=1235.0)
+    assert row["ratio"] is None and row["excess_area"] is None and row["excess_mass"] is None
