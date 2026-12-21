@@ -1,0 +1,17 @@
+slurmstepd: error: Unable to create TMPDIR [/tmp/gpptw5r5/gaheWlVV]: No such file or directory
+slurmstepd: error: Setting TMPDIR to /tmp
+job 11794958 start 2026-12-21T11:34:51-03:00 host sdumont6227 style 2 tag ctl ntasks 12
+logs/sonata_style0/t5/README.md: OK
+== main 2026-12-21T11:34:51-03:00
+main exit 0 2026-12-21T11:36:35-03:00
+WARNING: There was an error initializing an OpenFabrics device.
+aeroelast.__file__ = /scratch/leahk/eduardo.donestevez/fem-shell/src/aeroelast/__init__.py
+written logs/sonata_style0/t5/bd/ctl_main.json
+BeamDyn cases with an error entry in main: 0
+== comp 2026-12-21T11:36:35-03:00
+comp exit 0 2026-12-21T11:37:34-03:00
+WARNING: There was an error initializing an OpenFabrics device.
+aeroelast.__file__ = /scratch/leahk/eduardo.donestevez/fem-shell/src/aeroelast/__init__.py
+written logs/sonata_style0/t5/bd/ctl_comp.json
+BeamDyn cases with an error entry in comp: 0
+end 2026-12-21T11:37:34-03:00

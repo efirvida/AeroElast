@@ -1,0 +1,44 @@
+--------------------------------------------------------------------------
+WARNING: There is at least non-excluded one OpenFabrics device found,
+but there are no active ports detected (or Open MPI was unable to use
+them).  This is most certainly not what you wanted.  Check your
+cables, subnet manager configuration, etc.  The openib BTL will be
+ignored for this job.
+
+  Local host: sdumont6227
+--------------------------------------------------------------------------
+[     2s] aeroelast.__file__ = /scratch/leahk/eduardo.donestevez/fem-shell/src/aeroelast/__init__.py  SLURM_JOB_ID=11794968
+[     6s] v2 mesh: mesher=gmsh chord N=20 AR=1 min_band=2/1.0 eta=(0.0, 1.0) skin=mid nodes=38485 elements=39648 sections=33017 cache=077490331d0e3e7f env={'V2_BLADE_CHORD_DIVISIONS': '20', 'V2_BLADE_MESHER': 'gmsh'}
+[   123s] tip-ring normal (mesh) [0.000964, -0.09805, 0.995181] -> BD tip moment vector [-98.0503, -0.9643, 995.181] N.m
+[   123s] 16 BeamDyn cases, eta_tip 1.000000, ntasks 12
+  s7_q2o32r32_deck_noSC_m: flap   0.000005 edge  -0.000679 twist  -0.309532
+  s7_q2o32r32_son_noSC_p: flap  -0.000006 edge   0.000713 twist   0.323954
+  s7_q2o32r32_deck_sonSC_m: flap   0.000811 edge  -0.000848 twist  -0.328406
+  s7_q2o32r32_deck_noSC_p: flap  -0.000005 edge   0.000679 twist   0.309534
+  s7_q2o32r32_son_full_p: flap  -0.000871 edge   0.000879 twist   0.344585
+  s7_q2o32r32_son_noSC_m: flap   0.000006 edge  -0.000712 twist  -0.323953
+  s7_q2o32r32_deck_m: flap   0.000701 edge  -0.000861 twist  -0.326110
+  s7_q2o32r32_son_full_m: flap   0.000871 edge  -0.000874 twist  -0.344579
+  s7_q2o32r32_deck_p: flap  -0.000700 edge   0.000866 twist   0.326119
+  s7_q2o32r32_deck_sonSC_p: flap  -0.000810 edge   0.000853 twist   0.328414
+  s7_q2o32r32_son_diag_m: flap   0.000721 edge  -0.000899 twist  -0.341488
+  s7_q2o32r32_son_diag_p: flap  -0.000720 edge   0.000904 twist   0.341496
+  s7_q2o32r32_son_deckSC_p: flap  -0.000749 edge   0.000891 twist   0.341859
+  s7_q2o32r32_son_deckSC_m: flap   0.000750 edge  -0.000887 twist  -0.341851
+  s7_q2o32r32_noadh_full_p: flap  -0.001259 edge   0.001085 twist   0.381993
+  s7_q2o32r32_noadh_full_m: flap   0.001261 edge  -0.001077 twist  -0.381985
+[   144s] deck: tip edge +8.6348e-04 flap -7.0064e-04 m; twist about tangent at z=117.0: +0.32066 deg (about z +0.32082); nonlinearity 7.08e-03
+[   144s] deck_noSC: tip edge +6.7887e-04 flap -4.7289e-06 m; twist about tangent at z=117.0: +0.30449 deg (about z +0.30465); nonlinearity 9.11e-03
+[   144s] deck_sonSC: tip edge +8.5049e-04 flap -8.1054e-04 m; twist about tangent at z=117.0: +0.32293 deg (about z +0.32309); nonlinearity 6.96e-03
+[   144s] son_full: tip edge +8.7631e-04 flap -8.7098e-04 m; twist about tangent at z=117.0: +0.33885 deg (about z +0.33902); nonlinearity 6.69e-03
+[   144s] son_diag: tip edge +9.0178e-04 flap -7.2033e-04 m; twist about tangent at z=117.0: +0.33581 deg (about z +0.33598); nonlinearity 6.78e-03
+[   144s] son_noSC: tip edge +7.1244e-04 flap -5.6987e-06 m; twist about tangent at z=117.0: +0.31871 deg (about z +0.31887); nonlinearity 8.65e-03
+[   144s] son_deckSC: tip edge +8.8900e-04 flap -7.4989e-04 m; twist about tangent at z=117.0: +0.33616 deg (about z +0.33633); nonlinearity 6.81e-03
+[   144s] noadh_full: tip edge +1.0807e-03 flap -1.2601e-03 m; twist about tangent at z=117.0: +0.37584 deg (about z +0.37605); nonlinearity 4.95e-03
+[   144s] 1-D integral deck_K66: theta about tangent at the last ring +0.09762 deg
+[   144s] 1-D integral deck_lc: theta about tangent at the last ring +0.10112 deg
+[   144s] 1-D integral sonata_K66: theta about tangent at the last ring +0.10197 deg
+[   144s] 1-D integral sonata_lc: theta about tangent at the last ring +0.10614 deg
+[   144s] 1-D integral noadh_K66: theta about tangent at the last ring +0.11370 deg
+[   144s] 1-D integral noadh_lc: theta about tangent at the last ring +0.12235 deg
+[   144s] written logs/sonata_style0/t5/bd/ctl_s7.json

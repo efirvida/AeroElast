@@ -1,0 +1,41 @@
+--------------------------------------------------------------------------
+WARNING: There was an error initializing an OpenFabrics device.
+
+  Local host:   sdumont6042
+  Local device: mlx5_0
+--------------------------------------------------------------------------
+[    55s] aeroelast.__file__ = /scratch/leahk/eduardo.donestevez/fem-shell/src/aeroelast/__init__.py  SLURM_JOB_ID=11794973
+[    59s] v2 mesh: mesher=gmsh chord N=20 AR=1 min_band=2/1.0 eta=(0.0, 1.0) skin=mid nodes=38485 elements=39648 sections=33017 cache=077490331d0e3e7f env={'V2_BLADE_CHORD_DIVISIONS': '20', 'V2_BLADE_MESHER': 'gmsh'}
+[   169s] tip-ring normal (mesh) [0.000964, -0.09805, 0.995181] -> BD tip moment vector [-98.0503, -0.9643, 995.181] N.m
+[   169s] 16 BeamDyn cases, eta_tip 1.000000, ntasks 12
+  s7_q2o32r32_deck_sonSC_m: flap   0.000820 edge  -0.000851 twist  -0.328611
+  s7_q2o32r32_son_full_p: flap  -0.000876 edge   0.000871 twist   0.343342
+  s7_q2o32r32_son_diag_m: flap   0.000719 edge  -0.000891 twist  -0.340154
+  s7_q2o32r32_son_diag_p: flap  -0.000718 edge   0.000895 twist   0.340163
+  s7_q2o32r32_deck_m: flap   0.000701 edge  -0.000861 twist  -0.326110
+  s7_q2o32r32_deck_p: flap  -0.000700 edge   0.000866 twist   0.326119
+  s7_q2o32r32_deck_noSC_m: flap   0.000005 edge  -0.000679 twist  -0.309532
+  s7_q2o32r32_son_noSC_p: flap  -0.000005 edge   0.000704 twist   0.322683
+  s7_q2o32r32_son_noSC_m: flap   0.000006 edge  -0.000704 twist  -0.322681
+  s7_q2o32r32_deck_noSC_p: flap  -0.000005 edge   0.000679 twist   0.309534
+  s7_q2o32r32_son_full_m: flap   0.000876 edge  -0.000865 twist  -0.343335
+  s7_q2o32r32_deck_sonSC_p: flap  -0.000819 edge   0.000856 twist   0.328619
+  s7_q2o32r32_noadh_full_m: flap   0.001258 edge  -0.001061 twist  -0.379865
+  s7_q2o32r32_son_deckSC_m: flap   0.000746 edge  -0.000875 twist  -0.340411
+  s7_q2o32r32_noadh_full_p: flap  -0.001257 edge   0.001069 twist   0.379873
+  s7_q2o32r32_son_deckSC_p: flap  -0.000745 edge   0.000880 twist   0.340419
+[   197s] deck: tip edge +8.6348e-04 flap -7.0064e-04 m; twist about tangent at z=117.0: +0.32066 deg (about z +0.32082); nonlinearity 7.08e-03
+[   197s] deck_noSC: tip edge +6.7887e-04 flap -4.7289e-06 m; twist about tangent at z=117.0: +0.30449 deg (about z +0.30465); nonlinearity 9.11e-03
+[   197s] deck_sonSC: tip edge +8.5365e-04 flap -8.1977e-04 m; twist about tangent at z=117.0: +0.32313 deg (about z +0.32329); nonlinearity 6.90e-03
+[   197s] son_full: tip edge +8.6783e-04 flap -8.7605e-04 m; twist about tangent at z=117.0: +0.33762 deg (about z +0.33779); nonlinearity 6.71e-03
+[   197s] son_diag: tip edge +8.9295e-04 flap -7.1851e-04 m; twist about tangent at z=117.0: +0.33448 deg (about z +0.33465); nonlinearity 6.85e-03
+[   197s] son_noSC: tip edge +7.0434e-04 flap -5.4071e-06 m; twist about tangent at z=117.0: +0.31745 deg (about z +0.31761); nonlinearity 8.75e-03
+[   197s] son_deckSC: tip edge +8.7735e-04 flap -7.4567e-04 m; twist about tangent at z=117.0: +0.33473 deg (about z +0.33490); nonlinearity 6.91e-03
+[   197s] noadh_full: tip edge +1.0651e-03 flap -1.2579e-03 m; twist about tangent at z=117.0: +0.37374 deg (about z +0.37395); nonlinearity 5.00e-03
+[   198s] 1-D integral deck_K66: theta about tangent at the last ring +0.09762 deg
+[   198s] 1-D integral deck_lc: theta about tangent at the last ring +0.10112 deg
+[   198s] 1-D integral sonata_K66: theta about tangent at the last ring +0.10114 deg
+[   198s] 1-D integral sonata_lc: theta about tangent at the last ring +0.10539 deg
+[   198s] 1-D integral noadh_K66: theta about tangent at the last ring +0.11232 deg
+[   198s] 1-D integral noadh_lc: theta about tangent at the last ring +0.12096 deg
+[   198s] written logs/sonata_style0/t5/bd/s0_s7.json

@@ -1,0 +1,53 @@
+--------------------------------------------------------------------------
+WARNING: There is at least non-excluded one OpenFabrics device found,
+but there are no active ports detected (or Open MPI was unable to use
+them).  This is most certainly not what you wanted.  Check your
+cables, subnet manager configuration, etc.  The openib BTL will be
+ignored for this job.
+
+  Local host: sdumont6227
+--------------------------------------------------------------------------
+aeroelast.__file__ = /scratch/leahk/eduardo.donestevez/fem-shell/src/aeroelast/__init__.py
+  comp_deck_stat_z117_edge_p: flap   0.000727 edge   0.034450 twist   0.055899
+  comp_deck_stat_noload: flap   0.000000 edge  -0.000000 twist   0.000000
+  comp_deck_stat_z117_flap_p: flap   0.082237 edge   0.000752 twist  -0.040127
+  comp_deck_stat_z117_flap_m: flap  -0.082194 edge  -0.000746 twist   0.039996
+  comp_deck_rot_noload: flap   0.405454 edge   0.012792 twist  -0.189543
+  comp_deck_rot_z117_flap_p: flap   0.481761 edge   0.013492 twist  -0.226575
+  comp_deck_rot_z117_tors_p: flap   0.399017 edge   0.022103 twist   3.063509
+  comp_deck_stat_z117_edge_m: flap  -0.000771 edge  -0.034447 twist  -0.055726
+  comp_deck_rot_z117_flap_m: flap   0.329182 edge   0.012095 twist  -0.152624
+  comp_deck_rot_z117_edge_p: flap   0.406133 edge   0.046446 twist  -0.137109
+  comp_deck_rot_z117_tors_m: flap   0.411900 edge   0.003918 twist  -3.441278
+  comp_deck_rot_z117_edge_m: flap   0.404737 edge  -0.020859 twist  -0.241823
+  comp_deck_stat_z117_tors_p: flap  -0.006986 edge   0.009963 twist   3.250432
+  comp_son_full_rot_noload: flap   0.395040 edge   0.017841 twist  -0.176265
+  comp_son_full_rot_z117_edge_p: flap   0.396360 edge   0.055645 twist  -0.121615
+  comp_son_full_stat_noload: flap   0.000000 edge  -0.000000 twist   0.000000
+  comp_son_full_rot_z117_flap_p: flap   0.470465 edge   0.019180 twist  -0.223434
+  comp_son_full_rot_z117_tors_p: flap   0.386844 edge   0.027573 twist   3.247975
+  comp_deck_stat_z117_tors_m: flap   0.006996 edge  -0.009521 twist  -3.249092
+  comp_son_full_rot_z117_tors_m: flap   0.403266 edge   0.008636 twist  -3.599578
+  comp_son_full_stat_z117_flap_p: flap   0.081087 edge   0.001482 twist  -0.049965
+  comp_son_full_rot_z117_edge_m: flap   0.393686 edge  -0.019962 twist  -0.230770
+  comp_son_full_rot_z117_flap_m: flap   0.319649 edge   0.016506 twist  -0.129193
+  comp_son_full_stat_z117_flap_m: flap  -0.081045 edge  -0.001475 twist   0.049850
+  comp_son_full_stat_z117_edge_m: flap  -0.001498 edge  -0.038700 twist  -0.057834
+  comp_son_full_stat_z117_edge_p: flap   0.001459 edge   0.038702 twist   0.057994
+  comp_noadh_full_stat_noload: flap   0.000000 edge  -0.000000 twist   0.000000
+  comp_noadh_full_rot_noload: flap   0.394132 edge   0.014285 twist  -0.272566
+  comp_son_full_stat_z117_tors_p: flap  -0.008691 edge   0.010374 twist   3.421453
+  comp_son_full_stat_z117_tors_m: flap   0.008723 edge  -0.009843 twist  -3.420533
+  comp_noadh_full_rot_z117_flap_m: flap   0.318497 edge   0.013019 twist  -0.204912
+  comp_noadh_full_rot_z117_tors_m: flap   0.405961 edge   0.003371 twist  -4.060102
+  comp_noadh_full_rot_z117_edge_m: flap   0.392840 edge  -0.024044 twist  -0.337523
+  comp_noadh_full_rot_z117_edge_p: flap   0.395381 edge   0.052616 twist  -0.207397
+  comp_noadh_full_rot_z117_tors_p: flap   0.382352 edge   0.025969 twist   3.516056
+  comp_noadh_full_stat_z117_flap_m: flap  -0.081292 edge  -0.001335 twist   0.071627
+  comp_noadh_full_rot_z117_flap_p: flap   0.469801 edge   0.015560 twist  -0.340345
+  comp_noadh_full_stat_z117_flap_p: flap   0.081334 edge   0.001348 twist  -0.071782
+  comp_noadh_full_stat_z117_edge_m: flap  -0.001366 edge  -0.039279 twist  -0.069168
+  comp_noadh_full_stat_z117_edge_p: flap   0.001317 edge   0.039282 twist   0.069409
+  comp_noadh_full_stat_z117_tors_p: flap  -0.012482 edge   0.012482 twist   3.785799
+  comp_noadh_full_stat_z117_tors_m: flap   0.012537 edge  -0.011705 twist  -3.784737
+written logs/sonata_style0/t5/bd/s0_comp.json

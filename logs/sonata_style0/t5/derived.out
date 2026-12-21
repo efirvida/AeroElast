@@ -1,0 +1,31 @@
+TE closure share = 1 - noadh/base, shear-free GJ (L23 metric) and raw K66; stations 0.50 0.65 0.80 0.85
+  s2: shear-free  25.3 %  22.6 %  14.8 %  11.0 % | raw K66  22.8 %  18.9 %  10.9 %   8.5 %
+  s0: shear-free  25.5 %  21.4 %  14.6 %  10.9 % | raw K66  22.6 %  17.6 %  10.7 %   8.4 %
+noadh / base EI_edge (shear-free EI_max) per style: {'s2': [0.9918, 0.989, 0.9949, 0.9933], 's0': [0.9925, 0.9898, 0.9953, 0.9937]}
+D_F BD son_full - solid closed TE (z 55 70 85 100): style 2 [np.float64(-0.015), np.float64(0.003), np.float64(0.002), np.float64(-0.006)]  style 0 [np.float64(0.0), np.float64(0.021), np.float64(0.014), np.float64(-0.004)]
+D_F BD noadh_full - solid as written (z 70 85 100):  style 2 [np.float64(0.156), np.float64(0.087), np.float64(-0.006)]  style 0 [np.float64(0.17), np.float64(0.091), np.float64(-0.003)]
+D_F style 0 - style 2 (BD son_full, z 40..100): [-0.008, 0.015, 0.018, 0.012, 0.002]  noadh: [-0.009, 0.014, 0.014, 0.003, 0.002]
+recon D_F style 0 - style 2 (z 40..100): [-0.01, 0.013, 0.016, 0.012, 0.002] ; recon - BD, style 2 son_full: [-0.001, 0.004, -0.007, 0.002, -0.001]  style 0: [-0.003, 0.003, -0.008, 0.003, -0.001]
+shell N20 eq - BD son_full: style 2 [-0.194, -0.082, -0.095, -0.082, 0.063]  style 0 [-0.186, -0.097, -0.113, -0.094, 0.061]
+  T73 71-81 s2        shell N20 mean       b_F -0.00378 a_F +0.1692  recon at lever 0 = a_F - gap a = +0.1317; tip lever: recon +0.1318, gap_F(tip) -0.1172
+  T73 71-81 s2        solid t1_base area   b_F -0.00281 a_F +0.1247  recon at lever 0 = a_F - gap a = +0.1317; tip lever: recon +0.1318, gap_F(tip) -0.1224
+  T73 71-81 s2        solid t1_base oml    b_F -0.00289 a_F +0.1265  recon at lever 0 = a_F - gap a = +0.1317; tip lever: recon +0.1319, gap_F(tip) -0.1238
+  T73 71-81 s2_noadh  shell N20 mean       b_F -0.00378 a_F +0.1692  recon at lever 0 = a_F - gap a = +0.2590; tip lever: recon +0.2591, gap_F(tip) -0.2445
+  T73 71-81 s2_noadh  solid t1_base area   b_F -0.00281 a_F +0.1247  recon at lever 0 = a_F - gap a = +0.2590; tip lever: recon +0.2591, gap_F(tip) -0.2497
+  T73 71-81 s2_noadh  solid t1_base oml    b_F -0.00289 a_F +0.1265  recon at lever 0 = a_F - gap a = +0.2590; tip lever: recon +0.2591, gap_F(tip) -0.2510
+  T73 71-81 s0        shell N20 mean       b_F -0.00378 a_F +0.1692  recon at lever 0 = a_F - gap a = +0.1503; tip lever: recon +0.1505, gap_F(tip) -0.1359
+  T73 71-81 s0        solid t1_base area   b_F -0.00281 a_F +0.1247  recon at lever 0 = a_F - gap a = +0.1503; tip lever: recon +0.1505, gap_F(tip) -0.1411
+  T73 71-81 s0        solid t1_base oml    b_F -0.00289 a_F +0.1265  recon at lever 0 = a_F - gap a = +0.1503; tip lever: recon +0.1505, gap_F(tip) -0.1424
+  T73 71-81 s0_noadh  shell N20 mean       b_F -0.00378 a_F +0.1692  recon at lever 0 = a_F - gap a = +0.2708; tip lever: recon +0.2710, gap_F(tip) -0.2564
+  T73 71-81 s0_noadh  solid t1_base area   b_F -0.00281 a_F +0.1247  recon at lever 0 = a_F - gap a = +0.2708; tip lever: recon +0.2710, gap_F(tip) -0.2616
+  T73 71-81 s0_noadh  solid t1_base oml    b_F -0.00289 a_F +0.1265  recon at lever 0 = a_F - gap a = +0.2709; tip lever: recon +0.2710, gap_F(tip) -0.2629
+D22: son_full - deck (pp)  style 2 4.97  style 0 3.81 ; noadh_full - deck: style 2 26.35 style 0 24.60 ; son_full - son_noSC: style 2 0.86 style 0 0.93 ; deck - deck_noSC 0.91
+D22 derived GJ-only estimate of the inventory: 1.0066/1.0136 = 0.9931  measured style 0: 0.9949 ; K66-integral ratio style0/style2: 0.9876 vs 1/1.0136 = 0.9866
+D21 stored: C = son_full-deck -20.15 % ; SC (deck_sonSC-deck) -11.38 ; mass (son_full-son_K) -4.96 ; other couplings (son_deckSC-deck) -3.14 ; diagonals (son_diag-deck) 0.21 ; as written (noadh_full-deck) -154.85
+   shell wf/eq -3.0827: shell-BDson = -4.47 % of |deck|, shell/BDson 1.037
+   shell wf/skin -3.0506: shell-BDson = -3.17 % of |deck|, shell/BDson 1.026
+   shell mn/eq -3.6658: shell-BDson = -28.04 % of |deck|, shell/BDson 1.233
+D21 style0: C = son_full-deck -27.18 % ; SC (deck_sonSC-deck) -17.87 ; mass (son_full-son_K) -4.37 ; other couplings (son_deckSC-deck) -3.89 ; diagonals (son_diag-deck) -1.29 ; as written (noadh_full-deck) -158.41
+   shell wf/eq -3.0827: shell-BDson = +2.56 % of |deck|, shell/BDson 0.980
+   shell wf/skin -3.0506: shell-BDson = +3.86 % of |deck|, shell/BDson 0.970
+   shell mn/eq -3.6658: shell-BDson = -21.01 % of |deck|, shell/BDson 1.165

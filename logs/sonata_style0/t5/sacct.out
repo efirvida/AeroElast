@@ -1,0 +1,6 @@
+JobID           JobName  Partition      State ExitCode    Elapsed   NTasks  AllocCPUS 
+------------ ---------- ---------- ---------- -------- ---------- -------- ---------- 
+11794958     s0t5_ctl_+ sequana_c+  COMPLETED      0:0   00:02:43                  12 
+11794965     s0t5_s0_bd sequana_c+  COMPLETED      0:0   00:01:41                  12 
+11794968     s0t5_ctl_+ sequana_c+  COMPLETED      0:0   00:02:26                  12 
+11794973     s0t5_s0_s7 sequana_c+  COMPLETED      0:0   00:03:34                  12 

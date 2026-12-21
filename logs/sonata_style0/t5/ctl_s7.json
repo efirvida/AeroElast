@@ -1,0 +1,27 @@
+{
+ "bd/deck": {
+  "new": 0.9568359218546265,
+  "stored": 0.9568,
+  "class": "PASS"
+ },
+ "bd/son_full": {
+  "new": 1.0065639826056663,
+  "stored": 1.0066,
+  "class": "PASS"
+ },
+ "bd/noadh_full": {
+  "new": 1.22030508513172,
+  "stored": 1.2203,
+  "class": "PASS"
+ },
+ "oneD/sonata_K66": {
+  "new": 1.0537945723384914,
+  "stored": 1.054,
+  "class": "PASS"
+ },
+ "oneD/noadh_K66": {
+  "new": 1.2436778315316195,
+  "stored": 1.244,
+  "class": "PASS"
+ }
+}

@@ -1,0 +1,50 @@
+--------------------------------------------------------------------------
+WARNING: There was an error initializing an OpenFabrics device.
+
+  Local host:   sdumont6227
+  Local device: mlx5_0
+--------------------------------------------------------------------------
+aeroelast.__file__ = /scratch/leahk/eduardo.donestevez/fem-shell/src/aeroelast/__init__.py
+  comp_deck_stat_z117_flap_p: flap   0.082237 edge   0.000752 twist  -0.040127
+  comp_deck_stat_z117_edge_m: flap  -0.000771 edge  -0.034447 twist  -0.055726
+  comp_deck_stat_noload: flap   0.000000 edge  -0.000000 twist   0.000000
+  comp_deck_rot_noload: flap   0.405454 edge   0.012792 twist  -0.189543
+  comp_deck_stat_z117_flap_m: flap  -0.082194 edge  -0.000746 twist   0.039996
+  comp_deck_stat_z117_edge_p: flap   0.000727 edge   0.034450 twist   0.055899
+  comp_deck_rot_z117_edge_p: flap   0.406133 edge   0.046446 twist  -0.137109
+  comp_deck_rot_z117_flap_p: flap   0.481761 edge   0.013492 twist  -0.226575
+  comp_deck_rot_z117_tors_p: flap   0.399017 edge   0.022103 twist   3.063509
+  comp_deck_rot_z117_edge_m: flap   0.404737 edge  -0.020859 twist  -0.241823
+  comp_deck_rot_z117_tors_m: flap   0.411900 edge   0.003918 twist  -3.441278
+  comp_deck_rot_z117_flap_m: flap   0.329182 edge   0.012095 twist  -0.152624
+  comp_deck_stat_z117_tors_p: flap  -0.006986 edge   0.009963 twist   3.250432
+  comp_son_full_rot_noload: flap   0.408945 edge   0.018311 twist  -0.170311
+  comp_son_full_rot_z117_flap_p: flap   0.487637 edge   0.019792 twist  -0.217078
+  comp_son_full_stat_z117_flap_p: flap   0.084901 edge   0.001653 twist  -0.049658
+  comp_deck_stat_z117_tors_m: flap   0.006996 edge  -0.009521 twist  -3.249092
+  comp_son_full_stat_noload: flap   0.000000 edge  -0.000000 twist   0.000000
+  comp_son_full_rot_z117_edge_m: flap   0.407449 edge  -0.021218 twist  -0.225499
+  comp_son_full_rot_z117_flap_m: flap   0.330289 edge   0.016835 twist  -0.123642
+  comp_son_full_stat_z117_flap_m: flap  -0.084856 edge  -0.001646 twist   0.049542
+  comp_son_full_stat_z117_edge_p: flap   0.001629 edge   0.040498 twist   0.058784
+  comp_son_full_rot_z117_tors_p: flap   0.400820 edge   0.028160 twist   3.266463
+  comp_son_full_rot_z117_tors_m: flap   0.417101 edge   0.008993 twist  -3.606157
+  comp_son_full_rot_z117_edge_p: flap   0.410406 edge   0.057841 twist  -0.114977
+  comp_son_full_stat_z117_edge_m: flap  -0.001669 edge  -0.040496 twist  -0.058622
+  comp_noadh_full_rot_noload: flap   0.407861 edge   0.014690 twist  -0.267583
+  comp_son_full_stat_z117_tors_p: flap  -0.008637 edge   0.010514 twist   3.433862
+  comp_son_full_stat_z117_tors_m: flap   0.008670 edge  -0.009979 twist  -3.432941
+  comp_noadh_full_rot_z117_flap_p: flap   0.486803 edge   0.016107 twist  -0.335281
+  comp_noadh_full_rot_z117_flap_m: flap   0.328955 edge   0.013283 twist  -0.200011
+  comp_noadh_full_rot_z117_edge_p: flap   0.409250 edge   0.054780 twist  -0.201354
+  comp_noadh_full_stat_noload: flap   0.000000 edge  -0.000000 twist   0.000000
+  comp_noadh_full_rot_z117_tors_p: flap   0.396097 edge   0.026559 twist   3.542327
+  comp_noadh_full_rot_z117_edge_m: flap   0.406427 edge  -0.025397 twist  -0.333595
+  comp_noadh_full_stat_z117_flap_p: flap   0.085151 edge   0.001517 twist  -0.071893
+  comp_noadh_full_stat_z117_flap_m: flap  -0.085105 edge  -0.001503 twist   0.071735
+  comp_noadh_full_rot_z117_tors_m: flap   0.419677 edge   0.003601 twist  -4.076401
+  comp_noadh_full_stat_z117_edge_p: flap   0.001484 edge   0.041113 twist   0.070612
+  comp_noadh_full_stat_z117_edge_m: flap  -0.001535 edge  -0.041110 twist  -0.070367
+  comp_noadh_full_stat_z117_tors_p: flap  -0.012499 edge   0.012697 twist   3.806954
+  comp_noadh_full_stat_z117_tors_m: flap   0.012558 edge  -0.011910 twist  -3.805887
+written logs/sonata_style0/t5/bd/ctl_comp.json

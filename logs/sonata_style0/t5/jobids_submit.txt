@@ -1,0 +1,6 @@
+sbatch: error: AssocMaxSubmitJobLimit
+sbatch: error: Batch job submission failed: Job violates accounting/QOS policy (job submit limit, user's size and/or time limits)
+Submitted batch job 11794958
+s0t5_s0_bd Submitted batch job 11794965
+s0t5_ctl_s7 Submitted batch job 11794968
+s0t5_s0_s7 Submitted batch job 11794973

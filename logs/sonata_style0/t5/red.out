@@ -1,0 +1,20 @@
+    import sonata_style0_t5 as T  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ModuleNotFoundError: No module named 'sonata_style0_t5'
+=========================== short test summary info ============================
+ERROR tools/tests/test_sonata_style0_t5.py
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+=============================== 1 error in 0.52s ===============================
+E   ModuleNotFoundError: No module named 'sonata_style0_t5_bd'
+=========================== short test summary info ============================
+ERROR tools/tests/test_sonata_style0_t5_bd.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+=============================== 1 error in 0.45s ===============================
+=========================== short test summary info ============================
+FAILED tools/tests/test_sonata_style0_t5.py::test_te_open_ratio_reads_the_a_teopen_variant_not_the_open_section_part
+FAILED tools/tests/test_sonata_style0_t5.py::test_te_open_ratio_of_the_stored_t79_stations
+========================= 2 failed, 32 passed in 2.50s =========================
+=========================== short test summary info ============================
+FAILED tools/tests/test_sonata_style0_t5.py::test_coupling_summary_is_rms_of_the_difference_over_the_rms_of_the_reference_in_the_band
+========================= 1 failed, 34 passed in 2.35s =========================

@@ -1,0 +1,17 @@
+slurmstepd: error: Unable to create TMPDIR [/tmp/gpptw5r5/gaheWlVV]: No such file or directory
+slurmstepd: error: Setting TMPDIR to /tmp
+job 11794968 start 2026-12-21T11:44:18-03:00 host sdumont6227 style 2 tag ctl ntasks 12
+logs/sonata_style0/t5/README.md: OK
+s7 exit 0 2026-12-21T11:46:44-03:00
+[     2s] aeroelast.__file__ = /scratch/leahk/eduardo.donestevez/fem-shell/src/aeroelast/__init__.py  SLURM_JOB_ID=11794968
+[     6s] v2 mesh: mesher=gmsh chord N=20 AR=1 min_band=2/1.0 eta=(0.0, 1.0) skin=mid nodes=38485 elements=39648 sections=33017 cache=077490331d0e3e7f env={'V2_BLADE_CHORD_DIVISIONS': '20', 'V2_BLADE_MESHER': 'gmsh'}
+[   123s] tip-ring normal (mesh) [0.000964, -0.09805, 0.995181] -> BD tip moment vector [-98.0503, -0.9643, 995.181] N.m
+[   123s] 16 BeamDyn cases, eta_tip 1.000000, ntasks 12
+[   144s] 1-D integral deck_K66: theta about tangent at the last ring +0.09762 deg
+[   144s] 1-D integral deck_lc: theta about tangent at the last ring +0.10112 deg
+[   144s] 1-D integral sonata_K66: theta about tangent at the last ring +0.10197 deg
+[   144s] 1-D integral sonata_lc: theta about tangent at the last ring +0.10614 deg
+[   144s] 1-D integral noadh_K66: theta about tangent at the last ring +0.11370 deg
+[   144s] 1-D integral noadh_lc: theta about tangent at the last ring +0.12235 deg
+[   144s] written logs/sonata_style0/t5/bd/ctl_s7.json
+end 2026-12-21T11:46:44-03:00

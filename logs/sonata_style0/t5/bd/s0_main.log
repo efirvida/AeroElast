@@ -1,0 +1,37 @@
+--------------------------------------------------------------------------
+WARNING: There is at least non-excluded one OpenFabrics device found,
+but there are no active ports detected (or Open MPI was unable to use
+them).  This is most certainly not what you wanted.  Check your
+cables, subnet manager configuration, etc.  The openib BTL will be
+ignored for this job.
+
+  Local host: sdumont6227
+--------------------------------------------------------------------------
+aeroelast.__file__ = /scratch/leahk/eduardo.donestevez/fem-shell/src/aeroelast/__init__.py
+  main_q2o32r32_up+0_son_K_stat: flap   0.190751 edge   0.016366 twist  -0.037105
+  main_q2o32r32_up+0_son_diag_noload: flap   0.400484 edge   0.016826 twist  -0.194881
+  main_q2o32r32_up+0_deck_stat: flap   0.193671 edge   0.014007 twist  -0.030831
+  main_q2o32r32_up+0_son_K_noload: flap   0.399342 edge   0.023894 twist  -0.206696
+  main_q2o32r32_up+0_son_full_stat: flap   0.190751 edge   0.016366 twist  -0.037105
+  main_q2o32r32_up+0_deck_noload: flap   0.405454 edge   0.012792 twist  -0.189543
+  main_q2o32r32_up+0_son_K_rot: flap   0.572319 edge   0.039361 twist  -0.235009
+  main_q2o32r32_up+0_deck_rot: flap   0.580880 edge   0.026150 twist  -0.212386
+  main_q2o32r32_up+0_son_full_rot: flap   0.568165 edge   0.033275 twist  -0.205963
+  main_q2o32r32_up+0_son_full_noload: flap   0.395040 edge   0.017841 twist  -0.176265
+  main_q2o32r32_up+0_deck_sonSC_noload: flap   0.405529 edge   0.012755 twist  -0.200031
+  main_q2o32r32_up+0_son_diag_stat: flap   0.190491 edge   0.013991 twist  -0.031305
+  main_q2o32r32_up+0_son_full_x1: flap  17.171772 edge   1.604562 twist  -3.716852
+  main_q2o32r32_up+0_son_deckSC_noload: flap   0.399263 edge   0.023933 twist  -0.195668
+  main_q2o32r32_up+0_deck_sonSC_stat: flap   0.193695 edge   0.013999 twist  -0.035561
+  main_q2o32r32_up+0_noadh_full_noload: flap   0.394132 edge   0.014285 twist  -0.272566
+  main_q2o32r32_up+0_son_deckSC_stat: flap   0.190726 edge   0.016374 twist  -0.032106
+  main_q2o32r32_up+0_son_deckSC_rot: flap   0.572221 edge   0.039404 twist  -0.219410
+  main_q2o32r32_up+0_son_diag_rot: flap   0.573250 edge   0.030203 twist  -0.217991
+  main_q2o32r32_up+0_deck_sonSC_rot: flap   0.580973 edge   0.026109 twist  -0.227190
+  main_q2o32r32_up+0_noadh_full_rot: flap   0.567676 edge   0.029201 twist  -0.333765
+  main_q2o32r32_up+0_noadh_full_stat: flap   0.191199 edge   0.015670 twist  -0.072511
+  main_q2o32r32_up+0_deck_x1: flap  17.395802 edge   1.414294 twist  -3.307964
+  main_q2o32r32_up+0_noadh_K_noload: flap   0.400443 edge   0.022312 twist  -0.315279
+  main_q2o32r32_up+0_noadh_K_rot: flap   0.573747 edge   0.037271 twist  -0.374516
+  main_q2o32r32_up+0_noadh_K_stat: flap   0.191199 edge   0.015670 twist  -0.072511
+written logs/sonata_style0/t5/bd/s0_main.json

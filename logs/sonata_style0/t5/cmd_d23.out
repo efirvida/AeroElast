@@ -1,0 +1,23 @@
+# D23: shear-centre shift D_F [m] (flap tip force shift that cancels the twist rate), z = [40, 55, 70, 85, 100]
+
+control (style-2 directories, BeamDyn) vs stored: {'deck': {'max_rel': 0.0, 'class': 'PASS'}, 'son_full': {'max_rel': 0.0, 'class': 'PASS'}, 'noadh_full': {'max_rel': 0.0, 'class': 'PASS'}}
+
+| source |       40       55       70       85      100 |
+|---|---|---|---|---|---|
+| stored shell N20 eq |   -0.101   -0.029   -0.009   +0.081   +0.204 |
+| stored shell N20 skin |   -0.096   -0.031   -0.010   +0.080   +0.183 |
+| stored shell N30 eq |   -0.216   -0.031   -0.016   +0.085   +0.185 |
+| stored ccx (ccx job) N20 eq |   -0.107   -0.028   -0.009   +0.080   +0.199 |
+| stored BD deck (style 2) |   +0.092   +0.077   +0.096   +0.149   +0.121 |
+| control BD deck |   +0.092   +0.077   +0.096   +0.149   +0.121 |
+| stored BD son_full (style 2) |   +0.093   +0.053   +0.086   +0.163   +0.141 |
+| control BD son_full |   +0.093   +0.053   +0.086   +0.163   +0.141 |
+| **style 0** BD son_full |   +0.085   +0.068   +0.104   +0.175   +0.143 |
+| stored BD noadh_full (style 2) |   +0.228   +0.233   +0.239   +0.263   +0.192 |
+| control BD noadh_full |   +0.228   +0.233   +0.239   +0.263   +0.192 |
+| **style 0** BD noadh_full |   +0.219   +0.248   +0.253   +0.267   +0.195 |
+| recon deck |   +0.084   +0.078   +0.094   +0.150   +0.119 |
+| recon s2 |   +0.092   +0.058   +0.080   +0.165   +0.140 |
+| recon s2_noadh |   +0.232   +0.225   +0.232   +0.269   +0.192 |
+| recon s0 |   +0.082   +0.071   +0.096   +0.178   +0.142 |
+| recon s0_noadh |   +0.222   +0.238   +0.245   +0.273   +0.194 |

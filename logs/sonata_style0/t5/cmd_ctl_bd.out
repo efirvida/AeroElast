@@ -1,0 +1,22 @@
+{
+ "class": "PASS",
+ "main": {
+  "max_rel": 0.0,
+  "n": 78,
+  "class": "PASS"
+ },
+ "comp": {
+  "deck": {
+   "max_rel": 0.0,
+   "class": "PASS"
+  },
+  "son_full": {
+   "max_rel": 0.0,
+   "class": "PASS"
+  },
+  "noadh_full": {
+   "max_rel": 0.0,
+   "class": "PASS"
+  }
+ }
+}
