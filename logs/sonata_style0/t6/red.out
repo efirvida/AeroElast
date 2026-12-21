@@ -1,0 +1,8 @@
+    import sonata_style0_t6 as T6  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ModuleNotFoundError: No module named 'sonata_style0_t6'
+=========================== short test summary info ============================
+ERROR tools/tests/test_sonata_style0_t6.py
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+=============================== 1 error in 1.80s ===============================

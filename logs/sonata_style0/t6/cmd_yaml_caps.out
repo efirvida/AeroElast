@@ -1,0 +1,15 @@
+iea15 eta 0.250000 A_off 0.15114 A_flat 0.15289 t 0.08474 reversed sens 0.0023
+iea15 eta 0.400000 A_off 0.17400 A_flat 0.17692 t 0.09783 reversed sens 0.0048
+iea15 eta 0.500000 A_off 0.16093 A_flat 0.16377 t 0.09075 reversed sens 0.0027
+iea15 eta 0.600000 A_off 0.14498 A_flat 0.14744 t 0.08188 reversed sens 0.0003
+iea15 eta 0.800000 A_off 0.05929 A_flat 0.05975 t 0.03319 reversed sens 0.0025
+iea22 eta 0.250000 A_off 0.15481 A_flat 0.15629 t 0.08058 forward sens 0.0107
+iea22 eta 0.400000 A_off 0.14533 A_flat 0.14711 t 0.07511 forward sens 0.0087
+iea22 eta 0.500000 A_off 0.13050 A_flat 0.13218 t 0.06703 forward sens 0.0068
+iea22 eta 0.600000 A_off 0.10998 A_flat 0.11138 t 0.05587 reversed sens 0.0029
+iea22 eta 0.800000 A_off 0.05698 A_flat 0.05747 t 0.02892 forward sens 0.0067
+iea34 eta 0.250000 A_off 0.08183 A_flat 0.08274 t 0.05190 forward sens 0.0102
+iea34 eta 0.400000 A_off 0.08089 A_flat 0.08196 t 0.05119 forward sens 0.0023
+iea34 eta 0.500000 A_off 0.07669 A_flat 0.07778 t 0.04857 forward sens 0.0008
+iea34 eta 0.600000 A_off 0.06507 A_flat 0.06581 t 0.04115 forward sens 0.0012
+iea34 eta 0.800000 A_off 0.04771 A_flat 0.04808 t 0.03006 forward sens 0.0006

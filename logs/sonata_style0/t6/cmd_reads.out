@@ -1,0 +1,3 @@
+iea15 {'band_pct': 5.0, 'pass': True, 'failed': [], 'both_variants_failed': ['LC3'], 'sign_reported': ['LC1', 'LC4']}
+iea22 {'band_pct': 5.0, 'pass': False, 'failed': ['LC2'], 'both_variants_failed': ['LC2'], 'sign_reported': ['LC1', 'LC4']}
+iea34 {'band_pct': 5.0, 'pass': False, 'failed': ['LC2'], 'both_variants_failed': ['LC2', 'LC3'], 'sign_reported': ['LC1', 'LC4']}
