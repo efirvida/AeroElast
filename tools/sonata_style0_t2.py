@@ -3,11 +3,12 @@
 Pre-set rules: ``logs/sonata_style0/t2/README.md`` (written before any job).  Login node, ``scripts/aeroenv.sh python tools/sonata_style0_t2.py <command>``; every output goes to
 ``logs/sonata_style0/t2/`` and the stored style-2 products are only read.
 
-    manifest <out.json>            sha256 of every stored product the unit reads (run before and after; never overwrites)
+    manifest <out.json> [paths...] sha256 of every stored product the unit reads, plus any extra paths (run before and after; never overwrites)
     compare-manifest <a> <b>       identical / added / removed / changed, exit 1 unless identical
     bound                          the arithmetic behind the 1e-3 bound, on the stored T84 numbers (``bound.json``)
     readback                       gate: every station directory records ``cutoff_style`` 0, the variant, the mesh and the yaml, every station ok (``readback.json``, exit 1 on a problem)
     spread                         per-station replicate spread (K and M) and its class (``spread.json``, ``spread.md``)
+    diag-spread                    per-diagonal relative spread and the normalised bound expressed per diagonal (``diag_spread.json``, ``diag_spread.md``)
     products                       tables, shear / tension-centre tables and the BeamDyn blade file of replicate 1 (``products/``)
     vs-t84                         replicate 1 against T84's stored style-0 table, station files and blade file, same two-class rule (``vs_t84.json``, ``vs_t84.md``)
     convergence                    diagonal stiffnesses and mass per SONATA mesh at the convergence stations (``convergence.json``, ``convergence.md``)
@@ -52,6 +53,7 @@ NOADH_ETAS = tuple(e for e in BASE_ETAS if e != 0.555)  # the 26 deck stations (
 CONV_ETAS = (0.1, 0.25, 0.5, 0.55, 0.8, 0.95)
 CONV_MESHES = (200, 400, 800)
 DIAG = ("K11", "K22", "K33", "K44", "K55", "K66")
+QUANTITIES = (*DIAG, "M11")
 
 
 def key(eta: float) -> str:
@@ -115,6 +117,28 @@ def replicate_spread(reps: dict, etas) -> dict:
             row[name], row[f"worst_pair_{name}"] = val, who
         row["class"] = classify(max(row["K"], row["M"]))
         out[k] = row
+    return out
+
+
+def diag_spread(reps: dict, etas, bound: float = BOUND_SCATTERED) -> dict:
+    """Per station and per quantity (the six diagonals of K and M11): the largest pairwise RELATIVE difference of that diagonal over the replicates, ``|a - b| / min(|a|, |b|)`` (both
+    orderings), and ``bound_as_relative``: what the matrix-normalised ``bound`` (``max|dX| / max|X|``, the metric of ``replicate_spread``) amounts to in that diagonal, ``bound * max|X| / |X_ii|``
+    (means over the replicates).  Added after the verification of T2 (the bound was justified against per-component effects but bounds a matrix-normalised spread); the bound itself is unchanged."""
+    if len(reps) < 2:
+        raise ValueError("the spread needs at least two replicates")
+    out = {}
+    for e in etas:
+        for j, r in reps.items():
+            if e not in r:
+                raise KeyError(f"replicate {j} lacks station {key(e)}")
+        diag = {j: [reps[j][e][0][i, i] for i in range(6)] + [reps[j][e][1][0, 0]] for j in reps}
+        row = {}
+        for qi, q in enumerate(QUANTITIES):
+            spread = max(abs(diag[i][qi] - diag[j][qi]) / min(abs(diag[i][qi]), abs(diag[j][qi])) for i, j in itertools.combinations(sorted(reps), 2))
+            xmax = float(np.mean([np.abs(reps[j][e][0 if qi < 6 else 1]).max() for j in reps]))
+            xii = float(np.mean([abs(diag[j][qi]) for j in reps]))
+            row[q] = {"spread": float(spread), "bound_as_relative": bound * xmax / xii}
+        out[key(e)] = row
     return out
 
 
@@ -404,6 +428,24 @@ def cmd_spread(a) -> int:
     return 0
 
 
+def cmd_diag_spread(a) -> int:
+    res, lines = {}, []
+    for variant, etas in (("base", BASE_ETAS), ("noadh", NOADH_ETAS)):
+        reps = {j: load_station_dir(T2 / variant / f"r{j}", etas) for j in range(1, REPLICATES + 1)}
+        res[variant] = diag_spread(reps, etas)
+        lines += [f"### {variant}: per-diagonal relative spread (max pairwise `|a-b|/min(|a|,|b|)` over R = {REPLICATES}) and the 1e-3 normalised bound expressed in each diagonal", "",
+                  "| eta | largest spread (quantity) | K66 = GJ spread | 1e-3 normalised = X of GJ | 1e-3 normalised = X of EA (K33) |", "|---|---|---|---|---|"]
+        for k, r in res[variant].items():
+            q = max(QUANTITIES, key=lambda n: r[n]["spread"])
+            lines.append(f"| {k} | {r[q]['spread']:.2e} ({q}) | {r['K66']['spread']:.2e} | {r['K66']['bound_as_relative']:.1%} | {r['K33']['bound_as_relative']:.2%} |")
+        lines.append("")
+        worst = max(((r[q]["spread"], k, q) for k, r in res[variant].items() for q in QUANTITIES))
+        print(variant, "largest per-diagonal spread %.3e at eta %s in %s" % worst)
+    _write(T2 / "diag_spread.json", json.dumps(res, indent=1) + "\n")
+    _write(T2 / "diag_spread.md", "\n".join(lines) + "\n")
+    return 0
+
+
 def cmd_products(a) -> int:
     for label, d, v, m, etas in _dirs()[:1] + _dirs()[REPLICATES:REPLICATES + 1]:
         r = readback(d, style=STYLE, variant=v, mesh=m, yaml_sha=_sha_yaml(), etas=etas)
@@ -459,7 +501,7 @@ def cmd_decks(a) -> int:
 
 
 def cmd_manifest(a) -> int:
-    m = manifest(stored_paths())
+    m = manifest([*stored_paths(), *map(Path, a.extra)])
     _write(Path(a.out), json.dumps(m, indent=0, sort_keys=True) + "\n", new=True)
     print(len(m), "files;", "sha256 of the manifest file:", _sha256(Path(a.out)))
     return 0
@@ -483,14 +525,16 @@ def cmd_bound(a) -> int:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
-    for n in ("readback", "spread", "products", "vs-t84", "convergence", "decks", "bound"):
+    for n in ("readback", "spread", "diag-spread", "products", "vs-t84", "convergence", "decks", "bound"):
         sub.add_parser(n)
-    sub.add_parser("manifest").add_argument("out")
+    mp = sub.add_parser("manifest")
+    mp.add_argument("out")
+    mp.add_argument("extra", nargs="*", help="further files or directories to record (e.g. the committed T2 products)")
     c = sub.add_parser("compare-manifest")
     c.add_argument("a")
     c.add_argument("b")
     a = ap.parse_args(argv)
-    return {"readback": cmd_readback, "spread": cmd_spread, "products": cmd_products, "vs-t84": cmd_vs_t84, "convergence": cmd_convergence, "decks": cmd_decks, "manifest": cmd_manifest,
+    return {"readback": cmd_readback, "spread": cmd_spread, "diag-spread": cmd_diag_spread, "products": cmd_products, "vs-t84": cmd_vs_t84, "convergence": cmd_convergence, "decks": cmd_decks, "manifest": cmd_manifest,
             "compare-manifest": cmd_compare_manifest, "bound": cmd_bound}[a.cmd](a)
 
 

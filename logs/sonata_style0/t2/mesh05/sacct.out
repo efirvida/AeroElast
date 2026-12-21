@@ -1,0 +1,3 @@
+JobID|JobName|Partition|State|ExitCode|Submit|Start|End|Elapsed|NodeList
+11794580|s0t2_m05_s0|sequana_cpu_dev|COMPLETED|0:0|2026-12-20T23:18:56|2026-12-20T23:19:00|2026-12-20T23:28:00|00:09:00|sdumont6036
+11794582|s0t2_m05_s2|sequana_cpu_dev|COMPLETED|0:0|2026-12-20T23:28:11|2026-12-20T23:28:12|2026-12-20T23:37:00|00:08:48|sdumont6036

@@ -1,0 +1,15 @@
+{
+ "yaml": "/scratch/leahk/eduardo.donestevez/fem-shell/tests/IEA15MW/reference/upstream/IEA-15-240-RWT.yaml",
+ "sha256": "af51499e4d4b35293f9c6bca7701a9af6df0b3884c532891b1cc133efd420978",
+ "mesh_resolution": 200,
+ "variant": "base",
+ "cutoff_style": 2,
+ "status": {
+  "0.450000": "ok 10s",
+  "0.500000": "ok 10s",
+  "0.550000": "FAILED RuntimeError: Standard_ConstructionError: Geom2d_BSplineCurve::InsertKnots raised from method Segment of class Geom2d_BSplineCurve",
+  "0.555000": "ok 10s",
+  "0.600000": "ok 10s",
+  "0.650000": "ok 10s"
+ }
+}

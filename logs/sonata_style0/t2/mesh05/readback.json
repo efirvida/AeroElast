@@ -1,0 +1,79 @@
+{
+ "s0/m200": {
+  "failed_stations": [],
+  "problems_not_explained_by_failed_stations": [],
+  "n_built": 6
+ },
+ "s0/m300": {
+  "failed_stations": [],
+  "problems_not_explained_by_failed_stations": [],
+  "n_built": 6
+ },
+ "s0/m400": {
+  "failed_stations": [],
+  "problems_not_explained_by_failed_stations": [],
+  "n_built": 6
+ },
+ "s0/m500": {
+  "failed_stations": [],
+  "problems_not_explained_by_failed_stations": [],
+  "n_built": 6
+ },
+ "s0/m600": {
+  "failed_stations": [
+   "0.500000"
+  ],
+  "problems_not_explained_by_failed_stations": [],
+  "n_built": 5
+ },
+ "s0/m800": {
+  "failed_stations": [
+   "0.450000",
+   "0.500000"
+  ],
+  "problems_not_explained_by_failed_stations": [],
+  "n_built": 4
+ },
+ "s2/m200": {
+  "failed_stations": [
+   "0.550000"
+  ],
+  "problems_not_explained_by_failed_stations": [],
+  "n_built": 5
+ },
+ "s2/m300": {
+  "failed_stations": [
+   "0.550000"
+  ],
+  "problems_not_explained_by_failed_stations": [],
+  "n_built": 5
+ },
+ "s2/m400": {
+  "failed_stations": [
+   "0.550000"
+  ],
+  "problems_not_explained_by_failed_stations": [],
+  "n_built": 5
+ },
+ "s2/m500": {
+  "failed_stations": [
+   "0.550000"
+  ],
+  "problems_not_explained_by_failed_stations": [],
+  "n_built": 5
+ },
+ "s2/m600": {
+  "failed_stations": [
+   "0.550000"
+  ],
+  "problems_not_explained_by_failed_stations": [],
+  "n_built": 5
+ },
+ "s2/m800": {
+  "failed_stations": [
+   "0.550000"
+  ],
+  "problems_not_explained_by_failed_stations": [],
+  "n_built": 5
+ }
+}

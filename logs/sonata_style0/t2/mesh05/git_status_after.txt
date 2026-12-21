@@ -1,0 +1,4 @@
+ M logs/sonata_style0/t2/RESULT.md
+ M tools/sonata_style0_t2.py
+ M tools/tests/test_sonata_style0_t2.py
+?? scripts/slurm/sonata_style0_t2_mesh05.sbatch

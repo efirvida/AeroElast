@@ -395,8 +395,12 @@ def test_build_decks_refuses_an_existing_deck_directory(tmp_path):
 # ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 # the arithmetic behind the 1e-3 bound, on the STORED T84 numbers
 # ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+STEP2 = REPO / "logs/l5_twoway/t84/step2_report.json"
+
+
+@pytest.mark.skipif(not STEP2.exists(), reason="logs/l5_twoway/t84/step2_report.json is git-ignored and absent from a clean clone: the arithmetic is checked against it only where it exists")
 def test_bound_arithmetic_on_the_stored_t84_numbers():
-    b = S.bound_arithmetic(REPO / "logs/l5_twoway/t84/step2_report.json")
+    b = S.bound_arithmetic(STEP2)
     assert b["bound"] == 1e-3 and b["t1_largest_spread"] == 8.1e-5
     assert b["one_order_above_t1"] == pytest.approx(8.1e-4) and b["bound_covers_t1_by_an_order"] is True
     assert b["bound_over_t1"] == pytest.approx(1e-3 / 8.1e-5)
@@ -408,3 +412,77 @@ def test_bound_arithmetic_on_the_stored_t84_numbers():
     assert b["smallest_station_effect_in_0.20_0.85"]["GJ"]["eta"] == 0.85
     assert b["station_effect_in_band_an_order_above_bound"] is False  # GJ at 0.85 is 7.6 times the bound, not 10
     assert b["smallest_station_effect_all"]["EI_edge"]["eta"] == 0.01 and b["smallest_station_effect_all"]["EI_edge"]["effect"] < 1e-5
+
+
+# ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+# post-hoc (verifier's defects A2, A5): per-diagonal relative spread, and probes of the stored T2 replicates (committed under logs/sonata_style0/t2/)
+# ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+def test_classify_sends_nan_to_finding():
+    assert S.classify(float("nan")) == "finding"
+
+
+def test_diag_spread_is_relative_to_each_diagonal_not_to_the_largest_entry():
+    reps = reps_with([0.0, 1e-4, -3e-4])  # K66 = 7 + bump; the largest entry of K is [2, 2] = 9
+    r = S.diag_spread(reps, [0.5])["0.500000"]
+    assert set(r) == set(S.QUANTITIES) and S.QUANTITIES == ("K11", "K22", "K33", "K44", "K55", "K66", "M11")
+    assert r["K66"]["spread"] == pytest.approx(4e-4 / (7.0 - 3e-4), rel=1e-9)  # pair (2, 3), both orderings -> the smaller denominator
+    assert r["K11"]["spread"] == 0.0 and r["M11"]["spread"] == 0.0
+
+
+def test_diag_spread_states_what_the_normalised_bound_is_in_each_diagonal():
+    reps = reps_with([0.0, 1e-4, -3e-4])
+    r = S.diag_spread(reps, [0.5], bound=1e-3)["0.500000"]
+    # the bound is on max|dX| / max|X| = 1e-3 with max|K| = 9: in K66 (= 7) that is 1e-3 * 9 / 7 of the diagonal, in K33 (= 9) it is 1e-3
+    assert r["K66"]["bound_as_relative"] == pytest.approx(1e-3 * 9.0 / 7.0, rel=1e-3)
+    assert r["K33"]["bound_as_relative"] == pytest.approx(1e-3, rel=1e-3)
+
+
+def test_diag_spread_needs_two_replicates():
+    with pytest.raises(ValueError, match="two replicates"):
+        S.diag_spread({1: {0.5: (spd(), spd())}}, [0.5])
+
+
+T2_STORED = REPO / "logs/sonata_style0/t2"
+
+
+def stored_reps(variant, etas):
+    return {j: S.load_station_dir(T2_STORED / variant / f"r{j}", etas) for j in (1, 2, 3)}
+
+
+def test_stored_base_replicates_are_26_reproducible_and_1_scattered_accepted_at_eta_0_1():
+    sp = S.replicate_spread(stored_reps("base", S.BASE_ETAS), S.BASE_ETAS)
+    cls = [r["class"] for r in sp.values()]
+    assert (cls.count("reproducible"), cls.count("scattered-accepted"), cls.count("finding")) == (26, 1, 0)
+    assert sp["0.100000"]["class"] == "scattered-accepted" and sp["0.100000"]["K"] == pytest.approx(1.257e-5, rel=1e-2)
+
+
+def test_stored_noadh_replicates_are_all_reproducible():
+    sp = S.replicate_spread(stored_reps("noadh", S.NOADH_ETAS), S.NOADH_ETAS)
+    assert len(sp) == 26 and all(r["class"] == "reproducible" for r in sp.values())
+
+
+def test_stored_station_0_555_anomaly_is_recorded():
+    d = S.load_station_dir(T2_STORED / "base/r1", [0.55, 0.555, 0.6])
+    (k0, m0), (k1, m1), (k2, m2) = d[0.55], d[0.555], d[0.6]
+    assert m1[0, 0] / m0[0, 0] > 1.15 and k1[0, 0] / k0[0, 0] > 4.0
+    assert m1[0, 0] / m2[0, 0] > 1.15 and k1[0, 0] / k2[0, 0] > 4.0
+
+
+def test_stored_per_diagonal_spread_is_far_from_the_bound_but_its_largest_value_is_at_eta_0_1():
+    ds = S.diag_spread(stored_reps("base", S.BASE_ETAS), S.BASE_ETAS)
+    worst = max(((r[q]["spread"], k, q) for k, r in ds.items() for q in S.QUANTITIES))
+    assert worst[1] == "0.100000" and worst[0] < S.BOUND_SCATTERED  # verified numbers: RESULT.md, post-hoc section
+    # in GJ the normalised 1e-3 is a much larger fraction of the diagonal than 1e-3 where GJ is a small part of max|K| (mid-span)
+    assert ds["0.500000"]["K66"]["bound_as_relative"] > 0.05
+
+
+def test_manifest_command_takes_extra_paths_and_never_overwrites(tmp_path):
+    extra = tmp_path / "extra"
+    extra.mkdir()
+    (extra / "x.txt").write_text("x")
+    out = tmp_path / "m.json"
+    assert S.main(["manifest", str(out), str(extra)]) == 0
+    m = json.loads(out.read_text())
+    assert str((extra / "x.txt").absolute()) in m and any(k.endswith("tools/l7n_sonata.py") for k in m)  # the stored paths of the unit are still there
+    with pytest.raises(FileExistsError):
+        S.main(["manifest", str(out), str(extra)])

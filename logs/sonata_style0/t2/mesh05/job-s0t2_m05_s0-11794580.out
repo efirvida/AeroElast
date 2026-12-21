@@ -1,0 +1,89 @@
+slurmstepd: error: Unable to create TMPDIR [/tmp/gpptw5r5/gaQR41kz]: No such file or directory
+slurmstepd: error: Setting TMPDIR to /tmp
+job 11794580 style 0 start 2026-12-20T23:19:00-03:00 host sdumont6036 nproc 1
+logs/sonata_style0/t2/mesh05/README.md: OK
+env PYTHONHASHSEED=unset OMP_NUM_THREADS=unset OPENBLAS_NUM_THREADS=unset MKL_NUM_THREADS=unset
+SONATA c067e7a ANBA4 9204862
+== build style 0 mesh 200 2026-12-20T23:19:00-03:00
+yaml /scratch/leahk/eduardo.donestevez/fem-shell/tests/IEA15MW/reference/upstream/IEA-15-240-RWT.yaml sha256 af51499e4d4b mesh 200 variant base cutoff_style 0
+eta 0.450000: ok 9s
+eta 0.500000: ok 9s
+eta 0.550000: ok 9s
+eta 0.555000: ok 9s
+eta 0.600000: ok 9s
+eta 0.650000: ok 9s
+done
+build style 0 mesh 200 exit 0 2026-12-20T23:19:59-03:00
+== build style 0 mesh 300 2026-12-20T23:19:59-03:00
+yaml /scratch/leahk/eduardo.donestevez/fem-shell/tests/IEA15MW/reference/upstream/IEA-15-240-RWT.yaml sha256 af51499e4d4b mesh 300 variant base cutoff_style 0
+eta 0.450000: ok 10s
+eta 0.500000: ok 10s
+eta 0.550000: ok 10s
+eta 0.555000: ok 10s
+eta 0.600000: ok 10s
+eta 0.650000: ok 10s
+done
+build style 0 mesh 300 exit 0 2026-12-20T23:21:03-03:00
+== build style 0 mesh 400 2026-12-20T23:21:03-03:00
+yaml /scratch/leahk/eduardo.donestevez/fem-shell/tests/IEA15MW/reference/upstream/IEA-15-240-RWT.yaml sha256 af51499e4d4b mesh 400 variant base cutoff_style 0
+eta 0.450000: ok 13s
+eta 0.500000: ok 12s
+eta 0.550000: ok 11s
+eta 0.555000: ok 12s
+eta 0.600000: ok 11s
+eta 0.650000: ok 11s
+done
+build style 0 mesh 400 exit 0 2026-12-20T23:22:17-03:00
+== build style 0 mesh 500 2026-12-20T23:22:17-03:00
+yaml /scratch/leahk/eduardo.donestevez/fem-shell/tests/IEA15MW/reference/upstream/IEA-15-240-RWT.yaml sha256 af51499e4d4b mesh 500 variant base cutoff_style 0
+eta 0.450000: ok 14s
+eta 0.500000: ok 12s
+eta 0.550000: ok 13s
+eta 0.555000: ok 12s
+eta 0.600000: ok 12s
+eta 0.650000: ok 12s
+done
+build style 0 mesh 500 exit 0 2026-12-20T23:23:36-03:00
+== build style 0 mesh 600 2026-12-20T23:23:36-03:00
+yaml /scratch/leahk/eduardo.donestevez/fem-shell/tests/IEA15MW/reference/upstream/IEA-15-240-RWT.yaml sha256 af51499e4d4b mesh 600 variant base cutoff_style 0
+eta 0.450000: ok 14s
+Traceback (most recent call last):
+UnboundLocalError: local variable 'tmp_idx' referenced before assignment
+eta 0.500000: FAILED UnboundLocalError: local variable 'tmp_idx' referenced before assignment
+eta 0.550000: ok 14s
+eta 0.555000: ok 13s
+eta 0.600000: ok 13s
+eta 0.650000: ok 13s
+done
+build style 0 mesh 600 exit 0 2026-12-20T23:24:54-03:00
+== build style 0 mesh 800 2026-12-20T23:24:54-03:00
+yaml /scratch/leahk/eduardo.donestevez/fem-shell/tests/IEA15MW/reference/upstream/IEA-15-240-RWT.yaml sha256 af51499e4d4b mesh 800 variant base cutoff_style 0
+Traceback (most recent call last):
+UnboundLocalError: local variable 'tmp_idx' referenced before assignment
+eta 0.450000: FAILED UnboundLocalError: local variable 'tmp_idx' referenced before assignment
+Traceback (most recent call last):
+UnboundLocalError: local variable 'tmp_idx' referenced before assignment
+eta 0.500000: FAILED UnboundLocalError: local variable 'tmp_idx' referenced before assignment
+eta 0.550000: ok 16s
+eta 0.555000: ok 17s
+eta 0.600000: ok 16s
+eta 0.650000: ok 15s
+done
+build style 0 mesh 800 exit 0 2026-12-20T23:26:15-03:00
+== areas style 0 mesh 200 2026-12-20T23:26:15-03:00
+eta 0.450000 style 0: ok 10s
+eta 0.500000 style 0: ok 7s
+eta 0.550000 style 0: ok 8s
+eta 0.555000 style 0: ok 7s
+eta 0.600000 style 0: ok 8s
+eta 0.650000 style 0: ok 7s
+areas style 0 mesh 200 exit 0 2026-12-20T23:27:05-03:00
+== areas style 0 mesh 400 2026-12-20T23:27:05-03:00
+eta 0.450000 style 0: ok 11s
+eta 0.500000 style 0: ok 8s
+eta 0.550000 style 0: ok 9s
+eta 0.555000 style 0: ok 9s
+eta 0.600000 style 0: ok 8s
+eta 0.650000 style 0: ok 9s
+areas style 0 mesh 400 exit 0 2026-12-20T23:28:00-03:00
+end 2026-12-20T23:28:00-03:00

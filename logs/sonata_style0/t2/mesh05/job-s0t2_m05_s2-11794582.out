@@ -1,0 +1,99 @@
+slurmstepd: error: Unable to create TMPDIR [/tmp/gpptw5r5/gaQR41kz]: No such file or directory
+slurmstepd: error: Setting TMPDIR to /tmp
+job 11794582 style 2 start 2026-12-20T23:28:12-03:00 host sdumont6036 nproc 1
+logs/sonata_style0/t2/mesh05/README.md: OK
+env PYTHONHASHSEED=unset OMP_NUM_THREADS=unset OPENBLAS_NUM_THREADS=unset MKL_NUM_THREADS=unset
+SONATA c067e7a ANBA4 9204862
+== build style 2 mesh 200 2026-12-20T23:28:12-03:00
+yaml /scratch/leahk/eduardo.donestevez/fem-shell/tests/IEA15MW/reference/upstream/IEA-15-240-RWT.yaml sha256 af51499e4d4b mesh 200 variant base cutoff_style 2
+eta 0.450000: ok 10s
+eta 0.500000: ok 10s
+Traceback (most recent call last):
+RuntimeError: Standard_ConstructionError: Geom2d_BSplineCurve::InsertKnots raised from method Segment of class Geom2d_BSplineCurve
+eta 0.550000: FAILED RuntimeError: Standard_ConstructionError: Geom2d_BSplineCurve::InsertKnots raised from method Segment of class Geom2d_BSplineCurve
+eta 0.555000: ok 10s
+eta 0.600000: ok 10s
+eta 0.650000: ok 10s
+done
+build style 2 mesh 200 exit 0 2026-12-20T23:29:13-03:00
+== build style 2 mesh 300 2026-12-20T23:29:13-03:00
+yaml /scratch/leahk/eduardo.donestevez/fem-shell/tests/IEA15MW/reference/upstream/IEA-15-240-RWT.yaml sha256 af51499e4d4b mesh 300 variant base cutoff_style 2
+eta 0.450000: ok 11s
+eta 0.500000: ok 11s
+Traceback (most recent call last):
+RuntimeError: Standard_ConstructionError: Geom2d_BSplineCurve::InsertKnots raised from method Segment of class Geom2d_BSplineCurve
+eta 0.550000: FAILED RuntimeError: Standard_ConstructionError: Geom2d_BSplineCurve::InsertKnots raised from method Segment of class Geom2d_BSplineCurve
+eta 0.555000: ok 11s
+eta 0.600000: ok 11s
+eta 0.650000: ok 11s
+done
+build style 2 mesh 300 exit 0 2026-12-20T23:30:19-03:00
+== build style 2 mesh 400 2026-12-20T23:30:19-03:00
+yaml /scratch/leahk/eduardo.donestevez/fem-shell/tests/IEA15MW/reference/upstream/IEA-15-240-RWT.yaml sha256 af51499e4d4b mesh 400 variant base cutoff_style 2
+eta 0.450000: ok 11s
+eta 0.500000: ok 11s
+Traceback (most recent call last):
+RuntimeError: Standard_ConstructionError: Geom2d_BSplineCurve::InsertKnots raised from method Segment of class Geom2d_BSplineCurve
+eta 0.550000: FAILED RuntimeError: Standard_ConstructionError: Geom2d_BSplineCurve::InsertKnots raised from method Segment of class Geom2d_BSplineCurve
+eta 0.555000: ok 10s
+eta 0.600000: ok 10s
+eta 0.650000: ok 11s
+done
+build style 2 mesh 400 exit 0 2026-12-20T23:31:21-03:00
+== build style 2 mesh 500 2026-12-20T23:31:21-03:00
+yaml /scratch/leahk/eduardo.donestevez/fem-shell/tests/IEA15MW/reference/upstream/IEA-15-240-RWT.yaml sha256 af51499e4d4b mesh 500 variant base cutoff_style 2
+eta 0.450000: ok 13s
+eta 0.500000: ok 13s
+Traceback (most recent call last):
+RuntimeError: Standard_ConstructionError: Geom2d_BSplineCurve::InsertKnots raised from method Segment of class Geom2d_BSplineCurve
+eta 0.550000: FAILED RuntimeError: Standard_ConstructionError: Geom2d_BSplineCurve::InsertKnots raised from method Segment of class Geom2d_BSplineCurve
+eta 0.555000: ok 13s
+eta 0.600000: ok 12s
+eta 0.650000: ok 12s
+done
+build style 2 mesh 500 exit 0 2026-12-20T23:32:34-03:00
+== build style 2 mesh 600 2026-12-20T23:32:34-03:00
+yaml /scratch/leahk/eduardo.donestevez/fem-shell/tests/IEA15MW/reference/upstream/IEA-15-240-RWT.yaml sha256 af51499e4d4b mesh 600 variant base cutoff_style 2
+eta 0.450000: ok 13s
+eta 0.500000: ok 13s
+Traceback (most recent call last):
+RuntimeError: Standard_ConstructionError: Geom2d_BSplineCurve::InsertKnots raised from method Segment of class Geom2d_BSplineCurve
+eta 0.550000: FAILED RuntimeError: Standard_ConstructionError: Geom2d_BSplineCurve::InsertKnots raised from method Segment of class Geom2d_BSplineCurve
+eta 0.555000: ok 12s
+eta 0.600000: ok 12s
+eta 0.650000: ok 12s
+done
+build style 2 mesh 600 exit 0 2026-12-20T23:33:45-03:00
+== build style 2 mesh 800 2026-12-20T23:33:45-03:00
+yaml /scratch/leahk/eduardo.donestevez/fem-shell/tests/IEA15MW/reference/upstream/IEA-15-240-RWT.yaml sha256 af51499e4d4b mesh 800 variant base cutoff_style 2
+eta 0.450000: ok 14s
+eta 0.500000: ok 14s
+Traceback (most recent call last):
+RuntimeError: Standard_ConstructionError: Geom2d_BSplineCurve::InsertKnots raised from method Segment of class Geom2d_BSplineCurve
+eta 0.550000: FAILED RuntimeError: Standard_ConstructionError: Geom2d_BSplineCurve::InsertKnots raised from method Segment of class Geom2d_BSplineCurve
+eta 0.555000: ok 14s
+eta 0.600000: ok 16s
+eta 0.650000: ok 17s
+done
+build style 2 mesh 800 exit 0 2026-12-20T23:35:08-03:00
+== areas style 2 mesh 200 2026-12-20T23:35:08-03:00
+eta 0.450000 style 2: ok 12s
+eta 0.500000 style 2: ok 9s
+Traceback (most recent call last):
+RuntimeError: Standard_ConstructionError: Geom2d_BSplineCurve::InsertKnots raised from method Segment of class Geom2d_BSplineCurve
+eta 0.550000 style 2: FAILED RuntimeError: Standard_ConstructionError: Geom2d_BSplineCurve::InsertKnots raised from method Segment of class Geom2d_BSplineCurve
+eta 0.555000 style 2: ok 8s
+eta 0.600000 style 2: ok 9s
+eta 0.650000 style 2: ok 9s
+areas style 2 mesh 200 exit 0 2026-12-20T23:36:01-03:00
+== areas style 2 mesh 400 2026-12-20T23:36:01-03:00
+eta 0.450000 style 2: ok 13s
+eta 0.500000 style 2: ok 10s
+Traceback (most recent call last):
+RuntimeError: Standard_ConstructionError: Geom2d_BSplineCurve::InsertKnots raised from method Segment of class Geom2d_BSplineCurve
+eta 0.550000 style 2: FAILED RuntimeError: Standard_ConstructionError: Geom2d_BSplineCurve::InsertKnots raised from method Segment of class Geom2d_BSplineCurve
+eta 0.555000 style 2: ok 10s
+eta 0.600000 style 2: ok 10s
+eta 0.650000 style 2: ok 10s
+areas style 2 mesh 400 exit 0 2026-12-20T23:37:00-03:00
+end 2026-12-20T23:37:00-03:00

@@ -1,0 +1,4 @@
+__main__.py: error: unrecognized arguments: /tmp/gpptw5r5/gaQR41kz/pytest-of-eduardo.donestevez/pytest-3/test_manifest_command_takes_ex0/extra
+=========================== short test summary info ============================
+FAILED tools/tests/test_sonata_style0_t2.py::test_manifest_command_takes_extra_paths_and_never_overwrites
+======================= 1 failed, 51 deselected in 0.63s =======================

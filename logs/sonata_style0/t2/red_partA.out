@@ -1,0 +1,15 @@
+tools/tests/test_sonata_style0_t2.py:442: in test_diag_spread_needs_two_replicates
+    S.diag_spread({1: {0.5: (spd(), spd())}}, [0.5])
+    ^^^^^^^^^^^^^
+E   AttributeError: module 'sonata_style0_t2' has no attribute 'diag_spread'. Did you mean: 'cmd_spread'?
+_ test_stored_per_diagonal_spread_is_far_from_the_bound_but_its_largest_value_is_at_eta_0_1 _
+tools/tests/test_sonata_style0_t2.py:472: in test_stored_per_diagonal_spread_is_far_from_the_bound_but_its_largest_value_is_at_eta_0_1
+    ds = S.diag_spread(stored_reps("base", S.BASE_ETAS), S.BASE_ETAS)
+         ^^^^^^^^^^^^^
+E   AttributeError: module 'sonata_style0_t2' has no attribute 'diag_spread'. Did you mean: 'cmd_spread'?
+=========================== short test summary info ============================
+FAILED tools/tests/test_sonata_style0_t2.py::test_diag_spread_is_relative_to_each_diagonal_not_to_the_largest_entry
+FAILED tools/tests/test_sonata_style0_t2.py::test_diag_spread_states_what_the_normalised_bound_is_in_each_diagonal
+FAILED tools/tests/test_sonata_style0_t2.py::test_diag_spread_needs_two_replicates
+FAILED tools/tests/test_sonata_style0_t2.py::test_stored_per_diagonal_spread_is_far_from_the_bound_but_its_largest_value_is_at_eta_0_1
+========================= 4 failed, 47 passed in 2.23s =========================

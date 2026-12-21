@@ -1,0 +1,15 @@
+{
+ "yaml": "/scratch/leahk/eduardo.donestevez/fem-shell/tests/IEA15MW/reference/upstream/IEA-15-240-RWT.yaml",
+ "sha256": "af51499e4d4b35293f9c6bca7701a9af6df0b3884c532891b1cc133efd420978",
+ "mesh_resolution": 800,
+ "variant": "base",
+ "cutoff_style": 0,
+ "status": {
+  "0.450000": "FAILED UnboundLocalError: local variable 'tmp_idx' referenced before assignment",
+  "0.500000": "FAILED UnboundLocalError: local variable 'tmp_idx' referenced before assignment",
+  "0.550000": "ok 16s",
+  "0.555000": "ok 17s",
+  "0.600000": "ok 16s",
+  "0.650000": "ok 15s"
+ }
+}
