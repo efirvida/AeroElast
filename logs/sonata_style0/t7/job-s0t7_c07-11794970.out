@@ -1,0 +1,25 @@
+job 11794970 s0t7 C07 start 2026-12-21T11:47:32-03:00; snapshot: HEAD 1d906bfaa02fcefa76cb07e3a2180bc4e718fe86 (git archive o
+logs/sonata_style0/t7/README.md: OK
+IMPORT PROOF /scratch/leahk/eduardo.donestevez/tmp/l5_t69/snap/src/aeroelast/__init__.py /scratch/leahk/eduardo.donestevez/tmp/l5_t69/snap/src/_aeroelast/__init__.py
+run job state: COMPLETED|0:0
+carrier: /scratch/leahk/eduardo.donestevez/tmp/sonata_style0/t7/flex_bem_lc/run.out sha256 97bd1419582a.., 794 samples, tip flap 13.6756 m, edge -1.4308 m, tip rotation -3.8306 deg
+G-R read back: PASS; diffs {"thrust_MN": 0.0, "power_MW": 0.0, "torque_MNm": 0.0, "tip_flap_m": 0.0, "tip_edge_m": 0.0, "tip_twist_deg": 0.0, "kp": 0.0, "z_qp": 0.0}
+IMPORT PROOF aeroelast /scratch/leahk/eduardo.donestevez/tmp/l5_t69/snap/src/aeroelast/__init__.py (expected under /scratch/leahk/eduardo.donestevez/tmp/l5_t69/snap/src)
+IMPORT PROOF _aeroelast /scratch/leahk/eduardo.donestevez/tmp/l5_t69/snap/src/_aeroelast/__init__.py (expected under /scratch/leahk/eduardo.donestevez/tmp/l5_t69/snap/src)
+IMPORT PROOF aeroelast.solvers.bem.force_projection /scratch/leahk/eduardo.donestevez/tmp/l5_t69/snap/src/aeroelast/solvers/bem/force_projection.py (expected under /scratch/leahk/eduardo.donestevez/tmp/l5_t69/snap/src)
+[ 245.9 s] stored T71 flexible (csv, 794 windows): {'thrust': 2250767.667506297, 'torque': 19291889.57178841, 'power': 15273029.420654912}; rigid twin {'thrust': 2544466.9189532865, 'torque': 20709921.474438444, 'power': 16395658.564450363}; vs zhou.json {'thrust': 0.0, 'power': 0.0}
+[ 246.2 s] strips per band: {"inboard": 24, "W1": 10, "W2": 9, "W3": 10}
+WARNING:aeroelast.solvers.bem.force_projection:BEM->shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=53 skipped_rings=0 (rings, in 0 of 53 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+[ 251.0 s] rigid twin: CCBlade {'power': 16395658.564450363, 'torque': 20709921.474438444, 'thrust': 2544466.9189532865} (azimuth spread {'power': 0.0, 'torque': 0.0, 'thrust': 0.0})
+[ 257.5 s] V0 replay of our mean field: CCBlade {'power': 15295663.985824803, 'torque': 19320480.406481743, 'thrust': 2251868.457408591} (azimuth spread {'power': 0.0, 'torque': 0.0, 'thrust': 0.0})
+[ 257.5 s] gates: {"G-C stored flexible read (csv vs zhou.json, 1e-9)": true, "G-C no-swap closure": true, "G-T rigid twin against the stored twin of the T71 job": true}
+[ 257.6 s] ring-estimator gain per strip (probe 0.3 deg): min 0.5009 max 1.0539
+[ 264.1 s] flap: D CCBlade {'D1': -6.653201703058487, 'D2': -6.653201703058487, 'D3': -11.470200916057626}
+[ 270.6 s] edge: D CCBlade {'D1': -6.710173026357502, 'D2': -6.710173026357524, 'D3': -11.49949290939829}
+[ 277.2 s] twist_whole: D CCBlade {'D1': -7.00893995955486, 'D2': -7.008939959554872, 'D3': -13.052430027264261} twist gate 0.0023 deg
+[ 283.8 s] twist_inboard: D CCBlade {'D1': -6.720999631009272, 'D2': -6.720999631009272, 'D3': -11.579595357095018} twist gate 0.0010 deg
+[ 290.4 s] twist_W1: D CCBlade {'D1': -6.914954930624583, 'D2': -6.914954930624595, 'D3': -12.335893847079527} twist gate 0.0023 deg
+[ 296.9 s] twist_W2: D CCBlade {'D1': -7.022819183619477, 'D2': -7.022819183619477, 'D3': -12.380548363530341} twist gate 0.0023 deg
+[ 303.6 s] twist_W3: D CCBlade {'D1': -6.476838507654136, 'D2': -6.476838507654148, 'D3': -11.253771851750427} twist gate 0.0023 deg
+[ 303.8 s] wrote logs/sonata_style0/t7/c07/bands.json
+bands rc 0 end 2026-12-21T11:53:52-03:00

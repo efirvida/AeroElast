@@ -1,0 +1,154 @@
+{
+ "decks": {
+  "flex_bem_lc": {
+   "G-C2": true,
+   "diff_vs_stored": [
+    "IEA-15-240-RWT_BeamDyn_blade.dat"
+   ],
+   "expected_diff": [
+    "IEA-15-240-RWT_BeamDyn_blade.dat"
+   ],
+   "sha256": {
+    "AeroDyn15.dat": "b0e2b8792d0bff7c12220b1b1e6029aa0021cf7ca98f96c0f28766fcb3208f0b",
+    "BeamDyn.dat": "72725a0fe77eec8d502b3bc8780a0d8c1b43edb46cf966015888bda6d6d9f7a9",
+    "ElastoDyn.dat": "78f06730a155eb994b236e1b25841efb5b04c064bfa0bdb88fa3c244aae27c0e",
+    "IEA-15-240-RWT_BeamDyn_blade.dat": "1891864880f08d07755d31fa745dc6231545d9ff6ae8a227c1cef2edafee853b",
+    "run.fst": "1c102dbcfefef549e2a57241b7b5bfd800eab1fcb074f918531fd97596d5258e"
+   }
+  },
+  "flex_w8": {
+   "G-C2": true,
+   "diff_vs_stored": [
+    "IEA-15-240-RWT_BeamDyn_blade.dat"
+   ],
+   "expected_diff": [
+    "IEA-15-240-RWT_BeamDyn_blade.dat"
+   ],
+   "sha256": {
+    "AeroDyn15.dat": "f3249a41f16ce98a87575107363d8b6bbc9eae20ceea2970e0f5c1f6a936ce06",
+    "BeamDyn.dat": "72725a0fe77eec8d502b3bc8780a0d8c1b43edb46cf966015888bda6d6d9f7a9",
+    "ElastoDyn.dat": "78f06730a155eb994b236e1b25841efb5b04c064bfa0bdb88fa3c244aae27c0e",
+    "IEA-15-240-RWT_BeamDyn_blade.dat": "1891864880f08d07755d31fa745dc6231545d9ff6ae8a227c1cef2edafee853b",
+    "OLAF.dat": "331cf88fedcd571911b93d7051d40161c8221dfd0f54d8f231c00af3bcd5f432",
+    "run.fst": "34e4c76c7dae80f609349e7b08165892ad5dcf4a92840137d927b973c47d30bf"
+   }
+  },
+  "flex_w8z": {
+   "G-C2": true,
+   "diff_vs_stored": [
+    "IEA-15-240-RWT_BeamDyn_blade.dat"
+   ],
+   "expected_diff": [
+    "IEA-15-240-RWT_BeamDyn_blade.dat"
+   ],
+   "sha256": {
+    "AeroDyn15.dat": "f3249a41f16ce98a87575107363d8b6bbc9eae20ceea2970e0f5c1f6a936ce06",
+    "BeamDyn.dat": "72725a0fe77eec8d502b3bc8780a0d8c1b43edb46cf966015888bda6d6d9f7a9",
+    "ElastoDyn.dat": "78f06730a155eb994b236e1b25841efb5b04c064bfa0bdb88fa3c244aae27c0e",
+    "IEA-15-240-RWT_BeamDyn_blade.dat": "1891864880f08d07755d31fa745dc6231545d9ff6ae8a227c1cef2edafee853b",
+    "OLAF.dat": "b0a07c7412439a17f6b0bd6e60426bd7591a20126acc11e2b31dbe1ba764cca5",
+    "run.fst": "34e4c76c7dae80f609349e7b08165892ad5dcf4a92840137d927b973c47d30bf"
+   }
+  },
+  "old_flex_bem_lc": {
+   "G-C2": true,
+   "diff_vs_stored": [],
+   "expected_diff": [],
+   "sha256": {
+    "AeroDyn15.dat": "b0e2b8792d0bff7c12220b1b1e6029aa0021cf7ca98f96c0f28766fcb3208f0b",
+    "BeamDyn.dat": "72725a0fe77eec8d502b3bc8780a0d8c1b43edb46cf966015888bda6d6d9f7a9",
+    "ElastoDyn.dat": "78f06730a155eb994b236e1b25841efb5b04c064bfa0bdb88fa3c244aae27c0e",
+    "IEA-15-240-RWT_BeamDyn_blade.dat": "7fd81ce352951c9ed9b78ebff4ff65365d363d82bd279d978776c8072c223f2f",
+    "run.fst": "1c102dbcfefef549e2a57241b7b5bfd800eab1fcb074f918531fd97596d5258e"
+   }
+  },
+  "old_rigid_bem_lc": {
+   "G-C2": true,
+   "diff_vs_stored": [],
+   "expected_diff": [],
+   "sha256": {
+    "AeroDyn15.dat": "b0e2b8792d0bff7c12220b1b1e6029aa0021cf7ca98f96c0f28766fcb3208f0b",
+    "BeamDyn.dat": "72725a0fe77eec8d502b3bc8780a0d8c1b43edb46cf966015888bda6d6d9f7a9",
+    "ElastoDyn.dat": "78f06730a155eb994b236e1b25841efb5b04c064bfa0bdb88fa3c244aae27c0e",
+    "IEA-15-240-RWT_BeamDyn_blade.dat": "fc143a7dc32c11556b0c860e02d0d3cad9954c9319df940bc45ae930b6850d5f",
+    "run.fst": "1c102dbcfefef549e2a57241b7b5bfd800eab1fcb074f918531fd97596d5258e"
+   }
+  },
+  "pre_flex_w8": {
+   "G-C2": true,
+   "diff_vs_stored": [
+    "run.fst"
+   ],
+   "expected_diff": [
+    "run.fst"
+   ],
+   "sha256": {
+    "AeroDyn15.dat": "f3249a41f16ce98a87575107363d8b6bbc9eae20ceea2970e0f5c1f6a936ce06",
+    "BeamDyn.dat": "72725a0fe77eec8d502b3bc8780a0d8c1b43edb46cf966015888bda6d6d9f7a9",
+    "ElastoDyn.dat": "78f06730a155eb994b236e1b25841efb5b04c064bfa0bdb88fa3c244aae27c0e",
+    "IEA-15-240-RWT_BeamDyn_blade.dat": "7fd81ce352951c9ed9b78ebff4ff65365d363d82bd279d978776c8072c223f2f",
+    "OLAF.dat": "331cf88fedcd571911b93d7051d40161c8221dfd0f54d8f231c00af3bcd5f432",
+    "run.fst": "59f13e285e7ac11cf7ea6d0a9128862e27d37552b52caa489bcf7d495e7e2b33"
+   }
+  },
+  "pre_flex_w8z": {
+   "G-C2": true,
+   "diff_vs_stored": [
+    "run.fst"
+   ],
+   "expected_diff": [
+    "run.fst"
+   ],
+   "sha256": {
+    "AeroDyn15.dat": "f3249a41f16ce98a87575107363d8b6bbc9eae20ceea2970e0f5c1f6a936ce06",
+    "BeamDyn.dat": "72725a0fe77eec8d502b3bc8780a0d8c1b43edb46cf966015888bda6d6d9f7a9",
+    "ElastoDyn.dat": "78f06730a155eb994b236e1b25841efb5b04c064bfa0bdb88fa3c244aae27c0e",
+    "IEA-15-240-RWT_BeamDyn_blade.dat": "7fd81ce352951c9ed9b78ebff4ff65365d363d82bd279d978776c8072c223f2f",
+    "OLAF.dat": "b0a07c7412439a17f6b0bd6e60426bd7591a20126acc11e2b31dbe1ba764cca5",
+    "run.fst": "59f13e285e7ac11cf7ea6d0a9128862e27d37552b52caa489bcf7d495e7e2b33"
+   }
+  },
+  "rigid_bem_lc": {
+   "G-C2": true,
+   "diff_vs_stored": [
+    "IEA-15-240-RWT_BeamDyn_blade.dat"
+   ],
+   "expected_diff": [
+    "IEA-15-240-RWT_BeamDyn_blade.dat"
+   ],
+   "sha256": {
+    "AeroDyn15.dat": "b0e2b8792d0bff7c12220b1b1e6029aa0021cf7ca98f96c0f28766fcb3208f0b",
+    "BeamDyn.dat": "72725a0fe77eec8d502b3bc8780a0d8c1b43edb46cf966015888bda6d6d9f7a9",
+    "ElastoDyn.dat": "78f06730a155eb994b236e1b25841efb5b04c064bfa0bdb88fa3c244aae27c0e",
+    "IEA-15-240-RWT_BeamDyn_blade.dat": "e13e017e8bd1513a13877b244ad75b924957602b490c7c4c01c683e5e5abd183",
+    "run.fst": "1c102dbcfefef549e2a57241b7b5bfd800eab1fcb074f918531fd97596d5258e"
+   }
+  }
+ },
+ "gates": {
+  "G-K": {
+   "pass": true,
+   "rule": "scale_bd_stiffness(old flex blade, 1e3) reproduces the stored rigid blade byte for byte"
+  },
+  "G-S": {
+   "first_nonmatrix": [],
+   "n_diff": 312,
+   "n_nonmatrix": 0,
+   "pass": true,
+   "vs": "stored flex blade"
+  },
+  "G-S-rigid": {
+   "first_nonmatrix": [],
+   "n_diff": 312,
+   "n_nonmatrix": 0,
+   "pass": true,
+   "vs": "stored rigid blade"
+  },
+  "G-T2-sha": {
+   "pass": true,
+   "sha256": "1891864880f08d07755d31fa745dc6231545d9ff6ae8a227c1cef2edafee853b"
+  }
+ },
+ "pass": true,
+ "work": "/scratch/leahk/eduardo.donestevez/tmp/sonata_style0/t7"
+}

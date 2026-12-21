@@ -1,0 +1,36 @@
+Submitted batch job 11794930
+2026-12-21T11:18:38-03:00
+Submitted batch job 11794932
+2026-12-21T11:18:41-03:00
+sbatch: error: AssocMaxSubmitJobLimit
+sbatch: error: Batch job submission failed: Job violates accounting/QOS policy (job submit limit, user's size and/or time limits)
+2026-12-21T11:18:49-03:00
+2026-12-21T11:18:54-03:00 try 1: sbatch: error: AssocMaxSubmitJobLimit
+2026-12-21T11:19:49-03:00 try 2: sbatch: error: AssocMaxSubmitJobLimit
+2026-12-21T11:20:44-03:00 try 3: sbatch: error: AssocMaxSubmitJobLimit
+2026-12-21T11:21:39-03:00 try 4: sbatch: error: AssocMaxSubmitJobLimit
+2026-12-21T11:22:34-03:00 try 5: sbatch: error: AssocMaxSubmitJobLimit
+2026-12-21T11:23:29-03:00 try 6: sbatch: error: AssocMaxSubmitJobLimit
+2026-12-21T11:24:24-03:00 try 7: Submitted batch job 11794945
+2026-12-21T11:35:12-03:00 short try 1: sbatch: error: AssocMaxSubmitJobLimit
+2026-12-21T11:36:02-03:00 short try 2: sbatch: error: AssocMaxSubmitJobLimit
+2026-12-21T11:36:52-03:00 short try 3: sbatch: error: AssocMaxSubmitJobLimit
+2026-12-21T11:37:42-03:00 short try 4: Submitted batch job 11794961
+2026-12-21T11:42:21-03:00 c07 try 1: sbatch: error: AssocMaxSubmitJobLimit
+2026-12-21T11:43:01-03:00 c07 try 2: sbatch: error: AssocMaxSubmitJobLimit
+2026-12-21T11:43:41-03:00 c07 try 3: sbatch: error: AssocMaxSubmitJobLimit
+2026-12-21T11:44:21-03:00 c07 try 4: sbatch: error: AssocMaxSubmitJobLimit
+2026-12-21T11:45:13-03:00 c07 try 5: sbatch: error: AssocMaxSubmitJobLimit
+2026-12-21T11:45:53-03:00 c07 try 6: sbatch: error: AssocMaxSubmitJobLimit
+2026-12-21T11:46:33-03:00 c07 try 7: sbatch: error: AssocMaxSubmitJobLimit
+2026-12-21T11:47:31-03:00 c07 try 8: Submitted batch job 11794970
+2026-12-21T11:54:17-03:00 c06 try 1: sbatch: error: AssocMaxSubmitJobLimit
+2026-12-21T11:54:57-03:00 c06 try 2: sbatch: error: AssocMaxSubmitJobLimit
+2026-12-21T11:55:37-03:00 c06 try 3: sbatch: error: AssocMaxSubmitJobLimit
+2026-12-21T11:56:17-03:00 c06 try 4: sbatch: error: AssocMaxSubmitJobLimit
+2026-12-21T11:56:57-03:00 c06 try 5: sbatch: error: AssocMaxSubmitJobLimit
+2026-12-21T11:57:37-03:00 c06 try 6: sbatch: error: AssocMaxSubmitJobLimit
+2026-12-21T11:58:17-03:00 c06 try 7: sbatch: error: AssocMaxSubmitJobLimit
+2026-12-21T11:58:57-03:00 c06 try 8: sbatch: error: AssocMaxSubmitJobLimit
+2026-12-21T11:59:37-03:00 c06 try 9: sbatch: error: AssocMaxSubmitJobLimit
+2026-12-21T12:00:17-03:00 c06 try 10: Submitted batch job 11794979

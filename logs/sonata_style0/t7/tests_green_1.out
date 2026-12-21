@@ -1,0 +1,15 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.9, pytest-9.0.3, pluggy-1.6.0
+rootdir: /scratch/leahk/eduardo.donestevez/fem-shell
+configfile: pyproject.toml
+plugins: anyio-4.13.0
+collected 23 items
+tools/tests/test_sonata_style0_t7.py ....F..................             [100%]
+=================================== FAILURES ===================================
+___ test_blade_gate_passes_when_only_matrix_lines_differ_and_fails_otherwise ___
+tools/tests/test_sonata_style0_t7.py:77: in test_blade_gate_passes_when_only_matrix_lines_differ_and_fails_otherwise
+    assert ok["pass"] and ok["n_diff"] == 1 and ok["n_nonmatrix"] == 0
+E   assert (True and 4 == 1)
+=========================== short test summary info ============================
+FAILED tools/tests/test_sonata_style0_t7.py::test_blade_gate_passes_when_only_matrix_lines_differ_and_fails_otherwise
+========================= 1 failed, 22 passed in 0.92s =========================

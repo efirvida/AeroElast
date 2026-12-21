@@ -1,0 +1,5 @@
+PASS pre_flex_w8 vs stored flex_w8: 401 rows, 1786 channels, last time 4.0000, header equal True
+PASS pre_flex_w8z vs stored flex_w8z: 401 rows, 1786 channels, last time 4.0000, header equal True
+PASS old_flex_bem_lc vs stored flex_bem_lc: 6001 rows, 1786 channels, last time 60.0000, header equal True
+PASS old_rigid_bem_lc vs stored rigid_bem_lc: 6001 rows, 1786 channels, last time 60.0000, header equal True
+ALL PASS

@@ -1,0 +1,174 @@
+{
+ "complete": [
+  "flex_bem_lc",
+  "rigid_bem_lc",
+  "rigid_ed_w8",
+  "rigid_ed_w8z"
+ ],
+ "new": {
+  "delta_power": {
+   "gap": 3.3883356049581312,
+   "missing": [
+    "w8",
+    "w8z"
+   ],
+   "reason": "a set has no complete run",
+   "terms": {
+    "w8": null,
+    "w8z": null
+   },
+   "verdict": "INCOMPLETE"
+  },
+  "delta_thrust": {
+   "gap": 2.3380351482737503,
+   "missing": [
+    "w8",
+    "w8z"
+   ],
+   "reason": "a set has no complete run",
+   "terms": {
+    "w8": null,
+    "w8z": null
+   },
+   "verdict": "INCOMPLETE"
+  },
+  "flex_power": {
+   "gap": 5.537262872628723,
+   "missing": [
+    "w8",
+    "w8z"
+   ],
+   "reason": "a set has no complete run",
+   "terms": {
+    "w8": null,
+    "w8z": null
+   },
+   "verdict": "INCOMPLETE"
+  },
+  "tip_edge": {
+   "gap": 0.19379999999999997,
+   "missing": [
+    "w8",
+    "w8z"
+   ],
+   "reason": "a set has no complete run",
+   "terms": {
+    "w8": null,
+    "w8z": null
+   },
+   "verdict": "INCOMPLETE"
+  },
+  "tip_flap": {
+   "gap": 0.06520000000000081,
+   "missing": [
+    "w8",
+    "w8z"
+   ],
+   "reason": "a set has no complete run",
+   "terms": {
+    "w8": null,
+    "w8z": null
+   },
+   "verdict": "INCOMPLETE"
+  },
+  "tip_twist": {
+   "gap": 0.16630000000000011,
+   "missing": [
+    "w8",
+    "w8z"
+   ],
+   "reason": "a set has no complete run",
+   "terms": {
+    "w8": null,
+    "w8z": null
+   },
+   "verdict": "INCOMPLETE"
+  }
+ },
+ "old": {
+  "delta_power": {
+   "gap": 3.3883356049581312,
+   "l116": "DOES NOT",
+   "reason": "the larger term is below the gap",
+   "share": {
+    "w8": 0.16340505647061357,
+    "w8z": -0.6101460088471199
+   },
+   "terms": {
+    "w8": 0.5536711708695741,
+    "w8z": -2.067379445999795
+   },
+   "verdict": "DOES NOT"
+  },
+  "delta_thrust": {
+   "gap": 2.3380351482737503,
+   "l116": "DOES NOT",
+   "reason": "the larger term is below the gap",
+   "share": {
+    "w8": -0.44329140374088777,
+    "w8z": -0.718243464953232
+   },
+   "terms": {
+    "w8": -1.0364308828738054,
+    "w8z": -1.679278466078582
+   },
+   "verdict": "DOES NOT"
+  },
+  "flex_power": {
+   "gap": 5.537262872628723,
+   "l116": "DOES NOT",
+   "reason": "the larger term is below the gap",
+   "share": {
+    "w8": -0.6945928551990184,
+    "w8z": 0.12678982772112263
+   },
+   "terms": {
+    "w8": -3.846143228686703,
+    "w8z": 0.7020686056671644
+   },
+   "verdict": "DOES NOT"
+  },
+  "tip_edge": {
+   "gap": 0.19379999999999997,
+   "l116": "DOES NOT",
+   "reason": "the larger term is below the gap",
+   "share": {
+    "w8": -0.1864937879036003,
+    "w8z": 0.18371205539222324
+   },
+   "terms": {
+    "w8": -0.036142496095717735,
+    "w8z": 0.03560339633501286
+   },
+   "verdict": "DOES NOT"
+  },
+  "tip_flap": {
+   "gap": 0.06520000000000081,
+   "l116": "NOT DECIDED",
+   "reason": "the larger term is below the gap",
+   "share": {
+    "w8": -6.255865320424562,
+    "w8z": 0.5727030779156405
+   },
+   "terms": {
+    "w8": -0.4078824188916865,
+    "w8z": 0.03734024068010022
+   },
+   "verdict": "DOES NOT"
+  },
+  "tip_twist": {
+   "gap": 0.16630000000000011,
+   "l116": "DOES NOT",
+   "reason": "the larger term is below the gap",
+   "share": {
+    "w8": -0.23532668528194126,
+    "w8z": -0.17058090337063175
+   },
+   "terms": {
+    "w8": -0.03913482776238686,
+    "w8z": -0.02836760423053608
+   },
+   "verdict": "DOES NOT"
+  }
+ }
+}

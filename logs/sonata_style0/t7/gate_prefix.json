@@ -1,0 +1,42 @@
+{
+ "cases": {
+  "old_flex_bem_lc": {
+   "header_equal": true,
+   "max_rel": 0.0,
+   "n_diff_rows": 0,
+   "n_rows": 6001,
+   "n_stored_rows_read": 6001,
+   "new_longer_than_stored": false,
+   "pass": true
+  },
+  "old_rigid_bem_lc": {
+   "header_equal": true,
+   "max_rel": 0.0,
+   "n_diff_rows": 0,
+   "n_rows": 6001,
+   "n_stored_rows_read": 6001,
+   "new_longer_than_stored": false,
+   "pass": true
+  },
+  "pre_flex_w8": {
+   "header_equal": true,
+   "max_rel": 0.0,
+   "n_diff_rows": 0,
+   "n_rows": 401,
+   "n_stored_rows_read": 401,
+   "new_longer_than_stored": false,
+   "pass": true
+  },
+  "pre_flex_w8z": {
+   "header_equal": true,
+   "max_rel": 0.0,
+   "n_diff_rows": 0,
+   "n_rows": 401,
+   "n_stored_rows_read": 401,
+   "new_longer_than_stored": false,
+   "pass": true
+  }
+ },
+ "pass": true,
+ "rule": "README 2, G-C1: every printed row equal as text"
+}

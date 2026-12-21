@@ -1,0 +1,37 @@
+job 11794945 node sdumont6227 nproc 8 start 2026-12-21T11:24:26-03:00
+logs/sonata_style0/t7/README.md: OK
+AeroDyn15.dat: OK
+BeamDyn.dat: OK
+ElastoDyn.dat: OK
+IEA-15-240-RWT_BeamDyn_blade.dat: OK
+OLAF.dat: OK
+run.fst: OK
+AeroDyn15.dat: OK
+BeamDyn.dat: OK
+ElastoDyn.dat: OK
+IEA-15-240-RWT_BeamDyn_blade.dat: OK
+OLAF.dat: OK
+run.fst: OK
+AeroDyn15.dat: OK
+BeamDyn.dat: OK
+ElastoDyn.dat: OK
+IEA-15-240-RWT_BeamDyn_blade.dat: OK
+run.fst: OK
+AeroDyn15.dat: OK
+BeamDyn.dat: OK
+ElastoDyn.dat: OK
+IEA-15-240-RWT_BeamDyn_blade.dat: OK
+run.fst: OK
+== pre_flex_w8 OpenMP 8 threads 2026-12-21T11:24:26-03:00
+pre_flex_w8 rc 0
+== pre_flex_w8z OpenMP 8 threads 2026-12-21T11:27:11-03:00
+pre_flex_w8z rc 0
+== old BEM twins, serial, concurrently 2026-12-21T11:29:49-03:00
+old_flex_bem_lc rc 0
+old_rigid_bem_lc rc 0
+pre_flex_w8: 1 normal-termination line(s), last time     4.0000	 
+pre_flex_w8z: 1 normal-termination line(s), last time     4.0000	 
+old_flex_bem_lc: 1 normal-termination line(s), last time    60.0000	 
+old_rigid_bem_lc: 1 normal-termination line(s), last time    60.0000	 
+{"pre_flex_w8": [true, 401, 0, 0.0], "pre_flex_w8z": [true, 401, 0, 0.0], "old_flex_bem_lc": [true, 6001, 0, 0.0], "old_rigid_bem_lc": [true, 6001, 0, 0.0]} PASS
+gate-prefix rc 0 end 2026-12-21T11:34:02-03:00

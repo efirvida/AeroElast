@@ -1,0 +1,11 @@
+job 11794932 case flex_w8z node sdumont6147 nodelist sdumont6147 tasks_per_node 8 nproc 8 cpuset  0,41-47 OMP_NUM_THREADS 8 start 2026-12-21T11:21:28-03:00 RESUME=0
+logs/sonata_style0/t7/README.md: OK
+binary sha256 45dc3880e295b3c932cbd543b99182c4a5bf95c0415691558ac33c62ee7e46bf
+AeroDyn15.dat: OK
+BeamDyn.dat: OK
+ElastoDyn.dat: OK
+IEA-15-240-RWT_BeamDyn_blade.dat: OK
+OLAF.dat: OK
+run.fst: OK
+G-C1 gate_prefix.json pass true 2026-12-21T11:34:29-03:00
+start from t = 0 2026-12-21T11:34:29-03:00

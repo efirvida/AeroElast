@@ -1,0 +1,4 @@
+plugins: anyio-4.13.0
+collected 23 items
+tools/tests/test_sonata_style0_t7.py .......................             [100%]
+============================== 23 passed in 0.90s ==============================

@@ -1,0 +1,20 @@
+T84 q0 style-0 / old ratios: {'P1': 1.0005, 'P2': 1.0005, 'P3': 0.99785, 'F1': 0.94344, 'E1': 0.94605, 'W1': 1.03461, 'W2': 1.04445, 'W3': 1.03346}
+OpenFAST loose BEM flexible-minus-rigid D (pp of rigid), rigid_bem_lc unchanged (to be measured):
+  thrust (Z5): old -13.477  expected style 0 -13.663  (change -0.186)
+     ours (T71, N20) minus OpenFAST: old +1.934 -> +2.121;  OpenFAST minus Zhou: old -0.434 -> -0.620
+  power (Z6): old -7.058  expected style 0 -7.012  (change +0.046)
+     ours (T71, N20) minus OpenFAST: old +0.211 -> +0.165;  OpenFAST minus Zhou: old +1.322 -> +1.368
+OpenFAST tips (old -> expected): flap +14.4952 -> +13.6754; edge -1.5100 -> -1.4285; twist -3.7040 -> -3.8279
+ours (T71, axis read z 117 / production tip strip): flap +13.7782, edge -1.3919, twist -3.7636
+C07 expected band effects on D3 (pp), crude: effect x mean(increment new)/mean(increment old) over the valid strips of the band; flap x (tip new - ours)/(tip old - ours) = -0.103/+0.717 m
+  inboard: mean increment old -0.024 deg -> new -0.027 deg; effect old -0.0860 -> expected -0.0954
+  W1: mean increment old -0.468 deg -> new -0.496 deg; effect old -0.7875 -> expected -0.8342
+  W2: mean increment old -0.347 deg -> new -0.432 deg; effect old -0.6792 -> expected -0.8447
+  W3: mean increment old +0.084 deg -> new -0.033 deg; effect old +0.4380 -> expected -0.1691
+  F1 flap: old -0.3731 -> expected +0.0535;  W1+W2: old -1.4668 -> expected -1.6789
+C06 expected D3 effects (pp), crude: effect x (q0 corrected - ours)/(q0 old - ours), ours = production value of the N20 run 11790528 (T84 table):
+  F1: ours +14.1195, q0 +14.9992 -> +14.1509, gap factor +0.036; D3 effect nodal -0.238 -> -0.008, CCBlade -0.3055 -> -0.0109
+  E1: ours -1.4255, q0 -1.5602 -> -1.4760, gap factor +0.375; D3 effect nodal -0.022 -> -0.008, CCBlade -0.0223 -> -0.0084
+  W1: ours -0.3946, q0 -0.9081 -> -0.9395, gap factor +1.061; D3 effect nodal -0.840 -> -0.891, CCBlade -0.8456 -> -0.8974
+  W2: ours -2.1863, q0 -2.4071 -> -2.5141, gap factor +1.484; D3 effect nodal -0.493 -> -0.732, CCBlade -0.4973 -> -0.7382
+  W3: ours -4.3225, q0 -3.6706 -> -3.7934, gap factor +0.812; D3 effect nodal +0.766 -> +0.622, CCBlade +0.7724 -> +0.6269

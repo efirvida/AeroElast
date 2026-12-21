@@ -1,0 +1,25 @@
+PASS Z thrust style2: D, A, B equal the stored table_z.json | D -13.4772 A +1.9345 B -0.4337
+PASS Z thrust style2: A + B = ours - Zhou (independent of the OpenFAST numbers, by construction) | +1.5008
+PASS Z thrust style0: D, A, B equal the stored table_z.json | D -13.4858 A +1.9431 B -0.4423
+PASS Z thrust style0: A + B = ours - Zhou (independent of the OpenFAST numbers, by construction) | +1.5008
+PASS Z power style2: D, A, B equal the stored table_z.json | D -7.0580 A +0.2109 B +1.3218
+PASS Z power style2: A + B = ours - Zhou (independent of the OpenFAST numbers, by construction) | +1.5328
+PASS Z power style0: D, A, B equal the stored table_z.json | D -6.7780 A -0.0691 B +1.6019
+PASS Z power style0: A + B = ours - Zhou (independent of the OpenFAST numbers, by construction) | +1.5328
+INFO flexible thrust: 2.196068 -> 2.195834 (-0.0107 %); rigid 2.538137 -> 2.538119 (-0.00070 %)
+INFO flexible power: 15.258054 -> 15.304018 (+0.3012 %); rigid 16.416756 -> 16.416738 (-0.00011 %)
+INFO OpenFAST tip_flap_m: +14.49523 -> +13.67556
+INFO OpenFAST tip_edge_m: -1.50996 -> -1.43084
+INFO OpenFAST tip_twist_deg: -3.70396 -> -3.83065
+PASS means flex_bem_lc: complete, terminated normally, t_end >= TMax - 0.2 | t_end 60.0 TMax 60.0
+PASS means rigid_bem_lc: complete, terminated normally, t_end >= TMax - 0.2 | t_end 60.0 TMax 60.0
+PASS C07 table_c07.md equals the table recomputed from t86/table.json and c07/table.json | 16 rows
+PASS C06 table_c06.md equals the table recomputed from t73/table.json and c06/table.json | 32 rows
+PASS G-C1 gate_prefix.json: 4 cases, every row equal as text | {'old_flex_bem_lc': 6001, 'old_rigid_bem_lc': 6001, 'pre_flex_w8': 401, 'pre_flex_w8z': 401}
+PASS decks.json: G-K, G-S, G-T2-sha pass and G-C2 passes for 8 decks
+PASS C07 gates: only the quoted-split gate fails (guards the OLD numbers, README 6) | ['G-R split arithmetic (-13.477 / -7.058, +1.934 / +0.211)']
+PASS C07 carrier read-back G-R passes (794 samples, diffs 0.0)
+PASS C06 gates: only the L178 (f) reproduction fails (guards the OLD carrier, README 6) | ['G-T73 reproduction (nodal, L178 f)']
+PASS C06 G-B0c' (carrier_fo D1-D3 within 0.05 pp of the corrected q0) | {'D1': -0.001750915328781577, 'D2': -0.0017567917107941255, 'D3': -0.0008203587916195687}
+PASS README.md sha256 equals README.sha256 and the value embedded in the sbatch files
+ALL PASS

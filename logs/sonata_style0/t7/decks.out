@@ -1,0 +1,19 @@
+{
+ "pass": true,
+ "gates": {
+  "G-K": true,
+  "G-T2-sha": true,
+  "G-S": true,
+  "G-S-rigid": true
+ },
+ "G-C2": {
+  "flex_w8": true,
+  "flex_w8z": true,
+  "flex_bem_lc": true,
+  "rigid_bem_lc": true,
+  "pre_flex_w8": true,
+  "pre_flex_w8z": true,
+  "old_flex_bem_lc": true,
+  "old_rigid_bem_lc": true
+ }
+}

@@ -1,0 +1,17 @@
+job 11794961 node sdumont6048 nproc 2 start 2026-12-21T11:37:43-03:00
+logs/sonata_style0/t7/README.md: OK
+AeroDyn15.dat: OK
+BeamDyn.dat: OK
+ElastoDyn.dat: OK
+IEA-15-240-RWT_BeamDyn_blade.dat: OK
+run.fst: OK
+AeroDyn15.dat: OK
+BeamDyn.dat: OK
+ElastoDyn.dat: OK
+IEA-15-240-RWT_BeamDyn_blade.dat: OK
+run.fst: OK
+flex_bem_lc rc 0 2026-12-21T11:40:34-03:00
+rigid_bem_lc rc 0 2026-12-21T11:41:50-03:00
+flex_bem_lc    complete True t_end 60.00/60.0 thrust 2.195834 MN power 15.30402 MW flap 13.6756 edge -1.4308
+rigid_bem_lc   complete True t_end 60.00/60.0 thrust 2.538119 MN power 16.41674 MW flap 0.0194 edge -0.0017
+means rc 0 end 2026-12-21T11:42:03-03:00

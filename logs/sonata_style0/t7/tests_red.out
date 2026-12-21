@@ -1,0 +1,5 @@
+E   ModuleNotFoundError: No module named 'sonata_style0_t7'
+=========================== short test summary info ============================
+ERROR tools/tests/test_sonata_style0_t7.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+=============================== 1 error in 0.32s ===============================
