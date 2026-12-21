@@ -1,0 +1,6 @@
+tools/sonata_style0_t2.py:84: in load_station_dir
+    raise FileNotFoundError(f"{root}: no station file for eta {', '.join(missing)}")
+E   FileNotFoundError: /tmp/gpptw5r5/gaCKscgS/pytest-of-eduardo.donestevez/pytest-2/test_convergence_marks_a_stati0/m800: no station file for eta 0.500000
+=========================== short test summary info ============================
+FAILED tools/tests/test_sonata_style0_t2.py::test_convergence_marks_a_station_the_mesh_did_not_build_as_not_measured_and_keeps_the_other_steps
+========================= 1 failed, 42 passed in 4.50s =========================

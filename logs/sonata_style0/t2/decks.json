@@ -1,0 +1,18 @@
+{
+ "differing": {
+  "ref_dt010": [
+   "IEA-15-240-RWT_BeamDyn_blade.dat"
+  ],
+  "ref_dt005": [
+   "IEA-15-240-RWT_BeamDyn_blade.dat"
+  ],
+  "ref_dt0025": [
+   "IEA-15-240-RWT_BeamDyn_blade.dat"
+  ],
+  "ref_dt00125": [
+   "IEA-15-240-RWT_BeamDyn_blade.dat"
+  ]
+ },
+ "blade_is_the_given_file": true,
+ "ok": true
+}

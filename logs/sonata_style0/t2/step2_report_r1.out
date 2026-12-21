@@ -1,0 +1,5 @@
+vs_old {'band_mean_0.20_0.85': {'EA': 1.0706, 'EI_edge': 1.0537, 'EI_flap': 1.0661, 'GJ': 1.0136}, 'band_mean_0.25_0.65': {'EA': 1.0847, 'EI_edge': 1.0543, 'EI_flap': 1.0814, 'GJ': 1.0143}}
+vs_deck {'band_mean_0.20_0.85': {'EA': 1.0588, 'EI_edge': 0.9189, 'EI_flap': 1.0188, 'GJ': 0.9635}, 'band_mean_0.25_0.65': {'EA': 1.0698, 'EI_edge': 0.9323, 'EI_flap': 1.0065, 'GJ': 0.9512}}
+vs_clt {'band_mean_0.20_0.85': {'EA': 0.9979, 'EI_edge': 0.9514, 'EI_flap': 0.973, 'GJ': 1.0425}, 'band_mean_0.25_0.65': {'EA': 0.9947, 'EI_edge': 0.9282, 'EI_flap': 0.9401, 'GJ': 0.9698}}
+mass_gate n 14 mean|rel| 0.0248 max|rel| 0.0576 ok False
+mass_gate_old n 14 mean|rel| 0.0291 max|rel| 0.0652 ok False

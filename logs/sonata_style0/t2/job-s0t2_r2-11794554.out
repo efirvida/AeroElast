@@ -1,0 +1,95 @@
+slurmstepd: error: Unable to create TMPDIR [/tmp/gpptw5r5/gaCKscgS]: No such file or directory
+slurmstepd: error: Setting TMPDIR to /tmp
+job 11794554 replicate 2 start 2026-12-20T22:27:49-03:00 host sdumont6036 nproc 1 TMPDIR=/scratch/leahk/eduardo.donestevez/tmp/sonata_style0_t2/job-11794554
+env PYTHONHASHSEED=unset OMP_NUM_THREADS=unset OPENBLAS_NUM_THREADS=unset MKL_NUM_THREADS=unset
+SONATA c067e7a ANBA4 9204862
+== base r2
+yaml /scratch/leahk/eduardo.donestevez/fem-shell/tests/IEA15MW/reference/upstream/IEA-15-240-RWT.yaml sha256 af51499e4d4b mesh 400 variant base cutoff_style 0
+eta 0.000000: ok 7s
+eta 0.010000: ok 7s
+eta 0.020000: ok 8s
+eta 0.030000: ok 7s
+eta 0.040000: ok 8s
+eta 0.050000: ok 7s
+eta 0.075000: ok 7s
+eta 0.100000: ok 13s
+eta 0.150000: ok 12s
+eta 0.200000: ok 12s
+eta 0.250000: ok 11s
+eta 0.300000: ok 12s
+eta 0.350000: ok 12s
+eta 0.400000: ok 11s
+eta 0.450000: ok 12s
+eta 0.500000: ok 12s
+eta 0.550000: ok 11s
+eta 0.555000: ok 12s
+eta 0.600000: ok 11s
+eta 0.650000: ok 11s
+eta 0.700000: ok 11s
+eta 0.750000: ok 11s
+eta 0.800000: ok 11s
+eta 0.850000: ok 9s
+eta 0.900000: ok 9s
+eta 0.950000: ok 9s
+ERROR:	 IndexError: list index out of range Node: 1298 @ [-0.295,0.002]
+eta 1.000000: ok 7s
+done
+base r2 exit 0 2026-12-20T22:32:23-03:00
+== noadh r2
+yaml /scratch/leahk/eduardo.donestevez/fem-shell/tests/IEA15MW/reference/upstream/IEA-15-240-RWT.yaml sha256 af51499e4d4b mesh 400 variant noadh cutoff_style 0
+noadh: cells 2384 -> 2384
+eta 0.000000: ok 7s
+noadh: cells 2388 -> 2388
+eta 0.010000: ok 7s
+noadh: cells 2394 -> 2394
+eta 0.020000: ok 7s
+noadh: cells 2416 -> 2416
+eta 0.030000: ok 7s
+noadh: cells 2410 -> 2410
+eta 0.040000: ok 8s
+noadh: cells 2426 -> 2426
+eta 0.050000: ok 7s
+noadh: cells 2443 -> 2443
+eta 0.075000: ok 8s
+noadh: cells 5683 -> 5683
+eta 0.100000: ok 13s
+noadh: cells 5236 -> 5236
+eta 0.150000: ok 11s
+noadh: cells 5139 -> 5139
+eta 0.200000: ok 12s
+noadh: cells 4772 -> 4741
+eta 0.250000: ok 11s
+noadh: cells 4670 -> 4636
+eta 0.300000: ok 12s
+noadh: cells 4578 -> 4535
+eta 0.350000: ok 11s
+noadh: cells 4542 -> 4506
+eta 0.400000: ok 11s
+noadh: cells 4503 -> 4460
+eta 0.450000: ok 12s
+noadh: cells 4438 -> 4397
+eta 0.500000: ok 12s
+noadh: cells 4465 -> 4416
+eta 0.550000: ok 12s
+noadh: cells 4332 -> 4280
+eta 0.600000: ok 11s
+noadh: cells 4333 -> 4281
+eta 0.650000: ok 11s
+noadh: cells 4284 -> 4235
+eta 0.700000: ok 11s
+noadh: cells 4288 -> 4231
+eta 0.750000: ok 11s
+noadh: cells 4260 -> 4203
+eta 0.800000: ok 11s
+noadh: cells 3702 -> 3644
+eta 0.850000: ok 9s
+noadh: cells 3680 -> 3621
+eta 0.900000: ok 9s
+noadh: cells 3634 -> 3567
+eta 0.950000: ok 9s
+ERROR:	 IndexError: list index out of range Node: 1298 @ [-0.295,0.002]
+noadh: cells 2592 -> 2592
+eta 1.000000: ok 11s
+done
+noadh r2 exit 0 2026-12-20T22:36:50-03:00
+end 2026-12-20T22:36:50-03:00

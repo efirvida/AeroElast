@@ -1,0 +1,9 @@
+base/r1: ok
+base/r2: ok
+base/r3: ok
+noadh/r1: ok
+noadh/r2: ok
+noadh/r3: ok
+conv/m200: ok
+conv/m400: ok
+conv/m800: PROBLEMS status.json: eta 0.500000 is "FAILED UnboundLocalError: local variable 'tmp_idx' referenced before assignment" eta_0.500000: cache_stamp.json missing or unreadable eta_0.500000: no IEA-15-240-RWT_BeamDyn_Blade.dat

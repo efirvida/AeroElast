@@ -1,0 +1,51 @@
+{
+ "base/r1": {
+  "root": "/scratch/leahk/eduardo.donestevez/fem-shell/logs/sonata_style0/t2/base/r1",
+  "ok": true,
+  "problems": []
+ },
+ "base/r2": {
+  "root": "/scratch/leahk/eduardo.donestevez/fem-shell/logs/sonata_style0/t2/base/r2",
+  "ok": true,
+  "problems": []
+ },
+ "base/r3": {
+  "root": "/scratch/leahk/eduardo.donestevez/fem-shell/logs/sonata_style0/t2/base/r3",
+  "ok": true,
+  "problems": []
+ },
+ "noadh/r1": {
+  "root": "/scratch/leahk/eduardo.donestevez/fem-shell/logs/sonata_style0/t2/noadh/r1",
+  "ok": true,
+  "problems": []
+ },
+ "noadh/r2": {
+  "root": "/scratch/leahk/eduardo.donestevez/fem-shell/logs/sonata_style0/t2/noadh/r2",
+  "ok": true,
+  "problems": []
+ },
+ "noadh/r3": {
+  "root": "/scratch/leahk/eduardo.donestevez/fem-shell/logs/sonata_style0/t2/noadh/r3",
+  "ok": true,
+  "problems": []
+ },
+ "conv/m200": {
+  "root": "/scratch/leahk/eduardo.donestevez/fem-shell/logs/sonata_style0/t2/conv/m200",
+  "ok": true,
+  "problems": []
+ },
+ "conv/m400": {
+  "root": "/scratch/leahk/eduardo.donestevez/fem-shell/logs/sonata_style0/t2/conv/m400",
+  "ok": true,
+  "problems": []
+ },
+ "conv/m800": {
+  "root": "/scratch/leahk/eduardo.donestevez/fem-shell/logs/sonata_style0/t2/conv/m800",
+  "ok": false,
+  "problems": [
+   "status.json: eta 0.500000 is \"FAILED UnboundLocalError: local variable 'tmp_idx' referenced before assignment\"",
+   "eta_0.500000: cache_stamp.json missing or unreadable",
+   "eta_0.500000: no IEA-15-240-RWT_BeamDyn_Blade.dat"
+  ]
+ }
+}

@@ -1,0 +1,29 @@
+| eta | table K | table M | class | station file K | station file M | class | blade K | blade M | class |
+|---|---|---|---|---|---|---|---|---|---|
+| 0.000000 | 0.00e+00 | 0.00e+00 | reproducible | 0.00e+00 | 0.00e+00 | reproducible | 0.00e+00 | 0.00e+00 | reproducible |
+| 0.010000 | 0.00e+00 | 0.00e+00 | reproducible | 0.00e+00 | 0.00e+00 | reproducible | 0.00e+00 | 0.00e+00 | reproducible |
+| 0.020000 | 0.00e+00 | 0.00e+00 | reproducible | 0.00e+00 | 0.00e+00 | reproducible | 0.00e+00 | 0.00e+00 | reproducible |
+| 0.030000 | 0.00e+00 | 0.00e+00 | reproducible | 0.00e+00 | 0.00e+00 | reproducible | 0.00e+00 | 0.00e+00 | reproducible |
+| 0.040000 | 0.00e+00 | 0.00e+00 | reproducible | 0.00e+00 | 0.00e+00 | reproducible | 0.00e+00 | 0.00e+00 | reproducible |
+| 0.050000 | 0.00e+00 | 0.00e+00 | reproducible | 0.00e+00 | 0.00e+00 | reproducible | 0.00e+00 | 0.00e+00 | reproducible |
+| 0.075000 | 0.00e+00 | 0.00e+00 | reproducible | 0.00e+00 | 0.00e+00 | reproducible | 0.00e+00 | 0.00e+00 | reproducible |
+| 0.100000 | 9.34e-06 | 1.02e-06 | scattered-accepted | 9.34e-06 | 1.02e-06 | scattered-accepted | 9.34e-06 | 1.02e-06 | scattered-accepted |
+| 0.150000 | 0.00e+00 | 0.00e+00 | reproducible | 0.00e+00 | 0.00e+00 | reproducible | 0.00e+00 | 0.00e+00 | reproducible |
+| 0.200000 | 5.22e-14 | 4.02e-17 | reproducible | 5.22e-14 | 4.02e-17 | reproducible | 5.22e-14 | 4.02e-17 | reproducible |
+| 0.250000 | 0.00e+00 | 0.00e+00 | reproducible | 0.00e+00 | 0.00e+00 | reproducible | 0.00e+00 | 0.00e+00 | reproducible |
+| 0.300000 | 0.00e+00 | 0.00e+00 | reproducible | 0.00e+00 | 0.00e+00 | reproducible | 0.00e+00 | 0.00e+00 | reproducible |
+| 0.350000 | 0.00e+00 | 0.00e+00 | reproducible | 0.00e+00 | 0.00e+00 | reproducible | 0.00e+00 | 0.00e+00 | reproducible |
+| 0.400000 | 0.00e+00 | 0.00e+00 | reproducible | 0.00e+00 | 0.00e+00 | reproducible | 0.00e+00 | 0.00e+00 | reproducible |
+| 0.450000 | 0.00e+00 | 0.00e+00 | reproducible | 0.00e+00 | 0.00e+00 | reproducible | 0.00e+00 | 0.00e+00 | reproducible |
+| 0.500000 | 0.00e+00 | 0.00e+00 | reproducible | 0.00e+00 | 0.00e+00 | reproducible | 0.00e+00 | 0.00e+00 | reproducible |
+| 0.550000 | 0.00e+00 | 0.00e+00 | reproducible | 0.00e+00 | 0.00e+00 | reproducible | 0.00e+00 | 0.00e+00 | reproducible |
+| 0.555000 | - | - | - | 0.00e+00 | 0.00e+00 | reproducible | - | - | - |
+| 0.600000 | 0.00e+00 | 0.00e+00 | reproducible | 0.00e+00 | 0.00e+00 | reproducible | 0.00e+00 | 0.00e+00 | reproducible |
+| 0.650000 | 0.00e+00 | 0.00e+00 | reproducible | 0.00e+00 | 0.00e+00 | reproducible | 0.00e+00 | 0.00e+00 | reproducible |
+| 0.700000 | 0.00e+00 | 0.00e+00 | reproducible | 0.00e+00 | 0.00e+00 | reproducible | 0.00e+00 | 0.00e+00 | reproducible |
+| 0.750000 | 0.00e+00 | 0.00e+00 | reproducible | 0.00e+00 | 0.00e+00 | reproducible | 0.00e+00 | 0.00e+00 | reproducible |
+| 0.800000 | 0.00e+00 | 0.00e+00 | reproducible | 0.00e+00 | 0.00e+00 | reproducible | 0.00e+00 | 0.00e+00 | reproducible |
+| 0.850000 | 0.00e+00 | 0.00e+00 | reproducible | 0.00e+00 | 0.00e+00 | reproducible | 0.00e+00 | 0.00e+00 | reproducible |
+| 0.900000 | 0.00e+00 | 0.00e+00 | reproducible | 0.00e+00 | 0.00e+00 | reproducible | 0.00e+00 | 0.00e+00 | reproducible |
+| 0.950000 | 0.00e+00 | 0.00e+00 | reproducible | 0.00e+00 | 0.00e+00 | reproducible | 0.00e+00 | 0.00e+00 | reproducible |
+| 1.000000 | 0.00e+00 | 0.00e+00 | reproducible | 0.00e+00 | 0.00e+00 | reproducible | 0.00e+00 | 0.00e+00 | reproducible |

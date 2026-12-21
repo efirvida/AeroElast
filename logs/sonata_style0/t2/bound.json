@@ -1,0 +1,59 @@
+{
+ "bound": 0.001,
+ "t1_largest_spread": 8.1e-05,
+ "one_order_above_t1": 0.0008100000000000001,
+ "bound_over_t1": 12.345679012345679,
+ "bound_covers_t1_by_an_order": true,
+ "band_mean_effect_0.25_0.65": {
+  "EA": 0.08468844170527023,
+  "EI_edge": 0.054288972152295,
+  "EI_flap": 0.08140262326215453,
+  "GJ": 0.014267291732243503
+ },
+ "band_mean_effect_0.20_0.85": {
+  "EA": 0.07061320352382494,
+  "EI_edge": 0.05372989221529045,
+  "EI_flap": 0.06612583772532843,
+  "GJ": 0.013562806244248327
+ },
+ "smallest_band_mean_effect": 0.013562806244248327,
+ "band_mean_over_bound_min": 13.562806244248327,
+ "bound_an_order_below_band_means": true,
+ "smallest_station_effect_in_0.20_0.85": {
+  "EA": {
+   "effect": 0.019321543676964703,
+   "eta": 0.85
+  },
+  "EI_edge": {
+   "effect": 0.03328855961931754,
+   "eta": 0.85
+  },
+  "EI_flap": {
+   "effect": 0.01437136737482625,
+   "eta": 0.85
+  },
+  "GJ": {
+   "effect": 0.0075501457862541255,
+   "eta": 0.85
+  }
+ },
+ "station_effect_in_band_an_order_above_bound": false,
+ "smallest_station_effect_all": {
+  "EA": {
+   "effect": 5.122824197734133e-06,
+   "eta": 0.01
+  },
+  "EI_edge": {
+   "effect": 3.151584452076861e-06,
+   "eta": 0.01
+  },
+  "EI_flap": {
+   "effect": 1.5617010100221762e-05,
+   "eta": 0.01
+  },
+  "GJ": {
+   "effect": 0.0002575559191382304,
+   "eta": 0.15
+  }
+ }
+}

@@ -1,0 +1,7 @@
+station | max|step 200->400| (quantity) | max|step 400->800| (quantity) | of the 4 stiffnesses EA/EI_edge/EI_flap/GJ + M11: 400->800 steps
+0.100000 | 0.892 % (K44(EI_edge)) | 0.367 % (K44(EI_edge)) | K33(EA):+0.074 K44(EI_edge):+0.367 K55(EI_flap):-0.049 K66(GJ):-0.063 M11:+0.038
+0.250000 | 0.195 % (K66(GJ)) | 0.054 % (K66(GJ)) | K33(EA):+0.003 K44(EI_edge):+0.036 K55(EI_flap):-0.000 K66(GJ):+0.054 M11:-0.002
+0.500000 | 6.945 % (K66(GJ)) | not measured | 
+0.550000 | 0.263 % (K66(GJ)) | 0.294 % (K66(GJ)) | K33(EA):-0.032 K44(EI_edge):-0.003 K55(EI_flap):-0.026 K66(GJ):-0.294 M11:-0.114
+0.800000 | 0.282 % (K44(EI_edge)) | 0.139 % (K44(EI_edge)) | K33(EA):+0.010 K44(EI_edge):+0.139 K55(EI_flap):+0.006 K66(GJ):-0.073 M11:+0.031
+0.950000 | 0.330 % (K11) | 0.146 % (K11) | K33(EA):+0.010 K44(EI_edge):+0.067 K55(EI_flap):+0.007 K66(GJ):+0.011 M11:+0.022
