@@ -158,18 +158,23 @@ def panel_relative(un_panel, slab_panel, ref_by_slab: dict) -> np.ndarray:
     return np.array([float(u) - float(ref_by_slab[k]) for u, k in zip(un_panel, slab_panel, strict=True)])
 
 
-def make_case(base: Path, out_dir: Path, n: int, eta_lo: float) -> Path:
-    """Copy of the run's ``case/solid.yaml`` with ``chord_divisions`` = n and, for ``eta_lo`` > 0, the mesher's existing ``eta_bounds`` = [eta_lo, 1.0] (an outboard patch); nothing else changes."""
+def make_case(base: Path, out_dir: Path, n: int, eta_lo: float, span_aspect: float | None = None) -> Path:
+    """Copy of the run's ``case/solid.yaml`` with ``chord_divisions`` = n and, for ``eta_lo`` > 0, the mesher's existing ``eta_bounds`` = [eta_lo, 1.0] (an outboard patch); with ``span_aspect`` given, the
+    mesher's existing ``span_aspect`` (spanwise size = span_aspect x chordwise size, T89 / STUDY.md G2) too; nothing else changes, and without it the base's ``span_aspect`` is kept as it is."""
     import yaml
 
     if not 0.0 <= eta_lo < 1.0:
         raise ValueError(f"eta_lo must be in [0, 1), got {eta_lo}")
+    if span_aspect is not None and not (math.isfinite(span_aspect) and span_aspect > 0.0):
+        raise ValueError(f"span_aspect must be finite and > 0, got {span_aspect}")
     cfg = yaml.safe_load(Path(base).read_text())
     p = cfg["mesh"]["generator"]["params"]
     p["chord_divisions"] = n
     p.pop("eta_bounds", None)
     if eta_lo > 0.0:
         p["eta_bounds"] = [float(eta_lo), 1.0]
+    if span_aspect is not None:
+        p["span_aspect"] = float(span_aspect)
     out_dir.mkdir(parents=True, exist_ok=True)
     out = out_dir / "solid.yaml"
     out.write_text(yaml.safe_dump(cfg))
@@ -299,17 +304,17 @@ def cmd_patch(a) -> int:
     stamp = lambda m: print(f"[{time.time() - t0:6.0f}s] {m}", flush=True)  # noqa: E731
     T33.use_snapshot(a.snap)
     T56K.widen_t39()
-    case = make_case(a.base_case, OUT / "cases" / a.tag / "case", a.n, a.eta_lo)
+    case = make_case(a.base_case, a.out_dir / "cases" / a.tag / "case", a.n, a.eta_lo, a.span_aspect)
     mesh, asm, info = X5F.build_shell_from_run_case(case, X5F.CONE)
     Xc = np.asarray(mesh.coords_array, float)
     span = np.asarray(cone_directions(X5F.CONE, (0.0, 0.0, 1.0))[0], float)
     dpn = asm.dofs_per_node
     stamp(f"{info['describe']} -> nodes {info['nodes']} elements {info['elements']} dofs {asm.dofs_count} z [{(Xc @ span).min():.2f}, {(Xc @ span).max():.2f}]")
     doc = {"tag": a.tag, "chord_divisions": a.n, "eta_lo": a.eta_lo, "mesh": info, "case_yaml": str(case.relative_to(REPO)), "aeroelast": sys.modules["aeroelast"].__file__, "nev": a.nev, "snapshot": str(a.snap)}
-    OUT.mkdir(parents=True, exist_ok=True)
+    a.out_dir.mkdir(parents=True, exist_ok=True)
 
     def save():
-        (OUT / f"patch_{a.tag}.json").write_text(json.dumps(doc, indent=1, default=float) + "\n")
+        (a.out_dir / f"patch_{a.tag}.json").write_text(json.dumps(doc, indent=1, default=float) + "\n")
 
     lc = T39P.light_case(mesh, asm, Xc, span)
     K, Kg, _Ksp, K_eff, free, _ = T39P.operators(asm, mesh)
@@ -430,6 +435,8 @@ def main(argv=None) -> int:
     p.add_argument("--base-case", type=Path, required=True)
     p.add_argument("--snap", type=Path, required=True)
     p.add_argument("--nev", type=int, default=8)
+    p.add_argument("--span-aspect", type=float, default=None, help="mesher span_aspect (T89 G2); default: the base case's value")
+    p.add_argument("--out-dir", type=Path, default=OUT, help="directory of cases/ and patch_<tag>.json (default logs/l5_twoway/t85)")
     p.set_defaults(fn=cmd_patch)
     r = sub.add_parser("result")
     r.set_defaults(fn=cmd_result)

@@ -183,3 +183,47 @@ def test_panel_relative_removes_the_slab_rigid_motion_of_the_box():
     # a slab without a box reference is refused: the number would silently include the rigid motion
     with pytest.raises(KeyError):
         T.panel_relative([1.0], [96], ref)
+
+
+# ---------------------------------------------------------------------------------------------------------------- T89: span_aspect pass-through and output directory of the patch stage
+def _base_case(tmp_path):
+    base = tmp_path / "solid.yaml"
+    base.write_text(yaml.safe_dump({"mesh": {"generator": {"type": "GmshBladeMesh", "params": {"chord_divisions": 20, "span_aspect": 1.0, "web_min_thickness": 0.001}}, "renumber": "rcm"}, "bem": {"precone": -4.0}}))
+    return base
+
+
+def test_case_file_sets_span_aspect_when_given_and_changes_nothing_else(tmp_path):
+    base = _base_case(tmp_path)
+    plain = yaml.safe_load(T.make_case(base, tmp_path / "plain", n=40, eta_lo=0.72).read_text())
+    wide = yaml.safe_load(T.make_case(base, tmp_path / "wide", n=40, eta_lo=0.72, span_aspect=1.35).read_text())
+    assert wide["mesh"]["generator"]["params"]["span_aspect"] == 1.35
+    wide["mesh"]["generator"]["params"]["span_aspect"] = plain["mesh"]["generator"]["params"]["span_aspect"]
+    assert wide == plain  # chord_divisions, eta_bounds, web floor, renumber, bem: all as without the option
+    assert yaml.safe_load(base.read_text())["mesh"]["generator"]["params"]["span_aspect"] == 1.0  # the base file is not touched
+
+
+def test_case_file_without_span_aspect_is_byte_identical_to_the_one_the_tool_always_wrote(tmp_path):
+    base = _base_case(tmp_path)
+    expected = yaml.safe_load(base.read_text())
+    expected["mesh"]["generator"]["params"].update({"chord_divisions": 40, "eta_bounds": [0.72, 1.0]})
+    out = T.make_case(base, tmp_path / "case", n=40, eta_lo=0.72)
+    assert out.read_text() == yaml.safe_dump(expected)
+    assert "span_aspect: 1.0" in out.read_text()  # the base value is kept, not rewritten
+
+
+def test_case_file_refuses_a_span_aspect_the_mesher_cannot_use(tmp_path):
+    base = _base_case(tmp_path)
+    for bad in (0.0, -1.0, float("nan"), float("inf")):
+        with pytest.raises(ValueError):
+            T.make_case(base, tmp_path / "c", n=40, eta_lo=0.72, span_aspect=bad)
+    assert not (tmp_path / "c").exists()  # nothing written for a refused value
+
+
+def test_patch_command_passes_span_aspect_and_out_dir_and_keeps_the_t85_defaults(monkeypatch, tmp_path):
+    seen = []
+    monkeypatch.setattr(T, "cmd_patch", lambda a: seen.append(a) or 0)
+    common = ["patch", "--tag", "x", "--n", "40", "--eta-lo", "0.72", "--base-case", "b.yaml", "--snap", "s"]
+    assert T.main(common) == 0
+    assert seen[-1].span_aspect is None and seen[-1].out_dir == T.OUT  # T85 behaviour: no option, outputs under logs/l5_twoway/t85
+    assert T.main([*common, "--span-aspect", "1.35", "--out-dir", str(tmp_path / "o")]) == 0
+    assert seen[-1].span_aspect == 1.35 and seen[-1].out_dir == tmp_path / "o"
