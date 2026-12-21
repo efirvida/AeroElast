@@ -1,0 +1,1416 @@
+{
+ "stations": {
+  "0": {
+   "eta": 0.0,
+   "a": {
+    "mass": 3127.802789358828,
+    "area_by_name": {
+     "Gelcoat": 0.01633309014199027,
+     "glass_triax": 1.6017608298355202,
+     "CarbonUD": 0.00017656815783002115
+    }
+   },
+   "a_notrunc": {
+    "mass": 3127.802789358828,
+    "area_by_name": {
+     "Gelcoat": 0.01633309014199027,
+     "glass_triax": 1.6017608298355202,
+     "CarbonUD": 0.00017656815783002115
+    }
+   },
+   "a_webfull": {
+    "mass": 3127.802789358828,
+    "area_by_name": {
+     "Gelcoat": 0.01633309014199027,
+     "glass_triax": 1.6017608298355202,
+     "CarbonUD": 0.00017656815783002115
+    }
+   },
+   "gates": {
+    "le_arc_error": 6.654037846831606e-07,
+    "rthick_rel_error": 0.0,
+    "web_plane_error_mm": 350.07445009678685
+   },
+   "n_webs": 2,
+   "layers_present": [
+    "UV_protection",
+    "Shell_skin",
+    "Spar_Cap_SS",
+    "Spar_Cap_PS",
+    "Shell_skin_inner"
+   ],
+   "gate_out_of_range": {
+    "le_arc_error": "below min",
+    "rthick_rel_error": "below min",
+    "web_plane_error_mm": "above max"
+   },
+   "class": "computed, outside the validated range"
+  },
+  "0.01": {
+   "eta": 0.01,
+   "a": {
+    "mass": 2967.354442417212,
+    "area_by_name": {
+     "Gelcoat": 0.016346698117806018,
+     "glass_triax": 1.5180542858445152,
+     "CarbonUD": 0.001754881724062138
+    }
+   },
+   "a_notrunc": {
+    "mass": 2967.354442417212,
+    "area_by_name": {
+     "Gelcoat": 0.016346698117806018,
+     "glass_triax": 1.5180542858445152,
+     "CarbonUD": 0.001754881724062138
+    }
+   },
+   "a_webfull": {
+    "mass": 2967.354442417212,
+    "area_by_name": {
+     "Gelcoat": 0.016346698117806018,
+     "glass_triax": 1.5180542858445152,
+     "CarbonUD": 0.001754881724062138
+    }
+   },
+   "gates": {
+    "le_arc_error": 1.4610894221889215e-05,
+    "rthick_rel_error": 5.92820585643139e-06,
+    "web_plane_error_mm": 350.1084098306537
+   },
+   "n_webs": 2,
+   "layers_present": [
+    "UV_protection",
+    "Shell_skin",
+    "Spar_Cap_SS",
+    "Spar_Cap_PS",
+    "Shell_skin_inner"
+   ],
+   "gate_out_of_range": {
+    "rthick_rel_error": "below min",
+    "web_plane_error_mm": "above max"
+   },
+   "class": "computed, outside the validated range"
+  },
+  "0.02": {
+   "eta": 0.02,
+   "a": {
+    "mass": 2806.28051872754,
+    "area_by_name": {
+     "Gelcoat": 0.01636030609362165,
+     "glass_triax": 1.434021582916268,
+     "CarbonUD": 0.003339073642921095
+    }
+   },
+   "a_notrunc": {
+    "mass": 2806.28051872754,
+    "area_by_name": {
+     "Gelcoat": 0.01636030609362165,
+     "glass_triax": 1.434021582916268,
+     "CarbonUD": 0.003339073642921095
+    }
+   },
+   "a_webfull": {
+    "mass": 2806.28051872754,
+    "area_by_name": {
+     "Gelcoat": 0.01636030609362165,
+     "glass_triax": 1.434021582916268,
+     "CarbonUD": 0.003339073642921095
+    }
+   },
+   "gates": {
+    "le_arc_error": 6.938475266560218e-07,
+    "rthick_rel_error": 1.1856482000416335e-05,
+    "web_plane_error_mm": 350.0869958413355
+   },
+   "n_webs": 2,
+   "layers_present": [
+    "UV_protection",
+    "Shell_skin",
+    "Spar_Cap_SS",
+    "Spar_Cap_PS",
+    "Shell_skin_inner"
+   ],
+   "gate_out_of_range": {
+    "le_arc_error": "below min",
+    "rthick_rel_error": "below min",
+    "web_plane_error_mm": "above max"
+   },
+   "class": "computed, outside the validated range"
+  },
+  "0.03": {
+   "eta": 0.03,
+   "a": {
+    "mass": 2646.6211590937237,
+    "area_by_name": {
+     "Gelcoat": 0.01633221846465134,
+     "glass_triax": 1.3496009957644315,
+     "CarbonUD": 0.006741752054825139
+    }
+   },
+   "a_notrunc": {
+    "mass": 2646.6211590937237,
+    "area_by_name": {
+     "Gelcoat": 0.01633221846465134,
+     "glass_triax": 1.3496009957644315,
+     "CarbonUD": 0.006741752054825139
+    }
+   },
+   "a_webfull": {
+    "mass": 2646.6211590937237,
+    "area_by_name": {
+     "Gelcoat": 0.01633221846465134,
+     "glass_triax": 1.3496009957644315,
+     "CarbonUD": 0.006741752054825139
+    }
+   },
+   "gates": {
+    "le_arc_error": 9.01166281662702e-05,
+    "rthick_rel_error": 0.006246445794458433,
+    "web_plane_error_mm": 361.75945256147355
+   },
+   "n_webs": 2,
+   "layers_present": [
+    "UV_protection",
+    "Shell_skin",
+    "Spar_Cap_SS",
+    "Spar_Cap_PS",
+    "Shell_skin_inner"
+   ],
+   "gate_out_of_range": {
+    "rthick_rel_error": "above max",
+    "web_plane_error_mm": "above max"
+   },
+   "class": "computed, outside the validated range"
+  },
+  "0.04": {
+   "eta": 0.04,
+   "a": {
+    "mass": 2467.868571612067,
+    "area_by_name": {
+     "Gelcoat": 0.016177094620444057,
+     "glass_triax": 1.2554020136678248,
+     "CarbonUD": 0.010172092819866958
+    }
+   },
+   "a_notrunc": {
+    "mass": 2467.868571612067,
+    "area_by_name": {
+     "Gelcoat": 0.016177094620444057,
+     "glass_triax": 1.2554020136678248,
+     "CarbonUD": 0.010172092819866958
+    }
+   },
+   "a_webfull": {
+    "mass": 2467.868571612067,
+    "area_by_name": {
+     "Gelcoat": 0.016177094620444057,
+     "glass_triax": 1.2554020136678248,
+     "CarbonUD": 0.010172092819866958
+    }
+   },
+   "gates": {
+    "le_arc_error": 0.0003673361149513221,
+    "rthick_rel_error": 0.0002235361071701858,
+    "web_plane_error_mm": 364.44049908667
+   },
+   "n_webs": 2,
+   "layers_present": [
+    "UV_protection",
+    "Shell_skin",
+    "Spar_Cap_SS",
+    "Spar_Cap_PS",
+    "Shell_skin_inner"
+   ],
+   "gate_out_of_range": {
+    "web_plane_error_mm": "above max"
+   },
+   "class": "computed, outside the validated range"
+  },
+  "0.05": {
+   "eta": 0.05,
+   "a": {
+    "mass": 2289.8270136105302,
+    "area_by_name": {
+     "Gelcoat": 0.01595393205546115,
+     "glass_triax": 1.1603440681613333,
+     "CarbonUD": 0.015620012532008712
+    }
+   },
+   "a_notrunc": {
+    "mass": 2289.8270136105302,
+    "area_by_name": {
+     "Gelcoat": 0.01595393205546115,
+     "glass_triax": 1.1603440681613333,
+     "CarbonUD": 0.015620012532008712
+    }
+   },
+   "a_webfull": {
+    "mass": 2289.8270136105302,
+    "area_by_name": {
+     "Gelcoat": 0.01595393205546115,
+     "glass_triax": 1.1603440681613333,
+     "CarbonUD": 0.015620012532008712
+    }
+   },
+   "gates": {
+    "le_arc_error": 0.0007037043314542246,
+    "rthick_rel_error": 0.0020624622964209305,
+    "web_plane_error_mm": 376.92085210055745
+   },
+   "n_webs": 2,
+   "layers_present": [
+    "UV_protection",
+    "Shell_skin",
+    "Spar_Cap_SS",
+    "Spar_Cap_PS",
+    "Shell_skin_inner"
+   ],
+   "gate_out_of_range": {
+    "le_arc_error": "above max",
+    "web_plane_error_mm": "above max"
+   },
+   "class": "computed, outside the validated range"
+  },
+  "0.075": {
+   "eta": 0.075,
+   "a": {
+    "mass": 1846.8142049155776,
+    "area_by_name": {
+     "Gelcoat": 0.015150456864184094,
+     "glass_triax": 0.9223437296522623,
+     "CarbonUD": 0.03176766816632705
+    }
+   },
+   "a_notrunc": {
+    "mass": 1846.8142049155776,
+    "area_by_name": {
+     "Gelcoat": 0.015150456864184094,
+     "glass_triax": 0.9223437296522623,
+     "CarbonUD": 0.03176766816632705
+    }
+   },
+   "a_webfull": {
+    "mass": 1846.8142049155776,
+    "area_by_name": {
+     "Gelcoat": 0.015150456864184094,
+     "glass_triax": 0.9223437296522623,
+     "CarbonUD": 0.03176766816632705
+    }
+   },
+   "gates": {
+    "le_arc_error": 0.001748473084904223,
+    "rthick_rel_error": 0.0050388824115992215,
+    "web_plane_error_mm": 393.73303538065664
+   },
+   "n_webs": 2,
+   "layers_present": [
+    "UV_protection",
+    "Shell_skin",
+    "Spar_Cap_SS",
+    "Spar_Cap_PS",
+    "Shell_skin_inner"
+   ],
+   "gate_out_of_range": {
+    "le_arc_error": "above max",
+    "rthick_rel_error": "above max",
+    "web_plane_error_mm": "above max"
+   },
+   "class": "computed, outside the validated range"
+  },
+  "0.1": {
+   "eta": 0.1,
+   "a": {
+    "mass": 1633.485550323704,
+    "area_by_name": {
+     "Gelcoat": 0.014312242449546564,
+     "glass_triax": 0.7003343152255767,
+     "glass_uni": 0.018572378527106078,
+     "medium_density_foam": 0.8295595210111404,
+     "CarbonUD": 0.05138092703667549,
+     "glass_biax": 0.026084266135113072
+    }
+   },
+   "a_notrunc": {
+    "mass": 1633.4916528626181,
+    "area_by_name": {
+     "Gelcoat": 0.014312242449546564,
+     "glass_triax": 0.7003344703804333,
+     "glass_uni": 0.018575369010864828,
+     "medium_density_foam": 0.8295595210111404,
+     "CarbonUD": 0.05138092703667549,
+     "glass_biax": 0.026084266135113072
+    }
+   },
+   "a_webfull": {
+    "mass": 1637.3443274922329,
+    "area_by_name": {
+     "Gelcoat": 0.014312242449546564,
+     "glass_triax": 0.7003343152255767,
+     "glass_uni": 0.018572378527106078,
+     "medium_density_foam": 0.841991828247393,
+     "CarbonUD": 0.05138092703667549,
+     "glass_biax": 0.027240233778317205
+    }
+   },
+   "gates": {
+    "le_arc_error": 0.0019689748359351666,
+    "rthick_rel_error": 0.011134457725516578,
+    "web_plane_error_mm": 73.87355056911716
+   },
+   "n_webs": 2,
+   "layers_present": [
+    "UV_protection",
+    "Shell_skin",
+    "Spar_Cap_SS",
+    "Spar_Cap_PS",
+    "LE_reinforcement",
+    "TE_reinforcement_SS",
+    "TE_reinforcement_PS",
+    "TE_SS_filler",
+    "LE_SS_filler",
+    "LE_PS_filler",
+    "TE_PS_filler",
+    "Shell_skin_inner"
+   ],
+   "gate_out_of_range": {
+    "le_arc_error": "above max",
+    "rthick_rel_error": "above max",
+    "web_plane_error_mm": "above max"
+   },
+   "class": "computed, outside the validated range"
+  },
+  "0.15": {
+   "eta": 0.15,
+   "a": {
+    "mass": 1024.7810214835035,
+    "area_by_name": {
+     "Gelcoat": 0.01346122886961647,
+     "glass_triax": 0.346690783091496,
+     "glass_uni": 0.04425306132344624,
+     "medium_density_foam": 0.730622353913323,
+     "CarbonUD": 0.09489387925735251,
+     "glass_biax": 0.020089642763833956
+    }
+   },
+   "a_notrunc": {
+    "mass": 1025.678665981444,
+    "area_by_name": {
+     "Gelcoat": 0.01346122886961647,
+     "glass_triax": 0.3469318158988696,
+     "glass_uni": 0.04447473186552637,
+     "medium_density_foam": 0.730622353913323,
+     "CarbonUD": 0.09489387925735251,
+     "glass_biax": 0.020089642763833956
+    }
+   },
+   "a_webfull": {
+    "mass": 1028.938783359115,
+    "area_by_name": {
+     "Gelcoat": 0.01346122886961647,
+     "glass_triax": 0.346690783091496,
+     "glass_uni": 0.04425306132344624,
+     "medium_density_foam": 0.7439345493590808,
+     "CarbonUD": 0.09489387925735251,
+     "glass_biax": 0.021340764654381852
+    }
+   },
+   "gates": {
+    "le_arc_error": 0.0005797077369034676,
+    "rthick_rel_error": 0.006717479834310147,
+    "web_plane_error_mm": 25.364118098458842
+   },
+   "n_webs": 2,
+   "layers_present": [
+    "UV_protection",
+    "Shell_skin",
+    "Spar_Cap_SS",
+    "Spar_Cap_PS",
+    "LE_reinforcement",
+    "TE_reinforcement_SS",
+    "TE_reinforcement_PS",
+    "TE_SS_filler",
+    "LE_SS_filler",
+    "LE_PS_filler",
+    "TE_PS_filler",
+    "Shell_skin_inner"
+   ],
+   "gate_out_of_range": {
+    "rthick_rel_error": "above max",
+    "web_plane_error_mm": "above max"
+   },
+   "class": "computed, outside the validated range"
+  },
+  "0.2": {
+   "eta": 0.2,
+   "a": {
+    "mass": 654.8627779624813,
+    "area_by_name": {
+     "Gelcoat": 0.013128151348630927,
+     "glass_triax": 0.14114576904889847,
+     "glass_uni": 0.04783225872297877,
+     "medium_density_foam": 0.6287152428029625,
+     "CarbonUD": 0.13118992881623703,
+     "glass_biax": 0.015591465180043996
+    }
+   },
+   "a_notrunc": {
+    "mass": 654.8910128909655,
+    "area_by_name": {
+     "Gelcoat": 0.013128151348630927,
+     "glass_triax": 0.14115672721003,
+     "glass_uni": 0.04783585464869475,
+     "medium_density_foam": 0.6287152428029625,
+     "CarbonUD": 0.13118992881623703,
+     "glass_biax": 0.015591465180043996
+    }
+   },
+   "a_webfull": {
+    "mass": 659.0554261854687,
+    "area_by_name": {
+     "Gelcoat": 0.013128151348630927,
+     "glass_triax": 0.14114576904889847,
+     "glass_uni": 0.04783225872297877,
+     "medium_density_foam": 0.6420849151705132,
+     "CarbonUD": 0.13118992881623703,
+     "glass_biax": 0.016856718177572682
+    }
+   },
+   "gates": {
+    "le_arc_error": 0.00020479063225753436,
+    "rthick_rel_error": 0.002820089092370859,
+    "web_plane_error_mm": 8.274778196974975
+   },
+   "n_webs": 2,
+   "layers_present": [
+    "UV_protection",
+    "Shell_skin",
+    "Spar_Cap_SS",
+    "Spar_Cap_PS",
+    "LE_reinforcement",
+    "TE_reinforcement_SS",
+    "TE_reinforcement_PS",
+    "TE_SS_filler",
+    "LE_SS_filler",
+    "LE_PS_filler",
+    "TE_PS_filler",
+    "Shell_skin_inner"
+   ],
+   "gate_out_of_range": {},
+   "class": "usable"
+  },
+  "0.25": {
+   "eta": 0.25,
+   "a": {
+    "mass": 519.5614084969969,
+    "area_by_name": {
+     "Gelcoat": 0.012652290777637519,
+     "glass_triax": 0.06665027264518558,
+     "glass_uni": 0.04953386395904867,
+     "medium_density_foam": 0.5367534599386357,
+     "CarbonUD": 0.151176840208876,
+     "glass_biax": 0.012538613158530188
+    }
+   },
+   "a_notrunc": {
+    "mass": 519.5554322713155,
+    "area_by_name": {
+     "Gelcoat": 0.012652290777637519,
+     "glass_triax": 0.06665027264518558,
+     "glass_uni": 0.04953078343034687,
+     "medium_density_foam": 0.5367534599386357,
+     "CarbonUD": 0.151176840208876,
+     "glass_biax": 0.012538613158530188
+    }
+   },
+   "a_webfull": {
+    "mass": 523.7956525441012,
+    "area_by_name": {
+     "Gelcoat": 0.012652290777637519,
+     "glass_triax": 0.06665027264518558,
+     "glass_uni": 0.04953386395904867,
+     "medium_density_foam": 0.5501768413355735,
+     "CarbonUD": 0.151176840208876,
+     "glass_biax": 0.013821708243840701
+    }
+   },
+   "gates": {
+    "le_arc_error": 2.6246083054015656e-05,
+    "rthick_rel_error": 0.0009358554463629876,
+    "web_plane_error_mm": 7.189720191798477
+   },
+   "n_webs": 2,
+   "layers_present": [
+    "UV_protection",
+    "Shell_skin",
+    "Spar_Cap_SS",
+    "Spar_Cap_PS",
+    "LE_reinforcement",
+    "TE_reinforcement_SS",
+    "TE_reinforcement_PS",
+    "TE_SS_filler",
+    "LE_SS_filler",
+    "LE_PS_filler",
+    "TE_PS_filler",
+    "Shell_skin_inner"
+   ],
+   "gate_out_of_range": {},
+   "class": "usable"
+  },
+  "0.3": {
+   "eta": 0.3,
+   "a": {
+    "mass": 479.8312958586023,
+    "area_by_name": {
+     "Gelcoat": 0.011853165566915189,
+     "glass_uni": 0.05040452816151413,
+     "glass_triax": 0.0445962648029851,
+     "medium_density_foam": 0.4439391342054778,
+     "CarbonUD": 0.16634097763740557,
+     "glass_biax": 0.010434545292776622
+    }
+   },
+   "a_notrunc": {
+    "mass": 479.8312958586023,
+    "area_by_name": {
+     "Gelcoat": 0.011853165566915189,
+     "glass_uni": 0.05040452816151413,
+     "glass_triax": 0.0445962648029851,
+     "medium_density_foam": 0.4439391342054778,
+     "CarbonUD": 0.16634097763740557,
+     "glass_biax": 0.010434545292776622
+    }
+   },
+   "a_webfull": {
+    "mass": 484.11974931112223,
+    "area_by_name": {
+     "Gelcoat": 0.011853165566915189,
+     "glass_uni": 0.05040452816151413,
+     "glass_triax": 0.0445962648029851,
+     "medium_density_foam": 0.4574275286713438,
+     "CarbonUD": 0.16634097763740557,
+     "glass_biax": 0.011741226824713463
+    }
+   },
+   "gates": {
+    "le_arc_error": 0.00043267383288991823,
+    "rthick_rel_error": 0.0025167657053670744,
+    "web_plane_error_mm": 20.51533583781673
+   },
+   "n_webs": 2,
+   "layers_present": [
+    "UV_protection",
+    "Shell_skin",
+    "Spar_Cap_SS",
+    "Spar_Cap_PS",
+    "LE_reinforcement",
+    "TE_reinforcement_SS",
+    "TE_reinforcement_PS",
+    "TE_SS_filler",
+    "LE_SS_filler",
+    "LE_PS_filler",
+    "TE_PS_filler",
+    "Shell_skin_inner"
+   ],
+   "gate_out_of_range": {},
+   "class": "usable"
+  },
+  "0.35": {
+   "eta": 0.35,
+   "a": {
+    "mass": 462.8949194116398,
+    "area_by_name": {
+     "Gelcoat": 0.010959582676398558,
+     "glass_uni": 0.05036049192904529,
+     "glass_triax": 0.0396178592481275,
+     "medium_density_foam": 0.3588697585926124,
+     "CarbonUD": 0.17336564821582037,
+     "glass_biax": 0.008578697980531989
+    }
+   },
+   "a_notrunc": {
+    "mass": 462.8949194116398,
+    "area_by_name": {
+     "Gelcoat": 0.010959582676398558,
+     "glass_uni": 0.05036049192904529,
+     "glass_triax": 0.0396178592481275,
+     "medium_density_foam": 0.3588697585926124,
+     "CarbonUD": 0.17336564821582037,
+     "glass_biax": 0.008578697980531989
+    }
+   },
+   "a_webfull": {
+    "mass": 467.11846923455704,
+    "area_by_name": {
+     "Gelcoat": 0.010959582676398558,
+     "glass_uni": 0.05036049192904529,
+     "glass_triax": 0.0396178592481275,
+     "medium_density_foam": 0.37206665785042414,
+     "CarbonUD": 0.17336564821582037,
+     "glass_biax": 0.009871457217336961
+    }
+   },
+   "gates": {
+    "le_arc_error": 0.0002345355069182098,
+    "rthick_rel_error": 0.0022556229814543194,
+    "web_plane_error_mm": 1.4215828663338703
+   },
+   "n_webs": 2,
+   "layers_present": [
+    "UV_protection",
+    "Shell_skin",
+    "Spar_Cap_SS",
+    "Spar_Cap_PS",
+    "LE_reinforcement",
+    "TE_reinforcement_SS",
+    "TE_reinforcement_PS",
+    "TE_SS_filler",
+    "LE_SS_filler",
+    "LE_PS_filler",
+    "TE_PS_filler",
+    "Shell_skin_inner"
+   ],
+   "gate_out_of_range": {},
+   "class": "usable"
+  },
+  "0.4": {
+   "eta": 0.4,
+   "a": {
+    "mass": 444.6009434774256,
+    "area_by_name": {
+     "Gelcoat": 0.010230499827601637,
+     "glass_uni": 0.0497290957208254,
+     "glass_triax": 0.036974165620489836,
+     "medium_density_foam": 0.29091537835237463,
+     "CarbonUD": 0.1738253652987455,
+     "glass_biax": 0.007152579555622454
+    }
+   },
+   "a_notrunc": {
+    "mass": 444.6009434774256,
+    "area_by_name": {
+     "Gelcoat": 0.010230499827601637,
+     "glass_uni": 0.0497290957208254,
+     "glass_triax": 0.036974165620489836,
+     "medium_density_foam": 0.29091537835237463,
+     "CarbonUD": 0.1738253652987455,
+     "glass_biax": 0.007152579555622454
+    }
+   },
+   "a_webfull": {
+    "mass": 448.5628504400075,
+    "area_by_name": {
+     "Gelcoat": 0.010230499827601637,
+     "glass_uni": 0.0497290957208254,
+     "glass_triax": 0.036974165620489836,
+     "medium_density_foam": 0.30317229626346676,
+     "CarbonUD": 0.1738253652987455,
+     "glass_biax": 0.008373459779405913
+    }
+   },
+   "gates": {
+    "le_arc_error": 0.000206195306842738,
+    "rthick_rel_error": 0.0006943498539679904,
+    "web_plane_error_mm": 13.203990316018432
+   },
+   "n_webs": 2,
+   "layers_present": [
+    "UV_protection",
+    "Shell_skin",
+    "Spar_Cap_SS",
+    "Spar_Cap_PS",
+    "LE_reinforcement",
+    "TE_reinforcement_SS",
+    "TE_reinforcement_PS",
+    "TE_SS_filler",
+    "LE_SS_filler",
+    "LE_PS_filler",
+    "TE_PS_filler",
+    "Shell_skin_inner"
+   ],
+   "gate_out_of_range": {},
+   "class": "usable"
+  },
+  "0.45": {
+   "eta": 0.45,
+   "a": {
+    "mass": 421.074421122998,
+    "area_by_name": {
+     "Gelcoat": 0.009561602612507266,
+     "glass_uni": 0.0492727544399835,
+     "glass_triax": 0.034560497361793216,
+     "medium_density_foam": 0.23325605166434416,
+     "CarbonUD": 0.16786632282001127,
+     "glass_biax": 0.0059325427032611375
+    }
+   },
+   "a_notrunc": {
+    "mass": 421.074421122998,
+    "area_by_name": {
+     "Gelcoat": 0.009561602612507266,
+     "glass_uni": 0.0492727544399835,
+     "glass_triax": 0.034560497361793216,
+     "medium_density_foam": 0.23325605166434416,
+     "CarbonUD": 0.16786632282001127,
+     "glass_biax": 0.0059325427032611375
+    }
+   },
+   "a_webfull": {
+    "mass": 424.67072837138835,
+    "area_by_name": {
+     "Gelcoat": 0.009561602612507266,
+     "glass_uni": 0.0492727544399835,
+     "glass_triax": 0.034560497361793216,
+     "medium_density_foam": 0.24427771196518264,
+     "CarbonUD": 0.16786632282001127,
+     "glass_biax": 0.007047744460622683
+    }
+   },
+   "gates": {
+    "le_arc_error": 1.4587897831597196e-05,
+    "rthick_rel_error": 2.286146292140856e-05,
+    "web_plane_error_mm": 0.9635997870499624
+   },
+   "n_webs": 2,
+   "layers_present": [
+    "UV_protection",
+    "Shell_skin",
+    "Spar_Cap_SS",
+    "Spar_Cap_PS",
+    "LE_reinforcement",
+    "TE_reinforcement_SS",
+    "TE_reinforcement_PS",
+    "TE_SS_filler",
+    "LE_SS_filler",
+    "LE_PS_filler",
+    "TE_PS_filler",
+    "Shell_skin_inner"
+   ],
+   "gate_out_of_range": {},
+   "class": "usable"
+  },
+  "0.5": {
+   "eta": 0.5,
+   "a": {
+    "mass": 397.20905054800096,
+    "area_by_name": {
+     "Gelcoat": 0.008916857914284825,
+     "glass_uni": 0.04864290553562691,
+     "glass_triax": 0.03223292838344257,
+     "medium_density_foam": 0.18233406705570498,
+     "CarbonUD": 0.160850685929235,
+     "glass_biax": 0.004822859623688714
+    }
+   },
+   "a_notrunc": {
+    "mass": 397.28974305776825,
+    "area_by_name": {
+     "Gelcoat": 0.008916857914284825,
+     "glass_uni": 0.04868449961282654,
+     "glass_triax": 0.03223292838344257,
+     "medium_density_foam": 0.18233406705570498,
+     "CarbonUD": 0.160850685929235,
+     "glass_biax": 0.004822859623688714
+    }
+   },
+   "a_webfull": {
+    "mass": 400.41358081371413,
+    "area_by_name": {
+     "Gelcoat": 0.008916857914284825,
+     "glass_uni": 0.04864290553562691,
+     "glass_triax": 0.03223292838344257,
+     "medium_density_foam": 0.19204166842208853,
+     "CarbonUD": 0.160850685929235,
+     "glass_biax": 0.005824169978370855
+    }
+   },
+   "gates": {
+    "le_arc_error": 0.0006032992766972223,
+    "rthick_rel_error": 0.0002673991827853994,
+    "web_plane_error_mm": 8.380225400681452
+   },
+   "n_webs": 2,
+   "layers_present": [
+    "UV_protection",
+    "Shell_skin",
+    "Spar_Cap_SS",
+    "Spar_Cap_PS",
+    "LE_reinforcement",
+    "TE_reinforcement_SS",
+    "TE_reinforcement_PS",
+    "TE_SS_filler",
+    "LE_SS_filler",
+    "LE_PS_filler",
+    "TE_PS_filler",
+    "Shell_skin_inner"
+   ],
+   "gate_out_of_range": {},
+   "class": "usable"
+  },
+  "0.55": {
+   "eta": 0.55,
+   "a": {
+    "mass": 369.32739155474934,
+    "area_by_name": {
+     "Gelcoat": 0.008323481146316659,
+     "glass_uni": 0.04570421977945324,
+     "glass_triax": 0.03009239014794793,
+     "medium_density_foam": 0.1398314091720809,
+     "CarbonUD": 0.15268269095534606,
+     "glass_biax": 0.003892527279380029
+    }
+   },
+   "a_notrunc": {
+    "mass": 373.6780624519524,
+    "area_by_name": {
+     "Gelcoat": 0.008323481146316659,
+     "glass_uni": 0.04794683364399091,
+     "glass_triax": 0.03009239014794793,
+     "medium_density_foam": 0.1398314091720809,
+     "CarbonUD": 0.15268269095534606,
+     "glass_biax": 0.003892527279380029
+    }
+   },
+   "a_webfull": {
+    "mass": 372.158164612058,
+    "area_by_name": {
+     "Gelcoat": 0.008323481146316659,
+     "glass_uni": 0.04570421977945324,
+     "glass_triax": 0.03009239014794793,
+     "medium_density_foam": 0.14828721747816104,
+     "CarbonUD": 0.15268269095534606,
+     "glass_biax": 0.00478506231933785
+    }
+   },
+   "gates": {
+    "le_arc_error": 0.00012253317698451838,
+    "rthick_rel_error": 1.873014839182119e-05,
+    "web_plane_error_mm": 2.9351513221062553
+   },
+   "n_webs": 2,
+   "layers_present": [
+    "UV_protection",
+    "Shell_skin",
+    "Spar_Cap_SS",
+    "Spar_Cap_PS",
+    "LE_reinforcement",
+    "TE_reinforcement_SS",
+    "TE_reinforcement_PS",
+    "TE_SS_filler",
+    "LE_SS_filler",
+    "LE_PS_filler",
+    "TE_PS_filler",
+    "Shell_skin_inner"
+   ],
+   "gate_out_of_range": {},
+   "class": "usable"
+  },
+  "0.6": {
+   "eta": 0.6,
+   "a": {
+    "mass": 321.4047640259815,
+    "area_by_name": {
+     "Gelcoat": 0.007783163968408424,
+     "glass_uni": 0.03141215671846356,
+     "glass_triax": 0.02814195317071296,
+     "medium_density_foam": 0.10436828897406951,
+     "CarbonUD": 0.14477999628256752,
+     "glass_biax": 0.003122737272491228
+    }
+   },
+   "a_notrunc": {
+    "mass": 322.7358415232426,
+    "area_by_name": {
+     "Gelcoat": 0.007783163968408424,
+     "glass_uni": 0.032098279139732115,
+     "glass_triax": 0.02814195317071296,
+     "medium_density_foam": 0.10436828897406951,
+     "CarbonUD": 0.14477999628256752,
+     "glass_biax": 0.003122737272491228
+    }
+   },
+   "a_webfull": {
+    "mass": 323.86799954636956,
+    "area_by_name": {
+     "Gelcoat": 0.007783163968408424,
+     "glass_uni": 0.03141215671846356,
+     "glass_triax": 0.02814195317071296,
+     "medium_density_foam": 0.1116159669143246,
+     "CarbonUD": 0.14477999628256752,
+     "glass_biax": 0.003906777163292778
+    }
+   },
+   "gates": {
+    "le_arc_error": 0.0005908056225550906,
+    "rthick_rel_error": 3.502041144820556e-05,
+    "web_plane_error_mm": 2.692748675491907
+   },
+   "n_webs": 2,
+   "layers_present": [
+    "UV_protection",
+    "Shell_skin",
+    "Spar_Cap_SS",
+    "Spar_Cap_PS",
+    "LE_reinforcement",
+    "TE_reinforcement_SS",
+    "TE_reinforcement_PS",
+    "TE_SS_filler",
+    "LE_SS_filler",
+    "LE_PS_filler",
+    "TE_PS_filler",
+    "Shell_skin_inner"
+   ],
+   "gate_out_of_range": {},
+   "class": "usable"
+  },
+  "0.65": {
+   "eta": 0.65,
+   "a": {
+    "mass": 267.96455075475916,
+    "area_by_name": {
+     "Gelcoat": 0.007266944056662851,
+     "glass_uni": 0.014833858378352192,
+     "glass_triax": 0.02627697340463323,
+     "medium_density_foam": 0.07696432708475569,
+     "CarbonUD": 0.13474773877016993,
+     "glass_biax": 0.0024934316315277996
+    }
+   },
+   "a_notrunc": {
+    "mass": 267.96455075475916,
+    "area_by_name": {
+     "Gelcoat": 0.007266944056662851,
+     "glass_uni": 0.014833858378352192,
+     "glass_triax": 0.02627697340463323,
+     "medium_density_foam": 0.07696432708475569,
+     "CarbonUD": 0.13474773877016993,
+     "glass_biax": 0.0024934316315277996
+    }
+   },
+   "a_webfull": {
+    "mass": 270.1239117796596,
+    "area_by_name": {
+     "Gelcoat": 0.007266944056662851,
+     "glass_uni": 0.014833858378352192,
+     "glass_triax": 0.02627697340463323,
+     "medium_density_foam": 0.08352578979095926,
+     "CarbonUD": 0.13474773877016993,
+     "glass_biax": 0.003166818679514407
+    }
+   },
+   "gates": {
+    "le_arc_error": 0.00015491880578299977,
+    "rthick_rel_error": 0.0006097166118437247,
+    "web_plane_error_mm": 1.0322005211302887
+   },
+   "n_webs": 2,
+   "layers_present": [
+    "UV_protection",
+    "Shell_skin",
+    "Spar_Cap_SS",
+    "Spar_Cap_PS",
+    "LE_reinforcement",
+    "TE_reinforcement_SS",
+    "TE_reinforcement_PS",
+    "TE_SS_filler",
+    "LE_SS_filler",
+    "LE_PS_filler",
+    "TE_PS_filler",
+    "Shell_skin_inner"
+   ],
+   "gate_out_of_range": {},
+   "class": "usable"
+  },
+  "0.7": {
+   "eta": 0.7,
+   "a": {
+    "mass": 227.82475479654786,
+    "area_by_name": {
+     "Gelcoat": 0.006745836346474914,
+     "glass_uni": 0.007817049481937293,
+     "glass_triax": 0.02439751577507402,
+     "medium_density_foam": 0.05467117828433037,
+     "CarbonUD": 0.11975427708485133,
+     "glass_biax": 0.0019535665410142854
+    }
+   },
+   "a_notrunc": {
+    "mass": 227.82475479654786,
+    "area_by_name": {
+     "Gelcoat": 0.006745836346474914,
+     "glass_uni": 0.007817049481937293,
+     "glass_triax": 0.02439751577507402,
+     "medium_density_foam": 0.05467117828433037,
+     "CarbonUD": 0.11975427708485133,
+     "glass_biax": 0.0019535665410142854
+    }
+   },
+   "a_webfull": {
+    "mass": 229.66110479746945,
+    "area_by_name": {
+     "Gelcoat": 0.006745836346474914,
+     "glass_uni": 0.007817049481937293,
+     "glass_triax": 0.02439751577507402,
+     "medium_density_foam": 0.0605475905205333,
+     "CarbonUD": 0.11975427708485133,
+     "glass_biax": 0.0025063585050427097
+    }
+   },
+   "gates": {
+    "le_arc_error": 0.0006296609622227778,
+    "rthick_rel_error": 0.00011397766816245714,
+    "web_plane_error_mm": 1.461167507216421
+   },
+   "n_webs": 2,
+   "layers_present": [
+    "UV_protection",
+    "Shell_skin",
+    "Spar_Cap_SS",
+    "Spar_Cap_PS",
+    "LE_reinforcement",
+    "TE_reinforcement_SS",
+    "TE_reinforcement_PS",
+    "TE_SS_filler",
+    "LE_SS_filler",
+    "LE_PS_filler",
+    "TE_PS_filler",
+    "Shell_skin_inner"
+   ],
+   "gate_out_of_range": {},
+   "class": "usable"
+  },
+  "0.75": {
+   "eta": 0.75,
+   "a": {
+    "mass": 181.6602863479381,
+    "area_by_name": {
+     "Gelcoat": 0.006246926619689199,
+     "glass_uni": 0.005018104851939463,
+     "glass_triax": 0.02260763069413585,
+     "medium_density_foam": 0.03808860220966069,
+     "CarbonUD": 0.09206295774813289,
+     "glass_biax": 0.0015892156047718367
+    }
+   },
+   "a_notrunc": {
+    "mass": 181.72885670653739,
+    "area_by_name": {
+     "Gelcoat": 0.006246926619689199,
+     "glass_uni": 0.005053450397609203,
+     "glass_triax": 0.02260763069413585,
+     "medium_density_foam": 0.03808860220966069,
+     "CarbonUD": 0.09206295774813289,
+     "glass_biax": 0.0015892156047718367
+    }
+   },
+   "a_webfull": {
+    "mass": 183.02006938176245,
+    "area_by_name": {
+     "Gelcoat": 0.006246926619689199,
+     "glass_uni": 0.005018104851939463,
+     "glass_triax": 0.02260763069413585,
+     "medium_density_foam": 0.04268789559740572,
+     "CarbonUD": 0.09206295774813289,
+     "glass_biax": 0.001981934621997368
+    }
+   },
+   "gates": {
+    "le_arc_error": 2.5848653763815843e-05,
+    "rthick_rel_error": 0.0006406822632978315,
+    "web_plane_error_mm": 0.25551098838016983
+   },
+   "n_webs": 2,
+   "layers_present": [
+    "UV_protection",
+    "Shell_skin",
+    "Spar_Cap_SS",
+    "Spar_Cap_PS",
+    "LE_reinforcement",
+    "TE_reinforcement_SS",
+    "TE_reinforcement_PS",
+    "TE_SS_filler",
+    "LE_SS_filler",
+    "LE_PS_filler",
+    "TE_PS_filler",
+    "Shell_skin_inner"
+   ],
+   "gate_out_of_range": {},
+   "class": "usable"
+  },
+  "0.8": {
+   "eta": 0.8,
+   "a": {
+    "mass": 127.77728145934158,
+    "area_by_name": {
+     "Gelcoat": 0.005768057028413752,
+     "glass_uni": 0.0010736718350590254,
+     "glass_triax": 0.020693267167297892,
+     "medium_density_foam": 0.027324849180430044,
+     "CarbonUD": 0.05919317568520441,
+     "glass_biax": 0.0013700848635427876
+    }
+   },
+   "a_notrunc": {
+    "mass": 127.77728145934158,
+    "area_by_name": {
+     "Gelcoat": 0.005768057028413752,
+     "glass_uni": 0.0010736718350590254,
+     "glass_triax": 0.020693267167297892,
+     "medium_density_foam": 0.027324849180430044,
+     "CarbonUD": 0.05919317568520441,
+     "glass_biax": 0.0013700848635427876
+    }
+   },
+   "a_webfull": {
+    "mass": 128.6386605285582,
+    "area_by_name": {
+     "Gelcoat": 0.005768057028413752,
+     "glass_uni": 0.0010736718350590254,
+     "glass_triax": 0.020693267167297892,
+     "medium_density_foam": 0.03041780674784121,
+     "CarbonUD": 0.05919317568520441,
+     "glass_biax": 0.0016068346498588535
+    }
+   },
+   "gates": {
+    "le_arc_error": 8.375949880928824e-05,
+    "rthick_rel_error": 0.0001655526743296054,
+    "web_plane_error_mm": 0.1533878244984188
+   },
+   "n_webs": 2,
+   "layers_present": [
+    "UV_protection",
+    "Shell_skin",
+    "Spar_Cap_SS",
+    "Spar_Cap_PS",
+    "LE_reinforcement",
+    "TE_reinforcement_SS",
+    "TE_reinforcement_PS",
+    "TE_SS_filler",
+    "LE_SS_filler",
+    "LE_PS_filler",
+    "TE_PS_filler",
+    "Shell_skin_inner"
+   ],
+   "gate_out_of_range": {},
+   "class": "usable"
+  },
+  "0.85": {
+   "eta": 0.85,
+   "a": {
+    "mass": 82.12624813695307,
+    "area_by_name": {
+     "Gelcoat": 0.005262477236607482,
+     "glass_triax": 0.014196579403710177,
+     "CarbonUD": 0.03581173884577279,
+     "glass_biax": 0.0011382263423758787,
+     "medium_density_foam": 0.016824955465330756
+    }
+   },
+   "a_notrunc": {
+    "mass": 82.12624813695307,
+    "area_by_name": {
+     "Gelcoat": 0.005262477236607482,
+     "glass_triax": 0.014196579403710177,
+     "CarbonUD": 0.03581173884577279,
+     "glass_biax": 0.0011382263423758787,
+     "medium_density_foam": 0.016824955465330756
+    }
+   },
+   "a_webfull": {
+    "mass": 82.63506027976536,
+    "area_by_name": {
+     "Gelcoat": 0.005262477236607482,
+     "glass_triax": 0.014196579403710177,
+     "CarbonUD": 0.03581173884577279,
+     "glass_biax": 0.0012699499608515362,
+     "medium_density_foam": 0.01877317333432705
+    }
+   },
+   "gates": {
+    "le_arc_error": 0.00012079100031719969,
+    "rthick_rel_error": 0.0001655526743296054,
+    "web_plane_error_mm": 0.26116510147727867
+   },
+   "n_webs": 2,
+   "layers_present": [
+    "UV_protection",
+    "Shell_skin",
+    "Spar_Cap_SS",
+    "Spar_Cap_PS",
+    "Shell_skin_inner"
+   ],
+   "gate_out_of_range": {},
+   "class": "usable"
+  },
+  "0.9": {
+   "eta": 0.9,
+   "a": {
+    "mass": 51.703990337483965,
+    "area_by_name": {
+     "Gelcoat": 0.00471971516871256,
+     "glass_triax": 0.008881329667873151,
+     "CarbonUD": 0.020452959042323828,
+     "glass_biax": 0.0008898512072465252,
+     "medium_density_foam": 0.015126470575051546
+    }
+   },
+   "a_notrunc": {
+    "mass": 51.703990337483965,
+    "area_by_name": {
+     "Gelcoat": 0.00471971516871256,
+     "glass_triax": 0.008881329667873151,
+     "CarbonUD": 0.020452959042323828,
+     "glass_biax": 0.0008898512072465252,
+     "medium_density_foam": 0.015126470575051546
+    }
+   },
+   "a_webfull": {
+    "mass": 51.99061287625138,
+    "area_by_name": {
+     "Gelcoat": 0.00471971516871256,
+     "glass_triax": 0.008881329667873151,
+     "CarbonUD": 0.020452959042323828,
+     "glass_biax": 0.00095888555556202,
+     "medium_density_foam": 0.016301054444554347
+    }
+   },
+   "gates": {
+    "le_arc_error": 8.89580714364957e-05,
+    "rthick_rel_error": 0.0001655526743296054,
+    "web_plane_error_mm": 0.15408728038540653
+   },
+   "n_webs": 2,
+   "layers_present": [
+    "UV_protection",
+    "Shell_skin",
+    "Spar_Cap_SS",
+    "Spar_Cap_PS",
+    "Shell_skin_inner"
+   ],
+   "gate_out_of_range": {},
+   "class": "usable"
+  },
+  "0.95": {
+   "eta": 0.95,
+   "a": {
+    "mass": 30.64047466104179,
+    "area_by_name": {
+     "Gelcoat": 0.004145554593071157,
+     "glass_triax": 0.007532543187465257,
+     "CarbonUD": 0.007835709319039229,
+     "glass_biax": 0.00030338601071561963,
+     "medium_density_foam": 0.005841897883847261
+    }
+   },
+   "a_notrunc": {
+    "mass": 30.64047466104179,
+    "area_by_name": {
+     "Gelcoat": 0.004145554593071157,
+     "glass_triax": 0.007532543187465257,
+     "CarbonUD": 0.007835709319039229,
+     "glass_biax": 0.00030338601071561963,
+     "medium_density_foam": 0.005841897883847261
+    }
+   },
+   "a_webfull": {
+    "mass": 30.706202322896363,
+    "area_by_name": {
+     "Gelcoat": 0.004145554593071157,
+     "glass_triax": 0.007532543187465257,
+     "CarbonUD": 0.007835709319039229,
+     "glass_biax": 0.0003183444065203571,
+     "medium_density_foam": 0.006124269991488625
+    }
+   },
+   "gates": {
+    "le_arc_error": 2.5597673650956665e-05,
+    "rthick_rel_error": 0.0001655526743296054,
+    "web_plane_error_mm": 0.49103378532927566
+   },
+   "n_webs": 2,
+   "layers_present": [
+    "UV_protection",
+    "Shell_skin",
+    "Spar_Cap_SS",
+    "Spar_Cap_PS",
+    "Shell_skin_inner"
+   ],
+   "gate_out_of_range": {},
+   "class": "usable"
+  },
+  "1": {
+   "eta": 1.0,
+   "a": {
+    "mass": 5.575236391708488,
+    "area_by_name": {
+     "Gelcoat": 0.0010294755149382814,
+     "glass_triax": 0.0018505836158298255,
+     "CarbonUD": 0.0005850015705326656
+    }
+   },
+   "a_notrunc": {
+    "mass": 5.650684561901193,
+    "area_by_name": {
+     "Gelcoat": 0.001040688678290189,
+     "glass_triax": 0.001882336148537608,
+     "CarbonUD": 0.0005850015705326656
+    }
+   },
+   "a_webfull": {
+    "mass": 5.575236391708488,
+    "area_by_name": {
+     "Gelcoat": 0.0010294755149382814,
+     "glass_triax": 0.0018505836158298255,
+     "CarbonUD": 0.0005850015705326656
+    }
+   },
+   "gates": {
+    "le_arc_error": 0.0002823181562159327,
+    "rthick_rel_error": 0.0001655526743296054,
+    "web_plane_error_mm": 350.002245216506
+   },
+   "n_webs": 2,
+   "layers_present": [
+    "UV_protection",
+    "Shell_skin",
+    "Spar_Cap_SS",
+    "Spar_Cap_PS",
+    "Shell_skin_inner"
+   ],
+   "gate_out_of_range": {
+    "web_plane_error_mm": "above max"
+   },
+   "class": "computed, outside the validated range"
+  }
+ },
+ "gate_range": {
+  "le_arc_error": [
+   1.4587897831597196e-05,
+   0.0006296609622227778
+  ],
+  "rthick_rel_error": [
+   1.873014839182119e-05,
+   0.002820089092370859
+  ],
+  "web_plane_error_mm": [
+   0.1533878244984188,
+   20.51533583781673
+  ]
+ },
+ "G3_max_rel_diff_vs_stored": {
+  "0.2": 0.0,
+  "0.25": 0.0,
+  "0.3": 0.0,
+  "0.35": 0.0,
+  "0.4": 0.0,
+  "0.45": 0.0,
+  "0.5": 0.0,
+  "0.55": 0.0,
+  "0.6": 0.0,
+  "0.65": 0.0,
+  "0.7": 0.0,
+  "0.75": 0.0,
+  "0.8": 0.0,
+  "0.85": 0.0
+ }
+}

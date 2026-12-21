@@ -1,0 +1,1 @@
+?? scripts/slurm/sonata_style0_t2_screen.sbatch

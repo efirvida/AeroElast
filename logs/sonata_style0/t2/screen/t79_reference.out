@@ -1,0 +1,28 @@
+geometry-gate range of the 14 stored stations (min, max): {'le_arc_error': ('1.46e-05', '0.00063'), 'rthick_rel_error': ('1.87e-05', '0.00282'), 'web_plane_error_mm': ('0.153', '20.5')}
+eta 0      computed, outside the validated range    mass a 3127.803 webs 2 gates {'le_arc_error': 6.65e-07, 'rthick_rel_error': 0.0, 'web_plane_error_mm': 350.0} {'le_arc_error': 'below min', 'rthick_rel_error': 'below min', 'web_plane_error_mm': 'above max'}
+eta 0.01   computed, outside the validated range    mass a 2967.354 webs 2 gates {'le_arc_error': 1.46e-05, 'rthick_rel_error': 5.93e-06, 'web_plane_error_mm': 350.0} {'rthick_rel_error': 'below min', 'web_plane_error_mm': 'above max'}
+eta 0.02   computed, outside the validated range    mass a 2806.281 webs 2 gates {'le_arc_error': 6.94e-07, 'rthick_rel_error': 1.19e-05, 'web_plane_error_mm': 350.0} {'le_arc_error': 'below min', 'rthick_rel_error': 'below min', 'web_plane_error_mm': 'above max'}
+eta 0.03   computed, outside the validated range    mass a 2646.621 webs 2 gates {'le_arc_error': 9.01e-05, 'rthick_rel_error': 0.00625, 'web_plane_error_mm': 362.0} {'rthick_rel_error': 'above max', 'web_plane_error_mm': 'above max'}
+eta 0.04   computed, outside the validated range    mass a 2467.869 webs 2 gates {'le_arc_error': 0.000367, 'rthick_rel_error': 0.000224, 'web_plane_error_mm': 364.0} {'web_plane_error_mm': 'above max'}
+eta 0.05   computed, outside the validated range    mass a 2289.827 webs 2 gates {'le_arc_error': 0.000704, 'rthick_rel_error': 0.00206, 'web_plane_error_mm': 377.0} {'le_arc_error': 'above max', 'web_plane_error_mm': 'above max'}
+eta 0.075  computed, outside the validated range    mass a 1846.814 webs 2 gates {'le_arc_error': 0.00175, 'rthick_rel_error': 0.00504, 'web_plane_error_mm': 394.0} {'le_arc_error': 'above max', 'rthick_rel_error': 'above max', 'web_plane_error_mm': 'above max'}
+eta 0.1    computed, outside the validated range    mass a 1633.486 webs 2 gates {'le_arc_error': 0.00197, 'rthick_rel_error': 0.0111, 'web_plane_error_mm': 73.9} {'le_arc_error': 'above max', 'rthick_rel_error': 'above max', 'web_plane_error_mm': 'above max'}
+eta 0.15   computed, outside the validated range    mass a 1024.781 webs 2 gates {'le_arc_error': 0.00058, 'rthick_rel_error': 0.00672, 'web_plane_error_mm': 25.4} {'rthick_rel_error': 'above max', 'web_plane_error_mm': 'above max'}
+eta 0.2    usable                                   mass a 654.863 webs 2 gates {'le_arc_error': 0.000205, 'rthick_rel_error': 0.00282, 'web_plane_error_mm': 8.27} {}
+eta 0.25   usable                                   mass a 519.561 webs 2 gates {'le_arc_error': 2.62e-05, 'rthick_rel_error': 0.000936, 'web_plane_error_mm': 7.19} {}
+eta 0.3    usable                                   mass a 479.831 webs 2 gates {'le_arc_error': 0.000433, 'rthick_rel_error': 0.00252, 'web_plane_error_mm': 20.5} {}
+eta 0.35   usable                                   mass a 462.895 webs 2 gates {'le_arc_error': 0.000235, 'rthick_rel_error': 0.00226, 'web_plane_error_mm': 1.42} {}
+eta 0.4    usable                                   mass a 444.601 webs 2 gates {'le_arc_error': 0.000206, 'rthick_rel_error': 0.000694, 'web_plane_error_mm': 13.2} {}
+eta 0.45   usable                                   mass a 421.074 webs 2 gates {'le_arc_error': 1.46e-05, 'rthick_rel_error': 2.29e-05, 'web_plane_error_mm': 0.964} {}
+eta 0.5    usable                                   mass a 397.209 webs 2 gates {'le_arc_error': 0.000603, 'rthick_rel_error': 0.000267, 'web_plane_error_mm': 8.38} {}
+eta 0.55   usable                                   mass a 369.327 webs 2 gates {'le_arc_error': 0.000123, 'rthick_rel_error': 1.87e-05, 'web_plane_error_mm': 2.94} {}
+eta 0.6    usable                                   mass a 321.405 webs 2 gates {'le_arc_error': 0.000591, 'rthick_rel_error': 3.5e-05, 'web_plane_error_mm': 2.69} {}
+eta 0.65   usable                                   mass a 267.965 webs 2 gates {'le_arc_error': 0.000155, 'rthick_rel_error': 0.00061, 'web_plane_error_mm': 1.03} {}
+eta 0.7    usable                                   mass a 227.825 webs 2 gates {'le_arc_error': 0.00063, 'rthick_rel_error': 0.000114, 'web_plane_error_mm': 1.46} {}
+eta 0.75   usable                                   mass a 181.660 webs 2 gates {'le_arc_error': 2.58e-05, 'rthick_rel_error': 0.000641, 'web_plane_error_mm': 0.256} {}
+eta 0.8    usable                                   mass a 127.777 webs 2 gates {'le_arc_error': 8.38e-05, 'rthick_rel_error': 0.000166, 'web_plane_error_mm': 0.153} {}
+eta 0.85   usable                                   mass a 82.126 webs 2 gates {'le_arc_error': 0.000121, 'rthick_rel_error': 0.000166, 'web_plane_error_mm': 0.261} {}
+eta 0.9    usable                                   mass a 51.704 webs 2 gates {'le_arc_error': 8.9e-05, 'rthick_rel_error': 0.000166, 'web_plane_error_mm': 0.154} {}
+eta 0.95   usable                                   mass a 30.640 webs 2 gates {'le_arc_error': 2.56e-05, 'rthick_rel_error': 0.000166, 'web_plane_error_mm': 0.491} {}
+eta 1      computed, outside the validated range    mass a 5.575 webs 2 gates {'le_arc_error': 0.000282, 'rthick_rel_error': 0.000166, 'web_plane_error_mm': 350.0} {'web_plane_error_mm': 'above max'}
+G-3: max relative difference to the stored T79 values over the stored stations: 0.0 at 14 stations

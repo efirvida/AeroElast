@@ -1,0 +1,118 @@
+{
+ "refL": 16.045751128517498,
+ "minLen": 0.04011,
+ "mesh": 400,
+ "deflection": 1.9254901354220997e-05,
+ "n_cells": 2416,
+ "layers": [
+  {
+   "id": 1,
+   "segment": 0,
+   "matid": 1,
+   "material": "Gelcoat",
+   "thickness": 0.001,
+   "S1": 0.0,
+   "S2": 1.0,
+   "n_cells_in_layer_list": 390,
+   "cells_area_in_layer_list": 0.00799576834935404,
+   "n_cells": 780,
+   "cells_area": 0.01598792676453589,
+   "cell_matids": [
+    1
+   ],
+   "region_area": 0.01598189117091664,
+   "L_a": 16.039446153834632,
+   "L_b": 16.045720787558743,
+   "closed": true
+  },
+  {
+   "id": 2,
+   "segment": 0,
+   "matid": 8,
+   "material": "glass_triax",
+   "thickness": 0.041977364947536885,
+   "S1": 0.0,
+   "S2": 1.0,
+   "n_cells_in_layer_list": 394,
+   "cells_area_in_layer_list": 0.3432372795464591,
+   "n_cells": 776,
+   "cells_area": 0.6677465972252548,
+   "cell_matids": [
+    8
+   ],
+   "region_area": 0.6677566294321018,
+   "L_a": 15.77569002503168,
+   "L_b": 16.039446153834632,
+   "closed": true
+  },
+  {
+   "id": 3,
+   "segment": 0,
+   "matid": 6,
+   "material": "CarbonUD",
+   "thickness": 0.003484062840478639,
+   "S1": 0.18410390428268525,
+   "S2": 0.23942327758380724,
+   "n_cells_in_layer_list": 21,
+   "cells_area_in_layer_list": 0.0014459275637975222,
+   "n_cells": 40,
+   "cells_area": 0.002753087292202583,
+   "cell_matids": [
+    6
+   ],
+   "region_area": 0.0030385107414332424,
+   "L_a": 0.8785171744456128,
+   "L_b": 0.8727011728903404,
+   "closed": false
+  },
+  {
+   "id": 4,
+   "segment": 0,
+   "matid": 6,
+   "material": "CarbonUD",
+   "thickness": 0.003484062840478639,
+   "S1": 0.6744559644800477,
+   "S2": 0.7298102990566472,
+   "n_cells_in_layer_list": 21,
+   "cells_area_in_layer_list": 0.0014468244891986948,
+   "n_cells": 40,
+   "cells_area": 0.002753278203175169,
+   "cell_matids": [
+    6
+   ],
+   "region_area": 0.0030402363749004735,
+   "L_a": 0.8789432273692637,
+   "L_b": 0.8732527183887508,
+   "closed": false
+  },
+  {
+   "id": 5,
+   "segment": 0,
+   "matid": 8,
+   "material": "glass_triax",
+   "thickness": 0.041977364947536885,
+   "S1": 0.0,
+   "S2": 1.0,
+   "n_cells_in_layer_list": 390,
+   "cells_area_in_layer_list": 0.3310235522626969,
+   "n_cells": 780,
+   "cells_area": 0.6565157134075937,
+   "cell_matids": [
+    8
+   ],
+   "region_area": 0.6567225033281581,
+   "L_a": 15.511513324256299,
+   "L_b": 15.787192602437084,
+   "closed": true
+  }
+ ],
+ "core_cells": {},
+ "total_area_by_material": {
+  "glass_triax": 1.324262310632849,
+  "CarbonUD": 0.005506365495377752,
+  "Gelcoat": 0.01598792676453589
+ },
+ "eta": 0.03,
+ "cutoff_style": 0,
+ "yaml_sha256": "af51499e4d4b35293f9c6bca7701a9af6df0b3884c532891b1cc133efd420978"
+}
