@@ -1,0 +1,23 @@
+present: ['T84_stored', 'a1', 'a2', 'a3', 'b', 'c', 'gate_a']  missing: []
+pair                              K            M
+T84_stored vs a1          9.472e-06    8.434e-07
+T84_stored vs a2          6.030e-05    8.277e-07
+T84_stored vs a3          4.779e-05    9.888e-07
+T84_stored vs b           6.030e-05    8.277e-07
+T84_stored vs c           2.056e-05    8.886e-07
+T84_stored vs gate_a      4.152e-05    9.623e-07
+a1 vs a2                  6.790e-05    1.671e-06
+a1 vs a3                  5.539e-05    6.932e-07
+a1 vs b                   6.790e-05    1.671e-06
+a1 vs c                   1.296e-05    4.532e-08
+a1 vs gate_a              4.912e-05    7.411e-07
+a2 vs a3                  1.251e-05    9.780e-07
+a2 vs b                   6.464e-14    0.000e+00
+a2 vs c                   8.087e-05    1.716e-06
+a2 vs gate_a              1.878e-05    9.301e-07
+a3 vs b                   1.251e-05    9.780e-07
+a3 vs c                   6.836e-05    7.384e-07
+a3 vs gate_a              6.274e-06    4.790e-08
+b vs c                    8.087e-05    1.716e-06
+b vs gate_a               1.878e-05    9.301e-07
+c vs gate_a               6.208e-05    7.863e-07

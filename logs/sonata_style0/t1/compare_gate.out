@@ -1,0 +1,12 @@
+gate G-a style 0: FAIL
+ table K {'max': 4.152020442116159e-05, 'eta': 0.1, 'bitwise_zero': False} M {'max': 9.623385796199218e-07, 'eta': 0.1, 'bitwise_zero': False} interp deck stations SONATA could not build and filled by linear interpolation of the neighbouring SONATA stations: [
+ files compared 27 K_max 4.152020442116159e-05 M_max 9.623385796199218e-07 only_new [] only_ref []
+ verdict {'table_eta_equal': True, 'table_interp_equal': True, 'table_K_ok': False, 'table_M_ok': False, 'files_K_ok': False, 'files_M_ok': False, 'style_recorded': True, 'failed_stations_as_expected': True, 'PASS': False}
+ discrimination vs other style: K {'max': 0.0925820221956391, 'eta': 0.4, 'bitwise_zero': False} M {'max': 0.06678226815836302, 'eta': 0.5, 'bitwise_zero': False} -> True
+exit 1
+gate G-b style 2: PASS
+ table K {'max': 4.3024800696909066e-14, 'eta': 0.1, 'bitwise_zero': False} M {'max': 0.0, 'eta': 0.0, 'bitwise_zero': True} interp deck stations SONATA could not build and filled by linear interpolation of the neighbouring SONATA stations: [0.55] vs deck stat
+ files compared 26 K_max 4.3024800696909066e-14 M_max 0.0 only_new [] only_ref []
+ verdict {'table_eta_equal': True, 'table_interp_equal': True, 'table_K_ok': True, 'table_M_ok': True, 'files_K_ok': True, 'files_M_ok': True, 'style_recorded': True, 'failed_stations_as_expected': True, 'PASS': True}
+ discrimination vs other style: K {'max': 0.08473690790700311, 'eta': 0.4, 'bitwise_zero': False} M {'max': 0.06260159186340099, 'eta': 0.5, 'bitwise_zero': False} -> True
+exit 0

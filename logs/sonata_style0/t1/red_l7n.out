@@ -1,0 +1,15 @@
+../venv/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tools/tests/test_l7n_sonata.py:21: in <module>
+    import l7n_sonata as S  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^
+tools/l7n_sonata.py:26: in <module>
+    from SONATA.classBlade import Blade  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ModuleNotFoundError: No module named 'SONATA'
+=========================== short test summary info ============================
+ERROR tools/tests/test_l7n_sonata.py
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+=============================== 1 error in 4.29s ===============================

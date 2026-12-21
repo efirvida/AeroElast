@@ -1,0 +1,41 @@
+### test_l7n_sonata
+      1 !!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+      1 ImportError while importing test module '/scratch/leahk/eduardo.donestevez/fem-shell/tools/tests/test_l7n_sonata.py'.
+      1 ERROR tools/tests/test_l7n_sonata.py
+      1 E   ModuleNotFoundError: No module named 'SONATA'
+      1 collected 0 items / 1 error
+      1 =============================== 1 error in 0.59s ===============================
+### test_l3xm_t9_sonata_cutoff_style
+      1 FAILED tools/tests/test_l3xm_t9_sonata_cutoff_style.py::test_status_json_and_stamps_record_the_style
+      1 FAILED tools/tests/test_l3xm_t9_sonata_cutoff_style.py::test_same_style_rerun_is_served_from_the_cache
+      1 FAILED tools/tests/test_l3xm_t9_sonata_cutoff_style.py::test_noadh_variant_passes_the_style_and_keeps_its_info
+      1 FAILED tools/tests/test_l3xm_t9_sonata_cutoff_style.py::test_invalid_style_is_refused_before_sonata_and_any_output[bad3]
+      1 FAILED tools/tests/test_l3xm_t9_sonata_cutoff_style.py::test_invalid_style_is_refused_before_sonata_and_any_output[bad2]
+      1 FAILED tools/tests/test_l3xm_t9_sonata_cutoff_style.py::test_invalid_style_is_refused_before_sonata_and_any_output[bad1]
+      1 FAILED tools/tests/test_l3xm_t9_sonata_cutoff_style.py::test_invalid_style_is_refused_before_sonata_and_any_output[bad0]
+      1 FAILED tools/tests/test_l3xm_t9_sonata_cutoff_style.py::test_explicit_option_2_reaches_blade[opt1]
+### test_l3_w1_sonata_cutoff_style
+      1 !!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+      1 ImportError while importing test module '/scratch/leahk/eduardo.donestevez/fem-shell/tools/tests/test_l3_w1_sonata_cutoff_style.py'.
+      1 ERROR tools/tests/test_l3_w1_sonata_cutoff_style.py
+      1 E   ModuleNotFoundError: No module named 'SONATA'
+      1 collected 0 items / 1 error
+      1 =============================== 1 error in 0.59s ===============================
+### test_l3_w2_sonata_cutoff_style
+      1 !!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+      1 ImportError while importing test module '/scratch/leahk/eduardo.donestevez/fem-shell/tools/tests/test_l3_w2_sonata_cutoff_style.py'.
+      1 ERROR tools/tests/test_l3_w2_sonata_cutoff_style.py
+      1 E   ModuleNotFoundError: No module named 'SONATA'
+      1 collected 0 items / 1 error
+      1 =============================== 1 error in 0.56s ===============================
+### test_sonata_style0_callers
+      1 FAILED tools/tests/test_sonata_style0_callers.py::test_every_blade_call_passes_cutoff_style[l7n_sonata.py]
+      1 FAILED tools/tests/test_sonata_style0_callers.py::test_every_blade_call_passes_cutoff_style[l3xm_t9_sonata.py]
+      1 FAILED tools/tests/test_sonata_style0_callers.py::test_every_blade_call_passes_cutoff_style[l3_w2_sonata_cap.py]
+      1 FAILED tools/tests/test_sonata_style0_callers.py::test_every_blade_call_passes_cutoff_style[l3_w1_sonata_variants.py]
+      1 FAILED tools/tests/test_sonata_style0_callers.py::test_every_blade_call_passes_cutoff_style[l3_w1_sonata_export.py]
+      1 FAILED tools/tests/test_sonata_style0_callers.py::test_docstring_documents_the_option[l7n_sonata.py]
+      1 FAILED tools/tests/test_sonata_style0_callers.py::test_docstring_documents_the_option[l3xm_t9_sonata.py]
+      1 FAILED tools/tests/test_sonata_style0_callers.py::test_docstring_documents_the_option[l3_w2_sonata_cap.py]
+### test_sonata_style0_fakes
+      1 ============================== 1 passed in 0.30s ===============================

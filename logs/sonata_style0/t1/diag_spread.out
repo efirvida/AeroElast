@@ -1,0 +1,9 @@
+spread (max-min)/mean of the diagonal over the 7 style-0 files at eta 0.1:
+  GA_x     1.32e-05
+  GA_y     4.06e-04
+  EA       3.92e-06
+  EI_edge  5.08e-09
+  EI_flap  6.09e-06
+  GJ       2.31e-04
+  M11      2.41e-06
+style 0 / style 2 at eta 0.100 (step2_report vs_old): {'EA': 0.017832, 'EI_edge': 0.002932, 'EI_flap': 0.025767, 'GJ': -0.002191}

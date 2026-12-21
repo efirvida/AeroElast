@@ -18,7 +18,7 @@ sys.path.insert(0, str(TOOLS))
 import l3xm_t9_sonata as S  # noqa: E402
 
 NAME = "blade"
-KEY = S.cache_key("a" * 64, 400, "base")
+KEY = S.cache_key("a" * 64, 400, "base", 0)
 
 
 def _writer(calls):
@@ -44,8 +44,8 @@ def test_import_needs_no_sonata_and_no_side_effect():
 
 
 def test_cache_key_fields():
-    assert KEY == {"yaml_sha256": "a" * 64, "mesh_resolution": 400, "variant": "base"}
-    assert S.cache_key("x", "400", "noadh")["mesh_resolution"] == 400
+    assert KEY == {"yaml_sha256": "a" * 64, "mesh_resolution": 400, "variant": "base", "cutoff_style": 0}
+    assert S.cache_key("x", "400", "noadh", 0)["mesh_resolution"] == 400
 
 
 def test_first_run_computes_and_stamps(tmp_path):
@@ -64,9 +64,9 @@ def test_same_key_is_cached(tmp_path):
 
 
 @pytest.mark.parametrize("other, field", [
-    (S.cache_key("b" * 64, 400, "base"), "yaml_sha256"),
-    (S.cache_key("a" * 64, 200, "base"), "mesh_resolution"),
-    (S.cache_key("a" * 64, 400, "noadh"), "variant"),
+    (S.cache_key("b" * 64, 400, "base", 0), "yaml_sha256"),
+    (S.cache_key("a" * 64, 200, "base", 0), "mesh_resolution"),
+    (S.cache_key("a" * 64, 400, "noadh", 0), "variant"),
 ])
 def test_any_key_mismatch_recomputes(tmp_path, other, field):
     _run(tmp_path, KEY)
@@ -107,7 +107,7 @@ def test_stamp_without_dat_recomputes(tmp_path):
 def test_failed_recompute_leaves_no_stale_result(tmp_path):
     """A station recomputed under a new key that then fails must not leave the old .dat or stamp for a reader to pick up; the others go on."""
     _run(tmp_path, KEY)
-    other = S.cache_key("b" * 64, 400, "base")
+    other = S.cache_key("b" * 64, 400, "base", 0)
 
     def compute(eta, d):
         if eta == 0.1:

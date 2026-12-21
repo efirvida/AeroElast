@@ -6,7 +6,13 @@ the cell counts and the materials seen is written.  Same settings as SONATA's ``
 BeamDyn transform + twist rotation of ``SONATA.utl.beam_struct_eval``).  Runs in the ``sonata`` conda env (no ``aeroelast`` import).
 
     export E=$SCRATCH/conda-envs/sonata; export PATH=$E/bin:$PATH PKG_CONFIG_PATH=$E/lib/pkgconfig
-    python tools/l3xm_t9_sonata.py <yaml> <out_dir> <eta,eta,...> [mesh_resolution] [variant]
+    python tools/l3xm_t9_sonata.py <yaml> <out_dir> <eta,eta,...> [mesh_resolution] [variant] [--cutoff-style N]
+
+``--cutoff-style N`` (``cutoff_style`` of SONATA's ``Blade(...)``: 0 step, 1 linear, 2 round, 3 Bezier; ``SONATA/cbm/topo/cutoff.py``) is ALWAYS passed to SONATA, never left to its own default.
+Without the option the adopted value 0 is passed (odd/tasks/sonata-style0-adoption.md T1); ``--cutoff-style 2`` is the control (SONATA's former default, the style of the stored sets
+``logs/l3xm/*/sonata*``).  It is printed in the run header, part of the station cache key and stored in ``status.json`` and in every ``cache_stamp.json``.  The run is REFUSED, before SONATA is
+loaded or anything is written, when ``<out_dir>`` already holds a ``status.json`` or a station not recorded with the requested style; the stored sets predate the record (``unrecorded``, style 2 by
+default), so they are never overwritten by either style: give a new ``<out_dir>``.  Option parsing and guards: ``tools/l7n_sonata.py``.
 
 ``variant`` = ``base``: SONATA as it meshes the yaml (its own TE adhesive, when the yaml defines an ``adhesive`` material);
 ``noadh``: the yaml as WRITTEN, the adhesive cells deleted after meshing (``tools/l3_w1_sonata_variants.py`` procedure: cell deletion
@@ -16,7 +22,8 @@ only, no ply data touched) and ANBA4 runs on the edited mesh through the same ``
 Station cache (L12 advisory R3-sonata-stale-cache): a station is skipped only when its ``<name>_BeamDyn_Blade.dat`` exists AND the stamp file
 ``cache_stamp.json`` next to it records the same yaml sha256, mesh resolution and variant as this run (``cache_key`` / ``cache_status``).  A
 ``.dat`` without a stamp (written before the stamp existed) or with a different key is moved aside to ``<dat>.stale`` and the station is
-recomputed; a recompute that fails therefore leaves no ``.dat`` for the readers (``tools/l3xm_t2_run.sonata_tables``) to pick up.
+recomputed; a recompute that fails therefore leaves no ``.dat`` for the readers (``tools/l3xm_t2_run.sonata_tables``) to pick up.  (``main`` never gets there for a product of another style
+or an unrecorded one: ``check_output_dir`` refuses first, so nothing stored is moved aside.)
 Importing this module needs neither SONATA nor windIO (they are imported in ``main``).
 """
 import hashlib
@@ -26,12 +33,13 @@ import sys
 import time
 import traceback
 
-STAMP = "cache_stamp.json"
+from l7n_sonata import STAMP, check_output_dir, split_cutoff_style
+from l7n_sonata import parse_cutoff_style as _parse_style
 
 
-def cache_key(yaml_sha256, mesh_resolution, variant):
-    """What a station result depends on besides the station itself: the yaml bytes, the mesh resolution and the variant."""
-    return {"yaml_sha256": str(yaml_sha256), "mesh_resolution": int(mesh_resolution), "variant": str(variant)}
+def cache_key(yaml_sha256, mesh_resolution, variant, cutoff_style):
+    """What a station result depends on besides the station itself: the yaml bytes, the mesh resolution, the variant and the SONATA ``cutoff_style`` (required: no silent default)."""
+    return {"yaml_sha256": str(yaml_sha256), "mesh_resolution": int(mesh_resolution), "variant": str(variant), "cutoff_style": _parse_style(cutoff_style)}
 
 
 def cache_status(station_dir, name, key):
@@ -95,10 +103,8 @@ def run_stations(etas, out_dir, name, key, compute):
     return status, seconds, info, why
 
 
-def main(argv=None):
-    argv = sys.argv[1:] if argv is None else list(argv)
-    if len(argv) < 3:
-        raise SystemExit(__doc__)
+def load_sonata():
+    """``(Blade, beam_struct_eval, numpy)`` of the ``sonata`` env; the only place SONATA and windIO are imported (the test boundary)."""
     import matplotlib
 
     matplotlib.use("Agg")
@@ -114,21 +120,30 @@ def main(argv=None):
     from SONATA.classBlade import Blade
     from SONATA.utl.beam_struct_eval import beam_struct_eval
 
+    return Blade, beam_struct_eval, np
+
+
+def main(argv=None):
+    argv, style = split_cutoff_style(sys.argv[1:] if argv is None else argv)
+    if len(argv) < 3:
+        raise SystemExit(__doc__)
     yaml_path, out_dir = os.path.abspath(argv[0]), os.path.abspath(argv[1])
     name = os.path.basename(yaml_path).rsplit(".", 1)[0]
     etas = [float(s) for s in argv[2].split(",")]
     res = int(argv[3]) if len(argv) > 3 else 400
     variant = argv[4] if len(argv) > 4 else "base"
+    check_output_dir(out_dir, style)
+    Blade, beam_struct_eval, np = load_sonata()
     os.makedirs(out_dir, exist_ok=True)
     with open(yaml_path, "rb") as fh:
         sha = hashlib.sha256(fh.read()).hexdigest()
-    print("yaml", yaml_path, "sha256", sha[:12], "mesh", res, "variant", variant, flush=True)
+    print("yaml", yaml_path, "sha256", sha[:12], "mesh", res, "variant", variant, "cutoff_style", style, flush=True)
     mu = np.array([1e-3] * 6)  # BeamDyn damping line only (irrelevant here, the harness uses its own damping)
 
     def compute(eta, d):
         flags = {"flag_wt_ontology": True, "flag_ref_axes_wt": True, "attribute_str": "MatID", "flag_plotDisplacement": False, "flag_plotTheta11": False,
                  "flag_wf": False, "flag_lft": False, "flag_topo": True, "mesh_resolution": res, "flag_recovery": False, "c2_axis": False}
-        job = Blade(name=name, filename=yaml_path, flags=flags, stations=[eta])
+        job = Blade(name=name, filename=yaml_path, flags=flags, stations=[eta], cutoff_style=style)
         job.blade_gen_section(topo_flag=True, mesh_flag=True, **({"split_quads": True} if variant != "base" else {}))
         extra = None
         if variant == "noadh":
@@ -144,9 +159,9 @@ def main(argv=None):
         beam_struct_eval(name, fd, {"Forces": [1.0, 1.0, 1.0], "Moments": [1.0, 1.0, 1.0]}, [eta], job, d, name, mu)
         return extra
 
-    status, seconds, info, why = run_stations(etas, out_dir, name, cache_key(sha, res, variant), compute)
+    status, seconds, info, why = run_stations(etas, out_dir, name, cache_key(sha, res, variant, style), compute)
     with open(os.path.join(out_dir, "status.json"), "w") as fh:
-        json.dump({"yaml": yaml_path, "sha256": sha, "mesh_resolution": res, "variant": variant, "status": status, "seconds": seconds, "info": info,
+        json.dump({"yaml": yaml_path, "sha256": sha, "mesh_resolution": res, "variant": variant, "cutoff_style": style, "status": status, "seconds": seconds, "info": info,
                    "recomputed_because": why, "name": name}, fh, indent=1)
     print("done", flush=True)
 

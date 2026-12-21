@@ -1,0 +1,6 @@
+tools/tests/test_l5tw_t82_disc.py ...................................... [ 99%]
+..                                                                       [100%]
+
+=========================== short test summary info ============================
+SKIPPED [1] tools/tests/test_l3xm_blade.py:414: /scratch/leahk/eduardo.donestevez/ofruns/OpenFAST/IEA-15-240-RWT/IEA-15-240-RWT_BeamDyn.dat not available
+======================= 412 passed, 1 skipped in 39.66s ========================

@@ -1,0 +1,29 @@
+slurmstepd: error: Unable to create TMPDIR [/tmp/gpptw5r5/gaYB0MEl]: No such file or directory
+slurmstepd: error: Setting TMPDIR to /tmp
+job 11794513 start 2026-12-20T21:37:31-03:00 TMPDIR=/scratch/leahk/eduardo.donestevez/tmp/sonata_style0_t1/diag-11794513
+== a1
+yaml /scratch/leahk/eduardo.donestevez/fem-shell/tests/IEA15MW/reference/upstream/IEA-15-240-RWT.yaml sha256 af51499e4d4b mesh 400 variant base cutoff_style 0
+eta 0.100000: ok 13s
+done
+a1 exit 0 2026-12-20T21:37:50-03:00
+== a2
+yaml /scratch/leahk/eduardo.donestevez/fem-shell/tests/IEA15MW/reference/upstream/IEA-15-240-RWT.yaml sha256 af51499e4d4b mesh 400 variant base cutoff_style 0
+eta 0.100000: ok 13s
+done
+a2 exit 0 2026-12-20T21:38:08-03:00
+== a3
+yaml /scratch/leahk/eduardo.donestevez/fem-shell/tests/IEA15MW/reference/upstream/IEA-15-240-RWT.yaml sha256 af51499e4d4b mesh 400 variant base cutoff_style 0
+eta 0.100000: ok 13s
+done
+a3 exit 0 2026-12-20T21:38:27-03:00
+== b
+eta 0.100000: ok 16s
+done
+b exit 0 2026-12-20T21:38:45-03:00
+== c (cwd = repo root)
+yaml /scratch/leahk/eduardo.donestevez/fem-shell/tests/IEA15MW/reference/upstream/IEA-15-240-RWT.yaml sha256 af51499e4d4b mesh 400 variant base cutoff_style 0
+eta 0.100000: ok 13s
+done
+c exit 0 2026-12-20T21:39:03-03:00
+moved anbax_BAR00.txt into /scratch/leahk/eduardo.donestevez/fem-shell/logs/sonata_style0/t1/diag
+end 2026-12-20T21:39:03-03:00

@@ -1,0 +1,16 @@
+tools/tests/test_l5tw_t84_cap.py ................                        [ 58%]
+tools/tests/test_l5tw_t84_of.py .....                                    [ 60%]
+tools/tests/test_l5tw_t3_blade.py ......                                 [ 62%]
+tools/tests/test_l5tw_t14_core.py ....................                   [ 68%]
+tools/tests/test_l5tw_t14_run.py ..                                      [ 68%]
+tools/tests/test_l5tw_t2_gate.py .............                           [ 73%]
+tools/tests/test_l5tw_t75_core.py ..................................     [ 83%]
+tools/tests/test_l5tw_t79_eb.py ...........                              [ 87%]
+tools/tests/test_l5tw_t82_disc.py ...................................... [ 99%]
+..                                                                       [100%]
+
+======================= 315 passed, 1 skipped in 39.03s ========================
+
+real	0m40.748s
+user	9m57.349s
+sys	0m6.266s

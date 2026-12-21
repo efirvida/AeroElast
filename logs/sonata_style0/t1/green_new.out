@@ -1,0 +1,16 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.9, pytest-9.0.3, pluggy-1.6.0
+rootdir: /scratch/leahk/eduardo.donestevez/fem-shell
+configfile: pyproject.toml
+plugins: anyio-4.13.0
+collected 97 items
+
+tools/tests/test_l7n_sonata.py ...........................               [ 27%]
+tools/tests/test_l3xm_t9_sonata_cutoff_style.py ................         [ 44%]
+tools/tests/test_l3_w1_sonata_cutoff_style.py .......................... [ 71%]
+..                                                                       [ 73%]
+tools/tests/test_l3_w2_sonata_cutoff_style.py ...............            [ 88%]
+tools/tests/test_sonata_style0_callers.py ..........                     [ 98%]
+tools/tests/test_sonata_style0_fakes.py .                                [100%]
+
+============================== 97 passed in 3.54s ==============================

@@ -1,0 +1,12 @@
+collected 40 items
+
+tools/tests/test_l3xm_t9_sonata.py .............                         [ 32%]
+tools/tests/test_l5tw_t84_sonata.py ...                                  [ 40%]
+tools/tests/test_l5tw_t84_gate.py ..........                             [ 65%]
+tools/tests/test_l3xm_t2_run.py ..............                           [100%]
+
+============================== 40 passed in 3.73s ==============================
+
+real	0m10.629s
+user	0m11.203s
+sys	0m0.835s
