@@ -1,0 +1,12 @@
+FAILED tools/tests/test_sonata_style0_t6.py::test_compare_result_is_exact_outside_the_provenance_keys
+FAILED tools/tests/test_sonata_style0_t6.py::test_compare_result_refuses_other_strings_shapes_and_keys
+FAILED tools/tests/test_sonata_style0_t6.py::test_patched_t13_sets_and_restores_the_driver_dictionaries_even_on_error
+FAILED tools/tests/test_sonata_style0_t6.py::test_copy_shell_inputs_copies_the_two_stored_files_and_never_overwrites
+FAILED tools/tests/test_sonata_style0_t6.py::test_style2_control_reproduces_the_stored_chain_exactly[iea15]
+FAILED tools/tests/test_sonata_style0_t6.py::test_style2_control_reproduces_the_stored_chain_exactly[iea22]
+FAILED tools/tests/test_sonata_style0_t6.py::test_style2_control_reproduces_the_stored_chain_exactly[iea34]
+FAILED tools/tests/test_sonata_style0_t6.py::test_run_t13_style0_is_refused_without_a_passing_control_for_the_blade
+FAILED tools/tests/test_sonata_style0_t6.py::test_gate_style0_inputs_accepts_the_t6_roots_and_refuses_a_style2_station_or_a_changed_blade
+FAILED tools/tests/test_sonata_style0_t6.py::test_chain_gates_g_s_and_g_c3 - ...
+FAILED tools/tests/test_sonata_style0_t6.py::test_chain_rows_give_the_three_factors_in_percent
+======================== 11 failed, 46 passed in 5.63s =========================

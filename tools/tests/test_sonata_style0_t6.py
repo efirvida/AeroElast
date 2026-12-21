@@ -339,3 +339,101 @@ def test_areas_command_records_style_sha_reader_and_failures_without_retrying(tm
     assert built == [(2, 0.5), (2, 0.6)]  # style passed explicitly, each station built once
     with pytest.raises(FileExistsError):
         T6.main(["areas", str(yaml_path), str(out), "2", "0.5", "400"])
+
+
+# ------------------------------------------------------------------------------------------------------------
+# T13 chain wrapper (README_t13.md): run-time setting of the driver's SONATA_BLADES / BD_RESULTS, the style-2 control, the style-0 gates
+# ------------------------------------------------------------------------------------------------------------
+def _stored_t13(blade):
+    return json.loads((REPO / f"logs/l3xm/{blade}/N20/ei_sonata/result.json").read_text())
+
+
+def test_compare_result_is_exact_outside_the_provenance_keys():
+    a = {"z": [1.0, 2.0], "eb": {"LC2": {"chain": {"adh": {"ei_side": 0.9453318439705158}}}}, "mesh": "m", "jobid": None, "elapsed_s": 1.0, "shell_source": "x", "fe_source": "p", "bd_source": "q"}
+    b = json.loads(json.dumps(a))
+    b.update({"jobid": 5, "elapsed_s": 9.0, "shell_source": "y", "fe_source": "r", "bd_source": "s"})
+    r = T6.compare_result(b, a)
+    assert r["ok"] and r["max_rel"] == 0.0 and r["differences"] == []
+    b["eb"]["LC2"]["chain"]["adh"]["ei_side"] *= 1 + 1e-9
+    r = T6.compare_result(b, a)
+    assert not r["ok"] and r["differences"] == ["eb.LC2.chain.adh.ei_side"] and r["max_rel"] == pytest.approx(1e-9, rel=1e-3)
+
+
+def test_compare_result_refuses_other_strings_shapes_and_keys():
+    a = {"mesh": "m", "z": [1.0, 2.0], "k": 1.0}
+    for b in ({"mesh": "n", "z": [1.0, 2.0], "k": 1.0}, {"mesh": "m", "z": [1.0], "k": 1.0}, {"mesh": "m", "z": [1.0, 2.0]}, {"mesh": "m", "z": [1.0, 2.0], "k": 1.0, "extra": 1}):
+        assert not T6.compare_result(b, a)["ok"], b
+
+
+def test_patched_t13_sets_and_restores_the_driver_dictionaries_even_on_error():
+    class Mod:
+        SONATA_BLADES = {"iea22": {"adh": "old_a", "noadh": "old_w"}, "iea34": {"adh": "x", "noadh": "y"}}
+        BD_RESULTS = {"iea22": "old.json", "iea34": "z.json"}
+
+    before = (json.dumps(Mod.SONATA_BLADES, sort_keys=True), dict(Mod.BD_RESULTS))
+    with T6.patched_t13(Mod, "iea22", {"adh": "/new/a", "noadh": "/new/w"}, "/new/r.json"):
+        assert Mod.SONATA_BLADES["iea22"] == {"adh": "/new/a", "noadh": "/new/w"} and Mod.BD_RESULTS["iea22"] == "/new/r.json"
+        assert Mod.SONATA_BLADES["iea34"] == {"adh": "x", "noadh": "y"} and Mod.BD_RESULTS["iea34"] == "z.json"
+    assert (json.dumps(Mod.SONATA_BLADES, sort_keys=True), Mod.BD_RESULTS) == before
+    with pytest.raises(RuntimeError), T6.patched_t13(Mod, "iea22", {"adh": "/n", "noadh": "/n"}, "/n.json"):
+        raise RuntimeError("boom")
+    assert (json.dumps(Mod.SONATA_BLADES, sort_keys=True), Mod.BD_RESULTS) == before
+
+
+def test_copy_shell_inputs_copies_the_two_stored_files_and_never_overwrites(tmp_path):
+    rec = T6.copy_shell_inputs("iea22", tmp_path)
+    for name in ("ei_sonata", "s2_shell"):
+        src = REPO / f"logs/l3xm/iea22/N20/{name}/result.json"
+        dst = tmp_path / f"iea22/N20/{name}/result.json"
+        assert dst.read_bytes() == src.read_bytes() and rec[name]["sha256"] == T6.S2._sha256(src)
+    with pytest.raises(FileExistsError):
+        T6.copy_shell_inputs("iea22", tmp_path)
+
+
+@pytest.mark.parametrize("blade", ["iea15", "iea22", "iea34"])
+def test_style2_control_reproduces_the_stored_chain_exactly(blade, tmp_path):
+    out = T6.run_t13(blade, tmp_path, style=2)
+    res = json.loads((tmp_path / f"{blade}/N20/ei_sonata/result.json").read_text())
+    cmp = T6.compare_result(res, _stored_t13(blade))
+    assert cmp["ok"], cmp
+    assert out["control"]["ok"] and out["control"]["max_rel"] <= T6.T13_TOL
+
+
+def test_run_t13_style0_is_refused_without_a_passing_control_for_the_blade(tmp_path):
+    with pytest.raises(SystemExit, match="control"):
+        T6.run_t13("iea22", tmp_path / "out", style=0, control_file=tmp_path / "missing.json")
+
+
+def test_gate_style0_inputs_accepts_the_t6_roots_and_refuses_a_style2_station_or_a_changed_blade(tmp_path):
+    root = REPO / "logs/sonata_style0/t6/bd/s0"
+    if not (root / "iea15/N20/bd_prep/provenance.json").exists():
+        pytest.skip("style-0 BeamDyn roots not present")
+    assert T6.gate_style0_inputs("iea15", root)["ok"]
+    bad = tmp_path / "s0/iea15/N20"
+    (bad / "bd_prep").mkdir(parents=True)
+    (bad / "report_bd").mkdir()
+    prov = json.loads((root / "iea15/N20/bd_prep/provenance.json").read_text())
+    prov["variants"]["adh"]["station_source"]["0.200000"] = "logs/l3v2/p7n71/sonata/eta_0.200000/IEA-15-240-RWT_BeamDyn_Blade.dat"
+    (bad / "bd_prep/provenance.json").write_text(json.dumps(prov))
+    r = T6.gate_style0_inputs("iea15", tmp_path / "s0", check_stations=False)
+    assert not r["ok"] and any("style-2" in p or "outside" in p for p in r["problems"])
+
+
+def test_chain_gates_g_s_and_g_c3():
+    st = _stored_t13("iea22")
+    assert T6.gate_g_s(st, st)["ok"]
+    other = json.loads(json.dumps(st))
+    other["eb"]["LC2"]["chain"]["adh"]["shell_only_excess"] *= 1 + 1e-6
+    assert not T6.gate_g_s(other, st)["ok"]
+    c3 = {"rows": {"style 0 (this unit)": [{"quantity": "LC2", "pct": {"adh": 100.0 * (st["eb"]["LC2"]["chain"]["adh"]["measured"] - 1.0), "noadh": 100.0 * (st["eb"]["LC2"]["chain"]["noadh"]["measured"] - 1.0)}},
+                                           {"quantity": "LC3", "pct": {"adh": 100.0 * (st["eb"]["LC3"]["chain"]["adh"]["measured"] - 1.0), "noadh": 100.0 * (st["eb"]["LC3"]["chain"]["noadh"]["measured"] - 1.0)}}]}}
+    assert T6.gate_g_c3(st, c3)["ok"]
+    c3["rows"]["style 0 (this unit)"][0]["pct"]["adh"] += 0.01
+    assert not T6.gate_g_c3(st, c3)["ok"]
+
+
+def test_chain_rows_give_the_three_factors_in_percent():
+    rows = T6.chain_rows(_stored_t13("iea15"))
+    r = next(x for x in rows if x["lc"] == "LC2" and x["variant"] == "adh")
+    assert (round(r["shell_only_excess_pct"], 2), round(r["ei_side_pct"], 2), round(r["beam_model_residual_pct"], 2)) == (10.15, -5.47, -3.81)
+    assert round(r["product_pct"], 2) == 0.16

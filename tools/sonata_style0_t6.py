@@ -19,11 +19,14 @@ LC1 and LC4 are sign-reported.  The band is ``C3_BAND`` and is never an argument
 from __future__ import annotations
 
 import argparse
+import contextlib
 import hashlib
 import importlib.util
 import json
 import math
 import os
+import re
+import shutil
 import sys
 from pathlib import Path
 
@@ -42,6 +45,10 @@ PASS_TOL, CLOSE_TOL = 1e-6, 1e-3  # control classes (T5 README section 4): PASS 
 CAP_ETAS = (0.25, 0.40, 0.50, 0.60, 0.80)  # the five stations of T84's area measurement
 CAP_TOL = 0.02  # a layer is "the cap" when its thickness is within 2 % of the yaml cap thickness at the station
 MESH = 400
+T13_TOL = 1e-12  # README_t13.md section 3: the stored T13 chain is deterministic, so the control is exact
+T13_IGNORE = ("jobid", "elapsed_s", "shell_source", "fe_source", "bd_source")  # where / when the stored run read its inputs
+T13_LCS = ("LC2", "LC3")
+S0_ROOT = T6 / "bd/s0"
 N03_ETAS = {"iea22": (0.2068965517241379, 0.5172413793103449, 0.896551724137931), "iea34": (0.25, 0.5, 0.8)}  # as in the stored etas files (full precision)
 SONATA_STORED = {"iea15": ("logs/l3v2/p7n71/sonata", "logs/l3v2/p7n71/sonata_extra"), "iea22": ("logs/l3xm/iea22/sonata/base",), "iea34": ("logs/l3xm/iea34/sonata/base",)}
 
@@ -400,11 +407,16 @@ def cmd_deficit(a) -> int:
     return 0
 
 
+def gate_style0(blade: str) -> dict:
+    """The read-back of the style-0 station directories of both variants (style 0, mesh 400, variant, yaml sha256, every station ok or listed failed)."""
+    cfg = BLADES[blade]
+    sha = S2._sha256(REPO / cfg["yaml"])
+    return {v: [readback(REPO / d, style=0, variant="base" if v == "adh" else "noadh", mesh=MESH, yaml_sha=sha, etas=etas_of(blade, v), dat=cfg["dat"], allow_failed=True) for d in cfg["s0"][v]] for v in ("adh", "noadh")}
+
+
 def cmd_gates(a) -> int:
     """The read-back of the style-0 station directories a BeamDyn job reads (the stored style-2 sets predate the stamp: their identity is the byte comparison of the prepared blade files, ``c3``)."""
-    cfg = BLADES[a.blade]
-    sha = S2._sha256(REPO / cfg["yaml"])
-    res = {v: [readback(REPO / d, style=0, variant="base" if v == "adh" else "noadh", mesh=MESH, yaml_sha=sha, etas=etas_of(a.blade, v), dat=cfg["dat"], allow_failed=True) for d in cfg["s0"][v]] for v in ("adh", "noadh")}
+    res = gate_style0(a.blade)
     print(json.dumps(res, indent=1))
     S2._write(Path(a.out), json.dumps(res, indent=1) + "\n", new=True)
     return 0 if all(r["ok"] for v in res.values() for r in v) else 1
@@ -441,6 +453,165 @@ def cmd_c3(a) -> int:
     return 0 if all(c["class"] != "FAIL" for c in ctrl.values()) else 1
 
 
+# ------------------------------------------------------------------------------------------------------------
+# T13 chain at style 0 (README_t13.md): the unmodified driver ``tools/l3xm_t13_ei_sonata.py`` called with its two dictionaries set at run time
+# ------------------------------------------------------------------------------------------------------------
+def compare_result(new, ref, ignore=T13_IGNORE, tol: float = T13_TOL) -> dict:
+    """Exact comparison of two T13 ``result.json`` documents: same keys, shapes and strings, every number equal to relative ``tol``; the ``ignore`` keys of the top level (provenance) are skipped."""
+    diffs, worst = [], [0.0]
+
+    def walk(a, b, path):
+        if isinstance(b, dict):
+            if not isinstance(a, dict) or set(a) != set(b):
+                diffs.append(path or "<root>")
+                return
+            for k in b:
+                if not (path == "" and k in ignore):
+                    walk(a[k], b[k], f"{path}.{k}" if path else k)
+        elif isinstance(b, list):
+            if not isinstance(a, list) or len(a) != len(b):
+                diffs.append(path)
+                return
+            for i, (x, y) in enumerate(zip(a, b, strict=True)):
+                walk(x, y, f"{path}[{i}]")
+        elif isinstance(b, bool) or b is None or isinstance(b, str) or isinstance(a, (str, bool)) or a is None:
+            if a != b:
+                diffs.append(path)
+        else:
+            r = abs(a - b) / abs(b) if b != 0 else abs(a - b)
+            worst[0] = max(worst[0], r) if r == r else float("inf")
+            if not r <= tol:
+                diffs.append(path)
+
+    walk(new, ref, "")
+    return {"ok": not diffs, "max_rel": worst[0], "differences": diffs}
+
+
+@contextlib.contextmanager
+def patched_t13(mod, blade: str, sonata_blades: dict, bd_results: str):
+    """Set ``mod.SONATA_BLADES[blade]`` and ``mod.BD_RESULTS[blade]`` for the duration of the block and restore the original objects afterwards (also on error)."""
+    keep = (mod.SONATA_BLADES, mod.BD_RESULTS)
+    mod.SONATA_BLADES = {**keep[0], blade: dict(sonata_blades)}
+    mod.BD_RESULTS = {**keep[1], blade: bd_results}
+    try:
+        yield
+    finally:
+        mod.SONATA_BLADES, mod.BD_RESULTS = keep
+
+
+def copy_shell_inputs(blade: str, out_root) -> dict:
+    """COPY the two stored, style-independent shell files the driver reads in ``--reuse-shell`` mode into ``out_root/<blade>/N20/`` (new files only) and record their sha256."""
+    rec = {}
+    for name in ("ei_sonata", "s2_shell"):
+        src = L3XM / blade / "N20" / name / "result.json"
+        dst = Path(out_root) / blade / "N20" / name / "result.json"
+        S2._new(dst)
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(src, dst)
+        rec[name] = {"src": str(src.relative_to(REPO)), "sha256": S2._sha256(src)}
+    return rec
+
+
+def gate_style0_inputs(blade: str, root=S0_ROOT, check_stations: bool = True) -> dict:
+    """README_t13 section 2 gates (a)-(c): read-back of the style-0 station directories; every ``station_source`` of the prepared tables lies under the declared style-0 directories; the blade files are the ones
+    recorded (sha256 in ``provenance.json`` and in the modal result of ``report_bd/results.json``)."""
+    base, cfg, problems = Path(root) / blade / "N20", BLADES[blade], []
+    if check_stations:
+        for v, recs in gate_style0(blade).items():
+            problems += [f"{v}: {p}" for r in recs for p in r["problems"]]
+    prov = _json(base / "bd_prep/provenance.json")
+    rep = _json(base / "report_bd/results.json") if (base / "report_bd/results.json").exists() else None
+    for v in ("adh", "noadh"):
+        allowed = tuple(d.rstrip("/") + "/" for d in cfg["s0"][v])
+        for tag, src in prov["variants"][v]["station_source"].items():
+            for path in re.findall(r"\S+_BeamDyn_Blade\.dat", src):
+                rel = os.path.relpath(path, REPO) if os.path.isabs(path) else path
+                if not rel.startswith(allowed):
+                    problems.append(f"{v} eta {tag}: station file {rel} is outside the declared style-0 directories (style-2 or unknown)")
+        bf = Path(prov["variants"][v]["blade_file"])
+        got = S2._sha256(bf) if bf.exists() else None
+        if got != prov["variants"][v]["sha256"]:
+            problems.append(f"{v}: blade file {bf} sha256 {got} differs from provenance {prov['variants'][v]['sha256']}")
+        if rep is None:
+            problems.append("report_bd/results.json missing")
+        elif rep["modal"][v]["blade_sha256"] != prov["variants"][v]["sha256"]:
+            problems.append(f"{v}: modal blade_sha256 differs from provenance")
+    return {"ok": not problems, "problems": problems}
+
+
+def gate_g_s(new: dict, ref: dict) -> dict:
+    """G-S: ``shell_only_excess`` (FE / EB_shell; no SONATA enters) of every chain equals the reference run's to ``T13_TOL``."""
+    d = {f"{lc}.{v}": rel_diff(new["eb"][lc]["chain"][v]["shell_only_excess"], ref["eb"][lc]["chain"][v]["shell_only_excess"]) for lc in T13_LCS for v in ("adh", "noadh", "deck")}
+    return {"ok": all(x <= T13_TOL for x in d.values()), "max_rel": max(d.values()), "by_chain": d}
+
+
+def gate_g_c3(res: dict, c3: dict, tol: float = 1e-9) -> dict:
+    """G-C3: the chain's ``measured`` (FE / BD, magnitudes) equals 1 + pct / 100 of the same quantity in ``c3_<blade>.json`` (style 0) to ``tol``."""
+    rows = {r["quantity"]: r for r in c3["rows"]["style 0 (this unit)"]}
+    d = {f"{lc}.{v}": rel_diff(res["eb"][lc]["chain"][v]["measured"], 1.0 + rows[lc]["pct"][v] / 100.0) for lc in T13_LCS for v in ("adh", "noadh")}
+    return {"ok": all(x <= tol for x in d.values()), "max_rel": max(d.values()), "by_chain": d}
+
+
+def chain_rows(res: dict) -> list[dict]:
+    """The three factors and their product, in %, per LC and SONATA variant."""
+    out = []
+    for lc in T13_LCS:
+        for v in ("adh", "noadh"):
+            c = res["eb"][lc]["chain"][v]
+            out.append({"lc": lc, "variant": v, "shell_only_excess_pct": pct(c["shell_only_excess"], 1.0), "ei_side_pct": pct(c["ei_side"], 1.0),
+                        "beam_model_residual_pct": pct(c["beam_model_residual"], 1.0), "product_pct": pct(c["product"], 1.0)})
+    return out
+
+
+def _call_t13(blade: str, out_root) -> dict:
+    import l3xm_t13_ei_sonata as T13
+
+    T13.main(["--blade", blade, "--chord-divisions", "20", "--out-root", str(Path(out_root).resolve()), "--reuse-shell"])
+    return _json(Path(out_root) / blade / "N20/ei_sonata/result.json")
+
+
+def run_t13(blade: str, out_root, *, style: int, control_file=None) -> dict:
+    """``style`` 2: the control (the driver on its own stored inputs, shell files copied) against the stored result; ``style`` 0: the same call with the style-0 blade files and BeamDyn results, refused unless the
+    blade's control is recorded PASS and the style-0 inputs pass their gates."""
+    stored = _json(L3XM / blade / "N20/ei_sonata/result.json")
+    if style == 2:
+        copied = copy_shell_inputs(blade, out_root)
+        res = _call_t13(blade, out_root)
+        return {"blade": blade, "style": 2, "copied": copied, "control": compare_result(res, stored)}
+    ctrl = _json(control_file) if control_file is not None and Path(control_file).exists() else None
+    if not (ctrl and ctrl.get("control", {}).get("ok")):
+        raise SystemExit(f"{blade}: the style-2 control is not recorded PASS ({control_file}): the style-0 run is not made")
+    gates = gate_style0_inputs(blade)
+    if not gates["ok"]:
+        raise SystemExit(f"{blade}: style-0 input gates failed: {gates['problems'][:3]}")
+    base = S0_ROOT / blade / "N20"
+    sonata = {v: str(base / f"bd_prep/blades/blade_{v}.dat") for v in ("adh", "noadh")}
+    import l3xm_t13_ei_sonata as T13
+
+    copied = copy_shell_inputs(blade, out_root)
+    with patched_t13(T13, blade, sonata, str(base / "report_bd/results.json")):
+        res = _call_t13(blade, out_root)
+    c3 = _json(T6 / f"c3_{blade}.json")
+    return {"blade": blade, "style": 0, "copied": copied, "gates": gates, "g_s": gate_g_s(res, stored), "g_c3": gate_g_c3(res, c3), "chain": chain_rows(res), "stored_chain": chain_rows(stored),
+            "bands": {k: {kk: [res["bands"][k][kk][i]["mean"] for i in (2, 3, 4)] for kk in ("flap", "edge")} for k in ("shell_over_adh", "shell_over_noadh")},
+            "stored_bands": {k: {kk: [stored["bands"][k][kk][i]["mean"] for i in (2, 3, 4)] for kk in ("flap", "edge")} for k in ("shell_over_adh", "shell_over_noadh")},
+            "eb_tips_m": {lc: res["eb"][lc]["tips_m"] for lc in T13_LCS}, "stored_eb_tips_m": {lc: stored["eb"][lc]["tips_m"] for lc in T13_LCS},
+            "bd_files": res["bd_files"], "mesh": res["mesh"]}
+
+
+def cmd_t13(a) -> int:
+    root = T6 / "t13" / f"s{a.style}"
+    ctrl = T6 / f"t13_control_{a.blade}.json"
+    out = run_t13(a.blade, root, style=a.style, control_file=ctrl)
+    path = ctrl if a.style == 2 else T6 / f"t13_s0_{a.blade}.json"
+    S2._write(path, json.dumps(out, indent=1) + "\n", new=True)
+    if a.style == 2:
+        print(a.blade, "control", "PASS" if out["control"]["ok"] else "FAIL", out["control"]["max_rel"], out["control"]["differences"][:5])
+        return 0 if out["control"]["ok"] else 1
+    print(a.blade, "gates", out["gates"]["ok"], "G-S", out["g_s"]["ok"], out["g_s"]["max_rel"], "G-C3", out["g_c3"]["ok"], out["g_c3"]["max_rel"])
+    return 0 if out["g_s"]["ok"] and out["g_c3"]["ok"] else 1
+
+
 def cmd_manifest(a) -> int:
     m = S2.manifest([*map(Path, a.paths)])
     S2._write(Path(a.out), json.dumps(m, indent=0, sort_keys=True) + "\n", new=True)
@@ -471,6 +642,9 @@ def main(argv=None) -> int:
     p.add_argument("--s0-root", required=True)
     p.add_argument("--s2-root", required=True)
     p.add_argument("--out", required=True)
+    p = sub.add_parser("t13")
+    p.add_argument("--blade", choices=tuple(BLADES), required=True)
+    p.add_argument("--style", type=int, choices=(0, 2), required=True)
     p = sub.add_parser("manifest")
     p.add_argument("out")
     p.add_argument("paths", nargs="+")
@@ -480,7 +654,7 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     if a.cmd == "compare-manifest":
         return S2.cmd_compare_manifest(a)
-    return {"reads": cmd_reads, "yaml-caps": cmd_yaml_caps, "areas": cmd_areas, "deficit": cmd_deficit, "gates": cmd_gates, "n03": cmd_n03, "c3": cmd_c3, "manifest": cmd_manifest}[a.cmd](a)
+    return {"reads": cmd_reads, "yaml-caps": cmd_yaml_caps, "areas": cmd_areas, "deficit": cmd_deficit, "gates": cmd_gates, "n03": cmd_n03, "c3": cmd_c3, "t13": cmd_t13, "manifest": cmd_manifest}[a.cmd](a)
 
 
 if __name__ == "__main__":

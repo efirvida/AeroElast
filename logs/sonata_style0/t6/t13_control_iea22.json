@@ -1,0 +1,19 @@
+{
+ "blade": "iea22",
+ "style": 2,
+ "copied": {
+  "ei_sonata": {
+   "src": "logs/l3xm/iea22/N20/ei_sonata/result.json",
+   "sha256": "19036c4374baa5743ae7b2452d375365546fcb326e1e873529846c1167a23595"
+  },
+  "s2_shell": {
+   "src": "logs/l3xm/iea22/N20/s2_shell/result.json",
+   "sha256": "a2bf9084c01459b803cbaea4d8acdc974186c4ec9476788dcc69e5ec41455b3f"
+  }
+ },
+ "control": {
+  "ok": true,
+  "max_rel": 0.0,
+  "differences": []
+ }
+}

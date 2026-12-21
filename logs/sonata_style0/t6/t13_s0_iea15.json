@@ -1,0 +1,203 @@
+{
+ "blade": "iea15",
+ "style": 0,
+ "copied": {
+  "ei_sonata": {
+   "src": "logs/l3xm/iea15/N20/ei_sonata/result.json",
+   "sha256": "4c3b7328b81ec575e87742a9db54ce2f8ea0f0a7bbc82638f097e6992485631f"
+  },
+  "s2_shell": {
+   "src": "logs/l3xm/iea15/N20/s2_shell/result.json",
+   "sha256": "1cfcb2f29158cef2691c8eb6222b50438490ca211a78d2dd9925d1ca9c3fe6ac"
+  }
+ },
+ "gates": {
+  "ok": true,
+  "problems": []
+ },
+ "g_s": {
+  "ok": true,
+  "max_rel": 0.0,
+  "by_chain": {
+   "LC2.adh": 0.0,
+   "LC2.noadh": 0.0,
+   "LC2.deck": 0.0,
+   "LC3.adh": 0.0,
+   "LC3.noadh": 0.0,
+   "LC3.deck": 0.0
+  }
+ },
+ "g_c3": {
+  "ok": true,
+  "max_rel": 0.0,
+  "by_chain": {
+   "LC2.adh": 0.0,
+   "LC2.noadh": 0.0,
+   "LC3.adh": 0.0,
+   "LC3.noadh": 0.0
+  }
+ },
+ "chain": [
+  {
+   "lc": "LC2",
+   "variant": "adh",
+   "shell_only_excess_pct": 10.152074379461794,
+   "ei_side_pct": -0.8301738596867336,
+   "beam_model_residual_pct": -3.9981669064221514,
+   "product_pct": 4.870118253787159
+  },
+  {
+   "lc": "LC2",
+   "variant": "noadh",
+   "shell_only_excess_pct": 10.152074379461794,
+   "ei_side_pct": -0.8330844994639208,
+   "beam_model_residual_pct": -4.286374525149461,
+   "product_pct": 4.552218405202724
+  },
+  {
+   "lc": "LC3",
+   "variant": "adh",
+   "shell_only_excess_pct": 7.592205504166816,
+   "ei_side_pct": -0.16738292235840557,
+   "beam_model_residual_pct": -7.270401602177989,
+   "product_pct": -0.39717756909395385
+  },
+  {
+   "lc": "LC3",
+   "variant": "noadh",
+   "shell_only_excess_pct": 7.592205504166816,
+   "ei_side_pct": -0.8386279778474282,
+   "beam_model_residual_pct": -8.02509810851192,
+   "product_pct": -1.8720625551922776
+  }
+ ],
+ "stored_chain": [
+  {
+   "lc": "LC2",
+   "variant": "adh",
+   "shell_only_excess_pct": 10.152074379461794,
+   "ei_side_pct": -5.466815602948416,
+   "beam_model_residual_pct": -3.8096940208784402,
+   "product_pct": 0.16321916438888362
+  },
+  {
+   "lc": "LC2",
+   "variant": "noadh",
+   "shell_only_excess_pct": 10.152074379461794,
+   "ei_side_pct": -5.469626093407298,
+   "beam_model_residual_pct": -4.088924957379714,
+   "product_pct": -0.13051397386379948
+  },
+  {
+   "lc": "LC3",
+   "variant": "adh",
+   "shell_only_excess_pct": 7.592205504166816,
+   "ei_side_pct": -4.777229096693003,
+   "beam_model_residual_pct": -7.09648354185306,
+   "product_pct": -4.818229785778194
+  },
+  {
+   "lc": "LC3",
+   "variant": "noadh",
+   "shell_only_excess_pct": 7.592205504166816,
+   "ei_side_pct": -5.460278650592009,
+   "beam_model_residual_pct": -7.829751986592393,
+   "product_pct": -6.246846620973933
+  }
+ ],
+ "bands": {
+  "shell_over_adh": {
+   "flap": [
+    1.056169735874595,
+    1.0117961995250677,
+    1.0463092244139331
+   ],
+   "edge": [
+    1.0269186954916911,
+    1.0303271427663445,
+    1.1274332827233775
+   ]
+  },
+  "shell_over_noadh": {
+   "flap": [
+    1.0562844249240202,
+    1.0118008341889306,
+    1.0463244615642153
+   ],
+   "edge": [
+    1.0344495684903494,
+    1.0380096338653102,
+    1.13872030078558
+   ]
+  }
+ },
+ "stored_bands": {
+  "shell_over_adh": {
+   "flap": [
+    1.1437082150363471,
+    1.0680484249477038,
+    1.054080037495355
+   ],
+   "edge": [
+    1.086777495808694,
+    1.0935021561771345,
+    1.1470585972411644
+   ]
+  },
+  "shell_over_noadh": {
+   "flap": [
+    1.1438286216051088,
+    1.0680540742964622,
+    1.0540961185170699
+   ],
+   "edge": [
+    1.0951722505236214,
+    1.1022880981744705,
+    1.1589594102314187
+   ]
+  }
+ },
+ "eb_tips_m": {
+  "LC2": {
+   "shell": 77.24452420525779,
+   "deck": 79.07199109437715,
+   "adh": 77.89115622323081,
+   "noadh": 77.89344239999097
+  },
+  "LC3": {
+   "shell": 35.858949176864435,
+   "deck": 31.83676097778361,
+   "adh": 35.91907156853986,
+   "noadh": 36.162215634585586
+  }
+ },
+ "stored_eb_tips_m": {
+  "LC2": {
+   "shell": 77.24452420525779,
+   "deck": 79.07199109437715,
+   "adh": 81.71154362136032,
+   "noadh": 81.71397299410305
+  },
+  "LC3": {
+   "shell": 35.858949176864435,
+   "deck": 31.83676097778361,
+   "adh": 37.65795600852347,
+   "noadh": 37.93003476743269
+  }
+ },
+ "bd_files": {
+  "deck": {
+   "path": "/scratch/leahk/eduardo.donestevez/fem-shell/tests/IEA15MW/reference/IEA-15-240-RWT_BeamDyn_blade.dat",
+   "sha256": "bbc76b78ba2a09fbe863663dbb807e9cdbe000af423441580874e694bce28608"
+  },
+  "adh": {
+   "path": "/scratch/leahk/eduardo.donestevez/fem-shell/logs/sonata_style0/t6/bd/s0/iea15/N20/bd_prep/blades/blade_adh.dat",
+   "sha256": "dd3f7e1e1bea7de8b3cd9409833eff271b9ce9e6ff88b732ef5c03747eee3c91"
+  },
+  "noadh": {
+   "path": "/scratch/leahk/eduardo.donestevez/fem-shell/logs/sonata_style0/t6/bd/s0/iea15/N20/bd_prep/blades/blade_noadh.dat",
+   "sha256": "b5e46a09ecd66d1876ba9d669d600ea5418f75eb9f91ec3f64a04db38871ce5e"
+  }
+ },
+ "mesh": "v2 mesh: mesher=gmsh chord N=20 AR=1 min_band=2/1.0 eta=(0.0, 1.0) skin=mid nodes=38485 elements=39648 sections=33017 cache=b2eef6e47cbe93c9 env={'V2_BLADE_CHORD_DIVISIONS': '20'}"
+}
