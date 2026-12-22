@@ -1,0 +1,20 @@
+V1 m1 {'EA': 0.0, 'EI_edge': 0.00192, 'EI_flap': 0.01143, 'GJ': 0.02971, 'ec_c': -0.0, 'ec_h': 0.0, 'c_sc': -0.00023, 'h_sc': 1e-05, 'K11_over_cowper': -0.10085, 'K22_over_cowper': -0.01422}
+V1 m2 {'EA': 0.0, 'EI_edge': 0.00081, 'EI_flap': 0.00493, 'GJ': 0.01118, 'ec_c': -0.0, 'ec_h': 0.0, 'c_sc': 2e-05, 'h_sc': -1e-05, 'K11_over_cowper': -0.11386, 'K22_over_cowper': -0.01755}
+V1 m3 {'EA': 0.0, 'EI_edge': 0.00037, 'EI_flap': 0.00243, 'GJ': 0.00517, 'ec_c': -0.0, 'ec_h': 0.0, 'c_sc': 6e-05, 'h_sc': 1e-05, 'K11_over_cowper': -0.1186, 'K22_over_cowper': -0.01864}
+V1 m4 {'EA': -0.0, 'EI_edge': 0.0002, 'EI_flap': 0.00124, 'GJ': 0.00285, 'ec_c': 0.0, 'ec_h': 0.0, 'c_sc': 0.0, 'h_sc': -1e-05, 'K11_over_cowper': -0.12189, 'K22_over_cowper': -0.01896}
+V2 m1 {'EA': -0.0001, 'EI_edge': -0.00015, 'EI_flap': -0.00016, 'GJ': -0.00019, 'c_sc': 0.0, 'h_sc': 0.0, 'K11_over_cowper': -0.05758}
+V2 m2 {'EA': -4e-05, 'EI_edge': -5e-05, 'EI_flap': -6e-05, 'GJ': -8e-05, 'c_sc': 0.0, 'h_sc': 0.0, 'K11_over_cowper': -0.05759}
+V2 m3 {'EA': -1e-05, 'EI_edge': -1e-05, 'EI_flap': -1e-05, 'GJ': -3e-05, 'c_sc': 0.0, 'h_sc': 0.0, 'K11_over_cowper': -0.05761}
+V2 m4 {'EA': -0.0, 'EI_edge': -0.0, 'EI_flap': -0.0, 'GJ': -1e-05, 'c_sc': -0.0, 'h_sc': -0.0, 'K11_over_cowper': -0.05766}
+V3_rot0 m1 {'c_sc': 0.00144, 'h_sc': 0.0, 'EA': -0.0, 'EI_edge': 1e-05, 'EI_flap': 5e-05}
+V3_rot0 m2 {'c_sc': -5e-05, 'h_sc': 2e-05, 'EA': -0.0, 'EI_edge': 1e-05, 'EI_flap': 2e-05}
+V3_rot0 m3 {'c_sc': -0.00011, 'h_sc': -1e-05, 'EA': -0.0, 'EI_edge': 0.0, 'EI_flap': 1e-05}
+V3_rot0 m4 {'c_sc': -0.00028, 'h_sc': -0.0, 'EA': -0.0, 'EI_edge': 0.0, 'EI_flap': 0.0}
+V3_rot90 m1 {'c_sc': np.float64(-0.0), 'h_sc': np.float64(0.00144), 'EA': -0.0, 'EI_edge': 1e-05, 'EI_flap': 5e-05}
+V3_rot90 m2 {'c_sc': np.float64(-2e-05), 'h_sc': np.float64(-5e-05), 'EA': -0.0, 'EI_edge': 1e-05, 'EI_flap': 2e-05}
+V3_rot90 m3 {'c_sc': np.float64(1e-05), 'h_sc': np.float64(-0.00011), 'EA': -0.0, 'EI_edge': 0.0, 'EI_flap': 1e-05}
+V3_rot90 m4 {'c_sc': np.float64(0.0), 'h_sc': np.float64(-0.00028), 'EA': -0.0, 'EI_edge': 0.0, 'EI_flap': 0.0}
+V4 m1 {'c_sc': -0.00054, 'h_sc': 0.00016, 'EA': 0.00118, 'EI_edge': 0.00387, 'EI_flap': 0.00148, 'GJ': 0.00332, 'ec_c': 1e-05, 'ec_h': 0.00025}
+V4 m2 {'c_sc': -0.00046, 'h_sc': 0.00018, 'EA': 0.00117, 'EI_edge': 0.00387, 'EI_flap': 0.00148, 'GJ': 0.00254, 'ec_c': 1e-05, 'ec_h': 0.00025}
+V4 m3 {'c_sc': -0.00042, 'h_sc': 0.00017, 'EA': 0.00117, 'EI_edge': 0.00386, 'EI_flap': 0.00147, 'GJ': 0.00217, 'ec_c': 1e-05, 'ec_h': 0.00025}
+V4 m4 {'c_sc': -0.00042, 'h_sc': 0.00016, 'EA': 0.00117, 'EI_edge': 0.00386, 'EI_flap': 0.00147, 'GJ': 0.00183, 'ec_c': 1e-05, 'ec_h': 0.00025}

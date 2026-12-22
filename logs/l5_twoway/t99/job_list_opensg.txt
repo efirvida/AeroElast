@@ -1,0 +1,48 @@
+python -I $R/tools/l5tw_t99_run.py station --eta 0.25 --variant Y --level m4 --skip-existing --solver opensg
+python -I $R/tools/l5tw_t99_run.py station --eta 0.25 --variant C --level m4 --skip-existing --solver opensg
+python -I $R/tools/l5tw_t99_run.py station --eta 0.40 --variant Y --level m4 --skip-existing --solver opensg
+python -I $R/tools/l5tw_t99_run.py station --eta 0.40 --variant C --level m4 --skip-existing --solver opensg
+python -I $R/tools/l5tw_t99_run.py station --eta 0.50 --variant Y --level m4 --skip-existing --solver opensg
+python -I $R/tools/l5tw_t99_run.py station --eta 0.50 --variant C --level m4 --skip-existing --solver opensg
+python -I $R/tools/l5tw_t99_run.py station --eta 0.60 --variant Y --level m4 --skip-existing --solver opensg
+python -I $R/tools/l5tw_t99_run.py station --eta 0.60 --variant C --level m4 --skip-existing --solver opensg
+python -I $R/tools/l5tw_t99_run.py station --eta 0.25 --variant Y --level m3 --skip-existing --solver opensg
+python -I $R/tools/l5tw_t99_run.py station --eta 0.25 --variant C --level m3 --skip-existing --solver opensg
+python -I $R/tools/l5tw_t99_run.py station --eta 0.25 --variant O --level m3 --skip-existing --solver opensg
+python -I $R/tools/l5tw_t99_run.py station --eta 0.40 --variant Y --level m3 --skip-existing --solver opensg
+python -I $R/tools/l5tw_t99_run.py station --eta 0.40 --variant C --level m3 --skip-existing --solver opensg
+python -I $R/tools/l5tw_t99_run.py station --eta 0.40 --variant O --level m3 --skip-existing --solver opensg
+python -I $R/tools/l5tw_t99_run.py station --eta 0.50 --variant Y --level m3 --skip-existing --solver opensg
+python -I $R/tools/l5tw_t99_run.py station --eta 0.50 --variant C --level m3 --skip-existing --solver opensg
+python -I $R/tools/l5tw_t99_run.py station --eta 0.50 --variant O --level m3 --skip-existing --solver opensg
+python -I $R/tools/l5tw_t99_run.py station --eta 0.60 --variant Y --level m3 --skip-existing --solver opensg
+python -I $R/tools/l5tw_t99_run.py station --eta 0.60 --variant C --level m3 --skip-existing --solver opensg
+python -I $R/tools/l5tw_t99_run.py station --eta 0.60 --variant O --level m3 --skip-existing --solver opensg
+python -I $R/tools/l5tw_t99_run.py station --eta 0.25 --variant Y --level m2 --skip-existing --solver opensg
+python -I $R/tools/l5tw_t99_run.py station --eta 0.25 --variant C --level m2 --skip-existing --solver opensg
+python -I $R/tools/l5tw_t99_run.py station --eta 0.25 --variant O --level m2 --skip-existing --solver opensg
+python -I $R/tools/l5tw_t99_run.py station --eta 0.25 --variant Y --level m2 --skip-existing --interp pchip --tag pchip --solver opensg
+python -I $R/tools/l5tw_t99_run.py station --eta 0.25 --variant Y --level m2 --skip-existing --swap --tag swap --solver opensg
+python -I $R/tools/l5tw_t99_run.py station --eta 0.40 --variant Y --level m2 --skip-existing --solver opensg
+python -I $R/tools/l5tw_t99_run.py station --eta 0.40 --variant C --level m2 --skip-existing --solver opensg
+python -I $R/tools/l5tw_t99_run.py station --eta 0.40 --variant O --level m2 --skip-existing --solver opensg
+python -I $R/tools/l5tw_t99_run.py station --eta 0.40 --variant Y --level m2 --skip-existing --interp pchip --tag pchip --solver opensg
+python -I $R/tools/l5tw_t99_run.py station --eta 0.40 --variant Y --level m2 --skip-existing --swap --tag swap --solver opensg
+python -I $R/tools/l5tw_t99_run.py station --eta 0.50 --variant Y --level m2 --skip-existing --solver opensg
+python -I $R/tools/l5tw_t99_run.py station --eta 0.50 --variant C --level m2 --skip-existing --solver opensg
+python -I $R/tools/l5tw_t99_run.py station --eta 0.50 --variant O --level m2 --skip-existing --solver opensg
+python -I $R/tools/l5tw_t99_run.py station --eta 0.50 --variant Y --level m2 --skip-existing --interp pchip --tag pchip --solver opensg
+python -I $R/tools/l5tw_t99_run.py station --eta 0.50 --variant Y --level m2 --skip-existing --swap --tag swap --solver opensg
+python -I $R/tools/l5tw_t99_run.py station --eta 0.60 --variant Y --level m2 --skip-existing --solver opensg
+python -I $R/tools/l5tw_t99_run.py station --eta 0.60 --variant C --level m2 --skip-existing --solver opensg
+python -I $R/tools/l5tw_t99_run.py station --eta 0.60 --variant O --level m2 --skip-existing --solver opensg
+python -I $R/tools/l5tw_t99_run.py station --eta 0.60 --variant Y --level m2 --skip-existing --interp pchip --tag pchip --solver opensg
+python -I $R/tools/l5tw_t99_run.py station --eta 0.60 --variant Y --level m2 --skip-existing --swap --tag swap --solver opensg
+python -I $R/tools/l5tw_t99_run.py station --eta 0.25 --variant Y --level m1 --skip-existing --solver opensg
+python -I $R/tools/l5tw_t99_run.py station --eta 0.25 --variant C --level m1 --skip-existing --solver opensg
+python -I $R/tools/l5tw_t99_run.py station --eta 0.40 --variant Y --level m1 --skip-existing --solver opensg
+python -I $R/tools/l5tw_t99_run.py station --eta 0.40 --variant C --level m1 --skip-existing --solver opensg
+python -I $R/tools/l5tw_t99_run.py station --eta 0.50 --variant Y --level m1 --skip-existing --solver opensg
+python -I $R/tools/l5tw_t99_run.py station --eta 0.50 --variant C --level m1 --skip-existing --solver opensg
+python -I $R/tools/l5tw_t99_run.py station --eta 0.60 --variant Y --level m1 --skip-existing --solver opensg
+python -I $R/tools/l5tw_t99_run.py station --eta 0.60 --variant C --level m1 --skip-existing --solver opensg

@@ -1,0 +1,9 @@
+plugins: anyio-4.13.0
+collected 41 items / 1 skipped
+
+tools/tests/test_l5tw_t99_mesh.py ................                       [ 39%]
+tools/tests/test_l5tw_t99_map.py ...........                             [ 65%]
+tools/tests/test_l5tw_t99_verify.py ......                               [ 80%]
+tools/tests/test_l5tw_t99_opensg.py ...sssss                             [100%]
+
+======================== 36 passed, 6 skipped in 35.06s ========================

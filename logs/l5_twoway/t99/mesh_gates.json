@@ -1,0 +1,1636 @@
+{
+ "hashes": {
+  "README.md": "f35173ca4e64665a1183d5d95eb9918aff7c88f8c04596c4e17f17c74ffaaca6"
+ },
+ "yaml_sha256": "af51499e4d4b35293f9c6bca7701a9af6df0b3884c532891b1cc133efd420978",
+ "rows": [
+  {
+   "eta": 0.25,
+   "variant": "Y",
+   "level": "m1",
+   "n_tris": 56639,
+   "n_nodes": 34413,
+   "min_angle_deg": 20.01568828658896,
+   "n_below_10deg": 0,
+   "min_area": 9.463290111726172e-13,
+   "n_area_below_1e-9": 52,
+   "inverted": 0,
+   "cavity_triangles": 0,
+   "area_ratio": {
+    "Gelcoat": 0.9999465741303802,
+    "glass_triax": 0.9999962129009298,
+    "glass_uni": 1.0030899137623879,
+    "medium_density_foam": 1.000181340461923,
+    "CarbonUD": 0.9985338922676926,
+    "glass_biax": 0.999669300904516
+   },
+   "gate_GM_met": true,
+   "area_total_ratio": 1.0027973364281748,
+   "adhesive_area": 0.0022961719644999973,
+   "area_by_name": {
+    "Gelcoat": 0.012651614818000041,
+    "glass_triax": 0.06665002023400002,
+    "glass_uni": 0.049686919326999986,
+    "adhesive": 0.0022961719644999973,
+    "medium_density_foam": 0.5368507950589998,
+    "CarbonUD": 0.15095519867449997,
+    "glass_biax": 0.012534466650500039
+   },
+   "T79_area": {
+    "Gelcoat": 0.012652290777637519,
+    "glass_triax": 0.06665027264518558,
+    "glass_uni": 0.04953386395904867,
+    "medium_density_foam": 0.5367534599386357,
+    "CarbonUD": 0.151176840208876,
+    "glass_biax": 0.012538613158530188
+   }
+  },
+  {
+   "eta": 0.25,
+   "variant": "Y",
+   "level": "m2",
+   "n_tris": 69744,
+   "n_nodes": 41033,
+   "min_angle_deg": 20.00039141940348,
+   "n_below_10deg": 0,
+   "min_area": 9.150908408815099e-13,
+   "n_area_below_1e-9": 95,
+   "inverted": 0,
+   "cavity_triangles": 0,
+   "area_ratio": {
+    "Gelcoat": 0.9999714262702408,
+    "glass_triax": 1.000010168245193,
+    "glass_uni": 1.0030784764252871,
+    "medium_density_foam": 1.0001841252208705,
+    "CarbonUD": 0.9985348258928417,
+    "glass_biax": 0.9997337277665472
+   },
+   "gate_GM_met": true,
+   "area_total_ratio": 1.0028024327199658,
+   "adhesive_area": 0.002297276622999992,
+   "area_by_name": {
+    "Gelcoat": 0.012651929254500004,
+    "glass_triax": 0.06665095036150001,
+    "glass_uni": 0.04968635279149998,
+    "adhesive": 0.002297276622999992,
+    "medium_density_foam": 0.5368522897879999,
+    "CarbonUD": 0.15095533981699996,
+    "glass_biax": 0.012535274474000066
+   },
+   "T79_area": {
+    "Gelcoat": 0.012652290777637519,
+    "glass_triax": 0.06665027264518558,
+    "glass_uni": 0.04953386395904867,
+    "medium_density_foam": 0.5367534599386357,
+    "CarbonUD": 0.151176840208876,
+    "glass_biax": 0.012538613158530188
+   }
+  },
+  {
+   "eta": 0.25,
+   "variant": "Y",
+   "level": "m3",
+   "n_tris": 114357,
+   "n_nodes": 65646,
+   "min_angle_deg": 7.652115721311396,
+   "n_below_10deg": 2,
+   "min_area": 9.347674158324395e-13,
+   "n_area_below_1e-9": 194,
+   "inverted": 0,
+   "cavity_triangles": 0,
+   "area_ratio": {
+    "Gelcoat": 0.9999671865241785,
+    "glass_triax": 1.0000148630646974,
+    "glass_uni": 1.0032327192177801,
+    "medium_density_foam": 1.0001836807188453,
+    "CarbonUD": 0.9985352057030027,
+    "glass_biax": 0.9998644133917607
+   },
+   "gate_GM_met": true,
+   "area_total_ratio": 1.0028042720762622,
+   "adhesive_area": 0.0022894450539999982,
+   "area_by_name": {
+    "Gelcoat": 0.012651875612,
+    "glass_triax": 0.06665126327250001,
+    "glass_uni": 0.049693993033,
+    "adhesive": 0.0022894450539999982,
+    "medium_density_foam": 0.5368520511999999,
+    "CarbonUD": 0.15095539723549997,
+    "glass_biax": 0.012536913090499998
+   },
+   "T79_area": {
+    "Gelcoat": 0.012652290777637519,
+    "glass_triax": 0.06665027264518558,
+    "glass_uni": 0.04953386395904867,
+    "medium_density_foam": 0.5367534599386357,
+    "CarbonUD": 0.151176840208876,
+    "glass_biax": 0.012538613158530188
+   }
+  },
+  {
+   "eta": 0.25,
+   "variant": "Y",
+   "level": "m4",
+   "n_tris": 228870,
+   "n_nodes": 128485,
+   "min_angle_deg": 5.334821801857718,
+   "n_below_10deg": 2,
+   "min_area": 9.454623134452134e-13,
+   "n_area_below_1e-9": 141,
+   "inverted": 0,
+   "cavity_triangles": 0,
+   "area_ratio": {
+    "Gelcoat": 0.999975750427894,
+    "glass_triax": 1.0000186147372727,
+    "glass_uni": 1.0032541913464406,
+    "medium_density_foam": 1.0001859409315697,
+    "CarbonUD": 0.9985358132927625,
+    "glass_biax": 0.9997908895906645
+   },
+   "gate_GM_met": true,
+   "area_total_ratio": 1.0028049965283674,
+   "adhesive_area": 0.002288240701500003,
+   "area_by_name": {
+    "Gelcoat": 0.012651983965,
+    "glass_triax": 0.06665151332250002,
+    "glass_uni": 0.04969505663049997,
+    "adhesive": 0.002288240701500003,
+    "medium_density_foam": 0.5368532643769999,
+    "CarbonUD": 0.150955489089,
+    "glass_biax": 0.012535991204000108
+   },
+   "T79_area": {
+    "Gelcoat": 0.012652290777637519,
+    "glass_triax": 0.06665027264518558,
+    "glass_uni": 0.04953386395904867,
+    "medium_density_foam": 0.5367534599386357,
+    "CarbonUD": 0.151176840208876,
+    "glass_biax": 0.012538613158530188
+   }
+  },
+  {
+   "eta": 0.25,
+   "variant": "C",
+   "level": "m1",
+   "n_tris": 56507,
+   "n_nodes": 34354,
+   "min_angle_deg": 20.01568828658896,
+   "n_below_10deg": 0,
+   "min_area": 9.463290111726172e-13,
+   "n_area_below_1e-9": 52,
+   "inverted": 0,
+   "cavity_triangles": 0,
+   "area_ratio": {
+    "Gelcoat": 0.9999474741255039,
+    "glass_triax": 0.999996556282871,
+    "glass_uni": 0.891418273981306,
+    "medium_density_foam": 1.000181340461923,
+    "CarbonUD": 0.9985338922676926,
+    "glass_biax": 0.999669300904516
+   },
+   "gate_GM_met": false,
+   "area_total_ratio": 1.0025653840765352,
+   "adhesive_area": 0.007635306179999997,
+   "area_by_name": {
+    "Gelcoat": 0.012651626205000044,
+    "glass_triax": 0.06665004312050002,
+    "adhesive": 0.007635306179999997,
+    "glass_uni": 0.04415539151399999,
+    "medium_density_foam": 0.5368507950589998,
+    "CarbonUD": 0.15095519867449997,
+    "glass_biax": 0.012534466650500039
+   },
+   "T79_area": {
+    "Gelcoat": 0.012652290777637519,
+    "glass_triax": 0.06665027264518558,
+    "glass_uni": 0.04953386395904867,
+    "medium_density_foam": 0.5367534599386357,
+    "CarbonUD": 0.151176840208876,
+    "glass_biax": 0.012538613158530188
+   }
+  },
+  {
+   "eta": 0.25,
+   "variant": "C",
+   "level": "m2",
+   "n_tris": 69602,
+   "n_nodes": 40969,
+   "min_angle_deg": 20.000198614291612,
+   "n_below_10deg": 0,
+   "min_area": 9.462365157803057e-13,
+   "n_area_below_1e-9": 92,
+   "inverted": 0,
+   "cavity_triangles": 0,
+   "area_ratio": {
+    "Gelcoat": 0.9999656563664908,
+    "glass_triax": 1.000012751707993,
+    "glass_uni": 0.8914197112909423,
+    "medium_density_foam": 1.0001841252208705,
+    "CarbonUD": 0.9985348258928417,
+    "glass_biax": 0.9997337277665472
+   },
+   "gate_GM_met": false,
+   "area_total_ratio": 1.0025699485623936,
+   "adhesive_area": 0.00763526716549999,
+   "area_by_name": {
+    "Gelcoat": 0.012651856252,
+    "glass_triax": 0.06665112255000001,
+    "adhesive": 0.00763526716549999,
+    "glass_uni": 0.04415546270949998,
+    "medium_density_foam": 0.5368522897879999,
+    "CarbonUD": 0.15095533981699996,
+    "glass_biax": 0.012535274474000066
+   },
+   "T79_area": {
+    "Gelcoat": 0.012652290777637519,
+    "glass_triax": 0.06665027264518558,
+    "glass_uni": 0.04953386395904867,
+    "medium_density_foam": 0.5367534599386357,
+    "CarbonUD": 0.151176840208876,
+    "glass_biax": 0.012538613158530188
+   }
+  },
+  {
+   "eta": 0.25,
+   "variant": "C",
+   "level": "m3",
+   "n_tris": 114426,
+   "n_nodes": 65692,
+   "min_angle_deg": 20.014787052403303,
+   "n_below_10deg": 0,
+   "min_area": 9.347674158324395e-13,
+   "n_area_below_1e-9": 229,
+   "inverted": 0,
+   "cavity_triangles": 0,
+   "area_ratio": {
+    "Gelcoat": 0.9999681817984902,
+    "glass_triax": 1.0000141537277643,
+    "glass_uni": 0.8914241070110137,
+    "medium_density_foam": 1.0001836807188453,
+    "CarbonUD": 0.9985352057030027,
+    "glass_biax": 0.9998644133917604
+   },
+   "gate_GM_met": false,
+   "area_total_ratio": 1.002571809193122,
+   "adhesive_area": 0.00763500961499998,
+   "area_by_name": {
+    "Gelcoat": 0.012651888204499995,
+    "glass_triax": 0.06665121599500001,
+    "adhesive": 0.00763500961499998,
+    "glass_uni": 0.0441556804465,
+    "medium_density_foam": 0.5368520511999999,
+    "CarbonUD": 0.15095539723549997,
+    "glass_biax": 0.012536913090499993
+   },
+   "T79_area": {
+    "Gelcoat": 0.012652290777637519,
+    "glass_triax": 0.06665027264518558,
+    "glass_uni": 0.04953386395904867,
+    "medium_density_foam": 0.5367534599386357,
+    "CarbonUD": 0.151176840208876,
+    "glass_biax": 0.012538613158530188
+   }
+  },
+  {
+   "eta": 0.25,
+   "variant": "C",
+   "level": "m4",
+   "n_tris": 228818,
+   "n_nodes": 128477,
+   "min_angle_deg": 20.010366830225912,
+   "n_below_10deg": 0,
+   "min_area": 9.454623134452134e-13,
+   "n_area_below_1e-9": 141,
+   "inverted": 0,
+   "cavity_triangles": 0,
+   "area_ratio": {
+    "Gelcoat": 0.9999745693769471,
+    "glass_triax": 1.00001873627466,
+    "glass_uni": 0.8914255011077883,
+    "medium_density_foam": 1.0001859409315697,
+    "CarbonUD": 0.9985358132927623,
+    "glass_biax": 0.9997908895906644
+   },
+   "gate_GM_met": false,
+   "area_total_ratio": 1.002572579716316,
+   "adhesive_area": 0.007634810169499986,
+   "area_by_name": {
+    "Gelcoat": 0.012651969021999996,
+    "glass_triax": 0.06665152142300003,
+    "adhesive": 0.007634810169499986,
+    "glass_uni": 0.044155749501499975,
+    "medium_density_foam": 0.5368532643769999,
+    "CarbonUD": 0.15095548908899997,
+    "glass_biax": 0.012535991204000107
+   },
+   "T79_area": {
+    "Gelcoat": 0.012652290777637519,
+    "glass_triax": 0.06665027264518558,
+    "glass_uni": 0.04953386395904867,
+    "medium_density_foam": 0.5367534599386357,
+    "CarbonUD": 0.151176840208876,
+    "glass_biax": 0.012538613158530188
+   }
+  },
+  {
+   "eta": 0.25,
+   "variant": "O",
+   "level": "m2",
+   "n_tris": 69631,
+   "n_nodes": 40975,
+   "min_angle_deg": 20.00039141940348,
+   "n_below_10deg": 0,
+   "min_area": 9.462365157803057e-13,
+   "n_area_below_1e-9": 55,
+   "inverted": 0,
+   "cavity_triangles": 0,
+   "area_ratio": {
+    "Gelcoat": 0.9999714262702408,
+    "glass_triax": 1.000010168245193,
+    "glass_uni": 1.003078503154476,
+    "medium_density_foam": 1.0001841252208703,
+    "CarbonUD": 0.9985348258928417,
+    "glass_biax": 0.9997337277665472
+   },
+   "gate_GM_met": true,
+   "area_total_ratio": 1.0000323127336477,
+   "adhesive_area": 0.0,
+   "area_by_name": {
+    "Gelcoat": 0.012651929254500004,
+    "glass_triax": 0.06665095036150001,
+    "glass_uni": 0.04968635411549999,
+    "medium_density_foam": 0.5368522897879998,
+    "CarbonUD": 0.15095533981699996,
+    "glass_biax": 0.012535274474000066
+   },
+   "T79_area": {
+    "Gelcoat": 0.012652290777637519,
+    "glass_triax": 0.06665027264518558,
+    "glass_uni": 0.04953386395904867,
+    "medium_density_foam": 0.5367534599386357,
+    "CarbonUD": 0.151176840208876,
+    "glass_biax": 0.012538613158530188
+   }
+  },
+  {
+   "eta": 0.25,
+   "variant": "O",
+   "level": "m3",
+   "n_tris": 114219,
+   "n_nodes": 65595,
+   "min_angle_deg": 7.652115721311396,
+   "n_below_10deg": 2,
+   "min_area": 9.347674158324395e-13,
+   "n_area_below_1e-9": 194,
+   "inverted": 0,
+   "cavity_triangles": 0,
+   "area_ratio": {
+    "Gelcoat": 0.9999671865241785,
+    "glass_triax": 1.0000148630646974,
+    "glass_uni": 1.0032326924784971,
+    "medium_density_foam": 1.0001836807188453,
+    "CarbonUD": 0.9985352057030029,
+    "glass_biax": 0.9998644133917606
+   },
+   "gate_GM_met": true,
+   "area_total_ratio": 1.0000435924252655,
+   "adhesive_area": 0.0,
+   "area_by_name": {
+    "Gelcoat": 0.012651875612,
+    "glass_triax": 0.06665126327250001,
+    "glass_uni": 0.04969399170849999,
+    "medium_density_foam": 0.5368520511999999,
+    "CarbonUD": 0.1509553972355,
+    "glass_biax": 0.012536913090499997
+   },
+   "T79_area": {
+    "Gelcoat": 0.012652290777637519,
+    "glass_triax": 0.06665027264518558,
+    "glass_uni": 0.04953386395904867,
+    "medium_density_foam": 0.5367534599386357,
+    "CarbonUD": 0.151176840208876,
+    "glass_biax": 0.012538613158530188
+   }
+  },
+  {
+   "eta": 0.4,
+   "variant": "Y",
+   "level": "m1",
+   "n_tris": 50863,
+   "n_nodes": 30965,
+   "min_angle_deg": 20.004834870678536,
+   "n_below_10deg": 0,
+   "min_area": 9.483809657313144e-13,
+   "n_area_below_1e-9": 242,
+   "inverted": 0,
+   "cavity_triangles": 3,
+   "area_ratio": {
+    "Gelcoat": 0.9999262197239277,
+    "glass_uni": 0.9995977014153298,
+    "glass_triax": 0.9999874804074111,
+    "medium_density_foam": 0.9997568138292474,
+    "CarbonUD": 1.0000216513927527,
+    "glass_biax": 1.0001329368474825
+   },
+   "gate_GM_met": true,
+   "area_total_ratio": 1.0049350275381517,
+   "adhesive_area": 0.0028944331754999935,
+   "area_by_name": {
+    "Gelcoat": 0.010229745018499999,
+    "glass_uni": 0.049709089775999984,
+    "adhesive": 0.0028944331754999935,
+    "glass_triax": 0.036973702718999954,
+    "medium_density_foam": 0.29084463175550007,
+    "CarbonUD": 0.17382912885999996,
+    "glass_biax": 0.007153530396999946
+   },
+   "T79_area": {
+    "Gelcoat": 0.010230499827601637,
+    "glass_uni": 0.0497290957208254,
+    "glass_triax": 0.036974165620489836,
+    "medium_density_foam": 0.29091537835237463,
+    "CarbonUD": 0.1738253652987455,
+    "glass_biax": 0.007152579555622454
+   }
+  },
+  {
+   "eta": 0.4,
+   "variant": "Y",
+   "level": "m2",
+   "n_tris": 67125,
+   "n_nodes": 38353,
+   "min_angle_deg": 20.010708209163745,
+   "n_below_10deg": 0,
+   "min_area": 9.46615292595785e-13,
+   "n_area_below_1e-9": 98,
+   "inverted": 0,
+   "cavity_triangles": 0,
+   "area_ratio": {
+    "Gelcoat": 0.9999544205943498,
+    "glass_uni": 0.9996086089432498,
+    "glass_triax": 0.9999889386147592,
+    "medium_density_foam": 0.9997550617510212,
+    "CarbonUD": 1.0000229680475436,
+    "glass_biax": 1.0001507270026322
+   },
+   "gate_GM_met": true,
+   "area_total_ratio": 1.0049341425943545,
+   "adhesive_area": 0.002893198541999991,
+   "area_by_name": {
+    "Gelcoat": 0.010230033527499991,
+    "glass_uni": 0.04970963219749999,
+    "adhesive": 0.002893198541999991,
+    "glass_triax": 0.03697375663499995,
+    "medium_density_foam": 0.290844122049,
+    "CarbonUD": 0.17382935772799998,
+    "glass_biax": 0.007153657642499962
+   },
+   "T79_area": {
+    "Gelcoat": 0.010230499827601637,
+    "glass_uni": 0.0497290957208254,
+    "glass_triax": 0.036974165620489836,
+    "medium_density_foam": 0.29091537835237463,
+    "CarbonUD": 0.1738253652987455,
+    "glass_biax": 0.007152579555622454
+   }
+  },
+  {
+   "eta": 0.4,
+   "variant": "Y",
+   "level": "m3",
+   "n_tris": 106419,
+   "n_nodes": 60749,
+   "min_angle_deg": 20.025927129180054,
+   "n_below_10deg": 0,
+   "min_area": 9.471422237056568e-13,
+   "n_area_below_1e-9": 146,
+   "inverted": 0,
+   "cavity_triangles": 2,
+   "area_ratio": {
+    "Gelcoat": 0.9999448592335504,
+    "glass_uni": 0.9996188163679505,
+    "glass_triax": 0.9999916851946575,
+    "medium_density_foam": 0.9997575587881463,
+    "CarbonUD": 1.0000239466389003,
+    "glass_biax": 1.0001325010606525
+   },
+   "gate_GM_met": true,
+   "area_total_ratio": 1.004935286967606,
+   "adhesive_area": 0.0028925719834999976,
+   "area_by_name": {
+    "Gelcoat": 0.01022993570999998,
+    "glass_uni": 0.049710139803499996,
+    "adhesive": 0.0028925719834999976,
+    "glass_triax": 0.0369738581875,
+    "medium_density_foam": 0.2908448484755,
+    "CarbonUD": 0.173829527832,
+    "glass_biax": 0.007153527279999976
+   },
+   "T79_area": {
+    "Gelcoat": 0.010230499827601637,
+    "glass_uni": 0.0497290957208254,
+    "glass_triax": 0.036974165620489836,
+    "medium_density_foam": 0.29091537835237463,
+    "CarbonUD": 0.1738253652987455,
+    "glass_biax": 0.007152579555622454
+   }
+  },
+  {
+   "eta": 0.4,
+   "variant": "Y",
+   "level": "m4",
+   "n_tris": 193213,
+   "n_nodes": 108610,
+   "min_angle_deg": 20.000319021286472,
+   "n_below_10deg": 0,
+   "min_area": 9.467546701053228e-13,
+   "n_area_below_1e-9": 142,
+   "inverted": 0,
+   "cavity_triangles": 0,
+   "area_ratio": {
+    "Gelcoat": 0.9999525982004971,
+    "glass_uni": 0.9996206664317544,
+    "glass_triax": 1.0000019188130131,
+    "medium_density_foam": 0.9997573673063473,
+    "CarbonUD": 1.00002402249952,
+    "glass_biax": 1.0001282049881992
+   },
+   "gate_GM_met": true,
+   "area_total_ratio": 1.004935683270817,
+   "adhesive_area": 0.0028923211029999885,
+   "area_by_name": {
+    "Gelcoat": 0.010230014883499994,
+    "glass_uni": 0.049710231805499994,
+    "adhesive": 0.0028923211029999885,
+    "glass_triax": 0.03697423656699998,
+    "medium_density_foam": 0.2908447927705,
+    "CarbonUD": 0.17382954101849998,
+    "glass_biax": 0.007153496551999977
+   },
+   "T79_area": {
+    "Gelcoat": 0.010230499827601637,
+    "glass_uni": 0.0497290957208254,
+    "glass_triax": 0.036974165620489836,
+    "medium_density_foam": 0.29091537835237463,
+    "CarbonUD": 0.1738253652987455,
+    "glass_biax": 0.007152579555622454
+   }
+  },
+  {
+   "eta": 0.4,
+   "variant": "C",
+   "level": "m1",
+   "n_tris": 50673,
+   "n_nodes": 30857,
+   "min_angle_deg": 20.004834870678536,
+   "n_below_10deg": 0,
+   "min_area": 9.483809657313144e-13,
+   "n_area_below_1e-9": 273,
+   "inverted": 0,
+   "cavity_triangles": 4,
+   "area_ratio": {
+    "Gelcoat": 0.9999259641156932,
+    "glass_uni": 0.894446426629326,
+    "glass_triax": 0.9999874804074111,
+    "medium_density_foam": 0.9997568138292472,
+    "CarbonUD": 1.0000216513927527,
+    "glass_biax": 1.0001329368474825
+   },
+   "gate_GM_met": false,
+   "area_total_ratio": 1.004735740524376,
+   "adhesive_area": 0.008010153748500004,
+   "area_by_name": {
+    "Gelcoat": 0.0102297424035,
+    "adhesive": 0.008010153748500004,
+    "glass_uni": 0.04448001196699999,
+    "glass_triax": 0.036973702718999954,
+    "medium_density_foam": 0.2908446317555,
+    "CarbonUD": 0.17382912886,
+    "glass_biax": 0.007153530396999946
+   },
+   "T79_area": {
+    "Gelcoat": 0.010230499827601637,
+    "glass_uni": 0.0497290957208254,
+    "glass_triax": 0.036974165620489836,
+    "medium_density_foam": 0.29091537835237463,
+    "CarbonUD": 0.1738253652987455,
+    "glass_biax": 0.007152579555622454
+   }
+  },
+  {
+   "eta": 0.4,
+   "variant": "C",
+   "level": "m2",
+   "n_tris": 67198,
+   "n_nodes": 38395,
+   "min_angle_deg": 20.010708209163745,
+   "n_below_10deg": 0,
+   "min_area": 9.46615292595785e-13,
+   "n_area_below_1e-9": 129,
+   "inverted": 0,
+   "cavity_triangles": 1,
+   "area_ratio": {
+    "Gelcoat": 0.9999486300170565,
+    "glass_uni": 0.8944505567567098,
+    "glass_triax": 0.9999889386147592,
+    "medium_density_foam": 0.999755061751021,
+    "CarbonUD": 1.0000229680475439,
+    "glass_biax": 1.0001507270026322
+   },
+   "gate_GM_met": false,
+   "area_total_ratio": 1.0047350208399388,
+   "adhesive_area": 0.008009406778500002,
+   "area_by_name": {
+    "Gelcoat": 0.010229974286999989,
+    "adhesive": 0.008009406778500002,
+    "glass_uni": 0.044480217354499994,
+    "glass_triax": 0.03697375663499995,
+    "medium_density_foam": 0.29084412204899995,
+    "CarbonUD": 0.173829357728,
+    "glass_biax": 0.007153657642499962
+   },
+   "T79_area": {
+    "Gelcoat": 0.010230499827601637,
+    "glass_uni": 0.0497290957208254,
+    "glass_triax": 0.036974165620489836,
+    "medium_density_foam": 0.29091537835237463,
+    "CarbonUD": 0.1738253652987455,
+    "glass_biax": 0.007152579555622454
+   }
+  },
+  {
+   "eta": 0.4,
+   "variant": "C",
+   "level": "m3",
+   "n_tris": 106422,
+   "n_nodes": 60756,
+   "min_angle_deg": 20.00013384189182,
+   "n_below_10deg": 0,
+   "min_area": 9.471422237056568e-13,
+   "n_area_below_1e-9": 174,
+   "inverted": 0,
+   "cavity_triangles": 0,
+   "area_ratio": {
+    "Gelcoat": 0.999943032978693,
+    "glass_uni": 0.8944550441698986,
+    "glass_triax": 0.9999916851946575,
+    "medium_density_foam": 0.9997575587881465,
+    "CarbonUD": 1.0000239466389,
+    "glass_biax": 1.0001325010606525
+   },
+   "gate_GM_met": false,
+   "area_total_ratio": 1.0047361529203511,
+   "adhesive_area": 0.008009017121499994,
+   "area_by_name": {
+    "Gelcoat": 0.010229917026499977,
+    "adhesive": 0.008009017121499994,
+    "glass_uni": 0.0444804405095,
+    "glass_triax": 0.0369738581875,
+    "medium_density_foam": 0.2908448484755001,
+    "CarbonUD": 0.17382952783199998,
+    "glass_biax": 0.007153527279999976
+   },
+   "T79_area": {
+    "Gelcoat": 0.010230499827601637,
+    "glass_uni": 0.0497290957208254,
+    "glass_triax": 0.036974165620489836,
+    "medium_density_foam": 0.29091537835237463,
+    "CarbonUD": 0.1738253652987455,
+    "glass_biax": 0.007152579555622454
+   }
+  },
+  {
+   "eta": 0.4,
+   "variant": "C",
+   "level": "m4",
+   "n_tris": 193221,
+   "n_nodes": 108626,
+   "min_angle_deg": 20.000319021286472,
+   "n_below_10deg": 0,
+   "min_area": 9.467546701053228e-13,
+   "n_area_below_1e-9": 170,
+   "inverted": 0,
+   "cavity_triangles": 0,
+   "area_ratio": {
+    "Gelcoat": 0.9999520678745022,
+    "glass_uni": 0.8944548293861821,
+    "glass_triax": 1.0000019188130131,
+    "medium_density_foam": 0.9997573673063473,
+    "CarbonUD": 1.00002402249952,
+    "glass_biax": 1.0001282049881992
+   },
+   "gate_GM_met": false,
+   "area_total_ratio": 1.0047365869063667,
+   "adhesive_area": 0.008008877100999992,
+   "area_by_name": {
+    "Gelcoat": 0.010230009457999996,
+    "adhesive": 0.008008877100999992,
+    "glass_uni": 0.04448042982850001,
+    "glass_triax": 0.03697423656699998,
+    "medium_density_foam": 0.2908447927705,
+    "CarbonUD": 0.17382954101849998,
+    "glass_biax": 0.007153496551999977
+   },
+   "T79_area": {
+    "Gelcoat": 0.010230499827601637,
+    "glass_uni": 0.0497290957208254,
+    "glass_triax": 0.036974165620489836,
+    "medium_density_foam": 0.29091537835237463,
+    "CarbonUD": 0.1738253652987455,
+    "glass_biax": 0.007152579555622454
+   }
+  },
+  {
+   "eta": 0.4,
+   "variant": "O",
+   "level": "m2",
+   "n_tris": 67072,
+   "n_nodes": 38333,
+   "min_angle_deg": 20.010708209163745,
+   "n_below_10deg": 0,
+   "min_area": 9.46615292595785e-13,
+   "n_area_below_1e-9": 98,
+   "inverted": 0,
+   "cavity_triangles": 0,
+   "area_ratio": {
+    "Gelcoat": 0.9999544205943498,
+    "glass_uni": 0.9996085926549986,
+    "glass_triax": 0.9999889386147592,
+    "medium_density_foam": 0.9997550617510212,
+    "CarbonUD": 1.0000229680475439,
+    "glass_biax": 1.0001507270026322
+   },
+   "gate_GM_met": true,
+   "area_total_ratio": 0.9998478880339278,
+   "adhesive_area": 0.0,
+   "area_by_name": {
+    "Gelcoat": 0.010230033527499991,
+    "glass_uni": 0.04970963138749999,
+    "glass_triax": 0.03697375663499995,
+    "medium_density_foam": 0.290844122049,
+    "CarbonUD": 0.173829357728,
+    "glass_biax": 0.007153657642499962
+   },
+   "T79_area": {
+    "Gelcoat": 0.010230499827601637,
+    "glass_uni": 0.0497290957208254,
+    "glass_triax": 0.036974165620489836,
+    "medium_density_foam": 0.29091537835237463,
+    "CarbonUD": 0.1738253652987455,
+    "glass_biax": 0.007152579555622454
+   }
+  },
+  {
+   "eta": 0.4,
+   "variant": "O",
+   "level": "m3",
+   "n_tris": 106276,
+   "n_nodes": 60689,
+   "min_angle_deg": 20.025927129180054,
+   "n_below_10deg": 0,
+   "min_area": 9.471422237056568e-13,
+   "n_area_below_1e-9": 146,
+   "inverted": 0,
+   "cavity_triangles": 1,
+   "area_ratio": {
+    "Gelcoat": 0.9999448592335505,
+    "glass_uni": 0.9996187978174422,
+    "glass_triax": 0.9999916851946575,
+    "medium_density_foam": 0.9997575587881465,
+    "CarbonUD": 1.0000239466389003,
+    "glass_biax": 1.0001325010606525
+   },
+   "gate_GM_met": true,
+   "area_total_ratio": 0.9998501337014339,
+   "adhesive_area": 0.0,
+   "area_by_name": {
+    "Gelcoat": 0.010229935709999981,
+    "glass_uni": 0.049710138880999996,
+    "glass_triax": 0.0369738581875,
+    "medium_density_foam": 0.2908448484755001,
+    "CarbonUD": 0.173829527832,
+    "glass_biax": 0.007153527279999976
+   },
+   "T79_area": {
+    "Gelcoat": 0.010230499827601637,
+    "glass_uni": 0.0497290957208254,
+    "glass_triax": 0.036974165620489836,
+    "medium_density_foam": 0.29091537835237463,
+    "CarbonUD": 0.1738253652987455,
+    "glass_biax": 0.007152579555622454
+   }
+  },
+  {
+   "eta": 0.5,
+   "variant": "Y",
+   "level": "m1",
+   "n_tris": 43742,
+   "n_nodes": 26644,
+   "min_angle_deg": 1.6781153369805168,
+   "n_below_10deg": 3,
+   "min_area": 9.993269535223582e-13,
+   "n_area_below_1e-9": 56,
+   "inverted": 0,
+   "cavity_triangles": 1,
+   "area_ratio": {
+    "Gelcoat": 0.9999172655556576,
+    "glass_uni": 0.9997391653523321,
+    "glass_triax": 0.9999877864667496,
+    "medium_density_foam": 0.9999054755264148,
+    "CarbonUD": 0.9993643018328192,
+    "glass_biax": 0.9998080560578405
+   },
+   "gate_GM_met": true,
+   "area_total_ratio": 0.9998343026266838,
+   "adhesive_area": 6.169004050000068e-05,
+   "area_by_name": {
+    "Gelcoat": 0.008916120183000007,
+    "glass_uni": 0.04863021778049998,
+    "adhesive": 6.169004050000068e-05,
+    "glass_triax": 0.0322325347055,
+    "medium_density_foam": 0.1823168320239999,
+    "CarbonUD": 0.160748433443,
+    "glass_biax": 0.0048219339050000615
+   },
+   "T79_area": {
+    "Gelcoat": 0.008916857914284825,
+    "glass_uni": 0.04864290553562691,
+    "glass_triax": 0.03223292838344257,
+    "medium_density_foam": 0.18233406705570498,
+    "CarbonUD": 0.160850685929235,
+    "glass_biax": 0.004822859623688714
+   }
+  },
+  {
+   "eta": 0.5,
+   "variant": "Y",
+   "level": "m2",
+   "n_tris": 58221,
+   "n_nodes": 33429,
+   "min_angle_deg": 1.8388692720506183,
+   "n_below_10deg": 3,
+   "min_area": 1.0088608821413938e-12,
+   "n_area_below_1e-9": 97,
+   "inverted": 0,
+   "cavity_triangles": 4,
+   "area_ratio": {
+    "Gelcoat": 0.9999429410236533,
+    "glass_uni": 0.9997489445892993,
+    "glass_triax": 0.9999899990178134,
+    "medium_density_foam": 0.9999058423722879,
+    "CarbonUD": 0.9993660693384928,
+    "glass_biax": 0.9999136244425179
+   },
+   "gate_GM_met": true,
+   "area_total_ratio": 0.9998377772074107,
+   "adhesive_area": 6.157492650000033e-05,
+   "area_by_name": {
+    "Gelcoat": 0.008916349127500008,
+    "glass_uni": 0.04863069347099999,
+    "adhesive": 6.157492650000033e-05,
+    "glass_triax": 0.032232606022499985,
+    "medium_density_foam": 0.18231689891249991,
+    "CarbonUD": 0.1607487177475,
+    "glass_biax": 0.00482244304650006
+   },
+   "T79_area": {
+    "Gelcoat": 0.008916857914284825,
+    "glass_uni": 0.04864290553562691,
+    "glass_triax": 0.03223292838344257,
+    "medium_density_foam": 0.18233406705570498,
+    "CarbonUD": 0.160850685929235,
+    "glass_biax": 0.004822859623688714
+   }
+  },
+  {
+   "eta": 0.5,
+   "variant": "Y",
+   "level": "m3",
+   "n_tris": 94817,
+   "n_nodes": 53756,
+   "min_angle_deg": 2.1071185138718986,
+   "n_below_10deg": 1,
+   "min_area": 9.40895239917389e-13,
+   "n_area_below_1e-9": 148,
+   "inverted": 0,
+   "cavity_triangles": 2,
+   "area_ratio": {
+    "Gelcoat": 0.9999362796525078,
+    "glass_uni": 0.9997498500348008,
+    "glass_triax": 1.0000029325153554,
+    "medium_density_foam": 0.9999069833165083,
+    "CarbonUD": 0.9993670521754578,
+    "glass_biax": 0.9999224228532754
+   },
+   "gate_GM_met": true,
+   "area_total_ratio": 0.9998394636315463,
+   "adhesive_area": 6.150315749999957e-05,
+   "area_by_name": {
+    "Gelcoat": 0.008916289728999988,
+    "glass_uni": 0.048630737514499985,
+    "adhesive": 6.150315749999957e-05,
+    "glass_triax": 0.032233022907,
+    "medium_density_foam": 0.1823171069454999,
+    "CarbonUD": 0.16074887583749997,
+    "glass_biax": 0.004822485480000055
+   },
+   "T79_area": {
+    "Gelcoat": 0.008916857914284825,
+    "glass_uni": 0.04864290553562691,
+    "glass_triax": 0.03223292838344257,
+    "medium_density_foam": 0.18233406705570498,
+    "CarbonUD": 0.160850685929235,
+    "glass_biax": 0.004822859623688714
+   }
+  },
+  {
+   "eta": 0.5,
+   "variant": "Y",
+   "level": "m4",
+   "n_tris": 165473,
+   "n_nodes": 93358,
+   "min_angle_deg": 2.5961797894124286,
+   "n_below_10deg": 1,
+   "min_area": 9.403715240966923e-13,
+   "n_area_below_1e-9": 128,
+   "inverted": 0,
+   "cavity_triangles": 1,
+   "area_ratio": {
+    "Gelcoat": 0.9999466711492543,
+    "glass_uni": 0.9997503642310588,
+    "glass_triax": 1.0000052938738737,
+    "medium_density_foam": 0.9999076412105705,
+    "CarbonUD": 0.999367659571065,
+    "glass_biax": 0.9999175707526823
+   },
+   "gate_GM_met": true,
+   "area_total_ratio": 0.999840295982498,
+   "adhesive_area": 6.147952050000013e-05,
+   "area_by_name": {
+    "Gelcoat": 0.008916382388499993,
+    "glass_uni": 0.04863076252649999,
+    "adhesive": 6.147952050000013e-05,
+    "glass_triax": 0.03223309902050001,
+    "medium_density_foam": 0.18231722690199997,
+    "CarbonUD": 0.1607489735375,
+    "glass_biax": 0.0048224620790000144
+   },
+   "T79_area": {
+    "Gelcoat": 0.008916857914284825,
+    "glass_uni": 0.04864290553562691,
+    "glass_triax": 0.03223292838344257,
+    "medium_density_foam": 0.18233406705570498,
+    "CarbonUD": 0.160850685929235,
+    "glass_biax": 0.004822859623688714
+   }
+  },
+  {
+   "eta": 0.5,
+   "variant": "C",
+   "level": "m1",
+   "n_tris": 43211,
+   "n_nodes": 26365,
+   "min_angle_deg": 20.02122199448404,
+   "n_below_10deg": 0,
+   "min_area": 9.993269535223582e-13,
+   "n_area_below_1e-9": 32,
+   "inverted": 0,
+   "cavity_triangles": 0,
+   "area_ratio": {
+    "Gelcoat": 0.9999197459136729,
+    "glass_uni": 0.8942588689144054,
+    "glass_triax": 0.9999877864667496,
+    "medium_density_foam": 0.9999054755264148,
+    "CarbonUD": 0.9993643018328192,
+    "glass_biax": 0.9998080560578408
+   },
+   "gate_GM_met": false,
+   "area_total_ratio": 0.9996034520699927,
+   "adhesive_area": 0.005091469574999979,
+   "area_by_name": {
+    "Gelcoat": 0.008916142300000006,
+    "adhesive": 0.005091469574999979,
+    "glass_uni": 0.043499349684999994,
+    "glass_triax": 0.0322325347055,
+    "medium_density_foam": 0.1823168320239999,
+    "CarbonUD": 0.160748433443,
+    "glass_biax": 0.004821933905000063
+   },
+   "T79_area": {
+    "Gelcoat": 0.008916857914284825,
+    "glass_uni": 0.04864290553562691,
+    "glass_triax": 0.03223292838344257,
+    "medium_density_foam": 0.18233406705570498,
+    "CarbonUD": 0.160850685929235,
+    "glass_biax": 0.004822859623688714
+   }
+  },
+  {
+   "eta": 0.5,
+   "variant": "C",
+   "level": "m2",
+   "n_tris": 57881,
+   "n_nodes": 33263,
+   "min_angle_deg": 20.002696144206592,
+   "n_below_10deg": 0,
+   "min_area": 1.0088608821413938e-12,
+   "n_area_below_1e-9": 66,
+   "inverted": 0,
+   "cavity_triangles": 0,
+   "area_ratio": {
+    "Gelcoat": 0.999941089530655,
+    "glass_uni": 0.8942721624356886,
+    "glass_triax": 0.9999899990178134,
+    "medium_density_foam": 0.9999058423722879,
+    "CarbonUD": 0.9993660693384927,
+    "glass_biax": 0.9999136244425175
+   },
+   "gate_GM_met": false,
+   "area_total_ratio": 0.9996070246897102,
+   "adhesive_area": 0.005091265063999993,
+   "area_by_name": {
+    "Gelcoat": 0.008916332618000011,
+    "adhesive": 0.005091265063999993,
+    "glass_uni": 0.04349999632050001,
+    "glass_triax": 0.032232606022499985,
+    "medium_density_foam": 0.18231689891249991,
+    "CarbonUD": 0.16074871774749996,
+    "glass_biax": 0.004822443046500058
+   },
+   "T79_area": {
+    "Gelcoat": 0.008916857914284825,
+    "glass_uni": 0.04864290553562691,
+    "glass_triax": 0.03223292838344257,
+    "medium_density_foam": 0.18233406705570498,
+    "CarbonUD": 0.160850685929235,
+    "glass_biax": 0.004822859623688714
+   }
+  },
+  {
+   "eta": 0.5,
+   "variant": "C",
+   "level": "m3",
+   "n_tris": 94506,
+   "n_nodes": 53608,
+   "min_angle_deg": 20.001043624562527,
+   "n_below_10deg": 0,
+   "min_area": 9.40895239917389e-13,
+   "n_area_below_1e-9": 139,
+   "inverted": 0,
+   "cavity_triangles": 0,
+   "area_ratio": {
+    "Gelcoat": 0.9999337502861978,
+    "glass_uni": 0.8942742784996625,
+    "glass_triax": 1.0000029325153554,
+    "medium_density_foam": 0.9999069833165086,
+    "CarbonUD": 0.9993670521754581,
+    "glass_biax": 0.9999224228532756
+   },
+   "gate_GM_met": false,
+   "area_total_ratio": 0.9996086589941927,
+   "adhesive_area": 0.005091117633499996,
+   "area_by_name": {
+    "Gelcoat": 0.008916267174999989,
+    "adhesive": 0.005091117633499996,
+    "glass_uni": 0.04350009925199999,
+    "glass_triax": 0.032233022907,
+    "medium_density_foam": 0.18231710694549996,
+    "CarbonUD": 0.1607488758375,
+    "glass_biax": 0.004822485480000056
+   },
+   "T79_area": {
+    "Gelcoat": 0.008916857914284825,
+    "glass_uni": 0.04864290553562691,
+    "glass_triax": 0.03223292838344257,
+    "medium_density_foam": 0.18233406705570498,
+    "CarbonUD": 0.160850685929235,
+    "glass_biax": 0.004822859623688714
+   }
+  },
+  {
+   "eta": 0.5,
+   "variant": "C",
+   "level": "m4",
+   "n_tris": 165121,
+   "n_nodes": 93191,
+   "min_angle_deg": 20.003195993553526,
+   "n_below_10deg": 0,
+   "min_area": 9.403715240966923e-13,
+   "n_area_below_1e-9": 109,
+   "inverted": 0,
+   "cavity_triangles": 0,
+   "area_ratio": {
+    "Gelcoat": 0.9999485335205246,
+    "glass_uni": 0.8942750295855526,
+    "glass_triax": 1.0000052938738735,
+    "medium_density_foam": 0.9999076412105705,
+    "CarbonUD": 0.999367659571065,
+    "glass_biax": 0.9999175707526816
+   },
+   "gate_GM_met": false,
+   "area_total_ratio": 0.9996095248170261,
+   "adhesive_area": 0.0050910579669999935,
+   "area_by_name": {
+    "Gelcoat": 0.008916398994999995,
+    "adhesive": 0.0050910579669999935,
+    "glass_uni": 0.043500135786999995,
+    "glass_triax": 0.032233099020500006,
+    "medium_density_foam": 0.18231722690199997,
+    "CarbonUD": 0.1607489735375,
+    "glass_biax": 0.004822462079000011
+   },
+   "T79_area": {
+    "Gelcoat": 0.008916857914284825,
+    "glass_uni": 0.04864290553562691,
+    "glass_triax": 0.03223292838344257,
+    "medium_density_foam": 0.18233406705570498,
+    "CarbonUD": 0.160850685929235,
+    "glass_biax": 0.004822859623688714
+   }
+  },
+  {
+   "eta": 0.5,
+   "variant": "O",
+   "level": "m2",
+   "n_tris": 57878,
+   "n_nodes": 33256,
+   "min_angle_deg": 20.002696144206592,
+   "n_below_10deg": 0,
+   "min_area": 1.0088608821413938e-12,
+   "n_area_below_1e-9": 33,
+   "inverted": 0,
+   "cavity_triangles": 0,
+   "area_ratio": {
+    "Gelcoat": 0.9999429410236533,
+    "glass_uni": 0.9997490090694116,
+    "glass_triax": 0.9999899990178134,
+    "medium_density_foam": 0.9999058423722879,
+    "CarbonUD": 0.9993660693384928,
+    "glass_biax": 0.9999136244425175
+   },
+   "gate_GM_met": true,
+   "area_total_ratio": 0.9996971382234372,
+   "adhesive_area": 0.0,
+   "area_by_name": {
+    "Gelcoat": 0.008916349127500008,
+    "glass_uni": 0.048630696607499996,
+    "glass_triax": 0.032232606022499985,
+    "medium_density_foam": 0.18231689891249991,
+    "CarbonUD": 0.1607487177475,
+    "glass_biax": 0.004822443046500058
+   },
+   "T79_area": {
+    "Gelcoat": 0.008916857914284825,
+    "glass_uni": 0.04864290553562691,
+    "glass_triax": 0.03223292838344257,
+    "medium_density_foam": 0.18233406705570498,
+    "CarbonUD": 0.160850685929235,
+    "glass_biax": 0.004822859623688714
+   }
+  },
+  {
+   "eta": 0.5,
+   "variant": "O",
+   "level": "m3",
+   "n_tris": 94462,
+   "n_nodes": 53588,
+   "min_angle_deg": 20.001043624562527,
+   "n_below_10deg": 0,
+   "min_area": 9.40895239917389e-13,
+   "n_area_below_1e-9": 139,
+   "inverted": 0,
+   "cavity_triangles": 0,
+   "area_ratio": {
+    "Gelcoat": 0.9999362796525075,
+    "glass_uni": 0.999749844967258,
+    "glass_triax": 1.0000029325153554,
+    "medium_density_foam": 0.9999069833165084,
+    "CarbonUD": 0.9993670521754581,
+    "glass_biax": 0.9999224228532756
+   },
+   "gate_GM_met": true,
+   "area_total_ratio": 0.9996989808512101,
+   "adhesive_area": 0.0,
+   "area_by_name": {
+    "Gelcoat": 0.008916289728999986,
+    "glass_uni": 0.048630737267999984,
+    "glass_triax": 0.032233022907,
+    "medium_density_foam": 0.18231710694549993,
+    "CarbonUD": 0.1607488758375,
+    "glass_biax": 0.004822485480000056
+   },
+   "T79_area": {
+    "Gelcoat": 0.008916857914284825,
+    "glass_uni": 0.04864290553562691,
+    "glass_triax": 0.03223292838344257,
+    "medium_density_foam": 0.18233406705570498,
+    "CarbonUD": 0.160850685929235,
+    "glass_biax": 0.004822859623688714
+   }
+  },
+  {
+   "eta": 0.6,
+   "variant": "Y",
+   "level": "m1",
+   "n_tris": 37452,
+   "n_nodes": 22972,
+   "min_angle_deg": 20.03401364940282,
+   "n_below_10deg": 0,
+   "min_area": 1.014113440252225e-12,
+   "n_area_below_1e-9": 45,
+   "inverted": 0,
+   "cavity_triangles": 0,
+   "area_ratio": {
+    "Gelcoat": 0.999898532793137,
+    "glass_uni": 0.9984424927138222,
+    "glass_triax": 0.9999541552000625,
+    "medium_density_foam": 1.000026399727902,
+    "CarbonUD": 1.000170357138871,
+    "glass_biax": 0.9992993851866651
+   },
+   "gate_GM_met": true,
+   "area_total_ratio": 0.999919361302555,
+   "adhesive_area": 0.0,
+   "area_by_name": {
+    "Gelcoat": 0.007782374232499993,
+    "glass_uni": 0.0313632320555,
+    "glass_triax": 0.028140663008499996,
+    "medium_density_foam": 0.10437104426850001,
+    "CarbonUD": 0.14480466058849997,
+    "glass_biax": 0.0031205494364999675
+   },
+   "T79_area": {
+    "Gelcoat": 0.007783163968408424,
+    "glass_uni": 0.03141215671846356,
+    "glass_triax": 0.02814195317071296,
+    "medium_density_foam": 0.10436828897406951,
+    "CarbonUD": 0.14477999628256752,
+    "glass_biax": 0.003122737272491228
+   }
+  },
+  {
+   "eta": 0.6,
+   "variant": "Y",
+   "level": "m2",
+   "n_tris": 48518,
+   "n_nodes": 28135,
+   "min_angle_deg": 20.000018282938363,
+   "n_below_10deg": 0,
+   "min_area": 9.39962630066957e-13,
+   "n_area_below_1e-9": 102,
+   "inverted": 0,
+   "cavity_triangles": 0,
+   "area_ratio": {
+    "Gelcoat": 0.999934767992748,
+    "glass_uni": 0.9984352385000459,
+    "glass_triax": 0.9999761446652656,
+    "medium_density_foam": 1.0000327359005696,
+    "CarbonUD": 1.0001719084201652,
+    "glass_biax": 0.9993148802462168
+   },
+   "gate_GM_met": true,
+   "area_total_ratio": 0.999924390137908,
+   "adhesive_area": 0.0,
+   "area_by_name": {
+    "Gelcoat": 0.007782656256999993,
+    "glass_uni": 0.03136300418499999,
+    "glass_triax": 0.028141281834999993,
+    "medium_density_foam": 0.104371705564,
+    "CarbonUD": 0.144804885183,
+    "glass_biax": 0.0031205978234999693
+   },
+   "T79_area": {
+    "Gelcoat": 0.007783163968408424,
+    "glass_uni": 0.03141215671846356,
+    "glass_triax": 0.02814195317071296,
+    "medium_density_foam": 0.10436828897406951,
+    "CarbonUD": 0.14477999628256752,
+    "glass_biax": 0.003122737272491228
+   }
+  },
+  {
+   "eta": 0.6,
+   "variant": "Y",
+   "level": "m3",
+   "n_tris": 81763,
+   "n_nodes": 46454,
+   "min_angle_deg": 20.009199406281247,
+   "n_below_10deg": 0,
+   "min_area": 9.452097504716551e-13,
+   "n_area_below_1e-9": 51,
+   "inverted": 0,
+   "cavity_triangles": 0,
+   "area_ratio": {
+    "Gelcoat": 0.9999259307126559,
+    "glass_uni": 0.9984388456067159,
+    "glass_triax": 0.9999885648763961,
+    "medium_density_foam": 1.000033174520389,
+    "CarbonUD": 1.000173224378895,
+    "glass_biax": 0.9993255929629932
+   },
+   "gate_GM_met": true,
+   "area_total_ratio": 0.999926467084932,
+   "adhesive_area": 0.0,
+   "area_by_name": {
+    "Gelcoat": 0.007782587475000002,
+    "glass_uni": 0.031363117492000006,
+    "glass_triax": 0.028141631363999997,
+    "medium_density_foam": 0.10437175134200004,
+    "CarbonUD": 0.14480507570749998,
+    "glass_biax": 0.0031206312764999362
+   },
+   "T79_area": {
+    "Gelcoat": 0.007783163968408424,
+    "glass_uni": 0.03141215671846356,
+    "glass_triax": 0.02814195317071296,
+    "medium_density_foam": 0.10436828897406951,
+    "CarbonUD": 0.14477999628256752,
+    "glass_biax": 0.003122737272491228
+   }
+  },
+  {
+   "eta": 0.6,
+   "variant": "Y",
+   "level": "m4",
+   "n_tris": 141173,
+   "n_nodes": 79894,
+   "min_angle_deg": 20.004664996142264,
+   "n_below_10deg": 0,
+   "min_area": 9.497241757495804e-13,
+   "n_area_below_1e-9": 41,
+   "inverted": 0,
+   "cavity_triangles": 0,
+   "area_ratio": {
+    "Gelcoat": 0.9999508002259762,
+    "glass_uni": 0.99844178493052,
+    "glass_triax": 0.9999946982459945,
+    "medium_density_foam": 1.0000330696849056,
+    "CarbonUD": 1.0001740888560549,
+    "glass_biax": 0.999327357600718
+   },
+   "gate_GM_met": true,
+   "area_total_ratio": 0.9999282762588695,
+   "adhesive_area": 0.0,
+   "area_by_name": {
+    "Gelcoat": 0.007782781038499988,
+    "glass_uni": 0.03136320982249999,
+    "glass_triax": 0.028141803969000012,
+    "medium_density_foam": 0.10437174040050001,
+    "CarbonUD": 0.14480520086649998,
+    "glass_biax": 0.0031206367869999322
+   },
+   "T79_area": {
+    "Gelcoat": 0.007783163968408424,
+    "glass_uni": 0.03141215671846356,
+    "glass_triax": 0.02814195317071296,
+    "medium_density_foam": 0.10436828897406951,
+    "CarbonUD": 0.14477999628256752,
+    "glass_biax": 0.003122737272491228
+   }
+  },
+  {
+   "eta": 0.6,
+   "variant": "C",
+   "level": "m1",
+   "n_tris": 37592,
+   "n_nodes": 23035,
+   "min_angle_deg": 20.028344366287588,
+   "n_below_10deg": 0,
+   "min_area": 1.0096991545093355e-12,
+   "n_area_below_1e-9": 83,
+   "inverted": 0,
+   "cavity_triangles": 0,
+   "area_ratio": {
+    "Gelcoat": 0.9999009956090411,
+    "glass_uni": 0.906455906838883,
+    "glass_triax": 0.999953212994671,
+    "medium_density_foam": 1.000026399727902,
+    "CarbonUD": 1.000170357138871,
+    "glass_biax": 0.9992993851866568
+   },
+   "gate_GM_met": false,
+   "area_total_ratio": 0.9998096051106897,
+   "adhesive_area": 0.0028544254089999986,
+   "area_by_name": {
+    "Gelcoat": 0.007782393400999998,
+    "adhesive": 0.0028544254089999986,
+    "glass_triax": 0.02814063649299999,
+    "glass_uni": 0.028473735004000002,
+    "medium_density_foam": 0.10437104426850002,
+    "CarbonUD": 0.14480466058849997,
+    "glass_biax": 0.003120549436499942
+   },
+   "T79_area": {
+    "Gelcoat": 0.007783163968408424,
+    "glass_uni": 0.03141215671846356,
+    "glass_triax": 0.02814195317071296,
+    "medium_density_foam": 0.10436828897406951,
+    "CarbonUD": 0.14477999628256752,
+    "glass_biax": 0.003122737272491228
+   }
+  },
+  {
+   "eta": 0.6,
+   "variant": "C",
+   "level": "m2",
+   "n_tris": 48490,
+   "n_nodes": 28124,
+   "min_angle_deg": 20.000018282938363,
+   "n_below_10deg": 0,
+   "min_area": 9.39962630066957e-13,
+   "n_area_below_1e-9": 102,
+   "inverted": 0,
+   "cavity_triangles": 0,
+   "area_ratio": {
+    "Gelcoat": 0.9999319803732035,
+    "glass_uni": 0.9064676371222666,
+    "glass_triax": 0.9999769876593482,
+    "medium_density_foam": 1.0000327359005698,
+    "CarbonUD": 1.0001719084201652,
+    "glass_biax": 0.9993148802462168
+   },
+   "gate_GM_met": false,
+   "area_total_ratio": 0.9998162277360216,
+   "adhesive_area": 0.002854329079500003,
+   "area_by_name": {
+    "Gelcoat": 0.007782634560499997,
+    "adhesive": 0.002854329079500003,
+    "glass_triax": 0.028141305558499988,
+    "glass_uni": 0.0284741034775,
+    "medium_density_foam": 0.10437170556400001,
+    "CarbonUD": 0.144804885183,
+    "glass_biax": 0.0031205978234999693
+   },
+   "T79_area": {
+    "Gelcoat": 0.007783163968408424,
+    "glass_uni": 0.03141215671846356,
+    "glass_triax": 0.02814195317071296,
+    "medium_density_foam": 0.10436828897406951,
+    "CarbonUD": 0.14477999628256752,
+    "glass_biax": 0.003122737272491228
+   }
+  },
+  {
+   "eta": 0.6,
+   "variant": "C",
+   "level": "m3",
+   "n_tris": 81752,
+   "n_nodes": 46450,
+   "min_angle_deg": 20.009199406281247,
+   "n_below_10deg": 0,
+   "min_area": 9.452097504716551e-13,
+   "n_area_below_1e-9": 51,
+   "inverted": 0,
+   "cavity_triangles": 0,
+   "area_ratio": {
+    "Gelcoat": 0.999927313954747,
+    "glass_uni": 0.9064751910289319,
+    "glass_triax": 0.9999910387096648,
+    "medium_density_foam": 1.0000331745203888,
+    "CarbonUD": 1.0001732243788952,
+    "glass_biax": 0.9993255929629932
+   },
+   "gate_GM_met": false,
+   "area_total_ratio": 0.999818718669483,
+   "adhesive_area": 0.002854259057999998,
+   "area_by_name": {
+    "Gelcoat": 0.007782598241000005,
+    "adhesive": 0.002854259057999998,
+    "glass_triax": 0.028141700982499997,
+    "glass_uni": 0.028474340762000006,
+    "medium_density_foam": 0.10437175134200002,
+    "CarbonUD": 0.1448050757075,
+    "glass_biax": 0.0031206312764999362
+   },
+   "T79_area": {
+    "Gelcoat": 0.007783163968408424,
+    "glass_uni": 0.03141215671846356,
+    "glass_triax": 0.02814195317071296,
+    "medium_density_foam": 0.10436828897406951,
+    "CarbonUD": 0.14477999628256752,
+    "glass_biax": 0.003122737272491228
+   }
+  },
+  {
+   "eta": 0.6,
+   "variant": "C",
+   "level": "m4",
+   "n_tris": 141145,
+   "n_nodes": 79880,
+   "min_angle_deg": 20.004664996142264,
+   "n_below_10deg": 0,
+   "min_area": 9.497241757495804e-13,
+   "n_area_below_1e-9": 39,
+   "inverted": 0,
+   "cavity_triangles": 0,
+   "area_ratio": {
+    "Gelcoat": 0.9999495215043609,
+    "glass_uni": 0.9064776444580511,
+    "glass_triax": 0.9999954005959655,
+    "medium_density_foam": 1.0000330696849054,
+    "CarbonUD": 1.0001740888560549,
+    "glass_biax": 0.999327357600718
+   },
+   "gate_GM_met": false,
+   "area_total_ratio": 0.9998201971839814,
+   "adhesive_area": 0.002854239210999998,
+   "area_by_name": {
+    "Gelcoat": 0.007782771085999986,
+    "adhesive": 0.002854239210999998,
+    "glass_triax": 0.028141823734500006,
+    "glass_uni": 0.028474417829499995,
+    "medium_density_foam": 0.1043717404005,
+    "CarbonUD": 0.14480520086649998,
+    "glass_biax": 0.0031206367869999322
+   },
+   "T79_area": {
+    "Gelcoat": 0.007783163968408424,
+    "glass_uni": 0.03141215671846356,
+    "glass_triax": 0.02814195317071296,
+    "medium_density_foam": 0.10436828897406951,
+    "CarbonUD": 0.14477999628256752,
+    "glass_biax": 0.003122737272491228
+   }
+  },
+  {
+   "eta": 0.6,
+   "variant": "O",
+   "level": "m2",
+   "n_tris": 48518,
+   "n_nodes": 28135,
+   "min_angle_deg": 20.000018282938363,
+   "n_below_10deg": 0,
+   "min_area": 9.39962630066957e-13,
+   "n_area_below_1e-9": 102,
+   "inverted": 0,
+   "cavity_triangles": 0,
+   "area_ratio": {
+    "Gelcoat": 0.999934767992748,
+    "glass_uni": 0.9984352385000459,
+    "glass_triax": 0.9999761446652656,
+    "medium_density_foam": 1.0000327359005696,
+    "CarbonUD": 1.0001719084201652,
+    "glass_biax": 0.9993148802462168
+   },
+   "gate_GM_met": true,
+   "area_total_ratio": 0.999924390137908,
+   "adhesive_area": 0.0,
+   "area_by_name": {
+    "Gelcoat": 0.007782656256999993,
+    "glass_uni": 0.03136300418499999,
+    "glass_triax": 0.028141281834999993,
+    "medium_density_foam": 0.104371705564,
+    "CarbonUD": 0.144804885183,
+    "glass_biax": 0.0031205978234999693
+   },
+   "T79_area": {
+    "Gelcoat": 0.007783163968408424,
+    "glass_uni": 0.03141215671846356,
+    "glass_triax": 0.02814195317071296,
+    "medium_density_foam": 0.10436828897406951,
+    "CarbonUD": 0.14477999628256752,
+    "glass_biax": 0.003122737272491228
+   }
+  },
+  {
+   "eta": 0.6,
+   "variant": "O",
+   "level": "m3",
+   "n_tris": 81763,
+   "n_nodes": 46454,
+   "min_angle_deg": 20.009199406281247,
+   "n_below_10deg": 0,
+   "min_area": 9.452097504716551e-13,
+   "n_area_below_1e-9": 51,
+   "inverted": 0,
+   "cavity_triangles": 0,
+   "area_ratio": {
+    "Gelcoat": 0.9999259307126559,
+    "glass_uni": 0.9984388456067159,
+    "glass_triax": 0.9999885648763961,
+    "medium_density_foam": 1.000033174520389,
+    "CarbonUD": 1.000173224378895,
+    "glass_biax": 0.9993255929629932
+   },
+   "gate_GM_met": true,
+   "area_total_ratio": 0.999926467084932,
+   "adhesive_area": 0.0,
+   "area_by_name": {
+    "Gelcoat": 0.007782587475000002,
+    "glass_uni": 0.031363117492000006,
+    "glass_triax": 0.028141631363999997,
+    "medium_density_foam": 0.10437175134200004,
+    "CarbonUD": 0.14480507570749998,
+    "glass_biax": 0.0031206312764999362
+   },
+   "T79_area": {
+    "Gelcoat": 0.007783163968408424,
+    "glass_uni": 0.03141215671846356,
+    "glass_triax": 0.02814195317071296,
+    "medium_density_foam": 0.10436828897406951,
+    "CarbonUD": 0.14477999628256752,
+    "glass_biax": 0.003122737272491228
+   }
+  }
+ ]
+}

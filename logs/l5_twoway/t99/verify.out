@@ -1,0 +1,20 @@
+V1 m1 {'EA': 0.0, 'EI_edge': -0.0, 'EI_flap': 0.0, 'GJ': 0.00039, 'ec_c': 0.0, 'ec_h': -0.0, 'c_sc': 0.0, 'h_sc': -0.0, 'K11_over_cowper': -0.1249, 'K22_over_cowper': -0.01942}
+V1 m2 {'EA': 0.0, 'EI_edge': -0.0, 'EI_flap': 0.0, 'GJ': 4e-05, 'ec_c': 0.0, 'ec_h': -0.0, 'c_sc': 0.0, 'h_sc': -0.0, 'K11_over_cowper': -0.12485, 'K22_over_cowper': -0.01943}
+V1 m3 {'EA': -0.0, 'EI_edge': -0.0, 'EI_flap': 0.0, 'GJ': 1e-05, 'ec_c': 0.0, 'ec_h': 0.0, 'c_sc': 0.0, 'h_sc': 0.0, 'K11_over_cowper': -0.12485, 'K22_over_cowper': -0.01943}
+V1 m4 {'EA': -0.0, 'EI_edge': 0.0, 'EI_flap': -0.0, 'GJ': 1e-05, 'ec_c': -0.0, 'ec_h': 0.0, 'c_sc': 0.0, 'h_sc': -0.0, 'K11_over_cowper': -0.12485, 'K22_over_cowper': -0.01943}
+V2 m1 {'EA': -0.0001, 'EI_edge': -0.00019, 'EI_flap': -0.00019, 'GJ': -0.00019, 'c_sc': 0.0, 'h_sc': -0.0, 'K11_over_cowper': -0.05778}
+V2 m2 {'EA': -4e-05, 'EI_edge': -8e-05, 'EI_flap': -8e-05, 'GJ': -8e-05, 'c_sc': 0.0, 'h_sc': 0.0, 'K11_over_cowper': -0.05773}
+V2 m3 {'EA': -1e-05, 'EI_edge': -3e-05, 'EI_flap': -3e-05, 'GJ': -3e-05, 'c_sc': 0.0, 'h_sc': 0.0, 'K11_over_cowper': -0.0577}
+V2 m4 {'EA': -0.0, 'EI_edge': -1e-05, 'EI_flap': -1e-05, 'GJ': -1e-05, 'c_sc': -0.0, 'h_sc': -0.0, 'K11_over_cowper': -0.05769}
+V3_rot0 m1 {'c_sc': -0.00016, 'h_sc': -0.0, 'EA': 0.0, 'EI_edge': 0.0, 'EI_flap': 0.0}
+V3_rot0 m2 {'c_sc': -0.00029, 'h_sc': 0.0, 'EA': 0.0, 'EI_edge': -0.0, 'EI_flap': -0.0}
+V3_rot0 m3 {'c_sc': -0.00033, 'h_sc': -0.0, 'EA': -0.0, 'EI_edge': 0.0, 'EI_flap': 0.0}
+V3_rot0 m4 {'c_sc': -0.00037, 'h_sc': 0.0, 'EA': -0.0, 'EI_edge': -0.0, 'EI_flap': -0.0}
+V3_rot90 m1 {'c_sc': np.float64(0.0), 'h_sc': np.float64(-0.00016), 'EA': 0.0, 'EI_edge': 0.0, 'EI_flap': 0.0}
+V3_rot90 m2 {'c_sc': np.float64(-0.0), 'h_sc': np.float64(-0.00029), 'EA': 0.0, 'EI_edge': -0.0, 'EI_flap': 0.0}
+V3_rot90 m3 {'c_sc': np.float64(0.0), 'h_sc': np.float64(-0.00033), 'EA': 0.0, 'EI_edge': -0.0, 'EI_flap': 0.0}
+V3_rot90 m4 {'c_sc': np.float64(-0.0), 'h_sc': np.float64(-0.00037), 'EA': -0.0, 'EI_edge': -0.0, 'EI_flap': 0.0}
+V4 m1 {'c_sc': -0.00041, 'h_sc': 0.00016, 'EA': 0.00117, 'EI_edge': 0.00386, 'EI_flap': 0.00147, 'GJ': 0.00179, 'ec_c': 1e-05, 'ec_h': 0.00025}
+V4 m2 {'c_sc': -0.00042, 'h_sc': 0.00016, 'EA': 0.00117, 'EI_edge': 0.00385, 'EI_flap': 0.00147, 'GJ': 0.00158, 'ec_c': 1e-05, 'ec_h': 0.00025}
+V4 m3 {'c_sc': -0.00042, 'h_sc': 0.00016, 'EA': 0.00117, 'EI_edge': 0.00385, 'EI_flap': 0.00147, 'GJ': 0.00149, 'ec_c': 1e-05, 'ec_h': 0.00025}
+V4 m4 {'c_sc': -0.00042, 'h_sc': 0.00016, 'EA': 0.00117, 'EI_edge': 0.00385, 'EI_flap': 0.00147, 'GJ': 0.00142, 'ec_c': 1e-05, 'ec_h': 0.00025}
