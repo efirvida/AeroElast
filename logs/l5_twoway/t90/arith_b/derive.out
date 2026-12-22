@@ -1,0 +1,10 @@
+source sha256 af51499e4d4b35293f9c6bca7701a9af6df0b3884c532891b1cc133efd420978
+derived /scratch/leahk/eduardo.donestevez/l5_twoway/t90/IEA-15-240-RWT_resampled.yaml 5f92514aea2abb45d115bdb648678576f64f29ff08ea6a43551654499fd9324d
+        circular n 101 LE  50 | max dev new->old 3.89e-05  old->new 5.83e-05 | max spacing old 3.14e-02 new 1.92e-02
+  SNL-FFA-W3-500 n 200 LE 100 | max dev new->old 2.91e-05  old->new 1.29e-04 | max spacing old 2.12e-02 new 1.68e-02
+      FFA-W3-211 n 200 LE 100 | max dev new->old 2.61e-05  old->new 1.19e-04 | max spacing old 1.97e-02 new 1.62e-02
+      FFA-W3-241 n 200 LE 100 | max dev new->old 2.61e-05  old->new 1.43e-04 | max spacing old 2.01e-02 new 1.64e-02
+ FFA-W3-270blend n 257 LE 129 | max dev new->old 2.65e-05  old->new 1.25e-04 | max spacing old 8.61e-03 new 1.65e-02
+      FFA-W3-301 n 200 LE 100 | max dev new->old 2.67e-05  old->new 1.20e-04 | max spacing old 2.05e-02 new 1.66e-02
+ FFA-W3-330blend n 257 LE 129 | max dev new->old 2.74e-05  old->new 1.23e-04 | max spacing old 8.73e-03 new 1.67e-02
+      FFA-W3-360 n 200 LE 100 | max dev new->old 2.79e-05  old->new 1.22e-04 | max spacing old 2.07e-02 new 1.67e-02

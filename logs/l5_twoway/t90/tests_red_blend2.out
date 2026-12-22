@@ -1,0 +1,8 @@
+tools/tests/test_l5tw_t90_blend.py:165: in test_frame_params_reproduce_the_unit_chord_frame
+    le, u, v, c = B.frame_params(pts * 2.5 + 1.0)
+                  ^^^^^^^^^^^^^^
+E   AttributeError: module 'l5tw_t90_blend' has no attribute 'frame_params'
+=========================== short test summary info ============================
+FAILED tools/tests/test_l5tw_t90_blend.py::test_mesh_tc_of_a_node_cloud_inside_an_outline_equals_the_outline_tc
+FAILED tools/tests/test_l5tw_t90_blend.py::test_frame_params_reproduce_the_unit_chord_frame
+======================= 2 failed, 13 deselected in 1.58s =======================

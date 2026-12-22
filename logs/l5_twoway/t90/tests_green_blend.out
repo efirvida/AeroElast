@@ -1,0 +1,10 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.9, pytest-9.0.3, pluggy-1.6.0
+rootdir: /scratch/leahk/eduardo.donestevez/fem-shell
+configfile: pyproject.toml
+plugins: anyio-4.13.0
+collected 13 items
+
+tools/tests/test_l5tw_t90_blend.py .............                         [100%]
+
+============================== 13 passed in 4.83s ==============================

@@ -1,0 +1,6 @@
+
+tools/tests/test_l5tw_t90_blend.py ................                      [ 34%]
+tools/tests/test_l5tw_t84_sonata.py ...                                  [ 41%]
+tools/tests/test_l7n_sonata.py ...........................               [100%]
+
+============================== 46 passed in 6.69s ==============================

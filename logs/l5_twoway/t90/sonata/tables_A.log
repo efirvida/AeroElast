@@ -1,0 +1,455 @@
+yaml /scratch/leahk/eduardo.donestevez/fem-shell/tests/IEA15MW/reference/upstream/IEA-15-240-RWT.yaml sha256 af51499e4d4b mesh 400 variant base cutoff_style 0
+WARNING: Input indicates windIO less than 2.1. SONATA supports testing with 2.1, but earlier versions may fail.
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+STATUS:	 Reading YAML Dictionary for Beam/Blade: IEA 15MW Offshore Reference Turbine, with taped chord tip design
+WARNING: Layer  5  start is trimmed for adhesive.
+WARNING: Layer  6  end is trimmed for adhesive.
+IEA 15MW Offshore Reference Turbine, with taped chord tip design 0.25
+INFO:	 Closing open discrete definition
+INFO:	 Closing open discrete definition
+INFO:	 Closing open discrete definition
+STATUS:	 Building Section at grid location 0.25
+STATUS:	 Building Segment 0, Layer: 1
+STATUS:	 Building Segment 0, Layer: 2
+STATUS:	 Building Segment 0, Layer: 3
+STATUS:	 Building Segment 0, Layer: 4
+STATUS:	 Building Segment 0, Layer: 5
+STATUS:	 Building Segment 0, Layer: 6
+STATUS:	 Building Segment 0, Layer: 7
+STATUS:	 Building Segment 0, Layer: 8
+STATUS:	 Building Segment 0, Layer: 9
+STATUS:	 Building Segment 0, Layer: 10
+STATUS:	 Building Segment 0, Layer: 11
+STATUS:	 Building Segment 0, Layer: 12
+STATUS:	 Building Web 2
+STATUS:	 Building Web 3
+STATUS:	 Building Web 4
+STATUS:	 Building Web 5
+STATUS:	 Building Web 6
+STATUS:	 Building Segment Boundaries 1
+STATUS:	 Building Segment 1, Layer: 1
+STATUS:	 Building Segment Boundaries 2
+STATUS:	 Building Segment 2, Layer: 1
+STATUS:	 Building Segment Boundaries 3
+STATUS:	 Building Segment 3, Layer: 1
+STATUS:	 Building Segment 3, Layer: 2
+STATUS:	 Building Segment Boundaries 4
+STATUS:	 Building Segment 4, Layer: 1
+STATUS:	 Building Segment Boundaries 5
+STATUS:	 Building Segment 5, Layer: 1
+STATUS:	 Building Segment Boundaries 6
+STATUS:	 Building Segment 6, Layer: 1
+STATUS:	 Meshing Section at grid location 0.25
+STATUS:	 Meshing Segment 6, Layer 1
+STATUS:	 Meshing Segment 5, Layer 1
+STATUS:	 Meshing Segment 4, Layer 1
+STATUS:	 Meshing Segment 3, Layer 2
+STATUS:	 Meshing Segment 3, Layer 1
+STATUS:	 Meshing Segment 2, Layer 1
+STATUS:	 Meshing Segment 1, Layer 1
+STATUS:	 Meshing Segment 0, Layer 12
+STATUS:	 Meshing Segment 0, Layer 11
+STATUS:	 Meshing Segment 0, Layer 10
+STATUS:	 Meshing Segment 0, Layer 9
+STATUS:	 Meshing Segment 0, Layer 8
+STATUS:	 Meshing Segment 0, Layer 7
+STATUS:	 Meshing Segment 0, Layer 6
+STATUS:	 Meshing Segment 0, Layer 5
+STATUS:	 Meshing Segment 0, Layer 4
+STATUS:	 Meshing Segment 0, Layer 3
+STATUS:	 Meshing Segment 0, Layer 2
+STATUS:	 Meshing Segment 0, Layer 1
+STATUS:	 Meshing Segment 6, Core
+STATUS:	 Meshing Segment 4, Core
+STATUS:	 Meshing Segment 2, Core
+STATUS:	 Consolidate Mesh on Web Interface 1
+STATUS:	 Consolidate Mesh on Web Interface 2
+STATUS:	 Consolidate Mesh on Web Interface 3
+STATUS:	 Consolidate Mesh on Web Interface 4
+STATUS:	 Consolidate Mesh on Web Interface 5
+STATUS:	 No mesh on Web Interface 5 to be consolidated.
+STATUS:	 If web does not appear, ensure that webs have isotropic core layer.
+STATUS:	 Splitting Quads into Trias
+STATUS:	 Running ANBAX at grid location 0.25
+
+Chain 0:
+(d1, d1) =  0.00013304472177018056
+(l1, l1) =  5.292725811504256e-28
+
+Chain 1:
+(d1, d1) =  3.32776628309087e-05
+(l1, l1) =  1.347418357984618e-33
+
+Chain 2:
+(d2, d2) =  0.00013968761127854776
+(l2, l2) =  7.516835238168798e-28
+(d3, d3) =  1.463781864343412
+(l3, l3) =  6.366849643063989e-30
+
+Chain 3:
+(d2, d2) =  0.0001021217645581282
+(l2, l2) =  1.69126622478644e-26
+(d3, d3) =  0.4555874864603608
+(l3, l3) =  5.133237092462405e-30
+residual chain 0 order 2 1.0028007106098478e+16
+residual chain 1 order 2 79875560031069.02
+residual chain 2 order 4 1.6379345780208508e+16
+residual chain 2 order 4 6.375869439619903e+19
+residual chain 3 order 4 3.1646852387390212e+16
+residual chain 3 order 4 6.726019250881437e+17
+
+STATUS:	 Transform to BeamDyn coordinates
+STATUS:	 Structural characteristics of ANBAX converted from SONATA/VABS to BeamDyn coordinate system definition!
+STATUS:	 Write BeamDyn input files
+Finished writing BeamDyn File
+Finished writing BeamDyn_Blade File
+eta 0.250000: ok 11s
+WARNING: Input indicates windIO less than 2.1. SONATA supports testing with 2.1, but earlier versions may fail.
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+STATUS:	 Reading YAML Dictionary for Beam/Blade: IEA 15MW Offshore Reference Turbine, with taped chord tip design
+WARNING: Layer  5  start is trimmed for adhesive.
+WARNING: Layer  6  end is trimmed for adhesive.
+IEA 15MW Offshore Reference Turbine, with taped chord tip design 0.4
+INFO:	 Closing open discrete definition
+INFO:	 Closing open discrete definition
+INFO:	 Closing open discrete definition
+STATUS:	 Building Section at grid location 0.4
+STATUS:	 Building Segment 0, Layer: 1
+STATUS:	 Building Segment 0, Layer: 2
+STATUS:	 Building Segment 0, Layer: 3
+STATUS:	 Building Segment 0, Layer: 4
+STATUS:	 Building Segment 0, Layer: 5
+STATUS:	 Building Segment 0, Layer: 6
+STATUS:	 Building Segment 0, Layer: 7
+STATUS:	 Building Segment 0, Layer: 8
+STATUS:	 Building Segment 0, Layer: 9
+STATUS:	 Building Segment 0, Layer: 10
+STATUS:	 Building Segment 0, Layer: 11
+STATUS:	 Building Segment 0, Layer: 12
+STATUS:	 Building Web 2
+STATUS:	 Building Web 3
+STATUS:	 Building Web 4
+STATUS:	 Building Web 5
+STATUS:	 Building Web 6
+STATUS:	 Building Segment Boundaries 1
+STATUS:	 Building Segment 1, Layer: 1
+STATUS:	 Building Segment Boundaries 2
+STATUS:	 Building Segment 2, Layer: 1
+STATUS:	 Building Segment Boundaries 3
+STATUS:	 Building Segment 3, Layer: 1
+STATUS:	 Building Segment 3, Layer: 2
+STATUS:	 Building Segment Boundaries 4
+STATUS:	 Building Segment 4, Layer: 1
+STATUS:	 Building Segment Boundaries 5
+STATUS:	 Building Segment 5, Layer: 1
+WARNING: There is an intersection in the structure.
+STATUS:	 Building Segment Boundaries 6
+STATUS:	 Building Segment 6, Layer: 1
+STATUS:	 Meshing Section at grid location 0.4
+STATUS:	 Meshing Segment 6, Layer 1
+STATUS:	 Meshing Segment 5, Layer 1
+STATUS:	 Meshing Segment 4, Layer 1
+STATUS:	 Meshing Segment 3, Layer 2
+STATUS:	 Meshing Segment 3, Layer 1
+STATUS:	 Meshing Segment 2, Layer 1
+STATUS:	 Meshing Segment 1, Layer 1
+STATUS:	 Meshing Segment 0, Layer 12
+STATUS:	 Meshing Segment 0, Layer 11
+STATUS:	 Meshing Segment 0, Layer 10
+STATUS:	 Meshing Segment 0, Layer 9
+STATUS:	 Meshing Segment 0, Layer 8
+STATUS:	 Meshing Segment 0, Layer 7
+STATUS:	 Meshing Segment 0, Layer 6
+STATUS:	 Meshing Segment 0, Layer 5
+STATUS:	 Meshing Segment 0, Layer 4
+STATUS:	 Meshing Segment 0, Layer 3
+STATUS:	 Meshing Segment 0, Layer 2
+STATUS:	 Meshing Segment 0, Layer 1
+STATUS:	 Meshing Segment 6, Core
+STATUS:	 Meshing Segment 4, Core
+STATUS:	 Meshing Segment 2, Core
+STATUS:	 Consolidate Mesh on Web Interface 1
+STATUS:	 Consolidate Mesh on Web Interface 2
+STATUS:	 Consolidate Mesh on Web Interface 3
+STATUS:	 Consolidate Mesh on Web Interface 4
+STATUS:	 Consolidate Mesh on Web Interface 5
+STATUS:	 No mesh on Web Interface 5 to be consolidated.
+STATUS:	 If web does not appear, ensure that webs have isotropic core layer.
+STATUS:	 Splitting Quads into Trias
+STATUS:	 Running ANBAX at grid location 0.4
+
+Chain 0:
+(d1, d1) =  6.051719167514847e-05
+(l1, l1) =  1.3876496225261146e-30
+
+Chain 1:
+(d1, d1) =  1.4595833813481273e-05
+(l1, l1) =  2.560619783986692e-33
+
+Chain 2:
+(d2, d2) =  5.8956272458002756e-05
+(l2, l2) =  8.078856947593956e-29
+(d3, d3) =  0.796673868178423
+(l3, l3) =  1.3032640789452447e-28
+
+Chain 3:
+(d2, d2) =  2.4646314533967245e-05
+(l2, l2) =  5.492978386430112e-28
+(d3, d3) =  0.13818950815522107
+(l3, l3) =  1.1884491127847245e-28
+residual chain 0 order 2 758442872505411.4
+residual chain 1 order 2 64361677310735.28
+residual chain 2 order 4 1.7253165595057302e+16
+residual chain 2 order 4 1.4948192796804639e+19
+residual chain 3 order 4 1.556287648857929e+16
+residual chain 3 order 4 6.193352640613277e+16
+
+STATUS:	 Transform to BeamDyn coordinates
+STATUS:	 Structural characteristics of ANBAX converted from SONATA/VABS to BeamDyn coordinate system definition!
+STATUS:	 Write BeamDyn input files
+Finished writing BeamDyn File
+Finished writing BeamDyn_Blade File
+eta 0.400000: ok 8s
+WARNING: Input indicates windIO less than 2.1. SONATA supports testing with 2.1, but earlier versions may fail.
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+STATUS:	 Reading YAML Dictionary for Beam/Blade: IEA 15MW Offshore Reference Turbine, with taped chord tip design
+WARNING: Layer  5  start is trimmed for adhesive.
+WARNING: Layer  6  end is trimmed for adhesive.
+IEA 15MW Offshore Reference Turbine, with taped chord tip design 0.5
+INFO:	 Closing open discrete definition
+INFO:	 Closing open discrete definition
+INFO:	 Closing open discrete definition
+STATUS:	 Building Section at grid location 0.5
+STATUS:	 Building Segment 0, Layer: 1
+STATUS:	 Building Segment 0, Layer: 2
+STATUS:	 Building Segment 0, Layer: 3
+STATUS:	 Building Segment 0, Layer: 4
+STATUS:	 Building Segment 0, Layer: 5
+STATUS:	 Building Segment 0, Layer: 6
+STATUS:	 Building Segment 0, Layer: 7
+STATUS:	 Building Segment 0, Layer: 8
+STATUS:	 Building Segment 0, Layer: 9
+STATUS:	 Building Segment 0, Layer: 10
+STATUS:	 Building Segment 0, Layer: 11
+STATUS:	 Building Segment 0, Layer: 12
+STATUS:	 Building Web 2
+STATUS:	 Building Web 3
+STATUS:	 Building Web 4
+STATUS:	 Building Web 5
+STATUS:	 Building Web 6
+STATUS:	 Building Segment Boundaries 1
+STATUS:	 Building Segment 1, Layer: 1
+STATUS:	 Building Segment Boundaries 2
+STATUS:	 Building Segment 2, Layer: 1
+STATUS:	 Building Segment Boundaries 3
+STATUS:	 Building Segment 3, Layer: 1
+STATUS:	 Building Segment 3, Layer: 2
+STATUS:	 Building Segment Boundaries 4
+STATUS:	 Building Segment 4, Layer: 1
+STATUS:	 Building Segment Boundaries 5
+STATUS:	 Building Segment 5, Layer: 1
+WARNING: There is an intersection in the structure.
+STATUS:	 Building Segment Boundaries 6
+STATUS:	 Building Segment 6, Layer: 1
+STATUS:	 Meshing Section at grid location 0.5
+STATUS:	 Meshing Segment 6, Layer 1
+STATUS:	 Meshing Segment 5, Layer 1
+STATUS:	 Meshing Segment 4, Layer 1
+STATUS:	 Meshing Segment 3, Layer 2
+STATUS:	 Meshing Segment 3, Layer 1
+STATUS:	 Meshing Segment 2, Layer 1
+STATUS:	 Meshing Segment 1, Layer 1
+STATUS:	 Meshing Segment 0, Layer 12
+STATUS:	 Meshing Segment 0, Layer 11
+STATUS:	 Meshing Segment 0, Layer 10
+STATUS:	 Meshing Segment 0, Layer 9
+STATUS:	 Meshing Segment 0, Layer 8
+STATUS:	 Meshing Segment 0, Layer 7
+WARNING: Doing discrete nearest point for projection. First or last point failed to project.
+STATUS:	 Meshing Segment 0, Layer 6
+WARNING: Doing discrete nearest point for projection. First or last point failed to project.
+STATUS:	 Meshing Segment 0, Layer 5
+STATUS:	 Meshing Segment 0, Layer 4
+STATUS:	 Meshing Segment 0, Layer 3
+STATUS:	 Meshing Segment 0, Layer 2
+STATUS:	 Meshing Segment 0, Layer 1
+STATUS:	 Meshing Segment 6, Core
+STATUS:	 Meshing Segment 4, Core
+STATUS:	 Meshing Segment 2, Core
+STATUS:	 Consolidate Mesh on Web Interface 1
+STATUS:	 Consolidate Mesh on Web Interface 2
+STATUS:	 Consolidate Mesh on Web Interface 3
+STATUS:	 Consolidate Mesh on Web Interface 4
+STATUS:	 Consolidate Mesh on Web Interface 5
+STATUS:	 No mesh on Web Interface 5 to be consolidated.
+STATUS:	 If web does not appear, ensure that webs have isotropic core layer.
+STATUS:	 Splitting Quads into Trias
+STATUS:	 Running ANBAX at grid location 0.5
+
+Chain 0:
+(d1, d1) =  3.5771842219073244e-05
+(l1, l1) =  3.9946054455113517e-16
+
+Chain 1:
+(d1, d1) =  9.065893623906378e-06
+(l1, l1) =  1.6767711082600336e-23
+
+Chain 2:
+(d2, d2) =  3.0454594284209744e-05
+(l2, l2) =  5.558931916914606e-16
+(d3, d3) =  0.3721017708568027
+(l3, l3) =  1.1967514440458845e-17
+
+Chain 3:
+(d2, d2) =  1.1470801109806686e-05
+(l2, l2) =  3.0020352722059073e-16
+(d3, d3) =  0.04149004538918359
+(l3, l3) =  8.688001381427844e-21
+residual chain 0 order 2 248137985349557.22
+residual chain 1 order 2 13257225782185.613
+residual chain 2 order 4 6600763297068092.0
+residual chain 2 order 4 1.1744765661691159e+19
+residual chain 3 order 4 4923301045602098.0
+residual chain 3 order 4 1.1342077537477366e+16
+
+STATUS:	 Transform to BeamDyn coordinates
+STATUS:	 Structural characteristics of ANBAX converted from SONATA/VABS to BeamDyn coordinate system definition!
+STATUS:	 Write BeamDyn input files
+Finished writing BeamDyn File
+Finished writing BeamDyn_Blade File
+eta 0.500000: ok 9s
+WARNING: Input indicates windIO less than 2.1. SONATA supports testing with 2.1, but earlier versions may fail.
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+STATUS:	 Reading YAML Dictionary for Beam/Blade: IEA 15MW Offshore Reference Turbine, with taped chord tip design
+WARNING: Layer  5  start is trimmed for adhesive.
+WARNING: Layer  6  end is trimmed for adhesive.
+IEA 15MW Offshore Reference Turbine, with taped chord tip design 0.6
+INFO:	 Closing open discrete definition
+INFO:	 Closing open discrete definition
+INFO:	 Closing open discrete definition
+STATUS:	 Building Section at grid location 0.6
+STATUS:	 Building Segment 0, Layer: 1
+STATUS:	 Building Segment 0, Layer: 2
+STATUS:	 Building Segment 0, Layer: 3
+STATUS:	 Building Segment 0, Layer: 4
+STATUS:	 Building Segment 0, Layer: 5
+STATUS:	 Building Segment 0, Layer: 6
+STATUS:	 Building Segment 0, Layer: 7
+STATUS:	 Building Segment 0, Layer: 8
+STATUS:	 Building Segment 0, Layer: 9
+STATUS:	 Building Segment 0, Layer: 10
+STATUS:	 Building Segment 0, Layer: 11
+STATUS:	 Building Segment 0, Layer: 12
+STATUS:	 Building Web 2
+STATUS:	 Building Web 3
+STATUS:	 Building Web 4
+STATUS:	 Building Web 5
+STATUS:	 Building Web 6
+STATUS:	 Building Segment Boundaries 1
+STATUS:	 Building Segment 1, Layer: 1
+STATUS:	 Building Segment Boundaries 2
+STATUS:	 Building Segment 2, Layer: 1
+STATUS:	 Building Segment Boundaries 3
+STATUS:	 Building Segment 3, Layer: 1
+STATUS:	 Building Segment 3, Layer: 2
+STATUS:	 Building Segment Boundaries 4
+STATUS:	 Building Segment 4, Layer: 1
+STATUS:	 Building Segment Boundaries 5
+STATUS:	 Building Segment 5, Layer: 1
+WARNING: There is an intersection in the structure.
+STATUS:	 Building Segment Boundaries 6
+STATUS:	 Building Segment 6, Layer: 1
+STATUS:	 Meshing Section at grid location 0.6
+STATUS:	 Meshing Segment 6, Layer 1
+STATUS:	 Meshing Segment 5, Layer 1
+STATUS:	 Meshing Segment 4, Layer 1
+STATUS:	 Meshing Segment 3, Layer 2
+STATUS:	 Meshing Segment 3, Layer 1
+STATUS:	 Meshing Segment 2, Layer 1
+STATUS:	 Meshing Segment 1, Layer 1
+STATUS:	 Meshing Segment 0, Layer 12
+STATUS:	 Meshing Segment 0, Layer 11
+STATUS:	 Meshing Segment 0, Layer 10
+STATUS:	 Meshing Segment 0, Layer 9
+STATUS:	 Meshing Segment 0, Layer 8
+STATUS:	 Meshing Segment 0, Layer 7
+STATUS:	 Meshing Segment 0, Layer 6
+STATUS:	 Meshing Segment 0, Layer 5
+STATUS:	 Meshing Segment 0, Layer 4
+STATUS:	 Meshing Segment 0, Layer 3
+STATUS:	 Meshing Segment 0, Layer 2
+STATUS:	 Meshing Segment 0, Layer 1
+STATUS:	 Meshing Segment 6, Core
+STATUS:	 Meshing Segment 4, Core
+STATUS:	 Meshing Segment 2, Core
+STATUS:	 Consolidate Mesh on Web Interface 1
+STATUS:	 Consolidate Mesh on Web Interface 2
+STATUS:	 Consolidate Mesh on Web Interface 3
+STATUS:	 Consolidate Mesh on Web Interface 4
+STATUS:	 Consolidate Mesh on Web Interface 5
+STATUS:	 No mesh on Web Interface 5 to be consolidated.
+STATUS:	 If web does not appear, ensure that webs have isotropic core layer.
+STATUS:	 Splitting Quads into Trias
+STATUS:	 Running ANBAX at grid location 0.6
+
+Chain 0:
+(d1, d1) =  1.6994982317320948e-05
+(l1, l1) =  7.005911467551431e-29
+
+Chain 1:
+(d1, d1) =  5.2585298476908546e-06
+(l1, l1) =  4.464626729512588e-33
+
+Chain 2:
+(d2, d2) =  1.1704313657255954e-05
+(l2, l2) =  1.7742199915570146e-28
+(d3, d3) =  0.06084058138605664
+(l3, l3) =  1.96142905425701e-30
+
+Chain 3:
+(d2, d2) =  4.482300020110159e-06
+(l2, l2) =  1.6971488052298294e-30
+(d3, d3) =  0.012174308107320704
+(l3, l3) =  4.014182353854432e-30
+residual chain 0 order 2 1940655792580189.0
+residual chain 1 order 2 27624873749570.35
+residual chain 2 order 4 8617302653330914.0
+residual chain 2 order 4 2.3633228138137547e+19
+residual chain 3 order 4 3473693015968496.5
+residual chain 3 order 4 1.6705760925535346e+16
+
+STATUS:	 Transform to BeamDyn coordinates
+STATUS:	 Structural characteristics of ANBAX converted from SONATA/VABS to BeamDyn coordinate system definition!
+STATUS:	 Write BeamDyn input files
+Finished writing BeamDyn File
+Finished writing BeamDyn_Blade File
+eta 0.600000: ok 8s
+done

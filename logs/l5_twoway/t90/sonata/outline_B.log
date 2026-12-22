@@ -1,0 +1,322 @@
+WARNING: Input indicates windIO less than 2.1. SONATA supports testing with 2.1, but earlier versions may fail.
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+STATUS:	 Reading YAML Dictionary for Beam/Blade: IEA 15MW Offshore Reference Turbine, with taped chord tip design
+WARNING: Layer  5  start is trimmed for adhesive.
+WARNING: Layer  6  end is trimmed for adhesive.
+IEA 15MW Offshore Reference Turbine, with taped chord tip design 0.25
+INFO:	 Closing open discrete definition
+INFO:	 Closing open discrete definition
+INFO:	 Closing open discrete definition
+STATUS:	 Building Section at grid location 0.25
+STATUS:	 Building Segment 0, Layer: 1
+STATUS:	 Building Segment 0, Layer: 2
+STATUS:	 Building Segment 0, Layer: 3
+STATUS:	 Building Segment 0, Layer: 4
+STATUS:	 Building Segment 0, Layer: 5
+STATUS:	 Building Segment 0, Layer: 6
+STATUS:	 Building Segment 0, Layer: 7
+STATUS:	 Building Segment 0, Layer: 8
+STATUS:	 Building Segment 0, Layer: 9
+STATUS:	 Building Segment 0, Layer: 10
+STATUS:	 Building Segment 0, Layer: 11
+STATUS:	 Building Segment 0, Layer: 12
+STATUS:	 Building Web 2
+STATUS:	 Building Web 3
+STATUS:	 Building Web 4
+STATUS:	 Building Web 5
+STATUS:	 Building Web 6
+STATUS:	 Building Segment Boundaries 1
+STATUS:	 Building Segment 1, Layer: 1
+STATUS:	 Building Segment Boundaries 2
+STATUS:	 Building Segment 2, Layer: 1
+STATUS:	 Building Segment Boundaries 3
+STATUS:	 Building Segment 3, Layer: 1
+STATUS:	 Building Segment 3, Layer: 2
+STATUS:	 Building Segment Boundaries 4
+STATUS:	 Building Segment 4, Layer: 1
+STATUS:	 Building Segment Boundaries 5
+STATUS:	 Building Segment 5, Layer: 1
+STATUS:	 Building Segment Boundaries 6
+STATUS:	 Building Segment 6, Layer: 1
+STATUS:	 Meshing Section at grid location 0.25
+STATUS:	 Meshing Segment 6, Layer 1
+STATUS:	 Meshing Segment 5, Layer 1
+STATUS:	 Meshing Segment 4, Layer 1
+STATUS:	 Meshing Segment 3, Layer 2
+STATUS:	 Meshing Segment 3, Layer 1
+STATUS:	 Meshing Segment 2, Layer 1
+STATUS:	 Meshing Segment 1, Layer 1
+STATUS:	 Meshing Segment 0, Layer 12
+STATUS:	 Meshing Segment 0, Layer 11
+STATUS:	 Meshing Segment 0, Layer 10
+STATUS:	 Meshing Segment 0, Layer 9
+STATUS:	 Meshing Segment 0, Layer 8
+STATUS:	 Meshing Segment 0, Layer 7
+STATUS:	 Meshing Segment 0, Layer 6
+STATUS:	 Meshing Segment 0, Layer 5
+STATUS:	 Meshing Segment 0, Layer 4
+STATUS:	 Meshing Segment 0, Layer 3
+STATUS:	 Meshing Segment 0, Layer 2
+STATUS:	 Meshing Segment 0, Layer 1
+STATUS:	 Meshing Segment 6, Core
+STATUS:	 Meshing Segment 4, Core
+STATUS:	 Meshing Segment 2, Core
+STATUS:	 Consolidate Mesh on Web Interface 1
+STATUS:	 Consolidate Mesh on Web Interface 2
+STATUS:	 Consolidate Mesh on Web Interface 3
+STATUS:	 Consolidate Mesh on Web Interface 4
+STATUS:	 Consolidate Mesh on Web Interface 5
+STATUS:	 No mesh on Web Interface 5 to be consolidated.
+STATUS:	 If web does not appear, ensure that webs have isotropic core layer.
+STATUS:	 Splitting Quads into Trias
+eta 0.250000 style 0: ok 9s tc_outline 0.35890 tc_mesh 0.35884 chord 5.6787
+WARNING: Input indicates windIO less than 2.1. SONATA supports testing with 2.1, but earlier versions may fail.
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+STATUS:	 Reading YAML Dictionary for Beam/Blade: IEA 15MW Offshore Reference Turbine, with taped chord tip design
+WARNING: Layer  5  start is trimmed for adhesive.
+WARNING: Layer  6  end is trimmed for adhesive.
+IEA 15MW Offshore Reference Turbine, with taped chord tip design 0.4
+INFO:	 Closing open discrete definition
+INFO:	 Closing open discrete definition
+INFO:	 Closing open discrete definition
+STATUS:	 Building Section at grid location 0.4
+STATUS:	 Building Segment 0, Layer: 1
+STATUS:	 Building Segment 0, Layer: 2
+STATUS:	 Building Segment 0, Layer: 3
+STATUS:	 Building Segment 0, Layer: 4
+STATUS:	 Building Segment 0, Layer: 5
+STATUS:	 Building Segment 0, Layer: 6
+STATUS:	 Building Segment 0, Layer: 7
+STATUS:	 Building Segment 0, Layer: 8
+STATUS:	 Building Segment 0, Layer: 9
+STATUS:	 Building Segment 0, Layer: 10
+STATUS:	 Building Segment 0, Layer: 11
+STATUS:	 Building Segment 0, Layer: 12
+STATUS:	 Building Web 2
+STATUS:	 Building Web 3
+STATUS:	 Building Web 4
+STATUS:	 Building Web 5
+STATUS:	 Building Web 6
+STATUS:	 Building Segment Boundaries 1
+STATUS:	 Building Segment 1, Layer: 1
+STATUS:	 Building Segment Boundaries 2
+STATUS:	 Building Segment 2, Layer: 1
+STATUS:	 Building Segment Boundaries 3
+STATUS:	 Building Segment 3, Layer: 1
+STATUS:	 Building Segment 3, Layer: 2
+STATUS:	 Building Segment Boundaries 4
+STATUS:	 Building Segment 4, Layer: 1
+STATUS:	 Building Segment Boundaries 5
+STATUS:	 Building Segment 5, Layer: 1
+WARNING: There is an intersection in the structure.
+STATUS:	 Building Segment Boundaries 6
+STATUS:	 Building Segment 6, Layer: 1
+STATUS:	 Meshing Section at grid location 0.4
+STATUS:	 Meshing Segment 6, Layer 1
+STATUS:	 Meshing Segment 5, Layer 1
+STATUS:	 Meshing Segment 4, Layer 1
+STATUS:	 Meshing Segment 3, Layer 2
+STATUS:	 Meshing Segment 3, Layer 1
+STATUS:	 Meshing Segment 2, Layer 1
+STATUS:	 Meshing Segment 1, Layer 1
+STATUS:	 Meshing Segment 0, Layer 12
+STATUS:	 Meshing Segment 0, Layer 11
+STATUS:	 Meshing Segment 0, Layer 10
+STATUS:	 Meshing Segment 0, Layer 9
+STATUS:	 Meshing Segment 0, Layer 8
+STATUS:	 Meshing Segment 0, Layer 7
+STATUS:	 Meshing Segment 0, Layer 6
+STATUS:	 Meshing Segment 0, Layer 5
+STATUS:	 Meshing Segment 0, Layer 4
+STATUS:	 Meshing Segment 0, Layer 3
+STATUS:	 Meshing Segment 0, Layer 2
+STATUS:	 Meshing Segment 0, Layer 1
+STATUS:	 Meshing Segment 6, Core
+STATUS:	 Meshing Segment 4, Core
+STATUS:	 Meshing Segment 2, Core
+STATUS:	 Consolidate Mesh on Web Interface 1
+STATUS:	 Consolidate Mesh on Web Interface 2
+STATUS:	 Consolidate Mesh on Web Interface 3
+STATUS:	 Consolidate Mesh on Web Interface 4
+STATUS:	 Consolidate Mesh on Web Interface 5
+STATUS:	 No mesh on Web Interface 5 to be consolidated.
+STATUS:	 If web does not appear, ensure that webs have isotropic core layer.
+STATUS:	 Splitting Quads into Trias
+eta 0.400000 style 0: ok 7s tc_outline 0.31154 tc_mesh 0.31152 chord 4.7000
+WARNING: Input indicates windIO less than 2.1. SONATA supports testing with 2.1, but earlier versions may fail.
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+STATUS:	 Reading YAML Dictionary for Beam/Blade: IEA 15MW Offshore Reference Turbine, with taped chord tip design
+WARNING: Layer  5  start is trimmed for adhesive.
+WARNING: Layer  6  end is trimmed for adhesive.
+IEA 15MW Offshore Reference Turbine, with taped chord tip design 0.5
+INFO:	 Closing open discrete definition
+INFO:	 Closing open discrete definition
+INFO:	 Closing open discrete definition
+STATUS:	 Building Section at grid location 0.5
+STATUS:	 Building Segment 0, Layer: 1
+STATUS:	 Building Segment 0, Layer: 2
+STATUS:	 Building Segment 0, Layer: 3
+STATUS:	 Building Segment 0, Layer: 4
+STATUS:	 Building Segment 0, Layer: 5
+STATUS:	 Building Segment 0, Layer: 6
+STATUS:	 Building Segment 0, Layer: 7
+STATUS:	 Building Segment 0, Layer: 8
+STATUS:	 Building Segment 0, Layer: 9
+STATUS:	 Building Segment 0, Layer: 10
+STATUS:	 Building Segment 0, Layer: 11
+STATUS:	 Building Segment 0, Layer: 12
+STATUS:	 Building Web 2
+STATUS:	 Building Web 3
+STATUS:	 Building Web 4
+STATUS:	 Building Web 5
+STATUS:	 Building Web 6
+STATUS:	 Building Segment Boundaries 1
+STATUS:	 Building Segment 1, Layer: 1
+STATUS:	 Building Segment Boundaries 2
+STATUS:	 Building Segment 2, Layer: 1
+STATUS:	 Building Segment Boundaries 3
+STATUS:	 Building Segment 3, Layer: 1
+STATUS:	 Building Segment 3, Layer: 2
+STATUS:	 Building Segment Boundaries 4
+STATUS:	 Building Segment 4, Layer: 1
+STATUS:	 Building Segment Boundaries 5
+STATUS:	 Building Segment 5, Layer: 1
+WARNING: There is an intersection in the structure.
+STATUS:	 Building Segment Boundaries 6
+STATUS:	 Building Segment 6, Layer: 1
+STATUS:	 Meshing Section at grid location 0.5
+STATUS:	 Meshing Segment 6, Layer 1
+STATUS:	 Meshing Segment 5, Layer 1
+STATUS:	 Meshing Segment 4, Layer 1
+STATUS:	 Meshing Segment 3, Layer 2
+STATUS:	 Meshing Segment 3, Layer 1
+STATUS:	 Meshing Segment 2, Layer 1
+STATUS:	 Meshing Segment 1, Layer 1
+STATUS:	 Meshing Segment 0, Layer 12
+STATUS:	 Meshing Segment 0, Layer 11
+STATUS:	 Meshing Segment 0, Layer 10
+STATUS:	 Meshing Segment 0, Layer 9
+STATUS:	 Meshing Segment 0, Layer 8
+STATUS:	 Meshing Segment 0, Layer 7
+WARNING: Doing discrete nearest point for projection. First or last point failed to project.
+STATUS:	 Meshing Segment 0, Layer 6
+WARNING: Doing discrete nearest point for projection. First or last point failed to project.
+STATUS:	 Meshing Segment 0, Layer 5
+STATUS:	 Meshing Segment 0, Layer 4
+STATUS:	 Meshing Segment 0, Layer 3
+STATUS:	 Meshing Segment 0, Layer 2
+STATUS:	 Meshing Segment 0, Layer 1
+STATUS:	 Meshing Segment 6, Core
+STATUS:	 Meshing Segment 4, Core
+STATUS:	 Meshing Segment 2, Core
+STATUS:	 Consolidate Mesh on Web Interface 1
+STATUS:	 Consolidate Mesh on Web Interface 2
+STATUS:	 Consolidate Mesh on Web Interface 3
+STATUS:	 Consolidate Mesh on Web Interface 4
+STATUS:	 Consolidate Mesh on Web Interface 5
+STATUS:	 No mesh on Web Interface 5 to be consolidated.
+STATUS:	 If web does not appear, ensure that webs have isotropic core layer.
+STATUS:	 Splitting Quads into Trias
+eta 0.500000 style 0: ok 7s tc_outline 0.28171 tc_mesh 0.28172 chord 4.1548
+WARNING: Input indicates windIO less than 2.1. SONATA supports testing with 2.1, but earlier versions may fail.
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+STATUS:	 Reading YAML Dictionary for Beam/Blade: IEA 15MW Offshore Reference Turbine, with taped chord tip design
+WARNING: Layer  5  start is trimmed for adhesive.
+WARNING: Layer  6  end is trimmed for adhesive.
+IEA 15MW Offshore Reference Turbine, with taped chord tip design 0.6
+INFO:	 Closing open discrete definition
+INFO:	 Closing open discrete definition
+INFO:	 Closing open discrete definition
+STATUS:	 Building Section at grid location 0.6
+STATUS:	 Building Segment 0, Layer: 1
+STATUS:	 Building Segment 0, Layer: 2
+STATUS:	 Building Segment 0, Layer: 3
+STATUS:	 Building Segment 0, Layer: 4
+STATUS:	 Building Segment 0, Layer: 5
+STATUS:	 Building Segment 0, Layer: 6
+STATUS:	 Building Segment 0, Layer: 7
+STATUS:	 Building Segment 0, Layer: 8
+STATUS:	 Building Segment 0, Layer: 9
+STATUS:	 Building Segment 0, Layer: 10
+STATUS:	 Building Segment 0, Layer: 11
+STATUS:	 Building Segment 0, Layer: 12
+STATUS:	 Building Web 2
+STATUS:	 Building Web 3
+STATUS:	 Building Web 4
+STATUS:	 Building Web 5
+STATUS:	 Building Web 6
+STATUS:	 Building Segment Boundaries 1
+STATUS:	 Building Segment 1, Layer: 1
+STATUS:	 Building Segment Boundaries 2
+STATUS:	 Building Segment 2, Layer: 1
+STATUS:	 Building Segment Boundaries 3
+STATUS:	 Building Segment 3, Layer: 1
+STATUS:	 Building Segment 3, Layer: 2
+STATUS:	 Building Segment Boundaries 4
+STATUS:	 Building Segment 4, Layer: 1
+STATUS:	 Building Segment Boundaries 5
+STATUS:	 Building Segment 5, Layer: 1
+WARNING: There is an intersection in the structure.
+STATUS:	 Building Segment Boundaries 6
+STATUS:	 Building Segment 6, Layer: 1
+STATUS:	 Meshing Section at grid location 0.6
+STATUS:	 Meshing Segment 6, Layer 1
+STATUS:	 Meshing Segment 5, Layer 1
+STATUS:	 Meshing Segment 4, Layer 1
+STATUS:	 Meshing Segment 3, Layer 2
+STATUS:	 Meshing Segment 3, Layer 1
+STATUS:	 Meshing Segment 2, Layer 1
+STATUS:	 Meshing Segment 1, Layer 1
+STATUS:	 Meshing Segment 0, Layer 12
+STATUS:	 Meshing Segment 0, Layer 11
+STATUS:	 Meshing Segment 0, Layer 10
+STATUS:	 Meshing Segment 0, Layer 9
+STATUS:	 Meshing Segment 0, Layer 8
+STATUS:	 Meshing Segment 0, Layer 7
+STATUS:	 Meshing Segment 0, Layer 6
+STATUS:	 Meshing Segment 0, Layer 5
+STATUS:	 Meshing Segment 0, Layer 4
+STATUS:	 Meshing Segment 0, Layer 3
+STATUS:	 Meshing Segment 0, Layer 2
+STATUS:	 Meshing Segment 0, Layer 1
+STATUS:	 Meshing Segment 6, Core
+STATUS:	 Meshing Segment 4, Core
+STATUS:	 Meshing Segment 2, Core
+STATUS:	 Consolidate Mesh on Web Interface 1
+STATUS:	 Consolidate Mesh on Web Interface 2
+STATUS:	 Consolidate Mesh on Web Interface 3
+STATUS:	 Consolidate Mesh on Web Interface 4
+STATUS:	 Consolidate Mesh on Web Interface 5
+STATUS:	 No mesh on Web Interface 5 to be consolidated.
+STATUS:	 If web does not appear, ensure that webs have isotropic core layer.
+STATUS:	 Splitting Quads into Trias
+eta 0.600000 style 0: ok 7s tc_outline 0.25173 tc_mesh 0.25171 chord 3.6725
+done

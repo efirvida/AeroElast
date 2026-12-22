@@ -1,0 +1,82 @@
+{
+ "source": "/scratch/leahk/eduardo.donestevez/fem-shell/tests/IEA15MW/reference/upstream/IEA-15-240-RWT.yaml",
+ "source_sha256": "af51499e4d4b35293f9c6bca7701a9af6df0b3884c532891b1cc133efd420978",
+ "derived": "/scratch/leahk/eduardo.donestevez/l5_twoway/t90/IEA-15-240-RWT_resampled.yaml",
+ "derived_sha256": "5f92514aea2abb45d115bdb648678576f64f29ff08ea6a43551654499fd9324d",
+ "n": 201,
+ "i_le": 100,
+ "masters": [
+  {
+   "name": "circular",
+   "n_old": 101,
+   "i_le_old": 50,
+   "max_dev_new_to_old": 3.893812772348125e-05,
+   "max_dev_old_to_new": 5.8254481563350355e-05,
+   "max_spacing_old": 0.03141602298191166,
+   "max_spacing_new": 0.0192150887738386
+  },
+  {
+   "name": "SNL-FFA-W3-500",
+   "n_old": 200,
+   "i_le_old": 100,
+   "max_dev_new_to_old": 2.9095567818458128e-05,
+   "max_dev_old_to_new": 0.00012935787837178406,
+   "max_spacing_old": 0.021199972204245892,
+   "max_spacing_new": 0.016758881295642448
+  },
+  {
+   "name": "FFA-W3-211",
+   "n_old": 200,
+   "i_le_old": 100,
+   "max_dev_new_to_old": 2.614458991899828e-05,
+   "max_dev_old_to_new": 0.00011936198589427862,
+   "max_spacing_old": 0.019745588343792083,
+   "max_spacing_new": 0.01619106916180798
+  },
+  {
+   "name": "FFA-W3-241",
+   "n_old": 200,
+   "i_le_old": 100,
+   "max_dev_new_to_old": 2.6092362946374025e-05,
+   "max_dev_old_to_new": 0.00014316524699668689,
+   "max_spacing_old": 0.020078661104391424,
+   "max_spacing_new": 0.016380050150730716
+  },
+  {
+   "name": "FFA-W3-270blend",
+   "n_old": 257,
+   "i_le_old": 129,
+   "max_dev_new_to_old": 2.6508306659651798e-05,
+   "max_dev_old_to_new": 0.00012536465873453937,
+   "max_spacing_old": 0.008613895750472025,
+   "max_spacing_new": 0.01651993088168619
+  },
+  {
+   "name": "FFA-W3-301",
+   "n_old": 200,
+   "i_le_old": 100,
+   "max_dev_new_to_old": 2.6686800483142735e-05,
+   "max_dev_old_to_new": 0.00012000235679294138,
+   "max_spacing_old": 0.020469670060521274,
+   "max_spacing_new": 0.01662484579081231
+  },
+  {
+   "name": "FFA-W3-330blend",
+   "n_old": 257,
+   "i_le_old": 129,
+   "max_dev_new_to_old": 2.7387949191903913e-05,
+   "max_dev_old_to_new": 0.00012295072596592218,
+   "max_spacing_old": 0.00872624203194023,
+   "max_spacing_new": 0.016703259511160397
+  },
+  {
+   "name": "FFA-W3-360",
+   "n_old": 200,
+   "i_le_old": 100,
+   "max_dev_new_to_old": 2.785903820846827e-05,
+   "max_dev_old_to_new": 0.00012156372843311828,
+   "max_spacing_old": 0.02068369042985562,
+   "max_spacing_new": 0.01674666492300356
+  }
+ ]
+}

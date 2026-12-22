@@ -1,0 +1,32 @@
+eta 0.25: real->replica max 0.00724 at x=1.000,y=+0.000; replica->real max 0.00424 at x=0.996,y=-0.007
+    x in [0,0.02): max real->replica 0.00069
+    x in [0.02,0.1): max real->replica 0.00129
+    x in [0.1,0.5): max real->replica 0.00236
+    x in [0.5,0.9): max real->replica 0.00386
+    x in [0.9,0.98): max real->replica 0.00416
+    x in [0.98,1.1): max real->replica 0.00724
+    real x range 0.0 1.0000284047549828 replica x range 0.0 1.000043183483256 n real 2399 ends real [ 0.99996055 -0.00423286] [ 0.99996047 -0.00424195] ends replica [1.00004318 0.00728138] [ 0.99995682 -0.00728138]
+eta 0.4: real->replica max 0.00997 at x=1.000,y=+0.000; replica->real max 0.00462 at x=1.000,y=-0.010
+    x in [0,0.02): max real->replica 0.00066
+    x in [0.02,0.1): max real->replica 0.00072
+    x in [0.1,0.5): max real->replica 0.00135
+    x in [0.5,0.9): max real->replica 0.00392
+    x in [0.9,0.98): max real->replica 0.00434
+    x in [0.98,1.1): max real->replica 0.00997
+    real x range 0.0 1.0000347785865462 replica x range 0.0 1.000000271024287 n real 2399 ends real [0.99997169 0.0045005 ] [0.99997177 0.00448795] ends replica [0.99999973 0.01014412] [ 1.00000027 -0.01014412]
+eta 0.5: real->replica max 0.00734 at x=1.000,y=+0.000; replica->real max 0.00315 at x=1.000,y=-0.007
+    x in [0,0.02): max real->replica 0.00015
+    x in [0.02,0.1): max real->replica 0.00026
+    x in [0.1,0.5): max real->replica 0.00131
+    x in [0.5,0.9): max real->replica 0.00279
+    x in [0.9,0.98): max real->replica 0.00301
+    x in [0.98,1.1): max real->replica 0.00734
+    real x range 0.0 1.0000149311022033 replica x range 0.0 1.0000025257466996 n real 3199 ends real [0.99998833 0.00310533] [0.99998837 0.00309647] ends replica [1.00000253 0.00738645] [ 0.99999747 -0.00738645]
+eta 0.6: real->replica max 0.00470 at x=1.000,y=+0.000; replica->real max 0.00162 at x=1.000,y=-0.005
+    x in [0,0.02): max real->replica 0.00023
+    x in [0.02,0.1): max real->replica 0.00043
+    x in [0.1,0.5): max real->replica 0.00093
+    x in [0.5,0.9): max real->replica 0.00148
+    x in [0.9,0.98): max real->replica 0.00157
+    x in [0.98,1.1): max real->replica 0.00470
+    real x range 0.0 1.00000746371698 replica x range 0.0 1.000002543254085 n real 2399 ends real [0.99999446 0.00160962] [0.99999447 0.00160371] ends replica [1.00000254 0.00473176] [ 0.99999746 -0.00473176]

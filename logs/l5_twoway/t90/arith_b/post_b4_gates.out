@@ -1,0 +1,10 @@
+A 0.25 flap T79(real outline)/SONATA 1.0009 edge a/DBw 1.0761 1.0141 Hausdorff 0.00724
+A 0.40 flap T79(real outline)/SONATA 0.9996 edge a/DBw 1.0713 0.9889 Hausdorff 0.00997
+A 0.50 flap T79(real outline)/SONATA 1.001 edge a/DBw 1.0323 0.9616 Hausdorff 0.00734
+A 0.60 flap T79(real outline)/SONATA 1.0017 edge a/DBw 1.0739 1.0003 Hausdorff 0.0047
+A offsets beyond 0.02 m: variant a 4/16 [('0.25', 'offset_c', 0.0207), ('0.25', 'offset_h', 0.0218), ('0.25', 'mass_c', 0.0206), ('0.40', 'mass_c', 0.0212)]; variant DBw 1/16 [('0.25', 'offset_h', 0.0219)]
+B 0.25 flap T79(real outline)/SONATA 1.0009 edge a/DBw 1.077 1.0133 Hausdorff 0.00728
+B 0.40 flap T79(real outline)/SONATA 0.9995 edge a/DBw 1.0719 0.9918 Hausdorff 0.01
+B 0.50 flap T79(real outline)/SONATA 0.9991 edge a/DBw 1.0342 0.9637 Hausdorff 0.00732
+B 0.60 flap T79(real outline)/SONATA 1.0007 edge a/DBw 1.0711 0.9972 Hausdorff 0.0047
+B offsets beyond 0.02 m: variant a 4/16 [('0.25', 'offset_c', 0.0209), ('0.25', 'offset_h', 0.0226), ('0.25', 'mass_c', 0.0203), ('0.40', 'mass_c', 0.0214)]; variant DBw 1/16 [('0.25', 'offset_h', 0.0227)]
