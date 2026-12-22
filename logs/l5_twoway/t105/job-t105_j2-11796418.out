@@ -1,0 +1,17 @@
+slurmstepd: error: Unable to create TMPDIR [/tmp/gpWHeQAx/gaDeiJnG]: No such file or directory
+slurmstepd: error: Setting TMPDIR to /tmp
+README.md: OK
+README_addendum1.md: OK
+README_addendum2.md: OK
+job 11796418 T105 job 2 start 2026-12-22T17:51:04-03:00; tree effce7f0 (+ uncommitted tools)
+[shell_Z_twin] WARNING: There was an error initializing an OpenFabrics device.
+[shell_Z_twin] shell Z twin: 434 nodes, build 2.6 s, solve 0.8 s
+[shell_Z_twin] rc 0
+[shell_Z_taper] WARNING: There was an error initializing an OpenFabrics device.
+[shell_Z_taper] shell Z taper: 434 nodes, build 3.0 s, solve 0.5 s
+[shell_Z_taper] rc 0
+[solid_Z_twin] solid Z twin: 1680 C3D20R, 9464 nodes, mesh+inp 0 s, ccx 15 s
+[solid_Z_twin] rc 0
+[solid_Z_taper] solid Z taper: 1680 C3D20R, 9464 nodes, mesh+inp 0 s, ccx 15 s
+[solid_Z_taper] rc 0
+end 2026-12-22T17:51:20-03:00

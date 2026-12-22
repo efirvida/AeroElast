@@ -1,0 +1,32 @@
+slurmstepd: error: Unable to create TMPDIR [/tmp/gpWHeQAx/gaDeiJnG]: No such file or directory
+slurmstepd: error: Setting TMPDIR to /tmp
+README.md: OK
+README_addendum1.md: OK
+job 11796402 T105 job 1 start 2026-12-22T17:37:12-03:00; tree 15890515 (+ uncommitted tools); core 1db0f2daada30670
+[solid_A_twin] solid A twin: 4800 C3D20R, 26174 nodes, mesh+inp 0 s, ccx 51 s
+[solid_A_twin] rc 0
+[solid_A_taper] solid A taper: 4800 C3D20R, 26174 nodes, mesh+inp 0 s, ccx 51 s
+[solid_A_taper] rc 0
+[shell_A_taper] WARNING: There was an error initializing an OpenFabrics device.
+[shell_A_taper] shell A taper: 1708 nodes, build 36.5 s, solve 12.9 s
+[shell_A_taper] rc 0
+[shell_A_twin] WARNING: There was an error initializing an OpenFabrics device.
+[shell_A_twin] shell A twin: 1708 nodes, build 36.5 s, solve 12.9 s
+[shell_A_twin] rc 0
+[shell_B_taper] WARNING: There was an error initializing an OpenFabrics device.
+[shell_B_taper] shell B taper: 6776 nodes, build 37.1 s, solve 15.9 s
+[shell_B_taper] rc 0
+[shell_B_twin] WARNING: There was an error initializing an OpenFabrics device.
+[shell_B_twin] shell B twin: 6776 nodes, build 37.1 s, solve 19.6 s
+[shell_B_twin] rc 0
+[shell_C_taper] WARNING: There was an error initializing an OpenFabrics device.
+[shell_C_taper] shell C taper: 15204 nodes, build 38.3 s, solve 29.6 s
+[shell_C_taper] rc 0
+[shell_C_twin] WARNING: There was an error initializing an OpenFabrics device.
+[shell_C_twin] shell C twin: 15204 nodes, build 38.3 s, solve 37.5 s
+[shell_C_twin] rc 0
+[solid_B_twin] solid B twin: 24480 C3D20R, 123148 nodes, mesh+inp 2 s, ccx 613 s
+[solid_B_twin] rc 0
+[solid_B_taper] solid B taper: 24480 C3D20R, 123148 nodes, mesh+inp 2 s, ccx 615 s
+[solid_B_taper] rc 0
+end 2026-12-22T17:47:49-03:00

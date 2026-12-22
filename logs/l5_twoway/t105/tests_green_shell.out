@@ -1,0 +1,4 @@
+tools/tests/test_l5tw_t105_shell.py ....                                 [ 28%]
+tools/tests/test_l5tw_t105_core.py ..........                            [100%]
+
+============================== 14 passed in 3.89s ==============================
