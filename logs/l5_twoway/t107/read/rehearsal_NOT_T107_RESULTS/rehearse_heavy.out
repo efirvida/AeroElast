@@ -1,0 +1,237 @@
+== boxskin 2026-12-22T20:34:06-03:00
+WARNING: There was an error initializing an OpenFabrics device.
+
+IMPORT PROOF aeroelast /scratch/leahk/eduardo.donestevez/tmp/l5_t107_read/rehearsal_snap/src/aeroelast/__init__.py (expected under /scratch/leahk/eduardo.donestevez/tmp/l5_t107_read/rehearsal_snap/src)
+{
+ "stations": [
+  0.6,
+  0.8,
+  0.95
+ ],
+ "ring": [
+  -0.40929230353562,
+  -2.2096024324842856,
+  -4.331508550831888
+ ],
+ "box_skin": [
+  -0.5010192272150986,
+  -1.9105016505641421,
+  -3.360620364602202
+ ],
+ "ring_minus_box": [
+  0.0917269236794786,
+  -0.29910078192014344,
+  -0.9708881862296859
+ ],
+ "gate_B0a": {
+  "station_deg": 0.0013282924733868384,
+  "strips_deg": 0.0014418498828701054,
+  "limits_deg": [
+   0.005,
+   0.02
+  ],
+  "pass": true
+ }
+}
+== boxskin rc 0 2026-12-22T20:34:12-03:00
+== replay 2026-12-22T20:34:12-03:00
+WARNING: There was an error initializing an OpenFabrics device.
+
+IMPORT PROOF aeroelast /scratch/leahk/eduardo.donestevez/tmp/l5_t107_read/rehearsal_snap/src/aeroelast/__init__.py (expected under /scratch/leahk/eduardo.donestevez/tmp/l5_t107_read/rehearsal_snap/src)
+IMPORT PROOF aeroelast.solvers.bem.force_projection /scratch/leahk/eduardo.donestevez/tmp/l5_t107_read/rehearsal_snap/src/aeroelast/solvers/bem/force_projection.py (expected under /scratch/leahk/eduardo.donestevez/tmp/l5_t107_read/rehearsal_snap/src)
+IMPORT PROOF aeroelast.solvers.bem.fsi_participant /scratch/leahk/eduardo.donestevez/tmp/l5_t107_read/rehearsal_snap/src/aeroelast/solvers/bem/fsi_participant.py (expected under /scratch/leahk/eduardo.donestevez/tmp/l5_t107_read/rehearsal_snap/src)
+[  183.3s] case bem keys {'deformed_precurve': True, 'deformed_presweep': True, 'deformed_load_direction': True, 'deformed_moment_axis': None, 'twist_estimator': None}
+WARNING:aeroelast.solvers.bem.force_projection:BEM->shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=53 skipped_rings=0 (rings, in 0 of 53 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+[  190.5s] rigid/dead: nodal torque 6664847.2 thrust 829657.5
+[  197.7s] rigid/follow: nodal torque 6664847.2 thrust 829657.5
+[  204.8s] rigid/axis: nodal torque 6676226.4 thrust 829657.5
+[  212.1s] rigid/full: nodal torque 6676226.4 thrust 829657.5
+[  220.7s] flex/dead: nodal torque 6379774.6 thrust 736761.4
+[  229.5s] flex/follow: nodal torque 6503374.9 thrust 740929.1
+[  238.1s] flex/axis: nodal torque 6391122.9 thrust 736761.4
+[  246.9s] flex/full: nodal torque 6477380.3 thrust 740929.1
+[  246.9s] G-off-T103: FAIL {"max_abs_difference": 6156.889291754924, "max_rel_difference": 0.13814029665626726, "worst": "flex/dead/torque_X", "compared": 32, "rtol": 1e-12}
+[  246.9s] G-dir: PASS {"value": 1.8545111128366547, "reference": 1.8809, "band": 0.15}
+[  246.9s] G-dir-D3: PASS {"value": 0.5023374333311352, "reference": 0.4799, "band": 0.05}
+[  246.9s] G-axis: PASS {"value": -0.5556750563718849, "reference": -0.5625, "band": 0.1}
+[  246.9s] G-thrust: PASS {"value": 0.0, "reference": 0.0, "band": 0.0001}
+[  246.9s] G-rigid-moment: PASS {"value": 0.17073524369182191, "reference": 0.1713, "band": 0.03}
+wrote /scratch/leahk/eduardo.donestevez/tmp/l5_t107_read/rehearsal/replay_own.json
+== replay rc 0 2026-12-22T20:38:20-03:00
+== defc 2026-12-22T20:38:20-03:00
+WARNING: There was an error initializing an OpenFabrics device.
+
+IMPORT PROOF aeroelast /scratch/leahk/eduardo.donestevez/tmp/l5_t107_read/rehearsal_snap/src/aeroelast/__init__.py (expected under /scratch/leahk/eduardo.donestevez/tmp/l5_t107_read/rehearsal_snap/src)
+IMPORT PROOF aeroelast /scratch/leahk/eduardo.donestevez/tmp/l5_t107_read/rehearsal_snap/src/aeroelast/__init__.py (expected under /scratch/leahk/eduardo.donestevez/tmp/l5_t107_read/rehearsal_snap/src)
+IMPORT PROOF _aeroelast /scratch/leahk/eduardo.donestevez/tmp/l5_t107_read/rehearsal_snap/src/_aeroelast/__init__.py (expected under /scratch/leahk/eduardo.donestevez/tmp/l5_t107_read/rehearsal_snap/src)
+IMPORT PROOF aeroelast.solvers.bem.force_projection /scratch/leahk/eduardo.donestevez/tmp/l5_t107_read/rehearsal_snap/src/aeroelast/solvers/bem/force_projection.py (expected under /scratch/leahk/eduardo.donestevez/tmp/l5_t107_read/rehearsal_snap/src)
+WARNING:aeroelast.solvers.bem.force_projection:BEM->shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=53 skipped_rings=0 (rings, in 0 of 53 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+[  189.9s] rigid/dead: nodal torque 6664847.2 thrust 829657.5 | at X: 6664847.2 829657.5
+[  197.0s] rigid/follow: nodal torque 6664847.2 thrust 829657.5 | at X: 6664847.2 829657.5
+[  205.7s] flex/dead: nodal torque 6379774.6 thrust 736761.4 | at X: 6405974.4 736761.4
+[  214.2s] flex/follow: nodal torque 6503374.9 thrust 740929.1 | at X: 6426788.4 740929.1
+{
+ "gates": {
+  "G-same": {
+   "rigid": 0.0,
+   "flex": 0.0
+  },
+  "G-N0": {
+   "rigid/dead": {
+    "torque": {
+     "value": 6664847.199579642,
+     "ref": 6664847.199579659,
+     "error": 2.55351295663786e-15,
+     "limit": 0.001,
+     "kind": "rel",
+     "pass": true
+    },
+    "thrust": {
+     "value": 829657.4723176943,
+     "ref": 829657.4723176942,
+     "error": 2.220446049250313e-16,
+     "limit": 0.001,
+     "kind": "rel",
+     "pass": true
+    }
+   },
+   "rigid/follow": {
+    "torque": {
+     "value": 6664847.199579642,
+     "ref": 6664847.199579659,
+     "error": 2.55351295663786e-15,
+     "limit": 0.001,
+     "kind": "rel",
+     "pass": true
+    },
+    "thrust": {
+     "value": 829657.4723176943,
+     "ref": 829657.4723176942,
+     "error": 2.220446049250313e-16,
+     "limit": 0.001,
+     "kind": "rel",
+     "pass": true
+    }
+   },
+   "flex/dead": {
+    "torque": {
+     "value": 6405974.383401055,
+     "ref": 6405974.383401069,
+     "error": 2.220446049250313e-15,
+     "limit": 0.001,
+     "kind": "rel",
+     "pass": true
+    },
+    "thrust": {
+     "value": 736761.4178942506,
+     "ref": 736761.4178942507,
+     "error": 1.1102230246251565e-16,
+     "limit": 0.001,
+     "kind": "rel",
+     "pass": true
+    }
+   },
+   "flex/follow": {
+    "torque": {
+     "value": 6426788.430128876,
+     "ref": 6426788.430128895,
+     "error": 2.886579864025407e-15,
+     "limit": 0.001,
+     "kind": "rel",
+     "pass": true
+    },
+    "thrust": {
+     "value": 740929.0979461314,
+     "ref": 740929.0979461313,
+     "error": 2.220446049250313e-16,
+     "limit": 0.001,
+     "kind": "rel",
+     "pass": true
+    }
+   }
+  },
+  "G-dir": {
+   "value": 1.8411840017796721,
+   "ref": 1.854511112836732,
+   "error": 0.01332711105705986,
+   "limit": 0.15,
+   "kind": "abs",
+   "pass": true
+  }
+ },
+ "cells": {
+  "C0": {
+   "D": -4.662819443612842,
+   "D3": -11.196916501448895
+  },
+  "C1": {
+   "D": -2.82163544183317,
+   "D3": -10.694579068117749
+  },
+  "C2": {
+   "D": -3.3727836780521603,
+   "D3": -10.694579068117749
+  },
+  "C0k": {
+   "D": -5.210829742329892,
+   "D3": -11.196916501448895
+  }
+ },
+ "budget": {
+  "telescope_own_grid": {
+   "terms": [
+    [
+     "N0 -> C0",
+     -0.3855626096211484
+    ],
+    [
+     "C0 -> C1",
+     1.8411840017796721
+    ],
+    [
+     "C1 -> C2",
+     -0.5511482362189901
+    ]
+   ],
+   "start": -4.277256833991694,
+   "end": -3.3727836780521603,
+   "identity_error": 0.0
+  },
+  "g_nodal_replay_vs_q0": -0.43516872395900075,
+  "g_C_own_grid(C2) - q0 (I-hand of N30 not measured)": 0.46930443198053284
+ },
+ "nodal": {
+  "dead": {
+   "D": -4.277256833991694,
+   "D3": -11.196916501448872,
+   "D_X": -3.884152305771038,
+   "D3_X": -11.196916501448872
+  },
+  "follow": {
+   "D": -2.422745721154962,
+   "D3": -10.694579068117749,
+   "D_X": -3.571856373028004,
+   "D3_X": -10.694579068117749
+  }
+ },
+ "lever_block_pp": {
+  "dead": -0.3931045282206558,
+  "follow": 1.149110651873042
+ },
+ "root_axial_kN": {
+  "dead (a_ref)": 36.60500875483873,
+  "follower (a_def)": -78.80456271198426,
+  "stored: dead (T57), follower static (T58), OpenFAST R0": [
+   36.42,
+   -80.38,
+   -83.65
+  ]
+ },
+ "moment_share_pct": {
+  "rigid/dead/axis_b": 0.2883409650544344,
+  "rigid/follow/axis_kappa": 0.4595545990530914,
+  "flex/dead/axis_b": 0.3005289301686309,
+  "flex/follow/axis_kappa": -0.10375146027524762
+ }
+}
+== defc rc 0 2026-12-22T20:41:58-03:00

@@ -1,0 +1,110 @@
+{
+ "preset_sha256": "49795e00d785b6054bb0630ef300c20fe8ae55c0713752aa91eeb6ce26d267f7",
+ "run": "/scratch/leahk/eduardo.donestevez/l5_twoway/t68/n20_sv_tight60_t68_follow_kgu_false-11791380",
+ "ref": "/scratch/leahk/eduardo.donestevez/l5_twoway/t64/n20_sv_tight60_t64_kgu_false-11790528",
+ "gates": [
+  {
+   "name": "G-S job COMPLETED 0:0",
+   "pass": true,
+   "job": "11791380",
+   "state": "COMPLETED|0:0"
+  },
+  {
+   "name": "G-P1 proof.out: T107 PROOF OK",
+   "pass": false
+  },
+  {
+   "name": "G-P1 case diff: only the two key lines",
+   "pass": false,
+   "added": {
+    "deformed_load_direction": 1,
+    "deformed_moment_axis": 0
+   },
+   "extra_lines": []
+  },
+  {
+   "name": "G-P2 fluid.log construction line of bem.deformed_moment_axis",
+   "pass": false,
+   "lines": 0
+  },
+  {
+   "name": "G-P4 case/fluid.yaml equals the committed one",
+   "pass": false,
+   "bytes_run": 3198,
+   "bytes_committed": 3389
+  },
+  {
+   "name": "G-P3 bem_sectional.csv provenance columns, last revolution",
+   "pass": false,
+   "windows_read": 794,
+   "bad": [
+    [
+     "52.07",
+     "columns"
+    ],
+    [
+     "52.08",
+     "columns"
+    ],
+    [
+     "52.09",
+     "columns"
+    ],
+    [
+     "52.1",
+     "columns"
+    ],
+    [
+     "52.11",
+     "columns"
+    ]
+   ],
+   "bad_count": 794,
+   "min_tip_departure_deg": null,
+   "limit_deg": 5.0
+  },
+  {
+   "name": "G-H health",
+   "healthy": true,
+   "pass": true,
+   "t61_verdict": {
+    "healthy": true,
+    "reached_span": true,
+    "converged_ok": true,
+    "converged": 6000,
+    "converged_minimum": 5999,
+    "ratio": 1.0243528917182152,
+    "ratio_limit": 1.5,
+    "non_finite": 0,
+    "growth_new": 0.9999481352859096,
+    "growth_limit": 1.001,
+    "growth_ok": true,
+    "root_search_read_window": null,
+    "root_search_ok": null
+   },
+   "drift": {
+    "power": 4.3787912067274454e-06,
+    "thrust": 2.0971539507865396e-06,
+    "torque": 4.376738812915774e-06
+   },
+   "drift_limit": 0.0001,
+   "drift_ok": true,
+   "root_failures": {
+    "status": "unknown (no file)",
+    "unknown": true,
+    "read_window_converged": null,
+    "rows": null,
+    "windows_with_failure": null,
+    "fluid_log_nan_lines": 9697
+   },
+   "root_failures_unknown": true
+  }
+ ],
+ "failed": [
+  "G-P1 proof.out: T107 PROOF OK",
+  "G-P1 case diff: only the two key lines",
+  "G-P2 fluid.log construction line of bem.deformed_moment_axis",
+  "G-P4 case/fluid.yaml equals the committed one",
+  "G-P3 bem_sectional.csv provenance columns, last revolution"
+ ]
+}
