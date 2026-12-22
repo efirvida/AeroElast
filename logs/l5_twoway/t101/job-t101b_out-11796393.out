@@ -1,0 +1,27 @@
+slurmstepd: error: Unable to create TMPDIR [/tmp/gpWHeQAx/ga15w4W6]: No such file or directory
+slurmstepd: error: Setting TMPDIR to /tmp
+README_b.md: OK
+README_b_addendum1.md: OK
+README_b_addendum2.md: OK
+job 11796393 T101b outboard start 2026-12-22T17:29:49-03:00; tree e34a47e1; tool 4a7beb7d2fd23549
+[Keff_113] WARNING:aeroelast.solvers.bem.fsi_participant:BEM twist estimator box_skin: strips [0, 1, 2, 3, 37, 48, 49, 50, 51, 52] have no junction window within 1.0 m (or fewer than three box nodes) and read the ring (production) estimator
+[Keff_113] [   345s] 38485 nodes; operator Keff; K_G translation residual 3.35e-08
+[Keff_113] [   384s] z_L 113.0: ring 53 (51 nodes, z 113.004), chord 1.898; groups kept 661 dropped 1; factorised
+[Keff_113] [   387s] saved logs/l5_twoway/t101/tb/shell_Keff_all_z113.json; loaded ring rigid to 0.0e+00
+[Keff_113] rc 0
+[K_108] WARNING:aeroelast.solvers.bem.fsi_participant:BEM twist estimator box_skin: strips [0, 1, 2, 3, 37, 48, 49, 50, 51, 52] have no junction window within 1.0 m (or fewer than three box nodes) and read the ring (production) estimator
+[K_108] [   345s] 38485 nodes; operator K; K_G translation residual 3.35e-08
+[K_108] [   384s] z_L 108.0: ring 103 (52 nodes, z 108.013), chord 2.137; groups kept 661 dropped 1; factorised
+[K_108] [   386s] saved logs/l5_twoway/t101/tb/shell_K_all_z108.json; loaded ring rigid to 0.0e+00
+[K_108] rc 0
+[Keff_108] WARNING:aeroelast.solvers.bem.fsi_participant:BEM twist estimator box_skin: strips [0, 1, 2, 3, 37, 48, 49, 50, 51, 52] have no junction window within 1.0 m (or fewer than three box nodes) and read the ring (production) estimator
+[Keff_108] [   345s] 38485 nodes; operator Keff; K_G translation residual 3.35e-08
+[Keff_108] [   384s] z_L 108.0: ring 103 (52 nodes, z 108.013), chord 2.137; groups kept 661 dropped 1; factorised
+[Keff_108] [   387s] saved logs/l5_twoway/t101/tb/shell_Keff_all_z108.json; loaded ring rigid to 0.0e+00
+[Keff_108] rc 0
+[K_113] WARNING:aeroelast.solvers.bem.fsi_participant:BEM twist estimator box_skin: strips [0, 1, 2, 3, 37, 48, 49, 50, 51, 52] have no junction window within 1.0 m (or fewer than three box nodes) and read the ring (production) estimator
+[K_113] [   345s] 38485 nodes; operator K; K_G translation residual 3.35e-08
+[K_113] [   384s] z_L 113.0: ring 53 (51 nodes, z 113.004), chord 1.898; groups kept 661 dropped 1; factorised
+[K_113] [   388s] saved logs/l5_twoway/t101/tb/shell_K_all_z113.json; loaded ring rigid to 0.0e+00
+[K_113] rc 0
+end 2026-12-22T17:36:52-03:00

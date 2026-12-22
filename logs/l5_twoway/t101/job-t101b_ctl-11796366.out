@@ -1,0 +1,23 @@
+slurmstepd: error: Unable to create TMPDIR [/tmp/gpWHeQAx/ga63uOoW]: No such file or directory
+slurmstepd: error: Setting TMPDIR to /tmp
+README_b.md: OK
+README_b_addendum1.md: OK
+job 11796366 T101b control start 2026-12-22T17:07:57-03:00; tree e34a47e1; tool 5466d088ac3e44ee
+[bd] [    51s] BeamDyn runs 36, failed 0
+[bd] rc 0
+[Keff_none] WARNING:aeroelast.solvers.bem.fsi_participant:BEM twist estimator box_skin: strips [0, 1, 2, 3, 37, 48, 49, 50, 51, 52] have no junction window within 1.0 m (or fewer than three box nodes) and read the ring (production) estimator
+[Keff_none] [   366s] 38485 nodes; operator Keff; K_G translation residual 3.35e-08
+[Keff_none] [   387s] z_L 100.0: ring 173 (52 nodes, z 100.013), chord 2.498; groups kept 0 dropped 0; factorised
+[Keff_none] [   389s] saved logs/l5_twoway/t101/tb/shell_Keff_none_z100.json; loaded ring rigid to 8.6e-17
+[Keff_none] rc 0
+[K_all] WARNING:aeroelast.solvers.bem.fsi_participant:BEM twist estimator box_skin: strips [0, 1, 2, 3, 37, 48, 49, 50, 51, 52] have no junction window within 1.0 m (or fewer than three box nodes) and read the ring (production) estimator
+[K_all] [   367s] 38485 nodes; operator K; K_G translation residual 3.35e-08
+[K_all] [   407s] z_L 100.0: ring 173 (52 nodes, z 100.013), chord 2.498; groups kept 661 dropped 1; factorised
+[K_all] [   409s] saved logs/l5_twoway/t101/tb/shell_K_all_z100.json; loaded ring rigid to 0.0e+00
+[K_all] rc 0
+[Keff_all] WARNING:aeroelast.solvers.bem.fsi_participant:BEM twist estimator box_skin: strips [0, 1, 2, 3, 37, 48, 49, 50, 51, 52] have no junction window within 1.0 m (or fewer than three box nodes) and read the ring (production) estimator
+[Keff_all] [   367s] 38485 nodes; operator Keff; K_G translation residual 3.35e-08
+[Keff_all] [   407s] z_L 100.0: ring 173 (52 nodes, z 100.013), chord 2.498; groups kept 661 dropped 1; factorised
+[Keff_all] [   409s] saved logs/l5_twoway/t101/tb/shell_Keff_all_z100.json; loaded ring rigid to 0.0e+00
+[Keff_all] rc 0
+end 2026-12-22T17:15:09-03:00

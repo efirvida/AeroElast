@@ -1,0 +1,10 @@
+C0 {"max_abs_diff_deg": 0.0, "limit": 0.0001, "pass": true}
+C1 {"K/0.4-0.5": {"p0_all": -0.024441391382408816, "p0_free_T100": -0.021364088594146693, "diff_m": -0.0030773027882621228, "limit": 0.0315, "G_prior": 0.015, "pass": true, "inside_G_prior": true}, "K/0.5-0.6": {"p0_all": -0.015271892717033088, "p0_free_T100": -0.028366574563639967, "diff_m": 0.013094681846606879, "limit": 0.0315, "G_prior": 0.015, "pass": true, "inside_G_prior": true}, "Keff/0.4-0.5": {"p0_all": 0.023789583060584842, "p0_free_T100": 0.03190599146697603, "diff_m": -0.008116408406391187, "limit": 0.0315, "G_prior": 0.015, "pass": true, "inside_G_prior": true}, "Keff/0.5-0.6": {"p0
+C2 {"max_rel": 0.0, "limit": 1e-06, "pass": true, "failed_bd_runs": {}}
+z100 K    0.4-0.5: p0_shell -0.0244 p0_BD -0.1517 e_BD -0.0983 De +0.1273 usable True
+z100 K    0.5-0.6: p0_shell -0.0153 p0_BD -0.1281 e_BD -0.0961 De +0.1128 usable True
+z100 K    0.7-0.8: p0_shell -0.1679 p0_BD -0.1851 e_BD -0.1817 De +0.0172 usable True
+z100 Keff 0.4-0.5: p0_shell +0.0238 p0_BD -0.0766 e_BD -0.0915 De +0.1004 usable True
+z100 Keff 0.5-0.6: p0_shell +0.0231 p0_BD -0.0650 e_BD -0.0849 De +0.0881 usable True
+z100 Keff 0.7-0.8: p0_shell -0.1446 p0_BD -0.1566 e_BD -0.1707 De +0.0120 usable True
+C0/C2/gates pass: True | C1 pass: True
