@@ -1,0 +1,33 @@
+Z1 rigid thrust                       ours +2.5445 zhou +2.5300 G +0.0145 r 0.1265 -> ATTRIBUTED (V) | |G| = 0.0145 <= r = 0.1265: no resolved gap; claims nothing
+Z2 rigid power                        ours +16.3957 zhou +16.1100 G +0.2857 r 0.8055 -> ATTRIBUTED (V) | |G| = 0.2857 <= r = 0.8055: no resolved gap; claims nothing
+Z3 flexible thrust                    ours +2.2508 zhou +2.2000 G +0.0508 r 0.11 -> ATTRIBUTED (V) | |G| = 0.0508 <= r = 0.1100: no resolved gap; claims nothing
+Z4 flexible power                     ours +15.2730 zhou +14.7600 G +0.5130 r 0.738 -> ATTRIBUTED (V) | |G| = 0.5130 <= r = 0.7380: no resolved gap; claims nothing
+Z5 flexible-minus-rigid thrust (D3)   ours -11.5427 zhou -13.0435 G +1.5008 r 0.2 -> NOT ATTRIBUTABLE HERE | every component > r is between OpenFAST and Zhou or <= W = 1.6879
+Z6 flexible-minus-rigid power (D1)    ours -6.8471 zhou -8.3799 G +1.5328 r 0.2 -> NOT ATTRIBUTABLE HERE | every component > r is between OpenFAST and Zhou or <= W = 2.8562
+Z7 tip flap                           ours +13.7782 zhou +13.8600 G -0.0818 r 0.24 -> ATTRIBUTED (V) | |G| = 0.0818 <= r = 0.2400: no resolved gap; claims nothing
+Z8 tip edge                           ours -1.3919 zhou -1.2200 G -0.1719 r 0.05 -> NOT ATTRIBUTABLE HERE | every component > r is between OpenFAST and Zhou or <= W = 0.2616
+Z9a tip torsion, production tip strip  ours -3.7636 zhou -3.6000 G -0.1636 r 0.17 -> ATTRIBUTED (V) | |G| = 0.1636 <= r = 0.1700: no resolved gap; claims nothing
+Z9b tip torsion, rigid-slab extrapolated to z 117 ours -3.3320 zhou -3.6000 G +0.2680 r 0.17 -> NOT ATTRIBUTABLE HERE (d) | default: nothing measured (share 0.0000 < r) and remainder outside W = 0.4868: R[BEM s0]=+0.4987 > max(r, W); R[w8 s0]=+0.5427 > max(r, W); R[w8z s0]=+0.5292 > max(r, W)
+Z9c tip torsion, last slab z 116.79    ours -3.3156 zhou -3.6000 G +0.2844 r 0.17 -> NOT ATTRIBUTABLE HERE (d) | default: nothing measured (share 0.0000 < r) and remainder outside W = 0.4868: R[BEM s0]=+0.5150 > max(r, W); R[w8 s0]=+0.5590 > max(r, W); R[w8z s0]=+0.5455 > max(r, W)
+
+Z5 sum shares: BEM s2 -1.5228, BEM s0 -1.5239
+Z6 sum shares: BEM s2 -0.7085, BEM s0 -0.2451
+scan ranges thrust 0.751 power 5.449
+net Z5 |G+S| s2 0.0219 s0 0.0231
+digitised power vs Table 6: -0.0450
+e_Z8 +0.0860  R_Z -0.0859
+stored splits reproduced: True
+Z5 {'as ruled': 'NOT ATTRIBUTABLE HERE', 'V1 carriers = BEM loose only (the T86 carrier)': 'PARTLY ATTRIBUTED', 'V2 net closure instead of R4': 'ATTRIBUTED', 'V3 tip rows without the deck carrier': 'NOT ATTRIBUTABLE HERE', 'V4 kind-Z share ignored': 'NOT ATTRIBUTABLE HERE'}
+Z6 {'as ruled': 'NOT ATTRIBUTABLE HERE', 'V1 carriers = BEM loose only (the T86 carrier)': 'PARTLY ATTRIBUTED', 'V2 net closure instead of R4': 'NOT ATTRIBUTABLE HERE', 'V3 tip rows without the deck carrier': 'NOT ATTRIBUTABLE HERE', 'V4 kind-Z share ignored': 'NOT ATTRIBUTABLE HERE'}
+Z8 {'as ruled': 'NOT ATTRIBUTABLE HERE', 'V1 carriers = BEM loose only (the T86 carrier)': 'PARTLY ATTRIBUTED', 'V2 net closure instead of R4': 'NOT ATTRIBUTABLE HERE', 'V3 tip rows without the deck carrier': 'PARTLY ATTRIBUTED', 'V4 kind-Z share ignored': 'NOT ATTRIBUTABLE HERE'}
+sign rigid_thrust  stored +0.5718 hand +0.5718 
+sign rigid_power   stored +1.7732 hand +1.7732 
+sign flex_thrust   stored +2.3076 hand +2.3076 
+sign flex_power    stored +3.4758 hand +3.4758 
+sign D_thrust      stored -11.5062 hand +11.5062 DIFFERS
+sign D_power       stored -18.2911 hand +18.2911 DIFFERS
+sign flap          stored -0.5899 hand -0.5899 
+sign edge          stored +14.0880 hand -14.0880 DIFFERS
+sign twist_a       stored +4.5454 hand -4.5454 DIFFERS
+sign twist_b       stored -7.4457 hand +7.4457 DIFFERS
+sign twist_c       stored -7.8988 hand +7.8988 DIFFERS
