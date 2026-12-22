@@ -1,0 +1,28 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.9, pytest-9.0.3, pluggy-1.6.0
+rootdir: /scratch/leahk/eduardo.donestevez/fem-shell
+configfile: pyproject.toml
+plugins: anyio-4.13.0
+collected 28 items
+tools/tests/test_l5tw_t98_report.py .........................FFF         [100%]
+=================================== FAILURES ===================================
+_ test_ratio_if_resolved_returns_the_share_only_when_the_beam_effect_is_above_the_floor _
+tools/tests/test_l5tw_t98_report.py:123: in test_ratio_if_resolved_returns_the_share_only_when_the_beam_effect_is_above_the_floor
+    assert R.ratio_if_resolved(0.0015, 0.002, floor=0.001) == pytest.approx(0.75)
+           ^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'l5tw_t98_report' has no attribute 'ratio_if_resolved'
+_ test_compare_to_stored_reports_the_worst_excess_over_the_tolerance_and_the_count _
+tools/tests/test_l5tw_t98_report.py:131: in test_compare_to_stored_reports_the_worst_excess_over_the_tolerance_and_the_count
+    out = R.compare_to_stored(new, old, R.control_tol)
+          ^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'l5tw_t98_report' has no attribute 'compare_to_stored'
+____________ test_compare_to_stored_refuses_keys_that_do_not_match _____________
+tools/tests/test_l5tw_t98_report.py:143: in test_compare_to_stored_refuses_keys_that_do_not_match
+    R.compare_to_stored({"a": 1.0}, {"b": 1.0}, R.control_tol)
+    ^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'l5tw_t98_report' has no attribute 'compare_to_stored'
+=========================== short test summary info ============================
+FAILED tools/tests/test_l5tw_t98_report.py::test_ratio_if_resolved_returns_the_share_only_when_the_beam_effect_is_above_the_floor
+FAILED tools/tests/test_l5tw_t98_report.py::test_compare_to_stored_reports_the_worst_excess_over_the_tolerance_and_the_count
+FAILED tools/tests/test_l5tw_t98_report.py::test_compare_to_stored_refuses_keys_that_do_not_match
+========================= 3 failed, 25 passed in 1.37s =========================

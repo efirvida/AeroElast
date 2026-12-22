@@ -1,0 +1,15 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.9, pytest-9.0.3, pluggy-1.6.0
+rootdir: /scratch/leahk/eduardo.donestevez/fem-shell
+configfile: pyproject.toml
+plugins: anyio-4.13.0
+collected 15 items / 14 deselected / 1 selected
+tools/tests/test_l5tw_t98_constraint.py F                                [100%]
+=================================== FAILURES ===================================
+_ test_ring_distortion_of_a_skewed_ring_in_a_rigid_body_rotation_about_an_inplane_axis_is_zero _
+tools/tests/test_l5tw_t98_constraint.py:364: in test_ring_distortion_of_a_skewed_ring_in_a_rigid_body_rotation_about_an_inplane_axis_is_zero
+    assert out["rms_residual"] < 1e-12
+E   assert 0.0012508213344036827 < 1e-12
+=========================== short test summary info ============================
+FAILED tools/tests/test_l5tw_t98_constraint.py::test_ring_distortion_of_a_skewed_ring_in_a_rigid_body_rotation_about_an_inplane_axis_is_zero
+======================= 1 failed, 14 deselected in 0.84s =======================

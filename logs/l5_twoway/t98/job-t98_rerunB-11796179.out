@@ -1,0 +1,83 @@
+slurmstepd: error: Unable to create TMPDIR [/tmp/gpWHeQAx/gam2Oh5A]: No such file or directory
+slurmstepd: error: Setting TMPDIR to /tmp
+README.md: OK
+README_addendum1.md: OK
+README_addendum2.md: OK
+job 11796179 T98 rerun start 2026-12-22T13:35:52-03:00; tree f6b53408 (+ uncommitted tools); core sha 623648865d4b2f1e
+[B_4m] WARNING: There was an error initializing an OpenFabrics device.
+[B_4m] WARNING:aeroelast.solvers.bem.fsi_participant:BEM twist estimator box_skin: strips [0, 1, 2, 3, 37, 48, 49, 50, 51, 52] have no junction window within 1.0 m (or fewer than three box nodes) and read the ring (production) estimator
+[B_4m] [   209s] G0 {'mesh': 'run', 'max_dist_run_m': 0.0, 'n_nodes_differing_run': 0, 'differing_nodes_all_non_coupling_run': True, 'max_dist_t5f_m': 0.07010078607724204, 'n_nodes_differing_t5f': 5396, 'differing_nodes_all_non_coupling_t5f': False, 'max_dist_structure_mesh_m': 2.842170943040401e-14, 'coupling_idx_equal': True, 'n_nodes_moved_to_run_coordinates': 5396, 'moved_nodes_all_non_coupling': False}
+[B_4m] [   276s] K_eff assembled, 230526 free dofs
+[B_4m] [   295s] stations {'n_rings_total': 663, 'n_picked': 29, 'n_dropped_clamped': 1, 'n_stations': 28, 'n_claim_conflicts': 0, 'z_first_last': [4.0526798496705885, 115.82354312175825], 'n_nodes_slaved': 1689, 'n_active_station_dofs': 84, 'n_active': 225927, 'n_dof': 230910, 'n_free_unknowns': 225543}
+[B_4m] [   295s] factorised
+[B_4m] [   298s] base slab 0.6R -0.1935
+[B_4m] [   300s] t64 total slab 0.6R -0.3794 box -0.3916 tip flap +14.0202
+[B_4m] [   300s] saved after t64
+[B_4m] [   301s] state loads: 206 of 236 strips realised through web nodes
+[B_4m] [   303s] t5f torque: slab 0.6R -0.2942
+[B_4m] [   306s] t5f bend: slab 0.6R +0.3218
+[B_4m] [   308s] t5f shear: slab 0.6R -0.2078
+[B_4m] [   311s] t5f intro: slab 0.6R +0.0000
+[B_4m] [   313s] t5f shear_web: slab 0.6R -0.3630
+[B_4m] [   313s] saved after t5f states
+[B_4m] [   325s] saved after tip loads
+[B_4m] [   325s] saved after all
+[B_4m] rc 0
+[B_1m] WARNING: There was an error initializing an OpenFabrics device.
+[B_1m] WARNING:aeroelast.solvers.bem.fsi_participant:BEM twist estimator box_skin: strips [0, 1, 2, 3, 37, 48, 49, 50, 51, 52] have no junction window within 1.0 m (or fewer than three box nodes) and read the ring (production) estimator
+[B_1m] [   208s] G0 {'mesh': 'run', 'max_dist_run_m': 0.0, 'n_nodes_differing_run': 0, 'differing_nodes_all_non_coupling_run': True, 'max_dist_t5f_m': 0.07010078607724204, 'n_nodes_differing_t5f': 5396, 'differing_nodes_all_non_coupling_t5f': False, 'max_dist_structure_mesh_m': 2.842170943040401e-14, 'coupling_idx_equal': True, 'n_nodes_moved_to_run_coordinates': 5396, 'moved_nodes_all_non_coupling': False}
+[B_1m] [   276s] K_eff assembled, 230526 free dofs
+[B_1m] [   303s] stations {'n_rings_total': 663, 'n_picked': 108, 'n_dropped_clamped': 1, 'n_stations': 107, 'n_claim_conflicts': 0, 'z_first_last': [1.241818491803301, 116.56845565183211], 'n_nodes_slaved': 6478, 'n_active_station_dofs': 321, 'n_active': 211797, 'n_dof': 230910, 'n_free_unknowns': 211413}
+[B_1m] [   303s] factorised
+[B_1m] [   306s] base slab 0.6R -0.1906
+[B_1m] [   308s] t64 total slab 0.6R -0.3928 box -0.3981 tip flap +13.8973
+[B_1m] [   308s] saved after t64
+[B_1m] [   308s] state loads: 206 of 236 strips realised through web nodes
+[B_1m] [   311s] t5f torque: slab 0.6R -0.2916
+[B_1m] [   313s] t5f bend: slab 0.6R +0.2634
+[B_1m] [   315s] t5f shear: slab 0.6R -0.1684
+[B_1m] [   317s] t5f intro: slab 0.6R +0.0000
+[B_1m] [   320s] t5f shear_web: slab 0.6R -0.3466
+[B_1m] [   320s] saved after t5f states
+[B_1m] [   331s] saved after tip loads
+[B_1m] [   331s] saved after all
+[B_1m] rc 0
+[A] WARNING: There is at least non-excluded one OpenFabrics device found,
+[A] WARNING:aeroelast.solvers.bem.fsi_participant:BEM twist estimator box_skin: strips [0, 1, 2, 3, 37, 48, 49, 50, 51, 52] have no junction window within 1.0 m (or fewer than three box nodes) and read the ring (production) estimator
+[A] [   209s] G0 {'mesh': 'run', 'max_dist_run_m': 0.0, 'n_nodes_differing_run': 0, 'differing_nodes_all_non_coupling_run': True, 'max_dist_t5f_m': 0.07010078607724204, 'n_nodes_differing_t5f': 5396, 'differing_nodes_all_non_coupling_t5f': False, 'max_dist_structure_mesh_m': 2.842170943040401e-14, 'coupling_idx_equal': True, 'n_nodes_moved_to_run_coordinates': 5396, 'moved_nodes_all_non_coupling': False}
+[A] [   276s] K_eff assembled, 230526 free dofs
+[A] [   295s] factorised
+[A] [   298s] base slab 0.6R -0.2106
+[A] [   300s] t64 total slab 0.6R -0.4334 box -0.4881 tip flap +14.1204
+[A] [   302s] stored U of run 11790528 read
+[A] [   302s] saved after t64
+[A] [   303s] state loads: 206 of 236 strips realised through web nodes
+[A] [   305s] t5f torque: slab 0.6R -0.3008
+[A] [   307s] t5f bend: slab 0.6R +0.2518
+[A] [   310s] t5f shear: slab 0.6R -0.1678
+[A] [   312s] t5f intro: slab 0.6R +0.0000
+[A] [   314s] t5f shear_web: slab 0.6R -0.3884
+[A] [   314s] saved after t5f states
+[A] [   325s] saved after tip loads
+[A] [   325s] saved after all
+[A] rc 0
+[B_all] WARNING: There is at least non-excluded one OpenFabrics device found,
+[B_all] WARNING:aeroelast.solvers.bem.fsi_participant:BEM twist estimator box_skin: strips [0, 1, 2, 3, 37, 48, 49, 50, 51, 52] have no junction window within 1.0 m (or fewer than three box nodes) and read the ring (production) estimator
+[B_all] [   208s] G0 {'mesh': 'run', 'max_dist_run_m': 0.0, 'n_nodes_differing_run': 0, 'differing_nodes_all_non_coupling_run': True, 'max_dist_t5f_m': 0.07010078607724204, 'n_nodes_differing_t5f': 5396, 'differing_nodes_all_non_coupling_t5f': False, 'max_dist_structure_mesh_m': 2.842170943040401e-14, 'coupling_idx_equal': True, 'n_nodes_moved_to_run_coordinates': 5396, 'moved_nodes_all_non_coupling': False}
+[B_all] [   277s] K_eff assembled, 230526 free dofs
+[B_all] [   311s] stations {'n_rings_total': 663, 'n_picked': 663, 'n_dropped_clamped': 1, 'n_stations': 662, 'n_claim_conflicts': 153, 'z_first_last': [0.2493130508605657, 117.00007681970303], 'n_nodes_slaved': 38359, 'n_active_station_dofs': 1986, 'n_active': 117819, 'n_dof': 230910, 'n_free_unknowns': 117435}
+[B_all] [   311s] factorised
+[B_all] [   314s] base slab 0.6R -0.1866
+[B_all] [   316s] t64 total slab 0.6R -0.3970 box -0.3977 tip flap +13.7836
+[B_all] [   316s] saved after t64
+[B_all] [   317s] state loads: 206 of 236 strips realised through web nodes
+[B_all] [   319s] t5f torque: slab 0.6R -0.2865
+[B_all] [   322s] t5f bend: slab 0.6R +0.2437
+[B_all] [   324s] t5f shear: slab 0.6R -0.1619
+[B_all] [   326s] t5f intro: slab 0.6R +0.0000
+[B_all] [   328s] t5f shear_web: slab 0.6R -0.3394
+[B_all] [   328s] saved after t5f states
+[B_all] [   339s] saved after tip loads
+[B_all] [   339s] saved after all
+[B_all] rc 0
+end 2026-12-22T13:42:38-03:00

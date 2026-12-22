@@ -1,0 +1,35 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.9, pytest-9.0.3, pluggy-1.6.0
+rootdir: /scratch/leahk/eduardo.donestevez/fem-shell
+configfile: pyproject.toml
+plugins: anyio-4.13.0
+collected 14 items
+tools/tests/test_l5tw_t98_constraint.py ..F.F.......FF                   [100%]
+=================================== FAILURES ===================================
+_ test_a_rigid_inplane_motion_with_free_warping_is_inside_the_constrained_space _
+tools/tests/test_l5tw_t98_constraint.py:80: in test_a_rigid_inplane_motion_with_free_warping_is_inside_the_constrained_space
+    assert info["n_active_station_dofs"] == 5 and info["n_stations"] == 1
+E   assert (3 == 5)
+______ test_the_active_dimension_is_three_per_node_plus_five_per_station _______
+tools/tests/test_l5tw_t98_constraint.py:103: in test_the_active_dimension_is_three_per_node_plus_five_per_station
+    assert int(active.sum()) == 3 * N + 5
+E   assert 63 == ((3 * 20) + 5)
+E    +  where 63 = int(np.int64(63))
+E    +    where np.int64(63) = <built-in method sum of numpy.ndarray object at 0x7fb4360fddd0>()
+E    +      where <built-in method sum of numpy.ndarray object at 0x7fb4360fddd0> = array([ True,  True,  True,  True,  True,  True,  True,  True,  True,\n       False, False, False,  True,  True,  True,...False, False, False,\n        True,  True,  True, False, False, False,  True,  True,  True,\n       False, False, False]).sum
+_ test_a_skewed_ring_in_a_rigid_rotation_about_an_inplane_axis_is_inside_the_constrained_space _
+tools/tests/test_l5tw_t98_constraint.py:281: in test_a_skewed_ring_in_a_rigid_rotation_about_an_inplane_axis_is_inside_the_constrained_space
+    assert residual_in_range(T, active, full_dof_field(N, u, th)) < 1e-12
+E   AssertionError: assert 0.09504792840912055 < 1e-12
+E    +  where 0.09504792840912055 = residual_in_range(<Compressed Sparse Row sparse matrix of dtype 'float64'\n	with 312 stored elements and shape (144, 144)>, array([ True,  True,  True,  True,  True,  True,  True,  True,  True,\n       False, False, False,  True,  True,  True,... True, False, False, False,  True,  True,  True,\n       False, False, False,  True,  True,  True, False, False, False]), array([ 2.70334897e-20,  2.34165008e-03,  3.86596914e-19,  1.39286217e-02,\n        0.00000000e+00, -9.73984113e-04,  1...4113e-04, -1.21001106e-04, -2.34165008e-03,\n       -1.73039644e-03,  1.39286217e-02,  0.00000000e+00, -9.73984113e-04]))
+E    +    where array([ 2.70334897e-20,  2.34165008e-03,  3.86596914e-19,  1.39286217e-02,\n        0.00000000e+00, -9.73984113e-04,  1...4113e-04, -1.21001106e-04, -2.34165008e-03,\n       -1.73039644e-03,  1.39286217e-02,  0.00000000e+00, -9.73984113e-04]) = full_dof_field(24, array([[ 2.70334897e-20,  2.34165008e-03,  3.86596914e-19],\n       [ 1.21001106e-04,  2.13802833e-03,  1.73039644e-03]...      [-2.33756187e-04, -2.13802833e-03, -3.34286922e-03],\n       [-1.21001106e-04, -2.34165008e-03, -1.73039644e-03]]), array([[ 0.01392862,  0.        , -0.00097398],\n       [ 0.01392862,  0.        , -0.00097398],\n       [ 0.01392862,  ...       , -0.00097398],\n       [ 0.01392862,  0.        , -0.00097398],\n       [ 0.01392862,  0.        , -0.00097398]]))
+_ test_rigid_sections_do_not_turn_a_cantilever_into_a_stiffer_beam_when_the_rings_are_skewed _
+tools/tests/test_l5tw_t98_constraint.py:351: in test_rigid_sections_do_not_turn_a_cantilever_into_a_stiffer_beam_when_the_rings_are_skewed
+    assert 0.85 <= ratio <= 1.0 + 1e-9
+E   assert 0.85 <= 0.22437792826575778
+=========================== short test summary info ============================
+FAILED tools/tests/test_l5tw_t98_constraint.py::test_a_rigid_inplane_motion_with_free_warping_is_inside_the_constrained_space
+FAILED tools/tests/test_l5tw_t98_constraint.py::test_the_active_dimension_is_three_per_node_plus_five_per_station
+FAILED tools/tests/test_l5tw_t98_constraint.py::test_a_skewed_ring_in_a_rigid_rotation_about_an_inplane_axis_is_inside_the_constrained_space
+FAILED tools/tests/test_l5tw_t98_constraint.py::test_rigid_sections_do_not_turn_a_cantilever_into_a_stiffer_beam_when_the_rings_are_skewed
+========================= 4 failed, 10 passed in 2.62s =========================

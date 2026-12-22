@@ -1,0 +1,23 @@
+# L5 T98 PRE-SET, ADDENDUM 1 (written 2026-12-22 after a first login-node smoke and BEFORE any measured number of the hypothesis; hashed in `addendum1_sha256.txt`; the README stays as hashed)
+
+## 1. What the smoke showed (declared; it is the only blade output seen so far)
+
+First smoke of `tools/l5tw_t98_run.py shell --config B_1m --smoke` (login node, one process, 2 threads, `build_shell` mesh, base load only) printed, and I read: the gate G0 (below), the station bookkeeping (107 stations of the 1 m pick, 1 dropped as clamped, 0 claim conflicts, 6478 slaved nodes, 321 station unknowns, 211413 free unknowns), the timing (participant + mesh 190 s, `K_eff` assembled at 251 s, factorised at 259 s, one solve about 2 s) and one number, **base slab twist at 0.6 R = -0.1759 deg** (preload alone, the constrained shell; the stored free value of T14 is -0.2099: a smoke number, not a result, not compared further here). The smoke then stopped at the t64 load match (below).
+
+## 2. Finding that changes the plan: the T14 mesh is not the run's mesh on the web nodes
+
+`l5tw_t14_run.build_shell(-4, 20)` (`tests.support.v2_blade`, what the T14 job and the README of this unit name) and the production mesh (`run_bem_fsi._build_mesh` viz mesh = the stored `X` of run 11790528 and of the T24 run, same node order) agree on every skin (coupling) node to 1.4e-14 m and differ on **all 5394 web-interior nodes by up to 0.0700 m** (median over all nodes 0; per-axis standard deviation of the displacement over all nodes 1.6 / 7.1 / 0.9 mm in x / y / z; the largest single displacement, 0.0700 m, is along y, the flap direction); the stored T5f means (the T14 loads) match `build_shell` exactly (1.4e-14 m). So T14's shell states and T96's stored coupled reads (T83 / T93) were never on the same web-node placement; this is a measured fact of this unit (G0), not a defect claim: the effect on any twist is measured below (A against A_t14), the cause is NOT shown (a guess, tier G: the two generators place the web-interior nodes along the web differently).
+
+## 3. Changes to the plan (the README sections 2 and 4 are amended, nothing else)
+
+* **Configurations** (five shell processes): `A_t14` = `build_shell` exactly as T14 (free; reproduces T14: control C-A1); `A` = the same assembler with the node coordinates of the run's stored mesh (`tools/l5tw_t98_run.build_shell_run`: the T14 builder's own steps, coordinates set before the assembler is built; free; **the comparator of every B**); `B_all`, `B_1m`, `B_4m` on the run mesh. Every B is read against A (same mesh, same operator, same loads), never against A_t14.
+* **The run mesh is "the N20 shell of run 11790528"**; the T14 mesh is the control of the T14 glue. The difference `A - A_t14` is reported for every read (the mesh effect on the comparison T96 made between T14 states and T93 reads); **prediction (G, prior): |A - A_t14| of the slab and box reads at 0.4 .. 0.7 R is below 0.0225 deg (90 %), below the radius's eps at 0.8 / 0.95 R (85 %); a larger difference would put a number on a mismatch inside T96's arithmetic and is reported as a finding**.
+* **Controls reassigned**: C-A1 (stored T14 values) applies to `A_t14`; C-A2 (the read machinery on the stored coupled mean U) applies to `A` and `A_t14` (reads only, no solve); C-A3 (static A under the t64 loads against the stored coupled mean U) applies to `A` (run mesh) and is reported for `A_t14` beside. G0: `A_t14` against the T5f means 1e-9 m (all nodes); `A` against the t64 means 1e-9 m (all nodes); both are recorded for both configurations.
+* **Load matching**: the stored nodal force fields are matched to the mesh on the LOADED nodes only (1e-6 m, one to one); web nodes carry no load. (The T14 tool matched every node; it could not on the run's means.)
+* **Job**: ONE dev job, five shell processes (2 threads each) and the two BeamDyn tool invocations (the 0R table and the 0R table with K16 = K26 = 0) in parallel, `--ntasks=12` only.
+* A second login-node smoke (`--config A --smoke`, run mesh) is run before the job to check the new code path (coordinate override, stored-U reads); I read from it only the gates, the station / timing bookkeeping and the control C-A2 (read machinery against stored T83 profiles); any other number in it is not read before the job.
+
+## 4. Deviations declared
+
+* `state_loads` (`tools/l5tw_t98_run.py`) was written before its test (`tools/tests/test_l5tw_t98_states.py`, synthetic straight blade): the test was written after the code and passes; this piece is not test-first.
+* The driver glue (`Context`, `cmd_shell`) has no unit test; its gates (G0, G1, C-A1, C-A2, C-A3, C-B) are the checks and are part of RESULT.md.
