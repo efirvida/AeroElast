@@ -1,0 +1,189 @@
+slurmstepd: error: Unable to create TMPDIR [/tmp/gpWHeQAx/gaWCQj04]: No such file or directory
+slurmstepd: error: Setting TMPDIR to /tmp
+README.md: OK
+README_addendum1.md: OK
+README_addendum2.md: OK
+job 11796459 T106 job B start 2026-12-22T18:30:35-03:00; table tool a31a86ba1c123048 0R a965e7a95777397f t5f 34cb256b14b78a96
+B1: wrote logs/l5_twoway/t106/tables/blade_B1.dat
+B1 table a965e7a95777397f
+B2a: wrote logs/l5_twoway/t106/tables/blade_B2a.dat
+B2a table a5eeba5f8bd27b38
+B2b: wrote logs/l5_twoway/t106/tables/blade_B2b.dat
+B2b table 941f99d796442029
+B2c: wrote logs/l5_twoway/t106/tables/blade_B2c.dat
+B2c table 1d749c732d297cc1
+B2h: wrote logs/l5_twoway/t106/tables/blade_B2h.dat
+B2h table 269779d4ce5d60b2
+B3: wrote logs/l5_twoway/t106/tables/blade_B3.dat
+B3 table 599131cac1f268cb
+Btau: wrote logs/l5_twoway/t106/tables/blade_Btau.dat
+Btau table 36337ddf02aeffc1
+[bd_B2a] blade: /scratch/leahk/eduardo.donestevez/fem-shell/logs/l5_twoway/t106/tables/blade_B2a.dat
+[bd_B2a] WARNING: There was an error initializing an OpenFabrics device.
+[bd_B2a] [    38s] base 0.95 R rdzr -0.469123 tangent -0.473972
+[bd_B2a] [    38s] t64_all_nl: 0.95 R rdzr -4.157220 tangent -4.249413
+[bd_B2a] [    39s] t64_all_lin: 0.95 R rdzr -3.743925 tangent -3.845794
+[bd_B2a] [    40s] t51_all_nl: 0.95 R rdzr -4.126163 tangent -4.218006
+[bd_B2a] [    40s] t51_all_lin: 0.95 R rdzr -3.713991 tangent -3.815292
+[bd_B2a] [    40s] written logs/l5_twoway/t106/bd_B2a.json
+[bd_B2a] G-A3: {'t64': (8.880088079693422e-15, 4.440892098500626e-15, True), 't51': (4.165866646732093e-16, 2.886579864025407e-15, True)}
+[bd_B2a] rc 0
+[bd_B2c] blade: /scratch/leahk/eduardo.donestevez/fem-shell/logs/l5_twoway/t106/tables/blade_B2c.dat
+[bd_B2c] WARNING: There is at least non-excluded one OpenFabrics device found,
+[bd_B2c] [    35s] base 0.95 R rdzr -0.467910 tangent -0.472766
+[bd_B2c] [    36s] t64_all_nl: 0.95 R rdzr -4.138382 tangent -4.230681
+[bd_B2c] [    36s] t64_all_lin: 0.95 R rdzr -3.726514 tangent -3.828462
+[bd_B2c] [    37s] t51_all_nl: 0.95 R rdzr -4.108041 tangent -4.199986
+[bd_B2c] [    38s] t51_all_lin: 0.95 R rdzr -3.697222 tangent -3.798602
+[bd_B2c] [    38s] written logs/l5_twoway/t106/bd_B2c.json
+[bd_B2c] G-A3: {'t64': (8.880088079693422e-15, 4.440892098500626e-15, True), 't51': (4.165866646732093e-16, 2.886579864025407e-15, True)}
+[bd_B2b] blade: /scratch/leahk/eduardo.donestevez/fem-shell/logs/l5_twoway/t106/tables/blade_B2b.dat
+[bd_B2b] WARNING: There was an error initializing an OpenFabrics device.
+[bd_B2b] [    36s] base 0.95 R rdzr -0.483697 tangent -0.488523
+[bd_B2b] [    37s] t64_all_nl: 0.95 R rdzr -4.333720 tangent -4.425512
+[bd_B2b] [    38s] t64_all_lin: 0.95 R rdzr -3.930756 tangent -4.032315
+[bd_B2b] [    39s] t51_all_nl: 0.95 R rdzr -4.301430 tangent -4.392877
+[bd_B2b] [    39s] t51_all_lin: 0.95 R rdzr -3.899560 tangent -4.000551
+[bd_B2b] [    39s] written logs/l5_twoway/t106/bd_B2b.json
+[bd_B2b] G-A3: {'t64': (8.880088079693422e-15, 4.440892098500626e-15, True), 't51': (4.165866646732093e-16, 2.886579864025407e-15, True)}
+[bd_B2h] blade: /scratch/leahk/eduardo.donestevez/fem-shell/logs/l5_twoway/t106/tables/blade_B2h.dat
+[bd_B2h] WARNING: There was an error initializing an OpenFabrics device.
+[bd_B2h] [    34s] base 0.95 R rdzr -0.482050 tangent -0.486868
+[bd_B2h] [    34s] t64_all_nl: 0.95 R rdzr -4.310838 tangent -4.402574
+[bd_B2h] [    35s] t64_all_lin: 0.95 R rdzr -3.904339 tangent -4.005878
+[bd_B2h] [    36s] t51_all_nl: 0.95 R rdzr -4.278640 tangent -4.370032
+[bd_B2h] [    36s] t51_all_lin: 0.95 R rdzr -3.873272 tangent -3.974243
+[bd_B2h] [    36s] written logs/l5_twoway/t106/bd_B2h.json
+[bd_B2h] G-A3: {'t64': (8.880088079693422e-15, 4.440892098500626e-15, True), 't51': (4.165866646732093e-16, 2.886579864025407e-15, True)}
+[bd_B3] blade: /scratch/leahk/eduardo.donestevez/fem-shell/logs/l5_twoway/t106/tables/blade_B3.dat
+[bd_B3] WARNING: There was an error initializing an OpenFabrics device.
+[bd_B3] [    32s] base 0.95 R rdzr -0.454853 tangent -0.459739
+[bd_B3] [    33s] t64_all_nl: 0.95 R rdzr -4.005100 tangent -4.097347
+[bd_B3] [    34s] t64_all_lin: 0.95 R rdzr -3.579679 tangent -3.682027
+[bd_B3] [    35s] t51_all_nl: 0.95 R rdzr -3.974393 tangent -4.066288
+[bd_B3] [    35s] t51_all_lin: 0.95 R rdzr -3.550221 tangent -3.651996
+[bd_B3] [    35s] written logs/l5_twoway/t106/bd_B3.json
+[bd_B3] G-A3: {'t64': (8.880088079693422e-15, 4.440892098500626e-15, True), 't51': (4.165866646732093e-16, 2.886579864025407e-15, True)}
+[bd_Btau] blade: /scratch/leahk/eduardo.donestevez/fem-shell/logs/l5_twoway/t106/tables/blade_Btau.dat
+[bd_Btau] WARNING: There is at least non-excluded one OpenFabrics device found,
+[bd_Btau] [    31s] base 0.95 R rdzr -0.379257 tangent -0.384190
+[bd_Btau] [    32s] t64_all_nl: 0.95 R rdzr -3.016683 tangent -3.109983
+[bd_Btau] [    32s] t64_all_lin: 0.95 R rdzr -2.524628 tangent -2.627741
+[bd_Btau] [    33s] t51_all_nl: 0.95 R rdzr -2.989313 tangent -3.082231
+[bd_Btau] [    34s] t51_all_lin: 0.95 R rdzr -2.498904 tangent -2.601437
+[bd_Btau] [    34s] written logs/l5_twoway/t106/bd_Btau.json
+[bd_Btau] G-A3: {'t64': (8.880088079693422e-15, 4.440892098500626e-15, True), 't51': (4.165866646732093e-16, 2.886579864025407e-15, True)}
+[bd_B2c] rc 0
+[bd_B2h] rc 0
+[bd_B2b] rc 0
+[bd_B3] rc 0
+[bd_Btau] rc 0
+[bd_B1] blade: /scratch/leahk/eduardo.donestevez/fem-shell/logs/l5_twoway/t106/tables/blade_B1.dat
+[bd_B1] WARNING: There is at least non-excluded one OpenFabrics device found,
+[bd_B1] [    39s] base 0.95 R rdzr -0.454536 tangent -0.459390
+[bd_B1] [    40s] t64_all_nl: 0.95 R rdzr -4.002884 tangent -4.094926
+[bd_B1] [    40s] t64_all_lin: 0.95 R rdzr -3.575665 tangent -3.677735
+[bd_B1] [    41s] t51_all_nl: 0.95 R rdzr -3.973180 tangent -4.064863
+[bd_B1] [    42s] t51_all_lin: 0.95 R rdzr -3.547217 tangent -3.648718
+[bd_B1] [    42s] written logs/l5_twoway/t106/bd_B1.json
+[bd_B1] G-A3: {'t64': (8.880088079693422e-15, 4.440892098500626e-15, True), 't51': (4.165866646732093e-16, 2.886579864025407e-15, True)}
+[bd_B1] rc 0
+[st_B2c] [     0s] strips 236, groups sum error 2.91e-11
+[st_B2c] WARNING: There is at least non-excluded one OpenFabrics device found,
+[st_B2c] [    36s] BD full: base 0.6R -0.2131 inc -0.6092
+[st_B2c] [    37s] BD no_twist_coupling: base 0.6R -0.1643 inc -0.1526
+[st_B2c] [    38s] BD no_shear_twist: base 0.6R -0.1700 inc -0.2209
+[st_B2c] [    39s] BD no_ext_bend: base 0.6R -0.2113 inc -0.5796
+[st_B2c] [    39s] BD diag_only: base 0.6R -0.1632 inc -0.1411
+[st_B2c] [    40s] BD no_mass_offsets: base 0.6R -0.0453 inc -0.7909
+[st_B2c] [    41s] BD group torque: inc 0.6R -0.2989
+[st_B2c] [    41s] BD group bend: inc 0.6R +0.1597
+[st_B2c] [    42s] BD group shear: inc 0.6R -0.4746
+[st_B2c] [    45s] saved after bd
+[st_B2c] [    45s] saved after bd-only
+[st_B2c] rc 0
+[st_B2b] [     0s] strips 236, groups sum error 2.91e-11
+[st_B2b] WARNING: There is at least non-excluded one OpenFabrics device found,
+[st_B2b] [    37s] BD full: base 0.6R -0.2210 inc -0.6951
+[st_B2b] [    38s] BD no_twist_coupling: base 0.6R -0.1643 inc -0.1526
+[st_B2b] [    39s] BD no_shear_twist: base 0.6R -0.1778 inc -0.3061
+[st_B2b] [    40s] BD no_ext_bend: base 0.6R -0.2194 inc -0.6653
+[st_B2b] [    41s] BD diag_only: base 0.6R -0.1632 inc -0.1411
+[st_B2b] [    41s] BD no_mass_offsets: base 0.6R -0.0528 inc -0.8768
+[st_B2b] [    42s] BD group torque: inc 0.6R -0.2989
+[st_B2b] [    42s] BD group bend: inc 0.6R +0.0755
+[st_B2b] [    43s] BD group shear: inc 0.6R -0.4762
+[st_B2b] [    47s] saved after bd
+[st_B2b] [    47s] saved after bd-only
+[st_B2b] rc 0
+[st_B1] [     1s] strips 236, groups sum error 2.91e-11
+[st_B1] WARNING: There is at least non-excluded one OpenFabrics device found,
+[st_B1] [    40s] BD full: base 0.6R -0.2074 inc -0.5403
+[st_B1] [    41s] BD no_twist_coupling: base 0.6R -0.1643 inc -0.1526
+[st_B1] [    43s] BD no_shear_twist: base 0.6R -0.1643 inc -0.1526
+[st_B1] [    43s] BD no_ext_bend: base 0.6R -0.2058 inc -0.5105
+[st_B1] [    44s] BD diag_only: base 0.6R -0.1632 inc -0.1411
+[st_B1] [    44s] BD no_mass_offsets: base 0.6R -0.0393 inc -0.7219
+[st_B1] [    45s] BD group torque: inc 0.6R -0.2989
+[st_B1] [    46s] BD group bend: inc 0.6R +0.2300
+[st_B1] [    46s] BD group shear: inc 0.6R -0.4760
+[st_B1] [    50s] saved after bd
+[st_B1] [    50s] saved after bd-only
+[st_B1] rc 0
+[st_B2h] [     0s] strips 236, groups sum error 2.91e-11
+[st_B2h] WARNING: There is at least non-excluded one OpenFabrics device found,
+[st_B2h] [    34s] BD full: base 0.6R -0.2198 inc -0.6791
+[st_B2h] [    35s] BD no_twist_coupling: base 0.6R -0.1643 inc -0.1526
+[st_B2h] [    37s] BD no_shear_twist: base 0.6R -0.1767 inc -0.2902
+[st_B2h] [    38s] BD no_ext_bend: base 0.6R -0.2179 inc -0.6495
+[st_B2h] [    38s] BD diag_only: base 0.6R -0.1632 inc -0.1411
+[st_B2h] [    39s] BD no_mass_offsets: base 0.6R -0.0521 inc -0.8608
+[st_B2h] [    39s] BD group torque: inc 0.6R -0.2989
+[st_B2h] [    40s] BD group bend: inc 0.6R +0.0917
+[st_B2h] [    40s] BD group shear: inc 0.6R -0.4764
+[st_B2h] [    45s] saved after bd
+[st_B2h] [    45s] saved after bd-only
+[st_B2h] rc 0
+[st_B3] [     0s] strips 236, groups sum error 2.91e-11
+[st_B3] WARNING: There is at least non-excluded one OpenFabrics device found,
+[st_B3] [    33s] BD full: base 0.6R -0.2015 inc -0.4843
+[st_B3] [    34s] BD no_twist_coupling: base 0.6R -0.1643 inc -0.1526
+[st_B3] [    35s] BD no_shear_twist: base 0.6R -0.1585 inc -0.0969
+[st_B3] [    36s] BD no_ext_bend: base 0.6R -0.2002 inc -0.4542
+[st_B3] [    37s] BD diag_only: base 0.6R -0.1632 inc -0.1411
+[st_B3] [    37s] BD no_mass_offsets: base 0.6R -0.0330 inc -0.6660
+[st_B3] [    38s] BD group torque: inc 0.6R -0.2990
+[st_B3] [    38s] BD group bend: inc 0.6R +0.2846
+[st_B3] [    39s] BD group shear: inc 0.6R -0.4747
+[st_B3] [    43s] saved after bd
+[st_B3] [    43s] saved after bd-only
+[st_B3] rc 0
+[st_Btau] [     0s] strips 236, groups sum error 2.91e-11
+[st_Btau] WARNING: There is at least non-excluded one OpenFabrics device found,
+[st_Btau] [    32s] BD full: base 0.6R -0.1634 inc -0.0593
+[st_Btau] [    33s] BD no_twist_coupling: base 0.6R -0.1643 inc -0.1526
+[st_Btau] [    34s] BD no_shear_twist: base 0.6R -0.1206 inc +0.3252
+[st_Btau] [    35s] BD no_ext_bend: base 0.6R -0.1621 inc -0.0293
+[st_Btau] [    35s] BD diag_only: base 0.6R -0.1632 inc -0.1411
+[st_Btau] [    36s] BD no_mass_offsets: base 0.6R +0.0053 inc -0.2410
+[st_Btau] [    36s] BD group torque: inc 0.6R -0.2991
+[st_Btau] [    37s] BD group bend: inc 0.6R +0.7097
+[st_Btau] [    38s] BD group shear: inc 0.6R -0.4748
+[st_Btau] [    42s] saved after bd
+[st_Btau] [    42s] saved after bd-only
+[st_Btau] rc 0
+[st_B2a] [     0s] strips 236, groups sum error 2.91e-11
+[st_B2a] WARNING: There is at least non-excluded one OpenFabrics device found,
+[st_B2a] [    38s] BD full: base 0.6R -0.2136 inc -0.6160
+[st_B2a] [    40s] BD no_twist_coupling: base 0.6R -0.1643 inc -0.1526
+[st_B2a] [    41s] BD no_shear_twist: base 0.6R -0.1704 inc -0.2275
+[st_B2a] [    42s] BD no_ext_bend: base 0.6R -0.2121 inc -0.5862
+[st_B2a] [    42s] BD diag_only: base 0.6R -0.1632 inc -0.1411
+[st_B2a] [    43s] BD no_mass_offsets: base 0.6R -0.0452 inc -0.7977
+[st_B2a] [    43s] BD group torque: inc 0.6R -0.2989
+[st_B2a] [    44s] BD group bend: inc 0.6R +0.1530
+[st_B2a] [    44s] BD group shear: inc 0.6R -0.4746
+[st_B2a] [    49s] saved after bd
+[st_B2a] [    49s] saved after bd-only
+[st_B2a] rc 0
+end 2026-12-22T18:32:01-03:00

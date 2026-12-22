@@ -1,0 +1,19 @@
+slurmstepd: error: Unable to create TMPDIR [/tmp/gpWHeQAx/gaWCQj04]: No such file or directory
+slurmstepd: error: Setting TMPDIR to /tmp
+README.md: OK
+README_addendum1.md: OK
+README_addendum2.md: OK
+job 11796456 T106 job A4 start 2026-12-22T18:29:37-03:00; bd tool 36c9b4c8e0cc178b
+[A3_taper] WARNING: There was an error initializing an OpenFabrics device.
+[A3_taper] canon A3 taper: 8 cases, 7 s
+[A3_taper] rc 0
+[A3_twin] WARNING: There was an error initializing an OpenFabrics device.
+[A3_twin] canon A3 twin: 8 cases, 8 s
+[A3_twin] rc 0
+[A2_taper] WARNING: There was an error initializing an OpenFabrics device.
+[A2_taper] canon A2 taper: 8 cases, 9 s
+[A2_taper] rc 0
+[A2_twin] WARNING: There was an error initializing an OpenFabrics device.
+[A2_twin] canon A2 twin: 8 cases, 10 s
+[A2_twin] rc 0
+end 2026-12-22T18:29:49-03:00

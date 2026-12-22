@@ -1,0 +1,3 @@
+FAILED tools/tests/test_l5tw_t106_bd.py::test_variants_differ_only_where_stated
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+========================= 1 failed, 6 passed in 0.53s ==========================

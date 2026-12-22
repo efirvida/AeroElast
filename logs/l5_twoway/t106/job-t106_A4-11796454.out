@@ -1,0 +1,7 @@
+slurmstepd: error: Unable to create TMPDIR [/tmp/gpWHeQAx/gaWCQj04]: No such file or directory
+slurmstepd: error: Setting TMPDIR to /tmp
+README.md: OK
+README_addendum1.md: OK
+README_addendum2.md: OK
+/var/spool/slurmd/slurmd/job11796454/slurm_script: line 24: unexpected EOF while looking for matching `"'
+/var/spool/slurmd/slurmd/job11796454/slurm_script: line 25: syntax error: unexpected end of file

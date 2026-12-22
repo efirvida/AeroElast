@@ -1,0 +1,83 @@
+slurmstepd: error: Unable to create TMPDIR [/tmp/gpWHeQAx/gaWCQj04]: No such file or directory
+slurmstepd: error: Setting TMPDIR to /tmp
+README.md: OK
+README_addendum1.md: OK
+/var/spool/slurmd/slurmd/job11796446/slurm_script: line 16: git: command not found
+job 11796446 T106 job A start 2026-12-22T18:21:48-03:00; tree  (+ uncommitted tools); bd tool 5751da05b17e530b
+[A3_taper] WARNING: There was an error initializing an OpenFabrics device.
+[A3_taper] Traceback (most recent call last):
+[A3_taper]   File "/scratch/leahk/eduardo.donestevez/fem-shell/tools/l5tw_t106_bd.py", line 146, in <module>
+[A3_taper]     sys.exit(main())
+[A3_taper]              ^^^^^^
+[A3_taper]   File "/scratch/leahk/eduardo.donestevez/fem-shell/tools/l5tw_t106_bd.py", line 138, in main
+[A3_taper]     doc = run_canon(a.variant, a.case == "taper", a.scales, a.work)
+[A3_taper]           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[A3_taper]   File "/scratch/leahk/eduardo.donestevez/fem-shell/tools/l5tw_t106_bd.py", line 104, in run_canon
+[A3_taper]     z0, w0 = run("base", None)
+[A3_taper]              ^^^^^^^^^^^^^^^^^
+[A3_taper]   File "/scratch/leahk/eduardo.donestevez/fem-shell/tools/l5tw_t106_bd.py", line 98, in run
+[A3_taper]     deck, names, data = tp.run_case(ctx, name, dynamic=False, omega=0.0, rows=rows)
+[A3_taper]                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[A3_taper]   File "/scratch/leahk/eduardo.donestevez/fem-shell/tools/twist_p1.py", line 374, in run_case
+[A3_taper]     raise RuntimeError(f"beamdyn_driver failed in {case}:\n{(run.stdout + run.stderr)[-2000:]}")
+[A3_taper] RuntimeError: beamdyn_driver failed in /scratch/leahk/eduardo.donestevez/l5_twoway/t106/A3_taper/base:
+[A3_taper]  **************************************************************************************************
+[A3_taper]  BeamDyn Driver
+[A3_taper]  Copyright (C) 2026 National Renewable Energy Laboratory
+[A3_taper]  Copyright (C) 2026 Envision Energy USA LTD
+[A3_taper]  This program is licensed under Apache License Version 2.0 and comes with ABSOLUTELY NO WARRANTY.
+[A3_taper]  See the "LICENSE" file distributed with this software for details.
+[A3_taper]  **************************************************************************************************
+[A3_taper]   Running BeamDyn Driver a part of OpenFAST - v5.0.0
+[A3_taper]   linked with NWTC Subroutine Library
+[A3_taper]   Running BeamDyn.
+[A3_taper]  BD_Init:BD_ValidateInputData:QuasiStaticInit option only valid with dynamic solve.  Ignoring.
+[A3_taper]  BD_ValidateInputData:kp_yr on first key point must be 0.
+[A3_taper]  BeamDyn Driver encountered simulation error level: FATAL ERROR
+[A3_taper]   Aborting program.
+[A3_taper] rc 1
+[A3_twin] WARNING: There is at least non-excluded one OpenFabrics device found,
+[A3_twin] Traceback (most recent call last):
+[A3_twin]   File "/scratch/leahk/eduardo.donestevez/fem-shell/tools/l5tw_t106_bd.py", line 146, in <module>
+[A3_twin]     sys.exit(main())
+[A3_twin]              ^^^^^^
+[A3_twin]   File "/scratch/leahk/eduardo.donestevez/fem-shell/tools/l5tw_t106_bd.py", line 138, in main
+[A3_twin]     doc = run_canon(a.variant, a.case == "taper", a.scales, a.work)
+[A3_twin]           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[A3_twin]   File "/scratch/leahk/eduardo.donestevez/fem-shell/tools/l5tw_t106_bd.py", line 104, in run_canon
+[A3_twin]     z0, w0 = run("base", None)
+[A3_twin]              ^^^^^^^^^^^^^^^^^
+[A3_twin]   File "/scratch/leahk/eduardo.donestevez/fem-shell/tools/l5tw_t106_bd.py", line 98, in run
+[A3_twin]     deck, names, data = tp.run_case(ctx, name, dynamic=False, omega=0.0, rows=rows)
+[A3_twin]                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[A3_twin]   File "/scratch/leahk/eduardo.donestevez/fem-shell/tools/twist_p1.py", line 374, in run_case
+[A3_twin]     raise RuntimeError(f"beamdyn_driver failed in {case}:\n{(run.stdout + run.stderr)[-2000:]}")
+[A3_twin] RuntimeError: beamdyn_driver failed in /scratch/leahk/eduardo.donestevez/l5_twoway/t106/A3_twin/base:
+[A3_twin]  **************************************************************************************************
+[A3_twin]  BeamDyn Driver
+[A3_twin]  Copyright (C) 2026 National Renewable Energy Laboratory
+[A3_twin]  Copyright (C) 2026 Envision Energy USA LTD
+[A3_twin]  This program is licensed under Apache License Version 2.0 and comes with ABSOLUTELY NO WARRANTY.
+[A3_twin]  See the "LICENSE" file distributed with this software for details.
+[A3_twin]  **************************************************************************************************
+[A3_twin]   Running BeamDyn Driver a part of OpenFAST - v5.0.0
+[A3_twin]   linked with NWTC Subroutine Library
+[A3_twin]   Running BeamDyn.
+[A3_twin]  BD_Init:BD_ValidateInputData:QuasiStaticInit option only valid with dynamic solve.  Ignoring.
+[A3_twin]  BD_ValidateInputData:kp_yr on first key point must be 0.
+[A3_twin]  BeamDyn Driver encountered simulation error level: FATAL ERROR
+[A3_twin]   Aborting program.
+[A3_twin] rc 1
+[A1_taper] WARNING: There was an error initializing an OpenFabrics device.
+[A1_taper] canon A1 taper: 8 cases, 77 s
+[A1_taper] rc 0
+[A1_twin] WARNING: There is at least non-excluded one OpenFabrics device found,
+[A1_twin] canon A1 twin: 8 cases, 76 s
+[A1_twin] rc 0
+[A2_taper] WARNING: There is at least non-excluded one OpenFabrics device found,
+[A2_taper] canon A2 taper: 8 cases, 81 s
+[A2_taper] rc 0
+[A2_twin] WARNING: There was an error initializing an OpenFabrics device.
+[A2_twin] canon A2 twin: 8 cases, 81 s
+[A2_twin] rc 0
+end 2026-12-22T18:23:35-03:00

@@ -1,0 +1,17 @@
+twin_A1_s0.1 {'p0_ok': True, 'slope_ok': True, 'dphiM_ok': True, 'p0': [-0.18, -0.18, -0.18], 'slope_over_bredt': [1.0008, 0.9978, 1.0025], 'dphiM': [0.0, -0.0, -0.0]}
+taper_A1_s0.1 {'p0': [-0.1557, -0.1372, -0.118], 'p0_pred': [-0.1549, -0.1368, -0.1187], 'p0_ok': True, 'slope_ratio': [1.0012, 0.9965, 1.0027], 'slope_ok': True, 'dphiM': [-0.0, -0.0, 0.0], 'dphiM_over_M4': [0.0165, 0.0055, -0.014], 'dphiM_ok': True}
+twin_A2_s0.1 {'p0_ok': True, 'slope_ok': True, 'dphiM_ok': True, 'p0': [-0.18, -0.18, -0.18], 'slope_over_bredt': [1.0008, 0.9978, 1.0025], 'dphiM': [0.0, -0.0, -0.0]}
+taper_A2_s0.1 {'p0': [-0.0909, -0.0903, -0.0893], 'p0_pred': [-0.09, -0.09, -0.09], 'p0_ok': True, 'slope_ratio': [1.0012, 0.9965, 1.0027], 'slope_ok': True, 'dphiM': [-0.0, -0.0, -0.0], 'dphiM_over_M4': [1.0194, 1.0026, 0.9873], 'dphiM_ok': True}
+twin_A3_s0.1 {'p0_ok': True, 'slope_ok': True, 'dphiM_ok': True, 'p0': [-0.18, -0.18, -0.18], 'slope_over_bredt': [1.0008, 0.9978, 1.0025], 'dphiM': [0.0, -0.0, -0.0]}
+taper_A3_s0.1 {'p0': [-0.1499, -0.1333, -0.1165], 'p0_pred': [-0.09, -0.09, -0.09], 'p0_ok': False, 'slope_ratio': [1.0012, 0.9965, 1.0027], 'slope_ok': True, 'dphiM': [-0.0, -0.0, -0.0], 'dphiM_over_M4': [0.0755, 0.0761, 0.0784], 'dphiM_ok': False}
+A2_vs_A3_s0.1 {'max_abs_dp': 0.0590201216202053, 'ok': False}
+twin_A1_s1 {'p0_ok': True, 'slope_ok': True, 'dphiM_ok': True, 'p0': [-0.18, -0.18, -0.18], 'slope_over_bredt': [1.0007, 0.9978, 1.0024], 'dphiM': [0.0, -0.0, -0.0]}
+taper_A1_s1 {'p0': [-0.1558, -0.1372, -0.118], 'p0_pred': [-0.1549, -0.1368, -0.1187], 'p0_ok': True, 'slope_ratio': [1.0007, 0.996, 1.0022], 'slope_ok': True, 'dphiM': [-0.0, -0.0, 0.0], 'dphiM_over_M4': [0.0165, 0.0055, -0.014], 'dphiM_ok': True}
+twin_A2_s1 {'p0_ok': True, 'slope_ok': True, 'dphiM_ok': True, 'p0': [-0.18, -0.18, -0.18], 'slope_over_bredt': [1.0007, 0.9978, 1.0024], 'dphiM': [0.0, -0.0, -0.0]}
+taper_A2_s1 {'p0': [-0.0909, -0.0903, -0.0893], 'p0_pred': [-0.09, -0.09, -0.09], 'p0_ok': True, 'slope_ratio': [1.0007, 0.996, 1.0022], 'slope_ok': True, 'dphiM': [-0.0, -0.0, -0.0], 'dphiM_over_M4': [1.0193, 1.0026, 0.9873], 'dphiM_ok': True}
+twin_A3_s1 {'p0_ok': True, 'slope_ok': True, 'dphiM_ok': True, 'p0': [-0.18, -0.18, -0.18], 'slope_over_bredt': [1.0007, 0.9978, 1.0024], 'dphiM': [0.0, -0.0, -0.0]}
+taper_A3_s1 {'p0': [-0.1499, -0.1333, -0.1165], 'p0_pred': [-0.09, -0.09, -0.09], 'p0_ok': False, 'slope_ratio': [1.0007, 0.996, 1.0022], 'slope_ok': True, 'dphiM': [-0.0, -0.0, -0.0], 'dphiM_over_M4': [0.0755, 0.0761, 0.0784], 'dphiM_ok': False}
+A2_vs_A3_s1 {'max_abs_dp': 0.0590110540830909, 'ok': False}
+A2_vs_M1_M2 {'max_abs_vs_M1': 0.0042191765463402975, 'max_abs_vs_M2': 0.0038081651142092277, 'ok': True}
+A3_vs_M1_M2 {'max_abs_vs_M1': 0.060480472365387325, 'max_abs_vs_M2': 0.05978047236538732, 'ok': False}
+class A: {'twin_ok': True, 'A1_reproduces_M3': True, 'A2_meets_rows': True, 'A3_meets_rows': False, 'class': 'PARTIAL'}

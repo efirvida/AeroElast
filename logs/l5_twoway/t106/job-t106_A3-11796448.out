@@ -1,0 +1,12 @@
+slurmstepd: error: Unable to create TMPDIR [/tmp/gpWHeQAx/gaWCQj04]: No such file or directory
+slurmstepd: error: Setting TMPDIR to /tmp
+README.md: OK
+README_addendum1.md: OK
+job 11796448 T106 job A3 (A3 only: the first submission failed on BeamDyn input rule kp_yr(root) = 0, fixed by translating the locus) start 2026-12-22T18:24:21-03:00; tree 4fe24535 (+ uncommitted tools); bd tool 998dfa2d4ce2b8cc
+[A3_twin] WARNING: There was an error initializing an OpenFabrics device.
+[A3_twin] canon A3 twin: 8 cases, 55 s
+[A3_taper] WARNING: There is at least non-excluded one OpenFabrics device found,
+[A3_taper] canon A3 taper: 8 cases, 55 s
+[A3_taper] rc 0
+[A3_twin] rc 0
+end 2026-12-22T18:25:26-03:00
