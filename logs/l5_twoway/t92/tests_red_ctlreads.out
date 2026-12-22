@@ -1,0 +1,18 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.9, pytest-9.0.3, pluggy-1.6.0
+rootdir: /scratch/leahk/eduardo.donestevez/fem-shell
+configfile: pyproject.toml
+plugins: anyio-4.13.0
+collected 21 items
+
+tools/tests/test_l5tw_t92_chain.py ....................F                 [100%]
+
+=================================== FAILURES ===================================
+____ test_control_reads_report_the_literal_maximum_and_the_two_parts_apart _____
+tools/tests/test_l5tw_t92_chain.py:271: in test_control_reads_report_the_literal_maximum_and_the_two_parts_apart
+    r = C.control_reads(b, a)
+        ^^^^^^^^^^^^^^^
+E   AttributeError: module 'l5tw_t92_chain' has no attribute 'control_reads'
+=========================== short test summary info ============================
+FAILED tools/tests/test_l5tw_t92_chain.py::test_control_reads_report_the_literal_maximum_and_the_two_parts_apart
+========================= 1 failed, 20 passed in 3.31s =========================

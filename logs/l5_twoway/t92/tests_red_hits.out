@@ -1,0 +1,24 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.9, pytest-9.0.3, pluggy-1.6.0
+rootdir: /scratch/leahk/eduardo.donestevez/fem-shell
+configfile: pyproject.toml
+plugins: anyio-4.13.0
+collected 20 items
+
+tools/tests/test_l5tw_t92_chain.py ..................FF                  [100%]
+
+=================================== FAILURES ===================================
+_ test_table_hits_use_the_pre_set_tolerance_per_quantity_and_separate_in_from_out_of_sample_stations _
+tools/tests/test_l5tw_t92_chain.py:249: in test_table_hits_use_the_pre_set_tolerance_per_quantity_and_separate_in_from_out_of_sample_stations
+    h = C.table_hits(etas, pred, meas, (0.25, 0.65), (0.25, 0.40, 0.50, 0.60))
+        ^^^^^^^^^^^^
+E   AttributeError: module 'l5tw_t92_chain' has no attribute 'table_hits'
+_________ test_table_hits_refuse_a_missing_quantity_or_unequal_lengths _________
+tools/tests/test_l5tw_t92_chain.py:262: in test_table_hits_refuse_a_missing_quantity_or_unequal_lengths
+    C.table_hits([0.25, 0.3], {"EA": [1.0, 1.0]}, {"EA": [1.0]}, (0.25, 0.65), (0.25,))
+    ^^^^^^^^^^^^
+E   AttributeError: module 'l5tw_t92_chain' has no attribute 'table_hits'
+=========================== short test summary info ============================
+FAILED tools/tests/test_l5tw_t92_chain.py::test_table_hits_use_the_pre_set_tolerance_per_quantity_and_separate_in_from_out_of_sample_stations
+FAILED tools/tests/test_l5tw_t92_chain.py::test_table_hits_refuse_a_missing_quantity_or_unequal_lengths
+========================= 2 failed, 18 passed in 5.59s =========================

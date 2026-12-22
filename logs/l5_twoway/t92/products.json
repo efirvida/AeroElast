@@ -1,0 +1,56 @@
+{
+ "R": {
+  "readback": {
+   "root": "/scratch/leahk/eduardo.donestevez/fem-shell/logs/l5_twoway/t92/sonata/R",
+   "ok": true,
+   "problems": []
+  },
+  "files": {
+   "table": {
+    "path": "logs/l5_twoway/t92/products/sonata_style0_R.json",
+    "sha256": "1e36e0f1d4f6cc9beb614db3e09e378c128c57af451e3162b68668c7acc611f9"
+   },
+   "table_sym": {
+    "path": "logs/l5_twoway/t92/products/sonata_style0_R_sym.json",
+    "sha256": "b87f0707cf227ccd64c97ded172ef998c6e01a74bd631b4cfc667fead61a8ecf"
+   },
+   "report": {
+    "path": "logs/l5_twoway/t92/products/symmetrise_R.json",
+    "sha256": "bf937a215c4e32a26e49ba56959f8ae6c7a9a98670f74fb1b433f0106f91c28f"
+   },
+   "blade": {
+    "path": "logs/l5_twoway/t92/products/IEA-15-240-RWT_BeamDyn_blade_sonata_style0_R.dat",
+    "sha256": "a965e7a95777397f7d68cd5932b51471ecd625e661648a79576885885d10067f"
+   }
+  },
+  "symmetrised": [
+   "0.500000"
+  ]
+ },
+ "C": {
+  "readback": {
+   "root": "/scratch/leahk/eduardo.donestevez/fem-shell/logs/l5_twoway/t92/sonata/C",
+   "ok": true,
+   "problems": []
+  },
+  "files": {
+   "table": {
+    "path": "logs/l5_twoway/t92/products/sonata_style0_C.json",
+    "sha256": "3ca976c9c0261e9afb0644fdc2a4c6cd9a826ea490a27cf334d3fc542d518f3a"
+   },
+   "table_sym": {
+    "path": "logs/l5_twoway/t92/products/sonata_style0_C_sym.json",
+    "sha256": "84a3dcaa1650d00bf60d666e38e1e355e660e9476d099b4b309619c1bbb66452"
+   },
+   "report": {
+    "path": "logs/l5_twoway/t92/products/symmetrise_C.json",
+    "sha256": "8deeb9e13039eeeeef88061ac0c811b73e17215bbe74b4e63668fc3de4f8e394"
+   },
+   "blade": {
+    "path": "logs/l5_twoway/t92/products/IEA-15-240-RWT_BeamDyn_blade_sonata_style0_C.dat",
+    "sha256": "0047727de0f4a04adc582883ec2fcf68a961f58c98a59439afa2343d7bf59b1e"
+   }
+  },
+  "symmetrised": []
+ }
+}

@@ -1,0 +1,15 @@
+slurmstepd: error: Unable to create TMPDIR [/tmp/gpWHeQAx/gaNCra65]: No such file or directory
+slurmstepd: error: Setting TMPDIR to /tmp
+logs/l5_twoway/t92/README.md: OK
+job 11796002 T92 BeamDyn start 2026-12-22T09:25:54-03:00; tree 1446ebed; blade logs/l5_twoway/t92/products/IEA-15-240-RWT_BeamDyn_blade_sonata_style0_R.dat a965e7a95777397f
+blade: /scratch/leahk/eduardo.donestevez/fem-shell/logs/l5_twoway/t92/products/IEA-15-240-RWT_BeamDyn_blade_sonata_style0_R.dat
+WARNING: There is at least non-excluded one OpenFabrics device found,
+[    65s] base 0.95 R rdzr -0.454536 tangent -0.459390
+[    66s] t64_all_nl: 0.95 R rdzr -4.002884 tangent -4.094926
+[    66s] t64_all_lin: 0.95 R rdzr -3.575665 tangent -3.677735
+[    66s] t51_all_nl: 0.95 R rdzr -3.973180 tangent -4.064863
+[    67s] t51_all_lin: 0.95 R rdzr -3.547217 tangent -3.648718
+[    67s] written logs/l5_twoway/t92/bd_R.json
+G-A3: {'t64': (8.880088079693422e-15, 4.440892098500626e-15, True), 't51': (4.165866646732093e-16, 2.886579864025407e-15, True)}
+bd R rc 0
+end 2026-12-22T09:27:22-03:00

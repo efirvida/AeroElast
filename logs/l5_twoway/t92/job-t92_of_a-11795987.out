@@ -1,0 +1,7 @@
+logs/l5_twoway/t92/README.md: OK
+/var/spool/slurmd/slurmd/job11795987/slurm_script: line 17: git: command not found
+job 11795987 T92 OpenFAST start 2026-12-22T09:06:05-03:00; host sdumont6077; tree ; runs: flex_dt010/flex flex_dt005/flex flex_dt0025/flex rig_dt010/rigid rig_dt005/rigid rig_dt0025/rigid ctl_flex_dt010/flex
+openfast rig_dt010/rigid exit 0 wall 941 s 2026-12-22T09:21:46-03:00
+openfast ctl_flex_dt010/flex exit 0 wall 1088 s 2026-12-22T09:24:13-03:00
+openfast flex_dt010/flex exit 0 wall 1107 s 2026-12-22T09:24:32-03:00
+slurmstepd: error: *** JOB 11795987 ON sdumont6077 CANCELLED AT 2026-12-22T09:25:18 DUE TO TIME LIMIT ***

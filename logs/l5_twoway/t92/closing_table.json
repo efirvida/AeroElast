@@ -1,0 +1,1383 @@
+{
+ "rows": [
+  {
+   "id": "P1",
+   "definition": "T64 table definition",
+   "diagnostic": false,
+   "key": "power_MW/flex",
+   "ours_n20": 15.234837947103273,
+   "ours_n30": 15.23261644836272,
+   "s6_inside": true,
+   "s6_change": -0.014583829036095158,
+   "s6_unit": "%",
+   "q0": {
+    "style2": 15.254792300064402,
+    "style0": 15.26238011573476,
+    "style0R": 15.273785761953112
+   },
+   "unc": {
+    "style2": 0.00017147689814045464,
+    "style0": 9.878657674100566e-05,
+    "style0R": 2.0281199333282984e-05
+   },
+   "reads": {
+    "style2": {
+     "n20": {
+      "rel": -0.13080711011086432,
+      "gap": -0.019954352961129018,
+      "class": "PASS"
+     },
+     "n30": {
+      "rel": -0.145369738672807,
+      "gap": -0.022175851701682348,
+      "class": "PASS"
+     }
+    },
+    "style0": {
+     "n20": {
+      "rel": -0.18045788679508235,
+      "gap": -0.02754216863148784,
+      "class": "PASS"
+     },
+     "n30": {
+      "rel": -0.19501327542849056,
+      "gap": -0.02976366737204117,
+      "class": "PASS"
+     }
+    },
+    "style0R": {
+     "n20": {
+      "rel": -0.2549977815379467,
+      "gap": -0.038947814849839446,
+      "class": "PASS"
+     },
+     "n30": {
+      "rel": -0.2695423009856923,
+      "gap": -0.041169313590392775,
+      "class": "PASS"
+     }
+    }
+   },
+   "labels": {
+    "style2": "PASS / mesh-stable",
+    "style0": "PASS / mesh-stable",
+    "style0R": "PASS / mesh-stable"
+   },
+   "moved_0_to_0R": false,
+   "moved_2_to_0": false
+  },
+  {
+   "id": "P2",
+   "definition": "T64 table definition",
+   "diagnostic": false,
+   "key": "torque_MNm/flex",
+   "ours_n20": 19.243648879093197,
+   "ours_n30": 19.240842934508816,
+   "s6_inside": true,
+   "s6_change": -0.014583272645235137,
+   "s6_unit": "%",
+   "q0": {
+    "style2": 19.268854103417354,
+    "style0": 19.278438815387563,
+    "style0R": 19.292846081203397
+   },
+   "unc": {
+    "style2": 0.00021634615330867746,
+    "style0": 0.0001242148026818768,
+    "style0R": 2.5223832512466515e-05
+   },
+   "reads": {
+    "style2": {
+     "n20": {
+      "rel": -0.13080811235001155,
+      "gap": -0.02520522432415717,
+      "class": "PASS"
+     },
+     "n30": {
+      "rel": -0.14537018526478152,
+      "gap": -0.028011168908538053,
+      "class": "PASS"
+     }
+    },
+    "style0": {
+     "n20": {
+      "rel": -0.18046034031862224,
+      "gap": -0.03478993629436644,
+      "class": "PASS"
+     },
+     "n30": {
+      "rel": -0.1950151733694283,
+      "gap": -0.03759588087874732,
+      "class": "PASS"
+     }
+    },
+    "style0R": {
+     "n20": {
+      "rel": -0.25500230449737593,
+      "gap": -0.04919720211020007,
+      "class": "PASS"
+     },
+     "n30": {
+      "rel": -0.26954626847537355,
+      "gap": -0.05200314669458095,
+      "class": "PASS"
+     }
+    }
+   },
+   "labels": {
+    "style2": "PASS / mesh-stable",
+    "style0": "PASS / mesh-stable",
+    "style0R": "PASS / mesh-stable"
+   },
+   "moved_0_to_0R": false,
+   "moved_2_to_0": false
+  },
+  {
+   "id": "P3",
+   "definition": "T64 table definition",
+   "diagnostic": false,
+   "key": "thrust_MN/flex",
+   "ours_n20": 2.223212955919396,
+   "ours_n30": 2.2223088664987407,
+   "s6_inside": true,
+   "s6_change": -0.040682437724307706,
+   "s6_unit": "%",
+   "q0": {
+    "style2": 2.1814553488058337,
+    "style0": 2.1767638945132237,
+    "style0R": 2.175033289396002
+   },
+   "unc": {
+    "style2": 1.719854452497671e-05,
+    "style0": 1.632539749119033e-05,
+    "style0R": 1.7639001903546614e-06
+   },
+   "reads": {
+    "style2": {
+     "n20": {
+      "rel": 1.914208655997518,
+      "gap": 0.041757607113562134,
+      "class": "PASS"
+     },
+     "n30": {
+      "rel": 1.8727643320900933,
+      "gap": 0.040853517692907015,
+      "class": "PASS"
+     }
+    },
+    "style0": {
+     "n20": {
+      "rel": 2.133858500834762,
+      "gap": 0.04644906140617211,
+      "class": "PASS"
+     },
+     "n30": {
+      "rel": 2.092324854354577,
+      "gap": 0.04554497198551699,
+      "class": "PASS"
+     }
+    },
+    "style0R": {
+     "n20": {
+      "rel": 2.215123178035272,
+      "gap": 0.048179666523394005,
+      "class": "PASS"
+     },
+     "n30": {
+      "rel": 2.173556484547734,
+      "gap": 0.047275577102738886,
+      "class": "PASS"
+     }
+    }
+   },
+   "labels": {
+    "style2": "PASS / mesh-stable",
+    "style0": "PASS / mesh-stable",
+    "style0R": "PASS / mesh-stable"
+   },
+   "moved_0_to_0R": false,
+   "moved_2_to_0": false
+  },
+  {
+   "id": "D1",
+   "definition": "nodal at X+U (reported)",
+   "diagnostic": false,
+   "key": "delta_power",
+   "ours_n20": -4.3363038650054495,
+   "ours_n30": -4.348743416677784,
+   "s6_inside": true,
+   "s6_change": -0.012439551672334126,
+   "s6_unit": "pp",
+   "q0": {
+    "style2": -3.961826764454784,
+    "style0": -3.9141826508118784,
+    "style0R": -3.842060774323488
+   },
+   "unc": {
+    "style2": 0.0010813161493898882,
+    "style0": 0.0013320894776769343,
+    "style0R": 0.0010826192250763533
+   },
+   "reads": {
+    "style2": {
+     "n20": {
+      "rel": 9.452132130320434,
+      "gap": -0.3744771005506653,
+      "class": "resolved-"
+     },
+     "n30": {
+      "rel": 9.76611738035562,
+      "gap": -0.3869166522229994,
+      "class": "resolved-"
+     }
+    },
+    "style0": {
+     "n20": {
+      "rel": 10.784402565016094,
+      "gap": -0.42212121419357107,
+      "class": "resolved-"
+     },
+     "n30": {
+      "rel": 11.102209698256393,
+      "gap": -0.4345607658659052,
+      "class": "resolved-"
+     }
+    },
+    "style0R": {
+     "n20": {
+      "rel": 12.864010220374201,
+      "gap": -0.4942430906819615,
+      "class": "resolved-"
+     },
+     "n30": {
+      "rel": 13.18778312254867,
+      "gap": -0.5066826423542956,
+      "class": "resolved-"
+     }
+    }
+   },
+   "labels": {
+    "style2": "resolved- / mesh-stable",
+    "style0": "resolved- / mesh-stable",
+    "style0R": "resolved- / mesh-stable"
+   },
+   "moved_0_to_0R": false,
+   "moved_2_to_0": false
+  },
+  {
+   "id": "D1",
+   "definition": "CCBlade integral (diagnostic)",
+   "diagnostic": true,
+   "key": "delta_power",
+   "ours_n20": -3.7640941508522046,
+   "ours_n30": -3.778126984308145,
+   "s6_inside": true,
+   "s6_change": -0.01403283345594053,
+   "s6_unit": "pp",
+   "q0": {
+    "style2": -3.961826764454784,
+    "style0": -3.9141826508118784,
+    "style0R": -3.842060774323488
+   },
+   "unc": {
+    "style2": 0.0010813161493898882,
+    "style0": 0.0013320894776769343,
+    "style0R": 0.0010826192250763533
+   },
+   "reads": {
+    "style2": {
+     "n20": {
+      "rel": -4.99094547436102,
+      "gap": 0.19773261360257965,
+      "class": "not resolved"
+     },
+     "n30": {
+      "rel": -4.636744387583525,
+      "gap": 0.18369978014663912,
+      "class": "not resolved"
+     }
+    },
+    "style0": {
+     "n20": {
+      "rel": -3.8344786983444012,
+      "gap": 0.15008849995967388,
+      "class": "not resolved"
+     },
+     "n30": {
+      "rel": -3.475966214185555,
+      "gap": 0.13605566650373335,
+      "class": "not resolved"
+     }
+    },
+    "style0R": {
+     "n20": {
+      "rel": -2.029291779878517,
+      "gap": 0.07796662347128347,
+      "class": "not resolved"
+     },
+     "n30": {
+      "rel": -1.6640494195878652,
+      "gap": 0.06393379001534294,
+      "class": "not resolved"
+     }
+    }
+   },
+   "labels": {
+    "style2": "not resolved / mesh-stable",
+    "style0": "not resolved / mesh-stable",
+    "style0R": "not resolved / mesh-stable"
+   },
+   "moved_0_to_0R": false,
+   "moved_2_to_0": false
+  },
+  {
+   "id": "D2",
+   "definition": "nodal at X+U (reported)",
+   "diagnostic": false,
+   "key": "delta_torque",
+   "ours_n20": -4.33553850984319,
+   "ours_n30": -4.347908335535252,
+   "s6_inside": true,
+   "s6_change": -0.012369825692062797,
+   "s6_unit": "pp",
+   "q0": {
+    "style2": -3.961818721508695,
+    "style0": -3.9141776484473243,
+    "style0R": -3.842058923278122
+   },
+   "unc": {
+    "style2": 0.001067433137042606,
+    "style0": 0.001326936325753092,
+    "style0R": 0.001085949016231158
+   },
+   "reads": {
+    "style2": {
+     "n20": {
+      "rel": 9.43303605249708,
+      "gap": -0.3737197883344945,
+      "class": "resolved-"
+     },
+     "n30": {
+      "rel": 9.745261991177912,
+      "gap": -0.3860896140265573,
+      "class": "resolved-"
+     }
+    },
+    "style0": {
+     "n20": {
+      "rel": 10.764990739830393,
+      "gap": -0.42136086139586526,
+      "class": "resolved-"
+     },
+     "n30": {
+      "rel": 11.081016909387852,
+      "gap": -0.43373068708792806,
+      "class": "resolved-"
+     }
+    },
+    "style0R": {
+     "n20": {
+      "rel": 12.844144153417103,
+      "gap": -0.4934795865650674,
+      "class": "resolved-"
+     },
+     "n30": {
+      "rel": 13.166102403904034,
+      "gap": -0.5058494122571302,
+      "class": "resolved-"
+     }
+    }
+   },
+   "labels": {
+    "style2": "resolved- / mesh-stable",
+    "style0": "resolved- / mesh-stable",
+    "style0R": "resolved- / mesh-stable"
+   },
+   "moved_0_to_0R": false,
+   "moved_2_to_0": false
+  },
+  {
+   "id": "D2",
+   "definition": "CCBlade integral (diagnostic)",
+   "diagnostic": true,
+   "key": "delta_torque",
+   "ours_n20": -3.7640944572467685,
+   "ours_n30": -3.7781267553664044,
+   "s6_inside": true,
+   "s6_change": -0.014032298119635911,
+   "s6_unit": "pp",
+   "q0": {
+    "style2": -3.961818721508695,
+    "style0": -3.9141776484473243,
+    "style0R": -3.842058923278122
+   },
+   "unc": {
+    "style2": 0.001067433137042606,
+    "style0": 0.001326936325753092,
+    "style0R": 0.001085949016231158
+   },
+   "reads": {
+    "style2": {
+     "n20": {
+      "rel": -4.9907448614062595,
+      "gap": 0.19772426426192657,
+      "class": "not resolved"
+     },
+     "n30": {
+      "rel": -4.636556567947636,
+      "gap": 0.18369196614229066,
+      "class": "not resolved"
+     }
+    },
+    "style0": {
+     "n20": {
+      "rel": -3.8343479698753735,
+      "gap": 0.1500831912005558,
+      "class": "not resolved"
+     },
+     "n30": {
+      "rel": -3.475848704385931,
+      "gap": 0.1360508930809199,
+      "class": "not resolved"
+     }
+    },
+    "style0R": {
+     "n20": {
+      "rel": -2.029236604336948,
+      "gap": 0.07796446603135365,
+      "class": "not resolved"
+     },
+     "n30": {
+      "rel": -1.6640080016568137,
+      "gap": 0.06393216791171774,
+      "class": "not resolved"
+     }
+    }
+   },
+   "labels": {
+    "style2": "not resolved / mesh-stable",
+    "style0": "not resolved / mesh-stable",
+    "style0R": "not resolved / mesh-stable"
+   },
+   "moved_0_to_0R": false,
+   "moved_2_to_0": false
+  },
+  {
+   "id": "D3",
+   "definition": "nodal at X+U (reported)",
+   "diagnostic": false,
+   "key": "delta_thrust",
+   "ours_n20": -11.159444800648023,
+   "ours_n30": -11.20203358815661,
+   "s6_inside": true,
+   "s6_change": -0.042588787508586634,
+   "s6_unit": "pp",
+   "q0": {
+    "style2": -12.171476522026612,
+    "style0": -12.35960357600818,
+    "style0R": -12.428730555394477
+   },
+   "unc": {
+    "style2": 0.0005236401422177295,
+    "style0": 0.0006383656065818144,
+    "style0R": 3.626339668727496e-05
+   },
+   "reads": {
+    "style2": {
+     "n20": {
+      "rel": -8.314781855324815,
+      "gap": 1.0120317213785892,
+      "class": "resolved+"
+     },
+     "n30": {
+      "rel": -7.964875355225887,
+      "gap": 0.9694429338700026,
+      "class": "resolved+"
+     }
+    },
+    "style0": {
+     "n20": {
+      "rel": -9.710333895254076,
+      "gap": 1.2001587753601566,
+      "class": "resolved+"
+     },
+     "n30": {
+      "rel": -9.365753365250196,
+      "gap": 1.15756998785157,
+      "class": "resolved+"
+     }
+    },
+    "style0R": {
+     "n20": {
+      "rel": -10.212513249758581,
+      "gap": 1.2692857547464538,
+      "class": "resolved+"
+     },
+     "n30": {
+      "rel": -9.869849231749905,
+      "gap": 1.2266969672378671,
+      "class": "resolved+"
+     }
+    }
+   },
+   "labels": {
+    "style2": "resolved+ / mesh-stable",
+    "style0": "resolved+ / mesh-stable",
+    "style0R": "resolved+ / mesh-stable"
+   },
+   "moved_0_to_0R": false,
+   "moved_2_to_0": false
+  },
+  {
+   "id": "D3",
+   "definition": "CCBlade integral (diagnostic)",
+   "diagnostic": true,
+   "key": "delta_thrust",
+   "ours_n20": -10.677100467219715,
+   "ours_n30": -10.713424422725112,
+   "s6_inside": true,
+   "s6_change": -0.03632395550539691,
+   "s6_unit": "pp",
+   "q0": {
+    "style2": -12.171476522026612,
+    "style0": -12.35960357600818,
+    "style0R": -12.428730555394477
+   },
+   "unc": {
+    "style2": 0.0005236401422177295,
+    "style0": 0.0006383656065818144,
+    "style0R": 3.626339668727496e-05
+   },
+   "reads": {
+    "style2": {
+     "n20": {
+      "rel": -12.277689170270667,
+      "gap": 1.4943760548068976,
+      "class": "resolved+"
+     },
+     "n30": {
+      "rel": -11.979254091834113,
+      "gap": 1.4580520993015007,
+      "class": "resolved+"
+     }
+    },
+    "style0": {
+     "n20": {
+      "rel": -13.612921308046255,
+      "gap": 1.682503108788465,
+      "class": "resolved+"
+     },
+     "n30": {
+      "rel": -13.319028746832506,
+      "gap": 1.646179153283068,
+      "class": "resolved+"
+     }
+    },
+    "style0R": {
+     "n20": {
+      "rel": -14.093394980024708,
+      "gap": 1.7516300881747622,
+      "class": "resolved+"
+     },
+     "n30": {
+      "rel": -13.80113701093042,
+      "gap": 1.7153061326693653,
+      "class": "resolved+"
+     }
+    }
+   },
+   "labels": {
+    "style2": "resolved+ / mesh-stable",
+    "style0": "resolved+ / mesh-stable",
+    "style0R": "resolved+ / mesh-stable"
+   },
+   "moved_0_to_0R": false,
+   "moved_2_to_0": false
+  },
+  {
+   "id": "F1",
+   "definition": "T64 table definition",
+   "diagnostic": false,
+   "key": "tip_flap_m/flex",
+   "ours_n20": 14.119510077310043,
+   "ours_n30": 14.069023976503201,
+   "s6_inside": true,
+   "s6_change": -0.3588457940732678,
+   "s6_unit": "%",
+   "q0": {
+    "style2": 14.999205182911462,
+    "style0": 14.150891866846017,
+    "style0R": 13.607561055304647
+   },
+   "unc": {
+    "style2": 0.0005206194754237004,
+    "style0": 0.0007750529065422285,
+    "style0R": 0.0006071143881030139
+   },
+   "reads": {
+    "style2": {
+     "n20": {
+      "rel": -5.864944807899908,
+      "gap": -0.8796951056014191,
+      "class": "RED-"
+     },
+     "n30": {
+      "rel": -6.2015366485419605,
+      "gap": -0.9301812064082604,
+      "class": "RED-"
+     }
+    },
+    "style0": {
+     "n20": {
+      "rel": -0.2217654535930591,
+      "gap": -0.031381789535974036,
+      "class": "PASS"
+     },
+     "n30": {
+      "rel": -0.5785351984394893,
+      "gap": -0.08186789034281539,
+      "class": "PASS"
+     }
+    },
+    "style0R": {
+     "n20": {
+      "rel": 3.762239389738564,
+      "gap": 0.5119490220053962,
+      "class": "PASS"
+     },
+     "n30": {
+      "rel": 3.3912243297902656,
+      "gap": 0.4614629211985548,
+      "class": "PASS"
+     }
+    }
+   },
+   "labels": {
+    "style2": "RED- / mesh-stable",
+    "style0": "PASS / mesh-stable",
+    "style0R": "PASS / mesh-stable"
+   },
+   "moved_0_to_0R": false,
+   "moved_2_to_0": true
+  },
+  {
+   "id": "E1",
+   "definition": "T64 table definition",
+   "diagnostic": false,
+   "key": "tip_edge_m/flex",
+   "ours_n20": -1.425481806904047,
+   "ours_n30": -1.4250694389968308,
+   "s6_inside": true,
+   "s6_change": 0.028936688692614766,
+   "s6_unit": "%",
+   "q0": {
+    "style2": -1.5602187915139003,
+    "style0": -1.476044522213191,
+    "style0R": -1.4343001809813363
+   },
+   "unc": {
+    "style2": 0.00011166001857887409,
+    "style0": 8.759672695490828e-05,
+    "style0R": 0.0001927380764061848
+   },
+   "reads": {
+    "style2": {
+     "n20": {
+      "rel": -8.63577501711259,
+      "gap": 0.1347369846098534,
+      "class": "RED-"
+     },
+     "n30": {
+      "rel": -8.662205150466896,
+      "gap": 0.1351493525170695,
+      "class": "RED-"
+     }
+    },
+    "style0": {
+     "n20": {
+      "rel": -3.4255548899927546,
+      "gap": 0.050562715309144135,
+      "class": "PASS"
+     },
+     "n30": {
+      "rel": -3.4534922523832723,
+      "gap": 0.05097508321636024,
+      "class": "PASS"
+     }
+    },
+    "style0R": {
+     "n20": {
+      "rel": -0.6148206766073083,
+      "gap": 0.00881837407728936,
+      "class": "PASS"
+     },
+     "n30": {
+      "rel": -0.6435711371234665,
+      "gap": 0.009230741984505464,
+      "class": "PASS"
+     }
+    }
+   },
+   "labels": {
+    "style2": "RED- / mesh-stable",
+    "style0": "PASS / mesh-stable",
+    "style0R": "PASS / mesh-stable"
+   },
+   "moved_0_to_0R": false,
+   "moved_2_to_0": true
+  },
+  {
+   "id": "W1",
+   "definition": "T64 table definition",
+   "diagnostic": false,
+   "key": "twist_0.6/flex",
+   "ours_n20": -0.39463493589897697,
+   "ours_n30": -0.3961374265570432,
+   "s6_inside": true,
+   "s6_change": -0.3792852069355984,
+   "s6_unit": "%",
+   "q0": {
+    "style2": -0.9080926389310003,
+    "style0": -0.9395191613347054,
+    "style0R": -0.9710152796550429
+   },
+   "unc": {
+    "style2": 8.27537112912946e-06,
+    "style0": 0.000364910220051029,
+    "style0R": 3.699088133091166e-05
+   },
+   "reads": {
+    "style2": {
+     "n20": {
+      "rel": -56.54243642327745,
+      "gap": 0.5134577030320233,
+      "class": "diag RED-"
+     },
+     "n30": {
+      "rel": -56.376980764498526,
+      "gap": 0.5119552123739571,
+      "class": "diag RED-"
+     }
+    },
+    "style0": {
+     "n20": {
+      "rel": -57.9960737215462,
+      "gap": 0.5448842254357285,
+      "class": "diag RED-"
+     },
+     "n30": {
+      "rel": -57.83615248524787,
+      "gap": 0.5433817347776622,
+      "class": "diag RED-"
+     }
+    },
+    "style0R": {
+     "n20": {
+      "rel": -59.35852461156197,
+      "gap": 0.576380343756066,
+      "class": "diag RED-"
+     },
+     "n30": {
+      "rel": -59.203790624409876,
+      "gap": 0.5748778530979997,
+      "class": "diag RED-"
+     }
+    }
+   },
+   "labels": {
+    "style2": "diag RED- / mesh-stable",
+    "style0": "diag RED- / mesh-stable",
+    "style0R": "diag RED- / mesh-stable"
+   },
+   "moved_0_to_0R": false,
+   "moved_2_to_0": false
+  },
+  {
+   "id": "W2",
+   "definition": "T64 table definition",
+   "diagnostic": false,
+   "key": "twist_0.8/flex",
+   "ours_n20": -2.1862562011772346,
+   "ours_n30": -2.0692059841916493,
+   "s6_inside": false,
+   "s6_change": 5.656769692327751,
+   "s6_unit": "%",
+   "q0": {
+    "style2": -2.407142396549959,
+    "style0": -2.5141475087948693,
+    "style0R": -2.552549963324281
+   },
+   "unc": {
+    "style2": 2.977538340642738e-05,
+    "style0": 0.00033494811432976945,
+    "style0R": 6.93698257330233e-05
+   },
+   "reads": {
+    "style2": {
+     "n20": {
+      "rel": -9.176282869235731,
+      "gap": 0.22088619537272436,
+      "class": "diag RED-"
+     },
+     "n30": {
+      "rel": -14.038904089872606,
+      "gap": 0.33793641235830973,
+      "class": "diag RED-"
+     }
+    },
+    "style0": {
+     "n20": {
+      "rel": -13.041848438511305,
+      "gap": 0.32789130761763463,
+      "class": "diag RED-"
+     },
+     "n30": {
+      "rel": -17.69751070876896,
+      "gap": 0.44494152460322,
+      "class": "diag RED-"
+     }
+    },
+    "style0R": {
+     "n20": {
+      "rel": -14.350111355705197,
+      "gap": 0.36629376214704656,
+      "class": "diag RED-"
+     },
+     "n30": {
+      "rel": -18.935730390293916,
+      "gap": 0.48334397913263194,
+      "class": "diag RED-"
+     }
+    }
+   },
+   "labels": {
+    "style2": "diag RED- / mesh-open (S6 outside)",
+    "style0": "diag RED- / mesh-open (S6 outside)",
+    "style0R": "diag RED- / mesh-open (S6 outside)"
+   },
+   "moved_0_to_0R": false,
+   "moved_2_to_0": false
+  },
+  {
+   "id": "W3",
+   "definition": "T64 table definition",
+   "diagnostic": false,
+   "key": "twist_0.95/flex",
+   "ours_n20": -4.322485138337675,
+   "ours_n30": -4.309784432864908,
+   "s6_inside": true,
+   "s6_change": 0.29469468068787597,
+   "s6_unit": "%",
+   "q0": {
+    "style2": -3.6706051072804122,
+    "style0": -3.793412950043912,
+    "style0R": -3.8499281473276903
+   },
+   "unc": {
+    "style2": 5.659819675152278e-07,
+    "style0": 0.000749527232498437,
+    "style0R": 0.00025017806098004414
+   },
+   "reads": {
+    "style2": {
+     "n20": {
+      "rel": 17.759470496139727,
+      "gap": -0.6518800310572628,
+      "class": "RED+"
+     },
+     "n30": {
+      "rel": 17.413459277238076,
+      "gap": -0.6391793255844957,
+      "class": "RED+"
+     }
+    },
+    "style0": {
+     "n20": {
+      "rel": 13.947128753478811,
+      "gap": -0.529072188293763,
+      "class": "RED+"
+     },
+     "n30": {
+      "rel": 13.612319291919395,
+      "gap": -0.516371482820996,
+      "class": "RED+"
+     }
+    },
+    "style0R": {
+     "n20": {
+      "rel": 12.274436636901797,
+      "gap": -0.4725569910099847,
+      "class": "RED+"
+     },
+     "n30": {
+      "rel": 11.9445420262301,
+      "gap": -0.4598562855372177,
+      "class": "RED+"
+     }
+    }
+   },
+   "labels": {
+    "style2": "RED+ / mesh-stable",
+    "style0": "RED+ / mesh-stable",
+    "style0R": "RED+ / mesh-stable"
+   },
+   "moved_0_to_0R": false,
+   "moved_2_to_0": false
+  },
+  {
+   "id": "R1",
+   "definition": "T64 table definition",
+   "diagnostic": false,
+   "key": "power_MW/rigid",
+   "ours_n20": 15.830721,
+   "ours_n30": 15.830721,
+   "s6_inside": true,
+   "s6_change": 0.0,
+   "s6_unit": "%",
+   "q0": {
+    "style2": 15.88421050159358,
+    "style0": 15.884226475555435,
+    "style0R": 15.884170437835659
+   },
+   "unc": {
+    "style2": 0.0003631584922043629,
+    "style0": 0.00022653185289911448,
+    "style0R": 0.000171460448235905
+   },
+   "reads": {
+    "style2": {
+     "n20": {
+      "rel": -0.3367463657587111,
+      "gap": -0.0534895015935799,
+      "class": "PASS"
+     },
+     "n30": {
+      "rel": -0.3367463657587111,
+      "gap": -0.0534895015935799,
+      "class": "PASS"
+     }
+    },
+    "style0": {
+     "n20": {
+      "rel": -0.33684659204384904,
+      "gap": -0.0535054755554345,
+      "class": "PASS"
+     },
+     "n30": {
+      "rel": -0.33684659204384904,
+      "gap": -0.0535054755554345,
+      "class": "PASS"
+     }
+    },
+    "style0R": {
+     "n20": {
+      "rel": -0.3364949906879855,
+      "gap": -0.05344943783565803,
+      "class": "PASS"
+     },
+     "n30": {
+      "rel": -0.3364949906879855,
+      "gap": -0.05344943783565803,
+      "class": "PASS"
+     }
+    }
+   },
+   "labels": {
+    "style2": "PASS / mesh-stable",
+    "style0": "PASS / mesh-stable",
+    "style0R": "PASS / mesh-stable"
+   },
+   "moved_0_to_0R": false,
+   "moved_2_to_0": false
+  },
+  {
+   "id": "R2",
+   "definition": "T64 table definition",
+   "diagnostic": false,
+   "key": "torque_MNm/rigid",
+   "ours_n20": 19.99632936395772,
+   "ours_n30": 19.99632936395772,
+   "s6_inside": true,
+   "s6_change": 0.0,
+   "s6_unit": "%",
+   "q0": {
+    "style2": 20.063892242605206,
+    "style0": 20.06391335796288,
+    "style0R": 20.063843663080124
+   },
+   "unc": {
+    "style2": 0.00046138627683944833,
+    "style0": 0.0002866228871383214,
+    "style0R": 0.00021545681899226565
+   },
+   "reads": {
+    "style2": {
+     "n20": {
+      "rel": -0.33673864388096275,
+      "gap": -0.067562878647486,
+      "class": "PASS"
+     },
+     "n30": {
+      "rel": -0.33673864388096275,
+      "gap": -0.067562878647486,
+      "class": "PASS"
+     }
+    },
+    "style0": {
+     "n20": {
+      "rel": -0.3368435299703654,
+      "gap": -0.06758399400515813,
+      "class": "PASS"
+     },
+     "n30": {
+      "rel": -0.3368435299703654,
+      "gap": -0.06758399400515813,
+      "class": "PASS"
+     }
+    },
+    "style0R": {
+     "n20": {
+      "rel": -0.3364973344894939,
+      "gap": -0.06751429912240425,
+      "class": "PASS"
+     },
+     "n30": {
+      "rel": -0.3364973344894939,
+      "gap": -0.06751429912240425,
+      "class": "PASS"
+     }
+    }
+   },
+   "labels": {
+    "style2": "PASS / mesh-stable",
+    "style0": "PASS / mesh-stable",
+    "style0R": "PASS / mesh-stable"
+   },
+   "moved_0_to_0R": false,
+   "moved_2_to_0": false
+  },
+  {
+   "id": "R3",
+   "definition": "T64 table definition",
+   "diagnostic": false,
+   "key": "thrust_MN/rigid",
+   "ours_n20": 2.488962,
+   "ours_n30": 2.488962,
+   "s6_inside": true,
+   "s6_change": 0.0,
+   "s6_unit": "%",
+   "q0": {
+    "style2": 2.4837685372854934,
+    "style0": 2.483747575939489,
+    "style0R": 2.483731376967736
+   },
+   "unc": {
+    "style2": 1.1749371691571753e-05,
+    "style0": 5.264160498619219e-06,
+    "style0R": 2.9299124055803816e-06
+   },
+   "reads": {
+    "style2": {
+     "n20": {
+      "rel": 0.20909608268822044,
+      "gap": 0.0051934627145064916,
+      "class": "PASS"
+     },
+     "n30": {
+      "rel": 0.20909608268822044,
+      "gap": 0.0051934627145064916,
+      "class": "PASS"
+     }
+    },
+    "style0": {
+     "n20": {
+      "rel": 0.2099417876044951,
+      "gap": 0.005214424060510758,
+      "class": "PASS"
+     },
+     "n30": {
+      "rel": 0.2099417876044951,
+      "gap": 0.005214424060510758,
+      "class": "PASS"
+     }
+    },
+    "style0R": {
+     "n20": {
+      "rel": 0.21059535989957912,
+      "gap": 0.00523062303226407,
+      "class": "PASS"
+     },
+     "n30": {
+      "rel": 0.21059535989957912,
+      "gap": 0.00523062303226407,
+      "class": "PASS"
+     }
+    }
+   },
+   "labels": {
+    "style2": "PASS / mesh-stable",
+    "style0": "PASS / mesh-stable",
+    "style0R": "PASS / mesh-stable"
+   },
+   "moved_0_to_0R": false,
+   "moved_2_to_0": false
+  }
+ ],
+ "score": [
+  {
+   "id": "P1",
+   "definition": "T64 table definition",
+   "key": "power_MW/flex",
+   "unit": "%",
+   "class_pred": "PASS",
+   "class_meas": "PASS",
+   "class_hit": true,
+   "change_pred": 0.0382395303787163,
+   "change_meas": 0.07473045574715176,
+   "change_hit": false,
+   "resolution": 0.001294510764270136,
+   "rel_pred_n20": -0.21861382027558163,
+   "rel_meas_n20": -0.2549977815379467
+  },
+  {
+   "id": "P2",
+   "definition": "T64 table definition",
+   "key": "torque_MNm/flex",
+   "unit": "%",
+   "class_pred": "PASS",
+   "class_meas": "PASS",
+   "class_hit": true,
+   "change_pred": 0.0382406490541346,
+   "change_meas": 0.07473253386229839,
+   "change_hit": false,
+   "resolution": 0.0012886396442302337,
+   "rel_pred_n20": -0.2186173886643883,
+   "rel_meas_n20": -0.25500230449737593
+  },
+  {
+   "id": "P3",
+   "definition": "T64 table definition",
+   "key": "thrust_MN/flex",
+   "unit": "%",
+   "class_pred": "PASS",
+   "class_meas": "PASS",
+   "class_hit": true,
+   "change_pred": -0.1653344055827246,
+   "change_meas": -0.07950357508152983,
+   "change_hit": false,
+   "resolution": 0.0014999695219440488,
+   "rel_pred_n20": 2.3030005587017843,
+   "rel_meas_n20": 2.215123178035272
+  },
+  {
+   "id": "D1",
+   "definition": "nodal at X+U (reported)",
+   "key": "delta_power",
+   "unit": "pp",
+   "class_pred": "resolved-",
+   "class_meas": "resolved-",
+   "class_hit": true,
+   "change_pred": 0.036627841716128345,
+   "change_meas": 0.07212187648839041,
+   "change_hit": false,
+   "resolution": 0.0026641789553538686,
+   "rel_pred_n20": 11.83088514528774,
+   "rel_meas_n20": 12.864010220374201
+  },
+  {
+   "id": "D1",
+   "definition": "CCBlade integral (diagnostic)",
+   "key": "delta_power",
+   "unit": "pp",
+   "class_pred": "not resolved",
+   "class_meas": "not resolved",
+   "class_hit": true,
+   "change_pred": 0.036627841716128345,
+   "change_meas": 0.07212187648839041,
+   "change_hit": false,
+   "resolution": 0.0026641789553538686,
+   "rel_pred_n20": -2.926087800935673,
+   "rel_meas_n20": -2.029291779878517
+  },
+  {
+   "id": "D2",
+   "definition": "nodal at X+U (reported)",
+   "key": "delta_torque",
+   "unit": "pp",
+   "class_pred": "resolved-",
+   "class_meas": "resolved-",
+   "class_hit": true,
+   "change_pred": 0.03662550417785398,
+   "change_meas": 0.07211872516920215,
+   "change_hit": false,
+   "resolution": 0.002653872651506184,
+   "rel_pred_n20": 11.811223899350143,
+   "rel_meas_n20": 12.844144153417103
+  },
+  {
+   "id": "D2",
+   "definition": "CCBlade integral (diagnostic)",
+   "key": "delta_torque",
+   "unit": "pp",
+   "class_pred": "not resolved",
+   "class_meas": "not resolved",
+   "class_hit": true,
+   "change_pred": 0.03662550417785398,
+   "change_meas": 0.07211872516920215,
+   "change_hit": false,
+   "resolution": 0.002653872651506184,
+   "rel_pred_n20": -2.9260131856737925,
+   "rel_meas_n20": -2.029236604336948
+  },
+  {
+   "id": "D3",
+   "definition": "nodal at X+U (reported)",
+   "key": "delta_thrust",
+   "unit": "pp",
+   "class_pred": "resolved+",
+   "class_meas": "resolved+",
+   "class_hit": true,
+   "change_pred": -0.14462831667736167,
+   "change_meas": -0.0691269793862972,
+   "change_hit": false,
+   "resolution": 0.0012767312131636288,
+   "rel_pred_n20": -10.754655732385798,
+   "rel_meas_n20": -10.212513249758581
+  },
+  {
+   "id": "D3",
+   "definition": "CCBlade integral (diagnostic)",
+   "key": "delta_thrust",
+   "unit": "pp",
+   "class_pred": "resolved+",
+   "class_meas": "resolved+",
+   "class_hit": true,
+   "change_pred": -0.14462831667736167,
+   "change_meas": -0.0691269793862972,
+   "change_hit": false,
+   "resolution": 0.0012767312131636288,
+   "rel_pred_n20": -14.612104455089515,
+   "rel_meas_n20": -14.093394980024708
+  },
+  {
+   "id": "F1",
+   "definition": "T64 table definition",
+   "key": "tip_flap_m/flex",
+   "unit": "%",
+   "class_pred": "PASS",
+   "class_meas": "PASS",
+   "class_hit": true,
+   "change_pred": -4.34800580231575,
+   "change_meas": -3.8395517162726267,
+   "change_hit": true,
+   "resolution": 0.010954120967570846,
+   "rel_pred_n20": 4.313804833169477,
+   "rel_meas_n20": 3.762239389738564
+  },
+  {
+   "id": "E1",
+   "definition": "T64 table definition",
+   "key": "tip_edge_m/flex",
+   "unit": "%",
+   "class_pred": "PASS",
+   "class_meas": "PASS",
+   "class_hit": true,
+   "change_pred": -0.2591695824613528,
+   "change_meas": -2.828122092771501,
+   "change_hit": false,
+   "resolution": 0.011869117175891843,
+   "rel_pred_n20": -3.1746129386292066,
+   "rel_meas_n20": -0.6148206766073083
+  },
+  {
+   "id": "W1",
+   "definition": "T64 table definition",
+   "key": "twist_0.6/flex",
+   "unit": "%",
+   "class_pred": "diag RED-",
+   "class_meas": "diag RED-",
+   "class_hit": true,
+   "change_pred": 2.6605305315077867,
+   "change_meas": 3.3523657224396874,
+   "change_hit": true,
+   "resolution": 0.07768020814660727,
+   "rel_pred_n20": -59.084639382842205,
+   "rel_meas_n20": -59.35852461156197
+  },
+  {
+   "id": "W2",
+   "definition": "T64 table definition",
+   "key": "twist_0.8/flex",
+   "unit": "%",
+   "class_pred": "diag RED-",
+   "class_meas": "diag RED-",
+   "class_hit": true,
+   "change_pred": 3.417470872364234,
+   "change_meas": 1.5274543118521944,
+   "change_hit": false,
+   "resolution": 0.026645064631893724,
+   "rel_pred_n20": -15.9154146509629,
+   "rel_meas_n20": -14.350111355705197
+  },
+  {
+   "id": "W3",
+   "definition": "T64 table definition",
+   "key": "twist_0.95/flex",
+   "unit": "%",
+   "class_pred": "RED+",
+   "class_meas": "RED+",
+   "class_hit": true,
+   "change_pred": 2.5721157868251305,
+   "change_meas": 1.48982454660318,
+   "change_hit": true,
+   "resolution": 0.03951730235379518,
+   "rel_pred_n20": 11.089771210622468,
+   "rel_meas_n20": 12.274436636901797
+  },
+  {
+   "id": "R1",
+   "definition": "T64 table definition",
+   "key": "power_MW/rigid",
+   "unit": "%",
+   "class_pred": "PASS",
+   "class_meas": "PASS",
+   "class_hit": true,
+   "change_pred": 1.013797146159789e-05,
+   "change_meas": -0.00035278847140274294,
+   "change_hit": true,
+   "resolution": 0.002852286867701478,
+   "rel_pred_n20": -0.3368566958648622,
+   "rel_meas_n20": -0.3364949906879855
+  },
+  {
+   "id": "R2",
+   "definition": "T64 table definition",
+   "key": "torque_MNm/rigid",
+   "unit": "%",
+   "class_pred": "PASS",
+   "class_meas": "PASS",
+   "class_hit": true,
+   "change_pred": 1.0609314183441858e-05,
+   "change_meas": -0.0003473643526596959,
+   "change_hit": true,
+   "resolution": 0.0028570985333184543,
+   "rel_pred_n20": -0.3368541035466355,
+   "rel_meas_n20": -0.3364973344894939
+  },
+  {
+   "id": "R3",
+   "definition": "T64 table definition",
+   "key": "thrust_MN/rigid",
+   "unit": "%",
+   "class_pred": "PASS",
+   "class_meas": "PASS",
+   "class_hit": true,
+   "change_pred": -8.507698691252261e-05,
+   "change_meas": -0.0006521987946817021,
+   "change_hit": false,
+   "resolution": 0.0004238885263232135,
+   "rel_pred_n20": 0.21002704327608424,
+   "rel_meas_n20": 0.21059535989957912
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.9, pytest-9.0.3, pluggy-1.6.0
+rootdir: /scratch/leahk/eduardo.donestevez/fem-shell
+configfile: pyproject.toml
+plugins: anyio-4.13.0
+collected 18 items
+
+tools/tests/test_l5tw_t92_pred.py .............FFFFF                     [100%]
+
+=================================== FAILURES ===================================
+____ test_row_class_band_rows_use_the_five_percent_band_and_carry_the_sign _____
+tools/tests/test_l5tw_t92_pred.py:150: in test_row_class_band_rows_use_the_five_percent_band_and_carry_the_sign
+    assert P.row_class("P1", False, rel_pct=-0.18, gap=-0.03) == "PASS"
+           ^^^^^^^^^^^
+E   AttributeError: module 'l5tw_t92_pred' has no attribute 'row_class'
+_____ test_row_class_delta_rows_use_the_attribution_rule_in_pp_not_a_band ______
+tools/tests/test_l5tw_t92_pred.py:158: in test_row_class_delta_rows_use_the_attribution_rule_in_pp_not_a_band
+    assert P.row_class("D1", False, rel_pct=+10.8, gap=-0.4221) == "resolved-"  # nodal, 0.2 pp resolution (S5, L185 (1)); the 10 % colour plays no part
+           ^^^^^^^^^^^
+E   AttributeError: module 'l5tw_t92_pred' has no attribute 'row_class'
+________ test_row_class_w1_w2_are_diagnostic_colours_not_s5_judged_rows ________
+tools/tests/test_l5tw_t92_pred.py:165: in test_row_class_w1_w2_are_diagnostic_colours_not_s5_judged_rows
+    assert P.row_class("W1", False, rel_pct=-58.0, gap=0.5) == "diag RED-"
+           ^^^^^^^^^^^
+E   AttributeError: module 'l5tw_t92_pred' has no attribute 'row_class'
+_ test_predict_refs_scales_each_calibration_step_with_its_driver_and_keeps_the_unit _
+tools/tests/test_l5tw_t92_pred.py:178: in test_predict_refs_scales_each_calibration_step_with_its_driver_and_keeps_the_unit
+    out = P.predict_refs(old, s0, drv)
+          ^^^^^^^^^^^^^^
+E   AttributeError: module 'l5tw_t92_pred' has no attribute 'predict_refs'
+_ test_predict_refs_resolution_is_twice_the_stored_uncertainty_in_the_unit_of_the_row _
+tools/tests/test_l5tw_t92_pred.py:196: in test_predict_refs_resolution_is_twice_the_stored_uncertainty_in_the_unit_of_the_row
+    out = P.predict_refs(old, s0, {"flap": (-0.07, -0.07), "edge": (-0.01, -0.04), "mass": (0.004, 0.055)})
+          ^^^^^^^^^^^^^^
+E   AttributeError: module 'l5tw_t92_pred' has no attribute 'predict_refs'
+=========================== short test summary info ============================
+FAILED tools/tests/test_l5tw_t92_pred.py::test_row_class_band_rows_use_the_five_percent_band_and_carry_the_sign
+FAILED tools/tests/test_l5tw_t92_pred.py::test_row_class_delta_rows_use_the_attribution_rule_in_pp_not_a_band
+FAILED tools/tests/test_l5tw_t92_pred.py::test_row_class_w1_w2_are_diagnostic_colours_not_s5_judged_rows
+FAILED tools/tests/test_l5tw_t92_pred.py::test_predict_refs_scales_each_calibration_step_with_its_driver_and_keeps_the_unit
+FAILED tools/tests/test_l5tw_t92_pred.py::test_predict_refs_resolution_is_twice_the_stored_uncertainty_in_the_unit_of_the_row
+========================= 5 failed, 13 passed in 4.59s =========================

@@ -1,0 +1,16 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.9, pytest-9.0.3, pluggy-1.6.0
+rootdir: /scratch/leahk/eduardo.donestevez/fem-shell
+configfile: pyproject.toml
+plugins: anyio-4.13.0
+collected 126 items
+
+tools/tests/test_sonata_style0_t2.py ................................... [ 27%]
+........................                                                 [ 46%]
+tools/tests/test_sonata_style0_t3.py .......................             [ 65%]
+tools/tests/test_l5tw_t90_blend.py ................                      [ 77%]
+tools/tests/test_l5tw_t84_bd.py .............                            [ 88%]
+tools/tests/test_l5tw_t84_gate.py ..........                             [ 96%]
+tools/tests/test_l5tw_t84_of.py .....                                    [100%]
+
+============================= 126 passed in 25.96s =============================

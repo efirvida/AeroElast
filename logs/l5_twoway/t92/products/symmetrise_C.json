@@ -1,0 +1,110 @@
+{
+ "tol": 1e-06,
+ "stations": {
+  "0.000000": {
+   "asymmetry_before": 8.40629649223601e-14,
+   "asymmetry_after": 8.40629649223601e-14
+  },
+  "0.010000": {
+   "asymmetry_before": 1.009326086251483e-13,
+   "asymmetry_after": 1.009326086251483e-13
+  },
+  "0.020000": {
+   "asymmetry_before": 5.1442465738571475e-14,
+   "asymmetry_after": 5.1442465738571475e-14
+  },
+  "0.030000": {
+   "asymmetry_before": 1.3003487175922146e-14,
+   "asymmetry_after": 1.3003487175922146e-14
+  },
+  "0.040000": {
+   "asymmetry_before": 5.5612998472835684e-14,
+   "asymmetry_after": 5.5612998472835684e-14
+  },
+  "0.050000": {
+   "asymmetry_before": 3.10775710721245e-14,
+   "asymmetry_after": 3.10775710721245e-14
+  },
+  "0.075000": {
+   "asymmetry_before": 2.069438370666532e-14,
+   "asymmetry_after": 2.069438370666532e-14
+  },
+  "0.100000": {
+   "asymmetry_before": 6.096512183972891e-14,
+   "asymmetry_after": 6.096512183972891e-14
+  },
+  "0.150000": {
+   "asymmetry_before": 7.141717772718437e-13,
+   "asymmetry_after": 7.141717772718437e-13
+  },
+  "0.200000": {
+   "asymmetry_before": 9.206385653826032e-13,
+   "asymmetry_after": 9.206385653826032e-13
+  },
+  "0.250000": {
+   "asymmetry_before": 3.234301715338006e-12,
+   "asymmetry_after": 3.234301715338006e-12
+  },
+  "0.300000": {
+   "asymmetry_before": 1.644899494390728e-12,
+   "asymmetry_after": 1.644899494390728e-12
+  },
+  "0.350000": {
+   "asymmetry_before": 2.727131021007523e-12,
+   "asymmetry_after": 2.727131021007523e-12
+  },
+  "0.400000": {
+   "asymmetry_before": 4.101080586238481e-12,
+   "asymmetry_after": 4.101080586238481e-12
+  },
+  "0.450000": {
+   "asymmetry_before": 3.162525546163142e-07,
+   "asymmetry_after": 3.162525546163142e-07
+  },
+  "0.500000": {
+   "asymmetry_before": 4.464534557116484e-07,
+   "asymmetry_after": 4.464534557116484e-07
+  },
+  "0.550000": {
+   "asymmetry_before": 2.11148806772421e-12,
+   "asymmetry_after": 2.11148806772421e-12
+  },
+  "0.600000": {
+   "asymmetry_before": 3.121055497379288e-12,
+   "asymmetry_after": 3.121055497379288e-12
+  },
+  "0.650000": {
+   "asymmetry_before": 1.6643769695789956e-12,
+   "asymmetry_after": 1.6643769695789956e-12
+  },
+  "0.700000": {
+   "asymmetry_before": 3.3644788344222576e-12,
+   "asymmetry_after": 3.3644788344222576e-12
+  },
+  "0.750000": {
+   "asymmetry_before": 2.771782803279166e-12,
+   "asymmetry_after": 2.771782803279166e-12
+  },
+  "0.800000": {
+   "asymmetry_before": 9.403589018575076e-13,
+   "asymmetry_after": 9.403589018575076e-13
+  },
+  "0.850000": {
+   "asymmetry_before": 1.1592914128666365e-12,
+   "asymmetry_after": 1.1592914128666365e-12
+  },
+  "0.900000": {
+   "asymmetry_before": 1.187681897274473e-12,
+   "asymmetry_after": 1.187681897274473e-12
+  },
+  "0.950000": {
+   "asymmetry_before": 1.6518175716129235e-12,
+   "asymmetry_after": 1.6518175716129235e-12
+  },
+  "1.000000": {
+   "asymmetry_before": 1.1947387523747466e-13,
+   "asymmetry_after": 1.1947387523747466e-13
+  }
+ },
+ "symmetrised": []
+}

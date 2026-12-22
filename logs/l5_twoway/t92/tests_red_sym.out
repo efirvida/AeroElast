@@ -1,0 +1,36 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.9, pytest-9.0.3, pluggy-1.6.0
+rootdir: /scratch/leahk/eduardo.donestevez/fem-shell
+configfile: pyproject.toml
+plugins: anyio-4.13.0
+collected 18 items
+
+tools/tests/test_l5tw_t92_chain.py ...............FFF                    [100%]
+
+=================================== FAILURES ===================================
+_ test_symmetrise_table_symmetrises_only_the_stations_beyond_the_guard_and_records_them _
+tools/tests/test_l5tw_t92_chain.py:202: in test_symmetrise_table_symmetrises_only_the_stations_beyond_the_guard_and_records_them
+    K2, rep = C.symmetrise_table(eta, K)
+              ^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'l5tw_t92_chain' has no attribute 'symmetrise_table'
+________ test_symmetrise_table_passes_the_builders_own_guard_afterwards ________
+tools/tests/test_l5tw_t92_chain.py:219: in test_symmetrise_table_passes_the_builders_own_guard_afterwards
+    K2, rep = C.symmetrise_table(eta, K)
+              ^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'l5tw_t92_chain' has no attribute 'symmetrise_table'
+_ test_build_products_symmetrises_the_0R_stations_keeps_the_raw_table_and_leaves_the_control_blade_untouched _
+tools/tests/test_l5tw_t92_chain.py:230: in test_build_products_symmetrises_the_0R_stations_keeps_the_raw_table_and_leaves_the_control_blade_untouched
+    out = C.build_products(C.OUT / "sonata/R", tmp_path / "p", "R")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tools/l5tw_t92_chain.py:68: in build_products
+    T3B.write_blade(paths["blade"], eta, K, M)
+tools/l5tw_t3_blade.py:63: in write_blade
+    check_matrices("K", K, eta)
+tools/l5tw_t3_blade.py:46: in check_matrices
+    raise ValueError(f"{name} at eta {e:.6f} is not symmetric (max scaled asymmetry {np.max(np.abs(s - s.T)):.2e})")
+E   ValueError: K at eta 0.500000 is not symmetric (max scaled asymmetry 4.81e-06)
+=========================== short test summary info ============================
+FAILED tools/tests/test_l5tw_t92_chain.py::test_symmetrise_table_symmetrises_only_the_stations_beyond_the_guard_and_records_them
+FAILED tools/tests/test_l5tw_t92_chain.py::test_symmetrise_table_passes_the_builders_own_guard_afterwards
+FAILED tools/tests/test_l5tw_t92_chain.py::test_build_products_symmetrises_the_0R_stations_keeps_the_raw_table_and_leaves_the_control_blade_untouched
+========================= 3 failed, 15 passed in 9.60s =========================

@@ -1,0 +1,18 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.9, pytest-9.0.3, pluggy-1.6.0
+rootdir: /scratch/leahk/eduardo.donestevez/fem-shell
+configfile: pyproject.toml
+plugins: anyio-4.13.0
+collected 20 items
+
+tools/tests/test_l5tw_t92_pred.py ..................F.                   [100%]
+
+=================================== FAILURES ===================================
+_ test_reading_label_names_the_class_and_whether_the_mesh_band_and_the_two_meshes_agree _
+tools/tests/test_l5tw_t92_pred.py:205: in test_reading_label_names_the_class_and_whether_the_mesh_band_and_the_two_meshes_agree
+    assert P.reading_label(same, s6_inside=True) == "PASS / mesh-stable"
+           ^^^^^^^^^^^^^^^
+E   AttributeError: module 'l5tw_t92_pred' has no attribute 'reading_label'
+=========================== short test summary info ============================
+FAILED tools/tests/test_l5tw_t92_pred.py::test_reading_label_names_the_class_and_whether_the_mesh_band_and_the_two_meshes_agree
+========================= 1 failed, 19 passed in 2.16s =========================

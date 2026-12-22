@@ -1,0 +1,670 @@
+{
+ "C_vs_T84_stations": {
+  "0.000000": {
+   "K": 0.0,
+   "M": 0.0,
+   "class": "reproducible"
+  },
+  "0.010000": {
+   "K": 0.0,
+   "M": 0.0,
+   "class": "reproducible"
+  },
+  "0.020000": {
+   "K": 0.0,
+   "M": 0.0,
+   "class": "reproducible"
+  },
+  "0.030000": {
+   "K": 0.0,
+   "M": 0.0,
+   "class": "reproducible"
+  },
+  "0.040000": {
+   "K": 0.0,
+   "M": 0.0,
+   "class": "reproducible"
+  },
+  "0.050000": {
+   "K": 0.0,
+   "M": 0.0,
+   "class": "reproducible"
+  },
+  "0.075000": {
+   "K": 0.0,
+   "M": 0.0,
+   "class": "reproducible"
+  },
+  "0.100000": {
+   "K": 4.210606424383962e-05,
+   "M": 9.175763068419221e-07,
+   "class": "scattered-accepted"
+  },
+  "0.150000": {
+   "K": 0.0,
+   "M": 0.0,
+   "class": "reproducible"
+  },
+  "0.200000": {
+   "K": 5.6427546504592006e-14,
+   "M": 4.019931328955094e-17,
+   "class": "reproducible"
+  },
+  "0.250000": {
+   "K": 0.0,
+   "M": 0.0,
+   "class": "reproducible"
+  },
+  "0.300000": {
+   "K": 0.0,
+   "M": 0.0,
+   "class": "reproducible"
+  },
+  "0.350000": {
+   "K": 0.0,
+   "M": 0.0,
+   "class": "reproducible"
+  },
+  "0.400000": {
+   "K": 0.0,
+   "M": 0.0,
+   "class": "reproducible"
+  },
+  "0.450000": {
+   "K": 0.0,
+   "M": 0.0,
+   "class": "reproducible"
+  },
+  "0.500000": {
+   "K": 0.0,
+   "M": 0.0,
+   "class": "reproducible"
+  },
+  "0.550000": {
+   "K": 0.0,
+   "M": 0.0,
+   "class": "reproducible"
+  },
+  "0.555000": {
+   "K": 0.0,
+   "M": 0.0,
+   "class": "reproducible"
+  },
+  "0.600000": {
+   "K": 0.0,
+   "M": 0.0,
+   "class": "reproducible"
+  },
+  "0.650000": {
+   "K": 0.0,
+   "M": 0.0,
+   "class": "reproducible"
+  },
+  "0.700000": {
+   "K": 0.0,
+   "M": 0.0,
+   "class": "reproducible"
+  },
+  "0.750000": {
+   "K": 0.0,
+   "M": 0.0,
+   "class": "reproducible"
+  },
+  "0.800000": {
+   "K": 0.0,
+   "M": 0.0,
+   "class": "reproducible"
+  },
+  "0.850000": {
+   "K": 0.0,
+   "M": 0.0,
+   "class": "reproducible"
+  },
+  "0.900000": {
+   "K": 0.0,
+   "M": 0.0,
+   "class": "reproducible"
+  },
+  "0.950000": {
+   "K": 0.0,
+   "M": 0.0,
+   "class": "reproducible"
+  },
+  "1.000000": {
+   "K": 0.0,
+   "M": 0.0,
+   "class": "reproducible"
+  }
+ },
+ "C_vs_T2r1_stations": {
+  "0.000000": {
+   "K": 0.0,
+   "M": 0.0,
+   "class": "reproducible"
+  },
+  "0.010000": {
+   "K": 0.0,
+   "M": 0.0,
+   "class": "reproducible"
+  },
+  "0.020000": {
+   "K": 0.0,
+   "M": 0.0,
+   "class": "reproducible"
+  },
+  "0.030000": {
+   "K": 0.0,
+   "M": 0.0,
+   "class": "reproducible"
+  },
+  "0.040000": {
+   "K": 0.0,
+   "M": 0.0,
+   "class": "reproducible"
+  },
+  "0.050000": {
+   "K": 0.0,
+   "M": 0.0,
+   "class": "reproducible"
+  },
+  "0.075000": {
+   "K": 0.0,
+   "M": 0.0,
+   "class": "reproducible"
+  },
+  "0.100000": {
+   "K": 5.001654243640485e-05,
+   "M": 8.335759470882919e-07,
+   "class": "scattered-accepted"
+  },
+  "0.150000": {
+   "K": 0.0,
+   "M": 0.0,
+   "class": "reproducible"
+  },
+  "0.200000": {
+   "K": 3.217966116505792e-14,
+   "M": 2.009965664477547e-17,
+   "class": "reproducible"
+  },
+  "0.250000": {
+   "K": 0.0,
+   "M": 0.0,
+   "class": "reproducible"
+  },
+  "0.300000": {
+   "K": 0.0,
+   "M": 0.0,
+   "class": "reproducible"
+  },
+  "0.350000": {
+   "K": 0.0,
+   "M": 0.0,
+   "class": "reproducible"
+  },
+  "0.400000": {
+   "K": 0.0,
+   "M": 0.0,
+   "class": "reproducible"
+  },
+  "0.450000": {
+   "K": 0.0,
+   "M": 0.0,
+   "class": "reproducible"
+  },
+  "0.500000": {
+   "K": 0.0,
+   "M": 0.0,
+   "class": "reproducible"
+  },
+  "0.550000": {
+   "K": 0.0,
+   "M": 0.0,
+   "class": "reproducible"
+  },
+  "0.555000": {
+   "K": 0.0,
+   "M": 0.0,
+   "class": "reproducible"
+  },
+  "0.600000": {
+   "K": 0.0,
+   "M": 0.0,
+   "class": "reproducible"
+  },
+  "0.650000": {
+   "K": 0.0,
+   "M": 0.0,
+   "class": "reproducible"
+  },
+  "0.700000": {
+   "K": 0.0,
+   "M": 0.0,
+   "class": "reproducible"
+  },
+  "0.750000": {
+   "K": 0.0,
+   "M": 0.0,
+   "class": "reproducible"
+  },
+  "0.800000": {
+   "K": 0.0,
+   "M": 0.0,
+   "class": "reproducible"
+  },
+  "0.850000": {
+   "K": 0.0,
+   "M": 0.0,
+   "class": "reproducible"
+  },
+  "0.900000": {
+   "K": 0.0,
+   "M": 0.0,
+   "class": "reproducible"
+  },
+  "0.950000": {
+   "K": 0.0,
+   "M": 0.0,
+   "class": "reproducible"
+  },
+  "1.000000": {
+   "K": 0.0,
+   "M": 0.0,
+   "class": "reproducible"
+  }
+ },
+ "C_vs_T84_blade": {
+  "0.000000": {
+   "K": 0.0,
+   "M": 0.0,
+   "class": "reproducible"
+  },
+  "0.010000": {
+   "K": 0.0,
+   "M": 0.0,
+   "class": "reproducible"
+  },
+  "0.020000": {
+   "K": 0.0,
+   "M": 0.0,
+   "class": "reproducible"
+  },
+  "0.030000": {
+   "K": 0.0,
+   "M": 0.0,
+   "class": "reproducible"
+  },
+  "0.040000": {
+   "K": 0.0,
+   "M": 0.0,
+   "class": "reproducible"
+  },
+  "0.050000": {
+   "K": 0.0,
+   "M": 0.0,
+   "class": "reproducible"
+  },
+  "0.075000": {
+   "K": 0.0,
+   "M": 0.0,
+   "class": "reproducible"
+  },
+  "0.100000": {
+   "K": 4.210606424383962e-05,
+   "M": 9.175763068419221e-07,
+   "class": "scattered-accepted"
+  },
+  "0.150000": {
+   "K": 0.0,
+   "M": 0.0,
+   "class": "reproducible"
+  },
+  "0.200000": {
+   "K": 5.6427546504592006e-14,
+   "M": 4.019931328955094e-17,
+   "class": "reproducible"
+  },
+  "0.250000": {
+   "K": 0.0,
+   "M": 0.0,
+   "class": "reproducible"
+  },
+  "0.300000": {
+   "K": 0.0,
+   "M": 0.0,
+   "class": "reproducible"
+  },
+  "0.350000": {
+   "K": 0.0,
+   "M": 0.0,
+   "class": "reproducible"
+  },
+  "0.400000": {
+   "K": 0.0,
+   "M": 0.0,
+   "class": "reproducible"
+  },
+  "0.450000": {
+   "K": 0.0,
+   "M": 0.0,
+   "class": "reproducible"
+  },
+  "0.500000": {
+   "K": 0.0,
+   "M": 0.0,
+   "class": "reproducible"
+  },
+  "0.550000": {
+   "K": 0.0,
+   "M": 0.0,
+   "class": "reproducible"
+  },
+  "0.600000": {
+   "K": 0.0,
+   "M": 0.0,
+   "class": "reproducible"
+  },
+  "0.650000": {
+   "K": 0.0,
+   "M": 0.0,
+   "class": "reproducible"
+  },
+  "0.700000": {
+   "K": 0.0,
+   "M": 0.0,
+   "class": "reproducible"
+  },
+  "0.750000": {
+   "K": 0.0,
+   "M": 0.0,
+   "class": "reproducible"
+  },
+  "0.800000": {
+   "K": 0.0,
+   "M": 0.0,
+   "class": "reproducible"
+  },
+  "0.850000": {
+   "K": 0.0,
+   "M": 0.0,
+   "class": "reproducible"
+  },
+  "0.900000": {
+   "K": 0.0,
+   "M": 0.0,
+   "class": "reproducible"
+  },
+  "0.950000": {
+   "K": 0.0,
+   "M": 0.0,
+   "class": "reproducible"
+  },
+  "1.000000": {
+   "K": 0.0,
+   "M": 0.0,
+   "class": "reproducible"
+  }
+ },
+ "R_vs_T84_stations": {
+  "0.000000": {
+   "K": 2.1153984449728397e-05,
+   "M": 1.0597684265393627e-05,
+   "class": "scattered-accepted"
+  },
+  "0.010000": {
+   "K": 2.0654492662258014e-05,
+   "M": 1.0401759192632784e-05,
+   "class": "scattered-accepted"
+  },
+  "0.020000": {
+   "K": 0.0001560879287571124,
+   "M": 0.00013594458025077493,
+   "class": "scattered-accepted"
+  },
+  "0.030000": {
+   "K": 0.004351180623550552,
+   "M": 0.002254558184426757,
+   "class": "finding"
+  },
+  "0.040000": {
+   "K": 0.007503461696885792,
+   "M": 0.00398428163338819,
+   "class": "finding"
+  },
+  "0.050000": {
+   "K": 0.010463086582679639,
+   "M": 0.005705462377203561,
+   "class": "finding"
+  },
+  "0.075000": {
+   "K": 0.01594905609303114,
+   "M": 0.009304997877644165,
+   "class": "finding"
+  },
+  "0.100000": {
+   "K": 0.01679959777327991,
+   "M": 0.009818913486762424,
+   "class": "finding"
+  },
+  "0.150000": {
+   "K": 0.001738359632403572,
+   "M": 0.0014264497623721886,
+   "class": "finding"
+  },
+  "0.200000": {
+   "K": 0.02424773336072903,
+   "M": 0.014511607095032356,
+   "class": "finding"
+  },
+  "0.250000": {
+   "K": 0.008719406485510617,
+   "M": 0.005542740090236774,
+   "class": "finding"
+  },
+  "0.300000": {
+   "K": 0.04881335843319241,
+   "M": 0.01783676672568245,
+   "class": "finding"
+  },
+  "0.350000": {
+   "K": 0.03616320353387387,
+   "M": 0.011602243063473046,
+   "class": "finding"
+  },
+  "0.400000": {
+   "K": 0.038532430633368676,
+   "M": 0.01666148080031908,
+   "class": "finding"
+  },
+  "0.450000": {
+   "K": 0.012221457364018725,
+   "M": 0.006484425028377931,
+   "class": "finding"
+  },
+  "0.500000": {
+   "K": 0.029852553814208833,
+   "M": 0.015039175500205967,
+   "class": "finding"
+  },
+  "0.550000": {
+   "K": 0.011201426983583535,
+   "M": 0.005686746541470779,
+   "class": "finding"
+  },
+  "0.555000": {
+   "K": 0.018713309187659816,
+   "M": 0.11144823062012098,
+   "class": "finding"
+  },
+  "0.600000": {
+   "K": 0.01847157420169838,
+   "M": 0.014425971652331906,
+   "class": "finding"
+  },
+  "0.650000": {
+   "K": 9.291817881895313e-06,
+   "M": 1.1792555912106468e-05,
+   "class": "scattered-accepted"
+  },
+  "0.700000": {
+   "K": 3.429124289719269e-05,
+   "M": 1.590542988346533e-05,
+   "class": "scattered-accepted"
+  },
+  "0.750000": {
+   "K": 3.579317348501603e-05,
+   "M": 5.271200836637982e-05,
+   "class": "scattered-accepted"
+  },
+  "0.800000": {
+   "K": 4.746031430975079e-05,
+   "M": 6.234700882782968e-05,
+   "class": "scattered-accepted"
+  },
+  "0.850000": {
+   "K": 2.416598480980188e-05,
+   "M": 7.883260193778051e-05,
+   "class": "scattered-accepted"
+  },
+  "0.900000": {
+   "K": 6.7947107824768235e-06,
+   "M": 7.358364511372977e-05,
+   "class": "scattered-accepted"
+  },
+  "0.950000": {
+   "K": 3.4713354063791664e-05,
+   "M": 0.00012604015376962914,
+   "class": "scattered-accepted"
+  },
+  "1.000000": {
+   "K": 0.0001212644802607737,
+   "M": 0.0007782284161383686,
+   "class": "scattered-accepted"
+  }
+ },
+ "R_vs_T90b_stations": {
+  "0.250000": {
+   "K": 0.0,
+   "M": 0.0,
+   "class": "reproducible"
+  },
+  "0.400000": {
+   "K": 0.0,
+   "M": 0.0,
+   "class": "reproducible"
+  },
+  "0.500000": {
+   "K": 0.0,
+   "M": 0.0,
+   "class": "reproducible"
+  },
+  "0.600000": {
+   "K": 0.0,
+   "M": 0.0,
+   "class": "reproducible"
+  }
+ },
+ "summary": {
+  "C_vs_T84_stations": {
+   "counts": {
+    "reproducible": 26,
+    "scattered-accepted": 1,
+    "finding": 0
+   },
+   "findings": [],
+   "scattered": [
+    "0.100000"
+   ],
+   "worst": 4.210606424383962e-05,
+   "verdict": "met",
+   "stations": 27
+  },
+  "C_vs_T2r1_stations": {
+   "counts": {
+    "reproducible": 26,
+    "scattered-accepted": 1,
+    "finding": 0
+   },
+   "findings": [],
+   "scattered": [
+    "0.100000"
+   ],
+   "worst": 5.001654243640485e-05,
+   "verdict": "met",
+   "stations": 27
+  },
+  "C_vs_T84_blade": {
+   "counts": {
+    "reproducible": 25,
+    "scattered-accepted": 1,
+    "finding": 0
+   },
+   "findings": [],
+   "scattered": [
+    "0.100000"
+   ],
+   "worst": 4.210606424383962e-05,
+   "verdict": "met",
+   "stations": 26
+  },
+  "R_vs_T84_stations": {
+   "counts": {
+    "reproducible": 0,
+    "scattered-accepted": 11,
+    "finding": 16
+   },
+   "findings": [
+    "0.030000",
+    "0.040000",
+    "0.050000",
+    "0.075000",
+    "0.100000",
+    "0.150000",
+    "0.200000",
+    "0.250000",
+    "0.300000",
+    "0.350000",
+    "0.400000",
+    "0.450000",
+    "0.500000",
+    "0.550000",
+    "0.555000",
+    "0.600000"
+   ],
+   "scattered": [
+    "0.000000",
+    "0.010000",
+    "0.020000",
+    "0.650000",
+    "0.700000",
+    "0.750000",
+    "0.800000",
+    "0.850000",
+    "0.900000",
+    "0.950000",
+    "1.000000"
+   ],
+   "worst": 0.11144823062012098,
+   "verdict": "VOID",
+   "stations": 27
+  },
+  "R_vs_T90b_stations": {
+   "counts": {
+    "reproducible": 4,
+    "scattered-accepted": 0,
+    "finding": 0
+   },
+   "findings": [],
+   "scattered": [],
+   "worst": 0.0,
+   "verdict": "met",
+   "stations": 4
+  }
+ },
+ "blade_sha256": {
+  "C": "0047727de0f4a04adc582883ec2fcf68a961f58c98a59439afa2343d7bf59b1e",
+  "R": "a965e7a95777397f7d68cd5932b51471ecd625e661648a79576885885d10067f",
+  "T2_adopted": "1891864880f08d07755d31fa745dc6231545d9ff6ae8a227c1cef2edafee853b",
+  "T84": "cb24f9449ef23a0d24bea0a9e1381e2f1214f88343d5584793f9d1faa47bbbf0"
+ }
+}

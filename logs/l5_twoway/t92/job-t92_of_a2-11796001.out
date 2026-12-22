@@ -1,0 +1,29 @@
+slurmstepd: error: Unable to create TMPDIR [/tmp/gpWHeQAx/gaNCra65]: No such file or directory
+slurmstepd: error: Setting TMPDIR to /tmp
+logs/l5_twoway/t92/README.md: OK
+job 11796001 T92 OpenFAST start 2026-12-22T09:26:02-03:00; host sdumont6065; tree 1446ebed; runs: flex_dt005/flex flex_dt0025/flex rig_dt005/rigid rig_dt0025/rigid
+openfast rig_dt005/rigid exit 0 wall 375 s 2026-12-22T09:32:18-03:00
+openfast flex_dt005/flex exit 0 wall 400 s 2026-12-22T09:32:43-03:00
+openfast flex_dt0025/flex exit 0 wall 548 s 2026-12-22T09:35:11-03:00
+openfast rig_dt0025/rigid exit 0 wall 548 s 2026-12-22T09:35:11-03:00
+== flex_dt005/flex
+
+  OpenFAST terminated normally.
+
+-rw-r--r-- 1 eduardo.donestevez leahk 258477185 Dec 22 09:32 /scratch/leahk/eduardo.donestevez/l5_twoway/t92/runs/flex_dt005/flex/run.out
+== flex_dt0025/flex
+
+  OpenFAST terminated normally.
+
+-rw-r--r-- 1 eduardo.donestevez leahk 516909185 Dec 22 09:35 /scratch/leahk/eduardo.donestevez/l5_twoway/t92/runs/flex_dt0025/flex/run.out
+== rig_dt005/rigid
+
+  OpenFAST terminated normally.
+
+-rw-r--r-- 1 eduardo.donestevez leahk 258477185 Dec 22 09:32 /scratch/leahk/eduardo.donestevez/l5_twoway/t92/runs/rig_dt005/rigid/run.out
+== rig_dt0025/rigid
+
+  OpenFAST terminated normally.
+
+-rw-r--r-- 1 eduardo.donestevez leahk 516909185 Dec 22 09:35 /scratch/leahk/eduardo.donestevez/l5_twoway/t92/runs/rig_dt0025/rigid/run.out
+end 2026-12-22T09:35:11-03:00
