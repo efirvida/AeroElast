@@ -1,0 +1,142 @@
+{
+ "controls": {
+  "C0": {
+   "diff": 0.0,
+   "limit": 0.001,
+   "pass": true
+  },
+  "C1": {
+   "delta_twin": -0.21695279476322504,
+   "delta_q0": -0.17309289656947868,
+   "carrier": -12.38487065720073,
+   "q0": -12.428730555394477,
+   "limit": 0.2,
+   "diff": -0.17309289656947868,
+   "pass": false
+  },
+  "C1p": {
+   "delta_twin": -0.19558402590426027,
+   "delta_q0": -0.15154125596965784,
+   "carrier": -12.315560806073577,
+   "q0": -12.35960357600818,
+   "limit": 0.2,
+   "diff": -0.15154125596965784,
+   "pass": true
+  }
+ },
+ "effects_D3": {
+  "flap": 0.019072010969379605,
+  "edge": 0.007200713600264308,
+  "twist": -2.080511086023117,
+  "axial": 0.06671165103440124,
+  "all": -1.9883480975115155,
+  "Va": 1.8870716115680821,
+  "Vb": -1.8507286680615174,
+  "Vab": 0.05659924467476074,
+  "all_s0": -1.8976694775253975,
+  "additivity": 0.0008213870924436151,
+  "additivity_ab": 0.02025630116819599
+ },
+ "reading": {
+  "pair_net": -0.03634294350656475,
+  "terms_list": [
+   {
+    "name": "I-hand: coupled run - replay of its own mean field",
+    "kind": "I",
+    "tier": "M",
+    "value": -0.008149738613129287
+   },
+   {
+    "name": "I-dir: ours dead - ours follower (same field)",
+    "kind": "I",
+    "tier": "M",
+    "value": -0.47992909202270084
+   },
+   {
+    "name": "F-aero: ours follower - AeroDyn (thrust)",
+    "kind": "F",
+    "tier": "M",
+    "value": -0.057890615559752945
+   },
+   {
+    "name": "F-nl: the nonlinearity the shell lacks, in AeroDyn's frame (V-b)",
+    "kind": "F",
+    "tier": "M",
+    "value": 1.8507286680615174
+   },
+   {
+    "name": "I-read: ring read of the panel, in AeroDyn's frame (V-a)",
+    "kind": "I",
+    "tier": "M",
+    "value": -1.8870716115680821
+   },
+   {
+    "name": "U-inst: D3(all) - q0 (instrument + field construction + DT)",
+    "kind": "U",
+    "tier": "M",
+    "value": -0.17309289656947868
+   },
+   {
+    "name": "U-rest: the part of the deformation term neither member explains",
+    "kind": "U",
+    "tier": "M",
+    "value": 2.0246910410180803
+   }
+  ],
+  "D": {
+   "class": "PARTLY",
+   "detail": {
+    "c": 1.7928380525017644,
+    "c_same": 1.7928380525017644,
+    "istar": 0.0,
+    "hidden": [
+     "I-dir: ours dead - ours follower (same field)",
+     "I-read: ring read of the panel, in AeroDyn's frame (V-a)",
+     "U-rest: the part of the deformation term neither member explains"
+    ],
+    "cancelling_F": false,
+    "remainder": -0.5235522977553106,
+    "excluded": [],
+    "share": 1.412477880412274
+   },
+   "terms": {
+    "I-hand": -0.008149738613129287,
+    "I-dir": -0.47992909202270084,
+    "F-aero": -0.057890615559752945,
+    "F-nl": 1.8507286680615174,
+    "I-read": -1.8870716115680821,
+    "U-inst": -0.17309289656947868,
+    "U-rest": 2.0246910410180803
+   }
+  },
+  "S": {
+   "class": "NOT DECIDABLE FROM STORED DATA",
+   "detail": {
+    "c": -0.057890615559752945,
+    "c_same": 0.0,
+    "istar": 0.0,
+    "hidden": [],
+    "cancelling_F": false,
+    "remainder": 1.2692857547464538,
+    "excluded": [
+     "I-dir: ours dead - ours follower (same field)",
+     "F-nl: the nonlinearity the shell lacks, in AeroDyn's frame (V-b)",
+     "I-read: ring read of the panel, in AeroDyn's frame (V-a)",
+     "U-rest: the part of the deformation term neither member explains"
+    ],
+    "share": 0.0
+   },
+   "terms": {
+    "I-hand": -0.008149738613129287,
+    "I-dir": -0.47992909202270084,
+    "F-aero": -0.057890615559752945,
+    "F-nl": 1.8507286680615174,
+    "I-read": -1.8870716115680821,
+    "U-inst": -0.17309289656947868,
+    "U-rest": 2.0246910410180803
+   }
+  }
+ },
+ "g_identity_residual": 0.0,
+ "all_gates_pass": true
+}

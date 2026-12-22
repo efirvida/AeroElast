@@ -1,0 +1,24 @@
+slurmstepd: error: Unable to create TMPDIR [/tmp/gpWHeQAx/gaCbtHZW]: No such file or directory
+slurmstepd: error: Setting TMPDIR to /tmp
+job 11796043 T93b run start 2026-12-22T10:24:48-03:00 node sdumont6227
+Vab Time Ratio (Sim/CPU):  0.23702 |  | OpenFAST terminated normally.
+Vab wall 639 s
+edge Time Ratio (Sim/CPU):  0.23713 |  | OpenFAST terminated normally.
+edge wall 643 s
+axial Time Ratio (Sim/CPU):  0.23725 |  | OpenFAST terminated normally.
+axial wall 649 s
+none Time Ratio (Sim/CPU):  0.23728 |  | OpenFAST terminated normally.
+none wall 650 s
+Vb Time Ratio (Sim/CPU):  0.23744 |  | OpenFAST terminated normally.
+Vb wall 659 s
+flap Time Ratio (Sim/CPU):  0.2375 |  | OpenFAST terminated normally.
+flap wall 661 s
+Va Time Ratio (Sim/CPU):  0.23693 |  | OpenFAST terminated normally.
+Va wall 662 s
+all_s0 Time Ratio (Sim/CPU):  0.23737 |  | OpenFAST terminated normally.
+all_s0 wall 665 s
+twist Time Ratio (Sim/CPU):  0.23715 |  | OpenFAST terminated normally.
+twist wall 666 s
+all Time Ratio (Sim/CPU):  0.23759 |  | OpenFAST terminated normally.
+all wall 671 s
+run end 2026-12-22T10:35:59-03:00
