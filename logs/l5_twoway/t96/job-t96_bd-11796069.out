@@ -1,0 +1,62 @@
+slurmstepd: error: Unable to create TMPDIR [/tmp/gpWHeQAx/ga9EE4Rh]: No such file or directory
+slurmstepd: error: Setting TMPDIR to /tmp
+README.md: OK
+README_addendum1.md: OK
+job 11796069 T96 BeamDyn start 2026-12-22T10:59:34-03:00; tree f9e6b67c; s2 7fd81ce352951c9e 0R a965e7a95777397f t5f 34cb256b14b78a96 t64 68a9ba7e51dddeb5
+[s2_t64] [     1s] strips 236, groups sum error 2.86e-11
+[s2_t64] WARNING: There was an error initializing an OpenFabrics device.
+[s2_t64] [    46s] BD full: base 0.6R -0.2042 inc -0.4569
+[s2_t64] [    47s] BD no_twist_coupling: base 0.6R -0.1714 inc -0.1549
+[s2_t64] [    48s] BD no_shear_twist: base 0.6R -0.1714 inc -0.1549
+[s2_t64] [    49s] BD no_ext_bend: base 0.6R -0.2023 inc -0.4210
+[s2_t64] [    50s] BD diag_only: base 0.6R -0.1702 inc -0.1439
+[s2_t64] [    51s] BD no_mass_offsets: base 0.6R -0.0290 inc -0.6694
+[s2_t64] [    51s] BD group torque: inc 0.6R -0.3274
+[s2_t64] [    52s] BD group bend: inc 0.6R +0.2578
+[s2_t64] [    54s] BD group shear: inc 0.6R -0.3925
+[s2_t64] [    60s] saved after bd
+[s2_t64] [    60s] saved after bd-only
+[s2_t64] rc 0
+[s2_t5f] [     1s] strips 236, groups sum error 2.91e-11
+[s2_t5f] WARNING: There was an error initializing an OpenFabrics device.
+[s2_t5f] [    46s] BD full: base 0.6R -0.2042 inc -0.4497
+[s2_t5f] [    47s] BD no_twist_coupling: base 0.6R -0.1714 inc -0.1493
+[s2_t5f] [    48s] BD no_shear_twist: base 0.6R -0.1714 inc -0.1493
+[s2_t5f] [    49s] BD no_ext_bend: base 0.6R -0.2023 inc -0.4139
+[s2_t5f] [    50s] BD diag_only: base 0.6R -0.1702 inc -0.1383
+[s2_t5f] [    51s] BD no_mass_offsets: base 0.6R -0.0290 inc -0.6611
+[s2_t5f] [    52s] BD group torque: inc 0.6R -0.3204
+[s2_t5f] [    53s] BD group bend: inc 0.6R +0.2579
+[s2_t5f] [    54s] BD group shear: inc 0.6R -0.3921
+[s2_t5f] [    59s] saved after bd
+[s2_t5f] [    59s] saved after bd-only
+[s2_t5f] rc 0
+[r0_t5f] [     1s] strips 236, groups sum error 2.91e-11
+[r0_t5f] WARNING: There was an error initializing an OpenFabrics device.
+[r0_t5f] [    46s] BD full: base 0.6R -0.2074 inc -0.5403
+[r0_t5f] [    47s] BD no_twist_coupling: base 0.6R -0.1643 inc -0.1526
+[r0_t5f] [    48s] BD no_shear_twist: base 0.6R -0.1643 inc -0.1526
+[r0_t5f] [    49s] BD no_ext_bend: base 0.6R -0.2058 inc -0.5105
+[r0_t5f] [    50s] BD diag_only: base 0.6R -0.1632 inc -0.1411
+[r0_t5f] [    51s] BD no_mass_offsets: base 0.6R -0.0393 inc -0.7219
+[r0_t5f] [    51s] BD group torque: inc 0.6R -0.2989
+[r0_t5f] [    52s] BD group bend: inc 0.6R +0.2300
+[r0_t5f] [    53s] BD group shear: inc 0.6R -0.4760
+[r0_t5f] [    59s] saved after bd
+[r0_t5f] [    59s] saved after bd-only
+[r0_t5f] rc 0
+[r0_t64] [     1s] strips 236, groups sum error 2.86e-11
+[r0_t64] WARNING: There is at least non-excluded one OpenFabrics device found,
+[r0_t64] [    46s] BD full: base 0.6R -0.2074 inc -0.5478
+[r0_t64] [    47s] BD no_twist_coupling: base 0.6R -0.1643 inc -0.1580
+[r0_t64] [    48s] BD no_shear_twist: base 0.6R -0.1643 inc -0.1580
+[r0_t64] [    49s] BD no_ext_bend: base 0.6R -0.2058 inc -0.5178
+[r0_t64] [    50s] BD diag_only: base 0.6R -0.1632 inc -0.1464
+[r0_t64] [    51s] BD no_mass_offsets: base 0.6R -0.0393 inc -0.7303
+[r0_t64] [    52s] BD group torque: inc 0.6R -0.3054
+[r0_t64] [    53s] BD group bend: inc 0.6R +0.2300
+[r0_t64] [    54s] BD group shear: inc 0.6R -0.4770
+[r0_t64] [    60s] saved after bd
+[r0_t64] [    60s] saved after bd-only
+[r0_t64] rc 0
+end 2026-12-22T11:00:54-03:00
