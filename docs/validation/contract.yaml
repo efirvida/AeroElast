@@ -64,7 +64,7 @@ verdicts:
       read. Telescoping: +1.00 reference (raw K66 vs 1/(K^-1)[5,5]), +17.78 S-1 GJ deficit integrated from the root, -1.14 S-7
       ring estimator minus the S-1 integral; unexplained 0.42 / 1.14 / 1.83 pp at N15 / N20 / N30. Independent shell, CalculiX S8R
       on the same mesh and force: shell/ccx 1.000620 (0.06 %), so not our implementation. BeamDyn theta_BD / theta_ref66: deck
-      0.9568, SONATA own adhesive 1.0066, SONATA yaml as written 1.2203 (the L117 D1 input question, undecided). Reservations of
+      0.9568, SONATA own adhesive 1.0066, SONATA yaml as written 1.2203 (the L117 D1 input question, undecided). [2026-12-21, T8 of odd/tasks/sonata-style0-adoption.md, style 0 beside: on the cutoff_style 0 table (T2 replicate 1, SONATA mesh 400) the same read gives deck 0.9568 (unchanged), SONATA own adhesive 0.9949, yaml as written 1.2028 (T5, logs/sonata_style0/t5/RESULT.md section 5, feature document L13); 1.0066 and 1.2203 are the style-2 values, kept as history; style-0 uncertainty by reference to feature document L11; no independent arbiter for this ratio; the verdict, the 17.64 % anchor value and the band are the deck-referenced ones and are unchanged; style 0 is not adopted (Q1 open, report L20).] Reservations of
       L133: the closure does not close per band (-5.2 pp root vs +3.8 pp in 0.2-0.6 at N20), the margin shrinks with N because the
       S-1 root-station GJ is not converged in N, the taper/Resal term was not isolated (<= 4 pp). Reading for L5: no implementation
       defect and no global torsion effect beyond S-1; the 17.64 % is not a stiffness gap (twist-weighted 12.6 %, value at

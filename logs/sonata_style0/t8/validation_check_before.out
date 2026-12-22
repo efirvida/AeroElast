@@ -1,0 +1,7 @@
+warning: docs/validation/levels.yaml: group 27 is on no level
+warning: docs/validation/levels.yaml: group 32 is on no level
+check: 379 row(s), 535 comparison(s), 0 error(s), 2 warning(s)
+
+real	0m8.796s
+user	0m2.473s
+sys	0m1.586s
