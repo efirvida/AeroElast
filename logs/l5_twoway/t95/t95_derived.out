@@ -1,0 +1,5 @@
+# tier D: g (deg, 0R, N20, closing_table.json) x S_c (pp / deg, TERMS.md:166-168)
+W1: g +0.57638 deg; S D1 +0.4549 D3 +1.6358 (TERMS.md:166); D1 = D2 +0.2622 pp, D3 +0.9428 pp; stored (b) (0.2622, 0.9428)
+W2: g +0.36629 deg; S D1 +0.6286 D3 +2.2337 (TERMS.md:167); D1 = D2 +0.2303 pp, D3 +0.8182 pp; stored (b) (0.2303, 0.8182)
+W3: g -0.47256 deg; S D1 +1.0113 D3 +1.1752 (TERMS.md:168); D1 = D2 -0.4779 pp, D3 -0.5553 pp; NOT in any source
+sum of the D3 contributions of the three linear terms (TERMS.md:180,184,188): +1.4675 pp; parts [0.4368, 0.74, 0.2907]; T96 RESULT.md section 6 prints +0.437 + 0.740 + 0.291 = +1.467
