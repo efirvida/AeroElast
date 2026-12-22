@@ -1,0 +1,13 @@
+slurmstepd: error: Unable to create TMPDIR [/tmp/gpWHeQAx/ganwkUaZ]: No such file or directory
+slurmstepd: error: Setting TMPDIR to /tmp
+README.md: OK
+README_addendum1.md: OK
+README_addendum2.md: OK
+README_addendum3.md: OK
+README_addendum4.md: OK
+job 11796296 T100 job 5 start 2026-12-22T16:07:04-03:00; tree 2ad7f46b (+ uncommitted tools)
+[blade_KSP] python: can't open file '/scratch/leahk/eduardo.donestevez/fem-shell/1': [Errno 2] No such file or directory
+[blade_KSP] rc 2
+[blade_KG] python: can't open file '/scratch/leahk/eduardo.donestevez/fem-shell/1': [Errno 2] No such file or directory
+[blade_KG] rc 2
+end 2026-12-22T16:07:18-03:00

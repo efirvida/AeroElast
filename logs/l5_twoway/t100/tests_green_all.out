@@ -1,0 +1,11 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.9, pytest-9.0.3, pluggy-1.6.0
+rootdir: /scratch/leahk/eduardo.donestevez/fem-shell
+configfile: pyproject.toml
+plugins: anyio-4.13.0
+collected 33 items
+tools/tests/test_l5tw_t100_audit.py .....                                [ 15%]
+tools/tests/test_l5tw_t100_blade.py ..                                   [ 21%]
+tools/tests/test_l5tw_t100_prism.py ......                               [ 39%]
+tools/tests/test_l5tw_t100_core.py ....................                  [100%]
+============================= 33 passed in 14.99s ==============================

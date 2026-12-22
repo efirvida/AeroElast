@@ -1,0 +1,16 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.9, pytest-9.0.3, pluggy-1.6.0
+rootdir: /scratch/leahk/eduardo.donestevez/fem-shell
+configfile: pyproject.toml
+plugins: anyio-4.13.0
+collected 5 items
+tools/tests/test_l5tw_t100_audit.py ....F                                [100%]
+=================================== FAILURES ===================================
+_ test_a_moment_only_component_is_not_flagged_for_the_round_off_of_its_zero_force _
+tools/tests/test_l5tw_t100_audit.py:108: in test_a_moment_only_component_is_not_flagged_for_the_round_off_of_its_zero_force
+    assert out["max_rel_force"] < 1e-9 and out["max_rel_moment"] < 1e-9 and out["max_rel_moment_other_point"] < 1e-9, name
+E   AssertionError: Fy
+E   assert (7.053300047439018e-16 < 1e-09 and 1.3125 < 1e-09)
+=========================== short test summary info ============================
+FAILED tools/tests/test_l5tw_t100_audit.py::test_a_moment_only_component_is_not_flagged_for_the_round_off_of_its_zero_force
+========================= 1 failed, 4 passed in 1.09s ==========================

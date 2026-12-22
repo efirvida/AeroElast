@@ -1,0 +1,34 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.9, pytest-9.0.3, pluggy-1.6.0
+rootdir: /scratch/leahk/eduardo.donestevez/fem-shell
+configfile: pyproject.toml
+plugins: anyio-4.13.0
+collected 19 items / 15 deselected / 4 selected
+tools/tests/test_l5tw_t100_core.py FFFF                                  [100%]
+=================================== FAILURES ===================================
+_ test_ring_axes_find_the_chord_direction_toward_the_trailing_edge_and_the_suction_side _
+tools/tests/test_l5tw_t100_core.py:243: in test_ring_axes_find_the_chord_direction_toward_the_trailing_edge_and_the_suction_side
+    c_hat, h_hat, chord = C.ring_axes(ring)
+                          ^^^^^^^^^^^
+E   AttributeError: module 'l5tw_t100_core' has no attribute 'ring_axes'
+_ test_the_beamdyn_line_is_the_linear_combination_of_the_stored_unit_responses _
+tools/tests/test_l5tw_t100_core.py:257: in test_the_beamdyn_line_is_the_linear_combination_of_the_stored_unit_responses
+    assert C.bd_line(unit, F, d) == pytest.approx(want, rel=1e-12)
+           ^^^^^^^^^
+E   AttributeError: module 'l5tw_t100_core' has no attribute 'bd_line'
+________ test_the_gj_weighted_mean_of_a_station_profile_over_a_segment _________
+tools/tests/test_l5tw_t100_core.py:263: in test_the_gj_weighted_mean_of_a_station_profile_over_a_segment
+    assert C.gj_weighted_mean(eta, np.full(3, -0.05), np.array([3.0, 2.0, 1.0]), 0.4, 0.6) == pytest.approx(-0.05)
+           ^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'l5tw_t100_core' has no attribute 'gj_weighted_mean'
+________ test_a_segment_zero_is_the_zero_of_the_difference_of_two_lines ________
+tools/tests/test_l5tw_t100_core.py:274: in test_a_segment_zero_is_the_zero_of_the_difference_of_two_lines
+    out = C.segment_zero(p, th_a, th_b)  # th_b - th_a = 2 p + 0.24 - 0.10 + 0.7 = 2 p + 0.84
+          ^^^^^^^^^^^^^^
+E   AttributeError: module 'l5tw_t100_core' has no attribute 'segment_zero'
+=========================== short test summary info ============================
+FAILED tools/tests/test_l5tw_t100_core.py::test_ring_axes_find_the_chord_direction_toward_the_trailing_edge_and_the_suction_side
+FAILED tools/tests/test_l5tw_t100_core.py::test_the_beamdyn_line_is_the_linear_combination_of_the_stored_unit_responses
+FAILED tools/tests/test_l5tw_t100_core.py::test_the_gj_weighted_mean_of_a_station_profile_over_a_segment
+FAILED tools/tests/test_l5tw_t100_core.py::test_a_segment_zero_is_the_zero_of_the_difference_of_two_lines
+======================= 4 failed, 15 deselected in 1.10s =======================

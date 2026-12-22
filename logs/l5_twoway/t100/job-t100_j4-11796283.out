@@ -1,0 +1,33 @@
+slurmstepd: error: Unable to create TMPDIR [/tmp/gpWHeQAx/ganwkUaZ]: No such file or directory
+slurmstepd: error: Setting TMPDIR to /tmp
+README.md: OK
+README_addendum1.md: OK
+README_addendum2.md: OK
+README_addendum3.md: OK
+/var/spool/slurmd/slurmd/job11796283/slurm_script: line 14: git: command not found
+job 11796283 T100 job 4 start 2026-12-22T15:58:32-03:00; tree  (+ uncommitted tools); core sha bbd77ef78cb194b9
+[arr_twist] WARNING: There is at least non-excluded one OpenFabrics device found,
+[arr_twist] {"describe": "GmshBladeMesh yaml=prism_eta050_twist.yaml sizing=chord-scaled chord_divisions=20 span_aspect=1 min_band_elements=2 min_band_fraction=1 skin_reference=mid eta_bounds=(0.0, 1.0) tip_cap=False", "n_nodes_raw": 11088, "n_elements": 11426, "seconds_mesher": 141.29885482788086}
+[arr_twist] {"G-y": {"outline_max_diff_m": 0.0002490247619201247, "skin_cell_thickness_max_diff": 0.0, "web_cell_thickness_max_diff": 0.0, "nd_arc_max_diff": 0.0, "n_points": [19, 19]}, "G-ax": {"c_min": -1.2011323324163163, "c_max": 2.949600023327298, "c_min_expected": -1.2022665350966557, "c_max_expected": 2.9521120000850543, "twist_deg": 4.0634020481401905, "chord": 4.15437853518171, "offset": 1.2022665350966557, "ref_xy": [-0.0, -0.05517795317044102], "c_hat": [-0.9974862487789693, 0.07086030974290278, 0.0], "h_hat": [0.07086030974290278, 0.9974862487789693, 0.0]}}
+[arr_twist] rc 0
+[arr_both] WARNING: There is at least non-excluded one OpenFabrics device found,
+[arr_both] {"describe": "GmshBladeMesh yaml=prism_eta050_both.yaml sizing=chord-scaled chord_divisions=20 span_aspect=1 min_band_elements=2 min_band_fraction=1 skin_reference=mid eta_bounds=(0.0, 1.0) tip_cap=False", "n_nodes_raw": 12535, "n_elements": 12897, "seconds_mesher": 151.15181589126587}
+[arr_both] {"G-y": {"outline_max_diff_m": 0.0002490247619201247, "skin_cell_thickness_max_diff": 0.0, "web_cell_thickness_max_diff": 0.0, "nd_arc_max_diff": 0.0, "n_points": [19, 19]}, "G-ax": {"c_min": -1.2011323324163163, "c_max": 2.949600023327298, "c_min_expected": -1.4728300831620942, "c_max_expected": 2.681548452019616, "twist_deg": 4.0634020481401905, "chord": 4.15437853518171, "offset": 1.4728300831620942, "ref_xy": [-0.0, -0.05517795317044102], "c_hat": [-0.9974862487789693, 0.07086030974290278, 0.0], "h_hat": [0.07086030974290278, 0.9974862487789693, 0.0]}}
+[arr_both] rc 0
+[arr_taper2] WARNING: There is at least non-excluded one OpenFabrics device found,
+[arr_taper2] {"describe": "GmshBladeMesh yaml=prism_eta050_taper2.yaml sizing=chord-scaled chord_divisions=20 span_aspect=1 min_band_elements=2 min_band_fraction=1 skin_reference=mid eta_bounds=(0.0, 1.0) tip_cap=False", "n_nodes_raw": 12537, "n_elements": 12898, "seconds_mesher": 151.79238748550415}
+[arr_taper2] {"G-y": {"outline_max_diff_m": 0.0002490247619201247, "skin_cell_thickness_max_diff": 0.0, "web_cell_thickness_max_diff": 0.0, "nd_arc_max_diff": 0.0, "n_points": [19, 19]}, "G-ax": {"c_min": -1.2016714455043447, "c_max": 2.9521120000850543, "c_min_expected": -1.4728300831620942, "c_max_expected": 2.681548452019616, "twist_deg": 1.6919059469158972, "chord": 4.15437853518171, "offset": 1.4728300831620942, "ref_xy": [-0.0, -0.05517795317044102], "c_hat": [-0.9995640410327508, 0.0295250380910389, 0.0], "h_hat": [0.0295250380910389, 0.9995640410327508, 0.0]}}
+[arr_taper2] rc 0
+[lever_twist] WARNING: There was an error initializing an OpenFabrics device.
+[lever_twist] [     8s] mesh P: 11088 nodes 11426 elements; variant free
+[lever_twist] [    81s] c_sc -0.1101 (mid -0.1118) h_sc +nan GJ 2.1451e+08; solid c -0.0709
+[lever_twist] rc 0
+[lever_taper2] WARNING: There is at least non-excluded one OpenFabrics device found,
+[lever_taper2] [     7s] mesh P: 12537 nodes 12898 elements; variant free
+[lever_taper2] [    86s] c_sc -0.1112 (mid +0.0267) h_sc +nan GJ 2.7957e+08; solid c -0.0709
+[lever_taper2] rc 0
+[lever_both] WARNING: There is at least non-excluded one OpenFabrics device found,
+[lever_both] [     7s] mesh P: 12535 nodes 12897 elements; variant free
+[lever_both] [    87s] c_sc -0.1125 (mid +0.0216) h_sc +nan GJ 2.7945e+08; solid c -0.0709
+[lever_both] rc 0
+end 2026-12-22T16:03:59-03:00

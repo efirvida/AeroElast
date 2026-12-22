@@ -1,0 +1,57 @@
+slurmstepd: error: Unable to create TMPDIR [/tmp/gpWHeQAx/ganwkUaZ]: No such file or directory
+slurmstepd: error: Setting TMPDIR to /tmp
+README.md: OK
+README_addendum1.md: OK
+README_addendum2.md: OK
+job 11796277 T100 job 3 start 2026-12-22T15:53:23-03:00; tree 2ad7f46b (+ uncommitted tools); core sha 41c69555957ca745
+[lever_e050_n20] WARNING: There is at least non-excluded one OpenFabrics device found,
+[lever_e050_n20] [     2s] mesh P: 11088 nodes 11426 elements; variant free
+[lever_e050_n20] [    24s] c_sc -0.1113 (mid -0.1080) h_sc +nan GJ 2.1463e+08; solid c -0.0709
+[lever_e050_n20] rc 0
+[lever_e050_n20_rigid] WARNING: There was an error initializing an OpenFabrics device.
+[lever_e050_n20_rigid] [     2s] mesh P: 11088 nodes 11426 elements; variant rigid
+[lever_e050_n20_rigid] [    37s] c_sc -0.0962 (mid -0.0979) h_sc +nan GJ 2.1501e+08; solid c -0.0709
+[lever_e050_n20_rigid] rc 0
+[arr_e060_n20] WARNING: There is at least non-excluded one OpenFabrics device found,
+[arr_e060_n20] {"describe": "GmshBladeMesh yaml=prism_eta060.yaml sizing=chord-scaled chord_divisions=20 span_aspect=1 min_band_elements=2 min_band_fraction=1 skin_reference=mid eta_bounds=(0.0, 1.0) tip_cap=False", "n_nodes_raw": 11286, "n_elements": 11648, "seconds_mesher": 43.426629066467285}
+[arr_e060_n20] {"G-y": {"outline_max_diff_m": 0.0006263654286158826, "skin_cell_thickness_max_diff": 0.0, "web_cell_thickness_max_diff": 0.0, "nd_arc_max_diff": 0.0, "n_points": [19, 19]}, "G-ax": {"c_min": -1.0608323931875205, "c_max": 2.611440762423615, "c_min_expected": -1.060891485915488, "c_max_expected": 2.6114407624236144, "twist_deg": 0.5561262736018772, "chord": 3.6723322483391025, "offset": 1.060891485915488, "ref_xy": [-0.0, -0.4941846308045336], "c_hat": [-0.9999528948754328, 0.009706082126258751, 0.0], "h_hat": [0.009706082126258751, 0.9999528948754328, 0.0]}}
+[arr_e060_n20] rc 0
+[arr_e050_n20_taper] WARNING: There was an error initializing an OpenFabrics device.
+[arr_e050_n20_taper] {"describe": "GmshBladeMesh yaml=prism_eta050_taper.yaml sizing=chord-scaled chord_divisions=20 span_aspect=1 min_band_elements=2 min_band_fraction=1 skin_reference=mid eta_bounds=(0.0, 1.0) tip_cap=False", "n_nodes_raw": 12537, "n_elements": 12898, "seconds_mesher": 46.9056293964386}
+[arr_e050_n20_taper] {"G-y": {"outline_max_diff_m": 0.0002490247619201247, "skin_cell_thickness_max_diff": 0.0, "web_cell_thickness_max_diff": 0.0, "nd_arc_max_diff": 0.0, "n_points": [19, 19]}, "G-ax": {"c_min": -1.2016714455043447, "c_max": 2.9521120000850543, "c_min_expected": -1.2022665350966557, "c_max_expected": 2.9521120000850543, "twist_deg": 1.6919059469158972, "chord": 4.15437853518171, "offset": 1.2022665350966557, "ref_xy": [-0.0, -0.05517795317044102], "c_hat": [-0.9995640410327508, 0.0295250380910389, 0.0], "h_hat": [0.0295250380910389, 0.9995640410327508, 0.0]}}
+[arr_e050_n20_taper] rc 0
+[e060_n20_P_free] WARNING: There is at least non-excluded one OpenFabrics device found,
+[e060_n20_P_free] [     2s] mesh P: 11286 nodes 11648 elements; variant free
+[e060_n20_P_free] [    10s] c_sc -0.1260 (mid -0.1270) h_sc +0.0420 GJ 1.2060e+08; solid c -0.0816
+[e060_n20_P_free] rc 0
+[lever_e050_n20_taper] WARNING: There was an error initializing an OpenFabrics device.
+[lever_e050_n20_taper] [     2s] mesh P: 12537 nodes 12898 elements; variant free
+[lever_e050_n20_taper] [    27s] c_sc -0.0405 (mid -0.1751) h_sc +nan GJ 2.7988e+08; solid c -0.0709
+[lever_e050_n20_taper] rc 0
+[blade_Keff3] WARNING: There is at least non-excluded one OpenFabrics device found,
+[blade_Keff3] [     9s] mesh 38485 nodes; structure mesh vs this mesh max 2.84e-14
+[blade_Keff3] [    76s] operator Keff assembled
+[blade_Keff3] [    91s] z_L 72.0: ring 358 (54 nodes, mean z 72.081), chord 3.588, c_hat [-1.      0.0084]; factorised
+[blade_Keff3] [    94s] saved after sweep z_L 72.0
+[blade_Keff3] [   109s] z_L 78.0: ring 322 (54 nodes, mean z 78.084), chord 3.362, c_hat [-1.     -0.0022]; factorised
+[blade_Keff3] [   111s] saved after sweep z_L 78.0
+[blade_Keff3] [   127s] z_L 85.0: ring 280 (53 nodes, mean z 85.060), chord 3.093, c_hat [-0.9999 -0.0142]; factorised
+[blade_Keff3] [   129s] saved after sweep z_L 85.0
+[blade_Keff3] [   144s] z_L 100.0: ring 173 (52 nodes, mean z 100.013), chord 2.498, c_hat [-0.9993 -0.0379]; factorised
+[blade_Keff3] [   146s] saved after sweep z_L 100.0
+[blade_Keff3] [   146s] saved after all
+[blade_Keff3] rc 0
+[blade_K3] WARNING: There is at least non-excluded one OpenFabrics device found,
+[blade_K3] [     9s] mesh 38485 nodes; structure mesh vs this mesh max 2.84e-14
+[blade_K3] [    75s] operator K assembled
+[blade_K3] [    91s] z_L 72.0: ring 358 (54 nodes, mean z 72.081), chord 3.588, c_hat [-1.      0.0084]; factorised
+[blade_K3] [    93s] saved after sweep z_L 72.0
+[blade_K3] [   109s] z_L 78.0: ring 322 (54 nodes, mean z 78.084), chord 3.362, c_hat [-1.     -0.0022]; factorised
+[blade_K3] [   111s] saved after sweep z_L 78.0
+[blade_K3] [   127s] z_L 85.0: ring 280 (53 nodes, mean z 85.060), chord 3.093, c_hat [-0.9999 -0.0142]; factorised
+[blade_K3] [   129s] saved after sweep z_L 85.0
+[blade_K3] [   145s] z_L 100.0: ring 173 (52 nodes, mean z 100.013), chord 2.498, c_hat [-0.9993 -0.0379]; factorised
+[blade_K3] [   147s] saved after sweep z_L 100.0
+[blade_K3] [   147s] saved after all
+[blade_K3] rc 0
+end 2026-12-22T15:55:51-03:00

@@ -1,0 +1,31 @@
+slurmstepd: error: Unable to create TMPDIR [/tmp/gpWHeQAx/ganwkUaZ]: No such file or directory
+slurmstepd: error: Setting TMPDIR to /tmp
+README.md: OK
+README_addendum1.md: OK
+README_addendum2.md: OK
+README_addendum3.md: OK
+README_addendum4.md: OK
+job 11796297 T100 job 5 start 2026-12-22T16:07:38-03:00; tree 2ad7f46b (+ uncommitted tools)
+[blade_KG] WARNING: There is at least non-excluded one OpenFabrics device found,
+[blade_KG] [    56s] mesh 38485 nodes; structure mesh vs this mesh max 2.84e-14
+[blade_KG] [   132s] operator KG assembled
+[blade_KG] [   148s] z_L 78.0: ring 322 (54 nodes, mean z 78.084), chord 3.362, c_hat [-1.     -0.0022]; factorised
+[blade_KG] [   150s] saved after sweep z_L 78.0
+[blade_KG] [   166s] z_L 85.0: ring 280 (53 nodes, mean z 85.060), chord 3.093, c_hat [-0.9999 -0.0142]; factorised
+[blade_KG] [   169s] saved after sweep z_L 85.0
+[blade_KG] [   185s] z_L 100.0: ring 173 (52 nodes, mean z 100.013), chord 2.498, c_hat [-0.9993 -0.0379]; factorised
+[blade_KG] [   188s] saved after sweep z_L 100.0
+[blade_KG] [   188s] saved after all
+[blade_KG] rc 0
+[blade_KSP] WARNING: There was an error initializing an OpenFabrics device.
+[blade_KSP] [    56s] mesh 38485 nodes; structure mesh vs this mesh max 2.84e-14
+[blade_KSP] [   132s] operator KSP assembled
+[blade_KSP] [   148s] z_L 78.0: ring 322 (54 nodes, mean z 78.084), chord 3.362, c_hat [-1.     -0.0022]; factorised
+[blade_KSP] [   152s] saved after sweep z_L 78.0
+[blade_KSP] [   168s] z_L 85.0: ring 280 (53 nodes, mean z 85.060), chord 3.093, c_hat [-0.9999 -0.0142]; factorised
+[blade_KSP] [   171s] saved after sweep z_L 85.0
+[blade_KSP] [   187s] z_L 100.0: ring 173 (52 nodes, mean z 100.013), chord 2.498, c_hat [-0.9993 -0.0379]; factorised
+[blade_KSP] [   189s] saved after sweep z_L 100.0
+[blade_KSP] [   189s] saved after all
+[blade_KSP] rc 0
+end 2026-12-22T16:10:57-03:00

@@ -1,0 +1,22 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.9, pytest-9.0.3, pluggy-1.6.0
+rootdir: /scratch/leahk/eduardo.donestevez/fem-shell
+configfile: pyproject.toml
+plugins: anyio-4.13.0
+collected 22 items / 20 deselected / 2 selected
+tools/tests/test_l5tw_t100_core.py FF                                    [100%]
+=================================== FAILURES ===================================
+_ test_the_constant_section_source_can_taper_the_chord_linearly_about_the_station_value _
+tools/tests/test_l5tw_t100_core.py:309: in test_the_constant_section_source_can_taper_the_chord_linearly_about_the_station_value
+    out = C.constant_section_source(src, 0.5, 40.0, chord_slope=-0.05)["components"]["blade"]
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: constant_section_source() got an unexpected keyword argument 'chord_slope'
+_ test_a_lever_sweep_on_a_prism_without_bend_twist_coupling_has_the_same_zero_at_every_lever _
+tools/tests/test_l5tw_t100_core.py:322: in test_a_lever_sweep_on_a_prism_without_bend_twist_coupling_has_the_same_zero_at_every_lever
+    res = C.lever_sweep_prism(pr, np.array([1.0, 0.0, 0.0]), np.array([0.0, 1.0, 0.0]), np.zeros(2), [-0.4, -0.3, -0.2, -0.1, 0.0], load_levels=[int(0.65 * n), int(0.8 * n), n], window=(0.30, 0.45),
+          ^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'l5tw_t100_core' has no attribute 'lever_sweep_prism'
+=========================== short test summary info ============================
+FAILED tools/tests/test_l5tw_t100_core.py::test_the_constant_section_source_can_taper_the_chord_linearly_about_the_station_value
+FAILED tools/tests/test_l5tw_t100_core.py::test_a_lever_sweep_on_a_prism_without_bend_twist_coupling_has_the_same_zero_at_every_lever
+======================= 2 failed, 20 deselected in 3.10s =======================

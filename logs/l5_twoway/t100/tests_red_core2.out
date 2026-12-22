@@ -1,0 +1,22 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.9, pytest-9.0.3, pluggy-1.6.0
+rootdir: /scratch/leahk/eduardo.donestevez/fem-shell
+configfile: pyproject.toml
+plugins: anyio-4.13.0
+collected 15 items
+tools/tests/test_l5tw_t100_core.py .............FF                       [100%]
+=================================== FAILURES ===================================
+_ test_extrapolation_of_the_zero_position_to_zero_lever_is_the_line_through_two_windows _
+tools/tests/test_l5tw_t100_core.py:215: in test_extrapolation_of_the_zero_position_to_zero_lever_is_the_line_through_two_windows
+    out = C.extrapolate_to_zero_lever(e - kappa * 30.0, 30.0, e - kappa * 20.0, 20.0)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'l5tw_t100_core' has no attribute 'extrapolate_to_zero_lever'
+_ test_prisms_without_bend_twist_coupling_have_the_same_zero_in_both_windows_and_a_vanishing_coupling_to_pure_bending _
+tools/tests/test_l5tw_t100_core.py:223: in test_prisms_without_bend_twist_coupling_have_the_same_zero_in_both_windows_and_a_vanishing_coupling_to_pure_bending
+    assert abs(res["kappa"]) < 0.005  # m of zero position per m of lever: the cut-and-close thin-wall box and the tube have no bending-torsion coupling
+               ^^^^^^^^^^^^
+E   KeyError: 'kappa'
+=========================== short test summary info ============================
+FAILED tools/tests/test_l5tw_t100_core.py::test_extrapolation_of_the_zero_position_to_zero_lever_is_the_line_through_two_windows
+FAILED tools/tests/test_l5tw_t100_core.py::test_prisms_without_bend_twist_coupling_have_the_same_zero_in_both_windows_and_a_vanishing_coupling_to_pure_bending
+======================== 2 failed, 13 passed in 12.51s =========================

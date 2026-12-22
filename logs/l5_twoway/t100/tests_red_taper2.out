@@ -1,0 +1,16 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.9, pytest-9.0.3, pluggy-1.6.0
+rootdir: /scratch/leahk/eduardo.donestevez/fem-shell
+configfile: pyproject.toml
+plugins: anyio-4.13.0
+collected 22 items / 21 deselected / 1 selected
+tools/tests/test_l5tw_t100_core.py F                                     [100%]
+=================================== FAILURES ===================================
+_ test_the_constant_section_source_can_taper_the_chord_linearly_about_the_station_value _
+tools/tests/test_l5tw_t100_core.py:314: in test_the_constant_section_source_can_taper_the_chord_linearly_about_the_station_value
+    both = C.constant_section_source(src, 0.5, 40.0, chord_slope=-0.05, rthick_slope=-0.002)["components"]["blade"]["outer_shape"]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: constant_section_source() got an unexpected keyword argument 'rthick_slope'
+=========================== short test summary info ============================
+FAILED tools/tests/test_l5tw_t100_core.py::test_the_constant_section_source_can_taper_the_chord_linearly_about_the_station_value
+======================= 1 failed, 21 deselected in 1.11s =======================

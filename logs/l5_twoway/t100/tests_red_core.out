@@ -1,0 +1,7 @@
+# RED records of tools/tests/test_l5tw_t100_core.py (observed in the session, transcribed; the second one was not captured to a file at the time)
+1) before tools/l5tw_t100_core.py existed:
+   ModuleNotFoundError: No module named 'l5tw_t100_core'  (collection error, 1 error in 1.54s)
+2) first implementation, the box test written with the expectation "free shell within 0.02 of the closed form":
+   FAILED test_V2_single_cell_box_with_unequal_walls_has_the_closed_form_shear_centre: assert -0.1814500589005939 == -0.2427055702917772 +- 0.02  (1 failed, 11 passed)
+   -> the expectation was wrong (distortion); the test was split into V2 (rigid in-plane rings: -0.2433, error 0.0006) and V2b (the free box departs by 0.06 m).
+3) lever tests (tests_red_core2.out): 2 failed (extrapolate_to_zero_lever and the 'kappa' key absent), 13 passed.
