@@ -1,0 +1,2005 @@
+{
+ "W_boxrow": {
+  "W1-A": {
+   "g": 0.48287468915444426,
+   "eps": 0.022493361621330227,
+   "s": 1.4124728612341375e-05,
+   "cls": "PARTLY"
+  },
+  "W1-B": {
+   "g": 0.45137857083410676,
+   "eps": 0.022493361621330227,
+   "s": 1.4124728612341375e-05,
+   "cls": "PARTLY"
+  },
+  "W2-A": {
+   "g": 0.6652709638638208,
+   "eps": 0.05481215410724029,
+   "s": 0.01132622951799278,
+   "cls": "PARTLY"
+  },
+  "W2-B": {
+   "g": 0.6268685093344089,
+   "eps": 0.05481215410724029,
+   "s": 0.01132622951799278,
+   "cls": "PARTLY"
+  },
+  "W3-A": {
+   "g": 0.5216338441506827,
+   "eps": 0.2080174450465988,
+   "s": 0.053546923178150685,
+   "cls": "PARTLY"
+  },
+  "W3-B": {
+   "g": 0.4651186468669044,
+   "eps": 0.2080174450465988,
+   "s": 0.053546923178150685,
+   "cls": "FORMULATION LIMIT"
+  }
+ },
+ "eps": {
+  "W1": {
+   "f": 0.022493326770281707,
+   "who": "G1",
+   "s": 0.0015024906580662356,
+   "u": 3.699088133091166e-05,
+   "eps": 0.02254348233298373
+  },
+  "W2": {
+   "f": 0.05362913341280917,
+   "who": "G2",
+   "s": 0.11705021698558538,
+   "u": 6.93698257330233e-05,
+   "eps": 0.12875108566204102
+  },
+  "W3": {
+   "f": 0.2010072682089028,
+   "who": "G4",
+   "s": 0.012700705472767027,
+   "u": 0.00025017806098004414,
+   "eps": 0.20140827287222826
+  }
+ },
+ "eps_D": 0.2,
+ "floors": {
+  "W1": "G1",
+  "W2": "G2",
+  "W3": "G4"
+ },
+ "W": {
+  "W1": {
+   "A-box": {
+    "g": 0.576380343756066,
+    "eps": 0.02254348233298373,
+    "cls": "PARTLY",
+    "det": {
+     "c": 0.20915984253351172,
+     "c_same": 0.20915984253351172,
+     "share": 0.36288510668231905,
+     "istar": 0.09350565460162164,
+     "hidden": [
+      "I-read: production ring - box_skin read",
+      "U-lin: box_skin read - BDlin"
+     ],
+     "cancelling_F": false,
+     "remainder": 0.36722050122255423,
+     "cancelling_pairs": []
+    },
+    "terms": [
+     {
+      "name": "I-read: production ring - box_skin read",
+      "kind": "I",
+      "tier": "M",
+      "value": 0.09350565460162164,
+      "src": "logs/l5_twoway/t92/closing_table.json:734 ; logs/l5_twoway/t83/result.json:17",
+      "note": "T83: R1 / R2 fail C3, box_skin passes C3 (by construction); one field, N20",
+      "blade": "shell N20 field t64 (run 11790528)",
+      "mesh": "N20"
+     },
+     {
+      "name": "U-lin: box_skin read - BDlin",
+      "kind": "U",
+      "tier": "M",
+      "value": 0.26705180624025787,
+      "src": "logs/l5_twoway/t83/result.json:17 ; logs/l5_twoway/t92/terms.json:148",
+      "note": "two structural models of one yaml; mechanism not isolated",
+      "blade": "0R blade (T92 BeamDyn standalone, job 11796002)",
+      "mesh": "N20"
+     },
+     {
+      "name": "F-nl: BDlin - BDnl",
+      "kind": "F",
+      "tier": "M",
+      "value": 0.20915984253351172,
+      "src": "logs/l5_twoway/t92/terms.json:148 (BDnl on the next line)",
+      "note": "geometric nonlinearity a linear shell lacks by construction",
+      "blade": "0R blade (T92 BeamDyn standalone, job 11796002)",
+      "mesh": "N20"
+     },
+     {
+      "name": "U-clo: BDnl - q0",
+      "kind": "U",
+      "tier": "M",
+      "value": 0.006663040380674667,
+      "src": "logs/l5_twoway/t92/terms.json:148 ; logs/l5_twoway/t92/closing_table.json:742",
+      "note": "loads + closure (our loads vs AeroDyn loads; BeamDyn standalone vs OpenFAST-embedded)",
+      "blade": "0R blade (T92 BeamDyn standalone, job 11796002)",
+      "mesh": "N20"
+     }
+    ]
+   },
+   "A-slab": {
+    "g": 0.576380343756066,
+    "eps": 0.02254348233298373,
+    "cls": "PARTLY",
+    "det": {
+     "c": 0.20915984253351172,
+     "c_same": 0.20915984253351172,
+     "share": 0.36288510668231905,
+     "istar": 0.04309217956984296,
+     "hidden": [
+      "I-read(slab): production ring - rigid-slab read",
+      "U-lin: slab read - BDlin"
+     ],
+     "cancelling_F": false,
+     "remainder": 0.36722050122255423,
+     "cancelling_pairs": []
+    },
+    "terms": [
+     {
+      "name": "I-read(slab): production ring - rigid-slab read",
+      "kind": "I",
+      "tier": "M",
+      "value": 0.04309217956984296,
+      "src": "logs/l5_twoway/t92/closing_table.json:734 ; logs/l5_twoway/t92/terms.json:146",
+      "note": "T83: R1 / R2 fail C3, box_skin passes C3 (by construction); one field, N20",
+      "blade": "shell N20 field t64 (run 11790528)",
+      "mesh": "N20"
+     },
+     {
+      "name": "U-lin: slab read - BDlin",
+      "kind": "U",
+      "tier": "M",
+      "value": 0.31746528127203655,
+      "src": "logs/l5_twoway/t92/terms.json:146 ; logs/l5_twoway/t92/terms.json:148",
+      "note": "two structural models of one yaml; mechanism not isolated",
+      "blade": "0R blade (T92 BeamDyn standalone, job 11796002)",
+      "mesh": "N20"
+     },
+     {
+      "name": "F-nl: BDlin - BDnl",
+      "kind": "F",
+      "tier": "M",
+      "value": 0.20915984253351172,
+      "src": "logs/l5_twoway/t92/terms.json:148 (BDnl on the next line)",
+      "note": "geometric nonlinearity a linear shell lacks by construction",
+      "blade": "0R blade (T92 BeamDyn standalone, job 11796002)",
+      "mesh": "N20"
+     },
+     {
+      "name": "U-clo: BDnl - q0",
+      "kind": "U",
+      "tier": "M",
+      "value": 0.006663040380674667,
+      "src": "logs/l5_twoway/t92/terms.json:148 ; logs/l5_twoway/t92/closing_table.json:742",
+      "note": "loads + closure (our loads vs AeroDyn loads; BeamDyn standalone vs OpenFAST-embedded)",
+      "blade": "0R blade (T92 BeamDyn standalone, job 11796002)",
+      "mesh": "N20"
+     }
+    ]
+   },
+   "B-box": {
+    "g": 0.5448842254357285,
+    "eps": 0.02254348233298373,
+    "cls": "PARTLY",
+    "det": {
+     "c": 0.23014810656583995,
+     "c_same": 0.23014810656583995,
+     "share": 0.42237983010390334,
+     "istar": 0.09350565460162164,
+     "hidden": [
+      "I-read: production ring - box_skin read",
+      "U-lin: box_skin read - BDlin"
+     ],
+     "cancelling_F": false,
+     "remainder": 0.3147361188698885,
+     "cancelling_pairs": []
+    },
+    "terms": [
+     {
+      "name": "I-read: production ring - box_skin read",
+      "kind": "I",
+      "tier": "M",
+      "value": 0.09350565460162164,
+      "src": "logs/l5_twoway/t92/closing_table.json:734 ; logs/l5_twoway/t83/result.json:17",
+      "note": "T83: R1 / R2 fail C3, box_skin passes C3 (by construction); one field, N20",
+      "blade": "shell N20 field t64 (run 11790528)",
+      "mesh": "N20"
+     },
+     {
+      "name": "U-lin: box_skin read - BDlin",
+      "kind": "U",
+      "tier": "M",
+      "value": 0.21273073854648322,
+      "src": "logs/l5_twoway/t83/result.json:17 ; logs/l5_twoway/t92/terms.json:205",
+      "note": "two structural models of one yaml; mechanism not isolated",
+      "blade": "style-0 blade (T84 BeamDyn standalone)",
+      "mesh": "N20"
+     },
+     {
+      "name": "F-nl: BDlin - BDnl",
+      "kind": "F",
+      "tier": "M",
+      "value": 0.23014810656583995,
+      "src": "logs/l5_twoway/t92/terms.json:205 (BDnl on the next line)",
+      "note": "geometric nonlinearity a linear shell lacks by construction",
+      "blade": "style-0 blade (T84 BeamDyn standalone)",
+      "mesh": "N20"
+     },
+     {
+      "name": "U-clo: BDnl - q0",
+      "kind": "U",
+      "tier": "M",
+      "value": 0.008499725721783591,
+      "src": "logs/l5_twoway/t92/terms.json:205 ; logs/l5_twoway/t92/closing_table.json:741",
+      "note": "loads + closure (our loads vs AeroDyn loads; BeamDyn standalone vs OpenFAST-embedded)",
+      "blade": "style-0 blade (T84 BeamDyn standalone)",
+      "mesh": "N20"
+     }
+    ]
+   },
+   "B-slab": {
+    "g": 0.5448842254357285,
+    "eps": 0.02254348233298373,
+    "cls": "PARTLY",
+    "det": {
+     "c": 0.23014810656583995,
+     "c_same": 0.23014810656583995,
+     "share": 0.42237983010390334,
+     "istar": 0.04309217956984296,
+     "hidden": [
+      "I-read(slab): production ring - rigid-slab read",
+      "U-lin: slab read - BDlin"
+     ],
+     "cancelling_F": false,
+     "remainder": 0.3147361188698885,
+     "cancelling_pairs": []
+    },
+    "terms": [
+     {
+      "name": "I-read(slab): production ring - rigid-slab read",
+      "kind": "I",
+      "tier": "M",
+      "value": 0.04309217956984296,
+      "src": "logs/l5_twoway/t92/closing_table.json:734 ; logs/l5_twoway/t92/terms.json:146",
+      "note": "T83: R1 / R2 fail C3, box_skin passes C3 (by construction); one field, N20",
+      "blade": "shell N20 field t64 (run 11790528)",
+      "mesh": "N20"
+     },
+     {
+      "name": "U-lin: slab read - BDlin",
+      "kind": "U",
+      "tier": "M",
+      "value": 0.2631442135782619,
+      "src": "logs/l5_twoway/t92/terms.json:146 ; logs/l5_twoway/t92/terms.json:205",
+      "note": "two structural models of one yaml; mechanism not isolated",
+      "blade": "style-0 blade (T84 BeamDyn standalone)",
+      "mesh": "N20"
+     },
+     {
+      "name": "F-nl: BDlin - BDnl",
+      "kind": "F",
+      "tier": "M",
+      "value": 0.23014810656583995,
+      "src": "logs/l5_twoway/t92/terms.json:205 (BDnl on the next line)",
+      "note": "geometric nonlinearity a linear shell lacks by construction",
+      "blade": "style-0 blade (T84 BeamDyn standalone)",
+      "mesh": "N20"
+     },
+     {
+      "name": "U-clo: BDnl - q0",
+      "kind": "U",
+      "tier": "M",
+      "value": 0.008499725721783591,
+      "src": "logs/l5_twoway/t92/terms.json:205 ; logs/l5_twoway/t92/closing_table.json:741",
+      "note": "loads + closure (our loads vs AeroDyn loads; BeamDyn standalone vs OpenFAST-embedded)",
+      "blade": "style-0 blade (T84 BeamDyn standalone)",
+      "mesh": "N20"
+     }
+    ]
+   }
+  },
+  "W2": {
+   "A-box": {
+    "g": 0.36629376214704656,
+    "eps": 0.12875108566204102,
+    "cls": "PARTLY",
+    "det": {
+     "c": 0.3582070437158178,
+     "c_same": 0.3582070437158178,
+     "share": 0.9779228606465256,
+     "istar": 0.0,
+     "hidden": [
+      "I-read: production ring - box_skin read",
+      "U-lin: box_skin read - BDlin"
+     ],
+     "cancelling_F": false,
+     "remainder": 0.008086718431228768,
+     "cancelling_pairs": [
+      [
+       "I-read: production ring - box_skin read",
+       "U-lin: box_skin read - BDlin"
+      ],
+      [
+       "I-read: production ring - box_skin read",
+       "F-nl: BDlin - BDnl"
+      ]
+     ]
+    },
+    "terms": [
+     {
+      "name": "I-read: production ring - box_skin read",
+      "kind": "I",
+      "tier": "M",
+      "value": -0.2989772017167742,
+      "src": "logs/l5_twoway/t92/closing_table.json:800 ; logs/l5_twoway/t83/result.json:18",
+      "note": "T83: R1 / R2 fail C3, box_skin passes C3 (by construction); one field, N20",
+      "blade": "shell N20 field t64 (run 11790528)",
+      "mesh": "N20"
+     },
+     {
+      "name": "U-lin: box_skin read - BDlin",
+      "kind": "U",
+      "tier": "M",
+      "value": 0.3312734444861327,
+      "src": "logs/l5_twoway/t83/result.json:18 ; logs/l5_twoway/t92/terms.json:157",
+      "note": "two structural models of one yaml; mechanism not isolated",
+      "blade": "0R blade (T92 BeamDyn standalone, job 11796002)",
+      "mesh": "N20"
+     },
+     {
+      "name": "F-nl: BDlin - BDnl",
+      "kind": "F",
+      "tier": "M",
+      "value": 0.3582070437158178,
+      "src": "logs/l5_twoway/t92/terms.json:157 (BDnl on the next line)",
+      "note": "geometric nonlinearity a linear shell lacks by construction",
+      "blade": "0R blade (T92 BeamDyn standalone, job 11796002)",
+      "mesh": "N20"
+     },
+     {
+      "name": "U-clo: BDnl - q0",
+      "kind": "U",
+      "tier": "M",
+      "value": -0.02420952433812973,
+      "src": "logs/l5_twoway/t92/terms.json:157 ; logs/l5_twoway/t92/closing_table.json:808",
+      "note": "loads + closure (our loads vs AeroDyn loads; BeamDyn standalone vs OpenFAST-embedded)",
+      "blade": "0R blade (T92 BeamDyn standalone, job 11796002)",
+      "mesh": "N20"
+     }
+    ]
+   },
+   "A-slab": {
+    "g": 0.36629376214704656,
+    "eps": 0.12875108566204102,
+    "cls": "PARTLY",
+    "det": {
+     "c": 0.3582070437158178,
+     "c_same": 0.3582070437158178,
+     "share": 0.9779228606465256,
+     "istar": 0.21954897448359878,
+     "hidden": [
+      "I-read(slab): production ring - rigid-slab read",
+      "U-lin: slab read - BDlin"
+     ],
+     "cancelling_F": false,
+     "remainder": 0.008086718431228768,
+     "cancelling_pairs": [
+      [
+       "I-read(slab): production ring - rigid-slab read",
+       "U-lin: slab read - BDlin"
+      ],
+      [
+       "U-lin: slab read - BDlin",
+       "F-nl: BDlin - BDnl"
+      ]
+     ]
+    },
+    "terms": [
+     {
+      "name": "I-read(slab): production ring - rigid-slab read",
+      "kind": "I",
+      "tier": "M",
+      "value": 0.21954897448359878,
+      "src": "logs/l5_twoway/t92/closing_table.json:800 ; logs/l5_twoway/t92/terms.json:155",
+      "note": "T83: R1 / R2 fail C3, box_skin passes C3 (by construction); one field, N20",
+      "blade": "shell N20 field t64 (run 11790528)",
+      "mesh": "N20"
+     },
+     {
+      "name": "U-lin: slab read - BDlin",
+      "kind": "U",
+      "tier": "M",
+      "value": -0.18725273171424028,
+      "src": "logs/l5_twoway/t92/terms.json:155 ; logs/l5_twoway/t92/terms.json:157",
+      "note": "two structural models of one yaml; mechanism not isolated",
+      "blade": "0R blade (T92 BeamDyn standalone, job 11796002)",
+      "mesh": "N20"
+     },
+     {
+      "name": "F-nl: BDlin - BDnl",
+      "kind": "F",
+      "tier": "M",
+      "value": 0.3582070437158178,
+      "src": "logs/l5_twoway/t92/terms.json:157 (BDnl on the next line)",
+      "note": "geometric nonlinearity a linear shell lacks by construction",
+      "blade": "0R blade (T92 BeamDyn standalone, job 11796002)",
+      "mesh": "N20"
+     },
+     {
+      "name": "U-clo: BDnl - q0",
+      "kind": "U",
+      "tier": "M",
+      "value": -0.02420952433812973,
+      "src": "logs/l5_twoway/t92/terms.json:157 ; logs/l5_twoway/t92/closing_table.json:808",
+      "note": "loads + closure (our loads vs AeroDyn loads; BeamDyn standalone vs OpenFAST-embedded)",
+      "blade": "0R blade (T92 BeamDyn standalone, job 11796002)",
+      "mesh": "N20"
+     }
+    ]
+   },
+   "B-box": {
+    "g": 0.32789130761763463,
+    "eps": 0.12875108566204102,
+    "cls": "PARTLY",
+    "det": {
+     "c": 0.3818085292252231,
+     "c_same": 0.3818085292252231,
+     "share": 1.1644362639538564,
+     "istar": 0.0,
+     "hidden": [
+      "I-read: production ring - box_skin read",
+      "U-lin: box_skin read - BDlin"
+     ],
+     "cancelling_F": false,
+     "remainder": -0.053917221607588495,
+     "cancelling_pairs": [
+      [
+       "I-read: production ring - box_skin read",
+       "U-lin: box_skin read - BDlin"
+      ],
+      [
+       "I-read: production ring - box_skin read",
+       "F-nl: BDlin - BDnl"
+      ]
+     ]
+    },
+    "terms": [
+     {
+      "name": "I-read: production ring - box_skin read",
+      "kind": "I",
+      "tier": "M",
+      "value": -0.2989772017167742,
+      "src": "logs/l5_twoway/t92/closing_table.json:800 ; logs/l5_twoway/t83/result.json:18",
+      "note": "T83: R1 / R2 fail C3, box_skin passes C3 (by construction); one field, N20",
+      "blade": "shell N20 field t64 (run 11790528)",
+      "mesh": "N20"
+     },
+     {
+      "name": "U-lin: box_skin read - BDlin",
+      "kind": "U",
+      "tier": "M",
+      "value": 0.2658296891756251,
+      "src": "logs/l5_twoway/t83/result.json:18 ; logs/l5_twoway/t92/terms.json:214",
+      "note": "two structural models of one yaml; mechanism not isolated",
+      "blade": "style-0 blade (T84 BeamDyn standalone)",
+      "mesh": "N20"
+     },
+     {
+      "name": "F-nl: BDlin - BDnl",
+      "kind": "F",
+      "tier": "M",
+      "value": 0.3818085292252231,
+      "src": "logs/l5_twoway/t92/terms.json:214 (BDnl on the next line)",
+      "note": "geometric nonlinearity a linear shell lacks by construction",
+      "blade": "style-0 blade (T84 BeamDyn standalone)",
+      "mesh": "N20"
+     },
+     {
+      "name": "U-clo: BDnl - q0",
+      "kind": "U",
+      "tier": "M",
+      "value": -0.02076970906643938,
+      "src": "logs/l5_twoway/t92/terms.json:214 ; logs/l5_twoway/t92/closing_table.json:807",
+      "note": "loads + closure (our loads vs AeroDyn loads; BeamDyn standalone vs OpenFAST-embedded)",
+      "blade": "style-0 blade (T84 BeamDyn standalone)",
+      "mesh": "N20"
+     }
+    ]
+   },
+   "B-slab": {
+    "g": 0.32789130761763463,
+    "eps": 0.12875108566204102,
+    "cls": "PARTLY",
+    "det": {
+     "c": 0.3818085292252231,
+     "c_same": 0.3818085292252231,
+     "share": 1.1644362639538564,
+     "istar": 0.21954897448359878,
+     "hidden": [
+      "I-read(slab): production ring - rigid-slab read",
+      "U-lin: slab read - BDlin"
+     ],
+     "cancelling_F": false,
+     "remainder": -0.053917221607588495,
+     "cancelling_pairs": [
+      [
+       "I-read(slab): production ring - rigid-slab read",
+       "U-lin: slab read - BDlin"
+      ],
+      [
+       "U-lin: slab read - BDlin",
+       "F-nl: BDlin - BDnl"
+      ]
+     ]
+    },
+    "terms": [
+     {
+      "name": "I-read(slab): production ring - rigid-slab read",
+      "kind": "I",
+      "tier": "M",
+      "value": 0.21954897448359878,
+      "src": "logs/l5_twoway/t92/closing_table.json:800 ; logs/l5_twoway/t92/terms.json:155",
+      "note": "T83: R1 / R2 fail C3, box_skin passes C3 (by construction); one field, N20",
+      "blade": "shell N20 field t64 (run 11790528)",
+      "mesh": "N20"
+     },
+     {
+      "name": "U-lin: slab read - BDlin",
+      "kind": "U",
+      "tier": "M",
+      "value": -0.2526964870247479,
+      "src": "logs/l5_twoway/t92/terms.json:155 ; logs/l5_twoway/t92/terms.json:214",
+      "note": "two structural models of one yaml; mechanism not isolated",
+      "blade": "style-0 blade (T84 BeamDyn standalone)",
+      "mesh": "N20"
+     },
+     {
+      "name": "F-nl: BDlin - BDnl",
+      "kind": "F",
+      "tier": "M",
+      "value": 0.3818085292252231,
+      "src": "logs/l5_twoway/t92/terms.json:214 (BDnl on the next line)",
+      "note": "geometric nonlinearity a linear shell lacks by construction",
+      "blade": "style-0 blade (T84 BeamDyn standalone)",
+      "mesh": "N20"
+     },
+     {
+      "name": "U-clo: BDnl - q0",
+      "kind": "U",
+      "tier": "M",
+      "value": -0.02076970906643938,
+      "src": "logs/l5_twoway/t92/terms.json:214 ; logs/l5_twoway/t92/closing_table.json:807",
+      "note": "loads + closure (our loads vs AeroDyn loads; BeamDyn standalone vs OpenFAST-embedded)",
+      "blade": "style-0 blade (T84 BeamDyn standalone)",
+      "mesh": "N20"
+     }
+    ]
+   }
+  },
+  "W3": {
+   "A-box": {
+    "g": -0.4725569910099847,
+    "eps": 0.20140827287222826,
+    "cls": "OPEN DEFECT (implementation)",
+    "det": {
+     "c": 0.42721926912014396,
+     "c_same": 0.0,
+     "share": -0.0,
+     "istar": 0.9941908351606674,
+     "hidden": [
+      "I-read: production ring - box_skin read",
+      "U-lin: box_skin read - BDlin"
+     ],
+     "cancelling_F": false,
+     "remainder": -0.4725569910099847,
+     "cancelling_pairs": [
+      [
+       "I-read: production ring - box_skin read",
+       "U-lin: box_skin read - BDlin"
+      ],
+      [
+       "I-read: production ring - box_skin read",
+       "F-nl: BDlin - BDnl"
+      ]
+     ]
+    },
+    "terms": [
+     {
+      "name": "I-read: production ring - box_skin read",
+      "kind": "I",
+      "tier": "M",
+      "value": -0.9941908351606674,
+      "src": "logs/l5_twoway/t92/closing_table.json:866 ; logs/l5_twoway/t83/result.json:19",
+      "note": "T83: R1 / R2 fail C3, box_skin passes C3 (by construction); one field, N20",
+      "blade": "shell N20 field t64 (run 11790528)",
+      "mesh": "N20"
+     },
+     {
+      "name": "U-lin: box_skin read - BDlin",
+      "kind": "U",
+      "tier": "M",
+      "value": 0.24737051164601098,
+      "src": "logs/l5_twoway/t83/result.json:19 ; logs/l5_twoway/t92/terms.json:166",
+      "note": "two structural models of one yaml; mechanism not isolated",
+      "blade": "0R blade (T92 BeamDyn standalone, job 11796002)",
+      "mesh": "N20"
+     },
+     {
+      "name": "F-nl: BDlin - BDnl",
+      "kind": "F",
+      "tier": "M",
+      "value": 0.42721926912014396,
+      "src": "logs/l5_twoway/t92/terms.json:166 (BDnl on the next line)",
+      "note": "geometric nonlinearity a linear shell lacks by construction",
+      "blade": "0R blade (T92 BeamDyn standalone, job 11796002)",
+      "mesh": "N20"
+     },
+     {
+      "name": "U-clo: BDnl - q0",
+      "kind": "U",
+      "tier": "M",
+      "value": -0.15295593661547224,
+      "src": "logs/l5_twoway/t92/terms.json:166 ; logs/l5_twoway/t92/closing_table.json:874",
+      "note": "loads + closure (our loads vs AeroDyn loads; BeamDyn standalone vs OpenFAST-embedded)",
+      "blade": "0R blade (T92 BeamDyn standalone, job 11796002)",
+      "mesh": "N20"
+     }
+    ]
+   },
+   "A-slab": {
+    "g": -0.4725569910099847,
+    "eps": 0.20140827287222826,
+    "cls": "UNCLASSED (no clause of RULE section 5 fits as written)",
+    "det": {
+     "c": 0.42721926912014396,
+     "c_same": 0.0,
+     "share": -0.0,
+     "istar": 0.0,
+     "hidden": [
+      "I-read(slab): production ring - rigid-slab read",
+      "U-lin: slab read - BDlin"
+     ],
+     "cancelling_F": false,
+     "remainder": -0.4725569910099847,
+     "cancelling_pairs": [
+      [
+       "I-read(slab): production ring - rigid-slab read",
+       "U-lin: slab read - BDlin"
+      ],
+      [
+       "U-lin: slab read - BDlin",
+       "F-nl: BDlin - BDnl"
+      ]
+     ]
+    },
+    "terms": [
+     {
+      "name": "I-read(slab): production ring - rigid-slab read",
+      "kind": "I",
+      "tier": "M",
+      "value": 0.7804991759329951,
+      "src": "logs/l5_twoway/t92/closing_table.json:866 ; logs/l5_twoway/t92/terms.json:164",
+      "note": "T83: R1 / R2 fail C3, box_skin passes C3 (by construction); one field, N20",
+      "blade": "shell N20 field t64 (run 11790528)",
+      "mesh": "N20"
+     },
+     {
+      "name": "U-lin: slab read - BDlin",
+      "kind": "U",
+      "tier": "M",
+      "value": -1.5273194994476516,
+      "src": "logs/l5_twoway/t92/terms.json:164 ; logs/l5_twoway/t92/terms.json:166",
+      "note": "two structural models of one yaml; mechanism not isolated",
+      "blade": "0R blade (T92 BeamDyn standalone, job 11796002)",
+      "mesh": "N20"
+     },
+     {
+      "name": "F-nl: BDlin - BDnl",
+      "kind": "F",
+      "tier": "M",
+      "value": 0.42721926912014396,
+      "src": "logs/l5_twoway/t92/terms.json:166 (BDnl on the next line)",
+      "note": "geometric nonlinearity a linear shell lacks by construction",
+      "blade": "0R blade (T92 BeamDyn standalone, job 11796002)",
+      "mesh": "N20"
+     },
+     {
+      "name": "U-clo: BDnl - q0",
+      "kind": "U",
+      "tier": "M",
+      "value": -0.15295593661547224,
+      "src": "logs/l5_twoway/t92/terms.json:166 ; logs/l5_twoway/t92/closing_table.json:874",
+      "note": "loads + closure (our loads vs AeroDyn loads; BeamDyn standalone vs OpenFAST-embedded)",
+      "blade": "0R blade (T92 BeamDyn standalone, job 11796002)",
+      "mesh": "N20"
+     }
+    ]
+   },
+   "B-box": {
+    "g": -0.529072188293763,
+    "eps": 0.20140827287222826,
+    "cls": "OPEN DEFECT (implementation)",
+    "det": {
+     "c": 0.4364581368229974,
+     "c_same": 0.0,
+     "share": -0.0,
+     "istar": 0.9941908351606674,
+     "hidden": [
+      "I-read: production ring - box_skin read"
+     ],
+     "cancelling_F": false,
+     "remainder": -0.529072188293763,
+     "cancelling_pairs": [
+      [
+       "I-read: production ring - box_skin read",
+       "F-nl: BDlin - BDnl"
+      ]
+     ]
+    },
+    "terms": [
+     {
+      "name": "I-read: production ring - box_skin read",
+      "kind": "I",
+      "tier": "M",
+      "value": -0.9941908351606674,
+      "src": "logs/l5_twoway/t92/closing_table.json:866 ; logs/l5_twoway/t83/result.json:19",
+      "note": "T83: R1 / R2 fail C3, box_skin passes C3 (by construction); one field, N20",
+      "blade": "shell N20 field t64 (run 11790528)",
+      "mesh": "N20"
+     },
+     {
+      "name": "U-lin: box_skin read - BDlin",
+      "kind": "U",
+      "tier": "M",
+      "value": 0.17824676607321566,
+      "src": "logs/l5_twoway/t83/result.json:19 ; logs/l5_twoway/t92/terms.json:223",
+      "note": "two structural models of one yaml; mechanism not isolated",
+      "blade": "style-0 blade (T84 BeamDyn standalone)",
+      "mesh": "N20"
+     },
+     {
+      "name": "F-nl: BDlin - BDnl",
+      "kind": "F",
+      "tier": "M",
+      "value": 0.4364581368229974,
+      "src": "logs/l5_twoway/t92/terms.json:223 (BDnl on the next line)",
+      "note": "geometric nonlinearity a linear shell lacks by construction",
+      "blade": "style-0 blade (T84 BeamDyn standalone)",
+      "mesh": "N20"
+     },
+     {
+      "name": "U-clo: BDnl - q0",
+      "kind": "U",
+      "tier": "M",
+      "value": -0.14958625602930864,
+      "src": "logs/l5_twoway/t92/terms.json:223 ; logs/l5_twoway/t92/closing_table.json:873",
+      "note": "loads + closure (our loads vs AeroDyn loads; BeamDyn standalone vs OpenFAST-embedded)",
+      "blade": "style-0 blade (T84 BeamDyn standalone)",
+      "mesh": "N20"
+     }
+    ]
+   },
+   "B-slab": {
+    "g": -0.529072188293763,
+    "eps": 0.20140827287222826,
+    "cls": "UNCLASSED (no clause of RULE section 5 fits as written)",
+    "det": {
+     "c": 0.4364581368229974,
+     "c_same": 0.0,
+     "share": -0.0,
+     "istar": 0.0,
+     "hidden": [
+      "I-read(slab): production ring - rigid-slab read",
+      "U-lin: slab read - BDlin"
+     ],
+     "cancelling_F": false,
+     "remainder": -0.529072188293763,
+     "cancelling_pairs": [
+      [
+       "I-read(slab): production ring - rigid-slab read",
+       "U-lin: slab read - BDlin"
+      ],
+      [
+       "U-lin: slab read - BDlin",
+       "F-nl: BDlin - BDnl"
+      ]
+     ]
+    },
+    "terms": [
+     {
+      "name": "I-read(slab): production ring - rigid-slab read",
+      "kind": "I",
+      "tier": "M",
+      "value": 0.7804991759329951,
+      "src": "logs/l5_twoway/t92/closing_table.json:866 ; logs/l5_twoway/t92/terms.json:164",
+      "note": "T83: R1 / R2 fail C3, box_skin passes C3 (by construction); one field, N20",
+      "blade": "shell N20 field t64 (run 11790528)",
+      "mesh": "N20"
+     },
+     {
+      "name": "U-lin: slab read - BDlin",
+      "kind": "U",
+      "tier": "M",
+      "value": -1.5964432450204469,
+      "src": "logs/l5_twoway/t92/terms.json:164 ; logs/l5_twoway/t92/terms.json:223",
+      "note": "two structural models of one yaml; mechanism not isolated",
+      "blade": "style-0 blade (T84 BeamDyn standalone)",
+      "mesh": "N20"
+     },
+     {
+      "name": "F-nl: BDlin - BDnl",
+      "kind": "F",
+      "tier": "M",
+      "value": 0.4364581368229974,
+      "src": "logs/l5_twoway/t92/terms.json:223 (BDnl on the next line)",
+      "note": "geometric nonlinearity a linear shell lacks by construction",
+      "blade": "style-0 blade (T84 BeamDyn standalone)",
+      "mesh": "N20"
+     },
+     {
+      "name": "U-clo: BDnl - q0",
+      "kind": "U",
+      "tier": "M",
+      "value": -0.14958625602930864,
+      "src": "logs/l5_twoway/t92/terms.json:223 ; logs/l5_twoway/t92/closing_table.json:873",
+      "note": "loads + closure (our loads vs AeroDyn loads; BeamDyn standalone vs OpenFAST-embedded)",
+      "blade": "style-0 blade (T84 BeamDyn standalone)",
+      "mesh": "N20"
+     }
+    ]
+   }
+  }
+ },
+ "D": {
+  "D1-A": {
+   "g": -0.4942430906819615,
+   "g_replay": -0.5153384321670096,
+   "cls": "OPEN DEFECT (implementation)",
+   "det": {
+    "c": 0.4025,
+    "c_same": 0.0,
+    "share": -0.0,
+    "istar": 1.894751610716816,
+    "hidden": [
+     "I-dir: ours dead - ours follower (same field)",
+     "U: ours follower - AeroDyn, minus F-ax",
+     "U-def: AeroDyn on OUR field - q0 (deformation seen by AeroDyn)"
+    ],
+    "cancelling_F": false,
+    "remainder": -0.4942430906819615,
+    "cancelling_pairs": [
+     [
+      "I-dir: ours dead - ours follower (same field)",
+      "F-ax: nodal lever (linear-shell node positions lack the 2nd-order shortening)"
+     ],
+     [
+      "I-dir: ours dead - ours follower (same field)",
+      "U: ours follower - AeroDyn, minus F-ax"
+     ],
+     [
+      "I-dir: ours dead - ours follower (same field)",
+      "U-def: AeroDyn on OUR field - q0 (deformation seen by AeroDyn)"
+     ]
+    ]
+   },
+   "terms": [
+    {
+     "name": "I-hand: coupled run - replay of its own mean field",
+     "kind": "I",
+     "tier": "M",
+     "value": 0.021095341485048102,
+     "src": "logs/l5_twoway/t92/closing_table.json:206 ; logs/l5_twoway/t80/t80b.json:10",
+     "note": "run 11790528 against the T80b replay (24-azimuth mean field)",
+     "blade": "N20",
+     "mesh": "N20"
+    },
+    {
+     "name": "I-dir: ours dead - ours follower (same field)",
+     "kind": "I",
+     "tier": "M",
+     "value": -1.894751610716816,
+     "src": "logs/l5_twoway/t80/t80b.json:10",
+     "note": "T80b A1; load direction does not follow the deformed section",
+     "blade": "N20 mean field",
+     "mesh": "N20"
+    },
+    {
+     "name": "F-ax: nodal lever (linear-shell node positions lack the 2nd-order shortening)",
+     "kind": "F",
+     "tier": "M",
+     "value": 0.4025,
+     "src": "logs/l5_twoway/t68/README.md:49",
+     "note": "measured in dead mode on THIS field (L176 e); follower-mode value on this field NOT measured (coupled follower field: +0.834)",
+     "blade": "N20 mean field",
+     "mesh": "N20"
+    },
+    {
+     "name": "U: ours follower - AeroDyn, minus F-ax",
+     "kind": "U",
+     "tier": "M",
+     "value": 0.7159405142590114,
+     "src": "logs/l5_twoway/t80/t80b.json:122 ; logs/l5_twoway/t68/README.md:49",
+     "note": "polars / Cm / UA_Mod 3 moment, tip-hub loss, BEMT vs CCBlade, Tp / Mp axis: NOT separated (T80b 9.3)",
+     "blade": "N20 mean field",
+     "mesh": "N20"
+    },
+    {
+     "name": "U-def: AeroDyn on OUR field - q0 (deformation seen by AeroDyn)",
+     "kind": "U",
+     "tier": "M",
+     "value": 0.260972664290795,
+     "src": "logs/l5_twoway/t80/t80b.json:3 ; logs/l5_twoway/t92/closing_table.json:214",
+     "note": "number is M (stored T80 twin minus stored q0), its split is tier D only; instruments differ (T80 ModCoupling 1 fixed geometry vs q0 coupled ladder): offset NOT measured; G-T80b failed as pre-set",
+     "blade": "N20 field; q0 style 0R",
+     "mesh": "N20"
+    }
+   ]
+  },
+  "D1-B": {
+   "g": -0.42212121419357107,
+   "g_replay": -0.4432165556786192,
+   "cls": "OPEN DEFECT (implementation)",
+   "det": {
+    "c": 0.4025,
+    "c_same": 0.0,
+    "share": -0.0,
+    "istar": 1.894751610716816,
+    "hidden": [
+     "I-dir: ours dead - ours follower (same field)",
+     "U: ours follower - AeroDyn, minus F-ax",
+     "U-def: AeroDyn on OUR field - q0 (deformation seen by AeroDyn)"
+    ],
+    "cancelling_F": false,
+    "remainder": -0.42212121419357107,
+    "cancelling_pairs": [
+     [
+      "I-dir: ours dead - ours follower (same field)",
+      "F-ax: nodal lever (linear-shell node positions lack the 2nd-order shortening)"
+     ],
+     [
+      "I-dir: ours dead - ours follower (same field)",
+      "U: ours follower - AeroDyn, minus F-ax"
+     ],
+     [
+      "I-dir: ours dead - ours follower (same field)",
+      "U-def: AeroDyn on OUR field - q0 (deformation seen by AeroDyn)"
+     ]
+    ]
+   },
+   "terms": [
+    {
+     "name": "I-hand: coupled run - replay of its own mean field",
+     "kind": "I",
+     "tier": "M",
+     "value": 0.021095341485048102,
+     "src": "logs/l5_twoway/t92/closing_table.json:206 ; logs/l5_twoway/t80/t80b.json:10",
+     "note": "run 11790528 against the T80b replay (24-azimuth mean field)",
+     "blade": "N20",
+     "mesh": "N20"
+    },
+    {
+     "name": "I-dir: ours dead - ours follower (same field)",
+     "kind": "I",
+     "tier": "M",
+     "value": -1.894751610716816,
+     "src": "logs/l5_twoway/t80/t80b.json:10",
+     "note": "T80b A1; load direction does not follow the deformed section",
+     "blade": "N20 mean field",
+     "mesh": "N20"
+    },
+    {
+     "name": "F-ax: nodal lever (linear-shell node positions lack the 2nd-order shortening)",
+     "kind": "F",
+     "tier": "M",
+     "value": 0.4025,
+     "src": "logs/l5_twoway/t68/README.md:49",
+     "note": "measured in dead mode on THIS field (L176 e); follower-mode value on this field NOT measured (coupled follower field: +0.834)",
+     "blade": "N20 mean field",
+     "mesh": "N20"
+    },
+    {
+     "name": "U: ours follower - AeroDyn, minus F-ax",
+     "kind": "U",
+     "tier": "M",
+     "value": 0.7159405142590114,
+     "src": "logs/l5_twoway/t80/t80b.json:122 ; logs/l5_twoway/t68/README.md:49",
+     "note": "polars / Cm / UA_Mod 3 moment, tip-hub loss, BEMT vs CCBlade, Tp / Mp axis: NOT separated (T80b 9.3)",
+     "blade": "N20 mean field",
+     "mesh": "N20"
+    },
+    {
+     "name": "U-def: AeroDyn on OUR field - q0 (deformation seen by AeroDyn)",
+     "kind": "U",
+     "tier": "M",
+     "value": 0.33309454077918543,
+     "src": "logs/l5_twoway/t80/t80b.json:3 ; logs/l5_twoway/t92/closing_table.json:213",
+     "note": "number is M (stored T80 twin minus stored q0), its split is tier D only; instruments differ (T80 ModCoupling 1 fixed geometry vs q0 coupled ladder): offset NOT measured; G-T80b failed as pre-set",
+     "blade": "N20 field; q0 style 0",
+     "mesh": "N20"
+    }
+   ]
+  },
+  "D1-C": {
+   "g": -0.3744771005506653,
+   "g_replay": -0.3955724420357134,
+   "cls": "OPEN DEFECT (implementation)",
+   "det": {
+    "c": 0.4025,
+    "c_same": 0.0,
+    "share": -0.0,
+    "istar": 1.894751610716816,
+    "hidden": [
+     "I-dir: ours dead - ours follower (same field)",
+     "U: ours follower - AeroDyn, minus F-ax",
+     "U-def: AeroDyn on OUR field - q0 (deformation seen by AeroDyn)"
+    ],
+    "cancelling_F": false,
+    "remainder": -0.3744771005506653,
+    "cancelling_pairs": [
+     [
+      "I-dir: ours dead - ours follower (same field)",
+      "F-ax: nodal lever (linear-shell node positions lack the 2nd-order shortening)"
+     ],
+     [
+      "I-dir: ours dead - ours follower (same field)",
+      "U: ours follower - AeroDyn, minus F-ax"
+     ],
+     [
+      "I-dir: ours dead - ours follower (same field)",
+      "U-def: AeroDyn on OUR field - q0 (deformation seen by AeroDyn)"
+     ]
+    ]
+   },
+   "terms": [
+    {
+     "name": "I-hand: coupled run - replay of its own mean field",
+     "kind": "I",
+     "tier": "M",
+     "value": 0.021095341485048102,
+     "src": "logs/l5_twoway/t92/closing_table.json:206 ; logs/l5_twoway/t80/t80b.json:10",
+     "note": "run 11790528 against the T80b replay (24-azimuth mean field)",
+     "blade": "N20",
+     "mesh": "N20"
+    },
+    {
+     "name": "I-dir: ours dead - ours follower (same field)",
+     "kind": "I",
+     "tier": "M",
+     "value": -1.894751610716816,
+     "src": "logs/l5_twoway/t80/t80b.json:10",
+     "note": "T80b A1; load direction does not follow the deformed section",
+     "blade": "N20 mean field",
+     "mesh": "N20"
+    },
+    {
+     "name": "F-ax: nodal lever (linear-shell node positions lack the 2nd-order shortening)",
+     "kind": "F",
+     "tier": "M",
+     "value": 0.4025,
+     "src": "logs/l5_twoway/t68/README.md:49",
+     "note": "measured in dead mode on THIS field (L176 e); follower-mode value on this field NOT measured (coupled follower field: +0.834)",
+     "blade": "N20 mean field",
+     "mesh": "N20"
+    },
+    {
+     "name": "U: ours follower - AeroDyn, minus F-ax",
+     "kind": "U",
+     "tier": "M",
+     "value": 0.7159405142590114,
+     "src": "logs/l5_twoway/t80/t80b.json:122 ; logs/l5_twoway/t68/README.md:49",
+     "note": "polars / Cm / UA_Mod 3 moment, tip-hub loss, BEMT vs CCBlade, Tp / Mp axis: NOT separated (T80b 9.3)",
+     "blade": "N20 mean field",
+     "mesh": "N20"
+    },
+    {
+     "name": "U-def: AeroDyn on OUR field - q0 (deformation seen by AeroDyn)",
+     "kind": "U",
+     "tier": "M",
+     "value": 0.3807386544220912,
+     "src": "logs/l5_twoway/t80/t80b.json:3 ; logs/l5_twoway/t92/closing_table.json:212",
+     "note": "number is M (stored T80 twin minus stored q0), its split is tier D only; instruments differ (T80 ModCoupling 1 fixed geometry vs q0 coupled ladder): offset NOT measured; G-T80b failed as pre-set",
+     "blade": "N20 field; q0 style 2",
+     "mesh": "N20"
+    }
+   ]
+  },
+  "D3-A": {
+   "g": 1.2692857547464538,
+   "g_replay": 1.277435493359583,
+   "cls": "NOT DECIDABLE FROM STORED DATA",
+   "det": {
+    "c": -0.057890615559752945,
+    "c_same": 0.0,
+    "share": 0.0,
+    "istar": 0.0,
+    "hidden": [
+     "I-dir: ours dead - ours follower (same field)",
+     "U-def: AeroDyn on OUR field - q0 (deformation seen by AeroDyn)"
+    ],
+    "cancelling_F": false,
+    "remainder": 1.2692857547464538,
+    "cancelling_pairs": [
+     [
+      "I-dir: ours dead - ours follower (same field)",
+      "U-def: AeroDyn on OUR field - q0 (deformation seen by AeroDyn)"
+     ]
+    ]
+   },
+   "terms": [
+    {
+     "name": "I-hand: coupled run - replay of its own mean field",
+     "kind": "I",
+     "tier": "M",
+     "value": -0.008149738613129287,
+     "src": "logs/l5_twoway/t92/closing_table.json:470 ; logs/l5_twoway/t80/t80b.json:10",
+     "note": "run 11790528 against the T80b replay (24-azimuth mean field)",
+     "blade": "N20",
+     "mesh": "N20"
+    },
+    {
+     "name": "I-dir: ours dead - ours follower (same field)",
+     "kind": "I",
+     "tier": "M",
+     "value": -0.47992909202270084,
+     "src": "logs/l5_twoway/t80/t80b.json:10",
+     "note": "T80b A1; load direction does not follow the deformed section",
+     "blade": "N20 mean field",
+     "mesh": "N20"
+    },
+    {
+     "name": "F-aero: ours follower - AeroDyn (thrust has no lever, no moment)",
+     "kind": "F",
+     "tier": "M",
+     "value": -0.057890615559752945,
+     "src": "logs/l5_twoway/t80/t80b.json:124",
+     "note": "BEM vs BEMT / UA on identical geometry with the direction following; below eps",
+     "blade": "N20 mean field",
+     "mesh": "N20"
+    },
+    {
+     "name": "U-def: AeroDyn on OUR field - q0 (deformation seen by AeroDyn)",
+     "kind": "U",
+     "tier": "M",
+     "value": 1.8152552009420369,
+     "src": "logs/l5_twoway/t80/t80b.json:3 ; logs/l5_twoway/t92/closing_table.json:478",
+     "note": "number is M (stored T80 twin minus stored q0), its split is tier D only; instruments differ (T80 ModCoupling 1 fixed geometry vs q0 coupled ladder): offset NOT measured; G-T80b failed as pre-set",
+     "blade": "N20 field; q0 style 0R",
+     "mesh": "N20"
+    }
+   ]
+  },
+  "D3-B": {
+   "g": 1.2001587753601566,
+   "g_replay": 1.2083085139732859,
+   "cls": "NOT DECIDABLE FROM STORED DATA",
+   "det": {
+    "c": -0.057890615559752945,
+    "c_same": 0.0,
+    "share": 0.0,
+    "istar": 0.0,
+    "hidden": [
+     "I-dir: ours dead - ours follower (same field)",
+     "U-def: AeroDyn on OUR field - q0 (deformation seen by AeroDyn)"
+    ],
+    "cancelling_F": false,
+    "remainder": 1.2001587753601566,
+    "cancelling_pairs": [
+     [
+      "I-dir: ours dead - ours follower (same field)",
+      "U-def: AeroDyn on OUR field - q0 (deformation seen by AeroDyn)"
+     ]
+    ]
+   },
+   "terms": [
+    {
+     "name": "I-hand: coupled run - replay of its own mean field",
+     "kind": "I",
+     "tier": "M",
+     "value": -0.008149738613129287,
+     "src": "logs/l5_twoway/t92/closing_table.json:470 ; logs/l5_twoway/t80/t80b.json:10",
+     "note": "run 11790528 against the T80b replay (24-azimuth mean field)",
+     "blade": "N20",
+     "mesh": "N20"
+    },
+    {
+     "name": "I-dir: ours dead - ours follower (same field)",
+     "kind": "I",
+     "tier": "M",
+     "value": -0.47992909202270084,
+     "src": "logs/l5_twoway/t80/t80b.json:10",
+     "note": "T80b A1; load direction does not follow the deformed section",
+     "blade": "N20 mean field",
+     "mesh": "N20"
+    },
+    {
+     "name": "F-aero: ours follower - AeroDyn (thrust has no lever, no moment)",
+     "kind": "F",
+     "tier": "M",
+     "value": -0.057890615559752945,
+     "src": "logs/l5_twoway/t80/t80b.json:124",
+     "note": "BEM vs BEMT / UA on identical geometry with the direction following; below eps",
+     "blade": "N20 mean field",
+     "mesh": "N20"
+    },
+    {
+     "name": "U-def: AeroDyn on OUR field - q0 (deformation seen by AeroDyn)",
+     "kind": "U",
+     "tier": "M",
+     "value": 1.7461282215557397,
+     "src": "logs/l5_twoway/t80/t80b.json:3 ; logs/l5_twoway/t92/closing_table.json:477",
+     "note": "number is M (stored T80 twin minus stored q0), its split is tier D only; instruments differ (T80 ModCoupling 1 fixed geometry vs q0 coupled ladder): offset NOT measured; G-T80b failed as pre-set",
+     "blade": "N20 field; q0 style 0",
+     "mesh": "N20"
+    }
+   ]
+  },
+  "D3-C": {
+   "g": 1.0120317213785892,
+   "g_replay": 1.0201814599917185,
+   "cls": "NOT DECIDABLE FROM STORED DATA",
+   "det": {
+    "c": -0.057890615559752945,
+    "c_same": 0.0,
+    "share": 0.0,
+    "istar": 0.0,
+    "hidden": [
+     "I-dir: ours dead - ours follower (same field)",
+     "U-def: AeroDyn on OUR field - q0 (deformation seen by AeroDyn)"
+    ],
+    "cancelling_F": false,
+    "remainder": 1.0120317213785892,
+    "cancelling_pairs": [
+     [
+      "I-dir: ours dead - ours follower (same field)",
+      "U-def: AeroDyn on OUR field - q0 (deformation seen by AeroDyn)"
+     ]
+    ]
+   },
+   "terms": [
+    {
+     "name": "I-hand: coupled run - replay of its own mean field",
+     "kind": "I",
+     "tier": "M",
+     "value": -0.008149738613129287,
+     "src": "logs/l5_twoway/t92/closing_table.json:470 ; logs/l5_twoway/t80/t80b.json:10",
+     "note": "run 11790528 against the T80b replay (24-azimuth mean field)",
+     "blade": "N20",
+     "mesh": "N20"
+    },
+    {
+     "name": "I-dir: ours dead - ours follower (same field)",
+     "kind": "I",
+     "tier": "M",
+     "value": -0.47992909202270084,
+     "src": "logs/l5_twoway/t80/t80b.json:10",
+     "note": "T80b A1; load direction does not follow the deformed section",
+     "blade": "N20 mean field",
+     "mesh": "N20"
+    },
+    {
+     "name": "F-aero: ours follower - AeroDyn (thrust has no lever, no moment)",
+     "kind": "F",
+     "tier": "M",
+     "value": -0.057890615559752945,
+     "src": "logs/l5_twoway/t80/t80b.json:124",
+     "note": "BEM vs BEMT / UA on identical geometry with the direction following; below eps",
+     "blade": "N20 mean field",
+     "mesh": "N20"
+    },
+    {
+     "name": "U-def: AeroDyn on OUR field - q0 (deformation seen by AeroDyn)",
+     "kind": "U",
+     "tier": "M",
+     "value": 1.5580011675741723,
+     "src": "logs/l5_twoway/t80/t80b.json:3 ; logs/l5_twoway/t92/closing_table.json:476",
+     "note": "number is M (stored T80 twin minus stored q0), its split is tier D only; instruments differ (T80 ModCoupling 1 fixed geometry vs q0 coupled ladder): offset NOT measured; G-T80b failed as pre-set",
+     "blade": "N20 field; q0 style 2",
+     "mesh": "N20"
+    }
+   ]
+  }
+ },
+ "S": {
+  "F1": {
+   "D1": -0.5080160820352145,
+   "D3": -0.2707340905942563
+  },
+  "E1": {
+   "D1": 0.8782005814831395,
+   "D3": 0.16402080103268374
+  },
+  "W1": {
+   "D1": 0.4548753261881395,
+   "D3": 1.6357517140161475
+  },
+  "W2": {
+   "D1": 0.6286130305042591,
+   "D3": 2.2336750584431235
+  },
+  "W3": {
+   "D1": 1.011334802685653,
+   "D3": 1.1752414176886217
+  },
+  "AX": {
+   "D1": 0.26643170178858405,
+   "D3": 0.0
+  }
+ },
+ "chain": {
+  "A": [
+   {
+    "row": "F1",
+    "term": "lin",
+    "kind": "U",
+    "t": 0.20880098464206398,
+    "D1": -0.10607425814295635,
+    "D3": -0.05652954469225447
+   },
+   {
+    "row": "F1",
+    "term": "nl",
+    "kind": "F",
+    "t": 0.24649396000000223,
+    "D1": -0.125222895804546,
+    "D3": -0.06673431809757759
+   },
+   {
+    "row": "F1",
+    "term": "clo",
+    "kind": "U",
+    "t": 0.056589144695353255,
+    "D1": -0.028748195573857206,
+    "D3": -0.015320610626603247
+   },
+   {
+    "row": "E1",
+    "term": "lin",
+    "kind": "U",
+    "t": -0.060589424136823666,
+    "D1": -0.05320966750868711,
+    "D3": -0.00993792588103084
+   },
+   {
+    "row": "E1",
+    "term": "nl",
+    "kind": "F",
+    "t": 0.046816518200000434,
+    "D1": 0.041114293506256366,
+    "D3": 0.007678882816725289
+   },
+   {
+    "row": "E1",
+    "term": "clo",
+    "kind": "U",
+    "t": 0.022610060981336222,
+    "D1": 0.019856168701178713,
+    "D3": 0.0037085203135565946
+   },
+   {
+    "row": "W1",
+    "term": "read",
+    "kind": "I",
+    "t": 0.09350565460162164,
+    "D1": 0.042533415137348145,
+    "D3": 0.15295203478480446
+   },
+   {
+    "row": "W1",
+    "term": "lin",
+    "kind": "U",
+    "t": 0.26705180624025787,
+    "D1": 0.12147527747266912,
+    "D3": 0.4368304497886099
+   },
+   {
+    "row": "W1",
+    "term": "nl",
+    "kind": "F",
+    "t": 0.20915984253351172,
+    "D1": 0.09514165159789104,
+    "D3": 0.3421335709275393
+   },
+   {
+    "row": "W1",
+    "term": "clo",
+    "kind": "U",
+    "t": 0.006663040380674667,
+    "D1": 0.0030308526665641343,
+    "D3": 0.010899079723247392
+   },
+   {
+    "row": "W2",
+    "term": "read",
+    "kind": "I",
+    "t": -0.2989772017167742,
+    "D1": -0.18794096482286463,
+    "D3": -0.6678179185178772
+   },
+   {
+    "row": "W2",
+    "term": "lin",
+    "kind": "U",
+    "t": 0.3312734444861327,
+    "D1": 0.20824280386401234,
+    "D3": 0.7399572304732174
+   },
+   {
+    "row": "W2",
+    "term": "nl",
+    "kind": "F",
+    "t": 0.3582070437158178,
+    "D1": 0.22517361529817184,
+    "D3": 0.8001181393066679
+   },
+   {
+    "row": "W2",
+    "term": "clo",
+    "kind": "U",
+    "t": -0.02420952433812973,
+    "D1": -0.015218422461258346,
+    "D3": -0.054076210690852146
+   },
+   {
+    "row": "W3",
+    "term": "read",
+    "kind": "I",
+    "t": -0.9941908351606674,
+    "D1": -1.0054597921090982,
+    "D3": -1.1684142465672576
+   },
+   {
+    "row": "W3",
+    "term": "lin",
+    "kind": "U",
+    "t": 0.24737051164601098,
+    "D1": 0.25017440758576753,
+    "D3": 0.29072007080121764
+   },
+   {
+    "row": "W3",
+    "term": "nl",
+    "kind": "F",
+    "t": 0.42721926912014396,
+    "D1": 0.4320617152391297,
+    "D3": 0.5020857795046548
+   },
+   {
+    "row": "W3",
+    "term": "clo",
+    "kind": "U",
+    "t": -0.15295593661547224,
+    "D1": -0.15468966197660786,
+    "D3": -0.17976015179185856
+   },
+   {
+    "row": "axial",
+    "term": "nl (tip, BD lin - BD nl)",
+    "kind": "F",
+    "t": 1.0964423447000002,
+    "D1": 0.2921269998114863,
+    "D3": 0.0
+   }
+  ],
+  "B": [
+   {
+    "row": "F1",
+    "term": "lin",
+    "kind": "U",
+    "t": -0.33457761535794006,
+    "D1": 0.16997080929082573,
+    "D3": 0.09058156642712678
+   },
+   {
+    "row": "F1",
+    "term": "nl",
+    "kind": "F",
+    "t": 0.28027756000000537,
+    "D1": -0.1423855079135925,
+    "D3": -0.07588069032057855
+   },
+   {
+    "row": "F1",
+    "term": "clo",
+    "kind": "U",
+    "t": 0.022853333153983968,
+    "D1": -0.011609860770332407,
+    "D3": -0.006187176368491416
+   },
+   {
+    "row": "E1",
+    "term": "lin",
+    "kind": "U",
+    "t": -0.016215584036822772,
+    "D1": -0.014240535330226473,
+    "D3": -0.0026596930829324707
+   },
+   {
+    "row": "E1",
+    "term": "nl",
+    "kind": "F",
+    "t": 0.04323310809999947,
+    "D1": 0.03796734067274297,
+    "D3": 0.007091129021694521
+   },
+   {
+    "row": "E1",
+    "term": "clo",
+    "kind": "U",
+    "t": 0.023563972213191064,
+    "D1": 0.020693894099676934,
+    "D3": 0.0038649815979195
+   },
+   {
+    "row": "W1",
+    "term": "read",
+    "kind": "I",
+    "t": 0.09350565460162164,
+    "D1": 0.042533415137348145,
+    "D3": 0.15295203478480446
+   },
+   {
+    "row": "W1",
+    "term": "lin",
+    "kind": "U",
+    "t": 0.21273073854648322,
+    "D1": 0.09676596408657537,
+    "D3": 0.3479746702013309
+   },
+   {
+    "row": "W1",
+    "term": "nl",
+    "kind": "F",
+    "t": 0.23014810656583995,
+    "D1": 0.10468869504571914,
+    "D3": 0.37646515979264367
+   },
+   {
+    "row": "W1",
+    "term": "clo",
+    "kind": "U",
+    "t": 0.008499725721783591,
+    "D1": 0.00386631551020603,
+    "D3": 0.013903440918074645
+   },
+   {
+    "row": "W2",
+    "term": "read",
+    "kind": "I",
+    "t": -0.2989772017167742,
+    "D1": -0.18794096482286463,
+    "D3": -0.6678179185178772
+   },
+   {
+    "row": "W2",
+    "term": "lin",
+    "kind": "U",
+    "t": 0.2658296891756251,
+    "D1": 0.16710400651069493,
+    "D3": 0.5937771465052818
+   },
+   {
+    "row": "W2",
+    "term": "nl",
+    "kind": "F",
+    "t": 0.3818085292252231,
+    "D1": 0.2400098166286415,
+    "D3": 0.8528361888312334
+   },
+   {
+    "row": "W2",
+    "term": "clo",
+    "kind": "U",
+    "t": -0.02076970906643938,
+    "D1": -0.013056109758946244,
+    "D3": -0.04639278111282565
+   },
+   {
+    "row": "W3",
+    "term": "read",
+    "kind": "I",
+    "t": -0.9941908351606674,
+    "D1": -1.0054597921090982,
+    "D3": -1.1684142465672576
+   },
+   {
+    "row": "W3",
+    "term": "lin",
+    "kind": "U",
+    "t": 0.17824676607321566,
+    "D1": 0.1802671579960113,
+    "D3": 0.20948298205829807
+   },
+   {
+    "row": "W3",
+    "term": "nl",
+    "kind": "F",
+    "t": 0.4364581368229974,
+    "D1": 0.4414053036844338,
+    "D3": 0.5129436794815938
+   },
+   {
+    "row": "W3",
+    "term": "clo",
+    "kind": "U",
+    "t": -0.14958625602930864,
+    "D1": -0.15128178672588644,
+    "D3": -0.17579996360261782
+   }
+  ]
+ },
+ "O2": {
+  "D1": {
+   "structure": 0.7032514241625982,
+   "aero_resp": -1.0988238661983338,
+   "gap": -0.3955724420357356,
+   "follow_aero_resp": 1.0094624044175324,
+   "follow_structure": 0.48971676426364796,
+   "ad_def_O1": 0.3807386544220912,
+   "interaction_dead": 0.3225127697405292,
+   "interaction_follow": 0.10897810984147904
+  },
+  "D3": {
+   "structure": 0.9259079832506742,
+   "aero_resp": 0.09427347674103359,
+   "gap": 1.0201814599917078,
+   "follow_aero_resp": 0.5032893997310648,
+   "follow_structure": 0.9968211522833226,
+   "ad_def_O1": 1.5580011675741723,
+   "interaction_dead": -0.6320931843234874,
+   "interaction_follow": -0.5611800152908177
+  }
+ },
+ "O2_class": {
+  "D1": {
+   "cls": "OPEN DEFECT (implementation)",
+   "g": -0.3744771005506653,
+   "terms": [
+    {
+     "name": "I-hand: coupled run - replay of its own mean field",
+     "kind": "I",
+     "tier": "M",
+     "value": 0.021095341485070307,
+     "src": "logs/l5_twoway/t68/README.md:213 ; logs/l5_twoway/t68/README.md:220",
+     "note": "",
+     "blade": "style-2 field",
+     "mesh": "N20"
+    },
+    {
+     "name": "U-struct: ours at our field - ours at OpenFAST's field (V0 - V5)",
+     "kind": "U",
+     "tier": "M",
+     "value": 0.7032514241625982,
+     "src": "logs/l5_twoway/t68/README.md:213 ; logs/l5_twoway/t68/README.md:220",
+     "note": "undivided here too (T73 splits it by channel, section 3)",
+     "blade": "style-2 carrier_fo",
+     "mesh": "N20"
+    },
+    {
+     "name": "I-dir (O2): ours dead - ours follower, both at OpenFAST's field",
+     "kind": "I",
+     "tier": "M",
+     "value": -2.1082862706158663,
+     "src": "logs/l5_twoway/t68/README.md:213 ; logs/l5_twoway/t68/README.md:220",
+     "note": "",
+     "blade": "style-2 carrier_fo",
+     "mesh": "N20"
+    },
+    {
+     "name": "U (O2): ours follower at OpenFAST's field - q0 (no lever: OpenFAST's axial profile is fed)",
+     "kind": "U",
+     "tier": "M",
+     "value": 1.0094624044175324,
+     "src": "logs/l5_twoway/t68/README.md:213 ; logs/l5_twoway/t68/README.md:220",
+     "note": "",
+     "blade": "style-2 carrier_fo",
+     "mesh": "N20"
+    }
+   ]
+  },
+  "D3": {
+   "cls": "PARTLY",
+   "g": 1.0120317213785892,
+   "terms": [
+    {
+     "name": "I-hand: coupled run - replay of its own mean field",
+     "kind": "I",
+     "tier": "M",
+     "value": -0.008149738613118629,
+     "src": "logs/l5_twoway/t68/README.md:213 ; logs/l5_twoway/t68/README.md:220",
+     "note": "",
+     "blade": "style-2 field",
+     "mesh": "N20"
+    },
+    {
+     "name": "U-struct: ours at our field - ours at OpenFAST's field (V0 - V5)",
+     "kind": "U",
+     "tier": "M",
+     "value": 0.9259079832506742,
+     "src": "logs/l5_twoway/t68/README.md:213 ; logs/l5_twoway/t68/README.md:220",
+     "note": "undivided here too (T73 splits it by channel, section 3)",
+     "blade": "style-2 carrier_fo",
+     "mesh": "N20"
+    },
+    {
+     "name": "I-dir (O2): ours dead - ours follower, both at OpenFAST's field",
+     "kind": "I",
+     "tier": "M",
+     "value": -0.4090159229900312,
+     "src": "logs/l5_twoway/t68/README.md:213 ; logs/l5_twoway/t68/README.md:220",
+     "note": "",
+     "blade": "style-2 carrier_fo",
+     "mesh": "N20"
+    },
+    {
+     "name": "F-aero (O2): ours follower at OpenFAST's field - q0",
+     "kind": "F",
+     "tier": "M",
+     "value": 0.5032893997310648,
+     "src": "logs/l5_twoway/t68/README.md:213 ; logs/l5_twoway/t68/README.md:220",
+     "note": "",
+     "blade": "style-2 carrier_fo",
+     "mesh": "N20"
+    }
+   ]
+  }
+ },
+ "effects": {
+  "W1": {
+   "band": "0.5 - 0.7 R",
+   "D1": -0.23355924015050444,
+   "D2": -0.23355924015050444,
+   "D3": -0.8398893178094262,
+   "dP": -0.24420000942336761,
+   "dQ": -0.24420000942337872,
+   "dT": -0.9453028250618334
+  },
+  "W2": {
+   "band": "0.7 - 0.875 R",
+   "D1": -0.1388519406698041,
+   "D2": -0.13885194066979256,
+   "D3": -0.4933879853584493,
+   "dP": -0.14517792230428483,
+   "dQ": -0.14517792230428483,
+   "dT": -0.5553125233541012
+  },
+  "W3": {
+   "band": "0.875 R - tip",
+   "D1": 0.6592689625840142,
+   "D2": 0.6592689625840142,
+   "D3": 0.7661164118626402,
+   "dP": 0.6893047210284164,
+   "dQ": 0.6893047210283942,
+   "dT": 0.8622707696162246
+  },
+  "F1": {
+   "band": "whole span",
+   "D1": -0.4468992609331872,
+   "D2": -0.44689926093317567,
+   "D3": -0.23816345441521847,
+   "dP": -0.46725962826756895,
+   "dQ": -0.46725962826756895,
+   "dT": -0.26805506572269433
+  },
+  "E1": {
+   "band": "whole span",
+   "D1": -0.11832609823165807,
+   "D2": -0.11832609823165807,
+   "D3": -0.022099668144436535,
+   "dP": -0.12371693915677051,
+   "dQ": -0.12371693915677051,
+   "dT": -0.024873371153655288
+  }
+ },
+ "follow": [
+  {
+   "id": "P1",
+   "prod": 15.234837947103273,
+   "follow": 15.2498961209068,
+   "box": 15.417445806045338,
+   "both": 15.437706221662467,
+   "q0A": 15.273785761953112,
+   "g_prod": -0.038947814849839446,
+   "g_follow": -0.023889641046311638,
+   "g_box": 0.14366004409222555,
+   "g_both": 0.1639204597093542,
+   "shift": 0.015058173803527808
+  },
+  {
+   "id": "P2",
+   "prod": 19.243648879093197,
+   "follow": 19.262669622166246,
+   "box": 19.474307052896727,
+   "both": 19.49989855163728,
+   "q0A": 19.292846081203397,
+   "g_prod": -0.04919720211020007,
+   "g_follow": -0.030176459037150494,
+   "g_box": 0.18146097169332975,
+   "g_both": 0.20705247043388297,
+   "shift": 0.019020743073049573
+  },
+  {
+   "id": "P3",
+   "prod": 2.223212955919396,
+   "follow": 2.2226402795969773,
+   "box": 2.2742014811083124,
+   "both": 2.273123732997481,
+   "q0A": 2.175033289396002,
+   "g_prod": 0.048179666523394005,
+   "g_follow": 0.047606990200975474,
+   "g_box": 0.09916819171231062,
+   "g_both": 0.09809044360147912,
+   "shift": -0.0005726763224185305
+  },
+  {
+   "id": "D1",
+   "prod": -4.3363038650054495,
+   "follow": -2.4034474771704692,
+   "box": -3.2147858548583046,
+   "both": -1.0117789751263833,
+   "q0A": -3.842060774323488,
+   "g_prod": -0.4942430906819615,
+   "g_follow": 1.4386132971530188,
+   "g_box": 0.6272749194651834,
+   "g_both": 2.8302817991971048,
+   "shift": 1.9328563878349803
+  },
+  {
+   "id": "D2",
+   "prod": -4.33553850984319,
+   "follow": -2.4023377330592552,
+   "box": -3.213838269549562,
+   "both": -1.0108064386181468,
+   "q0A": -3.842058923278122,
+   "g_prod": -0.4934795865650674,
+   "g_follow": 1.439721190218867,
+   "g_box": 0.62822065372856,
+   "g_both": 2.8312524846599754,
+   "shift": 1.9332007767839343
+  },
+  {
+   "id": "D3",
+   "prod": -11.159444800648023,
+   "follow": -10.703025752804345,
+   "box": -9.05846395421646,
+   "both": -8.673086226656407,
+   "q0A": -12.428730555394477,
+   "g_prod": 1.2692857547464538,
+   "g_follow": 1.7257048025901316,
+   "g_box": 3.3702666011780167,
+   "g_both": 3.75564432873807,
+   "shift": 0.4564190478436778
+  },
+  {
+   "id": "F1",
+   "prod": 14.119510077310043,
+   "follow": 13.826214260638642,
+   "box": 14.835278411904726,
+   "both": 14.472961399772904,
+   "q0A": 13.607561055304647,
+   "g_prod": 0.5119490220053962,
+   "g_follow": 0.2186532053339949,
+   "g_box": 1.2277173566000794,
+   "g_both": 0.8654003444682576,
+   "shift": -0.29329581667140125
+  },
+  {
+   "id": "E1",
+   "prod": -1.425481806904047,
+   "follow": -1.4363033395227593,
+   "box": -1.4712337591764075,
+   "both": -1.482065581449833,
+   "q0A": -1.4343001809813363,
+   "g_prod": 0.00881837407728936,
+   "g_follow": -0.002003158541423078,
+   "g_box": -0.03693357819507126,
+   "g_both": -0.047765400468496644,
+   "shift": -0.010821532618712437
+  },
+  {
+   "id": "W1",
+   "prod": -0.39463493589897697,
+   "follow": -0.40969212529319,
+   "box": -0.4436594337808284,
+   "both": -0.4597069288469846,
+   "q0A": -0.9710152796550429,
+   "g_prod": 0.576380343756066,
+   "g_follow": 0.5613231543618529,
+   "g_box": 0.5273558458742145,
+   "g_both": 0.5113083508080583,
+   "shift": -0.015057189394213022
+  },
+  {
+   "id": "W2",
+   "prod": -2.1862562011772346,
+   "follow": -2.2104216940458614,
+   "box": -1.8128757325900107,
+   "both": -1.8423011289231965,
+   "q0A": -2.552549963324281,
+   "g_prod": 0.36629376214704656,
+   "g_follow": 0.34212826927841977,
+   "g_box": 0.7396742307342705,
+   "g_both": 0.7102488344010847,
+   "shift": -0.024165492868626792
+  },
+  {
+   "id": "W3",
+   "prod": -4.322485138337675,
+   "follow": -4.332670090671979,
+   "box": -3.2642954327822,
+   "both": -3.3039446934558567,
+   "q0A": -3.8499281473276903,
+   "g_prod": -0.4725569910099847,
+   "g_follow": -0.4827419433442883,
+   "g_box": 0.5856327145454903,
+   "g_both": 0.5459834538718336,
+   "shift": -0.01018495233430361
+  },
+  {
+   "id": "R1",
+   "prod": 15.830721,
+   "follow": 15.830721,
+   "box": 15.830721,
+   "both": 15.830721,
+   "q0A": 15.884170437835659,
+   "g_prod": -0.05344943783565803,
+   "g_follow": -0.05344943783565803,
+   "g_box": -0.05344943783565803,
+   "g_both": -0.05344943783565803,
+   "shift": 0.0
+  },
+  {
+   "id": "R2",
+   "prod": 19.99632936395772,
+   "follow": 19.99632936395772,
+   "box": 19.99632936395772,
+   "both": 19.99632936395772,
+   "q0A": 20.063843663080124,
+   "g_prod": -0.06751429912240425,
+   "g_follow": -0.06751429912240425,
+   "g_box": -0.06751429912240425,
+   "g_both": -0.06751429912240425,
+   "shift": 0.0
+  },
+  {
+   "id": "R3",
+   "prod": 2.488962,
+   "follow": 2.488962,
+   "box": 2.488962,
+   "both": 2.488962,
+   "q0A": 2.483731376967736,
+   "g_prod": 0.00523062303226407,
+   "g_follow": 0.00523062303226407,
+   "g_box": 0.00523062303226407,
+   "g_both": 0.00523062303226407,
+   "shift": 0.0
+  }
+ ],
+ "chain_sums": {
+  "F_D1": 0.9603953796483893,
+  "F_D3": 1.5852820544580097,
+  "I_D1": -1.1508673417946147,
+  "I_D3": -1.6832801303003304,
+  "U_D1": 0.24483930462682496,
+  "U_D3": 1.1664909074172496
+ },
+ "ax_tip_nl_0R": 1.0964423447000002,
+ "v5": {
+  "D1": 0.7032514241625982,
+  "D3": 0.9259079832506742
+ },
+ "contrib_style2": {
+  "D1": 0.6791075000613489,
+  "D3": 0.8274240138648903
+ }
+}

@@ -1,0 +1,20 @@
+---
+
+# L5 T93 TERMS (2026-12-22): the open rows split into method terms against the style-0R reference
+
+Above this line: the pre-set RULE, byte for byte (`RULE.md`, sha256 in `rule.sha256`, written 2026-12-22T12:59:35Z before any row was filled; `t93_terms.py` checks the hash on every run). Below: the generated tables (`t93_terms.py` / `t93_tables.py`, one-off arithmetic on stored json and md, seconds on the login node, test-first not applicable, identities of RULE section 8 stop the run) and my reading. Nothing was run, submitted, rebuilt or edited outside `logs/l5_twoway/t93/`. Specs covered: **S5** (D rows by attribution at 0.2 pp, every red with cause and torque / power / thrust sensitivity), **S12** (is the difference the numerical method or our implementation), **S13** (no 5 % band on the flexible-minus-rigid deltas: classes by terms, not by percentage), **S14** only for the OpenFAST comparison (the same principle: a difference counts as a method limit only if a measured method term carries it); the Zhou rows Z5-Z9 are NOT covered (T94).
+
+Mesh statement (AGENTS rule 9): every shell number is the N20 field t64 of run 11790528, the N30 run 11791945 only where its value is stored (row values, gaps, reads); every BeamDyn number is BeamDyn standalone on the N20 field's loads on the blade table named in the column (one SONATA build per station, mesh 400); T82 floors were measured on the style-2 blade; nothing is mesh-converged. Flags carried from T92 into every 0R number: the OpenFAST-level control CO was NOT met as pre-set (window diagnostics 1.07e-2 against 1e-4; the nine row values within 2.9e-6, post hoc), the K matrix of station 0.50 was symmetrised by the parent's ruling, and 0.50 is the station whose SONATA mesh is not converged (`logs/l5_twoway/t92/RESULT.md` sections 3 and 8). Not independently reviewed.
+
+## 0. Result in brief
+
+| row | class, column A (q0 style 0R) | column B (style 0) | what carries / what points | tier-M formulation share of the gap |
+|---|---|---|---|---|
+| D1 = D2 (g -0.494 pp) | **OPEN DEFECT (implementation)** | same | the applied load does not follow the deformed section: -1.895 pp, 3.8 x the gap, against +0.402 (nodal lever, formulation, dead mode only), +0.716 (follower-minus-AeroDyn remainder, not separated), +0.261 (deformation seen by AeroDyn); with the direction following, the row gap against 0R is +1.38 pp (replay of the mean field) / +1.44 pp (coupled follower run), on the other side | 0 (the only tier-M F term, +0.402, has the opposite sign) |
+| D3 (g +1.269 pp) | **NOT DECIDABLE FROM STORED DATA** (ORDER-DEPENDENT: PARTLY under order O2, style 2) | same | the aero side is closed to 0.058 pp once the direction follows; the whole gap sits in the deformation seen by AeroDyn (+1.815 pp), whose split (read, nonlinearity, linear section) exists only as our-chain derivations (tier D) and our chain's gain differs from AeroDyn's by 1.68 x | 0 (F-aero -0.058) |
+| W1 (g +0.576 deg) | **PARTLY** | PARTLY | geometric nonlinearity +0.209 deg (36 %); unattributed linear section term +0.267 (46 %), read +0.094 (16 %) | 0.36 |
+| W2 (g +0.366 deg) | **PARTLY** (mesh-open row) | PARTLY | nonlinearity +0.358 (98 % gross) but a cancelling pair of unattributed terms: read -0.299 against linear +0.331, the read member moves 0.128 deg between N20 and N30 | 0.98 |
+| W3 (g -0.473 deg) | **OPEN DEFECT (implementation)** | OPEN DEFECT | the production ring read of the trailing-edge panel: -0.994 deg = 2.1 x the gap, against nonlinearity +0.427 of the opposite sign | 0 |
+
+No row is FORMULATION LIMIT. The classes do not change between style 0R and style 0 (and D1 / D2 / D3 do not change with style 2). Two things do depend on the table: the size of the "deformation seen by AeroDyn" (D1 +0.381 -> +0.333 -> +0.261 pp, style 2 -> 0 -> 0R; D3 +1.558 -> +1.746 -> +1.815) and, in the beside rows where the read term is removed, the class of the W3 box_skin-read row (PARTLY on 0R, FORMULATION LIMIT on style 0, by a margin of 0.04 deg between a 0.247 deg term and eps 0.208 deg).
+
