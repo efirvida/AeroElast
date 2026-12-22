@@ -1,0 +1,84 @@
+slurmstepd: error: Unable to create TMPDIR [/tmp/gpWHeQAx/ga6FBm67]: No such file or directory
+slurmstepd: error: Setting TMPDIR to /tmp
+README.md: OK
+README_addendum1.md: OK
+job 11796346 T102 BeamDyn start 2026-12-22T16:50:51-03:00; tree 5ef6ce2e (+ uncommitted tools); 0R a965e7a95777397f t5f 34cb256b14b78a96 t64 68a9ba7e51dddeb5; bd tool cd0aa415c439ed1d
+[states_rot_t5f] [     0s] strips 236, groups sum error 2.91e-11
+[states_rot_t5f] WARNING: There is at least non-excluded one OpenFabrics device found,
+[states_rot_t5f] [     8s] BD full: base 0.6R -0.2074 inc -0.5403
+[states_rot_t5f] [     9s] BD no_twist_coupling: base 0.6R -0.1643 inc -0.1526
+[states_rot_t5f] [    11s] BD no_shear_twist: base 0.6R -0.1643 inc -0.1526
+[states_rot_t5f] [    12s] BD no_ext_bend: base 0.6R -0.2058 inc -0.5105
+[states_rot_t5f] [    13s] BD diag_only: base 0.6R -0.1632 inc -0.1411
+[states_rot_t5f] [    14s] BD no_mass_offsets: base 0.6R -0.0393 inc -0.7219
+[states_rot_t5f] [    14s] BD group torque: inc 0.6R -0.2989
+[states_rot_t5f] [    16s] BD group bend: inc 0.6R +0.2300
+[states_rot_t5f] [    16s] BD group shear: inc 0.6R -0.4760
+[states_rot_t5f] [    21s] saved after bd
+[states_rot_t5f] [    21s] saved after bd-only
+[states_rot_t5f] rc 0
+[states_static_t64] [     0s] strips 236, groups sum error 2.86e-11
+[states_static_t64] WARNING: There was an error initializing an OpenFabrics device.
+[states_static_t64] [     8s] BD full: base 0.6R +0.0000 inc -0.7153
+[states_static_t64] [     9s] BD no_twist_coupling: base 0.6R +0.0000 inc -0.2929
+[states_static_t64] [    10s] BD no_shear_twist: base 0.6R +0.0000 inc -0.2929
+[states_static_t64] [    11s] BD no_ext_bend: base 0.6R +0.0000 inc -0.7144
+[states_static_t64] [    12s] BD diag_only: base 0.6R +0.0000 inc -0.2927
+[states_static_t64] [    13s] BD no_mass_offsets: base 0.6R +0.0000 inc -0.7153
+[states_static_t64] [    13s] BD group torque: inc 0.6R -0.3050
+[states_static_t64] [    14s] BD group bend: inc 0.6R +0.0061
+[states_static_t64] [    15s] BD group shear: inc 0.6R -0.4198
+[states_static_t64] [    21s] saved after bd
+[states_static_t64] [    21s] saved after bd-only
+[states_static_t64] rc 0
+[states_static_t5f] [     0s] strips 236, groups sum error 2.91e-11
+[states_static_t5f] WARNING: There is at least non-excluded one OpenFabrics device found,
+[states_static_t5f] [     8s] BD full: base 0.6R +0.0000 inc -0.7065
+[states_static_t5f] [    10s] BD no_twist_coupling: base 0.6R +0.0000 inc -0.2864
+[states_static_t5f] [    11s] BD no_shear_twist: base 0.6R +0.0000 inc -0.2864
+[states_static_t5f] [    12s] BD no_ext_bend: base 0.6R +0.0000 inc -0.7056
+[states_static_t5f] [    13s] BD diag_only: base 0.6R +0.0000 inc -0.2861
+[states_static_t5f] [    14s] BD no_mass_offsets: base 0.6R +0.0000 inc -0.7065
+[states_static_t5f] [    14s] BD group torque: inc 0.6R -0.2985
+[states_static_t5f] [    15s] BD group bend: inc 0.6R +0.0064
+[states_static_t5f] [    16s] BD group shear: inc 0.6R -0.4176
+[states_static_t5f] [    24s] saved after bd
+[states_static_t5f] [    24s] saved after bd-only
+[states_static_t5f] rc 0
+[untwisted_0] WARNING: There is at least non-excluded one OpenFabrics device found,
+[untwisted_0] [    18s] untwisted omega 0.0000 full done
+[untwisted_0] [    31s] untwisted omega 0.0000 noK done
+[untwisted_0] rc 0
+[real_0] WARNING: There is at least non-excluded one OpenFabrics device found,
+[real_0] [    18s] real omega 0.0000 full done
+[real_0] [    33s] real omega 0.0000 noK done
+[real_0] rc 0
+[both_0] WARNING: There is at least non-excluded one OpenFabrics device found,
+[both_0] [    19s] both omega 0.0000 full done
+[both_0] [    35s] both omega 0.0000 noK done
+[both_0] rc 0
+[straight_7.56] WARNING: There is at least non-excluded one OpenFabrics device found,
+[straight_7.56] [    19s] straight omega 0.7917 full done
+[straight_7.56] [    36s] straight omega 0.7917 noK done
+[straight_7.56] rc 0
+[nocone_7.56] WARNING: There is at least non-excluded one OpenFabrics device found,
+[nocone_7.56] [    20s] nocone omega 0.7917 full done
+[nocone_7.56] [    36s] nocone omega 0.7917 noK done
+[nocone_7.56] rc 0
+[straight_0] WARNING: There is at least non-excluded one OpenFabrics device found,
+[straight_0] [    20s] straight omega 0.0000 full done
+[straight_0] [    36s] straight omega 0.0000 noK done
+[straight_0] rc 0
+[both_7.56] WARNING: There is at least non-excluded one OpenFabrics device found,
+[both_7.56] [    19s] both omega 0.7917 full done
+[both_7.56] [    36s] both omega 0.7917 noK done
+[both_7.56] rc 0
+[real_7.56] WARNING: There was an error initializing an OpenFabrics device.
+[real_7.56] [    19s] real omega 0.7917 full done
+[real_7.56] [    36s] real omega 0.7917 noK done
+[real_7.56] rc 0
+[untwisted_7.56] WARNING: There is at least non-excluded one OpenFabrics device found,
+[untwisted_7.56] [    20s] untwisted omega 0.7917 full done
+[untwisted_7.56] [    36s] untwisted omega 0.7917 noK done
+[untwisted_7.56] rc 0
+end 2026-12-22T16:51:30-03:00
