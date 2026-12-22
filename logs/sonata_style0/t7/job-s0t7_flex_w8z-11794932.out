@@ -9,3 +9,8 @@ OLAF.dat: OK
 run.fst: OK
 G-C1 gate_prefix.json pass true 2026-12-21T11:34:29-03:00
 start from t = 0 2026-12-21T11:34:29-03:00
+end 2026-12-21T20:35:54-03:00 rc 0 wall_s 32485 last time   318.0000	 
+  - OpenMP: Yes, number of threads: 8/8
+  Total Real Time:       0.37597 days
+  Simulated Time:        3.68056E-03 days
+  OpenFAST terminated normally.

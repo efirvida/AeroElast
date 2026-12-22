@@ -1,0 +1,61 @@
+PASS 1 sacct: one row per job (-D), COMPLETED 0:0 | 11794930 09:39:54; 11794932 09:14:28; 11795418 00:00:33
+PASS 1 both long jobs started 2026-12-21T11:21:26 (no later restart start)
+PASS 2 flex_w8: start-from-0 lines 1, restart lines 0 | 1 / 0
+PASS 3 flex_w8: end line rc 0 and last time 318.0000 | end 2026-12-21T21:01:20-03:00 rc 0 wall_s 34011 last time   318.0000	 
+PASS 3 flex_w8: TMax 318.00 and last printed time >= TMax - 0.2 | TMax 318.0, last 318.0000
+PASS 4 flex_w8: 'OpenFAST terminated normally' exactly once
+PASS 5 flex_w8: README + 6 deck lines OK and G-C1 pass true | 7 OK lines
+INFO flex_w8: job 11794930 case flex_w8 node sdumont6147 nodelist sdumont6147 tasks_per_node 8 nproc 8 cpuset  25-32 OMP_NUM | - OpenMP: Yes, number of threads: 8/8 | Total Real Time:       0.39364 days
+PASS 2 flex_w8z: start-from-0 lines 1, restart lines 0 | 1 / 0
+PASS 3 flex_w8z: end line rc 0 and last time 318.0000 | end 2026-12-21T20:35:54-03:00 rc 0 wall_s 32485 last time   318.0000	 
+PASS 3 flex_w8z: TMax 318.00 and last printed time >= TMax - 0.2 | TMax 318.0, last 318.0000
+PASS 4 flex_w8z: 'OpenFAST terminated normally' exactly once
+PASS 5 flex_w8z: README + 6 deck lines OK and G-C1 pass true | 7 OK lines
+INFO flex_w8z: job 11794932 case flex_w8z node sdumont6147 nodelist sdumont6147 tasks_per_node 8 nproc 8 cpuset  0,41-47 OMP_ | - OpenMP: Yes, number of threads: 8/8 | Total Real Time:       0.37597 days
+PASS 6 README sha256
+PASS read job log: README OK, both sacct COMPLETED, read rc 0
+PASS short records unchanged by the read (flex_bem_lc, rigid_bem_lc)
+PASS means flex_w8: complete, terminated normally, t_end 318 | t_end 318.0
+PASS means flex_w8z: complete, terminated normally, t_end 318 | t_end 318.0
+PASS delta_thrust: style-2 terms recomputed equal the stored coupled.json (1e-9) | -1.0364 / -1.6793
+PASS delta_thrust: style-0 terms recomputed equal table_fc.json (1e-9) | -0.7619 / -1.4768
+PASS delta_thrust: verdicts recomputed equal the stored / printed ones | DOES NOT -> DOES NOT
+ROW delta_thrust  gap +2.3380 | w8 -1.0364 -> -0.7619 (d +0.2745, share -32.6 %) | w8z -1.6793 -> -1.4768 (d +0.2025, share -63.2 %) | DOES NOT -> DOES NOT
+PASS delta_power: style-2 terms recomputed equal the stored coupled.json (1e-9) | +0.5537 / -2.0674
+PASS delta_power: style-0 terms recomputed equal table_fc.json (1e-9) | +0.9939 / -1.8623
+PASS delta_power: verdicts recomputed equal the stored / printed ones | DOES NOT -> DOES NOT
+ROW delta_power   gap +3.3883 | w8 +0.5537 -> +0.9939 (d +0.4402, share +29.3 %) | w8z -2.0674 -> -1.8623 (d +0.2050, share -55.0 %) | DOES NOT -> DOES NOT
+PASS flex_power: style-2 terms recomputed equal the stored coupled.json (1e-9) | -3.8461 / +0.7021
+PASS flex_power: style-0 terms recomputed equal table_fc.json (1e-9) | -3.3489 / +0.9324
+PASS flex_power: verdicts recomputed equal the stored / printed ones | DOES NOT -> DOES NOT
+ROW flex_power    gap +5.5373 | w8 -3.8461 -> -3.3489 (d +0.4972, share -60.5 %) | w8z +0.7021 -> +0.9324 (d +0.2303, share +16.8 %) | DOES NOT -> DOES NOT
+PASS tip_flap: style-2 terms recomputed equal the stored coupled.json (1e-9) | -0.4079 / +0.0373
+PASS tip_flap: style-0 terms recomputed equal table_fc.json (1e-9) | -0.3403 / +0.0688
+PASS tip_flap: verdicts recomputed equal the stored / printed ones | DOES NOT -> NOT DECIDED
+ROW tip_flap      gap +0.0652 | w8 -0.4079 -> -0.3403 (d +0.0676, share -521.9 %) | w8z +0.0373 -> +0.0688 (d +0.0315, share +105.6 %) | DOES NOT -> NOT DECIDED
+PASS tip_edge: style-2 terms recomputed equal the stored coupled.json (1e-9) | -0.0361 / +0.0356
+PASS tip_edge: style-0 terms recomputed equal table_fc.json (1e-9) | -0.0284 / +0.0372
+PASS tip_edge: verdicts recomputed equal the stored / printed ones | DOES NOT -> DOES NOT
+ROW tip_edge      gap +0.1938 | w8 -0.0361 -> -0.0284 (d +0.0077, share -14.7 %) | w8z +0.0356 -> +0.0372 (d +0.0016, share +19.2 %) | DOES NOT -> DOES NOT
+PASS tip_twist: style-2 terms recomputed equal the stored coupled.json (1e-9) | -0.0391 / -0.0284
+PASS tip_twist: style-0 terms recomputed equal table_fc.json (1e-9) | -0.0440 / -0.0305
+PASS tip_twist: verdicts recomputed equal the stored / printed ones | DOES NOT -> DOES NOT
+ROW tip_twist     gap +0.1663 | w8 -0.0391 -> -0.0440 (d -0.0049, share -26.5 %) | w8z -0.0284 -> -0.0305 (d -0.0022, share -18.4 %) | DOES NOT -> DOES NOT
+INFO tip_flap: w8z term - gap = +0.00364 m (+5.6 % of the gap); w8 term - gap = -0.40549 m; style 2 w8z term - gap = -0.02786 m; rule slack EPS 1e-12
+DECOMP delta_thrust w8: D_bem -13.4772 -> -13.4858 (d -0.0086); D_olaf -12.4407 -> -12.7239 (d -0.2832); term d = +0.2745
+DECOMP delta_thrust w8z: D_bem -13.4772 -> -13.4858 (d -0.0086); D_olaf -11.7979 -> -12.0090 (d -0.2111); term d = +0.2025
+DECOMP delta_power w8: D_bem -7.0580 -> -6.7780 (d +0.2801); D_olaf -7.6117 -> -7.7718 (d -0.1601); term d = +0.4402
+DECOMP delta_power w8z: D_bem -7.0580 -> -6.7780 (d +0.2801); D_olaf -4.9907 -> -4.9156 (d +0.0750); term d = +0.2050
+INFO OLAF flex_w8 thrust: 2.258425 -> 2.251121 (-0.323 %); BEM 2.196068 -> 2.195834 (-0.011 %)
+INFO OLAF flex_w8 power: 15.825745 -> 15.798320 (-0.173 %); BEM 15.258054 -> 15.304018 (+0.301 %)
+INFO OLAF flex_w8 tip_flap_m: +14.9031 -> +14.0159 (d -0.8873); BEM +14.4952 -> +13.6756 (d -0.8197)
+INFO OLAF flex_w8 tip_edge_m: -1.5461 -> -1.4592 (d +0.0869); BEM -1.5100 -> -1.4308 (d +0.0791)
+INFO OLAF flex_w8 tip_twist_deg: -3.7431 -> -3.8746 (d -0.1315); BEM -3.7040 -> -3.8306 (d -0.1267)
+INFO drift of the last revolution flex_w8 (style 0, % per rev thrust / power): +0.0027 / +0.0067; style 2: -0.0047 / -0.0112
+INFO OLAF flex_w8z thrust: 2.223418 -> 2.218096 (-0.239 %); BEM 2.196068 -> 2.195834 (-0.011 %)
+INFO OLAF flex_w8z power: 15.154429 -> 15.166399 (+0.079 %); BEM 15.258054 -> 15.304018 (+0.301 %)
+INFO OLAF flex_w8z tip_flap_m: +14.4579 -> +13.6067 (d -0.8512); BEM +14.4952 -> +13.6756 (d -0.8197)
+INFO OLAF flex_w8z tip_edge_m: -1.4744 -> -1.3936 (d +0.0808); BEM -1.5100 -> -1.4308 (d +0.0791)
+INFO OLAF flex_w8z tip_twist_deg: -3.7323 -> -3.8612 (d -0.1289); BEM -3.7040 -> -3.8306 (d -0.1267)
+INFO drift of the last revolution flex_w8z (style 0, % per rev thrust / power): -0.0013 / -0.0030; style 2: +0.0041 / +0.0099
+ALL PASS

@@ -1,6 +1,8 @@
 {
  "complete": [
   "flex_bem_lc",
+  "flex_w8",
+  "flex_w8z",
   "rigid_bem_lc",
   "rigid_ed_w8",
   "rigid_ed_w8z"
@@ -8,81 +10,81 @@
  "new": {
   "delta_power": {
    "gap": 3.3883356049581312,
-   "missing": [
-    "w8",
-    "w8z"
-   ],
-   "reason": "a set has no complete run",
-   "terms": {
-    "w8": null,
-    "w8z": null
+   "reason": "the larger term is below the gap",
+   "share": {
+    "w8": 0.2933173802147821,
+    "w8z": -0.5496338193030246
    },
-   "verdict": "INCOMPLETE"
+   "terms": {
+    "w8": 0.9938577229347878,
+    "w8z": -1.8623438396335619
+   },
+   "verdict": "DOES NOT"
   },
   "delta_thrust": {
    "gap": 2.3380351482737503,
-   "missing": [
-    "w8",
-    "w8z"
-   ],
-   "reason": "a set has no complete run",
-   "terms": {
-    "w8": null,
-    "w8z": null
+   "reason": "the larger term is below the gap",
+   "share": {
+    "w8": -0.32587727223869845,
+    "w8z": -0.6316403927535702
    },
-   "verdict": "INCOMPLETE"
+   "terms": {
+    "w8": -0.7619125165176506,
+    "w8z": -1.4767974393272834
+   },
+   "verdict": "DOES NOT"
   },
   "flex_power": {
    "gap": 5.537262872628723,
-   "missing": [
-    "w8",
-    "w8z"
-   ],
-   "reason": "a set has no complete run",
-   "terms": {
-    "w8": null,
-    "w8z": null
+   "reason": "the larger term is below the gap",
+   "share": {
+    "w8": -0.6047985549272783,
+    "w8z": 0.16838207515623269
    },
-   "verdict": "INCOMPLETE"
+   "terms": {
+    "w8": -3.3489285836183216,
+    "w8z": 0.9323758131787866
+   },
+   "verdict": "DOES NOT"
   },
   "tip_edge": {
    "gap": 0.19379999999999997,
-   "missing": [
-    "w8",
-    "w8z"
-   ],
-   "reason": "a set has no complete run",
-   "terms": {
-    "w8": null,
-    "w8z": null
+   "reason": "the larger term is below the gap",
+   "share": {
+    "w8": -0.1465646267933127,
+    "w8z": 0.19219686321300533
    },
-   "verdict": "INCOMPLETE"
+   "terms": {
+    "w8": -0.028404224672544,
+    "w8z": 0.03724775209068043
+   },
+   "verdict": "DOES NOT"
   },
   "tip_flap": {
    "gap": 0.06520000000000081,
-   "missing": [
-    "w8",
-    "w8z"
-   ],
-   "reason": "a set has no complete run",
-   "terms": {
-    "w8": null,
-    "w8z": null
+   "reason": "one set (w8z) reaches the gap and the other does not",
+   "share": {
+    "w8": -5.219184327239516,
+    "w8z": 1.0558310855186634
    },
-   "verdict": "INCOMPLETE"
+   "terms": {
+    "w8": -0.3402908181360207,
+    "w8z": 0.06884018677581771
+   },
+   "verdict": "NOT DECIDED"
   },
   "tip_twist": {
    "gap": 0.16630000000000011,
-   "missing": [
-    "w8",
-    "w8z"
-   ],
-   "reason": "a set has no complete run",
-   "terms": {
-    "w8": null,
-    "w8z": null
+   "reason": "the larger term is below the gap",
+   "share": {
+    "w8": -0.2645167416453249,
+    "w8z": -0.18365504078220432
    },
-   "verdict": "INCOMPLETE"
+   "terms": {
+    "w8": -0.04398913413561756,
+    "w8z": -0.0305418332820806
+   },
+   "verdict": "DOES NOT"
   }
  },
  "old": {
