@@ -1,0 +1,100 @@
+{
+ "etas": [
+  0.25,
+  0.4,
+  0.5,
+  0.6
+ ],
+ "stations": [
+  {
+   "eta": 0.25,
+   "G0_rel_diff_vs_stored_variant_a": {
+    "EA": 0.0,
+    "edge": 0.0,
+    "flap": 0.0,
+    "mass": 0.0
+   },
+   "t_cap_m": 0.08474355937669713,
+   "h_rms_carbon_m": 0.950498444616899,
+   "H0_factor": 0.9128302732699761,
+   "s_K_flap": 0.9373978298841197,
+   "s_K_edge": 0.042288854949294886,
+   "s_M_flap": 0.611756779304649,
+   "s_M_edge": 0.008632055246062389,
+   "rho_I_hh": 272.3761804390318,
+   "rho_I_cc": 1729.267247540893,
+   "rho_mass": 519.5614084969969
+  },
+  {
+   "eta": 0.4,
+   "G0_rel_diff_vs_stored_variant_a": {
+    "EA": 0.0,
+    "edge": 0.0,
+    "flap": 0.0,
+    "mass": 0.0
+   },
+   "t_cap_m": 0.09782590988777051,
+   "h_rms_carbon_m": 0.6690409483652204,
+   "H0_factor": 0.8591268143565117,
+   "s_K_flap": 0.9664095899246435,
+   "s_K_edge": 0.06118042585352109,
+   "s_M_flap": 0.7547925817250943,
+   "s_M_edge": 0.013621795138162753,
+   "rho_I_hh": 125.76238282128902,
+   "rho_I_cc": 1047.421037740574,
+   "rho_mass": 444.6009434774256
+  },
+  {
+   "eta": 0.5,
+   "G0_rel_diff_vs_stored_variant_a": {
+    "EA": 0.0,
+    "edge": 0.0,
+    "flap": 0.0,
+    "mass": 0.0
+   },
+   "t_cap_m": 0.09074609606538175,
+   "h_rms_carbon_m": 0.5257109152363216,
+   "H0_factor": 0.834833104371227,
+   "s_K_flap": 0.9676443504266385,
+   "s_K_edge": 0.07153330577942148,
+   "s_M_flap": 0.7772491598073863,
+   "s_M_edge": 0.0164647471942747,
+   "rho_I_hh": 69.7776719256004,
+   "rho_I_cc": 779.4740049539884,
+   "rho_mass": 397.20905054800096
+  },
+  {
+   "eta": 0.6,
+   "G0_rel_diff_vs_stored_variant_a": {
+    "EA": 0.0,
+    "edge": 0.0,
+    "flap": 0.0,
+    "mass": 0.0
+   },
+   "t_cap_m": 0.08188469400440333,
+   "h_rms_carbon_m": 0.4057023402826815,
+   "H0_factor": 0.8083498689013291,
+   "s_K_flap": 0.968177223163861,
+   "s_K_edge": 0.12063039145504033,
+   "s_M_flap": 0.7925944383681057,
+   "s_M_edge": 0.02830525153224065,
+   "rho_I_hh": 36.68025931300299,
+   "rho_I_cc": 403.9614209743271,
+   "rho_mass": 321.4047640259815
+  }
+ ],
+ "shell_inset_sign": {
+  "cache_file": "v2blade-6a32ea374cd4c40dc24483df.npz",
+  "skin_elements": 33119,
+  "normal_points_toward_section_centre": 860,
+  "normal_points_away_from_section_centre": 32259,
+  "offsets_negative": 33119,
+  "offsets_positive": 0,
+  "offsets_zero": 0,
+  "skin_nodes": 33091,
+  "nodes_displaced_toward_centre": 31916,
+  "nodes_displaced_away_from_centre": 1143,
+  "mean_displacement_m": 0.01800293511414202,
+  "max_displacement_m": 0.054332582668114776
+ }
+}

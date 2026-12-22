@@ -1,0 +1,16 @@
+circular {'n': 101, 'i_LE': 50, 't_c': 1.0, 'x_of_tmax': 0.5, 'first_y_sign': 1.0}
+SNL-FFA-W3-500 {'n': 200, 'i_LE': 100, 't_c': 0.498591344105185, 'x_of_tmax': 0.32875, 'first_y_sign': 1.0}
+FFA-W3-360 {'n': 200, 'i_LE': 100, 't_c': 0.3605392470605839, 'x_of_tmax': 0.274, 'first_y_sign': 1.0}
+FFA-W3-330blend {'n': 257, 'i_LE': 129, 't_c': 0.3308764278604812, 'x_of_tmax': 0.27875, 'first_y_sign': 1.0}
+FFA-W3-301 {'n': 200, 'i_LE': 100, 't_c': 0.3009513772410305, 'x_of_tmax': 0.2885, 'first_y_sign': 1.0}
+FFA-W3-270blend {'n': 257, 'i_LE': 129, 't_c': 0.2699477930335382, 'x_of_tmax': 0.29375, 'first_y_sign': 1.0}
+FFA-W3-241 {'n': 200, 'i_LE': 100, 't_c': 0.24102982847006177, 'x_of_tmax': 0.3035, 'first_y_sign': 1.0}
+FFA-W3-211 {'n': 200, 'i_LE': 100, 't_c': 0.21099779050282363, 'x_of_tmax': 0.31325000000000003, 'first_y_sign': 1.0}
+pairs (the neighbouring masters SONATA blends between):
+        circular -> SNL-FFA-W3-500   LE index 50 / 100  max |dx| of paired points 0.2089  t/c a 1.0000 b 0.4986 mean 0.7493  SONATA 50 % blend 0.7485
+  SNL-FFA-W3-500 -> FFA-W3-360       LE index 100 / 100  max |dx| of paired points 0.0000  t/c a 0.4986 b 0.3605 mean 0.4296  SONATA 50 % blend 0.4282
+      FFA-W3-360 -> FFA-W3-330blend  LE index 100 / 129  max |dx| of paired points 0.1936  t/c a 0.3605 b 0.3309 mean 0.3457  SONATA 50 % blend 0.3307
+ FFA-W3-330blend -> FFA-W3-301       LE index 129 / 100  max |dx| of paired points 0.1936  t/c a 0.3309 b 0.3010 mean 0.3159  SONATA 50 % blend 0.2997
+      FFA-W3-301 -> FFA-W3-270blend  LE index 100 / 129  max |dx| of paired points 0.2080  t/c a 0.3010 b 0.2699 mean 0.2854  SONATA 50 % blend 0.2710
+ FFA-W3-270blend -> FFA-W3-241       LE index 129 / 100  max |dx| of paired points 0.2080  t/c a 0.2699 b 0.2410 mean 0.2555  SONATA 50 % blend 0.2399
+      FFA-W3-241 -> FFA-W3-211       LE index 100 / 100  max |dx| of paired points 0.0000  t/c a 0.2410 b 0.2110 mean 0.2260  SONATA 50 % blend 0.2260

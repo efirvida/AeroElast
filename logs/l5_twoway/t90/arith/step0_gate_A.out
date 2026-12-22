@@ -1,0 +1,18 @@
+eta 0.25: G-0 max|rel| 0.00e+00  t_cap 0.0847  h_rms 0.950  H0 0.9128  s_K 0.937/0.042  s_M 0.612/0.009
+eta 0.4: G-0 max|rel| 0.00e+00  t_cap 0.0978  h_rms 0.669  H0 0.8591  s_K 0.966/0.061  s_M 0.755/0.014
+eta 0.5: G-0 max|rel| 0.00e+00  t_cap 0.0907  h_rms 0.526  H0 0.8348  s_K 0.968/0.072  s_M 0.777/0.016
+eta 0.6: G-0 max|rel| 0.00e+00  t_cap 0.0819  h_rms 0.406  H0 0.8083  s_K 0.968/0.121  s_M 0.793/0.028
+{
+ "cache_file": "v2blade-6a32ea374cd4c40dc24483df.npz",
+ "skin_elements": 33119,
+ "normal_points_toward_section_centre": 860,
+ "normal_points_away_from_section_centre": 32259,
+ "offsets_negative": 33119,
+ "offsets_positive": 0,
+ "offsets_zero": 0,
+ "skin_nodes": 33091,
+ "nodes_displaced_toward_centre": 31916,
+ "nodes_displaced_away_from_centre": 1143,
+ "mean_displacement_m": 0.01800293511414202,
+ "max_displacement_m": 0.054332582668114776
+}

@@ -1,0 +1,8 @@
+bad 860 of 33119
+bad eta quantiles [0.135 0.423 0.729 0.939 1.   ]
+all eta quantiles  [0.001 0.11  0.627 0.952 1.   ]
+q (chart arc coordinate) of the bad ones: quantiles [0.76  0.954 0.978 0.995 0.996]  q of all [0.001 0.092 0.5   0.909 0.999]
+worst cosines of the bad ones [-0.24  -0.239 -0.235 -0.232 -0.213]  median -0.058
+share of the bad ones with |cos| < 0.2 (normal nearly perpendicular to the centre direction, ill-conditioned test): 0.988
+bad ones at eta > 0.95 or q within 0.03 of an end of the chart or |cos|<0.2: 850
+well-conditioned bad ones (|cos| >= 0.2, eta <= 0.95): 10

@@ -1,0 +1,2 @@
+flap band 0.25-0.65 mean: stored S0 / a 0.9401  D / a 0.9342  mean residual (S0/D - 1) % 0.64  max |residual| % 1.09
+edge band 0.25-0.65 mean: stored S0 / a 0.9282  D / a 0.9962  mean residual (S0/D - 1) % -6.83  max |residual| % 8.24

@@ -1,0 +1,7 @@
+eta 0.75 a     flap 8.44811e+08 edge 1.76478e+09 EA 1.14675e+10 mass 181.660  M44 11.2094 M33 76.744  offc 0.0450 mass_c 0.1846 mass_h -0.0388
+eta 0.75 B     flap 8.44810e+08 edge 1.70005e+09 EA 1.14519e+10 mass 180.984  M44 11.2094 M33 73.935  offc 0.0423 mass_c 0.1777 mass_h -0.0389
+eta 0.75 Bw    flap 8.44810e+08 edge 1.70005e+09 EA 1.14519e+10 mass 180.984  M44 11.2094 M33 73.935  offc 0.0423 mass_c 0.1777 mass_h -0.0389
+eta 0.75 D     flap 8.74372e+08 edge 1.77522e+09 EA 1.14840e+10 mass 182.078  M44 11.6013 M33 77.155  offc 0.0434 mass_c 0.1834 mass_h -0.0359
+eta 0.75 E     flap 8.43935e+08 edge 1.76398e+09 EA 1.14657e+10 mass 181.634  M44 11.2017 M33 76.734  offc 0.0451 mass_c 0.1847 mass_h 0.0389
+eta 0.75 DE    flap 8.73504e+08 edge 1.77469e+09 EA 1.14826e+10 mass 182.055  M44 11.5935 M33 77.148  offc 0.0434 mass_c 0.1835 mass_h 0.0360
+eta 0.75 DEBw  flap 8.73503e+08 edge 1.70322e+09 EA 1.14654e+10 mass 181.309  M44 11.5935 M33 74.047  offc 0.0404 mass_c 0.1758 mass_h 0.0361
