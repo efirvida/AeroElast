@@ -1,0 +1,16 @@
+# T103 addendum 3 (written 2026-12-22 after the N20 table of addendum 2 was read and BEFORE the N30 table was computed; `addendum3_sha256.txt`). Nothing earlier is edited.
+
+## 1. Order of events after addendum 2 (disclosed)
+
+1. Addendum 2 hashed 16:57:30; the corrected own-grid cells (positions `-x_AC + handed sweep`) were computed: `G-dir` PASSED (1.8809 against 1.8948), the arm term in dead -0.3989 and in follower -0.4128 (both predicted), the AC-line variants move nothing (deck / ac within 0.0003 pp).
+   `G-grid` still FAILED, and larger (0.61 pp): reading the arrays showed a **tool defect of mine** in `c_grid` of `tools/l5tw_t103_table.py`: both states' loads were resampled to the FLEXIBLE twin's node span (`z_span` 0 .. 116.519) although the rigid twin's span is 0 .. 117.0 (the imposed axial shortening). Fixed (the rigid state uses its own span), re-run:
+   `G-grid` 0.0404 pp (limit 0.03: FAILED by 0.010 pp, inside the 0.10 predicted in addendum 2), C3 = -3.4783 (predicted -3.479). The defective output is kept as `table_n20_pass2_gridbug.json` / `.out`.
+2. Cells added after the first read, not in addendum 1 (all offline arithmetic on the replay and the stored twin; each is a check or a second estimate, none changes a gate): `AD_B` (AeroDyn's own node loads resampled to OUR strips and integrated with OUR weights: the AeroDyn side on the own grid, so the
+   own-grid cell C2 has a same-grid partner), `CCBlade integral` (`sum Tp L z`, T65's diagnostic: a check of the strip loads against the stored -3.7641 and the definition offset of the Zhou rows), the root axial force and moment shares of the replay.
+3. Primary grid: by addendum 2 section 3 item 4 (G-dir and G-N0 pass, G-grid fails) the **own-grid cells are the primary** and the AeroDyn-grid cell C3 is a sensitivity; the spread between the two accountings (0.040 pp in `g_C`, 0.04-0.08 pp in the split of the residual) is carried as the uncertainty of the aerodynamic residual.
+4. G-M0 flexible stays FAILED (13 %); I read through it as pre-set in addendum 2 section 2 (d): the 2 212 N m per blade it moves is 0.035 pp of D. G-AC' (r > 38 m, limit 0.005 m) FAILED: the largest disagreement between the shell's AC line and the deck's is 0.061 m (limit 0.005 m was tighter than anything I could justify); the deck / AC variants of the cells differ by 0.0003 pp, so the failed limit moves no number.
+
+## 2. N30 (pre-set now, before its table)
+
+The replay on the stored N30 mean field (`logs/l5_twoway/t69/long/means.npz`, run 11791945, snapshot `$SCRATCH/tmp/l5_t69/snap` HEAD 1d906bfa, `replay_n30.json`, job log `job-replay_n30-login.out`), the own-grid cells only (no AeroDyn twin on that field, so no aerodynamic / deformation split, no I-hand), gates G-N0 and G-same, G-dir against the N30 nodal follower - dead of the same replay (no stored N30 replay cells exist: G-R is not available at N30 and is NOT claimed).
+Predictions (tier G): the definition terms at N30 equal the N20 ones within 0.15 pp each (arm -0.40, direction +1.88, axis -0.56) because the stored nodal gap moves only -0.0124 pp N20 -> N30; `C2(N30) - q0` is **+0.42 +- 0.15** (own grid, I-hand not added). If any of the three terms moves by more than 0.15 pp the mesh dependence of that term is named.

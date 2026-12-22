@@ -1,0 +1,80 @@
+{
+ "config": {
+  "n_windows_flex": 794,
+  "rigid_loads": "first window t=0.01 s (approximation)",
+  "grid": "AeroDyn node grid (50), ours' strip loads PCHIP-ed to it",
+  "precone_deg": -4.0
+ },
+ "G_M0": {
+  "stored_rigid_moment_term_Nm": 57491.36670992151,
+  "formula_Nm": {
+   "1.0": 57327.59305551555,
+   "-1.0": -57327.59305551555
+  },
+  "chosen_s_m": 1.0,
+  "rel_err": -0.002848665178413534
+ },
+ "anchor_N0": {
+  "Q_flex_blade": 6374433.200591351,
+  "Q_rigid_blade": 6664847.1995796375,
+  "D2": -4.357399206490486,
+  "stored_D1": -4.357399206490498
+ },
+ "increments_Nm_per_blade": {
+  "flex direction (dead -> follow)": 122846.15550780203,
+  "flex axis (b -> kappa)": -26251.2778021805,
+  "rigid axis (b -> kappa)": 11113.952529058792
+ },
+ "predicted_pp": {
+  "direction (dead -> follow), axis b": 1.8431953776157135,
+  "stored dead -> follow, nodal replay (T80b)": 1.894751610716816,
+  "moment axis (b -> kappa), follower, flex AND rigid": -0.5555125631535596,
+  "moment axis (b -> kappa), dead, flex AND rigid": -0.5524440632833638,
+  "moment axis (b -> kappa), follower, flex only (rigid axis left at b)": -0.39387666387665776,
+  "weights: flex path lengths -> reference lengths (follower, axis kappa)": -0.00687019958589552,
+  "arm: shortening, stored dead lever (T65 / T68, L176 e, D2)": -0.4025,
+  "arm: shortening part of it (T65 T3a)": -0.361
+ },
+ "moment_share_pct_of_torque": {
+  "rigid/axis_b": 0.2867162158852959,
+  "rigid/axis_kappa": 0.4534710145513443,
+  "flex(follower)/axis_kappa": -0.11396064189285701
+ },
+ "moment_share_stored_pct": {
+  "ours": {
+   "dead": {
+    "rigid": 0.28836445733362304,
+    "flex": 0.2647019408703377
+   },
+   "follow": {
+    "rigid": 0.28836445733362304,
+    "flex": 0.25954651930579775
+   }
+  },
+  "AeroDyn": {
+   "rigid": 0.45522632826004994,
+   "flex": -0.11165463126709962
+  }
+ },
+ "sum_L": {
+  "flex": 117.17687307868164,
+  "rigid": 117.16342565642792
+ },
+ "root_axial_kN": {
+  "dead (kappa of the reference blade)": 36.07314918220209,
+  "follower (kappa of the flexible field)": -80.29842807653898,
+  "stored: dead run 11786724 (T57), follower static (T58 key on), OpenFAST R0": [
+   36.42,
+   -80.38,
+   -83.65
+  ]
+ },
+ "predicted_C_ours": {
+  "D1_C_ours (pp)": -3.4790865916142275,
+  "AeroDyn on our field, stored (pp)": -3.581088110032693,
+  "aero residual C_ours - AD_f (pp)": 0.1020015184184655,
+  "q0 style 0R, stored (pp)": -3.842088110032693,
+  "g_C = C_ours + I-hand 0.0211 - q0 (pp)": 0.38410151841846574,
+  "caveat": "flex strip loads = coupled-run last-revolution means resampled to the AeroDyn grid; D anchored on the stored nodal replay N0; arm term = the stored dead lever"
+ }
+}

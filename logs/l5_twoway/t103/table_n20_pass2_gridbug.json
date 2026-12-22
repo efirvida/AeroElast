@@ -1,0 +1,358 @@
+{
+ "config": {
+  "run": "/scratch/leahk/eduardo.donestevez/l5_twoway/t64/n20_sv_tight60_t64_kgu_false-11790528",
+  "means": "logs/l5_twoway/t64/long/means.npz",
+  "src": {
+   "aeroelast": "/scratch/leahk/eduardo.donestevez/tmp/l5_t64/snap60/src/aeroelast/__init__.py",
+   "_aeroelast": "/scratch/leahk/eduardo.donestevez/tmp/l5_t64/snap60/src/_aeroelast/__init__.py",
+   "aeroelast.solvers.bem.force_projection": "/scratch/leahk/eduardo.donestevez/tmp/l5_t64/snap60/src/aeroelast/solvers/bem/force_projection.py"
+  },
+  "azimuths_deg": [
+   0.0,
+   15.0,
+   30.0,
+   45.0,
+   60.0,
+   75.0,
+   90.0,
+   105.0,
+   120.0,
+   135.0,
+   150.0,
+   165.0,
+   180.0,
+   195.0,
+   210.0,
+   225.0,
+   240.0,
+   255.0,
+   270.0,
+   285.0,
+   300.0,
+   315.0,
+   330.0,
+   345.0
+  ],
+  "precone_deg": -4.0,
+  "hub": 3.97,
+  "note": "static replay of the mean field; per-blade means over 24 azimuths",
+  "replay": "logs/l5_twoway/t103/replay_n20.json"
+ },
+ "gates": {
+  "G-same": {
+   "rigid": 0.0,
+   "flex": 0.0
+  },
+  "G-R": {
+   "dead": {
+    "value": -4.357399206490619,
+    "ref": -4.357399206490498,
+    "error": 1.2168044349891716e-13,
+    "limit": 0.001,
+    "kind": "abs",
+    "pass": true
+   },
+   "follow": {
+    "value": -2.4626475957737592,
+    "ref": -2.4626475957736815,
+    "error": 7.771561172376096e-14,
+    "limit": 0.001,
+    "kind": "abs",
+    "pass": true
+   },
+   "dead_D3": {
+    "value": -11.151295062034983,
+    "ref": -11.151295062034894,
+    "error": 8.881784197001252e-14,
+    "limit": 0.001,
+    "kind": "abs",
+    "pass": true
+   },
+   "follow_D3": {
+    "value": -10.671365970012303,
+    "ref": -10.671365970012193,
+    "error": 1.1013412404281553e-13,
+    "limit": 0.001,
+    "kind": "abs",
+    "pass": true
+   }
+  },
+  "G-N0": {
+   "rigid/dead": {
+    "torque": {
+     "value": 6664847.199579642,
+     "ref": 6664847.199579641,
+     "error": 2.220446049250313e-16,
+     "limit": 0.001,
+     "kind": "rel",
+     "pass": true
+    },
+    "thrust": {
+     "value": 829657.4723176943,
+     "ref": 829657.4723176943,
+     "error": 0.0,
+     "limit": 0.001,
+     "kind": "rel",
+     "pass": true
+    }
+   },
+   "rigid/follow": {
+    "torque": {
+     "value": 6664847.199579642,
+     "ref": 6664847.199579641,
+     "error": 2.220446049250313e-16,
+     "limit": 0.001,
+     "kind": "rel",
+     "pass": true
+    },
+    "thrust": {
+     "value": 829657.4723176943,
+     "ref": 829657.4723176943,
+     "error": 0.0,
+     "limit": 0.001,
+     "kind": "rel",
+     "pass": true
+    }
+   },
+   "flex/dead": {
+    "torque": {
+     "value": 6399817.494109301,
+     "ref": 6399817.494109299,
+     "error": 2.220446049250313e-16,
+     "limit": 0.001,
+     "kind": "rel",
+     "pass": true
+    },
+    "thrust": {
+     "value": 737139.9195753271,
+     "ref": 737139.9195753271,
+     "error": 0.0,
+     "limit": 0.001,
+     "kind": "rel",
+     "pass": true
+    }
+   },
+   "flex/follow": {
+    "torque": {
+     "value": 6421087.984148533,
+     "ref": 6421087.984148533,
+     "error": 0.0,
+     "limit": 0.001,
+     "kind": "rel",
+     "pass": true
+    },
+    "thrust": {
+     "value": 741121.6871491197,
+     "ref": 741121.6871491197,
+     "error": 0.0,
+     "limit": 0.001,
+     "kind": "rel",
+     "pass": true
+    }
+   }
+  },
+  "G-M0": {
+   "s_m": 1.0,
+   "rigid": {
+    "value": 19163.788903305307,
+    "ref": 19163.78890330717,
+    "error": 9.71445146547012e-14,
+    "limit": 0.01,
+    "kind": "rel",
+    "pass": true
+   },
+   "flex_dead": {
+    "value": 19041.069317591377,
+    "ref": 16828.702499310177,
+    "error": 0.13146389737247333,
+    "limit": 0.03,
+    "kind": "rel",
+    "pass": false
+   }
+  },
+  "G-dir": {
+   "value": 1.8808554155766548,
+   "ref": 1.89475161071686,
+   "error": 0.013896195140205236,
+   "limit": 0.15,
+   "kind": "abs",
+   "pass": true
+  },
+  "G-grid": {
+   "value": -4.047510243265706,
+   "ref": -3.437925224573457,
+   "error": 0.6095850186922491,
+   "limit": 0.03,
+   "kind": "abs",
+   "pass": false
+  },
+  "G-AD": {
+   "value": -3.5821000089716337,
+   "ref": -3.5821000089715893,
+   "error": 4.440892098500626e-14,
+   "limit": 0.01,
+   "kind": "abs",
+   "pass": true
+  },
+  "G-AD_channel_vs_rebuilt": {
+   "value": -3.5821000089716337,
+   "ref": -3.581088110032693,
+   "error": 0.001011898938940714,
+   "limit": 0.05,
+   "kind": "abs",
+   "pass": true
+  },
+  "G-D1": {
+   "relative_residual_of_Fz_plus_Fx_tan_theta": {
+    "flex": 6.359962765922189e-08,
+    "rigid": 2.3653535300738967e-08
+   },
+   "limit": 0.002,
+   "pass": true
+  },
+  "G-AC": {
+   "max|x_AC - st.sweep| (the first-pass gate: BEM presweep line)": 0.5206886718899597,
+   "st.sweep nonzero strips": 0,
+   "max|y_deck + x_AC| for r > 38 m": 0.0611794876939452,
+   "max|y_deck + x_AC| for r <= 38 m": 0.4027747284013874,
+   "limit_m (addendum 2, r > 38 m)": 0.005
+  }
+ },
+ "cells": {
+  "C0": {
+   "D": -4.756312532757912,
+   "D3": -11.151295062034993
+  },
+  "C1": {
+   "D": -2.875457117181257,
+   "D3": -10.671365970012303
+  },
+  "C2": {
+   "D": -3.437925224573457,
+   "D3": -10.671365970012303
+  },
+  "C0k": {
+   "D": -5.315575090493708,
+   "D3": -11.151295062034993
+  },
+  "C3": {
+   "D": -4.047510243265706,
+   "D3": -11.177981493908762
+  }
+ },
+ "budget": {
+  "telescope": {
+   "terms": [
+    [
+     "N0 -> C0",
+     -0.3989133262672926
+    ],
+    [
+     "C0 -> C1",
+     1.8808554155766548
+    ],
+    [
+     "C1 -> C2",
+     -0.5624681073922
+    ],
+    [
+     "C2 -> C3",
+     -0.6095850186922491
+    ],
+    [
+     "C3 -> AD(C)",
+     0.46541023429407247
+    ]
+   ],
+   "start": -4.357399206490619,
+   "end": -3.5821000089716337,
+   "identity_error": 0.0
+  },
+  "interaction_direction_x_arm_pp": 0.013896195140205236,
+  "arm_dead_pp(C0-N0)": -0.3989133262672926,
+  "arm_follow_pp(C1-N1)": -0.4128095214074978,
+  "interaction_direction_x_axis_pp": 0.003205549656404294,
+  "definition_terms_pp": 0.3098889632249131,
+  "aero_residual_pp(AD(C)-C3)": 0.46541023429407247,
+  "rebuild_miss_pp(channel-rebuilt)": 0.001011898938940714,
+  "U_def_stored": 0.261,
+  "I_hand_stored": 0.021095341485048102,
+  "g_nodal_replay_vs_q0": -0.5153110964579262,
+  "g_nodal_run_vs_q0_stored": -0.4942430906819615,
+  "g_C_ours(C3) + I_hand - q0": -0.18432679174796496,
+  "g_C_ours(C2) + I_hand - q0": 0.42525822694428417,
+  "cancelling_pairs_in_the_C_budget": [],
+  "cancelling_pairs_in_the_nodal_budget": [
+   [
+    "N0 -> C0",
+    "C3 -> AD(C)",
+    -0.3989133262672926,
+    0.46541023429407247
+   ],
+   [
+    "N0 -> C0",
+    "U-def",
+    -0.3989133262672926,
+    0.261
+   ],
+   [
+    "C1 -> C2",
+    "C3 -> AD(C)",
+    -0.5624681073922,
+    0.46541023429407247
+   ],
+   [
+    "C2 -> C3",
+    "C3 -> AD(C)",
+    -0.6095850186922491,
+    0.46541023429407247
+   ]
+  ]
+ },
+ "nodal": {
+  "dead": {
+   "D": -4.357399206490619,
+   "D3": -11.151295062034983,
+   "D_X": -3.9765308571073854,
+   "D3_X": -11.151295062034983
+  },
+  "follow": {
+   "D": -2.4626475957737592,
+   "D3": -10.671365970012303,
+   "D_X": -3.6573864055950533,
+   "D3_X": -10.671365970012303
+  }
+ },
+ "lever_block_pp": {
+  "dead": -0.3808683493832339,
+  "follow": 1.194738809821294
+ },
+ "line_variants": {
+  "axis/C0": -4.782084311875423,
+  "axis/C1": -3.224862960773167,
+  "axis/C2": -3.785113761104575,
+  "deck/C0": -4.7561400286541655,
+  "deck/C1": -2.8756661921777615,
+  "deck/C2": -3.4381267025490825
+ },
+ "aerodyn_C": {
+  "D": -3.5821000089716337,
+  "D3": -10.613474298624158,
+  "D_forces_only": -3.034914334199057
+ },
+ "root_axial_kN": {
+  "dead (a_ref)": 36.62474591365942,
+  "follower (a_def)": -81.31858739310837,
+  "stored: dead (T57), follower static (T58), OpenFAST R0": [
+   36.42,
+   -80.38,
+   -83.65
+  ]
+ },
+ "moment_share_pct": {
+  "rigid/dead/axis_b": 0.2883409650544344,
+  "rigid/follow/axis_kappa": 0.4595545990530914,
+  "flex/dead/axis_b": 0.30083905879780826,
+  "flex/follow/axis_kappa": -0.11559944912251652
+ }
+}
