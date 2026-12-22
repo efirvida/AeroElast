@@ -1,0 +1,68 @@
+# T91 step 1 feasibility, read-only, 2026-12-22T10:39:31Z, login node, cwd=/scratch/leahk/eduardo.donestevez/fem-shell
+
+$ ls -d $SCRATCH/conda-envs/sonata2021
+/scratch/leahk/eduardo.donestevez/conda-envs/sonata2021
+exit 0
+
+$ $E/bin/python -I -c "import sys; print(sys.version)"
+3.8.20 | packaged by conda-forge | (default, Sep 30 2024, 17:52:49) 
+[GCC 13.3.0]
+exit 0
+
+$ $E/bin/python -I -c "import SONATA"
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+ModuleNotFoundError: No module named 'SONATA'
+exit 1
+
+$ cat site-packages/SONATA.egg-link anba4.egg-link easy-install.pth
+/scratch/leahk/eduardo.donestevez/tmp/sonata-src/SONATA2021
+./scratch/leahk/eduardo.donestevez/tmp/sonata-src/anba4_2021
+./scratch/leahk/eduardo.donestevez/tmp/sonata-src/anba4_2021
+/scratch/leahk/eduardo.donestevez/tmp/sonata-src/SONATA2021
+
+$ ls -ld the egg-link targets
+ls: cannot access '/scratch/leahk/eduardo.donestevez/tmp/sonata-src/SONATA2021': No such file or directory
+ls: cannot access '/scratch/leahk/eduardo.donestevez/tmp/sonata-src/anba4_2021': No such file or directory
+exit 2
+
+$ ls -la $SCRATCH/tmp/sonata-src
+total 108
+drwxr-xr-x   4 eduardo.donestevez leahk  4096 Dec 19 21:17 .
+drwxr-xr-x 355 eduardo.donestevez leahk 94208 Dec 21 21:50 ..
+drwxr-xr-x   6 eduardo.donestevez leahk  4096 Dec 19 21:17 anba4
+drwxr-xr-x   8 eduardo.donestevez leahk  4096 Dec 19 21:17 SONATA
+
+$ ls $SCRATCH/tmp/t3b
+ls: cannot access '/scratch/leahk/eduardo.donestevez/tmp/t3b': No such file or directory
+
+$ git -C $SCRATCH/tmp/sonata-src/SONATA rev-list --count HEAD; git cat-file -t 0790d49 / c43a67a
+1
+fatal: Not a valid object name 0790d49
+fatal: Not a valid object name c43a67a
+
+$ git -C $SCRATCH/tmp/sonata-src/anba4 cat-file -t 8cea675
+commit
+
+$ other imports in the 2021 env (dolfin, OCC)
+    raise RuntimeError("Could not find DOLFIN pkg-config file. Please make sure appropriate paths are set.")
+RuntimeError: Could not find DOLFIN pkg-config file. Please make sure appropriate paths are set.
+OCC ok
+
+$ 2026 SONATA c067e7a: cutoff_style (read only)
+c067e7a
+SONATA/classBlade.py:203:        "cutoff_style",
+SONATA/classBlade.py:535:            tmp.append([x, CBM(cfg, materials=self.materials, name=cs_name, Ax2=tmp_Ax2, BSplineLst=BoundaryBSplineLst, cutoff_style = kwargs.get("cutoff_style"))])
+SONATA/cbm/topo/layer.py:58:        if (kwargs.get("cutoff_style") is None) \
+SONATA/cbm/topo/layer.py:59:            or not isinstance(kwargs.get("cutoff_style"), int):
+SONATA/cbm/topo/layer.py:60:                # cutoff_style (step, linear, smooth_bezier)
+SONATA/cbm/topo/layer.py:62:            self.cutoff_style = 2
+SONATA/cbm/topo/layer.py:64:            self.cutoff_style = kwargs.get("cutoff_style")
+SONATA/cbm/topo/layer.py:120:        OffsetBSplineLst = BSplineLst_from_dct(self.offlinepts, angular_deflection=15, tol_interp=1e-8 * l0, cutoff_style = 2)
+def cutoff_layer(Trimmed_BSplineLst, OffsetBSplineLst, S1, S2, cutoff_style=2):
+    """ cutoff_layer creates a cutoff to connect the offsetBSpline List with the original BSplineList """
+    # cutoff_style: 0 step, 1 linear, 2 round, 3 Bezier
+
+$ v1 yaml in git history
+4b9d1afbe6449d57335a253b31e7124909c6c405c2519d86ae183c33e5f7786b  -
+ls: cannot access 'tests/IEA-15-240-RWT.yaml': No such file or directory
