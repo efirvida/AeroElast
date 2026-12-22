@@ -1,0 +1,10 @@
+$ scripts/aeroenv.sh python -m pytest tools/tests/test_l5tw_t97_shear_centre.py -q -p no:cacheprovider
+collected 33 items
+
+tools/tests/test_l5tw_t97_shear_centre.py .............................. [ 90%]
+...                                                                      [100%]
+
+============================== 33 passed in 8.88s ==============================
+
+$ scripts/aeroenv.sh ruff check tools/l5tw_t97_shear_centre.py tools/tests/test_l5tw_t97_shear_centre.py
+All checks passed!
