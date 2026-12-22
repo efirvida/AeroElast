@@ -1,0 +1,6 @@
+=========================== short test summary info ============================
+FAILED tools/tests/test_l5tw_t101_budget.py::test_budget4_telescopes_to_ring_minus_q0
+FAILED tools/tests/test_l5tw_t101_budget.py::test_budget_steps_between_two_meshes_add_up_to_the_gap_step
+FAILED tools/tests/test_l5tw_t101_budget.py::test_floor_deltas_are_variant_minus_base_and_the_max_is_over_the_listed_ids
+FAILED tools/tests/test_l5tw_t101_budget.py::test_floor_deltas_refuse_a_missing_variant
+========================= 4 failed, 15 passed in 0.96s =========================

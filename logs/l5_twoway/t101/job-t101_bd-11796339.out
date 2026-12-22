@@ -1,0 +1,24 @@
+slurmstepd: error: Unable to create TMPDIR [/tmp/gpWHeQAx/gahP1Ktr]: No such file or directory
+slurmstepd: error: Setting TMPDIR to /tmp
+README.md: OK
+README_addendum1.md: OK
+job 11796339 T101 BeamDyn start 2026-12-22T16:44:13-03:00; tree a82dbb15; tool 25fb54a6dc3bb709
+-rwxr-xr-x 2 eduardo.donestevez leahk 26773696 Sep 19 09:36 /scratch/leahk/eduardo.donestevez/conda-envs/openfast/bin/beamdyn_driver
+WARNING: There is at least non-excluded one OpenFabrics device found,
+[     8s] n20 omega 0.7917: BDlin W2 -2.21855 BDnl W2 -2.57676 W3 -3.57566 -4.00288
+control against bd_R.json: True 0.0
+[     9s] n30 omega 0.7917: BDlin W2 -2.25437 BDnl W2 -2.60218 W3 -3.61556 -4.02428
+[    10s] n20 omega 0.0000: BDlin W2 -2.20331 BDnl W2 -2.64042 W3 -3.58851 -4.12220
+[    11s] n30 omega 0.0000: BDlin W2 -2.23748 BDnl W2 -2.66457 W3 -3.62667 -4.14152
+fields rc 0
+WARNING: There is at least non-excluded one OpenFabrics device found,
+[     3s] V0: F1 +13.66415 E1 -1.41169 W3 -4.00288 nodes 51 G-D3 True
+G-D1 True G-D2 True {'nl': (0.0, 0.0), 'lin': (0.0, 0.0)}
+[     5s] O14: F1 +13.75005 E1 -1.41806 W3 -3.88887 nodes 51 G-D3 True
+[     6s] R4: F1 +13.63549 E1 -1.40701 W3 -3.99529 nodes 101 G-D3 True
+[     7s] R8: F1 +13.62843 E1 -1.40587 W3 -3.99340 nodes 201 G-D3 True
+[     8s] O14R4: F1 +13.72076 E1 -1.41333 W3 -3.88913 nodes 101 G-D3 True
+[     9s] G2: F1 +13.71252 E1 -1.40472 W3 -3.83097 nodes 22 G-D3 True
+[    12s] G3: F1 +13.77003 E1 -1.41356 W3 -3.81194 nodes 33 G-D3 True
+[    15s] G4: F1 +13.76984 E1 -1.41548 W3 -3.79856 nodes 44 G-D3 True
+floor rc 0 end 2026-12-22T16:44:41-03:00
