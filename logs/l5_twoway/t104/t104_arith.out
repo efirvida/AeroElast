@@ -1,0 +1,151 @@
+=== T104 arithmetic (every registered number asserted against its source line) ===
+# registered numbers: 59
+  [M] ours D thrust                                                  -11.5427   logs/l5_twoway/t94/ZHOU_ROWS.md:136
+  [M] ours D power                                                    -6.8471   logs/l5_twoway/t94/ZHOU_ROWS.md:137
+  [M] ours tip edge                                                   -1.3919   logs/l5_twoway/t94/ZHOU_ROWS.md:139
+  [M] ours strip torsion                                              -3.7636   logs/l5_twoway/t94/ZHOU_ROWS.md:140
+  [M] ours slab z117 torsion                                           -3.332   logs/l5_twoway/t94/ZHOU_ROWS.md:141
+  [M] ours last slab torsion                                          -3.3156   logs/l5_twoway/t94/ZHOU_ROWS.md:142
+  [P] Zhou D thrust Table 6                                          -13.0435   logs/l5_twoway/t94/ZHOU_ROWS.md:136
+  [P] Zhou D power Table 6                                            -8.3799   logs/l5_twoway/t94/ZHOU_ROWS.md:137
+  [P] Zhou tip edge Table 4                                             -1.22   logs/l5_twoway/t94/ZHOU_ROWS.md:139
+  [P] Zhou torsion Table 4                                               -3.6   logs/l5_twoway/t94/ZHOU_ROWS.md:141
+  [M] OF D thrust BEM s2                                             -13.4772   logs/l5_twoway/t94/ZHOU_ROWS.md:196
+  [M] OF D thrust BEM s0                                             -13.4858   logs/l5_twoway/t94/ZHOU_ROWS.md:197
+  [M] OF D thrust w8 s2                                              -12.4407   logs/l5_twoway/t94/ZHOU_ROWS.md:198
+  [M] OF D thrust w8 s0                                              -12.7239   logs/l5_twoway/t94/ZHOU_ROWS.md:199
+  [M] OF D thrust w8z s2                                             -11.7979   logs/l5_twoway/t94/ZHOU_ROWS.md:200
+  [M] OF D thrust w8z s0                                              -12.009   logs/l5_twoway/t94/ZHOU_ROWS.md:201
+  [M] OF D power BEM s2                                                -7.058   logs/l5_twoway/t94/ZHOU_ROWS.md:207
+  [M] OF D power BEM s0                                                -6.778   logs/l5_twoway/t94/ZHOU_ROWS.md:208
+  [M] OF D power w8 s2                                                -7.6117   logs/l5_twoway/t94/ZHOU_ROWS.md:209
+  [M] OF D power w8 s0                                                -7.7718   logs/l5_twoway/t94/ZHOU_ROWS.md:210
+  [M] OF D power w8z s2                                               -4.9907   logs/l5_twoway/t94/ZHOU_ROWS.md:211
+  [M] OF D power w8z s0                                               -4.9156   logs/l5_twoway/t94/ZHOU_ROWS.md:212
+  [M] OF tip edge BEM s2                                                -1.51   logs/l5_twoway/t94/ZHOU_ROWS.md:230
+  [M] OF tip edge BEM s0                                              -1.4308   logs/l5_twoway/t94/ZHOU_ROWS.md:231
+  [M] OF tip edge w8 s2                                               -1.5461   logs/l5_twoway/t94/ZHOU_ROWS.md:232
+  [M] OF tip edge w8 s0                                               -1.4592   logs/l5_twoway/t94/ZHOU_ROWS.md:233
+  [M] OF tip edge w8z s2                                              -1.4744   logs/l5_twoway/t94/ZHOU_ROWS.md:234
+  [M] OF tip edge w8z s0                                              -1.3936   logs/l5_twoway/t94/ZHOU_ROWS.md:235
+  [M] OF tip edge official-deck blade                                 -1.2845   logs/l5_twoway/t94/ZHOU_ROWS.md:236
+  [M] OF tip torsion BEM s2                                            -3.704   logs/l5_twoway/t94/ZHOU_ROWS.md:244
+  [M] OF tip torsion BEM s0                                           -3.8306   logs/l5_twoway/t94/ZHOU_ROWS.md:245
+  [M] OF tip torsion w8 s2                                            -3.7431   logs/l5_twoway/t94/ZHOU_ROWS.md:246
+  [M] OF tip torsion w8 s0                                            -3.8746   logs/l5_twoway/t94/ZHOU_ROWS.md:247
+  [M] OF tip torsion w8z s2                                           -3.7323   logs/l5_twoway/t94/ZHOU_ROWS.md:248
+  [M] OF tip torsion w8z s0                                           -3.8612   logs/l5_twoway/t94/ZHOU_ROWS.md:249
+  [M] OF tip torsion official-deck blade                              -3.3878   logs/l5_twoway/t94/ZHOU_ROWS.md:250
+  [M] T86 flap+edge+whole twist swap on D3, BEM s2                    -1.5228   logs/l5_twoway/t94/ZHOU_ROWS.md:288
+  [M] T86 same swaps on D1, BEM s2                                    -0.7085   logs/l5_twoway/t94/ZHOU_ROWS.md:301
+  [M] Zhou digitised loads on our shell, edge share (kind Z)            0.086   logs/l5_twoway/t94/ZHOU_ROWS.md:238
+  [M] our shell, strips through projector `s`, edge                   -1.4368   logs/l5_twoway/t38/README.md:197
+  [M] our shell under Zhou chord-frame loads, edge                    -1.3059   logs/l5_twoway/t38/README.md:198
+  [M] our shell `s`, slab twist z117                                   -3.306   logs/l5_twoway/t38/README.md:197
+  [M] our shell under Zhou loads (our Mp), slab twist z117             -3.489   logs/l5_twoway/t38/README.md:198
+  [M] our shell `s`, production tip strip twist                       -3.8024   logs/l5_twoway/t38/README.md:197
+  [M] our shell under Zhou loads (our Mp), tip strip twist            -3.9547   logs/l5_twoway/t38/README.md:198
+  [M] T79 EB tip edge (Tp only), deck                                  0.5926   logs/l5_twoway/t79/RESULT.md:24
+  [M] T79 EB tip edge (Tp only), shell                                 0.6302   logs/l5_twoway/t79/RESULT.md:24
+  [M] T79 EB tip edge (Tp only), SONATA (style 2)                      0.6571   logs/l5_twoway/t79/RESULT.md:24
+  [M] T38 11.3 twin, Zhou set 2.67 D, thrust delta                    -13.351   logs/l5_twoway/t38/README.md:412
+  [M] T38 11.3 twin, Zhou set 2.67 D, power delta                      -7.167   logs/l5_twoway/t38/README.md:412
+  [M] T38 11.3 twin, Zhou set 4 D, thrust delta                        -13.13   logs/l5_twoway/t38/README.md:413
+  [M] T38 11.3 twin, Zhou set 4 D, power delta                         -6.389   logs/l5_twoway/t38/README.md:413
+  [M] T38 15.3 o(8 D, Zhou set), thrust                                -1.198   logs/l5_twoway/t38/README.md:697
+  [M] T38 15.3 o(8 D, Zhou set), power                                 -0.893   logs/l5_twoway/t38/README.md:697
+  [M] T38 15.3 o(1 D guideline), thrust                                -0.959   logs/l5_twoway/t38/README.md:694
+  [M] T38 15.3 o(1 D guideline), power                                 -0.809   logs/l5_twoway/t38/README.md:694
+  [M] T38 15.3 o(2 D guideline), thrust                                -1.028   logs/l5_twoway/t38/README.md:695
+  [M] T38 15.3 o(2 D guideline), power                                 -0.835   logs/l5_twoway/t38/README.md:695
+  [M] T71 csv tip-node edge revolution mean (BD sign)                -1.40625   logs/l5_twoway/t71/zhou.md:29
+
+=== 1. gaps G = ours - Zhou (reproduces T94 section 3) ===
+  Z5   G = +1.5008
+  Z6   G = +1.5328
+  Z8   G = -0.1719
+  Z9b  G = +0.2680
+  Z9c  G = +0.2844
+
+=== 2. Zhou Table 3 (P p8) against three reference sets, percent (Zhou/ref - 1) ===
+  mode   BD deck 15 el   BD deck 30 el   repo ElastoDyn/BModes   report
+  F1            +3.5            +4.1                -6.4         -5.8
+  E1            -4.3            -4.9                +3.8         +3.6
+  F2            -0.3            -0.3               -11.1            -
+  E2            -0.7            -0.7                -2.0            -
+  T1            +0.0            +1.0                -8.7            -
+  modes within 1 % of the BD deck (either mesh): ['F2', 'E2', 'T1']  (3 of 5)
+  modes within 1 % of the ElastoDyn / BModes set: []  (0 of 5)
+  EI-equivalent of Zhou's first edge against the deck (f^2, equal mass assumed, G): -8.3 %
+  same against the report 0.642 / ElastoDyn 0.6406: +7.3 % / +7.8 %
+
+=== 3. Table 6 quantisation (3 significant figures) and Table 2 against Table 6 ===
+  thrust delta: printed 13.04 %; from the rounded entries 13.0435 %; worst-case quantisation +-0.369 pp (D)
+  power delta: printed 8.38 %; from the rounded entries 8.3799 %; worst-case quantisation +-0.059 pp (D)
+  0.5 rho pi R^2 V^3 (rho 1.225, R 120, V 10.59) = 32.908 MW; Table 2 Cp 0.443 -> 14.578 MW; Table 6 flexible fixed 14.76 MW is 1.25 % higher (D); Table 2 range 0.432-0.446 = +-1.58 % of 0.443 (P)
+  Cp of Table 6 rigid fixed (16.11 MW): 0.4895; flexible (14.76 MW): 0.4485
+
+=== 4. snapshot averaging of our tip rows (A2 of the addendum) ===
+  azimuth step of snapshots 2 s apart: 1.5834 rad (90.7 deg); residual of the 1P harmonic in a mean of four: 0.0088 of its amplitude
+  edge 1P amplitude 1.274 m -> residual bias 0.0112 m (stored snapshot-phase spread 0.0197 m); csv tip-node revolution mean -1.40625 vs axis read -1.3919: difference -0.0144 m (node vs axis read)
+  (for contrast: a 6 s window is 0.756 of a revolution; the part-revolution bias bound would be 0.29 x amplitude = 0.37 m edge: not what was used)
+
+=== 5. Z5 / Z6: the OpenFAST carrier range, where ours and Zhou sit ===
+  Z5 thrust delta: carriers min -13.4858 (BEM s0), max -11.7979 (w8z s2); range 1.6879 pp
+     ours  -11.5427: OUTSIDE the carrier range; distance outside 0.2552 pp; nearest carrier w8z s2 (-11.7979, |diff| 0.2552)
+     Zhou  -13.0435: INSIDE the carrier range; distance outside 0.0000 pp; nearest carrier w8 s0 (-12.7239, |diff| 0.3196)
+  Z6 power delta: carriers min -7.7718 (w8 s0), max -4.9156 (w8z s0); range 2.8562 pp
+     ours  -6.8471: INSIDE the carrier range; distance outside 0.0000 pp; nearest carrier BEM s0 (-6.7780, |diff| 0.0691)
+     Zhou  -8.3799: OUTSIDE the carrier range; distance outside 0.6081 pp; nearest carrier w8 s0 (-7.7718, |diff| 0.6081)
+  like-for-like carrier by README section 4 (matches a, b, d, e, g): flex_w8z. A / B on it (A = ours - OF, B = OF - Zhou):
+     Z5 w8z s2: A +0.2552 B +1.2456   Z6 w8z s2: A -1.8564 B +3.3892
+     Z5 w8z s0: A +0.4663 B +1.0345   Z6 w8z s0: A -1.9315 B +3.4643
+  swaps of T86 (M) were measured on the BEM-loose carrier: Z5 sum -1.5228 of A(BEM s2) 1.9345 (remainder +0.4117, B -0.4337: net -0.0220); Z6 sum -0.7085 against A(BEM s2) 0.2109 (over-closure -0.4976)
+
+  wake-length residual of the like-for-like carrier (D estimates, the offsets are measured at 1 D / 2 D / 8 D, not at 2.67 D):
+     coupled-equivalent = twin(Zhou set, wake) - o, o = twin - coupled (T38 15.3); range of o over the stored offsets: thrust (-1.198, -0.959), power (-0.893, -0.809)
+     2.67 D (= 12 rotations, Zhou's wake) thrust twin -13.351 -> coupled-equivalent -12.153 (range -12.392 .. -12.153): A +0.61 (range +0.61 .. +0.85), B +0.89 (range +0.65 .. +0.89)
+     2.67 D (= 12 rotations, Zhou's wake) power  twin -7.167 -> coupled-equivalent -6.274 (range -6.358 .. -6.274): A -0.57 (range -0.57 .. -0.49), B +2.11 (range +2.02 .. +2.11)
+     4 D                                thrust twin -13.130 -> coupled-equivalent -11.932 (range -12.171 .. -11.932): A +0.39 (range +0.39 .. +0.63), B +1.11 (range +0.87 .. +1.11)
+     4 D                                power  twin -6.389 -> coupled-equivalent -5.496 (range -5.580 .. -5.496): A -1.35 (range -1.35 .. -1.27), B +2.88 (range +2.80 .. +2.88)
+
+=== 6. Z8 tip edge (m): the loads share, the blade-family factor, and their combination ===
+  loads: our shell under our strips -1.4368 -> under Zhou's digitised loads -1.3059: factor 0.9089, share +0.1309 m (registered e_Z +0.0860)
+  EB tip edge (Tp only, same loads, T79): deck/shell 0.9403, deck/SONATA(style 2) 0.9018, SONATA/shell 1.0427
+  OpenFAST in the Zhou configuration, deck blade / SONATA blade (BEM; deck is tight + gravity on, SONATA loose + gravity off): / style 2 0.8507, / style 0 0.8977 (check of the EB deck/SONATA 0.9018)
+  (a) loads share alone: ours' = -1.3059, residual to Zhou -0.0859 m (1.72 rho; G -0.1719)
+  (b) deck-like structure alone (EB factor): ours' = -1.3089, residual -0.0889 m (1.78 rho)
+  (c) Zhou's loads on a deck-like shell, structure by the EB factor: ours' = -1.2280, residual -0.0080 m (0.16 rho; digitisation input +-0.06 m, ZHOU_ROWS 8.3)
+  (c') the same as a product of factors on OUR coupled value: ours' = -1.1896, residual +0.0304 m (0.61 rho)
+  (d) with the OpenFAST measured deck/style-0 factor 0.8977: ours' = -1.1724, residual +0.0476 m (0.95 rho): over-closes
+  (d) with the OpenFAST measured deck/style-2 factor 0.8507: ours' = -1.1109, residual +0.1091 m (2.18 rho): over-closes
+  OpenFAST + deck blade (the Zhou-like carrier) against Zhou: B = -0.0645 m (1.29 rho); ours against it: A = -0.1074 m
+  Chuang's own pair (P Chuang p14): OpenFAST -1.3257 vs ALM-GEBT -1.2664: -4.5 % apart in the same paper, same configuration (tilt 6 / cone -4)
+
+=== 7. Z9b / Z9c tip torsion (deg) ===
+  Z9b: ours -3.3320, Zhou -3.60, G +0.2680 (1.58 rho 0.17)
+     OpenFAST deck blade tip-node rotation -3.3878: A_deck +0.0558 (0.33 rho), B_deck +0.2122 (1.25 rho)
+     OpenFAST SONATA carriers: A +0.372 .. +0.543; B -0.275 .. -0.104
+  Z9c: ours -3.3156, Zhou -3.60, G +0.2844 (1.67 rho 0.17)
+     OpenFAST deck blade tip-node rotation -3.3878: A_deck +0.0722 (0.42 rho), B_deck +0.2122 (1.25 rho)
+     OpenFAST SONATA carriers: A +0.388 .. +0.559; B -0.275 .. -0.104
+  our shell under Zhou's loads WITH OUR Mp (conditional, not a Zhou input): slab -3.4890 vs -3.3060: -0.1830 deg; ours' (Z9b) -3.5150, residual to Zhou +0.0850 deg (0.50 rho)
+  strip read: -3.9547 vs -3.8024: -0.1523 deg (Z9a ours' -3.9159)
+  read definitions of OUR three reads: strip -3.7636, slab z117 -3.3320, last slab -3.3156: strip - slab -0.4316 deg (T71 10.4: up to 0.45 deg)
+  coned analogues (sign and order only, never counted): shear-twist pair gap +0.582 / +0.690 deg at 0.8 / 0.95 R (T98, shell less nose-down); outboard distortion deficit -0.254 / -0.451 deg (T96, shell more nose-down); missing nonlinearity +0.466 deg at 0.95 R (T41); sum at 0.95 R +0.705 deg
+
+=== 7b. OpenFAST SONATA (style 2) vs official-deck blade, same scheme (tight DT 0.01, gravity on, BEM), logs/l5_twoway/t38/means.json ===
+  SONATA s2  D thrust -13.0860, D power -5.9961; flexible thrust 2.20292 MN, power 15.36727 MW, tip flap +14.5687 m, tip edge -1.5202 m, tip twist -3.6971 deg
+  deck       D thrust -12.8385, D power -5.5615; flexible thrust 2.20920 MN, power 15.43827 MW, tip flap +14.1520 m, tip edge -1.2845 m, tip twist -3.3878 deg
+  deck minus SONATA (same scheme): D thrust +0.2475 pp, D power +0.4346 pp (toward Zhou if negative; Zhou -13.0435 / -8.3799 vs ours -11.5427 / -6.8471)
+  tip edge deck / SONATA(style 2), same scheme: 0.8449 (EB prediction of T79 on the same pair 0.9018); EB under-predicts the swap by x1.58
+  (e) EB deck/shell factor 0.9403 scaled by that ratio -> 0.9057: Zhou's loads on the deck-like shell -1.1828, residual +0.0372 m (0.74 rho)
+  deck-family bracket of the residual to Zhou (loads share + structure factor): -0.0080 (EB) .. +0.0372 m (EB scaled to the OpenFAST pair); rho 0.05
+  flap deck / SONATA, same scheme: 0.9714; twist deck - SONATA: +0.3093 deg
+
+=== 8. classes: strict (README section 3, as hashed) and conditional (addendum B) ===
+  Z5: C on the selected carrier w8z = 0 (T86 swaps belong to BEM-loose); on BEM-loose ||G| - C| = 0.0220 <= 0.2 but the remainders +0.4117 (ours side) and -0.4337 (OpenFAST - Zhou) are a cancelling pair (each > 0.2, net 0.0220): NOT counted -> strict class NOT EXPLAINED
+  Z6: C on w8z = 0; on BEM-loose the swaps over-close A -> strict class NOT EXPLAINED
+  Z8: C = 0.0860 (kind Z loads share; digitised input) > rho 0.05 and |G| - C = 0.0859 > rho -> strict class PARTLY
+  Z9b / Z9c: the only M share uses OUR Mp (not counted): C = 0 -> strict class NOT EXPLAINED
+  conditional on the deck-family identity: Z8 closes to -0.0080 m (EB factor; 0.16 rho), bracket of the structure factor 0.85-0.94 gives residuals +0.109 .. -0.008 m; Z9b / Z9c: A_deck +0.056 / +0.072 deg (inside rho), B_deck +0.212 deg (1.25 rho)
