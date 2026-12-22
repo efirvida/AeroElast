@@ -107,6 +107,17 @@ def test_config_key_exists_and_defaults_off():
     assert BEMConfig(deformed_load_direction=True).deformed_load_direction is True
 
 
+def test_moment_axis_key_is_declared_defaults_off_and_reads_the_same_through_both_paths():
+    """T107: ``bem.deformed_moment_axis`` sits beside its sibling; the participant reads the same value from a ``BEMConfig`` and from the plain dict."""
+    assert BEMConfig.__dataclass_fields__["deformed_moment_axis"].default is False
+    assert BEMConfig().deformed_moment_axis is False
+    assert BEMConfig(**{"deformed_moment_axis": True}).deformed_moment_axis is True  # the yaml path of ``SimulationConfig`` (``BEMConfig(**bem_data)``)
+    assert fp.follower_moment_axis_enabled(dataclasses.asdict(BEMConfig())) is fp.follower_moment_axis_enabled({}) is False
+    for value in (False, True):
+        via_config = fp.follower_moment_axis_enabled(dataclasses.asdict(BEMConfig(deformed_moment_axis=value)))
+        assert via_config is fp.follower_moment_axis_enabled({"deformed_moment_axis": value}) is value
+
+
 def test_key_without_the_deformed_precurve_is_refused():
     with pytest.raises(ValueError, match="deformed_precurve"):
         fp.follower_load_direction_enabled({"deformed_load_direction": True})

@@ -1,0 +1,121 @@
+{
+ "config": {
+  "run": "/scratch/leahk/eduardo.donestevez/l5_twoway/t64/n20_sv_tight60_t64_kgu_false-11790528",
+  "means": "/scratch/leahk/eduardo.donestevez/fem-shell/logs/l5_twoway/t64/long/means.npz",
+  "src": {
+   "aeroelast": "/scratch/leahk/eduardo.donestevez/tmp/l5_t107/base/pp/aeroelast/__init__.py",
+   "aeroelast.solvers.bem.force_projection": "/scratch/leahk/eduardo.donestevez/tmp/l5_t107/base/pp/aeroelast/solvers/bem/force_projection.py",
+   "aeroelast.solvers.bem.fsi_participant": "/scratch/leahk/eduardo.donestevez/tmp/l5_t107/base/pp/aeroelast/solvers/bem/fsi_participant.py"
+  },
+  "case_bem_keys": {
+   "deformed_precurve": true,
+   "deformed_presweep": true,
+   "deformed_load_direction": null,
+   "deformed_moment_axis": null,
+   "twist_estimator": null
+  },
+  "azimuths_deg": [
+   0.0,
+   15.0,
+   30.0,
+   45.0,
+   60.0,
+   75.0,
+   90.0,
+   105.0,
+   120.0,
+   135.0,
+   150.0,
+   165.0,
+   180.0,
+   195.0,
+   210.0,
+   225.0,
+   240.0,
+   255.0,
+   270.0,
+   285.0,
+   300.0,
+   315.0,
+   330.0,
+   345.0
+  ],
+  "modes": {
+   "dead": [
+    false,
+    false
+   ],
+   "follow": [
+    true,
+    false
+   ]
+  },
+  "note": "static replay of the mean field; per-blade means over 24 azimuths; the rigid twin is in the same option state as the flexible cell"
+ },
+ "cells": {
+  "rigid": {
+   "dead": {
+    "torque": 6664847.199579629,
+    "thrust": 829657.4723176943,
+    "Qt": 6657338.016189419,
+    "Qr": 7509.1833902110475,
+    "torque_X": 6664847.199579629,
+    "thrust_X": 829657.4723176943,
+    "Qt_X": 6657338.016189419,
+    "Qr_X": 7509.1833902110475
+   },
+   "follow": {
+    "torque": 6664847.199579629,
+    "thrust": 829657.4723176943,
+    "Qt": 6657338.016189419,
+    "Qr": 7509.1833902110475,
+    "torque_X": 6664847.199579629,
+    "thrust_X": 829657.4723176943,
+    "Qt_X": 6657338.016189419,
+    "Qr_X": 7509.1833902110475
+   }
+  },
+  "flex": {
+   "dead": {
+    "torque": 6374433.20059134,
+    "thrust": 737139.9195753277,
+    "Qt": 6433862.53357212,
+    "Qr": -59429.33298077956,
+    "torque_X": 6399817.4941092925,
+    "thrust_X": 737139.9195753277,
+    "Qt_X": 6390344.896615508,
+    "Qr_X": 9472.59749378534
+   },
+   "follow": {
+    "torque": 6500715.500257189,
+    "thrust": 741121.6871491205,
+    "Qt": 6464056.111851469,
+    "Qr": 36659.38840572013,
+    "torque_X": 6421087.984148525,
+    "thrust_X": 741121.6871491205,
+    "Qt_X": 6419758.371645589,
+    "Qr_X": 1329.612502933264
+   }
+  }
+ },
+ "D": {
+  "dead": {
+   "D1": -4.3573992064905305,
+   "D3": -11.151295062034905
+  },
+  "follow": {
+   "D1": -2.462647595773715,
+   "D3": -10.671365970012204
+  }
+ },
+ "gates": {
+  "G-off-T103": {
+   "max_abs_difference": 1.210719347000122e-08,
+   "max_rel_difference": 8.823985655210619e-14,
+   "worst": "rigid/dead/torque",
+   "compared": 32,
+   "rtol": 1e-12,
+   "pass": true
+  }
+ }
+}

@@ -31,6 +31,12 @@ before, bit for bit.  ``project(..., prebend_cone=a_def)`` (``bem.deformed_load_
 of the construction by the prebend cone angle of the DEFORMED axis the BEM was handed, so ``Np`` rides the deformed blade's normal; only the
 direction changes, the projector is not rebuilt.
 
+The pitching moment ``Mp`` acts about the section's axis in AeroDyn, i.e. about the tangent ``t_k = cos(a_k) span + sin(a_k) n0`` of the same axis
+whose normal ``Np`` rides (``AeroDyn.f90:3839-3890``; ``logs/l5_twoway/t103/README.md`` section 1.1).  By default the projector keeps it on the constant
+coned ``span`` axis; ``project(..., moment_axis_follows_load=True)`` (``bem.deformed_moment_axis``, L5 T107) turns it to ``t_k`` with the SAME ``a_k`` the
+normal uses (the reference one, or ``prebend_cone`` when given), so the two stay perpendicular.  The angle is the slope of the axis from the strip-mean
+displacements, the rigid part of the section's flap-plane rotation; toe and the twist about the span do not rotate the load or the axis (AeroDyn BEM_Mod 1).
+
 The **section** frame and the aerodynamic-centre datum are taken from each strip's
 **station ring** - the physical-ring group nearest ``strip.r_center`` - not from
 the whole BEM band.  A band is ~2.4 m wide on the IEA-15MW blade and holds three
@@ -1327,6 +1333,17 @@ class ForceProjector:
             return self._rotor_normal_dir
         return np.cos(a) * self._rotor_normal_dir - np.sin(a) * self._span_dir
 
+    def _strip_load_tangent(self, k: int, prebend_cone: np.ndarray | None = None) -> np.ndarray:
+        """The axis ``Mp`` acts about on strip ``k`` when ``moment_axis_follows_load``: the tangent of the axis whose normal ``Np`` rides.
+
+        ``t_k = cos(a_k) span + sin(a_k) n0`` with the SAME ``a_k`` as :meth:`_strip_load_normal` (so ``t_k . n_k = 0``): the coned span turned about the
+        tangential axis by the prebend part of the cone.  Without prebend (or ``a_k = 0``) the coned ``span`` itself, the axis of the default.
+        """
+        a = float(self._strip_prebend_cone[k] if prebend_cone is None else prebend_cone[k])
+        if a == 0.0:
+            return self._span_dir
+        return np.cos(a) * self._span_dir + np.sin(a) * self._rotor_normal_dir
+
     def _load_frame(self, chord_axis: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
         """Fallback frame for a strip with no usable outline geometry.
 
@@ -1363,6 +1380,7 @@ class ForceProjector:
         bem_result: BEMResult,
         prebend_cone: np.ndarray | None = None,
         strip_lengths: np.ndarray | None = None,
+        moment_axis_follows_load: bool = False,
     ) -> np.ndarray:
         """Map BEM loads onto mesh nodes.
 
@@ -1387,6 +1405,10 @@ class ForceProjector:
             The length each station's ``Np`` / ``Tp`` / ``Mp`` is integrated over (:func:`ccblade_strip_lengths` on the ``r`` / prebend /
             sweep / ``Rhub`` / ``Rtip`` of the CCBlade that made ``bem_result``; the participant hands the reference or the deformed ones).
             ``None`` builds them from ``bem_result.r`` and the reference prebend (:meth:`integration_lengths`).
+        moment_axis_follows_load : bool, optional
+            ``bem.deformed_moment_axis`` (L5 T107): the pitching moment ``Mp`` acts about the tangent ``cos(a_k) span + sin(a_k) n0`` of the axis whose
+            normal ``Np`` rides (:meth:`_strip_load_tangent`), with the same ``a_k`` as the normal: the reference one, or ``prebend_cone`` when given.
+            ``False`` (default) is the constant coned span axis, bit for bit.  The aerodynamic-centre arm and the weights are unchanged.
 
         Returns
         -------
@@ -1396,7 +1418,8 @@ class ForceProjector:
         Raises
         ------
         ValueError
-            ``prebend_cone`` or ``strip_lengths`` is given with a shape other than ``(n_strips,)``.
+            ``prebend_cone`` or ``strip_lengths`` is given with a shape other than ``(n_strips,)``; ``moment_axis_follows_load`` is true and
+            ``bem_result.Mp`` is ``None`` (the option would act on nothing: refused, not ignored).
 
         Notes
         -----
@@ -1411,6 +1434,10 @@ class ForceProjector:
         aerodynamic-centre arm are unchanged, as are the directions of ``Np`` (:meth:`_strip_load_normal`) and ``Tp`` (the rotor tangent).
         A BEM run on a deformed, shortened span is integrated over its own path when the caller hands it (the participant does).
         """
+        if moment_axis_follows_load and bem_result.Mp is None:
+            raise ValueError(
+                "bem.deformed_moment_axis: true needs the pitching moment, but the BEM result carries no Mp: the option would act on nothing"
+            )
         forces = np.zeros((self._n_nodes, 3))
         length = self.integration_lengths(bem_result, strip_lengths)
         diagnostics = ProjectionDiagnostics()
@@ -1450,10 +1477,12 @@ class ForceProjector:
             # module docstring and ``_strip_moment_axis_sign``).  The geometric
             # transfer term accounts for the moment arm between the AC and the centroid
             # of the strip nodes and is always present regardless of Mp availability.
+            # ``moment_axis_follows_load`` (T107): the axis is the tangent of the axis whose normal ``Np`` rides; default the constant coned span.
+            moment_axis = self._strip_load_tangent(k, prebend_cone) if moment_axis_follows_load else self._span_dir
             M_ac = (
                 float(bem_result.Mp[k])
                 * length[k]
-                * (-self._strip_moment_axis_sign[k] * self._span_dir)
+                * (-self._strip_moment_axis_sign[k] * moment_axis)
                 if bem_result.Mp is not None
                 else np.zeros(3)
             )

@@ -11,6 +11,7 @@ gravity off, air 1.225 kg/m3. Mesh: gmsh chord-scaled N20, AR 1, mid skin (refer
 | file | what |
 |---|---|
 | `fluid/fluid.yaml`, `solid/solid.yaml`, `precice-config.xml` | full 100 s run (dt 0.01 s). Copy of the one-way case; the ONLY functional change is `bem.deformed_twist: true`, `bem.deformed_radius: true` (the BEM twist and radii follow the shell). tilt/precone explicit and labelled |
+| `t107_n20/` | L5 T107 (`odd/tasks/l5-two-way.md`): the case of run 11790528 (T64 production N20, 60 s: `wall_flow_realisation false`, structural velocity on, `kg_use_deformed_coords false`, coupling limit 1e-6, `cone_structure true`, `web_min_thickness 0.001`, mesh `GmshBladeMesh` chord-scaled N20 / span AR 1 / mid skin / tip cap, absolute paths of this checkout) byte for byte, plus the two completed follower keys `bem.deformed_load_direction: true` and `bem.deformed_moment_axis: true` (direction of `Np`, axis of `Mp`, AeroDyn's rule; `docs/cli-reference.md`). Launched by `scripts/slurm/l5_t107_n20.sbatch` from a frozen snapshot; its pre-set reading is `logs/l5_twoway/t107/README.md`. The rigid twin of the D1-D3 delta must use the same two keys. Not run by the writer. |
 | `smoke/` | 0.5 s timing smoke, same files with `max-time 0.5` and `*_smoke` output folders |
 | `openfast_deck_manifest.json` | copy of the generated OpenFAST deck manifest (sha256 of every source and generated file, options) |
 | `../../tools/l5_twoway_openfast_deck.py` | reproducible generator of the OpenFAST decks (`--smoke S` runs each deck S seconds) |

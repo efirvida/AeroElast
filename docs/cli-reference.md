@@ -588,6 +588,7 @@ What the BEM participant takes from the structure each coupling step, one key pe
 | `deformed_precurve` | `false` | flap (out-of-plane) axis displacement as CCBlade `precurve` |
 | `deformed_presweep` | `true` | edge (in-plane) axis displacement toward the trailing edge as CCBlade `presweep` |
 | `deformed_load_direction` | `false` | the strip load normal `Np` follows the deformed flap-plane axis the BEM is given (follower loads); needs `deformed_precurve: true` |
+| `deformed_moment_axis` | `false` | the pitching moment `Mp` acts about the tangent of the axis the load normal rides (AeroDyn's rule), the reference axis or, with `deformed_load_direction`, the deformed one; no other key needed |
 | `twist_estimator` | `ring` | which section-rotation estimator feeds the BEM twist: `ring` (production, the whole ring) or `box_skin` (the skin between the outer shear-web junctions); `box_skin` needs `deformed_twist: true` |
 
 `deformed_presweep` defaults to `true` (user decision 2026-12-15; `odd/tasks/l5-two-way.md` S7, T50 / T51). It is independent of the
@@ -604,6 +605,17 @@ Rhub, Rtip)`; the fixed precone stays in `span` / `n0` (the coned structure) and
 nothing is counted twice. Flap plane only (CCBlade's cone is built from the flap-plane coordinates; `presweep` does not enter it), `Tp` stays on the
 rotor tangential, and the projector (strips, weights, widths) is not rebuilt, which is why the implicit coupling keeps its contraction. Without
 `deformed_precurve: true` the participant raises `ValueError` at construction. Default `false` is bit-identical to the participant before the key.
+
+`deformed_moment_axis` (opt-in, `odd/tasks/l5-two-way.md` T107, after T103) completes the follower rule: AeroDyn (BEM_Mod 1) applies `Mp` about the section's own axis, the tangent
+of the same axis whose normal `Np` rides, while the projector keeps `Mp` on the constant coned span axis. With the key on, the `Mp` axis is `cos(a_k) span + sin(a_k) n0` with the SAME
+`a_k` the load normal uses: the deformed one when `deformed_load_direction: true`, the **reference** one otherwise, so the key also acts in a rigid step and on a rigid twin (the
+reference prebend slope is part of AeroDyn's axis: the rigid moment share of the torque goes 0.288 -> 0.455 %). Both keys together are AeroDyn's rule for the two loads. The angle
+is the slope of the axis from the strip-mean translations (the rigid part of the section's flap-plane rotation), not an estimate of the section rotation, so it does not depend on
+`twist_estimator`; toe and the twist about the span rotate neither the load nor the axis. The aerodynamic-centre arm, the weights and `Tp` do not change. The thrust is untouched (the
+moment is realised as couples of zero resultant); the nodal torque moves by the shaft component of `Mp`. With the key on, `bem_sectional.csv` ends with the two applied angles
+(`load_cone[deg]`, `moment_axis_cone[deg]`, after `L_applied[m]`) and the participant logs the option at construction; the projector raises `ValueError` if the BEM result has no `Mp`
+(the option would act on nothing). Default `false` is bit-identical in forces and in every output file. Tests: `tests/validation/bem/test_deformed_moment_axis.py`; measurement and the
+coupled re-measurement design: `logs/l5_twoway/t107/README.md`.
 
 `twist_estimator` (opt-in, `odd/tasks/l5-two-way.md` T61) chooses which nodes of each strip's ring the section rotation (the elastic twist added to the BEM twist) is fitted on. `ring`
 (default; the key may be absent) is the production estimator, unchanged and bit-identical to the participant before the key: the antisymmetric part of the in-plane affine fit over the whole ring,

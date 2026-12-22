@@ -156,6 +156,16 @@ With the key on, the strip load normal ``cos(a_k) n0 - sin(a_k) span`` takes ``a
 flap plane only).  Only the direction changes; the projector is not rebuilt (see ``_compute_forces``).  Needs ``deformed_precurve: true``
 (``ValueError`` at construction otherwise).  Default false leaves every result of the participant bit-identical.
 
+**Deformed moment axis** (``bem.deformed_moment_axis``, default ``false``, opt-in; T107 / S5 S7 S10 of ``odd/tasks/l5-two-way.md``, after T103).
+The other half of the load direction: AeroDyn applies ``Mp`` about the section's own axis, the tangent of the axis whose normal ``Np`` rides, and the
+projector kept it on the constant coned span axis (-0.562 pp of the flexible-minus-rigid torque delta on the N20 field, T103).  With the key on the
+projector turns the ``Mp`` axis to ``cos(a_k) span + sin(a_k) n0`` with the SAME ``a_k`` the load normal rides: the deformed one when
+``deformed_load_direction`` is on, the REFERENCE one otherwise (and in a rigid step), so the key also moves the rigid twin (the reference slope of the
+prebend is in AeroDyn's axis too: the rigid moment share of the torque 0.288 -> 0.455 %).  Independent of ``deformed_load_direction`` (set both for AeroDyn's
+rule), of ``twist_estimator`` and of ``deformed_precurve``; the angle is the axis slope, not a section-rotation estimate.  The sectional csv then ends with the
+two applied angles (``load_cone[deg]``, ``moment_axis_cone[deg]``); the projector refuses the key when the BEM result has no ``Mp``.  Default false leaves every
+result and every output file of the participant bit-identical.
+
 **Section-rotation estimator** (``bem.twist_estimator``, ``ring`` (default) | ``box_skin``, opt-in; T61 / S5 S11 of
 ``odd/tasks/l5-two-way.md``).  ``ring`` is the estimator described below, untouched.  ``box_skin`` reads the same affine fit on the skin
 nodes of the strip's ring that lie between the outer shear-web junctions (both caps, without the nose and the trailing-edge panel; the
@@ -499,6 +509,15 @@ def follower_load_direction_enabled(bem_config: dict) -> bool:
     return True
 
 
+def follower_moment_axis_enabled(bem_config: dict) -> bool:
+    """``bem.deformed_moment_axis`` (default ``false``): the pitching moment acts about the tangent of the axis the load normal rides (T107).
+
+    Needs no other key: with ``deformed_load_direction`` off the axis is the reference one (the rigid twin's), with it on the deformed one.  Its input, the
+    BEM's ``Mp``, is checked where it is used (``ForceProjector.project``: ``ValueError`` when absent).
+    """
+    return bool(bem_config.get("deformed_moment_axis", False))
+
+
 def _parse_rotation_axis(bem_config: dict) -> np.ndarray:
     """Read ``rotation_axis`` (default +Y, the solid's ``rotor.rotation_axis``)."""
     axis = np.asarray(bem_config.get("rotation_axis", [0.0, 1.0, 0.0]), dtype=float).reshape(3)
@@ -610,6 +629,9 @@ class BEMFSIParticipant:
     #: The per-strip integration length (m) the last :meth:`_compute_forces` handed to ``ForceProjector.project`` (T64): what the written
     #: section force and the ``L_applied`` outputs are built from.  ``None`` until a window has been computed (a bare participant).
     _applied_lengths: np.ndarray | None = None
+    #: The per-strip prebend cone angle (rad) the last :meth:`_compute_forces` handed to ``ForceProjector.project`` (``bem.deformed_load_direction``), ``None`` =
+    #: the projector's reference angle (T107: what the ``load_cone[deg]`` / ``moment_axis_cone[deg]`` columns of ``bem_sectional.csv`` are built from).
+    _applied_load_cone: np.ndarray | None = None
 
     def __init__(
         self,
@@ -636,6 +658,13 @@ class BEMFSIParticipant:
         self._blade_aero = blade_aero
         self._bem_cfg = bem_config
         follower_load_direction_enabled(bem_config)  # T58: refuse the key without the deformed precurve at construction
+        if follower_moment_axis_enabled(bem_config):
+            logger.info(
+                "bem.deformed_moment_axis on: Mp acts about the tangent of the axis the load normal rides (%s); the sectional csv carries the applied angles (T107)",
+                "the DEFORMED axis, bem.deformed_load_direction on"
+                if follower_load_direction_enabled(bem_config)
+                else "the REFERENCE axis, bem.deformed_load_direction off",
+            )
         twist_estimator_mode(bem_config)  # T61: refuse a bad twist_estimator at construction
         if self._twist_feedback_scale() != 1.0:
             logger.warning(
@@ -1919,12 +1948,15 @@ class BEMFSIParticipant:
             bem_kwargs["structural_velocity"] = self._strip_structural_velocity(velocities)
 
         disp_max = float(np.max(np.linalg.norm(displacements, axis=1)))
+        # T107 (bem.deformed_moment_axis): the keyword only with the key on, so every key-off call is the call of before the key existed
+        axis_kwargs: dict = {"moment_axis_follows_load": True} if follower_moment_axis_enabled(self._bem_cfg) else {}
 
         if disp_max < 1e-12:
             # Zero displacement — use pre-built reference solver and projector
             bem_result = self._bem_solver.compute(v_inf, omega, pitch, azimuth=azimuth, **bem_kwargs)
             self._applied_lengths = self._integration_lengths(self._blade_aero)
-            forces = self._projector.project(bem_result, strip_lengths=self._applied_lengths)
+            self._applied_load_cone = None
+            forces = self._projector.project(bem_result, strip_lengths=self._applied_lengths, **axis_kwargs)
             return forces, bem_result
 
         # -- Deformed geometry pipeline ------------------------------------
@@ -1962,10 +1994,11 @@ class BEMFSIParticipant:
         bem_result = bem_solver.compute(v_inf, omega, pitch, azimuth=azimuth, **bem_kwargs)
         lengths = self._integration_lengths(deformed_aero)
         self._applied_lengths = lengths
+        self._applied_load_cone = load_cone
         if load_cone is None:
-            forces = self._projector.project(bem_result, strip_lengths=lengths)
+            forces = self._projector.project(bem_result, strip_lengths=lengths, **axis_kwargs)
         else:
-            forces = self._projector.project(bem_result, prebend_cone=load_cone, strip_lengths=lengths)
+            forces = self._projector.project(bem_result, prebend_cone=load_cone, strip_lengths=lengths, **axis_kwargs)
         return forces, bem_result
 
     # -----------------------------------------------------------------------
@@ -2185,6 +2218,13 @@ class BEMFSIParticipant:
             # last column, so that positional readers of the columns above keep working (T64)
             names.append("L_applied[m]")
             cols.append(np.asarray(self._applied_lengths, dtype=float))
+        if follower_moment_axis_enabled(self._bem_cfg):
+            # T107 provenance, after L_applied so that every earlier column keeps its position: the angle the load normal rode and the angle the
+            # pitching-moment axis was turned by in this window (one angle: the axis is the tangent of the axis the normal is perpendicular to)
+            cone = self._projector._strip_prebend_cone if self._applied_load_cone is None else self._applied_load_cone
+            deg = np.degrees(np.asarray(cone, dtype=float))
+            names += ["load_cone[deg]", "moment_axis_cone[deg]"]
+            cols += [deg, deg]
         data = np.column_stack(cols)
         np.savetxt(
             ts_dir / "bem_sectional.csv",

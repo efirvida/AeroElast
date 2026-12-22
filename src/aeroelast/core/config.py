@@ -543,6 +543,9 @@ class BEMConfig:
     # path), not the reference blade's; only the direction of ``Np`` changes, the projector is not rebuilt.  Opt-in; needs
     # ``deformed_precurve: true`` (``ValueError`` otherwise).  False is the reference direction, bit-identical to before the key.
     deformed_load_direction: bool = False
+    # L5 T107 (S5 S7 S10): the pitching moment ``Mp`` acts about the tangent of the axis the load normal rides (AeroDyn's rule): the reference axis, or the
+    # deformed one together with ``deformed_load_direction``.  Opt-in, no prerequisite; False is the constant coned span axis, bit-identical to before the key.
+    deformed_moment_axis: bool = False
     # L5 T61 (S5 S11): which section-rotation estimator feeds the BEM twist.  ``ring`` (default) is the production estimator, bit-identical to
     # before the key; ``box_skin`` reads the skin between the outer shear-web junctions (T53 ``skin_between_arc``; not the T53 ``box``, which
     # needs web displacements the BEM never receives).  Needs ``deformed_twist: true`` (``ValueError`` otherwise).

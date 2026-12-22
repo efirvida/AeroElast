@@ -1,0 +1,24 @@
+working-tree start 2026-12-22T19:24:44-03:00
+
+IMPORT PROOF aeroelast /scratch/leahk/eduardo.donestevez/fem-shell/src/aeroelast/__init__.py (expected under /scratch/leahk/eduardo.donestevez/fem-shell/src)
+IMPORT PROOF aeroelast.solvers.bem.force_projection /scratch/leahk/eduardo.donestevez/fem-shell/src/aeroelast/solvers/bem/force_projection.py (expected under /scratch/leahk/eduardo.donestevez/fem-shell/src)
+IMPORT PROOF aeroelast.solvers.bem.fsi_participant /scratch/leahk/eduardo.donestevez/fem-shell/src/aeroelast/solvers/bem/fsi_participant.py (expected under /scratch/leahk/eduardo.donestevez/fem-shell/src)
+[  174.1s] case bem keys {'deformed_precurve': True, 'deformed_presweep': True, 'deformed_load_direction': None, 'deformed_moment_axis': None, 'twist_estimator': None}
+WARNING:aeroelast.solvers.bem.force_projection:BEM->shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=53 skipped_rings=0 (rings, in 0 of 53 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+[  180.7s] rigid/dead: nodal torque 6664847.2 thrust 829657.5
+[  187.2s] rigid/follow: nodal torque 6664847.2 thrust 829657.5
+[  193.7s] rigid/axis: nodal torque 6676226.4 thrust 829657.5
+[  200.1s] rigid/full: nodal torque 6676226.4 thrust 829657.5
+[  208.0s] flex/dead: nodal torque 6374433.2 thrust 737139.9
+[  215.8s] flex/follow: nodal torque 6500715.5 thrust 741121.7
+[  224.0s] flex/axis: nodal torque 6385784.7 thrust 737139.9
+[  231.8s] flex/full: nodal torque 6473945.0 thrust 741121.7
+[  231.8s] G-off-T103: PASS {"max_abs_difference": 2.0489096641540527e-08, "max_rel_difference": 2.1375934242273787e-14, "worst": "rigid/dead/Qt", "compared": 32, "rtol": 1e-12}
+[  231.8s] G-off: PASS {"max_abs_difference": 3.259629011154175e-08, "max_rel_difference": 1.096157907943703e-13, "worst": "rigid/dead/Qt", "compared": 32, "rtol": 1e-12}
+[  231.8s] G-dir: PASS {"value": 1.8947516107167943, "reference": 1.8809, "band": 0.15}
+[  231.8s] G-dir-D3: PASS {"value": 0.47992909202269196, "reference": 0.4799, "band": 0.05}
+[  231.8s] G-axis: PASS {"value": -0.5672295756163237, "reference": -0.5625, "band": 0.1}
+[  231.8s] G-thrust: PASS {"value": 2.1316282072803006e-14, "reference": 0.0, "band": 0.0001}
+[  231.8s] G-rigid-moment: PASS {"value": 0.17073524369184412, "reference": 0.1713, "band": 0.03}
+[  231.9s] wrote logs/l5_twoway/t107/replay_n20.json
+working-tree rc 0 2026-12-22T19:28:37-03:00

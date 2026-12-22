@@ -1,0 +1,6 @@
+HEAD-copy-run2 start 2026-12-22T19:19:00-03:00
+[  213.0s] flex/follow: nodal torque 6500715.5 thrust 741121.7
+[  213.0s] G-off-T103: PASS {"max_abs_difference": 8.381903171539307e-09, "max_rel_difference": 9.798728256658304e-14, "worst": "flex/follow/torque_X", "compared": 32, "rtol": 1e-12}
+[  213.0s] G-off: FAIL {"max_abs_difference": 7.450580596923828e-09, "max_rel_difference": 9.747426014475986e-15, "worst": "rigid/dead/torque", "compared": 32, "rtol": 0.0}
+[  213.1s] wrote logs/l5_twoway/t107/replay_n20_head_copy_run2.json
+HEAD-copy-run2 rc 1 2026-12-22T19:22:34-03:00

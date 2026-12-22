@@ -1,0 +1,4 @@
+tests/test_span_direction_default.py ....                                [ 83%]
+tests/test_aero_fsi_dispatch.py ..............                           [100%]
+
+======================== 83 passed in 120.03s (0:02:00) ========================

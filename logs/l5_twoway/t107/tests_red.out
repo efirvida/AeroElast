@@ -1,0 +1,45 @@
+------------------------------ Captured log call -------------------------------
+WARNING  aeroelast.solvers.bem.force_projection:force_projection.py:1499 BEM->shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=50 skipped_rings=0 (rings, in 0 of 50 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+_ test_sectional_csv_ends_with_the_applied_angles_when_the_key_is_on[True-False] _
+tests/validation/bem/test_deformed_moment_axis.py:257: in test_sectional_csv_ends_with_the_applied_angles_when_the_key_is_on
+    assert names[-3:] == ["L_applied[m]", "load_cone[deg]", "moment_axis_cone[deg]"]
+E   AssertionError: assert ['cm', 'Mp[N....L_applied[m]'] == ['L_applied[m...is_cone[deg]']
+E     
+E     At index 0 diff: 'cm' != 'L_applied[m]'
+E     Use -v to get more diff
+------------------------------ Captured log call -------------------------------
+WARNING  aeroelast.solvers.bem.force_projection:force_projection.py:1499 BEM->shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=50 skipped_rings=0 (rings, in 0 of 50 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+_ test_sectional_csv_ends_with_the_applied_angles_when_the_key_is_on[False-True] _
+tests/validation/bem/test_deformed_moment_axis.py:257: in test_sectional_csv_ends_with_the_applied_angles_when_the_key_is_on
+    assert names[-3:] == ["L_applied[m]", "load_cone[deg]", "moment_axis_cone[deg]"]
+E   AssertionError: assert ['cm', 'Mp[N....L_applied[m]'] == ['L_applied[m...is_cone[deg]']
+E     
+E     At index 0 diff: 'cm' != 'L_applied[m]'
+E     Use -v to get more diff
+------------------------------ Captured log call -------------------------------
+WARNING  aeroelast.solvers.bem.force_projection:force_projection.py:1499 BEM->shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=50 skipped_rings=0 (rings, in 0 of 50 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+_ test_sectional_csv_ends_with_the_applied_angles_when_the_key_is_on[False-False] _
+tests/validation/bem/test_deformed_moment_axis.py:257: in test_sectional_csv_ends_with_the_applied_angles_when_the_key_is_on
+    assert names[-3:] == ["L_applied[m]", "load_cone[deg]", "moment_axis_cone[deg]"]
+E   AssertionError: assert ['cm', 'Mp[N....L_applied[m]'] == ['L_applied[m...is_cone[deg]']
+E     
+E     At index 0 diff: 'cm' != 'L_applied[m]'
+E     Use -v to get more diff
+------------------------------ Captured log call -------------------------------
+WARNING  aeroelast.solvers.bem.force_projection:force_projection.py:1499 BEM->shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=50 skipped_rings=0 (rings, in 0 of 50 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+=========================== short test summary info ============================
+FAILED tests/validation/bem/test_deformed_moment_axis.py::test_default_and_false_are_the_same_call_and_the_axis_is_the_coned_span
+FAILED tests/validation/bem/test_deformed_moment_axis.py::test_option_on_without_deformation_turns_the_axis_to_the_tangent_of_the_reference_axis
+FAILED tests/validation/bem/test_deformed_moment_axis.py::test_option_on_changes_nothing_on_a_straight_blade_bitwise
+FAILED tests/validation/bem/test_deformed_moment_axis.py::test_option_on_with_the_reference_angle_handed_equals_not_handing_it_on_a_prebent_blade
+FAILED tests/validation/bem/test_deformed_moment_axis.py::test_a_rigid_flap_rotation_rotates_the_np_force_and_the_mp_axis_by_exactly_that_rotation
+FAILED tests/validation/bem/test_deformed_moment_axis.py::test_key_off_or_absent_calls_the_projector_exactly_as_before[cfg1]
+FAILED tests/validation/bem/test_deformed_moment_axis.py::test_key_on_hands_the_projector_the_keyword_in_both_branches[False]
+FAILED tests/validation/bem/test_deformed_moment_axis.py::test_key_on_hands_the_projector_the_keyword_in_both_branches[True]
+FAILED tests/validation/bem/test_deformed_moment_axis.py::test_follower_moment_axis_enabled_reads_the_key_and_defaults_off
+FAILED tests/validation/bem/test_deformed_moment_axis.py::test_option_on_without_a_pitching_moment_is_refused_not_ignored
+FAILED tests/validation/bem/test_deformed_moment_axis.py::test_sectional_csv_ends_with_the_applied_angles_when_the_key_is_on[True-True]
+FAILED tests/validation/bem/test_deformed_moment_axis.py::test_sectional_csv_ends_with_the_applied_angles_when_the_key_is_on[True-False]
+FAILED tests/validation/bem/test_deformed_moment_axis.py::test_sectional_csv_ends_with_the_applied_angles_when_the_key_is_on[False-True]
+FAILED tests/validation/bem/test_deformed_moment_axis.py::test_sectional_csv_ends_with_the_applied_angles_when_the_key_is_on[False-False]
+=================== 14 failed, 2 passed in 66.29s (0:01:06) ====================
