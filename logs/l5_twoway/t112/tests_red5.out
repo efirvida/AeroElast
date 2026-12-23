@@ -1,0 +1,25 @@
+tools/tests/test_l5tw_t112.py:404: in test_g_box_f_runs_the_tools_pipeline_on_the_tapered_box_force_cases
+    got = T.g_box_force()
+          ^^^^^^^^^^^^^
+E   AttributeError: module 'l5tw_t112' has no attribute 'g_box_force'
+_________________ test_g_box_f_fails_for_a_flipped_torque_sign _________________
+tools/tests/test_l5tw_t112.py:414: in test_g_box_f_fails_for_a_flipped_torque_sign
+    assert not T.g_box_force(sign=-1.0)["pass"]  # the mutant the verifier found: a wrong sign of T_ext must not pass
+               ^^^^^^^^^^^^^
+E   AttributeError: module 'l5tw_t112' has no attribute 'g_box_force'
+________________ test_tip_force_segment_net_with_the_two_frames ________________
+tools/tests/test_l5tw_t112.py:422: in test_tip_force_segment_net_with_the_two_frames
+    z = T.tip_force_segment_net(doc, "zL100", prisms, axis, 0.5, 0.6, "z")
+        ^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'l5tw_t112' has no attribute 'tip_force_segment_net'
+=========================== short test summary info ============================
+FAILED tools/tests/test_l5tw_t112.py::test_tangent_torque_of_a_prebent_axis_is_mz_plus_sy_my
+FAILED tools/tests/test_l5tw_t112.py::test_a_k_with_the_tangent_torque_recovers_zero_for_a_twist_built_from_that_torque
+FAILED tools/tests/test_l5tw_t112.py::test_the_yaml_slopes_are_the_prebend_slopes
+FAILED tools/tests/test_l5tw_t112.py::test_the_old_mz_only_a_k_is_still_reproducible_and_differs_from_the_tangent_one
+FAILED tools/tests/test_l5tw_t112.py::test_the_box_skin_estimator_reads_the_span_component_of_the_rotation_vector
+FAILED tools/tests/test_l5tw_t112.py::test_torsion_from_read_is_the_inverse_of_the_beam_kinematics
+FAILED tools/tests/test_l5tw_t112.py::test_g_box_f_runs_the_tools_pipeline_on_the_tapered_box_force_cases
+FAILED tools/tests/test_l5tw_t112.py::test_g_box_f_fails_for_a_flipped_torque_sign
+FAILED tools/tests/test_l5tw_t112.py::test_tip_force_segment_net_with_the_two_frames
+=================== 9 failed, 27 passed in 95.58s (0:01:35) ====================

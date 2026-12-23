@@ -1,3 +1,5 @@
+> **SUPERSEDED on the torque frame by `RESULT_rev1.md` (2026-12-23): the A_K values and the "net coupling about zero" reading of section 3 are wrong in definition (M_z only instead of M . t) and withdrawn; the gates, G-sc, the withheld status and sections 4 - 8 otherwise stand.**
+
 # L5 T112 RESULT (2026-12-23): C1-R, the net taper-type coupling A_K(r) of the production free shell blade, N20 and N30, with C0 as step 0
 
 **Specs covered: S5, S6, S12** (sizing only; no W / D row class, band, table, anchor, registry, default or store row changed; `odd/tasks/l5-two-way.md`, `src/`, `crates/`, AGENTS.md and skills NOT touched; nothing committed).

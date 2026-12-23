@@ -1,0 +1,2 @@
+M_z-only frame vs committed result.json: max |dA_K| = 0.000e+00 deg
+{"gates": {"G-sc": null, "G-T": true, "tool_replay": true, "G-box-F": true, "G-ctl": true}, "G-mesh": {"0.5": true, "0.6": true, "0.8": true, "0.95": false}, "A_K": {"N20_run": {"0.5": [-0.0298, false], "0.6": [-0.0391, false], "0.8": [-0.147, false], "0.95": [NaN, false]}, "N20_t14": {"0.5": [-0.0271, false], "0.6": [-0.0354, false], "0.8": [-0.1409, false], "0.95": [NaN, false]}, "N30_t14": {"0.5": [-0.021, false], "0.6": [-0.0305, false], "0.8": [-0.1477, false], "0.95": [NaN, false]}}}

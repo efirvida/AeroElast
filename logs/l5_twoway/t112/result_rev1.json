@@ -1,0 +1,987 @@
+{
+ "preset_sha256": "b1ab65e3e3018f9f254ca54ea3be8c453e506615c0f5b4e0d9d0ee88801f2970",
+ "tool_sha256": "ae47b0f0473cf68fb0df2ad47a9f7492ab0f202d2c13395c8355420b5f4e9dca",
+ "torque_frame": "tangent",
+ "gates": {
+  "G-sc": {
+   "all": {
+    "pass": false,
+    "failed": [
+     0.4
+    ],
+    "per_station": {
+     "0.25": {
+      "delta": -0.0027680327252561088,
+      "tol": 0.003,
+      "ok": true
+     },
+     "0.3": {
+      "delta": -0.0028193156338779113,
+      "tol": 0.003,
+      "ok": true
+     },
+     "0.35": {
+      "delta": -0.0025508181391775686,
+      "tol": 0.003,
+      "ok": true
+     },
+     "0.4": {
+      "delta": -0.011933174654455633,
+      "tol": 0.003,
+      "ok": false
+     },
+     "0.45": {
+      "delta": -0.0023235654366481617,
+      "tol": 0.003,
+      "ok": true
+     },
+     "0.5": {
+      "delta": -0.0014453349897413925,
+      "tol": 0.003,
+      "ok": true
+     },
+     "0.55": {
+      "delta": -0.0002555722555459411,
+      "tol": 0.003,
+      "ok": true
+     },
+     "0.6": {
+      "delta": -0.00031424332483043216,
+      "tol": 0.003,
+      "ok": true
+     },
+     "0.65": {
+      "delta": -0.0003971455093970677,
+      "tol": 0.003,
+      "ok": true
+     },
+     "0.7": {
+      "delta": -0.0011122368818255735,
+      "tol": 0.002,
+      "ok": true
+     },
+     "0.76": {
+      "delta": -0.0016532356090049605,
+      "tol": 0.002,
+      "ok": true
+     },
+     "0.8": {
+      "delta": -0.0011491225446919606,
+      "tol": 0.002,
+      "ok": true
+     }
+    }
+   },
+   "N30_minus_N20_info": {
+    "0.25": -0.004441979627291176,
+    "0.3": -0.0010947553690112688,
+    "0.35": -0.0006522412552935619,
+    "0.4": -0.0006273655813999329,
+    "0.45": 0.00010104026477041061,
+    "0.5": -0.0006900874791870293,
+    "0.55": -0.0009899237856268034,
+    "0.6": -0.0007373779588614737,
+    "0.65": -0.0005642644310371592,
+    "0.7": -0.0005313668011749373,
+    "0.76": -0.0005289032079227873,
+    "0.8": -0.0009707360120311814
+   },
+   "per_radius": {
+    "0.5": {
+     "pass": false,
+     "failed": [
+      0.4
+     ],
+     "per_station": {
+      "0.25": {
+       "delta": -0.0027680327252561088,
+       "tol": 0.003,
+       "ok": true
+      },
+      "0.3": {
+       "delta": -0.0028193156338779113,
+       "tol": 0.003,
+       "ok": true
+      },
+      "0.35": {
+       "delta": -0.0025508181391775686,
+       "tol": 0.003,
+       "ok": true
+      },
+      "0.4": {
+       "delta": -0.011933174654455633,
+       "tol": 0.003,
+       "ok": false
+      },
+      "0.45": {
+       "delta": -0.0023235654366481617,
+       "tol": 0.003,
+       "ok": true
+      },
+      "0.5": {
+       "delta": -0.0014453349897413925,
+       "tol": 0.003,
+       "ok": true
+      }
+     },
+     "info_integral_twist_error_deg": 0.010968219085537136,
+     "info_N30_minus_N20_integral_twist_error_deg": 0.0018102198184510867
+    },
+    "0.6": {
+     "pass": false,
+     "failed": [
+      0.4
+     ],
+     "per_station": {
+      "0.25": {
+       "delta": -0.0027680327252561088,
+       "tol": 0.003,
+       "ok": true
+      },
+      "0.3": {
+       "delta": -0.0028193156338779113,
+       "tol": 0.003,
+       "ok": true
+      },
+      "0.35": {
+       "delta": -0.0025508181391775686,
+       "tol": 0.003,
+       "ok": true
+      },
+      "0.4": {
+       "delta": -0.011933174654455633,
+       "tol": 0.003,
+       "ok": false
+      },
+      "0.45": {
+       "delta": -0.0023235654366481617,
+       "tol": 0.003,
+       "ok": true
+      },
+      "0.5": {
+       "delta": -0.0014453349897413925,
+       "tol": 0.003,
+       "ok": true
+      },
+      "0.55": {
+       "delta": -0.0002555722555459411,
+       "tol": 0.003,
+       "ok": true
+      },
+      "0.6": {
+       "delta": -0.00031424332483043216,
+       "tol": 0.003,
+       "ok": true
+      }
+     },
+     "info_integral_twist_error_deg": 0.012356782214708338,
+     "info_N30_minus_N20_integral_twist_error_deg": 0.003417110801075281
+    },
+    "0.8": {
+     "pass": false,
+     "failed": [
+      0.4
+     ],
+     "per_station": {
+      "0.25": {
+       "delta": -0.0027680327252561088,
+       "tol": 0.003,
+       "ok": true
+      },
+      "0.3": {
+       "delta": -0.0028193156338779113,
+       "tol": 0.003,
+       "ok": true
+      },
+      "0.35": {
+       "delta": -0.0025508181391775686,
+       "tol": 0.003,
+       "ok": true
+      },
+      "0.4": {
+       "delta": -0.011933174654455633,
+       "tol": 0.003,
+       "ok": false
+      },
+      "0.45": {
+       "delta": -0.0023235654366481617,
+       "tol": 0.003,
+       "ok": true
+      },
+      "0.5": {
+       "delta": -0.0014453349897413925,
+       "tol": 0.003,
+       "ok": true
+      },
+      "0.55": {
+       "delta": -0.0002555722555459411,
+       "tol": 0.003,
+       "ok": true
+      },
+      "0.6": {
+       "delta": -0.00031424332483043216,
+       "tol": 0.003,
+       "ok": true
+      },
+      "0.65": {
+       "delta": -0.0003971455093970677,
+       "tol": 0.003,
+       "ok": true
+      },
+      "0.7": {
+       "delta": -0.0011122368818255735,
+       "tol": 0.002,
+       "ok": true
+      },
+      "0.76": {
+       "delta": -0.0016532356090049605,
+       "tol": 0.002,
+       "ok": true
+      },
+      "0.8": {
+       "delta": -0.0011491225446919606,
+       "tol": 0.002,
+       "ok": true
+      }
+     },
+     "info_integral_twist_error_deg": 0.019287896856083307,
+     "info_N30_minus_N20_integral_twist_error_deg": 0.0075723885621949375
+    },
+    "0.95": {
+     "pass": false,
+     "failed": [
+      0.4,
+      0.9,
+      0.95
+     ],
+     "per_station": {
+      "0.25": {
+       "delta": -0.0027680327252561088,
+       "tol": 0.003,
+       "ok": true
+      },
+      "0.3": {
+       "delta": -0.0028193156338779113,
+       "tol": 0.003,
+       "ok": true
+      },
+      "0.35": {
+       "delta": -0.0025508181391775686,
+       "tol": 0.003,
+       "ok": true
+      },
+      "0.4": {
+       "delta": -0.011933174654455633,
+       "tol": 0.003,
+       "ok": false
+      },
+      "0.45": {
+       "delta": -0.0023235654366481617,
+       "tol": 0.003,
+       "ok": true
+      },
+      "0.5": {
+       "delta": -0.0014453349897413925,
+       "tol": 0.003,
+       "ok": true
+      },
+      "0.55": {
+       "delta": -0.0002555722555459411,
+       "tol": 0.003,
+       "ok": true
+      },
+      "0.6": {
+       "delta": -0.00031424332483043216,
+       "tol": 0.003,
+       "ok": true
+      },
+      "0.65": {
+       "delta": -0.0003971455093970677,
+       "tol": 0.003,
+       "ok": true
+      },
+      "0.7": {
+       "delta": -0.0011122368818255735,
+       "tol": 0.002,
+       "ok": true
+      },
+      "0.76": {
+       "delta": -0.0016532356090049605,
+       "tol": 0.002,
+       "ok": true
+      },
+      "0.8": {
+       "delta": -0.0011491225446919606,
+       "tol": 0.002,
+       "ok": true
+      },
+      "0.9": {
+       "delta": NaN,
+       "tol": 0.002,
+       "ok": false
+      },
+      "0.95": {
+       "delta": NaN,
+       "tol": 0.002,
+       "ok": false
+      }
+     },
+     "info_integral_twist_error_deg": 0.023967416744656828,
+     "info_N30_minus_N20_integral_twist_error_deg": 0.011503343640608336
+    }
+   }
+  },
+  "G-T": {
+   "pass": true,
+   "missing": {
+    "N14": [
+     0.9,
+     0.95
+    ],
+    "N20": [
+     0.9,
+     0.95
+    ],
+    "N30": [
+     0.9,
+     0.95
+    ]
+   },
+   "ratios": {
+    "N14": {
+     "0.25": 1.0,
+     "0.3": 1.0,
+     "0.35": 1.0,
+     "0.4": 1.0,
+     "0.45": 1.0,
+     "0.5": 1.0,
+     "0.55": 1.0,
+     "0.6": 1.0,
+     "0.65": 1.0,
+     "0.7": 1.0,
+     "0.76": 1.0,
+     "0.8": 1.0
+    },
+    "N20": {
+     "0.25": 1.0,
+     "0.3": 1.0,
+     "0.35": 1.0,
+     "0.4": 1.0,
+     "0.45": 1.0,
+     "0.5": 1.0,
+     "0.55": 1.0,
+     "0.6": 1.0,
+     "0.65": 1.0,
+     "0.7": 1.0,
+     "0.76": 1.0,
+     "0.8": 1.0
+    },
+    "N30": {
+     "0.25": 1.0,
+     "0.3": 1.0,
+     "0.35": 1.0,
+     "0.4": 1.0,
+     "0.45": 1.0,
+     "0.5": 1.0,
+     "0.55": 1.0,
+     "0.6": 1.0,
+     "0.65": 1.0,
+     "0.7": 1.0,
+     "0.76": 1.0,
+     "0.8": 1.0
+    }
+   }
+  },
+  "tool_replay": {
+   "ratio": [
+    0.9889717215119278,
+    1.0189641645178316,
+    1.0300047897502824
+   ],
+   "stored_ratio": [
+    0.9889717215119279,
+    1.0189641645178316,
+    1.0300047897502824
+   ],
+   "pass": true,
+   "position_fraction_stored": [
+    0.9761275878779712,
+    0.8789608064853908,
+    0.8026959398234003
+   ],
+   "pre_set_band": [
+    0.8,
+    0.98
+   ],
+   "windows": "a b c"
+  },
+  "G-box-F": {
+   "fraction": [
+    0.9696486312719476,
+    0.9112920218859444,
+    0.8602376060877913
+   ],
+   "A_win_deg": [
+    -0.001498568850253112,
+    -0.0016669053566019099,
+    -0.001699859995497853
+   ],
+   "A_M4_deg": [
+    -0.0015454761672662265,
+    -0.0018291670689184818,
+    -0.0019760354388928844
+   ],
+   "spread_over_p": [
+    1.1197240420831147e-05,
+    6.328691082858992e-05,
+    0.00012167248223828313
+   ],
+   "c_sc0": -0.1758241157588625,
+   "GJ0": 128132641.03152458,
+   "pass": true,
+   "stored_position_fraction": [
+    0.9761275878779712,
+    0.8789608064853908,
+    0.8026959398234003
+   ],
+   "band": [
+    0.8,
+    0.98
+   ],
+   "sign": 1.0
+  },
+  "G-ctl": {
+   "max_abs_diff_deg": 3.348432642269472e-13,
+   "n_strips": 53,
+   "nan_pattern_equal": true,
+   "pass": true
+  },
+  "G-mesh": {
+   "0.5": {
+    "dA": 0.00571094483543938,
+    "tol": 0.05,
+    "pass": true
+   },
+   "0.6": {
+    "dA": 0.0036290621736811968,
+    "tol": 0.05,
+    "pass": true
+   },
+   "0.8": {
+    "dA": 0.012512219256643808,
+    "tol": 0.05,
+    "pass": true
+   },
+   "0.95": {
+    "dA": NaN,
+    "tol": 0.05,
+    "pass": false
+   }
+  }
+ },
+ "A_K": {
+  "N20_run": {
+   "0.5": {
+    "frac": 0.5,
+    "stations": [
+     0.25,
+     0.3,
+     0.35,
+     0.4,
+     0.45,
+     0.5
+    ],
+    "theta_0": 0.0553064823470081,
+    "theta_r": -0.2748049860667931,
+    "torque_frame": "tangent",
+    "A_K": 0.05306500051846824,
+    "integral_deg": -0.3831764689322694,
+    "T_ext_z0_Nm": -151161.47231018686,
+    "T_ext_zr_Nm": -97460.61122008764,
+    "A_K_h_sc_zero": 0.05761776379217043,
+    "info_A_K_box_mask_prism": 0.031215099336785457,
+    "info_A_K_table_0R": 0.018978725244394923,
+    "info_A_K_torsion_about_tangent": 0.030600771304024308,
+    "info_read_axis_term_deg": {
+     "at_eta0.25": -0.00028379239571595837,
+     "at_radius": -0.02274802161015989
+    },
+    "G-sc": false,
+    "decided_on_gates": false,
+    "G-mesh": true,
+    "reported_as_result": false
+   },
+   "0.6": {
+    "frac": 0.6,
+    "stations": [
+     0.25,
+     0.3,
+     0.35,
+     0.4,
+     0.45,
+     0.5,
+     0.55,
+     0.6
+    ],
+    "theta_0": 0.0553064823470081,
+    "theta_r": -0.4932954964958786,
+    "torque_frame": "tangent",
+    "A_K": 0.19917911858835213,
+    "integral_deg": -0.7477810974312389,
+    "T_ext_z0_Nm": -151161.47231018686,
+    "T_ext_zr_Nm": -91943.82313807623,
+    "A_K_h_sc_zero": 0.2093834335279524,
+    "info_A_K_box_mask_prism": 0.1508356071160808,
+    "info_A_K_table_0R": 0.14406192482639202,
+    "info_A_K_torsion_about_tangent": 0.15369861472353288,
+    "info_read_axis_term_deg": {
+     "at_eta0.25": -0.00028379239571595837,
+     "at_radius": -0.045764296260535214
+    },
+    "G-sc": false,
+    "decided_on_gates": false,
+    "G-mesh": true,
+    "reported_as_result": false,
+    "closure_ratio_vs_G_K": 0.8490158507602392,
+    "range_check_0_0.65": true,
+    "size_band": "LOW",
+    "P-2": "REPLICATED",
+    "W_row_edges": {
+     "W1": {
+      "A_P_L0_low": 0.2935791185883521,
+      "A_P_L0_high": 0.3195791185883521,
+      "class_low": {
+       "class": "EXPLAINED",
+       "fragile": false
+      },
+      "class_high": {
+       "class": "EXPLAINED",
+       "fragile": false
+      }
+     }
+    }
+   },
+   "0.8": {
+    "frac": 0.8,
+    "stations": [
+     0.25,
+     0.3,
+     0.35,
+     0.4,
+     0.45,
+     0.5,
+     0.55,
+     0.6,
+     0.65,
+     0.7,
+     0.76,
+     0.8
+    ],
+    "theta_0": 0.0553064823470081,
+    "theta_r": -1.947398601923022,
+    "torque_frame": "tangent",
+    "A_K": 0.6527663168836288,
+    "integral_deg": -2.655471401153659,
+    "T_ext_z0_Nm": -151161.47231018686,
+    "T_ext_zr_Nm": -68669.42119518737,
+    "A_K_h_sc_zero": 0.6876252832013838,
+    "info_A_K_box_mask_prism": 0.5092974831653359,
+    "info_A_K_table_0R": 0.1319442935998425,
+    "info_A_K_torsion_about_tangent": 0.5670226783735681,
+    "info_read_axis_term_deg": {
+     "at_eta0.25": -0.00028379239571595837,
+     "at_radius": -0.08602743090577666
+    },
+    "G-sc": false,
+    "decided_on_gates": false,
+    "G-mesh": true,
+    "reported_as_result": false,
+    "closure_ratio_vs_G_K": 2.3797532514897153,
+    "range_check_0_0.65": false,
+    "W_row_edges": {
+     "W2": {
+      "A_P_L0_low": 0.9142663168836289,
+      "A_P_L0_high": 0.9142663168836289,
+      "class_low": {
+       "class": "OVERSHOOT",
+       "fragile": false
+      },
+      "class_high": {
+       "class": "OVERSHOOT",
+       "fragile": false
+      }
+     }
+    }
+   },
+   "0.95": {
+    "A_K": NaN,
+    "info_A_K_table_0R": -0.00694837023692374,
+    "G-sc": false,
+    "decided_on_gates": false,
+    "G-mesh": false,
+    "reported_as_result": false
+   }
+  },
+  "N20_t14": {
+   "0.5": {
+    "frac": 0.5,
+    "stations": [
+     0.25,
+     0.3,
+     0.35,
+     0.4,
+     0.45,
+     0.5
+    ],
+    "theta_0": 0.054239166360901425,
+    "theta_r": -0.2731924826138559,
+    "torque_frame": "tangent",
+    "A_K": 0.05574481995751207,
+    "integral_deg": -0.3831764689322694,
+    "T_ext_z0_Nm": -151161.47231018686,
+    "T_ext_zr_Nm": -97460.61122008764,
+    "A_K_h_sc_zero": 0.06029758323121426,
+    "info_A_K_box_mask_prism": 0.033894918775829286,
+    "info_A_K_table_0R": 0.021658544683438752,
+    "info_A_K_torsion_about_tangent": 0.033281179715631125,
+    "info_read_axis_term_deg": {
+     "at_eta0.25": -0.00028379263605086426,
+     "at_radius": -0.022747432877931805
+    },
+    "G-sc": false,
+    "decided_on_gates": false,
+    "G-mesh": true,
+    "reported_as_result": false
+   },
+   "0.6": {
+    "frac": 0.6,
+    "stations": [
+     0.25,
+     0.3,
+     0.35,
+     0.4,
+     0.45,
+     0.5,
+     0.55,
+     0.6
+    ],
+    "theta_0": 0.054239166360901425,
+    "theta_r": -0.49074984929905413,
+    "torque_frame": "tangent",
+    "A_K": 0.20279208177128338,
+    "integral_deg": -0.7477810974312389,
+    "T_ext_z0_Nm": -151161.47231018686,
+    "T_ext_zr_Nm": -91943.82313807623,
+    "A_K_h_sc_zero": 0.21299639671088366,
+    "info_A_K_box_mask_prism": 0.15444857029901204,
+    "info_A_K_table_0R": 0.14767488800932327,
+    "info_A_K_torsion_about_tangent": 0.1573144539340464,
+    "info_read_axis_term_deg": {
+     "at_eta0.25": -0.00028379263605086426,
+     "at_radius": -0.045761420473287864
+    },
+    "G-sc": false,
+    "decided_on_gates": false,
+    "G-mesh": true,
+    "reported_as_result": false,
+    "closure_ratio_vs_G_K": 0.8644163758366725,
+    "range_check_0_0.65": true,
+    "size_band": "LOW",
+    "P-2": "REPLICATED",
+    "W_row_edges": {
+     "W1": {
+      "A_P_L0_low": 0.29719208177128337,
+      "A_P_L0_high": 0.32319208177128333,
+      "class_low": {
+       "class": "EXPLAINED",
+       "fragile": false
+      },
+      "class_high": {
+       "class": "EXPLAINED",
+       "fragile": false
+      }
+     }
+    }
+   },
+   "0.8": {
+    "frac": 0.8,
+    "stations": [
+     0.25,
+     0.3,
+     0.35,
+     0.4,
+     0.45,
+     0.5,
+     0.55,
+     0.6,
+     0.65,
+     0.7,
+     0.76,
+     0.8
+    ],
+    "theta_0": 0.054239166360901425,
+    "theta_r": -1.9424126679930762,
+    "torque_frame": "tangent",
+    "A_K": 0.6588195667996815,
+    "integral_deg": -2.655471401153659,
+    "T_ext_z0_Nm": -151161.47231018686,
+    "T_ext_zr_Nm": -68669.42119518737,
+    "A_K_h_sc_zero": 0.6936785331174364,
+    "info_A_K_box_mask_prism": 0.5153507330813885,
+    "info_A_K_table_0R": 0.1379975435158951,
+    "info_A_K_torsion_about_tangent": 0.5730897302444566,
+    "info_read_axis_term_deg": {
+     "at_eta0.25": -0.00028379263605086426,
+     "at_radius": -0.08601362919127559
+    },
+    "G-sc": false,
+    "decided_on_gates": false,
+    "G-mesh": true,
+    "reported_as_result": false,
+    "closure_ratio_vs_G_K": 2.4018212424341288,
+    "range_check_0_0.65": false,
+    "W_row_edges": {
+     "W2": {
+      "A_P_L0_low": 0.9203195667996815,
+      "A_P_L0_high": 0.9203195667996815,
+      "class_low": {
+       "class": "OVERSHOOT",
+       "fragile": false
+      },
+      "class_high": {
+       "class": "OVERSHOOT",
+       "fragile": false
+      }
+     }
+    }
+   },
+   "0.95": {
+    "A_K": NaN,
+    "info_A_K_table_0R": 0.002077303003598985,
+    "G-sc": false,
+    "decided_on_gates": false,
+    "G-mesh": false,
+    "reported_as_result": false
+   }
+  },
+  "N30_t14": {
+   "0.5": {
+    "frac": 0.5,
+    "stations": [
+     0.25,
+     0.3,
+     0.35,
+     0.4,
+     0.45,
+     0.5
+    ],
+    "theta_0": 0.052325446272110984,
+    "theta_r": -0.27029934892221197,
+    "torque_frame": "tangent",
+    "A_K": 0.06145576479295145,
+    "integral_deg": -0.3840805599872744,
+    "T_ext_z0_Nm": -154523.69692335656,
+    "T_ext_zr_Nm": -97996.2416682477,
+    "A_K_h_sc_zero": 0.06593695093270369,
+    "info_A_K_box_mask_prism": 0.041543127756885456,
+    "info_A_K_table_0R": 0.026758056446712253,
+    "info_A_K_torsion_about_tangent": 0.03898002964435688,
+    "info_read_axis_term_deg": {
+     "at_eta0.25": -0.0002852897299869211,
+     "at_radius": -0.022761024878581487
+    },
+    "G-sc": false,
+    "decided_on_gates": false,
+    "G-mesh": true,
+    "reported_as_result": false
+   },
+   "0.6": {
+    "frac": 0.6,
+    "stations": [
+     0.25,
+     0.3,
+     0.35,
+     0.4,
+     0.45,
+     0.5,
+     0.55,
+     0.6
+    ],
+    "theta_0": 0.052325446272110984,
+    "theta_r": -0.49010141857473355,
+    "torque_frame": "tangent",
+    "A_K": 0.20642114394496458,
+    "integral_deg": -0.7488480087918091,
+    "T_ext_z0_Nm": -154523.69692335656,
+    "T_ext_zr_Nm": -92726.6469017644,
+    "A_K_h_sc_zero": 0.21647325722179367,
+    "info_A_K_box_mask_prism": 0.16153295872919882,
+    "info_A_K_table_0R": 0.15087152467706,
+    "info_A_K_torsion_about_tangent": 0.16092394355831208,
+    "info_read_axis_term_deg": {
+     "at_eta0.25": -0.0002852897299869211,
+     "at_radius": -0.04578249011663943
+    },
+    "G-sc": false,
+    "decided_on_gates": false,
+    "G-mesh": true,
+    "reported_as_result": false,
+    "closure_ratio_vs_G_K": 0.8798855240620826,
+    "range_check_0_0.65": true,
+    "size_band": "LOW",
+    "P-2": "REPLICATED",
+    "W_row_edges": {
+     "W1": {
+      "A_P_L0_low": 0.30082114394496456,
+      "A_P_L0_high": 0.32682114394496453,
+      "class_low": {
+       "class": "EXPLAINED",
+       "fragile": false
+      },
+      "class_high": {
+       "class": "EXPLAINED",
+       "fragile": false
+      }
+     }
+    }
+   },
+   "0.8": {
+    "frac": 0.8,
+    "stations": [
+     0.25,
+     0.3,
+     0.35,
+     0.4,
+     0.45,
+     0.5,
+     0.55,
+     0.6,
+     0.65,
+     0.7,
+     0.76,
+     0.8
+    ],
+    "theta_0": 0.052325446272110984,
+    "theta_r": -1.9541181039457454,
+    "torque_frame": "tangent",
+    "A_K": 0.6463073475430376,
+    "integral_deg": -2.652750897760894,
+    "T_ext_z0_Nm": -154523.69692335656,
+    "T_ext_zr_Nm": -67939.68805821918,
+    "A_K_h_sc_zero": 0.6810628696614192,
+    "info_A_K_box_mask_prism": 0.5115620421272635,
+    "info_A_K_table_0R": 0.13154211589135167,
+    "info_A_K_torsion_about_tangent": 0.5609402388889878,
+    "info_read_axis_term_deg": {
+     "at_eta0.25": -0.0002852897299869211,
+     "at_radius": -0.0856523983840367
+    },
+    "G-sc": false,
+    "decided_on_gates": false,
+    "G-mesh": true,
+    "reported_as_result": false,
+    "closure_ratio_vs_G_K": 2.356206152180232,
+    "range_check_0_0.65": true,
+    "W_row_edges": {
+     "W2": {
+      "A_P_L0_low": 0.9078073475430377,
+      "A_P_L0_high": 0.9078073475430377,
+      "class_low": {
+       "class": "OVERSHOOT",
+       "fragile": false
+      },
+      "class_high": {
+       "class": "OVERSHOOT",
+       "fragile": false
+      }
+     }
+    }
+   },
+   "0.95": {
+    "A_K": NaN,
+    "info_A_K_table_0R": -0.0399806588633389,
+    "G-sc": false,
+    "decided_on_gates": false,
+    "G-mesh": false,
+    "reported_as_result": false
+   }
+  }
+ },
+ "context": {
+  "S_slab": 0.3175,
+  "S_box": 0.2671,
+  "G_K": {
+   "0.6": 0.2346,
+   "0.8": 0.2743,
+   "0.95": 0.1908
+  },
+  "dist": {
+   "0.6": -0.0904,
+   "0.8": -0.2615,
+   "0.95": -0.4487
+  },
+  "N20_load": {
+   "sum_F_blade_N": [
+    97102.10944190524,
+    741400.6794894887,
+    36620.7655122975
+   ],
+   "M_h_0.6R_MNm": 10.025937926112842
+  },
+  "N30_load": {
+   "sum_F_blade_N": [
+    97097.39851207616,
+    741042.7664891894,
+    36576.742310824164
+   ],
+   "M_h_0.6R_MNm": 9.996437973642601
+  },
+  "root_region_info_N20_run": {
+   "theta_box_eta0.25_deg": 0.0553064823470081,
+   "table_beam_prediction_0_to_eta0.25_deg": -0.025916592775955885,
+   "shell_minus_table_deg": 0.08122307512296398
+  },
+  "root_region_info_N20_t14": {
+   "theta_box_eta0.25_deg": 0.054239166360901425,
+   "table_beam_prediction_0_to_eta0.25_deg": -0.025916592775955885,
+   "shell_minus_table_deg": 0.08015575913685731
+  },
+  "root_region_info_N30_t14": {
+   "theta_box_eta0.25_deg": 0.052325446272110984,
+   "table_beam_prediction_0_to_eta0.25_deg": -0.025963300321875542,
+   "shell_minus_table_deg": 0.07828874659398652
+  },
+  "reconciliation_N20_t14_0.5_0.6R": {
+   "segment": [
+    0.5,
+    0.6
+   ],
+   "tangent": {
+    "production_segment_A": 0.1470472618137713,
+    "zL100": {
+     "tip_force_net_deg": 0.004744143562688024,
+     "flap_moment_ratio": 34.21983693935217,
+     "scaled_to_production": 0.16234381913206145
+    },
+    "zL85": {
+     "tip_force_net_deg": 0.002778598613300178,
+     "flap_moment_ratio": 57.48936570654493,
+     "scaled_to_production": 0.15973987183171257
+    }
+   },
+   "z": {
+    "production_segment_A": -0.008336105513056191,
+    "zL100": {
+     "tip_force_net_deg": 0.00669091133927389,
+     "flap_moment_ratio": 34.21983693935217,
+     "scaled_to_production": 0.22896189500561498
+    },
+    "zL85": {
+     "tip_force_net_deg": 0.0032073324585677673,
+     "flap_moment_ratio": 57.48936570654493,
+     "scaled_to_production": 0.18438750865307424
+    }
+   }
+  }
+ }
+}

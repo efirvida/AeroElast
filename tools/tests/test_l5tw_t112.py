@@ -175,7 +175,7 @@ def test_a_k_at_radius_recovers_a_planted_coupling():
     F = np.column_stack([np.zeros_like(nodes_z), np.full_like(nodes_z, 100.0), np.zeros_like(nodes_z)])
     c_sc, h_sc, gj = -0.1, 0.0, 1.0e8
     prisms = {e: {"c_sc": c_sc, "h_sc": h_sc, "GJ": gj} for e in T.ETAS}
-    axis = T.Axis(ref_xy=lambda eta: np.zeros(2), twist_deg=lambda eta: 0.0)
+    axis = T.Axis(ref_xy=lambda eta: np.zeros(2), twist_deg=lambda eta: 0.0, slope_xy=lambda eta: np.zeros(2))
     ref_r = np.linspace(HUB, 120.97, 53)
     z_strip = ref_r - HUB
     frac = 0.6
@@ -251,3 +251,182 @@ def test_profile_error_of_one_station_outlier_is_a_triangle():
     got = T.csc_profile_error_deg(z, v, gj, {0.25: 0.0, 0.30: 0.012, 0.35: 0.0}, 0.25 * 117.0, 0.35 * 117.0)
     assert got == pytest.approx(np.degrees(1000.0 * 0.5 * 0.1 * 117.0 * 0.012 / 1.0e6), rel=1e-6)  # base 11.7 m, height 0.012 m
     assert T.csc_profile_error_deg(z, v, gj, {0.25: 0.0, 0.30: 0.012, 0.35: 0.0}, 0.25 * 117.0, 0.30 * 117.0) == pytest.approx(0.5 * got, rel=1e-6)
+
+
+# ================================================================================================================ addendum 3 (verifier's blocking finding): the torque frame, the read axis, G-box-F, pins
+T100_BLADE_K = REPO / "logs/l5_twoway/t100/blade_K.json"
+RESULT_COMMITTED = REPO / "logs/l5_twoway/t112/result.json"
+SHELL_CASES = {20: REPO / "logs/l5_twoway/t112/shell_N20_K_t14.json", 30: REPO / "logs/l5_twoway/t112/shell_N30_K_t14.json"}
+
+
+def _prebent_axis(s_y: float) -> "T.Axis":
+    return T.Axis(ref_xy=lambda eta: np.array([0.0, s_y * eta * T.L_BLADE]), twist_deg=lambda eta: 0.0, slope_xy=lambda eta: np.array([0.0, s_y]))
+
+
+def _brute_tangent_torque(X, F, z, sc_xy, s):
+    """M = sum (r_i - p) x F_i over z_i > z, p = (x_sc, y_sc, z); T = M . t, t = (s_x, s_y, 1) / norm: the definition of addendum 3 A19, written node by node."""
+    sel = X[:, 2] > z
+    p = np.array([sc_xy[0], sc_xy[1], z])
+    M = np.cross(X[sel] - p, F[sel]).sum(axis=0)
+    t = np.array([s[0], s[1], 1.0])
+    return float(M @ t / np.linalg.norm(t))
+
+
+def test_tangent_torque_of_a_prebent_axis_is_mz_plus_sy_my():
+    """(i) A synthetic axis with s_y = 0.03 and F_x loads at a lever: T = M_z + s_y M_y (over the normalisation), node by node and through ``ext_torque``."""
+    s_y = 0.03
+    nz = np.linspace(40.0, 100.0, 61)
+    X = np.column_stack([np.full_like(nz, -0.3), np.full_like(nz, 0.05), nz])
+    F = np.column_stack([np.full_like(nz, 200.0), np.full_like(nz, 100.0), np.full_like(nz, 20.0)])
+    cuts = np.array([30.0, 45.5, 70.2])
+    sc = np.column_stack([np.full(3, 0.1), np.full(3, 0.01 + s_y * cuts)])
+    got = T.ext_torque(X, F, cuts, sc, slope_xy=np.tile([0.0, s_y], (3, 1)))
+    for k, z in enumerate(cuts):
+        assert got[k] == pytest.approx(_brute_tangent_torque(X, F, z, sc[k], (0.0, s_y)), rel=1e-12)
+    mz = T.ext_torque(X, F, cuts, sc)  # no slope: the old M_z-only torque
+    sel = X[:, 2] > cuts[1]
+    my = float(np.sum((X[sel, 2] - cuts[1]) * F[sel, 0] - (X[sel, 0] - sc[1, 0]) * F[sel, 2]))
+    assert my > 1.0e5  # the lever of the F_x loads is large: the slope term is not small
+    assert got[1] == pytest.approx((mz[1] + s_y * my) / np.hypot(1.0, s_y), rel=1e-12)
+    assert abs(got[1] - mz[1]) > 1.0e3  # and it changes the torque
+
+
+def test_a_k_with_the_tangent_torque_recovers_zero_for_a_twist_built_from_that_torque():
+    s_y = 0.03
+    axis = _prebent_axis(s_y)
+    nz = np.linspace(0.5, 116.5, 233)
+    X = np.column_stack([np.full_like(nz, -0.3), np.zeros_like(nz), nz])
+    F = np.column_stack([np.full_like(nz, 150.0), np.full_like(nz, 100.0), np.zeros_like(nz)])
+    c_sc, h_sc, gj = -0.1, 0.02, 1.0e8
+    prisms = {e: {"c_sc": c_sc, "h_sc": h_sc, "GJ": gj} for e in T.ETAS}
+    zf = np.linspace(0.2, 116.8, 6001)
+    sc = np.array([T.sc_point(axis.ref_xy(z / T.L_BLADE), 0.0, c_sc, h_sc) for z in zf])
+    Tt = T.ext_torque(X, F, zf, sc, slope_xy=np.tile(axis.slope_xy(0.5), (len(zf), 1)))
+    Tz = T.ext_torque(X, F, zf, sc)
+
+    def theta_of(torque):
+        cum = np.concatenate([[0.0], np.cumsum(0.5 * (torque[1:] + torque[:-1]) * np.diff(zf))]) / gj
+        return np.degrees(cum - np.interp(T.z_of_eta(0.25), zf, cum))
+
+    ref_r = np.linspace(T.HUB, 120.97, 53)
+    theta = np.interp(ref_r - T.HUB, zf, theta_of(Tt))
+    tan = T.a_k_at_radius(0.6, ref_r, theta, X, F, prisms, axis)  # tangent is the default
+    assert tan["A_K"] == pytest.approx(0.0, abs=2e-3)
+    zonly = T.a_k_at_radius(0.6, ref_r, theta, X, F, prisms, axis, torque_frame="z")
+    assert abs(zonly["A_K"]) > 5e-2  # the old frame misreads the same twist as a coupling
+    assert abs(zonly["A_K"] - (-(np.degrees(np.trapezoid((Tz - Tt)[(zf > T.z_of_eta(0.25)) & (zf < T.z_of_frac(0.6))] / gj, zf[(zf > T.z_of_eta(0.25)) & (zf < T.z_of_frac(0.6))]))))) < 5e-2
+
+
+def test_the_yaml_slopes_are_the_prebend_slopes():
+    ax = T.yaml_axis()
+    assert ax.slope_xy(T.eta_of_frac(0.6)) == pytest.approx([0.0, -0.0471], abs=2e-3)
+    assert ax.slope_xy(T.eta_of_frac(0.8)) == pytest.approx([0.0, -0.0744], abs=2e-3)
+    assert abs(ax.slope_xy(0.3)[0]) < 1e-12
+
+
+# ---------------------------------------------------------------------------------------------------------------- (ii) the twist sign of the axes, (iii) the cone sign
+@pytest.mark.skipif(not T100_PRISM.exists(), reason="stored T100 prism sweep not present")
+def test_sc_point_axes_match_the_stored_prism_axes_at_the_stored_twist():
+    cfg = json.loads(T100_PRISM.read_text())["config"]
+    ref = np.array(cfg["ref_xy"])
+    assert T.sc_point(ref, cfg["twist_deg"], 1.0, 0.0) - ref == pytest.approx(cfg["c_hat"][:2], abs=1e-12)
+    assert T.sc_point(ref, cfg["twist_deg"], 0.0, 1.0) - ref == pytest.approx(cfg["h_hat"][:2], abs=1e-12)
+    assert abs(cfg["twist_deg"]) > 1.0  # a twist large enough for the sign to matter
+
+
+@pytest.mark.skipif(not (T64_MEANS.exists() and (REPO / "logs/l5_twoway/t69/long/means.npz").exists()), reason="stored means not present")
+def test_stored_loads_in_the_blade_frame_have_the_resultants_of_result_md():
+    """(iii) The cone rotation applied to the loads has the right sign: the blade-frame sums are those of RESULT.md section 3 (kN, 0.05 kN)."""
+    for n, want in ((20, (97.10, 741.40, 36.62)), (30, (97.10, 741.04, 36.58))):
+        _x, f = T._stored_loads_blade(n)
+        assert f.sum(axis=0) / 1e3 == pytest.approx(want, abs=0.05)
+    mz = np.load(T.MEANS[20])
+    assert abs(mz["F"].sum(axis=0)[1] - T._stored_loads_blade(20)[1].sum(axis=0)[1]) > 1.0e3  # the rotation is not a no-op (the wrong sign would give another sum)
+
+
+# ---------------------------------------------------------------------------------------------------------------- (iv) the G-sc table
+@pytest.mark.skipif(not (REPO / "logs/l5_twoway/t112/prism/N14_e040.json").exists(), reason="stored prism jsons not present")
+def test_gsc_table_is_pinned_to_the_stored_prism_jsons():
+    pr = {n: T.load_prisms(REPO / "logs/l5_twoway/t112/prism", n) for n in (14, 20, 30)}
+    assert pr[20][0.40]["c_sc"] - pr[14][0.40]["c_sc"] == pytest.approx(-0.01193, abs=1e-5)
+    assert pr[30][0.40]["c_sc"] - pr[20][0.40]["c_sc"] == pytest.approx(-0.00063, abs=2e-5)
+    assert pr[30][0.25]["c_sc"] - pr[20][0.25]["c_sc"] == pytest.approx(-0.00444, abs=2e-5)
+    assert pr[20][0.25]["c_sc"] - pr[14][0.25]["c_sc"] == pytest.approx(-0.00277, abs=2e-5)
+    g = T.csc_gate({e: pr[20][e]["c_sc"] - pr[14][e]["c_sc"] for e in T.ETAS if e in pr[20] and e in pr[14]})
+    assert not g["pass"] and g["failed"] == [0.40]
+
+
+# ---------------------------------------------------------------------------------------------------------------- the committed numbers stay recomputable
+@pytest.mark.skipif(not (RESULT_COMMITTED.exists() and SHELL_CASES[20].exists()), reason="stored T112 products not present")
+def test_the_old_mz_only_a_k_is_still_reproducible_and_differs_from_the_tangent_one():
+    old = json.loads(RESULT_COMMITTED.read_text())["A_K"]["N20_t14"]
+    axis, prisms = T.yaml_axis(), T.load_prisms(REPO / "logs/l5_twoway/t112/prism", 20)
+    sh = json.loads(SHELL_CASES[20].read_text())
+    X, F = T._stored_loads_blade(20)
+    got = T.a_k_at_radius(0.6, sh["ref_r"], sh["box_strip_deg"], X, F, prisms, axis, torque_frame="z")
+    assert got["A_K"] == pytest.approx(old["0.6"]["A_K"], abs=1e-9)
+    tan = T.a_k_at_radius(0.6, sh["ref_r"], sh["box_strip_deg"], X, F, prisms, axis)
+    assert tan["A_K"] != got["A_K"] and tan["A_K"] > 0.1  # the verifier's post hoc probe: about +0.20
+
+
+# ---------------------------------------------------------------------------------------------------------------- the box_skin rotation axis (addendum 3 A20)
+def test_the_box_skin_estimator_reads_the_span_component_of_the_rotation_vector():
+    """A rigid rotation of a ring of a prebent blade: tau about the tangent plus an edgewise bending rotation about the in-plane axis e2.  The production estimator (span axis, ``bending``, ``tangent``)
+    returns theta . e_z = (tau - s theta_e) / N, not the torsion tau about the tangent: the difference is the term of A20."""
+    from aeroelast.solvers.bem import section_contour as SCN
+
+    s = 0.03
+    n = np.hypot(1.0, s)
+    t = np.array([0.0, s, 1.0]) / n
+    e1, e2 = np.array([1.0, 0.0, 0.0]), np.array([0.0, 1.0, -s]) / n
+    phi = np.linspace(0.0, 2.0 * np.pi, 64, endpoint=False)
+    c0 = np.array([0.2, 1.0, 50.0])
+    pts = c0 + 1.2 * np.cos(phi)[:, None] * e1 + 0.3 * np.sin(phi)[:, None] * e2
+    tau, th_e = 1.0e-3, 2.0e-2
+    theta = tau * t + th_e * e2
+    disp = np.cross(theta, pts - pts.mean(axis=0)) + np.array([1e-3, -2e-3, 5e-4])
+    read = SCN.ring_section_rotation(pts, disp, np.array([0.0, 0.0, 1.0]), weights=None, bending=th_e * e2, tangent=t)
+    assert read == pytest.approx(theta[2], abs=1e-9)
+    assert abs(read - tau) > 5.0e-4  # not the torsion about the tangent: the term is 60 % of tau here
+    assert T.torsion_from_read_rad(read, 0.0, s, th_e * 1.0, 0.0) == pytest.approx(tau, abs=2e-6)  # u_x' = th_e: the correction restores tau to O(s^2)
+
+
+def test_torsion_from_read_is_the_inverse_of_the_beam_kinematics():
+    s_x, s_y, ux, uy, tau = 0.01, -0.05, 0.02, -0.01, 2.0e-3
+    n = np.sqrt(1 + s_x**2 + s_y**2)
+    read = tau / n + (s_x * uy - s_y * ux) / n  # theta_b z-component of t x u' with u' = (ux, uy, 0), /N
+    assert T.torsion_from_read_rad(read, s_x, s_y, ux, uy) == pytest.approx(tau, rel=1e-9)
+
+
+# ---------------------------------------------------------------------------------------------------------------- G-box-F (addendum 3 A21)
+@pytest.mark.skipif(not (BOX_C.exists() and BOX_C.with_name("shell_C_twin.json").exists() and T105_REPORT.exists()), reason="stored T105 box fields not present")
+def test_g_box_f_runs_the_tools_pipeline_on_the_tapered_box_force_cases():
+    got = T.g_box_force()
+    assert len(got["fraction"]) == 3 and all(np.isfinite(got["fraction"]))
+    assert got["pass"] == all(0.80 <= f <= 0.98 for f in got["fraction"])
+    assert got["fraction"][0] > 0.0  # the sign of the coupling is the closed form's
+    assert got["stored_position_fraction"] == pytest.approx([0.9761275878779712, 0.8789608064853908, 0.8026959398234003])
+    assert all(sp < 0.10 * abs(m) for sp, m in zip(got["spread_over_p"], got["A_M4_deg"], strict=True))  # A_win hardly depends on the force position (the theory says not at all); 10 % set after seeing 1 / 3 / 6 % (a pin of this test, not a gate)
+
+
+@pytest.mark.skipif(not (BOX_C.exists() and BOX_C.with_name("shell_C_twin.json").exists()), reason="stored T105 box fields not present")
+def test_g_box_f_fails_for_a_flipped_torque_sign():
+    assert not T.g_box_force(sign=-1.0)["pass"]  # the mutant the verifier found: a wrong sign of T_ext must not pass
+
+
+# ---------------------------------------------------------------------------------------------------------------- the tip-force reconciliation (addendum 3 A22)
+@pytest.mark.skipif(not (T100_BLADE_K.exists() and (REPO / "logs/l5_twoway/t112/prism/N20_e050.json").exists() and SHELL_CASES[20].exists()), reason="stored T100 sweeps / T112 products not present")
+def test_tip_force_segment_net_and_the_reconciliation_with_the_production_segment():
+    doc = json.loads(T100_BLADE_K.read_text())
+    prisms, axis = T.load_prisms(REPO / "logs/l5_twoway/t112/prism", 20), T.yaml_axis()
+    z = T.tip_force_segment_net(doc, "zL100", prisms, axis, 0.5, 0.6, "z")
+    t = T.tip_force_segment_net(doc, "zL100", prisms, axis, 0.5, 0.6, "tangent")
+    assert z == pytest.approx(0.0067, abs=0.002) and t == pytest.approx(0.0047, abs=0.002)  # per 1e4 N sweep, deg: small, both positive
+    sh = json.loads(SHELL_CASES[20].read_text())
+    X, F = T._stored_loads_blade(20)
+    rec = T.reconcile_segment(sh, X, F, prisms, axis, doc)
+    assert 20.0 < rec["tangent"]["zL100"]["flap_moment_ratio"] < 50.0
+    # one frame is consistent between the two load sets (the tip forces' prediction scaled to the production load agrees with the production segment), the other is not
+    assert abs(rec["tangent"]["production_segment_A"] - rec["tangent"]["zL100"]["scaled_to_production"]) < 0.03
+    assert abs(rec["z"]["production_segment_A"] - rec["z"]["zL100"]["scaled_to_production"]) > 0.1
+    assert rec["tangent"]["production_segment_A"] == pytest.approx(0.147, abs=0.03)  # the verifier's value
