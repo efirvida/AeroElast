@@ -1,0 +1,4 @@
+E   KeyError: 'd_ct_n1'
+=========================== short test summary info ============================
+FAILED tools/tests/test_l5tw_t118_ref0r.py::test_pair_rows_are_the_flexible_tip_values_the_dimensional_deltas_and_the_rigid_n1_coefficients
+========================= 1 failed, 7 passed in 0.66s ==========================

@@ -1,0 +1,10 @@
+tip flap (Displacement1) per whole revolution, T_rev = 7.9365 s
+rev 1  [0.00, 7.94] s  mean 11.971558 m  peak-to-peak 13.6165 m
+rev 2  [7.94, 15.87] s  mean 13.536048 m  peak-to-peak 0.2490 m
+rev 3  [15.87, 23.81] s  mean 13.536592 m  peak-to-peak 0.2476 m
+rev 4  [23.81, 31.75] s  mean 13.536557 m  peak-to-peak 0.2470 m
+rev 5  [31.75, 39.68] s  mean 13.536573 m  peak-to-peak 0.2466 m
+rev 6  [39.68, 47.62] s  mean 13.536628 m  peak-to-peak 0.2470 m
+rev 7  [47.62, 55.56] s  mean 13.536505 m  peak-to-peak 0.2470 m
+rev-to-rev drift |m_k - m_(k-1)| (m): 1.56e+00 5.44e-04 3.47e-05 1.61e-05 5.42e-05 1.22e-04
+drift in units of the final mean: 1.2e-01 4.0e-05 2.6e-06 1.2e-06 4.0e-06 9.0e-06

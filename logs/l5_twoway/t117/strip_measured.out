@@ -1,0 +1,7 @@
+--------------------------------------------------------------------------
+WARNING: There was an error initializing an OpenFabrics device.
+
+  Local host:   sdumont18
+--------------------------------------------------------------------------
+gravity [np.float64(0.0), np.float64(1.0254242246556806), np.float64(-9.756259793562762)]
+strip tip uy 5.713082e-02 m, beam 5.713078e-02 m, rel err 0.0001 % ux 1.5298051110702098e-20

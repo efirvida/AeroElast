@@ -1,0 +1,36 @@
+slurmstepd: error: Unable to create TMPDIR [/tmp/gpVHQveS/gacLnByS]: No such file or directory
+slurmstepd: error: Setting TMPDIR to /tmp
+STEP_B_PRESET.md: OK
+cases/t118_n20/fluid.yaml: OK
+cases/t118_n20/precice-config.xml: OK
+cases/t118_n20_smoke_ctl/fluid.yaml: OK
+cases/t118_n20_smoke_ctl/precice-config.xml: OK
+cases/t118_n20_smoke_ctl/solid.yaml: OK
+cases/t118_n20/solid.yaml: OK
+cases/t118_n30/fluid.yaml: OK
+cases/t118_n30/precice-config.xml: OK
+cases/t118_n30/solid.yaml: OK
+tools/l5tw_t117_gravity.py: OK
+tools/l5tw_t118_cases.py: OK
+job 11797671 T118 rigid twin of t118_n30 start 2026-12-23T17:27:23-03:00 node sdumont6048 snapshot HEAD 205ed2750cf0cce17c461b7367f4ea2d4a27b728
+18a8ac88ea1839d9676de8fae7501b581306ae12076c681acf35f896dd22acce  tools/l5tw_t118_read.py
+290bf6cc6710a7cb70db306192122951f0b80616585e6ec63fff12053b4cef72  tools/l5tw_t5d_defs.py
+30e8e517998d87f2f2378a6b650cdf0ecc4cec5165f9e77321b2b9f7cffe3d98  tools/l5tw_t64_ladder.py
+29a864560152dd2e3a27be6cc92ebcc33f0fb84558bcb2f6aa1efb4cc2d7fa84  tools/l5tw_t65_nodal.py
+9ce88bc4326439f50be6075b595bca982e0ae3c28ef2fd57dbbe648e6d9abf86  scripts/slurm/l5_t118_rigid.sbatch
+3c5617bbe04a4f79d8d93445635cba988fe2d312bda5cb83beb441e1cfb4773d  /scratch/leahk/eduardo.donestevez/tmp/l5_t118/snap/cases/t118_n30/fluid.yaml
+2116a5f4ee877006028fa1439a7731340c29dea6
+--------------------------------------------------------------------------
+WARNING: There was an error initializing an OpenFabrics device.
+
+--------------------------------------------------------------------------
+IMPORT PROOF aeroelast /scratch/leahk/eduardo.donestevez/tmp/l5_t118/snap/src/aeroelast/__init__.py | _aeroelast /scratch/leahk/eduardo.donestevez/tmp/l5_t118/snap/src/_aeroelast/__init__.py
+--------------------------------------------------------------------------
+WARNING: There was an error initializing an OpenFabrics device.
+
+--------------------------------------------------------------------------
+[   3.5 s] IMPORT PROOF aeroelast /scratch/leahk/eduardo.donestevez/tmp/l5_t118/snap/src/aeroelast/__init__.py | _aeroelast /scratch/leahk/eduardo.donestevez/tmp/l5_t118/snap/src/_aeroelast/__init__.py | force_projection /scratch/leahk/eduardo.donestevez/tmp/l5_t118/snap/src/aeroelast/solvers/bem/force_projection.py
+WARNING:aeroelast.solvers.bem.force_projection:BEM->shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=53 skipped_rings=0 (rings, in 0 of 53 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+[ 492.2 s] rigid (24 azimuths, single blade): T +0.000e+00, T_dir +0.000e+00, Q_strip -3.664e-15, Qt_nodal -1.298e-03, Q_total_nodal -2.092e-05, Mn_over_Mc -4.312e-05, Mn_over_M -9.303e-03
+[ 492.3 s] rigid twin: nodal T 1.803844e+06 N, P 9.716118e+06 W, CCBlade T 1.803838e+06; r_max 120.4056 m; failed gates []
+rigid rc 0 end 2026-12-23T17:35:41-03:00

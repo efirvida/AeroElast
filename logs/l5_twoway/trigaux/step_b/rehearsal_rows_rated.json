@@ -1,0 +1,109 @@
+{
+ "run": "/scratch/leahk/eduardo.donestevez/l5_twoway/t64/n20_sv_tight60_t64_kgu_false-11790528",
+ "rehearsal_not_results": true,
+ "constants": {
+  "t_rev": 7.936507936507937,
+  "t_end": 60.0,
+  "snap_times": [
+   54.0,
+   56.0,
+   58.0,
+   60.0
+  ],
+  "n_rev": 1
+ },
+ "tip_axial_m": 0.9020153380360884,
+ "rows": {
+  "TG1": {
+   "value": 14.119510077310043
+  },
+  "TG2": {
+   "value": -1.425481806904047
+  },
+  "TG3": {
+   "value": -3.9992837510153705,
+   "diagnostic": {
+    "at_0.95R_ring": -4.322485138337675,
+    "at_0.8R_ring": -2.1862562011772346
+   }
+  },
+  "TG4": {
+   "value": -13.888632009007173,
+   "diagnostic": {
+    "dimensional": -11.159444800648021,
+    "area_term": -2.7291872083591517,
+    "ccblade_integral": -10.677100467219713
+   }
+  },
+  "TG5": {
+   "value": -7.2721719984378375,
+   "diagnostic": {
+    "dimensional": -4.33328474179524,
+    "area_term": -2.938887256642597,
+    "ccblade_integral": -3.764094150852193
+   }
+  },
+  "TG6": {
+   "value": 1.1136724097905593,
+   "diagnostic": {
+    "flexible_ct_n1": 0.9589985470089061,
+    "N2_R120_U": 1.1089618526286082,
+    "N3_Rtip_U": 1.0912486962135537
+   }
+  },
+  "TG7": {
+   "value": 0.7913022191420526,
+   "diagnostic": {
+    "flexible_cp_n1": 0.733757360738587,
+    "N2_R120_U": 0.7836387065937246,
+    "N3_Rtip_U": 0.7711218513476369
+   }
+  },
+  "area": {
+   "flex_m2": 46988.7171766547,
+   "rigid_m2": 45545.2209539221,
+   "ratio": 1.0316936923896578
+  }
+ },
+ "flex_nodal_rotor": {
+  "thrust": 2211216.913979849,
+  "torque": 19127670.547858942,
+  "omega": 0.7917,
+  "power": 15143376.772739924,
+  "power_csv": 15142898.86649874,
+  "power_identity": 3.15597591582506e-05
+ },
+ "recorded_no_pre_set_limit": {
+  "omega_x_torque_over_csv_rotor_equivalent_power_minus_1": 3.15597591582506e-05
+ },
+ "gates": {
+  "G-N flexible nodal vs csv at the snapshots (T63 G1')": {
+   "max_torque_rel": 7.701082649358426e-08,
+   "max_thrust_rel": 6.098522065123291e-08,
+   "pass": true
+  },
+  "G-S sampling": {
+   "pass": true,
+   "flap": {
+    "window_mean_m": 14.02440807304786,
+    "snapshot_mean_m": 14.0253025,
+    "difference_m": 0.0008944269521400372,
+    "limit_m": 0.055605563095620314,
+    "pass": true
+   },
+   "edge": {
+    "window_mean_m": 1.430094105793451,
+    "snapshot_mean_m": 1.4303547500000002,
+    "difference_m": 0.0002606442065491432,
+    "limit_m": 0.005550270045363662,
+    "pass": true
+   }
+  },
+  "G-X rigid-twin mesh identity (r_max of the run's mesh equals the twin's)": {
+   "pass": true,
+   "area_run": 45545.2209539221,
+   "area_twin": 45545.2209539221
+  }
+ },
+ "failed_gates": []
+}

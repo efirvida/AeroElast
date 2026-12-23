@@ -1,0 +1,22 @@
+--- ref/fluid.yaml
++++ case/fluid.yaml
+@@ -22 +22 @@
+-  wind_speed: 10.59               # m/s, rated, uniform
++  wind_speed: 9.0                 # m/s, uniform (T118, S20: the Trigaux point)
+@@ -27 +27 @@
+-    initial: 0.7916813487046279   # 7.56 rpm in rad/s; replaced each window by the Solid's AngularVelocity
++    initial: 0.6754424205218056   # 6.45 rpm in rad/s (T118); replaced each window by the Solid's AngularVelocity
+--- ref/solid.yaml
++++ case/solid.yaml
+@@ -34 +34 @@
+-    omega: 0.7916813487046279     # 7.56 rpm, fixed
++    omega: 0.6754424205218056     # 6.45 rpm, fixed (T118)
+@@ -38 +38 @@
+-    gravity: [0.0, 0.0, 0.0]      # gravity off
++    gravity: [0.0, 1.0254242246556806, -9.756259793562762]   # T118 (S20): g = 9.81 rotated about the lateral axis +X by the shaft tilt -6 deg (tools/l5tw_t117_gravity.py, logs/l5_twoway/t117/DERIVATION.md)
+@@ -66 +66 @@
+-  write_interval: 2.0             # nodal fields every 2 s (cross-check only; the strip twist is read from the BEM sectional csv)
++  write_interval: 2.33            # T118: a quarter of the revolution 60 / 6.45 s (the reading's four-snapshot mean cancels the 1P gravity content)
+@@ -72 +72 @@
+-  flow_velocity: 10.59
++  flow_velocity: 9.0

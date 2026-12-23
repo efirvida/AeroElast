@@ -1,0 +1,327 @@
+{
+ "rows": {
+  "TG1": {
+   "unit": "m",
+   "n20": 14.119510077310043,
+   "n30": 14.119510077310043,
+   "mesh_gate": {
+    "converged": true,
+    "difference_pct": 0.0,
+    "band": 1.0,
+    "unit": "%"
+   },
+   "vs_0R_n20": {
+    "reference": 11.121112619124062,
+    "gap": 2.9983974581859805,
+    "gap_pct": 26.96130828699534,
+    "band": 0.5560556309562031,
+    "class": "RED"
+   },
+   "vs_paper_n20": {
+    "reference": 11.76,
+    "gap": 2.359510077310043,
+    "gap_pct": 20.06386120161601,
+    "band": 1.8782560735406744,
+    "class": "RED",
+    "band_5pct_only": 0.588,
+    "class_5pct_only": "RED"
+   },
+   "vs_0R_n30": {
+    "reference": 11.121112619124062,
+    "gap": 2.9983974581859805,
+    "gap_pct": 26.96130828699534,
+    "band": 0.5560556309562031,
+    "class": "RED"
+   },
+   "vs_paper_n30": {
+    "reference": 11.76,
+    "gap": 2.359510077310043,
+    "gap_pct": 20.06386120161601,
+    "band": 1.8782560735406744,
+    "class": "RED",
+    "band_5pct_only": 0.588,
+    "class_5pct_only": "RED"
+   },
+   "acceptance": {
+    "class": "RED",
+    "against": "OpenFAST 0R and paper"
+   }
+  },
+  "TG2": {
+   "unit": "m",
+   "n20": -1.425481806904047,
+   "n30": -1.425481806904047,
+   "mesh_gate": {
+    "converged": true,
+    "difference_pct": 0.0,
+    "band": 1.0,
+    "unit": "%"
+   },
+   "vs_0R_n20": {
+    "reference": -1.1100540090727322,
+    "gap": -0.3154277978313147,
+    "gap_pct": -28.415536113851143,
+    "band": 0.055502700453636616,
+    "class": "RED"
+   },
+   "vs_paper_n20": {
+    "reference": -1.02,
+    "gap": -0.4054818069040469,
+    "gap_pct": -39.75311832392617,
+    "band": 0.3106587753088289,
+    "class": "RED",
+    "band_5pct_only": 0.051000000000000004,
+    "class_5pct_only": "RED"
+   },
+   "vs_0R_n30": {
+    "reference": -1.1100540090727322,
+    "gap": -0.3154277978313147,
+    "gap_pct": -28.415536113851143,
+    "band": 0.055502700453636616,
+    "class": "RED"
+   },
+   "vs_paper_n30": {
+    "reference": -1.02,
+    "gap": -0.4054818069040469,
+    "gap_pct": -39.75311832392617,
+    "band": 0.3106587753088289,
+    "class": "RED",
+    "band_5pct_only": 0.051000000000000004,
+    "class_5pct_only": "RED"
+   },
+   "acceptance": {
+    "class": "RED",
+    "against": "OpenFAST 0R and paper"
+   }
+  },
+  "TG3": {
+   "unit": "deg",
+   "n20": -3.9992837510153705,
+   "n30": -3.9992837510153705,
+   "mesh_gate": {
+    "converged": true,
+    "difference_pct": 0.0,
+    "band": 1.0,
+    "unit": "%"
+   },
+   "vs_0R_n20": {
+    "reference": -3.186840518900138,
+    "gap": -0.8124432321152324,
+    "gap_pct": -25.49368966840009,
+    "band": 0.1593420259450069,
+    "class": "RED"
+   },
+   "vs_paper_n20": {
+    "reference": -2.83,
+    "gap": -1.1692837510153704,
+    "gap_pct": -41.31744703234524,
+    "band": 0.40926999658450125,
+    "class": "RED",
+    "band_5pct_only": 0.14150000000000001,
+    "class_5pct_only": "RED"
+   },
+   "vs_0R_n30": {
+    "reference": -3.186840518900138,
+    "gap": -0.8124432321152324,
+    "gap_pct": -25.49368966840009,
+    "band": 0.1593420259450069,
+    "class": "RED"
+   },
+   "vs_paper_n30": {
+    "reference": -2.83,
+    "gap": -1.1692837510153704,
+    "gap_pct": -41.31744703234524,
+    "band": 0.40926999658450125,
+    "class": "RED",
+    "band_5pct_only": 0.14150000000000001,
+    "class_5pct_only": "RED"
+   },
+   "acceptance": {
+    "class": "RED",
+    "against": "OpenFAST 0R and paper"
+   }
+  },
+  "TG4": {
+   "unit": "pp",
+   "n20": -13.888632009007173,
+   "n30": -13.888632009007173,
+   "mesh_gate": {
+    "converged": true,
+    "difference": 0.0,
+    "band": 0.2,
+    "unit": "pp"
+   },
+   "vs_0R_n20": {
+    "reference": -9.649768631992995,
+    "gap": -4.238863377014178,
+    "resolution": 0.2,
+    "class": "RESOLVED GAP"
+   },
+   "vs_paper_n20": {
+    "reference": -8.955223880597018,
+    "gap": -4.933408128410155,
+    "resolution": 0.2,
+    "class": "RESOLVED GAP",
+    "resolution_floor_widened": 1.970104244155646,
+    "class_floor_widened": "RESOLVED GAP"
+   },
+   "vs_0R_n30": {
+    "reference": -9.649768631992995,
+    "gap": -4.238863377014178,
+    "resolution": 0.2,
+    "class": "RESOLVED GAP"
+   },
+   "vs_paper_n30": {
+    "reference": -8.955223880597018,
+    "gap": -4.933408128410155,
+    "resolution": 0.2,
+    "class": "RESOLVED GAP",
+    "resolution_floor_widened": 1.970104244155646,
+    "class_floor_widened": "RESOLVED GAP"
+   },
+   "acceptance": {
+    "class": "RESOLVED GAP",
+    "against": "OpenFAST 0R and paper"
+   }
+  },
+  "TG5": {
+   "unit": "pp",
+   "n20": -7.2721719984378375,
+   "n30": -7.2721719984378375,
+   "mesh_gate": {
+    "converged": true,
+    "difference": 0.0,
+    "band": 0.2,
+    "unit": "pp"
+   },
+   "vs_0R_n20": {
+    "reference": -2.136392915940055,
+    "gap": -5.135779082497782,
+    "resolution": 0.2,
+    "class": "RESOLVED GAP"
+   },
+   "vs_paper_n20": {
+    "reference": -1.8442622950819665,
+    "gap": -5.427909703355871,
+    "resolution": 0.21,
+    "class": "RESOLVED GAP",
+    "resolution_floor_widened": 5.238851436920766,
+    "class_floor_widened": "RESOLVED GAP"
+   },
+   "vs_0R_n30": {
+    "reference": -2.136392915940055,
+    "gap": -5.135779082497782,
+    "resolution": 0.2,
+    "class": "RESOLVED GAP"
+   },
+   "vs_paper_n30": {
+    "reference": -1.8442622950819665,
+    "gap": -5.427909703355871,
+    "resolution": 0.21,
+    "class": "RESOLVED GAP",
+    "resolution_floor_widened": 5.238851436920766,
+    "class_floor_widened": "RESOLVED GAP"
+   },
+   "acceptance": {
+    "class": "RESOLVED GAP",
+    "against": "OpenFAST 0R and paper"
+   }
+  },
+  "TG6": {
+   "unit": "-",
+   "n20": 1.1136724097905593,
+   "n30": 1.1136724097905593,
+   "mesh_gate": {
+    "converged": true,
+    "difference_pct": 0.0,
+    "band": 1.0,
+    "unit": "%"
+   },
+   "vs_0R_n20": {
+    "reference": 0.8054769101636432,
+    "gap": 0.30819549962691606,
+    "gap_pct": 38.262487197094465,
+    "band": 0.040273845508182166,
+    "class": "RED"
+   },
+   "vs_paper_n20": {
+    "reference": 0.804,
+    "gap": 0.3096724097905592,
+    "gap_pct": 38.51646887942279,
+    "band": 0.09733739954089049,
+    "class": "RED",
+    "band_5pct_only": 0.04020000000000001,
+    "class_5pct_only": "RED"
+   },
+   "vs_0R_n30": {
+    "reference": 0.8054769101636432,
+    "gap": 0.30819549962691606,
+    "gap_pct": 38.262487197094465,
+    "band": 0.040273845508182166,
+    "class": "RED"
+   },
+   "vs_paper_n30": {
+    "reference": 0.804,
+    "gap": 0.3096724097905592,
+    "gap_pct": 38.51646887942279,
+    "band": 0.09733739954089049,
+    "class": "RED",
+    "band_5pct_only": 0.04020000000000001,
+    "class_5pct_only": "RED"
+   },
+   "acceptance": {
+    "class": "RED",
+    "against": "OpenFAST 0R and paper"
+   }
+  },
+  "TG7": {
+   "unit": "-",
+   "n20": 0.7913022191420526,
+   "n30": 0.7913022191420526,
+   "mesh_gate": {
+    "converged": true,
+    "difference_pct": 0.0,
+    "band": 1.0,
+    "unit": "%"
+   },
+   "vs_0R_n20": {
+    "reference": 0.48738494993191334,
+    "gap": 0.30391726921013923,
+    "gap_pct": 62.35672013520234,
+    "band": 0.024369247496595667,
+    "class": "RED"
+   },
+   "vs_paper_n20": {
+    "reference": 0.488,
+    "gap": 0.3033022191420526,
+    "gap_pct": 62.15209408648619,
+    "band": 0.0244,
+    "class": "RED",
+    "band_5pct_only": 0.0244,
+    "class_5pct_only": "RED"
+   },
+   "vs_0R_n30": {
+    "reference": 0.48738494993191334,
+    "gap": 0.30391726921013923,
+    "gap_pct": 62.35672013520234,
+    "band": 0.024369247496595667,
+    "class": "RED"
+   },
+   "vs_paper_n30": {
+    "reference": 0.488,
+    "gap": 0.3033022191420526,
+    "gap_pct": 62.15209408648619,
+    "band": 0.0244,
+    "class": "RED",
+    "band_5pct_only": 0.0244,
+    "class_5pct_only": "RED"
+   },
+   "acceptance": {
+    "class": "RED",
+    "against": "OpenFAST 0R and paper"
+   }
+  }
+ },
+ "n20_failed_gates": [],
+ "n30_failed_gates": []
+}

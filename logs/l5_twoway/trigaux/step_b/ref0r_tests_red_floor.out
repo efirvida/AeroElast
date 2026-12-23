@@ -1,0 +1,4 @@
+E   AttributeError: module 'l5tw_t118_ref0r' has no attribute 'n1_floors'
+=========================== short test summary info ============================
+FAILED tools/tests/test_l5tw_t118_ref0r.py::test_n1_floors_use_the_paired_rigid_twin_for_aerodynamic_switches_and_the_nominal_one_for_structural_ones
+========================= 1 failed, 8 passed in 0.76s ==========================

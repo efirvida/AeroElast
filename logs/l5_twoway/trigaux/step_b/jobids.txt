@@ -1,0 +1,10 @@
+# T118 / Step B job ids (2026-12-23). Partition, tasks, state at the time of writing.
+11797569  sequana_cpu_dev   1 task   l5t118_ref0r   OpenFAST 0R rigid twin (reference side)        COMPLETED 0:0  00:08:39   [before the freeze]
+11797636  sequana_cpu_dev   8 tasks  l5t118_smk_a   smoke A, tilted gravity, 0.4 s                  COMPLETED 0:0  00:10:24   [after the freeze]
+11797657  sequana_cpu_dev   8 tasks  l5t118_smk_b   smoke B, control (T32 vector), 0.4 s            COMPLETED 0:0  00:09:27
+11797665  sequana_cpu_dev   4 tasks  l5t118_rig20   rigid twin of t118_n20                           COMPLETED 0:0  00:05:07
+11797671  sequana_cpu_dev   4 tasks  l5t118_rig30   rigid twin of t118_n30                           COMPLETED 0:0  00:08:18
+-         sequana_cpu_bigmem --nodes=1 --ntasks=8  t118_n20 coupled N20, 60 s    NOT SUBMITTED: smoke gate S4 fails as written (ADDENDUM1_PROPOSED.md); PREPARED
+-         sequana_cpu        --nodes=1 --ntasks=8  t118_n30 coupled N30, 60 s    NOT SUBMITTED: same reason; PREPARED
+# Association limits seen (sacctmgr): sequana_cpu_dev MaxSubmit 1 / MaxJobs 1 (the earlier AssocMaxSubmitJobLimit was this: one dev job at a time); sequana_cpu and sequana_cpu_bigmem MaxSubmit 24 / MaxJobs 4.
+# Running jobs of the user at the end: sequana_cpu 0, sequana_cpu_bigmem 0 (a tie; 3 pending jobs of other units in sequana_cpu): the proposed split is N20 -> sequana_cpu_bigmem, N30 -> sequana_cpu.

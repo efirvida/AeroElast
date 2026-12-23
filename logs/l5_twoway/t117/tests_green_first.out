@@ -1,0 +1,22 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.9, pytest-9.0.3, pluggy-1.6.0
+rootdir: /scratch/leahk/eduardo.donestevez/fem-shell
+configfile: pyproject.toml
+plugins: anyio-4.13.0
+collected 26 items
+
+tools/tests/test_l5tw_t117_gravity.py .......F..................         [100%]
+
+=================================== FAILURES ===================================
+______________________ test_deck_tilt_minus_6_components _______________________
+tools/tests/test_l5tw_t117_gravity.py:93: in test_deck_tilt_minus_6_components
+    assert v[2] == pytest.approx(-9.7566, abs=5e-5)  # -g cos 6 deg, toward the root at theta = 0
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   assert np.float64(-9.756259793562762) == -9.7566 ± 5.0e-05
+E     
+E     comparison failed
+E     Obtained: -9.756259793562762
+E     Expected: -9.7566 ± 5.0e-05
+=========================== short test summary info ============================
+FAILED tools/tests/test_l5tw_t117_gravity.py::test_deck_tilt_minus_6_components
+========================= 1 failed, 25 passed in 2.36s =========================

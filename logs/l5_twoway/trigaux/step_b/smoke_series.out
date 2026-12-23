@@ -1,0 +1,11 @@
+t, tipY_A, tipY_B, A-B [m]; tipX_A-B [m]
+0.10 0.64121 0.63977 +0.00145  X -0.00008
+0.20 1.47181 1.46786 +0.00395  X -0.00040
+0.30 2.30320 2.29814 +0.00506  X -0.00562
+0.40 3.21148 3.18327 +0.02821  X -0.00642
+A-B monotonic after 0.1 s: False  ratio d(0.4)/d(0.2) = 7.139711465451698 (pure t^2 would be 4)
+tau_g A 1.1329e+06 B 1.1392e+06 ratio 0.994509 at 0.10
+tau_g A 2.5253e+06 B 2.5392e+06 ratio 0.994512 at 0.20
+tau_g A 5.2793e+06 B 5.3082e+06 ratio 0.994557 at 0.40
+A root-failure rows 211 converged rows 22 windows 34 strips [45, 46, 47, 48, 49, 50, 51, 52]
+B root-failure rows 226 converged rows 21 windows 34 strips [46, 47, 48, 49, 50, 51, 52]

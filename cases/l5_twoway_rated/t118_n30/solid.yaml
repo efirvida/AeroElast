@@ -1,0 +1,76 @@
+# L5 two-way T5 shell participant, template (the sbatch substitutes the REPO and N markers). Same shell model as cases/l5_twoway_rated/solid.
+# Production rotor solver: K + K_G + K_SP rotating at 7.56 rpm, gravity off, dt = 1e-2 s (the precice time window), 100 s.
+mesh:
+  source: generator
+  generator:
+    type: GmshBladeMesh
+    params:
+      yaml_file: /scratch/leahk/eduardo.donestevez/fem-shell/tests/IEA15MW/reference/upstream/IEA-15-240-RWT.yaml
+      skin_reference: mid
+      chord_divisions: 30
+      web_min_thickness: 0.001   # T17 (L43): total-thickness floor of the web elements at the free end [m]
+      span_aspect: 1.0
+      h_range: [0.05, 0.25]
+    coupling_node_set: allOuterShellNods
+  renumber: rcm
+elements:
+  family: SHELL
+  span_direction: [0.0, 0.0, 1.0]
+solver:
+  type: LinearDynamicFSIRotor
+  solver_type: direct
+  # T15 (odd/tasks/l5-one-way.md): stress recovery was ~6-7 s of ~8 s per window; recover every 50 windows
+  stress_output_interval: 50
+  newmark:
+    beta: 0.25
+    gamma: 0.5
+  damping:
+    enabled: true
+    zeta: 0.03
+    mode_i: 1
+    mode_j: 2
+    num_modes: 10
+  rotor:
+    omega: 0.6754424205218056     # 6.45 rpm, fixed (T118)
+    omega_ramp_time: 0
+    force_ramp_time: 0
+    rotation_axis: [0.0, 1.0, 0.0]
+    gravity: [0.0, 1.0254242246556806, -9.756259793562762]   # T118 (S20): g = 9.81 rotated about the lateral axis +X by the shaft tilt -6 deg (tools/l5tw_t117_gravity.py, logs/l5_twoway/t117/DERIVATION.md)
+    rotation_center: [0.0, 0.0, -3.97]   # hub radius 3.97 m below the blade root
+    include_geometric_stiffness: true
+    include_spin_softening: true
+    include_centrifugal: true
+    include_coriolis: true
+    include_euler: true
+    moment_of_inertia: null
+    send_omega_to_precice: true
+    kg_update_interval: 0
+    # reference coordinates: the L5 choice (odd/tasks/l5-two-way.md L84)
+    kg_use_deformed_coords: false
+    use_corotational_kt: false
+    kt_coro_update_freq: 1
+boundary_conditions:
+  dirichlet:
+  - nodeset: RootNodes
+    value: 0.0
+coupling:
+  participant: Solid
+  config_file: precice-config.xml
+  coupling_mesh: Solid-Mesh
+  write_data: Displacement
+  read_data: Force
+  boundaries:
+  - allOuterShellNods
+output:
+  folder: results
+  write_interval: 2.33            # T118: a quarter of the revolution 60 / 6.45 s (the reading's four-snapshot mean cancels the 1P gravity content)
+  start_from: startTime
+  save_deformed_mesh: false
+  write_vtk: true
+performance:
+  fluid_density: 1.225
+  flow_velocity: 9.0
+bem:
+  precone: -4.0
+  cone_structure: true
+  hub_radius: 3.97

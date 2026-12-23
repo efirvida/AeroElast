@@ -1,0 +1,44 @@
+{
+ "a": "/scratch/leahk/eduardo.donestevez/l5_twoway/t118/smoke-n20-11797636",
+ "b": "/scratch/leahk/eduardo.donestevez/l5_twoway/t118/smoke-n20_smoke_ctl-11797657",
+ "gates": {
+  "S2_gravity_torque": {
+   "pass": true,
+   "median_ratio": 0.9945170006944549,
+   "window": [
+    0.99,
+    1.0
+   ],
+   "windows_used": 37
+  },
+  "S3_rpm_wind": {
+   "pass": true,
+   "A": {
+    "pass": true,
+    "max_speed_error_rpm": 0.0,
+    "max_tsr_relative_error": 5.5711040114481136e-08
+   },
+   "B": {
+    "pass": true,
+    "max_speed_error_rpm": 0.0,
+    "max_tsr_relative_error": 5.659123214485362e-08
+   }
+  },
+  "S4_root_failures": {
+   "pass": false,
+   "status": "recorded, failures",
+   "rows": 437
+  },
+  "S5_sign_differential": {
+   "pass": true,
+   "difference_m": 0.02820899999999993,
+   "t_s": 0.4,
+   "verdict": "sign confirmed, outside the predicted +0.05 .. +0.45 m (reported)"
+  },
+  "S6_finite": {
+   "pass": true,
+   "non_finite_columns": []
+  }
+ },
+ "pass": false
+}

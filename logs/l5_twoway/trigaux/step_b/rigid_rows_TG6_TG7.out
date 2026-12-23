@@ -1,0 +1,9 @@
+n20 TG6 rigid CT N1 0.807117  TG7 rigid CP N1 0.485675   r_max 120.4055 m, area 45545.22 m2, nodes 33091, nodal T 1803843.6 N, P 9715493.7 W
+n30 TG6 rigid CT N1 0.807116  TG7 rigid CP N1 0.485706   r_max 120.4056 m, area 45545.24 m2, nodes 70681, nodal T 1803843.6 N, P 9716118.3 W
+TG6 mesh gate {'converged': True, 'difference_pct': 3.690822891505826e-05, 'band': 1.0, 'unit': '%'}
+TG6 vs 0R (N30) {'reference': 0.8054769101636432, 'gap': 0.0016393671816011812, 'gap_pct': 0.20352752026971477, 'band': 0.040273845508182166, 'class': 'PASS'}
+TG6 vs paper (N30) {'reference': 0.804, 'gap': 0.0031162773452443338, 'gap_pct': 0.3875966847318823, 'band': 0.09733739954089049, 'class': 'PASS', 'band_5pct_only': 0.04020000000000001, 'class_5pct_only': 'PASS'}
+TG7 mesh gate {'converged': True, 'difference_pct': -0.0063914994018168456, 'band': 1.0, 'unit': '%'}
+TG7 vs 0R (N30) {'reference': 0.48738494993191334, 'gap': -0.0016793021980127665, 'gap_pct': -0.3445535604345931, 'band': 0.024369247496595667, 'class': 'PASS'}
+TG7 vs paper (N30) {'reference': 0.488, 'gap': -0.0022943522660994198, 'gap_pct': -0.47015415288922535, 'band': 0.0244, 'class': 'PASS', 'band_5pct_only': 0.0244, 'class_5pct_only': 'PASS'}
+candidates N30 {'N2_R120_U': 0.8037026729709849, 'N3_Rtip_U': 0.7908653412595394}

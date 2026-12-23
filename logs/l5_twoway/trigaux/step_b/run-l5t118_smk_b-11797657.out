@@ -1,0 +1,58 @@
+slurmstepd: error: Unable to create TMPDIR [/tmp/gpVHQveS/gacLnByS]: No such file or directory
+slurmstepd: error: Setting TMPDIR to /tmp
+STEP_B_PRESET.md: OK
+job 11797657 T118 (t118_n20_smoke_ctl) start 2026-12-23T17:12:10-03:00 snapshot=/scratch/leahk/eduardo.donestevez/tmp/l5_t118/snap smoke=true maxt=0.4 dryonly=false partition=sequana_cpu_dev node=sdumont6048
+HEAD 205ed2750cf0cce17c461b7367f4ea2d4a27b728
+snapshot .so md5 (T34): 8d1ae33ad5c32e2b6310420b5b270fb6
+cases/t118_n20/fluid.yaml: OK
+cases/t118_n20/precice-config.xml: OK
+cases/t118_n20_smoke_ctl/fluid.yaml: OK
+cases/t118_n20_smoke_ctl/precice-config.xml: OK
+cases/t118_n20_smoke_ctl/solid.yaml: OK
+cases/t118_n20/solid.yaml: OK
+cases/t118_n30/fluid.yaml: OK
+cases/t118_n30/precice-config.xml: OK
+cases/t118_n30/solid.yaml: OK
+tools/l5tw_t117_gravity.py: OK
+tools/l5tw_t118_cases.py: OK
+commit 2116a5f4ee877006028fa1439a7731340c29dea6
+?? cases/l5_twoway_rated/t118_n20/
+?? cases/l5_twoway_rated/t118_n20_smoke_ctl/
+?? cases/l5_twoway_rated/t118_n30/
+?? scripts/slurm/l5_t118_run.sbatch
+?? tools/l5tw_t117_gravity.py
+?? tools/l5tw_t118_cases.py
+snapshot HEAD 205ed2750cf0cce17c461b7367f4ea2d4a27b728
+snapshot src digest eb9c45b150619338d70791fcf4a658335ad20d843b5dd3a2f9473e79ef8e58c0
+.so md5 8d1ae33ad5c32e2b6310420b5b270fb6
+116ebf2219e49d881bd12e96a23c7a9132a54731c99226c781daf1608371b837  /scratch/leahk/eduardo.donestevez/fem-shell/logs/l5_twoway/trigaux/step_b/preset_sha256.txt
+39b8a3bd12a8c494d5c2afa2cd2cf638de33825929f73bf99f2e52a1f05b3862  STEP_B_PRESET.md
+a42806f7a265106993f45eb8ffa365131bfed6a415bb2d4aa36dd83bdfa619e3  fluid.yaml
+d205b248602ef14a76c9354a53bbb0ef6fbd9c4d1122497aba8c75c88d2b6fb4  precice-config.xml
+c843294f44d6437a5164b987d573238f7d9ee22727a165cc479b2cc61f4b246a  solid.yaml
+T118 PROOF imports /scratch/leahk/eduardo.donestevez/tmp/l5_t118/snap/src/aeroelast/__init__.py /scratch/leahk/eduardo.donestevez/tmp/l5_t118/snap/src/_aeroelast/__init__.py /scratch/leahk/eduardo.donestevez/tmp/l5_t118/snap/src/aeroelast/solvers/bem/fsi_participant.py /scratch/leahk/eduardo.donestevez/tmp/l5_t118/snap/tools/l5tw_t117_gravity.py
+T118 PROOF rpm 6.450000000 wind 9.0 tilt -6.0 precone -4.0 pitch 0.0 cone_structure True hub_radius 3.97
+T118 PROOF gravity [0.0, 0.0, -9.81] |g| 9.810000000000000 shaft(+Y) component 0.000000000000000 in-plane 9.810000000000000 == tilted_gravity(0.0 deg) bitwise: True
+T118 PROOF keys: {'deformed_twist': True, 'deformed_radius': True, 'deformed_precurve': True, 'deformed_presweep': True, 'deformed_load_direction': None, 'deformed_moment_axis': None, 'twist_estimator': None, 'wall_flow_realisation': False} -> follower direction False axis False estimator ring
+T118 PROOF OK
+case diff against the production case (run 11790528's case/): only the lines of /scratch/leahk/eduardo.donestevez/fem-shell/logs/l5_twoway/trigaux/step_b/expected_case_diff_smoke_ctl.txt may differ
+yaml diff equals the recorded diff and precice-config.xml differs only in max-time (smoke): True
+env overrides that reach the mesher: []
+--------------------------------------------------------------------------
+WARNING: There was an error initializing an OpenFabrics device.
+
+--------------------------------------------------------------------------
+fluid mesher: GmshBladeMesh yaml=IEA-15-240-RWT.yaml sizing=chord-scaled chord_divisions=20 span_aspect=1 min_band_elements=2 min_band_fraction=1 skin_reference=mid eta_bounds=(0.0, 1.0) tip_cap=True web_min_thickness=0.001
+solid mesher: GmshBladeMesh yaml=IEA-15-240-RWT.yaml sizing=chord-scaled chord_divisions=20 span_aspect=1 min_band_elements=2 min_band_fraction=1 skin_reference=mid eta_bounds=(0.0, 1.0) tip_cap=True web_min_thickness=0.001
+snapshot .so md5: 8d1ae33ad5c32e2b6310420b5b270fb6; run=/scratch/leahk/eduardo.donestevez/l5_twoway/t118/smoke-n20_smoke_ctl-11797657 start 2026-12-23T17:12:19-03:00
+fluid exit 0, solid exit 0, end 2026-12-23T17:21:36-03:00
+fluid coupling iterations logged: 430
+==> /scratch/leahk/eduardo.donestevez/l5_twoway/t118/smoke-n20_smoke_ctl-11797657/solid.log <==
+[Post-processing]
+
+Simulation completed successfully.
+
+==> /scratch/leahk/eduardo.donestevez/l5_twoway/t118/smoke-n20_smoke_ctl-11797657/fluid.log <==
+WARNING! could be spelling mistake, etc!
+There is one unused database option. It is:
+Option left: name:-pc_factor_mat_solver_type value: mumps source: environment

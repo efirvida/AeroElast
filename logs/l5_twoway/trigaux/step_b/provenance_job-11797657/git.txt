@@ -1,0 +1,12 @@
+commit 2116a5f4ee877006028fa1439a7731340c29dea6
+?? cases/l5_twoway_rated/t118_n20/
+?? cases/l5_twoway_rated/t118_n20_smoke_ctl/
+?? cases/l5_twoway_rated/t118_n30/
+?? scripts/slurm/l5_t118_run.sbatch
+?? tools/l5tw_t117_gravity.py
+?? tools/l5tw_t118_cases.py
+snapshot HEAD 205ed2750cf0cce17c461b7367f4ea2d4a27b728
+snapshot src digest eb9c45b150619338d70791fcf4a658335ad20d843b5dd3a2f9473e79ef8e58c0
+.so md5 8d1ae33ad5c32e2b6310420b5b270fb6
+116ebf2219e49d881bd12e96a23c7a9132a54731c99226c781daf1608371b837  /scratch/leahk/eduardo.donestevez/fem-shell/logs/l5_twoway/trigaux/step_b/preset_sha256.txt
+39b8a3bd12a8c494d5c2afa2cd2cf638de33825929f73bf99f2e52a1f05b3862  STEP_B_PRESET.md

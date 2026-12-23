@@ -1,0 +1,11 @@
+--------------------------------------------------------------------------
+WARNING: There was an error initializing an OpenFabrics device.
+
+  Local host:   sdumont18
+  Local device: mlx5_0
+--------------------------------------------------------------------------
+[   1.4 s] IMPORT PROOF aeroelast /scratch/leahk/eduardo.donestevez/fem-shell/src/aeroelast/__init__.py | _aeroelast /scratch/leahk/eduardo.donestevez/venv/lib/python3.12/site-packages/_aeroelast/__init__.py | force_projection /scratch/leahk/eduardo.donestevez/fem-shell/src/aeroelast/solvers/bem/force_projection.py
+WARNING:aeroelast.solvers.bem.force_projection:BEM->shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=53 skipped_rings=0 (rings, in 0 of 53 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+[ 184.1 s] rigid (24 azimuths, single blade): T +0.000e+00, T_dir +0.000e+00, Q_strip +0.000e+00, Qt_nodal -1.221e-03, Q_total_nodal -9.421e-05, Mn_over_Mc +1.539e-05, Mn_over_M -9.242e-03
+[ 184.1 s] rigid twin: nodal T 2.488972e+06 N, P 1.582931e+07 W, CCBlade T 2.488962e+06; r_max 120.4055 m; failed gates ['G-omega']
+rc 6

@@ -1,0 +1,12 @@
+[   1.3 s] snapshot 54.0: nodal torque 6.527929e+06 csv 6.527929e+06
+[   1.6 s] snapshot 56.0: nodal torque 6.263716e+06 csv 6.263716e+06
+[   1.9 s] snapshot 58.0: nodal torque 6.223401e+06 csv 6.223401e+06
+[   2.2 s] snapshot 60.0: nodal torque 6.495014e+06 csv 6.495014e+06
+TG1 +14.1195 m  [REHEARSAL: not a result]
+TG2 -1.42548 m  [REHEARSAL: not a result]
+TG3 -3.99928 deg  [REHEARSAL: not a result]
+TG4 -13.8886 pp  [REHEARSAL: not a result]
+TG5 -7.27217 pp  [REHEARSAL: not a result]
+TG6 +1.11367 -  [REHEARSAL: not a result]
+TG7 +0.791302 -  [REHEARSAL: not a result]
+area flex / rigid 1.031694; failed gates: []

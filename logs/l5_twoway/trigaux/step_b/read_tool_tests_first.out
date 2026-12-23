@@ -1,0 +1,30 @@
+             ^^^^^
+E   IndexError: index -1 is out of bounds for axis 0 with size 0
+_____ test_edge_is_positive_toward_the_trailing_edge_which_is_mesh_minus_x _____
+tools/tests/test_l5tw_t118_read.py:207: in test_edge_is_positive_toward_the_trailing_edge_which_is_mesh_minus_x
+    r = R.tip_rows(X, np.tile(to_mesh([-0.4, 0.0, 0.0]), (len(X), 1)), kp=KP)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tools/l5tw_t118_read.py:237: in tip_rows
+    return {"flap": C.extrapolate_to(pr["z"], pr["flap"], 117.0), "edge": C.extrapolate_to(pr["z"], pr["edge"], 117.0), "axial_tip": C.extrapolate_to(pr["z"], pr["axial"], 117.0)}
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tools/l5tw_t5d_core.py:144: in extrapolate_to
+    if zq <= z[-1]:
+             ^^^^^
+E   IndexError: index -1 is out of bounds for axis 0 with size 0
+_ test_axial_tip_is_reported_and_the_web_nodes_without_displacement_are_ignored _
+tools/tests/test_l5tw_t118_read.py:217: in test_axial_tip_is_reported_and_the_web_nodes_without_displacement_are_ignored
+    r = R.tip_rows(X, U, kp=KP)
+        ^^^^^^^^^^^^^^^^^^^^^^^
+tools/l5tw_t118_read.py:237: in tip_rows
+    return {"flap": C.extrapolate_to(pr["z"], pr["flap"], 117.0), "edge": C.extrapolate_to(pr["z"], pr["edge"], 117.0), "axial_tip": C.extrapolate_to(pr["z"], pr["axial"], 117.0)}
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tools/l5tw_t5d_core.py:144: in extrapolate_to
+    if zq <= z[-1]:
+             ^^^^^
+E   IndexError: index -1 is out of bounds for axis 0 with size 0
+=========================== short test summary info ============================
+FAILED tools/tests/test_l5tw_t118_read.py::test_window_mean_is_the_last_four_whole_revolutions
+FAILED tools/tests/test_l5tw_t118_read.py::test_flap_is_the_blade_frame_displacement_along_the_normal_and_the_cone_is_removed
+FAILED tools/tests/test_l5tw_t118_read.py::test_edge_is_positive_toward_the_trailing_edge_which_is_mesh_minus_x
+FAILED tools/tests/test_l5tw_t118_read.py::test_axial_tip_is_reported_and_the_web_nodes_without_displacement_are_ignored
+========================= 4 failed, 21 passed in 1.69s =========================

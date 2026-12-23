@@ -1,0 +1,11 @@
+FAILED tools/tests/test_l5tw_t117_gravity.py::test_deck_tilt_minus_6_components
+FAILED tools/tests/test_l5tw_t117_gravity.py::test_shaft_component_is_minus_g_sin_tilt[-6.0]
+FAILED tools/tests/test_l5tw_t117_gravity.py::test_shaft_component_is_minus_g_sin_tilt[-3.0]
+FAILED tools/tests/test_l5tw_t117_gravity.py::test_shaft_component_is_minus_g_sin_tilt[3.0]
+FAILED tools/tests/test_l5tw_t117_gravity.py::test_shaft_component_is_minus_g_sin_tilt[12.5]
+FAILED tools/tests/test_l5tw_t117_gravity.py::test_other_axes_and_unnormalised_inputs
+FAILED tools/tests/test_l5tw_t117_gravity.py::test_cli_prints_the_case_yaml_line
+FAILED tools/tests/test_l5tw_t117_gravity.py::test_rotating_frame_has_steady_shaft_component_and_1p_inplane_component
+FAILED tools/tests/test_l5tw_t117_gravity.py::test_sign_mutant_fails_the_physical_checks
+FAILED tools/tests/test_l5tw_t117_gravity.py::test_steady_shaft_component_bends_the_strip_downwind_by_the_beam_formula
+======================== 10 failed, 16 passed in 2.20s =========================
