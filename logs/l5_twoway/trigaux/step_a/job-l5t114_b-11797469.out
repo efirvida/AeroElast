@@ -1,0 +1,35 @@
+../STEP_A_PRESET.md: OK
+job 11797469 T114 Step A start 2026-12-23T16:04:12-03:00 nodes sdumont[6077-6080] cases: pitchm1_flex pitchm1_rigid pitchp1_flex pitchp1_rigid rho1200_flex rho1200_rigid ua0_flex ua0_rigid skew0_flex skew0_rigid hub3_flex hub3_rigid
+openfast:   ************************************************************************************************** 
+commit /var/spool/slurmd/slurmd/job11797469/slurm_script: line 26: git: command not found
+/var/spool/slurmd/slurmd/job11797469/slurm_script: line 26: git: command not found
+0bce1e0a603658679bed91d1e34552269c81abec1accd693c654e56589ec7aa7  l5_twoway_openfast_deck.py
+daf37a4713d97a5b151b4d23a511f7510538dc1e5cb98bc542bb6e7cf7da5b8f  l5tw_t114_trigaux_stepa.py
+54f2bd33e42bc89a97548194ad2c0fa0cb96528fb9726b1da94c7f0c4657ec0a  l5tw_t38_fluid_term.py
+baef3ae4091d117ccdf10627749a3d921d595a0e08f85601ff880df3bf74273e  l5_t114_run.sbatch
+case pitchm1_flex start 2026-12-23T16:04:15-03:00 on sdumont6077
+case pitchp1_flex start 2026-12-23T16:04:15-03:00 on sdumont6079
+case pitchm1_rigid start 2026-12-23T16:04:15-03:00 on sdumont6078
+case skew0_rigid start 2026-12-23T16:04:15-03:00 on sdumont6080
+case hub3_rigid start 2026-12-23T16:04:15-03:00 on sdumont6080
+case pitchp1_rigid start 2026-12-23T16:04:15-03:00 on sdumont6080
+case rho1200_flex start 2026-12-23T16:04:15-03:00 on sdumont6080
+case rho1200_rigid start 2026-12-23T16:04:15-03:00 on sdumont6080
+case ua0_flex start 2026-12-23T16:04:15-03:00 on sdumont6080
+case ua0_rigid start 2026-12-23T16:04:15-03:00 on sdumont6080
+case skew0_flex start 2026-12-23T16:04:15-03:00 on sdumont6080
+case hub3_flex start 2026-12-23T16:04:15-03:00 on sdumont6080
+case ua0_flex rc 0 wall 302 s;   Simulation CPU Time:   4.7316 minutes   OpenFAST terminated normally. 
+case rho1200_flex rc 0 wall 308 s;   Simulation CPU Time:   4.847 minutes   OpenFAST terminated normally. 
+case skew0_flex rc 0 wall 309 s;   Simulation CPU Time:   4.8402 minutes   OpenFAST terminated normally. 
+case hub3_flex rc 0 wall 316 s;   Simulation CPU Time:   4.8731 minutes   OpenFAST terminated normally. 
+case pitchm1_flex rc 0 wall 324 s;   Simulation CPU Time:   5.2981 minutes   OpenFAST terminated normally. 
+case pitchp1_flex rc 0 wall 354 s;   Simulation CPU Time:   5.6525 minutes   OpenFAST terminated normally. 
+case skew0_rigid rc 0 wall 444 s;   Simulation CPU Time:   7.1226 minutes   OpenFAST terminated normally. 
+case ua0_rigid rc 0 wall 446 s;   Simulation CPU Time:   7.0204 minutes   OpenFAST terminated normally. 
+case hub3_rigid rc 0 wall 448 s;   Simulation CPU Time:   7.1301 minutes   OpenFAST terminated normally. 
+case pitchp1_rigid rc 0 wall 452 s;   Simulation CPU Time:   7.13 minutes   OpenFAST terminated normally. 
+case rho1200_rigid rc 0 wall 460 s;   Simulation CPU Time:   7.1452 minutes   OpenFAST terminated normally. 
+case pitchm1_rigid rc 0 wall 525 s;   Simulation CPU Time:   8.578 minutes   OpenFAST terminated normally. 
+runs end 2026-12-23T16:13:00-03:00 srun rc 0
+end 2026-12-23T16:13:00-03:00 failed cases: 0

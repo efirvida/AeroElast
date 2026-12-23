@@ -1,0 +1,17 @@
+smoke nom_flex         rc 0 terminated_normally True
+smoke nom_rigid        rc 0 terminated_normally True
+smoke ua0_flex         rc 0 terminated_normally True
+smoke skew0_flex       rc 0 terminated_normally True
+smoke hub3_flex        rc 0 terminated_normally True
+smoke dt020_flex       rc 0 terminated_normally True
+smoke towerflex_flex   rc 0 terminated_normally True
+smoke toweraero_flex   rc 0 terminated_normally True
+smoke mu10_flex        rc 0 terminated_normally True
+smoke bdord12_flex     rc 0 terminated_normally True
+smoke bdref4_flex      rc 0 terminated_normally True
+smoke table0r_flex     rc 0 terminated_normally True
+smoke pitchm1_flex     rc 0 terminated_normally True
+smoke chk_edge90       rc 0 terminated_normally True
+smoke chk_edge270      rc 0 terminated_normally True
+smoke chk_tilt         rc 0 terminated_normally True
+smoke chk_cone         rc 0 terminated_normally True

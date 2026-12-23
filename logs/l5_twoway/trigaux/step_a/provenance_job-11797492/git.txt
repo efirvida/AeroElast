@@ -1,0 +1,2 @@
+commit /var/spool/slurmd/slurmd/job11797492/slurm_script: line 26: git: command not found
+/var/spool/slurmd/slurmd/job11797492/slurm_script: line 26: git: command not found

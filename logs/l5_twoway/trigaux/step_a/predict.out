@@ -1,0 +1,4 @@
+chk_edge90  u_x -0.0873 / +0.0873 m   u_y -1.0439 / -1.0439 m   (blade horizontal, gravity in the rotor plane: edge direction y_r = +z_global, expect u_y < 0)
+chk_edge270 u_x +0.0873 / -0.0873 m   u_y +1.0439 / +1.0439 m   (blade horizontal on the other side: y_r = -z_global, expect u_y > 0)
+chk_tilt    u_x +0.1556 / +0.1556 m   u_y +0.0074 / -0.0074 m   (blade up, tilt -6: the shaft component of gravity loads the flap direction, expect u_x > 0 (tilt is in the frame))
+chk_cone    u_x -0.2225 / -0.2225 m   u_y -0.0079 / +0.0079 m   (blade up, cone -4 (tips upwind): gravity has a component against x_r, expect u_x < 0 (cone is in the frame))

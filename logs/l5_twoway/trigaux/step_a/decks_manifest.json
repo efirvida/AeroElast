@@ -1,0 +1,3832 @@
+{
+ "bdord12_flex": {
+  "blade_vs_base": "identical",
+  "case": "bdord12_flex",
+  "diff_vs_base": {
+   "AeroDyn15.dat": [
+    [
+     185,
+     "Vrel",
+     "Theta"
+    ],
+    [
+     187,
+     "Vindx",
+     ""
+    ],
+    [
+     188,
+     "Vindy",
+     ""
+    ],
+    [
+     189,
+     "Cn",
+     ""
+    ],
+    [
+     190,
+     "Ct",
+     ""
+    ],
+    [
+     191,
+     "Fn",
+     ""
+    ],
+    [
+     192,
+     "Ft",
+     ""
+    ],
+    [
+     193,
+     "Fx",
+     ""
+    ],
+    [
+     194,
+     "Fy",
+     ""
+    ],
+    [
+     195,
+     "TnInd",
+     ""
+    ],
+    [
+     196,
+     "AxInd",
+     ""
+    ]
+   ],
+   "BeamDyn.dat": [
+    [
+     76,
+     "         10   order_elem     - Order of interpolation (basis) function (-)",
+     "         12   order_elem     - Order of interpolation (basis) function (-)"
+    ]
+   ],
+   "ElastoDyn.dat": [
+    [
+     34,
+     "7.56                   RotSpeed    - Initial or fixed rotor speed (rpm)",
+     "6.45                   RotSpeed    - Initial or fixed rotor speed (rpm)"
+    ]
+   ],
+   "InflowFile.dat": [
+    [
+     14,
+     "10.59                  HWindSpeed  - Horizontal windspeed                            (m/s)",
+     "9.0                  HWindSpeed  - Horizontal windspeed                            (m/s)"
+    ]
+   ],
+   "run.fst": [
+    [
+     6,
+     "60.0                 TMax        - Total run time (s)",
+     "120.0                 TMax        - Total run time (s)"
+    ],
+    [
+     8,
+     "3                      ModCoupling - Module coupling method (switch) {1=loose; 2=tight with fixed Jacobian updates (DT_UJac); 3=tight with automatic Jacobian updates}",
+     "1                      ModCoupling - Module coupling method (switch) {1=loose; 2=tight with fixed Jacobian updates (DT_UJac); 3=tight with automatic Jacobian updates}"
+    ],
+    [
+     31,
+     "0.0                   Gravity     - Gravitational acceleration (m/s^2)",
+     "9.80665                   Gravity     - Gravitational acceleration (m/s^2)"
+    ],
+    [
+     45,
+     "\"../common/IEA-15-240-RWT_InflowFile.dat\" InflowFile  - Name of file containing inflow wind input parameters (quoted string)",
+     "\"InflowFile.dat\" InflowFile  - Name of file containing inflow wind input parameters (quoted string)"
+    ],
+    [
+     57,
+     "99999.0                ChkptTime   - Amount of time between creating checkpoint files for potential restart (s)",
+     "20.0                ChkptTime   - Amount of time between creating checkpoint files for potential restart (s)"
+    ],
+    [
+     62,
+     "\"ES10.3E2\"             OutFmt      - Format used for text tabular output, excluding the time channel.  Resulting field should be 10 characters. (quoted string)",
+     "\"ES16.8E3\"             OutFmt      - Format used for text tabular output, excluding the time channel.  Resulting field should be 10 characters. (quoted string)"
+    ]
+   ]
+  },
+  "kind": "run",
+  "sha256": {
+   "AeroDyn15.dat": "af4a6610b3351bf926d759117f4661912566fa9d20e42b21d45071ea5c7b9cda",
+   "BeamDyn.dat": "209fc5937c339c71b1b2ddf6495b084beee59faafee35bd312b31aa062c8eefc",
+   "ElastoDyn.dat": "4c9435aed9f4cd7de06fc9cf770d79f61b3283ef459012ec24653a6909341bdc",
+   "IEA-15-240-RWT_BeamDyn_blade.dat": "fd21470e1db4c43f4a267610804c8e183bd5bb6b3243c06a4e0880b05e67e982",
+   "InflowFile.dat": "ca9d8d72faa4dc61acf0c40c6d71649289262cb385bad5023e4a3fad4260b899",
+   "run.fst": "9dc5e7f188ee9f805356ac40d35179c96a1a08dfa693cfd99fcf6dec336d7271"
+  },
+  "structure": "flex",
+  "switch": "bdord12",
+  "tmax": 120.0
+ },
+ "bdref4_flex": {
+  "blade_vs_base": "identical",
+  "case": "bdref4_flex",
+  "diff_vs_base": {
+   "AeroDyn15.dat": [
+    [
+     185,
+     "Vrel",
+     "Theta"
+    ],
+    [
+     187,
+     "Vindx",
+     ""
+    ],
+    [
+     188,
+     "Vindy",
+     ""
+    ],
+    [
+     189,
+     "Cn",
+     ""
+    ],
+    [
+     190,
+     "Ct",
+     ""
+    ],
+    [
+     191,
+     "Fn",
+     ""
+    ],
+    [
+     192,
+     "Ft",
+     ""
+    ],
+    [
+     193,
+     "Fx",
+     ""
+    ],
+    [
+     194,
+     "Fy",
+     ""
+    ],
+    [
+     195,
+     "TnInd",
+     ""
+    ],
+    [
+     196,
+     "AxInd",
+     ""
+    ]
+   ],
+   "BeamDyn.dat": [
+    [
+     8,
+     " 2            refine          - Refinement factor for trapezoidal quadrature (-) [DEFAULT = 1; used only when quadrature=2]",
+     " 4            refine          - Refinement factor for trapezoidal quadrature (-) [DEFAULT = 1; used only when quadrature=2]"
+    ]
+   ],
+   "ElastoDyn.dat": [
+    [
+     34,
+     "7.56                   RotSpeed    - Initial or fixed rotor speed (rpm)",
+     "6.45                   RotSpeed    - Initial or fixed rotor speed (rpm)"
+    ]
+   ],
+   "InflowFile.dat": [
+    [
+     14,
+     "10.59                  HWindSpeed  - Horizontal windspeed                            (m/s)",
+     "9.0                  HWindSpeed  - Horizontal windspeed                            (m/s)"
+    ]
+   ],
+   "run.fst": [
+    [
+     6,
+     "60.0                 TMax        - Total run time (s)",
+     "120.0                 TMax        - Total run time (s)"
+    ],
+    [
+     8,
+     "3                      ModCoupling - Module coupling method (switch) {1=loose; 2=tight with fixed Jacobian updates (DT_UJac); 3=tight with automatic Jacobian updates}",
+     "1                      ModCoupling - Module coupling method (switch) {1=loose; 2=tight with fixed Jacobian updates (DT_UJac); 3=tight with automatic Jacobian updates}"
+    ],
+    [
+     31,
+     "0.0                   Gravity     - Gravitational acceleration (m/s^2)",
+     "9.80665                   Gravity     - Gravitational acceleration (m/s^2)"
+    ],
+    [
+     45,
+     "\"../common/IEA-15-240-RWT_InflowFile.dat\" InflowFile  - Name of file containing inflow wind input parameters (quoted string)",
+     "\"InflowFile.dat\" InflowFile  - Name of file containing inflow wind input parameters (quoted string)"
+    ],
+    [
+     57,
+     "99999.0                ChkptTime   - Amount of time between creating checkpoint files for potential restart (s)",
+     "20.0                ChkptTime   - Amount of time between creating checkpoint files for potential restart (s)"
+    ],
+    [
+     62,
+     "\"ES10.3E2\"             OutFmt      - Format used for text tabular output, excluding the time channel.  Resulting field should be 10 characters. (quoted string)",
+     "\"ES16.8E3\"             OutFmt      - Format used for text tabular output, excluding the time channel.  Resulting field should be 10 characters. (quoted string)"
+    ]
+   ]
+  },
+  "kind": "run",
+  "sha256": {
+   "AeroDyn15.dat": "af4a6610b3351bf926d759117f4661912566fa9d20e42b21d45071ea5c7b9cda",
+   "BeamDyn.dat": "9ab2b35f62d5cfc45e02f4c2f09e514580bef0decf1404112b5952fe745d4801",
+   "ElastoDyn.dat": "4c9435aed9f4cd7de06fc9cf770d79f61b3283ef459012ec24653a6909341bdc",
+   "IEA-15-240-RWT_BeamDyn_blade.dat": "fd21470e1db4c43f4a267610804c8e183bd5bb6b3243c06a4e0880b05e67e982",
+   "InflowFile.dat": "ca9d8d72faa4dc61acf0c40c6d71649289262cb385bad5023e4a3fad4260b899",
+   "run.fst": "9dc5e7f188ee9f805356ac40d35179c96a1a08dfa693cfd99fcf6dec336d7271"
+  },
+  "structure": "flex",
+  "switch": "bdref4",
+  "tmax": 120.0
+ },
+ "chk_cone": {
+  "blade_vs_base": "identical",
+  "case": "chk_cone",
+  "diff_vs_base": {
+   "AeroDyn15.dat": [
+    [
+     185,
+     "Vrel",
+     "Theta"
+    ],
+    [
+     187,
+     "Vindx",
+     ""
+    ],
+    [
+     188,
+     "Vindy",
+     ""
+    ],
+    [
+     189,
+     "Cn",
+     ""
+    ],
+    [
+     190,
+     "Ct",
+     ""
+    ],
+    [
+     191,
+     "Fn",
+     ""
+    ],
+    [
+     192,
+     "Ft",
+     ""
+    ],
+    [
+     193,
+     "Fx",
+     ""
+    ],
+    [
+     194,
+     "Fy",
+     ""
+    ],
+    [
+     195,
+     "TnInd",
+     ""
+    ],
+    [
+     196,
+     "AxInd",
+     ""
+    ]
+   ],
+   "BeamDyn.dat": [],
+   "ElastoDyn.dat": [
+    [
+     34,
+     "7.56                   RotSpeed    - Initial or fixed rotor speed (rpm)",
+     "0.0                   RotSpeed    - Initial or fixed rotor speed (rpm)"
+    ],
+    [
+     57,
+     "-6.0                   ShftTilt    - Rotor shaft tilt angle (degrees)",
+     "0.0                   ShftTilt    - Rotor shaft tilt angle (degrees)"
+    ]
+   ],
+   "InflowFile.dat": [
+    [
+     14,
+     "10.59                  HWindSpeed  - Horizontal windspeed                            (m/s)",
+     "9.0                  HWindSpeed  - Horizontal windspeed                            (m/s)"
+    ]
+   ],
+   "run.fst": [
+    [
+     6,
+     "60.0                 TMax        - Total run time (s)",
+     "40.0                 TMax        - Total run time (s)"
+    ],
+    [
+     8,
+     "3                      ModCoupling - Module coupling method (switch) {1=loose; 2=tight with fixed Jacobian updates (DT_UJac); 3=tight with automatic Jacobian updates}",
+     "1                      ModCoupling - Module coupling method (switch) {1=loose; 2=tight with fixed Jacobian updates (DT_UJac); 3=tight with automatic Jacobian updates}"
+    ],
+    [
+     19,
+     "1                      CompInflow  - Compute inflow wind velocities (switch) {0=still air; 1=InflowWind; 2=external from ExtInflow}",
+     "0                      CompInflow  - Compute inflow wind velocities (switch) {0=still air; 1=InflowWind; 2=external from ExtInflow}"
+    ],
+    [
+     20,
+     "2                      CompAero    - Compute aerodynamic loads (switch) {0=None; 1=AeroDisk; 2=AeroDyn; 3=ExtLoads}",
+     "0                      CompAero    - Compute aerodynamic loads (switch) {0=None; 1=AeroDisk; 2=AeroDyn; 3=ExtLoads}"
+    ],
+    [
+     31,
+     "0.0                   Gravity     - Gravitational acceleration (m/s^2)",
+     "9.80665                   Gravity     - Gravitational acceleration (m/s^2)"
+    ],
+    [
+     45,
+     "\"../common/IEA-15-240-RWT_InflowFile.dat\" InflowFile  - Name of file containing inflow wind input parameters (quoted string)",
+     "\"InflowFile.dat\" InflowFile  - Name of file containing inflow wind input parameters (quoted string)"
+    ],
+    [
+     57,
+     "99999.0                ChkptTime   - Amount of time between creating checkpoint files for potential restart (s)",
+     "20.0                ChkptTime   - Amount of time between creating checkpoint files for potential restart (s)"
+    ],
+    [
+     62,
+     "\"ES10.3E2\"             OutFmt      - Format used for text tabular output, excluding the time channel.  Resulting field should be 10 characters. (quoted string)",
+     "\"ES16.8E3\"             OutFmt      - Format used for text tabular output, excluding the time channel.  Resulting field should be 10 characters. (quoted string)"
+    ]
+   ]
+  },
+  "kind": "check",
+  "sha256": {
+   "AeroDyn15.dat": "af4a6610b3351bf926d759117f4661912566fa9d20e42b21d45071ea5c7b9cda",
+   "BeamDyn.dat": "72725a0fe77eec8d502b3bc8780a0d8c1b43edb46cf966015888bda6d6d9f7a9",
+   "ElastoDyn.dat": "c7217bc381dc9ec1982900136be7c60386b6a52199dbad1fe2b41a04b8224099",
+   "IEA-15-240-RWT_BeamDyn_blade.dat": "fd21470e1db4c43f4a267610804c8e183bd5bb6b3243c06a4e0880b05e67e982",
+   "InflowFile.dat": "ca9d8d72faa4dc61acf0c40c6d71649289262cb385bad5023e4a3fad4260b899",
+   "run.fst": "72e025572dc0a4a0e27afa4904bdb19ff5f66fcda1237e46bac091f9bc04d2b9"
+  },
+  "structure": "flex",
+  "switch": null,
+  "tmax": 40.0
+ },
+ "chk_edge270": {
+  "blade_vs_base": "identical",
+  "case": "chk_edge270",
+  "diff_vs_base": {
+   "AeroDyn15.dat": [
+    [
+     185,
+     "Vrel",
+     "Theta"
+    ],
+    [
+     187,
+     "Vindx",
+     ""
+    ],
+    [
+     188,
+     "Vindy",
+     ""
+    ],
+    [
+     189,
+     "Cn",
+     ""
+    ],
+    [
+     190,
+     "Ct",
+     ""
+    ],
+    [
+     191,
+     "Fn",
+     ""
+    ],
+    [
+     192,
+     "Ft",
+     ""
+    ],
+    [
+     193,
+     "Fx",
+     ""
+    ],
+    [
+     194,
+     "Fy",
+     ""
+    ],
+    [
+     195,
+     "TnInd",
+     ""
+    ],
+    [
+     196,
+     "AxInd",
+     ""
+    ]
+   ],
+   "BeamDyn.dat": [],
+   "ElastoDyn.dat": [
+    [
+     33,
+     "0.0                    Azimuth     - Initial azimuth angle for blade 1 (degrees)",
+     "270.0                    Azimuth     - Initial azimuth angle for blade 1 (degrees)"
+    ],
+    [
+     34,
+     "7.56                   RotSpeed    - Initial or fixed rotor speed (rpm)",
+     "0.0                   RotSpeed    - Initial or fixed rotor speed (rpm)"
+    ],
+    [
+     48,
+     "-4.0                   PreCone(1)  - Blade 1 cone angle (degrees)",
+     "0.0                   PreCone(1)  - Blade 1 cone angle (degrees)"
+    ],
+    [
+     49,
+     "-4.0                   PreCone(2)  - Blade 2 cone angle (degrees)",
+     "0.0                   PreCone(2)  - Blade 2 cone angle (degrees)"
+    ],
+    [
+     50,
+     "-4.0                   PreCone(3)  - Blade 3 cone angle (degrees) [unused for 2 blades]",
+     "0.0                   PreCone(3)  - Blade 3 cone angle (degrees) [unused for 2 blades]"
+    ],
+    [
+     57,
+     "-6.0                   ShftTilt    - Rotor shaft tilt angle (degrees)",
+     "0.0                   ShftTilt    - Rotor shaft tilt angle (degrees)"
+    ]
+   ],
+   "InflowFile.dat": [
+    [
+     14,
+     "10.59                  HWindSpeed  - Horizontal windspeed                            (m/s)",
+     "9.0                  HWindSpeed  - Horizontal windspeed                            (m/s)"
+    ]
+   ],
+   "run.fst": [
+    [
+     6,
+     "60.0                 TMax        - Total run time (s)",
+     "40.0                 TMax        - Total run time (s)"
+    ],
+    [
+     8,
+     "3                      ModCoupling - Module coupling method (switch) {1=loose; 2=tight with fixed Jacobian updates (DT_UJac); 3=tight with automatic Jacobian updates}",
+     "1                      ModCoupling - Module coupling method (switch) {1=loose; 2=tight with fixed Jacobian updates (DT_UJac); 3=tight with automatic Jacobian updates}"
+    ],
+    [
+     19,
+     "1                      CompInflow  - Compute inflow wind velocities (switch) {0=still air; 1=InflowWind; 2=external from ExtInflow}",
+     "0                      CompInflow  - Compute inflow wind velocities (switch) {0=still air; 1=InflowWind; 2=external from ExtInflow}"
+    ],
+    [
+     20,
+     "2                      CompAero    - Compute aerodynamic loads (switch) {0=None; 1=AeroDisk; 2=AeroDyn; 3=ExtLoads}",
+     "0                      CompAero    - Compute aerodynamic loads (switch) {0=None; 1=AeroDisk; 2=AeroDyn; 3=ExtLoads}"
+    ],
+    [
+     31,
+     "0.0                   Gravity     - Gravitational acceleration (m/s^2)",
+     "9.80665                   Gravity     - Gravitational acceleration (m/s^2)"
+    ],
+    [
+     45,
+     "\"../common/IEA-15-240-RWT_InflowFile.dat\" InflowFile  - Name of file containing inflow wind input parameters (quoted string)",
+     "\"InflowFile.dat\" InflowFile  - Name of file containing inflow wind input parameters (quoted string)"
+    ],
+    [
+     57,
+     "99999.0                ChkptTime   - Amount of time between creating checkpoint files for potential restart (s)",
+     "20.0                ChkptTime   - Amount of time between creating checkpoint files for potential restart (s)"
+    ],
+    [
+     62,
+     "\"ES10.3E2\"             OutFmt      - Format used for text tabular output, excluding the time channel.  Resulting field should be 10 characters. (quoted string)",
+     "\"ES16.8E3\"             OutFmt      - Format used for text tabular output, excluding the time channel.  Resulting field should be 10 characters. (quoted string)"
+    ]
+   ]
+  },
+  "kind": "check",
+  "sha256": {
+   "AeroDyn15.dat": "af4a6610b3351bf926d759117f4661912566fa9d20e42b21d45071ea5c7b9cda",
+   "BeamDyn.dat": "72725a0fe77eec8d502b3bc8780a0d8c1b43edb46cf966015888bda6d6d9f7a9",
+   "ElastoDyn.dat": "402fd589d458821b66d0ef373a4f4f5b294a192c857b1a4ee43d7d07524499d3",
+   "IEA-15-240-RWT_BeamDyn_blade.dat": "fd21470e1db4c43f4a267610804c8e183bd5bb6b3243c06a4e0880b05e67e982",
+   "InflowFile.dat": "ca9d8d72faa4dc61acf0c40c6d71649289262cb385bad5023e4a3fad4260b899",
+   "run.fst": "72e025572dc0a4a0e27afa4904bdb19ff5f66fcda1237e46bac091f9bc04d2b9"
+  },
+  "structure": "flex",
+  "switch": null,
+  "tmax": 40.0
+ },
+ "chk_edge90": {
+  "blade_vs_base": "identical",
+  "case": "chk_edge90",
+  "diff_vs_base": {
+   "AeroDyn15.dat": [
+    [
+     185,
+     "Vrel",
+     "Theta"
+    ],
+    [
+     187,
+     "Vindx",
+     ""
+    ],
+    [
+     188,
+     "Vindy",
+     ""
+    ],
+    [
+     189,
+     "Cn",
+     ""
+    ],
+    [
+     190,
+     "Ct",
+     ""
+    ],
+    [
+     191,
+     "Fn",
+     ""
+    ],
+    [
+     192,
+     "Ft",
+     ""
+    ],
+    [
+     193,
+     "Fx",
+     ""
+    ],
+    [
+     194,
+     "Fy",
+     ""
+    ],
+    [
+     195,
+     "TnInd",
+     ""
+    ],
+    [
+     196,
+     "AxInd",
+     ""
+    ]
+   ],
+   "BeamDyn.dat": [],
+   "ElastoDyn.dat": [
+    [
+     33,
+     "0.0                    Azimuth     - Initial azimuth angle for blade 1 (degrees)",
+     "90.0                    Azimuth     - Initial azimuth angle for blade 1 (degrees)"
+    ],
+    [
+     34,
+     "7.56                   RotSpeed    - Initial or fixed rotor speed (rpm)",
+     "0.0                   RotSpeed    - Initial or fixed rotor speed (rpm)"
+    ],
+    [
+     48,
+     "-4.0                   PreCone(1)  - Blade 1 cone angle (degrees)",
+     "0.0                   PreCone(1)  - Blade 1 cone angle (degrees)"
+    ],
+    [
+     49,
+     "-4.0                   PreCone(2)  - Blade 2 cone angle (degrees)",
+     "0.0                   PreCone(2)  - Blade 2 cone angle (degrees)"
+    ],
+    [
+     50,
+     "-4.0                   PreCone(3)  - Blade 3 cone angle (degrees) [unused for 2 blades]",
+     "0.0                   PreCone(3)  - Blade 3 cone angle (degrees) [unused for 2 blades]"
+    ],
+    [
+     57,
+     "-6.0                   ShftTilt    - Rotor shaft tilt angle (degrees)",
+     "0.0                   ShftTilt    - Rotor shaft tilt angle (degrees)"
+    ]
+   ],
+   "InflowFile.dat": [
+    [
+     14,
+     "10.59                  HWindSpeed  - Horizontal windspeed                            (m/s)",
+     "9.0                  HWindSpeed  - Horizontal windspeed                            (m/s)"
+    ]
+   ],
+   "run.fst": [
+    [
+     6,
+     "60.0                 TMax        - Total run time (s)",
+     "40.0                 TMax        - Total run time (s)"
+    ],
+    [
+     8,
+     "3                      ModCoupling - Module coupling method (switch) {1=loose; 2=tight with fixed Jacobian updates (DT_UJac); 3=tight with automatic Jacobian updates}",
+     "1                      ModCoupling - Module coupling method (switch) {1=loose; 2=tight with fixed Jacobian updates (DT_UJac); 3=tight with automatic Jacobian updates}"
+    ],
+    [
+     19,
+     "1                      CompInflow  - Compute inflow wind velocities (switch) {0=still air; 1=InflowWind; 2=external from ExtInflow}",
+     "0                      CompInflow  - Compute inflow wind velocities (switch) {0=still air; 1=InflowWind; 2=external from ExtInflow}"
+    ],
+    [
+     20,
+     "2                      CompAero    - Compute aerodynamic loads (switch) {0=None; 1=AeroDisk; 2=AeroDyn; 3=ExtLoads}",
+     "0                      CompAero    - Compute aerodynamic loads (switch) {0=None; 1=AeroDisk; 2=AeroDyn; 3=ExtLoads}"
+    ],
+    [
+     31,
+     "0.0                   Gravity     - Gravitational acceleration (m/s^2)",
+     "9.80665                   Gravity     - Gravitational acceleration (m/s^2)"
+    ],
+    [
+     45,
+     "\"../common/IEA-15-240-RWT_InflowFile.dat\" InflowFile  - Name of file containing inflow wind input parameters (quoted string)",
+     "\"InflowFile.dat\" InflowFile  - Name of file containing inflow wind input parameters (quoted string)"
+    ],
+    [
+     57,
+     "99999.0                ChkptTime   - Amount of time between creating checkpoint files for potential restart (s)",
+     "20.0                ChkptTime   - Amount of time between creating checkpoint files for potential restart (s)"
+    ],
+    [
+     62,
+     "\"ES10.3E2\"             OutFmt      - Format used for text tabular output, excluding the time channel.  Resulting field should be 10 characters. (quoted string)",
+     "\"ES16.8E3\"             OutFmt      - Format used for text tabular output, excluding the time channel.  Resulting field should be 10 characters. (quoted string)"
+    ]
+   ]
+  },
+  "kind": "check",
+  "sha256": {
+   "AeroDyn15.dat": "af4a6610b3351bf926d759117f4661912566fa9d20e42b21d45071ea5c7b9cda",
+   "BeamDyn.dat": "72725a0fe77eec8d502b3bc8780a0d8c1b43edb46cf966015888bda6d6d9f7a9",
+   "ElastoDyn.dat": "6c235ab602643afe9c8eb04ee5bf8426ab0ea630405049f0aea1920b90fbfcf2",
+   "IEA-15-240-RWT_BeamDyn_blade.dat": "fd21470e1db4c43f4a267610804c8e183bd5bb6b3243c06a4e0880b05e67e982",
+   "InflowFile.dat": "ca9d8d72faa4dc61acf0c40c6d71649289262cb385bad5023e4a3fad4260b899",
+   "run.fst": "72e025572dc0a4a0e27afa4904bdb19ff5f66fcda1237e46bac091f9bc04d2b9"
+  },
+  "structure": "flex",
+  "switch": null,
+  "tmax": 40.0
+ },
+ "chk_tilt": {
+  "blade_vs_base": "identical",
+  "case": "chk_tilt",
+  "diff_vs_base": {
+   "AeroDyn15.dat": [
+    [
+     185,
+     "Vrel",
+     "Theta"
+    ],
+    [
+     187,
+     "Vindx",
+     ""
+    ],
+    [
+     188,
+     "Vindy",
+     ""
+    ],
+    [
+     189,
+     "Cn",
+     ""
+    ],
+    [
+     190,
+     "Ct",
+     ""
+    ],
+    [
+     191,
+     "Fn",
+     ""
+    ],
+    [
+     192,
+     "Ft",
+     ""
+    ],
+    [
+     193,
+     "Fx",
+     ""
+    ],
+    [
+     194,
+     "Fy",
+     ""
+    ],
+    [
+     195,
+     "TnInd",
+     ""
+    ],
+    [
+     196,
+     "AxInd",
+     ""
+    ]
+   ],
+   "BeamDyn.dat": [],
+   "ElastoDyn.dat": [
+    [
+     34,
+     "7.56                   RotSpeed    - Initial or fixed rotor speed (rpm)",
+     "0.0                   RotSpeed    - Initial or fixed rotor speed (rpm)"
+    ],
+    [
+     48,
+     "-4.0                   PreCone(1)  - Blade 1 cone angle (degrees)",
+     "0.0                   PreCone(1)  - Blade 1 cone angle (degrees)"
+    ],
+    [
+     49,
+     "-4.0                   PreCone(2)  - Blade 2 cone angle (degrees)",
+     "0.0                   PreCone(2)  - Blade 2 cone angle (degrees)"
+    ],
+    [
+     50,
+     "-4.0                   PreCone(3)  - Blade 3 cone angle (degrees) [unused for 2 blades]",
+     "0.0                   PreCone(3)  - Blade 3 cone angle (degrees) [unused for 2 blades]"
+    ]
+   ],
+   "InflowFile.dat": [
+    [
+     14,
+     "10.59                  HWindSpeed  - Horizontal windspeed                            (m/s)",
+     "9.0                  HWindSpeed  - Horizontal windspeed                            (m/s)"
+    ]
+   ],
+   "run.fst": [
+    [
+     6,
+     "60.0                 TMax        - Total run time (s)",
+     "40.0                 TMax        - Total run time (s)"
+    ],
+    [
+     8,
+     "3                      ModCoupling - Module coupling method (switch) {1=loose; 2=tight with fixed Jacobian updates (DT_UJac); 3=tight with automatic Jacobian updates}",
+     "1                      ModCoupling - Module coupling method (switch) {1=loose; 2=tight with fixed Jacobian updates (DT_UJac); 3=tight with automatic Jacobian updates}"
+    ],
+    [
+     19,
+     "1                      CompInflow  - Compute inflow wind velocities (switch) {0=still air; 1=InflowWind; 2=external from ExtInflow}",
+     "0                      CompInflow  - Compute inflow wind velocities (switch) {0=still air; 1=InflowWind; 2=external from ExtInflow}"
+    ],
+    [
+     20,
+     "2                      CompAero    - Compute aerodynamic loads (switch) {0=None; 1=AeroDisk; 2=AeroDyn; 3=ExtLoads}",
+     "0                      CompAero    - Compute aerodynamic loads (switch) {0=None; 1=AeroDisk; 2=AeroDyn; 3=ExtLoads}"
+    ],
+    [
+     31,
+     "0.0                   Gravity     - Gravitational acceleration (m/s^2)",
+     "9.80665                   Gravity     - Gravitational acceleration (m/s^2)"
+    ],
+    [
+     45,
+     "\"../common/IEA-15-240-RWT_InflowFile.dat\" InflowFile  - Name of file containing inflow wind input parameters (quoted string)",
+     "\"InflowFile.dat\" InflowFile  - Name of file containing inflow wind input parameters (quoted string)"
+    ],
+    [
+     57,
+     "99999.0                ChkptTime   - Amount of time between creating checkpoint files for potential restart (s)",
+     "20.0                ChkptTime   - Amount of time between creating checkpoint files for potential restart (s)"
+    ],
+    [
+     62,
+     "\"ES10.3E2\"             OutFmt      - Format used for text tabular output, excluding the time channel.  Resulting field should be 10 characters. (quoted string)",
+     "\"ES16.8E3\"             OutFmt      - Format used for text tabular output, excluding the time channel.  Resulting field should be 10 characters. (quoted string)"
+    ]
+   ]
+  },
+  "kind": "check",
+  "sha256": {
+   "AeroDyn15.dat": "af4a6610b3351bf926d759117f4661912566fa9d20e42b21d45071ea5c7b9cda",
+   "BeamDyn.dat": "72725a0fe77eec8d502b3bc8780a0d8c1b43edb46cf966015888bda6d6d9f7a9",
+   "ElastoDyn.dat": "b6dc2e3e8108b204886070f98a8360979a054805b392288d7d42d75c58b913ff",
+   "IEA-15-240-RWT_BeamDyn_blade.dat": "fd21470e1db4c43f4a267610804c8e183bd5bb6b3243c06a4e0880b05e67e982",
+   "InflowFile.dat": "ca9d8d72faa4dc61acf0c40c6d71649289262cb385bad5023e4a3fad4260b899",
+   "run.fst": "72e025572dc0a4a0e27afa4904bdb19ff5f66fcda1237e46bac091f9bc04d2b9"
+  },
+  "structure": "flex",
+  "switch": null,
+  "tmax": 40.0
+ },
+ "dt020_flex": {
+  "blade_vs_base": "identical",
+  "case": "dt020_flex",
+  "diff_vs_base": {
+   "AeroDyn15.dat": [
+    [
+     185,
+     "Vrel",
+     "Theta"
+    ],
+    [
+     187,
+     "Vindx",
+     ""
+    ],
+    [
+     188,
+     "Vindy",
+     ""
+    ],
+    [
+     189,
+     "Cn",
+     ""
+    ],
+    [
+     190,
+     "Ct",
+     ""
+    ],
+    [
+     191,
+     "Fn",
+     ""
+    ],
+    [
+     192,
+     "Ft",
+     ""
+    ],
+    [
+     193,
+     "Fx",
+     ""
+    ],
+    [
+     194,
+     "Fy",
+     ""
+    ],
+    [
+     195,
+     "TnInd",
+     ""
+    ],
+    [
+     196,
+     "AxInd",
+     ""
+    ]
+   ],
+   "BeamDyn.dat": [],
+   "ElastoDyn.dat": [
+    [
+     34,
+     "7.56                   RotSpeed    - Initial or fixed rotor speed (rpm)",
+     "6.45                   RotSpeed    - Initial or fixed rotor speed (rpm)"
+    ]
+   ],
+   "InflowFile.dat": [
+    [
+     14,
+     "10.59                  HWindSpeed  - Horizontal windspeed                            (m/s)",
+     "9.0                  HWindSpeed  - Horizontal windspeed                            (m/s)"
+    ]
+   ],
+   "run.fst": [
+    [
+     6,
+     "60.0                 TMax        - Total run time (s)",
+     "120.0                 TMax        - Total run time (s)"
+    ],
+    [
+     7,
+     "0.01                  DT          - Recommended module time step (s)",
+     "0.02                  DT          - Recommended module time step (s)"
+    ],
+    [
+     8,
+     "3                      ModCoupling - Module coupling method (switch) {1=loose; 2=tight with fixed Jacobian updates (DT_UJac); 3=tight with automatic Jacobian updates}",
+     "1                      ModCoupling - Module coupling method (switch) {1=loose; 2=tight with fixed Jacobian updates (DT_UJac); 3=tight with automatic Jacobian updates}"
+    ],
+    [
+     31,
+     "0.0                   Gravity     - Gravitational acceleration (m/s^2)",
+     "9.80665                   Gravity     - Gravitational acceleration (m/s^2)"
+    ],
+    [
+     45,
+     "\"../common/IEA-15-240-RWT_InflowFile.dat\" InflowFile  - Name of file containing inflow wind input parameters (quoted string)",
+     "\"InflowFile.dat\" InflowFile  - Name of file containing inflow wind input parameters (quoted string)"
+    ],
+    [
+     57,
+     "99999.0                ChkptTime   - Amount of time between creating checkpoint files for potential restart (s)",
+     "20.0                ChkptTime   - Amount of time between creating checkpoint files for potential restart (s)"
+    ],
+    [
+     62,
+     "\"ES10.3E2\"             OutFmt      - Format used for text tabular output, excluding the time channel.  Resulting field should be 10 characters. (quoted string)",
+     "\"ES16.8E3\"             OutFmt      - Format used for text tabular output, excluding the time channel.  Resulting field should be 10 characters. (quoted string)"
+    ]
+   ]
+  },
+  "kind": "run",
+  "sha256": {
+   "AeroDyn15.dat": "af4a6610b3351bf926d759117f4661912566fa9d20e42b21d45071ea5c7b9cda",
+   "BeamDyn.dat": "72725a0fe77eec8d502b3bc8780a0d8c1b43edb46cf966015888bda6d6d9f7a9",
+   "ElastoDyn.dat": "4c9435aed9f4cd7de06fc9cf770d79f61b3283ef459012ec24653a6909341bdc",
+   "IEA-15-240-RWT_BeamDyn_blade.dat": "fd21470e1db4c43f4a267610804c8e183bd5bb6b3243c06a4e0880b05e67e982",
+   "InflowFile.dat": "ca9d8d72faa4dc61acf0c40c6d71649289262cb385bad5023e4a3fad4260b899",
+   "run.fst": "d996f88f9feb79316e4a940f6eb2a46d5924be6436ac4004d3480562cfb615d4"
+  },
+  "structure": "flex",
+  "switch": "dt020",
+  "tmax": 120.0
+ },
+ "dt020_rigid": {
+  "blade_vs_base": "identical",
+  "case": "dt020_rigid",
+  "diff_vs_base": {
+   "AeroDyn15.dat": [
+    [
+     185,
+     "Vrel",
+     "Theta"
+    ],
+    [
+     187,
+     "Vindx",
+     ""
+    ],
+    [
+     188,
+     "Vindy",
+     ""
+    ],
+    [
+     189,
+     "Cn",
+     ""
+    ],
+    [
+     190,
+     "Ct",
+     ""
+    ],
+    [
+     191,
+     "Fn",
+     ""
+    ],
+    [
+     192,
+     "Ft",
+     ""
+    ],
+    [
+     193,
+     "Fx",
+     ""
+    ],
+    [
+     194,
+     "Fy",
+     ""
+    ],
+    [
+     195,
+     "TnInd",
+     ""
+    ],
+    [
+     196,
+     "AxInd",
+     ""
+    ]
+   ],
+   "BeamDyn.dat": [],
+   "ElastoDyn.dat": [
+    [
+     34,
+     "7.56                   RotSpeed    - Initial or fixed rotor speed (rpm)",
+     "6.45                   RotSpeed    - Initial or fixed rotor speed (rpm)"
+    ]
+   ],
+   "InflowFile.dat": [
+    [
+     14,
+     "10.59                  HWindSpeed  - Horizontal windspeed                            (m/s)",
+     "9.0                  HWindSpeed  - Horizontal windspeed                            (m/s)"
+    ]
+   ],
+   "run.fst": [
+    [
+     6,
+     "60.0                 TMax        - Total run time (s)",
+     "120.0                 TMax        - Total run time (s)"
+    ],
+    [
+     7,
+     "0.01                  DT          - Recommended module time step (s)",
+     "0.02                  DT          - Recommended module time step (s)"
+    ],
+    [
+     8,
+     "3                      ModCoupling - Module coupling method (switch) {1=loose; 2=tight with fixed Jacobian updates (DT_UJac); 3=tight with automatic Jacobian updates}",
+     "1                      ModCoupling - Module coupling method (switch) {1=loose; 2=tight with fixed Jacobian updates (DT_UJac); 3=tight with automatic Jacobian updates}"
+    ],
+    [
+     31,
+     "0.0                   Gravity     - Gravitational acceleration (m/s^2)",
+     "9.80665                   Gravity     - Gravitational acceleration (m/s^2)"
+    ],
+    [
+     45,
+     "\"../common/IEA-15-240-RWT_InflowFile.dat\" InflowFile  - Name of file containing inflow wind input parameters (quoted string)",
+     "\"InflowFile.dat\" InflowFile  - Name of file containing inflow wind input parameters (quoted string)"
+    ],
+    [
+     57,
+     "99999.0                ChkptTime   - Amount of time between creating checkpoint files for potential restart (s)",
+     "20.0                ChkptTime   - Amount of time between creating checkpoint files for potential restart (s)"
+    ],
+    [
+     62,
+     "\"ES10.3E2\"             OutFmt      - Format used for text tabular output, excluding the time channel.  Resulting field should be 10 characters. (quoted string)",
+     "\"ES16.8E3\"             OutFmt      - Format used for text tabular output, excluding the time channel.  Resulting field should be 10 characters. (quoted string)"
+    ]
+   ]
+  },
+  "kind": "run",
+  "sha256": {
+   "AeroDyn15.dat": "af4a6610b3351bf926d759117f4661912566fa9d20e42b21d45071ea5c7b9cda",
+   "BeamDyn.dat": "72725a0fe77eec8d502b3bc8780a0d8c1b43edb46cf966015888bda6d6d9f7a9",
+   "ElastoDyn.dat": "4c9435aed9f4cd7de06fc9cf770d79f61b3283ef459012ec24653a6909341bdc",
+   "IEA-15-240-RWT_BeamDyn_blade.dat": "90ca4de6cc07beabbd28084818913d33cb9b69656d45e4778a48e1806e791c8b",
+   "InflowFile.dat": "ca9d8d72faa4dc61acf0c40c6d71649289262cb385bad5023e4a3fad4260b899",
+   "run.fst": "d996f88f9feb79316e4a940f6eb2a46d5924be6436ac4004d3480562cfb615d4"
+  },
+  "structure": "rigid",
+  "switch": "dt020",
+  "tmax": 120.0
+ },
+ "hub3_flex": {
+  "blade_vs_base": "identical",
+  "case": "hub3_flex",
+  "diff_vs_base": {
+   "AeroDyn15.dat": [
+    [
+     185,
+     "Vrel",
+     "Theta"
+    ],
+    [
+     187,
+     "Vindx",
+     ""
+    ],
+    [
+     188,
+     "Vindy",
+     ""
+    ],
+    [
+     189,
+     "Cn",
+     ""
+    ],
+    [
+     190,
+     "Ct",
+     ""
+    ],
+    [
+     191,
+     "Fn",
+     ""
+    ],
+    [
+     192,
+     "Ft",
+     ""
+    ],
+    [
+     193,
+     "Fx",
+     ""
+    ],
+    [
+     194,
+     "Fy",
+     ""
+    ],
+    [
+     195,
+     "TnInd",
+     ""
+    ],
+    [
+     196,
+     "AxInd",
+     ""
+    ]
+   ],
+   "BeamDyn.dat": [],
+   "ElastoDyn.dat": [
+    [
+     34,
+     "7.56                   RotSpeed    - Initial or fixed rotor speed (rpm)",
+     "6.45                   RotSpeed    - Initial or fixed rotor speed (rpm)"
+    ],
+    [
+     46,
+     "120.97                 TipRad      - The distance from the rotor apex to the blade tip (meters)",
+     "120.0                 TipRad      - The distance from the rotor apex to the blade tip (meters)"
+    ],
+    [
+     47,
+     "3.97                   HubRad      - The distance from the rotor apex to the blade root (meters)",
+     "3.0                   HubRad      - The distance from the rotor apex to the blade root (meters)"
+    ]
+   ],
+   "InflowFile.dat": [
+    [
+     14,
+     "10.59                  HWindSpeed  - Horizontal windspeed                            (m/s)",
+     "9.0                  HWindSpeed  - Horizontal windspeed                            (m/s)"
+    ]
+   ],
+   "run.fst": [
+    [
+     6,
+     "60.0                 TMax        - Total run time (s)",
+     "120.0                 TMax        - Total run time (s)"
+    ],
+    [
+     8,
+     "3                      ModCoupling - Module coupling method (switch) {1=loose; 2=tight with fixed Jacobian updates (DT_UJac); 3=tight with automatic Jacobian updates}",
+     "1                      ModCoupling - Module coupling method (switch) {1=loose; 2=tight with fixed Jacobian updates (DT_UJac); 3=tight with automatic Jacobian updates}"
+    ],
+    [
+     31,
+     "0.0                   Gravity     - Gravitational acceleration (m/s^2)",
+     "9.80665                   Gravity     - Gravitational acceleration (m/s^2)"
+    ],
+    [
+     45,
+     "\"../common/IEA-15-240-RWT_InflowFile.dat\" InflowFile  - Name of file containing inflow wind input parameters (quoted string)",
+     "\"InflowFile.dat\" InflowFile  - Name of file containing inflow wind input parameters (quoted string)"
+    ],
+    [
+     57,
+     "99999.0                ChkptTime   - Amount of time between creating checkpoint files for potential restart (s)",
+     "20.0                ChkptTime   - Amount of time between creating checkpoint files for potential restart (s)"
+    ],
+    [
+     62,
+     "\"ES10.3E2\"             OutFmt      - Format used for text tabular output, excluding the time channel.  Resulting field should be 10 characters. (quoted string)",
+     "\"ES16.8E3\"             OutFmt      - Format used for text tabular output, excluding the time channel.  Resulting field should be 10 characters. (quoted string)"
+    ]
+   ]
+  },
+  "kind": "run",
+  "sha256": {
+   "AeroDyn15.dat": "af4a6610b3351bf926d759117f4661912566fa9d20e42b21d45071ea5c7b9cda",
+   "BeamDyn.dat": "72725a0fe77eec8d502b3bc8780a0d8c1b43edb46cf966015888bda6d6d9f7a9",
+   "ElastoDyn.dat": "2b249754c0376ae37dd00979d69c73871571caeea1a93e6c4e5e22b69522a81c",
+   "IEA-15-240-RWT_BeamDyn_blade.dat": "fd21470e1db4c43f4a267610804c8e183bd5bb6b3243c06a4e0880b05e67e982",
+   "InflowFile.dat": "ca9d8d72faa4dc61acf0c40c6d71649289262cb385bad5023e4a3fad4260b899",
+   "run.fst": "9dc5e7f188ee9f805356ac40d35179c96a1a08dfa693cfd99fcf6dec336d7271"
+  },
+  "structure": "flex",
+  "switch": "hub3",
+  "tmax": 120.0
+ },
+ "hub3_rigid": {
+  "blade_vs_base": "identical",
+  "case": "hub3_rigid",
+  "diff_vs_base": {
+   "AeroDyn15.dat": [
+    [
+     185,
+     "Vrel",
+     "Theta"
+    ],
+    [
+     187,
+     "Vindx",
+     ""
+    ],
+    [
+     188,
+     "Vindy",
+     ""
+    ],
+    [
+     189,
+     "Cn",
+     ""
+    ],
+    [
+     190,
+     "Ct",
+     ""
+    ],
+    [
+     191,
+     "Fn",
+     ""
+    ],
+    [
+     192,
+     "Ft",
+     ""
+    ],
+    [
+     193,
+     "Fx",
+     ""
+    ],
+    [
+     194,
+     "Fy",
+     ""
+    ],
+    [
+     195,
+     "TnInd",
+     ""
+    ],
+    [
+     196,
+     "AxInd",
+     ""
+    ]
+   ],
+   "BeamDyn.dat": [],
+   "ElastoDyn.dat": [
+    [
+     34,
+     "7.56                   RotSpeed    - Initial or fixed rotor speed (rpm)",
+     "6.45                   RotSpeed    - Initial or fixed rotor speed (rpm)"
+    ],
+    [
+     46,
+     "120.97                 TipRad      - The distance from the rotor apex to the blade tip (meters)",
+     "120.0                 TipRad      - The distance from the rotor apex to the blade tip (meters)"
+    ],
+    [
+     47,
+     "3.97                   HubRad      - The distance from the rotor apex to the blade root (meters)",
+     "3.0                   HubRad      - The distance from the rotor apex to the blade root (meters)"
+    ]
+   ],
+   "InflowFile.dat": [
+    [
+     14,
+     "10.59                  HWindSpeed  - Horizontal windspeed                            (m/s)",
+     "9.0                  HWindSpeed  - Horizontal windspeed                            (m/s)"
+    ]
+   ],
+   "run.fst": [
+    [
+     6,
+     "60.0                 TMax        - Total run time (s)",
+     "120.0                 TMax        - Total run time (s)"
+    ],
+    [
+     8,
+     "3                      ModCoupling - Module coupling method (switch) {1=loose; 2=tight with fixed Jacobian updates (DT_UJac); 3=tight with automatic Jacobian updates}",
+     "1                      ModCoupling - Module coupling method (switch) {1=loose; 2=tight with fixed Jacobian updates (DT_UJac); 3=tight with automatic Jacobian updates}"
+    ],
+    [
+     31,
+     "0.0                   Gravity     - Gravitational acceleration (m/s^2)",
+     "9.80665                   Gravity     - Gravitational acceleration (m/s^2)"
+    ],
+    [
+     45,
+     "\"../common/IEA-15-240-RWT_InflowFile.dat\" InflowFile  - Name of file containing inflow wind input parameters (quoted string)",
+     "\"InflowFile.dat\" InflowFile  - Name of file containing inflow wind input parameters (quoted string)"
+    ],
+    [
+     57,
+     "99999.0                ChkptTime   - Amount of time between creating checkpoint files for potential restart (s)",
+     "20.0                ChkptTime   - Amount of time between creating checkpoint files for potential restart (s)"
+    ],
+    [
+     62,
+     "\"ES10.3E2\"             OutFmt      - Format used for text tabular output, excluding the time channel.  Resulting field should be 10 characters. (quoted string)",
+     "\"ES16.8E3\"             OutFmt      - Format used for text tabular output, excluding the time channel.  Resulting field should be 10 characters. (quoted string)"
+    ]
+   ]
+  },
+  "kind": "run",
+  "sha256": {
+   "AeroDyn15.dat": "af4a6610b3351bf926d759117f4661912566fa9d20e42b21d45071ea5c7b9cda",
+   "BeamDyn.dat": "72725a0fe77eec8d502b3bc8780a0d8c1b43edb46cf966015888bda6d6d9f7a9",
+   "ElastoDyn.dat": "2b249754c0376ae37dd00979d69c73871571caeea1a93e6c4e5e22b69522a81c",
+   "IEA-15-240-RWT_BeamDyn_blade.dat": "90ca4de6cc07beabbd28084818913d33cb9b69656d45e4778a48e1806e791c8b",
+   "InflowFile.dat": "ca9d8d72faa4dc61acf0c40c6d71649289262cb385bad5023e4a3fad4260b899",
+   "run.fst": "9dc5e7f188ee9f805356ac40d35179c96a1a08dfa693cfd99fcf6dec336d7271"
+  },
+  "structure": "rigid",
+  "switch": "hub3",
+  "tmax": 120.0
+ },
+ "mu10_flex": {
+  "blade_vs_base": "different (sha256 above)",
+  "case": "mu10_flex",
+  "diff_vs_base": {
+   "AeroDyn15.dat": [
+    [
+     185,
+     "Vrel",
+     "Theta"
+    ],
+    [
+     187,
+     "Vindx",
+     ""
+    ],
+    [
+     188,
+     "Vindy",
+     ""
+    ],
+    [
+     189,
+     "Cn",
+     ""
+    ],
+    [
+     190,
+     "Ct",
+     ""
+    ],
+    [
+     191,
+     "Fn",
+     ""
+    ],
+    [
+     192,
+     "Ft",
+     ""
+    ],
+    [
+     193,
+     "Fx",
+     ""
+    ],
+    [
+     194,
+     "Fy",
+     ""
+    ],
+    [
+     195,
+     "TnInd",
+     ""
+    ],
+    [
+     196,
+     "AxInd",
+     ""
+    ]
+   ],
+   "BeamDyn.dat": [],
+   "ElastoDyn.dat": [
+    [
+     34,
+     "7.56                   RotSpeed    - Initial or fixed rotor speed (rpm)",
+     "6.45                   RotSpeed    - Initial or fixed rotor speed (rpm)"
+    ]
+   ],
+   "InflowFile.dat": [
+    [
+     14,
+     "10.59                  HWindSpeed  - Horizontal windspeed                            (m/s)",
+     "9.0                  HWindSpeed  - Horizontal windspeed                            (m/s)"
+    ]
+   ],
+   "run.fst": [
+    [
+     6,
+     "60.0                 TMax        - Total run time (s)",
+     "120.0                 TMax        - Total run time (s)"
+    ],
+    [
+     8,
+     "3                      ModCoupling - Module coupling method (switch) {1=loose; 2=tight with fixed Jacobian updates (DT_UJac); 3=tight with automatic Jacobian updates}",
+     "1                      ModCoupling - Module coupling method (switch) {1=loose; 2=tight with fixed Jacobian updates (DT_UJac); 3=tight with automatic Jacobian updates}"
+    ],
+    [
+     31,
+     "0.0                   Gravity     - Gravitational acceleration (m/s^2)",
+     "9.80665                   Gravity     - Gravitational acceleration (m/s^2)"
+    ],
+    [
+     45,
+     "\"../common/IEA-15-240-RWT_InflowFile.dat\" InflowFile  - Name of file containing inflow wind input parameters (quoted string)",
+     "\"InflowFile.dat\" InflowFile  - Name of file containing inflow wind input parameters (quoted string)"
+    ],
+    [
+     57,
+     "99999.0                ChkptTime   - Amount of time between creating checkpoint files for potential restart (s)",
+     "20.0                ChkptTime   - Amount of time between creating checkpoint files for potential restart (s)"
+    ],
+    [
+     62,
+     "\"ES10.3E2\"             OutFmt      - Format used for text tabular output, excluding the time channel.  Resulting field should be 10 characters. (quoted string)",
+     "\"ES16.8E3\"             OutFmt      - Format used for text tabular output, excluding the time channel.  Resulting field should be 10 characters. (quoted string)"
+    ]
+   ]
+  },
+  "kind": "run",
+  "sha256": {
+   "AeroDyn15.dat": "af4a6610b3351bf926d759117f4661912566fa9d20e42b21d45071ea5c7b9cda",
+   "BeamDyn.dat": "72725a0fe77eec8d502b3bc8780a0d8c1b43edb46cf966015888bda6d6d9f7a9",
+   "ElastoDyn.dat": "4c9435aed9f4cd7de06fc9cf770d79f61b3283ef459012ec24653a6909341bdc",
+   "IEA-15-240-RWT_BeamDyn_blade.dat": "fb8b0724a7ccebb8f8777ccb3c7cc188c671e1f28cda5944c4daf9952576a43c",
+   "InflowFile.dat": "ca9d8d72faa4dc61acf0c40c6d71649289262cb385bad5023e4a3fad4260b899",
+   "run.fst": "9dc5e7f188ee9f805356ac40d35179c96a1a08dfa693cfd99fcf6dec336d7271"
+  },
+  "structure": "flex",
+  "switch": "mu10",
+  "tmax": 120.0
+ },
+ "nom_flex": {
+  "blade_vs_base": "identical",
+  "case": "nom_flex",
+  "diff_vs_base": {
+   "AeroDyn15.dat": [
+    [
+     185,
+     "Vrel",
+     "Theta"
+    ],
+    [
+     187,
+     "Vindx",
+     ""
+    ],
+    [
+     188,
+     "Vindy",
+     ""
+    ],
+    [
+     189,
+     "Cn",
+     ""
+    ],
+    [
+     190,
+     "Ct",
+     ""
+    ],
+    [
+     191,
+     "Fn",
+     ""
+    ],
+    [
+     192,
+     "Ft",
+     ""
+    ],
+    [
+     193,
+     "Fx",
+     ""
+    ],
+    [
+     194,
+     "Fy",
+     ""
+    ],
+    [
+     195,
+     "TnInd",
+     ""
+    ],
+    [
+     196,
+     "AxInd",
+     ""
+    ]
+   ],
+   "BeamDyn.dat": [],
+   "ElastoDyn.dat": [
+    [
+     34,
+     "7.56                   RotSpeed    - Initial or fixed rotor speed (rpm)",
+     "6.45                   RotSpeed    - Initial or fixed rotor speed (rpm)"
+    ]
+   ],
+   "InflowFile.dat": [
+    [
+     14,
+     "10.59                  HWindSpeed  - Horizontal windspeed                            (m/s)",
+     "9.0                  HWindSpeed  - Horizontal windspeed                            (m/s)"
+    ]
+   ],
+   "run.fst": [
+    [
+     6,
+     "60.0                 TMax        - Total run time (s)",
+     "120.0                 TMax        - Total run time (s)"
+    ],
+    [
+     8,
+     "3                      ModCoupling - Module coupling method (switch) {1=loose; 2=tight with fixed Jacobian updates (DT_UJac); 3=tight with automatic Jacobian updates}",
+     "1                      ModCoupling - Module coupling method (switch) {1=loose; 2=tight with fixed Jacobian updates (DT_UJac); 3=tight with automatic Jacobian updates}"
+    ],
+    [
+     31,
+     "0.0                   Gravity     - Gravitational acceleration (m/s^2)",
+     "9.80665                   Gravity     - Gravitational acceleration (m/s^2)"
+    ],
+    [
+     45,
+     "\"../common/IEA-15-240-RWT_InflowFile.dat\" InflowFile  - Name of file containing inflow wind input parameters (quoted string)",
+     "\"InflowFile.dat\" InflowFile  - Name of file containing inflow wind input parameters (quoted string)"
+    ],
+    [
+     57,
+     "99999.0                ChkptTime   - Amount of time between creating checkpoint files for potential restart (s)",
+     "20.0                ChkptTime   - Amount of time between creating checkpoint files for potential restart (s)"
+    ],
+    [
+     62,
+     "\"ES10.3E2\"             OutFmt      - Format used for text tabular output, excluding the time channel.  Resulting field should be 10 characters. (quoted string)",
+     "\"ES16.8E3\"             OutFmt      - Format used for text tabular output, excluding the time channel.  Resulting field should be 10 characters. (quoted string)"
+    ]
+   ]
+  },
+  "kind": "run",
+  "sha256": {
+   "AeroDyn15.dat": "af4a6610b3351bf926d759117f4661912566fa9d20e42b21d45071ea5c7b9cda",
+   "BeamDyn.dat": "72725a0fe77eec8d502b3bc8780a0d8c1b43edb46cf966015888bda6d6d9f7a9",
+   "ElastoDyn.dat": "4c9435aed9f4cd7de06fc9cf770d79f61b3283ef459012ec24653a6909341bdc",
+   "IEA-15-240-RWT_BeamDyn_blade.dat": "fd21470e1db4c43f4a267610804c8e183bd5bb6b3243c06a4e0880b05e67e982",
+   "InflowFile.dat": "ca9d8d72faa4dc61acf0c40c6d71649289262cb385bad5023e4a3fad4260b899",
+   "run.fst": "9dc5e7f188ee9f805356ac40d35179c96a1a08dfa693cfd99fcf6dec336d7271"
+  },
+  "structure": "flex",
+  "switch": null,
+  "tmax": 120.0
+ },
+ "nom_rigid": {
+  "blade_vs_base": "identical",
+  "case": "nom_rigid",
+  "diff_vs_base": {
+   "AeroDyn15.dat": [
+    [
+     185,
+     "Vrel",
+     "Theta"
+    ],
+    [
+     187,
+     "Vindx",
+     ""
+    ],
+    [
+     188,
+     "Vindy",
+     ""
+    ],
+    [
+     189,
+     "Cn",
+     ""
+    ],
+    [
+     190,
+     "Ct",
+     ""
+    ],
+    [
+     191,
+     "Fn",
+     ""
+    ],
+    [
+     192,
+     "Ft",
+     ""
+    ],
+    [
+     193,
+     "Fx",
+     ""
+    ],
+    [
+     194,
+     "Fy",
+     ""
+    ],
+    [
+     195,
+     "TnInd",
+     ""
+    ],
+    [
+     196,
+     "AxInd",
+     ""
+    ]
+   ],
+   "BeamDyn.dat": [],
+   "ElastoDyn.dat": [
+    [
+     34,
+     "7.56                   RotSpeed    - Initial or fixed rotor speed (rpm)",
+     "6.45                   RotSpeed    - Initial or fixed rotor speed (rpm)"
+    ]
+   ],
+   "InflowFile.dat": [
+    [
+     14,
+     "10.59                  HWindSpeed  - Horizontal windspeed                            (m/s)",
+     "9.0                  HWindSpeed  - Horizontal windspeed                            (m/s)"
+    ]
+   ],
+   "run.fst": [
+    [
+     6,
+     "60.0                 TMax        - Total run time (s)",
+     "120.0                 TMax        - Total run time (s)"
+    ],
+    [
+     8,
+     "3                      ModCoupling - Module coupling method (switch) {1=loose; 2=tight with fixed Jacobian updates (DT_UJac); 3=tight with automatic Jacobian updates}",
+     "1                      ModCoupling - Module coupling method (switch) {1=loose; 2=tight with fixed Jacobian updates (DT_UJac); 3=tight with automatic Jacobian updates}"
+    ],
+    [
+     31,
+     "0.0                   Gravity     - Gravitational acceleration (m/s^2)",
+     "9.80665                   Gravity     - Gravitational acceleration (m/s^2)"
+    ],
+    [
+     45,
+     "\"../common/IEA-15-240-RWT_InflowFile.dat\" InflowFile  - Name of file containing inflow wind input parameters (quoted string)",
+     "\"InflowFile.dat\" InflowFile  - Name of file containing inflow wind input parameters (quoted string)"
+    ],
+    [
+     57,
+     "99999.0                ChkptTime   - Amount of time between creating checkpoint files for potential restart (s)",
+     "20.0                ChkptTime   - Amount of time between creating checkpoint files for potential restart (s)"
+    ],
+    [
+     62,
+     "\"ES10.3E2\"             OutFmt      - Format used for text tabular output, excluding the time channel.  Resulting field should be 10 characters. (quoted string)",
+     "\"ES16.8E3\"             OutFmt      - Format used for text tabular output, excluding the time channel.  Resulting field should be 10 characters. (quoted string)"
+    ]
+   ]
+  },
+  "kind": "run",
+  "sha256": {
+   "AeroDyn15.dat": "af4a6610b3351bf926d759117f4661912566fa9d20e42b21d45071ea5c7b9cda",
+   "BeamDyn.dat": "72725a0fe77eec8d502b3bc8780a0d8c1b43edb46cf966015888bda6d6d9f7a9",
+   "ElastoDyn.dat": "4c9435aed9f4cd7de06fc9cf770d79f61b3283ef459012ec24653a6909341bdc",
+   "IEA-15-240-RWT_BeamDyn_blade.dat": "90ca4de6cc07beabbd28084818913d33cb9b69656d45e4778a48e1806e791c8b",
+   "InflowFile.dat": "ca9d8d72faa4dc61acf0c40c6d71649289262cb385bad5023e4a3fad4260b899",
+   "run.fst": "9dc5e7f188ee9f805356ac40d35179c96a1a08dfa693cfd99fcf6dec336d7271"
+  },
+  "structure": "rigid",
+  "switch": null,
+  "tmax": 120.0
+ },
+ "pitchm1_flex": {
+  "blade_vs_base": "identical",
+  "case": "pitchm1_flex",
+  "diff_vs_base": {
+   "AeroDyn15.dat": [
+    [
+     185,
+     "Vrel",
+     "Theta"
+    ],
+    [
+     187,
+     "Vindx",
+     ""
+    ],
+    [
+     188,
+     "Vindy",
+     ""
+    ],
+    [
+     189,
+     "Cn",
+     ""
+    ],
+    [
+     190,
+     "Ct",
+     ""
+    ],
+    [
+     191,
+     "Fn",
+     ""
+    ],
+    [
+     192,
+     "Ft",
+     ""
+    ],
+    [
+     193,
+     "Fx",
+     ""
+    ],
+    [
+     194,
+     "Fy",
+     ""
+    ],
+    [
+     195,
+     "TnInd",
+     ""
+    ],
+    [
+     196,
+     "AxInd",
+     ""
+    ]
+   ],
+   "BeamDyn.dat": [],
+   "ElastoDyn.dat": [
+    [
+     29,
+     "0.0                    BlPitch(1)  - Blade 1 initial pitch (degrees)",
+     "-1.0                    BlPitch(1)  - Blade 1 initial pitch (degrees)"
+    ],
+    [
+     30,
+     "0.0                    BlPitch(2)  - Blade 2 initial pitch (degrees)",
+     "-1.0                    BlPitch(2)  - Blade 2 initial pitch (degrees)"
+    ],
+    [
+     31,
+     "0.0                    BlPitch(3)  - Blade 3 initial pitch (degrees) [unused for 2 blades]",
+     "-1.0                    BlPitch(3)  - Blade 3 initial pitch (degrees) [unused for 2 blades]"
+    ],
+    [
+     34,
+     "7.56                   RotSpeed    - Initial or fixed rotor speed (rpm)",
+     "6.45                   RotSpeed    - Initial or fixed rotor speed (rpm)"
+    ]
+   ],
+   "InflowFile.dat": [
+    [
+     14,
+     "10.59                  HWindSpeed  - Horizontal windspeed                            (m/s)",
+     "9.0                  HWindSpeed  - Horizontal windspeed                            (m/s)"
+    ]
+   ],
+   "run.fst": [
+    [
+     6,
+     "60.0                 TMax        - Total run time (s)",
+     "120.0                 TMax        - Total run time (s)"
+    ],
+    [
+     8,
+     "3                      ModCoupling - Module coupling method (switch) {1=loose; 2=tight with fixed Jacobian updates (DT_UJac); 3=tight with automatic Jacobian updates}",
+     "1                      ModCoupling - Module coupling method (switch) {1=loose; 2=tight with fixed Jacobian updates (DT_UJac); 3=tight with automatic Jacobian updates}"
+    ],
+    [
+     31,
+     "0.0                   Gravity     - Gravitational acceleration (m/s^2)",
+     "9.80665                   Gravity     - Gravitational acceleration (m/s^2)"
+    ],
+    [
+     45,
+     "\"../common/IEA-15-240-RWT_InflowFile.dat\" InflowFile  - Name of file containing inflow wind input parameters (quoted string)",
+     "\"InflowFile.dat\" InflowFile  - Name of file containing inflow wind input parameters (quoted string)"
+    ],
+    [
+     57,
+     "99999.0                ChkptTime   - Amount of time between creating checkpoint files for potential restart (s)",
+     "20.0                ChkptTime   - Amount of time between creating checkpoint files for potential restart (s)"
+    ],
+    [
+     62,
+     "\"ES10.3E2\"             OutFmt      - Format used for text tabular output, excluding the time channel.  Resulting field should be 10 characters. (quoted string)",
+     "\"ES16.8E3\"             OutFmt      - Format used for text tabular output, excluding the time channel.  Resulting field should be 10 characters. (quoted string)"
+    ]
+   ]
+  },
+  "kind": "run",
+  "sha256": {
+   "AeroDyn15.dat": "af4a6610b3351bf926d759117f4661912566fa9d20e42b21d45071ea5c7b9cda",
+   "BeamDyn.dat": "72725a0fe77eec8d502b3bc8780a0d8c1b43edb46cf966015888bda6d6d9f7a9",
+   "ElastoDyn.dat": "4f620adfbc9a6e96b0af50aa4393a0ffd5553df56d6461706f9b751574d15822",
+   "IEA-15-240-RWT_BeamDyn_blade.dat": "fd21470e1db4c43f4a267610804c8e183bd5bb6b3243c06a4e0880b05e67e982",
+   "InflowFile.dat": "ca9d8d72faa4dc61acf0c40c6d71649289262cb385bad5023e4a3fad4260b899",
+   "run.fst": "9dc5e7f188ee9f805356ac40d35179c96a1a08dfa693cfd99fcf6dec336d7271"
+  },
+  "structure": "flex",
+  "switch": "pitchm1",
+  "tmax": 120.0
+ },
+ "pitchm1_rigid": {
+  "blade_vs_base": "identical",
+  "case": "pitchm1_rigid",
+  "diff_vs_base": {
+   "AeroDyn15.dat": [
+    [
+     185,
+     "Vrel",
+     "Theta"
+    ],
+    [
+     187,
+     "Vindx",
+     ""
+    ],
+    [
+     188,
+     "Vindy",
+     ""
+    ],
+    [
+     189,
+     "Cn",
+     ""
+    ],
+    [
+     190,
+     "Ct",
+     ""
+    ],
+    [
+     191,
+     "Fn",
+     ""
+    ],
+    [
+     192,
+     "Ft",
+     ""
+    ],
+    [
+     193,
+     "Fx",
+     ""
+    ],
+    [
+     194,
+     "Fy",
+     ""
+    ],
+    [
+     195,
+     "TnInd",
+     ""
+    ],
+    [
+     196,
+     "AxInd",
+     ""
+    ]
+   ],
+   "BeamDyn.dat": [],
+   "ElastoDyn.dat": [
+    [
+     29,
+     "0.0                    BlPitch(1)  - Blade 1 initial pitch (degrees)",
+     "-1.0                    BlPitch(1)  - Blade 1 initial pitch (degrees)"
+    ],
+    [
+     30,
+     "0.0                    BlPitch(2)  - Blade 2 initial pitch (degrees)",
+     "-1.0                    BlPitch(2)  - Blade 2 initial pitch (degrees)"
+    ],
+    [
+     31,
+     "0.0                    BlPitch(3)  - Blade 3 initial pitch (degrees) [unused for 2 blades]",
+     "-1.0                    BlPitch(3)  - Blade 3 initial pitch (degrees) [unused for 2 blades]"
+    ],
+    [
+     34,
+     "7.56                   RotSpeed    - Initial or fixed rotor speed (rpm)",
+     "6.45                   RotSpeed    - Initial or fixed rotor speed (rpm)"
+    ]
+   ],
+   "InflowFile.dat": [
+    [
+     14,
+     "10.59                  HWindSpeed  - Horizontal windspeed                            (m/s)",
+     "9.0                  HWindSpeed  - Horizontal windspeed                            (m/s)"
+    ]
+   ],
+   "run.fst": [
+    [
+     6,
+     "60.0                 TMax        - Total run time (s)",
+     "120.0                 TMax        - Total run time (s)"
+    ],
+    [
+     8,
+     "3                      ModCoupling - Module coupling method (switch) {1=loose; 2=tight with fixed Jacobian updates (DT_UJac); 3=tight with automatic Jacobian updates}",
+     "1                      ModCoupling - Module coupling method (switch) {1=loose; 2=tight with fixed Jacobian updates (DT_UJac); 3=tight with automatic Jacobian updates}"
+    ],
+    [
+     31,
+     "0.0                   Gravity     - Gravitational acceleration (m/s^2)",
+     "9.80665                   Gravity     - Gravitational acceleration (m/s^2)"
+    ],
+    [
+     45,
+     "\"../common/IEA-15-240-RWT_InflowFile.dat\" InflowFile  - Name of file containing inflow wind input parameters (quoted string)",
+     "\"InflowFile.dat\" InflowFile  - Name of file containing inflow wind input parameters (quoted string)"
+    ],
+    [
+     57,
+     "99999.0                ChkptTime   - Amount of time between creating checkpoint files for potential restart (s)",
+     "20.0                ChkptTime   - Amount of time between creating checkpoint files for potential restart (s)"
+    ],
+    [
+     62,
+     "\"ES10.3E2\"             OutFmt      - Format used for text tabular output, excluding the time channel.  Resulting field should be 10 characters. (quoted string)",
+     "\"ES16.8E3\"             OutFmt      - Format used for text tabular output, excluding the time channel.  Resulting field should be 10 characters. (quoted string)"
+    ]
+   ]
+  },
+  "kind": "run",
+  "sha256": {
+   "AeroDyn15.dat": "af4a6610b3351bf926d759117f4661912566fa9d20e42b21d45071ea5c7b9cda",
+   "BeamDyn.dat": "72725a0fe77eec8d502b3bc8780a0d8c1b43edb46cf966015888bda6d6d9f7a9",
+   "ElastoDyn.dat": "4f620adfbc9a6e96b0af50aa4393a0ffd5553df56d6461706f9b751574d15822",
+   "IEA-15-240-RWT_BeamDyn_blade.dat": "90ca4de6cc07beabbd28084818913d33cb9b69656d45e4778a48e1806e791c8b",
+   "InflowFile.dat": "ca9d8d72faa4dc61acf0c40c6d71649289262cb385bad5023e4a3fad4260b899",
+   "run.fst": "9dc5e7f188ee9f805356ac40d35179c96a1a08dfa693cfd99fcf6dec336d7271"
+  },
+  "structure": "rigid",
+  "switch": "pitchm1",
+  "tmax": 120.0
+ },
+ "pitchp1_flex": {
+  "blade_vs_base": "identical",
+  "case": "pitchp1_flex",
+  "diff_vs_base": {
+   "AeroDyn15.dat": [
+    [
+     185,
+     "Vrel",
+     "Theta"
+    ],
+    [
+     187,
+     "Vindx",
+     ""
+    ],
+    [
+     188,
+     "Vindy",
+     ""
+    ],
+    [
+     189,
+     "Cn",
+     ""
+    ],
+    [
+     190,
+     "Ct",
+     ""
+    ],
+    [
+     191,
+     "Fn",
+     ""
+    ],
+    [
+     192,
+     "Ft",
+     ""
+    ],
+    [
+     193,
+     "Fx",
+     ""
+    ],
+    [
+     194,
+     "Fy",
+     ""
+    ],
+    [
+     195,
+     "TnInd",
+     ""
+    ],
+    [
+     196,
+     "AxInd",
+     ""
+    ]
+   ],
+   "BeamDyn.dat": [],
+   "ElastoDyn.dat": [
+    [
+     29,
+     "0.0                    BlPitch(1)  - Blade 1 initial pitch (degrees)",
+     "1.0                    BlPitch(1)  - Blade 1 initial pitch (degrees)"
+    ],
+    [
+     30,
+     "0.0                    BlPitch(2)  - Blade 2 initial pitch (degrees)",
+     "1.0                    BlPitch(2)  - Blade 2 initial pitch (degrees)"
+    ],
+    [
+     31,
+     "0.0                    BlPitch(3)  - Blade 3 initial pitch (degrees) [unused for 2 blades]",
+     "1.0                    BlPitch(3)  - Blade 3 initial pitch (degrees) [unused for 2 blades]"
+    ],
+    [
+     34,
+     "7.56                   RotSpeed    - Initial or fixed rotor speed (rpm)",
+     "6.45                   RotSpeed    - Initial or fixed rotor speed (rpm)"
+    ]
+   ],
+   "InflowFile.dat": [
+    [
+     14,
+     "10.59                  HWindSpeed  - Horizontal windspeed                            (m/s)",
+     "9.0                  HWindSpeed  - Horizontal windspeed                            (m/s)"
+    ]
+   ],
+   "run.fst": [
+    [
+     6,
+     "60.0                 TMax        - Total run time (s)",
+     "120.0                 TMax        - Total run time (s)"
+    ],
+    [
+     8,
+     "3                      ModCoupling - Module coupling method (switch) {1=loose; 2=tight with fixed Jacobian updates (DT_UJac); 3=tight with automatic Jacobian updates}",
+     "1                      ModCoupling - Module coupling method (switch) {1=loose; 2=tight with fixed Jacobian updates (DT_UJac); 3=tight with automatic Jacobian updates}"
+    ],
+    [
+     31,
+     "0.0                   Gravity     - Gravitational acceleration (m/s^2)",
+     "9.80665                   Gravity     - Gravitational acceleration (m/s^2)"
+    ],
+    [
+     45,
+     "\"../common/IEA-15-240-RWT_InflowFile.dat\" InflowFile  - Name of file containing inflow wind input parameters (quoted string)",
+     "\"InflowFile.dat\" InflowFile  - Name of file containing inflow wind input parameters (quoted string)"
+    ],
+    [
+     57,
+     "99999.0                ChkptTime   - Amount of time between creating checkpoint files for potential restart (s)",
+     "20.0                ChkptTime   - Amount of time between creating checkpoint files for potential restart (s)"
+    ],
+    [
+     62,
+     "\"ES10.3E2\"             OutFmt      - Format used for text tabular output, excluding the time channel.  Resulting field should be 10 characters. (quoted string)",
+     "\"ES16.8E3\"             OutFmt      - Format used for text tabular output, excluding the time channel.  Resulting field should be 10 characters. (quoted string)"
+    ]
+   ]
+  },
+  "kind": "run",
+  "sha256": {
+   "AeroDyn15.dat": "af4a6610b3351bf926d759117f4661912566fa9d20e42b21d45071ea5c7b9cda",
+   "BeamDyn.dat": "72725a0fe77eec8d502b3bc8780a0d8c1b43edb46cf966015888bda6d6d9f7a9",
+   "ElastoDyn.dat": "13639cf0df6b4a8efb36ad5a7bceb059e4fe2015fdc4eade7e1920dde64b4db5",
+   "IEA-15-240-RWT_BeamDyn_blade.dat": "fd21470e1db4c43f4a267610804c8e183bd5bb6b3243c06a4e0880b05e67e982",
+   "InflowFile.dat": "ca9d8d72faa4dc61acf0c40c6d71649289262cb385bad5023e4a3fad4260b899",
+   "run.fst": "9dc5e7f188ee9f805356ac40d35179c96a1a08dfa693cfd99fcf6dec336d7271"
+  },
+  "structure": "flex",
+  "switch": "pitchp1",
+  "tmax": 120.0
+ },
+ "pitchp1_rigid": {
+  "blade_vs_base": "identical",
+  "case": "pitchp1_rigid",
+  "diff_vs_base": {
+   "AeroDyn15.dat": [
+    [
+     185,
+     "Vrel",
+     "Theta"
+    ],
+    [
+     187,
+     "Vindx",
+     ""
+    ],
+    [
+     188,
+     "Vindy",
+     ""
+    ],
+    [
+     189,
+     "Cn",
+     ""
+    ],
+    [
+     190,
+     "Ct",
+     ""
+    ],
+    [
+     191,
+     "Fn",
+     ""
+    ],
+    [
+     192,
+     "Ft",
+     ""
+    ],
+    [
+     193,
+     "Fx",
+     ""
+    ],
+    [
+     194,
+     "Fy",
+     ""
+    ],
+    [
+     195,
+     "TnInd",
+     ""
+    ],
+    [
+     196,
+     "AxInd",
+     ""
+    ]
+   ],
+   "BeamDyn.dat": [],
+   "ElastoDyn.dat": [
+    [
+     29,
+     "0.0                    BlPitch(1)  - Blade 1 initial pitch (degrees)",
+     "1.0                    BlPitch(1)  - Blade 1 initial pitch (degrees)"
+    ],
+    [
+     30,
+     "0.0                    BlPitch(2)  - Blade 2 initial pitch (degrees)",
+     "1.0                    BlPitch(2)  - Blade 2 initial pitch (degrees)"
+    ],
+    [
+     31,
+     "0.0                    BlPitch(3)  - Blade 3 initial pitch (degrees) [unused for 2 blades]",
+     "1.0                    BlPitch(3)  - Blade 3 initial pitch (degrees) [unused for 2 blades]"
+    ],
+    [
+     34,
+     "7.56                   RotSpeed    - Initial or fixed rotor speed (rpm)",
+     "6.45                   RotSpeed    - Initial or fixed rotor speed (rpm)"
+    ]
+   ],
+   "InflowFile.dat": [
+    [
+     14,
+     "10.59                  HWindSpeed  - Horizontal windspeed                            (m/s)",
+     "9.0                  HWindSpeed  - Horizontal windspeed                            (m/s)"
+    ]
+   ],
+   "run.fst": [
+    [
+     6,
+     "60.0                 TMax        - Total run time (s)",
+     "120.0                 TMax        - Total run time (s)"
+    ],
+    [
+     8,
+     "3                      ModCoupling - Module coupling method (switch) {1=loose; 2=tight with fixed Jacobian updates (DT_UJac); 3=tight with automatic Jacobian updates}",
+     "1                      ModCoupling - Module coupling method (switch) {1=loose; 2=tight with fixed Jacobian updates (DT_UJac); 3=tight with automatic Jacobian updates}"
+    ],
+    [
+     31,
+     "0.0                   Gravity     - Gravitational acceleration (m/s^2)",
+     "9.80665                   Gravity     - Gravitational acceleration (m/s^2)"
+    ],
+    [
+     45,
+     "\"../common/IEA-15-240-RWT_InflowFile.dat\" InflowFile  - Name of file containing inflow wind input parameters (quoted string)",
+     "\"InflowFile.dat\" InflowFile  - Name of file containing inflow wind input parameters (quoted string)"
+    ],
+    [
+     57,
+     "99999.0                ChkptTime   - Amount of time between creating checkpoint files for potential restart (s)",
+     "20.0                ChkptTime   - Amount of time between creating checkpoint files for potential restart (s)"
+    ],
+    [
+     62,
+     "\"ES10.3E2\"             OutFmt      - Format used for text tabular output, excluding the time channel.  Resulting field should be 10 characters. (quoted string)",
+     "\"ES16.8E3\"             OutFmt      - Format used for text tabular output, excluding the time channel.  Resulting field should be 10 characters. (quoted string)"
+    ]
+   ]
+  },
+  "kind": "run",
+  "sha256": {
+   "AeroDyn15.dat": "af4a6610b3351bf926d759117f4661912566fa9d20e42b21d45071ea5c7b9cda",
+   "BeamDyn.dat": "72725a0fe77eec8d502b3bc8780a0d8c1b43edb46cf966015888bda6d6d9f7a9",
+   "ElastoDyn.dat": "13639cf0df6b4a8efb36ad5a7bceb059e4fe2015fdc4eade7e1920dde64b4db5",
+   "IEA-15-240-RWT_BeamDyn_blade.dat": "90ca4de6cc07beabbd28084818913d33cb9b69656d45e4778a48e1806e791c8b",
+   "InflowFile.dat": "ca9d8d72faa4dc61acf0c40c6d71649289262cb385bad5023e4a3fad4260b899",
+   "run.fst": "9dc5e7f188ee9f805356ac40d35179c96a1a08dfa693cfd99fcf6dec336d7271"
+  },
+  "structure": "rigid",
+  "switch": "pitchp1",
+  "tmax": 120.0
+ },
+ "rho1200_flex": {
+  "blade_vs_base": "identical",
+  "case": "rho1200_flex",
+  "diff_vs_base": {
+   "AeroDyn15.dat": [
+    [
+     185,
+     "Vrel",
+     "Theta"
+    ],
+    [
+     187,
+     "Vindx",
+     ""
+    ],
+    [
+     188,
+     "Vindy",
+     ""
+    ],
+    [
+     189,
+     "Cn",
+     ""
+    ],
+    [
+     190,
+     "Ct",
+     ""
+    ],
+    [
+     191,
+     "Fn",
+     ""
+    ],
+    [
+     192,
+     "Ft",
+     ""
+    ],
+    [
+     193,
+     "Fx",
+     ""
+    ],
+    [
+     194,
+     "Fy",
+     ""
+    ],
+    [
+     195,
+     "TnInd",
+     ""
+    ],
+    [
+     196,
+     "AxInd",
+     ""
+    ]
+   ],
+   "BeamDyn.dat": [],
+   "ElastoDyn.dat": [
+    [
+     34,
+     "7.56                   RotSpeed    - Initial or fixed rotor speed (rpm)",
+     "6.45                   RotSpeed    - Initial or fixed rotor speed (rpm)"
+    ]
+   ],
+   "InflowFile.dat": [
+    [
+     14,
+     "10.59                  HWindSpeed  - Horizontal windspeed                            (m/s)",
+     "9.0                  HWindSpeed  - Horizontal windspeed                            (m/s)"
+    ]
+   ],
+   "run.fst": [
+    [
+     6,
+     "60.0                 TMax        - Total run time (s)",
+     "120.0                 TMax        - Total run time (s)"
+    ],
+    [
+     8,
+     "3                      ModCoupling - Module coupling method (switch) {1=loose; 2=tight with fixed Jacobian updates (DT_UJac); 3=tight with automatic Jacobian updates}",
+     "1                      ModCoupling - Module coupling method (switch) {1=loose; 2=tight with fixed Jacobian updates (DT_UJac); 3=tight with automatic Jacobian updates}"
+    ],
+    [
+     31,
+     "0.0                   Gravity     - Gravitational acceleration (m/s^2)",
+     "9.80665                   Gravity     - Gravitational acceleration (m/s^2)"
+    ],
+    [
+     32,
+     "1.225                  AirDens     - Air density (kg/m^3)",
+     "1.2                  AirDens     - Air density (kg/m^3)"
+    ],
+    [
+     45,
+     "\"../common/IEA-15-240-RWT_InflowFile.dat\" InflowFile  - Name of file containing inflow wind input parameters (quoted string)",
+     "\"InflowFile.dat\" InflowFile  - Name of file containing inflow wind input parameters (quoted string)"
+    ],
+    [
+     57,
+     "99999.0                ChkptTime   - Amount of time between creating checkpoint files for potential restart (s)",
+     "20.0                ChkptTime   - Amount of time between creating checkpoint files for potential restart (s)"
+    ],
+    [
+     62,
+     "\"ES10.3E2\"             OutFmt      - Format used for text tabular output, excluding the time channel.  Resulting field should be 10 characters. (quoted string)",
+     "\"ES16.8E3\"             OutFmt      - Format used for text tabular output, excluding the time channel.  Resulting field should be 10 characters. (quoted string)"
+    ]
+   ]
+  },
+  "kind": "run",
+  "sha256": {
+   "AeroDyn15.dat": "af4a6610b3351bf926d759117f4661912566fa9d20e42b21d45071ea5c7b9cda",
+   "BeamDyn.dat": "72725a0fe77eec8d502b3bc8780a0d8c1b43edb46cf966015888bda6d6d9f7a9",
+   "ElastoDyn.dat": "4c9435aed9f4cd7de06fc9cf770d79f61b3283ef459012ec24653a6909341bdc",
+   "IEA-15-240-RWT_BeamDyn_blade.dat": "fd21470e1db4c43f4a267610804c8e183bd5bb6b3243c06a4e0880b05e67e982",
+   "InflowFile.dat": "ca9d8d72faa4dc61acf0c40c6d71649289262cb385bad5023e4a3fad4260b899",
+   "run.fst": "d2025cd5f1c58ae43010dd84ff9ce79ea2a21aee4e5cdd18a7e7738a7b1c1490"
+  },
+  "structure": "flex",
+  "switch": "rho1200",
+  "tmax": 120.0
+ },
+ "rho1200_rigid": {
+  "blade_vs_base": "identical",
+  "case": "rho1200_rigid",
+  "diff_vs_base": {
+   "AeroDyn15.dat": [
+    [
+     185,
+     "Vrel",
+     "Theta"
+    ],
+    [
+     187,
+     "Vindx",
+     ""
+    ],
+    [
+     188,
+     "Vindy",
+     ""
+    ],
+    [
+     189,
+     "Cn",
+     ""
+    ],
+    [
+     190,
+     "Ct",
+     ""
+    ],
+    [
+     191,
+     "Fn",
+     ""
+    ],
+    [
+     192,
+     "Ft",
+     ""
+    ],
+    [
+     193,
+     "Fx",
+     ""
+    ],
+    [
+     194,
+     "Fy",
+     ""
+    ],
+    [
+     195,
+     "TnInd",
+     ""
+    ],
+    [
+     196,
+     "AxInd",
+     ""
+    ]
+   ],
+   "BeamDyn.dat": [],
+   "ElastoDyn.dat": [
+    [
+     34,
+     "7.56                   RotSpeed    - Initial or fixed rotor speed (rpm)",
+     "6.45                   RotSpeed    - Initial or fixed rotor speed (rpm)"
+    ]
+   ],
+   "InflowFile.dat": [
+    [
+     14,
+     "10.59                  HWindSpeed  - Horizontal windspeed                            (m/s)",
+     "9.0                  HWindSpeed  - Horizontal windspeed                            (m/s)"
+    ]
+   ],
+   "run.fst": [
+    [
+     6,
+     "60.0                 TMax        - Total run time (s)",
+     "120.0                 TMax        - Total run time (s)"
+    ],
+    [
+     8,
+     "3                      ModCoupling - Module coupling method (switch) {1=loose; 2=tight with fixed Jacobian updates (DT_UJac); 3=tight with automatic Jacobian updates}",
+     "1                      ModCoupling - Module coupling method (switch) {1=loose; 2=tight with fixed Jacobian updates (DT_UJac); 3=tight with automatic Jacobian updates}"
+    ],
+    [
+     31,
+     "0.0                   Gravity     - Gravitational acceleration (m/s^2)",
+     "9.80665                   Gravity     - Gravitational acceleration (m/s^2)"
+    ],
+    [
+     32,
+     "1.225                  AirDens     - Air density (kg/m^3)",
+     "1.2                  AirDens     - Air density (kg/m^3)"
+    ],
+    [
+     45,
+     "\"../common/IEA-15-240-RWT_InflowFile.dat\" InflowFile  - Name of file containing inflow wind input parameters (quoted string)",
+     "\"InflowFile.dat\" InflowFile  - Name of file containing inflow wind input parameters (quoted string)"
+    ],
+    [
+     57,
+     "99999.0                ChkptTime   - Amount of time between creating checkpoint files for potential restart (s)",
+     "20.0                ChkptTime   - Amount of time between creating checkpoint files for potential restart (s)"
+    ],
+    [
+     62,
+     "\"ES10.3E2\"             OutFmt      - Format used for text tabular output, excluding the time channel.  Resulting field should be 10 characters. (quoted string)",
+     "\"ES16.8E3\"             OutFmt      - Format used for text tabular output, excluding the time channel.  Resulting field should be 10 characters. (quoted string)"
+    ]
+   ]
+  },
+  "kind": "run",
+  "sha256": {
+   "AeroDyn15.dat": "af4a6610b3351bf926d759117f4661912566fa9d20e42b21d45071ea5c7b9cda",
+   "BeamDyn.dat": "72725a0fe77eec8d502b3bc8780a0d8c1b43edb46cf966015888bda6d6d9f7a9",
+   "ElastoDyn.dat": "4c9435aed9f4cd7de06fc9cf770d79f61b3283ef459012ec24653a6909341bdc",
+   "IEA-15-240-RWT_BeamDyn_blade.dat": "90ca4de6cc07beabbd28084818913d33cb9b69656d45e4778a48e1806e791c8b",
+   "InflowFile.dat": "ca9d8d72faa4dc61acf0c40c6d71649289262cb385bad5023e4a3fad4260b899",
+   "run.fst": "d2025cd5f1c58ae43010dd84ff9ce79ea2a21aee4e5cdd18a7e7738a7b1c1490"
+  },
+  "structure": "rigid",
+  "switch": "rho1200",
+  "tmax": 120.0
+ },
+ "skew0_flex": {
+  "blade_vs_base": "identical",
+  "case": "skew0_flex",
+  "diff_vs_base": {
+   "AeroDyn15.dat": [
+    [
+     23,
+     "1                      Skew_Mod    - Skew model {0=No skew model, -1=Remove non-normal component for linearization, 1=skew model active}",
+     "0                      Skew_Mod    - Skew model {0=No skew model, -1=Remove non-normal component for linearization, 1=skew model active}"
+    ],
+    [
+     185,
+     "Vrel",
+     "Theta"
+    ],
+    [
+     187,
+     "Vindx",
+     ""
+    ],
+    [
+     188,
+     "Vindy",
+     ""
+    ],
+    [
+     189,
+     "Cn",
+     ""
+    ],
+    [
+     190,
+     "Ct",
+     ""
+    ],
+    [
+     191,
+     "Fn",
+     ""
+    ],
+    [
+     192,
+     "Ft",
+     ""
+    ],
+    [
+     193,
+     "Fx",
+     ""
+    ],
+    [
+     194,
+     "Fy",
+     ""
+    ],
+    [
+     195,
+     "TnInd",
+     ""
+    ],
+    [
+     196,
+     "AxInd",
+     ""
+    ]
+   ],
+   "BeamDyn.dat": [],
+   "ElastoDyn.dat": [
+    [
+     34,
+     "7.56                   RotSpeed    - Initial or fixed rotor speed (rpm)",
+     "6.45                   RotSpeed    - Initial or fixed rotor speed (rpm)"
+    ]
+   ],
+   "InflowFile.dat": [
+    [
+     14,
+     "10.59                  HWindSpeed  - Horizontal windspeed                            (m/s)",
+     "9.0                  HWindSpeed  - Horizontal windspeed                            (m/s)"
+    ]
+   ],
+   "run.fst": [
+    [
+     6,
+     "60.0                 TMax        - Total run time (s)",
+     "120.0                 TMax        - Total run time (s)"
+    ],
+    [
+     8,
+     "3                      ModCoupling - Module coupling method (switch) {1=loose; 2=tight with fixed Jacobian updates (DT_UJac); 3=tight with automatic Jacobian updates}",
+     "1                      ModCoupling - Module coupling method (switch) {1=loose; 2=tight with fixed Jacobian updates (DT_UJac); 3=tight with automatic Jacobian updates}"
+    ],
+    [
+     31,
+     "0.0                   Gravity     - Gravitational acceleration (m/s^2)",
+     "9.80665                   Gravity     - Gravitational acceleration (m/s^2)"
+    ],
+    [
+     45,
+     "\"../common/IEA-15-240-RWT_InflowFile.dat\" InflowFile  - Name of file containing inflow wind input parameters (quoted string)",
+     "\"InflowFile.dat\" InflowFile  - Name of file containing inflow wind input parameters (quoted string)"
+    ],
+    [
+     57,
+     "99999.0                ChkptTime   - Amount of time between creating checkpoint files for potential restart (s)",
+     "20.0                ChkptTime   - Amount of time between creating checkpoint files for potential restart (s)"
+    ],
+    [
+     62,
+     "\"ES10.3E2\"             OutFmt      - Format used for text tabular output, excluding the time channel.  Resulting field should be 10 characters. (quoted string)",
+     "\"ES16.8E3\"             OutFmt      - Format used for text tabular output, excluding the time channel.  Resulting field should be 10 characters. (quoted string)"
+    ]
+   ]
+  },
+  "kind": "run",
+  "sha256": {
+   "AeroDyn15.dat": "6a9bc293b8b3ef817f47742fea453256a4069d653fa5b8c3fef7feb0ce51e780",
+   "BeamDyn.dat": "72725a0fe77eec8d502b3bc8780a0d8c1b43edb46cf966015888bda6d6d9f7a9",
+   "ElastoDyn.dat": "4c9435aed9f4cd7de06fc9cf770d79f61b3283ef459012ec24653a6909341bdc",
+   "IEA-15-240-RWT_BeamDyn_blade.dat": "fd21470e1db4c43f4a267610804c8e183bd5bb6b3243c06a4e0880b05e67e982",
+   "InflowFile.dat": "ca9d8d72faa4dc61acf0c40c6d71649289262cb385bad5023e4a3fad4260b899",
+   "run.fst": "9dc5e7f188ee9f805356ac40d35179c96a1a08dfa693cfd99fcf6dec336d7271"
+  },
+  "structure": "flex",
+  "switch": "skew0",
+  "tmax": 120.0
+ },
+ "skew0_rigid": {
+  "blade_vs_base": "identical",
+  "case": "skew0_rigid",
+  "diff_vs_base": {
+   "AeroDyn15.dat": [
+    [
+     23,
+     "1                      Skew_Mod    - Skew model {0=No skew model, -1=Remove non-normal component for linearization, 1=skew model active}",
+     "0                      Skew_Mod    - Skew model {0=No skew model, -1=Remove non-normal component for linearization, 1=skew model active}"
+    ],
+    [
+     185,
+     "Vrel",
+     "Theta"
+    ],
+    [
+     187,
+     "Vindx",
+     ""
+    ],
+    [
+     188,
+     "Vindy",
+     ""
+    ],
+    [
+     189,
+     "Cn",
+     ""
+    ],
+    [
+     190,
+     "Ct",
+     ""
+    ],
+    [
+     191,
+     "Fn",
+     ""
+    ],
+    [
+     192,
+     "Ft",
+     ""
+    ],
+    [
+     193,
+     "Fx",
+     ""
+    ],
+    [
+     194,
+     "Fy",
+     ""
+    ],
+    [
+     195,
+     "TnInd",
+     ""
+    ],
+    [
+     196,
+     "AxInd",
+     ""
+    ]
+   ],
+   "BeamDyn.dat": [],
+   "ElastoDyn.dat": [
+    [
+     34,
+     "7.56                   RotSpeed    - Initial or fixed rotor speed (rpm)",
+     "6.45                   RotSpeed    - Initial or fixed rotor speed (rpm)"
+    ]
+   ],
+   "InflowFile.dat": [
+    [
+     14,
+     "10.59                  HWindSpeed  - Horizontal windspeed                            (m/s)",
+     "9.0                  HWindSpeed  - Horizontal windspeed                            (m/s)"
+    ]
+   ],
+   "run.fst": [
+    [
+     6,
+     "60.0                 TMax        - Total run time (s)",
+     "120.0                 TMax        - Total run time (s)"
+    ],
+    [
+     8,
+     "3                      ModCoupling - Module coupling method (switch) {1=loose; 2=tight with fixed Jacobian updates (DT_UJac); 3=tight with automatic Jacobian updates}",
+     "1                      ModCoupling - Module coupling method (switch) {1=loose; 2=tight with fixed Jacobian updates (DT_UJac); 3=tight with automatic Jacobian updates}"
+    ],
+    [
+     31,
+     "0.0                   Gravity     - Gravitational acceleration (m/s^2)",
+     "9.80665                   Gravity     - Gravitational acceleration (m/s^2)"
+    ],
+    [
+     45,
+     "\"../common/IEA-15-240-RWT_InflowFile.dat\" InflowFile  - Name of file containing inflow wind input parameters (quoted string)",
+     "\"InflowFile.dat\" InflowFile  - Name of file containing inflow wind input parameters (quoted string)"
+    ],
+    [
+     57,
+     "99999.0                ChkptTime   - Amount of time between creating checkpoint files for potential restart (s)",
+     "20.0                ChkptTime   - Amount of time between creating checkpoint files for potential restart (s)"
+    ],
+    [
+     62,
+     "\"ES10.3E2\"             OutFmt      - Format used for text tabular output, excluding the time channel.  Resulting field should be 10 characters. (quoted string)",
+     "\"ES16.8E3\"             OutFmt      - Format used for text tabular output, excluding the time channel.  Resulting field should be 10 characters. (quoted string)"
+    ]
+   ]
+  },
+  "kind": "run",
+  "sha256": {
+   "AeroDyn15.dat": "6a9bc293b8b3ef817f47742fea453256a4069d653fa5b8c3fef7feb0ce51e780",
+   "BeamDyn.dat": "72725a0fe77eec8d502b3bc8780a0d8c1b43edb46cf966015888bda6d6d9f7a9",
+   "ElastoDyn.dat": "4c9435aed9f4cd7de06fc9cf770d79f61b3283ef459012ec24653a6909341bdc",
+   "IEA-15-240-RWT_BeamDyn_blade.dat": "90ca4de6cc07beabbd28084818913d33cb9b69656d45e4778a48e1806e791c8b",
+   "InflowFile.dat": "ca9d8d72faa4dc61acf0c40c6d71649289262cb385bad5023e4a3fad4260b899",
+   "run.fst": "9dc5e7f188ee9f805356ac40d35179c96a1a08dfa693cfd99fcf6dec336d7271"
+  },
+  "structure": "rigid",
+  "switch": "skew0",
+  "tmax": 120.0
+ },
+ "table0r_flex": {
+  "blade_vs_base": "different (sha256 above)",
+  "case": "table0r_flex",
+  "diff_vs_base": {
+   "AeroDyn15.dat": [
+    [
+     185,
+     "Vrel",
+     "Theta"
+    ],
+    [
+     187,
+     "Vindx",
+     ""
+    ],
+    [
+     188,
+     "Vindy",
+     ""
+    ],
+    [
+     189,
+     "Cn",
+     ""
+    ],
+    [
+     190,
+     "Ct",
+     ""
+    ],
+    [
+     191,
+     "Fn",
+     ""
+    ],
+    [
+     192,
+     "Ft",
+     ""
+    ],
+    [
+     193,
+     "Fx",
+     ""
+    ],
+    [
+     194,
+     "Fy",
+     ""
+    ],
+    [
+     195,
+     "TnInd",
+     ""
+    ],
+    [
+     196,
+     "AxInd",
+     ""
+    ]
+   ],
+   "BeamDyn.dat": [],
+   "ElastoDyn.dat": [
+    [
+     34,
+     "7.56                   RotSpeed    - Initial or fixed rotor speed (rpm)",
+     "6.45                   RotSpeed    - Initial or fixed rotor speed (rpm)"
+    ]
+   ],
+   "InflowFile.dat": [
+    [
+     14,
+     "10.59                  HWindSpeed  - Horizontal windspeed                            (m/s)",
+     "9.0                  HWindSpeed  - Horizontal windspeed                            (m/s)"
+    ]
+   ],
+   "run.fst": [
+    [
+     6,
+     "60.0                 TMax        - Total run time (s)",
+     "120.0                 TMax        - Total run time (s)"
+    ],
+    [
+     8,
+     "3                      ModCoupling - Module coupling method (switch) {1=loose; 2=tight with fixed Jacobian updates (DT_UJac); 3=tight with automatic Jacobian updates}",
+     "1                      ModCoupling - Module coupling method (switch) {1=loose; 2=tight with fixed Jacobian updates (DT_UJac); 3=tight with automatic Jacobian updates}"
+    ],
+    [
+     31,
+     "0.0                   Gravity     - Gravitational acceleration (m/s^2)",
+     "9.80665                   Gravity     - Gravitational acceleration (m/s^2)"
+    ],
+    [
+     45,
+     "\"../common/IEA-15-240-RWT_InflowFile.dat\" InflowFile  - Name of file containing inflow wind input parameters (quoted string)",
+     "\"InflowFile.dat\" InflowFile  - Name of file containing inflow wind input parameters (quoted string)"
+    ],
+    [
+     57,
+     "99999.0                ChkptTime   - Amount of time between creating checkpoint files for potential restart (s)",
+     "20.0                ChkptTime   - Amount of time between creating checkpoint files for potential restart (s)"
+    ],
+    [
+     62,
+     "\"ES10.3E2\"             OutFmt      - Format used for text tabular output, excluding the time channel.  Resulting field should be 10 characters. (quoted string)",
+     "\"ES16.8E3\"             OutFmt      - Format used for text tabular output, excluding the time channel.  Resulting field should be 10 characters. (quoted string)"
+    ]
+   ]
+  },
+  "kind": "run",
+  "sha256": {
+   "AeroDyn15.dat": "af4a6610b3351bf926d759117f4661912566fa9d20e42b21d45071ea5c7b9cda",
+   "BeamDyn.dat": "72725a0fe77eec8d502b3bc8780a0d8c1b43edb46cf966015888bda6d6d9f7a9",
+   "ElastoDyn.dat": "4c9435aed9f4cd7de06fc9cf770d79f61b3283ef459012ec24653a6909341bdc",
+   "IEA-15-240-RWT_BeamDyn_blade.dat": "a965e7a95777397f7d68cd5932b51471ecd625e661648a79576885885d10067f",
+   "InflowFile.dat": "ca9d8d72faa4dc61acf0c40c6d71649289262cb385bad5023e4a3fad4260b899",
+   "run.fst": "9dc5e7f188ee9f805356ac40d35179c96a1a08dfa693cfd99fcf6dec336d7271"
+  },
+  "structure": "flex",
+  "switch": "table0r",
+  "tmax": 120.0
+ },
+ "tors10_flex": {
+  "blade_vs_base": "different (sha256 above)",
+  "case": "tors10_flex",
+  "diff_vs_base": {
+   "AeroDyn15.dat": [
+    [
+     185,
+     "Vrel",
+     "Theta"
+    ],
+    [
+     187,
+     "Vindx",
+     ""
+    ],
+    [
+     188,
+     "Vindy",
+     ""
+    ],
+    [
+     189,
+     "Cn",
+     ""
+    ],
+    [
+     190,
+     "Ct",
+     ""
+    ],
+    [
+     191,
+     "Fn",
+     ""
+    ],
+    [
+     192,
+     "Ft",
+     ""
+    ],
+    [
+     193,
+     "Fx",
+     ""
+    ],
+    [
+     194,
+     "Fy",
+     ""
+    ],
+    [
+     195,
+     "TnInd",
+     ""
+    ],
+    [
+     196,
+     "AxInd",
+     ""
+    ]
+   ],
+   "BeamDyn.dat": [],
+   "ElastoDyn.dat": [
+    [
+     34,
+     "7.56                   RotSpeed    - Initial or fixed rotor speed (rpm)",
+     "6.45                   RotSpeed    - Initial or fixed rotor speed (rpm)"
+    ]
+   ],
+   "InflowFile.dat": [
+    [
+     14,
+     "10.59                  HWindSpeed  - Horizontal windspeed                            (m/s)",
+     "9.0                  HWindSpeed  - Horizontal windspeed                            (m/s)"
+    ]
+   ],
+   "run.fst": [
+    [
+     6,
+     "60.0                 TMax        - Total run time (s)",
+     "120.0                 TMax        - Total run time (s)"
+    ],
+    [
+     8,
+     "3                      ModCoupling - Module coupling method (switch) {1=loose; 2=tight with fixed Jacobian updates (DT_UJac); 3=tight with automatic Jacobian updates}",
+     "1                      ModCoupling - Module coupling method (switch) {1=loose; 2=tight with fixed Jacobian updates (DT_UJac); 3=tight with automatic Jacobian updates}"
+    ],
+    [
+     31,
+     "0.0                   Gravity     - Gravitational acceleration (m/s^2)",
+     "9.80665                   Gravity     - Gravitational acceleration (m/s^2)"
+    ],
+    [
+     45,
+     "\"../common/IEA-15-240-RWT_InflowFile.dat\" InflowFile  - Name of file containing inflow wind input parameters (quoted string)",
+     "\"InflowFile.dat\" InflowFile  - Name of file containing inflow wind input parameters (quoted string)"
+    ],
+    [
+     57,
+     "99999.0                ChkptTime   - Amount of time between creating checkpoint files for potential restart (s)",
+     "20.0                ChkptTime   - Amount of time between creating checkpoint files for potential restart (s)"
+    ],
+    [
+     62,
+     "\"ES10.3E2\"             OutFmt      - Format used for text tabular output, excluding the time channel.  Resulting field should be 10 characters. (quoted string)",
+     "\"ES16.8E3\"             OutFmt      - Format used for text tabular output, excluding the time channel.  Resulting field should be 10 characters. (quoted string)"
+    ]
+   ]
+  },
+  "kind": "run",
+  "sha256": {
+   "AeroDyn15.dat": "af4a6610b3351bf926d759117f4661912566fa9d20e42b21d45071ea5c7b9cda",
+   "BeamDyn.dat": "72725a0fe77eec8d502b3bc8780a0d8c1b43edb46cf966015888bda6d6d9f7a9",
+   "ElastoDyn.dat": "4c9435aed9f4cd7de06fc9cf770d79f61b3283ef459012ec24653a6909341bdc",
+   "IEA-15-240-RWT_BeamDyn_blade.dat": "6913d2ba5a8fea6c833ee408926941aa29fbb58bcce72ee6844e2e7d2c797f05",
+   "InflowFile.dat": "ca9d8d72faa4dc61acf0c40c6d71649289262cb385bad5023e4a3fad4260b899",
+   "run.fst": "9dc5e7f188ee9f805356ac40d35179c96a1a08dfa693cfd99fcf6dec336d7271"
+  },
+  "structure": "flex",
+  "switch": "tors10",
+  "tmax": 120.0
+ },
+ "toweraero_flex": {
+  "blade_vs_base": "identical",
+  "case": "toweraero_flex",
+  "diff_vs_base": {
+   "AeroDyn15.dat": [
+    [
+     7,
+     "0                      TwrPotent   - Type tower influence on wind based on potential flow around the tower (switch) {0=none, 1=baseline potential flow, 2=potential flow with Bak correction}",
+     "1                      TwrPotent   - Type tower influence on wind based on potential flow around the tower (switch) {0=none, 1=baseline potential flow, 2=potential flow with Bak correction}"
+    ],
+    [
+     8,
+     "0                      TwrShadow   - Calculate tower influence on wind based on downstream tower shadow (switch) {0=none, 1=Powles model, 2=Eames model}",
+     "1                      TwrShadow   - Calculate tower influence on wind based on downstream tower shadow (switch) {0=none, 1=Powles model, 2=Eames model}"
+    ],
+    [
+     9,
+     "False                   TwrAero     - Calculate tower aerodynamic loads? (flag)",
+     "True                   TwrAero     - Calculate tower aerodynamic loads? (flag)"
+    ],
+    [
+     185,
+     "Vrel",
+     "Theta"
+    ],
+    [
+     187,
+     "Vindx",
+     ""
+    ],
+    [
+     188,
+     "Vindy",
+     ""
+    ],
+    [
+     189,
+     "Cn",
+     ""
+    ],
+    [
+     190,
+     "Ct",
+     ""
+    ],
+    [
+     191,
+     "Fn",
+     ""
+    ],
+    [
+     192,
+     "Ft",
+     ""
+    ],
+    [
+     193,
+     "Fx",
+     ""
+    ],
+    [
+     194,
+     "Fy",
+     ""
+    ],
+    [
+     195,
+     "TnInd",
+     ""
+    ],
+    [
+     196,
+     "AxInd",
+     ""
+    ]
+   ],
+   "BeamDyn.dat": [],
+   "ElastoDyn.dat": [
+    [
+     34,
+     "7.56                   RotSpeed    - Initial or fixed rotor speed (rpm)",
+     "6.45                   RotSpeed    - Initial or fixed rotor speed (rpm)"
+    ]
+   ],
+   "InflowFile.dat": [
+    [
+     14,
+     "10.59                  HWindSpeed  - Horizontal windspeed                            (m/s)",
+     "9.0                  HWindSpeed  - Horizontal windspeed                            (m/s)"
+    ]
+   ],
+   "run.fst": [
+    [
+     6,
+     "60.0                 TMax        - Total run time (s)",
+     "120.0                 TMax        - Total run time (s)"
+    ],
+    [
+     8,
+     "3                      ModCoupling - Module coupling method (switch) {1=loose; 2=tight with fixed Jacobian updates (DT_UJac); 3=tight with automatic Jacobian updates}",
+     "1                      ModCoupling - Module coupling method (switch) {1=loose; 2=tight with fixed Jacobian updates (DT_UJac); 3=tight with automatic Jacobian updates}"
+    ],
+    [
+     31,
+     "0.0                   Gravity     - Gravitational acceleration (m/s^2)",
+     "9.80665                   Gravity     - Gravitational acceleration (m/s^2)"
+    ],
+    [
+     45,
+     "\"../common/IEA-15-240-RWT_InflowFile.dat\" InflowFile  - Name of file containing inflow wind input parameters (quoted string)",
+     "\"InflowFile.dat\" InflowFile  - Name of file containing inflow wind input parameters (quoted string)"
+    ],
+    [
+     57,
+     "99999.0                ChkptTime   - Amount of time between creating checkpoint files for potential restart (s)",
+     "20.0                ChkptTime   - Amount of time between creating checkpoint files for potential restart (s)"
+    ],
+    [
+     62,
+     "\"ES10.3E2\"             OutFmt      - Format used for text tabular output, excluding the time channel.  Resulting field should be 10 characters. (quoted string)",
+     "\"ES16.8E3\"             OutFmt      - Format used for text tabular output, excluding the time channel.  Resulting field should be 10 characters. (quoted string)"
+    ]
+   ]
+  },
+  "kind": "run",
+  "sha256": {
+   "AeroDyn15.dat": "af7af5bef842d40e485a8a364b8438477ac6cacfbffb7d36b377e42e37c21aa6",
+   "BeamDyn.dat": "72725a0fe77eec8d502b3bc8780a0d8c1b43edb46cf966015888bda6d6d9f7a9",
+   "ElastoDyn.dat": "4c9435aed9f4cd7de06fc9cf770d79f61b3283ef459012ec24653a6909341bdc",
+   "IEA-15-240-RWT_BeamDyn_blade.dat": "fd21470e1db4c43f4a267610804c8e183bd5bb6b3243c06a4e0880b05e67e982",
+   "InflowFile.dat": "ca9d8d72faa4dc61acf0c40c6d71649289262cb385bad5023e4a3fad4260b899",
+   "run.fst": "9dc5e7f188ee9f805356ac40d35179c96a1a08dfa693cfd99fcf6dec336d7271"
+  },
+  "structure": "flex",
+  "switch": "toweraero",
+  "tmax": 120.0
+ },
+ "toweraero_rigid": {
+  "blade_vs_base": "identical",
+  "case": "toweraero_rigid",
+  "diff_vs_base": {
+   "AeroDyn15.dat": [
+    [
+     7,
+     "0                      TwrPotent   - Type tower influence on wind based on potential flow around the tower (switch) {0=none, 1=baseline potential flow, 2=potential flow with Bak correction}",
+     "1                      TwrPotent   - Type tower influence on wind based on potential flow around the tower (switch) {0=none, 1=baseline potential flow, 2=potential flow with Bak correction}"
+    ],
+    [
+     8,
+     "0                      TwrShadow   - Calculate tower influence on wind based on downstream tower shadow (switch) {0=none, 1=Powles model, 2=Eames model}",
+     "1                      TwrShadow   - Calculate tower influence on wind based on downstream tower shadow (switch) {0=none, 1=Powles model, 2=Eames model}"
+    ],
+    [
+     9,
+     "False                   TwrAero     - Calculate tower aerodynamic loads? (flag)",
+     "True                   TwrAero     - Calculate tower aerodynamic loads? (flag)"
+    ],
+    [
+     185,
+     "Vrel",
+     "Theta"
+    ],
+    [
+     187,
+     "Vindx",
+     ""
+    ],
+    [
+     188,
+     "Vindy",
+     ""
+    ],
+    [
+     189,
+     "Cn",
+     ""
+    ],
+    [
+     190,
+     "Ct",
+     ""
+    ],
+    [
+     191,
+     "Fn",
+     ""
+    ],
+    [
+     192,
+     "Ft",
+     ""
+    ],
+    [
+     193,
+     "Fx",
+     ""
+    ],
+    [
+     194,
+     "Fy",
+     ""
+    ],
+    [
+     195,
+     "TnInd",
+     ""
+    ],
+    [
+     196,
+     "AxInd",
+     ""
+    ]
+   ],
+   "BeamDyn.dat": [],
+   "ElastoDyn.dat": [
+    [
+     34,
+     "7.56                   RotSpeed    - Initial or fixed rotor speed (rpm)",
+     "6.45                   RotSpeed    - Initial or fixed rotor speed (rpm)"
+    ]
+   ],
+   "InflowFile.dat": [
+    [
+     14,
+     "10.59                  HWindSpeed  - Horizontal windspeed                            (m/s)",
+     "9.0                  HWindSpeed  - Horizontal windspeed                            (m/s)"
+    ]
+   ],
+   "run.fst": [
+    [
+     6,
+     "60.0                 TMax        - Total run time (s)",
+     "120.0                 TMax        - Total run time (s)"
+    ],
+    [
+     8,
+     "3                      ModCoupling - Module coupling method (switch) {1=loose; 2=tight with fixed Jacobian updates (DT_UJac); 3=tight with automatic Jacobian updates}",
+     "1                      ModCoupling - Module coupling method (switch) {1=loose; 2=tight with fixed Jacobian updates (DT_UJac); 3=tight with automatic Jacobian updates}"
+    ],
+    [
+     31,
+     "0.0                   Gravity     - Gravitational acceleration (m/s^2)",
+     "9.80665                   Gravity     - Gravitational acceleration (m/s^2)"
+    ],
+    [
+     45,
+     "\"../common/IEA-15-240-RWT_InflowFile.dat\" InflowFile  - Name of file containing inflow wind input parameters (quoted string)",
+     "\"InflowFile.dat\" InflowFile  - Name of file containing inflow wind input parameters (quoted string)"
+    ],
+    [
+     57,
+     "99999.0                ChkptTime   - Amount of time between creating checkpoint files for potential restart (s)",
+     "20.0                ChkptTime   - Amount of time between creating checkpoint files for potential restart (s)"
+    ],
+    [
+     62,
+     "\"ES10.3E2\"             OutFmt      - Format used for text tabular output, excluding the time channel.  Resulting field should be 10 characters. (quoted string)",
+     "\"ES16.8E3\"             OutFmt      - Format used for text tabular output, excluding the time channel.  Resulting field should be 10 characters. (quoted string)"
+    ]
+   ]
+  },
+  "kind": "run",
+  "sha256": {
+   "AeroDyn15.dat": "af7af5bef842d40e485a8a364b8438477ac6cacfbffb7d36b377e42e37c21aa6",
+   "BeamDyn.dat": "72725a0fe77eec8d502b3bc8780a0d8c1b43edb46cf966015888bda6d6d9f7a9",
+   "ElastoDyn.dat": "4c9435aed9f4cd7de06fc9cf770d79f61b3283ef459012ec24653a6909341bdc",
+   "IEA-15-240-RWT_BeamDyn_blade.dat": "90ca4de6cc07beabbd28084818913d33cb9b69656d45e4778a48e1806e791c8b",
+   "InflowFile.dat": "ca9d8d72faa4dc61acf0c40c6d71649289262cb385bad5023e4a3fad4260b899",
+   "run.fst": "9dc5e7f188ee9f805356ac40d35179c96a1a08dfa693cfd99fcf6dec336d7271"
+  },
+  "structure": "rigid",
+  "switch": "toweraero",
+  "tmax": 120.0
+ },
+ "towerflex_flex": {
+  "blade_vs_base": "identical",
+  "case": "towerflex_flex",
+  "diff_vs_base": {
+   "AeroDyn15.dat": [
+    [
+     185,
+     "Vrel",
+     "Theta"
+    ],
+    [
+     187,
+     "Vindx",
+     ""
+    ],
+    [
+     188,
+     "Vindy",
+     ""
+    ],
+    [
+     189,
+     "Cn",
+     ""
+    ],
+    [
+     190,
+     "Ct",
+     ""
+    ],
+    [
+     191,
+     "Fn",
+     ""
+    ],
+    [
+     192,
+     "Ft",
+     ""
+    ],
+    [
+     193,
+     "Fx",
+     ""
+    ],
+    [
+     194,
+     "Fy",
+     ""
+    ],
+    [
+     195,
+     "TnInd",
+     ""
+    ],
+    [
+     196,
+     "AxInd",
+     ""
+    ]
+   ],
+   "BeamDyn.dat": [],
+   "ElastoDyn.dat": [
+    [
+     16,
+     "False                  TwFADOF1    - First fore-aft tower bending-mode DOF (flag)",
+     "True                  TwFADOF1    - First fore-aft tower bending-mode DOF (flag)"
+    ],
+    [
+     18,
+     "False                  TwSSDOF1    - First side-to-side tower bending-mode DOF (flag)",
+     "True                  TwSSDOF1    - First side-to-side tower bending-mode DOF (flag)"
+    ],
+    [
+     34,
+     "7.56                   RotSpeed    - Initial or fixed rotor speed (rpm)",
+     "6.45                   RotSpeed    - Initial or fixed rotor speed (rpm)"
+    ]
+   ],
+   "InflowFile.dat": [
+    [
+     14,
+     "10.59                  HWindSpeed  - Horizontal windspeed                            (m/s)",
+     "9.0                  HWindSpeed  - Horizontal windspeed                            (m/s)"
+    ]
+   ],
+   "run.fst": [
+    [
+     6,
+     "60.0                 TMax        - Total run time (s)",
+     "120.0                 TMax        - Total run time (s)"
+    ],
+    [
+     8,
+     "3                      ModCoupling - Module coupling method (switch) {1=loose; 2=tight with fixed Jacobian updates (DT_UJac); 3=tight with automatic Jacobian updates}",
+     "1                      ModCoupling - Module coupling method (switch) {1=loose; 2=tight with fixed Jacobian updates (DT_UJac); 3=tight with automatic Jacobian updates}"
+    ],
+    [
+     31,
+     "0.0                   Gravity     - Gravitational acceleration (m/s^2)",
+     "9.80665                   Gravity     - Gravitational acceleration (m/s^2)"
+    ],
+    [
+     45,
+     "\"../common/IEA-15-240-RWT_InflowFile.dat\" InflowFile  - Name of file containing inflow wind input parameters (quoted string)",
+     "\"InflowFile.dat\" InflowFile  - Name of file containing inflow wind input parameters (quoted string)"
+    ],
+    [
+     57,
+     "99999.0                ChkptTime   - Amount of time between creating checkpoint files for potential restart (s)",
+     "20.0                ChkptTime   - Amount of time between creating checkpoint files for potential restart (s)"
+    ],
+    [
+     62,
+     "\"ES10.3E2\"             OutFmt      - Format used for text tabular output, excluding the time channel.  Resulting field should be 10 characters. (quoted string)",
+     "\"ES16.8E3\"             OutFmt      - Format used for text tabular output, excluding the time channel.  Resulting field should be 10 characters. (quoted string)"
+    ]
+   ]
+  },
+  "kind": "run",
+  "sha256": {
+   "AeroDyn15.dat": "af4a6610b3351bf926d759117f4661912566fa9d20e42b21d45071ea5c7b9cda",
+   "BeamDyn.dat": "72725a0fe77eec8d502b3bc8780a0d8c1b43edb46cf966015888bda6d6d9f7a9",
+   "ElastoDyn.dat": "4f27ca7cfd54fb28b0be7b3c45c654e3e8baf98d96a395bee5a6eb0db0daadcb",
+   "IEA-15-240-RWT_BeamDyn_blade.dat": "fd21470e1db4c43f4a267610804c8e183bd5bb6b3243c06a4e0880b05e67e982",
+   "InflowFile.dat": "ca9d8d72faa4dc61acf0c40c6d71649289262cb385bad5023e4a3fad4260b899",
+   "run.fst": "9dc5e7f188ee9f805356ac40d35179c96a1a08dfa693cfd99fcf6dec336d7271"
+  },
+  "structure": "flex",
+  "switch": "towerflex",
+  "tmax": 120.0
+ },
+ "towerflex_rigid": {
+  "blade_vs_base": "identical",
+  "case": "towerflex_rigid",
+  "diff_vs_base": {
+   "AeroDyn15.dat": [
+    [
+     185,
+     "Vrel",
+     "Theta"
+    ],
+    [
+     187,
+     "Vindx",
+     ""
+    ],
+    [
+     188,
+     "Vindy",
+     ""
+    ],
+    [
+     189,
+     "Cn",
+     ""
+    ],
+    [
+     190,
+     "Ct",
+     ""
+    ],
+    [
+     191,
+     "Fn",
+     ""
+    ],
+    [
+     192,
+     "Ft",
+     ""
+    ],
+    [
+     193,
+     "Fx",
+     ""
+    ],
+    [
+     194,
+     "Fy",
+     ""
+    ],
+    [
+     195,
+     "TnInd",
+     ""
+    ],
+    [
+     196,
+     "AxInd",
+     ""
+    ]
+   ],
+   "BeamDyn.dat": [],
+   "ElastoDyn.dat": [
+    [
+     16,
+     "False                  TwFADOF1    - First fore-aft tower bending-mode DOF (flag)",
+     "True                  TwFADOF1    - First fore-aft tower bending-mode DOF (flag)"
+    ],
+    [
+     18,
+     "False                  TwSSDOF1    - First side-to-side tower bending-mode DOF (flag)",
+     "True                  TwSSDOF1    - First side-to-side tower bending-mode DOF (flag)"
+    ],
+    [
+     34,
+     "7.56                   RotSpeed    - Initial or fixed rotor speed (rpm)",
+     "6.45                   RotSpeed    - Initial or fixed rotor speed (rpm)"
+    ]
+   ],
+   "InflowFile.dat": [
+    [
+     14,
+     "10.59                  HWindSpeed  - Horizontal windspeed                            (m/s)",
+     "9.0                  HWindSpeed  - Horizontal windspeed                            (m/s)"
+    ]
+   ],
+   "run.fst": [
+    [
+     6,
+     "60.0                 TMax        - Total run time (s)",
+     "120.0                 TMax        - Total run time (s)"
+    ],
+    [
+     8,
+     "3                      ModCoupling - Module coupling method (switch) {1=loose; 2=tight with fixed Jacobian updates (DT_UJac); 3=tight with automatic Jacobian updates}",
+     "1                      ModCoupling - Module coupling method (switch) {1=loose; 2=tight with fixed Jacobian updates (DT_UJac); 3=tight with automatic Jacobian updates}"
+    ],
+    [
+     31,
+     "0.0                   Gravity     - Gravitational acceleration (m/s^2)",
+     "9.80665                   Gravity     - Gravitational acceleration (m/s^2)"
+    ],
+    [
+     45,
+     "\"../common/IEA-15-240-RWT_InflowFile.dat\" InflowFile  - Name of file containing inflow wind input parameters (quoted string)",
+     "\"InflowFile.dat\" InflowFile  - Name of file containing inflow wind input parameters (quoted string)"
+    ],
+    [
+     57,
+     "99999.0                ChkptTime   - Amount of time between creating checkpoint files for potential restart (s)",
+     "20.0                ChkptTime   - Amount of time between creating checkpoint files for potential restart (s)"
+    ],
+    [
+     62,
+     "\"ES10.3E2\"             OutFmt      - Format used for text tabular output, excluding the time channel.  Resulting field should be 10 characters. (quoted string)",
+     "\"ES16.8E3\"             OutFmt      - Format used for text tabular output, excluding the time channel.  Resulting field should be 10 characters. (quoted string)"
+    ]
+   ]
+  },
+  "kind": "run",
+  "sha256": {
+   "AeroDyn15.dat": "af4a6610b3351bf926d759117f4661912566fa9d20e42b21d45071ea5c7b9cda",
+   "BeamDyn.dat": "72725a0fe77eec8d502b3bc8780a0d8c1b43edb46cf966015888bda6d6d9f7a9",
+   "ElastoDyn.dat": "4f27ca7cfd54fb28b0be7b3c45c654e3e8baf98d96a395bee5a6eb0db0daadcb",
+   "IEA-15-240-RWT_BeamDyn_blade.dat": "90ca4de6cc07beabbd28084818913d33cb9b69656d45e4778a48e1806e791c8b",
+   "InflowFile.dat": "ca9d8d72faa4dc61acf0c40c6d71649289262cb385bad5023e4a3fad4260b899",
+   "run.fst": "9dc5e7f188ee9f805356ac40d35179c96a1a08dfa693cfd99fcf6dec336d7271"
+  },
+  "structure": "rigid",
+  "switch": "towerflex",
+  "tmax": 120.0
+ },
+ "ua0_flex": {
+  "blade_vs_base": "identical",
+  "case": "ua0_flex",
+  "diff_vs_base": {
+   "AeroDyn15.dat": [
+    [
+     48,
+     "3                      UA_Mod      - Unsteady Aero Model Switch (switch) {0=Quasi-steady (no UA), 2=B-L Gonzalez, 3=B-L Minnema/Pierce, 4=B-L HGM 4-states, 5=B-L HGM+vortex 5 states, 6=Oye, 7=Boeing-V",
+     "0                      UA_Mod      - Unsteady Aero Model Switch (switch) {0=Quasi-steady (no UA), 2=B-L Gonzalez, 3=B-L Minnema/Pierce, 4=B-L HGM 4-states, 5=B-L HGM+vortex 5 states, 6=Oye, 7=Boeing-V"
+    ],
+    [
+     185,
+     "Vrel",
+     "Theta"
+    ],
+    [
+     187,
+     "Vindx",
+     ""
+    ],
+    [
+     188,
+     "Vindy",
+     ""
+    ],
+    [
+     189,
+     "Cn",
+     ""
+    ],
+    [
+     190,
+     "Ct",
+     ""
+    ],
+    [
+     191,
+     "Fn",
+     ""
+    ],
+    [
+     192,
+     "Ft",
+     ""
+    ],
+    [
+     193,
+     "Fx",
+     ""
+    ],
+    [
+     194,
+     "Fy",
+     ""
+    ],
+    [
+     195,
+     "TnInd",
+     ""
+    ],
+    [
+     196,
+     "AxInd",
+     ""
+    ]
+   ],
+   "BeamDyn.dat": [],
+   "ElastoDyn.dat": [
+    [
+     34,
+     "7.56                   RotSpeed    - Initial or fixed rotor speed (rpm)",
+     "6.45                   RotSpeed    - Initial or fixed rotor speed (rpm)"
+    ]
+   ],
+   "InflowFile.dat": [
+    [
+     14,
+     "10.59                  HWindSpeed  - Horizontal windspeed                            (m/s)",
+     "9.0                  HWindSpeed  - Horizontal windspeed                            (m/s)"
+    ]
+   ],
+   "run.fst": [
+    [
+     6,
+     "60.0                 TMax        - Total run time (s)",
+     "120.0                 TMax        - Total run time (s)"
+    ],
+    [
+     8,
+     "3                      ModCoupling - Module coupling method (switch) {1=loose; 2=tight with fixed Jacobian updates (DT_UJac); 3=tight with automatic Jacobian updates}",
+     "1                      ModCoupling - Module coupling method (switch) {1=loose; 2=tight with fixed Jacobian updates (DT_UJac); 3=tight with automatic Jacobian updates}"
+    ],
+    [
+     31,
+     "0.0                   Gravity     - Gravitational acceleration (m/s^2)",
+     "9.80665                   Gravity     - Gravitational acceleration (m/s^2)"
+    ],
+    [
+     45,
+     "\"../common/IEA-15-240-RWT_InflowFile.dat\" InflowFile  - Name of file containing inflow wind input parameters (quoted string)",
+     "\"InflowFile.dat\" InflowFile  - Name of file containing inflow wind input parameters (quoted string)"
+    ],
+    [
+     57,
+     "99999.0                ChkptTime   - Amount of time between creating checkpoint files for potential restart (s)",
+     "20.0                ChkptTime   - Amount of time between creating checkpoint files for potential restart (s)"
+    ],
+    [
+     62,
+     "\"ES10.3E2\"             OutFmt      - Format used for text tabular output, excluding the time channel.  Resulting field should be 10 characters. (quoted string)",
+     "\"ES16.8E3\"             OutFmt      - Format used for text tabular output, excluding the time channel.  Resulting field should be 10 characters. (quoted string)"
+    ]
+   ]
+  },
+  "kind": "run",
+  "sha256": {
+   "AeroDyn15.dat": "56f83a128af66bb21abb7e3b9446b42229834fea71556be7a50bf1a55b3d11d5",
+   "BeamDyn.dat": "72725a0fe77eec8d502b3bc8780a0d8c1b43edb46cf966015888bda6d6d9f7a9",
+   "ElastoDyn.dat": "4c9435aed9f4cd7de06fc9cf770d79f61b3283ef459012ec24653a6909341bdc",
+   "IEA-15-240-RWT_BeamDyn_blade.dat": "fd21470e1db4c43f4a267610804c8e183bd5bb6b3243c06a4e0880b05e67e982",
+   "InflowFile.dat": "ca9d8d72faa4dc61acf0c40c6d71649289262cb385bad5023e4a3fad4260b899",
+   "run.fst": "9dc5e7f188ee9f805356ac40d35179c96a1a08dfa693cfd99fcf6dec336d7271"
+  },
+  "structure": "flex",
+  "switch": "ua0",
+  "tmax": 120.0
+ },
+ "ua0_rigid": {
+  "blade_vs_base": "identical",
+  "case": "ua0_rigid",
+  "diff_vs_base": {
+   "AeroDyn15.dat": [
+    [
+     48,
+     "3                      UA_Mod      - Unsteady Aero Model Switch (switch) {0=Quasi-steady (no UA), 2=B-L Gonzalez, 3=B-L Minnema/Pierce, 4=B-L HGM 4-states, 5=B-L HGM+vortex 5 states, 6=Oye, 7=Boeing-V",
+     "0                      UA_Mod      - Unsteady Aero Model Switch (switch) {0=Quasi-steady (no UA), 2=B-L Gonzalez, 3=B-L Minnema/Pierce, 4=B-L HGM 4-states, 5=B-L HGM+vortex 5 states, 6=Oye, 7=Boeing-V"
+    ],
+    [
+     185,
+     "Vrel",
+     "Theta"
+    ],
+    [
+     187,
+     "Vindx",
+     ""
+    ],
+    [
+     188,
+     "Vindy",
+     ""
+    ],
+    [
+     189,
+     "Cn",
+     ""
+    ],
+    [
+     190,
+     "Ct",
+     ""
+    ],
+    [
+     191,
+     "Fn",
+     ""
+    ],
+    [
+     192,
+     "Ft",
+     ""
+    ],
+    [
+     193,
+     "Fx",
+     ""
+    ],
+    [
+     194,
+     "Fy",
+     ""
+    ],
+    [
+     195,
+     "TnInd",
+     ""
+    ],
+    [
+     196,
+     "AxInd",
+     ""
+    ]
+   ],
+   "BeamDyn.dat": [],
+   "ElastoDyn.dat": [
+    [
+     34,
+     "7.56                   RotSpeed    - Initial or fixed rotor speed (rpm)",
+     "6.45                   RotSpeed    - Initial or fixed rotor speed (rpm)"
+    ]
+   ],
+   "InflowFile.dat": [
+    [
+     14,
+     "10.59                  HWindSpeed  - Horizontal windspeed                            (m/s)",
+     "9.0                  HWindSpeed  - Horizontal windspeed                            (m/s)"
+    ]
+   ],
+   "run.fst": [
+    [
+     6,
+     "60.0                 TMax        - Total run time (s)",
+     "120.0                 TMax        - Total run time (s)"
+    ],
+    [
+     8,
+     "3                      ModCoupling - Module coupling method (switch) {1=loose; 2=tight with fixed Jacobian updates (DT_UJac); 3=tight with automatic Jacobian updates}",
+     "1                      ModCoupling - Module coupling method (switch) {1=loose; 2=tight with fixed Jacobian updates (DT_UJac); 3=tight with automatic Jacobian updates}"
+    ],
+    [
+     31,
+     "0.0                   Gravity     - Gravitational acceleration (m/s^2)",
+     "9.80665                   Gravity     - Gravitational acceleration (m/s^2)"
+    ],
+    [
+     45,
+     "\"../common/IEA-15-240-RWT_InflowFile.dat\" InflowFile  - Name of file containing inflow wind input parameters (quoted string)",
+     "\"InflowFile.dat\" InflowFile  - Name of file containing inflow wind input parameters (quoted string)"
+    ],
+    [
+     57,
+     "99999.0                ChkptTime   - Amount of time between creating checkpoint files for potential restart (s)",
+     "20.0                ChkptTime   - Amount of time between creating checkpoint files for potential restart (s)"
+    ],
+    [
+     62,
+     "\"ES10.3E2\"             OutFmt      - Format used for text tabular output, excluding the time channel.  Resulting field should be 10 characters. (quoted string)",
+     "\"ES16.8E3\"             OutFmt      - Format used for text tabular output, excluding the time channel.  Resulting field should be 10 characters. (quoted string)"
+    ]
+   ]
+  },
+  "kind": "run",
+  "sha256": {
+   "AeroDyn15.dat": "56f83a128af66bb21abb7e3b9446b42229834fea71556be7a50bf1a55b3d11d5",
+   "BeamDyn.dat": "72725a0fe77eec8d502b3bc8780a0d8c1b43edb46cf966015888bda6d6d9f7a9",
+   "ElastoDyn.dat": "4c9435aed9f4cd7de06fc9cf770d79f61b3283ef459012ec24653a6909341bdc",
+   "IEA-15-240-RWT_BeamDyn_blade.dat": "90ca4de6cc07beabbd28084818913d33cb9b69656d45e4778a48e1806e791c8b",
+   "InflowFile.dat": "ca9d8d72faa4dc61acf0c40c6d71649289262cb385bad5023e4a3fad4260b899",
+   "run.fst": "9dc5e7f188ee9f805356ac40d35179c96a1a08dfa693cfd99fcf6dec336d7271"
+  },
+  "structure": "rigid",
+  "switch": "ua0",
+  "tmax": 120.0
+ }
+}

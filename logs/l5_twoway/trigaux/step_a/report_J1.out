@@ -1,0 +1,49 @@
+# T114 Step A report (machine-written by `tools/l5tw_t114_trigaux_stepa.py report`; numbers are window means, verdicts are the pre-set rule)
+
+## Rows: nominal against the paper BEM column [P, unverified]
+
+| row | ours | paper | gap | band | floor | bracket range (incl. nominal) | rule | final | withheld by |
+|---|---:|---:|---:|---:|---:|---:|---|---|---|
+| flap | 11.8742 | 11.7600 | +0.1142 | 0.5880 | 0.1142 | 0.0000 | REPRODUCED | REPRODUCED | - |
+| edge | -1.0123 | -1.0200 | +0.0077 | 0.0510 | 0.0077 | 0.0000 | REPRODUCED | REPRODUCED | - |
+| torsion | -2.8316 | -2.8300 | -0.0016 | 0.1415 | 0.0016 | 0.0000 | REPRODUCED | REPRODUCED | - |
+| ct_rigid | 0.8055 | 0.8040 | +0.0015 | 0.0402 | 0.0015 | 0.0000 | REPRODUCED | REPRODUCED | - |
+| cp_rigid | 0.4874 | 0.4880 | -0.0006 | 0.0244 | 0.0006 | 0.0000 | REPRODUCED | REPRODUCED | - |
+| d_ct | -8.3123 | -8.9552 | +0.6429 | 0.2000 | 0.6429 | 0.0000 | NOT REPRODUCED | NOT REPRODUCED | - |
+| d_cp | -0.9513 | -1.8443 | +0.8930 | 0.2000 | 0.8930 | 0.0000 | NOT REPRODUCED | NOT REPRODUCED | - |
+
+## Gates
+
+* nom_flex: {"G1_complete": true}
+* nom_rigid: {"G1_complete": true}
+* G2_settled_nominal: {"flap": {"ok": true, "drift": 2.7505155664186987e-06, "tolerance": 0.1176}, "edge": {"ok": true, "drift": 7.144858604313242e-06, "tolerance": 0.0102}, "torsion": {"ok": true, "drift": 8.2806595278484e-06, "tolerance": 0.028300000000000006}, "ct_rigid": {"ok": true, "drift": 8.323429723233744e-09, "tolerance": 0.008040000000000002}, "cp_rigid": {"ok": true, "drift": 2.160768175496486e-09, "tolerance": 0.004880000000000001}, "ct_flex": {"ok": true, "drift": 2.8056011736055098e-08, "tolerance": 0.00732}, "cp_flex": {"ok": true, "drift": 1.3630159939603814e-07, "tolerance": 0.00479}, "d_ct": {"ok": true, "drift": 9.779919984964636e-06, "tolerance": 0.04000000000000001}, "d_cp": {"ok": true, "drift": 3.7049795109656e-05, "tolerance": 0.04000000000000001}}
+* G3_rigid_residual: {"ok": true, "flap_m": 0.014901112834826003, "limit_m": 0.1}
+* G4_frame_proven: true
+
+## Frame proof
+
+* chk_edge90: {"check": "chk_edge90", "measured": [0.13532429965625, -1.21494305], "estimate_dominant": -1.0439159284555537, "ok": true, "why": ""}
+* chk_edge270: {"check": "chk_edge270", "measured": [-0.14379866400000002, 1.2148491099999998], "estimate_dominant": 1.0439159284555537, "ok": true, "why": ""}
+* chk_tilt: {"check": "chk_tilt", "measured": [0.162766099, 0.0018099894499999998], "estimate_dominant": 0.15561643272187894, "ok": true, "why": ""}
+* chk_cone: {"check": "chk_cone", "measured": [-0.23426099100000003, 0.020167224100000002], "estimate_dominant": -0.2224778657561029, "ok": true, "why": ""}
+* flap_thrust: {"ok": true, "flap": 11.874168663316054, "thrust_N": 1650364.3168784084}
+* twist: {"ok": true, "bd_tip_rdz_deg": -2.831560777102773, "minus_ad_elastic_twist_deg": -2.9178539549866187, "difference_deg": 0.08629317788384583}
+
+## Bracket: effect (switch minus nominal)
+
+| switch | flap | edge | torsion | ct_rigid | cp_rigid | d_ct | d_cp |
+|---|---:|---:|---:|---:|---:|---:|---:|
+
+## Normalisation candidates (nominal), CT / CP
+
+| candidate | rigid CT | rigid CP | flex CT | flex CP | all four within 5 % |
+|---|---:|---:|---:|---:|---|
+| N1_openfast | 0.8055 | 0.4874 | 0.7311 | 0.4779 | True |
+| N2_R120_U | 0.8020 | 0.4826 | 0.7353 | 0.4780 | True |
+| N3_Rtip_U | 0.7892 | 0.4749 | 0.7236 | 0.4704 | True |
+| N4_rigidarea_U | 0.7967 | 0.4794 | 0.7305 | 0.4749 | True |
+| N5_rigidarea_Ucos | 0.8055 | 0.4874 | 0.7385 | 0.4827 | True |
+| N6_R120_U_rho1225 | 0.8020 | 0.4826 | 0.7353 | 0.4780 | True |
+
+normalisation pinned: None
+

@@ -1,0 +1,33 @@
+../STEP_A_PRESET.md: OK
+job 11797492 T114 Step A start 2026-12-23T16:13:15-03:00 nodes sdumont[6077-6080] cases: dt020_flex dt020_rigid towerflex_flex towerflex_rigid toweraero_flex toweraero_rigid tors10_flex mu10_flex bdord12_flex bdref4_flex table0r_flex
+openfast:   ************************************************************************************************** 
+commit /var/spool/slurmd/slurmd/job11797492/slurm_script: line 26: git: command not found
+/var/spool/slurmd/slurmd/job11797492/slurm_script: line 26: git: command not found
+0bce1e0a603658679bed91d1e34552269c81abec1accd693c654e56589ec7aa7  l5_twoway_openfast_deck.py
+daf37a4713d97a5b151b4d23a511f7510538dc1e5cb98bc542bb6e7cf7da5b8f  l5tw_t114_trigaux_stepa.py
+54f2bd33e42bc89a97548194ad2c0fa0cb96528fb9726b1da94c7f0c4657ec0a  l5tw_t38_fluid_term.py
+baef3ae4091d117ccdf10627749a3d921d595a0e08f85601ff880df3bf74273e  l5_t114_run.sbatch
+case dt020_flex start 2026-12-23T16:13:15-03:00 on sdumont6077
+case towerflex_flex start 2026-12-23T16:13:15-03:00 on sdumont6079
+case dt020_rigid start 2026-12-23T16:13:15-03:00 on sdumont6078
+case tors10_flex start 2026-12-23T16:13:15-03:00 on sdumont6080
+case toweraero_rigid start 2026-12-23T16:13:15-03:00 on sdumont6080
+case mu10_flex start 2026-12-23T16:13:15-03:00 on sdumont6080
+case table0r_flex start 2026-12-23T16:13:15-03:00 on sdumont6080
+case bdord12_flex start 2026-12-23T16:13:15-03:00 on sdumont6080
+case bdref4_flex start 2026-12-23T16:13:15-03:00 on sdumont6080
+case toweraero_flex start 2026-12-23T16:13:15-03:00 on sdumont6080
+case towerflex_rigid start 2026-12-23T16:13:15-03:00 on sdumont6080
+case dt020_flex rc 0 wall 162 s;   Simulation CPU Time:   2.6337 minutes   OpenFAST terminated normally. 
+case dt020_rigid rc 0 wall 268 s;   Simulation CPU Time:   4.3385 minutes   OpenFAST terminated normally. 
+case towerflex_flex rc 0 wall 354 s;   Simulation CPU Time:   5.7878 minutes   OpenFAST terminated normally. 
+case table0r_flex rc 0 wall 377 s;   Simulation CPU Time:   6.1046 minutes   OpenFAST terminated normally. 
+case mu10_flex rc 0 wall 380 s;   Simulation CPU Time:   6.1734 minutes   OpenFAST terminated normally. 
+case tors10_flex rc 0 wall 404 s;   Simulation CPU Time:   6.1411 minutes   OpenFAST terminated normally. 
+case toweraero_flex rc 0 wall 411 s;   Simulation CPU Time:   6.2381 minutes   OpenFAST terminated normally. 
+case bdord12_flex rc 0 wall 462 s;   Simulation CPU Time:   7.4759 minutes   OpenFAST terminated normally. 
+case toweraero_rigid rc 0 wall 557 s;   Simulation CPU Time:   9.0282 minutes   OpenFAST terminated normally. 
+case towerflex_rigid rc 0 wall 559 s;   Simulation CPU Time:   8.933 minutes   OpenFAST terminated normally. 
+case bdref4_flex rc 0 wall 698 s;   Simulation CPU Time:   10.714 minutes   OpenFAST terminated normally. 
+runs end 2026-12-23T16:24:53-03:00 srun rc 0
+end 2026-12-23T16:24:54-03:00 failed cases: 0

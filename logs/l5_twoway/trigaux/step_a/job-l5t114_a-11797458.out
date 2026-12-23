@@ -1,0 +1,26 @@
+slurmstepd: error: Unable to create TMPDIR [/tmp/gpVHQveS/ga9Ytk4W]: No such file or directory
+slurmstepd: error: Setting TMPDIR to /tmp
+../STEP_A_PRESET.md: OK
+job 11797458 T114 Step A start 2026-12-23T15:56:18-03:00 nodes sdumont[6227-6229] cases: nom_flex nom_rigid chk_edge90 chk_edge270 chk_tilt chk_cone
+openfast:   ************************************************************************************************** 
+commit 6d34e907c5c09f49fd842390c0054eb30a24374e
+?? scripts/slurm/l5_t114_run.sbatch
+?? tools/l5tw_t114_trigaux_stepa.py
+0bce1e0a603658679bed91d1e34552269c81abec1accd693c654e56589ec7aa7  l5_twoway_openfast_deck.py
+daf37a4713d97a5b151b4d23a511f7510538dc1e5cb98bc542bb6e7cf7da5b8f  l5tw_t114_trigaux_stepa.py
+54f2bd33e42bc89a97548194ad2c0fa0cb96528fb9726b1da94c7f0c4657ec0a  l5tw_t38_fluid_term.py
+baef3ae4091d117ccdf10627749a3d921d595a0e08f85601ff880df3bf74273e  l5_t114_run.sbatch
+case chk_tilt start 2026-12-23T15:56:19-03:00 on sdumont6229
+case chk_cone start 2026-12-23T15:56:19-03:00 on sdumont6229
+case nom_flex start 2026-12-23T15:56:19-03:00 on sdumont6227
+case chk_edge90 start 2026-12-23T15:56:19-03:00 on sdumont6228
+case nom_rigid start 2026-12-23T15:56:19-03:00 on sdumont6227
+case chk_edge270 start 2026-12-23T15:56:19-03:00 on sdumont6228
+case chk_tilt rc 0 wall 80 s;   Simulation CPU Time:   1.2736 minutes   OpenFAST terminated normally. 
+case chk_edge90 rc 0 wall 81 s;   Simulation CPU Time:   1.281 minutes   OpenFAST terminated normally. 
+case chk_edge270 rc 0 wall 81 s;   Simulation CPU Time:   1.2802 minutes   OpenFAST terminated normally. 
+case chk_cone rc 0 wall 87 s;   Simulation CPU Time:   1.2772 minutes   OpenFAST terminated normally. 
+case nom_flex rc 0 wall 289 s;   Simulation CPU Time:   4.6246 minutes   OpenFAST terminated normally. 
+case nom_rigid rc 0 wall 438 s;   Simulation CPU Time:   6.8607 minutes   OpenFAST terminated normally. 
+runs end 2026-12-23T16:03:37-03:00 srun rc 0
+end 2026-12-23T16:03:37-03:00 failed cases: 0
