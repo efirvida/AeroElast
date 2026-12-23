@@ -1,0 +1,11 @@
+9 decks under /scratch/leahk/eduardo.donestevez/l5_twoway/t110; manifest /scratch/leahk/eduardo.donestevez/fem-shell/logs/l5_twoway/t110/manifest.json
+  s2_g_lc          table s2   dt 0.010 blade sha256 7fd81ce352951c9e
+  deck_g_lc        table deck dt 0.010 blade sha256 fd21470e1db4c43f
+  deck_r_lc        table deck dt 0.010 blade sha256 90ca4de6cc07beab
+  s0_g_lc          table s0   dt 0.010 blade sha256 1891864880f08d07
+  s0r_g_lc         table s0r  dt 0.010 blade sha256 a965e7a95777397f
+  deck_g_lc_d015   table deck dt 0.015 blade sha256 fd21470e1db4c43f
+  deck_r_lc_d015   table deck dt 0.015 blade sha256 90ca4de6cc07beab
+  deck_g_lc_d020   table deck dt 0.020 blade sha256 fd21470e1db4c43f
+  deck_r_lc_d020   table deck dt 0.020 blade sha256 90ca4de6cc07beab
+G3 (deck_g_lc vs stored deck_flex_bem_g differ only in ModCoupling): True

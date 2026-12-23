@@ -1,0 +1,30 @@
+README.md: OK
+job 11797059 T110 modal start 2026-12-23T09:08:05-03:00 nodes sdumont6259
+s0r_0 post ok
+s0_0 post ok
+case s0r_0 rc 0 wall 94 s
+s2_0 post ok
+case s2_0 rc 0 wall 94 s
+case s0_0 rc 0 wall 94 s
+s0r_7.56 post ok
+case s0r_7.56 rc 0 wall 180 s
+s0_7.56 post ok
+case s0_7.56 rc 0 wall 182 s
+s2_7.56 post ok
+case s2_7.56 rc 0 wall 182 s
+runs end 2026-12-23T09:11:07-03:00
+# T110 modal comparison (machine-written by `tools/l5tw_t110_modal.py compare`)
+Zhou / table - 1 [%] (Table 3 'Present' p8: 1F 0.523, 1E 0.665, 2F 1.475, 2E 2.124, 1T 4.072 Hz); n = modes within 1 %
+| case | 1F Hz | 1E | 2F | 2E | 1T | 1F % | 1E % | 2F % | 2E % | 1T % | n |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| deck_0 | 0.5071 | 0.6934 | 1.4809 | 2.1366 | 4.0937 | +3.14 | -4.09 | -0.40 | -0.59 | -0.53 | 3 |
+| deck_7.56 | 0.5320 | 0.7118 | 1.5081 | 2.1668 | 4.0676 | -1.69 | -6.58 | -2.19 | -1.97 | +0.11 | 1 |
+| s2_0 | 0.5026 | 0.6798 | 1.4906 | 2.0879 | 4.0985 | +4.05 | -2.18 | -1.04 | +1.73 | -0.65 | 1 |
+| s2_7.56 | 0.5281 | 0.6989 | 1.5175 | 2.1168 | 4.0769 | -0.96 | -4.85 | -2.80 | +0.34 | -0.12 | 3 |
+| s0_0 | 0.5092 | 0.6802 | 1.4975 | 2.1016 | 4.0461 | +2.72 | -2.24 | -1.51 | +1.07 | +0.64 | 1 |
+| s0_7.56 | 0.5340 | 0.6991 | 1.5241 | 2.1308 | 4.0232 | -2.06 | -4.88 | -3.22 | -0.32 | +1.21 | 1 |
+| s0r_0 | 0.5201 | 0.6823 | 1.5149 | 2.1055 | 4.1065 | +0.55 | -2.54 | -2.64 | +0.88 | -0.84 | 3 |
+| s0r_7.56 | 0.5442 | 0.7010 | 1.5411 | 2.1337 | 4.0862 | -3.89 | -5.13 | -4.29 | -0.45 | -0.35 | 2 |
+Identity statement (README section 6): {"status": "NOT ESTABLISHED", "tie": true, "best": 3, "winners": [["deck", "parked"], ["s2", "rot"], ["s0r", "parked"]], "refuted": ["s0"]}
+G6: {"deck_blade_text_equals_recorded": true, "deck_0": {"max_rel_vs_stored_first8": 0.0}, "deck_7.56": {"max_rel_vs_stored_first8": 0.0}, "s2_0_vs_T6_adh": {"max_rel_first8": 0.0}, "s0_0_vs_T6_adh": {"max_rel_first8": 0.0}}
+end 2026-12-23T09:11:09-03:00

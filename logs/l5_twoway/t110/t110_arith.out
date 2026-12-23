@@ -1,0 +1,47 @@
+== M, A, B per case and row (placement)
+Z5   s2_g_lc    M -13.4408  A +1.8981  B -0.3973  OPPOSED
+Z5   s0_g_lc    M -13.4545  A +1.9118  B -0.4110  OPPOSED
+Z5   s0r_g_lc   M -13.4609  A +1.9182  B -0.4174  OPPOSED
+Z5   deck_g_lc  M -13.1806  A +1.6379  B -0.1371  PLACED-OURS
+Z6   s2_g_lc    M -7.0941  A +0.2470  B +1.2858  SPLIT
+Z6   s0_g_lc    M -6.7973  A -0.0498  B +1.5826  PLACED-BETWEEN
+Z6   s0r_g_lc   M -6.5990  A -0.2481  B +1.7809  OPPOSED
+Z6   deck_g_lc  M -6.6346  A -0.2125  B +1.7453  OPPOSED
+Z8   s2_g_lc    M -1.5091  A +0.1172  B -0.2891  OPPOSED
+Z8   s0_g_lc    M -1.4310  A +0.0391  B -0.2110  PLACED-BETWEEN
+Z8   s0r_g_lc   M -1.3917  A -0.0002  B -0.1717  PLACED-BETWEEN
+Z8   deck_g_lc  M -1.2754  A -0.1165  B -0.0554  SPLIT
+Z9b  s2_g_lc    M -3.6961  A +0.3641  B -0.0961  PLACED-OURS
+Z9b  s0_g_lc    M -3.8243  A +0.4923  B -0.2243  OPPOSED
+Z9b  s0r_g_lc   M -3.8693  A +0.5373  B -0.2693  OPPOSED
+Z9b  deck_g_lc  M -3.3873  A +0.0553  B +0.2127  PLACED-BETWEEN
+== spread of M over the four tables (max - min)
+Z5: 0.2803  (rho 0.2; G +1.5008)
+Z6: 0.4951  (rho 0.2; G +1.5328)
+Z7: 1.3465  (rho 0.24; G -0.0818)
+Z8: 0.2337  (rho 0.05; G -0.1719)
+Z9b: 0.4820  (rho 0.17; G +0.2680)
+== prediction against measurement (deck_g_lc)
+Z5: predicted -13.1932 measured -13.1806 diff +0.0126
+Z6: predicted -6.6596 measured -6.6346 diff +0.0249
+Z7: predicted +14.0923 measured +14.0970 diff +0.0047
+Z8: predicted -1.2734 measured -1.2754 diff -0.0020
+Z9b: predicted -3.3868 measured -3.3873 diff -0.0005
+== glue step: change of M against DT 0.010 (deck pair)
+Z5 ['DT 0.015: -0.0006', 'DT 0.02: -0.0015']
+Z6 ['DT 0.015: +0.0009', 'DT 0.02: +0.0022']
+Z8 ['DT 0.015: +0.0005', 'DT 0.02: -0.0003']
+Z9b ['DT 0.015: +0.0001', 'DT 0.02: -0.0004']
+== Z8 structure factors (OpenFAST, same scheme: loose, gravity on): deck / table edge
+deck/s2_g_lc: 0.8451
+deck/s0_g_lc: 0.8913
+deck/s0r_g_lc: 0.9164
+  [D, conditional, digitised input] loads share x deck/s0r_g_lc: ours' -1.1968, residual to Zhou +0.0232 m (0.46 rho)
+  [D, conditional, digitised input] loads share x deck/s0_g_lc: ours' -1.1639, residual to Zhou +0.0561 m (1.12 rho)
+  [D, conditional, digitised input] loads share x deck/s2_g_lc: ours' -1.1037, residual to Zhou +0.1163 m (2.33 rho)
+== modal: worst |Zhou/table - 1| of 1T over the eight cases and the torsion bound on a 3.4 deg tip twist [D]
+s0_7.56: 1T +1.21 % -> |3.4 (1/r^2 - 1)| = 0.081 deg (rho 0.17)
+== Zhou rounding flags (T104 arithmetic section 3): thrust delta +-0.369 pp, power delta +-0.059 pp
+deck_g_lc Z5 |B| = 0.1371 inside 0.369: True | Z6 |B| = 1.7453 beyond 0.059: True
+s2_g_lc Z5 |B| = 0.3973 inside 0.369: False | Z6 |B| = 1.2858 beyond 0.059: True
+== modal counts {'deck_0': 3, 'deck_7.56': 1, 's2_0': 1, 's2_7.56': 3, 's0_0': 1, 's0_7.56': 1, 's0r_0': 3, 's0r_7.56': 2} {'status': 'NOT ESTABLISHED', 'tie': True, 'best': 3, 'winners': [['deck', 'parked'], ['s2', 'rot'], ['s0r', 'parked']], 'refuted': ['s0']}

@@ -1,0 +1,3 @@
+s2_g_lc vs stored flex_bem_g_lc: IDENTICAL
+deck_g_lc ['60.00 TMax', '0.010000 DT', '1 ModCoupling', '2 CompElast', '2 CompAero', '9.80665 Gravity']
+deck_r_lc_d020 ['60.00 TMax', '0.020000 DT', '1 ModCoupling', '2 CompElast', '2 CompAero', '0.0 Gravity']

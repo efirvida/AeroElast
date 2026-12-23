@@ -1,0 +1,8 @@
+tools/tests/test_l5tw_t110_modal.py:120: in test_a_v5_table_that_already_has_the_modal_damping_block_only_gets_damp_type_zero
+    assert sum(1 for ln in out.splitlines() if re.match(r"^-+\s*modal damping", ln.strip(), flags=re.I)) == 1  # one block, not two
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   assert 2 == 1
+E    +  where 2 = sum(<generator object test_a_v5_table_that_already_has_the_modal_damping_block_only_gets_damp_type_zero.<locals>.<genexpr> at 0x7fb80bd63220>)
+=========================== short test summary info ============================
+FAILED tools/tests/test_l5tw_t110_modal.py::test_a_v5_table_that_already_has_the_modal_damping_block_only_gets_damp_type_zero
+========================= 1 failed, 13 passed in 0.85s =========================

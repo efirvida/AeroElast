@@ -1,0 +1,49 @@
+README.md: OK
+job 11797048 T110 modal start 2026-12-23T08:59:12-03:00 nodes sdumont[6059-6060]
+  File "/scratch/leahk/eduardo.donestevez/venv/lib/python3.12/subprocess.py", line 573, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/scratch/leahk/eduardo.donestevez/tools/openfast-env/bin/openfast', '/scratch/leahk/eduardo.donestevez/l5_twoway/t110/modal/s0_0/case.fst']' returned non-zero exit status 1.
+  File "/scratch/leahk/eduardo.donestevez/venv/lib/python3.12/subprocess.py", line 573, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/scratch/leahk/eduardo.donestevez/tools/openfast-env/bin/openfast', '/scratch/leahk/eduardo.donestevez/l5_twoway/t110/modal/s2_7.56/case.fst']' returned non-zero exit status 1.
+  File "/scratch/leahk/eduardo.donestevez/venv/lib/python3.12/subprocess.py", line 573, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/scratch/leahk/eduardo.donestevez/tools/openfast-env/bin/openfast', '/scratch/leahk/eduardo.donestevez/l5_twoway/t110/modal/s2_0/case.fst']' returned non-zero exit status 1.
+case s2_0 rc 1 wall 19 s
+  File "/scratch/leahk/eduardo.donestevez/venv/lib/python3.12/subprocess.py", line 573, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/scratch/leahk/eduardo.donestevez/tools/openfast-env/bin/openfast', '/scratch/leahk/eduardo.donestevez/l5_twoway/t110/modal/s0_7.56/case.fst']' returned non-zero exit status 1.
+  File "/scratch/leahk/eduardo.donestevez/venv/lib/python3.12/subprocess.py", line 573, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/scratch/leahk/eduardo.donestevez/tools/openfast-env/bin/openfast', '/scratch/leahk/eduardo.donestevez/l5_twoway/t110/modal/s0r_0/case.fst']' returned non-zero exit status 1.
+case s2_7.56 rc 1 wall 19 s
+  File "/scratch/leahk/eduardo.donestevez/venv/lib/python3.12/subprocess.py", line 573, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/scratch/leahk/eduardo.donestevez/tools/openfast-env/bin/openfast', '/scratch/leahk/eduardo.donestevez/l5_twoway/t110/modal/s0r_7.56/case.fst']' returned non-zero exit status 1.
+case s0_0 rc 1 wall 19 s
+case s0r_7.56 rc 1 wall 19 s
+case s0r_0 rc 1 wall 19 s
+case s0_7.56 rc 1 wall 19 s
+deck_0 post ok
+case deck_0 rc 0 wall 90 s
+deck_7.56 post ok
+case deck_7.56 rc 0 wall 137 s
+runs end 2026-12-23T09:01:29-03:00
+Traceback (most recent call last):
+  File "/scratch/leahk/eduardo.donestevez/fem-shell/tools/l5tw_t110_modal.py", line 223, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/scratch/leahk/eduardo.donestevez/fem-shell/tools/l5tw_t110_modal.py", line 218, in main
+    return a.fn(a)
+           ^^^^^^^
+  File "/scratch/leahk/eduardo.donestevez/fem-shell/tools/l5tw_t110_modal.py", line 169, in cmd_compare
+    rec = json.loads((ROOT / cid / "modes.json").read_text())
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/leahk/eduardo.donestevez/venv/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/leahk/eduardo.donestevez/venv/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/scratch/leahk/eduardo.donestevez/l5_twoway/t110/modal/s2_0/modes.json'
+end 2026-12-23T09:01:30-03:00

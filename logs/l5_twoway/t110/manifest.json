@@ -1,0 +1,189 @@
+{
+ "deck_g_lc": {
+  "G3_diff_vs_stored_deck_flex_bem_g": {
+   "run.fst": [
+    [
+     8,
+     "1                      ModCoupling - Module coupling method (switch) {1=loose; 2=tight with fixed Jacobian updates (DT_UJac); 3=tight with automatic Jacobian updates}",
+     "3                      ModCoupling - Module coupling method (switch) {1=loose; 2=tight with fixed Jacobian updates (DT_UJac); 3=tight with automatic Jacobian updates}"
+    ]
+   ]
+  },
+  "G3_ok": true,
+  "blade_sha256": "fd21470e1db4c43f4a267610804c8e183bd5bb6b3243c06a4e0880b05e67e982",
+  "blade_source": "/scratch/leahk/eduardo.donestevez/l5_twoway/openfast/flex/IEA-15-240-RWT_BeamDyn_blade.dat",
+  "case": "deck_g_lc",
+  "deck_blade": true,
+  "dt": 0.01,
+  "family": "lc",
+  "gravity": true,
+  "sha256": {
+   "AeroDyn15.dat": "b0e2b8792d0bff7c12220b1b1e6029aa0021cf7ca98f96c0f28766fcb3208f0b",
+   "BeamDyn.dat": "72725a0fe77eec8d502b3bc8780a0d8c1b43edb46cf966015888bda6d6d9f7a9",
+   "ElastoDyn.dat": "78f06730a155eb994b236e1b25841efb5b04c064bfa0bdb88fa3c244aae27c0e",
+   "IEA-15-240-RWT_BeamDyn_blade.dat": "fd21470e1db4c43f4a267610804c8e183bd5bb6b3243c06a4e0880b05e67e982",
+   "run.fst": "065f56ddc626b6651b98941e910731e64e6b55adcae4a703524de02fc652bc6a"
+  },
+  "structure": "flex",
+  "table": "deck",
+  "tmax": 60.0,
+  "wake": "bem"
+ },
+ "deck_g_lc_d015": {
+  "blade_sha256": "fd21470e1db4c43f4a267610804c8e183bd5bb6b3243c06a4e0880b05e67e982",
+  "blade_source": "/scratch/leahk/eduardo.donestevez/l5_twoway/openfast/flex/IEA-15-240-RWT_BeamDyn_blade.dat",
+  "case": "deck_g_lc_d015",
+  "deck_blade": true,
+  "dt": 0.015,
+  "family": "lc",
+  "gravity": true,
+  "sha256": {
+   "AeroDyn15.dat": "b0e2b8792d0bff7c12220b1b1e6029aa0021cf7ca98f96c0f28766fcb3208f0b",
+   "BeamDyn.dat": "72725a0fe77eec8d502b3bc8780a0d8c1b43edb46cf966015888bda6d6d9f7a9",
+   "ElastoDyn.dat": "78f06730a155eb994b236e1b25841efb5b04c064bfa0bdb88fa3c244aae27c0e",
+   "IEA-15-240-RWT_BeamDyn_blade.dat": "fd21470e1db4c43f4a267610804c8e183bd5bb6b3243c06a4e0880b05e67e982",
+   "run.fst": "8023971b86e41a1e422b2732aeea25a18678926171d6e8994daa055e3da4658b"
+  },
+  "structure": "flex",
+  "table": "deck",
+  "tmax": 60.0,
+  "wake": "bem"
+ },
+ "deck_g_lc_d020": {
+  "blade_sha256": "fd21470e1db4c43f4a267610804c8e183bd5bb6b3243c06a4e0880b05e67e982",
+  "blade_source": "/scratch/leahk/eduardo.donestevez/l5_twoway/openfast/flex/IEA-15-240-RWT_BeamDyn_blade.dat",
+  "case": "deck_g_lc_d020",
+  "deck_blade": true,
+  "dt": 0.02,
+  "family": "lc",
+  "gravity": true,
+  "sha256": {
+   "AeroDyn15.dat": "b0e2b8792d0bff7c12220b1b1e6029aa0021cf7ca98f96c0f28766fcb3208f0b",
+   "BeamDyn.dat": "72725a0fe77eec8d502b3bc8780a0d8c1b43edb46cf966015888bda6d6d9f7a9",
+   "ElastoDyn.dat": "78f06730a155eb994b236e1b25841efb5b04c064bfa0bdb88fa3c244aae27c0e",
+   "IEA-15-240-RWT_BeamDyn_blade.dat": "fd21470e1db4c43f4a267610804c8e183bd5bb6b3243c06a4e0880b05e67e982",
+   "run.fst": "d280888856ce2845346a96a2e9bb5abbf3a6ca58f1ed05332bde1be2a3dc3542"
+  },
+  "structure": "flex",
+  "table": "deck",
+  "tmax": 60.0,
+  "wake": "bem"
+ },
+ "deck_r_lc": {
+  "blade_sha256": "90ca4de6cc07beabbd28084818913d33cb9b69656d45e4778a48e1806e791c8b",
+  "blade_source": "/scratch/leahk/eduardo.donestevez/l5_twoway/openfast/rigid/IEA-15-240-RWT_BeamDyn_blade.dat",
+  "case": "deck_r_lc",
+  "deck_blade": true,
+  "dt": 0.01,
+  "family": "lc",
+  "gravity": false,
+  "sha256": {
+   "AeroDyn15.dat": "b0e2b8792d0bff7c12220b1b1e6029aa0021cf7ca98f96c0f28766fcb3208f0b",
+   "BeamDyn.dat": "72725a0fe77eec8d502b3bc8780a0d8c1b43edb46cf966015888bda6d6d9f7a9",
+   "ElastoDyn.dat": "78f06730a155eb994b236e1b25841efb5b04c064bfa0bdb88fa3c244aae27c0e",
+   "IEA-15-240-RWT_BeamDyn_blade.dat": "90ca4de6cc07beabbd28084818913d33cb9b69656d45e4778a48e1806e791c8b",
+   "run.fst": "1c102dbcfefef549e2a57241b7b5bfd800eab1fcb074f918531fd97596d5258e"
+  },
+  "structure": "rigid",
+  "table": "deck",
+  "tmax": 60.0,
+  "wake": "bem"
+ },
+ "deck_r_lc_d015": {
+  "blade_sha256": "90ca4de6cc07beabbd28084818913d33cb9b69656d45e4778a48e1806e791c8b",
+  "blade_source": "/scratch/leahk/eduardo.donestevez/l5_twoway/openfast/rigid/IEA-15-240-RWT_BeamDyn_blade.dat",
+  "case": "deck_r_lc_d015",
+  "deck_blade": true,
+  "dt": 0.015,
+  "family": "lc",
+  "gravity": false,
+  "sha256": {
+   "AeroDyn15.dat": "b0e2b8792d0bff7c12220b1b1e6029aa0021cf7ca98f96c0f28766fcb3208f0b",
+   "BeamDyn.dat": "72725a0fe77eec8d502b3bc8780a0d8c1b43edb46cf966015888bda6d6d9f7a9",
+   "ElastoDyn.dat": "78f06730a155eb994b236e1b25841efb5b04c064bfa0bdb88fa3c244aae27c0e",
+   "IEA-15-240-RWT_BeamDyn_blade.dat": "90ca4de6cc07beabbd28084818913d33cb9b69656d45e4778a48e1806e791c8b",
+   "run.fst": "c188e06c13e289477f76efb52bbef3b9a84af048bf06a794352fa7485ce3b26e"
+  },
+  "structure": "rigid",
+  "table": "deck",
+  "tmax": 60.0,
+  "wake": "bem"
+ },
+ "deck_r_lc_d020": {
+  "blade_sha256": "90ca4de6cc07beabbd28084818913d33cb9b69656d45e4778a48e1806e791c8b",
+  "blade_source": "/scratch/leahk/eduardo.donestevez/l5_twoway/openfast/rigid/IEA-15-240-RWT_BeamDyn_blade.dat",
+  "case": "deck_r_lc_d020",
+  "deck_blade": true,
+  "dt": 0.02,
+  "family": "lc",
+  "gravity": false,
+  "sha256": {
+   "AeroDyn15.dat": "b0e2b8792d0bff7c12220b1b1e6029aa0021cf7ca98f96c0f28766fcb3208f0b",
+   "BeamDyn.dat": "72725a0fe77eec8d502b3bc8780a0d8c1b43edb46cf966015888bda6d6d9f7a9",
+   "ElastoDyn.dat": "78f06730a155eb994b236e1b25841efb5b04c064bfa0bdb88fa3c244aae27c0e",
+   "IEA-15-240-RWT_BeamDyn_blade.dat": "90ca4de6cc07beabbd28084818913d33cb9b69656d45e4778a48e1806e791c8b",
+   "run.fst": "1350d051ad8b6f9868296e1c1493027f65e54ec057ed1782ec1d6e61b890ca44"
+  },
+  "structure": "rigid",
+  "table": "deck",
+  "tmax": 60.0,
+  "wake": "bem"
+ },
+ "s0_g_lc": {
+  "blade_sha256": "1891864880f08d07755d31fa745dc6231545d9ff6ae8a227c1cef2edafee853b",
+  "blade_source": "/scratch/leahk/eduardo.donestevez/fem-shell/logs/sonata_style0/t2/products/IEA-15-240-RWT_BeamDyn_blade_sonata_style0_t2.dat",
+  "case": "s0_g_lc",
+  "dt": 0.01,
+  "family": "lc",
+  "gravity": true,
+  "sha256": {
+   "AeroDyn15.dat": "b0e2b8792d0bff7c12220b1b1e6029aa0021cf7ca98f96c0f28766fcb3208f0b",
+   "BeamDyn.dat": "72725a0fe77eec8d502b3bc8780a0d8c1b43edb46cf966015888bda6d6d9f7a9",
+   "ElastoDyn.dat": "78f06730a155eb994b236e1b25841efb5b04c064bfa0bdb88fa3c244aae27c0e",
+   "IEA-15-240-RWT_BeamDyn_blade.dat": "1891864880f08d07755d31fa745dc6231545d9ff6ae8a227c1cef2edafee853b",
+   "run.fst": "065f56ddc626b6651b98941e910731e64e6b55adcae4a703524de02fc652bc6a"
+  },
+  "structure": "flex",
+  "table": "s0",
+  "tmax": 60.0,
+  "wake": "bem"
+ },
+ "s0r_g_lc": {
+  "blade_sha256": "a965e7a95777397f7d68cd5932b51471ecd625e661648a79576885885d10067f",
+  "blade_source": "/scratch/leahk/eduardo.donestevez/fem-shell/logs/l5_twoway/t92/products/IEA-15-240-RWT_BeamDyn_blade_sonata_style0_R.dat",
+  "case": "s0r_g_lc",
+  "dt": 0.01,
+  "family": "lc",
+  "gravity": true,
+  "sha256": {
+   "AeroDyn15.dat": "b0e2b8792d0bff7c12220b1b1e6029aa0021cf7ca98f96c0f28766fcb3208f0b",
+   "BeamDyn.dat": "72725a0fe77eec8d502b3bc8780a0d8c1b43edb46cf966015888bda6d6d9f7a9",
+   "ElastoDyn.dat": "78f06730a155eb994b236e1b25841efb5b04c064bfa0bdb88fa3c244aae27c0e",
+   "IEA-15-240-RWT_BeamDyn_blade.dat": "a965e7a95777397f7d68cd5932b51471ecd625e661648a79576885885d10067f",
+   "run.fst": "065f56ddc626b6651b98941e910731e64e6b55adcae4a703524de02fc652bc6a"
+  },
+  "structure": "flex",
+  "table": "s0r",
+  "tmax": 60.0,
+  "wake": "bem"
+ },
+ "s2_g_lc": {
+  "blade_sha256": "7fd81ce352951c9ed9b78ebff4ff65365d363d82bd279d978776c8072c223f2f",
+  "blade_source": "/scratch/leahk/eduardo.donestevez/fem-shell/logs/l5_twoway/t3/IEA-15-240-RWT_BeamDyn_blade_sonata.dat",
+  "case": "s2_g_lc",
+  "dt": 0.01,
+  "family": "lc",
+  "gravity": true,
+  "sha256": {
+   "AeroDyn15.dat": "b0e2b8792d0bff7c12220b1b1e6029aa0021cf7ca98f96c0f28766fcb3208f0b",
+   "BeamDyn.dat": "72725a0fe77eec8d502b3bc8780a0d8c1b43edb46cf966015888bda6d6d9f7a9",
+   "ElastoDyn.dat": "78f06730a155eb994b236e1b25841efb5b04c064bfa0bdb88fa3c244aae27c0e",
+   "IEA-15-240-RWT_BeamDyn_blade.dat": "7fd81ce352951c9ed9b78ebff4ff65365d363d82bd279d978776c8072c223f2f",
+   "run.fst": "065f56ddc626b6651b98941e910731e64e6b55adcae4a703524de02fc652bc6a"
+  },
+  "structure": "flex",
+  "table": "s2",
+  "tmax": 60.0,
+  "wake": "bem"
+ }
+}

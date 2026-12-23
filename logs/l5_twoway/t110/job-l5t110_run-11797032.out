@@ -1,0 +1,32 @@
+README.md: OK
+job 11797032 T110 run start 2026-12-23T08:52:05-03:00 nodes sdumont[6045-6046]
+case deck_g_lc_d020 start 2026-12-23T08:52:05-03:00 on sdumont6046
+case deck_r_lc_d020 start 2026-12-23T08:52:05-03:00 on sdumont6046
+case s2_g_lc start 2026-12-23T08:52:05-03:00 on sdumont6045
+case deck_g_lc start 2026-12-23T08:52:05-03:00 on sdumont6045
+case s0_g_lc start 2026-12-23T08:52:05-03:00 on sdumont6045
+case deck_g_lc_d015 start 2026-12-23T08:52:05-03:00 on sdumont6045
+case deck_r_lc_d015 start 2026-12-23T08:52:05-03:00 on sdumont6045
+case s0r_g_lc start 2026-12-23T08:52:05-03:00 on sdumont6045
+case deck_r_lc start 2026-12-23T08:52:05-03:00 on sdumont6045
+case deck_g_lc_d020 rc 0 wall 99 s;   Simulation CPU Time:   1.5561 minutes   OpenFAST terminated normally. 
+case deck_g_lc_d015 rc 0 wall 135 s;   Simulation CPU Time:   2.0812 minutes   OpenFAST terminated normally. 
+case deck_r_lc_d015 rc 0 wall 139 s;   Simulation CPU Time:   2.0825 minutes   OpenFAST terminated normally. 
+case deck_r_lc_d020 rc 0 wall 141 s;   Simulation CPU Time:   2.2325 minutes   OpenFAST terminated normally. 
+case s0_g_lc rc 0 wall 198 s;   Simulation CPU Time:   3.0448 minutes   OpenFAST terminated normally. 
+case deck_g_lc rc 0 wall 199 s;   Simulation CPU Time:   3.0652 minutes   OpenFAST terminated normally. 
+case s0r_g_lc rc 0 wall 203 s;   Simulation CPU Time:   3.042 minutes   OpenFAST terminated normally. 
+case s2_g_lc rc 0 wall 204 s;   Simulation CPU Time:   3.0502 minutes   OpenFAST terminated normally. 
+case deck_r_lc rc 0 wall 372 s;   Simulation CPU Time:   4.5054 minutes   OpenFAST terminated normally. 
+runs end 2026-12-23T08:58:17-03:00
+s2_g_lc          t_end   60.00 normal True thrust 2.19699 MN power 15.2521 MW flap 14.5091 edge -1.5091 twist -3.6961
+deck_g_lc        t_end   60.00 normal True thrust 2.20360 MN power 15.3275 MW flap 14.0970 edge -1.2754 twist -3.3873
+deck_r_lc        t_end   60.00 normal True thrust 2.53815 MN power 16.4167 MW flap 0.0197 edge -0.0014 twist -0.0034
+s0_g_lc          t_end   60.00 normal True thrust 2.19664 MN power 15.3009 MW flap 13.6869 edge -1.4310 twist -3.8243
+s0r_g_lc         t_end   60.00 normal True thrust 2.19648 MN power 15.3334 MW flap 13.1625 edge -1.3917 twist -3.8693
+deck_g_lc_d015   t_end   60.00 normal True thrust 2.20364 MN power 15.3273 MW flap 14.0969 edge -1.2749 twist -3.3872
+deck_r_lc_d015   t_end   60.00 normal True thrust 2.53820 MN power 16.4163 MW flap 0.0197 edge -0.0014 twist -0.0035
+deck_g_lc_d020   t_end   60.00 normal True thrust 2.20368 MN power 15.3270 MW flap 14.0971 edge -1.2757 twist -3.3877
+deck_r_lc_d020   t_end   60.00 normal True thrust 2.53828 MN power 16.4157 MW flap 0.0197 edge -0.0014 twist -0.0035
+report rc 0
+end 2026-12-23T08:58:52-03:00
