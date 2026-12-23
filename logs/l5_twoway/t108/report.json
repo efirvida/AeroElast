@@ -1,0 +1,423 @@
+{
+ "R_AeroDyn_grid": 0.1037558445740161,
+ "R_own_grid": 0.061429527979517395,
+ "gates": {
+  "G-ctrl": {
+   "pass": true,
+   "D_miss_pp": {
+    "D1": 0.0,
+    "D3": 0.0
+   },
+   "abs_pct": {
+    "flex/torque": 0.0,
+    "flex/thrust": 0.0,
+    "rigid/torque": 0.0,
+    "rigid/thrust": 0.0
+   },
+   "limits": {
+    "D_pp": 0.005,
+    "abs_pct": 0.01
+   }
+  },
+  "G-ours-ctrl": {
+   "D1_miss": 8.881784197001252e-14,
+   "D3_miss": 9.947598300641403e-14,
+   "pass": true
+  },
+  "G-V1": {
+   "decks_json": "/scratch/leahk/eduardo.donestevez/fem-shell/logs/l5_twoway/t108/decks.json"
+  },
+  "per_case": {
+   "S0": {
+    "G-reb": true,
+    "G-steady": true,
+    "G-eff": null,
+    "G-sign": {
+     "pass": null
+    }
+   },
+   "S1": {
+    "G-reb": true,
+    "G-steady": true,
+    "G-eff": {
+     "pass": true,
+     "rel": {
+      "torque": -0.0004604746018481709,
+      "thrust": -7.363632096946127e-05,
+      "power": -0.00046049413656756855
+     },
+     "limit": 1e-05
+    },
+    "G-sign": {
+     "pass": null
+    }
+   },
+   "S2": {
+    "G-reb": true,
+    "G-steady": true,
+    "G-eff": {
+     "pass": true,
+     "rel": {
+      "torque": -9.975353194879855e-05,
+      "thrust": -0.00011066339032661521,
+      "power": -9.977061084942562e-05
+     },
+     "limit": 1e-05
+    },
+    "G-sign": {
+     "pass": null
+    }
+   },
+   "S3": {
+    "G-reb": true,
+    "G-steady": true,
+    "G-eff": {
+     "pass": true,
+     "rel": {
+      "torque": 0.051729586154790175,
+      "thrust": 0.015459584104217106,
+      "power": 0.051729583759834386
+     },
+     "limit": 1e-05
+    },
+    "G-sign": {
+     "pass": true,
+     "raised": {
+      "thrust": true,
+      "torque": true
+     }
+    },
+    "G-eff-ours": {
+     "pass": true,
+     "rel": {
+      "torque": 0.0527936424104587,
+      "thrust": 0.015239975011922313
+     },
+     "limit": 1e-05
+    }
+   },
+   "S4": {
+    "G-reb": true,
+    "G-steady": true,
+    "G-eff": {
+     "pass": true,
+     "rel": {
+      "torque": -2.1399744877137472e-05,
+      "thrust": 0.00010983079720006117,
+      "power": -2.1412265326148372e-05
+     },
+     "limit": 1e-05
+    },
+    "G-sign": {
+     "pass": false,
+     "raised": {
+      "thrust": true,
+      "torque": false
+     }
+    },
+    "G-eff-ours": {
+     "pass": true,
+     "rel": {
+      "torque": -6.323234164273828e-06,
+      "thrust": 1.9307912734412014e-05
+     },
+     "limit": 1e-05
+    }
+   },
+   "S5": {
+    "G-reb": true,
+    "G-steady": true,
+    "G-eff": {
+     "pass": true,
+     "rel": {
+      "torque": 0.008767237129320149,
+      "thrust": -0.00689098490067519,
+      "power": 0.008767225673874668
+     },
+     "limit": 1e-05
+    },
+    "G-sign": {
+     "pass": null
+    },
+    "G-eff-ours": {
+     "pass": true,
+     "rel": {
+      "torque": 0.007891868142207104,
+      "thrust": -0.007302262276109084
+     },
+     "limit": 1e-05
+    }
+   },
+   "S6": {
+    "G-reb": true,
+    "G-steady": true,
+    "G-eff": {
+     "pass": true,
+     "rel": {
+      "torque": 0.0009165331641201035,
+      "thrust": 0.001631140191767022,
+      "power": 0.0009165218672630981
+     },
+     "limit": 1e-05
+    },
+    "G-sign": {
+     "pass": null
+    },
+    "G-eff-ours": {
+     "pass": true,
+     "rel": {
+      "torque": 0.0008009601038372338,
+      "thrust": 0.0014336835583967922
+     },
+     "limit": 1e-05
+    }
+   }
+  }
+ },
+ "rows_D1": [
+  {
+   "id": "S1",
+   "label": "UA_Mod 3 -> 0",
+   "Da": 0.0013994027671548892,
+   "Do": 0.0,
+   "c": 0.0013994027671548892,
+   "class": "NOT A CONTRIBUTOR",
+   "predicted": {
+    "Da": [
+     -0.01,
+     0.01
+    ],
+    "Do": null,
+    "c": [
+     -0.01,
+     0.01
+    ],
+    "c_point": 0.003
+   },
+   "hit": {
+    "Da": true,
+    "Do": null,
+    "c": true
+   },
+   "status": "READ"
+  },
+  {
+   "id": "S2",
+   "label": "Skew_Mod 1 -> 0",
+   "Da": -0.013941452269550236,
+   "Do": 0.0,
+   "c": -0.013941452269550236,
+   "class": "NOT A CONTRIBUTOR",
+   "predicted": {
+    "Da": [
+     -0.03,
+     0.0
+    ],
+    "Do": null,
+    "c": [
+     -0.03,
+     0.0
+    ],
+    "c_point": -0.0145
+   },
+   "hit": {
+    "Da": true,
+    "Do": null,
+    "c": true
+   },
+   "status": "READ"
+  },
+  {
+   "id": "S3",
+   "label": "TipLoss True -> False",
+   "Da": -1.9396975670953442,
+   "Do": -1.9584208340683413,
+   "c": 0.018723266972997088,
+   "class": "NOT A CONTRIBUTOR",
+   "predicted": {
+    "Da": [
+     -0.45,
+     -0.05
+    ],
+    "Do": [
+     -0.4,
+     0.0
+    ],
+    "c": [
+     0.02,
+     0.1
+    ],
+    "c_point": 0.06
+   },
+   "hit": {
+    "Da": false,
+    "Do": false,
+    "c": false
+   },
+   "status": "READ"
+  },
+  {
+   "id": "S4",
+   "label": "HubLoss True -> False",
+   "Da": -7.818739300446964e-05,
+   "Do": -0.0022942090951993954,
+   "c": 0.0022160217021949258,
+   "class": "NOT READ",
+   "predicted": {
+    "Da": [
+     0.0,
+     0.01
+    ],
+    "Do": null,
+    "c": [
+     -0.01,
+     0.01
+    ],
+    "c_point": 0.0
+   },
+   "hit": {
+    "Da": false,
+    "Do": null,
+    "c": true
+   },
+   "status": "NOT READ (G-sign failed as pre-set)"
+  },
+  {
+   "id": "S5",
+   "label": "TanInd True -> False",
+   "Da": -0.0805888819247702,
+   "Do": -0.0822503394163121,
+   "c": 0.0016614574915418956,
+   "class": "NOT A CONTRIBUTOR",
+   "predicted": {
+    "Da": [
+     -0.15,
+     0.15
+    ],
+    "Do": null,
+    "c": [
+     -0.03,
+     0.03
+    ],
+    "c_point": 0.0
+   },
+   "hit": {
+    "Da": true,
+    "Do": null,
+    "c": true
+   },
+   "status": "READ"
+  },
+  {
+   "id": "S6",
+   "label": "AIDrag and TIDrag True -> False",
+   "Da": 0.0039425858708863615,
+   "Do": 0.0016327136695637456,
+   "c": 0.002309872201322616,
+   "class": "NOT A CONTRIBUTOR",
+   "predicted": {
+    "Da": [
+     0.0,
+     0.03
+    ],
+    "Do": null,
+    "c": [
+     -0.02,
+     0.02
+    ],
+    "c_point": 0.0
+   },
+   "hit": {
+    "Da": true,
+    "Do": null,
+    "c": true
+   },
+   "status": "READ"
+  }
+ ],
+ "row_class_AeroDyn_grid": {
+  "classes": {
+   "S1": "NOT A CONTRIBUTOR",
+   "S2": "NOT A CONTRIBUTOR",
+   "S3": "NOT A CONTRIBUTOR",
+   "S4": "NOT A CONTRIBUTOR",
+   "S5": "NOT A CONTRIBUTOR",
+   "S6": "NOT A CONTRIBUTOR"
+  },
+  "S": 0,
+  "R": 0.1037558445740161,
+  "remainder": 0.1037558445740161,
+  "class": "NOT LOCATED",
+  "opposes": []
+ },
+ "row_class_own_grid_sensitivity": {
+  "classes": {
+   "S1": "NOT A CONTRIBUTOR",
+   "S2": "NOT A CONTRIBUTOR",
+   "S3": "NOT A CONTRIBUTOR",
+   "S4": "NOT A CONTRIBUTOR",
+   "S5": "NOT A CONTRIBUTOR",
+   "S6": "NOT A CONTRIBUTOR"
+  },
+  "S": 0,
+  "R": 0.061429527979517395,
+  "remainder": 0.061429527979517395,
+  "class": "NOT LOCATED",
+  "opposes": []
+ },
+ "D3_reported_not_classified": {
+  "S1": {
+   "Da3": 0.0011362994183254926,
+   "Do3": 0.0,
+   "c3": 0.0011362994183254926
+  },
+  "S2": {
+   "Da3": 0.015331582855759862,
+   "Do3": 0.0,
+   "c3": 0.015331582855759862
+  },
+  "S3": {
+   "Da3": -0.23246210637396558,
+   "Do3": -0.2975832934548386,
+   "c3": 0.065121187080873
+  },
+  "S4": {
+   "Da3": 0.0011611982047359248,
+   "Do3": 0.008541780892446837,
+   "c3": -0.007380582687710913
+  },
+  "S5": {
+   "Da3": 0.003897936045550665,
+   "Do3": -0.0006412808803872849,
+   "c3": 0.00453921692593795
+  },
+  "S6": {
+   "Da3": 0.005239893856257893,
+   "Do3": 0.012200006918151374,
+   "c3": -0.00696011306189348
+  }
+ },
+ "S0": {
+  "D": {
+   "D1": -3.581088110032693,
+   "D2": -3.5810871413762713,
+   "D3": -10.61347535445244
+  },
+  "stored_T80_D": {
+   "D1": -3.581088110032693,
+   "D2": -3.5810871413762713,
+   "D3": -10.61347535445244
+  }
+ },
+ "ours_base_C2": {
+  "rc": 0,
+  "C2_D1": -3.4379252245733682,
+  "C2_D3": -10.671365970012204,
+  "rigid_follow_torque": 6664847.199579633,
+  "rigid_follow_thrust": 829657.4723176943,
+  "gates_same": {
+   "rigid": 0.0,
+   "flex": 0.0
+  }
+ }
+}

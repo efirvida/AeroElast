@@ -1,0 +1,18 @@
+slurmstepd: error: Unable to create TMPDIR [/tmp/gpVHQveS/gaZ8X1o3]: No such file or directory
+slurmstepd: error: Setting TMPDIR to /tmp
+job 11797023 T108 openfast start 2026-12-23T08:22:38-03:00
+S1 rigid 520s  | OpenFAST terminated normally.
+S6 rigid 528s  | OpenFAST terminated normally.
+S2 rigid 529s  | OpenFAST terminated normally.
+S5 flex 531s  | OpenFAST terminated normally.
+S0 rigid 536s  | OpenFAST terminated normally.
+S4 rigid 537s  | OpenFAST terminated normally.
+S2 flex 538s  | OpenFAST terminated normally.
+S4 flex 539s  | OpenFAST terminated normally.
+S0 flex 541s  | OpenFAST terminated normally.
+S1 flex 545s  | OpenFAST terminated normally.
+S3 flex 549s  | OpenFAST terminated normally.
+S5 rigid 549s  | OpenFAST terminated normally.
+S3 rigid 553s  | OpenFAST terminated normally.
+S6 flex 560s  | OpenFAST terminated normally.
+run end 2026-12-23T08:32:07-03:00

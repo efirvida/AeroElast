@@ -1,0 +1,8 @@
+S0 control (T80 decks re-run) {'flex': [], 'rigid': []}
+S1 UA_Mod 3 -> 0 {'flex': ['UA_Mod'], 'rigid': ['UA_Mod']}
+S2 Skew_Mod 1 -> 0 {'flex': ['Skew_Mod'], 'rigid': ['Skew_Mod']}
+S3 TipLoss True -> False {'flex': ['TipLoss'], 'rigid': ['TipLoss']}
+S4 HubLoss True -> False {'flex': ['HubLoss'], 'rigid': ['HubLoss']}
+S5 TanInd True -> False {'flex': ['TanInd'], 'rigid': ['TanInd']}
+S6 AIDrag and TIDrag True -> False {'flex': ['AIDrag', 'TIDrag'], 'rigid': ['AIDrag', 'TIDrag']}
+G-V1 PASS

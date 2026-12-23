@@ -1,0 +1,3 @@
+=========================== short test summary info ============================
+FAILED tools/tests/test_l5tw_t108_core.py::test_read_status_applies_the_preset_gate_clauses
+========================= 1 failed, 31 passed in 1.24s =========================

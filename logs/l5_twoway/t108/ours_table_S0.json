@@ -1,0 +1,215 @@
+{
+ "config": {
+  "run": "/scratch/leahk/eduardo.donestevez/l5_twoway/t64/n20_sv_tight60_t64_kgu_false-11790528",
+  "means": "logs/l5_twoway/t64/long/means.npz",
+  "src": {
+   "aeroelast": "/scratch/leahk/eduardo.donestevez/tmp/l5_t64/snap60/src/aeroelast/__init__.py",
+   "_aeroelast": "/scratch/leahk/eduardo.donestevez/tmp/l5_t64/snap60/src/_aeroelast/__init__.py",
+   "aeroelast.solvers.bem.force_projection": "/scratch/leahk/eduardo.donestevez/tmp/l5_t64/snap60/src/aeroelast/solvers/bem/force_projection.py"
+  },
+  "azimuths_deg": [
+   0.0,
+   15.0,
+   30.0,
+   45.0,
+   60.0,
+   75.0,
+   90.0,
+   105.0,
+   120.0,
+   135.0,
+   150.0,
+   165.0,
+   180.0,
+   195.0,
+   210.0,
+   225.0,
+   240.0,
+   255.0,
+   270.0,
+   285.0,
+   300.0,
+   315.0,
+   330.0,
+   345.0
+  ],
+  "precone_deg": -4.0,
+  "hub": 3.97,
+  "note": "static replay of the mean field; per-blade means over 24 azimuths",
+  "t108_switch": "S0",
+  "t108_ccblade_overrides": {},
+  "replay": "/scratch/leahk/eduardo.donestevez/fem-shell/logs/l5_twoway/t108/ours_replay_S0.json"
+ },
+ "gates": {
+  "G-same": {
+   "rigid": 0.0,
+   "flex": 0.0
+  },
+  "G-N0": {
+   "rigid/dead": {
+    "torque": {
+     "value": 6664847.199579642,
+     "ref": 6664847.199579633,
+     "error": 1.3322676295501878e-15,
+     "limit": 0.001,
+     "kind": "rel",
+     "pass": true
+    },
+    "thrust": {
+     "value": 829657.4723176943,
+     "ref": 829657.4723176943,
+     "error": 0.0,
+     "limit": 0.001,
+     "kind": "rel",
+     "pass": true
+    }
+   },
+   "rigid/follow": {
+    "torque": {
+     "value": 6664847.199579642,
+     "ref": 6664847.199579633,
+     "error": 1.3322676295501878e-15,
+     "limit": 0.001,
+     "kind": "rel",
+     "pass": true
+    },
+    "thrust": {
+     "value": 829657.4723176943,
+     "ref": 829657.4723176943,
+     "error": 0.0,
+     "limit": 0.001,
+     "kind": "rel",
+     "pass": true
+    }
+   },
+   "flex/dead": {
+    "torque": {
+     "value": 6399817.4941093065,
+     "ref": 6399817.494109306,
+     "error": 2.220446049250313e-16,
+     "limit": 0.001,
+     "kind": "rel",
+     "pass": true
+    },
+    "thrust": {
+     "value": 737139.9195753278,
+     "ref": 737139.9195753277,
+     "error": 2.220446049250313e-16,
+     "limit": 0.001,
+     "kind": "rel",
+     "pass": true
+    }
+   },
+   "flex/follow": {
+    "torque": {
+     "value": 6421087.984148538,
+     "ref": 6421087.984148536,
+     "error": 2.220446049250313e-16,
+     "limit": 0.001,
+     "kind": "rel",
+     "pass": true
+    },
+    "thrust": {
+     "value": 741121.6871491205,
+     "ref": 741121.6871491204,
+     "error": 2.220446049250313e-16,
+     "limit": 0.001,
+     "kind": "rel",
+     "pass": true
+    }
+   }
+  },
+  "G-dir": {
+   "value": 1.8808554155766548,
+   "ref": 1.8947516107168276,
+   "error": 0.013896195140172818,
+   "limit": 0.15,
+   "kind": "abs",
+   "pass": true
+  }
+ },
+ "cells": {
+  "C0": {
+   "D": -4.756312532757823,
+   "D3": -11.151295062034905
+  },
+  "C1": {
+   "D": -2.8754571171811683,
+   "D3": -10.671365970012204
+  },
+  "C2": {
+   "D": -3.4379252245733682,
+   "D3": -10.671365970012204
+  },
+  "C0k": {
+   "D": -5.315575090493629,
+   "D3": -11.151295062034905
+  }
+ },
+ "budget": {
+  "telescope_own_grid": {
+   "terms": [
+    [
+     "N0 -> C0",
+     -0.3989133262674027
+    ],
+    [
+     "C0 -> C1",
+     1.8808554155766548
+    ],
+    [
+     "C1 -> C2",
+     -0.5624681073922
+    ]
+   ],
+   "start": -4.35739920649042,
+   "end": -3.4379252245733682,
+   "identity_error": 0.0
+  },
+  "g_nodal_replay_vs_q0": -0.5153110964577272,
+  "g_C_own_grid(C2) - q0 (I-hand of N30 not measured)": 0.4041628854593249
+ },
+ "nodal": {
+  "dead": {
+   "D": -4.35739920649042,
+   "D3": -11.151295062034905,
+   "D_X": -3.9765308571071745,
+   "D3_X": -11.151295062034905
+  },
+  "follow": {
+   "D": -2.4626475957735927,
+   "D3": -10.671365970012214,
+   "D_X": -3.657386405594887,
+   "D3_X": -10.671365970012214
+  }
+ },
+ "lever_block_pp": {
+  "dead": -0.3808683493832459,
+  "follow": 1.194738809821294
+ },
+ "line_variants": {
+  "axis/C0": -4.782084311875345,
+  "axis/C1": -3.2248629607730783,
+  "axis/C2": -3.785113761104486,
+  "deck/C0": -4.756140028654077,
+  "deck/C1": -2.8756661921776727,
+  "deck/C2": -3.4381267025490048
+ },
+ "ccblade_integral_D": -3.761881634585662,
+ "definition_offset_C2_minus_CCBlade_integral_pp": 0.3239564100122938,
+ "root_axial_kN": {
+  "dead (a_ref)": 36.62474591365948,
+  "follower (a_def)": -81.31858739310857,
+  "stored: dead (T57), follower static (T58), OpenFAST R0": [
+   36.42,
+   -80.38,
+   -83.65
+  ]
+ },
+ "moment_share_pct": {
+  "rigid/dead/axis_b": 0.2883409650544344,
+  "rigid/follow/axis_kappa": 0.4595545990530914,
+  "flex/dead/axis_b": 0.30083905879780826,
+  "flex/follow/axis_kappa": -0.11559944912251652
+ }
+}

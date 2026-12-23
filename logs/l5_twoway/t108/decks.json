@@ -1,0 +1,306 @@
+{
+ "S0": {
+  "flex": {
+   "aerodyn": {
+    "pass": true,
+    "keys_changed": [],
+    "expected": [],
+    "value_only": true
+   },
+   "other_files_identical": true,
+   "files": [
+    "AeroDyn15.dat",
+    "BeamDyn.dat",
+    "ElastoDyn.dat",
+    "IEA-15-240-RWT_AeroDyn15_blade.dat",
+    "IEA-15-240-RWT_BeamDyn_blade.dat",
+    "run.fst"
+   ]
+  },
+  "rigid": {
+   "aerodyn": {
+    "pass": true,
+    "keys_changed": [],
+    "expected": [],
+    "value_only": true
+   },
+   "other_files_identical": true,
+   "files": [
+    "AeroDyn15.dat",
+    "BeamDyn.dat",
+    "ElastoDyn.dat",
+    "IEA-15-240-RWT_AeroDyn15_blade.dat",
+    "IEA-15-240-RWT_BeamDyn_blade.dat",
+    "run.fst"
+   ]
+  }
+ },
+ "S1": {
+  "flex": {
+   "aerodyn": {
+    "pass": true,
+    "keys_changed": [
+     "UA_Mod"
+    ],
+    "expected": [
+     "UA_Mod"
+    ],
+    "value_only": true
+   },
+   "other_files_identical": true,
+   "files": [
+    "AeroDyn15.dat",
+    "BeamDyn.dat",
+    "ElastoDyn.dat",
+    "IEA-15-240-RWT_AeroDyn15_blade.dat",
+    "IEA-15-240-RWT_BeamDyn_blade.dat",
+    "run.fst"
+   ]
+  },
+  "rigid": {
+   "aerodyn": {
+    "pass": true,
+    "keys_changed": [
+     "UA_Mod"
+    ],
+    "expected": [
+     "UA_Mod"
+    ],
+    "value_only": true
+   },
+   "other_files_identical": true,
+   "files": [
+    "AeroDyn15.dat",
+    "BeamDyn.dat",
+    "ElastoDyn.dat",
+    "IEA-15-240-RWT_AeroDyn15_blade.dat",
+    "IEA-15-240-RWT_BeamDyn_blade.dat",
+    "run.fst"
+   ]
+  }
+ },
+ "S2": {
+  "flex": {
+   "aerodyn": {
+    "pass": true,
+    "keys_changed": [
+     "Skew_Mod"
+    ],
+    "expected": [
+     "Skew_Mod"
+    ],
+    "value_only": true
+   },
+   "other_files_identical": true,
+   "files": [
+    "AeroDyn15.dat",
+    "BeamDyn.dat",
+    "ElastoDyn.dat",
+    "IEA-15-240-RWT_AeroDyn15_blade.dat",
+    "IEA-15-240-RWT_BeamDyn_blade.dat",
+    "run.fst"
+   ]
+  },
+  "rigid": {
+   "aerodyn": {
+    "pass": true,
+    "keys_changed": [
+     "Skew_Mod"
+    ],
+    "expected": [
+     "Skew_Mod"
+    ],
+    "value_only": true
+   },
+   "other_files_identical": true,
+   "files": [
+    "AeroDyn15.dat",
+    "BeamDyn.dat",
+    "ElastoDyn.dat",
+    "IEA-15-240-RWT_AeroDyn15_blade.dat",
+    "IEA-15-240-RWT_BeamDyn_blade.dat",
+    "run.fst"
+   ]
+  }
+ },
+ "S3": {
+  "flex": {
+   "aerodyn": {
+    "pass": true,
+    "keys_changed": [
+     "TipLoss"
+    ],
+    "expected": [
+     "TipLoss"
+    ],
+    "value_only": true
+   },
+   "other_files_identical": true,
+   "files": [
+    "AeroDyn15.dat",
+    "BeamDyn.dat",
+    "ElastoDyn.dat",
+    "IEA-15-240-RWT_AeroDyn15_blade.dat",
+    "IEA-15-240-RWT_BeamDyn_blade.dat",
+    "run.fst"
+   ]
+  },
+  "rigid": {
+   "aerodyn": {
+    "pass": true,
+    "keys_changed": [
+     "TipLoss"
+    ],
+    "expected": [
+     "TipLoss"
+    ],
+    "value_only": true
+   },
+   "other_files_identical": true,
+   "files": [
+    "AeroDyn15.dat",
+    "BeamDyn.dat",
+    "ElastoDyn.dat",
+    "IEA-15-240-RWT_AeroDyn15_blade.dat",
+    "IEA-15-240-RWT_BeamDyn_blade.dat",
+    "run.fst"
+   ]
+  }
+ },
+ "S4": {
+  "flex": {
+   "aerodyn": {
+    "pass": true,
+    "keys_changed": [
+     "HubLoss"
+    ],
+    "expected": [
+     "HubLoss"
+    ],
+    "value_only": true
+   },
+   "other_files_identical": true,
+   "files": [
+    "AeroDyn15.dat",
+    "BeamDyn.dat",
+    "ElastoDyn.dat",
+    "IEA-15-240-RWT_AeroDyn15_blade.dat",
+    "IEA-15-240-RWT_BeamDyn_blade.dat",
+    "run.fst"
+   ]
+  },
+  "rigid": {
+   "aerodyn": {
+    "pass": true,
+    "keys_changed": [
+     "HubLoss"
+    ],
+    "expected": [
+     "HubLoss"
+    ],
+    "value_only": true
+   },
+   "other_files_identical": true,
+   "files": [
+    "AeroDyn15.dat",
+    "BeamDyn.dat",
+    "ElastoDyn.dat",
+    "IEA-15-240-RWT_AeroDyn15_blade.dat",
+    "IEA-15-240-RWT_BeamDyn_blade.dat",
+    "run.fst"
+   ]
+  }
+ },
+ "S5": {
+  "flex": {
+   "aerodyn": {
+    "pass": true,
+    "keys_changed": [
+     "TanInd"
+    ],
+    "expected": [
+     "TanInd"
+    ],
+    "value_only": true
+   },
+   "other_files_identical": true,
+   "files": [
+    "AeroDyn15.dat",
+    "BeamDyn.dat",
+    "ElastoDyn.dat",
+    "IEA-15-240-RWT_AeroDyn15_blade.dat",
+    "IEA-15-240-RWT_BeamDyn_blade.dat",
+    "run.fst"
+   ]
+  },
+  "rigid": {
+   "aerodyn": {
+    "pass": true,
+    "keys_changed": [
+     "TanInd"
+    ],
+    "expected": [
+     "TanInd"
+    ],
+    "value_only": true
+   },
+   "other_files_identical": true,
+   "files": [
+    "AeroDyn15.dat",
+    "BeamDyn.dat",
+    "ElastoDyn.dat",
+    "IEA-15-240-RWT_AeroDyn15_blade.dat",
+    "IEA-15-240-RWT_BeamDyn_blade.dat",
+    "run.fst"
+   ]
+  }
+ },
+ "S6": {
+  "flex": {
+   "aerodyn": {
+    "pass": true,
+    "keys_changed": [
+     "AIDrag",
+     "TIDrag"
+    ],
+    "expected": [
+     "AIDrag",
+     "TIDrag"
+    ],
+    "value_only": true
+   },
+   "other_files_identical": true,
+   "files": [
+    "AeroDyn15.dat",
+    "BeamDyn.dat",
+    "ElastoDyn.dat",
+    "IEA-15-240-RWT_AeroDyn15_blade.dat",
+    "IEA-15-240-RWT_BeamDyn_blade.dat",
+    "run.fst"
+   ]
+  },
+  "rigid": {
+   "aerodyn": {
+    "pass": true,
+    "keys_changed": [
+     "AIDrag",
+     "TIDrag"
+    ],
+    "expected": [
+     "AIDrag",
+     "TIDrag"
+    ],
+    "value_only": true
+   },
+   "other_files_identical": true,
+   "files": [
+    "AeroDyn15.dat",
+    "BeamDyn.dat",
+    "ElastoDyn.dat",
+    "IEA-15-240-RWT_AeroDyn15_blade.dat",
+    "IEA-15-240-RWT_BeamDyn_blade.dat",
+    "run.fst"
+   ]
+  }
+ }
+}

@@ -1,0 +1,10 @@
+[    0.5s] switch S5: CCBlade overrides {'wakerotation': False}
+IMPORT PROOF aeroelast /scratch/leahk/eduardo.donestevez/tmp/l5_t64/snap60/src/aeroelast/__init__.py (expected under /scratch/leahk/eduardo.donestevez/tmp/l5_t64/snap60/src)
+IMPORT PROOF _aeroelast /scratch/leahk/eduardo.donestevez/tmp/l5_t64/snap60/src/_aeroelast/__init__.py (expected under /scratch/leahk/eduardo.donestevez/tmp/l5_t64/snap60/src)
+IMPORT PROOF aeroelast.solvers.bem.force_projection /scratch/leahk/eduardo.donestevez/tmp/l5_t64/snap60/src/aeroelast/solvers/bem/force_projection.py (expected under /scratch/leahk/eduardo.donestevez/tmp/l5_t64/snap60/src)
+WARNING:aeroelast.solvers.bem.force_projection:BEM->shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=53 skipped_rings=0 (rings, in 0 of 53 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+[  176.9s] rigid/dead: nodal torque 6717445.3 thrust 823599.1 | at X: 6717445.3 823599.1
+[  182.8s] rigid/follow: nodal torque 6717445.3 thrust 823599.1 | at X: 6717445.3 823599.1
+[  190.3s] flex/dead: nodal torque 6419773.0 thrust 731742.5 | at X: 6444778.2 731742.5
+[  197.4s] flex/follow: nodal torque 6545635.8 thrust 735704.5 | at X: 6465956.3 735704.5
+[  197.5s] wrote logs/l5_twoway/t108/ours_replay_S5.json

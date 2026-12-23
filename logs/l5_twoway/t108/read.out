@@ -1,0 +1,7 @@
+S0 D1 -3.5811 D3 -10.6135 | G-reb PASS max_abs 6.18e-04 % | steady True
+S1 D1 -3.5797 D3 -10.6123 | G-reb PASS max_abs 6.17e-04 % | steady True
+S2 D1 -3.5950 D3 -10.5981 | G-reb PASS max_abs 6.17e-04 % | steady True
+S3 D1 -5.5208 D3 -10.8459 | G-reb PASS max_abs 5.86e-04 % | steady True
+S4 D1 -3.5812 D3 -10.6123 | G-reb PASS max_abs 6.18e-04 % | steady True
+S5 D1 -3.6617 D3 -10.6096 | G-reb PASS max_abs 6.06e-04 % | steady True
+S6 D1 -3.5771 D3 -10.6082 | G-reb PASS max_abs 6.17e-04 % | steady True

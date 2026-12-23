@@ -1,0 +1,6 @@
+    ^^^^^^^^^^^^
+E   AttributeError: module 'l5tw_t108_core' has no attribute 'table_rows'
+=========================== short test summary info ============================
+FAILED tools/tests/test_l5tw_t108_core.py::test_table_rows_join_da_do_credit_class_and_the_predicted_bands
+FAILED tools/tests/test_l5tw_t108_core.py::test_table_rows_refuse_a_missing_ours_value_for_a_switch_with_a_counterpart
+========================= 2 failed, 29 passed in 1.22s =========================
