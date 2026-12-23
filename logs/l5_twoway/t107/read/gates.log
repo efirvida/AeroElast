@@ -1,0 +1,12 @@
+PASS G-S job COMPLETED 0:0
+PASS G-P1 proof.out: T107 PROOF OK
+PASS G-P1 case diff: only the two key lines
+PASS G-P2 fluid.log construction line of bem.deformed_moment_axis
+PASS G-P4 case/fluid.yaml equals the committed one
+PASS G-P3 bem_sectional.csv provenance columns, last revolution
+PASS G-H health
+root failures: recorded, none; health: HEALTHY
+
+real	0m29.924s
+user	0m21.233s
+sys	0m4.726s

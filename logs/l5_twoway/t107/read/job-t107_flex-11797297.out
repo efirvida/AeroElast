@@ -1,0 +1,19 @@
+slurmstepd: error: Unable to create TMPDIR [/tmp/gpVHQveS/gaLCuQku]: No such file or directory
+slurmstepd: error: Setting TMPDIR to /tmp
+job 11797297 T107 read STEP=flex start 2026-12-23T13:34:44-03:00 run=/scratch/leahk/eduardo.donestevez/l5_twoway/t107/n20_sv_tight60_t107_follow_axis_kgu_false-11796547 snapshot=/scratch/leahk/eduardo.donestevez/tmp/l5_t107/readsnap dryonly=false
+snapshot commit: HEAD 650336848b9ae4a379dd3da44920cda373cbec67
+snapshot src/aeroelast equals the run's own snapshot /scratch/leahk/eduardo.donestevez/tmp/l5_t107/snap; .so md5 8d1ae33ad5c32e2b6310420b5b270fb6
+WARNING: There is at least non-excluded one OpenFabrics device found,
+
+IMPORT PROOF /scratch/leahk/eduardo.donestevez/tmp/l5_t107/readsnap/src/aeroelast/__init__.py /scratch/leahk/eduardo.donestevez/tmp/l5_t107/readsnap/src/_aeroelast/__init__.py /scratch/leahk/eduardo.donestevez/tmp/l5_t107/readsnap/src/aeroelast/solvers/bem/fsi_participant.py /scratch/leahk/eduardo.donestevez/tmp/l5_t107/readsnap/src/aeroelast/solvers/bem/force_projection.py
+run job state: COMPLETED|0:0
+WARNING: There is at least non-excluded one OpenFabrics device found,
+
+[   2.1 s] IMPORT PROOF aeroelast /scratch/leahk/eduardo.donestevez/tmp/l5_t107/readsnap/src/aeroelast/__init__.py | _aeroelast /scratch/leahk/eduardo.donestevez/tmp/l5_t107/readsnap/src/_aeroelast/__init__.py | force_projection /scratch/leahk/eduardo.donestevez/tmp/l5_t107/readsnap/src/aeroelast/solvers/bem/force_projection.py
+[   2.5 s] t=54.0: nodal torque 6.647800e+06 csv 6.647800e+06; thrust 738251.872431 csv 738251.900000
+[   2.9 s] t=56.0: nodal torque 6.377984e+06 csv 6.377984e+06; thrust 743698.596114 csv 743698.600000
+[   3.3 s] t=58.0: nodal torque 6.342528e+06 csv 6.342528e+06; thrust 750129.326274 csv 750129.300000
+[   3.6 s] t=60.0: nodal torque 6.620617e+06 csv 6.620617e+06; thrust 745489.041809 csv 745489.000000
+[   3.6 s] gate G1': {'max_torque_rel': 3.101945811323503e-08, 'max_thrust_rel': 5.608298048187521e-08, 'pass': True}
+[   3.6 s] wrote logs/l5_twoway/t107/read/nodal/flex.json
+STEP=flex rc 0 end 2026-12-23T13:34:53-03:00

@@ -1,0 +1,912 @@
+{
+ "title": "L5 T107 reading, run 11796547 (N20, one mesh)",
+ "run": "/scratch/leahk/eduardo.donestevez/l5_twoway/t107/n20_sv_tight60_t107_follow_axis_kgu_false-11796547",
+ "mode": "full",
+ "preset_sha256": "49795e00d785b6054bb0630ef300c20fe8ae55c0713752aa91eeb6ce26d267f7",
+ "gates": [
+  {
+   "name": "G-S job COMPLETED 0:0",
+   "pass": true,
+   "detail": "job 11796547, state COMPLETED/0:0"
+  },
+  {
+   "name": "G-P1 proof.out: T107 PROOF OK",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "G-P1 case diff: only the two key lines",
+   "pass": true,
+   "detail": "added {\"deformed_load_direction\": 1, \"deformed_moment_axis\": 1}, extra_lines []"
+  },
+  {
+   "name": "G-P2 fluid.log construction line of bem.deformed_moment_axis",
+   "pass": true,
+   "detail": "lines 1"
+  },
+  {
+   "name": "G-P4 case/fluid.yaml equals the committed one",
+   "pass": true,
+   "detail": "bytes_run 3389, bytes_committed 3389"
+  },
+  {
+   "name": "G-P3 bem_sectional.csv provenance columns, last revolution",
+   "pass": true,
+   "detail": "windows_read 794, bad [], bad_count 0, min_tip_departure_deg 12.146902114008011, limit_deg 5.0"
+  },
+  {
+   "name": "G-H health",
+   "pass": true,
+   "detail": "converged 5999 (min 5999), iterations ratio 1.028, non-finite 0, growth 0.9999662043468249, drift power -4.2e-07, thrust -2.1e-07, torque -4.2e-07 (limit 1e-04); CCBlade root failures: recorded, none"
+  },
+  {
+   "name": "G-R2 rigid twin of the run's keys = the pre-set's replay rigid cell (replay_n20.json)",
+   "pass": true,
+   "mode": "full",
+   "torque_rel": -5.995204332975845e-15,
+   "thrust_rel": 2.220446049250313e-16,
+   "limit": 1e-09,
+   "measure_is_the_runs": true,
+   "measure_failed_gates": [],
+   "detail": ""
+  },
+  {
+   "name": "G-R2b rigid twin = the rigid cell of this run's own replay",
+   "pass": true,
+   "mode": "full",
+   "torque_rel": -6.661338147750939e-16,
+   "thrust_rel": 0.0,
+   "limit": 1e-09,
+   "measure_is_the_runs": true,
+   "measure_failed_gates": [],
+   "detail": ""
+  },
+  {
+   "name": "G-T65 measure.json failed_gates",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "G-T65 flex.json failed_gates",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "G-T65 table.json failed_gates",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "G-C G-N0/rigid/dead/torque",
+   "pass": true,
+   "detail": "T103 table gate"
+  },
+  {
+   "name": "G-C G-N0/rigid/dead/thrust",
+   "pass": true,
+   "detail": "T103 table gate"
+  },
+  {
+   "name": "G-C G-N0/rigid/follow/torque",
+   "pass": true,
+   "detail": "T103 table gate"
+  },
+  {
+   "name": "G-C G-N0/rigid/follow/thrust",
+   "pass": true,
+   "detail": "T103 table gate"
+  },
+  {
+   "name": "G-C G-N0/flex/dead/torque",
+   "pass": true,
+   "detail": "T103 table gate"
+  },
+  {
+   "name": "G-C G-N0/flex/dead/thrust",
+   "pass": true,
+   "detail": "T103 table gate"
+  },
+  {
+   "name": "G-C G-N0/flex/follow/torque",
+   "pass": true,
+   "detail": "T103 table gate"
+  },
+  {
+   "name": "G-C G-N0/flex/follow/thrust",
+   "pass": true,
+   "detail": "T103 table gate"
+  },
+  {
+   "name": "G-C G-dir",
+   "pass": true,
+   "detail": "T103 table gate"
+  },
+  {
+   "name": "G-B0a re-read of the ring twist vs the run's csv",
+   "pass": true,
+   "detail": "station 0.0012 deg, strips 0.0013 deg"
+  }
+ ],
+ "failed_gates": [],
+ "rows": [
+  {
+   "id": "P1",
+   "definition": "T64 table definition",
+   "diagnostic": false,
+   "ours": 15.285139760705288,
+   "reads": {
+    "style0R": {
+     "q0": 15.273785761953112,
+     "rel": 0.07433650654220525,
+     "gap": 0.011353998752175798,
+     "class": "PASS"
+    },
+    "style0": {
+     "q0": 15.26238011573476,
+     "rel": 0.1491225142994823,
+     "gap": 0.022759644970527404,
+     "class": "PASS"
+    },
+    "style2": {
+     "q0": 15.254792300064402,
+     "rel": 0.19893722604638064,
+     "gap": 0.030347460640886226,
+     "class": "PASS"
+    }
+   },
+   "colour_t65_q0_style2": "PASS"
+  },
+  {
+   "id": "P2",
+   "definition": "T64 table definition",
+   "diagnostic": false,
+   "ours": 19.307186952141056,
+   "reads": {
+    "style0R": {
+     "q0": 19.292846081203397,
+     "rel": 0.07433258357683048,
+     "gap": 0.014340870937658678,
+     "class": "PASS"
+    },
+    "style0": {
+     "q0": 19.278438815387563,
+     "rel": 0.14912066806231916,
+     "gap": 0.028748136753492304,
+     "class": "PASS"
+    },
+    "style2": {
+     "q0": 19.268854103417354,
+     "rel": 0.19893683619154334,
+     "gap": 0.038332848723701574,
+     "class": "PASS"
+    }
+   },
+   "colour_t65_q0_style2": "PASS"
+  },
+  {
+   "id": "P3",
+   "definition": "T64 table definition",
+   "diagnostic": false,
+   "ours": 2.2333321410579345,
+   "reads": {
+    "style0R": {
+     "q0": 2.175033289396002,
+     "rel": 2.680365948703356,
+     "gap": 0.058298851661932716,
+     "class": "PASS"
+    },
+    "style0": {
+     "q0": 2.1767638945132237,
+     "rel": 2.5987313868673256,
+     "gap": 0.05656824654471082,
+     "class": "PASS"
+    },
+    "style2": {
+     "q0": 2.1814553488058337,
+     "rel": 2.378081782902375,
+     "gap": 0.051876792252100845,
+     "class": "PASS"
+    }
+   },
+   "colour_t65_q0_style2": "PASS"
+  },
+  {
+   "id": "D1",
+   "definition": "nodal at X+U (reported)",
+   "diagnostic": false,
+   "ours": -2.7068251140257904,
+   "reads": {
+    "style0R": {
+     "q0": -3.842060774323488,
+     "rel": -29.547571654370575,
+     "gap": 1.1352356602976976,
+     "class": "resolved+"
+    },
+    "style0": {
+     "q0": -3.9141826508118784,
+     "rel": -30.845712745051856,
+     "gap": 1.207357536786088,
+     "class": "resolved+"
+    },
+    "style2": {
+     "q0": -3.961826764454784,
+     "rel": -31.677347977169912,
+     "gap": 1.2550016504289938,
+     "class": "resolved+"
+    }
+   },
+   "colour_t65_q0_style2": "RED"
+  },
+  {
+   "id": "D1",
+   "definition": "CCBlade integral (diagnostic)",
+   "diagnostic": true,
+   "ours": -3.446346064876314,
+   "reads": {
+    "style0R": {
+     "q0": -3.842060774323488,
+     "rel": -10.299543205868522,
+     "gap": 0.39571470944717424,
+     "class": "resolved+"
+    },
+    "style0": {
+     "q0": -3.9141826508118784,
+     "rel": -11.952344273932292,
+     "gap": 0.46783658593556465,
+     "class": "resolved+"
+    },
+    "style2": {
+     "q0": -3.961826764454784,
+     "rel": -13.011187268543011,
+     "gap": 0.5154806995784704,
+     "class": "resolved+"
+    }
+   },
+   "colour_t65_q0_style2": "RED"
+  },
+  {
+   "id": "D2",
+   "definition": "nodal at X+U (reported)",
+   "diagnostic": false,
+   "ours": -2.7060143859419306,
+   "reads": {
+    "style0R": {
+     "q0": -3.842058923278122,
+     "rel": -29.56863910787957,
+     "gap": 1.1360445373361916,
+     "class": "resolved+"
+    },
+    "style0": {
+     "q0": -3.9141776484473243,
+     "rel": -30.866336968242813,
+     "gap": 1.2081632625053937,
+     "class": "resolved+"
+    },
+    "style2": {
+     "q0": -3.961818721508695,
+     "rel": -31.697672807415668,
+     "gap": 1.2558043355667645,
+     "class": "resolved+"
+    }
+   },
+   "colour_t65_q0_style2": "RED"
+  },
+  {
+   "id": "D2",
+   "definition": "CCBlade integral (diagnostic)",
+   "diagnostic": true,
+   "ours": -3.446345778988286,
+   "reads": {
+    "style0R": {
+     "q0": -3.842058923278122,
+     "rel": -10.299507430568134,
+     "gap": 0.3957131442898363,
+     "class": "resolved+"
+    },
+    "style0": {
+     "q0": -3.9141776484473243,
+     "rel": -11.952239051914725,
+     "gap": 0.46783186945903843,
+     "class": "resolved+"
+    },
+    "style2": {
+     "q0": -3.961818721508695,
+     "rel": -13.011017887363419,
+     "gap": 0.5154729425204092,
+     "class": "resolved+"
+    }
+   },
+   "colour_t65_q0_style2": "RED"
+  },
+  {
+   "id": "D3",
+   "definition": "nodal at X+U (reported)",
+   "diagnostic": false,
+   "ours": -10.273129789849294,
+   "reads": {
+    "style0R": {
+     "q0": -12.428730555394477,
+     "rel": -17.343692148910417,
+     "gap": 2.1556007655451825,
+     "class": "resolved+"
+    },
+    "style0": {
+     "q0": -12.35960357600818,
+     "rel": -16.881397314465975,
+     "gap": 2.0864737861588853,
+     "class": "resolved+"
+    },
+    "style2": {
+     "q0": -12.171476522026612,
+     "rel": -15.596684007416005,
+     "gap": 1.898346732177318,
+     "class": "resolved+"
+    }
+   },
+   "colour_t65_q0_style2": "RED"
+  },
+  {
+   "id": "D3",
+   "definition": "CCBlade integral (diagnostic)",
+   "diagnostic": true,
+   "ours": -10.27053799416615,
+   "reads": {
+    "style0R": {
+     "q0": -12.428730555394477,
+     "rel": -17.364545410404773,
+     "gap": 2.1581925612283275,
+     "class": "resolved+"
+    },
+    "style0": {
+     "q0": -12.35960357600818,
+     "rel": -16.902367207773683,
+     "gap": 2.0890655818420303,
+     "class": "resolved+"
+    },
+    "style2": {
+     "q0": -12.171476522026612,
+     "rel": -15.617978019514322,
+     "gap": 1.900938527860463,
+     "class": "resolved+"
+    }
+   },
+   "colour_t65_q0_style2": "RED"
+  },
+  {
+   "id": "F1",
+   "definition": "T64 table definition",
+   "diagnostic": false,
+   "ours": 13.949459294026514,
+   "reads": {
+    "style0R": {
+     "q0": 13.607561055304647,
+     "rel": 2.512560754512183,
+     "gap": 0.34189823872186764,
+     "class": "PASS"
+    },
+    "style0": {
+     "q0": 14.150891866846017,
+     "rel": -1.4234620313327118,
+     "gap": -0.20143257281950255,
+     "class": "PASS"
+    },
+    "style2": {
+     "q0": 14.999205182911462,
+     "rel": -6.998676770425938,
+     "gap": -1.0497458888849476,
+     "class": "RED-"
+    }
+   },
+   "colour_t65_q0_style2": "RED"
+  },
+  {
+   "id": "E1",
+   "definition": "T64 table definition",
+   "diagnostic": false,
+   "ours": -1.4345865918204361,
+   "reads": {
+    "style0R": {
+     "q0": -1.4343001809813363,
+     "rel": 0.01996868179323652,
+     "gap": -0.00028641083909985987,
+     "class": "PASS"
+    },
+    "style0": {
+     "q0": -1.476044522213191,
+     "rel": -2.808718149679701,
+     "gap": 0.041457930392754916,
+     "class": "PASS"
+    },
+    "style2": {
+     "q0": -1.5602187915139003,
+     "rel": -8.052216802975543,
+     "gap": 0.12563219969346417,
+     "class": "RED-"
+    }
+   },
+   "colour_t65_q0_style2": "RED"
+  },
+  {
+   "id": "W1",
+   "definition": "T64 table definition",
+   "diagnostic": false,
+   "ours": -0.38396414834699877,
+   "reads": {
+    "style0R": {
+     "q0": -0.9710152796550429,
+     "rel": -60.457455573366104,
+     "gap": 0.5870511313080441,
+     "class": "diag RED-"
+    },
+    "style0": {
+     "q0": -0.9395191613347054,
+     "rel": -59.131844868227134,
+     "gap": 0.5555550129877066,
+     "class": "diag RED-"
+    },
+    "style2": {
+     "q0": -0.9080926389310003,
+     "rel": -57.71751340270763,
+     "gap": 0.5241284905840016,
+     "class": "diag RED-"
+    }
+   },
+   "colour_t65_q0_style2": "RED"
+  },
+  {
+   "id": "W2",
+   "definition": "T64 table definition",
+   "diagnostic": false,
+   "ours": -2.1303588971510674,
+   "reads": {
+    "style0R": {
+     "q0": -2.552549963324281,
+     "rel": -16.539972664173774,
+     "gap": 0.4221910661732138,
+     "class": "diag RED-"
+    },
+    "style0": {
+     "q0": -2.5141475087948693,
+     "rel": -15.265158877959673,
+     "gap": 0.38378861164380185,
+     "class": "diag RED-"
+    },
+    "style2": {
+     "q0": -2.407142396549959,
+     "rel": -11.498426507529924,
+     "gap": 0.2767834993988916,
+     "class": "diag RED-"
+    }
+   },
+   "colour_t65_q0_style2": "RED"
+  },
+  {
+   "id": "W3",
+   "definition": "T64 table definition",
+   "diagnostic": false,
+   "ours": -4.187664083153245,
+   "reads": {
+    "style0R": {
+     "q0": -3.8499281473276903,
+     "rel": 8.772525691420597,
+     "gap": -0.3377359358255547,
+     "class": "RED+"
+    },
+    "style0": {
+     "q0": -3.793412950043912,
+     "rel": 10.393045479131647,
+     "gap": -0.394251133109333,
+     "class": "RED+"
+    },
+    "style2": {
+     "q0": -3.6706051072804122,
+     "rel": 14.086477862935443,
+     "gap": -0.5170589758728328,
+     "class": "RED+"
+    }
+   },
+   "colour_t65_q0_style2": "RED"
+  },
+  {
+   "id": "R1",
+   "definition": "T64 table definition",
+   "diagnostic": false,
+   "ours": 15.830721,
+   "reads": {
+    "style0R": {
+     "q0": 15.884170437835659,
+     "rel": -0.3364949906879855,
+     "gap": -0.05344943783565803,
+     "class": "PASS"
+    },
+    "style0": {
+     "q0": 15.884226475555435,
+     "rel": -0.33684659204384904,
+     "gap": -0.0535054755554345,
+     "class": "PASS"
+    },
+    "style2": {
+     "q0": 15.88421050159358,
+     "rel": -0.3367463657587111,
+     "gap": -0.0534895015935799,
+     "class": "PASS"
+    }
+   },
+   "colour_t65_q0_style2": "PASS"
+  },
+  {
+   "id": "R2",
+   "definition": "T64 table definition",
+   "diagnostic": false,
+   "ours": 19.99632936395772,
+   "reads": {
+    "style0R": {
+     "q0": 20.063843663080124,
+     "rel": -0.3364973344894939,
+     "gap": -0.06751429912240425,
+     "class": "PASS"
+    },
+    "style0": {
+     "q0": 20.06391335796288,
+     "rel": -0.3368435299703654,
+     "gap": -0.06758399400515813,
+     "class": "PASS"
+    },
+    "style2": {
+     "q0": 20.063892242605206,
+     "rel": -0.33673864388096275,
+     "gap": -0.067562878647486,
+     "class": "PASS"
+    }
+   },
+   "colour_t65_q0_style2": "PASS"
+  },
+  {
+   "id": "R3",
+   "definition": "T64 table definition",
+   "diagnostic": false,
+   "ours": 2.488962,
+   "reads": {
+    "style0R": {
+     "q0": 2.483731376967736,
+     "rel": 0.21059535989957912,
+     "gap": 0.00523062303226407,
+     "class": "PASS"
+    },
+    "style0": {
+     "q0": 2.483747575939489,
+     "rel": 0.2099417876044951,
+     "gap": 0.005214424060510758,
+     "class": "PASS"
+    },
+    "style2": {
+     "q0": 2.4837685372854934,
+     "rel": 0.20909608268822044,
+     "gap": 0.0051934627145064916,
+     "class": "PASS"
+    }
+   },
+   "colour_t65_q0_style2": "PASS"
+  }
+ ],
+ "predictions": [
+  {
+   "key": "D1",
+   "label": "D1 = D2 nodal at X+U (reported)",
+   "unit": "pp",
+   "measured": -2.7068251140257904,
+   "predicted_verdict": "RED (-22.7 %) at the point -2.97; gap to q0 0R +0.87 (+0.81 at the replay value)",
+   "contradicted_if": "|D1 - N2| > 0.12, or |D1 - D2| > 0.02",
+   "contradicted_by": [],
+   "class": "CONTRADICTED",
+   "difference": 0.32307488597420964,
+   "centre": -3.0299,
+   "hit": 0.06,
+   "contra": 0.12,
+   "edge": false
+  },
+  {
+   "key": "D1_C",
+   "label": "D1 = D2 in AeroDyn's definition C (replay of the run's field + own hand-off)",
+   "unit": "pp",
+   "measured": -3.109473740210378,
+   "predicted_verdict": "g_C = D1_C - q0 0R about +0.43, > 0.2: stays 'not explained'",
+   "contradicted_if": "g_C outside +0.43 +- 0.12",
+   "contradicted_by": [
+    "g_C = +0.7326 outside +0.43 +- 0.12"
+   ],
+   "class": "CONTRADICTED",
+   "difference": 0.32842625978962214,
+   "centre": -3.4379,
+   "hit": 0.06,
+   "contra": Infinity,
+   "edge": false
+  },
+  {
+   "key": "D3",
+   "label": "D3 nodal at X+U",
+   "unit": "pp",
+   "measured": -10.273129789849294,
+   "predicted_verdict": "RED (-14.0 %) at the printed -10.69 (-13.9 % at -10.703), gap +1.74 (+1.73)",
+   "contradicted_if": "|D3 - N2| > 0.12, or |D3 - D3(direction-only run -10.703)| > 0.12",
+   "contradicted_by": [
+    "|D3 - D3(direction-only run -10.703)| = 0.4299 > 0.12"
+   ],
+   "class": "CONTRADICTED",
+   "difference": 0.39827021015070585,
+   "centre": -10.6714,
+   "hit": 0.06,
+   "contra": 0.12,
+   "edge": false
+  },
+  {
+   "key": "D3_C_gap",
+   "label": "D3 in definition C, gap to q0 0R",
+   "unit": "pp",
+   "measured": 2.15560076554506,
+   "predicted_verdict": "RED, gap +1.75",
+   "contradicted_if": "gap outside +1.75 +- 0.12",
+   "contradicted_by": [],
+   "class": "CONTRADICTED",
+   "difference": 0.40560076554505997,
+   "centre": 1.75,
+   "hit": 0.12,
+   "contra": null,
+   "edge": false
+  },
+  {
+   "key": "D1_diag",
+   "label": "D1 / D2 CCBlade integral (diagnostic)",
+   "unit": "pp",
+   "measured": -3.446346064876314,
+   "predicted_verdict": "PASS (-4.5 %), not a verdict row",
+   "contradicted_if": "outside +- 0.12",
+   "contradicted_by": [],
+   "class": "CONTRADICTED",
+   "difference": 0.22265393512368625,
+   "centre": -3.669,
+   "hit": 0.06,
+   "contra": 0.12,
+   "edge": false
+  },
+  {
+   "key": "P1",
+   "label": "P1 power flexible",
+   "unit": "MW",
+   "measured": 15.285139760705288,
+   "predicted_verdict": "PASS (-0.16 %)",
+   "contradicted_if": "verdict not PASS",
+   "contradicted_by": [],
+   "class": "HIT",
+   "difference": 0.03523976070528789,
+   "centre": 15.2499,
+   "hit": 0.045749700000000004,
+   "contra": Infinity,
+   "edge": false
+  },
+  {
+   "key": "P2",
+   "label": "P2 torque flexible",
+   "unit": "MN m",
+   "measured": 19.307186952141056,
+   "predicted_verdict": "PASS (-0.16 %)",
+   "contradicted_if": "verdict not PASS",
+   "contradicted_by": [],
+   "class": "HIT",
+   "difference": 0.04448695214105669,
+   "centre": 19.2627,
+   "hit": 0.057788099999999995,
+   "contra": Infinity,
+   "edge": false
+  },
+  {
+   "key": "P3",
+   "label": "P3 thrust flexible",
+   "unit": "MN",
+   "measured": 2.2333321410579345,
+   "predicted_verdict": "PASS (+2.19 %)",
+   "contradicted_if": "verdict not PASS",
+   "contradicted_by": [],
+   "class": "INSIDE-NEITHER",
+   "difference": 0.01073214105793463,
+   "centre": 2.2226,
+   "hit": 0.0066678,
+   "contra": Infinity,
+   "edge": false
+  },
+  {
+   "key": "R1",
+   "label": "R1 power rigid",
+   "unit": "MW",
+   "measured": 15.830721,
+   "predicted_verdict": "PASS",
+   "contradicted_if": "any difference",
+   "contradicted_by": [],
+   "class": "HIT",
+   "difference": 0.0,
+   "centre": 15.830721,
+   "hit": 1.5830721000000002e-08,
+   "contra": null,
+   "edge": false
+  },
+  {
+   "key": "R2",
+   "label": "R2 torque rigid",
+   "unit": "MN m",
+   "measured": 19.99632936395772,
+   "predicted_verdict": "PASS",
+   "contradicted_if": "any difference",
+   "contradicted_by": [],
+   "class": "HIT",
+   "difference": 0.0,
+   "centre": 19.99632936395772,
+   "hit": 1.999632936395772e-08,
+   "contra": null,
+   "edge": false
+  },
+  {
+   "key": "R3",
+   "label": "R3 thrust rigid",
+   "unit": "MN",
+   "measured": 2.488962,
+   "predicted_verdict": "PASS",
+   "contradicted_if": "any difference",
+   "contradicted_by": [],
+   "class": "HIT",
+   "difference": 0.0,
+   "centre": 2.488962,
+   "hit": 2.488962e-09,
+   "contra": null,
+   "edge": false
+  },
+  {
+   "key": "F1",
+   "label": "F1 tip flap",
+   "unit": "m",
+   "measured": 13.949459294026514,
+   "predicted_verdict": "PASS (+1.60 %)",
+   "contradicted_if": "RED, or outside +- 0.2 m",
+   "contradicted_by": [],
+   "class": "INSIDE-NEITHER",
+   "difference": 0.12345929402651379,
+   "centre": 13.826,
+   "hit": 0.1,
+   "contra": 0.2,
+   "edge": false
+  },
+  {
+   "key": "E1",
+   "label": "E1 tip edge",
+   "unit": "m",
+   "measured": -1.4345865918204361,
+   "predicted_verdict": "PASS (+0.14 %)",
+   "contradicted_if": "RED",
+   "contradicted_by": [],
+   "class": "HIT",
+   "difference": 0.0017134081795637801,
+   "centre": -1.4363,
+   "hit": 0.02,
+   "contra": Infinity,
+   "edge": false
+  },
+  {
+   "key": "W1",
+   "label": "W1 twist 0.6 R, production ring read",
+   "unit": "deg",
+   "measured": -0.38396414834699877,
+   "predicted_verdict": "RED (-57.8 %)",
+   "contradicted_if": "any row PASS",
+   "contradicted_by": [],
+   "class": "HIT",
+   "difference": 0.02573585165300124,
+   "centre": -0.4097,
+   "hit": 0.03,
+   "contra": Infinity,
+   "edge": false
+  },
+  {
+   "key": "W2",
+   "label": "W2 twist 0.8 R, production ring read",
+   "unit": "deg",
+   "measured": -2.1303588971510674,
+   "predicted_verdict": "RED (-13.4 %)",
+   "contradicted_if": "any row PASS",
+   "contradicted_by": [],
+   "class": "INSIDE-NEITHER",
+   "difference": 0.08004110284893251,
+   "centre": -2.2104,
+   "hit": 0.05,
+   "contra": Infinity,
+   "edge": false
+  },
+  {
+   "key": "W3",
+   "label": "W3 twist 0.95 R, production ring read",
+   "unit": "deg",
+   "measured": -4.187664083153245,
+   "predicted_verdict": "RED (+12.5 %)",
+   "contradicted_if": "any row PASS",
+   "contradicted_by": [],
+   "class": "INSIDE-NEITHER",
+   "difference": 0.145035916846755,
+   "centre": -4.3327,
+   "hit": 0.05,
+   "contra": Infinity,
+   "edge": false
+  },
+  {
+   "key": "W1_box",
+   "label": "W1 box_skin read of the same field (beside)",
+   "unit": "deg",
+   "measured": -0.4771229045938969,
+   "predicted_verdict": "no verdict row",
+   "contradicted_if": "outside +- 0.2 deg",
+   "contradicted_by": [],
+   "class": "HIT",
+   "difference": 0.026877095406103113,
+   "centre": -0.504,
+   "hit": 0.1,
+   "contra": 0.2,
+   "edge": false
+  },
+  {
+   "key": "W2_box",
+   "label": "W2 box_skin read of the same field (beside)",
+   "unit": "deg",
+   "measured": -1.8389674796708941,
+   "predicted_verdict": "no verdict row",
+   "contradicted_if": "outside +- 0.2 deg",
+   "contradicted_by": [],
+   "class": "HIT",
+   "difference": 0.0720325203291059,
+   "centre": -1.911,
+   "hit": 0.1,
+   "contra": 0.2,
+   "edge": false
+  },
+  {
+   "key": "W3_box",
+   "label": "W3 box_skin read of the same field (beside)",
+   "unit": "deg",
+   "measured": -3.2339932712793193,
+   "predicted_verdict": "no verdict row",
+   "contradicted_if": "outside +- 0.2 deg",
+   "contradicted_by": [],
+   "class": "INSIDE-NEITHER",
+   "difference": 0.10500672872068062,
+   "centre": -3.339,
+   "hit": 0.1,
+   "contra": 0.2,
+   "edge": false
+  }
+ ],
+ "measured": {
+  "P1": 15.285139760705288,
+  "P2": 19.307186952141056,
+  "P3": 2.2333321410579345,
+  "R1": 15.830721,
+  "R2": 19.99632936395772,
+  "R3": 2.488962,
+  "F1": 13.949459294026514,
+  "E1": -1.4345865918204361,
+  "W1": -0.38396414834699877,
+  "W2": -2.1303588971510674,
+  "W3": -4.187664083153245,
+  "D1": -2.7068251140257904,
+  "D3": -10.273129789849294,
+  "D1_diag": -3.446346064876314,
+  "D1_C": -3.109473740210378,
+  "D3_C_gap": 2.15560076554506,
+  "W1_box": -0.4771229045938969,
+  "W2_box": -1.8389674796708941,
+  "W3_box": -3.2339932712793193
+ },
+ "notes": [
+  "Run /scratch/leahk/eduardo.donestevez/l5_twoway/t107/n20_sv_tight60_t107_follow_axis_kgu_false-11796547 read in option state `full` (case keys {deformed_load_direction: True, deformed_moment_axis: True}). Pre-set sha256 49795e00d785b6054bb0630ef300c20fe8ae55c0713752aa91eeb6ce26d267f7. A number is a T107 result only if every gate of the table above passed.",
+  "q0 style 0R carries the T92 flags (L212, CLOSING_TABLE): (1) the OpenFAST-level control CO was NOT met as pre-set (window diagnostics; the nine row-value reads reproduce within 2.9e-6), so the style-0R-against-style-0 comparison is void as written; (2) K was symmetrised at eta 0.50 (the station whose SONATA mesh is not converged); (3) OpenFAST q0 is the Richardson value of four DT, first order, not asymptotic for the twist rows; one SONATA build per station. Style 0 and style 2 are beside as history. Nothing is mesh-converged.",
+  "D1 / D3 judged by the resolution rule of L185 (1) (gap in pp of rigid, <= 0.2 pp not resolved); the 5 % colour of the T65 tool is the last column, a diagnostic. Everything is N20, one mesh (AGENTS 9).",
+  "Hand-off (coupled nodal minus the replay of this run's own field, state `full`): D1 +0.0209, D3 -0.0082 pp. Against N2 (replay of run 11790528's field, the pre-set's `h`): D1 +0.3231, D3 +0.3983 pp. Replay steps on this field (information): {\"direction_D1\": 1.8918285713322986, \"direction_D3\": 0.49593798794983535, \"axis_D1\": -0.561279275184301, \"axis_D3\": 0.0, \"axis_alone_D1\": 0.006615953519828466}",
+  "Definition C on this field (own radial grid; T103 convention: C2 cell + own hand-off): D1_C = -3.1304 +0.0209 = -3.1095 (g_C = +0.7326 pp to q0 0R); D3_C = -10.2731, gap +2.1556. Telescope on this field: {\"terms\": [[\"N0 -> C0\", -0.3936480891267857], [\"C0 -> C1\", 1.87822768323056], [\"C1 -> C2\", -0.556678924140197]], \"start\": -4.058318107886327, \"end\": -3.13041743792275, \"identity_error\": 0.0}",
+  "Twist reads of this field at r/R [0.6, 0.8, 0.95]: ring [-0.3836, -2.1295, -4.1866], box_skin [-0.4771, -1.839, -3.234], ring - box [0.0936, -0.2906, -0.9526] deg (pre-set transplanted offsets +0.0939 / -0.2990 / -0.9942)."
+ ]
+}

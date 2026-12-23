@@ -1,0 +1,83 @@
+{
+ "preset_sha256": "49795e00d785b6054bb0630ef300c20fe8ae55c0713752aa91eeb6ce26d267f7",
+ "run": "/scratch/leahk/eduardo.donestevez/l5_twoway/t107/n20_sv_tight60_t107_follow_axis_kgu_false-11796547",
+ "ref": "/scratch/leahk/eduardo.donestevez/l5_twoway/t64/n20_sv_tight60_t64_kgu_false-11790528",
+ "gates": [
+  {
+   "name": "G-S job COMPLETED 0:0",
+   "pass": true,
+   "job": "11796547",
+   "state": "COMPLETED|0:0"
+  },
+  {
+   "name": "G-P1 proof.out: T107 PROOF OK",
+   "pass": true
+  },
+  {
+   "name": "G-P1 case diff: only the two key lines",
+   "pass": true,
+   "added": {
+    "deformed_load_direction": 1,
+    "deformed_moment_axis": 1
+   },
+   "extra_lines": []
+  },
+  {
+   "name": "G-P2 fluid.log construction line of bem.deformed_moment_axis",
+   "pass": true,
+   "lines": 1
+  },
+  {
+   "name": "G-P4 case/fluid.yaml equals the committed one",
+   "pass": true,
+   "bytes_run": 3389,
+   "bytes_committed": 3389
+  },
+  {
+   "name": "G-P3 bem_sectional.csv provenance columns, last revolution",
+   "pass": true,
+   "windows_read": 794,
+   "bad": [],
+   "bad_count": 0,
+   "min_tip_departure_deg": 12.146902114008011,
+   "limit_deg": 5.0
+  },
+  {
+   "name": "G-H health",
+   "healthy": true,
+   "pass": true,
+   "t61_verdict": {
+    "healthy": true,
+    "reached_span": true,
+    "converged_ok": true,
+    "converged": 5999,
+    "converged_minimum": 5999,
+    "ratio": 1.0283166176205631,
+    "ratio_limit": 1.5,
+    "non_finite": 0,
+    "growth_new": 0.9999662043468249,
+    "growth_limit": 1.001,
+    "growth_ok": true,
+    "root_search_read_window": 0,
+    "root_search_ok": true
+   },
+   "drift": {
+    "power": -4.1857531620032756e-07,
+    "thrust": -2.109102527408944e-07,
+    "torque": -4.168321158148598e-07
+   },
+   "drift_limit": 0.0001,
+   "drift_ok": true,
+   "root_failures": {
+    "status": "recorded, none",
+    "unknown": false,
+    "read_window_converged": 0,
+    "rows": 428,
+    "windows_with_failure": 52,
+    "fluid_log_nan_lines": 9730
+   },
+   "root_failures_unknown": false
+  }
+ ],
+ "failed": []
+}

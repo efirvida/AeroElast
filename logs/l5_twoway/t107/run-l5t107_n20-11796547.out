@@ -1,0 +1,33 @@
+job 11796547 T107 start 2026-12-23T08:05:47-03:00 snapshot=/scratch/leahk/eduardo.donestevez/tmp/l5_t107/snap dryonly=false
+HEAD 8ee8b4ffcfff387e22a33f9265eda849e87f7fe7
+snapshot .so md5 (T34): 8d1ae33ad5c32e2b6310420b5b270fb6
+precice max-time 60 lines: 1
+T107 PROOF imports /scratch/leahk/eduardo.donestevez/tmp/l5_t107/snap/src/aeroelast/__init__.py /scratch/leahk/eduardo.donestevez/tmp/l5_t107/snap/src/_aeroelast/__init__.py /scratch/leahk/eduardo.donestevez/tmp/l5_t107/snap/src/aeroelast/solvers/bem/fsi_participant.py /scratch/leahk/eduardo.donestevez/tmp/l5_t107/snap/src/aeroelast/solvers/bem/force_projection.py
+T107 PROOF case bem keys: {'deformed_twist': True, 'deformed_radius': True, 'deformed_precurve': True, 'deformed_presweep': True, 'deformed_load_direction': True, 'deformed_moment_axis': True, 'twist_estimator': None} -> direction True axis True estimator ring T107 projector present True T64 projector present True
+T107 PROOF OK
+case diff against the reference case (run 11790528, T64); only the two key lines of the follower options may differ:
+diff -r /scratch/leahk/eduardo.donestevez/l5_twoway/t64/n20_sv_tight60_t64_kgu_false-11790528/case/fluid.yaml /scratch/leahk/eduardo.donestevez/l5_twoway/t107/n20_sv_tight60_t107_follow_axis_kgu_false-11796547/case/fluid.yaml
+48a49,50
+>   deformed_load_direction: true   # T58 (S5 S11): Np rides the normal of the DEFORMED flap-plane axis the BEM is given (flap plane only); T107 re-measurement
+>   deformed_moment_axis: true      # T107 (S5 S7 S10, after T103): Mp acts about the tangent of that same axis (AeroDyn's rule); the rigid twin MUST use the same two keys
+case diff OK: only the two key lines (deformed_load_direction, deformed_moment_axis)
+env overrides that reach the mesher: []
+--------------------------------------------------------------------------
+WARNING: There was an error initializing an OpenFabrics device.
+
+--------------------------------------------------------------------------
+fluid mesher: GmshBladeMesh yaml=IEA-15-240-RWT.yaml sizing=chord-scaled chord_divisions=20 span_aspect=1 min_band_elements=2 min_band_fraction=1 skin_reference=mid eta_bounds=(0.0, 1.0) tip_cap=True web_min_thickness=0.001
+solid mesher: GmshBladeMesh yaml=IEA-15-240-RWT.yaml sizing=chord-scaled chord_divisions=20 span_aspect=1 min_band_elements=2 min_band_fraction=1 skin_reference=mid eta_bounds=(0.0, 1.0) tip_cap=True web_min_thickness=0.001
+snapshot .so md5: 8d1ae33ad5c32e2b6310420b5b270fb6; run=/scratch/leahk/eduardo.donestevez/l5_twoway/t107/n20_sv_tight60_t107_follow_axis_kgu_false-11796547 start 2026-12-23T08:07:00-03:00
+fluid exit 0, solid exit 0, end 2026-12-23T13:20:34-03:00
+fluid coupling iterations logged: 34245
+fluid log lines naming the moment-axis option: 1
+==> /scratch/leahk/eduardo.donestevez/l5_twoway/t107/n20_sv_tight60_t107_follow_axis_kgu_false-11796547/solid.log <==
+[Post-processing]
+
+Simulation completed successfully.
+
+==> /scratch/leahk/eduardo.donestevez/l5_twoway/t107/n20_sv_tight60_t107_follow_axis_kgu_false-11796547/fluid.log <==
+WARNING! could be spelling mistake, etc!
+There is one unused database option. It is:
+Option left: name:-pc_factor_mat_solver_type value: mumps source: environment

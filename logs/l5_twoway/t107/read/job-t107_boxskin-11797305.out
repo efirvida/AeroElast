@@ -1,0 +1,44 @@
+slurmstepd: error: Unable to create TMPDIR [/tmp/gpVHQveS/gaLCuQku]: No such file or directory
+slurmstepd: error: Setting TMPDIR to /tmp
+job 11797305 T107 read STEP=boxskin start 2026-12-23T13:44:24-03:00 run=/scratch/leahk/eduardo.donestevez/l5_twoway/t107/n20_sv_tight60_t107_follow_axis_kgu_false-11796547 snapshot=/scratch/leahk/eduardo.donestevez/tmp/l5_t107/readsnap dryonly=false
+snapshot commit: HEAD 650336848b9ae4a379dd3da44920cda373cbec67
+snapshot src/aeroelast equals the run's own snapshot /scratch/leahk/eduardo.donestevez/tmp/l5_t107/snap; .so md5 8d1ae33ad5c32e2b6310420b5b270fb6
+WARNING: There is at least non-excluded one OpenFabrics device found,
+
+IMPORT PROOF /scratch/leahk/eduardo.donestevez/tmp/l5_t107/readsnap/src/aeroelast/__init__.py /scratch/leahk/eduardo.donestevez/tmp/l5_t107/readsnap/src/_aeroelast/__init__.py /scratch/leahk/eduardo.donestevez/tmp/l5_t107/readsnap/src/aeroelast/solvers/bem/fsi_participant.py /scratch/leahk/eduardo.donestevez/tmp/l5_t107/readsnap/src/aeroelast/solvers/bem/force_projection.py
+run job state: COMPLETED|0:0
+WARNING: There is at least non-excluded one OpenFabrics device found,
+
+IMPORT PROOF aeroelast /scratch/leahk/eduardo.donestevez/tmp/l5_t107/readsnap/src/aeroelast/__init__.py (expected under /scratch/leahk/eduardo.donestevez/tmp/l5_t107/readsnap/src)
+{
+ "stations": [
+  0.6,
+  0.8,
+  0.95
+ ],
+ "ring": [
+  -0.38356824393032035,
+  -2.1295438365825325,
+  -4.1866040569345015
+ ],
+ "box_skin": [
+  -0.4771229045938969,
+  -1.8389674796708941,
+  -3.2339932712793193
+ ],
+ "ring_minus_box": [
+  0.09355466066357654,
+  -0.2905763569116384,
+  -0.9526107856551822
+ ],
+ "gate_B0a": {
+  "station_deg": 0.0012413541906157732,
+  "strips_deg": 0.0013231242486839712,
+  "limits_deg": [
+   0.005,
+   0.02
+  ],
+  "pass": true
+ }
+}
+STEP=boxskin rc 0 end 2026-12-23T13:44:35-03:00

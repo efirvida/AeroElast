@@ -1,0 +1,21 @@
+slurmstepd: error: Unable to create TMPDIR [/tmp/gpVHQveS/gaLCuQku]: No such file or directory
+slurmstepd: error: Setting TMPDIR to /tmp
+job 11797283 T107 read STEP=measure start 2026-12-23T13:25:24-03:00 run=/scratch/leahk/eduardo.donestevez/l5_twoway/t107/n20_sv_tight60_t107_follow_axis_kgu_false-11796547 snapshot=/scratch/leahk/eduardo.donestevez/tmp/l5_t107/readsnap dryonly=false
+snapshot commit: HEAD 650336848b9ae4a379dd3da44920cda373cbec67
+snapshot src/aeroelast equals the run's own snapshot /scratch/leahk/eduardo.donestevez/tmp/l5_t107/snap; .so md5 8d1ae33ad5c32e2b6310420b5b270fb6
+WARNING: There was an error initializing an OpenFabrics device.
+
+IMPORT PROOF /scratch/leahk/eduardo.donestevez/tmp/l5_t107/readsnap/src/aeroelast/__init__.py /scratch/leahk/eduardo.donestevez/tmp/l5_t107/readsnap/src/_aeroelast/__init__.py /scratch/leahk/eduardo.donestevez/tmp/l5_t107/readsnap/src/aeroelast/solvers/bem/fsi_participant.py /scratch/leahk/eduardo.donestevez/tmp/l5_t107/readsnap/src/aeroelast/solvers/bem/force_projection.py
+run job state: COMPLETED|0:0
+WARNING: There is at least non-excluded one OpenFabrics device found,
+
+[   2.4 s] IMPORT PROOF aeroelast /scratch/leahk/eduardo.donestevez/tmp/l5_t107/readsnap/src/aeroelast/__init__.py | _aeroelast /scratch/leahk/eduardo.donestevez/tmp/l5_t107/readsnap/src/_aeroelast/__init__.py | force_projection /scratch/leahk/eduardo.donestevez/tmp/l5_t107/readsnap/src/aeroelast/solvers/bem/force_projection.py
+WARNING:aeroelast.solvers.bem.force_projection:BEM->shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=53 skipped_rings=0 (rings, in 0 of 53 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+[ 236.3 s] rigid (24 azimuths, single blade): T +0.000e+00, T_dir +0.000e+00, Q_strip -3.331e-15, Qt_nodal -5.973e-04, Q_total_nodal +1.613e-03, Mn_over_Mc +1.546e-05, Mn_over_M -9.242e-03
+[ 236.3 s] rigid twin: nodal rotor T 2488972.416953 Q 20028679.328063; CCBlade (stored twin equal) T 2488961.920793 Q 19996329.613737; gate R {'thrust_rel': 0.0, 'torque_rel': -2.220446049250313e-16, 'pass': True}; gate N {'thrust_rel': 4.217083296120805e-06, 'torque_rel': 0.0016177826106476, 'pass': True}; omega gate 0.0e+00
+[ 237.3 s] n20_sv_tight60_t107_follow_axis_kgu_false-11796547 t=54.0: Qt/Q_ccb - 1 +6.167e-03 = T1 +1.995e-03 + T2 +4.911e-04 + T3 +3.680e-03 (outside +0.0e+00); T3a (span shortening x cos precone) +3.680e-03; Qr/Q +2.850e-03; gate strip torque 1.9e-07
+[ 237.8 s] n20_sv_tight60_t107_follow_axis_kgu_false-11796547 t=56.0: Qt/Q_ccb - 1 +6.076e-03 = T1 +1.985e-03 + T2 +4.934e-04 + T3 +3.598e-03 (outside +0.0e+00); T3a (span shortening x cos precone) +3.598e-03; Qr/Q +2.664e-03; gate strip torque 4.0e-07
+[ 238.7 s] n20_sv_tight60_t107_follow_axis_kgu_false-11796547 t=58.0: Qt/Q_ccb - 1 +6.221e-03 = T1 +2.024e-03 + T2 +5.000e-04 + T3 +3.697e-03 (outside +0.0e+00); T3a (span shortening x cos precone) +3.697e-03; Qr/Q +2.825e-03; gate strip torque 1.2e-08
+[ 239.3 s] n20_sv_tight60_t107_follow_axis_kgu_false-11796547 t=60.0: Qt/Q_ccb - 1 +6.313e-03 = T1 +2.034e-03 + T2 +4.983e-04 + T3 +3.781e-03 (outside +0.0e+00); T3a (span shortening x cos precone) +3.781e-03; Qr/Q +3.020e-03; gate strip torque 1.3e-08
+[ 239.5 s] wrote logs/l5_twoway/t107/read/nodal/measure.json
+STEP=measure rc 0 end 2026-12-23T13:30:39-03:00

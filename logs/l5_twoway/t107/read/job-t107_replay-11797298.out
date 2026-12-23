@@ -1,0 +1,32 @@
+slurmstepd: error: Unable to create TMPDIR [/tmp/gpVHQveS/gaLCuQku]: No such file or directory
+slurmstepd: error: Setting TMPDIR to /tmp
+job 11797298 T107 read STEP=replay start 2026-12-23T13:35:01-03:00 run=/scratch/leahk/eduardo.donestevez/l5_twoway/t107/n20_sv_tight60_t107_follow_axis_kgu_false-11796547 snapshot=/scratch/leahk/eduardo.donestevez/tmp/l5_t107/readsnap dryonly=false
+snapshot commit: HEAD 650336848b9ae4a379dd3da44920cda373cbec67
+snapshot src/aeroelast equals the run's own snapshot /scratch/leahk/eduardo.donestevez/tmp/l5_t107/snap; .so md5 8d1ae33ad5c32e2b6310420b5b270fb6
+WARNING: There is at least non-excluded one OpenFabrics device found,
+
+IMPORT PROOF /scratch/leahk/eduardo.donestevez/tmp/l5_t107/readsnap/src/aeroelast/__init__.py /scratch/leahk/eduardo.donestevez/tmp/l5_t107/readsnap/src/_aeroelast/__init__.py /scratch/leahk/eduardo.donestevez/tmp/l5_t107/readsnap/src/aeroelast/solvers/bem/fsi_participant.py /scratch/leahk/eduardo.donestevez/tmp/l5_t107/readsnap/src/aeroelast/solvers/bem/force_projection.py
+run job state: COMPLETED|0:0
+WARNING: There is at least non-excluded one OpenFabrics device found,
+
+IMPORT PROOF aeroelast /scratch/leahk/eduardo.donestevez/tmp/l5_t107/readsnap/src/aeroelast/__init__.py (expected under /scratch/leahk/eduardo.donestevez/tmp/l5_t107/readsnap/src)
+IMPORT PROOF aeroelast.solvers.bem.force_projection /scratch/leahk/eduardo.donestevez/tmp/l5_t107/readsnap/src/aeroelast/solvers/bem/force_projection.py (expected under /scratch/leahk/eduardo.donestevez/tmp/l5_t107/readsnap/src)
+IMPORT PROOF aeroelast.solvers.bem.fsi_participant /scratch/leahk/eduardo.donestevez/tmp/l5_t107/readsnap/src/aeroelast/solvers/bem/fsi_participant.py (expected under /scratch/leahk/eduardo.donestevez/tmp/l5_t107/readsnap/src)
+[  217.9s] case bem keys {'deformed_precurve': True, 'deformed_presweep': True, 'deformed_load_direction': True, 'deformed_moment_axis': True, 'twist_estimator': None}
+WARNING:aeroelast.solvers.bem.force_projection:BEM->shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=53 skipped_rings=0 (rings, in 0 of 53 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+[  226.2s] rigid/dead: nodal torque 6664847.2 thrust 829657.5
+[  234.3s] rigid/follow: nodal torque 6664847.2 thrust 829657.5
+[  242.5s] rigid/axis: nodal torque 6676226.4 thrust 829657.5
+[  250.6s] rigid/full: nodal torque 6676226.4 thrust 829657.5
+[  260.6s] flex/dead: nodal torque 6394366.5 thrust 740379.2
+[  270.6s] flex/follow: nodal torque 6520454.0 thrust 744493.8
+[  280.7s] flex/axis: nodal torque 6405725.6 thrust 740379.2
+[  291.0s] flex/full: nodal torque 6494114.4 thrust 744493.8
+[  291.1s] G-off-T103: FAIL {"max_abs_difference": 20989.684624494985, "max_rel_difference": 0.024154896832278724, "worst": "flex/dead/Qt_X", "compared": 32, "rtol": 1e-12}
+[  291.1s] G-dir: PASS {"value": 1.8918285713322986, "reference": 1.8809, "band": 0.15}
+[  291.1s] G-dir-D3: PASS {"value": 0.49593798794983535, "reference": 0.4799, "band": 0.05}
+[  291.1s] G-axis: PASS {"value": -0.561279275184301, "reference": -0.5625, "band": 0.1}
+[  291.1s] G-thrust: PASS {"value": 0.0, "reference": 0.0, "band": 0.0001}
+[  291.1s] G-rigid-moment: PASS {"value": 0.17073524369182191, "reference": 0.1713, "band": 0.03}
+wrote logs/l5_twoway/t107/read/replay_own.json
+STEP=replay rc 0 end 2026-12-23T13:39:58-03:00
