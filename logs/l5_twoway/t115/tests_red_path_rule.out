@@ -1,0 +1,20 @@
+                ^^^^^^^^^^^^
+E   AttributeError: module 'l5tw_t115_read' has no attribute 'mesh_gates'
+_ test_the_committed_result_is_reproduced_from_its_own_rows_by_the_pure_path_rule _
+tools/tests/test_l5tw_t115_read_path_rule.py:190: in test_the_committed_result_is_reproduced_from_its_own_rows_by_the_pure_path_rule
+    mg = R.mesh_gates(res["A"])
+         ^^^^^^^^^^^^
+E   AttributeError: module 'l5tw_t115_read' has no attribute 'mesh_gates'
+=========================== short test summary info ============================
+FAILED tools/tests/test_l5tw_t115_read_path_rule.py::test_with_every_gate_passing_every_row_is_a_result_and_the_gate_names_follow_the_path_order
+FAILED tools/tests/test_l5tw_t115_read_path_rule.py::test_a_mesh_number_needs_g_sc_a_of_both_meshes_at_the_radius_and_for_the_same_operator
+FAILED tools/tests/test_l5tw_t115_read_path_rule.py::test_a_mesh_number_needs_g_store_be_of_both_runs_of_the_pair
+FAILED tools/tests/test_l5tw_t115_read_path_rule.py::test_n20_run_is_judged_on_the_t14_pair_and_its_own_store_gate
+FAILED tools/tests/test_l5tw_t115_read_path_rule.py::test_the_g_mesh_pair_is_n20_t14_and_n30_t14_and_the_fine_pair_is_n30s_n40s
+FAILED tools/tests/test_l5tw_t115_read_path_rule.py::test_a_missing_or_nan_row_makes_the_mesh_gate_fail_not_pass
+FAILED tools/tests/test_l5tw_t115_read_path_rule.py::test_the_fine_pair_number_at_0p95_r_needs_the_conservation_of_the_mapped_load
+FAILED tools/tests/test_l5tw_t115_read_path_rule.py::test_the_fine_pair_number_needs_g_store_be_of_both_pair_runs_and_not_the_t113_pair
+FAILED tools/tests/test_l5tw_t115_read_path_rule.py::test_the_fine_pair_number_fails_when_the_fine_pair_difference_exceeds_the_tolerance
+FAILED tools/tests/test_l5tw_t115_read_path_rule.py::test_g_proof_is_required_only_from_0p9_r_and_the_global_gates_come_first
+FAILED tools/tests/test_l5tw_t115_read_path_rule.py::test_the_committed_result_is_reproduced_from_its_own_rows_by_the_pure_path_rule
+================== 11 failed, 2 passed, 1 deselected in 1.63s ==================

@@ -1,0 +1,6 @@
+
+tools/tests/test_l5tw_t115_read_path_rule.py ..............              [ 37%]
+tools/tests/test_l5tw_t115_read.py ..................                    [ 86%]
+tools/tests/test_l5tw_t115.py .....                                      [100%]
+
+======================== 37 passed in 238.01s (0:03:58) ========================

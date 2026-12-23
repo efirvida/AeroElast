@@ -130,6 +130,43 @@ def mesh_pair_for(variant: str, frac: float) -> tuple[str, str]:
 status_label = R113.status_label
 
 
+# ---------------------------------------------------------------------------------------------------------------- the mesh gates and the path rule (pure: tested on synthetic rows)
+MESH_PAIR = ("N20_t14", "N30_t14")  # T113's pair (the one builder pair of T112 A17)
+
+
+def mesh_gates(A: dict) -> dict:
+    """``{"G-mesh": {op: {radius: gate}}, "G-mesh-fine": ...}`` from the A_K rows ``A`` (``{<run>_<op>: {<radius>: {A_K, ...}}}``): ``T112.mesh_gate`` of the pair ``MESH_PAIR`` and of ``PAIR`` at every radius, both
+    operators; a missing or non-finite A_K of either run gives ``{"pass": False, "reason": "pair missing"}``."""
+    out: dict = {}
+    for op in OPS:
+        for f in RADII:
+            k = str(f)
+            for gname, pair in (("G-mesh", MESH_PAIR), ("G-mesh-fine", PAIR)):
+                rr = [A.get(f"{v}_{op}", {}).get(k) for v in pair]
+                ok = all(isinstance(x, dict) and np.isfinite(x.get("A_K", float("nan"))) for x in rr)
+                out.setdefault(gname, {}).setdefault(op, {})[k] = T112.mesh_gate(rr[0]["A_K"], rr[1]["A_K"]) if ok else {"pass": False, "reason": "pair missing"}
+    return out
+
+
+def row_gates(v: str, op: str, f: float, A: dict, gates: dict) -> dict:
+    """The gates on the path of the number of run ``v``, operator ``op``, radius ``f`` (README sections 3 and 5), in path order, each a bool.  ``A``: the A_K rows with their ``G-sc-A``; ``gates``: the gate dictionary
+    (G-ctl, G-T, G-box-F, G-cfg, G-proof, G-conserve, G-store-BE per run, G-mesh, G-mesh-fine).  The mesh gate of a number is its pair's dA <= 0.05 AND: for T113's pair, G-sc-A of BOTH meshes at this radius (same operator) and
+    G-store-BE of both runs; for the N30 number at 0.95 R (the finer pair), G-conserve and G-store-BE of both pair runs."""
+    k = str(f)
+    be = {key: x["pass"] for key, x in gates["G-store-BE"].items()}
+    fine_pair = mesh_pair_for("N30_t14" if v.startswith("N30") else v, f) == PAIR
+    mesh_ok = bool(gates["G-mesh-fine" if fine_pair else "G-mesh"][op][k]["pass"])
+    if fine_pair:
+        mesh_ok = bool(mesh_ok and gates["G-conserve"]["pass"] and all(be.get(f"{p}_{op}", False) for p in PAIR))
+    else:
+        mesh_ok = bool(mesh_ok and all(A.get(f"{m}_{op}", {}).get(k, {}).get("G-sc-A", {}).get("pass", False) for m in MESH_PAIR) and all(be.get(f"{m}_{op}", False) for m in MESH_PAIR))
+    out = {"G-ctl": gates["G-ctl"]["pass"], "G-T": gates["G-T"]["pass"], "G-box-F": gates["G-box-F"]["pass"], "G-cfg": gates["G-cfg"]["pass"], "G-store-BE": be[f"{v}_{op}"],
+           "G-sc-A": A[f"{v}_{op}"][k]["G-sc-A"]["pass"], "G-mesh-fine" if fine_pair else "G-mesh": mesh_ok}
+    if f >= 0.9:
+        out["G-proof"] = gates["G-proof"]["pass"]
+    return out
+
+
 # ---------------------------------------------------------------------------------------------------------------- the read
 def merged_prisms() -> dict:
     """T113's prism set (F20, F20f, F30w, F30, F30m, F40w, F40x at 0.25, the proof prisms) with T115's own F40x at the 16 stations replacing T113's F40x at 0.25."""
@@ -223,35 +260,16 @@ def cmd_read(a) -> int:  # noqa: PLR0915
             rows[str(f)] = r
         res["A"][f"{v}_{op}"] = rows
     # G-mesh (N20 t14 / N30 t14 for 0.5 - 0.8 R and the N20 number at 0.95 R) and G-mesh-fine (N30s / N40s for the N30 number at 0.95 R): both reported at every radius, both operators
-    for op in OPS:
-        for f in RADII:
-            k = str(f)
-            for gname, pair in (("G-mesh", ("N20_t14", "N30_t14")), ("G-mesh-fine", PAIR)):
-                rr = [res["A"].get(f"{v}_{op}", {}).get(k) for v in pair]
-                ok = all(isinstance(x, dict) and np.isfinite(x.get("A_K", float("nan"))) for x in rr)
-                res["gates"].setdefault(gname, {}).setdefault(op, {})[k] = T112.mesh_gate(rr[0]["A_K"], rr[1]["A_K"]) if ok else {"pass": False, "reason": "pair missing"}
-    be = {k: v["pass"] for k, v in res["gates"]["G-store-BE"].items()}
+    res["gates"].update(mesh_gates(res["A"]))
     for (v, op) in stored:
         if v in PAIR:
             continue
-        n = VARIANTS[v][0]
         for f in RADII:
-            k = str(f)
-            r = res["A"][f"{v}_{op}"].get(k)
+            r = res["A"][f"{v}_{op}"].get(str(f))
             if not isinstance(r, dict) or "G-sc-A" not in r:
                 continue
-            g_pair = mesh_pair_for("N30_t14" if v.startswith("N30") else v, f)
-            fine_pair = g_pair == PAIR
-            mesh_ok = bool(res["gates"]["G-mesh-fine" if fine_pair else "G-mesh"][op][k]["pass"])
-            if fine_pair:  # the N30 number at 0.95 R: the finer pair, the conservation of its mapped load and the store gates of both of its runs
-                mesh_ok = bool(mesh_ok and res["gates"]["G-conserve"]["pass"] and all(be.get(f"{p}_{op}", False) for p in PAIR))
-            else:  # T113's pair: the path rule also needs G-sc-A of both meshes at this radius, same operator
-                mesh_ok = bool(mesh_ok and all(res["A"].get(f"{m}_{op}", {}).get(k, {}).get("G-sc-A", {}).get("pass", False) for m in ("N20_t14", "N30_t14")) and all(be.get(f"{m}_{op}", False) for m in ("N20_t14", "N30_t14")))
-            gates = {"G-ctl": res["gates"]["G-ctl"]["pass"], "G-T": res["gates"]["G-T"]["pass"], "G-box-F": res["gates"]["G-box-F"]["pass"], "G-cfg": res["gates"]["G-cfg"]["pass"],
-                     "G-store-BE": be[f"{v}_{op}"], "G-sc-A": r["G-sc-A"]["pass"], "G-mesh-fine" if fine_pair else "G-mesh": mesh_ok}
-            if f >= 0.9:
-                gates["G-proof"] = res["gates"]["G-proof"]["pass"]
-            r["gates"], r["status"], r["failed_gates"] = gates, status_label(gates), [g for g, ok in gates.items() if not ok]
+            gg = row_gates(v, op, f, res["A"], res["gates"])
+            r["gates"], r["status"], r["failed_gates"] = gg, status_label(gg), [g for g, ok in gg.items() if not ok]
     for key, rows in res["A"].items():  # the pair members are information (common load, common F40x prisms), never a number of record
         if key.split("_")[0] in PAIR:
             for r in rows.values():

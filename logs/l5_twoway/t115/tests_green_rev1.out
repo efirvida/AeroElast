@@ -1,0 +1,20 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.9, pytest-9.0.3, pluggy-1.6.0
+rootdir: /scratch/leahk/eduardo.donestevez/fem-shell
+configfile: pyproject.toml
+plugins: anyio-4.13.0
+collected 113 items
+
+tools/tests/test_l5tw_t115.py .....                                      [  4%]
+tools/tests/test_l5tw_t115_read.py ..................                    [ 20%]
+tools/tests/test_l5tw_t115_read_path_rule.py ..............              [ 32%]
+tools/tests/test_l5tw_t115_strip47.py ............                       [ 43%]
+tools/tests/test_l5tw_t112.py .......................................... [ 80%]
+....                                                                     [ 84%]
+tools/tests/test_l5tw_t113_read.py ..................                    [100%]
+
+============================= slowest 3 durations ==============================
+149.88s call     tools/tests/test_l5tw_t115_read_path_rule.py::test_cmd_read_on_the_stored_products_reproduces_the_committed_result_bit_for_bit
+96.72s setup    tools/tests/test_l5tw_t115_read.py::test_read_a_k_and_the_committed_form_of_a_k_tau_are_t113s_on_the_same_fields
+20.26s call     tools/tests/test_l5tw_t115_strip47.py::test_control_c1_the_reimplemented_box_skin_read_reproduces_the_stored_strips_and_fallbacks[N40s]
+======================= 113 passed in 312.51s (0:05:12) ========================

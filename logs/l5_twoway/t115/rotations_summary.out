@@ -1,0 +1,48 @@
+N20_t14_K: nodes with a dof > 0.5 rad: 1344 (of 38485); dofs 1345; max 2.46 rad
+   skin 1341 / non-coupling 3; span range of the big-rotation nodes 93.0 - 117.0 m; median |n.rot| / |rot_tangential| of the nodes: 0.063 / 0.766
+   chord-fraction bins [0,.05,.15,.3,.45,.6,.85,.95,1]: [0, 0, 0, 0, 73, 319, 410, 542]
+   span bins [0,60,80,100,105,110,112,112.35,117.5] m: [0, 0, 217, 340, 383, 91, 16, 297]
+   WEB-END group (non-coupling, span 112.0 - 112.35 m): 3 nodes, max |rot| 2.46; all non-coupling nodes with dof > 0.5: 3; those within 112.0 - 112.35 m: 3
+   skin nodes at the TE / LE ends (fraction > 0.85 or < 0.05): 952 of 1341 skin nodes; their max |rot| 1.82; component z share 1.00
+N20_t14_Keff: nodes with a dof > 0.5 rad: 1776 (of 38485); dofs 1783; max 7.43 rad
+   skin 1772 / non-coupling 4; span range of the big-rotation nodes 92.6 - 117.0 m; median |n.rot| / |rot_tangential| of the nodes: 0.062 / 0.932
+   chord-fraction bins [0,.05,.15,.3,.45,.6,.85,.95,1]: [0, 0, 0, 0, 142, 542, 496, 596]
+   span bins [0,60,80,100,105,110,112,112.35,117.5] m: [0, 0, 335, 436, 462, 182, 43, 318]
+   WEB-END group (non-coupling, span 112.0 - 112.35 m): 4 nodes, max |rot| 7.43; all non-coupling nodes with dof > 0.5: 4; those within 112.0 - 112.35 m: 4
+   skin nodes at the TE / LE ends (fraction > 0.85 or < 0.05): 1092 of 1772 skin nodes; their max |rot| 2.27; component z share 1.00
+N30_t14_K: nodes with a dof > 0.5 rad: 2602 (of 83953); dofs 2607; max 4.51 rad
+   skin 2594 / non-coupling 8; span range of the big-rotation nodes 92.9 - 117.0 m; median |n.rot| / |rot_tangential| of the nodes: 0.063 / 0.776
+   chord-fraction bins [0,.05,.15,.3,.45,.6,.85,.95,1]: [0, 0, 4, 0, 181, 588, 984, 845]
+   span bins [0,60,80,100,105,110,112,112.35,117.5] m: [0, 0, 433, 718, 750, 147, 29, 525]
+   WEB-END group (non-coupling, span 112.0 - 112.35 m): 8 nodes, max |rot| 4.51; all non-coupling nodes with dof > 0.5: 8; those within 112.0 - 112.35 m: 8
+   skin nodes at the TE / LE ends (fraction > 0.85 or < 0.05): 1829 of 2594 skin nodes; their max |rot| 1.76; component z share 1.00
+N30_t14_Keff: nodes with a dof > 0.5 rad: 3603 (of 83953); dofs 3623; max 31.90 rad
+   skin 3589 / non-coupling 14; span range of the big-rotation nodes 92.5 - 117.0 m; median |n.rot| / |rot_tangential| of the nodes: 0.066 / 0.920
+   chord-fraction bins [0,.05,.15,.3,.45,.6,.85,.95,1]: [0, 0, 4, 0, 292, 1203, 1194, 910]
+   span bins [0,60,80,100,105,110,112,112.35,117.5] m: [0, 0, 699, 912, 938, 349, 79, 626]
+   WEB-END group (non-coupling, span 112.0 - 112.35 m): 14 nodes, max |rot| 31.90; all non-coupling nodes with dof > 0.5: 14; those within 112.0 - 112.35 m: 14
+   skin nodes at the TE / LE ends (fraction > 0.85 or < 0.05): 2104 of 3589 skin nodes; their max |rot| 2.45; component z share 1.00
+N30s_K: nodes with a dof > 0.5 rad: 2626 (of 83953); dofs 2631; max 4.62 rad
+   skin 2618 / non-coupling 8; span range of the big-rotation nodes 92.8 - 117.0 m; median |n.rot| / |rot_tangential| of the nodes: 0.064 / 0.778
+   chord-fraction bins [0,.05,.15,.3,.45,.6,.85,.95,1]: [0, 0, 4, 0, 182, 597, 998, 845]
+   span bins [0,60,80,100,105,110,112,112.35,117.5] m: [0, 0, 439, 719, 750, 147, 28, 543]
+   WEB-END group (non-coupling, span 112.0 - 112.35 m): 8 nodes, max |rot| 4.62; all non-coupling nodes with dof > 0.5: 8; those within 112.0 - 112.35 m: 8
+   skin nodes at the TE / LE ends (fraction > 0.85 or < 0.05): 1843 of 2618 skin nodes; their max |rot| 1.77; component z share 1.00
+N30s_Keff: nodes with a dof > 0.5 rad: 3625 (of 83953); dofs 3645; max 33.38 rad
+   skin 3611 / non-coupling 14; span range of the big-rotation nodes 92.5 - 117.0 m; median |n.rot| / |rot_tangential| of the nodes: 0.067 / 0.921
+   chord-fraction bins [0,.05,.15,.3,.45,.6,.85,.95,1]: [0, 0, 4, 0, 295, 1207, 1208, 911]
+   span bins [0,60,80,100,105,110,112,112.35,117.5] m: [0, 0, 703, 914, 939, 348, 79, 642]
+   WEB-END group (non-coupling, span 112.0 - 112.35 m): 14 nodes, max |rot| 33.38; all non-coupling nodes with dof > 0.5: 14; those within 112.0 - 112.35 m: 14
+   skin nodes at the TE / LE ends (fraction > 0.85 or < 0.05): 2119 of 3611 skin nodes; their max |rot| 2.46; component z share 1.00
+N40s_K: nodes with a dof > 0.5 rad: 9639 (of 182196); dofs 9662; max 6.21 rad
+   skin 9617 / non-coupling 22; span range of the big-rotation nodes 92.6 - 117.0 m; median |n.rot| / |rot_tangential| of the nodes: 0.066 / 0.773
+   chord-fraction bins [0,.05,.15,.3,.45,.6,.85,.95,1]: [0, 0, 6, 0, 618, 2024, 2737, 4254]
+   span bins [0,60,80,100,105,110,112,112.35,117.5] m: [0, 0, 1672, 3033, 2581, 535, 106, 1712]
+   WEB-END group (non-coupling, span 112.0 - 112.35 m): 22 nodes, max |rot| 6.21; all non-coupling nodes with dof > 0.5: 22; those within 112.0 - 112.35 m: 22
+   skin nodes at the TE / LE ends (fraction > 0.85 or < 0.05): 6991 of 9617 skin nodes; their max |rot| 1.73; component z share 1.00
+N40s_Keff: nodes with a dof > 0.5 rad: 12998 (of 182196); dofs 13052; max 40.14 rad
+   skin 12970 / non-coupling 28; span range of the big-rotation nodes 9.6 - 117.0 m; median |n.rot| / |rot_tangential| of the nodes: 0.076 / 0.967
+   chord-fraction bins [0,.05,.15,.3,.45,.6,.85,.95,1]: [0, 0, 13, 0, 1024, 4081, 3346, 4534]
+   span bins [0,60,80,100,105,110,112,112.35,117.5] m: [1, 0, 2739, 3593, 3193, 1192, 273, 2007]
+   WEB-END group (non-coupling, span 112.0 - 112.35 m): 27 nodes, max |rot| 40.14; all non-coupling nodes with dof > 0.5: 28; those within 112.0 - 112.35 m: 27
+   skin nodes at the TE / LE ends (fraction > 0.85 or < 0.05): 7880 of 12970 skin nodes; their max |rot| 2.55; component z share 0.99

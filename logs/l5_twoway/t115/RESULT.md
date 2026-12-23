@@ -1,3 +1,5 @@
+> **Pointer (2026-12-23):** the independent verification of this unit and its follow-ups (path-rule tests, the corrected 0.95 R wording, the strip-47 check, the large rotations) are in `RESULT_rev1.md`; this file is unchanged otherwise. Where it says "the shell field does not converge N20 -> N30 -> N40" (section 6) read `RESULT_rev1.md` section 2.
+
 # L5 T115 RESULT (2026-12-23): re-specified gates for the A_K of the K operator (G-sc-A, G-store-BE), the shell runs repeated with ||K|| measured, N40 prisms at all stations, a finer shell pair for 0.95 R
 
 **Specs covered: S5, S6, S12** (sizing only: no W / D row class, band, table, anchor, registry, default, store row, `src/`, `crates/`, AGENTS.md, skill or `odd/tasks/l5-two-way.md` touched; nothing committed or pushed; T113's gates and values not amended and still WITHHELD). Parts (0), (a), (b), (c) of the task, in that order.

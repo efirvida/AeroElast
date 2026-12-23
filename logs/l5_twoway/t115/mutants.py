@@ -14,6 +14,7 @@ TOOLS = REPO / "tools"
 READ, T112 = TOOLS / "l5tw_t113_read.py", TOOLS / "l5tw_t112.py"
 R115, D115 = TOOLS / "l5tw_t115_read.py", TOOLS / "l5tw_t115.py"
 T_R115, T_D115 = "tools/tests/test_l5tw_t115_read.py", "tools/tests/test_l5tw_t115.py"
+T_PR = "tools/tests/test_l5tw_t115_read_path_rule.py"
 T_READ = "tools/tests/test_l5tw_t113_read.py"
 T_DRV = "tools/tests/test_l5tw_t113.py"
 SEL_READ = "reproduces or k_eff_stored_load"
@@ -37,6 +38,13 @@ MUTANTS = {
     "T11_shell_driver_without_t115_preset": (D115, "a.preset_fn = check_preset", "pass", T_D115, ""),
     "T12_backward_error_with_all_dofs_norm": (T112, "kff = sp.csr_matrix(K)[free][:, free]", "kff = sp.csr_matrix(K)", "tools/tests/test_l5tw_t112.py", "backward"),
     "T13_arclength_factor_dropped": (T112, "(corr / n if arclength else corr)", "corr", "tools/tests/test_l5tw_t112.py", "torsion"),
+    # follow-up 1 of the independent verification: the path rule (tests/test_l5tw_t115_read_path_rule.py, no untracked field needed, the slow end-to-end test deselected)
+    "P1_path_rule_without_g_sc_a_of_both_meshes": (R115, 'mesh_ok and all(A.get(f"{m}_{op}", {}).get(k, {}).get("G-sc-A", {}).get("pass", False) for m in MESH_PAIR) and all(', "mesh_ok and all(", T_PR, "not cmd_read"),
+    "P2_path_rule_without_g_store_be_of_both_meshes": (R115, ' and all(be.get(f"{m}_{op}", False) for m in MESH_PAIR))', ")", T_PR, "not cmd_read"),
+    "P3_g_mesh_pair_uses_n20_run": (R115, 'MESH_PAIR = ("N20_t14", "N30_t14")', 'MESH_PAIR = ("N20_run", "N30_t14")', T_PR, "not cmd_read"),
+    "P4_fine_pair_path_without_g_conserve": (R115, 'mesh_ok and gates["G-conserve"]["pass"] and all(', "mesh_ok and all(", T_PR, "not cmd_read"),
+    "P5_gate_on_the_signed_change": (R115, "bool(total <= tol + 1e-12)", "bool(abs(delta) <= tol + 1e-12)", T_PR, "not cmd_read"),
+    "P6_fine_pair_path_without_g_store_be_of_the_pair_runs": (R115, ' and all(be.get(f"{p}_{op}", False) for p in PAIR))', ")", T_PR, "not cmd_read"),
 }
 sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()  # noqa: E731
 for name in sys.argv[1:]:
