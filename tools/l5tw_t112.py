@@ -75,10 +75,10 @@ def eta_of_frac(frac: float) -> float:
     return z_of_frac(frac) / L_BLADE
 
 
-def stations_for(eta_r: float) -> list[float]:
-    """The prism stations an integral up to ``eta_r`` uses: from eta 0.25 up to the first station at or beyond ``eta_r`` (A10)."""
+def stations_for(eta_r: float, etas: list[float] | None = None) -> list[float]:
+    """The prism stations an integral up to ``eta_r`` uses: from eta 0.25 up to the first station at or beyond ``eta_r`` (A10).  ``etas``: another station list (T113), default ``ETAS``."""
     out = []
-    for e in ETAS:
+    for e in ETAS if etas is None else etas:
         out.append(e)
         if e >= eta_r - 1e-12:
             break
@@ -252,22 +252,22 @@ def torsion_from_read_rad(read_rad: float, s_x: float, s_y: float, ux_p: float, 
     return float(np.sqrt(1.0 + s_x**2 + s_y**2) * read_rad + s_y * ux_p - s_x * uy_p)
 
 
-def a_k_at_radius(frac: float, ref_r, theta_deg, X, F, prisms: dict, axis: Axis, dz: float = 0.1, torque_frame: str = "tangent") -> dict:
+def a_k_at_radius(frac: float, ref_r, theta_deg, X, F, prisms: dict, axis: Axis, dz: float = 0.1, torque_frame: str = "tangent", etas: list[float] | None = None) -> dict:
     """A_K at the radius ``frac`` r/R (README section 5).  ``prisms``: eta -> ``{c_sc, h_sc, GJ}``; ``X``, ``F`` the blade-frame loaded nodes; ``theta_deg`` the ``box_strip_deg`` at ``ref_r``.
     ``torque_frame``: ``"tangent"`` (addendum 3 A19, the default) or ``"z"`` (the committed M_z-only quantity of RESULT.md, kept reproducible)."""
     if torque_frame not in TORQUE_FRAMES:
         raise ValueError(f"torque_frame {torque_frame!r} not in {TORQUE_FRAMES}")
     if torque_frame == "tangent" and axis.slope_xy is None:
         raise ValueError("the tangent torque needs the slope of the reference axis (Axis.slope_xy)")
-    etas = stations_for(eta_of_frac(frac))
+    st = stations_for(eta_of_frac(frac), etas)
     z0, zr = z_of_eta(ETA0), z_of_frac(frac)
     z = np.unique(np.append(np.arange(z0, zr, dz), zr))
     eta_z = z / L_BLADE
-    interp = lambda key: np.interp(eta_z, etas, [prisms[e][key] for e in etas])  # noqa: E731
+    interp = lambda key: np.interp(eta_z, st, [prisms[e][key] for e in st])  # noqa: E731
     c, h = interp("c_sc"), interp("h_sc")
-    gj = np.exp(np.interp(eta_z, etas, [math.log(prisms[e]["GJ"]) for e in etas]))
+    gj = np.exp(np.interp(eta_z, st, [math.log(prisms[e]["GJ"]) for e in st]))
     th0, thr = theta_at_z(ref_r, theta_deg, z0), theta_at_z(ref_r, theta_deg, zr)
-    out: dict = {"frac": frac, "stations": etas, "theta_0": th0, "theta_r": thr, "torque_frame": torque_frame}
+    out: dict = {"frac": frac, "stations": st, "theta_0": th0, "theta_r": thr, "torque_frame": torque_frame}
     for tag, hs in (("", h), ("_h_sc_zero", np.zeros_like(h))):
         sc = np.array([sc_point(axis.ref_xy(e), axis.twist_deg(e), ci, hi) for e, ci, hi in zip(eta_z, c, hs, strict=True)])
         slope = np.array([axis.slope_xy(e) for e in eta_z]) if torque_frame == "tangent" else None
@@ -435,15 +435,22 @@ def reconcile_segment(sh: dict, X, F, prisms: dict, axis: Axis, doc: dict, f1: f
 def edge_slopes(var_npz: Path, half_window_m: float = 3.0):
     """INFORMATION (addendum 3 A20): ``z -> (u_x', u_y')`` of the stored K-only aero field ``var_npz`` (T36 ``var_n<N>k.npz``: the coupling nodes' ``U``, rotor frame): the 0.5 m slab translations of the axis point
     (``l5tw_t5d_defs.ours_profiles``; BD flap = mesher y, BD edge = -mesher x) differentiated over +-``half_window_m``."""
+    mz = np.load(var_npz)
+    return edge_slopes_from_arrays(mz["X"], mz["U"], half_window_m)
+
+
+def edge_slopes_from_arrays(X, U, half_window_m: float = 3.0):
+    """``edge_slopes`` of the coupling nodes' coordinates ``X`` and translations ``U`` (rotor frame; the nodes with ``U = 0``, the clamped root, are left out as the file reader does).  T113 passes the coupling
+    nodes of its own stored field."""
     import l5_oneway_bd_parity as bp
     import l5tw_t5d_core as C5
     import l5tw_t5d_defs as D
     import twist_p1 as tp
 
-    mz = np.load(var_npz)
-    sup = np.linalg.norm(mz["U"], axis=1) > 0.0
-    Xb = C5.to_blade_frame_points(mz["X"][sup], CONE, (0.0, 0.0, -HUB))
-    Ub = C5.to_blade_frame_vectors(mz["U"][sup], CONE)
+    X, U = np.asarray(X, float), np.asarray(U, float)
+    sup = np.linalg.norm(U, axis=1) > 0.0
+    Xb = C5.to_blade_frame_points(X[sup], CONE, (0.0, 0.0, -HUB))
+    Ub = C5.to_blade_frame_vectors(U[sup], CONE)
     kp = tp.read_keypoints((bp.DECK_DIR / "IEA-15-240-RWT_BeamDyn.dat").read_text())[:, :3]
     pr = D.ours_profiles(Xb, Ub, kp)
     z, ux, uy = pr["z"], -pr["edge"], pr["flap"]
@@ -469,6 +476,21 @@ def check_preset() -> str:
 
 def sha256_of(path: Path) -> str:
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def relative_residual(K, free, u, f) -> float:
+    """``|K_ff u_f - f_f| / |f_f|`` on the free dofs: the stored solution against the system that was factored."""
+    import scipy.sparse as sp
+
+    free = np.asarray(free)
+    return float(np.linalg.norm(sp.csr_matrix(K)[free][:, free] @ u[free] - f[free]) / np.linalg.norm(f[free]))
+
+
+def field_arrays(Xc, sup, u, f, dpn: int) -> dict:
+    """What a stored displacement field keeps (T113): the nodes' coordinates ``X`` (n, 3; the coned mesh, rotor frame), the coupling mask ``sup``, the full displacement ``u`` (n, dpn: three translations and the
+    rotations) and the translational part ``F`` (n, 3) of the load the solve applied (aero field, plus the centrifugal load for K_eff)."""
+    n = len(Xc)
+    return {"X": np.asarray(Xc, float), "sup": np.asarray(sup, bool), "u": np.asarray(u, float).reshape(n, dpn), "F": np.asarray(f, float).reshape(n, dpn)[:, :3]}
 
 
 def cmd_prism_one(a) -> int:
@@ -508,7 +530,7 @@ def free_dofs_clamped_root(asm, mesh) -> np.ndarray:
 
 def cmd_shell(a) -> int:
     """The N``n`` shell under the stored production field of its own run: K only (aero load alone) or K_eff + centrifugal (the control), box_skin read through the T98 ``Context``."""
-    preset = check_preset()
+    preset = getattr(a, "preset_fn", check_preset)()  # T113 passes its own pre-set check; the default is T112's
     os.environ.setdefault("V2_BLADE_MESHER", "gmsh")
     os.environ["V2_BLADE_CHORD_DIVISIONS"] = str(a.n)
     sys.path.insert(0, str(REPO))
@@ -544,12 +566,20 @@ def cmd_shell(a) -> int:
     t_fact = time.time() - t0
     stamp("factorised" if not a.smoke else "smoke: factorisation skipped")
     u = solver.solve(f)
+    resid = None
+    fields = getattr(a, "fields", None)
+    if fields is not None:  # T113: the displacement field itself is stored, with the residual of the stored solution of the system that was factored
+        if not a.smoke:
+            resid = relative_residual(K, free, u, f)
+        Path(fields).parent.mkdir(parents=True, exist_ok=True)
+        np.savez_compressed(fields, **field_arrays(cx.Xc, cx.sup, u, f, cx.dpn))
     Ur = np.column_stack([u[d::cx.dpn] for d in range(3)])
     rec = cx.read(Ur, f, u, profile=True)
     doc = {"config": {"n": a.n, "op": a.op, "means": str(MEANS[a.n]), "means_sha256": sha256_of(MEANS[a.n]), "preset_sha256": preset, "node_count": int(len(cx.Xc)), "n_dof": int(cx.n_dof), "n_free": int(len(free)), "cone_deg": CONE,
                       "env": {k: v for k, v in sorted(os.environ.items()) if k.startswith(("V2_BLADE", "IEA15", "OMP_", "SLURM_JOB_ID"))}, "aeroelast": sys.modules["aeroelast"].__file__,
                       "box_fallback_strips": list(cx.box_fallback), "mesh_kind": a.kind, "n_nodes_moved_to_run_coordinates": None if cx.moved_nodes is None else int(cx.moved_nodes.sum()), "structure_ref_r_equals_participant": bool(np.allclose(cx.ref_r, ref_r_part, atol=1e-9)),
-                      "T112_tool_sha256": sha256_of(Path(__file__)), "smoke": bool(a.smoke)},
+                      "T112_tool_sha256": sha256_of(Path(__file__)), "smoke": bool(a.smoke),
+                      "fields_file": None if fields is None else str(fields), "fields_sha256": None if fields is None else sha256_of(Path(fields)), "residual_rel": resid},
            "ref_r": cx.ref_r.tolist(), "box_strip_deg": rec["box_strip_deg"], "ring_strip_deg": rec["ring_strip_deg"], "box": rec["box"], "slab": rec["slab"], "work_J": rec["work_J"],
            "load_resultant_rotor_frame_N": f64.sum(axis=0).tolist(), "timing": {"factored_s": t_fact, "elapsed_s": time.time() - t0}}
     a.out.parent.mkdir(parents=True, exist_ok=True)

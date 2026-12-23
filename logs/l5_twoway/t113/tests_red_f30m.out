@@ -1,0 +1,3 @@
+=========================== short test summary info ============================
+FAILED tools/tests/test_l5tw_t113.py::test_f30m_is_the_equal_spacing_partner_of_f20_at_eta_0p38_by_the_scanned_ring_counts
+======================= 1 failed, 12 deselected in 0.43s =======================

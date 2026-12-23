@@ -430,3 +430,74 @@ def test_tip_force_segment_net_and_the_reconciliation_with_the_production_segmen
     assert abs(rec["tangent"]["production_segment_A"] - rec["tangent"]["zL100"]["scaled_to_production"]) < 0.03
     assert abs(rec["z"]["production_segment_A"] - rec["z"]["zL100"]["scaled_to_production"]) > 0.1
     assert rec["tangent"]["production_segment_A"] == pytest.approx(0.147, abs=0.03)  # the verifier's value
+
+
+# ---------------------------------------------------------------------------------------------------------------- T113: what the unit needs of this tool (an explicit station list, the stored field, edge slopes from arrays)
+def test_stations_for_takes_an_explicit_station_list_and_the_default_is_unchanged():
+    st = [0.25, 0.30, 0.38, 0.42, 0.50, 0.60, 0.70]
+    assert T.stations_for(0.5864, etas=st) == pytest.approx([0.25, 0.30, 0.38, 0.42, 0.50, 0.60])
+    assert T.stations_for(0.5864) == T.stations_for(0.5864, etas=T.ETAS)
+
+
+def test_a_k_at_radius_uses_the_station_list_it_is_given():
+    """The planted case of ``test_a_k_at_radius_recovers_a_planted_coupling`` with a station list that has 0.38 and 0.42 (T113) and no 0.35 / 0.45: the same 0.3 deg is recovered and the stations are the list's."""
+    nodes_z = np.linspace(0.5, 116.5, 233)
+    X = np.column_stack([np.full_like(nodes_z, -0.3), np.zeros_like(nodes_z), nodes_z])
+    F = np.column_stack([np.zeros_like(nodes_z), np.full_like(nodes_z, 100.0), np.zeros_like(nodes_z)])
+    c_sc, h_sc, gj = -0.1, 0.0, 1.0e8
+    st = [0.25, 0.30, 0.38, 0.42, 0.50, 0.55, 0.60, 0.65, 0.70]
+    prisms = {e: {"c_sc": c_sc, "h_sc": h_sc, "GJ": gj} for e in st}
+    axis = T.Axis(ref_xy=lambda eta: np.zeros(2), twist_deg=lambda eta: 0.0, slope_xy=lambda eta: np.zeros(2))
+    ref_r = np.linspace(T.HUB, 120.97, 53)
+    z0, zr = T.z_of_eta(0.25), T.z_of_frac(0.6)
+    zf = np.linspace(0.2, 116.8, 6001)
+    Tz = T.ext_torque(X, F, zf, np.stack([np.zeros_like(zf) + 0.1, np.zeros_like(zf)], axis=1))
+    cum = np.concatenate([[0.0], np.cumsum(0.5 * (Tz[1:] + Tz[:-1]) * np.diff(zf))]) / gj
+    cum = np.degrees(cum - np.interp(z0, zf, cum))
+    theta = np.interp(ref_r - T.HUB, zf, cum + 0.3 * (zf - z0) / (zr - z0))
+    res = T.a_k_at_radius(0.6, ref_r, theta, X, F, prisms, axis, etas=st)
+    assert res["A_K"] == pytest.approx(0.3, abs=2e-3)
+    assert res["stations"] == pytest.approx([0.25, 0.30, 0.38, 0.42, 0.50, 0.55, 0.60])
+
+
+def test_field_arrays_keep_translations_rotations_loads_and_the_coupling_mask():
+    n, dpn = 5, 6
+    u, f = np.arange(n * dpn, dtype=float), np.zeros(n * dpn)
+    f[0::dpn] = np.arange(n)
+    f[3::dpn] = 99.0  # rotational slots are not forces of the aero / centrifugal field
+    Xc = np.arange(n * 3, dtype=float).reshape(n, 3)
+    sup = np.array([True, False, True, True, False])
+    out = T.field_arrays(Xc, sup, u, f, dpn)
+    assert out["u"].shape == (n, dpn) and np.array_equal(out["u"], u.reshape(n, dpn))
+    assert out["F"].shape == (n, 3) and np.array_equal(out["F"][:, 0], np.arange(n)) and not np.any(out["F"][:, 1:])
+    assert np.array_equal(out["X"], Xc) and out["sup"].dtype == bool and np.array_equal(out["sup"], sup)
+
+
+DECK_DIR = REPO / "tests/IEA15MW/validation papers/github-IEA-15-240-RWT/OpenFAST/IEA-15-240-RWT"
+
+
+@pytest.mark.skipif(not ((REPO / "logs/l5_twoway/t36/var_n20k.npz").exists() and DECK_DIR.exists()), reason="stored T36 field or the deck not present")
+def test_edge_slopes_from_arrays_equal_the_file_reader_of_t36():
+    import os
+
+    os.environ.setdefault("IEA15_DECK_DIR", str(DECK_DIR))  # the tools read the BeamDyn keypoints of the deck (the sbatch scripts set the same variable)
+    path = REPO / "logs/l5_twoway/t36/var_n20k.npz"
+    mz = np.load(path)
+    a, b = T.edge_slopes(path), T.edge_slopes_from_arrays(mz["X"], mz["U"])
+    for zq in (29.25, 66.6, 90.0):
+        assert a(zq) == pytest.approx(b(zq), abs=1e-15)
+
+
+def test_relative_residual_of_the_stored_solution_is_zero_for_the_exact_solve_and_not_for_a_perturbed_one():
+    import scipy.sparse as sp
+
+    rng = np.random.default_rng(3)
+    A = sp.csr_matrix(rng.normal(size=(12, 12)) + 12.0 * np.eye(12))
+    free = np.array([1, 2, 4, 5, 7, 8, 10, 11])
+    f = rng.normal(size=12)
+    u = np.zeros(12)
+    u[free] = np.linalg.solve(A[free][:, free].toarray(), f[free])
+    assert T.relative_residual(A, free, u, f) < 1e-12
+    u2 = u.copy()
+    u2[free[0]] += 1e-3
+    assert T.relative_residual(A, free, u2, f) > 1e-5

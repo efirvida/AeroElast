@@ -1,0 +1,10 @@
+E   AttributeError: module 'l5tw_t112' has no attribute 'edge_slopes_from_arrays'
+=========================== short test summary info ============================
+FAILED tools/tests/test_l5tw_t112.py::test_stations_for_takes_an_explicit_station_list_and_the_default_is_unchanged
+FAILED tools/tests/test_l5tw_t112.py::test_a_k_at_radius_uses_the_station_list_it_is_given
+FAILED tools/tests/test_l5tw_t112.py::test_field_arrays_keep_translations_rotations_loads_and_the_coupling_mask
+FAILED tools/tests/test_l5tw_t112.py::test_edge_slopes_from_arrays_equal_the_file_reader_of_t36
+========================= 4 failed, 36 passed in 6.51s =========================
+=========================== short test summary info ============================
+FAILED tools/tests/test_l5tw_t112.py::test_relative_residual_of_the_stored_solution_is_zero_for_the_exact_solve_and_not_for_a_perturbed_one
+======================= 1 failed, 40 deselected in 1.01s =======================
