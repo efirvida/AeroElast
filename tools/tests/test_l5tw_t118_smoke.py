@@ -50,6 +50,21 @@ def runs(tmp_path):
     return a, b
 
 
+def test_s4_prime_rows_are_information_the_recorder_must_exist_and_observe(tmp_path):
+    """Addendum 1 (user decision 2026-12-23): S4' = the recorder exists, start-up rows are information; the read-window rule governs reading."""
+    b = make_run(tmp_path / "b", root_rows=30)
+    g = M.evaluate(make_run(tmp_path / "a1", root_rows=22, tau_g_scale=0.99452, tip_y_shift=0.26), b)
+    s = g["gates"]["S4prime_root_recorder"]
+    assert s["pass"] and s["rows_A"] == 22 and s["rows_B"] == 30 and "S4_root_failures" not in g["gates"] and g["pass"]
+    # a run with no recorder file is NOT observable, never zero: S4' fails
+    assert not M.evaluate(make_run(tmp_path / "a2", root_file=False), b)["gates"]["S4prime_root_recorder"]["pass"]
+    # rows that say 'not observable' are not a pass either
+    a = make_run(tmp_path / "a3", root_rows=1)
+    f = a / "bem_fsi_results" / "bem_root_failures.csv"
+    f.write_text(f.read_text().replace(",50\n", ",not observable\n"))
+    assert not M.evaluate(a, b)["gates"]["S4prime_root_recorder"]["pass"]
+
+
 def test_everything_passes_on_the_predicted_pair(runs):
     r = M.evaluate(*runs)
     assert r["pass"] is True and all(g["pass"] for g in r["gates"].values()), r
@@ -77,11 +92,11 @@ def test_rpm_and_tsr_must_be_the_requested_ones(tmp_path):
 
 def test_root_failures_header_only_is_none_a_row_is_a_failure_and_no_file_is_unknown_not_zero(tmp_path):
     b = make_run(tmp_path / "b")
-    g = M.evaluate(make_run(tmp_path / "a0"), b)["gates"]["S4_root_failures"]
+    g = M.evaluate(make_run(tmp_path / "a0"), b)["literal_S4_superseded"]
     assert g["status"] == "recorded, none" and g["pass"]
-    g = M.evaluate(make_run(tmp_path / "a1", root_rows=2), b)["gates"]["S4_root_failures"]
+    g = M.evaluate(make_run(tmp_path / "a1", root_rows=2), b)["literal_S4_superseded"]
     assert g["status"] == "recorded, failures" and not g["pass"] and g["rows"] == 2
-    g = M.evaluate(make_run(tmp_path / "a2", root_file=False), b)["gates"]["S4_root_failures"]
+    g = M.evaluate(make_run(tmp_path / "a2", root_file=False), b)["literal_S4_superseded"]
     assert g["status"] == "not observable (no file)" and not g["pass"]
 
 
@@ -135,5 +150,5 @@ def test_s4_rows_that_say_not_observable_are_not_a_pass(tmp_path):
     a = make_run(tmp_path / "a", root_rows=1)
     f = a / "bem_fsi_results" / "bem_root_failures.csv"
     f.write_text(f.read_text().replace(",50\n", ",not observable\n"))
-    g = M.evaluate(a, b)["gates"]["S4_root_failures"]
+    g = M.evaluate(a, b)["literal_S4_superseded"]
     assert g["status"] == "not observable (rows)" and not g["pass"]

@@ -4,7 +4,9 @@
 11797657  sequana_cpu_dev   8 tasks  l5t118_smk_b   smoke B, control (T32 vector), 0.4 s            COMPLETED 0:0  00:09:27
 11797665  sequana_cpu_dev   4 tasks  l5t118_rig20   rigid twin of t118_n20                           COMPLETED 0:0  00:05:07
 11797671  sequana_cpu_dev   4 tasks  l5t118_rig30   rigid twin of t118_n30                           COMPLETED 0:0  00:08:18
--         sequana_cpu_bigmem --nodes=1 --ntasks=8  t118_n20 coupled N20, 60 s    NOT SUBMITTED: smoke gate S4 fails as written (ADDENDUM1_PROPOSED.md); PREPARED
--         sequana_cpu        --nodes=1 --ntasks=8  t118_n30 coupled N30, 60 s    NOT SUBMITTED: same reason; PREPARED
+11797715  sequana_cpu_bigmem 1 node, 8 tasks, --time=12:00:00  l5t118_n20  coupled N20, 60 s   RUNNING since 2026-12-23T17:43:44 (solver start 17:44:42); limit ends 2026-12-24T05:43:44; expected end ~23:00-23:15 (5:15-5:29 h); run dir $SCRATCH/l5_twoway/t118/n20-11797715
+11797716  sequana_cpu        1 node, 8 tasks, --time=14:00:00  l5t118_n30  coupled N30, 60 s   RUNNING since 2026-12-23T17:43:44 (solver start 17:43:53); limit ends 2026-12-24T07:43:44; expected end ~00:45-03:45 (7-10 h; N30 7:04 h in run 11791945); run dir $SCRATCH/l5_twoway/t118/n30-11797716
 # Association limits seen (sacctmgr): sequana_cpu_dev MaxSubmit 1 / MaxJobs 1 (the earlier AssocMaxSubmitJobLimit was this: one dev job at a time); sequana_cpu and sequana_cpu_bigmem MaxSubmit 24 / MaxJobs 4.
 # Running jobs of the user at the end: sequana_cpu 0, sequana_cpu_bigmem 0 (a tie; 3 pending jobs of other units in sequana_cpu): the proposed split is N20 -> sequana_cpu_bigmem, N30 -> sequana_cpu.
+# 2026-12-23 17:43: addendum 1 adopted (user: 'Adoptar el addendum y enviar'), sha256 cb860fb6bf18357fbd9118e8f37f686141769d6d4e48206a7ab5e76ae551bebd at 2026-12-23T17:43:10-03:00 (step_b/addendum1_sha256.txt, addendum1_time.txt); both coupled jobs submitted at the first attempt (no AssocMaxSubmitJobLimit), both passed the job proofs (T118 PROOF OK, case diff, preset hash).
+# Jobs run: snapshot src of HEAD 205ed275 (= HEAD e580b156's src: git diff empty), .so md5 8d1ae33a..., case files byte-identical to the committed cases at e580b156 and to the snapshot (snapshot_sha256.txt); the sbatch is the committed blob (sha256 cca0f8d5...).

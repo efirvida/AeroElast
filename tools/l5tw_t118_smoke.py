@@ -3,7 +3,7 @@
     scripts/aeroenv.sh python -I tools/l5tw_t118_smoke.py --a $SCRATCH/l5_twoway/t118/smoke-n20-<jobA> --b $SCRATCH/l5_twoway/t118/smoke-n20_smoke_ctl-<jobB> --out logs/l5_twoway/trigaux/step_b/smoke_gates.json
 
 A = the tilted-gravity case, B = the control (T32's untilted vector).  Gates (numbers fixed in the frozen pre-set, not here): S2 the gravity torque of A over B is the in-plane factor cos 6 deg (median in [0.99, 1.0]),
-S3 rpm 6.45 and the TSR column of the wind 9 m/s, S4 CCBlade root failures (header only = none; no file = not observable, never zero), S5 the sign differential (A minus B tip flap at the last window is
+S3 rpm 6.45 and the TSR column of the wind 9 m/s, S4' the CCBlade root-failure recorder exists and observes (addendum 1; the literal S4 "header only" is reported as superseded information; no file = not observable, never zero), S5 the sign differential (A minus B tip flap at the last window is
 positive; predicted +0.05 .. +0.45 m; <= 0 refutes the sign; below 0.02 or above 1.0 m is unexplained and blocks), S6 finite values.  S1 (exit codes, proof, case diff) is the job's own log.
 Exit codes: 0 all gates pass; 6 a gate failed.
 """
@@ -74,6 +74,21 @@ def root_failure_gate(*runs: Path) -> dict:
     return {"pass": rows == 0, "status": "recorded, none" if rows == 0 else "recorded, failures", "rows": rows}
 
 
+def root_recorder_gate(a: Path, b: Path) -> dict:
+    """S4' (addendum 1, user decision 2026-12-23): the recorder exists and observes (no missing file, no ``not observable`` rows); the start-up rows are INFORMATION.  The criterion that governs reading is
+    the read-window rule (a converged failure inside the read window), evaluated on the coupled runs by ``tools/l5tw_t118_read.py gates``."""
+    lit = root_failure_gate(a, b)
+    ok = lit["status"] in ("recorded, none", "recorded, failures")
+    info = {}
+    for tag, run in (("A", a), ("B", b)):
+        p = Path(run) / "bem_fsi_results" / "bem_root_failures.csv"
+        lines = [ln.split(",") for ln in p.read_text().splitlines()[1:] if ln.strip()] if p.exists() else []
+        info[f"rows_{tag}"] = len(lines)
+        info[f"converged_rows_{tag}"] = sum(1 for c in lines if len(c) > 3 and c[3].strip() == "1")
+        info[f"windows_{tag}"] = len({c[1] for c in lines if len(c) > 1})
+    return {"pass": bool(ok), "status": lit["status"], **info}
+
+
 def sign_gate(bem_a: dict, bem_b: dict) -> dict:
     ta, tb = np.asarray(bem_a["Time [s]"], float), np.asarray(bem_b["Time [s]"], float)
     if not math.isclose(float(ta[-1]), float(tb[-1]), abs_tol=1e-9):
@@ -99,11 +114,12 @@ def evaluate(a: Path, b: Path) -> dict:
     gates = {
         "S2_gravity_torque": gravity_torque_gate(pa, pb),
         "S3_rpm_wind": {"pass": bool(s3a["pass"] and s3b["pass"]), "A": s3a, "B": s3b},
-        "S4_root_failures": root_failure_gate(a, b),
+        "S4prime_root_recorder": root_recorder_gate(a, b),
         "S5_sign_differential": sign_gate(ba, bb),
         "S6_finite": finite_gate(pa, pb, ba, bb),
     }
-    return {"a": str(a), "b": str(b), "gates": gates, "pass": all(g["pass"] for g in gates.values())}
+    # the literal S4 of the frozen pre-set ("header only"), kept as information: superseded by S4' (addendum 1)
+    return {"a": str(a), "b": str(b), "gates": gates, "literal_S4_superseded": root_failure_gate(a, b), "pass": all(g["pass"] for g in gates.values())}
 
 
 def main(argv=None) -> int:

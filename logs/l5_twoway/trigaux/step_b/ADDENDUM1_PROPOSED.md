@@ -1,4 +1,10 @@
-# T118 Step B pre-set, addendum 1: PROPOSED, NOT IN FORCE (written 2026-12-23 at about 17:25 -03:00, after the smoke; needs the parent's / user's decision before anything is submitted)
+# ADOPTED (2026-12-23, see the hash line in `addendum1_sha256.txt` / `addendum1_time.txt`): the S4' of section 3 is in force; everything below this block is the text as proposed
+
+**User decision (verbatim, 2026-12-23):** to "La compuerta S4 de la prueba corta (cero fallas de raíz de CCBlade en el arranque) falla como está escrita. ¿Cómo seguimos con las corridas N20 y N30?" the user chose **"Adoptar el addendum y enviar (Recomendado)"** (option text: "S4 pasa a ser: el registro existe, las fallas de arranque son información y rige la regla de la ventana de lectura; queda con hash y fecha").
+
+**This addendum is NOT BLIND:** it was written, and S4' chosen, AFTER the smoke values of S4 (211 / 226 root-failure rows) were seen, and after the stored rated runs' counts were looked up. It replaces only the criterion of S4 of `STEP_B_PRESET.md` section 9. The frozen `STEP_B_PRESET.md` is NOT edited (its sha256 still 39b8a3bd...); no other gate, band, reference, case, prediction or rule moves. The re-evaluation of the smoke against S4' is `smoke_gates_s4prime.json` / `.out` (tool `tools/l5tw_t118_smoke.py`: S4' passes with the recorder present in both runs; the literal S4 is kept in the product as `literal_S4_superseded`, FAIL).
+
+# T118 Step B pre-set, addendum 1 (as proposed; originally headed: PROPOSED, NOT IN FORCE) (written 2026-12-23 at about 17:25 -03:00, after the smoke; needs the parent's / user's decision before anything is submitted)
 
 `STEP_B_PRESET.md` (sha256 `39b8a3bd12a8c494d5c2afa2cd2cf638de33825929f73bf99f2e52a1f05b3862`, frozen 2026-12-23T17:01:24-03:00) is NOT edited and its section 9 says that a failed smoke gate blocks the coupled submissions. The smoke ran (jobs 11797636 = A tilted, 11797657 = B control, `sequana_cpu_dev`, both COMPLETED 0:0, 0.4 s) and **one gate fails as written: S4**. Nothing was submitted. This file states the failure, the evidence that the gate was over-strict, and a replacement that is NOT adopted by the worker: adopting a changed gate after seeing its value is exactly what the pre-set forbids, so the decision is not the worker's.
 
