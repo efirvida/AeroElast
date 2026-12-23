@@ -1,0 +1,8 @@
+configfile: pyproject.toml
+plugins: anyio-4.13.0
+collected 25 items
+
+tools/tests/test_l5tw_t112_c0.py ...                                     [ 12%]
+tools/tests/test_l5tw_t112.py ......................                     [100%]
+
+============================== 25 passed in 2.41s ==============================

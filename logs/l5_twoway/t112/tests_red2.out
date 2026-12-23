@@ -1,0 +1,6 @@
+           ^^^^^^^^^^^^^^^^
+E   AttributeError: module 'l5tw_t112' has no attribute 'to_shell_order'
+=========================== short test summary info ============================
+FAILED tools/tests/test_l5tw_t112.py::test_to_shell_order_recovers_a_permutation_with_small_web_offsets
+FAILED tools/tests/test_l5tw_t112.py::test_to_shell_order_keeps_an_identity_order_and_refuses_what_is_not_a_bijection
+========================= 2 failed, 22 passed in 2.88s =========================

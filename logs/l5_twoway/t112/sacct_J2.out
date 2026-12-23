@@ -1,0 +1,3 @@
+JobID           JobName  Partition      State ExitCode    Elapsed      NCPUS 
+------------ ---------- ---------- ---------- -------- ---------- ---------- 
+11797083     t112_shell sequana_c+  COMPLETED      0:0   00:08:57         23 

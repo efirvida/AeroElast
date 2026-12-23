@@ -1,0 +1,5 @@
+E     Index | Obtained | Expected      
+E     10    | 0.75     | 0.76 ± 7.6e-07
+=========================== short test summary info ============================
+FAILED tools/tests/test_l5tw_t112.py::test_the_prism_stations_are_the_preset_list_with_the_amended_station
+========================= 1 failed, 21 passed in 2.75s =========================

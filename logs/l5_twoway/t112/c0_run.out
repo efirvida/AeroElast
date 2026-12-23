@@ -1,0 +1,18 @@
+d=0.01: 16 stations, failed ['0.95']; net (full, const) at 0.6 / 0.8 / 0.95 R +0.5438 / +0.8667 / +0.9183
+d=0.02: 15 stations, failed ['0.9483', '0.95']; net (full, const) at 0.6 / 0.8 / 0.95 R +0.5819 / +0.8996 / +0.9477
+eta 0.2500 c_sc -0.1754 h_sc -0.0588 tau_h -0.00196 (axial -0.02223 flows +0.02027) tau_c +0.00006
+eta 0.3000 c_sc -0.1366 h_sc -0.0588 tau_h -0.00879 (axial -0.01347 flows +0.00468) tau_c +0.00018
+eta 0.3500 c_sc -0.1035 h_sc -0.0518 tau_h -0.00256 (axial -0.01005 flows +0.00749) tau_c +0.00060
+eta 0.4000 c_sc -0.1081 h_sc -0.0414 tau_h -0.00343 (axial -0.01004 flows +0.00661) tau_c +0.00046
+eta 0.4500 c_sc -0.0936 h_sc -0.0357 tau_h -0.00356 (axial -0.00898 flows +0.00541) tau_c +0.00029
+eta 0.5000 c_sc -0.1058 h_sc -0.0359 tau_h -0.00373 (axial -0.00736 flows +0.00363) tau_c -0.00017
+eta 0.5500 c_sc -0.1022 h_sc -0.0373 tau_h -0.00395 (axial -0.00457 flows +0.00062) tau_c -0.00037
+eta 0.6000 c_sc -0.1233 h_sc -0.0409 tau_h -0.00280 (axial -0.00302 flows +0.00022) tau_c -0.00035
+eta 0.6500 c_sc -0.1676 h_sc -0.0406 tau_h -0.00369 (axial -0.00264 flows -0.00105) tau_c -0.00108
+eta 0.7000 c_sc -0.2022 h_sc -0.0439 tau_h -0.00440 (axial -0.00265 flows -0.00175) tau_c -0.00068
+eta 0.7500 c_sc -0.2214 h_sc -0.0467 tau_h -0.00261 (axial +0.00010 flows -0.00271) tau_c -0.00017
+eta 0.7932 c_sc -0.2736 h_sc -0.0397 tau_h -0.00216 (axial +0.00101 flows -0.00317) tau_c -0.00023
+eta 0.8000 c_sc -0.2730 h_sc -0.0388 tau_h -0.00221 (axial +0.00100 flows -0.00321) tau_c +0.00012
+eta 0.8500 c_sc -0.2128 h_sc -0.0354 tau_h -0.00108 (axial +0.00156 flows -0.00264) tau_c +0.00042
+eta 0.9000 c_sc -0.1553 h_sc -0.0319 tau_h -0.00056 (axial +0.00220 flows -0.00276) tau_c +0.00071
+eta 0.9483 c_sc -0.2110 h_sc -0.0289 tau_h -0.00163 (axial +0.00081 flows -0.00245) tau_c +0.00114

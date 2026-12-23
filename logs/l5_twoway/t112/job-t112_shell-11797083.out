@@ -1,0 +1,53 @@
+slurmstepd: error: Unable to create TMPDIR [/tmp/gpVHQveS/gaHjAeWA]: No such file or directory
+slurmstepd: error: Setting TMPDIR to /tmp
+README.md: OK
+README_addendum1.md: OK
+README_addendum2.md: OK
+job 11797083 T112 shell [20:K:4:run 20:Keff:4:run 20:K:4:t14 30:K:8:t14] start 2026-12-23T09:41:20-03:00; tree 8fc74716; tool sha bd7fe652bb8729be; means N20 68a9ba7e51dddeb5 N30 afed9e60e9f357f7
+[N20 K run] env: V2_BLADE_MESHER=gmsh V2_BLADE_CHORD_DIVISIONS=20 IEA15_DECK_DIR=/scratch/leahk/eduardo.donestevez/fem-shell/tests/IEA15MW/validation papers/github-IEA-15-240-RWT/OpenFAST/IEA-15-240-RWT 
+[N20 Keff run] env: V2_BLADE_MESHER=gmsh V2_BLADE_CHORD_DIVISIONS=20 IEA15_DECK_DIR=/scratch/leahk/eduardo.donestevez/fem-shell/tests/IEA15MW/validation papers/github-IEA-15-240-RWT/OpenFAST/IEA-15-240-RWT 
+[N20 K t14] env: V2_BLADE_MESHER=gmsh V2_BLADE_CHORD_DIVISIONS=20 IEA15_DECK_DIR=/scratch/leahk/eduardo.donestevez/fem-shell/tests/IEA15MW/validation papers/github-IEA-15-240-RWT/OpenFAST/IEA-15-240-RWT 
+[N30 K t14] env: V2_BLADE_MESHER=gmsh V2_BLADE_CHORD_DIVISIONS=30 IEA15_DECK_DIR=/scratch/leahk/eduardo.donestevez/fem-shell/tests/IEA15MW/validation papers/github-IEA-15-240-RWT/OpenFAST/IEA-15-240-RWT 
+[prism N14 e076] {"describe": "GmshBladeMesh yaml=prism_eta076.yaml sizing=chord-scaled chord_divisions=14 span_aspect=1 min_band_elements=2 min_band_fraction=1 skin_reference=mid eta_bounds=(0.0, 1.0) tip_cap=False", "n_nodes_raw": 5092, "n_elements": 5320, "seconds_mesher": 34.725444316864014}
+[prism N14 e076] {"G-y": {"outline_max_diff_m": 0.0008011469662456694, "skin_cell_thickness_max_diff": 0.0, "web_cell_thickness_max_diff": 0.0, "nd_arc_max_diff": 0.0, "n_points": [19, 19]}, "G-ax": {"c_min": -0.9070425291581367, "c_max": 2.0436188710158847, "c_min_expected": -0.9073049334403503, "c_max_expected": 2.0436188710158842, "twist_deg": -1.3954127593832935, "chord": 2.9509238044562345, "offset": 0.9073049334403503, "ref_xy": [-0.0, -1.6135093412200145], "c_hat": [-0.9997034426772387, -0.024352139521550995, 0.0], "h_hat": [-0.024352139521550995, 0.9997034426772387, 0.0]}}
+[prism N14 e076] [     1s] mesh P: 5092 nodes 5320 elements; variant free
+[prism N14 e076] [     6s] c_sc -0.2300 (mid -0.2323) h_sc +0.0317 GJ 4.0199e+07; solid c +nan
+[prism N14 e076] prism N14 eta 0.76: c_sc -0.23000 h_sc +0.03171 GJ 4.01988e+07 G-T True (68 s)
+[prism N14 e076] rc 0
+[prism N20 e076] {"describe": "GmshBladeMesh yaml=prism_eta076.yaml sizing=chord-scaled chord_divisions=20 span_aspect=1 min_band_elements=2 min_band_fraction=1 skin_reference=mid eta_bounds=(0.0, 1.0) tip_cap=False", "n_nodes_raw": 10123, "n_elements": 10450, "seconds_mesher": 44.57573342323303}
+[prism N20 e076] {"G-y": {"outline_max_diff_m": 0.0008011469662456694, "skin_cell_thickness_max_diff": 0.0, "web_cell_thickness_max_diff": 0.0, "nd_arc_max_diff": 0.0, "n_points": [19, 19]}, "G-ax": {"c_min": -0.9070425291581367, "c_max": 2.0436188710158847, "c_min_expected": -0.9073049334403503, "c_max_expected": 2.0436188710158842, "twist_deg": -1.3954127593832935, "chord": 2.9509238044562345, "offset": 0.9073049334403503, "ref_xy": [-0.0, -1.6135093412200145], "c_hat": [-0.9997034426772387, -0.024352139521550995, 0.0], "h_hat": [-0.024352139521550995, 0.9997034426772387, 0.0]}}
+[prism N20 e076] [     2s] mesh P: 10123 nodes 10450 elements; variant free
+[prism N20 e076] [     8s] c_sc -0.2317 (mid -0.2336) h_sc +0.0319 GJ 4.0561e+07; solid c +nan
+[prism N20 e076] prism N20 eta 0.76: c_sc -0.23165 h_sc +0.03188 GJ 4.05612e+07 G-T True (81 s)
+[prism N20 e076] rc 0
+[prism N30 e076] {"describe": "GmshBladeMesh yaml=prism_eta076.yaml sizing=chord-scaled chord_divisions=30 span_aspect=1 min_band_elements=2 min_band_fraction=1 skin_reference=mid eta_bounds=(0.0, 1.0) tip_cap=False", "n_nodes_raw": 22200, "n_elements": 22715, "seconds_mesher": 66.64050436019897}
+[prism N30 e076] {"G-y": {"outline_max_diff_m": 0.0008011469662456694, "skin_cell_thickness_max_diff": 0.0, "web_cell_thickness_max_diff": 0.0, "nd_arc_max_diff": 0.0, "n_points": [19, 19]}, "G-ax": {"c_min": -0.9070425291581367, "c_max": 2.0436188710158847, "c_min_expected": -0.9073049334403503, "c_max_expected": 2.0436188710158842, "twist_deg": -1.3954127593832935, "chord": 2.9509238044562345, "offset": 0.9073049334403503, "ref_xy": [-0.0, -1.6135093412200145], "c_hat": [-0.9997034426772387, -0.024352139521550995, 0.0], "h_hat": [-0.024352139521550995, 0.9997034426772387, 0.0]}}
+[prism N30 e076] [     3s] mesh P: 22200 nodes 22715 elements; variant free
+[prism N30 e076] [    20s] c_sc -0.2322 (mid -0.2343) h_sc +0.0324 GJ 4.0760e+07; solid c +nan
+[prism N30 e076] prism N30 eta 0.76: c_sc -0.23218 h_sc +0.03241 GJ 4.07599e+07 G-T True (114 s)
+[prism N30 e076] rc 0
+[N20 K run] WARNING:aeroelast.solvers.bem.fsi_participant:BEM twist estimator box_skin: strips [0, 1, 2, 3, 37, 48, 49, 50, 51, 52] have no junction window within 1.0 m (or fewer than three box nodes) and read the ring (production) estimator
+[N20 K run] [   220s] N20: 38485 nodes, 230910 dofs, 53 strips; structure ref_r == participant ref_r: True
+[N20 K run] [   221s] operator K assembled, 230526 free dofs
+[N20 K run] [   237s] factorised
+[N20 K run] [   239s] saved logs/l5_twoway/t112/shell_N20_K.json; box 0.6R -0.49330 deg, slab 0.6R -0.43773 deg
+[N20 K run] rc 0
+[N20 K t14] WARNING:aeroelast.solvers.bem.fsi_participant:BEM twist estimator box_skin: strips [0, 1, 2, 3, 37, 48, 49, 50, 51, 52] have no junction window within 1.0 m (or fewer than three box nodes) and read the ring (production) estimator
+[N20 K t14] [   220s] N20: 38485 nodes, 230910 dofs, 53 strips; structure ref_r == participant ref_r: True
+[N20 K t14] [   222s] operator K assembled, 230526 free dofs
+[N20 K t14] [   238s] factorised
+[N20 K t14] [   240s] saved logs/l5_twoway/t112/shell_N20_K_t14.json; box 0.6R -0.49075 deg, slab 0.6R -0.43562 deg
+[N20 K t14] rc 0
+[N20 Keff run] WARNING:aeroelast.solvers.bem.fsi_participant:BEM twist estimator box_skin: strips [0, 1, 2, 3, 37, 48, 49, 50, 51, 52] have no junction window within 1.0 m (or fewer than three box nodes) and read the ring (production) estimator
+[N20 Keff run] [   221s] N20: 38485 nodes, 230910 dofs, 53 strips; structure ref_r == participant ref_r: True
+[N20 Keff run] [   279s] operator Keff assembled, 230526 free dofs
+[N20 Keff run] [   294s] factorised
+[N20 Keff run] [   296s] saved logs/l5_twoway/t112/shell_N20_Keff.json; box 0.6R -0.48814 deg, slab 0.6R -0.43340 deg
+[N20 Keff run] rc 0
+[N30 K t14] WARNING:aeroelast.solvers.bem.fsi_participant:BEM twist estimator box_skin: strips [0, 1, 2, 3, 48, 49, 50, 51, 52] have no junction window within 1.0 m (or fewer than three box nodes) and read the ring (production) estimator
+[N30 K t14] [   457s] N30: 83953 nodes, 503718 dofs, 53 strips; structure ref_r == participant ref_r: True
+[N30 K t14] [   460s] operator K assembled, 503142 free dofs
+[N30 K t14] [   507s] factorised
+[N30 K t14] [   509s] saved logs/l5_twoway/t112/shell_N30_K_t14.json; box 0.6R -0.49010 deg, slab 0.6R -0.44026 deg
+[N30 K t14] rc 0
+end 2026-12-23T09:50:16-03:00

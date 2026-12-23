@@ -1,0 +1,4 @@
+=========================== short test summary info ============================
+FAILED tools/tests/test_l5tw_t112.py::test_profile_error_of_a_constant_difference_is_the_constant_offset_error
+FAILED tools/tests/test_l5tw_t112.py::test_profile_error_of_one_station_outlier_is_a_triangle
+========================= 2 failed, 22 passed in 2.55s =========================
