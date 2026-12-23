@@ -1,0 +1,156 @@
+{
+ "G0": {
+  "K/108": {
+   "K_G_residual": 3.35441685111978e-08,
+   "loaded_ring_rigid_rel": 0.0,
+   "nodes": 38485,
+   "z_ring": 108.01349419030036,
+   "n_groups": 661,
+   "n_dropped": 1,
+   "dry": false,
+   "env": {
+    "V2_BLADE_MESHER": "gmsh",
+    "V2_BLADE_CHORD_DIVISIONS": "20",
+    "IEA15_DECK_DIR": "/scratch/leahk/eduardo.donestevez/fem-shell/tests/IEA15MW/validation papers/github-IEA-15-240-RWT/OpenFAST/IEA-15-240-RWT"
+   },
+   "elapsed_s": 375.3759832382202,
+   "pass": true
+  },
+  "K/113": {
+   "K_G_residual": 3.35441685111978e-08,
+   "loaded_ring_rigid_rel": 0.0,
+   "nodes": 38485,
+   "z_ring": 113.00417453783622,
+   "n_groups": 661,
+   "n_dropped": 1,
+   "dry": false,
+   "env": {
+    "V2_BLADE_MESHER": "gmsh",
+    "V2_BLADE_CHORD_DIVISIONS": "20",
+    "IEA15_DECK_DIR": "/scratch/leahk/eduardo.donestevez/fem-shell/tests/IEA15MW/validation papers/github-IEA-15-240-RWT/OpenFAST/IEA-15-240-RWT"
+   },
+   "elapsed_s": 375.22028160095215,
+   "pass": true
+  },
+  "Keff/108": {
+   "K_G_residual": 3.35441685111978e-08,
+   "loaded_ring_rigid_rel": 0.0,
+   "nodes": 38485,
+   "z_ring": 108.01349419030036,
+   "n_groups": 661,
+   "n_dropped": 1,
+   "dry": false,
+   "env": {
+    "V2_BLADE_MESHER": "gmsh",
+    "V2_BLADE_CHORD_DIVISIONS": "20",
+    "IEA15_DECK_DIR": "/scratch/leahk/eduardo.donestevez/fem-shell/tests/IEA15MW/validation papers/github-IEA-15-240-RWT/OpenFAST/IEA-15-240-RWT"
+   },
+   "elapsed_s": 375.4979622364044,
+   "pass": true
+  },
+  "Keff/113": {
+   "K_G_residual": 3.35441685111978e-08,
+   "loaded_ring_rigid_rel": 0.0,
+   "nodes": 38485,
+   "z_ring": 113.00417453783622,
+   "n_groups": 661,
+   "n_dropped": 1,
+   "dry": false,
+   "env": {
+    "V2_BLADE_MESHER": "gmsh",
+    "V2_BLADE_CHORD_DIVISIONS": "20",
+    "IEA15_DECK_DIR": "/scratch/leahk/eduardo.donestevez/fem-shell/tests/IEA15MW/validation papers/github-IEA-15-240-RWT/OpenFAST/IEA-15-240-RWT"
+   },
+   "elapsed_s": 375.1941828727722,
+   "pass": true
+  }
+ },
+ "CR1": {
+  "K/108": {
+   "max_abs_diff_deg": 0.0,
+   "limit": 1e-06,
+   "pass": true
+  },
+  "K/113": {
+   "max_abs_diff_deg": 0.0,
+   "limit": 1e-06,
+   "pass": true
+  },
+  "Keff/108": {
+   "max_abs_diff_deg": 0.0,
+   "limit": 1e-06,
+   "pass": true
+  },
+  "Keff/113": {
+   "max_abs_diff_deg": 0.0,
+   "limit": 1e-06,
+   "pass": true
+  }
+ },
+ "CR2": {
+  "max_rel": 0.0,
+  "limit": 1e-06,
+  "n_compared": 12,
+  "missing": [],
+  "pass": true,
+  "failed_bd_runs": {}
+ },
+ "CBD": {
+  "max_rel": 0.0,
+  "limit": 1e-06,
+  "pass": true
+ },
+ "CK": {
+  "n_nonzero_K36_K46_K56": 0,
+  "blade_sha256": {
+   "full": "a965e7a95777397f7d68cd5932b51471ecd625e661648a79576885885d10067f"
+  },
+  "pass": true
+ },
+ "CT98": {
+  "Mx": {
+   "pass": true,
+   "bad_sign": [],
+   "bad_ratio": [],
+   "ratios": {},
+   "new": {
+    "0.5": -0.0039248107767441524,
+    "0.6": -0.00832373056182428,
+    "0.7": -0.01810989619499296
+   },
+   "stored": {
+    "0.5": -0.003976214084550314,
+    "0.6": -0.008434219507083368,
+    "0.7": -0.018353479119432015
+   }
+  },
+  "My": {
+   "pass": true,
+   "bad_sign": [],
+   "bad_ratio": [],
+   "ratios": {
+    "0.6": 0.9788387929787438,
+    "0.7": 0.9851550643611864
+   },
+   "new": {
+    "0.5": -0.018082746765586532,
+    "0.6": -0.059041561808079845,
+    "0.7": -0.1761568551940364
+   },
+   "stored": {
+    "0.5": -0.018693157582065873,
+    "0.6": -0.06031796270395873,
+    "0.7": -0.17881129739536333
+   }
+  }
+ },
+ "gates": {
+  "G0": true,
+  "CR1": true,
+  "CR2": true,
+  "CBD": true,
+  "CK": true,
+  "CT98": true
+ },
+ "issued": true
+}

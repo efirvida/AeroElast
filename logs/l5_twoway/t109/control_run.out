@@ -1,0 +1,12 @@
+G0: PASS
+CR1: PASS
+CR2: PASS
+CBD: PASS
+CK: PASS
+CT98: PASS
+CR1 {"K/108": {"max_abs_diff_deg": 0.0, "limit": 1e-06, "pass": true}, "K/113": {"max_abs_diff_deg": 0.0, "limit": 1e-06, "pass": true}, "Keff/108": {"max_abs_diff_deg": 0.0, "limit": 1e-06, "pass": true}, "Keff/113": {"max_abs_diff_deg": 0.0, "limit": 1e-06, "pass": true}}
+CR2 {"max_rel": 0.0, "limit": 1e-06, "n_compared": 12, "missing": [], "pass": true, "failed_bd_runs": {}}
+CBD {"max_rel": 0.0, "limit": 1e-06, "pass": true}
+CK {"n_nonzero_K36_K46_K56": 0, "blade_sha256": {"full": "a965e7a95777397f7d68cd5932b51471ecd625e661648a79576885885d10067f"}, "pass": true}
+CT98 {"Mx": {"pass": true, "bad_sign": [], "bad_ratio": [], "ratios": {}}, "My": {"pass": true, "bad_sign": [], "bad_ratio": [], "ratios": {"0.6": 0.9788387929787438, "0.7": 0.9851550643611864}}}
+issued: True

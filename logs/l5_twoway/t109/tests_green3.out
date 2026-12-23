@@ -1,0 +1,8 @@
+rootdir: /scratch/leahk/eduardo.donestevez/fem-shell
+configfile: pyproject.toml
+plugins: anyio-4.13.0
+collected 25 items
+
+tools/tests/test_l5tw_t109.py .........................                  [100%]
+
+============================== 25 passed in 2.53s ==============================

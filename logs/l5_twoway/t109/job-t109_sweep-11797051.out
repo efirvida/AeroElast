@@ -1,0 +1,72 @@
+slurmstepd: error: Unable to create TMPDIR [/tmp/gpVHQveS/gapQSUsr]: No such file or directory
+slurmstepd: error: Setting TMPDIR to /tmp
+README.md: OK
+sha256sum: tools/l5tw_t109.py: No such file or directory
+tools/l5tw_t109.py: FAILED open or read
+sha256sum: tools/tests/test_l5tw_t109.py: No such file or directory
+tools/tests/test_l5tw_t109.py: FAILED open or read
+sha256sum: scripts/slurm/l5_t109_sweep.sbatch: No such file or directory
+scripts/slurm/l5_t109_sweep.sbatch: FAILED open or read
+sha256sum: tools/l5tw_t101_tb.py: No such file or directory
+tools/l5tw_t101_tb.py: FAILED open or read
+sha256sum: logs/l5_twoway/t101/tb/shell_K_all_z108.json: No such file or directory
+logs/l5_twoway/t101/tb/shell_K_all_z108.json: FAILED open or read
+sha256sum: logs/l5_twoway/t101/tb/shell_K_all_z113.json: No such file or directory
+logs/l5_twoway/t101/tb/shell_K_all_z113.json: FAILED open or read
+sha256sum: logs/l5_twoway/t101/tb/shell_Keff_all_z108.json: No such file or directory
+logs/l5_twoway/t101/tb/shell_Keff_all_z108.json: FAILED open or read
+sha256sum: logs/l5_twoway/t101/tb/shell_Keff_all_z113.json: No such file or directory
+logs/l5_twoway/t101/tb/shell_Keff_all_z113.json: FAILED open or read
+sha256sum: logs/l5_twoway/t101/tb/bd.json: No such file or directory
+logs/l5_twoway/t101/tb/bd.json: FAILED open or read
+sha256sum: logs/l5_twoway/t98/result.json: No such file or directory
+logs/l5_twoway/t98/result.json: FAILED open or read
+sha256sum: logs/l5_twoway/t98/bd_r0_tip.json: No such file or directory
+logs/l5_twoway/t98/bd_r0_tip.json: FAILED open or read
+sha256sum: logs/l5_twoway/t101/result_numbers.json: No such file or directory
+logs/l5_twoway/t101/result_numbers.json: FAILED open or read
+sha256sum: logs/l5_twoway/t92/products/IEA-15-240-RWT_BeamDyn_blade_sonata_style0_R.dat: No such file or directory
+logs/l5_twoway/t92/products/IEA-15-240-RWT_BeamDyn_blade_sonata_style0_R.dat: FAILED open or read
+sha256sum: '$SCRATCH/l5_twoway/t5f/n20_means.npz': No such file or directory
+$SCRATCH/l5_twoway/t5f/n20_means.npz: FAILED open or read
+sha256sum: logs/l5_twoway/t64/long/means.npz: No such file or directory
+logs/l5_twoway/t64/long/means.npz: FAILED open or read
+sha256sum: logs/l5_twoway/t109/blade_r0_noK364656.dat: No such file or directory
+logs/l5_twoway/t109/blade_r0_noK364656.dat: FAILED open or read
+sha256sum: WARNING: 16 listed files could not be read
+README_addendum1.md: OK
+README_b.md: OK
+README_b_addendum1.md: OK
+README_b_addendum2.md: OK
+job 11797051 T109 sweep start 2026-12-23T09:01:34-03:00; tree 2d482ed5; tool 1e4764fc3ffcd483
+[bd] [    68s] BeamDyn runs 30 of 30, failed 0
+[bd] rc 0
+[K_108] WARNING:aeroelast.solvers.bem.fsi_participant:BEM twist estimator box_skin: strips [0, 1, 2, 3, 37, 48, 49, 50, 51, 52] have no junction window within 1.0 m (or fewer than three box nodes) and read the ring (production) estimator
+[K_108] [   333s] 38485 nodes; operator K; K_G translation residual 3.35e-08
+[K_108] [   343s] z_L 108.0: ring 103 z 108.013 nodes 52; groups kept 661 dropped 1; K_B (230910, 230910), free unknowns 117282
+[K_108] [   374s] force sweep done
+[K_108] [   375s] moment loads done
+[K_108] [   375s] saved logs/l5_twoway/t109/tb/shell_K_all_z108.json; loaded ring rigid to 0.0e+00
+[Keff_108] WARNING:aeroelast.solvers.bem.fsi_participant:BEM twist estimator box_skin: strips [0, 1, 2, 3, 37, 48, 49, 50, 51, 52] have no junction window within 1.0 m (or fewer than three box nodes) and read the ring (production) estimator
+[Keff_108] [   332s] 38485 nodes; operator Keff; K_G translation residual 3.35e-08
+[Keff_108] [   343s] z_L 108.0: ring 103 z 108.013 nodes 52; groups kept 661 dropped 1; K_B (230910, 230910), free unknowns 117282
+[Keff_108] [   375s] force sweep done
+[Keff_108] [   375s] moment loads done
+[Keff_108] [   376s] saved logs/l5_twoway/t109/tb/shell_Keff_all_z108.json; loaded ring rigid to 0.0e+00
+[Keff_113] WARNING:aeroelast.solvers.bem.fsi_participant:BEM twist estimator box_skin: strips [0, 1, 2, 3, 37, 48, 49, 50, 51, 52] have no junction window within 1.0 m (or fewer than three box nodes) and read the ring (production) estimator
+[Keff_113] [   334s] 38485 nodes; operator Keff; K_G translation residual 3.35e-08
+[Keff_113] [   344s] z_L 113.0: ring 53 z 113.004 nodes 51; groups kept 661 dropped 1; K_B (230910, 230910), free unknowns 117285
+[Keff_113] [   374s] force sweep done
+[Keff_113] [   375s] moment loads done
+[Keff_113] [   375s] saved logs/l5_twoway/t109/tb/shell_Keff_all_z113.json; loaded ring rigid to 0.0e+00
+[K_108] rc 0
+[Keff_108] rc 0
+[K_113] WARNING:aeroelast.solvers.bem.fsi_participant:BEM twist estimator box_skin: strips [0, 1, 2, 3, 37, 48, 49, 50, 51, 52] have no junction window within 1.0 m (or fewer than three box nodes) and read the ring (production) estimator
+[K_113] [   332s] 38485 nodes; operator K; K_G translation residual 3.35e-08
+[K_113] [   343s] z_L 113.0: ring 53 z 113.004 nodes 51; groups kept 661 dropped 1; K_B (230910, 230910), free unknowns 117285
+[K_113] [   374s] force sweep done
+[K_113] [   375s] moment loads done
+[K_113] [   375s] saved logs/l5_twoway/t109/tb/shell_K_all_z113.json; loaded ring rigid to 0.0e+00
+[Keff_113] rc 0
+[K_113] rc 0
+end 2026-12-23T09:07:55-03:00

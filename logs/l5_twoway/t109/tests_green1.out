@@ -1,0 +1,25 @@
+E   assert np.float64(0....5225417058663) == 0.00029761904...4765 ± 1.5e-05
+E     
+E     comparison failed
+E     Obtained: 0.00023305225417058663
+E     Expected: 0.00029761904761904765 ± 1.5e-05
+---------------------------- Captured stderr setup -----------------------------
+--------------------------------------------------------------------------
+WARNING: There was an error initializing an OpenFabrics device.
+
+  Local host:   sdumont18
+  Local device: mlx5_0
+--------------------------------------------------------------------------
+_ test_a_pure_moment_through_the_rigid_load_ring_bends_the_prism_as_euler_bernoulli_in_the_applied_sense[1-0.0046667] _
+tools/tests/test_l5tw_t109.py:234: in test_a_pure_moment_through_the_rigid_load_ring_bends_the_prism_as_euler_bernoulli_in_the_applied_sense
+    assert th[axis] == pytest.approx(expected, rel=0.05)
+E   assert np.float64(0....2644902190924) == 0.00013775411...3002 ± 6.9e-06
+E     
+E     comparison failed
+E     Obtained: 0.00011142644902190924
+E     Expected: 0.00013775411808283002 ± 6.9e-06
+=========================== short test summary info ============================
+FAILED tools/tests/test_l5tw_t109.py::test_tip_bound_uses_the_largest_unit_difference_of_the_segment_inboard
+FAILED tools/tests/test_l5tw_t109.py::test_a_pure_moment_through_the_rigid_load_ring_bends_the_prism_as_euler_bernoulli_in_the_applied_sense[0-0.00216]
+FAILED tools/tests/test_l5tw_t109.py::test_a_pure_moment_through_the_rigid_load_ring_bends_the_prism_as_euler_bernoulli_in_the_applied_sense[1-0.0046667]
+======================== 3 failed, 23 passed in 35.09s =========================

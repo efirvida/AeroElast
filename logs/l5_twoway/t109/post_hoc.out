@@ -1,0 +1,28 @@
+## 1. BeamDyn load node: the moment of z_L = 100 and 108 m lands on the same GLL node
+GLL node heights [m]: [0.0, 3.87, 12.62, 25.46, 41.25, 58.57, 75.88, 91.63, 104.43, 113.15, 117.0]
+  z_L 100: node 8 at 104.43 m
+  z_L 108: node 8 at 104.43 m
+  z_L 113: node 9 at 113.15 m
+  max |BD My+ (z 100) - BD My+ (z 108)| = 0.00e+00 deg per M0 (identical: one node)
+## 2. Which model varies with the load level? (deg per M0, max over the usable segments, both axes)
+  Keff: shell |t(113) - t(108)| max 0.0006; BeamDyn node 9 - node 8 max 0.0575
+  K: shell |t(113) - t(108)| max 0.0000; BeamDyn node 9 - node 8 max 0.0719
+## 3. Coherent-node sums (one BeamDyn node for every segment) and the axis split; classes are INFORMATION only
+  W2 Keff z_L 113: A +0.4366 = flap-axis +0.8175 + edge-axis -0.3810; U +0.0596; rule-class EXPLAINED
+  W3 Keff z_L 113: A +0.5394 = flap-axis +0.9707 + edge-axis -0.4312; U +0.0353; rule-class EXPLAINED
+  W2 Keff z_L 108: A +0.5420 = flap-axis +0.8700 + edge-axis -0.3281; U -0.0458; rule-class EXPLAINED
+  W2 K    z_L 113: A +0.5558 = flap-axis +0.7119 + edge-axis -0.1561; U -0.0596; rule-class EXPLAINED
+  W3 K    z_L 113: A +0.6852 = flap-axis +0.8140 + edge-axis -0.1288; U -0.1104; rule-class EXPLAINED
+  W2 K    z_L 108: A +0.6637 = flap-axis +0.7389 + edge-axis -0.0751; U -0.1676; rule-class PARTLY (overshoot)
+## 4. The 0.7-0.8 segment (K_eff): quoted prediction and its parts
+  z_L 113: P_bt +0.0960 (flap-axis +0.2326, edge-axis -0.1366); D_x -0.0161, D_y -0.1006; t_shell [-0.0199, -0.2736], t_BD [-0.0037, -0.173]; M_prod [MN m] [-3.674, 0.303]
+  z_L 108: P_bt +0.2034 (flap-axis +0.2651, edge-axis -0.0617); D_x -0.0202, D_y -0.0437; t_shell [-0.0199, -0.2742], t_BD [0.0003, -0.2305]; M_prod [MN m] [-3.674, 0.303]
+## 5. BeamDyn odd / even ratio by axis (usable segments' radii, full blade): P4 as pre-set takes the maximum over both axes
+  Mx: max ratio over radii 0.4-0.9 4.381; largest odd part (K_eff, node 9) 0.0048 deg per M0
+  My: max ratio over radii 0.4-0.9 0.023; largest odd part (K_eff, node 9) 0.9317 deg per M0
+## 6. Superposition of the unit-moment responses against T98's stored bend STATES (segment increments 0.4-0.8, deg; K_eff, T5f loads)
+  T98 BD bend state         [0.0676, 0.0954, 0.1369, 0.1365]
+  T98 shell B_all bend      [0.0763, 0.0098, -0.0509, -0.2577]
+  z_L 113: BD superposition   [0.046, -0.1469, -0.1687, -0.1295]   shell superposition [0.0484, 0.0308, -0.0083, -0.0335]
+  z_L 108: BD superposition   [-0.05, -0.0838, -0.133, -0.2365]   shell superposition [0.0485, 0.0311, -0.0079, -0.033]
+  (the T98 bend gap b = shell - BD per segment: [0.0087, -0.0856, -0.1878, -0.3943] )
