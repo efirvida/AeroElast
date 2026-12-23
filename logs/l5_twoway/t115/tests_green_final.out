@@ -1,0 +1,21 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.9, pytest-9.0.3, pluggy-1.6.0
+rootdir: /scratch/leahk/eduardo.donestevez/fem-shell
+configfile: pyproject.toml
+plugins: anyio-4.13.0
+collected 102 items
+
+tools/tests/test_l5tw_t112.py .......................................... [ 41%]
+....                                                                     [ 45%]
+tools/tests/test_l5tw_t113.py ...............                            [ 59%]
+tools/tests/test_l5tw_t113_read.py ..................                    [ 77%]
+tools/tests/test_l5tw_t115.py .....                                      [ 82%]
+tools/tests/test_l5tw_t115_read.py ..................                    [100%]
+
+============================= slowest 5 durations ==============================
+256.23s call     tools/tests/test_l5tw_t113.py::test_the_shell_driver_smoke_run_stores_the_k_eff_load_as_the_aero_load_plus_a_radial_centrifugal_load
+75.17s setup    tools/tests/test_l5tw_t115_read.py::test_read_a_k_and_the_committed_form_of_a_k_tau_are_t113s_on_the_same_fields
+15.18s call     tools/tests/test_l5tw_t115.py::test_the_shell_driver_hands_t112_the_t115_preset_check_and_appends_the_provenance
+11.08s call     tools/tests/test_l5tw_t113.py::test_provenance_lists_the_tool_files_with_their_sha256
+10.68s setup    tools/tests/test_l5tw_t113_read.py::test_read_on_the_stored_products_reproduces_a_k_a_k_tau_and_the_read_axis_term
+======================= 102 passed in 389.99s (0:06:29) ========================

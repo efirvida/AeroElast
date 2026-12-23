@@ -173,3 +173,46 @@ def test_f30m_is_the_equal_spacing_partner_of_f20_at_eta_0p38_by_the_scanned_rin
     rb = json.loads((scan_b / "F30_a1.2_e038.json").read_text())["n_rings"]
     assert rb == 265 and T.ring_comparable(r["F20"], rb)
     assert T.FAMILIES["F30m"] == (30, 1.2)
+
+
+# ---------------------------------------------------------------------------------------------------------------- T115 (0): the shell driver builds the K_eff load as the aero load plus the centrifugal load
+MEANS_N20 = REPO / "logs/l5_twoway/t64/long/means.npz"
+DECK_DIR = REPO / "tests/IEA15MW/validation papers/github-IEA-15-240-RWT/OpenFAST/IEA-15-240-RWT"
+
+
+@pytest.mark.slow
+@pytest.mark.skipif(not (MEANS_N20.exists() and DECK_DIR.exists()), reason="stored N20 means or the deck not present")
+def test_the_shell_driver_smoke_run_stores_the_k_eff_load_as_the_aero_load_plus_a_radial_centrifugal_load(tmp_path, monkeypatch):
+    """``cmd_shell --smoke`` (no factorisation, about 4.5 min on the login node: the mesh, the participant, the K_eff assembly and the writer) of the N20 K_eff: the stored load ``F`` is the stored
+    production aero field of the run plus the centrifugal load of ``rotating_system`` (T112 ``cmd_shell``: ``f = dof(aero) + f_cf``): resultant z about 1.325e6 N (within 2 %), no y component, and the aero
+    part equals the means field (a driver that forgot ``f_cf`` would store the aero field alone)."""
+    import json
+
+    monkeypatch.setenv("IEA15_DECK_DIR", str(DECK_DIR))
+    monkeypatch.setenv("V2_BLADE_MESHER", "gmsh")
+    monkeypatch.setenv("V2_BLADE_CHORD_DIVISIONS", "20")  # restored by monkeypatch: the driver assigns it
+    out, fields = tmp_path / "s.json", tmp_path / "s.npz"
+    assert T.cmd_shell(SimpleNamespace(n=20, op="Keff", kind="run", out=out, fields=fields, smoke=True)) == 0
+    f = np.load(fields)["F"]
+    aero = np.load(MEANS_N20)["F"]
+    cf = f.sum(axis=0) - aero.sum(axis=0)
+    assert cf[2] == pytest.approx(1.325e6, rel=0.02) and abs(cf[1]) < 1.0
+    assert json.loads(out.read_text())["load_resultant_rotor_frame_N"] == pytest.approx(aero.sum(axis=0).tolist(), rel=1e-12)  # the json's resultant is the aero part
+    assert json.loads(out.read_text())["config"]["smoke"] is True and "t113" in json.loads(out.read_text())
+
+
+# ---------------------------------------------------------------------------------------------------------------- T115: a later unit reuses the builders with its own scratch root
+def test_the_prism_scratch_root_is_a_module_setting_and_defaults_to_t113(tmp_path, monkeypatch):
+    sys.path.insert(0, str(REPO))
+    import l5tw_t100_prism as P
+
+    monkeypatch.setenv("SCRATCH", str(tmp_path))
+    monkeypatch.setattr(P, "WORK", P.WORK)
+    monkeypatch.setitem(P.ETA_LENGTH, 0.33, None)
+    monkeypatch.setitem(P.SOLID, 0.33, None)
+    assert T.WORK_ROOT == "l5_twoway/t113"
+    _, work, _ = T._prepare_prism(SimpleNamespace(eta=0.33), "F20_e033")
+    assert work == tmp_path / "l5_twoway/t113/F20_e033" and work.is_dir()
+    monkeypatch.setattr(T, "WORK_ROOT", "l5_twoway/t115")
+    _, work, _ = T._prepare_prism(SimpleNamespace(eta=0.33), "F40x_e033")
+    assert work == tmp_path / "l5_twoway/t115/F40x_e033" and work.is_dir() and P.WORK == work

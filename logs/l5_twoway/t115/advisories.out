@@ -1,0 +1,10 @@
+(1) read-axis term, arclength - committed form [deg] (N20 t14 / N30 t14, K and K_eff; own fields):
+  K    N20_t14: 0.5 R: +0.00001 (term -0.0222, -0.04 %); 0.6 R: +0.00005 (term -0.0450, -0.11 %); 0.8 R: +0.00022 (term -0.0843, -0.26 %); 0.95 R: +0.00047 (term -0.1205, -0.39 %)
+  K    N30_t14: 0.5 R: +0.00001 (term -0.0222, -0.04 %); 0.6 R: +0.00005 (term -0.0449, -0.11 %); 0.8 R: +0.00022 (term -0.0838, -0.26 %); 0.95 R: +0.00046 (term -0.1202, -0.39 %)
+  Keff N20_t14: 0.5 R: +0.00001 (term -0.0218, -0.04 %); 0.6 R: +0.00005 (term -0.0440, -0.11 %); 0.8 R: +0.00021 (term -0.0795, -0.26 %); 0.95 R: +0.00046 (term -0.1186, -0.39 %)
+  Keff N30_t14: 0.5 R: +0.00001 (term -0.0218, -0.04 %); 0.6 R: +0.00005 (term -0.0440, -0.11 %); 0.8 R: +0.00020 (term -0.0779, -0.26 %); 0.95 R: +0.00046 (term -0.1188, -0.39 %)
+
+(2) eta of 0.95 R in the tool: 0.94830; stations [0.9, 0.95] (last station 0.95: the integral ends inside [0.90, 0.95])
+    hypothetical radius at eta 0.9608: r/R = 0.96209, beyond the last station 0.95 by 1.26 m
+    N20 t14 K: A_K(held) +0.97374, A_K(extrapolated) +0.98391, difference -0.01018 deg; stations [0.9, 0.95, 0.9608]
+    N30 t14 K: A_K(held) +0.85610, A_K(extrapolated) +0.86611, difference -0.01001 deg; stations [0.9, 0.95, 0.9608]

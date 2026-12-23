@@ -5,6 +5,7 @@ Synthetic prisms only: every test fixes the pre-set's rule on data whose outcome
 
 from __future__ import annotations
 
+import json
 import sys
 from pathlib import Path
 
@@ -156,3 +157,89 @@ def test_status_label_names_the_first_failed_gate_in_path_order():
     assert R.status_label({"G-ctl": True, "G-sc": True}) == "RESULT"
     assert R.status_label({"G-ctl": True, "G-sc": False, "G-mesh": False}) == "WITHHELD (G-sc)"
     assert R.status_label({"G-ctl": False, "G-sc": False}) == "WITHHELD (G-ctl)"
+
+
+# ---------------------------------------------------------------------------------------------------------------- T115 (0): ``read`` on the stored T113 products and the K_eff load
+# These pin the COMMITTED behaviour of the read stage (the T113 verifier's finding, L247: 5 of 9 mutants survived, ``cmd_read`` untested).  They run ``cmd_read`` on the stored products of
+# ``logs/l5_twoway/t113`` (untracked fields, 28 MB) through symlinks in a temporary directory, so that the committed ``result.json`` is never overwritten, and compare with it.
+import os  # noqa: E402
+from types import SimpleNamespace  # noqa: E402
+
+T113_DIR = REPO / "logs/l5_twoway/t113"
+DECK_DIR = REPO / "tests/IEA15MW/validation papers/github-IEA-15-240-RWT/OpenFAST/IEA-15-240-RWT"
+STORED = [T113_DIR / "fields", T113_DIR / "result.json", T113_DIR / "prism", T113_DIR / "mesh", T113_DIR / "mesh_b", DECK_DIR]
+needs_products = pytest.mark.skipif(not all(p.exists() for p in STORED), reason="stored T113 products (fields/ is untracked, 28 MB) or the deck are not present")
+VARIANTS = [f"{v}_{op}" for op in ("K", "Keff") for v in ("N20_run", "N20_t14", "N30_t14")]
+RADII = ("0.5", "0.6", "0.8", "0.95")
+
+
+@pytest.fixture(scope="module")
+def stored_read(tmp_path_factory):
+    """``cmd_read`` of the read stage on the stored T113 products (in a scratch directory of symlinks) and the committed ``result.json``."""
+    out = tmp_path_factory.mktemp("t113_read")
+    for name in ("prism", "mesh", "mesh_b", "fields", *(p.name for p in T113_DIR.glob("shell_N*.json"))):
+        (out / name).symlink_to(T113_DIR / name)
+    os.environ.setdefault("IEA15_DECK_DIR", str(DECK_DIR))
+    assert R.cmd_read(SimpleNamespace(out=out)) == 0
+    return json.loads((out / "result.json").read_text()), json.loads((T113_DIR / "result.json").read_text())
+
+
+@needs_products
+def test_read_on_the_stored_products_reproduces_a_k_a_k_tau_and_the_read_axis_term(stored_read):
+    new, old = stored_read
+    for v in VARIANTS:
+        for r in RADII:
+            for key in ("A_K", "A_K_tau", "read_axis_term_deg"):
+                assert new["A"][v][r][key] == pytest.approx(old["A"][v][r][key], abs=1e-9), (v, r, key)
+
+
+@needs_products
+def test_read_on_the_stored_products_reproduces_the_g_mesh_gate_and_the_status_of_every_row(stored_read):
+    new, old = stored_read
+    for op in ("K", "Keff"):
+        for r in RADII:
+            gn, go = new["gates"]["G-mesh"][op][r], old["gates"]["G-mesh"][op][r]
+            assert gn["dA"] == pytest.approx(go["dA"], abs=1e-9) and gn["pass"] == go["pass"], (op, r)
+    for v in VARIANTS:
+        for r in RADII:
+            assert new["A"][v][r]["status"] == old["A"][v][r]["status"] and new["A"][v][r]["failed_gates"] == old["A"][v][r]["failed_gates"], (v, r)
+    for g in ("G-T", "G-box-F", "G-ctl", "G-proof"):
+        assert new["gates"][g]["pass"] == old["gates"][g]["pass"], g
+    for k, v in old["gates"]["G-store"].items():
+        assert new["gates"]["G-store"][k]["pass"] == v["pass"] and new["gates"]["G-store"][k]["residual_rel"] == pytest.approx(v["residual_rel"], rel=1e-12), k
+
+
+@needs_products
+def test_the_k_eff_stored_load_is_the_k_aero_load_plus_a_radial_centrifugal_load():
+    """Every stored K_eff field carries the K load plus the centrifugal load of ``rotating_system``: resultant z about 1.325e6 N (within 2 %), no y component (the rotation axis is y: the centrifugal
+    force of every node lies in the x-z plane), and the K part is the production aero field of the run (the json's own load resultant)."""
+    for n, kind in ((20, "run"), (20, "t14"), (30, "t14")):
+        k, keff = np.load(T113_DIR / f"fields/N{n}_K_{kind}.npz"), np.load(T113_DIR / f"fields/N{n}_Keff_{kind}.npz")
+        cf = keff["F"] - k["F"]
+        assert cf.sum(axis=0)[2] == pytest.approx(1.325e6, rel=0.02), (n, kind)
+        assert abs(cf.sum(axis=0)[1]) < 1.0 and np.abs(cf[:, 1]).max() < 1.0e-6, (n, kind)
+        assert np.all(cf[:, 2] >= 0.0), (n, kind)  # outward along the span
+        js = json.loads((T113_DIR / f"shell_N{n}_K_{kind}.json").read_text())
+        assert k["F"].sum(axis=0) == pytest.approx(js["load_resultant_rotor_frame_N"], rel=1e-9), (n, kind)
+
+
+# ---------------------------------------------------------------------------------------------------------------- T115: the read-axis term takes the arclength option (default: the committed form)
+def test_the_read_axis_term_takes_the_arclength_option_and_the_committed_form_is_the_default_of_this_stage(monkeypatch):
+    """``_read_axis_term(..., arclength=False)`` is the committed T113 term; ``arclength=True`` carries the 1 / N of ``T112.torsion_from_read_rad`` (T115).  The stage's own default stays the committed form."""
+    import inspect
+
+    T = R.T112
+    ax = T.Axis(ref_xy=lambda eta: np.zeros(2), twist_deg=lambda eta: 0.0, slope_xy=lambda eta: np.array([0.01, 0.05]))
+    monkeypatch.setattr(T, "theta_at_z", lambda ref_r, deg, z: 0.0 if z < 30.0 else 1.0)  # 0 deg at the start of the integral, 1 deg at the radius
+    slopes = lambda zq: (0.02, -0.01) if zq < 30.0 else (0.05, -0.04)  # noqa: E731  (the slope correction cancels between the two ends if it is the same at both)
+    frac = 0.6
+
+    def expected(arclength):
+        d = [np.degrees(T.torsion_from_read_rad(np.radians(rd), 0.01, 0.05, *sl, arclength=arclength) - np.radians(rd)) for rd, sl in ((0.0, (0.02, -0.01)), (1.0, (0.05, -0.04)))]
+        return d[1] - d[0]
+
+    old, _ = R._read_axis_term(slopes, None, None, ax, frac, arclength=False)
+    new, _ = R._read_axis_term(slopes, None, None, ax, frac, arclength=True)
+    assert old == pytest.approx(expected(False), rel=1e-12) and new == pytest.approx(expected(True), rel=1e-12)
+    assert old != pytest.approx(new, rel=1e-9)
+    assert inspect.signature(R._read_axis_term).parameters["arclength"].default is False

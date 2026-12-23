@@ -1,0 +1,30 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.9, pytest-9.0.3, pluggy-1.6.0
+rootdir: /scratch/leahk/eduardo.donestevez/fem-shell
+configfile: pyproject.toml
+plugins: anyio-4.13.0
+collected 46 items / 43 deselected / 3 selected
+
+tools/tests/test_l5tw_t112.py FFF                                        [100%]
+
+=================================== FAILURES ===================================
+_ test_backward_error_is_the_rigal_gaches_ratio_in_the_infinity_norm_on_the_free_dofs _
+tools/tests/test_l5tw_t112.py:544: in test_backward_error_is_the_rigal_gaches_ratio_in_the_infinity_norm_on_the_free_dofs
+    be = T.backward_error(K, free, u, f)
+         ^^^^^^^^^^^^^^^^
+E   AttributeError: module 'l5tw_t112' has no attribute 'backward_error'
+_ test_backward_error_of_an_exact_solve_is_at_round_off_and_of_a_perturbed_one_is_not _
+tools/tests/test_l5tw_t112.py:558: in test_backward_error_of_an_exact_solve_is_at_round_off_and_of_a_perturbed_one_is_not
+    assert T.backward_error(A, free, u, f)["eta"] < 1e-14
+           ^^^^^^^^^^^^^^^^
+E   AttributeError: module 'l5tw_t112' has no attribute 'backward_error'
+_ test_the_means_file_of_a_run_is_the_stored_one_unless_the_driver_names_another _
+tools/tests/test_l5tw_t112.py:566: in test_the_means_file_of_a_run_is_the_stored_one_unless_the_driver_names_another
+    assert T.means_for(SimpleNamespace(n=20)) == T.MEANS[20]
+           ^^^^^^^^^^^
+E   AttributeError: module 'l5tw_t112' has no attribute 'means_for'
+=========================== short test summary info ============================
+FAILED tools/tests/test_l5tw_t112.py::test_backward_error_is_the_rigal_gaches_ratio_in_the_infinity_norm_on_the_free_dofs
+FAILED tools/tests/test_l5tw_t112.py::test_backward_error_of_an_exact_solve_is_at_round_off_and_of_a_perturbed_one_is_not
+FAILED tools/tests/test_l5tw_t112.py::test_the_means_file_of_a_run_is_the_stored_one_unless_the_driver_names_another
+======================= 3 failed, 43 deselected in 1.15s =======================

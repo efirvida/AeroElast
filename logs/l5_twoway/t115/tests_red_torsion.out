@@ -1,0 +1,27 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.9, pytest-9.0.3, pluggy-1.6.0
+rootdir: /scratch/leahk/eduardo.donestevez/fem-shell
+configfile: pyproject.toml
+plugins: anyio-4.13.0
+collected 43 items / 40 deselected / 3 selected
+
+tools/tests/test_l5tw_t112.py FF.                                        [100%]
+
+=================================== FAILURES ===================================
+_ test_torsion_from_read_is_the_inverse_of_the_committed_small_slope_kinematics_under_the_explicit_option _
+tools/tests/test_l5tw_t112.py:399: in test_torsion_from_read_is_the_inverse_of_the_committed_small_slope_kinematics_under_the_explicit_option
+    assert T.torsion_from_read_rad(read, s_x, s_y, ux, uy, arclength=False) == pytest.approx(tau, rel=1e-9)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: torsion_from_read_rad() got an unexpected keyword argument 'arclength'
+_ test_torsion_from_read_carries_the_arclength_factor_of_the_slope_correction __
+tools/tests/test_l5tw_t112.py:409: in test_torsion_from_read_carries_the_arclength_factor_of_the_slope_correction
+    assert T.torsion_from_read_rad(theta[2], s_x, s_y, ux, uy) == pytest.approx(tau, rel=1e-12)
+E   assert 0.0019988322765679693 == 0.002 ± 1.0e-12
+E     
+E     comparison failed
+E     Obtained: 0.0019988322765679693
+E     Expected: 0.002 ± 1.0e-12
+=========================== short test summary info ============================
+FAILED tools/tests/test_l5tw_t112.py::test_torsion_from_read_is_the_inverse_of_the_committed_small_slope_kinematics_under_the_explicit_option
+FAILED tools/tests/test_l5tw_t112.py::test_torsion_from_read_carries_the_arclength_factor_of_the_slope_correction
+================== 2 failed, 1 passed, 40 deselected in 0.60s ==================

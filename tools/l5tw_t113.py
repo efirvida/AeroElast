@@ -37,6 +37,7 @@ REPO = TOOLS.parent
 sys.path.insert(0, str(TOOLS))
 T113 = REPO / "logs/l5_twoway/t113"
 SRC_YAML = REPO / "tests/IEA15MW/reference/upstream/IEA-15-240-RWT.yaml"
+WORK_ROOT = "l5_twoway/t113"  # under $SCRATCH: the prism work directories (a later unit that reuses the builders sets its own)
 MEANS = {20: REPO / "logs/l5_twoway/t64/long/means.npz", 30: REPO / "logs/l5_twoway/t69/long/means.npz"}
 
 # T112's list (0.76 in place of 0.75, whose prism the mesher's quality gate rejects) plus eta 0.38 and 0.42 (user choice L242)
@@ -182,7 +183,7 @@ def _prepare_prism(a, work_name: str):
     import l5tw_t100_prism as P
 
     length = prism_length(a.eta)
-    work = Path(os.environ["SCRATCH"]) / "l5_twoway/t113" / work_name
+    work = Path(os.environ["SCRATCH"]) / WORK_ROOT / work_name
     work.mkdir(parents=True, exist_ok=True)
     P.ETA_LENGTH[a.eta] = length
     P.SOLID[a.eta] = {"c_sc": float("nan"), "h_sc": float("nan"), "GJ": float("nan")}

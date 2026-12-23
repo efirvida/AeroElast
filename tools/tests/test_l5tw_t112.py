@@ -391,11 +391,39 @@ def test_the_box_skin_estimator_reads_the_span_component_of_the_rotation_vector(
     assert T.torsion_from_read_rad(read, 0.0, s, th_e * 1.0, 0.0) == pytest.approx(tau, abs=2e-6)  # u_x' = th_e: the correction restores tau to O(s^2)
 
 
-def test_torsion_from_read_is_the_inverse_of_the_beam_kinematics():
+def test_torsion_from_read_is_the_inverse_of_the_committed_small_slope_kinematics_under_the_explicit_option():
+    """The form of T112 / T113 (committed results): ``theta_z = (tau + s_x u_y' - s_y u_x') / N`` with ``u'`` taken as the derivative along the arclength.  Kept reproducible by ``arclength=False``."""
     s_x, s_y, ux, uy, tau = 0.01, -0.05, 0.02, -0.01, 2.0e-3
     n = np.sqrt(1 + s_x**2 + s_y**2)
     read = tau / n + (s_x * uy - s_y * ux) / n  # theta_b z-component of t x u' with u' = (ux, uy, 0), /N
-    assert T.torsion_from_read_rad(read, s_x, s_y, ux, uy) == pytest.approx(tau, rel=1e-9)
+    assert T.torsion_from_read_rad(read, s_x, s_y, ux, uy, arclength=False) == pytest.approx(tau, rel=1e-9)
+
+
+def test_torsion_from_read_carries_the_arclength_factor_of_the_slope_correction():
+    """T115 (the verifier's advisory of T113, L247): ``u'`` is ``d u / d z`` (``edge_slopes``), the slope of the beam kinematics ``theta = tau t + t x d u / d s`` is ``d u / d s = u' / N``, so the correction
+    term carries one more ``1 / N``: ``tau = N read + (s_y u_x' - s_x u_y') / N``.  The default is this form; the committed one is ``arclength=False``."""
+    s_x, s_y, ux, uy, tau = 0.01, -0.05, 0.02, -0.01, 2.0e-3
+    n = np.sqrt(1 + s_x**2 + s_y**2)
+    t = np.array([s_x, s_y, 1.0]) / n
+    theta = tau * t + np.cross(t, np.array([ux, uy, 0.0]) / n)  # d u / d s = u' / N
+    assert T.torsion_from_read_rad(theta[2], s_x, s_y, ux, uy) == pytest.approx(tau, rel=1e-12)
+    legacy = T.torsion_from_read_rad(theta[2], s_x, s_y, ux, uy, arclength=False)
+    assert legacy != pytest.approx(tau, rel=1e-12)
+    assert legacy - tau == pytest.approx((s_y * ux - s_x * uy) * (1.0 - 1.0 / n), rel=1e-6)  # the omitted factor is the whole difference
+    assert T.torsion_from_read_rad(0.0, 0.0, 0.0, 0.5, -0.5) == 0.0  # a straight axis has no correction
+
+
+def test_the_integral_of_a_k_at_radius_never_leaves_its_last_station():
+    """T115 (the verifier's second advisory: the 0.95 R radius interpolating with the 0.95 prism held constant).  ``np.interp`` holds the last prism constant beyond the last station, so an integral that
+    ends beyond it would silently do that: the 0.95 R of the tool is at eta 0.9483, inside [0.90, 0.95], and every radius ends at or before the last station of its own list (both lists)."""
+    from l5tw_t113 import ETAS as ETAS_T113
+
+    for etas in (T.ETAS, ETAS_T113):
+        for frac in T.RADII_READ:
+            st = T.stations_for(T.eta_of_frac(frac), etas=etas)
+            assert T.z_of_frac(frac) / T.L_BLADE <= st[-1] + 1e-12, (frac, etas)
+            assert st[-1] - T.eta_of_frac(frac) < 0.1 and (len(st) == 1 or st[-2] < T.eta_of_frac(frac)), (frac, etas)
+    assert T.eta_of_frac(0.95) == pytest.approx(0.94830, abs=1e-5)
 
 
 # ---------------------------------------------------------------------------------------------------------------- G-box-F (addendum 3 A21)
@@ -501,3 +529,42 @@ def test_relative_residual_of_the_stored_solution_is_zero_for_the_exact_solve_an
     u2 = u.copy()
     u2[free[0]] += 1e-3
     assert T.relative_residual(A, free, u2, f) > 1e-5
+
+
+# ---------------------------------------------------------------------------------------------------------------- T115: the normwise backward error of the stored solution, and the means file of a run
+def test_backward_error_is_the_rigal_gaches_ratio_in_the_infinity_norm_on_the_free_dofs():
+    """eta = ||r|| / (||K_ff|| ||u_f|| + ||f_f||), all in the infinity norm (the matrix norm is the maximum absolute row sum), r = K_ff u_f - f_f; the dofs outside ``free`` (a clamped row with a large entry and a
+    value in ``u``) do not enter any of the four norms."""
+    import scipy.sparse as sp
+
+    K = sp.csr_matrix(np.array([[1.0e12, 5.0e11, 0.0], [0.0, 2.0, 1.0], [0.0, 1.0, 4.0]]))  # dof 0 is clamped: its row and column are not part of K_ff
+    free = np.array([1, 2])
+    f = np.array([9.9e9, 2.0, 4.0])
+    u = np.array([123.0, 1.1, 1.0])  # K_ff u_f = [2 * 1.1 + 1, 1.1 + 4] = [3.2, 5.1], r = [1.2, 1.1]
+    be = T.backward_error(K, free, u, f)
+    assert be["k_norm"] == pytest.approx(5.0) and be["u_norm"] == pytest.approx(1.1) and be["f_norm"] == pytest.approx(4.0)
+    assert be["resid_norm"] == pytest.approx(1.2) and be["eta"] == pytest.approx(1.2 / (5.0 * 1.1 + 4.0), rel=1e-12) and be["norm"] == "inf"
+
+
+def test_backward_error_of_an_exact_solve_is_at_round_off_and_of_a_perturbed_one_is_not():
+    import scipy.sparse as sp
+
+    rng = np.random.default_rng(5)
+    A = sp.csr_matrix(rng.normal(size=(40, 40)) + 40.0 * np.eye(40))
+    free = np.arange(2, 40)
+    f = rng.normal(size=40)
+    u = np.zeros(40)
+    u[free] = np.linalg.solve(A[free][:, free].toarray(), f[free])
+    assert T.backward_error(A, free, u, f)["eta"] < 1e-14
+    u[free[3]] += 1e-6
+    assert T.backward_error(A, free, u, f)["eta"] > 1e-9
+
+
+def test_the_means_file_of_a_run_is_the_stored_one_unless_the_driver_names_another():
+    from types import SimpleNamespace
+
+    assert T.means_for(SimpleNamespace(n=20)) == T.MEANS[20]
+    assert T.means_for(SimpleNamespace(n=30, means=None)) == T.MEANS[30]
+    assert T.means_for(SimpleNamespace(n=40, means="/x/proxy_n40s.npz")) == Path("/x/proxy_n40s.npz")
+    with pytest.raises(SystemExit):
+        T.means_for(SimpleNamespace(n=40))  # N40 has no coupled run of its own: the load field must be named

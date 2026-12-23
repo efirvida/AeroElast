@@ -1,0 +1,33 @@
+slurmstepd: error: Unable to create TMPDIR [/tmp/gpVHQveS/gaLwDx62]: No such file or directory
+slurmstepd: error: Setting TMPDIR to /tmp
+README.md: OK
+job 11797489 T115 shell [N30s_K:30:K:8:t14:logs/l5_twoway/t35/proxy_n30s.npz N30s_Keff:30:Keff:8:t14:logs/l5_twoway/t35/proxy_n30s.npz N40s_K:40:K:8:t14:logs/l5_twoway/t35/proxy_n40s.npz N40s_Keff:40:Keff:8:t14:logs/l5_twoway/t35/proxy_n40s.npz] start 2026-12-23T16:10:24-03:00; tree 6d34e907; snapshot logs/l5_twoway/t115/snapshot_J4; tool sha 01b509bec294d43c; means N20 68a9ba7e51dddeb5 N30 afed9e60e9f357f7
+[N30s_K] env: V2_BLADE_MESHER=gmsh V2_BLADE_CHORD_DIVISIONS=30 IEA15_DECK_DIR=/scratch/leahk/eduardo.donestevez/fem-shell/tests/IEA15MW/validation papers/github-IEA-15-240-RWT/OpenFAST/IEA-15-240-RWT  load field: logs/l5_twoway/t35/proxy_n30s.npz
+[N30s_Keff] env: V2_BLADE_MESHER=gmsh V2_BLADE_CHORD_DIVISIONS=30 IEA15_DECK_DIR=/scratch/leahk/eduardo.donestevez/fem-shell/tests/IEA15MW/validation papers/github-IEA-15-240-RWT/OpenFAST/IEA-15-240-RWT  load field: logs/l5_twoway/t35/proxy_n30s.npz
+[N40s_K] env: V2_BLADE_MESHER=gmsh V2_BLADE_CHORD_DIVISIONS=40 IEA15_DECK_DIR=/scratch/leahk/eduardo.donestevez/fem-shell/tests/IEA15MW/validation papers/github-IEA-15-240-RWT/OpenFAST/IEA-15-240-RWT  load field: logs/l5_twoway/t35/proxy_n40s.npz
+[N40s_Keff] env: V2_BLADE_MESHER=gmsh V2_BLADE_CHORD_DIVISIONS=40 IEA15_DECK_DIR=/scratch/leahk/eduardo.donestevez/fem-shell/tests/IEA15MW/validation papers/github-IEA-15-240-RWT/OpenFAST/IEA-15-240-RWT  load field: logs/l5_twoway/t35/proxy_n40s.npz
+[N30s_K] WARNING:aeroelast.solvers.bem.fsi_participant:BEM twist estimator box_skin: strips [0, 1, 2, 3, 48, 49, 50, 51, 52] have no junction window within 1.0 m (or fewer than three box nodes) and read the ring (production) estimator
+[N30s_K] [   475s] N30: 83953 nodes, 503718 dofs, 53 strips; structure ref_r == participant ref_r: True
+[N30s_K] [   478s] operator K assembled, 503142 free dofs
+[N30s_K] [   528s] factorised
+[N30s_K] [   532s] saved logs/l5_twoway/t115/shell_N30s_K.json; box 0.6R -0.47643 deg, slab 0.6R -0.42548 deg
+[N30s_K] rc 0
+[N30s_Keff] WARNING:aeroelast.solvers.bem.fsi_participant:BEM twist estimator box_skin: strips [0, 1, 2, 3, 48, 49, 50, 51, 52] have no junction window within 1.0 m (or fewer than three box nodes) and read the ring (production) estimator
+[N30s_Keff] [   469s] N30: 83953 nodes, 503718 dofs, 53 strips; structure ref_r == participant ref_r: True
+[N30s_Keff] [   637s] operator Keff assembled, 503142 free dofs
+[N30s_Keff] [   683s] factorised
+[N30s_Keff] [   687s] saved logs/l5_twoway/t115/shell_N30s_Keff.json; box 0.6R -0.46935 deg, slab 0.6R -0.41896 deg
+[N30s_Keff] rc 0
+[N40s_K] WARNING:aeroelast.solvers.bem.fsi_participant:BEM twist estimator box_skin: strips [0, 1, 2, 3, 48] have no junction window within 1.0 m (or fewer than three box nodes) and read the ring (production) estimator
+[N40s_K] [  1603s] N40: 182196 nodes, 1093176 dofs, 53 strips; structure ref_r == participant ref_r: True
+[N40s_K] [  1610s] operator K assembled, 1092420 free dofs
+[N40s_K] [  1744s] factorised
+[N40s_K] [  1750s] saved logs/l5_twoway/t115/shell_N40s_K.json; box 0.6R -0.47877 deg, slab 0.6R -0.43185 deg
+[N40s_K] rc 0
+[N40s_Keff] WARNING:aeroelast.solvers.bem.fsi_participant:BEM twist estimator box_skin: strips [0, 1, 2, 3, 48] have no junction window within 1.0 m (or fewer than three box nodes) and read the ring (production) estimator
+[N40s_Keff] [  1596s] N40: 182196 nodes, 1093176 dofs, 53 strips; structure ref_r == participant ref_r: True
+[N40s_Keff] [  2021s] operator Keff assembled, 1092420 free dofs
+[N40s_Keff] [  2152s] factorised
+[N40s_Keff] [  2157s] saved logs/l5_twoway/t115/shell_N40s_Keff.json; box 0.6R -0.47124 deg, slab 0.6R -0.42484 deg
+[N40s_Keff] rc 0
+end 2026-12-23T16:47:00-03:00; failed=0 of 4

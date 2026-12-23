@@ -1,0 +1,103 @@
+slurmstepd: error: Unable to create TMPDIR [/tmp/gpVHQveS/gaLwDx62]: No such file or directory
+slurmstepd: error: Setting TMPDIR to /tmp
+README.md: OK
+job 11797523 T115 prisms start 2026-12-23T16:25:16-03:00; tree 6d34e907; snapshot logs/l5_twoway/t115/snapshot_J2; tool sha 01b509bec294d43c
+env: V2_BLADE_MESHER=gmsh
+env: IEA15_DECK_DIR=/scratch/leahk/eduardo.donestevez/fem-shell/tests/IEA15MW/validation papers/github-IEA-15-240-RWT/OpenFAST/IEA-15-240-RWT
+[F40x e090] {"describe": "GmshBladeMesh yaml=prism_eta090.yaml sizing=chord-scaled chord_divisions=40 span_aspect=1.33333 min_band_elements=2 min_band_fraction=1 skin_reference=mid eta_bounds=(0.0, 1.0) tip_cap=False", "n_nodes_raw": 29585, "n_elements": 30096, "seconds_mesher": 231.88847541809082}
+[F40x e090] {"G-y": {"outline_max_diff_m": 0.0009632808450232844, "skin_cell_thickness_max_diff": 0.0, "web_cell_thickness_max_diff": 0.0, "nd_arc_max_diff": 0.0, "n_points": [17, 17]}, "G-ax": {"c_min": -0.7589624929727067, "c_max": 1.5058400094060655, "c_min_expected": -0.7591496182413654, "c_max_expected": 1.5058400094060653, "twist_deg": -2.096201561588503, "chord": 2.264989627647431, "offset": 0.7591496182413654, "ref_xy": [-0.0, -2.8991359316098153], "c_hat": [-0.9993308208866755, -0.03657745789367115, 0.0], "h_hat": [-0.03657745789367115, 0.9993308208866755, 0.0]}}
+[F40x e090] [    16s] mesh P: 29585 nodes 30096 elements; variant free
+[F40x e090] [   118s] c_sc -0.1388 (mid -0.1379) h_sc +0.0319 GJ 1.2268e+07; solid c +nan
+[F40x e090] prism F40x_e090: rings 305 c_sc -0.13875 h_sc +0.03192 GJ 1.22683e+07 G-T True (436 s)
+[F40x e076] {"describe": "GmshBladeMesh yaml=prism_eta076.yaml sizing=chord-scaled chord_divisions=40 span_aspect=1.33333 min_band_elements=2 min_band_fraction=1 skin_reference=mid eta_bounds=(0.0, 1.0) tip_cap=False", "n_nodes_raw": 30784, "n_elements": 31270, "seconds_mesher": 245.77077913284302}
+[F40x e076] {"G-y": {"outline_max_diff_m": 0.0008011469662456694, "skin_cell_thickness_max_diff": 0.0, "web_cell_thickness_max_diff": 0.0, "nd_arc_max_diff": 0.0, "n_points": [19, 19]}, "G-ax": {"c_min": -0.9070425291581367, "c_max": 2.0436188710158847, "c_min_expected": -0.9073049334403503, "c_max_expected": 2.0436188710158842, "twist_deg": -1.3954127593832935, "chord": 2.9509238044562345, "offset": 0.9073049334403503, "ref_xy": [-0.0, -1.6135093412200145], "c_hat": [-0.9997034426772387, -0.024352139521550995, 0.0], "h_hat": [-0.024352139521550995, 0.9997034426772387, 0.0]}}
+[F40x e076] [    10s] mesh P: 30784 nodes 31270 elements; variant free
+[F40x e076] [   123s] c_sc -0.2324 (mid -0.2345) h_sc +0.0330 GJ 4.0866e+07; solid c +nan
+[F40x e076] prism F40x_e076: rings 296 c_sc -0.23242 h_sc +0.03300 GJ 4.08659e+07 G-T True (436 s)
+[F40x e090] rc 0
+[F40x e065] {"describe": "GmshBladeMesh yaml=prism_eta065.yaml sizing=chord-scaled chord_divisions=40 span_aspect=1.33333 min_band_elements=2 min_band_fraction=1 skin_reference=mid eta_bounds=(0.0, 1.0) tip_cap=False", "n_nodes_raw": 29536, "n_elements": 29998, "seconds_mesher": 272.2949740886688}
+[F40x e065] {"G-y": {"outline_max_diff_m": 0.0006933794038820329, "skin_cell_thickness_max_diff": 0.0, "web_cell_thickness_max_diff": 0.0, "nd_arc_max_diff": 0.0, "n_points": [19, 19]}, "G-ax": {"c_min": -1.0091602680565568, "c_max": 2.4386367383388423, "c_min_expected": -1.0092117524865731, "c_max_expected": 2.4386367383388428, "twist_deg": 0.07035782373693132, "chord": 3.447848490825416, "offset": 1.0092117524865731, "ref_xy": [-0.0, -0.8117120571604649], "c_hat": [-0.999999246037961, 0.0012279753701315746, 0.0], "h_hat": [0.0012279753701315746, 0.999999246037961, 0.0]}}
+[F40x e065] [     9s] mesh P: 29536 nodes 29998 elements; variant free
+[F40x e065] [    85s] c_sc -0.1702 (mid -0.1709) h_sc +0.0396 GJ 8.7287e+07; solid c +nan
+[F40x e065] prism F40x_e065: rings 284 c_sc -0.17016 h_sc +0.03964 GJ 8.72868e+07 G-T True (436 s)
+[F40x e076] rc 0
+[F40x e065] rc 0
+[F40x e038] {"describe": "GmshBladeMesh yaml=prism_eta038.yaml sizing=chord-scaled chord_divisions=40 span_aspect=1.33333 min_band_elements=2 min_band_fraction=1 skin_reference=mid eta_bounds=(0.0, 1.0) tip_cap=False", "n_nodes_raw": 32928, "n_elements": 33402, "seconds_mesher": 270.6840407848358}
+[F40x e038] {"G-y": {"outline_max_diff_m": 1.8236364040413733e-05, "skin_cell_thickness_max_diff": 0.0, "web_cell_thickness_max_diff": 0.0, "nd_arc_max_diff": 0.0, "n_points": [19, 19]}, "G-ax": {"c_min": -1.457094939121047, "c_max": 3.354541890762121, "c_min_expected": -1.4572070203694605, "c_max_expected": 3.354541890762121, "twist_deg": 3.5933983850831304, "chord": 4.811748911131581, "offset": 1.4572070203694605, "ref_xy": [-0.0, 0.2174367761679353], "c_hat": [-0.9980339565219406, 0.06267552655671307, 0.0], "h_hat": [0.06267552655671307, 0.9980339565219406, 0.0]}}
+[F40x e038] [    14s] mesh P: 32928 nodes 33402 elements; variant free
+[F40x e038] [   101s] c_sc -0.1096 (mid -0.1111) h_sc +0.0495 GJ 3.9516e+08; solid c +nan
+[F40x e038] prism F40x_e038: rings 294 c_sc -0.10956 h_sc +0.04954 GJ 3.95155e+08 G-T True (436 s)
+[F40x e038] rc 0
+[F40x e080] {"describe": "GmshBladeMesh yaml=prism_eta080.yaml sizing=chord-scaled chord_divisions=40 span_aspect=1.33333 min_band_elements=2 min_band_fraction=1 skin_reference=mid eta_bounds=(0.0, 1.0) tip_cap=False", "n_nodes_raw": 28560, "n_elements": 29016, "seconds_mesher": 282.104017496109}
+[F40x e080] {"G-y": {"outline_max_diff_m": 0.0008622074715138872, "skin_cell_thickness_max_diff": 0.0, "web_cell_thickness_max_diff": 0.0, "nd_arc_max_diff": 0.0, "n_points": [19, 19]}, "G-ax": {"c_min": -0.8679904225999752, "c_max": 1.8997618536578884, "c_min_expected": -0.8682116747212716, "c_max_expected": 1.899761853657888, "twist_deg": -1.9309117998810708, "chord": 2.7679735283791596, "offset": 0.8682116747212716, "ref_xy": [-0.0, -1.95520279831697], "c_hat": [-0.9994321828463381, -0.033694389607232096, 0.0], "h_hat": [-0.033694389607232096, 0.9994321828463381, 0.0]}}
+[F40x e080] [    14s] mesh P: 28560 nodes 29016 elements; variant free
+[F40x e080] [   113s] c_sc -0.2776 (mid -0.2800) h_sc +0.0395 GJ 2.9513e+07; solid c +nan
+[F40x e080] prism F40x_e080: rings 280 c_sc -0.27761 h_sc +0.03949 GJ 2.95125e+07 G-T True (459 s)
+[F40x e080] rc 0
+[F40x e042] {"describe": "GmshBladeMesh yaml=prism_eta042.yaml sizing=chord-scaled chord_divisions=40 span_aspect=1.33333 min_band_elements=2 min_band_fraction=1 skin_reference=mid eta_bounds=(0.0, 1.0) tip_cap=False", "n_nodes_raw": 33245, "n_elements": 33744, "seconds_mesher": 300.13573145866394}
+[F40x e042] {"G-y": {"outline_max_diff_m": 0.00011106419088002806, "skin_cell_thickness_max_diff": 0.0, "web_cell_thickness_max_diff": 0.0, "nd_arc_max_diff": 0.0, "n_points": [19, 19]}, "G-ax": {"c_min": -1.3655599292267508, "c_max": 3.22301820693384, "c_min_expected": -1.3656566456269625, "c_max_expected": 3.22301820693384, "twist_deg": 2.874925047403956, "chord": 4.5886748525608025, "offset": 1.3656566456269625, "ref_xy": [-0.0, 0.1655447260133513], "c_hat": [-0.9987414030602356, 0.05015585522421065, 0.0], "h_hat": [0.05015585522421065, 0.9987414030602356, 0.0]}}
+[F40x e042] [    15s] mesh P: 33245 nodes 33744 elements; variant free
+[F40x e042] [    99s] c_sc -0.0956 (mid -0.0973) h_sc +0.0409 GJ 3.3094e+08; solid c +nan
+[F40x e042] prism F40x_e042: rings 305 c_sc -0.09563 h_sc +0.04090 GJ 3.30936e+08 G-T True (461 s)
+[F40x e042] rc 0
+[F40x e095] {"describe": "GmshBladeMesh yaml=prism_eta095.yaml sizing=chord-scaled chord_divisions=40 span_aspect=1.33333 min_band_elements=2 min_band_fraction=1 skin_reference=mid eta_bounds=(0.0, 1.0) tip_cap=False", "n_nodes_raw": 30968, "n_elements": 31500, "seconds_mesher": 306.2800660133362}
+[F40x e095] {"G-y": {"outline_max_diff_m": 0.0009775752518272895, "skin_cell_thickness_max_diff": 0.0, "web_cell_thickness_max_diff": 0.0, "nd_arc_max_diff": 0.0, "n_points": [17, 17]}, "G-ax": {"c_min": -0.6955373565496996, "c_max": 1.2940832857219504, "c_min_expected": -0.6956924301955757, "c_max_expected": 1.2940832857219502, "twist_deg": -1.8078722722640483, "chord": 1.9897757159175258, "offset": 0.6956924301955757, "ref_xy": [-0.0, -3.431612342613222], "c_hat": [-0.9995022351851419, -0.031548088054671554, 0.0], "h_hat": [-0.031548088054671554, 0.9995022351851419, 0.0]}}
+[F40x e095] [     9s] mesh P: 30968 nodes 31500 elements; variant free
+[F40x e095] [    94s] c_sc -0.2001 (mid -0.2031) h_sc +0.0281 GJ 6.0319e+06; solid c +nan
+[F40x e095] prism F40x_e095: rings 316 c_sc -0.20012 h_sc +0.02807 GJ 6.03194e+06 G-T True (462 s)
+[F40x e095] rc 0
+[F40x e070] {"describe": "GmshBladeMesh yaml=prism_eta070.yaml sizing=chord-scaled chord_divisions=40 span_aspect=1.33333 min_band_elements=2 min_band_fraction=1 skin_reference=mid eta_bounds=(0.0, 1.0) tip_cap=False", "n_nodes_raw": 31621, "n_elements": 32130, "seconds_mesher": 314.26033639907837}
+[F40x e070] {"G-y": {"outline_max_diff_m": 0.0006635584308041231, "skin_cell_thickness_max_diff": 0.0, "web_cell_thickness_max_diff": 0.0, "nd_arc_max_diff": 0.0, "n_points": [19, 19]}, "G-ax": {"c_min": -0.9605258913336161, "c_max": 2.259107243531357, "c_min_expected": -0.9617174304507059, "c_max_expected": 2.259107243531357, "twist_deg": -0.48465558664474895, "chord": 3.220824673982063, "offset": 0.9617174304507059, "ref_xy": [-0.0, -1.1521071485143493], "c_hat": [-0.9999642242624068, -0.008458734851199187, 0.0], "h_hat": [-0.008458734851199187, 0.9999642242624068, 0.0]}}
+[F40x e070] [    14s] mesh P: 31621 nodes 32130 elements; variant free
+[F40x e070] [    88s] c_sc -0.2053 (mid -0.2065) h_sc +0.0359 GJ 6.0734e+07; solid c +nan
+[F40x e070] prism F40x_e070: rings 307 c_sc -0.20530 h_sc +0.03591 GJ 6.07341e+07 G-T True (463 s)
+[F40x e070] rc 0
+[F40x e050] {"describe": "GmshBladeMesh yaml=prism_eta050.yaml sizing=chord-scaled chord_divisions=40 span_aspect=1.33333 min_band_elements=2 min_band_fraction=1 skin_reference=mid eta_bounds=(0.0, 1.0) tip_cap=False", "n_nodes_raw": 34882, "n_elements": 35425, "seconds_mesher": 311.71942830085754}
+[F40x e050] {"G-y": {"outline_max_diff_m": 0.0002490247619201247, "skin_cell_thickness_max_diff": 0.0, "web_cell_thickness_max_diff": 0.0, "nd_arc_max_diff": 0.0, "n_points": [19, 19]}, "G-ax": {"c_min": -1.2016714455043447, "c_max": 2.9521120000850543, "c_min_expected": -1.2022665350966557, "c_max_expected": 2.9521120000850543, "twist_deg": 1.6919059469158972, "chord": 4.15437853518171, "offset": 1.2022665350966557, "ref_xy": [-0.0, -0.05517795317044102], "c_hat": [-0.9995640410327508, 0.0295250380910389, 0.0], "h_hat": [0.0295250380910389, 0.9995640410327508, 0.0]}}
+[F40x e050] [    16s] mesh P: 34882 nodes 35425 elements; variant free
+[F40x e050] [    90s] c_sc -0.1069 (mid -0.1081) h_sc +0.0360 GJ 2.1519e+08; solid c +nan
+[F40x e050] prism F40x_e050: rings 326 c_sc -0.10694 h_sc +0.03602 GJ 2.15189e+08 G-T True (463 s)
+[F40x e050] rc 0
+[F40x e060] {"describe": "GmshBladeMesh yaml=prism_eta060.yaml sizing=chord-scaled chord_divisions=40 span_aspect=1.33333 min_band_elements=2 min_band_fraction=1 skin_reference=mid eta_bounds=(0.0, 1.0) tip_cap=False", "n_nodes_raw": 31779, "n_elements": 32264, "seconds_mesher": 293.24909353256226}
+[F40x e060] {"G-y": {"outline_max_diff_m": 0.0006263654286158826, "skin_cell_thickness_max_diff": 0.0, "web_cell_thickness_max_diff": 0.0, "nd_arc_max_diff": 0.0, "n_points": [19, 19]}, "G-ax": {"c_min": -1.0608323931875205, "c_max": 2.611440762423615, "c_min_expected": -1.060891485915488, "c_max_expected": 2.6114407624236144, "twist_deg": 0.5561262736018772, "chord": 3.6723322483391025, "offset": 1.060891485915488, "ref_xy": [-0.0, -0.4941846308045336], "c_hat": [-0.9999528948754328, 0.009706082126258751, 0.0], "h_hat": [0.009706082126258751, 0.9999528948754328, 0.0]}}
+[F40x e060] [    14s] mesh P: 31779 nodes 32264 elements; variant free
+[F40x e060] [   112s] c_sc -0.1276 (mid -0.1283) h_sc +0.0416 GJ 1.2131e+08; solid c +nan
+[F40x e060] prism F40x_e060: rings 297 c_sc -0.12759 h_sc +0.04164 GJ 1.21313e+08 G-T True (465 s)
+[F40x e060] rc 0
+[F40x e055] {"describe": "GmshBladeMesh yaml=prism_eta055.yaml sizing=chord-scaled chord_divisions=40 span_aspect=1.33333 min_band_elements=2 min_band_fraction=1 skin_reference=mid eta_bounds=(0.0, 1.0) tip_cap=False", "n_nodes_raw": 34650, "n_elements": 35168, "seconds_mesher": 276.5689129829407}
+[F40x e055] {"G-y": {"outline_max_diff_m": 0.00037914284368123496, "skin_cell_thickness_max_diff": 0.0, "web_cell_thickness_max_diff": 0.0, "nd_arc_max_diff": 0.0, "n_points": [19, 19]}, "G-ax": {"c_min": -1.1234869903523323, "c_max": 2.7804723238097373, "c_min_expected": -1.1238270049088266, "c_max_expected": 2.7804723238097373, "twist_deg": 1.0759084239483028, "chord": 3.904299328718564, "offset": 1.1238270049088266, "ref_xy": [-0.0, -0.2363454604710642], "c_hat": [-0.9998236958263186, 0.01877704087978954, 0.0], "h_hat": [0.01877704087978954, 0.9998236958263186, 0.0]}}
+[F40x e055] [    11s] mesh P: 34650 nodes 35168 elements; variant free
+[F40x e055] [   130s] c_sc -0.1056 (mid -0.1065) h_sc +0.0387 GJ 1.6266e+08; solid c +nan
+[F40x e055] prism F40x_e055: rings 315 c_sc -0.10562 h_sc +0.03865 GJ 1.62659e+08 G-T True (466 s)
+[F40x e055] rc 0
+[F40x e035] {"describe": "GmshBladeMesh yaml=prism_eta035.yaml sizing=chord-scaled chord_divisions=40 span_aspect=1.33333 min_band_elements=2 min_band_fraction=1 skin_reference=mid eta_bounds=(0.0, 1.0) tip_cap=False", "n_nodes_raw": 34770, "n_elements": 35264, "seconds_mesher": 316.8249635696411}
+[F40x e035] {"G-y": {"outline_max_diff_m": 2.7619139859602626e-06, "skin_cell_thickness_max_diff": 0.0, "web_cell_thickness_max_diff": 0.0, "nd_arc_max_diff": 0.0, "n_points": [19, 19]}, "G-ax": {"c_min": -1.5309484535202484, "c_max": 3.4676198026502294, "c_min_expected": -1.5309055273050831, "c_max_expected": 3.46761980265023, "twist_deg": 4.226091029009341, "chord": 4.998525329955313, "offset": 1.5309055273050831, "ref_xy": [-0.0, 0.23156973917380022], "c_hat": [-0.9972810230239003, 0.0736923409616142, 0.0], "h_hat": [0.0736923409616142, 0.9972810230239003, 0.0]}}
+[F40x e035] [    11s] mesh P: 34770 nodes 35264 elements; variant free
+[F40x e035] [    96s] c_sc -0.1040 (mid -0.1055) h_sc +0.0575 GJ 4.5736e+08; solid c +nan
+[F40x e035] prism F40x_e035: rings 305 c_sc -0.10405 h_sc +0.05746 GJ 4.57359e+08 G-T True (470 s)
+[F40x e035] rc 0
+[F40x e025] {"describe": "GmshBladeMesh yaml=prism_eta025.yaml sizing=chord-scaled chord_divisions=40 span_aspect=1.33333 min_band_elements=2 min_band_fraction=1 skin_reference=mid eta_bounds=(0.0, 1.0) tip_cap=False", "n_nodes_raw": 36652, "n_elements": 37147, "seconds_mesher": 312.56275248527527}
+[F40x e025] {"G-y": {"outline_max_diff_m": 2.70222507703366e-07, "skin_cell_thickness_max_diff": 0.0, "web_cell_thickness_max_diff": 0.0, "nd_arc_max_diff": 0.0, "n_points": [17, 17]}, "G-ax": {"c_min": -1.833704493040764, "c_max": 3.849896033455412, "c_min_expected": -1.8334374751261717, "c_max_expected": 3.8498960334554115, "twist_deg": 7.030751139243669, "chord": 5.683333508581583, "offset": 1.8334374751261717, "ref_xy": [-0.0, 0.24906598730714383], "c_hat": [-0.992480600361793, 0.1224020339107772, 0.0], "h_hat": [0.1224020339107772, 0.992480600361793, 0.0]}}
+[F40x e025] [    16s] mesh P: 36652 nodes 37147 elements; variant free
+[F40x e025] [   103s] c_sc -0.1782 (mid -0.1823) h_sc +0.0671 GJ 1.0245e+09; solid c +nan
+[F40x e025] prism F40x_e025: rings 308 c_sc -0.17817 h_sc +0.06711 GJ 1.02455e+09 G-T True (472 s)
+[F40x e025] rc 0
+[F40x e040] {"describe": "GmshBladeMesh yaml=prism_eta040.yaml sizing=chord-scaled chord_divisions=40 span_aspect=1.33333 min_band_elements=2 min_band_fraction=1 skin_reference=mid eta_bounds=(0.0, 1.0) tip_cap=False", "n_nodes_raw": 42448, "n_elements": 43092, "seconds_mesher": 324.1865406036377}
+[F40x e040] {"G-y": {"outline_max_diff_m": 4.986583426780378e-05, "skin_cell_thickness_max_diff": 0.0, "web_cell_thickness_max_diff": 0.0, "nd_arc_max_diff": 0.0, "n_points": [19, 19]}, "G-ax": {"c_min": -1.411143618056865, "c_max": 3.2884754950321162, "c_min_expected": -1.411248496947844, "c_max_expected": 3.288475495032116, "twist_deg": 3.2208918019622033, "chord": 4.69972399197996, "offset": 1.411248496947844, "ref_xy": [-0.0, 0.19754707231127897], "c_hat": [-0.9984203435721359, 0.056185563459825554, 0.0], "h_hat": [0.056185563459825554, 0.9984203435721359, 0.0]}}
+[F40x e040] [    14s] mesh P: 42448 nodes 43092 elements; variant free
+[F40x e040] [   103s] c_sc -0.1090 (mid -0.1106) h_sc +0.0449 GJ 3.6035e+08; solid c +nan
+[F40x e040] prism F40x_e040: rings 379 c_sc -0.10904 h_sc +0.04485 GJ 3.60349e+08 G-T True (484 s)
+[F40x e040] rc 0
+[F40x e030] {"describe": "GmshBladeMesh yaml=prism_eta030.yaml sizing=chord-scaled chord_divisions=40 span_aspect=1.33333 min_band_elements=2 min_band_fraction=1 skin_reference=mid eta_bounds=(0.0, 1.0) tip_cap=False", "n_nodes_raw": 38259, "n_elements": 38794, "seconds_mesher": 346.6816825866699}
+[F40x e030] {"G-y": {"outline_max_diff_m": 1.2560955966467446e-06, "skin_cell_thickness_max_diff": 0.0, "web_cell_thickness_max_diff": 0.0, "nd_arc_max_diff": 0.0, "n_points": [19, 19]}, "G-ax": {"c_min": -1.677437128998826, "c_max": 3.691482093589321, "c_min_expected": -1.6769898145109283, "c_max_expected": 3.6914820935893213, "twist_deg": 5.518650034227732, "chord": 5.36847190810025, "offset": 1.6769898145109283, "ref_xy": [-0.0, 0.24243687056312122], "c_hat": [-0.9953649474110056, 0.09616975338164294, 0.0], "h_hat": [0.09616975338164294, 0.9953649474110056, 0.0]}}
+[F40x e030] [    11s] mesh P: 38259 nodes 38794 elements; variant free
+[F40x e030] [    84s] c_sc -0.1338 (mid -0.1356) h_sc +0.0656 GJ 6.1905e+08; solid c +nan
+[F40x e030] prism F40x_e030: rings 327 c_sc -0.13376 h_sc +0.06561 GJ 6.19052e+08 G-T True (488 s)
+[F40x e030] rc 0
+[F40x e045] {"describe": "GmshBladeMesh yaml=prism_eta045.yaml sizing=chord-scaled chord_divisions=40 span_aspect=1.33333 min_band_elements=2 min_band_fraction=1 skin_reference=mid eta_bounds=(0.0, 1.0) tip_cap=False", "n_nodes_raw": 58860, "n_elements": 59829, "seconds_mesher": 421.2314887046814}
+[F40x e045] {"G-y": {"outline_max_diff_m": 0.000184939913778992, "skin_cell_thickness_max_diff": 0.0, "web_cell_thickness_max_diff": 0.0, "nd_arc_max_diff": 0.0, "n_points": [19, 19]}, "G-ax": {"c_min": -1.299522204073011, "c_max": 3.1229742625887713, "c_min_expected": -1.2996012113924469, "c_max_expected": 3.1229742625887713, "twist_deg": 2.396733126490014, "chord": 4.422575473981218, "offset": 1.2996012113924469, "ref_xy": [-0.0, 0.09580173194711306], "c_hat": [-0.9991252161281935, 0.04181868597637519, 0.0], "h_hat": [0.04181868597637519, 0.9991252161281935, 0.0]}}
+[F40x e045] [     8s] mesh P: 58860 nodes 59829 elements; variant free
+[F40x e045] [    74s] c_sc -0.0921 (mid -0.0935) h_sc +0.0377 GJ 2.8313e+08; solid c +nan
+[F40x e045] prism F40x_e045: rings 540 c_sc -0.09208 h_sc +0.03767 GJ 2.83133e+08 G-T True (552 s)
+[F40x e045] rc 0
+end 2026-12-23T16:34:47-03:00; xargs rc 0; 16 prism json files

@@ -246,10 +246,13 @@ def theta_at_z(ref_r, deg, z: float) -> float:
 TORQUE_FRAMES = ("tangent", "z")
 
 
-def torsion_from_read_rad(read_rad: float, s_x: float, s_y: float, ux_p: float, uy_p: float) -> float:
-    """The torsion tau about the tangent from the production read (the span component of the rigid rotation vector, addendum 3 A20): ``tau = N read + s_y u_x' - s_x u_y'`` with ``N = sqrt(1 + s^2)`` and
-    ``u'`` the slope of the centroid line (small-slope form of ``theta = tau t + t x u'``)."""
-    return float(np.sqrt(1.0 + s_x**2 + s_y**2) * read_rad + s_y * ux_p - s_x * uy_p)
+def torsion_from_read_rad(read_rad: float, s_x: float, s_y: float, ux_p: float, uy_p: float, arclength: bool = True) -> float:
+    """The torsion tau about the tangent from the production read (the span component of the rigid rotation vector, addendum 3 A20): ``tau = N read + (s_y u_x' - s_x u_y') / N`` with ``N = sqrt(1 + s^2)`` and
+    ``u' = d u / d z`` the slope of the centroid line: the beam kinematics ``theta = tau t + t x d u / d s`` has ``d u / d s = u' / N`` (T115, the verifier's advisory of T113).  ``arclength=False`` is the form
+    of T112 / T113, without that factor (``tau = N read + s_y u_x' - s_x u_y'``), kept so that the committed results stay recomputable."""
+    n = float(np.sqrt(1.0 + s_x**2 + s_y**2))
+    corr = s_y * ux_p - s_x * uy_p
+    return float(n * read_rad + (corr / n if arclength else corr))
 
 
 def a_k_at_radius(frac: float, ref_r, theta_deg, X, F, prisms: dict, axis: Axis, dz: float = 0.1, torque_frame: str = "tangent", etas: list[float] | None = None) -> dict:
@@ -486,6 +489,31 @@ def relative_residual(K, free, u, f) -> float:
     return float(np.linalg.norm(sp.csr_matrix(K)[free][:, free] @ u[free] - f[free]) / np.linalg.norm(f[free]))
 
 
+def backward_error(K, free, u, f) -> dict:
+    """The normwise backward error of the stored solution of the system that was factored (Rigal-Gaches, T115): ``eta = ||r|| / (||K_ff|| ||u_f|| + ||f_f||)`` with ``r = K_ff u_f - f_f`` on the free dofs, every
+    norm the INFINITY norm (the matrix norm is the maximum absolute row sum of ``K_ff``, computed from the assembled matrix; the vectors mix translations [m] and rotations [rad] as the solve does).  ``eta`` is the
+    relative size of the smallest perturbation of ``K_ff`` (and ``f_f``) for which ``u_f`` is the exact solution."""
+    import scipy.sparse as sp
+
+    free = np.asarray(free)
+    kff = sp.csr_matrix(K)[free][:, free]
+    uf, ff = np.asarray(u, float)[free], np.asarray(f, float)[free]
+    k_norm = float(abs(kff).sum(axis=1).max())
+    u_norm, f_norm = float(np.linalg.norm(uf, np.inf)), float(np.linalg.norm(ff, np.inf))
+    resid = float(np.linalg.norm(kff @ uf - ff, np.inf))
+    return {"norm": "inf", "k_norm": k_norm, "u_norm": u_norm, "f_norm": f_norm, "resid_norm": resid, "eta": resid / (k_norm * u_norm + f_norm)}
+
+
+def means_for(a) -> Path:
+    """The nodal load field of a shell run: the stored means of the run's own coupled run (``MEANS``, N20 / N30) unless the driver names one (``a.means``; N40 has no coupled run of its own, T115)."""
+    named = getattr(a, "means", None)
+    if named:
+        return Path(named)
+    if a.n not in MEANS:
+        raise SystemExit(f"N{a.n} has no coupled run of its own: name the load field (means)")
+    return MEANS[a.n]
+
+
 def field_arrays(Xc, sup, u, f, dpn: int) -> dict:
     """What a stored displacement field keeps (T113): the nodes' coordinates ``X`` (n, 3; the coned mesh, rotor frame), the coupling mask ``sup``, the full displacement ``u`` (n, dpn: three translations and the
     rotations) and the translational part ``F`` (n, 3) of the load the solve applied (aero field, plus the centrifugal load for K_eff)."""
@@ -534,6 +562,7 @@ def cmd_shell(a) -> int:
     os.environ.setdefault("V2_BLADE_MESHER", "gmsh")
     os.environ["V2_BLADE_CHORD_DIVISIONS"] = str(a.n)
     sys.path.insert(0, str(REPO))
+    means = means_for(a)
     if a.kind == "run" and a.n != 20:
         raise SystemExit("kind run needs the stored field in the shell's node order: N20 only (README addendum 2)")
     import l5tw_t33_twist_diag as T33
@@ -546,12 +575,12 @@ def cmd_shell(a) -> int:
     structure_path = T33.structure_path
     T33.structure_path = lambda _m: structure_path(f"n{a.n}")  # the T98 Context hard-codes the n20 structure
     try:
-        cx = R98.Context(a.kind, MEANS[a.n], chord_divisions=float(a.n))
+        cx = R98.Context(a.kind, means, chord_divisions=float(a.n))
     finally:
         T33.structure_path = structure_path
     ref_r_part = np.asarray(cx.prod._ref_r, float)
     stamp(f"N{a.n}: {len(cx.Xc)} nodes, {cx.n_dof} dofs, {len(cx.prod._strip_ring_indices)} strips; structure ref_r == participant ref_r: {bool(np.allclose(cx.ref_r, ref_r_part, atol=1e-9))}")
-    f64 = cx.means_field(MEANS[a.n])
+    f64 = cx.means_field(means)
     if a.op == "Keff":
         K, free, f_cf = cx.X5.rotating_system(cx.asm, cx.mesh, cx.bp)
         f = cx.dof(f64) + f_cf
@@ -566,20 +595,21 @@ def cmd_shell(a) -> int:
     t_fact = time.time() - t0
     stamp("factorised" if not a.smoke else "smoke: factorisation skipped")
     u = solver.solve(f)
-    resid = None
+    resid, bwd = None, None
     fields = getattr(a, "fields", None)
     if fields is not None:  # T113: the displacement field itself is stored, with the residual of the stored solution of the system that was factored
         if not a.smoke:
             resid = relative_residual(K, free, u, f)
+            bwd = backward_error(K, free, u, f)  # T115: with the norm of K_ff measured in this run
         Path(fields).parent.mkdir(parents=True, exist_ok=True)
         np.savez_compressed(fields, **field_arrays(cx.Xc, cx.sup, u, f, cx.dpn))
     Ur = np.column_stack([u[d::cx.dpn] for d in range(3)])
     rec = cx.read(Ur, f, u, profile=True)
-    doc = {"config": {"n": a.n, "op": a.op, "means": str(MEANS[a.n]), "means_sha256": sha256_of(MEANS[a.n]), "preset_sha256": preset, "node_count": int(len(cx.Xc)), "n_dof": int(cx.n_dof), "n_free": int(len(free)), "cone_deg": CONE,
+    doc = {"config": {"n": a.n, "op": a.op, "means": str(means), "means_sha256": sha256_of(means), "preset_sha256": preset, "node_count": int(len(cx.Xc)), "n_dof": int(cx.n_dof), "n_free": int(len(free)), "cone_deg": CONE,
                       "env": {k: v for k, v in sorted(os.environ.items()) if k.startswith(("V2_BLADE", "IEA15", "OMP_", "SLURM_JOB_ID"))}, "aeroelast": sys.modules["aeroelast"].__file__,
                       "box_fallback_strips": list(cx.box_fallback), "mesh_kind": a.kind, "n_nodes_moved_to_run_coordinates": None if cx.moved_nodes is None else int(cx.moved_nodes.sum()), "structure_ref_r_equals_participant": bool(np.allclose(cx.ref_r, ref_r_part, atol=1e-9)),
                       "T112_tool_sha256": sha256_of(Path(__file__)), "smoke": bool(a.smoke),
-                      "fields_file": None if fields is None else str(fields), "fields_sha256": None if fields is None else sha256_of(Path(fields)), "residual_rel": resid},
+                      "fields_file": None if fields is None else str(fields), "fields_sha256": None if fields is None else sha256_of(Path(fields)), "residual_rel": resid, "backward_error": bwd},
            "ref_r": cx.ref_r.tolist(), "box_strip_deg": rec["box_strip_deg"], "ring_strip_deg": rec["ring_strip_deg"], "box": rec["box"], "slab": rec["slab"], "work_J": rec["work_J"],
            "load_resultant_rotor_frame_N": f64.sum(axis=0).tolist(), "timing": {"factored_s": t_fact, "elapsed_s": time.time() - t0}}
     a.out.parent.mkdir(parents=True, exist_ok=True)
@@ -700,7 +730,7 @@ def cmd_read(a) -> int:  # noqa: PLR0915
                     s_ = axis.slope_xy(zq / L_BLADE)
                     ux, uy = edge_slopes_of[n](zq)
                     rd = math.radians(theta_at_z(sh["ref_r"], sh["box_strip_deg"], zq))
-                    dtau.append(math.degrees(torsion_from_read_rad(rd, s_[0], s_[1], ux, uy) - rd))
+                    dtau.append(math.degrees(torsion_from_read_rad(rd, s_[0], s_[1], ux, uy, arclength=False) - rd))
                 r["info_A_K_torsion_about_tangent"] = r["A_K"] + dtau[1] - dtau[0]
                 r["info_read_axis_term_deg"] = {"at_eta0.25": dtau[0], "at_radius": dtau[1]}
             r["G-sc"] = res["gates"]["G-sc"]["per_radius"][str(f)]["pass"]

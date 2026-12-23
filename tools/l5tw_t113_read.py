@@ -197,15 +197,16 @@ def _blade(X, F):
     return C5.to_blade_frame_points(np.asarray(X, float), T112.CONE, (0.0, 0.0, -T112.HUB)), C5.to_blade_frame_vectors(np.asarray(F, float), T112.CONE)
 
 
-def _read_axis_term(slopes, ref_r, box_deg, axis, frac):
-    """``(d tau(z_r) - d tau(z_0), {at_eta0.25, at_radius})`` in deg: tau = N read + s_y u_x' - s_x u_y' at the two ends of the integral (T112 A20)."""
+def _read_axis_term(slopes, ref_r, box_deg, axis, frac, arclength: bool = False):
+    """``(d tau(z_r) - d tau(z_0), {at_eta0.25, at_radius})`` in deg: tau of ``T112.torsion_from_read_rad`` at the two ends of the integral (T112 A20).  ``arclength=False`` (this stage's default) is the committed T113
+    form; ``True`` carries the 1 / N of the slope correction (T115)."""
     z0, zr = T112.z_of_eta(T112.ETA0), T112.z_of_frac(frac)
     d = []
     for zq in (z0, zr):
         s_ = axis.slope_xy(zq / T112.L_BLADE)
         ux, uy = slopes(zq)
         rd = math.radians(T112.theta_at_z(ref_r, box_deg, zq))
-        d.append(math.degrees(T112.torsion_from_read_rad(rd, s_[0], s_[1], ux, uy) - rd))
+        d.append(math.degrees(T112.torsion_from_read_rad(rd, s_[0], s_[1], ux, uy, arclength=arclength) - rd))
     return d[1] - d[0], {"at_eta0.25": d[0], "at_radius": d[1]}
 
 
@@ -213,10 +214,11 @@ def cmd_read(a) -> int:  # noqa: PLR0915
     """Gates, A_K tables and the proof (README sections 4 - 6): every gate evaluated and reported, a failed one withholds the numbers on its path."""
     preset = B.check_preset()
     d = a.out
+    arclength = getattr(a, "read_axis", "legacy") == "arclength"  # the committed form unless asked (T115)
     axis = T112.yaml_axis()
     scan = rings_of_scan(d)
     pr = load_prism_set(d)
-    res: dict = {"preset_sha256": preset, "tool_sha256": {"l5tw_t113_read": B.sha256_of(Path(__file__)), "l5tw_t113": B.sha256_of(TOOLS / "l5tw_t113.py"), "l5tw_t112": B.sha256_of(TOOLS / "l5tw_t112.py")}, "gates": {}, "A": {}, "info": {}}
+    res: dict = {"preset_sha256": preset, "tool_sha256": {"l5tw_t113_read": B.sha256_of(Path(__file__)), "l5tw_t113": B.sha256_of(TOOLS / "l5tw_t113.py"), "l5tw_t112": B.sha256_of(TOOLS / "l5tw_t112.py")}, "gates": {}, "A": {}, "info": {}, "read_axis": "arclength" if arclength else "legacy"}
     fam_c = {f: {e: pr[e][f]["c_sc"] for e in pr if f in pr[e]} for f in sorted({f for e in pr for f in pr[e]})}
     res["info"]["c_sc_by_family"] = {f: {str(e): v for e, v in sorted(m.items())} for f, m in fam_c.items()}
     res["info"]["GJ_by_family"] = {f: {str(e): pr[e][f]["GJ"] for e in sorted(pr) if f in pr[e]} for f in fam_c}
@@ -296,8 +298,8 @@ def cmd_read(a) -> int:  # noqa: PLR0915
                 rows[str(f)] = {"A_K": float("nan"), "reason": "prisms missing"}
                 continue
             r = T112.a_k_at_radius(f, js["ref_r"], js["box_strip_deg"], Xb, Fb, prisms_n, axis, etas=ETAS)
-            term, parts = _read_axis_term(slopes_own, js["ref_r"], js["box_strip_deg"], axis, f)
-            term36, parts36 = _read_axis_term(slopes_t36[n], js["ref_r"], js["box_strip_deg"], axis, f)
+            term, parts = _read_axis_term(slopes_own, js["ref_r"], js["box_strip_deg"], axis, f, arclength)
+            term36, parts36 = _read_axis_term(slopes_t36[n], js["ref_r"], js["box_strip_deg"], axis, f, arclength)
             r.update({"A_K_tau": r["A_K"] + term, "read_axis_term_deg": term, "read_axis_parts_deg": parts, "read_axis_term_T36_deg": term36, "read_axis_parts_T36_deg": parts36})
             t112_list = [e for e in T112.ETAS if e in prisms_n]
             if all(e in prisms_n for e in T112.stations_for(T112.eta_of_frac(f), etas=T112.ETAS)):
@@ -418,6 +420,7 @@ def main(argv=None) -> int:
     sub = ap.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("read")
     s.add_argument("--out", type=Path, default=B.T113)
+    s.add_argument("--read-axis", choices=("legacy", "arclength"), default="legacy", help="the read-axis term: legacy (the committed T113 form, default) or arclength (with the 1 / N of the slope correction, T115)")
     s.set_defaults(fn=cmd_read)
     s = sub.add_parser("tables")
     s.add_argument("--out", type=Path, default=B.T113)
