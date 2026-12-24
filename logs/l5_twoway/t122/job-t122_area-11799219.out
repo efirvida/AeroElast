@@ -1,0 +1,57 @@
+README.md: OK
+job 11799219 T122 [solve/N30_S30/2/6/--area solve/N30_S30/3/6/--area solve/N30_S30/4/6/--area solve/N20_S20/2/4/--area solve/N20_S20/3/4/--area solve/N20_S20/4/4/--area] start 2026-12-24T15:56:53-03:00; tree 940f1878; snapshot logs/l5_twoway/t122/snapshot_2
+[solve N20_S20 mb2] WARNING:aeroelast.solvers.bem.fsi_participant:BEM twist estimator box_skin: strips [0, 1, 2, 3, 37, 48, 49, 50, 51, 52] have no junction window within 1.0 m (or fewer than three box nodes) and read the ring (production) estimator
+[solve N20_S20 mb2] WARNING:aeroelast.solvers.bem.force_projection:BEM->shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=53 skipped_rings=0 (rings, in 0 of 53 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+[solve N20_S20 mb2] [   195s] N20_S20 mb2: 38485 nodes; load force rel 1.3e-04; regions {np.str_('cap'): 6477, np.str_('le'): 6543, np.str_('noweb'): 4901, np.str_('te'): 15170, np.str_('web'): 5394}
+[solve N20_S20 mb2] [   195s] area-weighted load: {'unit_weights_reproduce_production_rel': 1.839395095463398e-15}
+[solve N20_S20 mb2] [   269s] K: factorised, negative pivots 0
+[solve N20_S20 mb2] [   271s] saved N20_S20_mb2_area_K: ring [-0.2781, -2.0167, -3.9072] box [-0.5288, -2.0067, -3.4854]
+[solve N20_S20 mb2] [   283s] Keff: factorised, negative pivots 1
+[solve N20_S20 mb2] [   285s] saved N20_S20_mb2_area_Keff: ring [-0.2759, -2.0503, -4.1692] box [-0.5112, -1.9301, -3.3737]
+[solve N20_S20 mb2] rc 0
+[solve N20_S20 mb3] WARNING:aeroelast.solvers.bem.fsi_participant:BEM twist estimator box_skin: strips [0, 1, 2, 3, 17, 37, 48, 49, 50, 51, 52] have no junction window within 1.0 m (or fewer than three box nodes) and read the ring (production) estimator
+[solve N20_S20 mb3] WARNING:aeroelast.solvers.bem.force_projection:BEM->shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=53 skipped_rings=0 (rings, in 0 of 53 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+[solve N20_S20 mb3] [   191s] N20_S20 mb3: 40166 nodes; load force rel 1.3e-04; regions {np.str_('cap'): 6544, np.str_('le'): 7595, np.str_('noweb'): 5165, np.str_('te'): 15468, np.str_('web'): 5394}
+[solve N20_S20 mb3] [   191s] area-weighted load: {'unit_weights_reproduce_production_rel': 1.6270985447927298e-15}
+[solve N20_S20 mb3] [   272s] K: factorised, negative pivots 0
+[solve N20_S20 mb3] [   274s] saved N20_S20_mb3_area_K: ring [-0.2792, -2.0162, -3.9109] box [-0.5317, -2.0001, -3.4892]
+[solve N20_S20 mb3] [   286s] Keff: factorised, negative pivots 1
+[solve N20_S20 mb3] [   289s] saved N20_S20_mb3_area_Keff: ring [-0.2768, -2.0489, -4.1752] box [-0.5139, -1.9216, -3.3774]
+[solve N20_S20 mb3] rc 0
+[solve N20_S20 mb4] WARNING:aeroelast.solvers.bem.fsi_participant:BEM twist estimator box_skin: strips [0, 1, 2, 3, 5, 39, 40, 48, 49, 50, 51, 52] have no junction window within 1.0 m (or fewer than three box nodes) and read the ring (production) estimator
+[solve N20_S20 mb4] WARNING:aeroelast.solvers.bem.force_projection:BEM->shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=53 skipped_rings=0 (rings, in 0 of 53 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+[solve N20_S20 mb4] [   211s] N20_S20 mb4: 44451 nodes; load force rel 1.3e-04; regions {np.str_('cap'): 7105, np.str_('le'): 9578, np.str_('noweb'): 5534, np.str_('te'): 16840, np.str_('web'): 5394}
+[solve N20_S20 mb4] [   211s] area-weighted load: {'unit_weights_reproduce_production_rel': 9.736487392342172e-15}
+[solve N20_S20 mb4] [   305s] K: factorised, negative pivots 0
+[solve N20_S20 mb4] [   307s] saved N20_S20_mb4_area_K: ring [-0.2705, -1.9833, -3.925] box [-0.5294, -2.1497, -3.4875]
+[solve N20_S20 mb4] [   322s] Keff: factorised, negative pivots 1
+[solve N20_S20 mb4] [   324s] saved N20_S20_mb4_area_Keff: ring [-0.2694, -2.0196, -4.2344] box [-0.5118, -2.1657, -3.3807]
+[solve N20_S20 mb4] rc 0
+[solve N30_S30 mb2] WARNING:aeroelast.solvers.bem.fsi_participant:BEM twist estimator box_skin: strips [0, 1, 2, 3, 48, 49, 50, 51, 52] have no junction window within 1.0 m (or fewer than three box nodes) and read the ring (production) estimator
+[solve N30_S30 mb2] WARNING:aeroelast.solvers.bem.force_projection:BEM->shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=53 skipped_rings=0 (rings, in 0 of 53 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+[solve N30_S30 mb2] [   428s] N30_S30 mb2: 83953 nodes; load force rel 1.3e-04; regions {np.str_('cap'): 13200, np.str_('le'): 14158, np.str_('noweb'): 10001, np.str_('te'): 33322, np.str_('web'): 13272}
+[solve N30_S30 mb2] [   429s] area-weighted load: {'unit_weights_reproduce_production_rel': 2.824395120330748e-15}
+[solve N30_S30 mb2] [   631s] K: factorised, negative pivots 0
+[solve N30_S30 mb2] [   634s] saved N30_S30_mb2_area_K: ring [-0.279, -1.9116, -3.9234] box [-0.5286, -2.0013, -3.5129]
+[solve N30_S30 mb2] [   666s] Keff: factorised, negative pivots 1
+[solve N30_S30 mb2] [   669s] saved N30_S30_mb2_area_Keff: ring [-0.2768, -1.9487, -4.2394] box [-0.5112, -1.9243, -3.4232]
+[solve N30_S30 mb2] rc 0
+[solve N30_S30 mb3] WARNING:aeroelast.solvers.bem.fsi_participant:BEM twist estimator box_skin: strips [0, 1, 2, 3, 48, 49, 50, 51, 52] have no junction window within 1.0 m (or fewer than three box nodes) and read the ring (production) estimator
+[solve N30_S30 mb3] WARNING:aeroelast.solvers.bem.force_projection:BEM->shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=53 skipped_rings=0 (rings, in 0 of 53 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+[solve N30_S30 mb3] [   449s] N30_S30 mb3: 86495 nodes; load force rel 1.3e-04; regions {np.str_('cap'): 13273, np.str_('le'): 15562, np.str_('noweb'): 10040, np.str_('te'): 34348, np.str_('web'): 13272}
+[solve N30_S30 mb3] [   450s] area-weighted load: {'unit_weights_reproduce_production_rel': 2.916105670131427e-15}
+[solve N30_S30 mb3] [   672s] K: factorised, negative pivots 0
+[solve N30_S30 mb3] [   675s] saved N30_S30_mb3_area_K: ring [-0.2799, -1.9423, -3.9217] box [-0.5294, -1.9983, -3.515]
+[solve N30_S30 mb3] [   710s] Keff: factorised, negative pivots 1
+[solve N30_S30 mb3] [   713s] saved N30_S30_mb3_area_Keff: ring [-0.2776, -1.9879, -4.2395] box [-0.512, -1.9204, -3.4255]
+[solve N30_S30 mb3] rc 0
+[solve N30_S30 mb4] WARNING:aeroelast.solvers.bem.fsi_participant:BEM twist estimator box_skin: strips [0, 1, 2, 3, 10, 48, 49, 50, 51, 52] have no junction window within 1.0 m (or fewer than three box nodes) and read the ring (production) estimator
+[solve N30_S30 mb4] WARNING:aeroelast.solvers.bem.force_projection:BEM->shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=53 skipped_rings=0 (rings, in 0 of 53 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+[solve N30_S30 mb4] [   465s] N30_S30 mb4: 90183 nodes; load force rel 1.3e-04; regions {np.str_('cap'): 13395, np.str_('le'): 17670, np.str_('noweb'): 10381, np.str_('te'): 35465, np.str_('web'): 13272}
+[solve N30_S30 mb4] [   466s] area-weighted load: {'unit_weights_reproduce_production_rel': 7.582543198155221e-15}
+[solve N30_S30 mb4] [   697s] K: factorised, negative pivots 0
+[solve N30_S30 mb4] [   700s] saved N30_S30_mb4_area_K: ring [-0.2793, -1.9911, -3.9166] box [-0.5304, -2.0045, -3.5202]
+[solve N30_S30 mb4] [   736s] Keff: factorised, negative pivots 1
+[solve N30_S30 mb4] [   739s] saved N30_S30_mb4_area_Keff: ring [-0.277, -2.0497, -4.2401] box [-0.5128, -1.9301, -3.4307]
+[solve N30_S30 mb4] rc 0
+end 2026-12-24T16:09:17-03:00; failed=0

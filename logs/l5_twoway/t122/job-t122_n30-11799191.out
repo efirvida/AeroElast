@@ -1,0 +1,44 @@
+README.md: OK
+job 11799191 T122 [solve/N30_S30/2/6/--cap solve/N30_S30/3/6 solve/N30_S30/4/6 eig/N30_S30/2/8 eig/N20_S20/2/4] start 2026-12-24T15:40:21-03:00; tree 940f1878; snapshot logs/l5_twoway/t122/snapshot_1
+[eig N20_S20 mb2] WARNING:aeroelast.solvers.bem.fsi_participant:BEM twist estimator box_skin: strips [0, 1, 2, 3, 37, 48, 49, 50, 51, 52] have no junction window within 1.0 m (or fewer than three box nodes) and read the ring (production) estimator
+[eig N20_S20 mb2] WARNING:aeroelast.solvers.bem.force_projection:BEM->shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=53 skipped_rings=0 (rings, in 0 of 53 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+[eig N20_S20 mb2] [   243s] N20_S20 mb2: operators ready
+[eig N20_S20 mb2] [   266s] solved; negative pivots K 0, K_eff 1
+[eig N20_S20 mb2] [   344s] 42 pairs in 3 iterations, mu [-0.2503, 0.2417, 0.2629, 0.3484, 0.3758, 0.3945, 0.4126, 0.414]
+[eig N20_S20 mb2] [   433s] saved; gates {'amplitude_check_rel': 1.0785364387329036e-09, 'orthonormality': 4.312090615658621e-09}; K_G control {'max_outside_translational_blocks_over_max_Kg': 6.052722044689365e-06}; n below {'0.0': 1, '0.2': 1, '0.35': 4, '0.5': 13}
+[eig N20_S20 mb2] rc 0
+[solve N30_S30 mb2] WARNING:aeroelast.solvers.bem.fsi_participant:BEM twist estimator box_skin: strips [0, 1, 2, 3, 48, 49, 50, 51, 52] have no junction window within 1.0 m (or fewer than three box nodes) and read the ring (production) estimator
+[solve N30_S30 mb2] WARNING:aeroelast.solvers.bem.force_projection:BEM->shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=53 skipped_rings=0 (rings, in 0 of 53 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+[solve N30_S30 mb2] [   430s] N30_S30 mb2: 83953 nodes; load force rel 1.3e-04; regions {np.str_('cap'): 13200, np.str_('le'): 14158, np.str_('noweb'): 10001, np.str_('te'): 33322, np.str_('web'): 13272}
+[solve N30_S30 mb2] [   430s] cap-only load: {'strips_unchanged': [0, 1, 2, 3, 48, 49, 50, 51, 52], 'max_rel_force_error': 4.23888752279014e-15}
+[solve N30_S30 mb2] [   638s] K: factorised, negative pivots 0
+[solve N30_S30 mb2] [   641s] saved N30_S30_mb2_base_K: ring [-0.2751, -1.9101, -3.9014] box [-0.5323, -1.9911, -3.4997]
+[solve N30_S30 mb2] [   644s] saved N30_S30_mb2_cap_K: ring [-0.2696, -1.6791, -3.0519] box [-0.5182, -1.9096, -3.4329]
+[solve N30_S30 mb2] [   676s] Keff: factorised, negative pivots 1
+[solve N30_S30 mb2] [   679s] saved N30_S30_mb2_base_Keff: ring [-0.2729, -1.9343, -4.1692] box [-0.5149, -1.9144, -3.4073]
+[solve N30_S30 mb2] [   681s] saved N30_S30_mb2_cap_Keff: ring [-0.2668, -1.6176, -2.9444] box [-0.5007, -1.8282, -3.2687]
+[solve N30_S30 mb2] rc 0
+[solve N30_S30 mb3] WARNING:aeroelast.solvers.bem.fsi_participant:BEM twist estimator box_skin: strips [0, 1, 2, 3, 48, 49, 50, 51, 52] have no junction window within 1.0 m (or fewer than three box nodes) and read the ring (production) estimator
+[solve N30_S30 mb3] WARNING:aeroelast.solvers.bem.force_projection:BEM->shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=53 skipped_rings=0 (rings, in 0 of 53 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+[solve N30_S30 mb3] [   437s] N30_S30 mb3: 86495 nodes; load force rel 1.3e-04; regions {np.str_('cap'): 13273, np.str_('le'): 15562, np.str_('noweb'): 10040, np.str_('te'): 34348, np.str_('web'): 13272}
+[solve N30_S30 mb3] [   660s] K: factorised, negative pivots 0
+[solve N30_S30 mb3] [   663s] saved N30_S30_mb3_base_K: ring [-0.2769, -1.9769, -3.902] box [-0.5354, -1.9753, -3.491]
+[solve N30_S30 mb3] [   698s] Keff: factorised, negative pivots 1
+[solve N30_S30 mb3] [   701s] saved N30_S30_mb3_base_Keff: ring [-0.2746, -2.0022, -4.1677] box [-0.5179, -1.8983, -3.3981]
+[solve N30_S30 mb3] rc 0
+[solve N30_S30 mb4] WARNING:aeroelast.solvers.bem.fsi_participant:BEM twist estimator box_skin: strips [0, 1, 2, 3, 10, 48, 49, 50, 51, 52] have no junction window within 1.0 m (or fewer than three box nodes) and read the ring (production) estimator
+[solve N30_S30 mb4] WARNING:aeroelast.solvers.bem.force_projection:BEM->shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=53 skipped_rings=0 (rings, in 0 of 53 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+[solve N30_S30 mb4] [   467s] N30_S30 mb4: 90183 nodes; load force rel 1.3e-04; regions {np.str_('cap'): 13395, np.str_('le'): 17670, np.str_('noweb'): 10381, np.str_('te'): 35465, np.str_('web'): 13272}
+[solve N30_S30 mb4] [   693s] K: factorised, negative pivots 0
+[solve N30_S30 mb4] [   696s] saved N30_S30_mb4_base_K: ring [-0.2934, -2.0542, -3.911] box [-0.531, -1.9871, -3.4924]
+[solve N30_S30 mb4] [   732s] Keff: factorised, negative pivots 1
+[solve N30_S30 mb4] [   734s] saved N30_S30_mb4_base_Keff: ring [-0.2909, -2.0862, -4.1745] box [-0.5133, -1.9134, -3.3983]
+[solve N30_S30 mb4] rc 0
+[eig N30_S30 mb2] WARNING:aeroelast.solvers.bem.fsi_participant:BEM twist estimator box_skin: strips [0, 1, 2, 3, 48, 49, 50, 51, 52] have no junction window within 1.0 m (or fewer than three box nodes) and read the ring (production) estimator
+[eig N30_S30 mb2] WARNING:aeroelast.solvers.bem.force_projection:BEM->shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=53 skipped_rings=0 (rings, in 0 of 53 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+[eig N30_S30 mb2] [   610s] N30_S30 mb2: operators ready
+[eig N30_S30 mb2] [   677s] solved; negative pivots K 0, K_eff 1
+[eig N30_S30 mb2] [   861s] 40 pairs in 3 iterations, mu [-0.961, 0.0129, 0.2016, 0.2213, 0.325, 0.3293, 0.3429, 0.3457]
+[eig N30_S30 mb2] [   946s] saved; gates {'amplitude_check_rel': 3.344595186502767e-09, 'orthonormality': 2.132840588352276e-09}; K_G control {'max_outside_translational_blocks_over_max_Kg': 7.27225814617992e-06}; n below {'0.0': 1, '0.2': 2, '0.35': 8, '0.5': 20}
+[eig N30_S30 mb2] rc 0
+end 2026-12-24T15:56:11-03:00; failed=0

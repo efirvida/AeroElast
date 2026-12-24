@@ -1,0 +1,14 @@
+{
+ "mesh": "N20_S20",
+ "mb": 4,
+ "ok": true,
+ "violations": {
+  "non_positive_jacobian": 0,
+  "ar_above_limit": 0,
+  "quad_max_angle_above_limit": 0,
+  "min_angle_below_limit": 0
+ },
+ "n_nodes": 44451,
+ "n_elements": 45616,
+ "elapsed_s": 320.21233224868774
+}

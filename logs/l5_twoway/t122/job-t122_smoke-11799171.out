@@ -1,0 +1,19 @@
+README.md: OK
+job 11799171 T122 [solve/N20_S20/2/2/--smoke mesh/N20_S20/3/1 mesh/N20_S20/4/1 mesh/N30_S30/3/1 mesh/N30_S30/4/1] start 2026-12-24T15:29:57-03:00; tree 940f1878; snapshot logs/l5_twoway/t122/snapshot_1
+[mesh N20_S20 mb3] {"mesh": "N20_S20", "mb": 3, "ok": true, "violations": {"non_positive_jacobian": 0, "ar_above_limit": 0, "quad_max_angle_above_limit": 0, "min_angle_below_limit": 0}, "n_nodes": 40166, "n_elements": 41347, "elapsed_s": 244.20326733589172}
+[mesh N20_S20 mb3] rc 0
+[mesh N20_S20 mb4] {"mesh": "N20_S20", "mb": 4, "ok": true, "violations": {"non_positive_jacobian": 0, "ar_above_limit": 0, "quad_max_angle_above_limit": 0, "min_angle_below_limit": 0}, "n_nodes": 44451, "n_elements": 45616, "elapsed_s": 320.21233224868774}
+[mesh N20_S20 mb4] rc 0
+[mesh N30_S30 mb4] {"mesh": "N30_S30", "mb": 4, "ok": true, "violations": {"non_positive_jacobian": 0, "ar_above_limit": 0, "quad_max_angle_above_limit": 0, "min_angle_below_limit": 0}, "n_nodes": 90183, "n_elements": 91940, "elapsed_s": 414.4183871746063}
+[mesh N30_S30 mb4] rc 0
+[mesh N30_S30 mb3] {"mesh": "N30_S30", "mb": 3, "ok": true, "violations": {"non_positive_jacobian": 0, "ar_above_limit": 0, "quad_max_angle_above_limit": 0, "min_angle_below_limit": 0}, "n_nodes": 86495, "n_elements": 88255, "elapsed_s": 435.0041079521179}
+[mesh N30_S30 mb3] rc 0
+[solve N20_S20 mb2] WARNING:aeroelast.solvers.bem.fsi_participant:BEM twist estimator box_skin: strips [0, 1, 2, 3, 37, 48, 49, 50, 51, 52] have no junction window within 1.0 m (or fewer than three box nodes) and read the ring (production) estimator
+[solve N20_S20 mb2] WARNING:aeroelast.solvers.bem.force_projection:BEM->shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=53 skipped_rings=0 (rings, in 0 of 53 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+[solve N20_S20 mb2] [   444s] N20_S20 mb2: 38485 nodes; load force rel 1.3e-04; regions {np.str_('cap'): 6477, np.str_('le'): 6543, np.str_('noweb'): 4901, np.str_('te'): 15170, np.str_('web'): 5394}
+[solve N20_S20 mb2] [   507s] K: factorised, negative pivots None
+[solve N20_S20 mb2] [   509s] saved N20_S20_mb2_base_K: ring [0.0, 0.0, 0.0] box [0.0, 0.0, 0.0]
+[solve N20_S20 mb2] [   509s] Keff: factorised, negative pivots None
+[solve N20_S20 mb2] [   511s] saved N20_S20_mb2_base_Keff: ring [0.0, 0.0, 0.0] box [0.0, 0.0, 0.0]
+[solve N20_S20 mb2] rc 0
+end 2026-12-24T15:38:48-03:00; failed=0
