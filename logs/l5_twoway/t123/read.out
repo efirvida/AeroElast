@@ -1,0 +1,14 @@
+--------------------------------------------------------------------------
+WARNING: There was an error initializing an OpenFabrics device.
+
+  Local host:   sdumont17
+  Local device: mlx5_0
+--------------------------------------------------------------------------
+N15_S30 read
+N20_S15 read
+N20_S20 read
+N20_S25 read
+N20_S30 read
+N30_S30 read
+N40_S30 read
+written tables.md (421 lines); missing []

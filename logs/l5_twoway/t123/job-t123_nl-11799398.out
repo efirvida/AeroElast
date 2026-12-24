@@ -1,0 +1,134 @@
+README.md: OK
+README_addendum1.md: OK
+job 11799398 T123 [8|nl+--mesh+N20_S20+--load+L0 8|nl+--mesh+N20_S20+--load+L1 8|nl+--mesh+N20_S20+--load+L0+--cf 8|nl+--mesh+N20_S20+--load+L1+--cf] start 2026-12-24T17:05:25-03:00; tree 67a20c56; snapshot logs/l5_twoway/t123/snapshot_2; nodes sdumont6008; cpus here 32
+[3] WARNING:aeroelast.solvers.bem.fsi_participant:BEM twist estimator box_skin: strips [0, 1, 2, 3, 37, 48, 49, 50, 51, 52] have no junction window within 1.0 m (or fewer than three box nodes) and read the ring (production) estimator
+[3] WARNING:aeroelast.solvers.bem.force_projection:BEM->shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=53 skipped_rings=0 (rings, in 0 of 53 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+[1] WARNING:aeroelast.solvers.bem.fsi_participant:BEM twist estimator box_skin: strips [0, 1, 2, 3, 37, 48, 49, 50, 51, 52] have no junction window within 1.0 m (or fewer than three box nodes) and read the ring (production) estimator
+[1] WARNING:aeroelast.solvers.bem.force_projection:BEM->shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=53 skipped_rings=0 (rings, in 0 of 53 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+[4] WARNING:aeroelast.solvers.bem.fsi_participant:BEM twist estimator box_skin: strips [0, 1, 2, 3, 37, 48, 49, 50, 51, 52] have no junction window within 1.0 m (or fewer than three box nodes) and read the ring (production) estimator
+[4] WARNING:aeroelast.solvers.bem.force_projection:BEM->shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=53 skipped_rings=0 (rings, in 0 of 53 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+[2] WARNING:aeroelast.solvers.bem.fsi_participant:BEM twist estimator box_skin: strips [0, 1, 2, 3, 37, 48, 49, 50, 51, 52] have no junction window within 1.0 m (or fewer than three box nodes) and read the ring (production) estimator
+[2] WARNING:aeroelast.solvers.bem.force_projection:BEM->shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=53 skipped_rings=0 (rings, in 0 of 53 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+[3] [   235s] linear K solution of this load vector stored
+[3] [   235s] N20_S20_F1_L0_cf: 230526 free dofs, |f| 1.2205e+04
+[1] [   250s] linear K solution of this load vector stored
+[1] [   250s] N20_S20_F1_L0: 230526 free dofs, |f| 5.0981e+03
+[2] [   251s] linear K solution of this load vector stored
+[2] [   251s] N20_S20_F1_L1: 230526 free dofs, |f| 5.1676e+03
+[4] [   251s] linear K solution of this load vector stored
+[4] [   251s] N20_S20_F1_L1_cf: 230526 free dofs, |f| 1.2242e+04
+[3] [   599s] [Newton] lambda=0.02500 its=7 |R|=9.899e-03 (363.80s)
+[3] INFO:aeroelast.solvers.elasticity.static_nonlinear:[Newton] lambda=0.02500 its=7 |R|=9.899e-03 (363.80s)
+[4] [   740s] [Newton] lambda=0.02500 its=7 |R|=8.226e-03 (488.20s)
+[4] INFO:aeroelast.solvers.elasticity.static_nonlinear:[Newton] lambda=0.02500 its=7 |R|=8.226e-03 (488.20s)
+[1] [   744s] [Newton] lambda=0.02500 its=7 |R|=6.999e-03 (493.65s)
+[1] INFO:aeroelast.solvers.elasticity.static_nonlinear:[Newton] lambda=0.02500 its=7 |R|=6.999e-03 (493.65s)
+[2] [   758s] [Newton] lambda=0.02500 its=7 |R|=6.015e-03 (507.13s)
+[2] INFO:aeroelast.solvers.elasticity.static_nonlinear:[Newton] lambda=0.02500 its=7 |R|=6.015e-03 (507.13s)
+[3] [  1478s] [Newton] corrector failed at lambda=0.050000 (|R|=1.279e+04); halving dlam to 1.250e-02
+[3] WARNING:aeroelast.solvers.elasticity.static_nonlinear:[Newton] corrector failed at lambda=0.050000 (|R|=1.279e+04); halving dlam to 1.250e-02
+[1] [  1724s] [Newton] corrector failed at lambda=0.050000 (|R|=3.125e+02); halving dlam to 1.250e-02
+[1] WARNING:aeroelast.solvers.elasticity.static_nonlinear:[Newton] corrector failed at lambda=0.050000 (|R|=3.125e+02); halving dlam to 1.250e-02
+[4] [  1739s] [Newton] corrector failed at lambda=0.050000 (|R|=5.413e+33); halving dlam to 1.250e-02
+[4] WARNING:aeroelast.solvers.elasticity.static_nonlinear:[Newton] corrector failed at lambda=0.050000 (|R|=5.413e+33); halving dlam to 1.250e-02
+[3] [  1803s] [Newton] lambda=0.03750 its=6 |R|=1.637e-01 (1567.71s)
+[3] INFO:aeroelast.solvers.elasticity.static_nonlinear:[Newton] lambda=0.03750 its=6 |R|=1.637e-01 (1567.71s)
+[2] [  1827s] [Newton] corrector failed at lambda=0.050000 (|R|=3.561e+02); halving dlam to 1.250e-02
+[2] WARNING:aeroelast.solvers.elasticity.static_nonlinear:[Newton] corrector failed at lambda=0.050000 (|R|=3.561e+02); halving dlam to 1.250e-02
+[1] [  2035s] [Newton] lambda=0.03750 its=6 |R|=8.960e-02 (1785.23s)
+[1] INFO:aeroelast.solvers.elasticity.static_nonlinear:[Newton] lambda=0.03750 its=6 |R|=8.960e-02 (1785.23s)
+[4] [  2246s] [Newton] lambda=0.03750 its=7 |R|=1.761e-02 (1993.89s)
+[4] INFO:aeroelast.solvers.elasticity.static_nonlinear:[Newton] lambda=0.03750 its=7 |R|=1.761e-02 (1993.89s)
+[2] [  2252s] [Newton] lambda=0.03750 its=6 |R|=9.973e-02 (2001.16s)
+[2] INFO:aeroelast.solvers.elasticity.static_nonlinear:[Newton] lambda=0.03750 its=6 |R|=9.973e-02 (2001.16s)
+[3] [  2667s] [Newton] corrector failed at lambda=0.050000 (|R|=7.304e+19); halving dlam to 6.250e-03
+[3] WARNING:aeroelast.solvers.elasticity.static_nonlinear:[Newton] corrector failed at lambda=0.050000 (|R|=7.304e+19); halving dlam to 6.250e-03
+[1] [  2909s] [Newton] corrector failed at lambda=0.050000 (|R|=3.374e+06); halving dlam to 6.250e-03
+[1] WARNING:aeroelast.solvers.elasticity.static_nonlinear:[Newton] corrector failed at lambda=0.050000 (|R|=3.374e+06); halving dlam to 6.250e-03
+[4] [  3164s] [Newton] corrector failed at lambda=0.050000 (|R|=1.471e+09); halving dlam to 6.250e-03
+[4] WARNING:aeroelast.solvers.elasticity.static_nonlinear:[Newton] corrector failed at lambda=0.050000 (|R|=1.471e+09); halving dlam to 6.250e-03
+[2] [  3344s] [Newton] corrector failed at lambda=0.050000 (|R|=5.315e+18); halving dlam to 6.250e-03
+[2] WARNING:aeroelast.solvers.elasticity.static_nonlinear:[Newton] corrector failed at lambda=0.050000 (|R|=5.315e+18); halving dlam to 6.250e-03
+[3] [  3631s] [Newton] corrector failed at lambda=0.043750 (|R|=4.782e+02); halving dlam to 3.125e-03
+[3] WARNING:aeroelast.solvers.elasticity.static_nonlinear:[Newton] corrector failed at lambda=0.043750 (|R|=4.782e+02); halving dlam to 3.125e-03
+[1] [  3764s] [Newton] corrector failed at lambda=0.043750 (|R|=6.639e+02); halving dlam to 3.125e-03
+[1] WARNING:aeroelast.solvers.elasticity.static_nonlinear:[Newton] corrector failed at lambda=0.043750 (|R|=6.639e+02); halving dlam to 3.125e-03
+[4] [  4024s] [Newton] corrector failed at lambda=0.043750 (|R|=5.426e+01); halving dlam to 3.125e-03
+[4] WARNING:aeroelast.solvers.elasticity.static_nonlinear:[Newton] corrector failed at lambda=0.043750 (|R|=5.426e+01); halving dlam to 3.125e-03
+[1] [  4094s] [Newton] lambda=0.04063 its=5 |R|=6.168e-03 (3843.57s)
+[1] INFO:aeroelast.solvers.elasticity.static_nonlinear:[Newton] lambda=0.04063 its=5 |R|=6.168e-03 (3843.57s)
+[2] [  4305s] [Newton] corrector failed at lambda=0.043750 (|R|=5.873e+01); halving dlam to 3.125e-03
+[2] WARNING:aeroelast.solvers.elasticity.static_nonlinear:[Newton] corrector failed at lambda=0.043750 (|R|=5.873e+01); halving dlam to 3.125e-03
+[3] [  4574s] [Newton] corrector failed at lambda=0.040625 (|R|=1.499e+01); halving dlam to 1.563e-03
+[3] WARNING:aeroelast.solvers.elasticity.static_nonlinear:[Newton] corrector failed at lambda=0.040625 (|R|=1.499e+01); halving dlam to 1.563e-03
+[4] [  4883s] [Newton] corrector failed at lambda=0.040625 (|R|=3.683e+01); halving dlam to 1.563e-03
+[4] WARNING:aeroelast.solvers.elasticity.static_nonlinear:[Newton] corrector failed at lambda=0.040625 (|R|=3.683e+01); halving dlam to 1.563e-03
+[3] [  4909s] [Newton] lambda=0.03906 its=5 |R|=6.162e-03 (4673.57s)
+[3] INFO:aeroelast.solvers.elasticity.static_nonlinear:[Newton] lambda=0.03906 its=5 |R|=6.162e-03 (4673.57s)
+[1] [  4960s] [Newton] corrector failed at lambda=0.043750 (|R|=6.602e+02); halving dlam to 1.563e-03
+[1] WARNING:aeroelast.solvers.elasticity.static_nonlinear:[Newton] corrector failed at lambda=0.043750 (|R|=6.602e+02); halving dlam to 1.563e-03
+[1] [  5243s] [Newton] lambda=0.04219 its=5 |R|=6.570e-03 (4992.65s)
+[1] INFO:aeroelast.solvers.elasticity.static_nonlinear:[Newton] lambda=0.04219 its=5 |R|=6.570e-03 (4992.65s)
+[2] [  5347s] [Newton] corrector failed at lambda=0.040625 (|R|=2.832e+00); halving dlam to 1.563e-03
+[2] WARNING:aeroelast.solvers.elasticity.static_nonlinear:[Newton] corrector failed at lambda=0.040625 (|R|=2.832e+00); halving dlam to 1.563e-03
+[2] [  5642s] [Newton] lambda=0.03906 its=4 |R|=1.961e-01 (5391.23s)
+[2] INFO:aeroelast.solvers.elasticity.static_nonlinear:[Newton] lambda=0.03906 its=4 |R|=1.961e-01 (5391.23s)
+[4] [  5718s] [Newton] corrector failed at lambda=0.039063 (|R|=4.279e+02); halving dlam to 7.813e-04
+[4] WARNING:aeroelast.solvers.elasticity.static_nonlinear:[Newton] corrector failed at lambda=0.039063 (|R|=4.279e+02); halving dlam to 7.813e-04
+[3] [  5882s] [Newton] corrector failed at lambda=0.040625 (|R|=8.090e+38); halving dlam to 7.813e-04
+[3] WARNING:aeroelast.solvers.elasticity.static_nonlinear:[Newton] corrector failed at lambda=0.040625 (|R|=8.090e+38); halving dlam to 7.813e-04
+[1] [  6119s] [Newton] corrector failed at lambda=0.043750 (|R|=2.636e+01); halving dlam to 7.813e-04
+[1] WARNING:aeroelast.solvers.elasticity.static_nonlinear:[Newton] corrector failed at lambda=0.043750 (|R|=2.636e+01); halving dlam to 7.813e-04
+[3] [  6198s] [Newton] lambda=0.03984 its=5 |R|=6.024e-03 (5962.94s)
+[3] INFO:aeroelast.solvers.elasticity.static_nonlinear:[Newton] lambda=0.03984 its=5 |R|=6.024e-03 (5962.94s)
+[4] [  6579s] [Newton] corrector failed at lambda=0.038281 (|R|=3.568e+01); halving dlam to 3.906e-04
+[4] WARNING:aeroelast.solvers.elasticity.static_nonlinear:[Newton] corrector failed at lambda=0.038281 (|R|=3.568e+01); halving dlam to 3.906e-04
+[2] [  6739s] [Newton] corrector failed at lambda=0.040625 (|R|=1.724e+02); halving dlam to 7.813e-04
+[2] WARNING:aeroelast.solvers.elasticity.static_nonlinear:[Newton] corrector failed at lambda=0.040625 (|R|=1.724e+02); halving dlam to 7.813e-04
+[4] [  6827s] [Newton] lambda=0.03789 its=4 |R|=1.932e-02 (6575.72s)
+[4] INFO:aeroelast.solvers.elasticity.static_nonlinear:[Newton] lambda=0.03789 its=4 |R|=1.932e-02 (6575.72s)
+[2] [  6977s] [Newton] lambda=0.03984 its=4 |R|=4.826e-02 (6725.57s)
+[2] INFO:aeroelast.solvers.elasticity.static_nonlinear:[Newton] lambda=0.03984 its=4 |R|=4.826e-02 (6725.57s)
+[1] [  7026s] [Newton] corrector failed at lambda=0.042969 (|R|=3.037e+03); halving dlam to 3.906e-04
+[1] WARNING:aeroelast.solvers.elasticity.static_nonlinear:[Newton] corrector failed at lambda=0.042969 (|R|=3.037e+03); halving dlam to 3.906e-04
+[3] [  7162s] [Newton] corrector failed at lambda=0.040625 (|R|=8.925e+03); halving dlam to 3.906e-04
+[3] WARNING:aeroelast.solvers.elasticity.static_nonlinear:[Newton] corrector failed at lambda=0.040625 (|R|=8.925e+03); halving dlam to 3.906e-04
+[1] [  7378s] [Newton] lambda=0.04258 its=6 |R|=6.126e-03 (7128.47s)
+[1] INFO:aeroelast.solvers.elasticity.static_nonlinear:[Newton] lambda=0.04258 its=6 |R|=6.126e-03 (7128.47s)
+[4] [  7741s] [Newton] corrector failed at lambda=0.038281 (|R|=8.151e+00); halving dlam to 1.953e-04
+[4] WARNING:aeroelast.solvers.elasticity.static_nonlinear:[Newton] corrector failed at lambda=0.038281 (|R|=8.151e+00); halving dlam to 1.953e-04
+[2] [  8033s] [Newton] corrector failed at lambda=0.040625 (|R|=5.308e+03); halving dlam to 3.906e-04
+[2] WARNING:aeroelast.solvers.elasticity.static_nonlinear:[Newton] corrector failed at lambda=0.040625 (|R|=5.308e+03); halving dlam to 3.906e-04
+[3] [  8094s] [Newton] corrector failed at lambda=0.040234 (|R|=4.850e+01); halving dlam to 1.953e-04
+[3] WARNING:aeroelast.solvers.elasticity.static_nonlinear:[Newton] corrector failed at lambda=0.040234 (|R|=4.850e+01); halving dlam to 1.953e-04
+[4] [  8167s] [Newton] lambda=0.03809 its=7 |R|=5.977e-03 (7915.54s)
+[4] INFO:aeroelast.solvers.elasticity.static_nonlinear:[Newton] lambda=0.03809 its=7 |R|=5.977e-03 (7915.54s)
+[1] [  8295s] [Newton] corrector failed at lambda=0.042969 (|R|=3.492e+03); halving dlam to 1.953e-04
+[1] WARNING:aeroelast.solvers.elasticity.static_nonlinear:[Newton] corrector failed at lambda=0.042969 (|R|=3.492e+03); halving dlam to 1.953e-04
+[2] [  8305s] [Newton] lambda=0.04023 its=4 |R|=1.598e-02 (8054.35s)
+[2] INFO:aeroelast.solvers.elasticity.static_nonlinear:[Newton] lambda=0.04023 its=4 |R|=1.598e-02 (8054.35s)
+[3] [  8461s] [Newton] lambda=0.04004 its=6 |R|=6.221e-03 (8225.86s)
+[3] INFO:aeroelast.solvers.elasticity.static_nonlinear:[Newton] lambda=0.04004 its=6 |R|=6.221e-03 (8225.86s)
+[1] [  8998s] [Newton] lambda=0.04277 its=12 |R|=6.051e-03 (8748.13s)
+[1] INFO:aeroelast.solvers.elasticity.static_nonlinear:[Newton] lambda=0.04277 its=12 |R|=6.051e-03 (8748.13s)
+[4] [  9055s] [Newton] corrector failed at lambda=0.038281 (|R|=1.870e+06); halving dlam to 9.766e-05
+[4] WARNING:aeroelast.solvers.elasticity.static_nonlinear:[Newton] corrector failed at lambda=0.038281 (|R|=1.870e+06); halving dlam to 9.766e-05
+[4] [  9060s] saved: BudgetError: stopped after 8 halvings of the load step (addendum 1); reached 0.03809
+[4] (nl --mesh N20_S20 --load L1 --cf) rc 0
+[2] [  9253s] [Newton] corrector failed at lambda=0.040625 (|R|=8.059e+02); halving dlam to 1.953e-04
+[2] WARNING:aeroelast.solvers.elasticity.static_nonlinear:[Newton] corrector failed at lambda=0.040625 (|R|=8.059e+02); halving dlam to 1.953e-04
+[3] [  9420s] [Newton] corrector failed at lambda=0.040234 (|R|=3.005e+02); halving dlam to 9.766e-05
+[3] WARNING:aeroelast.solvers.elasticity.static_nonlinear:[Newton] corrector failed at lambda=0.040234 (|R|=3.005e+02); halving dlam to 9.766e-05
+[3] [  9422s] saved: BudgetError: stopped after 8 halvings of the load step (addendum 1); reached 0.04004
+[3] (nl --mesh N20_S20 --load L0 --cf) rc 0
+[1] [  9654s] [Newton] corrector failed at lambda=0.042969 (|R|=1.957e+03); halving dlam to 9.766e-05
+[1] WARNING:aeroelast.solvers.elasticity.static_nonlinear:[Newton] corrector failed at lambda=0.042969 (|R|=1.957e+03); halving dlam to 9.766e-05
+[1] [  9655s] saved: BudgetError: stopped after 8 halvings of the load step (addendum 1); reached 0.04277
+[1] (nl --mesh N20_S20 --load L0) rc 0
+[2] [  9726s] [Newton] lambda=0.04043 its=11 |R|=6.008e-03 (9475.16s)
+[2] INFO:aeroelast.solvers.elasticity.static_nonlinear:[Newton] lambda=0.04043 its=11 |R|=6.008e-03 (9475.16s)
+[2] [ 10200s] [Newton] corrector failed at lambda=0.040625 (|R|=1.056e+01); halving dlam to 9.766e-05
+[2] WARNING:aeroelast.solvers.elasticity.static_nonlinear:[Newton] corrector failed at lambda=0.040625 (|R|=1.056e+01); halving dlam to 9.766e-05
+[2] [ 10201s] saved: BudgetError: stopped after 8 halvings of the load step (addendum 1); reached 0.04043
+[2] (nl --mesh N20_S20 --load L1) rc 0
+end 2026-12-24T19:55:31-03:00; failed=0

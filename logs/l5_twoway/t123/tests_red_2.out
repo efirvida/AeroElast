@@ -1,0 +1,5 @@
+E   AttributeError: module 'l5tw_t123' has no attribute 'StepTracker'
+E   assert (np.float64(2.5841019245276633) < 1.8)
+FAILED tools/tests/test_l5tw_t123.py::test_step_tracker_follows_the_solver_and_stops_after_eight_halvings
+FAILED tools/tests/test_l5tw_t123.py::test_te_sides_follow_the_wall_on_a_cambered_blunt_section
+========================= 2 failed, 13 passed in 2.91s =========================

@@ -1,0 +1,62 @@
+{
+ "tag": "N20_S20_F1_L0",
+ "status": "BudgetError: stopped after 8 halvings of the load step (addendum 1)",
+ "lambda_reached": 0.04277,
+ "states": [
+  0.025,
+  0.0375,
+  0.04063,
+  0.04219,
+  0.04258,
+  0.04277
+ ],
+ "preset_sha256": "5a36499fca2ea1a2e853a2db1cad005aa4ba067607c7a23db1af4e618445064a",
+ "tool_sha256": {
+  "tools/l5tw_t123.py": "23fa2f7888d19892e73f0bd382768c15af8dde6f39d118e3d8784fa27ed9cd4c",
+  "tools/l5tw_t119.py": "0642f7b885a6a6a48d02dd815fff59c0efdf3fb88f147e782135796b11ea9f0a",
+  "tools/l5tw_t122.py": "1243af31c05e55e825478a1757135d1005f53b2e983529c0bb2e9b6c737c1b8e",
+  "tools/l5tw_t98_run.py": "7f2e60ab6280e4b7daa1126df374b06485faac86f6fb6a6a0905394063ea6b23",
+  "tools/l5tw_t98_core.py": "623648865d4b2f1e26de45e43a5df760a462559e3f728ce0014b7b8d4cc53328",
+  "tools/l5tw_t36_te_mode.py": "91f08b42eaffc458d8e93d1e2a464584cefbd3941106651696273d45566913d4",
+  "tools/l5tw_t39_prestress.py": "0d1392c7fb1e661e47ebeb40bb7d4e3558e8076e2af997797e28a426756cc985",
+  "tools/l5tw_t112.py": "a459132f046db685340c38bb8bd83a92d173050c19748b325e57924ebc56b932",
+  "tools/l5tw_t5d_cross.py": "08c18447a4c69788e08baa07c2fbf8611c4b436936de97c9b08810075b5a293d",
+  "tools/l5_oneway_bd_parity.py": "73916ddd4d9c4a61ba0d32806ab4e361ff81eb19041652f6e9697c450fb3125a",
+  "tests/support/v2_blade.py": "9a4479049eee27fcd8478768d8e8de2450537d31bcc984da95b667495a42622b",
+  "src/aeroelast/solvers/elasticity/static_nonlinear.py": "3eae0663e28e53ac02248b81745012916879ddb47789cdafad40b51526dc03cd",
+  "src/aeroelast/solvers/bem/force_projection.py": "5e067c481b7b86df55c67a977cf0a05e013a5e03e0a445037cea26dcf214ce58",
+  "src/aeroelast/solvers/bem/section_contour.py": "c0b633efd65fe9f7275ea53b30499e7a360a75e3801c4beaaaa273cab2cc0121"
+ },
+ "job": "11799398",
+ "solver_params": {
+  "scheme": "newton",
+  "continuation_steps": 40,
+  "continuation_max_steps": 80,
+  "newton_max_it": 15,
+  "diagnostics": true
+ },
+ "log": [
+  "[    744s] [Newton] lambda=0.02500 its=7 |R|=6.999e-03 (493.65s)",
+  "[   1724s] [Newton] corrector failed at lambda=0.050000 (|R|=3.125e+02); halving dlam to 1.250e-02",
+  "[   2035s] [Newton] lambda=0.03750 its=6 |R|=8.960e-02 (1785.23s)",
+  "[   2909s] [Newton] corrector failed at lambda=0.050000 (|R|=3.374e+06); halving dlam to 6.250e-03",
+  "[   3764s] [Newton] corrector failed at lambda=0.043750 (|R|=6.639e+02); halving dlam to 3.125e-03",
+  "[   4094s] [Newton] lambda=0.04063 its=5 |R|=6.168e-03 (3843.57s)",
+  "[   4960s] [Newton] corrector failed at lambda=0.043750 (|R|=6.602e+02); halving dlam to 1.563e-03",
+  "[   5243s] [Newton] lambda=0.04219 its=5 |R|=6.570e-03 (4992.65s)",
+  "[   6119s] [Newton] corrector failed at lambda=0.043750 (|R|=2.636e+01); halving dlam to 7.813e-04",
+  "[   7026s] [Newton] corrector failed at lambda=0.042969 (|R|=3.037e+03); halving dlam to 3.906e-04",
+  "[   7378s] [Newton] lambda=0.04258 its=6 |R|=6.126e-03 (7128.47s)",
+  "[   8295s] [Newton] corrector failed at lambda=0.042969 (|R|=3.492e+03); halving dlam to 1.953e-04",
+  "[   8998s] [Newton] lambda=0.04277 its=12 |R|=6.051e-03 (8748.13s)",
+  "[   9654s] [Newton] corrector failed at lambda=0.042969 (|R|=1.957e+03); halving dlam to 9.766e-05"
+ ],
+ "n_fint": 161,
+ "elapsed_s": 9653.672283649445,
+ "failing_iterate": {
+  "z_of_largest_residual_m": 95.23047401599706,
+  "region": "te",
+  "share_within_1m": 0.9992263607693902,
+  "max_rotation_rad": 0.36171745304377384
+ }
+}

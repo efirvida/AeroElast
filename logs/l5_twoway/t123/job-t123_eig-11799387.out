@@ -1,0 +1,57 @@
+README.md: OK
+job 11799387 T123 [2|eig+--mesh+N15_S30 2|eig+--mesh+N20_S15 3|eig+--mesh+N20_S20 3|eig+--mesh+N20_S20+--variant+F1 3|eig+--mesh+N20_S20+--aero 3|eig+--mesh+N20_S20+--variant+F1+--aero 3|eig+--mesh+N20_S25 3|eig+--mesh+N20_S30 4|eig+--mesh+N30_S30 4|eig+--mesh+N30_S30+--variant+F1] start 2026-12-24T16:45:55-03:00; tree 67a20c56; snapshot logs/l5_twoway/t123/snapshot_1; nodes sdumont6016; cpus here 30
+[2] WARNING:aeroelast.solvers.bem.fsi_participant:BEM twist estimator box_skin: strips [0, 1, 2, 3, 4, 5, 17, 37, 48, 49, 50, 51, 52] have no junction window within 1.0 m (or fewer than three box nodes) and read the ring (production) estimator
+[2] WARNING:aeroelast.solvers.bem.force_projection:BEM->shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=53 skipped_rings=0 (rings, in 0 of 53 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+[2] [   273s] prestress: nu [-1.1895, -0.7558, -0.7333, -0.6511, -0.6174, -0.5982], z [112.2, 113.1, 112.5, 95.3, 114.0, 113.5]
+[2] [   274s] saved
+[2] (eig --mesh N20_S15) rc 0
+[3] WARNING:aeroelast.solvers.bem.fsi_participant:BEM twist estimator box_skin: strips [0, 1, 2, 3, 37, 48, 49, 50, 51, 52] have no junction window within 1.0 m (or fewer than three box nodes) and read the ring (production) estimator
+[3] WARNING:aeroelast.solvers.bem.force_projection:BEM->shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=53 skipped_rings=0 (rings, in 0 of 53 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+[3] [   357s] prestress: nu [-1.2503, -0.7583, -0.7371, -0.6516, -0.6242, -0.6055], z [112.2, 113.1, 112.5, 95.3, 114.0, 113.5]
+[3] [   357s] saved
+[3] (eig --mesh N20_S20) rc 0
+[4] WARNING:aeroelast.solvers.bem.fsi_participant:BEM twist estimator box_skin: strips [0, 1, 2, 3, 37, 48, 49, 50, 51, 52] have no junction window within 1.0 m (or fewer than three box nodes) and read the ring (production) estimator
+[4] WARNING:aeroelast.solvers.bem.force_projection:BEM->shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=53 skipped_rings=0 (rings, in 0 of 53 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+[4] [   363s] prestress: nu [-0.7577, -0.7365, -0.6516, -0.6236, -0.6048, -0.5873], z [113.1, 112.5, 95.3, 114.0, 113.5, 102.8]
+[4] [   363s] saved
+[4] (eig --mesh N20_S20 --variant F1) rc 0
+[5] WARNING:aeroelast.solvers.bem.fsi_participant:BEM twist estimator box_skin: strips [0, 1, 2, 3, 37, 48, 49, 50, 51, 52] have no junction window within 1.0 m (or fewer than three box nodes) and read the ring (production) estimator
+[5] WARNING:aeroelast.solvers.bem.force_projection:BEM->shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=53 skipped_rings=0 (rings, in 0 of 53 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+[5] [   367s] aero_parked_L0: nu [-30.4141, -24.406, -19.6572, -17.8541, -17.1909, -15.5084], z [112.2, 114.6, 114.3, 112.8, 112.4, 114.9]
+[5] [   403s] aero_parked_L1: nu [-31.0836, -23.992, -19.6027, -18.0152, -17.247, -15.5183], z [112.2, 114.6, 114.3, 112.8, 112.4, 114.9]
+[5] [   404s] saved
+[5] (eig --mesh N20_S20 --aero) rc 0
+[1] WARNING:aeroelast.solvers.bem.fsi_participant:BEM twist estimator box_skin: strips [0, 1, 2, 3, 4, 48, 49, 50, 51, 52] have no junction window within 1.0 m (or fewer than three box nodes) and read the ring (production) estimator
+[1] WARNING:aeroelast.solvers.bem.force_projection:BEM->shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=53 skipped_rings=0 (rings, in 0 of 53 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+[1] [   419s] prestress: nu [-0.6679, -0.6434, -0.5808, -0.5368, -0.5163, -0.5162], z [112.2, 112.6, 95.3, 113.2, 113.6, 103.0]
+[1] [   419s] saved
+[1] (eig --mesh N15_S30) rc 0
+[7] WARNING:aeroelast.solvers.bem.fsi_participant:BEM twist estimator box_skin: strips [0, 1, 2, 3, 48, 49, 50, 51, 52] have no junction window within 1.0 m (or fewer than three box nodes) and read the ring (production) estimator
+[7] WARNING:aeroelast.solvers.bem.force_projection:BEM->shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=53 skipped_rings=0 (rings, in 0 of 53 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+[7] [   423s] prestress: nu [-1.9693, -0.9109, -0.7631, -0.7417, -0.6346, -0.6314], z [112.2, 112.2, 113.1, 112.5, 95.4, 114.0]
+[7] [   424s] saved
+[7] (eig --mesh N20_S25) rc 0
+[6] WARNING:aeroelast.solvers.bem.fsi_participant:BEM twist estimator box_skin: strips [0, 1, 2, 3, 37, 48, 49, 50, 51, 52] have no junction window within 1.0 m (or fewer than three box nodes) and read the ring (production) estimator
+[6] WARNING:aeroelast.solvers.bem.force_projection:BEM->shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=53 skipped_rings=0 (rings, in 0 of 53 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+[6] [   378s] aero_parked_L0: nu [-24.4015, -19.6525, -17.8383, -17.182, -15.5029, -14.2916], z [114.6, 114.3, 112.8, 112.4, 114.9, 103.4]
+[6] [   421s] aero_parked_L1: nu [-23.9874, -19.5979, -18.0001, -17.2382, -15.513, -14.1837], z [114.6, 114.3, 112.8, 112.4, 114.9, 103.4]
+[6] [   467s] aero_rotating_L0: nu [-88.6602, -77.8677, -55.0475, -43.0266, -39.6773, -32.6253], z [112.2, 112.5, 114.5, 114.7, 95.3, 112.8]
+[6] [   498s] aero_rotating_L1: nu [-89.3318, -79.5627, -54.6887, -42.7048, -38.0982, -33.3961], z [112.2, 112.5, 114.5, 114.7, 95.3, 112.8]
+[6] [   500s] saved
+[6] (eig --mesh N20_S20 --variant F1 --aero) rc 0
+[8] WARNING:aeroelast.solvers.bem.fsi_participant:BEM twist estimator box_skin: strips [0, 1, 2, 3, 8, 11, 48, 49, 50, 51, 52] have no junction window within 1.0 m (or fewer than three box nodes) and read the ring (production) estimator
+[8] WARNING:aeroelast.solvers.bem.force_projection:BEM->shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=53 skipped_rings=0 (rings, in 0 of 53 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+[8] [   521s] prestress: nu [-2.0479, -0.9928, -0.7643, -0.7427, -0.6334, -0.6331], z [112.2, 112.2, 113.1, 112.5, 95.3, 114.0]
+[8] [   522s] saved
+[8] (eig --mesh N20_S30) rc 0
+[9] WARNING:aeroelast.solvers.bem.fsi_participant:BEM twist estimator box_skin: strips [0, 1, 2, 3, 48, 49, 50, 51, 52] have no junction window within 1.0 m (or fewer than three box nodes) and read the ring (production) estimator
+[9] WARNING:aeroelast.solvers.bem.force_projection:BEM->shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=53 skipped_rings=0 (rings, in 0 of 53 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+[9] [   768s] prestress: nu [-1.961, -0.9871, -0.7984, -0.7787, -0.675, -0.6707], z [112.2, 112.2, 113.1, 112.5, 95.3, 113.8]
+[9] [   768s] saved
+[9] (eig --mesh N30_S30) rc 0
+[10] WARNING:aeroelast.solvers.bem.fsi_participant:BEM twist estimator box_skin: strips [0, 1, 2, 3, 48, 49, 50, 51, 52] have no junction window within 1.0 m (or fewer than three box nodes) and read the ring (production) estimator
+[10] WARNING:aeroelast.solvers.bem.force_projection:BEM->shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=53 skipped_rings=0 (rings, in 0 of 53 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+[10] [   780s] prestress: nu [-0.7975, -0.7778, -0.7661, -0.675, -0.6697, -0.6533], z [113.1, 112.5, 112.2, 95.3, 113.9, 113.5]
+[10] [   781s] saved
+[10] (eig --mesh N30_S30 --variant F1) rc 0
+end 2026-12-24T16:59:22-03:00; failed=0

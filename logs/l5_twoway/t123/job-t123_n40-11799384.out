@@ -1,0 +1,31 @@
+README.md: OK
+job 11799384 T123 [8|solve+--mesh+N40_S30 8|eig+--mesh+N40_S30 6|eig+--mesh+N30_S30+--variant+F1+--aero 6|eig+--mesh+N30_S30+--aero] start 2026-12-24T16:44:48-03:00; tree 67a20c56; snapshot logs/l5_twoway/t123/snapshot_1; nodes sdumont6008; cpus here 28
+[4] WARNING:aeroelast.solvers.bem.fsi_participant:BEM twist estimator box_skin: strips [0, 1, 2, 3, 48, 49, 50, 51, 52] have no junction window within 1.0 m (or fewer than three box nodes) and read the ring (production) estimator
+[4] WARNING:aeroelast.solvers.bem.force_projection:BEM->shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=53 skipped_rings=0 (rings, in 0 of 53 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+[4] [   730s] aero_parked_L0: nu [-41.3198, -29.5046, -23.3895, -19.9847, -19.6646, -18.4174], z [112.2, 112.2, 114.7, 112.2, 114.4, 112.9]
+[4] [   827s] aero_parked_L1: nu [-42.7757, -30.6645, -24.0902, -20.6634, -20.3385, -18.757], z [112.2, 112.2, 114.7, 112.2, 114.4, 112.8]
+[4] [   829s] saved
+[4] (eig --mesh N30_S30 --aero) rc 0
+[2] WARNING:aeroelast.solvers.bem.fsi_participant:BEM twist estimator box_skin: strips [0, 1, 2, 3, 4] have no junction window within 1.0 m (or fewer than three box nodes) and read the ring (production) estimator
+[2] WARNING:aeroelast.solvers.bem.force_projection:BEM->shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=53 skipped_rings=0 (rings, in 0 of 53 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+[2] [  1048s] prestress: nu [-4.3875, -1.9709, -0.9599, -0.8269, -0.8078, -0.7023], z [112.2, 112.2, 112.2, 112.9, 112.5, 113.8]
+[2] [  1049s] saved
+[2] (eig --mesh N40_S30) rc 0
+[1] WARNING:aeroelast.solvers.bem.fsi_participant:BEM twist estimator box_skin: strips [0, 1, 2, 3, 4] have no junction window within 1.0 m (or fewer than three box nodes) and read the ring (production) estimator
+[1] WARNING:aeroelast.solvers.bem.force_projection:BEM->shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=53 skipped_rings=0 (rings, in 0 of 53 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+[1] [   590s] N40_S30: 111905 nodes; L0 against T119's stored load {'node_rel_l2': 3.3307910961423262e-15, 'force_rel': 1.8344484191358274e-16, 'moment_rel': 7.430479839191628e-16, 'pass': True}
+[1] [   591s] loads {'L1': {'strip_force_rel': 2.350216990678078e-15, 'strip_moment_rel': 1.0967769605611905e-15, 'unit_weights_reproduce_production_rel': 3.0452977277314195e-15}}
+[1] [   985s] saved N40_S30_base_L0_K: ring [-0.2736, -1.9569, -3.8978]
+[1] [   989s] saved N40_S30_base_L1_K: ring [-0.2793, -1.9726, -3.9425]
+[1] [  1070s] saved N40_S30_base_L0_Keff: ring [-0.2711, -1.9949, -4.2644]
+[1] [  1073s] saved N40_S30_base_L1_Keff: ring [-0.2768, -2.0143, -4.3111]
+[1] (solve --mesh N40_S30) rc 0
+[3] WARNING:aeroelast.solvers.bem.fsi_participant:BEM twist estimator box_skin: strips [0, 1, 2, 3, 48, 49, 50, 51, 52] have no junction window within 1.0 m (or fewer than three box nodes) and read the ring (production) estimator
+[3] WARNING:aeroelast.solvers.bem.force_projection:BEM->shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=53 skipped_rings=0 (rings, in 0 of 53 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+[3] [   788s] aero_parked_L0: nu [-23.3825, -19.6574, -18.3961, -17.6254, -16.0182, -15.6377], z [114.7, 114.4, 112.9, 112.4, 114.9, 112.2]
+[3] [   886s] aero_parked_L1: nu [-24.0831, -20.3313, -18.7348, -17.9865, -16.5696, -16.1758], z [114.7, 114.4, 112.8, 112.4, 114.3, 112.2]
+[3] [  1012s] aero_rotating_L0: nu [-109.1397, -96.3255, -60.0594, -55.2067, -48.4425, -44.2334], z [112.2, 112.5, 114.5, 112.2, 114.7, 95.3]
+[3] [  1090s] aero_rotating_L1: nu [-113.3849, -100.8918, -62.1864, -56.9974, -50.1501, -43.8638], z [112.2, 112.5, 114.5, 112.2, 114.7, 95.3]
+[3] [  1095s] saved
+[3] (eig --mesh N30_S30 --variant F1 --aero) rc 0
+end 2026-12-24T17:03:07-03:00; failed=0

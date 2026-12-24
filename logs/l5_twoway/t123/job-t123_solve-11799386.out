@@ -1,0 +1,73 @@
+README.md: OK
+job 11799386 T123 [2|solve+--mesh+N15_S30 2|solve+--mesh+N20_S15 4|solve+--mesh+N20_S20+--variants+base,F1+--pressure 3|solve+--mesh+N20_S25 3|solve+--mesh+N20_S30 8|solve+--mesh+N30_S30+--variants+base,F1+--pressure] start 2026-12-24T16:45:55-03:00; tree 67a20c56; snapshot logs/l5_twoway/t123/snapshot_1; nodes sdumont6015; cpus here 22
+[2] WARNING:aeroelast.solvers.bem.fsi_participant:BEM twist estimator box_skin: strips [0, 1, 2, 3, 4, 5, 17, 37, 48, 49, 50, 51, 52] have no junction window within 1.0 m (or fewer than three box nodes) and read the ring (production) estimator
+[2] WARNING:aeroelast.solvers.bem.force_projection:BEM->shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=53 skipped_rings=0 (rings, in 0 of 53 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+[2] [   195s] N20_S15: 28497 nodes; L0 against T119's stored load {'node_rel_l2': 2.666076443249833e-15, 'force_rel': 1.6407805465619046e-16, 'moment_rel': 4.1519988670533485e-16, 'pass': True}
+[2] [   196s] loads {'L1': {'strip_force_rel': 1.5118860652837433e-15, 'strip_moment_rel': 5.940882417539997e-16, 'unit_weights_reproduce_production_rel': 2.1541003551681074e-15}}
+[2] [   256s] saved N20_S15_base_L0_K: ring [-0.2741, -1.971, -3.9295]
+[2] [   258s] saved N20_S15_base_L1_K: ring [-0.2778, -1.9419, -3.8989]
+[2] [   272s] saved N20_S15_base_L0_Keff: ring [-0.2719, -1.9808, -4.1475]
+[2] [   274s] saved N20_S15_base_L1_Keff: ring [-0.2757, -1.9711, -4.1539]
+[2] (solve --mesh N20_S15) rc 0
+[1] WARNING:aeroelast.solvers.bem.fsi_participant:BEM twist estimator box_skin: strips [0, 1, 2, 3, 4, 48, 49, 50, 51, 52] have no junction window within 1.0 m (or fewer than three box nodes) and read the ring (production) estimator
+[1] WARNING:aeroelast.solvers.bem.force_projection:BEM->shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=53 skipped_rings=0 (rings, in 0 of 53 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+[1] [   309s] N15_S30: 44112 nodes; L0 against T119's stored load {'node_rel_l2': 2.2060067158742037e-15, 'force_rel': 2.543356866267928e-16, 'moment_rel': 4.803429776484601e-16, 'pass': True}
+[1] [   310s] loads {'L1': {'strip_force_rel': 1.875911004379841e-15, 'strip_moment_rel': 1.27624413143387e-15, 'unit_weights_reproduce_production_rel': 2.0862859546254182e-15}}
+[1] [   391s] saved N15_S30_base_L0_K: ring [-0.2919, -1.9805, -3.8703]
+[1] [   393s] saved N15_S30_base_L1_K: ring [-0.283, -1.9197, -3.8517]
+[1] [   411s] saved N15_S30_base_L0_Keff: ring [-0.2893, -1.9555, -3.9313]
+[1] [   414s] saved N15_S30_base_L1_Keff: ring [-0.2805, -1.9159, -4.0266]
+[1] (solve --mesh N15_S30) rc 0
+[4] WARNING:aeroelast.solvers.bem.fsi_participant:BEM twist estimator box_skin: strips [0, 1, 2, 3, 48, 49, 50, 51, 52] have no junction window within 1.0 m (or fewer than three box nodes) and read the ring (production) estimator
+[4] WARNING:aeroelast.solvers.bem.force_projection:BEM->shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=53 skipped_rings=0 (rings, in 0 of 53 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+[4] [   298s] N20_S25: 46413 nodes; L0 against T119's stored load {'node_rel_l2': 2.9791042428388314e-15, 'force_rel': 2.2633125608727194e-16, 'moment_rel': 3.498043269869124e-16, 'pass': True}
+[4] [   298s] loads {'L1': {'strip_force_rel': 2.2989832039709834e-15, 'strip_moment_rel': 1.169957692151616e-15, 'unit_weights_reproduce_production_rel': 2.4012915501802683e-15}}
+[4] [   394s] saved N20_S25_base_L0_K: ring [-0.2738, -1.9852, -3.9672]
+[4] [   396s] saved N20_S25_base_L1_K: ring [-0.2771, -1.9543, -3.9163]
+[4] [   419s] saved N20_S25_base_L0_Keff: ring [-0.2716, -1.985, -4.2308]
+[4] [   421s] saved N20_S25_base_L1_Keff: ring [-0.2749, -1.9745, -4.2095]
+[4] (solve --mesh N20_S25) rc 0
+[3] WARNING:aeroelast.solvers.bem.fsi_participant:BEM twist estimator box_skin: strips [0, 1, 2, 3, 37, 48, 49, 50, 51, 52] have no junction window within 1.0 m (or fewer than three box nodes) and read the ring (production) estimator
+[3] WARNING:aeroelast.solvers.bem.force_projection:BEM->shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=53 skipped_rings=0 (rings, in 0 of 53 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+[3] [   245s] N20_S20: 38485 nodes; L0 against T119's stored load {'node_rel_l2': 3.992747264764437e-15, 'force_rel': 2.0915930061106505e-16, 'moment_rel': 3.428505550913729e-17, 'pass': True}
+[3] [   246s] loads {'L1': {'strip_force_rel': 1.293040202753332e-15, 'strip_moment_rel': 1.3417431184095491e-15, 'unit_weights_reproduce_production_rel': 2.2877130853414585e-15}, 'L2': {'strip_force_rel': 2.152951603608872e-15, 'strip_moment_rel': 1.7566114899154521e-15, 'unit_weights_reproduce_production_rel': 2.2877130853414585e-15}}
+[3] [   328s] saved N20_S20_base_L0_K: ring [-0.2746, -2.0438, -3.9552]
+[3] [   330s] saved N20_S20_base_L1_K: ring [-0.2781, -2.0167, -3.9072]
+[3] [   332s] saved N20_S20_base_L2_K: ring [-0.3223, -2.1307, -4.0413]
+[3] [   351s] saved N20_S20_base_L0_Keff: ring [-0.2724, -2.0564, -4.1862]
+[3] [   353s] saved N20_S20_base_L1_Keff: ring [-0.2759, -2.0503, -4.1692]
+[3] [   355s] saved N20_S20_base_L2_Keff: ring [-0.3196, -2.1657, -4.3479]
+[3] [   445s] saved N20_S20_F1_L0_K: ring [-0.2746, -2.0438, -3.9559]
+[3] [   447s] saved N20_S20_F1_L1_K: ring [-0.2781, -2.0167, -3.9079]
+[3] [   450s] saved N20_S20_F1_L2_K: ring [-0.3223, -2.1307, -4.042]
+[3] [   468s] saved N20_S20_F1_L0_Keff: ring [-0.2724, -2.0566, -4.1861]
+[3] [   470s] saved N20_S20_F1_L1_Keff: ring [-0.2759, -2.0505, -4.1691]
+[3] [   473s] saved N20_S20_F1_L2_Keff: ring [-0.3197, -2.1659, -4.3479]
+[3] (solve --mesh N20_S20 --variants base,F1 --pressure) rc 0
+[5] WARNING:aeroelast.solvers.bem.fsi_participant:BEM twist estimator box_skin: strips [0, 1, 2, 3, 8, 11, 48, 49, 50, 51, 52] have no junction window within 1.0 m (or fewer than three box nodes) and read the ring (production) estimator
+[5] WARNING:aeroelast.solvers.bem.force_projection:BEM->shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=53 skipped_rings=0 (rings, in 0 of 53 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+[5] [   367s] N20_S30: 56916 nodes; L0 against T119's stored load {'node_rel_l2': 3.4645061458386083e-15, 'force_rel': 1.2381583146901478e-16, 'moment_rel': 2.447761063180187e-16, 'pass': True}
+[5] [   368s] loads {'L1': {'strip_force_rel': 2.4340286624815096e-15, 'strip_moment_rel': 1.1288086414484204e-15, 'unit_weights_reproduce_production_rel': 2.5173221017910196e-15}}
+[5] [   485s] saved N20_S30_base_L0_K: ring [-0.2749, -2.0195, -3.9258]
+[5] [   487s] saved N20_S30_base_L1_K: ring [-0.2782, -1.9865, -3.8776]
+[5] [   514s] saved N20_S30_base_L0_Keff: ring [-0.2727, -2.035, -4.1245]
+[5] [   516s] saved N20_S30_base_L1_Keff: ring [-0.276, -2.0234, -4.1142]
+[5] (solve --mesh N20_S30) rc 0
+[6] WARNING:aeroelast.solvers.bem.fsi_participant:BEM twist estimator box_skin: strips [0, 1, 2, 3, 48, 49, 50, 51, 52] have no junction window within 1.0 m (or fewer than three box nodes) and read the ring (production) estimator
+[6] WARNING:aeroelast.solvers.bem.force_projection:BEM->shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=53 skipped_rings=0 (rings, in 0 of 53 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+[6] [   490s] N30_S30: 83953 nodes; L0 against T119's stored load {'node_rel_l2': 3.599570080663736e-15, 'force_rel': 5.4692684885396295e-17, 'moment_rel': 1.8633743751332522e-16, 'pass': True}
+[6] [   492s] loads {'L1': {'strip_force_rel': 2.400184951540555e-15, 'strip_moment_rel': 8.94327338981787e-16, 'unit_weights_reproduce_production_rel': 2.6423418276520517e-15}, 'L2': {'strip_force_rel': 3.754082006560414e-15, 'strip_moment_rel': 2.873947183546491e-15, 'unit_weights_reproduce_production_rel': 2.6423418276520517e-15}}
+[6] [   716s] saved N30_S30_base_L0_K: ring [-0.2751, -1.9101, -3.9014]
+[6] [   718s] saved N30_S30_base_L1_K: ring [-0.279, -1.9116, -3.9234]
+[6] [   721s] saved N30_S30_base_L2_K: ring [-0.3258, -2.0389, -4.0669]
+[6] [   771s] saved N30_S30_base_L0_Keff: ring [-0.2729, -1.9343, -4.1692]
+[6] [   773s] saved N30_S30_base_L1_Keff: ring [-0.2768, -1.9487, -4.2394]
+[6] [   776s] saved N30_S30_base_L2_Keff: ring [-0.3231, -2.0764, -4.4138]
+[6] [  1014s] saved N30_S30_F1_L0_K: ring [-0.2751, -1.9101, -3.9023]
+[6] [  1017s] saved N30_S30_F1_L1_K: ring [-0.279, -1.9116, -3.9244]
+[6] [  1020s] saved N30_S30_F1_L2_K: ring [-0.3258, -2.0389, -4.0679]
+[6] [  1069s] saved N30_S30_F1_L0_Keff: ring [-0.2728, -1.9341, -4.1711]
+[6] [  1072s] saved N30_S30_F1_L1_Keff: ring [-0.2767, -1.9485, -4.2414]
+[6] [  1075s] saved N30_S30_F1_L2_Keff: ring [-0.3231, -2.0762, -4.416]
+[6] (solve --mesh N30_S30 --variants base,F1 --pressure) rc 0
+end 2026-12-24T17:04:16-03:00; failed=0

@@ -1,0 +1,12 @@
+L0 lambda [0.025, 0.0375, 0.04063, 0.04219, 0.04258, 0.04277] 
+   largest excess rate per zone [m per unit load]: [(95.2, 'te', 1.36), (97.0, 'te', 0.7), (104.5, 'te', 0.69), (104.7, 'te', 0.7), (111.3, 'te', 0.79), (112.2, 'te', 0.72), (113.6, 'noweb', 0.54)]
+    {'z_of_largest_residual_m': 95.23047401599706, 'region': 'te', 'share_within_1m': 0.9992263607693902, 'max_rotation_rad': 0.36171745304377384}
+L1 lambda [0.025, 0.0375, 0.03906, 0.03984, 0.04023, 0.04043] 
+   largest excess rate per zone [m per unit load]: [(95.2, 'te', 0.69), (101.0, 'le', 0.24), (104.5, 'le', 0.27), (107.9, 'cap', 0.29), (112.2, 'cap', 0.33), (113.5, 'noweb', 0.37), (114.7, 'noweb', 0.45)]
+    {'z_of_largest_residual_m': 95.23047401599706, 'region': 'te', 'share_within_1m': 0.9974375919654107, 'max_rotation_rad': 0.09146461869751782}
+L0_cf lambda [0.025, 0.0375, 0.03906, 0.03984, 0.04004] 
+   largest excess rate per zone [m per unit load]: [(95.2, 'te', 0.56), (101.0, 'le', 0.35), (104.5, 'le', 0.38), (107.9, 'cap', 0.42), (112.2, 'cap', 0.46), (113.5, 'noweb', 0.51), (114.7, 'noweb', 0.6)]
+    {'z_of_largest_residual_m': 95.23047401599706, 'region': 'te', 'share_within_1m': 0.9970587657475106, 'max_rotation_rad': 0.10875394670881652}
+L1_cf lambda [0.025, 0.0375, 0.03789, 0.03809] 
+   largest excess rate per zone [m per unit load]: [(95.2, 'te', 0.65), (101.0, 'le', 0.34), (104.5, 'le', 0.38), (107.9, 'cap', 0.41), (112.2, 'cap', 0.46), (113.5, 'noweb', 0.51), (114.7, 'noweb', 0.59)]
+    {'z_of_largest_residual_m': 95.23047401599706, 'region': 'te', 'share_within_1m': 0.9986818053936724, 'max_rotation_rad': 1.1159051520745424}
