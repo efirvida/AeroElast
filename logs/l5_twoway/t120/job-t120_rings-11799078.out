@@ -1,0 +1,10 @@
+README.md: OK
+job 11799078 T120 rings start 2026-12-24T13:40:08-03:00; tree 0f968132; tool 90de173343d30b8e
+N20_S15: 24513 coupling nodes, 494 rings, 408 with a box, 180 s
+N20_S20: 33091 coupling nodes, 663 rings, 571 with a box, 233 s
+N20_S25: 39996 coupling nodes, 806 rings, 688 with a box, 286 s
+N15_S30: 37980 coupling nodes, 971 rings, 836 with a box, 301 s
+N20_S30: 48956 coupling nodes, 974 rings, 820 with a box, 357 s
+N30_S30: 70681 coupling nodes, 986 rings, 854 with a box, 499 s
+N40_S30: 93463 coupling nodes, 992 rings, 913 with a box, 628 s
+end 2026-12-24T13:51:42-03:00 failed=0

@@ -1,0 +1,167 @@
+{
+ "pass": true,
+ "preset_sha256": "976700ae1760e9a8399d1a26e2f449f343042d36240e1cba45f0baffdf12b4a5",
+ "meshes": {
+  "N15_S30": {
+   "hash_K": true,
+   "coords_K_m": 0.0,
+   "repro_strip_K_deg": 4.911626660941693e-13,
+   "repro_box_K_deg": 4.911626660941693e-13,
+   "hash_Keff": true,
+   "coords_Keff_m": 0.0,
+   "repro_strip_Keff_deg": 2.353672812205332e-13,
+   "repro_box_Keff_deg": 3.517186542012496e-13,
+   "strip_rings_in_list": true,
+   "rigid_deg": {
+    "ring": 7.127631818093505e-14,
+    "wskin": 5.784261958297066e-14,
+    "wbox": 1.1857181902996672e-13
+   },
+   "rigid_n_values": {
+    "ring": 47,
+    "wskin": 47,
+    "wbox": 43
+   },
+   "smooth_deg": 1.0658141036401503e-14,
+   "pass": true
+  },
+  "N20_S15": {
+   "hash_K": true,
+   "coords_K_m": 0.0,
+   "repro_strip_K_deg": 2.8066438062523957e-13,
+   "repro_box_K_deg": 3.228528555609955e-13,
+   "hash_Keff": true,
+   "coords_Keff_m": 0.0,
+   "repro_strip_Keff_deg": 2.5357493882438575e-13,
+   "repro_box_Keff_deg": 2.5357493882438575e-13,
+   "strip_rings_in_list": true,
+   "rigid_deg": {
+    "ring": 1.52433621281034e-13,
+    "wskin": 3.752553823233029e-14,
+    "wbox": 8.851808175336373e-13
+   },
+   "rigid_n_values": {
+    "ring": 47,
+    "wskin": 47,
+    "wbox": 45
+   },
+   "smooth_deg": 1.687538997430238e-14,
+   "pass": true
+  },
+  "N20_S20": {
+   "hash_K": true,
+   "coords_K_m": 0.0,
+   "repro_strip_K_deg": 4.298783551348606e-13,
+   "repro_box_K_deg": 4.298783551348606e-13,
+   "hash_Keff": true,
+   "coords_Keff_m": 0.0,
+   "repro_strip_Keff_deg": 6.035172361862351e-13,
+   "repro_box_Keff_deg": 6.035172361862351e-13,
+   "strip_rings_in_list": true,
+   "rigid_deg": {
+    "ring": 1.312283615106935e-13,
+    "wskin": 9.992007221626409e-15,
+    "wbox": 7.771561172376096e-14
+   },
+   "rigid_n_values": {
+    "ring": 47,
+    "wskin": 47,
+    "wbox": 46
+   },
+   "smooth_deg": 7.105427357601002e-15,
+   "pass": true
+  },
+  "N20_S25": {
+   "hash_K": true,
+   "coords_K_m": 0.0,
+   "repro_strip_K_deg": 4.04121180963557e-13,
+   "repro_box_K_deg": 4.04121180963557e-13,
+   "hash_Keff": true,
+   "coords_Keff_m": 0.0,
+   "repro_strip_Keff_deg": 2.851052727237402e-13,
+   "repro_box_Keff_deg": 2.382538610845586e-13,
+   "strip_rings_in_list": true,
+   "rigid_deg": {
+    "ring": 7.993605777301127e-14,
+    "wskin": 9.547918011776346e-15,
+    "wbox": 3.7969627442180354e-14
+   },
+   "rigid_n_values": {
+    "ring": 47,
+    "wskin": 47,
+    "wbox": 44
+   },
+   "smooth_deg": 5.329070518200751e-15,
+   "pass": true
+  },
+  "N20_S30": {
+   "hash_K": true,
+   "coords_K_m": 0.0,
+   "repro_strip_K_deg": 3.0109248427834245e-13,
+   "repro_box_K_deg": 3.0109248427834245e-13,
+   "hash_Keff": true,
+   "coords_Keff_m": 0.0,
+   "repro_strip_Keff_deg": 1.545430450278218e-13,
+   "repro_box_Keff_deg": 3.277378368693462e-13,
+   "strip_rings_in_list": true,
+   "rigid_deg": {
+    "ring": 5.995204332975845e-14,
+    "wskin": 1.0769163338864018e-14,
+    "wbox": 9.747758156208874e-14
+   },
+   "rigid_n_values": {
+    "ring": 47,
+    "wskin": 47,
+    "wbox": 43
+   },
+   "smooth_deg": 9.769962616701378e-15,
+   "pass": true
+  },
+  "N30_S30": {
+   "hash_K": true,
+   "coords_K_m": 0.0,
+   "repro_strip_K_deg": 3.623767952376511e-13,
+   "repro_box_K_deg": 5.733191699164308e-13,
+   "hash_Keff": true,
+   "coords_Keff_m": 0.0,
+   "repro_strip_Keff_deg": 8.393286066166183e-13,
+   "repro_box_Keff_deg": 8.393286066166183e-13,
+   "strip_rings_in_list": true,
+   "rigid_deg": {
+    "ring": 2.1715962361668062e-13,
+    "wskin": 1.2545520178264269e-14,
+    "wbox": 3.8968828164342995e-14
+   },
+   "rigid_n_values": {
+    "ring": 47,
+    "wskin": 47,
+    "wbox": 44
+   },
+   "smooth_deg": 2.1316282072803006e-14,
+   "pass": true
+  },
+  "N40_S30": {
+   "hash_K": true,
+   "coords_K_m": 0.0,
+   "repro_strip_K_deg": 3.1441516057384433e-13,
+   "repro_box_K_deg": 1.2048140263232199e-12,
+   "hash_Keff": true,
+   "coords_Keff_m": 0.0,
+   "repro_strip_Keff_deg": 2.1405099914773018e-13,
+   "repro_box_Keff_deg": 2.7613467068476893e-12,
+   "strip_rings_in_list": true,
+   "rigid_deg": {
+    "ring": 4.618527782440651e-14,
+    "wskin": 1.5765166949677223e-14,
+    "wbox": 2.339239912885205e-13
+   },
+   "rigid_n_values": {
+    "ring": 47,
+    "wskin": 47,
+    "wbox": 47
+   },
+   "smooth_deg": 8.881784197001252e-15,
+   "pass": true
+  }
+ }
+}

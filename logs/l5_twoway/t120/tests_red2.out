@@ -1,0 +1,18 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.9, pytest-9.0.3, pluggy-1.6.0
+rootdir: /scratch/leahk/eduardo.donestevez/fem-shell
+configfile: pyproject.toml
+plugins: anyio-4.13.0
+collected 33 items
+
+tools/tests/test_l5tw_t120.py ................................F          [100%]
+
+=================================== FAILURES ===================================
+____ test_nodes_are_matched_by_coordinates_one_to_one_whatever_their_order _____
+tools/tests/test_l5tw_t120.py:146: in test_nodes_are_matched_by_coordinates_one_to_one_whatever_their_order
+    j = D.match_nodes(X, X[p])
+        ^^^^^^^^^^^^^
+E   AttributeError: module 'l5tw_t120' has no attribute 'match_nodes'
+=========================== short test summary info ============================
+FAILED tools/tests/test_l5tw_t120.py::test_nodes_are_matched_by_coordinates_one_to_one_whatever_their_order
+========================= 1 failed, 32 passed in 1.49s =========================

@@ -1,0 +1,181 @@
+{
+ "pass": false,
+ "preset_sha256": "976700ae1760e9a8399d1a26e2f449f343042d36240e1cba45f0baffdf12b4a5",
+ "meshes": {
+  "N15_S30": {
+   "hash_K": true,
+   "coords_K_m": 117.16092863275621,
+   "coords_unique_K": true,
+   "repro_strip_K_deg": 60.68879903952728,
+   "repro_box_K_deg": 420.38909259917773,
+   "hash_Keff": true,
+   "coords_Keff_m": 117.16092863275621,
+   "coords_unique_Keff": true,
+   "repro_strip_Keff_deg": 60.17723547227581,
+   "repro_box_Keff_deg": 412.5212925357775,
+   "strip_rings_in_list": true,
+   "rigid_deg": {
+    "ring": 7.127631818093505e-14,
+    "wskin": 5.784261958297066e-14,
+    "wbox": 1.1857181902996672e-13
+   },
+   "rigid_n_values": {
+    "ring": 47,
+    "wskin": 47,
+    "wbox": 43
+   },
+   "smooth_deg": 1.0658141036401503e-14,
+   "pass": false
+  },
+  "N20_S15": {
+   "hash_K": true,
+   "coords_K_m": 116.77719889485164,
+   "coords_unique_K": true,
+   "repro_strip_K_deg": 168.9822237120119,
+   "repro_box_K_deg": 365.766056192864,
+   "hash_Keff": true,
+   "coords_Keff_m": 116.77719889485164,
+   "coords_unique_Keff": true,
+   "repro_strip_Keff_deg": 166.3025249157193,
+   "repro_box_Keff_deg": 361.5447895650211,
+   "strip_rings_in_list": true,
+   "rigid_deg": {
+    "ring": 1.52433621281034e-13,
+    "wskin": 3.752553823233029e-14,
+    "wbox": 8.851808175336373e-13
+   },
+   "rigid_n_values": {
+    "ring": 47,
+    "wskin": 47,
+    "wbox": 45
+   },
+   "smooth_deg": 1.687538997430238e-14,
+   "pass": false
+  },
+  "N20_S20": {
+   "hash_K": true,
+   "coords_K_m": 116.76644396323292,
+   "coords_unique_K": true,
+   "repro_strip_K_deg": 53.75267381703846,
+   "repro_box_K_deg": 450.3483555087741,
+   "hash_Keff": true,
+   "coords_Keff_m": 116.76644396323292,
+   "coords_unique_Keff": true,
+   "repro_strip_Keff_deg": 52.81565532206041,
+   "repro_box_Keff_deg": 444.15647302979136,
+   "strip_rings_in_list": true,
+   "rigid_deg": {
+    "ring": 1.312283615106935e-13,
+    "wskin": 9.992007221626409e-15,
+    "wbox": 7.771561172376096e-14
+   },
+   "rigid_n_values": {
+    "ring": 47,
+    "wskin": 47,
+    "wbox": 46
+   },
+   "smooth_deg": 7.105427357601002e-15,
+   "pass": false
+  },
+  "N20_S25": {
+   "hash_K": true,
+   "coords_K_m": 116.81704329274687,
+   "coords_unique_K": true,
+   "repro_strip_K_deg": 151.17338546590446,
+   "repro_box_K_deg": 387.4200115952366,
+   "hash_Keff": true,
+   "coords_Keff_m": 116.81704329274687,
+   "coords_unique_Keff": true,
+   "repro_strip_Keff_deg": 148.59614005690398,
+   "repro_box_Keff_deg": 381.3861760452353,
+   "strip_rings_in_list": true,
+   "rigid_deg": {
+    "ring": 7.993605777301127e-14,
+    "wskin": 9.547918011776346e-15,
+    "wbox": 3.7969627442180354e-14
+   },
+   "rigid_n_values": {
+    "ring": 47,
+    "wskin": 47,
+    "wbox": 44
+   },
+   "smooth_deg": 5.329070518200751e-15,
+   "pass": false
+  },
+  "N20_S30": {
+   "hash_K": true,
+   "coords_K_m": 116.5220864184071,
+   "coords_unique_K": true,
+   "repro_strip_K_deg": 86.39790414872301,
+   "repro_box_K_deg": 457.4596488016853,
+   "hash_Keff": true,
+   "coords_Keff_m": 116.5220864184071,
+   "coords_unique_Keff": true,
+   "repro_strip_Keff_deg": 85.16769654472797,
+   "repro_box_Keff_deg": 449.8413666647233,
+   "strip_rings_in_list": true,
+   "rigid_deg": {
+    "ring": 5.995204332975845e-14,
+    "wskin": 1.0769163338864018e-14,
+    "wbox": 9.747758156208874e-14
+   },
+   "rigid_n_values": {
+    "ring": 47,
+    "wskin": 47,
+    "wbox": 43
+   },
+   "smooth_deg": 9.769962616701378e-15,
+   "pass": false
+  },
+  "N30_S30": {
+   "hash_K": true,
+   "coords_K_m": 116.90351138403123,
+   "coords_unique_K": true,
+   "repro_strip_K_deg": 107.45128905840566,
+   "repro_box_K_deg": 370.75540808900496,
+   "hash_Keff": true,
+   "coords_Keff_m": 116.90351138403123,
+   "coords_unique_Keff": true,
+   "repro_strip_Keff_deg": 105.83521294653585,
+   "repro_box_Keff_deg": 365.56656956511125,
+   "strip_rings_in_list": true,
+   "rigid_deg": {
+    "ring": 2.1715962361668062e-13,
+    "wskin": 1.2545520178264269e-14,
+    "wbox": 3.8968828164342995e-14
+   },
+   "rigid_n_values": {
+    "ring": 47,
+    "wskin": 47,
+    "wbox": 44
+   },
+   "smooth_deg": 2.1316282072803006e-14,
+   "pass": false
+  },
+  "N40_S30": {
+   "hash_K": true,
+   "coords_K_m": 117.07017226129375,
+   "coords_unique_K": true,
+   "repro_strip_K_deg": 86.77608377361203,
+   "repro_box_K_deg": 3027.5978506837173,
+   "hash_Keff": true,
+   "coords_Keff_m": 117.07017226129375,
+   "coords_unique_Keff": true,
+   "repro_strip_Keff_deg": 86.1852937555306,
+   "repro_box_Keff_deg": 2991.570056052786,
+   "strip_rings_in_list": true,
+   "rigid_deg": {
+    "ring": 4.618527782440651e-14,
+    "wskin": 1.5765166949677223e-14,
+    "wbox": 2.339239912885205e-13
+   },
+   "rigid_n_values": {
+    "ring": 47,
+    "wskin": 47,
+    "wbox": 47
+   },
+   "smooth_deg": 8.881784197001252e-15,
+   "pass": false
+  }
+ }
+}

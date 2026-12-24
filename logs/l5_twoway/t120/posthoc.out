@@ -1,0 +1,46 @@
+correlation_length
+   N15_S30 {'K': {'half_m': 0.15, 'zero_m': 0.25}, 'Keff': {'half_m': 0.15, 'zero_m': 0.4}}
+   N20_S15 {'K': {'half_m': 0.25, 'zero_m': 0.55}, 'Keff': {'half_m': 0.35, 'zero_m': 0.6}}
+   N20_S20 {'K': {'half_m': 0.2, 'zero_m': 0.3}, 'Keff': {'half_m': 0.2, 'zero_m': 0.35}}
+   N20_S25 {'K': {'half_m': 0.25, 'zero_m': 0.55}, 'Keff': {'half_m': 0.3, 'zero_m': 0.6}}
+   N20_S30 {'K': {'half_m': 0.15, 'zero_m': 0.3}, 'Keff': {'half_m': 0.2, 'zero_m': 0.65}}
+   N30_S30 {'K': {'half_m': 0.3, 'zero_m': 0.65}, 'Keff': {'half_m': 0.35, 'zero_m': 0.6}}
+   N40_S30 {'K': {'half_m': 0.25, 'zero_m': 0.5}, 'Keff': {'half_m': 0.35, 'zero_m': 0.6}}
+same_z_profile_difference
+   K|0.8|N15_S30 -> N20_S30 {'mean_deg': 0.0344, 'std_deg': 0.0577}
+   K|0.8|N20_S30 -> N30_S30 {'mean_deg': 0.0307, 'std_deg': 0.0328}
+   K|0.8|N30_S30 -> N40_S30 {'mean_deg': 0.0093, 'std_deg': 0.0237}
+   K|0.8|N20_S15 -> N20_S20 {'mean_deg': 0.0204, 'std_deg': 0.0435}
+   K|0.8|N20_S20 -> N20_S25 {'mean_deg': 0.0203, 'std_deg': 0.0284}
+   K|0.8|N20_S25 -> N20_S30 {'mean_deg': -0.0218, 'std_deg': 0.0335}
+   K|0.95|N15_S30 -> N20_S30 {'mean_deg': -0.0505, 'std_deg': 0.2438}
+   K|0.95|N20_S30 -> N30_S30 {'mean_deg': 0.0096, 'std_deg': 0.1456}
+   K|0.95|N30_S30 -> N40_S30 {'mean_deg': 0.0132, 'std_deg': 0.0852}
+   K|0.95|N20_S15 -> N20_S20 {'mean_deg': 0.1084, 'std_deg': 0.1927}
+   K|0.95|N20_S20 -> N20_S25 {'mean_deg': -0.0391, 'std_deg': 0.2304}
+   K|0.95|N20_S25 -> N20_S30 {'mean_deg': -0.0239, 'std_deg': 0.1463}
+   Keff|0.8|N15_S30 -> N20_S30 {'mean_deg': -0.0162, 'std_deg': 0.1007}
+   Keff|0.8|N20_S30 -> N30_S30 {'mean_deg': -0.0507, 'std_deg': 0.0998}
+   Keff|0.8|N30_S30 -> N40_S30 {'mean_deg': -0.0455, 'std_deg': 0.0657}
+   Keff|0.8|N20_S15 -> N20_S20 {'mean_deg': 0.0428, 'std_deg': 0.0869}
+   Keff|0.8|N20_S20 -> N20_S25 {'mean_deg': 0.0497, 'std_deg': 0.0779}
+   Keff|0.8|N20_S25 -> N20_S30 {'mean_deg': -0.0339, 'std_deg': 0.0622}
+   Keff|0.95|N15_S30 -> N20_S30 {'mean_deg': 0.013, 'std_deg': 0.2548}
+   Keff|0.95|N20_S30 -> N30_S30 {'mean_deg': 0.014, 'std_deg': 0.1534}
+   Keff|0.95|N30_S30 -> N40_S30 {'mean_deg': 0.0366, 'std_deg': 0.0979}
+   Keff|0.95|N20_S15 -> N20_S20 {'mean_deg': 0.1152, 'std_deg': 0.1935}
+   Keff|0.95|N20_S20 -> N20_S25 {'mean_deg': -0.0323, 'std_deg': 0.2449}
+   Keff|0.95|N20_S25 -> N20_S30 {'mean_deg': -0.0416, 'std_deg': 0.1539}
+decomposition
+   K|chordwise (S30)|0.6 {'d_strip': [0.017, -0.0002, 0.0016], 'd_smooth': [0.0168, 0.0001, 0.002], 'd_ring_residual': [0.0002, -0.0004, -0.0005]}
+   K|spanwise (N20)|0.6 {'d_strip': [-0.0006, 0.0008, -0.0011], 'd_smooth': [-0.0001, 0.0001, -0.0012], 'd_ring_residual': [-0.0004, 0.0007, 0.0001]}
+   Keff|chordwise (S30)|0.6 {'d_strip': [0.0166, -0.0002, 0.0017], 'd_smooth': [0.0165, 0.0001, 0.0021], 'd_ring_residual': [0.0002, -0.0004, -0.0004]}
+   Keff|spanwise (N20)|0.6 {'d_strip': [-0.0004, 0.0008, -0.0011], 'd_smooth': [-0.0001, 0.0001, -0.0012], 'd_ring_residual': [-0.0003, 0.0006, 0.0001]}
+   K|chordwise (S30)|0.8 {'d_strip': [-0.039, 0.1094, -0.0468], 'd_smooth': [-0.0547, 0.0777, -0.0093], 'd_ring_residual': [0.0157, 0.0317, -0.0375]}
+   K|spanwise (N20)|0.8 {'d_strip': [-0.0727, 0.0585, -0.0343], 'd_smooth': [-0.0335, 0.0052, -0.0236], 'd_ring_residual': [-0.0393, 0.0533, -0.0107]}
+   Keff|chordwise (S30)|0.8 {'d_strip': [-0.0795, 0.1007, -0.0607], 'd_smooth': [-0.104, 0.0747, -0.0183], 'd_ring_residual': [0.0245, 0.026, -0.0424]}
+   Keff|spanwise (N20)|0.8 {'d_strip': [-0.0756, 0.0714, -0.05], 'd_smooth': [-0.0455, 0.0154, -0.0437], 'd_ring_residual': [-0.0301, 0.056, -0.0062]}
+   K|chordwise (S30)|0.95 {'d_strip': [-0.0555, 0.0244, 0.0036], 'd_smooth': [-0.0658, 0.0181, 0.0018], 'd_ring_residual': [0.0103, 0.0063, 0.0019]}
+   K|spanwise (N20)|0.95 {'d_strip': [-0.0257, -0.012, 0.0415], 'd_smooth': [-0.0036, -0.0064, 0.0335], 'd_ring_residual': [-0.0221, -0.0057, 0.008]}
+   Keff|chordwise (S30)|0.95 {'d_strip': [-0.1932, -0.0446, -0.0953], 'd_smooth': [-0.1755, -0.0358, -0.0787], 'd_ring_residual': [-0.0177, -0.0088, -0.0166]}
+   Keff|spanwise (N20)|0.95 {'d_strip': [-0.0386, -0.0446, 0.1063], 'd_smooth': [-0.0021, -0.0193, 0.0677], 'd_ring_residual': [-0.0365, -0.0253, 0.0386]}
