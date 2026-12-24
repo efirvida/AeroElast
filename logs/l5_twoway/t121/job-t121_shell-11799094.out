@@ -1,0 +1,38 @@
+README.md: OK
+job 11799094 T121 [N20_S30:4 N20_S35:4 N20_S40:4 N30_S35:8 N30_S40:8] smoke=0 start 2026-12-24T14:36:21-03:00; tree 55763d31; snapshot logs/l5_twoway/t121/snapshot_solve; tool sha 680fc5b72d868725; preset 6763bbfa2d86b0ff
+[N20_S30] WARNING:aeroelast.solvers.bem.fsi_participant:BEM twist estimator box_skin: strips [0, 1, 2, 3, 8, 11, 48, 49, 50, 51, 52] have no junction window within 1.0 m (or fewer than three box nodes) and read the ring (production) estimator
+[N20_S30] [   370s] CONTROL (gate-passing mesh of T119 through the T121 driver) N20_S30: 56916 nodes, 341496 dofs; strips equal T119's True; gate passed=True {'non_positive_jacobian': 0, 'ar_above_limit': 0, 'quad_max_angle_above_limit': 0, 'min_angle_below_limit': 0}; offending z None; flags []; box fallback [0, 1, 2, 3, 8, 11, 48, 49, 50, 51, 52]
+[N20_S30] WARNING:aeroelast.solvers.bem.force_projection:BEM->shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=53 skipped_rings=0 (rings, in 0 of 53 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+[N20_S30] [   370s] CONTROL (gate-passing mesh of T119 through the T121 driver) N20_S30: common load vs T119 N30_S30: force 1.73e-14 moment 5.31e-05 pass True
+[N20_S30] [   403s] CONTROL (gate-passing mesh of T119 through the T121 driver) N20_S30: saved K: ring increments [-0.2749, -2.0195, -3.9258], box [-0.5364, -1.9958, -3.4734], backward error 2.5e-17
+[N20_S30] [   515s] CONTROL (gate-passing mesh of T119 through the T121 driver) N20_S30: saved Keff: ring increments [-0.2727, -2.035, -4.1245], box [-0.5191, -1.9205, -3.387], backward error 8.4e-18
+[N20_S30] rc 0
+[N20_S35] WARNING:aeroelast.solvers.bem.fsi_participant:BEM twist estimator box_skin: strips [0, 1, 2, 3, 8, 11, 48, 49, 50, 51, 52] have no junction window within 1.0 m (or fewer than three box nodes) and read the ring (production) estimator
+[N20_S35] [   448s] OUT-OF-GATE N20_S35: 69686 nodes, 418116 dofs; strips equal T119's True; gate passed=False {'non_positive_jacobian': 0, 'ar_above_limit': 41, 'quad_max_angle_above_limit': 0, 'min_angle_below_limit': 0}; offending z (7.155500637181715, 9.60097346623972); flags [(1, 'NEAR'), (2, 'NEAR'), (3, 'DIRECT'), (4, 'DIRECT'), (5, 'NEAR'), (6, 'NEAR')]; box fallback [0, 1, 2, 3, 8, 11, 48, 49, 50, 51, 52]
+[N20_S35] WARNING:aeroelast.solvers.bem.force_projection:BEM->shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=53 skipped_rings=0 (rings, in 0 of 53 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+[N20_S35] [   449s] OUT-OF-GATE N20_S35: common load vs T119 N30_S30: force 8.24e-15 moment 7.51e-05 pass True
+[N20_S35] [   485s] OUT-OF-GATE N20_S35: saved K: ring increments [-0.2729, -2.0447, -3.8882], box [-0.5359, -2.0011, -3.5411], backward error 2.3e-17
+[N20_S35] [   620s] OUT-OF-GATE N20_S35: saved Keff: ring increments [-0.2706, -2.0598, -4.0374], box [-0.5183, -1.9308, -3.4293], backward error 3.0e-17
+[N20_S35] rc 0
+[N20_S40] WARNING:aeroelast.solvers.bem.fsi_participant:BEM twist estimator box_skin: strips [0, 1, 2, 3, 11, 49, 50, 51, 52] have no junction window within 1.0 m (or fewer than three box nodes) and read the ring (production) estimator
+[N20_S40] [   694s] OUT-OF-GATE N20_S40: 94463 nodes, 566778 dofs; strips equal T119's True; gate passed=False {'non_positive_jacobian': 0, 'ar_above_limit': 41, 'quad_max_angle_above_limit': 0, 'min_angle_below_limit': 0}; offending z (7.155500637181715, 9.601068935594832); flags [(1, 'NEAR'), (2, 'NEAR'), (3, 'DIRECT'), (4, 'DIRECT'), (5, 'NEAR'), (6, 'NEAR')]; box fallback [0, 1, 2, 3, 11, 49, 50, 51, 52]
+[N20_S40] WARNING:aeroelast.solvers.bem.force_projection:BEM->shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=53 skipped_rings=0 (rings, in 0 of 53 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+[N20_S40] [   695s] OUT-OF-GATE N20_S40: common load vs T119 N30_S30: force 9.44e-15 moment 1.56e-04 pass True
+[N20_S40] [   744s] OUT-OF-GATE N20_S40: saved K: ring increments [-0.2743, -2.0023, -3.9964], box [-0.5371, -1.9497, -3.3892], backward error 4.9e-17
+[N20_S40] [   919s] OUT-OF-GATE N20_S40: saved Keff: ring increments [-0.2719, -1.9901, -4.1214], box [-0.5195, -1.8739, -3.2928], backward error 3.5e-17
+[N20_S40] rc 0
+[N30_S35] WARNING:aeroelast.solvers.bem.fsi_participant:BEM twist estimator box_skin: strips [0, 1, 2, 3, 48, 49, 50, 51, 52] have no junction window within 1.0 m (or fewer than three box nodes) and read the ring (production) estimator
+[N30_S35] [   611s] OUT-OF-GATE N30_S35: 103085 nodes, 618510 dofs; strips equal T119's True; gate passed=False {'non_positive_jacobian': 0, 'ar_above_limit': 5, 'quad_max_angle_above_limit': 0, 'min_angle_below_limit': 0}; offending z (9.190755972192287, 9.54249076409981); flags [(2, 'NEAR'), (3, 'NEAR'), (4, 'NEAR'), (5, 'NEAR'), (6, 'NEAR')]; box fallback [0, 1, 2, 3, 48, 49, 50, 51, 52]
+[N30_S35] WARNING:aeroelast.solvers.bem.force_projection:BEM->shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=53 skipped_rings=0 (rings, in 0 of 53 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+[N30_S35] [   611s] OUT-OF-GATE N30_S35: common load vs T119 N30_S30: force 1.00e-14 moment 9.65e-05 pass True
+[N30_S35] [   679s] OUT-OF-GATE N30_S35: saved K: ring increments [-0.2741, -1.9668, -3.9049], box [-0.5312, -2.0082, -3.5076], backward error 2.9e-17
+[N30_S35] [   936s] OUT-OF-GATE N30_S35: saved Keff: ring increments [-0.2718, -1.9984, -4.1798], box [-0.5137, -1.9343, -3.4039], backward error 2.6e-17
+[N30_S35] rc 0
+[N30_S40] WARNING:aeroelast.solvers.bem.fsi_participant:BEM twist estimator box_skin: strips [0, 1, 2, 3, 4, 49, 50, 51, 52] have no junction window within 1.0 m (or fewer than three box nodes) and read the ring (production) estimator
+[N30_S40] [   963s] OUT-OF-GATE N30_S40: 138426 nodes, 830556 dofs; strips equal T119's True; gate passed=False {'non_positive_jacobian': 0, 'ar_above_limit': 5, 'quad_max_angle_above_limit': 0, 'min_angle_below_limit': 0}; offending z (9.190768701006002, 9.542515317203636); flags [(2, 'NEAR'), (3, 'NEAR'), (4, 'NEAR'), (5, 'NEAR'), (6, 'NEAR')]; box fallback [0, 1, 2, 3, 4, 49, 50, 51, 52]
+[N30_S40] WARNING:aeroelast.solvers.bem.force_projection:BEM->shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=53 skipped_rings=0 (rings, in 0 of 53 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+[N30_S40] [   964s] OUT-OF-GATE N30_S40: common load vs T119 N30_S30: force 6.30e-15 moment 9.99e-05 pass True
+[N30_S40] [  1054s] OUT-OF-GATE N30_S40: saved K: ring increments [-0.2756, -1.9044, -3.9533], box [-0.5328, -1.9827, -3.4361], backward error 5.4e-17
+[N30_S40] [  1399s] OUT-OF-GATE N30_S40: saved Keff: ring increments [-0.2731, -1.9244, -4.1699], box [-0.5151, -1.9062, -3.3434], backward error 3.8e-17
+[N30_S40] rc 0
+end 2026-12-24T14:59:58-03:00; failed=0 of 5

@@ -1,0 +1,6 @@
+E     
+E     Impossible to compare lists with different sizes.
+E     Lengths: 4 and 8
+=========================== short test summary info ============================
+FAILED tools/tests/test_l5tw_t121.py::test_the_rows_are_those_of_the_trailing_edge_line_not_every_distinct_node_height
+========================= 1 failed, 11 passed in 3.81s =========================

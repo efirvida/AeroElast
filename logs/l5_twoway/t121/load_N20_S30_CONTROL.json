@@ -1,0 +1,42 @@
+{
+ "mesh": "N20_S30",
+ "stamp": "CONTROL (gate-passing mesh of T119 through the T121 driver)",
+ "reference": "T119 load_N30_S30.npz",
+ "reference_sha256": "cd0f05128b48dbf0140a469de60e70bb8a8bed6b98fa906c6c2e45f38e0fc65c",
+ "n_loaded_nodes": 48956,
+ "conserve": {
+  "force_rel": 1.73480377157059e-14,
+  "moment_rel": 5.308864109482599e-05,
+  "force_a_N": [
+   97746.94257895078,
+   740871.5039985531,
+   88813.71561353501
+  ],
+  "force_b_N": [
+   97746.94257895129,
+   740871.5039985401,
+   88813.71561353543
+  ],
+  "moment_a_Nm": [
+   -54647937.109482706,
+   6079072.197468258,
+   398601.96579164546
+  ],
+  "moment_b_Nm": [
+   -54650842.96977975,
+   6078846.51720574,
+   398764.8135029154
+  ],
+  "pass": true,
+  "tolerances": {
+   "force": 1e-09,
+   "moment": 0.001
+  }
+ },
+ "resultant_force_N": [
+  97746.94257895129,
+  740871.5039985401,
+  88813.71561353543
+ ],
+ "strip_r_max_abs_diff_vs_source_m": 0.4843421894780846
+}

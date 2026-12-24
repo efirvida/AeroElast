@@ -1,0 +1,8 @@
+configfile: pyproject.toml
+plugins: anyio-4.13.0
+collected 18 items
+
+tools/tests/test_l5tw_t121.py ............                               [ 66%]
+tools/tests/test_l5tw_t121_read.py ......                                [100%]
+
+============================= 18 passed in 45.01s ==============================
