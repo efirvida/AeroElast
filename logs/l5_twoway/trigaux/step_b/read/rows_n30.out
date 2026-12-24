@@ -1,0 +1,23 @@
+--------------------------------------------------------------------------
+WARNING: There was an error initializing an OpenFabrics device.
+
+  Local host:   sdumont17
+  Local device: mlx5_0
+--------------------------------------------------------------------------
+[   2.6 s] snapshot 41.94: nodal torque 4.975440e+06 csv 4.975440e+06
+[   3.6 s] snapshot 44.27: nodal torque 4.967801e+06 csv 4.967801e+06
+[   4.6 s] snapshot 46.6: nodal torque 4.501667e+06 csv 4.501667e+06
+[   5.4 s] snapshot 48.93: nodal torque 4.458070e+06 csv 4.458070e+06
+[   6.3 s] snapshot 51.26: nodal torque 4.978457e+06 csv 4.978457e+06
+[   7.1 s] snapshot 53.59: nodal torque 4.964938e+06 csv 4.964938e+06
+[   8.0 s] snapshot 55.92: nodal torque 4.498614e+06 csv 4.498614e+06
+[   8.8 s] snapshot 58.25: nodal torque 4.461028e+06 csv 4.461028e+06
+TG1 +11.488 m
+TG2 -1.12338 m
+TG3 -3.11406 deg
+TG4 -10.1857 pp
+TG5 -3.92166 pp
+TG6 +0.807116 -
+TG7 +0.485706 -
+area flex / rigid 1.025736; failed gates: []
+exit 0

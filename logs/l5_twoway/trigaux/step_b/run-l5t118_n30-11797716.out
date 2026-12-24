@@ -39,3 +39,14 @@ WARNING: There was an error initializing an OpenFabrics device.
 fluid mesher: GmshBladeMesh yaml=IEA-15-240-RWT.yaml sizing=chord-scaled chord_divisions=30 span_aspect=1 min_band_elements=2 min_band_fraction=1 skin_reference=mid eta_bounds=(0.0, 1.0) tip_cap=True web_min_thickness=0.001
 solid mesher: GmshBladeMesh yaml=IEA-15-240-RWT.yaml sizing=chord-scaled chord_divisions=30 span_aspect=1 min_band_elements=2 min_band_fraction=1 skin_reference=mid eta_bounds=(0.0, 1.0) tip_cap=True web_min_thickness=0.001
 snapshot .so md5: 8d1ae33ad5c32e2b6310420b5b270fb6; run=/scratch/leahk/eduardo.donestevez/l5_twoway/t118/n30-11797716 start 2026-12-23T17:43:53-03:00
+fluid exit 0, solid exit 0, end 2026-12-24T01:35:00-03:00
+fluid coupling iterations logged: 33910
+==> /scratch/leahk/eduardo.donestevez/l5_twoway/t118/n30-11797716/solid.log <==
+[Post-processing]
+
+Simulation completed successfully.
+
+==> /scratch/leahk/eduardo.donestevez/l5_twoway/t118/n30-11797716/fluid.log <==
+WARNING! could be spelling mistake, etc!
+There is one unused database option. It is:
+Option left: name:-pc_factor_mat_solver_type value: mumps source: environment

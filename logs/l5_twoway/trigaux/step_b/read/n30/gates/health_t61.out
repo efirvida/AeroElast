@@ -1,0 +1,69 @@
+{
+ "verdict": {
+  "healthy": false,
+  "reached_span": true,
+  "converged_ok": true,
+  "converged": 6000,
+  "converged_minimum": 5999,
+  "ratio": 1.018257161732028,
+  "ratio_limit": 1.5,
+  "non_finite": 0,
+  "growth_new": 1.001475878533977,
+  "growth_limit": 1.001,
+  "growth_ok": false,
+  "root_search_read_window": 0,
+  "root_search_ok": true
+ },
+ "root_search": {
+  "recorded": true,
+  "status": "recorded",
+  "rows": 546,
+  "converged_rows": 50,
+  "windows_with_failure": 69,
+  "read_window_converged": 0,
+  "unobservable_rows": 0,
+  "unobservable_read_window_converged": 0,
+  "first_time": 0.05,
+  "last_time": 1.19,
+  "strips": [
+   41,
+   42,
+   43,
+   44,
+   45,
+   46,
+   47,
+   48,
+   49,
+   50,
+   51,
+   52
+  ],
+  "read_window": [
+   22.790697674418603,
+   60.0
+  ],
+  "fluid_log_nan_lines": 8344
+ },
+ "new_its": {
+  "windows": 6000,
+  "converged": 6000,
+  "at_cap": 0,
+  "mean": 5.651666666666666,
+  "max": 22,
+  "non_converged_windows": []
+ },
+ "ref_its": {
+  "windows": 6000,
+  "converged": 6000,
+  "at_cap": 0,
+  "mean": 5.550333333333334,
+  "max": 20,
+  "non_converged_windows": []
+ },
+ "info": {
+  "ref_non_converged_in_span": [],
+  "new_non_converged_in_span": [],
+  "ref_growth": 0.9998699681317619
+ }
+}

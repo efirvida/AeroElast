@@ -1,0 +1,327 @@
+{
+ "rows": {
+  "TG1": {
+   "unit": "m",
+   "n20": 11.513247751209159,
+   "n30": 11.488033176619409,
+   "mesh_gate": {
+    "converged": true,
+    "difference_pct": 0.21948556556284235,
+    "band": 1.0,
+    "unit": "%"
+   },
+   "vs_0R_n20": {
+    "reference": 11.121112619124062,
+    "gap": 0.3921351320850963,
+    "gap_pct": 3.5260422721623534,
+    "band": 0.5560556309562031,
+    "class": "PASS"
+   },
+   "vs_paper_n20": {
+    "reference": 11.76,
+    "gap": -0.24675224879084112,
+    "gap_pct": -2.0982334080853837,
+    "band": 1.8782560735406744,
+    "class": "PASS",
+    "band_5pct_only": 0.588,
+    "class_5pct_only": "PASS"
+   },
+   "vs_0R_n30": {
+    "reference": 11.121112619124062,
+    "gap": 0.36692055749534624,
+    "gap_pct": 3.29931518600381,
+    "band": 0.5560556309562031,
+    "class": "PASS"
+   },
+   "vs_paper_n30": {
+    "reference": 11.76,
+    "gap": -0.2719668233805912,
+    "gap_pct": -2.312643055957408,
+    "band": 1.8782560735406744,
+    "class": "PASS",
+    "band_5pct_only": 0.588,
+    "class_5pct_only": "PASS"
+   },
+   "acceptance": {
+    "class": "PASS",
+    "against": "both"
+   }
+  },
+  "TG2": {
+   "unit": "m",
+   "n20": -1.122650949667033,
+   "n30": -1.1233829108583384,
+   "mesh_gate": {
+    "converged": true,
+    "difference_pct": 0.06515687431511738,
+    "band": 1.0,
+    "unit": "%"
+   },
+   "vs_0R_n20": {
+    "reference": -1.1100540090727322,
+    "gap": -0.01259694059430072,
+    "gap_pct": -1.1348042970290604,
+    "band": 0.055502700453636616,
+    "class": "PASS"
+   },
+   "vs_paper_n20": {
+    "reference": -1.02,
+    "gap": -0.10265094966703292,
+    "gap_pct": -10.063818594807149,
+    "band": 0.3106587753088289,
+    "class": "PASS",
+    "band_5pct_only": 0.051000000000000004,
+    "class_5pct_only": "RED"
+   },
+   "vs_0R_n30": {
+    "reference": -1.1100540090727322,
+    "gap": -0.013328901785606195,
+    "gap_pct": -1.2007435383022762,
+    "band": 0.055502700453636616,
+    "class": "PASS"
+   },
+   "vs_paper_n30": {
+    "reference": -1.02,
+    "gap": -0.1033829108583384,
+    "gap_pct": -10.135579495915529,
+    "band": 0.3106587753088289,
+    "class": "PASS",
+    "band_5pct_only": 0.051000000000000004,
+    "class_5pct_only": "RED"
+   },
+   "acceptance": {
+    "class": "PASS",
+    "against": "both"
+   }
+  },
+  "TG3": {
+   "unit": "deg",
+   "n20": -3.135325212860171,
+   "n30": -3.1140636221448013,
+   "mesh_gate": {
+    "converged": true,
+    "difference_pct": -0.6827603188378687,
+    "band": 1.0,
+    "unit": "%"
+   },
+   "vs_0R_n20": {
+    "reference": -3.186840518900138,
+    "gap": 0.0515153060399669,
+    "gap_pct": 1.6165009116222164,
+    "band": 0.1593420259450069,
+    "class": "PASS"
+   },
+   "vs_paper_n20": {
+    "reference": -2.83,
+    "gap": -0.3053252128601711,
+    "gap_pct": -10.788876779511346,
+    "band": 0.40926999658450125,
+    "class": "PASS",
+    "band_5pct_only": 0.14150000000000001,
+    "class_5pct_only": "RED"
+   },
+   "vs_0R_n30": {
+    "reference": -3.186840518900138,
+    "gap": 0.07277689675533683,
+    "gap_pct": 2.2836692430550003,
+    "band": 0.1593420259450069,
+    "class": "PASS"
+   },
+   "vs_paper_n30": {
+    "reference": -2.83,
+    "gap": -0.2840636221448012,
+    "gap_pct": -10.037583821371067,
+    "band": 0.40926999658450125,
+    "class": "PASS",
+    "band_5pct_only": 0.14150000000000001,
+    "class_5pct_only": "RED"
+   },
+   "acceptance": {
+    "class": "PASS",
+    "against": "both"
+   }
+  },
+  "TG4": {
+   "unit": "pp",
+   "n20": -10.190585040705514,
+   "n30": -10.185723806382796,
+   "mesh_gate": {
+    "converged": true,
+    "difference": -0.004861234322717678,
+    "band": 0.2,
+    "unit": "pp"
+   },
+   "vs_0R_n20": {
+    "reference": -9.649768631992995,
+    "gap": -0.5408164087125193,
+    "resolution": 0.2,
+    "class": "RESOLVED GAP"
+   },
+   "vs_paper_n20": {
+    "reference": -8.955223880597018,
+    "gap": -1.2353611601084964,
+    "resolution": 0.2,
+    "class": "RESOLVED GAP",
+    "resolution_floor_widened": 1.970104244155646,
+    "class_floor_widened": "NOT RESOLVED"
+   },
+   "vs_0R_n30": {
+    "reference": -9.649768631992995,
+    "gap": -0.5359551743898017,
+    "resolution": 0.2,
+    "class": "RESOLVED GAP"
+   },
+   "vs_paper_n30": {
+    "reference": -8.955223880597018,
+    "gap": -1.2304999257857787,
+    "resolution": 0.2,
+    "class": "RESOLVED GAP",
+    "resolution_floor_widened": 1.970104244155646,
+    "class_floor_widened": "NOT RESOLVED"
+   },
+   "acceptance": {
+    "class": "RESOLVED GAP",
+    "against": "OpenFAST 0R and paper"
+   }
+  },
+  "TG5": {
+   "unit": "pp",
+   "n20": -3.9403040123769606,
+   "n30": -3.9216615161761337,
+   "mesh_gate": {
+    "converged": true,
+    "difference": -0.01864249620082692,
+    "band": 0.2,
+    "unit": "pp"
+   },
+   "vs_0R_n20": {
+    "reference": -2.136392915940055,
+    "gap": -1.8039110964369054,
+    "resolution": 0.2,
+    "class": "RESOLVED GAP"
+   },
+   "vs_paper_n20": {
+    "reference": -1.8442622950819665,
+    "gap": -2.096041717294994,
+    "resolution": 0.21,
+    "class": "RESOLVED GAP",
+    "resolution_floor_widened": 5.238851436920766,
+    "class_floor_widened": "NOT RESOLVED"
+   },
+   "vs_0R_n30": {
+    "reference": -2.136392915940055,
+    "gap": -1.7852686002360785,
+    "resolution": 0.2,
+    "class": "RESOLVED GAP"
+   },
+   "vs_paper_n30": {
+    "reference": -1.8442622950819665,
+    "gap": -2.077399221094167,
+    "resolution": 0.21,
+    "class": "RESOLVED GAP",
+    "resolution_floor_widened": 5.238851436920766,
+    "class_floor_widened": "NOT RESOLVED"
+   },
+   "acceptance": {
+    "class": "RESOLVED GAP",
+    "against": "OpenFAST 0R and paper"
+   }
+  },
+  "TG6": {
+   "unit": "-",
+   "n20": 0.8071165752375676,
+   "n30": 0.8071162773452444,
+   "mesh_gate": {
+    "converged": true,
+    "difference_pct": 3.690822891505826e-05,
+    "band": 1.0,
+    "unit": "%"
+   },
+   "vs_0R_n20": {
+    "reference": 0.8054769101636432,
+    "gap": 0.0016396650739244345,
+    "gap_pct": 0.20356450361703293,
+    "band": 0.040273845508182166,
+    "class": "PASS"
+   },
+   "vs_paper_n20": {
+    "reference": 0.804,
+    "gap": 0.003116575237567587,
+    "gap_pct": 0.38763373601586903,
+    "band": 0.09733739954089049,
+    "class": "PASS",
+    "band_5pct_only": 0.04020000000000001,
+    "class_5pct_only": "PASS"
+   },
+   "vs_0R_n30": {
+    "reference": 0.8054769101636432,
+    "gap": 0.0016393671816011812,
+    "gap_pct": 0.20352752026971477,
+    "band": 0.040273845508182166,
+    "class": "PASS"
+   },
+   "vs_paper_n30": {
+    "reference": 0.804,
+    "gap": 0.0031162773452443338,
+    "gap_pct": 0.3875966847318823,
+    "band": 0.09733739954089049,
+    "class": "PASS",
+    "band_5pct_only": 0.04020000000000001,
+    "class_5pct_only": "PASS"
+   },
+   "acceptance": {
+    "class": "PASS",
+    "against": "both"
+   }
+  },
+  "TG7": {
+   "unit": "-",
+   "n20": 0.48567460386033107,
+   "n30": 0.48570564773390057,
+   "mesh_gate": {
+    "converged": true,
+    "difference_pct": -0.0063914994018168456,
+    "band": 1.0,
+    "unit": "%"
+   },
+   "vs_0R_n20": {
+    "reference": 0.48738494993191334,
+    "gap": -0.0017103460715822694,
+    "gap_pct": -0.35092303769765587,
+    "band": 0.024369247496595667,
+    "class": "PASS"
+   },
+   "vs_paper_n20": {
+    "reference": 0.488,
+    "gap": -0.0023253961396689227,
+    "gap_pct": -0.4765156023911727,
+    "band": 0.0244,
+    "class": "PASS",
+    "band_5pct_only": 0.0244,
+    "class_5pct_only": "PASS"
+   },
+   "vs_0R_n30": {
+    "reference": 0.48738494993191334,
+    "gap": -0.0016793021980127665,
+    "gap_pct": -0.3445535604345931,
+    "band": 0.024369247496595667,
+    "class": "PASS"
+   },
+   "vs_paper_n30": {
+    "reference": 0.488,
+    "gap": -0.0022943522660994198,
+    "gap_pct": -0.47015415288922535,
+    "band": 0.0244,
+    "class": "PASS",
+    "band_5pct_only": 0.0244,
+    "class_5pct_only": "PASS"
+   },
+   "acceptance": {
+    "class": "PASS",
+    "against": "both"
+   }
+  }
+ },
+ "n20_failed_gates": [],
+ "n30_failed_gates": []
+}

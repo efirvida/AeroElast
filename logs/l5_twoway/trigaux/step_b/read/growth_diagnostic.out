@@ -1,0 +1,14 @@
+== N20: T_rev 9.3023 s; 5 s = 0.537 rev
+  tool-form 5 s / 5 s growth, end time swept 50..60 s: 50:1.00004 51:1.00518 52:1.03122 53:1.03646 54:1.00629 55:0.99859 56:0.97900 57:0.95312 58:0.98716 59:1.00000 60:1.00142
+  whole-revolution max ratio, last/prev, prev/prev2, prev2/prev3: 1.0000000 1.0000373 0.9999603
+  peak-to-peak of max|U| / mean, last rev: 0.11859  pk-pk last/prev, prev/prev2: 0.999935 1.000123
+  G-P5 harmonic (4 rev fit of Gravity Torque): 2P/1P 2.32e-03, mean/1P -5.84e-05, residual rms/1P 2.61e-06
+== N30: T_rev 9.3023 s; 5 s = 0.537 rev
+  tool-form 5 s / 5 s growth, end time swept 50..60 s: 50:1.00000 51:1.00527 52:1.03156 53:1.03642 54:1.00621 55:0.99853 56:0.97872 57:0.95311 58:0.98724 59:1.00000 60:1.00148
+  whole-revolution max ratio, last/prev, prev/prev2, prev2/prev3: 1.0000008 0.9999992 0.9999976
+  peak-to-peak of max|U| / mean, last rev: 0.11914  pk-pk last/prev, prev/prev2: 0.999993 1.000014
+  G-P5 harmonic (4 rev fit of Gravity Torque): 2P/1P 2.32e-03, mean/1P -5.83e-05, residual rms/1P 2.61e-06
+== REF rated, no gravity: T_rev 7.9365 s; 5 s = 0.630 rev
+  tool-form 5 s / 5 s growth, end time swept 50..60 s: 50:0.99859 51:0.99548 52:0.99978 53:1.00000 54:1.00000 55:1.00142 56:1.00455 57:1.00022 58:0.99832 59:0.99587 60:0.99987
+  whole-revolution max ratio, last/prev, prev/prev2, prev2/prev3: 1.0000028 0.9999958 1.0000021
+  peak-to-peak of max|U| / mean, last rev: 0.01855  pk-pk last/prev, prev/prev2: 1.000151 0.999811

@@ -1,0 +1,93 @@
+{
+ "run": "/scratch/leahk/eduardo.donestevez/l5_twoway/t118/n20-11797715",
+ "rehearsal_not_results": false,
+ "gates": [
+  {
+   "name": "G-S job COMPLETED 0:0",
+   "pass": true,
+   "job": "11797715",
+   "state": "COMPLETED|0:0"
+  },
+  {
+   "name": "G-P4 rpm and wind as requested",
+   "pass": true,
+   "max_tsr_relative_error": 5.853400830702071e-08
+  },
+  {
+   "name": "G-P5 gravity active (not identically zero, finite)",
+   "pass": true,
+   "peak_to_peak_last_rev": 41369060.0
+  },
+  {
+   "name": "G-P6 the quarter-turn snapshots exist",
+   "pass": true,
+   "wanted": [
+    41.94,
+    44.27,
+    46.6,
+    48.93,
+    51.26,
+    53.59,
+    55.92,
+    58.25
+   ],
+   "written_tail": [
+    37.28,
+    39.61,
+    41.94,
+    44.27,
+    46.6,
+    48.93,
+    51.26,
+    53.59,
+    55.92,
+    58.25
+   ]
+  },
+  {
+   "name": "G-H health",
+   "healthy": false,
+   "pass": false,
+   "t61_verdict": {
+    "healthy": false,
+    "reached_span": true,
+    "converged_ok": true,
+    "converged": 6000,
+    "converged_minimum": 5999,
+    "ratio": 0.9610233619602425,
+    "ratio_limit": 1.5,
+    "non_finite": 0,
+    "growth_new": 1.0014168236857866,
+    "growth_limit": 1.001,
+    "growth_ok": false,
+    "root_search_read_window": 0,
+    "root_search_ok": true
+   },
+   "drift": {
+    "power": 1.83932081294687e-05,
+    "thrust": 2.357741302817633e-05,
+    "torque": 4.203791164988033e-05
+   },
+   "drift_limit": 0.0001,
+   "drift_ok": true,
+   "root_failures": {
+    "status": "recorded, none",
+    "unknown": false,
+    "read_window_converged": 0,
+    "rows": 506,
+    "windows_with_failure": 67,
+    "fluid_log_nan_lines": 7493
+   },
+   "root_failures_unknown": false
+  }
+ ],
+ "failed": [
+  "G-H health"
+ ],
+ "drift": {
+  "power_drift_last_vs_prev_rev": 1.83932081294687e-05,
+  "thrust_drift_last_vs_prev_rev": 2.357741302817633e-05,
+  "torque_drift_last_vs_prev_rev": 4.203791164988033e-05
+ },
+ "tip_rev_flap": 11.435520161117077
+}

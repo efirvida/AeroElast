@@ -1,0 +1,50 @@
+TG1 vs_0R_n20 {'reference': 11.12111, 'gap': 0.39214, 'gap_pct': 3.52604, 'band': 0.55606, 'class': 'PASS'}
+TG1 vs_0R_n30 {'reference': 11.12111, 'gap': 0.36692, 'gap_pct': 3.29932, 'band': 0.55606, 'class': 'PASS'}
+TG1 vs_paper_n20 {'reference': 11.76, 'gap': -0.24675, 'gap_pct': -2.09823, 'band': 1.87826, 'class': 'PASS', 'band_5pct_only': 0.588, 'class_5pct_only': 'PASS'}
+TG1 vs_paper_n30 {'reference': 11.76, 'gap': -0.27197, 'gap_pct': -2.31264, 'band': 1.87826, 'class': 'PASS', 'band_5pct_only': 0.588, 'class_5pct_only': 'PASS'}
+TG2 vs_0R_n20 {'reference': -1.11005, 'gap': -0.0126, 'gap_pct': -1.1348, 'band': 0.0555, 'class': 'PASS'}
+TG2 vs_0R_n30 {'reference': -1.11005, 'gap': -0.01333, 'gap_pct': -1.20074, 'band': 0.0555, 'class': 'PASS'}
+TG2 vs_paper_n20 {'reference': -1.02, 'gap': -0.10265, 'gap_pct': -10.06382, 'band': 0.31066, 'class': 'PASS', 'band_5pct_only': 0.051, 'class_5pct_only': 'RED'}
+TG2 vs_paper_n30 {'reference': -1.02, 'gap': -0.10338, 'gap_pct': -10.13558, 'band': 0.31066, 'class': 'PASS', 'band_5pct_only': 0.051, 'class_5pct_only': 'RED'}
+TG3 vs_0R_n20 {'reference': -3.18684, 'gap': 0.05152, 'gap_pct': 1.6165, 'band': 0.15934, 'class': 'PASS'}
+TG3 vs_0R_n30 {'reference': -3.18684, 'gap': 0.07278, 'gap_pct': 2.28367, 'band': 0.15934, 'class': 'PASS'}
+TG3 vs_paper_n20 {'reference': -2.83, 'gap': -0.30533, 'gap_pct': -10.78888, 'band': 0.40927, 'class': 'PASS', 'band_5pct_only': 0.1415, 'class_5pct_only': 'RED'}
+TG3 vs_paper_n30 {'reference': -2.83, 'gap': -0.28406, 'gap_pct': -10.03758, 'band': 0.40927, 'class': 'PASS', 'band_5pct_only': 0.1415, 'class_5pct_only': 'RED'}
+TG4 vs_0R_n20 {'reference': -9.64977, 'gap': -0.54082, 'resolution': 0.2, 'class': 'RESOLVED GAP'}
+TG4 vs_0R_n30 {'reference': -9.64977, 'gap': -0.53596, 'resolution': 0.2, 'class': 'RESOLVED GAP'}
+TG4 vs_paper_n20 {'reference': -8.95522, 'gap': -1.23536, 'resolution': 0.2, 'class': 'RESOLVED GAP', 'resolution_floor_widened': 1.9701, 'class_floor_widened': 'NOT RESOLVED'}
+TG4 vs_paper_n30 {'reference': -8.95522, 'gap': -1.2305, 'resolution': 0.2, 'class': 'RESOLVED GAP', 'resolution_floor_widened': 1.9701, 'class_floor_widened': 'NOT RESOLVED'}
+TG5 vs_0R_n20 {'reference': -2.13639, 'gap': -1.80391, 'resolution': 0.2, 'class': 'RESOLVED GAP'}
+TG5 vs_0R_n30 {'reference': -2.13639, 'gap': -1.78527, 'resolution': 0.2, 'class': 'RESOLVED GAP'}
+TG5 vs_paper_n20 {'reference': -1.84426, 'gap': -2.09604, 'resolution': 0.21, 'class': 'RESOLVED GAP', 'resolution_floor_widened': 5.23885, 'class_floor_widened': 'NOT RESOLVED'}
+TG5 vs_paper_n30 {'reference': -1.84426, 'gap': -2.0774, 'resolution': 0.21, 'class': 'RESOLVED GAP', 'resolution_floor_widened': 5.23885, 'class_floor_widened': 'NOT RESOLVED'}
+TG6 vs_0R_n20 {'reference': 0.80548, 'gap': 0.00164, 'gap_pct': 0.20356, 'band': 0.04027, 'class': 'PASS'}
+TG6 vs_0R_n30 {'reference': 0.80548, 'gap': 0.00164, 'gap_pct': 0.20353, 'band': 0.04027, 'class': 'PASS'}
+TG6 vs_paper_n20 {'reference': 0.804, 'gap': 0.00312, 'gap_pct': 0.38763, 'band': 0.09734, 'class': 'PASS', 'band_5pct_only': 0.0402, 'class_5pct_only': 'PASS'}
+TG6 vs_paper_n30 {'reference': 0.804, 'gap': 0.00312, 'gap_pct': 0.3876, 'band': 0.09734, 'class': 'PASS', 'band_5pct_only': 0.0402, 'class_5pct_only': 'PASS'}
+TG7 vs_0R_n20 {'reference': 0.48738, 'gap': -0.00171, 'gap_pct': -0.35092, 'band': 0.02437, 'class': 'PASS'}
+TG7 vs_0R_n30 {'reference': 0.48738, 'gap': -0.00168, 'gap_pct': -0.34455, 'band': 0.02437, 'class': 'PASS'}
+TG7 vs_paper_n20 {'reference': 0.488, 'gap': -0.00233, 'gap_pct': -0.47652, 'band': 0.0244, 'class': 'PASS', 'band_5pct_only': 0.0244, 'class_5pct_only': 'PASS'}
+TG7 vs_paper_n30 {'reference': 0.488, 'gap': -0.00229, 'gap_pct': -0.47015, 'band': 0.0244, 'class': 'PASS', 'band_5pct_only': 0.0244, 'class_5pct_only': 'PASS'}
+== N 20 axial tip 0.73868273481219 area {'flex_m2': 46720.35845553714, 'rigid_m2': 45545.2209539221, 'ratio': 1.0258015545210313} power identity {'omega_x_torque_over_csv_rotor_equivalent_power_minus_1': -6.154320829887538e-05}
+{'TG1': 11.513247751209159, 'TG2': -1.122650949667033, 'TG3': -3.135325212860171, 'TG4': -10.190585040705514, 'TG5': -3.9403040123769606, 'TG6': 0.8071165752375676, 'TG7': 0.48567460386033107}
+TG3 {'at_0.95R_ring': -3.1880282490554808, 'at_0.8R_ring': -1.669141864201106}
+TG4 {'dimensional': -7.873362524131345, 'area_term': -2.3172225165741693, 'ccblade_integral': -7.265948408562728}
+TG5 {'dimensional': -1.4618145290786089, 'area_term': -2.4784894832983517, 'ccblade_integral': -0.9062943825337455}
+TG6 {'flexible_ct_n1': 0.7248666742603533, 'N2_R120_U': 0.8037026729709849, 'N3_Rtip_U': 0.7908653412595394}
+TG7 {'flexible_cp_n1': 0.46653754795732655, 'N2_R120_U': 0.48097099842229335, 'N3_Rtip_U': 0.4732885749863881}
+TG4 gap dim 0.8299704157793464 gap area term -1.3707868244918657 0R area term -0.9464356920823036
+TG5 gap dim -0.3505612558254545 gap area term -1.453349840611451 0R area term -1.0251396426869008
+{"G-N flexible nodal vs csv at the snapshots (T63 G1')": {"max_torque_rel": 1.0753545476305248e-07, "max_thrust_rel": 8.835246623206672e-08, "pass": true}, "G-S sampling": {"pass": true, "flap": {"window_mean_m": 11.435000257995162, "snapshot_mean_m": 11.43625875, "difference_m": 0.0012584920048386294, "limit_m": 0.055605563095620314, "pass": true}, "edge": {"window_mean_m": 1.1246172726902044, "snapshot_mean_m": 1.12650895, "difference_m": 0.0018916773097956696, "limit_m": 0.005550270045363662, "pass": true}}, "G-X rigid-twin mesh identity (r_max of the run's mesh equals the twin's)": {"pass": true, "area_run": 45545.2209539221, "area_twin": 45545.2209539221}}
+ring twist outboard r, deg: 97.09:-1.721 99.48:-2.191 101.87:-2.168 104.26:-2.476 106.64:-2.817 109.03:-2.939 111.42:-2.989 113.81:-3.090 116.19:-3.300 118.58:-2.525 119.22:-2.904 119.80:-2.709 120.39:-2.829 120.97:-3.135 n windows 931
+== N 30 axial tip 0.73646459421567 area {'flex_m2': 46717.393394785235, 'rigid_m2': 45545.23776385651, 'ratio': 1.02573607447185} power identity {'omega_x_torque_over_csv_rotor_equivalent_power_minus_1': -6.24536021675004e-05}
+{'TG1': 11.488033176619409, 'TG2': -1.1233829108583384, 'TG3': -3.1140636221448013, 'TG4': -10.185723806382796, 'TG5': -3.9216615161761337, 'TG6': 0.8071162773452444, 'TG7': 0.48570564773390057}
+TG3 {'at_0.95R_ring': -3.160829652786178, 'at_0.8R_ring': -1.5739252764825302}
+TG4 {'dimensional': -7.874256905628563, 'area_term': -2.3114669007542332, 'ccblade_integral': -7.264398904159153}
+TG5 {'dimensional': -1.4489822418248366, 'area_term': -2.472679274351297, 'ccblade_integral': -0.8937142713828616}
+TG6 {'flexible_ct_n1': 0.7249056425384991, 'N2_R120_U': 0.8037026729709849, 'N3_Rtip_U': 0.7908653412595394}
+TG7 {'flexible_cp_n1': 0.4666579162648261, 'N2_R120_U': 0.4810019191749572, 'N3_Rtip_U': 0.47331900184999065}
+TG4 gap dim 0.829076034282128 gap area term -1.3650312086719296 0R area term -0.9464356920823036
+TG5 gap dim -0.3377289685716822 gap area term -1.4475396316643963 0R area term -1.0251396426869008
+{"G-N flexible nodal vs csv at the snapshots (T63 G1')": {"max_torque_rel": 6.676425012841491e-08, "max_thrust_rel": 8.698971676324163e-08, "pass": true}, "G-S sampling": {"pass": true, "flap": {"window_mean_m": 11.408097076054823, "snapshot_mean_m": 11.40929375, "difference_m": 0.0011966739451771957, "limit_m": 0.055605563095620314, "pass": true}, "edge": {"window_mean_m": 1.1246662117459287, "snapshot_mean_m": 1.1265523125, "difference_m": 0.0018861007540713626, "limit_m": 0.005550270045363662, "pass": true}}, "G-X rigid-twin mesh identity (r_max of the run's mesh equals the twin's)": {"pass": true, "area_run": 45545.23776385652, "area_twin": 45545.23776385651}}
+ring twist outboard r, deg: 97.09:-1.610 99.48:-2.187 101.87:-2.160 104.26:-2.477 106.64:-2.810 109.03:-2.921 111.42:-2.976 113.81:-3.045 116.19:-3.293 118.58:-3.059 119.22:-2.817 119.80:-2.657 120.39:-2.778 120.97:-3.114 n windows 931

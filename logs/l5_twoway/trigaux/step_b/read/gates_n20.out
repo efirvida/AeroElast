@@ -1,0 +1,7 @@
+PASS G-S job COMPLETED 0:0
+PASS G-P4 rpm and wind as requested
+PASS G-P5 gravity active (not identically zero, finite)
+PASS G-P6 the quarter-turn snapshots exist
+FAIL G-H health
+root failures: recorded, none; health: NOT HEALTHY
+exit 6
