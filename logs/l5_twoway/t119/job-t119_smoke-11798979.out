@@ -1,0 +1,18 @@
+README.md: OK
+README_addendum1.md: OK
+job 11798979 T119 shell [N30_S30:base:4] smoke=1 start 2026-12-24T11:20:09-03:00; tree 37ad32a7; snapshot logs/l5_twoway/t119/snapshot_J2b; tool sha a52b414ff7d981da; preset adb65cb2564fd258; strips ff0cda4d6727e96a; reference load 9c1d97f1cb451366
+env: V2_BLADE_MESHER=gmsh
+env: IEA15_DECK_DIR=/scratch/leahk/eduardo.donestevez/fem-shell/tests/IEA15MW/validation papers/github-IEA-15-240-RWT/OpenFAST/IEA-15-240-RWT
+[N30_S30] WARNING:aeroelast.solvers.bem.fsi_participant:BEM twist estimator box_skin: strips [0, 1, 2, 3, 48, 49, 50, 51, 52] have no junction window within 1.0 m (or fewer than three box nodes) and read the ring (production) estimator
+[N30_S30] [   488s] N30_S30: 83953 nodes, 503718 dofs, 53 strips (same strip radii as T115: True), box fallback strips [0, 1, 2, 3, 48, 49, 50, 51, 52]
+[N30_S30] WARNING:aeroelast.solvers.bem.force_projection:BEM->shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=53 skipped_rings=0 (rings, in 0 of 53 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+[N30_S30] [   489s] common load: force rel 1.29e-04 moment rel 4.20e-04 pass False; node-by-node vs T35 N30s: {'matched': True, 'rel_l2': 0.011210002688982732, 'max_abs_N': 1.818248619621803}
+[N30_S30] [   495s] saved N30_S30_base_K: ring 0.95R increment +0.0000 deg, box +0.0000, max rot 0.00 rad, backward error None
+/var/spool/slurmd/slurmd/job11798979/slurm_script: line 26: 94788 Killed                  scripts/aeroenv.sh env PYTHONPATH="$PWD" OMP_NUM_THREADS=$omp OPENBLAS_NUM_THREADS=$omp python -u tools/l5tw_t119.py shell --mesh "$mesh" --variants "$variants" --ops K,Keff --out-dir "$OUT" --fields-dir "$FIELDS" "${SM[@]}" 2>&1
+     94789 Done                    | grep --line-buffered -v "^\s*$"
+     94790 Done                    | grep --line-buffered -v -i "$FILT"
+     94791 Done                    | sed "s/^/[$mesh] /"
+[N30_S30] rc 137
+FAILED: N30_S30
+end 2026-12-24T11:30:59-03:00; failed=1 of 1
+slurmstepd: error: Detected 1 oom_kill event in StepId=11798979.batch. Some of the step tasks have been OOM Killed.

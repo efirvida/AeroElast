@@ -1,0 +1,24 @@
+slurmstepd: error: Unable to create TMPDIR [/tmp/gpVHQveS/gaAmJCPf]: No such file or directory
+slurmstepd: error: Setting TMPDIR to /tmp
+job 11797828 T119 mesh scan start 2026-12-23T18:15:49-03:00; tree 37ad32a7; snapshot logs/l5_twoway/t119/snapshot_J1; tool sha bd91f2e6da20276f
+env: V2_BLADE_MESHER=gmsh
+env: IEA15_DECK_DIR=/scratch/leahk/eduardo.donestevez/fem-shell/tests/IEA15MW/validation papers/github-IEA-15-240-RWT/OpenFAST/IEA-15-240-RWT
+[N30_S20] mesh N30_S20: REJECTED MeshQualityError: quality gate rejected the mesh: {'non_positive_jacobian': 0, 'ar_above_limit': 15, 'quad_max_angle_above_limit': 0, 'min_angle_below_limit': 0} (77 s)
+[N30_S20] rc 0
+[N20_S20] mesh N20_S20: 38485 nodes, 39648 elements, rings 662, final gate True, participant True (174 s)
+[N20_S20] rc 0
+[N20_S15] mesh N20_S15: 28497 nodes, 29397 elements, rings 494, final gate True, participant True (228 s)
+[N20_S15] rc 0
+[N30_S30] mesh N30_S30: 83953 nodes, 85687 elements, rings 986, final gate True, participant True (281 s)
+[N30_S30] rc 0
+[N15_S30] mesh N15_S30: 44112 nodes, 45897 elements, rings 965, final gate True, participant True (301 s)
+[N15_S30] rc 0
+[N20_S30] mesh N20_S30: 56916 nodes, 58667 elements, rings 968, final gate True, participant True (355 s)
+[N20_S30] rc 0
+[N20_S40] mesh N20_S40: 94463 nodes, 97300 elements, rings 1610, final gate False, participant None (509 s)
+[N20_S40] rc 0
+[N40_S30] mesh N40_S30: 111905 nodes, 113708 elements, rings 992, final gate True, participant True (589 s)
+[N40_S30] rc 0
+[N30_S40] mesh N30_S40: 138426 nodes, 141198 elements, rings 1620, final gate False, participant None (684 s)
+[N30_S40] rc 0
+end 2026-12-23T18:27:32-03:00; xargs rc 0; 9 mesh json files

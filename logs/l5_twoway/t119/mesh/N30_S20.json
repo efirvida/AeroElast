@@ -1,0 +1,21 @@
+{
+ "mesh": "N30_S20",
+ "n": 30,
+ "s": 20,
+ "aspect": 1.5,
+ "build_ok": false,
+ "error_type": "MeshQualityError",
+ "error": "quality gate rejected the mesh: {'non_positive_jacobian': 0, 'ar_above_limit': 15, 'quad_max_angle_above_limit': 0, 'min_angle_below_limit': 0}",
+ "traceback_tail": [
+  "    raw = generate_mesh_gmsh(topology, element_size, with_materials=True, **extra)  # quality gate REJECTS, never repairs",
+  "          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+  "  File \"/scratch/leahk/eduardo.donestevez/fem-shell/src/aeroelast/models/blade/numad/mesh_gen/gmsh_skin.py\", line 2098, in generate_mesh_gmsh",
+  "    res = generate_skin_mesh(src, h, tau, \"mid\", None if sized else size, enforce_gate=enforce_gate, snap=snap, structured=True,",
+  "          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+  "  File \"/scratch/leahk/eduardo.donestevez/fem-shell/src/aeroelast/models/blade/numad/mesh_gen/gmsh_skin.py\", line 1611, in generate_skin_mesh",
+  "    raise MeshQualityError(f\"quality gate rejected the mesh: {gate['violations']}\", gate)",
+  "aeroelast.models.blade.numad.mesh_gen.gmsh_skin.MeshQualityError: quality gate rejected the mesh: {'non_positive_jacobian': 0, 'ar_above_limit': 15, 'quad_max_angle_above_limit': 0, 'min_angle_below_limit': 0}"
+ ],
+ "T119_tool_sha256": "bd91f2e6da20276fc844d78d95ecbf5f7f2b41f5f0bcfbc6c180894afba19cbb",
+ "elapsed_s": 76.61781787872314
+}

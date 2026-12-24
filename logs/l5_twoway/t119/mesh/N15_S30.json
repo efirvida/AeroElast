@@ -1,0 +1,173 @@
+{
+ "mesh": "N15_S30",
+ "n": 15,
+ "s": 30,
+ "aspect": 0.5,
+ "sizing_arguments": {
+  "chord_divisions": 15.0,
+  "span_aspect": 0.5,
+  "min_band_elements": 2,
+  "min_band_fraction": 1.0,
+  "h_range": [
+   0.05,
+   0.25
+  ],
+  "skin_reference": "mid",
+  "mesher": "gmsh"
+ },
+ "env": {
+  "OMP_NUM_THREADS": "1",
+  "SCRATCH": "/scratch/leahk/eduardo.donestevez",
+  "SLURM_JOB_ID": "11797828",
+  "V2_BLADE_MESHER": "gmsh"
+ },
+ "cache": {
+  "key": "8c7324748dcad0c24dcb78a2",
+  "existed_before": false,
+  "file_mb": 12.88224
+ },
+ "builder_s": 125.36989402770996,
+ "n_nodes": 44112,
+ "n_elements": 45897,
+ "element_sets": {
+  "allOuterShellEls": 38057,
+  "allWebEls": 7840,
+  "web0": 4020,
+  "web1": 3820
+ },
+ "quality_gate_final": {
+  "passed": true,
+  "violations": {
+   "non_positive_jacobian": 0,
+   "ar_above_limit": 0,
+   "quad_max_angle_above_limit": 0,
+   "min_angle_below_limit": 0
+  },
+  "limits": {
+   "min_jacobian": 0.0,
+   "max_ar": 10.0,
+   "max_quad_angle": 165.0,
+   "min_angle": 5.0
+  },
+  "per_surface": {
+   "skin": {
+    "non_positive_jacobian": 0,
+    "ar_above_limit": 0,
+    "quad_max_angle_above_limit": 0,
+    "min_angle_below_limit": 0
+   },
+   "web0": {
+    "non_positive_jacobian": 0,
+    "ar_above_limit": 0,
+    "quad_max_angle_above_limit": 0,
+    "min_angle_below_limit": 0
+   },
+   "web1": {
+    "non_positive_jacobian": 0,
+    "ar_above_limit": 0,
+    "quad_max_angle_above_limit": 0,
+    "min_angle_below_limit": 0
+   }
+  }
+ },
+ "aspect_ratio": {
+  "all": {
+   "n": 45897,
+   "mean": 1.8369258099818098,
+   "median": 1.8474305463202014,
+   "p95": 2.43126581440289,
+   "max": 5.976371990247918,
+   "min_angle_deg_min": 10.674793844617643
+  },
+  "skin": {
+   "n": 38057,
+   "mean": 1.8690143390157117,
+   "median": 1.8753816401279002,
+   "p95": 2.4491484851790446,
+   "max": 5.976371990247918,
+   "min_angle_deg_min": 10.674793844617643
+  },
+  "web": {
+   "n": 7840,
+   "mean": 1.6811613776548702,
+   "median": 1.6639532745951575,
+   "p95": 2.2871161692567465,
+   "max": 3.9112483914579537,
+   "min_angle_deg_min": 21.991255725122624
+  }
+ },
+ "rings": {
+  "n_rings": 965,
+  "ring_nodes_min_med_max": [
+   30,
+   45,
+   94
+  ],
+  "z_first_last_m": [
+   -0.00018311253256851173,
+   117.00009087227373
+  ],
+  "spacing_m": {
+   "mean": 0.12136957882241317,
+   "median": 0.1120035398573691,
+   "min": 0.0180731155445244,
+   "max": 0.27533711721585163
+  }
+ },
+ "spacing_over_chord_at_z": {
+  "20.0": {
+   "z_ring_m": 19.987921929601896,
+   "chord_m": 5.7140368558491135,
+   "local_spacing_m": 0.17601237658205804,
+   "chord_over_spacing": 32.463835593886174,
+   "ring_nodes": 55
+  },
+  "40.0": {
+   "z_ring_m": 39.95107667108894,
+   "chord_m": 5.057637475739264,
+   "local_spacing_m": 0.17165160655452638,
+   "chord_over_spacing": 29.464550768027145,
+   "ring_nodes": 49
+  },
+  "60.0": {
+   "z_ring_m": 60.04780700304327,
+   "chord_m": 4.086179366839645,
+   "local_spacing_m": 0.1254357767095584,
+   "chord_over_spacing": 32.57586849644207,
+   "ring_nodes": 46
+  },
+  "80.0": {
+   "z_ring_m": 80.00014493190147,
+   "chord_m": 3.2949270718614794,
+   "local_spacing_m": 0.0999812945250298,
+   "chord_over_spacing": 32.95543518929545,
+   "ring_nodes": 42
+  },
+  "100.0": {
+   "z_ring_m": 100.03999252831743,
+   "chord_m": 2.50001668060442,
+   "local_spacing_m": 0.08272506707063343,
+   "chord_over_spacing": 30.22078759355761,
+   "ring_nodes": 41
+  },
+  "110.0": {
+   "z_ring_m": 110.01695399902806,
+   "chord_m": 2.044029395569224,
+   "local_spacing_m": 0.06493856980116419,
+   "chord_over_spacing": 31.47635375752577,
+   "ring_nodes": 41
+  }
+ },
+ "participant": {
+  "participant_mesh_s": 119.49888586997986,
+  "ok": true,
+  "n_coupling_nodes": 37980,
+  "max_dist_m": 0.0,
+  "unique": true,
+  "subset": true,
+  "viz_nodes": 44112
+ },
+ "build_ok": true,
+ "T119_tool_sha256": "bd91f2e6da20276fc844d78d95ecbf5f7f2b41f5f0bcfbc6c180894afba19cbb",
+ "elapsed_s": 301.2170479297638
+}

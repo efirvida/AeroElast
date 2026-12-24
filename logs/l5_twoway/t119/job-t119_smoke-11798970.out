@@ -1,0 +1,23 @@
+README.md: OK
+job 11798970 T119 shell [N20_S20:base] smoke=1 start 2026-12-24T11:07:09-03:00; tree 37ad32a7; snapshot logs/l5_twoway/t119/snapshot_J2; tool sha 71322148ab833241; preset adb65cb2564fd258; strips ff0cda4d6727e96a; reference load 9c1d97f1cb451366
+env: V2_BLADE_MESHER=gmsh
+env: IEA15_DECK_DIR=/scratch/leahk/eduardo.donestevez/fem-shell/tests/IEA15MW/validation papers/github-IEA-15-240-RWT/OpenFAST/IEA-15-240-RWT
+[N20_S20] libgomp: Invalid value for environment variable OMP_NUM_THREADS: 
+[N20_S20] WARNING:aeroelast.solvers.bem.fsi_participant:BEM twist estimator box_skin: strips [0, 1, 2, 3, 37, 48, 49, 50, 51, 52] have no junction window within 1.0 m (or fewer than three box nodes) and read the ring (production) estimator
+[N20_S20] [   265s] N20_S20: 38485 nodes, 230910 dofs, 53 strips (same strip radii as T115: True), box fallback strips [0, 1, 2, 3, 37, 48, 49, 50, 51, 52]
+[N20_S20] Traceback (most recent call last):
+[N20_S20]   File "/scratch/leahk/eduardo.donestevez/fem-shell/tools/l5tw_t119.py", line 582, in <module>
+[N20_S20]     sys.exit(main())
+[N20_S20]              ^^^^^^
+[N20_S20]   File "/scratch/leahk/eduardo.donestevez/fem-shell/tools/l5tw_t119.py", line 578, in main
+[N20_S20]     return a.fn(a)
+[N20_S20]            ^^^^^^^
+[N20_S20]   File "/scratch/leahk/eduardo.donestevez/fem-shell/tools/l5tw_t119.py", line 498, in cmd_shell
+[N20_S20]     f3 = common_load(cx)
+[N20_S20]          ^^^^^^^^^^^^^^^
+[N20_S20]   File "/scratch/leahk/eduardo.donestevez/fem-shell/tools/l5tw_t119.py", line 446, in common_load
+[N20_S20]     raise RuntimeError("the strips of the load source are not this participant's BEM strips")
+[N20_S20] RuntimeError: the strips of the load source are not this participant's BEM strips
+[N20_S20] rc 1
+FAILED: N20_S20
+end 2026-12-24T11:12:01-03:00; failed=1 of 1

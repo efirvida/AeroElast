@@ -1,0 +1,1 @@
+T119 snapshot, git HEAD 37ad32a7; tools_sha256.txt is checked by the sbatch script before the job runs; byte copies of the uncommitted files: ['tools/l5tw_t119.py', 'scripts/slurm/l5_t119_shell.sbatch', 'tools/l5tw_t119_read.py']

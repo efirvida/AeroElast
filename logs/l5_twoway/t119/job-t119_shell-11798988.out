@@ -1,0 +1,66 @@
+README.md: OK
+README_addendum1.md: OK
+README_addendum2.md: OK
+job 11798988 T119 shell [N15_S30:base:2 N20_S15:base:2 N20_S20:base,F1,F5:4 N20_S25:base:2 N20_S30:base:4 N30_S30:base,F1,F5,ctl:8 N40_S30:base:8] smoke=0 start 2026-12-24T12:52:26-03:00; tree 37ad32a7; snapshot logs/l5_twoway/t119/snapshot_J2c; tool sha 0642f7b885a6a6a4; preset adb65cb2564fd258; strips ff0cda4d6727e96a; reference load 9c1d97f1cb451366
+env: V2_BLADE_MESHER=gmsh
+env: IEA15_DECK_DIR=/scratch/leahk/eduardo.donestevez/fem-shell/tests/IEA15MW/validation papers/github-IEA-15-240-RWT/OpenFAST/IEA-15-240-RWT
+[N20_S15] WARNING:aeroelast.solvers.bem.fsi_participant:BEM twist estimator box_skin: strips [0, 1, 2, 3, 4, 5, 17, 37, 48, 49, 50, 51, 52] have no junction window within 1.0 m (or fewer than three box nodes) and read the ring (production) estimator
+[N20_S15] [   201s] N20_S15: 28497 nodes, 170982 dofs, 53 strips (same strip radii as T115: True), box fallback strips [0, 1, 2, 3, 4, 5, 17, 37, 48, 49, 50, 51, 52]
+[N20_S15] WARNING:aeroelast.solvers.bem.force_projection:BEM->shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=53 skipped_rings=0 (rings, in 0 of 53 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+[N20_S15] [   202s] common load: force rel 1.29e-04 moment rel 3.50e-04 pass False; node-by-node vs T35 N30s: {'matched': False, 'why': '/scratch/leahk/eduardo.donestevez/fem-shell/logs/l5_twoway/t35/proxy_n30s.npz: the loaded nodes are not nodes of the coned shell mesh: max distance 2.60e-01'}
+[N20_S15] [   222s] saved N20_S15_base_K: ring 0.95R increment -3.9295 deg, box -3.4679, max rot 2.35 rad, backward error 2.1e-17
+[N20_S15] [   286s] saved N20_S15_base_Keff: ring 0.95R increment -4.1475 deg, box -3.3567, max rot 9.29 rad, backward error 2.0e-17
+[N20_S15] rc 0
+[N15_S30] WARNING:aeroelast.solvers.bem.fsi_participant:BEM twist estimator box_skin: strips [0, 1, 2, 3, 4, 48, 49, 50, 51, 52] have no junction window within 1.0 m (or fewer than three box nodes) and read the ring (production) estimator
+[N15_S30] [   321s] N15_S30: 44112 nodes, 264672 dofs, 53 strips (same strip radii as T115: True), box fallback strips [0, 1, 2, 3, 4, 48, 49, 50, 51, 52]
+[N15_S30] WARNING:aeroelast.solvers.bem.force_projection:BEM->shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=53 skipped_rings=0 (rings, in 0 of 53 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+[N15_S30] [   321s] common load: force rel 1.29e-04 moment rel 4.24e-04 pass False; node-by-node vs T35 N30s: {'matched': False, 'why': '/scratch/leahk/eduardo.donestevez/fem-shell/logs/l5_twoway/t35/proxy_n30s.npz: the loaded nodes are not nodes of the coned shell mesh: max distance 2.55e-01'}
+[N15_S30] [   344s] saved N15_S30_base_K: ring 0.95R increment -3.8703 deg, box -3.4353, max rot 1.36 rad, backward error 2.3e-17
+[N15_S30] [   431s] saved N15_S30_base_Keff: ring 0.95R increment -3.9313 deg, box -3.3135, max rot 1.89 rad, backward error 2.3e-17
+[N15_S30] rc 0
+[N20_S25] WARNING:aeroelast.solvers.bem.fsi_participant:BEM twist estimator box_skin: strips [0, 1, 2, 3, 48, 49, 50, 51, 52] have no junction window within 1.0 m (or fewer than three box nodes) and read the ring (production) estimator
+[N20_S25] [   313s] N20_S25: 46413 nodes, 278478 dofs, 53 strips (same strip radii as T115: True), box fallback strips [0, 1, 2, 3, 48, 49, 50, 51, 52]
+[N20_S25] WARNING:aeroelast.solvers.bem.force_projection:BEM->shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=53 skipped_rings=0 (rings, in 0 of 53 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+[N20_S25] [   313s] common load: force rel 1.29e-04 moment rel 3.97e-04 pass False; node-by-node vs T35 N30s: {'matched': False, 'why': '/scratch/leahk/eduardo.donestevez/fem-shell/logs/l5_twoway/t35/proxy_n30s.npz: the loaded nodes are not nodes of the coned shell mesh: max distance 1.87e-01'}
+[N20_S25] [   340s] saved N20_S25_base_K: ring 0.95R increment -3.9672 deg, box -3.5809, max rot 4.37 rad, backward error 3.3e-17
+[N20_S25] [   443s] saved N20_S25_base_Keff: ring 0.95R increment -4.2308 deg, box -3.4552, max rot 6.82 rad, backward error 3.0e-17
+[N20_S25] rc 0
+[N20_S30] WARNING:aeroelast.solvers.bem.fsi_participant:BEM twist estimator box_skin: strips [0, 1, 2, 3, 8, 11, 48, 49, 50, 51, 52] have no junction window within 1.0 m (or fewer than three box nodes) and read the ring (production) estimator
+[N20_S30] [   390s] N20_S30: 56916 nodes, 341496 dofs, 53 strips (same strip radii as T115: True), box fallback strips [0, 1, 2, 3, 8, 11, 48, 49, 50, 51, 52]
+[N20_S30] WARNING:aeroelast.solvers.bem.force_projection:BEM->shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=53 skipped_rings=0 (rings, in 0 of 53 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+[N20_S30] [   390s] common load: force rel 1.29e-04 moment rel 3.67e-04 pass False; node-by-node vs T35 N30s: {'matched': False, 'why': '/scratch/leahk/eduardo.donestevez/fem-shell/logs/l5_twoway/t35/proxy_n30s.npz: the loaded nodes are not nodes of the coned shell mesh: max distance 1.95e-01'}
+[N20_S30] [   423s] saved N20_S30_base_K: ring 0.95R increment -3.9258 deg, box -3.4734, max rot 4.68 rad, backward error 2.5e-17
+[N20_S30] [   546s] saved N20_S30_base_Keff: ring 0.95R increment -4.1245 deg, box -3.3870, max rot 58.63 rad, backward error 8.9e-18
+[N20_S30] rc 0
+[N20_S20] WARNING:aeroelast.solvers.bem.fsi_participant:BEM twist estimator box_skin: strips [0, 1, 2, 3, 37, 48, 49, 50, 51, 52] have no junction window within 1.0 m (or fewer than three box nodes) and read the ring (production) estimator
+[N20_S20] [   258s] N20_S20: 38485 nodes, 230910 dofs, 53 strips (same strip radii as T115: True), box fallback strips [0, 1, 2, 3, 37, 48, 49, 50, 51, 52]
+[N20_S20] WARNING:aeroelast.solvers.bem.force_projection:BEM->shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=53 skipped_rings=0 (rings, in 0 of 53 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+[N20_S20] [   259s] common load: force rel 1.29e-04 moment rel 4.02e-04 pass False; node-by-node vs T35 N30s: {'matched': False, 'why': '/scratch/leahk/eduardo.donestevez/fem-shell/logs/l5_twoway/t35/proxy_n30s.npz: the loaded nodes are not nodes of the coned shell mesh: max distance 2.27e-01'}
+[N20_S20] [   281s] saved N20_S20_base_K: ring 0.95R increment -3.9552 deg, box -3.4568, max rot 2.44 rad, backward error 2.6e-17
+[N20_S20] [   370s] saved N20_S20_base_Keff: ring 0.95R increment -4.1862 deg, box -3.3483, max rot 7.30 rad, backward error 3.7e-17
+[N20_S20] [   400s] saved N20_S20_F1_K: ring 0.95R increment -3.9559 deg, box -3.4529, max rot 1.75 rad, backward error 3.1e-17
+[N20_S20] [   488s] saved N20_S20_F1_Keff: ring 0.95R increment -4.1861 deg, box -3.3495, max rot 2.29 rad, backward error 2.6e-17
+[N20_S20] [   517s] saved N20_S20_F5_K: ring 0.95R increment -3.9581 deg, box -3.4347, max rot 1.74 rad, backward error 3.4e-17
+[N20_S20] [   602s] saved N20_S20_F5_Keff: ring 0.95R increment -4.1839 deg, box -3.3291, max rot 2.29 rad, backward error 2.5e-17
+[N20_S20] rc 0
+[N40_S30] WARNING:aeroelast.solvers.bem.fsi_participant:BEM twist estimator box_skin: strips [0, 1, 2, 3, 4] have no junction window within 1.0 m (or fewer than three box nodes) and read the ring (production) estimator
+[N40_S30] [   659s] N40_S30: 111905 nodes, 671430 dofs, 53 strips (same strip radii as T115: True), box fallback strips [0, 1, 2, 3, 4]
+[N40_S30] WARNING:aeroelast.solvers.bem.force_projection:BEM->shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=53 skipped_rings=0 (rings, in 0 of 53 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+[N40_S30] [   660s] common load: force rel 1.29e-04 moment rel 3.84e-04 pass False; node-by-node vs T35 N30s: {'matched': False, 'why': '/scratch/leahk/eduardo.donestevez/fem-shell/logs/l5_twoway/t35/proxy_n30s.npz: the loaded nodes are not nodes of the coned shell mesh: max distance 1.22e-01'}
+[N40_S30] [   754s] saved N40_S30_base_K: ring 0.95R increment -3.8978 deg, box -3.5499, max rot 4.61 rad, backward error 4.1e-17
+[N40_S30] [  1171s] saved N40_S30_base_Keff: ring 0.95R increment -4.2644 deg, box -3.4433, max rot 39.55 rad, backward error 1.1e-17
+[N40_S30] rc 0
+[N30_S30] WARNING:aeroelast.solvers.bem.fsi_participant:BEM twist estimator box_skin: strips [0, 1, 2, 3, 48, 49, 50, 51, 52] have no junction window within 1.0 m (or fewer than three box nodes) and read the ring (production) estimator
+[N30_S30] [   531s] N30_S30: 83953 nodes, 503718 dofs, 53 strips (same strip radii as T115: True), box fallback strips [0, 1, 2, 3, 48, 49, 50, 51, 52]
+[N30_S30] WARNING:aeroelast.solvers.bem.force_projection:BEM->shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=53 skipped_rings=0 (rings, in 0 of 53 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+[N30_S30] [   531s] common load: force rel 1.29e-04 moment rel 4.20e-04 pass False; node-by-node vs T35 N30s: {'matched': True, 'rel_l2': 0.011210002688982834, 'max_abs_N': 1.8182486196218124}
+[N30_S30] [   590s] saved N30_S30_base_K: ring 0.95R increment -3.9014 deg, box -3.4997, max rot 4.57 rad, backward error 3.5e-17
+[N30_S30] [   839s] saved N30_S30_base_Keff: ring 0.95R increment -4.1692 deg, box -3.4073, max rot 32.32 rad, backward error 1.6e-17
+[N30_S30] [   914s] saved N30_S30_F1_K: ring 0.95R increment -3.9023 deg, box -3.4942, max rot 1.78 rad, backward error 3.8e-17
+[N30_S30] [  1163s] saved N30_S30_F1_Keff: ring 0.95R increment -4.1711 deg, box -3.3927, max rot 2.47 rad, backward error 3.8e-17
+[N30_S30] [  1238s] saved N30_S30_F5_K: ring 0.95R increment -3.9050 deg, box -3.4739, max rot 1.77 rad, backward error 4.4e-17
+[N30_S30] [  1486s] saved N30_S30_F5_Keff: ring 0.95R increment -4.1686 deg, box -3.3691, max rot 2.47 rad, backward error 2.7e-17
+[N30_S30] [  1555s] saved N30_S30_ctl_K: ring 0.95R increment -3.9225 deg, box -3.4925, max rot 4.62 rad, backward error 3.4e-17
+[N30_S30] [  1801s] saved N30_S30_ctl_Keff: ring 0.95R increment -4.1807 deg, box -3.3995, max rot 33.38 rad, backward error 1.5e-17
+[N30_S30] rc 0
+end 2026-12-24T13:22:51-03:00; failed=0 of 7

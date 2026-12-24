@@ -1,0 +1,48 @@
+{
+ "mesh": "N20_S30",
+ "n_loaded_nodes": 48956,
+ "conserve": {
+  "force_rel": 0.0001290604135070442,
+  "moment_rel": 0.00036731141966154916,
+  "force_a_N": [
+   97672.23269923922,
+   740926.9771681278,
+   88841.56422704042
+  ],
+  "force_b_N": [
+   97746.94257895122,
+   740871.5039985398,
+   88813.7156135355
+  ],
+  "moment_a_Nm": [
+   -54670996.046723366,
+   6077396.954575903,
+   398643.5562339911
+  ],
+  "moment_b_Nm": [
+   -54650842.969779745,
+   6078846.517205734,
+   398764.8135029156
+  ],
+  "pass": false,
+  "tolerances": {
+   "force": 1e-09,
+   "moment": 0.001
+  }
+ },
+ "resultant_force_N": [
+  97746.94257895122,
+  740871.5039985398,
+  88813.7156135355
+ ],
+ "resultant_moment_Nm": [
+  -54650842.969779745,
+  6078846.517205734,
+  398764.8135029156
+ ],
+ "strip_r_max_abs_diff_vs_source_m": 0.4843421894780846,
+ "node_by_node_vs_t35_n30s": {
+  "matched": false,
+  "why": "/scratch/leahk/eduardo.donestevez/fem-shell/logs/l5_twoway/t35/proxy_n30s.npz: the loaded nodes are not nodes of the coned shell mesh: max distance 1.95e-01"
+ }
+}

@@ -1,0 +1,15 @@
+slurmstepd: error: Unable to create TMPDIR [/tmp/gpVHQveS/gaAmJCPf]: No such file or directory
+slurmstepd: error: Setting TMPDIR to /tmp
+job 11797858 T119 mesh scan start 2026-12-23T18:28:29-03:00; tree 37ad32a7; snapshot logs/l5_twoway/t119/snapshot_J1b; tool sha 87e37cec23ba87b1
+env: V2_BLADE_MESHER=gmsh
+env: IEA15_DECK_DIR=/scratch/leahk/eduardo.donestevez/fem-shell/tests/IEA15MW/validation papers/github-IEA-15-240-RWT/OpenFAST/IEA-15-240-RWT
+env: MESHLIST=N20_S25 N20_S35 N30_S25 N30_S35
+[N30_S25] mesh N30_S25: REJECTED MeshQualityError: quality gate rejected the mesh: {'non_positive_jacobian': 0, 'ar_above_limit': 2, 'quad_max_angle_above_limit': 0, 'min_angle_below_limit': 0} (30 s)
+[N30_S25] rc 0
+[N20_S25] mesh N20_S25: 46413 nodes, 47826 elements, rings 804, final gate True, participant True (256 s)
+[N20_S25] rc 0
+[N20_S35] mesh N20_S35: 69686 nodes, 71719 elements, rings 1176, final gate False, participant None (348 s)
+[N20_S35] rc 0
+[N30_S35] mesh N30_S35: 103085 nodes, 105067 elements, rings 1202, final gate False, participant None (482 s)
+[N30_S35] rc 0
+end 2026-12-23T18:36:33-03:00; xargs rc 0; 4 of 4 mesh json files

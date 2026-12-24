@@ -1,0 +1,173 @@
+{
+ "mesh": "N20_S15",
+ "n": 20,
+ "s": 15,
+ "aspect": 1.3333333333333333,
+ "sizing_arguments": {
+  "chord_divisions": 20.0,
+  "span_aspect": 1.3333333333333333,
+  "min_band_elements": 2,
+  "min_band_fraction": 1.0,
+  "h_range": [
+   0.05,
+   0.25
+  ],
+  "skin_reference": "mid",
+  "mesher": "gmsh"
+ },
+ "env": {
+  "OMP_NUM_THREADS": "1",
+  "SCRATCH": "/scratch/leahk/eduardo.donestevez",
+  "SLURM_JOB_ID": "11797828",
+  "V2_BLADE_MESHER": "gmsh"
+ },
+ "cache": {
+  "key": "a96d11ab134e69d1fd4fd6d4",
+  "existed_before": false,
+  "file_mb": 8.460779
+ },
+ "builder_s": 91.02408480644226,
+ "n_nodes": 28497,
+ "n_elements": 29397,
+ "element_sets": {
+  "allOuterShellEls": 24577,
+  "allWebEls": 4820,
+  "web0": 2399,
+  "web1": 2421
+ },
+ "quality_gate_final": {
+  "passed": true,
+  "violations": {
+   "non_positive_jacobian": 0,
+   "ar_above_limit": 0,
+   "quad_max_angle_above_limit": 0,
+   "min_angle_below_limit": 0
+  },
+  "limits": {
+   "min_jacobian": 0.0,
+   "max_ar": 10.0,
+   "max_quad_angle": 165.0,
+   "min_angle": 5.0
+  },
+  "per_surface": {
+   "skin": {
+    "non_positive_jacobian": 0,
+    "ar_above_limit": 0,
+    "quad_max_angle_above_limit": 0,
+    "min_angle_below_limit": 0
+   },
+   "web0": {
+    "non_positive_jacobian": 0,
+    "ar_above_limit": 0,
+    "quad_max_angle_above_limit": 0,
+    "min_angle_below_limit": 0
+   },
+   "web1": {
+    "non_positive_jacobian": 0,
+    "ar_above_limit": 0,
+    "quad_max_angle_above_limit": 0,
+    "min_angle_below_limit": 0
+   }
+  }
+ },
+ "aspect_ratio": {
+  "all": {
+   "n": 29397,
+   "mean": 1.652433972794908,
+   "median": 1.489121696037841,
+   "p95": 2.898539891052463,
+   "max": 9.107347088014606,
+   "min_angle_deg_min": 6.294013204683839
+  },
+  "skin": {
+   "n": 24577,
+   "mean": 1.6667280775803526,
+   "median": 1.47504898367509,
+   "p95": 3.1410189983841135,
+   "max": 9.107347088014606,
+   "min_angle_deg_min": 6.294013204683839
+  },
+  "web": {
+   "n": 4820,
+   "mean": 1.579548866298671,
+   "median": 1.5349527167611066,
+   "p95": 2.1341645704406353,
+   "max": 3.1866266376280703,
+   "min_angle_deg_min": 33.320459744668355
+  }
+ },
+ "rings": {
+  "n_rings": 494,
+  "ring_nodes_min_med_max": [
+   43,
+   55,
+   110
+  ],
+  "z_first_last_m": [
+   3.635706409616164e-05,
+   117.00007681970301
+  ],
+  "spacing_m": {
+   "mean": 0.2373225972873,
+   "median": 0.24119424791783217,
+   "min": 0.018322393227236944,
+   "max": 0.5073377325127986
+  }
+ },
+ "spacing_over_chord_at_z": {
+  "20.0": {
+   "z_ring_m": 20.080171921305595,
+   "chord_m": 5.716178248984347,
+   "local_spacing_m": 0.47631978592971436,
+   "chord_over_spacing": 12.000715523137696,
+   "ring_nodes": 78
+  },
+  "40.0": {
+   "z_ring_m": 40.00471415662207,
+   "chord_m": 5.054392622633683,
+   "local_spacing_m": 0.38723046768339486,
+   "chord_over_spacing": 13.052672876882783,
+   "ring_nodes": 67
+  },
+  "60.0": {
+   "z_ring_m": 59.92832465660375,
+   "chord_m": 4.091393626617826,
+   "local_spacing_m": 0.24468019675467545,
+   "chord_over_spacing": 16.72139258053644,
+   "ring_nodes": 58
+  },
+  "80.0": {
+   "z_ring_m": 79.9026775583907,
+   "chord_m": 3.2987426987613273,
+   "local_spacing_m": 0.24828758805983142,
+   "chord_over_spacing": 13.285975044255569,
+   "ring_nodes": 53
+  },
+  "100.0": {
+   "z_ring_m": 100.07649897308593,
+   "chord_m": 2.498429368207427,
+   "local_spacing_m": 0.18708746367490647,
+   "chord_over_spacing": 13.354338762905227,
+   "ring_nodes": 52
+  },
+  "110.0": {
+   "z_ring_m": 109.99108801598624,
+   "chord_m": 2.045263470050834,
+   "local_spacing_m": 0.1450883068301536,
+   "chord_over_spacing": 14.09668025449566,
+   "ring_nodes": 52
+  }
+ },
+ "participant": {
+  "participant_mesh_s": 82.7583065032959,
+  "ok": true,
+  "n_coupling_nodes": 24513,
+  "max_dist_m": 0.0,
+  "unique": true,
+  "subset": true,
+  "viz_nodes": 28497
+ },
+ "build_ok": true,
+ "T119_tool_sha256": "bd91f2e6da20276fc844d78d95ecbf5f7f2b41f5f0bcfbc6c180894afba19cbb",
+ "elapsed_s": 228.4512321949005
+}

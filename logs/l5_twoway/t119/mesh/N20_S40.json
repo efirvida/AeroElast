@@ -1,0 +1,177 @@
+{
+ "mesh": "N20_S40",
+ "n": 20,
+ "s": 40,
+ "aspect": 0.5,
+ "sizing_arguments": {
+  "chord_divisions": 20.0,
+  "span_aspect": 0.5,
+  "min_band_elements": 2,
+  "min_band_fraction": 1.0,
+  "h_range": [
+   0.05,
+   0.25
+  ],
+  "skin_reference": "mid",
+  "mesher": "gmsh"
+ },
+ "env": {
+  "OMP_NUM_THREADS": "1",
+  "SCRATCH": "/scratch/leahk/eduardo.donestevez",
+  "SLURM_JOB_ID": "11797828",
+  "V2_BLADE_MESHER": "gmsh"
+ },
+ "cache": {
+  "key": "982d8455fc121baead5eae5d",
+  "existed_before": false,
+  "file_mb": 27.743364
+ },
+ "builder_s": 233.25882029533386,
+ "n_nodes": 94463,
+ "n_elements": 97300,
+ "element_sets": {
+  "allOuterShellEls": 82700,
+  "allWebEls": 14600,
+  "web0": 7332,
+  "web1": 7268
+ },
+ "quality_gate_final": {
+  "passed": false,
+  "violations": {
+   "non_positive_jacobian": 0,
+   "ar_above_limit": 41,
+   "quad_max_angle_above_limit": 0,
+   "min_angle_below_limit": 0
+  },
+  "limits": {
+   "min_jacobian": 0.0,
+   "max_ar": 10.0,
+   "max_quad_angle": 165.0,
+   "min_angle": 5.0
+  },
+  "per_surface": {
+   "skin": {
+    "non_positive_jacobian": 0,
+    "ar_above_limit": 41,
+    "quad_max_angle_above_limit": 0,
+    "min_angle_below_limit": 0
+   },
+   "web0": {
+    "non_positive_jacobian": 0,
+    "ar_above_limit": 0,
+    "quad_max_angle_above_limit": 0,
+    "min_angle_below_limit": 0
+   },
+   "web1": {
+    "non_positive_jacobian": 0,
+    "ar_above_limit": 0,
+    "quad_max_angle_above_limit": 0,
+    "min_angle_below_limit": 0
+   }
+  }
+ },
+ "aspect_ratio": {
+  "all": {
+   "n": 97300,
+   "mean": 2.517491385098546,
+   "median": 2.12828996259936,
+   "p95": 3.9266382879422297,
+   "max": 15.788350389099385,
+   "min_angle_deg_min": 9.449420720776558
+  },
+  "skin": {
+   "n": 82700,
+   "mean": 2.573029674256818,
+   "median": 2.2184210325849825,
+   "p95": 3.9540091236469133,
+   "max": 15.788350389099385,
+   "min_angle_deg_min": 9.449420720776558
+  },
+  "web": {
+   "n": 14600,
+   "mean": 2.202901212948607,
+   "median": 1.917954779467549,
+   "p95": 3.5780167167252492,
+   "max": 4.64949506545019,
+   "min_angle_deg_min": 22.205014352882213
+  }
+ },
+ "rings": {
+  "n_rings": 1610,
+  "ring_nodes_min_med_max": [
+   45,
+   54,
+   103
+  ],
+  "z_first_last_m": [
+   -0.00010149608316832808,
+   117.00004329027631
+  ],
+  "spacing_m": {
+   "mean": 0.07271606263912957,
+   "median": 0.07272691489865934,
+   "min": 0.012880920144823449,
+   "max": 0.19362416477218147
+  }
+ },
+ "spacing_over_chord_at_z": {
+  "20.0": {
+   "z_ring_m": 19.951055698101243,
+   "chord_m": 5.713172720696076,
+   "local_spacing_m": 0.15967719686211268,
+   "chord_over_spacing": 35.7795153783268,
+   "ring_nodes": 77
+  },
+  "40.0": {
+   "z_ring_m": 39.981985467978156,
+   "chord_m": 5.055766676181219,
+   "local_spacing_m": 0.13049371927681364,
+   "chord_over_spacing": 38.7433717438655,
+   "ring_nodes": 67
+  },
+  "60.0": {
+   "z_ring_m": 60.01986036124623,
+   "chord_m": 4.087398303068563,
+   "local_spacing_m": 0.10253643534599277,
+   "chord_over_spacing": 39.862886682926835,
+   "ring_nodes": 58
+  },
+  "80.0": {
+   "z_ring_m": 79.98376353791873,
+   "chord_m": 3.2955683982551047,
+   "local_spacing_m": 0.083313980851635,
+   "chord_over_spacing": 39.55600686184749,
+   "ring_nodes": 53
+  },
+  "100.0": {
+   "z_ring_m": 100.00134256929526,
+   "chord_m": 2.5016966592524548,
+   "local_spacing_m": 0.03176508864922312,
+   "chord_over_spacing": 78.75616803334938,
+   "ring_nodes": 54
+  },
+  "110.0": {
+   "z_ring_m": 110.0119969308697,
+   "chord_m": 2.044265909475133,
+   "local_spacing_m": 0.03004903031229844,
+   "chord_over_spacing": 68.03101092544932,
+   "ring_nodes": 54
+  }
+ },
+ "participant": {
+  "ok": false,
+  "error_type": "MeshQualityError",
+  "error": "quality gate rejected the final mesh (per surface): {'skin': {'non_positive_jacobian': 0, 'ar_above_limit': 41, 'quad_max_angle_above_limit': 0, 'min_angle_below_limit': 0}}",
+  "traceback_tail": [
+   "              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+   "  File \"/scratch/leahk/eduardo.donestevez/fem-shell/src/aeroelast/core/mesh/gmsh_blade.py\", line 534, in mesh_from_arrays",
+   "    final_quality_gate(arrays, x)",
+   "  File \"/scratch/leahk/eduardo.donestevez/fem-shell/src/aeroelast/core/mesh/gmsh_blade.py\", line 514, in final_quality_gate",
+   "    raise MeshQualityError(f\"quality gate rejected the final mesh (per surface): {bad}\", report)",
+   "aeroelast.models.blade.numad.mesh_gen.gmsh_skin.MeshQualityError: quality gate rejected the final mesh (per surface): {'skin': {'non_positive_jacobian': 0, 'ar_above_limit': 41, 'quad_max_angle_above_limit': 0, 'min_angle_below_limit': 0}}"
+  ]
+ },
+ "build_ok": true,
+ "T119_tool_sha256": "bd91f2e6da20276fc844d78d95ecbf5f7f2b41f5f0bcfbc6c180894afba19cbb",
+ "elapsed_s": 508.5776855945587
+}
