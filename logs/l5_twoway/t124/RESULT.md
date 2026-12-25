@@ -8,11 +8,26 @@ Full reasoning: `DESIGN.md` (written before the code, `design_sha256.txt`).
 
 A trailing-edge element is *bare* when it has only coating, or when its outermost structural layer lies under another structural layer elsewhere in the mesh (its outer skin is missing).
 - Only coating: it takes the neighbour's cell as is, as before.
-- Coating plus reinforcement: it keeps its layers and gets the neighbour's missing layers scaled by `max(0, 1 - own / missing)` structural thickness. The strip's structural thickness becomes max(reinforcement, skin).
+- Coating plus reinforcement: it keeps its layers and gets the layers it lacks from the neighbour, scaled by `max(0, 1 - own / skin)`: its own structural thickness over that of the neighbour's outer skin. On this blade the strip's structural thickness becomes max(reinforcement, skin).
+- Core and inner skin of the neighbour are not counted in the factor, but are copied with it, so that the strip is continuous with the coating-only fill (DESIGN.md, addendum 1).
 
-There is no threshold constant. Inboard of eta 0.757 the reinforcement is at least as thick as the skin and the cell is left untouched.
+There is no tuned threshold, but the onset (reinforcement as thick as the outer skin) and the linear blend are modelling choices, not blade data. On the IEA-15 the onset is eta 0.757; inboard of it the cell is left untouched.
 
-**Option for the user, not implemented:** extend the neighbour's skin over the whole strip (eta 0.3 - 0.816). Also continuous, simpler to state, but it changes about 53 m of span.
+**User decision (2026-12-24, "U"):** rule U, as implemented, stays. Rule X (the neighbour's full laminate over the whole strip from eta 0.3) is not implemented and is recorded as a model sensitivity.
+
+### Sensitivity to rule X
+
+Measured by the verifier (VERIFICATION.md section 2), not by this unit: N20_S20, K_eff, production load, flat cut at the exact height, twist increment from eta 0.25 in deg; 678 strip elements take the neighbour's laminate.
+
+| state | 0.8 R | 0.95 R |
+|---|---|---|
+| before | -1.963 | -4.228 |
+| U (implemented) | -1.823 | -4.128 |
+| X | -1.744 | -4.071 |
+
+- X moves 0.8 R by a further 0.079 deg and 0.95 R by 0.057 deg. That is more than half of the fix's own effect at 0.8 R and above the 0.05 deg convergence band. One mesh only.
+- Levels differ from section 4 because section 4 interpolates between strips.
+- With U the strip stays 3 - 5 times softer than its neighbour in chordwise bending over eta 0.70 - 0.78.
 
 ## 2. Tests
 
@@ -24,6 +39,18 @@ There is no threshold constant. Inboard of eta 0.757 the reinforcement is at lea
 
 One of the six new tests (a seam element that has its outer skin is not given the core and inner skin beside it) passes on the old source too: it is a guard.
 One bound was corrected while the fix was still a scratch draft: "no step above 5 %" was arbitrary and failed on the *untouched* part (0.05 mm of taper on 3 mm is 5.2 %). It now says no step above the taper of the untouched part.
+
+**Second round** (VERIFICATION.md, named changes): three tests added.
+
+| behaviour | first-round source | now |
+|---|---|---|
+| core in the neighbour: not counted, copied with the factor | already right, not pinned | pinned; both surviving mutants die |
+| inner skin in the neighbour: not counted, copied with the factor | RED (it was counted) | fixed |
+| two layers of one name in the strip | RED (one was lost) | fixed, both kept |
+
+`tests_red_round2.out`: 2 failed, 30 passed. `tests_green_round2.out`: 32 passed. `mutants_round2.out`: 9 of 9 killed.
+
+**No laminate changed in the second round.** N20_S20, N30_S30 and element size 0.25 were rebuilt with the final source: nodes, connectivity, offsets, normals, areas and the laminate of every element, core slivers included, are identical to the first measurement (`identity_round2.py`, `identity_round2.out`). The before / after tables of section 4 therefore stand and were not re-measured.
 
 ## 3. Elements changed
 
@@ -71,6 +98,8 @@ z 94, 95, 96, 97 m and load L1: `tables.md`. The largest change is at z 95 m und
 | N30_S30 | K | 14.4551 -> 14.4541 (-0.007 %) | -1.4690 -> -1.4686 (-0.030 %) | 68213.32 -> 68215.20 (+1.9) |
 | N30_S30 | K_eff | 14.2269 -> 14.2261 (-0.006 %) | -1.4394 -> -1.4391 (-0.020 %) | |
 
+These tip changes hold for the rated load. Under the S-2 edge tip load the edge deflection moves by -0.17 % (verifier).
+
 N30_S30 minus N20_S20, K_eff, before -> after:
 
 | read, load | 0.8 R | z 95 m | z 95.5 m | 0.95 R |
@@ -86,40 +115,65 @@ Cross-check: the verifier's own fill (threshold rule, L1, K_eff, flat cut) gave 
 - The coreless 2 - 5 mm skins outboard of eta 0.816, a property of the blade definition. The mesh difference at 0.95 R does not move.
 - The ring read's own mesh difference at 0.8 R (0.12 deg, K_eff, L0) does not move: it belongs to the ring's weights (L266).
 - Not measured here: the seven-mesh spread, the panel mode at z 95.3 m, buckling, and the nonlinear solve with this rule.
-- Inboard of eta 0.757 the strip stays softer than its neighbour (chordwise D22 ratio down to 0.19 at eta 0.757) but never below 25 N m. The extend option would remove that.
+- No physical anchor was run by this unit after the fix. The verifier ran some (section 8).
+- Inboard of eta 0.757 the strip stays softer than its neighbour (chordwise D22 ratio down to 0.19 at eta 0.757) but never below 25 N m. Rule X would remove that; its effect is not small (section 1).
 - A blade whose reinforcement never lies under a skin anywhere is not recognised and keeps its strip as defined.
 
 ## 6. Mesh cache
 
-- `tests/support/v2_blade.py` hashes the bytes of `gmsh_skin.py` (and its sibling sources) into the key. Every mesh built before the fix has another key and cannot be served. Both new keys were cold before the after-job.
-- Nothing was removed. Old entries of the two meshes, now orphaned: `v2blade-077490331d0e3e7f0e7aaac8`, `v2blade-e975ab3a063eaab8a402f580`. New: `v2blade-bbec9dac48ff0c2727d84ad4`, `v2blade-37a4e7c01bb04ff47260cf5c` (written by the builder in the shared cache).
+- `tests/support/v2_blade.py` hashes the bytes of `gmsh_skin.py` (and its sibling sources) into the key. A mesh built with other bytes has another key and cannot be served.
+- **Final key, element size 0.25:** `v2blade-8bb11a38771e8008bc771eeb`, built once in the shared cache after the last source edit.
+- Nothing was removed. Orphaned in the shared cache: `v2blade-077490331d0e3e7f0e7aaac8` and `v2blade-e975ab3a063eaab8a402f580` (N20_S20, N30_S30 before the fix); `v2blade-bbec9dac48ff0c2727d84ad4` and `v2blade-37a4e7c01bb04ff47260cf5c` (the same meshes, first-round source).
+- N20_S20 and N30_S30 are cold in the shared cache for the final source and will be rebuilt on first use (N20: 96 s on the login node).
 - The production generator (`core/mesh/gmsh_blade.py`) has no disk cache.
 - Stored *products* are not protected by the key: T120's ring files, T119 / T123 loads and fields, and any run directory hold meshes with the defect. T123's `match` (1e-6 m) refuses them on a new mesh, because 151 / 220 nodes move by up to 1.09 mm (mid-surface of the thicker strip).
 
 ## 7. Suite
 
-| command | result |
-|---|---|
-| `check.sh quick`, before and after | OK, 75 passed, 1 xfailed, both |
-| `check.sh full --only` 12 mesh modules | 107 passed, 1 skipped; the gate says **FAIL** because of that new skip |
+| command | first round | final source |
+|---|---|---|
+| `check.sh quick` | OK, 75 passed, 1 xfailed | OK, 75 passed, 1 xfailed |
+| `check.sh full --only`, 12 mesh modules | **FAIL**: 107 passed, 1 new skip | **OK**: 111 passed |
 
-The skip is `test_v2_blade.py::test_full_cached_mesh_has_what_v1_consumers_read`: it needs the element-size 0.25 mesh in the shared cache, which the fix invalidated. With that mesh built in a scratch cache the test passes (`es025_test.out`). To clear it, build the mesh once in the shared cache (72 s on the login node). Not done: outside the allowed surfaces.
+The first-round FAIL was the skip alone: `test_v2_blade.py::test_full_cached_mesh_has_what_v1_consumers_read` needs the element-size 0.25 mesh in the shared cache. It was built there after the last source edit, and the test now runs. Outputs: `quick_round2.out`, `full_only_round2.out`.
 
-The full suite was not run and no registry was touched.
+These are software checks. They say nothing about the physical anchors. The full suite was not run and no registry was touched.
 
-## 8. To be re-measured (not done)
+## 8. To be re-measured (not done by this unit)
 
-Every number on this blade from any gmsh mesh that reads twist, torsion or local deflection outboard of about 0.75 R. Tips and mass should move little (section 4), but their stored digits will.
+**The validation store will not flag any of this.** Its digest (`tools/validation_matrix.py:4622`, `sources_digest`) hashes only the test files and does not see the mesher; `check` reports 0 errors. Staleness has to be written down by hand.
 
-- **v2 blade anchors** (element size 0.25 by default): S-1 sectional, S-2 static, S-4 rotating modes, S-7 torsion, V-02 frequencies, V-03 gravity / mass, V-05 structural properties.
-- **Other blade tests on `Blade` / `BladeMesh`:** rated twist, twist mechanism, deloading, section frame tear, IEA-15 blade validation, wall-flow activation, load-frame projection. Several are known-red; their entries may change.
-- **Validation-matrix groups:** 23, 27, 32, 34, 37, 38, 39, 40, 41, 42, 69, 72 (selected by which test files build this mesh, not by running them). Groups 18, 20, 36 and 73 also match a text search for the builders; whether they use the full blade was not checked.
-- **L5:** the coupled runs on N20 and N30 and their D, E and W rows; the static studies T119 - T123 (seven meshes, both loads).
-- **Mesh convergence evidence** in `gmsh-chord-scaled-mesh.md` and `blade_mesh_size_rule.md` for twist outboard.
+Selected by reading which files build this mesh, not by running them:
+
+- **v2 blade anchors** (element size 0.25 by default): S-1, S-2, S-4, S-7, V-02, V-03, V-05.
+- **One-way runs:** S-5 and S-6.
+- **L3 closing tables** that quote S-1 GJ and S-7.
+- **Validation-store groups:** 5, 20, 23, 27, 32, 34, 37, 38, 39, 40, 41, 42, 69, 72. Groups 18, 36 and 73 also match a text search for the builders; whether they use the full blade was not checked.
+- **Other blade tests:** rated twist, twist mechanism, deloading, section frame tear, IEA-15 blade validation, wall-flow activation, load-frame projection, `test_bem_fsi_deformed_geometry.py` (known red), `test_blade_section_torsion_stiffness.py`, `test_sectional_tangent_frame.py`, `test_sectional_box_mask_v2_real.py`. Several are known-red; their entries may change.
+- **L5:** every twist number outboard of about 0.75 R, static and coupled: the N20 and N30 coupled runs with their D, E and W rows, the N20 / N30 mesh reading, and the static studies T119 - T123.
+- **Documents that quote affected numbers:** the T5b verdict and L51 of `gmsh-chord-scaled-mesh.md`, `blade_mesh_size_rule.md` for twist outboard, and the twist-gap statements in the conventions table of `AGENTS.md`.
+
+### Anchors already measured by the verifier
+
+Source: VERIFICATION.md section 5. Element size 0.25, stored before / after meshes, same command. Not comparable with the N20 values in the store.
+
+| anchor | before | after | verdict |
+|---|---|---|---|
+| S-7 torsion ratio | 1.1782 | 1.1761 | red, same |
+| S-1 GJ, mean abs. error | 8.78 % | 8.41 % | red, same |
+| S-1 EI_edge | 7.30 % | 7.19 % | red, same |
+| S-1 EI_flap / EA | 5.22 / 7.00 % | 5.23 / 7.01 % | red, same |
+| S-2 LC1 / LC2 tip | -4.81 / +1.58 % | -4.79 / +1.58 % | pass, same |
+| S-2 LC4 tip | -5.11 % | -5.12 % | red, same |
+| S-2 LC3 tip edge (not asserted) | +10.65 % | +10.46 % | - |
+| V-03, V-05 mass | +0.153 % | +0.155 % | pass, same |
+
+The "after" mesh is the first-round one, whose laminates are identical to the final source's. Not run: S-4, V-02, and the known-red twist, load-frame and wall-flow tests.
 
 ## 9. Process notes
 
 - Jobs: 11799601 (before, on the unchanged source) and 11799616 (after), `sequana_cpu_dev`, 12 tasks, one at a time. `src/` was edited only after the first ended. The pending CFD jobs do not import `aeroelast` (scripts read).
 - `design_strip_N30_S30.md` shows a jump at eta 0.816 for every candidate rule. That is an artefact of the design script, which looks one element away and finds no laminate in the last row. The implemented rule passes through it; `strip_after_N30_S30_nd0/nd1.md` are the built mesh.
 - `read` first refused the after-case because the participant lists its coupling nodes in another order. The guard now compares the set, not the order; the ring read still matches the production read to 1e-12 deg.
-- The old source is kept at `$SCRATCH/tmp/t124/gmsh_skin_before.py`; `patch.py` turns it into the new one. Nothing was committed.
+- The old source is kept at `$SCRATCH/tmp/t124/gmsh_skin_before.py`; `patch.py` turned it into the first-round source (`f7b9eb23...`). Final hashes: `final_sha256.txt`.
+- Second round: source edited with only the CFD jobs pending; no SLURM job was needed. Nothing was committed by the worker.

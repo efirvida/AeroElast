@@ -63,3 +63,25 @@ Physical reasons:
 - "Bare" needs the reinforcement to appear under a skin somewhere in the mesh; a blade whose reinforcement never lies under a skin keeps its strip as defined.
 - The comparison is by thickness, not stiffness (glass_uni against triax): D22 varies 24 - 26 N m over the transition, D11 60 -> 40, both smooth.
 - Nothing is changed in the coreless skins outboard of eta 0.8163.
+
+---
+
+# Addendum 1 (after VERIFICATION.md, before the second code edit)
+
+The text above is unchanged; its hash is in `design_sha256.txt`, the hash with this addendum in `design_addendum1_sha256.txt`.
+
+**User decision (2026-12-24):** rule U stays. Rule X is not implemented; it is recorded in RESULT.md as a model sensitivity.
+
+## Core and inner skin in the neighbour
+
+Step 5 said "t_missing the structural thickness of the missing layers". That is wrong when the neighbour also has an inner skin: both skins were counted, so a 3 mm reinforcement beside a 2 mm outer skin was still topped up. It now reads:
+
+- **Measured against the outer skin only.** The defect is a strip without its outer skin, so t_missing is the thickness of the neighbour's outermost structural layer. Where the reinforcement is as thick as that one skin, nothing changes. Core and inner skin are not counted: they are what makes the neighbour a sandwich, not what the strip lost.
+- **Everything the strip lacks is copied, with the same factor s.** That includes core and inner skin. Reason: where the reinforcement reaches zero, the coating-only fill takes the neighbour's whole stack. Copying only the skin would leave a jump of the core plus inner skin at that point. With one factor the strip is continuous at both ends: nothing at s = 0, the whole stack at s = 1.
+- Consequence: "structural thickness = max(own, skin)" holds without an inner skin in the neighbour. With one, it rises towards both skins as the reinforcement vanishes.
+
+On the IEA-15 meshes no changed element has an inner skin beside it, so this must not change them. A core sliver (2 - 6 elements per mesh, eta 0.815) was already copied and not counted.
+
+## Two layers with the same name in the strip
+
+Own layers were looked up by name, so the second one was lost. All own layers are now kept, together, at the place of that name in the neighbour's stack.

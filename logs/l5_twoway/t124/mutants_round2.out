@@ -1,0 +1,38 @@
+== mutant core_counted
+test_te_strip_beside_a_core_is_scaled_by_the_outer_skin_and_takes_the_core_with_it
+test_te_strip_beside_an_inner_skin_is_measured_against_the_outer_skin_only
+2 failed, 30 passed in 0.62s
+== mutant inner_counted
+test_te_strip_beside_an_inner_skin_is_measured_against_the_outer_skin_only
+1 failed, 31 passed in 0.66s
+== mutant core_not_copied
+test_te_strip_beside_a_core_is_scaled_by_the_outer_skin_and_takes_the_core_with_it
+test_te_strip_beside_an_inner_skin_is_measured_against_the_outer_skin_only
+2 failed, 30 passed in 0.65s
+== mutant inner_not_copied
+test_te_strip_beside_an_inner_skin_is_measured_against_the_outer_skin_only
+1 failed, 31 passed in 0.59s
+== mutant duplicate_lost
+test_te_strip_keeps_every_layer_when_two_share_a_name
+1 failed, 31 passed in 0.59s
+== mutant full_skin
+E             comparison failed
+test_te_strip_with_a_trace_reinforcement_gets_the_skin_it_lacks
+test_te_strip_stiffness_is_continuous_along_a_tapering_reinforcement
+test_te_strip_beside_a_core_is_scaled_by_the_outer_skin_and_takes_the_core_with_it
+test_te_strip_beside_an_inner_skin_is_measured_against_the_outer_skin_only
+test_te_strip_keeps_every_layer_when_two_share_a_name
+5 failed, 27 passed in 0.73s
+== mutant threshold
+test_te_strip_stiffness_is_continuous_along_a_tapering_reinforcement
+1 failed, 31 passed in 0.60s
+== mutant trace_is_source
+test_te_strip_with_a_trace_reinforcement_gets_the_skin_it_lacks
+test_te_strip_stiffness_is_continuous_along_a_tapering_reinforcement
+test_te_coating_only_elements_take_the_laminate_not_a_neighbouring_trace_strip
+test_te_fill_leaves_skinless_elements_away_from_the_te_and_unsupported_bands_alone
+4 failed, 28 passed in 0.72s
+== mutant no_seam
+test_te_coating_fill_gives_a_te_coating_band_the_laminate_of_its_own_side
+test_te_fill_leaves_skinless_elements_away_from_the_te_and_unsupported_bands_alone
+2 failed, 30 passed in 0.62s

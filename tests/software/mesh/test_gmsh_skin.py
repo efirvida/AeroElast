@@ -370,3 +370,160 @@ def test_te_coating_fill_finds_a_band_touching_only_one_seam_side():
     b = _cell((0.01, 0.5), GELCOAT, _triax("B"))
     cells, n = gs.fill_te_coating_cells(elements, [_cell((0.0, 0.0013), GELCOAT), _cell((0.0013, 0.01), GELCOAT), b], corner_nd)
     assert n == 2 and cells[0] is b and cells[1] is b
+
+
+# ---- T124 (odd/tasks/l5-two-way.md L269-L270): a TE strip with a coating and a reinforcement that tapers out, but no outer skin
+UNI = {"orth": 1, "E": [44.6e9, 17.0e9, 16.7e9], "rho": 1940.0}
+
+
+def _uni(t):
+    return ("TE_reinforcement", UNI, t)
+
+
+def _skin(t, name="A"):
+    return (name, _triax(name)[1], t)
+
+
+def _ladder(n_rows, eta_columns):
+    """``n_rows`` spanwise rows of quads over the chart nd edges ``eta_columns``; element (r, c) has index r * n_col + c."""
+    m = len(eta_columns)
+    elements = np.array([[r * m + c, r * m + c + 1, (r + 1) * m + c + 1, (r + 1) * m + c] for r in range(n_rows) for c in range(m - 1)])
+    nd = np.asarray(eta_columns, float)
+    corner_nd = np.array([[nd[c], nd[c + 1], nd[c + 1], nd[c]] for _ in range(n_rows) for c in range(m - 1)])
+    return elements, corner_nd
+
+
+def _live(cell):
+    return {layer.name: layer.thickness_m for layer in cell.layers if layer.thickness_m > 0}
+
+
+def _chordwise_bending(cell):
+    """Uncoupled chordwise bending stiffness about mid-thickness: sum of E2 (z1^3 - z0^3) / 3."""
+    z, d = -0.5 * cell.thickness_m, 0.0
+    for layer in cell.layers:
+        e = np.atleast_1d(np.asarray(layer.material["E"], float))
+        d += e[min(1, len(e) - 1)] * ((z + layer.thickness_m) ** 3 - z**3) / 3.0
+        z += layer.thickness_m
+    return d
+
+
+def test_te_strip_with_a_trace_reinforcement_gets_the_skin_it_lacks():
+    """The defect: 0.005 mm of an orthotropic layer in the coating band blocked the fill and left a 1 mm hinge."""
+    elements, corner_nd = _strip([0.50, 0.99, 1.0, 0.01, 0.50])
+    corner_nd[2] = [0.0, 0.01, 0.01, 0.0]
+    a, b = _cell((0.5, 0.99), GELCOAT, _skin(0.0019), _uni(5e-6)), _cell((0.01, 0.5), GELCOAT, _skin(0.0019), _uni(5e-6))
+    strips = [_cell((0.99, 1.0), GELCOAT, _uni(5e-6)), _cell((0.0, 0.01), GELCOAT, _uni(5e-6))]
+    cells, n = gs.fill_te_coating_cells(elements, [a, *strips, b], corner_nd)
+    assert n == 2
+    assert cells[0] is a and cells[3] is b
+    for c in cells[1:3]:
+        assert [layer.name for layer in c.layers] == ["UV_protection", "A", "TE_reinforcement"]  # source order, outside to inside
+        assert _live(c)["TE_reinforcement"] == 5e-6 and c.thickness_m == pytest.approx(0.0029, rel=1e-9)
+
+
+def test_te_strip_stiffness_is_continuous_along_a_tapering_reinforcement():
+    """Reinforcement 4 mm -> 0 along the span beside a 2 mm skin: the strip's structural thickness is max(reinforcement, skin), with no jump
+    where the top-up starts nor where the reinforcement reaches zero and the coating-only fill takes over; the thick part keeps its own cell."""
+    t = np.r_[np.linspace(4e-3, 0.0, 81), np.zeros(5)]
+    elements, corner_nd = _ladder(len(t), [0.5, 0.99, 1.0])
+    src = [c for x in t for c in (_cell((0.5, 0.99), GELCOAT, _skin(2e-3), _uni(x)), _cell((0.99, 1.0), GELCOAT, _uni(x)))]
+    cells, n = gs.fill_te_coating_cells(elements, src, corner_nd)
+    strip = cells[1::2]
+    h = np.array([c.thickness_m for c in strip])
+    np.testing.assert_allclose(h, 1e-3 + np.maximum(t, 2e-3), rtol=1e-12)
+    d = np.array([_chordwise_bending(c) for c in strip])
+    thick = np.flatnonzero(t >= 2e-3)
+    step = np.abs(np.diff(np.log(d)))
+    assert step[thick[-1]:].max() < step[: thick[-1]].max()  # no step above the taper of the untouched part (the old rule: a factor of about 80 in one row)
+    assert d.min() > 0.9 * d[-1]  # nowhere softer than the filled coating-only part
+    assert all(strip[k] is src[2 * k + 1] for k in thick)
+    assert n == len(t) - len(thick)
+    assert all(cells[2 * k] is src[2 * k] for k in range(len(t)))
+
+
+def test_te_coating_only_elements_take_the_laminate_not_a_neighbouring_trace_strip():
+    """The fill of a gelcoat-only element returns the neighbour's own cell object as before; a strip that lacks its skin is not a source."""
+    elements, corner_nd = _ladder(2, [0.99, 1.0, 1.01])  # columns: strip | laminate, on the nd 0 side below
+    corner_nd = np.tile([[0.0, 0.01, 0.01, 0.0], [0.01, 0.5, 0.5, 0.01]], (2, 1))
+    lam = [_cell((0.01, 0.5), GELCOAT, _skin(1.9e-3), _uni(5e-6)), _cell((0.01, 0.5), GELCOAT, _skin(1.9e-3))]
+    cells, n = gs.fill_te_coating_cells(elements, [_cell((0.0, 0.01), GELCOAT, _uni(5e-6)), lam[0], _cell((0.0, 0.01), GELCOAT), lam[1]], corner_nd)
+    assert n == 2 and cells[2] is lam[1]
+    assert _live(cells[0])["A"] == pytest.approx(1.9e-3, rel=0.01)
+
+
+def test_te_strip_is_topped_up_through_a_coating_only_row():
+    """Where the reinforcement narrows (IEA-15 eta 0.816) a coating-only element lies between the trace strip and the laminate."""
+    elements, corner_nd = _strip([0.40, 0.50, 0.99, 0.992, 1.0])
+    ref = _cell((0.4, 0.5), GELCOAT, _skin(1.9e-3), _uni(5e-6))
+    lam = _cell((0.5, 0.99), GELCOAT, _skin(1.9e-3))
+    cells, n = gs.fill_te_coating_cells(elements, [ref, lam, _cell((0.99, 0.992), GELCOAT), _cell((0.992, 1.0), GELCOAT, _uni(5e-6))], corner_nd)
+    assert n == 2 and cells[2] is lam
+    assert _live(cells[3])["A"] == pytest.approx(1.9e-3, rel=0.01) and _live(cells[3])["TE_reinforcement"] == 5e-6
+
+
+def test_te_fill_leaves_skinless_elements_away_from_the_te_and_unsupported_bands_alone():
+    trace, coat = _cell((0.4, 0.5), GELCOAT, _uni(5e-6)), _cell((0.4, 0.5), GELCOAT)
+    a = _cell((0.5, 0.9), GELCOAT, _skin(2e-3), _uni(5e-6))
+    elements, corner_nd = _strip([0.2, 0.3, 0.4, 0.5, 0.9])  # no corner on the seam
+    src = [a, trace, coat, a]
+    cells, n = gs.fill_te_coating_cells(elements, src, corner_nd)
+    assert n == 0 and all(x is y for x, y in zip(cells, src, strict=True))
+    elements, corner_nd = _strip([0.0, 0.5, 1.0, 1.0, 1.0])
+    elements[2:] += 10  # a ring of skinless elements at the TE; the laminate that shows the missing skin is not connected to it
+    corner_nd[2:] = 0.5
+    src = [trace, coat, a, a]
+    cells, n = gs.fill_te_coating_cells(elements, src, corner_nd)
+    assert n == 0 and all(x is y for x, y in zip(cells, src, strict=True))
+
+
+def test_te_fill_leaves_a_laminate_with_its_outer_skin_alone_although_it_lacks_core_and_inner_skin():
+    """A coarse row whose seam element carries the outer skin is a laminate; the sandwich beside it is not copied."""
+    foam = ("filler", {"orth": 0, "E": 1.3e8, "rho": 130.0}, 0.01)
+    elements, corner_nd = _strip([0.5, 0.92, 1.0])
+    src = [_cell((0.5, 0.92), GELCOAT, _skin(2e-3), foam, _skin(2e-3, "inner")), _cell((0.92, 1.0), GELCOAT, _skin(2e-3), _uni(1e-4))]
+    cells, n = gs.fill_te_coating_cells(elements, src, corner_nd)
+    assert n == 0 and cells[0] is src[0] and cells[1] is src[1]
+
+
+FOAM = ("filler", {"orth": 0, "E": 1.3e8, "rho": 130.0}, 0.010)
+
+
+def _filled_strip(strip, ref):
+    """The strip's cell after the fill, next to ``ref``; a third element shows the reinforcement under the skin elsewhere in the mesh."""
+    elements, corner_nd = _strip([0.40, 0.50, 0.99, 1.0])
+    cells, _n = gs.fill_te_coating_cells(elements, [_cell((0.4, 0.5), GELCOAT, _skin(2e-3), _uni(1e-3)), ref, strip], corner_nd)
+    return cells[2]
+
+
+def _stack(cell):
+    return [(layer.name, pytest.approx(layer.thickness_m, rel=1e-9)) for layer in cell.layers]
+
+
+def test_te_strip_beside_a_core_is_scaled_by_the_outer_skin_and_takes_the_core_with_it():
+    """Reinforcement 0.5 mm, outer skin 2 mm: factor 0.75, whatever the core's thickness; the core arrives with the same factor."""
+    out = _filled_strip(_cell((0.99, 1.0), GELCOAT, _uni(5e-4)), _cell((0.5, 0.99), GELCOAT, _skin(2e-3), FOAM, _uni(5e-4)))
+    assert _stack(out) == [("UV_protection", 1e-3), ("A", 1.5e-3), ("filler", 7.5e-3), ("TE_reinforcement", 5e-4)]
+
+
+def test_te_strip_beside_an_inner_skin_is_measured_against_the_outer_skin_only():
+    """The strip lacks its OUTER skin: a reinforcement as thick as that one skin keeps its own cell although the neighbour has a second skin;
+    thinner, every layer it lacks arrives with one factor, and both ends are continuous (own cell / the neighbour's whole stack)."""
+    def ref(t):
+        return _cell((0.5, 0.99), GELCOAT, _skin(2e-3), FOAM, _uni(t), _skin(2e-3, "inner"))
+
+    for t in (3e-3, 2e-3):
+        strip = _cell((0.99, 1.0), GELCOAT, _uni(t))
+        assert _filled_strip(strip, ref(t)) is strip
+    out = _filled_strip(_cell((0.99, 1.0), GELCOAT, _uni(5e-4)), ref(5e-4))
+    assert _stack(out) == [("UV_protection", 1e-3), ("A", 1.5e-3), ("filler", 7.5e-3), ("TE_reinforcement", 5e-4), ("inner", 1.5e-3)]
+    near = _filled_strip(_cell((0.99, 1.0), GELCOAT, _uni(2e-3 - 1e-9)), ref(2e-3 - 1e-9))
+    assert near.thickness_m == pytest.approx(3e-3, abs=2e-8)  # the top-up starts from nothing
+    trace = _filled_strip(_cell((0.99, 1.0), GELCOAT, _uni(1e-9)), ref(1e-9))
+    assert trace.thickness_m == pytest.approx(ref(0.0).thickness_m, abs=2e-8)  # what a coating-only element takes
+
+
+def test_te_strip_keeps_every_layer_when_two_share_a_name():
+    two = [_uni(2e-4), _uni(3e-4)]
+    for ref in (_cell((0.5, 0.99), GELCOAT, _skin(2e-3), *two), _cell((0.5, 0.99), GELCOAT, _skin(2e-3))):  # the neighbour has them / has none
+        out = _filled_strip(_cell((0.99, 1.0), GELCOAT, *two), ref)
+        assert _stack(out) == [("UV_protection", 1e-3), ("A", 1.5e-3), ("TE_reinforcement", 2e-4), ("TE_reinforcement", 3e-4)]
