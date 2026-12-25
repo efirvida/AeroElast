@@ -1,0 +1,46 @@
+--------------------------------------------------------------------------
+WARNING: There was an error initializing an OpenFabrics device.
+
+  Local host:   sdumont6048
+  Local device: mlx5_0
+--------------------------------------------------------------------------
+IMPORT PROOF /scratch/leahk/eduardo.donestevez/tmp/l5_t126/snap/src/aeroelast/__init__.py /scratch/leahk/eduardo.donestevez/tmp/l5_t126/snap/src/aeroelast/solvers/bem/fsi_participant.py /scratch/leahk/eduardo.donestevez/tmp/l5_t126/snap/src/aeroelast/solvers/bem/section_contour.py
+WARNING:aeroelast.solvers.bem.fsi_participant:BEM twist estimator flat_cut: no skin element is cut at the centre of strips [0]; they read the ring (production) estimator
+{
+ "gates": {
+  "nodes": {
+   "pass": true,
+   "max_distance_m": 1.4211288389453755e-14,
+   "tolerance_m": 1e-05,
+   "n": 33091
+  },
+  "rigid twin": {
+   "pass": true,
+   "max_difference": 0.0
+  },
+  "G-B0a": {
+   "station_deg": 0.0011234672344881957,
+   "strips_deg": 0.0011746067806579497,
+   "limits_deg": [
+    0.005,
+    0.02
+   ],
+   "pass": true
+  }
+ },
+ "pass": true,
+ "flat_cut_fallback_strips": [
+  0
+ ],
+ "ring": {
+  "W1": -0.38392536520876586,
+  "W2": -2.0055770296697695,
+  "W3": -4.211250290696958
+ },
+ "flat_cut": {
+  "W1": -0.38357346245814233,
+  "W2": -1.9529788881945385,
+  "W3": -4.224017537978001
+ }
+}
+post exit 0

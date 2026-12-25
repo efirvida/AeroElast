@@ -6,3 +6,36 @@ snapshot src/aeroelast, tool and case equal commit 137b3dffb5d8646999192372d2905
 snapshot .so md5 (T34): 8d1ae33ad5c32e2b6310420b5b270fb6
 case diff against the production case (run 11790528's case/): exactly the lines of expected_case_diff_ring_n20.txt may differ
 case differs from the production case by exactly the lines of expected_case_diff_ring_n20.txt: True
+T126 PROOF imports /scratch/leahk/eduardo.donestevez/tmp/l5_t126/snap/src/aeroelast/__init__.py /scratch/leahk/eduardo.donestevez/tmp/l5_t126/snap/src/_aeroelast/__init__.py /scratch/leahk/eduardo.donestevez/tmp/l5_t126/snap/src/aeroelast/solvers/bem/fsi_participant.py /scratch/leahk/eduardo.donestevez/tmp/l5_t126/snap/src/aeroelast/solvers/bem/section_contour.py /scratch/leahk/eduardo.donestevez/tmp/l5_t126/snap/src/aeroelast/core/mesh/gmsh_blade.py /scratch/leahk/eduardo.donestevez/tmp/l5_t126/snap/src/aeroelast/models/blade/numad/mesh_gen/gmsh_skin.py
+T126 PROOF keys: {'deformed_twist': True, 'deformed_radius': True, 'deformed_precurve': True, 'deformed_presweep': True, 'deformed_load_direction': None, 'deformed_moment_axis': None, 'twist_estimator': None, 'wall_flow_realisation': False, 'cone_structure': True, 'tilt': -6.0, 'precone': -4.0, 'wind_speed': 10.59} omega 0.7916813487046279 kg_use_deformed_coords False
+T126 PROOF estimator ring (expected ring) follower direction False axis False
+T126 PROOF fluid mesher: GmshBladeMesh yaml=IEA-15-240-RWT.yaml sizing=chord-scaled chord_divisions=20 span_aspect=1 min_band_elements=2 min_band_fraction=1 skin_reference=mid eta_bounds=(0.0, 1.0) tip_cap=True web_min_thickness=0.001
+T126 PROOF solid mesher: GmshBladeMesh yaml=IEA-15-240-RWT.yaml sizing=chord-scaled chord_divisions=20 span_aspect=1 min_band_elements=2 min_band_fraction=1 skin_reference=mid eta_bounds=(0.0, 1.0) tip_cap=True web_min_thickness=0.001
+T126 PROOF OK
+env overrides that reach the mesher: []
+snapshot HEAD 137b3dffb5d8646999192372d2905574e3c92592
+snapshot src digest 9e19bfb1f2e0323ff281c5795256ca61129dcad852dc6d0b4bd4a74166076bb6
+.so md5 8d1ae33ad5c32e2b6310420b5b270fb6
+script 4deaee84fa77b118dcc94019df44e7154251a2e5c873836a6eb2df2445230d2b
+81cc72f7caba95ab2176eb9000a92def5e137d3f744d6decfb7608085494d240  README.md  rev0
+0a7e109da9ff1736c55c15ffa5643f8eb825ff66da006e90f33b547864444598  README.md  rev1
+22d6541a351ec140c97beeccdc203f56aeb96af1b4c4367455c99e85cfb57337  fluid.yaml
+0e6ffe9bf8fa4f4a8cd98c25b4210db597e24833320d0c5ed90bdd2b55377495  precice-config.xml
+0db4c7823e5dd579ff9c2f146c0ebf99840b693db08dfca8737b4a85c25729ee  solid.yaml
+run=/scratch/leahk/eduardo.donestevez/l5_twoway/t126/ring_n20-11800098 start 2026-12-25T10:29:05-03:00
+estimator lines of fluid.log at 2026-12-25T10:32:41-03:00:
+10:32:14 [INFO] BEM twist weights: skin_arc (66210 skin wall edges)
+fluid exit 0, solid exit 0, end 2026-12-25T14:55:04-03:00
+fluid coupling iterations logged: 33136
+bem_root_failures.csv: 442 rows after the header
+==> /scratch/leahk/eduardo.donestevez/l5_twoway/t126/ring_n20-11800098/solid.log <==
+[Post-processing]
+
+Simulation completed successfully.
+
+==> /scratch/leahk/eduardo.donestevez/l5_twoway/t126/ring_n20-11800098/fluid.log <==
+WARNING! could be spelling mistake, etc!
+There is one unused database option. It is:
+Option left: name:-pc_factor_mat_solver_type value: mumps source: environment
+estimator lines of fluid.log:
+T126 ring_n20 COMPLETE

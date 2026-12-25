@@ -1,0 +1,291 @@
+{
+ "q0_style0R": {
+  "W1": -0.9710152796550429,
+  "W2": -2.552549963324281,
+  "W3": -3.8499281473276903
+ },
+ "runs": {
+  "ring_n20": {
+   "run": "/scratch/leahk/eduardo.donestevez/l5_twoway/t126/ring_n20-11800098",
+   "readable": true,
+   "failed": [],
+   "fallback_strips": []
+  },
+  "ring_n30": {
+   "run": "/scratch/leahk/eduardo.donestevez/l5_twoway/t126/ring_n30-11800096",
+   "readable": true,
+   "failed": [],
+   "fallback_strips": []
+  },
+  "cut_n20": {
+   "run": "/scratch/leahk/eduardo.donestevez/l5_twoway/t126/cut_n20-11800099",
+   "readable": true,
+   "failed": [],
+   "fallback_strips": [
+    0
+   ]
+  },
+  "cut_n30": {
+   "run": "/scratch/leahk/eduardo.donestevez/l5_twoway/t126/cut_n30-11800097",
+   "readable": true,
+   "failed": [],
+   "fallback_strips": [
+    0
+   ]
+  }
+ },
+ "rows": {
+  "ring/W1": {
+   "values_deg": {
+    "ring_n20": -0.3843329547216619,
+    "ring_n30": -0.38569824995197854
+   },
+   "not_read": {},
+   "gap_deg": {
+    "ring_n20": 0.586682324933381,
+    "ring_n30": 0.5853170297030643
+   },
+   "d_mesh_deg": 0.0013652952303166432,
+   "band_deg": 0.05,
+   "supported": true,
+   "label": "mesh-supported at two meshes",
+   "predicted_supported": true,
+   "prediction_hit": true,
+   "finding_limit_deg": 0.04,
+   "finding": false,
+   "statements": [
+    {
+     "mesh": "N20",
+     "baseline": "closing table (pre-fix mesher, ring)",
+     "baseline_mesh_supported": true,
+     "baseline_deg": -0.39463493589897697,
+     "change_of_abs_gap_deg": 0.010301981177315067,
+     "word": "farther"
+    },
+    {
+     "mesh": "N30",
+     "baseline": "closing table (pre-fix mesher, ring)",
+     "baseline_mesh_supported": true,
+     "baseline_deg": -0.3961374265570432,
+     "change_of_abs_gap_deg": 0.01043917660506466,
+     "word": "farther"
+    }
+   ]
+  },
+  "ring/W2": {
+   "values_deg": {
+    "ring_n20": -2.006393086897831,
+    "ring_n30": -1.8903382280738728
+   },
+   "not_read": {},
+   "gap_deg": {
+    "ring_n20": 0.5461568764264504,
+    "ring_n30": 0.6622117352504084
+   },
+   "d_mesh_deg": 0.11605485882395805,
+   "band_deg": 0.05,
+   "supported": false,
+   "label": "NOT mesh-supported, no statement",
+   "predicted_supported": false,
+   "prediction_hit": true,
+   "finding_limit_deg": 0.26,
+   "finding": false
+  },
+  "ring/W3": {
+   "values_deg": {
+    "ring_n20": -4.212373757931446,
+    "ring_n30": -4.200591276788462
+   },
+   "not_read": {},
+   "gap_deg": {
+    "ring_n20": -0.3624456106037557,
+    "ring_n30": -0.3506631294607714
+   },
+   "label": "NOT REPORTABLE (L274): listed, not judged"
+  },
+  "flat_cut/W1": {
+   "values_deg": {
+    "cut_n20": -0.38704289750623316,
+    "cut_n30": -0.38601397473773214
+   },
+   "not_read": {},
+   "gap_deg": {
+    "cut_n20": 0.5839723821488096,
+    "cut_n30": 0.5850013049173107
+   },
+   "d_mesh_deg": 0.0010289227685010283,
+   "band_deg": 0.05,
+   "supported": true,
+   "label": "mesh-supported at two meshes",
+   "predicted_supported": true,
+   "prediction_hit": true,
+   "finding_limit_deg": 0.04,
+   "finding": false,
+   "statements": [
+    {
+     "mesh": "N20",
+     "baseline": "closing table (pre-fix mesher, ring)",
+     "baseline_mesh_supported": true,
+     "baseline_deg": -0.39463493589897697,
+     "change_of_abs_gap_deg": 0.007592038392743694,
+     "word": "farther"
+    },
+    {
+     "mesh": "N20",
+     "baseline": "ring run, same mesh",
+     "baseline_mesh_supported": true,
+     "baseline_deg": -0.3843329547216619,
+     "change_of_abs_gap_deg": -0.002709942784571373,
+     "word": "nearer"
+    },
+    {
+     "mesh": "N30",
+     "baseline": "closing table (pre-fix mesher, ring)",
+     "baseline_mesh_supported": true,
+     "baseline_deg": -0.3961374265570432,
+     "change_of_abs_gap_deg": 0.010123451819311069,
+     "word": "farther"
+    },
+    {
+     "mesh": "N30",
+     "baseline": "ring run, same mesh",
+     "baseline_mesh_supported": true,
+     "baseline_deg": -0.38569824995197854,
+     "change_of_abs_gap_deg": -0.00031572478575359053,
+     "word": "nearer"
+    }
+   ]
+  },
+  "flat_cut/W2": {
+   "values_deg": {
+    "cut_n20": -1.9602768432210682,
+    "cut_n30": -1.9405226641453355
+   },
+   "not_read": {},
+   "gap_deg": {
+    "cut_n20": 0.592273120103213,
+    "cut_n30": 0.6120272991789457
+   },
+   "d_mesh_deg": 0.019754179075732736,
+   "band_deg": 0.05,
+   "supported": true,
+   "label": "mesh-supported at two meshes",
+   "predicted_supported": true,
+   "prediction_hit": true,
+   "finding_limit_deg": 0.08,
+   "finding": false,
+   "statements": [
+    {
+     "mesh": "N20",
+     "baseline": "closing table (pre-fix mesher, ring)",
+     "baseline_mesh_supported": false,
+     "baseline_deg": -2.1862562011772346,
+     "change_of_abs_gap_deg": 0.22597935795616642,
+     "word": "farther"
+    },
+    {
+     "mesh": "N20",
+     "baseline": "ring run, same mesh",
+     "baseline_mesh_supported": false,
+     "baseline_deg": -2.006393086897831,
+     "change_of_abs_gap_deg": 0.04611624367676259,
+     "word": "farther"
+    },
+    {
+     "mesh": "N30",
+     "baseline": "closing table (pre-fix mesher, ring)",
+     "baseline_mesh_supported": false,
+     "baseline_deg": -2.0692059841916493,
+     "change_of_abs_gap_deg": 0.12868332004631378,
+     "word": "farther"
+    },
+    {
+     "mesh": "N30",
+     "baseline": "ring run, same mesh",
+     "baseline_mesh_supported": false,
+     "baseline_deg": -1.8903382280738728,
+     "change_of_abs_gap_deg": -0.050184436071462724,
+     "word": "nearer"
+    }
+   ]
+  },
+  "flat_cut/W3": {
+   "values_deg": {
+    "cut_n20": -4.228515094597657,
+    "cut_n30": -4.214202536537105
+   },
+   "not_read": {},
+   "gap_deg": {
+    "cut_n20": -0.37858694726996633,
+    "cut_n30": -0.36427438920941446
+   },
+   "label": "NOT REPORTABLE (L274): listed, not judged"
+  }
+ },
+ "separation": {
+  "N20": {
+   "read": true,
+   "rows": {
+    "W1": {
+     "ring_fed": -0.3843329547216619,
+     "ring_of_F": -0.38392536520876586,
+     "flat_cut_of_F": -0.38357346245814233,
+     "change_of_read": 0.00035190275062352283,
+     "change_of_load": -0.00346943504809083,
+     "sampling_offset": -0.00040758951289604495
+    },
+    "W2": {
+     "ring_fed": -2.006393086897831,
+     "ring_of_F": -2.0055770296697695,
+     "flat_cut_of_F": -1.9529788881945385,
+     "change_of_read": 0.05259814147523101,
+     "change_of_load": -0.0072979550265297455,
+     "sampling_offset": -0.0008160572280613287
+    },
+    "W3": {
+     "ring_fed": -4.212373757931446,
+     "ring_of_F": -4.211250290696958,
+     "flat_cut_of_F": -4.224017537978001,
+     "change_of_read": -0.012767247281042948,
+     "change_of_load": -0.004497556619655896,
+     "sampling_offset": -0.0011234672344881957
+    }
+   }
+  },
+  "N30": {
+   "read": true,
+   "rows": {
+    "W1": {
+     "ring_fed": -0.38569824995197854,
+     "ring_of_F": -0.38529190213531744,
+     "flat_cut_of_F": -0.38476210721857385,
+     "change_of_read": 0.0005297949167435978,
+     "change_of_load": -0.0012518675191582895,
+     "sampling_offset": -0.0004063478166611012
+    },
+    "W2": {
+     "ring_fed": -1.8903382280738728,
+     "ring_of_F": -1.8895274535645135,
+     "flat_cut_of_F": -1.9385121059248611,
+     "change_of_read": -0.04898465236034766,
+     "change_of_load": -0.0020105582204743566,
+     "sampling_offset": -0.0008107745093592911
+    },
+    "W3": {
+     "ring_fed": -4.200591276788462,
+     "ring_of_F": -4.1994752027064814,
+     "flat_cut_of_F": -4.212858407483397,
+     "change_of_read": -0.01338320477691557,
+     "change_of_load": -0.0013441290537077322,
+     "sampling_offset": -0.0011160740819802228
+    }
+   }
+  }
+ },
+ "post_process_d_mesh_deg": {
+  "W1": 0.001188644760431512,
+  "W2": 0.014466782269677347
+ },
+ "information": {},
+ "preset_rev1_sha256": "0a7e109da9ff1736c55c15ffa5643f8eb825ff66da006e90f33b547864444598"
+}
