@@ -1,0 +1,8 @@
+job 11800098 T126 (ring_n20, estimator ring, N20) start 2026-12-25T10:29:00-03:00 snapshot=/scratch/leahk/eduardo.donestevez/tmp/l5_t126/snap smoke=false maxt=0.4 dryonly=false partition=sequana_cpu node=sdumont6048
+pre-set README.md rev1 OK: 0a7e109da9ff1736c55c15ffa5643f8eb825ff66da006e90f33b547864444598
+snapshot COMMIT: HEAD 137b3dffb5d8646999192372d2905574e3c92592
+snapshot files equal its SHA256 list (137 files)
+snapshot src/aeroelast, tool and case equal commit 137b3dffb5d8646999192372d2905574e3c92592
+snapshot .so md5 (T34): 8d1ae33ad5c32e2b6310420b5b270fb6
+case diff against the production case (run 11790528's case/): exactly the lines of expected_case_diff_ring_n20.txt may differ
+case differs from the production case by exactly the lines of expected_case_diff_ring_n20.txt: True
