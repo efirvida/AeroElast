@@ -1,0 +1,148 @@
+{
+ "q0_style0R": {
+  "W1": -0.9710152796550429,
+  "W2": -2.552549963324281,
+  "W3": -3.8499281473276903
+ },
+ "runs": {
+  "ring_n20": {
+   "run": "/scratch/leahk/eduardo.donestevez/l5_twoway/t64/n20_sv_tight60_t64_kgu_false-11790528",
+   "readable": false,
+   "failed": [
+    "SLURM log: both participants exit 0, COMPLETE",
+    "in-job proof T126 PROOF OK",
+    "root-search failures recorded and observable"
+   ],
+   "fallback_strips": []
+  },
+  "ring_n30": {
+   "run": "/scratch/leahk/eduardo.donestevez/l5_twoway/t69/n30_sv_tight60_t69_kgu_false-11791945",
+   "readable": false,
+   "failed": [
+    "SLURM log: both participants exit 0, COMPLETE",
+    "in-job proof T126 PROOF OK"
+   ],
+   "fallback_strips": []
+  },
+  "cut_n20": {
+   "run": null,
+   "readable": false,
+   "failed": [
+    "no run read"
+   ],
+   "fallback_strips": null
+  },
+  "cut_n30": {
+   "run": null,
+   "readable": false,
+   "failed": [
+    "no run read"
+   ],
+   "fallback_strips": null
+  }
+ },
+ "rows": {
+  "ring/W1": {
+   "values_deg": {
+    "ring_n20": null,
+    "ring_n30": null
+   },
+   "not_read": {
+    "ring_n20": "health gates failed: SLURM log: both participants exit 0, COMPLETE; in-job proof T126 PROOF OK; root-search failures recorded and observable",
+    "ring_n30": "health gates failed: SLURM log: both participants exit 0, COMPLETE; in-job proof T126 PROOF OK"
+   },
+   "gap_deg": {
+    "ring_n20": null,
+    "ring_n30": null
+   },
+   "label": "NOT READ"
+  },
+  "ring/W2": {
+   "values_deg": {
+    "ring_n20": null,
+    "ring_n30": null
+   },
+   "not_read": {
+    "ring_n20": "health gates failed: SLURM log: both participants exit 0, COMPLETE; in-job proof T126 PROOF OK; root-search failures recorded and observable",
+    "ring_n30": "health gates failed: SLURM log: both participants exit 0, COMPLETE; in-job proof T126 PROOF OK"
+   },
+   "gap_deg": {
+    "ring_n20": null,
+    "ring_n30": null
+   },
+   "label": "NOT READ"
+  },
+  "ring/W3": {
+   "values_deg": {
+    "ring_n20": null,
+    "ring_n30": null
+   },
+   "not_read": {
+    "ring_n20": "health gates failed: SLURM log: both participants exit 0, COMPLETE; in-job proof T126 PROOF OK; root-search failures recorded and observable",
+    "ring_n30": "health gates failed: SLURM log: both participants exit 0, COMPLETE; in-job proof T126 PROOF OK"
+   },
+   "gap_deg": {
+    "ring_n20": null,
+    "ring_n30": null
+   },
+   "label": "NOT REPORTABLE (L274): listed, not judged"
+  },
+  "flat_cut/W1": {
+   "values_deg": {
+    "cut_n20": null,
+    "cut_n30": null
+   },
+   "not_read": {
+    "cut_n20": "no run read",
+    "cut_n30": "no run read"
+   },
+   "gap_deg": {
+    "cut_n20": null,
+    "cut_n30": null
+   },
+   "label": "NOT READ"
+  },
+  "flat_cut/W2": {
+   "values_deg": {
+    "cut_n20": null,
+    "cut_n30": null
+   },
+   "not_read": {
+    "cut_n20": "no run read",
+    "cut_n30": "no run read"
+   },
+   "gap_deg": {
+    "cut_n20": null,
+    "cut_n30": null
+   },
+   "label": "NOT READ"
+  },
+  "flat_cut/W3": {
+   "values_deg": {
+    "cut_n20": null,
+    "cut_n30": null
+   },
+   "not_read": {
+    "cut_n20": "no run read",
+    "cut_n30": "no run read"
+   },
+   "gap_deg": {
+    "cut_n20": null,
+    "cut_n30": null
+   },
+   "label": "NOT REPORTABLE (L274): listed, not judged"
+  }
+ },
+ "separation": {
+  "N20": {
+   "read": false,
+   "reason": "ring run not readable"
+  },
+  "N30": {
+   "read": false,
+   "reason": "ring run not readable"
+  }
+ },
+ "information": {},
+ "preset_rev1_sha256": "0a7e109da9ff1736c55c15ffa5643f8eb825ff66da006e90f33b547864444598"
+}

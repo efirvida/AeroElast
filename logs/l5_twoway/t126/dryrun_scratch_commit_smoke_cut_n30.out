@@ -1,0 +1,42 @@
+scratch commit b10bdf83eeace3a75a52cb325e110cf81d08e6a3
+job clone1 T126 (cut_n30, estimator flat_cut, N30) start 2026-12-25T09:46:18-03:00 snapshot=/scratch/leahk/eduardo.donestevez/tmp/l5_t126/snap_clonecommit smoke=true maxt=0.4 dryonly=true partition=? node=sdumont18
+pre-set hash absent (dry run only)
+snapshot COMMIT: HEAD b10bdf83eeace3a75a52cb325e110cf81d08e6a3
+snapshot files equal its SHA256 list (137 files)
+snapshot src/aeroelast, tool and case equal commit b10bdf83eeace3a75a52cb325e110cf81d08e6a3
+snapshot .so md5 (T34): 8d1ae33ad5c32e2b6310420b5b270fb6
+case diff against the production case (run 11790528's case/): exactly the lines of expected_case_diff_cut_n30.txt may differ
+--- ref/fluid.yaml
++++ case/fluid.yaml
+@@ -16 +16 @@
+-      chord_divisions: 20         # gmsh chord-scaled, span AR 1 (L7: N20 converged for flap/edge/W, N30 = mesh band)
++      chord_divisions: 30         # gmsh chord-scaled, span AR 1 (L7: N20 converged for flap/edge/W, N30 = mesh band)
+@@ -45,0 +46 @@
++  twist_estimator: flat_cut       # T126 (L275): opt-in, the section rotation on the flat cut of the skin at the strip centre
+--- ref/solid.yaml
++++ case/solid.yaml
+@@ -10 +10 @@
+-      chord_divisions: 20
++      chord_divisions: 30
+--- ref/precice-config.xml
++++ case/precice-config.xml
+@@ -130 +130 @@
+-    <max-time value="60" />
++    <max-time value="0.4" />
+case differs from the production case by exactly the lines of expected_case_diff_cut_n30.txt + max-time 0.4: True
+T126 PROOF imports /scratch/leahk/eduardo.donestevez/tmp/l5_t126/snap_clonecommit/src/aeroelast/__init__.py /scratch/leahk/eduardo.donestevez/tmp/l5_t126/snap_clonecommit/src/_aeroelast/__init__.py /scratch/leahk/eduardo.donestevez/tmp/l5_t126/snap_clonecommit/src/aeroelast/solvers/bem/fsi_participant.py /scratch/leahk/eduardo.donestevez/tmp/l5_t126/snap_clonecommit/src/aeroelast/solvers/bem/section_contour.py /scratch/leahk/eduardo.donestevez/tmp/l5_t126/snap_clonecommit/src/aeroelast/core/mesh/gmsh_blade.py /scratch/leahk/eduardo.donestevez/tmp/l5_t126/snap_clonecommit/src/aeroelast/models/blade/numad/mesh_gen/gmsh_skin.py
+T126 PROOF keys: {'deformed_twist': True, 'deformed_radius': True, 'deformed_precurve': True, 'deformed_presweep': True, 'deformed_load_direction': None, 'deformed_moment_axis': None, 'twist_estimator': 'flat_cut', 'wall_flow_realisation': False, 'cone_structure': True, 'tilt': -6.0, 'precone': -4.0, 'wind_speed': 10.59} omega 0.7916813487046279 kg_use_deformed_coords False
+T126 PROOF estimator flat_cut (expected flat_cut) follower direction False axis False
+T126 PROOF fluid mesher: GmshBladeMesh yaml=IEA-15-240-RWT.yaml sizing=chord-scaled chord_divisions=30 span_aspect=1 min_band_elements=2 min_band_fraction=1 skin_reference=mid eta_bounds=(0.0, 1.0) tip_cap=True web_min_thickness=0.001
+T126 PROOF solid mesher: GmshBladeMesh yaml=IEA-15-240-RWT.yaml sizing=chord-scaled chord_divisions=30 span_aspect=1 min_band_elements=2 min_band_fraction=1 skin_reference=mid eta_bounds=(0.0, 1.0) tip_cap=True web_min_thickness=0.001
+T126 PROOF OK
+env overrides that reach the mesher: []
+snapshot HEAD b10bdf83eeace3a75a52cb325e110cf81d08e6a3
+snapshot src digest 04d2afdb60734d60f9ffccf483e2bb44c2ead486a45a3bb6a7342494e0612f56
+.so md5 8d1ae33ad5c32e2b6310420b5b270fb6
+script 7f03029a786824c8e375afc0932354389868fd81a83f33d8d59a3bce2ce359c3
+149e0c295ff9f571da6ef569b84baa4bf730cc245b4e9165fc66271b028c9b16  fluid.yaml
+d205b248602ef14a76c9354a53bbb0ef6fbd9c4d1122497aba8c75c88d2b6fb4  precice-config.xml
+1a0dc220f71a7fe1f0bc4c35868249ff5c7bff1a0b55b8cec8c38600f2e9eaa8  solid.yaml
+DRYONLY=true: stopped before the launch (/scratch/leahk/eduardo.donestevez/l5_twoway/t126/dry-smoke-cut_n30-clone1)
+rc 0

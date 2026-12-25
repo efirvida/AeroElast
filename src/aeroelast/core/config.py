@@ -549,6 +549,7 @@ class BEMConfig:
     # L5 T61 (S5 S11): which section-rotation estimator feeds the BEM twist.  ``ring`` (default) is the production estimator, bit-identical to
     # before the key; ``box_skin`` reads the skin between the outer shear-web junctions (T53 ``skin_between_arc``; not the T53 ``box``, which
     # needs web displacements the BEM never receives).  Needs ``deformed_twist: true`` (``ValueError`` otherwise).
+    # ``flat_cut`` (T126) reads the flat cut of the skin at the strip centre (the read of T125's mesh-convergence evidence); same prerequisite.
     twist_estimator: str = "ring"
     include_pitching_moment: bool = True
 

@@ -1,0 +1,4 @@
+--- ref/fluid.yaml
++++ case/fluid.yaml
+@@ -45,0 +46 @@
++  twist_estimator: flat_cut       # T126 (L275): opt-in, the section rotation on the flat cut of the skin at the strip centre

@@ -1,0 +1,9 @@
+PASS G-S job COMPLETED 0:0
+FAIL SLURM log: both participants exit 0, COMPLETE
+FAIL in-job proof T126 PROOF OK
+PASS case = production case + exactly the recorded lines
+PASS health (T61 verdict and drift)
+PASS root-search failures recorded and observable
+PASS estimator line of fluid.log (ring)
+ring_n30: NOT READABLE, its rows are not judged; root-search failures: recorded, none; fallback strips []
+rc 6

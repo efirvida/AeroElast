@@ -1,0 +1,35 @@
+job login-ring_n30-b T126 (ring_n30, estimator ring, N30) start 2026-12-25T09:52:59-03:00 snapshot=/scratch/leahk/eduardo.donestevez/tmp/l5_t126/snap_worktree smoke=false maxt=0.4 dryonly=true partition=? node=sdumont18
+README.md: OK
+snapshot COMMIT: WORKTREE dry run (src uncommitted on HEAD 3264220d)
+snapshot files equal its SHA256 list (137 files)
+snapshot is not of a commit: accepted for DRYONLY only
+snapshot .so md5 (T34): 8d1ae33ad5c32e2b6310420b5b270fb6
+case diff against the production case (run 11790528's case/): exactly the lines of expected_case_diff_ring_n30.txt may differ
+--- ref/fluid.yaml
++++ case/fluid.yaml
+@@ -16 +16 @@
+-      chord_divisions: 20         # gmsh chord-scaled, span AR 1 (L7: N20 converged for flap/edge/W, N30 = mesh band)
++      chord_divisions: 30         # gmsh chord-scaled, span AR 1 (L7: N20 converged for flap/edge/W, N30 = mesh band)
+--- ref/solid.yaml
++++ case/solid.yaml
+@@ -10 +10 @@
+-      chord_divisions: 20
++      chord_divisions: 30
+case differs from the production case by exactly the lines of expected_case_diff_ring_n30.txt: True
+T126 PROOF imports /scratch/leahk/eduardo.donestevez/tmp/l5_t126/snap_worktree/src/aeroelast/__init__.py /scratch/leahk/eduardo.donestevez/tmp/l5_t126/snap_worktree/src/_aeroelast/__init__.py /scratch/leahk/eduardo.donestevez/tmp/l5_t126/snap_worktree/src/aeroelast/solvers/bem/fsi_participant.py /scratch/leahk/eduardo.donestevez/tmp/l5_t126/snap_worktree/src/aeroelast/solvers/bem/section_contour.py /scratch/leahk/eduardo.donestevez/tmp/l5_t126/snap_worktree/src/aeroelast/core/mesh/gmsh_blade.py /scratch/leahk/eduardo.donestevez/tmp/l5_t126/snap_worktree/src/aeroelast/models/blade/numad/mesh_gen/gmsh_skin.py
+T126 PROOF keys: {'deformed_twist': True, 'deformed_radius': True, 'deformed_precurve': True, 'deformed_presweep': True, 'deformed_load_direction': None, 'deformed_moment_axis': None, 'twist_estimator': None, 'wall_flow_realisation': False, 'cone_structure': True, 'tilt': -6.0, 'precone': -4.0, 'wind_speed': 10.59} omega 0.7916813487046279 kg_use_deformed_coords False
+T126 PROOF estimator ring (expected ring) follower direction False axis False
+T126 PROOF fluid mesher: GmshBladeMesh yaml=IEA-15-240-RWT.yaml sizing=chord-scaled chord_divisions=30 span_aspect=1 min_band_elements=2 min_band_fraction=1 skin_reference=mid eta_bounds=(0.0, 1.0) tip_cap=True web_min_thickness=0.001
+T126 PROOF solid mesher: GmshBladeMesh yaml=IEA-15-240-RWT.yaml sizing=chord-scaled chord_divisions=30 span_aspect=1 min_band_elements=2 min_band_fraction=1 skin_reference=mid eta_bounds=(0.0, 1.0) tip_cap=True web_min_thickness=0.001
+T126 PROOF OK
+env overrides that reach the mesher: []
+snapshot WORKTREE dry run (src uncommitted on HEAD 3264220d)
+snapshot src digest 04d2afdb60734d60f9ffccf483e2bb44c2ead486a45a3bb6a7342494e0612f56
+.so md5 8d1ae33ad5c32e2b6310420b5b270fb6
+script 7f03029a786824c8e375afc0932354389868fd81a83f33d8d59a3bce2ce359c3
+81cc72f7caba95ab2176eb9000a92def5e137d3f744d6decfb7608085494d240  README.md
+58f202c4094c9d30853a05653b27f12d26dab0184782d7f7957819a5196132dc  fluid.yaml
+0e6ffe9bf8fa4f4a8cd98c25b4210db597e24833320d0c5ed90bdd2b55377495  precice-config.xml
+1a0dc220f71a7fe1f0bc4c35868249ff5c7bff1a0b55b8cec8c38600f2e9eaa8  solid.yaml
+DRYONLY=true: stopped before the launch (/scratch/leahk/eduardo.donestevez/l5_twoway/t126/dry-ring_n30-login-ring_n30-b)
+exit 0

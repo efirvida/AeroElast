@@ -1,0 +1,12 @@
+--- ref/fluid.yaml
++++ case/fluid.yaml
+@@ -16 +16 @@
+-      chord_divisions: 20         # gmsh chord-scaled, span AR 1 (L7: N20 converged for flap/edge/W, N30 = mesh band)
++      chord_divisions: 30         # gmsh chord-scaled, span AR 1 (L7: N20 converged for flap/edge/W, N30 = mesh band)
+@@ -45,0 +46 @@
++  twist_estimator: flat_cut       # T126 (L275): opt-in, the section rotation on the flat cut of the skin at the strip centre
+--- ref/solid.yaml
++++ case/solid.yaml
+@@ -10 +10 @@
+-      chord_divisions: 20
++      chord_divisions: 30

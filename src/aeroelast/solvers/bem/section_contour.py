@@ -49,6 +49,7 @@ __all__ = [
     "cell_adjacency",
     "merge_span_stations",
     "rings_in_band",
+    "flat_cut_rotation_operator",
 ]
 
 
@@ -784,3 +785,70 @@ def ring_section_rotation(
     a12 = float(np.linalg.lstsq(design, (d @ u_axis) * root_w, rcond=None)[0][1])
     a21 = float(np.linalg.lstsq(design, (d @ v_axis) * root_w, rcond=None)[0][0])
     return 0.5 * (a21 - a12)
+
+
+def flat_cut_rotation_operator(
+    coords: np.ndarray, corners: np.ndarray, span_dir: np.ndarray, height: float
+) -> tuple[np.ndarray, np.ndarray] | None:
+    r"""Section rotation about ``span_dir`` read on the flat cut ``X . span = height``, as a linear functional of the nodal displacement.
+
+    Returns ``(nodes (m,), gains (m, 3))`` with ``rotation [rad] = sum(gains * U[nodes])``, or ``None`` when the cut cannot define a
+    2-D section (no element is cut, the cut contour is shorter than the mean edge of the elements it cuts -- a plane that only grazes
+    the mesh --, or the cut points are collinear).  ``corners`` are the ``(E, 4)`` positional corner indices of the
+    elements to cut (the skin), ``-1`` in the fourth column of a triangle.
+
+    **Definition** (L5 two-way T123 ``cut_operator``, the read whose mesh convergence T125 measured; ``odd/tasks/l5-two-way.md`` L273 /
+    L274).  An element is cut when exactly two of its edges cross the plane; a node exactly on the plane counts as above it, so a
+    planar node ring at ``height`` is read once, through the elements below it.  The crossing point of an edge ``a -> b`` is
+    ``X_a + t (X_b - X_a)`` and carries the displacement ``(1 - t) U_a + t U_b`` (the linear interpolation of the element edge).  The two
+    points of a cut element span one wall segment and each takes half its length as least-squares weight, so the fit is a wall-length
+    integral over the cut contour.  The rotation is the antisymmetric part ``(a21 - a12) / 2`` of the weighted affine fit
+    ``u = A x + t`` of the in-plane displacement in the frame of :func:`section_plane_axes`: the estimator of
+    :func:`ring_section_rotation`, on a different support.  On a planar node ring the two are the same number.
+
+    **Why a cut.**  The support is a plane perpendicular to the span, so the bending terms that alias into a tilted or helical node
+    ring (:func:`ring_section_rotation`, "Tilt and bending") vanish identically: any rigid motion reads ``theta . span`` exactly with no
+    centroid-line table.  And the support does not depend on which nodes a mesh ring holds, which is what the nearest-ring read does
+    (the ring read's mesh spread at 0.8 R is a read error of that kind, L274).
+    """
+    points = _as_points(coords)
+    corners = np.asarray(corners, dtype=np.intp).reshape(-1, 4)
+    if corners.shape[0] == 0:
+        return None
+    span = np.asarray(span_dir, dtype=float).reshape(3)
+    span = span / float(np.linalg.norm(span))
+    u_axis, v_axis = section_plane_axes(span)
+    cycle = np.where(corners < 0, corners[:, :1], corners)  # a triangle repeats its first corner: the extra edges never cross
+    distance = (points @ span)[cycle] - float(height)
+    below = distance < 0.0
+    crossed = below != np.roll(below, -1, axis=1)
+    cut = np.flatnonzero(crossed.sum(axis=1) == 2)
+    if cut.size < 2:
+        return None
+    edge = np.array([np.flatnonzero(row) for row in crossed[cut]])  # (m, 2) edge numbers of each cut element
+    row = cut[:, None]
+    a, b = cycle[row, edge], cycle[row, (edge + 1) % 4]
+    da, db = distance[row, edge], distance[row, (edge + 1) % 4]
+    t = da / (da - db)
+    crossing = points[a] + t[..., None] * (points[b] - points[a])
+    weight = np.repeat(0.5 * np.linalg.norm(crossing[:, 1] - crossing[:, 0], axis=1), 2)
+    # A plane that only grazes the mesh (the lowest node of a root ring that is not flat) cuts a few elements by round-off: a contour
+    # shorter than one element edge is not a section (T126: N20 strip 0, 2 elements, gains 1e5 times those of the next strip).
+    ring = points[cycle[cut]]
+    mean_edge = float(np.linalg.norm(np.roll(ring, -1, axis=1) - ring, axis=2).sum() / np.count_nonzero(np.roll(cycle[cut], -1, axis=1) != cycle[cut]))
+    if 2.0 * weight.sum() < mean_edge:
+        return None
+    a, b, t, crossing = a.ravel(), b.ravel(), t.ravel(), crossing.reshape(-1, 3)
+    x, y = crossing @ u_axis, crossing @ v_axis
+    x, y = x - (weight @ x) / weight.sum(), y - (weight @ y) / weight.sum()
+    design = np.column_stack([x, y, np.ones(len(x))])
+    normal = design.T @ (weight[:, None] * design)
+    scale = np.sqrt(np.diag(normal))
+    if scale.min() <= 0.0 or np.linalg.matrix_rank(normal / np.outer(scale, scale)) < 3:
+        return None
+    fit = np.linalg.solve(normal, design.T * weight)  # (3, m): the affine coefficients per unit point displacement
+    point_gain = 0.5 * (fit[0][:, None] * v_axis - fit[1][:, None] * u_axis)  # (a21 - a12) / 2
+    nodes, inverse = np.unique(np.concatenate([a, b]), return_inverse=True)
+    gains = np.zeros((len(nodes), 3))
+    np.add.at(gains, inverse, np.concatenate([(1.0 - t)[:, None] * point_gain, t[:, None] * point_gain]))
+    return nodes, gains

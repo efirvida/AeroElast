@@ -1,0 +1,5 @@
+SAMECUT t125_n20 N20_S20 max |participant - T123 cut_operator at the participant's own height| over 53 strips: 2.45e-13 deg; centre offset min -0.016423 max -0.016423 m
+SAMECUT cut_n20 N20_S20 max |participant - T123 cut_operator at the participant's own height| over 53 strips: 1.61e-13 deg; centre offset min -0.016423 max -0.016423 m
+SAMECUT cut_n30 N30_S30 max |participant - T123 cut_operator at the participant's own height| over 52 strips: 5.65e-13 deg; centre offset min -0.016433 max -0.016433 m
+STRIP 0 N20 centre -0.006751792793545874 min skin span np.float64(-0.006751792793545904) nodes 4 cut elements 2 cut wall length m 0.0 max |gain| 1/m 5.727e+02
+STRIP 1 N20 centre 2.3810033092472698 min skin span np.float64(-0.006751792793545904) nodes 128 cut elements 70 cut wall length m 16.071728 max |gain| 1/m 5.853e-03

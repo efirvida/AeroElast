@@ -1,0 +1,30 @@
+GAIN t125_n20 gain x contour: median 0.417, max 0.643 (strip 38); sum|gain| x contour: median 12.02, max 14.76 (strip 37)
+GAIN   strip 1 centre 2.381 m max gain 5.853e-03 contour 16.072 m, 70 elements, gain x contour 0.094, sum|gain| x contour 6.28
+GAIN   strip 26 centre 62.075 m max gain 5.720e-02 contour 8.472 m, 50 elements, gain x contour 0.485, sum|gain| x contour 11.90
+GAIN   strip 46 centre 109.830 m max gain 1.248e-01 contour 4.267 m, 52 elements, gain x contour 0.533, sum|gain| x contour 14.14
+GAIN   strip 47 centre 112.218 m max gain 1.494e-01 contour 4.028 m, 52 elements, gain x contour 0.602, sum|gain| x contour 14.09
+GAIN   strip 48 centre 114.605 m max gain 1.639e-01 contour 3.784 m, 51 elements, gain x contour 0.620, sum|gain| x contour 14.03
+GAIN   strip 49 centre 115.238 m max gain 1.300e-01 contour 3.704 m, 48 elements, gain x contour 0.481, sum|gain| x contour 14.03
+GAIN   strip 50 centre 115.823 m max gain 1.605e-01 contour 3.559 m, 43 elements, gain x contour 0.571, sum|gain| x contour 14.04
+GAIN   strip 51 centre 116.408 m max gain 1.393e-01 contour 3.082 m, 55 elements, gain x contour 0.429, sum|gain| x contour 14.04
+GAIN   strip 52 centre 116.993 m max gain 4.277e-01 contour 1.109 m, 45 elements, gain x contour 0.474, sum|gain| x contour 14.16
+GAIN cut_n20 gain x contour: median 0.417, max 0.643 (strip 38); sum|gain| x contour: median 12.02, max 14.76 (strip 37)
+GAIN   strip 1 centre 2.381 m max gain 5.853e-03 contour 16.072 m, 70 elements, gain x contour 0.094, sum|gain| x contour 6.28
+GAIN   strip 26 centre 62.075 m max gain 5.720e-02 contour 8.472 m, 50 elements, gain x contour 0.485, sum|gain| x contour 11.90
+GAIN   strip 46 centre 109.830 m max gain 1.248e-01 contour 4.267 m, 52 elements, gain x contour 0.533, sum|gain| x contour 14.14
+GAIN   strip 47 centre 112.218 m max gain 1.494e-01 contour 4.028 m, 52 elements, gain x contour 0.602, sum|gain| x contour 14.09
+GAIN   strip 48 centre 114.605 m max gain 1.639e-01 contour 3.784 m, 51 elements, gain x contour 0.620, sum|gain| x contour 14.03
+GAIN   strip 49 centre 115.238 m max gain 1.300e-01 contour 3.704 m, 48 elements, gain x contour 0.481, sum|gain| x contour 14.03
+GAIN   strip 50 centre 115.823 m max gain 1.605e-01 contour 3.559 m, 43 elements, gain x contour 0.571, sum|gain| x contour 14.04
+GAIN   strip 51 centre 116.408 m max gain 1.393e-01 contour 3.082 m, 55 elements, gain x contour 0.429, sum|gain| x contour 14.04
+GAIN   strip 52 centre 116.993 m max gain 4.277e-01 contour 1.109 m, 45 elements, gain x contour 0.474, sum|gain| x contour 14.16
+GAIN cut_n30 gain x contour: median 0.285, max 0.456 (strip 48); sum|gain| x contour: median 12.03, max 14.77 (strip 37)
+GAIN   strip 1 centre 2.381 m max gain 3.944e-03 contour 16.075 m, 102 elements, gain x contour 0.063, sum|gain| x contour 6.28
+GAIN   strip 26 centre 62.075 m max gain 3.035e-02 contour 8.478 m, 80 elements, gain x contour 0.257, sum|gain| x contour 11.91
+GAIN   strip 46 centre 109.830 m max gain 7.852e-02 contour 4.269 m, 68 elements, gain x contour 0.335, sum|gain| x contour 14.14
+GAIN   strip 47 centre 112.218 m max gain 9.608e-02 contour 4.030 m, 66 elements, gain x contour 0.387, sum|gain| x contour 14.09
+GAIN   strip 48 centre 114.605 m max gain 1.205e-01 contour 3.787 m, 62 elements, gain x contour 0.456, sum|gain| x contour 14.04
+GAIN   strip 49 centre 115.238 m max gain 8.405e-02 contour 3.706 m, 64 elements, gain x contour 0.311, sum|gain| x contour 14.04
+GAIN   strip 50 centre 115.823 m max gain 1.044e-01 contour 3.560 m, 65 elements, gain x contour 0.372, sum|gain| x contour 14.04
+GAIN   strip 51 centre 116.408 m max gain 1.062e-01 contour 3.083 m, 70 elements, gain x contour 0.327, sum|gain| x contour 14.04
+GAIN   strip 52 centre 116.993 m max gain 3.185e-01 contour 1.110 m, 71 elements, gain x contour 0.353, sum|gain| x contour 14.20

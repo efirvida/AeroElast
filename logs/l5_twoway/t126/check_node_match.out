@@ -1,0 +1,3 @@
+NODE run X, one snapshot against the four-snapshot mean: max 1.4210854715202004e-14 dtype float64
+NODE fields skin nodes 33091 max 0.001093564015178503 over 1e-5 m: 149 median 0.0 span range of the far ones (np.float64(88.75844883554257), np.float64(95.51477289231471)) one to one True
+NODE control/fields skin nodes 33091 max 1.4212589332811784e-14 over 1e-5 m: 0 median 0.0 span range of the far ones None one to one True

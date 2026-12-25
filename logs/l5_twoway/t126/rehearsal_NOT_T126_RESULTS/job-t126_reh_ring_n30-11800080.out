@@ -1,0 +1,50 @@
+slurmstepd: error: Unable to create TMPDIR [/tmp/gpliS7p0/ga90XUFS]: No such file or directory
+slurmstepd: error: Setting TMPDIR to /tmp
+--------------------------------------------------------------------------
+WARNING: There is at least non-excluded one OpenFabrics device found,
+but there are no active ports detected (or Open MPI was unable to use
+them).  This is most certainly not what you wanted.  Check your
+cables, subnet manager configuration, etc.  The openib BTL will be
+ignored for this job.
+
+  Local host: sdumont6270
+--------------------------------------------------------------------------
+IMPORT PROOF /scratch/leahk/eduardo.donestevez/tmp/l5_t126/snap_worktree_rev1/src/aeroelast/__init__.py /scratch/leahk/eduardo.donestevez/tmp/l5_t126/snap_worktree_rev1/src/aeroelast/solvers/bem/fsi_participant.py /scratch/leahk/eduardo.donestevez/tmp/l5_t126/snap_worktree_rev1/src/aeroelast/solvers/bem/section_contour.py
+WARNING:aeroelast.solvers.bem.fsi_participant:BEM twist estimator flat_cut: no skin element is cut at the centre of strips [0]; they read the ring (production) estimator
+{
+ "gates": {
+  "nodes": {
+   "pass": false,
+   "max_distance_m": 0.0010939358755281021,
+   "tolerance_m": 1e-05,
+   "n": 70681
+  },
+  "rigid twin": {
+   "pass": true,
+   "max_difference": 0.0
+  },
+  "G-B0a": {
+   "station_deg": 0.001078590283541736,
+   "strips_deg": 0.0011525823394187285,
+   "limits_deg": [
+    0.005,
+    0.02
+   ],
+   "pass": true
+  }
+ },
+ "pass": false,
+ "flat_cut_fallback_strips": [
+  0
+ ],
+ "ring": {
+  "W1": -0.39574979220184586,
+  "W2": -2.0698139576060957,
+  "W3": -4.308705842581366
+ },
+ "flat_cut": {
+  "W1": -0.3952127961895557,
+  "W2": -2.1123481661732244,
+  "W3": -4.322050362310013
+ }
+}

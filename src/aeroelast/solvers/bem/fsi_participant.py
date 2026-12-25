@@ -166,12 +166,16 @@ rule), of ``twist_estimator`` and of ``deformed_precurve``; the angle is the axi
 two applied angles (``load_cone[deg]``, ``moment_axis_cone[deg]``); the projector refuses the key when the BEM result has no ``Mp``.  Default false leaves every
 result and every output file of the participant bit-identical.
 
-**Section-rotation estimator** (``bem.twist_estimator``, ``ring`` (default) | ``box_skin``, opt-in; T61 / S5 S11 of
+**Section-rotation estimator** (``bem.twist_estimator``, ``ring`` (default) | ``box_skin`` | ``flat_cut``, opt-in; T61 / S5 S11 of
 ``odd/tasks/l5-two-way.md``).  ``ring`` is the estimator described below, untouched.  ``box_skin`` reads the same affine fit on the skin
 nodes of the strip's ring that lie between the outer shear-web junctions (both caps, without the nose and the trailing-edge panel; the
 T53 ``skin_between_arc`` read): :meth:`BEMFSIParticipant._init_twist_estimator` fixes the nodes and the rule for strips without a junction
 window once, on the reference geometry.  It is NOT the T53 ``box`` read: the web interiors are not coupling nodes, so their displacement
 never reaches the participant.  Default ``ring`` is bit-identical to the participant before the key.
+``flat_cut`` (opt-in; T126) reads the rotation on the flat cut of the skin at the strip centre, a plane perpendicular to the span
+(:func:`section_contour.flat_cut_rotation_operator`, :meth:`BEMFSIParticipant._init_flat_cut`): the read whose static mesh convergence
+T125 measured (0.05 deg out to z 93.5 m with the production load; none at 0.95 R; L273 / L274), where the nearest-ring read carries a
+read error of 0.10 - 0.13 deg at 0.8 R.  A strip with no cut reads the ring and is listed (``flat_cut_fallback_strips``).
 
 Elastic twist extraction
 ------------------------
@@ -307,6 +311,7 @@ from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import connected_components
 
 from aeroelast.core.mesh.cone import cone_directions, structure_precone
+from aeroelast.core.mesh.entities import ElementType
 from aeroelast.core.mesh.model import MeshModel
 from aeroelast.models.blade.aerodynamics import (
     AeroStation,
@@ -319,10 +324,12 @@ from aeroelast.solvers.bem.force_projection import (
     ForceProjector,
     ccblade_prebend_cone,
     ccblade_strip_lengths,
+    coupling_elements,
     mesh_corner_edges,
 )
 from aeroelast.solvers.bem.section_contour import (
     box_window_mask,
+    flat_cut_rotation_operator,
     ring_chord_fractions,
     ring_edge_positions,
     ring_section_rotation,
@@ -340,10 +347,12 @@ logger = logging.getLogger(__name__)
 SECTION_WEIGHTS_SKIN_ARC = "skin_arc"
 SECTION_WEIGHTS_EQUAL_NO_SKIN_EDGES = "equal_nodal_no_skin_edges"
 
-#: ``bem.twist_estimator`` values (T61): the production ring read and the box read without the webs (T53 ``skin_between_arc``).
+#: ``bem.twist_estimator`` values: the production ring read, the box read without the webs (T61; T53 ``skin_between_arc``) and the
+#: flat cut of the skin at the strip centre (T126; the read of T125's mesh-convergence evidence).
 TWIST_ESTIMATOR_RING = "ring"
 TWIST_ESTIMATOR_BOX_SKIN = "box_skin"
-TWIST_ESTIMATORS = (TWIST_ESTIMATOR_RING, TWIST_ESTIMATOR_BOX_SKIN)
+TWIST_ESTIMATOR_FLAT_CUT = "flat_cut"
+TWIST_ESTIMATORS = (TWIST_ESTIMATOR_RING, TWIST_ESTIMATOR_BOX_SKIN, TWIST_ESTIMATOR_FLAT_CUT)
 #: A strip ring with no junction window of its own borrows the window of the nearest ring that has one within this span distance [m]
 #: (the web chord positions vary slowly along the span; the ``WINDOW_BORROW_M`` of ``tools/l5tw_t33_twist_diag.py``).
 BOX_SKIN_WINDOW_BORROW_M = 1.0
@@ -370,6 +379,26 @@ def skin_wall_edges(mesh: MeshModel) -> np.ndarray:
         return edges
     n = len(mesh.nodes)
     return edges[~np.isin(edges[:, 0] * n + edges[:, 1], web[:, 0] * n + web[:, 1])]
+
+
+def skin_corner_rows(mesh: MeshModel) -> np.ndarray:
+    """``(E, 4)`` positional corner indices of the skin elements, ``-1`` in the fourth column of a triangle.
+
+    The elements :func:`skin_wall_edges` takes its walls from: :func:`force_projection.coupling_elements` (no tip cap) minus the
+    members of the shear-web sets (:func:`_web_elements`); the corner cycle only, other element types contribute nothing.  The
+    support of ``bem.twist_estimator: flat_cut`` (T126).
+    """
+    web_ids = {element.id for element in _web_elements(mesh)}
+    index = mesh.node_id_to_index
+    rows: list[list[int]] = []
+    for element in coupling_elements(mesh):
+        if element.id in web_ids:
+            continue
+        if element.element_type in (ElementType.triangle, ElementType.triangle6):
+            rows.append([*(index[node_id] for node_id in element.node_ids[:3]), -1])
+        elif element.element_type in (ElementType.quad, ElementType.quad8, ElementType.quad9):
+            rows.append([index[node_id] for node_id in element.node_ids[:4]])
+    return np.asarray(rows, dtype=np.intp).reshape(-1, 4)
 
 
 @dataclass
@@ -479,15 +508,15 @@ def _check_theta_source(omega_mesh: str | None, omega_initial: float) -> None:
 def twist_estimator_mode(bem_config: dict) -> str:
     """``bem.twist_estimator`` (default ``ring``): which section-rotation estimator feeds the BEM twist.
 
-    ``ValueError`` for any other value, and for ``box_skin`` without ``deformed_twist`` (the BEM would be given the reference twist, so
-    the key would be a silent no-op).
+    ``ValueError`` for any other value, and for ``box_skin`` or ``flat_cut`` without ``deformed_twist`` (the BEM would be given the
+    reference twist, so the key would be a silent no-op).
     """
     mode = bem_config.get("twist_estimator", TWIST_ESTIMATOR_RING)
     if mode not in TWIST_ESTIMATORS:
         raise ValueError(f"bem.twist_estimator must be one of {TWIST_ESTIMATORS}, got {mode!r}")
-    if mode == TWIST_ESTIMATOR_BOX_SKIN and not bool(bem_config.get("deformed_twist", True)):
+    if mode != TWIST_ESTIMATOR_RING and not bool(bem_config.get("deformed_twist", True)):
         raise ValueError(
-            "bem.twist_estimator: box_skin needs bem.deformed_twist: true -- with deformed_twist false the BEM is given the "
+            f"bem.twist_estimator: {mode} needs bem.deformed_twist: true -- with deformed_twist false the BEM is given the "
             "reference twist and the estimator would not act"
         )
     return mode
@@ -623,6 +652,11 @@ class BEMFSIParticipant:
     box_skin_fallback_strips: tuple[int, ...] = ()
     #: Strips of the last twist read whose box read was ``None`` (rank-deficient) and fell back to the ring.
     last_box_skin_runtime_fallbacks: int = 0
+    #: ``bem.twist_estimator: flat_cut`` (T126): per strip ``(nodes, gains)`` of :func:`section_contour.flat_cut_rotation_operator` at
+    #: the strip centre, ``None`` = that strip reads the ring.  The whole attribute is ``None`` for the other estimators.
+    _strip_cut_operators: list[tuple[np.ndarray, np.ndarray] | None] | None = None
+    #: Strips that read the ring although ``flat_cut`` is on: no skin element is cut at the strip centre (fixed at construction).
+    flat_cut_fallback_strips: tuple[int, ...] = ()
     #: ``output.write_vtu``: per-window ``fields.vtu`` / ``bem_sections.vtu`` / ``results.pvd`` (L30: a 6000-window run is
     #: ~21 GB).  Class-level so that a participant built without ``__init__`` keeps the historical "write".
     _write_vtu: bool = True
@@ -1676,9 +1710,15 @@ class BEMFSIParticipant:
 
         ``ring`` (default): exactly :meth:`_section_rotation` on the strip's read ring, as before the key.  ``box_skin``: the same
         estimator on the strip's box nodes (:meth:`_init_twist_estimator`); a strip without box nodes, or whose box cannot define a
-        section (``None``), reads the ring and the second case is counted in ``last_box_skin_runtime_fallbacks``.
+        section (``None``), reads the ring and the second case is counted in ``last_box_skin_runtime_fallbacks``.  ``flat_cut``: the
+        linear functional fixed by :meth:`_init_flat_cut` (the cut of the skin at the strip centre); a strip without a cut reads the
+        ring (``flat_cut_fallback_strips``).  The cut is perpendicular to the span, so it takes no bending ``table``.
         """
         ring = self._strip_ring_indices[k]
+        cut = None if self._strip_cut_operators is None else self._strip_cut_operators[k]
+        if cut is not None:
+            nodes, gains = cut
+            return float(np.sum(gains * displacements[nodes]))
         box = None if self._strip_box_indices is None else self._strip_box_indices[k]
         if box is None:
             return self._section_rotation(displacements, ring, table)
@@ -1711,7 +1751,12 @@ class BEMFSIParticipant:
         """
         self._strip_box_indices = None
         self.box_skin_fallback_strips = ()
-        if twist_estimator_mode(self._bem_cfg) != TWIST_ESTIMATOR_BOX_SKIN:
+        self._strip_cut_operators = None
+        self.flat_cut_fallback_strips = ()
+        mode = twist_estimator_mode(self._bem_cfg)
+        if mode == TWIST_ESTIMATOR_FLAT_CUT:
+            self._init_flat_cut()
+        if mode != TWIST_ESTIMATOR_BOX_SKIN:
             return
         full = self._viz_mesh
         web_elements = _web_elements(full)
@@ -1777,6 +1822,48 @@ class BEMFSIParticipant:
                 "the ring (production) estimator",
                 list(self.box_skin_fallback_strips),
                 BOX_SKIN_WINDOW_BORROW_M,
+            )
+
+    def _init_flat_cut(self) -> None:
+        r"""Fix the flat-cut read of every strip for ``bem.twist_estimator: flat_cut`` (T126), once, on the reference geometry.
+
+        Strip ``k`` reads :func:`section_contour.flat_cut_rotation_operator` of the skin elements of the coupling mesh
+        (:func:`skin_corner_rows`: no shear web, no tip cap) on the plane ``X . span = _strip_centres[k]``, the strip centre of the
+        projector (the station the loads are applied at and the read ring is sought at).  The read is a linear functional of the nodal
+        displacements, so a twist read is one dot product per strip.
+
+        **Height against T125.**  The projector's span datum is the LOWEST coupling node, and the root ring of the gmsh blade is not
+        flat along the span, so every strip centre sits 16.4 mm below the height T125 cut at (``ref_r - hub + mean offset``; measured
+        on N20 and N30, the same on every strip).  At equal height the two reads agree to 6e-13 deg; the 16.4 mm move the read by at
+        most 0.010 deg on T125's field (0.005 deg at 0.8 R, 0.0004 deg at 0.6 R) against a mesh uncertainty of 0.04 deg at 0.8 R
+        (``logs/l5_twoway/t126/check_t125_equality.json``; ``odd/tasks/l5-two-way.md`` L274, L276).
+
+        **Fallback rule.**  A strip whose centre no skin element crosses (or only grazes, or whose cut is collinear) has no section there: it reads
+        the ring (production) estimator, is listed in ``flat_cut_fallback_strips`` and a WARNING names it.
+
+        ``ValueError`` when the coupling mesh has no skin element (a nodes-only mesh: nothing to cut, the key would be a silent no-op).
+        """
+        corners = skin_corner_rows(self._mesh)
+        if corners.shape[0] == 0:
+            raise ValueError(
+                "bem.twist_estimator: flat_cut needs the shell connectivity of the coupling mesh: it has no skin element to cut"
+            )
+        operators = [
+            flat_cut_rotation_operator(self._ref_coords, corners, self._span_dir, float(centre)) if np.isfinite(centre) else None
+            for centre in self._strip_centres
+        ]
+        self._strip_cut_operators = operators
+        self.flat_cut_fallback_strips = tuple(k for k, op in enumerate(operators) if op is None)
+        logger.info(
+            "BEM twist estimator flat_cut: %d of %d strips read the flat cut at their centre",
+            len(operators) - len(self.flat_cut_fallback_strips),
+            len(operators),
+        )
+        if self.flat_cut_fallback_strips:
+            logger.warning(
+                "BEM twist estimator flat_cut: no skin element is cut at the centre of strips %s; they read the ring (production) "
+                "estimator",
+                list(self.flat_cut_fallback_strips),
             )
 
     # -----------------------------------------------------------------------

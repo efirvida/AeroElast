@@ -1,0 +1,203 @@
+== a rc 0
+[    2s] aeroelast /scratch/leahk/eduardo.donestevez/fem-shell/src/aeroelast/__init__.py
+[   10s] (a) N15_S30: 39 strips [9, 47], max |library - T123| 1.03e-13 deg, stored profile 0.0, library None where T123 cuts: [], PASS
+[   13s] (a) N20_S15: 39 strips [9, 47], max |library - T123| 2.98e-14 deg, stored profile 0.0, library None where T123 cuts: [], PASS
+[   18s] (a) N20_S20: 39 strips [9, 47], max |library - T123| 4.73e-14 deg, stored profile 0.0, library None where T123 cuts: [], PASS
+[   25s] (a) N20_S25: 39 strips [9, 47], max |library - T123| 5.33e-14 deg, stored profile 0.0, library None where T123 cuts: [], PASS
+[   34s] (a) N20_S30: 39 strips [9, 47], max |library - T123| 3.69e-14 deg, stored profile 0.0, library None where T123 cuts: [], PASS
+[   48s] (a) N30_S30: 39 strips [9, 47], max |library - T123| 7.46e-14 deg, stored profile 0.0, library None where T123 cuts: [], PASS
+[   65s] (a) N40_S30: 39 strips [9, 47], max |library - T123| 4.00e-14 deg, stored profile 0.0, library None where T123 cuts: [], PASS
+[   65s] PART a: PASS
+== t125_n20 rc 0
+[    2s] aeroelast /scratch/leahk/eduardo.donestevez/fem-shell/src/aeroelast/__init__.py
+[  311s] (b) t125_n20 (N20_S20): params {'yaml_file': '../../../tests/IEA15MW/reference/upstream/IEA-15-240-RWT.yaml', 'skin_reference': 'mid', 'chord_divisions': 20, 'span_aspect': 1.0, 'h_range': [0.05, 0.25]}
+[  311s]     max |centre - (ref_r - HUB + off)| 1.64e-02 m FAIL; mesh span [-0.006751792793545915, 117.01490438447796]; fallback [{'strip': 0, 'centre_m': -0.006751792793545874, 'z_m': 0.0, 'ring_nodes': 64, 'why': 'no usable cut inside the span'}]
+[  311s]     participant flat cut vs T125 max 1.02e-02 deg over 39 strips; ring vs T125 ring 2.94e-13 deg; log {'ring': [], 'flat_cut': ['INFO: BEM twist estimator flat_cut: 52 of 53 strips read the flat cut at their centre', 'WARNING: BEM twist estimator flat_cut: no skin element is cut at the centre of strips [0]; they read the ring (production) estimator']}
+[  311s]     gains: 52 strips, median 5.456e-02 1/m, largest / median 7.84; three largest strip 52 centre 116.993 m 4.277e-01 (7.84); strip 48 centre 114.605 m 1.639e-01 (3.00); strip 50 centre 115.823 m 1.605e-01 (2.94)
+[  311s]     same height as the participant: vs T123 cut_operator max 1.61e-13 deg
+[  311s]     0.6 R: flat_cut_participant -0.3787, flat_cut_T125 -0.3790, ring -0.3790
+[  311s]     0.8 R: flat_cut_participant -1.9435, flat_cut_T125 -1.9481, ring -1.9957
+[  311s]     0.95 R: flat_cut_participant -4.2062, flat_cut_T125 -4.2025, ring -4.1932
+[  311s]     strip  0 r    3.970 centre   -0.007 d -1.6e-02 cut -0.00001 T125 +nan ring -0.00001
+[  311s]     strip  1 r    6.358 centre    2.381 d -1.6e-02 cut +0.00068 T125 +nan ring +0.00011
+[  311s]     strip  2 r    8.746 centre    4.769 d -1.6e-02 cut +0.00209 T125 +nan ring +0.00161
+[  311s]     strip  3 r   11.133 centre    7.157 d -1.6e-02 cut +0.00430 T125 +nan ring +0.00415
+[  311s]     strip  4 r   13.521 centre    9.544 d -1.6e-02 cut +0.00547 T125 +nan ring +0.00883
+[  311s]     strip  5 r   15.909 centre   11.932 d -1.6e-02 cut +0.00943 T125 +nan ring +0.00942
+[  311s]     strip  6 r   18.297 centre   14.320 d -1.6e-02 cut +0.01424 T125 +nan ring +0.01415
+[  311s]     strip  7 r   20.684 centre   16.708 d -1.6e-02 cut +0.00506 T125 +nan ring +0.00490
+[  311s]     strip  8 r   23.072 centre   19.095 d -1.6e-02 cut -0.01223 T125 +nan ring -0.01303
+[  311s]     strip  9 r   25.460 centre   21.483 d -1.6e-02 cut -0.03672 T125 -0.03677 ring -0.03683
+[  311s]     strip 10 r   27.848 centre   23.871 d -1.6e-02 cut -0.06097 T125 -0.06113 ring -0.06118
+[  311s]     strip 11 r   30.235 centre   26.259 d -1.6e-02 cut -0.08122 T125 -0.08134 ring -0.07899
+[  311s]     strip 12 r   32.623 centre   28.646 d -1.6e-02 cut -0.09965 T125 -0.09980 ring -0.09953
+[  311s]     strip 13 r   35.011 centre   31.034 d -1.6e-02 cut -0.12809 T125 -0.12823 ring -0.12837
+[  311s]     strip 14 r   37.399 centre   33.422 d -1.6e-02 cut -0.13928 T125 -0.13924 ring -0.13924
+[  311s]     strip 15 r   39.786 centre   35.810 d -1.6e-02 cut -0.11915 T125 -0.11911 ring -0.11938
+[  311s]     strip 16 r   42.174 centre   38.197 d -1.6e-02 cut -0.09587 T125 -0.09581 ring -0.09404
+[  311s]     strip 17 r   44.562 centre   40.585 d -1.6e-02 cut -0.09150 T125 -0.09154 ring -0.09248
+[  311s]     strip 18 r   46.950 centre   42.973 d -1.6e-02 cut -0.10672 T125 -0.10687 ring -0.10996
+[  311s]     strip 19 r   49.337 centre   45.361 d -1.6e-02 cut -0.12635 T125 -0.12649 ring -0.12671
+[  311s]     strip 20 r   51.725 centre   47.748 d -1.6e-02 cut -0.13732 T125 -0.13746 ring -0.13752
+[  311s]     strip 21 r   54.113 centre   50.136 d -1.6e-02 cut -0.14047 T125 -0.14048 ring -0.14049
+[  311s]     strip 22 r   56.501 centre   52.524 d -1.6e-02 cut -0.15275 T125 -0.15284 ring -0.15291
+[  311s]     strip 23 r   58.888 centre   54.912 d -1.6e-02 cut -0.18573 T125 -0.18595 ring -0.18644
+[  311s]     strip 24 r   61.276 centre   57.299 d -1.6e-02 cut -0.22697 T125 -0.22722 ring -0.22746
+[  311s]     strip 25 r   63.664 centre   59.687 d -1.6e-02 cut -0.25954 T125 -0.25965 ring -0.25994
+[  311s]     strip 26 r   66.052 centre   62.075 d -1.6e-02 cut -0.28057 T125 -0.28062 ring -0.28074
+[  311s]     strip 27 r   68.439 centre   64.463 d -1.6e-02 cut -0.30260 T125 -0.30270 ring -0.30286
+[  311s]     strip 28 r   70.827 centre   66.850 d -1.6e-02 cut -0.33946 T125 -0.33970 ring -0.33971
+[  311s]     strip 29 r   73.215 centre   69.238 d -1.6e-02 cut -0.39283 T125 -0.39321 ring -0.39322
+[  311s]     strip 30 r   75.603 centre   71.626 d -1.6e-02 cut -0.46099 T125 -0.46166 ring -0.46113
+[  311s]     strip 31 r   77.990 centre   74.014 d -1.6e-02 cut -0.54343 T125 -0.54402 ring -0.54470
+[  311s]     strip 32 r   80.378 centre   76.401 d -1.6e-02 cut -0.64670 T125 -0.64752 ring -0.64746
+[  311s]     strip 33 r   82.766 centre   78.789 d -1.6e-02 cut -0.77002 T125 -0.77081 ring -0.77017
+[  311s]     strip 34 r   85.154 centre   81.177 d -1.6e-02 cut -0.91260 T125 -0.91373 ring -0.91451
+[  311s]     strip 35 r   87.541 centre   83.565 d -1.6e-02 cut -1.06553 T125 -1.06666 ring -1.06648
+[  311s]     strip 36 r   89.929 centre   85.952 d -1.6e-02 cut -1.24339 T125 -1.24485 ring -1.24603
+[  311s]     strip 37 r   92.317 centre   88.340 d -1.6e-02 cut -1.44847 T125 -1.44998 ring -1.45847
+[  311s]     strip 38 r   94.705 centre   90.728 d -1.6e-02 cut -1.67997 T125 -1.68266 ring -1.66985
+[  311s]     strip 39 r   97.092 centre   93.116 d -1.6e-02 cut -1.98373 T125 -1.98869 ring -2.04551
+[  311s]     strip 40 r   99.480 centre   95.503 d -1.6e-02 cut -2.50080 T125 -2.50661 ring -2.50295
+[  311s]     strip 41 r  101.868 centre   97.891 d -1.6e-02 cut -2.73382 T125 -2.73727 ring -2.73222
+[  311s]     strip 42 r  104.256 centre  100.279 d -1.6e-02 cut -3.17887 T125 -3.18161 ring -3.17471
+[  311s]     strip 43 r  106.643 centre  102.667 d -1.6e-02 cut -3.69430 T125 -3.69665 ring -3.68663
+[  311s]     strip 44 r  109.031 centre  105.054 d -1.6e-02 cut -3.82222 T125 -3.83050 ring -3.80975
+[  311s]     strip 45 r  111.419 centre  107.442 d -1.6e-02 cut -3.82925 T125 -3.82246 ring -3.81603
+[  311s]     strip 46 r  113.807 centre  109.830 d -1.6e-02 cut -3.93734 T125 -3.93932 ring -3.93226
+[  311s]     strip 47 r  116.194 centre  112.218 d -1.6e-02 cut -4.51315 T125 -4.50297 ring -4.49112
+[  311s]     strip 48 r  118.582 centre  114.605 d -1.6e-02 cut -3.85040 T125 +nan ring -3.17852
+[  311s]     strip 49 r  119.215 centre  115.238 d -1.6e-02 cut -3.47236 T125 +nan ring -3.55795
+[  311s]     strip 50 r  119.800 centre  115.823 d -1.6e-02 cut -3.29118 T125 +nan ring -3.32843
+[  311s]     strip 51 r  120.385 centre  116.408 d -1.6e-02 cut -3.45400 T125 +nan ring -3.47670
+[  311s]     strip 52 r  120.970 centre  116.993 d -1.6e-02 cut -3.89746 T125 +nan ring -3.89047
+[  311s] PART b: FAIL
+== cut_n20 rc 0
+[    2s] aeroelast /scratch/leahk/eduardo.donestevez/fem-shell/src/aeroelast/__init__.py
+[  220s] (b) cut_n20 (N20_S20): params {'yaml_file': '/scratch/leahk/eduardo.donestevez/fem-shell/tests/IEA15MW/reference/upstream/IEA-15-240-RWT.yaml', 'skin_reference': 'mid', 'chord_divisions': 20, 'web_min_thickness': 0.001, 'span_aspect': 1.0, 'h_range': [0.05, 0.25]}
+[  220s]     max |centre - (ref_r - HUB + off)| 1.64e-02 m FAIL; mesh span [-0.006751792793545915, 117.01490438447796]; fallback [{'strip': 0, 'centre_m': -0.006751792793545874, 'z_m': 0.0, 'ring_nodes': 64, 'why': 'no usable cut inside the span'}]
+[  220s]     participant flat cut vs T125 max 1.02e-02 deg over 39 strips; ring vs T125 ring 6.42e-13 deg; log {'flat_cut': ['INFO: BEM twist estimator flat_cut: 52 of 53 strips read the flat cut at their centre', 'WARNING: BEM twist estimator flat_cut: no skin element is cut at the centre of strips [0]; they read the ring (production) estimator']}
+[  220s]     gains: 52 strips, median 5.456e-02 1/m, largest / median 7.84; three largest strip 52 centre 116.993 m 4.277e-01 (7.84); strip 48 centre 114.605 m 1.639e-01 (3.00); strip 50 centre 115.823 m 1.605e-01 (2.94)
+[  220s]     same height as the participant: vs T123 cut_operator max 1.53e-13 deg
+[  220s]     0.6 R: flat_cut_participant -0.3787, flat_cut_T125 -0.3790, ring -0.3790
+[  220s]     0.8 R: flat_cut_participant -1.9435, flat_cut_T125 -1.9481, ring -1.9957
+[  220s]     0.95 R: flat_cut_participant -4.2062, flat_cut_T125 -4.2025, ring -4.1932
+[  220s]     strip  0 r    3.970 centre   -0.007 d -1.6e-02 cut -0.00001 T125 +nan ring -0.00001
+[  220s]     strip  1 r    6.358 centre    2.381 d -1.6e-02 cut +0.00068 T125 +nan ring +0.00011
+[  220s]     strip  2 r    8.746 centre    4.769 d -1.6e-02 cut +0.00209 T125 +nan ring +0.00161
+[  220s]     strip  3 r   11.133 centre    7.157 d -1.6e-02 cut +0.00430 T125 +nan ring +0.00415
+[  220s]     strip  4 r   13.521 centre    9.544 d -1.6e-02 cut +0.00547 T125 +nan ring +0.00883
+[  220s]     strip  5 r   15.909 centre   11.932 d -1.6e-02 cut +0.00943 T125 +nan ring +0.00942
+[  220s]     strip  6 r   18.297 centre   14.320 d -1.6e-02 cut +0.01424 T125 +nan ring +0.01415
+[  220s]     strip  7 r   20.684 centre   16.708 d -1.6e-02 cut +0.00506 T125 +nan ring +0.00490
+[  220s]     strip  8 r   23.072 centre   19.095 d -1.6e-02 cut -0.01223 T125 +nan ring -0.01303
+[  220s]     strip  9 r   25.460 centre   21.483 d -1.6e-02 cut -0.03672 T125 -0.03677 ring -0.03683
+[  220s]     strip 10 r   27.848 centre   23.871 d -1.6e-02 cut -0.06097 T125 -0.06113 ring -0.06118
+[  220s]     strip 11 r   30.235 centre   26.259 d -1.6e-02 cut -0.08122 T125 -0.08134 ring -0.07899
+[  220s]     strip 12 r   32.623 centre   28.646 d -1.6e-02 cut -0.09965 T125 -0.09980 ring -0.09953
+[  220s]     strip 13 r   35.011 centre   31.034 d -1.6e-02 cut -0.12809 T125 -0.12823 ring -0.12837
+[  220s]     strip 14 r   37.399 centre   33.422 d -1.6e-02 cut -0.13928 T125 -0.13924 ring -0.13924
+[  220s]     strip 15 r   39.786 centre   35.810 d -1.6e-02 cut -0.11915 T125 -0.11911 ring -0.11938
+[  220s]     strip 16 r   42.174 centre   38.197 d -1.6e-02 cut -0.09587 T125 -0.09581 ring -0.09404
+[  220s]     strip 17 r   44.562 centre   40.585 d -1.6e-02 cut -0.09150 T125 -0.09154 ring -0.09248
+[  220s]     strip 18 r   46.950 centre   42.973 d -1.6e-02 cut -0.10672 T125 -0.10687 ring -0.10996
+[  220s]     strip 19 r   49.337 centre   45.361 d -1.6e-02 cut -0.12635 T125 -0.12649 ring -0.12671
+[  220s]     strip 20 r   51.725 centre   47.748 d -1.6e-02 cut -0.13732 T125 -0.13746 ring -0.13752
+[  220s]     strip 21 r   54.113 centre   50.136 d -1.6e-02 cut -0.14047 T125 -0.14048 ring -0.14049
+[  220s]     strip 22 r   56.501 centre   52.524 d -1.6e-02 cut -0.15275 T125 -0.15284 ring -0.15291
+[  220s]     strip 23 r   58.888 centre   54.912 d -1.6e-02 cut -0.18573 T125 -0.18595 ring -0.18644
+[  220s]     strip 24 r   61.276 centre   57.299 d -1.6e-02 cut -0.22697 T125 -0.22722 ring -0.22746
+[  220s]     strip 25 r   63.664 centre   59.687 d -1.6e-02 cut -0.25954 T125 -0.25965 ring -0.25994
+[  220s]     strip 26 r   66.052 centre   62.075 d -1.6e-02 cut -0.28057 T125 -0.28062 ring -0.28074
+[  220s]     strip 27 r   68.439 centre   64.463 d -1.6e-02 cut -0.30260 T125 -0.30270 ring -0.30286
+[  220s]     strip 28 r   70.827 centre   66.850 d -1.6e-02 cut -0.33946 T125 -0.33970 ring -0.33971
+[  220s]     strip 29 r   73.215 centre   69.238 d -1.6e-02 cut -0.39283 T125 -0.39321 ring -0.39322
+[  220s]     strip 30 r   75.603 centre   71.626 d -1.6e-02 cut -0.46099 T125 -0.46166 ring -0.46113
+[  220s]     strip 31 r   77.990 centre   74.014 d -1.6e-02 cut -0.54343 T125 -0.54402 ring -0.54470
+[  220s]     strip 32 r   80.378 centre   76.401 d -1.6e-02 cut -0.64670 T125 -0.64752 ring -0.64746
+[  220s]     strip 33 r   82.766 centre   78.789 d -1.6e-02 cut -0.77002 T125 -0.77081 ring -0.77017
+[  220s]     strip 34 r   85.154 centre   81.177 d -1.6e-02 cut -0.91260 T125 -0.91373 ring -0.91451
+[  220s]     strip 35 r   87.541 centre   83.565 d -1.6e-02 cut -1.06553 T125 -1.06666 ring -1.06648
+[  220s]     strip 36 r   89.929 centre   85.952 d -1.6e-02 cut -1.24339 T125 -1.24485 ring -1.24603
+[  220s]     strip 37 r   92.317 centre   88.340 d -1.6e-02 cut -1.44847 T125 -1.44998 ring -1.45847
+[  220s]     strip 38 r   94.705 centre   90.728 d -1.6e-02 cut -1.67997 T125 -1.68266 ring -1.66985
+[  220s]     strip 39 r   97.092 centre   93.116 d -1.6e-02 cut -1.98373 T125 -1.98869 ring -2.04551
+[  220s]     strip 40 r   99.480 centre   95.503 d -1.6e-02 cut -2.50080 T125 -2.50661 ring -2.50295
+[  220s]     strip 41 r  101.868 centre   97.891 d -1.6e-02 cut -2.73382 T125 -2.73727 ring -2.73222
+[  220s]     strip 42 r  104.256 centre  100.279 d -1.6e-02 cut -3.17887 T125 -3.18161 ring -3.17471
+[  220s]     strip 43 r  106.643 centre  102.667 d -1.6e-02 cut -3.69430 T125 -3.69665 ring -3.68663
+[  220s]     strip 44 r  109.031 centre  105.054 d -1.6e-02 cut -3.82222 T125 -3.83050 ring -3.80975
+[  220s]     strip 45 r  111.419 centre  107.442 d -1.6e-02 cut -3.82925 T125 -3.82246 ring -3.81603
+[  220s]     strip 46 r  113.807 centre  109.830 d -1.6e-02 cut -3.93734 T125 -3.93932 ring -3.93226
+[  220s]     strip 47 r  116.194 centre  112.218 d -1.6e-02 cut -4.51315 T125 -4.50297 ring -4.49112
+[  220s]     strip 48 r  118.582 centre  114.605 d -1.6e-02 cut -3.85040 T125 +nan ring -3.17852
+[  220s]     strip 49 r  119.215 centre  115.238 d -1.6e-02 cut -3.47236 T125 +nan ring -3.55795
+[  220s]     strip 50 r  119.800 centre  115.823 d -1.6e-02 cut -3.29118 T125 +nan ring -3.32843
+[  220s]     strip 51 r  120.385 centre  116.408 d -1.6e-02 cut -3.45400 T125 +nan ring -3.47670
+[  220s]     strip 52 r  120.970 centre  116.993 d -1.6e-02 cut -3.89746 T125 +nan ring -3.89047
+[  220s] PART b: FAIL
+== cut_n30 rc 0
+[    2s] aeroelast /scratch/leahk/eduardo.donestevez/fem-shell/src/aeroelast/__init__.py
+[  499s] (b) cut_n30 (N30_S30): params {'yaml_file': '/scratch/leahk/eduardo.donestevez/fem-shell/tests/IEA15MW/reference/upstream/IEA-15-240-RWT.yaml', 'skin_reference': 'mid', 'chord_divisions': 30, 'web_min_thickness': 0.001, 'span_aspect': 1.0, 'h_range': [0.05, 0.25]}
+[  499s]     max |centre - (ref_r - HUB + off)| 1.64e-02 m FAIL; mesh span [-0.006762041328385238, 117.01491491791597]; fallback [{'strip': 0, 'centre_m': -0.006762041328385315, 'z_m': 0.0, 'ring_nodes': 96, 'why': 'outside the mesh span'}]
+[  499s]     participant flat cut vs T125 max 8.61e-03 deg over 39 strips; ring vs T125 ring 5.45e-13 deg; log {'flat_cut': ['INFO: BEM twist estimator flat_cut: 52 of 53 strips read the flat cut at their centre', 'WARNING: BEM twist estimator flat_cut: no skin element is cut at the centre of strips [0]; they read the ring (production) estimator']}
+[  499s]     gains: 52 strips, median 3.256e-02 1/m, largest / median 9.78; three largest strip 52 centre 116.993 m 3.185e-01 (9.78); strip 48 centre 114.605 m 1.205e-01 (3.70); strip 51 centre 116.408 m 1.062e-01 (3.26)
+[  499s]     same height as the participant: vs T123 cut_operator max 5.65e-13 deg
+[  499s]     0.6 R: flat_cut_participant -0.3781, flat_cut_T125 -0.3785, ring -0.3786
+[  499s]     0.8 R: flat_cut_participant -1.9242, flat_cut_T125 -1.9273, ring -1.8759
+[  499s]     0.95 R: flat_cut_participant -4.1900, flat_cut_T125 -4.1877, ring -4.1764
+[  499s]     strip  0 r    3.970 centre   -0.007 d -1.6e-02 cut -0.00001 T125 +nan ring -0.00001
+[  499s]     strip  1 r    6.358 centre    2.381 d -1.6e-02 cut +0.00068 T125 +nan ring +0.00067
+[  499s]     strip  2 r    8.746 centre    4.769 d -1.6e-02 cut +0.00209 T125 +nan ring +0.00149
+[  499s]     strip  3 r   11.133 centre    7.157 d -1.6e-02 cut +0.00430 T125 +nan ring +0.00387
+[  499s]     strip  4 r   13.521 centre    9.544 d -1.6e-02 cut +0.00545 T125 +nan ring +0.00749
+[  499s]     strip  5 r   15.909 centre   11.932 d -1.6e-02 cut +0.00958 T125 +nan ring +0.00932
+[  499s]     strip  6 r   18.297 centre   14.320 d -1.6e-02 cut +0.01479 T125 +nan ring +0.01474
+[  499s]     strip  7 r   20.684 centre   16.708 d -1.6e-02 cut +0.00582 T125 +nan ring +0.00556
+[  499s]     strip  8 r   23.072 centre   19.095 d -1.6e-02 cut -0.01137 T125 +nan ring -0.01168
+[  499s]     strip  9 r   25.460 centre   21.483 d -1.6e-02 cut -0.03583 T125 -0.03586 ring -0.03572
+[  499s]     strip 10 r   27.848 centre   23.871 d -1.6e-02 cut -0.05993 T125 -0.06043 ring -0.05628
+[  499s]     strip 11 r   30.235 centre   26.259 d -1.6e-02 cut -0.08003 T125 -0.08011 ring -0.08020
+[  499s]     strip 12 r   32.623 centre   28.646 d -1.6e-02 cut -0.09841 T125 -0.09859 ring -0.09849
+[  499s]     strip 13 r   35.011 centre   31.034 d -1.6e-02 cut -0.12704 T125 -0.12720 ring -0.12790
+[  499s]     strip 14 r   37.399 centre   33.422 d -1.6e-02 cut -0.13755 T125 -0.13744 ring -0.13748
+[  499s]     strip 15 r   39.786 centre   35.810 d -1.6e-02 cut -0.11681 T125 -0.11660 ring -0.11683
+[  499s]     strip 16 r   42.174 centre   38.197 d -1.6e-02 cut -0.09192 T125 -0.09190 ring -0.09201
+[  499s]     strip 17 r   44.562 centre   40.585 d -1.6e-02 cut -0.08699 T125 -0.08702 ring -0.08707
+[  499s]     strip 18 r   46.950 centre   42.973 d -1.6e-02 cut -0.10337 T125 -0.10353 ring -0.10344
+[  499s]     strip 19 r   49.337 centre   45.361 d -1.6e-02 cut -0.12428 T125 -0.12438 ring -0.12449
+[  499s]     strip 20 r   51.725 centre   47.748 d -1.6e-02 cut -0.13527 T125 -0.13525 ring -0.13534
+[  499s]     strip 21 r   54.113 centre   50.136 d -1.6e-02 cut -0.13853 T125 -0.13854 ring -0.13810
+[  499s]     strip 22 r   56.501 centre   52.524 d -1.6e-02 cut -0.15105 T125 -0.15121 ring -0.15128
+[  499s]     strip 23 r   58.888 centre   54.912 d -1.6e-02 cut -0.18400 T125 -0.18430 ring -0.18414
+[  499s]     strip 24 r   61.276 centre   57.299 d -1.6e-02 cut -0.22509 T125 -0.22534 ring -0.22571
+[  499s]     strip 25 r   63.664 centre   59.687 d -1.6e-02 cut -0.25749 T125 -0.25767 ring -0.25763
+[  499s]     strip 26 r   66.052 centre   62.075 d -1.6e-02 cut -0.27899 T125 -0.27910 ring -0.27913
+[  499s]     strip 27 r   68.439 centre   64.463 d -1.6e-02 cut -0.30113 T125 -0.30127 ring -0.30137
+[  499s]     strip 28 r   70.827 centre   66.850 d -1.6e-02 cut -0.33829 T125 -0.33868 ring -0.33832
+[  499s]     strip 29 r   73.215 centre   69.238 d -1.6e-02 cut -0.39244 T125 -0.39283 ring -0.39315
+[  499s]     strip 30 r   75.603 centre   71.626 d -1.6e-02 cut -0.46018 T125 -0.46062 ring -0.46092
+[  499s]     strip 31 r   77.990 centre   74.014 d -1.6e-02 cut -0.54114 T125 -0.54175 ring -0.54155
+[  499s]     strip 32 r   80.378 centre   76.401 d -1.6e-02 cut -0.64506 T125 -0.64588 ring -0.64510
+[  499s]     strip 33 r   82.766 centre   78.789 d -1.6e-02 cut -0.76397 T125 -0.76479 ring -0.76975
+[  499s]     strip 34 r   85.154 centre   81.177 d -1.6e-02 cut -0.89794 T125 -0.89893 ring -0.89916
+[  499s]     strip 35 r   87.541 centre   83.565 d -1.6e-02 cut -1.04826 T125 -1.04940 ring -1.04918
+[  499s]     strip 36 r   89.929 centre   85.952 d -1.6e-02 cut -1.22658 T125 -1.22799 ring -1.22844
+[  499s]     strip 37 r   92.317 centre   88.340 d -1.6e-02 cut -1.43026 T125 -1.43190 ring -1.43199
+[  499s]     strip 38 r   94.705 centre   90.728 d -1.6e-02 cut -1.66810 T125 -1.66952 ring -1.67926
+[  499s]     strip 39 r   97.092 centre   93.116 d -1.6e-02 cut -1.96332 T125 -1.96674 ring -1.90594
+[  499s]     strip 40 r   99.480 centre   95.503 d -1.6e-02 cut -2.49572 T125 -2.49802 ring -2.49834
+[  499s]     strip 41 r  101.868 centre   97.891 d -1.6e-02 cut -2.73461 T125 -2.73906 ring -2.73388
+[  499s]     strip 42 r  104.256 centre  100.279 d -1.6e-02 cut -3.19542 T125 -3.19828 ring -3.19209
+[  499s]     strip 43 r  106.643 centre  102.667 d -1.6e-02 cut -3.71065 T125 -3.71850 ring -3.70481
+[  499s]     strip 44 r  109.031 centre  105.054 d -1.6e-02 cut -3.81495 T125 -3.81977 ring -3.80452
+[  499s]     strip 45 r  111.419 centre  107.442 d -1.6e-02 cut -3.81499 T125 -3.81538 ring -3.80582
+[  499s]     strip 46 r  113.807 centre  109.830 d -1.6e-02 cut -3.88072 T125 -3.88397 ring -3.87766
+[  499s]     strip 47 r  116.194 centre  112.218 d -1.6e-02 cut -4.54307 T125 -4.53447 ring -4.51757
+[  499s]     strip 48 r  118.582 centre  114.605 d -1.6e-02 cut -3.86270 T125 +nan ring -3.83958
+[  499s]     strip 49 r  119.215 centre  115.238 d -1.6e-02 cut -3.46450 T125 +nan ring -3.42646
+[  499s]     strip 50 r  119.800 centre  115.823 d -1.6e-02 cut -3.27876 T125 +nan ring -3.24499
+[  499s]     strip 51 r  120.385 centre  116.408 d -1.6e-02 cut -3.41613 T125 +nan ring -3.41300
+[  499s]     strip 52 r  120.970 centre  116.993 d -1.6e-02 cut -3.91773 T125 +nan ring -3.90684
+[  499s] PART b: FAIL
+MERGED: gate A PASS (max 1.03e-13 deg); gate B FAIL; all participants present: True
