@@ -1,0 +1,55 @@
+slurmstepd: error: Unable to create TMPDIR [/tmp/gpflwlld/gaoOXMel]: No such file or directory
+slurmstepd: error: Setting TMPDIR to /tmp
+README.md: OK
+job 11799708 T125 [3|N|l5tw_t125.py+solve+--mesh+N15_S30 2|N|l5tw_t125.py+solve+--mesh+N20_S15 3|N|l5tw_t125.py+solve+--mesh+N20_S20 3|N|l5tw_t125.py+solve+--mesh+N20_S25 3|P|l5tw_t125.py+solve+--mesh+N20_S20+--state+prefix] start 2026-12-25T00:22:17-03:00; tree f7f18809; snapshot logs/l5_twoway/t125/snapshot_1; nodes sdumont6048; cpus here 14
+[2] WARNING:aeroelast.solvers.bem.fsi_participant:BEM twist estimator box_skin: strips [0, 1, 2, 3, 4, 5, 17, 37, 48, 49, 50, 51, 52] have no junction window within 1.0 m (or fewer than three box nodes) and read the ring (production) estimator
+[2] WARNING:aeroelast.solvers.bem.force_projection:BEM->shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=53 skipped_rings=0 (rings, in 0 of 53 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+[2] [   204s] N20_S15 new: 28497 nodes, 170982 dofs; box fallback strips [0, 1, 2, 3, 4, 5, 17, 37, 48, 49, 50, 51, 52]; force [97746.94257895094, 740871.503998546, 88813.71561353555]; L1 {'strip_force_rel': 1.75283509006001e-15, 'strip_moment_rel': 1.7940343967619324e-15, 'unit_weights_reproduce_production_rel': 2.330609277903397e-15}
+[5] WARNING:aeroelast.solvers.bem.fsi_participant:BEM twist estimator box_skin: strips [0, 1, 2, 3, 37, 48, 49, 50, 51, 52] have no junction window within 1.0 m (or fewer than three box nodes) and read the ring (production) estimator
+[5] WARNING:aeroelast.solvers.bem.force_projection:BEM->shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=53 skipped_rings=0 (rings, in 0 of 53 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+[5] [   257s] N20_S20 prefix: 38485 nodes, 230910 dofs; box fallback strips [0, 1, 2, 3, 37, 48, 49, 50, 51, 52]; force [97746.94257895128, 740871.5039985446, 88813.71561353472]; L1 {'strip_force_rel': 1.7053823347765738e-15, 'strip_moment_rel': 9.612832823529661e-16, 'unit_weights_reproduce_production_rel': 1.7850872653854198e-15}
+[3] WARNING:aeroelast.solvers.bem.fsi_participant:BEM twist estimator box_skin: strips [0, 1, 2, 3, 37, 48, 49, 50, 51, 52] have no junction window within 1.0 m (or fewer than three box nodes) and read the ring (production) estimator
+[3] WARNING:aeroelast.solvers.bem.force_projection:BEM->shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=53 skipped_rings=0 (rings, in 0 of 53 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+[3] [   258s] N20_S20 new: 38485 nodes, 230910 dofs; box fallback strips [0, 1, 2, 3, 37, 48, 49, 50, 51, 52]; force [97746.942578951, 740871.5039985456, 88813.71561353469]; L1 {'strip_force_rel': 1.9404343125335466e-15, 'strip_moment_rel': 1.5413200379958282e-15, 'unit_weights_reproduce_production_rel': 1.902148205319868e-15}
+[2] [   279s] saved N20_S15_base_L0_K: ring [-0.274, -1.8364, -3.8254] negative pivots 0
+[2] [   279s] saved N20_S15_base_L1_K: ring [-0.2778, -1.8147, -3.7996] negative pivots 0
+[2] [   305s] saved N20_S15_base_L0_Keff: ring [-0.2719, -1.818, -4.0487] negative pivots 1
+[2] [   305s] saved N20_S15_base_L1_Keff: ring [-0.2756, -1.8087, -4.0587] negative pivots 1
+[2] WARNING:aeroelast.solvers.bem.fsi_participant:BEM twist estimator box_skin: strips [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 102, 103, 104, 105, 106, 286, 287, 288, 289, 290, 291, 292, 293, 294, 295, 296, 448, 449, 450, 453, 454, 455, 460, 461, 462, 463, 464, 465, 466, 467, 468, 469, 470, 471, 472, 473, 474, 475, 476, 477, 478, 479, 480, 481, 482, 483, 484, 485, 486, 487, 488, 489, 490, 491, 492, 493] have no junction window within 1.0 m (or fewer than three box nodes) and read the ring (production) estimator
+[2] [   309s] rings stored
+[4] WARNING:aeroelast.solvers.bem.fsi_participant:BEM twist estimator box_skin: strips [0, 1, 2, 3, 48, 49, 50, 51, 52] have no junction window within 1.0 m (or fewer than three box nodes) and read the ring (production) estimator
+[4] WARNING:aeroelast.solvers.bem.force_projection:BEM->shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=53 skipped_rings=0 (rings, in 0 of 53 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+[4] [   311s] N20_S25 new: 46413 nodes, 278478 dofs; box fallback strips [0, 1, 2, 3, 48, 49, 50, 51, 52]; force [97746.94257895046, 740871.5039985508, 88813.71561353546]; L1 {'strip_force_rel': 2.1687993361358266e-15, 'strip_moment_rel': 1.3768282937546527e-15, 'unit_weights_reproduce_production_rel': 2.392124568740771e-15}
+[2] (N l5tw_t125.py solve --mesh N20_S15) rc 0
+[1] WARNING:aeroelast.solvers.bem.fsi_participant:BEM twist estimator box_skin: strips [0, 1, 2, 3, 4, 48, 49, 50, 51, 52] have no junction window within 1.0 m (or fewer than three box nodes) and read the ring (production) estimator
+[1] WARNING:aeroelast.solvers.bem.force_projection:BEM->shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=53 skipped_rings=0 (rings, in 0 of 53 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+[1] [   328s] N15_S30 new: 44112 nodes, 264672 dofs; box fallback strips [0, 1, 2, 3, 4, 48, 49, 50, 51, 52]; force [97746.94257895113, 740871.5039985506, 88813.7156135359]; L1 {'strip_force_rel': 2.785946445750305e-15, 'strip_moment_rel': 9.47708267153514e-16, 'unit_weights_reproduce_production_rel': 1.890893969001775e-15}
+[5] [   358s] saved N20_S20_base_L0_K: ring [-0.2746, -2.0438, -3.9552] negative pivots 0
+[5] [   358s] saved N20_S20_base_L1_K: ring [-0.2781, -2.0167, -3.9072] negative pivots 0
+[3] [   361s] saved N20_S20_base_L0_K: ring [-0.2746, -1.906, -3.8498] negative pivots 0
+[3] [   361s] saved N20_S20_base_L1_K: ring [-0.278, -1.8891, -3.8069] negative pivots 0
+[5] [   392s] saved N20_S20_base_L0_Keff: ring [-0.2724, -2.0564, -4.1862] negative pivots 1
+[5] [   392s] saved N20_S20_base_L1_Keff: ring [-0.2759, -2.0503, -4.1692] negative pivots 1
+[3] [   394s] saved N20_S20_base_L0_Keff: ring [-0.2723, -1.889, -4.0864] negative pivots 1
+[3] [   394s] saved N20_S20_base_L1_Keff: ring [-0.2758, -1.8852, -4.0734] negative pivots 1
+[5] WARNING:aeroelast.solvers.bem.fsi_participant:BEM twist estimator box_skin: strips [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 159, 160, 161, 162, 402, 403, 404, 405, 406, 407, 408, 409, 410, 612, 613, 614, 615, 616, 618, 619, 620, 625, 626, 627, 629, 630, 631, 632, 633, 634, 635, 636, 637, 638, 639, 640, 641, 642, 643, 644, 645, 646, 647, 648, 649, 650, 651, 652, 653, 654, 655, 656, 657, 658, 659, 660, 661, 662] have no junction window within 1.0 m (or fewer than three box nodes) and read the ring (production) estimator
+[5] [   397s] rings stored
+[5] (P l5tw_t125.py solve --mesh N20_S20 --state prefix) rc 0
+[3] WARNING:aeroelast.solvers.bem.fsi_participant:BEM twist estimator box_skin: strips [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 159, 160, 161, 162, 402, 403, 404, 405, 406, 407, 408, 409, 410, 612, 613, 614, 615, 616, 618, 619, 620, 625, 626, 627, 629, 630, 631, 632, 633, 634, 635, 636, 637, 638, 639, 640, 641, 642, 643, 644, 645, 646, 647, 648, 649, 650, 651, 652, 653, 654, 655, 656, 657, 658, 659, 660, 661, 662] have no junction window within 1.0 m (or fewer than three box nodes) and read the ring (production) estimator
+[3] [   399s] rings stored
+[3] (N l5tw_t125.py solve --mesh N20_S20) rc 0
+[4] [   424s] saved N20_S25_base_L0_K: ring [-0.2738, -1.855, -3.8651] negative pivots 0
+[4] [   424s] saved N20_S25_base_L1_K: ring [-0.2771, -1.8322, -3.8186] negative pivots 0
+[1] [   425s] saved N15_S30_base_L0_K: ring [-0.2918, -1.8585, -3.7641] negative pivots 0
+[1] [   425s] saved N15_S30_base_L1_K: ring [-0.2829, -1.8106, -3.7527] negative pivots 0
+[1] [   458s] saved N15_S30_base_L0_Keff: ring [-0.2892, -1.8217, -3.8325] negative pivots 0
+[1] [   458s] saved N15_S30_base_L1_Keff: ring [-0.2804, -1.787, -3.9334] negative pivots 0
+[4] [   464s] saved N20_S25_base_L0_Keff: ring [-0.2715, -1.8319, -4.1342] negative pivots 1
+[4] [   464s] saved N20_S25_base_L1_Keff: ring [-0.2749, -1.8214, -4.1164] negative pivots 1
+[1] WARNING:aeroelast.solvers.bem.fsi_participant:BEM twist estimator box_skin: strips [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 118, 119, 200, 903, 904, 905, 906, 907, 908, 909, 910, 911, 912, 913, 914, 915, 916, 917, 918, 919, 920, 921, 922, 923, 924, 925, 926, 927, 928, 929, 930, 931, 932, 933, 934, 935, 936, 937, 938, 939, 940, 941, 942, 943, 944, 945, 946, 947, 948, 949, 950, 951, 952, 953, 954, 955, 956, 957, 958, 959, 960, 961, 962, 963, 964, 965, 966, 967, 968, 969, 970] have no junction window within 1.0 m (or fewer than three box nodes) and read the ring (production) estimator
+[1] [   466s] rings stored
+[1] (N l5tw_t125.py solve --mesh N15_S30) rc 0
+[4] WARNING:aeroelast.solvers.bem.fsi_participant:BEM twist estimator box_skin: strips [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 101, 102, 103, 104, 105, 106, 107, 108, 203, 204, 205, 206, 737, 738, 739, 740, 741, 742, 743, 744, 745, 746, 747, 748, 749, 750, 751, 752, 753, 754, 755, 756, 757, 758, 759, 760, 761, 762, 763, 764, 765, 766, 767, 768, 769, 770, 771, 772, 773, 774, 775, 776, 777, 778, 779, 780, 781, 782, 783, 784, 785, 786, 787, 788, 789, 790, 791, 792, 793, 794, 795, 796, 797, 798, 799, 800, 801, 802, 803, 804, 805] have no junction window within 1.0 m (or fewer than three box nodes) and read the ring (production) estimator
+[4] [   471s] rings stored
+[4] (N l5tw_t125.py solve --mesh N20_S25) rc 0
+end 2026-12-25T00:30:33-03:00; failed=0

@@ -1,0 +1,25 @@
+slurmstepd: error: Unable to create TMPDIR [/tmp/gpflwlld/gaoOXMel]: No such file or directory
+slurmstepd: error: Setting TMPDIR to /tmp
+README.md: OK
+job 11799718 T125 [4|N|l5tw_t125.py+solve+--mesh+N20_S30 3|N|l5tw_t125.py+eig+--mesh+N20_S20 8|N|l5tw_t125.py+eig+--mesh+N30_S30] start 2026-12-25T00:35:16-03:00; tree f7f18809; snapshot logs/l5_twoway/t125/snapshot_1; nodes sdumont6048; cpus here 15
+[2] WARNING:aeroelast.solvers.bem.fsi_participant:BEM twist estimator box_skin: strips [0, 1, 2, 3, 37, 48, 49, 50, 51, 52] have no junction window within 1.0 m (or fewer than three box nodes) and read the ring (production) estimator
+[2] WARNING:aeroelast.solvers.bem.force_projection:BEM->shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=53 skipped_rings=0 (rings, in 0 of 53 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+[2] [   310s] prestress: nu [-1.2502, -0.7582, -0.737, -0.6241, -0.6054, -0.5937], z [112.2, 113.1, 112.5, 114.0, 113.5, 102.6]
+[2] [   311s] saved
+[2] (N l5tw_t125.py eig --mesh N20_S20) rc 0
+[1] WARNING:aeroelast.solvers.bem.fsi_participant:BEM twist estimator box_skin: strips [0, 1, 2, 3, 8, 11, 48, 49, 50, 51, 52] have no junction window within 1.0 m (or fewer than three box nodes) and read the ring (production) estimator
+[1] WARNING:aeroelast.solvers.bem.force_projection:BEM->shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=53 skipped_rings=0 (rings, in 0 of 53 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+[1] [   321s] N20_S30 new: 56916 nodes, 341496 dofs; box fallback strips [0, 1, 2, 3, 8, 11, 48, 49, 50, 51, 52]; force [97746.94257895112, 740871.5039985406, 88813.71561353558]; L1 {'strip_force_rel': 1.9014535338048808e-15, 'strip_moment_rel': 8.356080026230965e-16, 'unit_weights_reproduce_production_rel': 3.3886729085198817e-15}
+[3] WARNING:aeroelast.solvers.bem.fsi_participant:BEM twist estimator box_skin: strips [0, 1, 2, 3, 48, 49, 50, 51, 52] have no junction window within 1.0 m (or fewer than three box nodes) and read the ring (production) estimator
+[3] WARNING:aeroelast.solvers.bem.force_projection:BEM->shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=53 skipped_rings=0 (rings, in 0 of 53 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+[1] [   465s] saved N20_S30_base_L0_K: ring [-0.2748, -1.8838, -3.8227] negative pivots 0
+[1] [   465s] saved N20_S30_base_L1_K: ring [-0.2782, -1.8602, -3.7792] negative pivots 0
+[1] [   514s] saved N20_S30_base_L0_Keff: ring [-0.2726, -1.8669, -4.0274] negative pivots 1
+[1] [   514s] saved N20_S30_base_L1_Keff: ring [-0.276, -1.8561, -4.0208] negative pivots 1
+[1] WARNING:aeroelast.solvers.bem.fsi_participant:BEM twist estimator box_skin: strips [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 139, 140, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 615, 639, 640, 641, 642, 906, 907, 908, 909, 910, 911, 912, 913, 914, 915, 916, 917, 918, 919, 920, 921, 922, 923, 924, 925, 926, 927, 928, 929, 930, 931, 932, 933, 934, 935, 936, 937, 938, 939, 940, 941, 942, 943, 944, 945, 946, 947, 948, 949, 950, 951, 952, 953, 954, 955, 956, 957, 958, 959, 960, 961, 962, 963, 964, 965, 966, 967, 968, 969, 970, 971, 972, 973] have no junction window within 1.0 m (or fewer than three box nodes) and read the ring (production) estimator
+[1] [   524s] rings stored
+[1] (N l5tw_t125.py solve --mesh N20_S30) rc 0
+[3] [   794s] prestress: nu [-1.9607, -0.987, -0.7983, -0.7786, -0.6706, -0.6565], z [112.2, 112.2, 113.1, 112.5, 113.8, 112.2]
+[3] [   796s] saved
+[3] (N l5tw_t125.py eig --mesh N30_S30) rc 0
+end 2026-12-25T00:48:37-03:00; failed=0

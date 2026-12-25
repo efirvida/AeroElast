@@ -1,0 +1,174 @@
+{
+ "mesh": "N20_S30",
+ "n": 20,
+ "s": 30,
+ "aspect": 0.6666666666666666,
+ "sizing_arguments": {
+  "chord_divisions": 20.0,
+  "span_aspect": 0.6666666666666666,
+  "min_band_elements": 2,
+  "min_band_fraction": 1.0,
+  "h_range": [
+   0.05,
+   0.25
+  ],
+  "skin_reference": "mid",
+  "mesher": "gmsh"
+ },
+ "env": {
+  "OMP_NUM_THREADS": "1",
+  "SCRATCH": "/scratch/leahk/eduardo.donestevez",
+  "SLURM_JOB_ID": "11799692",
+  "V2_BLADE_CACHE_DIR": "/scratch/leahk/eduardo.donestevez/tmp/t125/cache",
+  "V2_BLADE_MESHER": "gmsh"
+ },
+ "cache": {
+  "key": "757f83f6442c7250d289811c",
+  "existed_before": false,
+  "file_mb": 16.944329
+ },
+ "builder_s": 444.2893512248993,
+ "n_nodes": 56916,
+ "n_elements": 58667,
+ "element_sets": {
+  "allOuterShellEls": 49002,
+  "allWebEls": 9665,
+  "web0": 4855,
+  "web1": 4810
+ },
+ "quality_gate_final": {
+  "passed": true,
+  "violations": {
+   "non_positive_jacobian": 0,
+   "ar_above_limit": 0,
+   "quad_max_angle_above_limit": 0,
+   "min_angle_below_limit": 0
+  },
+  "limits": {
+   "min_jacobian": 0.0,
+   "max_ar": 10.0,
+   "max_quad_angle": 165.0,
+   "min_angle": 5.0
+  },
+  "per_surface": {
+   "skin": {
+    "non_positive_jacobian": 0,
+    "ar_above_limit": 0,
+    "quad_max_angle_above_limit": 0,
+    "min_angle_below_limit": 0
+   },
+   "web0": {
+    "non_positive_jacobian": 0,
+    "ar_above_limit": 0,
+    "quad_max_angle_above_limit": 0,
+    "min_angle_below_limit": 0
+   },
+   "web1": {
+    "non_positive_jacobian": 0,
+    "ar_above_limit": 0,
+    "quad_max_angle_above_limit": 0,
+    "min_angle_below_limit": 0
+   }
+  }
+ },
+ "aspect_ratio": {
+  "all": {
+   "n": 58667,
+   "mean": 1.459877068490992,
+   "median": 1.4239708672947788,
+   "p95": 1.8330156053279623,
+   "max": 4.957896957191531,
+   "min_angle_deg_min": 14.048353716627906
+  },
+  "skin": {
+   "n": 49002,
+   "mean": 1.4759973880991677,
+   "median": 1.4378960410084813,
+   "p95": 1.851318183951402,
+   "max": 4.957896957191531,
+   "min_angle_deg_min": 14.048353716627906
+  },
+  "web": {
+   "n": 9665,
+   "mean": 1.3781462975194643,
+   "median": 1.3550559251113992,
+   "p95": 1.6941979923492936,
+   "max": 3.3126190454210307,
+   "min_angle_deg_min": 29.56289130942815
+  }
+ },
+ "rings": {
+  "n_rings": 968,
+  "ring_nodes_min_med_max": [
+   43,
+   56,
+   101
+  ],
+  "z_first_last_m": [
+   -2.4525221704483832e-06,
+   117.00007677128218
+  ],
+  "spacing_m": {
+   "mean": 0.1209928430442651,
+   "median": 0.11975349700097127,
+   "min": 0.01818322355735802,
+   "max": 0.22433276312663253
+  }
+ },
+ "spacing_over_chord_at_z": {
+  "20.0": {
+   "z_ring_m": 19.924072888328713,
+   "chord_m": 5.7125374362115195,
+   "local_spacing_m": 0.1786209281740696,
+   "chord_over_spacing": 31.98134448525841,
+   "ring_nodes": 77
+  },
+  "40.0": {
+   "z_ring_m": 40.00847476291634,
+   "chord_m": 5.0541654112497,
+   "local_spacing_m": 0.17787981171911937,
+   "chord_over_spacing": 28.41337284092962,
+   "ring_nodes": 70
+  },
+  "60.0": {
+   "z_ring_m": 60.05141078992912,
+   "chord_m": 4.086022211945977,
+   "local_spacing_m": 0.12390691268806364,
+   "chord_over_spacing": 32.97654766229679,
+   "ring_nodes": 58
+  },
+  "80.0": {
+   "z_ring_m": 80.00041632908729,
+   "chord_m": 3.2949164466680694,
+   "local_spacing_m": 0.09996432461809235,
+   "chord_over_spacing": 32.96092340198464,
+   "ring_nodes": 53
+  },
+  "100.0": {
+   "z_ring_m": 100.0396102276664,
+   "chord_m": 2.5000333005875515,
+   "local_spacing_m": 0.08275730171934015,
+   "chord_over_spacing": 30.20921717658299,
+   "ring_nodes": 52
+  },
+  "110.0": {
+   "z_ring_m": 110.01801987783136,
+   "chord_m": 2.043978539209935,
+   "local_spacing_m": 0.0650537614226252,
+   "chord_over_spacing": 31.419836370892074,
+   "ring_nodes": 52
+  }
+ },
+ "participant": {
+  "participant_mesh_s": 284.56296944618225,
+  "ok": true,
+  "n_coupling_nodes": 48956,
+  "max_dist_m": 0.0,
+  "unique": true,
+  "subset": true,
+  "viz_nodes": 56916
+ },
+ "build_ok": true,
+ "T119_tool_sha256": "0642f7b885a6a6a48d02dd815fff59c0efdf3fb88f147e782135796b11ea9f0a",
+ "elapsed_s": 806.9375596046448
+}

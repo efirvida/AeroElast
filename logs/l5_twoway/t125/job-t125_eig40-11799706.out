@@ -1,0 +1,10 @@
+slurmstepd: error: Unable to create TMPDIR [/tmp/gpflwlld/gaoOXMel]: No such file or directory
+slurmstepd: error: Setting TMPDIR to /tmp
+README.md: OK
+job 11799706 T125 [8|N|l5tw_t125.py+eig+--mesh+N40_S30] start 2026-12-25T00:20:56-03:00; tree f7f18809; snapshot logs/l5_twoway/t125/snapshot_1; nodes sdumont6016; cpus here 8
+[1] WARNING:aeroelast.solvers.bem.fsi_participant:BEM twist estimator box_skin: strips [0, 1, 2, 3, 4] have no junction window within 1.0 m (or fewer than three box nodes) and read the ring (production) estimator
+[1] WARNING:aeroelast.solvers.bem.force_projection:BEM->shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=53 skipped_rings=0 (rings, in 0 of 53 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+[1] [  1030s] prestress: nu [-4.3865, -1.9706, -0.9591, -0.8268, -0.8077, -0.7022], z [112.2, 112.2, 112.2, 112.9, 112.5, 113.8]
+[1] [  1032s] saved
+[1] (N l5tw_t125.py eig --mesh N40_S30) rc 0
+end 2026-12-25T00:39:21-03:00; failed=0

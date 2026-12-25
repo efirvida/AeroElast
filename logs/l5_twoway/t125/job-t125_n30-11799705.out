@@ -1,0 +1,25 @@
+slurmstepd: error: Unable to create TMPDIR [/tmp/gpflwlld/gaoOXMel]: No such file or directory
+slurmstepd: error: Setting TMPDIR to /tmp
+README.md: OK
+job 11799705 T125 [6|N|l5tw_t125.py+solve+--mesh+N30_S30 6|P|l5tw_t125.py+solve+--mesh+N30_S30+--state+prefix] start 2026-12-25T00:20:56-03:00; tree f7f18809; snapshot logs/l5_twoway/t125/snapshot_1; nodes sdumont6015; cpus here 12
+[1] WARNING:aeroelast.solvers.bem.fsi_participant:BEM twist estimator box_skin: strips [0, 1, 2, 3, 48, 49, 50, 51, 52] have no junction window within 1.0 m (or fewer than three box nodes) and read the ring (production) estimator
+[1] WARNING:aeroelast.solvers.bem.force_projection:BEM->shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=53 skipped_rings=0 (rings, in 0 of 53 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+[1] [   459s] N30_S30 new: 83953 nodes, 503718 dofs; box fallback strips [0, 1, 2, 3, 48, 49, 50, 51, 52]; force [97746.94257895084, 740871.5039985523, 88813.71561353505]; L1 {'strip_force_rel': 3.00198665189068e-15, 'strip_moment_rel': 2.1941737352223144e-15, 'unit_weights_reproduce_production_rel': 3.2837151261414657e-15}
+[2] WARNING:aeroelast.solvers.bem.fsi_participant:BEM twist estimator box_skin: strips [0, 1, 2, 3, 48, 49, 50, 51, 52] have no junction window within 1.0 m (or fewer than three box nodes) and read the ring (production) estimator
+[2] WARNING:aeroelast.solvers.bem.force_projection:BEM->shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=53 skipped_rings=0 (rings, in 0 of 53 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+[2] [   657s] N30_S30 prefix: 83953 nodes, 503718 dofs; box fallback strips [0, 1, 2, 3, 48, 49, 50, 51, 52]; force [97746.9425789505, 740871.5039985534, 88813.71561353492]; L1 {'strip_force_rel': 2.7633417521934267e-15, 'strip_moment_rel': 8.587337054702947e-16, 'unit_weights_reproduce_production_rel': 4.613126573780789e-15}
+[1] [   725s] saved N30_S30_base_L0_K: ring [-0.275, -1.7801, -3.7984] negative pivots 0
+[1] [   725s] saved N30_S30_base_L1_K: ring [-0.2789, -1.7827, -3.8231] negative pivots 0
+[1] [   812s] saved N30_S30_base_L0_Keff: ring [-0.2728, -1.7701, -4.0706] negative pivots 1
+[1] [   812s] saved N30_S30_base_L1_Keff: ring [-0.2766, -1.7801, -4.1432] negative pivots 1
+[1] WARNING:aeroelast.solvers.bem.fsi_participant:BEM twist estimator box_skin: strips [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 129, 130, 131, 642, 643, 644, 645, 646, 647, 914, 915, 916, 917, 918, 919, 920, 921, 922, 923, 924, 925, 926, 927, 928, 929, 930, 931, 932, 933, 934, 935, 936, 937, 938, 939, 940, 941, 942, 943, 944, 945, 946, 947, 948, 949, 950, 951, 952, 953, 954, 955, 956, 957, 958, 959, 960, 961, 962, 963, 964, 965, 966, 967, 968, 969, 970, 971, 972, 973, 974, 975, 976, 977, 978, 979, 980, 981, 982, 983, 984, 985] have no junction window within 1.0 m (or fewer than three box nodes) and read the ring (production) estimator
+[1] [   826s] rings stored
+[1] (N l5tw_t125.py solve --mesh N30_S30) rc 0
+[2] [   920s] saved N30_S30_base_L0_K: ring [-0.2751, -1.9101, -3.9014] negative pivots 0
+[2] [   920s] saved N30_S30_base_L1_K: ring [-0.279, -1.9116, -3.9234] negative pivots 0
+[2] [  1005s] saved N30_S30_base_L0_Keff: ring [-0.2729, -1.9343, -4.1692] negative pivots 1
+[2] [  1005s] saved N30_S30_base_L1_Keff: ring [-0.2768, -1.9487, -4.2394] negative pivots 1
+[2] WARNING:aeroelast.solvers.bem.fsi_participant:BEM twist estimator box_skin: strips [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 129, 130, 131, 642, 643, 644, 645, 646, 647, 914, 915, 916, 917, 918, 919, 920, 921, 922, 923, 924, 925, 926, 927, 928, 929, 930, 931, 932, 933, 934, 935, 936, 937, 938, 939, 940, 941, 942, 943, 944, 945, 946, 947, 948, 949, 950, 951, 952, 953, 954, 955, 956, 957, 958, 959, 960, 961, 962, 963, 964, 965, 966, 967, 968, 969, 970, 971, 972, 973, 974, 975, 976, 977, 978, 979, 980, 981, 982, 983, 984, 985] have no junction window within 1.0 m (or fewer than three box nodes) and read the ring (production) estimator
+[2] [  1019s] rings stored
+[2] (P l5tw_t125.py solve --mesh N30_S30 --state prefix) rc 0
+end 2026-12-25T00:38:23-03:00; failed=0

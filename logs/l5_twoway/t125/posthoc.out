@@ -1,0 +1,55 @@
+--------------------------------------------------------------------------
+WARNING: There is at least non-excluded one OpenFabrics device found,
+but there are no active ports detected (or Open MPI was unable to use
+them).  This is most certainly not what you wanted.  Check your
+cables, subnet manager configuration, etc.  The openib BTL will be
+ignored for this job.
+
+  Local host: sdumont18
+--------------------------------------------------------------------------
+(1) z 30 - 84.5 m, flat cut and box on the cut: largest spread four / seven [deg] (height); first height from z 85 INWARD that fails 0.05, four / seven; strict heights passing four / seven of 110
+  R1 L0 K: 0.020 (84.0) / 0.039 (83.0); [None, None]; 99 / 63; at z 68.5: 0.0016 / 0.0179
+  RB L0 K: 0.009 (68.0) / 0.028 (70.0); [None, None]; 110 / 15; at z 68.5: 0.0071 / 0.0275
+  R1 L0 Keff: 0.019 (84.0) / 0.038 (83.0); [None, None]; 99 / 63; at z 68.5: 0.0017 / 0.0177
+  RB L0 Keff: 0.009 (68.0) / 0.027 (70.0); [None, None]; 110 / 15; at z 68.5: 0.0071 / 0.0267
+  R1 L1 K: 0.008 (84.5) / 0.009 (84.0); [None, None]; 110 / 110; at z 68.5: 0.0011 / 0.0047
+  RB L1 K: 0.008 (32.0) / 0.018 (67.5); [None, None]; 110 / 16; at z 68.5: 0.0047 / 0.0183
+  R1 L1 Keff: 0.007 (84.5) / 0.009 (84.5); [None, None]; 110 / 110; at z 68.5: 0.0010 / 0.0045
+  RB L1 Keff: 0.007 (67.5) / 0.018 (68.5); [None, None]; 110 / 16; at z 68.5: 0.0047 / 0.0176
+(3) 0.95 R read on the cut AT z 110.95 m: spread four / seven, N30 - N20, values
+  R1_L0_K: 0.0704 / 0.1480; +0.019; {'N15_S30': -3.83, 'N20_S15': -3.975, 'N20_S20': -3.927, 'N20_S25': -3.978, 'N20_S30': -3.931, 'N30_S30': -3.908, 'N40_S30': -3.922}
+  RB_L0_K: 0.1128 / 0.1510; -0.050; {'N15_S30': -2.851, 'N20_S15': -2.897, 'N20_S20': -2.885, 'N20_S25': -2.892, 'N20_S30': -2.889, 'N30_S30': -2.935, 'N40_S30': -3.002}
+  R1_L0_Keff: 0.1441 / 0.4475; -0.016; {'N15_S30': -3.829, 'N20_S15': -4.172, 'N20_S20': -4.128, 'N20_S25': -4.209, 'N20_S30': -4.132, 'N30_S30': -4.144, 'N40_S30': -4.276}
+  RB_L0_Keff: 0.1232 / 0.1707; -0.041; {'N15_S30': -2.775, 'N20_S15': -2.841, 'N20_S20': -2.831, 'N20_S25': -2.839, 'N20_S30': -2.822, 'N30_S30': -2.872, 'N40_S30': -2.946}
+  R1_L1_K: 0.0674 / 0.1047; -0.051; {'N15_S30': -3.844, 'N20_S15': -3.919, 'N20_S20': -3.878, 'N20_S25': -3.922, 'N20_S30': -3.881, 'N30_S30': -3.929, 'N40_S30': -3.948}
+  RB_L1_K: 0.0404 / 0.0426; -0.018; {'N15_S30': -2.951, 'N20_S15': -2.94, 'N20_S20': -2.926, 'N20_S25': -2.932, 'N20_S30': -2.928, 'N30_S30': -2.943, 'N40_S30': -2.968}
+  R1_L1_Keff: 0.1687 / 0.3202; -0.109; {'N15_S30': -3.954, 'N20_S15': -4.135, 'N20_S20': -4.096, 'N20_S25': -4.163, 'N20_S30': -4.105, 'N30_S30': -4.205, 'N40_S30': -4.274}
+  RB_L1_Keff: 0.0561 / 0.0561; -0.016; {'N15_S30': -2.871, 'N20_S15': -2.877, 'N20_S20': -2.864, 'N20_S25': -2.871, 'N20_S30': -2.854, 'N30_S30': -2.881, 'N40_S30': -2.91}
+(2) + (4)
+  R0_L0_K: N40 - N30 negative at 39 of 72; |d_chord| max 0.145, |d_span| max 0.235; fails 0.05 (four) at 35 heights
+  R0_L0_Keff: N40 - N30 negative at 63 of 72; |d_chord| max 0.198, |d_span| max 0.394; fails 0.05 (four) at 42 heights
+  R0_L1_K: N40 - N30 negative at 67 of 72; |d_chord| max 0.163, |d_span| max 0.269; fails 0.05 (four) at 30 heights
+  R0_L1_Keff: N40 - N30 negative at 67 of 72; |d_chord| max 0.248, |d_span| max 0.381; fails 0.05 (four) at 47 heights
+  R1_L0_K: N40 - N30 negative at 42 of 72; |d_chord| max 0.088, |d_span| max 0.080; fails 0.05 (four) at 27 heights
+  R1_L0_Keff: N40 - N30 negative at 67 of 72; |d_chord| max 0.204, |d_span| max 0.156; fails 0.05 (four) at 31 heights
+  R1_L1_K: N40 - N30 negative at 72 of 72; |d_chord| max 0.028, |d_span| max 0.073; fails 0.05 (four) at ['99.0', '99.5', '102.0', '102.5', '106.5', '107.0', '107.5', '108.0', '108.5', '109.0', '109.5', '110.0', '110.5', '111.0', '111.5', '112.0', '112.5', '113.0', 'strip 45', 'strip 46', 'strip 47', '0.95 R']
+  R1_L1_Keff: N40 - N30 negative at 71 of 72; |d_chord| max 0.124, |d_span| max 0.103; fails 0.05 (four) at 44 heights
+  RB_L0_K: N40 - N30 negative at 67 of 72; |d_chord| max 0.074, |d_span| max 0.030; fails 0.05 (four) at 42 heights
+  RB_L0_Keff: N40 - N30 negative at 65 of 72; |d_chord| max 0.074, |d_span| max 0.090; fails 0.05 (four) at 41 heights
+  RB_L1_K: N40 - N30 negative at 69 of 72; |d_chord| max 0.026, |d_span| max 0.028; fails 0.05 (four) at ['112.5', '113.0', 'strip 47', '0.95 R']
+  RB_L1_Keff: N40 - N30 negative at 67 of 72; |d_chord| max 0.030, |d_span| max 0.093; fails 0.05 (four) at ['110.0', '110.5', '111.0', '111.5', '112.0', '112.5', '113.0', 'strip 47', '0.95 R']
+  RS_L0_K: N40 - N30 negative at 66 of 72; |d_chord| max 0.086, |d_span| max 1.660; fails 0.05 (four) at 44 heights
+  RS_L0_Keff: N40 - N30 negative at 65 of 72; |d_chord| max 0.079, |d_span| max 1.810; fails 0.05 (four) at 43 heights
+  RS_L1_K: N40 - N30 negative at 62 of 72; |d_chord| max 0.041, |d_span| max 1.742; fails 0.05 (four) at ['112.0', '112.5', '113.0', 'strip 47', '0.95 R']
+  RS_L1_Keff: N40 - N30 negative at 61 of 72; |d_chord| max 0.072, |d_span| max 1.807; fails 0.05 (four) at ['92.0', '92.5', '111.0', '112.0', '112.5', '113.0', 'strip 47', '0.95 R']
+  RS without the fallback heights {'seven': ['113.0', '87.5', '88.0', '88.5', '89.0', '89.5', '92.0', '92.5', 'strip 37'], 'four': ['113.0', '92.0', '92.5']} L0 K [{'to': 96.0, 'first_fail': 96.5, 'n_pass': 21, 'n': 54}, {'to': 96.0, 'first_fail': 96.5, 'n_pass': 16, 'n': 49}]
+  RS without the fallback heights {'seven': ['113.0', '87.5', '88.0', '88.5', '89.0', '89.5', '92.0', '92.5', 'strip 37'], 'four': ['113.0', '92.0', '92.5']} L0 Keff [{'to': 96.0, 'first_fail': 96.5, 'n_pass': 22, 'n': 54}, {'to': 94.0, 'first_fail': 94.5, 'n_pass': 16, 'n': 49}]
+  RS without the fallback heights {'seven': ['113.0', '87.5', '88.0', '88.5', '89.0', '89.5', '92.0', '92.5', 'strip 37'], 'four': ['113.0', '92.0', '92.5']} L1 K [{'to': 111.5, 'first_fail': 112.0, 'n_pass': 52, 'n': 54}, {'to': 110.5, 'first_fail': 111.0, 'n_pass': 46, 'n': 49}]
+  RS without the fallback heights {'seven': ['113.0', '87.5', '88.0', '88.5', '89.0', '89.5', '92.0', '92.5', 'strip 37'], 'four': ['113.0', '92.0', '92.5']} L1 Keff [{'to': 110.5, 'first_fail': 111.0, 'n_pass': 51, 'n': 54}, {'to': 110.5, 'first_fail': 111.0, 'n_pass': 46, 'n': 49}]
+(5) modes
+  N20_S20 as built: inboard of z 112: [(0.348, 95.3, 'te'), (0.413, 102.8, 'te'), (0.414, 104.0, 'te'), (0.467, 105.0, 'te'), (0.47, 105.9, 'te')]; beyond the web end, not web: [(0.242, 113.1), (0.263, 112.5), (0.376, 114.0)]
+  N20_S20 corrected: inboard of z 112: [(0.406, 102.6, 'te'), (0.407, 103.9, 'te'), (0.461, 106.1, 'te'), (0.461, 105.1, 'te'), (0.489, 97.8, 'te')]; beyond the web end, not web: [(0.242, 113.1), (0.263, 112.5), (0.376, 114.0)]
+  N30_S30 as built: inboard of z 112: [(0.325, 95.3, 'te'), (0.373, 102.8, 'te'), (0.374, 103.9, 'te'), (0.429, 104.7, 'te'), (0.432, 105.7, 'te')]; beyond the web end, not web: [(0.202, 113.1), (0.221, 112.5), (0.329, 113.8)]
+  N30_S30 corrected: inboard of z 112: [(0.366, 102.6, 'te'), (0.367, 103.8, 'te'), (0.422, 104.7, 'te'), (0.422, 105.6, 'te'), (0.452, 97.7, 'te')]; beyond the web end, not web: [(0.202, 113.1), (0.221, 112.5), (0.329, 113.8)]
+  N40_S30 as built: inboard of z 112: [(0.305, 95.4, 'te'), (0.348, 102.7, 'te'), (0.35, 103.9, 'te'), (0.404, 104.7, 'te'), (0.407, 105.4, 'te')]; beyond the web end, not web: [(0.173, 112.9), (0.192, 112.5), (0.298, 113.8)]
+  N40_S30 corrected: inboard of z 112: [(0.341, 102.6, 'te'), (0.342, 103.8, 'te'), (0.397, 104.6, 'te'), (0.397, 105.4, 'te'), (0.427, 97.7, 'te')]; beyond the web end, not web: [(0.173, 112.9), (0.192, 112.5), (0.298, 113.8)]

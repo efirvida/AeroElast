@@ -1,0 +1,12 @@
+Traceback:
+../venv/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tools/tests/test_l5tw_t125_read.py:11: in <module>
+    import l5tw_t125_read as R
+E   ModuleNotFoundError: No module named 'l5tw_t125_read'
+=========================== short test summary info ============================
+ERROR tools/tests/test_l5tw_t125.py
+ERROR tools/tests/test_l5tw_t125_read.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 2 errors during collection !!!!!!!!!!!!!!!!!!!!
+============================== 2 errors in 0.72s ===============================

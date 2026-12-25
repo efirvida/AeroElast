@@ -1,0 +1,174 @@
+{
+ "mesh": "N20_S25",
+ "n": 20,
+ "s": 25,
+ "aspect": 0.8,
+ "sizing_arguments": {
+  "chord_divisions": 20.0,
+  "span_aspect": 0.8,
+  "min_band_elements": 2,
+  "min_band_fraction": 1.0,
+  "h_range": [
+   0.05,
+   0.25
+  ],
+  "skin_reference": "mid",
+  "mesher": "gmsh"
+ },
+ "env": {
+  "OMP_NUM_THREADS": "1",
+  "SCRATCH": "/scratch/leahk/eduardo.donestevez",
+  "SLURM_JOB_ID": "11799692",
+  "V2_BLADE_CACHE_DIR": "/scratch/leahk/eduardo.donestevez/tmp/t125/cache",
+  "V2_BLADE_MESHER": "gmsh"
+ },
+ "cache": {
+  "key": "7757ef0476b8a08cee241690",
+  "existed_before": false,
+  "file_mb": 13.788306
+ },
+ "builder_s": 315.74991822242737,
+ "n_nodes": 46413,
+ "n_elements": 47826,
+ "element_sets": {
+  "allOuterShellEls": 40024,
+  "allWebEls": 7802,
+  "web0": 3918,
+  "web1": 3884
+ },
+ "quality_gate_final": {
+  "passed": true,
+  "violations": {
+   "non_positive_jacobian": 0,
+   "ar_above_limit": 0,
+   "quad_max_angle_above_limit": 0,
+   "min_angle_below_limit": 0
+  },
+  "limits": {
+   "min_jacobian": 0.0,
+   "max_ar": 10.0,
+   "max_quad_angle": 165.0,
+   "min_angle": 5.0
+  },
+  "per_surface": {
+   "skin": {
+    "non_positive_jacobian": 0,
+    "ar_above_limit": 0,
+    "quad_max_angle_above_limit": 0,
+    "min_angle_below_limit": 0
+   },
+   "web0": {
+    "non_positive_jacobian": 0,
+    "ar_above_limit": 0,
+    "quad_max_angle_above_limit": 0,
+    "min_angle_below_limit": 0
+   },
+   "web1": {
+    "non_positive_jacobian": 0,
+    "ar_above_limit": 0,
+    "quad_max_angle_above_limit": 0,
+    "min_angle_below_limit": 0
+   }
+  }
+ },
+ "aspect_ratio": {
+  "all": {
+   "n": 47826,
+   "mean": 1.2795616985267915,
+   "median": 1.191728797032531,
+   "p95": 1.908907843265624,
+   "max": 4.957899186196457,
+   "min_angle_deg_min": 11.763449093447555
+  },
+  "skin": {
+   "n": 40024,
+   "mean": 1.2997719898691134,
+   "median": 1.2066326070297684,
+   "p95": 1.9826744869579211,
+   "max": 4.957899186196457,
+   "min_angle_deg_min": 11.763449093447555
+  },
+  "web": {
+   "n": 7802,
+   "mean": 1.1758835774443646,
+   "median": 1.1304979576560465,
+   "p95": 1.4609030357245267,
+   "max": 2.5096048623797422,
+   "min_angle_deg_min": 40.6042448424087
+  }
+ },
+ "rings": {
+  "n_rings": 804,
+  "ring_nodes_min_med_max": [
+   43,
+   54,
+   98
+  ],
+  "z_first_last_m": [
+   8.431227226757092e-06,
+   117.00007681970301
+  ],
+  "spacing_m": {
+   "mean": 0.14570369662325752,
+   "median": 0.12626835733874486,
+   "min": 0.018322393275312265,
+   "max": 0.2691034889883177
+  }
+ },
+ "spacing_over_chord_at_z": {
+  "20.0": {
+   "z_ring_m": 19.879193857760086,
+   "chord_m": 5.71147581074199,
+   "local_spacing_m": 0.24251636669476184,
+   "chord_over_spacing": 23.550888084723038,
+   "ring_nodes": 79
+  },
+  "40.0": {
+   "z_ring_m": 40.011280146767795,
+   "chord_m": 5.0539959382532,
+   "local_spacing_m": 0.2352198472583673,
+   "chord_over_spacing": 21.486264858857133,
+   "ring_nodes": 69
+  },
+  "60.0": {
+   "z_ring_m": 60.085273094533335,
+   "chord_m": 4.084545870290257,
+   "local_spacing_m": 0.17097894197595664,
+   "chord_over_spacing": 23.889175024048477,
+   "ring_nodes": 58
+  },
+  "80.0": {
+   "z_ring_m": 80.02549556924994,
+   "chord_m": 3.2939345855907045,
+   "local_spacing_m": 0.12495759828848207,
+   "chord_over_spacing": 26.360418499611335,
+   "ring_nodes": 53
+  },
+  "100.0": {
+   "z_ring_m": 99.97820433817547,
+   "chord_m": 2.502702129539271,
+   "local_spacing_m": 0.10227814297189042,
+   "chord_over_spacing": 24.469569517185118,
+   "ring_nodes": 52
+  },
+  "110.0": {
+   "z_ring_m": 110.00966667799344,
+   "chord_m": 2.044377089822884,
+   "local_spacing_m": 0.08432773424895856,
+   "chord_over_spacing": 24.24323513527973,
+   "ring_nodes": 52
+  }
+ },
+ "participant": {
+  "participant_mesh_s": 306.82481026649475,
+  "ok": true,
+  "n_coupling_nodes": 39996,
+  "max_dist_m": 0.0,
+  "unique": true,
+  "subset": true,
+  "viz_nodes": 46413
+ },
+ "build_ok": true,
+ "T119_tool_sha256": "0642f7b885a6a6a48d02dd815fff59c0efdf3fb88f147e782135796b11ea9f0a",
+ "elapsed_s": 700.5250210762024
+}
