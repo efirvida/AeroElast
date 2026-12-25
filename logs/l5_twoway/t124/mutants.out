@@ -1,0 +1,59 @@
+== mutant full_skin
+E             comparison failed
+../tmp/t124/try/test_gmsh_skin.py:421: AssertionError
+E       AssertionError: 
+../tmp/t124/try/test_gmsh_skin.py:433: AssertionError
+FAILED ../tmp/t124/try/test_gmsh_skin.py::test_te_strip_with_a_trace_reinforcement_gets_the_skin_it_lacks
+FAILED ../tmp/t124/try/test_gmsh_skin.py::test_te_strip_stiffness_is_continuous_along_a_tapering_reinforcement
+2 failed, 27 passed in 0.85s
+== mutant threshold
+E       AssertionError: 
+../tmp/t124/try/test_gmsh_skin.py:433: AssertionError
+FAILED ../tmp/t124/try/test_gmsh_skin.py::test_te_strip_stiffness_is_continuous_along_a_tapering_reinforcement
+1 failed, 28 passed in 0.74s
+== mutant trace_is_source
+../tmp/t124/try/test_gmsh_skin.py:417: AssertionError
+E       AssertionError: 
+../tmp/t124/try/test_gmsh_skin.py:433: AssertionError
+E       AssertionError: assert (2 == 2 and LaminateCell(surface='skin', nd_bounds=(0.0, 0.01), xyz=((0.0, 0.0, 0.0), (0.0, 0.0, 0.0)), layers=(LayerSample(name='... [4460
+../tmp/t124/try/test_gmsh_skin.py:450: AssertionError
+../tmp/t124/try/test_gmsh_skin.py:476: AssertionError
+FAILED ../tmp/t124/try/test_gmsh_skin.py::test_te_strip_with_a_trace_reinforcement_gets_the_skin_it_lacks
+FAILED ../tmp/t124/try/test_gmsh_skin.py::test_te_strip_stiffness_is_continuous_along_a_tapering_reinforcement
+FAILED ../tmp/t124/try/test_gmsh_skin.py::test_te_coating_only_elements_take_the_laminate_not_a_neighbouring_trace_strip
+FAILED ../tmp/t124/try/test_gmsh_skin.py::test_te_fill_leaves_skinless_elements_away_from_the_te_and_unsupported_bands_alone
+4 failed, 25 passed in 0.84s
+== mutant old_criterion
+../tmp/t124/try/test_gmsh_skin.py:417: AssertionError
+E       AssertionError: 
+../tmp/t124/try/test_gmsh_skin.py:433: AssertionError
+../tmp/t124/try/test_gmsh_skin.py:450: AssertionError
+../tmp/t124/try/test_gmsh_skin.py:460: AssertionError
+../tmp/t124/try/test_gmsh_skin.py:476: AssertionError
+FAILED ../tmp/t124/try/test_gmsh_skin.py::test_te_strip_with_a_trace_reinforcement_gets_the_skin_it_lacks
+FAILED ../tmp/t124/try/test_gmsh_skin.py::test_te_strip_stiffness_is_continuous_along_a_tapering_reinforcement
+FAILED ../tmp/t124/try/test_gmsh_skin.py::test_te_coating_only_elements_take_the_laminate_not_a_neighbouring_trace_strip
+FAILED ../tmp/t124/try/test_gmsh_skin.py::test_te_strip_is_topped_up_through_a_coating_only_row
+FAILED ../tmp/t124/try/test_gmsh_skin.py::test_te_fill_leaves_skinless_elements_away_from_the_te_and_unsupported_bands_alone
+5 failed, 24 passed in 0.85s
+== mutant no_seam
+../tmp/t124/try/test_gmsh_skin.py:349: AssertionError
+../tmp/t124/try/test_gmsh_skin.py:470: AssertionError
+FAILED ../tmp/t124/try/test_gmsh_skin.py::test_te_coating_fill_gives_a_te_coating_band_the_laminate_of_its_own_side
+FAILED ../tmp/t124/try/test_gmsh_skin.py::test_te_fill_leaves_skinless_elements_away_from_the_te_and_unsupported_bands_alone
+2 failed, 27 passed in 0.78s
+== mutant any_missing
+../tmp/t124/try/test_gmsh_skin.py:349: AssertionError
+../tmp/t124/try/test_gmsh_skin.py:368: AssertionError
+../tmp/t124/try/test_gmsh_skin.py:417: AssertionError
+E       AssertionError: 
+../tmp/t124/try/test_gmsh_skin.py:433: AssertionError
+../tmp/t124/try/test_gmsh_skin.py:450: AssertionError
+../tmp/t124/try/test_gmsh_skin.py:460: AssertionError
+FAILED ../tmp/t124/try/test_gmsh_skin.py::test_te_coating_fill_gives_a_te_coating_band_the_laminate_of_its_own_side
+FAILED ../tmp/t124/try/test_gmsh_skin.py::test_te_coating_fill_finds_a_band_touching_only_one_seam_side
+FAILED ../tmp/t124/try/test_gmsh_skin.py::test_te_strip_with_a_trace_reinforcement_gets_the_skin_it_lacks
+FAILED ../tmp/t124/try/test_gmsh_skin.py::test_te_strip_stiffness_is_continuous_along_a_tapering_reinforcement
+FAILED ../tmp/t124/try/test_gmsh_skin.py::test_te_coating_only_elements_take_the_laminate_not_a_neighbouring_trace_strip
+FAILED ../tmp/t124/try/test_gmsh_skin.py::test_te_strip_is_topped_up_through_a_coating_only_row
+6 failed, 23 passed in 1.00s

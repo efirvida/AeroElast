@@ -1,0 +1,163 @@
+{
+ "N15_S30": {
+  "skin": 38057,
+  "old_rule_reproduces_cached_thickness": 38057,
+  "coating_only": 614,
+  "filled_old": 614,
+  "changed_from_literal_new": 762,
+  "differ_old_new": 148,
+  "eta": [
+   0.7583352484006567,
+   0.8156055179288
+  ],
+  "h_before": [
+   1.0069092049808859,
+   2.9962915763296563
+  ],
+  "h_after": [
+   2.9151432035162657,
+   3.351912309092105
+  ],
+  "coating_only_differ": 0,
+  "ex": [],
+  "unfilled_bare": 0
+ },
+ "N20_S15": {
+  "skin": 24577,
+  "old_rule_reproduces_cached_thickness": 24577,
+  "coating_only": 326,
+  "filled_old": 326,
+  "changed_from_literal_new": 404,
+  "differ_old_new": 78,
+  "eta": [
+   0.7589490587878086,
+   0.8158177601411999
+  ],
+  "h_before": [
+   1.0048753642666541,
+   2.966881956487969
+  ],
+  "h_after": [
+   2.9129632300961976,
+   3.2076269366020123
+  ],
+  "coating_only_differ": 0,
+  "ex": [],
+  "unfilled_bare": 0
+ },
+ "N20_S20": {
+  "skin": 33119,
+  "old_rule_reproduces_cached_thickness": 33119,
+  "coating_only": 424,
+  "filled_old": 424,
+  "changed_from_literal_new": 524,
+  "differ_old_new": 100,
+  "eta": [
+   0.7591410415459966,
+   0.8158177601411999
+  ],
+  "h_before": [
+   1.0048753642666541,
+   2.9576834481983565
+  ],
+  "h_after": [
+   2.9129632300961976,
+   3.1972273723329296
+  ],
+  "coating_only_differ": 0,
+  "ex": [],
+  "unfilled_bare": 0
+ },
+ "N20_S25": {
+  "skin": 40024,
+  "old_rule_reproduces_cached_thickness": 40024,
+  "coating_only": 518,
+  "filled_old": 518,
+  "changed_from_literal_new": 638,
+  "differ_old_new": 120,
+  "eta": [
+   0.7583352484006567,
+   0.8155058297523666
+  ],
+  "h_before": [
+   1.0078644808879034,
+   2.9962915763296563
+  ],
+  "h_after": [
+   2.9129632300961976,
+   3.2364318138165027
+  ],
+  "coating_only_differ": 0,
+  "ex": [],
+  "unfilled_bare": 0
+ },
+ "N20_S30": {
+  "skin": 49002,
+  "old_rule_reproduces_cached_thickness": 49002,
+  "coating_only": 612,
+  "filled_old": 612,
+  "changed_from_literal_new": 756,
+  "differ_old_new": 144,
+  "eta": [
+   0.7583352484006567,
+   0.8155058297523666
+  ],
+  "h_before": [
+   1.0078644808879034,
+   2.9962915763296563
+  ],
+  "h_after": [
+   2.9129632300961976,
+   3.2364318138164445
+  ],
+  "coating_only_differ": 0,
+  "ex": [],
+  "unfilled_bare": 0
+ },
+ "N30_S30": {
+  "skin": 70722,
+  "old_rule_reproduces_cached_thickness": 70722,
+  "coating_only": 658,
+  "filled_old": 658,
+  "changed_from_literal_new": 804,
+  "differ_old_new": 146,
+  "eta": [
+   0.7583352484006567,
+   0.8160300023327333
+  ],
+  "h_before": [
+   1.0028415237523787,
+   2.9962915763296563
+  ],
+  "h_after": [
+   2.9122953857396325,
+   3.2010972151460826
+  ],
+  "coating_only_differ": 0,
+  "ex": [],
+  "unfilled_bare": 0
+ },
+ "N40_S30": {
+  "skin": 93567,
+  "old_rule_reproduces_cached_thickness": 93567,
+  "coating_only": 684,
+  "filled_old": 684,
+  "changed_from_literal_new": 832,
+  "differ_old_new": 148,
+  "eta": [
+   0.7583352484006567,
+   0.8159904454593999
+  ],
+  "h_before": [
+   1.0032205830290577,
+   2.9962915763296563
+  ],
+  "h_after": [
+   2.9122953857396325,
+   3.216756598670627
+  ],
+  "coating_only_differ": 0,
+  "ex": [],
+  "unfilled_bare": 0
+ }
+}

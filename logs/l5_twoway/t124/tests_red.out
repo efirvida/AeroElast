@@ -1,0 +1,50 @@
+============================= test session starts ==============================
+collected 29 items
+
+tests/software/mesh/test_gmsh_skin.py .......................FFFFF.      [100%]
+
+=================================== FAILURES ===================================
+_______ test_te_strip_with_a_trace_reinforcement_gets_the_skin_it_lacks ________
+tests/software/mesh/test_gmsh_skin.py:417: in test_te_strip_with_a_trace_reinforcement_gets_the_skin_it_lacks
+    assert n == 2
+E   assert 0 == 2
+_____ test_te_strip_stiffness_is_continuous_along_a_tapering_reinforcement _____
+tests/software/mesh/test_gmsh_skin.py:433: in test_te_strip_stiffness_is_continuous_along_a_tapering_reinforcement
+    np.testing.assert_allclose(h, 1e-3 + np.maximum(t, 2e-3), rtol=1e-12)
+E   AssertionError: 
+E   Not equal to tolerance rtol=1e-12, atol=0
+E   
+E   Mismatched elements: 40 / 86 (46.5%)
+E   First 5 mismatches are at indices:
+E    [41]: 0.00295 (ACTUAL), 0.003 (DESIRED)
+E    [42]: 0.0029 (ACTUAL), 0.003 (DESIRED)
+E    [43]: 0.00285 (ACTUAL), 0.003 (DESIRED)
+E    [44]: 0.0028 (ACTUAL), 0.003 (DESIRED)
+E    [45]: 0.00275 (ACTUAL), 0.003 (DESIRED)
+E   Max absolute difference among violations: 0.00195
+E   Max relative difference among violations: 0.65
+E    ACTUAL: array([0.005  , 0.00495, 0.0049 , 0.00485, 0.0048 , 0.00475, 0.0047 ,
+E          0.00465, 0.0046 , 0.00455, 0.0045 , 0.00445, 0.0044 , 0.00435,
+E          0.0043 , 0.00425, 0.0042 , 0.00415, 0.0041 , 0.00405, 0.004  ,...
+E    DESIRED: array([0.005  , 0.00495, 0.0049 , 0.00485, 0.0048 , 0.00475, 0.0047 ,
+E          0.00465, 0.0046 , 0.00455, 0.0045 , 0.00445, 0.0044 , 0.00435,
+E          0.0043 , 0.00425, 0.0042 , 0.00415, 0.0041 , 0.00405, 0.004  ,...
+_ test_te_coating_only_elements_take_the_laminate_not_a_neighbouring_trace_strip _
+tests/software/mesh/test_gmsh_skin.py:450: in test_te_coating_only_elements_take_the_laminate_not_a_neighbouring_trace_strip
+    assert n == 2 and cells[2] is lam[1]
+E   assert (1 == 2)
+____________ test_te_strip_is_topped_up_through_a_coating_only_row _____________
+tests/software/mesh/test_gmsh_skin.py:460: in test_te_strip_is_topped_up_through_a_coating_only_row
+    assert n == 2 and cells[2] is lam
+E   assert (0 == 2)
+_ test_te_fill_leaves_skinless_elements_away_from_the_te_and_unsupported_bands_alone _
+tests/software/mesh/test_gmsh_skin.py:476: in test_te_fill_leaves_skinless_elements_away_from_the_te_and_unsupported_bands_alone
+    assert n == 0 and all(x is y for x, y in zip(cells, src, strict=True))
+E   assert (1 == 0)
+=========================== short test summary info ============================
+FAILED tests/software/mesh/test_gmsh_skin.py::test_te_strip_with_a_trace_reinforcement_gets_the_skin_it_lacks
+FAILED tests/software/mesh/test_gmsh_skin.py::test_te_strip_stiffness_is_continuous_along_a_tapering_reinforcement
+FAILED tests/software/mesh/test_gmsh_skin.py::test_te_coating_only_elements_take_the_laminate_not_a_neighbouring_trace_strip
+FAILED tests/software/mesh/test_gmsh_skin.py::test_te_strip_is_topped_up_through_a_coating_only_row
+FAILED tests/software/mesh/test_gmsh_skin.py::test_te_fill_leaves_skinless_elements_away_from_the_te_and_unsupported_bands_alone
+========================= 5 failed, 24 passed in 1.04s =========================

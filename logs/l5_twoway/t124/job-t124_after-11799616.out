@@ -1,0 +1,20 @@
+job 11799616 T124 after [4|N20_S20 8|N30_S30] start 2026-12-24T21:22:33-03:00; tree 2280cdc9; nodes sdumont[6072-6073]; cpus here 7
+[1] WARNING:aeroelast.solvers.bem.fsi_participant:BEM twist estimator box_skin: strips [0, 1, 2, 3, 37, 48, 49, 50, 51, 52] have no junction window within 1.0 m (or fewer than three box nodes) and read the ring (production) estimator
+[1] WARNING:aeroelast.solvers.bem.force_projection:BEM->shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=53 skipped_rings=0 (rings, in 0 of 53 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+[1] [   348s] N20_S20_after: 38485 nodes, key bbec9dac48ff0c2727d84ad4; load against T119's {'force_rel': 1.4216153339052294e-15, 'moment_rel': 1.6749669742119284e-07}
+[1] [   446s] N20_S20_after L0 K: tip flap 14.46309 edge -1.47051
+[1] [   448s] N20_S20_after L1 K: tip flap 14.46316 edge -1.47043
+[1] [   469s] N20_S20_after L0 Keff: tip flap 14.23077 edge -1.44200
+[1] [   472s] N20_S20_after L1 Keff: tip flap 14.23087 edge -1.44174
+[1] [   473s] saved
+[1] (N20_S20) rc 0
+[2] WARNING:aeroelast.solvers.bem.fsi_participant:BEM twist estimator box_skin: strips [0, 1, 2, 3, 48, 49, 50, 51, 52] have no junction window within 1.0 m (or fewer than three box nodes) and read the ring (production) estimator
+[2] WARNING:aeroelast.solvers.bem.force_projection:BEM->shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=53 skipped_rings=0 (rings, in 0 of 53 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+[2] [   750s] N30_S30_after: 83953 nodes, key 37a4e7c01bb04ff47260cf5c; load against T119's {'force_rel': 6.238922844682565e-16, 'moment_rel': 2.576793845701915e-07}
+[2] [  1024s] N30_S30_after L0 K: tip flap 14.45412 edge -1.46855
+[2] [  1027s] N30_S30_after L1 K: tip flap 14.45474 edge -1.46859
+[2] [  1088s] N30_S30_after L0 Keff: tip flap 14.22605 edge -1.43909
+[2] [  1091s] N30_S30_after L1 Keff: tip flap 14.22657 edge -1.43899
+[2] [  1093s] saved
+[2] (N30_S30) rc 0
+end 2026-12-24T21:40:49-03:00; failed=0

@@ -1,0 +1,20 @@
+job 11799601 T124 before [4|N20_S20 8|N30_S30] start 2026-12-24T21:06:15-03:00; tree 2280cdc9; nodes sdumont[6072-6073]; cpus here 7
+[1] WARNING:aeroelast.solvers.bem.fsi_participant:BEM twist estimator box_skin: strips [0, 1, 2, 3, 37, 48, 49, 50, 51, 52] have no junction window within 1.0 m (or fewer than three box nodes) and read the ring (production) estimator
+[1] WARNING:aeroelast.solvers.bem.force_projection:BEM->shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=53 skipped_rings=0 (rings, in 0 of 53 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+[1] [   277s] N20_S20_before: 38485 nodes, key 077490331d0e3e7f0e7aaac8; load against T119's {'node_rel_l2': 2.927641938516476e-15, 'force_rel': 2.0915930061106505e-16, 'moment_rel': 2.899151466292986e-16, 'pass': True}
+[1] [   376s] N20_S20_before L0 K: tip flap 14.46407 edge -1.47103
+[1] [   379s] N20_S20_before L1 K: tip flap 14.46409 edge -1.47094
+[1] [   400s] N20_S20_before L0 Keff: tip flap 14.23159 edge -1.44238
+[1] [   403s] N20_S20_before L1 Keff: tip flap 14.23166 edge -1.44213
+[1] [   404s] saved
+[1] (N20_S20) rc 0
+[2] WARNING:aeroelast.solvers.bem.fsi_participant:BEM twist estimator box_skin: strips [0, 1, 2, 3, 48, 49, 50, 51, 52] have no junction window within 1.0 m (or fewer than three box nodes) and read the ring (production) estimator
+[2] WARNING:aeroelast.solvers.bem.force_projection:BEM->shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=53 skipped_rings=0 (rings, in 0 of 53 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+[2] [   577s] N30_S30_before: 83953 nodes, key e975ab3a063eaab8a402f580; load against T119's {'node_rel_l2': 3.533169863454394e-15, 'force_rel': 3.15373405955719e-16, 'moment_rel': 4.1527175236063157e-16, 'pass': True}
+[2] [   855s] N30_S30_before L0 K: tip flap 14.45507 edge -1.46899
+[2] [   859s] N30_S30_before L1 K: tip flap 14.45567 edge -1.46903
+[2] [   920s] N30_S30_before L0 Keff: tip flap 14.22686 edge -1.43937
+[2] [   923s] N30_S30_before L1 Keff: tip flap 14.22735 edge -1.43928
+[2] [   925s] saved
+[2] (N30_S30) rc 0
+end 2026-12-24T21:21:57-03:00; failed=0
