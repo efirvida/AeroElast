@@ -1,0 +1,3220 @@
+{
+ "aeroelast": "/scratch/leahk/eduardo.donestevez/tmp/l5_t116/pp_before/aeroelast/__init__.py",
+ "keypoints_sha256": "1c8b407ff372b8fea5a6582039aa8a0ee82b8b8efcadddff7c26f0d81668a1ac",
+ "stations": [
+  {
+   "eta": 0.0,
+   "thickness_m": {
+    "LE_reinforcement": 0.0,
+    "TE_reinforcement_SS": 0.0,
+    "TE_reinforcement_PS": 0.0
+   },
+   "plain": {
+    "ok": false,
+    "error": "ValueError: zero-size array to reduction operation minimum which has no identity",
+    "line": 165
+   },
+   "floor": {
+    "ok": false,
+    "error": "IndexError: list index out of range",
+    "line": null
+   }
+  },
+  {
+   "eta": 0.02040816326530612,
+   "thickness_m": {
+    "LE_reinforcement": 0.0,
+    "TE_reinforcement_SS": 0.0,
+    "TE_reinforcement_PS": 0.0
+   },
+   "plain": {
+    "ok": false,
+    "error": "ValueError: zero-size array to reduction operation minimum which has no identity",
+    "line": 165
+   },
+   "floor": {
+    "ok": false,
+    "error": "IndexError: list index out of range",
+    "line": null
+   }
+  },
+  {
+   "eta": 0.04081632653061224,
+   "thickness_m": {
+    "LE_reinforcement": 0.0,
+    "TE_reinforcement_SS": 0.0,
+    "TE_reinforcement_PS": 0.0
+   },
+   "plain": {
+    "ok": false,
+    "error": "ValueError: zero-size array to reduction operation minimum which has no identity",
+    "line": 165
+   },
+   "floor": {
+    "ok": false,
+    "error": "IndexError: list index out of range",
+    "line": null
+   }
+  },
+  {
+   "eta": 0.061224489795918366,
+   "thickness_m": {
+    "LE_reinforcement": 0.0,
+    "TE_reinforcement_SS": 0.0,
+    "TE_reinforcement_PS": 0.0
+   },
+   "plain": {
+    "ok": false,
+    "error": "ValueError: zero-size array to reduction operation minimum which has no identity",
+    "line": 165
+   },
+   "floor": {
+    "ok": false,
+    "error": "IndexError: list index out of range",
+    "line": null
+   }
+  },
+  {
+   "eta": 0.08163265306122448,
+   "thickness_m": {
+    "LE_reinforcement": 0.0,
+    "TE_reinforcement_SS": 0.0,
+    "TE_reinforcement_PS": 0.0
+   },
+   "plain": {
+    "ok": false,
+    "error": "ValueError: zero-size array to reduction operation minimum which has no identity",
+    "line": 165
+   },
+   "floor": {
+    "ok": false,
+    "error": "IndexError: list index out of range",
+    "line": null
+   }
+  },
+  {
+   "eta": 0.1020408163265306,
+   "thickness_m": {
+    "LE_reinforcement": 0.0029970845481049565,
+    "TE_reinforcement_SS": 0.013972585306122443,
+    "TE_reinforcement_PS": 0.013972585306122443
+   },
+   "plain": {
+    "ok": true,
+    "leband_mm": 400.0,
+    "teband_mm": 750.0,
+    "key_points": "e4e13610da3a92b02e792d3ca72f7e62c198cc75f981587d04dd0dfaf2aa53ee",
+    "key_arcs": "d02feff30809c31cd509b5c256ef64b7081f8b0ebda592df3109875b793c0df4",
+    "key_cpos": "bb2c92c35e1d6798b2e3de36e83c9352431fe1307c4ca57265eeaf376369ebc8",
+    "key_areas": "48097da6790863a926357f87fde8f997eee0964dd56f9f749e05aaf4f2230159",
+    "le_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "te_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "web_arcs": "75c1bf27036365118f7071811cbf818549f3e5663c274696212c627f1f3de563",
+    "web_cpos": "6f05003279a9f701bbef98b9f9c7fbdcee6ed0fe158d6fd237ca3fce98347aa3",
+    "web_points": "e66ba8b4b75f6d1381c58415f49e785c6884f311dd914583ea6622b13474369a",
+    "web_areas": "4b53b0acf8d48a5e314e9b37338e4712ace272e756b74dea43c5e9261118dbaf",
+    "web_width": "d2144cd4a527828a63985917838a2466e37c411c9661190789822ce6ffe8d423",
+    "web_bonds": "ee232007445a2042959ba0c8703b90ff8d3ffe1ed4aefb3332cba910335a2687",
+    "stacks": "5a718bcba821d2ae5f7ded3617b99b31f6872259b8c349c296a92f563a918d07",
+    "finite": true,
+    "reinforcement_m3": {
+     "LE_reinforcement": 0.07192210812589643,
+     "TE_reinforcement_SS": 0.31402191304888427,
+     "TE_reinforcement_PS": 0.3122691093156213
+    },
+    "region_width_m": {
+     "le_hp": 0.4,
+     "le_lp": 0.4,
+     "te_hp": 0.75,
+     "te_lp": 0.75
+    }
+   },
+   "floor": {
+    "ok": true,
+    "leband_mm": 400.0,
+    "teband_mm": 750.0,
+    "key_points": "e4e13610da3a92b02e792d3ca72f7e62c198cc75f981587d04dd0dfaf2aa53ee",
+    "key_arcs": "d02feff30809c31cd509b5c256ef64b7081f8b0ebda592df3109875b793c0df4",
+    "key_cpos": "bb2c92c35e1d6798b2e3de36e83c9352431fe1307c4ca57265eeaf376369ebc8",
+    "key_areas": "48097da6790863a926357f87fde8f997eee0964dd56f9f749e05aaf4f2230159",
+    "le_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "te_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "web_arcs": "75c1bf27036365118f7071811cbf818549f3e5663c274696212c627f1f3de563",
+    "web_cpos": "6f05003279a9f701bbef98b9f9c7fbdcee6ed0fe158d6fd237ca3fce98347aa3",
+    "web_points": "e66ba8b4b75f6d1381c58415f49e785c6884f311dd914583ea6622b13474369a",
+    "web_areas": "4b53b0acf8d48a5e314e9b37338e4712ace272e756b74dea43c5e9261118dbaf",
+    "web_width": "d2144cd4a527828a63985917838a2466e37c411c9661190789822ce6ffe8d423",
+    "web_bonds": "ee232007445a2042959ba0c8703b90ff8d3ffe1ed4aefb3332cba910335a2687",
+    "stacks": "5a718bcba821d2ae5f7ded3617b99b31f6872259b8c349c296a92f563a918d07",
+    "finite": true,
+    "reinforcement_m3": {
+     "LE_reinforcement": 0.07192210812589643,
+     "TE_reinforcement_SS": 0.31402191304888427,
+     "TE_reinforcement_PS": 0.3122691093156213
+    },
+    "region_width_m": {
+     "le_hp": 0.4,
+     "le_lp": 0.4,
+     "te_hp": 0.75,
+     "te_lp": 0.75
+    }
+   }
+  },
+  {
+   "eta": 0.12244897959183673,
+   "thickness_m": {
+    "LE_reinforcement": 0.0029679300291545196,
+    "TE_reinforcement_SS": 0.02111763836734694,
+    "TE_reinforcement_PS": 0.02111763836734694
+   },
+   "plain": {
+    "ok": true,
+    "leband_mm": 400.0,
+    "teband_mm": 750.0,
+    "key_points": "76129b9e3c92923ba85f6c9ac7c35c60f217a72c474f444d70cafe5cee76c878",
+    "key_arcs": "762a78c0649214600eef4bdeca94bbfb6bbeb36809cec887dec36dcff227d067",
+    "key_cpos": "0eaf98913f84a4d9094b0b7ba3ba5810b64274e628dc62f00211b8e3f45d0b78",
+    "key_areas": "282e7b78415e777c69d7453d281c9e00d99e6c9d09cf68de8f38978f728bd46c",
+    "le_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "te_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "web_arcs": "6c886c8fed52f43fb74eff680d00e6c42c1fb51dd3e486b0a4600614cad99851",
+    "web_cpos": "0245cc360a75277016a0e84c125934b550273e08e5ba6bf6fe965b1be54e5bcd",
+    "web_points": "e319448b75b5a5c16163f6b6753d14c616d024d0d3b5aed49f2659129491880f",
+    "web_areas": "25a31aca74eaae8084bec4c9f367b7ae27943da306744395db66d3d04da52915",
+    "web_width": "7f3da762267cafe0db61f4989b2fb501644ddebe3e4bff768463c53e43e11a6c",
+    "web_bonds": "ee232007445a2042959ba0c8703b90ff8d3ffe1ed4aefb3332cba910335a2687",
+    "stacks": "2fe9f627b1972a07758bc0ffc6fd95b6867e57dc33c9b571db80cb79dee190c3",
+    "finite": true,
+    "reinforcement_m3": {
+     "LE_reinforcement": 0.07120978242937542,
+     "TE_reinforcement_SS": 0.47480313264429325,
+     "TE_reinforcement_PS": 0.4746289723468104
+    },
+    "region_width_m": {
+     "le_hp": 0.4,
+     "le_lp": 0.4,
+     "te_hp": 0.75,
+     "te_lp": 0.75
+    }
+   },
+   "floor": {
+    "ok": true,
+    "leband_mm": 400.0,
+    "teband_mm": 750.0,
+    "key_points": "76129b9e3c92923ba85f6c9ac7c35c60f217a72c474f444d70cafe5cee76c878",
+    "key_arcs": "762a78c0649214600eef4bdeca94bbfb6bbeb36809cec887dec36dcff227d067",
+    "key_cpos": "0eaf98913f84a4d9094b0b7ba3ba5810b64274e628dc62f00211b8e3f45d0b78",
+    "key_areas": "282e7b78415e777c69d7453d281c9e00d99e6c9d09cf68de8f38978f728bd46c",
+    "le_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "te_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "web_arcs": "6c886c8fed52f43fb74eff680d00e6c42c1fb51dd3e486b0a4600614cad99851",
+    "web_cpos": "0245cc360a75277016a0e84c125934b550273e08e5ba6bf6fe965b1be54e5bcd",
+    "web_points": "e319448b75b5a5c16163f6b6753d14c616d024d0d3b5aed49f2659129491880f",
+    "web_areas": "25a31aca74eaae8084bec4c9f367b7ae27943da306744395db66d3d04da52915",
+    "web_width": "7f3da762267cafe0db61f4989b2fb501644ddebe3e4bff768463c53e43e11a6c",
+    "web_bonds": "ee232007445a2042959ba0c8703b90ff8d3ffe1ed4aefb3332cba910335a2687",
+    "stacks": "2fe9f627b1972a07758bc0ffc6fd95b6867e57dc33c9b571db80cb79dee190c3",
+    "finite": true,
+    "reinforcement_m3": {
+     "LE_reinforcement": 0.07120978242937542,
+     "TE_reinforcement_SS": 0.47480313264429325,
+     "TE_reinforcement_PS": 0.4746289723468104
+    },
+    "region_width_m": {
+     "le_hp": 0.4,
+     "le_lp": 0.4,
+     "te_hp": 0.75,
+     "te_lp": 0.75
+    }
+   }
+  },
+  {
+   "eta": 0.14285714285714285,
+   "thickness_m": {
+    "LE_reinforcement": 0.0029387755102040823,
+    "TE_reinforcement_SS": 0.028262691428571428,
+    "TE_reinforcement_PS": 0.028262691428571428
+   },
+   "plain": {
+    "ok": true,
+    "leband_mm": 400.0,
+    "teband_mm": 750.0,
+    "key_points": "922da603a80c0d2ebeba0968d8e516f49c1f47aec10dc0df953899cd63bda44d",
+    "key_arcs": "c55d13ee20e9832c5e60db83f30d85d12f04f9d168c6ff479af2092983dc9d99",
+    "key_cpos": "88ffaf25b511d934d6a6008ff70abeca47f0788b6b75049ddad31b5d80268bbb",
+    "key_areas": "e2d7f7d9a834ae0ef876af5d9aefb5558ef6fe978c250f5c55278a24d965cf55",
+    "le_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "te_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "web_arcs": "aec859d3a67dd1ae03d03ea63aeada58445e5fc7ec720b9dc73c4a00b4d6b534",
+    "web_cpos": "ede78921b9a0fb75f1c0217dd453fa3d03ce9b29089f20f5b9f11386c28c5da5",
+    "web_points": "31aa531d0f39870f7dae764cc7b0c6ab8c1c0a0539cd8c3df57d8d9bc5717fb0",
+    "web_areas": "dcf75a6022e3fd60be04d6755681c5e1381c9f8f67e648f11bd329c45eb8884c",
+    "web_width": "674b41452e8b19b32c4ccb51d269050ad64fdaaf80d0354fe35f8a1d1847cbce",
+    "web_bonds": "ee232007445a2042959ba0c8703b90ff8d3ffe1ed4aefb3332cba910335a2687",
+    "stacks": "a4950626131efeeaf160de510478086322916cf7e0532235259867acea1f8b02",
+    "finite": true,
+    "reinforcement_m3": {
+     "LE_reinforcement": 0.07049898342828129,
+     "TE_reinforcement_SS": 0.6356323060785573,
+     "TE_reinforcement_PS": 0.6329688975646318
+    },
+    "region_width_m": {
+     "le_hp": 0.4,
+     "le_lp": 0.4,
+     "te_hp": 0.75,
+     "te_lp": 0.75
+    }
+   },
+   "floor": {
+    "ok": true,
+    "leband_mm": 400.0,
+    "teband_mm": 750.0,
+    "key_points": "922da603a80c0d2ebeba0968d8e516f49c1f47aec10dc0df953899cd63bda44d",
+    "key_arcs": "c55d13ee20e9832c5e60db83f30d85d12f04f9d168c6ff479af2092983dc9d99",
+    "key_cpos": "88ffaf25b511d934d6a6008ff70abeca47f0788b6b75049ddad31b5d80268bbb",
+    "key_areas": "e2d7f7d9a834ae0ef876af5d9aefb5558ef6fe978c250f5c55278a24d965cf55",
+    "le_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "te_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "web_arcs": "aec859d3a67dd1ae03d03ea63aeada58445e5fc7ec720b9dc73c4a00b4d6b534",
+    "web_cpos": "ede78921b9a0fb75f1c0217dd453fa3d03ce9b29089f20f5b9f11386c28c5da5",
+    "web_points": "31aa531d0f39870f7dae764cc7b0c6ab8c1c0a0539cd8c3df57d8d9bc5717fb0",
+    "web_areas": "dcf75a6022e3fd60be04d6755681c5e1381c9f8f67e648f11bd329c45eb8884c",
+    "web_width": "674b41452e8b19b32c4ccb51d269050ad64fdaaf80d0354fe35f8a1d1847cbce",
+    "web_bonds": "ee232007445a2042959ba0c8703b90ff8d3ffe1ed4aefb3332cba910335a2687",
+    "stacks": "a4950626131efeeaf160de510478086322916cf7e0532235259867acea1f8b02",
+    "finite": true,
+    "reinforcement_m3": {
+     "LE_reinforcement": 0.07049898342828129,
+     "TE_reinforcement_SS": 0.6356323060785573,
+     "TE_reinforcement_PS": 0.6329688975646318
+    },
+    "region_width_m": {
+     "le_hp": 0.4,
+     "le_lp": 0.4,
+     "te_hp": 0.75,
+     "te_lp": 0.75
+    }
+   }
+  },
+  {
+   "eta": 0.16326530612244897,
+   "thickness_m": {
+    "LE_reinforcement": 0.0029096209912536446,
+    "TE_reinforcement_SS": 0.030560909387755103,
+    "TE_reinforcement_PS": 0.030560909387755103
+   },
+   "plain": {
+    "ok": true,
+    "leband_mm": 400.0,
+    "teband_mm": 750.0,
+    "key_points": "1ec4290c22e2ff3ff0d2a29ef89677087b3f3a079d3ced6a3b210d6564084eb3",
+    "key_arcs": "d288c4f6d7fac561b995ec9cf3ed3b5a4ca501a5a1987e89bc652d83db651b9a",
+    "key_cpos": "efbbeaea3ee04df1b493fe9244227979b48c12669f52a52e2835d00e0e1f0f26",
+    "key_areas": "d164dc25ab72c8f70c197c7805cee5299f1b3e665d0ddc365c8a88f61f2cc467",
+    "le_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "te_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "web_arcs": "634dc4f2c15ddd4cd7685876a351382c71d3be8a2497f1a7c178b001b820ed3c",
+    "web_cpos": "aecbfe54d6607d42a7da51d4f983f0d14040c332b26af0b5cacd4994669549a3",
+    "web_points": "9857293b77433b9ff81192a4e47e67cfd3b9c58f025a61ec20c8d666f6ce4a1b",
+    "web_areas": "2d4b477c1646438010ba98dd8c8fb460517bfc7aa37368e98c3c9da5a4911fad",
+    "web_width": "1d03201a92715004f41636602fa65d94937e2906525dec282814999b0c9c803d",
+    "web_bonds": "ee232007445a2042959ba0c8703b90ff8d3ffe1ed4aefb3332cba910335a2687",
+    "stacks": "769ec7a9277b2697a9dc4c9df97b9a29c44c621beb756a91a217f54db68eca37",
+    "finite": true,
+    "reinforcement_m3": {
+     "LE_reinforcement": 0.06979260626903529,
+     "TE_reinforcement_SS": 0.6873679673602411,
+     "TE_reinforcement_PS": 0.6837364075471069
+    },
+    "region_width_m": {
+     "le_hp": 0.4,
+     "le_lp": 0.4,
+     "te_hp": 0.75,
+     "te_lp": 0.75
+    }
+   },
+   "floor": {
+    "ok": true,
+    "leband_mm": 400.0,
+    "teband_mm": 750.0,
+    "key_points": "1ec4290c22e2ff3ff0d2a29ef89677087b3f3a079d3ced6a3b210d6564084eb3",
+    "key_arcs": "d288c4f6d7fac561b995ec9cf3ed3b5a4ca501a5a1987e89bc652d83db651b9a",
+    "key_cpos": "efbbeaea3ee04df1b493fe9244227979b48c12669f52a52e2835d00e0e1f0f26",
+    "key_areas": "d164dc25ab72c8f70c197c7805cee5299f1b3e665d0ddc365c8a88f61f2cc467",
+    "le_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "te_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "web_arcs": "634dc4f2c15ddd4cd7685876a351382c71d3be8a2497f1a7c178b001b820ed3c",
+    "web_cpos": "aecbfe54d6607d42a7da51d4f983f0d14040c332b26af0b5cacd4994669549a3",
+    "web_points": "9857293b77433b9ff81192a4e47e67cfd3b9c58f025a61ec20c8d666f6ce4a1b",
+    "web_areas": "2d4b477c1646438010ba98dd8c8fb460517bfc7aa37368e98c3c9da5a4911fad",
+    "web_width": "1d03201a92715004f41636602fa65d94937e2906525dec282814999b0c9c803d",
+    "web_bonds": "ee232007445a2042959ba0c8703b90ff8d3ffe1ed4aefb3332cba910335a2687",
+    "stacks": "769ec7a9277b2697a9dc4c9df97b9a29c44c621beb756a91a217f54db68eca37",
+    "finite": true,
+    "reinforcement_m3": {
+     "LE_reinforcement": 0.06979260626903529,
+     "TE_reinforcement_SS": 0.6873679673602411,
+     "TE_reinforcement_PS": 0.6837364075471069
+    },
+    "region_width_m": {
+     "le_hp": 0.4,
+     "le_lp": 0.4,
+     "te_hp": 0.75,
+     "te_lp": 0.75
+    }
+   }
+  },
+  {
+   "eta": 0.18367346938775508,
+   "thickness_m": {
+    "LE_reinforcement": 0.0028804664723032065,
+    "TE_reinforcement_SS": 0.03024929306122449,
+    "TE_reinforcement_PS": 0.03024929306122449
+   },
+   "plain": {
+    "ok": true,
+    "leband_mm": 400.0,
+    "teband_mm": 750.0,
+    "key_points": "050405b4462d016c2f2a3f4b686afe65b6a6e97132189d899d58e60136ae818e",
+    "key_arcs": "6ac9d4d1edec34985c60374fd3cf5aa58f53e48cb48066f22e35aba9890647b8",
+    "key_cpos": "254f8a85b99d036f1d412bb0685f8be18acec4e57daf2b688de114ce474af1d7",
+    "key_areas": "271f0282c889f22db389ab70ec603d5e72719fdd2da8157fa205aed528fac485",
+    "le_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "te_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "web_arcs": "74a7f3344561d847edc52c9312eca929f81b8663c915e39ee1e48836ff29a8e2",
+    "web_cpos": "73fad7f58bbada1e1009aeabd6d8624834af37ad8c6766486868d891e1344ade",
+    "web_points": "60795f7d3b8bff1425f5a616ea507474012222d919f6fa171422284044880f1a",
+    "web_areas": "3cb404a759ce7cc9f78ccf5119d6be895a2d64bdd35dcc5d65adafc07f4bc1a4",
+    "web_width": "3369d17076d1c6ef30600a883b0dd5ec5951499d720c22c6f5786e2b8ac840ae",
+    "web_bonds": "ee232007445a2042959ba0c8703b90ff8d3ffe1ed4aefb3332cba910335a2687",
+    "stacks": "59c6fef5ed4855f414247934beeeef6d6f27dbcc31d4793438ee9135b7e2f062",
+    "finite": true,
+    "reinforcement_m3": {
+     "LE_reinforcement": 0.06908558336649459,
+     "TE_reinforcement_SS": 0.6797115513019192,
+     "TE_reinforcement_PS": 0.6767874403018712
+    },
+    "region_width_m": {
+     "le_hp": 0.4,
+     "le_lp": 0.4,
+     "te_hp": 0.75,
+     "te_lp": 0.75
+    }
+   },
+   "floor": {
+    "ok": true,
+    "leband_mm": 400.0,
+    "teband_mm": 750.0,
+    "key_points": "050405b4462d016c2f2a3f4b686afe65b6a6e97132189d899d58e60136ae818e",
+    "key_arcs": "6ac9d4d1edec34985c60374fd3cf5aa58f53e48cb48066f22e35aba9890647b8",
+    "key_cpos": "254f8a85b99d036f1d412bb0685f8be18acec4e57daf2b688de114ce474af1d7",
+    "key_areas": "271f0282c889f22db389ab70ec603d5e72719fdd2da8157fa205aed528fac485",
+    "le_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "te_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "web_arcs": "74a7f3344561d847edc52c9312eca929f81b8663c915e39ee1e48836ff29a8e2",
+    "web_cpos": "73fad7f58bbada1e1009aeabd6d8624834af37ad8c6766486868d891e1344ade",
+    "web_points": "60795f7d3b8bff1425f5a616ea507474012222d919f6fa171422284044880f1a",
+    "web_areas": "3cb404a759ce7cc9f78ccf5119d6be895a2d64bdd35dcc5d65adafc07f4bc1a4",
+    "web_width": "3369d17076d1c6ef30600a883b0dd5ec5951499d720c22c6f5786e2b8ac840ae",
+    "web_bonds": "ee232007445a2042959ba0c8703b90ff8d3ffe1ed4aefb3332cba910335a2687",
+    "stacks": "59c6fef5ed4855f414247934beeeef6d6f27dbcc31d4793438ee9135b7e2f062",
+    "finite": true,
+    "reinforcement_m3": {
+     "LE_reinforcement": 0.06908558336649459,
+     "TE_reinforcement_SS": 0.6797115513019192,
+     "TE_reinforcement_PS": 0.6767874403018712
+    },
+    "region_width_m": {
+     "le_hp": 0.4,
+     "le_lp": 0.4,
+     "te_hp": 0.75,
+     "te_lp": 0.75
+    }
+   }
+  },
+  {
+   "eta": 0.2040816326530612,
+   "thickness_m": {
+    "LE_reinforcement": 0.0028513119533527687,
+    "TE_reinforcement_SS": 0.03,
+    "TE_reinforcement_PS": 0.03
+   },
+   "plain": {
+    "ok": true,
+    "leband_mm": 400.0,
+    "teband_mm": 750.0,
+    "key_points": "ce95eb5f6609220818ea3fc69bd34f9a4273269625d1583c9e86dc5f4b9896c1",
+    "key_arcs": "d13ad8ae0b0d099a1b087495083b840738a7da6df5129deaa51c1bf87bd37950",
+    "key_cpos": "94e294c1a1a9623e1d72caa6b4bfb111d08a27efcaf10a3135b7e1e3ae0a96fb",
+    "key_areas": "6e2270f2ecc02b07da35269fb2ea0f16ecf5b2255e0434c2b1e39f3f4f336594",
+    "le_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "te_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "web_arcs": "23047d1a1f1571440c0c972ccf1767534693650ab063c21998bad6743a2e1e91",
+    "web_cpos": "3b30480bacd29a7b8d4a4e0922fd1d1ea1369dc8c42de6f576615d96b3be91f6",
+    "web_points": "17556045352d2f9f1a2479be51a3215ec9acc30be5f828aeaf1f014a7e6a3cbb",
+    "web_areas": "e2998aa8cc2317c4d2d735a6b1cfabcf82c923f1eeb0dc77a47f70067552f19c",
+    "web_width": "c29a57587edb391988493e79979154c7532d0b68a531ffe078c881d31bb56606",
+    "web_bonds": "ee232007445a2042959ba0c8703b90ff8d3ffe1ed4aefb3332cba910335a2687",
+    "stacks": "c9d90f4b38015a523806be52dc97392ff1a22b7f783115da5a1b73fd042a0bc8",
+    "finite": true,
+    "reinforcement_m3": {
+     "LE_reinforcement": 0.06837627247576797,
+     "TE_reinforcement_SS": 0.6737994204103276,
+     "TE_reinforcement_PS": 0.6715609678933877
+    },
+    "region_width_m": {
+     "le_hp": 0.4,
+     "le_lp": 0.4,
+     "te_hp": 0.75,
+     "te_lp": 0.75
+    }
+   },
+   "floor": {
+    "ok": true,
+    "leband_mm": 400.0,
+    "teband_mm": 750.0,
+    "key_points": "ce95eb5f6609220818ea3fc69bd34f9a4273269625d1583c9e86dc5f4b9896c1",
+    "key_arcs": "d13ad8ae0b0d099a1b087495083b840738a7da6df5129deaa51c1bf87bd37950",
+    "key_cpos": "94e294c1a1a9623e1d72caa6b4bfb111d08a27efcaf10a3135b7e1e3ae0a96fb",
+    "key_areas": "6e2270f2ecc02b07da35269fb2ea0f16ecf5b2255e0434c2b1e39f3f4f336594",
+    "le_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "te_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "web_arcs": "23047d1a1f1571440c0c972ccf1767534693650ab063c21998bad6743a2e1e91",
+    "web_cpos": "3b30480bacd29a7b8d4a4e0922fd1d1ea1369dc8c42de6f576615d96b3be91f6",
+    "web_points": "17556045352d2f9f1a2479be51a3215ec9acc30be5f828aeaf1f014a7e6a3cbb",
+    "web_areas": "e2998aa8cc2317c4d2d735a6b1cfabcf82c923f1eeb0dc77a47f70067552f19c",
+    "web_width": "c29a57587edb391988493e79979154c7532d0b68a531ffe078c881d31bb56606",
+    "web_bonds": "ee232007445a2042959ba0c8703b90ff8d3ffe1ed4aefb3332cba910335a2687",
+    "stacks": "c9d90f4b38015a523806be52dc97392ff1a22b7f783115da5a1b73fd042a0bc8",
+    "finite": true,
+    "reinforcement_m3": {
+     "LE_reinforcement": 0.06837627247576797,
+     "TE_reinforcement_SS": 0.6737994204103276,
+     "TE_reinforcement_PS": 0.6715609678933877
+    },
+    "region_width_m": {
+     "le_hp": 0.4,
+     "le_lp": 0.4,
+     "te_hp": 0.75,
+     "te_lp": 0.75
+    }
+   }
+  },
+  {
+   "eta": 0.22448979591836732,
+   "thickness_m": {
+    "LE_reinforcement": 0.002822157434402331,
+    "TE_reinforcement_SS": 0.03,
+    "TE_reinforcement_PS": 0.03
+   },
+   "plain": {
+    "ok": true,
+    "leband_mm": 400.0,
+    "teband_mm": 750.0,
+    "key_points": "ba87279aba4b50c2f27ead06f378ce4429b691b00559d2f9e193175bd8ebdde7",
+    "key_arcs": "cb942308916017ae16bbad8ea8663eb0c80005f91d5a0705ec833793b3c7a076",
+    "key_cpos": "8495689748c4634f444fb56e796e511be6a94185dd05c51969fb35ac23d42e12",
+    "key_areas": "27e55a9542d19ddf80e7a4c930129744672f5582ce0b232c765716029bb05296",
+    "le_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "te_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "web_arcs": "fce49ca9fcf1a6e37543f7643feda4f6d2d9f613df546bc9002219e5168fca77",
+    "web_cpos": "2483689d5ed1766e22ca8fd94060336f3237a46d8219aa3683f3c265b4d7b1f5",
+    "web_points": "27ee8488869de67d7f5194a34818eb656038d94418ebe51152a656e34a62bd46",
+    "web_areas": "30637b2b4969da5e3b335380c1ece791a18cddc81eccec079b2ae459135dc99a",
+    "web_width": "3d327e7dc71a3d9047c94c9e30dbd5bd42914d8dd597234e1430d4557876f1c5",
+    "web_bonds": "ee232007445a2042959ba0c8703b90ff8d3ffe1ed4aefb3332cba910335a2687",
+    "stacks": "aa91c8670cc646745dda1f511bf345eca064c0ff4a32c41deac3af3ac8fce706",
+    "finite": true,
+    "reinforcement_m3": {
+     "LE_reinforcement": 0.06766487655359446,
+     "TE_reinforcement_SS": 0.6736589480093231,
+     "TE_reinforcement_PS": 0.6720022443889166
+    },
+    "region_width_m": {
+     "le_hp": 0.4,
+     "le_lp": 0.4,
+     "te_hp": 0.75,
+     "te_lp": 0.75
+    }
+   },
+   "floor": {
+    "ok": true,
+    "leband_mm": 400.0,
+    "teband_mm": 750.0,
+    "key_points": "ba87279aba4b50c2f27ead06f378ce4429b691b00559d2f9e193175bd8ebdde7",
+    "key_arcs": "cb942308916017ae16bbad8ea8663eb0c80005f91d5a0705ec833793b3c7a076",
+    "key_cpos": "8495689748c4634f444fb56e796e511be6a94185dd05c51969fb35ac23d42e12",
+    "key_areas": "27e55a9542d19ddf80e7a4c930129744672f5582ce0b232c765716029bb05296",
+    "le_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "te_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "web_arcs": "fce49ca9fcf1a6e37543f7643feda4f6d2d9f613df546bc9002219e5168fca77",
+    "web_cpos": "2483689d5ed1766e22ca8fd94060336f3237a46d8219aa3683f3c265b4d7b1f5",
+    "web_points": "27ee8488869de67d7f5194a34818eb656038d94418ebe51152a656e34a62bd46",
+    "web_areas": "30637b2b4969da5e3b335380c1ece791a18cddc81eccec079b2ae459135dc99a",
+    "web_width": "3d327e7dc71a3d9047c94c9e30dbd5bd42914d8dd597234e1430d4557876f1c5",
+    "web_bonds": "ee232007445a2042959ba0c8703b90ff8d3ffe1ed4aefb3332cba910335a2687",
+    "stacks": "aa91c8670cc646745dda1f511bf345eca064c0ff4a32c41deac3af3ac8fce706",
+    "finite": true,
+    "reinforcement_m3": {
+     "LE_reinforcement": 0.06766487655359446,
+     "TE_reinforcement_SS": 0.6736589480093231,
+     "TE_reinforcement_PS": 0.6720022443889166
+    },
+    "region_width_m": {
+     "le_hp": 0.4,
+     "le_lp": 0.4,
+     "te_hp": 0.75,
+     "te_lp": 0.75
+    }
+   }
+  },
+  {
+   "eta": 0.24489795918367346,
+   "thickness_m": {
+    "LE_reinforcement": 0.002793002915451894,
+    "TE_reinforcement_SS": 0.03,
+    "TE_reinforcement_PS": 0.03
+   },
+   "plain": {
+    "ok": true,
+    "leband_mm": 400.0,
+    "teband_mm": 750.0,
+    "key_points": "76466c995e81af7b13c0ed6ba0bf3de76425cc9bd4c601597c6ff774aca0b5f5",
+    "key_arcs": "e6c02c96a8e571cd1bd7185021a5290c597a3541ff2aa3282dddc74cfbf274cf",
+    "key_cpos": "1e986dce5f36c6f94d52282cea1df26cc3a8434fc10fe949f0d3ff4ebd6bf3b8",
+    "key_areas": "173b5002bb669ab8288a2a7d44222ec6fba59ac785d5e21b070c1dc3a9d56800",
+    "le_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "te_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "web_arcs": "c146a92ae39bfd247e8a05629caee29f4782c7aa3a846caea3a2f818466f04bb",
+    "web_cpos": "df1c6798bdc838387a4dff4c8944b3d47bdc6b0dca39c0cb2ccff6eee4cedef2",
+    "web_points": "915f0d40b895cb61222310b84de30b27774bc7b30b9817c5185bfbc24ccc72e8",
+    "web_areas": "fec61adf96c89f21650fcb7c69140b3ae98085c469278e9a99eea834ff35a1a3",
+    "web_width": "eda38b2fbd171acc53de9c40fb29cbf163dadac6bf0286f6500ef67c1b34085f",
+    "web_bonds": "ee232007445a2042959ba0c8703b90ff8d3ffe1ed4aefb3332cba910335a2687",
+    "stacks": "1eaf85bf30ef4f8e36b0e17ca1843b4e90223026fdda2bc1f6878a7853828c94",
+    "finite": true,
+    "reinforcement_m3": {
+     "LE_reinforcement": 0.06695415198532978,
+     "TE_reinforcement_SS": 0.6734576422617802,
+     "TE_reinforcement_PS": 0.6723022691276437
+    },
+    "region_width_m": {
+     "le_hp": 0.4,
+     "le_lp": 0.4,
+     "te_hp": 0.75,
+     "te_lp": 0.75
+    }
+   },
+   "floor": {
+    "ok": true,
+    "leband_mm": 400.0,
+    "teband_mm": 750.0,
+    "key_points": "76466c995e81af7b13c0ed6ba0bf3de76425cc9bd4c601597c6ff774aca0b5f5",
+    "key_arcs": "e6c02c96a8e571cd1bd7185021a5290c597a3541ff2aa3282dddc74cfbf274cf",
+    "key_cpos": "1e986dce5f36c6f94d52282cea1df26cc3a8434fc10fe949f0d3ff4ebd6bf3b8",
+    "key_areas": "173b5002bb669ab8288a2a7d44222ec6fba59ac785d5e21b070c1dc3a9d56800",
+    "le_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "te_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "web_arcs": "c146a92ae39bfd247e8a05629caee29f4782c7aa3a846caea3a2f818466f04bb",
+    "web_cpos": "df1c6798bdc838387a4dff4c8944b3d47bdc6b0dca39c0cb2ccff6eee4cedef2",
+    "web_points": "915f0d40b895cb61222310b84de30b27774bc7b30b9817c5185bfbc24ccc72e8",
+    "web_areas": "fec61adf96c89f21650fcb7c69140b3ae98085c469278e9a99eea834ff35a1a3",
+    "web_width": "eda38b2fbd171acc53de9c40fb29cbf163dadac6bf0286f6500ef67c1b34085f",
+    "web_bonds": "ee232007445a2042959ba0c8703b90ff8d3ffe1ed4aefb3332cba910335a2687",
+    "stacks": "1eaf85bf30ef4f8e36b0e17ca1843b4e90223026fdda2bc1f6878a7853828c94",
+    "finite": true,
+    "reinforcement_m3": {
+     "LE_reinforcement": 0.06695415198532978,
+     "TE_reinforcement_SS": 0.6734576422617802,
+     "TE_reinforcement_PS": 0.6723022691276437
+    },
+    "region_width_m": {
+     "le_hp": 0.4,
+     "le_lp": 0.4,
+     "te_hp": 0.75,
+     "te_lp": 0.75
+    }
+   }
+  },
+  {
+   "eta": 0.26530612244897955,
+   "thickness_m": {
+    "LE_reinforcement": 0.0027638483965014577,
+    "TE_reinforcement_SS": 0.03,
+    "TE_reinforcement_PS": 0.03
+   },
+   "plain": {
+    "ok": true,
+    "leband_mm": 400.0,
+    "teband_mm": 750.0,
+    "key_points": "f982c133ae2307e41633c2a0292ed72070676e320655b5d2d00a067d9ba74ce3",
+    "key_arcs": "0451ebcfd4518cdd8b4bc00e0e8ba3b3dc57e254a050534a9c210ebba74aa136",
+    "key_cpos": "a4ed453f10ad27953d65d2f7f1f52991b0a5c30fda3697cc0e9da47d083131fa",
+    "key_areas": "4965d11aced625209f3e5845eed5a2a9f1139d49045b4a35dddcb31268699175",
+    "le_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "te_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "web_arcs": "35511bc5112f58d8d5c963ff392f996f63c8617ec9e00c888ac76520a35b6275",
+    "web_cpos": "b9318cc2a55add6e8036cd67bfcff3d15016624f3db1ffdc362e83ab0eb8584c",
+    "web_points": "312da815b2bc89eb07e6a357a3ab8a97c2dead201e6e255dfa4ce71139832036",
+    "web_areas": "e3b1829928635cb5e1a5fc7ddf4da5c5d827519074c98e1dabc1815e4a40b89b",
+    "web_width": "1a04cb243453f77b621c32a44ea583fde063c13317e39ef7ded3998580f65414",
+    "web_bonds": "ee232007445a2042959ba0c8703b90ff8d3ffe1ed4aefb3332cba910335a2687",
+    "stacks": "0181dbe496efea1e0d24528d4b835343360e72e4518d3194f66f2c98854d878a",
+    "finite": true,
+    "reinforcement_m3": {
+     "LE_reinforcement": 0.06624659727049574,
+     "TE_reinforcement_SS": 0.6734909147973969,
+     "TE_reinforcement_PS": 0.6736054122567459
+    },
+    "region_width_m": {
+     "le_hp": 0.4,
+     "le_lp": 0.4,
+     "te_hp": 0.75,
+     "te_lp": 0.75
+    }
+   },
+   "floor": {
+    "ok": true,
+    "leband_mm": 400.0,
+    "teband_mm": 750.0,
+    "key_points": "f982c133ae2307e41633c2a0292ed72070676e320655b5d2d00a067d9ba74ce3",
+    "key_arcs": "0451ebcfd4518cdd8b4bc00e0e8ba3b3dc57e254a050534a9c210ebba74aa136",
+    "key_cpos": "a4ed453f10ad27953d65d2f7f1f52991b0a5c30fda3697cc0e9da47d083131fa",
+    "key_areas": "4965d11aced625209f3e5845eed5a2a9f1139d49045b4a35dddcb31268699175",
+    "le_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "te_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "web_arcs": "35511bc5112f58d8d5c963ff392f996f63c8617ec9e00c888ac76520a35b6275",
+    "web_cpos": "b9318cc2a55add6e8036cd67bfcff3d15016624f3db1ffdc362e83ab0eb8584c",
+    "web_points": "312da815b2bc89eb07e6a357a3ab8a97c2dead201e6e255dfa4ce71139832036",
+    "web_areas": "e3b1829928635cb5e1a5fc7ddf4da5c5d827519074c98e1dabc1815e4a40b89b",
+    "web_width": "1a04cb243453f77b621c32a44ea583fde063c13317e39ef7ded3998580f65414",
+    "web_bonds": "ee232007445a2042959ba0c8703b90ff8d3ffe1ed4aefb3332cba910335a2687",
+    "stacks": "0181dbe496efea1e0d24528d4b835343360e72e4518d3194f66f2c98854d878a",
+    "finite": true,
+    "reinforcement_m3": {
+     "LE_reinforcement": 0.06624659727049574,
+     "TE_reinforcement_SS": 0.6734909147973969,
+     "TE_reinforcement_PS": 0.6736054122567459
+    },
+    "region_width_m": {
+     "le_hp": 0.4,
+     "le_lp": 0.4,
+     "te_hp": 0.75,
+     "te_lp": 0.75
+    }
+   }
+  },
+  {
+   "eta": 0.2857142857142857,
+   "thickness_m": {
+    "LE_reinforcement": 0.0027346938775510204,
+    "TE_reinforcement_SS": 0.03,
+    "TE_reinforcement_PS": 0.03
+   },
+   "plain": {
+    "ok": true,
+    "leband_mm": 400.0,
+    "teband_mm": 750.0,
+    "key_points": "6c61323534204d6a7037f402fcac3d40c1da99f4c00f7eca9747a4b725437761",
+    "key_arcs": "d782f016eb2ba87291bef569f1e583faf2db56b235fe18b963092fb9bf5d877a",
+    "key_cpos": "5e07efe19ea000d2ae1bbfad7461986b9736c110f4f994a3dcc43720fced6afc",
+    "key_areas": "c18ba1403847df938eb9e1542af3b5c345548041ab5ae5686985b5f7b9e49218",
+    "le_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "te_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "web_arcs": "74faaf2d4480babbb1874259453e15f32699cbde41968a480f946f1d63e7edce",
+    "web_cpos": "1117f35c88c6ee467b0b9370c6522d58e1ee0ffd204dd2a462c4837d9ac31429",
+    "web_points": "c95361b0e50053bc470f4811febf5c5ebd5db905f6b6d74650fbe70e9009d583",
+    "web_areas": "60ab0f2d1f9fdc0d5b0b4d5dc7b0542b620ad1264a45832472f358c590942ce0",
+    "web_width": "9270eaa5d534c9ad7b84b30ca0288cdf40ec32c9df51fed8f8a018e8bae587e1",
+    "web_bonds": "ee232007445a2042959ba0c8703b90ff8d3ffe1ed4aefb3332cba910335a2687",
+    "stacks": "e9cd8d753a43eb9b846cf54715822746f06fc0a7963f64706be3ed448a575863",
+    "finite": true,
+    "reinforcement_m3": {
+     "LE_reinforcement": 0.06554190464753068,
+     "TE_reinforcement_SS": 0.6741800956957698,
+     "TE_reinforcement_PS": 0.6740220140057244
+    },
+    "region_width_m": {
+     "le_hp": 0.4,
+     "le_lp": 0.4,
+     "te_hp": 0.75,
+     "te_lp": 0.75
+    }
+   },
+   "floor": {
+    "ok": true,
+    "leband_mm": 400.0,
+    "teband_mm": 750.0,
+    "key_points": "6c61323534204d6a7037f402fcac3d40c1da99f4c00f7eca9747a4b725437761",
+    "key_arcs": "d782f016eb2ba87291bef569f1e583faf2db56b235fe18b963092fb9bf5d877a",
+    "key_cpos": "5e07efe19ea000d2ae1bbfad7461986b9736c110f4f994a3dcc43720fced6afc",
+    "key_areas": "c18ba1403847df938eb9e1542af3b5c345548041ab5ae5686985b5f7b9e49218",
+    "le_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "te_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "web_arcs": "74faaf2d4480babbb1874259453e15f32699cbde41968a480f946f1d63e7edce",
+    "web_cpos": "1117f35c88c6ee467b0b9370c6522d58e1ee0ffd204dd2a462c4837d9ac31429",
+    "web_points": "c95361b0e50053bc470f4811febf5c5ebd5db905f6b6d74650fbe70e9009d583",
+    "web_areas": "60ab0f2d1f9fdc0d5b0b4d5dc7b0542b620ad1264a45832472f358c590942ce0",
+    "web_width": "9270eaa5d534c9ad7b84b30ca0288cdf40ec32c9df51fed8f8a018e8bae587e1",
+    "web_bonds": "ee232007445a2042959ba0c8703b90ff8d3ffe1ed4aefb3332cba910335a2687",
+    "stacks": "e9cd8d753a43eb9b846cf54715822746f06fc0a7963f64706be3ed448a575863",
+    "finite": true,
+    "reinforcement_m3": {
+     "LE_reinforcement": 0.06554190464753068,
+     "TE_reinforcement_SS": 0.6741800956957698,
+     "TE_reinforcement_PS": 0.6740220140057244
+    },
+    "region_width_m": {
+     "le_hp": 0.4,
+     "le_lp": 0.4,
+     "te_hp": 0.75,
+     "te_lp": 0.75
+    }
+   }
+  },
+  {
+   "eta": 0.3061224489795918,
+   "thickness_m": {
+    "LE_reinforcement": 0.002705539358600584,
+    "TE_reinforcement_SS": 0.03,
+    "TE_reinforcement_PS": 0.03
+   },
+   "plain": {
+    "ok": true,
+    "leband_mm": 400.0,
+    "teband_mm": 750.0,
+    "key_points": "616d8d92e4f43b009a52226c282c804108e654b1f20d94a6a7cbb03d8019b2c3",
+    "key_arcs": "9f9d4194cf1e401d4b2090369fe8e9339de5d86d997c1c136a4db85ddc1c674f",
+    "key_cpos": "a9ce2f78a2f75a82c3e572849e841f48aad1bb29d521ff813eeb39dd15d34c7f",
+    "key_areas": "5c0197af10bd5012f0087cfacbd273b9dbe59e2fbbc257b44e4ca5682c93860b",
+    "le_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "te_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "web_arcs": "207f957d9d16d79fe559e8a463d76486504700230540fed895876c6aa7bb4958",
+    "web_cpos": "a9d330309290142b5d76cd70f006871b5fa6282bb4ca7966497db52b0969da3a",
+    "web_points": "09c3633df02672a075fd1240560eff1f8644c983f219610db19ecc38cc35c641",
+    "web_areas": "e92c5b55af7d029a70be58325dd5255f416fc15dd89a4b560ef50cbf818ae3ad",
+    "web_width": "5ae6b1d4f2ea26a407867a789f345edfa3561dc71267f0666a237788433e281a",
+    "web_bonds": "ee232007445a2042959ba0c8703b90ff8d3ffe1ed4aefb3332cba910335a2687",
+    "stacks": "446d68bac67ffd0f396f6de9e0366df22f03a9cca28115278c304bbb946e38de",
+    "finite": true,
+    "reinforcement_m3": {
+     "LE_reinforcement": 0.06492710395577159,
+     "TE_reinforcement_SS": 0.6735842919493883,
+     "TE_reinforcement_PS": 0.6742459168234869
+    },
+    "region_width_m": {
+     "le_hp": 0.4,
+     "le_lp": 0.4,
+     "te_hp": 0.75,
+     "te_lp": 0.75
+    }
+   },
+   "floor": {
+    "ok": true,
+    "leband_mm": 400.0,
+    "teband_mm": 750.0,
+    "key_points": "616d8d92e4f43b009a52226c282c804108e654b1f20d94a6a7cbb03d8019b2c3",
+    "key_arcs": "9f9d4194cf1e401d4b2090369fe8e9339de5d86d997c1c136a4db85ddc1c674f",
+    "key_cpos": "a9ce2f78a2f75a82c3e572849e841f48aad1bb29d521ff813eeb39dd15d34c7f",
+    "key_areas": "5c0197af10bd5012f0087cfacbd273b9dbe59e2fbbc257b44e4ca5682c93860b",
+    "le_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "te_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "web_arcs": "207f957d9d16d79fe559e8a463d76486504700230540fed895876c6aa7bb4958",
+    "web_cpos": "a9d330309290142b5d76cd70f006871b5fa6282bb4ca7966497db52b0969da3a",
+    "web_points": "09c3633df02672a075fd1240560eff1f8644c983f219610db19ecc38cc35c641",
+    "web_areas": "e92c5b55af7d029a70be58325dd5255f416fc15dd89a4b560ef50cbf818ae3ad",
+    "web_width": "5ae6b1d4f2ea26a407867a789f345edfa3561dc71267f0666a237788433e281a",
+    "web_bonds": "ee232007445a2042959ba0c8703b90ff8d3ffe1ed4aefb3332cba910335a2687",
+    "stacks": "446d68bac67ffd0f396f6de9e0366df22f03a9cca28115278c304bbb946e38de",
+    "finite": true,
+    "reinforcement_m3": {
+     "LE_reinforcement": 0.06492710395577159,
+     "TE_reinforcement_SS": 0.6735842919493883,
+     "TE_reinforcement_PS": 0.6742459168234869
+    },
+    "region_width_m": {
+     "le_hp": 0.4,
+     "le_lp": 0.4,
+     "te_hp": 0.75,
+     "te_lp": 0.75
+    }
+   }
+  },
+  {
+   "eta": 0.32653061224489793,
+   "thickness_m": {
+    "LE_reinforcement": 0.0026763848396501467,
+    "TE_reinforcement_SS": 0.03,
+    "TE_reinforcement_PS": 0.03
+   },
+   "plain": {
+    "ok": true,
+    "leband_mm": 400.0,
+    "teband_mm": 750.0,
+    "key_points": "178dcf07a932ff1fc41ff7a127ab24090d54b6fb1ed3f8576984d3501b9a61cb",
+    "key_arcs": "faa87929919c9015cadb44a95ea4046bb5247f2c823dfa02f8238bd297ca19d3",
+    "key_cpos": "5c20fdc2b3b708ae383d51cdc0e8adfebb56cdfd959d88f21c588d6ad9d1e0df",
+    "key_areas": "832f590671d5cd11da693d354b812edeb15350b7f29c4d2474bd196b41b43e89",
+    "le_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "te_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "web_arcs": "fb99028cacb9193001b7dd424010cc6f88ae13ea24a266851b17e3e0c86b20b3",
+    "web_cpos": "e4a90f935c68cbe455c480a1e647591401650afeaee39cdfcdac67e8e98c6d63",
+    "web_points": "10c262856c4e3b72615d13cbd3f9721e2ac4ae17bd5a8761c846742eb7026e69",
+    "web_areas": "1001dab7a87aece64ec213f99928adabebc74d79951303ad739951f21f9df062",
+    "web_width": "506c0cc6a3c5e7e72a9ecd54cc49faebed5551ef708e78c00c6779b1bc17c0d3",
+    "web_bonds": "ee232007445a2042959ba0c8703b90ff8d3ffe1ed4aefb3332cba910335a2687",
+    "stacks": "13be97e29d9d39d5f2e0d23cf6b7e65e769cb6786441a534fc225b16d3c010c9",
+    "finite": true,
+    "reinforcement_m3": {
+     "LE_reinforcement": 0.06419455353853962,
+     "TE_reinforcement_SS": 0.6738022394416534,
+     "TE_reinforcement_PS": 0.6738157101270104
+    },
+    "region_width_m": {
+     "le_hp": 0.4,
+     "le_lp": 0.4,
+     "te_hp": 0.75,
+     "te_lp": 0.75
+    }
+   },
+   "floor": {
+    "ok": true,
+    "leband_mm": 400.0,
+    "teband_mm": 750.0,
+    "key_points": "178dcf07a932ff1fc41ff7a127ab24090d54b6fb1ed3f8576984d3501b9a61cb",
+    "key_arcs": "faa87929919c9015cadb44a95ea4046bb5247f2c823dfa02f8238bd297ca19d3",
+    "key_cpos": "5c20fdc2b3b708ae383d51cdc0e8adfebb56cdfd959d88f21c588d6ad9d1e0df",
+    "key_areas": "832f590671d5cd11da693d354b812edeb15350b7f29c4d2474bd196b41b43e89",
+    "le_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "te_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "web_arcs": "fb99028cacb9193001b7dd424010cc6f88ae13ea24a266851b17e3e0c86b20b3",
+    "web_cpos": "e4a90f935c68cbe455c480a1e647591401650afeaee39cdfcdac67e8e98c6d63",
+    "web_points": "10c262856c4e3b72615d13cbd3f9721e2ac4ae17bd5a8761c846742eb7026e69",
+    "web_areas": "1001dab7a87aece64ec213f99928adabebc74d79951303ad739951f21f9df062",
+    "web_width": "506c0cc6a3c5e7e72a9ecd54cc49faebed5551ef708e78c00c6779b1bc17c0d3",
+    "web_bonds": "ee232007445a2042959ba0c8703b90ff8d3ffe1ed4aefb3332cba910335a2687",
+    "stacks": "13be97e29d9d39d5f2e0d23cf6b7e65e769cb6786441a534fc225b16d3c010c9",
+    "finite": true,
+    "reinforcement_m3": {
+     "LE_reinforcement": 0.06419455353853962,
+     "TE_reinforcement_SS": 0.6738022394416534,
+     "TE_reinforcement_PS": 0.6738157101270104
+    },
+    "region_width_m": {
+     "le_hp": 0.4,
+     "le_lp": 0.4,
+     "te_hp": 0.75,
+     "te_lp": 0.75
+    }
+   }
+  },
+  {
+   "eta": 0.3469387755102041,
+   "thickness_m": {
+    "LE_reinforcement": 0.0026472303206997085,
+    "TE_reinforcement_SS": 0.03,
+    "TE_reinforcement_PS": 0.03
+   },
+   "plain": {
+    "ok": true,
+    "leband_mm": 400.0,
+    "teband_mm": 750.0,
+    "key_points": "fe43cccfda8e97cfa9fff0644efa74dda1273ca22b9d246ab897b01b80a87ed4",
+    "key_arcs": "fbb724b0536f0ed7c70d8c60b7db20c6bee7fdf6187204fbe3573de041d5dbd7",
+    "key_cpos": "e4e811b5bd9c72f311a6c53d3ba1ae69fd8404e125054034f2cc565461605a07",
+    "key_areas": "cd553bcf133f13b93c9c720624abaff19847f4e9a55cb9de3400aaa9fed25477",
+    "le_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "te_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "web_arcs": "dc48a3556219d9243b01b5da161481801ee069ffa362e80dca43ed47404a6f72",
+    "web_cpos": "4ea5553d91778f6fe93ffece1d509b632ca6fc6ec55667c194c4aeed67062b66",
+    "web_points": "375001dc30343fe0e176471c62e05a3325d20faed0baa0eb9f92d90123b9a415",
+    "web_areas": "833d402d41faedec91ec215aaa8df6a05f04b22f9698e8e0a2a180fe188cfe32",
+    "web_width": "473c9fc48cfb0287d141d1230c2d121c465bf7dea1b7f370ca3482d80613dc8d",
+    "web_bonds": "ee232007445a2042959ba0c8703b90ff8d3ffe1ed4aefb3332cba910335a2687",
+    "stacks": "8d975df0fbbef033be55a6e85e8cac7eb7dc264a346c098957624c9bfd80266d",
+    "finite": true,
+    "reinforcement_m3": {
+     "LE_reinforcement": 0.06346905401310717,
+     "TE_reinforcement_SS": 0.6732372730537934,
+     "TE_reinforcement_PS": 0.6748842266286924
+    },
+    "region_width_m": {
+     "le_hp": 0.4,
+     "le_lp": 0.4,
+     "te_hp": 0.75,
+     "te_lp": 0.75
+    }
+   },
+   "floor": {
+    "ok": true,
+    "leband_mm": 400.0,
+    "teband_mm": 750.0,
+    "key_points": "fe43cccfda8e97cfa9fff0644efa74dda1273ca22b9d246ab897b01b80a87ed4",
+    "key_arcs": "fbb724b0536f0ed7c70d8c60b7db20c6bee7fdf6187204fbe3573de041d5dbd7",
+    "key_cpos": "e4e811b5bd9c72f311a6c53d3ba1ae69fd8404e125054034f2cc565461605a07",
+    "key_areas": "cd553bcf133f13b93c9c720624abaff19847f4e9a55cb9de3400aaa9fed25477",
+    "le_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "te_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "web_arcs": "dc48a3556219d9243b01b5da161481801ee069ffa362e80dca43ed47404a6f72",
+    "web_cpos": "4ea5553d91778f6fe93ffece1d509b632ca6fc6ec55667c194c4aeed67062b66",
+    "web_points": "375001dc30343fe0e176471c62e05a3325d20faed0baa0eb9f92d90123b9a415",
+    "web_areas": "833d402d41faedec91ec215aaa8df6a05f04b22f9698e8e0a2a180fe188cfe32",
+    "web_width": "473c9fc48cfb0287d141d1230c2d121c465bf7dea1b7f370ca3482d80613dc8d",
+    "web_bonds": "ee232007445a2042959ba0c8703b90ff8d3ffe1ed4aefb3332cba910335a2687",
+    "stacks": "8d975df0fbbef033be55a6e85e8cac7eb7dc264a346c098957624c9bfd80266d",
+    "finite": true,
+    "reinforcement_m3": {
+     "LE_reinforcement": 0.06346905401310717,
+     "TE_reinforcement_SS": 0.6732372730537934,
+     "TE_reinforcement_PS": 0.6748842266286924
+    },
+    "region_width_m": {
+     "le_hp": 0.4,
+     "le_lp": 0.4,
+     "te_hp": 0.75,
+     "te_lp": 0.75
+    }
+   }
+  },
+  {
+   "eta": 0.36734693877551017,
+   "thickness_m": {
+    "LE_reinforcement": 0.002618075801749271,
+    "TE_reinforcement_SS": 0.03,
+    "TE_reinforcement_PS": 0.03
+   },
+   "plain": {
+    "ok": true,
+    "leband_mm": 400.0,
+    "teband_mm": 750.0,
+    "key_points": "c655a3cc863ed492e0ed4295cd303b02208d9f46d8e495ec1c4eeb03d15d3c8b",
+    "key_arcs": "c4ac811081bea1634939855bcf09bcbb41055b3a236c7386fd927b0a7941a55d",
+    "key_cpos": "0296c16199032718b7c59953622d0ae1378c7640cbdd7162309994731ed972c0",
+    "key_areas": "33ef954c85f8cdc26e2844796f58496151c9b241c3c1b0213a4fecd48652952c",
+    "le_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "te_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "web_arcs": "181f3b75657a72c14432c275c5cca9e99b2b6f8254a1c7da7d6fb7971c0eea79",
+    "web_cpos": "d7e07add343679169f1e9d564eaa96b74536a7a1b48bb6032fbf56e01fc8b854",
+    "web_points": "86befa8769d31f1e107e945fb730f0799f2669ec84f3224380466b639990ea09",
+    "web_areas": "017f2cc9a50d1b48cd8a827b4a7455c2182ea29427050d175955a201867dc219",
+    "web_width": "aa1f280ca897608bfcb289979e496bab75c1869eda80b32d226ff2ccc2fd962a",
+    "web_bonds": "ee232007445a2042959ba0c8703b90ff8d3ffe1ed4aefb3332cba910335a2687",
+    "stacks": "695e50a741058f1ca545ccf67f471eadb1e1a81b0bec9043f617ff201cafcd03",
+    "finite": true,
+    "reinforcement_m3": {
+     "LE_reinforcement": 0.06274960447941458,
+     "TE_reinforcement_SS": 0.6745387482693488,
+     "TE_reinforcement_PS": 0.6726350137397311
+    },
+    "region_width_m": {
+     "le_hp": 0.4,
+     "le_lp": 0.4,
+     "te_hp": 0.75,
+     "te_lp": 0.75
+    }
+   },
+   "floor": {
+    "ok": true,
+    "leband_mm": 400.0,
+    "teband_mm": 750.0,
+    "key_points": "c655a3cc863ed492e0ed4295cd303b02208d9f46d8e495ec1c4eeb03d15d3c8b",
+    "key_arcs": "c4ac811081bea1634939855bcf09bcbb41055b3a236c7386fd927b0a7941a55d",
+    "key_cpos": "0296c16199032718b7c59953622d0ae1378c7640cbdd7162309994731ed972c0",
+    "key_areas": "33ef954c85f8cdc26e2844796f58496151c9b241c3c1b0213a4fecd48652952c",
+    "le_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "te_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "web_arcs": "181f3b75657a72c14432c275c5cca9e99b2b6f8254a1c7da7d6fb7971c0eea79",
+    "web_cpos": "d7e07add343679169f1e9d564eaa96b74536a7a1b48bb6032fbf56e01fc8b854",
+    "web_points": "86befa8769d31f1e107e945fb730f0799f2669ec84f3224380466b639990ea09",
+    "web_areas": "017f2cc9a50d1b48cd8a827b4a7455c2182ea29427050d175955a201867dc219",
+    "web_width": "aa1f280ca897608bfcb289979e496bab75c1869eda80b32d226ff2ccc2fd962a",
+    "web_bonds": "ee232007445a2042959ba0c8703b90ff8d3ffe1ed4aefb3332cba910335a2687",
+    "stacks": "695e50a741058f1ca545ccf67f471eadb1e1a81b0bec9043f617ff201cafcd03",
+    "finite": true,
+    "reinforcement_m3": {
+     "LE_reinforcement": 0.06274960447941458,
+     "TE_reinforcement_SS": 0.6745387482693488,
+     "TE_reinforcement_PS": 0.6726350137397311
+    },
+    "region_width_m": {
+     "le_hp": 0.4,
+     "le_lp": 0.4,
+     "te_hp": 0.75,
+     "te_lp": 0.75
+    }
+   }
+  },
+  {
+   "eta": 0.3877551020408163,
+   "thickness_m": {
+    "LE_reinforcement": 0.0025889212827988335,
+    "TE_reinforcement_SS": 0.03,
+    "TE_reinforcement_PS": 0.03
+   },
+   "plain": {
+    "ok": true,
+    "leband_mm": 400.0,
+    "teband_mm": 750.0,
+    "key_points": "b5d71506648f8e1e0f4b81ec7a1b7719d5c919c643d3259d71c6d70e355202f9",
+    "key_arcs": "4d1813fb6b856455115bfe466592ebf1e7bc804518621982b3236883e4634994",
+    "key_cpos": "00dc3af87131349a70a28e54748b40ab166db7835378417b27a6352b51f4f588",
+    "key_areas": "9afa155386e751b2e30c9f514027b2f00ae4626d62de9aa4a6422d6ff1618e75",
+    "le_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "te_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "web_arcs": "7c1beb198b2273b09f91ebf81956927e66218f82efeeb6aae3d0f5d863993e6b",
+    "web_cpos": "054e7d2a50da507b9c8bcf96986105f0a4c1c1fe9ed92f30a5224371a344c4b7",
+    "web_points": "d80f7851749d972965b44a6db56d9112943efc30aca80119ebdde6b6eb73ded1",
+    "web_areas": "53d871769bf73b8bc87a8fb24662d04a77b9f0ea80d35ae9d189c771868c1004",
+    "web_width": "fa6944c4d3e04b28e95d1677d302d85c231e2478a9617b5a36fcd9f1ea1b6c2b",
+    "web_bonds": "ee232007445a2042959ba0c8703b90ff8d3ffe1ed4aefb3332cba910335a2687",
+    "stacks": "87497a9224aac8698b2b82042bba7822333657c10aa1f327cd65237b6d7316a1",
+    "finite": true,
+    "reinforcement_m3": {
+     "LE_reinforcement": 0.06203643712403438,
+     "TE_reinforcement_SS": 0.6740424554354749,
+     "TE_reinforcement_PS": 0.6704044035044254
+    },
+    "region_width_m": {
+     "le_hp": 0.4,
+     "le_lp": 0.4,
+     "te_hp": 0.75,
+     "te_lp": 0.75
+    }
+   },
+   "floor": {
+    "ok": true,
+    "leband_mm": 400.0,
+    "teband_mm": 750.0,
+    "key_points": "b5d71506648f8e1e0f4b81ec7a1b7719d5c919c643d3259d71c6d70e355202f9",
+    "key_arcs": "4d1813fb6b856455115bfe466592ebf1e7bc804518621982b3236883e4634994",
+    "key_cpos": "00dc3af87131349a70a28e54748b40ab166db7835378417b27a6352b51f4f588",
+    "key_areas": "9afa155386e751b2e30c9f514027b2f00ae4626d62de9aa4a6422d6ff1618e75",
+    "le_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "te_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "web_arcs": "7c1beb198b2273b09f91ebf81956927e66218f82efeeb6aae3d0f5d863993e6b",
+    "web_cpos": "054e7d2a50da507b9c8bcf96986105f0a4c1c1fe9ed92f30a5224371a344c4b7",
+    "web_points": "d80f7851749d972965b44a6db56d9112943efc30aca80119ebdde6b6eb73ded1",
+    "web_areas": "53d871769bf73b8bc87a8fb24662d04a77b9f0ea80d35ae9d189c771868c1004",
+    "web_width": "fa6944c4d3e04b28e95d1677d302d85c231e2478a9617b5a36fcd9f1ea1b6c2b",
+    "web_bonds": "ee232007445a2042959ba0c8703b90ff8d3ffe1ed4aefb3332cba910335a2687",
+    "stacks": "87497a9224aac8698b2b82042bba7822333657c10aa1f327cd65237b6d7316a1",
+    "finite": true,
+    "reinforcement_m3": {
+     "LE_reinforcement": 0.06203643712403438,
+     "TE_reinforcement_SS": 0.6740424554354749,
+     "TE_reinforcement_PS": 0.6704044035044254
+    },
+    "region_width_m": {
+     "le_hp": 0.4,
+     "le_lp": 0.4,
+     "te_hp": 0.75,
+     "te_lp": 0.75
+    }
+   }
+  },
+  {
+   "eta": 0.4081632653061224,
+   "thickness_m": {
+    "LE_reinforcement": 0.0025597667638483966,
+    "TE_reinforcement_SS": 0.03,
+    "TE_reinforcement_PS": 0.03
+   },
+   "plain": {
+    "ok": true,
+    "leband_mm": 400.0,
+    "teband_mm": 750.0,
+    "key_points": "1ae2e3e52c52fcfc1e5dc8ac1872d63095c365555eb7cc2b04ba9ffc754f050d",
+    "key_arcs": "8e251d8c625f70d5e1550d80aee472f44276a29f5e92fe08f424fc769b3c430d",
+    "key_cpos": "e39d96354fc61c152584bb09b6f2d49718d14d2d6610d0521741af2c090d074d",
+    "key_areas": "a3554d79bb5035739faaee6c19fd91c6cb8b9083fa56bb55c68d848c78f98e1b",
+    "le_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "te_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "web_arcs": "5f1e456f5a119a2d5b926d270372cd99f8032ed11e58b76dc2efa2d6b42bcd80",
+    "web_cpos": "336b03f7412f453a52988eaa08a2b5b310b98c65913025e7b12bb178c0e834f5",
+    "web_points": "f02735ad86d4e05155720477937faed7df1a7df5506c602c1b054b56050243b8",
+    "web_areas": "5a14c5e9f2b5476351e27c18f8a0001fe6db29c33ba74032acf154a3dbb54f30",
+    "web_width": "cc9ba6b4c3784aa3a43b6d3311203db6dd5405ee671d4e236e689f78a0a00426",
+    "web_bonds": "ee232007445a2042959ba0c8703b90ff8d3ffe1ed4aefb3332cba910335a2687",
+    "stacks": "43c17de8474cdff68525163951813bc82e3b1f2295c25cd9987a014f6a50ac29",
+    "finite": true,
+    "reinforcement_m3": {
+     "LE_reinforcement": 0.061326666457771184,
+     "TE_reinforcement_SS": 0.6742930195621959,
+     "TE_reinforcement_PS": 0.6702590904504763
+    },
+    "region_width_m": {
+     "le_hp": 0.4,
+     "le_lp": 0.4,
+     "te_hp": 0.75,
+     "te_lp": 0.75
+    }
+   },
+   "floor": {
+    "ok": true,
+    "leband_mm": 400.0,
+    "teband_mm": 750.0,
+    "key_points": "1ae2e3e52c52fcfc1e5dc8ac1872d63095c365555eb7cc2b04ba9ffc754f050d",
+    "key_arcs": "8e251d8c625f70d5e1550d80aee472f44276a29f5e92fe08f424fc769b3c430d",
+    "key_cpos": "e39d96354fc61c152584bb09b6f2d49718d14d2d6610d0521741af2c090d074d",
+    "key_areas": "a3554d79bb5035739faaee6c19fd91c6cb8b9083fa56bb55c68d848c78f98e1b",
+    "le_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "te_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "web_arcs": "5f1e456f5a119a2d5b926d270372cd99f8032ed11e58b76dc2efa2d6b42bcd80",
+    "web_cpos": "336b03f7412f453a52988eaa08a2b5b310b98c65913025e7b12bb178c0e834f5",
+    "web_points": "f02735ad86d4e05155720477937faed7df1a7df5506c602c1b054b56050243b8",
+    "web_areas": "5a14c5e9f2b5476351e27c18f8a0001fe6db29c33ba74032acf154a3dbb54f30",
+    "web_width": "cc9ba6b4c3784aa3a43b6d3311203db6dd5405ee671d4e236e689f78a0a00426",
+    "web_bonds": "ee232007445a2042959ba0c8703b90ff8d3ffe1ed4aefb3332cba910335a2687",
+    "stacks": "43c17de8474cdff68525163951813bc82e3b1f2295c25cd9987a014f6a50ac29",
+    "finite": true,
+    "reinforcement_m3": {
+     "LE_reinforcement": 0.061326666457771184,
+     "TE_reinforcement_SS": 0.6742930195621959,
+     "TE_reinforcement_PS": 0.6702590904504763
+    },
+    "region_width_m": {
+     "le_hp": 0.4,
+     "le_lp": 0.4,
+     "te_hp": 0.75,
+     "te_lp": 0.75
+    }
+   }
+  },
+  {
+   "eta": 0.42857142857142855,
+   "thickness_m": {
+    "LE_reinforcement": 0.0025306122448979598,
+    "TE_reinforcement_SS": 0.03,
+    "TE_reinforcement_PS": 0.03
+   },
+   "plain": {
+    "ok": true,
+    "leband_mm": 400.0,
+    "teband_mm": 750.0,
+    "key_points": "78c43ab21bb9c12d5910a6ba55381e7d8a500781f7ee0f30c08ff644f2442fc1",
+    "key_arcs": "b9fd69c1240db9350cd6e2a309035fdfc19e1d6330820dd9e4a20f5841dcddad",
+    "key_cpos": "f5574d8184b5ac1a5d0f46ea3bbdd28ae55b79ba870fcd4141785cc4fdd11cfb",
+    "key_areas": "5e475602450efe6cbefd55fca8c17a2f2dad15cd94d2a7b7e657d686ccad84c3",
+    "le_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "te_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "web_arcs": "e76d1f73cb01888d2b8cd64f0365fd132416390ffa775728c68b2d86a898a877",
+    "web_cpos": "888eb2f85f3184656f003c0dad3398e03101cb85ec862571db0b4f3f3005f5c3",
+    "web_points": "9fc19b7dbe0b1a1f019849877d6ccd397942ec4feb862faf4a30553f57143688",
+    "web_areas": "dc68f13448f08194fee65806e254068f20ab91075d45fea42033acafc906834a",
+    "web_width": "69ee33beb9436203aa23b4f043678c1214dbf3f77649b854dce3519450f2e26d",
+    "web_bonds": "ee232007445a2042959ba0c8703b90ff8d3ffe1ed4aefb3332cba910335a2687",
+    "stacks": "2973596c8b44591c5b021e4b0f1e042e2bb0f93accf55b3252079bad05d469f2",
+    "finite": true,
+    "reinforcement_m3": {
+     "LE_reinforcement": 0.06061842115817471,
+     "TE_reinforcement_SS": 0.6732171628775929,
+     "TE_reinforcement_PS": 0.6688343226168177
+    },
+    "region_width_m": {
+     "le_hp": 0.4,
+     "le_lp": 0.4,
+     "te_hp": 0.75,
+     "te_lp": 0.75
+    }
+   },
+   "floor": {
+    "ok": true,
+    "leband_mm": 400.0,
+    "teband_mm": 750.0,
+    "key_points": "78c43ab21bb9c12d5910a6ba55381e7d8a500781f7ee0f30c08ff644f2442fc1",
+    "key_arcs": "b9fd69c1240db9350cd6e2a309035fdfc19e1d6330820dd9e4a20f5841dcddad",
+    "key_cpos": "f5574d8184b5ac1a5d0f46ea3bbdd28ae55b79ba870fcd4141785cc4fdd11cfb",
+    "key_areas": "5e475602450efe6cbefd55fca8c17a2f2dad15cd94d2a7b7e657d686ccad84c3",
+    "le_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "te_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "web_arcs": "e76d1f73cb01888d2b8cd64f0365fd132416390ffa775728c68b2d86a898a877",
+    "web_cpos": "888eb2f85f3184656f003c0dad3398e03101cb85ec862571db0b4f3f3005f5c3",
+    "web_points": "9fc19b7dbe0b1a1f019849877d6ccd397942ec4feb862faf4a30553f57143688",
+    "web_areas": "dc68f13448f08194fee65806e254068f20ab91075d45fea42033acafc906834a",
+    "web_width": "69ee33beb9436203aa23b4f043678c1214dbf3f77649b854dce3519450f2e26d",
+    "web_bonds": "ee232007445a2042959ba0c8703b90ff8d3ffe1ed4aefb3332cba910335a2687",
+    "stacks": "2973596c8b44591c5b021e4b0f1e042e2bb0f93accf55b3252079bad05d469f2",
+    "finite": true,
+    "reinforcement_m3": {
+     "LE_reinforcement": 0.06061842115817471,
+     "TE_reinforcement_SS": 0.6732171628775929,
+     "TE_reinforcement_PS": 0.6688343226168177
+    },
+    "region_width_m": {
+     "le_hp": 0.4,
+     "le_lp": 0.4,
+     "te_hp": 0.75,
+     "te_lp": 0.75
+    }
+   }
+  },
+  {
+   "eta": 0.44897959183673464,
+   "thickness_m": {
+    "LE_reinforcement": 0.002501457725947523,
+    "TE_reinforcement_SS": 0.03,
+    "TE_reinforcement_PS": 0.03
+   },
+   "plain": {
+    "ok": true,
+    "leband_mm": 400.0,
+    "teband_mm": 750.0,
+    "key_points": "758b55e9ab6af66d13edf758254b016c4ec5d6e5b2f4e478ea7a7ca07e5b16c2",
+    "key_arcs": "4cc12524d036018fb9d70207ec67647ddbc1dbdf35fbaf33ba84cc6d6e86246a",
+    "key_cpos": "3f3cff4e9955923bd7248370a35e5a0f6c752b9dce56b98593a8de04f8d76bb1",
+    "key_areas": "0a226231720ed261bc43d7250e0fdccf149f12a231a7ada392f7d161c98ca306",
+    "le_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "te_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "web_arcs": "a7e72edd9e19fa055e41030b0639518c951b871f3b00c6636053328fe1017f95",
+    "web_cpos": "e046e3ce337bcd6390d0fd0cfe57c4f3ca49180f29897bbe083eebf7c16dd7cf",
+    "web_points": "754db3f0d1c1e833aded9c4f988495d86351a61e8590ba883ba4f2352072791c",
+    "web_areas": "010f036c9eea040bf950ee962acfb45dc6c503e1190447906d8c2480f992a23a",
+    "web_width": "36e9578715281c8fe7f684993f66ddfb5f3d57aa4bf3281b88f6f266a2aa5ad2",
+    "web_bonds": "ee232007445a2042959ba0c8703b90ff8d3ffe1ed4aefb3332cba910335a2687",
+    "stacks": "b78b7b9aca83f6b15ab526f8fa2c968aa24e3f201fdac236f4f982085da48667",
+    "finite": true,
+    "reinforcement_m3": {
+     "LE_reinforcement": 0.060009107840344064,
+     "TE_reinforcement_SS": 0.6726569875246021,
+     "TE_reinforcement_PS": 0.6687698711921437
+    },
+    "region_width_m": {
+     "le_hp": 0.4,
+     "le_lp": 0.4,
+     "te_hp": 0.75,
+     "te_lp": 0.75
+    }
+   },
+   "floor": {
+    "ok": true,
+    "leband_mm": 400.0,
+    "teband_mm": 750.0,
+    "key_points": "758b55e9ab6af66d13edf758254b016c4ec5d6e5b2f4e478ea7a7ca07e5b16c2",
+    "key_arcs": "4cc12524d036018fb9d70207ec67647ddbc1dbdf35fbaf33ba84cc6d6e86246a",
+    "key_cpos": "3f3cff4e9955923bd7248370a35e5a0f6c752b9dce56b98593a8de04f8d76bb1",
+    "key_areas": "0a226231720ed261bc43d7250e0fdccf149f12a231a7ada392f7d161c98ca306",
+    "le_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "te_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "web_arcs": "a7e72edd9e19fa055e41030b0639518c951b871f3b00c6636053328fe1017f95",
+    "web_cpos": "e046e3ce337bcd6390d0fd0cfe57c4f3ca49180f29897bbe083eebf7c16dd7cf",
+    "web_points": "754db3f0d1c1e833aded9c4f988495d86351a61e8590ba883ba4f2352072791c",
+    "web_areas": "010f036c9eea040bf950ee962acfb45dc6c503e1190447906d8c2480f992a23a",
+    "web_width": "36e9578715281c8fe7f684993f66ddfb5f3d57aa4bf3281b88f6f266a2aa5ad2",
+    "web_bonds": "ee232007445a2042959ba0c8703b90ff8d3ffe1ed4aefb3332cba910335a2687",
+    "stacks": "b78b7b9aca83f6b15ab526f8fa2c968aa24e3f201fdac236f4f982085da48667",
+    "finite": true,
+    "reinforcement_m3": {
+     "LE_reinforcement": 0.060009107840344064,
+     "TE_reinforcement_SS": 0.6726569875246021,
+     "TE_reinforcement_PS": 0.6687698711921437
+    },
+    "region_width_m": {
+     "le_hp": 0.4,
+     "le_lp": 0.4,
+     "te_hp": 0.75,
+     "te_lp": 0.75
+    }
+   }
+  },
+  {
+   "eta": 0.4693877551020408,
+   "thickness_m": {
+    "LE_reinforcement": 0.002472303206997085,
+    "TE_reinforcement_SS": 0.03,
+    "TE_reinforcement_PS": 0.03
+   },
+   "plain": {
+    "ok": true,
+    "leband_mm": 400.0,
+    "teband_mm": 750.0,
+    "key_points": "58bc9a5d018f10c3c9c52bde34af660d9e929771dd4cf341363cd5167fc06953",
+    "key_arcs": "41407799559be9310e3b84824b74c0c2bc89d674195df8dfd6095d7d824ed836",
+    "key_cpos": "7f1d54f8aa7a421eace3573b66062d699c55157e964b16ba04c69e98c6ebaab1",
+    "key_areas": "6937bc2932c05f6ee31c24574b25276f384890623c70a35c3f630a25badb6d84",
+    "le_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "te_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "web_arcs": "65ade03c93b595feb17c023f9e7edbeb262d536ef4d3abf6c135f60530bd6afe",
+    "web_cpos": "39c9826dbbaef771cd9380ecad711ca73e5cbf064f0d5a9e2ad7e4a9381c547b",
+    "web_points": "cd3dd6cd0dbc30eb2ae19f43d41cd99362b4462732ea76b82973c79e3ab7e547",
+    "web_areas": "67ee762f8947b390936da522da15dea6a0c1e969f8aeccb144f5da0c554627b7",
+    "web_width": "4c748fb2fc088d496bd0372cfaf46f14c1f1334befce6587851c13986bcb3df0",
+    "web_bonds": "ee232007445a2042959ba0c8703b90ff8d3ffe1ed4aefb3332cba910335a2687",
+    "stacks": "4eeb112fe97eafec0904a09932bcacccd1a4f81a86b734d1c578bd4ec308d5a5",
+    "finite": true,
+    "reinforcement_m3": {
+     "LE_reinforcement": 0.059280820511866464,
+     "TE_reinforcement_SS": 0.6738765752696704,
+     "TE_reinforcement_PS": 0.6713674892352653
+    },
+    "region_width_m": {
+     "le_hp": 0.4,
+     "le_lp": 0.4,
+     "te_hp": 0.75,
+     "te_lp": 0.75
+    }
+   },
+   "floor": {
+    "ok": true,
+    "leband_mm": 400.0,
+    "teband_mm": 750.0,
+    "key_points": "58bc9a5d018f10c3c9c52bde34af660d9e929771dd4cf341363cd5167fc06953",
+    "key_arcs": "41407799559be9310e3b84824b74c0c2bc89d674195df8dfd6095d7d824ed836",
+    "key_cpos": "7f1d54f8aa7a421eace3573b66062d699c55157e964b16ba04c69e98c6ebaab1",
+    "key_areas": "6937bc2932c05f6ee31c24574b25276f384890623c70a35c3f630a25badb6d84",
+    "le_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "te_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "web_arcs": "65ade03c93b595feb17c023f9e7edbeb262d536ef4d3abf6c135f60530bd6afe",
+    "web_cpos": "39c9826dbbaef771cd9380ecad711ca73e5cbf064f0d5a9e2ad7e4a9381c547b",
+    "web_points": "cd3dd6cd0dbc30eb2ae19f43d41cd99362b4462732ea76b82973c79e3ab7e547",
+    "web_areas": "67ee762f8947b390936da522da15dea6a0c1e969f8aeccb144f5da0c554627b7",
+    "web_width": "4c748fb2fc088d496bd0372cfaf46f14c1f1334befce6587851c13986bcb3df0",
+    "web_bonds": "ee232007445a2042959ba0c8703b90ff8d3ffe1ed4aefb3332cba910335a2687",
+    "stacks": "4eeb112fe97eafec0904a09932bcacccd1a4f81a86b734d1c578bd4ec308d5a5",
+    "finite": true,
+    "reinforcement_m3": {
+     "LE_reinforcement": 0.059280820511866464,
+     "TE_reinforcement_SS": 0.6738765752696704,
+     "TE_reinforcement_PS": 0.6713674892352653
+    },
+    "region_width_m": {
+     "le_hp": 0.4,
+     "le_lp": 0.4,
+     "te_hp": 0.75,
+     "te_lp": 0.75
+    }
+   }
+  },
+  {
+   "eta": 0.4897959183673469,
+   "thickness_m": {
+    "LE_reinforcement": 0.002443148688046647,
+    "TE_reinforcement_SS": 0.03,
+    "TE_reinforcement_PS": 0.03
+   },
+   "plain": {
+    "ok": true,
+    "leband_mm": 400.0,
+    "teband_mm": 750.0,
+    "key_points": "ac9b0412f7ecdc457ec189480c4c210fbf82f5d99a7fa42da1d73bf4846e9fb3",
+    "key_arcs": "85d066bab7c8b78249bf8aac11aad6019d30b7164a57862d46d23961f129f259",
+    "key_cpos": "0dfdee266e8bbdc2e895d05b0dbebb65406f4810251f592d11d9cfa8f7c70ab8",
+    "key_areas": "276d13fe44350cd6a03f0e2524bed2c097611e4b12e19dba83b0c83529956da4",
+    "le_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "te_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "web_arcs": "05c1a30ab1ba0e5bc9326d3f39c2cec4c11a8e1efc6613a12576ea4d77a5b848",
+    "web_cpos": "d1b1443c9886a779b9e4db1b87e4228e10bc40698f8c36b525b52d0887db4747",
+    "web_points": "a85ae24897fa18d1c98dc13fca6c84f20d6a9d9a9dabb23c83b5be455711464b",
+    "web_areas": "ad1ae5ebe2c0bafcc4156adb7398a70338465faaa00b911d62582e1d91da1ae3",
+    "web_width": "ecb5f24b161d573a5106b84a14a7c8617bb04438124774a21396c34ca1c027c5",
+    "web_bonds": "ee232007445a2042959ba0c8703b90ff8d3ffe1ed4aefb3332cba910335a2687",
+    "stacks": "a83f2ef56a47a6d0280cdbbedb6f932a6193b638e0073ef638b081adcfa8c131",
+    "finite": true,
+    "reinforcement_m3": {
+     "LE_reinforcement": 0.05855612175837704,
+     "TE_reinforcement_SS": 0.6743867939147267,
+     "TE_reinforcement_PS": 0.6731366398885871
+    },
+    "region_width_m": {
+     "le_hp": 0.4,
+     "le_lp": 0.4,
+     "te_hp": 0.75,
+     "te_lp": 0.75
+    }
+   },
+   "floor": {
+    "ok": true,
+    "leband_mm": 400.0,
+    "teband_mm": 750.0,
+    "key_points": "ac9b0412f7ecdc457ec189480c4c210fbf82f5d99a7fa42da1d73bf4846e9fb3",
+    "key_arcs": "85d066bab7c8b78249bf8aac11aad6019d30b7164a57862d46d23961f129f259",
+    "key_cpos": "0dfdee266e8bbdc2e895d05b0dbebb65406f4810251f592d11d9cfa8f7c70ab8",
+    "key_areas": "276d13fe44350cd6a03f0e2524bed2c097611e4b12e19dba83b0c83529956da4",
+    "le_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "te_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "web_arcs": "05c1a30ab1ba0e5bc9326d3f39c2cec4c11a8e1efc6613a12576ea4d77a5b848",
+    "web_cpos": "d1b1443c9886a779b9e4db1b87e4228e10bc40698f8c36b525b52d0887db4747",
+    "web_points": "a85ae24897fa18d1c98dc13fca6c84f20d6a9d9a9dabb23c83b5be455711464b",
+    "web_areas": "ad1ae5ebe2c0bafcc4156adb7398a70338465faaa00b911d62582e1d91da1ae3",
+    "web_width": "ecb5f24b161d573a5106b84a14a7c8617bb04438124774a21396c34ca1c027c5",
+    "web_bonds": "ee232007445a2042959ba0c8703b90ff8d3ffe1ed4aefb3332cba910335a2687",
+    "stacks": "a83f2ef56a47a6d0280cdbbedb6f932a6193b638e0073ef638b081adcfa8c131",
+    "finite": true,
+    "reinforcement_m3": {
+     "LE_reinforcement": 0.05855612175837704,
+     "TE_reinforcement_SS": 0.6743867939147267,
+     "TE_reinforcement_PS": 0.6731366398885871
+    },
+    "region_width_m": {
+     "le_hp": 0.4,
+     "le_lp": 0.4,
+     "te_hp": 0.75,
+     "te_lp": 0.75
+    }
+   }
+  },
+  {
+   "eta": 0.5102040816326531,
+   "thickness_m": {
+    "LE_reinforcement": 0.0024139941690962093,
+    "TE_reinforcement_SS": 0.03,
+    "TE_reinforcement_PS": 0.03
+   },
+   "plain": {
+    "ok": true,
+    "leband_mm": 400.0,
+    "teband_mm": 750.0,
+    "key_points": "7e00c8d374bdb13456dcc10648a64b9b82cd121adbe15d528255f56386154077",
+    "key_arcs": "aaa5b2de4b30e4e184832cceedbbab92843fc565ae001b2793f2393769fe8832",
+    "key_cpos": "ef5e9ab761a93c4b0bac2ae7373ff0eec8720411db15856773b9c031182dcb59",
+    "key_areas": "2cb4cc152d4f44b1f3cffb4e2b51223958d004f1ecbfda64221aef8df9629645",
+    "le_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "te_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "web_arcs": "bbb9b1077ce348115657708fee93abbe90925ff2abe145a839928cc2ad4583ba",
+    "web_cpos": "02066b7fbea9a6f2d48d3f7d4e5ef2ca345e781afe793badcd25c7e26ae7fcd2",
+    "web_points": "bb861177c582f290a349310ed3f477971d505fa30a4375ac798b6d894c20bf58",
+    "web_areas": "bf1b03348b98eae46778fe650d6b6db3756977e8b33530f141876953c5b55e07",
+    "web_width": "0d57de0425563d796e5e048c8d396725d82851fa3bc30430bbf40e5ca63de1ea",
+    "web_bonds": "ee232007445a2042959ba0c8703b90ff8d3ffe1ed4aefb3332cba910335a2687",
+    "stacks": "0fa309e72a4aac9c98a25b3e5c9adccedf670c0c840405e89f2614bd113337af",
+    "finite": true,
+    "reinforcement_m3": {
+     "LE_reinforcement": 0.057839494570610786,
+     "TE_reinforcement_SS": 0.6747880508394636,
+     "TE_reinforcement_PS": 0.674273506245074
+    },
+    "region_width_m": {
+     "le_hp": 0.4,
+     "le_lp": 0.4,
+     "te_hp": 0.75,
+     "te_lp": 0.75
+    }
+   },
+   "floor": {
+    "ok": true,
+    "leband_mm": 400.0,
+    "teband_mm": 750.0,
+    "key_points": "7e00c8d374bdb13456dcc10648a64b9b82cd121adbe15d528255f56386154077",
+    "key_arcs": "aaa5b2de4b30e4e184832cceedbbab92843fc565ae001b2793f2393769fe8832",
+    "key_cpos": "ef5e9ab761a93c4b0bac2ae7373ff0eec8720411db15856773b9c031182dcb59",
+    "key_areas": "2cb4cc152d4f44b1f3cffb4e2b51223958d004f1ecbfda64221aef8df9629645",
+    "le_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "te_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "web_arcs": "bbb9b1077ce348115657708fee93abbe90925ff2abe145a839928cc2ad4583ba",
+    "web_cpos": "02066b7fbea9a6f2d48d3f7d4e5ef2ca345e781afe793badcd25c7e26ae7fcd2",
+    "web_points": "bb861177c582f290a349310ed3f477971d505fa30a4375ac798b6d894c20bf58",
+    "web_areas": "bf1b03348b98eae46778fe650d6b6db3756977e8b33530f141876953c5b55e07",
+    "web_width": "0d57de0425563d796e5e048c8d396725d82851fa3bc30430bbf40e5ca63de1ea",
+    "web_bonds": "ee232007445a2042959ba0c8703b90ff8d3ffe1ed4aefb3332cba910335a2687",
+    "stacks": "0fa309e72a4aac9c98a25b3e5c9adccedf670c0c840405e89f2614bd113337af",
+    "finite": true,
+    "reinforcement_m3": {
+     "LE_reinforcement": 0.057839494570610786,
+     "TE_reinforcement_SS": 0.6747880508394636,
+     "TE_reinforcement_PS": 0.674273506245074
+    },
+    "region_width_m": {
+     "le_hp": 0.4,
+     "le_lp": 0.4,
+     "te_hp": 0.75,
+     "te_lp": 0.75
+    }
+   }
+  },
+  {
+   "eta": 0.5306122448979591,
+   "thickness_m": {
+    "LE_reinforcement": 0.0023848396501457733,
+    "TE_reinforcement_SS": 0.03,
+    "TE_reinforcement_PS": 0.03
+   },
+   "plain": {
+    "ok": true,
+    "leband_mm": 400.0,
+    "teband_mm": 750.0,
+    "key_points": "bbc0bc42bb2af12ce9ad00f2f2bccd81dccf00e0a27c8e7afaa99ce103d2e900",
+    "key_arcs": "cea64db6bd599f985e29d75dad9e18647f7cde5ff73d9e8598aacce7be989533",
+    "key_cpos": "47ffab71a1b08136550331d4fc4b8bb54c9256095f5044df59db901873f8248e",
+    "key_areas": "42718dbd609ff6132346225c3b45ef8e3dee0a39b0db24828129d01c431f98e5",
+    "le_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "te_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "web_arcs": "0da89d922ba22e294c40ab982df606664bfec6ce71f18be97aa1719469b976b0",
+    "web_cpos": "36d84b98a00005baeda541f845bbf8a10d5169696f081539cec5709534ade275",
+    "web_points": "e56e9b9b31a463237f3eecf86d8a6631d01a4431e93e4f281a792a571abeff0f",
+    "web_areas": "240797c0e415056658819cd84d8221e4e5a560d511d81ae4a1ddd9f775c85ce9",
+    "web_width": "559ea7c0d5526c807fc9d3bf9cedb6a19338de4790cb9381e69032be25611d5f",
+    "web_bonds": "ee232007445a2042959ba0c8703b90ff8d3ffe1ed4aefb3332cba910335a2687",
+    "stacks": "38eb183cfbe23c76291154ece435823cb0e7476d2ce4b5becb7484553069c0ed",
+    "finite": true,
+    "reinforcement_m3": {
+     "LE_reinforcement": 0.057128763646954274,
+     "TE_reinforcement_SS": 0.6740060589739123,
+     "TE_reinforcement_PS": 0.6739346397672823
+    },
+    "region_width_m": {
+     "le_hp": 0.4,
+     "le_lp": 0.4,
+     "te_hp": 0.75,
+     "te_lp": 0.75
+    }
+   },
+   "floor": {
+    "ok": true,
+    "leband_mm": 400.0,
+    "teband_mm": 750.0,
+    "key_points": "bbc0bc42bb2af12ce9ad00f2f2bccd81dccf00e0a27c8e7afaa99ce103d2e900",
+    "key_arcs": "cea64db6bd599f985e29d75dad9e18647f7cde5ff73d9e8598aacce7be989533",
+    "key_cpos": "47ffab71a1b08136550331d4fc4b8bb54c9256095f5044df59db901873f8248e",
+    "key_areas": "42718dbd609ff6132346225c3b45ef8e3dee0a39b0db24828129d01c431f98e5",
+    "le_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "te_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "web_arcs": "0da89d922ba22e294c40ab982df606664bfec6ce71f18be97aa1719469b976b0",
+    "web_cpos": "36d84b98a00005baeda541f845bbf8a10d5169696f081539cec5709534ade275",
+    "web_points": "e56e9b9b31a463237f3eecf86d8a6631d01a4431e93e4f281a792a571abeff0f",
+    "web_areas": "240797c0e415056658819cd84d8221e4e5a560d511d81ae4a1ddd9f775c85ce9",
+    "web_width": "559ea7c0d5526c807fc9d3bf9cedb6a19338de4790cb9381e69032be25611d5f",
+    "web_bonds": "ee232007445a2042959ba0c8703b90ff8d3ffe1ed4aefb3332cba910335a2687",
+    "stacks": "38eb183cfbe23c76291154ece435823cb0e7476d2ce4b5becb7484553069c0ed",
+    "finite": true,
+    "reinforcement_m3": {
+     "LE_reinforcement": 0.057128763646954274,
+     "TE_reinforcement_SS": 0.6740060589739123,
+     "TE_reinforcement_PS": 0.6739346397672823
+    },
+    "region_width_m": {
+     "le_hp": 0.4,
+     "le_lp": 0.4,
+     "te_hp": 0.75,
+     "te_lp": 0.75
+    }
+   }
+  },
+  {
+   "eta": 0.5510204081632653,
+   "thickness_m": {
+    "LE_reinforcement": 0.0023556851311953364,
+    "TE_reinforcement_SS": 0.02979387795918369,
+    "TE_reinforcement_PS": 0.02979387795918369
+   },
+   "plain": {
+    "ok": true,
+    "leband_mm": 400.0,
+    "teband_mm": 750.0,
+    "key_points": "cd8023647b177da0682cc8fc448d4037b0e6709c2b3f4ee779f90cfbd6043188",
+    "key_arcs": "fbadead077bd6458127887b96124d0b191c3b27aa7cdcf1395a95e177239fba7",
+    "key_cpos": "268c93f76ce74659ed9cdebdf7bb8e52e2c2a2f03da85ea1e14156c7f052063b",
+    "key_areas": "d8fa415662b33155113e8dc5f94d9688791e467f26441c6550c8d6d62598120f",
+    "le_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "te_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "web_arcs": "d7418363bbc7dae7202afbfed533496055a56ffdca2c14baafa8f21a2a2625c7",
+    "web_cpos": "6cad3a3b7abf8217e2deef1b873ca69d99d14d9f644a2ef53e94beec1cc4a458",
+    "web_points": "ecca84075dc3bdaadc40bbc2f4578da14474e71db474d9a0bf6a7abc70daabae",
+    "web_areas": "670a56bfa585ceb8a75543d9ddcf3bb5e958f7ec15984383edc5f9b778322eb6",
+    "web_width": "bf1f447a90bc39379f7f3b1ec5679af44f2a7248129d6bb52831898ae0b763a3",
+    "web_bonds": "ee232007445a2042959ba0c8703b90ff8d3ffe1ed4aefb3332cba910335a2687",
+    "stacks": "94f7d9ab8198379c597fb5307725f24c1d865943c34d6773a356061b5fdad5f5",
+    "finite": true,
+    "reinforcement_m3": {
+     "LE_reinforcement": 0.05651684844658636,
+     "TE_reinforcement_SS": 0.6695277529938055,
+     "TE_reinforcement_PS": 0.6695247426407215
+    },
+    "region_width_m": {
+     "le_hp": 0.4,
+     "le_lp": 0.4,
+     "te_hp": 0.75,
+     "te_lp": 0.75
+    }
+   },
+   "floor": {
+    "ok": true,
+    "leband_mm": 400.0,
+    "teband_mm": 750.0,
+    "key_points": "cd8023647b177da0682cc8fc448d4037b0e6709c2b3f4ee779f90cfbd6043188",
+    "key_arcs": "fbadead077bd6458127887b96124d0b191c3b27aa7cdcf1395a95e177239fba7",
+    "key_cpos": "268c93f76ce74659ed9cdebdf7bb8e52e2c2a2f03da85ea1e14156c7f052063b",
+    "key_areas": "d8fa415662b33155113e8dc5f94d9688791e467f26441c6550c8d6d62598120f",
+    "le_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "te_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "web_arcs": "d7418363bbc7dae7202afbfed533496055a56ffdca2c14baafa8f21a2a2625c7",
+    "web_cpos": "6cad3a3b7abf8217e2deef1b873ca69d99d14d9f644a2ef53e94beec1cc4a458",
+    "web_points": "ecca84075dc3bdaadc40bbc2f4578da14474e71db474d9a0bf6a7abc70daabae",
+    "web_areas": "670a56bfa585ceb8a75543d9ddcf3bb5e958f7ec15984383edc5f9b778322eb6",
+    "web_width": "bf1f447a90bc39379f7f3b1ec5679af44f2a7248129d6bb52831898ae0b763a3",
+    "web_bonds": "ee232007445a2042959ba0c8703b90ff8d3ffe1ed4aefb3332cba910335a2687",
+    "stacks": "94f7d9ab8198379c597fb5307725f24c1d865943c34d6773a356061b5fdad5f5",
+    "finite": true,
+    "reinforcement_m3": {
+     "LE_reinforcement": 0.05651684844658636,
+     "TE_reinforcement_SS": 0.6695277529938055,
+     "TE_reinforcement_PS": 0.6695247426407215
+    },
+    "region_width_m": {
+     "le_hp": 0.4,
+     "le_lp": 0.4,
+     "te_hp": 0.75,
+     "te_lp": 0.75
+    }
+   }
+  },
+  {
+   "eta": 0.5714285714285714,
+   "thickness_m": {
+    "LE_reinforcement": 0.002326530612244899,
+    "TE_reinforcement_SS": 0.02567143714285715,
+    "TE_reinforcement_PS": 0.02567143714285715
+   },
+   "plain": {
+    "ok": true,
+    "leband_mm": 400.0,
+    "teband_mm": 750.0,
+    "key_points": "f91f9e3a437c8b18c6b87ed49ae11d7b9edf9fc306b5d0b6075277d00c7fee70",
+    "key_arcs": "6561c38fa8b1e8d0ca8b2d73c51dce777c352a8060953f34f89ebfacf0e92189",
+    "key_cpos": "3a4adb53467e838ab59f4f19e5a9e22e2a16e291ee03613495f4aea4a9260e6b",
+    "key_areas": "4d4fd7a2fccb5128cb4f4e8ce805811c1458c56e741bb182cfe962b2a3ae0d68",
+    "le_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "te_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "web_arcs": "a6f32debf1e1b1202648e5f46655ae08ac5536157c0dc2512fac31dd45344942",
+    "web_cpos": "5f863437a318bb04e788c804d69472d3d17b63f1b3acb4c304d399c09b1d29cb",
+    "web_points": "09ffb3b0b5722bfeb633b0f4375b4ba2403e98757a1e3519c8a7bb5a08962516",
+    "web_areas": "33cbea56f21bc08572a1adb55cb80c4d2f4cdb0f9d29b975de1d58bf07d735d7",
+    "web_width": "ff2059f142d53ac2ed6e1bdcab1efded8a6e45906b817f74d53bcff1692e4670",
+    "web_bonds": "ee232007445a2042959ba0c8703b90ff8d3ffe1ed4aefb3332cba910335a2687",
+    "stacks": "43c1c2dcf07f729b772a08b5c79b9de986f341ea7c835cb8f90c4d62bc3508d6",
+    "finite": true,
+    "reinforcement_m3": {
+     "LE_reinforcement": 0.05579181458612295,
+     "TE_reinforcement_SS": 0.577044925424088,
+     "TE_reinforcement_PS": 0.5770700671040645
+    },
+    "region_width_m": {
+     "le_hp": 0.4,
+     "le_lp": 0.4,
+     "te_hp": 0.75,
+     "te_lp": 0.75
+    }
+   },
+   "floor": {
+    "ok": true,
+    "leband_mm": 400.0,
+    "teband_mm": 750.0,
+    "key_points": "f91f9e3a437c8b18c6b87ed49ae11d7b9edf9fc306b5d0b6075277d00c7fee70",
+    "key_arcs": "6561c38fa8b1e8d0ca8b2d73c51dce777c352a8060953f34f89ebfacf0e92189",
+    "key_cpos": "3a4adb53467e838ab59f4f19e5a9e22e2a16e291ee03613495f4aea4a9260e6b",
+    "key_areas": "4d4fd7a2fccb5128cb4f4e8ce805811c1458c56e741bb182cfe962b2a3ae0d68",
+    "le_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "te_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "web_arcs": "a6f32debf1e1b1202648e5f46655ae08ac5536157c0dc2512fac31dd45344942",
+    "web_cpos": "5f863437a318bb04e788c804d69472d3d17b63f1b3acb4c304d399c09b1d29cb",
+    "web_points": "09ffb3b0b5722bfeb633b0f4375b4ba2403e98757a1e3519c8a7bb5a08962516",
+    "web_areas": "33cbea56f21bc08572a1adb55cb80c4d2f4cdb0f9d29b975de1d58bf07d735d7",
+    "web_width": "ff2059f142d53ac2ed6e1bdcab1efded8a6e45906b817f74d53bcff1692e4670",
+    "web_bonds": "ee232007445a2042959ba0c8703b90ff8d3ffe1ed4aefb3332cba910335a2687",
+    "stacks": "43c1c2dcf07f729b772a08b5c79b9de986f341ea7c835cb8f90c4d62bc3508d6",
+    "finite": true,
+    "reinforcement_m3": {
+     "LE_reinforcement": 0.05579181458612295,
+     "TE_reinforcement_SS": 0.577044925424088,
+     "TE_reinforcement_PS": 0.5770700671040645
+    },
+    "region_width_m": {
+     "le_hp": 0.4,
+     "le_lp": 0.4,
+     "te_hp": 0.75,
+     "te_lp": 0.75
+    }
+   }
+  },
+  {
+   "eta": 0.5918367346938775,
+   "thickness_m": {
+    "LE_reinforcement": 0.0022973760932944614,
+    "TE_reinforcement_SS": 0.021548996326530612,
+    "TE_reinforcement_PS": 0.021548996326530612
+   },
+   "plain": {
+    "ok": true,
+    "leband_mm": 400.0,
+    "teband_mm": 750.0,
+    "key_points": "c903f39334496cccf37ee13bcb2a5b037dfeeb3a2d6de364766e4f574f48600b",
+    "key_arcs": "1ccfa07bcd6ce5460ba267d2e3e34f217b694df25ce8af5ced3f9407cb9456e7",
+    "key_cpos": "9e0584020600418197ba676e6672ab50dae8203052355430629b75a85c311102",
+    "key_areas": "a31f8bd865f448c8c51d99da4100758b88e02678519c28a4bcff712859861a0a",
+    "le_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "te_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "web_arcs": "32e96504c936ae97b273fab4f02acc1e28e294beed6062b729b12c570dbd0a1d",
+    "web_cpos": "7aa8c11a26d6910a17fc1a12ec89ca5dda91f81fd25dd74c4e729ded9a484ee1",
+    "web_points": "8b5c118c257628ff01965d5e3bf5145a75b4d60e5caf3a852ea22818d9c950d6",
+    "web_areas": "afa0e327f105b80fa9b6be714089a5bce707b9982468768bae26107571ff3d12",
+    "web_width": "590330bd422c2ed897cbeeef4dbdaa3932e355f63cc948b40a328feb206e17fa",
+    "web_bonds": "ee232007445a2042959ba0c8703b90ff8d3ffe1ed4aefb3332cba910335a2687",
+    "stacks": "9fabc04548e34296dacde27d79b901503803855692090fdbc71b5196ca8898a4",
+    "finite": true,
+    "reinforcement_m3": {
+     "LE_reinforcement": 0.05507110641790545,
+     "TE_reinforcement_SS": 0.48450798139735124,
+     "TE_reinforcement_PS": 0.4845684297660288
+    },
+    "region_width_m": {
+     "le_hp": 0.4,
+     "le_lp": 0.4,
+     "te_hp": 0.75,
+     "te_lp": 0.75
+    }
+   },
+   "floor": {
+    "ok": true,
+    "leband_mm": 400.0,
+    "teband_mm": 750.0,
+    "key_points": "c903f39334496cccf37ee13bcb2a5b037dfeeb3a2d6de364766e4f574f48600b",
+    "key_arcs": "1ccfa07bcd6ce5460ba267d2e3e34f217b694df25ce8af5ced3f9407cb9456e7",
+    "key_cpos": "9e0584020600418197ba676e6672ab50dae8203052355430629b75a85c311102",
+    "key_areas": "a31f8bd865f448c8c51d99da4100758b88e02678519c28a4bcff712859861a0a",
+    "le_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "te_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "web_arcs": "32e96504c936ae97b273fab4f02acc1e28e294beed6062b729b12c570dbd0a1d",
+    "web_cpos": "7aa8c11a26d6910a17fc1a12ec89ca5dda91f81fd25dd74c4e729ded9a484ee1",
+    "web_points": "8b5c118c257628ff01965d5e3bf5145a75b4d60e5caf3a852ea22818d9c950d6",
+    "web_areas": "afa0e327f105b80fa9b6be714089a5bce707b9982468768bae26107571ff3d12",
+    "web_width": "590330bd422c2ed897cbeeef4dbdaa3932e355f63cc948b40a328feb206e17fa",
+    "web_bonds": "ee232007445a2042959ba0c8703b90ff8d3ffe1ed4aefb3332cba910335a2687",
+    "stacks": "9fabc04548e34296dacde27d79b901503803855692090fdbc71b5196ca8898a4",
+    "finite": true,
+    "reinforcement_m3": {
+     "LE_reinforcement": 0.05507110641790545,
+     "TE_reinforcement_SS": 0.48450798139735124,
+     "TE_reinforcement_PS": 0.4845684297660288
+    },
+    "region_width_m": {
+     "le_hp": 0.4,
+     "le_lp": 0.4,
+     "te_hp": 0.75,
+     "te_lp": 0.75
+    }
+   }
+  },
+  {
+   "eta": 0.6122448979591836,
+   "thickness_m": {
+    "LE_reinforcement": 0.0022682215743440237,
+    "TE_reinforcement_SS": 0.017040055102040836,
+    "TE_reinforcement_PS": 0.017040055102040836
+   },
+   "plain": {
+    "ok": true,
+    "leband_mm": 400.0,
+    "teband_mm": 750.0,
+    "key_points": "833c6e11a92e048f092083bdb4a766d0c58dbe010c5ac266ac37e4859e75931d",
+    "key_arcs": "da851fe534b3d8cc52cd95adbc2a1756da7076f87e8cb388cc871d83798fdd8a",
+    "key_cpos": "994a02aab5cddaced5bb51baf0ae457d8d9734104b8d85fd6474c0c5fbc524d0",
+    "key_areas": "09a25d4752f81b5fa5edd38fdf2a0b5caa2f7686d8af2188011977f17e98facc",
+    "le_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "te_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "web_arcs": "50dda61376a009254dbd7d2a666e81b350ffbc1800b298730200e3c66c9ca3c3",
+    "web_cpos": "66c74392f744ee37bdac2a5ddaab4dd93bc4546c0d3ffb31e4bfc580c0fff067",
+    "web_points": "977969c0388464ce1067a1bb8d2137fdc73de53c0160db3131bcd7b119770f2b",
+    "web_areas": "e6dbbde39d713d61611e3fee1638149c9f138603f1ece043be024ea3d2068689",
+    "web_width": "b6cfa6aded62c27985c1029da4d85c4ab9b3867a52d4b7d2fb33f98b35b079e3",
+    "web_bonds": "ee232007445a2042959ba0c8703b90ff8d3ffe1ed4aefb3332cba910335a2687",
+    "stacks": "ef43180d2872938c0e4ddaf4cbb3ba7816a083b99c0719ff0e68a33801bb51d8",
+    "finite": true,
+    "reinforcement_m3": {
+     "LE_reinforcement": 0.05435404373474351,
+     "TE_reinforcement_SS": 0.3832120325115255,
+     "TE_reinforcement_PS": 0.38326053515535435
+    },
+    "region_width_m": {
+     "le_hp": 0.4,
+     "le_lp": 0.4,
+     "te_hp": 0.75,
+     "te_lp": 0.75
+    }
+   },
+   "floor": {
+    "ok": true,
+    "leband_mm": 400.0,
+    "teband_mm": 750.0,
+    "key_points": "833c6e11a92e048f092083bdb4a766d0c58dbe010c5ac266ac37e4859e75931d",
+    "key_arcs": "da851fe534b3d8cc52cd95adbc2a1756da7076f87e8cb388cc871d83798fdd8a",
+    "key_cpos": "994a02aab5cddaced5bb51baf0ae457d8d9734104b8d85fd6474c0c5fbc524d0",
+    "key_areas": "09a25d4752f81b5fa5edd38fdf2a0b5caa2f7686d8af2188011977f17e98facc",
+    "le_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "te_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "web_arcs": "50dda61376a009254dbd7d2a666e81b350ffbc1800b298730200e3c66c9ca3c3",
+    "web_cpos": "66c74392f744ee37bdac2a5ddaab4dd93bc4546c0d3ffb31e4bfc580c0fff067",
+    "web_points": "977969c0388464ce1067a1bb8d2137fdc73de53c0160db3131bcd7b119770f2b",
+    "web_areas": "e6dbbde39d713d61611e3fee1638149c9f138603f1ece043be024ea3d2068689",
+    "web_width": "b6cfa6aded62c27985c1029da4d85c4ab9b3867a52d4b7d2fb33f98b35b079e3",
+    "web_bonds": "ee232007445a2042959ba0c8703b90ff8d3ffe1ed4aefb3332cba910335a2687",
+    "stacks": "ef43180d2872938c0e4ddaf4cbb3ba7816a083b99c0719ff0e68a33801bb51d8",
+    "finite": true,
+    "reinforcement_m3": {
+     "LE_reinforcement": 0.05435404373474351,
+     "TE_reinforcement_SS": 0.3832120325115255,
+     "TE_reinforcement_PS": 0.38326053515535435
+    },
+    "region_width_m": {
+     "le_hp": 0.4,
+     "le_lp": 0.4,
+     "te_hp": 0.75,
+     "te_lp": 0.75
+    }
+   }
+  },
+  {
+   "eta": 0.6326530612244897,
+   "thickness_m": {
+    "LE_reinforcement": 0.0022390670553935855,
+    "TE_reinforcement_SS": 0.01227344693877553,
+    "TE_reinforcement_PS": 0.01227344693877553
+   },
+   "plain": {
+    "ok": true,
+    "leband_mm": 400.0,
+    "teband_mm": 750.0,
+    "key_points": "0b771a6f32e9ff45a8134c8666ed67344e59f5108caf2574de2c3c2f9bb6874a",
+    "key_arcs": "d57d8964d34c4ba4012be3726449936b43d5eaf4152cef1ac74902fdb07c75b2",
+    "key_cpos": "8bc8f9e35c72e7219dba95ed3707a5d695140d54a491990a4e02b5a0a58a9a9a",
+    "key_areas": "f77a7319a846c0d1116bc0da240963f9a663cd3b76c9e1078ad0a206ef6890a9",
+    "le_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "te_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "web_arcs": "a6e0cd7cb44f09616898440ca9b7734538b8bfc298c79d6325bb96bda82a0724",
+    "web_cpos": "3fedc4dfd109c91f533a634e02c2a6b82dfa1eaa8830f6a8ebc67ee889571735",
+    "web_points": "6878bb7ddcf184a5cd5365444ffd46d7c78961e56a6c81dead559d99b6490e41",
+    "web_areas": "5a7f1937e525e0acb41a4f39e7d2419e75829b62cdb3a6aa40a1a8e3a4b6d981",
+    "web_width": "cc8628bdd7f3ff3ed1f126b7140676ab5764299e6d34aef46e3f20ea657d8a5f",
+    "web_bonds": "ee232007445a2042959ba0c8703b90ff8d3ffe1ed4aefb3332cba910335a2687",
+    "stacks": "6f511092639069e4346726cd599308a08ec7f9847fcd5bdd892c5942567989e5",
+    "finite": true,
+    "reinforcement_m3": {
+     "LE_reinforcement": 0.05364012110276441,
+     "TE_reinforcement_SS": 0.27605887004377405,
+     "TE_reinforcement_PS": 0.2761006253762718
+    },
+    "region_width_m": {
+     "le_hp": 0.4,
+     "le_lp": 0.4,
+     "te_hp": 0.75,
+     "te_lp": 0.75
+    }
+   },
+   "floor": {
+    "ok": true,
+    "leband_mm": 400.0,
+    "teband_mm": 750.0,
+    "key_points": "0b771a6f32e9ff45a8134c8666ed67344e59f5108caf2574de2c3c2f9bb6874a",
+    "key_arcs": "d57d8964d34c4ba4012be3726449936b43d5eaf4152cef1ac74902fdb07c75b2",
+    "key_cpos": "8bc8f9e35c72e7219dba95ed3707a5d695140d54a491990a4e02b5a0a58a9a9a",
+    "key_areas": "f77a7319a846c0d1116bc0da240963f9a663cd3b76c9e1078ad0a206ef6890a9",
+    "le_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "te_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "web_arcs": "a6e0cd7cb44f09616898440ca9b7734538b8bfc298c79d6325bb96bda82a0724",
+    "web_cpos": "3fedc4dfd109c91f533a634e02c2a6b82dfa1eaa8830f6a8ebc67ee889571735",
+    "web_points": "6878bb7ddcf184a5cd5365444ffd46d7c78961e56a6c81dead559d99b6490e41",
+    "web_areas": "5a7f1937e525e0acb41a4f39e7d2419e75829b62cdb3a6aa40a1a8e3a4b6d981",
+    "web_width": "cc8628bdd7f3ff3ed1f126b7140676ab5764299e6d34aef46e3f20ea657d8a5f",
+    "web_bonds": "ee232007445a2042959ba0c8703b90ff8d3ffe1ed4aefb3332cba910335a2687",
+    "stacks": "6f511092639069e4346726cd599308a08ec7f9847fcd5bdd892c5942567989e5",
+    "finite": true,
+    "reinforcement_m3": {
+     "LE_reinforcement": 0.05364012110276441,
+     "TE_reinforcement_SS": 0.27605887004377405,
+     "TE_reinforcement_PS": 0.2761006253762718
+    },
+    "region_width_m": {
+     "le_hp": 0.4,
+     "le_lp": 0.4,
+     "te_hp": 0.75,
+     "te_lp": 0.75
+    }
+   }
+  },
+  {
+   "eta": 0.6530612244897959,
+   "thickness_m": {
+    "LE_reinforcement": 0.0022099125364431487,
+    "TE_reinforcement_SS": 0.007950654489795924,
+    "TE_reinforcement_PS": 0.007950654489795924
+   },
+   "plain": {
+    "ok": true,
+    "leband_mm": 399.9867641910248,
+    "teband_mm": 750.0,
+    "key_points": "eb43b14bacfe9f99a0368ad01e63bf61bf353444218db49f0ee9735abf95927a",
+    "key_arcs": "885dfec7ce5a7b72e08b9fae3bc2e6cef5513d4239ffb46bd1d0715c11b98bf7",
+    "key_cpos": "3807743005dfa426e849fc50494432f6cbb88b3fa4f0fa2850917a188149a556",
+    "key_areas": "5e75d6eaa10f4f5447e2da3ccf0200580ba9306540704bd70973ead2eb6f1ae9",
+    "le_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "te_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "web_arcs": "0836b74caabcb9849a626d3dfe3e7024d9737aba6ee21cc9042601d619c9471d",
+    "web_cpos": "615742ea7f27fa048ee5553324c82d17ecf691a5348756bd679f477d0cd9e1cd",
+    "web_points": "1ff8f3b7ee45ba53c343010827950c855330bfca8dfa109fad729a68bcbb6cc3",
+    "web_areas": "854e960b102e39a178e06e67d0bb3f258bac58c8ca776a841dbfcbb957b2cca5",
+    "web_width": "15a111154c977c90f46514db78b30ff84108067f42d983c217128cb6c19fa7f7",
+    "web_bonds": "ee232007445a2042959ba0c8703b90ff8d3ffe1ed4aefb3332cba910335a2687",
+    "stacks": "14156231e2a02f67da72f7616c996506046c018f35da5b4b107b431576f9ac2d",
+    "finite": true,
+    "reinforcement_m3": {
+     "LE_reinforcement": 0.053012972809785966,
+     "TE_reinforcement_SS": 0.17884773841893975,
+     "TE_reinforcement_PS": 0.17886100006923725
+    },
+    "region_width_m": {
+     "le_hp": 0.3999867641910248,
+     "le_lp": 0.3999867641910248,
+     "te_hp": 0.75,
+     "te_lp": 0.75
+    }
+   },
+   "floor": {
+    "ok": true,
+    "leband_mm": 399.9867641910248,
+    "teband_mm": 750.0,
+    "key_points": "eb43b14bacfe9f99a0368ad01e63bf61bf353444218db49f0ee9735abf95927a",
+    "key_arcs": "885dfec7ce5a7b72e08b9fae3bc2e6cef5513d4239ffb46bd1d0715c11b98bf7",
+    "key_cpos": "3807743005dfa426e849fc50494432f6cbb88b3fa4f0fa2850917a188149a556",
+    "key_areas": "5e75d6eaa10f4f5447e2da3ccf0200580ba9306540704bd70973ead2eb6f1ae9",
+    "le_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "te_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "web_arcs": "0836b74caabcb9849a626d3dfe3e7024d9737aba6ee21cc9042601d619c9471d",
+    "web_cpos": "615742ea7f27fa048ee5553324c82d17ecf691a5348756bd679f477d0cd9e1cd",
+    "web_points": "1ff8f3b7ee45ba53c343010827950c855330bfca8dfa109fad729a68bcbb6cc3",
+    "web_areas": "854e960b102e39a178e06e67d0bb3f258bac58c8ca776a841dbfcbb957b2cca5",
+    "web_width": "15a111154c977c90f46514db78b30ff84108067f42d983c217128cb6c19fa7f7",
+    "web_bonds": "ee232007445a2042959ba0c8703b90ff8d3ffe1ed4aefb3332cba910335a2687",
+    "stacks": "14156231e2a02f67da72f7616c996506046c018f35da5b4b107b431576f9ac2d",
+    "finite": true,
+    "reinforcement_m3": {
+     "LE_reinforcement": 0.053012972809785966,
+     "TE_reinforcement_SS": 0.17884773841893975,
+     "TE_reinforcement_PS": 0.17886100006923725
+    },
+    "region_width_m": {
+     "le_hp": 0.3999867641910248,
+     "le_lp": 0.3999867641910248,
+     "te_hp": 0.75,
+     "te_lp": 0.75
+    }
+   }
+  },
+  {
+   "eta": 0.673469387755102,
+   "thickness_m": {
+    "LE_reinforcement": 0.002180758017492712,
+    "TE_reinforcement_SS": 0.006142817755102042,
+    "TE_reinforcement_PS": 0.006142817755102042
+   },
+   "plain": {
+    "ok": true,
+    "leband_mm": 399.91629850650367,
+    "teband_mm": 750.0,
+    "key_points": "655ef610db87659c8599cfa32a873b8359c41f6cad2db0794074a175a7d613ec",
+    "key_arcs": "bfda17396eb3c36d5aa8010e5170f7ab1c3850bc6662b6a2caa720807b273ef7",
+    "key_cpos": "2ac9ff25856d8cb0fbc0dab0b983652bd0772dce61eb68767cea6644ff118f86",
+    "key_areas": "152d53b073304bd20e46a5dc79b5bbb43dc66fd1c2c963b8c24597e045c0e767",
+    "le_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "te_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "web_arcs": "6e10e69566657108d9cd313beb711a6d6faf72bc6fc92a574114b4bd861579b2",
+    "web_cpos": "484f33c85fa2cc5b92a509405fbf93963c7508d35835d9e0f82c211b7bb6bfe6",
+    "web_points": "3bb2957f8733b88a2c3817b2db1a6c3c242bb1a3f1208ab7274ad418b30c4995",
+    "web_areas": "7d5faca3ec22c462f6a401f46cceffe2c0d3ee130dec83ce9156f7988e24e71b",
+    "web_width": "74b4b8edd830696b9c8239aa43ed5eda1348675beb261ade282d5d71a1f9fa8d",
+    "web_bonds": "ee232007445a2042959ba0c8703b90ff8d3ffe1ed4aefb3332cba910335a2687",
+    "stacks": "e58ed365790cc1269cad6db9a3608c5d70d097fb5a0057e62fe8ef8820216e38",
+    "finite": true,
+    "reinforcement_m3": {
+     "LE_reinforcement": 0.05227618589757598,
+     "TE_reinforcement_SS": 0.13819181292624458,
+     "TE_reinforcement_PS": 0.13819460336034062
+    },
+    "region_width_m": {
+     "le_hp": 0.3999162985065037,
+     "le_lp": 0.3999162985065037,
+     "te_hp": 0.75,
+     "te_lp": 0.75
+    }
+   },
+   "floor": {
+    "ok": true,
+    "leband_mm": 399.91629850650367,
+    "teband_mm": 750.0,
+    "key_points": "655ef610db87659c8599cfa32a873b8359c41f6cad2db0794074a175a7d613ec",
+    "key_arcs": "bfda17396eb3c36d5aa8010e5170f7ab1c3850bc6662b6a2caa720807b273ef7",
+    "key_cpos": "2ac9ff25856d8cb0fbc0dab0b983652bd0772dce61eb68767cea6644ff118f86",
+    "key_areas": "152d53b073304bd20e46a5dc79b5bbb43dc66fd1c2c963b8c24597e045c0e767",
+    "le_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "te_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "web_arcs": "6e10e69566657108d9cd313beb711a6d6faf72bc6fc92a574114b4bd861579b2",
+    "web_cpos": "484f33c85fa2cc5b92a509405fbf93963c7508d35835d9e0f82c211b7bb6bfe6",
+    "web_points": "3bb2957f8733b88a2c3817b2db1a6c3c242bb1a3f1208ab7274ad418b30c4995",
+    "web_areas": "7d5faca3ec22c462f6a401f46cceffe2c0d3ee130dec83ce9156f7988e24e71b",
+    "web_width": "74b4b8edd830696b9c8239aa43ed5eda1348675beb261ade282d5d71a1f9fa8d",
+    "web_bonds": "ee232007445a2042959ba0c8703b90ff8d3ffe1ed4aefb3332cba910335a2687",
+    "stacks": "e58ed365790cc1269cad6db9a3608c5d70d097fb5a0057e62fe8ef8820216e38",
+    "finite": true,
+    "reinforcement_m3": {
+     "LE_reinforcement": 0.05227618589757598,
+     "TE_reinforcement_SS": 0.13819181292624458,
+     "TE_reinforcement_PS": 0.13819460336034062
+    },
+    "region_width_m": {
+     "le_hp": 0.3999162985065037,
+     "le_lp": 0.3999162985065037,
+     "te_hp": 0.75,
+     "te_lp": 0.75
+    }
+   }
+  },
+  {
+   "eta": 0.6938775510204082,
+   "thickness_m": {
+    "LE_reinforcement": 0.002151603498542275,
+    "TE_reinforcement_SS": 0.004334981020408161,
+    "TE_reinforcement_PS": 0.004334981020408161
+   },
+   "plain": {
+    "ok": true,
+    "leband_mm": 399.2389023960551,
+    "teband_mm": 750.0,
+    "key_points": "ca1a0765c56150c836c728122bfb7708b24ce99e2ba3a2f85b5441c90f1d49b2",
+    "key_arcs": "7d2fde0d6414db89345ca65dc6b366485707ac7a604d8d9424d790ed723217f7",
+    "key_cpos": "a4dcb8710b8f51822cf1438ecc87ba8cc703eb46ab6eeec2e3200d06ecd6655b",
+    "key_areas": "9b9c41af1b399b5611843d14d055ff650bf8daa20b98e13d934df8620d0374a7",
+    "le_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "te_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "web_arcs": "a0be20da1056ff499c9c4f1dbee7e6a558cdf1182f329e367ffc871d50a45fc3",
+    "web_cpos": "9accab8f45ad4741286e5499094d8ccb0ecefad1afa0b4f6985e9bc52458e1b9",
+    "web_points": "6e5420bcaa68fe617c1eaee16953c242ff9dc451a3ab64ab22412fa216f89df0",
+    "web_areas": "ba4fa388343d4a0342f6f788582ee5f98cc2510f1951e5fce93ae9ad7f509719",
+    "web_width": "8be6383945c1af8007dcd91fd376324773627712f8ba48cc2bc0e4cb5776035c",
+    "web_bonds": "ee232007445a2042959ba0c8703b90ff8d3ffe1ed4aefb3332cba910335a2687",
+    "stacks": "9cf8707406f6969c8550ac18af2ea98fd2db1cb072819ff5e514b6373104b0dc",
+    "finite": true,
+    "reinforcement_m3": {
+     "LE_reinforcement": 0.05146509968040283,
+     "TE_reinforcement_SS": 0.09752769090841029,
+     "TE_reinforcement_PS": 0.09752717233276817
+    },
+    "region_width_m": {
+     "le_hp": 0.3992389023960551,
+     "le_lp": 0.3992389023960551,
+     "te_hp": 0.75,
+     "te_lp": 0.75
+    }
+   },
+   "floor": {
+    "ok": true,
+    "leband_mm": 399.2389023960551,
+    "teband_mm": 750.0,
+    "key_points": "ca1a0765c56150c836c728122bfb7708b24ce99e2ba3a2f85b5441c90f1d49b2",
+    "key_arcs": "7d2fde0d6414db89345ca65dc6b366485707ac7a604d8d9424d790ed723217f7",
+    "key_cpos": "a4dcb8710b8f51822cf1438ecc87ba8cc703eb46ab6eeec2e3200d06ecd6655b",
+    "key_areas": "9b9c41af1b399b5611843d14d055ff650bf8daa20b98e13d934df8620d0374a7",
+    "le_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "te_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "web_arcs": "a0be20da1056ff499c9c4f1dbee7e6a558cdf1182f329e367ffc871d50a45fc3",
+    "web_cpos": "9accab8f45ad4741286e5499094d8ccb0ecefad1afa0b4f6985e9bc52458e1b9",
+    "web_points": "6e5420bcaa68fe617c1eaee16953c242ff9dc451a3ab64ab22412fa216f89df0",
+    "web_areas": "ba4fa388343d4a0342f6f788582ee5f98cc2510f1951e5fce93ae9ad7f509719",
+    "web_width": "8be6383945c1af8007dcd91fd376324773627712f8ba48cc2bc0e4cb5776035c",
+    "web_bonds": "ee232007445a2042959ba0c8703b90ff8d3ffe1ed4aefb3332cba910335a2687",
+    "stacks": "9cf8707406f6969c8550ac18af2ea98fd2db1cb072819ff5e514b6373104b0dc",
+    "finite": true,
+    "reinforcement_m3": {
+     "LE_reinforcement": 0.05146509968040283,
+     "TE_reinforcement_SS": 0.09752769090841029,
+     "TE_reinforcement_PS": 0.09752717233276817
+    },
+    "region_width_m": {
+     "le_hp": 0.3992389023960551,
+     "le_lp": 0.3992389023960551,
+     "te_hp": 0.75,
+     "te_lp": 0.75
+    }
+   }
+  },
+  {
+   "eta": 0.7142857142857142,
+   "thickness_m": {
+    "LE_reinforcement": 0.0021224489795918376,
+    "TE_reinforcement_SS": 0.003393495714285716,
+    "TE_reinforcement_PS": 0.003393495714285716
+   },
+   "plain": {
+    "ok": true,
+    "leband_mm": 397.1537900705047,
+    "teband_mm": 750.0,
+    "key_points": "62c9fe1d137178dea93a2414014bf397caa2ea5cb374c87f21a3919085930069",
+    "key_arcs": "0e3888ff4480bcf1b633c425ff3caad0262b4d522c26ec15061b77c20a540a52",
+    "key_cpos": "e8d837202a3fbad8c9e13262dbbe9ebae24e841776bf290307dff89c75c9380a",
+    "key_areas": "10863c9935e4aa2cd7058206a074446d81becdce6a5b4c7fa2b7ce6b339f5ce6",
+    "le_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "te_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "web_arcs": "2fc6d4643c9b7c52027a2056e98b769761157fff2f0e511b82dd33821f0926df",
+    "web_cpos": "bc6319544ca66c6439e702eeec890235edd1f12303041c6120638518a76bacf0",
+    "web_points": "bc22b802a4bb6544b71d7052752b7d695968251d1073fe6654e557010bda27f9",
+    "web_areas": "b807dfdd950b80c6d9cbb3d38046406477c32498bdadad2971eb3e5dc6ca5f61",
+    "web_width": "14dd1ddfabe686653dd513e18b161af164833352f019fff38494031f1e153710",
+    "web_bonds": "ee232007445a2042959ba0c8703b90ff8d3ffe1ed4aefb3332cba910335a2687",
+    "stacks": "394d5719cb0efc1bd5067adec31cc0c09777cb8201ac2a51307b10570ec23f76",
+    "finite": true,
+    "reinforcement_m3": {
+     "LE_reinforcement": 0.05049469558761935,
+     "TE_reinforcement_SS": 0.07634976739386064,
+     "TE_reinforcement_PS": 0.07634783659133418
+    },
+    "region_width_m": {
+     "le_hp": 0.3971537900705047,
+     "le_lp": 0.3971537900705047,
+     "te_hp": 0.75,
+     "te_lp": 0.75
+    }
+   },
+   "floor": {
+    "ok": true,
+    "leband_mm": 397.1537900705047,
+    "teband_mm": 750.0,
+    "key_points": "62c9fe1d137178dea93a2414014bf397caa2ea5cb374c87f21a3919085930069",
+    "key_arcs": "0e3888ff4480bcf1b633c425ff3caad0262b4d522c26ec15061b77c20a540a52",
+    "key_cpos": "e8d837202a3fbad8c9e13262dbbe9ebae24e841776bf290307dff89c75c9380a",
+    "key_areas": "10863c9935e4aa2cd7058206a074446d81becdce6a5b4c7fa2b7ce6b339f5ce6",
+    "le_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "te_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "web_arcs": "2fc6d4643c9b7c52027a2056e98b769761157fff2f0e511b82dd33821f0926df",
+    "web_cpos": "bc6319544ca66c6439e702eeec890235edd1f12303041c6120638518a76bacf0",
+    "web_points": "bc22b802a4bb6544b71d7052752b7d695968251d1073fe6654e557010bda27f9",
+    "web_areas": "b807dfdd950b80c6d9cbb3d38046406477c32498bdadad2971eb3e5dc6ca5f61",
+    "web_width": "14dd1ddfabe686653dd513e18b161af164833352f019fff38494031f1e153710",
+    "web_bonds": "ee232007445a2042959ba0c8703b90ff8d3ffe1ed4aefb3332cba910335a2687",
+    "stacks": "394d5719cb0efc1bd5067adec31cc0c09777cb8201ac2a51307b10570ec23f76",
+    "finite": true,
+    "reinforcement_m3": {
+     "LE_reinforcement": 0.05049469558761935,
+     "TE_reinforcement_SS": 0.07634976739386064,
+     "TE_reinforcement_PS": 0.07634783659133418
+    },
+    "region_width_m": {
+     "le_hp": 0.3971537900705047,
+     "le_lp": 0.3971537900705047,
+     "te_hp": 0.75,
+     "te_lp": 0.75
+    }
+   }
+  },
+  {
+   "eta": 0.7346938775510203,
+   "thickness_m": {
+    "LE_reinforcement": 0.0020932944606413995,
+    "TE_reinforcement_SS": 0.002823303877551022,
+    "TE_reinforcement_PS": 0.002823303877551022
+   },
+   "plain": {
+    "ok": true,
+    "leband_mm": 390.60727911908856,
+    "teband_mm": 750.0,
+    "key_points": "4878b167fe78c58a53aa98d5263b74336b3d81ab11b6b1d561d8885753f56bea",
+    "key_arcs": "d4fd73cf49f3902e2f7d54b1152efd31c47b939bca9a87273ae55ecc3093fe4f",
+    "key_cpos": "394a685a1b54654382c1297ff83c317736724c3e1b77df6c527d24eb7eb133fd",
+    "key_areas": "6b76a83b20c16d1b20a9617d6cbc9e5e8d66be6e190e3fad45ff1f132436b1d1",
+    "le_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "te_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "web_arcs": "87f66a6bd60ef033c36726b15f9b49369bb41f7d8d972ca3480e3a42fc95f51a",
+    "web_cpos": "71a9845c65e73a1a04b438610b168ff2cdca00314b239842314f125d7d326bae",
+    "web_points": "88d070b0a5d617ba88b10d7f2b82696d94753d2d2ed072ef62b88b499ec830a6",
+    "web_areas": "e239f248895f12daf28168865e4c3dc93ba1566ce3f85b5aa0d164e14c16ddf0",
+    "web_width": "85dda58e9e92e0ff31f8bfe5667a4269dc5b8e2ac5e34e64ad9de35eaa58e4d2",
+    "web_bonds": "ee232007445a2042959ba0c8703b90ff8d3ffe1ed4aefb3332cba910335a2687",
+    "stacks": "698622bd3378730ddc471c852a6af243b9e9deecdb39be3b7f4e3dc8380f4fdf",
+    "finite": true,
+    "reinforcement_m3": {
+     "LE_reinforcement": 0.049014460496457385,
+     "TE_reinforcement_SS": 0.0635228524717926,
+     "TE_reinforcement_PS": 0.06352163820738063
+    },
+    "region_width_m": {
+     "le_hp": 0.39060727911908855,
+     "le_lp": 0.39060727911908855,
+     "te_hp": 0.75,
+     "te_lp": 0.75
+    }
+   },
+   "floor": {
+    "ok": true,
+    "leband_mm": 390.60727911908856,
+    "teband_mm": 750.0,
+    "key_points": "4878b167fe78c58a53aa98d5263b74336b3d81ab11b6b1d561d8885753f56bea",
+    "key_arcs": "d4fd73cf49f3902e2f7d54b1152efd31c47b939bca9a87273ae55ecc3093fe4f",
+    "key_cpos": "394a685a1b54654382c1297ff83c317736724c3e1b77df6c527d24eb7eb133fd",
+    "key_areas": "6b76a83b20c16d1b20a9617d6cbc9e5e8d66be6e190e3fad45ff1f132436b1d1",
+    "le_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "te_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "web_arcs": "87f66a6bd60ef033c36726b15f9b49369bb41f7d8d972ca3480e3a42fc95f51a",
+    "web_cpos": "71a9845c65e73a1a04b438610b168ff2cdca00314b239842314f125d7d326bae",
+    "web_points": "88d070b0a5d617ba88b10d7f2b82696d94753d2d2ed072ef62b88b499ec830a6",
+    "web_areas": "e239f248895f12daf28168865e4c3dc93ba1566ce3f85b5aa0d164e14c16ddf0",
+    "web_width": "85dda58e9e92e0ff31f8bfe5667a4269dc5b8e2ac5e34e64ad9de35eaa58e4d2",
+    "web_bonds": "ee232007445a2042959ba0c8703b90ff8d3ffe1ed4aefb3332cba910335a2687",
+    "stacks": "698622bd3378730ddc471c852a6af243b9e9deecdb39be3b7f4e3dc8380f4fdf",
+    "finite": true,
+    "reinforcement_m3": {
+     "LE_reinforcement": 0.049014460496457385,
+     "TE_reinforcement_SS": 0.0635228524717926,
+     "TE_reinforcement_PS": 0.06352163820738063
+    },
+    "region_width_m": {
+     "le_hp": 0.39060727911908855,
+     "le_lp": 0.39060727911908855,
+     "te_hp": 0.75,
+     "te_lp": 0.75
+    }
+   }
+  },
+  {
+   "eta": 0.7551020408163265,
+   "thickness_m": {
+    "LE_reinforcement": 0.0020641399416909617,
+    "TE_reinforcement_SS": 0.0021512048979591865,
+    "TE_reinforcement_PS": 0.0021512048979591865
+   },
+   "plain": {
+    "ok": true,
+    "leband_mm": 379.69433816053544,
+    "teband_mm": 750.0,
+    "key_points": "6588aed39bef7ea93463192665bdd85bd78a55667ef93ee6efdbe1222c84812e",
+    "key_arcs": "4affb316cd487372af91d992b42bed6a83ab752cd47efb3fe41997d427688fb1",
+    "key_cpos": "72d95bb322201111d65f0346fd81f638d8a592f4a6cabe51cec27148685bebbe",
+    "key_areas": "0f9b1be98e462eebf70b1d4f61b672c5ae87a2b77299aed516e7084f7df34bdc",
+    "le_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "te_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "web_arcs": "bd086f9c0ebd4c1be187957ffe91787183c489d4f47e7d0ec9181091bb59c7e7",
+    "web_cpos": "95b16fb0c7255845ddfaa672ac49ee92d4fa8f73d79b5f68b22813cfebdca276",
+    "web_points": "9220b08884213cf76c6b321df72fbdb8046e0f8b11af1199ffd9e3e85b620b34",
+    "web_areas": "ffb9fc6f1819c6448338d359b449be32985565e6d06492fb4237ef6d23eee034",
+    "web_width": "b969b9c7eca06a90fb7837faaeb35e7ba77ac8dab591881007728a67df2ec9ef",
+    "web_bonds": "ee232007445a2042959ba0c8703b90ff8d3ffe1ed4aefb3332cba910335a2687",
+    "stacks": "fd9566d748f05e8a53f1a334e49e663f97c71dbd879165f180d72c0442e00aae",
+    "finite": true,
+    "reinforcement_m3": {
+     "LE_reinforcement": 0.04701451694438081,
+     "TE_reinforcement_SS": 0.04840156635446807,
+     "TE_reinforcement_PS": 0.04840111802135287
+    },
+    "region_width_m": {
+     "le_hp": 0.37969433816053544,
+     "le_lp": 0.37969433816053544,
+     "te_hp": 0.75,
+     "te_lp": 0.75
+    }
+   },
+   "floor": {
+    "ok": true,
+    "leband_mm": 379.69433816053544,
+    "teband_mm": 750.0,
+    "key_points": "6588aed39bef7ea93463192665bdd85bd78a55667ef93ee6efdbe1222c84812e",
+    "key_arcs": "4affb316cd487372af91d992b42bed6a83ab752cd47efb3fe41997d427688fb1",
+    "key_cpos": "72d95bb322201111d65f0346fd81f638d8a592f4a6cabe51cec27148685bebbe",
+    "key_areas": "0f9b1be98e462eebf70b1d4f61b672c5ae87a2b77299aed516e7084f7df34bdc",
+    "le_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "te_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "web_arcs": "bd086f9c0ebd4c1be187957ffe91787183c489d4f47e7d0ec9181091bb59c7e7",
+    "web_cpos": "95b16fb0c7255845ddfaa672ac49ee92d4fa8f73d79b5f68b22813cfebdca276",
+    "web_points": "9220b08884213cf76c6b321df72fbdb8046e0f8b11af1199ffd9e3e85b620b34",
+    "web_areas": "ffb9fc6f1819c6448338d359b449be32985565e6d06492fb4237ef6d23eee034",
+    "web_width": "b969b9c7eca06a90fb7837faaeb35e7ba77ac8dab591881007728a67df2ec9ef",
+    "web_bonds": "ee232007445a2042959ba0c8703b90ff8d3ffe1ed4aefb3332cba910335a2687",
+    "stacks": "fd9566d748f05e8a53f1a334e49e663f97c71dbd879165f180d72c0442e00aae",
+    "finite": true,
+    "reinforcement_m3": {
+     "LE_reinforcement": 0.04701451694438081,
+     "TE_reinforcement_SS": 0.04840156635446807,
+     "TE_reinforcement_PS": 0.04840111802135287
+    },
+    "region_width_m": {
+     "le_hp": 0.37969433816053544,
+     "le_lp": 0.37969433816053544,
+     "te_hp": 0.75,
+     "te_lp": 0.75
+    }
+   }
+  },
+  {
+   "eta": 0.7755102040816326,
+   "thickness_m": {
+    "LE_reinforcement": 0.002034985422740525,
+    "TE_reinforcement_SS": 0.0011733844897959208,
+    "TE_reinforcement_PS": 0.0011733844897959208
+   },
+   "plain": {
+    "ok": true,
+    "leband_mm": 365.6275710596224,
+    "teband_mm": 750.0,
+    "key_points": "d456cece11b9a1b28e2a870f371a8dc5116dd5cbd56de0cacae1758672318745",
+    "key_arcs": "e5cc8cdc16ece5d283577f6135b486e17633bdf8765e66cffa59ababa94866ea",
+    "key_cpos": "8daa80c07360e3540293da2bf00237b88dc47883d2592f409cad8c4e2463bce3",
+    "key_areas": "eb2203fc6d01d36ee398aeb5758b3c58c8a4cbab9eef1f310010d3aafd3fc8c6",
+    "le_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "te_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "web_arcs": "1831e41f44103dfd2d29edd48f0601993799a6f18906e9148cea65d3cd3ce5be",
+    "web_cpos": "f42cb225f25867787030de434b3c7080259e168c14836bda9b6e6245f93e9b48",
+    "web_points": "aac9b730319a9a40bff2be479dbc4b2775e60f927052cdc14ea2c51f69cab22a",
+    "web_areas": "4887da1ad75cbc043af60dfe850f1b9106f891306bbedf76bf95511c67a34d42",
+    "web_width": "adf4870e86fce4b58554a421b97e2e4b0bc8380b31dab4679295519eef4f66f1",
+    "web_bonds": "ee232007445a2042959ba0c8703b90ff8d3ffe1ed4aefb3332cba910335a2687",
+    "stacks": "b7e866516a368108a24f87fc8c0bfcc0230241feace34f55ee66d6dcf3d65840",
+    "finite": true,
+    "reinforcement_m3": {
+     "LE_reinforcement": 0.04460575050459796,
+     "TE_reinforcement_SS": 0.026400926188139526,
+     "TE_reinforcement_PS": 0.026400461582363255
+    },
+    "region_width_m": {
+     "le_hp": 0.36562757105962246,
+     "le_lp": 0.36562757105962246,
+     "te_hp": 0.75,
+     "te_lp": 0.75
+    }
+   },
+   "floor": {
+    "ok": true,
+    "leband_mm": 365.6275710596224,
+    "teband_mm": 750.0,
+    "key_points": "d456cece11b9a1b28e2a870f371a8dc5116dd5cbd56de0cacae1758672318745",
+    "key_arcs": "e5cc8cdc16ece5d283577f6135b486e17633bdf8765e66cffa59ababa94866ea",
+    "key_cpos": "8daa80c07360e3540293da2bf00237b88dc47883d2592f409cad8c4e2463bce3",
+    "key_areas": "eb2203fc6d01d36ee398aeb5758b3c58c8a4cbab9eef1f310010d3aafd3fc8c6",
+    "le_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "te_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "web_arcs": "1831e41f44103dfd2d29edd48f0601993799a6f18906e9148cea65d3cd3ce5be",
+    "web_cpos": "f42cb225f25867787030de434b3c7080259e168c14836bda9b6e6245f93e9b48",
+    "web_points": "aac9b730319a9a40bff2be479dbc4b2775e60f927052cdc14ea2c51f69cab22a",
+    "web_areas": "4887da1ad75cbc043af60dfe850f1b9106f891306bbedf76bf95511c67a34d42",
+    "web_width": "adf4870e86fce4b58554a421b97e2e4b0bc8380b31dab4679295519eef4f66f1",
+    "web_bonds": "ee232007445a2042959ba0c8703b90ff8d3ffe1ed4aefb3332cba910335a2687",
+    "stacks": "b7e866516a368108a24f87fc8c0bfcc0230241feace34f55ee66d6dcf3d65840",
+    "finite": true,
+    "reinforcement_m3": {
+     "LE_reinforcement": 0.04460575050459796,
+     "TE_reinforcement_SS": 0.026400926188139526,
+     "TE_reinforcement_PS": 0.026400461582363255
+    },
+    "region_width_m": {
+     "le_hp": 0.36562757105962246,
+     "le_lp": 0.36562757105962246,
+     "te_hp": 0.75,
+     "te_lp": 0.75
+    }
+   }
+  },
+  {
+   "eta": 0.7959183673469387,
+   "thickness_m": {
+    "LE_reinforcement": 0.0020058309037900876,
+    "TE_reinforcement_SS": 0.00019556408163266077,
+    "TE_reinforcement_PS": 0.00019556408163266077
+   },
+   "plain": {
+    "ok": true,
+    "leband_mm": 352.6045951766039,
+    "teband_mm": 750.0,
+    "key_points": "0fe43208d2c5095755c076a5c1e0ddeed8ba75987232a886ede90230ce9bd447",
+    "key_arcs": "49fa459e03d43404dc3e8de55b442c8d28b36716462de0799d7a8847dcc1339a",
+    "key_cpos": "ded51206a7be0a8f3ca72a66162e4a668ecd6d7a8e104aaf4cec00b717276ca6",
+    "key_areas": "7764ee232a004ac02be48e80365eb231f7791136acef6644c5eaaf5a6f54b409",
+    "le_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "te_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "web_arcs": "676c49a8346e7b4f1b7b1a6d7d1b3eb493dabf18523c7c470d9aa17ff4b29e2b",
+    "web_cpos": "bc1ab1a6241a75428265d5919f302ff0bc8cd4e5a2b6dcac44771f6a4091576d",
+    "web_points": "87f3ea8d8831abc7f1f53b4780412a2cde65966a70802a4cfc62d524335a119b",
+    "web_areas": "c3991741c16d1760cab6c2bbb236f49ac42aae7b7b839bb90d0ebfb17a6d83af",
+    "web_width": "b2f92177eacc067eaae7bf85b396576ddabfe02119062deeceb6a2d8b6ae5006",
+    "web_bonds": "ee232007445a2042959ba0c8703b90ff8d3ffe1ed4aefb3332cba910335a2687",
+    "stacks": "379edce977eea44c10a980981d9351c7974d95ba4145779d5244f64df1ebcdea",
+    "finite": true,
+    "reinforcement_m3": {
+     "LE_reinforcement": 0.042402367648384134,
+     "TE_reinforcement_SS": 0.004400155490154525,
+     "TE_reinforcement_PS": 0.004400114344819368
+    },
+    "region_width_m": {
+     "le_hp": 0.35260459517660386,
+     "le_lp": 0.35260459517660386,
+     "te_hp": 0.75,
+     "te_lp": 0.75
+    }
+   },
+   "floor": {
+    "ok": true,
+    "leband_mm": 352.6045951766039,
+    "teband_mm": 750.0,
+    "key_points": "0fe43208d2c5095755c076a5c1e0ddeed8ba75987232a886ede90230ce9bd447",
+    "key_arcs": "49fa459e03d43404dc3e8de55b442c8d28b36716462de0799d7a8847dcc1339a",
+    "key_cpos": "ded51206a7be0a8f3ca72a66162e4a668ecd6d7a8e104aaf4cec00b717276ca6",
+    "key_areas": "7764ee232a004ac02be48e80365eb231f7791136acef6644c5eaaf5a6f54b409",
+    "le_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "te_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "web_arcs": "676c49a8346e7b4f1b7b1a6d7d1b3eb493dabf18523c7c470d9aa17ff4b29e2b",
+    "web_cpos": "bc1ab1a6241a75428265d5919f302ff0bc8cd4e5a2b6dcac44771f6a4091576d",
+    "web_points": "87f3ea8d8831abc7f1f53b4780412a2cde65966a70802a4cfc62d524335a119b",
+    "web_areas": "c3991741c16d1760cab6c2bbb236f49ac42aae7b7b839bb90d0ebfb17a6d83af",
+    "web_width": "b2f92177eacc067eaae7bf85b396576ddabfe02119062deeceb6a2d8b6ae5006",
+    "web_bonds": "ee232007445a2042959ba0c8703b90ff8d3ffe1ed4aefb3332cba910335a2687",
+    "stacks": "379edce977eea44c10a980981d9351c7974d95ba4145779d5244f64df1ebcdea",
+    "finite": true,
+    "reinforcement_m3": {
+     "LE_reinforcement": 0.042402367648384134,
+     "TE_reinforcement_SS": 0.004400155490154525,
+     "TE_reinforcement_PS": 0.004400114344819368
+    },
+    "region_width_m": {
+     "le_hp": 0.35260459517660386,
+     "le_lp": 0.35260459517660386,
+     "te_hp": 0.75,
+     "te_lp": 0.75
+    }
+   }
+  },
+  {
+   "eta": 0.8,
+   "thickness_m": {
+    "LE_reinforcement": 0.0016046647230320548,
+    "TE_reinforcement_SS": 0.0001564512653061271,
+    "TE_reinforcement_PS": 0.0001564512653061271
+   },
+   "plain": {
+    "ok": true,
+    "leband_mm": 282.08367614128036,
+    "teband_mm": 599.9999999999943,
+    "key_points": "c8b97c0e14845faac859e4c14c578a9e76c4521c6ca1fa87d501b06d62dd6a23",
+    "key_arcs": "9ca296ccd6ef2c851ba5df8b67d2e95e11f5e4983fa869209e03ee29533855a6",
+    "key_cpos": "7cbf45e0d68099bf339abb85e556ea0f1dc60fb1f0d5eedf24a6a534ec5dc058",
+    "key_areas": "bd8fb44d62cf4c6cf6b9ee005a63201ff14824a32a98b0d539c0b20f9740087a",
+    "le_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "te_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "web_arcs": "7082902ebdeacb90ce013bc583061d3e0ec09eb1b8107d59255639fdeee2cc74",
+    "web_cpos": "c9de8dbe6f3171ef0ec5f75293cc55cd95a42a663842c5f3540c9bd7414497b5",
+    "web_points": "28862810fdefe2c7c812496a4eba5569fcfb8191fc1877b808456670c167160c",
+    "web_areas": "63343b1da85d5e2d295b357e5fbd25440f378157784c509da3a7fbf501365102",
+    "web_width": "f93971d96dfcc1c80bfa54cdc0322ef3cbac9b6141ac46bbb538e6b8f9c2c859",
+    "web_bonds": "ee232007445a2042959ba0c8703b90ff8d3ffe1ed4aefb3332cba910335a2687",
+    "stacks": "4b9d4f8ea9f6be8fe3cb1c3f8c65463237f415b86c95ea9c6df1307a69018945",
+    "finite": true,
+    "reinforcement_m3": {
+     "LE_reinforcement": 0.027138234748377472,
+     "TE_reinforcement_SS": 0.002816094159317248,
+     "TE_reinforcement_PS": 0.002816044532608952
+    },
+    "region_width_m": {
+     "le_hp": 0.2820836761412804,
+     "le_lp": 0.2820836761412804,
+     "te_hp": 0.5999999999999943,
+     "te_lp": 0.5999999999999943
+    }
+   },
+   "floor": {
+    "ok": true,
+    "leband_mm": 282.08367614128036,
+    "teband_mm": 599.9999999999943,
+    "key_points": "c8b97c0e14845faac859e4c14c578a9e76c4521c6ca1fa87d501b06d62dd6a23",
+    "key_arcs": "9ca296ccd6ef2c851ba5df8b67d2e95e11f5e4983fa869209e03ee29533855a6",
+    "key_cpos": "7cbf45e0d68099bf339abb85e556ea0f1dc60fb1f0d5eedf24a6a534ec5dc058",
+    "key_areas": "bd8fb44d62cf4c6cf6b9ee005a63201ff14824a32a98b0d539c0b20f9740087a",
+    "le_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "te_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "web_arcs": "7082902ebdeacb90ce013bc583061d3e0ec09eb1b8107d59255639fdeee2cc74",
+    "web_cpos": "c9de8dbe6f3171ef0ec5f75293cc55cd95a42a663842c5f3540c9bd7414497b5",
+    "web_points": "28862810fdefe2c7c812496a4eba5569fcfb8191fc1877b808456670c167160c",
+    "web_areas": "63343b1da85d5e2d295b357e5fbd25440f378157784c509da3a7fbf501365102",
+    "web_width": "f93971d96dfcc1c80bfa54cdc0322ef3cbac9b6141ac46bbb538e6b8f9c2c859",
+    "web_bonds": "ee232007445a2042959ba0c8703b90ff8d3ffe1ed4aefb3332cba910335a2687",
+    "stacks": "4b9d4f8ea9f6be8fe3cb1c3f8c65463237f415b86c95ea9c6df1307a69018945",
+    "finite": true,
+    "reinforcement_m3": {
+     "LE_reinforcement": 0.027138234748377472,
+     "TE_reinforcement_SS": 0.002816094159317248,
+     "TE_reinforcement_PS": 0.002816044532608952
+    },
+    "region_width_m": {
+     "le_hp": 0.2820836761412804,
+     "le_lp": 0.2820836761412804,
+     "te_hp": 0.5999999999999943,
+     "te_lp": 0.5999999999999943
+    }
+   }
+  },
+  {
+   "eta": 0.8163265306122448,
+   "thickness_m": {
+    "LE_reinforcement": 0.0,
+    "TE_reinforcement_SS": 0.0,
+    "TE_reinforcement_PS": 0.0
+   },
+   "plain": {
+    "ok": false,
+    "error": "ValueError: zero-size array to reduction operation minimum which has no identity",
+    "line": 165
+   },
+   "floor": {
+    "ok": true,
+    "leband_mm": 1e-06,
+    "teband_mm": 1e-06,
+    "key_points": "1075d3291d7e1340127ad2254063d7ce528687be2fc4fb3eeb2e2c388131b9ac",
+    "key_arcs": "7e4d6bc9c85c0b1deaa9c00dbcb5366f8f8e1dc84093f3f38278c7d401fce638",
+    "key_cpos": "daa94ae40f03bf455582a33f908da79353dd811a395ae87524f97160855cac2a",
+    "key_areas": "e83804a84430caf5aab24a40ec8b222b048d09c822f164492b5f582265f2f9e7",
+    "le_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "te_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "web_arcs": "80196cc03e2c16c28454d836dc2272f51d10da06180799901536b1fb50b01c67",
+    "web_cpos": "fb8d9598b3631579d113466b6e74b99839433e35d33b07fc254a25d2057b652f",
+    "web_points": "b364cf312a75e41a2a84d8fad346ad992d40a53224e99ab4dc490bf430f6fbb8",
+    "web_areas": "b09f01415625ec4402b7cb4a1822d9934c48034b22ceff26bd2d3a83103012ee",
+    "web_width": "b4b95a9fc715d40d061a0fb47f4c301ad8f51ca2b7dcf41c716d71cfc89f0589",
+    "web_bonds": "ee232007445a2042959ba0c8703b90ff8d3ffe1ed4aefb3332cba910335a2687",
+    "stacks": "81be2d7da7db2200d77029a126a87352d0203d30f0499c77b2abd333c4aa705f",
+    "finite": true,
+    "reinforcement_m3": {
+     "LE_reinforcement": 0.0,
+     "TE_reinforcement_SS": 0.0,
+     "TE_reinforcement_PS": 0.0
+    },
+    "region_width_m": {
+     "le_hp": 0.02786524543041744,
+     "le_lp": 0.028226148325572336,
+     "te_hp": 0.05573049086083515,
+     "te_lp": 0.11290459330228941
+    }
+   }
+  },
+  {
+   "eta": 0.82,
+   "thickness_m": {
+    "LE_reinforcement": 0.0,
+    "TE_reinforcement_SS": 0.0,
+    "TE_reinforcement_PS": 0.0
+   },
+   "plain": {
+    "ok": false,
+    "error": "ValueError: zero-size array to reduction operation minimum which has no identity",
+    "line": 165
+   },
+   "floor": {
+    "ok": true,
+    "leband_mm": 1e-06,
+    "teband_mm": 1e-06,
+    "key_points": "eea43b2536bc24a8584d7483fd585eb98f71fda3b7b3066a7f3499cce37a8e9b",
+    "key_arcs": "9005cbb43f70c88b54b0b16d5d4cb211185da623e9b7ddb66efa3f85568fa5ac",
+    "key_cpos": "a206f7555dfde32eb55caae012eb38b8708d74c21720ae7186b399ec3dbc7a3d",
+    "key_areas": "0c89415435340335f3915841e4662bfb5e091cb7efee46e3504b960356b16bce",
+    "le_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "te_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "web_arcs": "7d9e26957803253077029775f594c35209eced84791f774d6cb9a9a87d9d6fab",
+    "web_cpos": "4c9e03d78f1d8a1a137412dfc18141883263c30fb6233c091c70975942e3322b",
+    "web_points": "1d059e52105b5249a16b92f3cd80d32ace7c0eb0b0edae02fa43b2e36b45a945",
+    "web_areas": "3863786b3279d42e81c0f55eca09a3248a5c6f91304fd438be88cbe5db83e337",
+    "web_width": "b2701ca9edecd41e5c60180fda769bef52d8a10f2abf29a88aab4b441030f563",
+    "web_bonds": "ee232007445a2042959ba0c8703b90ff8d3ffe1ed4aefb3332cba910335a2687",
+    "stacks": "2864b487b2f3ea3bbd482a9c17da2a084a1aed0ccbe90dd06342ffaeb89ff795",
+    "finite": true,
+    "reinforcement_m3": {
+     "LE_reinforcement": 0.0,
+     "TE_reinforcement_SS": 0.0,
+     "TE_reinforcement_PS": 0.0
+    },
+    "region_width_m": {
+     "le_hp": 0.02768307409556201,
+     "le_lp": 0.028041617558343463,
+     "te_hp": 0.055366148191124065,
+     "te_lp": 0.11216647023337378
+    }
+   }
+  },
+  {
+   "eta": 0.836734693877551,
+   "thickness_m": {
+    "LE_reinforcement": 0.0,
+    "TE_reinforcement_SS": 0.0,
+    "TE_reinforcement_PS": 0.0
+   },
+   "plain": {
+    "ok": false,
+    "error": "ValueError: zero-size array to reduction operation minimum which has no identity",
+    "line": 165
+   },
+   "floor": {
+    "ok": true,
+    "leband_mm": 1e-06,
+    "teband_mm": 1e-06,
+    "key_points": "5e4bb856c77f5c19e9101aa37039f74457055c0fe98392adeb807a1b86923e01",
+    "key_arcs": "e3c10f60a1ebf7d9a8dd507b8bd71559c79f979bdb2aaf0a8a7e02766ec082d6",
+    "key_cpos": "06e64e94dad2b841d9ac2dc6e2389a7d7a8c1d4a409b9c0b747e391649a1320f",
+    "key_areas": "214433deb336c5549ae47390cbc5463cbb4a47356145f7e020fb13f568e4fa6c",
+    "le_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "te_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "web_arcs": "572a1135c3cff9712ce8c8da0f5ba21d7272fe0eb6a2d360259405b99ce20b11",
+    "web_cpos": "2c4d8121e81ad4e1dec0282e280224f448838edec438964cc03850fc03c00014",
+    "web_points": "9769b1520ab9d7cde646838186f1a8fc13fa9653513263b842605cfc450131b3",
+    "web_areas": "3033213fb17c7c5a427f3d8bc9a02781869ac3c87fdd2f732bda627c78ce747c",
+    "web_width": "fbb85e3d1248b87a922e7084c6ac35ee63b32be62c632365a52986b5d08be488",
+    "web_bonds": "ee232007445a2042959ba0c8703b90ff8d3ffe1ed4aefb3332cba910335a2687",
+    "stacks": "3441322ae98ba33db7f7123a664c4a1f119bfd64fba938b802b29595ef198cc7",
+    "finite": true,
+    "reinforcement_m3": {
+     "LE_reinforcement": 0.0,
+     "TE_reinforcement_SS": 0.0,
+     "TE_reinforcement_PS": 0.0
+    },
+    "region_width_m": {
+     "le_hp": 0.02683943737984495,
+     "le_lp": 0.027187054294933767,
+     "te_hp": 0.05367887475969013,
+     "te_lp": 0.10874821717973537
+    }
+   }
+  },
+  {
+   "eta": 0.8571428571428571,
+   "thickness_m": {
+    "LE_reinforcement": 0.0,
+    "TE_reinforcement_SS": 0.0,
+    "TE_reinforcement_PS": 0.0
+   },
+   "plain": {
+    "ok": false,
+    "error": "ValueError: zero-size array to reduction operation minimum which has no identity",
+    "line": 165
+   },
+   "floor": {
+    "ok": true,
+    "leband_mm": 1e-06,
+    "teband_mm": 1e-06,
+    "key_points": "2b88849e5c148af268c3bf6fbed4a407b69edc4dc74e4922902bc28c1ad988ad",
+    "key_arcs": "d6f249316aa56cc26f89fea26c0d6156a252e281d68aff779c9855ede452db93",
+    "key_cpos": "0dba6c5fe5cb5d3271f450b5af2948c4160abe3e2a3d99c48aab3d720e3d1a05",
+    "key_areas": "7a3019ad4ce3b96957b11450f4d42c41108470af013ba6eeda281c7ae21e0848",
+    "le_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "te_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "web_arcs": "b7cdab9c65d28fa20b1a09a0ddaf4285baacb899d70a67cd7c9d3fceb6c4c7c1",
+    "web_cpos": "0cd9961432c2b33440193df66014cf45086cba9ea70bb34c3b81023b4d0b44e9",
+    "web_points": "b4f8cd65208f6ea1a11ba379d67386ebf62fe528628abfd8ae0e999e96febf66",
+    "web_areas": "28c8e4e4716063bff834d4ca6e9c4f3eb2ec943163ddab3c8f7f4f24a975171e",
+    "web_width": "c2651e04d3f8720711e7120f7c1eecccec4af33fe7fd3957742883ae1a64fa7b",
+    "web_bonds": "ee232007445a2042959ba0c8703b90ff8d3ffe1ed4aefb3332cba910335a2687",
+    "stacks": "c115bdc2eac875e31bdc5850e19e92ac9d6de9e1b177211e3eba5473e42b0d79",
+    "finite": true,
+    "reinforcement_m3": {
+     "LE_reinforcement": 0.0,
+     "TE_reinforcement_SS": 0.0,
+     "TE_reinforcement_PS": 0.0
+    },
+    "region_width_m": {
+     "le_hp": 0.025776594909334115,
+     "le_lp": 0.026110446184868158,
+     "te_hp": 0.05155318981866808,
+     "te_lp": 0.10444178473947252
+    }
+   }
+  },
+  {
+   "eta": 0.8775510204081632,
+   "thickness_m": {
+    "LE_reinforcement": 0.0,
+    "TE_reinforcement_SS": 0.0,
+    "TE_reinforcement_PS": 0.0
+   },
+   "plain": {
+    "ok": false,
+    "error": "ValueError: zero-size array to reduction operation minimum which has no identity",
+    "line": 165
+   },
+   "floor": {
+    "ok": true,
+    "leband_mm": 1e-06,
+    "teband_mm": 1e-06,
+    "key_points": "43e26face5741c4181790f4ac8356d399c4ad82bd6bc9257af6dbcc79e9950d3",
+    "key_arcs": "c046cf5eb97774d582a4e648a19d641c9c10a4049e9175a49386876f4ad841a7",
+    "key_cpos": "8911847fd766b19c4f4425d86be831efad1ba2028c58fbe9229e303b85e8c50a",
+    "key_areas": "c838f73d9517c69740f4619c3a2c72050c6a3f116c12fb96c50d232a818d7cd0",
+    "le_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "te_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "web_arcs": "1421f576dca7c67e1cdf1f657974b449157bdc849819d3d0064c75178faea30a",
+    "web_cpos": "db0cbc0384774a17399ad82adae4fa3509b7135c15060b419620e06c046a5f29",
+    "web_points": "16e881b8492945556f6f3de34c720cc5bbb4cc10f6930e5297f7551761b248b6",
+    "web_areas": "a06279aa9ddc3e46b70e00e41e11a8367312a56369e003965201a783574a5d4f",
+    "web_width": "14b15ac4aa17065d083622df92369913777b411bc1b73b0f28f34ad91be712d4",
+    "web_bonds": "ee232007445a2042959ba0c8703b90ff8d3ffe1ed4aefb3332cba910335a2687",
+    "stacks": "adb3def7ac47d64aef81631b79186636f08fe4a66502d5670ca4ad05714a3956",
+    "finite": true,
+    "reinforcement_m3": {
+     "LE_reinforcement": 0.0,
+     "TE_reinforcement_SS": 0.0,
+     "TE_reinforcement_PS": 0.0
+    },
+    "region_width_m": {
+     "le_hp": 0.024685126349465087,
+     "le_lp": 0.025004841228310624,
+     "te_hp": 0.04937025269893036,
+     "te_lp": 0.10001936491324237
+    }
+   }
+  },
+  {
+   "eta": 0.8979591836734693,
+   "thickness_m": {
+    "LE_reinforcement": 0.0,
+    "TE_reinforcement_SS": 0.0,
+    "TE_reinforcement_PS": 0.0
+   },
+   "plain": {
+    "ok": false,
+    "error": "ValueError: zero-size array to reduction operation minimum which has no identity",
+    "line": 165
+   },
+   "floor": {
+    "ok": true,
+    "leband_mm": 1e-06,
+    "teband_mm": 1e-06,
+    "key_points": "448cf3d3a5ade0eefc17c1b0f108e445f190ab92390721222d7cfa4cb0ba3d7f",
+    "key_arcs": "ec3ba056eeb51230bbeecba92953b8dc50c698c3b1dceef2bea3a7359ebdece4",
+    "key_cpos": "b1139798980029c2c459447edfdae98a3ac46d3045d5e6c343e425bfed021d06",
+    "key_areas": "3c23ccd6c69dc32fa20bf670591a9a1e65ae714019e120ca74ca25bafa782123",
+    "le_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "te_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "web_arcs": "a9b1702109db0fb2085a182e83ea423622509ca83a7029ed6e17639a776e238a",
+    "web_cpos": "994be1a84edf2bfe0c0cd3e7b9e82c420df85225194891cd109aad54102aa8f6",
+    "web_points": "3aa4f84030241cf8f9c79ebdcc7464278e065995ea0d34ca23104e4f15e2b68f",
+    "web_areas": "c33dbd2d0e7654f3a381db7dc4b96c0a1e403caca309fe6ba92388bf186dde2e",
+    "web_width": "75ac38d30b42b625eb6b31890bf1aac1100d429383d9397253a21815369db0e7",
+    "web_bonds": "ee232007445a2042959ba0c8703b90ff8d3ffe1ed4aefb3332cba910335a2687",
+    "stacks": "5631c8213479bd7b600c2bb39058f297e8e6dbadb792ccb39314f257e213ebed",
+    "finite": true,
+    "reinforcement_m3": {
+     "LE_reinforcement": 0.0,
+     "TE_reinforcement_SS": 0.0,
+     "TE_reinforcement_PS": 0.0
+    },
+    "region_width_m": {
+     "le_hp": 0.02356686978556114,
+     "le_lp": 0.023872101316953387,
+     "te_hp": 0.04713373957112221,
+     "te_lp": 0.09548840526781355
+    }
+   }
+  },
+  {
+   "eta": 0.9,
+   "thickness_m": {
+    "LE_reinforcement": 0.0,
+    "TE_reinforcement_SS": 0.0,
+    "TE_reinforcement_PS": 0.0
+   },
+   "plain": {
+    "ok": false,
+    "error": "ValueError: zero-size array to reduction operation minimum which has no identity",
+    "line": 165
+   },
+   "floor": {
+    "ok": true,
+    "leband_mm": 1e-06,
+    "teband_mm": 1e-06,
+    "key_points": "76a9f518b81b952d92f26c1218aab91629896b157478f053d906c9b7f7d24f0e",
+    "key_arcs": "b72426c039a75a86bb9c57f61bbacc144526937ab3a2f22440d7786e28fe02d9",
+    "key_cpos": "569e90264921dc6eab92cc426d7efeaae4d9a339283a5e9fab983a645a782a32",
+    "key_areas": "5c2c72004d61b243e52cdec1b454a9e57fe8fee1e921751e59305e1351bc1a79",
+    "le_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "te_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "web_arcs": "c5b3952d84775e44263bf45ff03ae680b1c8faaf073e5e1c35f5c954f77f44e4",
+    "web_cpos": "0ad29472a4b949ea5b31a160577a371ecee72534ffb3eac0cbdbcfdc14637336",
+    "web_points": "b8219b5e262f8b46551000f73210863c2efd47dfa157c35283087df775249bd8",
+    "web_areas": "92c92a6e9388cee3fc0015a4224fe2e0c0ab94efe6eb6f66c9cdd290ec5b022c",
+    "web_width": "9a2a40a88073274b88bd7014746833015c133700fd8a8fcd1ead600432b76951",
+    "web_bonds": "ee232007445a2042959ba0c8703b90ff8d3ffe1ed4aefb3332cba910335a2687",
+    "stacks": "d2ea5f8dade7a5e8a4017c07b3448fabab53c7635671cfeaa8f0b137ebf7dbd5",
+    "finite": true,
+    "reinforcement_m3": {
+     "LE_reinforcement": 0.0,
+     "TE_reinforcement_SS": 0.0,
+     "TE_reinforcement_PS": 0.0
+    },
+    "region_width_m": {
+     "le_hp": 0.023453647806794053,
+     "le_lp": 0.023757412918662603,
+     "te_hp": 0.04690729561358831,
+     "te_lp": 0.0950296516746505
+    }
+   }
+  },
+  {
+   "eta": 0.9183673469387754,
+   "thickness_m": {
+    "LE_reinforcement": 0.0,
+    "TE_reinforcement_SS": 0.0,
+    "TE_reinforcement_PS": 0.0
+   },
+   "plain": {
+    "ok": false,
+    "error": "ValueError: zero-size array to reduction operation minimum which has no identity",
+    "line": 165
+   },
+   "floor": {
+    "ok": true,
+    "leband_mm": 1e-06,
+    "teband_mm": 1e-06,
+    "key_points": "4e5e70e89ffe79ac1fc4683339a69048a8fc3d4c536f7e97aeebdfcdad65c304",
+    "key_arcs": "56ad307aa31d2b75c3b1189144bd5d4c92bfbbefa5643c1ab91b75bf0b3840c4",
+    "key_cpos": "ed3652b95c753c2823e3b8c7a91a2f1d0095b4de8a2633bd5a0201f7c529f200",
+    "key_areas": "9dec43995358de69bc81c1e6eb3413a173639f1163473881c1a73cfe084ac262",
+    "le_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "te_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "web_arcs": "e4b72bf0cae7683b6443c77254b5e52ccda2d17678928e3887fe6ef44a69e030",
+    "web_cpos": "efb87dd5e71a9805dd747701ec5d38a677835ac71c68319ab71d64fa86561394",
+    "web_points": "c18aef7e987aba25a37585b7fa4ebd47951b0d3c610a087fb29fa28e67ba1841",
+    "web_areas": "bde139832273b66be21c2409cc125c02a2d31538183e434f66928b5d7e246521",
+    "web_width": "898d3eb1367a2c1d5f44ad3d8d2ffdcba5acce9177025814fe8a7b78d5fbb000",
+    "web_bonds": "ee232007445a2042959ba0c8703b90ff8d3ffe1ed4aefb3332cba910335a2687",
+    "stacks": "f3b99df40d970ed26b3c45a026d404cd6efb46ecf41dc433cf394b3ecbf59fcb",
+    "finite": true,
+    "reinforcement_m3": {
+     "LE_reinforcement": 0.0,
+     "TE_reinforcement_SS": 0.0,
+     "TE_reinforcement_PS": 0.0
+    },
+    "region_width_m": {
+     "le_hp": 0.022423102274277774,
+     "le_lp": 0.022713520047534047,
+     "te_hp": 0.04484620454855559,
+     "te_lp": 0.09085408019013608
+    }
+   }
+  },
+  {
+   "eta": 0.9387755102040816,
+   "thickness_m": {
+    "LE_reinforcement": 0.0,
+    "TE_reinforcement_SS": 0.0,
+    "TE_reinforcement_PS": 0.0
+   },
+   "plain": {
+    "ok": false,
+    "error": "ValueError: zero-size array to reduction operation minimum which has no identity",
+    "line": 165
+   },
+   "floor": {
+    "ok": true,
+    "leband_mm": 1e-06,
+    "teband_mm": 1e-06,
+    "key_points": "b3282a90c28246971b352375c27ba0b7a1044a69550d4510be5123774f7bd2b9",
+    "key_arcs": "43a40e85911dfad445d26d1dc1f6eada5cacf32f59d752c703928948aa6ef216",
+    "key_cpos": "e387ccb14005722918bf02e973e6f36d354506cef382a40da8345071ce84e6a0",
+    "key_areas": "149dc853f4cb7d2fcaa404c403b7e4a087172623eaa51e0f975ef6f576143d5d",
+    "le_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "te_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "web_arcs": "a41228d41a6ab1d07bd60cab91de6dc2b70ee78b13d87e4782b6442bdff3c57c",
+    "web_cpos": "2cdc1ee5dd1fefb05fa4031ca89b2ab02f1ba3c586beb8a599835009a1fe9175",
+    "web_points": "0e402ec7267236d603dfa017f763e7f6281989437ee908c869e08edb7b7ad67f",
+    "web_areas": "0531ce8b1e697f07eb098d6f61606be10abc8efebdc99663e9ab917ac0618970",
+    "web_width": "209cbd61fb68c38bf0ea6377c5d0d794ddea3bebc47b65eb98ea6f2650ba8a8a",
+    "web_bonds": "ee232007445a2042959ba0c8703b90ff8d3ffe1ed4aefb3332cba910335a2687",
+    "stacks": "1d5ba276f24953c498717c1ee9f2e0feaca733458b0929bb73e1997f1756f4c6",
+    "finite": true,
+    "reinforcement_m3": {
+     "LE_reinforcement": 0.0,
+     "TE_reinforcement_SS": 0.0,
+     "TE_reinforcement_PS": 0.0
+    },
+    "region_width_m": {
+     "le_hp": 0.02125464292554895,
+     "le_lp": 0.02152992713887014,
+     "te_hp": 0.04250928585109781,
+     "te_lp": 0.08611970855548057
+    }
+   }
+  },
+  {
+   "eta": 0.95,
+   "thickness_m": {
+    "LE_reinforcement": 0.0,
+    "TE_reinforcement_SS": 0.0,
+    "TE_reinforcement_PS": 0.0
+   },
+   "plain": {
+    "ok": false,
+    "error": "ValueError: zero-size array to reduction operation minimum which has no identity",
+    "line": 165
+   },
+   "floor": {
+    "ok": true,
+    "leband_mm": 1e-06,
+    "teband_mm": 1e-06,
+    "key_points": "aa4a254a9a3aef79b9811416722ac3e23a51ab60ef4ed1f352f3cd5afe87f2c8",
+    "key_arcs": "5e65f3dbffcc07dae969fabbe8cfa7d2b0d64d19c7ff3b041bc336558b42a2df",
+    "key_cpos": "1bbcbbc77572a1844575fc1639d742dda58f8ebbd3dd6333c2b6bd50d0b98b8d",
+    "key_areas": "a08fef28416f6b1f2a106e8f3011c0a8d992221c73372a05695cb23d523ef424",
+    "le_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "te_bond": "d3d3df90c84a13f1d2fe91f44207d3297cb847e7afcd7d33fb50417348be632a",
+    "web_arcs": "7a4198439d4231a55075b47496651038c3487be2b3eb3ae9b1d74ff9ef4e7cfc",
+    "web_cpos": "d1ca56e89f1ed0e889dc6cb3c9abe447d9e8c2553c6b9314e1590bf2c1c67bfc",
+    "web_points": "9e4ed7020dda92a3a418f377894a208837db58f86924b8d115083538e623140b",
+    "web_areas": "f24d369a01ee9e38af898a6db3c34071a66700fa693ebfa44f94516c17567bdd",
+    "web_width": "944f80328a7c7739f640de7116e755b135968238a47cd57f2759c1697f846ea2",
+    "web_bonds": "ee232007445a2042959ba0c8703b90ff8d3ffe1ed4aefb3332cba910335a2687",
+    "stacks": "677b9fe95798ae54b924bd42574a1089f8f3cf91ee01e2fcf7c66b00879e8f2c",
+    "finite": true,
+    "reinforcement_m3": {
+     "LE_reinforcement": 0.0,
+     "TE_reinforcement_SS": 0.0,
+     "TE_reinforcement_PS": 0.0
+    },
+    "region_width_m": {
+     "le_hp": 0.0206038466075066,
+     "le_lp": 0.02087070188823773,
+     "te_hp": 0.041207693215013386,
+     "te_lp": 0.08348280755295079
+    }
+   }
+  },
+  {
+   "eta": 0.9591836734693877,
+   "thickness_m": {
+    "LE_reinforcement": 0.0,
+    "TE_reinforcement_SS": 0.0,
+    "TE_reinforcement_PS": 0.0
+   },
+   "plain": {
+    "ok": false,
+    "error": "ValueError: zero-size array to reduction operation minimum which has no identity",
+    "line": 165
+   },
+   "floor": {
+    "ok": false,
+    "error": "IndexError: list index out of range",
+    "line": null
+   }
+  },
+  {
+   "eta": 0.9795918367346939,
+   "thickness_m": {
+    "LE_reinforcement": 0.0,
+    "TE_reinforcement_SS": 0.0,
+    "TE_reinforcement_PS": 0.0
+   },
+   "plain": {
+    "ok": false,
+    "error": "ValueError: zero-size array to reduction operation minimum which has no identity",
+    "line": 165
+   },
+   "floor": {
+    "ok": false,
+    "error": "IndexError: list index out of range",
+    "line": null
+   }
+  },
+  {
+   "eta": 1.0,
+   "thickness_m": {
+    "LE_reinforcement": 0.0,
+    "TE_reinforcement_SS": 0.0,
+    "TE_reinforcement_PS": 0.0
+   },
+   "plain": {
+    "ok": false,
+    "error": "ValueError: zero-size array to reduction operation minimum which has no identity",
+    "line": 165
+   },
+   "floor": {
+    "ok": false,
+    "error": "IndexError: list index out of range",
+    "line": null
+   }
+  }
+ ],
+ "blade": {
+  "eta": [
+   0.0,
+   0.02040816326530612,
+   0.04081632653061224,
+   0.061224489795918366,
+   0.08163265306122448,
+   0.1020408163265306,
+   0.12244897959183673,
+   0.14285714285714285,
+   0.16326530612244897,
+   0.18367346938775508,
+   0.2040816326530612,
+   0.22448979591836732,
+   0.24489795918367346,
+   0.26530612244897955,
+   0.2857142857142857,
+   0.3061224489795918,
+   0.32653061224489793,
+   0.3469387755102041,
+   0.36734693877551017,
+   0.3877551020408163,
+   0.4081632653061224,
+   0.4285714285714285,
+   0.44897959183673464,
+   0.4693877551020408,
+   0.4897959183673469,
+   0.5102040816326531,
+   0.5306122448979591,
+   0.5510204081632653,
+   0.5714285714285714,
+   0.5918367346938775,
+   0.6122448979591836,
+   0.6326530612244897,
+   0.6530612244897959,
+   0.673469387755102,
+   0.6938775510204082,
+   0.7142857142857142,
+   0.7346938775510203,
+   0.7551020408163265,
+   0.7755102040816326,
+   0.7959183673469387,
+   0.8163265306122448,
+   0.836734693877551,
+   0.857142857142857,
+   0.8775510204081632,
+   0.8979591836734693,
+   0.9183673469387754,
+   0.9387755102040816,
+   0.9591836734693877,
+   0.9795918367346939,
+   0.985,
+   0.99,
+   0.995,
+   1.0
+  ],
+  "leband_mm_after_read": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   400.0,
+   400.0,
+   400.0,
+   400.0,
+   400.0,
+   400.0,
+   400.0,
+   400.0,
+   400.0,
+   400.0,
+   400.0,
+   400.0,
+   400.0,
+   400.0,
+   400.0,
+   400.0,
+   400.0,
+   400.0,
+   400.0,
+   400.0,
+   400.0,
+   400.0,
+   400.0,
+   400.0,
+   400.0,
+   400.0,
+   400.0,
+   399.9867641910248,
+   399.91629850650367,
+   399.2389023960551,
+   397.1537900705047,
+   390.60727911908856,
+   379.69433816053544,
+   365.6275710596224,
+   352.6045951766039,
+   264.45344638245285,
+   198.34008478683967,
+   148.75506359012974,
+   111.5662976925973,
+   83.67472326944798,
+   62.75604245208599,
+   47.06703183906449,
+   35.300273879298366,
+   26.475205409473777,
+   24.72122305109613,
+   23.099616719765862,
+   21.4780103884356,
+   19.856404057105333
+  ],
+  "teband_mm_after_read": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   750.0,
+   750.0,
+   750.0,
+   750.0,
+   750.0,
+   750.0,
+   750.0,
+   750.0,
+   750.0,
+   750.0,
+   750.0,
+   750.0,
+   750.0,
+   750.0,
+   750.0,
+   750.0,
+   750.0,
+   750.0,
+   750.0,
+   750.0,
+   750.0,
+   750.0,
+   750.0,
+   750.0,
+   750.0,
+   750.0,
+   750.0,
+   750.0,
+   750.0,
+   750.0,
+   750.0,
+   750.0,
+   750.0,
+   750.0,
+   750.0,
+   562.5,
+   421.875,
+   316.40625,
+   237.3046875,
+   177.978515625,
+   133.48388671875,
+   100.1129150390625,
+   75.08468627929688,
+   56.313514709472656,
+   52.58274435997007,
+   49.13354158401488,
+   45.684338808059685,
+   42.23513603210449
+  ],
+  "key_points": "da5fa653f787e0284311d1b648d2f97717b451168c937f9ec20297f2a4fde36b",
+  "key_arcs": "8cab3bce33cf0b0a87ce63da5309707eb2fe4a88c06c422f7239c867f9d6608e",
+  "key_cpos": "43de6430532a5d816b57b08aab1562e50620862edb4b099c4b88d35514600876",
+  "key_areas": "2847a2e69c6913d6225e8872f30033ed2ba56cb89a6c7c1a28593dba4594397c",
+  "le_bond": "1ddf8f5707268fd85e83af94d09d5bd657cf0b5702e08ed39648cbbddc7d0730",
+  "te_bond": "a6dd697cde44e0b2ff4aa84efb9d54866cf5306738653b516a01042685a285a7",
+  "web_arcs": "27b705cf7708885cfc90eeb951441b3028cdd31c58413077af8587a1c50d0cb0",
+  "web_cpos": "93d0cc49bcc850088aad6c6b1839a0abf3b2e5bf0c3b564cc9d01f51c58cf50e",
+  "web_points": "df9cf1749bc07506fdc7e2f64ab9f766efad6261505bdfbe6c60ee796376fbd7",
+  "web_areas": "b1a2b343d476373fff99514b0c91f772f0d4919d46865fa1daaad296ea8c2b66",
+  "web_width": "66070a27a6a264711a37934f027ee428e60626608c7bf1b435beb68a9d99fe5f",
+  "web_bonds": "22115f1539582b38e2dd8f010d28b04f0e1d88acb030b35de22f9559ee7d7747",
+  "stacks": "0ed6b8bf412b6e59c828fcfaa238d91925200342c4f302c369025b6fcbb46566",
+  "finite": true,
+  "reinforcement_m3": {
+   "LE_reinforcement": 0.16585313697099485,
+   "TE_reinforcement_SS": 1.3763740037067231,
+   "TE_reinforcement_PS": 1.372758447255346
+  },
+  "region_width_m": {
+   "le_hp": 0.4,
+   "le_lp": 0.4,
+   "te_hp": 0.75,
+   "te_lp": 0.75
+  }
+ }
+}

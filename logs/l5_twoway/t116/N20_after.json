@@ -1,0 +1,28 @@
+{
+ "aeroelast": "/scratch/leahk/eduardo.donestevez/tmp/l5_t116/pp_after/aeroelast/__init__.py",
+ "keypoints_sha256": "89ef796d90fb79e06e6a9a0cf4f5e3c5b0ef5bb07a0b626f6e81442ec5a3aeb6",
+ "mesh": "N20_S20",
+ "poison": false,
+ "describe": "GmshBladeMesh yaml=IEA-15-240-RWT.yaml sizing=chord-scaled chord_divisions=20 span_aspect=1 min_band_elements=2 min_band_fraction=1 skin_reference=mid eta_bounds=(0.0, 1.0) tip_cap=True web_min_thickness=0.001",
+ "kwargs": "((0.25,), {'with_materials': True, 'h_range': (0.05, 0.25), 'chord_divisions': 20.0, 'span_aspect': 1.0, 'min_band_elements': 2, 'min_band_fraction': 1.0})",
+ "nonzero_le_te": [
+  48,
+  48
+ ],
+ "nodes": 38485,
+ "elements": 39667,
+ "sha256": {
+  "nodes": "821c525252045b1793ad0d89833039a45d044b0a73a039ae99ecbb399918468e",
+  "elements": "2832c67574edf047bce4c487c0dfcee3facd60a8c4c821b058541137c98d72d7",
+  "surfaces": "09da9d5211830f23a0c695efec9ce21aa6a55c41895140f0c0d1fa4accf4d09a",
+  "params": "87499731b7ba99f3ddd2d7d254ebc3bac11f65c8c5627c1894ccb40ce65e38f8",
+  "layup_id": "44f7dfb2b13bc8f9bae82f65888cdcc02748953097a27dca66b20ddc8e01e37e",
+  "normals": "2236f0103050dca6201d0b8af2af535aeb8b12cbc4cfbeca2abe7d42c11d21b1",
+  "offsets": "860f6fc74e4ecc3b189165044876366f4f96b3b3d480f374c1bdf085974b76d8",
+  "areas": "ada7e1259dec8ab064f2e5887a91e89f8265cdbd85fdd01684421a2461cfe5f1",
+  "tables_json": "2d94a3d46c8dadb7c199f7273dff0973f30c7bdf1f90e936bd0167d805122746",
+  "tip_cap_trim": "813e998926b83526ab923b5d52efdc83f5910e87470c584ec52f5cc38a8edc70",
+  "model_coords": "5166b6bf72e9825cc83b98ea96ed4e7c77da022d400425c0243cd3ab2b210c1d"
+ },
+ "elapsed_s": 109.17271828651428
+}

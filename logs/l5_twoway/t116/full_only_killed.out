@@ -1,0 +1,6 @@
+scripts/check.sh: line 203: 3275615 Killed                  python -m pytest "${PYTEST_OPTS[@]}" --basetemp="$CHECK_TMP/pytest" "${selection[@]}" > "$log" 2>&1
+check[full]: ruff: clean
+check[full]: mesh-size: OK (9 registered file(s) with element_size >= 0.3, no new)
+check[full]: pytest: ...................F...........................
+check[full]: log: logs/check/full-only-20261225T115301.log
+check[full]: FAIL — pytest did not complete (rc=137); see logs/check/full-only-20261225T115301.log

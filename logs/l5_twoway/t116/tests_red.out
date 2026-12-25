@@ -1,0 +1,39 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.9, pytest-9.0.3, pluggy-1.6.0
+rootdir: /scratch/leahk/eduardo.donestevez/fem-shell
+configfile: pyproject.toml
+plugins: anyio-4.13.0
+collected 10 items
+
+tests/models/test_keypoints_zero_band.py FFFFFFFF.F                      [100%]
+
+=================================== FAILURES ===================================
+E   ValueError: zero-size array to reduction operation minimum which has no identity
+/scratch/leahk/eduardo.donestevez/venv/lib/python3.12/site-packages/numpy/_core/fromnumeric.py:83: ValueError: zero-size array to reduction operation minimum which has no identity
+E   ValueError: zero-size array to reduction operation minimum which has no identity
+/scratch/leahk/eduardo.donestevez/venv/lib/python3.12/site-packages/numpy/_core/fromnumeric.py:83: ValueError: zero-size array to reduction operation minimum which has no identity
+E   ValueError: zero-size array to reduction operation minimum which has no identity
+/scratch/leahk/eduardo.donestevez/venv/lib/python3.12/site-packages/numpy/_core/fromnumeric.py:83: ValueError: zero-size array to reduction operation minimum which has no identity
+E   ValueError: zero-size array to reduction operation minimum which has no identity
+/scratch/leahk/eduardo.donestevez/venv/lib/python3.12/site-packages/numpy/_core/fromnumeric.py:83: ValueError: zero-size array to reduction operation minimum which has no identity
+E   ValueError: zero-size array to reduction operation minimum which has no identity
+/scratch/leahk/eduardo.donestevez/venv/lib/python3.12/site-packages/numpy/_core/fromnumeric.py:83: ValueError: zero-size array to reduction operation minimum which has no identity
+E   ValueError: zero-size array to reduction operation minimum which has no identity
+/scratch/leahk/eduardo.donestevez/venv/lib/python3.12/site-packages/numpy/_core/fromnumeric.py:83: ValueError: zero-size array to reduction operation minimum which has no identity
+E   ValueError: zero-size array to reduction operation minimum which has no identity
+/scratch/leahk/eduardo.donestevez/venv/lib/python3.12/site-packages/numpy/_core/fromnumeric.py:83: ValueError: zero-size array to reduction operation minimum which has no identity
+E   ValueError: zero-size array to reduction operation minimum which has no identity
+/scratch/leahk/eduardo.donestevez/venv/lib/python3.12/site-packages/numpy/_core/fromnumeric.py:83: ValueError: zero-size array to reduction operation minimum which has no identity
+E   ValueError: zero-size array to reduction operation minimum which has no identity
+/scratch/leahk/eduardo.donestevez/venv/lib/python3.12/site-packages/numpy/_core/fromnumeric.py:83: ValueError: zero-size array to reduction operation minimum which has no identity
+=========================== short test summary info ============================
+FAILED tests/models/test_keypoints_zero_band.py::test_all_zero_band_gets_the_minimum_regions_and_stays_zero[leband]
+FAILED tests/models/test_keypoints_zero_band.py::test_all_zero_band_gets_the_minimum_regions_and_stays_zero[teband]
+FAILED tests/models/test_keypoints_zero_band.py::test_all_zero_band_gets_the_minimum_regions_and_stays_zero[leband+teband]
+FAILED tests/models/test_keypoints_zero_band.py::test_all_zero_band_is_the_limit_of_a_vanishing_band[leband]
+FAILED tests/models/test_keypoints_zero_band.py::test_all_zero_band_is_the_limit_of_a_vanishing_band[teband]
+FAILED tests/models/test_keypoints_zero_band.py::test_all_zero_band_is_the_limit_of_a_vanishing_band[leband+teband]
+FAILED tests/models/test_keypoints_zero_band.py::test_the_other_band_is_untouched[leband-kept_rows0]
+FAILED tests/models/test_keypoints_zero_band.py::test_the_other_band_is_untouched[teband-kept_rows1]
+FAILED tests/models/test_keypoints_zero_band.py::test_constant_section_yaml_without_reinforcement_reads
+========================= 9 failed, 1 passed in 20.46s =========================

@@ -1,0 +1,24 @@
+diff --git a/src/aeroelast/models/blade/numad/objects/keypoints.py b/src/aeroelast/models/blade/numad/objects/keypoints.py
+index 1798d136..3809c434 100644
+--- a/src/aeroelast/models/blade/numad/objects/keypoints.py
++++ b/src/aeroelast/models/blade/numad/objects/keypoints.py
+@@ -162,11 +162,15 @@ class KeyPoints:
+         k_geom = np.array([])
+         xyangle = np.zeros(geometry.coordinates.shape[0])
+         te_types = []  # reset te_type
+-        i_leband_start = np.min(np.nonzero(definition.leband))
+-        i_teband_start = np.min(np.nonzero(definition.teband))
+ 
+-        i_leband_end = np.max(np.nonzero(definition.leband))
+-        i_teband_end = np.max(np.nonzero(definition.teband))
++        def band_extent(band):
++            """First and last station with a nonzero width. A band that is zero everywhere has no
++            start to hold and no end to taper: the whole span, so its zeros are used as they are."""
++            nonzero = np.flatnonzero(band)
++            return (nonzero[0], nonzero[-1]) if nonzero.size else (0, num_istations - 1)
++
++        i_leband_start, i_leband_end = band_extent(definition.leband)
++        i_teband_start, i_teband_end = band_extent(definition.teband)
+ 
+         for k in range(num_istations):
+             # allow for separate definitions of HP and LP spar cap

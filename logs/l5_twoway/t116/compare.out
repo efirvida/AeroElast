@@ -1,0 +1,11 @@
+N20_before.json vs N20_after.json: nodes 38485 / 38485, elements 39667 / 39667; 11 arrays, different: none; keypoints.py 1c8b407f / 89ef796d
+N20_before.json vs N20_poison.json: nodes 38485 / 38485, elements 39667 / 39667; 11 arrays, different: none; keypoints.py 1c8b407f / 1c8b407f
+rc 0
+N30_before.json vs N30_after.json: nodes 83953 / 83953, elements 85721 / 85721; 11 arrays, different: none; keypoints.py 1c8b407f / 89ef796d
+N30_before.json vs N30_poison.json: nodes 83953 / 83953, elements 85721 / 85721; 11 arrays, different: none; keypoints.py 1c8b407f / 1c8b407f
+rc 0
+official blade, every legacy digest and band: identical
+  8 stations, eta 0.0000 - 1.0000: failed before (ValueError: zero-size array to reduction, line 165): still fails (IndexError: list index out of range)
+ 36 stations, eta 0.1020 - 0.8000: read before: after identical
+ 10 stations, eta 0.8163 - 0.9500: failed before (line 165): after reads, identical to T113's floor, bands 0 / 0 mm, reinforcement 0 m3
+rc 0

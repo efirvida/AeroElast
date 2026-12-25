@@ -1,0 +1,6 @@
+check[full]: ruff: clean
+check[full]: mesh-size: OK (9 registered file(s) with element_size >= 0.3, no new)
+check[full]: pytest: 1 failed, 185 passed, 4 warnings in 675.46s (0:11:15)
+check[full]: log: logs/check/full-only-20261225T122306.log
+  KNOWN-RED  tests/software/mesh/test_blade_mesh_gmsh_adapter.py::test_runner_gmsh_blade_dispatch_is_unchanged
+check[full]: OK

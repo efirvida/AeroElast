@@ -1,0 +1,7 @@
+--------------------------------------------------------------------------
+WARNING: There was an error initializing an OpenFabrics device.
+
+  Local host:   sdumont18
+  Local device: mlx5_0
+--------------------------------------------------------------------------
+{"aeroelast": "/scratch/leahk/eduardo.donestevez/tmp/l5_t116/pp_after/aeroelast/__init__.py", "keypoints_sha256": "89ef796d90fb79e06e6a9a0cf4f5e3c5b0ef5bb07a0b626f6e81442ec5a3aeb6", "mesh": "N20_S20", "poison": false, "describe": "GmshBladeMesh yaml=IEA-15-240-RWT.yaml sizing=chord-scaled chord_divisions=20 span_aspect=1 min_band_elements=2 min_band_fraction=1 skin_reference=mid eta_bounds=(0.0, 1.0) tip_cap=True web_min_thickness=0.001", "kwargs": "((0.25,), {'with_materials': True, 'h_range': (0.05, 0.25), 'chord_divisions': 20.0, 'span_aspect': 1.0, 'min_band_elements': 2, 'min_band_fraction': 1.0})", "nonzero_le_te": [48, 48], "nodes": 38485, "elements": 39667, "elapsed_s": 109.17271828651428}

@@ -1,0 +1,5 @@
+check[full]: ruff: clean
+check[full]: mesh-size: OK (9 registered file(s) with element_size >= 0.3, no new)
+check[full]: pytest: 2 passed in 169.01s (0:02:49)
+check[full]: log: logs/check/full-only-20261225T123456.log
+check[full]: OK
