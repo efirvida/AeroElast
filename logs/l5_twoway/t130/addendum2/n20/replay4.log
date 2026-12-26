@@ -1,0 +1,21 @@
+IMPORT PROOF aeroelast /scratch/leahk/eduardo.donestevez/tmp/l5_t126/snap/src/aeroelast/__init__.py (expected under /scratch/leahk/eduardo.donestevez/tmp/l5_t126/snap/src)
+IMPORT PROOF aeroelast.solvers.bem.force_projection /scratch/leahk/eduardo.donestevez/tmp/l5_t126/snap/src/aeroelast/solvers/bem/force_projection.py (expected under /scratch/leahk/eduardo.donestevez/tmp/l5_t126/snap/src)
+IMPORT PROOF aeroelast.solvers.bem.fsi_participant /scratch/leahk/eduardo.donestevez/tmp/l5_t126/snap/src/aeroelast/solvers/bem/fsi_participant.py (expected under /scratch/leahk/eduardo.donestevez/tmp/l5_t126/snap/src)
+WARNING:aeroelast.solvers.bem.fsi_participant:BEM twist estimator flat_cut: no skin element is cut at the centre of strips [0]; they read the ring (production) estimator
+[  196.5s] case bem keys {'deformed_precurve': True, 'deformed_presweep': True, 'deformed_load_direction': None, 'deformed_moment_axis': None, 'twist_estimator': 'flat_cut'}
+WARNING:aeroelast.solvers.bem.force_projection:BEM->shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=53 skipped_rings=0 (rings, in 0 of 53 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+[  203.8s] rigid/dead: nodal torque 6664845.6 thrust 829657.5
+[  211.1s] rigid/follow: nodal torque 6664845.6 thrust 829657.5
+[  218.3s] rigid/axis: nodal torque 6676224.9 thrust 829657.5
+[  225.5s] rigid/full: nodal torque 6676224.9 thrust 829657.5
+[  233.8s] flex/dead: nodal torque 6387418.3 thrust 740178.9
+[  242.0s] flex/follow: nodal torque 6515764.2 thrust 744141.6
+[  249.8s] flex/axis: nodal torque 6398776.4 thrust 740178.9
+[  257.7s] flex/full: nodal torque 6488755.6 thrust 744141.6
+[  257.7s] G-off-T103: FAIL {"max_abs_difference": 15048.657271768898, "max_rel_difference": 0.13501500128330518, "worst": "flex/follow/torque", "compared": 32, "rtol": 1e-12}
+[  257.7s] G-dir: PASS {"value": 1.9257143395559058, "reference": 1.8809, "band": 0.15}
+[  257.7s] G-dir-D3: PASS {"value": 0.4776353762437786, "reference": 0.4799, "band": 0.05}
+[  257.7s] G-axis: PASS {"value": -0.571179526239507, "reference": -0.5625, "band": 0.1}
+[  257.7s] G-thrust: PASS {"value": 0.0, "reference": 0.0, "band": 0.0001}
+[  257.7s] G-rigid-moment: PASS {"value": 0.17073528346343014, "reference": 0.1713, "band": 0.03}
+[  257.9s] wrote /scratch/leahk/eduardo.donestevez/fem-shell/logs/l5_twoway/t130/addendum2/n20/replay4.json: D {'dead': {'D1': -4.162547679951222, 'D3': -10.78500313535099}, 'follow': {'D1': -2.2368333403953167, 'D3': -10.307367759107212}, 'axis': {'D1': -4.15576864579128, 'D3': -10.78500313535099}, 'full': {'D1': -2.8080128666348236, 'D3': -10.307367759107212}} steps {'direction_D1': 1.9257143395559058, 'direction_D3': 0.4776353762437786, 'axis_D1': -0.571179526239507, 'axis_D3': 0.0, 'axis_alone_D1': 0.006779034159942299}

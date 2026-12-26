@@ -111,3 +111,54 @@ def test_compare_reports_the_largest_relative_difference_and_structure_changes()
     assert c["non_numeric_differences"] == [("/s", "value", ["a", "b"])]
     assert A.compare(a, a)["largest_relative_difference"] == 0.0
     assert A.compare({"x": [1.0]}, {"x": [1.0, 2.0]})["non_numeric_differences"][0][1] == "len"
+
+
+# ---- addendum 2 ---------------------------------------------------------------------------------------------------------
+def test_bdlin_twist_is_sense_times_the_total_linear_rdzr_with_the_root_pinned():
+    doc = {"z": [0.0, 50.0, 100.0], "cases": {"t64_all_lin": {"profile": {"rdzr": [0.3, -1.0, -4.0]}}, "t64_all_nl": {"profile": {"rdzr": [9.0, 9.0, 9.0]}}}}
+    tw = A.bdlin_twist(doc, [0.0, 25.0, 100.0], -1.0, lambda zb, v, z: np.interp(z, zb, v))
+    assert tw == pytest.approx([0.0, 0.35, 4.0])  # the nonlinear case is not read; the root is 0 whatever the profile says there
+
+
+def test_a_range_prediction_is_a_hit_inside_and_a_miss_with_its_distance_outside():
+    assert A.judge_range(2.2, 2.05, 2.39)["verdict"] == "HIT" and A.judge_range(2.39, 2.05, 2.39)["miss_by"] == 0.0
+    hi, lo = A.judge_range(2.50, 2.05, 2.39), A.judge_range(-0.31, -0.11, 0.23)
+    assert hi["verdict"] == "MISS" and hi["miss_by"] == pytest.approx(0.11)
+    assert lo["verdict"] == "MISS" and lo["miss_by"] == pytest.approx(-0.20)
+
+
+def test_a_point_prediction_is_judged_against_the_row_resolution_only():
+    assert A.judge_point(0.70, 0.56, 0.2)["verdict"] == "HIT" and A.judge_point(0.70, 0.56, 0.2)["difference"] == pytest.approx(0.14)
+    assert A.judge_point(0.25, 0.56, 0.2)["verdict"] == "MISS"
+    assert A.side(0.2, 0.2) == "within" and A.side(-0.21, 0.2) == "above"
+
+
+def test_measured_terms_divide_one_term_and_keep_the_sum():
+    d3 = [term("F-nl: x", "F", 1.86), term("I-read: x", "I", -1.85), term("U-inst: x", "U", -0.17), term("U-rest: x", "U", 2.28)]
+    new = A.d3_terms_measured(d3, 2.0)
+    assert [A.short(t["name"]) for t in new] == ["F-nl", "I-read", "U-inst", "U-lin", "U-rest'"]
+    assert sum(t["value"] for t in new) == pytest.approx(sum(t["value"] for t in d3)) and new[3]["kind"] == new[4]["kind"] == "U" and new[4]["value"] == pytest.approx(0.28)
+    d1 = [term("I-dir: x", "I", -1.93), term("F-ax: x", "F", 0.41), term("U: ours follower - AeroDyn, minus F-ax", "U", 0.76), term("U-def: x", "U", 0.44)]
+    new = A.d1_terms_measured(d1, 0.56)
+    assert [A.short(t["name"]) for t in new] == ["I-dir", "F-ax", "I-mp", "U'", "U-def"] and new[2]["kind"] == "I"
+    assert sum(t["value"] for t in new) == pytest.approx(sum(t["value"] for t in d1)) and new[3]["value"] == pytest.approx(0.20)
+    assert d1[2]["name"].startswith("U:") and d3[3]["value"] == 2.28  # the stored lists are not mutated
+
+
+def test_d3_with_every_piece_measured_and_an_F_term_in_a_pair_fits_no_clause_in_reading_s():
+    # the shape addendum 1 wrote for "the rest within 0.2": 4b loses its ground, 4a still asks that none of the pieces is F
+    terms = A.d3_terms_measured([term("I-dir: x", "I", -0.48), term("F-aero: x", "F", 0.01), term("F-nl: x", "F", 1.86), term("I-read: x", "I", -1.85), term("U-inst: x", "U", -0.17), term("U-rest: x", "U", 2.27)], 2.17)
+    s = A.clauses(1.64, 0.2, terms, split=True, strict=True)
+    assert s["class"] == "no clause fits" and A.failed(s, "4a") == ["none is F"]
+    assert A.clauses(1.64, 0.2, terms, split=True)["class"] == "PARTLY"
+    assert A.clauses(1.64, 0.2, A.d3_terms_measured(terms[:5] + [term("U-rest: x", "U", 0.5)], 0.0), split=False, strict=True)["class"] == "NOT DECIDABLE FROM STORED DATA"
+
+
+def test_the_written_predictions_are_those_of_the_hashed_addendum():
+    txt = A.PRESET.read_text()
+    for needle in ("dD3(V-c) = -0.538 (N20) / -0.619 (N30) pp", "U-lin(D3) between +2.05 and +2.39 pp (N20) and between +1.85 and +2.19 pp (N30)", "the rest of U-rest between -0.11 and +0.23 pp",
+                   "I-mp = +0.56 pp; U falls from +0.760 / +0.766 to +0.199 (N20) /"):
+        assert needle in txt, needle
+    assert A.PRED_A["n20"]["U_lin"] == (2.05, 2.39) and A.PRED_A["n30"]["U_lin"] == (1.85, 2.19) and A.PRED_A["n20"]["rest"] == A.PRED_A["n30"]["rest"] == (-0.11, 0.23)
+    assert (A.PRED_A["n20"]["dD3_Vc_s4_0"], A.PRED_A["n30"]["dD3_Vc_s4_0"]) == (-0.538, -0.619)
+    assert A.PRED_B["n20"] == {"I_mp": 0.56, "U_left": 0.199, "axis_D3": 0.0} and A.PRED_B["n30"]["U_left"] == 0.205

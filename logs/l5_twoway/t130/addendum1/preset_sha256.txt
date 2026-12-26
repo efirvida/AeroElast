@@ -1,0 +1,4 @@
+0b47cca616a2a0a20fe5e1f46c2593db6b8b0f7e6920c9d691a350e71b0cf1de  ADDENDUM.md
+time 2026-12-26T13:26:56-03:00
+git HEAD 4fc399777cb6f955d234a09eb064fc0721cf7f0b
+ADDENDUM.md blob in HEAD 2f1c0fcf884957dc8a3e3f96e6771a9aaf4d8e2a ; working-tree blob 2f1c0fcf884957dc8a3e3f96e6771a9aaf4d8e2a

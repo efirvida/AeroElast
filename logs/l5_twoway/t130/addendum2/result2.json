@@ -1,0 +1,1896 @@
+{
+ "rule_sha256": "93411299107422d187b2c6364cd79a4d0f62fd201d73315aedcdd4e99f0449ae",
+ "preset_addendum1": "logs/l5_twoway/t130/addendum1/ADDENDUM.md",
+ "meshes": {
+  "n20": {
+   "a": {
+    "D_Vc": {
+     "D1": -2.9183306466708636,
+     "D3": -10.421563855714622
+    },
+    "D_none_rerun": {
+     "D1": -3.405726850506563,
+     "D3": -10.317780970365087
+    },
+    "D_none_stored": {
+     "D1": -3.405726850506563,
+     "D3": -10.317780970365087
+    },
+    "control_none_rerun_minus_stored_pp": {
+     "D1": 0.0,
+     "D3": 0.0
+    },
+    "gates": {
+     "Vc": {
+      "G-B4'": true,
+      "G-field": true,
+      "lag_net": true,
+      "window": true
+     },
+     "none": {
+      "G-B4'": true,
+      "G-field": true,
+      "lag_net": true,
+      "window": true
+     }
+    },
+    "gates_pass": true,
+    "dD3_Vc": -0.10378288534953484,
+    "U_lin_D3": 1.955409709443435,
+    "U_rest_stored": 2.277488624911916,
+    "U_rest_left": 0.3220789154684809,
+    "U_rest_left_side_of_eps": "above",
+    "s4_measured = effect(twist) - effect(Vb) - dD3(Vc)": -0.4343676371031826,
+    "judged": {
+     "U_lin_D3": {
+      "value": 1.955409709443435,
+      "predicted_range": [
+       2.05,
+       2.39
+      ],
+      "verdict": "MISS",
+      "miss_by": -0.09459029055656476
+     },
+     "U_rest_left": {
+      "value": 0.3220789154684809,
+      "predicted_range": [
+       -0.11,
+       0.23
+      ],
+      "verdict": "MISS",
+      "miss_by": 0.09207891546848088
+     },
+     "dD3_Vc_against_the_s4_0_point": {
+      "value": -0.10378288534953484,
+      "predicted": -0.538,
+      "difference": 0.4342171146504652
+     }
+    },
+    "D1_listed_not_classed": {
+     "dD1_Vc": 0.48739620383569937,
+     "U_lin_D1": 0.9089100269693784,
+     "U_rest_D1_stored": 1.0034646242576764,
+     "U_rest_D1_left": 0.09455459728829796
+    }
+   },
+   "D3 with the twins and V-c": {
+    "terms": {
+     "I-hand": -0.007928236948655965,
+     "I-dir": -0.4776353762437786,
+     "F-aero": 0.010413211257874977,
+     "F-nl": 1.858180680780853,
+     "I-read": -1.8516268240939002,
+     "U-inst": -0.17309289656947868,
+     "U-lin": 1.955409709443435,
+     "U-rest'": 0.3220789154684809
+    },
+    "kinds": {
+     "I-hand": "I",
+     "I-dir": "I",
+     "F-aero": "F",
+     "F-nl": "F",
+     "I-read": "I",
+     "U-inst": "U",
+     "U-lin": "U",
+     "U-rest'": "U"
+    },
+    "sum_residual": 0.0,
+    "split": false,
+    "f_candidates": [],
+    "D": {
+     "reading": "D",
+     "g": 1.6357991830948304,
+     "eps": 0.2,
+     "pairs": [
+      [
+       "I-dir",
+       "F-nl"
+      ],
+      [
+       "I-dir",
+       "U-lin"
+      ],
+      [
+       "I-dir",
+       "U-rest'"
+      ],
+      [
+       "F-nl",
+       "I-read"
+      ],
+      [
+       "I-read",
+       "U-lin"
+      ],
+      [
+       "I-read",
+       "U-rest'"
+      ]
+     ],
+     "not_counted": [],
+     "c": 1.868593892038728,
+     "c_same": 1.868593892038728,
+     "g_minus_c": -0.23279470894389753,
+     "abs_g_minus_c": 0.23279470894389753,
+     "share": 1.1423125230466642,
+     "remainder": -0.23279470894389753,
+     "istar": 0.0,
+     "istar_term": null,
+     "hidden": [
+      "I-dir",
+      "I-read",
+      "U-lin",
+      "U-rest'"
+     ],
+     "conditions": {
+      "1": {
+       "sign(c) = sign(g)": true,
+       "|g - c| <= eps": false,
+       "no hidden non-F term": false,
+       "no cancelling pair": false,
+       "every F term used is tier M": true
+      },
+      "2": {
+       "i* > 0": false,
+       "i* >= |c_same|": false
+      },
+      "3": {
+       "|c_same| > eps": true
+      },
+      "4a": {
+       "every piece measured at tier M": false,
+       "none is F": false,
+       "remainder > eps": true,
+       "no F candidate named": true
+      },
+      "4b": {
+       "a piece is measurable only by a measurement not stored": true
+      }
+     },
+     "holds": {
+      "1 FORMULATION LIMIT": false,
+      "2 OPEN DEFECT (implementation)": false,
+      "3 PARTLY": true,
+      "4a OPEN DEFECT (remainder)": false,
+      "4b NOT DECIDABLE FROM STORED DATA": true
+     },
+     "class": "PARTLY",
+     "clause": "3"
+    },
+    "S": {
+     "reading": "S",
+     "g": 1.6357991830948304,
+     "eps": 0.2,
+     "pairs": [
+      [
+       "I-dir",
+       "F-nl"
+      ],
+      [
+       "I-dir",
+       "U-lin"
+      ],
+      [
+       "I-dir",
+       "U-rest'"
+      ],
+      [
+       "F-nl",
+       "I-read"
+      ],
+      [
+       "I-read",
+       "U-lin"
+      ],
+      [
+       "I-read",
+       "U-rest'"
+      ]
+     ],
+     "not_counted": [
+      "I-dir",
+      "F-nl",
+      "I-read",
+      "U-lin",
+      "U-rest'"
+     ],
+     "c": 0.010413211257874977,
+     "c_same": 0.010413211257874977,
+     "g_minus_c": 1.6253859718369554,
+     "abs_g_minus_c": 1.6253859718369554,
+     "share": 0.006365824953020106,
+     "remainder": 1.6253859718369554,
+     "istar": 0.0,
+     "istar_term": null,
+     "hidden": [],
+     "conditions": {
+      "1": {
+       "sign(c) = sign(g)": true,
+       "|g - c| <= eps": false,
+       "no hidden non-F term": true,
+       "no cancelling pair": false,
+       "every F term used is tier M": true
+      },
+      "2": {
+       "i* > 0": false,
+       "i* >= |c_same|": false
+      },
+      "3": {
+       "|c_same| > eps": false
+      },
+      "4a": {
+       "every piece measured at tier M": false,
+       "none is F": false,
+       "remainder > eps": true,
+       "no F candidate named": true
+      },
+      "4b": {
+       "a piece is measurable only by a measurement not stored": true
+      }
+     },
+     "holds": {
+      "1 FORMULATION LIMIT": false,
+      "2 OPEN DEFECT (implementation)": false,
+      "3 PARTLY": false,
+      "4a OPEN DEFECT (remainder)": false,
+      "4b NOT DECIDABLE FROM STORED DATA": true
+     },
+     "class": "NOT DECIDABLE FROM STORED DATA",
+     "clause": "4b"
+    }
+   },
+   "b": {
+    "D": {
+     "dead": {
+      "D1": -4.162547679951222,
+      "D3": -10.78500313535099
+     },
+     "follow": {
+      "D1": -2.2368333403953167,
+      "D3": -10.307367759107212
+     },
+     "axis": {
+      "D1": -4.15576864579128,
+      "D3": -10.78500313535099
+     },
+     "full": {
+      "D1": -2.8080128666348236,
+      "D3": -10.307367759107212
+     }
+    },
+    "steps": {
+     "direction_D1": 1.9257143395559058,
+     "direction_D3": 0.4776353762437786,
+     "axis_D1": -0.571179526239507,
+     "axis_D3": 0.0,
+     "axis_alone_D1": 0.006779034159942299
+    },
+    "rigid_torque_axis_pct": 0.17073528346343014,
+    "I_mp": 0.571179526239507,
+    "U_stored": 0.7599437045514175,
+    "U_left": 0.1887641783119105,
+    "U_left_side_of_eps": "within",
+    "control_dead_follow_minus_stored_replay_pp": {
+     "dead": {
+      "D1": -6.572520305780927e-14,
+      "D3": 0.0
+     },
+     "follow": {
+      "D1": -1.6653345369377348e-13,
+      "D3": 0.0
+     }
+    },
+    "T107_gates_not_gates_of_this_addendum": {
+     "G-off-T103": {
+      "pass": false,
+      "value": 0.13501500128330518,
+      "reference": null
+     },
+     "G-dir": {
+      "pass": true,
+      "value": 1.9257143395559058,
+      "reference": 1.8809
+     },
+     "G-dir-D3": {
+      "pass": true,
+      "value": 0.4776353762437786,
+      "reference": 0.4799
+     },
+     "G-axis": {
+      "pass": true,
+      "value": -0.571179526239507,
+      "reference": -0.5625
+     },
+     "G-thrust": {
+      "pass": true,
+      "value": 0.0,
+      "reference": 0.0
+     },
+     "G-rigid-moment": {
+      "pass": true,
+      "value": 0.17073528346343014,
+      "reference": 0.1713
+     }
+    },
+    "judged": {
+     "I_mp": {
+      "value": 0.571179526239507,
+      "predicted": 0.56,
+      "difference": 0.01117952623950691,
+      "resolution": 0.2,
+      "verdict": "HIT"
+     },
+     "U_left": {
+      "value": 0.1887641783119105,
+      "predicted": 0.199,
+      "difference": -0.010235821688089508,
+      "resolution": 0.2,
+      "verdict": "HIT"
+     },
+     "axis_step_D3": {
+      "value": 0.0,
+      "predicted": 0.0,
+      "difference": 0.0
+     }
+    }
+   },
+   "D1 = D2 (F-ax as recorded), I-mp measured": {
+    "terms": {
+     "I-hand": 0.021975587168726385,
+     "I-dir": -1.9257143395560066,
+     "F-ax": 0.4089498055599954,
+     "I-mp": 0.571179526239507,
+     "U'": 0.1887641783119105,
+     "U-def": 0.43633392381692504
+    },
+    "kinds": {
+     "I-hand": "I",
+     "I-dir": "I",
+     "F-ax": "F",
+     "I-mp": "I",
+     "U'": "U",
+     "U-def": "U"
+    },
+    "sum_residual": 0.0,
+    "split": false,
+    "f_candidates": [
+     "F-nl and F-ax channel effects (not separated by reading)"
+    ],
+    "D": {
+     "reading": "D",
+     "g": -0.2985113184589423,
+     "eps": 0.2,
+     "pairs": [
+      [
+       "I-dir",
+       "F-ax"
+      ],
+      [
+       "I-dir",
+       "I-mp"
+      ],
+      [
+       "I-dir",
+       "U-def"
+      ]
+     ],
+     "not_counted": [],
+     "c": 0.4089498055599954,
+     "c_same": 0.0,
+     "g_minus_c": -0.7074611240189377,
+     "abs_g_minus_c": 0.7074611240189377,
+     "share": -0.0,
+     "remainder": -0.2985113184589423,
+     "istar": 1.9257143395560066,
+     "istar_term": "I-dir",
+     "hidden": [
+      "I-dir",
+      "I-mp",
+      "U-def"
+     ],
+     "conditions": {
+      "1": {
+       "sign(c) = sign(g)": false,
+       "|g - c| <= eps": false,
+       "no hidden non-F term": false,
+       "no cancelling pair": false,
+       "every F term used is tier M": true
+      },
+      "2": {
+       "i* > 0": true,
+       "i* >= |c_same|": true
+      },
+      "3": {
+       "|c_same| > eps": false
+      },
+      "4a": {
+       "every piece measured at tier M": false,
+       "none is F": false,
+       "remainder > eps": true,
+       "no F candidate named": false
+      },
+      "4b": {
+       "a piece is measurable only by a measurement not stored": true
+      }
+     },
+     "holds": {
+      "1 FORMULATION LIMIT": false,
+      "2 OPEN DEFECT (implementation)": true,
+      "3 PARTLY": false,
+      "4a OPEN DEFECT (remainder)": false,
+      "4b NOT DECIDABLE FROM STORED DATA": true
+     },
+     "class": "OPEN DEFECT (implementation)",
+     "clause": "2"
+    },
+    "S": {
+     "reading": "S",
+     "g": -0.2985113184589423,
+     "eps": 0.2,
+     "pairs": [
+      [
+       "I-dir",
+       "F-ax"
+      ],
+      [
+       "I-dir",
+       "I-mp"
+      ],
+      [
+       "I-dir",
+       "U-def"
+      ]
+     ],
+     "not_counted": [
+      "I-dir",
+      "F-ax",
+      "I-mp",
+      "U-def"
+     ],
+     "c": 0,
+     "c_same": 0.0,
+     "g_minus_c": -0.2985113184589423,
+     "abs_g_minus_c": 0.2985113184589423,
+     "share": -0.0,
+     "remainder": -0.2985113184589423,
+     "istar": 0.0,
+     "istar_term": null,
+     "hidden": [],
+     "conditions": {
+      "1": {
+       "sign(c) = sign(g)": false,
+       "|g - c| <= eps": false,
+       "no hidden non-F term": true,
+       "no cancelling pair": false,
+       "every F term used is tier M": true
+      },
+      "2": {
+       "i* > 0": false,
+       "i* >= |c_same|": true
+      },
+      "3": {
+       "|c_same| > eps": false
+      },
+      "4a": {
+       "every piece measured at tier M": false,
+       "none is F": false,
+       "remainder > eps": true,
+       "no F candidate named": false
+      },
+      "4b": {
+       "a piece is measurable only by a measurement not stored": true
+      }
+     },
+     "holds": {
+      "1 FORMULATION LIMIT": false,
+      "2 OPEN DEFECT (implementation)": false,
+      "3 PARTLY": false,
+      "4a OPEN DEFECT (remainder)": false,
+      "4b NOT DECIDABLE FROM STORED DATA": true
+     },
+     "class": "NOT DECIDABLE FROM STORED DATA",
+     "clause": "4b"
+    }
+   },
+   "D1 = D2 (F-ax missing), I-mp measured": {
+    "terms": {
+     "I-hand": 0.021975587168726385,
+     "I-dir": -1.9257143395560066,
+     "I-mp": 0.571179526239507,
+     "U'": 0.5977139838719059,
+     "U-def": 0.43633392381692504
+    },
+    "kinds": {
+     "I-hand": "I",
+     "I-dir": "I",
+     "I-mp": "I",
+     "U'": "U",
+     "U-def": "U"
+    },
+    "sum_residual": 0.0,
+    "split": false,
+    "f_candidates": [
+     "F-nl and F-ax channel effects (not separated by reading)"
+    ],
+    "D": {
+     "reading": "D",
+     "g": -0.2985113184589423,
+     "eps": 0.2,
+     "pairs": [
+      [
+       "I-dir",
+       "I-mp"
+      ],
+      [
+       "I-dir",
+       "U'"
+      ],
+      [
+       "I-dir",
+       "U-def"
+      ]
+     ],
+     "not_counted": [],
+     "c": 0,
+     "c_same": 0.0,
+     "g_minus_c": -0.2985113184589423,
+     "abs_g_minus_c": 0.2985113184589423,
+     "share": -0.0,
+     "remainder": -0.2985113184589423,
+     "istar": 1.9257143395560066,
+     "istar_term": "I-dir",
+     "hidden": [
+      "I-dir",
+      "I-mp",
+      "U'",
+      "U-def"
+     ],
+     "conditions": {
+      "1": {
+       "sign(c) = sign(g)": false,
+       "|g - c| <= eps": false,
+       "no hidden non-F term": false,
+       "no cancelling pair": false,
+       "every F term used is tier M": true
+      },
+      "2": {
+       "i* > 0": true,
+       "i* >= |c_same|": true
+      },
+      "3": {
+       "|c_same| > eps": false
+      },
+      "4a": {
+       "every piece measured at tier M": false,
+       "none is F": true,
+       "remainder > eps": true,
+       "no F candidate named": false
+      },
+      "4b": {
+       "a piece is measurable only by a measurement not stored": true
+      }
+     },
+     "holds": {
+      "1 FORMULATION LIMIT": false,
+      "2 OPEN DEFECT (implementation)": true,
+      "3 PARTLY": false,
+      "4a OPEN DEFECT (remainder)": false,
+      "4b NOT DECIDABLE FROM STORED DATA": true
+     },
+     "class": "OPEN DEFECT (implementation)",
+     "clause": "2"
+    },
+    "S": {
+     "reading": "S",
+     "g": -0.2985113184589423,
+     "eps": 0.2,
+     "pairs": [
+      [
+       "I-dir",
+       "I-mp"
+      ],
+      [
+       "I-dir",
+       "U'"
+      ],
+      [
+       "I-dir",
+       "U-def"
+      ]
+     ],
+     "not_counted": [
+      "I-dir",
+      "I-mp",
+      "U'",
+      "U-def"
+     ],
+     "c": 0,
+     "c_same": 0.0,
+     "g_minus_c": -0.2985113184589423,
+     "abs_g_minus_c": 0.2985113184589423,
+     "share": -0.0,
+     "remainder": -0.2985113184589423,
+     "istar": 0.0,
+     "istar_term": null,
+     "hidden": [],
+     "conditions": {
+      "1": {
+       "sign(c) = sign(g)": false,
+       "|g - c| <= eps": false,
+       "no hidden non-F term": true,
+       "no cancelling pair": false,
+       "every F term used is tier M": true
+      },
+      "2": {
+       "i* > 0": false,
+       "i* >= |c_same|": true
+      },
+      "3": {
+       "|c_same| > eps": false
+      },
+      "4a": {
+       "every piece measured at tier M": false,
+       "none is F": true,
+       "remainder > eps": true,
+       "no F candidate named": false
+      },
+      "4b": {
+       "a piece is measurable only by a measurement not stored": true
+      }
+     },
+     "holds": {
+      "1 FORMULATION LIMIT": false,
+      "2 OPEN DEFECT (implementation)": false,
+      "3 PARTLY": false,
+      "4a OPEN DEFECT (remainder)": false,
+      "4b NOT DECIDABLE FROM STORED DATA": true
+     },
+     "class": "NOT DECIDABLE FROM STORED DATA",
+     "clause": "4b"
+    }
+   },
+   "W2 (no new term)": {
+    "terms": {
+     "I-read": -0.1173880840898609,
+     "U-lin": 0.37100089180946916,
+     "F-nl": 0.36133158578845537,
+     "U-clo": -0.022671273404850645
+    },
+    "kinds": {
+     "I-read": "I",
+     "U-lin": "U",
+     "F-nl": "F",
+     "U-clo": "U"
+    },
+    "sum_residual": 0.0,
+    "split": true,
+    "f_candidates": [],
+    "D": {
+     "reading": "D",
+     "g": 0.592273120103213,
+     "eps": 0.05715169598303907,
+     "pairs": [
+      [
+       "I-read",
+       "U-lin"
+      ],
+      [
+       "I-read",
+       "F-nl"
+      ]
+     ],
+     "not_counted": [],
+     "c": 0.36133158578845537,
+     "c_same": 0.36133158578845537,
+     "g_minus_c": 0.2309415343147576,
+     "abs_g_minus_c": 0.2309415343147576,
+     "share": 0.6100759489566023,
+     "remainder": 0.2309415343147576,
+     "istar": 0.0,
+     "istar_term": null,
+     "hidden": [
+      "I-read",
+      "U-lin"
+     ],
+     "conditions": {
+      "1": {
+       "sign(c) = sign(g)": true,
+       "|g - c| <= eps": false,
+       "no hidden non-F term": false,
+       "no cancelling pair": false,
+       "every F term used is tier M": true
+      },
+      "2": {
+       "i* > 0": false,
+       "i* >= |c_same|": false
+      },
+      "3": {
+       "|c_same| > eps": true
+      },
+      "4a": {
+       "every piece measured at tier M": true,
+       "none is F": false,
+       "remainder > eps": true,
+       "no F candidate named": true
+      },
+      "4b": {
+       "a piece is measurable only by a measurement not stored": false
+      }
+     },
+     "holds": {
+      "1 FORMULATION LIMIT": false,
+      "2 OPEN DEFECT (implementation)": false,
+      "3 PARTLY": true,
+      "4a OPEN DEFECT (remainder)": false,
+      "4b NOT DECIDABLE FROM STORED DATA": false
+     },
+     "class": "PARTLY",
+     "clause": "3"
+    },
+    "S": {
+     "reading": "S",
+     "g": 0.592273120103213,
+     "eps": 0.05715169598303907,
+     "pairs": [
+      [
+       "I-read",
+       "U-lin"
+      ],
+      [
+       "I-read",
+       "F-nl"
+      ]
+     ],
+     "not_counted": [
+      "I-read",
+      "U-lin",
+      "F-nl"
+     ],
+     "c": 0,
+     "c_same": 0.0,
+     "g_minus_c": 0.592273120103213,
+     "abs_g_minus_c": 0.592273120103213,
+     "share": 0.0,
+     "remainder": 0.592273120103213,
+     "istar": 0.0,
+     "istar_term": null,
+     "hidden": [],
+     "conditions": {
+      "1": {
+       "sign(c) = sign(g)": false,
+       "|g - c| <= eps": false,
+       "no hidden non-F term": true,
+       "no cancelling pair": false,
+       "every F term used is tier M": true
+      },
+      "2": {
+       "i* > 0": false,
+       "i* >= |c_same|": true
+      },
+      "3": {
+       "|c_same| > eps": false
+      },
+      "4a": {
+       "every piece measured at tier M": true,
+       "none is F": false,
+       "remainder > eps": true,
+       "no F candidate named": true
+      },
+      "4b": {
+       "a piece is measurable only by a measurement not stored": false
+      }
+     },
+     "holds": {
+      "1 FORMULATION LIMIT": false,
+      "2 OPEN DEFECT (implementation)": false,
+      "3 PARTLY": false,
+      "4a OPEN DEFECT (remainder)": false,
+      "4b NOT DECIDABLE FROM STORED DATA": false
+     },
+     "class": "no clause fits",
+     "clause": null
+    }
+   },
+   "D3 without the twins (no new term)": {
+    "terms": {
+     "I-hand": -0.007928236948655965,
+     "I-dir": -0.4776353762437786,
+     "F-aero": 0.010413211257874977,
+     "U-def": 2.11094958502939
+    },
+    "kinds": {
+     "I-hand": "I",
+     "I-dir": "I",
+     "F-aero": "F",
+     "U-def": "U"
+    },
+    "sum_residual": 0.0,
+    "split": false,
+    "f_candidates": [
+     "F-nl and F-ax channel effects (not separated by reading)"
+    ],
+    "D": {
+     "reading": "D",
+     "g": 1.6357991830948304,
+     "eps": 0.2,
+     "pairs": [
+      [
+       "I-dir",
+       "U-def"
+      ]
+     ],
+     "not_counted": [],
+     "c": 0.010413211257874977,
+     "c_same": 0.010413211257874977,
+     "g_minus_c": 1.6253859718369554,
+     "abs_g_minus_c": 1.6253859718369554,
+     "share": 0.006365824953020106,
+     "remainder": 1.6253859718369554,
+     "istar": 0.0,
+     "istar_term": null,
+     "hidden": [
+      "I-dir",
+      "U-def"
+     ],
+     "conditions": {
+      "1": {
+       "sign(c) = sign(g)": true,
+       "|g - c| <= eps": false,
+       "no hidden non-F term": false,
+       "no cancelling pair": false,
+       "every F term used is tier M": true
+      },
+      "2": {
+       "i* > 0": false,
+       "i* >= |c_same|": false
+      },
+      "3": {
+       "|c_same| > eps": false
+      },
+      "4a": {
+       "every piece measured at tier M": false,
+       "none is F": false,
+       "remainder > eps": true,
+       "no F candidate named": false
+      },
+      "4b": {
+       "a piece is measurable only by a measurement not stored": true
+      }
+     },
+     "holds": {
+      "1 FORMULATION LIMIT": false,
+      "2 OPEN DEFECT (implementation)": false,
+      "3 PARTLY": false,
+      "4a OPEN DEFECT (remainder)": false,
+      "4b NOT DECIDABLE FROM STORED DATA": true
+     },
+     "class": "NOT DECIDABLE FROM STORED DATA",
+     "clause": "4b"
+    },
+    "S": {
+     "reading": "S",
+     "g": 1.6357991830948304,
+     "eps": 0.2,
+     "pairs": [
+      [
+       "I-dir",
+       "U-def"
+      ]
+     ],
+     "not_counted": [
+      "I-dir",
+      "U-def"
+     ],
+     "c": 0.010413211257874977,
+     "c_same": 0.010413211257874977,
+     "g_minus_c": 1.6253859718369554,
+     "abs_g_minus_c": 1.6253859718369554,
+     "share": 0.006365824953020106,
+     "remainder": 1.6253859718369554,
+     "istar": 0.0,
+     "istar_term": null,
+     "hidden": [],
+     "conditions": {
+      "1": {
+       "sign(c) = sign(g)": true,
+       "|g - c| <= eps": false,
+       "no hidden non-F term": true,
+       "no cancelling pair": false,
+       "every F term used is tier M": true
+      },
+      "2": {
+       "i* > 0": false,
+       "i* >= |c_same|": false
+      },
+      "3": {
+       "|c_same| > eps": false
+      },
+      "4a": {
+       "every piece measured at tier M": false,
+       "none is F": false,
+       "remainder > eps": true,
+       "no F candidate named": false
+      },
+      "4b": {
+       "a piece is measurable only by a measurement not stored": true
+      }
+     },
+     "holds": {
+      "1 FORMULATION LIMIT": false,
+      "2 OPEN DEFECT (implementation)": false,
+      "3 PARTLY": false,
+      "4a OPEN DEFECT (remainder)": false,
+      "4b NOT DECIDABLE FROM STORED DATA": true
+     },
+     "class": "NOT DECIDABLE FROM STORED DATA",
+     "clause": "4b"
+    }
+   }
+  },
+  "n30": {
+   "a": {
+    "D_Vc": {
+     "D1": -3.002575323441359,
+     "D3": -10.564334612869752
+    },
+    "D_none_rerun": {
+     "D1": -3.3934581497531813,
+     "D3": -10.28454686468956
+    },
+    "D_none_stored": {
+     "D1": -3.3934581497531813,
+     "D3": -10.28454686468956
+    },
+    "control_none_rerun_minus_stored_pp": {
+     "D1": 0.0,
+     "D3": 0.0
+    },
+    "gates": {
+     "Vc": {
+      "G-B4'": true,
+      "G-field": true,
+      "lag_net": true,
+      "window": true
+     },
+     "none": {
+      "G-B4'": true,
+      "G-field": true,
+      "lag_net": true,
+      "window": true
+     }
+    },
+    "gates_pass": true,
+    "dD3_Vc": -0.27978774818019225,
+    "U_lin_D3": 1.8525365411026993,
+    "U_rest_stored": 2.0795739370483393,
+    "U_rest_left": 0.22703739594563999,
+    "U_rest_left_side_of_eps": "above",
+    "s4_measured = effect(twist) - effect(Vb) - dD3(Vc)": -0.3396721355764196,
+    "judged": {
+     "U_lin_D3": {
+      "value": 1.8525365411026993,
+      "predicted_range": [
+       1.85,
+       2.19
+      ],
+      "verdict": "HIT",
+      "miss_by": 0.0
+     },
+     "U_rest_left": {
+      "value": 0.22703739594563999,
+      "predicted_range": [
+       -0.11,
+       0.23
+      ],
+      "verdict": "HIT",
+      "miss_by": 0.0
+     },
+     "dD3_Vc_against_the_s4_0_point": {
+      "value": -0.27978774818019225,
+      "predicted": -0.619,
+      "difference": 0.33921225181980774
+     }
+    },
+    "D1_listed_not_classed": {
+     "dD1_Vc": 0.3908828263118225,
+     "U_lin_D1": 0.8384917030623606,
+     "U_rest_D1_stored": 0.8831579819057684,
+     "U_rest_D1_left": 0.04466627884340779
+    }
+   },
+   "D3 with the twins and V-c": {
+    "terms": {
+     "I-hand": -0.007818249962227242,
+     "I-dir": -0.4792752213183533,
+     "F-aero": 0.016122100051353172,
+     "F-nl": 1.8104514431485637,
+     "I-read": -1.572748792922507,
+     "U-inst": -0.17309289656947868,
+     "U-lin": 1.8525365411026993,
+     "U-rest'": 0.22703739594563999
+    },
+    "kinds": {
+     "I-hand": "I",
+     "I-dir": "I",
+     "F-aero": "F",
+     "F-nl": "F",
+     "I-read": "I",
+     "U-inst": "U",
+     "U-lin": "U",
+     "U-rest'": "U"
+    },
+    "sum_residual": 0.0,
+    "split": false,
+    "f_candidates": [],
+    "D": {
+     "reading": "D",
+     "g": 1.6732123194756898,
+     "eps": 0.2,
+     "pairs": [
+      [
+       "I-dir",
+       "F-nl"
+      ],
+      [
+       "I-dir",
+       "U-lin"
+      ],
+      [
+       "I-dir",
+       "U-rest'"
+      ],
+      [
+       "F-nl",
+       "I-read"
+      ],
+      [
+       "I-read",
+       "U-lin"
+      ],
+      [
+       "I-read",
+       "U-rest'"
+      ]
+     ],
+     "not_counted": [],
+     "c": 1.8265735431999168,
+     "c_same": 1.8265735431999168,
+     "g_minus_c": -0.153361223724227,
+     "abs_g_minus_c": 0.153361223724227,
+     "share": 1.0916567622286475,
+     "remainder": -0.153361223724227,
+     "istar": 0.0,
+     "istar_term": null,
+     "hidden": [
+      "I-dir",
+      "I-read",
+      "U-lin",
+      "U-rest'"
+     ],
+     "conditions": {
+      "1": {
+       "sign(c) = sign(g)": true,
+       "|g - c| <= eps": true,
+       "no hidden non-F term": false,
+       "no cancelling pair": false,
+       "every F term used is tier M": true
+      },
+      "2": {
+       "i* > 0": false,
+       "i* >= |c_same|": false
+      },
+      "3": {
+       "|c_same| > eps": true
+      },
+      "4a": {
+       "every piece measured at tier M": false,
+       "none is F": false,
+       "remainder > eps": false,
+       "no F candidate named": true
+      },
+      "4b": {
+       "a piece is measurable only by a measurement not stored": true
+      }
+     },
+     "holds": {
+      "1 FORMULATION LIMIT": false,
+      "2 OPEN DEFECT (implementation)": false,
+      "3 PARTLY": true,
+      "4a OPEN DEFECT (remainder)": false,
+      "4b NOT DECIDABLE FROM STORED DATA": true
+     },
+     "class": "PARTLY",
+     "clause": "3"
+    },
+    "S": {
+     "reading": "S",
+     "g": 1.6732123194756898,
+     "eps": 0.2,
+     "pairs": [
+      [
+       "I-dir",
+       "F-nl"
+      ],
+      [
+       "I-dir",
+       "U-lin"
+      ],
+      [
+       "I-dir",
+       "U-rest'"
+      ],
+      [
+       "F-nl",
+       "I-read"
+      ],
+      [
+       "I-read",
+       "U-lin"
+      ],
+      [
+       "I-read",
+       "U-rest'"
+      ]
+     ],
+     "not_counted": [
+      "I-dir",
+      "F-nl",
+      "I-read",
+      "U-lin",
+      "U-rest'"
+     ],
+     "c": 0.016122100051353172,
+     "c_same": 0.016122100051353172,
+     "g_minus_c": 1.6570902194243367,
+     "abs_g_minus_c": 1.6570902194243367,
+     "share": 0.009635417970389509,
+     "remainder": 1.6570902194243367,
+     "istar": 0.0,
+     "istar_term": null,
+     "hidden": [],
+     "conditions": {
+      "1": {
+       "sign(c) = sign(g)": true,
+       "|g - c| <= eps": false,
+       "no hidden non-F term": true,
+       "no cancelling pair": false,
+       "every F term used is tier M": true
+      },
+      "2": {
+       "i* > 0": false,
+       "i* >= |c_same|": false
+      },
+      "3": {
+       "|c_same| > eps": false
+      },
+      "4a": {
+       "every piece measured at tier M": false,
+       "none is F": false,
+       "remainder > eps": true,
+       "no F candidate named": true
+      },
+      "4b": {
+       "a piece is measurable only by a measurement not stored": true
+      }
+     },
+     "holds": {
+      "1 FORMULATION LIMIT": false,
+      "2 OPEN DEFECT (implementation)": false,
+      "3 PARTLY": false,
+      "4a OPEN DEFECT (remainder)": false,
+      "4b NOT DECIDABLE FROM STORED DATA": true
+     },
+     "class": "NOT DECIDABLE FROM STORED DATA",
+     "clause": "4b"
+    }
+   },
+   "b": {
+    "D": {
+     "dead": {
+      "D1": -4.144868170183247,
+      "D3": -10.74769998595655
+     },
+     "follow": {
+      "D1": -2.2181420092278414,
+      "D3": -10.268424764638183
+     },
+     "axis": {
+      "D1": -4.138016089722796,
+      "D3": -10.74769998595655
+     },
+     "full": {
+      "D1": -2.7892270475047054,
+      "D3": -10.268424764638183
+     }
+    },
+    "steps": {
+     "direction_D1": 1.9267261609554054,
+     "direction_D3": 0.47927522131836575,
+     "axis_D1": -0.571085038276864,
+     "axis_D3": 0.0,
+     "axis_alone_D1": 0.006852080460451049
+    },
+    "rigid_torque_axis_pct": 0.17072435308165268,
+    "I_mp": 0.571085038276864,
+    "U_stored": 0.7655333358503826,
+    "U_left": 0.19444829757351867,
+    "U_left_side_of_eps": "within",
+    "control_dead_follow_minus_stored_replay_pp": {
+     "dead": {
+      "D1": 1.4477308241112041e-13,
+      "D3": 1.0658141036401503e-14
+     },
+     "follow": {
+      "D1": 9.992007221626409e-14,
+      "D3": 2.3092638912203256e-14
+     }
+    },
+    "T107_gates_not_gates_of_this_addendum": {
+     "G-off-T103": {
+      "pass": false,
+      "value": 0.11721775246056687,
+      "reference": null
+     },
+     "G-dir": {
+      "pass": true,
+      "value": 1.9267261609554054,
+      "reference": 1.8809
+     },
+     "G-dir-D3": {
+      "pass": true,
+      "value": 0.47927522131836575,
+      "reference": 0.4799
+     },
+     "G-axis": {
+      "pass": true,
+      "value": -0.571085038276864,
+      "reference": -0.5625
+     },
+     "G-thrust": {
+      "pass": true,
+      "value": 0.0,
+      "reference": 0.0
+     },
+     "G-rigid-moment": {
+      "pass": true,
+      "value": 0.17072435308165268,
+      "reference": 0.1713
+     }
+    },
+    "judged": {
+     "I_mp": {
+      "value": 0.571085038276864,
+      "predicted": 0.56,
+      "difference": 0.011085038276863912,
+      "resolution": 0.2,
+      "verdict": "HIT"
+     },
+     "U_left": {
+      "value": 0.19444829757351867,
+      "predicted": 0.205,
+      "difference": -0.010551702426481319,
+      "resolution": 0.2,
+      "verdict": "HIT"
+     },
+     "axis_step_D3": {
+      "value": 0.0,
+      "predicted": 0.0,
+      "difference": 0.0
+     }
+    }
+   },
+   "D1 = D2 (F-ax as recorded), I-mp measured": {
+    "terms": {
+     "I-hand": 0.022366738644145734,
+     "I-dir": -1.9267261609554502,
+     "F-ax": 0.4097828046748573,
+     "I-mp": 0.571085038276864,
+     "U'": 0.19444829757351867,
+     "U-def": 0.44860262457030675
+    },
+    "kinds": {
+     "I-hand": "I",
+     "I-dir": "I",
+     "F-ax": "F",
+     "I-mp": "I",
+     "U'": "U",
+     "U-def": "U"
+    },
+    "sum_residual": 0.0,
+    "split": false,
+    "f_candidates": [
+     "F-nl and F-ax channel effects (not separated by reading)"
+    ],
+    "D": {
+     "reading": "D",
+     "g": -0.28044065721575784,
+     "eps": 0.2,
+     "pairs": [
+      [
+       "I-dir",
+       "F-ax"
+      ],
+      [
+       "I-dir",
+       "I-mp"
+      ],
+      [
+       "I-dir",
+       "U-def"
+      ]
+     ],
+     "not_counted": [],
+     "c": 0.4097828046748573,
+     "c_same": 0.0,
+     "g_minus_c": -0.6902234618906151,
+     "abs_g_minus_c": 0.6902234618906151,
+     "share": -0.0,
+     "remainder": -0.28044065721575784,
+     "istar": 1.9267261609554502,
+     "istar_term": "I-dir",
+     "hidden": [
+      "I-dir",
+      "I-mp",
+      "U-def"
+     ],
+     "conditions": {
+      "1": {
+       "sign(c) = sign(g)": false,
+       "|g - c| <= eps": false,
+       "no hidden non-F term": false,
+       "no cancelling pair": false,
+       "every F term used is tier M": true
+      },
+      "2": {
+       "i* > 0": true,
+       "i* >= |c_same|": true
+      },
+      "3": {
+       "|c_same| > eps": false
+      },
+      "4a": {
+       "every piece measured at tier M": false,
+       "none is F": false,
+       "remainder > eps": true,
+       "no F candidate named": false
+      },
+      "4b": {
+       "a piece is measurable only by a measurement not stored": true
+      }
+     },
+     "holds": {
+      "1 FORMULATION LIMIT": false,
+      "2 OPEN DEFECT (implementation)": true,
+      "3 PARTLY": false,
+      "4a OPEN DEFECT (remainder)": false,
+      "4b NOT DECIDABLE FROM STORED DATA": true
+     },
+     "class": "OPEN DEFECT (implementation)",
+     "clause": "2"
+    },
+    "S": {
+     "reading": "S",
+     "g": -0.28044065721575784,
+     "eps": 0.2,
+     "pairs": [
+      [
+       "I-dir",
+       "F-ax"
+      ],
+      [
+       "I-dir",
+       "I-mp"
+      ],
+      [
+       "I-dir",
+       "U-def"
+      ]
+     ],
+     "not_counted": [
+      "I-dir",
+      "F-ax",
+      "I-mp",
+      "U-def"
+     ],
+     "c": 0,
+     "c_same": 0.0,
+     "g_minus_c": -0.28044065721575784,
+     "abs_g_minus_c": 0.28044065721575784,
+     "share": -0.0,
+     "remainder": -0.28044065721575784,
+     "istar": 0.0,
+     "istar_term": null,
+     "hidden": [],
+     "conditions": {
+      "1": {
+       "sign(c) = sign(g)": false,
+       "|g - c| <= eps": false,
+       "no hidden non-F term": true,
+       "no cancelling pair": false,
+       "every F term used is tier M": true
+      },
+      "2": {
+       "i* > 0": false,
+       "i* >= |c_same|": true
+      },
+      "3": {
+       "|c_same| > eps": false
+      },
+      "4a": {
+       "every piece measured at tier M": false,
+       "none is F": false,
+       "remainder > eps": true,
+       "no F candidate named": false
+      },
+      "4b": {
+       "a piece is measurable only by a measurement not stored": true
+      }
+     },
+     "holds": {
+      "1 FORMULATION LIMIT": false,
+      "2 OPEN DEFECT (implementation)": false,
+      "3 PARTLY": false,
+      "4a OPEN DEFECT (remainder)": false,
+      "4b NOT DECIDABLE FROM STORED DATA": true
+     },
+     "class": "NOT DECIDABLE FROM STORED DATA",
+     "clause": "4b"
+    }
+   },
+   "D1 = D2 (F-ax missing), I-mp measured": {
+    "terms": {
+     "I-hand": 0.022366738644145734,
+     "I-dir": -1.9267261609554502,
+     "I-mp": 0.571085038276864,
+     "U'": 0.604231102248376,
+     "U-def": 0.44860262457030675
+    },
+    "kinds": {
+     "I-hand": "I",
+     "I-dir": "I",
+     "I-mp": "I",
+     "U'": "U",
+     "U-def": "U"
+    },
+    "sum_residual": 0.0,
+    "split": false,
+    "f_candidates": [
+     "F-nl and F-ax channel effects (not separated by reading)"
+    ],
+    "D": {
+     "reading": "D",
+     "g": -0.28044065721575784,
+     "eps": 0.2,
+     "pairs": [
+      [
+       "I-dir",
+       "I-mp"
+      ],
+      [
+       "I-dir",
+       "U'"
+      ],
+      [
+       "I-dir",
+       "U-def"
+      ]
+     ],
+     "not_counted": [],
+     "c": 0,
+     "c_same": 0.0,
+     "g_minus_c": -0.28044065721575784,
+     "abs_g_minus_c": 0.28044065721575784,
+     "share": -0.0,
+     "remainder": -0.28044065721575784,
+     "istar": 1.9267261609554502,
+     "istar_term": "I-dir",
+     "hidden": [
+      "I-dir",
+      "I-mp",
+      "U'",
+      "U-def"
+     ],
+     "conditions": {
+      "1": {
+       "sign(c) = sign(g)": false,
+       "|g - c| <= eps": false,
+       "no hidden non-F term": false,
+       "no cancelling pair": false,
+       "every F term used is tier M": true
+      },
+      "2": {
+       "i* > 0": true,
+       "i* >= |c_same|": true
+      },
+      "3": {
+       "|c_same| > eps": false
+      },
+      "4a": {
+       "every piece measured at tier M": false,
+       "none is F": true,
+       "remainder > eps": true,
+       "no F candidate named": false
+      },
+      "4b": {
+       "a piece is measurable only by a measurement not stored": true
+      }
+     },
+     "holds": {
+      "1 FORMULATION LIMIT": false,
+      "2 OPEN DEFECT (implementation)": true,
+      "3 PARTLY": false,
+      "4a OPEN DEFECT (remainder)": false,
+      "4b NOT DECIDABLE FROM STORED DATA": true
+     },
+     "class": "OPEN DEFECT (implementation)",
+     "clause": "2"
+    },
+    "S": {
+     "reading": "S",
+     "g": -0.28044065721575784,
+     "eps": 0.2,
+     "pairs": [
+      [
+       "I-dir",
+       "I-mp"
+      ],
+      [
+       "I-dir",
+       "U'"
+      ],
+      [
+       "I-dir",
+       "U-def"
+      ]
+     ],
+     "not_counted": [
+      "I-dir",
+      "I-mp",
+      "U'",
+      "U-def"
+     ],
+     "c": 0,
+     "c_same": 0.0,
+     "g_minus_c": -0.28044065721575784,
+     "abs_g_minus_c": 0.28044065721575784,
+     "share": -0.0,
+     "remainder": -0.28044065721575784,
+     "istar": 0.0,
+     "istar_term": null,
+     "hidden": [],
+     "conditions": {
+      "1": {
+       "sign(c) = sign(g)": false,
+       "|g - c| <= eps": false,
+       "no hidden non-F term": true,
+       "no cancelling pair": false,
+       "every F term used is tier M": true
+      },
+      "2": {
+       "i* > 0": false,
+       "i* >= |c_same|": true
+      },
+      "3": {
+       "|c_same| > eps": false
+      },
+      "4a": {
+       "every piece measured at tier M": false,
+       "none is F": true,
+       "remainder > eps": true,
+       "no F candidate named": false
+      },
+      "4b": {
+       "a piece is measurable only by a measurement not stored": true
+      }
+     },
+     "holds": {
+      "1 FORMULATION LIMIT": false,
+      "2 OPEN DEFECT (implementation)": false,
+      "3 PARTLY": false,
+      "4a OPEN DEFECT (remainder)": false,
+      "4b NOT DECIDABLE FROM STORED DATA": true
+     },
+     "class": "NOT DECIDABLE FROM STORED DATA",
+     "clause": "4b"
+    }
+   },
+   "W2 (no new term)": {
+    "terms": {
+     "I-read": -0.08942425951203692,
+     "U-lin": 0.39649088689397227,
+     "F-nl": 0.35329348865704313,
+     "U-clo": -0.04833281686003277
+    },
+    "kinds": {
+     "I-read": "I",
+     "U-lin": "U",
+     "F-nl": "F",
+     "U-clo": "U"
+    },
+    "sum_residual": 0.0,
+    "split": true,
+    "f_candidates": [],
+    "D": {
+     "reading": "D",
+     "g": 0.6120272991789457,
+     "eps": 0.05715169598303907,
+     "pairs": [
+      [
+       "I-read",
+       "U-lin"
+      ],
+      [
+       "I-read",
+       "F-nl"
+      ]
+     ],
+     "not_counted": [],
+     "c": 0.35329348865704313,
+     "c_same": 0.35329348865704313,
+     "g_minus_c": 0.2587338105219026,
+     "abs_g_minus_c": 0.2587338105219026,
+     "share": 0.5772511930938338,
+     "remainder": 0.2587338105219026,
+     "istar": 0.0,
+     "istar_term": null,
+     "hidden": [
+      "I-read",
+      "U-lin"
+     ],
+     "conditions": {
+      "1": {
+       "sign(c) = sign(g)": true,
+       "|g - c| <= eps": false,
+       "no hidden non-F term": false,
+       "no cancelling pair": false,
+       "every F term used is tier M": true
+      },
+      "2": {
+       "i* > 0": false,
+       "i* >= |c_same|": false
+      },
+      "3": {
+       "|c_same| > eps": true
+      },
+      "4a": {
+       "every piece measured at tier M": true,
+       "none is F": false,
+       "remainder > eps": true,
+       "no F candidate named": true
+      },
+      "4b": {
+       "a piece is measurable only by a measurement not stored": false
+      }
+     },
+     "holds": {
+      "1 FORMULATION LIMIT": false,
+      "2 OPEN DEFECT (implementation)": false,
+      "3 PARTLY": true,
+      "4a OPEN DEFECT (remainder)": false,
+      "4b NOT DECIDABLE FROM STORED DATA": false
+     },
+     "class": "PARTLY",
+     "clause": "3"
+    },
+    "S": {
+     "reading": "S",
+     "g": 0.6120272991789457,
+     "eps": 0.05715169598303907,
+     "pairs": [
+      [
+       "I-read",
+       "U-lin"
+      ],
+      [
+       "I-read",
+       "F-nl"
+      ]
+     ],
+     "not_counted": [
+      "I-read",
+      "U-lin",
+      "F-nl"
+     ],
+     "c": 0,
+     "c_same": 0.0,
+     "g_minus_c": 0.6120272991789457,
+     "abs_g_minus_c": 0.6120272991789457,
+     "share": 0.0,
+     "remainder": 0.6120272991789457,
+     "istar": 0.0,
+     "istar_term": null,
+     "hidden": [],
+     "conditions": {
+      "1": {
+       "sign(c) = sign(g)": false,
+       "|g - c| <= eps": false,
+       "no hidden non-F term": true,
+       "no cancelling pair": false,
+       "every F term used is tier M": true
+      },
+      "2": {
+       "i* > 0": false,
+       "i* >= |c_same|": true
+      },
+      "3": {
+       "|c_same| > eps": false
+      },
+      "4a": {
+       "every piece measured at tier M": true,
+       "none is F": false,
+       "remainder > eps": true,
+       "no F candidate named": true
+      },
+      "4b": {
+       "a piece is measurable only by a measurement not stored": false
+      }
+     },
+     "holds": {
+      "1 FORMULATION LIMIT": false,
+      "2 OPEN DEFECT (implementation)": false,
+      "3 PARTLY": false,
+      "4a OPEN DEFECT (remainder)": false,
+      "4b NOT DECIDABLE FROM STORED DATA": false
+     },
+     "class": "no clause fits",
+     "clause": null
+    }
+   },
+   "D3 without the twins (no new term)": {
+    "terms": {
+     "I-hand": -0.007818249962227242,
+     "I-dir": -0.4792752213183533,
+     "F-aero": 0.016122100051353172,
+     "U-def": 2.144183690704917
+    },
+    "kinds": {
+     "I-hand": "I",
+     "I-dir": "I",
+     "F-aero": "F",
+     "U-def": "U"
+    },
+    "sum_residual": 0.0,
+    "split": false,
+    "f_candidates": [
+     "F-nl and F-ax channel effects (not separated by reading)"
+    ],
+    "D": {
+     "reading": "D",
+     "g": 1.6732123194756898,
+     "eps": 0.2,
+     "pairs": [
+      [
+       "I-dir",
+       "U-def"
+      ]
+     ],
+     "not_counted": [],
+     "c": 0.016122100051353172,
+     "c_same": 0.016122100051353172,
+     "g_minus_c": 1.6570902194243367,
+     "abs_g_minus_c": 1.6570902194243367,
+     "share": 0.009635417970389509,
+     "remainder": 1.6570902194243367,
+     "istar": 0.0,
+     "istar_term": null,
+     "hidden": [
+      "I-dir",
+      "U-def"
+     ],
+     "conditions": {
+      "1": {
+       "sign(c) = sign(g)": true,
+       "|g - c| <= eps": false,
+       "no hidden non-F term": false,
+       "no cancelling pair": false,
+       "every F term used is tier M": true
+      },
+      "2": {
+       "i* > 0": false,
+       "i* >= |c_same|": false
+      },
+      "3": {
+       "|c_same| > eps": false
+      },
+      "4a": {
+       "every piece measured at tier M": false,
+       "none is F": false,
+       "remainder > eps": true,
+       "no F candidate named": false
+      },
+      "4b": {
+       "a piece is measurable only by a measurement not stored": true
+      }
+     },
+     "holds": {
+      "1 FORMULATION LIMIT": false,
+      "2 OPEN DEFECT (implementation)": false,
+      "3 PARTLY": false,
+      "4a OPEN DEFECT (remainder)": false,
+      "4b NOT DECIDABLE FROM STORED DATA": true
+     },
+     "class": "NOT DECIDABLE FROM STORED DATA",
+     "clause": "4b"
+    },
+    "S": {
+     "reading": "S",
+     "g": 1.6732123194756898,
+     "eps": 0.2,
+     "pairs": [
+      [
+       "I-dir",
+       "U-def"
+      ]
+     ],
+     "not_counted": [
+      "I-dir",
+      "U-def"
+     ],
+     "c": 0.016122100051353172,
+     "c_same": 0.016122100051353172,
+     "g_minus_c": 1.6570902194243367,
+     "abs_g_minus_c": 1.6570902194243367,
+     "share": 0.009635417970389509,
+     "remainder": 1.6570902194243367,
+     "istar": 0.0,
+     "istar_term": null,
+     "hidden": [],
+     "conditions": {
+      "1": {
+       "sign(c) = sign(g)": true,
+       "|g - c| <= eps": false,
+       "no hidden non-F term": true,
+       "no cancelling pair": false,
+       "every F term used is tier M": true
+      },
+      "2": {
+       "i* > 0": false,
+       "i* >= |c_same|": false
+      },
+      "3": {
+       "|c_same| > eps": false
+      },
+      "4a": {
+       "every piece measured at tier M": false,
+       "none is F": false,
+       "remainder > eps": true,
+       "no F candidate named": false
+      },
+      "4b": {
+       "a piece is measurable only by a measurement not stored": true
+      }
+     },
+     "holds": {
+      "1 FORMULATION LIMIT": false,
+      "2 OPEN DEFECT (implementation)": false,
+      "3 PARTLY": false,
+      "4a OPEN DEFECT (remainder)": false,
+      "4b NOT DECIDABLE FROM STORED DATA": true
+     },
+     "class": "NOT DECIDABLE FROM STORED DATA",
+     "clause": "4b"
+    }
+   }
+  }
+ }
+}

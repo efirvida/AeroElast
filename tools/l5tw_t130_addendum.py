@@ -7,6 +7,11 @@ No band, class, rule or tolerance is defined here: every threshold is RULE 2's e
     predict    the arithmetic of the two named missing measurements (RULE 5 clause 4b) from stored numbers                                  -> addendum1/predictions.json
     residual   the style-2 twist residual of the ``twist`` / ``all`` twins: size per station, what it can move (tier D estimate)             -> addendum1/residual.json, residual.md
     compare    the re-run of the committed ``cmd_shell`` (N30) against the stored ``field.json`` / ``replay.json``                          -> addendum1/rerun_compare.json
+  addendum 2 (the two measurements named above, run):
+    vc-decks --tag (login)  V-c = our field with the twist replaced by the BeamDyn LINEAR twist, and `none` again as the control      -> $SCRATCH/l5_twoway/t130_add2/<tag>/, addendum2/<tag>/decks_vc.json
+    vc-of --tag CASE (job), vc-analyze --tag (login)                                                                                  -> addendum2/<tag>/twins_vc.json
+    replay4 --tag (job)     the four-state static replay of T107 (dead, direction, moment axis, both) on the T126 mean field          -> addendum2/<tag>/replay4.json
+    add2 (login)            each result against the prediction of the hashed addendum 1; RULE 5 with the measured terms              -> addendum2/result2.json, readings2.md
 
 Every number is: mesh N20 or N30 of the corrected mesher (f7f18809), estimator ``flat_cut`` (run), D rows in the NODAL definition unless "AeroDyn's channels" is written, reference OpenFAST style 0R.
 Reading D = RULE 5 with every tier-M term (the driver as written); Reading S = RULE 3 literally: a tier-M member of a cancelling pair is counted neither in c nor in i* (as L213 / L216 carry them).
@@ -325,14 +330,280 @@ def cmd_compare(a) -> int:
     return 0
 
 
+# =========================================================================================================================
+# ADDENDUM 2: the two measurements addendum 1 named under RULE 5 clause 4b, run and set against their written predictions
+# =========================================================================================================================
+ADD2 = T.OUT / "addendum2"
+RUN2 = T.SCRATCH / "l5_twoway/t130_add2"  # the OpenFAST runs of addendum 2; nothing under $SCRATCH/l5_twoway/t130/ is written
+VC_CASES = ("Vc", "none")  # V-c, and `none` rebuilt and re-run in the new directory as the control of the instrument
+PRESET = ADD / "ADDENDUM.md"
+#: the predictions of addendum 1 section 2, copied by hand from the hashed ADDENDUM.md (pp; (a) AeroDyn's channels, (b) nodal).  Ranges are the written ranges; points are the written points.
+PRED_A = {"n20": {"dD3_Vc_s4_0": -0.538, "U_lin": (2.05, 2.39), "rest": (-0.11, 0.23)}, "n30": {"dD3_Vc_s4_0": -0.619, "U_lin": (1.85, 2.19), "rest": (-0.11, 0.23)}}
+PRED_B = {"n20": {"I_mp": 0.56, "U_left": 0.199, "axis_D3": 0.0}, "n30": {"I_mp": 0.56, "U_left": 0.205, "axis_D3": 0.0}}
+
+
+def _p2(tag: str) -> dict:
+    o = ADD2 / tag
+    return {"out": o, "decks": o / "decks_vc.json", "fields": o / "fields_vc.json", "twins": o / "twins_vc.json", "replay4": o / "replay4.json", "rundir": RUN2 / tag}
+
+
+# ---- pure ---------------------------------------------------------------------------------------------------------------
+def bdlin_twist(bd_doc: dict, z_ad, sense: float, shape_at) -> np.ndarray:
+    """V-c twist on the AeroDyn nodes: ``sense`` x the TOTAL ``rdzr`` profile (deg, mesh sense) of the case ``t64_all_lin`` of ``bd_R.json`` (BeamDyn standalone, linear, the 0R blade, the mean nodal loads of the
+    T126 field of that mesh; the profile whose station values are the BDlin of the W rows), mapped from the BeamDyn nodes by ``shape_at`` exactly as ``l5tw_t93_swap.nl_increment`` maps V-b's increment; root 0."""
+    z_ad = np.asarray(z_ad, float)
+    tw = sense * np.asarray(shape_at(np.asarray(bd_doc["z"], float), np.asarray(bd_doc["cases"]["t64_all_lin"]["profile"]["rdzr"], float), z_ad), float)
+    tw[np.isclose(z_ad, 0.0)] = 0.0
+    return tw
+
+
+def judge_range(value: float, lo: float, hi: float) -> dict:
+    """Against a written RANGE: HIT iff inside; a MISS carries its distance to the nearest end.  No tolerance."""
+    lo, hi = min(lo, hi), max(lo, hi)
+    miss = 0.0 if lo <= value <= hi else (value - hi if value > hi else value - lo)
+    return {"value": value, "predicted_range": [lo, hi], "verdict": "HIT" if miss == 0.0 else "MISS", "miss_by": miss}
+
+
+def judge_point(value: float, predicted: float, resolution: float) -> dict:
+    """Against a written POINT (no band was written with it): the difference is the result; the verdict uses the row's existing resolution (RULE 2) and nothing else."""
+    diff = value - predicted
+    return {"value": value, "predicted": predicted, "difference": diff, "resolution": resolution, "verdict": "HIT" if abs(diff) <= resolution else "MISS"}
+
+
+def side(value: float, eps: float) -> str:
+    return "within" if abs(value) <= eps else "above"
+
+
+def d3_terms_measured(stored_terms: list, u_lin: float) -> list:
+    """The D3 term list of ``result.json`` (twin split) with U-rest divided by the V-c twin: U-lin = D3(V-a) - D3(V-c) (kind U by name, RULE 3; tier M) and U-rest' = U-rest - U-lin.  The sum is unchanged."""
+    out = []
+    for t in stored_terms:
+        if short(t["name"]) == "U-rest":
+            out.append({"name": "U-lin: box_skin read - BeamDyn linear twist, in AeroDyn's frame (V-a - V-c)", "kind": "U", "tier": "M", "value": u_lin})
+            out.append({"name": "U-rest': what V-a, V-b and V-c leave of the deformation term", "kind": "U", "tier": "M", "value": t["value"] - u_lin})
+        else:
+            out.append(dict(t))
+    return out
+
+
+def d1_terms_measured(stored_terms: list, i_mp: float) -> list:
+    """The D1 = D2 term list of ``result.json`` with the follower completed by the moment axis: I-mp = D1(follower direction) - D1(direction + axis) (kind I by name, RULE 3; tier M), and the unattributed
+    follower remainder U' = U - I-mp (now: complete follower - AeroDyn, minus F-ax when F-ax is carried).  The sum is unchanged."""
+    out = []
+    for t in stored_terms:
+        if short(t["name"]) == "U":
+            out.append({"name": "I-mp: ours follower (direction) - ours follower (direction + moment axis), same field", "kind": "I", "tier": "M", "value": i_mp})
+            out.append({"name": "U': " + t["name"].split(":", 1)[1].strip() + ", minus I-mp", "kind": "U", "tier": "M", "value": t["value"] - i_mp})
+        else:
+            out.append(dict(t))
+    return out
+
+
+# ---- (a) V-c: decks (login), runs (job), analysis (login) ---------------------------------------------------------------
+def cmd_vc_decks(a) -> int:
+    import hashlib
+
+    import l5tw_t93_swap as SW
+
+    p, q = T._p(a.tag), _p2(a.tag)
+    fj, bd, stored = T._j(p["field"]), T._j(p["bd"]), T._j(p["fields"])
+    sense = float(fj["config"]["sense_mesh_to_bem"])
+    base = SW.base_field(p["field"])
+    worst = max(float(np.abs(np.asarray(base[k], float) - np.asarray(stored["none"][k], float)).max()) for k in ("z",) + SW.CHANNELS)
+    if worst > 1e-12:
+        raise SystemExit(f"the base field rebuilt from field.json differs from the stored `none` field by {worst:.3e}")
+    tw = bdlin_twist(bd, base["z"], sense, SW.S.shape_at)
+    vc = SW._copy(base)
+    vc["tw_ad"] = tw
+    fields = {"none": SW._copy(base), "Vc": vc}
+    # V-b's stored twist must equal ours + sense x (BDnl - BDlin): then V-c + that increment is BeamDyn nonlinear's twist in the same convention
+    inc = SW.nl_increment(bd, base["z"], sense, axial=False)
+    chk_vb = float(np.abs(np.asarray(stored["Vb"]["tw_ad"], float) - (np.asarray(base["tw_ad"], float) + inc["tw_ad"])).max())
+    r_st = {str(s): s * R_ROTOR - (R_ROTOR - float(base["z"][-1])) for s in STATIONS}
+    st = {s: {"Vc_twist_mesh_sense_on_AD_nodes": float(np.interp(z, base["z"], tw) / sense), "BDlin_station_of_bd_R": bd["cases"]["t64_all_lin"]["stations"][s]["rdzr"]} for s, z in r_st.items()}
+    rep = {"definition": bdlin_twist.__doc__, "bd_R": str(p["bd"].relative_to(T.REPO)), "bd_R_sha256": hashlib.sha256(p["bd"].read_bytes()).hexdigest(), "bd_case": "t64_all_lin (scale %s)" % bd["cases"]["t64_all_lin"]["scale"],
+           "loads": bd["t130"]["field_labelled_t64"], "blade": bd["t130"]["blade"], "blade_sha256": bd["t130"]["blade_sha256"], "sense_mesh_to_bem": sense, "base_vs_stored_none_max_abs": worst,
+           "stored_Vb_twist_minus_(ours + sense x (BDnl - BDlin))_max_abs_deg": chk_vb, "stations": st, "decks": {}}
+    for name in VC_CASES:
+        info = SW.build_deck(q["rundir"] / name, fields[name])
+        sha = SW._sha(q["rundir"] / name / "IEA-15-240-RWT_AeroDyn15_blade.dat")
+        rep["decks"][name] = {"tip": info, "blade_sha256": sha, "field_tip": {k: float(fields[name][k][-1]) for k in SW.CHANNELS}}
+        print(a.tag, name, rep["decks"][name]["field_tip"], sha[:16])
+    stored_none = T._j(p["decks"])["none"]["blade_sha256"]
+    rep["none_deck_equals_stored_none_deck"] = bool(rep["decks"]["none"]["blade_sha256"] == stored_none)
+    same_files = {fn: bool((q["rundir"] / "none" / fn).read_bytes() == (p["rundir"] / "none" / fn).read_bytes()) for fn in ("IEA-15-240-RWT_AeroDyn15_blade.dat", "BeamDyn.dat", "ElastoDyn.dat", "AeroDyn15.dat", "run.fst", "IEA-15-240-RWT_BeamDyn_blade.dat")}
+    rep["none_deck_files_byte_equal_to_stored"] = same_files
+    other = {fn: bool((q["rundir"] / "Vc" / fn).read_bytes() == (q["rundir"] / "none" / fn).read_bytes()) for fn in same_files}
+    rep["Vc_deck_files_byte_equal_to_none"] = other
+    T._w(q["decks"], rep)
+    T._w(q["fields"], {k: {c: np.asarray(fields[k][c]).tolist() for c in ("z",) + SW.CHANNELS} for k in VC_CASES})
+    print(json.dumps({k: rep[k] for k in ("base_vs_stored_none_max_abs", "stored_Vb_twist_minus_(ours + sense x (BDnl - BDlin))_max_abs_deg", "stations", "none_deck_equals_stored_none_deck", "none_deck_files_byte_equal_to_stored",
+                                          "Vc_deck_files_byte_equal_to_none")}, indent=1))
+    return 0
+
+
+def cmd_vc_of(a) -> int:
+    import subprocess
+
+    import l5tw_t80_reverse_swap as K80
+
+    T31 = K80._t31()
+    d = _p2(a.tag)["rundir"] / a.case
+    if not (d / "run.fst").exists():
+        print(a.tag, a.case, "no deck")
+        return 2
+    subprocess.run(["bash", "-c", f"ulimit -t 3600; nice {T31.OPENFAST} run.fst > run.log 2>&1"], cwd=d, check=False)  # as l5tw_t130_terms.cmd_of
+    tail = (d / "run.log").read_text().strip().splitlines()[-3:] if (d / "run.log").exists() else ["no log"]
+    print(a.tag, a.case, " | ".join(t.strip() for t in tail), flush=True)
+    return 0 if any("terminated normally" in t for t in tail) else 3
+
+
+def cmd_vc_analyze(a) -> int:
+    import l5tw_t80_reverse_swap as K80
+    import l5tw_t93_swap as SW
+
+    q = _p2(a.tag)
+    rigid = K80.case_data("rigid", SW.T80_RIGID.parent)
+    fields = T._j(q["fields"])
+    doc = {"tag": a.tag, "runs": {}, "rigid": {"channel": rigid["channel"], "source": str(SW.T80_RIGID)}}
+    for name in VC_CASES:
+        if not (q["rundir"] / name / "run.out").exists():
+            doc["runs"][name] = {"missing": True}
+            continue
+        flex = K80.case_data(name, q["rundir"])
+        rb = K80.build_rebuild(flex, rigid)
+        imp = K80.field_imposed_check(flex["orientation_deg"]["Theta"], rigid["orientation_deg"]["Theta"], np.asarray(fields[name]["tw_ad"], float))
+        lag = SW.lag_gate(flex)
+        gates = {"G-B4'": rb["gate_rebuild"]["pass"], "G-field": bool(imp["max_abs_deg"] <= 0.005), "lag_net": lag["pass"], "window": bool(flex["n_window"] >= 700)}  # the four gates of l5tw_t130_terms.cmd_analyze, unchanged
+        doc["runs"][name] = {"D": rb["D_channel"], "gate_rebuild": rb["gate_rebuild"], "field_imposed": imp, "lag": lag, "gates": gates, "gates_pass": bool(all(gates.values())), "n_window": flex["n_window"], "t_end": flex["t_end"]}
+    doc["complete"] = bool(all("D" in doc["runs"][n] for n in VC_CASES))
+    T._w(q["twins"], doc)
+    print(json.dumps({n: {k: r.get(k) for k in ("D", "gates_pass")} for n, r in doc["runs"].items()}, indent=1, default=float))
+    return 0 if doc["complete"] else 2
+
+
+# ---- (b) the four-state replay (job) ------------------------------------------------------------------------------------
+def cmd_replay4(a) -> int:
+    import l5tw_t107_replay as R7  # T107's tool, unedited: dead / follow / axis / full on one participant, rigid twin in the same option state
+
+    q = _p2(a.tag)
+    stamp = R7._stamper()
+    doc = R7.run_replay(argparse.Namespace(run=T.RUN[a.tag], means=T.MEANS[a.tag], src_root=a.snap_src, modes=list(R7.MODES), ref=None), stamp)
+    doc["t130_addendum2"] = {"note": "the gates of this file are T107's own, with references of the pre-fix N20 field (T103): they are printed and stored, they are NOT gates of addendum 2", "tag": a.tag}
+    T._w(q["replay4"], doc)
+    stamp(f"wrote {q['replay4']}: D {doc['D']} steps {doc.get('steps')}")
+    return 0
+
+
+# ---- the reading (login) ------------------------------------------------------------------------------------------------
+def build_add2(doc: dict) -> dict:
+    out = {"rule_sha256": T.require_rule(), "preset_addendum1": str(PRESET.relative_to(T.REPO)), "meshes": {}}
+    for tag in T.TAGS:
+        p, q = T._p(tag), _p2(tag)
+        rec: dict = {}
+        d3, d1 = doc[tag]["D"]["D3"], doc[tag]["D"]["D1"]
+        cases = cases_of(doc[tag])
+        # (a)
+        if q["twins"].exists() and T._j(q["twins"]).get("complete"):
+            tv, tw = T._j(q["twins"]), T._j(p["twins"])
+            dv = {r: tv["runs"]["Vc"]["D"][r] for r in ("D1", "D3")}
+            none_new = {r: tv["runs"]["none"]["D"][r] for r in ("D1", "D3")}
+            st = {k: {r: tw["runs"][k]["D"][r] for r in ("D1", "D3")} for k in ("none", "Va", "Vb", "twist", "all")}
+            by3 = {short(t["name"]): t["value"] for t in d3["measured_split"]["reading"]["terms_list"]}
+            u_lin = st["Va"]["D3"] - dv["D3"]
+            rest = by3["U-rest"] - u_lin
+            a_ = {"D_Vc": dv, "D_none_rerun": none_new, "D_none_stored": st["none"], "control_none_rerun_minus_stored_pp": {r: none_new[r] - st["none"][r] for r in ("D1", "D3")},
+                  "gates": {n: tv["runs"][n]["gates"] for n in VC_CASES}, "gates_pass": bool(all(tv["runs"][n]["gates_pass"] for n in VC_CASES)),
+                  "dD3_Vc": dv["D3"] - st["none"]["D3"], "U_lin_D3": u_lin, "U_rest_stored": by3["U-rest"], "U_rest_left": rest, "U_rest_left_side_of_eps": side(rest, d3["eps"]),
+                  "s4_measured = effect(twist) - effect(Vb) - dD3(Vc)": (st["twist"]["D3"] - st["none"]["D3"]) - (st["Vb"]["D3"] - st["none"]["D3"]) - (dv["D3"] - st["none"]["D3"]),
+                  "judged": {"U_lin_D3": judge_range(u_lin, *PRED_A[tag]["U_lin"]), "U_rest_left": judge_range(rest, *PRED_A[tag]["rest"]),
+                             "dD3_Vc_against_the_s4_0_point": {"value": dv["D3"] - st["none"]["D3"], "predicted": PRED_A[tag]["dD3_Vc_s4_0"], "difference": dv["D3"] - st["none"]["D3"] - PRED_A[tag]["dD3_Vc_s4_0"]}},
+                  "D1_listed_not_classed": {"dD1_Vc": dv["D1"] - st["none"]["D1"], "U_lin_D1": st["Va"]["D1"] - dv["D1"], "U_rest_D1_stored": d1["measured_split"]["U_rest"],
+                                            "U_rest_D1_left": d1["measured_split"]["U_rest"] - (st["Va"]["D1"] - dv["D1"])}}
+            rec["a"] = a_
+            terms = d3_terms_measured(cases["D3 with the twins"]["terms"], u_lin)
+            by = {short(t["name"]): t["value"] for t in terms}
+            split = bool(abs(by["U-rest'"]) <= d3["eps"] and abs(by["U-inst"]) <= d3["eps"])  # l5tw_t93_swap.reading's own statement, on the divided list
+            rec["D3 with the twins and V-c"] = _both(d3["g"], d3["eps"], terms, split, [])
+        else:
+            rec["a"] = "NOT RUN / incomplete"
+        # (b)
+        if q["replay4"].exists():
+            r4, rep = T._j(q["replay4"]), T._j(p["replay"])
+            D, st = r4["D"], r4["steps"]
+            i_mp = D["follow"]["D1"] - D["full"]["D1"]
+            by1 = {short(t["name"]): t["value"] for t in cases["D1 = D2 (F-ax as recorded)"]["terms"]}
+            b_ = {"D": D, "steps": st, "rigid_torque_axis_pct": r4["rigid_torque_axis_pct"], "I_mp": i_mp, "U_stored": by1["U"], "U_left": by1["U"] - i_mp, "U_left_side_of_eps": side(by1["U"] - i_mp, d1["eps"]),
+                  "control_dead_follow_minus_stored_replay_pp": {m: {r: D[m][r] - rep["D"][m][r] for r in ("D1", "D3")} for m in ("dead", "follow")},
+                  "T107_gates_not_gates_of_this_addendum": {k: {"pass": g["pass"], "value": g.get("value", g.get("max_rel_difference")), "reference": g.get("reference")} for k, g in r4["gates"].items()},
+                  "judged": {"I_mp": judge_point(i_mp, PRED_B[tag]["I_mp"], d1["eps"]), "U_left": judge_point(by1["U"] - i_mp, PRED_B[tag]["U_left"], d1["eps"]),
+                             "axis_step_D3": {"value": st["axis_D3"], "predicted": PRED_B[tag]["axis_D3"], "difference": st["axis_D3"]}}}
+            rec["b"] = b_
+            for case in ("D1 = D2 (F-ax as recorded)", "D1 = D2 (F-ax missing)"):
+                terms = d1_terms_measured(cases[case]["terms"], i_mp)
+                rec[case + ", I-mp measured"] = _both(d1["g"], d1["eps"], terms, False, cases[case]["cand"])  # U-def is still not divided by reading: the caller's statement of l5tw_t130_terms.build_tag stands
+        else:
+            rec["b"] = "NOT RUN / incomplete"
+        rec["W2 (no new term)"] = _both(cases["W2"]["g"], cases["W2"]["eps"], cases["W2"]["terms"], True, [])
+        rec["D3 without the twins (no new term)"] = _both(cases["D3 without the twins"]["g"], cases["D3 without the twins"]["eps"], cases["D3 without the twins"]["terms"], False, cases["D3 without the twins"]["cand"])
+        out["meshes"][tag] = rec
+    return out
+
+
+def _both(g, eps, terms, split, cand) -> dict:
+    return {"terms": {short(t["name"]): t["value"] for t in terms}, "kinds": {short(t["name"]): t["kind"] for t in terms}, "sum_residual": sum(t["value"] for t in terms) - g, "split": split, "f_candidates": list(cand),
+            "D": clauses(g, eps, terms, split, cand, False), "S": clauses(g, eps, terms, split, cand, True)}
+
+
+def render_add2(rd: dict) -> str:
+    L = ["# T130 addendum 2: RULE 5 clause by clause with the measured terms (generated by `tools/l5tw_t130_addendum.py add2`)", "",
+         "Mesh N20 / N30 of the corrected mesher, run estimator `flat_cut`, D rows nodal (twin terms of D3 in AeroDyn's channels), reference OpenFAST 0R; each mesh against its own gap.", ""]
+    for tag in T.TAGS:
+        for case, rec in rd["meshes"][tag].items():
+            if not (isinstance(rec, dict) and "D" in rec and "S" in rec):
+                continue
+            L += [f"## {case}, {tag.upper()}", "", "terms: " + ", ".join(f"{k} ({rec['kinds'][k]}) {_f(v, 4)}" for k, v in rec["terms"].items()) + f"; sum - g = {rec['sum_residual']:.1e}", ""]
+            L += ["| reading | g | eps | pairs | not counted | c | abs(g - c) | i* | hidden non-F | 1 | 2 | 3 | 4a | 4b | class by the clauses |", "|" + "---|" * 15]
+            for key in ("D", "S"):
+                c = rec[key]
+                cell = lambda k: "HOLDS" if c["holds"][next(h for h in c["holds"] if h.startswith(k + " "))] else "fails: " + "; ".join(failed(c, k))  # noqa: E731, B023
+                L.append(f"| {key} | {_f(c['g'], 4)} | {c['eps']:.4f} | {', '.join('/'.join(p) for p in c['pairs']) or 'none'} | {', '.join(c['not_counted']) or '-'} | {_f(c['c'], 4)} | {c['abs_g_minus_c']:.4f} | "
+                         f"{c['istar']:.4f} | {', '.join(c['hidden']) or 'none'} | {cell('1')} | {cell('2')} | {cell('3')} | {cell('4a')} | {cell('4b')} | **{c['class']}** |")
+            L.append("")
+    return "\n".join(L) + "\n"
+
+
+def cmd_add2(a) -> int:
+    rd = build_add2(T._j(RESULT))
+    T._w(ADD2 / "result2.json", rd)
+    (ADD2 / "readings2.md").write_text(render_add2(rd))
+    for tag in T.TAGS:
+        m = rd["meshes"][tag]
+        print(tag, "(a)", json.dumps(m["a"] if isinstance(m["a"], str) else {k: m["a"][k] for k in ("gates_pass", "control_none_rerun_minus_stored_pp", "dD3_Vc", "U_lin_D3", "U_rest_left", "U_rest_left_side_of_eps", "judged")}, default=float))
+        print(tag, "(b)", json.dumps(m["b"] if isinstance(m["b"], str) else {k: m["b"][k] for k in ("steps", "I_mp", "U_left", "U_left_side_of_eps", "control_dead_follow_minus_stored_replay_pp", "judged")}, default=float))
+        for case, rec in m.items():
+            if isinstance(rec, dict) and "D" in rec and "S" in rec:
+                print(tag, case, "| D:", rec["D"]["class"], "| S:", rec["S"]["class"])
+    return 0
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
-    for name in ("readings", "predict", "residual", "compare"):
+    for name in ("readings", "predict", "residual", "compare", "add2"):
         sub.add_parser(name)
+    for name in ("vc-decks", "vc-analyze"):
+        sub.add_parser(name).add_argument("--tag", choices=T.TAGS, required=True)
+    of = sub.add_parser("vc-of")
+    of.add_argument("--tag", choices=T.TAGS, required=True)
+    of.add_argument("case", choices=VC_CASES)
+    r4 = sub.add_parser("replay4")
+    r4.add_argument("--tag", choices=T.TAGS, required=True)
+    r4.add_argument("--snap-src", required=True)
     a = ap.parse_args(argv)
     T.require_rule()
-    return {"readings": cmd_readings, "predict": cmd_predict, "residual": cmd_residual, "compare": cmd_compare}[a.cmd](a)
+    return {"readings": cmd_readings, "predict": cmd_predict, "residual": cmd_residual, "compare": cmd_compare, "add2": cmd_add2, "vc-decks": cmd_vc_decks, "vc-of": cmd_vc_of, "vc-analyze": cmd_vc_analyze,
+            "replay4": cmd_replay4}[a.cmd](a)
 
 
 if __name__ == "__main__":

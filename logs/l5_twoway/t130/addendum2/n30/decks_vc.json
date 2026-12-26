@@ -1,0 +1,77 @@
+{
+ "definition": "V-c twist on the AeroDyn nodes: ``sense`` x the TOTAL ``rdzr`` profile (deg, mesh sense) of the case ``t64_all_lin`` of ``bd_R.json`` (BeamDyn standalone, linear, the 0R blade, the mean nodal loads of the\n    T126 field of that mesh; the profile whose station values are the BDlin of the W rows), mapped from the BeamDyn nodes by ``shape_at`` exactly as ``l5tw_t93_swap.nl_increment`` maps V-b's increment; root 0.",
+ "bd_R": "logs/l5_twoway/t130/n30/bd_R.json",
+ "bd_R_sha256": "1dff2a8f0c6ca37d47cde43add463b3244cd26349fc582c1f065936969d9b4ac",
+ "bd_case": "t64_all_lin (scale 0.01)",
+ "loads": "/scratch/leahk/eduardo.donestevez/fem-shell/logs/l5_twoway/t128/cut_n30/long/means.npz",
+ "blade": "/scratch/leahk/eduardo.donestevez/fem-shell/logs/l5_twoway/t92/products/IEA-15-240-RWT_BeamDyn_blade_sonata_style0_R.dat",
+ "blade_sha256": "a965e7a95777397f7d68cd5932b51471ecd625e661648a79576885885d10067f",
+ "sense_mesh_to_bem": -1.0,
+ "base_vs_stored_none_max_abs": 0.0,
+ "stored_Vb_twist_minus_(ours + sense x (BDnl - BDlin))_max_abs_deg": 0.0,
+ "stations": {
+  "0.6": {
+   "Vc_twist_mesh_sense_on_AD_nodes": -0.7561090349581239,
+   "BDlin_station_of_bd_R": -0.7569746258542095
+  },
+  "0.8": {
+   "Vc_twist_mesh_sense_on_AD_nodes": -2.247530459875253,
+   "BDlin_station_of_bd_R": -2.247589291527271
+  },
+  "0.95": {
+   "Vc_twist_mesh_sense_on_AD_nodes": -3.609789014908406,
+   "BDlin_station_of_bd_R": -3.6061338984751563
+  }
+ },
+ "decks": {
+  "Vc": {
+   "tip": {
+    "tip_z": 116.5095413887148,
+    "tip_crv": 10.16823296862753,
+    "tip_swp": -1.490648957813765,
+    "tip_ang": 12.296682357724825,
+    "tip_tw": 3.100517314118709
+   },
+   "blade_sha256": "6dec43004a62269ac894a8b1bb919632b61d1143c2edaf8b549d0cdfe50309be",
+   "field_tip": {
+    "flap": 14.166951756176102,
+    "edge": -1.4315719400162796,
+    "axial": -0.4903901335880062,
+    "tw_ad": 4.342905020391679
+   }
+  },
+  "none": {
+   "tip": {
+    "tip_z": 116.5095413887148,
+    "tip_crv": 10.16823296862753,
+    "tip_swp": -1.490648957813765,
+    "tip_ang": 12.296682357724825,
+    "tip_tw": 2.5915503021804236
+   },
+   "blade_sha256": "a83cf843c5c2514d1c6aeb102eb06631c75128c3d97342fc35dd11e70206abc5",
+   "field_tip": {
+    "flap": 14.166951756176102,
+    "edge": -1.4315719400162796,
+    "axial": -0.4903901335880062,
+    "tw_ad": 3.833938008453394
+   }
+  }
+ },
+ "none_deck_equals_stored_none_deck": true,
+ "none_deck_files_byte_equal_to_stored": {
+  "IEA-15-240-RWT_AeroDyn15_blade.dat": true,
+  "BeamDyn.dat": true,
+  "ElastoDyn.dat": true,
+  "AeroDyn15.dat": true,
+  "run.fst": true,
+  "IEA-15-240-RWT_BeamDyn_blade.dat": true
+ },
+ "Vc_deck_files_byte_equal_to_none": {
+  "IEA-15-240-RWT_AeroDyn15_blade.dat": false,
+  "BeamDyn.dat": true,
+  "ElastoDyn.dat": true,
+  "AeroDyn15.dat": true,
+  "run.fst": true,
+  "IEA-15-240-RWT_BeamDyn_blade.dat": true
+ }
+}

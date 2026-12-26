@@ -1,0 +1,102 @@
+{
+ "tag": "n20",
+ "runs": {
+  "Vc": {
+   "D": {
+    "D1": -2.9183306466708636,
+    "D2": -2.9183286121936436,
+    "D3": -10.421563855714622
+   },
+   "gate_rebuild": {
+    "abs_pct": {
+     "flex/torque": -0.0004515107674074592,
+     "flex/thrust": 1.9862801181602663e-06,
+     "rigid/torque": 0.0006182929151554717,
+     "rigid/thrust": 1.8045227534457808e-06
+    },
+    "D_miss_pp": {
+     "D2": -0.0010385768741572043,
+     "D3": 1.628154056021458e-07
+    },
+    "max_abs_pct": 0.0006182929151554717,
+    "max_D_pp": 0.0010385768741572043,
+    "limits": {
+     "D_pp": 0.05,
+     "abs_pct": 0.05
+    },
+    "pass": true
+   },
+   "field_imposed": {
+    "max_abs_deg": 0.0002870222380622067,
+    "worst_node": 35
+   },
+   "lag": {
+    "lambda_net": -0.002197231383623155,
+    "lambda_raw": -2.724061812843856,
+    "pass": true
+   },
+   "gates": {
+    "G-B4'": true,
+    "G-field": true,
+    "lag_net": true,
+    "window": true
+   },
+   "gates_pass": true,
+   "n_window": 794,
+   "t_end": 60.0
+  },
+  "none": {
+   "D": {
+    "D1": -3.405726850506563,
+    "D2": -3.405726115624741,
+    "D3": -10.317780970365087
+   },
+   "gate_rebuild": {
+    "abs_pct": {
+     "flex/torque": -0.00044077841560019593,
+     "flex/thrust": 2.429659562430686e-06,
+     "rigid/torque": 0.0006182929151554717,
+     "rigid/thrust": 1.8045227534457808e-06
+    },
+    "D_miss_pp": {
+     "D2": -0.0010229959367502595,
+     "D3": 5.606365593990859e-07
+    },
+    "max_abs_pct": 0.0006182929151554717,
+    "max_D_pp": 0.0010229959367502595,
+    "limits": {
+     "D_pp": 0.05,
+     "abs_pct": 0.05
+    },
+    "pass": true
+   },
+   "field_imposed": {
+    "max_abs_deg": 0.0002897673633228681,
+    "worst_node": 35
+   },
+   "lag": {
+    "lambda_net": -0.0021804343858544684,
+    "lambda_raw": -2.724050021639634,
+    "pass": true
+   },
+   "gates": {
+    "G-B4'": true,
+    "G-field": true,
+    "lag_net": true,
+    "window": true
+   },
+   "gates_pass": true,
+   "n_window": 794,
+   "t_end": 60.0
+  }
+ },
+ "rigid": {
+  "channel": {
+   "thrust": 2483818.337531486,
+   "torque": 20063682.304785892,
+   "power": 15884043.324937027
+  },
+  "source": "/scratch/leahk/eduardo.donestevez/l5_twoway/t80/rigid"
+ },
+ "complete": true
+}
