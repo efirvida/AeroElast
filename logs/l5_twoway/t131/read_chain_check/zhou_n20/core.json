@@ -1,0 +1,5 @@
+{
+ "run": "/scratch/leahk/eduardo.donestevez/l5_twoway/t71/n20_zhou00_grav_t71_kgu_false-11792251",
+ "core": "NOT RUN: fields.vtu of run 11792251 were deleted on 2026-12-26; logs/l5_twoway/t71/means.npz copied",
+ "means_sha256": "29d5842410bc62c99475edb4a92654b89a797d9f782c61aac9f5960b9bb92039"
+}

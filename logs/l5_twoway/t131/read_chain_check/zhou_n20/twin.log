@@ -1,0 +1,18 @@
+--------------------------------------------------------------------------
+WARNING: There was an error initializing an OpenFabrics device.
+
+  Local host:   sdumont6248
+  Local device: mlx5_0
+--------------------------------------------------------------------------
+IMPORT PROOF /scratch/leahk/eduardo.donestevez/tmp/l5_t131/snap/src/aeroelast/__init__.py /scratch/leahk/eduardo.donestevez/tmp/l5_t131/snap/src/_aeroelast/__init__.py /scratch/leahk/eduardo.donestevez/tmp/l5_t131/snap/src/aeroelast/core/mesh/gmsh_blade.py /scratch/leahk/eduardo.donestevez/tmp/l5_t131/snap/src/aeroelast/models/blade/numad/mesh_gen/gmsh_skin.py /scratch/leahk/eduardo.donestevez/tmp/l5_t131/snap/src/aeroelast/solvers/bem/force_projection.py /scratch/leahk/eduardo.donestevez/tmp/l5_t131/snap/src/aeroelast/solvers/bem/fsi_participant.py /scratch/leahk/eduardo.donestevez/tmp/l5_t131/snap/src/aeroelast/solvers/bem/section_contour.py
+MESHER fluid: GmshBladeMesh yaml=IEA-15-240-RWT.yaml sizing=chord-scaled chord_divisions=20 span_aspect=1 min_band_elements=2 min_band_fraction=1 skin_reference=mid eta_bounds=(0.0, 1.0) tip_cap=True web_min_thickness=0.001
+MESHER solid: GmshBladeMesh yaml=IEA-15-240-RWT.yaml sizing=chord-scaled chord_divisions=20 span_aspect=1 min_band_elements=2 min_band_fraction=1 skin_reference=mid eta_bounds=(0.0, 1.0) tip_cap=True web_min_thickness=0.001
+env overrides that reach the mesher: []
+WARNING:aeroelast.solvers.bem.force_projection:BEM->shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=53 skipped_rings=0 (rings, in 0 of 53 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+PASS every module imported from the snapshot
+PASS gmsh_skin.py = the file of T128's corrected-mesher twin
+PASS nodes / elements = T128's corrected-mesher twin at this N
+PASS Zhou configuration (tilt 0, precone 0, straight, gravity, dead load)
+PASS chord_divisions 20 in both yamls
+rigid N20: thrust 2.544467 MN, power 16.395659 MW, 33091 nodes / 33138 elements
+ring read beside Z9a: {'pass': False, 'why': "the field's nodes are not the participant's (max distance 0.00109 m)", 'tip_ring_deg': None, 'tip_flat_cut_deg': None, 'flat_cut_fallback_strips': None}

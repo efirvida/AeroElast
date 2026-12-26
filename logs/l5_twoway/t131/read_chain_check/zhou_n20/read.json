@@ -1,0 +1,14 @@
+{
+ "case": "zhou_n20",
+ "run": "/scratch/leahk/eduardo.donestevez/l5_twoway/t71/n20_zhou00_grav_t71_kgu_false-11792251",
+ "rigid": "/scratch/leahk/eduardo.donestevez/fem-shell/logs/l5_twoway/t131/read_chain_check/rigid_n20.json",
+ "rigid_sha256": "00790b8daa7ce874a0ebbdbc7985d9bce3c679934f4e6371c8ba06e03265f456",
+ "sha256": {
+  "means.npz": "29d5842410bc62c99475edb4a92654b89a797d9f782c61aac9f5960b9bb92039",
+  "report.json": "4c2bd8efd9b88312b0b6326e1fb2c8acdaa960af66f09ad65a04ff9c5e78e76b",
+  "zhou.json": "d09598216524ebea194790f69897c57f137b5366b36fed50d3a97f2b706b4911"
+ },
+ "zhou_read": "/scratch/leahk/eduardo.donestevez/fem-shell/logs/l5_twoway/t71/zhou_read.py",
+ "zhou_read_sha256": "342bc4fed6b497241fb87fa8db7c415aa1abc4dd63b4ebe27df2b7d69765cf3d",
+ "snapshot_spread_block": "T71's stored means.npz for every group (stand-in)"
+}

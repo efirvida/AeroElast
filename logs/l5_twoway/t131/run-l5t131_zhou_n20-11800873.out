@@ -1,0 +1,53 @@
+job 11800873 T131 (zhou_n20, estimator flat_cut, N20) start 2026-12-26T10:45:46-03:00 snapshot=/scratch/leahk/eduardo.donestevez/tmp/l5_t131/snap smoke=false maxt=0.4 dryonly=false partition=sequana_cpu node=sdumont6264
+pre-set README.md rev1 OK: d34c05136c39b97dc145b7483b431b93b6c285e8c140e59326a6725d60cc43ce
+snapshot COMMIT: HEAD 137b3dffb5d8646999192372d2905574e3c92592
+CASES 514db55ebf1b125067730cca06040f21f5914e48
+snapshot files equal its SHA256 list (226 files)
+snapshot src/aeroelast equals commit 137b3dffb5d8646999192372d2905574e3c92592; tool and case equal commit 514db55ebf1b125067730cca06040f21f5914e48
+snapshot .so md5 (T34): 8d1ae33ad5c32e2b6310420b5b270fb6
+case diff against the production case (run 11790528's case/): exactly the lines of expected_case_diff_zhou_n20.txt may differ
+--- ref/fluid.yaml
++++ case/fluid.yaml
+@@ -40,3 +40,2 @@
+-  tilt: -6.0                      # deck value (OpenFAST comparison, L5 S3). Zhou-secondary cases would be 0/0, labelled, never mixed
+-  precone: -4.0                   # deck value (OpenFAST comparison, L5 S3). Zhou-secondary cases would be 0/0, labelled
+-  cone_structure: true             # S39: the participant mesh is coned about the hub, as the structure
++  tilt: 0.0                       # ZHOU00 (L76): Zhou et al. 2025 configuration, labelled, never mixed with the deck runs
++  precone: 0.0                    # ZHOU00 (L76): Zhou et al. 2025 configuration
+@@ -45,0 +45 @@
++  twist_estimator: flat_cut       # T126 (L275): opt-in, the section rotation on the flat cut of the skin at the strip centre
+--- ref/solid.yaml
++++ case/solid.yaml
+@@ -2 +2 @@
+-# Production rotor solver: K + K_G + K_SP rotating at 7.56 rpm, gravity off, dt = 1e-2 s (the precice time window), 100 s.
++# Production rotor solver: K + K_G + K_SP rotating at 7.56 rpm, gravity ON (T32), dt = 1e-2 s (the precice time window), 100 s.
+@@ -38 +38 @@
+-    gravity: [0.0, 0.0, 0.0]      # gravity off
++    gravity: [0.0, 0.0, -9.81]   # GRAVITY=true (T32, S15): global frame, rotated to the blade frame by R^T(theta) each step
+@@ -73,4 +72,0 @@
+-bem:
+-  precone: -4.0
+-  cone_structure: true
+-  hub_radius: 3.97
+case differs from the production case by exactly the lines of expected_case_diff_zhou_n20.txt: True
+T131 PROOF imports /scratch/leahk/eduardo.donestevez/tmp/l5_t131/snap/src/aeroelast/__init__.py /scratch/leahk/eduardo.donestevez/tmp/l5_t131/snap/src/_aeroelast/__init__.py /scratch/leahk/eduardo.donestevez/tmp/l5_t131/snap/src/aeroelast/solvers/bem/fsi_participant.py /scratch/leahk/eduardo.donestevez/tmp/l5_t131/snap/src/aeroelast/solvers/bem/section_contour.py /scratch/leahk/eduardo.donestevez/tmp/l5_t131/snap/src/aeroelast/core/mesh/gmsh_blade.py /scratch/leahk/eduardo.donestevez/tmp/l5_t131/snap/src/aeroelast/models/blade/numad/mesh_gen/gmsh_skin.py
+T131 PROOF keys: {'deformed_twist': True, 'deformed_radius': True, 'deformed_precurve': True, 'deformed_presweep': True, 'deformed_load_direction': None, 'deformed_moment_axis': None, 'twist_estimator': 'flat_cut', 'wall_flow_realisation': False, 'cone_structure': None, 'tilt': 0.0, 'precone': 0.0, 'wind_speed': 10.59} omega 0.7916813487046279 kg_use_deformed_coords False
+T131 PROOF estimator flat_cut (expected flat_cut) follower direction False axis False
+T131 PROOF fluid mesher: GmshBladeMesh yaml=IEA-15-240-RWT.yaml sizing=chord-scaled chord_divisions=20 span_aspect=1 min_band_elements=2 min_band_fraction=1 skin_reference=mid eta_bounds=(0.0, 1.0) tip_cap=True web_min_thickness=0.001
+T131 PROOF solid mesher: GmshBladeMesh yaml=IEA-15-240-RWT.yaml sizing=chord-scaled chord_divisions=20 span_aspect=1 min_band_elements=2 min_band_fraction=1 skin_reference=mid eta_bounds=(0.0, 1.0) tip_cap=True web_min_thickness=0.001
+T131 PROOF OK
+env overrides that reach the mesher: []
+snapshot HEAD 137b3dffb5d8646999192372d2905574e3c92592
+CASES 514db55ebf1b125067730cca06040f21f5914e48
+snapshot src digest 9e19bfb1f2e0323ff281c5795256ca61129dcad852dc6d0b4bd4a74166076bb6
+.so md5 8d1ae33ad5c32e2b6310420b5b270fb6
+script a0858bab00841f61d339a35d31a38df633b21eeeca8579fdfac239102155e33b
+d34c05136c39b97dc145b7483b431b93b6c285e8c140e59326a6725d60cc43ce  README.md  rev1
+bf6bffb958bbbc4b04cda83f2415942c816f4e0796fd9c209a4ae520f14e9968  fluid.yaml
+0e6ffe9bf8fa4f4a8cd98c25b4210db597e24833320d0c5ed90bdd2b55377495  precice-config.xml
+b9833ef5d3403bb21378cda4e85f964d4cb8441146e0621d9d3df7f9a099e61f  solid.yaml
+run=/scratch/leahk/eduardo.donestevez/l5_twoway/t131/zhou_n20-11800873 start 2026-12-26T10:45:53-03:00
+estimator lines of fluid.log at 2026-12-26T10:49:28-03:00:
+10:48:59 [INFO] BEM twist weights: skin_arc (66210 skin wall edges)
+10:49:01 [INFO] BEM twist estimator flat_cut: 52 of 53 strips read the flat cut at their centre
+10:49:01 [WARNING] BEM twist estimator flat_cut: no skin element is cut at the centre of strips [0]; they read the ring (production) estimator

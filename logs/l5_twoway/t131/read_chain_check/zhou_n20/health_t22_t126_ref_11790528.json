@@ -1,0 +1,36 @@
+{
+ "ref": {
+  "windows": 6000,
+  "t_end": 60.0,
+  "nan_or_inf_cells": 0,
+  "power_mean_last_rev": 15234837.947103275,
+  "power_drift_last_vs_prev_rev": 2.728070634000291e-08,
+  "thrust_mean_last_rev": 2223212.9559193957,
+  "thrust_drift_last_vs_prev_rev": 6.231478804114898e-09,
+  "torque_mean_last_rev": 19243648.8790932,
+  "torque_drift_last_vs_prev_rev": 2.8142361874729695e-08,
+  "tip_flap_mean_last_rev": 14.02440807304786,
+  "tip_flap_drift_last_vs_prev_rev": -4.72368029556988e-07,
+  "tip_edge_mean_last_rev": 1.430094105793451,
+  "tip_edge_drift_last_vs_prev_rev": -2.0871955290518366e-07,
+  "maxU_growth_last5s_over_prev5s": 0.9998699681317619,
+  "tip_flap_pk_pk_last_rev_m": 0.2586000000000013
+ },
+ "head": {
+  "windows": 6000,
+  "t_end": 60.0,
+  "nan_or_inf_cells": 0,
+  "power_mean_last_rev": 15273029.420654912,
+  "power_drift_last_vs_prev_rev": 3.780900872930974e-06,
+  "thrust_mean_last_rev": 2250767.667506297,
+  "thrust_drift_last_vs_prev_rev": 1.6663807760927706e-06,
+  "torque_mean_last_rev": 19291889.57178841,
+  "torque_drift_last_vs_prev_rev": 3.7721061528080924e-06,
+  "tip_flap_mean_last_rev": 13.781980138539042,
+  "tip_flap_drift_last_vs_prev_rev": 5.583564186800104e-06,
+  "tip_edge_mean_last_rev": 1.406249090302267,
+  "tip_edge_drift_last_vs_prev_rev": 5.424986759994753e-06,
+  "maxU_growth_last5s_over_prev5s": 1.0000020638045823,
+  "tip_flap_pk_pk_last_rev_m": 0.9831099999999999
+ }
+}

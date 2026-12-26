@@ -1,0 +1,481 @@
+{
+ "rows": [
+  {
+   "q": "thrust MN, rigid twin (T71)",
+   "ours": 2.5444669189532867,
+   "zhou": 2.53,
+   "rel_pct": 0.5718149783907833,
+   "verdict": "PASS",
+   "definition": "BEM-only (CCBlade integral), the case of the T71 run on the T69 snapshot (scripts/slurm/l5_t71_rigid.sbatch)",
+   "off": 2.5444669189532867,
+   "alm": null,
+   "alm_rel_pct": null,
+   "off_rel_pct": 0.5718149783907833,
+   "spread_pct": null,
+   "spread_abs": null,
+   "gap_abs": null,
+   "reading": ""
+  },
+  {
+   "q": "power MW, rigid twin",
+   "ours": 16.39565856445036,
+   "zhou": 16.11,
+   "rel_pct": 1.7731754466192573,
+   "verdict": "PASS",
+   "definition": "BEM-only (the twin of the thrust row above)",
+   "off": 16.39565856445036,
+   "alm": null,
+   "alm_rel_pct": null,
+   "off_rel_pct": 1.7731754466192573,
+   "spread_pct": null,
+   "spread_abs": null,
+   "gap_abs": null,
+   "reading": ""
+  },
+  {
+   "q": "thrust MN, flexible (last-revolution mean)",
+   "ours": 2.250767667506297,
+   "zhou": 2.2,
+   "rel_pct": 2.307621250286229,
+   "verdict": "PASS",
+   "definition": "per-window csv (CCBlade integral), last whole revolution",
+   "off": 2.272133547858942,
+   "alm": null,
+   "alm_rel_pct": null,
+   "off_rel_pct": 3.2787976299518906,
+   "spread_pct": null,
+   "spread_abs": null,
+   "gap_abs": null,
+   "reading": ""
+  },
+  {
+   "q": "power MW, flexible",
+   "ours": 15.273029420654911,
+   "zhou": 14.76,
+   "rel_pct": 3.4758090830278476,
+   "verdict": "PASS",
+   "definition": "per-window csv (CCBlade integral), last whole revolution",
+   "off": 15.577257619647355,
+   "alm": null,
+   "alm_rel_pct": null,
+   "off_rel_pct": 5.536975742868266,
+   "spread_pct": null,
+   "spread_abs": null,
+   "gap_abs": null,
+   "reading": ""
+  },
+  {
+   "q": "flex-minus-rigid thrust % of rigid",
+   "ours": -11.542663386946595,
+   "zhou": -13.043478260869552,
+   "rel_pct": -11.506247366742684,
+   "pp": 1.5008148739229572,
+   "verdict": "resolved gap (> 0.2 pp), to explain",
+   "definition": "(flexible mean - rigid twin T71) / rigid twin, CCBlade integral (NOT the nodal definition of D1-D3, tools are coned-specific); Zhou (flexible - rigid) / rigid from Table 6",
+   "off": -10.702963715730828,
+   "alm": null,
+   "alm_rel_pct": null,
+   "off_rel_pct": -17.943944846063577,
+   "spread_pct": null,
+   "spread_abs": null,
+   "gap_abs": null,
+   "reading": ""
+  },
+  {
+   "q": "flex-minus-rigid power % of rigid",
+   "ours": -6.847112236342701,
+   "zhou": -8.379888268156423,
+   "rel_pct": -18.291127312977085,
+   "pp": 1.5327760318137216,
+   "verdict": "resolved gap (> 0.2 pp), to explain",
+   "definition": "(flexible mean - rigid twin T71) / rigid twin, CCBlade integral (NOT the nodal definition of D1-D3, tools are coned-specific); Zhou (flexible - rigid) / rigid from Table 6",
+   "off": -4.991571040503928,
+   "alm": null,
+   "alm_rel_pct": null,
+   "off_rel_pct": -40.43391891665311,
+   "spread_pct": null,
+   "spread_abs": null,
+   "gap_abs": null,
+   "reading": ""
+  },
+  {
+   "q": "tip flap m, BeamDyn-like axis read z 117",
+   "ours": 13.778244905856136,
+   "zhou": 13.86,
+   "rel_pct": -0.5898635941115726,
+   "verdict": "PASS",
+   "definition": "BD frame flap = mesh Y (downwind +), reference axis, rigid-slab fit extrapolated to z 117; mean of 4 snapshots 54-60 s",
+   "off": 13.92517501288356,
+   "alm": 14.1,
+   "alm_rel_pct": -2.281951022296902,
+   "off_rel_pct": 0.47023818819307284,
+   "spread_pct": 1.7021276595744697,
+   "spread_abs": 0.2400000000000002,
+   "gap_abs": 0.08175509414386362,
+   "reading": "inside the reference's own spread"
+  },
+  {
+   "q": "tip flap m, tip node (csv Tip Disp Y)",
+   "ours": 13.781980138539042,
+   "zhou": 13.86,
+   "rel_pct": -0.5629138633546638,
+   "verdict": "PASS",
+   "definition": "mesh Y of the preCICE watchpoint node, last-revolution mean (a skin node, not the reference axis)",
+   "off": 13.929681070528966,
+   "alm": 14.1,
+   "alm_rel_pct": -2.2554600103613986,
+   "off_rel_pct": 0.5027494266159227,
+   "spread_pct": 1.7021276595744697,
+   "spread_abs": 0.2400000000000002,
+   "gap_abs": 0.07801986146095707,
+   "reading": "inside the reference's own spread"
+  },
+  {
+   "q": "tip edge m, axis read z 117 (BD frame)",
+   "ours": -1.3918737317762777,
+   "zhou": -1.22,
+   "rel_pct": 14.088010801334239,
+   "verdict": "RED",
+   "definition": "BD frame edge = -mesh X: negative = toward the leading edge; Zhou: positive toward the trailing edge, so the signs are the same convention",
+   "off": -1.4138087687744938,
+   "alm": -1.27,
+   "alm_rel_pct": 9.596356832777776,
+   "off_rel_pct": 15.885964653647044,
+   "spread_pct": 3.9370078740157513,
+   "spread_abs": 0.050000000000000044,
+   "gap_abs": 0.17187373177627774,
+   "reading": "outside the reference's own spread"
+  },
+  {
+   "q": "tip edge m, tip node (csv Tip Disp X, sign flipped)",
+   "ours": -1.406249090302267,
+   "zhou": -1.22,
+   "rel_pct": 15.266318877235019,
+   "verdict": "RED",
+   "definition": "csv column is mesh X (+ = toward LE); -X puts it in the BD / Zhou sign",
+   "off": -1.4282716052896725,
+   "alm": -1.27,
+   "alm_rel_pct": 10.728274826950157,
+   "off_rel_pct": 17.071443056530523,
+   "spread_pct": 3.9370078740157513,
+   "spread_abs": 0.050000000000000044,
+   "gap_abs": 0.1862490903022671,
+   "reading": "outside the reference's own spread"
+  },
+  {
+   "q": "tip torsion deg, production tip strip (r 120.97)",
+   "ours": -3.7636347921424256,
+   "zhou": -3.6,
+   "rel_pct": 4.5454108928451475,
+   "verdict": "PASS",
+   "definition": "elastic section rotation of the outermost BEM strip, skin wall-length weights, mesh sense (nose-down negative); the tip ring is distorted by the cap (L26)",
+   "off": -3.7663008911790277,
+   "alm": -3.77,
+   "alm_rel_pct": -0.16883840471019207,
+   "off_rel_pct": 4.619469199417425,
+   "spread_pct": 4.509283819628645,
+   "spread_abs": 0.16999999999999993,
+   "gap_abs": 0.1636347921424255,
+   "reading": "inside the reference's own spread"
+  },
+  {
+   "q": "tip torsion deg, rigid-slab, extrapolated to z 117",
+   "ours": -3.331955975182271,
+   "zhou": -3.6,
+   "rel_pct": -7.445667356048025,
+   "verdict": "RED",
+   "definition": "6-parameter rigid slab fit of the 0.5 m slab, last slab z 116.79, linear continuation of the last two slabs to z 117",
+   "off": -3.279284873101872,
+   "alm": -3.77,
+   "alm_rel_pct": -11.619204902327029,
+   "off_rel_pct": -8.908753524947999,
+   "spread_pct": 4.509283819628645,
+   "spread_abs": 0.16999999999999993,
+   "gap_abs": 0.26804402481772893,
+   "reading": "outside the reference's own spread"
+  },
+  {
+   "q": "tip torsion deg, rigid-slab, last slab (no extrapolation)",
+   "ours": -3.3156447247748004,
+   "zhou": -3.6,
+   "rel_pct": -7.898757645144439,
+   "verdict": "RED",
+   "definition": "same fit at the last slab, z 116.79 (0.75 m inboard of the tip)",
+   "off": -3.27232740469186,
+   "alm": -3.77,
+   "alm_rel_pct": -12.0518640643289,
+   "off_rel_pct": -9.102016536337231,
+   "spread_pct": 4.509283819628645,
+   "spread_abs": 0.16999999999999993,
+   "gap_abs": 0.28435527522519966,
+   "reading": "outside the reference's own spread"
+  }
+ ],
+ "zhou": {
+  "rigid_MN": 2.53,
+  "rigid_MW": 16.11,
+  "flex_MN": 2.2,
+  "flex_MW": 14.76,
+  "tip_flap_m": 13.86,
+  "tip_edge_m": -1.22,
+  "tip_twist_deg": -3.6
+ },
+ "zhou_alm_gebt": {
+  "tip_flap_m": 14.1,
+  "tip_edge_m": -1.27,
+  "tip_twist_deg": -3.77
+ },
+ "zhou_deltas_pct": {
+  "thrust": -13.043478260869552,
+  "power": -8.379888268156423
+ },
+ "main_reads": {
+  "flap": 13.778244905856136,
+  "edge": -1.3918737317762777,
+  "tors_slab_117": -3.331955975182271,
+  "tors_slab_last": -3.3156447247748004,
+  "z_last": 116.79248275661081,
+  "profile_tail": [
+   [
+    115.25085836666955,
+    -5.048009958257444
+   ],
+   [
+    115.74528267508069,
+    -3.855027370446348
+   ],
+   [
+    116.28480880568776,
+    -3.275740585708508
+   ],
+   [
+    116.79248275661081,
+    -3.3156447247748004
+   ]
+  ]
+ },
+ "snapshot_groups": {
+  "54-60 s": {
+   "flap": 13.778244905856136,
+   "edge": -1.3918737317762777,
+   "tors_slab_117": -3.331955975182271,
+   "tors_slab_last": -3.3156447247748004,
+   "z_last": 116.79248275661081,
+   "profile_tail": [
+    [
+     115.25085836666955,
+     -5.048009958257444
+    ],
+    [
+     115.74528267508069,
+     -3.855027370446348
+    ],
+    [
+     116.28480880568776,
+     -3.275740585708508
+    ],
+    [
+     116.79248275661081,
+     -3.3156447247748004
+    ]
+   ]
+  },
+  "52-58 s": {
+   "flap": 13.778244905856136,
+   "edge": -1.3918737317762777,
+   "tors_slab_117": -3.331955975182271,
+   "tors_slab_last": -3.3156447247748004,
+   "z_last": 116.79248275661081,
+   "profile_tail": [
+    [
+     115.25085836666955,
+     -5.048009958257444
+    ],
+    [
+     115.74528267508069,
+     -3.855027370446348
+    ],
+    [
+     116.28480880568776,
+     -3.275740585708508
+    ],
+    [
+     116.79248275661081,
+     -3.3156447247748004
+    ]
+   ]
+  },
+  "50-56 s": {
+   "flap": 13.778244905856136,
+   "edge": -1.3918737317762777,
+   "tors_slab_117": -3.331955975182271,
+   "tors_slab_last": -3.3156447247748004,
+   "z_last": 116.79248275661081,
+   "profile_tail": [
+    [
+     115.25085836666955,
+     -5.048009958257444
+    ],
+    [
+     115.74528267508069,
+     -3.855027370446348
+    ],
+    [
+     116.28480880568776,
+     -3.275740585708508
+    ],
+    [
+     116.79248275661081,
+     -3.3156447247748004
+    ]
+   ]
+  }
+ },
+ "spread": {
+  "flap": 0.0,
+  "edge": 0.0,
+  "tors_slab_117": 0.0,
+  "tors_slab_last": 0.0
+ },
+ "context": {
+  "twist_prod_0.6": -0.25017794294725854,
+  "twist_prod_0.8": -1.871401300090945,
+  "twist_prod_0.95": -3.764249614075078
+ },
+ "fluct_t71": {
+  "t_end_s": 60.0,
+  "n_windows": 794,
+  "t0_s": 52.07,
+  "channels": {
+   "tip flap m (csv Y)": {
+    "mean": 13.781980138539042,
+    "min": 13.28419,
+    "max": 14.2673,
+    "pk_pk": 0.9831099999999999,
+    "A_1P": 0.4915084829722538,
+    "A_2P": 0.0062068302708849455,
+    "std": 0.3475150547156353
+   },
+   "tip edge m (csv X, BD sign = -X)": {
+    "mean": -1.406249090302267,
+    "min": -2.679788,
+    "max": -0.1309827,
+    "pk_pk": 2.5488052999999997,
+    "A_1P": 1.2744272853556706,
+    "A_2P": 0.001319159068985951,
+    "std": 0.9009965155960177
+   },
+   "tip axial m (csv Z)": {
+    "mean": 0.8679265350125944,
+    "min": 0.8405714,
+    "max": 0.8944664,
+    "pk_pk": 0.053895000000000026,
+    "A_1P": 0.026938679543023893,
+    "A_2P": 0.0004141430698845937,
+    "std": 0.019048647420419756
+   },
+   "thrust MN": {
+    "mean": 2.250767667506297,
+    "min": 2.217386,
+    "max": 2.2833,
+    "pk_pk": 0.06591400000000025,
+    "A_1P": 0.03294262287993752,
+    "A_2P": 0.0004384317422636508,
+    "std": 0.02329222284693782
+   },
+   "power MW": {
+    "mean": 15.273029420654911,
+    "min": 14.524049999999999,
+    "max": 16.03744,
+    "pk_pk": 1.5133900000000011,
+    "A_1P": 0.7563554950430197,
+    "A_2P": 0.013958004724734144,
+    "std": 0.5350187346199895
+   },
+   "tip torsion deg (outermost strip, production read)": {
+    "mean": -3.7634148590019176,
+    "min": -4.248476005765538,
+    "max": -3.2788047007694345,
+    "pk_pk": 0.9696713049961039,
+    "A_1P": 0.4846328753978058,
+    "A_2P": 0.0004074706119396468,
+    "std": 0.34261715251995706
+   }
+  }
+ },
+ "fluct_t32": {
+  "t_end_s": 60.0,
+  "n_windows": 794,
+  "t0_s": 52.07,
+  "channels": {
+   "tip flap m (csv Y)": {
+    "mean": 13.929681070528966,
+    "min": 13.28946,
+    "max": 14.56273,
+    "pk_pk": 1.2732700000000001,
+    "A_1P": 0.6365394328682779,
+    "A_2P": 0.003559035579121176,
+    "std": 0.4500268933707345
+   },
+   "tip edge m (csv X, BD sign = -X)": {
+    "mean": -1.4282716052896725,
+    "min": -2.719887,
+    "max": -0.1345264,
+    "pk_pk": 2.5853606,
+    "A_1P": 1.292702962797302,
+    "A_2P": 0.0012362236577135072,
+    "std": 0.9139145724219345
+   },
+   "tip axial m (csv Z)": {
+    "mean": 0.8785003641057935,
+    "min": 0.8419094,
+    "max": 0.9145976,
+    "pk_pk": 0.07268819999999998,
+    "A_1P": 0.03633861285068857,
+    "A_2P": 0.0002443845785382011,
+    "std": 0.025692328811232106
+   },
+   "thrust MN": {
+    "mean": 2.272133547858942,
+    "min": 2.224193,
+    "max": 2.3196559999999997,
+    "pk_pk": 0.09546299999999963,
+    "A_1P": 0.04771545167132671,
+    "A_2P": 0.0002557823359483789,
+    "std": 0.03373466631681949
+   },
+   "power MW": {
+    "mean": 15.577257619647355,
+    "min": 14.785359999999999,
+    "max": 16.3901,
+    "pk_pk": 1.6047400000000014,
+    "A_1P": 0.8021944248968773,
+    "A_2P": 0.01647958958678499,
+    "std": 0.5674884600664278
+   },
+   "tip torsion deg (outermost strip, production read)": {
+    "mean": -3.7660860775762495,
+    "min": -4.271094181687187,
+    "max": -3.2611067427607523,
+    "pk_pk": 1.0099874389264345,
+    "A_1P": 0.5049601998873525,
+    "A_2P": 0.0006845819552172264,
+    "std": 0.3569867486772045
+   }
+  }
+ },
+ "rigid_t71": {
+  "nodes": 33091,
+  "elements": 33138,
+  "thrust_N": 2544466.9189532865,
+  "torque_Nm": 20709921.474438444,
+  "power_W": 16395658.564450363
+ },
+ "rigid_old_11780192": {
+  "nodes": 33091,
+  "elements": 33138,
+  "thrust_N": 2544466.9189532865,
+  "torque_Nm": 20709921.474438444,
+  "power_W": 16395658.564450363
+ }
+}

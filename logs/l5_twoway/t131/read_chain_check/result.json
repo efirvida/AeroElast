@@ -1,0 +1,437 @@
+{
+ "stand_in": true,
+ "estimator": "ring",
+ "preset_sha256": "d34c05136c39b97dc145b7483b431b93b6c285e8c140e59326a6725d60cc43ce",
+ "definition": "Z1 - Z6 CCBlade's integral; rows, references, bands and classes of logs/l5_twoway/t71/README.md section 2",
+ "columns": {
+  "zhou_n20": {
+   "state": "read",
+   "run": "/scratch/leahk/eduardo.donestevez/l5_twoway/t71/n20_zhou00_grav_t71_kgu_false-11792251",
+   "coupling_mesh": [
+    33091,
+    33138
+   ],
+   "health_references": [
+    "t126_ref_11790528",
+    "t71_ref_t32_11782182"
+   ],
+   "root_failures": "recorded, none",
+   "estimator_line": null,
+   "fallback_strips": [],
+   "tip_strip_fed_by": "ring"
+  },
+  "zhou_n30": {
+   "state": "run not finished (job none: no stand-in run)"
+  }
+ },
+ "checks": {
+  "zhou_n20": {
+   "long read is of the run": true,
+   "read stamp is of the run": true,
+   "products unchanged since the read step": true,
+   "twin is of the run's own case/fluid.yaml": true,
+   "twin of the Zhou read = this twin": true,
+   "mesh of the run = mesh of the twin": true,
+   "twin built at the run's N on the frozen snapshot, corrected mesher": true,
+   "strips of the estimator line = strips of the twin": true
+  }
+ },
+ "rows": [
+  {
+   "id": "Z1",
+   "row": "thrust MN, rigid twin (T71)",
+   "zhou": 2.53,
+   "zhou_alm_gebt": null,
+   "diagnostic": false,
+   "t71": {
+    "ours": 2.5444669189532867,
+    "rel_pct": 0.5718149783907833,
+    "pp": null,
+    "class": "PASS"
+   },
+   "columns": {
+    "zhou_n20": {
+     "ours": 2.5444669189532867,
+     "rel_pct": 0.5718149783907833,
+     "pp": null,
+     "class": "PASS",
+     "minus_t71": 0.0,
+     "class_differs_from_t71": false
+    }
+   }
+  },
+  {
+   "id": "Z2",
+   "row": "power MW, rigid twin",
+   "zhou": 16.11,
+   "zhou_alm_gebt": null,
+   "diagnostic": false,
+   "t71": {
+    "ours": 16.39565856445036,
+    "rel_pct": 1.7731754466192573,
+    "pp": null,
+    "class": "PASS"
+   },
+   "columns": {
+    "zhou_n20": {
+     "ours": 16.39565856445036,
+     "rel_pct": 1.7731754466192573,
+     "pp": null,
+     "class": "PASS",
+     "minus_t71": 0.0,
+     "class_differs_from_t71": false
+    }
+   }
+  },
+  {
+   "id": "Z3",
+   "row": "thrust MN, flexible (last-revolution mean)",
+   "zhou": 2.2,
+   "zhou_alm_gebt": null,
+   "diagnostic": false,
+   "t71": {
+    "ours": 2.250767667506297,
+    "rel_pct": 2.307621250286229,
+    "pp": null,
+    "class": "PASS"
+   },
+   "columns": {
+    "zhou_n20": {
+     "ours": 2.250767667506297,
+     "rel_pct": 2.307621250286229,
+     "pp": null,
+     "class": "PASS",
+     "minus_t71": 0.0,
+     "class_differs_from_t71": false
+    }
+   }
+  },
+  {
+   "id": "Z4",
+   "row": "power MW, flexible",
+   "zhou": 14.76,
+   "zhou_alm_gebt": null,
+   "diagnostic": false,
+   "t71": {
+    "ours": 15.273029420654911,
+    "rel_pct": 3.4758090830278476,
+    "pp": null,
+    "class": "PASS"
+   },
+   "columns": {
+    "zhou_n20": {
+     "ours": 15.273029420654911,
+     "rel_pct": 3.4758090830278476,
+     "pp": null,
+     "class": "PASS",
+     "minus_t71": 0.0,
+     "class_differs_from_t71": false
+    }
+   }
+  },
+  {
+   "id": "Z5",
+   "row": "flex-minus-rigid thrust % of rigid",
+   "zhou": -13.043478260869552,
+   "zhou_alm_gebt": null,
+   "diagnostic": false,
+   "t71": {
+    "ours": -11.542663386946595,
+    "rel_pct": -11.506247366742684,
+    "pp": 1.5008148739229572,
+    "class": "resolved gap (> 0.2 pp), to explain"
+   },
+   "columns": {
+    "zhou_n20": {
+     "ours": -11.542663386946595,
+     "rel_pct": -11.506247366742684,
+     "pp": 1.5008148739229572,
+     "class": "resolved gap (> 0.2 pp), to explain",
+     "minus_t71": 0.0,
+     "class_differs_from_t71": false
+    }
+   }
+  },
+  {
+   "id": "Z6",
+   "row": "flex-minus-rigid power % of rigid",
+   "zhou": -8.379888268156423,
+   "zhou_alm_gebt": null,
+   "diagnostic": false,
+   "t71": {
+    "ours": -6.847112236342701,
+    "rel_pct": -18.291127312977085,
+    "pp": 1.5327760318137216,
+    "class": "resolved gap (> 0.2 pp), to explain"
+   },
+   "columns": {
+    "zhou_n20": {
+     "ours": -6.847112236342701,
+     "rel_pct": -18.291127312977085,
+     "pp": 1.5327760318137216,
+     "class": "resolved gap (> 0.2 pp), to explain",
+     "minus_t71": 0.0,
+     "class_differs_from_t71": false
+    }
+   }
+  },
+  {
+   "id": "Z7",
+   "row": "tip flap m, BeamDyn-like axis read z 117",
+   "zhou": 13.86,
+   "zhou_alm_gebt": 14.1,
+   "diagnostic": false,
+   "t71": {
+    "ours": 13.778244905856136,
+    "rel_pct": -0.5898635941115726,
+    "pp": null,
+    "class": "PASS; inside the reference's own spread"
+   },
+   "columns": {
+    "zhou_n20": {
+     "ours": 13.778244905856136,
+     "rel_pct": -0.5898635941115726,
+     "pp": null,
+     "class": "PASS; inside the reference's own spread",
+     "minus_t71": 0.0,
+     "class_differs_from_t71": false
+    }
+   }
+  },
+  {
+   "id": "Z7d",
+   "row": "tip flap m, tip node (csv Tip Disp Y)",
+   "zhou": 13.86,
+   "zhou_alm_gebt": 14.1,
+   "diagnostic": true,
+   "t71": {
+    "ours": 13.781980138539042,
+    "rel_pct": -0.5629138633546638,
+    "pp": null,
+    "class": "PASS; inside the reference's own spread"
+   },
+   "columns": {
+    "zhou_n20": {
+     "ours": 13.781980138539042,
+     "rel_pct": -0.5629138633546638,
+     "pp": null,
+     "class": "PASS; inside the reference's own spread",
+     "minus_t71": 0.0,
+     "class_differs_from_t71": false
+    }
+   }
+  },
+  {
+   "id": "Z8",
+   "row": "tip edge m, axis read z 117 (BD frame)",
+   "zhou": -1.22,
+   "zhou_alm_gebt": -1.27,
+   "diagnostic": false,
+   "t71": {
+    "ours": -1.3918737317762777,
+    "rel_pct": 14.088010801334239,
+    "pp": null,
+    "class": "RED; outside the reference's own spread"
+   },
+   "columns": {
+    "zhou_n20": {
+     "ours": -1.3918737317762777,
+     "rel_pct": 14.088010801334239,
+     "pp": null,
+     "class": "RED; outside the reference's own spread",
+     "minus_t71": 0.0,
+     "class_differs_from_t71": false
+    }
+   }
+  },
+  {
+   "id": "Z8d",
+   "row": "tip edge m, tip node (csv Tip Disp X, sign flipped)",
+   "zhou": -1.22,
+   "zhou_alm_gebt": -1.27,
+   "diagnostic": true,
+   "t71": {
+    "ours": -1.406249090302267,
+    "rel_pct": 15.266318877235019,
+    "pp": null,
+    "class": "RED; outside the reference's own spread"
+   },
+   "columns": {
+    "zhou_n20": {
+     "ours": -1.406249090302267,
+     "rel_pct": 15.266318877235019,
+     "pp": null,
+     "class": "RED; outside the reference's own spread",
+     "minus_t71": 0.0,
+     "class_differs_from_t71": false
+    }
+   }
+  },
+  {
+   "id": "Z9a",
+   "row": "tip torsion deg, production tip strip (r 120.97)",
+   "zhou": -3.6,
+   "zhou_alm_gebt": -3.77,
+   "diagnostic": false,
+   "t71": {
+    "ours": -3.7636347921424256,
+    "rel_pct": 4.5454108928451475,
+    "pp": null,
+    "class": "PASS; inside the reference's own spread"
+   },
+   "columns": {
+    "zhou_n20": {
+     "ours": -3.7636347921424256,
+     "rel_pct": 4.5454108928451475,
+     "pp": null,
+     "class": "PASS; inside the reference's own spread",
+     "minus_t71": 0.0,
+     "class_differs_from_t71": false
+    }
+   }
+  },
+  {
+   "id": "Z9b",
+   "row": "tip torsion deg, rigid-slab, extrapolated to z 117",
+   "zhou": -3.6,
+   "zhou_alm_gebt": -3.77,
+   "diagnostic": false,
+   "t71": {
+    "ours": -3.331955975182271,
+    "rel_pct": -7.445667356048025,
+    "pp": null,
+    "class": "RED; outside the reference's own spread"
+   },
+   "columns": {
+    "zhou_n20": {
+     "ours": -3.331955975182271,
+     "rel_pct": -7.445667356048025,
+     "pp": null,
+     "class": "RED; outside the reference's own spread",
+     "minus_t71": 0.0,
+     "class_differs_from_t71": false
+    }
+   }
+  },
+  {
+   "id": "Z9c",
+   "row": "tip torsion deg, rigid-slab, last slab (no extrapolation)",
+   "zhou": -3.6,
+   "zhou_alm_gebt": -3.77,
+   "diagnostic": false,
+   "t71": {
+    "ours": -3.3156447247748004,
+    "rel_pct": -7.898757645144439,
+    "pp": null,
+    "class": "RED; outside the reference's own spread"
+   },
+   "columns": {
+    "zhou_n20": {
+     "ours": -3.3156447247748004,
+     "rel_pct": -7.898757645144439,
+     "pp": null,
+     "class": "RED; outside the reference's own spread",
+     "minus_t71": 0.0,
+     "class_differs_from_t71": false
+    }
+   }
+  }
+ ],
+ "prediction": {
+  "zhou_n20": {
+   "hit": false,
+   "word": "MISS",
+   "items": [
+    {
+     "row": "Z1",
+     "predicted": "PASS",
+     "measured": "PASS",
+     "rel_pct": 0.5718149783907833,
+     "hit": true
+    },
+    {
+     "row": "Z2",
+     "predicted": "PASS",
+     "measured": "PASS",
+     "rel_pct": 1.7731754466192573,
+     "hit": true
+    },
+    {
+     "row": "Z3",
+     "predicted": "PASS",
+     "measured": "PASS",
+     "rel_pct": 2.307621250286229,
+     "hit": true
+    },
+    {
+     "row": "Z4",
+     "predicted": "PASS",
+     "measured": "PASS",
+     "rel_pct": 3.4758090830278476,
+     "hit": true
+    },
+    {
+     "row": "Z7",
+     "predicted": "PASS",
+     "measured": "PASS",
+     "rel_pct": -0.5898635941115726,
+     "hit": true
+    },
+    {
+     "row": "Z8",
+     "predicted": "RED",
+     "measured": "RED",
+     "rel_pct": 14.088010801334239,
+     "hit": true
+    },
+    {
+     "row": "Z5",
+     "predicted": 1.9,
+     "measured": 1.5008148739229572,
+     "miss_pp": -0.3991851260770427,
+     "hit": false
+    },
+    {
+     "row": "Z6",
+     "predicted": 1.7,
+     "measured": 1.5327760318137216,
+     "miss_pp": -0.16722396818627838,
+     "hit": true
+    }
+   ],
+   "misses": [
+    "Z5"
+   ]
+  }
+ },
+ "z9a": {
+  "zhou_n20": {
+   "fed_by": "ring",
+   "value_definition": "per-window csv, last whole revolution: the twist the run's estimator fed the BEM at the outermost strip",
+   "ring_read_deg": null,
+   "ring_read": "not read: the field's nodes are not the participant's (max distance 0.00109 m)"
+  }
+ },
+ "stand_in_identity": {
+  "largest_relative_difference": 0.0,
+  "row": "Z1",
+  "rtol": 1e-09,
+  "classes_equal": true,
+  "pass": true,
+  "per_row": {
+   "Z1": 0.0,
+   "Z2": 0.0,
+   "Z3": 0.0,
+   "Z4": 0.0,
+   "Z5": 0.0,
+   "Z6": 0.0,
+   "Z7": 0.0,
+   "Z7d": 0.0,
+   "Z8": 0.0,
+   "Z8d": 0.0,
+   "Z9a": 0.0,
+   "Z9b": 0.0,
+   "Z9c": 0.0
+  }
+ }
+}
