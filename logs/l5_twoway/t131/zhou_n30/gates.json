@@ -1,0 +1,149 @@
+{
+ "case": "zhou_n30",
+ "n": 30,
+ "stand_in": false,
+ "task": "T131",
+ "run": "/scratch/leahk/eduardo.donestevez/l5_twoway/t131/zhou_n30-11800874",
+ "refs": {
+  "t126_ref_11790528": "/scratch/leahk/eduardo.donestevez/l5_twoway/t64/n20_sv_tight60_t64_kgu_false-11790528",
+  "t71_ref_t32_11782182": "/scratch/leahk/eduardo.donestevez/l5_twoway/t32/n20_zhou00_grav_kgu_false-11782182"
+ },
+ "log": [
+  "/scratch/leahk/eduardo.donestevez/fem-shell/logs/l5_twoway/t131/run-l5t131_zhou_n30-11800874.out"
+ ],
+ "preset_rev1_sha256": "d34c05136c39b97dc145b7483b431b93b6c285e8c140e59326a6725d60cc43ce",
+ "coupling_mesh": [
+  70681,
+  70756
+ ],
+ "estimator": "flat_cut",
+ "estimator_line": "BEM twist estimator flat_cut: 52 of 53 strips",
+ "fallback_strips": [
+  0
+ ],
+ "tip_strip_fed_by": "flat_cut",
+ "root_failures": "recorded, none",
+ "opened": true,
+ "gates": [
+  {
+   "name": "G-S job COMPLETED 0:0",
+   "pass": true,
+   "job": "11800874",
+   "state": "COMPLETED|0:0"
+  },
+  {
+   "name": "SLURM log: both participants exit 0, COMPLETE",
+   "pass": true
+  },
+  {
+   "name": "in-job proof T131 PROOF OK",
+   "pass": true
+  },
+  {
+   "name": "case = production case + exactly the recorded lines",
+   "pass": true,
+   "job_line_true": true,
+   "repeated_check": true
+  },
+  {
+   "name": "health (T61 verdict and drift) against the T126 reference AND the T71 reference",
+   "pass": true,
+   "per_reference": {
+    "t126_ref_11790528": true,
+    "t71_ref_t32_11782182": true
+   },
+   "verdicts": {
+    "t126_ref_11790528": {
+     "name": "G-H health",
+     "healthy": true,
+     "pass": true,
+     "t61_verdict": {
+      "healthy": true,
+      "reached_span": true,
+      "converged_ok": true,
+      "converged": 5999,
+      "converged_minimum": 5999,
+      "ratio": 1.047774908413909,
+      "ratio_limit": 1.5,
+      "non_finite": 0,
+      "growth_new": 1.0000013688644926,
+      "growth_limit": 1.001,
+      "growth_ok": true,
+      "root_search_read_window": 0,
+      "root_search_ok": true
+     },
+     "drift": {
+      "power": 2.687060370377884e-06,
+      "thrust": 1.1140541684068507e-06,
+      "torque": 2.6741095837570112e-06
+     },
+     "drift_limit": 0.0001,
+     "drift_ok": true,
+     "root_failures": {
+      "status": "recorded, none",
+      "unknown": false,
+      "read_window_converged": 0,
+      "rows": 347,
+      "windows_with_failure": 56,
+      "fluid_log_nan_lines": 1290
+     },
+     "root_failures_unknown": false
+    },
+    "t71_ref_t32_11782182": {
+     "name": "G-H health",
+     "healthy": true,
+     "pass": true,
+     "t61_verdict": {
+      "healthy": true,
+      "reached_span": true,
+      "converged_ok": true,
+      "converged": 5999,
+      "converged_minimum": 5999,
+      "ratio": 0.9620347394540943,
+      "ratio_limit": 1.5,
+      "non_finite": 0,
+      "growth_new": 1.0000013688644926,
+      "growth_limit": 1.001,
+      "growth_ok": true,
+      "root_search_read_window": 0,
+      "root_search_ok": true
+     },
+     "drift": {
+      "power": 2.687060370377884e-06,
+      "thrust": 1.1140541684068507e-06,
+      "torque": 2.6741095837570112e-06
+     },
+     "drift_limit": 0.0001,
+     "drift_ok": true,
+     "root_failures": {
+      "status": "recorded, none",
+      "unknown": false,
+      "read_window_converged": 0,
+      "rows": 347,
+      "windows_with_failure": 56,
+      "fluid_log_nan_lines": 1290
+     },
+     "root_failures_unknown": false
+    }
+   }
+  },
+  {
+   "name": "bem_root_failures.csv present and observable",
+   "pass": true,
+   "status": "recorded, none"
+  },
+  {
+   "name": "flat_cut line of fluid.log, fallback strips listed",
+   "line": "BEM twist estimator flat_cut: 52 of 53 strips",
+   "fallback_strips": [
+    0
+   ],
+   "blocked_rows": [],
+   "pass": true,
+   "tip_strip": 52,
+   "tip_strip_fed_by": "flat_cut",
+   "w_rows_bracketed_by_fallback_not_a_gate_here": []
+  }
+ ],
+ "failed": []
+}

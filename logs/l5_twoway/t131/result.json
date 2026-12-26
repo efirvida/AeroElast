@@ -23,11 +23,36 @@
    "tip_strip_fed_by": "flat_cut"
   },
   "zhou_n30": {
-   "state": "run not finished (job 11800874: RUNNING|0:0)"
+   "state": "read",
+   "run": "/scratch/leahk/eduardo.donestevez/l5_twoway/t131/zhou_n30-11800874",
+   "coupling_mesh": [
+    70681,
+    70756
+   ],
+   "health_references": [
+    "t126_ref_11790528",
+    "t71_ref_t32_11782182"
+   ],
+   "root_failures": "recorded, none",
+   "estimator_line": "BEM twist estimator flat_cut: 52 of 53 strips",
+   "fallback_strips": [
+    0
+   ],
+   "tip_strip_fed_by": "flat_cut"
   }
  },
  "checks": {
   "zhou_n20": {
+   "long read is of the run": true,
+   "read stamp is of the run": true,
+   "products unchanged since the read step": true,
+   "twin is of the run's own case/fluid.yaml": true,
+   "twin of the Zhou read = this twin": true,
+   "mesh of the run = mesh of the twin": true,
+   "twin built at the run's N on the frozen snapshot, corrected mesher": true,
+   "strips of the estimator line = strips of the twin": true
+  },
+  "zhou_n30": {
    "long read is of the run": true,
    "read stamp is of the run": true,
    "products unchanged since the read step": true,
@@ -59,7 +84,23 @@
      "class": "PASS",
      "minus_t71": 0.0,
      "class_differs_from_t71": false
+    },
+    "zhou_n30": {
+     "ours": 2.5444669189532867,
+     "rel_pct": 0.5718149783907833,
+     "pp": null,
+     "class": "PASS",
+     "minus_t71": 0.0,
+     "class_differs_from_t71": false
     }
+   },
+   "mesh": {
+    "n30_minus_n20": 0.0,
+    "s6": 0.0,
+    "s6_unit": "%",
+    "s6_limit": 1.0,
+    "s6_inside": true,
+    "class_differs_between_meshes": false
    }
   },
   {
@@ -82,7 +123,23 @@
      "class": "PASS",
      "minus_t71": 0.0,
      "class_differs_from_t71": false
+    },
+    "zhou_n30": {
+     "ours": 16.39565856445036,
+     "rel_pct": 1.7731754466192573,
+     "pp": null,
+     "class": "PASS",
+     "minus_t71": 0.0,
+     "class_differs_from_t71": false
     }
+   },
+   "mesh": {
+    "n30_minus_n20": 0.0,
+    "s6": 0.0,
+    "s6_unit": "%",
+    "s6_limit": 1.0,
+    "s6_inside": true,
+    "class_differs_between_meshes": false
    }
   },
   {
@@ -105,7 +162,23 @@
      "class": "PASS",
      "minus_t71": 0.006764842569269902,
      "class_differs_from_t71": false
+    },
+    "zhou_n30": {
+     "ours": 2.259885666246851,
+     "rel_pct": 2.722075738493235,
+     "pp": null,
+     "class": "PASS",
+     "minus_t71": 0.009117998740554079,
+     "class_differs_from_t71": false
     }
+   },
+   "mesh": {
+    "n30_minus_n20": 0.0023531561712841764,
+    "s6": 0.10412722229404814,
+    "s6_unit": "%",
+    "s6_limit": 1.0,
+    "s6_inside": true,
+    "class_differs_between_meshes": false
    }
   },
   {
@@ -128,7 +201,23 @@
      "class": "PASS",
      "minus_t71": 0.018962947103274175,
      "class_differs_from_t71": false
+    },
+    "zhou_n30": {
+     "ours": 15.298659924433249,
+     "rel_pct": 3.6494574826100967,
+     "pp": null,
+     "class": "PASS",
+     "minus_t71": 0.025630503778337754,
+     "class_differs_from_t71": false
     }
+   },
+   "mesh": {
+    "n30_minus_n20": 0.0066675566750635795,
+    "s6": 0.0435826190528954,
+    "s6_unit": "%",
+    "s6_limit": 1.0,
+    "s6_inside": true,
+    "class_differs_between_meshes": false
    }
   },
   {
@@ -151,7 +240,23 @@
      "class": "resolved gap (> 0.2 pp), to explain",
      "minus_t71": 0.26586482688690793,
      "class_differs_from_t71": false
+    },
+    "zhou_n30": {
+     "ours": -11.18431725665755,
+     "rel_pct": -14.25356769895869,
+     "pp": 1.8591610042120017,
+     "class": "resolved gap (> 0.2 pp), to explain",
+     "minus_t71": 0.3583461302890445,
+     "class_differs_from_t71": false
     }
+   },
+   "mesh": {
+    "n30_minus_n20": 0.09248130340213656,
+    "s6": 0.09248130340213656,
+    "s6_unit": "pp",
+    "s6_limit": 0.2,
+    "s6_inside": true,
+    "class_differs_between_meshes": false
    }
   },
   {
@@ -174,7 +279,23 @@
      "class": "resolved gap (> 0.2 pp), to explain",
      "minus_t71": 0.11565834351046078,
      "class_differs_from_t71": false
+    },
+    "zhou_n30": {
+     "ours": -6.6907872941173725,
+     "rel_pct": -20.156604956865998,
+     "pp": 1.6891009740390501,
+     "class": "resolved gap (> 0.2 pp), to explain",
+     "minus_t71": 0.15632494222532856,
+     "class_differs_from_t71": false
     }
+   },
+   "mesh": {
+    "n30_minus_n20": 0.040666598714867774,
+    "s6": 0.040666598714867774,
+    "s6_unit": "pp",
+    "s6_limit": 0.2,
+    "s6_inside": true,
+    "class_differs_between_meshes": false
    }
   },
   {
@@ -197,7 +318,23 @@
      "class": "PASS; inside the reference's own spread",
      "minus_t71": 0.06576323236646431,
      "class_differs_from_t71": false
+    },
+    "zhou_n30": {
+     "ours": 13.858078349024105,
+     "rel_pct": -0.013864725655809984,
+     "pp": null,
+     "class": "PASS; inside the reference's own spread",
+     "minus_t71": 0.07983344316796881,
+     "class_differs_from_t71": false
     }
+   },
+   "mesh": {
+    "n30_minus_n20": 0.014070210801504501,
+    "s6": 0.10153074940938422,
+    "s6_unit": "%",
+    "s6_limit": 1.0,
+    "s6_inside": true,
+    "class_differs_between_meshes": false
    }
   },
   {
@@ -220,7 +357,23 @@
      "class": "PASS; inside the reference's own spread",
      "minus_t71": 0.06580049118387876,
      "class_differs_from_t71": false
+    },
+    "zhou_n30": {
+     "ours": 13.85961267002519,
+     "rel_pct": -0.002794588562837763,
+     "pp": null,
+     "class": "PASS; inside the reference's own spread",
+     "minus_t71": 0.07763253148614702,
+     "class_differs_from_t71": false
     }
+   },
+   "mesh": {
+    "n30_minus_n20": 0.011832040302268254,
+    "s6": 0.08537064190731192,
+    "s6_unit": "%",
+    "s6_limit": 1.0,
+    "s6_inside": true,
+    "class_differs_between_meshes": false
    }
   },
   {
@@ -243,7 +396,23 @@
      "class": "RED; outside the reference's own spread",
      "minus_t71": -0.0047938597504606495,
      "class_differs_from_t71": false
+    },
+    "zhou_n30": {
+     "ours": -1.3995187780626204,
+     "rel_pct": 14.714653939559042,
+     "pp": null,
+     "class": "RED; outside the reference's own spread",
+     "minus_t71": -0.0076450462863426605,
+     "class_differs_from_t71": false
     }
+   },
+   "mesh": {
+    "n30_minus_n20": -0.002851186535882011,
+    "s6": 0.20372620793477347,
+    "s6_unit": "%",
+    "s6_limit": 1.0,
+    "s6_inside": true,
+    "class_differs_between_meshes": false
    }
   },
   {
@@ -266,7 +435,23 @@
      "class": "RED; outside the reference's own spread",
      "minus_t71": -0.004641262342569119,
      "class_differs_from_t71": false
+    },
+    "zhou_n30": {
+     "ours": -1.4129667335012595,
+     "rel_pct": 15.816945368955704,
+     "pp": null,
+     "class": "RED; outside the reference's own spread",
+     "minus_t71": -0.0067176431989923735,
+     "class_differs_from_t71": false
     }
+   },
+   "mesh": {
+    "n30_minus_n20": -0.0020763808564232544,
+    "s6": 0.14695185719468817,
+    "s6_unit": "%",
+    "s6_limit": 1.0,
+    "s6_inside": true,
+    "class_differs_between_meshes": false
    }
   },
   {
@@ -289,7 +474,23 @@
      "class": "PASS; inside the reference's own spread",
      "minus_t71": 0.13769967324662202,
      "class_differs_from_t71": false
+    },
+    "zhou_n30": {
+     "ours": -3.6049548643202747,
+     "rel_pct": 0.13763512000761757,
+     "pp": null,
+     "class": "PASS; inside the reference's own spread",
+     "minus_t71": 0.1586799278221509,
+     "class_differs_from_t71": false
     }
+   },
+   "mesh": {
+    "n30_minus_n20": 0.02098025457552888,
+    "s6": 0.5819838351702744,
+    "s6_unit": "%",
+    "s6_limit": 1.0,
+    "s6_inside": true,
+    "class_differs_between_meshes": false
    }
   },
   {
@@ -312,7 +513,23 @@
      "class": "RED; outside the reference's own spread",
      "minus_t71": 0.11440843722890692,
      "class_differs_from_t71": false
+    },
+    "zhou_n30": {
+     "ours": -3.5612219625180264,
+     "rel_pct": -1.0771677078326047,
+     "pp": null,
+     "class": "PASS; inside the reference's own spread",
+     "minus_t71": -0.2292659873357552,
+     "class_differs_from_t71": true
     }
+   },
+   "mesh": {
+    "n30_minus_n20": -0.34367442456466213,
+    "s6": 9.650463469613701,
+    "s6_unit": "%",
+    "s6_limit": 1.0,
+    "s6_inside": false,
+    "class_differs_between_meshes": true
    }
   },
   {
@@ -335,7 +552,23 @@
      "class": "RED; outside the reference's own spread",
      "minus_t71": 0.11079440464663204,
      "class_differs_from_t71": false
+    },
+    "zhou_n30": {
+     "ours": -3.5677916375234844,
+     "rel_pct": -0.8946767354587659,
+     "pp": null,
+     "class": "PASS; inside the reference's own spread",
+     "minus_t71": -0.25214691274868395,
+     "class_differs_from_t71": true
     }
+   },
+   "mesh": {
+    "n30_minus_n20": -0.362941317395316,
+    "s6": 10.172716186061947,
+    "s6_unit": "%",
+    "s6_limit": 1.0,
+    "s6_inside": false,
+    "class_differs_between_meshes": true
    }
   }
  ],
@@ -402,6 +635,69 @@
     }
    ],
    "misses": []
+  },
+  "zhou_n30": {
+   "hit": true,
+   "word": "HIT",
+   "items": [
+    {
+     "row": "Z1",
+     "predicted": "PASS",
+     "measured": "PASS",
+     "rel_pct": 0.5718149783907833,
+     "hit": true
+    },
+    {
+     "row": "Z2",
+     "predicted": "PASS",
+     "measured": "PASS",
+     "rel_pct": 1.7731754466192573,
+     "hit": true
+    },
+    {
+     "row": "Z3",
+     "predicted": "PASS",
+     "measured": "PASS",
+     "rel_pct": 2.722075738493235,
+     "hit": true
+    },
+    {
+     "row": "Z4",
+     "predicted": "PASS",
+     "measured": "PASS",
+     "rel_pct": 3.6494574826100967,
+     "hit": true
+    },
+    {
+     "row": "Z7",
+     "predicted": "PASS",
+     "measured": "PASS",
+     "rel_pct": -0.013864725655809984,
+     "hit": true
+    },
+    {
+     "row": "Z8",
+     "predicted": "RED",
+     "measured": "RED",
+     "rel_pct": 14.714653939559042,
+     "hit": true
+    },
+    {
+     "row": "Z5",
+     "predicted": 1.9,
+     "measured": 1.8591610042120017,
+     "miss_pp": -0.04083899578799821,
+     "hit": true
+    },
+    {
+     "row": "Z6",
+     "predicted": 1.7,
+     "measured": 1.6891009740390501,
+     "miss_pp": -0.010899025960949826,
+     "hit": true
+    }
+   ],
+   "misses": []
   }
  },
  "z9a": {
@@ -412,6 +708,15 @@
    "flat_cut_reread_deg": -3.629139905815659,
    "ring_minus_flat_cut_deg": -0.017762033989995984,
    "csv_minus_reread_of_the_feeding_estimator_deg": 0.0032047869198552625,
+   "field": "mean of the snapshots 54 / 56 / 58 / 60 s (means.npz); information, no class"
+  },
+  "zhou_n30": {
+   "fed_by": "flat_cut",
+   "value_definition": "per-window csv, last whole revolution: the twist the run's estimator fed the BEM at the outermost strip",
+   "ring_read_deg": -3.6265471163884397,
+   "flat_cut_reread_deg": -3.6081451974507153,
+   "ring_minus_flat_cut_deg": -0.01840191893772447,
+   "csv_minus_reread_of_the_feeding_estimator_deg": 0.0031903331304405924,
    "field": "mean of the snapshots 54 / 56 / 58 / 60 s (means.npz); information, no class"
   }
  }

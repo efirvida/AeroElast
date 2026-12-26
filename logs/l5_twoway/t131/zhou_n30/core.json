@@ -1,0 +1,5 @@
+{
+ "run": "/scratch/leahk/eduardo.donestevez/l5_twoway/t131/zhou_n30-11800874",
+ "core": "tools/l5tw_t5f_core.py",
+ "means_sha256": "8c519dc5788ca8558a51549060be5e9bc95d7d0519ad4234c324a99f87a9b1fc"
+}

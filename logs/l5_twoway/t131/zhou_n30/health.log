@@ -1,0 +1,8 @@
+PASS G-S job COMPLETED 0:0 [COMPLETED|0:0]
+PASS SLURM log: both participants exit 0, COMPLETE
+PASS in-job proof T131 PROOF OK
+PASS case = production case + exactly the recorded lines
+PASS health (T61 verdict and drift) against the T126 reference AND the T71 reference
+PASS bem_root_failures.csv present and observable
+PASS flat_cut line of fluid.log, fallback strips listed
+zhou_n30 (T131 names): READABLE

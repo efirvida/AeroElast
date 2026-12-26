@@ -1,0 +1,10 @@
+--------------------------------------------------------------------------
+WARNING: There is at least non-excluded one OpenFabrics device found,
+but there are no active ports detected (or Open MPI was unable to use
+them).  This is most certainly not what you wanted.  Check your
+cables, subnet manager configuration, etc.  The openib BTL will be
+ignored for this job.
+
+  Local host: sdumont6248
+--------------------------------------------------------------------------
+zhou_n30: report and Zhou read written to /scratch/leahk/eduardo.donestevez/fem-shell/logs/l5_twoway/t131/zhou_n30

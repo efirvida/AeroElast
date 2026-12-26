@@ -1,0 +1,14 @@
+{
+ "case": "zhou_n30",
+ "run": "/scratch/leahk/eduardo.donestevez/l5_twoway/t131/zhou_n30-11800874",
+ "rigid": "/scratch/leahk/eduardo.donestevez/fem-shell/logs/l5_twoway/t131/rigid_n30.json",
+ "rigid_sha256": "4dd6023094c15ae606c22535606ef37e6206cb1b91a7a2bbca22b9492a9b131b",
+ "sha256": {
+  "means.npz": "8c519dc5788ca8558a51549060be5e9bc95d7d0519ad4234c324a99f87a9b1fc",
+  "report.json": "abfecf3acf4bb1975422567ae88a6df771bf8c98905c32210c8fa16196e5d572",
+  "zhou.json": "8e41f0fe99a294236ce456e3fe4c264f179014165e8a12748fcf82e469eba063"
+ },
+ "zhou_read": "/scratch/leahk/eduardo.donestevez/fem-shell/logs/l5_twoway/t71/zhou_read.py",
+ "zhou_read_sha256": "342bc4fed6b497241fb87fa8db7c415aa1abc4dd63b4ebe27df2b7d69765cf3d",
+ "snapshot_spread_block": "the run's snapshots"
+}

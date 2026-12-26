@@ -1,0 +1,9 @@
+--------------------------------------------------------------------------
+WARNING: There was an error initializing an OpenFabrics device.
+
+  Local host:   sdumont6248
+  Local device: mlx5_0
+--------------------------------------------------------------------------
+snapshots [54.0, 56.0, 58.0, 60.0]; 83953 nodes; sum F (rotor frame) = [ 97755.55641388 757430.22506183  37734.62664651]; max |U| = [ 1.40321648 13.88035485  0.91176677]; written /scratch/leahk/eduardo.donestevez/fem-shell/logs/l5_twoway/t131/zhou_n30/means.npz
+sampling error (tip displacement, snapshot mean vs whole-revolution mean): X -0.0098 m (-0.690 %); Y -0.0020 m (-0.014 %); Z -0.0001 m (-0.008 %)
+zhou_n30: core: tools/l5tw_t5f_core.py
