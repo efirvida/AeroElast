@@ -1,0 +1,418 @@
+{
+ "stand_in": false,
+ "estimator": "flat_cut",
+ "preset_sha256": "d34c05136c39b97dc145b7483b431b93b6c285e8c140e59326a6725d60cc43ce",
+ "definition": "Z1 - Z6 CCBlade's integral; rows, references, bands and classes of logs/l5_twoway/t71/README.md section 2",
+ "columns": {
+  "zhou_n20": {
+   "state": "read",
+   "run": "/scratch/leahk/eduardo.donestevez/l5_twoway/t131/zhou_n20-11800873",
+   "coupling_mesh": [
+    33091,
+    33138
+   ],
+   "health_references": [
+    "t126_ref_11790528",
+    "t71_ref_t32_11782182"
+   ],
+   "root_failures": "recorded, none",
+   "estimator_line": "BEM twist estimator flat_cut: 52 of 53 strips",
+   "fallback_strips": [
+    0
+   ],
+   "tip_strip_fed_by": "flat_cut"
+  },
+  "zhou_n30": {
+   "state": "run not finished (job 11800874: RUNNING|0:0)"
+  }
+ },
+ "checks": {
+  "zhou_n20": {
+   "long read is of the run": true,
+   "read stamp is of the run": true,
+   "products unchanged since the read step": true,
+   "twin is of the run's own case/fluid.yaml": true,
+   "twin of the Zhou read = this twin": true,
+   "mesh of the run = mesh of the twin": true,
+   "twin built at the run's N on the frozen snapshot, corrected mesher": true,
+   "strips of the estimator line = strips of the twin": true
+  }
+ },
+ "rows": [
+  {
+   "id": "Z1",
+   "row": "thrust MN, rigid twin (T71)",
+   "zhou": 2.53,
+   "zhou_alm_gebt": null,
+   "diagnostic": false,
+   "t71": {
+    "ours": 2.5444669189532867,
+    "rel_pct": 0.5718149783907833,
+    "pp": null,
+    "class": "PASS"
+   },
+   "columns": {
+    "zhou_n20": {
+     "ours": 2.5444669189532867,
+     "rel_pct": 0.5718149783907833,
+     "pp": null,
+     "class": "PASS",
+     "minus_t71": 0.0,
+     "class_differs_from_t71": false
+    }
+   }
+  },
+  {
+   "id": "Z2",
+   "row": "power MW, rigid twin",
+   "zhou": 16.11,
+   "zhou_alm_gebt": null,
+   "diagnostic": false,
+   "t71": {
+    "ours": 16.39565856445036,
+    "rel_pct": 1.7731754466192573,
+    "pp": null,
+    "class": "PASS"
+   },
+   "columns": {
+    "zhou_n20": {
+     "ours": 16.39565856445036,
+     "rel_pct": 1.7731754466192573,
+     "pp": null,
+     "class": "PASS",
+     "minus_t71": 0.0,
+     "class_differs_from_t71": false
+    }
+   }
+  },
+  {
+   "id": "Z3",
+   "row": "thrust MN, flexible (last-revolution mean)",
+   "zhou": 2.2,
+   "zhou_alm_gebt": null,
+   "diagnostic": false,
+   "t71": {
+    "ours": 2.250767667506297,
+    "rel_pct": 2.307621250286229,
+    "pp": null,
+    "class": "PASS"
+   },
+   "columns": {
+    "zhou_n20": {
+     "ours": 2.257532510075567,
+     "rel_pct": 2.61511409434394,
+     "pp": null,
+     "class": "PASS",
+     "minus_t71": 0.006764842569269902,
+     "class_differs_from_t71": false
+    }
+   }
+  },
+  {
+   "id": "Z4",
+   "row": "power MW, flexible",
+   "zhou": 14.76,
+   "zhou_alm_gebt": null,
+   "diagnostic": false,
+   "t71": {
+    "ours": 15.273029420654911,
+    "rel_pct": 3.4758090830278476,
+    "pp": null,
+    "class": "PASS"
+   },
+   "columns": {
+    "zhou_n20": {
+     "ours": 15.291992367758185,
+     "rel_pct": 3.60428433440505,
+     "pp": null,
+     "class": "PASS",
+     "minus_t71": 0.018962947103274175,
+     "class_differs_from_t71": false
+    }
+   }
+  },
+  {
+   "id": "Z5",
+   "row": "flex-minus-rigid thrust % of rigid",
+   "zhou": -13.043478260869552,
+   "zhou_alm_gebt": null,
+   "diagnostic": false,
+   "t71": {
+    "ours": -11.542663386946595,
+    "rel_pct": -11.506247366742684,
+    "pp": 1.5008148739229572,
+    "class": "resolved gap (> 0.2 pp), to explain"
+   },
+   "columns": {
+    "zhou_n20": {
+     "ours": -11.276798560059687,
+     "rel_pct": -13.544544372875645,
+     "pp": 1.7666797008098651,
+     "class": "resolved gap (> 0.2 pp), to explain",
+     "minus_t71": 0.26586482688690793,
+     "class_differs_from_t71": false
+    }
+   }
+  },
+  {
+   "id": "Z6",
+   "row": "flex-minus-rigid power % of rigid",
+   "zhou": -8.379888268156423,
+   "zhou_alm_gebt": null,
+   "diagnostic": false,
+   "t71": {
+    "ours": -6.847112236342701,
+    "rel_pct": -18.291127312977085,
+    "pp": 1.5327760318137216,
+    "class": "resolved gap (> 0.2 pp), to explain"
+   },
+   "columns": {
+    "zhou_n20": {
+     "ours": -6.73145389283224,
+     "rel_pct": -19.671316878868584,
+     "pp": 1.6484343753241824,
+     "class": "resolved gap (> 0.2 pp), to explain",
+     "minus_t71": 0.11565834351046078,
+     "class_differs_from_t71": false
+    }
+   }
+  },
+  {
+   "id": "Z7",
+   "row": "tip flap m, BeamDyn-like axis read z 117",
+   "zhou": 13.86,
+   "zhou_alm_gebt": 14.1,
+   "diagnostic": false,
+   "t71": {
+    "ours": 13.778244905856136,
+    "rel_pct": -0.5898635941115726,
+    "pp": null,
+    "class": "PASS; inside the reference's own spread"
+   },
+   "columns": {
+    "zhou_n20": {
+     "ours": 13.8440081382226,
+     "rel_pct": -0.11538139810532977,
+     "pp": null,
+     "class": "PASS; inside the reference's own spread",
+     "minus_t71": 0.06576323236646431,
+     "class_differs_from_t71": false
+    }
+   }
+  },
+  {
+   "id": "Z7d",
+   "row": "tip flap m, tip node (csv Tip Disp Y)",
+   "zhou": 13.86,
+   "zhou_alm_gebt": 14.1,
+   "diagnostic": true,
+   "t71": {
+    "ours": 13.781980138539042,
+    "rel_pct": -0.5629138633546638,
+    "pp": null,
+    "class": "PASS; inside the reference's own spread"
+   },
+   "columns": {
+    "zhou_n20": {
+     "ours": 13.847780629722921,
+     "rel_pct": -0.08816284471196978,
+     "pp": null,
+     "class": "PASS; inside the reference's own spread",
+     "minus_t71": 0.06580049118387876,
+     "class_differs_from_t71": false
+    }
+   }
+  },
+  {
+   "id": "Z8",
+   "row": "tip edge m, axis read z 117 (BD frame)",
+   "zhou": -1.22,
+   "zhou_alm_gebt": -1.27,
+   "diagnostic": false,
+   "t71": {
+    "ours": -1.3918737317762777,
+    "rel_pct": 14.088010801334239,
+    "pp": null,
+    "class": "RED; outside the reference's own spread"
+   },
+   "columns": {
+    "zhou_n20": {
+     "ours": -1.3966675915267384,
+     "rel_pct": 14.480950125142499,
+     "pp": null,
+     "class": "RED; outside the reference's own spread",
+     "minus_t71": -0.0047938597504606495,
+     "class_differs_from_t71": false
+    }
+   }
+  },
+  {
+   "id": "Z8d",
+   "row": "tip edge m, tip node (csv Tip Disp X, sign flipped)",
+   "zhou": -1.22,
+   "zhou_alm_gebt": -1.27,
+   "diagnostic": true,
+   "t71": {
+    "ours": -1.406249090302267,
+    "rel_pct": 15.266318877235019,
+    "pp": null,
+    "class": "RED; outside the reference's own spread"
+   },
+   "columns": {
+    "zhou_n20": {
+     "ours": -1.4108903526448362,
+     "rel_pct": 15.646750216789851,
+     "pp": null,
+     "class": "RED; outside the reference's own spread",
+     "minus_t71": -0.004641262342569119,
+     "class_differs_from_t71": false
+    }
+   }
+  },
+  {
+   "id": "Z9a",
+   "row": "tip torsion deg, production tip strip (r 120.97)",
+   "zhou": -3.6,
+   "zhou_alm_gebt": -3.77,
+   "diagnostic": false,
+   "t71": {
+    "ours": -3.7636347921424256,
+    "rel_pct": 4.5454108928451475,
+    "pp": null,
+    "class": "PASS; inside the reference's own spread"
+   },
+   "columns": {
+    "zhou_n20": {
+     "ours": -3.6259351188958036,
+     "rel_pct": 0.720419969327879,
+     "pp": null,
+     "class": "PASS; inside the reference's own spread",
+     "minus_t71": 0.13769967324662202,
+     "class_differs_from_t71": false
+    }
+   }
+  },
+  {
+   "id": "Z9b",
+   "row": "tip torsion deg, rigid-slab, extrapolated to z 117",
+   "zhou": -3.6,
+   "zhou_alm_gebt": -3.77,
+   "diagnostic": false,
+   "t71": {
+    "ours": -3.331955975182271,
+    "rel_pct": -7.445667356048025,
+    "pp": null,
+    "class": "RED; outside the reference's own spread"
+   },
+   "columns": {
+    "zhou_n20": {
+     "ours": -3.2175475379533642,
+     "rel_pct": -10.623679501295435,
+     "pp": null,
+     "class": "RED; outside the reference's own spread",
+     "minus_t71": 0.11440843722890692,
+     "class_differs_from_t71": false
+    }
+   }
+  },
+  {
+   "id": "Z9c",
+   "row": "tip torsion deg, rigid-slab, last slab (no extrapolation)",
+   "zhou": -3.6,
+   "zhou_alm_gebt": -3.77,
+   "diagnostic": false,
+   "t71": {
+    "ours": -3.3156447247748004,
+    "rel_pct": -7.898757645144439,
+    "pp": null,
+    "class": "RED; outside the reference's own spread"
+   },
+   "columns": {
+    "zhou_n20": {
+     "ours": -3.2048503201281684,
+     "rel_pct": -10.976379996439768,
+     "pp": null,
+     "class": "RED; outside the reference's own spread",
+     "minus_t71": 0.11079440464663204,
+     "class_differs_from_t71": false
+    }
+   }
+  }
+ ],
+ "prediction": {
+  "zhou_n20": {
+   "hit": true,
+   "word": "HIT",
+   "items": [
+    {
+     "row": "Z1",
+     "predicted": "PASS",
+     "measured": "PASS",
+     "rel_pct": 0.5718149783907833,
+     "hit": true
+    },
+    {
+     "row": "Z2",
+     "predicted": "PASS",
+     "measured": "PASS",
+     "rel_pct": 1.7731754466192573,
+     "hit": true
+    },
+    {
+     "row": "Z3",
+     "predicted": "PASS",
+     "measured": "PASS",
+     "rel_pct": 2.61511409434394,
+     "hit": true
+    },
+    {
+     "row": "Z4",
+     "predicted": "PASS",
+     "measured": "PASS",
+     "rel_pct": 3.60428433440505,
+     "hit": true
+    },
+    {
+     "row": "Z7",
+     "predicted": "PASS",
+     "measured": "PASS",
+     "rel_pct": -0.11538139810532977,
+     "hit": true
+    },
+    {
+     "row": "Z8",
+     "predicted": "RED",
+     "measured": "RED",
+     "rel_pct": 14.480950125142499,
+     "hit": true
+    },
+    {
+     "row": "Z5",
+     "predicted": 1.9,
+     "measured": 1.7666797008098651,
+     "miss_pp": -0.13332029919013477,
+     "hit": true
+    },
+    {
+     "row": "Z6",
+     "predicted": 1.7,
+     "measured": 1.6484343753241824,
+     "miss_pp": -0.0515656246758176,
+     "hit": true
+    }
+   ],
+   "misses": []
+  }
+ },
+ "z9a": {
+  "zhou_n20": {
+   "fed_by": "flat_cut",
+   "value_definition": "per-window csv, last whole revolution: the twist the run's estimator fed the BEM at the outermost strip",
+   "ring_read_deg": -3.646901939805655,
+   "flat_cut_reread_deg": -3.629139905815659,
+   "ring_minus_flat_cut_deg": -0.017762033989995984,
+   "csv_minus_reread_of_the_feeding_estimator_deg": 0.0032047869198552625,
+   "field": "mean of the snapshots 54 / 56 / 58 / 60 s (means.npz); information, no class"
+  }
+ }
+}

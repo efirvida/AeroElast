@@ -51,3 +51,19 @@ estimator lines of fluid.log at 2026-12-26T10:49:28-03:00:
 10:48:59 [INFO] BEM twist weights: skin_arc (66210 skin wall edges)
 10:49:01 [INFO] BEM twist estimator flat_cut: 52 of 53 strips read the flat cut at their centre
 10:49:01 [WARNING] BEM twist estimator flat_cut: no skin element is cut at the centre of strips [0]; they read the ring (production) estimator
+fluid exit 0, solid exit 0, end 2026-12-26T14:03:55-03:00
+fluid coupling iterations logged: 36051
+bem_root_failures.csv: 303 rows after the header
+==> /scratch/leahk/eduardo.donestevez/l5_twoway/t131/zhou_n20-11800873/solid.log <==
+[Post-processing]
+
+Simulation completed successfully.
+
+==> /scratch/leahk/eduardo.donestevez/l5_twoway/t131/zhou_n20-11800873/fluid.log <==
+WARNING! could be spelling mistake, etc!
+There is one unused database option. It is:
+Option left: name:-pc_factor_mat_solver_type value: mumps source: environment
+estimator lines of fluid.log:
+10:49:01 [INFO] BEM twist estimator flat_cut: 52 of 53 strips read the flat cut at their centre
+10:49:01 [WARNING] BEM twist estimator flat_cut: no skin element is cut at the centre of strips [0]; they read the ring (production) estimator
+T131 zhou_n20 COMPLETE
