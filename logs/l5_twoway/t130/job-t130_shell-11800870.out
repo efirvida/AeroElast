@@ -1,0 +1,15 @@
+slurmstepd: error: Unable to create TMPDIR [/tmp/gpMbKU1H/gaCdBqdw]: No such file or directory
+slurmstepd: error: Setting TMPDIR to /tmp
+job 11800870 T130 STEP=shell TAGS=n20 n30 start 2026-12-26T10:26:17-03:00 node sdumont6262 snapshot HEAD 137b3dffb5d8646999192372d2905574e3c92592
+env overrides that reach the mesher: []
+86828c305944cb9726c3477f963078357b67b989cc3ff6da40f905e4af912525  tools/l5tw_t130_terms.py
+b242a7c2f008e481da8fbe29e3f3edf93b04214c028d6a0beb99d4cb73812991  tools/l5tw_t80_reverse_swap.py
+1a6566771a9e344232c634837b0d54f4f16581a3d75ed9911b4888aee85f3b99  tools/l5tw_t93_swap.py
+6ec59e491a1d26ab5115ac33f62b061a61936291ffb271d32311c9a58ca17e6c  tools/l5tw_t84_bd.py
+8a6e30d9bf92d48ff1419fc1c1b577e5b665f76714faeb29d69fc83b8468473b  tools/l5tw_t68_bd.py
+ad4c84385b5e9c2d48a8e67b1362cf7350fc8aa4a2f2a54acae18e96779980ff  tools/l5tw_t53_bd.py
+35877c3a24b5696671e5aea80d554aeda7cad82b2c84f174b0a80425474af2a9  /var/spool/slurmd/slurmd/job11800870/slurm_script
+IMPORT PROOF /scratch/leahk/eduardo.donestevez/tmp/l5_t126/snap/src/aeroelast/__init__.py /scratch/leahk/eduardo.donestevez/tmp/l5_t126/snap/src/_aeroelast/__init__.py
+shell n20: rc 0 at 2026-12-26T10:34:51-03:00
+shell n30: rc 0 at 2026-12-26T10:45:58-03:00
+end 2026-12-26T10:45:58-03:00 rc 0

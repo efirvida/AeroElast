@@ -1,0 +1,2236 @@
+{
+ "rule_sha256": "93411299107422d187b2c6364cd79a4d0f62fd201d73315aedcdd4e99f0449ae",
+ "task": "T130",
+ "reference": "OpenFAST BeamDyn style 0R",
+ "estimator": "flat_cut",
+ "mesher": "gmsh chord-scaled, corrected trailing-edge fill f7f18809",
+ "definition_D": "nodal at X + U",
+ "n20": {
+  "tag": "n20",
+  "run": "/scratch/leahk/eduardo.donestevez/l5_twoway/t126/cut_n20-11800099",
+  "W": {
+   "W1": {
+    "g": 0.5839723821488096,
+    "ours": -0.38704289750623316,
+    "q0": -0.9710152796550429,
+    "eps": {
+     "f": 0.022493326770281707,
+     "f_variant": "G1",
+     "s": 0.0010289227685010283,
+     "u": 3.699088133091166e-05,
+     "eps": 0.022516878104735415
+    },
+    "terms": [
+     {
+      "name": "I-read: production read - box_skin read",
+      "kind": "I",
+      "tier": "M",
+      "value": 0.09468530731586261
+     },
+     {
+      "name": "U-lin: box_skin read - BDlin",
+      "kind": "U",
+      "tier": "M",
+      "value": 0.2697258427963508
+     },
+     {
+      "name": "F-nl: BDlin - BDnl",
+      "kind": "F",
+      "tier": "M",
+      "value": 0.21085285688413213
+     },
+     {
+      "name": "U-clo: BDnl - q0",
+      "kind": "U",
+      "tier": "M",
+      "value": 0.008708375152464143
+     }
+    ],
+    "sum_residual": 0.0,
+    "station_reads_on_mean_field": {
+     "flat_cut": -0.38663501289072044,
+     "box_skin": -0.4817282048220958,
+     "ring": -0.3869890129573981
+    },
+    "row_definition_closure_deg": 0.00040788461551272137,
+    "closure_shown": false,
+    "BDlin": -0.7514540476184466,
+    "BDnl": -0.9623069045025787,
+    "class_T128": "diag RED-",
+    "class": {
+     "D": {
+      "class": "PARTLY",
+      "detail": {
+       "c": 0.21085285688413213,
+       "c_same": 0.21085285688413213,
+       "istar": 0.09468530731586261,
+       "hidden": [
+        "I-read: production read - box_skin read",
+        "U-lin: box_skin read - BDlin"
+       ],
+       "cancelling_F": false,
+       "remainder": 0.3731195252646775,
+       "excluded": [],
+       "share": 0.3610664876107137
+      }
+     },
+     "S": {
+      "class": "PARTLY",
+      "detail": {
+       "c": 0.21085285688413213,
+       "c_same": 0.21085285688413213,
+       "istar": 0.09468530731586261,
+       "hidden": [
+        "I-read: production read - box_skin read",
+        "U-lin: box_skin read - BDlin"
+       ],
+       "cancelling_F": false,
+       "remainder": 0.3731195252646775,
+       "excluded": [],
+       "share": 0.3610664876107137
+      }
+     },
+     "cancelling_pairs": []
+    },
+    "box_row": {
+     "g": 0.4892870748329471,
+     "terms": [
+      {
+       "name": "U-lin: box_skin read - BDlin",
+       "kind": "U",
+       "tier": "M",
+       "value": 0.2697258427963508
+      },
+      {
+       "name": "F-nl: BDlin - BDnl",
+       "kind": "F",
+       "tier": "M",
+       "value": 0.21085285688413213
+      },
+      {
+       "name": "U-clo: BDnl - q0",
+       "kind": "U",
+       "tier": "M",
+       "value": 0.008708375152464143
+      }
+     ],
+     "eps": 0.022588773075615156,
+     "s": 0.002074018211507045,
+     "class": {
+      "D": {
+       "class": "PARTLY",
+       "detail": {
+        "c": 0.21085285688413213,
+        "c_same": 0.21085285688413213,
+        "istar": 0.0,
+        "hidden": [
+         "U-lin: box_skin read - BDlin"
+        ],
+        "cancelling_F": false,
+        "remainder": 0.27843421794881495,
+        "excluded": [],
+        "share": 0.4309389471531038
+       }
+      },
+      "S": {
+       "class": "PARTLY",
+       "detail": {
+        "c": 0.21085285688413213,
+        "c_same": 0.21085285688413213,
+        "istar": 0.0,
+        "hidden": [
+         "U-lin: box_skin read - BDlin"
+        ],
+        "cancelling_F": false,
+        "remainder": 0.27843421794881495,
+        "excluded": [],
+        "share": 0.4309389471531038
+       }
+      },
+      "cancelling_pairs": []
+     }
+    }
+   },
+   "W2": {
+    "g": 0.592273120103213,
+    "ours": -1.9602768432210682,
+    "q0": -2.552549963324281,
+    "eps": {
+     "f": 0.05362913341280917,
+     "f_variant": "G2",
+     "s": 0.019754179075732736,
+     "u": 6.93698257330233e-05,
+     "eps": 0.05715169598303907
+    },
+    "terms": [
+     {
+      "name": "I-read: production read - box_skin read",
+      "kind": "I",
+      "tier": "M",
+      "value": -0.1173880840898609
+     },
+     {
+      "name": "U-lin: box_skin read - BDlin",
+      "kind": "U",
+      "tier": "M",
+      "value": 0.37100089180946916
+     },
+     {
+      "name": "F-nl: BDlin - BDnl",
+      "kind": "F",
+      "tier": "M",
+      "value": 0.36133158578845537
+     },
+     {
+      "name": "U-clo: BDnl - q0",
+      "kind": "U",
+      "tier": "M",
+      "value": -0.022671273404850645
+     }
+    ],
+    "sum_residual": 0.0,
+    "station_reads_on_mean_field": {
+     "flat_cut": -1.9594811369119909,
+     "box_skin": -1.8428887591312073,
+     "ring": -2.012178394430121
+    },
+    "row_definition_closure_deg": 0.0007957063090773264,
+    "closure_shown": false,
+    "BDlin": -2.2138896509406765,
+    "BDnl": -2.575221236729132,
+    "class_T128": "diag RED-",
+    "class": {
+     "D": {
+      "class": "PARTLY",
+      "detail": {
+       "c": 0.36133158578845537,
+       "c_same": 0.36133158578845537,
+       "istar": 0.0,
+       "hidden": [
+        "I-read: production read - box_skin read",
+        "U-lin: box_skin read - BDlin"
+       ],
+       "cancelling_F": false,
+       "remainder": 0.2309415343147576,
+       "excluded": [],
+       "share": 0.6100759489566023
+      }
+     },
+     "S": {
+      "class": "OPEN DEFECT (remainder)",
+      "detail": {
+       "c": 0,
+       "c_same": 0.0,
+       "istar": 0.0,
+       "hidden": [],
+       "cancelling_F": false,
+       "remainder": 0.592273120103213,
+       "excluded": [
+        "I-read: production read - box_skin read",
+        "U-lin: box_skin read - BDlin",
+        "F-nl: BDlin - BDnl"
+       ],
+       "share": 0.0
+      }
+     },
+     "cancelling_pairs": [
+      [
+       "I-read",
+       "U-lin"
+      ],
+      [
+       "I-read",
+       "F-nl"
+      ]
+     ]
+    },
+    "box_row": {
+     "g": 0.7096612041930739,
+     "terms": [
+      {
+       "name": "U-lin: box_skin read - BDlin",
+       "kind": "U",
+       "tier": "M",
+       "value": 0.37100089180946916
+      },
+      {
+       "name": "F-nl: BDlin - BDnl",
+       "kind": "F",
+       "tier": "M",
+       "value": 0.36133158578845537
+      },
+      {
+       "name": "U-clo: BDnl - q0",
+       "kind": "U",
+       "tier": "M",
+       "value": -0.022671273404850645
+      }
+     ],
+     "eps": 0.05425391268887079,
+     "s": 0.008209645502091245,
+     "class": {
+      "D": {
+       "class": "PARTLY",
+       "detail": {
+        "c": 0.36133158578845537,
+        "c_same": 0.36133158578845537,
+        "istar": 0.0,
+        "hidden": [
+         "U-lin: box_skin read - BDlin"
+        ],
+        "cancelling_F": false,
+        "remainder": 0.3483296184046185,
+        "excluded": [],
+        "share": 0.5091606863296274
+       }
+      },
+      "S": {
+       "class": "PARTLY",
+       "detail": {
+        "c": 0.36133158578845537,
+        "c_same": 0.36133158578845537,
+        "istar": 0.0,
+        "hidden": [
+         "U-lin: box_skin read - BDlin"
+        ],
+        "cancelling_F": false,
+        "remainder": 0.3483296184046185,
+        "excluded": [],
+        "share": 0.5091606863296274
+       }
+      },
+      "cancelling_pairs": []
+     }
+    }
+   },
+   "W3": {
+    "g": -0.37858694726996633,
+    "ours": -4.228515094597657,
+    "q0": -3.8499281473276903,
+    "eps": {
+     "f": 0.2010072682089028,
+     "f_variant": "G4",
+     "s": 0.014312558060551872,
+     "u": 0.00025017806098004414,
+     "eps": 0.20151633626111967
+    },
+    "terms": [
+     {
+      "name": "I-read: production read - box_skin read",
+      "kind": "I",
+      "tier": "M",
+      "value": -1.0006610594087442
+     },
+     {
+      "name": "U-lin: box_skin read - BDlin",
+      "kind": "U",
+      "tier": "M",
+      "value": 0.3427958316147657
+     },
+     {
+      "name": "F-nl: BDlin - BDnl",
+      "kind": "F",
+      "tier": "M",
+      "value": 0.4290929436466011
+     },
+     {
+      "name": "U-clo: BDnl - q0",
+      "kind": "U",
+      "tier": "M",
+      "value": -0.14981466312258895
+     }
+    ],
+    "sum_residual": 0.0,
+    "station_reads_on_mean_field": {
+     "flat_cut": -4.227453696132804,
+     "box_skin": -3.2278540351889125,
+     "ring": -4.214718066957757
+    },
+    "row_definition_closure_deg": 0.0010613984648522035,
+    "closure_shown": true,
+    "BDlin": -3.570649866803678,
+    "BDnl": -3.9997428104502792,
+    "class_T128": "NOT CLASSED (L274)",
+    "class": "NOT CLASSED (L274)",
+    "rule5_if_it_were_classed": {
+     "D": {
+      "class": "OPEN DEFECT (implementation)",
+      "detail": {
+       "c": 0.4290929436466011,
+       "c_same": 0.0,
+       "istar": 1.0006610594087442,
+       "hidden": [
+        "I-read: production read - box_skin read",
+        "U-lin: box_skin read - BDlin"
+       ],
+       "cancelling_F": false,
+       "remainder": -0.37858694726996633,
+       "excluded": [],
+       "share": -0.0
+      }
+     },
+     "S": {
+      "class": "OPEN DEFECT (remainder)",
+      "detail": {
+       "c": 0,
+       "c_same": 0.0,
+       "istar": 0.0,
+       "hidden": [],
+       "cancelling_F": false,
+       "remainder": -0.37858694726996633,
+       "excluded": [
+        "I-read: production read - box_skin read",
+        "U-lin: box_skin read - BDlin",
+        "F-nl: BDlin - BDnl"
+       ],
+       "share": -0.0
+      }
+     },
+     "cancelling_pairs": [
+      [
+       "I-read",
+       "U-lin"
+      ],
+      [
+       "I-read",
+       "F-nl"
+      ]
+     ]
+    },
+    "box_row": {
+     "g": 0.6220741121387778,
+     "terms": [
+      {
+       "name": "U-lin: box_skin read - BDlin",
+       "kind": "U",
+       "tier": "M",
+       "value": 0.3427958316147657
+      },
+      {
+       "name": "F-nl: BDlin - BDnl",
+       "kind": "F",
+       "tier": "M",
+       "value": 0.4290929436466011
+      },
+      {
+       "name": "U-clo: BDnl - q0",
+       "kind": "U",
+       "tier": "M",
+       "value": -0.14981466312258895
+      }
+     ],
+     "eps": 0.2059858013007452,
+     "s": 0.04501295230977531,
+     "class": {
+      "D": {
+       "class": "PARTLY",
+       "detail": {
+        "c": 0.4290929436466011,
+        "c_same": 0.4290929436466011,
+        "istar": 0.0,
+        "hidden": [
+         "U-lin: box_skin read - BDlin"
+        ],
+        "cancelling_F": false,
+        "remainder": 0.19298116849217672,
+        "excluded": [],
+        "share": 0.689777850056032
+       }
+      },
+      "S": {
+       "class": "PARTLY",
+       "detail": {
+        "c": 0.4290929436466011,
+        "c_same": 0.4290929436466011,
+        "istar": 0.0,
+        "hidden": [
+         "U-lin: box_skin read - BDlin"
+        ],
+        "cancelling_F": false,
+        "remainder": 0.19298116849217672,
+        "excluded": [],
+        "share": 0.689777850056032
+       }
+      },
+      "cancelling_pairs": []
+     }
+    }
+   }
+  },
+  "D": {
+   "D1": {
+    "g": -0.2985113184589423,
+    "ours": -4.14057209278243,
+    "q0": -3.842060774323488,
+    "replay_dead": -4.162547679951157,
+    "replay_follow": -2.23683334039515,
+    "AeroDyn_same_field": -3.405726850506563,
+    "eps": 0.2,
+    "class_T128": "resolved-",
+    "F_ax_guard_T128": {
+     "strip_identity_max_rel": 1.1189753197360375e-06,
+     "pass_recorded_1e-6": false,
+     "pass_preset_1e-9": false
+    },
+    "by_reading": {
+     "as_recorded": {
+      "terms": [
+       {
+        "name": "I-hand: coupled run - replay of its own mean field",
+        "kind": "I",
+        "tier": "M",
+        "value": 0.021975587168726385
+       },
+       {
+        "name": "I-dir: ours dead - ours follower (same field)",
+        "kind": "I",
+        "tier": "M",
+        "value": -1.9257143395560066
+       },
+       {
+        "name": "F-ax: nodal lever (linear-shell node positions lack the 2nd-order shortening)",
+        "kind": "F",
+        "tier": "M",
+        "value": 0.4089498055599954
+       },
+       {
+        "name": "U: ours follower - AeroDyn, minus F-ax",
+        "kind": "U",
+        "tier": "M",
+        "value": 0.7599437045514175
+       },
+       {
+        "name": "U-def: AeroDyn on OUR field - q0 (deformation seen by AeroDyn)",
+        "kind": "U",
+        "tier": "M",
+        "value": 0.43633392381692504
+       }
+      ],
+      "sum_residual": 0.0,
+      "class": {
+       "D": {
+        "class": "OPEN DEFECT (implementation)",
+        "detail": {
+         "c": 0.4089498055599954,
+         "c_same": 0.0,
+         "istar": 1.9257143395560066,
+         "hidden": [
+          "I-dir: ours dead - ours follower (same field)",
+          "U: ours follower - AeroDyn, minus F-ax",
+          "U-def: AeroDyn on OUR field - q0 (deformation seen by AeroDyn)"
+         ],
+         "cancelling_F": false,
+         "remainder": -0.2985113184589423,
+         "excluded": [],
+         "share": -0.0
+        }
+       },
+       "S": {
+        "class": "NOT DECIDABLE FROM STORED DATA",
+        "detail": {
+         "c": 0,
+         "c_same": 0.0,
+         "istar": 0.0,
+         "hidden": [],
+         "cancelling_F": false,
+         "remainder": -0.2985113184589423,
+         "excluded": [
+          "I-dir: ours dead - ours follower (same field)",
+          "F-ax: nodal lever (linear-shell node positions lack the 2nd-order shortening)",
+          "U: ours follower - AeroDyn, minus F-ax",
+          "U-def: AeroDyn on OUR field - q0 (deformation seen by AeroDyn)"
+         ],
+         "share": -0.0
+        }
+       },
+       "cancelling_pairs": [
+        [
+         "I-dir",
+         "F-ax"
+        ],
+        [
+         "I-dir",
+         "U"
+        ],
+        [
+         "I-dir",
+         "U-def"
+        ]
+       ]
+      }
+     },
+     "F_ax_missing": {
+      "terms": [
+       {
+        "name": "I-hand: coupled run - replay of its own mean field",
+        "kind": "I",
+        "tier": "M",
+        "value": 0.021975587168726385
+       },
+       {
+        "name": "I-dir: ours dead - ours follower (same field)",
+        "kind": "I",
+        "tier": "M",
+        "value": -1.9257143395560066
+       },
+       {
+        "name": "U: ours follower - AeroDyn (F-ax not separated)",
+        "kind": "U",
+        "tier": "M",
+        "value": 1.1688935101114128
+       },
+       {
+        "name": "U-def: AeroDyn on OUR field - q0 (deformation seen by AeroDyn)",
+        "kind": "U",
+        "tier": "M",
+        "value": 0.43633392381692504
+       }
+      ],
+      "sum_residual": 0.0,
+      "class": {
+       "D": {
+        "class": "OPEN DEFECT (implementation)",
+        "detail": {
+         "c": 0,
+         "c_same": 0.0,
+         "istar": 1.9257143395560066,
+         "hidden": [
+          "I-dir: ours dead - ours follower (same field)",
+          "U: ours follower - AeroDyn (F-ax not separated)",
+          "U-def: AeroDyn on OUR field - q0 (deformation seen by AeroDyn)"
+         ],
+         "cancelling_F": false,
+         "remainder": -0.2985113184589423,
+         "excluded": [],
+         "share": -0.0
+        }
+       },
+       "S": {
+        "class": "NOT DECIDABLE FROM STORED DATA",
+        "detail": {
+         "c": 0,
+         "c_same": 0.0,
+         "istar": 0.0,
+         "hidden": [],
+         "cancelling_F": false,
+         "remainder": -0.2985113184589423,
+         "excluded": [
+          "I-dir: ours dead - ours follower (same field)",
+          "U: ours follower - AeroDyn (F-ax not separated)",
+          "U-def: AeroDyn on OUR field - q0 (deformation seen by AeroDyn)"
+         ],
+         "share": -0.0
+        }
+       },
+       "cancelling_pairs": [
+        [
+         "I-dir",
+         "U"
+        ],
+        [
+         "I-dir",
+         "U-def"
+        ]
+       ]
+      }
+     }
+    },
+    "measured_split": {
+     "note": "T93b did not class D1 with the twin split (L213 (k)); the twin effects on D1 are listed, no class is issued from them",
+     "t_read": -1.3963062308050778,
+     "t_Fnl": 1.030738323770009,
+     "U_inst": -0.2015627934056825,
+     "U_rest": 1.0034646242576764
+    },
+    "twin_effects_pp": {
+     "flap": 0.07350627307617374,
+     "edge": 0.01083973631824664,
+     "twist": -0.8133749295032522,
+     "axial": 0.0961602198502498,
+     "all": -0.6378967172226075,
+     "Va": 1.3963062308050778,
+     "Vb": -1.030738323770009,
+     "Vab": 0.49858576764744145,
+     "additivity": 0.00502801696402555,
+     "additivity_ab": 0.13301786061237264
+    }
+   },
+   "D2": {
+    "g": -0.2977203347749464,
+    "ours": -4.139779258053069,
+    "q0": -3.842058923278122,
+    "replay_dead": -4.162547679951167,
+    "replay_follow": -2.23683334039515,
+    "AeroDyn_same_field": -3.405726115624741,
+    "eps": 0.2,
+    "class_T128": "resolved-",
+    "F_ax_guard_T128": {
+     "strip_identity_max_rel": 1.1189753197360375e-06,
+     "pass_recorded_1e-6": false,
+     "pass_preset_1e-9": false
+    },
+    "by_reading": {
+     "as_recorded": {
+      "terms": [
+       {
+        "name": "I-hand: coupled run - replay of its own mean field",
+        "kind": "I",
+        "tier": "M",
+        "value": 0.0227684218980988
+       },
+       {
+        "name": "I-dir: ours dead - ours follower (same field)",
+        "kind": "I",
+        "tier": "M",
+        "value": -1.9257143395560172
+       },
+       {
+        "name": "F-ax: nodal lever (linear-shell node positions lack the 2nd-order shortening)",
+        "kind": "F",
+        "tier": "M",
+        "value": 0.4089498055599954
+       },
+       {
+        "name": "U: ours follower - AeroDyn, minus F-ax",
+        "kind": "U",
+        "tier": "M",
+        "value": 0.7599429696695954
+       },
+       {
+        "name": "U-def: AeroDyn on OUR field - q0 (deformation seen by AeroDyn)",
+        "kind": "U",
+        "tier": "M",
+        "value": 0.4363328076533812
+       }
+      ],
+      "sum_residual": 0.0,
+      "class": {
+       "D": {
+        "class": "OPEN DEFECT (implementation)",
+        "detail": {
+         "c": 0.4089498055599954,
+         "c_same": 0.0,
+         "istar": 1.9257143395560172,
+         "hidden": [
+          "I-dir: ours dead - ours follower (same field)",
+          "U: ours follower - AeroDyn, minus F-ax",
+          "U-def: AeroDyn on OUR field - q0 (deformation seen by AeroDyn)"
+         ],
+         "cancelling_F": false,
+         "remainder": -0.2977203347749464,
+         "excluded": [],
+         "share": -0.0
+        }
+       },
+       "S": {
+        "class": "NOT DECIDABLE FROM STORED DATA",
+        "detail": {
+         "c": 0,
+         "c_same": 0.0,
+         "istar": 0.0,
+         "hidden": [],
+         "cancelling_F": false,
+         "remainder": -0.2977203347749464,
+         "excluded": [
+          "I-dir: ours dead - ours follower (same field)",
+          "F-ax: nodal lever (linear-shell node positions lack the 2nd-order shortening)",
+          "U: ours follower - AeroDyn, minus F-ax",
+          "U-def: AeroDyn on OUR field - q0 (deformation seen by AeroDyn)"
+         ],
+         "share": -0.0
+        }
+       },
+       "cancelling_pairs": [
+        [
+         "I-dir",
+         "F-ax"
+        ],
+        [
+         "I-dir",
+         "U"
+        ],
+        [
+         "I-dir",
+         "U-def"
+        ]
+       ]
+      }
+     },
+     "F_ax_missing": {
+      "terms": [
+       {
+        "name": "I-hand: coupled run - replay of its own mean field",
+        "kind": "I",
+        "tier": "M",
+        "value": 0.0227684218980988
+       },
+       {
+        "name": "I-dir: ours dead - ours follower (same field)",
+        "kind": "I",
+        "tier": "M",
+        "value": -1.9257143395560172
+       },
+       {
+        "name": "U: ours follower - AeroDyn (F-ax not separated)",
+        "kind": "U",
+        "tier": "M",
+        "value": 1.1688927752295908
+       },
+       {
+        "name": "U-def: AeroDyn on OUR field - q0 (deformation seen by AeroDyn)",
+        "kind": "U",
+        "tier": "M",
+        "value": 0.4363328076533812
+       }
+      ],
+      "sum_residual": 0.0,
+      "class": {
+       "D": {
+        "class": "OPEN DEFECT (implementation)",
+        "detail": {
+         "c": 0,
+         "c_same": 0.0,
+         "istar": 1.9257143395560172,
+         "hidden": [
+          "I-dir: ours dead - ours follower (same field)",
+          "U: ours follower - AeroDyn (F-ax not separated)",
+          "U-def: AeroDyn on OUR field - q0 (deformation seen by AeroDyn)"
+         ],
+         "cancelling_F": false,
+         "remainder": -0.2977203347749464,
+         "excluded": [],
+         "share": -0.0
+        }
+       },
+       "S": {
+        "class": "NOT DECIDABLE FROM STORED DATA",
+        "detail": {
+         "c": 0,
+         "c_same": 0.0,
+         "istar": 0.0,
+         "hidden": [],
+         "cancelling_F": false,
+         "remainder": -0.2977203347749464,
+         "excluded": [
+          "I-dir: ours dead - ours follower (same field)",
+          "U: ours follower - AeroDyn (F-ax not separated)",
+          "U-def: AeroDyn on OUR field - q0 (deformation seen by AeroDyn)"
+         ],
+         "share": -0.0
+        }
+       },
+       "cancelling_pairs": [
+        [
+         "I-dir",
+         "U"
+        ],
+        [
+         "I-dir",
+         "U-def"
+        ]
+       ]
+      }
+     }
+    }
+   },
+   "D3": {
+    "g": 1.6357991830948304,
+    "ours": -10.792931372299646,
+    "q0": -12.428730555394477,
+    "replay_dead": -10.78500313535099,
+    "replay_follow": -10.307367759107212,
+    "AeroDyn_same_field": -10.317780970365087,
+    "eps": 0.2,
+    "class_T128": "resolved+",
+    "by_reading": {
+     "as_recorded": {
+      "terms": [
+       {
+        "name": "I-hand: coupled run - replay of its own mean field",
+        "kind": "I",
+        "tier": "M",
+        "value": -0.007928236948655965
+       },
+       {
+        "name": "I-dir: ours dead - ours follower (same field)",
+        "kind": "I",
+        "tier": "M",
+        "value": -0.4776353762437786
+       },
+       {
+        "name": "F-aero: ours follower - AeroDyn (thrust has no lever, no moment)",
+        "kind": "F",
+        "tier": "M",
+        "value": 0.010413211257874977
+       },
+       {
+        "name": "U-def: AeroDyn on OUR field - q0 (deformation seen by AeroDyn)",
+        "kind": "U",
+        "tier": "M",
+        "value": 2.11094958502939
+       }
+      ],
+      "sum_residual": 0.0,
+      "class": {
+       "D": {
+        "class": "NOT DECIDABLE FROM STORED DATA",
+        "detail": {
+         "c": 0.010413211257874977,
+         "c_same": 0.010413211257874977,
+         "istar": 0.0,
+         "hidden": [
+          "I-dir: ours dead - ours follower (same field)",
+          "U-def: AeroDyn on OUR field - q0 (deformation seen by AeroDyn)"
+         ],
+         "cancelling_F": false,
+         "remainder": 1.6253859718369554,
+         "excluded": [],
+         "share": 0.006365824953020106
+        }
+       },
+       "S": {
+        "class": "NOT DECIDABLE FROM STORED DATA",
+        "detail": {
+         "c": 0.010413211257874977,
+         "c_same": 0.010413211257874977,
+         "istar": 0.0,
+         "hidden": [],
+         "cancelling_F": false,
+         "remainder": 1.6253859718369554,
+         "excluded": [
+          "I-dir: ours dead - ours follower (same field)",
+          "U-def: AeroDyn on OUR field - q0 (deformation seen by AeroDyn)"
+         ],
+         "share": 0.006365824953020106
+        }
+       },
+       "cancelling_pairs": [
+        [
+         "I-dir",
+         "U-def"
+        ]
+       ]
+      }
+     }
+    },
+    "measured_split": {
+     "reading": {
+      "pair_net": 0.0065538566869527415,
+      "terms_list": [
+       {
+        "name": "I-hand: coupled run - replay of its own mean field",
+        "kind": "I",
+        "tier": "M",
+        "value": -0.007928236948655965
+       },
+       {
+        "name": "I-dir: ours dead - ours follower (same field)",
+        "kind": "I",
+        "tier": "M",
+        "value": -0.4776353762437786
+       },
+       {
+        "name": "F-aero: ours follower - AeroDyn (thrust)",
+        "kind": "F",
+        "tier": "M",
+        "value": 0.010413211257874977
+       },
+       {
+        "name": "F-nl: the nonlinearity the shell lacks, in AeroDyn's frame (V-b)",
+        "kind": "F",
+        "tier": "M",
+        "value": 1.858180680780853
+       },
+       {
+        "name": "I-read: ring read of the panel, in AeroDyn's frame (V-a)",
+        "kind": "I",
+        "tier": "M",
+        "value": -1.8516268240939002
+       },
+       {
+        "name": "U-inst: D3(all) - q0 (instrument + field construction + DT)",
+        "kind": "U",
+        "tier": "M",
+        "value": -0.17309289656947868
+       },
+       {
+        "name": "U-rest: the part of the deformation term neither member explains",
+        "kind": "U",
+        "tier": "M",
+        "value": 2.277488624911916
+       }
+      ],
+      "D": {
+       "class": "PARTLY",
+       "detail": {
+        "c": 1.868593892038728,
+        "c_same": 1.868593892038728,
+        "istar": 0.0,
+        "hidden": [
+         "I-dir: ours dead - ours follower (same field)",
+         "I-read: ring read of the panel, in AeroDyn's frame (V-a)",
+         "U-rest: the part of the deformation term neither member explains"
+        ],
+        "cancelling_F": false,
+        "remainder": -0.23279470894389753,
+        "excluded": [],
+        "share": 1.1423125230466642
+       },
+       "terms": {
+        "I-hand": -0.007928236948655965,
+        "I-dir": -0.4776353762437786,
+        "F-aero": 0.010413211257874977,
+        "F-nl": 1.858180680780853,
+        "I-read": -1.8516268240939002,
+        "U-inst": -0.17309289656947868,
+        "U-rest": 2.277488624911916
+       }
+      },
+      "S": {
+       "class": "NOT DECIDABLE FROM STORED DATA",
+       "detail": {
+        "c": 0.010413211257874977,
+        "c_same": 0.010413211257874977,
+        "istar": 0.0,
+        "hidden": [],
+        "cancelling_F": false,
+        "remainder": 1.6253859718369554,
+        "excluded": [
+         "I-dir: ours dead - ours follower (same field)",
+         "F-nl: the nonlinearity the shell lacks, in AeroDyn's frame (V-b)",
+         "I-read: ring read of the panel, in AeroDyn's frame (V-a)",
+         "U-rest: the part of the deformation term neither member explains"
+        ],
+        "share": 0.006365824953020106
+       },
+       "terms": {
+        "I-hand": -0.007928236948655965,
+        "I-dir": -0.4776353762437786,
+        "F-aero": 0.010413211257874977,
+        "F-nl": 1.858180680780853,
+        "I-read": -1.8516268240939002,
+        "U-inst": -0.17309289656947868,
+        "U-rest": 2.277488624911916
+       }
+      }
+     },
+     "sum_residual": 0.0
+    },
+    "twin_effects_pp": {
+     "flap": 0.02322858764176594,
+     "edge": 0.008838417181456393,
+     "twist": -2.3963312032335704,
+     "axial": 0.08253112326408463,
+     "all": -2.2840424815988687,
+     "Va": 1.8516268240939002,
+     "Vb": -1.858180680780853,
+     "Vab": 0.013347045868327356,
+     "additivity": 0.002309406452605245,
+     "additivity_ab": 0.019900902555280098
+    }
+   }
+  },
+  "controls": {
+   "C1": {
+    "D1": {
+     "delta_twin": -0.34245568451789454,
+     "delta_q0": -0.2015627934056825,
+     "limit": 0.2,
+     "pass": null
+    },
+    "D3": {
+     "delta_twin": -0.21695279476322504,
+     "delta_q0": -0.17309289656947868,
+     "limit": 0.2,
+     "pass": false
+    }
+   },
+   "twin_gates_pass": true,
+   "twin_gates": {
+    "none": {
+     "G-B4'": true,
+     "G-field": true,
+     "lag_net": true,
+     "window": true
+    },
+    "flap": {
+     "G-B4'": true,
+     "G-field": true,
+     "lag_net": true,
+     "window": true
+    },
+    "edge": {
+     "G-B4'": true,
+     "G-field": true,
+     "lag_net": true,
+     "window": true
+    },
+    "twist": {
+     "G-B4'": true,
+     "G-field": true,
+     "lag_net": true,
+     "window": true
+    },
+    "axial": {
+     "G-B4'": true,
+     "G-field": true,
+     "lag_net": true,
+     "window": true
+    },
+    "all": {
+     "G-B4'": true,
+     "G-field": true,
+     "lag_net": true,
+     "window": true
+    },
+    "Va": {
+     "G-B4'": true,
+     "G-field": true,
+     "lag_net": true,
+     "window": true
+    },
+    "Vb": {
+     "G-B4'": true,
+     "G-field": true,
+     "lag_net": true,
+     "window": true
+    },
+    "Vab": {
+     "G-B4'": true,
+     "G-field": true,
+     "lag_net": true,
+     "window": true
+    }
+   },
+   "bd_gate_A3": true,
+   "estimators_effective": {
+    "flat_cut": [
+     "None",
+     "None"
+    ],
+    "box_skin": [
+     "None",
+     "None"
+    ],
+    "ring": [
+     "None",
+     "None"
+    ]
+   }
+  }
+ },
+ "n30": {
+  "tag": "n30",
+  "run": "/scratch/leahk/eduardo.donestevez/l5_twoway/t126/cut_n30-11800097",
+  "W": {
+   "W1": {
+    "g": 0.5850013049173107,
+    "ours": -0.38601397473773214,
+    "q0": -0.9710152796550429,
+    "eps": {
+     "f": 0.022493326770281707,
+     "f_variant": "G1",
+     "s": 0.0010289227685010283,
+     "u": 3.699088133091166e-05,
+     "eps": 0.022516878104735415
+    },
+    "terms": [
+     {
+      "name": "I-read: production read - box_skin read",
+      "kind": "I",
+      "tier": "M",
+      "value": 0.0936402118728566
+     },
+     {
+      "name": "U-lin: box_skin read - BDlin",
+      "kind": "U",
+      "tier": "M",
+      "value": 0.27732043924362076
+     },
+     {
+      "name": "F-nl: BDlin - BDnl",
+      "kind": "F",
+      "tier": "M",
+      "value": 0.20777188595225204
+     },
+     {
+      "name": "U-clo: BDnl - q0",
+      "kind": "U",
+      "tier": "M",
+      "value": 0.006268767848581325
+     }
+    ],
+    "sum_residual": 0.0,
+    "station_reads_on_mean_field": {
+     "flat_cut": -0.3856105923129878,
+     "box_skin": -0.47965418661058873,
+     "ring": -0.3861410106741312
+    },
+    "row_definition_closure_deg": 0.0004033824247443585,
+    "closure_shown": false,
+    "BDlin": -0.7569746258542095,
+    "BDnl": -0.9647465118064615,
+    "class_T128": "diag RED-",
+    "class": {
+     "D": {
+      "class": "PARTLY",
+      "detail": {
+       "c": 0.20777188595225204,
+       "c_same": 0.20777188595225204,
+       "istar": 0.0936402118728566,
+       "hidden": [
+        "I-read: production read - box_skin read",
+        "U-lin: box_skin read - BDlin"
+       ],
+       "cancelling_F": false,
+       "remainder": 0.3772294189650587,
+       "excluded": [],
+       "share": 0.355164824771836
+      }
+     },
+     "S": {
+      "class": "PARTLY",
+      "detail": {
+       "c": 0.20777188595225204,
+       "c_same": 0.20777188595225204,
+       "istar": 0.0936402118728566,
+       "hidden": [
+        "I-read: production read - box_skin read",
+        "U-lin: box_skin read - BDlin"
+       ],
+       "cancelling_F": false,
+       "remainder": 0.3772294189650587,
+       "excluded": [],
+       "share": 0.355164824771836
+      }
+     },
+     "cancelling_pairs": []
+    },
+    "box_row": {
+     "g": 0.49136109304445413,
+     "terms": [
+      {
+       "name": "U-lin: box_skin read - BDlin",
+       "kind": "U",
+       "tier": "M",
+       "value": 0.27732043924362076
+      },
+      {
+       "name": "F-nl: BDlin - BDnl",
+       "kind": "F",
+       "tier": "M",
+       "value": 0.20777188595225204
+      },
+      {
+       "name": "U-clo: BDnl - q0",
+       "kind": "U",
+       "tier": "M",
+       "value": 0.006268767848581325
+      }
+     ],
+     "eps": 0.022588773075615156,
+     "s": 0.002074018211507045,
+     "class": {
+      "D": {
+       "class": "PARTLY",
+       "detail": {
+        "c": 0.20777188595225204,
+        "c_same": 0.20777188595225204,
+        "istar": 0.0,
+        "hidden": [
+         "U-lin: box_skin read - BDlin"
+        ],
+        "cancelling_F": false,
+        "remainder": 0.2835892070922021,
+        "excluded": [],
+        "share": 0.42284969016351204
+       }
+      },
+      "S": {
+       "class": "PARTLY",
+       "detail": {
+        "c": 0.20777188595225204,
+        "c_same": 0.20777188595225204,
+        "istar": 0.0,
+        "hidden": [
+         "U-lin: box_skin read - BDlin"
+        ],
+        "cancelling_F": false,
+        "remainder": 0.2835892070922021,
+        "excluded": [],
+        "share": 0.42284969016351204
+       }
+      },
+      "cancelling_pairs": []
+     }
+    }
+   },
+   "W2": {
+    "g": 0.6120272991789457,
+    "ours": -1.9405226641453355,
+    "q0": -2.552549963324281,
+    "eps": {
+     "f": 0.05362913341280917,
+     "f_variant": "G2",
+     "s": 0.019754179075732736,
+     "u": 6.93698257330233e-05,
+     "eps": 0.05715169598303907
+    },
+    "terms": [
+     {
+      "name": "I-read: production read - box_skin read",
+      "kind": "I",
+      "tier": "M",
+      "value": -0.08942425951203692
+     },
+     {
+      "name": "U-lin: box_skin read - BDlin",
+      "kind": "U",
+      "tier": "M",
+      "value": 0.39649088689397227
+     },
+     {
+      "name": "F-nl: BDlin - BDnl",
+      "kind": "F",
+      "tier": "M",
+      "value": 0.35329348865704313
+     },
+     {
+      "name": "U-clo: BDnl - q0",
+      "kind": "U",
+      "tier": "M",
+      "value": -0.04833281686003277
+     }
+    ],
+    "sum_residual": 0.0,
+    "station_reads_on_mean_field": {
+     "flat_cut": -1.939715684360348,
+     "box_skin": -1.8510984046332986,
+     "ring": -1.890824011669497
+    },
+    "row_definition_closure_deg": 0.0008069797849874494,
+    "closure_shown": false,
+    "BDlin": -2.247589291527271,
+    "BDnl": -2.600882780184314,
+    "class_T128": "diag RED-",
+    "class": {
+     "D": {
+      "class": "PARTLY",
+      "detail": {
+       "c": 0.35329348865704313,
+       "c_same": 0.35329348865704313,
+       "istar": 0.0,
+       "hidden": [
+        "I-read: production read - box_skin read",
+        "U-lin: box_skin read - BDlin"
+       ],
+       "cancelling_F": false,
+       "remainder": 0.2587338105219026,
+       "excluded": [],
+       "share": 0.5772511930938338
+      }
+     },
+     "S": {
+      "class": "OPEN DEFECT (remainder)",
+      "detail": {
+       "c": 0,
+       "c_same": 0.0,
+       "istar": 0.0,
+       "hidden": [],
+       "cancelling_F": false,
+       "remainder": 0.6120272991789457,
+       "excluded": [
+        "I-read: production read - box_skin read",
+        "U-lin: box_skin read - BDlin",
+        "F-nl: BDlin - BDnl"
+       ],
+       "share": 0.0
+      }
+     },
+     "cancelling_pairs": [
+      [
+       "I-read",
+       "U-lin"
+      ],
+      [
+       "I-read",
+       "F-nl"
+      ]
+     ]
+    },
+    "box_row": {
+     "g": 0.7014515586909826,
+     "terms": [
+      {
+       "name": "U-lin: box_skin read - BDlin",
+       "kind": "U",
+       "tier": "M",
+       "value": 0.39649088689397227
+      },
+      {
+       "name": "F-nl: BDlin - BDnl",
+       "kind": "F",
+       "tier": "M",
+       "value": 0.35329348865704313
+      },
+      {
+       "name": "U-clo: BDnl - q0",
+       "kind": "U",
+       "tier": "M",
+       "value": -0.04833281686003277
+      }
+     ],
+     "eps": 0.05425391268887079,
+     "s": 0.008209645502091245,
+     "class": {
+      "D": {
+       "class": "PARTLY",
+       "detail": {
+        "c": 0.35329348865704313,
+        "c_same": 0.35329348865704313,
+        "istar": 0.0,
+        "hidden": [
+         "U-lin: box_skin read - BDlin"
+        ],
+        "cancelling_F": false,
+        "remainder": 0.3481580700339395,
+        "excluded": [],
+        "share": 0.5036605654085986
+       }
+      },
+      "S": {
+       "class": "PARTLY",
+       "detail": {
+        "c": 0.35329348865704313,
+        "c_same": 0.35329348865704313,
+        "istar": 0.0,
+        "hidden": [
+         "U-lin: box_skin read - BDlin"
+        ],
+        "cancelling_F": false,
+        "remainder": 0.3481580700339395,
+        "excluded": [],
+        "share": 0.5036605654085986
+       }
+      },
+      "cancelling_pairs": []
+     }
+    }
+   },
+   "W3": {
+    "g": -0.36427438920941446,
+    "ours": -4.214202536537105,
+    "q0": -3.8499281473276903,
+    "eps": {
+     "f": 0.2010072682089028,
+     "f_variant": "G4",
+     "s": 0.014312558060551872,
+     "u": 0.00025017806098004414,
+     "eps": 0.20151633626111967
+    },
+    "terms": [
+     {
+      "name": "I-read: production read - box_skin read",
+      "kind": "I",
+      "tier": "M",
+      "value": -0.941335549038417
+     },
+     {
+      "name": "U-lin: box_skin read - BDlin",
+      "kind": "U",
+      "tier": "M",
+      "value": 0.33326691097646854
+     },
+     {
+      "name": "F-nl: BDlin - BDnl",
+      "kind": "F",
+      "tier": "M",
+      "value": 0.4144656490450265
+     },
+     {
+      "name": "U-clo: BDnl - q0",
+      "kind": "U",
+      "tier": "M",
+      "value": -0.1706714001924925
+     }
+    ],
+    "sum_residual": 0.0,
+    "station_reads_on_mean_field": {
+     "flat_cut": -4.213117214197012,
+     "box_skin": -3.2728669874986878,
+     "ring": -4.199743431834483
+    },
+    "row_definition_closure_deg": 0.0010853223400930645,
+    "closure_shown": true,
+    "BDlin": -3.6061338984751563,
+    "BDnl": -4.020599547520183,
+    "class_T128": "NOT CLASSED (L274)",
+    "class": "NOT CLASSED (L274)",
+    "rule5_if_it_were_classed": {
+     "D": {
+      "class": "OPEN DEFECT (implementation)",
+      "detail": {
+       "c": 0.4144656490450265,
+       "c_same": 0.0,
+       "istar": 0.941335549038417,
+       "hidden": [
+        "I-read: production read - box_skin read",
+        "U-lin: box_skin read - BDlin"
+       ],
+       "cancelling_F": false,
+       "remainder": -0.36427438920941446,
+       "excluded": [],
+       "share": -0.0
+      }
+     },
+     "S": {
+      "class": "OPEN DEFECT (remainder)",
+      "detail": {
+       "c": 0,
+       "c_same": 0.0,
+       "istar": 0.0,
+       "hidden": [],
+       "cancelling_F": false,
+       "remainder": -0.36427438920941446,
+       "excluded": [
+        "I-read: production read - box_skin read",
+        "U-lin: box_skin read - BDlin",
+        "F-nl: BDlin - BDnl"
+       ],
+       "share": -0.0
+      }
+     },
+     "cancelling_pairs": [
+      [
+       "I-read",
+       "U-lin"
+      ],
+      [
+       "I-read",
+       "F-nl"
+      ]
+     ]
+    },
+    "box_row": {
+     "g": 0.5770611598290025,
+     "terms": [
+      {
+       "name": "U-lin: box_skin read - BDlin",
+       "kind": "U",
+       "tier": "M",
+       "value": 0.33326691097646854
+      },
+      {
+       "name": "F-nl: BDlin - BDnl",
+       "kind": "F",
+       "tier": "M",
+       "value": 0.4144656490450265
+      },
+      {
+       "name": "U-clo: BDnl - q0",
+       "kind": "U",
+       "tier": "M",
+       "value": -0.1706714001924925
+      }
+     ],
+     "eps": 0.2059858013007452,
+     "s": 0.04501295230977531,
+     "class": {
+      "D": {
+       "class": "PARTLY",
+       "detail": {
+        "c": 0.4144656490450265,
+        "c_same": 0.4144656490450265,
+        "istar": 0.0,
+        "hidden": [
+         "U-lin: box_skin read - BDlin"
+        ],
+        "cancelling_F": false,
+        "remainder": 0.16259551078397605,
+        "excluded": [],
+        "share": 0.7182352199337811
+       }
+      },
+      "S": {
+       "class": "PARTLY",
+       "detail": {
+        "c": 0.4144656490450265,
+        "c_same": 0.4144656490450265,
+        "istar": 0.0,
+        "hidden": [
+         "U-lin: box_skin read - BDlin"
+        ],
+        "cancelling_F": false,
+        "remainder": 0.16259551078397605,
+        "excluded": [],
+        "share": 0.7182352199337811
+       }
+      },
+      "cancelling_pairs": []
+     }
+    }
+   }
+  },
+  "D": {
+   "D1": {
+    "g": -0.28044065721575784,
+    "ours": -4.122501431539246,
+    "q0": -3.842060774323488,
+    "replay_dead": -4.144868170183392,
+    "replay_follow": -2.2181420092279414,
+    "AeroDyn_same_field": -3.3934581497531813,
+    "eps": 0.2,
+    "class_T128": "resolved-",
+    "F_ax_guard_T128": {
+     "strip_identity_max_rel": 1.3566021433986108e-06,
+     "pass_recorded_1e-6": false,
+     "pass_preset_1e-9": false
+    },
+    "by_reading": {
+     "as_recorded": {
+      "terms": [
+       {
+        "name": "I-hand: coupled run - replay of its own mean field",
+        "kind": "I",
+        "tier": "M",
+        "value": 0.022366738644145734
+       },
+       {
+        "name": "I-dir: ours dead - ours follower (same field)",
+        "kind": "I",
+        "tier": "M",
+        "value": -1.9267261609554502
+       },
+       {
+        "name": "F-ax: nodal lever (linear-shell node positions lack the 2nd-order shortening)",
+        "kind": "F",
+        "tier": "M",
+        "value": 0.4097828046748573
+       },
+       {
+        "name": "U: ours follower - AeroDyn, minus F-ax",
+        "kind": "U",
+        "tier": "M",
+        "value": 0.7655333358503826
+       },
+       {
+        "name": "U-def: AeroDyn on OUR field - q0 (deformation seen by AeroDyn)",
+        "kind": "U",
+        "tier": "M",
+        "value": 0.44860262457030675
+       }
+      ],
+      "sum_residual": 0.0,
+      "class": {
+       "D": {
+        "class": "OPEN DEFECT (implementation)",
+        "detail": {
+         "c": 0.4097828046748573,
+         "c_same": 0.0,
+         "istar": 1.9267261609554502,
+         "hidden": [
+          "I-dir: ours dead - ours follower (same field)",
+          "U: ours follower - AeroDyn, minus F-ax",
+          "U-def: AeroDyn on OUR field - q0 (deformation seen by AeroDyn)"
+         ],
+         "cancelling_F": false,
+         "remainder": -0.28044065721575784,
+         "excluded": [],
+         "share": -0.0
+        }
+       },
+       "S": {
+        "class": "NOT DECIDABLE FROM STORED DATA",
+        "detail": {
+         "c": 0,
+         "c_same": 0.0,
+         "istar": 0.0,
+         "hidden": [],
+         "cancelling_F": false,
+         "remainder": -0.28044065721575784,
+         "excluded": [
+          "I-dir: ours dead - ours follower (same field)",
+          "F-ax: nodal lever (linear-shell node positions lack the 2nd-order shortening)",
+          "U: ours follower - AeroDyn, minus F-ax",
+          "U-def: AeroDyn on OUR field - q0 (deformation seen by AeroDyn)"
+         ],
+         "share": -0.0
+        }
+       },
+       "cancelling_pairs": [
+        [
+         "I-dir",
+         "F-ax"
+        ],
+        [
+         "I-dir",
+         "U"
+        ],
+        [
+         "I-dir",
+         "U-def"
+        ]
+       ]
+      }
+     },
+     "F_ax_missing": {
+      "terms": [
+       {
+        "name": "I-hand: coupled run - replay of its own mean field",
+        "kind": "I",
+        "tier": "M",
+        "value": 0.022366738644145734
+       },
+       {
+        "name": "I-dir: ours dead - ours follower (same field)",
+        "kind": "I",
+        "tier": "M",
+        "value": -1.9267261609554502
+       },
+       {
+        "name": "U: ours follower - AeroDyn (F-ax not separated)",
+        "kind": "U",
+        "tier": "M",
+        "value": 1.17531614052524
+       },
+       {
+        "name": "U-def: AeroDyn on OUR field - q0 (deformation seen by AeroDyn)",
+        "kind": "U",
+        "tier": "M",
+        "value": 0.44860262457030675
+       }
+      ],
+      "sum_residual": 0.0,
+      "class": {
+       "D": {
+        "class": "OPEN DEFECT (implementation)",
+        "detail": {
+         "c": 0,
+         "c_same": 0.0,
+         "istar": 1.9267261609554502,
+         "hidden": [
+          "I-dir: ours dead - ours follower (same field)",
+          "U: ours follower - AeroDyn (F-ax not separated)",
+          "U-def: AeroDyn on OUR field - q0 (deformation seen by AeroDyn)"
+         ],
+         "cancelling_F": false,
+         "remainder": -0.28044065721575784,
+         "excluded": [],
+         "share": -0.0
+        }
+       },
+       "S": {
+        "class": "NOT DECIDABLE FROM STORED DATA",
+        "detail": {
+         "c": 0,
+         "c_same": 0.0,
+         "istar": 0.0,
+         "hidden": [],
+         "cancelling_F": false,
+         "remainder": -0.28044065721575784,
+         "excluded": [
+          "I-dir: ours dead - ours follower (same field)",
+          "U: ours follower - AeroDyn (F-ax not separated)",
+          "U-def: AeroDyn on OUR field - q0 (deformation seen by AeroDyn)"
+         ],
+         "share": -0.0
+        }
+       },
+       "cancelling_pairs": [
+        [
+         "I-dir",
+         "U"
+        ],
+        [
+         "I-dir",
+         "U-def"
+        ]
+       ]
+      }
+     }
+    },
+    "measured_split": {
+     "note": "T93b did not class D1 with the twin split (L213 (k)); the twin effects on D1 are listed, no class is issued from them",
+     "t_read": -1.2293745293741831,
+     "t_Fnl": 0.9963819654444039,
+     "U_inst": -0.2015627934056825,
+     "U_rest": 0.8831579819057684
+    },
+    "twin_effects_pp": {
+     "flap": 0.07436823469941789,
+     "edge": 0.011147777980125007,
+     "twist": -0.8256220633758087,
+     "axial": 0.09547832582392779,
+     "all": -0.6501654179759893,
+     "Va": 1.2293745293741831,
+     "Vb": -0.9963819654444039,
+     "Vab": 0.3393774675445327,
+     "additivity": 0.0055376931036512644,
+     "additivity_ab": 0.1063849036147535
+    }
+   },
+   "D2": {
+    "g": -0.2795774162192721,
+    "ours": -4.121636339497394,
+    "q0": -3.842058923278122,
+    "replay_dead": -4.144868170183392,
+    "replay_follow": -2.2181420092279414,
+    "AeroDyn_same_field": -3.3934579371053264,
+    "eps": 0.2,
+    "class_T128": "resolved-",
+    "F_ax_guard_T128": {
+     "strip_identity_max_rel": 1.3566021433986108e-06,
+     "pass_recorded_1e-6": false,
+     "pass_preset_1e-9": false
+    },
+    "by_reading": {
+     "as_recorded": {
+      "terms": [
+       {
+        "name": "I-hand: coupled run - replay of its own mean field",
+        "kind": "I",
+        "tier": "M",
+        "value": 0.023231830685997323
+       },
+       {
+        "name": "I-dir: ours dead - ours follower (same field)",
+        "kind": "I",
+        "tier": "M",
+        "value": -1.9267261609554502
+       },
+       {
+        "name": "F-ax: nodal lever (linear-shell node positions lack the 2nd-order shortening)",
+        "kind": "F",
+        "tier": "M",
+        "value": 0.4097828046748573
+       },
+       {
+        "name": "U: ours follower - AeroDyn, minus F-ax",
+        "kind": "U",
+        "tier": "M",
+        "value": 0.7655331232025278
+       },
+       {
+        "name": "U-def: AeroDyn on OUR field - q0 (deformation seen by AeroDyn)",
+        "kind": "U",
+        "tier": "M",
+        "value": 0.44860098617279576
+       }
+      ],
+      "sum_residual": 0.0,
+      "class": {
+       "D": {
+        "class": "OPEN DEFECT (implementation)",
+        "detail": {
+         "c": 0.4097828046748573,
+         "c_same": 0.0,
+         "istar": 1.9267261609554502,
+         "hidden": [
+          "I-dir: ours dead - ours follower (same field)",
+          "U: ours follower - AeroDyn, minus F-ax",
+          "U-def: AeroDyn on OUR field - q0 (deformation seen by AeroDyn)"
+         ],
+         "cancelling_F": false,
+         "remainder": -0.2795774162192721,
+         "excluded": [],
+         "share": -0.0
+        }
+       },
+       "S": {
+        "class": "NOT DECIDABLE FROM STORED DATA",
+        "detail": {
+         "c": 0,
+         "c_same": 0.0,
+         "istar": 0.0,
+         "hidden": [],
+         "cancelling_F": false,
+         "remainder": -0.2795774162192721,
+         "excluded": [
+          "I-dir: ours dead - ours follower (same field)",
+          "F-ax: nodal lever (linear-shell node positions lack the 2nd-order shortening)",
+          "U: ours follower - AeroDyn, minus F-ax",
+          "U-def: AeroDyn on OUR field - q0 (deformation seen by AeroDyn)"
+         ],
+         "share": -0.0
+        }
+       },
+       "cancelling_pairs": [
+        [
+         "I-dir",
+         "F-ax"
+        ],
+        [
+         "I-dir",
+         "U"
+        ],
+        [
+         "I-dir",
+         "U-def"
+        ]
+       ]
+      }
+     },
+     "F_ax_missing": {
+      "terms": [
+       {
+        "name": "I-hand: coupled run - replay of its own mean field",
+        "kind": "I",
+        "tier": "M",
+        "value": 0.023231830685997323
+       },
+       {
+        "name": "I-dir: ours dead - ours follower (same field)",
+        "kind": "I",
+        "tier": "M",
+        "value": -1.9267261609554502
+       },
+       {
+        "name": "U: ours follower - AeroDyn (F-ax not separated)",
+        "kind": "U",
+        "tier": "M",
+        "value": 1.175315927877385
+       },
+       {
+        "name": "U-def: AeroDyn on OUR field - q0 (deformation seen by AeroDyn)",
+        "kind": "U",
+        "tier": "M",
+        "value": 0.44860098617279576
+       }
+      ],
+      "sum_residual": 0.0,
+      "class": {
+       "D": {
+        "class": "OPEN DEFECT (implementation)",
+        "detail": {
+         "c": 0,
+         "c_same": 0.0,
+         "istar": 1.9267261609554502,
+         "hidden": [
+          "I-dir: ours dead - ours follower (same field)",
+          "U: ours follower - AeroDyn (F-ax not separated)",
+          "U-def: AeroDyn on OUR field - q0 (deformation seen by AeroDyn)"
+         ],
+         "cancelling_F": false,
+         "remainder": -0.2795774162192721,
+         "excluded": [],
+         "share": -0.0
+        }
+       },
+       "S": {
+        "class": "NOT DECIDABLE FROM STORED DATA",
+        "detail": {
+         "c": 0,
+         "c_same": 0.0,
+         "istar": 0.0,
+         "hidden": [],
+         "cancelling_F": false,
+         "remainder": -0.2795774162192721,
+         "excluded": [
+          "I-dir: ours dead - ours follower (same field)",
+          "U: ours follower - AeroDyn (F-ax not separated)",
+          "U-def: AeroDyn on OUR field - q0 (deformation seen by AeroDyn)"
+         ],
+         "share": -0.0
+        }
+       },
+       "cancelling_pairs": [
+        [
+         "I-dir",
+         "U"
+        ],
+        [
+         "I-dir",
+         "U-def"
+        ]
+       ]
+      }
+     }
+    }
+   },
+   "D3": {
+    "g": 1.6732123194756898,
+    "ours": -10.755518235918787,
+    "q0": -12.428730555394477,
+    "replay_dead": -10.74769998595656,
+    "replay_follow": -10.268424764638207,
+    "AeroDyn_same_field": -10.28454686468956,
+    "eps": 0.2,
+    "class_T128": "resolved+",
+    "by_reading": {
+     "as_recorded": {
+      "terms": [
+       {
+        "name": "I-hand: coupled run - replay of its own mean field",
+        "kind": "I",
+        "tier": "M",
+        "value": -0.007818249962227242
+       },
+       {
+        "name": "I-dir: ours dead - ours follower (same field)",
+        "kind": "I",
+        "tier": "M",
+        "value": -0.4792752213183533
+       },
+       {
+        "name": "F-aero: ours follower - AeroDyn (thrust has no lever, no moment)",
+        "kind": "F",
+        "tier": "M",
+        "value": 0.016122100051353172
+       },
+       {
+        "name": "U-def: AeroDyn on OUR field - q0 (deformation seen by AeroDyn)",
+        "kind": "U",
+        "tier": "M",
+        "value": 2.144183690704917
+       }
+      ],
+      "sum_residual": 0.0,
+      "class": {
+       "D": {
+        "class": "NOT DECIDABLE FROM STORED DATA",
+        "detail": {
+         "c": 0.016122100051353172,
+         "c_same": 0.016122100051353172,
+         "istar": 0.0,
+         "hidden": [
+          "I-dir: ours dead - ours follower (same field)",
+          "U-def: AeroDyn on OUR field - q0 (deformation seen by AeroDyn)"
+         ],
+         "cancelling_F": false,
+         "remainder": 1.6570902194243367,
+         "excluded": [],
+         "share": 0.009635417970389509
+        }
+       },
+       "S": {
+        "class": "NOT DECIDABLE FROM STORED DATA",
+        "detail": {
+         "c": 0.016122100051353172,
+         "c_same": 0.016122100051353172,
+         "istar": 0.0,
+         "hidden": [],
+         "cancelling_F": false,
+         "remainder": 1.6570902194243367,
+         "excluded": [
+          "I-dir: ours dead - ours follower (same field)",
+          "U-def: AeroDyn on OUR field - q0 (deformation seen by AeroDyn)"
+         ],
+         "share": 0.009635417970389509
+        }
+       },
+       "cancelling_pairs": [
+        [
+         "I-dir",
+         "U-def"
+        ]
+       ]
+      }
+     }
+    },
+    "measured_split": {
+     "reading": {
+      "pair_net": 0.23770265022605663,
+      "terms_list": [
+       {
+        "name": "I-hand: coupled run - replay of its own mean field",
+        "kind": "I",
+        "tier": "M",
+        "value": -0.007818249962227242
+       },
+       {
+        "name": "I-dir: ours dead - ours follower (same field)",
+        "kind": "I",
+        "tier": "M",
+        "value": -0.4792752213183533
+       },
+       {
+        "name": "F-aero: ours follower - AeroDyn (thrust)",
+        "kind": "F",
+        "tier": "M",
+        "value": 0.016122100051353172
+       },
+       {
+        "name": "F-nl: the nonlinearity the shell lacks, in AeroDyn's frame (V-b)",
+        "kind": "F",
+        "tier": "M",
+        "value": 1.8104514431485637
+       },
+       {
+        "name": "I-read: ring read of the panel, in AeroDyn's frame (V-a)",
+        "kind": "I",
+        "tier": "M",
+        "value": -1.572748792922507
+       },
+       {
+        "name": "U-inst: D3(all) - q0 (instrument + field construction + DT)",
+        "kind": "U",
+        "tier": "M",
+        "value": -0.17309289656947868
+       },
+       {
+        "name": "U-rest: the part of the deformation term neither member explains",
+        "kind": "U",
+        "tier": "M",
+        "value": 2.0795739370483393
+       }
+      ],
+      "D": {
+       "class": "PARTLY",
+       "detail": {
+        "c": 1.8265735431999168,
+        "c_same": 1.8265735431999168,
+        "istar": 0.0,
+        "hidden": [
+         "I-dir: ours dead - ours follower (same field)",
+         "I-read: ring read of the panel, in AeroDyn's frame (V-a)",
+         "U-rest: the part of the deformation term neither member explains"
+        ],
+        "cancelling_F": false,
+        "remainder": -0.153361223724227,
+        "excluded": [],
+        "share": 1.0916567622286475
+       },
+       "terms": {
+        "I-hand": -0.007818249962227242,
+        "I-dir": -0.4792752213183533,
+        "F-aero": 0.016122100051353172,
+        "F-nl": 1.8104514431485637,
+        "I-read": -1.572748792922507,
+        "U-inst": -0.17309289656947868,
+        "U-rest": 2.0795739370483393
+       }
+      },
+      "S": {
+       "class": "NOT DECIDABLE FROM STORED DATA",
+       "detail": {
+        "c": 0.016122100051353172,
+        "c_same": 0.016122100051353172,
+        "istar": 0.0,
+        "hidden": [],
+        "cancelling_F": false,
+        "remainder": 1.6570902194243367,
+        "excluded": [
+         "I-dir: ours dead - ours follower (same field)",
+         "F-nl: the nonlinearity the shell lacks, in AeroDyn's frame (V-b)",
+         "I-read: ring read of the panel, in AeroDyn's frame (V-a)",
+         "U-rest: the part of the deformation term neither member explains"
+        ],
+        "share": 0.009635417970389509
+       },
+       "terms": {
+        "I-hand": -0.007818249962227242,
+        "I-dir": -0.4792752213183533,
+        "F-aero": 0.016122100051353172,
+        "F-nl": 1.8104514431485637,
+        "I-read": -1.572748792922507,
+        "U-inst": -0.17309289656947868,
+        "U-rest": 2.0795739370483393
+       }
+      }
+     },
+     "sum_residual": 0.0
+    },
+    "twin_effects_pp": {
+     "flap": 0.02384258704308806,
+     "edge": 0.009063197043214899,
+     "twist": -2.4299113269051755,
+     "axial": 0.08238656035274339,
+     "all": -2.317276587274396,
+     "Va": 1.572748792922507,
+     "Vb": -1.8104514431485637,
+     "Vab": -0.2218584334503717,
+     "additivity": 0.0026576048082667114,
+     "additivity_ab": 0.015844216775684927
+    }
+   }
+  },
+  "controls": {
+   "C1": {
+    "D1": {
+     "delta_twin": -0.34245568451789454,
+     "delta_q0": -0.2015627934056825,
+     "limit": 0.2,
+     "pass": null
+    },
+    "D3": {
+     "delta_twin": -0.21695279476322504,
+     "delta_q0": -0.17309289656947868,
+     "limit": 0.2,
+     "pass": false
+    }
+   },
+   "twin_gates_pass": true,
+   "twin_gates": {
+    "none": {
+     "G-B4'": true,
+     "G-field": true,
+     "lag_net": true,
+     "window": true
+    },
+    "flap": {
+     "G-B4'": true,
+     "G-field": true,
+     "lag_net": true,
+     "window": true
+    },
+    "edge": {
+     "G-B4'": true,
+     "G-field": true,
+     "lag_net": true,
+     "window": true
+    },
+    "twist": {
+     "G-B4'": true,
+     "G-field": true,
+     "lag_net": true,
+     "window": true
+    },
+    "axial": {
+     "G-B4'": true,
+     "G-field": true,
+     "lag_net": true,
+     "window": true
+    },
+    "all": {
+     "G-B4'": true,
+     "G-field": true,
+     "lag_net": true,
+     "window": true
+    },
+    "Va": {
+     "G-B4'": true,
+     "G-field": true,
+     "lag_net": true,
+     "window": true
+    },
+    "Vb": {
+     "G-B4'": true,
+     "G-field": true,
+     "lag_net": true,
+     "window": true
+    },
+    "Vab": {
+     "G-B4'": true,
+     "G-field": true,
+     "lag_net": true,
+     "window": true
+    }
+   },
+   "bd_gate_A3": true,
+   "estimators_effective": {
+    "flat_cut": [
+     "None",
+     "None"
+    ],
+    "box_skin": [
+     "None",
+     "None"
+    ],
+    "ring": [
+     "None",
+     "None"
+    ]
+   }
+  }
+ }
+}

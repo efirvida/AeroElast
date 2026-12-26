@@ -1,0 +1,18 @@
+IMPORT PROOF aeroelast /scratch/leahk/eduardo.donestevez/tmp/l5_t126/snap/src/aeroelast/__init__.py (expected under /scratch/leahk/eduardo.donestevez/tmp/l5_t126/snap/src)
+IMPORT PROOF _aeroelast /scratch/leahk/eduardo.donestevez/tmp/l5_t126/snap/src/_aeroelast/__init__.py (expected under /scratch/leahk/eduardo.donestevez/tmp/l5_t126/snap/src)
+IMPORT PROOF aeroelast.solvers.bem.force_projection /scratch/leahk/eduardo.donestevez/tmp/l5_t126/snap/src/aeroelast/solvers/bem/force_projection.py (expected under /scratch/leahk/eduardo.donestevez/tmp/l5_t126/snap/src)
+mesh params the code builds: {'yaml_file': '/scratch/leahk/eduardo.donestevez/fem-shell/tests/IEA15MW/reference/upstream/IEA-15-240-RWT.yaml', 'skin_reference': 'mid', 'chord_divisions': 20, 'web_min_thickness': 0.001, 'span_aspect': 1.0, 'h_range': [0.05, 0.25]} env overrides: {}
+[  137.1s] mesh built: 33091 nodes
+WARNING:aeroelast.solvers.bem.fsi_participant:BEM twist estimator flat_cut: no skin element is cut at the centre of strips [0]; they read the ring (production) estimator
+[  213.5s] participant flat_cut: effective ? (?)
+WARNING:aeroelast.solvers.bem.fsi_participant:BEM twist estimator box_skin: strips [0, 1, 2, 3, 37, 48, 49, 50, 51, 52] have no junction window within 1.0 m (or fewer than three box nodes) and read the ring (production) estimator
+[  306.0s] participant box_skin: effective ? (?)
+[  395.7s] participant ring: effective ? (?)
+[  396.2s] wrote /scratch/leahk/eduardo.donestevez/fem-shell/logs/l5_twoway/t130/n20/field.json
+IMPORT PROOF aeroelast /scratch/leahk/eduardo.donestevez/tmp/l5_t126/snap/src/aeroelast/__init__.py (expected under /scratch/leahk/eduardo.donestevez/tmp/l5_t126/snap/src)
+IMPORT PROOF _aeroelast /scratch/leahk/eduardo.donestevez/tmp/l5_t126/snap/src/_aeroelast/__init__.py (expected under /scratch/leahk/eduardo.donestevez/tmp/l5_t126/snap/src)
+IMPORT PROOF aeroelast.solvers.bem.force_projection /scratch/leahk/eduardo.donestevez/tmp/l5_t126/snap/src/aeroelast/solvers/bem/force_projection.py (expected under /scratch/leahk/eduardo.donestevez/tmp/l5_t126/snap/src)
+WARNING:aeroelast.solvers.bem.force_projection:BEM->shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=53 skipped_rings=0 (rings, in 0 of 53 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+[  413.2s] dead/mp: rigid {'torque': 19994536.941144012, 'thrust': 2488972.416953083, 'power': 15829301.972289396} flex {'torque': 19162254.807583444, 'thrust': 2220536.6637466718, 'power': 15170399.730289401}
+[  429.7s] follow/mp: rigid {'torque': 19994536.941144012, 'thrust': 2488972.416953083, 'power': 15829301.972289396} flex {'torque': 19547292.472586878, 'thrust': 2232424.8765149894, 'power': 15475226.8682214}
+[  429.7s] wrote /scratch/leahk/eduardo.donestevez/fem-shell/logs/l5_twoway/t130/n20/replay.json: {'dead': {'D1': -4.162547679951157, 'D2': -4.162547679951167, 'D3': -10.78500313535099}, 'follow': {'D1': -2.23683334039515, 'D2': -2.23683334039515, 'D3': -10.307367759107212}}

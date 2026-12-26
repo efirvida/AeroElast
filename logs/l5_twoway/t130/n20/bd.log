@@ -1,0 +1,30 @@
+blade: /scratch/leahk/eduardo.donestevez/fem-shell/logs/l5_twoway/t92/products/IEA-15-240-RWT_BeamDyn_blade_sonata_style0_R.dat
+[     7s] base 0.95 R rdzr -0.454536 tangent -0.459390
+[     8s] t64_all_nl: 0.95 R rdzr -3.999743 tangent -4.092187
+[     8s] t64_all_lin: 0.95 R rdzr -3.570650 tangent -3.673183
+[     8s] t51_all_nl: 0.95 R rdzr -3.973180 tangent -4.064863
+[     9s] t51_all_lin: 0.95 R rdzr -3.547217 tangent -3.648718
+[     9s] written /scratch/leahk/eduardo.donestevez/fem-shell/logs/l5_twoway/t130/n20/bd_R.json
+G-A3: {'t64': (6.066373803027731e-15, 6.772360450213455e-15, True), 't51': (4.165866646732093e-16, 2.886579864025407e-15, True)}
+{
+ "flap": {
+  "BDlin": 13.992660159999998,
+  "BDnl": 13.7416964
+ },
+ "edge": {
+  "BDlin": -1.3715679418000002,
+  "BDnl": -1.41804254
+ },
+ "twist_0.6": {
+  "BDlin": -0.7514540476184466,
+  "BDnl": -0.9623069045025787
+ },
+ "twist_0.8": {
+  "BDlin": -2.2138896509406765,
+  "BDnl": -2.575221236729132
+ },
+ "twist_0.95": {
+  "BDlin": -3.570649866803678,
+  "BDnl": -3.9997428104502792
+ }
+}
