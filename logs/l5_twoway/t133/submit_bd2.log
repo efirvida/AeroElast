@@ -1,0 +1,5 @@
+2026-12-26T20:26:57-03:00 attempt 0 rc 1: sbatch: error: AssocMaxSubmitJobLimit
+sbatch: error: Batch job submission failed: Job violates accounting/QOS policy (job submit limit, user's size and/or time limits)
+2026-12-26T20:31:57-03:00 attempt 1 rc 1: sbatch: error: AssocMaxSubmitJobLimit
+sbatch: error: Batch job submission failed: Job violates accounting/QOS policy (job submit limit, user's size and/or time limits)
+2026-12-26T20:34:03-03:00 retry loop of bd2 stopped by the worker after attempt 1: the step is merged into the next job (one submit slot)

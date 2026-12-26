@@ -1,0 +1,11 @@
+slurmstepd: error: Unable to create TMPDIR [/tmp/gpMbKU1H/gaQ012AB]: No such file or directory
+slurmstepd: error: Setting TMPDIR to /tmp
+job 11801269 T133 STEPS=shell TAGS=n20 n30 EXTRA= start 2026-12-26T20:01:19-03:00 node sdumont6262 snapshot HEAD 137b3dffb5d8646999192372d2905574e3c92592
+pre-set: 2026-12-26T19:52:22-03:00 fc361ee7f4f5c497
+env overrides that reach the mesher: []
+97891ffac8b23d95d6d45d098dd7322f720fbd7b55e5639c1b077e34d2794090  tools/l5tw_t133_split.py
+fc361ee7f4f5c49745a4726134aba3d4a5d201d709c8ecb12485b7000f857920  logs/l5_twoway/t133/README.md
+bb2190cf7c52ddc5ff80b436e981a6e14d76e3a8cabb3c4df19775d159678ec5  /var/spool/slurmd/slurmd/job11801269/slurm_s
+IMPORT PROOF /scratch/leahk/eduardo.donestevez/tmp/l5_t126/snap/src/aeroelast/__init__.py /scratch/leahk/eduardo.donestevez/tmp/l5_t126/snap/src/_aeroelast/__init__.py
+shell n20: rc 0 at 2026-12-26T20:10:35-03:00
+slurmstepd: error: *** JOB 11801269 ON sdumont6262 CANCELLED AT 2026-12-26T20:20:44 DUE TO TIME LIMIT ***

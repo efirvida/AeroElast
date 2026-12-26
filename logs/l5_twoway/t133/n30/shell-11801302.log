@@ -1,0 +1,19 @@
+IMPORT PROOF aeroelast /scratch/leahk/eduardo.donestevez/tmp/l5_t126/snap/src/aeroelast/__init__.py (expected under /scratch/leahk/eduardo.donestevez/tmp/l5_t126/snap/src)
+IMPORT PROOF _aeroelast /scratch/leahk/eduardo.donestevez/tmp/l5_t126/snap/src/_aeroelast/__init__.py (expected under /scratch/leahk/eduardo.donestevez/tmp/l5_t126/snap/src)
+IMPORT PROOF aeroelast.solvers.bem.force_projection /scratch/leahk/eduardo.donestevez/tmp/l5_t126/snap/src/aeroelast/solvers/bem/force_projection.py (expected under /scratch/leahk/eduardo.donestevez/tmp/l5_t126/snap/src)
+env overrides that reach the mesher: {}
+[   219s] coupling mesh built: 70681 nodes; params {'yaml_file': '/scratch/leahk/eduardo.donestevez/fem-shell/tests/IEA15MW/reference/upstream/IEA-15-240-RWT.yaml', 'skin_reference': 'mid', 'chord_divisions': 30, 'web_min_thickness': 0.001, 'span_aspect': 1.0, 'h_range': [0.05, 0.25]}
+WARNING:aeroelast.solvers.bem.fsi_participant:BEM twist estimator flat_cut: no skin element is cut at the centre of strips [0]; they read the ring (production) estimator
+WARNING:aeroelast.solvers.bem.fsi_participant:BEM twist estimator box_skin: strips [0, 1, 2, 3, 48, 49, 50, 51, 52] have no junction window within 1.0 m (or fewer than three box nodes) and read the ring (production) estimator
+[   696s] control: my read of the stored mean U against t130 field.json, max abs deg {'box_skin': 5.333511410299252e-13, 'flat_cut': 1.270095140171179e-13}
+[   696s] reuse of loads.npz: identity order False, max coordinate difference 0.000e+00 m, total against the mean field 0.000e+00
+[   696s] split: G-L 5.564e-16; blade-frame resultants [N] {'F': [-0.0, 744875.5, 0.0], 'E': [97204.4, 0.0, 0.0], 'M': [0.0, 0.0, 0.0], 'A': [0.0, -0.0, 36876.8], 'R': [42.1, -98.2, 0.0], 'total': [97246.6, 744777.3, 36876.8]}
+[   696s] wrote /scratch/leahk/eduardo.donestevez/l5_twoway/t133/n30/loads.npz and /scratch/leahk/eduardo.donestevez/fem-shell/logs/l5_twoway/t133/n30/shell.json (loads only)
+[   696s] read F: box_skin at 0.6 / 0.8 / 0.95 R [0.8776, 1.4306, 1.7682]
+[   696s] read E: box_skin at 0.6 / 0.8 / 0.95 R [0.3293, 0.4859, 0.5294]
+[   696s] read M: box_skin at 0.6 / 0.8 / 0.95 R [-1.4794, -3.3818, -5.0791]
+[   696s] read A: box_skin at 0.6 / 0.8 / 0.95 R [0.0011, -0.0015, -0.0075]
+[   697s] read R: box_skin at 0.6 / 0.8 / 0.95 R [0.0005, 0.0009, 0.0012]
+[   697s] read C: box_skin at 0.6 / 0.8 / 0.95 R [-0.2088, -0.3853, -0.4852]
+[   697s] read total: box_skin at 0.6 / 0.8 / 0.95 R [-0.4797, -1.8511, -3.2729]
+[   697s] wrote /scratch/leahk/eduardo.donestevez/fem-shell/logs/l5_twoway/t133/n30/shell.json; static - coupled mean displacement {'max_abs_m': 0.00015392468800534687, 'max_abs_coupled_m': 14.121646240864527, 'rms_m': 3.5981465595032126e-05}

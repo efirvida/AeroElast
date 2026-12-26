@@ -1,0 +1,83 @@
+IMPORT PROOF aeroelast /scratch/leahk/eduardo.donestevez/tmp/l5_t126/snap/src/aeroelast/__init__.py (expected under /scratch/leahk/eduardo.donestevez/tmp/l5_t126/snap/src)
+IMPORT PROOF _aeroelast /scratch/leahk/eduardo.donestevez/tmp/l5_t126/snap/src/_aeroelast/__init__.py (expected under /scratch/leahk/eduardo.donestevez/tmp/l5_t126/snap/src)
+IMPORT PROOF aeroelast.solvers.bem.force_projection /scratch/leahk/eduardo.donestevez/tmp/l5_t126/snap/src/aeroelast/solvers/bem/force_projection.py (expected under /scratch/leahk/eduardo.donestevez/tmp/l5_t126/snap/src)
+env overrides that reach the mesher: {}
+[   129s] coupling mesh built: 33091 nodes; params {'yaml_file': '/scratch/leahk/eduardo.donestevez/fem-shell/tests/IEA15MW/reference/upstream/IEA-15-240-RWT.yaml', 'skin_reference': 'mid', 'chord_divisions': 20, 'web_min_thickness': 0.001, 'span_aspect': 1.0, 'h_range': [0.05, 0.25]}
+WARNING:aeroelast.solvers.bem.fsi_participant:BEM twist estimator flat_cut: no skin element is cut at the centre of strips [0]; they read the ring (production) estimator
+WARNING:aeroelast.solvers.bem.fsi_participant:BEM twist estimator box_skin: strips [0, 1, 2, 3, 37, 48, 49, 50, 51, 52] have no junction window within 1.0 m (or fewer than three box nodes) and read the ring (production) estimator
+[   300s] control: my read of the stored mean U against t130 field.json, max abs deg {'box_skin': 5.089262344881718e-13, 'flat_cut': 5.062616992290714e-14}
+WARNING:aeroelast.solvers.bem.force_projection:BEM->shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=53 skipped_rings=0 (rings, in 0 of 53 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+[   320s] replay of the mean field at 24 azimuths; G-P worst relative residual 5.274e-16; projector call {'n_args': 0, 'kwargs': {'strip_lengths': (53,)}}
+[   320s] split: G-L 5.213e-16; blade-frame resultants [N] {'F': [-0.0, 744563.8, -0.0], 'E': [97192.9, -0.0, -0.0], 'M': [0.0, -0.0, 0.0], 'R': [42.3, -97.7, 0.0], 'A': [0.0, -0.0, 36855.3], 'total': [97235.2, 744466.1, 36855.3], 'replay': [97192.9, 744563.8, 36859.2]}
+[   320s] wrote /scratch/leahk/eduardo.donestevez/l5_twoway/t133/n20/loads.npz and /scratch/leahk/eduardo.donestevez/fem-shell/logs/l5_twoway/t133/n20/shell.json (loads only)
+[1/6] Setting up mesh...
+      Generating mesh with: GmshBladeMesh
+      Blade coned by bem.precone = -4 deg about [0.0, 0.0, -3.97]
+      Renumbering mesh (algorithm=rcm)...
+        Building adjacency graph (38,485 nodes, 39,667 elements)...
+        Adjacency matrix: 314,314 non-zeros
+        Applying Reverse Cuthill-McKee algorithm...
+        Nodes: 38,485 reordered
+        Elements: 39,667 reordered
+        Bandwidth: 33,646 -> 129 (99.6% reduction)
+        Node sets updated: 4
+        Element sets updated: 33034
+                           Mesh Topology                           
+┏━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ Property   ┃                                              Value ┃
+┡━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ Nodes      │                                             38,485 │
+│ Elements   │                                             39,667 │
+│ Node sets  │ RootNodes, TipNodes, allOuterShellNods, allWebNods │
+│   quad     │                                             39,502 │
+│   triangle │                                                165 │
+└────────────┴────────────────────────────────────────────────────┘
+                            Element Size Statistics                             
+┏━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ Metric            ┃                    Min ┃   Mean ┃                    Max ┃
+┡━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ Edge length       │                 0.0053 │ 0.1990 │                 0.6304 │
+│ Element max edge  │                 0.0248 │ 0.2521 │                 0.6304 │
+│ Element min edge  │                 0.0053 │ 0.1594 │                 0.3593 │
+│ Aspect ratio      │                   1.06 │   1.65 │                   5.91 │
+├───────────────────┼────────────────────────┼────────┼────────────────────────┤
+│ Bounding box      │      (-3.810, -12.477, │        │         (2.572, 2.261, │
+│                   │                -0.172) │        │               116.436) │
+│ Domain size       │                        │        │        (6.382, 14.738, │
+│                   │                        │        │               116.607) │
+└───────────────────┴────────────────────────┴────────┴────────────────────────┘
+                  RBF Support-Radius Guidance                   
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ Metric                        ┃                        Value ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ Edge length min               │                   0.005272 m │
+│ Edge length max               │                   0.630415 m │
+│ Edge length mean              │                   0.199002 m │
+│ Edge length median            │                   0.191602 m │
+├───────────────────────────────┼──────────────────────────────┤
+│ Surface 'allOuterShellNods'   │                              │
+│   Nodes                       │                       33,091 │
+│   NN spacing min              │                   0.000339 m │
+│   NN spacing max              │                   0.332784 m │
+│   NN spacing mean             │                   0.139246 m │
+│   Recommended radius (4×mean) │                   0.556986 m │
+│   Conservative (3×max)        │                   0.998353 m │
+│   Bounding box min            │ (-3.8098, -12.4769, -0.1716) │
+│   Bounding box max            │   (2.5718, 2.2607, 116.4355) │
+└───────────────────────────────┴──────────────────────────────┘
+[2/6] Creating material...
+      Composite properties from blade YAML: 33029 element sets
+[3/6] Building model configuration...
+      Solver type: LinearDynamicFSIRotor
+      Element family: SHELL
+[   451s] solid mesh of the case: 38485 nodes; generator params {'yaml_file': '/scratch/leahk/eduardo.donestevez/fem-shell/tests/IEA15MW/reference/upstream/IEA-15-240-RWT.yaml', 'skin_reference': 'mid', 'chord_divisions': 20, 'web_min_thickness': 0.001, 'span_aspect': 1.0, 'h_range': [0.05, 0.25]}; renumber rcm; span_direction (0.0, -0.0697564737441253, 0.9975640502598242)
+[   525s] K_eff assembled: 230910 dofs, 230526 free; centrifugal resultant [N] [-16834.0, 0.0, 1325347.3]
+[   544s] factorised
+[   544s] solved F: backward error 1.95e-17; box_skin at 0.6 / 0.8 / 0.95 R [0.8775, 1.4434, 1.7699]
+[   545s] solved E: backward error 2.68e-17; box_skin at 0.6 / 0.8 / 0.95 R [0.3295, 0.486, 0.5279]
+[   545s] solved M: backward error 1.95e-18; box_skin at 0.6 / 0.8 / 0.95 R [-1.4814, -3.3849, -5.0349]
+[   546s] solved A: backward error 1.73e-17; box_skin at 0.6 / 0.8 / 0.95 R [0.0011, -0.0018, -0.0075]
+[   546s] solved R: backward error 2.40e-17; box_skin at 0.6 / 0.8 / 0.95 R [0.0005, 0.0009, 0.0013]
+[   547s] solved C: backward error 2.42e-17; box_skin at 0.6 / 0.8 / 0.95 R [-0.2089, -0.3864, -0.4845]
+[   547s] solved total: backward error 2.09e-17; box_skin at 0.6 / 0.8 / 0.95 R [-0.4817, -1.8429, -3.2278]
+[   548s] wrote /scratch/leahk/eduardo.donestevez/fem-shell/logs/l5_twoway/t133/n20/shell.json and /scratch/leahk/eduardo.donestevez/l5_twoway/t133/n20/u_fields.npz; static - coupled mean displacement {'max_abs_m': 8.205222049539884e-05, 'max_abs_coupled_m': 14.128433277304293, 'rms_m': 2.2514641232549123e-05}

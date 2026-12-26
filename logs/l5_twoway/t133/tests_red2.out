@@ -1,0 +1,5 @@
+=========================== short test summary info ============================
+FAILED tools/tests/test_l5tw_t133_split.py::test_decouple_zeroes_the_named_compliances_and_keeps_the_direct_ones
+FAILED tools/tests/test_l5tw_t133_split.py::test_modify_blade_rewrites_only_the_stiffness
+FAILED tools/tests/test_l5tw_t133_split.py::test_band_shift_from_sub_bands - ...
+========================= 3 failed, 10 passed in 0.78s =========================

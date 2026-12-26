@@ -1,0 +1,73 @@
+{
+ "solid": {
+  "params": {
+   "yaml_file": "/scratch/leahk/eduardo.donestevez/fem-shell/tests/IEA15MW/reference/upstream/IEA-15-240-RWT.yaml",
+   "skin_reference": "mid",
+   "chord_divisions": 30,
+   "web_min_thickness": 0.001,
+   "span_aspect": 1.0,
+   "h_range": [
+    0.05,
+    0.25
+   ]
+  },
+  "renumber": "rcm",
+  "omega": 0.7916813487046279,
+  "rotation_axis": [
+   0.0,
+   1.0,
+   0.0
+  ],
+  "rotation_center": [
+   0.0,
+   0.0,
+   -3.97
+  ],
+  "span_direction": [
+   0.0,
+   -0.0697564737441253,
+   0.9975640502598242
+  ],
+  "n_nodes": 83953,
+  "n_dof": 503718,
+  "n_free": 503142,
+  "operator": "K + K_G + K_SP (l5tw_t5d_cross.rotating_system)"
+ },
+ "solves": {
+  "F": {
+   "backward_error": 5.026043125930562e-17,
+   "work_J": 1776240.749335643,
+   "max_abs_u_m": 12.9020135213711
+  },
+  "E": {
+   "backward_error": 2.96375464349888e-17,
+   "work_J": 10841.80656658475,
+   "max_abs_u_m": 0.7137721352060493
+  },
+  "M": {
+   "backward_error": 1.3379693545347807e-18,
+   "work_J": 5218.406264024933,
+   "max_abs_u_m": 0.35642457640866565
+  },
+  "A": {
+   "backward_error": 2.7543935041336376e-17,
+   "work_J": 28.58740498215318,
+   "max_abs_u_m": 0.05653590461774169
+  },
+  "R": {
+   "backward_error": 4.3556889502870234e-17,
+   "work_J": 0.024566081040391836,
+   "max_abs_u_m": 0.0014582786123967777
+  },
+  "C": {
+   "backward_error": 5.4464605633003115e-17,
+   "work_J": 15623.726776611205,
+   "max_abs_u_m": 1.0807078587665933
+  },
+  "total": {
+   "backward_error": 4.8498388818058765e-17,
+   "work_J": 2163865.746331494,
+   "max_abs_u_m": 14.12149474623051
+  }
+ }
+}

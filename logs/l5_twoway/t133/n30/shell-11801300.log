@@ -1,0 +1,81 @@
+IMPORT PROOF aeroelast /scratch/leahk/eduardo.donestevez/tmp/l5_t126/snap/src/aeroelast/__init__.py (expected under /scratch/leahk/eduardo.donestevez/tmp/l5_t126/snap/src)
+IMPORT PROOF _aeroelast /scratch/leahk/eduardo.donestevez/tmp/l5_t126/snap/src/_aeroelast/__init__.py (expected under /scratch/leahk/eduardo.donestevez/tmp/l5_t126/snap/src)
+IMPORT PROOF aeroelast.solvers.bem.force_projection /scratch/leahk/eduardo.donestevez/tmp/l5_t126/snap/src/aeroelast/solvers/bem/force_projection.py (expected under /scratch/leahk/eduardo.donestevez/tmp/l5_t126/snap/src)
+env overrides that reach the mesher: {}
+IMPORT PROOF aeroelast /scratch/leahk/eduardo.donestevez/tmp/l5_t126/snap/src/aeroelast/__init__.py (expected under /scratch/leahk/eduardo.donestevez/tmp/l5_t126/snap/src)
+IMPORT PROOF _aeroelast /scratch/leahk/eduardo.donestevez/tmp/l5_t126/snap/src/_aeroelast/__init__.py (expected under /scratch/leahk/eduardo.donestevez/tmp/l5_t126/snap/src)
+[1/6] Setting up mesh...
+      Generating mesh with: GmshBladeMesh
+[   225s] coupling mesh built: 70681 nodes; params {'yaml_file': '/scratch/leahk/eduardo.donestevez/fem-shell/tests/IEA15MW/reference/upstream/IEA-15-240-RWT.yaml', 'skin_reference': 'mid', 'chord_divisions': 30, 'web_min_thickness': 0.001, 'span_aspect': 1.0, 'h_range': [0.05, 0.25]}
+      Blade coned by bem.precone = -4 deg about [0.0, 0.0, -3.97]
+      Renumbering mesh (algorithm=rcm)...
+        Building adjacency graph (83,953 nodes, 85,721 elements)...
+        Adjacency matrix: 681,206 non-zeros
+        Applying Reverse Cuthill-McKee algorithm...
+        Nodes: 83,953 reordered
+        Elements: 85,721 reordered
+        Bandwidth: 76,645 -> 190 (99.8% reduction)
+        Node sets updated: 4
+        Element sets updated: 75536
+                           Mesh Topology                           
+┏━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ Property   ┃                                              Value ┃
+┡━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ Nodes      │                                             83,953 │
+│ Elements   │                                             85,721 │
+│ Node sets  │ RootNodes, TipNodes, allOuterShellNods, allWebNods │
+│   quad     │                                             85,464 │
+│   triangle │                                                257 │
+└────────────┴────────────────────────────────────────────────────┘
+                            Element Size Statistics                             
+┏━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ Metric            ┃                    Min ┃   Mean ┃                    Max ┃
+┡━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ Edge length       │                 0.0037 │ 0.1356 │                 0.3876 │
+│ Element max edge  │                 0.0176 │ 0.1711 │                 0.3876 │
+│ Element min edge  │                 0.0037 │ 0.1104 │                 0.2206 │
+│ Aspect ratio      │                   1.02 │   1.58 │                   7.32 │
+├───────────────────┼────────────────────────┼────────┼────────────────────────┤
+│ Bounding box      │      (-3.805, -12.477, │        │         (2.572, 2.261, │
+│                   │                -0.172) │        │               116.436) │
+│ Domain size       │                        │        │        (6.377, 14.738, │
+│                   │                        │        │               116.607) │
+└───────────────────┴────────────────────────┴────────┴────────────────────────┘
+                  RBF Support-Radius Guidance                   
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ Metric                        ┃                        Value ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ Edge length min               │                   0.003694 m │
+│ Edge length max               │                   0.387569 m │
+│ Edge length mean              │                   0.135603 m │
+│ Edge length median            │                   0.128768 m │
+├───────────────────────────────┼──────────────────────────────┤
+│ Surface 'allOuterShellNods'   │                              │
+│   Nodes                       │                       70,681 │
+│   NN spacing min              │                   0.000249 m │
+│   NN spacing max              │                   0.206557 m │
+│   NN spacing mean             │                   0.101708 m │
+│   Recommended radius (4×mean) │                   0.406833 m │
+│   Conservative (3×max)        │                   0.619672 m │
+│   Bounding box min            │ (-3.8047, -12.4771, -0.1716) │
+│   Bounding box max            │   (2.5720, 2.2607, 116.4356) │
+└───────────────────────────────┴──────────────────────────────┘
+[2/6] Creating material...
+      Composite properties from blade YAML: 75531 element sets
+[3/6] Building model configuration...
+      Solver type: LinearDynamicFSIRotor
+      Element family: SHELL
+[   230s] solid mesh of the case: 83953 nodes; generator params {'yaml_file': '/scratch/leahk/eduardo.donestevez/fem-shell/tests/IEA15MW/reference/upstream/IEA-15-240-RWT.yaml', 'skin_reference': 'mid', 'chord_divisions': 30, 'web_min_thickness': 0.001, 'span_aspect': 1.0, 'h_range': [0.05, 0.25]}; renumber rcm; span_direction (0.0, -0.0697564737441253, 0.9975640502598242)
+[   425s] K_eff assembled: 503718 dofs, 503142 free; centrifugal resultant [N] [-16835.8, 0.0, 1325633.4]
+WARNING:aeroelast.solvers.bem.fsi_participant:BEM twist estimator flat_cut: no skin element is cut at the centre of strips [0]; they read the ring (production) estimator
+[   477s] factorised
+[   478s] solved F: backward error 5.03e-17, max abs u 12.9020 m
+[   479s] solved E: backward error 2.96e-17, max abs u 0.7138 m
+[   480s] solved M: backward error 1.34e-18, max abs u 0.3564 m
+[   481s] solved A: backward error 2.75e-17, max abs u 0.0565 m
+[   482s] solved R: backward error 4.36e-17, max abs u 0.0015 m
+[   483s] solved C: backward error 5.45e-17, max abs u 1.0807 m
+[   484s] solved total: backward error 4.85e-17, max abs u 14.1215 m
+WARNING:aeroelast.solvers.bem.fsi_participant:BEM twist estimator box_skin: strips [0, 1, 2, 3, 48, 49, 50, 51, 52] have no junction window within 1.0 m (or fewer than three box nodes) and read the ring (production) estimator
+[   697s] control: my read of the stored mean U against t130 field.json, max abs deg {'box_skin': 4.845013279464183e-13, 'flat_cut': 7.638334409421077e-14}
+loads.npz is not the split of this participant's mean field

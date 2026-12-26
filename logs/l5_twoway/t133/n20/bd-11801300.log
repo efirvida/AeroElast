@@ -1,0 +1,12 @@
+[     2s] rows: 236 slabs of 0.5 m; G-L2 9.374e-01; force columns of M max abs 1.460e+02 N against 6.515e+03
+[     8s] total: rdzr increment at 0.6 / 0.8 / 0.95 R [-0.54405, -1.84157, -3.11611]
+[     8s] F: rdzr increment at 0.6 / 0.8 / 0.95 R [0.52267, 0.82619, 1.29066]
+[     8s] E: rdzr increment at 0.6 / 0.8 / 0.95 R [0.33341, 0.4491, 0.48361]
+[     8s] M: rdzr increment at 0.6 / 0.8 / 0.95 R [-1.39767, -3.11077, -4.87913]
+[     9s] A: rdzr increment at 0.6 / 0.8 / 0.95 R [-0.00019, -0.00307, -0.00737]
+[     9s] R: rdzr increment at 0.6 / 0.8 / 0.95 R [0.00049, 0.00091, 0.00124]
+[     9s] torque_B0: rdzr increment at 0.6 / 0.8 / 0.95 R [5e-05, 6e-05, 6e-05]
+[     9s] torque_B1: rdzr increment at 0.6 / 0.8 / 0.95 R [0.00016, 0.0002, 0.00021]
+[    10s] torque_B2: rdzr increment at 0.6 / 0.8 / 0.95 R [0.00019, 0.0006, 0.00082]
+[    10s] torque_B3: rdzr increment at 0.6 / 0.8 / 0.95 R [0.0001, 0.00036, 0.00106]
+[    10s] G-B1 0.000e+00 (base 0.000e+00) G-B2 5.359e-03 deg; wrote /scratch/leahk/eduardo.donestevez/fem-shell/logs/l5_twoway/t133/n20/bd.json

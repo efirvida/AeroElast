@@ -1,0 +1,7 @@
+[     9s] ten unit-torque bands done
+[    10s] V0: base and F / M / E / total at 0.8 R [-0.3723, 0.8262, -3.1108, 0.4491, -1.8416]
+[    12s] V1: base and F / M / E / total at 0.8 R [-0.3723, 0.8262, -3.1108, 0.4491, -1.8416]
+[    13s] V2: base and F / M / E / total at 0.8 R [-0.2525, 2.1557, -3.1099, 0.4128, -0.5434]
+[    18s] V3: base and F / M / E / total at 0.8 R [-0.2525, 2.1557, -3.1099, 0.4128, -0.5434]
+[    24s] V4: base and F / M / E / total at 0.8 R [-0.2525, 2.1557, -3.1099, 0.4128, -0.5434]
+[    24s] control V0 {'F': 0.0, 'E': 0.0, 'M': 0.0, 'total': 0.0, 'base': 0.0}; wrote /scratch/leahk/eduardo.donestevez/fem-shell/logs/l5_twoway/t133/n20/bd2.json
