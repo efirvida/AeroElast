@@ -112,7 +112,7 @@ The product of this repository is numbers that survive scrutiny, not code that r
 | frames and signs | rotating frame with explicit Coriolis; `CoordinateTransforms` (Rodrigues), `InertialForcesCalculator` and the Omega providers live in `fsi/corotational.py`. Sign conventions are recorded in `odd/tasks/rated-twist-sign-convention.md`. |
 | centrifugal `K_G` | solved **statically** (`K u = f_cf` on free DOFs), then membrane stresses recovered from `u`; `assemble_geometric_stiffness` **requires `free_dofs`** (clamped-root elimination). The old local `σ = ρω²r·l_char` was 2–3 orders of magnitude too small, so rotating modes looked ≈ parked. |
 | solver naming | `LinearDynamicFSIRotorSolver` is an alias of `LinearDynamicFSIRotorCorotationalSolver` (`rotor.py`); the ~66 case YAMLs that still use the alias are correct, not stale. |
-| section rotation (twist) | one estimator, `section_contour.ring_section_rotation` (antisymmetric part of the ring's in-plane affine fit). Production (`BEMFSIParticipant._section_rotation`, `bem.twist_estimator: ring`, the default) and the blade guards both weight it by **skin** wall length (`ring_tributary_lengths`; S46 in `odd/tasks/l3-v2-closure.md`, commit 546acf7a), because equal weights step where the ring node count changes and a skin+web fit steps where a web enters (z 9.551; `odd/tasks/l3-closure.md` "T19 RESULT"). `bem.twist_estimator: box_skin` is an opt-in read (skin between the outer web junctions, T61). Measured in coupled N20 runs (`odd/tasks/l5-two-way.md` L171, L181): it turns the tip-flap row PASS through a load change, not a stiffness closure; it flips the sign of the 0.95 R twist gap (still RED), opens the 0.8 R gap and moves D1-D3 away from OpenFAST. Which estimator is production is the user's open L5 decision: do not change the default. |
+| section rotation (twist) | `bem.twist_estimator`, key absent = **`flat_cut`** (production since 2026-12-26: user decision L281, T127, commit b1778715): the section rotation read on the skin cut at the strip centre; a strip with no cut at its centre reads the ring, listed, with a WARNING (strip 0 on the N20 / N30 blade meshes; every strip of the 11-strip synthetic test meshes). `ring` (`section_contour.ring_section_rotation`, skin-length weights, S46) and `box_skin` (T61) are opt-in reads. The participant reports what it really reads: `twist_estimator_effective` / `twist_estimator_reason`, written to `bem_twist_estimator.json`. A key-less coupling mesh without skin elements reads the ring by a named fallback; explicit `flat_cut` there raises. Traps: a key-less case or tool written before T127 now reads the flat cut (list: `logs/l5_twoway/t127/RESULT.md` section 6); a participant whose `deformed_twist` is switched on after construction (`case3_helpers`, `tools/l7a_common.py`) reads the ring. A test or case that needs the old read asks for `twist_estimator: ring` explicitly. Say which estimator a twist, thrust or torque was read with. |
 | strip integration length | the force projector integrates CCBlade's `Np`/`Tp`/`Mp` over CCBlade's own path weights, `ccblade_strip_lengths` (`solvers/bem/force_projection.py`; trapezoid on `[Rhub, r..., Rtip]`, end stations carry half weight), not the radial width `dr`; the section outputs report it as `L_applied[m]`. Pointer: `odd/tasks/l5-two-way.md` L172-L175. |
 | torque / thrust definitions | CCBlade's integral and the nodal resultant at X+U are different numbers: the offset traces to the second-order span shortening the BEM radius carries and a linear shell's node positions do not (L176). L5 judges D1-D3 in the nodal definition (user decision L169, L176); CCBlade's integral is the diagnostic. Say which one a torque, thrust or delta is. |
 | axial tip displacement | the linear shell's is outward (first-order coupling of the pre-bent axis with the flap deflection); OpenFAST / BeamDyn nonlinear is inward (second-order shortening). Not a defect (L180). |
@@ -182,15 +182,20 @@ full-suite measurement before a merge.
 
 ## L5 two-way state (pointers; the numbers live in `odd/tasks/l5-two-way.md`)
 
-- Resume from the handoff entry L183 of that document (tasks T6, T68, T69) and `logs/l5_twoway/t69/README.md` §6.
-- On the corrected projector P1-P3 and R1-R3 pass; D1-D3 (nodal), E1 and W1-W3 are RED under every
-  configuration measured (production, `box_skin`, follower, both). Per-row re-diagnosis: L181 and
-  `logs/l5_twoway/t68/README.md`. Everything so far is one mesh (N20); nothing is mesh-converged.
-- T69 (N30 coupled run of the production case, job 11791945) was in flight when the session closed;
-  its mesh-dependence rule is pre-set in its README §2.
-- Pending with the user, not for an agent to decide: the production twist estimator, follower load
-  direction, what is accepted as the linear-shell formulation limit. The linear-stiffness difference
-  against SONATA/BeamDyn belongs to L3.
+- Resume from the handoff entry L284 of that document, then L282 (T127), L283 (T128), `logs/l5_twoway/t128/RESULT.md` and
+  `logs/l5_twoway/t127/RESULT.md`. Read the document from the top to `## Log` plus the entries named, never whole.
+- Production runs: the four coupled runs of T126 on the corrected mesher (`$SCRATCH/l5_twoway/t126/`: `cut_n20-11800099`, `cut_n30-11800097` are
+  production, `flat_cut`; `ring_n20-11800098`, `ring_n30-11800096` the opt-in read beside them). Frozen code snapshot: `$SCRATCH/tmp/l5_t126/snap`.
+- Closing table (T128, against OpenFAST BeamDyn style 0R, classes and bands of L216): P1-P3, R1-R3, F1, E1 PASS on N20 and N30; D1 / D2 nodal
+  resolved-, D3 nodal resolved+; W1, W2 diag RED-; W3 listed, not classed (L274). No classed row changes class between N20 and N30; two meshes are a
+  difference, not a convergence proof. The table is independently verified; **its acceptance is the user's and is not given.**
+- Not independently verified: the D1-D5 fixes of T127 and the re-measurement on the final tree (job 11800856).
+- Pending with the user, not for an agent to decide: acceptance of the T128 table; the follower load direction; what is accepted as the
+  linear-shell formulation limit (W3 / 0.95 R included); whether key-less cases and tools written before T127 are pinned to `ring`; whether the
+  registry is re-derived for the 8 pre-existing reds it does not list (4 `test_fsi_output_switch`, 4 setup errors of
+  `test_twist_estimator_box_skin_t53`). The linear-stiffness difference against SONATA/BeamDyn belongs to L3.
+- Field data deleted on 2026-12-26 (L282): `fields.vtu` of the coupled runs before T126 except t64, t69 (the L216 runs), t68, t107, t118; they
+  cannot be re-read by the field tools (`state.npz`, csv, logs and cases remain). OpenFAST `*.chkp` are gone everywhere; the `.out` files remain.
 
 ## Build, environment, dependencies
 
@@ -204,6 +209,9 @@ full-suite measurement before a merge.
   `make all` casually, they compile PETSc/preCICE/OpenFOAM from source for hours.
 - Cluster build details (module load, `maturin` flags, stale flat `_aeroelast.so`) are in
   `.github/skills/build-aeroelast/SKILL.md`.
+- **Scratch quota**: the group `leahk` has a 2 TB hard limit on `/scratch` shared by four users; when it is reached every write fails with
+  `Errno 122 Disk quota exceeded` (2026-12-26: empty result files, a session cut). Check `lfs quota -h -g leahk /scratch` before a campaign;
+  deleting is the user's decision. Restart checkpoints (`*.chkp`), CalculiX `*.frd` and pytest basetemps are the first candidates.
 - **Temporary directory**: `$SCRATCH/tmp` is the only TMPDIR. The one inherited from a login shell is
   per-session and disappears mid-job (SLURM 11619021: 152 pytest setup errors). `scripts/check.sh` sets
   `TMPDIR=$SCRATCH/tmp/check-<mode>-<jobid>` and `--basetemp`; do the same in any sbatch you write.

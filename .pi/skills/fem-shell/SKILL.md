@@ -99,7 +99,7 @@ Read the file before the directory. Whole-doc reads of `odd/tasks/*.md` (up to 7
 |---|---|
 | solver dispatch, YAML → solver | `src/aeroelast/solvers/fsi/runner.py` |
 | production rotor solver | `src/aeroelast/solvers/fsi/rotor.py` |
-| L5 two-way handoff | `odd/tasks/l5-two-way.md` entry L183 + `logs/l5_twoway/t69/README.md` §6 (the inertial-frame rotor solver was removed in a773b49d) |
+| L5 two-way handoff | `odd/tasks/l5-two-way.md` entry L284 + `logs/l5_twoway/t128/RESULT.md` (the inertial-frame rotor solver was removed in a773b49d) |
 | config dataclasses, `SolverType` | `src/aeroelast/core/config.py` |
 | Rust per-iteration FSI loop | `crates/aeroelast-solvers/src/petsc/fsi/rotor_fsi.rs` |
 | PyO3 crate (maturin root) | `crates/aeroelast-py/Cargo.toml` |
