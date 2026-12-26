@@ -1,0 +1,40 @@
+slurmstepd: error: Unable to create TMPDIR [/tmp/gpMbKU1H/gafFBAiQ]: No such file or directory
+slurmstepd: error: Setting TMPDIR to /tmp
+job 11801172 T132 STEPS=of TAGS=n20 n30 CASES=p0 pL pR pNR pLR start 2026-12-26T19:14:02-03:00 node sdumont6065 snapshot HEAD 137b3dffb5d8646999192372d2905574e3c92592
+pre-set: written and hashed 2026-12-26T19:13:01-03:00, before any job of T132 was submitted
+env overrides that reach the mesher: []
+33b1420eec635b65b4c3db12b7f44bb8bb1419d80301e8e6a479a2c0b1314134  tools/l5tw_t132_d3.py
+941f5b776e93e41a207dba0f5d2723455fb0bc2013cbdd3dc54ecdd558cfb2e0  logs/l5_twoway/t132/README.md
+c4137de570f2a92d0d75d0c096b3ae267a697eecc5df83ac145d5e8330b0f64b  /var/spool/slurmd/slurmd/job11801172/slurm_s
+IMPORT PROOF /scratch/leahk/eduardo.donestevez/tmp/l5_t126/snap/src/aeroelast/__init__.py /scratch/leahk/eduardo.donestevez/tmp/l5_t126/snap/src/_aeroelast/__init__.py
+n20 pR Time Ratio (Sim/CPU):  0.22366 |  | OpenFAST terminated normally.
+n20 pR wall 357 s
+n20 p0 Time Ratio (Sim/CPU):  0.22476 |  | OpenFAST terminated normally.
+n20 p0 wall 363 s
+of n20 p0: rc 0 at 2026-12-26T19:20:55-03:00
+n30 pNR Time Ratio (Sim/CPU):  0.22414 |  | OpenFAST terminated normally.
+n30 pNR wall 366 s
+n30 pL Time Ratio (Sim/CPU):  0.2246 |  | OpenFAST terminated normally.
+n30 pL wall 366 s
+n20 pLR Time Ratio (Sim/CPU):  0.22428 |  | OpenFAST terminated normally.
+n20 pLR wall 367 s
+n30 pR Time Ratio (Sim/CPU):  0.22447 |  | OpenFAST terminated normally.
+n30 pR wall 378 s
+n20 pL Time Ratio (Sim/CPU):  0.22455 |  | OpenFAST terminated normally.
+n20 pL wall 384 s
+of n20 pL: rc 0 at 2026-12-26T19:21:16-03:00
+of n20 pR: rc 0 at 2026-12-26T19:21:16-03:00
+n20 pNR Time Ratio (Sim/CPU):  0.22481 |  | OpenFAST terminated normally.
+n20 pNR wall 388 s
+of n20 pNR: rc 0 at 2026-12-26T19:21:20-03:00
+of n20 pLR: rc 0 at 2026-12-26T19:21:20-03:00
+n30 pLR Time Ratio (Sim/CPU):  0.22338 |  | OpenFAST terminated normally.
+n30 pLR wall 456 s
+n30 p0 Time Ratio (Sim/CPU):  0.22374 |  | OpenFAST terminated normally.
+n30 p0 wall 471 s
+of n30 p0: rc 0 at 2026-12-26T19:22:43-03:00
+of n30 pL: rc 0 at 2026-12-26T19:22:43-03:00
+of n30 pR: rc 0 at 2026-12-26T19:22:43-03:00
+of n30 pNR: rc 0 at 2026-12-26T19:22:43-03:00
+of n30 pLR: rc 0 at 2026-12-26T19:22:43-03:00
+end 2026-12-26T19:22:43-03:00 rc 0

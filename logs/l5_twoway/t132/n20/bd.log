@@ -1,0 +1,36 @@
+blade: /scratch/leahk/eduardo.donestevez/fem-shell/logs/l5_twoway/t132/n20/blade_ctl.dat
+[    15s] base 0.95 R rdzr -0.454536 tangent -0.459390
+[    15s] t64_all_nl: 0.95 R rdzr -3.999743 tangent -4.092187
+[    16s] t64_all_lin: 0.95 R rdzr -3.570650 tangent -3.673183
+[    16s] t51_all_nl: 0.95 R rdzr -3.973180 tangent -4.064863
+[    17s] t51_all_lin: 0.95 R rdzr -3.547217 tangent -3.648718
+[    17s] written /scratch/leahk/eduardo.donestevez/fem-shell/logs/l5_twoway/t132/n20/bd_ctl.json
+G-A3: {'t64': (6.066373803027731e-15, 6.772360450213455e-15, True), 't51': (4.165866646732093e-16, 2.886579864025407e-15, True)}
+n20 ctl rc 0 {'byte_equal_to_0R': True, 'other_entries_equal': True, 'max_abs_lin_minus_stored_deg': 0.0, 'gate_A3': True} {'0.6': 0.0, '0.8': 0.0, '0.95': 0.0}
+blade: /scratch/leahk/eduardo.donestevez/fem-shell/logs/l5_twoway/t132/n20/blade_A.dat
+[     0s] base 0.95 R rdzr -0.478444 tangent -0.483288
+[     1s] t64_all_nl: 0.95 R rdzr -4.148280 tangent -4.240599
+[     1s] t64_all_lin: 0.95 R rdzr -3.744255 tangent -3.846835
+[     2s] t51_all_nl: 0.95 R rdzr -4.121571 tangent -4.213142
+[     2s] t51_all_lin: 0.95 R rdzr -3.720176 tangent -3.821727
+[     2s] written /scratch/leahk/eduardo.donestevez/fem-shell/logs/l5_twoway/t132/n20/bd_A.json
+G-A3: {'t64': (6.066373803027731e-15, 6.772360450213455e-15, True), 't51': (4.165866646732093e-16, 2.886579864025407e-15, True)}
+n20 A rc 0 {'byte_equal_to_0R': False, 'other_entries_equal': True, 'max_abs_lin_minus_stored_deg': 0.60031, 'gate_A3': True} {'0.6': 0.0203, '0.8': -0.217, '0.95': -0.1736}
+blade: /scratch/leahk/eduardo.donestevez/fem-shell/logs/l5_twoway/t132/n20/blade_Ab.dat
+[     0s] base 0.95 R rdzr -0.481748 tangent -0.486644
+[     1s] t64_all_nl: 0.95 R rdzr -4.324550 tangent -4.416283
+[     1s] t64_all_lin: 0.95 R rdzr -3.890596 tangent -3.993413
+[     2s] t51_all_nl: 0.95 R rdzr -4.295211 tangent -4.386212
+[     2s] t51_all_lin: 0.95 R rdzr -3.864018 tangent -3.965803
+[     2s] written /scratch/leahk/eduardo.donestevez/fem-shell/logs/l5_twoway/t132/n20/bd_Ab.json
+G-A3: {'t64': (6.066373803027731e-15, 6.772360450213455e-15, True), 't51': (4.165866646732093e-16, 2.886579864025407e-15, True)}
+n20 Ab rc 0 {'byte_equal_to_0R': False, 'other_entries_equal': True, 'max_abs_lin_minus_stored_deg': 0.38444, 'gate_A3': True} {'0.6': 0.0192, '0.8': -0.2105, '0.95': -0.3199}
+blade: /scratch/leahk/eduardo.donestevez/fem-shell/logs/l5_twoway/t132/n20/blade_B.dat
+[     0s] base 0.95 R rdzr -0.539861 tangent -0.544675
+[     1s] t64_all_nl: 0.95 R rdzr -4.749064 tangent -4.839940
+[     1s] t64_all_lin: 0.95 R rdzr -4.258082 tangent -4.360741
+[     2s] t51_all_nl: 0.95 R rdzr -4.717769 tangent -4.807929
+[     2s] t51_all_lin: 0.95 R rdzr -4.230099 tangent -4.331727
+[     2s] written /scratch/leahk/eduardo.donestevez/fem-shell/logs/l5_twoway/t132/n20/bd_B.json
+G-A3: {'t64': (6.066373803027731e-15, 6.772360450213455e-15, True), 't51': (4.165866646732093e-16, 2.886579864025407e-15, True)}
+n20 B rc 0 {'byte_equal_to_0R': False, 'other_entries_equal': True, 'max_abs_lin_minus_stored_deg': 0.83069, 'gate_A3': True} {'0.6': -0.1417, '0.8': -0.424, '0.95': -0.6874}

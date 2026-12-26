@@ -1,0 +1,6 @@
+IMPORT PROOF aeroelast /scratch/leahk/eduardo.donestevez/tmp/l5_t126/snap/src/aeroelast/__init__.py (expected under /scratch/leahk/eduardo.donestevez/tmp/l5_t126/snap/src)
+IMPORT PROOF _aeroelast /scratch/leahk/eduardo.donestevez/tmp/l5_t126/snap/src/_aeroelast/__init__.py (expected under /scratch/leahk/eduardo.donestevez/tmp/l5_t126/snap/src)
+IMPORT PROOF aeroelast.solvers.bem.fsi_participant /scratch/leahk/eduardo.donestevez/tmp/l5_t126/snap/src/aeroelast/solvers/bem/fsi_participant.py (expected under /scratch/leahk/eduardo.donestevez/tmp/l5_t126/snap/src)
+mesh params the code builds: {'yaml_file': '/scratch/leahk/eduardo.donestevez/fem-shell/tests/IEA15MW/reference/upstream/IEA-15-240-RWT.yaml', 'skin_reference': 'mid', 'chord_divisions': 30, 'web_min_thickness': 0.001, 'span_aspect': 1.0, 'h_range': [0.05, 0.25]}
+WARNING:aeroelast.solvers.bem.fsi_participant:BEM twist estimator flat_cut: no skin element is cut at the centre of strips [0]; they read the ring (production) estimator
+n30 nodes 70681 fallback [0] control affine - stored flat_cut max 2.196e-12 stations chord/cut/box {0.6: [-0.3511, -0.3856, -0.4797], 0.8: [-0.4135, -1.9397, -1.8511], 0.95: [0.5918, -4.2131, -3.2729]}

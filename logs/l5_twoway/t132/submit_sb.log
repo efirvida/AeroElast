@@ -1,0 +1,5 @@
+retry 1 2026-12-26T19:20:09-03:00
+sbatch: error: AssocMaxSubmitJobLimit
+sbatch: error: Batch job submission failed: Job violates accounting/QOS policy (job submit limit, user's size and/or time limits)
+retry 2 2026-12-26T19:25:09-03:00
+Submitted batch job 11801187

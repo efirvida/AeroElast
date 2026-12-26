@@ -1,0 +1,5 @@
+check[quick]: ruff: clean
+check[quick]: mesh-size: OK (9 registered file(s) with element_size >= 0.3, no new)
+check[quick]: pytest: 75 passed, 1 xfailed in 110.69s (0:01:50)
+check[quick]: log: logs/check/quick-20261226T194126.log
+check[quick]: OK
