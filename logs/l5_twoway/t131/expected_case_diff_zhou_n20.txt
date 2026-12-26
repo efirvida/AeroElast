@@ -1,0 +1,23 @@
+--- ref/fluid.yaml
++++ case/fluid.yaml
+@@ -40,3 +40,2 @@
+-  tilt: -6.0                      # deck value (OpenFAST comparison, L5 S3). Zhou-secondary cases would be 0/0, labelled, never mixed
+-  precone: -4.0                   # deck value (OpenFAST comparison, L5 S3). Zhou-secondary cases would be 0/0, labelled
+-  cone_structure: true             # S39: the participant mesh is coned about the hub, as the structure
++  tilt: 0.0                       # ZHOU00 (L76): Zhou et al. 2025 configuration, labelled, never mixed with the deck runs
++  precone: 0.0                    # ZHOU00 (L76): Zhou et al. 2025 configuration
+@@ -45,0 +45 @@
++  twist_estimator: flat_cut       # T126 (L275): opt-in, the section rotation on the flat cut of the skin at the strip centre
+--- ref/solid.yaml
++++ case/solid.yaml
+@@ -2 +2 @@
+-# Production rotor solver: K + K_G + K_SP rotating at 7.56 rpm, gravity off, dt = 1e-2 s (the precice time window), 100 s.
++# Production rotor solver: K + K_G + K_SP rotating at 7.56 rpm, gravity ON (T32), dt = 1e-2 s (the precice time window), 100 s.
+@@ -38 +38 @@
+-    gravity: [0.0, 0.0, 0.0]      # gravity off
++    gravity: [0.0, 0.0, -9.81]   # GRAVITY=true (T32, S15): global frame, rotated to the blade frame by R^T(theta) each step
+@@ -73,4 +72,0 @@
+-bem:
+-  precone: -4.0
+-  cone_structure: true
+-  hub_radius: 3.97
