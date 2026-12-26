@@ -1,0 +1,20 @@
+{
+ "field.json": {
+  "numbers_compared": 533,
+  "numbers_differing": 288,
+  "largest_relative_difference": 3.209419817632816e-13,
+  "at": "/profiles_mesh_sense_deg/box_skin[13]",
+  "largest_absolute_difference": 4.747313653297169e-13,
+  "at_abs": "/profiles_mesh_sense_deg/box_skin[44]",
+  "non_numeric_differences": []
+ },
+ "replay.json": {
+  "numbers_compared": 149,
+  "numbers_differing": 34,
+  "largest_relative_difference": 1.5015580878136656e-14,
+  "at": "/D/follow/D1",
+  "largest_absolute_difference": 1.4901161193847656e-08,
+  "at_abs": "/values/dead/mp/rigid/torque",
+  "non_numeric_differences": []
+ }
+}

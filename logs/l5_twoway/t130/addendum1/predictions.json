@@ -1,0 +1,32 @@
+{
+ "n20": {
+  "D3_Vc": {
+   "dD3_Vc_pp": -0.5381505224527174,
+   "U_lin_D3_pp": 2.3897773465466177,
+   "U_rest_stored_pp": 2.277488624911916,
+   "U_rest_minus_U_lin_pp": -0.11228872163470172
+  },
+  "D1_complete_follower_replay": {
+   "axis_step_carried_pp": -0.561,
+   "I_mp_pp": 0.561,
+   "U_stored_pp": 0.7599437045514175,
+   "U_after_pp": 0.1989437045514174,
+   "follower_minus_AeroDyn_stored_pp": 1.1688935101114128
+  }
+ },
+ "n30": {
+  "D3_Vc": {
+   "dD3_Vc_pp": -0.6194598837566119,
+   "U_lin_D3_pp": 2.192208676679119,
+   "U_rest_stored_pp": 2.0795739370483393,
+   "U_rest_minus_U_lin_pp": -0.11263473963077963
+  },
+  "D1_complete_follower_replay": {
+   "axis_step_carried_pp": -0.561,
+   "I_mp_pp": 0.561,
+   "U_stored_pp": 0.7655333358503826,
+   "U_after_pp": 0.20453333585038258,
+   "follower_minus_AeroDyn_stored_pp": 1.17531614052524
+  }
+ }
+}

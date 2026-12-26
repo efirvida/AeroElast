@@ -1,0 +1,11 @@
+slurmstepd: error: Unable to create TMPDIR [/tmp/gpMbKU1H/gaC9lIri]: No such file or directory
+slurmstepd: error: Setting TMPDIR to /tmp
+job 11800926 T130 addendum1 shell n30 start 2026-12-26T13:04:12-03:00 node sdumont6248 snapshot HEAD 137b3dffb5d8646999192372d2905574e3c92592
+env overrides that reach the mesher: []
+1a634d46c9291a71eb0209ce9e6f1a8444de775891f91661ef6a349699650827  tools/l5tw_t130_terms.py
+b242a7c2f008e481da8fbe29e3f3edf93b04214c028d6a0beb99d4cb73812991  tools/l5tw_t80_reverse_swap.py
+1a6566771a9e344232c634837b0d54f4f16581a3d75ed9911b4888aee85f3b99  tools/l5tw_t93_swap.py
+d8ca9116110c3042dc79332ce31a6d84af04de6e27c90457522e76b2930e3b2a  logs/l5_twoway/t130/addendum1/rerun_n30_shell.py
+dcf8f6f92179550e607572a6ba88e67a9a20a81165eb375684289a760b0e8f2a  /var/spool/slurmd/slurmd/job11800926/slurm_script
+IMPORT PROOF /scratch/leahk/eduardo.donestevez/tmp/l5_t126/snap/src/aeroelast/__init__.py /scratch/leahk/eduardo.donestevez/tmp/l5_t126/snap/src/_aeroelast/__init__.py
+end 2026-12-26T13:21:56-03:00 rc 0
