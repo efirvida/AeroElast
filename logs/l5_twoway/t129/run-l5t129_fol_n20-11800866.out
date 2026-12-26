@@ -1,0 +1,37 @@
+job 11800866 T129 (fol_n20, estimator flat_cut, N20) start 2026-12-26T10:37:49-03:00 snapshot=/scratch/leahk/eduardo.donestevez/tmp/l5_t129/snap smoke=false maxt=0.4 dryonly=false partition=sequana_cpu node=sdumont6264
+pre-set README.md rev1 OK: 873c844160d933372df2342aa1722386e0a73b5b7ad8ab3b3e958ad46040147c
+snapshot COMMIT: HEAD 137b3dffb5d8646999192372d2905574e3c92592
+CASES 9c05e6207822de7ced3917d6b2822b7d92dd73c2
+snapshot files equal its SHA256 list (226 files)
+snapshot src/aeroelast equals commit 137b3dffb5d8646999192372d2905574e3c92592; tool and case equal commit 9c05e6207822de7ced3917d6b2822b7d92dd73c2
+snapshot .so md5 (T34): 8d1ae33ad5c32e2b6310420b5b270fb6
+case diff against the production case (run 11790528's case/): exactly the lines of expected_case_diff_fol_n20.txt may differ
+--- ref/fluid.yaml
++++ case/fluid.yaml
+@@ -45,0 +46 @@
++  twist_estimator: flat_cut       # T126 (L275): opt-in, the section rotation on the flat cut of the skin at the strip centre
+@@ -48,0 +50,2 @@
++  deformed_load_direction: true   # T58 (S5 S11): Np rides the normal of the DEFORMED flap-plane axis the BEM is given (flap plane only); T107 re-measurement
++  deformed_moment_axis: true      # T107 (S5 S7 S10, after T103): Mp acts about the tangent of that same axis (AeroDyn's rule); the rigid twin MUST use the same two keys
+case differs from the production case by exactly the lines of expected_case_diff_fol_n20.txt: True
+T129 PROOF imports /scratch/leahk/eduardo.donestevez/tmp/l5_t129/snap/src/aeroelast/__init__.py /scratch/leahk/eduardo.donestevez/tmp/l5_t129/snap/src/_aeroelast/__init__.py /scratch/leahk/eduardo.donestevez/tmp/l5_t129/snap/src/aeroelast/solvers/bem/fsi_participant.py /scratch/leahk/eduardo.donestevez/tmp/l5_t129/snap/src/aeroelast/solvers/bem/section_contour.py /scratch/leahk/eduardo.donestevez/tmp/l5_t129/snap/src/aeroelast/core/mesh/gmsh_blade.py /scratch/leahk/eduardo.donestevez/tmp/l5_t129/snap/src/aeroelast/models/blade/numad/mesh_gen/gmsh_skin.py
+T129 PROOF keys: {'deformed_twist': True, 'deformed_radius': True, 'deformed_precurve': True, 'deformed_presweep': True, 'deformed_load_direction': True, 'deformed_moment_axis': True, 'twist_estimator': 'flat_cut', 'wall_flow_realisation': False, 'cone_structure': True, 'tilt': -6.0, 'precone': -4.0, 'wind_speed': 10.59} omega 0.7916813487046279 kg_use_deformed_coords False
+T129 PROOF estimator flat_cut (expected flat_cut) follower direction True axis True
+T129 PROOF fluid mesher: GmshBladeMesh yaml=IEA-15-240-RWT.yaml sizing=chord-scaled chord_divisions=20 span_aspect=1 min_band_elements=2 min_band_fraction=1 skin_reference=mid eta_bounds=(0.0, 1.0) tip_cap=True web_min_thickness=0.001
+T129 PROOF solid mesher: GmshBladeMesh yaml=IEA-15-240-RWT.yaml sizing=chord-scaled chord_divisions=20 span_aspect=1 min_band_elements=2 min_band_fraction=1 skin_reference=mid eta_bounds=(0.0, 1.0) tip_cap=True web_min_thickness=0.001
+T129 PROOF OK
+env overrides that reach the mesher: []
+snapshot HEAD 137b3dffb5d8646999192372d2905574e3c92592
+CASES 9c05e6207822de7ced3917d6b2822b7d92dd73c2
+snapshot src digest 9e19bfb1f2e0323ff281c5795256ca61129dcad852dc6d0b4bd4a74166076bb6
+.so md5 8d1ae33ad5c32e2b6310420b5b270fb6
+script efa107fb907c178ae1cb16afb08255cb9f63974c04990494bd75cee183ec69b4
+873c844160d933372df2342aa1722386e0a73b5b7ad8ab3b3e958ad46040147c  README.md  rev1
+2adfc6deb85e776c2786f6551ec05797bae34e7bbaf6592c5d49c2a6a2af059f  fluid.yaml
+0e6ffe9bf8fa4f4a8cd98c25b4210db597e24833320d0c5ed90bdd2b55377495  precice-config.xml
+0db4c7823e5dd579ff9c2f146c0ebf99840b693db08dfca8737b4a85c25729ee  solid.yaml
+run=/scratch/leahk/eduardo.donestevez/l5_twoway/t129/fol_n20-11800866 start 2026-12-26T10:39:14-03:00
+estimator lines of fluid.log at 2026-12-26T10:42:39-03:00:
+10:42:15 [INFO] BEM twist weights: skin_arc (66210 skin wall edges)
+10:42:17 [INFO] BEM twist estimator flat_cut: 52 of 53 strips read the flat cut at their centre
+10:42:17 [WARNING] BEM twist estimator flat_cut: no skin element is cut at the centre of strips [0]; they read the ring (production) estimator

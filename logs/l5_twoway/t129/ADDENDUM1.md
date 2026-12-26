@@ -1,0 +1,3 @@
+# L5 T129 pre-set, addendum 1 (written 2026-12-26 while both runs are in flight, before any of their numbers is read)
+
+Section 5 of `README.md` states the expected `flat_cut` fallback strips of the partner runs as "(N20 none, N30 strip 0)". The N20 part is wrong: the partner `cut_n20-11800099` records strip 0 as a fallback ("52 of 53 strips", `logs/l5_twoway/t126/cut_n20/gates.json`), as `cut_n30-11800097` does. The gate is, and was meant to be, "the same fallback strips as the partner run": the reference is the partner's recorded list (strip 0 on both meshes), not the parenthesis. Nothing else of the pre-set changes. Found by the worker that wrote the reading chain, on the partners' stored products only.

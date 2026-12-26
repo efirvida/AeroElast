@@ -1,0 +1,137 @@
+{
+ "windows_expected": 6000,
+ "new": {
+  "run": "/scratch/leahk/eduardo.donestevez/l5_twoway/t126/cut_n20-11800099",
+  "its": {
+   "windows": 6000,
+   "converged": 6000,
+   "at_cap": 0,
+   "mean": 5.740833333333334,
+   "max": 22,
+   "non_converged_windows": []
+  },
+  "report_rows": 6000,
+  "t_end": 60.0,
+  "non_finite_cells": 0,
+  "nan_inf_lines": {
+   "solid.log": 0,
+   "fluid.log": 0
+  },
+  "maxU_growth_last5s_over_prev5s_on_span": 0.9999267185536179
+ },
+ "ref": {
+  "run": "/scratch/leahk/eduardo.donestevez/l5_twoway/t64/n20_sv_tight60_t64_kgu_false-11790528",
+  "its": {
+   "windows": 6000,
+   "converged": 6000,
+   "at_cap": 0,
+   "mean": 5.550333333333334,
+   "max": 20,
+   "non_converged_windows": []
+  },
+  "report_rows": 6000,
+  "t_end": 60.0,
+  "non_finite_cells": 0,
+  "nan_inf_lines": {
+   "solid.log": 0,
+   "fluid.log": 0
+  },
+  "maxU_growth_last5s_over_prev5s_on_span": 0.9998699681317619
+ },
+ "verdict": {
+  "healthy": true,
+  "reached_span": true,
+  "converged_ok": true,
+  "converged": 6000,
+  "converged_minimum": 5999,
+  "ratio": 1.0343222629271516,
+  "ratio_limit": 1.5,
+  "non_finite": 0,
+  "growth_new": 0.9999267185536179,
+  "growth_limit": 1.001,
+  "growth_ok": true,
+  "root_search_read_window": 0,
+  "root_search_ok": true
+ },
+ "root_search": {
+  "recorded": true,
+  "status": "recorded",
+  "rows": 415,
+  "converged_rows": 41,
+  "windows_with_failure": 48,
+  "read_window_converged": 0,
+  "unobservable_rows": 0,
+  "unobservable_read_window_converged": 0,
+  "first_time": 0.02,
+  "last_time": 1.24,
+  "strips": [
+   44,
+   45,
+   46,
+   47,
+   48,
+   49,
+   50,
+   51,
+   52
+  ],
+  "read_window": [
+   54.0,
+   60.0
+  ],
+  "fluid_log_nan_lines": 10187
+ },
+ "twist_estimator": {
+  "status": "from fluid.log",
+  "key": null,
+  "effective": "flat_cut",
+  "reason": null,
+  "fallback_strips": [
+   0
+  ],
+  "n_strips": 53
+ },
+ "info": {
+  "ref_non_converged_in_span": [],
+  "new_non_converged_in_span": [],
+  "ref_growth": 0.9998699681317619
+ },
+ "per_window_difference_vs_ref": {
+  "Tip Disp Y [m]": {
+   "last_window": 0.005953390189728426,
+   "max_abs": 0.00609574784418671,
+   "mean_last_20": 0.005967559413331763,
+   "new": 14.23923,
+   "ref": 14.15496
+  },
+  "Tip Disp X [m]": {
+   "last_window": 0.00490969448116517,
+   "max_abs": 0.20247203136490433,
+   "mean_last_20": 0.004916333166978469,
+   "new": 1.461815,
+   "ref": 1.454673
+  },
+  "Thrust [N]": {
+   "last_window": 0.004137367599304445,
+   "max_abs": 0.009317059107275772,
+   "mean_last_20": 0.004139320100008613,
+   "new": 2239389.0,
+   "ref": 2230162.0
+  },
+  "Torque [N.m]": {
+   "last_window": 0.0022243713231038208,
+   "max_abs": 0.009057847371859247,
+   "mean_last_20": 0.0022128401574720348,
+   "new": 19306720.0,
+   "ref": 19263870.0
+  },
+  "Power [W]": {
+   "last_window": 0.0022247954866748323,
+   "max_abs": 0.009057520331529494,
+   "mean_last_20": 0.0022129771767225638,
+   "new": 15284770.0,
+   "ref": 15250840.0
+  }
+ },
+ "common_windows": 6000
+}

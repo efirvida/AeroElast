@@ -1,0 +1,72 @@
+{
+ "config": {
+  "run": "/scratch/leahk/eduardo.donestevez/l5_twoway/t126/cut_n20-11800099",
+  "src": {
+   "aeroelast": "/scratch/leahk/eduardo.donestevez/tmp/l5_t129/snap/src/aeroelast/__init__.py",
+   "_aeroelast": "/scratch/leahk/eduardo.donestevez/tmp/l5_t129/snap/src/_aeroelast/__init__.py",
+   "force_projection": "/scratch/leahk/eduardo.donestevez/tmp/l5_t129/snap/src/aeroelast/solvers/bem/force_projection.py"
+  },
+  "times_s": [
+   54.0,
+   56.0,
+   58.0,
+   60.0
+  ]
+ },
+ "snapshots": [
+  {
+   "t": 54.0,
+   "torque_nodal": 6541496.217671343,
+   "thrust_nodal": 734110.2432257591,
+   "Qt": 6603103.700725088,
+   "Qr": -61607.48305374522,
+   "csv_torque": 6541496.0,
+   "csv_thrust": 734110.2
+  },
+  {
+   "t": 56.0,
+   "torque_nodal": 6273739.8159478,
+   "thrust_nodal": 739295.9935430731,
+   "Qt": 6332184.735998545,
+   "Qr": -58444.92005074446,
+   "csv_torque": 6273740.0,
+   "csv_thrust": 739296.0
+  },
+  {
+   "t": 58.0,
+   "torque_nodal": 6235971.415683461,
+   "thrust_nodal": 745659.5527684882,
+   "Qt": 6294885.460558502,
+   "Qr": -58914.044875041,
+   "csv_torque": 6235971.0,
+   "csv_thrust": 745659.6
+  },
+  {
+   "t": 60.0,
+   "torque_nodal": 6511206.564569088,
+   "thrust_nodal": 741261.0280408894,
+   "Qt": 6573408.349372393,
+   "Qr": -62201.78480330604,
+   "csv_torque": 6511207.0,
+   "csv_thrust": 741261.0
+  }
+ ],
+ "gate_G1prime": {
+  "max_torque_rel": 6.687406994831946e-08,
+  "max_thrust_rel": 6.33419213746933e-08,
+  "pass": true
+ },
+ "averaging_window": {
+  "t_end_requested": 60.0,
+  "t_rev_s": 7.936507936507937,
+  "t_start": 52.07,
+  "t_end": 60.0,
+  "n_windows": 794
+ },
+ "sampling": {
+  "csv_torque_snapshot_mean_over_revolution_mean": 0.0002610373143738798,
+  "csv_thrust_snapshot_mean_over_revolution_mean": -4.2440411925359633e-05
+ },
+ "power_over_blades_torque_rev_mean": 0.7916748009159521,
+ "failed_gates": []
+}
