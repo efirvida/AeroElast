@@ -49,7 +49,9 @@ def _divergence(gj, ac):
     return h.Divergence(gj, h.SPAN, h.CHORD, (0.5 - ac) * h.CHORD, h.LIFT_SLOPE, ALPHA0)
 
 
-def _run(wing, ratio, two_way, ac=0.25, weights="production", wall_flow=False):
+def _run(
+    wing, ratio, two_way, ac=0.25, weights="production", wall_flow=False, twist_estimator=None
+):
     case, structure, gj = wing
     div = _divergence(gj, ac)
     q = ratio * h.Divergence(gj, h.SPAN, h.CHORD, abs(div.e), h.LIFT_SLOPE, ALPHA0).q_divergence
@@ -62,6 +64,7 @@ def _run(wing, ratio, two_way, ac=0.25, weights="production", wall_flow=False):
         deformed_twist=two_way,
         section_weights=weights,
         wall_flow=wall_flow,
+        twist_estimator=twist_estimator,
     )
     flow = h.static_flow(structure, participant)
     z = h.strip_stations(participant)
@@ -211,7 +214,8 @@ def test_estimator_and_load_realisation_sensitivities(wing):
     results = {}
     for label, kwargs in {
         "production (skin weights, min-norm)": {},
-        "equal nodal weights": {"weights": "equal"},
+        # ``ring`` on purpose: the row measures the ring estimator's weighting; the default flat cut takes no ring weights (T127)
+        "equal nodal weights": {"weights": "equal", "twist_estimator": "ring"},
         "wall-flow realisation": {"wall_flow": True},
     }.items():
         div, q, p, flow, z = _run(wing, ratio, two_way=True, **kwargs)
@@ -228,6 +232,8 @@ def test_estimator_and_load_realisation_sensitivities(wing):
     for label, (_, prof, _) in results.items():
         assert prof < tol, label
     assert results["equal nodal weights"][2] == "equal_nodal_no_skin_edges"
+    # the weighting row must measure something: bitwise the production row means the read never saw the weights (T127 D3)
+    assert results["equal nodal weights"][:2] != results["production (skin weights, min-norm)"][:2]
     assert results["production (skin weights, min-norm)"][2] == "skin_arc"
 
 

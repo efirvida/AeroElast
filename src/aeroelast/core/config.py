@@ -546,11 +546,12 @@ class BEMConfig:
     # L5 T107 (S5 S7 S10): the pitching moment ``Mp`` acts about the tangent of the axis the load normal rides (AeroDyn's rule): the reference axis, or the
     # deformed one together with ``deformed_load_direction``.  Opt-in, no prerequisite; False is the constant coned span axis, bit-identical to before the key.
     deformed_moment_axis: bool = False
-    # L5 T61 (S5 S11): which section-rotation estimator feeds the BEM twist.  ``ring`` (default) is the production estimator, bit-identical to
-    # before the key; ``box_skin`` reads the skin between the outer shear-web junctions (T53 ``skin_between_arc``; not the T53 ``box``, which
-    # needs web displacements the BEM never receives).  Needs ``deformed_twist: true`` (``ValueError`` otherwise).
-    # ``flat_cut`` (T126) reads the flat cut of the skin at the strip centre (the read of T125's mesh-convergence evidence); same prerequisite.
-    twist_estimator: str = "ring"
+    # L5 T61 (S5 S11): which section-rotation estimator feeds the BEM twist.  ``flat_cut`` (default since T127, user decision L281; T126) reads the flat
+    # cut of the skin at the strip centre (the read of T125's mesh-convergence evidence); ``ring`` reads the strip's mesh ring (the default until
+    # T127, bit-identical to before the key); ``box_skin`` reads the skin between the outer shear-web junctions (T53 ``skin_between_arc``; not the T53 ``box``, which
+    # needs web displacements the BEM never receives).  ``flat_cut`` / ``box_skin`` in a case file need ``deformed_twist: true`` (``ValueError``
+    # otherwise); the key absent is legal without it, and on a mesh without skin elements it falls back to the ring by name (fsi_participant.py).
+    twist_estimator: str = "flat_cut"
     include_pitching_moment: bool = True
 
 

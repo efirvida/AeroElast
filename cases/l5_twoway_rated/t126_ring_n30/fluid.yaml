@@ -46,6 +46,7 @@ bem:
   deformed_radius: true           # two-way: BEM radii follow the deformed node positions
   deformed_precurve: true         # S7 / L8: BEM precurve = reference prebend + out-of-plane displacement (flap channel)
   deformed_presweep: true         # T51 (S7): BEM presweep = reference sweep + edge displacement toward the trailing edge
+  twist_estimator: ring           # T127: explicit since flat_cut became the default; these are the ring cases as run (11800098 N20 / 11800096 N30)
   wall_flow_realisation: false      # false = min-norm distribution (L12 principal), true = wall-flow (L12 load-introduction band)
   include_pitching_moment: true   # production behaviour (the projector always applies Cm)
 output:

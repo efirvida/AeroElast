@@ -328,6 +328,7 @@ def wing_config(
     deformed_twist: bool,
     section_weights: str = "production",
     wall_flow: bool = False,
+    twist_estimator: str | None = None,
     output_folder="case3_output",
     dump_every: int = 0,
 ) -> dict:
@@ -337,10 +338,13 @@ def wing_config(
     feedback and the prebend channel are off: the wing is straight and only the twist feeds back, the quantity under test.
     ``wall_flow`` is the production ``bem.wall_flow_realisation``: ``False`` leaves the projector on the minimum-norm nodal
     distribution (the production default, ``run_bem_fsi._effective_element_properties``), ``True`` hands it the walls' section
-    property so the span moment is applied as Bredt-Batho wall flows.
+    property so the span moment is applied as Bredt-Batho wall flows.  ``twist_estimator`` is the production
+    ``bem.twist_estimator``; ``None`` leaves the key absent (the production default).
     """
+    estimator = {} if twist_estimator is None else {"twist_estimator": twist_estimator}
     return {
         "bem": {
+            **estimator,
             "wind_speed": float(np.sqrt(2.0 * q / RHO_AIR)),
             "air_density": RHO_AIR,
             "pitch": 0.0,

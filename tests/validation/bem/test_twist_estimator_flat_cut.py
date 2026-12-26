@@ -1,11 +1,11 @@
-"""``bem.twist_estimator: flat_cut`` (L5 two-way T126): the opt-in flat-cut section-rotation estimator of the twist the BEM receives.
+"""``bem.twist_estimator: flat_cut`` (L5 two-way T126; the default since T127, L281): the flat-cut section-rotation estimator of the twist the BEM receives.
 
 ``flat_cut`` is the read whose mesh convergence T125 measured (``odd/tasks/l5-two-way.md`` L273 / L274; ``cut_operator`` of
 ``tools/l5tw_t123.py``): the skin elements are cut by the plane ``X . span = z_k`` at the strip centre, the displacement is
 interpolated linearly along the cut element edges, every cut segment gives half its length to each of its two end points, and the
 section rotation is the antisymmetric part of the weighted in-plane affine fit of those points.  The plane is perpendicular to the
 span, so no bending rotation can alias into the read and no centroid-line table is needed; the read does not depend on which nodes a
-mesh ring holds, which is where the production ring read fails at 0.8 R (L274).
+mesh ring holds, which is where the ring read fails at 0.8 R (L274).
 
 Part A tests the pure operator (``section_contour.flat_cut_rotation_operator``) on a tapered, prebent tube whose node rings are NOT
 planar; part B the participant wiring on the synthetic blade of ``test_twist_estimator_box_skin``.  Tolerances are arithmetic
@@ -14,17 +14,26 @@ exactness (``1e-12`` rad), not physical bounds:
 (A1) any rigid motion (rotation vector about any axis, any centre, any translation) reads ``theta . span`` exactly;
 (A2) any affine field ``u = A x + t`` reads ``(A_vu - A_uv) / 2``: in-plane strain and span gradients read zero;
 (A3) on a planar node ring the cut at the ring's height IS ``ring_section_rotation`` with the skin tributary lengths (the
-     production estimator), for a non-affine field: one estimator family, two supports;
+     ``ring`` estimator), for a non-affine field: one estimator family, two supports;
 (A4) the read is a linear functional of the nodal displacements of the cut elements only; triangles are cut like quads;
 (A5) a height no element crosses, or that only grazes the mesh, gives ``None``;
-(B1) the key: ``flat_cut`` is accepted, needs ``deformed_twist``, the default stays ``ring`` and builds nothing;
+(B1) the key: ``flat_cut`` is accepted and is the default; asked for explicitly it needs ``deformed_twist``; the others build no cut;
 (B2) a rigid section rotation is returned exactly through ``_compute_deformed_geometry``;
 (B3) the cut is taken at the strip CENTRE, not at the read ring: a linear twist rate reads ``rate * centre``;
 (B4) the web elements are not cut (skin only), on the full mesh with webs;
-(B5) a strip whose centre no skin element crosses is listed and reads the ring exactly; a mesh without elements raises.
+(B5) a strip whose centre no skin element crosses is listed and reads the ring exactly; a mesh without elements raises when the key is explicit.
+
+Part C (T127): the key ABSENT.  (C1) it is the explicit ``flat_cut``, bit for bit; (C2) on a mesh without skin elements it reads the ring
+through a named fallback with one WARNING; (C3) with ``deformed_twist: false`` nothing is built and nothing raises; (C4) the estimator in
+effect is an attribute, a file of the run's output folder and a block of ``tools/l5tw_t61_health.py``.
 """
 
 from __future__ import annotations
+
+import logging
+import sys
+import types
+from pathlib import Path
 
 import numpy as np
 import pytest
@@ -171,15 +180,16 @@ def _twist_rate(p):
 def test_key_values_and_refusals():
     from aeroelast.core.config import BEMConfig
 
-    assert BEMConfig.__dataclass_fields__["twist_estimator"].default == "ring"
+    assert BEMConfig.__dataclass_fields__["twist_estimator"].default == "flat_cut"
     assert "flat_cut" in fp.TWIST_ESTIMATORS
     assert fp.twist_estimator_mode({"twist_estimator": "flat_cut"}) == "flat_cut"
-    assert fp.twist_estimator_mode({}) == "ring"
+    assert fp.twist_estimator_mode({}) == "flat_cut"
+    assert fp.twist_estimator_mode({"deformed_twist": False}) == "flat_cut"  # legal: no estimator acts
     with pytest.raises(ValueError, match="deformed_twist"):
         fp.twist_estimator_mode({"twist_estimator": "flat_cut", "deformed_twist": False})
 
 
-@pytest.mark.parametrize("cfg", [{}, {"twist_estimator": "ring"}, {"twist_estimator": "box_skin"}])
+@pytest.mark.parametrize("cfg", [{"twist_estimator": "ring"}, {"twist_estimator": "box_skin"}])
 def test_other_estimators_build_no_cut(cfg):
     p = _cut_stub(cfg)
     p._init_twist_estimator()
@@ -235,3 +245,161 @@ def test_mesh_without_elements_raises():
     p._mesh = p._mesh.subset_to_nodes([n.id for n in p._mesh.nodes[:N_RING_NODES]])  # one ring: no element survives
     with pytest.raises(ValueError, match="skin element"):
         p._init_twist_estimator()
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# Part C: the key absent (T127)
+# ---------------------------------------------------------------------------------------------------------------
+LOGGER = "aeroelast.solvers.bem.fsi_participant"
+
+
+def _nodes_only(p):
+    """Give the stub a coupling mesh without elements: what a nodes-only mesh or a direct caller hands the participant."""
+    p._mesh = types.SimpleNamespace(nodes=p._mesh.nodes, elements=[], element_sets={}, node_id_to_index=p._mesh.node_id_to_index)
+    return p
+
+
+def _field(p):
+    return _twist_rate(p) + 1e-3 * np.sin(7.0 * p._ref_coords)
+
+
+def test_absent_key_is_the_explicit_flat_cut_bit_for_bit():
+    absent, explicit = _cut_stub({}), _cut_stub({"twist_estimator": "flat_cut"})
+    absent._init_twist_estimator()
+    explicit._init_twist_estimator()
+    assert absent.twist_estimator_effective == explicit.twist_estimator_effective == "flat_cut"
+    assert absent.flat_cut_fallback_strips == explicit.flat_cut_fallback_strips == (6,)
+    for a, b in zip(absent._strip_cut_operators, explicit._strip_cut_operators, strict=True):
+        assert (a is None) == (b is None)
+        if a is not None:
+            np.testing.assert_array_equal(a[0], b[0])
+            np.testing.assert_array_equal(a[1], b[1])
+    u = _field(absent)
+    np.testing.assert_array_equal(absent._compute_deformed_geometry(u)[1], explicit._compute_deformed_geometry(u)[1])
+    ring = _cut_stub({"twist_estimator": "ring"})
+    ring._init_twist_estimator()
+    assert np.abs(ring._compute_deformed_geometry(u)[1] - absent._compute_deformed_geometry(u)[1]).max() > 1e-4  # the default does act
+
+
+def test_absent_key_without_skin_elements_reads_the_ring_by_name(caplog):
+    p = _nodes_only(_cut_stub({}))
+    with caplog.at_level(logging.INFO, logger=LOGGER):
+        p._init_twist_estimator()
+    assert p.twist_estimator_effective == "ring"
+    assert p.twist_estimator_reason == fp.TWIST_ESTIMATOR_REASON_NO_SKIN_ELEMENTS
+    assert p._strip_cut_operators is None
+    warnings = [r.getMessage() for r in caplog.records if r.levelno >= logging.WARNING]
+    assert len(warnings) == 1 and fp.TWIST_ESTIMATOR_REASON_NO_SKIN_ELEMENTS in warnings[0]
+    ring = _cut_stub({"twist_estimator": "ring"})
+    ring._init_twist_estimator()
+    u = _field(p)
+    np.testing.assert_array_equal(p._compute_deformed_geometry(u)[1], ring._compute_deformed_geometry(u)[1])
+
+
+@pytest.mark.parametrize("cfg", [{}, {"twist_estimator": "flat_cut"}])
+def test_a_mesh_no_strip_centre_cuts_is_named_ring_not_flat_cut(cfg, caplog):
+    """Elements exist but every strip falls back: the strip rule is unchanged (no exception), the estimator in effect is the ring."""
+    p = _cut_stub(cfg, offset=1.0e3)
+    with caplog.at_level(logging.INFO, logger=LOGGER):
+        p._init_twist_estimator()
+    assert p.flat_cut_fallback_strips == tuple(range(7))
+    assert (p.twist_estimator_effective, p.twist_estimator_reason) == ("ring", fp.TWIST_ESTIMATOR_REASON_NO_STRIP_CUT)
+    assert len([r for r in caplog.records if r.levelno >= logging.WARNING]) == 1  # the strip rule's own
+    ring = _cut_stub({"twist_estimator": "ring"}, offset=1.0e3)
+    ring._init_twist_estimator()
+    u = _field(p)
+    np.testing.assert_array_equal(p._compute_deformed_geometry(u)[1], ring._compute_deformed_geometry(u)[1])
+
+
+def test_explicit_flat_cut_without_skin_elements_raises():
+    with pytest.raises(ValueError, match="skin element"):
+        _nodes_only(_cut_stub({"twist_estimator": "flat_cut"}))._init_twist_estimator()
+
+
+@pytest.mark.parametrize("nodes_only", [False, True])
+def test_absent_key_without_deformed_twist_builds_nothing(nodes_only, caplog):
+    p = _cut_stub({"deformed_twist": False})
+    if nodes_only:
+        _nodes_only(p)
+    with caplog.at_level(logging.INFO, logger=LOGGER):
+        p._init_twist_estimator()
+    assert p._strip_cut_operators is None and p._strip_box_indices is None
+    assert p.flat_cut_fallback_strips == ()
+    assert p.twist_estimator_effective == "none"
+    assert p.twist_estimator_reason == fp.TWIST_ESTIMATOR_REASON_NOT_FED
+    assert not [r for r in caplog.records if r.levelno >= logging.WARNING]
+    np.testing.assert_array_equal(p._compute_deformed_geometry(_field(p))[1], p._ref_twist)
+
+
+@pytest.mark.parametrize("key", [None, "ring"])
+def test_twist_enabled_after_construction_reads_the_ring_and_says_so(key):
+    """T127 D2: built with ``deformed_twist: false`` (no cut), switched on afterwards (``case3_helpers.read_twist``, ``l7a_common``).
+
+    The read is the ring, bit for bit, and the report names what is read at the moment it is asked, not what was built.
+    """
+    cfg = {"deformed_twist": False} if key is None else {"deformed_twist": False, "twist_estimator": key}
+    p = _cut_stub(cfg)
+    p._init_twist_estimator()
+    assert (p.twist_estimator_effective, p.twist_estimator_reason) == ("none", fp.TWIST_ESTIMATOR_REASON_NOT_FED)
+    u = _field(p)
+    np.testing.assert_array_equal(p._compute_deformed_geometry(u)[1], p._ref_twist)
+    p._bem_cfg["deformed_twist"] = True
+    reason = fp.TWIST_ESTIMATOR_REASON_ENABLED_AFTER_CONSTRUCTION if key is None else fp.TWIST_ESTIMATOR_REASON_KEY
+    assert (p.twist_estimator_effective, p.twist_estimator_reason) == ("ring", reason)
+    assert p._strip_cut_operators is None and p._strip_box_indices is None
+    ring = _cut_stub({"twist_estimator": "ring"})
+    ring._init_twist_estimator()
+    twist = p._compute_deformed_geometry(u)[1]
+    np.testing.assert_array_equal(twist, ring._compute_deformed_geometry(u)[1])
+    assert np.abs(twist - p._ref_twist).max() > 1e-4  # the read does act
+    p._bem_cfg["deformed_twist"] = False
+    assert (p.twist_estimator_effective, p.twist_estimator_reason) == ("none", fp.TWIST_ESTIMATOR_REASON_NOT_FED)
+
+
+def test_twist_disabled_after_construction_is_named_none():
+    """The converse of D2: a built flat cut whose feedback is switched off feeds the reference twist, and the report says so."""
+    p = _cut_stub({})
+    p._init_twist_estimator()
+    assert p.twist_estimator_effective == "flat_cut"
+    p._bem_cfg["deformed_twist"] = False
+    assert (p.twist_estimator_effective, p.twist_estimator_reason) == ("none", fp.TWIST_ESTIMATOR_REASON_NOT_FED)
+    np.testing.assert_array_equal(p._compute_deformed_geometry(_field(p))[1], p._ref_twist)
+    p._bem_cfg["deformed_twist"] = True
+    assert (p.twist_estimator_effective, p.twist_estimator_reason) == ("flat_cut", fp.TWIST_ESTIMATOR_REASON_DEFAULT)
+
+
+@pytest.mark.parametrize("mode", ["ring", "box_skin", "flat_cut"])
+def test_explicit_key_is_the_estimator_in_effect(mode):
+    p = _cut_stub({"twist_estimator": mode})
+    p._init_twist_estimator()
+    assert (p.twist_estimator_effective, p.twist_estimator_reason) == (mode, fp.TWIST_ESTIMATOR_REASON_KEY)
+
+
+def test_participant_that_never_ran_the_init_names_the_ring():
+    p = _cut_stub({})
+    assert (p.twist_estimator_effective, p.twist_estimator_reason) == ("ring", fp.TWIST_ESTIMATOR_REASON_NOT_INITIALISED)
+
+
+def test_estimator_in_effect_is_written_and_read_by_the_health_tool(tmp_path):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "tools"))
+    import l5tw_t61_health as health
+
+    run = tmp_path / "run"
+    out = run / "bem_fsi_results"
+    out.mkdir(parents=True)
+    assert health.twist_estimator_record(run)["status"] == "not recorded"  # never a silent "ring"
+    (run / "fluid.log").write_text(
+        "10:32:19 [INFO] BEM twist estimator flat_cut: 52 of 53 strips read the flat cut at their centre\n"
+        "10:32:19 [WARNING] BEM twist estimator flat_cut: no skin element is cut at the centre of strips [0]; they read the ring (production) estimator\n"
+    )
+    old = health.twist_estimator_record(run)  # a run written before T127 (11800099): its log names the cut
+    assert (old["status"], old["effective"], old["fallback_strips"]) == ("from fluid.log", "flat_cut", [0])
+    p = _cut_stub({})
+    p._output_folder = out
+    p._init_twist_estimator()
+    p._write_twist_estimator_record()
+    new = health.twist_estimator_record(run)
+    assert new["status"] == "recorded"
+    assert new["key"] is None  # absent in the case file
+    assert (new["effective"], new["reason"]) == ("flat_cut", fp.TWIST_ESTIMATOR_REASON_DEFAULT)
+    assert (new["fallback_strips"], new["n_strips"]) == ([6], 7)

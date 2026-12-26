@@ -173,11 +173,10 @@ def test_box_nodes_are_the_skin_between_the_outer_junctions():
 
 
 # ---------------------------------------------------------------------------------------------------------------
-# (3) key absent or ring: the pre-key behaviour, bit for bit
+# (3) ``ring`` asked for: the pre-key behaviour, bit for bit (the key absent is ``flat_cut`` since T127)
 # ---------------------------------------------------------------------------------------------------------------
-@pytest.mark.parametrize("cfg", [{}, {"twist_estimator": "ring"}])
-def test_absent_or_ring_is_the_pre_key_arithmetic(cfg):
-    p = _stub(cfg)
+def test_ring_is_the_pre_key_arithmetic():
+    p = _stub({"twist_estimator": "ring"})
     p._init_twist_estimator()
     assert p._strip_box_indices is None
     assert p.box_skin_fallback_strips == ()
@@ -190,11 +189,7 @@ def test_absent_or_ring_is_the_pre_key_arithmetic(cfg):
     np.testing.assert_array_equal(twist, expected)
 
 
-def test_config_key_exists_and_defaults_to_ring():
-    from aeroelast.core.config import BEMConfig
-
-    assert BEMConfig.__dataclass_fields__["twist_estimator"].default == "ring"
-    assert fp.twist_estimator_mode({}) == "ring"
+def test_config_key_values():
     assert fp.twist_estimator_mode({"twist_estimator": "ring"}) == "ring"
     assert fp.twist_estimator_mode({"twist_estimator": "box_skin"}) == "box_skin"
 
@@ -213,6 +208,29 @@ def test_ring_without_a_web_borrows_within_one_metre_and_falls_back_beyond():
     assert np.abs(strip[:6] - THETA).max() < ABS_TOL  # box strips, the borrowed one included
     assert strip[6] == ring[6]  # the fallback strip IS the ring read, exactly
     assert abs(ring[6] - THETA) > 0.05 * PHI  # and the ring read there carries the panel rotation
+
+
+def test_box_skin_with_every_strip_on_the_ring_is_named_ring():
+    """T127 D1: ``box_skin`` asked for, no strip has a box (every one reads the ring): the estimator in effect is the ring, by name."""
+    p = _stub({"twist_estimator": "box_skin"}, n_rings=7, web_rings=2)  # webs on rings 0-1 only
+    keep = slice(3, 7)  # strips on rings 3-6: the nearest window (ring 1) is 1.2 m or more away, beyond the 1.0 m borrow limit
+    ring = _stub({"twist_estimator": "ring"}, n_rings=7, web_rings=2)
+    for q in (p, ring):
+        q._strip_node_indices = q._strip_node_indices[keep]
+        q._strip_ring_indices = q._strip_ring_indices[keep]
+        q._projector = types.SimpleNamespace(_strip_ring_groups=q._projector._strip_ring_groups[keep])
+        q._ref_r, q._ref_twist, q._strip_span = q._ref_r[keep], q._ref_twist[keep], q._strip_span[keep]
+        q._init_twist_estimator()
+    assert p.box_skin_fallback_strips == (0, 1, 2, 3)
+    assert (p.twist_estimator_key, p.twist_estimator_effective) == ("box_skin", "ring")
+    assert p.twist_estimator_reason == fp.TWIST_ESTIMATOR_REASON_NO_STRIP_BOX
+    u = _rigid_rotation(p) + _te_panel_rotation(p) + 1e-3 * np.sin(7.0 * p._ref_coords)
+    np.testing.assert_array_equal(p._compute_deformed_geometry(u)[1], ring._compute_deformed_geometry(u)[1])
+    # a partial fallback keeps the name: most strips do read the box
+    partial = _stub({"twist_estimator": "box_skin"}, n_rings=7, web_rings=5)
+    partial._init_twist_estimator()
+    assert partial.box_skin_fallback_strips == (6,)
+    assert (partial.twist_estimator_effective, partial.twist_estimator_reason) == ("box_skin", fp.TWIST_ESTIMATOR_REASON_KEY)
 
 
 def test_runtime_box_that_cannot_define_a_section_falls_back_and_is_counted():

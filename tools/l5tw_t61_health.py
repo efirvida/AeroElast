@@ -12,6 +12,9 @@ whether the sub-iteration is the converged one).  The check FAILS (``healthy`` F
 ends included): the reported means would carry a zeroed strip.  Rows elsewhere (the start-up t = 0.14-0.48 s of L170, intermediate sub-iterations) are counted, not failed.  A run written
 before T66 has no file: the count is ``None`` ("not recorded"), never 0, and the verdict is unchanged; a run whose engine could not observe CCBlade's root search writes ``not observable`` rows
 and is read the same way (``status`` "not observable", count ``None`` when a converged such row lies in the read window, verdict unchanged unless an observed failure is also there); the unstamped ``NaNs at`` lines of its ``fluid.log`` are counted as information.
+
+T127 (section-rotation estimator): the block ``twist_estimator`` says which estimator fed the BEM twist, why, and the strips that read the ring instead
+(``twist_estimator_record``).  Information: the verdict does not read it.
 """
 
 from __future__ import annotations
@@ -19,6 +22,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -69,6 +73,25 @@ def root_failure_check(run: Path, read_window: tuple[float, float] = READ_WINDOW
             "strips": strips, "read_window": list(read_window), "fluid_log_nan_lines": nan_lines}
 
 
+def twist_estimator_record(run: Path) -> dict:
+    """Which section-rotation estimator fed the BEM twist of ``run`` (T127).  ``status``: ``"recorded"`` (``bem_fsi_results/bem_twist_estimator.json``, written since T127),
+    ``"from fluid.log"`` (an older run whose log names ``flat_cut`` or ``box_skin``) or ``"not recorded"`` (neither: ``effective`` is ``None``; the participant before T127 logged
+    nothing for ``ring``, so the run's own ``case/fluid.yaml`` and code revision decide, not this tool)."""
+    path, log = run / "bem_fsi_results" / "bem_twist_estimator.json", run / "fluid.log"
+    if path.exists():
+        return {"status": "recorded", **json.loads(path.read_text())}
+    out = {"status": "not recorded", "key": None, "effective": None, "reason": None, "fallback_strips": None, "n_strips": None}
+    if log.exists():
+        with open(log, errors="replace") as f:
+            lines = [ln for ln in f if "BEM twist estimator" in ln]
+        for ln in lines:
+            if m := re.search(r"BEM twist estimator (flat_cut|box_skin): (\d+) of (\d+) strips", ln):
+                out.update(status="from fluid.log", effective=m[1], n_strips=int(m[3]), fallback_strips=[] if m[2] == m[3] else None)
+            elif m := re.search(r"BEM twist estimator (?:flat_cut|box_skin): .*?strips \[([0-9, ]+)\]", ln):
+                out["fallback_strips"] = [int(x) for x in m[1].split(",")]
+    return out
+
+
 def verdict_not_worse(new: dict, ref: dict, non_finite: int, expected: int, growth_new: float | None, root_failures_read_window: int | None = None) -> dict:
     """The pre-set reading (README 7); ``new`` / ``ref`` are ``l5tw_t58_health.iteration_stats``.  ``root_failures_read_window`` (T66) is
     ``root_failure_check(...)["read_window_converged"]``: ``None`` (not recorded) leaves the verdict as it was, a positive count fails it."""
@@ -106,6 +129,7 @@ def main(argv=None) -> int:
     ref, dr = H58.one(a.ref, a.windows)
     nf = new["non_finite_cells"] + sum(max(v, 0) for v in new["nan_inf_lines"].values())
     root = root_failure_check(a.run, tuple(a.read_window))
+    twist = twist_estimator_record(a.run)
     v = verdict_not_worse(new["its"], ref["its"], nf, a.windows, new.get("maxU_growth_last5s_over_prev5s_on_span"), root["read_window_converged"])
     m = min(len(dn["Time [s]"]), len(dr["Time [s]"]))
     diff = {}
@@ -114,10 +138,10 @@ def main(argv=None) -> int:
         diff[c] = {"last_window": float(rel[-1]), "max_abs": float(np.abs(rel).max()), "mean_last_20": float(rel[-20:].mean()), "new": float(dn[c][m - 1]), "ref": float(dr[c][m - 1])}
     info = {"ref_non_converged_in_span": ref["its"]["non_converged_windows"], "new_non_converged_in_span": new["its"]["non_converged_windows"],
             "ref_growth": ref.get("maxU_growth_last5s_over_prev5s_on_span")}
-    doc = {"windows_expected": a.windows, "new": new, "ref": ref, "verdict": v, "root_search": root, "info": info, "per_window_difference_vs_ref": diff, "common_windows": int(m)}
+    doc = {"windows_expected": a.windows, "new": new, "ref": ref, "verdict": v, "root_search": root, "twist_estimator": twist, "info": info, "per_window_difference_vs_ref": diff, "common_windows": int(m)}
     a.out.parent.mkdir(parents=True, exist_ok=True)
     a.out.write_text(json.dumps(doc, indent=1) + "\n")
-    print(json.dumps({"verdict": v, "root_search": root, "new_its": new["its"], "ref_its": ref["its"], "info": info}, indent=1))
+    print(json.dumps({"verdict": v, "root_search": root, "twist_estimator": twist, "new_its": new["its"], "ref_its": ref["its"], "info": info}, indent=1))
     return 1 if v["root_search_ok"] is False else 0
 
 

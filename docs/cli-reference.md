@@ -589,7 +589,7 @@ What the BEM participant takes from the structure each coupling step, one key pe
 | `deformed_presweep` | `true` | edge (in-plane) axis displacement toward the trailing edge as CCBlade `presweep` |
 | `deformed_load_direction` | `false` | the strip load normal `Np` follows the deformed flap-plane axis the BEM is given (follower loads); needs `deformed_precurve: true` |
 | `deformed_moment_axis` | `false` | the pitching moment `Mp` acts about the tangent of the axis the load normal rides (AeroDyn's rule), the reference axis or, with `deformed_load_direction`, the deformed one; no other key needed |
-| `twist_estimator` | `ring` | which section-rotation estimator feeds the BEM twist: `ring` (production, the whole ring) or `box_skin` (the skin between the outer shear-web junctions); `box_skin` needs `deformed_twist: true` |
+| `twist_estimator` | `flat_cut` | which section-rotation estimator feeds the BEM twist: `flat_cut` (default since T127: the flat cut of the skin at the strip centre), `ring` (opt-in, the whole read ring) or `box_skin` (opt-in, the skin between the outer shear-web junctions); an explicit `flat_cut` or `box_skin` needs `deformed_twist: true`; the estimator in effect is written to `bem_twist_estimator.json` |
 
 `deformed_presweep` defaults to `true` (user decision 2026-12-15; `odd/tasks/l5-two-way.md` S7, T50 / T51). It is independent of the
 other three keys, so a case that feeds **no** deformation to the BEM (a one-way case: `deformed_twist: false`, `deformed_radius: false`)
@@ -617,15 +617,25 @@ moment is realised as couples of zero resultant); the nodal torque moves by the 
 (the option would act on nothing). Default `false` is bit-identical in forces and in every output file. Tests: `tests/validation/bem/test_deformed_moment_axis.py`; measurement and the
 coupled re-measurement design: `logs/l5_twoway/t107/README.md`.
 
-`twist_estimator` (opt-in, `odd/tasks/l5-two-way.md` T61) chooses which nodes of each strip's ring the section rotation (the elastic twist added to the BEM twist) is fitted on. `ring`
-(default; the key may be absent) is the production estimator, unchanged and bit-identical to the participant before the key: the antisymmetric part of the in-plane affine fit over the whole ring,
+`twist_estimator` (`odd/tasks/l5-two-way.md` T61, T126, T127) chooses how the section rotation of each strip (the elastic twist added to the BEM twist) is read. **Key absent = `flat_cut`**
+(the default since T127, user decision L281): the skin elements of the coupling mesh (no shear web, no tip cap) are cut by the plane perpendicular to the span at the strip centre, and the rotation
+is the antisymmetric part of the in-plane affine fit over that cut, a linear functional of the nodal displacements fixed once on the reference geometry. A strip whose centre no skin element crosses
+(or only grazes, or whose cut is collinear) has no section there: it **reads the `ring` estimator**, is logged at WARNING and kept in `flat_cut_fallback_strips`. With the key absent the default never
+raises: a coupling mesh without skin elements (a nodes-only mesh) reads the ring on every strip through a named fallback (`fallback_no_skin_elements`, one WARNING), and `deformed_twist: false`
+builds nothing (`none`). An **explicit** `flat_cut` raises `ValueError` in both of those cases. `ring` and `box_skin` are opt-in. `ring` is the estimator that was the default before T127,
+bit-identical to the participant before the key: the antisymmetric part of the in-plane affine fit over the whole read ring,
 weighted by the tributary skin wall length. `box_skin` fits the same estimator, with the same weights and the same bending / tangent table, on the skin nodes of the ring that lie **between the outer
 shear-web junctions** (both caps; not the nose, not the trailing-edge panel). It is **not** the box read (caps plus webs) of `logs/l5_twoway/t53/`: the web interiors are not coupling nodes
 (`coupling_node_set: allOuterShellNods`), so their displacements never reach the participant. The junction window (exactly four junctions of in-ring degree >= 3 on the ring completed with its web
 rows, as a chord-fraction interval) is read once on the reference geometry from the full shell mesh (`viz_mesh`). A ring with no window of its own borrows the window of the nearest ring that has
 one within 1.0 m of span; a strip with none (or with fewer than three box nodes, or whose box fit is rank-deficient) **falls back to the `ring` read**; the construction-time fallback strips are
-logged at WARNING and kept in `box_skin_fallback_strips`, the run-time ones counted in `last_box_skin_runtime_fallbacks`. A value other than `ring` / `box_skin`, `box_skin` with
-`deformed_twist: false`, and `box_skin` on a mesh without a shear-web element set (`allWebEls` / `*_SW`) raise `ValueError` at construction. The production default is not changed by the key.
+logged at WARNING and kept in `box_skin_fallback_strips`, the run-time ones counted in `last_box_skin_runtime_fallbacks`. A value other than `flat_cut` / `ring` / `box_skin`, an explicit
+`flat_cut` or `box_skin` with `deformed_twist: false`, an explicit `flat_cut` on a coupling mesh without skin elements, and `box_skin` on a mesh without a shear-web element set (`allWebEls` /
+`*_SW`) raise `ValueError` at construction.
+
+The estimator really in effect is `twist_estimator_effective` with its `twist_estimator_reason`, and the run writes it at start to **`bem_twist_estimator.json`** in the output folder (`key`: the
+case file's value, `null` = absent; `effective`; `reason`; `fallback_strips`; `n_strips`; `section_weights_mode`). `effective` is `ring` instead of the estimator asked for when every strip fell back
+(`fallback_no_strip_cut`, `fallback_no_strip_box`, `fallback_no_skin_elements`), and `none` when `deformed_twist` is `false` (the reference twist is fed).
 
 ---
 
