@@ -1,0 +1,7 @@
+--- ref/fluid.yaml
++++ case/fluid.yaml
+@@ -45,0 +46 @@
++  twist_estimator: flat_cut       # T126 (L275): opt-in, the section rotation on the flat cut of the skin at the strip centre
+@@ -48,0 +50,2 @@
++  deformed_load_direction: true   # T58 (S5 S11): Np rides the normal of the DEFORMED flap-plane axis the BEM is given (flap plane only); T107 re-measurement
++  deformed_moment_axis: true      # T107 (S5 S7 S10, after T103): Mp acts about the tangent of that same axis (AeroDyn's rule); the rigid twin MUST use the same two keys
