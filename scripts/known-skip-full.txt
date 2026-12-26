@@ -18,6 +18,8 @@
 #   at 2026-12-08T03:14:30-03:00, revision 5e442dce: 66 test(s) re-measured
 # Partially re-derived by: scripts/check.sh full --only tests/validation/parity/test_thin_walled_tube_projection.py --only tests/validation/blade/test_blade_rated_twist.py::test_rated_twist_under_production_loads --record
 #   at 2026-12-17T21:37:47-03:00, revision 66ab20bc+dirty (git snapshot taken at submission): 2 test(s) re-measured
+# Partially re-derived by: scripts/check.sh full --only tests/software/test_fsi_output_switch.py --only tests/validation/bem/test_twist_estimator_box_skin_t53.py --record
+#   at 2026-12-26T10:48:43-03:00, revision 4d8fb11f: 18 test(s) re-measured
 tests/test_dlc_fsi_bem_dual_solver.py::test_build_fsi_cases_from_reference_configs
 tests/test_dlc_fsi_bem_dual_solver.py::test_ch6_reference_artifacts_exist
 tests/test_dlc_fsi_bem_dual_solver.py::test_reference_simulation_configs_exist_and_match_requested_sources
