@@ -1,0 +1,41 @@
+job login-fol_n30 T129 (fol_n30, estimator flat_cut, N30) start 2026-12-26T10:21:39-03:00 snapshot=/scratch/leahk/eduardo.donestevez/tmp/l5_t129/snap smoke=false maxt=0.4 dryonly=true partition=? node=sdumont18
+pre-set README.md rev1 OK: 873c844160d933372df2342aa1722386e0a73b5b7ad8ab3b3e958ad46040147c
+snapshot COMMIT: HEAD 137b3dffb5d8646999192372d2905574e3c92592
+CASES 9c05e6207822de7ced3917d6b2822b7d92dd73c2
+snapshot files equal its SHA256 list (226 files)
+snapshot src/aeroelast equals commit 137b3dffb5d8646999192372d2905574e3c92592; tool and case equal commit 9c05e6207822de7ced3917d6b2822b7d92dd73c2
+snapshot .so md5 (T34): 8d1ae33ad5c32e2b6310420b5b270fb6
+case diff against the production case (run 11790528's case/): exactly the lines of expected_case_diff_fol_n30.txt may differ
+--- ref/fluid.yaml
++++ case/fluid.yaml
+@@ -16 +16 @@
+-      chord_divisions: 20         # gmsh chord-scaled, span AR 1 (L7: N20 converged for flap/edge/W, N30 = mesh band)
++      chord_divisions: 30         # gmsh chord-scaled, span AR 1 (L7: N20 converged for flap/edge/W, N30 = mesh band)
+@@ -45,0 +46 @@
++  twist_estimator: flat_cut       # T126 (L275): opt-in, the section rotation on the flat cut of the skin at the strip centre
+@@ -48,0 +50,2 @@
++  deformed_load_direction: true   # T58 (S5 S11): Np rides the normal of the DEFORMED flap-plane axis the BEM is given (flap plane only); T107 re-measurement
++  deformed_moment_axis: true      # T107 (S5 S7 S10, after T103): Mp acts about the tangent of that same axis (AeroDyn's rule); the rigid twin MUST use the same two keys
+--- ref/solid.yaml
++++ case/solid.yaml
+@@ -10 +10 @@
+-      chord_divisions: 20
++      chord_divisions: 30
+case differs from the production case by exactly the lines of expected_case_diff_fol_n30.txt: True
+T129 PROOF imports /scratch/leahk/eduardo.donestevez/tmp/l5_t129/snap/src/aeroelast/__init__.py /scratch/leahk/eduardo.donestevez/tmp/l5_t129/snap/src/_aeroelast/__init__.py /scratch/leahk/eduardo.donestevez/tmp/l5_t129/snap/src/aeroelast/solvers/bem/fsi_participant.py /scratch/leahk/eduardo.donestevez/tmp/l5_t129/snap/src/aeroelast/solvers/bem/section_contour.py /scratch/leahk/eduardo.donestevez/tmp/l5_t129/snap/src/aeroelast/core/mesh/gmsh_blade.py /scratch/leahk/eduardo.donestevez/tmp/l5_t129/snap/src/aeroelast/models/blade/numad/mesh_gen/gmsh_skin.py
+T129 PROOF keys: {'deformed_twist': True, 'deformed_radius': True, 'deformed_precurve': True, 'deformed_presweep': True, 'deformed_load_direction': True, 'deformed_moment_axis': True, 'twist_estimator': 'flat_cut', 'wall_flow_realisation': False, 'cone_structure': True, 'tilt': -6.0, 'precone': -4.0, 'wind_speed': 10.59} omega 0.7916813487046279 kg_use_deformed_coords False
+T129 PROOF estimator flat_cut (expected flat_cut) follower direction True axis True
+T129 PROOF fluid mesher: GmshBladeMesh yaml=IEA-15-240-RWT.yaml sizing=chord-scaled chord_divisions=30 span_aspect=1 min_band_elements=2 min_band_fraction=1 skin_reference=mid eta_bounds=(0.0, 1.0) tip_cap=True web_min_thickness=0.001
+T129 PROOF solid mesher: GmshBladeMesh yaml=IEA-15-240-RWT.yaml sizing=chord-scaled chord_divisions=30 span_aspect=1 min_band_elements=2 min_band_fraction=1 skin_reference=mid eta_bounds=(0.0, 1.0) tip_cap=True web_min_thickness=0.001
+T129 PROOF OK
+env overrides that reach the mesher: []
+snapshot HEAD 137b3dffb5d8646999192372d2905574e3c92592
+CASES 9c05e6207822de7ced3917d6b2822b7d92dd73c2
+snapshot src digest 9e19bfb1f2e0323ff281c5795256ca61129dcad852dc6d0b4bd4a74166076bb6
+.so md5 8d1ae33ad5c32e2b6310420b5b270fb6
+script efa107fb907c178ae1cb16afb08255cb9f63974c04990494bd75cee183ec69b4
+873c844160d933372df2342aa1722386e0a73b5b7ad8ab3b3e958ad46040147c  README.md  rev1
+7e81c1cf249977ba964b5651c00a321bcf596e310f2ed2f82d500966c5c38d30  fluid.yaml
+0e6ffe9bf8fa4f4a8cd98c25b4210db597e24833320d0c5ed90bdd2b55377495  precice-config.xml
+1a0dc220f71a7fe1f0bc4c35868249ff5c7bff1a0b55b8cec8c38600f2e9eaa8  solid.yaml
+DRYONLY=true: stopped before the launch (/scratch/leahk/eduardo.donestevez/l5_twoway/t129/dry-fol_n30-login-fol_n30)
