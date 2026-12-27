@@ -1,0 +1,45 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.9, pytest-9.0.3, pluggy-1.6.0
+rootdir: /scratch/leahk/eduardo.donestevez/fem-shell
+configfile: pyproject.toml
+plugins: anyio-4.13.0
+collected 10 items
+
+tests/validation/bem/test_twist_estimator_box_skin_t53.py --------------------------------------------------------------------------
+WARNING: There was an error initializing an OpenFabrics device.
+
+  Local host:   sdumont6102
+  Local device: mlx5_0
+--------------------------------------------------------------------------
+
+T141 mutation M9: participant: box[28] np.float64(-0.43966541999779296) -> np.float64(-0.39454606211374904) (ring np.float64(-0.34454606211374905) moved 0.05 deg toward the stored -0.4396654199978268)
+...
+fallback strips [0, 1, 2, 3, 37, 48, 49, 50, 51, 52] (r/R [0.0328, 0.0526, 0.0723, 0.092, 0.7631, 0.9803, 0.9855, 0.9903, 0.9952, 1.0]); T53 NaN strips [0, 1, 2, 3, 11, 37, 48, 49, 50, 51, 52]
+.F..
+43 of 43 strips that read the box differ from the ring by more than 1e-09 deg; smallest |box_skin - ring| 0.003357 deg (strip 34), largest 1.096955 deg (strip 47)
+.F.
+
+=================================== FAILURES ===================================
+_ test_box_skin_equals_the_stored_skin_between_arc_on_every_strip_that_reads_the_box _
+tests/validation/bem/test_twist_estimator_box_skin_t53.py:140: in test_box_skin_equals_the_stored_skin_between_arc_on_every_strip_that_reads_the_box
+    assert not bad, f"box_skin vs T53 skin_between_arc: {len(bad)} of {len(compared)} strips beyond {TOL_ROUNDOFF_DEG:g} deg: " + "; ".join(bad)
+E   AssertionError: box_skin vs T53 skin_between_arc: 1 of 42 strips beyond 1e-11 deg: strip 28: -0.394546062113749 vs stored -0.439665419997827 deg, distance 4.512e-02
+E   assert not ['strip 28: -0.394546062113749 vs stored -0.439665419997827 deg, distance 4.512e-02']
+_______ test_the_loose_station_bound_can_tell_the_box_from_the_ring[0.6] _______
+tests/validation/bem/test_twist_estimator_box_skin_t53.py:186: in test_the_loose_station_bound_can_tell_the_box_from_the_ring
+    assert distance > TOL_BOX_DEG, f"strip {k}: |box_skin - ring| {distance:.4f} deg is within the {TOL_BOX_DEG} deg of the station test, which could not tell them apart"
+E   AssertionError: strip 28: |box_skin - ring| 0.0500 deg is within the 0.06 deg of the station test, which could not tell them apart
+E   assert np.float64(0.04999999999999999) > 0.06
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED tests/validation/bem/test_twist_estimator_box_skin_t53.py::test_box_skin_agrees_with_the_t53_skin_between_arc_at_the_station[0.6]
+PASSED tests/validation/bem/test_twist_estimator_box_skin_t53.py::test_box_skin_agrees_with_the_t53_skin_between_arc_at_the_station[0.95]
+PASSED tests/validation/bem/test_twist_estimator_box_skin_t53.py::test_ring_read_of_the_same_participant_is_the_t53_skin_arc
+PASSED tests/validation/bem/test_twist_estimator_box_skin_t53.py::test_fallback_strips_read_the_ring_and_the_others_differ_from_it
+PASSED tests/validation/bem/test_twist_estimator_box_skin_t53.py::test_ring_read_equals_the_stored_skin_arc_on_every_strip
+PASSED tests/validation/bem/test_twist_estimator_box_skin_t53.py::test_fallback_set_is_the_expected_one_and_differs_from_the_t53_nan_set_by_strip_11_only
+PASSED tests/validation/bem/test_twist_estimator_box_skin_t53.py::test_every_strip_that_reads_the_box_differs_from_the_ring_beyond_round_off
+PASSED tests/validation/bem/test_twist_estimator_box_skin_t53.py::test_the_loose_station_bound_can_tell_the_box_from_the_ring[0.95]
+FAILED tests/validation/bem/test_twist_estimator_box_skin_t53.py::test_box_skin_equals_the_stored_skin_between_arc_on_every_strip_that_reads_the_box
+FAILED tests/validation/bem/test_twist_estimator_box_skin_t53.py::test_the_loose_station_bound_can_tell_the_box_from_the_ring[0.6]
+========================= 2 failed, 8 passed in 2.00s ==========================

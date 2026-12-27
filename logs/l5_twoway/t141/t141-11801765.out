@@ -1,0 +1,50 @@
+slurmstepd: error: Unable to create TMPDIR [/tmp/gpMbKU1H/garVl1bd]: No such file or directory
+slurmstepd: error: Setting TMPDIR to /tmp
+job 11801765 STEP=all tree 7e7e879a+dirty start 2026-12-27T13:35:30-03:00
+pre-set md5 now: ba7e2ed929bc2522013ec48a806c2c6d  logs/l5_twoway/t141/README.md | recorded: ba7e2ed929bc2522013ec48a806c2c6d  README.md
+test md5: b1218be06f66afd3bc3f31f7a1ddb0fa  tests/validation/bem/test_twist_estimator_box_skin_t53.py | reference md5: d2b178675d7aba03d398bf70d109f31e  logs/l5_twoway/t137/reads_t137.json
+tools md5: ad44dc1b3557556cf2ef6d0c74f1637d  tools/l5tw_t30_delta_split.py 606f945ad44ae8eaa2c3a8cb5bcbd4f7  tools/l5tw_t33_twist_diag.py 
+============================= test session starts ==============================
+platform linux -- Python 3.12.9, pytest-9.0.3, pluggy-1.6.0
+rootdir: /scratch/leahk/eduardo.donestevez/fem-shell
+configfile: pyproject.toml
+plugins: anyio-4.13.0
+collected 10 items
+tests/validation/bem/test_twist_estimator_box_skin_t53.py --------------------------------------------------------------------------
+WARNING: There was an error initializing an OpenFabrics device.
+T136 twist_estimator of /scratch/leahk/eduardo.donestevez/l5_twoway/t126/ring_n20-11800098/case/fluid.yaml: pinned: key absent and no bem_twist_estimator.json (a run stored before T127, b1778715): read as 'ring', the read it was made with
+T141 measured: {"run": "/scratch/leahk/eduardo.donestevez/l5_twoway/t126/ring_n20-11800098", "means": "/scratch/leahk/eduardo.donestevez/fem-shell/logs/l5_twoway/t128/ring_n20/long/means.npz", "reads_json": "/scratch/leahk/eduardo.donestevez/fem-shell/logs/l5_twoway/t137/reads_t137.json", "twist_estimator_key": "box_skin", "twist_estimator_effective": "box_skin", "guard_max_distance_m": 1.4211288389453755e-14, "guard_unique": true, "coupling_nodes": 33091, "bounds": {"TOL_BOX_DEG": 0.06, "TOL_RING_DEG": 1e-06, "TOL_ROUNDOFF_DEG": 1e-11, "DIFFER_FLOOR_DEG": 1e-09}, "t1_t2_t9_stations": {"0.6": [{"strip": 28, "r_over_R": 0.5854934517412816, "abs_box_minus_stored_deg": 3.3861802251067274e-14, "abs_box_minus_ring_deg": 0.09511935788404391}, {"strip": 29, "r_over_R": 0.6052318588012208, "abs_box_minus_stored_deg": 6.122879980807738e-14, "abs_box_minus_ring_deg": 0.09506516419226235}], "0.95": [{"strip": 46, "r_over_R": 0.9407847788201831, "abs_box_minus_stored_deg": 1.7896795156957523e-13, "abs_box_minus_ring_deg": 0.9059274067834964}, {"strip": 47, "r_over_R": 0.960523185880122, "abs_box_minus_stored_deg": 3.6504133049675147e-13, "abs_box_minus_ring_deg": 1.0969549697001173}]}, "t3_ring_vs_skin_arc_max_deg": 3.268496584496461e-13, "t4_fallback_box_equals_ring": true, "t5_n_compared": 42, "t5_max_deg": 3.6504133049675147e-13, "t5_argmax_strip": 47, "t6_max_deg": 3.268496584496461e-13, "t6_argmax_strip": 49, "t7_fallback_strips": [0, 1, 2, 3, 37, 48, 49, 50, 51, 52], "t7_t53_nan_strips": [0, 1, 2, 3, 11, 37, 48, 49, 50, 51, 52], "t7_nan_minus_fallback": [11], "t7_fallback_minus_nan": [], "t7_box_finite_at_11": true, "t8_n_reading_box": 43, "t8_n_differing": 43, "t8_min_deg": 0.0033573640332077437, "t8_argmin_strip": 34, "t8_max_deg": 1.0969549697001173, "t8_argmax_strip": 47}
+...
+fallback strips [0, 1, 2, 3, 37, 48, 49, 50, 51, 52] (r/R [0.0328, 0.0526, 0.0723, 0.092, 0.7631, 0.9803, 0.9855, 0.9903, 0.9952, 1.0]); T53 NaN strips [0, 1, 2, 3, 11, 37, 48, 49, 50, 51, 52]
+....
+43 of 43 strips that read the box differ from the ring by more than 1e-09 deg; smallest |box_skin - ring| 0.003357 deg (strip 34), largest 1.096955 deg (strip 47)
+...
+==================================== PASSES ====================================
+____ test_box_skin_agrees_with_the_t53_skin_between_arc_at_the_station[0.6] ____
+WARNING  aeroelast.solvers.bem.fsi_participant:case_keys.py:147 [BEM-FSI] 1 case key(s) that no code reads, IGNORED (the case runs as if they were absent): `bem.include_pitching_moment` is not read; no block reads a key of that name (read at the top level from 2026-09-23 (5234b489) until the merge 26ffe6ee (2026-10-04) dropped it; the projector always applies the pitching moment Mp when the BEM result carries one)
+WARNING  aeroelast.solvers.bem.fsi_participant:fsi_participant.py:1934 BEM twist estimator box_skin: strips [0, 1, 2, 3, 37, 48, 49, 50, 51, 52] have no junction window within 1.0 m (or fewer than three box nodes) and read the ring estimator
+=========================== short test summary info ============================
+PASSED tests/validation/bem/test_twist_estimator_box_skin_t53.py::test_box_skin_agrees_with_the_t53_skin_between_arc_at_the_station[0.6]
+PASSED tests/validation/bem/test_twist_estimator_box_skin_t53.py::test_box_skin_agrees_with_the_t53_skin_between_arc_at_the_station[0.95]
+PASSED tests/validation/bem/test_twist_estimator_box_skin_t53.py::test_ring_read_of_the_same_participant_is_the_t53_skin_arc
+PASSED tests/validation/bem/test_twist_estimator_box_skin_t53.py::test_fallback_strips_read_the_ring_and_the_others_differ_from_it
+PASSED tests/validation/bem/test_twist_estimator_box_skin_t53.py::test_box_skin_equals_the_stored_skin_between_arc_on_every_strip_that_reads_the_box
+PASSED tests/validation/bem/test_twist_estimator_box_skin_t53.py::test_ring_read_equals_the_stored_skin_arc_on_every_strip
+PASSED tests/validation/bem/test_twist_estimator_box_skin_t53.py::test_fallback_set_is_the_expected_one_and_differs_from_the_t53_nan_set_by_strip_11_only
+PASSED tests/validation/bem/test_twist_estimator_box_skin_t53.py::test_every_strip_that_reads_the_box_differs_from_the_ring_beyond_round_off
+PASSED tests/validation/bem/test_twist_estimator_box_skin_t53.py::test_the_loose_station_bound_can_tell_the_box_from_the_ring[0.6]
+PASSED tests/validation/bem/test_twist_estimator_box_skin_t53.py::test_the_loose_station_bound_can_tell_the_box_from_the_ring[0.95]
+======================== 10 passed in 235.77s (0:03:55) ========================
+pytest rc=0 2026-12-27T13:39:53-03:00
+mutation M0 pytest rc=0 : 10 passed, 0 failed, 0 errors
+mutation M1 pytest rc=1 : 9 passed, 1 failed, 0 errors
+mutation M2 pytest rc=1 : 9 passed, 1 failed, 0 errors
+mutation M3 pytest rc=1 : 9 passed, 1 failed, 0 errors
+mutation M4 pytest rc=1 : 8 passed, 2 failed, 0 errors
+mutation M5 pytest rc=1 : 8 passed, 2 failed, 0 errors
+mutation M6 pytest rc=1 : 8 passed, 2 failed, 0 errors
+mutation M7 pytest rc=1 : 8 passed, 2 failed, 0 errors
+mutation M8 pytest rc=1 : 9 passed, 1 failed, 0 errors
+mutation M9 pytest rc=1 : 8 passed, 2 failed, 0 errors
+tracked reference md5 after the mutations: d2b178675d7aba03d398bf70d109f31e  logs/l5_twoway/t137/reads_t137.json
+end 2026-12-27T13:40:33-03:00 rc=0
