@@ -65,8 +65,9 @@ def test_floor_of_an_all_zero_band_is_the_floor_value_and_a_nonzero_band_is_unto
         T.floored_band(z, "sometimes")
 
 
-def test_the_zero_width_prism_yaml_is_unreadable_without_the_builder_and_readable_with_it(tmp_path):
-    """The reported failure (T112 addendum 2 A18) and its removal: the constant-section yaml of eta 0.90 has LE and TE bands of zero width."""
+def test_the_zero_width_prism_yaml_reads_with_zero_bands_and_the_builder_floors_them(tmp_path):
+    """The constant-section yaml of eta 0.90 has LE and TE bands of zero width.  T112 / T113 could not read it ("zero-size array") and floored the legacy arrays; since T116 (dc826bec,
+    2026-12-25) the reader keeps an all-zero band as zero.  The builder still floors them for its own duration, which is what the stored T113 / T115 prisms were made with."""
     from scipy.interpolate import PchipInterpolator
     import l5tw_t100_prism as P
     import yaml
@@ -77,8 +78,8 @@ def test_the_zero_width_prism_yaml_is_unreadable_without_the_builder_and_readabl
     _, path = P.derived_source(0.9)
     from aeroelast.models.blade.numad.objects.blade import Blade
 
-    with pytest.raises(ValueError, match="zero-size array"):
-        Blade().read_yaml(str(path))
+    plain = Blade().read_yaml(str(path)).definition
+    assert np.size(plain.leband) and np.size(plain.teband) and not np.any(plain.leband) and not np.any(plain.teband)
     with T.legacy_band_floor("auto"):
         blade = Blade().read_yaml(str(path))
     assert blade.windio2_topology is not None
@@ -87,8 +88,8 @@ def test_the_zero_width_prism_yaml_is_unreadable_without_the_builder_and_readabl
     assert max(le["width"]["values"]) == 0.0
     assert np.all(np.asarray(blade.definition.leband) == T.BAND_FLOOR_MM)
     # and the patch is gone afterwards
-    with pytest.raises(ValueError, match="zero-size array"):
-        Blade().read_yaml(str(path))
+    after = Blade().read_yaml(str(path)).definition
+    assert not np.any(after.leband) and not np.any(after.teband)
 
 
 def test_the_builder_does_not_change_a_station_whose_bands_are_nonzero(tmp_path):
@@ -176,7 +177,7 @@ def test_f30m_is_the_equal_spacing_partner_of_f20_at_eta_0p38_by_the_scanned_rin
 
 
 # ---------------------------------------------------------------------------------------------------------------- T115 (0): the shell driver builds the K_eff load as the aero load plus the centrifugal load
-MEANS_N20 = REPO / "logs/l5_twoway/t64/long/means.npz"
+MEANS_N20 = REPO / "logs/l5_twoway/t128/ring_n20/long/means.npz"  # corrected mesher (f7f18809); the tool's default (t64) is a field of the pre-fix mesh, 1.09 mm away at 151 nodes, and is refused
 DECK_DIR = REPO / "tests/IEA15MW/validation papers/github-IEA-15-240-RWT/OpenFAST/IEA-15-240-RWT"
 
 
@@ -192,7 +193,7 @@ def test_the_shell_driver_smoke_run_stores_the_k_eff_load_as_the_aero_load_plus_
     monkeypatch.setenv("V2_BLADE_MESHER", "gmsh")
     monkeypatch.setenv("V2_BLADE_CHORD_DIVISIONS", "20")  # restored by monkeypatch: the driver assigns it
     out, fields = tmp_path / "s.json", tmp_path / "s.npz"
-    assert T.cmd_shell(SimpleNamespace(n=20, op="Keff", kind="run", out=out, fields=fields, smoke=True)) == 0
+    assert T.cmd_shell(SimpleNamespace(n=20, op="Keff", kind="run", means=MEANS_N20, out=out, fields=fields, smoke=True)) == 0
     f = np.load(fields)["F"]
     aero = np.load(MEANS_N20)["F"]
     cf = f.sum(axis=0) - aero.sum(axis=0)

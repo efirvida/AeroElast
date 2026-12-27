@@ -24,8 +24,10 @@ def _participant(rings_xyz):
     for r in rings_xyz:
         idx.append(np.arange(start, start + len(r)))
         start += len(r)
-    p = types.SimpleNamespace(_span_dir=np.array([0.0, 0.0, 1.0]), _ref_coords=pts, _strip_ring_indices=idx)
-    p._section_rotation = types.MethodType(BEMFSIParticipant._section_rotation, p)
+    # ``_skin_edges = None``: bare point rings, no wall lengths, equal nodal weights (the named fallback; the warning is not under test)
+    p = types.SimpleNamespace(_span_dir=np.array([0.0, 0.0, 1.0]), _ref_coords=pts, _strip_ring_indices=idx, _skin_edges=None, _warned_no_skin_edges=True)
+    for name in ("_section_rotation", "_section_kinematics_table", "_ring_bending_rotation", "_ring_weights", "_warn_no_skin_edges"):  # the real methods (the last four since 2c248d10 / S46)
+        setattr(p, name, types.MethodType(getattr(BEMFSIParticipant, name), p))
     return p
 
 

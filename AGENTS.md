@@ -283,7 +283,7 @@ full-suite measurement before a merge.
   entry. `scripts/known-red-full.txt` holds 28 entries in 13 files (the 4 `test_fsi_output_switch` reds were added on 2026-12-26, job 11800872; the 24 before them: v2 blade S-1 sectional (4), V-02
   natural frequencies (3), S-7 torsion (1), S-2 LC4 (1), BeamDyn p20 modal (3), rated twist (3), blade
   twist mechanism (2), BEM load-frame guards (3), wall-flow fallback (1), deformed-geometry twist (1),
-  gmsh adapter dispatch (1), BeamDyn static reference build (1)). `check.sh full` does not run `tools/tests` (`testpaths = ["tests"]`): 10 of its 3823 tests are red and in no registry (list and causes: `logs/l5_twoway/t140/RESULT.md` section 7). Recorded 2026-12-07 at 7200164d and
+  gmsh adapter dispatch (1), BeamDyn static reference build (1)). `check.sh full` runs `tests/` and, since 2026-12-27 (T143), `tools/tests/` (3823 tests, about 23 min more); the 2 reds of `tools/tests/test_validation_matrix.py` say the validation store is stale (T144). Recorded 2026-12-07 at 7200164d and
   partially re-derived since; the last partial stamp (2026-12-17, 66ab20bc+dirty) removed the tube
   projection and `test_rated_twist_under_production_loads` ids. The BEM suite
   `tests/validation/bem tests/bem` closes at 4 known-red failures: 3 in

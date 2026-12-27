@@ -57,13 +57,16 @@ def test_blade_dcm_is_a_rotation_and_axis_convention():
     assert (D.T @ np.array([0.0, 0.0, 3.97]))[0] < 0.0
 
 
-def test_rows_to_global_is_the_inverse_of_the_blade_dcm():
+def test_the_driver_takes_blade_frame_rows_unrotated_and_the_legacy_mapping_is_the_inverse_of_the_blade_dcm():
+    """Since T70 (2d3e963e, 2026-11-29) the BeamDyn driver gets the rows in the BLADE frame at any precone; rotating them by ``D^T`` was the T55 - T67 defect, kept under its own name only."""
     rows = np.array([[1.0, 0.0, 0.0, 1e4, 0.0, 0.0, 0.0]])  # axial tip load in the blade frame
-    g = cone.rows_to_global(rows, 4.0)
+    for up in (4.0, 0.0, -4.0):
+        assert np.array_equal(cone.rows_to_driver(rows, up), rows) and np.array_equal(cone.rows_to_global(rows, up), rows)
+    assert cone.rows_to_driver(rows, 4.0) is not rows  # a copy: the caller's load is not aliased
+    g = cone.rows_rotated_by_cone_legacy(rows, 4.0)
     s, c = np.sin(np.radians(4.0)), np.cos(np.radians(4.0))
     assert g[0, 1:4] == pytest.approx([-1e4 * s, 0.0, 1e4 * c])  # blade z axis expressed in the global frame
-    assert g[0, 1:4] @ cone.blade_dcm(4.0).T == pytest.approx(rows[0, 1:4])  # D F_g = F_b (the driver's calibrated convention)
-    assert cone.rows_to_global(rows, 0.0) == pytest.approx(rows)
+    assert g[0, 1:4] @ cone.blade_dcm(4.0).T == pytest.approx(rows[0, 1:4])  # D F_g = F_b
     assert rows[0, 3] == 1e4  # input untouched
 
 

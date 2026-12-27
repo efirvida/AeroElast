@@ -7,6 +7,7 @@ needs the shipped store reads it, or works on a copy (`real_store_copy`); it nev
 
 from __future__ import annotations
 
+import os
 import shutil
 from pathlib import Path
 
@@ -14,6 +15,14 @@ import pytest
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 REAL_STORE = REPO_ROOT / "docs" / "validation"
+
+# The tools read the IEA-15 OpenFAST deck from IEA15_DECK_DIR; their built-in default is a scratch path that no longer exists
+# (15 tests failed or errored for that reason alone, L5 T143). Set at import, before any tool module reads it.
+DECK_DIR = (
+    REPO_ROOT
+    / "tests/IEA15MW/validation papers/github-IEA-15-240-RWT/OpenFAST/IEA-15-240-RWT"
+)
+os.environ.setdefault("IEA15_DECK_DIR", str(DECK_DIR))
 
 
 def snapshot(root: Path) -> dict[str, bytes]:

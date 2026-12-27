@@ -197,7 +197,7 @@ elif [ -n "${CHECK_SELECTION:-}" ]; then
 elif [ "$mode" = "quick" ]; then
     selection=("${QUICK_TESTS[@]}")
 else
-    selection=(tests/)
+    selection=(tests/ tools/tests/)  # tools/tests: since 2026-12-27 (L5 T143); 10 reds had gone unseen there
 fi
 
 python -m pytest "${PYTEST_OPTS[@]}" --basetemp="$CHECK_TMP/pytest" "${selection[@]}" >"$log" 2>&1
