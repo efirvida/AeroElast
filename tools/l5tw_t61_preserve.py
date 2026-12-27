@@ -14,6 +14,12 @@ two azimuths.  The strips of that flat mesh are not closed sections, so their tw
 ``section|...``: the closed-section synthetic blade of ``tests/validation/bem/test_twist_estimator_box_skin.py``, where the section rotation is really read: SHA-256 of ``r_def, twist_def`` for the
 zero, flap (rigid bending rotation about x), edge (translation along the chord growing with span), torsion (rigid rotation about the span) and torsion + a trailing-edge-panel rotation fields.  The script imports only ``aeroelast`` and the test helpers of
 ``tests/validation/bem`` that exist in both trees; it prints the digests.  ``--compare`` exits 1 unless every digest of the two files is identical.
+
+PREMISE (T140, 2026-12-27).  "Key absent == ring" was true when this was written (T61) and stopped being true at T127 (commit b1778715, user decision L281): an absent key now reads ``flat_cut``.
+From then on the tool died in ``section_records`` (``AttributeError: _strip_centres``: the key-less test stub was sent to the flat-cut initialiser).  It now asks the tree it imports what an
+absent key reads (``absent_key_reads``): where that is the ring it records both families as before; elsewhere it records the ``ring`` family only and prints why.  A key-less record on a
+post-T127 tree would be a flat-cut read, which this differential was never about; a STORED pre-T127 run is resolved by ``tools/l5tw_t136_pin.py``, not here.  ``--compare`` of a pre-T127 file
+with a post-T127 one therefore lists the ``key=absent`` records as different (present in one file only): that is the changed default, reported, not hidden.
 """
 
 from __future__ import annotations
@@ -38,6 +44,25 @@ def _digest(*arrays) -> str:
     return h.hexdigest()
 
 
+def absent_key_reads(fp) -> str:
+    """What an absent ``bem.twist_estimator`` reads on the imported tree: ``TWIST_ESTIMATOR_DEFAULT``; a tree older than T61 has no such name and only had the ring."""
+    return str(getattr(fp, "TWIST_ESTIMATOR_DEFAULT", "ring"))
+
+
+def record_keys(default: str) -> tuple[str, ...]:
+    """The key variants recorded: ``absent`` only where it IS the ring (module docstring, PREMISE)."""
+    return ("absent", "ring") if default == "ring" else ("ring",)
+
+
+def _keys() -> tuple[str, ...]:
+    from aeroelast.solvers.bem import fsi_participant as fp
+
+    default = absent_key_reads(fp)
+    if default != "ring":
+        print(f"absent bem.twist_estimator reads {default!r} on this tree (T127), not the ring: the key=absent records are NOT written", file=sys.stderr)
+    return record_keys(default)
+
+
 def records() -> dict:
     sys.path.insert(0, str(REPO))
     from aeroelast.core.mesh.cone import cone_directions, cone_mesh
@@ -50,8 +75,9 @@ def records() -> dict:
     blade = _prebent_blade(PREBEND_TIP)
     bem_kwargs = {"hub_height": 150.0, "shear_exp": 0.0, "precone": PRECONE_DEG, "tilt": -6.0, "yaw": 0.0}
     out = {}
+    keys = _keys()
     for weights in ("skin_arc", "equal"):
-        for key in ("absent", "ring"):
+        for key in keys:
             cfg = {"wind_speed": 10.59, "omega": 0.79, "pitch": 0.0, "deformed_twist": True, "deformed_radius": True, "deformed_presweep": False, "deformed_precurve": True}
             if key == "ring":
                 cfg["twist_estimator"] = "ring"
@@ -106,8 +132,9 @@ def section_records() -> dict:
     from tests.validation.bem.test_twist_estimator_box_skin import _rigid_rotation, _stub, _te_panel_rotation
 
     out = {}
+    keys = _keys()
     for weights in ("skin_arc", "equal"):
-        for key in ("absent", "ring"):
+        for key in keys:
             p = _stub({} if key == "absent" else {"twist_estimator": "ring"})
             if weights == "equal":
                 p._skin_edges = None

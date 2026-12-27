@@ -13,6 +13,9 @@
 #   TWEST=box_skin  fluid.yaml gets bem.twist_estimator: box_skin on the line after bem.deformed_twist (T61, S5 S11: the section rotation that feeds the BEM twist is read on the skin between the outer
 #                 shear-web junctions, src/aeroelast/solvers/bem/fsi_participant.py `_init_twist_estimator`; NOT the T53 `box`, the web nodes are not coupled).  Unset (default) = NOTHING is written:
 #                 the generated case files are byte-identical to those of the same variables without TWEST (T51 / T46 recipe).  box_skin needs a $SNAP that carries the key and TWIST true (ONEWAY=true is refused).
+#                 T140 (2026-12-27): a template that already carries the key (tools/l5tw_t5_cases/fluid.yaml.in is pinned to ring since T136) has its line REPLACED, not a second one inserted above it
+#                 (yaml keeps the LAST duplicate: the case said box_skin and read ring).  A key-less template (every snapshot older than T136) gets the inserted line as before, byte-identical.
+#                 Two keys in the generated case stop the job (exit 3); the estimator the case really asks for is printed before the DRY exit and on the launch line.
 #   DRY=true      generate the case, print the case diffs and exit 0 before anything is launched (login-node check).
 # Below: the T19 header, unchanged apart from the paths.
 # Same frozen snapshot, same case templates, same web_min_thickness 0.001; each run changes ONE existing yaml key of the generated case (patched here, tools/ and src/ untouched):
@@ -85,9 +88,17 @@ if [ "$TWEST" = box_skin ]; then
   # T61: the box_skin twist estimator, next to deformed_twist; needs a $SNAP that carries the key and the deformed twist channel
   grep -q "twist_estimator" "$SNAP/src/aeroelast/solvers/bem/fsi_participant.py" || { echo "snapshot $SNAP has no bem.twist_estimator"; exit 2; }
   [ "$TWIST" = true ] || { echo "TWEST=box_skin needs TWIST=true (ONEWAY=true switches it off)"; exit 2; }
-  sed -i 's|^\(  deformed_twist:.*\)$|\1\n  twist_estimator: box_skin   # T61 (S5 S11): section rotation read on the skin between the outer web junctions (not the T53 box); ring fallback where there is no junction window|' "$RUN/case/fluid.yaml"
+  if grep -q "^  twist_estimator:" "$RUN/case/fluid.yaml"; then
+    sed -i 's|^  twist_estimator:.*$|  twist_estimator: box_skin   # T61 (S5 S11): section rotation read on the skin between the outer web junctions (not the T53 box); ring fallback where there is no junction window|' "$RUN/case/fluid.yaml"   # T140: the template's own key (T136 pin) is replaced
+  else
+    sed -i 's|^\(  deformed_twist:.*\)$|\1\n  twist_estimator: box_skin   # T61 (S5 S11): section rotation read on the skin between the outer web junctions (not the T53 box); ring fallback where there is no junction window|' "$RUN/case/fluid.yaml"
+  fi
   grep -q "^  twist_estimator: box_skin" "$RUN/case/fluid.yaml" || { echo "twist_estimator did not reach $RUN/case/fluid.yaml"; exit 3; }
 fi
+# T140: one estimator key at most, and the label of what the generated case asks for (never what TWEST was meant to do)
+[ "$(grep -c "^  twist_estimator:" "$RUN/case/fluid.yaml")" -le 1 ] || { echo "more than one twist_estimator key in $RUN/case/fluid.yaml (yaml would keep the last)"; exit 3; }
+TWEST_SAYS=$(sed -n 's|^  twist_estimator: *\([A-Za-z_]*\).*$|\1|p' "$RUN/case/fluid.yaml")
+: "${TWEST_SAYS:=key absent (the default of the code of the snapshot: ring before T127, flat_cut from T127 on)}"
 if [ -n "$TWSCALE" ]; then
   # T19: new opt-in key, inserted after bem.deformed_twist (a number only: the participant rejects anything non-finite at construction)
   if ! printf '%s' "$TWSCALE" | grep -Eq '^[-+]?[0-9]+(\.[0-9]+)?([eE][-+]?[0-9]+)?$'; then echo "TWSCALE=$TWSCALE is not a plain number"; exit 2; fi
@@ -129,6 +140,7 @@ CONVLIM=${CONVLIM:-1e-4}
 sed -i 's|relative-convergence-measure limit="1e-4"|relative-convergence-measure limit="'"$CONVLIM"'"|' "$X"
 chk 2 "relative-convergence-measure limit=\"$CONVLIM\" data=\""
 diff <(sed -e "s|@MAXT@|$MAXT|g" "$SNAP/tools/l5tw_t5_cases/precice-config.xml.in") "$RUN/case/precice-config.xml" | grep '^[<>]' | cut -c1-160 | sed 's/^/case diff precice: /'
+echo "twist estimator of the generated case: $TWEST_SAYS"
 if [ "$DRY" = true ]; then echo "DRY=true: case generated in $RUN/case (sv=$SV), nothing launched"; exit 0; fi
 
 export OMPI_MCA_pml=ob1 OMPI_MCA_btl=self,vader,tcp OMPI_MCA_btl_openib_allow_ib=0
@@ -136,7 +148,7 @@ export OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 RUST_LOG=${RUST_LOG:-info}
 export PETSC_OPTIONS="-pc_factor_mat_solver_type mumps"
 ulimit -n 65535 >/dev/null 2>&1 || true
 cd "$RUN"
-echo "job ${SLURM_JOB_ID:-login} tag=$TAG sv=$SV presweep=${PRESWEEP:-unset(default)} follow=${FOLLOW:-unset(off)} twest=${TWEST:-unset(ring)} cone=$CONE twist=$TWIST radius=$RADIUS precurve=$PRECURVE oneway=$ONEWAY zeta=$ZETA twist_feedback_scale=${TWSCALE:-unset(1.0)} N=$N wall_flow=$WF web_min=$WEBMIN max-time=$MAXT gate_only=$GATE_ONLY snapshot=$SNAP ($(cat "$SNAP/COMMIT" 2>/dev/null || echo 'commit file absent')) run=$RUN start $(date -Is)"
+echo "job ${SLURM_JOB_ID:-login} tag=$TAG sv=$SV presweep=${PRESWEEP:-unset(default)} follow=${FOLLOW:-unset(off)} twest=${TWEST:-unset}[case: $TWEST_SAYS] cone=$CONE twist=$TWIST radius=$RADIUS precurve=$PRECURVE oneway=$ONEWAY zeta=$ZETA twist_feedback_scale=${TWSCALE:-unset(1.0)} N=$N wall_flow=$WF web_min=$WEBMIN max-time=$MAXT gate_only=$GATE_ONLY snapshot=$SNAP ($(cat "$SNAP/COMMIT" 2>/dev/null || echo 'commit file absent')) run=$RUN start $(date -Is)"
 echo "snapshot .so md5: $(md5sum "$SNAP"/src/_aeroelast/*.so | cut -c1-32)"
 echo "env overrides that reach the mesher: [$(env | grep -E '^(V2_BLADE|GMSH|IEA15|MESH)' | tr '\n' ' ')]"
 FILTER='openib\|mlx5\|cables\|subnet\|Local \|not what you wanted\|ignored for this job\|them)\.\|but there are no active'

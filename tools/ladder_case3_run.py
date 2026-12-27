@@ -112,9 +112,18 @@ def setup(args) -> Path:
     (out / "precice-config.xml").write_text(precice)
     (out / "fluid.yaml").write_text(fluid)
 
-    # the preCICE-free reference of the same configuration (production projector, read and feedback; static K solve)
+    # the preCICE-free reference of the same configuration (production projector, read and feedback; static K solve).
+    # T140 (2026-12-27): it reads the estimator the GENERATED case asks for, taken from the fluid.yaml just written (one source: the
+    # template, pinned to ring by T136).  Before, this participant was key-less and read the default (flat_cut since T127, b1778715)
+    # while the coupled run read the template's ring: with --weights equal the two halves of `analyse` were two estimators.
+    import yaml
+
+    estimator = yaml.safe_load(fluid)["bem"].get("twist_estimator")
+    if estimator is None:
+        raise ValueError(f"{CASES / 'fluid.yaml.in'} carries no bem.twist_estimator: the static reference and the coupled run would each read a default")
     participant = h.wing_participant(
         mesh,
+        twist_estimator=estimator,
         q=q,
         alpha0=args.alpha0,
         n_strips=args.strips,
@@ -149,6 +158,8 @@ def setup(args) -> Path:
         "n_windows": n_windows,
         "weights": args.weights,
         "section_weights_mode": participant.section_weights_mode,
+        "twist_estimator": estimator,
+        "twist_estimator_effective": getattr(participant, "twist_estimator_effective", None),
         "wall_flow": wall_flow,
         "twist_mesh_to_bem": participant._twist_mesh_to_bem,
         "z": z.tolist(),
@@ -169,7 +180,7 @@ def setup(args) -> Path:
     )
     print(
         f"[setup {args.tag}] mesh=({ns},{nw}) strips={args.strips} GJ/Bredt={gj / h.bredt_gj():.5f} x_sc={centre['x_sc']:.2e} "
-        f"e={e:+.4f} q/q_ref={args.ratio} q={q:.6g} Pa two_way={two_way} weights={participant.section_weights_mode} wall_flow={wall_flow} "
+        f"e={e:+.4f} q/q_ref={args.ratio} q={q:.6g} Pa two_way={two_way} weights={participant.section_weights_mode} twist_estimator={estimator} wall_flow={wall_flow} "
         f"static tip={static['twist'][-1]:.6e} ({static['iterations']} it) closed tip={ref[-1]:.6e}"
     )
     return out

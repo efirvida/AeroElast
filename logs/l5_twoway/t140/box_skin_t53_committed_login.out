@@ -1,0 +1,17 @@
+login run 2026-12-27T13:25:36-03:00 md5: 606f945ad44ae8eaa2c3a8cb5bcbd4f7  tools/l5tw_t33_twist_diag.py;ad44dc1b3557556cf2ef6d0c74f1637d  tools/l5tw_t30_delta_split.py;000f35c63bd183d3e8b0410b550c9824  src/aeroelast/solvers/bem/fsi_participant.py;d2b178675d7aba03d398bf70d109f31e  logs/l5_twoway/t137/reads_t137.json;
+WARNING: There was an error initializing an OpenFabrics device.
+T136 twist_estimator of /scratch/leahk/eduardo.donestevez/l5_twoway/t126/ring_n20-11800098/case/fluid.yaml: pinned: key absent and no bem_twist_estimator.json (a run stored before T127, b1778715): read as 'ring', the read it was made with
+...
+fallback strips [0, 1, 2, 3, 37, 48, 49, 50, 51, 52] (r/R [0.0328, 0.0526, 0.0723, 0.092, 0.7631, 0.9803, 0.9855, 0.9903, 0.9952, 1.0]); T53 NaN strips [0, 1, 2, 3, 11, 37, 48, 49, 50, 51, 52]
+.
+==================================== PASSES ====================================
+____ test_box_skin_agrees_with_the_t53_skin_between_arc_at_the_station[0.6] ____
+WARNING  aeroelast.solvers.bem.fsi_participant:case_keys.py:147 [BEM-FSI] 1 case key(s) that no code reads, IGNORED (the case runs as if they were absent): `bem.include_pitching_moment` is not read; no block reads a key of that name (read at the top level from 2026-09-23 (5234b489) until the merge 26ffe6ee (2026-10-04) dropped it; the projector always applies the pitching moment Mp when the BEM result carries one)
+WARNING  aeroelast.solvers.bem.fsi_participant:fsi_participant.py:1934 BEM twist estimator box_skin: strips [0, 1, 2, 3, 37, 48, 49, 50, 51, 52] have no junction window within 1.0 m (or fewer than three box nodes) and read the ring estimator
+=========================== short test summary info ============================
+PASSED ::test_box_skin_agrees_with_the_t53_skin_between_arc_at_the_station[0.6]
+PASSED ::test_box_skin_agrees_with_the_t53_skin_between_arc_at_the_station[0.95]
+PASSED ::test_ring_read_of_the_same_participant_is_the_t53_skin_arc
+PASSED ::test_fallback_strips_read_the_ring_and_the_others_differ_from_it
+4 passed in 179.86s (0:02:59)
+rc 0 2026-12-27T13:28:38-03:00

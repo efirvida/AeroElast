@@ -1,0 +1,4 @@
+33c33
+< REPO = Path(__file__).resolve().parents[3]
+---
+> REPO = Path("/scratch/leahk/eduardo.donestevez/fem-shell")

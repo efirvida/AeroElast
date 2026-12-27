@@ -1,0 +1,20 @@
+--------------------------------------------------------------------------
+WARNING: There is at least non-excluded one OpenFabrics device found,
+but there are no active ports detected (or Open MPI was unable to use
+them).  This is most certainly not what you wanted.  Check your
+cables, subnet manager configuration, etc.  The openib BTL will be
+ignored for this job.
+
+  Local host: sdumont18
+--------------------------------------------------------------------------
+T136 twist_estimator of /scratch/leahk/eduardo.donestevez/l5_twoway/t126/ring_n20-11800098/case/fluid.yaml: pinned: key absent and no bem_twist_estimator.json (a run stored before T127, b1778715): read as 'ring', the read it was made with
+WARNING:aeroelast.solvers.bem.fsi_participant:[BEM-FSI] 1 case key(s) that no code reads, IGNORED (the case runs as if they were absent): `bem.include_pitching_moment` is not read; no block reads a key of that name (read at the top level from 2026-09-23 (5234b489) until the merge 26ffe6ee (2026-10-04) dropped it; the projector always applies the pitching moment Mp when the BEM result carries one)
+WARNING:aeroelast.solvers.bem.force_projection:BEM->shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=53 skipped_rings=0 (rings, in 0 of 53 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+[ 191.9 s] pinned: effective ring
+WARNING:aeroelast.solvers.bem.fsi_participant:[BEM-FSI] 1 case key(s) that no code reads, IGNORED (the case runs as if they were absent): `bem.include_pitching_moment` is not read; no block reads a key of that name (read at the top level from 2026-09-23 (5234b489) until the merge 26ffe6ee (2026-10-04) dropped it; the projector always applies the pitching moment Mp when the BEM result carries one)
+WARNING:aeroelast.solvers.bem.fsi_participant:BEM twist estimator flat_cut: no skin element is cut at the centre of strips [0]; they read the ring estimator
+WARNING:aeroelast.solvers.bem.force_projection:BEM->shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=53 skipped_rings=0 (rings, in 0 of 53 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+[ 375.6 s] unpinned: effective flat_cut
+pinned ring {"max_all": 0.0013607902753181023, "max_r_ge_0p5R": 0.0013607902753181023, "mean_r_ge_0p5R": 0.0009002027882142567, "strip_of_max": 50} thrust 2235034.22229509 torque 19293281.11800656 rigid 2488961.9207933424 19996329.61373665
+unpinned flat_cut {"max_all": 0.7010995270220421, "max_r_ge_0p5R": 0.7010995270220421, "mean_r_ge_0p5R": 0.03553304098051426, "strip_of_max": 48} thrust 2232524.534553708 torque 19280133.240736056 rigid 2488961.9207933424 19996329.61373665
+{"max_abs_rotation_deg": 0.7024598585891617, "thrust_pct": 0.11241478884278511, "torque_pct": 0.06819391290682209, "rigid_thrust_identical": true, "rigid_torque_identical": true}

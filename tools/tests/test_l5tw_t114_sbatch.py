@@ -2,6 +2,11 @@
 
 SLURM reports COMPLETED 0:0 when the script's last command exits 0, so a failed OpenFAST case must fail the script.  The script cannot run without SLURM and OpenFAST: each test runs its real text
 under a temp tree with a stub ``srun`` (runs the task command once per task) and a stub OpenFAST (exit code and log line chosen per case by its directory name).
+
+T140 (2026-12-27): the script accepts a case only when its ``rc.txt`` / ``run.log`` are STRICTLY newer (``-nt``) than the provenance record written at the job start.  Lustre ``$SCRATCH`` stores
+mtimes in whole seconds (measured: two files written one after the other carry ``.000000000`` and compare not-newer), so a stub OpenFAST that ends in the same second as the job start was a false
+FAILED whenever the pytest basetemp was on scratch (the two reds of L322; 8 passed with the basetemp on xfs ``/tmp``).  A real case runs for minutes, and the strict test errs on the safe side, so
+the script is right and is unchanged: the stub ``srun`` now waits past the second boundary before it starts the tasks, as a real job does.
 """
 
 from __future__ import annotations
@@ -25,6 +30,7 @@ SRUN = textwrap.dedent(
     shift  # "bash"
     shift  # "-c"
     cmd="$1"; worst=0
+    sleep 1.1  # a real case ends more than one mtime tick (1 s on Lustre) after the job start
     for ((i = 0; i < n; i++)); do SLURM_PROCID=$i bash -c "$cmd"; rc=$?; [ $rc -gt $worst ] && worst=$rc; done
     exit $worst
     """
@@ -112,6 +118,16 @@ def test_a_stale_pass_of_an_earlier_run_does_not_count(job):
     (job["stub"] / "openfast").write_text(NOOP_OPENFAST)  # the next job's OpenFAST exits 0 and writes nothing: run.log is the old one
     r = run(job, "ok1", 1)
     assert r.returncode != 0 and "FAILED case ok1" in r.stdout
+
+
+def test_a_job_whose_tasks_never_ran_does_not_inherit_an_earlier_pass(job):
+    """The only guard of this case is the ``-nt`` comparison: srun returns 0, and rc.txt (0) and run.log (with the line) of the earlier job are untouched."""
+    assert run(job, "ok1", 1).returncode == 0
+    before = [(job["runs"] / "ok1" / f).read_bytes() for f in ("rc.txt", "run.log")]
+    (job["stub"] / "srun").write_text("#!/bin/bash\nexit 0\n")  # the step is accepted and starts no task
+    r = run(job, "ok1", 1)
+    assert [(job["runs"] / "ok1" / f).read_bytes() for f in ("rc.txt", "run.log")] == before
+    assert "srun rc 0" in r.stdout and r.returncode != 0 and "FAILED case ok1 (rc 0)" in r.stdout
 
 
 def test_a_changed_preset_refuses_to_run_and_no_case_starts(job):

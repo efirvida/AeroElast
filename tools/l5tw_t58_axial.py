@@ -82,8 +82,16 @@ def scatter(rows, idx, n: int) -> np.ndarray:
 # ------------------------------------------------------------------------------------------------------------
 # the run
 # ------------------------------------------------------------------------------------------------------------
-def build_participant(run: Path):
-    """The production participant of the run's own ``case/fluid.yaml`` (as ``tools/l5tw_t5_rigid.py``)."""
+def build_participant(run: Path, pin: bool = True):
+    """The production participant of the run's own ``case/fluid.yaml`` (as ``tools/l5tw_t5_rigid.py``).
+
+    T140 (2026-12-27): ``run`` is a STORED run, so an absent ``bem.twist_estimator`` is resolved by the stored-run rule of ``tools/l5tw_t136_pin.py`` (``pin_stored``: key present -> untouched; key
+    absent and no ``bem_twist_estimator.json`` -> ``ring``, the read of a run made before T127, b1778715; key absent with the record -> left as it ran) and the sentence is printed on stderr.  Without
+    it a key-less pre-T127 run was rebuilt with today's default, ``flat_cut``, which it never read.  This is the loader of ``l5tw_t62_replay``, ``t62_startup``, ``t63_rigid``, ``t66_replay``,
+    ``t68_instrument``, ``t76_instrument`` and ``t80_reverse_swap``.  When the caller already wraps the constructor (``PIN.build_participant(run, T58.build_participant)``, the nine tools of T136)
+    the wrapper pins and reports, and this function does not do it a second time.  ``pin=False`` is the old behaviour, kept for the proof of T140 (``logs/l5_twoway/t140/pin_proof.py``) only.
+    """
+    import l5tw_t136_pin as PIN
     import yaml
     from aeroelast.cli import run_bem_fsi as cli
     from aeroelast.solvers.bem.fsi_participant import build_from_config
@@ -93,6 +101,8 @@ def build_participant(run: Path):
     for key in ("config_file", "blade_file"):
         if key in cfg and not Path(cfg[key]).is_absolute():
             cfg[key] = str((cfg_path.parent / cfg[key]).resolve())
+    if pin and getattr(build_from_config, "__module__", None) != PIN.__name__:  # not already inside the T136 wrapper
+        print(f"T136 twist_estimator of {cfg_path}: {PIN.pin_stored(cfg, run)}", file=sys.stderr)
     mesh, viz_mesh, element_properties = cli._build_mesh(cfg, cfg_path)
     part = build_from_config(mesh, cfg, viz_mesh=viz_mesh, element_properties=cli._effective_element_properties(cfg, element_properties))
     return part, cfg

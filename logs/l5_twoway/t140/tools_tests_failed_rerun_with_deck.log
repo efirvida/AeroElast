@@ -1,0 +1,110 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.9, pytest-9.0.3, pluggy-1.6.0
+rootdir: /scratch/leahk/eduardo.donestevez/fem-shell
+configfile: pyproject.toml
+plugins: anyio-4.13.0
+collected 25 items
+
+tools/tests/test_l5tw_t106_bd.py .                                       [  4%]
+tools/tests/test_l5tw_t112.py .                                          [  8%]
+tools/tests/test_l5tw_t113.py FF                                         [ 16%]
+tools/tests/test_l5tw_t115_read_path_rule.py .                           [ 20%]
+tools/tests/test_l5tw_t82_disc.py ......                                 [ 44%]
+tools/tests/test_l7a_common.py FFFFF                                     [ 64%]
+tools/tests/test_l7c_loads.py F                                          [ 68%]
+tools/tests/test_validation_matrix.py FF                                 [ 76%]
+tools/tests/test_l5tw_t113_read.py ..                                    [ 84%]
+tools/tests/test_l5tw_t115_read.py ....                                  [100%]
+
+=================================== FAILURES ===================================
+E   Failed: DID NOT RAISE <class 'ValueError'>
+/scratch/leahk/eduardo.donestevez/fem-shell/tools/tests/test_l5tw_t113.py:80: Failed: DID NOT RAISE <class 'ValueError'>
+E   RuntimeError: coupling mesh is not a vertex subset of the shell mesh: max dist 1.094e-03 m
+------------------------------ Captured log call -------------------------------
+WARNING  aeroelast.solvers.bem.fsi_participant:case_keys.py:147 [BEM-FSI] 1 case key(s) that no code reads, IGNORED (the case runs as if they were absent): `bem.include_pitching_moment` is not read; no block reads a key of that name (read at the top level from 2026-09-23 (5234b489) until the merge 26ffe6ee (2026-10-04) dropped it; the projector always applies the pitching moment Mp when the BEM result carries one)
+WARNING  aeroelast.solvers.bem.fsi_participant:fsi_participant.py:1934 BEM twist estimator box_skin: strips [0, 1, 2, 3, 37, 48, 49, 50, 51, 52] have no junction window within 1.0 m (or fewer than three box nodes) and read the ring estimator
+/scratch/leahk/eduardo.donestevez/fem-shell/tools/l7a_common.py:69: RuntimeError: coupling mesh is not a vertex subset of the shell mesh: max dist 1.094e-03 m
+E   AttributeError: 'types.SimpleNamespace' object has no attribute '_section_kinematics_table'
+/scratch/leahk/eduardo.donestevez/fem-shell/src/aeroelast/solvers/bem/fsi_participant.py:1754: AttributeError: 'types.SimpleNamespace' object has no attribute '_section_kinematics_table'
+E   AttributeError: 'types.SimpleNamespace' object has no attribute '_section_kinematics_table'
+/scratch/leahk/eduardo.donestevez/fem-shell/src/aeroelast/solvers/bem/fsi_participant.py:1754: AttributeError: 'types.SimpleNamespace' object has no attribute '_section_kinematics_table'
+E   AttributeError: 'types.SimpleNamespace' object has no attribute '_section_kinematics_table'
+/scratch/leahk/eduardo.donestevez/fem-shell/src/aeroelast/solvers/bem/fsi_participant.py:1754: AttributeError: 'types.SimpleNamespace' object has no attribute '_section_kinematics_table'
+E   AttributeError: 'types.SimpleNamespace' object has no attribute '_section_kinematics_table'
+/scratch/leahk/eduardo.donestevez/fem-shell/src/aeroelast/solvers/bem/fsi_participant.py:1754: AttributeError: 'types.SimpleNamespace' object has no attribute '_section_kinematics_table'
+E   AttributeError: 'types.SimpleNamespace' object has no attribute '_section_kinematics_table'
+/scratch/leahk/eduardo.donestevez/fem-shell/src/aeroelast/solvers/bem/fsi_participant.py:1754: AttributeError: 'types.SimpleNamespace' object has no attribute '_section_kinematics_table'
+E   assert array([    0....  0., 10000.]) == approx([-697....± 0.00997564])
+      
+      comparison failed. Mismatched elements: 2 / 3:
+      Max absolute difference: 697.564737441253
+      Max relative difference: inf
+      Index | Obtained | Expected                      
+      0     | 0.0      | -697.564737441253 ± 7.0e-04   
+      2     | 10000.0  | 9975.640502598242 ± 0.00997564
+/scratch/leahk/eduardo.donestevez/fem-shell/tools/tests/test_l7c_loads.py:64: assert array([    0....  0., 10000.]) == approx([-697....± 0.00997564])
+E   AssertionError: stale row files; refresh them with `python tools/validation_matrix.py coherence`
+      11-openfast_parity.yaml: the rows on disk were not what the code says, and are refreshed now
+      15-mitc3_benchmarks.yaml: the rows on disk were not what the code says, and are refreshed now
+      16-large_rotation.yaml: the rows on disk were not what the code says, and are refreshed now
+      20-blade_anchor_beam.yaml: the rows on disk were not what the code says, and are refreshed now
+      23-blade_iea15mw.yaml: the rows on disk were not what the code says, and are refreshed now
+      24-composite_beam_parity.yaml: the rows on disk were not what the code says, and are refreshed now
+      27-blade_rated_twist.yaml: the rows on disk were not what the code says, and are refreshed now
+      28-material_suite.yaml: the rows on disk were not what the code says, and are refreshed now
+      30-rotor_rust_parity.yaml: the rows on disk were not what the code says, and are refreshed now
+      31-tube_moment_realization.yaml: the rows on disk were not what the code says, and are refreshed now
+      32-blade_v02_natural_frequencies.yaml: the rows on disk were not what the code says, and are refreshed now
+      34-blade_s7_torsion.yaml: the rows on disk were not what the code says, and are refreshed now
+      38-blade_sectional_distribution.yaml: no source file to derive from, left alone
+      39-blade_static_prescribed.yaml: no source file to derive from, left alone
+      40-blade_rotating_modes.yaml: no source file to derive from, left alone
+      41-blade_total_mass.yaml: no source file to derive from, left alone
+      42-blade_structural_properties.yaml: no source file to derive from, left alone
+      43-newmark_analytic_frequency.yaml: no source file to derive from, left alone
+      44-frame_objectivity.yaml: no source file to derive from, left alone
+      57-prestress_centrifugal_analytic.yaml: the rows on disk were not what the code says, and are refreshed now
+      59-rotor_v01_performance.yaml: no source file to derive from, left alone
+      68-bem_model_inputs.yaml: the rows on disk were not what the code says, and are refreshed now
+      72-blade_mesh_fidelity.yaml: no source file to derive from, left alone
+      14 of 63 row file(s) were stale. Read the change, and commit it if it is right.
+      mitc3_benchmarks.test_equilibrium_path.1_5707963267948966_3_6338_6_3662: comparison at tests/validation/benchmarks/test_mitc3_benchmarks.py:377 is new or changed, not carried
+      mitc3_benchmarks.test_equilibrium_path.1_5707963267948966_3_6338_6_3662: comparison at tests/validation/benchmarks/test_mitc3_benchmarks.py:385 is new or changed, not carried
+      mitc3_benchmarks.test_equilibrium_path.1_5707963267948966_3_6338_6_3662: 2 stored comparison(s) no longer in the code
+      mitc3_benchmarks.test_equilibrium_path.3_141592653589793_10_0_6_3662: comparison at tests/validation/benchmarks/test_mitc3_benchmarks.py:377 is new or changed, not carried
+      mitc3_benchmarks.test_equilibrium_path.3_141592653589793_10_0_6_3662: comparison at tests/validation/benchmarks/test_mitc3_benchmarks.py:385 is new or changed, not carried
+      mitc3_benchmarks.test_equilibrium_path.3_141592653589793_10_0_6_3662: 2 stored comparison(s) no longer in the code
+      mitc3_benchmarks.test_equilibrium_path.4_71238898038469_12_122_2_1221: comparison at tests/validation/benchmarks/test_mitc3_benchmarks.py:377 is new or changed, not carried
+      mitc3_benchmarks.test_equilibrium_path.4_71238898038469_12_122_2_1221: comparison at tests/validation/benchmarks/test_mitc3_benchmarks.py:385 is new or changed, not carried
+      mitc3_benchmarks.test_equilibrium_path.4_71238898038469_12_122_2_1221: 2 stored comparison(s) no longer in the code
+      large_rotation.test_equilibrium_path.1_5707963267948966_3_6338_6_3662: comparison at tests/validation/benchmarks/test_large_rotation_benchmarks.py:355 is new or changed, not carried
+      large_rotation.test_equilibrium_path.1_5707963267948966_3_6338_6_3662: comparison at tests/validation/benchmarks/test_large_rotation_benchmarks.py:363 is new or changed, not carried
+      large_rotation.test_equilibrium_path.1_5707963267948966_3_6338_6_3662: 2 stored comparison(s) no longer in the code
+      large_rotation.test_equilibrium_path.3_141592653589793_10_0_6_3662: comparison at tests/validation/benchmarks/test_large_rotation_benchmarks.py:355 is new or changed, not carried
+      large_rotation.test_equilibrium_path.3_141592653589793_10_0_6_3662: comparison at tests/validation/benchmarks/test_large_rotation_benchmarks.py:363 is new or changed, not carried
+      large_rotation.test_equilibrium_path.3_141592653589793_10_0_6_3662: 2 stored comparison(s) no longer in the code
+      large_rotation.test_equilibrium_path.4_71238898038469_12_122_2_1221: comparison at tests/validation/benchmarks/test_large_rotation_benchmarks.py:355 is new or changed, not carried
+      large_rotation.test_equilibrium_path.4_71238898038469_12_122_2_1221: comparison at tests/validation/benchmarks/test_large_rotation_benchmarks.py:363 is new or changed, not carried
+      large_rotation.test_equilibrium_path.4_71238898038469_12_122_2_1221: 2 stored comparison(s) no longer in the code
+      blade_rated_twist.test_rated_twist_under_production_loads.single: comparison at tests/validation/blade/test_blade_rated_twist.py:1327 is new or changed, not carried
+      
+    assert 1 == 0
+     +  where 1 = CompletedProcess(args=['/scratch/leahk/eduardo.donestevez/venv/bin/python', '/scratch/leahk/eduardo.donestevez/fem-she...on_loads.single: comparison at tests/validation/blade/test_blade_rated_twist.py:1327 is new or changed, not carried\n').returncode
+/scratch/leahk/eduardo.donestevez/fem-shell/tools/tests/test_validation_matrix.py:2747: AssertionError: stale row files; refresh them with `python tools/validation_matrix.py coherence`
+E   AssertionError: assert ['tests/valid...ngth.py', ...] == []
+      
+      Left contains 22 more items, first extra item: 'tests/validation/bem/test_deformed_load_direction.py'
+      Use -v to get more diff
+/scratch/leahk/eduardo.donestevez/fem-shell/tools/tests/test_validation_matrix.py:2771: AssertionError: assert ['tests/valid...ngth.py', ...] == []
+=========================== short test summary info ============================
+FAILED tools/tests/test_l5tw_t113.py::test_the_zero_width_prism_yaml_is_unreadable_without_the_builder_and_readable_with_it
+FAILED tools/tests/test_l5tw_t113.py::test_the_shell_driver_smoke_run_stores_the_k_eff_load_as_the_aero_load_plus_a_radial_centrifugal_load
+FAILED tools/tests/test_l7a_common.py::test_planar_perpendicular_rings_read_zero_leak
+FAILED tools/tests/test_l7a_common.py::test_tilted_ring_leaks_minus_half_phi_times_slope[axis0-0]
+FAILED tools/tests/test_l7a_common.py::test_tilted_ring_leaks_minus_half_phi_times_slope[axis1-1]
+FAILED tools/tests/test_l7a_common.py::test_torsion_about_z_is_read_back_exactly
+FAILED tools/tests/test_l7a_common.py::test_tangent_twist_equals_z_fit_on_a_straight_axis_and_moves_on_a_leaning_one
+FAILED tools/tests/test_l7c_loads.py::test_rows_to_global_is_the_inverse_of_the_blade_dcm
+FAILED tools/tests/test_validation_matrix.py::test_every_group_re_derives_to_the_rows_on_disk
+FAILED tools/tests/test_validation_matrix.py::test_the_real_store_status_reports_no_pending_migration
+================== 10 failed, 15 passed in 732.02s (0:12:12) ===================

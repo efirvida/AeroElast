@@ -7,6 +7,12 @@ flexible run) and evaluates ``BEMFSIParticipant._compute_forces`` on a zero disp
 branch (reference solver and projector).  Records the integrated rotor loads (thrust, torque, power; the engine's azimuth-averaged
 ``rotor.evaluate``), the reference strip radii and twist (the abscissa and datum of the flexible runs' sectional csv), the twist
 sense of the participant, the mesh and the section-weight mode.  No preCICE, no structure.
+
+T140 (2026-12-27): NOT pinned to ``twist_estimator: ring`` through ``tools/l5tw_t136_pin.py``, on purpose.  The record is taken on a zero
+displacement, where ``_compute_forces`` takes the reference solver and projector and reads no section rotation: thrust, torque, power and
+the nodal force sum are bitwise the same for ``ring``, ``flat_cut`` and an absent key (``tools/tests/test_l5tw_t140_pins.py``; on a
+stored blade case ``logs/l5_twoway/t140/pin_proof.json``).  A pin would only add a key to ``bem_cfg`` of the record, and this tool is also
+given cases written after T127, where an absent key really is ``flat_cut``.  The estimator the case asks for is whatever ``bem_cfg`` shows.
 """
 
 from __future__ import annotations

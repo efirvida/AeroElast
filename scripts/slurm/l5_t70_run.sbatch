@@ -21,7 +21,7 @@ cd "$REPO" || exit 2
 : "${SLURM_JOB_ID:=login$$}"; export SLURM_JOB_ID   # one id for this script and the generator it calls (a login-node dry run has no job id)
 # SNAP is the T69 snapshot on purpose (same code as the N30 run); this job never writes into it or into $SCRATCH/tmp/l5_t69 (no bytecode is written: PYTHONDONTWRITEBYTECODE).
 : "${SNAP:=$SCRATCH/tmp/l5_t69/snap}" "${MAXT:=60}" "${REF:=$SCRATCH/l5_twoway/t64/n20_sv_tight60_t64_kgu_false-11790528}"
-: "${REF30:=$SCRATCH/l5_twoway/t69/n30_sv_tight60_t69_kgu_false-login1768278}"   # the dry-look case of the N30 run (stable; the N30 run's own case/ is byte-identical to its fluid.yaml, T69 README 6.6)
+: "${REF30:=$SCRATCH/l5_twoway/t69/n30_sv_tight60_t69_kgu_false-11791945}"   # the N30 run itself (2026-12-27, T140: the dry-look case named here before was deleted by the clean-up; the N30 run's own case/ is byte-identical to its fluid.yaml, T69 README 6.6)
 SO_MD5_EXPECTED=8d1ae33ad5c32e2b6310420b5b270fb6   # the T34 .so, as in run 11790528 and the T69 N30 run
 TIGHT=$SNAP/scripts/slurm/l5_t64_tight.sbatch
 export SNAP WF=false MAXT SV=true KGU=false CONVLIM=1e-6 TAG=n15_sv_tight${MAXT}_t70_kgu_false N=15 CONE=true OUT=t70 DRY=false PRESWEEP=true TWEST= FOLLOW=

@@ -1,0 +1,749 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.9, pytest-9.0.3, pluggy-1.6.0
+rootdir: /scratch/leahk/eduardo.donestevez/fem-shell
+configfile: pyproject.toml
+plugins: anyio-4.13.0
+collected 3834 items / 1 skipped
+
+tools/tests/test_audit_sweep_guards.py ....                              [  0%]
+tools/tests/test_bd_rotating_freevib.py ...                              [  0%]
+tools/tests/test_blade_flap_elastica.py ...                              [  0%]
+tools/tests/test_blade_mass_report.py ..                                 [  0%]
+tools/tests/test_ccx_surface_load_field.py ...                           [  0%]
+tools/tests/test_dtube_elastica_reference.py ...                         [  0%]
+tools/tests/test_dtube_static_parity.py ....                             [  0%]
+tools/tests/test_l3_w1_sonata_cutoff_style.py .......................... [  1%]
+..                                                                       [  1%]
+tools/tests/test_l3_w2_sonata_cutoff_style.py ...............            [  1%]
+tools/tests/test_l3v2_t48b_layup.py ....                                 [  1%]
+tools/tests/test_l3xm_blade.py ......................................... [  2%]
+..............s......                                                    [  3%]
+tools/tests/test_l3xm_t10a_tewidth_gate.py ...........                   [  3%]
+tools/tests/test_l3xm_t12_lc2_profile.py ........                        [  3%]
+tools/tests/test_l3xm_t13_ei_sonata.py ........................          [  4%]
+tools/tests/test_l3xm_t14_rated2e.py .........                           [  4%]
+tools/tests/test_l3xm_t16_ccx_gap.py ...........                         [  5%]
+tools/tests/test_l3xm_t16_ei_diag.py ..............                      [  5%]
+tools/tests/test_l3xm_t16b_variants.py ................................  [  6%]
+tools/tests/test_l3xm_t18a_deck_prefix.py ....                           [  6%]
+tools/tests/test_l3xm_t1_ed.py .................                         [  6%]
+tools/tests/test_l3xm_t2_run.py ..............                           [  7%]
+tools/tests/test_l3xm_t3_ccx.py .............                            [  7%]
+tools/tests/test_l3xm_t9_sonata.py .............                         [  7%]
+tools/tests/test_l3xm_t9_sonata_cutoff_style.py ................         [  8%]
+tools/tests/test_l5tw_sbatch_exit_status.py ................             [  8%]
+tools/tests/test_l5tw_t100_audit.py ......                               [  8%]
+tools/tests/test_l5tw_t100_blade.py ..                                   [  8%]
+tools/tests/test_l5tw_t100_core.py .......................               [  9%]
+tools/tests/test_l5tw_t100_prism.py ......                               [  9%]
+tools/tests/test_l5tw_t101_bd.py ........                                [  9%]
+tools/tests/test_l5tw_t101_budget.py ...................                 [ 10%]
+tools/tests/test_l5tw_t101_tb.py ...............                         [ 10%]
+tools/tests/test_l5tw_t102_arith.py ........                             [ 10%]
+tools/tests/test_l5tw_t102_bd.py .........                               [ 11%]
+tools/tests/test_l5tw_t103_budget.py .....                               [ 11%]
+tools/tests/test_l5tw_t103_def.py ...............                        [ 11%]
+tools/tests/test_l5tw_t105_blade.py ....                                 [ 11%]
+tools/tests/test_l5tw_t105_core.py ..........                            [ 12%]
+tools/tests/test_l5tw_t105_shell.py ....                                 [ 12%]
+tools/tests/test_l5tw_t105_solid.py ....                                 [ 12%]
+tools/tests/test_l5tw_t106_arith.py ....                                 [ 12%]
+tools/tests/test_l5tw_t106_bd.py ........F                               [ 12%]
+tools/tests/test_l5tw_t106_blade.py ..........                           [ 12%]
+tools/tests/test_l5tw_t106_core.py .........                             [ 13%]
+tools/tests/test_l5tw_t107_read.py ..................................... [ 14%]
+....                                                                     [ 14%]
+tools/tests/test_l5tw_t107_replay.py ......                              [ 14%]
+tools/tests/test_l5tw_t108_core.py ................................      [ 15%]
+tools/tests/test_l5tw_t109.py .........................                  [ 15%]
+tools/tests/test_l5tw_t10_core.py ............................           [ 16%]
+tools/tests/test_l5tw_t10_report.py ....                                 [ 16%]
+tools/tests/test_l5tw_t10_run.py ...                                     [ 16%]
+tools/tests/test_l5tw_t110_matched.py ...........................        [ 17%]
+tools/tests/test_l5tw_t110_modal.py ..............                       [ 17%]
+tools/tests/test_l5tw_t112.py .........................................F [ 18%]
+....                                                                     [ 19%]
+tools/tests/test_l5tw_t112_c0.py ...                                     [ 19%]
+tools/tests/test_l5tw_t113.py ......F......F.                            [ 19%]
+tools/tests/test_l5tw_t113_read.py ..............EE..                    [ 19%]
+tools/tests/test_l5tw_t114.py .......................................... [ 21%]
+..........................................                               [ 22%]
+tools/tests/test_l5tw_t114_sbatch.py .........                           [ 22%]
+tools/tests/test_l5tw_t115.py .....                                      [ 22%]
+tools/tests/test_l5tw_t115_read.py ..............EEEE                    [ 22%]
+tools/tests/test_l5tw_t115_read_path_rule.py .............F              [ 23%]
+tools/tests/test_l5tw_t115_strip47.py ............                       [ 23%]
+tools/tests/test_l5tw_t117_gravity.py ..........................         [ 24%]
+tools/tests/test_l5tw_t118_cases.py ...........                          [ 24%]
+tools/tests/test_l5tw_t118_read.py .........................             [ 25%]
+tools/tests/test_l5tw_t118_ref0r.py .........                            [ 25%]
+tools/tests/test_l5tw_t118_smoke.py ...........                          [ 25%]
+tools/tests/test_l5tw_t119.py .........................                  [ 26%]
+tools/tests/test_l5tw_t119_read.py ...........                           [ 26%]
+tools/tests/test_l5tw_t11a_core.py ...............                       [ 27%]
+tools/tests/test_l5tw_t11a_report.py ..........                          [ 27%]
+tools/tests/test_l5tw_t11c_core.py ..........                            [ 27%]
+tools/tests/test_l5tw_t11c_report.py ...                                 [ 27%]
+tools/tests/test_l5tw_t120.py .................................          [ 28%]
+tools/tests/test_l5tw_t120_read.py .                                     [ 28%]
+tools/tests/test_l5tw_t121.py ............                               [ 28%]
+tools/tests/test_l5tw_t121_read.py ......                                [ 29%]
+tools/tests/test_l5tw_t122.py .................                          [ 29%]
+tools/tests/test_l5tw_t122_read.py .......                               [ 29%]
+tools/tests/test_l5tw_t123.py ...............                            [ 30%]
+tools/tests/test_l5tw_t123_read.py ......                                [ 30%]
+tools/tests/test_l5tw_t124.py ....                                       [ 30%]
+tools/tests/test_l5tw_t125.py ...                                        [ 30%]
+tools/tests/test_l5tw_t125_read.py .......                               [ 30%]
+tools/tests/test_l5tw_t129_read.py .............................         [ 31%]
+tools/tests/test_l5tw_t12_core.py ..........                             [ 31%]
+tools/tests/test_l5tw_t12_report.py ....                                 [ 31%]
+tools/tests/test_l5tw_t131_read.py ..........................            [ 32%]
+tools/tests/test_l5tw_t132_d3.py .......................                 [ 33%]
+tools/tests/test_l5tw_t133_split.py ..............                       [ 33%]
+tools/tests/test_l5tw_t134_section.py .........                          [ 33%]
+tools/tests/test_l5tw_t135_read.py ..................................... [ 34%]
+.........................                                                [ 35%]
+tools/tests/test_l5tw_t135b_hybrid.py ....................               [ 35%]
+tools/tests/test_l5tw_t136_pin.py ...............                        [ 36%]
+tools/tests/test_l5tw_t140_ladder_case3.py ..                            [ 36%]
+tools/tests/test_l5tw_t140_pins.py .......                               [ 36%]
+tools/tests/test_l5tw_t140_preserve.py ..                                [ 36%]
+tools/tests/test_l5tw_t140_t64_tight.py ....s.                           [ 36%]
+tools/tests/test_l5tw_t14_closure.py ...                                 [ 36%]
+tools/tests/test_l5tw_t14_core.py ....................                   [ 37%]
+tools/tests/test_l5tw_t14_report.py .......                              [ 37%]
+tools/tests/test_l5tw_t14_run.py ..                                      [ 37%]
+tools/tests/test_l5tw_t2_gate.py .............                           [ 37%]
+tools/tests/test_l5tw_t2c_core.py .........                              [ 38%]
+tools/tests/test_l5tw_t2c_report.py .......                              [ 38%]
+tools/tests/test_l5tw_t2s_sensitivity.py .........                       [ 38%]
+tools/tests/test_l5tw_t31_aero_term.py .....                             [ 38%]
+tools/tests/test_l5tw_t33_twist_diag.py ......                           [ 38%]
+tools/tests/test_l5tw_t38_coupled.py ...............                     [ 39%]
+tools/tests/test_l5tw_t38_scan.py ..............                         [ 39%]
+tools/tests/test_l5tw_t3_blade.py ......                                 [ 39%]
+tools/tests/test_l5tw_t41_twist_table.py ............................... [ 40%]
+........                                                                 [ 40%]
+tools/tests/test_l5tw_t42_frame_checks.py ...............                [ 41%]
+tools/tests/test_l5tw_t42_sweep_sign.py ..............                   [ 41%]
+tools/tests/test_l5tw_t43_region_swap.py ................                [ 41%]
+tools/tests/test_l5tw_t44_steady_twin.py ............................... [ 42%]
+................................................                         [ 43%]
+tools/tests/test_l5tw_t46_frame_rerun.py ............................... [ 44%]
+........                                                                 [ 44%]
+tools/tests/test_l5tw_t47_rebase.py .........                            [ 45%]
+tools/tests/test_l5tw_t48_t49_swaps.py ...............                   [ 45%]
+tools/tests/test_l5tw_t4_shape.py ..........                             [ 45%]
+tools/tests/test_l5tw_t52_decomp.py ..............                       [ 46%]
+tools/tests/test_l5tw_t52_probe.py ...........                           [ 46%]
+tools/tests/test_l5tw_t52_recip.py .....                                 [ 46%]
+tools/tests/test_l5tw_t52_static.py ...................                  [ 47%]
+tools/tests/test_l5tw_t53_arm.py ..........                              [ 47%]
+tools/tests/test_l5tw_t53_bd.py ......                                   [ 47%]
+tools/tests/test_l5tw_t53_core.py ...................................... [ 48%]
+.                                                                        [ 48%]
+tools/tests/test_l5tw_t53_reads.py ....                                  [ 48%]
+tools/tests/test_l5tw_t53_table.py .........                             [ 48%]
+tools/tests/test_l5tw_t56_core.py ...................................... [ 49%]
+......                                                                   [ 49%]
+tools/tests/test_l5tw_t56_ftable.py ...                                  [ 50%]
+tools/tests/test_l5tw_t56_kg.py ....                                     [ 50%]
+tools/tests/test_l5tw_t56_nl.py ....                                     [ 50%]
+tools/tests/test_l5tw_t56_table.py ........                              [ 50%]
+tools/tests/test_l5tw_t57_axial.py ...........................           [ 51%]
+tools/tests/test_l5tw_t58_axial.py ..........                            [ 51%]
+tools/tests/test_l5tw_t58_health.py ...                                  [ 51%]
+tools/tests/test_l5tw_t59_state_gate.py .......                          [ 51%]
+tools/tests/test_l5tw_t5_core.py ..............                          [ 52%]
+tools/tests/test_l5tw_t5d_core.py ....................                   [ 52%]
+tools/tests/test_l5tw_t5d_cross.py ....                                  [ 52%]
+tools/tests/test_l5tw_t5e_localmode.py ...                               [ 52%]
+tools/tests/test_l5tw_t5f_core.py .......                                [ 52%]
+tools/tests/test_l5tw_t60_core.py ...................................... [ 53%]
+.........................                                                [ 54%]
+tools/tests/test_l5tw_t60_plate.py ...........                           [ 54%]
+tools/tests/test_l5tw_t60_table.py ...                                   [ 54%]
+tools/tests/test_l5tw_t61_health.py ...............                      [ 55%]
+tools/tests/test_l5tw_t61_longread.py ...                                [ 55%]
+tools/tests/test_l5tw_t61_onepass.py ...........                         [ 55%]
+tools/tests/test_l5tw_t62_census.py ...............                      [ 56%]
+tools/tests/test_l5tw_t62_replay.py .........                            [ 56%]
+tools/tests/test_l5tw_t62_report.py ......                               [ 56%]
+tools/tests/test_l5tw_t62_startup.py ........                            [ 56%]
+tools/tests/test_l5tw_t63_rigid.py .......                               [ 56%]
+tools/tests/test_l5tw_t63_torque.py ..........                           [ 57%]
+tools/tests/test_l5tw_t64_ladder.py .....                                [ 57%]
+tools/tests/test_l5tw_t64_tip.py ..                                      [ 57%]
+tools/tests/test_l5tw_t64_variant.py ....                                [ 57%]
+tools/tests/test_l5tw_t65_nodal.py ..................................... [ 58%]
+....                                                                     [ 58%]
+tools/tests/test_l5tw_t66_replay.py .........                            [ 58%]
+tools/tests/test_l5tw_t68_bd.py ...........................              [ 59%]
+tools/tests/test_l5tw_t68_coupled.py ................................... [ 60%]
+...............                                                          [ 60%]
+tools/tests/test_l5tw_t68_instrument.py .........                        [ 60%]
+tools/tests/test_l5tw_t68_inventory.py ....                              [ 61%]
+tools/tests/test_l5tw_t68_loads.py ..........                            [ 61%]
+tools/tests/test_l5tw_t68_profiles.py ......                             [ 61%]
+tools/tests/test_l5tw_t68_span.py ................................       [ 62%]
+tools/tests/test_l5tw_t68_verdicts.py .......                            [ 62%]
+tools/tests/test_l5tw_t69_mesh.py ...................................... [ 63%]
+............                                                             [ 63%]
+tools/tests/test_l5tw_t70_mesh3.py ..................................... [ 64%]
+........................................................................ [ 66%]
+...................                                                      [ 67%]
+tools/tests/test_l5tw_t73_bands.py ................                      [ 67%]
+tools/tests/test_l5tw_t74_budget.py .................................... [ 68%]
+                                                                         [ 68%]
+tools/tests/test_l5tw_t75_bd.py ....                                     [ 68%]
+tools/tests/test_l5tw_t75_core.py ..................................     [ 69%]
+tools/tests/test_l5tw_t75_dec.py ......                                  [ 69%]
+tools/tests/test_l5tw_t75_fields.py ........                             [ 69%]
+tools/tests/test_l5tw_t75_read.py ...........                            [ 70%]
+tools/tests/test_l5tw_t75_twin.py ..                                     [ 70%]
+tools/tests/test_l5tw_t76_core.py .............................          [ 70%]
+tools/tests/test_l5tw_t76_jobs.py ...                                    [ 71%]
+tools/tests/test_l5tw_t76_read.py .........                              [ 71%]
+tools/tests/test_l5tw_t76_sections.py ...                                [ 71%]
+tools/tests/test_l5tw_t77_repeat.py ...........................          [ 72%]
+tools/tests/test_l5tw_t79_eb.py ...........                              [ 72%]
+tools/tests/test_l5tw_t79_section.py .............                       [ 72%]
+tools/tests/test_l5tw_t79_yaml.py ......xxxx...                          [ 73%]
+tools/tests/test_l5tw_t7_check.py ..                                     [ 73%]
+tools/tests/test_l5tw_t80_reverse_swap.py .............................. [ 73%]
+................                                                         [ 74%]
+tools/tests/test_l5tw_t81_ring_sampling.py ......................        [ 74%]
+tools/tests/test_l5tw_t82_disc.py ..................................FFFF [ 75%]
+FF                                                                       [ 75%]
+tools/tests/test_l5tw_t83_section_read.py ........................       [ 76%]
+tools/tests/test_l5tw_t84_bd.py .............                            [ 76%]
+tools/tests/test_l5tw_t84_cap.py ................                        [ 77%]
+tools/tests/test_l5tw_t84_gate.py ..........                             [ 77%]
+tools/tests/test_l5tw_t84_of.py .....                                    [ 77%]
+tools/tests/test_l5tw_t84_sonata.py ...                                  [ 77%]
+tools/tests/test_l5tw_t85_panel.py .......................               [ 78%]
+tools/tests/test_l5tw_t86_zhou_bands.py .............................    [ 79%]
+tools/tests/test_l5tw_t8_core.py ................                        [ 79%]
+tools/tests/test_l5tw_t8_report.py .....                                 [ 79%]
+tools/tests/test_l5tw_t90_blend.py ................                      [ 80%]
+tools/tests/test_l5tw_t92_chain.py .....................                 [ 80%]
+tools/tests/test_l5tw_t92_pred.py ....................                   [ 81%]
+tools/tests/test_l5tw_t93_swap.py .....................                  [ 81%]
+tools/tests/test_l5tw_t97_shear_centre.py .............................. [ 82%]
+...                                                                      [ 82%]
+tools/tests/test_l5tw_t98_constraint.py ...............                  [ 82%]
+tools/tests/test_l5tw_t98_report.py ............................         [ 83%]
+tools/tests/test_l5tw_t98_states.py .                                    [ 83%]
+tools/tests/test_l5tw_t99_map.py ...........                             [ 83%]
+tools/tests/test_l5tw_t99_mesh.py ................                       [ 84%]
+tools/tests/test_l5tw_t99_opensg.py ...sssss                             [ 84%]
+tools/tests/test_l5tw_t99_verify.py ......                               [ 84%]
+tools/tests/test_l5tw_t9_core.py ........                                [ 84%]
+tools/tests/test_l5tw_t9_report.py ..                                    [ 85%]
+tools/tests/test_l5tw_t9_shape.py ........                               [ 85%]
+tools/tests/test_l7a_common.py .FFFFF..                                  [ 85%]
+tools/tests/test_l7b_aspect.py ....                                      [ 85%]
+tools/tests/test_l7b_beam.py ......                                      [ 85%]
+tools/tests/test_l7c_loads.py .....F...                                  [ 85%]
+tools/tests/test_l7n_sonata.py ...........................               [ 86%]
+tools/tests/test_reference_size_defaults.py ....                         [ 86%]
+tools/tests/test_sonata_style0_callers.py ..........                     [ 87%]
+tools/tests/test_sonata_style0_fakes.py .                                [ 87%]
+tools/tests/test_sonata_style0_resume.py ..............................  [ 87%]
+tools/tests/test_sonata_style0_t2.py ................................... [ 88%]
+........................                                                 [ 89%]
+tools/tests/test_sonata_style0_t3.py .......................             [ 89%]
+tools/tests/test_sonata_style0_t4.py ................................... [ 90%]
+..............                                                           [ 91%]
+tools/tests/test_sonata_style0_t5.py ................................... [ 92%]
+                                                                         [ 92%]
+tools/tests/test_sonata_style0_t5_bd.py .............                    [ 92%]
+tools/tests/test_sonata_style0_t6.py ................................... [ 93%]
+......................                                                   [ 93%]
+tools/tests/test_sonata_style0_t7.py .......................             [ 94%]
+tools/tests/test_sonata_style0_t9_recompute.py ....                      [ 94%]
+tools/tests/test_store_guard.py ...                                      [ 94%]
+tools/tests/test_v2_blade_mesh_guard.py ....                             [ 94%]
+tools/tests/test_validation_matrix.py .................................. [ 95%]
+........................................................................ [ 97%]
+........................................................FF.............. [ 99%]
+............                                                             [ 99%]
+tools/tests/test_yaml_ei_independent.py .                                [ 99%]
+tools/tests/test_yaml_layup_independent_v2.py ......                     [100%]
+
+==================================== ERRORS ====================================
+_ ERROR at setup of test_read_on_the_stored_products_reproduces_a_k_a_k_tau_and_the_read_axis_term _
+tools/tests/test_l5tw_t113_read.py:183: in stored_read
+    assert R.cmd_read(SimpleNamespace(out=out)) == 0
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tools/l5tw_t113_read.py:286: in cmd_read
+    slopes_t36 = {n: T112.edge_slopes(T36_FIELDS[n]) for n in (20, 30)}
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tools/l5tw_t112.py:442: in edge_slopes
+    return edge_slopes_from_arrays(mz["X"], mz["U"], half_window_m)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tools/l5tw_t112.py:457: in edge_slopes_from_arrays
+    kp = tp.read_keypoints((bp.DECK_DIR / "IEA-15-240-RWT_BeamDyn.dat").read_text())[:, :3]
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../venv/lib/python3.12/pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../venv/lib/python3.12/pathlib.py:1013: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: '/scratch/leahk/eduardo.donestevez/ofruns/OpenFAST/IEA-15-240-RWT/IEA-15-240-RWT_BeamDyn.dat'
+_ ERROR at setup of test_read_on_the_stored_products_reproduces_the_g_mesh_gate_and_the_status_of_every_row _
+tools/tests/test_l5tw_t113_read.py:183: in stored_read
+    assert R.cmd_read(SimpleNamespace(out=out)) == 0
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tools/l5tw_t113_read.py:286: in cmd_read
+    slopes_t36 = {n: T112.edge_slopes(T36_FIELDS[n]) for n in (20, 30)}
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tools/l5tw_t112.py:442: in edge_slopes
+    return edge_slopes_from_arrays(mz["X"], mz["U"], half_window_m)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tools/l5tw_t112.py:457: in edge_slopes_from_arrays
+    kp = tp.read_keypoints((bp.DECK_DIR / "IEA-15-240-RWT_BeamDyn.dat").read_text())[:, :3]
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../venv/lib/python3.12/pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../venv/lib/python3.12/pathlib.py:1013: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: '/scratch/leahk/eduardo.donestevez/ofruns/OpenFAST/IEA-15-240-RWT/IEA-15-240-RWT_BeamDyn.dat'
+_ ERROR at setup of test_read_a_k_and_the_committed_form_of_a_k_tau_are_t113s_on_the_same_fields _
+tools/tests/test_l5tw_t115_read.py:239: in dry_read
+    assert R.cmd_read(SimpleNamespace(out=out, result="result.json")) == 0
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tools/l5tw_t115_read.py:234: in cmd_read
+    slopes_t36 = {n: T112.edge_slopes(R113.T36_FIELDS[n]) for n in (20, 30)}
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tools/l5tw_t112.py:442: in edge_slopes
+    return edge_slopes_from_arrays(mz["X"], mz["U"], half_window_m)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tools/l5tw_t112.py:457: in edge_slopes_from_arrays
+    kp = tp.read_keypoints((bp.DECK_DIR / "IEA-15-240-RWT_BeamDyn.dat").read_text())[:, :3]
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../venv/lib/python3.12/pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../venv/lib/python3.12/pathlib.py:1013: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: '/scratch/leahk/eduardo.donestevez/ofruns/OpenFAST/IEA-15-240-RWT/IEA-15-240-RWT_BeamDyn.dat'
+_ ERROR at setup of test_read_g_sc_a_of_the_n20_mesh_is_evaluated_on_the_stored_n20_prisms_and_n30_needs_the_n40_prisms _
+tools/tests/test_l5tw_t115_read.py:239: in dry_read
+    assert R.cmd_read(SimpleNamespace(out=out, result="result.json")) == 0
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tools/l5tw_t115_read.py:234: in cmd_read
+    slopes_t36 = {n: T112.edge_slopes(R113.T36_FIELDS[n]) for n in (20, 30)}
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tools/l5tw_t112.py:442: in edge_slopes
+    return edge_slopes_from_arrays(mz["X"], mz["U"], half_window_m)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tools/l5tw_t112.py:457: in edge_slopes_from_arrays
+    kp = tp.read_keypoints((bp.DECK_DIR / "IEA-15-240-RWT_BeamDyn.dat").read_text())[:, :3]
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../venv/lib/python3.12/pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../venv/lib/python3.12/pathlib.py:1013: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: '/scratch/leahk/eduardo.donestevez/ofruns/OpenFAST/IEA-15-240-RWT/IEA-15-240-RWT_BeamDyn.dat'
+_ ERROR at setup of test_read_statuses_follow_the_path_rule_and_the_fine_pair_members_are_information _
+tools/tests/test_l5tw_t115_read.py:239: in dry_read
+    assert R.cmd_read(SimpleNamespace(out=out, result="result.json")) == 0
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tools/l5tw_t115_read.py:234: in cmd_read
+    slopes_t36 = {n: T112.edge_slopes(R113.T36_FIELDS[n]) for n in (20, 30)}
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tools/l5tw_t112.py:442: in edge_slopes
+    return edge_slopes_from_arrays(mz["X"], mz["U"], half_window_m)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tools/l5tw_t112.py:457: in edge_slopes_from_arrays
+    kp = tp.read_keypoints((bp.DECK_DIR / "IEA-15-240-RWT_BeamDyn.dat").read_text())[:, :3]
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../venv/lib/python3.12/pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../venv/lib/python3.12/pathlib.py:1013: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: '/scratch/leahk/eduardo.donestevez/ofruns/OpenFAST/IEA-15-240-RWT/IEA-15-240-RWT_BeamDyn.dat'
+__ ERROR at setup of test_tables_render_every_gate_and_every_row_of_a_result ___
+tools/tests/test_l5tw_t115_read.py:239: in dry_read
+    assert R.cmd_read(SimpleNamespace(out=out, result="result.json")) == 0
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tools/l5tw_t115_read.py:234: in cmd_read
+    slopes_t36 = {n: T112.edge_slopes(R113.T36_FIELDS[n]) for n in (20, 30)}
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tools/l5tw_t112.py:442: in edge_slopes
+    return edge_slopes_from_arrays(mz["X"], mz["U"], half_window_m)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tools/l5tw_t112.py:457: in edge_slopes_from_arrays
+    kp = tp.read_keypoints((bp.DECK_DIR / "IEA-15-240-RWT_BeamDyn.dat").read_text())[:, :3]
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../venv/lib/python3.12/pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../venv/lib/python3.12/pathlib.py:1013: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: '/scratch/leahk/eduardo.donestevez/ofruns/OpenFAST/IEA-15-240-RWT/IEA-15-240-RWT_BeamDyn.dat'
+=================================== FAILURES ===================================
+__________________________ test_beamdyn_smoke_twin_a1 __________________________
+tools/tests/test_l5tw_t106_bd.py:64: in test_beamdyn_smoke_twin_a1
+    doc = B.run_canon("A1", False, [0.1], tmp_path)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tools/l5tw_t106_bd.py:105: in run_canon
+    z0, w0, t0 = run("base", None)
+                 ^^^^^^^^^^^^^^^^^
+tools/l5tw_t106_bd.py:98: in run
+    deck, names, data = tp.run_case(ctx, name, dynamic=False, omega=0.0, rows=rows)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tools/twist_p1.py:367: in run_case
+    kp = ctx["dmr"].write_deck(ctx["deck_dir"], case)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tools/l5tw_t106_bd.py:61: in write_deck
+    self._dmr.write_deck(deck, work)
+tools/diagnose_radii_beamdyn.py:110: in write_deck
+    prim = (deck / "IEA-15-240-RWT_BeamDyn.dat").read_text()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../venv/lib/python3.12/pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../venv/lib/python3.12/pathlib.py:1013: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: '/scratch/leahk/eduardo.donestevez/ofruns/OpenFAST/IEA-15-240-RWT/IEA-15-240-RWT_BeamDyn.dat'
+__________ test_edge_slopes_from_arrays_equal_the_file_reader_of_t36 ___________
+tools/tests/test_l5tw_t112.py:514: in test_edge_slopes_from_arrays_equal_the_file_reader_of_t36
+    a, b = T.edge_slopes(path), T.edge_slopes_from_arrays(mz["X"], mz["U"])
+           ^^^^^^^^^^^^^^^^^^^
+tools/l5tw_t112.py:442: in edge_slopes
+    return edge_slopes_from_arrays(mz["X"], mz["U"], half_window_m)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tools/l5tw_t112.py:457: in edge_slopes_from_arrays
+    kp = tp.read_keypoints((bp.DECK_DIR / "IEA-15-240-RWT_BeamDyn.dat").read_text())[:, :3]
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../venv/lib/python3.12/pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../venv/lib/python3.12/pathlib.py:1013: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: '/scratch/leahk/eduardo.donestevez/ofruns/OpenFAST/IEA-15-240-RWT/IEA-15-240-RWT_BeamDyn.dat'
+_ test_the_zero_width_prism_yaml_is_unreadable_without_the_builder_and_readable_with_it _
+tools/tests/test_l5tw_t113.py:80: in test_the_zero_width_prism_yaml_is_unreadable_without_the_builder_and_readable_with_it
+    with pytest.raises(ValueError, match="zero-size array"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ test_the_shell_driver_smoke_run_stores_the_k_eff_load_as_the_aero_load_plus_a_radial_centrifugal_load _
+tools/tests/test_l5tw_t113.py:195: in test_the_shell_driver_smoke_run_stores_the_k_eff_load_as_the_aero_load_plus_a_radial_centrifugal_load
+    assert T.cmd_shell(SimpleNamespace(n=20, op="Keff", kind="run", out=out, fields=fields, smoke=True)) == 0
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tools/l5tw_t113.py:252: in cmd_shell
+    rc = T112.cmd_shell(a)
+         ^^^^^^^^^^^^^^^^^
+tools/l5tw_t112.py:578: in cmd_shell
+    cx = R98.Context(a.kind, means, chord_divisions=float(a.n))
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tools/l5tw_t98_run.py:166: in __init__
+    self.kp_bd = tp.read_keypoints((bp.DECK_DIR / "IEA-15-240-RWT_BeamDyn.dat").read_text())[:, :3]
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../venv/lib/python3.12/pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../venv/lib/python3.12/pathlib.py:1013: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: '/scratch/leahk/eduardo.donestevez/ofruns/OpenFAST/IEA-15-240-RWT/IEA-15-240-RWT_BeamDyn.dat'
+_ test_cmd_read_on_the_stored_products_reproduces_the_committed_result_bit_for_bit _
+tools/tests/test_l5tw_t115_read_path_rule.py:220: in test_cmd_read_on_the_stored_products_reproduces_the_committed_result_bit_for_bit
+    assert R.cmd_read(SimpleNamespace(out=tmp_path, result="result.json")) == 0
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tools/l5tw_t115_read.py:234: in cmd_read
+    slopes_t36 = {n: T112.edge_slopes(R113.T36_FIELDS[n]) for n in (20, 30)}
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tools/l5tw_t112.py:442: in edge_slopes
+    return edge_slopes_from_arrays(mz["X"], mz["U"], half_window_m)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tools/l5tw_t112.py:457: in edge_slopes_from_arrays
+    kp = tp.read_keypoints((bp.DECK_DIR / "IEA-15-240-RWT_BeamDyn.dat").read_text())[:, :3]
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../venv/lib/python3.12/pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../venv/lib/python3.12/pathlib.py:1013: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: '/scratch/leahk/eduardo.donestevez/ofruns/OpenFAST/IEA-15-240-RWT/IEA-15-240-RWT_BeamDyn.dat'
+_ test_a_zero_load_case_of_each_plumbing_path_gives_the_expected_node_count[V0] _
+tools/tests/test_l5tw_t82_disc.py:283: in test_a_zero_load_case_of_each_plumbing_path_gives_the_expected_node_count
+    run = D.run_state(v, tmp_path, rows=None)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tools/l5tw_t82_disc.py:362: in run_state
+    kp_deck = tp.read_keypoints((bp.DECK_DIR / "IEA-15-240-RWT_BeamDyn.dat").read_text())[:, :3]
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../venv/lib/python3.12/pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../venv/lib/python3.12/pathlib.py:1013: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: '/scratch/leahk/eduardo.donestevez/ofruns/OpenFAST/IEA-15-240-RWT/IEA-15-240-RWT_BeamDyn.dat'
+_ test_a_zero_load_case_of_each_plumbing_path_gives_the_expected_node_count[R1] _
+tools/tests/test_l5tw_t82_disc.py:283: in test_a_zero_load_case_of_each_plumbing_path_gives_the_expected_node_count
+    run = D.run_state(v, tmp_path, rows=None)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tools/l5tw_t82_disc.py:362: in run_state
+    kp_deck = tp.read_keypoints((bp.DECK_DIR / "IEA-15-240-RWT_BeamDyn.dat").read_text())[:, :3]
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../venv/lib/python3.12/pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../venv/lib/python3.12/pathlib.py:1013: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: '/scratch/leahk/eduardo.donestevez/ofruns/OpenFAST/IEA-15-240-RWT/IEA-15-240-RWT_BeamDyn.dat'
+_ test_a_zero_load_case_of_each_plumbing_path_gives_the_expected_node_count[O12] _
+tools/tests/test_l5tw_t82_disc.py:283: in test_a_zero_load_case_of_each_plumbing_path_gives_the_expected_node_count
+    run = D.run_state(v, tmp_path, rows=None)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tools/l5tw_t82_disc.py:362: in run_state
+    kp_deck = tp.read_keypoints((bp.DECK_DIR / "IEA-15-240-RWT_BeamDyn.dat").read_text())[:, :3]
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../venv/lib/python3.12/pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../venv/lib/python3.12/pathlib.py:1013: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: '/scratch/leahk/eduardo.donestevez/ofruns/OpenFAST/IEA-15-240-RWT/IEA-15-240-RWT_BeamDyn.dat'
+_ test_a_zero_load_case_of_each_plumbing_path_gives_the_expected_node_count[G1] _
+tools/tests/test_l5tw_t82_disc.py:283: in test_a_zero_load_case_of_each_plumbing_path_gives_the_expected_node_count
+    run = D.run_state(v, tmp_path, rows=None)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tools/l5tw_t82_disc.py:362: in run_state
+    kp_deck = tp.read_keypoints((bp.DECK_DIR / "IEA-15-240-RWT_BeamDyn.dat").read_text())[:, :3]
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../venv/lib/python3.12/pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../venv/lib/python3.12/pathlib.py:1013: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: '/scratch/leahk/eduardo.donestevez/ofruns/OpenFAST/IEA-15-240-RWT/IEA-15-240-RWT_BeamDyn.dat'
+_ test_a_zero_load_case_of_each_plumbing_path_gives_the_expected_node_count[G2] _
+tools/tests/test_l5tw_t82_disc.py:283: in test_a_zero_load_case_of_each_plumbing_path_gives_the_expected_node_count
+    run = D.run_state(v, tmp_path, rows=None)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tools/l5tw_t82_disc.py:362: in run_state
+    kp_deck = tp.read_keypoints((bp.DECK_DIR / "IEA-15-240-RWT_BeamDyn.dat").read_text())[:, :3]
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../venv/lib/python3.12/pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../venv/lib/python3.12/pathlib.py:1013: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: '/scratch/leahk/eduardo.donestevez/ofruns/OpenFAST/IEA-15-240-RWT/IEA-15-240-RWT_BeamDyn.dat'
+_ test_a_zero_load_case_of_each_plumbing_path_gives_the_expected_node_count[G3] _
+tools/tests/test_l5tw_t82_disc.py:283: in test_a_zero_load_case_of_each_plumbing_path_gives_the_expected_node_count
+    run = D.run_state(v, tmp_path, rows=None)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tools/l5tw_t82_disc.py:362: in run_state
+    kp_deck = tp.read_keypoints((bp.DECK_DIR / "IEA-15-240-RWT_BeamDyn.dat").read_text())[:, :3]
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../venv/lib/python3.12/pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../venv/lib/python3.12/pathlib.py:1013: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: '/scratch/leahk/eduardo.donestevez/ofruns/OpenFAST/IEA-15-240-RWT/IEA-15-240-RWT_BeamDyn.dat'
+________________ test_planar_perpendicular_rings_read_zero_leak ________________
+tools/tests/test_l7a_common.py:47: in test_planar_perpendicular_rings_read_zero_leak
+    assert np.max(np.abs(l7a.bending_leak(p, axis, 0.3))) < 1e-12
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tools/l7a_common.py:176: in bending_leak
+    return production_twist(prod, U)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+tools/l7a_common.py:122: in production_twist
+    v = prod._section_rotation(Uc, np.asarray(ring))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/aeroelast/solvers/bem/fsi_participant.py:1754: in _section_rotation
+    table = self._section_kinematics_table(displacements)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'types.SimpleNamespace' object has no attribute '_section_kinematics_table'
+__________ test_tilted_ring_leaks_minus_half_phi_times_slope[axis0-0] __________
+tools/tests/test_l7a_common.py:54: in test_tilted_ring_leaks_minus_half_phi_times_slope
+    leak = l7a.bending_leak(p, axis, 0.3)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tools/l7a_common.py:176: in bending_leak
+    return production_twist(prod, U)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+tools/l7a_common.py:122: in production_twist
+    v = prod._section_rotation(Uc, np.asarray(ring))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/aeroelast/solvers/bem/fsi_participant.py:1754: in _section_rotation
+    table = self._section_kinematics_table(displacements)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'types.SimpleNamespace' object has no attribute '_section_kinematics_table'
+__________ test_tilted_ring_leaks_minus_half_phi_times_slope[axis1-1] __________
+tools/tests/test_l7a_common.py:54: in test_tilted_ring_leaks_minus_half_phi_times_slope
+    leak = l7a.bending_leak(p, axis, 0.3)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tools/l7a_common.py:176: in bending_leak
+    return production_twist(prod, U)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+tools/l7a_common.py:122: in production_twist
+    v = prod._section_rotation(Uc, np.asarray(ring))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/aeroelast/solvers/bem/fsi_participant.py:1754: in _section_rotation
+    table = self._section_kinematics_table(displacements)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'types.SimpleNamespace' object has no attribute '_section_kinematics_table'
+__________________ test_torsion_about_z_is_read_back_exactly ___________________
+tools/tests/test_l7a_common.py:64: in test_torsion_about_z_is_read_back_exactly
+    assert l7a.production_twist(p, U)[0] == pytest.approx(theta, abs=1e-12)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+tools/l7a_common.py:122: in production_twist
+    v = prod._section_rotation(Uc, np.asarray(ring))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/aeroelast/solvers/bem/fsi_participant.py:1754: in _section_rotation
+    table = self._section_kinematics_table(displacements)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'types.SimpleNamespace' object has no attribute '_section_kinematics_table'
+_ test_tangent_twist_equals_z_fit_on_a_straight_axis_and_moves_on_a_leaning_one _
+tools/tests/test_l7a_common.py:74: in test_tangent_twist_equals_z_fit_on_a_straight_axis_and_moves_on_a_leaning_one
+    assert np.allclose(l7a.tangent_twist(p, U, t_straight), l7a.production_twist(p, U), atol=1e-12)
+                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+tools/l7a_common.py:122: in production_twist
+    v = prod._section_rotation(Uc, np.asarray(ring))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/aeroelast/solvers/bem/fsi_participant.py:1754: in _section_rotation
+    table = self._section_kinematics_table(displacements)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'types.SimpleNamespace' object has no attribute '_section_kinematics_table'
+_____________ test_rows_to_global_is_the_inverse_of_the_blade_dcm ______________
+tools/tests/test_l7c_loads.py:64: in test_rows_to_global_is_the_inverse_of_the_blade_dcm
+    assert g[0, 1:4] == pytest.approx([-1e4 * s, 0.0, 1e4 * c])  # blade z axis expressed in the global frame
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   assert array([    0....  0., 10000.]) == approx([-697....± 0.00997564])
+E     
+E     comparison failed. Mismatched elements: 2 / 3:
+E     Max absolute difference: 697.564737441253
+E     Max relative difference: inf
+E     Index | Obtained | Expected                      
+E     0     | 0.0      | -697.564737441253 ± 7.0e-04   
+E     2     | 10000.0  | 9975.640502598242 ± 0.00997564
+_______________ test_every_group_re_derives_to_the_rows_on_disk ________________
+tools/tests/test_validation_matrix.py:2747: in test_every_group_re_derives_to_the_rows_on_disk
+    assert completed.returncode == 0, (
+E   AssertionError: stale row files; refresh them with `python tools/validation_matrix.py coherence`
+E     11-openfast_parity.yaml: the rows on disk were not what the code says, and are refreshed now
+E     15-mitc3_benchmarks.yaml: the rows on disk were not what the code says, and are refreshed now
+E     16-large_rotation.yaml: the rows on disk were not what the code says, and are refreshed now
+E     20-blade_anchor_beam.yaml: the rows on disk were not what the code says, and are refreshed now
+E     23-blade_iea15mw.yaml: the rows on disk were not what the code says, and are refreshed now
+E     24-composite_beam_parity.yaml: the rows on disk were not what the code says, and are refreshed now
+E     27-blade_rated_twist.yaml: the rows on disk were not what the code says, and are refreshed now
+E     28-material_suite.yaml: the rows on disk were not what the code says, and are refreshed now
+E     30-rotor_rust_parity.yaml: the rows on disk were not what the code says, and are refreshed now
+E     31-tube_moment_realization.yaml: the rows on disk were not what the code says, and are refreshed now
+E     32-blade_v02_natural_frequencies.yaml: the rows on disk were not what the code says, and are refreshed now
+E     34-blade_s7_torsion.yaml: the rows on disk were not what the code says, and are refreshed now
+E     38-blade_sectional_distribution.yaml: no source file to derive from, left alone
+E     39-blade_static_prescribed.yaml: no source file to derive from, left alone
+E     40-blade_rotating_modes.yaml: no source file to derive from, left alone
+E     41-blade_total_mass.yaml: no source file to derive from, left alone
+E     42-blade_structural_properties.yaml: no source file to derive from, left alone
+E     43-newmark_analytic_frequency.yaml: no source file to derive from, left alone
+E     44-frame_objectivity.yaml: no source file to derive from, left alone
+E     57-prestress_centrifugal_analytic.yaml: the rows on disk were not what the code says, and are refreshed now
+E     59-rotor_v01_performance.yaml: no source file to derive from, left alone
+E     68-bem_model_inputs.yaml: the rows on disk were not what the code says, and are refreshed now
+E     72-blade_mesh_fidelity.yaml: no source file to derive from, left alone
+E     14 of 63 row file(s) were stale. Read the change, and commit it if it is right.
+E     mitc3_benchmarks.test_equilibrium_path.1_5707963267948966_3_6338_6_3662: comparison at tests/validation/benchmarks/test_mitc3_benchmarks.py:377 is new or changed, not carried
+E     mitc3_benchmarks.test_equilibrium_path.1_5707963267948966_3_6338_6_3662: comparison at tests/validation/benchmarks/test_mitc3_benchmarks.py:385 is new or changed, not carried
+E     mitc3_benchmarks.test_equilibrium_path.1_5707963267948966_3_6338_6_3662: 2 stored comparison(s) no longer in the code
+E     mitc3_benchmarks.test_equilibrium_path.3_141592653589793_10_0_6_3662: comparison at tests/validation/benchmarks/test_mitc3_benchmarks.py:377 is new or changed, not carried
+E     mitc3_benchmarks.test_equilibrium_path.3_141592653589793_10_0_6_3662: comparison at tests/validation/benchmarks/test_mitc3_benchmarks.py:385 is new or changed, not carried
+E     mitc3_benchmarks.test_equilibrium_path.3_141592653589793_10_0_6_3662: 2 stored comparison(s) no longer in the code
+E     mitc3_benchmarks.test_equilibrium_path.4_71238898038469_12_122_2_1221: comparison at tests/validation/benchmarks/test_mitc3_benchmarks.py:377 is new or changed, not carried
+E     mitc3_benchmarks.test_equilibrium_path.4_71238898038469_12_122_2_1221: comparison at tests/validation/benchmarks/test_mitc3_benchmarks.py:385 is new or changed, not carried
+E     mitc3_benchmarks.test_equilibrium_path.4_71238898038469_12_122_2_1221: 2 stored comparison(s) no longer in the code
+E     large_rotation.test_equilibrium_path.1_5707963267948966_3_6338_6_3662: comparison at tests/validation/benchmarks/test_large_rotation_benchmarks.py:355 is new or changed, not carried
+E     large_rotation.test_equilibrium_path.1_5707963267948966_3_6338_6_3662: comparison at tests/validation/benchmarks/test_large_rotation_benchmarks.py:363 is new or changed, not carried
+E     large_rotation.test_equilibrium_path.1_5707963267948966_3_6338_6_3662: 2 stored comparison(s) no longer in the code
+E     large_rotation.test_equilibrium_path.3_141592653589793_10_0_6_3662: comparison at tests/validation/benchmarks/test_large_rotation_benchmarks.py:355 is new or changed, not carried
+E     large_rotation.test_equilibrium_path.3_141592653589793_10_0_6_3662: comparison at tests/validation/benchmarks/test_large_rotation_benchmarks.py:363 is new or changed, not carried
+E     large_rotation.test_equilibrium_path.3_141592653589793_10_0_6_3662: 2 stored comparison(s) no longer in the code
+E     large_rotation.test_equilibrium_path.4_71238898038469_12_122_2_1221: comparison at tests/validation/benchmarks/test_large_rotation_benchmarks.py:355 is new or changed, not carried
+E     large_rotation.test_equilibrium_path.4_71238898038469_12_122_2_1221: comparison at tests/validation/benchmarks/test_large_rotation_benchmarks.py:363 is new or changed, not carried
+E     large_rotation.test_equilibrium_path.4_71238898038469_12_122_2_1221: 2 stored comparison(s) no longer in the code
+E     blade_rated_twist.test_rated_twist_under_production_loads.single: comparison at tests/validation/blade/test_blade_rated_twist.py:1327 is new or changed, not carried
+E     
+E   assert 1 == 0
+E    +  where 1 = CompletedProcess(args=['/scratch/leahk/eduardo.donestevez/venv/bin/python', '/scratch/leahk/eduardo.donestevez/fem-she...on_loads.single: comparison at tests/validation/blade/test_blade_rated_twist.py:1327 is new or changed, not carried\n').returncode
+___________ test_the_real_store_status_reports_no_pending_migration ____________
+tools/tests/test_validation_matrix.py:2771: in test_the_real_store_status_reports_no_pending_migration
+    assert payload["ungrouped_validation_files"] == []
+E   AssertionError: assert ['tests/valid...ngth.py', ...] == []
+E     
+E     Left contains 22 more items, first extra item: 'tests/validation/bem/test_deformed_load_direction.py'
+E     Use -v to get more diff
+=============================== warnings summary ===============================
+tools/tests/test_l5tw_t56_kg.py::test_f1_flags_a_compressive_element_difference_that_the_whole_window_hides
+  /scratch/leahk/eduardo.donestevez/fem-shell/tools/l5tw_t56_kg.py:74: RuntimeWarning: invalid value encountered in scalar divide
+    worst[k] = {"d": float(abs(a[i] - b[i]) / peak), "z": float(ours["z"][idx]), "region": str(ours["region"][idx]), "ours": float(a[i]), "ccx": float(b[i])}
+
+tools/tests/test_l5tw_t56_nl.py::test_full_newton_diverges_where_the_line_search_converges
+  /scratch/leahk/eduardo.donestevez/fem-shell/tools/tests/test_l5tw_t56_nl.py:19: RuntimeWarning: overflow encountered in square
+    solve = lambda u, rhs, free: rhs / (1.0 / (1.0 + u**2))  # noqa: E731
+
+tools/tests/test_l5tw_t56_nl.py::test_full_newton_diverges_where_the_line_search_converges
+  /scratch/leahk/eduardo.donestevez/fem-shell/tools/tests/test_l5tw_t56_nl.py:19: RuntimeWarning: divide by zero encountered in divide
+    solve = lambda u, rhs, free: rhs / (1.0 / (1.0 + u**2))  # noqa: E731
+
+tools/tests/test_l5tw_t62_replay.py::test_robust_strip_load_leaves_the_rotor_tip_radius_as_it_found_it
+  /scratch/leahk/eduardo.donestevez/fem-shell/.sources/build/ccblade/ccblade/ccblade.py:998: UserWarning: error.  check input values.
+    warnings.warn("error.  check input values.")
+
+tools/tests/test_l7b_aspect.py::test_principal_share_of_two_flanges_and_a_web_matches_the_parallel_axis_theorem
+  /scratch/leahk/eduardo.donestevez/fem-shell/tools/l7b_aspect.py:53: RuntimeWarning: invalid value encountered in scalar divide
+    rec[f"ei_{key}_frac"] = float((w[m] * proj[m] ** 2).sum() / lam[j])
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tools/tests/test_l5tw_t106_bd.py::test_beamdyn_smoke_twin_a1 - FileNot...
+FAILED tools/tests/test_l5tw_t112.py::test_edge_slopes_from_arrays_equal_the_file_reader_of_t36
+FAILED tools/tests/test_l5tw_t113.py::test_the_zero_width_prism_yaml_is_unreadable_without_the_builder_and_readable_with_it
+FAILED tools/tests/test_l5tw_t113.py::test_the_shell_driver_smoke_run_stores_the_k_eff_load_as_the_aero_load_plus_a_radial_centrifugal_load
+FAILED tools/tests/test_l5tw_t115_read_path_rule.py::test_cmd_read_on_the_stored_products_reproduces_the_committed_result_bit_for_bit
+FAILED tools/tests/test_l5tw_t82_disc.py::test_a_zero_load_case_of_each_plumbing_path_gives_the_expected_node_count[V0]
+FAILED tools/tests/test_l5tw_t82_disc.py::test_a_zero_load_case_of_each_plumbing_path_gives_the_expected_node_count[R1]
+FAILED tools/tests/test_l5tw_t82_disc.py::test_a_zero_load_case_of_each_plumbing_path_gives_the_expected_node_count[O12]
+FAILED tools/tests/test_l5tw_t82_disc.py::test_a_zero_load_case_of_each_plumbing_path_gives_the_expected_node_count[G1]
+FAILED tools/tests/test_l5tw_t82_disc.py::test_a_zero_load_case_of_each_plumbing_path_gives_the_expected_node_count[G2]
+FAILED tools/tests/test_l5tw_t82_disc.py::test_a_zero_load_case_of_each_plumbing_path_gives_the_expected_node_count[G3]
+FAILED tools/tests/test_l7a_common.py::test_planar_perpendicular_rings_read_zero_leak
+FAILED tools/tests/test_l7a_common.py::test_tilted_ring_leaks_minus_half_phi_times_slope[axis0-0]
+FAILED tools/tests/test_l7a_common.py::test_tilted_ring_leaks_minus_half_phi_times_slope[axis1-1]
+FAILED tools/tests/test_l7a_common.py::test_torsion_about_z_is_read_back_exactly
+FAILED tools/tests/test_l7a_common.py::test_tangent_twist_equals_z_fit_on_a_straight_axis_and_moves_on_a_leaning_one
+FAILED tools/tests/test_l7c_loads.py::test_rows_to_global_is_the_inverse_of_the_blade_dcm
+FAILED tools/tests/test_validation_matrix.py::test_every_group_re_derives_to_the_rows_on_disk
+FAILED tools/tests/test_validation_matrix.py::test_the_real_store_status_reports_no_pending_migration
+ERROR tools/tests/test_l5tw_t113_read.py::test_read_on_the_stored_products_reproduces_a_k_a_k_tau_and_the_read_axis_term
+ERROR tools/tests/test_l5tw_t113_read.py::test_read_on_the_stored_products_reproduces_the_g_mesh_gate_and_the_status_of_every_row
+ERROR tools/tests/test_l5tw_t115_read.py::test_read_a_k_and_the_committed_form_of_a_k_tau_are_t113s_on_the_same_fields
+ERROR tools/tests/test_l5tw_t115_read.py::test_read_g_sc_a_of_the_n20_mesh_is_evaluated_on_the_stored_n20_prisms_and_n30_needs_the_n40_prisms
+ERROR tools/tests/test_l5tw_t115_read.py::test_read_statuses_follow_the_path_rule_and_the_fine_pair_members_are_information
+ERROR tools/tests/test_l5tw_t115_read.py::test_tables_render_every_gate_and_every_row_of_a_result
+= 19 failed, 3798 passed, 8 skipped, 4 xfailed, 5 warnings, 6 errors in 1359.44s (0:22:39) =

@@ -1,0 +1,54 @@
+job login2200344 T77 N20 start 2026-12-27T13:47:03-03:00 snapshot=/scratch/leahk/eduardo.donestevez/tmp/l5_t69/snap max-time=60 dryonly=true
+HEAD 1d906bfaa02fcefa76cb07e3a2180bc4e718fe86 (git archive of src, tools/l5tw_t5_cases, scripts/aeroenv.sh, scripts/slurm/l5_t64_tight.sbatch; the .so of snap60 / T68 snap, md5 8d1ae33ad5c32e2b6310420b5b270fb6); taken 2026-12-18T11:56:19-03:00
+snapshot .so md5 (T34): 8d1ae33ad5c32e2b6310420b5b270fb6; frozen generator md5: 490fef2fe5b717c3e4bc068237a9393a
+T77 PROOF snapshot COMMIT line (the T69 N30 run reads the same file): HEAD 1d906bfaa02fcefa76cb07e3a2180bc4e718fe86 (git archive o; md5 of aeroelast/solvers/bem/fsi_participant.py: dcc1bc4b4fc23bb43de72bdb28cf8903; engine.py: b250d02281d899e4d43a57f964e9048c
+T77 PROOF snapshot digest (md5 of the md5s of every non-bytecode file under src tools scripts COMMIT; the T77 README section 1.2 records the value read before the run): 2d8ffa789ec9aa0bf656701bf56fdf13
+env overrides that reach the mesher: []
+/scratch/leahk/eduardo.donestevez/l5_twoway/t77/n20_sv_tight60_t77_kgu_false-login2200344/case/fluid.yaml:17:      web_min_thickness: 0.001   # T17 (L43): total-thickness floor of the web elements at the free end [m]
+/scratch/leahk/eduardo.donestevez/l5_twoway/t77/n20_sv_tight60_t77_kgu_false-login2200344/case/solid.yaml:11:      web_min_thickness: 0.001   # T17 (L43): total-thickness floor of the web elements at the free end [m]
+/scratch/leahk/eduardo.donestevez/l5_twoway/t77/n20_sv_tight60_t77_kgu_false-login2200344/case/solid.yaml:49:    kg_use_deformed_coords: false
+2:# vs cases/l5_twoway_rated: + deformed_precurve (S7), chord_divisions N, wall_flow_realisation WF (false = min-norm principal, true = L12 band).
+3:# Rated: 10.59 m/s uniform, 7.56 rpm, pitch 0.  Deformation feedback ON (deformed_twist, deformed_radius).
+45:  deformed_twist: true            # two-way: BEM twist = reference twist + shell section rotation (production estimator, skin wall-length weights)
+46:  deformed_radius: true           # two-way: BEM radii follow the deformed node positions
+47:  deformed_precurve: true         # S7 / L8: BEM precurve = reference prebend + out-of-plane displacement (flap channel)
+48:  deformed_presweep: true         # T51 (S7): BEM presweep = reference sweep + edge displacement toward the trailing edge
+54:  write_vtu: false
+29:    zeta: 0.03
+30:    mode_i: 1
+31:    mode_j: 2
+case diff fluid: >       web_min_thickness: 0.001   # T17 (L43): total-thickness floor of the web elements at the free end [m]
+case diff fluid: >   cone_structure: true             # S39: the participant mesh is coned about the hub, as the structure
+case diff fluid: >   deformed_presweep: true         # T51 (S7): BEM presweep = reference sweep + edge displacement toward the trailing edge
+case diff solid: >       web_min_thickness: 0.001   # T17 (L43): total-thickness floor of the web elements at the free end [m]
+case diff solid: > bem:
+case diff solid: >   precone: -4.0
+case diff solid: >   cone_structure: true
+case diff solid: >   hub_radius: 3.97
+/scratch/leahk/eduardo.donestevez/l5_twoway/t77/n20_sv_tight60_t77_kgu_false-login2200344/case/fluid.yaml:42:  cone_structure: true             # S39: the participant mesh is coned about the hub, as the structure
+/scratch/leahk/eduardo.donestevez/l5_twoway/t77/n20_sv_tight60_t77_kgu_false-login2200344/case/solid.yaml:75:  cone_structure: true
+case diff precice: <     <relative-convergence-measure limit="1e-4" data="Displacement" mesh="Solid-Mesh" />
+case diff precice: <     <relative-convergence-measure limit="1e-4" data="Force"        mesh="Solid-Mesh" />
+case diff precice: >     <relative-convergence-measure limit="1e-6" data="Displacement" mesh="Solid-Mesh" />
+case diff precice: >     <relative-convergence-measure limit="1e-6" data="Force"        mesh="Solid-Mesh" />
+DRY=true: case generated in /scratch/leahk/eduardo.donestevez/l5_twoway/t77/n20_sv_tight60_t77_kgu_false-login2200344/case (sv=true), nothing launched
+T77 PROOF imports /scratch/leahk/eduardo.donestevez/tmp/l5_t69/snap/src/aeroelast/__init__.py /scratch/leahk/eduardo.donestevez/tmp/l5_t69/snap/src/_aeroelast/__init__.py /scratch/leahk/eduardo.donestevez/tmp/l5_t69/snap/src/aeroelast/solvers/bem/fsi_participant.py /scratch/leahk/eduardo.donestevez/tmp/l5_t69/snap/src/aeroelast/solvers/bem/force_projection.py
+T77 PROOF case bem keys: {'deformed_twist': True, 'deformed_radius': True, 'deformed_precurve': True, 'deformed_presweep': True, 'deformed_load_direction': None, 'twist_estimator': None, 'cone_structure': True, 'wall_flow_realisation': False} -> estimator ring follow False | T64 projector present True | T66 root-search record present True
+T77 PROOF fluid mesher params {'yaml_file': '/scratch/leahk/eduardo.donestevez/fem-shell/tests/IEA15MW/reference/upstream/IEA-15-240-RWT.yaml', 'skin_reference': 'mid', 'chord_divisions': 20, 'web_min_thickness': 0.001, 'span_aspect': 1.0, 'h_range': [0.05, 0.25]} -> GmshBladeMesh yaml=IEA-15-240-RWT.yaml sizing=chord-scaled chord_divisions=20 span_aspect=1 min_band_elements=2 min_band_fraction=1 skin_reference=mid eta_bounds=(0.0, 1.0) tip_cap=True web_min_thickness=0.001
+T77 PROOF solid mesher params {'yaml_file': '/scratch/leahk/eduardo.donestevez/fem-shell/tests/IEA15MW/reference/upstream/IEA-15-240-RWT.yaml', 'skin_reference': 'mid', 'chord_divisions': 20, 'web_min_thickness': 0.001, 'span_aspect': 1.0, 'h_range': [0.05, 0.25]} -> GmshBladeMesh yaml=IEA-15-240-RWT.yaml sizing=chord-scaled chord_divisions=20 span_aspect=1 min_band_elements=2 min_band_fraction=1 skin_reference=mid eta_bounds=(0.0, 1.0) tip_cap=True web_min_thickness=0.001
+T77 PROOF OK
+case diff against the reference case (run 11790528, N20); it must be EMPTY:
+case diff OK: EMPTY (the case is identical to that of the N20 run 11790528)
+case diff against the N30 case (T69, /scratch/leahk/eduardo.donestevez/l5_twoway/t69/n30_sv_tight60_t69_kgu_false-11791945); only the chord_divisions line of fluid.yaml and solid.yaml may differ:
+diff -r /scratch/leahk/eduardo.donestevez/l5_twoway/t69/n30_sv_tight60_t69_kgu_false-11791945/case/fluid.yaml /scratch/leahk/eduardo.donestevez/l5_twoway/t77/n20_sv_tight60_t77_kgu_false-login2200344/case/fluid.yaml
+16c16
+<       chord_divisions: 30         # gmsh chord-scaled, span AR 1 (L7: N20 converged for flap/edge/W, N30 = mesh band)
+---
+>       chord_divisions: 20         # gmsh chord-scaled, span AR 1 (L7: N20 converged for flap/edge/W, N30 = mesh band)
+diff -r /scratch/leahk/eduardo.donestevez/l5_twoway/t69/n30_sv_tight60_t69_kgu_false-11791945/case/solid.yaml /scratch/leahk/eduardo.donestevez/l5_twoway/t77/n20_sv_tight60_t77_kgu_false-login2200344/case/solid.yaml
+10c10
+<       chord_divisions: 30
+---
+>       chord_divisions: 20
+case diff OK: only chord_divisions 30 -> 20 in fluid.yaml and solid.yaml (vs the N30 case of T69)
+DRYONLY=true: stopped before the launch (/scratch/leahk/eduardo.donestevez/l5_twoway/t77/n20_sv_tight60_t77_kgu_false-login2200344)

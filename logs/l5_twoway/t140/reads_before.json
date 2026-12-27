@@ -1,0 +1,35 @@
+{
+ "stage": "before",
+ "tolerance_deg": 1e-09,
+ "aeroelast": "/scratch/leahk/eduardo.donestevez/fem-shell/src/aeroelast/__init__.py",
+ "fields": {
+  "t137": {
+   "n_moved": 0,
+   "moved": [],
+   "book_moved": [],
+   "station_moved": {},
+   "max_abs_diff_of_the_unmoved_deg": 0.0
+  },
+  "t51": {
+   "n_moved": 0,
+   "moved": [],
+   "book_moved": [],
+   "station_moved": {},
+   "max_abs_diff_of_the_unmoved_deg": 0.0
+  },
+  "o20": {
+   "n_moved": 0,
+   "moved": [],
+   "book_moved": [],
+   "station_moved": {},
+   "max_abs_diff_of_the_unmoved_deg": 0.0
+  },
+  "o30": {
+   "n_moved": 0,
+   "moved": [],
+   "book_moved": [],
+   "station_moved": {},
+   "max_abs_diff_of_the_unmoved_deg": 0.0
+  }
+ }
+}

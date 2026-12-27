@@ -60,6 +60,16 @@ def structure_path(mesh: str) -> Path:
     return (T35 if mesh == "n40" else T33) / f"structure_{mesh}.npz"
 
 
+def edges_inside(sub: np.ndarray, full: np.ndarray) -> bool:
+    """Every edge of ``sub`` is an edge of ``full``, whatever the orientation of either list.
+
+    T140 (2026-12-27): the flag ``production_skin_edges_inside_full_mesh`` used to compare SORTED ``sub`` rows with the UNSORTED rows of ``full`` (after the index map 74 % of them are not ascending), so
+    it was written ``false`` where the answer is true: ``logs/l5_twoway/t33/structure_n20.json`` and ``logs/l5_twoway/t137/structure_t137.json`` carry that false value.  Nothing reads the flag.
+    """
+    key = {tuple(e) for e in np.sort(np.asarray(full).reshape(-1, 2), axis=1).tolist()}
+    return bool(all(tuple(e) in key for e in np.sort(np.asarray(sub).reshape(-1, 2), axis=1).tolist()))
+
+
 def cmd_build(a) -> int:
     """Build the production participant of the run's own case and save what the read needs (``build_structure``)."""
     import l5tw_t30_delta_split as T30
@@ -102,10 +112,9 @@ def build_structure(su, means: Path, out: Path) -> int:
     np.savez(out, coupling_idx=cidx, ring_label=ring_label, ring_ptr=ptr, ring_idx=np.concatenate(rings), skin_edges=skin_prod, all_edges=all_e, web_edges=web_e, span_dir=prod._span_dir,
              sense=prod._twist_mesh_to_bem, ref_r=prod._ref_r, ref_twist=prod._ref_twist, strip_centres=prod._strip_centres, strip_widths=prod._strip_widths,
              prod_r=r, prod_twist=tw, prod_prebend=pb)
-    key = {tuple(e) for e in all_e.tolist()}
     meta = {"aeroelast": su.aeroelast_file, "run": str(su.fluid_yaml.parent.parent), "coupling_nodes": int(len(cidx)), "shell_nodes": int(len(X)), "full_mesh_nodes": int(len(vidx)),
             "n_all_edges": int(len(all_e)), "n_web_edges": int(len(web_e)), "n_skin_edges_production": int(len(skin_prod)),
-            "production_skin_edges_inside_full_mesh": bool(all(tuple(e) in key for e in np.sort(skin_prod, axis=1).tolist())),
+            "production_skin_edges_inside_full_mesh": edges_inside(skin_prod, all_e),
             "weights_mode": prod.section_weights_mode, "n_strips": len(rings), "ring_sizes": [len(g) for g in rings], "sense": float(prod._twist_mesh_to_bem),
             "element_sets": {k: len(v.elements) for k, v in viz.element_sets.items() if not k.startswith("SEC")},
             "section_sets": sum(k.startswith("SEC") for k in viz.element_sets), "n_physical_rings": int(labels.max()) + 1, "f1_info": info}
@@ -340,14 +349,19 @@ def ring_geometry(m: Mesh, ring: np.ndarray) -> dict:
     loc = in_ring_edges(ring, m.st["all_edges"])
     deg = np.bincount(loc.ravel(), minlength=len(ring))
     c = (P - c0) @ e1
-    return {"c0": c0, "e1": e1, "e2": e2, "deg": deg, "c": c, "f": (c - c.min()) / (c.max() - c.min()), "n": (P - c0) @ e2}
+    web = np.asarray(m.touches_web, bool)[ring]  # T140: which nodes of the ring are touched by a web element (``junction_window`` needs it)
+    return {"c0": c0, "e1": e1, "e2": e2, "deg": deg, "web": web, "c": c, "f": (c - c.min()) / (c.max() - c.min()), "n": (P - c0) @ e2}
 
 
 def junction_window(g: dict) -> tuple[float, float, float, float] | None:
     """``(f_web_a, f_web_b, f_max, f_min)``: chord fraction of the leading and of the trailing web (mean of its two junctions) and the extremes of the four junctions; ``None`` unless the ring has
-    exactly the 4 junctions of two webs (a seam where the ring steps leaves 3 or 5)."""
+    exactly the 4 junctions of two webs (a seam where the ring steps leaves 3 or 5).
+
+    T140 (2026-12-27): the four nodes must also be touched by a web element (``g["web"]``).  The count alone accepted the web-less ring at z 114.22 m (outboard of the web ends, z 112.22 m; four
+    nodes of in-ring degree 3, no web) and ``Mesh.window`` lent its fractions to strips 48 / 49: the stored ``skin_noTE_*`` / ``full_noTE_arc`` / ``skin_between_arc`` / ``book`` entries of those strips
+    are not cut at a web junction.  The count rule itself is unchanged, so the fix can only remove a window, never create one."""
     j = g["deg"] >= 3
-    if j.sum() != 4:
+    if j.sum() != 4 or not np.asarray(g["web"], bool)[j].all():
         return None
     fj = np.sort(g["f"][j])[::-1]
     return float(fj[:2].mean()), float(fj[2:].mean()), float(fj[0]), float(fj[3])

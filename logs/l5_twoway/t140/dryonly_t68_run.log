@@ -1,0 +1,43 @@
+job login2113006 T68 variant=box start 2026-12-27T13:00:06-03:00 snapshot=/scratch/leahk/eduardo.donestevez/tmp/l5_t68/snap max-time=60 dryonly=true
+HEAD 7703504e6b05f25505abdb6c8c36cb3e249e9603 (git archive of src, tools/l5tw_t5_cases, scripts/aeroenv.sh; the .so of snap60)
+snapshot .so md5 (T34): 8d1ae33ad5c32e2b6310420b5b270fb6; frozen generator md5: 490fef2fe5b717c3e4bc068237a9393a
+/scratch/leahk/eduardo.donestevez/l5_twoway/t68/n20_sv_tight60_t68_box_kgu_false-login2113006/case/fluid.yaml:17:      web_min_thickness: 0.001   # T17 (L43): total-thickness floor of the web elements at the free end [m]
+/scratch/leahk/eduardo.donestevez/l5_twoway/t68/n20_sv_tight60_t68_box_kgu_false-login2113006/case/solid.yaml:11:      web_min_thickness: 0.001   # T17 (L43): total-thickness floor of the web elements at the free end [m]
+/scratch/leahk/eduardo.donestevez/l5_twoway/t68/n20_sv_tight60_t68_box_kgu_false-login2113006/case/solid.yaml:49:    kg_use_deformed_coords: false
+2:# vs cases/l5_twoway_rated: + deformed_precurve (S7), chord_divisions N, wall_flow_realisation WF (false = min-norm principal, true = L12 band).
+3:# Rated: 10.59 m/s uniform, 7.56 rpm, pitch 0.  Deformation feedback ON (deformed_twist, deformed_radius).
+45:  deformed_twist: true            # two-way: BEM twist = reference twist + shell section rotation (production estimator, skin wall-length weights)
+46:  twist_estimator: box_skin   # T61 (S5 S11): section rotation read on the skin between the outer web junctions (not the T53 box); ring fallback where there is no junction window
+47:  deformed_radius: true           # two-way: BEM radii follow the deformed node positions
+48:  deformed_precurve: true         # S7 / L8: BEM precurve = reference prebend + out-of-plane displacement (flap channel)
+49:  deformed_presweep: true         # T51 (S7): BEM presweep = reference sweep + edge displacement toward the trailing edge
+55:  write_vtu: false
+29:    zeta: 0.03
+30:    mode_i: 1
+31:    mode_j: 2
+case diff fluid: >       web_min_thickness: 0.001   # T17 (L43): total-thickness floor of the web elements at the free end [m]
+case diff fluid: >   cone_structure: true             # S39: the participant mesh is coned about the hub, as the structure
+case diff fluid: >   twist_estimator: box_skin   # T61 (S5 S11): section rotation read on the skin between the outer web junctions (not the T53 box); ring fallback where there i
+case diff fluid: >   deformed_presweep: true         # T51 (S7): BEM presweep = reference sweep + edge displacement toward the trailing edge
+case diff solid: >       web_min_thickness: 0.001   # T17 (L43): total-thickness floor of the web elements at the free end [m]
+case diff solid: > bem:
+case diff solid: >   precone: -4.0
+case diff solid: >   cone_structure: true
+case diff solid: >   hub_radius: 3.97
+/scratch/leahk/eduardo.donestevez/l5_twoway/t68/n20_sv_tight60_t68_box_kgu_false-login2113006/case/fluid.yaml:42:  cone_structure: true             # S39: the participant mesh is coned about the hub, as the structure
+/scratch/leahk/eduardo.donestevez/l5_twoway/t68/n20_sv_tight60_t68_box_kgu_false-login2113006/case/solid.yaml:75:  cone_structure: true
+case diff precice: <     <relative-convergence-measure limit="1e-4" data="Displacement" mesh="Solid-Mesh" />
+case diff precice: <     <relative-convergence-measure limit="1e-4" data="Force"        mesh="Solid-Mesh" />
+case diff precice: >     <relative-convergence-measure limit="1e-6" data="Displacement" mesh="Solid-Mesh" />
+case diff precice: >     <relative-convergence-measure limit="1e-6" data="Force"        mesh="Solid-Mesh" />
+DRY=true: case generated in /scratch/leahk/eduardo.donestevez/l5_twoway/t68/n20_sv_tight60_t68_box_kgu_false-login2113006/case (sv=true), nothing launched
+T68 PROOF imports /scratch/leahk/eduardo.donestevez/tmp/l5_t68/snap/src/aeroelast/__init__.py /scratch/leahk/eduardo.donestevez/tmp/l5_t68/snap/src/_aeroelast/__init__.py /scratch/leahk/eduardo.donestevez/tmp/l5_t68/snap/src/aeroelast/solvers/bem/fsi_participant.py /scratch/leahk/eduardo.donestevez/tmp/l5_t68/snap/src/aeroelast/solvers/bem/force_projection.py
+T68 PROOF case bem keys: {'deformed_twist': True, 'deformed_presweep': True, 'deformed_load_direction': None, 'twist_estimator': 'box_skin'} -> estimator box_skin follow False T64 projector present True
+T68 PROOF OK
+case diff against the reference case (run 11790528, T64); only the key line(s) of the variant may differ:
+diff -r /scratch/leahk/eduardo.donestevez/l5_twoway/t64/n20_sv_tight60_t64_kgu_false-11790528/case/fluid.yaml /scratch/leahk/eduardo.donestevez/l5_twoway/t68/n20_sv_tight60_t68_box_kgu_false-login2113006/case/fluid.yaml
+45a46
+>   twist_estimator: box_skin   # T61 (S5 S11): section rotation read on the skin between the outer web junctions (not the T53 box); ring fallback where there is no junction window
+case diff OK: only the key line(s) of the variant
+DRYONLY=true: stopped before the launch (/scratch/leahk/eduardo.donestevez/l5_twoway/t68/n20_sv_tight60_t68_box_kgu_false-login2113006)
+exit 0

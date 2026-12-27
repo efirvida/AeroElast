@@ -1,0 +1,1 @@
+[setup eq06_before] mesh=(160,8) strips=20 GJ/Bredt=0.99736 x_sc=-8.22e-10 e=+0.2500 q/q_ref=0.6 q=93731 Pa two_way=True weights=equal_nodal_no_skin_edges wall_flow=False static tip=1.919593e-03 (38 it) closed tip=1.884243e-03

@@ -1,0 +1,221 @@
+{
+ "stage": "after",
+ "tolerance_deg": 1e-09,
+ "aeroelast": "/scratch/leahk/eduardo.donestevez/fem-shell/src/aeroelast/__init__.py",
+ "fields": {
+  "t137": {
+   "n_moved": 6,
+   "moved": [
+    {
+     "strip": 48,
+     "read": "skin_noTE_arc",
+     "stored": -3.5407834823385818,
+     "now": NaN
+    },
+    {
+     "strip": 49,
+     "read": "skin_noTE_arc",
+     "stored": -3.803229851781007,
+     "now": NaN
+    },
+    {
+     "strip": 48,
+     "read": "skin_noTE_equal",
+     "stored": -3.661988700417103,
+     "now": NaN
+    },
+    {
+     "strip": 49,
+     "read": "skin_noTE_equal",
+     "stored": -3.898105227259906,
+     "now": NaN
+    },
+    {
+     "strip": 48,
+     "read": "full_noTE_arc",
+     "stored": -3.5407834823385818,
+     "now": NaN
+    },
+    {
+     "strip": 49,
+     "read": "full_noTE_arc",
+     "stored": -3.803229851781007,
+     "now": NaN
+    }
+   ],
+   "book_moved": [
+    {
+     "strip": 48,
+     "key": "f_min",
+     "stored": 0.6119278169923625,
+     "now": null
+    },
+    {
+     "strip": 48,
+     "key": "n_skin_removed",
+     "stored": 29,
+     "now": null
+    },
+    {
+     "strip": 49,
+     "key": "f_min",
+     "stored": 0.6119278169923625,
+     "now": null
+    },
+    {
+     "strip": 49,
+     "key": "n_skin_removed",
+     "stored": 30,
+     "now": null
+    }
+   ],
+   "station_moved": {},
+   "max_abs_diff_of_the_unmoved_deg": 0.0
+  },
+  "t51": {
+   "n_moved": 6,
+   "moved": [
+    {
+     "strip": 48,
+     "read": "skin_noTE_arc",
+     "stored": -3.6740113978191706,
+     "now": NaN
+    },
+    {
+     "strip": 49,
+     "read": "skin_noTE_arc",
+     "stored": -3.9382250387796423,
+     "now": NaN
+    },
+    {
+     "strip": 48,
+     "read": "skin_noTE_equal",
+     "stored": -3.790275933142308,
+     "now": NaN
+    },
+    {
+     "strip": 49,
+     "read": "skin_noTE_equal",
+     "stored": -4.028963968432983,
+     "now": NaN
+    },
+    {
+     "strip": 48,
+     "read": "full_noTE_arc",
+     "stored": -3.6740113978191706,
+     "now": NaN
+    },
+    {
+     "strip": 49,
+     "read": "full_noTE_arc",
+     "stored": -3.9382250387796423,
+     "now": NaN
+    }
+   ],
+   "book_moved": [
+    {
+     "strip": 48,
+     "key": "f_min",
+     "stored": 0.6119278169923625,
+     "now": null
+    },
+    {
+     "strip": 48,
+     "key": "n_skin_removed",
+     "stored": 29,
+     "now": null
+    },
+    {
+     "strip": 49,
+     "key": "f_min",
+     "stored": 0.6119278169923625,
+     "now": null
+    },
+    {
+     "strip": 49,
+     "key": "n_skin_removed",
+     "stored": 30,
+     "now": null
+    }
+   ],
+   "station_moved": {},
+   "max_abs_diff_of_the_unmoved_deg": 0.0
+  },
+  "o20": {
+   "n_moved": 6,
+   "moved": [
+    {
+     "strip": 48,
+     "read": "skin_noTE_arc",
+     "stored": -3.6531381526582334,
+     "now": NaN
+    },
+    {
+     "strip": 49,
+     "read": "skin_noTE_arc",
+     "stored": -3.9214526810477004,
+     "now": NaN
+    },
+    {
+     "strip": 48,
+     "read": "skin_noTE_equal",
+     "stored": -3.7716258361292216,
+     "now": NaN
+    },
+    {
+     "strip": 49,
+     "read": "skin_noTE_equal",
+     "stored": -4.0140229007891755,
+     "now": NaN
+    },
+    {
+     "strip": 48,
+     "read": "full_noTE_arc",
+     "stored": -3.6531381526582334,
+     "now": NaN
+    },
+    {
+     "strip": 49,
+     "read": "full_noTE_arc",
+     "stored": -3.9214526810477004,
+     "now": NaN
+    }
+   ],
+   "book_moved": [
+    {
+     "strip": 48,
+     "key": "f_min",
+     "stored": 0.6119278169923625,
+     "now": null
+    },
+    {
+     "strip": 48,
+     "key": "n_skin_removed",
+     "stored": 29,
+     "now": null
+    },
+    {
+     "strip": 49,
+     "key": "f_min",
+     "stored": 0.6119278169923625,
+     "now": null
+    },
+    {
+     "strip": 49,
+     "key": "n_skin_removed",
+     "stored": 30,
+     "now": null
+    }
+   ],
+   "station_moved": {},
+   "max_abs_diff_of_the_unmoved_deg": 0.0
+  },
+  "o30": {
+   "n_moved": 0,
+   "moved": [],
+   "book_moved": [],
+   "station_moved": {},
+   "max_abs_diff_of_the_unmoved_deg": 0.0
+  }
+ }
+}

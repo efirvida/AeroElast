@@ -1,0 +1,11 @@
+sbatch: error: AssocMaxSubmitJobLimit
+sbatch: error: Batch job submission failed: Job violates accounting/QOS policy (job submit limit, user's size and/or time limits)
+retry 1 2026-12-27T13:10:16-03:00: sbatch: error: AssocMaxSubmitJobLimit
+sbatch: error: Batch job submission failed: Job violates accounting/QOS policy (job submit limit, user's size and/or time limits)
+retry 2 2026-12-27T13:15:16-03:00: sbatch: error: AssocMaxSubmitJobLimit
+sbatch: error: Batch job submission failed: Job violates accounting/QOS policy (job submit limit, user's size and/or time limits)
+retry 3 2026-12-27T13:20:39-03:00: sbatch: error: AssocMaxSubmitJobLimit
+sbatch: error: Batch job submission failed: Job violates accounting/QOS policy (job submit limit, user's size and/or time limits)
+retry 4 2026-12-27T13:25:39-03:00: sbatch: error: AssocMaxSubmitJobLimit
+sbatch: error: Batch job submission failed: Job violates accounting/QOS policy (job submit limit, user's size and/or time limits)
+retry loop stopped by the worker at 2026-12-27T13:29:49-03:00 after 4 refusals: the test was run on the login node instead (box_skin_t53_committed_login.out)
