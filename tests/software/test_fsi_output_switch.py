@@ -45,6 +45,7 @@ def _participant(tmp_path, **kwargs):
     p._normal_dir = np.array([0.0, 1.0, 0.0])
     p._tangential_dir = np.array([1.0, 0.0, 0.0])
     p._tip_node_idx = 2
+    p._bem_cfg = {}  # the constructor stores the bem block; absent keys = the production defaults
     for key, value in kwargs.items():
         setattr(p, key, value)
     return p
@@ -130,15 +131,16 @@ def test_class_default_is_write():
 
 def _recorded_build(monkeypatch, cfg):
     seen = {}
+    built = SimpleNamespace(_unread_case_keys={})  # build_from_config merges its own unread keys into it (T139)
 
     def _factory(**kwargs):
         seen.update(kwargs)
-        return "participant"
+        return built
 
     monkeypatch.setattr(fp, "load_blade_aero", lambda *a, **k: "blade_aero")
     monkeypatch.setattr(fp, "BEMFSIParticipant", _factory)
     full = {"blade_file": "blade.yaml", "bem": {}, **cfg}
-    assert fp.build_from_config(mesh="mesh", cfg=full) == "participant"
+    assert fp.build_from_config(mesh="mesh", cfg=full) is built
     return seen
 
 
