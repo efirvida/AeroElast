@@ -166,7 +166,8 @@ levels:
       deformed BEM radii before the #33 L5 second-order radii fix (2026-10-11).
     # '69'-'71' (force projection on the gmsh mesh, BEM participant, window torque and
     # power sign) assigned by the maintainer 2026-11-24; 69 and 70 are self-referenced.
-    groups: ['29', '30', '31', '35', '37', '69', '70', '71']
+    # '74'-'76' the FSI analytic ladder (T144, 2026-12-27): unaudited, so they open the level, not close it.
+    groups: ['29', '30', '31', '35', '37', '69', '70', '71', '74', '75', '76']
     depends_on:
       - src/aeroelast/solvers/fsi
       - crates/aeroelast-solvers/src/petsc/fsi
@@ -192,11 +193,14 @@ levels:
       - evidence: tests/test_iea15mw_s6_oneway_dynamic.py
         reason: S-6 one-way dynamic; its NaN is open.
       - evidence: 'planned: coupled rated run against OpenFAST coupled at the same operating point'
-        reason: No post-fix coupled comparison against OpenFAST exists.
+        reason: >-
+          Done 2026-12-26/27 (T128, closed by the user L317), outside the store: docs/validation_l5_two_way.md. It
+          stays listed because no store row carries it; its D3 and F1 are accepted with a declared compensation.
       - evidence: 'planned: coupled run against a published IEA 15 MW FSI result'
         reason: >-
           Zhou 2025 was declared non-transferable (#14); a second, independent arbiter is
-          needed next to OpenFAST coupled.
+          needed next to OpenFAST coupled. The Zhou rows were read on 2026-12-26 (T131, docs/validation_l5_two_way.md),
+          outside the store, with gaps Z5, Z6 and Z8 of unattributed cause.
 
   - id: L6
     title: Coupling through preCICE with an external fluid solver (OpenFOAM)

@@ -7,7 +7,7 @@ rows:
   - tests/validation/blade/test_blade_iea15mw_validation.py::test_blade_modal_frequencies_match_ccx[0]
   validates: CCX mode ``index + 1`` agrees with its AeroElast partner within ``MODAL_TOL``.
   comparisons:
-  - label: rtol at line 417
+  - label: rtol at line 462
     asserted: true
     reference:
       kind: code
@@ -15,7 +15,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.05
-      source: tests/validation/blade/test_blade_iea15mw_validation.py:417
+      source: tests/validation/blade/test_blade_iea15mw_validation.py:462
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -35,7 +35,7 @@ rows:
   - tests/validation/blade/test_blade_iea15mw_validation.py::test_blade_modal_frequencies_match_ccx[1]
   validates: CCX mode ``index + 1`` agrees with its AeroElast partner within ``MODAL_TOL``.
   comparisons:
-  - label: rtol at line 417
+  - label: rtol at line 462
     asserted: true
     reference:
       kind: code
@@ -43,7 +43,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.05
-      source: tests/validation/blade/test_blade_iea15mw_validation.py:417
+      source: tests/validation/blade/test_blade_iea15mw_validation.py:462
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -63,7 +63,7 @@ rows:
   - tests/validation/blade/test_blade_iea15mw_validation.py::test_blade_modal_frequencies_match_ccx[2]
   validates: CCX mode ``index + 1`` agrees with its AeroElast partner within ``MODAL_TOL``.
   comparisons:
-  - label: rtol at line 417
+  - label: rtol at line 462
     asserted: true
     reference:
       kind: code
@@ -71,7 +71,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.05
-      source: tests/validation/blade/test_blade_iea15mw_validation.py:417
+      source: tests/validation/blade/test_blade_iea15mw_validation.py:462
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -91,7 +91,7 @@ rows:
   - tests/validation/blade/test_blade_iea15mw_validation.py::test_blade_modal_frequencies_match_ccx[3]
   validates: CCX mode ``index + 1`` agrees with its AeroElast partner within ``MODAL_TOL``.
   comparisons:
-  - label: rtol at line 417
+  - label: rtol at line 462
     asserted: true
     reference:
       kind: code
@@ -99,7 +99,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.05
-      source: tests/validation/blade/test_blade_iea15mw_validation.py:417
+      source: tests/validation/blade/test_blade_iea15mw_validation.py:462
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -119,7 +119,7 @@ rows:
   - tests/validation/blade/test_blade_iea15mw_validation.py::test_blade_modal_frequencies_match_ccx[4]
   validates: CCX mode ``index + 1`` agrees with its AeroElast partner within ``MODAL_TOL``.
   comparisons:
-  - label: rtol at line 417
+  - label: rtol at line 462
     asserted: true
     reference:
       kind: code
@@ -127,7 +127,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.05
-      source: tests/validation/blade/test_blade_iea15mw_validation.py:417
+      source: tests/validation/blade/test_blade_iea15mw_validation.py:462
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -147,7 +147,7 @@ rows:
   - tests/validation/blade/test_blade_iea15mw_validation.py::test_blade_modal_frequencies_match_beamdyn_p20[3]
   validates: Parked modes 2E, 3F, 1T, 3E and 4F match OpenFAST BeamDyn p20 within ``BEAMDYN_MODE_TOL``.
   comparisons:
-  - label: rtol at line 578
+  - label: rtol at line 637
     asserted: true
     reference:
       kind: code
@@ -155,7 +155,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.05
-      source: tests/validation/blade/test_blade_iea15mw_validation.py:578
+      source: tests/validation/blade/test_blade_iea15mw_validation.py:637
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -175,7 +175,7 @@ rows:
   - tests/validation/blade/test_blade_iea15mw_validation.py::test_blade_modal_frequencies_match_beamdyn_p20[4]
   validates: Parked modes 2E, 3F, 1T, 3E and 4F match OpenFAST BeamDyn p20 within ``BEAMDYN_MODE_TOL``.
   comparisons:
-  - label: rtol at line 578
+  - label: rtol at line 637
     asserted: true
     reference:
       kind: code
@@ -183,7 +183,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.05
-      source: tests/validation/blade/test_blade_iea15mw_validation.py:578
+      source: tests/validation/blade/test_blade_iea15mw_validation.py:637
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -203,7 +203,7 @@ rows:
   - tests/validation/blade/test_blade_iea15mw_validation.py::test_blade_modal_frequencies_match_beamdyn_p20[5]
   validates: Parked modes 2E, 3F, 1T, 3E and 4F match OpenFAST BeamDyn p20 within ``BEAMDYN_MODE_TOL``.
   comparisons:
-  - label: rtol at line 578
+  - label: rtol at line 637
     asserted: true
     reference:
       kind: code
@@ -211,7 +211,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.05
-      source: tests/validation/blade/test_blade_iea15mw_validation.py:578
+      source: tests/validation/blade/test_blade_iea15mw_validation.py:637
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -231,7 +231,7 @@ rows:
   - tests/validation/blade/test_blade_iea15mw_validation.py::test_blade_modal_frequencies_match_beamdyn_p20[6]
   validates: Parked modes 2E, 3F, 1T, 3E and 4F match OpenFAST BeamDyn p20 within ``BEAMDYN_MODE_TOL``.
   comparisons:
-  - label: rtol at line 578
+  - label: rtol at line 637
     asserted: true
     reference:
       kind: code
@@ -239,7 +239,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.05
-      source: tests/validation/blade/test_blade_iea15mw_validation.py:578
+      source: tests/validation/blade/test_blade_iea15mw_validation.py:637
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -259,7 +259,7 @@ rows:
   - tests/validation/blade/test_blade_iea15mw_validation.py::test_blade_modal_frequencies_match_beamdyn_p20[7]
   validates: Parked modes 2E, 3F, 1T, 3E and 4F match OpenFAST BeamDyn p20 within ``BEAMDYN_MODE_TOL``.
   comparisons:
-  - label: rtol at line 578
+  - label: rtol at line 637
     asserted: true
     reference:
       kind: code
@@ -267,7 +267,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.05
-      source: tests/validation/blade/test_blade_iea15mw_validation.py:578
+      source: tests/validation/blade/test_blade_iea15mw_validation.py:637
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:

@@ -25,6 +25,8 @@
 #   at 2026-12-27T14:46:08-03:00, revision cdf9f7fe: 3838 test(s) re-measured
 # Partially re-derived by: scripts/check.sh full --only tests/software/test_fsi_output_switch.py --record
 #   at 2026-12-27T20:30:31-03:00, revision bbc3d2b1: 14 test(s) re-measured
+# Partially re-derived by: scripts/check.sh full --only tools/tests/test_validation_matrix.py --record
+#   at 2026-12-27T20:50:57-03:00, revision d83a60d4: 194 test(s) re-measured
 tests/software/mesh/test_blade_mesh_gmsh_adapter.py::test_runner_gmsh_blade_dispatch_is_unchanged
 tests/test_bd_static_reference.py::test_build_preserves_geometry_and_matrices
 tests/validation/blade/test_blade_iea15mw_validation.py::test_blade_modal_frequencies_match_beamdyn_p20[5]
@@ -49,5 +51,3 @@ tests/validation/rotor/test_bem_fsi_deformed_geometry.py::test_elastic_twist_mat
 tests/validation/bem/test_force_projection_load_frame.py::test_normal_load_rides_the_rotor_plane_normal
 tests/validation/bem/test_force_projection_load_frame.py::test_tangential_load_rides_the_rotor_plane_tangential
 tests/validation/bem/test_force_projection_load_frame.py::test_load_direction_does_not_follow_the_section_twist
-tools/tests/test_validation_matrix.py::test_every_group_re_derives_to_the_rows_on_disk
-tools/tests/test_validation_matrix.py::test_the_real_store_status_reports_no_pending_migration

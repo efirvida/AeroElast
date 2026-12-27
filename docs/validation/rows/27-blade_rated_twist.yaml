@@ -7,7 +7,7 @@ rows:
   - tests/validation/blade/test_blade_rated_twist.py::test_rated_bem_matches_the_literature_rigid_case
   validates: Our BEM's rigid rotor at rated vs Zhou's rigid means (verified from Table 6).
   comparisons:
-  - label: rtol at line 106
+  - label: rtol at line 116
     asserted: true
     reference:
       kind: paper
@@ -16,7 +16,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.03
-      source: tests/validation/blade/test_blade_rated_twist.py:106
+      source: tests/validation/blade/test_blade_rated_twist.py:116
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -27,7 +27,7 @@ rows:
       margin_pct: 0.195
       text: 'rated BEM thrust vs Zhou et al. 2025, Energy 336:138488, Table 6, rigid case thrust: 0.1950% (bound: 3.0000%)'
       digest: 9a6d1a6a3cc1df44
-  - label: rtol at line 113
+  - label: rtol at line 123
     asserted: true
     reference:
       kind: paper
@@ -36,7 +36,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.03
-      source: tests/validation/blade/test_blade_rated_twist.py:113
+      source: tests/validation/blade/test_blade_rated_twist.py:123
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -56,7 +56,7 @@ rows:
   - tests/validation/blade/test_blade_rated_twist.py::test_rated_aero_loads_reproduce_the_bem_resultants
   validates: The applied load vectors must carry the BEM's own integrated resultants.
   comparisons:
-  - label: rtol at line 1020
+  - label: rtol at line 1023
     asserted: true
     reference:
       kind: self
@@ -64,7 +64,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.005
-      source: tests/validation/blade/test_blade_rated_twist.py:1020
+      source: tests/validation/blade/test_blade_rated_twist.py:1023
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -75,7 +75,7 @@ rows:
       margin_pct: 0.1179
       text: 'at_ac normal resultant vs our own BEM integral for the same load path: 0.1179% (bound: 0.5000%)'
       digest: bce4a5d2c7b87dc2
-  - label: rtol at line 1027
+  - label: rtol at line 1030
     asserted: true
     reference:
       kind: self
@@ -83,7 +83,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.005
-      source: tests/validation/blade/test_blade_rated_twist.py:1027
+      source: tests/validation/blade/test_blade_rated_twist.py:1030
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -94,7 +94,7 @@ rows:
       margin_pct: 0.1234
       text: 'at_ac tangential resultant vs our own BEM integral for the same load path: 0.1234% (bound: 0.5000%)'
       digest: c4c4d2f9953dce6e
-  - label: rtol at line 1034
+  - label: rtol at line 1037
     asserted: true
     reference:
       kind: self
@@ -102,7 +102,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.005
-      source: tests/validation/blade/test_blade_rated_twist.py:1034
+      source: tests/validation/blade/test_blade_rated_twist.py:1037
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -113,7 +113,7 @@ rows:
       margin_pct: 0.011
       text: 'uniform normal resultant, same resultant a different distribution vs our own BEM integral for the same load path: 0.0110% (bound: 0.5000%)'
       digest: 98d2617829ab1388
-  - label: rtol at line 1041
+  - label: rtol at line 1044
     asserted: true
     reference:
       kind: self
@@ -121,7 +121,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.005
-      source: tests/validation/blade/test_blade_rated_twist.py:1041
+      source: tests/validation/blade/test_blade_rated_twist.py:1044
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -141,7 +141,7 @@ rows:
   - tests/validation/blade/test_blade_rated_twist.py::test_rated_twist_under_production_loads
   validates: The rated structural response measured under the **production** load path.
   comparisons:
-  - label: rtol at line 1287
+  - label: rtol at line 1298
     asserted: true
     reference:
       kind: self
@@ -149,7 +149,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.02
-      source: tests/validation/blade/test_blade_rated_twist.py:1287
+      source: tests/validation/blade/test_blade_rated_twist.py:1298
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -160,5 +160,20 @@ rows:
       margin_pct: 1.9099
       text: 'applied-load invariant, the P5 guard bound vs the BEM thrust the structure is solved against: 1.9099% (bound: 2.0000%)'
       digest: 298120185ed275e6
+  - label: rtol at line 1327
+    asserted: true
+    reference:
+      kind: paper
+      label: Zhou et al. 2025, Energy 336:138488, Table 6, tip torsion -3.60 deg
+      citation: zhou2025
+    tolerance:
+      kind: rtol
+      value: 0.05
+      source: tests/validation/blade/test_blade_rated_twist.py:1327
+      justified: true
+      justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+    measured:
+      status: not_measured
+      margin_pct: null
   flags: []
   notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'

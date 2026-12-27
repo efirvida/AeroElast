@@ -24,6 +24,8 @@
 #   at 2026-12-27T14:46:09-03:00, revision cdf9f7fe: 3838 test(s) re-measured
 # Partially re-derived by: scripts/check.sh full --only tests/software/test_fsi_output_switch.py --record
 #   at 2026-12-27T20:30:31-03:00, revision bbc3d2b1: 14 test(s) re-measured
+# Partially re-derived by: scripts/check.sh full --only tools/tests/test_validation_matrix.py --record
+#   at 2026-12-27T20:50:57-03:00, revision d83a60d4: 194 test(s) re-measured
 tests/test_dlc_fsi_bem_dual_solver.py::test_build_fsi_cases_from_reference_configs
 tests/test_dlc_fsi_bem_dual_solver.py::test_ch6_reference_artifacts_exist
 tests/test_dlc_fsi_bem_dual_solver.py::test_reference_simulation_configs_exist_and_match_requested_sources

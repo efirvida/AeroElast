@@ -35,7 +35,7 @@ rows:
   - tests/validation/rotor/test_rotor_rust_parity.py::TestRotorAutoInertia::test_compute_rotor_radius_matches_max_perpendicular_distance
   validates: compute_rotor_radius_matches_max_perpendicular_distance
   comparisons:
-  - label: rtol at line 641
+  - label: rtol at line 640
     asserted: true
     reference:
       kind: analytical
@@ -43,7 +43,7 @@ rows:
     tolerance:
       kind: rtol
       value: 1.0e-12
-      source: tests/validation/rotor/test_rotor_rust_parity.py:641
+      source: tests/validation/rotor/test_rotor_rust_parity.py:640
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -63,7 +63,7 @@ rows:
   - tests/validation/rotor/test_rotor_rust_parity.py::TestRotorAutoInertia::test_compute_rotor_radius_uses_deformed_coordinates
   validates: compute_rotor_radius_uses_deformed_coordinates
   comparisons:
-  - label: rtol at line 661
+  - label: rtol at line 660
     asserted: true
     reference:
       kind: analytical
@@ -71,7 +71,7 @@ rows:
     tolerance:
       kind: rtol
       value: 1.0e-12
-      source: tests/validation/rotor/test_rotor_rust_parity.py:661
+      source: tests/validation/rotor/test_rotor_rust_parity.py:660
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -91,7 +91,7 @@ rows:
   - tests/validation/rotor/test_rotor_rust_parity.py::TestRotorAutoInertia::test_compute_axis_torque_uses_deformed_positions
   validates: compute_axis_torque_uses_deformed_positions
   comparisons:
-  - label: rtol at line 684
+  - label: rtol at line 683
     asserted: true
     reference:
       kind: analytical
@@ -99,7 +99,7 @@ rows:
     tolerance:
       kind: rtol
       value: 1.0e-12
-      source: tests/validation/rotor/test_rotor_rust_parity.py:684
+      source: tests/validation/rotor/test_rotor_rust_parity.py:683
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -110,7 +110,7 @@ rows:
       margin_pct: 0.0
       text: 'axis torque vector, worst component vs the axis torque the applied load gives, F = -10 N at the axis: 0.0000% (bound: 0.0000%)'
       digest: 8911219cf0551533
-  - label: rtol at line 691
+  - label: rtol at line 690
     asserted: true
     reference:
       kind: analytical
@@ -118,7 +118,7 @@ rows:
     tolerance:
       kind: rtol
       value: 1.0e-12
-      source: tests/validation/rotor/test_rotor_rust_parity.py:691
+      source: tests/validation/rotor/test_rotor_rust_parity.py:690
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:

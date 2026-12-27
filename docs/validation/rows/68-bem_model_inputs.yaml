@@ -7,7 +7,7 @@ rows:
   - tests/validation/bem/test_bem_prebend_polar_interp.py::test_polar_evaluation_equals_table_at_every_node
   validates: polar_evaluation_equals_table_at_every_node
   comparisons:
-  - label: atol at line 92
+  - label: atol at line 95
     asserted: true
     reference:
       kind: self
@@ -15,13 +15,13 @@ rows:
     tolerance:
       kind: atol
       value: 1.0e-12
-      source: tests/validation/bem/test_bem_prebend_polar_interp.py:92
+      source: tests/validation/bem/test_bem_prebend_polar_interp.py:95
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
       status: not_measured
       margin_pct: null
-  - label: atol at line 93
+  - label: atol at line 96
     asserted: true
     reference:
       kind: self
@@ -29,13 +29,13 @@ rows:
     tolerance:
       kind: atol
       value: 1.0e-12
-      source: tests/validation/bem/test_bem_prebend_polar_interp.py:93
+      source: tests/validation/bem/test_bem_prebend_polar_interp.py:96
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
       status: not_measured
       margin_pct: null
-  - label: atol at line 94
+  - label: atol at line 97
     asserted: true
     reference:
       kind: self
@@ -43,7 +43,7 @@ rows:
     tolerance:
       kind: atol
       value: 1.0e-12
-      source: tests/validation/bem/test_bem_prebend_polar_interp.py:94
+      source: tests/validation/bem/test_bem_prebend_polar_interp.py:97
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -58,7 +58,7 @@ rows:
   - tests/validation/bem/test_bem_prebend_polar_interp.py::test_solution_cl_is_the_table_value_at_the_solved_alpha
   validates: 'End to end: the Cl the BEM reports is the tabulated Cl at its own alpha.'
   comparisons:
-  - label: atol at line 111
+  - label: atol at line 114
     asserted: true
     reference:
       kind: self
@@ -66,7 +66,7 @@ rows:
     tolerance:
       kind: atol
       value: 1.0e-06
-      source: tests/validation/bem/test_bem_prebend_polar_interp.py:111
+      source: tests/validation/bem/test_bem_prebend_polar_interp.py:114
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:

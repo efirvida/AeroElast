@@ -1,0 +1,50 @@
+blade_rated_twist.test_rated_twist_under_production_loads.single: comparison at tests/validation/blade/test_blade_rated_twist.py:1327 is new or changed, not carried
+new row: ladder_rotating_operator.test_a_stepper_period_elongation_is_newm.0_0_y
+new row: ladder_rotating_operator.test_a_stepper_period_elongation_is_newm.0_0_x
+new row: ladder_rotating_operator.test_a_stepper_period_elongation_is_newm.0_4_y
+new row: ladder_rotating_operator.test_a_stepper_period_elongation_is_newm.0_4_x
+new row: ladder_rotating_operator.test_a_stepper_period_elongation_is_newm.0_8_y
+new row: ladder_rotating_operator.test_a_stepper_period_elongation_is_newm.0_8_x
+new row: ladder_rotating_operator.test_a_stepper_period_elongation_is_newm.1_2_y
+new row: ladder_rotating_operator.test_a_stepper_period_elongation_is_newm.1_2_x
+new row: ladder_rotating_operator.test_a_flap_is_blind_to_spin_softening.single
+new row: ladder_rotating_operator.test_b_southwell_and_frequency_mesh_tren.y
+new row: ladder_rotating_operator.test_b_southwell_and_frequency_mesh_tren.x
+new row: ladder_rotating_operator.test_c_frame_and_sum_rule_at_the_finest.single
+new row: ladder_torsional_divergence.test_code_matches_the_symbolic_solution.single
+new row: ladder_torsional_divergence.test_strip_and_total_force_and_moment_eq.no_twist_ac_ahead_min_norm
+new row: ladder_torsional_divergence.test_strip_and_total_force_and_moment_eq.no_twist_ac_ahead_wall_flow
+new row: ladder_torsional_divergence.test_strip_and_total_force_and_moment_eq.no_twist_ac_behind_min_norm
+new row: ladder_torsional_divergence.test_strip_and_total_force_and_moment_eq.no_twist_ac_behind_wall_flow
+new row: ladder_torsional_divergence.test_strip_and_total_force_and_moment_eq.twisted_ac_ahead_min_norm
+new row: ladder_torsional_divergence.test_strip_and_total_force_and_moment_eq.twisted_ac_ahead_wall_flow
+new row: ladder_torsional_divergence.test_strip_and_total_force_and_moment_eq.twisted_ac_behind_min_norm
+new row: ladder_torsional_divergence.test_strip_and_total_force_and_moment_eq.twisted_ac_behind_wall_flow
+new row: ladder_torsional_divergence.test_gj_is_bredt_and_converged_and_the_e.single
+new row: ladder_torsional_divergence.test_law_values_by_hand_including_the_en.single
+new row: ladder_torsional_divergence.test_production_read_and_law_have_the_si.single
+11-openfast_parity.yaml: the rows on disk were not what the code says, and are refreshed now
+20-blade_anchor_beam.yaml: the rows on disk were not what the code says, and are refreshed now
+23-blade_iea15mw.yaml: the rows on disk were not what the code says, and are refreshed now
+24-composite_beam_parity.yaml: the rows on disk were not what the code says, and are refreshed now
+27-blade_rated_twist.yaml: the rows on disk were not what the code says, and are refreshed now
+28-material_suite.yaml: the rows on disk were not what the code says, and are refreshed now
+30-rotor_rust_parity.yaml: the rows on disk were not what the code says, and are refreshed now
+31-tube_moment_realization.yaml: the rows on disk were not what the code says, and are refreshed now
+32-blade_v02_natural_frequencies.yaml: the rows on disk were not what the code says, and are refreshed now
+34-blade_s7_torsion.yaml: the rows on disk were not what the code says, and are refreshed now
+38-blade_sectional_distribution.yaml: no source file to derive from, left alone
+39-blade_static_prescribed.yaml: no source file to derive from, left alone
+40-blade_rotating_modes.yaml: no source file to derive from, left alone
+41-blade_total_mass.yaml: no source file to derive from, left alone
+42-blade_structural_properties.yaml: no source file to derive from, left alone
+43-newmark_analytic_frequency.yaml: no source file to derive from, left alone
+44-frame_objectivity.yaml: no source file to derive from, left alone
+57-prestress_centrifugal_analytic.yaml: the rows on disk were not what the code says, and are refreshed now
+59-rotor_v01_performance.yaml: no source file to derive from, left alone
+68-bem_model_inputs.yaml: the rows on disk were not what the code says, and are refreshed now
+72-blade_mesh_fidelity.yaml: no source file to derive from, left alone
+75-ladder_rotating_operator.yaml: the rows on disk were not what the code says, and are refreshed now
+76-ladder_torsional_divergence.yaml: the rows on disk were not what the code says, and are refreshed now
+14 of 66 row file(s) were stale. Read the change, and commit it if it is right.
+rc 1

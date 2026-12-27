@@ -2522,8 +2522,89 @@ def param_value_by_name(
     return None
 
 
+def magnitude_condition(test: ast.expr, magnitudes: dict[str, float]) -> bool | None:
+    """`abs(name) <op> number`, decided from the magnitudes the node id states; None otherwise.
+
+    Only the magnitude is read because a node id does not keep the sign: pytest joins parameters
+    with `-`, so `param_tokens` returns 3.6338 for a parameter of -3.6338.
+    """
+    if not (isinstance(test, ast.Compare) and len(test.ops) == 1):
+        return None
+    left, right = test.left, test.comparators[0]
+    if not (
+        isinstance(left, ast.Call)
+        and isinstance(left.func, ast.Name)
+        and left.func.id == "abs"
+        and len(left.args) == 1
+        and isinstance(left.args[0], ast.Name)
+        and left.args[0].id in magnitudes
+        and isinstance(right, ast.Constant)
+        and isinstance(right.value, int | float)
+    ):
+        return None
+    value, bound = magnitudes[left.args[0].id], float(right.value)
+    if isinstance(test.ops[0], ast.GtE):
+        return value >= bound
+    if isinstance(test.ops[0], ast.Gt):
+        return value > bound
+    if isinstance(test.ops[0], ast.LtE):
+        return value <= bound
+    if isinstance(test.ops[0], ast.Lt):
+        return value < bound
+    return None
+
+
+def nested_helper_calls(
+    func: ast.FunctionDef,
+    helper: ast.FunctionDef,
+    call: ast.Call,
+    consts: dict[str, Any],
+    params: str | None,
+) -> tuple[list[ast.stmt], dict[str, str]] | None:
+    """The statements one call of a local helper runs, and the text arguments that name the call.
+
+    None when the code does not say: an argument list that is not plain positional, or a branch whose
+    condition is not a magnitude of a parametrise parameter. The helper is then read once, where it is defined.
+    """
+    names = [arg.arg for arg in helper.args.args]
+    if call.keywords or len(call.args) != len(names):
+        return None
+    if not all(isinstance(stmt, ast.If | ast.Expr | ast.Assign) for stmt in helper.body):
+        return None
+    magnitudes: dict[str, float] = {}
+    texts: dict[str, str] = {}
+    argnames = parametrized_argnames(func)
+    for name, value in zip(names, call.args, strict=True):
+        if isinstance(value, ast.Constant) and isinstance(value.value, str):
+            texts[name] = value.value
+        elif isinstance(value, ast.Name) and value.id in argnames:
+            stated = param_value_by_name(func, consts, value.id, params)
+            if isinstance(stated, float):
+                magnitudes[name] = abs(stated)
+    if not texts:
+        return None  # nothing would tell one call's comparisons from the next one's
+
+    def straight(stmts: list[ast.stmt]) -> list[ast.stmt] | None:
+        run: list[ast.stmt] = []
+        for stmt in stmts:
+            if not isinstance(stmt, ast.If):
+                run.append(stmt)
+                continue
+            taken = magnitude_condition(stmt.test, magnitudes)
+            if taken is None:
+                return None
+            branch = straight(stmt.body if taken else stmt.orelse)
+            if branch is None:
+                return None
+            run.extend(branch)
+        return run
+
+    body = straight(helper.body)
+    return None if body is None else (body, texts)
+
+
 def execution_contexts(
-    func: ast.FunctionDef, consts: dict[str, Any]
+    func: ast.FunctionDef, consts: dict[str, Any], params: str | None = None
 ) -> list[tuple[ast.Call, dict[str, str] | None, bool]]:
     """Every execution of a call in a test body, in the order the run reaches it.
 
@@ -2536,7 +2617,22 @@ def execution_contexts(
     A `for` over anything else, a `while`, and an `if` whose test the code computes have no
     knowable multiplicity: their sites are emitted once and flagged, and `regression` still
     reports `unmapped` for them rather than guessing a pairing.
+
+    A call of a helper defined inside the test runs the helper's comparisons there, on the branch the
+    node's own parameters select (`nested_helper_calls`); a helper it cannot follow is read once.
     """
+    helpers = {stmt.name: stmt for stmt in func.body if isinstance(stmt, ast.FunctionDef)}
+    calls_of: dict[str, list[ast.Call]] = {name: [] for name in helpers}
+    for sub in ast.walk(func):
+        if isinstance(sub, ast.Call) and isinstance(sub.func, ast.Name) and sub.func.id in helpers:
+            calls_of[sub.func.id].append(sub)
+    followed: dict[int, tuple[list[ast.stmt], dict[str, str]]] = {}
+    for name, calls in calls_of.items():
+        read = [nested_helper_calls(func, helpers[name], call, consts, params) for call in calls]
+        # All of a helper's calls or none: a mix would count one comparison twice.
+        if calls and all(item is not None for item in read):
+            followed.update({id(call): item for call, item in zip(calls, read, strict=True) if item})
+    unread = {name for name, calls in calls_of.items() if not calls or id(calls[0]) not in followed}
     emitted: list[tuple[ast.Call, dict[str, str] | None, bool]] = []
     # The same filter `tolerance_sites` reads sites through: `tol=`/`atol=` also appears on
     # geometric helpers (`np.isclose(..., atol=1e-12)`, `_find_node_by_xyz(..., tol=1e-4)`), and
@@ -2637,8 +2733,13 @@ def execution_contexts(
             if isinstance(stmt, (ast.With, ast.AsyncWith)):
                 walk(stmt.body, env, dynamic)
                 continue
+            if isinstance(stmt, ast.FunctionDef) and stmt.name in helpers and stmt.name not in unread:
+                continue  # its comparisons are emitted where it is called
             # A leaf statement runs here, so its calls do too, in the order the tree lists them.
             for node in ast.walk(stmt):
+                if id(node) in followed:
+                    body, texts = followed[id(node)]
+                    walk(body, {**env, **texts}, dynamic)
                 if isinstance(node, ast.Call) and id(node) in asserted:
                     emitted.append((node, env or None, dynamic))
 
@@ -2668,12 +2769,24 @@ def tolerance_sites(
     sites: list[ToleranceSite] = []
     ignored: list[str] = []
     executions: list[tuple[ast.Call, dict[str, str] | None, bool]] = [
-        *execution_contexts(func, consts)
+        *execution_contexts(func, consts, params)
     ]
     seen = {id(call) for call, _, _ in executions}
     # A call the walk never reached -- inside a nested definition, say -- is still a site, and the
     # honest answer for a multiplicity the walk cannot see is the old one: emit it once.
-    executions.extend((call, None, True) for call in assertion_calls(func) if id(call) not in seen)
+    # A site in a helper defined by the test is unseen only when its calls were followed and none took
+    # its branch (`execution_contexts` reads an unfollowed helper in place): it does not run.
+    untaken = {
+        id(call)
+        for stmt in func.body
+        if isinstance(stmt, ast.FunctionDef)
+        for call in assertion_calls(stmt)
+    }
+    executions.extend(
+        (call, None, True)
+        for call in assertion_calls(func)
+        if id(call) not in seen and id(call) not in untaken
+    )
     # The test first, then the declared helpers it reaches, in that order: appending after the
     # test's own sites keeps every existing row byte-identical when a group declares no helper.
     # A helper runs wherever its caller runs, which is not a property of the helper, so its sites

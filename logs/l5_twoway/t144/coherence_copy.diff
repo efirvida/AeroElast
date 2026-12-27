@@ -1,0 +1,1605 @@
+diff -ru docs/validation/groups.yaml /scratch/leahk/eduardo.donestevez/tmp/t144_store/groups.yaml
+--- docs/validation/groups.yaml	2026-12-27 20:34:37.000000000 -0300
++++ /scratch/leahk/eduardo.donestevez/tmp/t144_store/groups.yaml	2026-12-27 20:33:59.000000000 -0300
+@@ -2090,8 +2090,7 @@
+       Added 2026-12-27 (T144, odd/tasks/l5-two-way.md). Closed isotropic box cantilever; the stepper is compared with the
+       exact Newmark recursion and modal sum of the same discrete model (independent of mesh convergence) and
+       the discrete frequency with Timoshenko beam theory on the finest mesh of its study. Bounds are those of the
+-      ladder's pre-set (odd/tasks/fsi-analytic-ladder.md), not chosen here. LEFT OUT: the three comparisons of
+-      test_step_load_peak_and_mean, whose bounds are computed from the modal content and cannot be read from the code.
++      ladder's pre-set (odd/tasks/fsi-analytic-ladder.md), not chosen here.
+ 
+   - id: '75'
+     title: >-
+@@ -2121,7 +2120,4 @@
+       Added 2026-12-27 (T144, odd/tasks/l5-two-way.md). Reference: the closed form of torsional divergence (Hodges and
+       Pierce, static aeroelasticity), re-derived symbolically in the test. The flow is the production one without
+       preCICE; only the aerodynamic law is replaced by a linear strip law, so it validates the load and twist
+-      transfer and the feedback, not the BEM. LEFT OUT: the twist profile and amplification comparisons of
+-      test_case3_static_flow.py (one-way, two-way at 0.2 - 0.8 of divergence, sign check): their bounds come from
+-      ladder_case3 helpers, which the extractor does not read. They are asserted by the tests and are the main result of
+-      the case, so this group understates it.
++      transfer and the feedback, not the BEM.
+diff -ru docs/validation/levels.yaml /scratch/leahk/eduardo.donestevez/tmp/t144_store/levels.yaml
+--- docs/validation/levels.yaml	2026-12-27 20:34:50.000000000 -0300
++++ /scratch/leahk/eduardo.donestevez/tmp/t144_store/levels.yaml	2026-12-27 20:33:59.000000000 -0300
+@@ -193,14 +193,11 @@
+       - evidence: tests/test_iea15mw_s6_oneway_dynamic.py
+         reason: S-6 one-way dynamic; its NaN is open.
+       - evidence: 'planned: coupled rated run against OpenFAST coupled at the same operating point'
+-        reason: >-
+-          Done 2026-12-26/27 (T128, closed by the user L317), outside the store: docs/validation_l5_two_way.md. It
+-          stays listed because no store row carries it; its D3 and F1 are accepted with a declared compensation.
++        reason: No post-fix coupled comparison against OpenFAST exists.
+       - evidence: 'planned: coupled run against a published IEA 15 MW FSI result'
+         reason: >-
+           Zhou 2025 was declared non-transferable (#14); a second, independent arbiter is
+-          needed next to OpenFAST coupled. The Zhou rows were read on 2026-12-26 (T131, docs/validation_l5_two_way.md),
+-          outside the store, with gaps Z5, Z6 and Z8 of unattributed cause.
++          needed next to OpenFAST coupled.
+ 
+   - id: L6
+     title: Coupling through preCICE with an external fluid solver (OpenFOAM)
+diff -ru docs/validation/residual-patterns.json /scratch/leahk/eduardo.donestevez/tmp/t144_store/residual-patterns.json
+--- docs/validation/residual-patterns.json	2026-12-27 20:34:37.000000000 -0300
++++ /scratch/leahk/eduardo.donestevez/tmp/t144_store/residual-patterns.json	2026-12-27 20:33:59.000000000 -0300
+@@ -63,146 +63,146 @@
+       "unasserted": "(?!)"
+     },
+     "30": {
+-   "asserted": "^(?P<what>.+) vs (?P<reference_name>.+): (?P<error>\\S+?)%? \\(bound: (?P<bound>\\S+?)%?\\)$",
+-   "unasserted": "(?!)"
+-  },
+-  "29": {
+-   "asserted": "^(?P<what>.+) vs (?P<reference_name>.+): (?P<error>\\S+?)%? \\(bound: (?P<bound>\\S+?)%?\\)$",
+-   "unasserted": "(?!)"
+-  },
+-  "28": {
+-   "asserted": "^(?P<what>.+) vs (?P<reference_name>.+): (?P<error>\\S+?)%? \\(bound: (?P<bound>\\S+?)%?\\)$",
+-   "unasserted": "(?!)"
+-  },
+-  "27": {
+-   "asserted": "^(?P<what>.+) vs (?P<reference_name>.+?): (?P<error>\\S+)% \\(bound: (?P<bound>\\S+)%\\)$",
+-   "unasserted": "(?!)"
+-  },
+-  "26": {
+-   "asserted": "^(?P<what>.+) vs (?P<reference_name>.+): (?P<error>\\S+?)%? \\(bound: (?P<bound>\\S+?)%?\\)$",
+-   "unasserted": "(?!)"
+-  },
+-  "25": {
+-   "asserted": "^(?P<what>.+) vs (?P<reference_name>.+): (?P<error>\\S+?)%? \\(bound: (?P<bound>\\S+?)%?\\)$",
+-   "unasserted": "(?!)"
+-  },
+-  "24": {
+-   "asserted": "^(?P<what>.+) vs (?P<reference_name>.+): (?P<error>\\S+?)%? \\(bound: (?P<bound>\\S+?)%?\\)$",
+-   "unasserted": "(?!)"
+-  },
+-  "23": {
+-   "asserted": "^(?P<what>.+) vs (?P<reference_name>.+): (?P<error>\\S+?)%? \\(bound: (?P<bound>\\S+?)%?\\)$",
+-   "unasserted": "(?!)"
+-  },
+-  "22": {
+-   "asserted": "^(?P<what>.+?) vs (?P<reference_name>.+?): (?:\\S+ vs \\S+ \\(error: )?(?P<error>[^%\\s]+)%(?:\\)|,)? ?\\(?bound: (?P<bound>[^%\\s]+)%\\)?$",
+-   "unasserted": "(?!)"
+-  },
+-  "19": {
+-   "asserted": "^(?P<what>.+) vs (?P<reference_name>.+): (?P<error>\\S+?)%? \\(bound: (?P<bound>\\S+?)%?\\)$",
+-   "unasserted": "(?!)"
+-  },
+-  "18": {
+-   "asserted": "^(?P<what>.+) vs (?P<reference_name>.+): (?P<error>\\S+?)%? \\(bound: (?P<bound>\\S+?)%?\\)$",
+-   "unasserted": "(?!)"
+-  },
+-  "17": {
+-   "asserted": "^(?P<what>.+) vs (?P<reference_name>.+): (?P<error>\\S+?)%? \\(bound: (?P<bound>\\S+?)%?\\)$",
+-   "unasserted": "(?!)"
+-  },
+-  "16": {
+-   "asserted": "^(?P<what>.+) vs (?P<reference_name>.+): (?P<error>\\S+?)%? \\(bound: (?P<bound>\\S+?)%?\\)$",
+-   "unasserted": "(?!)"
+-  },
+-  "15": {
+-   "asserted": "^(?P<what>.+) vs (?P<reference_name>.+): (?P<error>\\S+?)%? \\(bound: (?P<bound>\\S+?)%?\\)$",
+-   "unasserted": "(?!)"
+-  },
+-  "12": {
+-   "asserted": "^(?P<what>.+) vs (?P<reference_name>.+): (?P<error>\\S+?)%? \\(bound: (?P<bound>\\S+?)%?\\)$",
+-   "unasserted": "(?!)"
+-  },
+-  "9": {
+-   "asserted": "^(?P<what>.+) vs (?P<reference_name>.+): (?P<value>\\S+) vs (?P<reference>\\S+) \\(error: (?P<error>\\S+)%, bound: (?P<bound>\\S+)%\\)$",
+-   "unasserted": "CCX 2\\.23\\s+\\S+:\\s+uy = \\S+ m\\s+\\(analytical \\S+ m, err (?P<error>\\S+)%\\)"
+-  },
+-  "8": {
+-   "asserted": "^(?P<what>.+) vs (?P<reference_name>.+): (?P<value>\\S+) vs (?P<reference>\\S+) \\(error: (?P<error>\\S+)%, bound: (?P<bound>\\S+)%\\)$",
+-   "unasserted": "(?!)"
+-  },
+-  "43": {
++      "asserted": "^(?P<what>.+) vs (?P<reference_name>.+): (?P<error>\\S+?)%? \\(bound: (?P<bound>\\S+?)%?\\)$",
++      "unasserted": "(?!)"
++    },
++    "29": {
++      "asserted": "^(?P<what>.+) vs (?P<reference_name>.+): (?P<error>\\S+?)%? \\(bound: (?P<bound>\\S+?)%?\\)$",
++      "unasserted": "(?!)"
++    },
++    "28": {
++      "asserted": "^(?P<what>.+) vs (?P<reference_name>.+): (?P<error>\\S+?)%? \\(bound: (?P<bound>\\S+?)%?\\)$",
++      "unasserted": "(?!)"
++    },
++    "27": {
++      "asserted": "^(?P<what>.+) vs (?P<reference_name>.+?): (?P<error>\\S+)% \\(bound: (?P<bound>\\S+)%\\)$",
++      "unasserted": "(?!)"
++    },
++    "26": {
++      "asserted": "^(?P<what>.+) vs (?P<reference_name>.+): (?P<error>\\S+?)%? \\(bound: (?P<bound>\\S+?)%?\\)$",
++      "unasserted": "(?!)"
++    },
++    "25": {
++      "asserted": "^(?P<what>.+) vs (?P<reference_name>.+): (?P<error>\\S+?)%? \\(bound: (?P<bound>\\S+?)%?\\)$",
++      "unasserted": "(?!)"
++    },
++    "24": {
++      "asserted": "^(?P<what>.+) vs (?P<reference_name>.+): (?P<error>\\S+?)%? \\(bound: (?P<bound>\\S+?)%?\\)$",
++      "unasserted": "(?!)"
++    },
++    "23": {
++      "asserted": "^(?P<what>.+) vs (?P<reference_name>.+): (?P<error>\\S+?)%? \\(bound: (?P<bound>\\S+?)%?\\)$",
++      "unasserted": "(?!)"
++    },
++    "22": {
++      "asserted": "^(?P<what>.+?) vs (?P<reference_name>.+?): (?:\\S+ vs \\S+ \\(error: )?(?P<error>[^%\\s]+)%(?:\\)|,)? ?\\(?bound: (?P<bound>[^%\\s]+)%\\)?$",
++      "unasserted": "(?!)"
++    },
++    "19": {
++      "asserted": "^(?P<what>.+) vs (?P<reference_name>.+): (?P<error>\\S+?)%? \\(bound: (?P<bound>\\S+?)%?\\)$",
++      "unasserted": "(?!)"
++    },
++    "18": {
++      "asserted": "^(?P<what>.+) vs (?P<reference_name>.+): (?P<error>\\S+?)%? \\(bound: (?P<bound>\\S+?)%?\\)$",
++      "unasserted": "(?!)"
++    },
++    "17": {
++      "asserted": "^(?P<what>.+) vs (?P<reference_name>.+): (?P<error>\\S+?)%? \\(bound: (?P<bound>\\S+?)%?\\)$",
++      "unasserted": "(?!)"
++    },
++    "16": {
++      "asserted": "^(?P<what>.+) vs (?P<reference_name>.+): (?P<error>\\S+?)%? \\(bound: (?P<bound>\\S+?)%?\\)$",
++      "unasserted": "(?!)"
++    },
++    "15": {
++      "asserted": "^(?P<what>.+) vs (?P<reference_name>.+): (?P<error>\\S+?)%? \\(bound: (?P<bound>\\S+?)%?\\)$",
++      "unasserted": "(?!)"
++    },
++    "12": {
++      "asserted": "^(?P<what>.+) vs (?P<reference_name>.+): (?P<error>\\S+?)%? \\(bound: (?P<bound>\\S+?)%?\\)$",
++      "unasserted": "(?!)"
++    },
++    "9": {
++      "asserted": "^(?P<what>.+) vs (?P<reference_name>.+): (?P<value>\\S+) vs (?P<reference>\\S+) \\(error: (?P<error>\\S+)%, bound: (?P<bound>\\S+)%\\)$",
++      "unasserted": "CCX 2\\.23\\s+\\S+:\\s+uy = \\S+ m\\s+\\(analytical \\S+ m, err (?P<error>\\S+)%\\)"
++    },
++    "8": {
++      "asserted": "^(?P<what>.+) vs (?P<reference_name>.+): (?P<value>\\S+) vs (?P<reference>\\S+) \\(error: (?P<error>\\S+)%, bound: (?P<bound>\\S+)%\\)$",
++      "unasserted": "(?!)"
++    },
++    "43": {
+       "asserted": "^(?P<what>.+) vs (?P<reference_name>.+): (?P<value>\\S+) vs (?P<reference>\\S+) \\(error: (?P<error>\\S+)%, bound: (?P<bound>\\S+)%\\)$",
+       "unasserted": "(?!)"
+     },
+-  "7": {
++    "7": {
+       "asserted": "^(?P<what>.+) vs (?P<reference_name>.+): (?P<value>\\S+) vs (?P<reference>\\S+) \\(error: (?P<error>\\S+)%, bound: (?P<bound>\\S+)%\\)$",
+       "unasserted": "(?!)"
+     },
+-  "44": {
++    "44": {
+       "asserted": "^(?P<what>.+) vs (?P<reference_name>.+): (?P<error>\\S+?)%? \\(bound: (?P<bound>\\S+?)%?\\)$",
+       "unasserted": "(?!)"
+     },
+-  "45": {
++    "45": {
+       "asserted": "^(?P<what>.+) vs (?P<reference_name>.+): (?P<value>\\S+) vs (?P<reference>\\S+) \\(error: (?P<error>\\S+)%, bound: (?P<bound>\\S+)%\\)$",
+       "unasserted": "(?!)"
+     },
+-  "46": {
++    "46": {
+       "asserted": "^(?P<what>.+) vs (?P<reference_name>.+): (?P<value>\\S+) vs (?P<reference>\\S+) \\(error: (?P<error>\\S+)%, bound: (?P<bound>\\S+)%\\)$",
+       "unasserted": "(?!)"
+     },
+-  "47": {
++    "47": {
+       "asserted": "^(?P<what>.+) vs (?P<reference_name>.+): (?P<value>\\S+) vs (?P<reference>\\S+) \\(error: (?P<error>\\S+)%, bound: (?P<bound>\\S+)%\\)$",
+       "unasserted": "(?!)"
+     },
+-  "48": {
++    "48": {
+       "asserted": "^(?P<what>.+) vs (?P<reference_name>.+): (?P<value>\\S+) vs (?P<reference>\\S+) \\(error: (?P<error>\\S+)%, bound: (?P<bound>\\S+)%\\)$",
+       "unasserted": "(?!)"
+     },
+-  "49": {
++    "49": {
+       "asserted": "^(?P<what>.+) vs (?P<reference_name>.+): (?P<value>\\S+) vs (?P<reference>\\S+) \\(error: (?P<error>\\S+)%, bound: (?P<bound>\\S+)%\\)$",
+       "unasserted": "(?!)"
+     },
+-  "50": {
++    "50": {
+       "asserted": "^(?P<what>.+) vs (?P<reference_name>.+): (?P<value>\\S+) vs (?P<reference>\\S+) \\(error: (?P<error>\\S+)%, bound: (?P<bound>\\S+)%\\)$",
+       "unasserted": "(?!)"
+     },
+-  "51": {
++    "51": {
+       "asserted": "^(?P<what>.+) vs (?P<reference_name>.+): (?P<value>\\S+) vs (?P<reference>\\S+) \\(error: (?P<error>\\S+)%, bound: (?P<bound>\\S+)%\\)$",
+       "unasserted": "(?!)"
+     },
+-  "55": {
++    "55": {
+       "asserted": "^(?P<what>.+) vs (?P<reference_name>.+): (?P<value>\\S+) vs (?P<reference>\\S+) \\(error: (?P<error>\\S+)%, bound: (?P<bound>\\S+)%\\)$",
+       "unasserted": "(?!)"
+     },
+-  "52": {
++    "52": {
+       "asserted": "^(?P<what>.+) vs (?P<reference_name>.+): (?P<error>\\S+?)%? \\(bound: (?P<bound>\\S+?)%?\\)$",
+       "unasserted": "(?!)"
+     },
+-  "53": {
++    "53": {
+       "asserted": "^(?P<what>.+) vs (?P<reference_name>.+): (?P<value>\\S+) vs (?P<reference>\\S+) \\(error: (?P<error>\\S+)%, bound: (?P<bound>\\S+)%\\)$",
+       "unasserted": "(?!)"
+     },
+-  "56": {
++    "56": {
+       "asserted": "^(?P<what>.+) vs (?P<reference_name>.+): (?P<error>\\S+)% \\(bound: (?P<bound>\\S+)%\\)$",
+       "unasserted": "(?!)"
+     },
+-  "57": {
++    "57": {
+       "asserted": "^(?P<what>.+) vs (?P<reference_name>.+): (?P<error>\\S+)% \\(bound: (?P<bound>\\S+)%\\)$",
+       "unasserted": "(?!)"
+     },
+-  "58": {
++    "58": {
+       "asserted": "^(?P<what>.+) vs (?P<reference_name>.+): (?P<error>\\S+)% \\(bound: (?P<bound>\\S+)%\\)$",
+       "unasserted": "(?!)"
+     },
+-  "54": {
++    "54": {
+       "asserted": "^(?P<what>.+) vs (?P<reference_name>.+): (?P<error>\\S+?)%? \\(bound: (?P<bound>\\S+?)%?\\)$",
+       "unasserted": "(?!)"
+     },
+-  "59": {
++    "59": {
+       "asserted": "^(?P<what>.+) vs (?P<reference_name>.+): (?P<error>\\S+?)(?:%| deg)? \\(bound: (?P<bound>\\S+?)(?:%| deg)?\\)$",
+       "unasserted": "(?!)"
+     },
+-  "60": {
++    "60": {
+       "asserted": "^(?P<what>.+) vs (?P<reference_name>.+): (?P<error>\\S+?)(?:%| deg)? \\(bound: (?P<bound>\\S+?)(?:%| deg)?\\)$",
+       "unasserted": "(?!)"
+     },
+diff -ru docs/validation/rows/11-openfast_parity.yaml /scratch/leahk/eduardo.donestevez/tmp/t144_store/rows/11-openfast_parity.yaml
+--- docs/validation/rows/11-openfast_parity.yaml	2026-12-27 20:27:01.000000000 -0300
++++ /scratch/leahk/eduardo.donestevez/tmp/t144_store/rows/11-openfast_parity.yaml	2026-12-27 20:34:52.000000000 -0300
+@@ -712,7 +712,7 @@
+   - tests/validation/bem/test_bem_openfast_parity.py::test_prebend_outboard_alpha_matches_aerodyn[0]
+   validates: 'The BEM carries the deck prebend (BlCrvAC) like AeroDyn: outboard mean alpha offset <= 0.07 deg.'
+   comparisons:
+-  - label: atol at line 597
++  - label: atol at line 600
+     asserted: true
+     reference:
+       kind: code
+@@ -720,7 +720,7 @@
+     tolerance:
+       kind: atol
+       value: 0.07
+-      source: tests/validation/bem/test_bem_openfast_parity.py:597
++      source: tests/validation/bem/test_bem_openfast_parity.py:600
+       justified: true
+       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+     measured:
+@@ -740,7 +740,7 @@
+   - tests/validation/bem/test_bem_openfast_parity.py::test_prebend_outboard_alpha_matches_aerodyn[1]
+   validates: 'The BEM carries the deck prebend (BlCrvAC) like AeroDyn: outboard mean alpha offset <= 0.07 deg.'
+   comparisons:
+-  - label: atol at line 597
++  - label: atol at line 600
+     asserted: true
+     reference:
+       kind: code
+@@ -748,7 +748,7 @@
+     tolerance:
+       kind: atol
+       value: 0.07
+-      source: tests/validation/bem/test_bem_openfast_parity.py:597
++      source: tests/validation/bem/test_bem_openfast_parity.py:600
+       justified: true
+       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+     measured:
+@@ -768,7 +768,7 @@
+   - tests/validation/bem/test_bem_openfast_parity.py::test_prebend_outboard_alpha_matches_aerodyn[2]
+   validates: 'The BEM carries the deck prebend (BlCrvAC) like AeroDyn: outboard mean alpha offset <= 0.07 deg.'
+   comparisons:
+-  - label: atol at line 597
++  - label: atol at line 600
+     asserted: true
+     reference:
+       kind: code
+@@ -776,7 +776,7 @@
+     tolerance:
+       kind: atol
+       value: 0.07
+-      source: tests/validation/bem/test_bem_openfast_parity.py:597
++      source: tests/validation/bem/test_bem_openfast_parity.py:600
+       justified: true
+       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+     measured:
+@@ -796,7 +796,7 @@
+   - tests/validation/bem/test_bem_openfast_parity.py::test_prebend_outboard_alpha_matches_aerodyn[3]
+   validates: 'The BEM carries the deck prebend (BlCrvAC) like AeroDyn: outboard mean alpha offset <= 0.07 deg.'
+   comparisons:
+-  - label: atol at line 597
++  - label: atol at line 600
+     asserted: true
+     reference:
+       kind: code
+@@ -804,7 +804,7 @@
+     tolerance:
+       kind: atol
+       value: 0.07
+-      source: tests/validation/bem/test_bem_openfast_parity.py:597
++      source: tests/validation/bem/test_bem_openfast_parity.py:600
+       justified: true
+       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+     measured:
+@@ -824,7 +824,7 @@
+   - tests/validation/bem/test_bem_openfast_parity.py::test_prebend_outboard_alpha_matches_aerodyn[4]
+   validates: 'The BEM carries the deck prebend (BlCrvAC) like AeroDyn: outboard mean alpha offset <= 0.07 deg.'
+   comparisons:
+-  - label: atol at line 597
++  - label: atol at line 600
+     asserted: true
+     reference:
+       kind: code
+@@ -832,7 +832,7 @@
+     tolerance:
+       kind: atol
+       value: 0.07
+-      source: tests/validation/bem/test_bem_openfast_parity.py:597
++      source: tests/validation/bem/test_bem_openfast_parity.py:600
+       justified: true
+       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+     measured:
+@@ -852,7 +852,7 @@
+   - tests/validation/bem/test_bem_openfast_parity.py::test_prebend_outboard_alpha_matches_aerodyn[5]
+   validates: 'The BEM carries the deck prebend (BlCrvAC) like AeroDyn: outboard mean alpha offset <= 0.07 deg.'
+   comparisons:
+-  - label: atol at line 597
++  - label: atol at line 600
+     asserted: true
+     reference:
+       kind: code
+@@ -860,7 +860,7 @@
+     tolerance:
+       kind: atol
+       value: 0.07
+-      source: tests/validation/bem/test_bem_openfast_parity.py:597
++      source: tests/validation/bem/test_bem_openfast_parity.py:600
+       justified: true
+       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+     measured:
+@@ -880,7 +880,7 @@
+   - tests/validation/bem/test_bem_openfast_parity.py::test_spanwise_loads_match_aerodyn[0]
+   validates: Interior-span angle of attack and normal coefficient match AeroDyn.
+   comparisons:
+-  - label: atol at line 628
++  - label: atol at line 631
+     asserted: true
+     reference:
+       kind: code
+@@ -888,7 +888,7 @@
+     tolerance:
+       kind: atol
+       value: 2.0
+-      source: tests/validation/bem/test_bem_openfast_parity.py:628
++      source: tests/validation/bem/test_bem_openfast_parity.py:631
+       justified: true
+       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+     measured:
+@@ -899,7 +899,7 @@
+       margin_pct: 0.317424
+       text: 'interior angle of attack vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck, interior stations: 0.317424 deg (bound: 2 deg)'
+       digest: 8097451345d323cb
+-  - label: rtol at line 636
++  - label: rtol at line 639
+     asserted: true
+     reference:
+       kind: code
+@@ -907,7 +907,7 @@
+     tolerance:
+       kind: rtol
+       value: 0.025
+-      source: tests/validation/bem/test_bem_openfast_parity.py:636
++      source: tests/validation/bem/test_bem_openfast_parity.py:639
+       justified: true
+       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+     measured:
+@@ -927,7 +927,7 @@
+   - tests/validation/bem/test_bem_openfast_parity.py::test_spanwise_loads_match_aerodyn[1]
+   validates: Interior-span angle of attack and normal coefficient match AeroDyn.
+   comparisons:
+-  - label: atol at line 628
++  - label: atol at line 631
+     asserted: true
+     reference:
+       kind: code
+@@ -935,7 +935,7 @@
+     tolerance:
+       kind: atol
+       value: 2.0
+-      source: tests/validation/bem/test_bem_openfast_parity.py:628
++      source: tests/validation/bem/test_bem_openfast_parity.py:631
+       justified: true
+       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+     measured:
+@@ -946,7 +946,7 @@
+       margin_pct: 0.445183
+       text: 'interior angle of attack vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck, interior stations: 0.445183 deg (bound: 2 deg)'
+       digest: 9ab24133f5b1c1f2
+-  - label: rtol at line 636
++  - label: rtol at line 639
+     asserted: true
+     reference:
+       kind: code
+@@ -954,7 +954,7 @@
+     tolerance:
+       kind: rtol
+       value: 0.025
+-      source: tests/validation/bem/test_bem_openfast_parity.py:636
++      source: tests/validation/bem/test_bem_openfast_parity.py:639
+       justified: true
+       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+     measured:
+@@ -974,7 +974,7 @@
+   - tests/validation/bem/test_bem_openfast_parity.py::test_spanwise_loads_match_aerodyn[2]
+   validates: Interior-span angle of attack and normal coefficient match AeroDyn.
+   comparisons:
+-  - label: atol at line 628
++  - label: atol at line 631
+     asserted: true
+     reference:
+       kind: code
+@@ -982,7 +982,7 @@
+     tolerance:
+       kind: atol
+       value: 2.0
+-      source: tests/validation/bem/test_bem_openfast_parity.py:628
++      source: tests/validation/bem/test_bem_openfast_parity.py:631
+       justified: true
+       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+     measured:
+@@ -993,7 +993,7 @@
+       margin_pct: 0.954102
+       text: 'interior angle of attack vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck, interior stations: 0.954102 deg (bound: 2 deg)'
+       digest: 4700669f3dc02e9d
+-  - label: rtol at line 636
++  - label: rtol at line 639
+     asserted: true
+     reference:
+       kind: code
+@@ -1001,7 +1001,7 @@
+     tolerance:
+       kind: rtol
+       value: 0.025
+-      source: tests/validation/bem/test_bem_openfast_parity.py:636
++      source: tests/validation/bem/test_bem_openfast_parity.py:639
+       justified: true
+       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+     measured:
+diff -ru docs/validation/rows/20-blade_anchor_beam.yaml /scratch/leahk/eduardo.donestevez/tmp/t144_store/rows/20-blade_anchor_beam.yaml
+--- docs/validation/rows/20-blade_anchor_beam.yaml	2026-12-27 20:27:01.000000000 -0300
++++ /scratch/leahk/eduardo.donestevez/tmp/t144_store/rows/20-blade_anchor_beam.yaml	2026-12-27 20:35:47.000000000 -0300
+@@ -7,7 +7,7 @@
+   - tests/validation/blade/test_blade_twist_anchor_beam.py::test_anchor_sections_cross_check_and_degenerate_tip
+   validates: Pin the 6x6 reading against ElastoDyn and guard the point-like tip interval.
+   comparisons:
+-  - label: rtol at line 259
++  - label: rtol at line 261
+     asserted: true
+     reference:
+       kind: code
+@@ -15,7 +15,7 @@
+     tolerance:
+       kind: rtol
+       value: 0.01
+-      source: tests/validation/blade/test_blade_twist_anchor_beam.py:259
++      source: tests/validation/blade/test_blade_twist_anchor_beam.py:261
+       justified: true
+       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+     measured:
+@@ -26,7 +26,7 @@
+       margin_pct: 0.0023
+       text: 'anchor axial stiffness vs the official IEA-15-240-RWT BeamDyn deck, EA: 0.0023% (bound: 1.0000%)'
+       digest: 4ec740a8369633c1
+-  - label: rtol at line 266
++  - label: rtol at line 268
+     asserted: true
+     reference:
+       kind: code
+@@ -34,7 +34,7 @@
+     tolerance:
+       kind: rtol
+       value: 0.01
+-      source: tests/validation/blade/test_blade_twist_anchor_beam.py:266
++      source: tests/validation/blade/test_blade_twist_anchor_beam.py:268
+       justified: true
+       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+     measured:
+@@ -45,7 +45,7 @@
+       margin_pct: 0.0049
+       text: 'anchor torsional stiffness vs the official IEA-15-240-RWT BeamDyn deck, GKt: 0.0049% (bound: 1.0000%)'
+       digest: cae435f6ec341e9a
+-  - label: rtol at line 280
++  - label: rtol at line 282
+     asserted: true
+     reference:
+       kind: code
+@@ -53,7 +53,7 @@
+     tolerance:
+       kind: rtol
+       value: 0.02
+-      source: tests/validation/blade/test_blade_twist_anchor_beam.py:280
++      source: tests/validation/blade/test_blade_twist_anchor_beam.py:282
+       justified: true
+       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+     measured:
+@@ -64,7 +64,7 @@
+       margin_pct: 1.9239
+       text: 'anchor flapwise bending stiffness vs the official IEA-15-240-RWT ElastoDyn blade deck, FlpStff: 1.9239% (bound: 2.0000%)'
+       digest: 7b67c3d8ed3c4085
+-  - label: rtol at line 287
++  - label: rtol at line 289
+     asserted: true
+     reference:
+       kind: code
+@@ -72,7 +72,7 @@
+     tolerance:
+       kind: rtol
+       value: 0.02
+-      source: tests/validation/blade/test_blade_twist_anchor_beam.py:287
++      source: tests/validation/blade/test_blade_twist_anchor_beam.py:289
+       justified: true
+       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+     measured:
+diff -ru docs/validation/rows/23-blade_iea15mw.yaml /scratch/leahk/eduardo.donestevez/tmp/t144_store/rows/23-blade_iea15mw.yaml
+--- docs/validation/rows/23-blade_iea15mw.yaml	2026-12-27 20:27:01.000000000 -0300
++++ /scratch/leahk/eduardo.donestevez/tmp/t144_store/rows/23-blade_iea15mw.yaml	2026-12-27 20:36:07.000000000 -0300
+@@ -7,7 +7,7 @@
+   - tests/validation/blade/test_blade_iea15mw_validation.py::test_blade_modal_frequencies_match_ccx[0]
+   validates: CCX mode ``index + 1`` agrees with its AeroElast partner within ``MODAL_TOL``.
+   comparisons:
+-  - label: rtol at line 417
++  - label: rtol at line 462
+     asserted: true
+     reference:
+       kind: code
+@@ -15,7 +15,7 @@
+     tolerance:
+       kind: rtol
+       value: 0.05
+-      source: tests/validation/blade/test_blade_iea15mw_validation.py:417
++      source: tests/validation/blade/test_blade_iea15mw_validation.py:462
+       justified: true
+       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+     measured:
+@@ -35,7 +35,7 @@
+   - tests/validation/blade/test_blade_iea15mw_validation.py::test_blade_modal_frequencies_match_ccx[1]
+   validates: CCX mode ``index + 1`` agrees with its AeroElast partner within ``MODAL_TOL``.
+   comparisons:
+-  - label: rtol at line 417
++  - label: rtol at line 462
+     asserted: true
+     reference:
+       kind: code
+@@ -43,7 +43,7 @@
+     tolerance:
+       kind: rtol
+       value: 0.05
+-      source: tests/validation/blade/test_blade_iea15mw_validation.py:417
++      source: tests/validation/blade/test_blade_iea15mw_validation.py:462
+       justified: true
+       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+     measured:
+@@ -63,7 +63,7 @@
+   - tests/validation/blade/test_blade_iea15mw_validation.py::test_blade_modal_frequencies_match_ccx[2]
+   validates: CCX mode ``index + 1`` agrees with its AeroElast partner within ``MODAL_TOL``.
+   comparisons:
+-  - label: rtol at line 417
++  - label: rtol at line 462
+     asserted: true
+     reference:
+       kind: code
+@@ -71,7 +71,7 @@
+     tolerance:
+       kind: rtol
+       value: 0.05
+-      source: tests/validation/blade/test_blade_iea15mw_validation.py:417
++      source: tests/validation/blade/test_blade_iea15mw_validation.py:462
+       justified: true
+       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+     measured:
+@@ -91,7 +91,7 @@
+   - tests/validation/blade/test_blade_iea15mw_validation.py::test_blade_modal_frequencies_match_ccx[3]
+   validates: CCX mode ``index + 1`` agrees with its AeroElast partner within ``MODAL_TOL``.
+   comparisons:
+-  - label: rtol at line 417
++  - label: rtol at line 462
+     asserted: true
+     reference:
+       kind: code
+@@ -99,7 +99,7 @@
+     tolerance:
+       kind: rtol
+       value: 0.05
+-      source: tests/validation/blade/test_blade_iea15mw_validation.py:417
++      source: tests/validation/blade/test_blade_iea15mw_validation.py:462
+       justified: true
+       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+     measured:
+@@ -119,7 +119,7 @@
+   - tests/validation/blade/test_blade_iea15mw_validation.py::test_blade_modal_frequencies_match_ccx[4]
+   validates: CCX mode ``index + 1`` agrees with its AeroElast partner within ``MODAL_TOL``.
+   comparisons:
+-  - label: rtol at line 417
++  - label: rtol at line 462
+     asserted: true
+     reference:
+       kind: code
+@@ -127,7 +127,7 @@
+     tolerance:
+       kind: rtol
+       value: 0.05
+-      source: tests/validation/blade/test_blade_iea15mw_validation.py:417
++      source: tests/validation/blade/test_blade_iea15mw_validation.py:462
+       justified: true
+       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+     measured:
+@@ -147,7 +147,7 @@
+   - tests/validation/blade/test_blade_iea15mw_validation.py::test_blade_modal_frequencies_match_beamdyn_p20[3]
+   validates: Parked modes 2E, 3F, 1T, 3E and 4F match OpenFAST BeamDyn p20 within ``BEAMDYN_MODE_TOL``.
+   comparisons:
+-  - label: rtol at line 578
++  - label: rtol at line 637
+     asserted: true
+     reference:
+       kind: code
+@@ -155,7 +155,7 @@
+     tolerance:
+       kind: rtol
+       value: 0.05
+-      source: tests/validation/blade/test_blade_iea15mw_validation.py:578
++      source: tests/validation/blade/test_blade_iea15mw_validation.py:637
+       justified: true
+       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+     measured:
+@@ -175,7 +175,7 @@
+   - tests/validation/blade/test_blade_iea15mw_validation.py::test_blade_modal_frequencies_match_beamdyn_p20[4]
+   validates: Parked modes 2E, 3F, 1T, 3E and 4F match OpenFAST BeamDyn p20 within ``BEAMDYN_MODE_TOL``.
+   comparisons:
+-  - label: rtol at line 578
++  - label: rtol at line 637
+     asserted: true
+     reference:
+       kind: code
+@@ -183,7 +183,7 @@
+     tolerance:
+       kind: rtol
+       value: 0.05
+-      source: tests/validation/blade/test_blade_iea15mw_validation.py:578
++      source: tests/validation/blade/test_blade_iea15mw_validation.py:637
+       justified: true
+       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+     measured:
+@@ -203,7 +203,7 @@
+   - tests/validation/blade/test_blade_iea15mw_validation.py::test_blade_modal_frequencies_match_beamdyn_p20[5]
+   validates: Parked modes 2E, 3F, 1T, 3E and 4F match OpenFAST BeamDyn p20 within ``BEAMDYN_MODE_TOL``.
+   comparisons:
+-  - label: rtol at line 578
++  - label: rtol at line 637
+     asserted: true
+     reference:
+       kind: code
+@@ -211,7 +211,7 @@
+     tolerance:
+       kind: rtol
+       value: 0.05
+-      source: tests/validation/blade/test_blade_iea15mw_validation.py:578
++      source: tests/validation/blade/test_blade_iea15mw_validation.py:637
+       justified: true
+       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+     measured:
+@@ -231,7 +231,7 @@
+   - tests/validation/blade/test_blade_iea15mw_validation.py::test_blade_modal_frequencies_match_beamdyn_p20[6]
+   validates: Parked modes 2E, 3F, 1T, 3E and 4F match OpenFAST BeamDyn p20 within ``BEAMDYN_MODE_TOL``.
+   comparisons:
+-  - label: rtol at line 578
++  - label: rtol at line 637
+     asserted: true
+     reference:
+       kind: code
+@@ -239,7 +239,7 @@
+     tolerance:
+       kind: rtol
+       value: 0.05
+-      source: tests/validation/blade/test_blade_iea15mw_validation.py:578
++      source: tests/validation/blade/test_blade_iea15mw_validation.py:637
+       justified: true
+       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+     measured:
+@@ -259,7 +259,7 @@
+   - tests/validation/blade/test_blade_iea15mw_validation.py::test_blade_modal_frequencies_match_beamdyn_p20[7]
+   validates: Parked modes 2E, 3F, 1T, 3E and 4F match OpenFAST BeamDyn p20 within ``BEAMDYN_MODE_TOL``.
+   comparisons:
+-  - label: rtol at line 578
++  - label: rtol at line 637
+     asserted: true
+     reference:
+       kind: code
+@@ -267,7 +267,7 @@
+     tolerance:
+       kind: rtol
+       value: 0.05
+-      source: tests/validation/blade/test_blade_iea15mw_validation.py:578
++      source: tests/validation/blade/test_blade_iea15mw_validation.py:637
+       justified: true
+       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+     measured:
+diff -ru docs/validation/rows/24-composite_beam_parity.yaml /scratch/leahk/eduardo.donestevez/tmp/t144_store/rows/24-composite_beam_parity.yaml
+--- docs/validation/rows/24-composite_beam_parity.yaml	2026-12-27 20:27:01.000000000 -0300
++++ /scratch/leahk/eduardo.donestevez/tmp/t144_store/rows/24-composite_beam_parity.yaml	2026-12-27 20:36:14.000000000 -0300
+@@ -7,7 +7,7 @@
+   - tests/validation/parity/test_composite_beam_parity.py::TestCompositeMaterial::test_clt_matches_independent_hand_reference
+   validates: AeroElast CLT must match a first-principles CLT (external judge).
+   comparisons:
+-  - label: rtol at line 437
++  - label: rtol at line 433
+     asserted: true
+     reference:
+       kind: analytical
+@@ -15,7 +15,7 @@
+     tolerance:
+       kind: rtol
+       value: 1.0e-09
+-      source: tests/validation/parity/test_composite_beam_parity.py:437
++      source: tests/validation/parity/test_composite_beam_parity.py:433
+       justified: true
+       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+     measured:
+@@ -26,7 +26,7 @@
+       margin_pct: 0.0
+       text: 'A matrix, worst element relative to the largest hand entry vs the independent hand CLT for the same laminate: 0.0000% (bound: 0.0000%)'
+       digest: 8911219cf0551533
+-  - label: rtol at line 444
++  - label: rtol at line 440
+     asserted: true
+     reference:
+       kind: analytical
+@@ -34,7 +34,7 @@
+     tolerance:
+       kind: rtol
+       value: 1.0e-09
+-      source: tests/validation/parity/test_composite_beam_parity.py:444
++      source: tests/validation/parity/test_composite_beam_parity.py:440
+       justified: true
+       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+     measured:
+@@ -45,7 +45,7 @@
+       margin_pct: 0.0
+       text: 'D matrix, worst element relative to the largest hand entry vs the independent hand CLT for the same laminate: 0.0000% (bound: 0.0000%)'
+       digest: 8911219cf0551533
+-  - label: atol at line 455
++  - label: atol at line 451
+     asserted: true
+     reference:
+       kind: analytical
+@@ -53,7 +53,7 @@
+     tolerance:
+       kind: atol
+       value: 1.0e-06
+-      source: tests/validation/parity/test_composite_beam_parity.py:455
++      source: tests/validation/parity/test_composite_beam_parity.py:451
+       justified: true
+       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+     measured:
+@@ -64,7 +64,7 @@
+       margin_pct: 1.09139e-10
+       text: 'hand CLT coupling B vs the analytical B = 0 of a symmetric laminate: 1.09139e-10 (bound: 1e-06)'
+       digest: e7d700a33097215c
+-  - label: atol at line 463
++  - label: atol at line 459
+     asserted: true
+     reference:
+       kind: analytical
+@@ -72,7 +72,7 @@
+     tolerance:
+       kind: atol
+       value: 1.0e-06
+-      source: tests/validation/parity/test_composite_beam_parity.py:463
++      source: tests/validation/parity/test_composite_beam_parity.py:459
+       justified: true
+       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+     measured:
+@@ -92,7 +92,7 @@
+   - tests/validation/parity/test_composite_beam_parity.py::test_composite_axial_tension
+   validates: Test composite shell under axial tension using full ABD matrices.
+   comparisons:
+-  - label: rtol at line 606
++  - label: rtol at line 602
+     asserted: true
+     reference:
+       kind: analytical
+@@ -100,7 +100,7 @@
+     tolerance:
+       kind: rtol
+       value: 0.02
+-      source: tests/validation/parity/test_composite_beam_parity.py:606
++      source: tests/validation/parity/test_composite_beam_parity.py:602
+       justified: true
+       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+     measured:
+@@ -111,7 +111,7 @@
+       margin_pct: 1.2512
+       text: 'composite axial extension against the closed form vs the independent hand CLT for the same laminate: 1.2512% (bound: 2.0000%)'
+       digest: 95ec6978deb6fbbb
+-  - label: rtol at line 613
++  - label: rtol at line 609
+     asserted: true
+     reference:
+       kind: code
+@@ -119,7 +119,7 @@
+     tolerance:
+       kind: rtol
+       value: 0.015
+-      source: tests/validation/parity/test_composite_beam_parity.py:613
++      source: tests/validation/parity/test_composite_beam_parity.py:609
+       justified: true
+       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+     measured:
+@@ -139,7 +139,7 @@
+   - tests/validation/parity/test_composite_beam_parity.py::test_composite_isotropic_equiv
+   validates: Test composite shell using isotropic equivalent (E_avg) for comparison.
+   comparisons:
+-  - label: rtol at line 727
++  - label: rtol at line 723
+     asserted: true
+     reference:
+       kind: analytical
+@@ -147,7 +147,7 @@
+     tolerance:
+       kind: rtol
+       value: 0.02
+-      source: tests/validation/parity/test_composite_beam_parity.py:727
++      source: tests/validation/parity/test_composite_beam_parity.py:723
+       justified: true
+       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+     measured:
+@@ -158,7 +158,7 @@
+       margin_pct: 1.2342
+       text: 'isotropic-equivalent case against the closed form vs the independent hand CLT for the same laminate: 1.2342% (bound: 2.0000%)'
+       digest: 1a459e4d985881ae
+-  - label: rtol at line 734
++  - label: rtol at line 730
+     asserted: true
+     reference:
+       kind: code
+@@ -166,7 +166,7 @@
+     tolerance:
+       kind: rtol
+       value: 0.015
+-      source: tests/validation/parity/test_composite_beam_parity.py:734
++      source: tests/validation/parity/test_composite_beam_parity.py:730
+       justified: true
+       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+     measured:
+@@ -186,7 +186,7 @@
+   - tests/validation/parity/test_composite_beam_parity.py::test_composite_bending
+   validates: Test composite shell under transverse bending.
+   comparisons:
+-  - label: rtol at line 833
++  - label: rtol at line 829
+     asserted: true
+     reference:
+       kind: analytical
+@@ -194,7 +194,7 @@
+     tolerance:
+       kind: rtol
+       value: 0.02
+-      source: tests/validation/parity/test_composite_beam_parity.py:833
++      source: tests/validation/parity/test_composite_beam_parity.py:829
+       justified: true
+       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+     measured:
+@@ -205,7 +205,7 @@
+       margin_pct: 0.9544
+       text: 'in-plane bending against the closed form vs the independent beam closed form for the in-plane bending case: 0.9544% (bound: 2.0000%)'
+       digest: 4b64f66b8f4d93ea
+-  - label: rtol at line 840
++  - label: rtol at line 836
+     asserted: true
+     reference:
+       kind: code
+@@ -213,7 +213,7 @@
+     tolerance:
+       kind: rtol
+       value: 0.025
+-      source: tests/validation/parity/test_composite_beam_parity.py:840
++      source: tests/validation/parity/test_composite_beam_parity.py:836
+       justified: true
+       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+     measured:
+diff -ru docs/validation/rows/27-blade_rated_twist.yaml /scratch/leahk/eduardo.donestevez/tmp/t144_store/rows/27-blade_rated_twist.yaml
+--- docs/validation/rows/27-blade_rated_twist.yaml	2026-12-27 20:27:01.000000000 -0300
++++ /scratch/leahk/eduardo.donestevez/tmp/t144_store/rows/27-blade_rated_twist.yaml	2026-12-27 20:36:32.000000000 -0300
+@@ -7,7 +7,7 @@
+   - tests/validation/blade/test_blade_rated_twist.py::test_rated_bem_matches_the_literature_rigid_case
+   validates: Our BEM's rigid rotor at rated vs Zhou's rigid means (verified from Table 6).
+   comparisons:
+-  - label: rtol at line 106
++  - label: rtol at line 116
+     asserted: true
+     reference:
+       kind: paper
+@@ -16,7 +16,7 @@
+     tolerance:
+       kind: rtol
+       value: 0.03
+-      source: tests/validation/blade/test_blade_rated_twist.py:106
++      source: tests/validation/blade/test_blade_rated_twist.py:116
+       justified: true
+       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+     measured:
+@@ -27,7 +27,7 @@
+       margin_pct: 0.195
+       text: 'rated BEM thrust vs Zhou et al. 2025, Energy 336:138488, Table 6, rigid case thrust: 0.1950% (bound: 3.0000%)'
+       digest: 9a6d1a6a3cc1df44
+-  - label: rtol at line 113
++  - label: rtol at line 123
+     asserted: true
+     reference:
+       kind: paper
+@@ -36,7 +36,7 @@
+     tolerance:
+       kind: rtol
+       value: 0.03
+-      source: tests/validation/blade/test_blade_rated_twist.py:113
++      source: tests/validation/blade/test_blade_rated_twist.py:123
+       justified: true
+       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+     measured:
+@@ -56,7 +56,7 @@
+   - tests/validation/blade/test_blade_rated_twist.py::test_rated_aero_loads_reproduce_the_bem_resultants
+   validates: The applied load vectors must carry the BEM's own integrated resultants.
+   comparisons:
+-  - label: rtol at line 1020
++  - label: rtol at line 1023
+     asserted: true
+     reference:
+       kind: self
+@@ -64,7 +64,7 @@
+     tolerance:
+       kind: rtol
+       value: 0.005
+-      source: tests/validation/blade/test_blade_rated_twist.py:1020
++      source: tests/validation/blade/test_blade_rated_twist.py:1023
+       justified: true
+       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+     measured:
+@@ -75,7 +75,7 @@
+       margin_pct: 0.1179
+       text: 'at_ac normal resultant vs our own BEM integral for the same load path: 0.1179% (bound: 0.5000%)'
+       digest: bce4a5d2c7b87dc2
+-  - label: rtol at line 1027
++  - label: rtol at line 1030
+     asserted: true
+     reference:
+       kind: self
+@@ -83,7 +83,7 @@
+     tolerance:
+       kind: rtol
+       value: 0.005
+-      source: tests/validation/blade/test_blade_rated_twist.py:1027
++      source: tests/validation/blade/test_blade_rated_twist.py:1030
+       justified: true
+       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+     measured:
+@@ -94,7 +94,7 @@
+       margin_pct: 0.1234
+       text: 'at_ac tangential resultant vs our own BEM integral for the same load path: 0.1234% (bound: 0.5000%)'
+       digest: c4c4d2f9953dce6e
+-  - label: rtol at line 1034
++  - label: rtol at line 1037
+     asserted: true
+     reference:
+       kind: self
+@@ -102,7 +102,7 @@
+     tolerance:
+       kind: rtol
+       value: 0.005
+-      source: tests/validation/blade/test_blade_rated_twist.py:1034
++      source: tests/validation/blade/test_blade_rated_twist.py:1037
+       justified: true
+       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+     measured:
+@@ -113,7 +113,7 @@
+       margin_pct: 0.011
+       text: 'uniform normal resultant, same resultant a different distribution vs our own BEM integral for the same load path: 0.0110% (bound: 0.5000%)'
+       digest: 98d2617829ab1388
+-  - label: rtol at line 1041
++  - label: rtol at line 1044
+     asserted: true
+     reference:
+       kind: self
+@@ -121,7 +121,7 @@
+     tolerance:
+       kind: rtol
+       value: 0.005
+-      source: tests/validation/blade/test_blade_rated_twist.py:1041
++      source: tests/validation/blade/test_blade_rated_twist.py:1044
+       justified: true
+       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+     measured:
+@@ -141,7 +141,7 @@
+   - tests/validation/blade/test_blade_rated_twist.py::test_rated_twist_under_production_loads
+   validates: The rated structural response measured under the **production** load path.
+   comparisons:
+-  - label: rtol at line 1287
++  - label: rtol at line 1298
+     asserted: true
+     reference:
+       kind: self
+@@ -149,7 +149,7 @@
+     tolerance:
+       kind: rtol
+       value: 0.02
+-      source: tests/validation/blade/test_blade_rated_twist.py:1287
++      source: tests/validation/blade/test_blade_rated_twist.py:1298
+       justified: true
+       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+     measured:
+@@ -160,5 +160,20 @@
+       margin_pct: 1.9099
+       text: 'applied-load invariant, the P5 guard bound vs the BEM thrust the structure is solved against: 1.9099% (bound: 2.0000%)'
+       digest: 298120185ed275e6
++  - label: rtol at line 1327
++    asserted: true
++    reference:
++      kind: paper
++      label: Zhou et al. 2025, Energy 336:138488, Table 6, tip torsion -3.60 deg
++      citation: zhou2025
++    tolerance:
++      kind: rtol
++      value: 0.05
++      source: tests/validation/blade/test_blade_rated_twist.py:1327
++      justified: true
++      justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
++    measured:
++      status: not_measured
++      margin_pct: null
+   flags: []
+   notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
+diff -ru docs/validation/rows/28-material_suite.yaml /scratch/leahk/eduardo.donestevez/tmp/t144_store/rows/28-material_suite.yaml
+--- docs/validation/rows/28-material_suite.yaml	2026-12-27 20:27:01.000000000 -0300
++++ /scratch/leahk/eduardo.donestevez/tmp/t144_store/rows/28-material_suite.yaml	2026-12-27 20:36:40.000000000 -0300
+@@ -455,7 +455,7 @@
+   - tests/validation/element/test_material_suite.py::TestIsoEquivalence::test_n_iso_plies_equal_single_layer_mitc4
+   validates: 4 isotropic plies of h/4 each = 1 ply of h for MITC4Composite.
+   comparisons:
+-  - label: rtol at line 829
++  - label: rtol at line 869
+     asserted: true
+     reference:
+       kind: self
+@@ -463,7 +463,7 @@
+     tolerance:
+       kind: rtol
+       value: 0.01
+-      source: tests/validation/element/test_material_suite.py:829
++      source: tests/validation/element/test_material_suite.py:869
+       justified: true
+       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+     measured:
+@@ -483,7 +483,7 @@
+   - tests/validation/element/test_material_suite.py::TestIsoEquivalence::test_n_iso_plies_same_displacement
+   validates: 4 iso plies give same tip displacement as single layer under Fy.
+   comparisons:
+-  - label: rtol at line 865
++  - label: rtol at line 905
+     asserted: true
+     reference:
+       kind: self
+@@ -491,7 +491,7 @@
+     tolerance:
+       kind: rtol
+       value: 0.01
+-      source: tests/validation/element/test_material_suite.py:865
++      source: tests/validation/element/test_material_suite.py:905
+       justified: true
+       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+     measured:
+@@ -511,7 +511,7 @@
+   - tests/validation/element/test_material_suite.py::TestABDMatrices::test_isotropic_ab_d_ratios
+   validates: 'Isotropic single ply: D11 = A11 * h²/12.'
+   comparisons:
+-  - label: rtol at line 897
++  - label: rtol at line 937
+     asserted: true
+     reference:
+       kind: analytical
+@@ -519,7 +519,7 @@
+     tolerance:
+       kind: rtol
+       value: 1.0e-06
+-      source: tests/validation/element/test_material_suite.py:897
++      source: tests/validation/element/test_material_suite.py:937
+       justified: true
+       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+     measured:
+@@ -539,7 +539,7 @@
+   - tests/validation/element/test_material_suite.py::TestABDMatrices::test_asymmetric_b11_formula
+   validates: '[0/90] B11 matches the A-matrix closed form and reverses with the stack.'
+   comparisons:
+-  - label: rtol at line 929
++  - label: rtol at line 969
+     asserted: true
+     reference:
+       kind: analytical
+@@ -547,7 +547,7 @@
+     tolerance:
+       kind: rtol
+       value: 1.0e-09
+-      source: tests/validation/element/test_material_suite.py:929
++      source: tests/validation/element/test_material_suite.py:969
+       justified: true
+       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+     measured:
+@@ -567,7 +567,7 @@
+   - tests/validation/element/test_material_suite.py::TestABDMatrices::test_a_matrix_single_ply
+   validates: Single [0°] ply A11 = Q11 * h.
+   comparisons:
+-  - label: rtol at line 952
++  - label: rtol at line 992
+     asserted: true
+     reference:
+       kind: analytical
+@@ -575,7 +575,7 @@
+     tolerance:
+       kind: rtol
+       value: 1.0e-10
+-      source: tests/validation/element/test_material_suite.py:952
++      source: tests/validation/element/test_material_suite.py:992
+       justified: true
+       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+     measured:
+@@ -595,7 +595,7 @@
+   - tests/validation/element/test_material_suite.py::TestABDMatrices::test_d_matrix_single_ply
+   validates: Single [0°] ply D11 = Q11 * h³/12.
+   comparisons:
+-  - label: rtol at line 968
++  - label: rtol at line 1008
+     asserted: true
+     reference:
+       kind: analytical
+@@ -603,7 +603,7 @@
+     tolerance:
+       kind: rtol
+       value: 1.0e-10
+-      source: tests/validation/element/test_material_suite.py:968
++      source: tests/validation/element/test_material_suite.py:1008
+       justified: true
+       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+     measured:
+@@ -623,7 +623,7 @@
+   - tests/validation/element/test_material_suite.py::TestABDMatrices::test_qbar_0_equals_q
+   validates: Qbar at 0° must equal Q (no rotation).
+   comparisons:
+-  - label: rtol at line 994
++  - label: rtol at line 1034
+     asserted: true
+     reference:
+       kind: self
+@@ -631,7 +631,7 @@
+     tolerance:
+       kind: rtol
+       value: 1.0e-10
+-      source: tests/validation/element/test_material_suite.py:994
++      source: tests/validation/element/test_material_suite.py:1034
+       justified: true
+       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+     measured:
+@@ -651,7 +651,7 @@
+   - tests/validation/element/test_material_suite.py::TestABDMatrices::test_qbar_90_swaps_e1_e2
+   validates: 'Qbar at 90°: Q11_bar = Q22 (0°) and Q22_bar = Q11 (0°).'
+   comparisons:
+-  - label: rtol at line 1008
++  - label: rtol at line 1048
+     asserted: true
+     reference:
+       kind: self
+@@ -659,7 +659,7 @@
+     tolerance:
+       kind: rtol
+       value: 1.0e-10
+-      source: tests/validation/element/test_material_suite.py:1008
++      source: tests/validation/element/test_material_suite.py:1048
+       justified: true
+       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+     measured:
+@@ -670,7 +670,7 @@
+       margin_pct: 0.0
+       text: 'Qbar at 90 degrees, entry [0,0] vs our own unrotated stiffness Q, entry [1,1]: 0.0000% (bound: 0.0000%)'
+       digest: 8911219cf0551533
+-  - label: rtol at line 1015
++  - label: rtol at line 1055
+     asserted: true
+     reference:
+       kind: self
+@@ -678,7 +678,7 @@
+     tolerance:
+       kind: rtol
+       value: 1.0e-10
+-      source: tests/validation/element/test_material_suite.py:1015
++      source: tests/validation/element/test_material_suite.py:1055
+       justified: true
+       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+     measured:
+diff -ru docs/validation/rows/30-rotor_rust_parity.yaml /scratch/leahk/eduardo.donestevez/tmp/t144_store/rows/30-rotor_rust_parity.yaml
+--- docs/validation/rows/30-rotor_rust_parity.yaml	2026-12-27 20:27:01.000000000 -0300
++++ /scratch/leahk/eduardo.donestevez/tmp/t144_store/rows/30-rotor_rust_parity.yaml	2026-12-27 20:36:51.000000000 -0300
+@@ -35,7 +35,7 @@
+   - tests/validation/rotor/test_rotor_rust_parity.py::TestRotorAutoInertia::test_compute_rotor_radius_matches_max_perpendicular_distance
+   validates: compute_rotor_radius_matches_max_perpendicular_distance
+   comparisons:
+-  - label: rtol at line 641
++  - label: rtol at line 640
+     asserted: true
+     reference:
+       kind: analytical
+@@ -43,7 +43,7 @@
+     tolerance:
+       kind: rtol
+       value: 1.0e-12
+-      source: tests/validation/rotor/test_rotor_rust_parity.py:641
++      source: tests/validation/rotor/test_rotor_rust_parity.py:640
+       justified: true
+       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+     measured:
+@@ -63,7 +63,7 @@
+   - tests/validation/rotor/test_rotor_rust_parity.py::TestRotorAutoInertia::test_compute_rotor_radius_uses_deformed_coordinates
+   validates: compute_rotor_radius_uses_deformed_coordinates
+   comparisons:
+-  - label: rtol at line 661
++  - label: rtol at line 660
+     asserted: true
+     reference:
+       kind: analytical
+@@ -71,7 +71,7 @@
+     tolerance:
+       kind: rtol
+       value: 1.0e-12
+-      source: tests/validation/rotor/test_rotor_rust_parity.py:661
++      source: tests/validation/rotor/test_rotor_rust_parity.py:660
+       justified: true
+       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+     measured:
+@@ -91,7 +91,7 @@
+   - tests/validation/rotor/test_rotor_rust_parity.py::TestRotorAutoInertia::test_compute_axis_torque_uses_deformed_positions
+   validates: compute_axis_torque_uses_deformed_positions
+   comparisons:
+-  - label: rtol at line 684
++  - label: rtol at line 683
+     asserted: true
+     reference:
+       kind: analytical
+@@ -99,7 +99,7 @@
+     tolerance:
+       kind: rtol
+       value: 1.0e-12
+-      source: tests/validation/rotor/test_rotor_rust_parity.py:684
++      source: tests/validation/rotor/test_rotor_rust_parity.py:683
+       justified: true
+       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+     measured:
+@@ -110,7 +110,7 @@
+       margin_pct: 0.0
+       text: 'axis torque vector, worst component vs the axis torque the applied load gives, F = -10 N at the axis: 0.0000% (bound: 0.0000%)'
+       digest: 8911219cf0551533
+-  - label: rtol at line 691
++  - label: rtol at line 690
+     asserted: true
+     reference:
+       kind: analytical
+@@ -118,7 +118,7 @@
+     tolerance:
+       kind: rtol
+       value: 1.0e-12
+-      source: tests/validation/rotor/test_rotor_rust_parity.py:691
++      source: tests/validation/rotor/test_rotor_rust_parity.py:690
+       justified: true
+       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+     measured:
+diff -ru docs/validation/rows/31-tube_moment_realization.yaml /scratch/leahk/eduardo.donestevez/tmp/t144_store/rows/31-tube_moment_realization.yaml
+--- docs/validation/rows/31-tube_moment_realization.yaml	2026-12-27 20:27:01.000000000 -0300
++++ /scratch/leahk/eduardo.donestevez/tmp/t144_store/rows/31-tube_moment_realization.yaml	2026-12-27 20:36:57.000000000 -0300
+@@ -7,7 +7,7 @@
+   - tests/validation/parity/test_thin_walled_tube_moment_realization.py::test_production_shear_flow_moment_realisation_vs_bredt
+   validates: Case A (independent hand-written shear flow) and case B (production realisation) on one tube.
+   comparisons:
+-  - label: rtol at line 191
++  - label: rtol at line 196
+     asserted: true
+     reference:
+       kind: analytical
+@@ -15,7 +15,7 @@
+     tolerance:
+       kind: rtol
+       value: 0.05
+-      source: tests/validation/parity/test_thin_walled_tube_moment_realization.py:191
++      source: tests/validation/parity/test_thin_walled_tube_moment_realization.py:196
+       justified: true
+       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+     measured:
+@@ -26,7 +26,7 @@
+       margin_pct: 0.3052
+       text: 'shear-flow moment realisation interior twist rate vs Bredt''s T/GJ 2.75132e-05: 2.74292e-05 (error: 0.3052 %, bound: 5 %) PASS (tube files at c0049c3 (same solver code as 7dfe78d), logs/check/l3-tube-repin.log, 8 passed).'
+       digest: 264e8b5e08a5c096
+-  - label: rtol at line 201
++  - label: rtol at line 206
+     asserted: true
+     reference:
+       kind: analytical
+@@ -34,7 +34,7 @@
+     tolerance:
+       kind: rtol
+       value: 0.05
+-      source: tests/validation/parity/test_thin_walled_tube_moment_realization.py:201
++      source: tests/validation/parity/test_thin_walled_tube_moment_realization.py:206
+       justified: true
+       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+     measured:
+diff -ru docs/validation/rows/32-blade_v02_natural_frequencies.yaml /scratch/leahk/eduardo.donestevez/tmp/t144_store/rows/32-blade_v02_natural_frequencies.yaml
+--- docs/validation/rows/32-blade_v02_natural_frequencies.yaml	2026-12-27 20:27:01.000000000 -0300
++++ /scratch/leahk/eduardo.donestevez/tmp/t144_store/rows/32-blade_v02_natural_frequencies.yaml	2026-12-27 20:37:02.000000000 -0300
+@@ -7,7 +7,7 @@
+   - tests/validation/blade/v2/test_v2_iea15mw_v02_natural_frequencies.py::TestV2BladeNaturalFrequencies::test_1st_flapwise_frequency
+   validates: 1st flapwise freq must be within ±5 % of 0.5585 Hz [R1][R4].
+   comparisons:
+-  - label: rtol at line 124
++  - label: rtol at line 127
+     asserted: true
+     reference:
+       kind: paper
+@@ -16,7 +16,7 @@
+     tolerance:
+       kind: rtol
+       value: 0.05
+-      source: tests/validation/blade/v2/test_v2_iea15mw_v02_natural_frequencies.py:124
++      source: tests/validation/blade/v2/test_v2_iea15mw_v02_natural_frequencies.py:127
+       justified: true
+       justification: 'Maintainer rule 2026-10-16: every L3 tolerance <= 5 %. The declared reference (NREL/TP-5000-75698 Table 5-2) describes the v1.0 blade while the decks and the yaml are v1.1 (finding 2026-10-16), so it is not an arbiter (K4): a fail is reported, a pass would not validate.'
+     measured:
+@@ -40,7 +40,7 @@
+   - tests/validation/blade/v2/test_v2_iea15mw_v02_natural_frequencies.py::TestV2BladeNaturalFrequencies::test_1st_edgewise_frequency
+   validates: 1st edgewise freq must be within ±10 % of 0.6406 Hz [R1][R4].
+   comparisons:
+-  - label: rtol at line 147
++  - label: rtol at line 149
+     asserted: true
+     reference:
+       kind: paper
+@@ -49,7 +49,7 @@
+     tolerance:
+       kind: rtol
+       value: 0.05
+-      source: tests/validation/blade/v2/test_v2_iea15mw_v02_natural_frequencies.py:147
++      source: tests/validation/blade/v2/test_v2_iea15mw_v02_natural_frequencies.py:149
+       justified: true
+       justification: 'Maintainer rule 2026-10-16: every L3 tolerance <= 5 %. The declared reference (NREL/TP-5000-75698 Table 5-2) describes the v1.0 blade while the decks and the yaml are v1.1 (finding 2026-10-16), so it is not an arbiter (K4): a fail is reported, a pass would not validate.'
+     measured:
+diff -ru docs/validation/rows/34-blade_s7_torsion.yaml /scratch/leahk/eduardo.donestevez/tmp/t144_store/rows/34-blade_s7_torsion.yaml
+--- docs/validation/rows/34-blade_s7_torsion.yaml	2026-12-27 20:27:01.000000000 -0300
++++ /scratch/leahk/eduardo.donestevez/tmp/t144_store/rows/34-blade_s7_torsion.yaml	2026-12-27 20:37:13.000000000 -0300
+@@ -7,7 +7,7 @@
+   - tests/validation/blade/v2/test_v2_iea15mw_s7_torsion.py::test_v2_s7_global_torsion_ratio_within_band
+   validates: The shell's global torsional response — the tip twist under a tip torsional moment — against the BeamDyn blade deck of the official IEA 15 MW model.
+   comparisons:
+-  - label: rtol at line 94
++  - label: rtol at line 201
+     asserted: true
+     reference:
+       kind: code
+@@ -15,7 +15,7 @@
+     tolerance:
+       kind: rtol
+       value: 0.05
+-      source: tests/validation/blade/v2/test_v2_iea15mw_s7_torsion.py:94
++      source: tests/validation/blade/v2/test_v2_iea15mw_s7_torsion.py:201
+       justified: true
+       justification: 'Maintainer rule 2026-10-16: every L3 tolerance <= 5 %. The bound was 0.30 ([0.7, 1.3]) until 19ff1a3 and is now 0.05 on the ratio ([0.95, 1.05]). Reference is the BeamDyn deck K[5,5] integrated by our own Timoshenko torsion integral: one published numerical source, single arbiter. Measured 0.909073 at es 0.25 on the OML skin (as tools/run_s7_torsion.py builds it): the shell twists 9.1 % less than the beam, so its global GJ sits above the deck, the side S-1 GJ also takes on OML (signed +7.37 % at 7324508; on mid S-1 GJ reads -4.55 %). Over the ceiling with no quantified exception: a finding, not a pass.'
+     measured:
+@@ -28,9 +28,10 @@
+       digest: c51a63256df91759
+   flags: []
+   notes: 'MOVED ANCHOR (T79, 2026-11-30): the `measured` block below (8.596 %, 92515f2, 2026-11-23) is the PRE-S9 reading, kept as the recorded baseline and NOT overwritten (store rule 19: --write never goes over a moved residual). The test at HEAD 841f277e (N20 gmsh chord-scaled AR 1, V2_BLADE_CHORD_DIVISIONS=20, official windIO v2 yaml; SLURM 11764587 `regression --group 34`, logs/l3v2/p7x79/reg_g34.json) reads ratio 1.17643 = +17.6426 % (delta +9.0466 pp, shell twists MORE than the BeamDyn deck): known red, 12.64 pp over the 5 % band. Cause of the move: the S9 repair (T13, 2d72106): torque about the ring normal (9.8 deg off global z), skin-wall-length weighted estimator, band 0.20-0.85 z_tip instead of 0.30-0.90 (L19, L49). Attribution of the 17.64 % (L133, T80, logs/l3v2/p7w80/report.md, N20; N15 / N30 in brackets): S-7 is the S-1 GJ deficit (R1, +8.16 % mean, deck K66) accumulated from the root with a different weighting, not a global torsion effect and not an implementation defect.
+-    theta_shell / (M int (n.t)/GJ_shell(z) dz) = 1.0019 [1.0058 / 0.9982] with GJ_shell the S-1 extraction profile of the same mesh. Telescoping of the 17.64 pp: +1.00 reference (S-7 reads raw K66, S-1 reads 1/(K^-1)[5,5]), +17.78 S-1 GJ deficit integrated from the root [+17.25 / +18.34] (z < 0.2 z_tip +13.32, 0.2-0.85 +4.46), -1.14 S-7 ring estimator minus the S-1 integral [-0.42 / -1.83]; 8.17 pp of the 17.64 are accumulated in z < 0.2 z_tip where theta < 2.5e-4 deg and S-1 does not read. Independent shell: CalculiX S8R same mesh and force, shell/ccx 1.000620 over 0.2-0.85 (0.06 %): not our implementation. BeamDyn theta_BD / theta_ref66: deck 0.9568, SONATA own adhesive 1.0066, SONATA yaml as written 1.2203 (the L117 D1 input question, undecided). [2026-12-21, T8 of odd/tasks/sonata-style0-adoption.md, style 0 beside the style-2 numbers: the same BeamDyn S-7 read on the cutoff_style 0 table (T2 replicate 1, SONATA mesh 400) gives deck 0.9568 (unchanged, table-independent), SONATA own adhesive 0.9949, SONATA yaml as written 1.2028; measured by T5 (jobs s0t5_s0_s7 beside its style-2 control s0t5_ctl_s7, which reproduces 0.9568 / 1.0066 / 1.2203: PASS), logs/sonata_style0/t5/RESULT.md section 5 (D22), feature document L13. The 1.0066 and 1.2203 quoted above are the style-2 values and stay as history. Declared uncertainty of the style-0 table by reference: feature document L11 (EI_edge not mesh-converged at eta 0.45-0.50, eta 0.1 scatter, mass mesh excess with unmeasured stiffness effect, noadh unscreened; the style-0 noadh table has no replicate or convergence evidence). No independent arbiter exists for this BeamDyn ratio (CalculiX S8R equals the shell, T5 section 6). The anchor value 17.64 %, the 5 % band, the verdict and every measured value of this row are deck-referenced and are NOT changed; style 0 is not adopted as the reference (open question Q1, odd/tasks/sonata-style0-adoption.md; report logs/sonata_style0/t8/REPORT.md, L20).] Unexplained after the named terms 0.42 / 1.14 / 1.83 pp at N15 / N20 / N30 (criterion: within 2 pp: attributed, with three reservations: the closure does not close per band, the margin shrinks with N because the S-1 root-station GJ is not converged
+-    in N, the taper/Resal term was not isolated). Mesh: ratio 1.178330 / 1.176426 / 1.175126 at N15 / N20 / N30 (0.32 pp). The band (rtol 0.05) is not touched and the 17.64 % is not a stiffness gap (twist-weighted 12.6 %, value at 0.85 z_tip 15.6 %, root-removed rate 12.5 %): S-7''s band must not be read as the S-1 band. Verdict and the declare/decide item: contract.yaml. Repointed (L-S85, odd/tasks/gmsh-official-mesher.md) from the v1 test tests/validation/blade/test_iea15mw_s7_torsion.py::test_s7_global_torsion_ratio_within_band, deleted at c70247c, to its windIO v2 + gmsh twin. measured = not_measured: the v1 values live in history only, they came from another test on another mesh. Reference, tolerance and band unchanged. Re-measure with `tools/validation_matrix.py regression --group 34`. Earlier note: Corrected twice. 2026-10-10 (72f64de): the tip couple under-delivered the applied moment by kappa = 0.8978 at this mesh; with the load honoured the ratio read 1.046588. 2026-10-11 (E8):
+-    beam_twist_profile_deg integrated 1/GJ only up to the last BeamDyn station at or below each section and dropped the partial segment, under-stating the beam twist by 16% on average over the band (37% at worst). Integrated to z, the convergence record reads 0.9251 / 0.9227 / 0.8874 / 0.8670 at element_size 2.0 / 1.0 / 0.5 / 0.25, and about 0.861 derived at 0.125. The sectional-versus-global sign disagreement that E7 left open was this reference error: S-1 at HEAD gives +10.8% signed (12.7% mean |rel|, not the 23.9% its docstring states), on the same side. A counterfactual that moves the skin nodes to the laminate mid-surface closes the ratio to 0.973 at es=0.25. Evidence: issue #20, odd/tasks/s7-torsion-ratio.md sections E7 and E8, tools/diagnose_s7_beam_reference.py, tools/diagnose_oml_reference_surface.py.'
++    theta_shell / (M int (n.t)/GJ_shell(z) dz) = 1.0019 [1.0058 / 0.9982] with GJ_shell the S-1 extraction profile of the same mesh. Telescoping of the 17.64 pp: +1.00 reference (S-7 reads raw K66, S-1 reads 1/(K^-1)[5,5]), +17.78 S-1 GJ deficit integrated from the root [+17.25 / +18.34] (z < 0.2 z_tip +13.32, 0.2-0.85 +4.46), -1.14 S-7 ring estimator minus the S-1 integral [-0.42 / -1.83]; 8.17 pp of the 17.64 are accumulated in z < 0.2 z_tip where theta < 2.5e-4 deg and S-1 does not read. Independent shell: CalculiX S8R same mesh and force, shell/ccx 1.000620 over 0.2-0.85 (0.06 %): not our implementation. BeamDyn theta_BD / theta_ref66: deck 0.9568, SONATA own adhesive 1.0066, SONATA yaml as written 1.2203 (the L117 D1 input question, undecided). [2026-12-21, T8 of odd/tasks/sonata-style0-adoption.md, style 0 beside the style-2 numbers: the same BeamDyn S-7 read on the cutoff_style 0 table (T2 replicate 1, SONATA mesh 400) gives deck 0.9568 (unchanged, table-independent), SONATA own adhesive
++    0.9949, SONATA yaml as written 1.2028; measured by T5 (jobs s0t5_s0_s7 beside its style-2 control s0t5_ctl_s7, which reproduces 0.9568 / 1.0066 / 1.2203: PASS), logs/sonata_style0/t5/RESULT.md section 5 (D22), feature document L13. The 1.0066 and 1.2203 quoted above are the style-2 values and stay as history. Declared uncertainty of the style-0 table by reference: feature document L11 (EI_edge not mesh-converged at eta 0.45-0.50, eta 0.1 scatter, mass mesh excess with unmeasured stiffness effect, noadh unscreened; the style-0 noadh table has no replicate or convergence evidence). No independent arbiter exists for this BeamDyn ratio (CalculiX S8R equals the shell, T5 section 6). The anchor value 17.64 %, the 5 % band, the verdict and every measured value of this row are deck-referenced and are NOT changed; style 0 is not adopted as the reference (open question Q1, odd/tasks/sonata-style0-adoption.md; report logs/sonata_style0/t8/REPORT.md, L20).] Unexplained after the named terms 0.42
++    / 1.14 / 1.83 pp at N15 / N20 / N30 (criterion: within 2 pp: attributed, with three reservations: the closure does not close per band, the margin shrinks with N because the S-1 root-station GJ is not converged in N, the taper/Resal term was not isolated). Mesh: ratio 1.178330 / 1.176426 / 1.175126 at N15 / N20 / N30 (0.32 pp). The band (rtol 0.05) is not touched and the 17.64 % is not a stiffness gap (twist-weighted 12.6 %, value at 0.85 z_tip 15.6 %, root-removed rate 12.5 %): S-7''s band must not be read as the S-1 band. Verdict and the declare/decide item: contract.yaml. Repointed (L-S85, odd/tasks/gmsh-official-mesher.md) from the v1 test tests/validation/blade/test_iea15mw_s7_torsion.py::test_s7_global_torsion_ratio_within_band, deleted at c70247c, to its windIO v2 + gmsh twin. measured = not_measured: the v1 values live in history only, they came from another test on another mesh. Reference, tolerance and band unchanged. Re-measure with `tools/validation_matrix.py regression --group
++    34`. Earlier note: Corrected twice. 2026-10-10 (72f64de): the tip couple under-delivered the applied moment by kappa = 0.8978 at this mesh; with the load honoured the ratio read 1.046588. 2026-10-11 (E8): beam_twist_profile_deg integrated 1/GJ only up to the last BeamDyn station at or below each section and dropped the partial segment, under-stating the beam twist by 16% on average over the band (37% at worst). Integrated to z, the convergence record reads 0.9251 / 0.9227 / 0.8874 / 0.8670 at element_size 2.0 / 1.0 / 0.5 / 0.25, and about 0.861 derived at 0.125. The sectional-versus-global sign disagreement that E7 left open was this reference error: S-1 at HEAD gives +10.8% signed (12.7% mean |rel|, not the 23.9% its docstring states), on the same side. A counterfactual that moves the skin nodes to the laminate mid-surface closes the ratio to 0.973 at es=0.25. Evidence: issue #20, odd/tasks/s7-torsion-ratio.md sections E7 and E8, tools/diagnose_s7_beam_reference.py, tools/diagnose_oml_reference_surface.py.'
+   history:
+   - rev: f1c9e91
+     note: 'v1 measurement, NOT the current one (L-S85): taken on tests/validation/blade/test_iea15mw_s7_torsion.py::test_s7_global_torsion_ratio_within_band (deleted at c70247c, NuMAD mesh es 0.25 mid-surface), comparison ''rtol at line 107'': raw 1.07171, margin 7.1712 %, 2026-10-27. shell/beam tip twist ratio over the 0.3-0.9 span band vs BeamDyn blade deck of the official IEA 15 MW reference turbine (IEA-15-240-RWT_BeamDyn_blade.dat, K[5,5] per station), integrated as a Timoshenko torsion beam: 1.07171 vs 1 (error: 7.1712%, bound: 5.0000%)'
+diff -ru docs/validation/rows/57-prestress_centrifugal_analytic.yaml /scratch/leahk/eduardo.donestevez/tmp/t144_store/rows/57-prestress_centrifugal_analytic.yaml
+--- docs/validation/rows/57-prestress_centrifugal_analytic.yaml	2026-10-19 23:02:17.000000000 -0300
++++ /scratch/leahk/eduardo.donestevez/tmp/t144_store/rows/57-prestress_centrifugal_analytic.yaml	2026-12-27 20:38:48.000000000 -0300
+@@ -7,7 +7,7 @@
+   - tests/validation/element/test_prestress_centrifugal_analytic.py::test_prestress_matches_rotating_strip_closed_form[isotropic]
+   validates: prestress_matches_rotating_strip_closed_form
+   comparisons:
+-  - label: rtol at line 164
++  - label: rtol at line 165
+     asserted: true
+     reference:
+       kind: analytical
+@@ -15,7 +15,7 @@
+     tolerance:
+       kind: rtol
+       value: 0.00010416677083333334
+-      source: tests/validation/element/test_prestress_centrifugal_analytic.py:164
++      source: tests/validation/element/test_prestress_centrifugal_analytic.py:165
+       justified: true
+       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+     measured:
+@@ -35,7 +35,7 @@
+   - tests/validation/element/test_prestress_centrifugal_analytic.py::test_prestress_matches_rotating_strip_closed_form[symmetric]
+   validates: prestress_matches_rotating_strip_closed_form
+   comparisons:
+-  - label: rtol at line 164
++  - label: rtol at line 165
+     asserted: true
+     reference:
+       kind: analytical
+@@ -43,7 +43,7 @@
+     tolerance:
+       kind: rtol
+       value: 0.00010416677083333334
+-      source: tests/validation/element/test_prestress_centrifugal_analytic.py:164
++      source: tests/validation/element/test_prestress_centrifugal_analytic.py:165
+       justified: true
+       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+     measured:
+@@ -63,7 +63,7 @@
+   - tests/validation/element/test_prestress_centrifugal_analytic.py::test_prestress_matches_rotating_strip_closed_form[unsymmetric]
+   validates: prestress_matches_rotating_strip_closed_form
+   comparisons:
+-  - label: rtol at line 164
++  - label: rtol at line 165
+     asserted: true
+     reference:
+       kind: analytical
+@@ -71,7 +71,7 @@
+     tolerance:
+       kind: rtol
+       value: 0.00010416677083333334
+-      source: tests/validation/element/test_prestress_centrifugal_analytic.py:164
++      source: tests/validation/element/test_prestress_centrifugal_analytic.py:165
+       justified: true
+       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+     measured:
+@@ -91,7 +91,7 @@
+   - tests/validation/element/test_prestress_centrifugal_analytic.py::test_output_stress_differs_from_prestress_by_the_b_kappa_factor[symmetric]
+   validates: output_stress_differs_from_prestress_by_the_b_kappa_factor
+   comparisons:
+-  - label: rtol at line 178
++  - label: rtol at line 179
+     asserted: true
+     reference:
+       kind: analytical
+@@ -99,7 +99,7 @@
+     tolerance:
+       kind: rtol
+       value: 1.0e-06
+-      source: tests/validation/element/test_prestress_centrifugal_analytic.py:178
++      source: tests/validation/element/test_prestress_centrifugal_analytic.py:179
+       justified: true
+       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+     measured:
+@@ -119,7 +119,7 @@
+   - tests/validation/element/test_prestress_centrifugal_analytic.py::test_output_stress_differs_from_prestress_by_the_b_kappa_factor[unsymmetric]
+   validates: output_stress_differs_from_prestress_by_the_b_kappa_factor
+   comparisons:
+-  - label: rtol at line 178
++  - label: rtol at line 179
+     asserted: true
+     reference:
+       kind: analytical
+@@ -127,7 +127,7 @@
+     tolerance:
+       kind: rtol
+       value: 1.0e-06
+-      source: tests/validation/element/test_prestress_centrifugal_analytic.py:178
++      source: tests/validation/element/test_prestress_centrifugal_analytic.py:179
+       justified: true
+       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+     measured:
+diff -ru docs/validation/rows/68-bem_model_inputs.yaml /scratch/leahk/eduardo.donestevez/tmp/t144_store/rows/68-bem_model_inputs.yaml
+--- docs/validation/rows/68-bem_model_inputs.yaml	2026-11-23 22:19:09.000000000 -0300
++++ /scratch/leahk/eduardo.donestevez/tmp/t144_store/rows/68-bem_model_inputs.yaml	2026-12-27 20:39:07.000000000 -0300
+@@ -7,7 +7,7 @@
+   - tests/validation/bem/test_bem_prebend_polar_interp.py::test_polar_evaluation_equals_table_at_every_node
+   validates: polar_evaluation_equals_table_at_every_node
+   comparisons:
+-  - label: atol at line 92
++  - label: atol at line 95
+     asserted: true
+     reference:
+       kind: self
+@@ -15,13 +15,13 @@
+     tolerance:
+       kind: atol
+       value: 1.0e-12
+-      source: tests/validation/bem/test_bem_prebend_polar_interp.py:92
++      source: tests/validation/bem/test_bem_prebend_polar_interp.py:95
+       justified: true
+       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+     measured:
+       status: not_measured
+       margin_pct: null
+-  - label: atol at line 93
++  - label: atol at line 96
+     asserted: true
+     reference:
+       kind: self
+@@ -29,13 +29,13 @@
+     tolerance:
+       kind: atol
+       value: 1.0e-12
+-      source: tests/validation/bem/test_bem_prebend_polar_interp.py:93
++      source: tests/validation/bem/test_bem_prebend_polar_interp.py:96
+       justified: true
+       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+     measured:
+       status: not_measured
+       margin_pct: null
+-  - label: atol at line 94
++  - label: atol at line 97
+     asserted: true
+     reference:
+       kind: self
+@@ -43,7 +43,7 @@
+     tolerance:
+       kind: atol
+       value: 1.0e-12
+-      source: tests/validation/bem/test_bem_prebend_polar_interp.py:94
++      source: tests/validation/bem/test_bem_prebend_polar_interp.py:97
+       justified: true
+       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+     measured:
+@@ -58,7 +58,7 @@
+   - tests/validation/bem/test_bem_prebend_polar_interp.py::test_solution_cl_is_the_table_value_at_the_solved_alpha
+   validates: 'End to end: the Cl the BEM reports is the tabulated Cl at its own alpha.'
+   comparisons:
+-  - label: atol at line 111
++  - label: atol at line 114
+     asserted: true
+     reference:
+       kind: self
+@@ -66,7 +66,7 @@
+     tolerance:
+       kind: atol
+       value: 1.0e-06
+-      source: tests/validation/bem/test_bem_prebend_polar_interp.py:111
++      source: tests/validation/bem/test_bem_prebend_polar_interp.py:114
+       justified: true
+       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+     measured:

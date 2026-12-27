@@ -16,6 +16,47 @@ version: 1
 # for a test under this tree to be. Declaring the file here is what separates
 # "out of scope" from "forgotten", and `status` counts only the undeclared ones.
 out_of_scope:
+  # The 16 BEM files of the L5 two-way step (T15, T45-T141). They use plain asserts, so the extractor reads no
+  # comparison in them. Several do check against CCBlade itself; that is stated per entry, because the BEM is the source of the
+  # load and CCBlade is its own solver, so agreement proves conservation and conventions and not the physics of the load.
+  - files:
+      - tests/validation/bem/test_load_frame_local_tangent.py
+      - tests/validation/bem/test_load_integration_length.py
+      - tests/validation/bem/test_production_load_conservation.py
+      - tests/validation/bem/test_projector_weights_first_principles.py
+      - tests/validation/bem/test_section_force_output.py
+    reason: >-
+      Load transfer: the nodal resultants, directions and path weights the projector applies equal the ones
+      CCBlade integrates (its own defineCurvature / thrustTorque, or the same weights derived by hand). It is
+      conservation of the load our BEM produced, not a comparison of that load with an independent reference.
+      The OpenFAST comparison of the coupled result is outside the store (docs/validation_l5_two_way.md).
+  - files:
+      - tests/validation/bem/test_deformed_load_direction.py
+      - tests/validation/bem/test_deformed_moment_axis.py
+      - tests/validation/bem/test_deformed_precurve.py
+      - tests/validation/bem/test_deformed_presweep.py
+    reason: >-
+      The deformed-geometry feedback keys: rigid rotations and prescribed deflections give the exact angle or
+      the CCBlade solution of the rotated axis, the key off is the earlier path bit for bit, and the defaults
+      are the decided ones. Frame, sign and option guards on our own participant, no independent physical
+      reference.
+  - files:
+      - tests/validation/bem/test_section_rotation_bending_leak.py
+      - tests/validation/bem/test_twist_estimator_box_skin.py
+      - tests/validation/bem/test_twist_estimator_box_skin_t53.py
+      - tests/validation/bem/test_twist_estimator_flat_cut.py
+    reason: >-
+      The section-rotation estimators: an imposed rigid or affine field is read back exactly, a bending rotation
+      does not leak, fallbacks are named, and stored reads of our own tools are reproduced (a regression guard).
+      They show that an estimator reads the rotation of its definition; which definition is right against
+      OpenFAST is argued in docs/validation_l5_two_way.md.
+  - files:
+      - tests/validation/bem/test_prebend_guard.py
+      - tests/validation/bem/test_ring_grouping_production.py
+      - tests/validation/bem/test_tip_cap_ring_topology.py
+    reason: >-
+      Error handling and mesh topology: an unreadable prebend raises, every ring group is a closed ring, the tip
+      cap is not an aerodynamic section. Properties of our own data structures, no independent reference.
   - files:
       - tests/validation/blade/test_matched_pairs_order.py
     reason: >-
@@ -2036,3 +2077,51 @@ groups:
       annular-sector integral about the neutral axis. Tolerance per quantity = 2 % discretisation + the thin-wall
       bound of the laminate, written before the run. The analytical kind carries no bibliography key (a citation is
       only meaningful for a paper reference). Placed on L2 (composite and thin-walled sections against closed forms).
+
+  - id: '74'
+    title: >-
+      `tests/validation/fsi_analytic/test_case1_integrator_mass.py` (FSI analytic ladder, case 1: the production
+      Newmark stepper and its lumped mass)
+    slug: ladder_integrator_mass
+    reference_kind: analytical
+    source_files:
+      - tests/validation/fsi_analytic/test_case1_integrator_mass.py
+    provenance_note: >-
+      Added 2026-12-27 (T144, odd/tasks/l5-two-way.md). Closed isotropic box cantilever; the stepper is compared with the
+      exact Newmark recursion and modal sum of the same discrete model (independent of mesh convergence) and
+      the discrete frequency with Timoshenko beam theory on the finest mesh of its study. Bounds are those of the
+      ladder's pre-set (odd/tasks/fsi-analytic-ladder.md), not chosen here. LEFT OUT: the three comparisons of
+      test_step_load_peak_and_mean, whose bounds are computed from the modal content and cannot be read from the code.
+
+  - id: '75'
+    title: >-
+      `tests/validation/fsi_analytic/test_case2_rotating_operator.py` (FSI analytic ladder, case 2: the rotating-frame
+      operator of the rotor stepper)
+    slug: ladder_rotating_operator
+    reference_kind: analytical
+    source_files:
+      - tests/validation/fsi_analytic/test_case2_rotating_operator.py
+    provenance_note: >-
+      Added 2026-12-27 (T144, odd/tasks/l5-two-way.md). Rotating box cantilever: Newmark elongation on the discrete
+      rotating model, the Southwell coefficient against the rotating Euler-Bernoulli equation, and the
+      spin-softening sum rule. The tests named "red" remove a term and must fail the bound: controls, not residuals.
+
+  - id: '76'
+    title: >-
+      `tests/validation/fsi_analytic/test_case3_*.py` (FSI analytic ladder, case 3: torsional divergence of a box wing
+      through the production projector and twist read)
+    slug: ladder_torsional_divergence
+    reference_kind: analytical
+    source_files:
+      - tests/validation/fsi_analytic/test_case3_closed_form.py
+      - tests/validation/fsi_analytic/test_case3_load_conservation.py
+      - tests/validation/fsi_analytic/test_case3_static_flow.py
+      - tests/validation/fsi_analytic/test_case3_synthetic_law.py
+    provenance_note: >-
+      Added 2026-12-27 (T144, odd/tasks/l5-two-way.md). Reference: the closed form of torsional divergence (Hodges and
+      Pierce, static aeroelasticity), re-derived symbolically in the test. The flow is the production one without
+      preCICE; only the aerodynamic law is replaced by a linear strip law, so it validates the load and twist
+      transfer and the feedback, not the BEM. LEFT OUT: the twist profile and amplification comparisons of
+      test_case3_static_flow.py (one-way, two-way at 0.2 - 0.8 of divergence, sign check): their bounds come from
+      ladder_case3 helpers, which the extractor does not read. They are asserted by the tests and are the main result of
+      the case, so this group understates it.

@@ -7,7 +7,7 @@ rows:
   - tests/validation/parity/test_thin_walled_tube_moment_realization.py::test_production_shear_flow_moment_realisation_vs_bredt
   validates: Case A (independent hand-written shear flow) and case B (production realisation) on one tube.
   comparisons:
-  - label: rtol at line 191
+  - label: rtol at line 196
     asserted: true
     reference:
       kind: analytical
@@ -15,7 +15,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.05
-      source: tests/validation/parity/test_thin_walled_tube_moment_realization.py:191
+      source: tests/validation/parity/test_thin_walled_tube_moment_realization.py:196
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -26,7 +26,7 @@ rows:
       margin_pct: 0.3052
       text: 'shear-flow moment realisation interior twist rate vs Bredt''s T/GJ 2.75132e-05: 2.74292e-05 (error: 0.3052 %, bound: 5 %) PASS (tube files at c0049c3 (same solver code as 7dfe78d), logs/check/l3-tube-repin.log, 8 passed).'
       digest: 264e8b5e08a5c096
-  - label: rtol at line 201
+  - label: rtol at line 206
     asserted: true
     reference:
       kind: analytical
@@ -34,7 +34,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.05
-      source: tests/validation/parity/test_thin_walled_tube_moment_realization.py:201
+      source: tests/validation/parity/test_thin_walled_tube_moment_realization.py:206
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:

@@ -455,7 +455,7 @@ rows:
   - tests/validation/element/test_material_suite.py::TestIsoEquivalence::test_n_iso_plies_equal_single_layer_mitc4
   validates: 4 isotropic plies of h/4 each = 1 ply of h for MITC4Composite.
   comparisons:
-  - label: rtol at line 829
+  - label: rtol at line 869
     asserted: true
     reference:
       kind: self
@@ -463,7 +463,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.01
-      source: tests/validation/element/test_material_suite.py:829
+      source: tests/validation/element/test_material_suite.py:869
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -483,7 +483,7 @@ rows:
   - tests/validation/element/test_material_suite.py::TestIsoEquivalence::test_n_iso_plies_same_displacement
   validates: 4 iso plies give same tip displacement as single layer under Fy.
   comparisons:
-  - label: rtol at line 865
+  - label: rtol at line 905
     asserted: true
     reference:
       kind: self
@@ -491,7 +491,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.01
-      source: tests/validation/element/test_material_suite.py:865
+      source: tests/validation/element/test_material_suite.py:905
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -511,7 +511,7 @@ rows:
   - tests/validation/element/test_material_suite.py::TestABDMatrices::test_isotropic_ab_d_ratios
   validates: 'Isotropic single ply: D11 = A11 * h²/12.'
   comparisons:
-  - label: rtol at line 897
+  - label: rtol at line 937
     asserted: true
     reference:
       kind: analytical
@@ -519,7 +519,7 @@ rows:
     tolerance:
       kind: rtol
       value: 1.0e-06
-      source: tests/validation/element/test_material_suite.py:897
+      source: tests/validation/element/test_material_suite.py:937
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -539,7 +539,7 @@ rows:
   - tests/validation/element/test_material_suite.py::TestABDMatrices::test_asymmetric_b11_formula
   validates: '[0/90] B11 matches the A-matrix closed form and reverses with the stack.'
   comparisons:
-  - label: rtol at line 929
+  - label: rtol at line 969
     asserted: true
     reference:
       kind: analytical
@@ -547,7 +547,7 @@ rows:
     tolerance:
       kind: rtol
       value: 1.0e-09
-      source: tests/validation/element/test_material_suite.py:929
+      source: tests/validation/element/test_material_suite.py:969
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -567,7 +567,7 @@ rows:
   - tests/validation/element/test_material_suite.py::TestABDMatrices::test_a_matrix_single_ply
   validates: Single [0°] ply A11 = Q11 * h.
   comparisons:
-  - label: rtol at line 952
+  - label: rtol at line 992
     asserted: true
     reference:
       kind: analytical
@@ -575,7 +575,7 @@ rows:
     tolerance:
       kind: rtol
       value: 1.0e-10
-      source: tests/validation/element/test_material_suite.py:952
+      source: tests/validation/element/test_material_suite.py:992
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -595,7 +595,7 @@ rows:
   - tests/validation/element/test_material_suite.py::TestABDMatrices::test_d_matrix_single_ply
   validates: Single [0°] ply D11 = Q11 * h³/12.
   comparisons:
-  - label: rtol at line 968
+  - label: rtol at line 1008
     asserted: true
     reference:
       kind: analytical
@@ -603,7 +603,7 @@ rows:
     tolerance:
       kind: rtol
       value: 1.0e-10
-      source: tests/validation/element/test_material_suite.py:968
+      source: tests/validation/element/test_material_suite.py:1008
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -623,7 +623,7 @@ rows:
   - tests/validation/element/test_material_suite.py::TestABDMatrices::test_qbar_0_equals_q
   validates: Qbar at 0° must equal Q (no rotation).
   comparisons:
-  - label: rtol at line 994
+  - label: rtol at line 1034
     asserted: true
     reference:
       kind: self
@@ -631,7 +631,7 @@ rows:
     tolerance:
       kind: rtol
       value: 1.0e-10
-      source: tests/validation/element/test_material_suite.py:994
+      source: tests/validation/element/test_material_suite.py:1034
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -651,7 +651,7 @@ rows:
   - tests/validation/element/test_material_suite.py::TestABDMatrices::test_qbar_90_swaps_e1_e2
   validates: 'Qbar at 90°: Q11_bar = Q22 (0°) and Q22_bar = Q11 (0°).'
   comparisons:
-  - label: rtol at line 1008
+  - label: rtol at line 1048
     asserted: true
     reference:
       kind: self
@@ -659,7 +659,7 @@ rows:
     tolerance:
       kind: rtol
       value: 1.0e-10
-      source: tests/validation/element/test_material_suite.py:1008
+      source: tests/validation/element/test_material_suite.py:1048
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -670,7 +670,7 @@ rows:
       margin_pct: 0.0
       text: 'Qbar at 90 degrees, entry [0,0] vs our own unrotated stiffness Q, entry [1,1]: 0.0000% (bound: 0.0000%)'
       digest: 8911219cf0551533
-  - label: rtol at line 1015
+  - label: rtol at line 1055
     asserted: true
     reference:
       kind: self
@@ -678,7 +678,7 @@ rows:
     tolerance:
       kind: rtol
       value: 1.0e-10
-      source: tests/validation/element/test_material_suite.py:1015
+      source: tests/validation/element/test_material_suite.py:1055
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:

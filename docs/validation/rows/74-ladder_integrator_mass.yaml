@@ -1,0 +1,168 @@
+group: '74'
+rows:
+- id: ladder_integrator_mass.test_stepper_total_mass_is_rho_volume_ea.single
+  group: '74'
+  title: test_stepper_total_mass_is_rho_volume_each_direction
+  tests:
+  - tests/validation/fsi_analytic/test_case1_integrator_mass.py::test_stepper_total_mass_is_rho_volume_each_direction
+  validates: 'M1: with nothing constrained the stepper''s lumped mass sums to rho * volume in x, y and z.'
+  comparisons:
+  - label: rtol at line 97
+    asserted: true
+    reference:
+      kind: analytical
+      label: exact thin-wall mass rho * perimeter * t * L
+    tolerance:
+      kind: rtol
+      value: 1.0e-10
+      source: tests/validation/fsi_analytic/test_case1_integrator_mass.py:97
+      justified: true
+      justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+    measured:
+      status: not_measured
+      margin_pct: null
+  flags: []
+  notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
+- id: ladder_integrator_mass.test_stepper_lumped_mass_is_row_sum_by_r.single
+  group: '74'
+  title: test_stepper_lumped_mass_is_row_sum_by_reduced_row
+  tests:
+  - tests/validation/fsi_analytic/test_case1_integrator_mass.py::test_stepper_lumped_mass_is_row_sum_by_reduced_row
+  validates: 'M2: the stepper''s m_diag equals the independent row sum of |M| on the reduced rows.'
+  comparisons:
+  - label: rtol at line 115
+    asserted: true
+    reference:
+      kind: analytical
+      label: scipy row sum of |M| by reduced row
+    tolerance:
+      kind: rtol
+      value: 1.0e-12
+      source: tests/validation/fsi_analytic/test_case1_integrator_mass.py:115
+      justified: true
+      justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+    measured:
+      status: not_measured
+      margin_pct: null
+  flags: []
+  notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
+- id: ladder_integrator_mass.test_free_vibration_period_elongation.32
+  group: '74'
+  title: test_free_vibration_period_elongation[32]
+  tests:
+  - tests/validation/fsi_analytic/test_case1_integrator_mass.py::test_free_vibration_period_elongation[32]
+  validates: '(a): measured period of the stepper vs its own discrete model: Newmark elongation (omega dt)^2/12.'
+  comparisons:
+  - label: rtol at line 143
+    asserted: true
+    reference:
+      kind: analytical
+      label: exact Newmark recursion of the discrete first mode
+    tolerance:
+      kind: rtol
+      value: 1.0e-06
+      source: tests/validation/fsi_analytic/test_case1_integrator_mass.py:143
+      justified: true
+      justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+    measured:
+      status: not_measured
+      margin_pct: null
+  - label: rtol at line 146
+    asserted: true
+    reference:
+      kind: analytical
+      label: average-acceleration Newmark elongation (omega dt)^2/12
+    tolerance:
+      kind: rtol
+      value: 0.01
+      source: tests/validation/fsi_analytic/test_case1_integrator_mass.py:146
+      justified: true
+      justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+    measured:
+      status: not_measured
+      margin_pct: null
+  flags: []
+  notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
+- id: ladder_integrator_mass.test_free_vibration_period_elongation.64
+  group: '74'
+  title: test_free_vibration_period_elongation[64]
+  tests:
+  - tests/validation/fsi_analytic/test_case1_integrator_mass.py::test_free_vibration_period_elongation[64]
+  validates: '(a): measured period of the stepper vs its own discrete model: Newmark elongation (omega dt)^2/12.'
+  comparisons:
+  - label: rtol at line 143
+    asserted: true
+    reference:
+      kind: analytical
+      label: exact Newmark recursion of the discrete first mode
+    tolerance:
+      kind: rtol
+      value: 1.0e-06
+      source: tests/validation/fsi_analytic/test_case1_integrator_mass.py:143
+      justified: true
+      justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+    measured:
+      status: not_measured
+      margin_pct: null
+  - label: rtol at line 146
+    asserted: true
+    reference:
+      kind: analytical
+      label: average-acceleration Newmark elongation (omega dt)^2/12
+    tolerance:
+      kind: rtol
+      value: 0.01
+      source: tests/validation/fsi_analytic/test_case1_integrator_mass.py:146
+      justified: true
+      justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+    measured:
+      status: not_measured
+      margin_pct: null
+  flags: []
+  notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
+- id: ladder_integrator_mass.test_free_vibration_elongation_trend.single
+  group: '74'
+  title: test_free_vibration_elongation_trend
+  tests:
+  - tests/validation/fsi_analytic/test_case1_integrator_mass.py::test_free_vibration_elongation_trend
+  validates: '(a) trend: halving dt divides the elongation by 4.'
+  comparisons:
+  - label: rtol at line 166
+    asserted: true
+    reference:
+      kind: analytical
+      label: (dt_32/dt_64)^2 from the O(dt^2) elongation
+    tolerance:
+      kind: rtol
+      value: 0.03
+      source: tests/validation/fsi_analytic/test_case1_integrator_mass.py:166
+      justified: true
+      justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+    measured:
+      status: not_measured
+      margin_pct: null
+  flags: []
+  notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
+- id: ladder_integrator_mass.test_discrete_flap_frequency_vs_beam_ref.single
+  group: '74'
+  title: test_discrete_flap_frequency_vs_beam_reference
+  tests:
+  - tests/validation/fsi_analytic/test_case1_integrator_mass.py::test_discrete_flap_frequency_vs_beam_reference
+  validates: '(b): discrete (K, M_lump) first flap frequency vs the Timoshenko reference, two meshes.'
+  comparisons:
+  - label: rtol at line 193
+    asserted: true
+    reference:
+      kind: analytical
+      label: cantilever Timoshenko shear/rotary bending (bound of the parked closed-section benchmark)
+    tolerance:
+      kind: rtol
+      value: 0.02
+      source: tests/validation/fsi_analytic/test_case1_integrator_mass.py:193
+      justified: true
+      justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+    measured:
+      status: not_measured
+      margin_pct: null
+  flags: []
+  notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'

@@ -63,7 +63,7 @@ rows:
   - tests/validation/benchmarks/test_mitc3_benchmarks.py::test_equilibrium_path[1.5707963267948966--3.6338--6.3662]
   validates: Verify the UL incremental solve tracks the exact elastic curve at
   comparisons:
-  - label: rtol at line 377
+  - label: rtol at line 377 (label=u_tip)
     asserted: true
     reference:
       kind: paper
@@ -83,7 +83,7 @@ rows:
       margin_pct: 0.0782
       text: 'λ=0.50π u_tip vs the elastica reference table of Simo & Vu-Quoc (1986) and Bathe & Bolourchi (1979): 0.0782% (bound: 5.0000%)'
       digest: 9cf5fb96dcb8299f
-  - label: rtol at line 377
+  - label: rtol at line 377 (label=w_tip)
     asserted: true
     reference:
       kind: paper
@@ -112,7 +112,7 @@ rows:
   - tests/validation/benchmarks/test_mitc3_benchmarks.py::test_equilibrium_path[3.141592653589793--10.0--6.3662]
   validates: Verify the UL incremental solve tracks the exact elastic curve at
   comparisons:
-  - label: rtol at line 377
+  - label: rtol at line 377 (label=u_tip)
     asserted: true
     reference:
       kind: paper
@@ -132,7 +132,7 @@ rows:
       margin_pct: 0.1628
       text: 'λ=1.00π u_tip vs the elastica reference table of Simo & Vu-Quoc (1986) and Bathe & Bolourchi (1979): 0.1628% (bound: 5.0000%)'
       digest: 89414de93caf5780
-  - label: rtol at line 377
+  - label: rtol at line 377 (label=w_tip)
     asserted: true
     reference:
       kind: paper
@@ -161,7 +161,7 @@ rows:
   - tests/validation/benchmarks/test_mitc3_benchmarks.py::test_equilibrium_path[4.71238898038469--12.122--2.1221]
   validates: Verify the UL incremental solve tracks the exact elastic curve at
   comparisons:
-  - label: rtol at line 377
+  - label: rtol at line 377 (label=u_tip)
     asserted: true
     reference:
       kind: paper
@@ -181,7 +181,7 @@ rows:
       margin_pct: 0.034
       text: 'λ=1.50π u_tip vs the elastica reference table of Simo & Vu-Quoc (1986) and Bathe & Bolourchi (1979): 0.0340% (bound: 5.0000%)'
       digest: 3220c5f9ba429cf8
-  - label: rtol at line 377
+  - label: rtol at line 377 (label=w_tip)
     asserted: true
     reference:
       kind: paper
@@ -210,7 +210,7 @@ rows:
   - tests/validation/benchmarks/test_mitc3_benchmarks.py::test_equilibrium_path[6.283185307179586--10.0-0.0]
   validates: Verify the UL incremental solve tracks the exact elastic curve at
   comparisons:
-  - label: rtol at line 377
+  - label: rtol at line 377 (label=u_tip)
     asserted: true
     reference:
       kind: paper
@@ -225,7 +225,7 @@ rows:
     measured:
       status: not_measured
       margin_pct: null
-  - label: atol at line 385
+  - label: atol at line 385 (label=w_tip)
     asserted: true
     reference:
       kind: paper

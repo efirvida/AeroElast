@@ -1,0 +1,334 @@
+group: '76'
+rows:
+- id: ladder_torsional_divergence.test_code_matches_the_symbolic_solution.single
+  group: '76'
+  title: test_code_matches_the_symbolic_solution_and_its_derivatives
+  tests:
+  - tests/validation/fsi_analytic/test_case3_closed_form.py::test_code_matches_the_symbolic_solution_and_its_derivatives
+  validates: The implementation equals the symbolic expression, and satisfies the ODE through finite differences.
+  comparisons:
+  - label: rtol at line 62
+    asserted: true
+    reference:
+      kind: analytical
+      label: the symbolic expression, evaluated in float64
+    tolerance:
+      kind: rtol
+      value: 1.0e-14
+      source: tests/validation/fsi_analytic/test_case3_closed_form.py:62
+      justified: true
+      justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+    measured:
+      status: not_measured
+      margin_pct: null
+  - label: rtol at line 72
+    asserted: true
+    reference:
+      kind: analytical
+      label: theta'' + lam2 (theta + alpha0) = 0, central differences h = l/4000
+    tolerance:
+      kind: rtol
+      value: 1.0e-05
+      source: tests/validation/fsi_analytic/test_case3_closed_form.py:72
+      justified: true
+      justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+    measured:
+      status: not_measured
+      margin_pct: null
+  flags: []
+  notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
+- id: ladder_torsional_divergence.test_strip_and_total_force_and_moment_eq.no_twist_ac_ahead_min_norm
+  group: '76'
+  title: test_strip_and_total_force_and_moment_equal_the_analytic_load[no_twist-ac_ahead-min_norm]
+  tests:
+  - tests/validation/fsi_analytic/test_case3_load_conservation.py::test_strip_and_total_force_and_moment_equal_the_analytic_load[no_twist-ac_ahead-min_norm]
+  validates: strip_and_total_force_and_moment_equal_the_analytic_load
+  comparisons:
+  - label: rtol at line 81
+    asserted: true
+    reference:
+      kind: analytical
+      label: expected_force
+    tolerance:
+      kind: rtol
+      value: 1.0e-08
+      source: tests/validation/fsi_analytic/test_case3_load_conservation.py:81
+      justified: true
+      justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+    measured:
+      status: not_measured
+      margin_pct: null
+  flags: []
+  notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
+- id: ladder_torsional_divergence.test_strip_and_total_force_and_moment_eq.no_twist_ac_ahead_wall_flow
+  group: '76'
+  title: test_strip_and_total_force_and_moment_equal_the_analytic_load[no_twist-ac_ahead-wall_flow]
+  tests:
+  - tests/validation/fsi_analytic/test_case3_load_conservation.py::test_strip_and_total_force_and_moment_equal_the_analytic_load[no_twist-ac_ahead-wall_flow]
+  validates: strip_and_total_force_and_moment_equal_the_analytic_load
+  comparisons:
+  - label: rtol at line 81
+    asserted: true
+    reference:
+      kind: analytical
+      label: expected_force
+    tolerance:
+      kind: rtol
+      value: 1.0e-08
+      source: tests/validation/fsi_analytic/test_case3_load_conservation.py:81
+      justified: true
+      justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+    measured:
+      status: not_measured
+      margin_pct: null
+  flags: []
+  notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
+- id: ladder_torsional_divergence.test_strip_and_total_force_and_moment_eq.no_twist_ac_behind_min_norm
+  group: '76'
+  title: test_strip_and_total_force_and_moment_equal_the_analytic_load[no_twist-ac_behind-min_norm]
+  tests:
+  - tests/validation/fsi_analytic/test_case3_load_conservation.py::test_strip_and_total_force_and_moment_equal_the_analytic_load[no_twist-ac_behind-min_norm]
+  validates: strip_and_total_force_and_moment_equal_the_analytic_load
+  comparisons:
+  - label: rtol at line 81
+    asserted: true
+    reference:
+      kind: analytical
+      label: expected_force
+    tolerance:
+      kind: rtol
+      value: 1.0e-08
+      source: tests/validation/fsi_analytic/test_case3_load_conservation.py:81
+      justified: true
+      justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+    measured:
+      status: not_measured
+      margin_pct: null
+  flags: []
+  notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
+- id: ladder_torsional_divergence.test_strip_and_total_force_and_moment_eq.no_twist_ac_behind_wall_flow
+  group: '76'
+  title: test_strip_and_total_force_and_moment_equal_the_analytic_load[no_twist-ac_behind-wall_flow]
+  tests:
+  - tests/validation/fsi_analytic/test_case3_load_conservation.py::test_strip_and_total_force_and_moment_equal_the_analytic_load[no_twist-ac_behind-wall_flow]
+  validates: strip_and_total_force_and_moment_equal_the_analytic_load
+  comparisons:
+  - label: rtol at line 81
+    asserted: true
+    reference:
+      kind: analytical
+      label: expected_force
+    tolerance:
+      kind: rtol
+      value: 1.0e-08
+      source: tests/validation/fsi_analytic/test_case3_load_conservation.py:81
+      justified: true
+      justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+    measured:
+      status: not_measured
+      margin_pct: null
+  flags: []
+  notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
+- id: ladder_torsional_divergence.test_strip_and_total_force_and_moment_eq.twisted_ac_ahead_min_norm
+  group: '76'
+  title: test_strip_and_total_force_and_moment_equal_the_analytic_load[twisted-ac_ahead-min_norm]
+  tests:
+  - tests/validation/fsi_analytic/test_case3_load_conservation.py::test_strip_and_total_force_and_moment_equal_the_analytic_load[twisted-ac_ahead-min_norm]
+  validates: strip_and_total_force_and_moment_equal_the_analytic_load
+  comparisons:
+  - label: rtol at line 81
+    asserted: true
+    reference:
+      kind: analytical
+      label: expected_force
+    tolerance:
+      kind: rtol
+      value: 1.0e-08
+      source: tests/validation/fsi_analytic/test_case3_load_conservation.py:81
+      justified: true
+      justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+    measured:
+      status: not_measured
+      margin_pct: null
+  flags: []
+  notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
+- id: ladder_torsional_divergence.test_strip_and_total_force_and_moment_eq.twisted_ac_ahead_wall_flow
+  group: '76'
+  title: test_strip_and_total_force_and_moment_equal_the_analytic_load[twisted-ac_ahead-wall_flow]
+  tests:
+  - tests/validation/fsi_analytic/test_case3_load_conservation.py::test_strip_and_total_force_and_moment_equal_the_analytic_load[twisted-ac_ahead-wall_flow]
+  validates: strip_and_total_force_and_moment_equal_the_analytic_load
+  comparisons:
+  - label: rtol at line 81
+    asserted: true
+    reference:
+      kind: analytical
+      label: expected_force
+    tolerance:
+      kind: rtol
+      value: 1.0e-08
+      source: tests/validation/fsi_analytic/test_case3_load_conservation.py:81
+      justified: true
+      justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+    measured:
+      status: not_measured
+      margin_pct: null
+  flags: []
+  notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
+- id: ladder_torsional_divergence.test_strip_and_total_force_and_moment_eq.twisted_ac_behind_min_norm
+  group: '76'
+  title: test_strip_and_total_force_and_moment_equal_the_analytic_load[twisted-ac_behind-min_norm]
+  tests:
+  - tests/validation/fsi_analytic/test_case3_load_conservation.py::test_strip_and_total_force_and_moment_equal_the_analytic_load[twisted-ac_behind-min_norm]
+  validates: strip_and_total_force_and_moment_equal_the_analytic_load
+  comparisons:
+  - label: rtol at line 81
+    asserted: true
+    reference:
+      kind: analytical
+      label: expected_force
+    tolerance:
+      kind: rtol
+      value: 1.0e-08
+      source: tests/validation/fsi_analytic/test_case3_load_conservation.py:81
+      justified: true
+      justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+    measured:
+      status: not_measured
+      margin_pct: null
+  flags: []
+  notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
+- id: ladder_torsional_divergence.test_strip_and_total_force_and_moment_eq.twisted_ac_behind_wall_flow
+  group: '76'
+  title: test_strip_and_total_force_and_moment_equal_the_analytic_load[twisted-ac_behind-wall_flow]
+  tests:
+  - tests/validation/fsi_analytic/test_case3_load_conservation.py::test_strip_and_total_force_and_moment_equal_the_analytic_load[twisted-ac_behind-wall_flow]
+  validates: strip_and_total_force_and_moment_equal_the_analytic_load
+  comparisons:
+  - label: rtol at line 81
+    asserted: true
+    reference:
+      kind: analytical
+      label: expected_force
+    tolerance:
+      kind: rtol
+      value: 1.0e-08
+      source: tests/validation/fsi_analytic/test_case3_load_conservation.py:81
+      justified: true
+      justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+    measured:
+      status: not_measured
+      margin_pct: null
+  flags: []
+  notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
+- id: ladder_torsional_divergence.test_gj_is_bredt_and_converged_and_the_e.single
+  group: '76'
+  title: test_gj_is_bredt_and_converged_and_the_elastic_axis_is_the_section_centre
+  tests:
+  - tests/validation/fsi_analytic/test_case3_static_flow.py::test_gj_is_bredt_and_converged_and_the_elastic_axis_is_the_section_centre
+  validates: GJ (interior slope) vs Bredt-Batho, and its trend over meshes; shear centre of the doubly symmetric box at x = 0.
+  comparisons:
+  - label: rtol at line 90
+    asserted: true
+    reference:
+      kind: self
+      label: GJ on (240,16), the finest mesh (self-convergence of the torsion rigidity)
+    tolerance:
+      kind: rtol
+      value: 0.0005
+      source: tests/validation/fsi_analytic/test_case3_static_flow.py:90
+      justified: true
+      justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+    measured:
+      status: not_measured
+      margin_pct: null
+  - label: rtol at line 97
+    asserted: true
+    reference:
+      kind: analytical
+      label: Bredt-Batho G 4 A^2 t / p
+    tolerance:
+      kind: rtol
+      value: 0.01
+      source: tests/validation/fsi_analytic/test_case3_static_flow.py:97
+      justified: true
+      justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+    measured:
+      status: not_measured
+      margin_pct: null
+  flags: []
+  notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
+- id: ladder_torsional_divergence.test_law_values_by_hand_including_the_en.single
+  group: '76'
+  title: test_law_values_by_hand_including_the_end_strips
+  tests:
+  - tests/validation/fsi_analytic/test_case3_synthetic_law.py::test_law_values_by_hand_including_the_end_strips
+  validates: Np_k = q c a (alpha0 - theta_bem_k) * covered_k / dr_k; Tp = Mp = 0; thrust = sum(Np dr).
+  comparisons:
+  - label: rtol at line 59
+    asserted: true
+    reference:
+      kind: analytical
+      label: lift * cover
+    tolerance:
+      kind: rtol
+      value: 1.0e-13
+      source: tests/validation/fsi_analytic/test_case3_synthetic_law.py:59
+      justified: true
+      justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+    measured:
+      status: not_measured
+      margin_pct: null
+  - label: rtol at line 71
+    asserted: true
+    reference:
+      kind: analytical
+      label: Q * CHORD * LIFT_SLOPE * (ALPHA0 - twist - np.deg2rad(1.0)) * cover
+    tolerance:
+      kind: rtol
+      value: 1.0e-13
+      source: tests/validation/fsi_analytic/test_case3_synthetic_law.py:71
+      justified: true
+      justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+    measured:
+      status: not_measured
+      margin_pct: null
+  flags: []
+  notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
+- id: ladder_torsional_divergence.test_production_read_and_law_have_the_si.single
+  group: '76'
+  title: test_production_read_and_law_have_the_sign_the_closed_form_needs
+  tests:
+  - tests/validation/fsi_analytic/test_case3_synthetic_law.py::test_production_read_and_law_have_the_sign_the_closed_form_needs
+  validates: A rigid nose-up rotation field (about +z, leading edge +x going downwind) is read back and raises Np by q c a eps.
+  comparisons:
+  - label: rtol at line 128
+    asserted: true
+    reference:
+      kind: analytical
+      label: the imposed rigid rotation field (production read, skin tributary weights)
+    tolerance:
+      kind: rtol
+      value: 1.0e-09
+      source: tests/validation/fsi_analytic/test_case3_synthetic_law.py:128
+      justified: true
+      justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+    measured:
+      status: not_measured
+      margin_pct: null
+  - label: rtol at line 138
+    asserted: true
+    reference:
+      kind: analytical
+      label: Q * CHORD * LIFT_SLOPE * (ALPHA0 + expected) * cover
+    tolerance:
+      kind: rtol
+      value: 1.0e-08
+      source: tests/validation/fsi_analytic/test_case3_synthetic_law.py:138
+      justified: true
+      justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+    measured:
+      status: not_measured
+      margin_pct: null
+  flags: []
+  notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'

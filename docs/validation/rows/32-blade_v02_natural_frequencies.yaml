@@ -7,7 +7,7 @@ rows:
   - tests/validation/blade/v2/test_v2_iea15mw_v02_natural_frequencies.py::TestV2BladeNaturalFrequencies::test_1st_flapwise_frequency
   validates: 1st flapwise freq must be within ±5 % of 0.5585 Hz [R1][R4].
   comparisons:
-  - label: rtol at line 124
+  - label: rtol at line 127
     asserted: true
     reference:
       kind: paper
@@ -16,7 +16,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.05
-      source: tests/validation/blade/v2/test_v2_iea15mw_v02_natural_frequencies.py:124
+      source: tests/validation/blade/v2/test_v2_iea15mw_v02_natural_frequencies.py:127
       justified: true
       justification: 'Maintainer rule 2026-10-16: every L3 tolerance <= 5 %. The declared reference (NREL/TP-5000-75698 Table 5-2) describes the v1.0 blade while the decks and the yaml are v1.1 (finding 2026-10-16), so it is not an arbiter (K4): a fail is reported, a pass would not validate.'
     measured:
@@ -40,7 +40,7 @@ rows:
   - tests/validation/blade/v2/test_v2_iea15mw_v02_natural_frequencies.py::TestV2BladeNaturalFrequencies::test_1st_edgewise_frequency
   validates: 1st edgewise freq must be within ±10 % of 0.6406 Hz [R1][R4].
   comparisons:
-  - label: rtol at line 147
+  - label: rtol at line 149
     asserted: true
     reference:
       kind: paper
@@ -49,7 +49,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.05
-      source: tests/validation/blade/v2/test_v2_iea15mw_v02_natural_frequencies.py:147
+      source: tests/validation/blade/v2/test_v2_iea15mw_v02_natural_frequencies.py:149
       justified: true
       justification: 'Maintainer rule 2026-10-16: every L3 tolerance <= 5 %. The declared reference (NREL/TP-5000-75698 Table 5-2) describes the v1.0 blade while the decks and the yaml are v1.1 (finding 2026-10-16), so it is not an arbiter (K4): a fail is reported, a pass would not validate.'
     measured:

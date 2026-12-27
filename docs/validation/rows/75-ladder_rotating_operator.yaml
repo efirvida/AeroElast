@@ -1,0 +1,782 @@
+group: '75'
+rows:
+- id: ladder_rotating_operator.test_a_stepper_period_elongation_is_newm.0_0_y
+  group: '75'
+  title: test_a_stepper_period_elongation_is_newmark_on_the_discrete_rotating_model[0.0-y]
+  tests:
+  - tests/validation/fsi_analytic/test_case2_rotating_operator.py::test_a_stepper_period_elongation_is_newmark_on_the_discrete_rotating_model[0.0-y]
+  validates: '(a): Coriolis off; T_meas/T_eig - 1 = (omega dt)^2/12 and the history is the discrete mode.'
+  comparisons:
+  - label: rtol at line 158 (n_per=32)
+    asserted: true
+    reference:
+      kind: analytical
+      label: average-acceleration Newmark elongation (omega dt)^2/12 on the scipy eigenpair of K + K_G + K_SP
+    tolerance:
+      kind: rtol
+      value: 0.01
+      source: tests/validation/fsi_analytic/test_case2_rotating_operator.py:158
+      justified: true
+      justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+    measured:
+      status: not_measured
+      margin_pct: null
+  - label: rtol at line 162 (n_per=32)
+    asserted: true
+    reference:
+      kind: analytical
+      label: exact Newmark recursion u_0 cos(2 pi n / N) of the discrete mode
+    tolerance:
+      kind: rtol
+      value: 1.0e-06
+      source: tests/validation/fsi_analytic/test_case2_rotating_operator.py:162
+      justified: true
+      justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+    measured:
+      status: not_measured
+      margin_pct: null
+  - label: rtol at line 158 (n_per=64)
+    asserted: true
+    reference:
+      kind: analytical
+      label: average-acceleration Newmark elongation (omega dt)^2/12 on the scipy eigenpair of K + K_G + K_SP
+    tolerance:
+      kind: rtol
+      value: 0.01
+      source: tests/validation/fsi_analytic/test_case2_rotating_operator.py:158
+      justified: true
+      justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+    measured:
+      status: not_measured
+      margin_pct: null
+  - label: rtol at line 162 (n_per=64)
+    asserted: true
+    reference:
+      kind: analytical
+      label: exact Newmark recursion u_0 cos(2 pi n / N) of the discrete mode
+    tolerance:
+      kind: rtol
+      value: 1.0e-06
+      source: tests/validation/fsi_analytic/test_case2_rotating_operator.py:162
+      justified: true
+      justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+    measured:
+      status: not_measured
+      margin_pct: null
+  - label: rtol at line 166
+    asserted: true
+    reference:
+      kind: analytical
+      label: elongation ratio (dt_32 / dt_64)^2
+    tolerance:
+      kind: rtol
+      value: 0.03
+      source: tests/validation/fsi_analytic/test_case2_rotating_operator.py:166
+      justified: true
+      justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+    measured:
+      status: not_measured
+      margin_pct: null
+  flags: []
+  notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
+- id: ladder_rotating_operator.test_a_stepper_period_elongation_is_newm.0_0_x
+  group: '75'
+  title: test_a_stepper_period_elongation_is_newmark_on_the_discrete_rotating_model[0.0-x]
+  tests:
+  - tests/validation/fsi_analytic/test_case2_rotating_operator.py::test_a_stepper_period_elongation_is_newmark_on_the_discrete_rotating_model[0.0-x]
+  validates: '(a): Coriolis off; T_meas/T_eig - 1 = (omega dt)^2/12 and the history is the discrete mode.'
+  comparisons:
+  - label: rtol at line 158 (n_per=32)
+    asserted: true
+    reference:
+      kind: analytical
+      label: average-acceleration Newmark elongation (omega dt)^2/12 on the scipy eigenpair of K + K_G + K_SP
+    tolerance:
+      kind: rtol
+      value: 0.01
+      source: tests/validation/fsi_analytic/test_case2_rotating_operator.py:158
+      justified: true
+      justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+    measured:
+      status: not_measured
+      margin_pct: null
+  - label: rtol at line 162 (n_per=32)
+    asserted: true
+    reference:
+      kind: analytical
+      label: exact Newmark recursion u_0 cos(2 pi n / N) of the discrete mode
+    tolerance:
+      kind: rtol
+      value: 1.0e-06
+      source: tests/validation/fsi_analytic/test_case2_rotating_operator.py:162
+      justified: true
+      justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+    measured:
+      status: not_measured
+      margin_pct: null
+  - label: rtol at line 158 (n_per=64)
+    asserted: true
+    reference:
+      kind: analytical
+      label: average-acceleration Newmark elongation (omega dt)^2/12 on the scipy eigenpair of K + K_G + K_SP
+    tolerance:
+      kind: rtol
+      value: 0.01
+      source: tests/validation/fsi_analytic/test_case2_rotating_operator.py:158
+      justified: true
+      justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+    measured:
+      status: not_measured
+      margin_pct: null
+  - label: rtol at line 162 (n_per=64)
+    asserted: true
+    reference:
+      kind: analytical
+      label: exact Newmark recursion u_0 cos(2 pi n / N) of the discrete mode
+    tolerance:
+      kind: rtol
+      value: 1.0e-06
+      source: tests/validation/fsi_analytic/test_case2_rotating_operator.py:162
+      justified: true
+      justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+    measured:
+      status: not_measured
+      margin_pct: null
+  - label: rtol at line 166
+    asserted: true
+    reference:
+      kind: analytical
+      label: elongation ratio (dt_32 / dt_64)^2
+    tolerance:
+      kind: rtol
+      value: 0.03
+      source: tests/validation/fsi_analytic/test_case2_rotating_operator.py:166
+      justified: true
+      justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+    measured:
+      status: not_measured
+      margin_pct: null
+  flags: []
+  notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
+- id: ladder_rotating_operator.test_a_stepper_period_elongation_is_newm.0_4_y
+  group: '75'
+  title: test_a_stepper_period_elongation_is_newmark_on_the_discrete_rotating_model[0.4-y]
+  tests:
+  - tests/validation/fsi_analytic/test_case2_rotating_operator.py::test_a_stepper_period_elongation_is_newmark_on_the_discrete_rotating_model[0.4-y]
+  validates: '(a): Coriolis off; T_meas/T_eig - 1 = (omega dt)^2/12 and the history is the discrete mode.'
+  comparisons:
+  - label: rtol at line 158 (n_per=32)
+    asserted: true
+    reference:
+      kind: analytical
+      label: average-acceleration Newmark elongation (omega dt)^2/12 on the scipy eigenpair of K + K_G + K_SP
+    tolerance:
+      kind: rtol
+      value: 0.01
+      source: tests/validation/fsi_analytic/test_case2_rotating_operator.py:158
+      justified: true
+      justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+    measured:
+      status: not_measured
+      margin_pct: null
+  - label: rtol at line 162 (n_per=32)
+    asserted: true
+    reference:
+      kind: analytical
+      label: exact Newmark recursion u_0 cos(2 pi n / N) of the discrete mode
+    tolerance:
+      kind: rtol
+      value: 1.0e-06
+      source: tests/validation/fsi_analytic/test_case2_rotating_operator.py:162
+      justified: true
+      justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+    measured:
+      status: not_measured
+      margin_pct: null
+  - label: rtol at line 158 (n_per=64)
+    asserted: true
+    reference:
+      kind: analytical
+      label: average-acceleration Newmark elongation (omega dt)^2/12 on the scipy eigenpair of K + K_G + K_SP
+    tolerance:
+      kind: rtol
+      value: 0.01
+      source: tests/validation/fsi_analytic/test_case2_rotating_operator.py:158
+      justified: true
+      justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+    measured:
+      status: not_measured
+      margin_pct: null
+  - label: rtol at line 162 (n_per=64)
+    asserted: true
+    reference:
+      kind: analytical
+      label: exact Newmark recursion u_0 cos(2 pi n / N) of the discrete mode
+    tolerance:
+      kind: rtol
+      value: 1.0e-06
+      source: tests/validation/fsi_analytic/test_case2_rotating_operator.py:162
+      justified: true
+      justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+    measured:
+      status: not_measured
+      margin_pct: null
+  - label: rtol at line 166
+    asserted: true
+    reference:
+      kind: analytical
+      label: elongation ratio (dt_32 / dt_64)^2
+    tolerance:
+      kind: rtol
+      value: 0.03
+      source: tests/validation/fsi_analytic/test_case2_rotating_operator.py:166
+      justified: true
+      justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+    measured:
+      status: not_measured
+      margin_pct: null
+  flags: []
+  notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
+- id: ladder_rotating_operator.test_a_stepper_period_elongation_is_newm.0_4_x
+  group: '75'
+  title: test_a_stepper_period_elongation_is_newmark_on_the_discrete_rotating_model[0.4-x]
+  tests:
+  - tests/validation/fsi_analytic/test_case2_rotating_operator.py::test_a_stepper_period_elongation_is_newmark_on_the_discrete_rotating_model[0.4-x]
+  validates: '(a): Coriolis off; T_meas/T_eig - 1 = (omega dt)^2/12 and the history is the discrete mode.'
+  comparisons:
+  - label: rtol at line 158 (n_per=32)
+    asserted: true
+    reference:
+      kind: analytical
+      label: average-acceleration Newmark elongation (omega dt)^2/12 on the scipy eigenpair of K + K_G + K_SP
+    tolerance:
+      kind: rtol
+      value: 0.01
+      source: tests/validation/fsi_analytic/test_case2_rotating_operator.py:158
+      justified: true
+      justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+    measured:
+      status: not_measured
+      margin_pct: null
+  - label: rtol at line 162 (n_per=32)
+    asserted: true
+    reference:
+      kind: analytical
+      label: exact Newmark recursion u_0 cos(2 pi n / N) of the discrete mode
+    tolerance:
+      kind: rtol
+      value: 1.0e-06
+      source: tests/validation/fsi_analytic/test_case2_rotating_operator.py:162
+      justified: true
+      justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+    measured:
+      status: not_measured
+      margin_pct: null
+  - label: rtol at line 158 (n_per=64)
+    asserted: true
+    reference:
+      kind: analytical
+      label: average-acceleration Newmark elongation (omega dt)^2/12 on the scipy eigenpair of K + K_G + K_SP
+    tolerance:
+      kind: rtol
+      value: 0.01
+      source: tests/validation/fsi_analytic/test_case2_rotating_operator.py:158
+      justified: true
+      justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+    measured:
+      status: not_measured
+      margin_pct: null
+  - label: rtol at line 162 (n_per=64)
+    asserted: true
+    reference:
+      kind: analytical
+      label: exact Newmark recursion u_0 cos(2 pi n / N) of the discrete mode
+    tolerance:
+      kind: rtol
+      value: 1.0e-06
+      source: tests/validation/fsi_analytic/test_case2_rotating_operator.py:162
+      justified: true
+      justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+    measured:
+      status: not_measured
+      margin_pct: null
+  - label: rtol at line 166
+    asserted: true
+    reference:
+      kind: analytical
+      label: elongation ratio (dt_32 / dt_64)^2
+    tolerance:
+      kind: rtol
+      value: 0.03
+      source: tests/validation/fsi_analytic/test_case2_rotating_operator.py:166
+      justified: true
+      justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+    measured:
+      status: not_measured
+      margin_pct: null
+  flags: []
+  notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
+- id: ladder_rotating_operator.test_a_stepper_period_elongation_is_newm.0_8_y
+  group: '75'
+  title: test_a_stepper_period_elongation_is_newmark_on_the_discrete_rotating_model[0.8-y]
+  tests:
+  - tests/validation/fsi_analytic/test_case2_rotating_operator.py::test_a_stepper_period_elongation_is_newmark_on_the_discrete_rotating_model[0.8-y]
+  validates: '(a): Coriolis off; T_meas/T_eig - 1 = (omega dt)^2/12 and the history is the discrete mode.'
+  comparisons:
+  - label: rtol at line 158 (n_per=32)
+    asserted: true
+    reference:
+      kind: analytical
+      label: average-acceleration Newmark elongation (omega dt)^2/12 on the scipy eigenpair of K + K_G + K_SP
+    tolerance:
+      kind: rtol
+      value: 0.01
+      source: tests/validation/fsi_analytic/test_case2_rotating_operator.py:158
+      justified: true
+      justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+    measured:
+      status: not_measured
+      margin_pct: null
+  - label: rtol at line 162 (n_per=32)
+    asserted: true
+    reference:
+      kind: analytical
+      label: exact Newmark recursion u_0 cos(2 pi n / N) of the discrete mode
+    tolerance:
+      kind: rtol
+      value: 1.0e-06
+      source: tests/validation/fsi_analytic/test_case2_rotating_operator.py:162
+      justified: true
+      justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+    measured:
+      status: not_measured
+      margin_pct: null
+  - label: rtol at line 158 (n_per=64)
+    asserted: true
+    reference:
+      kind: analytical
+      label: average-acceleration Newmark elongation (omega dt)^2/12 on the scipy eigenpair of K + K_G + K_SP
+    tolerance:
+      kind: rtol
+      value: 0.01
+      source: tests/validation/fsi_analytic/test_case2_rotating_operator.py:158
+      justified: true
+      justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+    measured:
+      status: not_measured
+      margin_pct: null
+  - label: rtol at line 162 (n_per=64)
+    asserted: true
+    reference:
+      kind: analytical
+      label: exact Newmark recursion u_0 cos(2 pi n / N) of the discrete mode
+    tolerance:
+      kind: rtol
+      value: 1.0e-06
+      source: tests/validation/fsi_analytic/test_case2_rotating_operator.py:162
+      justified: true
+      justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+    measured:
+      status: not_measured
+      margin_pct: null
+  - label: rtol at line 166
+    asserted: true
+    reference:
+      kind: analytical
+      label: elongation ratio (dt_32 / dt_64)^2
+    tolerance:
+      kind: rtol
+      value: 0.03
+      source: tests/validation/fsi_analytic/test_case2_rotating_operator.py:166
+      justified: true
+      justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+    measured:
+      status: not_measured
+      margin_pct: null
+  flags: []
+  notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
+- id: ladder_rotating_operator.test_a_stepper_period_elongation_is_newm.0_8_x
+  group: '75'
+  title: test_a_stepper_period_elongation_is_newmark_on_the_discrete_rotating_model[0.8-x]
+  tests:
+  - tests/validation/fsi_analytic/test_case2_rotating_operator.py::test_a_stepper_period_elongation_is_newmark_on_the_discrete_rotating_model[0.8-x]
+  validates: '(a): Coriolis off; T_meas/T_eig - 1 = (omega dt)^2/12 and the history is the discrete mode.'
+  comparisons:
+  - label: rtol at line 158 (n_per=32)
+    asserted: true
+    reference:
+      kind: analytical
+      label: average-acceleration Newmark elongation (omega dt)^2/12 on the scipy eigenpair of K + K_G + K_SP
+    tolerance:
+      kind: rtol
+      value: 0.01
+      source: tests/validation/fsi_analytic/test_case2_rotating_operator.py:158
+      justified: true
+      justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+    measured:
+      status: not_measured
+      margin_pct: null
+  - label: rtol at line 162 (n_per=32)
+    asserted: true
+    reference:
+      kind: analytical
+      label: exact Newmark recursion u_0 cos(2 pi n / N) of the discrete mode
+    tolerance:
+      kind: rtol
+      value: 1.0e-06
+      source: tests/validation/fsi_analytic/test_case2_rotating_operator.py:162
+      justified: true
+      justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+    measured:
+      status: not_measured
+      margin_pct: null
+  - label: rtol at line 158 (n_per=64)
+    asserted: true
+    reference:
+      kind: analytical
+      label: average-acceleration Newmark elongation (omega dt)^2/12 on the scipy eigenpair of K + K_G + K_SP
+    tolerance:
+      kind: rtol
+      value: 0.01
+      source: tests/validation/fsi_analytic/test_case2_rotating_operator.py:158
+      justified: true
+      justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+    measured:
+      status: not_measured
+      margin_pct: null
+  - label: rtol at line 162 (n_per=64)
+    asserted: true
+    reference:
+      kind: analytical
+      label: exact Newmark recursion u_0 cos(2 pi n / N) of the discrete mode
+    tolerance:
+      kind: rtol
+      value: 1.0e-06
+      source: tests/validation/fsi_analytic/test_case2_rotating_operator.py:162
+      justified: true
+      justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+    measured:
+      status: not_measured
+      margin_pct: null
+  - label: rtol at line 166
+    asserted: true
+    reference:
+      kind: analytical
+      label: elongation ratio (dt_32 / dt_64)^2
+    tolerance:
+      kind: rtol
+      value: 0.03
+      source: tests/validation/fsi_analytic/test_case2_rotating_operator.py:166
+      justified: true
+      justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+    measured:
+      status: not_measured
+      margin_pct: null
+  flags: []
+  notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
+- id: ladder_rotating_operator.test_a_stepper_period_elongation_is_newm.1_2_y
+  group: '75'
+  title: test_a_stepper_period_elongation_is_newmark_on_the_discrete_rotating_model[1.2-y]
+  tests:
+  - tests/validation/fsi_analytic/test_case2_rotating_operator.py::test_a_stepper_period_elongation_is_newmark_on_the_discrete_rotating_model[1.2-y]
+  validates: '(a): Coriolis off; T_meas/T_eig - 1 = (omega dt)^2/12 and the history is the discrete mode.'
+  comparisons:
+  - label: rtol at line 158 (n_per=32)
+    asserted: true
+    reference:
+      kind: analytical
+      label: average-acceleration Newmark elongation (omega dt)^2/12 on the scipy eigenpair of K + K_G + K_SP
+    tolerance:
+      kind: rtol
+      value: 0.01
+      source: tests/validation/fsi_analytic/test_case2_rotating_operator.py:158
+      justified: true
+      justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+    measured:
+      status: not_measured
+      margin_pct: null
+  - label: rtol at line 162 (n_per=32)
+    asserted: true
+    reference:
+      kind: analytical
+      label: exact Newmark recursion u_0 cos(2 pi n / N) of the discrete mode
+    tolerance:
+      kind: rtol
+      value: 1.0e-06
+      source: tests/validation/fsi_analytic/test_case2_rotating_operator.py:162
+      justified: true
+      justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+    measured:
+      status: not_measured
+      margin_pct: null
+  - label: rtol at line 158 (n_per=64)
+    asserted: true
+    reference:
+      kind: analytical
+      label: average-acceleration Newmark elongation (omega dt)^2/12 on the scipy eigenpair of K + K_G + K_SP
+    tolerance:
+      kind: rtol
+      value: 0.01
+      source: tests/validation/fsi_analytic/test_case2_rotating_operator.py:158
+      justified: true
+      justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+    measured:
+      status: not_measured
+      margin_pct: null
+  - label: rtol at line 162 (n_per=64)
+    asserted: true
+    reference:
+      kind: analytical
+      label: exact Newmark recursion u_0 cos(2 pi n / N) of the discrete mode
+    tolerance:
+      kind: rtol
+      value: 1.0e-06
+      source: tests/validation/fsi_analytic/test_case2_rotating_operator.py:162
+      justified: true
+      justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+    measured:
+      status: not_measured
+      margin_pct: null
+  - label: rtol at line 166
+    asserted: true
+    reference:
+      kind: analytical
+      label: elongation ratio (dt_32 / dt_64)^2
+    tolerance:
+      kind: rtol
+      value: 0.03
+      source: tests/validation/fsi_analytic/test_case2_rotating_operator.py:166
+      justified: true
+      justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+    measured:
+      status: not_measured
+      margin_pct: null
+  flags: []
+  notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
+- id: ladder_rotating_operator.test_a_stepper_period_elongation_is_newm.1_2_x
+  group: '75'
+  title: test_a_stepper_period_elongation_is_newmark_on_the_discrete_rotating_model[1.2-x]
+  tests:
+  - tests/validation/fsi_analytic/test_case2_rotating_operator.py::test_a_stepper_period_elongation_is_newmark_on_the_discrete_rotating_model[1.2-x]
+  validates: '(a): Coriolis off; T_meas/T_eig - 1 = (omega dt)^2/12 and the history is the discrete mode.'
+  comparisons:
+  - label: rtol at line 158 (n_per=32)
+    asserted: true
+    reference:
+      kind: analytical
+      label: average-acceleration Newmark elongation (omega dt)^2/12 on the scipy eigenpair of K + K_G + K_SP
+    tolerance:
+      kind: rtol
+      value: 0.01
+      source: tests/validation/fsi_analytic/test_case2_rotating_operator.py:158
+      justified: true
+      justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+    measured:
+      status: not_measured
+      margin_pct: null
+  - label: rtol at line 162 (n_per=32)
+    asserted: true
+    reference:
+      kind: analytical
+      label: exact Newmark recursion u_0 cos(2 pi n / N) of the discrete mode
+    tolerance:
+      kind: rtol
+      value: 1.0e-06
+      source: tests/validation/fsi_analytic/test_case2_rotating_operator.py:162
+      justified: true
+      justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+    measured:
+      status: not_measured
+      margin_pct: null
+  - label: rtol at line 158 (n_per=64)
+    asserted: true
+    reference:
+      kind: analytical
+      label: average-acceleration Newmark elongation (omega dt)^2/12 on the scipy eigenpair of K + K_G + K_SP
+    tolerance:
+      kind: rtol
+      value: 0.01
+      source: tests/validation/fsi_analytic/test_case2_rotating_operator.py:158
+      justified: true
+      justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+    measured:
+      status: not_measured
+      margin_pct: null
+  - label: rtol at line 162 (n_per=64)
+    asserted: true
+    reference:
+      kind: analytical
+      label: exact Newmark recursion u_0 cos(2 pi n / N) of the discrete mode
+    tolerance:
+      kind: rtol
+      value: 1.0e-06
+      source: tests/validation/fsi_analytic/test_case2_rotating_operator.py:162
+      justified: true
+      justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+    measured:
+      status: not_measured
+      margin_pct: null
+  - label: rtol at line 166
+    asserted: true
+    reference:
+      kind: analytical
+      label: elongation ratio (dt_32 / dt_64)^2
+    tolerance:
+      kind: rtol
+      value: 0.03
+      source: tests/validation/fsi_analytic/test_case2_rotating_operator.py:166
+      justified: true
+      justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+    measured:
+      status: not_measured
+      margin_pct: null
+  flags: []
+  notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
+- id: ladder_rotating_operator.test_a_flap_is_blind_to_spin_softening.single
+  group: '75'
+  title: test_a_flap_is_blind_to_spin_softening
+  tests:
+  - tests/validation/fsi_analytic/test_case2_rotating_operator.py::test_a_flap_is_blind_to_spin_softening
+  validates: 'Frame check inside (a): axis +y, so K_SP has no y row; dropping it moves the flap frequency < 1e-3.'
+  comparisons:
+  - label: rtol at line 221
+    asserted: true
+    reference:
+      kind: analytical
+      label: K_SP = -Omega^2 m (I - n n^T) has no entry along the axis (flap)
+    tolerance:
+      kind: rtol
+      value: 0.001
+      source: tests/validation/fsi_analytic/test_case2_rotating_operator.py:221
+      justified: true
+      justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+    measured:
+      status: not_measured
+      margin_pct: null
+  flags: []
+  notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
+- id: ladder_rotating_operator.test_b_southwell_and_frequency_mesh_tren.y
+  group: '75'
+  title: test_b_southwell_and_frequency_mesh_trend_vs_beam[y]
+  tests:
+  - tests/validation/fsi_analytic/test_case2_rotating_operator.py::test_b_southwell_and_frequency_mesh_trend_vs_beam[y]
+  validates: '(b): the production stepper''s rotating frequency against Wright et al. / the rotating Ritz beam.'
+  comparisons:
+  - label: rtol at line 292
+    asserted: true
+    reference:
+      kind: analytical
+      label: rotating Euler-Bernoulli ODE finite-speed Southwell coefficient (rotating_beam_ritz); Wright et al. 1982 low-speed limit
+    tolerance:
+      kind: rtol
+      value: 0.03
+      source: tests/validation/fsi_analytic/test_case2_rotating_operator.py:292
+      justified: true
+      justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+    measured:
+      status: not_measured
+      margin_pct: null
+  - label: rtol at line 296
+    asserted: true
+    reference:
+      kind: analytical
+      label: sqrt(f_Timoshenko^2 + K_Ritz (Omega/2pi)^2)
+    tolerance:
+      kind: rtol
+      value: 0.02
+      source: tests/validation/fsi_analytic/test_case2_rotating_operator.py:296
+      justified: true
+      justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+    measured:
+      status: not_measured
+      margin_pct: null
+  flags: []
+  notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
+- id: ladder_rotating_operator.test_b_southwell_and_frequency_mesh_tren.x
+  group: '75'
+  title: test_b_southwell_and_frequency_mesh_trend_vs_beam[x]
+  tests:
+  - tests/validation/fsi_analytic/test_case2_rotating_operator.py::test_b_southwell_and_frequency_mesh_trend_vs_beam[x]
+  validates: '(b): the production stepper''s rotating frequency against Wright et al. / the rotating Ritz beam.'
+  comparisons:
+  - label: rtol at line 292
+    asserted: true
+    reference:
+      kind: analytical
+      label: rotating Euler-Bernoulli ODE finite-speed Southwell coefficient (rotating_beam_ritz); Wright et al. 1982 low-speed limit
+    tolerance:
+      kind: rtol
+      value: 0.03
+      source: tests/validation/fsi_analytic/test_case2_rotating_operator.py:292
+      justified: true
+      justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+    measured:
+      status: not_measured
+      margin_pct: null
+  - label: rtol at line 296
+    asserted: true
+    reference:
+      kind: analytical
+      label: sqrt(f_Timoshenko^2 + K_Ritz (Omega/2pi)^2)
+    tolerance:
+      kind: rtol
+      value: 0.02
+      source: tests/validation/fsi_analytic/test_case2_rotating_operator.py:296
+      justified: true
+      justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+    measured:
+      status: not_measured
+      margin_pct: null
+  flags: []
+  notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
+- id: ladder_rotating_operator.test_c_frame_and_sum_rule_at_the_finest.single
+  group: '75'
+  title: test_c_frame_and_sum_rule_at_the_finest_mesh
+  tests:
+  - tests/validation/fsi_analytic/test_case2_rotating_operator.py::test_c_frame_and_sum_rule_at_the_finest_mesh
+  validates: '(c) at the finest mesh: K of every (axis, mode) vs Ritz (3 %) and the sum rule (2 %).'
+  comparisons:
+  - label: rtol at line 347
+    asserted: true
+    reference:
+      kind: analytical
+      label: rotating_beam_ritz finite-speed coefficient (minus 1 in the rotation plane)
+    tolerance:
+      kind: rtol
+      value: 0.03
+      source: tests/validation/fsi_analytic/test_case2_rotating_operator.py:347
+      justified: true
+      justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+    measured:
+      status: not_measured
+      margin_pct: null
+  - label: rtol at line 351
+    asserted: true
+    reference:
+      kind: analytical
+      label: spin-softening sum rule, K difference = 1
+    tolerance:
+      kind: rtol
+      value: 0.02
+      source: tests/validation/fsi_analytic/test_case2_rotating_operator.py:351
+      justified: true
+      justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+    measured:
+      status: not_measured
+      margin_pct: null
+  - label: rtol at line 353
+    asserted: true
+    reference:
+      kind: analytical
+      label: spin-softening sum rule, K difference = 1
+    tolerance:
+      kind: rtol
+      value: 0.02
+      source: tests/validation/fsi_analytic/test_case2_rotating_operator.py:353
+      justified: true
+      justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+    measured:
+      status: not_measured
+      margin_pct: null
+  flags: []
+  notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'

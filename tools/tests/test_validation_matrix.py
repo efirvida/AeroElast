@@ -2211,6 +2211,50 @@ def test_a_single_execution_site_carries_no_binding() -> None:
     assert sites[0].dynamic is False
 
 
+_NESTED_HELPER_WITH_A_BRANCH = """\
+@pytest.mark.parametrize("lam,u_ref,w_ref", TABLE)
+def test_case(lam, u_ref, w_ref):
+    def _check(val, ref, label):
+        if CONDITION:
+            assert_residual_below(val, tol=0.05, kind="paper", reference_name="table", what=label)
+        else:
+            assert_residual_below(val, atol=0.5, kind="paper", reference_name="table", what=label)
+
+    _check(solve(lam), u_ref, "u_tip")
+    _check(solve(lam), w_ref, "w_tip")
+"""
+
+
+@pytest.mark.parametrize(
+    ("condition", "params", "expected"),
+    [
+        # Both references are of order one or more: the relative branch runs twice.
+        ("abs(ref) >= 1.0", "1.57--3.6338--6.3662", [("rtol", "u_tip"), ("rtol", "w_tip")]),
+        # The closed circle: w returns to zero and only its check is a distance in metres.
+        ("abs(ref) >= 1.0", "6.28--10.0-0.0", [("rtol", "u_tip"), ("atol", "w_tip")]),
+        # A node id does not keep the sign, and `val` is computed: neither branch is knowable, so both
+        # sites are read once where the helper is defined, as before.
+        ("ref >= 1.0", "1.57--3.6338--6.3662", [("rtol", None), ("atol", None)]),
+        ("abs(val) >= 1.0", "1.57--3.6338--6.3662", [("rtol", None), ("atol", None)]),
+    ],
+)
+def test_a_nested_helper_emits_the_branch_each_call_runs(
+    condition: str, params: str, expected: list[tuple[str, str | None]]
+) -> None:
+    """One comparison per call of a local helper, on the branch the node's own reference selects.
+
+    The equilibrium-path tests of groups 15 and 16 print two relative residuals at 0.5, 1.0 and 1.5 pi.
+    Reading the helper body once gave one relative and one absolute bound there, so `coherence` kept
+    calling the hand-corrected rows (1463314d) stale and its refresh dropped twelve measured margins.
+    """
+    module = _load_tool_module()
+    tree = ast.parse(_NESTED_HELPER_WITH_A_BRANCH.replace("CONDITION", condition))
+    func = next(node for node in tree.body if isinstance(node, ast.FunctionDef))
+    sites, _ = module.tolerance_sites(func, module.module_constants(tree), params)
+
+    assert [(site.kind, (site.binding or {}).get("label")) for site in sites] == expected
+
+
 def test_a_geometric_tolerance_is_not_a_comparison() -> None:
     """`atol=` on a node search bounds nothing about a result: only assertion calls are read.
 
