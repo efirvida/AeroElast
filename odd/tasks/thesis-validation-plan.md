@@ -31,7 +31,7 @@ sensitivity). Work outside the current step needs the user's explicit go-ahead.
 - T2 | S1-S3 | parent+workers | done (L4; odd/tasks/l3-closure.md, odd/tasks/l3-outboard-section-stiffness.md L30-L35) | step 2: list the L3 rows per torque path, decide close vs declare, sensitivity runs
 - T3 | S2 S3 | parent+workers | done (L5; odd/tasks/l4-bem-rigid-closure.md L14) | step 3: BEM vs AeroDyn (rigid), matched options
 - T4 | S2 S3 | parent+workers | merged into T5 as its one-way gate (L13; odd/tasks/l5-one-way.md T20 + odd/tasks/l5-two-way.md T1-T2) | step 4: one-way coupling
-- T5 | S2 S3 | parent+workers | CLOSED 2026-12-26 by user decision (odd/tasks/l5-two-way.md L299: T128 table accepted, dead load production, declaration with measured attribution, Zhou rows T131 on two meshes; T131 verification entered after L299); opened L13 | step 5: two-way coupling vs OpenFAST and Zhou, flexible-minus-rigid deltas
+- T5 | S2 S3 | parent+workers | CLOSED 2026-12-27 by user decision (odd/tasks/l5-two-way.md L317, which replaces the declaration of L299: two limits of the linear shell and one of the beam reference declared with their numbers, and the partial compensation behind D3 and F1 stated; first closed 2026-12-26, L299: T128 table accepted, dead load production, declaration with measured attribution, Zhou rows T131 on two meshes; T131 verification entered after L299); opened L13 | step 5: two-way coupling vs OpenFAST and Zhou, flexible-minus-rigid deltas
 
 ## Log
 
