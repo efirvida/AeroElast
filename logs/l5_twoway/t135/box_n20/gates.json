@@ -1,0 +1,145 @@
+{
+ "case": "box_n20",
+ "stand_in": false,
+ "task": "T135",
+ "estimator": "box_skin",
+ "run": "/scratch/leahk/eduardo.donestevez/l5_twoway/t135/box_n20-11801338",
+ "partner": "cut_n20",
+ "partner_run": "/scratch/leahk/eduardo.donestevez/l5_twoway/t126/cut_n20-11800099",
+ "ref": "/scratch/leahk/eduardo.donestevez/l5_twoway/t64/n20_sv_tight60_t64_kgu_false-11790528",
+ "log": [
+  "/scratch/leahk/eduardo.donestevez/fem-shell/logs/l5_twoway/t135/run-l5t135_box_n20-11801338.out"
+ ],
+ "preset_rev1_sha256": "b8703d71699321428bb9f718f6c37734b184217cf87df12d7c427368d6ceccac",
+ "coupling_mesh": [
+  33091,
+  33138
+ ],
+ "box_gate": {
+  "name": "estimator lines of fluid.log (box_skin)",
+  "lines": [
+   "BEM twist estimator box_skin: 43 of 53 strips read the box"
+  ],
+  "flat_cut_line": null,
+  "box_strips": 43,
+  "n_strips": 53,
+  "fallback_strips": [
+   0,
+   1,
+   2,
+   3,
+   37,
+   48,
+   49,
+   50,
+   51,
+   52
+  ],
+  "rows_bracketed_by_fallback": [],
+  "pass": true
+ },
+ "fallback_strips": [
+  0,
+  1,
+  2,
+  3,
+  37,
+  48,
+  49,
+  50,
+  51,
+  52
+ ],
+ "partner_fallback_strips": [
+  0
+ ],
+ "root_failures": "recorded, none",
+ "opened": true,
+ "gates": [
+  {
+   "name": "G-S job COMPLETED 0:0",
+   "pass": true,
+   "job": "11801338",
+   "state": "COMPLETED|0:0"
+  },
+  {
+   "name": "SLURM log: both participants exit 0, COMPLETE",
+   "pass": true
+  },
+  {
+   "name": "in-job proof T135 PROOF OK",
+   "pass": true
+  },
+  {
+   "name": "case = production case + exactly the recorded lines",
+   "pass": true,
+   "job_line_true": true,
+   "repeated_check": true
+  },
+  {
+   "name": "health (T61 verdict and drift)",
+   "healthy": true,
+   "pass": true,
+   "t61_verdict": {
+    "healthy": true,
+    "reached_span": true,
+    "converged_ok": true,
+    "converged": 5999,
+    "converged_minimum": 5999,
+    "ratio": 1.0551618521410124,
+    "ratio_limit": 1.5,
+    "non_finite": 0,
+    "growth_new": 1.0,
+    "growth_limit": 1.001,
+    "growth_ok": true,
+    "root_search_read_window": 0,
+    "root_search_ok": true
+   },
+   "drift": {
+    "power": -3.990219523527998e-07,
+    "thrust": -2.1479705109696485e-07,
+    "torque": -3.895432251887853e-07
+   },
+   "drift_limit": 0.0001,
+   "drift_ok": true,
+   "root_failures": {
+    "status": "recorded, none",
+    "unknown": false,
+    "read_window_converged": 0,
+    "rows": 443,
+    "windows_with_failure": 53,
+    "fluid_log_nan_lines": 10376
+   },
+   "root_failures_unknown": false
+  },
+  {
+   "name": "root-search failures recorded and observable",
+   "pass": true,
+   "status": "recorded, none"
+  },
+  {
+   "name": "estimator lines of fluid.log (box_skin)",
+   "lines": [
+    "BEM twist estimator box_skin: 43 of 53 strips read the box"
+   ],
+   "flat_cut_line": null,
+   "box_strips": 43,
+   "n_strips": 53,
+   "fallback_strips": [
+    0,
+    1,
+    2,
+    3,
+    37,
+    48,
+    49,
+    50,
+    51,
+    52
+   ],
+   "rows_bracketed_by_fallback": [],
+   "pass": true
+  }
+ ],
+ "failed": []
+}

@@ -1,0 +1,50 @@
+job 11801338 T135 (box_n20, estimator box_skin, N20) start 2026-12-26T23:08:57-03:00 snapshot=/scratch/leahk/eduardo.donestevez/tmp/l5_t135/snap smoke=false maxt=0.4 dryonly=false partition=sequana_cpu node=sdumont6066
+pre-set README.md rev1 OK: b8703d71699321428bb9f718f6c37734b184217cf87df12d7c427368d6ceccac
+snapshot COMMIT: HEAD 137b3dffb5d8646999192372d2905574e3c92592
+CASES ccc82221b1c1507c22fc5e8bc259999b7f02206f
+snapshot files equal its SHA256 list (226 files)
+snapshot src/aeroelast equals commit 137b3dffb5d8646999192372d2905574e3c92592; tool and case equal commit ccc82221b1c1507c22fc5e8bc259999b7f02206f
+snapshot .so md5 (T34): 8d1ae33ad5c32e2b6310420b5b270fb6
+case diff against the production case (run 11790528's case/): exactly the lines of expected_case_diff_box_n20.txt may differ
+--- ref/fluid.yaml
++++ case/fluid.yaml
+@@ -45,0 +46 @@
++  twist_estimator: box_skin       # T135 (L310): the rotation of the skin between the outer shear-web junctions (T61), fed to the BEM
+case differs from the production case by exactly the lines of expected_case_diff_box_n20.txt: True
+T135 PROOF imports /scratch/leahk/eduardo.donestevez/tmp/l5_t135/snap/src/aeroelast/__init__.py /scratch/leahk/eduardo.donestevez/tmp/l5_t135/snap/src/_aeroelast/__init__.py /scratch/leahk/eduardo.donestevez/tmp/l5_t135/snap/src/aeroelast/solvers/bem/fsi_participant.py /scratch/leahk/eduardo.donestevez/tmp/l5_t135/snap/src/aeroelast/solvers/bem/section_contour.py /scratch/leahk/eduardo.donestevez/tmp/l5_t135/snap/src/aeroelast/core/mesh/gmsh_blade.py /scratch/leahk/eduardo.donestevez/tmp/l5_t135/snap/src/aeroelast/models/blade/numad/mesh_gen/gmsh_skin.py
+T135 PROOF keys: {'deformed_twist': True, 'deformed_radius': True, 'deformed_precurve': True, 'deformed_presweep': True, 'deformed_load_direction': None, 'deformed_moment_axis': None, 'twist_estimator': 'box_skin', 'wall_flow_realisation': False, 'cone_structure': True, 'tilt': -6.0, 'precone': -4.0, 'wind_speed': 10.59} omega 0.7916813487046279 kg_use_deformed_coords False
+T135 PROOF estimator box_skin (expected box_skin) follower direction False axis False
+T135 PROOF fluid mesher: GmshBladeMesh yaml=IEA-15-240-RWT.yaml sizing=chord-scaled chord_divisions=20 span_aspect=1 min_band_elements=2 min_band_fraction=1 skin_reference=mid eta_bounds=(0.0, 1.0) tip_cap=True web_min_thickness=0.001
+T135 PROOF solid mesher: GmshBladeMesh yaml=IEA-15-240-RWT.yaml sizing=chord-scaled chord_divisions=20 span_aspect=1 min_band_elements=2 min_band_fraction=1 skin_reference=mid eta_bounds=(0.0, 1.0) tip_cap=True web_min_thickness=0.001
+T135 PROOF OK
+env overrides that reach the mesher: []
+snapshot HEAD 137b3dffb5d8646999192372d2905574e3c92592
+CASES ccc82221b1c1507c22fc5e8bc259999b7f02206f
+snapshot src digest 9e19bfb1f2e0323ff281c5795256ca61129dcad852dc6d0b4bd4a74166076bb6
+.so md5 8d1ae33ad5c32e2b6310420b5b270fb6
+script 62b3f2ca73db0f1e741ea389086b972e2567f4bf9c4783d1082b509b32cd33e8
+b8703d71699321428bb9f718f6c37734b184217cf87df12d7c427368d6ceccac  README.md  rev1
+9bfa61ba9242fe3eeef1a817b64145c1fb4277beada350e72258f13a1041e524  fluid.yaml
+0e6ffe9bf8fa4f4a8cd98c25b4210db597e24833320d0c5ed90bdd2b55377495  precice-config.xml
+0db4c7823e5dd579ff9c2f146c0ebf99840b693db08dfca8737b4a85c25729ee  solid.yaml
+run=/scratch/leahk/eduardo.donestevez/l5_twoway/t135/box_n20-11801338 start 2026-12-26T23:10:06-03:00
+estimator lines of fluid.log at 2026-12-26T23:13:41-03:00:
+23:13:17 [INFO] BEM twist weights: skin_arc (66210 skin wall edges)
+23:13:21 [INFO] BEM twist estimator box_skin: 43 of 53 strips read the box
+23:13:21 [WARNING] BEM twist estimator box_skin: strips [0, 1, 2, 3, 37, 48, 49, 50, 51, 52] have no junction window within 1.0 m (or fewer than three box nodes) and read the ring (production) estimator
+fluid exit 0, solid exit 0, end 2026-12-27T03:40:07-03:00
+fluid coupling iterations logged: 35139
+bem_root_failures.csv: 443 rows after the header
+==> /scratch/leahk/eduardo.donestevez/l5_twoway/t135/box_n20-11801338/solid.log <==
+[Post-processing]
+
+Simulation completed successfully.
+
+==> /scratch/leahk/eduardo.donestevez/l5_twoway/t135/box_n20-11801338/fluid.log <==
+WARNING! could be spelling mistake, etc!
+There is one unused database option. It is:
+Option left: name:-pc_factor_mat_solver_type value: mumps source: environment
+estimator lines of fluid.log:
+23:13:21 [INFO] BEM twist estimator box_skin: 43 of 53 strips read the box
+23:13:21 [WARNING] BEM twist estimator box_skin: strips [0, 1, 2, 3, 37, 48, 49, 50, 51, 52] have no junction window within 1.0 m (or fewer than three box nodes) and read the ring (production) estimator
+T135 box_n20 COMPLETE
