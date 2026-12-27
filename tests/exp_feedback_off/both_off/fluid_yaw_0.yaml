@@ -1,3 +1,9 @@
+# T139 (2026-12-27) FACT: on today's code this case runs with BOTH feedbacks ON. `deformed_twist: false` and
+# `deformed_radius: false` stand at the TOP LEVEL of this file, where no code reads them; the participant reads
+# `bem.deformed_twist` / `bem.deformed_radius` (since a8130d00, 2026-11-15).
+# Read at the top level only by the code of 2026-09-23 (5234b489) to 2026-10-04 (merge 26ffe6ee); the keys were NOT moved
+# (any stored result of this experiment was produced with what the case really ran). The participant now names them in a
+# WARNING at start. Record: logs/l5_twoway/t139/cases.md.
 participant: Fluid
 config_file: ../precice-config.xml
 coupling_mesh: Fluid-Mesh

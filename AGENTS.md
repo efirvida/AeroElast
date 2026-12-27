@@ -202,10 +202,10 @@ full-suite measurement before a merge.
 - Open after the closure, none of it an agent's to decide: the geometrically nonlinear static of the shell on the real blade; a
   twist read for the span where the skin is outside linear validity (`box_skin` as implemented steps at the tip: the webs end at
   z 112.2 m and the tip strips fall back to the ring); for L3 the taper bend-twist term against a tapered beam reference and the
-  root to 0.3 R; the causes of the Zhou gaps (Z5, Z6, Z8); the provenance items of the OpenFAST reference listed in L320 (0R blade
-  built from a resampled-airfoil yaml, single-precision binary, `UA_Mod` 0 in the committed deck manifest against 3 in the deck).
+  root to 0.3 R; the causes of the Zhou gaps (Z5, Z6, Z8); the provenance of the OpenFAST reference is settled
+  (section 4.10 of the validation record; F1 is +3.76 % against 0R and -0.22 % against the official-yaml build).
 - Traps found at the closure: `logs/` is git-ignored, so evidence must be added with `git add -f` (the closing table itself was
-  on disk only until 2026-12-27); a case key outside the `bem:` block is silently ignored (`tests/exp_feedback_off/*` are
+  on disk only until 2026-12-27); a case key no code reads is ignored, with a WARNING since T139 (`tests/exp_feedback_off/*` are
   feedback-ON cases; `include_pitching_moment` is read by no code); cases, templates and stored-run tools written before T127 are
   pinned to `twist_estimator: ring` (T136, helper `tools/l5tw_t136_pin.py`); five tool tests SKIP silently when their scratch
   path is absent; the runs start impulsively (`omega_ramp_time: 0`, `force_ramp_time: 0`) and every non-converged window is at
@@ -283,7 +283,7 @@ full-suite measurement before a merge.
   entry. `scripts/known-red-full.txt` holds 28 entries in 13 files (the 4 `test_fsi_output_switch` reds were added on 2026-12-26, job 11800872; the 24 before them: v2 blade S-1 sectional (4), V-02
   natural frequencies (3), S-7 torsion (1), S-2 LC4 (1), BeamDyn p20 modal (3), rated twist (3), blade
   twist mechanism (2), BEM load-frame guards (3), wall-flow fallback (1), deformed-geometry twist (1),
-  gmsh adapter dispatch (1), BeamDyn static reference build (1)). In no registry and red: 2 tests of `tools/tests/test_l5tw_t114_sbatch.py` (cause not investigated, L322). Recorded 2026-12-07 at 7200164d and
+  gmsh adapter dispatch (1), BeamDyn static reference build (1)). `check.sh full` does not run `tools/tests` (`testpaths = ["tests"]`): 10 of its 3823 tests are red and in no registry (list and causes: `logs/l5_twoway/t140/RESULT.md` section 7). Recorded 2026-12-07 at 7200164d and
   partially re-derived since; the last partial stamp (2026-12-17, 66ab20bc+dirty) removed the tube
   projection and `test_rated_twist_under_production_loads` ids. The BEM suite
   `tests/validation/bem tests/bem` closes at 4 known-red failures: 3 in

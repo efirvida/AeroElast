@@ -616,7 +616,7 @@ BEM participant (`fluid.yaml`, block `bem`):
 | `dynamic_viscosity` | 1.81206e-05 | `deformed_load_direction` | absent (dead load) |
 | `hub_height` | 150.0 | `deformed_moment_axis` | absent (dead load) |
 | `n_blades` | 3 | `wall_flow_realisation` | false (min-norm distribution) |
-| `hub_radius` | 3.97 | `include_pitching_moment` | true |
+| `hub_radius` | 3.97 | `include_pitching_moment` | true in the file; read by no code (T139): `Mp` is always applied |
 | `tilt` | -6.0 | `default_re` | 1.0e7 |
 | `precone` | -4.0 | `neuralfoil_model` | large |
 | `cone_structure` | true | `viterna_ar`, `viterna_confidence_threshold` | 17.0, 0.5 |

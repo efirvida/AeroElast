@@ -1,3 +1,8 @@
+# T139 (2026-12-27) FACT: on today's code this case runs with the pitching moment Mp APPLIED. `include_pitching_moment: false`
+# stands at the top level of this file and NO code reads a key of that name, in any block: the projector always applies Mp.
+# Read at the top level only by the code of 2026-09-23 (5234b489) to 2026-10-04 (merge 26ffe6ee); the key was NOT moved
+# (any stored result of this experiment was produced with what the case really ran). The participant now names it in a
+# WARNING at start. Record: logs/l5_twoway/t139/cases.md.
 participant: Fluid
 config_file: ../precice-config.xml
 coupling_mesh: Fluid-Mesh

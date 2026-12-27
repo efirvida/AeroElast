@@ -1,0 +1,14 @@
+## tests/exp_feedback_off/twist_off/fluid_yaw_0.yaml
+WARNING aeroelast.solvers.bem.fsi_participant: [BEM-FSI] 1 case key(s) that no code reads, IGNORED (the case runs as if they were absent): `deformed_twist` at top level is not read; the participant reads `bem.deformed_twist`
+## tests/exp_feedback_off/radius_off/fluid_yaw_0.yaml
+WARNING aeroelast.solvers.bem.fsi_participant: [BEM-FSI] 1 case key(s) that no code reads, IGNORED (the case runs as if they were absent): `deformed_radius` at top level is not read; the participant reads `bem.deformed_radius`
+## tests/exp_feedback_off/both_off/fluid_yaw_0.yaml
+WARNING aeroelast.solvers.bem.fsi_participant: [BEM-FSI] 2 case key(s) that no code reads, IGNORED (the case runs as if they were absent): `deformed_radius` at top level is not read; the participant reads `bem.deformed_radius` | `deformed_twist` at top level is not read; the participant reads `bem.deformed_twist`
+## tests/smoke_fix/mp_off/fluid_yaw_0.yaml
+WARNING aeroelast.solvers.bem.fsi_participant: [BEM-FSI] 1 case key(s) that no code reads, IGNORED (the case runs as if they were absent): `include_pitching_moment` at top level is not read; no block reads a key of that name (read at the top level from 2026-09-23 (5234b489) until the merge 26ffe6ee (2026-10-04) dropped it; the projector always applies the pitching moment Mp when the BEM result carries one)
+## tests/exp_twist_feedback_off/yaw_0/fluid_yaw_0.yaml
+(no line)
+## cases/l5_twoway_rated/t126_cut_n20/fluid.yaml
+WARNING aeroelast.solvers.bem.fsi_participant: [BEM-FSI] 1 case key(s) that no code reads, IGNORED (the case runs as if they were absent): `bem.include_pitching_moment` is not read; no block reads a key of that name (read at the top level from 2026-09-23 (5234b489) until the merge 26ffe6ee (2026-10-04) dropped it; the projector always applies the pitching moment Mp when the BEM result carries one)
+## tests/smoke_fix/base_fix/fluid_yaw_0.yaml
+(no line)

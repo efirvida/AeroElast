@@ -324,6 +324,7 @@ from aeroelast.models.blade.aerodynamics import (
     BladeAero,
     load_blade_aero,
 )
+from aeroelast.solvers.bem import case_keys
 from aeroelast.solvers.bem.engine import BEMResult, BEMSolver
 from aeroelast.solvers.bem.force_projection import (
     RING_EDGE_SLOPE,
@@ -607,7 +608,7 @@ class BEMFSIParticipant:
         BEM operating conditions and solver options.  Recognised keys:
 
         * ``wind_speed``           – free-stream wind speed [m/s]
-        * ``omega``                – rotor angular velocity [RPM]
+        * ``omega``                – rotor angular velocity [rad/s] (converted to RPM for CCBlade)
         * ``pitch``                – collective pitch angle [deg]
         * ``azimuth``              – blade azimuth angle [deg] (default 0)
         * ``air_density``          – ρ [kg/m³] (default 1.225)
@@ -717,6 +718,11 @@ class BEMFSIParticipant:
         self._mesh = mesh
         self._blade_aero = blade_aero
         self._bem_cfg = bem_config
+        # T139: name the keys of the ``bem`` block that no code reads (a WARNING; nothing else
+        # changes).  The other blocks are named by ``build_from_config``, which sees the whole case.
+        self._unread_case_keys: dict[str, list[str]] = case_keys.warn_unread_case_keys(
+            {"bem": bem_config}, logger, blocks=("bem",)
+        )
         follower_load_direction_enabled(bem_config)  # T58: refuse the key without the deformed precurve at construction
         if follower_moment_axis_enabled(bem_config):
             logger.info(
@@ -986,6 +992,7 @@ class BEMFSIParticipant:
         self._output_folder.mkdir(parents=True, exist_ok=True)
         self._init_root_failure_csv()
         self._write_twist_estimator_record()
+        self._write_unread_case_keys_record()
 
         _coupling_meshes = {self._coupling_mesh: self._ref_coords}
         if self._omega_mesh is not None:
@@ -1133,6 +1140,18 @@ class BEMFSIParticipant:
             "section_weights_mode": self.section_weights_mode,
         }
         (self._output_folder / "bem_twist_estimator.json").write_text(json.dumps(record, indent=1) + "\n")
+
+    def _write_unread_case_keys_record(self) -> None:
+        """Write ``bem_unread_case_keys.json``: the case keys no code reads (T139); no file if none."""
+        unread = self.__dict__.get("_unread_case_keys") or {}
+        if not unread:
+            return
+        record = {
+            "unread": {case_keys.block_label(block): list(keys) for block, keys in unread.items()},
+            "messages": case_keys.unread_messages(unread),
+        }
+        path = self._output_folder / "bem_unread_case_keys.json"
+        path.write_text(json.dumps(record, indent=1) + "\n")
 
     # -----------------------------------------------------------------------
     # CCBlade root-search failures (T66)
@@ -2566,6 +2585,10 @@ def build_from_config(
     """
     bem_cfg = cfg.get("bem", {})
     output_cfg = cfg.get("output", {})
+    # T139: every block but ``bem`` (the constructor names that one, so a participant built without
+    # this factory says it too).
+    other_blocks = [block for block in case_keys.READ_KEYS if block != "bem"]
+    unread_outside_bem = case_keys.warn_unread_case_keys(cfg, logger, blocks=other_blocks)
 
     blade_file = cfg.get("blade_file")
     if blade_file is None:
@@ -2609,7 +2632,7 @@ def build_from_config(
     if not isinstance(write_vtu, bool):
         raise ValueError(f"output.write_vtu must be a boolean (true|false), got {write_vtu!r}")
 
-    return BEMFSIParticipant(
+    built = BEMFSIParticipant(
         mesh=mesh,
         blade_aero=blade_aero,
         bem_config=bem_cfg,
@@ -2629,3 +2652,6 @@ def build_from_config(
         theta_data=theta_data,
         write_vtu=write_vtu,
     )
+    # the constructor found the ``bem`` block's; one record per run, bem_unread_case_keys.json
+    built._unread_case_keys = {**unread_outside_bem, **built._unread_case_keys}
+    return built

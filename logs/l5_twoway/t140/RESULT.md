@@ -141,7 +141,7 @@ Unit proof: `tools/tests/test_l5tw_t140_pins.py` (7 tests; 4 red before the fix,
 - **F3, caused by the clean-up of 2026-12-27.** `l5_t70_run.sbatch` and `l5_t77_run.sbatch` compared their case with the DRY case
   `t69/n30_sv_tight60_t69_kgu_false-login1768278`, which the first tier deleted as a login-node attempt without a result. Both now
   name the N30 run itself (`-11791945`); its `case/` is identical (`diff -r`) to the dry case the same generator writes today.
-  Every other name in the two deletion records was searched in `scripts/`, `tools/`, `tests/`: the only other hits are output
+  The final name of every other deleted path (1240 names of ten characters or more; shorter ones not) was searched in `scripts/`, `tools/`, `tests/`: the only other hits are output
   names that `l5_t102_bd.sbatch` writes itself.
 - **All of `tools/tests` (3823 tests, login node, 22:39): 3798 passed, 19 failed, 6 errors.** With `IEA15_DECK_DIR` set the 25 were
   re-run: 15 pass, 10 FAIL. None is in a file or function this task or T139 changed:

@@ -1,3 +1,7 @@
+# T139 (2026-12-27) FACT: despite the directory name this case carries NO `deformed_twist` key, at any level and at any
+# commit (it equals exp_feedback_off/twist_off of 5234b489 minus that key): by its content it runs with the twist feedback
+# ON (default true). How the experiment switched the feedback off is not recorded in the tree. Nothing was added here.
+# Record: logs/l5_twoway/t139/cases.md.
 participant: Fluid
 config_file: ../precice-config.xml
 coupling_mesh: Fluid-Mesh

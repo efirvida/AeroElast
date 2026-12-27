@@ -1,0 +1,22 @@
+      1 ========================= 15 failed, 1 passed in 4.47s =========================
+      2 E   assert 0 == 1
+      2 E   AssertionError: []
+      1 E   AttributeError: 'BEMFSIParticipant' object has no attribute '_write_unread_case_keys_record'
+     12 E   ModuleNotFoundError: No module named 'aeroelast.solvers.bem.case_keys'
+      2 E    +  where 0 = len([])
+      1 FAILED tests/bem/test_unread_case_keys.py::test_a_key_no_block_reads_says_so
+      1 FAILED tests/bem/test_unread_case_keys.py::test_blocks_argument_restricts_the_check
+      1 FAILED tests/bem/test_unread_case_keys.py::test_clean_case_has_no_unread_key
+      1 FAILED tests/bem/test_unread_case_keys.py::test_constructor_warns_on_the_bem_block_before_anything_else
+      1 FAILED tests/bem/test_unread_case_keys.py::test_factory_warns_once_and_hands_over_the_same_arguments
+      1 FAILED tests/bem/test_unread_case_keys.py::test_include_pitching_moment_is_not_a_read_key
+      1 FAILED tests/bem/test_unread_case_keys.py::test_malformed_blocks_do_not_raise
+      1 FAILED tests/bem/test_unread_case_keys.py::test_registry_equals_the_keys_the_code_reads
+      1 FAILED tests/bem/test_unread_case_keys.py::test_run_start_record_is_written_only_when_there_is_something_to_say
+      1 FAILED tests/bem/test_unread_case_keys.py::test_the_known_cases[tests/exp_feedback_off/both_off/fluid_yaw_0.yaml-expected2]
+      1 FAILED tests/bem/test_unread_case_keys.py::test_the_known_cases[tests/exp_feedback_off/radius_off/fluid_yaw_0.yaml-expected1]
+      1 FAILED tests/bem/test_unread_case_keys.py::test_the_known_cases[tests/exp_feedback_off/twist_off/fluid_yaw_0.yaml-expected0]
+      1 FAILED tests/bem/test_unread_case_keys.py::test_the_known_cases[tests/exp_twist_feedback_off/yaw_0/fluid_yaw_0.yaml-expected4]
+      1 FAILED tests/bem/test_unread_case_keys.py::test_the_known_cases[tests/smoke_fix/mp_off/fluid_yaw_0.yaml-expected3]
+      1 FAILED tests/bem/test_unread_case_keys.py::test_top_level_feedback_keys_are_named_with_the_block_that_reads_them
+      1 =========================== short test summary info ============================
