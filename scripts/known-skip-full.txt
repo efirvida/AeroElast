@@ -20,6 +20,8 @@
 #   at 2026-12-17T21:37:47-03:00, revision 66ab20bc+dirty (git snapshot taken at submission): 2 test(s) re-measured
 # Partially re-derived by: scripts/check.sh full --only tests/software/test_fsi_output_switch.py --only tests/validation/bem/test_twist_estimator_box_skin_t53.py --record
 #   at 2026-12-26T10:48:43-03:00, revision 4d8fb11f: 18 test(s) re-measured
+# Partially re-derived by: scripts/check.sh full --only tools/tests --record
+#   at 2026-12-27T14:46:09-03:00, revision cdf9f7fe: 3838 test(s) re-measured
 tests/test_dlc_fsi_bem_dual_solver.py::test_build_fsi_cases_from_reference_configs
 tests/test_dlc_fsi_bem_dual_solver.py::test_ch6_reference_artifacts_exist
 tests/test_dlc_fsi_bem_dual_solver.py::test_reference_simulation_configs_exist_and_match_requested_sources
@@ -36,3 +38,11 @@ tests/validation/blade/test_blade_section_frame_tear.py::test_the_grid_and_the_t
 tests/validation/blade/test_blade_section_torsion_stiffness.py::test_static_pure_torsion_sets_gj_per_station
 tests/validation/blade/test_blade_twist_anchor_beam.py::test_anchor_beam_arbitrates_the_shell_section_rotation
 tests/validation/blade/test_blade_twist_anchor_beam.py::test_anchor_sections_cross_check_and_degenerate_tip
+tools/tests/test_l3xm_blade.py::test_t2_modal_primary_reproduces_the_recorded_iea15_case
+tools/tests/test_l5tw_t140_t64_tight.py::test_every_other_case_is_byte_identical_to_the_old_generator[box_skin-True]
+tools/tests/test_l5tw_t99_opensg.py::test_v1_isotropic_rectangle
+tools/tests/test_l5tw_t99_opensg.py::test_v2_thin_tube
+tools/tests/test_l5tw_t99_opensg.py::test_v3_unequal_wall_box_in_both_orientations[0.0]
+tools/tests/test_l5tw_t99_opensg.py::test_v3_unequal_wall_box_in_both_orientations[90.0]
+tools/tests/test_l5tw_t99_opensg.py::test_v4_two_cell_composite_box_against_the_thin_wall_tool
+tools/tests/test_l5tw_t99_solve.py

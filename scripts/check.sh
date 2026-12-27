@@ -210,23 +210,23 @@ summary="$(grep -E '^[0-9]+ (passed|failed|error)|=+ .* (passed|failed|error).* 
 failed_ids=()
 while IFS= read -r line; do
     [ -n "$line" ] && failed_ids+=("${line#FAILED }")
-done < <(grep -E '^FAILED ' "$log" || true)
+done < <(grep -E '^FAILED [^ ]+\.py(::| |$)' "$log" || true)
 
 # A setup/collection ERROR means the test never ran: it is never known-red and never
 # recorded. Counting only FAILED hid 152 of them in job 11619021.
 error_ids=()
 while IFS= read -r line; do
     [ -n "$line" ] && error_ids+=("${line#ERROR }")
-done < <(grep -E '^ERROR ' "$log" | sort -u || true)
+done < <(grep -E '^ERROR [^ ]+\.py(::| |$)' "$log" | sort -u || true)
 
 skipped_ids=()
 while IFS= read -r line; do
     [ -n "$line" ] && skipped_ids+=("$line")
-done < <(grep -E '^SKIPPED ' "$log" | sed -e 's/^SKIPPED //' -e 's/ - .*$//' | sort -u || true)
+done < <(grep -E '^SKIPPED [^ ]+\.py(::| |$)' "$log" | sed -e 's/^SKIPPED //' -e 's/ - .*$//' | sort -u || true)
 
 # The ids this run reported, any outcome; with --only, the registries are read and written
 # inside this scope alone.
-scope_ids="$(grep -E '^(PASSED|FAILED|ERROR|SKIPPED|XFAIL|XPASS) ' "$log" \
+scope_ids="$(grep -E '^(PASSED|FAILED|ERROR|SKIPPED|XFAIL|XPASS) [^ ]+\.py(::| |$)' "$log" \
     | sed -E -e 's/^[A-Z]+ //' -e 's/ - .*$//' | sort -u || true)"
 in_scope() { [ "${#only[@]}" -eq 0 ] || printf '%s\n' "$scope_ids" | grep -qxF -- "$1"; }
 outside_scope() { while IFS= read -r id; do [ -n "$id" ] && ! in_scope "$id" && echo "$id"; done; true; }

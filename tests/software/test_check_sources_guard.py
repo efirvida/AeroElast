@@ -205,3 +205,28 @@ def test_only_without_a_selector_is_an_argument_error():
     res = _run("quick", "--only")
     assert res.returncode == 2
     assert "--only needs a test file or node id" in res.stderr
+
+
+NOISY = """\
+def test_prints_like_a_summary():
+    print("FAILED GATES (exit 3): {'box': ['x']}")
+    print("ERROR reading the deck")
+    print("SKIPPED two rows")
+
+
+def test_really_fails():
+    assert False
+"""
+
+
+def test_captured_output_that_starts_like_a_summary_line_is_not_a_test(sandbox):
+    """``--only`` runs with ``-rA``, which echoes the captured output of passing tests: only a line that names a test file counts.
+    On 2026-12-27 three "FAILED GATES (exit 3)" lines printed by a tool were recorded as known-red tests (L5 T143)."""
+    registry, sources, selection = sandbox
+    selection.write_text(NOISY)
+    res = _run("quick", "--only", str(selection), "--record", CHECK_SOURCES_DIR=str(sources), CHECK_REGISTRY_DIR=str(registry))
+    assert "ERROR " not in res.stdout, res.stdout + res.stderr
+    red = _skip_entries(registry / "known-red-quick.txt")
+    assert len(red) == 1 and red[0].endswith("::test_really_fails"), red
+    assert _skip_entries(registry / "known-skip-quick.txt") == []
+    assert res.returncode == 0, res.stdout + res.stderr
