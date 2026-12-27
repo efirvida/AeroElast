@@ -1,0 +1,6 @@
+# T135 snapshot, prepared once from the repo root AFTER the commit that carries the tool and the cases; never repeated while a job is pending or running.
+S=$SCRATCH/tmp/l5_t135/snap; T=$SCRATCH/tmp/l5_t126/snap
+test ! -e $S && mkdir -p $S && cp -a $T/src $S/ \
+  && git archive HEAD tools/l5tw_t135_cases.py cases/l5_twoway_rated/t135_box_n20 cases/l5_twoway_rated/t135_box_n30 | tar -x -C $S \
+  && { awk 'NR==1' $T/COMMIT; echo "CASES $(git rev-parse HEAD)"; } > $S/COMMIT \
+  && (cd $S && find src tools cases -type f | sort | xargs sha256sum > SHA256) && diff -r $T/src $S/src && echo "src equals the T126 snapshot"
