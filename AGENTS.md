@@ -112,7 +112,7 @@ The product of this repository is numbers that survive scrutiny, not code that r
 | frames and signs | rotating frame with explicit Coriolis; `CoordinateTransforms` (Rodrigues), `InertialForcesCalculator` and the Omega providers live in `fsi/corotational.py`. Sign conventions are recorded in `odd/tasks/rated-twist-sign-convention.md`. |
 | centrifugal `K_G` | solved **statically** (`K u = f_cf` on free DOFs), then membrane stresses recovered from `u`; `assemble_geometric_stiffness` **requires `free_dofs`** (clamped-root elimination). The old local `σ = ρω²r·l_char` was 2–3 orders of magnitude too small, so rotating modes looked ≈ parked. |
 | solver naming | `LinearDynamicFSIRotorSolver` is an alias of `LinearDynamicFSIRotorCorotationalSolver` (`rotor.py`); the ~66 case YAMLs that still use the alias are correct, not stale. |
-| section rotation (twist) | `bem.twist_estimator`, key absent = **`flat_cut`** (production since 2026-12-26: user decision L281, T127, commit b1778715): the section rotation read on the skin cut at the strip centre; a strip with no cut at its centre reads the ring, listed, with a WARNING (strip 0 on the N20 / N30 blade meshes; every strip of the 11-strip synthetic test meshes). `ring` (`section_contour.ring_section_rotation`, skin-length weights, S46) and `box_skin` (T61) are opt-in reads. The participant reports what it really reads: `twist_estimator_effective` / `twist_estimator_reason`, written to `bem_twist_estimator.json`. A key-less coupling mesh without skin elements reads the ring by a named fallback; explicit `flat_cut` there raises. Traps: a key-less case or tool written before T127 now reads the flat cut (list: `logs/l5_twoway/t127/RESULT.md` section 6); a participant whose `deformed_twist` is switched on after construction (`case3_helpers`, `tools/l7a_common.py`) reads the ring. A test or case that needs the old read asks for `twist_estimator: ring` explicitly. Say which estimator a twist, thrust or torque was read with. |
+| section rotation (twist) | `bem.twist_estimator`, key absent = **`flat_cut`** (production since 2026-12-26: user decision L281, T127, commit b1778715): the section rotation read on the skin cut at the strip centre; a strip with no cut at its centre reads the ring, listed, with a WARNING (strip 0 on the N20 / N30 blade meshes; every strip of the 11-strip synthetic test meshes). `ring` (`section_contour.ring_section_rotation`, skin-length weights, S46) and `box_skin` (T61) are opt-in reads. Outboard of 0.7 R every all-skin read (`flat_cut`, `ring`) contains a linear-theory trailing-panel deflection (L309); `box_skin` does not, but it falls back to the ring where there are no webs (tip strips, z > 112.2 m). The participant reports what it really reads: `twist_estimator_effective` / `twist_estimator_reason`, written to `bem_twist_estimator.json`. A key-less coupling mesh without skin elements reads the ring by a named fallback; explicit `flat_cut` there raises. Traps: a key-less case or tool written before T127 now reads the flat cut (list: `logs/l5_twoway/t127/RESULT.md` section 6); a participant whose `deformed_twist` is switched on after construction (`case3_helpers`, `tools/l7a_common.py`) reads the ring. A test or case that needs the old read asks for `twist_estimator: ring` explicitly. Say which estimator a twist, thrust or torque was read with. |
 | strip integration length | the force projector integrates CCBlade's `Np`/`Tp`/`Mp` over CCBlade's own path weights, `ccblade_strip_lengths` (`solvers/bem/force_projection.py`; trapezoid on `[Rhub, r..., Rtip]`, end stations carry half weight), not the radial width `dr`; the section outputs report it as `L_applied[m]`. Pointer: `odd/tasks/l5-two-way.md` L172-L175. |
 | torque / thrust definitions | CCBlade's integral and the nodal resultant at X+U are different numbers: the offset traces to the second-order span shortening the BEM radius carries and a linear shell's node positions do not (L176). L5 judges D1-D3 in the nodal definition (user decision L169, L176); CCBlade's integral is the diagnostic. Say which one a torque, thrust or delta is. |
 | axial tip displacement | the linear shell's is outward (first-order coupling of the pre-bent axis with the flap deflection); OpenFAST / BeamDyn nonlinear is inward (second-order shortening). Not a defect (L180). |
@@ -139,6 +139,7 @@ The product of this repository is numbers that survive scrutiny, not code that r
 | merge state, anchors, open decisions | `docs/origin_main_integration_2026-09-30.md` |
 | closures and re-run triggers | `docs/validation_closures.md` |
 | consolidated rotor validation report | `docs/validation_corotational_rotor_solver.md` |
+| L5 two-way validation record (results, limits, how to reproduce) | `docs/validation_l5_two_way.md` |
 | validation matrix (`tools/validation_matrix.py check`) | `odd/tasks/validation-matrix-store.md` |
 | feature/ODD documents | `odd/tasks/*.md` (up to 747 kB: `l5-two-way.md`; read the section, not the file; that one from the top to `## Log` plus the entries named) |
 
@@ -180,22 +181,39 @@ BC → quick **plus** the matching reference test; solver formulation → the an
 reference, never "it runs"; anything under `crates/` → `maturin develop --release`, then a
 full-suite measurement before a merge.
 
-## L5 two-way state (pointers; the numbers live in `odd/tasks/l5-two-way.md`)
+## L5 two-way state (CLOSED 2026-12-27; pointers; the numbers live in `docs/validation_l5_two_way.md` and `odd/tasks/l5-two-way.md`)
 
-- Resume from the handoff entry L284 of that document, then L282 (T127), L283 (T128), `logs/l5_twoway/t128/RESULT.md` and
-  `logs/l5_twoway/t127/RESULT.md`. Read the document from the top to `## Log` plus the entries named, never whole.
-- Production runs: the four coupled runs of T126 on the corrected mesher (`$SCRATCH/l5_twoway/t126/`: `cut_n20-11800099`, `cut_n30-11800097` are
-  production, `flat_cut`; `ring_n20-11800098`, `ring_n30-11800096` the opt-in read beside them). Frozen code snapshot: `$SCRATCH/tmp/l5_t126/snap`.
-- Closing table (T128, against OpenFAST BeamDyn style 0R, classes and bands of L216): P1-P3, R1-R3, F1, E1 PASS on N20 and N30; D1 / D2 nodal
-  resolved-, D3 nodal resolved+; W1, W2 diag RED-; W3 listed, not classed (L274). No classed row changes class between N20 and N30; two meshes are a
-  difference, not a convergence proof. The table is independently verified; **its acceptance is the user's and is not given.**
-- Not independently verified: the D1-D5 fixes of T127 and the re-measurement on the final tree (job 11800856).
-- Pending with the user, not for an agent to decide: acceptance of the T128 table; the follower load direction; what is accepted as the
-  linear-shell formulation limit (W3 / 0.95 R included); whether key-less cases and tools written before T127 are pinned to `ring`; whether the
-  registry is re-derived for the 8 pre-existing reds it does not list (4 `test_fsi_output_switch`, 4 setup errors of
-  `test_twist_estimator_box_skin_t53`). The linear-stiffness difference against SONATA/BeamDyn belongs to L3.
-- Field data deleted on 2026-12-26 (L282): `fields.vtu` of the coupled runs before T126 except t64, t69 (the L216 runs), t68, t107, t118; they
-  cannot be re-read by the field tools (`state.npz`, csv, logs and cases remain). OpenFAST `*.chkp` are gone everywhere; the `.out` files remain.
+- **Closed by the user's decision** (entry L317 of `odd/tasks/l5-two-way.md`; record for a reader and for reproduction:
+  `docs/validation_l5_two_way.md`). Resume from L317, then L320 - L322. Read the odd document from the top to `## Log` plus the
+  entries named, never whole.
+- Production, unchanged by the closure: twist read `flat_cut`, dead load. Closing table T128 (`logs/l5_twoway/t128/`, corrected
+  mesher f7f18809, N20 / N30, against OpenFAST BeamDyn style 0R): P1 - P3, R1 - R3, F1, E1 PASS; D1 / D2 nodal resolved-, D3 nodal
+  resolved+; W1, W2 diag RED-; W3 not classed. Zhou rows: T131. Sensitivities, not production: follower load (T129), `box_skin`
+  fed to the BEM (T135).
+- **The closing table is accepted WITH a declared compensation; never quote D3 or F1 without it.** Two limits of the linear shell
+  act with opposite sign: no geometric nonlinearity of the section twist, and, outboard of 0.7 R, a trailing-panel deflection
+  computed in linear theory outside its validity that the production read contains (about 1 deg of twist at 0.9 - 0.95 R, about
+  2 pp of D3). With the box read instead D3 is 3.4 - 3.6 pp from OpenFAST and F1 leaves the 5 % band. One limit of the beam
+  reference is declared too (a prismatic 6x6 has no taper-induced bend-twist term). No implementation or comparison defect was
+  found (L306, L317).
+- Production runs and code: `$SCRATCH/l5_twoway/t126/cut_n20-11800099`, `cut_n30-11800097`; frozen code `src/` = commit 137b3dff
+  with the extension md5 8d1ae33a..., which is in NO commit: copies in `$SCRATCH/tmp/l5_t126/snap` and
+  `/prj/leahk/eduardo.donestevez/aeroelast_frozen/`. Every coupled run of T126 - T135 used that code, not HEAD.
+- Open after the closure, none of it an agent's to decide: the geometrically nonlinear static of the shell on the real blade; a
+  twist read for the span where the skin is outside linear validity (`box_skin` as implemented steps at the tip: the webs end at
+  z 112.2 m and the tip strips fall back to the ring); for L3 the taper bend-twist term against a tapered beam reference and the
+  root to 0.3 R; the causes of the Zhou gaps (Z5, Z6, Z8); the provenance items of the OpenFAST reference listed in L320 (0R blade
+  built from a resampled-airfoil yaml, single-precision binary, `UA_Mod` 0 in the committed deck manifest against 3 in the deck).
+- Traps found at the closure: `logs/` is git-ignored, so evidence must be added with `git add -f` (the closing table itself was
+  on disk only until 2026-12-27); a case key outside the `bem:` block is silently ignored (`tests/exp_feedback_off/*` are
+  feedback-ON cases; `include_pitching_moment` is read by no code); cases, templates and stored-run tools written before T127 are
+  pinned to `twist_estimator: ring` (T136, helper `tools/l5tw_t136_pin.py`); five tool tests SKIP silently when their scratch
+  path is absent; the runs start impulsively (`omega_ramp_time: 0`, `force_ramp_time: 0`) and every non-converged window is at
+  t < 0.65 s (a health gate allows one; `box_n30` had two and was read only as a labelled diagnostic).
+- Scratch after the clean-up of 2026-12-27 (lists in `logs/l5_twoway/cleanup_2026-12-27/`): the runs of the closure, the 0R
+  reference decks (`l5_twoway/t92/runs`, `t3/common` through a symlink, `t5d/of_flex`, `t44/ref_*`) and tier S2 (runs a
+  committed tool or test opens by path) are kept; `fields.vtu` of the coupled runs before T126 were already gone except t64,
+  t69, t68, t107, t118.
 
 ## Build, environment, dependencies
 
@@ -262,10 +280,10 @@ full-suite measurement before a merge.
   `tools/validation_matrix.py regression --group G [--scope <node>]`; `--write` only when the
   residuals are `same` (a source-digest restamp), never over a moved one.
 - Registries today (re-read them; do not trust this line): `scripts/known-red-quick.txt` holds no
-  entry. `scripts/known-red-full.txt` holds 24 entries in 12 files: v2 blade S-1 sectional (4), V-02
+  entry. `scripts/known-red-full.txt` holds 28 entries in 13 files (the 4 `test_fsi_output_switch` reds were added on 2026-12-26, job 11800872; the 24 before them: v2 blade S-1 sectional (4), V-02
   natural frequencies (3), S-7 torsion (1), S-2 LC4 (1), BeamDyn p20 modal (3), rated twist (3), blade
   twist mechanism (2), BEM load-frame guards (3), wall-flow fallback (1), deformed-geometry twist (1),
-  gmsh adapter dispatch (1), BeamDyn static reference build (1). Recorded 2026-12-07 at 7200164d and
+  gmsh adapter dispatch (1), BeamDyn static reference build (1)). In no registry and red: 2 tests of `tools/tests/test_l5tw_t114_sbatch.py` (cause not investigated, L322). Recorded 2026-12-07 at 7200164d and
   partially re-derived since; the last partial stamp (2026-12-17, 66ab20bc+dirty) removed the tube
   projection and `test_rated_twist_under_production_loads` ids. The BEM suite
   `tests/validation/bem tests/bem` closes at 4 known-red failures: 3 in
