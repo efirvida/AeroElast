@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="15" time="45.063" timestamp="2026-12-25T20:35:07.475957-03:00" hostname="sdumont6263"><testcase classname="tests.bem.test_ccblade_frame_handoff" name="test_tip_station_is_upwind_in_ccblades_own_frame" file="tests/bem/test_ccblade_frame_handoff.py" line="108" time="0.924"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.bem.test_ccblade_frame_handoff" name="test_downwind_flap_moves_the_tip_downwind_in_ccblades_frame" file="tests/bem/test_ccblade_frame_handoff.py" line="119" time="0.020"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.bem.test_ccblade_frame_handoff" name="test_per_azimuth_load_is_the_recorded_prefix_load_at_minus_psi[rigid]" file="tests/bem/test_ccblade_frame_handoff.py" line="135" time="5.328"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.bem.test_ccblade_frame_handoff" name="test_per_azimuth_load_is_the_recorded_prefix_load_at_minus_psi[deformed_precurve]" file="tests/bem/test_ccblade_frame_handoff.py" line="135" time="0.005"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.bem.test_ccblade_frame_handoff" name="test_per_azimuth_load_is_the_recorded_prefix_load_at_minus_psi[structural_velocity]" file="tests/bem/test_ccblade_frame_handoff.py" line="135" time="0.005"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.bem.test_ccblade_frame_handoff" name="test_blade_thrust_1p_phase_is_the_negative_of_the_prefix_phase[rigid]" file="tests/bem/test_ccblade_frame_handoff.py" line="154" time="0.005"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.bem.test_ccblade_frame_handoff" name="test_blade_thrust_1p_phase_is_the_negative_of_the_prefix_phase[deformed_precurve]" file="tests/bem/test_ccblade_frame_handoff.py" line="154" time="0.004"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.bem.test_ccblade_frame_handoff" name="test_blade_thrust_1p_phase_is_the_negative_of_the_prefix_phase[structural_velocity]" file="tests/bem/test_ccblade_frame_handoff.py" line="154" time="0.004"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.bem.test_ccblade_frame_handoff" name="test_1p_phase_and_amplitude_match_the_openfast_skew0_ua0_twin" file="tests/bem/test_ccblade_frame_handoff.py" line="167" time="7.746"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.bem.test_ccblade_frame_handoff" name="test_sweep_toward_the_le_on_the_downwind_leaning_blade_lowers_the_angle_of_attack" file="tests/bem/test_ccblade_frame_handoff.py" line="198" time="1.349"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.bem.test_ccblade_frame_handoff" name="test_sweep_sign_flips_with_the_side_of_the_cone" file="tests/bem/test_ccblade_frame_handoff.py" line="229" time="0.905"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.bem.test_ccblade_frame_handoff" name="test_structural_velocity_senses_in_the_coned_tilted_frame" file="tests/bem/test_ccblade_frame_handoff.py" line="246" time="2.514"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.bem.test_ccblade_frame_handoff" name="test_azimuth_means_equal_the_prefix_reference[rigid]" file="tests/bem/test_ccblade_frame_handoff.py" line="268" time="23.573"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.bem.test_ccblade_frame_handoff" name="test_azimuth_means_equal_the_prefix_reference[deformed_precurve]" file="tests/bem/test_ccblade_frame_handoff.py" line="268" time="0.006"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.bem.test_ccblade_frame_handoff" name="test_azimuth_means_equal_the_prefix_reference[structural_velocity]" file="tests/bem/test_ccblade_frame_handoff.py" line="268" time="0.005"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase></testsuite></testsuites>

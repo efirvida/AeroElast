@@ -1,0 +1,13 @@
+--------------------------------------------------------------------------
+WARNING: There is at least non-excluded one OpenFabrics device found,
+but there are no active ports detected (or Open MPI was unable to use
+them).  This is most certainly not what you wanted.  Check your
+cables, subnet manager configuration, etc.  The openib BTL will be
+ignored for this job.
+
+  Local host: sdumont18
+--------------------------------------------------------------------------
+field /scratch/leahk/eduardo.donestevez/l5_twoway/t126/cut_n30-11800097/results/60: 83953 shell nodes, coupling nodes matched within 1.42e-14 m
+absent: effective (before T127), cuts 0 of 53, fallback (), read at the outer strips [deg] [1.836459 1.789945 0.821157]
+ring: effective (before T127), cuts 0 of 53, fallback (), read at the outer strips [deg] [1.836459 1.789945 0.821157]
+wrote /scratch/leahk/eduardo.donestevez/tmp/l5_t127/reads_old with /scratch/leahk/eduardo.donestevez/tmp/l5_t127/head/src/aeroelast/__init__.py

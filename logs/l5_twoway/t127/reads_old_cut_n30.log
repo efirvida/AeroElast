@@ -1,0 +1,13 @@
+--------------------------------------------------------------------------
+WARNING: There is at least non-excluded one OpenFabrics device found,
+but there are no active ports detected (or Open MPI was unable to use
+them).  This is most certainly not what you wanted.  Check your
+cables, subnet manager configuration, etc.  The openib BTL will be
+ignored for this job.
+
+  Local host: sdumont18
+--------------------------------------------------------------------------
+BEM twist estimator flat_cut: no skin element is cut at the centre of strips [0]; they read the ring (production) estimator
+field /scratch/leahk/eduardo.donestevez/l5_twoway/t126/cut_n30-11800097/results/60: 83953 shell nodes, coupling nodes matched within 1.42e-14 m
+cut: effective (before T127), cuts 52 of 53, fallback (0,), read at the outer strips [deg] [1.817621 1.732699 0.788629]
+wrote /scratch/leahk/eduardo.donestevez/tmp/l5_t127/reads_old with /scratch/leahk/eduardo.donestevez/tmp/l5_t127/head/src/aeroelast/__init__.py

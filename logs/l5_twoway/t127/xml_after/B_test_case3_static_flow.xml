@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="10" time="166.203" timestamp="2026-12-25T20:35:52.824463-03:00" hostname="sdumont6263"><testcase classname="tests.validation.fsi_analytic.test_case3_static_flow" name="test_gj_is_bredt_and_converged_and_the_elastic_axis_is_the_section_centre" file="tests/validation/fsi_analytic/test_case3_static_flow.py" line="70" time="21.826"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+mesh (span, chord/wall): GJ_slope/Bredt, GJ_tip/Bredt, x_sc [m]
+  (40, 2): 0.99420  1.00368  +5.61e-10
+  (80, 4): 0.99640  1.00176  +7.35e-10
+  (160, 8): 0.99736  1.00115  -8.22e-10
+  (240, 16): 0.99755  1.00099  -2.16e-09
+GJ (160,8) vs (240,16) vs GJ on (240,16), the finest mesh (self-convergence of the torsion rigidity): 0.0196% (bound: 0.0500%)
+GJ of the (160,8) box vs Bredt-Batho G 4 A^2 t / p: 0.2641% (bound: 1.0000%)
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.fsi_analytic.test_case3_static_flow" name="test_one_way_twist_vs_the_closed_form_and_its_stage_decomposition" file="tests/validation/fsi_analytic/test_case3_static_flow.py" line="107" time="5.950"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+one-way, mesh (160, 8), 20 strips, q/q_D = 0.4, weights skin_arc
+  tip: measured 4.950981e-04  closed 4.934802e-04 (+0.328%)  strip-law 4.934802e-04 (+0.328%)  nodal-load beam 4.904731e-04 (+0.943%)
+one-way twist profile vs (q c e a alpha0 / GJ)(l z - z^2/2), GJ of this mesh (profile max / tip): 0.7184% (bound: 2.0000%)
+one-way tip twist vs (q c e a alpha0 / GJ) l^2 / 2: 0.3278% (bound: 2.0000%)
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.fsi_analytic.test_case3_static_flow" name="test_two_way_twist_profile_and_amplification_vs_the_closed_form[0.2]" file="tests/validation/fsi_analytic/test_case3_static_flow.py" line="145" time="7.901"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+two-way q/q_D=0.2: iterations 12, tip 3.120648e-04 vs closed 3.102018e-04 (+0.601%), profile max 0.755%; amplification 1.2606 vs 1.2572 (+0.272%); band 2.51% (flat 2 %: met)
+two-way twist profile at q/q_D=0.2 vs alpha0 [cos(lam z) + tan(lam l) sin(lam z) - 1], GJ of this mesh (profile max / tip): 0.7552% (bound: 2.5117%)
+tip amplification at q/q_D=0.2 vs (1/cos(lam l) - 1) / (lam^2 l^2 / 2): 0.2718% (bound: 4.5117%)
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.fsi_analytic.test_case3_static_flow" name="test_two_way_twist_profile_and_amplification_vs_the_closed_form[0.4]" file="tests/validation/fsi_analytic/test_case3_static_flow.py" line="145" time="8.432"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+two-way q/q_D=0.4: iterations 21, tip 8.408134e-04 vs closed 8.321900e-04 (+1.036%), profile max 1.036%; amplification 1.6983 vs 1.6864 (+0.706%); band 3.36% (flat 2 %: met)
+two-way twist profile at q/q_D=0.4 vs alpha0 [cos(lam z) + tan(lam l) sin(lam z) - 1], GJ of this mesh (profile max / tip): 1.0362% (bound: 3.3579%)
+tip amplification at q/q_D=0.4 vs (1/cos(lam l) - 1) / (lam^2 l^2 / 2): 0.7061% (bound: 5.3579%)
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.fsi_analytic.test_case3_static_flow" name="test_two_way_twist_profile_and_amplification_vs_the_closed_form[0.6]" file="tests/validation/fsi_analytic/test_case3_static_flow.py" line="145" time="9.499"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+two-way q/q_D=0.6: iterations 38, tip 1.919593e-03 vs closed 1.884243e-03 (+1.876%), profile max 1.876%; amplification 2.5848 vs 2.5455 (+1.543%); band 5.04% (flat 2 %: met)
+two-way twist profile at q/q_D=0.6 vs alpha0 [cos(lam z) + tan(lam l) sin(lam z) - 1], GJ of this mesh (profile max / tip): 1.8761% (bound: 5.0386%)
+tip amplification at q/q_D=0.6 vs (1/cos(lam l) - 1) / (lam^2 l^2 / 2): 1.5432% (bound: 7.0386%)
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.fsi_analytic.test_case3_static_flow" name="test_two_way_twist_profile_and_amplification_vs_the_closed_form[0.8]" file="tests/validation/fsi_analytic/test_case3_static_flow.py" line="145" time="13.494"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+two-way q/q_D=0.8: iterations 95, tip 5.278886e-03 vs closed 5.057877e-03 (+4.370%), profile max 4.370%; amplification 5.3312 vs 5.1247 (+4.029%); band 10.05% (flat 2 %: MISSED)
+two-way twist profile at q/q_D=0.8 vs alpha0 [cos(lam z) + tan(lam l) sin(lam z) - 1], GJ of this mesh (profile max / tip): 4.3696% (bound: 10.0540%)
+tip amplification at q/q_D=0.8 vs (1/cos(lam l) - 1) / (lam^2 l^2 / 2): 4.0286% (bound: 12.0540%)
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.fsi_analytic.test_case3_static_flow" name="test_sign_check_aerodynamic_centre_behind_the_axis_reduces_the_load" file="tests/validation/fsi_analytic/test_case3_static_flow.py" line="180" time="9.361"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+sign check e = -0.250, q/q_ref=0.6: tip -4.548857e-04 vs closed -4.553878e-04 (-0.110%), profile max 0.794%; amplification 0.6125 vs 0.6152; band 2.00%
+e&lt;0 twist profile vs alpha0 [cosh(mu z) - tanh(mu l) sinh(mu z) - 1], GJ of this mesh: 0.7938% (bound: 2.0000%)
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.fsi_analytic.test_case3_static_flow" name="test_estimator_and_load_realisation_sensitivities" file="tests/validation/fsi_analytic/test_case3_static_flow.py" line="207" time="20.554"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+q/q_D = 0.6: tip error vs closed form / profile max / weights mode
+  production (skin weights, min-norm)    +1.876%  1.876%  skin_arc
+  equal nodal weights                    +1.876%  1.876%  equal_nodal_no_skin_edges
+  wall-flow realisation                  -2.136%  2.136%  skin_arc
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.fsi_analytic.test_case3_static_flow" name="test_one_way_twist_is_converged_in_the_mesh_for_the_quantity_reported[min_norm]" file="tests/validation/fsi_analytic/test_case3_static_flow.py" line="233" time="33.275"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+min-norm: placement-corrected one-way tip error, chord 4/8/12 per wall @160 rings: ['+0.445%', '+0.953%', '+1.069%']; span 80/160/240 rings @8 per wall: ['+0.694%', '+0.953%', '+1.012%']
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.fsi_analytic.test_case3_static_flow" name="test_one_way_twist_is_converged_in_the_mesh_for_the_quantity_reported[wall_flow]" file="tests/validation/fsi_analytic/test_case3_static_flow.py" line="233" time="33.655"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+wall-flow: placement-corrected one-way tip error, chord 4/8/12 per wall @160 rings: ['-0.381%', '-0.369%', '-0.358%']; span 80/160/240 rings @8 per wall: ['-0.524%', '-0.369%', '-0.331%']
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase></testsuite></testsuites>

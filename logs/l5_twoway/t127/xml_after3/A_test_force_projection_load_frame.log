@@ -1,0 +1,46 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.9, pytest-9.0.3, pluggy-1.6.0
+rootdir: /scratch/leahk/eduardo.donestevez/tmp/l5_t127/after3
+configfile: pyproject.toml
+plugins: anyio-4.13.0
+collected 6 items
+
+tests/validation/bem/test_force_projection_load_frame.py FFF...          [100%]
+
+=================================== FAILURES ===================================
+________________ test_normal_load_rides_the_rotor_plane_normal _________________
+tests/validation/bem/test_force_projection_load_frame.py:405: in test_normal_load_rides_the_rotor_plane_normal
+    _assert_chord_runs_along_major_axis(frame)
+tests/validation/bem/test_force_projection_load_frame.py:281: in _assert_chord_runs_along_major_axis
+    assert angle <= MAJOR_AXIS_ANGLE_DEG, (
+E   AssertionError: z=3.526 m: c_hat is 33.206 deg off the ring's max-extent direction (bound 10.0)
+E   assert 33.20594501497999 <= 10.0
+----------------------------- Captured stdout call -----------------------------
+
+[normal load: |F.z_rotor|/|F| >= 99 %, |F.t_rotor|/|F| <= 1 %]
+____________ test_tangential_load_rides_the_rotor_plane_tangential _____________
+tests/validation/bem/test_force_projection_load_frame.py:445: in test_tangential_load_rides_the_rotor_plane_tangential
+    _assert_chord_runs_along_major_axis(frame)
+tests/validation/bem/test_force_projection_load_frame.py:281: in _assert_chord_runs_along_major_axis
+    assert angle <= MAJOR_AXIS_ANGLE_DEG, (
+E   AssertionError: z=3.526 m: c_hat is 33.206 deg off the ring's max-extent direction (bound 10.0)
+E   assert 33.20594501497999 <= 10.0
+----------------------------- Captured stdout call -----------------------------
+
+[tangential load: |F.t_rotor|/|F| >= 99 %, |F.z_rotor|/|F| <= 1 %]
+____________ test_load_direction_does_not_follow_the_section_twist _____________
+tests/validation/bem/test_force_projection_load_frame.py:480: in test_load_direction_does_not_follow_the_section_twist
+    _assert_chord_runs_along_major_axis(frame)
+tests/validation/bem/test_force_projection_load_frame.py:281: in _assert_chord_runs_along_major_axis
+    assert angle <= MAJOR_AXIS_ANGLE_DEG, (
+E   AssertionError: z=3.526 m: c_hat is 33.206 deg off the ring's max-extent direction (bound 10.0)
+E   assert 33.20594501497999 <= 10.0
+----------------------------- Captured stdout call -----------------------------
+
+[applied direction: one rotor frame at every station]
+- generated xml file: /scratch/leahk/eduardo.donestevez/fem-shell/logs/l5_twoway/t127/xml_after3/A_test_force_projection_load_frame.xml -
+=========================== short test summary info ============================
+FAILED tests/validation/bem/test_force_projection_load_frame.py::test_normal_load_rides_the_rotor_plane_normal
+FAILED tests/validation/bem/test_force_projection_load_frame.py::test_tangential_load_rides_the_rotor_plane_tangential
+FAILED tests/validation/bem/test_force_projection_load_frame.py::test_load_direction_does_not_follow_the_section_twist
+=================== 3 failed, 3 passed in 196.11s (0:03:16) ====================

@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="7" time="415.117" timestamp="2026-12-25T20:35:22.704068-03:00" hostname="sdumont6263"><testcase classname="tests.validation.bem.test_wall_flow_activation" name="test_coupling_node_set_filter_keeps_the_node_list_and_the_skin_elements" file="tests/validation/bem/test_wall_flow_activation.py" line="99" time="184.457"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+[wall-flow] filter: 20966 of 24996 nodes kept, 21158 of 26022 elements kept, 16929 element sets
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_wall_flow_activation" name="test_production_coupling_mesh_realises_a_ring_section" file="tests/validation/bem/test_wall_flow_activation.py" line="141" time="36.420"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+[wall-flow] production coupling mesh: 20966 nodes, 21158 elements; 490 of 490 ring sections usable
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_wall_flow_activation" name="test_factory_participant_realises_every_precomputed_ring" file="tests/validation/bem/test_wall_flow_activation.py" line="187" time="37.806"><system-out>--------------------------------- Captured Log ---------------------------------
+WARNING  aeroelast.solvers.bem.fsi_participant:fsi_participant.py:1926 BEM twist estimator flat_cut: no skin element is cut at the centre of strips [0]; they read the ring estimator
+--------------------------------- Captured Out ---------------------------------
+[wall-flow] factory participant: 490 of 490 ring sections realisable, 490 built from the deck's properties
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_wall_flow_activation" name="test_aero_dispatcher_activates_the_realisation_on_the_campaign_path" file="tests/validation/bem/test_wall_flow_activation.py" line="248" time="45.309"><system-out>--------------------------------- Captured Log ---------------------------------
+WARNING  aeroelast.solvers.bem.fsi_participant:fsi_participant.py:1926 BEM twist estimator flat_cut: no skin element is cut at the centre of strips [0]; they read the ring estimator
+--------------------------------- Captured Out ---------------------------------
+[wall-flow] aero dispatcher: 490 of 490 ring sections realisable, participant BEMFSIParticipant
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_wall_flow_activation" name="test_wall_flow_leaves_the_applied_resultant_unchanged" file="tests/validation/bem/test_wall_flow_activation.py" line="298" time="74.097"><system-out>--------------------------------- Captured Log ---------------------------------
+WARNING  aeroelast.solvers.bem.force_projection:force_projection.py:1528 BEM-&gt;shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=50 skipped_rings=0 (rings, in 0 of 50 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+--------------------------------- Captured Out ---------------------------------
+[wall-flow] resultant: relative |dF| = 3.986e-15, relative |dM| = 6.630e-15
+[wall-flow] distribution: relative L2 = 70.774988%, max |df| = 253.396129 N, nodes moved = 20966 of 20966
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_wall_flow_activation" name="test_without_the_property_map_every_strip_falls_back" file="tests/validation/bem/test_wall_flow_activation.py" line="368" time="34.270"><failure message="AssertionError: the property-less element-bearing projector left the minimum-norm fallback: max |dF| = 6.876649e+01 N&#10;assert False&#10; +  where False = &lt;function array_equal at 0x14f844ff30b0&gt;(array([[ 2.60781946e+00,  9.37762236e+00, -1.39963664e-01],\n       [ 2.35593361e+00,  8.96140630e+00, -3.13676842e-02]... 3.27743735e-01, -1.83340566e-02],\n       [-1.92843392e-01,  5.55712219e-01, -8.27111600e-04]],\n      shape=(20966, 3)), array([[ 2.60781946e+00,  9.37762236e+00, -1.39963664e-01],\n       [ 2.30475134e+00,  8.67617304e+00,  5.34105382e-03]... 1.53080019e-01, -1.17677019e-02],\n       [ 1.79781377e-02,  1.24559648e+00,  1.04986544e-02]],\n      shape=(20966, 3)))&#10; +    where &lt;function array_equal at 0x14f844ff30b0&gt; = np.array_equal">tests/validation/bem/test_wall_flow_activation.py:413: in test_without_the_property_map_every_strip_falls_back
+    assert np.array_equal(forces, forces_pre_16), (
+E   AssertionError: the property-less element-bearing projector left the minimum-norm fallback: max |dF| = 6.876649e+01 N
+E   assert False
+E    +  where False = &lt;function array_equal at 0x14f844ff30b0&gt;(array([[ 2.60781946e+00,  9.37762236e+00, -1.39963664e-01],\n       [ 2.35593361e+00,  8.96140630e+00, -3.13676842e-02]... 3.27743735e-01, -1.83340566e-02],\n       [-1.92843392e-01,  5.55712219e-01, -8.27111600e-04]],\n      shape=(20966, 3)), array([[ 2.60781946e+00,  9.37762236e+00, -1.39963664e-01],\n       [ 2.30475134e+00,  8.67617304e+00,  5.34105382e-03]... 1.53080019e-01, -1.17677019e-02],\n       [ 1.79781377e-02,  1.24559648e+00,  1.04986544e-02]],\n      shape=(20966, 3)))
+E    +    where &lt;function array_equal at 0x14f844ff30b0&gt; = np.array_equal</failure><system-out>--------------------------------- Captured Log ---------------------------------
+WARNING  aeroelast.solvers.bem.force_projection:force_projection.py:1528 BEM-&gt;shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=50 skipped_rings=0 (rings, in 0 of 50 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+WARNING  aeroelast.solvers.bem.force_projection:force_projection.py:1528 BEM-&gt;shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=50 skipped_rings=0 (rings, in 0 of 50 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_wall_flow_activation" name="test_wall_flow_realisation_is_off_unless_the_case_asks_for_it" file="tests/validation/bem/test_wall_flow_activation.py" line="422" time="0.005"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+[wall-flow] activation is opt-in through bem.wall_flow_realisation (default off)
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase></testsuite></testsuites>

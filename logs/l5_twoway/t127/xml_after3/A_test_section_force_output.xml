@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="6" time="93.165" timestamp="2026-12-26T08:42:17.630398-03:00" hostname="sdumont6264"><testcase classname="tests.validation.bem.test_section_force_output" name="test_written_section_force_equals_the_projected_strip_resultant[True-True]" file="tests/validation/bem/test_section_force_output.py" line="53" time="14.397"><system-out>--------------------------------- Captured Log ---------------------------------
+WARNING  aeroelast.solvers.bem.force_projection:force_projection.py:1528 BEM-&gt;shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=50 skipped_rings=0 (rings, in 0 of 50 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_section_force_output" name="test_written_section_force_equals_the_projected_strip_resultant[True-False]" file="tests/validation/bem/test_section_force_output.py" line="53" time="14.044"><system-out>--------------------------------- Captured Log ---------------------------------
+WARNING  aeroelast.solvers.bem.force_projection:force_projection.py:1528 BEM-&gt;shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=50 skipped_rings=0 (rings, in 0 of 50 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_section_force_output" name="test_written_section_force_equals_the_projected_strip_resultant[False-True]" file="tests/validation/bem/test_section_force_output.py" line="53" time="14.828"><system-out>--------------------------------- Captured Log ---------------------------------
+WARNING  aeroelast.solvers.bem.force_projection:force_projection.py:1528 BEM-&gt;shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=50 skipped_rings=0 (rings, in 0 of 50 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_section_force_output" name="test_written_section_force_equals_the_projected_strip_resultant[False-False]" file="tests/validation/bem/test_section_force_output.py" line="53" time="13.497"><system-out>--------------------------------- Captured Log ---------------------------------
+WARNING  aeroelast.solvers.bem.force_projection:force_projection.py:1528 BEM-&gt;shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=50 skipped_rings=0 (rings, in 0 of 50 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_section_force_output" name="test_applied_length_is_written_after_every_existing_column[True]" file="tests/validation/bem/test_section_force_output.py" line="66" time="13.646"><system-out>--------------------------------- Captured Log ---------------------------------
+WARNING  aeroelast.solvers.bem.force_projection:force_projection.py:1528 BEM-&gt;shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=50 skipped_rings=0 (rings, in 0 of 50 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_section_force_output" name="test_applied_length_is_written_after_every_existing_column[False]" file="tests/validation/bem/test_section_force_output.py" line="66" time="13.477"><system-out>--------------------------------- Captured Log ---------------------------------
+WARNING  aeroelast.solvers.bem.force_projection:force_projection.py:1528 BEM-&gt;shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=50 skipped_rings=0 (rings, in 0 of 50 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase></testsuite></testsuites>

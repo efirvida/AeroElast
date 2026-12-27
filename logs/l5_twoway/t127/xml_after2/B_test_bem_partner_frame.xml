@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="10" time="6.801" timestamp="2026-12-25T20:47:46.161827-03:00" hostname="sdumont6183"><testcase classname="tests.validation.rotor.test_bem_partner_frame" name="test_forces_written_inertial_by_default[cfg0-90.0]" file="tests/validation/rotor/test_bem_partner_frame.py" line="45" time="0.257"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.rotor.test_bem_partner_frame" name="test_forces_written_inertial_by_default[cfg0-180.0]" file="tests/validation/rotor/test_bem_partner_frame.py" line="45" time="0.243"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.rotor.test_bem_partner_frame" name="test_forces_written_inertial_by_default[cfg1-90.0]" file="tests/validation/rotor/test_bem_partner_frame.py" line="45" time="0.257"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.rotor.test_bem_partner_frame" name="test_forces_written_inertial_by_default[cfg1-180.0]" file="tests/validation/rotor/test_bem_partner_frame.py" line="45" time="0.243"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.rotor.test_bem_partner_frame" name="test_displacements_read_unrotated_by_default[cfg0-90.0]" file="tests/validation/rotor/test_bem_partner_frame.py" line="57" time="0.254"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.rotor.test_bem_partner_frame" name="test_displacements_read_unrotated_by_default[cfg0-180.0]" file="tests/validation/rotor/test_bem_partner_frame.py" line="57" time="0.264"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.rotor.test_bem_partner_frame" name="test_displacements_read_unrotated_by_default[cfg1-90.0]" file="tests/validation/rotor/test_bem_partner_frame.py" line="57" time="0.252"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.rotor.test_bem_partner_frame" name="test_displacements_read_unrotated_by_default[cfg1-180.0]" file="tests/validation/rotor/test_bem_partner_frame.py" line="57" time="0.257"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.rotor.test_bem_partner_frame" name="test_rotating_partner_frame_is_rejected" file="tests/validation/rotor/test_bem_partner_frame.py" line="66" time="0.204"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.rotor.test_bem_partner_frame" name="test_inertial_partner_frame_still_accepted" file="tests/validation/rotor/test_bem_partner_frame.py" line="73" time="0.108"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase></testsuite></testsuites>

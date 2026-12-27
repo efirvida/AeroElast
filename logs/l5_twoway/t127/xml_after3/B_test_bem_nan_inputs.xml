@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="2" time="3.363" timestamp="2026-12-26T08:42:31.747297-03:00" hostname="sdumont6264"><testcase classname="tests.validation.rotor.test_bem_nan_inputs" name="test_rigid_root_station_is_finite" file="tests/validation/rotor/test_bem_nan_inputs.py" line="51" time="0.283"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.rotor.test_bem_nan_inputs" name="test_root_station_slightly_inside_hub_keeps_its_load" file="tests/validation/rotor/test_bem_nan_inputs.py" line="57" time="0.483"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase></testsuite></testsuites>

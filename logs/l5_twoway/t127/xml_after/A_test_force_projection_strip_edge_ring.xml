@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="7" time="2.368" timestamp="2026-12-25T20:35:11.897574-03:00" hostname="sdumont6263"><testcase classname="tests.validation.bem.test_force_projection_strip_edge_ring" name="test_edge_ring_is_whole_and_realisable[1e-12]" file="tests/validation/bem/test_force_projection_strip_edge_ring.py" line="41" time="0.023"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_force_projection_strip_edge_ring" name="test_edge_ring_is_whole_and_realisable[0.0]" file="tests/validation/bem/test_force_projection_strip_edge_ring.py" line="41" time="0.020"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_force_projection_strip_edge_ring" name="test_edge_ring_is_whole_and_realisable[0.0001]" file="tests/validation/bem/test_force_projection_strip_edge_ring.py" line="41" time="0.019"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_force_projection_strip_edge_ring" name="test_non_edge_nodes_and_exact_tip_keep_their_strip" file="tests/validation/bem/test_force_projection_strip_edge_ring.py" line="59" time="0.019"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_force_projection_strip_edge_ring" name="test_a_ring_straddling_a_strip_edge_goes_whole_to_one_strip" file="tests/validation/bem/test_force_projection_strip_edge_ring.py" line="87" time="0.019"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_force_projection_strip_edge_ring" name="test_a_stub_ring_does_not_take_the_wall_flow_from_its_strip" file="tests/validation/bem/test_force_projection_strip_edge_ring.py" line="100" time="0.021"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_force_projection_strip_edge_ring" name="test_an_unrealisable_ring_is_skipped_and_the_others_keep_the_wall_flow" file="tests/validation/bem/test_force_projection_strip_edge_ring.py" line="112" time="0.024"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase></testsuite></testsuites>

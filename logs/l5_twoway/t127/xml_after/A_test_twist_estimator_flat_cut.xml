@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="29" time="2.828" timestamp="2026-12-25T20:35:21.325993-03:00" hostname="sdumont6263"><testcase classname="tests.validation.bem.test_twist_estimator_flat_cut" name="test_rigid_motion_reads_the_span_component_of_the_rotation[0.5-False]" file="tests/validation/bem/test_twist_estimator_flat_cut.py" line="78" time="0.010"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_twist_estimator_flat_cut" name="test_rigid_motion_reads_the_span_component_of_the_rotation[0.5-True]" file="tests/validation/bem/test_twist_estimator_flat_cut.py" line="78" time="0.006"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_twist_estimator_flat_cut" name="test_rigid_motion_reads_the_span_component_of_the_rotation[3.37-False]" file="tests/validation/bem/test_twist_estimator_flat_cut.py" line="78" time="0.006"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_twist_estimator_flat_cut" name="test_rigid_motion_reads_the_span_component_of_the_rotation[3.37-True]" file="tests/validation/bem/test_twist_estimator_flat_cut.py" line="78" time="0.006"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_twist_estimator_flat_cut" name="test_rigid_motion_reads_the_span_component_of_the_rotation[6.9-False]" file="tests/validation/bem/test_twist_estimator_flat_cut.py" line="78" time="0.006"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_twist_estimator_flat_cut" name="test_rigid_motion_reads_the_span_component_of_the_rotation[6.9-True]" file="tests/validation/bem/test_twist_estimator_flat_cut.py" line="78" time="0.006"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_twist_estimator_flat_cut" name="test_affine_field_reads_its_antisymmetric_in_plane_part" file="tests/validation/bem/test_twist_estimator_flat_cut.py" line="88" time="0.007"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_twist_estimator_flat_cut" name="test_cut_on_a_planar_ring_is_the_production_ring_estimator" file="tests/validation/bem/test_twist_estimator_flat_cut.py" line="100" time="0.006"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_twist_estimator_flat_cut" name="test_operator_is_linear_and_local" file="tests/validation/bem/test_twist_estimator_flat_cut.py" line="115" time="0.009"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_twist_estimator_flat_cut" name="test_height_outside_the_mesh_gives_none" file="tests/validation/bem/test_twist_estimator_flat_cut.py" line="131" time="0.005"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_twist_estimator_flat_cut" name="test_plane_that_only_grazes_the_mesh_gives_none" file="tests/validation/bem/test_twist_estimator_flat_cut.py" line="138" time="0.006"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_twist_estimator_flat_cut" name="test_key_values_and_refusals" file="tests/validation/bem/test_twist_estimator_flat_cut.py" line="179" time="0.004"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_twist_estimator_flat_cut" name="test_other_estimators_build_no_cut[cfg0]" file="tests/validation/bem/test_twist_estimator_flat_cut.py" line="191" time="0.009"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_twist_estimator_flat_cut" name="test_other_estimators_build_no_cut[cfg1]" file="tests/validation/bem/test_twist_estimator_flat_cut.py" line="191" time="0.019"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_twist_estimator_flat_cut" name="test_rigid_section_rotation_is_returned_exactly" file="tests/validation/bem/test_twist_estimator_flat_cut.py" line="199" time="0.019"><system-out>--------------------------------- Captured Log ---------------------------------
+WARNING  aeroelast.solvers.bem.fsi_participant:fsi_participant.py:1926 BEM twist estimator flat_cut: no skin element is cut at the centre of strips [0]; they read the ring estimator
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_twist_estimator_flat_cut" name="test_cut_is_taken_at_the_strip_centre_not_at_the_ring" file="tests/validation/bem/test_twist_estimator_flat_cut.py" line="208" time="0.021"><system-out>--------------------------------- Captured Log ---------------------------------
+WARNING  aeroelast.solvers.bem.fsi_participant:fsi_participant.py:1926 BEM twist estimator flat_cut: no skin element is cut at the centre of strips [6]; they read the ring estimator
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_twist_estimator_flat_cut" name="test_fallback_strip_is_listed_and_reads_the_ring_exactly" file="tests/validation/bem/test_twist_estimator_flat_cut.py" line="221" time="0.018"><system-out>--------------------------------- Captured Log ---------------------------------
+WARNING  aeroelast.solvers.bem.fsi_participant:fsi_participant.py:1926 BEM twist estimator flat_cut: no skin element is cut at the centre of strips [6]; they read the ring estimator
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_twist_estimator_flat_cut" name="test_webs_are_not_cut" file="tests/validation/bem/test_twist_estimator_flat_cut.py" line="230" time="0.008"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_twist_estimator_flat_cut" name="test_mesh_without_elements_raises" file="tests/validation/bem/test_twist_estimator_flat_cut.py" line="242" time="0.008"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_twist_estimator_flat_cut" name="test_absent_key_is_the_explicit_flat_cut_bit_for_bit" file="tests/validation/bem/test_twist_estimator_flat_cut.py" line="265" time="0.049"><system-out>--------------------------------- Captured Log ---------------------------------
+WARNING  aeroelast.solvers.bem.fsi_participant:fsi_participant.py:1926 BEM twist estimator flat_cut: no skin element is cut at the centre of strips [6]; they read the ring estimator
+WARNING  aeroelast.solvers.bem.fsi_participant:fsi_participant.py:1926 BEM twist estimator flat_cut: no skin element is cut at the centre of strips [6]; they read the ring estimator
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_twist_estimator_flat_cut" name="test_absent_key_without_skin_elements_reads_the_ring_by_name" file="tests/validation/bem/test_twist_estimator_flat_cut.py" line="283" time="0.030"><system-out>--------------------------------- Captured Log ---------------------------------
+WARNING  aeroelast.solvers.bem.fsi_participant:fsi_participant.py:1816 BEM twist estimator in effect: ring (fallback_no_skin_elements)
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_twist_estimator_flat_cut" name="test_explicit_flat_cut_without_skin_elements_raises" file="tests/validation/bem/test_twist_estimator_flat_cut.py" line="298" time="0.008"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_twist_estimator_flat_cut" name="test_absent_key_without_deformed_twist_builds_nothing[False]" file="tests/validation/bem/test_twist_estimator_flat_cut.py" line="303" time="0.017"><system-out>--------------------------------- Captured Log ---------------------------------
+INFO     aeroelast.solvers.bem.fsi_participant:fsi_participant.py:1816 BEM twist estimator in effect: none (bem.deformed_twist false: the elastic twist is not fed)
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_twist_estimator_flat_cut" name="test_absent_key_without_deformed_twist_builds_nothing[True]" file="tests/validation/bem/test_twist_estimator_flat_cut.py" line="303" time="0.017"><system-out>--------------------------------- Captured Log ---------------------------------
+INFO     aeroelast.solvers.bem.fsi_participant:fsi_participant.py:1816 BEM twist estimator in effect: none (bem.deformed_twist false: the elastic twist is not fed)
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_twist_estimator_flat_cut" name="test_explicit_key_is_the_estimator_in_effect[ring]" file="tests/validation/bem/test_twist_estimator_flat_cut.py" line="318" time="0.008"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_twist_estimator_flat_cut" name="test_explicit_key_is_the_estimator_in_effect[box_skin]" file="tests/validation/bem/test_twist_estimator_flat_cut.py" line="318" time="0.055"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_twist_estimator_flat_cut" name="test_explicit_key_is_the_estimator_in_effect[flat_cut]" file="tests/validation/bem/test_twist_estimator_flat_cut.py" line="318" time="0.013"><system-out>--------------------------------- Captured Log ---------------------------------
+WARNING  aeroelast.solvers.bem.fsi_participant:fsi_participant.py:1926 BEM twist estimator flat_cut: no skin element is cut at the centre of strips [6]; they read the ring estimator
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_twist_estimator_flat_cut" name="test_participant_that_never_ran_the_init_names_the_ring" file="tests/validation/bem/test_twist_estimator_flat_cut.py" line="325" time="0.010"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_twist_estimator_flat_cut" name="test_estimator_in_effect_is_written_and_read_by_the_health_tool" file="tests/validation/bem/test_twist_estimator_flat_cut.py" line="330" time="0.067"><system-out>--------------------------------- Captured Log ---------------------------------
+WARNING  aeroelast.solvers.bem.fsi_participant:fsi_participant.py:1926 BEM twist estimator flat_cut: no skin element is cut at the centre of strips [6]; they read the ring estimator
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase></testsuite></testsuites>

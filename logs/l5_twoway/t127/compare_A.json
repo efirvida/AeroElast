@@ -1,0 +1,157 @@
+{
+ "before": {
+  "error": 4,
+  "failed": 4,
+  "passed": 435,
+  "xfail": 1
+ },
+ "after": {
+  "error": 4,
+  "failed": 4,
+  "passed": 445,
+  "xfail": 1
+ },
+ "common": 440,
+ "same_outcome": 440,
+ "outcome_moved": [],
+ "same_outcome_text_differs": [
+  {
+   "test": "tests.validation.bem.test_deformed_presweep::test_constructor_reads_an_absent_key_as_on_and_explicit_false_as_off",
+   "state": "passed",
+   "printed_before": "--------------------------------- Captured Log ---------------------------------\n\n--------------------------------- Captured Out ---------------------------------\n\n\n--------------------------------- Captured Err ---------------------------------\n\n",
+   "printed_after": "--------------------------------- Captured Log ---------------------------------\nWARNING  aeroelast.solvers.bem.fsi_participant:fsi_participant.py:<line> BEM twist estimator flat_cut: no skin element is cut at the centre of strips [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]; they read the ring estimator\nWARNING  aeroelast.solvers.bem.fsi_participant:fsi_participant.py:<line> BEM twist estimator flat_cut: no skin element is cut at the centre of strips [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]; they read the ring estimator\nWARNING  aeroelast.solvers.bem.fsi_participant:fsi_participant.py:<line> BEM twist estimator flat_cut: no skin element is cut at the centre of strips [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]; they read the ring estimator\n--------------------------------- Captured Out ---------------------------------\n\n\n--------------------------------- Captured Err ---------------------------------\n\n"
+  },
+  {
+   "test": "tests.validation.bem.test_prebend_guard::test_participant_without_a_prebend_attribute_raises",
+   "state": "passed",
+   "printed_before": "--------------------------------- Captured Log ---------------------------------\n\n--------------------------------- Captured Out ---------------------------------\n\n\n--------------------------------- Captured Err ---------------------------------\n\n",
+   "printed_after": "--------------------------------- Captured Log ---------------------------------\nWARNING  aeroelast.solvers.bem.fsi_participant:fsi_participant.py:<line> BEM twist estimator flat_cut: no skin element is cut at the centre of strips [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]; they read the ring estimator\n--------------------------------- Captured Out ---------------------------------\n\n\n--------------------------------- Captured Err ---------------------------------\n\n"
+  },
+  {
+   "test": "tests.validation.bem.test_production_load_conservation::test_nodal_resultants_equal_bem_integrals_at_rated_production_load",
+   "state": "passed",
+   "printed_before": "--------------------------------- Captured Log ---------------------------------\nWARNING  aeroelast.solvers.bem.force_projection:force_projection.py:<line> BEM->shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=53 skipped_rings=0 (rings, in 0 of 53 strips); the loads are applied as before, but these strips did not take the full wall-flow path\n--------------------------------- Captured Out ---------------------------------\n\n[production load conservation, N20 AR 1 coupling mesh, 33091 nodes, 3 blades]\n  F nodal = [ 99275.4 829657.5 102518.1] N\n  T/3 reference solver = 829654.0 N;  production-path solver = 829654.0 N\n  F_axial / (T/3) - 1 = +0.0004% (bound 0.5%, coned structure, no hand factor)\n  Q/3 reference solver = 6665443.2 N m;  production-path solver = 6665443.2 N m\n  Q_nodal / (Q/3) - 1 = -0.0090% (bound 0.5%)\n  |F . span|/|F| along the global coned span = 5.273e-02 (strip rule predicts 5.273e-02; span [ 0.     -0.0698  0.9976]);  max strip |F_k . t_k|/|F_k| = 8.98e-15\n  attribution (local cone): sum Np dr cos(precone + prebend slope of the centroid line) vs T/3: -0.0093%\n  attribution: sum Np dr (projector rule) vs nodal axial: -0.8053%;  vs T/3: +0.8122%;\n               sum Tp dr r vs nodal torque: -0.3323%;  vs Q/3: +0.3244%\n\n\n--------------------------------- Captured Err ---------------------------------\n<openmpi>\n\n",
+   "printed_after": "--------------------------------- Captured Log ---------------------------------\nWARNING  aeroelast.solvers.bem.force_projection:force_projection.py:<line> BEM->shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=53 skipped_rings=0 (rings, in 0 of 53 strips); the loads are applied as before, but these strips did not take the full wall-flow path\n--------------------------------- Captured Out ---------------------------------\n\n[production load conservation, N20 AR 1 coupling mesh, 33091 nodes, 3 blades]\n  F nodal = [ 99275.4 829657.5 102518.1] N\n  T/3 reference solver = 829654.0 N;  production-path solver = 829654.0 N\n  F_axial / (T/3) - 1 = +0.0004% (bound 0.5%, coned structure, no hand factor)\n  Q/3 reference solver = 6665443.2 N m;  production-path solver = 6665443.2 N m\n  Q_nodal / (Q/3) - 1 = -0.0090% (bound 0.5%)\n  |F . span|/|F| along the global coned span = 5.273e-02 (strip rule predicts 5.273e-02; span [ 0.     -0.0698  0.9976]);  max strip |F_k . t_k|/|F_k| = 1.03e-14\n  attribution (local cone): sum Np dr cos(precone + prebend slope of the centroid line) vs T/3: -0.0093%\n  attribution: sum Np dr (projector rule) vs nodal axial: -0.8053%;  vs T/3: +0.8122%;\n               sum Tp dr r vs nodal torque: -0.3323%;  vs Q/3: +0.3244%\n\n\n--------------------------------- Captured Err ---------------------------------\n<openmpi>\n\n"
+  },
+  {
+   "test": "tests.validation.bem.test_ring_grouping_production::test_grouping_labels_and_forces_are_invariant_under_a_coupling_node_permutation",
+   "state": "passed",
+   "printed_before": "--------------------------------- Captured Log ---------------------------------\nWARNING  aeroelast.solvers.bem.force_projection:force_projection.py:<line> BEM->shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=0 skipped_rings=1 (rings, in 1 of 53 strips): strip 39 z=92.436 projection_crossing; the loads are applied as before, but these strips did not take the full wall-flow path\nWARNING  aeroelast.solvers.bem.force_projection:force_projection.py:<line> BEM->shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=0 skipped_rings=1 (rings, in 1 of 53 strips): strip 39 z=92.436 projection_crossing; the loads are applied as before, but these strips did not take the full wall-flow path\n--------------------------------- Captured Out ---------------------------------\n[S41] nodal forces, permuted vs original order: max |df| / max |f| = 2.73e-13\n\n\n--------------------------------- Captured Err ---------------------------------\n\n",
+   "printed_after": "--------------------------------- Captured Log ---------------------------------\nWARNING  aeroelast.solvers.bem.force_projection:force_projection.py:<line> BEM->shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=0 skipped_rings=1 (rings, in 1 of 53 strips): strip 39 z=92.436 projection_crossing; the loads are applied as before, but these strips did not take the full wall-flow path\nWARNING  aeroelast.solvers.bem.force_projection:force_projection.py:<line> BEM->shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=0 skipped_rings=1 (rings, in 1 of 53 strips): strip 39 z=92.436 projection_crossing; the loads are applied as before, but these strips did not take the full wall-flow path\n--------------------------------- Captured Out ---------------------------------\n[S41] nodal forces, permuted vs original order: max |df| / max |f| = 3.06e-13\n\n\n--------------------------------- Captured Err ---------------------------------\n\n"
+  },
+  {
+   "test": "tests.validation.bem.test_section_rotation_bending_leak::test_rigid_bending_rotation_reads_no_section_rotation[ex-axis0-0]",
+   "state": "passed",
+   "printed_before": "--------------------------------- Captured Log ---------------------------------\n\n--------------------------------- Captured Out ---------------------------------\n\n[bending leak, rotation about ex, phi = 0.3 rad, 53 strips, 0 without a reading]\n  strip     z[m]   leak[deg]  planar-ring formula[deg]  ring tilt slope\n     0     0.00     +0.0000          +0.0047         -0.00054\n     4     9.54     +0.0000          -0.5596         +0.06511\n     8    19.16     +0.0000          +0.0133         -0.00154\n    12    28.62     +0.0000          +0.0114         -0.00133\n    16    38.24     +0.0000          +0.2485         -0.02891\n    20    47.73     +0.0000          -0.0097         +0.00113\n    24    57.31     +0.0000          -0.0130         +0.00151\n    28    66.86     +0.0000          -0.0051         +0.00059\n    32    76.41     +0.0000          -0.0010         +0.00012\n    36    85.98     +0.0000          +0.0051         -0.00060\n    40    95.53     +0.0000          -0.0100         +0.00116\n    44   105.07     +0.0000          +0.0006         -0.00007\n    48   114.64     +0.0000          +0.3559         -0.04141\n    49   115.21     +0.0000          +0.3978         -0.04628\n    52   116.98     +0.0000          +0.0155         -0.00180\n  max |leak| = 0.0000 deg at strip 49 (z = 115.21 m); bound 0.05 deg\n\n\n--------------------------------- Captured Err ---------------------------------\n<openmpi>\n\n",
+   "printed_after": "--------------------------------- Captured Log ---------------------------------\n\n--------------------------------- Captured Out ---------------------------------\n\n[bending leak, rotation about ex, phi = 0.3 rad, 53 strips, 0 without a reading]\n  strip     z[m]   leak[deg]  planar-ring formula[deg]  ring tilt slope\n     0     0.00     +0.0000          +0.0047         -0.00054\n     4     9.54     +0.0000          -0.5596         +0.06511\n     8    19.16     +0.0000          +0.0133         -0.00154\n    12    28.62     +0.0000          +0.0114         -0.00133\n    16    38.24     +0.0000          +0.2485         -0.02891\n    20    47.73     +0.0000          -0.0097         +0.00113\n    24    57.31     +0.0000          -0.0130         +0.00151\n    28    66.86     +0.0000          -0.0051         +0.00059\n    32    76.41     +0.0000          -0.0010         +0.00012\n    36    85.98     +0.0000          +0.0051         -0.00060\n    40    95.53     +0.0000          -0.0100         +0.00116\n    44   105.07     +0.0000          +0.0006         -0.00007\n    48   114.64     +0.0000          +0.3559         -0.04141\n    52   116.98     +0.0000          +0.0155         -0.00180\n  max |leak| = 0.0000 deg at strip 52 (z = 116.98 m); bound 0.05 deg\n\n\n--------------------------------- Captured Err ---------------------------------\n<openmpi>\n\n"
+  },
+  {
+   "test": "tests.validation.bem.test_section_rotation_bending_leak::test_rigid_bending_rotation_reads_no_section_rotation[ey-axis1-1]",
+   "state": "passed",
+   "printed_before": "--------------------------------- Captured Log ---------------------------------\n\n--------------------------------- Captured Out ---------------------------------\n\n[bending leak, rotation about ey, phi = 0.3 rad, 53 strips, 0 without a reading]\n  strip     z[m]   leak[deg]  planar-ring formula[deg]  ring tilt slope\n     0     0.00     +0.0000          +0.0551         -0.00641\n     4     9.54     +0.0000          -0.0133         +0.00155\n     8    19.16     +0.0000          +0.0669         -0.00779\n    12    28.62     +0.0000          -0.0045         +0.00052\n    16    38.24     +0.0000          -0.0999         +0.01163\n    20    47.73     +0.0000          -0.0733         +0.00853\n    24    57.31     +0.0000          -0.2323         +0.02703\n    28    66.86     +0.0000          -0.3659         +0.04257\n    32    76.41     +0.0000          -0.4908         +0.05711\n    36    85.98     +0.0000          -0.5936         +0.06907\n    40    95.53     +0.0000          -0.6618         +0.07701\n    44   105.07     +0.0000          -0.7515         +0.08744\n    48   114.64     +0.0000          +0.1084         -0.01262\n    52   116.98     +0.0000          -0.7996         +0.09304\n  max |leak| = 0.0000 deg at strip 52 (z = 116.98 m); bound 0.05 deg\n\n\n--------------------------------- Captured Err ---------------------------------\n\n",
+   "printed_after": "--------------------------------- Captured Log ---------------------------------\n\n--------------------------------- Captured Out ---------------------------------\n\n[bending leak, rotation about ey, phi = 0.3 rad, 53 strips, 0 without a reading]\n  strip     z[m]   leak[deg]  planar-ring formula[deg]  ring tilt slope\n     0     0.00     +0.0000          +0.0551         -0.00641\n     4     9.54     +0.0000          -0.0133         +0.00155\n     8    19.16     +0.0000          +0.0669         -0.00779\n    12    28.62     +0.0000          -0.0045         +0.00052\n    16    38.24     +0.0000          -0.0999         +0.01163\n    20    47.73     +0.0000          -0.0733         +0.00853\n    24    57.31     +0.0000          -0.2323         +0.02703\n    28    66.86     +0.0000          -0.3659         +0.04257\n    32    76.41     +0.0000          -0.4908         +0.05711\n    36    85.98     +0.0000          -0.5936         +0.06907\n    40    95.53     +0.0000          -0.6618         +0.07701\n    44   105.07     +0.0000          -0.7515         +0.08744\n    48   114.64     +0.0000          +0.1084         -0.01262\n    52   116.98     +0.0000          -0.7996         +0.09304\n  max |leak| = 0.0000 deg at strip 28 (z = 66.86 m); bound 0.05 deg\n\n\n--------------------------------- Captured Err ---------------------------------\n\n"
+  },
+  {
+   "test": "tests.validation.bem.test_torque_sense_vs_openfast::test_rated_section_torque_is_nose_down",
+   "state": "passed",
+   "printed_before": "--------------------------------- Captured Log ---------------------------------\nWARNING  aeroelast.solvers.bem.force_projection:force_projection.py:<line> BEM->shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=50 skipped_rings=0 (rings, in 0 of 50 strips); the loads are applied as before, but these strips did not take the full wall-flow path\n--------------------------------- Captured Out ---------------------------------\n\nCm term -2.7672e+05  AC lever +1.8001e+05  B-A -9.6714e+04 (logged -9.4133e+04)  applied -9.7351e+04 N.m about +z\n\n\n--------------------------------- Captured Err ---------------------------------\n\n",
+   "printed_after": "--------------------------------- Captured Log ---------------------------------\nWARNING  aeroelast.solvers.bem.fsi_participant:fsi_participant.py:<line> BEM twist estimator flat_cut: no skin element is cut at the centre of strips [0]; they read the ring estimator\nWARNING  aeroelast.solvers.bem.fsi_participant:fsi_participant.py:<line> BEM twist estimator flat_cut: no skin element is cut at the centre of strips [0]; they read the ring estimator\nWARNING  aeroelast.solvers.bem.force_projection:force_projection.py:<line> BEM->shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=50 skipped_rings=0 (rings, in 0 of 50 strips); the loads are applied as before, but these strips did not take the full wall-flow path\n--------------------------------- Captured Out ---------------------------------\n\nCm term -2.7672e+05  AC lever +1.8001e+05  B-A -9.6714e+04 (logged -9.4133e+04)  applied -9.7351e+04 N.m about +z\n\n\n--------------------------------- Captured Err ---------------------------------\n\n"
+  },
+  {
+   "test": "tests.validation.bem.test_twist_estimator_box_skin::test_ring_without_a_web_borrows_within_one_metre_and_falls_back_beyond",
+   "state": "passed",
+   "printed_before": "--------------------------------- Captured Log ---------------------------------\nWARNING  aeroelast.solvers.bem.fsi_participant:fsi_participant.py:<line> BEM twist estimator box_skin: strips [6] have no junction window within 1.0 m (or fewer than three box nodes) and read the ring (production) estimator\n--------------------------------- Captured Out ---------------------------------\n\n\n--------------------------------- Captured Err ---------------------------------\n\n",
+   "printed_after": "--------------------------------- Captured Log ---------------------------------\nWARNING  aeroelast.solvers.bem.fsi_participant:fsi_participant.py:<line> BEM twist estimator box_skin: strips [6] have no junction window within 1.0 m (or fewer than three box nodes) and read the ring estimator\n--------------------------------- Captured Out ---------------------------------\n\n\n--------------------------------- Captured Err ---------------------------------\n\n"
+  },
+  {
+   "test": "tests.validation.bem.test_twist_estimator_box_skin_t53::test_box_skin_agrees_with_the_t53_skin_between_arc_at_the_station[0.6]",
+   "state": "error",
+   "printed_before": "--------------------------------- Captured Log ---------------------------------\nWARNING  aeroelast.solvers.bem.fsi_participant:fsi_participant.py:<line> BEM twist estimator box_skin: strips [0, 1, 2, 3, 37, 48, 49, 50, 51, 52] have no junction window within 1.0 m (or fewer than three box nodes) and read the ring (production) estimator\n--------------------------------- Captured Out ---------------------------------\n\n\n--------------------------------- Captured Err ---------------------------------\n<openmpi>\n\n",
+   "printed_after": "--------------------------------- Captured Log ---------------------------------\nWARNING  aeroelast.solvers.bem.fsi_participant:fsi_participant.py:<line> BEM twist estimator box_skin: strips [0, 1, 2, 3, 37, 48, 49, 50, 51, 52] have no junction window within 1.0 m (or fewer than three box nodes) and read the ring estimator\n--------------------------------- Captured Out ---------------------------------\n\n\n--------------------------------- Captured Err ---------------------------------\n<openmpi>\n\n"
+  },
+  {
+   "test": "tests.validation.bem.test_twist_estimator_flat_cut::test_cut_is_taken_at_the_strip_centre_not_at_the_ring",
+   "state": "passed",
+   "printed_before": "--------------------------------- Captured Log ---------------------------------\nWARNING  aeroelast.solvers.bem.fsi_participant:fsi_participant.py:<line> BEM twist estimator flat_cut: no skin element is cut at the centre of strips [6]; they read the ring (production) estimator\n--------------------------------- Captured Out ---------------------------------\n\n\n--------------------------------- Captured Err ---------------------------------\n\n",
+   "printed_after": "--------------------------------- Captured Log ---------------------------------\nWARNING  aeroelast.solvers.bem.fsi_participant:fsi_participant.py:<line> BEM twist estimator flat_cut: no skin element is cut at the centre of strips [6]; they read the ring estimator\n--------------------------------- Captured Out ---------------------------------\n\n\n--------------------------------- Captured Err ---------------------------------\n\n"
+  },
+  {
+   "test": "tests.validation.bem.test_twist_estimator_flat_cut::test_fallback_strip_is_listed_and_reads_the_ring_exactly",
+   "state": "passed",
+   "printed_before": "--------------------------------- Captured Log ---------------------------------\nWARNING  aeroelast.solvers.bem.fsi_participant:fsi_participant.py:<line> BEM twist estimator flat_cut: no skin element is cut at the centre of strips [6]; they read the ring (production) estimator\n--------------------------------- Captured Out ---------------------------------\n\n\n--------------------------------- Captured Err ---------------------------------\n\n",
+   "printed_after": "--------------------------------- Captured Log ---------------------------------\nWARNING  aeroelast.solvers.bem.fsi_participant:fsi_participant.py:<line> BEM twist estimator flat_cut: no skin element is cut at the centre of strips [6]; they read the ring estimator\n--------------------------------- Captured Out ---------------------------------\n\n\n--------------------------------- Captured Err ---------------------------------\n\n"
+  },
+  {
+   "test": "tests.validation.bem.test_twist_estimator_flat_cut::test_rigid_section_rotation_is_returned_exactly",
+   "state": "passed",
+   "printed_before": "--------------------------------- Captured Log ---------------------------------\nWARNING  aeroelast.solvers.bem.fsi_participant:fsi_participant.py:<line> BEM twist estimator flat_cut: no skin element is cut at the centre of strips [0]; they read the ring (production) estimator\n--------------------------------- Captured Out ---------------------------------\n\n\n--------------------------------- Captured Err ---------------------------------\n\n",
+   "printed_after": "--------------------------------- Captured Log ---------------------------------\nWARNING  aeroelast.solvers.bem.fsi_participant:fsi_participant.py:<line> BEM twist estimator flat_cut: no skin element is cut at the centre of strips [0]; they read the ring estimator\n--------------------------------- Captured Out ---------------------------------\n\n\n--------------------------------- Captured Err ---------------------------------\n\n"
+  },
+  {
+   "test": "tests.validation.bem.test_wall_flow_activation::test_aero_dispatcher_activates_the_realisation_on_the_campaign_path",
+   "state": "passed",
+   "printed_before": "--------------------------------- Captured Log ---------------------------------\n\n--------------------------------- Captured Out ---------------------------------\n[wall-flow] aero dispatcher: 490 of 490 ring sections realisable, participant BEMFSIParticipant\n\n\n--------------------------------- Captured Err ---------------------------------\n\n",
+   "printed_after": "--------------------------------- Captured Log ---------------------------------\nWARNING  aeroelast.solvers.bem.fsi_participant:fsi_participant.py:<line> BEM twist estimator flat_cut: no skin element is cut at the centre of strips [0]; they read the ring estimator\n--------------------------------- Captured Out ---------------------------------\n[wall-flow] aero dispatcher: 490 of 490 ring sections realisable, participant BEMFSIParticipant\n\n\n--------------------------------- Captured Err ---------------------------------\n\n"
+  },
+  {
+   "test": "tests.validation.bem.test_wall_flow_activation::test_factory_participant_realises_every_precomputed_ring",
+   "state": "passed",
+   "printed_before": "--------------------------------- Captured Log ---------------------------------\n\n--------------------------------- Captured Out ---------------------------------\n[wall-flow] factory participant: 490 of 490 ring sections realisable, 490 built from the deck's properties\n\n\n--------------------------------- Captured Err ---------------------------------\n\n",
+   "printed_after": "--------------------------------- Captured Log ---------------------------------\nWARNING  aeroelast.solvers.bem.fsi_participant:fsi_participant.py:<line> BEM twist estimator flat_cut: no skin element is cut at the centre of strips [0]; they read the ring estimator\n--------------------------------- Captured Out ---------------------------------\n[wall-flow] factory participant: 490 of 490 ring sections realisable, 490 built from the deck's properties\n\n\n--------------------------------- Captured Err ---------------------------------\n\n"
+  },
+  {
+   "test": "tests.validation.bem.test_wall_flow_activation::test_wall_flow_leaves_the_applied_resultant_unchanged",
+   "state": "passed",
+   "printed_before": "--------------------------------- Captured Log ---------------------------------\nWARNING  aeroelast.solvers.bem.force_projection:force_projection.py:<line> BEM->shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=50 skipped_rings=0 (rings, in 0 of 50 strips); the loads are applied as before, but these strips did not take the full wall-flow path\n--------------------------------- Captured Out ---------------------------------\n[wall-flow] resultant: relative |dF| = 4.029e-15, relative |dM| = 2.687e-15\n[wall-flow] distribution: relative L2 = 70.774988%, max |df| = 253.396129 N, nodes moved = 20966 of 20966\n\n\n--------------------------------- Captured Err ---------------------------------\n\n",
+   "printed_after": "--------------------------------- Captured Log ---------------------------------\nWARNING  aeroelast.solvers.bem.force_projection:force_projection.py:<line> BEM->shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=50 skipped_rings=0 (rings, in 0 of 50 strips); the loads are applied as before, but these strips did not take the full wall-flow path\n--------------------------------- Captured Out ---------------------------------\n[wall-flow] resultant: relative |dF| = 2.657e-15, relative |dM| = 1.158e-15\n[wall-flow] distribution: relative L2 = 70.774988%, max |df| = 253.396129 N, nodes moved = 20966 of 20966\n\n\n--------------------------------- Captured Err ---------------------------------\n\n"
+  },
+  {
+   "test": "tests.validation.bem.test_wall_flow_activation::test_without_the_property_map_every_strip_falls_back",
+   "state": "failed",
+   "message_before": "AssertionError: the property-less element-bearing projector left the minimum-norm fallback: max |dF| = 6.876649e+01 N\nassert False\n +  where False = <function array_equal at <addr>>(array([[ 4.91033035e+00,  1.48544973e+01,  1.09506470e-01],\\n       [ 9.59744090e+00,  2.55705606e+01,  3.91413472e-01]... 2.92773566e+00,  2.23321551e-02],\\n       [ 1.32660982e+00,  2.96164714e+00, -1.60696868e-03]],\\n      shape=(20966, 3)), array([[ 4.91033035e+00,  1.48544973e+01,  1.09506470e-01],\\n       [ 9.59744090e+00,  2.55705606e+01,  3.91413472e-01]... 2.38784062e+00,  1.09686518e-03],\\n       [ 1.07018540e+00,  2.39328106e+00, -3.18720226e-03]],\\n      shape=(20966, 3)))\n +    where <function array_equal at <addr>> = np.array_equal\n",
+   "message_after": "AssertionError: the property-less element-bearing projector left the minimum-norm fallback: max |dF| = 6.876649e+01 N\nassert False\n +  where False = <function array_equal at <addr>>(array([[ 0.28712934, 59.91416387,  2.20143222],\\n       [ 0.39966011,  5.30144189, -0.4545622 ],\\n       [ 3.86816527, 6...54],\\n       [17.74536087, 84.24038784,  9.55095893],\\n       [17.15414518, 93.50425405, 10.22955464]], shape=(20966, 3)), array([[ 0.28712934, 59.91416387,  2.20143222],\\n       [ 0.39966011,  5.30144189, -0.4545622 ],\\n       [ 3.86816527, 6...54],\\n       [17.74536087, 84.24038784,  9.55095893],\\n       [17.15414518, 93.50425405, 10.22955464]], shape=(20966, 3)))\n +    where <function array_equal at <addr>> = np.array_equal\n"
+  }
+ ],
+ "only_before": [
+  "tests.validation.bem.test_twist_estimator_box_skin::test_absent_or_ring_is_the_pre_key_arithmetic[cfg0]",
+  "tests.validation.bem.test_twist_estimator_box_skin::test_absent_or_ring_is_the_pre_key_arithmetic[cfg1]",
+  "tests.validation.bem.test_twist_estimator_box_skin::test_config_key_exists_and_defaults_to_ring",
+  "tests.validation.bem.test_twist_estimator_flat_cut::test_other_estimators_build_no_cut[cfg2]"
+ ],
+ "only_after": {
+  "tests.validation.bem.test_twist_estimator_box_skin::test_config_key_values": "passed",
+  "tests.validation.bem.test_twist_estimator_box_skin::test_ring_is_the_pre_key_arithmetic": "passed",
+  "tests.validation.bem.test_twist_estimator_flat_cut::test_a_mesh_no_strip_centre_cuts_is_named_ring_not_flat_cut[cfg0]": "passed",
+  "tests.validation.bem.test_twist_estimator_flat_cut::test_a_mesh_no_strip_centre_cuts_is_named_ring_not_flat_cut[cfg1]": "passed",
+  "tests.validation.bem.test_twist_estimator_flat_cut::test_absent_key_is_the_explicit_flat_cut_bit_for_bit": "passed",
+  "tests.validation.bem.test_twist_estimator_flat_cut::test_absent_key_without_deformed_twist_builds_nothing[False]": "passed",
+  "tests.validation.bem.test_twist_estimator_flat_cut::test_absent_key_without_deformed_twist_builds_nothing[True]": "passed",
+  "tests.validation.bem.test_twist_estimator_flat_cut::test_absent_key_without_skin_elements_reads_the_ring_by_name": "passed",
+  "tests.validation.bem.test_twist_estimator_flat_cut::test_estimator_in_effect_is_written_and_read_by_the_health_tool": "passed",
+  "tests.validation.bem.test_twist_estimator_flat_cut::test_explicit_flat_cut_without_skin_elements_raises": "passed",
+  "tests.validation.bem.test_twist_estimator_flat_cut::test_explicit_key_is_the_estimator_in_effect[box_skin]": "passed",
+  "tests.validation.bem.test_twist_estimator_flat_cut::test_explicit_key_is_the_estimator_in_effect[flat_cut]": "passed",
+  "tests.validation.bem.test_twist_estimator_flat_cut::test_explicit_key_is_the_estimator_in_effect[ring]": "passed",
+  "tests.validation.bem.test_twist_estimator_flat_cut::test_participant_that_never_ran_the_init_names_the_ring": "passed"
+ },
+ "red_before": [
+  "tests.validation.bem.test_force_projection_load_frame::test_load_direction_does_not_follow_the_section_twist",
+  "tests.validation.bem.test_force_projection_load_frame::test_normal_load_rides_the_rotor_plane_normal",
+  "tests.validation.bem.test_force_projection_load_frame::test_tangential_load_rides_the_rotor_plane_tangential",
+  "tests.validation.bem.test_twist_estimator_box_skin_t53::test_box_skin_agrees_with_the_t53_skin_between_arc_at_the_station[0.6]",
+  "tests.validation.bem.test_twist_estimator_box_skin_t53::test_box_skin_agrees_with_the_t53_skin_between_arc_at_the_station[0.95]",
+  "tests.validation.bem.test_twist_estimator_box_skin_t53::test_fallback_strips_read_the_ring_and_the_others_differ_from_it",
+  "tests.validation.bem.test_twist_estimator_box_skin_t53::test_ring_read_of_the_same_participant_is_the_t53_skin_arc",
+  "tests.validation.bem.test_wall_flow_activation::test_without_the_property_map_every_strip_falls_back"
+ ],
+ "red_after": [
+  "tests.validation.bem.test_force_projection_load_frame::test_load_direction_does_not_follow_the_section_twist",
+  "tests.validation.bem.test_force_projection_load_frame::test_normal_load_rides_the_rotor_plane_normal",
+  "tests.validation.bem.test_force_projection_load_frame::test_tangential_load_rides_the_rotor_plane_tangential",
+  "tests.validation.bem.test_twist_estimator_box_skin_t53::test_box_skin_agrees_with_the_t53_skin_between_arc_at_the_station[0.6]",
+  "tests.validation.bem.test_twist_estimator_box_skin_t53::test_box_skin_agrees_with_the_t53_skin_between_arc_at_the_station[0.95]",
+  "tests.validation.bem.test_twist_estimator_box_skin_t53::test_fallback_strips_read_the_ring_and_the_others_differ_from_it",
+  "tests.validation.bem.test_twist_estimator_box_skin_t53::test_ring_read_of_the_same_participant_is_the_t53_skin_arc",
+  "tests.validation.bem.test_wall_flow_activation::test_without_the_property_map_every_strip_falls_back"
+ ]
+}

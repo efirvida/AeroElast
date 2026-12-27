@@ -1,0 +1,33 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.9, pytest-9.0.3, pluggy-1.6.0
+rootdir: /scratch/leahk/eduardo.donestevez/fem-shell
+configfile: pyproject.toml
+plugins: anyio-4.13.0
+collected 31 items
+
+tests/validation/bem/test_twist_estimator_flat_cut.py .................. [ 58%]
+...FF........                                                            [100%]
+
+=================================== FAILURES ===================================
+______ test_a_mesh_no_strip_centre_cuts_is_named_ring_not_flat_cut[cfg0] _______
+tests/validation/bem/test_twist_estimator_flat_cut.py:306: in test_a_mesh_no_strip_centre_cuts_is_named_ring_not_flat_cut
+    assert (p.twist_estimator_effective, p.twist_estimator_reason) == ("ring", fp.TWIST_ESTIMATOR_REASON_NO_STRIP_CUT)
+                                                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'aeroelast.solvers.bem.fsi_participant' has no attribute 'TWIST_ESTIMATOR_REASON_NO_STRIP_CUT'. Did you mean: 'TWIST_ESTIMATOR_REASON_NOT_FED'?
+------------------------------ Captured log call -------------------------------
+INFO     aeroelast.solvers.bem.fsi_participant:fsi_participant.py:1920 BEM twist estimator flat_cut: 0 of 7 strips read the flat cut at their centre
+WARNING  aeroelast.solvers.bem.fsi_participant:fsi_participant.py:1926 BEM twist estimator flat_cut: no skin element is cut at the centre of strips [0, 1, 2, 3, 4, 5, 6]; they read the ring estimator
+INFO     aeroelast.solvers.bem.fsi_participant:fsi_participant.py:1816 BEM twist estimator in effect: flat_cut (default (bem.twist_estimator absent))
+______ test_a_mesh_no_strip_centre_cuts_is_named_ring_not_flat_cut[cfg1] _______
+tests/validation/bem/test_twist_estimator_flat_cut.py:306: in test_a_mesh_no_strip_centre_cuts_is_named_ring_not_flat_cut
+    assert (p.twist_estimator_effective, p.twist_estimator_reason) == ("ring", fp.TWIST_ESTIMATOR_REASON_NO_STRIP_CUT)
+                                                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'aeroelast.solvers.bem.fsi_participant' has no attribute 'TWIST_ESTIMATOR_REASON_NO_STRIP_CUT'. Did you mean: 'TWIST_ESTIMATOR_REASON_NOT_FED'?
+------------------------------ Captured log call -------------------------------
+INFO     aeroelast.solvers.bem.fsi_participant:fsi_participant.py:1920 BEM twist estimator flat_cut: 0 of 7 strips read the flat cut at their centre
+WARNING  aeroelast.solvers.bem.fsi_participant:fsi_participant.py:1926 BEM twist estimator flat_cut: no skin element is cut at the centre of strips [0, 1, 2, 3, 4, 5, 6]; they read the ring estimator
+INFO     aeroelast.solvers.bem.fsi_participant:fsi_participant.py:1816 BEM twist estimator in effect: flat_cut (bem.twist_estimator)
+=========================== short test summary info ============================
+FAILED tests/validation/bem/test_twist_estimator_flat_cut.py::test_a_mesh_no_strip_centre_cuts_is_named_ring_not_flat_cut[cfg0]
+FAILED tests/validation/bem/test_twist_estimator_flat_cut.py::test_a_mesh_no_strip_centre_cuts_is_named_ring_not_flat_cut[cfg1]
+========================= 2 failed, 29 passed in 2.41s =========================

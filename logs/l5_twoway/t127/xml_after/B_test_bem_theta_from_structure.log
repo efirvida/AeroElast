@@ -1,0 +1,12 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.9, pytest-9.0.3, pluggy-1.6.0
+rootdir: /scratch/leahk/eduardo.donestevez/tmp/l5_t127/after
+configfile: pyproject.toml
+plugins: anyio-4.13.0
+collected 18 items
+
+tests/validation/rotor/test_bem_theta_from_structure.py ................ [ 88%]
+..                                                                       [100%]
+
+- generated xml file: /scratch/leahk/eduardo.donestevez/fem-shell/logs/l5_twoway/t127/xml_after/B_test_bem_theta_from_structure.xml -
+============================== 18 passed in 2.26s ==============================

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="8" time="8.333" timestamp="2026-12-25T20:48:03.389168-03:00" hostname="sdumont6183"><testcase classname="tests.software.test_ring_skin_weights" name="test_the_closed_form_separates_equal_and_arc_weights_on_the_estimator" file="tests/software/test_ring_skin_weights.py" line="123" time="0.105"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.software.test_ring_skin_weights" name="test_production_section_rotation_uses_skin_arc_weights[pure]" file="tests/software/test_ring_skin_weights.py" line="139" time="0.053"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.software.test_ring_skin_weights" name="test_production_section_rotation_uses_skin_arc_weights[with_rigid_bending]" file="tests/software/test_ring_skin_weights.py" line="139" time="0.265"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.software.test_ring_skin_weights" name="test_web_elements_do_not_weight_the_fit_and_skin_edges_exclude_them" file="tests/software/test_ring_skin_weights.py" line="158" time="0.109"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.software.test_ring_skin_weights" name="test_a_mesh_without_element_connectivity_falls_back_to_equal_weights_by_name_and_with_a_warning" file="tests/software/test_ring_skin_weights.py" line="183" time="0.167"><system-out>--------------------------------- Captured Log ---------------------------------
+WARNING  aeroelast.solvers.bem.fsi_participant:fsi_participant.py:1650 BEM section rotation: the mesh has no shell element connectivity, so there are no skin wall lengths to weight the ring fit with; falling back to equal nodal weights (section_weights_mode=equal_nodal_no_skin_edges). The twist depends on the node count of each ring.
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.software.test_ring_skin_weights" name="test_a_participant_that_never_ran_the_weight_setup_reads_the_named_fallback_and_logs_it_at_debug_once" file="tests/software/test_ring_skin_weights.py" line="199" time="0.254"><system-out>--------------------------------- Captured Log ---------------------------------
+DEBUG    aeroelast.solvers.bem.fsi_participant:fsi_participant.py:1650 BEM section rotation: the mesh has no shell element connectivity, so there are no skin wall lengths to weight the ring fit with; falling back to equal nodal weights (section_weights_mode=equal_nodal_no_skin_edges). The twist depends on the node count of each ring.
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.software.test_ring_skin_weights" name="test_a_ring_without_in_ring_skin_edges_reads_none_and_is_counted_not_replaced_by_equal_weights" file="tests/software/test_ring_skin_weights.py" line="212" time="0.264"><system-out>--------------------------------- Captured Log ---------------------------------
+WARNING  aeroelast.solvers.bem.fsi_participant:fsi_participant.py:1272 BEM twist read diagnostics: twist_none=1 empty_strips=0 (of 3 strips); these strips keep their reference twist
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.software.test_ring_skin_weights" name="test_weights_are_cached_per_ring_and_depend_only_on_the_reference_geometry" file="tests/software/test_ring_skin_weights.py" line="225" time="0.248"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase></testsuite></testsuites>

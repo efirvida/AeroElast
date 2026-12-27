@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="8" time="19.214" timestamp="2026-12-25T20:46:49.787168-03:00" hostname="sdumont6183"><testcase classname="tests.validation.bem.test_bem_prebend_polar_interp" name="test_polar_evaluation_equals_table_at_every_node" file="tests/validation/bem/test_bem_prebend_polar_interp.py" line="89" time="0.024"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_bem_prebend_polar_interp" name="test_smoothed_polars_remain_available_and_differ_from_the_table" file="tests/validation/bem/test_bem_prebend_polar_interp.py" line="99" time="0.009"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_bem_prebend_polar_interp" name="test_solution_cl_is_the_table_value_at_the_solved_alpha" file="tests/validation/bem/test_bem_prebend_polar_interp.py" line="107" time="0.108"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_bem_prebend_polar_interp" name="test_prebend_is_passed_to_ccblade_as_precurve_in_its_own_frame" file="tests/validation/bem/test_bem_prebend_polar_interp.py" line="119" time="0.009"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_bem_prebend_polar_interp" name="test_prebend_changes_outboard_inflow_and_loads" file="tests/validation/bem/test_bem_prebend_polar_interp.py" line="127" time="0.748"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_bem_prebend_polar_interp" name="test_use_prebend_false_equals_a_blade_without_prebend" file="tests/validation/bem/test_bem_prebend_polar_interp.py" line="138" time="0.337"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_bem_prebend_polar_interp" name="test_blade_without_prebend_is_unchanged_by_the_default" file="tests/validation/bem/test_bem_prebend_polar_interp.py" line="148" time="0.193"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_bem_prebend_polar_interp" name="test_official_yaml_blade_carries_prebend_into_the_solver" file="tests/validation/bem/test_bem_prebend_polar_interp.py" line="155" time="0.751"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase></testsuite></testsuites>

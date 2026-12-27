@@ -1,0 +1,61 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.9, pytest-9.0.3, pluggy-1.6.0
+rootdir: /scratch/leahk/eduardo.donestevez/tmp/l5_t127/head
+configfile: pyproject.toml
+plugins: anyio-4.13.0
+collected 14 items
+
+tests/software/test_fsi_output_switch.py FFFF..........                  [100%]
+
+=================================== FAILURES ===================================
+_______________ test_default_writes_every_product_of_the_window ________________
+tests/software/test_fsi_output_switch.py:86: in test_default_writes_every_product_of_the_window
+    _write_window(p)
+tests/software/test_fsi_output_switch.py:77: in _write_window
+    p._write_timestep_output(forces, displacements, _result(), step, time)
+../job-11800479/pp/aeroelast/solvers/bem/fsi_participant.py:2128: in _write_timestep_output
+    self._write_sectional_csv(bem_result, ts_dir)
+../job-11800479/pp/aeroelast/solvers/bem/fsi_participant.py:2308: in _write_sectional_csv
+    if follower_moment_axis_enabled(self._bem_cfg):
+                                    ^^^^^^^^^^^^^
+E   AttributeError: 'BEMFSIParticipant' object has no attribute '_bem_cfg'
+______________________ test_explicit_true_is_the_default _______________________
+tests/software/test_fsi_output_switch.py:99: in test_explicit_true_is_the_default
+    _write_window(a)
+tests/software/test_fsi_output_switch.py:77: in _write_window
+    p._write_timestep_output(forces, displacements, _result(), step, time)
+../job-11800479/pp/aeroelast/solvers/bem/fsi_participant.py:2128: in _write_timestep_output
+    self._write_sectional_csv(bem_result, ts_dir)
+../job-11800479/pp/aeroelast/solvers/bem/fsi_participant.py:2308: in _write_sectional_csv
+    if follower_moment_axis_enabled(self._bem_cfg):
+                                    ^^^^^^^^^^^^^
+E   AttributeError: 'BEMFSIParticipant' object has no attribute '_bem_cfg'
+____________ test_switch_off_writes_no_vtu_and_no_pvd_but_both_csv _____________
+tests/software/test_fsi_output_switch.py:106: in test_switch_off_writes_no_vtu_and_no_pvd_but_both_csv
+    _write_window(p, time=0.01, step=1)
+tests/software/test_fsi_output_switch.py:77: in _write_window
+    p._write_timestep_output(forces, displacements, _result(), step, time)
+../job-11800479/pp/aeroelast/solvers/bem/fsi_participant.py:2128: in _write_timestep_output
+    self._write_sectional_csv(bem_result, ts_dir)
+../job-11800479/pp/aeroelast/solvers/bem/fsi_participant.py:2308: in _write_sectional_csv
+    if follower_moment_axis_enabled(self._bem_cfg):
+                                    ^^^^^^^^^^^^^
+E   AttributeError: 'BEMFSIParticipant' object has no attribute '_bem_cfg'
+______________ test_the_csv_content_does_not_depend_on_the_switch ______________
+tests/software/test_fsi_output_switch.py:121: in test_the_csv_content_does_not_depend_on_the_switch
+    _write_window(on)
+tests/software/test_fsi_output_switch.py:77: in _write_window
+    p._write_timestep_output(forces, displacements, _result(), step, time)
+../job-11800479/pp/aeroelast/solvers/bem/fsi_participant.py:2128: in _write_timestep_output
+    self._write_sectional_csv(bem_result, ts_dir)
+../job-11800479/pp/aeroelast/solvers/bem/fsi_participant.py:2308: in _write_sectional_csv
+    if follower_moment_axis_enabled(self._bem_cfg):
+                                    ^^^^^^^^^^^^^
+E   AttributeError: 'BEMFSIParticipant' object has no attribute '_bem_cfg'
+- generated xml file: /scratch/leahk/eduardo.donestevez/fem-shell/logs/l5_twoway/t127/xml_head/B_test_fsi_output_switch.xml -
+=========================== short test summary info ============================
+FAILED tests/software/test_fsi_output_switch.py::test_default_writes_every_product_of_the_window
+FAILED tests/software/test_fsi_output_switch.py::test_explicit_true_is_the_default
+FAILED tests/software/test_fsi_output_switch.py::test_switch_off_writes_no_vtu_and_no_pvd_but_both_csv
+FAILED tests/software/test_fsi_output_switch.py::test_the_csv_content_does_not_depend_on_the_switch
+========================= 4 failed, 10 passed in 2.51s =========================

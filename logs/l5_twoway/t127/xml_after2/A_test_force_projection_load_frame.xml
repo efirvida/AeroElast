@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="3" skipped="0" tests="6" time="221.801" timestamp="2026-12-25T20:46:49.782495-03:00" hostname="sdumont6183"><testcase classname="tests.validation.bem.test_force_projection_load_frame" name="test_normal_load_rides_the_rotor_plane_normal" file="tests/validation/bem/test_force_projection_load_frame.py" line="390" time="163.185"><failure message="AssertionError: z=3.526 m: c_hat is 33.206 deg off the ring's max-extent direction (bound 10.0)&#10;assert 33.20594501497999 &lt;= 10.0">tests/validation/bem/test_force_projection_load_frame.py:405: in test_normal_load_rides_the_rotor_plane_normal
+    _assert_chord_runs_along_major_axis(frame)
+tests/validation/bem/test_force_projection_load_frame.py:281: in _assert_chord_runs_along_major_axis
+    assert angle &lt;= MAJOR_AXIS_ANGLE_DEG, (
+E   AssertionError: z=3.526 m: c_hat is 33.206 deg off the ring's max-extent direction (bound 10.0)
+E   assert 33.20594501497999 &lt;= 10.0</failure><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+[normal load: |F.z_rotor|/|F| &gt;= 99 %, |F.t_rotor|/|F| &lt;= 1 %]
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_force_projection_load_frame" name="test_tangential_load_rides_the_rotor_plane_tangential" file="tests/validation/bem/test_force_projection_load_frame.py" line="434" time="0.066"><failure message="AssertionError: z=3.526 m: c_hat is 33.206 deg off the ring's max-extent direction (bound 10.0)&#10;assert 33.20594501497999 &lt;= 10.0">tests/validation/bem/test_force_projection_load_frame.py:445: in test_tangential_load_rides_the_rotor_plane_tangential
+    _assert_chord_runs_along_major_axis(frame)
+tests/validation/bem/test_force_projection_load_frame.py:281: in _assert_chord_runs_along_major_axis
+    assert angle &lt;= MAJOR_AXIS_ANGLE_DEG, (
+E   AssertionError: z=3.526 m: c_hat is 33.206 deg off the ring's max-extent direction (bound 10.0)
+E   assert 33.20594501497999 &lt;= 10.0</failure><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+[tangential load: |F.t_rotor|/|F| &gt;= 99 %, |F.z_rotor|/|F| &lt;= 1 %]
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_force_projection_load_frame" name="test_load_direction_does_not_follow_the_section_twist" file="tests/validation/bem/test_force_projection_load_frame.py" line="464" time="0.037"><failure message="AssertionError: z=3.526 m: c_hat is 33.206 deg off the ring's max-extent direction (bound 10.0)&#10;assert 33.20594501497999 &lt;= 10.0">tests/validation/bem/test_force_projection_load_frame.py:480: in test_load_direction_does_not_follow_the_section_twist
+    _assert_chord_runs_along_major_axis(frame)
+tests/validation/bem/test_force_projection_load_frame.py:281: in _assert_chord_runs_along_major_axis
+    assert angle &lt;= MAJOR_AXIS_ANGLE_DEG, (
+E   AssertionError: z=3.526 m: c_hat is 33.206 deg off the ring's max-extent direction (bound 10.0)
+E   assert 33.20594501497999 &lt;= 10.0</failure><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+[applied direction: one rotor frame at every station]
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_force_projection_load_frame" name="test_unresolved_major_axis_only_at_the_round_root" file="tests/validation/bem/test_force_projection_load_frame.py" line="518" time="0.054"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+    frac=0.03 z=   3.526 m: aspect 0.9888 drop 2.43e-03 vs n-gon 1.07e-03 -&gt; resolved=True
+    frac=0.15 z=  17.474 m: aspect 0.4886 drop 1.23e-02 vs n-gon 6.67e-04 -&gt; resolved=True
+    frac=0.25 z=  29.228 m: aspect 0.3452 drop 1.33e-02 vs n-gon 9.26e-04 -&gt; resolved=True
+    frac=0.50 z=  58.477 m: aspect 0.2591 drop 1.51e-02 vs n-gon 1.97e-03 -&gt; resolved=True
+    frac=0.75 z=  87.701 m: aspect 0.1919 drop 1.51e-02 vs n-gon 4.53e-03 -&gt; resolved=True
+    frac=0.90 z= 105.292 m: aspect 0.2027 drop 1.51e-02 vs n-gon 7.29e-03 -&gt; resolved=True
+    frac=1.00 z= 117.000 m: aspect 0.1986 drop 1.51e-02 vs n-gon 2.51e-02 -&gt; resolved=True
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_force_projection_load_frame" name="test_uniform_normal_load_recovers_the_integrated_magnitude" file="tests/validation/bem/test_force_projection_load_frame.py" line="543" time="0.193"><system-out>--------------------------------- Captured Log ---------------------------------
+WARNING  aeroelast.solvers.bem.force_projection:force_projection.py:1528 BEM-&gt;shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=50 skipped_rings=0 (rings, in 0 of 50 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+--------------------------------- Captured Out ---------------------------------
+
+[uniform Np: |F| = 115896.8902 N vs sum_k Np dr = 119387.6852 N, relative = 2.9239% (bound 5%)]
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_force_projection_load_frame" name="test_load_sense_is_downwind_and_driving" file="tests/validation/bem/test_force_projection_load_frame.py" line="603" time="41.580"><system-out>--------------------------------- Captured Log ---------------------------------
+WARNING  aeroelast.solvers.bem.force_projection:force_projection.py:1528 BEM-&gt;shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=50 skipped_rings=0 (rings, in 0 of 50 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+--------------------------------- Captured Out ---------------------------------
+
+[sense: F = [103741.7333 841839.1359  43909.7817] N, |F| = 849343.0089 N
+   |F| vs bem.thrust/3 = 841839.1359 N -&gt; relative = 0.8914% (bound 2%)
+   F.x/|F| = +0.1221  F.y/|F| = +0.9912  F.z/|F| = +5.17e-02]
+   global |F.z|/|F| = 5.170e-02 (load-weighted prebend slope);  max strip |F_k.t_k|/|F_k| = 1.15e-15
+   Omega = 7.56 rpm = 0.7917 rad/s
+   P (rotor-centre arm) = +5.4557 MW vs bem.power/3 = 5.4613 MW -&gt; ratio +0.9990 (-0.10%)
+   P (blade-root arm)   = +5.1297 MW (-6.07%)
+   angle(rotor_tangential, tangential_direction) = 0.000000 deg
+   angle(rotor_normal, normal_direction)         = 0.000000 deg (both must stay under 10 deg)
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase></testsuite></testsuites>

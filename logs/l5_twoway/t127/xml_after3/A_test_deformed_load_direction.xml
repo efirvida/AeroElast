@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="12" time="24.841" timestamp="2026-12-26T08:41:54.123097-03:00" hostname="sdumont6264"><testcase classname="tests.validation.bem.test_deformed_load_direction" name="test_config_key_exists_and_defaults_off" file="tests/validation/bem/test_deformed_load_direction.py" line="104" time="0.010"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_deformed_load_direction" name="test_moment_axis_key_is_declared_defaults_off_and_reads_the_same_through_both_paths" file="tests/validation/bem/test_deformed_load_direction.py" line="109" time="0.004"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_deformed_load_direction" name="test_key_without_the_deformed_precurve_is_refused" file="tests/validation/bem/test_deformed_load_direction.py" line="120" time="0.004"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_deformed_load_direction" name="test_rigid_flap_rotation_turns_every_strip_load_by_exactly_that_angle_at_the_projector" file="tests/validation/bem/test_deformed_load_direction.py" line="140" time="0.087"><system-out>--------------------------------- Captured Log ---------------------------------
+WARNING  aeroelast.solvers.bem.force_projection:force_projection.py:1528 BEM-&gt;shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=11 skipped_rings=0 (rings, in 0 of 11 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_deformed_load_direction" name="test_rigid_flap_rotation_through_the_participant_adds_b_to_every_interior_strip_angle" file="tests/validation/bem/test_deformed_load_direction.py" line="159" time="0.464"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_deformed_load_direction" name="test_parabolic_flap_deflection_gives_the_secant_slope_of_the_deformed_path" file="tests/validation/bem/test_deformed_load_direction.py" line="177" time="0.678"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_deformed_load_direction" name="test_key_off_or_absent_calls_the_projector_exactly_as_before[cfg0]" file="tests/validation/bem/test_deformed_load_direction.py" line="204" time="1.081"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_deformed_load_direction" name="test_key_off_or_absent_calls_the_projector_exactly_as_before[cfg1]" file="tests/validation/bem/test_deformed_load_direction.py" line="204" time="1.074"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_deformed_load_direction" name="test_projector_default_equals_the_reference_angles_bit_for_bit" file="tests/validation/bem/test_deformed_load_direction.py" line="219" time="0.091"><system-out>--------------------------------- Captured Log ---------------------------------
+WARNING  aeroelast.solvers.bem.force_projection:force_projection.py:1528 BEM-&gt;shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=11 skipped_rings=0 (rings, in 0 of 11 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_deformed_load_direction" name="test_key_on_hands_the_projector_the_deformed_angles_and_zero_displacement_does_not" file="tests/validation/bem/test_deformed_load_direction.py" line="231" time="1.070"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_deformed_load_direction" name="test_deformed_angles_equal_ccblades_own_cone_of_the_deformed_rotor" file="tests/validation/bem/test_deformed_load_direction.py" line="246" time="0.654"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_deformed_load_direction" name="test_np_of_the_deformed_blade_is_perpendicular_to_ccblades_deformed_tangent_and_turns_toward_the_root" file="tests/validation/bem/test_deformed_load_direction.py" line="254" time="0.088"><system-out>--------------------------------- Captured Log ---------------------------------
+WARNING  aeroelast.solvers.bem.force_projection:force_projection.py:1528 BEM-&gt;shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=11 skipped_rings=0 (rings, in 0 of 11 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase></testsuite></testsuites>

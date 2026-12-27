@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="8" time="3.156" timestamp="2026-12-25T20:35:13.597296-03:00" hostname="sdumont6263"><testcase classname="tests.validation.bem.test_projector_weights_first_principles" name="test_projector_applies_ccblades_integral_with_hand_derived_weights[False--4.0-True]" file="tests/validation/bem/test_projector_weights_first_principles.py" line="56" time="0.085"><system-out>--------------------------------- Captured Log ---------------------------------
+WARNING  aeroelast.solvers.bem.force_projection:force_projection.py:1528 BEM-&gt;shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=11 skipped_rings=0 (rings, in 0 of 11 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_projector_weights_first_principles" name="test_projector_applies_ccblades_integral_with_hand_derived_weights[False--4.0-False]" file="tests/validation/bem/test_projector_weights_first_principles.py" line="56" time="0.081"><system-out>--------------------------------- Captured Log ---------------------------------
+WARNING  aeroelast.solvers.bem.force_projection:force_projection.py:1528 BEM-&gt;shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=11 skipped_rings=0 (rings, in 0 of 11 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_projector_weights_first_principles" name="test_projector_applies_ccblades_integral_with_hand_derived_weights[False-0.0-True]" file="tests/validation/bem/test_projector_weights_first_principles.py" line="56" time="0.084"><system-out>--------------------------------- Captured Log ---------------------------------
+WARNING  aeroelast.solvers.bem.force_projection:force_projection.py:1528 BEM-&gt;shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=11 skipped_rings=0 (rings, in 0 of 11 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_projector_weights_first_principles" name="test_projector_applies_ccblades_integral_with_hand_derived_weights[False-0.0-False]" file="tests/validation/bem/test_projector_weights_first_principles.py" line="56" time="0.081"><system-out>--------------------------------- Captured Log ---------------------------------
+WARNING  aeroelast.solvers.bem.force_projection:force_projection.py:1528 BEM-&gt;shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=11 skipped_rings=0 (rings, in 0 of 11 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_projector_weights_first_principles" name="test_projector_applies_ccblades_integral_with_hand_derived_weights[True--4.0-True]" file="tests/validation/bem/test_projector_weights_first_principles.py" line="56" time="0.081"><system-out>--------------------------------- Captured Log ---------------------------------
+WARNING  aeroelast.solvers.bem.force_projection:force_projection.py:1528 BEM-&gt;shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=11 skipped_rings=0 (rings, in 0 of 11 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_projector_weights_first_principles" name="test_projector_applies_ccblades_integral_with_hand_derived_weights[True--4.0-False]" file="tests/validation/bem/test_projector_weights_first_principles.py" line="56" time="0.080"><system-out>--------------------------------- Captured Log ---------------------------------
+WARNING  aeroelast.solvers.bem.force_projection:force_projection.py:1528 BEM-&gt;shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=11 skipped_rings=0 (rings, in 0 of 11 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_projector_weights_first_principles" name="test_projector_applies_ccblades_integral_with_hand_derived_weights[True-0.0-True]" file="tests/validation/bem/test_projector_weights_first_principles.py" line="56" time="0.078"><system-out>--------------------------------- Captured Log ---------------------------------
+WARNING  aeroelast.solvers.bem.force_projection:force_projection.py:1528 BEM-&gt;shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=11 skipped_rings=0 (rings, in 0 of 11 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_projector_weights_first_principles" name="test_projector_applies_ccblades_integral_with_hand_derived_weights[True-0.0-False]" file="tests/validation/bem/test_projector_weights_first_principles.py" line="56" time="0.079"><system-out>--------------------------------- Captured Log ---------------------------------
+WARNING  aeroelast.solvers.bem.force_projection:force_projection.py:1528 BEM-&gt;shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=11 skipped_rings=0 (rings, in 0 of 11 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase></testsuite></testsuites>

@@ -1,0 +1,61 @@
+{
+ "before": {
+  "error": 4,
+  "failed": 4,
+  "passed": 435,
+  "xfail": 1
+ },
+ "after": {
+  "error": 4,
+  "failed": 4,
+  "passed": 449,
+  "xfail": 1
+ },
+ "common": 440,
+ "same_outcome": 440,
+ "outcome_moved": [],
+ "text_differs": [
+  "tests.validation.bem.test_deformed_presweep::test_constructor_reads_an_absent_key_as_on_and_explicit_false_as_off",
+  "tests.validation.bem.test_prebend_guard::test_participant_without_a_prebend_attribute_raises",
+  "tests.validation.bem.test_production_load_conservation::test_nodal_resultants_equal_bem_integrals_at_rated_production_load",
+  "tests.validation.bem.test_ring_grouping_production::test_grouping_labels_and_forces_are_invariant_under_a_coupling_node_permutation",
+  "tests.validation.bem.test_section_rotation_bending_leak::test_rigid_bending_rotation_reads_no_section_rotation[ex-axis0-0]",
+  "tests.validation.bem.test_section_rotation_bending_leak::test_rigid_bending_rotation_reads_no_section_rotation[ey-axis1-1]",
+  "tests.validation.bem.test_torque_sense_vs_openfast::test_rated_section_torque_is_nose_down",
+  "tests.validation.bem.test_twist_estimator_box_skin::test_ring_without_a_web_borrows_within_one_metre_and_falls_back_beyond",
+  "tests.validation.bem.test_twist_estimator_box_skin_t53::test_box_skin_agrees_with_the_t53_skin_between_arc_at_the_station[0.6]",
+  "tests.validation.bem.test_twist_estimator_flat_cut::test_cut_is_taken_at_the_strip_centre_not_at_the_ring",
+  "tests.validation.bem.test_twist_estimator_flat_cut::test_fallback_strip_is_listed_and_reads_the_ring_exactly",
+  "tests.validation.bem.test_twist_estimator_flat_cut::test_rigid_section_rotation_is_returned_exactly",
+  "tests.validation.bem.test_wall_flow_activation::test_aero_dispatcher_activates_the_realisation_on_the_campaign_path",
+  "tests.validation.bem.test_wall_flow_activation::test_factory_participant_realises_every_precomputed_ring",
+  "tests.validation.bem.test_wall_flow_activation::test_wall_flow_leaves_the_applied_resultant_unchanged",
+  "tests.validation.bem.test_wall_flow_activation::test_without_the_property_map_every_strip_falls_back"
+ ],
+ "only_before": [
+  "tests.validation.bem.test_twist_estimator_box_skin::test_absent_or_ring_is_the_pre_key_arithmetic[cfg0]",
+  "tests.validation.bem.test_twist_estimator_box_skin::test_absent_or_ring_is_the_pre_key_arithmetic[cfg1]",
+  "tests.validation.bem.test_twist_estimator_box_skin::test_config_key_exists_and_defaults_to_ring",
+  "tests.validation.bem.test_twist_estimator_flat_cut::test_other_estimators_build_no_cut[cfg2]"
+ ],
+ "only_after": {
+  "tests.validation.bem.test_twist_estimator_box_skin::test_box_skin_with_every_strip_on_the_ring_is_named_ring": "passed",
+  "tests.validation.bem.test_twist_estimator_box_skin::test_config_key_values": "passed",
+  "tests.validation.bem.test_twist_estimator_box_skin::test_ring_is_the_pre_key_arithmetic": "passed",
+  "tests.validation.bem.test_twist_estimator_flat_cut::test_a_mesh_no_strip_centre_cuts_is_named_ring_not_flat_cut[cfg0]": "passed",
+  "tests.validation.bem.test_twist_estimator_flat_cut::test_a_mesh_no_strip_centre_cuts_is_named_ring_not_flat_cut[cfg1]": "passed",
+  "tests.validation.bem.test_twist_estimator_flat_cut::test_absent_key_is_the_explicit_flat_cut_bit_for_bit": "passed",
+  "tests.validation.bem.test_twist_estimator_flat_cut::test_absent_key_without_deformed_twist_builds_nothing[False]": "passed",
+  "tests.validation.bem.test_twist_estimator_flat_cut::test_absent_key_without_deformed_twist_builds_nothing[True]": "passed",
+  "tests.validation.bem.test_twist_estimator_flat_cut::test_absent_key_without_skin_elements_reads_the_ring_by_name": "passed",
+  "tests.validation.bem.test_twist_estimator_flat_cut::test_estimator_in_effect_is_written_and_read_by_the_health_tool": "passed",
+  "tests.validation.bem.test_twist_estimator_flat_cut::test_explicit_flat_cut_without_skin_elements_raises": "passed",
+  "tests.validation.bem.test_twist_estimator_flat_cut::test_explicit_key_is_the_estimator_in_effect[box_skin]": "passed",
+  "tests.validation.bem.test_twist_estimator_flat_cut::test_explicit_key_is_the_estimator_in_effect[flat_cut]": "passed",
+  "tests.validation.bem.test_twist_estimator_flat_cut::test_explicit_key_is_the_estimator_in_effect[ring]": "passed",
+  "tests.validation.bem.test_twist_estimator_flat_cut::test_participant_that_never_ran_the_init_names_the_ring": "passed",
+  "tests.validation.bem.test_twist_estimator_flat_cut::test_twist_disabled_after_construction_is_named_none": "passed",
+  "tests.validation.bem.test_twist_estimator_flat_cut::test_twist_enabled_after_construction_reads_the_ring_and_says_so[None]": "passed",
+  "tests.validation.bem.test_twist_estimator_flat_cut::test_twist_enabled_after_construction_reads_the_ring_and_says_so[ring]": "passed"
+ }
+}

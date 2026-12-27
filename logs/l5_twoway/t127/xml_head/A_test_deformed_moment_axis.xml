@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="16" time="87.951" timestamp="2026-12-25T20:24:30.704954-03:00" hostname="sdumont6263"><testcase classname="tests.validation.bem.test_deformed_moment_axis" name="test_default_and_false_are_the_same_call_and_the_axis_is_the_coned_span" file="tests/validation/bem/test_deformed_moment_axis.py" line="88" time="0.102"><system-out>--------------------------------- Captured Log ---------------------------------
+WARNING  aeroelast.solvers.bem.force_projection:force_projection.py:1528 BEM-&gt;shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=11 skipped_rings=0 (rings, in 0 of 11 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_deformed_moment_axis" name="test_option_on_without_deformation_turns_the_axis_to_the_tangent_of_the_reference_axis" file="tests/validation/bem/test_deformed_moment_axis.py" line="104" time="0.094"><system-out>--------------------------------- Captured Log ---------------------------------
+WARNING  aeroelast.solvers.bem.force_projection:force_projection.py:1528 BEM-&gt;shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=11 skipped_rings=0 (rings, in 0 of 11 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_deformed_moment_axis" name="test_option_on_changes_nothing_on_a_straight_blade_bitwise" file="tests/validation/bem/test_deformed_moment_axis.py" line="127" time="0.090"><system-out>--------------------------------- Captured Log ---------------------------------
+WARNING  aeroelast.solvers.bem.force_projection:force_projection.py:1528 BEM-&gt;shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=11 skipped_rings=0 (rings, in 0 of 11 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_deformed_moment_axis" name="test_option_on_with_the_reference_angle_handed_equals_not_handing_it_on_a_prebent_blade" file="tests/validation/bem/test_deformed_moment_axis.py" line="139" time="0.081"><system-out>--------------------------------- Captured Log ---------------------------------
+WARNING  aeroelast.solvers.bem.force_projection:force_projection.py:1528 BEM-&gt;shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=11 skipped_rings=0 (rings, in 0 of 11 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_deformed_moment_axis" name="test_a_rigid_flap_rotation_rotates_the_np_force_and_the_mp_axis_by_exactly_that_rotation" file="tests/validation/bem/test_deformed_moment_axis.py" line="151" time="0.102"><system-out>--------------------------------- Captured Log ---------------------------------
+WARNING  aeroelast.solvers.bem.force_projection:force_projection.py:1528 BEM-&gt;shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=11 skipped_rings=0 (rings, in 0 of 11 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_deformed_moment_axis" name="test_key_off_or_absent_calls_the_projector_exactly_as_before[cfg0]" file="tests/validation/bem/test_deformed_moment_axis.py" line="186" time="0.862"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_deformed_moment_axis" name="test_key_off_or_absent_calls_the_projector_exactly_as_before[cfg1]" file="tests/validation/bem/test_deformed_moment_axis.py" line="186" time="0.871"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_deformed_moment_axis" name="test_key_on_hands_the_projector_the_keyword_in_both_branches[False]" file="tests/validation/bem/test_deformed_moment_axis.py" line="195" time="0.852"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_deformed_moment_axis" name="test_key_on_hands_the_projector_the_keyword_in_both_branches[True]" file="tests/validation/bem/test_deformed_moment_axis.py" line="195" time="1.457"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_deformed_moment_axis" name="test_follower_moment_axis_enabled_reads_the_key_and_defaults_off" file="tests/validation/bem/test_deformed_moment_axis.py" line="214" time="0.004"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_deformed_moment_axis" name="test_option_on_without_a_pitching_moment_is_refused_not_ignored" file="tests/validation/bem/test_deformed_moment_axis.py" line="223" time="0.079"><system-out>--------------------------------- Captured Log ---------------------------------
+WARNING  aeroelast.solvers.bem.force_projection:force_projection.py:1528 BEM-&gt;shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=11 skipped_rings=0 (rings, in 0 of 11 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_deformed_moment_axis" name="test_sectional_csv_gets_no_column_with_the_key_off" file="tests/validation/bem/test_deformed_moment_axis.py" line="250" time="14.233"><system-out>--------------------------------- Captured Log ---------------------------------
+WARNING  aeroelast.solvers.bem.force_projection:force_projection.py:1528 BEM-&gt;shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=50 skipped_rings=0 (rings, in 0 of 50 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_deformed_moment_axis" name="test_sectional_csv_ends_with_the_applied_angles_when_the_key_is_on[True-True]" file="tests/validation/bem/test_deformed_moment_axis.py" line="257" time="14.188"><system-out>--------------------------------- Captured Log ---------------------------------
+WARNING  aeroelast.solvers.bem.force_projection:force_projection.py:1528 BEM-&gt;shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=50 skipped_rings=0 (rings, in 0 of 50 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_deformed_moment_axis" name="test_sectional_csv_ends_with_the_applied_angles_when_the_key_is_on[True-False]" file="tests/validation/bem/test_deformed_moment_axis.py" line="257" time="15.100"><system-out>--------------------------------- Captured Log ---------------------------------
+WARNING  aeroelast.solvers.bem.force_projection:force_projection.py:1528 BEM-&gt;shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=50 skipped_rings=0 (rings, in 0 of 50 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_deformed_moment_axis" name="test_sectional_csv_ends_with_the_applied_angles_when_the_key_is_on[False-True]" file="tests/validation/bem/test_deformed_moment_axis.py" line="257" time="14.020"><system-out>--------------------------------- Captured Log ---------------------------------
+WARNING  aeroelast.solvers.bem.force_projection:force_projection.py:1528 BEM-&gt;shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=50 skipped_rings=0 (rings, in 0 of 50 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_deformed_moment_axis" name="test_sectional_csv_ends_with_the_applied_angles_when_the_key_is_on[False-False]" file="tests/validation/bem/test_deformed_moment_axis.py" line="257" time="13.269"><system-out>--------------------------------- Captured Log ---------------------------------
+WARNING  aeroelast.solvers.bem.force_projection:force_projection.py:1528 BEM-&gt;shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=50 skipped_rings=0 (rings, in 0 of 50 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase></testsuite></testsuites>

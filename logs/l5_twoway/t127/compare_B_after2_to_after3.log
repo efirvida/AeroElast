@@ -1,0 +1,20 @@
+{
+ "before": {
+  "failed": 5,
+  "passed": 147,
+  "skipped": 2
+ },
+ "after": {
+  "failed": 5,
+  "passed": 147,
+  "skipped": 2
+ },
+ "common": 154,
+ "same_outcome": 154,
+ "outcome_moved": [],
+ "text_differs": [
+  "tests.validation.fsi_analytic.test_case3_static_flow::test_estimator_and_load_realisation_sensitivities"
+ ],
+ "only_before": [],
+ "only_after": {}
+}

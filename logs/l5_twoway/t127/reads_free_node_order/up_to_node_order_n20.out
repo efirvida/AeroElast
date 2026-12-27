@@ -1,0 +1,4 @@
+absent cut coords equal after permutation True identical order False | strips 52 node sets True max gain diff 0.0 | max read diff rad 1.1102230246251565e-15
+cut cut coords equal after permutation True identical order False | strips 52 node sets True max gain diff 0.0 | max read diff rad 1.1102230246251565e-15
+ring ring coords equal after permutation True identical order False | strips 0 node sets True max gain diff 0.0 | max read diff rad 1.3385126340637044e-14
+ring absent coords equal after permutation True identical order False | strips 0 node sets True max gain diff 0.0 | max read diff rad 1.3385126340637044e-14

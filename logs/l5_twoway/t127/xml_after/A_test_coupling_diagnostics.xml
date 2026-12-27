@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="17" time="212.493" timestamp="2026-12-25T20:35:07.478174-03:00" hostname="sdumont6263"><testcase classname="tests.validation.bem.test_coupling_diagnostics" name="test_a_normal_projection_reports_every_counter_zero_and_does_not_warn" file="tests/validation/bem/test_coupling_diagnostics.py" line="89" time="0.023"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_coupling_diagnostics" name="test_a_projector_without_element_properties_counts_every_strip_and_warns_once" file="tests/validation/bem/test_coupling_diagnostics.py" line="103" time="0.017"><system-out>--------------------------------- Captured Log ---------------------------------
+WARNING  aeroelast.solvers.bem.force_projection:force_projection.py:1528 BEM-&gt;shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=2 skipped_rings=0 (rings, in 0 of 2 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_coupling_diagnostics" name="test_the_counters_are_per_call_not_cumulative" file="tests/validation/bem/test_coupling_diagnostics.py" line="119" time="0.018"><system-out>--------------------------------- Captured Log ---------------------------------
+WARNING  aeroelast.solvers.bem.force_projection:force_projection.py:1528 BEM-&gt;shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=2 skipped_rings=0 (rings, in 0 of 2 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_coupling_diagnostics" name="test_an_empty_strip_is_counted_and_gets_no_force" file="tests/validation/bem/test_coupling_diagnostics.py" line="128" time="0.016"><system-out>--------------------------------- Captured Log ---------------------------------
+WARNING  aeroelast.solvers.bem.force_projection:force_projection.py:1528 BEM-&gt;shell projection strip diagnostics: empty_strips=1 distribute_fallbacks=0 skipped_rings=0 (rings, in 0 of 3 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_coupling_diagnostics" name="test_project_returns_the_same_forces_each_time_diagnostics_are_collected" file="tests/validation/bem/test_coupling_diagnostics.py" line="145" time="0.019"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_coupling_diagnostics" name="test_realise_section_load_forces_are_bit_identical_with_and_without_a_collector" file="tests/validation/bem/test_coupling_diagnostics.py" line="170" time="0.021"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_coupling_diagnostics" name="test_realise_section_load_counts_a_skipped_ring_without_a_fallback" file="tests/validation/bem/test_coupling_diagnostics.py" line="192" time="0.017"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_coupling_diagnostics" name="test_realise_section_load_counts_each_fallback_branch" file="tests/validation/bem/test_coupling_diagnostics.py" line="207" time="0.022"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_coupling_diagnostics" name="test_realise_section_load_without_a_collector_keeps_working" file="tests/validation/bem/test_coupling_diagnostics.py" line="236" time="0.019"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_coupling_diagnostics" name="test_the_twist_read_counts_none_rings_and_empty_strips_and_warns_once" file="tests/validation/bem/test_coupling_diagnostics.py" line="282" time="0.005"><system-out>--------------------------------- Captured Log ---------------------------------
+WARNING  aeroelast.solvers.bem.fsi_participant:fsi_participant.py:1271 BEM twist read diagnostics: twist_none=1 empty_strips=1 (of 3 strips); these strips keep their reference twist
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_coupling_diagnostics" name="test_the_twist_read_is_silent_when_every_strip_has_a_ring" file="tests/validation/bem/test_coupling_diagnostics.py" line="300" time="0.005"><system-out>--------------------------------- Captured Log ---------------------------------
+DEBUG    aeroelast.solvers.bem.fsi_participant:fsi_participant.py:1649 BEM section rotation: the mesh has no shell element connectivity, so there are no skin wall lengths to weight the ring fit with; falling back to equal nodal weights (section_weights_mode=equal_nodal_no_skin_edges). The twist depends on the node count of each ring.
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_coupling_diagnostics" name="test_the_twist_counters_do_not_change_the_twist_values" file="tests/validation/bem/test_coupling_diagnostics.py" line="313" time="0.005"><system-out>--------------------------------- Captured Log ---------------------------------
+WARNING  aeroelast.solvers.bem.fsi_participant:fsi_participant.py:1271 BEM twist read diagnostics: twist_none=1 empty_strips=1 (of 3 strips); these strips keep their reference twist
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_coupling_diagnostics" name="test_an_unchanged_projection_condition_warns_once_then_logs_at_debug" file="tests/validation/bem/test_coupling_diagnostics.py" line="321" time="0.020"><system-out>--------------------------------- Captured Log ---------------------------------
+WARNING  aeroelast.solvers.bem.force_projection:force_projection.py:1528 BEM-&gt;shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=2 skipped_rings=0 (rings, in 0 of 2 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+DEBUG    aeroelast.solvers.bem.force_projection:force_projection.py:1528 BEM-&gt;shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=2 skipped_rings=0 (rings, in 0 of 2 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+DEBUG    aeroelast.solvers.bem.force_projection:force_projection.py:1528 BEM-&gt;shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=2 skipped_rings=0 (rings, in 0 of 2 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_coupling_diagnostics" name="test_an_unchanged_twist_condition_warns_once_then_logs_at_debug" file="tests/validation/bem/test_coupling_diagnostics.py" line="335" time="0.006"><system-out>--------------------------------- Captured Log ---------------------------------
+DEBUG    aeroelast.solvers.bem.fsi_participant:fsi_participant.py:1649 BEM section rotation: the mesh has no shell element connectivity, so there are no skin wall lengths to weight the ring fit with; falling back to equal nodal weights (section_weights_mode=equal_nodal_no_skin_edges). The twist depends on the node count of each ring.
+WARNING  aeroelast.solvers.bem.fsi_participant:fsi_participant.py:1271 BEM twist read diagnostics: twist_none=1 empty_strips=1 (of 3 strips); these strips keep their reference twist
+DEBUG    aeroelast.solvers.bem.fsi_participant:fsi_participant.py:1271 BEM twist read diagnostics: twist_none=1 empty_strips=1 (of 3 strips); these strips keep their reference twist
+DEBUG    aeroelast.solvers.bem.fsi_participant:fsi_participant.py:1271 BEM twist read diagnostics: twist_none=1 empty_strips=1 (of 3 strips); these strips keep their reference twist
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_coupling_diagnostics" name="test_a_skipped_ring_of_a_tube_is_named_with_strip_ring_z_and_condition" file="tests/validation/bem/test_coupling_diagnostics.py" line="360" time="0.020"><system-out>--------------------------------- Captured Log ---------------------------------
+WARNING  aeroelast.solvers.bem.force_projection:force_projection.py:1528 BEM-&gt;shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=0 skipped_rings=1 (rings, in 1 of 2 strips): strip 1 z=2.000 no_section; the loads are applied as before, but these strips did not take the full wall-flow path
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_coupling_diagnostics" name="test_every_skipped_ring_of_the_production_coupling_mesh_is_named" file="tests/validation/bem/test_coupling_diagnostics.py" line="412" time="209.849"><system-out>--------------------------------- Captured Log ---------------------------------
+WARNING  aeroelast.solvers.bem.force_projection:force_projection.py:1528 BEM-&gt;shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=0 skipped_rings=1 (rings, in 1 of 53 strips): strip 39 z=92.436 projection_crossing; the loads are applied as before, but these strips did not take the full wall-flow path
+--------------------------------- Captured Out ---------------------------------
+
+[production coupling mesh, 53 strips] skipped_rings=1 distribute_fallbacks=0 empty_strips=0
+  strip 39  z =   92.436 m  projection_crossing
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_coupling_diagnostics" name="test_the_production_log_and_counter_say_rings_not_strips" file="tests/validation/bem/test_coupling_diagnostics.py" line="433" time="0.004"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase></testsuite></testsuites>

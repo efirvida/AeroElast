@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="3" time="8.449" timestamp="2026-12-25T20:48:20.857121-03:00" hostname="sdumont6183"><testcase classname="tests.validation.fsi_analytic.test_case3_synthetic_law" name="test_law_values_by_hand_including_the_end_strips" file="tests/validation/fsi_analytic/test_case3_synthetic_law.py" line="46" time="0.232"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.fsi_analytic.test_case3_synthetic_law" name="test_participant_overrides_only_the_law_entry_points_and_restores_the_seam" file="tests/validation/fsi_analytic/test_case3_synthetic_law.py" line="75" time="1.109"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.fsi_analytic.test_case3_synthetic_law" name="test_production_read_and_law_have_the_sign_the_closed_form_needs" file="tests/validation/fsi_analytic/test_case3_synthetic_law.py" line="109" time="0.698"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+twist read of a rigid rotation vs the imposed rigid rotation field (production read, skin tributary weights): 0.0000% (bound: 0.0000%)
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase></testsuite></testsuites>

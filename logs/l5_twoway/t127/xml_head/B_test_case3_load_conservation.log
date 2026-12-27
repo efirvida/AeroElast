@@ -1,0 +1,11 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.9, pytest-9.0.3, pluggy-1.6.0
+rootdir: /scratch/leahk/eduardo.donestevez/tmp/l5_t127/head
+configfile: pyproject.toml
+plugins: anyio-4.13.0
+collected 9 items
+
+tests/validation/fsi_analytic/test_case3_load_conservation.py .........  [100%]
+
+- generated xml file: /scratch/leahk/eduardo.donestevez/fem-shell/logs/l5_twoway/t127/xml_head/B_test_case3_load_conservation.xml -
+============================== 9 passed in 7.90s ===============================

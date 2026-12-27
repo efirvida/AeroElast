@@ -1,0 +1,23 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.9, pytest-9.0.3, pluggy-1.6.0
+rootdir: /scratch/leahk/eduardo.donestevez/tmp/l5_t127/head
+configfile: pyproject.toml
+plugins: anyio-4.13.0
+collected 14 items
+
+tests/bem/test_bem_failed_strips.py ..............                       [100%]
+
+=============================== warnings summary ===============================
+tests/bem/test_bem_failed_strips.py::test_compute_reports_strips_whose_root_search_failed
+tests/bem/test_bem_failed_strips.py::test_a_failed_search_that_loads_the_strip_finite_is_reported_too
+tests/bem/test_bem_failed_strips.py::test_all_seventeen_calls_are_counted_on_a_tilted_rotor
+tests/bem/test_bem_failed_strips.py::test_the_watch_is_removed_after_the_call
+tests/bem/test_bem_failed_strips.py::test_the_brentq_spy_is_removed_and_rethrows
+tests/bem/test_bem_failed_strips.py::test_a_bypassed_spy_reports_unavailable_not_an_empty_tuple
+tests/bem/test_bem_failed_strips.py::test_a_ccblade_without_the_module_level_name_is_unavailable_and_left_alone
+  /scratch/leahk/eduardo.donestevez/fem-shell/.sources/build/ccblade/ccblade/ccblade.py:998: UserWarning: error.  check input values.
+    warnings.warn("error.  check input values.")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: /scratch/leahk/eduardo.donestevez/fem-shell/logs/l5_twoway/t127/xml_head/A_test_bem_failed_strips.xml -
+======================= 14 passed, 7 warnings in 14.12s ========================

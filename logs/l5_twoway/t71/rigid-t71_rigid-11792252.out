@@ -1,0 +1,23 @@
+job 11792252 T71 rigid twin of the case logs/l5_twoway/t71/dry_case, snapshot /scratch/leahk/eduardo.donestevez/tmp/l5_t69/snap (HEAD 1d906bfaa02fcefa76cb07e3a2180bc4e718fe86 (git archive of src, tools/l5tw_t5_cases, scripts/aeroenv.sh, scripts/slurm/l5_t64_tight.sbatch; the .so of snap60) start 2026-12-18T16:48:25-03:00
+env overrides that reach the mesher: []
+2:# vs cases/l5_twoway_rated: + deformed_precurve (S7), chord_divisions N, wall_flow_realisation WF (false = min-norm principal, true = L12 band).
+16:      chord_divisions: 20         # gmsh chord-scaled, span AR 1 (L7: N20 converged for flap/edge/W, N30 = mesh band)
+17:      web_min_thickness: 0.001   # T17 (L43): total-thickness floor of the web elements at the free end [m]
+40:  tilt: 0.0                       # ZHOU00 (L76): Zhou et al. 2025 configuration, labelled, never mixed with the deck runs
+41:  precone: 0.0                    # ZHOU00 (L76): Zhou et al. 2025 configuration
+47:  deformed_presweep: true         # T51 (S7): BEM presweep = reference sweep + edge displacement toward the trailing edge
+--------------------------------------------------------------------------
+WARNING: There was an error initializing an OpenFabrics device.
+
+--------------------------------------------------------------------------
+IMPORT PROOF /scratch/leahk/eduardo.donestevez/tmp/l5_t69/snap/src/aeroelast/__init__.py /scratch/leahk/eduardo.donestevez/tmp/l5_t69/snap/src/_aeroelast/__init__.py
+--------------------------------------------------------------------------
+WARNING: There was an error initializing an OpenFabrics device.
+
+--------------------------------------------------------------------------
+WARNING:aeroelast.solvers.bem.force_projection:BEM->shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=53 skipped_rings=0 (rings, in 0 of 53 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+rigid: thrust 2.5445 MN, torque 20.7099 MN m, power 16.3957 MW, 33091 nodes, twist sense -1, weights skin_arc
+T71 rigid: nodes 33091 elements 33138 thrust_N 2544466.9189532865 torque_Nm 20709921.474438444 power_W 16395658.564450363 weights skin_arc tilt 0.0 precone 0.0
+T71 rigid vs the old twin 11780192 (information, relative): {'thrust_N': 0.0, 'torque_Nm': 0.0, 'power_W': 0.0} | old nodes 33091 elements 33138
+T71 GATE G-M PASS: 33091 nodes / 33138 elements
+end 2026-12-18T16:51:21-03:00 rc 0

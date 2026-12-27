@@ -1,0 +1,26 @@
+--------------------------------------------------------------------------
+WARNING: There is at least non-excluded one OpenFabrics device found,
+but there are no active ports detected (or Open MPI was unable to use
+them).  This is most certainly not what you wanted.  Check your
+cables, subnet manager configuration, etc.  The openib BTL will be
+ignored for this job.
+
+  Local host: sdumont6048
+--------------------------------------------------------------------------
+IMPORT PROOF /scratch/leahk/eduardo.donestevez/tmp/l5_t126/snap/src/aeroelast/__init__.py /scratch/leahk/eduardo.donestevez/tmp/l5_t126/snap/src/aeroelast/models/blade/numad/mesh_gen/gmsh_skin.py /scratch/leahk/eduardo.donestevez/tmp/l5_t126/snap/src/aeroelast/solvers/bem/force_projection.py /scratch/leahk/eduardo.donestevez/tmp/l5_t126/snap/src/aeroelast/solvers/bem/fsi_participant.py
+WARNING:aeroelast.solvers.bem.fsi_participant:BEM twist estimator flat_cut: no skin element is cut at the centre of strips [0]; they read the ring (production) estimator
+WARNING:aeroelast.solvers.bem.force_projection:BEM->shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=53 skipped_rings=0 (rings, in 0 of 53 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+[ 433.6 s] rigid (24 azimuths, single blade): T +0.000e+00, T_dir +0.000e+00, Q_strip -1.776e-15, Qt_nodal -1.289e-03, Q_total_nodal -3.043e-05, Mn_over_Mc -4.316e-05, Mn_over_M -9.300e-03
+{
+ "nodes": 70681,
+ "elements": 70756,
+ "thrust_N": 2488961.9207933424,
+ "torque_Nm": 19996329.61373665,
+ "power_W": 15830721.197745325,
+ "nodal_rotor": {
+  "torque": 19995817.06268703,
+  "thrust": 2488972.416953083,
+  "power": 15830315.420639077
+ },
+ "gmsh_skin_sha256": "319844a828369914578cd760e3baad4d05f6f6e0cf3d261596829ebdf63c548c"
+}

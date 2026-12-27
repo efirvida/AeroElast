@@ -1,0 +1,245 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="1" tests="26" time="50.629" timestamp="2026-12-25T20:24:30.704945-03:00" hostname="sdumont6263"><testcase classname="tests.validation.bem.test_bem_openfast_parity" name="test_yaw_and_shear_match_aerodyn[0]" file="tests/validation/bem/test_bem_openfast_parity.py" line="220" time="5.676"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+[A2] yaw=10.0 shear=0.00: thrust 1986363/1999577 N (-0.661%), torque 10808722/10879138 N.m (-0.647%)
+thrust, yaw and shear case vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck: 0.6608% (bound: 1.5000%)
+torque, yaw and shear case vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck: 0.6473% (bound: 1.5000%)
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_bem_openfast_parity" name="test_yaw_and_shear_match_aerodyn[1]" file="tests/validation/bem/test_bem_openfast_parity.py" line="220" time="0.410"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+[A2] yaw=0.0 shear=0.20: thrust 2001740/2017661 N (-0.789%), torque 11274847/11303055 N.m (-0.250%)
+thrust, yaw and shear case vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck: 0.7891% (bound: 1.5000%)
+torque, yaw and shear case vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck: 0.2496% (bound: 1.5000%)
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_bem_openfast_parity" name="test_bem_with_repo_default_polars_matches_aerodyn[0]" file="tests/validation/bem/test_bem_openfast_parity.py" line="273" time="3.460"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+[A3] repo-YAML polars V=8.0: thrust +0.306% torque -0.989% (vs official AeroDyn polars)
+thrust with the repository's own polars vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck: 0.3065% (bound: 3.0000%)
+torque with the repository's own polars vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck: 0.9892% (bound: 3.0000%)
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_bem_openfast_parity" name="test_bem_with_repo_default_polars_matches_aerodyn[1]" file="tests/validation/bem/test_bem_openfast_parity.py" line="273" time="0.237"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+[A3] repo-YAML polars V=9.0: thrust +0.295% torque -0.558% (vs official AeroDyn polars)
+thrust with the repository's own polars vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck: 0.2952% (bound: 3.0000%)
+torque with the repository's own polars vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck: 0.5580% (bound: 3.0000%)
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_bem_openfast_parity" name="test_bem_with_repo_default_polars_matches_aerodyn[2]" file="tests/validation/bem/test_bem_openfast_parity.py" line="273" time="0.325"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+[A3] repo-YAML polars V=12.0: thrust +0.116% torque -0.216% (vs official AeroDyn polars)
+thrust with the repository's own polars vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck: 0.1155% (bound: 3.0000%)
+torque with the repository's own polars vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck: 0.2157% (bound: 3.0000%)
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_bem_openfast_parity" name="test_viterna_extension_matches_official_from_official_data" file="tests/validation/bem/test_bem_openfast_parity.py" line="335" time="0.111"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+[A3-official] alpha= 48.0: Cl 0.926/0.926 Cd 0.826/0.826
+[A3-official] alpha= 51.0: Cl 0.886/0.885 Cd 0.904/0.904
+[A3-official] alpha= 54.0: Cl 0.841/0.840 Cd 0.980/0.979
+[A3-official] alpha= 57.0: Cl 0.791/0.791 Cd 1.053/1.053
+[A3-official] alpha= 60.0: Cl 0.736/0.735 Cd 1.123/1.123
+[A3-official] alpha= 63.0: Cl 0.676/0.675 Cd 1.189/1.188
+[A3-official] alpha= 66.0: Cl 0.611/0.611 Cd 1.251/1.250
+[A3-official] alpha= 69.0: Cl 0.543/0.543 Cd 1.306/1.306
+[A3-official] alpha= 72.0: Cl 0.471/0.470 Cd 1.356/1.354
+[A3-official] alpha= 75.0: Cl 0.396/0.395 Cd 1.399/1.397
+[A3-official] alpha= 78.0: Cl 0.318/0.318 Cd 1.435/1.434
+[A3-official] alpha= 81.0: Cl 0.239/0.239 Cd 1.463/1.462
+[A3-official] alpha= 84.0: Cl 0.159/0.159 Cd 1.483/1.481
+[A3-official] alpha= 87.0: Cl 0.079/0.079 Cd 1.496/1.494
+[A3-official] like-for-like worst: dCl=0.23%, dCd=0.13%
+Cl, Viterna extension against the official table vs the official AeroDyn polar tables, Viterna extension like-for-like: 0.2333% (bound: 1.0000%)
+Cd, Viterna extension against the official table vs the official AeroDyn polar tables, Viterna extension like-for-like: 0.1275% (bound: 1.0000%)
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_bem_openfast_parity" name="test_neuralfoil_generated_polar_differs_from_official" file="tests/validation/bem/test_bem_openfast_parity.py" line="387" time="9.207"><skipped type="pytest.xfail" message="NeuralFoil vs the official attached polar: 5.9% (bound 5%) -- NeuralFoil Cl0/shape" /><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+[A3-neuralfoil] alpha=  0.0: Cl 0.353/0.375 Cd 0.006/0.007
+[A3-neuralfoil] alpha= 10.0: Cl 1.509/1.513 Cd 0.012/0.014
+[A3-neuralfoil] alpha= 15.0: Cl 1.726/1.805 Cd 0.040/0.031
+[A3-neuralfoil] alpha= 20.0: Cl 1.648/1.428 Cd 0.109/0.112
+[A3-neuralfoil] alpha= 30.0: Cl 1.403/0.998 Cd 0.295/0.347
+[A3-neuralfoil] alpha= 45.0: Cl 1.080/0.961 Cd 0.660/0.748
+[A3-neuralfoil] alpha= 60.0: Cl 0.765/0.735 Cd 1.028/1.123
+[A3-neuralfoil] alpha= 90.0: Cl 0.000/0.000 Cd 1.416/1.500
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_bem_openfast_parity" name="test_rotor_performance_matches_aerodyn[0]" file="tests/validation/bem/test_bem_openfast_parity.py" line="454" time="0.181"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+[A1] V=8.0 m/s rpm=7.56: thrust 1748670/1760675 N (-0.682%), torque 7183629/7236101 N.m (-0.725%)
+rotor thrust vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck: 0.6818% (bound: 1.5000%)
+rotor torque vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck: 0.7252% (bound: 1.5000%)
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_bem_openfast_parity" name="test_rotor_performance_matches_aerodyn[1]" file="tests/validation/bem/test_bem_openfast_parity.py" line="454" time="0.181"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+[A1] V=9.0 m/s rpm=7.56: thrust 2025446/2037809 N (-0.607%), torque 11439531/11494881 N.m (-0.482%)
+rotor thrust vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck: 0.6067% (bound: 1.5000%)
+rotor torque vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck: 0.4815% (bound: 1.5000%)
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_bem_openfast_parity" name="test_rotor_performance_matches_aerodyn[2]" file="tests/validation/bem/test_bem_openfast_parity.py" line="454" time="0.167"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+[A1] V=12.0 m/s rpm=7.56: thrust 2822950/2836546 N (-0.479%), torque 28306643/28385868 N.m (-0.279%)
+rotor thrust vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck: 0.4793% (bound: 1.5000%)
+rotor torque vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck: 0.2791% (bound: 1.5000%)
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_bem_openfast_parity" name="test_v01_points_match_aerodyn[0]" file="tests/validation/bem/test_bem_openfast_parity.py" line="527" time="4.542"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+[V01] V=5.006 m/s rpm=5.00 pitch=2.893: thrust 556367/558464 N (-0.376%), torque 2896124/2922665 N.m (-0.908%)
+rotor thrust, V-01 point vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck: 0.3756% (bound: 1.5000%)
+rotor torque, V-01 point vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck: 0.9081% (bound: 1.5000%)
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_bem_openfast_parity" name="test_v01_points_match_aerodyn[1]" file="tests/validation/bem/test_bem_openfast_parity.py" line="527" time="0.174"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+[V01] V=7.159 m/s rpm=5.10 pitch=0.000: thrust 1127029/1132928 N (-0.521%), torque 9153353/9182817 N.m (-0.321%)
+rotor thrust, V-01 point vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck: 0.5207% (bound: 1.5000%)
+rotor torque, V-01 point vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck: 0.3209% (bound: 1.5000%)
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_bem_openfast_parity" name="test_v01_points_match_aerodyn[2]" file="tests/validation/bem/test_bem_openfast_parity.py" line="527" time="0.172"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+[V01] V=9.027 m/s rpm=6.43 pitch=0.000: thrust 1791733/1801109 N (-0.521%), torque 14555020/14601833 N.m (-0.321%)
+rotor thrust, V-01 point vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck: 0.5205% (bound: 1.5000%)
+rotor torque, V-01 point vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck: 0.3206% (bound: 1.5000%)
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_bem_openfast_parity" name="test_v01_points_match_aerodyn[3]" file="tests/validation/bem/test_bem_openfast_parity.py" line="527" time="0.173"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+[V01] V=10.659 m/s rpm=7.52 pitch=0.000: thrust 2476676/2489524 N (-0.516%), torque 20490761/20555466 N.m (-0.315%)
+rotor thrust, V-01 point vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck: 0.5161% (bound: 1.5000%)
+rotor torque, V-01 point vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck: 0.3148% (bound: 1.5000%)
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_bem_openfast_parity" name="test_v01_points_match_aerodyn[4]" file="tests/validation/bem/test_bem_openfast_parity.py" line="527" time="0.170"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+[V01] V=12.259 m/s rpm=7.52 pitch=6.760: thrust 1649551/1646970 N (+0.157%), torque 20311654/20372683 N.m (-0.300%)
+rotor thrust, V-01 point vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck: 0.1567% (bound: 1.5000%)
+rotor torque, V-01 point vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck: 0.2996% (bound: 1.5000%)
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_bem_openfast_parity" name="test_v01_points_match_aerodyn[5]" file="tests/validation/bem/test_bem_openfast_parity.py" line="527" time="0.167"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+[V01] V=15.471 m/s rpm=7.52 pitch=12.190: thrust 1227604/1212640 N (+1.234%), torque 20269276/20222009 N.m (+0.234%)
+rotor thrust, V-01 point vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck: 1.2341% (bound: 1.5000%)
+rotor torque, V-01 point vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck: 0.2337% (bound: 1.5000%)
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_bem_openfast_parity" name="test_prebend_outboard_alpha_matches_aerodyn[0]" file="tests/validation/bem/test_bem_openfast_parity.py" line="577" time="8.131"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+[PB] V=5.006 pitch=2.893: mean outboard d_alpha +0.023 deg
+mean outboard angle-of-attack offset (prebend) vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck, outboard 80-116 m: 0.0228907 deg (bound: 0.07 deg)
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_bem_openfast_parity" name="test_prebend_outboard_alpha_matches_aerodyn[1]" file="tests/validation/bem/test_bem_openfast_parity.py" line="577" time="1.986"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+[PB] V=7.159 pitch=0.000: mean outboard d_alpha +0.024 deg
+mean outboard angle-of-attack offset (prebend) vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck, outboard 80-116 m: 0.024275 deg (bound: 0.07 deg)
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_bem_openfast_parity" name="test_prebend_outboard_alpha_matches_aerodyn[2]" file="tests/validation/bem/test_bem_openfast_parity.py" line="577" time="2.063"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+[PB] V=9.027 pitch=0.000: mean outboard d_alpha +0.018 deg
+mean outboard angle-of-attack offset (prebend) vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck, outboard 80-116 m: 0.0181437 deg (bound: 0.07 deg)
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_bem_openfast_parity" name="test_prebend_outboard_alpha_matches_aerodyn[3]" file="tests/validation/bem/test_bem_openfast_parity.py" line="577" time="2.042"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+[PB] V=10.659 pitch=0.000: mean outboard d_alpha -0.008 deg
+mean outboard angle-of-attack offset (prebend) vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck, outboard 80-116 m: 0.00836814 deg (bound: 0.07 deg)
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_bem_openfast_parity" name="test_prebend_outboard_alpha_matches_aerodyn[4]" file="tests/validation/bem/test_bem_openfast_parity.py" line="577" time="1.985"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+[PB] V=12.259 pitch=6.760: mean outboard d_alpha +0.023 deg
+mean outboard angle-of-attack offset (prebend) vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck, outboard 80-116 m: 0.0230784 deg (bound: 0.07 deg)
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_bem_openfast_parity" name="test_prebend_outboard_alpha_matches_aerodyn[5]" file="tests/validation/bem/test_bem_openfast_parity.py" line="577" time="1.938"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+[PB] V=15.471 pitch=12.190: mean outboard d_alpha +0.046 deg
+mean outboard angle-of-attack offset (prebend) vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck, outboard 80-116 m: 0.0460632 deg (bound: 0.07 deg)
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_bem_openfast_parity" name="test_spanwise_loads_match_aerodyn[0]" file="tests/validation/bem/test_bem_openfast_parity.py" line="609" time="0.180"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+[A1] V=8.0 m/s interior: max|d alpha|=0.317 deg, mean|d Cn|=1.46%
+interior angle of attack vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck, interior stations: 0.317428 deg (bound: 2 deg)
+interior mean normal force coefficient vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck, interior stations: 1.4595% (bound: 2.5000%)
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_bem_openfast_parity" name="test_spanwise_loads_match_aerodyn[1]" file="tests/validation/bem/test_bem_openfast_parity.py" line="609" time="0.181"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+[A1] V=9.0 m/s interior: max|d alpha|=0.445 deg, mean|d Cn|=1.59%
+interior angle of attack vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck, interior stations: 0.445205 deg (bound: 2 deg)
+interior mean normal force coefficient vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck, interior stations: 1.5903% (bound: 2.5000%)
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_bem_openfast_parity" name="test_spanwise_loads_match_aerodyn[2]" file="tests/validation/bem/test_bem_openfast_parity.py" line="609" time="0.172"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+[A1] V=12.0 m/s interior: max|d alpha|=0.954 deg, mean|d Cn|=1.73%
+interior angle of attack vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck, interior stations: 0.95427 deg (bound: 2 deg)
+interior mean normal force coefficient vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck, interior stations: 1.7293% (bound: 2.5000%)
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_bem_openfast_parity" name="test_reference_polars_are_the_official_aerodyn_tables" file="tests/validation/bem/test_bem_openfast_parity.py" line="647" time="0.038"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase></testsuite></testsuites>

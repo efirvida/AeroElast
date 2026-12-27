@@ -1,0 +1,62 @@
+{
+ "ring_n20": {
+  "final3": "/scratch/leahk/eduardo.donestevez/fem-shell/src/aeroelast/__init__.py",
+  "final": "/scratch/leahk/eduardo.donestevez/tmp/l5_t127/after2/src/aeroelast/__init__.py",
+  "arrays_common": 122,
+  "only_final3": [],
+  "only_final": [],
+  "not_equal": [],
+  "effective_final3": {
+   "absent.effective": "flat_cut",
+   "ring.effective": "ring"
+  },
+  "effective_final": {
+   "absent.effective": "flat_cut",
+   "ring.effective": "ring"
+  }
+ },
+ "cut_n20": {
+  "final3": "/scratch/leahk/eduardo.donestevez/fem-shell/src/aeroelast/__init__.py",
+  "final": "/scratch/leahk/eduardo.donestevez/tmp/l5_t127/after2/src/aeroelast/__init__.py",
+  "arrays_common": 113,
+  "only_final3": [],
+  "only_final": [],
+  "not_equal": [],
+  "effective_final3": {
+   "cut.effective": "flat_cut"
+  },
+  "effective_final": {
+   "cut.effective": "flat_cut"
+  }
+ },
+ "ring_n30": {
+  "final3": "/scratch/leahk/eduardo.donestevez/fem-shell/src/aeroelast/__init__.py",
+  "final": "/scratch/leahk/eduardo.donestevez/tmp/l5_t127/after2/src/aeroelast/__init__.py",
+  "arrays_common": 122,
+  "only_final3": [],
+  "only_final": [],
+  "not_equal": [],
+  "effective_final3": {
+   "absent.effective": "flat_cut",
+   "ring.effective": "ring"
+  },
+  "effective_final": {
+   "absent.effective": "flat_cut",
+   "ring.effective": "ring"
+  }
+ },
+ "cut_n30": {
+  "final3": "/scratch/leahk/eduardo.donestevez/fem-shell/src/aeroelast/__init__.py",
+  "final": "/scratch/leahk/eduardo.donestevez/tmp/l5_t127/after2/src/aeroelast/__init__.py",
+  "arrays_common": 113,
+  "only_final3": [],
+  "only_final": [],
+  "not_equal": [],
+  "effective_final3": {
+   "cut.effective": "flat_cut"
+  },
+  "effective_final": {
+   "cut.effective": "flat_cut"
+  }
+ }
+}

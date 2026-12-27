@@ -1,0 +1,40 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.9, pytest-9.0.3, pluggy-1.6.0
+rootdir: /scratch/leahk/eduardo.donestevez/tmp/l5_t127/after3
+configfile: pyproject.toml
+plugins: anyio-4.13.0
+collected 12 items
+
+tests/validation/rotor/test_bem_fsi_deformed_geometry.py ..F.........    [100%]
+
+=================================== FAILURES ===================================
+____________ test_elastic_twist_matches_the_nodal_section_rotation _____________
+tests/validation/rotor/test_bem_fsi_deformed_geometry.py:464: in test_elastic_twist_matches_the_nodal_section_rotation
+    assert float(gap.max()) < TWIST_AGREEMENT_DEG, (
+E   AssertionError: the production elastic twist misses the centre ring's own S42 section rotation by 6.594e-02 deg: it is not the section's rotation
+E   assert 0.06593907763164619 < 1e-06
+E    +  where 0.06593907763164619 = float(np.float64(0.06593907763164619))
+E    +    where np.float64(0.06593907763164619) = <built-in method max of numpy.ndarray object at 0x1523d28fbed0>()
+E    +      where <built-in method max of numpy.ndarray object at 0x1523d28fbed0> = array([0.00178238, 0.00336548, 0.00037746, 0.02475627, 0.00053308,\n       0.00268598, 0.06593908, 0.00551242, 0.00685503, 0.02550956,\n       0.00670953, 0.06200266, 0.01878961]).max
+----------------------------- Captured stdout call -----------------------------
+
+P7 twist, outer quarter of the span (degrees about +span):
+  strip  r_ref[m]  nodes  production   S42 skin  plain ring  S42 equal  nodal theta_z
+     37     92.32     33     -1.1653    -1.1671     -1.1730    -1.1216        -0.6254
+     38     94.70     33     -1.3977    -1.3943     -1.3362    -1.3020        -0.3781
+     39     97.09     31     -1.6309    -1.6312     -1.4879    -1.4356         0.8786
+     40     99.48     28     -1.9117    -1.9364     -2.0699    -1.9759         0.4170
+     41    101.87     28     -2.1344    -2.1349     -2.2511    -2.2024         1.4371
+     42    104.26     28     -2.4278    -2.4305     -2.5982    -2.4960         2.1085
+     43    106.64     26     -2.8691    -2.8032     -2.8274    -2.7736         3.8110
+     44    109.03     26     -2.9347    -2.9292     -2.9618    -2.8826         3.0361
+     45    111.42     21     -2.5879    -2.5947     -3.1769    -3.0860        -1.5885
+     46    113.81     19     -2.7867    -2.8122     -3.1531    -3.0385        -0.8980
+     47    116.19     18     -2.9068    -2.9001     -3.2319    -3.1534        -1.0054
+     48    118.58     18     -2.5585    -2.6205     -3.1572    -3.1248        -1.4380
+     49    120.97     14     -3.3972    -3.4159     -3.5047    -3.4183        -3.4669
+  production vs the S42 skin-weighted reference: max 6.594e-02 deg; vs the plain ring fit (pre-S42, reported): max 0.5987 deg; vs S42 with equal weights (pre-S46, reported): max 0.5662 deg; vs the nodal drilling rotation: max 6.6801 deg (reported)
+- generated xml file: /scratch/leahk/eduardo.donestevez/fem-shell/logs/l5_twoway/t127/xml_after3/B_test_bem_fsi_deformed_geometry.xml -
+=========================== short test summary info ============================
+FAILED tests/validation/rotor/test_bem_fsi_deformed_geometry.py::test_elastic_twist_matches_the_nodal_section_rotation
+=================== 1 failed, 11 passed in 306.53s (0:05:06) ===================

@@ -1,0 +1,32 @@
+{
+ "before": {
+  "failed": 5,
+  "passed": 147,
+  "skipped": 2
+ },
+ "after": {
+  "failed": 5,
+  "passed": 147,
+  "skipped": 2
+ },
+ "common": 154,
+ "same_outcome": 154,
+ "outcome_moved": [],
+ "text_differs": [
+  "tests.test_deformed_presweep_default::test_real_constructor_key_absent_is_true_and_false_differs_from_both",
+  "tests.validation.blade.test_blade_deloading_vs_reference::test_de_loading_table_and_load_conservation",
+  "tests.validation.blade.test_blade_deloading_vs_reference::test_multi_cell_twist_sign_matches_the_declared_convention",
+  "tests.validation.blade.test_blade_deloading_vs_reference::test_rigid_baseline_reproduces_the_standalone_bem",
+  "tests.validation.blade.test_blade_deloading_vs_reference::test_twist_sign_matches_the_declared_convention",
+  "tests.validation.fsi_analytic.test_case3_static_flow::test_estimator_and_load_realisation_sensitivities",
+  "tests.validation.fsi_analytic.test_case3_static_flow::test_two_way_twist_profile_and_amplification_vs_the_closed_form[0.6]",
+  "tests.validation.fsi_analytic.test_case3_static_flow::test_two_way_twist_profile_and_amplification_vs_the_closed_form[0.8]",
+  "tests.validation.rotor.test_bem_fsi_deformed_geometry::test_a_rigid_bending_field_reads_zero_twist_where_the_plain_fit_leaks",
+  "tests.validation.rotor.test_bem_fsi_deformed_geometry::test_elastic_twist_matches_the_nodal_section_rotation",
+  "tests.validation.rotor.test_bem_fsi_deformed_geometry::test_frozen_projection_conserves_the_deformed_strip_load",
+  "tests.validation.rotor.test_bem_fsi_deformed_geometry::test_one_way_de_loading_reduces_thrust_and_power",
+  "tests.validation.rotor.test_bem_fsi_deformed_geometry::test_rigid_path_matches_the_standalone_bem"
+ ],
+ "only_before": [],
+ "only_after": {}
+}

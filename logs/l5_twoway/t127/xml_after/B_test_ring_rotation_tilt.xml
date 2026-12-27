@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="26" time="2.556" timestamp="2026-12-25T20:35:44.132602-03:00" hostname="sdumont6263"><testcase classname="tests.software.test_ring_rotation_tilt" name="test_pure_torsion_translation_and_in_plane_strain_are_exact_on_a_helical_ring[True]" file="tests/software/test_ring_rotation_tilt.py" line="64" time="0.008"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.software.test_ring_rotation_tilt" name="test_pure_torsion_translation_and_in_plane_strain_are_exact_on_a_helical_ring[False]" file="tests/software/test_ring_rotation_tilt.py" line="64" time="0.007"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.software.test_ring_rotation_tilt" name="test_rigid_bending_rotation_reads_zero_twist_on_a_helical_ring[True-ex]" file="tests/software/test_ring_rotation_tilt.py" line="77" time="0.006"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+  bending about (1.0, 0.0, 0.0): without bending -0.5692 deg, with it -5.121e-18 deg
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.software.test_ring_rotation_tilt" name="test_rigid_bending_rotation_reads_zero_twist_on_a_helical_ring[True-ey]" file="tests/software/test_ring_rotation_tilt.py" line="77" time="0.006"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+  bending about (0.0, 1.0, 0.0): without bending +0.5792 deg, with it -2.330e-18 deg
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.software.test_ring_rotation_tilt" name="test_rigid_bending_rotation_reads_zero_twist_on_a_helical_ring[False-ex]" file="tests/software/test_ring_rotation_tilt.py" line="77" time="0.005"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+  bending about (1.0, 0.0, 0.0): without bending -0.5681 deg, with it +0.000e+00 deg
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.software.test_ring_rotation_tilt" name="test_rigid_bending_rotation_reads_zero_twist_on_a_helical_ring[False-ey]" file="tests/software/test_ring_rotation_tilt.py" line="77" time="0.005"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+  bending about (0.0, 1.0, 0.0): without bending +0.5794 deg, with it +0.000e+00 deg
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.software.test_ring_rotation_tilt" name="test_torsion_is_recovered_with_bending_present_and_the_span_component_is_ignored" file="tests/software/test_ring_rotation_tilt.py" line="91" time="0.006"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.software.test_ring_rotation_tilt" name="test_a_tilted_plane_is_corrected_too" file="tests/software/test_ring_rotation_tilt.py" line="101" time="0.005"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.software.test_ring_rotation_tilt" name="test_a_planar_ring_keeps_the_old_result_bit_for_bit[True]" file="tests/software/test_ring_rotation_tilt.py" line="109" time="0.006"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.software.test_ring_rotation_tilt" name="test_a_planar_ring_keeps_the_old_result_bit_for_bit[False]" file="tests/software/test_ring_rotation_tilt.py" line="109" time="0.006"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.software.test_ring_rotation_tilt" name="test_bending_none_is_the_old_estimator_on_a_helical_ring" file="tests/software/test_ring_rotation_tilt.py" line="120" time="0.005"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.software.test_ring_rotation_tilt" name="test_span_bending_rotations_recover_the_rigid_rotation_of_a_stack_and_every_ring_reads_its_torsion" file="tests/software/test_ring_rotation_tilt.py" line="138" time="0.017"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.software.test_ring_rotation_tilt" name="test_span_bending_rotations_degenerate_inputs" file="tests/software/test_ring_rotation_tilt.py" line="152" time="0.006"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.software.test_ring_rotation_tilt" name="test_degenerate_rings_still_have_no_rotation" file="tests/software/test_ring_rotation_tilt.py" line="158" time="0.005"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.software.test_ring_rotation_tilt" name="test_a_rigid_rotation_of_a_prebent_blade_is_read_as_its_twist_at_every_strip[pure_span_rotation]" file="tests/software/test_ring_rotation_tilt.py" line="217" time="0.018"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.software.test_ring_rotation_tilt" name="test_a_rigid_rotation_of_a_prebent_blade_is_read_as_its_twist_at_every_strip[with_bending]" file="tests/software/test_ring_rotation_tilt.py" line="217" time="0.018"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.software.test_ring_rotation_tilt" name="test_a_rigid_rotation_of_a_prebent_blade_has_no_leak_through_the_kinematics_helpers" file="tests/software/test_ring_rotation_tilt.py" line="229" time="0.019"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.software.test_ring_rotation_tilt" name="test_the_tangent_of_a_straight_stack_is_the_span_and_the_result_is_the_span_perpendicular_one" file="tests/software/test_ring_rotation_tilt.py" line="246" time="0.015"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.software.test_ring_rotation_tilt" name="test_a_degenerate_strip_does_not_poison_the_centroid_line[empty_strip]" file="tests/software/test_ring_rotation_tilt.py" line="259" time="0.015"><system-out>--------------------------------- Captured Log ---------------------------------
+WARNING  aeroelast.solvers.bem.fsi_participant:fsi_participant.py:1271 BEM twist read diagnostics: twist_none=0 empty_strips=1 (of 7 strips); these strips keep their reference twist
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.software.test_ring_rotation_tilt" name="test_a_degenerate_strip_does_not_poison_the_centroid_line[two_node_strip]" file="tests/software/test_ring_rotation_tilt.py" line="259" time="0.014"><system-out>--------------------------------- Captured Log ---------------------------------
+WARNING  aeroelast.solvers.bem.fsi_participant:fsi_participant.py:1271 BEM twist read diagnostics: twist_none=1 empty_strips=0 (of 7 strips); these strips keep their reference twist
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.software.test_ring_rotation_tilt" name="test_a_nan_node_displacement_never_reads_as_a_finite_or_a_reference_twist[first_ring]" file="tests/software/test_ring_rotation_tilt.py" line="278" time="0.014"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.software.test_ring_rotation_tilt" name="test_a_nan_node_displacement_never_reads_as_a_finite_or_a_reference_twist[middle_ring]" file="tests/software/test_ring_rotation_tilt.py" line="278" time="0.015"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.software.test_ring_rotation_tilt" name="test_a_nan_node_displacement_never_reads_as_a_finite_or_a_reference_twist[last_ring]" file="tests/software/test_ring_rotation_tilt.py" line="278" time="0.017"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.software.test_ring_rotation_tilt" name="test_without_two_readable_rings_there_is_no_table_and_the_section_rotation_is_the_plain_estimator[no_readable_ring]" file="tests/software/test_ring_rotation_tilt.py" line="301" time="0.005"><system-out>--------------------------------- Captured Log ---------------------------------
+WARNING  aeroelast.solvers.bem.fsi_participant:fsi_participant.py:1271 BEM twist read diagnostics: twist_none=4 empty_strips=0 (of 4 strips); these strips keep their reference twist
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.software.test_ring_rotation_tilt" name="test_without_two_readable_rings_there_is_no_table_and_the_section_rotation_is_the_plain_estimator[one_readable_ring]" file="tests/software/test_ring_rotation_tilt.py" line="301" time="0.006"><system-out>--------------------------------- Captured Log ---------------------------------
+WARNING  aeroelast.solvers.bem.fsi_participant:fsi_participant.py:1271 BEM twist read diagnostics: twist_none=3 empty_strips=0 (of 4 strips); these strips keep their reference twist
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.software.test_ring_rotation_tilt" name="test_a_tangent_without_bending_is_ignored_and_returns_the_plain_estimate_bit_for_bit" file="tests/software/test_ring_rotation_tilt.py" line="326" time="0.006"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase></testsuite></testsuites>

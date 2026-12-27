@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="6" time="238.427" timestamp="2026-12-25T20:25:38.040398-03:00" hostname="sdumont6263"><testcase classname="tests.validation.blade.test_blade_deloading_vs_reference" name="test_rigid_baseline_reproduces_the_standalone_bem" file="tests/validation/blade/test_blade_deloading_vs_reference.py" line="198" time="162.890"><system-out>--------------------------------- Captured Log ---------------------------------
+WARNING  aeroelast.solvers.bem.force_projection:force_projection.py:1528 BEM-&gt;shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=50 skipped_rings=0 (rings, in 0 of 50 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+--------------------------------- Captured Out ---------------------------------
+
+rigid participant vs standalone BEM: thrust 2.525517 MN (rel 0.000e+00), power 16.383942 MW (rel 2.274e-16)
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.blade.test_blade_deloading_vs_reference" name="test_twist_sign_matches_the_declared_convention" file="tests/validation/blade/test_blade_deloading_vs_reference.py" line="218" time="0.004"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+declared convention: fluid +Y / rotor clockwise viewed from behind; twist is the section rotation in degrees about +span, negative = nose-down toward feather (reduces the AoA)
+tip strip r_ref 120.9699 m: mesh section rotation -3.4194 deg (nose-down), BEM twist increment +3.4194 deg (must be positive to reduce the AoA)
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.blade.test_blade_deloading_vs_reference" name="test_multi_cell_twist_sign_matches_the_declared_convention" file="tests/validation/blade/test_blade_deloading_vs_reference.py" line="257" time="72.628"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+multi-cell tip strip r_ref 120.9699 m: mesh section rotation -3.2798 deg (nose-down), BEM twist increment +3.2798 deg
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.blade.test_blade_deloading_vs_reference" name="test_de_loading_table_and_load_conservation" file="tests/validation/blade/test_blade_deloading_vs_reference.py" line="296" time="0.323"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+De-loading, one table, one sign convention: fluid +Y / rotor clockwise viewed from behind; twist is the section rotation in degrees about +span, negative = nose-down toward feather (reduces the AoA)
+thrust/power = (flexible - rigid) / rigid, negative = the rotor unloads; twist [deg] about +span; Zhou et al. 2025 Table 6: -13.04% thrust / -8.38% power
+rigid baseline (reference radii + reference twist): 2.525517 MN / 16.383942 MW
+  feedback fed to the BEM                                        isolates                                                    d thrust   d power tip dr [m] tip dtwist [deg]
+  twist only, reference radii                                    the pure bend-twist unloading                                 -7.71%    -2.40%    +0.0000          -3.4194
+  deformed radii only, reference twist                           the radii feedback as production feeds it                     -1.98%    -1.95%    -1.1506          +0.0000
+  twist + radii (production path)                                what production does today                                    -9.37%    -4.22%    -1.1506          -3.4194
+  radii, deformation increment only (projection metric)          the deformation increment production feeds, bias removed      -1.98%    -1.95%    -1.1506          +0.0000
+  radii, deformation increment only (path metric)                what a path measure would add instead                         +3.94%    +3.87%    +2.2573          +0.0000
+  radii, definition bias only (zero displacement)                the radius definition bias, no deformation (0 by construction)    +0.00%    +0.00%    +0.0000          +0.0000
+
+metric block, the deformed-radius definition and the two increment metrics:
+  definition bias r_def_rigid - _ref_r: strip 0 +0.000000 m, tip +0.000000 m
+  tip increment: dr_proj -1.150556 m, dr_path +2.257318 m
+  deformed centroid path length: L_ref 116.159266 m, L_def 118.416584 m, L_def/L_ref - 1 +0.019433 (+1.9433%)
+
+power sign, deformed radii only: -1.95% (positive = re-loads); production path: -4.22% (positive = re-loads); twist alone: -2.40% -&gt; same sign (radii only vs production)
+tip nodal displacement: axial (span) +1.1463 m, radial (in-plane) +18.1253 m (u_tip = [ 1.7043 18.045   1.1463]); tip strip radius increment fed: dr = -1.1506 m of 120.9699 m
+cross-check, exact production path (deformed projector, own Rtip rule) vs the rigid participant BEM: thrust -8.98%, power -3.11%
+one-way rows production can feed (reported, not asserted): twist only -7.71%, radii only -1.98%, twist + radii -9.37% thrust; Zhou -13.04%.  The path-metric row printed above is a counterfactual that is never fed to the BEM; a converged fixed point would deepen the twist.
+
+applied-load invariant: |sum(F)| = 849343.0089 N vs bem.thrust/3 = 841839.1359 N -&gt; ratio 1.008914 (+0.891%, bound 2%)
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.blade.test_blade_deloading_vs_reference" name="test_zero_displacement_returns_the_deck_geometry" file="tests/validation/blade/test_blade_deloading_vs_reference.py" line="429" time="0.042"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.blade.test_blade_deloading_vs_reference" name="test_deformed_radii_are_the_second_order_span_projection" file="tests/validation/blade/test_blade_deloading_vs_reference.py" line="445" time="0.007"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+tip increment: dr_proj -1.150556 m (fed to the BEM: first order +1.146105, shortening -2.296662), BeamDyn -1.3146 m; dr_path +2.257318 m (path measure, not fed), L_def/L_ref - 1 +0.019433 (+1.9433%)
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase></testsuite></testsuites>

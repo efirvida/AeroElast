@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="14" time="21.603" timestamp="2026-12-26T08:41:54.123081-03:00" hostname="sdumont6264"><testcase classname="tests.bem.test_bem_failed_strips" name="test_compute_reports_strips_whose_root_search_failed" file="tests/bem/test_bem_failed_strips.py" line="73" time="0.900"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.bem.test_bem_failed_strips" name="test_a_state_without_failure_reports_none" file="tests/bem/test_bem_failed_strips.py" line="86" time="0.081"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.bem.test_bem_failed_strips" name="test_a_failed_search_that_loads_the_strip_finite_is_reported_too" file="tests/bem/test_bem_failed_strips.py" line="97" time="0.051"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.bem.test_bem_failed_strips" name="test_all_seventeen_calls_are_counted_on_a_tilted_rotor" file="tests/bem/test_bem_failed_strips.py" line="106" time="0.248"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.bem.test_bem_failed_strips" name="test_the_watch_is_removed_after_the_call" file="tests/bem/test_bem_failed_strips.py" line="116" time="0.043"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+NaNs at 52/53: 1.5707963267948966 0.0 3.141591653589793
+NaNs at 52/53: 1.5707963267948966 0.0 3.141591653589793
+NaNs at 52/53: 1.5707963267948966 0.0 3.141591653589793
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.bem.test_bem_failed_strips" name="test_the_brentq_spy_is_removed_and_rethrows" file="tests/bem/test_bem_failed_strips.py" line="123" time="0.044"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+NaNs at 52/53: 1.5707963267948966 0.0 3.141591653589793
+NaNs at 52/53: 1.5707963267948966 0.0 3.141591653589793
+NaNs at 52/53: 1.5707963267948966 0.0 3.141591653589793
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.bem.test_bem_failed_strips" name="test_a_bypassed_spy_reports_unavailable_not_an_empty_tuple" file="tests/bem/test_bem_failed_strips.py" line="155" time="0.044"><system-out>--------------------------------- Captured Log ---------------------------------
+WARNING  aeroelast.solvers.bem.engine:engine.py:489 CCBlade root search not observable: ccblade.ccblade has no module-level brentq, or it was never called during a compute; BEMResult.failed_strips / failed_sector_strips / n_failed_evaluations are None (unavailable, NOT 'no failure'). Loads are unchanged.
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.bem.test_bem_failed_strips" name="test_unavailable_is_reported_even_without_a_failure" file="tests/bem/test_bem_failed_strips.py" line="167" time="0.064"><system-out>--------------------------------- Captured Log ---------------------------------
+WARNING  aeroelast.solvers.bem.engine:engine.py:489 CCBlade root search not observable: ccblade.ccblade has no module-level brentq, or it was never called during a compute; BEMResult.failed_strips / failed_sector_strips / n_failed_evaluations are None (unavailable, NOT 'no failure'). Loads are unchanged.
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.bem.test_bem_failed_strips" name="test_unavailable_logs_one_warning_per_process" file="tests/bem/test_bem_failed_strips.py" line="173" time="0.093"><system-out>--------------------------------- Captured Log ---------------------------------
+WARNING  aeroelast.solvers.bem.engine:engine.py:489 CCBlade root search not observable: ccblade.ccblade has no module-level brentq, or it was never called during a compute; BEMResult.failed_strips / failed_sector_strips / n_failed_evaluations are None (unavailable, NOT 'no failure'). Loads are unchanged.
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.bem.test_bem_failed_strips" name="test_a_ccblade_without_the_module_level_name_is_unavailable_and_left_alone" file="tests/bem/test_bem_failed_strips.py" line="182" time="0.045"><system-out>--------------------------------- Captured Log ---------------------------------
+WARNING  aeroelast.solvers.bem.engine:engine.py:489 CCBlade root search not observable: ccblade.ccblade has no module-level brentq, or it was never called during a compute; BEMResult.failed_strips / failed_sector_strips / n_failed_evaluations are None (unavailable, NOT 'no failure'). Loads are unchanged.
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.bem.test_bem_failed_strips" name="test_participant_records_and_logs_each_failed_sub_iteration" file="tests/bem/test_bem_failed_strips.py" line="306" time="0.015"><system-out>--------------------------------- Captured Log ---------------------------------
+WARNING  aeroelast.solvers.bem.fsi_participant:fsi_participant.py:1170 [BEM-FSI] CCBlade root search failed: t=0.010000 s | window=1 | iteration=1 | converged=False | real-azimuth strips=[51, 52] | sector-call strips=[50, 51, 52] | evaluations=20
+WARNING  aeroelast.solvers.bem.fsi_participant:fsi_participant.py:1170 [BEM-FSI] CCBlade root search failed: t=0.010000 s | window=1 | iteration=2 | converged=True | real-azimuth strips=[52] | sector-call strips=[52] | evaluations=17
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.bem.test_bem_failed_strips" name="test_participant_without_failure_writes_the_header_only" file="tests/bem/test_bem_failed_strips.py" line="322" time="0.010"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.bem.test_bem_failed_strips" name="test_participant_time_is_the_window_end_time" file="tests/bem/test_bem_failed_strips.py" line="331" time="0.011"><system-out>--------------------------------- Captured Log ---------------------------------
+WARNING  aeroelast.solvers.bem.fsi_participant:fsi_participant.py:1170 [BEM-FSI] CCBlade root search failed: t=0.030000 s | window=3 | iteration=1 | converged=True | real-azimuth strips=[52] | sector-call strips=[] | evaluations=1
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.bem.test_bem_failed_strips" name="test_participant_records_not_observable_instead_of_zero" file="tests/bem/test_bem_failed_strips.py" line="338" time="0.013"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase></testsuite></testsuites>

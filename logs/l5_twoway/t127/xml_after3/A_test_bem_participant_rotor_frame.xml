@@ -1,0 +1,319 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="53" time="11.974" timestamp="2026-12-26T08:41:54.123115-03:00" hostname="sdumont6264"><testcase classname="tests.validation.bem.test_bem_participant_rotor_frame" name="test_rodrigues_sense_matches_rust_right_handed" file="tests/validation/bem/test_bem_participant_rotor_frame.py" line="41" time="0.053"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_bem_participant_rotor_frame" name="test_rodrigues_equals_rust_matrix[0.0-axis0]" file="tests/validation/bem/test_bem_participant_rotor_frame.py" line="47" time="0.056"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_bem_participant_rotor_frame" name="test_rodrigues_equals_rust_matrix[0.0-axis1]" file="tests/validation/bem/test_bem_participant_rotor_frame.py" line="47" time="0.005"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_bem_participant_rotor_frame" name="test_rodrigues_equals_rust_matrix[0.0-axis2]" file="tests/validation/bem/test_bem_participant_rotor_frame.py" line="47" time="1.130"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_bem_participant_rotor_frame" name="test_rodrigues_equals_rust_matrix[0.3-axis0]" file="tests/validation/bem/test_bem_participant_rotor_frame.py" line="47" time="0.004"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_bem_participant_rotor_frame" name="test_rodrigues_equals_rust_matrix[0.3-axis1]" file="tests/validation/bem/test_bem_participant_rotor_frame.py" line="47" time="0.004"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_bem_participant_rotor_frame" name="test_rodrigues_equals_rust_matrix[0.3-axis2]" file="tests/validation/bem/test_bem_participant_rotor_frame.py" line="47" time="0.052"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_bem_participant_rotor_frame" name="test_rodrigues_equals_rust_matrix[1.5707963267948966-axis0]" file="tests/validation/bem/test_bem_participant_rotor_frame.py" line="47" time="0.004"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_bem_participant_rotor_frame" name="test_rodrigues_equals_rust_matrix[1.5707963267948966-axis1]" file="tests/validation/bem/test_bem_participant_rotor_frame.py" line="47" time="0.102"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_bem_participant_rotor_frame" name="test_rodrigues_equals_rust_matrix[1.5707963267948966-axis2]" file="tests/validation/bem/test_bem_participant_rotor_frame.py" line="47" time="0.004"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_bem_participant_rotor_frame" name="test_rodrigues_equals_rust_matrix[2.0-axis0]" file="tests/validation/bem/test_bem_participant_rotor_frame.py" line="47" time="0.004"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_bem_participant_rotor_frame" name="test_rodrigues_equals_rust_matrix[2.0-axis1]" file="tests/validation/bem/test_bem_participant_rotor_frame.py" line="47" time="0.004"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_bem_participant_rotor_frame" name="test_rodrigues_equals_rust_matrix[2.0-axis2]" file="tests/validation/bem/test_bem_participant_rotor_frame.py" line="47" time="0.004"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_bem_participant_rotor_frame" name="test_rodrigues_equals_rust_matrix[3.141592653589793-axis0]" file="tests/validation/bem/test_bem_participant_rotor_frame.py" line="47" time="0.004"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_bem_participant_rotor_frame" name="test_rodrigues_equals_rust_matrix[3.141592653589793-axis1]" file="tests/validation/bem/test_bem_participant_rotor_frame.py" line="47" time="0.004"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_bem_participant_rotor_frame" name="test_rodrigues_equals_rust_matrix[3.141592653589793-axis2]" file="tests/validation/bem/test_bem_participant_rotor_frame.py" line="47" time="0.004"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_bem_participant_rotor_frame" name="test_rodrigues_equals_rust_matrix[4.5-axis0]" file="tests/validation/bem/test_bem_participant_rotor_frame.py" line="47" time="0.004"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_bem_participant_rotor_frame" name="test_rodrigues_equals_rust_matrix[4.5-axis1]" file="tests/validation/bem/test_bem_participant_rotor_frame.py" line="47" time="0.004"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_bem_participant_rotor_frame" name="test_rodrigues_equals_rust_matrix[4.5-axis2]" file="tests/validation/bem/test_bem_participant_rotor_frame.py" line="47" time="0.004"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_bem_participant_rotor_frame" name="test_rodrigues_equals_rust_matrix[6.183185307179587-axis0]" file="tests/validation/bem/test_bem_participant_rotor_frame.py" line="47" time="0.005"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_bem_participant_rotor_frame" name="test_rodrigues_equals_rust_matrix[6.183185307179587-axis1]" file="tests/validation/bem/test_bem_participant_rotor_frame.py" line="47" time="0.004"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_bem_participant_rotor_frame" name="test_rodrigues_equals_rust_matrix[6.183185307179587-axis2]" file="tests/validation/bem/test_bem_participant_rotor_frame.py" line="47" time="0.004"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_bem_participant_rotor_frame" name="test_displacement_round_trip[0.0-axis0]" file="tests/validation/bem/test_bem_participant_rotor_frame.py" line="53" time="0.004"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_bem_participant_rotor_frame" name="test_displacement_round_trip[0.0-axis1]" file="tests/validation/bem/test_bem_participant_rotor_frame.py" line="53" time="0.005"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_bem_participant_rotor_frame" name="test_displacement_round_trip[0.3-axis0]" file="tests/validation/bem/test_bem_participant_rotor_frame.py" line="53" time="0.006"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_bem_participant_rotor_frame" name="test_displacement_round_trip[0.3-axis1]" file="tests/validation/bem/test_bem_participant_rotor_frame.py" line="53" time="0.004"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_bem_participant_rotor_frame" name="test_displacement_round_trip[1.5707963267948966-axis0]" file="tests/validation/bem/test_bem_participant_rotor_frame.py" line="53" time="0.005"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_bem_participant_rotor_frame" name="test_displacement_round_trip[1.5707963267948966-axis1]" file="tests/validation/bem/test_bem_participant_rotor_frame.py" line="53" time="0.005"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_bem_participant_rotor_frame" name="test_displacement_round_trip[2.0-axis0]" file="tests/validation/bem/test_bem_participant_rotor_frame.py" line="53" time="0.006"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_bem_participant_rotor_frame" name="test_displacement_round_trip[2.0-axis1]" file="tests/validation/bem/test_bem_participant_rotor_frame.py" line="53" time="0.005"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_bem_participant_rotor_frame" name="test_displacement_round_trip[3.141592653589793-axis0]" file="tests/validation/bem/test_bem_participant_rotor_frame.py" line="53" time="0.004"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_bem_participant_rotor_frame" name="test_displacement_round_trip[3.141592653589793-axis1]" file="tests/validation/bem/test_bem_participant_rotor_frame.py" line="53" time="0.006"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_bem_participant_rotor_frame" name="test_displacement_round_trip[4.5-axis0]" file="tests/validation/bem/test_bem_participant_rotor_frame.py" line="53" time="0.005"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_bem_participant_rotor_frame" name="test_displacement_round_trip[4.5-axis1]" file="tests/validation/bem/test_bem_participant_rotor_frame.py" line="53" time="0.005"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_bem_participant_rotor_frame" name="test_displacement_round_trip[6.183185307179587-axis0]" file="tests/validation/bem/test_bem_participant_rotor_frame.py" line="53" time="0.004"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_bem_participant_rotor_frame" name="test_displacement_round_trip[6.183185307179587-axis1]" file="tests/validation/bem/test_bem_participant_rotor_frame.py" line="53" time="0.004"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_bem_participant_rotor_frame" name="test_force_round_trip[0.0-axis0]" file="tests/validation/bem/test_bem_participant_rotor_frame.py" line="61" time="0.004"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_bem_participant_rotor_frame" name="test_force_round_trip[0.0-axis1]" file="tests/validation/bem/test_bem_participant_rotor_frame.py" line="61" time="0.005"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_bem_participant_rotor_frame" name="test_force_round_trip[0.3-axis0]" file="tests/validation/bem/test_bem_participant_rotor_frame.py" line="61" time="0.005"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_bem_participant_rotor_frame" name="test_force_round_trip[0.3-axis1]" file="tests/validation/bem/test_bem_participant_rotor_frame.py" line="61" time="0.004"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_bem_participant_rotor_frame" name="test_force_round_trip[1.5707963267948966-axis0]" file="tests/validation/bem/test_bem_participant_rotor_frame.py" line="61" time="0.005"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_bem_participant_rotor_frame" name="test_force_round_trip[1.5707963267948966-axis1]" file="tests/validation/bem/test_bem_participant_rotor_frame.py" line="61" time="0.004"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_bem_participant_rotor_frame" name="test_force_round_trip[2.0-axis0]" file="tests/validation/bem/test_bem_participant_rotor_frame.py" line="61" time="0.004"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_bem_participant_rotor_frame" name="test_force_round_trip[2.0-axis1]" file="tests/validation/bem/test_bem_participant_rotor_frame.py" line="61" time="0.004"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_bem_participant_rotor_frame" name="test_force_round_trip[3.141592653589793-axis0]" file="tests/validation/bem/test_bem_participant_rotor_frame.py" line="61" time="0.004"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_bem_participant_rotor_frame" name="test_force_round_trip[3.141592653589793-axis1]" file="tests/validation/bem/test_bem_participant_rotor_frame.py" line="61" time="0.004"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_bem_participant_rotor_frame" name="test_force_round_trip[4.5-axis0]" file="tests/validation/bem/test_bem_participant_rotor_frame.py" line="61" time="0.004"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_bem_participant_rotor_frame" name="test_force_round_trip[4.5-axis1]" file="tests/validation/bem/test_bem_participant_rotor_frame.py" line="61" time="0.004"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_bem_participant_rotor_frame" name="test_force_round_trip[6.183185307179587-axis0]" file="tests/validation/bem/test_bem_participant_rotor_frame.py" line="61" time="0.004"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_bem_participant_rotor_frame" name="test_force_round_trip[6.183185307179587-axis1]" file="tests/validation/bem/test_bem_participant_rotor_frame.py" line="61" time="0.004"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_bem_participant_rotor_frame" name="test_boundary_helpers_always_transform" file="tests/validation/bem/test_bem_participant_rotor_frame.py" line="82" time="0.004"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_bem_participant_rotor_frame" name="test_frame_angle_ignores_bem_azimuth_offset" file="tests/validation/bem/test_bem_participant_rotor_frame.py" line="96" time="0.004"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_bem_participant_rotor_frame" name="test_partner_frame_default_and_validation" file="tests/validation/bem/test_bem_participant_rotor_frame.py" line="105" time="0.005"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase></testsuite></testsuites>

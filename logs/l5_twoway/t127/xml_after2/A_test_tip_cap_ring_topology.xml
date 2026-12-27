@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="14" time="8.192" timestamp="2026-12-25T20:47:14.627570-03:00" hostname="sdumont6183"><testcase classname="tests.validation.bem.test_tip_cap_ring_topology" name="test_a_capped_tube_groups_exactly_as_the_uncapped_one[fan]" file="tests/validation/bem/test_tip_cap_ring_topology.py" line="89" time="0.276"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_tip_cap_ring_topology" name="test_a_capped_tube_groups_exactly_as_the_uncapped_one[centre]" file="tests/validation/bem/test_tip_cap_ring_topology.py" line="89" time="0.292"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_tip_cap_ring_topology" name="test_a_node_interior_to_the_cap_is_grouped_alone_and_never_joins_a_skin_ring" file="tests/validation/bem/test_tip_cap_ring_topology.py" line="104" time="0.276"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_tip_cap_ring_topology" name="test_the_tip_ring_section_is_the_one_of_the_open_tube[fan]" file="tests/validation/bem/test_tip_cap_ring_topology.py" line="113" time="0.262"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_tip_cap_ring_topology" name="test_the_tip_ring_section_is_the_one_of_the_open_tube[centre]" file="tests/validation/bem/test_tip_cap_ring_topology.py" line="113" time="0.354"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_tip_cap_ring_topology" name="test_the_skin_walls_of_the_twist_weights_do_not_include_the_cap[fan]" file="tests/validation/bem/test_tip_cap_ring_topology.py" line="129" time="0.273"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_tip_cap_ring_topology" name="test_the_skin_walls_of_the_twist_weights_do_not_include_the_cap[centre]" file="tests/validation/bem/test_tip_cap_ring_topology.py" line="129" time="0.273"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_tip_cap_ring_topology" name="test_the_capped_projector_has_the_ring_groups_and_sections_of_the_open_one[fan]" file="tests/validation/bem/test_tip_cap_ring_topology.py" line="178" time="0.299"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_tip_cap_ring_topology" name="test_the_capped_projector_has_the_ring_groups_and_sections_of_the_open_one[centre]" file="tests/validation/bem/test_tip_cap_ring_topology.py" line="178" time="0.307"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_tip_cap_ring_topology" name="test_force_and_moment_are_conserved_with_and_without_the_cap[None]" file="tests/validation/bem/test_tip_cap_ring_topology.py" line="198" time="0.277"><system-out>--------------------------------- Captured Log ---------------------------------
+WARNING  aeroelast.solvers.bem.force_projection:force_projection.py:1528 BEM-&gt;shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=2 skipped_rings=0 (rings, in 0 of 2 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_tip_cap_ring_topology" name="test_force_and_moment_are_conserved_with_and_without_the_cap[fan]" file="tests/validation/bem/test_tip_cap_ring_topology.py" line="198" time="0.275"><system-out>--------------------------------- Captured Log ---------------------------------
+WARNING  aeroelast.solvers.bem.force_projection:force_projection.py:1528 BEM-&gt;shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=2 skipped_rings=0 (rings, in 0 of 2 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_tip_cap_ring_topology" name="test_force_and_moment_are_conserved_with_and_without_the_cap[centre]" file="tests/validation/bem/test_tip_cap_ring_topology.py" line="198" time="0.294"><system-out>--------------------------------- Captured Log ---------------------------------
+WARNING  aeroelast.solvers.bem.force_projection:force_projection.py:1528 BEM-&gt;shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=2 skipped_rings=0 (rings, in 0 of 2 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_tip_cap_ring_topology" name="test_the_open_tube_projects_the_same_force_field_whatever_the_cap_set_name" file="tests/validation/bem/test_tip_cap_ring_topology.py" line="216" time="0.276"><system-out>--------------------------------- Captured Log ---------------------------------
+WARNING  aeroelast.solvers.bem.force_projection:force_projection.py:1528 BEM-&gt;shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=2 skipped_rings=0 (rings, in 0 of 2 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+WARNING  aeroelast.solvers.bem.force_projection:force_projection.py:1528 BEM-&gt;shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=2 skipped_rings=0 (rings, in 0 of 2 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_tip_cap_ring_topology" name="test_a_mesh_without_a_tip_cap_set_is_read_whole" file="tests/validation/bem/test_tip_cap_ring_topology.py" line="225" time="0.261"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase></testsuite></testsuites>

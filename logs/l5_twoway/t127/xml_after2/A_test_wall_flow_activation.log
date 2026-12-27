@@ -1,0 +1,24 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.9, pytest-9.0.3, pluggy-1.6.0
+rootdir: /scratch/leahk/eduardo.donestevez/tmp/l5_t127/after2
+configfile: pyproject.toml
+plugins: anyio-4.13.0
+collected 7 items
+
+tests/validation/bem/test_wall_flow_activation.py .....F.                [100%]
+
+=================================== FAILURES ===================================
+_____________ test_without_the_property_map_every_strip_falls_back _____________
+tests/validation/bem/test_wall_flow_activation.py:413: in test_without_the_property_map_every_strip_falls_back
+    assert np.array_equal(forces, forces_pre_16), (
+E   AssertionError: the property-less element-bearing projector left the minimum-norm fallback: max |dF| = 6.876649e+01 N
+E   assert False
+E    +  where False = <function array_equal at 0x14bfe5d7cef0>(array([[ 0.28712934, 59.91416387,  2.20143222],\n       [ 0.39966011,  5.30144189, -0.4545622 ],\n       [ 3.86816527, 6...54],\n       [17.74536087, 84.24038784,  9.55095893],\n       [17.15414518, 93.50425405, 10.22955464]], shape=(20966, 3)), array([[ 0.28712934, 59.91416387,  2.20143222],\n       [ 0.39966011,  5.30144189, -0.4545622 ],\n       [ 3.86816527, 6...54],\n       [17.74536087, 84.24038784,  9.55095893],\n       [17.15414518, 93.50425405, 10.22955464]], shape=(20966, 3)))
+E    +    where <function array_equal at 0x14bfe5d7cef0> = np.array_equal
+------------------------------ Captured log call -------------------------------
+WARNING  aeroelast.solvers.bem.force_projection:force_projection.py:1528 BEM->shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=50 skipped_rings=0 (rings, in 0 of 50 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+WARNING  aeroelast.solvers.bem.force_projection:force_projection.py:1528 BEM->shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=50 skipped_rings=0 (rings, in 0 of 50 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+- generated xml file: /scratch/leahk/eduardo.donestevez/fem-shell/logs/l5_twoway/t127/xml_after2/A_test_wall_flow_activation.xml -
+=========================== short test summary info ============================
+FAILED tests/validation/bem/test_wall_flow_activation.py::test_without_the_property_map_every_strip_falls_back
+=================== 1 failed, 6 passed in 451.78s (0:07:31) ====================

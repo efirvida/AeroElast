@@ -1,0 +1,39 @@
+{
+ "before": {
+  "failed": 5,
+  "passed": 147,
+  "skipped": 2
+ },
+ "after": {
+  "failed": 5,
+  "passed": 147,
+  "skipped": 2
+ },
+ "common": 154,
+ "same_outcome": 154,
+ "outcome_moved": [],
+ "same_outcome_text_differs": [
+  {
+   "test": "tests.validation.fsi_analytic.test_case3_static_flow::test_estimator_and_load_realisation_sensitivities",
+   "state": "passed",
+   "printed_before": "--------------------------------- Captured Log ---------------------------------\n\n--------------------------------- Captured Out ---------------------------------\n\nq/q_D = 0.6: tip error vs closed form / profile max / weights mode\n  production (skin weights, min-norm)    +1.876%  1.876%  skin_arc\n  equal nodal weights                    +1.876%  1.876%  equal_nodal_no_skin_edges\n  wall-flow realisation                  -2.136%  2.136%  skin_arc\n\n\n--------------------------------- Captured Err ---------------------------------\n\n",
+   "printed_after": "--------------------------------- Captured Log ---------------------------------\n\n--------------------------------- Captured Out ---------------------------------\n\nq/q_D = 0.6: tip error vs closed form / profile max / weights mode\n  production (skin weights, min-norm)    +1.876%  1.876%  skin_arc\n  equal nodal weights                    -0.582%  0.732%  equal_nodal_no_skin_edges\n  wall-flow realisation                  -2.136%  2.136%  skin_arc\n\n\n--------------------------------- Captured Err ---------------------------------\n\n"
+  }
+ ],
+ "only_before": [],
+ "only_after": {},
+ "red_before": [
+  "tests.software.test_fsi_output_switch::test_default_writes_every_product_of_the_window",
+  "tests.software.test_fsi_output_switch::test_explicit_true_is_the_default",
+  "tests.software.test_fsi_output_switch::test_switch_off_writes_no_vtu_and_no_pvd_but_both_csv",
+  "tests.software.test_fsi_output_switch::test_the_csv_content_does_not_depend_on_the_switch",
+  "tests.validation.rotor.test_bem_fsi_deformed_geometry::test_elastic_twist_matches_the_nodal_section_rotation"
+ ],
+ "red_after": [
+  "tests.software.test_fsi_output_switch::test_default_writes_every_product_of_the_window",
+  "tests.software.test_fsi_output_switch::test_explicit_true_is_the_default",
+  "tests.software.test_fsi_output_switch::test_switch_off_writes_no_vtu_and_no_pvd_but_both_csv",
+  "tests.software.test_fsi_output_switch::test_the_csv_content_does_not_depend_on_the_switch",
+  "tests.validation.rotor.test_bem_fsi_deformed_geometry::test_elastic_twist_matches_the_nodal_section_rotation"
+ ]
+}

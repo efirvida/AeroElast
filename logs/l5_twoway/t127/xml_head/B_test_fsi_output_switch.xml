@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="4" skipped="0" tests="14" time="2.508" timestamp="2026-12-25T20:25:23.136530-03:00" hostname="sdumont6263"><testcase classname="tests.software.test_fsi_output_switch" name="test_default_writes_every_product_of_the_window" file="tests/software/test_fsi_output_switch.py" line="83" time="0.016"><failure message="AttributeError: 'BEMFSIParticipant' object has no attribute '_bem_cfg'">tests/software/test_fsi_output_switch.py:86: in test_default_writes_every_product_of_the_window
+    _write_window(p)
+tests/software/test_fsi_output_switch.py:77: in _write_window
+    p._write_timestep_output(forces, displacements, _result(), step, time)
+../job-11800479/pp/aeroelast/solvers/bem/fsi_participant.py:2128: in _write_timestep_output
+    self._write_sectional_csv(bem_result, ts_dir)
+../job-11800479/pp/aeroelast/solvers/bem/fsi_participant.py:2308: in _write_sectional_csv
+    if follower_moment_axis_enabled(self._bem_cfg):
+                                    ^^^^^^^^^^^^^
+E   AttributeError: 'BEMFSIParticipant' object has no attribute '_bem_cfg'</failure><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.software.test_fsi_output_switch" name="test_explicit_true_is_the_default" file="tests/software/test_fsi_output_switch.py" line="96" time="0.017"><failure message="AttributeError: 'BEMFSIParticipant' object has no attribute '_bem_cfg'">tests/software/test_fsi_output_switch.py:99: in test_explicit_true_is_the_default
+    _write_window(a)
+tests/software/test_fsi_output_switch.py:77: in _write_window
+    p._write_timestep_output(forces, displacements, _result(), step, time)
+../job-11800479/pp/aeroelast/solvers/bem/fsi_participant.py:2128: in _write_timestep_output
+    self._write_sectional_csv(bem_result, ts_dir)
+../job-11800479/pp/aeroelast/solvers/bem/fsi_participant.py:2308: in _write_sectional_csv
+    if follower_moment_axis_enabled(self._bem_cfg):
+                                    ^^^^^^^^^^^^^
+E   AttributeError: 'BEMFSIParticipant' object has no attribute '_bem_cfg'</failure><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.software.test_fsi_output_switch" name="test_switch_off_writes_no_vtu_and_no_pvd_but_both_csv" file="tests/software/test_fsi_output_switch.py" line="103" time="0.011"><failure message="AttributeError: 'BEMFSIParticipant' object has no attribute '_bem_cfg'">tests/software/test_fsi_output_switch.py:106: in test_switch_off_writes_no_vtu_and_no_pvd_but_both_csv
+    _write_window(p, time=0.01, step=1)
+tests/software/test_fsi_output_switch.py:77: in _write_window
+    p._write_timestep_output(forces, displacements, _result(), step, time)
+../job-11800479/pp/aeroelast/solvers/bem/fsi_participant.py:2128: in _write_timestep_output
+    self._write_sectional_csv(bem_result, ts_dir)
+../job-11800479/pp/aeroelast/solvers/bem/fsi_participant.py:2308: in _write_sectional_csv
+    if follower_moment_axis_enabled(self._bem_cfg):
+                                    ^^^^^^^^^^^^^
+E   AttributeError: 'BEMFSIParticipant' object has no attribute '_bem_cfg'</failure><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.software.test_fsi_output_switch" name="test_the_csv_content_does_not_depend_on_the_switch" file="tests/software/test_fsi_output_switch.py" line="118" time="0.012"><failure message="AttributeError: 'BEMFSIParticipant' object has no attribute '_bem_cfg'">tests/software/test_fsi_output_switch.py:121: in test_the_csv_content_does_not_depend_on_the_switch
+    _write_window(on)
+tests/software/test_fsi_output_switch.py:77: in _write_window
+    p._write_timestep_output(forces, displacements, _result(), step, time)
+../job-11800479/pp/aeroelast/solvers/bem/fsi_participant.py:2128: in _write_timestep_output
+    self._write_sectional_csv(bem_result, ts_dir)
+../job-11800479/pp/aeroelast/solvers/bem/fsi_participant.py:2308: in _write_sectional_csv
+    if follower_moment_axis_enabled(self._bem_cfg):
+                                    ^^^^^^^^^^^^^
+E   AttributeError: 'BEMFSIParticipant' object has no attribute '_bem_cfg'</failure><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.software.test_fsi_output_switch" name="test_class_default_is_write" file="tests/software/test_fsi_output_switch.py" line="126" time="0.004"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.software.test_fsi_output_switch" name="test_build_from_config_forwards_write_vtu[no_output_block_keys]" file="tests/software/test_fsi_output_switch.py" line="144" time="0.004"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.software.test_fsi_output_switch" name="test_build_from_config_forwards_write_vtu[folder_only]" file="tests/software/test_fsi_output_switch.py" line="144" time="0.004"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.software.test_fsi_output_switch" name="test_build_from_config_forwards_write_vtu[false]" file="tests/software/test_fsi_output_switch.py" line="144" time="0.004"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.software.test_fsi_output_switch" name="test_build_from_config_forwards_write_vtu[true]" file="tests/software/test_fsi_output_switch.py" line="144" time="0.004"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.software.test_fsi_output_switch" name="test_build_from_config_rejects_a_non_boolean_write_vtu[false]" file="tests/software/test_fsi_output_switch.py" line="154" time="0.004"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.software.test_fsi_output_switch" name="test_build_from_config_rejects_a_non_boolean_write_vtu[0]" file="tests/software/test_fsi_output_switch.py" line="154" time="0.004"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.software.test_fsi_output_switch" name="test_build_from_config_rejects_a_non_boolean_write_vtu[1]" file="tests/software/test_fsi_output_switch.py" line="154" time="0.004"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.software.test_fsi_output_switch" name="test_build_from_config_rejects_a_non_boolean_write_vtu[None]" file="tests/software/test_fsi_output_switch.py" line="154" time="0.004"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.software.test_fsi_output_switch" name="test_constructor_stores_the_switch" file="tests/software/test_fsi_output_switch.py" line="160" time="0.004"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase></testsuite></testsuites>

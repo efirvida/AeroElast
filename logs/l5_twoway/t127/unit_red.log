@@ -1,0 +1,80 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.9, pytest-9.0.3, pluggy-1.6.0
+rootdir: /scratch/leahk/eduardo.donestevez/fem-shell
+configfile: pyproject.toml
+plugins: anyio-4.13.0
+collected 38 items
+
+tests/validation/bem/test_twist_estimator_flat_cut.py ...........F...... [ 47%]
+.FF.FFFFFFF                                                              [ 76%]
+tests/validation/bem/test_twist_estimator_box_skin.py .........          [100%]
+
+=================================== FAILURES ===================================
+_________________________ test_key_values_and_refusals _________________________
+tests/validation/bem/test_twist_estimator_flat_cut.py:183: in test_key_values_and_refusals
+    assert BEMConfig.__dataclass_fields__["twist_estimator"].default == "flat_cut"
+E   AssertionError: assert 'ring' == 'flat_cut'
+E     
+E     - flat_cut
+E     + ring
+_____________ test_absent_key_is_the_explicit_flat_cut_bit_for_bit _____________
+tests/validation/bem/test_twist_estimator_flat_cut.py:270: in test_absent_key_is_the_explicit_flat_cut_bit_for_bit
+    assert absent.twist_estimator_effective == explicit.twist_estimator_effective == "flat_cut"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'BEMFSIParticipant' object has no attribute 'twist_estimator_effective'
+------------------------------ Captured log call -------------------------------
+WARNING  aeroelast.solvers.bem.fsi_participant:fsi_participant.py:1863 BEM twist estimator flat_cut: no skin element is cut at the centre of strips [6]; they read the ring (production) estimator
+_________ test_absent_key_without_skin_elements_reads_the_ring_by_name _________
+tests/validation/bem/test_twist_estimator_flat_cut.py:288: in test_absent_key_without_skin_elements_reads_the_ring_by_name
+    assert p.twist_estimator_effective == "ring"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'BEMFSIParticipant' object has no attribute 'twist_estimator_effective'
+_________ test_absent_key_without_deformed_twist_builds_nothing[False] _________
+tests/validation/bem/test_twist_estimator_flat_cut.py:313: in test_absent_key_without_deformed_twist_builds_nothing
+    assert p.twist_estimator_effective == "none"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'BEMFSIParticipant' object has no attribute 'twist_estimator_effective'
+_________ test_absent_key_without_deformed_twist_builds_nothing[True] __________
+tests/validation/bem/test_twist_estimator_flat_cut.py:313: in test_absent_key_without_deformed_twist_builds_nothing
+    assert p.twist_estimator_effective == "none"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'BEMFSIParticipant' object has no attribute 'twist_estimator_effective'
+______________ test_explicit_key_is_the_estimator_in_effect[ring] ______________
+tests/validation/bem/test_twist_estimator_flat_cut.py:323: in test_explicit_key_is_the_estimator_in_effect
+    assert (p.twist_estimator_effective, p.twist_estimator_reason) == (mode, fp.TWIST_ESTIMATOR_REASON_KEY)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'BEMFSIParticipant' object has no attribute 'twist_estimator_effective'
+____________ test_explicit_key_is_the_estimator_in_effect[box_skin] ____________
+tests/validation/bem/test_twist_estimator_flat_cut.py:323: in test_explicit_key_is_the_estimator_in_effect
+    assert (p.twist_estimator_effective, p.twist_estimator_reason) == (mode, fp.TWIST_ESTIMATOR_REASON_KEY)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'BEMFSIParticipant' object has no attribute 'twist_estimator_effective'
+____________ test_explicit_key_is_the_estimator_in_effect[flat_cut] ____________
+tests/validation/bem/test_twist_estimator_flat_cut.py:323: in test_explicit_key_is_the_estimator_in_effect
+    assert (p.twist_estimator_effective, p.twist_estimator_reason) == (mode, fp.TWIST_ESTIMATOR_REASON_KEY)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'BEMFSIParticipant' object has no attribute 'twist_estimator_effective'
+------------------------------ Captured log call -------------------------------
+WARNING  aeroelast.solvers.bem.fsi_participant:fsi_participant.py:1863 BEM twist estimator flat_cut: no skin element is cut at the centre of strips [6]; they read the ring (production) estimator
+___________ test_participant_that_never_ran_the_init_names_the_ring ____________
+tests/validation/bem/test_twist_estimator_flat_cut.py:328: in test_participant_that_never_ran_the_init_names_the_ring
+    assert (p.twist_estimator_effective, p.twist_estimator_reason) == ("ring", fp.TWIST_ESTIMATOR_REASON_NOT_INITIALISED)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'BEMFSIParticipant' object has no attribute 'twist_estimator_effective'
+_______ test_estimator_in_effect_is_written_and_read_by_the_health_tool ________
+tests/validation/bem/test_twist_estimator_flat_cut.py:338: in test_estimator_in_effect_is_written_and_read_by_the_health_tool
+    assert health.twist_estimator_record(run)["status"] == "not recorded"  # never a silent "ring"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'l5tw_t61_health' has no attribute 'twist_estimator_record'
+=========================== short test summary info ============================
+FAILED tests/validation/bem/test_twist_estimator_flat_cut.py::test_key_values_and_refusals
+FAILED tests/validation/bem/test_twist_estimator_flat_cut.py::test_absent_key_is_the_explicit_flat_cut_bit_for_bit
+FAILED tests/validation/bem/test_twist_estimator_flat_cut.py::test_absent_key_without_skin_elements_reads_the_ring_by_name
+FAILED tests/validation/bem/test_twist_estimator_flat_cut.py::test_absent_key_without_deformed_twist_builds_nothing[False]
+FAILED tests/validation/bem/test_twist_estimator_flat_cut.py::test_absent_key_without_deformed_twist_builds_nothing[True]
+FAILED tests/validation/bem/test_twist_estimator_flat_cut.py::test_explicit_key_is_the_estimator_in_effect[ring]
+FAILED tests/validation/bem/test_twist_estimator_flat_cut.py::test_explicit_key_is_the_estimator_in_effect[box_skin]
+FAILED tests/validation/bem/test_twist_estimator_flat_cut.py::test_explicit_key_is_the_estimator_in_effect[flat_cut]
+FAILED tests/validation/bem/test_twist_estimator_flat_cut.py::test_participant_that_never_ran_the_init_names_the_ring
+FAILED tests/validation/bem/test_twist_estimator_flat_cut.py::test_estimator_in_effect_is_written_and_read_by_the_health_tool
+======================== 10 failed, 28 passed in 38.22s ========================

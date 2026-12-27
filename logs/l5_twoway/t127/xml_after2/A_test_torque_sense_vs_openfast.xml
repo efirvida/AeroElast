@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="3" time="211.975" timestamp="2026-12-25T20:47:18.176304-03:00" hostname="sdumont6183"><testcase classname="tests.validation.bem.test_torque_sense_vs_openfast" name="test_rated_section_torque_is_nose_down" file="tests/validation/bem/test_torque_sense_vs_openfast.py" line="98" time="205.025"><system-out>--------------------------------- Captured Log ---------------------------------
+WARNING  aeroelast.solvers.bem.fsi_participant:fsi_participant.py:1930 BEM twist estimator flat_cut: no skin element is cut at the centre of strips [0]; they read the ring estimator
+WARNING  aeroelast.solvers.bem.fsi_participant:fsi_participant.py:1930 BEM twist estimator flat_cut: no skin element is cut at the centre of strips [0]; they read the ring estimator
+WARNING  aeroelast.solvers.bem.force_projection:force_projection.py:1528 BEM-&gt;shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=50 skipped_rings=0 (rings, in 0 of 50 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+--------------------------------- Captured Out ---------------------------------
+
+Cm term -2.7672e+05  AC lever +1.8001e+05  B-A -9.6714e+04 (logged -9.4133e+04)  applied -9.7351e+04 N.m about +z
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_torque_sense_vs_openfast" name="test_nose_up_rotation_lowers_theta[default]" file="tests/validation/bem/test_torque_sense_vs_openfast.py" line="139" time="0.463"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+default: factor -1, dtheta [deg] -2.0000 .. -2.0000
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_torque_sense_vs_openfast" name="test_nose_up_rotation_lowers_theta[production]" file="tests/validation/bem/test_torque_sense_vs_openfast.py" line="139" time="0.488"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+production: factor -1, dtheta [deg] -2.0000 .. -2.0000
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase></testsuite></testsuites>

@@ -1,0 +1,228 @@
+slurmstepd: error: Unable to create TMPDIR [/tmp/gpsOPQz0/ga8zbmlf]: No such file or directory
+slurmstepd: error: Setting TMPDIR to /tmp
+job 11793322 STEP=all of /scratch/leahk/eduardo.donestevez/l5_twoway/t71/n20_zhou00_grav_t71_kgu_false-11792251 (health reference /scratch/leahk/eduardo.donestevez/l5_twoway/t32/n20_zhou00_grav_kgu_false-11782182, rigid twin logs/l5_twoway/t71/rigid_zhou00_N20_t71.json) start 2026-12-19T17:50:12-03:00
+IMPORT PROOF aeroelast /scratch/leahk/eduardo.donestevez/tmp/l5_t69/snap/src/aeroelast/__init__.py | _aeroelast /scratch/leahk/eduardo.donestevez/tmp/l5_t69/snap/src/_aeroelast/__init__.py
+      chord_divisions: 20
+    gravity: [0.0, 0.0, -9.81]   # GRAVITY=true (T32, S15): global frame, rotated to the blade frame by R^T(theta) each step
+    kg_use_deformed_coords: false
+# vs cases/l5_twoway_rated: + deformed_precurve (S7), chord_divisions N, wall_flow_realisation WF (false = min-norm principal, true = L12 band).
+      chord_divisions: 20         # gmsh chord-scaled, span AR 1 (L7: N20 converged for flap/edge/W, N30 = mesh band)
+  tilt: 0.0                       # ZHOU00 (L76): Zhou et al. 2025 configuration, labelled, never mixed with the deck runs
+  precone: 0.0                    # ZHOU00 (L76): Zhou et al. 2025 configuration
+  deformed_precurve: true         # S7 / L8: BEM precurve = reference prebend + out-of-plane displacement (flap channel)
+  deformed_presweep: true         # T51 (S7): BEM presweep = reference sweep + edge displacement toward the trailing edge
+relative-convergence-measure limit="1e-6" data="Displacement"
+relative-convergence-measure limit="1e-6" data="Force"
+case diff against the T32 case (information; expect the deformed_presweep line and one template comment only):
+diff -r /scratch/leahk/eduardo.donestevez/l5_twoway/t32/n20_zhou00_grav_kgu_false-11782182/case/fluid.yaml /scratch/leahk/eduardo.donestevez/l5_twoway/t71/n20_zhou00_grav_t71_kgu_false-11792251/case/fluid.yaml
+46a47
+>   deformed_presweep: true         # T51 (S7): BEM presweep = reference sweep + edge displacement toward the trailing edge
+diff -r /scratch/leahk/eduardo.donestevez/l5_twoway/t32/n20_zhou00_grav_kgu_false-11782182/case/solid.yaml /scratch/leahk/eduardo.donestevez/l5_twoway/t71/n20_zhou00_grav_t71_kgu_false-11792251/case/solid.yaml
+47a48
+>     # reference coordinates: the L5 choice (odd/tasks/l5-two-way.md L84)
+bem_root_failures.csv present: 251 failure row(s) (header only = recorded, none)
+== step core 2026-12-19T17:51:14-03:00
+WARNING: There was an error initializing an OpenFabrics device.
+snapshots [54.0, 56.0, 58.0, 60.0]; 38485 nodes; sum F (rotor frame) = [ 97653.39801261 754284.10732226  37488.9064422 ]; max |U| = [ 1.39649923 13.80304503  0.90679449]; written logs/l5_twoway/t71/means.npz
+sampling error (tip displacement, snapshot mean vs whole-revolution mean): X -0.0098 m (-0.693 %); Y -0.0019 m (-0.014 %); Z -0.0001 m (-0.007 %)
+== step health 2026-12-19T17:51:48-03:00
+{
+ "verdict": {
+  "healthy": true,
+  "reached_span": true,
+  "converged_ok": true,
+  "converged": 6000,
+  "converged_minimum": 5999,
+  "ratio": 0.9889991728701407,
+  "ratio_limit": 1.5,
+  "non_finite": 0,
+  "growth_new": 1.0000020638045823,
+  "growth_limit": 1.001,
+  "growth_ok": true,
+  "root_search_read_window": 0,
+  "root_search_ok": true
+ },
+ "root_search": {
+  "recorded": true,
+  "status": "recorded",
+  "rows": 251,
+  "converged_rows": 24,
+  "windows_with_failure": 51,
+  "read_window_converged": 0,
+  "unobservable_rows": 0,
+  "unobservable_read_window_converged": 0,
+  "first_time": 0.06,
+  "last_time": 41.93,
+  "strips": [
+   43,
+   47,
+   48,
+   49,
+   50,
+   51,
+   52
+  ],
+  "read_window": [
+   54.0,
+   60.0
+  ],
+  "fluid_log_nan_lines": 987
+ },
+ "new_its": {
+  "windows": 6000,
+  "converged": 6000,
+  "at_cap": 0,
+  "mean": 5.9785,
+  "max": 20,
+  "non_converged_windows": []
+ },
+ "ref_its": {
+  "windows": 6000,
+  "converged": 6000,
+  "at_cap": 0,
+  "mean": 6.045,
+  "max": 26,
+  "non_converged_windows": []
+ },
+ "info": {
+  "ref_non_converged_in_span": [],
+  "new_non_converged_in_span": [],
+  "ref_growth": 0.9999993258698133
+ }
+}
+l5tw_t61_health exit 0 (1 = a converged CCBlade root-search failure inside 54-60 s)
+ref {"windows": 6000, "t_end": 60.0, "nan_or_inf_cells": 0, "power_mean_last_rev": 15577257.619647356, "power_drift_last_vs_prev_rev": 2.9510834317540795e-07, "thrust_mean_last_rev": 2272133.547858942, "thrust_drift_last_vs_prev_rev": 8.480805649436e-08, "torque_mean_last_rev": 19676170.780856423, "torque_drift_last_vs_prev_rev": 2.90599520408383e-07, "tip_flap_mean_last_rev": 13.929681070528966, "tip_flap_drift_last_vs_prev_rev": 1.8625400729746537e-07, "tip_edge_mean_last_rev": 1.4282716052896725, "tip_edge_drift_last_vs_prev_rev": -7.269530495307303e-07, "maxU_growth_last5s_over_prev5s": 0.9999993258698133, "tip_flap_pk_pk_last_rev_m": 1.2732700000000001}
+head {"windows": 6000, "t_end": 60.0, "nan_or_inf_cells": 0, "power_mean_last_rev": 15273029.420654912, "power_drift_last_vs_prev_rev": 3.780900872930974e-06, "thrust_mean_last_rev": 2250767.667506297, "thrust_drift_last_vs_prev_rev": 1.6663807760927706e-06, "torque_mean_last_rev": 19291889.57178841, "torque_drift_last_vs_prev_rev": 3.7721061528080924e-06, "tip_flap_mean_last_rev": 13.781980138539042, "tip_flap_drift_last_vs_prev_rev": 5.583564186800104e-06, "tip_edge_mean_last_rev": 1.406249090302267, "tip_edge_drift_last_vs_prev_rev": 5.424986759994753e-06, "maxU_growth_last5s_over_prev5s": 1.0000020638045823, "tip_flap_pk_pk_last_rev_m": 0.9831099999999999}
+series: 'Tip Disp Y [m]' of bem_report.csv; t0=6.0 s, t1=inf s, amin=0.02 m
+| run | windows | t_end s | fit interval | sigma 1/s (+- 1 se) | sigma 1st / 2nd half | f Hz (1st / 2nd half) | mean m | half-amplitude m (first -> last) | net |
+|---|---|---|---|---|---|---|---|---|---|
+| ref | 6000 | 60.00 | 6.0-58.8 (13.2 cyc) | -0.0010 +- 0.0034 | -0.0121 / +0.0238 | 0.253 (0.216 / 0.215) | 13.92 | 0.63 -> 0.64 (max 0.64) | neutral (|sigma| < 2 se) |
+| head | 6000 | 60.00 | 6.0-58.6 (13.2 cyc) | -0.0018 +- 0.0032 | -0.0099 / +0.0234 | 0.253 (0.217 / 0.216) | 13.78 | 0.49 -> 0.49 (max 0.49) | neutral (|sigma| < 2 se) |
+ref {"windows": 6000, "total_iterations": 36270, "iters_mean": 6.045, "iters_max": 26, "iters_min": 3, "iters_mean_first_10s": 6.669, "iters_mean_last_rev": 5.926952141057934, "iters_max_last_rev": 9, "windows_not_converged": 0, "kg_rebuilds": [{"step": 1, "kg_u": "false", "def_ratio": "0.0000e0"}], "sacct": "04:42:10|sequana_cpu|sdumont[6047-6048]"}
+head {"windows": 6000, "total_iterations": 35871, "iters_mean": 5.9785, "iters_max": 20, "iters_min": 3, "iters_mean_first_10s": 6.676, "iters_mean_last_rev": 5.867758186397985, "iters_max_last_rev": 10, "windows_not_converged": 0, "kg_rebuilds": [{"step": 1, "kg_u": "false", "def_ratio": "0.0000e0"}], "sacct": "03:18:50|sequana_cpu_bigmem|sdumont6035"}
+run /scratch/leahk/eduardo.donestevez/l5_twoway/t71/n20_zhou00_grav_t71_kgu_false-11792251
+windows in bem_report.csv 6000, last t 60.00 s, non-finite cells 0; nan/inf lines solid.log 0, fluid.log 0
+iterations: windows 6000, mean 5.979, max 20 (window 58), windows at 30: [], Convergence != 1: [], windows >= 9 its: 280
+Max Disp / Tip Disp Mag: max over all windows 1.75269, after 1 s 1.00251
+tip Y 13.9358 m, tip X 1.0146 m, thrust 2.2627e+06, torque 2.0217e+07, power 1.6006e+07 at window 6000
+K_G: [2026-12-18T19:55:03Z INFO  aeroelast_solvers::petsc::fsi::rotor_fsi] RotorFsi: K_G rebuilt at step 1, ω=0.7917 rad/s, K_G(u)=false, def_ratio=0.0000e0, ||K_G||_F = 8.534e7
+
+vs /scratch/leahk/eduardo.donestevez/l5_twoway/t32/n20_zhou00_grav_kgu_false-11782182: common windows 6000
+  Tip Disp Y [m]   last window -1.307e-02  max|.| 9.418e-02  mean last 20 -1.377e-02  run 1.39358e+01 ref 1.41204e+01
+  Tip Disp X [m]   last window -2.803e-02  max|.| 1.522e+00  mean last 20 -2.721e-02  run 1.01460e+00 ref 1.04386e+00
+  Thrust [N]       last window -1.118e-02  max|.| 1.569e-02  mean last 20 -1.163e-02  run 2.26270e+06 ref 2.28829e+06
+  Torque [N.m]     last window -2.344e-02  max|.| 3.446e-02  mean last 20 -2.450e-02  run 2.02175e+07 ref 2.07027e+07
+  Power [W]        last window -2.344e-02  max|.| 3.446e-02  mean last 20 -2.450e-02  run 1.60058e+07 ref 1.63900e+07
+== step report 2026-12-19T17:52:37-03:00
+# L5 two-way T5f: coned two-way measurement (K_G revolution-mean fix), common definitions
+## Health: K_G trigger and stability
+| run | last window s | windows | max disp last m | stable to 60 s | growth last/prev 5 s | K_G rebuilds (step: def_ratio) |
+|---|---|---|---|---|---|---|
+| n20 | 60.00 | 6000 | 14.025 | True | 1.0000 | 1: 0 |
+## Common definitions (blade frame): tip flap / edge at the reference axis z = 117, twist deg (mesh sense)
+| quantity | OpenFAST | n20 ours | n20 rel % (S5) |
+|---|---|---|---|
+| tip flap m | +15.035 | +13.778 | -8.36 RED |
+| tip edge m (|.|) | -1.567 | -1.392 | -11.15 RED |
+| twist 0.6 R rigid-slab | -0.909 | -0.294 | -67.60 RED |
+| twist 0.8 R rigid-slab | -2.409 | -2.062 | -14.39 RED |
+| twist 0.95 R rigid-slab | -3.672 | -4.183 | +13.94 RED |
+| twist 0.6 R production read | -0.909 | -0.250 | -72.46 RED |
+| twist 0.8 R production read | -2.409 | -1.871 | -22.30 RED |
+| twist 0.95 R production read | -3.672 | -3.764 | +2.52 PASS |
+| twist 0.6 R production vs AeroDyn effective | -0.976 | -0.250 | -74.37 RED |
+| twist 0.8 R production vs AeroDyn effective | -2.541 | -1.871 | -26.34 RED |
+| twist 0.95 R production vs AeroDyn effective | -3.847 | -3.764 | -2.16 PASS |
+## Integral means and flexible minus rigid (tools/l5tw_t5_report), T5 definitions
+# L5 two-way T5 report (principal run `n20`)
+- run `n20`: /scratch/leahk/eduardo.donestevez/l5_twoway/t71/n20_zhou00_grav_t71_kgu_false-11792251; t_end 60.00 s, 6000 windows, mesh 33091 nodes / 33138 elements, twist weights `skin_arc`, drift last/prev rev (%): power +0.000, thrust +0.000, torque +0.000
+## vs OpenFAST SONATA (flexible, last revolution to 60 s)
+| run | quantity | ours | OpenFAST | rel % | S5 |
+|---|---|---|---|---|---|
+| n20 | power_MW | 15.2730 | 15.3109 | -0.25 | PASS |
+| n20 | thrust_MN | 2.2508 | 2.1843 | +3.04 | PASS |
+| n20 | torque_MNm | 19.2919 | 19.3399 | -0.25 | PASS |
+| n20 | tip_flap_m (tip node, |.|) | 13.782 | 15.035 | -8.34 | RED |
+| n20 | tip_edge_m (tip node, |.|) | 1.406 | -1.567 | -10.23 | RED |
+| n20 | twist r/R 0.6 [deg] | -0.250 | -0.909 | -72.46 (+0.66 deg) | RED |
+| n20 | twist r/R 0.8 [deg] | -1.871 | -2.409 | -22.30 (+0.54 deg) | RED |
+| n20 | twist r/R 0.95 [deg] | -3.764 | -3.672 | +2.52 (-0.09 deg) | PASS |
+Flexible minus rigid (percent of rigid), ours vs OpenFAST:
+| run | quantity | ours | OpenFAST | diff pp | delta rel % | S5 |
+|---|---|---|---|---|---|---|
+| n20 | power_MW | -6.847 | -2.726 | -4.121 | +151.2 | RED |
+| n20 | thrust_MN | -11.543 | -11.780 | +0.237 | -2.0 | PASS |
+| n20 | torque_MNm | -6.847 | -2.717 | -4.130 | +152.0 | RED |
+Our rigid vs OpenFAST rigid (%): power_MW +4.166, thrust_MN +2.765, torque_MNm +4.175
+## vs OpenFAST DECK (flexible, last revolution to 60 s)
+| run | quantity | ours | OpenFAST | rel % | S5 |
+|---|---|---|---|---|---|
+| n20 | power_MW | 15.2730 | 15.3513 | -0.51 | PASS |
+| n20 | thrust_MN | 2.2508 | 2.1857 | +2.98 | PASS |
+| n20 | torque_MNm | 19.2919 | 19.3908 | -0.51 | PASS |
+| n20 | tip_flap_m (tip node, |.|) | 13.782 | 14.583 | -5.49 | RED |
+| n20 | tip_edge_m (tip node, |.|) | 1.406 | -1.324 | +6.21 | RED |
+| n20 | twist r/R 0.6 [deg] | -0.250 | -1.040 | -75.95 (+0.79 deg) | RED |
+| n20 | twist r/R 0.8 [deg] | -1.871 | -2.457 | -23.84 (+0.59 deg) | RED |
+| n20 | twist r/R 0.95 [deg] | -3.764 | -3.570 | +5.45 (-0.19 deg) | RED |
+Flexible minus rigid (percent of rigid), ours vs OpenFAST:
+| run | quantity | ours | OpenFAST | diff pp | delta rel % | S5 |
+|---|---|---|---|---|---|---|
+| n20 | power_MW | -6.847 | -2.469 | -4.378 | +177.3 | RED |
+| n20 | thrust_MN | -11.543 | -11.723 | +0.181 | -1.5 | PASS |
+| n20 | torque_MNm | -6.847 | -2.461 | -4.387 | +178.3 | RED |
+Our rigid vs OpenFAST rigid (%): power_MW +4.166, thrust_MN +2.765, torque_MNm +4.175
+## Known sensitivities (quoted from the Log; every red above carries these, none is added by this report)
+- twist load-introduction band (L10, L12): changing the shell twist to BeamDyn phi_z moves the two-way delta by torque(=power) / thrust +0.945 / -0.462 pp (wall-flow shell) and -0.618 / -2.684 pp (min-norm shell) vs SONATA; r/R 0.6-0.95 carries >= 76 % of the torque effect; wall-flow and min-norm shells differ by 1.40 pp torque (the L12 band: this run's n20wf - n20).
+- mesh band of the twist read (L7): wall-flow deltas 0.26 pp torque / 0.42 pp thrust over N20-N26 (not converged); min-norm deltas <= 0.10 pp torque; twist at r/R 0.95 N20-N30 0.06 deg min-norm, 0.18 deg wall-flow.
+- geometric nonlinearity (L11, L13): BeamDyn nl - lin in the force channel at r/R 0.6 / 0.8 / 0.95 = -0.38 / -0.69 / -0.78 deg (tip flap -0.82 m at N8); absent from the linear shell solve; the TL shell path does not reach rated (L13, L15, L16).
+- model-form edge (L9): shell tip edge 5.3-5.9 % stiffer than SONATA BeamDyn (+11.95 % vs the deck BeamDyn); tip flap -3.99 % vs SONATA (pass); twist r/R 0.95 vs SONATA +3.45 % (min-norm), shell twist ~0 inboard of r/R 0.6 where BeamDyn has -0.2 to -0.8 deg.
+- OpenFAST input (L3): SONATA vs deck BeamDyn blade: delta flex-rigid 0.26 pp torque; tip flap +3.1 %, edge +18.3 %, tip rotation +7.6 %.
+- BEM feedback channels (L4, L8): our BEM with the flap channel gets thrust -11.33 / torque -2.69 vs OpenFAST -11.72 / -2.49 on the same OpenFAST field; AeroDyn's channel torque effect is 1/0.7 of ours (cause not isolated); edge/sweep not fed (sign disagreement, L4).
+- Zhou et al. 2025 (cone = tilt = 0, 7.55 rpm): rigid 16.11 MW / 2.53 MN, flexible 14.76 MW / 2.20 MN, tip flap 13.86 m, edge -1.22 m, torsion -3.60 deg: NOT compared (different operating configuration, -6/-4 vs 0/0 is +2.44 % torque, L4); no 0/0 two-way case was run in T5.
+== step zhou 2026-12-19T17:53:07-03:00
+WARNING: There is at least non-excluded one OpenFabrics device found,
+# L5 T71: Zhou-configuration flexible run (tilt 0, precone 0, straight, GRAVITY ON) on the CORRECTED projector vs the same configuration on the OLD projector (T32) and Zhou et al. 2025
+Run (T71, corrected projector, gravity ON) `/scratch/leahk/eduardo.donestevez/l5_twoway/t71/n20_zhou00_grav_t71_kgu_false-11792251`; T32 run `/scratch/leahk/eduardo.donestevez/l5_twoway/t32/n20_zhou00_grav_kgu_false-11782182` (old projector, T22 snapshot, gravity ON, rows of logs/l5_twoway/t32/zhou.json); mesh merged gmsh N20 (33091 coupling nodes / 33138 elements), K_G key false, 1e-6, structural velocity on, 60 s; rigid twin of this case (T71: thrust 2.544467 MN, power 16.395659 MW; old twin 11780192: thrust 2.544467 MN, power 16.395659 MW). Configured differences between the two runs: logs/l5_twoway/t71/case_diff.txt (the code and the .so of the snapshot, and the edge channel key deformed_presweep; nothing else in the case). Verdict column of the means / tip rows = S5 band 5 % against the Table 4 'Present' row / Table 6 fixed-condition values (tool, nothing widened); the two flex-minus-rigid rows carry NO percentage verdict (L185 (1), S13): the gap in pp and whether it is resolved (> 0.2 pp); per S14 the comparison with Zhou is a reading of method differences, not a pass band. 'Inside the reference's own spread' = the gap to Present is not larger than the spread between Zhou's two codes on that row.
+Zhou values: `tests/validation/blade/test_blade_rated_twist.py` lines rigid_MN :76, rigid_MW :77, flex_MN :79, flex_MW :80, tip_flap_m :82, tip_edge_m :83, tip_twist_deg :84 (thrust / power: Table 6 fixed-condition column; tip deflections: Table 4 'Present' row); ALM-GEBT row of Table 4 (flap 14.10 / edge -1.27 / torsion -3.77) quoted from the paper by l5-two-way.md L98 (not in the test file); Table 6 surge column not used (fixed condition only).
+| quantity | T71 (corrected projector) | T32 (old projector) | T71 - T32 | Zhou Present (T4) / fixed (T6) | T71 vs Zhou % | T32 vs Zhou % | S5 5 % / pp reading (T71) | Zhou ALM-GEBT (T4) | T71 vs ALM-GEBT % | spread of Zhou's two codes (abs, %); our gap (abs) | reading vs the spread | pp (deltas, T71 vs Zhou) | definition of our read |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| thrust MN, rigid twin (T71) | +2.5445 | +2.5445 | +0.0000 | +2.5300 | +0.57 | +0.57 | PASS |  |  |  |  |  | BEM-only (CCBlade integral), the case of the T71 run on the T69 snapshot (scripts/slurm/l5_t71_rigid.sbatch) |
+| power MW, rigid twin | +16.3957 | +16.3957 | +0.0000 | +16.1100 | +1.77 | +1.77 | PASS |  |  |  |  |  | BEM-only (the twin of the thrust row above) |
+| thrust MN, flexible (last-revolution mean) | +2.2508 | +2.2721 | -0.0214 | +2.2000 | +2.31 | +3.28 | PASS |  |  |  |  |  | per-window csv (CCBlade integral), last whole revolution |
+| power MW, flexible | +15.2730 | +15.5773 | -0.3042 | +14.7600 | +3.48 | +5.54 | PASS |  |  |  |  |  | per-window csv (CCBlade integral), last whole revolution |
+| flex-minus-rigid thrust % of rigid | -11.5427 | -10.7030 | -0.8397 | -13.0435 | -11.51 | -17.94 | resolved gap (> 0.2 pp), to explain |  |  |  |  | +1.501 | (flexible mean - rigid twin T71) / rigid twin, CCBlade integral (NOT the nodal definition of D1-D3, tools are coned-specific); Zhou (flexible - rigid) / rigid from Table 6 |
+| flex-minus-rigid power % of rigid | -6.8471 | -4.9916 | -1.8555 | -8.3799 | -18.29 | -40.43 | resolved gap (> 0.2 pp), to explain |  |  |  |  | +1.533 | (flexible mean - rigid twin T71) / rigid twin, CCBlade integral (NOT the nodal definition of D1-D3, tools are coned-specific); Zhou (flexible - rigid) / rigid from Table 6 |
+| tip flap m, BeamDyn-like axis read z 117 | +13.7782 | +13.9252 | -0.1469 | +13.8600 | -0.59 | +0.47 | PASS | +14.1000 | -2.28 | 0.240 (1.70 %); gap 0.082 | inside the reference's own spread |  | BD frame flap = mesh Y (downwind +), reference axis, rigid-slab fit extrapolated to z 117; mean of 4 snapshots 54-60 s |
+| tip flap m, tip node (csv Tip Disp Y) | +13.7820 | +13.9297 | -0.1477 | +13.8600 | -0.56 | +0.50 | PASS | +14.1000 | -2.26 | 0.240 (1.70 %); gap 0.078 | inside the reference's own spread |  | mesh Y of the preCICE watchpoint node, last-revolution mean (a skin node, not the reference axis) |
+| tip edge m, axis read z 117 (BD frame) | -1.3919 | -1.4138 | +0.0219 | -1.2200 | +14.09 | +15.89 | RED | -1.2700 | +9.60 | 0.050 (3.94 %); gap 0.172 | outside the reference's own spread |  | BD frame edge = -mesh X: negative = toward the leading edge; Zhou: positive toward the trailing edge, so the signs are the same convention |
+| tip edge m, tip node (csv Tip Disp X, sign flipped) | -1.4062 | -1.4283 | +0.0220 | -1.2200 | +15.27 | +17.07 | RED | -1.2700 | +10.73 | 0.050 (3.94 %); gap 0.186 | outside the reference's own spread |  | csv column is mesh X (+ = toward LE); -X puts it in the BD / Zhou sign |
+| tip torsion deg, production tip strip (r 120.97) | -3.7636 | -3.7663 | +0.0027 | -3.6000 | +4.55 | +4.62 | PASS | -3.7700 | -0.17 | 0.170 (4.51 %); gap 0.164 | inside the reference's own spread |  | elastic section rotation of the outermost BEM strip, skin wall-length weights, mesh sense (nose-down negative); the tip ring is distorted by the cap (L26) |
+| tip torsion deg, rigid-slab, extrapolated to z 117 | -3.3320 | -3.2793 | -0.0527 | -3.6000 | -7.45 | -8.91 | RED | -3.7700 | -11.62 | 0.170 (4.51 %); gap 0.268 | outside the reference's own spread |  | 6-parameter rigid slab fit of the 0.5 m slab, last slab z 116.79, linear continuation of the last two slabs to z 117 |
+| tip torsion deg, rigid-slab, last slab (no extrapolation) | -3.3156 | -3.2723 | -0.0433 | -3.6000 | -7.90 | -9.10 | RED | -3.7700 | -12.05 | 0.170 (4.51 %); gap 0.284 | outside the reference's own spread |  | same fit at the last slab, z 116.79 (0.75 m inboard of the tip) |
+## Last-revolution fluctuation of the tip (per window, whole revolution (t_end - 7.937 s, t_end]; A_1P / A_2P = amplitude of the 1P (0.126 Hz) / 2P harmonic by least squares)
+T71 (corrected projector): 794 windows from 52.07 s to 60.00 s; T32 (old projector): 794 windows to 60.00 s; both with gravity ON.
+| channel | T71 mean | T71 min | T71 max | T71 pk-pk | T71 A_1P | T71 A_2P | T32 mean | T32 min | T32 max | T32 pk-pk | T32 A_1P | T32 A_2P |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| tip flap m (csv Y) | +13.78198 | +13.28419 | +14.26730 | +0.98311 | +0.49151 | +0.00621 | +13.92968 | +13.28946 | +14.56273 | +1.27327 | +0.63654 | +0.00356 |
+| tip edge m (csv X, BD sign = -X) | -1.40625 | -2.67979 | -0.13098 | +2.54881 | +1.27443 | +0.00132 | -1.42827 | -2.71989 | -0.13453 | +2.58536 | +1.29270 | +0.00124 |
+| tip axial m (csv Z) | +0.86793 | +0.84057 | +0.89447 | +0.05390 | +0.02694 | +0.00041 | +0.87850 | +0.84191 | +0.91460 | +0.07269 | +0.03634 | +0.00024 |
+| thrust MN | +2.25077 | +2.21739 | +2.28330 | +0.06591 | +0.03294 | +0.00044 | +2.27213 | +2.22419 | +2.31966 | +0.09546 | +0.04772 | +0.00026 |
+| power MW | +15.27303 | +14.52405 | +16.03744 | +1.51339 | +0.75636 | +0.01396 | +15.57726 | +14.78536 | +16.39010 | +1.60474 | +0.80219 | +0.01648 |
+| tip torsion deg (outermost strip, production read) | -3.76341 | -4.24848 | -3.27880 | +0.96967 | +0.48463 | +0.00041 | -3.76609 | -4.27109 | -3.26111 | +1.00999 | +0.50496 | +0.00068 |
+Zhou (p12, L98): the 1P (0.126 Hz) fluctuation of the tip deflections under the fixed condition is 'nearly simple harmonic' and 'excited by the gravity of the blade', the edgewise one 'dominated by the gravity of the blade'. The article states no amplitude in the text read for L98 (the amplitudes are in its figures, not read here): this table prints ours only and does not compare an amplitude with Zhou's.
+Snapshot-phase spread of the axis reads (groups ending 60 / 58 / 56 s, max - min): flap 0.0057 m, edge 0.0197 m, rigid-slab torsion at z 117 0.0070 deg. WITH gravity the tip moves at 1P in the rotating frame: the four snapshots 2 s apart (54-60 s) are 1.5832 rad apart in azimuth, 0.0124 rad off a quarter revolution, so they cancel the 1P harmonic to about 1 % of its amplitude (|sin(2 dphi) / (4 sin(dphi / 2))|), and this spread is the residual of that cancellation, not a time spread.
+Rigid-slab profile tail (z, rotation deg): [[115.25085836666955, -5.048009958257444], [115.74528267508069, -3.855027370446348], [116.28480880568776, -3.275740585708508], [116.79248275661081, -3.3156447247748004]]
+The rigid-slab profile varies slab to slab near the tip (tail above): the two-slab extrapolation and the last-slab read inherit that variation, so a torsion read is only as sharp as the tail.
+Context (not Zhou's station): production twist at r/R 0.6 / 0.8 / 0.95 = -0.250 / -1.871 / -3.764 deg.
+## How the reads map to Zhou's definitions, and what does not map
+- Sign of flap: Zhou 'positive downstream' (docs / odd/tasks/composite-bend-twist-verdict.md:688); ours mesh Y = downwind = BD flap: same sign, direct comparison.
+- Sign of edge: Zhou 'positive toward the trailing edge', -1.22 m = toward the LE; the BD-frame axis read (-mesh X, mesh +X = LE, tests/.../test_blade_rated_twist.py:14-15) has the same convention; the csv node column has the opposite sign and is flipped in the rows above.
+- Sign of torsion: Zhou -3.60 deg 'toward feather' (p12; positive toward stall) = nose-down = negative on our frame (odd/tasks/rated-twist-sign-convention.md; test_blade_rated_twist.py:14-19); our mesh-sense rotation has the same sign.
+- Station: Zhou's values are tip values of the GEBT beam; ours are (a) the reference-axis read extrapolated to z 117 (0.5 m beyond the last slab) and (b) skin-node / outermost-strip reads. Torsion has no direct tip read: both candidates are shown and neither is declared Zhou's definition (L98: station and reference axis not stated).
+- Frame: our reads are in the straight blade root frame with the root twist as built (precone 0, so blade frame = rotor frame); Zhou's GEBT root-frame definition (whether the 15.6 deg root twist is inside the frame) is not stated (L98).
+- Gravity: ON in Zhou's flexible case per L98 (p12), stated in the results only; in this run (and in T32) [0, 0, -9.81] in the global frame, rotated by R^T(theta) to the blade frame every step, blade vertical (+Z) at theta = 0. Zhou's blade mass, gravity vector and starting azimuth are not stated; the mean of a 1P fluctuation over a revolution does not depend on the starting azimuth, the phase does.
+- Whether Zhou's Table 4 means are over a revolution, the 600 s or another window, and which platform case the 'Present' row is (fixed or surge), are not stated (L98). Zhou's aerodynamics is LL-FVW with Beddoes-Leishman (ours BEM), his structure a GEBT beam (ours a shell from the windIO v2 yaml), his coupling loose per step (ours iterated within the window); S14.
+- Definition of the means and deltas: CCBlade's integral (the per-window csv), the definition of the T26 / T32 rows. The nodal definition of D1-D3 (S5, L168 / L169 b) is not measured for this configuration: tools/l5tw_t65_nodal.py / l5tw_t63_torque.py are written for precone -4 / tilt -6 (PRECONE_DEG) and for the OpenFAST reference sets of that case.
+end 2026-12-19T17:53:46-03:00
+tracebacks in this log: 0

@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="23" time="21.525" timestamp="2026-12-26T08:41:54.123080-03:00" hostname="sdumont6264"><testcase classname="tests.bem.test_structural_velocity" name="test_no_velocity_and_zero_velocity_are_bit_identical" file="tests/bem/test_structural_velocity.py" line="67" time="0.980"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.bem.test_structural_velocity" name="test_hook_is_removed_after_the_call" file="tests/bem/test_structural_velocity.py" line="76" time="0.086"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.bem.test_structural_velocity" name="test_uniform_flap_velocity_equals_a_lower_wind_speed" file="tests/bem/test_structural_velocity.py" line="83" time="0.085"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.bem.test_structural_velocity" name="test_tangential_velocity_equals_a_higher_rotor_speed" file="tests/bem/test_structural_velocity.py" line="93" time="0.105"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.bem.test_structural_velocity" name="test_downwind_flap_velocity_lowers_the_flap_load" file="tests/bem/test_structural_velocity.py" line="104" time="0.044"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.bem.test_structural_velocity" name="test_malformed_velocity_is_rejected[bad0]" file="tests/bem/test_structural_velocity.py" line="110" time="0.005"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.bem.test_structural_velocity" name="test_malformed_velocity_is_rejected[bad1]" file="tests/bem/test_structural_velocity.py" line="110" time="0.004"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.bem.test_structural_velocity" name="test_non_finite_velocity_is_rejected" file="tests/bem/test_structural_velocity.py" line="122" time="0.004"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.bem.test_structural_velocity" name="test_strip_velocity_is_the_mean_nodal_velocity_on_the_load_directions" file="tests/bem/test_structural_velocity.py" line="168" time="0.004"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.bem.test_structural_velocity" name="test_key_absent_is_on" file="tests/bem/test_structural_velocity.py" line="178" time="0.004"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.bem.test_structural_velocity" name="test_key_off_calls_the_bem_without_the_argument" file="tests/bem/test_structural_velocity.py" line="187" time="0.017"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.bem.test_structural_velocity" name="test_key_on_hands_the_strip_velocity_to_the_bem" file="tests/bem/test_structural_velocity.py" line="195" time="0.038"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.bem.test_structural_velocity" name="test_non_boolean_key_is_rejected[yes]" file="tests/bem/test_structural_velocity.py" line="204" time="0.004"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.bem.test_structural_velocity" name="test_non_boolean_key_is_rejected[1]" file="tests/bem/test_structural_velocity.py" line="204" time="0.005"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.bem.test_structural_velocity" name="test_non_boolean_key_is_rejected[0.0]" file="tests/bem/test_structural_velocity.py" line="204" time="0.004"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.bem.test_structural_velocity" name="test_non_boolean_key_is_rejected[None]" file="tests/bem/test_structural_velocity.py" line="204" time="0.004"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.bem.test_structural_velocity" name="test_velocity_round_trips_through_the_inertial_write_at_theta_not_zero" file="tests/bem/test_structural_velocity.py" line="229" time="0.024"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.bem.test_structural_velocity" name="test_skipping_the_read_rotation_changes_the_strip_velocity_at_theta_not_zero" file="tests/bem/test_structural_velocity.py" line="252" time="0.009"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.bem.test_structural_velocity" name="test_guard_fires_when_the_structure_moves_and_the_velocity_is_all_zero" file="tests/bem/test_structural_velocity.py" line="278" time="0.041"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.bem.test_structural_velocity" name="test_guard_does_not_fire_at_the_first_window" file="tests/bem/test_structural_velocity.py" line="290" time="0.004"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.bem.test_structural_velocity" name="test_guard_does_not_fire_for_an_unchanged_displacement_with_zero_velocity" file="tests/bem/test_structural_velocity.py" line="296" time="0.004"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.bem.test_structural_velocity" name="test_guard_does_not_fire_with_a_nonzero_velocity" file="tests/bem/test_structural_velocity.py" line="302" time="0.004"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.bem.test_structural_velocity" name="test_guard_does_not_fire_when_the_key_is_false" file="tests/bem/test_structural_velocity.py" line="310" time="0.004"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase></testsuite></testsuites>

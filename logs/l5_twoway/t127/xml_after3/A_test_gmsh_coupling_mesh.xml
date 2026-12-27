@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="6" time="137.880" timestamp="2026-12-26T08:42:08.128090-03:00" hostname="sdumont6264"><testcase classname="tests.validation.bem.test_gmsh_coupling_mesh" name="test_gmsh_generator_builds_the_coupling_mesh_with_deck_properties" file="tests/validation/bem/test_gmsh_coupling_mesh.py" line="46" time="92.932"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_gmsh_coupling_mesh" name="test_projector_rings_are_realisable_on_the_gmsh_mesh" file="tests/validation/bem/test_gmsh_coupling_mesh.py" line="53" time="38.736"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+[gmsh-coupling] 20966 nodes, 490 of 490 ring sections usable, 0 unrealisable rings skipped, 0 stub groups excluded, 0 strips with no realisable ring (minimum-norm fallback): []
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_gmsh_coupling_mesh" name="test_cli_forwards_chord_sizing_keys_to_gmsh_blade_mesh" file="tests/validation/bem/test_gmsh_coupling_mesh.py" line="127" time="0.008"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_gmsh_coupling_mesh" name="test_runner_forwards_chord_sizing_keys_to_gmsh_blade_mesh" file="tests/validation/bem/test_gmsh_coupling_mesh.py" line="136" time="0.003"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_gmsh_coupling_mesh" name="test_cli_without_sizing_is_refused_not_defaulted" file="tests/validation/bem/test_gmsh_coupling_mesh.py" line="145" time="0.006"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_gmsh_coupling_mesh" name="test_runner_without_sizing_is_refused_not_defaulted" file="tests/validation/bem/test_gmsh_coupling_mesh.py" line="157" time="0.071"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase></testsuite></testsuites>

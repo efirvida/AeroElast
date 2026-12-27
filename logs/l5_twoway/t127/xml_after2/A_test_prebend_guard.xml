@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="18" time="233.099" timestamp="2026-12-25T20:47:10.098337-03:00" hostname="sdumont6183"><testcase classname="tests.validation.bem.test_prebend_guard" name="test_prebend_cone_shape_mismatch_raises_a_named_error[False-10]" file="tests/validation/bem/test_prebend_guard.py" line="60" time="0.071"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_prebend_guard" name="test_prebend_cone_shape_mismatch_raises_a_named_error[False-12]" file="tests/validation/bem/test_prebend_guard.py" line="60" time="0.094"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_prebend_guard" name="test_prebend_cone_shape_mismatch_raises_a_named_error[False-1]" file="tests/validation/bem/test_prebend_guard.py" line="60" time="0.115"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_prebend_guard" name="test_prebend_cone_shape_mismatch_raises_a_named_error[True-10]" file="tests/validation/bem/test_prebend_guard.py" line="60" time="0.076"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_prebend_guard" name="test_prebend_cone_shape_mismatch_raises_a_named_error[True-12]" file="tests/validation/bem/test_prebend_guard.py" line="60" time="0.057"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_prebend_guard" name="test_prebend_cone_shape_mismatch_raises_a_named_error[True-1]" file="tests/validation/bem/test_prebend_guard.py" line="60" time="0.111"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_prebend_guard" name="test_prebend_cone_scalar_prebend_raises_a_named_error" file="tests/validation/bem/test_prebend_guard.py" line="72" time="0.037"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_prebend_guard" name="test_prebend_cone_matching_shape_is_unchanged" file="tests/validation/bem/test_prebend_guard.py" line="79" time="0.053"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_prebend_guard" name="test_projector_without_a_prebend_attribute_raises_a_named_error" file="tests/validation/bem/test_prebend_guard.py" line="99" time="0.045"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_prebend_guard" name="test_projector_with_a_mismatched_blade_prebend_raises" file="tests/validation/bem/test_prebend_guard.py" line="107" time="0.045"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_prebend_guard" name="test_explicit_no_prebend_is_the_straight_blade" file="tests/validation/bem/test_prebend_guard.py" line="115" time="0.180"><system-out>--------------------------------- Captured Log ---------------------------------
+WARNING  aeroelast.solvers.bem.force_projection:force_projection.py:1528 BEM-&gt;shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=11 skipped_rings=0 (rings, in 0 of 11 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+WARNING  aeroelast.solvers.bem.force_projection:force_projection.py:1528 BEM-&gt;shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=11 skipped_rings=0 (rings, in 0 of 11 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_prebend_guard" name="test_explicit_prebend_array_supplies_the_distribution" file="tests/validation/bem/test_prebend_guard.py" line="126" time="0.246"><system-out>--------------------------------- Captured Log ---------------------------------
+WARNING  aeroelast.solvers.bem.force_projection:force_projection.py:1528 BEM-&gt;shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=11 skipped_rings=0 (rings, in 0 of 11 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+WARNING  aeroelast.solvers.bem.force_projection:force_projection.py:1528 BEM-&gt;shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=11 skipped_rings=0 (rings, in 0 of 11 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_prebend_guard" name="test_a_blade_with_prebend_and_the_default_argument_is_unchanged" file="tests/validation/bem/test_prebend_guard.py" line="137" time="0.204"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_prebend_guard" name="test_participant_without_a_prebend_attribute_raises" file="tests/validation/bem/test_prebend_guard.py" line="157" time="0.247"><system-out>--------------------------------- Captured Log ---------------------------------
+WARNING  aeroelast.solvers.bem.fsi_participant:fsi_participant.py:1930 BEM twist estimator flat_cut: no skin element is cut at the centre of strips [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]; they read the ring estimator
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_prebend_guard" name="test_participant_with_the_real_solver_and_no_prebend_does_not_build" file="tests/validation/bem/test_prebend_guard.py" line="167" time="0.100"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_prebend_guard" name="test_the_side_check_tells_a_mirrored_prebend_from_the_right_one[False]" file="tests/validation/bem/test_prebend_guard.py" line="245" time="0.071"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_prebend_guard" name="test_the_side_check_tells_a_mirrored_prebend_from_the_right_one[True]" file="tests/validation/bem/test_prebend_guard.py" line="245" time="0.050"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_prebend_guard" name="test_production_mesh_prebend_lies_on_the_side_the_projector_assumes" file="tests/validation/bem/test_prebend_guard.py" line="257" time="227.943"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase></testsuite></testsuites>

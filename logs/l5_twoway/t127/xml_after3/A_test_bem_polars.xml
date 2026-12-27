@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="21" time="6.105" timestamp="2026-12-26T08:41:54.123047-03:00" hostname="sdumont6264"><testcase classname="tests.validation.bem.test_bem_polars.TestPolarData" name="test_evaluate_at_zero" file="tests/validation/bem/test_bem_polars.py" line="41" time="0.019"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_bem_polars.TestPolarData" name="test_evaluate_at_known_alpha" file="tests/validation/bem/test_bem_polars.py" line="47" time="0.107"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_bem_polars.TestPolarData" name="test_evaluate_periodic_wrapping" file="tests/validation/bem/test_bem_polars.py" line="61" time="0.044"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_bem_polars.TestPolarData" name="test_evaluate_vectorised" file="tests/validation/bem/test_bem_polars.py" line="69" time="0.004"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_bem_polars.TestAirfoilAero" name="test_get_polar_exact_match" file="tests/validation/bem/test_bem_polars.py" line="111" time="0.005"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_bem_polars.TestAirfoilAero" name="test_get_polar_closest" file="tests/validation/bem/test_bem_polars.py" line="116" time="0.005"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_bem_polars.TestAirfoilAero" name="test_get_polar_single" file="tests/validation/bem/test_bem_polars.py" line="121" time="0.005"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_bem_polars.TestBladeAeroYAML" name="test_blade_length_positive" file="tests/validation/bem/test_bem_polars.py" line="149" time="0.751"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_bem_polars.TestBladeAeroYAML" name="test_hub_radius_positive" file="tests/validation/bem/test_bem_polars.py" line="152" time="0.003"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_bem_polars.TestBladeAeroYAML" name="test_rotor_radius" file="tests/validation/bem/test_bem_polars.py" line="155" time="0.004"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_bem_polars.TestBladeAeroYAML" name="test_n_blades" file="tests/validation/bem/test_bem_polars.py" line="158" time="0.003"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_bem_polars.TestBladeAeroYAML" name="test_stations_ordered" file="tests/validation/bem/test_bem_polars.py" line="161" time="0.004"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_bem_polars.TestBladeAeroYAML" name="test_chord_physical" file="tests/validation/bem/test_bem_polars.py" line="167" time="0.003"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_bem_polars.TestBladeAeroYAML" name="test_twist_range" file="tests/validation/bem/test_bem_polars.py" line="173" time="0.004"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_bem_polars.TestBladeAeroYAML" name="test_airfoils_have_polars" file="tests/validation/bem/test_bem_polars.py" line="178" time="0.005"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_bem_polars.TestBladeAeroYAML" name="test_polar_alpha_covers_range" file="tests/validation/bem/test_bem_polars.py" line="183" time="0.006"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_bem_polars.TestBladeAeroYAML" name="test_polar_cl_not_constant" file="tests/validation/bem/test_bem_polars.py" line="190" time="0.142"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+  lift-curve slope = 7.506 /rad, Cl(0) = 0.3716
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_bem_polars.TestBladeAeroYAML" name="test_r_property_shape" file="tests/validation/bem/test_bem_polars.py" line="208" time="0.004"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_bem_polars.TestBladeAeroYAML" name="test_chord_property_shape" file="tests/validation/bem/test_bem_polars.py" line="212" time="0.004"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_bem_polars.TestBladeAeroYAML" name="test_twist_property_shape" file="tests/validation/bem/test_bem_polars.py" line="215" time="0.004"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_bem_polars" name="test_viterna_matches_aerodyn_theory_manual" file="tests/validation/bem/test_bem_polars.py" line="219" time="0.006"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+CL, worst over 20/30/45/60/90 deg vs AeroDyn Theory Manual eqs [98]-[102] (Viterna &amp; Janetzke 1982): 0 (bound: 1e-10)
+CD, worst over 20/30/45/60/90 deg vs AeroDyn Theory Manual eqs [98]-[102] (Viterna &amp; Janetzke 1982): 0 (bound: 1e-10)
+CL at 90 deg vs AeroDyn Theory Manual eqs [98]-[102] (Viterna &amp; Janetzke 1982): 8.6705e-17 (bound: 1e-10)
+CD minus Cd_max at 90 deg vs AeroDyn Theory Manual eqs [98]-[102] (Viterna &amp; Janetzke 1982): 0 (bound: 1e-10)
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase></testsuite></testsuites>

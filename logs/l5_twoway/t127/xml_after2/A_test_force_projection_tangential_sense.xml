@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="3" time="290.521" timestamp="2026-12-25T20:47:00.608077-03:00" hostname="sdumont6183"><testcase classname="tests.validation.bem.test_force_projection_tangential_sense" name="test_contradicting_tangential_direction_is_refused" file="tests/validation/bem/test_force_projection_tangential_sense.py" line="52" time="207.622"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_force_projection_tangential_sense" name="test_tangential_force_points_to_measured_leading_edge" file="tests/validation/bem/test_force_projection_tangential_sense.py" line="66" time="39.858"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_force_projection_tangential_sense" name="test_aerodynamic_torque_about_rotation_axis_is_positive" file="tests/validation/bem/test_force_projection_tangential_sense.py" line="74" time="37.329"><system-out>--------------------------------- Captured Log ---------------------------------
+WARNING  aeroelast.solvers.bem.force_projection:force_projection.py:1528 BEM-&gt;shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=50 skipped_rings=0 (rings, in 0 of 50 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase></testsuite></testsuites>

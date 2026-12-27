@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="14" time="32.272" timestamp="2026-12-25T20:24:45.289896-03:00" hostname="sdumont6263"><testcase classname="tests.validation.bem.test_load_integration_length" name="test_nodal_thrust_and_torque_equal_ccblades_integrals_on_a_prebent_blade[-4.0-False]" file="tests/validation/bem/test_load_integration_length.py" line="95" time="0.083"><system-out>--------------------------------- Captured Log ---------------------------------
+WARNING  aeroelast.solvers.bem.force_projection:force_projection.py:1528 BEM-&gt;shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=11 skipped_rings=0 (rings, in 0 of 11 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_load_integration_length" name="test_nodal_thrust_and_torque_equal_ccblades_integrals_on_a_prebent_blade[-4.0-True]" file="tests/validation/bem/test_load_integration_length.py" line="95" time="0.079"><system-out>--------------------------------- Captured Log ---------------------------------
+WARNING  aeroelast.solvers.bem.force_projection:force_projection.py:1528 BEM-&gt;shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=11 skipped_rings=0 (rings, in 0 of 11 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_load_integration_length" name="test_nodal_thrust_and_torque_equal_ccblades_integrals_on_a_prebent_blade[0.0-False]" file="tests/validation/bem/test_load_integration_length.py" line="95" time="0.078"><system-out>--------------------------------- Captured Log ---------------------------------
+WARNING  aeroelast.solvers.bem.force_projection:force_projection.py:1528 BEM-&gt;shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=11 skipped_rings=0 (rings, in 0 of 11 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_load_integration_length" name="test_nodal_thrust_and_torque_equal_ccblades_integrals_on_a_prebent_blade[0.0-True]" file="tests/validation/bem/test_load_integration_length.py" line="95" time="0.077"><system-out>--------------------------------- Captured Log ---------------------------------
+WARNING  aeroelast.solvers.bem.force_projection:force_projection.py:1528 BEM-&gt;shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=11 skipped_rings=0 (rings, in 0 of 11 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_load_integration_length" name="test_straight_unconed_blade_with_hub_and_tip_one_spacing_outside_is_unchanged_to_round_off" file="tests/validation/bem/test_load_integration_length.py" line="114" time="0.076"><system-out>--------------------------------- Captured Log ---------------------------------
+WARNING  aeroelast.solvers.bem.force_projection:force_projection.py:1528 BEM-&gt;shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=11 skipped_rings=0 (rings, in 0 of 11 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_load_integration_length" name="test_verify_uses_the_integration_lengths_of_project" file="tests/validation/bem/test_load_integration_length.py" line="139" time="0.077"><system-out>--------------------------------- Captured Log ---------------------------------
+WARNING  aeroelast.solvers.bem.force_projection:force_projection.py:1528 BEM-&gt;shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=11 skipped_rings=0 (rings, in 0 of 11 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_load_integration_length" name="test_official_blade_deformed_state_nodal_resultants_equal_ccblades_integrals[True]" file="tests/validation/bem/test_load_integration_length.py" line="171" time="14.189"><system-out>--------------------------------- Captured Log ---------------------------------
+WARNING  aeroelast.solvers.bem.force_projection:force_projection.py:1528 BEM-&gt;shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=50 skipped_rings=0 (rings, in 0 of 50 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_load_integration_length" name="test_official_blade_deformed_state_nodal_resultants_equal_ccblades_integrals[False]" file="tests/validation/bem/test_load_integration_length.py" line="171" time="14.486"><system-out>--------------------------------- Captured Log ---------------------------------
+WARNING  aeroelast.solvers.bem.force_projection:force_projection.py:1528 BEM-&gt;shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=50 skipped_rings=0 (rings, in 0 of 50 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_load_integration_length" name="test_strip_lengths_are_ccblades_trapezoid_weights_with_the_edge_coordinate_and_without_the_precone[-4.0-False]" file="tests/validation/bem/test_load_integration_length.py" line="204" time="0.012"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_load_integration_length" name="test_strip_lengths_are_ccblades_trapezoid_weights_with_the_edge_coordinate_and_without_the_precone[-4.0-True]" file="tests/validation/bem/test_load_integration_length.py" line="204" time="0.008"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_load_integration_length" name="test_strip_lengths_are_ccblades_trapezoid_weights_with_the_edge_coordinate_and_without_the_precone[0.0-False]" file="tests/validation/bem/test_load_integration_length.py" line="204" time="0.007"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_load_integration_length" name="test_strip_lengths_are_ccblades_trapezoid_weights_with_the_edge_coordinate_and_without_the_precone[0.0-True]" file="tests/validation/bem/test_load_integration_length.py" line="204" time="0.007"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_load_integration_length" name="test_projector_default_lengths_are_the_reference_blade_path_and_a_wrong_shape_is_refused" file="tests/validation/bem/test_load_integration_length.py" line="222" time="0.096"><system-out>--------------------------------- Captured Log ---------------------------------
+WARNING  aeroelast.solvers.bem.force_projection:force_projection.py:1528 BEM-&gt;shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=11 skipped_rings=0 (rings, in 0 of 11 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_load_integration_length" name="test_participant_hands_the_edge_coordinate_only_when_the_bem_was_handed_it" file="tests/validation/bem/test_load_integration_length.py" line="237" time="0.249"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase></testsuite></testsuites>

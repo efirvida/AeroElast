@@ -1,0 +1,32 @@
+{
+ "before": {
+  "error": 4,
+  "failed": 4,
+  "passed": 445,
+  "xfail": 1
+ },
+ "after": {
+  "error": 4,
+  "failed": 4,
+  "passed": 449,
+  "xfail": 1
+ },
+ "common": 454,
+ "same_outcome": 454,
+ "outcome_moved": [],
+ "text_differs": [
+  "tests.validation.bem.test_production_load_conservation::test_nodal_resultants_equal_bem_integrals_at_rated_production_load",
+  "tests.validation.bem.test_ring_grouping_production::test_grouping_labels_and_forces_are_invariant_under_a_coupling_node_permutation",
+  "tests.validation.bem.test_section_rotation_bending_leak::test_rigid_bending_rotation_reads_no_section_rotation[ex-axis0-0]",
+  "tests.validation.bem.test_section_rotation_bending_leak::test_rigid_bending_rotation_reads_no_section_rotation[ey-axis1-1]",
+  "tests.validation.bem.test_wall_flow_activation::test_wall_flow_leaves_the_applied_resultant_unchanged",
+  "tests.validation.bem.test_wall_flow_activation::test_without_the_property_map_every_strip_falls_back"
+ ],
+ "only_before": [],
+ "only_after": {
+  "tests.validation.bem.test_twist_estimator_box_skin::test_box_skin_with_every_strip_on_the_ring_is_named_ring": "passed",
+  "tests.validation.bem.test_twist_estimator_flat_cut::test_twist_disabled_after_construction_is_named_none": "passed",
+  "tests.validation.bem.test_twist_estimator_flat_cut::test_twist_enabled_after_construction_reads_the_ring_and_says_so[None]": "passed",
+  "tests.validation.bem.test_twist_estimator_flat_cut::test_twist_enabled_after_construction_reads_the_ring_and_says_so[ring]": "passed"
+ }
+}

@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="11" time="22.945" timestamp="2026-12-26T08:41:54.123087-03:00" hostname="sdumont6264"><testcase classname="tests.bem.test_ccblade_frame_independent" name="test_ccblade_inflow_is_the_inflow_of_the_deck_machine[0.0]" file="tests/bem/test_ccblade_frame_independent.py" line="37" time="0.730"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.bem.test_ccblade_frame_independent" name="test_ccblade_inflow_is_the_inflow_of_the_deck_machine[45.0]" file="tests/bem/test_ccblade_frame_independent.py" line="37" time="0.049"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.bem.test_ccblade_frame_independent" name="test_ccblade_inflow_is_the_inflow_of_the_deck_machine[90.0]" file="tests/bem/test_ccblade_frame_independent.py" line="37" time="0.098"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.bem.test_ccblade_frame_independent" name="test_ccblade_inflow_is_the_inflow_of_the_deck_machine[135.0]" file="tests/bem/test_ccblade_frame_independent.py" line="37" time="0.041"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.bem.test_ccblade_frame_independent" name="test_ccblade_inflow_is_the_inflow_of_the_deck_machine[180.0]" file="tests/bem/test_ccblade_frame_independent.py" line="37" time="0.026"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.bem.test_ccblade_frame_independent" name="test_ccblade_inflow_is_the_inflow_of_the_deck_machine[225.0]" file="tests/bem/test_ccblade_frame_independent.py" line="37" time="0.025"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.bem.test_ccblade_frame_independent" name="test_ccblade_inflow_is_the_inflow_of_the_deck_machine[270.0]" file="tests/bem/test_ccblade_frame_independent.py" line="37" time="0.025"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.bem.test_ccblade_frame_independent" name="test_ccblade_inflow_is_the_inflow_of_the_deck_machine[315.0]" file="tests/bem/test_ccblade_frame_independent.py" line="37" time="0.026"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.bem.test_ccblade_frame_independent" name="test_nose_up_upwind_rotor_sees_more_axial_inflow_on_the_blade_pointing_up" file="tests/bem/test_ccblade_frame_independent.py" line="47" time="0.079"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.bem.test_ccblade_frame_independent" name="test_np_sin_psi_part_is_positive_for_the_deck_machine" file="tests/bem/test_ccblade_frame_independent.py" line="54" time="2.333"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.bem.test_ccblade_frame_independent" name="test_projector_load_normal_is_the_direction_ccblade_np_acts_along" file="tests/bem/test_ccblade_frame_independent.py" line="64" time="0.108"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase></testsuite></testsuites>

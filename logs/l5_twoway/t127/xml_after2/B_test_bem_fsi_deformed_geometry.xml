@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="12" time="329.401" timestamp="2026-12-25T20:47:34.561960-03:00" hostname="sdumont6183"><testcase classname="tests.validation.rotor.test_bem_fsi_deformed_geometry" name="test_rigid_path_matches_the_standalone_bem" file="tests/validation/rotor/test_bem_fsi_deformed_geometry.py" line="310" time="277.289"><system-out>--------------------------------- Captured Log ---------------------------------
+WARNING  aeroelast.solvers.bem.fsi_participant:fsi_participant.py:1930 BEM twist estimator flat_cut: no skin element is cut at the centre of strips [0]; they read the ring estimator
+WARNING  aeroelast.solvers.bem.fsi_participant:fsi_participant.py:1930 BEM twist estimator flat_cut: no skin element is cut at the centre of strips [0]; they read the ring estimator
+WARNING  aeroelast.solvers.bem.force_projection:force_projection.py:1528 BEM-&gt;shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=50 skipped_rings=0 (rings, in 0 of 50 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+--------------------------------- Captured Out ---------------------------------
+
+rigid participant vs standalone BEM: thrust 2.525517 MN (rel 0.000e+00), power 16.383942 MW (rel 2.274e-16)
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.rotor.test_bem_fsi_deformed_geometry" name="test_deformed_radii_stay_on_the_reference_datum" file="tests/validation/rotor/test_bem_fsi_deformed_geometry.py" line="333" time="0.056"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+P6 datum: r_ref 3.9700 .. 120.9699 m | r_def 3.9700 .. 119.8194 m | r_def - r_ref -1.1506 .. -0.0000 m | max|shift| 1.1506 m (bound 2.0)
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.rotor.test_bem_fsi_deformed_geometry" name="test_elastic_twist_matches_the_nodal_section_rotation" file="tests/validation/rotor/test_bem_fsi_deformed_geometry.py" line="365" time="0.384"><failure message="AssertionError: the production elastic twist misses the centre ring's own S42 section rotation by 6.594e-02 deg: it is not the section's rotation&#10;assert 0.06593907763164619 &lt; 1e-06&#10; +  where 0.06593907763164619 = float(np.float64(0.06593907763164619))&#10; +    where np.float64(0.06593907763164619) = &lt;built-in method max of numpy.ndarray object at 0x1458d223f9f0&gt;()&#10; +      where &lt;built-in method max of numpy.ndarray object at 0x1458d223f9f0&gt; = array([0.00178238, 0.00336548, 0.00037746, 0.02475627, 0.00053308,\n       0.00268598, 0.06593908, 0.00551242, 0.00685503, 0.02550956,\n       0.00670953, 0.06200266, 0.01878961]).max">tests/validation/rotor/test_bem_fsi_deformed_geometry.py:464: in test_elastic_twist_matches_the_nodal_section_rotation
+    assert float(gap.max()) &lt; TWIST_AGREEMENT_DEG, (
+E   AssertionError: the production elastic twist misses the centre ring's own S42 section rotation by 6.594e-02 deg: it is not the section's rotation
+E   assert 0.06593907763164619 &lt; 1e-06
+E    +  where 0.06593907763164619 = float(np.float64(0.06593907763164619))
+E    +    where np.float64(0.06593907763164619) = &lt;built-in method max of numpy.ndarray object at 0x1458d223f9f0&gt;()
+E    +      where &lt;built-in method max of numpy.ndarray object at 0x1458d223f9f0&gt; = array([0.00178238, 0.00336548, 0.00037746, 0.02475627, 0.00053308,\n       0.00268598, 0.06593908, 0.00551242, 0.00685503, 0.02550956,\n       0.00670953, 0.06200266, 0.01878961]).max</failure><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+P7 twist, outer quarter of the span (degrees about +span):
+  strip  r_ref[m]  nodes  production   S42 skin  plain ring  S42 equal  nodal theta_z
+     37     92.32     33     -1.1653    -1.1671     -1.1730    -1.1216        -0.6254
+     38     94.70     33     -1.3977    -1.3943     -1.3362    -1.3020        -0.3781
+     39     97.09     31     -1.6309    -1.6312     -1.4879    -1.4356         0.8786
+     40     99.48     28     -1.9117    -1.9364     -2.0699    -1.9759         0.4170
+     41    101.87     28     -2.1344    -2.1349     -2.2511    -2.2024         1.4371
+     42    104.26     28     -2.4278    -2.4305     -2.5982    -2.4960         2.1085
+     43    106.64     26     -2.8691    -2.8032     -2.8274    -2.7736         3.8110
+     44    109.03     26     -2.9347    -2.9292     -2.9618    -2.8826         3.0361
+     45    111.42     21     -2.5879    -2.5947     -3.1769    -3.0860        -1.5885
+     46    113.81     19     -2.7867    -2.8122     -3.1531    -3.0385        -0.8980
+     47    116.19     18     -2.9068    -2.9001     -3.2319    -3.1534        -1.0054
+     48    118.58     18     -2.5585    -2.6205     -3.1572    -3.1248        -1.4380
+     49    120.97     14     -3.3972    -3.4159     -3.5047    -3.4183        -3.4669
+  production vs the S42 skin-weighted reference: max 6.594e-02 deg; vs the plain ring fit (pre-S42, reported): max 0.5987 deg; vs S42 with equal weights (pre-S46, reported): max 0.5662 deg; vs the nodal drilling rotation: max 6.6801 deg (reported)
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.rotor.test_bem_fsi_deformed_geometry" name="test_a_rigid_bending_field_reads_zero_twist_where_the_plain_fit_leaks" file="tests/validation/rotor/test_bem_fsi_deformed_geometry.py" line="472" time="0.041"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+rigid bending (theta = [0.02, -0.01, 0.0] rad), outer span: plain-fit leak max 0.0485 deg, production max 2.54e-14 deg
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.rotor.test_bem_fsi_deformed_geometry" name="test_twist_sense_does_not_follow_the_tangential_force_reference" file="tests/validation/rotor/test_bem_fsi_deformed_geometry.py" line="515" time="0.788"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+P8 twist sense, a rigid 2.0 deg nose-down section rotation:
+       frame  factor  dtwist [deg]   d thrust
+     default      -1        2.0000   -12.81%
+  production      -1        2.0000   -12.81%
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.rotor.test_bem_fsi_deformed_geometry" name="test_one_way_de_loading_reduces_thrust_and_power" file="tests/validation/rotor/test_bem_fsi_deformed_geometry.py" line="576" time="0.833"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+one-way de-loading (Zhou et al. Table 6 flexible vs rigid: -13.04% thrust, -8.38% power)
+  elastic twist alone (reference radii): thrust -7.71%, power -2.40%
+  full production path (deformed radii): thrust -8.97%, power -3.11% (reported)
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.rotor.test_bem_fsi_deformed_geometry" name="test_force_projection_geometry_stays_on_the_reference" file="tests/validation/rotor/test_bem_fsi_deformed_geometry.py" line="623" time="0.601"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.rotor.test_bem_fsi_deformed_geometry" name="test_frozen_projection_conserves_the_deformed_strip_load" file="tests/validation/rotor/test_bem_fsi_deformed_geometry.py" line="697" time="0.512"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+[T64 attribution of the old strip-rule expectation] pure length (ds vs dr) +0.1997%, end rule (mirrored half cells vs the trapezoid to the unloaded hub / tip nodes) +0.9448%, net +0.7433%
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.rotor.test_bem_fsi_deformed_geometry" name="test_reversed_tangential_direction_is_refused" file="tests/validation/rotor/test_bem_fsi_deformed_geometry.py" line="751" time="45.449"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.rotor.test_bem_fsi_deformed_geometry" name="test_toggles_false_return_the_reference_radius_and_twist" file="tests/validation/rotor/test_bem_fsi_deformed_geometry.py" line="772" time="0.043"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.rotor.test_bem_fsi_deformed_geometry" name="test_each_toggle_switches_only_its_own_feedback" file="tests/validation/rotor/test_bem_fsi_deformed_geometry.py" line="779" time="0.074"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.rotor.test_bem_fsi_deformed_geometry" name="test_toggles_default_true_leave_the_deformed_geometry_unchanged" file="tests/validation/rotor/test_bem_fsi_deformed_geometry.py" line="792" time="0.072"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase></testsuite></testsuites>

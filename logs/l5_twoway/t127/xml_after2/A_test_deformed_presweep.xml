@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="13" time="78.946" timestamp="2026-12-25T20:46:49.782562-03:00" hostname="sdumont6183"><testcase classname="tests.validation.bem.test_deformed_presweep" name="test_config_key_exists_and_defaults_on" file="tests/validation/bem/test_deformed_presweep.py" line="95" time="0.481"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_deformed_presweep" name="test_key_explicit_false_is_the_pre_default_path_bit_for_bit" file="tests/validation/bem/test_deformed_presweep.py" line="101" time="1.472"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_deformed_presweep" name="test_key_absent_feeds_the_presweep_through_the_participant_path" file="tests/validation/bem/test_deformed_presweep.py" line="136" time="0.863"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_deformed_presweep" name="test_constructor_reads_an_absent_key_as_on_and_explicit_false_as_off" file="tests/validation/bem/test_deformed_presweep.py" line="170" time="0.470"><system-out>--------------------------------- Captured Log ---------------------------------
+WARNING  aeroelast.solvers.bem.fsi_participant:fsi_participant.py:1930 BEM twist estimator flat_cut: no skin element is cut at the centre of strips [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]; they read the ring estimator
+WARNING  aeroelast.solvers.bem.fsi_participant:fsi_participant.py:1930 BEM twist estimator flat_cut: no skin element is cut at the centre of strips [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]; they read the ring estimator
+WARNING  aeroelast.solvers.bem.fsi_participant:fsi_participant.py:1930 BEM twist estimator flat_cut: no skin element is cut at the centre of strips [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]; they read the ring estimator
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_deformed_presweep" name="test_the_default_is_independent_of_the_other_feedback_keys" file="tests/validation/bem/test_deformed_presweep.py" line="179" time="0.388"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_deformed_presweep" name="test_default_on_leaves_a_rigid_step_and_an_all_zero_sweep_untouched" file="tests/validation/bem/test_deformed_presweep.py" line="196" time="0.630"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_deformed_presweep" name="test_key_on_feeds_reference_sweep_plus_te_displacement_and_nothing_else" file="tests/validation/bem/test_deformed_presweep.py" line="227" time="0.137"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_deformed_presweep" name="test_empty_strip_keeps_its_reference_sweep" file="tests/validation/bem/test_deformed_presweep.py" line="253" time="0.068"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_deformed_presweep" name="test_edge_direction_is_the_projectors_leading_edge_orthogonal_to_span_and_normal" file="tests/validation/bem/test_deformed_presweep.py" line="264" time="0.054"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_deformed_presweep" name="test_a_tangent_without_an_in_plane_part_is_rejected" file="tests/validation/bem/test_deformed_presweep.py" line="285" time="0.181"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_deformed_presweep" name="test_rigid_lag_rotation_through_the_new_path_equals_ccblade_given_the_rotated_axis" file="tests/validation/bem/test_deformed_presweep.py" line="348" time="2.036"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_deformed_presweep" name="test_te_displacement_raises_and_le_displacement_lowers_the_angle_of_attack_as_the_closed_form" file="tests/validation/bem/test_deformed_presweep.py" line="357" time="26.214"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_deformed_presweep" name="test_te_displacement_changes_the_loads_in_the_direction_the_angle_of_attack_does" file="tests/validation/bem/test_deformed_presweep.py" line="398" time="28.265"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase></testsuite></testsuites>

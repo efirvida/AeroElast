@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="16" time="3.512" timestamp="2026-12-25T20:35:48.833597-03:00" hostname="sdumont6263"><testcase classname="tests.validation.fsi_analytic.test_case3_closed_form" name="test_ode_boundary_conditions_and_tip_by_substitution" file="tests/validation/fsi_analytic/test_case3_closed_form.py" line="30" time="0.425"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.fsi_analytic.test_case3_closed_form" name="test_hyperbolic_form_for_the_aerodynamic_centre_behind_the_axis" file="tests/validation/fsi_analytic/test_case3_closed_form.py" line="42" time="0.178"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.fsi_analytic.test_case3_closed_form" name="test_code_matches_the_symbolic_solution_and_its_derivatives" file="tests/validation/fsi_analytic/test_case3_closed_form.py" line="54" time="0.005"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+theta(z) implementation vs the symbolic expression, evaluated in float64: 0.0000% (bound: 0.0000%)
+ODE residual of the implementation vs theta'' + lam2 (theta + alpha0) = 0, central differences h = l/4000: 0.0000% (bound: 0.0010%)
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.fsi_analytic.test_case3_closed_form" name="test_tip_amplification_and_divergence_pressure[0.2]" file="tests/validation/fsi_analytic/test_case3_closed_form.py" line="84" time="0.005"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.fsi_analytic.test_case3_closed_form" name="test_tip_amplification_and_divergence_pressure[0.4]" file="tests/validation/fsi_analytic/test_case3_closed_form.py" line="84" time="0.005"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.fsi_analytic.test_case3_closed_form" name="test_tip_amplification_and_divergence_pressure[0.6]" file="tests/validation/fsi_analytic/test_case3_closed_form.py" line="84" time="0.004"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.fsi_analytic.test_case3_closed_form" name="test_tip_amplification_and_divergence_pressure[0.8]" file="tests/validation/fsi_analytic/test_case3_closed_form.py" line="84" time="0.004"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.fsi_analytic.test_case3_closed_form" name="test_divergence_pressure_formula_and_blow_up" file="tests/validation/fsi_analytic/test_case3_closed_form.py" line="100" time="0.004"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.fsi_analytic.test_case3_closed_form" name="test_one_way_limit_is_the_small_q_limit_of_the_two_way_solution" file="tests/validation/fsi_analytic/test_case3_closed_form.py" line="112" time="0.004"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.fsi_analytic.test_case3_closed_form" name="test_aerodynamic_centre_behind_the_axis_reduces_the_load" file="tests/validation/fsi_analytic/test_case3_closed_form.py" line="127" time="0.005"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.fsi_analytic.test_case3_closed_form" name="test_two_way_sensitivity_matches_numerical_derivative" file="tests/validation/fsi_analytic/test_case3_closed_form.py" line="144" time="0.004"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.fsi_analytic.test_case3_closed_form" name="test_min_integral_is_the_exact_green_function_integral" file="tests/validation/fsi_analytic/test_case3_closed_form.py" line="155" time="0.163"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.fsi_analytic.test_case3_closed_form" name="test_strip_discretisation_of_the_law_is_second_order_and_small_at_twenty_strips[0.2]" file="tests/validation/fsi_analytic/test_case3_closed_form.py" line="163" time="0.005"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+q/q_D=0.2: strip-law error / tip twist, N = 10/20/40: 2.58e-04 / 6.45e-05 / 1.61e-05
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.fsi_analytic.test_case3_closed_form" name="test_strip_discretisation_of_the_law_is_second_order_and_small_at_twenty_strips[0.4]" file="tests/validation/fsi_analytic/test_case3_closed_form.py" line="163" time="0.005"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+q/q_D=0.4: strip-law error / tip twist, N = 10/20/40: 6.89e-04 / 1.73e-04 / 4.31e-05
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.fsi_analytic.test_case3_closed_form" name="test_strip_discretisation_of_the_law_is_second_order_and_small_at_twenty_strips[0.6]" file="tests/validation/fsi_analytic/test_case3_closed_form.py" line="163" time="0.005"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+q/q_D=0.6: strip-law error / tip twist, N = 10/20/40: 1.55e-03 / 3.88e-04 / 9.71e-05
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.fsi_analytic.test_case3_closed_form" name="test_strip_discretisation_of_the_law_is_second_order_and_small_at_twenty_strips[0.8]" file="tests/validation/fsi_analytic/test_case3_closed_form.py" line="163" time="0.004"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+q/q_D=0.8: strip-law error / tip twist, N = 10/20/40: 4.11e-03 / 1.03e-03 / 2.58e-04
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase></testsuite></testsuites>

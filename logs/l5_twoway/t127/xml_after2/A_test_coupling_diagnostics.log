@@ -1,0 +1,11 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.9, pytest-9.0.3, pluggy-1.6.0
+rootdir: /scratch/leahk/eduardo.donestevez/tmp/l5_t127/after2
+configfile: pyproject.toml
+plugins: anyio-4.13.0
+collected 17 items
+
+tests/validation/bem/test_coupling_diagnostics.py .................      [100%]
+
+- generated xml file: /scratch/leahk/eduardo.donestevez/fem-shell/logs/l5_twoway/t127/xml_after2/A_test_coupling_diagnostics.xml -
+======================== 17 passed in 260.90s (0:04:20) ========================

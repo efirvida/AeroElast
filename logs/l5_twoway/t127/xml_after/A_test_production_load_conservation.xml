@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="2" time="216.212" timestamp="2026-12-25T20:35:13.460228-03:00" hostname="sdumont6263"><testcase classname="tests.validation.bem.test_production_load_conservation" name="test_nodal_resultants_equal_bem_integrals_at_rated_production_load" file="tests/validation/bem/test_production_load_conservation.py" line="116" time="215.758"><system-out>--------------------------------- Captured Log ---------------------------------
+WARNING  aeroelast.solvers.bem.force_projection:force_projection.py:1528 BEM-&gt;shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=53 skipped_rings=0 (rings, in 0 of 53 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+--------------------------------- Captured Out ---------------------------------
+
+[production load conservation, N20 AR 1 coupling mesh, 33091 nodes, 3 blades]
+  F nodal = [ 99275.4 829657.5 102518.1] N
+  T/3 reference solver = 829654.0 N;  production-path solver = 829654.0 N
+  F_axial / (T/3) - 1 = +0.0004% (bound 0.5%, coned structure, no hand factor)
+  Q/3 reference solver = 6665443.2 N m;  production-path solver = 6665443.2 N m
+  Q_nodal / (Q/3) - 1 = -0.0090% (bound 0.5%)
+  |F . span|/|F| along the global coned span = 5.273e-02 (strip rule predicts 5.273e-02; span [ 0.     -0.0698  0.9976]);  max strip |F_k . t_k|/|F_k| = 8.10e-16
+  attribution (local cone): sum Np dr cos(precone + prebend slope of the centroid line) vs T/3: -0.0093%
+  attribution: sum Np dr (projector rule) vs nodal axial: -0.8053%;  vs T/3: +0.8122%;
+               sum Tp dr r vs nodal torque: -0.3323%;  vs Q/3: +0.3244%
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+--------------------------------------------------------------------------
+WARNING: There was an error initializing an OpenFabrics device.
+
+  Local host:   sdumont6263
+  Local device: mlx5_0
+--------------------------------------------------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_production_load_conservation" name="test_nodal_thrust_and_torque_equal_ccblades_integrals_within_1e3_rigid" file="tests/validation/bem/test_production_load_conservation.py" line="172" time="0.009"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+[T64 rigid] F_axial/T - 1 = +4.2119e-06;  Q_strip/Q - 1 = +4.7852e-06;  (printed) Qt_nodal/Q - 1 = -1.2160e-03, lever Qt/Q_strip - 1 = -1.2208e-03, Q_total_nodal/Q - 1 = -8.9663e-05
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase></testsuite></testsuites>

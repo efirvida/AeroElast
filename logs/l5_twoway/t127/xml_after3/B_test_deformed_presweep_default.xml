@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="16" time="3.589" timestamp="2026-12-26T08:43:02.789514-03:00" hostname="sdumont6264"><testcase classname="tests.test_deformed_presweep_default" name="test_case_edge_channel_matches_what_the_case_feeds[cases/l5_twoway_rated/fluid/fluid.yaml]" file="tests/test_deformed_presweep_default.py" line="31" time="2.086"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+--------------------------------------------------------------------------
+WARNING: There was an error initializing an OpenFabrics device.
+
+  Local host:   sdumont6264
+  Local device: mlx5_0
+--------------------------------------------------------------------------
+
+</system-err></testcase><testcase classname="tests.test_deformed_presweep_default" name="test_case_edge_channel_matches_what_the_case_feeds[cases/l5_twoway_rated/smoke/fluid.yaml]" file="tests/test_deformed_presweep_default.py" line="31" time="0.006"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.test_deformed_presweep_default" name="test_case_edge_channel_matches_what_the_case_feeds[tools/l5tw_t5_cases/fluid.yaml.in]" file="tests/test_deformed_presweep_default.py" line="31" time="0.018"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.test_deformed_presweep_default" name="test_case_edge_channel_matches_what_the_case_feeds[cases/l5_oneway_rated/fluid/fluid.yaml]" file="tests/test_deformed_presweep_default.py" line="31" time="0.005"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.test_deformed_presweep_default" name="test_case_edge_channel_matches_what_the_case_feeds[cases/l5_oneway_rated/smoke/fluid.yaml]" file="tests/test_deformed_presweep_default.py" line="31" time="0.005"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.test_deformed_presweep_default" name="test_generator_one_way_switch_pins_the_edge_channel_off" file="tests/test_deformed_presweep_default.py" line="43" time="0.006"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.test_deformed_presweep_default" name="test_generator_presweep_unset_writes_no_key_and_false_pins_it" file="tests/test_deformed_presweep_default.py" line="49" time="0.005"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.test_deformed_presweep_default" name="test_one_way_generators_pin_the_edge_channel_off[l5_t18_run.sbatch]" file="tests/test_deformed_presweep_default.py" line="85" time="0.047"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.test_deformed_presweep_default" name="test_one_way_generators_pin_the_edge_channel_off[l5_t19_run.sbatch]" file="tests/test_deformed_presweep_default.py" line="85" time="0.194"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.test_deformed_presweep_default" name="test_one_way_generators_pin_the_edge_channel_off[l5_t20_run.sbatch]" file="tests/test_deformed_presweep_default.py" line="85" time="0.048"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.test_deformed_presweep_default" name="test_one_way_generators_pin_the_edge_channel_off[l5_t26_run.sbatch]" file="tests/test_deformed_presweep_default.py" line="85" time="0.048"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.test_deformed_presweep_default" name="test_two_way_generators_leave_the_edge_channel_to_the_default[l5_t18_run.sbatch]" file="tests/test_deformed_presweep_default.py" line="97" time="0.012"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.test_deformed_presweep_default" name="test_two_way_generators_leave_the_edge_channel_to_the_default[l5_t19_run.sbatch]" file="tests/test_deformed_presweep_default.py" line="97" time="0.012"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.test_deformed_presweep_default" name="test_two_way_generators_leave_the_edge_channel_to_the_default[l5_t20_run.sbatch]" file="tests/test_deformed_presweep_default.py" line="97" time="0.012"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.test_deformed_presweep_default" name="test_two_way_generators_leave_the_edge_channel_to_the_default[l5_t26_run.sbatch]" file="tests/test_deformed_presweep_default.py" line="97" time="0.012"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.test_deformed_presweep_default" name="test_real_constructor_key_absent_is_true_and_false_differs_from_both" file="tests/test_deformed_presweep_default.py" line="103" time="0.989"><system-out>--------------------------------- Captured Log ---------------------------------
+WARNING  aeroelast.solvers.bem.fsi_participant:fsi_participant.py:1961 BEM twist estimator flat_cut: no skin element is cut at the centre of strips [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]; they read the ring estimator
+WARNING  aeroelast.solvers.bem.fsi_participant:fsi_participant.py:1961 BEM twist estimator flat_cut: no skin element is cut at the centre of strips [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]; they read the ring estimator
+WARNING  aeroelast.solvers.bem.fsi_participant:fsi_participant.py:1961 BEM twist estimator flat_cut: no skin element is cut at the centre of strips [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]; they read the ring estimator
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase></testsuite></testsuites>

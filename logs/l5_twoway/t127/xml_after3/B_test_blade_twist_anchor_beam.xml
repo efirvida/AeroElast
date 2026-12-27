@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="2" tests="2" time="4.063" timestamp="2026-12-26T08:43:06.745399-03:00" hostname="sdumont6264"><testcase classname="tests.validation.blade.test_blade_twist_anchor_beam" name="test_anchor_sections_cross_check_and_degenerate_tip" file="tests/validation/blade/test_blade_twist_anchor_beam.py" line="241" time="0.004"><skipped type="pytest.skip" message="OpenFAST deck not present under /scratch/leahk/eduardo.donestevez/tmp/l5_t127/after3/.sources/openfast/iea15mw/IEA-15-240-RWT">/scratch/leahk/eduardo.donestevez/tmp/l5_t127/after3/tests/validation/blade/test_blade_twist_anchor_beam.py:242: OpenFAST deck not present under /scratch/leahk/eduardo.donestevez/tmp/l5_t127/after3/.sources/openfast/iea15mw/IEA-15-240-RWT</skipped><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.blade.test_blade_twist_anchor_beam" name="test_anchor_beam_arbitrates_the_shell_section_rotation" file="tests/validation/blade/test_blade_twist_anchor_beam.py" line="308" time="0.003"><skipped type="pytest.skip" message="OpenFAST deck not present under /scratch/leahk/eduardo.donestevez/tmp/l5_t127/after3/.sources/openfast/iea15mw/IEA-15-240-RWT">/scratch/leahk/eduardo.donestevez/tmp/l5_t127/after3/tests/validation/blade/test_blade_twist_anchor_beam.py:309: OpenFAST deck not present under /scratch/leahk/eduardo.donestevez/tmp/l5_t127/after3/.sources/openfast/iea15mw/IEA-15-240-RWT</skipped><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase></testsuite></testsuites>

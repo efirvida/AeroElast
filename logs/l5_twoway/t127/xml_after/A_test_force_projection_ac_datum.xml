@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="3" time="140.209" timestamp="2026-12-25T20:35:07.476327-03:00" hostname="sdumont6263"><testcase classname="tests.validation.bem.test_force_projection_ac_datum" name="test_every_mesh_node_is_assigned" file="tests/validation/bem/test_force_projection_ac_datum.py" line="298" time="135.324"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+empty strips: []
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_force_projection_ac_datum" name="test_aerodynamic_centre_datum" file="tests/validation/bem/test_force_projection_ac_datum.py" line="329" time="0.821"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+  k   chord   thk_lo   thk_hi frac_from_LE expected
+  0   5.099   4.3641   4.3821        0.250     0.25
+  5   5.310   2.2321   3.3995        0.250     0.25
+ 10   5.740   0.7490   2.2090        0.250     0.25
+ 15   5.303   0.5299   1.7045        0.250     0.25
+ 20   4.634   0.3280   1.3236        0.250     0.25
+ 25   4.082   0.2895   1.0034        0.250     0.25
+ 30   3.604   0.1716   0.7576        0.250     0.25
+ 35   3.150   0.1577   0.5579        0.250     0.25
+ 40   2.687   0.0837   0.4731        0.250     0.25
+ 45   2.163   0.0684   0.3879        0.250     0.25
+worst datum error: 0.0000 c
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_force_projection_ac_datum" name="test_moment_conservation" file="tests/validation/bem/test_force_projection_ac_datum.py" line="376" time="0.527"><system-out>--------------------------------- Captured Log ---------------------------------
+WARNING  aeroelast.solvers.bem.force_projection:force_projection.py:1528 BEM-&gt;shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=50 skipped_rings=0 (rings, in 0 of 50 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+--------------------------------- Captured Out ---------------------------------
+
+|M_applied| = 6.411780e+07 N*m
+|M_expected| = 6.418406e+07 N*m
+|M_applied - M_expected| = 6.626776e+04 N*m (1.0325e-03 relative)
+sum_k |Mp*L| = 2.758898e+05 N*m; error = 0.24 x Mp
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase></testsuite></testsuites>

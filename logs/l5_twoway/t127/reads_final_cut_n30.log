@@ -1,0 +1,10 @@
+--------------------------------------------------------------------------
+WARNING: There was an error initializing an OpenFabrics device.
+
+  Local host:   sdumont18
+  Local device: mlx5_0
+--------------------------------------------------------------------------
+BEM twist estimator flat_cut: no skin element is cut at the centre of strips [0]; they read the ring estimator
+field /scratch/leahk/eduardo.donestevez/l5_twoway/t126/cut_n30-11800097/results/60: 83953 shell nodes, coupling nodes matched within 1.42e-14 m
+cut: effective flat_cut, cuts 52 of 53, fallback (0,), read at the outer strips [deg] [1.817621 1.732699 0.788629]
+wrote /scratch/leahk/eduardo.donestevez/tmp/l5_t127/reads_final with /scratch/leahk/eduardo.donestevez/tmp/l5_t127/after2/src/aeroelast/__init__.py

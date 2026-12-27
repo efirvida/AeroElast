@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="4" failures="0" skipped="0" tests="4" time="201.900" timestamp="2026-12-25T20:24:50.670802-03:00" hostname="sdumont6263"><testcase classname="tests.validation.bem.test_twist_estimator_box_skin_t53" name="test_box_skin_agrees_with_the_t53_skin_between_arc_at_the_station[0.6]" file="tests/validation/bem/test_twist_estimator_box_skin_t53.py" line="60" time="201.031"><error message="failed on setup with &quot;RuntimeError: coupling mesh is not a vertex subset of the run mesh: max distance 1.09e-03&quot;">tests/validation/bem/test_twist_estimator_box_skin_t53.py:48: in reads
+    _, _, tw_ring, _, Uc = T30.f1_field(su, MEANS)
+                           ^^^^^^^^^^^^^^^^^^^^^^^
+tools/l5tw_t30_delta_split.py:108: in f1_field
+    raise RuntimeError(f"coupling mesh is not a vertex subset of the run mesh: max distance {dist.max():.2e}")
+E   RuntimeError: coupling mesh is not a vertex subset of the run mesh: max distance 1.09e-03</error><system-out>--------------------------------- Captured Log ---------------------------------
+WARNING  aeroelast.solvers.bem.fsi_participant:fsi_participant.py:1820 BEM twist estimator box_skin: strips [0, 1, 2, 3, 37, 48, 49, 50, 51, 52] have no junction window within 1.0 m (or fewer than three box nodes) and read the ring (production) estimator
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+--------------------------------------------------------------------------
+WARNING: There is at least non-excluded one OpenFabrics device found,
+but there are no active ports detected (or Open MPI was unable to use
+them).  This is most certainly not what you wanted.  Check your
+cables, subnet manager configuration, etc.  The openib BTL will be
+ignored for this job.
+
+  Local host: sdumont6263
+--------------------------------------------------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_twist_estimator_box_skin_t53" name="test_box_skin_agrees_with_the_t53_skin_between_arc_at_the_station[0.95]" file="tests/validation/bem/test_twist_estimator_box_skin_t53.py" line="60" time="0.003"><error message="failed on setup with &quot;RuntimeError: coupling mesh is not a vertex subset of the run mesh: max distance 1.09e-03&quot;">tests/validation/bem/test_twist_estimator_box_skin_t53.py:48: in reads
+    _, _, tw_ring, _, Uc = T30.f1_field(su, MEANS)
+                           ^^^^^^^^^^^^^^^^^^^^^^^
+tools/l5tw_t30_delta_split.py:108: in f1_field
+    raise RuntimeError(f"coupling mesh is not a vertex subset of the run mesh: max distance {dist.max():.2e}")
+E   RuntimeError: coupling mesh is not a vertex subset of the run mesh: max distance 1.09e-03</error><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_twist_estimator_box_skin_t53" name="test_ring_read_of_the_same_participant_is_the_t53_skin_arc" file="tests/validation/bem/test_twist_estimator_box_skin_t53.py" line="69" time="0.003"><error message="failed on setup with &quot;RuntimeError: coupling mesh is not a vertex subset of the run mesh: max distance 1.09e-03&quot;">tests/validation/bem/test_twist_estimator_box_skin_t53.py:48: in reads
+    _, _, tw_ring, _, Uc = T30.f1_field(su, MEANS)
+                           ^^^^^^^^^^^^^^^^^^^^^^^
+tools/l5tw_t30_delta_split.py:108: in f1_field
+    raise RuntimeError(f"coupling mesh is not a vertex subset of the run mesh: max distance {dist.max():.2e}")
+E   RuntimeError: coupling mesh is not a vertex subset of the run mesh: max distance 1.09e-03</error><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_twist_estimator_box_skin_t53" name="test_fallback_strips_read_the_ring_and_the_others_differ_from_it" file="tests/validation/bem/test_twist_estimator_box_skin_t53.py" line="73" time="0.003"><error message="failed on setup with &quot;RuntimeError: coupling mesh is not a vertex subset of the run mesh: max distance 1.09e-03&quot;">tests/validation/bem/test_twist_estimator_box_skin_t53.py:48: in reads
+    _, _, tw_ring, _, Uc = T30.f1_field(su, MEANS)
+                           ^^^^^^^^^^^^^^^^^^^^^^^
+tools/l5tw_t30_delta_split.py:108: in f1_field
+    raise RuntimeError(f"coupling mesh is not a vertex subset of the run mesh: max distance {dist.max():.2e}")
+E   RuntimeError: coupling mesh is not a vertex subset of the run mesh: max distance 1.09e-03</error><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase></testsuite></testsuites>

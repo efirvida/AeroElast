@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="2" time="6.163" timestamp="2026-12-25T20:25:07.609976-03:00" hostname="sdumont6263"><testcase classname="tests.validation.rotor.test_bem_rebuild_keeps_prebend" name="test_rebuild_keeps_station_prebend_and_sweep" file="tests/validation/rotor/test_bem_rebuild_keeps_prebend.py" line="42" time="0.255"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.rotor.test_bem_rebuild_keeps_prebend" name="test_rebuild_at_reference_reproduces_construction_loads" file="tests/validation/rotor/test_bem_rebuild_keeps_prebend.py" line="50" time="0.830"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase></testsuite></testsuites>

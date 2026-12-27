@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="2" time="16.710" timestamp="2026-12-25T20:24:30.704952-03:00" hostname="sdumont6263"><testcase classname="tests.validation.bem.test_bem_load_frame" name="test_the_production_bem_emits_the_rotor_plane_pair" file="tests/validation/bem/test_bem_load_frame.py" line="110" time="0.498"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_bem_load_frame" name="test_zhou_fig11_is_a_section_frame_pair" file="tests/validation/bem/test_bem_load_frame.py" line="124" time="0.688"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase></testsuite></testsuites>

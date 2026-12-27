@@ -1,0 +1,65 @@
+slurmstepd: error: Unable to create TMPDIR [/tmp/gpliS7p0/gaE5egFs]: No such file or directory
+slurmstepd: error: Setting TMPDIR to /tmp
+job 11800479 T127 SIDE=head start 2026-12-25T20:23:30-03:00 node sdumont6263 tree /scratch/leahk/eduardo.donestevez/tmp/l5_t127/head src digest b30e3d1d8e6bab0e
+--------------------------------------------------------------------------
+WARNING: There was an error initializing an OpenFabrics device.
+
+  Local host:   sdumont6263
+  Local device: mlx5_0
+--------------------------------------------------------------------------
+aeroelast /scratch/leahk/eduardo.donestevez/tmp/l5_t127/job-11800479/pp/aeroelast/__init__.py
+_aeroelast /scratch/leahk/eduardo.donestevez/venv/lib/python3.12/site-packages/_aeroelast/__init__.py
+A_test_bem_polars rc 0 2026-12-25T20:24:34-03:00: ============================== 21 passed in 3.06s ==============================
+A_test_bem_participant_rotor_frame rc 0 2026-12-25T20:24:37-03:00: ============================== 53 passed in 6.66s ==============================
+A_test_force_projection_strip_edge_ring rc 0 2026-12-25T20:24:38-03:00: ============================== 7 passed in 2.39s ===============================
+A_test_force_projection rc 0 2026-12-25T20:24:38-03:00: ============================== 15 passed in 7.04s ==============================
+A_test_twist_feedback_scale rc 0 2026-12-25T20:24:44-03:00: ============================= 16 passed in 12.90s ==============================
+A_test_load_frame_local_tangent rc 0 2026-12-25T20:24:44-03:00: ============================== 8 passed in 4.48s ===============================
+A_test_bem_prebend_polar_interp rc 0 2026-12-25T20:24:44-03:00: ============================== 8 passed in 13.45s ==============================
+A_test_bem_tip_radius rc 0 2026-12-25T20:24:44-03:00: ============================== 4 passed in 13.47s ==============================
+A_test_bem_engine rc 0 2026-12-25T20:24:45-03:00: ============================= 14 passed in 13.74s ==============================
+A_test_structural_velocity rc 0 2026-12-25T20:24:45-03:00: ============================= 23 passed in 13.90s ==============================
+A_test_bem_failed_strips rc 0 2026-12-25T20:24:45-03:00: ======================= 14 passed, 7 warnings in 14.12s ========================
+A_test_ccblade_frame_independent rc 0 2026-12-25T20:24:46-03:00: ============================= 11 passed in 15.57s ==============================
+A_test_bem_load_frame rc 0 2026-12-25T20:24:48-03:00: ============================== 2 passed in 16.71s ==============================
+A_test_ring_grouping_fine_mesh rc 0 2026-12-25T20:24:48-03:00: ============================== 5 passed in 2.13s ===============================
+A_test_deformed_load_direction rc 0 2026-12-25T20:24:49-03:00: ============================= 12 passed in 18.14s ==============================
+A_test_projector_weights_first_principles rc 0 2026-12-25T20:24:49-03:00: ============================== 8 passed in 3.16s ===============================
+A_test_twist_estimator_box_skin rc 0 2026-12-25T20:24:53-03:00: ============================== 10 passed in 2.54s ==============================
+A_test_tip_cap_ring_topology rc 0 2026-12-25T20:24:53-03:00: ============================== 14 passed in 3.37s ==============================
+A_test_deformed_precurve rc 0 2026-12-25T20:24:54-03:00: ============================== 6 passed in 23.05s ==============================
+A_test_twist_estimator_flat_cut rc 0 2026-12-25T20:24:57-03:00: ============================== 20 passed in 2.59s ==============================
+B_test_bem_nan_inputs rc 0 2026-12-25T20:25:02-03:00: ============================== 2 passed in 3.64s ===============================
+B_test_bem_partner_frame rc 0 2026-12-25T20:25:06-03:00: ============================== 10 passed in 2.01s ==============================
+B_test_bem_rebuild_keeps_prebend rc 0 2026-12-25T20:25:14-03:00: ============================== 2 passed in 6.16s ===============================
+A_test_load_integration_length rc 0 2026-12-25T20:25:18-03:00: ============================= 14 passed in 32.27s ==============================
+B_test_bem_theta_from_structure rc 0 2026-12-25T20:25:18-03:00: ============================== 18 passed in 2.14s ==============================
+B_test_ring_skin_weights rc 0 2026-12-25T20:25:22-03:00: ============================== 8 passed in 2.16s ===============================
+A_test_bem_openfast_parity rc 0 2026-12-25T20:25:22-03:00: ======================== 25 passed, 1 xfailed in 50.63s ========================
+B_test_ring_rotation_tilt rc 0 2026-12-25T20:25:22-03:00: ============================== 26 passed in 2.72s ==============================
+B_test_fsi_output_switch rc 1 2026-12-25T20:25:26-03:00: ========================= 4 failed, 10 passed in 2.51s =========================
+A_test_ccblade_frame_handoff rc 0 2026-12-25T20:25:27-03:00: ============================= 15 passed in 56.45s ==============================
+B_test_case3_synthetic_law rc 0 2026-12-25T20:25:31-03:00: ============================== 3 passed in 2.68s ===============================
+B_test_case3_load_conservation rc 0 2026-12-25T20:25:32-03:00: ============================== 9 passed in 7.90s ===============================
+B_test_deformed_presweep_default rc 0 2026-12-25T20:25:36-03:00: ============================== 16 passed in 3.36s ==============================
+B_test_blade_twist_anchor_beam rc 0 2026-12-25T20:25:37-03:00: ============================== 2 skipped in 3.87s ==============================
+B_test_case3_closed_form rc 0 2026-12-25T20:25:39-03:00: ============================= 16 passed in 15.59s ==============================
+A_test_deformed_presweep rc 0 2026-12-25T20:25:40-03:00: ======================== 13 passed in 69.10s (0:01:09) =========================
+A_test_deformed_moment_axis rc 0 2026-12-25T20:25:59-03:00: ======================== 16 passed in 87.95s (0:01:27) =========================
+A_test_section_force_output rc 0 2026-12-25T20:26:12-03:00: ========================= 6 passed in 85.60s (0:01:25) =========================
+A_test_gmsh_coupling_mesh rc 0 2026-12-25T20:26:59-03:00: ======================== 6 passed in 139.07s (0:02:19) =========================
+A_test_force_projection_ac_datum rc 0 2026-12-25T20:26:59-03:00: ======================== 3 passed in 148.57s (0:02:28) =========================
+A_test_force_projection_load_frame rc 1 2026-12-25T20:27:38-03:00: =================== 3 failed, 3 passed in 186.91s (0:03:06) ====================
+A_test_torque_sense_vs_openfast rc 0 2026-12-25T20:28:01-03:00: ======================== 3 passed in 190.59s (0:03:10) =========================
+A_test_prebend_guard rc 0 2026-12-25T20:28:06-03:00: ======================== 18 passed in 200.95s (0:03:20) ========================
+A_test_section_rotation_bending_leak rc 0 2026-12-25T20:28:09-03:00: ======================== 2 passed in 200.87s (0:03:20) =========================
+A_test_twist_estimator_box_skin_t53 rc 1 2026-12-25T20:28:13-03:00: ======================== 4 errors in 201.90s (0:03:21) =========================
+A_test_coupling_diagnostics rc 0 2026-12-25T20:28:17-03:00: ======================== 17 passed in 226.11s (0:03:46) ========================
+B_test_case3_static_flow rc 0 2026-12-25T20:28:18-03:00: ======================== 10 passed in 170.87s (0:02:50) ========================
+A_test_production_load_conservation rc 0 2026-12-25T20:28:18-03:00: ======================== 2 passed in 212.61s (0:03:32) =========================
+A_test_force_projection_tangential_sense rc 0 2026-12-25T20:28:56-03:00: ======================== 3 passed in 256.69s (0:04:16) =========================
+B_test_blade_deloading_vs_reference rc 0 2026-12-25T20:29:36-03:00: ======================== 6 passed in 238.43s (0:03:58) =========================
+B_test_bem_fsi_deformed_geometry rc 1 2026-12-25T20:30:00-03:00: =================== 1 failed, 11 passed in 305.10s (0:05:05) ===================
+A_test_wall_flow_activation rc 1 2026-12-25T20:31:45-03:00: =================== 1 failed, 6 passed in 410.43s (0:06:50) ====================
+A_test_ring_grouping_production rc 0 2026-12-25T20:34:46-03:00: ======================== 12 passed in 599.76s (0:09:59) ========================
+end 2026-12-25T20:34:46-03:00: 53 of 53 files have a junit file

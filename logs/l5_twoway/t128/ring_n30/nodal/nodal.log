@@ -1,0 +1,29 @@
+--------------------------------------------------------------------------
+WARNING: There was an error initializing an OpenFabrics device.
+
+  Local host:   sdumont18
+  Local device: mlx5_0
+--------------------------------------------------------------------------
+[   2.2 s] IMPORT PROOF aeroelast /scratch/leahk/eduardo.donestevez/tmp/l5_t126/snap/src/aeroelast/__init__.py | _aeroelast /scratch/leahk/eduardo.donestevez/tmp/l5_t126/snap/src/_aeroelast/__init__.py | force_projection /scratch/leahk/eduardo.donestevez/tmp/l5_t126/snap/src/aeroelast/solvers/bem/force_projection.py
+WARNING:aeroelast.solvers.bem.force_projection:BEM->shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=53 skipped_rings=0 (rings, in 0 of 53 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+[ 434.9 s] rigid (24 azimuths, single blade): T -3.331e-16, T_dir -3.331e-16, Q_strip +4.441e-16, Qt_nodal -1.289e-03, Q_total_nodal -3.043e-05, Mn_over_Mc -4.316e-05, Mn_over_M -9.300e-03
+[ 434.9 s] rigid twin: nodal rotor T 2488972.416953 Q 19995817.062687; CCBlade (stored twin equal) T 2488961.920793 Q 19996329.613737; gate R {'thrust_rel': 0.0, 'torque_rel': 0.0, 'pass': True}; gate N {'thrust_rel': 4.217083295676716e-06, 'torque_rel': -2.5632256492880146e-05, 'pass': True}; omega gate 0.0e+00
+[ 435.7 s] ring_n30-11800096 t=54.0: Qt/Q_ccb - 1 +3.009e-03 = T1 -1.227e-03 + T2 +4.284e-04 + T3 +3.808e-03 (outside +0.0e+00); T3a (span shortening x cos precone) +3.808e-03; Qr/Q -9.245e-03; gate strip torque 1.5e-07
+[ 436.5 s] ring_n30-11800096 t=56.0: Qt/Q_ccb - 1 +2.859e-03 = T1 -1.286e-03 + T2 +4.307e-04 + T3 +3.715e-03 (outside +0.0e+00); T3a (span shortening x cos precone) +3.715e-03; Qr/Q -9.138e-03; gate strip torque 3.0e-07
+[ 437.3 s] ring_n30-11800096 t=58.0: Qt/Q_ccb - 1 +2.950e-03 = T1 -1.300e-03 + T2 +4.354e-04 + T3 +3.816e-03 (outside +0.0e+00); T3a (span shortening x cos precone) +3.816e-03; Qr/Q -9.274e-03; gate strip torque 1.3e-06
+[ 438.1 s] ring_n30-11800096 t=60.0: Qt/Q_ccb - 1 +3.102e-03 = T1 -1.243e-03 + T2 +4.337e-04 + T3 +3.911e-03 (outside +0.0e+00); T3a (span shortening x cos precone) +3.911e-03; Qr/Q -9.382e-03; gate strip torque 5.2e-08
+[ 438.5 s] wrote logs/l5_twoway/t128/ring_n30/nodal/measure.json
+--------------------------------------------------------------------------
+WARNING: There was an error initializing an OpenFabrics device.
+
+  Local host:   sdumont18
+  Local device: mlx5_0
+--------------------------------------------------------------------------
+[   1.9 s] IMPORT PROOF aeroelast /scratch/leahk/eduardo.donestevez/tmp/l5_t126/snap/src/aeroelast/__init__.py | _aeroelast /scratch/leahk/eduardo.donestevez/tmp/l5_t126/snap/src/_aeroelast/__init__.py | force_projection /scratch/leahk/eduardo.donestevez/tmp/l5_t126/snap/src/aeroelast/solvers/bem/force_projection.py
+[   2.7 s] t=54.0: nodal torque 6.544213e+06 csv 6.544213e+06; thrust 734693.905833 csv 734693.900000
+[   3.4 s] t=56.0: nodal torque 6.275903e+06 csv 6.275903e+06; thrust 739882.903899 csv 739882.900000
+[   4.1 s] t=58.0: nodal torque 6.238518e+06 csv 6.238518e+06; thrust 746280.362612 csv 746280.400000
+[   4.8 s] t=60.0: nodal torque 6.514375e+06 csv 6.514375e+06; thrust 741880.994076 csv 741881.000000
+[   4.8 s] gate G1': {'max_torque_rel': 5.2544071982296714e-08, 'max_thrust_rel': 5.0099565385153255e-08, 'pass': True}
+[   4.8 s] wrote logs/l5_twoway/t128/ring_n30/nodal/flex.json
+[   0.3 s] wrote logs/l5_twoway/t128/ring_n30/nodal/table.json and table.md

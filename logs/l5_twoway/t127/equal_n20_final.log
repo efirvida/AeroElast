@@ -1,0 +1,40 @@
+{
+ "new": "/scratch/leahk/eduardo.donestevez/fem-shell/src/aeroelast/__init__.py",
+ "old": "/scratch/leahk/eduardo.donestevez/tmp/l5_t127/head/src/aeroelast/__init__.py",
+ "effective_new": {
+  "absent": "flat_cut",
+  "cut": "flat_cut",
+  "ring": "ring"
+ },
+ "cut_strips": 52,
+ "fallback": [
+  0
+ ],
+ "M3 absent(new) == explicit flat_cut(new)": {
+  "pass": true,
+  "arrays": 112,
+  "keys_differ": [],
+  "not_equal": []
+ },
+ "explicit flat_cut(new) == explicit flat_cut(old)": {
+  "pass": true,
+  "arrays": 112,
+  "keys_differ": [],
+  "not_equal": []
+ },
+ "M4 ring(new) == ring(old)": {
+  "pass": true,
+  "arrays": 8,
+  "keys_differ": [],
+  "not_equal": []
+ },
+ "M4 ring(new) == absent(old)": {
+  "pass": true,
+  "arrays": 8,
+  "keys_differ": [],
+  "not_equal": []
+ },
+ "control max |absent(new) - absent(old)| read [deg]": 0.29768420171784077,
+ "pass": true
+}
+rc 0

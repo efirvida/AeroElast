@@ -1,0 +1,64 @@
+{
+ "N20": {
+  "nodes": [
+   33091,
+   33091
+  ],
+  "elements": [
+   33138,
+   33138
+  ],
+  "r_m_max_abs": 0.0,
+  "twist_ref_deg_max_abs": 0.0,
+  "twist_mesh_to_bem_equal": true,
+  "ccblade_rel": {
+   "thrust_N": 0.0,
+   "torque_Nm": -2.220446049250313e-16,
+   "power_W": -1.1102230246251565e-16
+  },
+  "nodal_rel": {
+   "thrust": 0.0,
+   "torque": -2.3294331696899206e-07,
+   "power": -2.3294331696899206e-07
+  },
+  "nodal_rel_as_pp_of_D": {
+   "thrust": 0.0,
+   "torque": -2.3294331696899206e-05,
+   "power": -2.3294331696899206e-05
+  },
+  "new": "/scratch/leahk/eduardo.donestevez/fem-shell/logs/l5_twoway/t128/rigid_n20.json",
+  "old": "/scratch/leahk/eduardo.donestevez/fem-shell/logs/l5_twoway/t23/rigid_cone_N20_t23.json",
+  "old_nodal": "/scratch/leahk/eduardo.donestevez/fem-shell/logs/l5_twoway/t65/measure.json"
+ },
+ "N30": {
+  "nodes": [
+   70681,
+   70681
+  ],
+  "elements": [
+   70756,
+   70756
+  ],
+  "r_m_max_abs": 0.0,
+  "twist_ref_deg_max_abs": 0.0,
+  "twist_mesh_to_bem_equal": true,
+  "ccblade_rel": {
+   "thrust_N": 0.0,
+   "torque_Nm": 0.0,
+   "power_W": 0.0
+  },
+  "nodal_rel": {
+   "thrust": 0.0,
+   "torque": -3.682185462094978e-07,
+   "power": -3.682185462094978e-07
+  },
+  "nodal_rel_as_pp_of_D": {
+   "thrust": 0.0,
+   "torque": -3.682185462094978e-05,
+   "power": -3.682185462094978e-05
+  },
+  "new": "/scratch/leahk/eduardo.donestevez/fem-shell/logs/l5_twoway/t128/rigid_n30.json",
+  "old": "/scratch/leahk/eduardo.donestevez/fem-shell/logs/l5_twoway/t69/rigid_cone_N30_t69.json",
+  "old_nodal": "/scratch/leahk/eduardo.donestevez/fem-shell/logs/l5_twoway/t69/nodal/measure.json"
+ }
+}

@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="12" time="608.274" timestamp="2026-12-26T08:42:17.524617-03:00" hostname="sdumont6264"><testcase classname="tests.validation.bem.test_ring_grouping_production" name="test_a_ring_with_a_steep_in_ring_edge_stays_one_ring" file="tests/validation/bem/test_ring_grouping_production.py" line="172" time="0.406"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_ring_grouping_production" name="test_the_partition_does_not_depend_on_the_edge_slope_constant[0.1]" file="tests/validation/bem/test_ring_grouping_production.py" line="191" time="0.040"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_ring_grouping_production" name="test_the_partition_does_not_depend_on_the_edge_slope_constant[0.3]" file="tests/validation/bem/test_ring_grouping_production.py" line="191" time="0.041"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_ring_grouping_production" name="test_the_partition_does_not_depend_on_the_edge_slope_constant[0.6]" file="tests/validation/bem/test_ring_grouping_production.py" line="191" time="0.224"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_ring_grouping_production" name="test_the_partition_does_not_depend_on_the_edge_slope_constant[0.9]" file="tests/validation/bem/test_ring_grouping_production.py" line="191" time="0.015"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_ring_grouping_production" name="test_the_synthetic_grouping_is_invariant_under_a_node_permutation" file="tests/validation/bem/test_ring_grouping_production.py" line="200" time="0.279"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_ring_grouping_production" name="test_an_interior_hole_in_the_skin_does_not_split_the_rings" file="tests/validation/bem/test_ring_grouping_production.py" line="214" time="0.015"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_ring_grouping_production" name="test_a_plate_with_one_boundary_loop_keeps_its_span_rows" file="tests/validation/bem/test_ring_grouping_production.py" line="251" time="0.015"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_ring_grouping_production" name="test_every_group_of_the_production_coupling_mesh_is_a_closed_ring" file="tests/validation/bem/test_ring_grouping_production.py" line="290" time="216.603"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+[S41] production coupling mesh 33091 nodes / 33138 elements: 663 groups, 0 with &lt; 3 nodes, 0 open or disconnected, 1 unrealisable ['projection_crossing']
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_ring_grouping_production" name="test_the_production_grouping_does_not_depend_on_the_edge_slope_constant" file="tests/validation/bem/test_ring_grouping_production.py" line="317" time="1.693"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_ring_grouping_production" name="test_wall_flow_projector_skips_no_ring_on_the_production_coupling_mesh" file="tests/validation/bem/test_ring_grouping_production.py" line="331" time="79.059"><system-out>--------------------------------- Captured Log ---------------------------------
+WARNING  aeroelast.solvers.bem.force_projection:force_projection.py:1528 BEM-&gt;shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=0 skipped_rings=1 (rings, in 1 of 53 strips): strip 39 z=92.436 projection_crossing; the loads are applied as before, but these strips did not take the full wall-flow path
+--------------------------------- Captured Out ---------------------------------
+[S41] projector: 663 rings of &gt;= 3 nodes in 53 strips, 1 unrealisable: ['projection_crossing']
+[S41] skipped_rings=1, distribute_fallbacks=0: [(39, 92.436, 'projection_crossing')]
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_ring_grouping_production" name="test_grouping_labels_and_forces_are_invariant_under_a_coupling_node_permutation" file="tests/validation/bem/test_ring_grouping_production.py" line="366" time="306.420"><system-out>--------------------------------- Captured Log ---------------------------------
+WARNING  aeroelast.solvers.bem.force_projection:force_projection.py:1528 BEM-&gt;shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=0 skipped_rings=1 (rings, in 1 of 53 strips): strip 39 z=92.436 projection_crossing; the loads are applied as before, but these strips did not take the full wall-flow path
+WARNING  aeroelast.solvers.bem.force_projection:force_projection.py:1528 BEM-&gt;shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=0 skipped_rings=1 (rings, in 1 of 53 strips): strip 39 z=92.436 projection_crossing; the loads are applied as before, but these strips did not take the full wall-flow path
+--------------------------------- Captured Out ---------------------------------
+[S41] nodal forces, permuted vs original order: max |df| / max |f| = 2.86e-13
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase></testsuite></testsuites>

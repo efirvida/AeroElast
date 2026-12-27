@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="18" time="2.141" timestamp="2026-12-25T20:25:15.550354-03:00" hostname="sdumont6263"><testcase classname="tests.validation.rotor.test_bem_theta_from_structure" name="test_frame_rotation_uses_exactly_the_published_theta[0.0]" file="tests/validation/rotor/test_bem_theta_from_structure.py" line="70" time="0.007"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.rotor.test_bem_theta_from_structure" name="test_frame_rotation_uses_exactly_the_published_theta[0.3]" file="tests/validation/rotor/test_bem_theta_from_structure.py" line="70" time="0.005"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.rotor.test_bem_theta_from_structure" name="test_frame_rotation_uses_exactly_the_published_theta[1.5707963267948966]" file="tests/validation/rotor/test_bem_theta_from_structure.py" line="70" time="0.005"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.rotor.test_bem_theta_from_structure" name="test_frame_rotation_uses_exactly_the_published_theta[2.5]" file="tests/validation/rotor/test_bem_theta_from_structure.py" line="70" time="0.005"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.rotor.test_bem_theta_from_structure" name="test_frame_rotation_uses_exactly_the_published_theta[3.141592653589793]" file="tests/validation/rotor/test_bem_theta_from_structure.py" line="70" time="0.005"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.rotor.test_bem_theta_from_structure" name="test_restart_with_nonzero_initial_theta_is_followed_from_the_first_read" file="tests/validation/rotor/test_bem_theta_from_structure.py" line="82" time="0.005"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.rotor.test_bem_theta_from_structure" name="test_ccblade_azimuth_is_offset_plus_theta_in_degrees[0.0-0.0-0.0]" file="tests/validation/rotor/test_bem_theta_from_structure.py" line="93" time="0.004"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.rotor.test_bem_theta_from_structure" name="test_ccblade_azimuth_is_offset_plus_theta_in_degrees[0.0-1.5707963267948966-90.0]" file="tests/validation/rotor/test_bem_theta_from_structure.py" line="93" time="0.004"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.rotor.test_bem_theta_from_structure" name="test_ccblade_azimuth_is_offset_plus_theta_in_degrees[30.0-1.5707963267948966-120.0]" file="tests/validation/rotor/test_bem_theta_from_structure.py" line="93" time="0.004"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.rotor.test_bem_theta_from_structure" name="test_ccblade_azimuth_is_offset_plus_theta_in_degrees[350.0-0.3490658503988659-10.0]" file="tests/validation/rotor/test_bem_theta_from_structure.py" line="93" time="0.004"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.rotor.test_bem_theta_from_structure" name="test_ccblade_azimuth_is_offset_plus_theta_in_degrees[0.0-6.544984694978735-15.0]" file="tests/validation/rotor/test_bem_theta_from_structure.py" line="93" time="0.004"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.rotor.test_bem_theta_from_structure" name="test_ccblade_azimuth_is_offset_plus_theta_in_degrees[0.0--0.5235987755982988-330.0]" file="tests/validation/rotor/test_bem_theta_from_structure.py" line="93" time="0.004"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.rotor.test_bem_theta_from_structure" name="test_azimuth_increases_with_positive_rotation" file="tests/validation/rotor/test_bem_theta_from_structure.py" line="110" time="0.004"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.rotor.test_bem_theta_from_structure" name="test_varying_omega_does_not_move_the_angle" file="tests/validation/rotor/test_bem_theta_from_structure.py" line="120" time="0.004"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.rotor.test_bem_theta_from_structure" name="test_theta_and_omega_are_read_from_the_omega_mesh" file="tests/validation/rotor/test_bem_theta_from_structure.py" line="133" time="0.003"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.rotor.test_bem_theta_from_structure" name="test_missing_theta_data_fails_at_setup_with_a_clear_message" file="tests/validation/rotor/test_bem_theta_from_structure.py" line="143" time="0.004"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.rotor.test_bem_theta_from_structure" name="test_theta_data_present_passes_setup_check" file="tests/validation/rotor/test_bem_theta_from_structure.py" line="160" time="0.004"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.rotor.test_bem_theta_from_structure" name="test_nonzero_static_omega_without_omega_mesh_is_rejected" file="tests/validation/rotor/test_bem_theta_from_structure.py" line="171" time="0.004"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase></testsuite></testsuites>

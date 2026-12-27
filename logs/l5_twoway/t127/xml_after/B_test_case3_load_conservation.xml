@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="9" time="8.074" timestamp="2026-12-25T20:35:52.241376-03:00" hostname="sdumont6263"><testcase classname="tests.validation.fsi_analytic.test_case3_load_conservation" name="test_strip_and_total_force_and_moment_equal_the_analytic_load[no_twist-ac_ahead-min_norm]" file="tests/validation/fsi_analytic/test_case3_load_conservation.py" line="57" time="0.671"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+per-strip force (e=+0.25, wall_flow=False, eps_tip=0.0) vs strip lift q c a (alpha0 + theta_k) covered_k along +y, no x or z force: 0.0000% (bound: 0.0000%)
+per-strip moment (e=+0.25, wall_flow=False, eps_tip=0.0) vs moment of the strip lift about (0, 0, z_station): (0, 0, e F_k): 0.0000% (bound: 0.0000%)
+total lift vs sum of strip lifts: 0.0000% (bound: 0.0000%)
+total torque about the elastic axis vs e times the total lift: 0.0000% (bound: 0.0000%)
+root bending moment about x vs -sum z_station F_k: 0.0000% (bound: 0.0000%)
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.fsi_analytic.test_case3_load_conservation" name="test_strip_and_total_force_and_moment_equal_the_analytic_load[no_twist-ac_ahead-wall_flow]" file="tests/validation/fsi_analytic/test_case3_load_conservation.py" line="57" time="0.644"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+per-strip force (e=+0.25, wall_flow=True, eps_tip=0.0) vs strip lift q c a (alpha0 + theta_k) covered_k along +y, no x or z force: 0.0000% (bound: 0.0000%)
+per-strip moment (e=+0.25, wall_flow=True, eps_tip=0.0) vs moment of the strip lift about (0, 0, z_station): (0, 0, e F_k): 0.0000% (bound: 0.0000%)
+total lift vs sum of strip lifts: 0.0000% (bound: 0.0000%)
+total torque about the elastic axis vs e times the total lift: 0.0000% (bound: 0.0000%)
+root bending moment about x vs -sum z_station F_k: 0.0000% (bound: 0.0000%)
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.fsi_analytic.test_case3_load_conservation" name="test_strip_and_total_force_and_moment_equal_the_analytic_load[no_twist-ac_behind-min_norm]" file="tests/validation/fsi_analytic/test_case3_load_conservation.py" line="57" time="0.603"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+per-strip force (e=-0.25, wall_flow=False, eps_tip=0.0) vs strip lift q c a (alpha0 + theta_k) covered_k along +y, no x or z force: 0.0000% (bound: 0.0000%)
+per-strip moment (e=-0.25, wall_flow=False, eps_tip=0.0) vs moment of the strip lift about (0, 0, z_station): (0, 0, e F_k): 0.0000% (bound: 0.0000%)
+total lift vs sum of strip lifts: 0.0000% (bound: 0.0000%)
+total torque about the elastic axis vs e times the total lift: 0.0000% (bound: 0.0000%)
+root bending moment about x vs -sum z_station F_k: 0.0000% (bound: 0.0000%)
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.fsi_analytic.test_case3_load_conservation" name="test_strip_and_total_force_and_moment_equal_the_analytic_load[no_twist-ac_behind-wall_flow]" file="tests/validation/fsi_analytic/test_case3_load_conservation.py" line="57" time="0.752"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+per-strip force (e=-0.25, wall_flow=True, eps_tip=0.0) vs strip lift q c a (alpha0 + theta_k) covered_k along +y, no x or z force: 0.0000% (bound: 0.0000%)
+per-strip moment (e=-0.25, wall_flow=True, eps_tip=0.0) vs moment of the strip lift about (0, 0, z_station): (0, 0, e F_k): 0.0000% (bound: 0.0000%)
+total lift vs sum of strip lifts: 0.0000% (bound: 0.0000%)
+total torque about the elastic axis vs e times the total lift: 0.0000% (bound: 0.0000%)
+root bending moment about x vs -sum z_station F_k: 0.0000% (bound: 0.0000%)
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.fsi_analytic.test_case3_load_conservation" name="test_strip_and_total_force_and_moment_equal_the_analytic_load[twisted-ac_ahead-min_norm]" file="tests/validation/fsi_analytic/test_case3_load_conservation.py" line="57" time="0.692"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+per-strip force (e=+0.25, wall_flow=False, eps_tip=0.004) vs strip lift q c a (alpha0 + theta_k) covered_k along +y, no x or z force: 0.0000% (bound: 0.0000%)
+per-strip moment (e=+0.25, wall_flow=False, eps_tip=0.004) vs moment of the strip lift about (0, 0, z_station): (0, 0, e F_k): 0.0000% (bound: 0.0000%)
+total lift vs sum of strip lifts: 0.0000% (bound: 0.0000%)
+total torque about the elastic axis vs e times the total lift: 0.0000% (bound: 0.0000%)
+root bending moment about x vs -sum z_station F_k: 0.0000% (bound: 0.0000%)
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.fsi_analytic.test_case3_load_conservation" name="test_strip_and_total_force_and_moment_equal_the_analytic_load[twisted-ac_ahead-wall_flow]" file="tests/validation/fsi_analytic/test_case3_load_conservation.py" line="57" time="0.667"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+per-strip force (e=+0.25, wall_flow=True, eps_tip=0.004) vs strip lift q c a (alpha0 + theta_k) covered_k along +y, no x or z force: 0.0000% (bound: 0.0000%)
+per-strip moment (e=+0.25, wall_flow=True, eps_tip=0.004) vs moment of the strip lift about (0, 0, z_station): (0, 0, e F_k): 0.0000% (bound: 0.0000%)
+total lift vs sum of strip lifts: 0.0000% (bound: 0.0000%)
+total torque about the elastic axis vs e times the total lift: 0.0000% (bound: 0.0000%)
+root bending moment about x vs -sum z_station F_k: 0.0000% (bound: 0.0000%)
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.fsi_analytic.test_case3_load_conservation" name="test_strip_and_total_force_and_moment_equal_the_analytic_load[twisted-ac_behind-min_norm]" file="tests/validation/fsi_analytic/test_case3_load_conservation.py" line="57" time="0.632"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+per-strip force (e=-0.25, wall_flow=False, eps_tip=0.004) vs strip lift q c a (alpha0 + theta_k) covered_k along +y, no x or z force: 0.0000% (bound: 0.0000%)
+per-strip moment (e=-0.25, wall_flow=False, eps_tip=0.004) vs moment of the strip lift about (0, 0, z_station): (0, 0, e F_k): 0.0000% (bound: 0.0000%)
+total lift vs sum of strip lifts: 0.0000% (bound: 0.0000%)
+total torque about the elastic axis vs e times the total lift: 0.0000% (bound: 0.0000%)
+root bending moment about x vs -sum z_station F_k: 0.0000% (bound: 0.0000%)
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.fsi_analytic.test_case3_load_conservation" name="test_strip_and_total_force_and_moment_equal_the_analytic_load[twisted-ac_behind-wall_flow]" file="tests/validation/fsi_analytic/test_case3_load_conservation.py" line="57" time="0.691"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+per-strip force (e=-0.25, wall_flow=True, eps_tip=0.004) vs strip lift q c a (alpha0 + theta_k) covered_k along +y, no x or z force: 0.0000% (bound: 0.0000%)
+per-strip moment (e=-0.25, wall_flow=True, eps_tip=0.004) vs moment of the strip lift about (0, 0, z_station): (0, 0, e F_k): 0.0000% (bound: 0.0000%)
+total lift vs sum of strip lifts: 0.0000% (bound: 0.0000%)
+total torque about the elastic axis vs e times the total lift: 0.0000% (bound: 0.0000%)
+root bending moment about x vs -sum z_station F_k: 0.0000% (bound: 0.0000%)
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.fsi_analytic.test_case3_load_conservation" name="test_uniform_untwisted_lift_integrates_to_the_closed_integrals" file="tests/validation/fsi_analytic/test_case3_load_conservation.py" line="134" time="0.585"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase></testsuite></testsuites>

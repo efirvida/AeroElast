@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="5" time="2.134" timestamp="2026-12-25T20:24:46.127254-03:00" hostname="sdumont6263"><testcase classname="tests.validation.bem.test_ring_grouping_fine_mesh" name="test_rings_are_the_physical_stations_whatever_the_spacing[0.3]" file="tests/validation/bem/test_ring_grouping_fine_mesh.py" line="68" time="0.015"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_ring_grouping_fine_mesh" name="test_rings_are_the_physical_stations_whatever_the_spacing[0.25]" file="tests/validation/bem/test_ring_grouping_fine_mesh.py" line="68" time="0.012"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_ring_grouping_fine_mesh" name="test_rings_are_the_physical_stations_whatever_the_spacing[0.109]" file="tests/validation/bem/test_ring_grouping_fine_mesh.py" line="68" time="0.012"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_ring_grouping_fine_mesh" name="test_rings_are_the_physical_stations_whatever_the_spacing[0.0746]" file="tests/validation/bem/test_ring_grouping_fine_mesh.py" line="68" time="0.012"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_ring_grouping_fine_mesh" name="test_rings_without_elements_fall_back_to_the_span_gap" file="tests/validation/bem/test_ring_grouping_fine_mesh.py" line="86" time="0.005"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase></testsuite></testsuites>

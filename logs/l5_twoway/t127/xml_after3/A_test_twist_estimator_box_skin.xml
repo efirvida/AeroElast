@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="10" time="5.533" timestamp="2026-12-26T08:42:22.332211-03:00" hostname="sdumont6264"><testcase classname="tests.validation.bem.test_twist_estimator_box_skin" name="test_rigid_section_rotation_is_returned_exactly[ring]" file="tests/validation/bem/test_twist_estimator_box_skin.py" line="141" time="0.021"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_twist_estimator_box_skin" name="test_rigid_section_rotation_is_returned_exactly[box_skin]" file="tests/validation/bem/test_twist_estimator_box_skin.py" line="141" time="0.128"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_twist_estimator_box_skin" name="test_box_skin_returns_the_box_angle_and_ring_does_not" file="tests/validation/bem/test_twist_estimator_box_skin.py" line="153" time="0.039"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_twist_estimator_box_skin" name="test_box_nodes_are_the_skin_between_the_outer_junctions" file="tests/validation/bem/test_twist_estimator_box_skin.py" line="166" time="0.018"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_twist_estimator_box_skin" name="test_ring_is_the_pre_key_arithmetic" file="tests/validation/bem/test_twist_estimator_box_skin.py" line="177" time="0.025"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_twist_estimator_box_skin" name="test_config_key_values" file="tests/validation/bem/test_twist_estimator_box_skin.py" line="191" time="0.004"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_twist_estimator_box_skin" name="test_ring_without_a_web_borrows_within_one_metre_and_falls_back_beyond" file="tests/validation/bem/test_twist_estimator_box_skin.py" line="199" time="0.030"><system-out>--------------------------------- Captured Log ---------------------------------
+WARNING  aeroelast.solvers.bem.fsi_participant:fsi_participant.py:1915 BEM twist estimator box_skin: strips [6] have no junction window within 1.0 m (or fewer than three box nodes) and read the ring estimator
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_twist_estimator_box_skin" name="test_box_skin_with_every_strip_on_the_ring_is_named_ring" file="tests/validation/bem/test_twist_estimator_box_skin.py" line="212" time="0.039"><system-out>--------------------------------- Captured Log ---------------------------------
+WARNING  aeroelast.solvers.bem.fsi_participant:fsi_participant.py:1915 BEM twist estimator box_skin: strips [0, 1, 2, 3] have no junction window within 1.0 m (or fewer than three box nodes) and read the ring estimator
+WARNING  aeroelast.solvers.bem.fsi_participant:fsi_participant.py:1915 BEM twist estimator box_skin: strips [6] have no junction window within 1.0 m (or fewer than three box nodes) and read the ring estimator
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_twist_estimator_box_skin" name="test_runtime_box_that_cannot_define_a_section_falls_back_and_is_counted" file="tests/validation/bem/test_twist_estimator_box_skin.py" line="235" time="0.023"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_twist_estimator_box_skin" name="test_bad_values_and_no_op_configurations_raise" file="tests/validation/bem/test_twist_estimator_box_skin.py" line="245" time="0.009"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase></testsuite></testsuites>

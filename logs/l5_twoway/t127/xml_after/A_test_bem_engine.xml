@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="14" time="4.494" timestamp="2026-12-25T20:35:07.477865-03:00" hostname="sdumont6263"><testcase classname="tests.validation.bem.test_bem_engine.TestBEMSolverParked" name="test_result_is_bem_result" file="tests/validation/bem/test_bem_engine.py" line="51" time="0.855"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_bem_engine.TestBEMSolverParked" name="test_r_matches_blade" file="tests/validation/bem/test_bem_engine.py" line="54" time="0.004"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_bem_engine.TestBEMSolverParked" name="test_Np_shape" file="tests/validation/bem/test_bem_engine.py" line="57" time="0.003"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_bem_engine.TestBEMSolverParked" name="test_Tp_shape" file="tests/validation/bem/test_bem_engine.py" line="60" time="0.003"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_bem_engine.TestBEMSolverParked" name="test_alpha_shape" file="tests/validation/bem/test_bem_engine.py" line="63" time="0.004"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_bem_engine.TestBEMSolverParked" name="test_parked_alpha_close_to_twist" file="tests/validation/bem/test_bem_engine.py" line="66" time="0.004"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_bem_engine.TestBEMSolverParked" name="test_parked_thrust_positive" file="tests/validation/bem/test_bem_engine.py" line="86" time="0.003"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_bem_engine.TestBEMSolverParked" name="test_parked_torque_near_zero" file="tests/validation/bem/test_bem_engine.py" line="90" time="0.003"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_bem_engine.TestBEMSolverParked" name="test_parked_Np_mostly_positive" file="tests/validation/bem/test_bem_engine.py" line="95" time="0.003"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_bem_engine.TestBEMSolverRotating" name="test_rated_power_matches_published" file="tests/validation/bem/test_bem_engine.py" line="109" time="0.191"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+IEA-15MW rated power: BEM 15.779 MW, published 15.000 MW
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_bem_engine.TestBEMSolverRotating" name="test_rated_thrust_positive" file="tests/validation/bem/test_bem_engine.py" line="120" time="0.003"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_bem_engine.TestBEMSolverRotating" name="test_rated_torque_positive" file="tests/validation/bem/test_bem_engine.py" line="123" time="0.003"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_bem_engine.TestBEMSolverRotating" name="test_axial_induction_physical" file="tests/validation/bem/test_bem_engine.py" line="126" time="0.003"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_bem_engine.TestBEMSolverRotating" name="test_cl_peak_is_physical" file="tests/validation/bem/test_bem_engine.py" line="134" time="0.003"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase></testsuite></testsuites>

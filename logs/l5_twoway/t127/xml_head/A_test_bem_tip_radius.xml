@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="4" time="13.472" timestamp="2026-12-25T20:24:30.704968-03:00" hostname="sdumont6263"><testcase classname="tests.validation.bem.test_bem_tip_radius" name="test_input_projection_is_inside_the_last_station" file="tests/validation/bem/test_bem_tip_radius.py" line="28" time="0.682"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_bem_tip_radius" name="test_rigid_path_tip_radius_is_the_last_station" file="tests/validation/bem/test_bem_tip_radius.py" line="33" time="0.025"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_bem_tip_radius" name="test_zero_displacement_path_has_the_rigid_tip_radius" file="tests/validation/bem/test_bem_tip_radius.py" line="38" time="0.046"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_bem_tip_radius" name="test_deformed_path_rtip_moves_with_the_tip_station" file="tests/validation/bem/test_bem_tip_radius.py" line="48" time="0.025"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase></testsuite></testsuites>

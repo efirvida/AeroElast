@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="16" time="12.897" timestamp="2026-12-25T20:24:30.704929-03:00" hostname="sdumont6263"><testcase classname="tests.bem.test_twist_feedback_scale" name="test_stub_reads_the_closed_form_elastic_twist" file="tests/bem/test_twist_feedback_scale.py" line="77" time="0.015"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.bem.test_twist_feedback_scale" name="test_default_scale_gives_the_current_twist_exactly[cfg0]" file="tests/bem/test_twist_feedback_scale.py" line="85" time="0.021"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.bem.test_twist_feedback_scale" name="test_default_scale_gives_the_current_twist_exactly[cfg1]" file="tests/bem/test_twist_feedback_scale.py" line="85" time="0.020"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.bem.test_twist_feedback_scale" name="test_default_scale_gives_the_current_twist_exactly[cfg2]" file="tests/bem/test_twist_feedback_scale.py" line="85" time="0.019"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.bem.test_twist_feedback_scale" name="test_scale_zero_equals_deformed_twist_false" file="tests/bem/test_twist_feedback_scale.py" line="100" time="0.019"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.bem.test_twist_feedback_scale" name="test_scale_minus_one_gives_ref_minus_elastic" file="tests/bem/test_twist_feedback_scale.py" line="107" time="0.019"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.bem.test_twist_feedback_scale" name="test_scale_half_scales_only_the_elastic_part" file="tests/bem/test_twist_feedback_scale.py" line="114" time="0.019"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.bem.test_twist_feedback_scale" name="test_scale_does_not_touch_radius_and_has_nothing_to_scale_without_deformation" file="tests/bem/test_twist_feedback_scale.py" line="120" time="0.025"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.bem.test_twist_feedback_scale" name="test_deformed_twist_false_wins_over_the_scale" file="tests/bem/test_twist_feedback_scale.py" line="132" time="0.012"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.bem.test_twist_feedback_scale" name="test_invalid_scale_is_rejected_with_a_clear_error[nan]" file="tests/bem/test_twist_feedback_scale.py" line="137" time="0.005"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.bem.test_twist_feedback_scale" name="test_invalid_scale_is_rejected_with_a_clear_error[inf]" file="tests/bem/test_twist_feedback_scale.py" line="137" time="0.004"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.bem.test_twist_feedback_scale" name="test_invalid_scale_is_rejected_with_a_clear_error[-inf]" file="tests/bem/test_twist_feedback_scale.py" line="137" time="0.004"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.bem.test_twist_feedback_scale" name="test_invalid_scale_is_rejected_with_a_clear_error[0.5]" file="tests/bem/test_twist_feedback_scale.py" line="137" time="0.004"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.bem.test_twist_feedback_scale" name="test_invalid_scale_is_rejected_with_a_clear_error[None]" file="tests/bem/test_twist_feedback_scale.py" line="137" time="0.004"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.bem.test_twist_feedback_scale" name="test_invalid_scale_is_rejected_with_a_clear_error[bad5]" file="tests/bem/test_twist_feedback_scale.py" line="137" time="0.005"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase><testcase classname="tests.bem.test_twist_feedback_scale" name="test_invalid_scale_is_rejected_with_a_clear_error[True]" file="tests/bem/test_twist_feedback_scale.py" line="137" time="0.004"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase></testsuite></testsuites>

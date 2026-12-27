@@ -1,0 +1,12 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.9, pytest-9.0.3, pluggy-1.6.0
+rootdir: /scratch/leahk/eduardo.donestevez/tmp/l5_t127/after
+configfile: pyproject.toml
+plugins: anyio-4.13.0
+collected 26 items
+
+tests/validation/bem/test_bem_openfast_parity.py ......x................ [ 88%]
+...                                                                      [100%]
+
+- generated xml file: /scratch/leahk/eduardo.donestevez/fem-shell/logs/l5_twoway/t127/xml_after/A_test_bem_openfast_parity.xml -
+======================== 25 passed, 1 xfailed in 39.40s ========================

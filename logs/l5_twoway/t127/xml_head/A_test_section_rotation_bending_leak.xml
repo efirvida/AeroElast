@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="2" time="200.875" timestamp="2026-12-25T20:24:48.012929-03:00" hostname="sdumont6263"><testcase classname="tests.validation.bem.test_section_rotation_bending_leak" name="test_rigid_bending_rotation_reads_no_section_rotation[ex-axis0-0]" file="tests/validation/bem/test_section_rotation_bending_leak.py" line="50" time="199.584"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+[bending leak, rotation about ex, phi = 0.3 rad, 53 strips, 0 without a reading]
+  strip     z[m]   leak[deg]  planar-ring formula[deg]  ring tilt slope
+     0     0.00     +0.0000          +0.0047         -0.00054
+     4     9.54     +0.0000          -0.5596         +0.06511
+     8    19.16     -0.0000          +0.0133         -0.00154
+    12    28.62     -0.0000          +0.0114         -0.00133
+    16    38.24     +0.0000          +0.2485         -0.02891
+    20    47.73     -0.0000          -0.0097         +0.00113
+    24    57.31     -0.0000          -0.0130         +0.00151
+    28    66.86     -0.0000          -0.0051         +0.00059
+    32    76.41     +0.0000          -0.0010         +0.00012
+    36    85.98     -0.0000          +0.0051         -0.00060
+    40    95.53     +0.0000          -0.0100         +0.00116
+    44   105.07     -0.0000          +0.0006         -0.00007
+    48   114.64     -0.0000          +0.3559         -0.04141
+    49   115.21     +0.0000          +0.3978         -0.04628
+    52   116.98     +0.0000          +0.0155         -0.00180
+  max |leak| = 0.0000 deg at strip 49 (z = 115.21 m); bound 0.05 deg
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+--------------------------------------------------------------------------
+WARNING: There is at least non-excluded one OpenFabrics device found,
+but there are no active ports detected (or Open MPI was unable to use
+them).  This is most certainly not what you wanted.  Check your
+cables, subnet manager configuration, etc.  The openib BTL will be
+ignored for this job.
+
+  Local host: sdumont6263
+--------------------------------------------------------------------------
+
+</system-err></testcase><testcase classname="tests.validation.bem.test_section_rotation_bending_leak" name="test_rigid_bending_rotation_reads_no_section_rotation[ey-axis1-1]" file="tests/validation/bem/test_section_rotation_bending_leak.py" line="50" time="1.008"><system-out>--------------------------------- Captured Log ---------------------------------
+
+--------------------------------- Captured Out ---------------------------------
+
+[bending leak, rotation about ey, phi = 0.3 rad, 53 strips, 0 without a reading]
+  strip     z[m]   leak[deg]  planar-ring formula[deg]  ring tilt slope
+     0     0.00     +0.0000          +0.0551         -0.00641
+     4     9.54     -0.0000          -0.0133         +0.00155
+     8    19.16     -0.0000          +0.0669         -0.00779
+    12    28.62     +0.0000          -0.0045         +0.00052
+    16    38.24     -0.0000          -0.0999         +0.01163
+    20    47.73     +0.0000          -0.0733         +0.00853
+    24    57.31     -0.0000          -0.2323         +0.02703
+    28    66.86     -0.0000          -0.3659         +0.04257
+    32    76.41     +0.0000          -0.4908         +0.05711
+    36    85.98     -0.0000          -0.5936         +0.06907
+    40    95.53     +0.0000          -0.6618         +0.07701
+    44   105.07     +0.0000          -0.7515         +0.08744
+    48   114.64     -0.0000          +0.1084         -0.01262
+    52   116.98     +0.0000          -0.7996         +0.09304
+  max |leak| = 0.0000 deg at strip 52 (z = 116.98 m); bound 0.05 deg
+
+</system-out><system-err>--------------------------------- Captured Err ---------------------------------
+
+</system-err></testcase></testsuite></testsuites>
