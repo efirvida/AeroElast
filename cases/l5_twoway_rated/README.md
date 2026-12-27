@@ -1,3 +1,9 @@
+> **STATUS UPDATE 2026-12-27 (T142; added at the top, nothing below this block was changed).**
+> The opening "PREPARED, NOT RUN" below is the state of the first commit of this folder, not the present one: step 4 closed and the cases of this folder were RUN. L5 two-way was
+> CLOSED on 2026-12-27 (L317 of `odd/tasks/l5-two-way.md`; record `docs/validation_l5_two_way.md`): production runs `t126_cut_n20` / `t126_cut_n30` (coupled 60 s, jobs 11800099 / 11800097),
+> closing table `logs/l5_twoway/t128/`; sensitivities `t129_fol_*` (follower load), `t135_box_*` (`box_skin` fed to the BEM); Zhou configuration `t131_zhou_*`.
+> Stale comments inside the committed case files (which are not edited: a run and its committed case stay byte-equal) are listed in `COMMENTS_ERRATA.md`.
+
 # cases/l5_twoway_rated: L5 two-way, steady rated (thesis plan step 5, T5)
 
 PREPARED, NOT RUN. Step 4 (one-way, SLURM 11741547) is not closed, so this case claims no numbers

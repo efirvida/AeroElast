@@ -1,0 +1,448 @@
+OK   kept old table = HEAD below its one-line note
+OK   kept old result = HEAD below its one-line note
+OK   result.json[checks] equal
+OK   result.json[columns] equal
+OK   result.json[definition] equal
+OK   result.json[estimator] equal
+OK   result.json[preset_sha256] equal
+OK   result.json[stand_in] equal
+OK   result.json[z9a] equal
+OK   result.json new top-level keys
+OK   Z1 row equal
+OK   Z1 zhou equal
+OK   Z1 zhou_alm_gebt equal
+OK   Z1 diagnostic equal
+OK   Z1 t71 ours equal
+OK   Z1 t71 pp equal
+OK   Z1 t71 class equal
+OK   Z1 t71 |rel_pct| equal bit for bit
+OK   Z1 t71 reader's value kept
+OK   Z1 t71 new keys: []
+OK   Z1 t71 rel_pct = (ours - Zhou) / |Zhou|: +0.571815
+OK   Z1 zhou_n20 ours equal
+OK   Z1 zhou_n20 pp equal
+OK   Z1 zhou_n20 class equal
+OK   Z1 zhou_n20 minus_t71 equal
+OK   Z1 zhou_n20 class_differs_from_t71 equal
+OK   Z1 zhou_n20 |rel_pct| equal bit for bit
+OK   Z1 zhou_n20 reader's value kept
+OK   Z1 zhou_n20 new keys: []
+OK   Z1 zhou_n20 rel_pct = (ours - Zhou) / |Zhou|: +0.571815
+OK   Z1 zhou_n30 ours equal
+OK   Z1 zhou_n30 pp equal
+OK   Z1 zhou_n30 class equal
+OK   Z1 zhou_n30 minus_t71 equal
+OK   Z1 zhou_n30 class_differs_from_t71 equal
+OK   Z1 zhou_n30 |rel_pct| equal bit for bit
+OK   Z1 zhou_n30 reader's value kept
+OK   Z1 zhou_n30 new keys: []
+OK   Z1 zhou_n30 rel_pct = (ours - Zhou) / |Zhou|: +0.571815
+OK   Z1 mesh equal
+OK   Z2 row equal
+OK   Z2 zhou equal
+OK   Z2 zhou_alm_gebt equal
+OK   Z2 diagnostic equal
+OK   Z2 t71 ours equal
+OK   Z2 t71 pp equal
+OK   Z2 t71 class equal
+OK   Z2 t71 |rel_pct| equal bit for bit
+OK   Z2 t71 reader's value kept
+OK   Z2 t71 new keys: []
+OK   Z2 t71 rel_pct = (ours - Zhou) / |Zhou|: +1.773175
+OK   Z2 zhou_n20 ours equal
+OK   Z2 zhou_n20 pp equal
+OK   Z2 zhou_n20 class equal
+OK   Z2 zhou_n20 minus_t71 equal
+OK   Z2 zhou_n20 class_differs_from_t71 equal
+OK   Z2 zhou_n20 |rel_pct| equal bit for bit
+OK   Z2 zhou_n20 reader's value kept
+OK   Z2 zhou_n20 new keys: []
+OK   Z2 zhou_n20 rel_pct = (ours - Zhou) / |Zhou|: +1.773175
+OK   Z2 zhou_n30 ours equal
+OK   Z2 zhou_n30 pp equal
+OK   Z2 zhou_n30 class equal
+OK   Z2 zhou_n30 minus_t71 equal
+OK   Z2 zhou_n30 class_differs_from_t71 equal
+OK   Z2 zhou_n30 |rel_pct| equal bit for bit
+OK   Z2 zhou_n30 reader's value kept
+OK   Z2 zhou_n30 new keys: []
+OK   Z2 zhou_n30 rel_pct = (ours - Zhou) / |Zhou|: +1.773175
+OK   Z2 mesh equal
+OK   Z3 row equal
+OK   Z3 zhou equal
+OK   Z3 zhou_alm_gebt equal
+OK   Z3 diagnostic equal
+OK   Z3 t71 ours equal
+OK   Z3 t71 pp equal
+OK   Z3 t71 class equal
+OK   Z3 t71 |rel_pct| equal bit for bit
+OK   Z3 t71 reader's value kept
+OK   Z3 t71 new keys: []
+OK   Z3 t71 rel_pct = (ours - Zhou) / |Zhou|: +2.307621
+OK   Z3 zhou_n20 ours equal
+OK   Z3 zhou_n20 pp equal
+OK   Z3 zhou_n20 class equal
+OK   Z3 zhou_n20 minus_t71 equal
+OK   Z3 zhou_n20 class_differs_from_t71 equal
+OK   Z3 zhou_n20 |rel_pct| equal bit for bit
+OK   Z3 zhou_n20 reader's value kept
+OK   Z3 zhou_n20 new keys: []
+OK   Z3 zhou_n20 rel_pct = (ours - Zhou) / |Zhou|: +2.615114
+OK   Z3 zhou_n30 ours equal
+OK   Z3 zhou_n30 pp equal
+OK   Z3 zhou_n30 class equal
+OK   Z3 zhou_n30 minus_t71 equal
+OK   Z3 zhou_n30 class_differs_from_t71 equal
+OK   Z3 zhou_n30 |rel_pct| equal bit for bit
+OK   Z3 zhou_n30 reader's value kept
+OK   Z3 zhou_n30 new keys: []
+OK   Z3 zhou_n30 rel_pct = (ours - Zhou) / |Zhou|: +2.722076
+OK   Z3 mesh equal
+OK   Z4 row equal
+OK   Z4 zhou equal
+OK   Z4 zhou_alm_gebt equal
+OK   Z4 diagnostic equal
+OK   Z4 t71 ours equal
+OK   Z4 t71 pp equal
+OK   Z4 t71 class equal
+OK   Z4 t71 |rel_pct| equal bit for bit
+OK   Z4 t71 reader's value kept
+OK   Z4 t71 new keys: []
+OK   Z4 t71 rel_pct = (ours - Zhou) / |Zhou|: +3.475809
+OK   Z4 zhou_n20 ours equal
+OK   Z4 zhou_n20 pp equal
+OK   Z4 zhou_n20 class equal
+OK   Z4 zhou_n20 minus_t71 equal
+OK   Z4 zhou_n20 class_differs_from_t71 equal
+OK   Z4 zhou_n20 |rel_pct| equal bit for bit
+OK   Z4 zhou_n20 reader's value kept
+OK   Z4 zhou_n20 new keys: []
+OK   Z4 zhou_n20 rel_pct = (ours - Zhou) / |Zhou|: +3.604284
+OK   Z4 zhou_n30 ours equal
+OK   Z4 zhou_n30 pp equal
+OK   Z4 zhou_n30 class equal
+OK   Z4 zhou_n30 minus_t71 equal
+OK   Z4 zhou_n30 class_differs_from_t71 equal
+OK   Z4 zhou_n30 |rel_pct| equal bit for bit
+OK   Z4 zhou_n30 reader's value kept
+OK   Z4 zhou_n30 new keys: []
+OK   Z4 zhou_n30 rel_pct = (ours - Zhou) / |Zhou|: +3.649457
+OK   Z4 mesh equal
+OK   Z5 row equal
+OK   Z5 zhou equal
+OK   Z5 zhou_alm_gebt equal
+OK   Z5 diagnostic equal
+OK   Z5 t71 ours equal
+OK   Z5 t71 pp equal
+OK   Z5 t71 class equal
+OK   Z5 t71 |rel_pct| equal bit for bit
+OK   Z5 t71 reader's value kept
+OK   Z5 t71 new keys: []
+OK   Z5 t71 rel_pct = (ours - Zhou) / |Zhou|: +11.506247
+OK   Z5 zhou_n20 ours equal
+OK   Z5 zhou_n20 pp equal
+OK   Z5 zhou_n20 class equal
+OK   Z5 zhou_n20 minus_t71 equal
+OK   Z5 zhou_n20 class_differs_from_t71 equal
+OK   Z5 zhou_n20 |rel_pct| equal bit for bit
+OK   Z5 zhou_n20 reader's value kept
+OK   Z5 zhou_n20 new keys: []
+OK   Z5 zhou_n20 rel_pct = (ours - Zhou) / |Zhou|: +13.544544
+OK   Z5 zhou_n30 ours equal
+OK   Z5 zhou_n30 pp equal
+OK   Z5 zhou_n30 class equal
+OK   Z5 zhou_n30 minus_t71 equal
+OK   Z5 zhou_n30 class_differs_from_t71 equal
+OK   Z5 zhou_n30 |rel_pct| equal bit for bit
+OK   Z5 zhou_n30 reader's value kept
+OK   Z5 zhou_n30 new keys: []
+OK   Z5 zhou_n30 rel_pct = (ours - Zhou) / |Zhou|: +14.253568
+OK   Z5 mesh equal
+OK   Z6 row equal
+OK   Z6 zhou equal
+OK   Z6 zhou_alm_gebt equal
+OK   Z6 diagnostic equal
+OK   Z6 t71 ours equal
+OK   Z6 t71 pp equal
+OK   Z6 t71 class equal
+OK   Z6 t71 |rel_pct| equal bit for bit
+OK   Z6 t71 reader's value kept
+OK   Z6 t71 new keys: []
+OK   Z6 t71 rel_pct = (ours - Zhou) / |Zhou|: +18.291127
+OK   Z6 zhou_n20 ours equal
+OK   Z6 zhou_n20 pp equal
+OK   Z6 zhou_n20 class equal
+OK   Z6 zhou_n20 minus_t71 equal
+OK   Z6 zhou_n20 class_differs_from_t71 equal
+OK   Z6 zhou_n20 |rel_pct| equal bit for bit
+OK   Z6 zhou_n20 reader's value kept
+OK   Z6 zhou_n20 new keys: []
+OK   Z6 zhou_n20 rel_pct = (ours - Zhou) / |Zhou|: +19.671317
+OK   Z6 zhou_n30 ours equal
+OK   Z6 zhou_n30 pp equal
+OK   Z6 zhou_n30 class equal
+OK   Z6 zhou_n30 minus_t71 equal
+OK   Z6 zhou_n30 class_differs_from_t71 equal
+OK   Z6 zhou_n30 |rel_pct| equal bit for bit
+OK   Z6 zhou_n30 reader's value kept
+OK   Z6 zhou_n30 new keys: []
+OK   Z6 zhou_n30 rel_pct = (ours - Zhou) / |Zhou|: +20.156605
+OK   Z6 mesh equal
+OK   Z7 row equal
+OK   Z7 zhou equal
+OK   Z7 zhou_alm_gebt equal
+OK   Z7 diagnostic equal
+OK   Z7 t71 ours equal
+OK   Z7 t71 pp equal
+OK   Z7 t71 class equal
+OK   Z7 t71 |rel_pct| equal bit for bit
+OK   Z7 t71 reader's value kept
+OK   Z7 t71 new keys: []
+OK   Z7 t71 rel_pct = (ours - Zhou) / |Zhou|: -0.589864
+OK   Z7 zhou_n20 ours equal
+OK   Z7 zhou_n20 pp equal
+OK   Z7 zhou_n20 class equal
+OK   Z7 zhou_n20 minus_t71 equal
+OK   Z7 zhou_n20 class_differs_from_t71 equal
+OK   Z7 zhou_n20 |rel_pct| equal bit for bit
+OK   Z7 zhou_n20 reader's value kept
+OK   Z7 zhou_n20 new keys: []
+OK   Z7 zhou_n20 rel_pct = (ours - Zhou) / |Zhou|: -0.115381
+OK   Z7 zhou_n30 ours equal
+OK   Z7 zhou_n30 pp equal
+OK   Z7 zhou_n30 class equal
+OK   Z7 zhou_n30 minus_t71 equal
+OK   Z7 zhou_n30 class_differs_from_t71 equal
+OK   Z7 zhou_n30 |rel_pct| equal bit for bit
+OK   Z7 zhou_n30 reader's value kept
+OK   Z7 zhou_n30 new keys: []
+OK   Z7 zhou_n30 rel_pct = (ours - Zhou) / |Zhou|: -0.013865
+OK   Z7 mesh equal
+OK   Z7d row equal
+OK   Z7d zhou equal
+OK   Z7d zhou_alm_gebt equal
+OK   Z7d diagnostic equal
+OK   Z7d t71 ours equal
+OK   Z7d t71 pp equal
+OK   Z7d t71 class equal
+OK   Z7d t71 |rel_pct| equal bit for bit
+OK   Z7d t71 reader's value kept
+OK   Z7d t71 new keys: []
+OK   Z7d t71 rel_pct = (ours - Zhou) / |Zhou|: -0.562914
+OK   Z7d zhou_n20 ours equal
+OK   Z7d zhou_n20 pp equal
+OK   Z7d zhou_n20 class equal
+OK   Z7d zhou_n20 minus_t71 equal
+OK   Z7d zhou_n20 class_differs_from_t71 equal
+OK   Z7d zhou_n20 |rel_pct| equal bit for bit
+OK   Z7d zhou_n20 reader's value kept
+OK   Z7d zhou_n20 new keys: []
+OK   Z7d zhou_n20 rel_pct = (ours - Zhou) / |Zhou|: -0.088163
+OK   Z7d zhou_n30 ours equal
+OK   Z7d zhou_n30 pp equal
+OK   Z7d zhou_n30 class equal
+OK   Z7d zhou_n30 minus_t71 equal
+OK   Z7d zhou_n30 class_differs_from_t71 equal
+OK   Z7d zhou_n30 |rel_pct| equal bit for bit
+OK   Z7d zhou_n30 reader's value kept
+OK   Z7d zhou_n30 new keys: []
+OK   Z7d zhou_n30 rel_pct = (ours - Zhou) / |Zhou|: -0.002795
+OK   Z7d mesh equal
+OK   Z8 row equal
+OK   Z8 zhou equal
+OK   Z8 zhou_alm_gebt equal
+OK   Z8 diagnostic equal
+OK   Z8 t71 ours equal
+OK   Z8 t71 pp equal
+OK   Z8 t71 class equal
+OK   Z8 t71 |rel_pct| equal bit for bit
+OK   Z8 t71 reader's value kept
+OK   Z8 t71 new keys: []
+OK   Z8 t71 rel_pct = (ours - Zhou) / |Zhou|: -14.088011
+OK   Z8 zhou_n20 ours equal
+OK   Z8 zhou_n20 pp equal
+OK   Z8 zhou_n20 class equal
+OK   Z8 zhou_n20 minus_t71 equal
+OK   Z8 zhou_n20 class_differs_from_t71 equal
+OK   Z8 zhou_n20 |rel_pct| equal bit for bit
+OK   Z8 zhou_n20 reader's value kept
+OK   Z8 zhou_n20 new keys: []
+OK   Z8 zhou_n20 rel_pct = (ours - Zhou) / |Zhou|: -14.480950
+OK   Z8 zhou_n30 ours equal
+OK   Z8 zhou_n30 pp equal
+OK   Z8 zhou_n30 class equal
+OK   Z8 zhou_n30 minus_t71 equal
+OK   Z8 zhou_n30 class_differs_from_t71 equal
+OK   Z8 zhou_n30 |rel_pct| equal bit for bit
+OK   Z8 zhou_n30 reader's value kept
+OK   Z8 zhou_n30 new keys: []
+OK   Z8 zhou_n30 rel_pct = (ours - Zhou) / |Zhou|: -14.714654
+OK   Z8 mesh equal
+OK   Z8d row equal
+OK   Z8d zhou equal
+OK   Z8d zhou_alm_gebt equal
+OK   Z8d diagnostic equal
+OK   Z8d t71 ours equal
+OK   Z8d t71 pp equal
+OK   Z8d t71 class equal
+OK   Z8d t71 |rel_pct| equal bit for bit
+OK   Z8d t71 reader's value kept
+OK   Z8d t71 new keys: []
+OK   Z8d t71 rel_pct = (ours - Zhou) / |Zhou|: -15.266319
+OK   Z8d zhou_n20 ours equal
+OK   Z8d zhou_n20 pp equal
+OK   Z8d zhou_n20 class equal
+OK   Z8d zhou_n20 minus_t71 equal
+OK   Z8d zhou_n20 class_differs_from_t71 equal
+OK   Z8d zhou_n20 |rel_pct| equal bit for bit
+OK   Z8d zhou_n20 reader's value kept
+OK   Z8d zhou_n20 new keys: []
+OK   Z8d zhou_n20 rel_pct = (ours - Zhou) / |Zhou|: -15.646750
+OK   Z8d zhou_n30 ours equal
+OK   Z8d zhou_n30 pp equal
+OK   Z8d zhou_n30 class equal
+OK   Z8d zhou_n30 minus_t71 equal
+OK   Z8d zhou_n30 class_differs_from_t71 equal
+OK   Z8d zhou_n30 |rel_pct| equal bit for bit
+OK   Z8d zhou_n30 reader's value kept
+OK   Z8d zhou_n30 new keys: []
+OK   Z8d zhou_n30 rel_pct = (ours - Zhou) / |Zhou|: -15.816945
+OK   Z8d mesh equal
+OK   Z9a row equal
+OK   Z9a zhou equal
+OK   Z9a zhou_alm_gebt equal
+OK   Z9a diagnostic equal
+OK   Z9a t71 ours equal
+OK   Z9a t71 pp equal
+OK   Z9a t71 class equal
+OK   Z9a t71 |rel_pct| equal bit for bit
+OK   Z9a t71 reader's value kept
+OK   Z9a t71 new keys: []
+OK   Z9a t71 rel_pct = (ours - Zhou) / |Zhou|: -4.545411
+OK   Z9a zhou_n20 ours equal
+OK   Z9a zhou_n20 pp equal
+OK   Z9a zhou_n20 class equal
+OK   Z9a zhou_n20 minus_t71 equal
+OK   Z9a zhou_n20 class_differs_from_t71 equal
+OK   Z9a zhou_n20 |rel_pct| equal bit for bit
+OK   Z9a zhou_n20 reader's value kept
+OK   Z9a zhou_n20 new keys: []
+OK   Z9a zhou_n20 rel_pct = (ours - Zhou) / |Zhou|: -0.720420
+OK   Z9a zhou_n30 ours equal
+OK   Z9a zhou_n30 pp equal
+OK   Z9a zhou_n30 class equal
+OK   Z9a zhou_n30 minus_t71 equal
+OK   Z9a zhou_n30 class_differs_from_t71 equal
+OK   Z9a zhou_n30 |rel_pct| equal bit for bit
+OK   Z9a zhou_n30 reader's value kept
+OK   Z9a zhou_n30 new keys: []
+OK   Z9a zhou_n30 rel_pct = (ours - Zhou) / |Zhou|: -0.137635
+OK   Z9a mesh equal
+OK   Z9b row equal
+OK   Z9b zhou equal
+OK   Z9b zhou_alm_gebt equal
+OK   Z9b diagnostic equal
+OK   Z9b t71 ours equal
+OK   Z9b t71 pp equal
+OK   Z9b t71 class equal
+OK   Z9b t71 |rel_pct| equal bit for bit
+OK   Z9b t71 reader's value kept
+OK   Z9b t71 new keys: ['station_z_m']
+OK   Z9b t71 rel_pct = (ours - Zhou) / |Zhou|: +7.445667
+OK   Z9b zhou_n20 ours equal
+OK   Z9b zhou_n20 pp equal
+OK   Z9b zhou_n20 class equal
+OK   Z9b zhou_n20 minus_t71 equal
+OK   Z9b zhou_n20 class_differs_from_t71 equal
+OK   Z9b zhou_n20 |rel_pct| equal bit for bit
+OK   Z9b zhou_n20 reader's value kept
+OK   Z9b zhou_n20 new keys: ['station_z_m']
+OK   Z9b zhou_n20 rel_pct = (ours - Zhou) / |Zhou|: +10.623680
+OK   Z9b zhou_n30 ours equal
+OK   Z9b zhou_n30 pp equal
+OK   Z9b zhou_n30 class equal
+OK   Z9b zhou_n30 minus_t71 equal
+OK   Z9b zhou_n30 class_differs_from_t71 equal
+OK   Z9b zhou_n30 |rel_pct| equal bit for bit
+OK   Z9b zhou_n30 reader's value kept
+OK   Z9b zhou_n30 new keys: ['station_z_m']
+OK   Z9b zhou_n30 rel_pct = (ours - Zhou) / |Zhou|: +1.077168
+OK   Z9b mesh: no S6 statement, the old number kept under its own name: stations [116.79248275661081, 117.00319428590856]
+OK   Z9c row equal
+OK   Z9c zhou equal
+OK   Z9c zhou_alm_gebt equal
+OK   Z9c diagnostic equal
+OK   Z9c t71 ours equal
+OK   Z9c t71 pp equal
+OK   Z9c t71 class equal
+OK   Z9c t71 |rel_pct| equal bit for bit
+OK   Z9c t71 reader's value kept
+OK   Z9c t71 new keys: ['station_z_m']
+OK   Z9c t71 rel_pct = (ours - Zhou) / |Zhou|: +7.898758
+OK   Z9c zhou_n20 ours equal
+OK   Z9c zhou_n20 pp equal
+OK   Z9c zhou_n20 class equal
+OK   Z9c zhou_n20 minus_t71 equal
+OK   Z9c zhou_n20 class_differs_from_t71 equal
+OK   Z9c zhou_n20 |rel_pct| equal bit for bit
+OK   Z9c zhou_n20 reader's value kept
+OK   Z9c zhou_n20 new keys: ['station_z_m']
+OK   Z9c zhou_n20 rel_pct = (ours - Zhou) / |Zhou|: +10.976380
+OK   Z9c zhou_n30 ours equal
+OK   Z9c zhou_n30 pp equal
+OK   Z9c zhou_n30 class equal
+OK   Z9c zhou_n30 minus_t71 equal
+OK   Z9c zhou_n30 class_differs_from_t71 equal
+OK   Z9c zhou_n30 |rel_pct| equal bit for bit
+OK   Z9c zhou_n30 reader's value kept
+OK   Z9c zhou_n30 new keys: ['station_z_m']
+OK   Z9c zhou_n30 rel_pct = (ours - Zhou) / |Zhou|: +0.894677
+OK   Z9c mesh: no S6 statement, the old number kept under its own name: stations [116.79248275661081, 117.00319428590856]
+OK   rows whose sign flipped = the rows with a negative reference, in every column: ['Z5', 'Z6', 'Z8', 'Z8d', 'Z9a', 'Z9b', 'Z9c']
+OK   prediction zhou_n20 word / misses equal: HIT
+OK   prediction zhou_n20 Z1: []
+OK   prediction zhou_n20 Z2: []
+OK   prediction zhou_n20 Z3: []
+OK   prediction zhou_n20 Z4: []
+OK   prediction zhou_n20 Z7: []
+OK   prediction zhou_n20 Z8: ['rel_pct']
+OK   prediction zhou_n20 Z5: []
+OK   prediction zhou_n20 Z6: []
+OK   prediction zhou_n30 word / misses equal: HIT
+OK   prediction zhou_n30 Z1: []
+OK   prediction zhou_n30 Z2: []
+OK   prediction zhou_n30 Z3: []
+OK   prediction zhou_n30 Z4: []
+OK   prediction zhou_n30 Z7: []
+OK   prediction zhou_n30 Z8: ['rel_pct']
+OK   prediction zhou_n30 Z5: []
+OK   prediction zhou_n30 Z6: []
+OK   table.md: one added paragraph (the rule), nothing removed
+OK   header: only the reference column: Zhou Present (ALM-GEBT in brackets)
+OK   table Z8 cell 3: sign only: -1.3919 (+14.09, RED; outsid -> -1.3919 (-14.09, RED; outsid
+OK   table Z8 cell 5: sign only: +14.48 -> -14.48
+OK   table Z8 cell 9: sign only: +14.71 -> -14.71
+OK   table Z8d cell 3: sign only: -1.4062 (+15.27, RED; outsid -> -1.4062 (-15.27, RED; outsid
+OK   table Z8d cell 5: sign only: +15.65 -> -15.65
+OK   table Z8d cell 9: sign only: +15.82 -> -15.82
+OK   table Z9a cell 3: sign only: -3.7636 (+4.55, PASS; inside -> -3.7636 (-4.55, PASS; inside
+OK   table Z9a cell 5: sign only: +0.72 -> -0.72
+OK   table Z9a cell 9: sign only: +0.14 -> -0.14
+OK   table Z9b cell 3: station added, value kept: -3.3320 (last slab z 116.792) (+7.45, RED; outside the refer
+OK   table Z9b cell 4: station added, value kept: -3.2175 (last slab z 116.792)
+OK   table Z9b cell 5: sign only: -10.62 -> +10.62
+OK   table Z9b cell 8: station added, value kept: -3.5612 (last slab z 117.003)
+OK   table Z9b cell 9: sign only: -1.08 -> +1.08
+OK   table Z9b S6 cell: flag instead of a statement, the number kept
+OK   table Z9c cell 3: station added, value kept: -3.3156 (last slab z 116.792) (+7.90, RED; outside the refer
+OK   table Z9c cell 4: station added, value kept: -3.2049 (last slab z 116.792)
+OK   table Z9c cell 5: sign only: -10.98 -> +10.98
+OK   table Z9c cell 8: station added, value kept: -3.5678 (last slab z 117.003)
+OK   table Z9c cell 9: sign only: -0.89 -> +0.89
+OK   table Z9c S6 cell: flag instead of a statement, the number kept
+OK   prediction line zhou_n20: only the Z8 sign: Z8 predicted RED, measured RED (rel -14.48 %)
+OK   prediction line zhou_n30: only the Z8 sign: Z8 predicted RED, measured RED (rel -14.71 %)
+OK   table cells that differ = rel % of Z8, Z8d, Z9a, Z9b, Z9c (T71, N20, N30) + station / S6 cells of Z9b, Z9c: 21 cells
+OK   every class cell equal
+
+ALL CHECKS HOLD; sign flipped in result.json: ['Z5', 'Z6', 'Z8', 'Z8d', 'Z9a', 'Z9b', 'Z9c']; unchanged sign: ['Z1', 'Z2', 'Z3', 'Z4', 'Z7', 'Z7d']

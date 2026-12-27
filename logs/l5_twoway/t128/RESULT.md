@@ -1,3 +1,8 @@
+> **STATUS UPDATE 2026-12-27 (T142; added at the top, nothing below this block was changed).**
+> Line 3 below ("The acceptance of this table is the user's and is NOT given") is superseded: the user ACCEPTED this table as the closing table of L5 two-way on 2026-12-26
+> (decision S21, entry L285 of `odd/tasks/l5-two-way.md`), and L5 two-way was closed on it on 2026-12-27 (S28, L317), WITH the declared compensation of L317
+> (never quote D3 or F1 without it; record: `docs/validation_l5_two_way.md`). No number, class or mesh statement of this file or of `table.md` / `result.json` moved.
+
 # L5 T128 result: the closing table on the corrected mesher, production estimator `flat_cut`
 
 Task: `odd/tasks/l5-two-way.md` T128 (L281). Pre-set `README.md` (sha256 267a361e..., 2026-12-25T20:23:47-03:00) with `ADDENDUM_1.md`. Numbers: `result.json`, `table.md` (final, regenerated 2026-12-26 08:23; tool `tools/l5tw_t128_read.py`). Independently verified 2026-12-26 (every value, class and mesh statement recomputed from the raw outputs; reported through the parent, no VERIFICATION.md on disk). **The acceptance of this table is the user's and is NOT given.**

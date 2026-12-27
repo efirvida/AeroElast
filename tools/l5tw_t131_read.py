@@ -27,6 +27,13 @@ mean field of the snapshots 54 - 60 s (``means.npz``, the field Z7 / Z8 / Z9b / 
 ``zhou_n30``.  The rows must equal ``logs/l5_twoway/t71/zhou.json`` (1e-9 relative, exit 7 otherwise).  That run's ``fields.vtu`` were deleted on 2026-12-26: the stand-in copies
 T71's stored ``means.npz`` instead of running the core step and feeds it to ``zhou_read.py``'s snapshot-spread block (an information column, zero by construction then).
 
+T142 (L300, L320 b3; what this file adds to T71's rows since 2026-12-27, none of it a value or a class).  (1) SIGN: T71's stated rule is (ours - Zhou) / |Zhou|; the reader's
+``pct`` (``l5tw_t5d_core.pct``, 100 (x / ref - 1)) has the opposite sign for a negative reference (Z5, Z6, Z8, Z8d, Z9a, Z9b, Z9c).  ``rule_rel_pct`` keeps the reader's magnitude
+and takes the sign of ``ours - zhou``; the reader's own value stays in ``rel_pct_t71_reader``.  The reader and its products (``zhou.md`` / ``zhou.json`` of T71 and of each case
+folder here) are not edited: they keep their historical sign.  (2) HEADER: the value compared is the paper's "Present" method; the ALM-GEBT value is the one in brackets.
+(3) STATIONS: the reader drops slabs with fewer than 24 nodes, so the last slab of two meshes may be two stations (N20 z 116.792, N30 z 117.003).  Z9b / Z9c print the station of
+each read (``main_reads.z_last`` of the reader's product) and, when the two differ by more than ``STATION_TOL_M``, no S6 statement is issued for them.
+
 Exit codes: 0; 2 usage; 3 the pre-set hash moved; 5 aeroelast not imported from the snapshot; 6 a health gate or a product check failed, or no column is readable (no table is
 written; ``refused.json`` says why); 7 stand-in identity broken, or the twin is not the corrected mesher's at the run's N.
 """
@@ -38,6 +45,7 @@ import contextlib
 import hashlib
 import io
 import json
+import math
 import os
 import re
 import runpy
@@ -82,6 +90,13 @@ ROW_LABEL = {
     "Z9c": "tip torsion deg, rigid-slab, last slab (no extrapolation)",
 }
 DELTA_ROWS = ("Z5", "Z6")
+#: T71's stated rule for the relative difference of a row (T142; the reader's ``pct`` prints the opposite sign for a negative reference)
+RULE = "(ours - Zhou) / |Zhou|"
+REFERENCE_HEAD = "Zhou Present (ALM-GEBT in brackets)"
+#: the rows read on the last rigid slab (or continued from the last two): their station is the reader's ``main_reads.z_last``
+STATION_ROWS = ("Z9b", "Z9c")
+#: two last slabs further apart than a tenth of the reader's 0.5 m slab are two stations (the same slab on two meshes: about 1 mm)
+STATION_TOL_M = 0.05
 #: README 3: the classes known from T71 that the prediction carries, and the predicted gaps [pp]
 PREDICTED_CLASS = {
     "Z1": "PASS",
@@ -204,6 +219,32 @@ def row_class(row: dict) -> str:
     return row["verdict"] + (f"; {row['reading']}" if row.get("reading") else "")
 
 
+def rule_rel_pct(row: dict) -> float:
+    """The relative difference of a row under T71's stated rule, ``RULE``: the reader's magnitude, the sign of ``ours - zhou``."""
+    return math.copysign(abs(row["rel_pct"]), row["ours"] - row["zhou"])
+
+
+def station_of(zhou: dict) -> float | None:
+    """z [m] of the last slab the reader kept on that mesh (``None``: a product that does not say)."""
+    z = (zhou.get("main_reads") or {}).get("z_last")
+    return None if z is None else float(z)
+
+
+def station_statement(zid: str, mesh: dict, stations: dict[str, float | None] | None) -> dict:
+    """``mesh`` as it is, or without its S6 statement when a ``STATION_ROWS`` row was read at two different stations."""
+    z = [(stations or {}).get(c) for c in CASES]
+    if zid not in STATION_ROWS or None in z or abs(z[1] - z[0]) <= STATION_TOL_M:
+        return mesh
+    return mesh | {
+        "s6": None,
+        "s6_inside": None,
+        "different_stations": True,
+        "stations_z_m": z,
+        "difference_of_the_two_reads": mesh["s6"],
+        "note": "two stations, not a mesh sensitivity: no S6 statement (L300)",
+    }
+
+
 def mesh_statement(zid: str, v20: float, v30: float) -> dict:
     """N30 minus N20 and the S6 statement: 0.2 pp on the deltas (Z5, Z6), 1 % of the N30 value on the others."""
     import l5tw_t5_core as C5
@@ -237,7 +278,7 @@ def prediction(col: dict[str, dict]) -> dict:
                 "row": zid,
                 "predicted": want,
                 "measured": r["verdict"],
-                "rel_pct": r["rel_pct"],
+                "rel_pct": rule_rel_pct(r),
                 "hit": r["verdict"] == want,
             }
         )
@@ -389,8 +430,15 @@ def z9a_beside(gates: dict, ring: dict | None, value: float) -> dict:
     }
 
 
-def build_rows(cols: dict[str, dict[str, dict]], stored: dict[str, dict]) -> list[dict]:
-    """One entry per Z row: T71's stored value and class, each read column, the change against T71, N30 minus N20 when both are read."""
+def build_rows(
+    cols: dict[str, dict[str, dict]],
+    stored: dict[str, dict],
+    stations: dict[str, float | None] | None = None,
+) -> list[dict]:
+    """One entry per Z row: T71's stored value and class, each read column, the change against T71, N30 minus N20 when both are read.
+
+    ``rel_pct`` follows ``RULE``; ``stations`` (case, or ``"t71"`` -> z of the last slab) is printed on the ``STATION_ROWS``."""
+    stations = stations or {}
     out = []
     for zid in ROW_LABEL:
         s = stored[zid]
@@ -402,7 +450,8 @@ def build_rows(cols: dict[str, dict[str, dict]], stored: dict[str, dict]) -> lis
             "diagnostic": zid.endswith("d"),
             "t71": {
                 "ours": s["ours"],
-                "rel_pct": s["rel_pct"],
+                "rel_pct": rule_rel_pct(s),
+                "rel_pct_t71_reader": s["rel_pct"],
                 "pp": s.get("pp"),
                 "class": row_class(s),
             },
@@ -416,15 +465,20 @@ def build_rows(cols: dict[str, dict[str, dict]], stored: dict[str, dict]) -> lis
                 )
             e["columns"][case] = {
                 "ours": r["ours"],
-                "rel_pct": r["rel_pct"],
+                "rel_pct": rule_rel_pct(r),
+                "rel_pct_t71_reader": r["rel_pct"],
                 "pp": r.get("pp"),
                 "class": row_class(r),
                 "minus_t71": r["ours"] - s["ours"],
                 "class_differs_from_t71": row_class(r) != row_class(s),
             }
+            if zid in STATION_ROWS and stations.get(case) is not None:
+                e["columns"][case]["station_z_m"] = stations[case]
+        if zid in STATION_ROWS and stations.get("t71") is not None:
+            e["t71"]["station_z_m"] = stations["t71"]
         if len(cols) == len(CASES):
             v20, v30 = (e["columns"][c]["ours"] for c in CASES)
-            e["mesh"] = mesh_statement(zid, v20, v30) | {
+            e["mesh"] = station_statement(zid, mesh_statement(zid, v20, v30), stations) | {
                 "class_differs_between_meshes": e["columns"]["zhou_n20"]["class"]
                 != e["columns"]["zhou_n30"]["class"]
             }
@@ -451,6 +505,24 @@ def _g(x, spec: str = "+.4f") -> str:
     return "" if x is None else format(x, spec)
 
 
+def _at(x: dict) -> str:
+    """The station of a ``STATION_ROWS`` read, beside its value."""
+    return f" (last slab z {x['station_z_m']:.3f})" if x.get("station_z_m") is not None else ""
+
+
+def _s6(m: dict) -> str:
+    differs = "; CLASS DIFFERS between meshes" if m["class_differs_between_meshes"] else ""
+    if m.get("different_stations"):
+        z20, z30 = m["stations_z_m"]
+        return (
+            f"DIFFERENT STATIONS (N20 z {z20:.3f}, N30 z {z30:.3f}): no S6 statement; the two reads are"
+            f" {m['difference_of_the_two_reads']:.3g} {m['s6_unit']} apart, not a mesh sensitivity (L300)"
+            + differs
+        )
+    word = "inside" if m["s6_inside"] else "OUTSIDE"
+    return f"{m['s6']:.3g} {m['s6_unit']} (limit {m['s6_limit']:g}): {word}" + differs
+
+
 def render(doc: dict) -> str:
     cases = list(CASES)
     read = [c for c in cases if doc["columns"][c]["state"] == "read"]
@@ -467,6 +539,10 @@ def render(doc: dict) -> str:
         f"Pre-set `logs/l5_twoway/t131/README.md` rev1 {doc['preset_sha256'][:16]}. Z1 - Z6 in CCBlade's integral (T71's definition, not the nodal one). Class = T71's own rule: 5 % (S5) and the spread of Zhou's two codes for Z1 - Z4, Z7 - Z9; Z5 / Z6 by gap in pp, resolved above 0.2 pp, no PASS / RED. Two meshes are a difference, not a convergence proof (README 2).",
         "",
     ]
+    L += [
+        f"Relative difference = {doc['relative_difference_rule']}",
+        "",
+    ]
     for c in cases:
         s = doc["columns"][c]
         L.append(
@@ -477,7 +553,7 @@ def render(doc: dict) -> str:
                 else ""
             )
         )
-    head = ["row", "Zhou (ALM-GEBT)", "T71 stored (rel %, class)"]
+    head = ["row", REFERENCE_HEAD, "T71 stored (rel %, class)"]
     for c in cases:
         head += [
             f"N{CASES[c]}",
@@ -493,7 +569,7 @@ def render(doc: dict) -> str:
             f"{e['id']}{' (diag)' if e['diagnostic'] else ''} {e['row']}",
             _g(e["zhou"])
             + (f" ({_g(e['zhou_alm_gebt'], '+.2f')})" if e["zhou_alm_gebt"] is not None else ""),
-            f"{_g(t['ours'])} ({_g(t['pp'], '+.3f') + ' pp' if t['pp'] is not None else _g(t['rel_pct'], '+.2f')}, {t['class']})",
+            f"{_g(t['ours'])}{_at(t)} ({_g(t['pp'], '+.3f') + ' pp' if t['pp'] is not None else _g(t['rel_pct'], '+.2f')}, {t['class']})",
         ]
         for c in cases:
             x = e["columns"].get(c)
@@ -501,7 +577,7 @@ def render(doc: dict) -> str:
                 [doc["columns"][c]["state"].split(" (")[0]] * 4
                 if x is None
                 else [
-                    _g(x["ours"]),
+                    _g(x["ours"]) + _at(x),
                     (_g(x["pp"], "+.3f") + " pp")
                     if x["pp"] is not None
                     else _g(x["rel_pct"], "+.2f"),
@@ -510,16 +586,7 @@ def render(doc: dict) -> str:
                 ]
             )
         m = e.get("mesh")
-        cell += (
-            ["", "needs both meshes"]
-            if m is None
-            else [
-                _g(m["n30_minus_n20"]),
-                f"{m['s6']:.3g} {m['s6_unit']} (limit {m['s6_limit']:g}): "
-                + ("inside" if m["s6_inside"] else "OUTSIDE")
-                + ("; CLASS DIFFERS between meshes" if m["class_differs_between_meshes"] else ""),
-            ]
-        )
+        cell += ["", "needs both meshes"] if m is None else [_g(m["n30_minus_n20"]), _s6(m)]
         L.append("| " + " | ".join(cell) + " |")
     L += ["", "## Prediction of the pre-set (README 3)", ""]
     for c in read:
@@ -984,7 +1051,7 @@ def cmd_table(a, job_state=None) -> int:
         )
     job_state = job_state or T107.job_state
     requested = a.case or list(CASES)
-    columns, cols, why, checks, z9a, pred = {}, {}, [], {}, {}, {}
+    columns, cols, why, checks, z9a, pred, stations = {}, {}, [], {}, {}, {}, {}
     for c, n in CASES.items():
         g, bad = health_of(c, mode)
         job = (
@@ -1017,6 +1084,7 @@ def cmd_table(a, job_state=None) -> int:
         )
         why += [f"{c}: product check failed: {k}" for k, ok in checks[c].items() if not ok]
         cols[c] = rows_by_id(zhou)
+        stations[c] = station_of(zhou)
         ring = load(d / "ring.json") if (d / "ring.json").exists() else None
         if ring and ring.get("means_sha256") != sha(d / "means.npz"):
             ring = {"pass": False, "why": "the ring product is of another field"}
@@ -1037,12 +1105,17 @@ def cmd_table(a, job_state=None) -> int:
         )
     if why:
         return refuse(mode.base, EXIT_REFUSED, why)
-    rows = build_rows(cols, rows_by_id(load(T71 / "zhou.json")))
+    stored = load(T71 / "zhou.json")
+    rows = build_rows(cols, rows_by_id(stored), stations | {"t71": station_of(stored)})
     doc = {
         "stand_in": mode.stand_in,
         "estimator": mode.estimator,
         "preset_sha256": sha(BASE / "README.md"),
         "definition": "Z1 - Z6 CCBlade's integral; rows, references, bands and classes of logs/l5_twoway/t71/README.md section 2",
+        "relative_difference_rule": RULE
+        + " (T71's stated rule; T142). The reader's products (`zhou.md` / `zhou.json` of T71 and of each case folder) keep their historical sign,"
+        " which is the opposite one for the rows with a negative reference (Z8, Z8d, Z9a, Z9b, Z9c; Z5 / Z6 are judged by their gap in pp):"
+        ' `rel_pct_t71_reader` of `result.json`. The reference compared is the paper\'s "Present" method; the ALM-GEBT value is the one in brackets.',
         "columns": columns,
         "checks": checks,
         "rows": rows,

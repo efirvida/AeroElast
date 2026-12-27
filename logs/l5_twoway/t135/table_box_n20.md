@@ -1,3 +1,10 @@
+> **STATUS UPDATE 2026-12-27 (T142; added at the top, nothing below this block was changed).**
+> The title and the box_n30 row below say "run not finished". That was true when this table was written; it is not now: run 11801339 (box_n30) COMPLETED 0:0, FAILED one
+> health gate of the pre-set (`converged_ok`: 5998 converged windows against the minimum 5999; windows 43 and 45 at the iteration cap, t = 0.43 / 0.45 s) and by the pre-set
+> none of its rows is read (L315; gate failure confirmed by the verifier, L316). By the user's decision S28 it was read as a LABELLED DIAGNOSTIC outside the pre-set (L318):
+> `diagnostic_n30/table_diagnostic_box_n30.md`; it is not a column of this table and no mesh statement is issued. The N20 numbers below are unchanged (verified, L316).
+> Not regenerated: `tools/l5tw_t135_read.py table --case box_n20` words every case it does not read as "run not finished" (`_health_lines`), so a regeneration would print the same text.
+
 # L5 T135: BEM fed by the box_skin read beside the accepted flat_cut table (T128), box_n20 only (the other run not finished)
 
 Rows, references (OpenFAST BeamDyn style 0R), bands and classes: T128's, unchanged. Box column: the coupled runs whose BEM is fed by `twist_estimator: box_skin` over the whole span; their W rows are the read that fed the BEM (a box read; a fallback strip reads the ring). Cut column: `logs/l5_twoway/t128/result.json`, the `flat_cut` partner that differs by the one estimator line. Two meshes are a difference, not a convergence proof; a row nearer to OpenFAST is not thereby more correct.

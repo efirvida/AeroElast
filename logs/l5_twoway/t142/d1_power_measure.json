@@ -1,0 +1,170 @@
+{
+ "cut_n20": {
+  "stored": {
+   "D1": -4.14057209278243,
+   "D2": -4.139779258053069
+  },
+  "omega_rigid_twin_rad_s": 0.7916813487046279,
+  "D1_csv_power_pp": -4.14057209278243,
+  "D2_pp": -4.139779258053069,
+  "D1_omega_x_torque_pp": -4.139779258053074,
+  "D1_minus_D2_now_pp": -0.0007928347293617577,
+  "D1_minus_D2_proposed_pp": -5.329070518200751e-15,
+  "move_of_D1_pp": 0.0007928347293564286,
+  "flex_power_csv_over_omega_x_torque_minus_1": -8.270737572035891e-06,
+  "D1_row_now": {
+   "ours": -4.14057209278243,
+   "stored": -2.726052125374867,
+   "q0": -3.961826764454784,
+   "loose": -3.961215406009533,
+   "rel_stored": 51.88895524927091,
+   "verdict_stored": "RED",
+   "gap_stored": -1.4145199674075633,
+   "rel_q0": 4.5116896561792075,
+   "verdict_q0": "PASS",
+   "gap_q0": -0.1787453283276461,
+   "rel_loose": 4.5278195803438726,
+   "verdict_loose": "PASS",
+   "gap_loose": -0.1793566867728975
+  },
+  "D1_row_proposed": {
+   "ours": -4.139779258053074,
+   "stored": -2.726052125374867,
+   "q0": -3.961826764454784,
+   "loose": -3.961215406009533,
+   "rel_stored": 51.85987162603507,
+   "verdict_stored": "RED",
+   "gap_stored": -1.4137271326782068,
+   "rel_q0": 4.491677808703454,
+   "verdict_q0": "PASS",
+   "gap_q0": -0.17795249359828968,
+   "rel_loose": 4.507804644318081,
+   "verdict_loose": "PASS",
+   "gap_loose": -0.17856385204354108
+  },
+  "strings_that_change": [],
+  "cause": {
+   "run": "/scratch/leahk/eduardo.donestevez/l5_twoway/t126/cut_n20-11800099",
+   "n_samples_window": 794,
+   "window_s": [
+    52.07,
+    60.0
+   ],
+   "window_minus_one_revolution_s": 0.0034920634920636573,
+   "csv_omega_column_mean (4 decimals)": 0.7917,
+   "single_blade_power_over_omega_torque_minus_1 (window mean)": 2.2275983280195533e-09,
+   "rotor_equivalent_column_rebuilt_from_single_blade_max_rel": 3.9890219882821043e-07,
+   "mean_rotor_equivalent_over_3_x_mean_single_minus_1": -8.27296515204523e-06,
+   "phase_window_means_over_current_window_minus_1 (power, lag 0, T/3, 2T/3)": [
+    0.0,
+    -2.1456454601942454e-05,
+    -3.3802437453545053e-06
+   ],
+   "phase_window_means_over_current_window_minus_1 (torque, same windows)": [
+    0.0,
+    -2.1456264755914667e-05,
+    -3.379799044189724e-06
+   ],
+   "phase_windows_s": [
+    [
+     52.07,
+     60.0
+    ],
+    [
+     49.424497354497355,
+     57.354497354497354
+    ],
+    [
+     46.77899470899471,
+     54.70899470899471
+    ]
+   ],
+   "mean_of_the_three_torque_windows_over_current_minus_1": -8.278687933405138e-06,
+   "torque_previous_revolution_over_last_minus_1": 3.411912331108269e-06
+  }
+ },
+ "cut_n30": {
+  "stored": {
+   "D1": -4.122501431539246,
+   "D2": -4.121636339497394
+  },
+  "omega_rigid_twin_rad_s": 0.7916813487046279,
+  "D1_csv_power_pp": -4.122501431539246,
+  "D2_pp": -4.121636339497394,
+  "D1_omega_x_torque_pp": -4.121636339497394,
+  "D1_minus_D2_now_pp": -0.0008650920418515895,
+  "D1_minus_D2_proposed_pp": 0.0,
+  "move_of_D1_pp": 0.0008650920418515895,
+  "flex_power_csv_over_omega_x_torque_minus_1": -9.02280774117692e-06,
+  "D1_row_now": {
+   "ours": -4.122501431539246,
+   "stored": -2.726052125374867,
+   "q0": -3.961826764454784,
+   "loose": -3.961215406009533,
+   "rel_stored": 51.226067659008876,
+   "verdict_stored": "RED",
+   "gap_stored": -1.3964493061643788,
+   "rel_q0": 4.055570236589423,
+   "verdict_q0": "PASS",
+   "gap_q0": -0.16067466708446165,
+   "rel_loose": 4.071629765072293,
+   "verdict_loose": "PASS",
+   "gap_loose": -0.16128602552971305
+  },
+  "D1_row_proposed": {
+   "ours": -4.121636339497394,
+   "stored": -2.726052125374867,
+   "q0": -3.961826764454784,
+   "loose": -3.961215406009533,
+   "rel_stored": 51.1943334146854,
+   "verdict_stored": "RED",
+   "gap_stored": -1.3955842141225272,
+   "rel_q0": 4.033734550849366,
+   "verdict_q0": "PASS",
+   "gap_q0": -0.15980957504261006,
+   "rel_loose": 4.049790709298162,
+   "verdict_loose": "PASS",
+   "gap_loose": -0.16042093348786146
+  },
+  "strings_that_change": [],
+  "cause": {
+   "run": "/scratch/leahk/eduardo.donestevez/l5_twoway/t126/cut_n30-11800097",
+   "n_samples_window": 794,
+   "window_s": [
+    52.07,
+    60.0
+   ],
+   "window_minus_one_revolution_s": 0.0034920634920636573,
+   "csv_omega_column_mean (4 decimals)": 0.7917,
+   "single_blade_power_over_omega_torque_minus_1 (window mean)": -5.608010722468748e-10,
+   "rotor_equivalent_column_rebuilt_from_single_blade_max_rel": 3.8137718072484006e-07,
+   "mean_rotor_equivalent_over_3_x_mean_single_minus_1": -9.02224694532272e-06,
+   "phase_window_means_over_current_window_minus_1 (power, lag 0, T/3, 2T/3)": [
+    0.0,
+    -2.196159485523541e-05,
+    -5.102702703929651e-06
+   ],
+   "phase_window_means_over_current_window_minus_1 (torque, same windows)": [
+    0.0,
+    -2.1961693099425972e-05,
+    -5.103696621988618e-06
+   ],
+   "phase_windows_s": [
+    [
+     52.07,
+     60.0
+    ],
+    [
+     49.424497354497355,
+     57.354497354497354
+    ],
+    [
+     46.77899470899471,
+     54.70899470899471
+    ]
+   ],
+   "mean_of_the_three_torque_windows_over_current_minus_1": -9.021796573804863e-06,
+   "torque_previous_revolution_over_last_minus_1": -1.373051397801639e-06
+  }
+ }
+}

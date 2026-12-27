@@ -305,7 +305,7 @@ def world(tmp_path, monkeypatch):
     monkeypatch.setattr(K, "BASE", base)
     monkeypatch.setattr(K, "RUNS", runs)
 
-    def put(case: str, shift=None, failed=(), fallback=(0,)):
+    def put(case: str, shift=None, failed=(), fallback=(0,), z_last=None):
         n, d, run = K.CASES[case], base / case, runs[case]
         d.mkdir(exist_ok=True)
         rigid = {
@@ -325,6 +325,8 @@ def world(tmp_path, monkeypatch):
                 k: rigid[k] for k in ("nodes", "elements", "thrust_N", "torque_Nm", "power_W")
             }
         }
+        if z_last is not None:
+            zhou["main_reads"] = zhou["main_reads"] | {"z_last": z_last}
         K.write(d / "zhou.json", zhou)
         K.write(d / "report.json", {"base": {"runs": {"n20": {"run_dir": str(run)}}}})
         (d / "means.npz").write_bytes(b"field")
@@ -469,3 +471,107 @@ def test_ready_and_health_refuse_before_opening_anything_when_the_preset_moved(w
     (world.base / "README.md").write_text("moved\n")
     assert K.ready(["zhou_n20"], K.Mode(False))[0] == K.EXIT_PRESET
     assert K.cmd_health(Namespace(case="zhou_n20", stand_in=False)) == K.EXIT_PRESET
+
+
+# ------------------------------------------------------------------ T142: sign rule, header, Z9b / Z9c stations
+def reader_pct(x: float, ref: float) -> float:
+    """The ``pct`` of T71's reader (``l5tw_t5d_core.pct``): wrong sign for a negative reference."""
+    return 100.0 * (x / ref - 1.0)
+
+
+def test_relative_difference_follows_t71s_stated_rule_with_the_readers_magnitude():
+    by = K.rows_by_id(STORED)
+    for zid, r in by.items():
+        rel = K.rule_rel_pct(r)
+        assert abs(rel) == abs(r["rel_pct"]), zid  # the magnitude is the reader's, bit for bit
+        assert rel == pytest.approx(100.0 * (r["ours"] - r["zhou"]) / abs(r["zhou"]), rel=1e-12)
+    # the stored reader products carry the opposite sign exactly where the reference is negative
+    flipped = sorted(z for z, r in by.items() if K.rule_rel_pct(r) != r["rel_pct"])
+    assert flipped == sorted(z for z, r in by.items() if r["zhou"] < 0)
+    assert {"Z8", "Z8d", "Z9a", "Z9b", "Z9c"} <= set(flipped)
+    assert K.rule_rel_pct(by["Z8"]) < 0 < by["Z8"]["rel_pct"]  # our tip edge is larger in magnitude
+    assert K.rule_rel_pct(by["Z9b"]) > 0 > by["Z9b"]["rel_pct"]
+    # a row already written with the rule (or by any other convention) is not flipped twice
+    r = dict(by["Z8"], rel_pct=-by["Z8"]["rel_pct"])
+    assert K.rule_rel_pct(r) == K.rule_rel_pct(by["Z8"])
+    assert reader_pct(by["Z8"]["ours"], by["Z8"]["zhou"]) == pytest.approx(by["Z8"]["rel_pct"])
+
+
+def test_rows_and_prediction_carry_the_rule_sign_and_keep_the_readers_value():
+    by = K.rows_by_id(STORED)
+    rows = {e["id"]: e for e in K.build_rows({"zhou_n20": by}, by)}
+    for zid, e in rows.items():
+        x = e["columns"]["zhou_n20"]
+        assert x["rel_pct"] == e["t71"]["rel_pct"] == K.rule_rel_pct(by[zid])
+        assert x["rel_pct_t71_reader"] == e["t71"]["rel_pct_t71_reader"] == by[zid]["rel_pct"]
+        assert x["class"] == K.row_class(by[zid])  # no class moves with the sign
+    p = {i["row"]: i for i in K.prediction(by)["items"]}
+    assert p["Z8"]["rel_pct"] == K.rule_rel_pct(by["Z8"]) < 0 and p["Z8"]["measured"] == "RED"
+    assert p["Z1"]["rel_pct"] == by["Z1"]["rel_pct"]
+
+
+def test_table_heads_the_reference_as_the_papers_present_method(world, capsys):
+    world.put("zhou_n20")
+    assert table(done=("zhou_n20",)) == 0
+    md = (world.base / "table.md").read_text()
+    head = next(ln for ln in md.splitlines() if ln.startswith("| row |"))
+    assert "| Zhou Present (ALM-GEBT in brackets) |" in head and "| Zhou (ALM-GEBT) |" not in md
+    assert "(ours - Zhou) / |Zhou|" in md and "historical sign" in md
+    by = K.rows_by_id(STORED)
+    z8 = next(ln for ln in md.splitlines() if ln.startswith("| Z8 "))
+    assert (
+        f"| {K.rule_rel_pct(by['Z8']):+.2f} |" in z8 and f"| {by['Z8']['rel_pct']:+.2f} |" not in z8
+    )
+    doc = K.load(world.base / "result.json")
+    assert doc["relative_difference_rule"].startswith("(ours - Zhou) / |Zhou|")
+
+
+def test_z9_slab_rows_read_at_different_stations_get_no_s6_statement():
+    by = K.rows_by_id(STORED)
+    n30 = K.rows_by_id(moved({"Z9b": -0.34, "Z9c": -0.36, "Z7": 0.01}))
+    cols = {"zhou_n20": by, "zhou_n30": n30}
+    apart = {"zhou_n20": 116.792, "zhou_n30": 117.003}
+    two = {e["id"]: e for e in K.build_rows(cols, by, stations=apart)}
+    for zid in K.STATION_ROWS:
+        m = two[zid]["mesh"]
+        assert m["different_stations"] and m["s6"] is None and m["s6_inside"] is None
+        assert m["stations_z_m"] == [116.792, 117.003]
+        # the number the old table printed as S6 is kept, named for what it is
+        old = K.mesh_statement(zid, by[zid]["ours"], n30[zid]["ours"])
+        assert (
+            m["difference_of_the_two_reads"] == old["s6"]
+            and m["n30_minus_n20"] == old["n30_minus_n20"]
+        )
+        assert two[zid]["columns"]["zhou_n30"]["station_z_m"] == 117.003
+    # every other row keeps its S6 statement, also the axis reads that use the same slabs
+    assert two["Z7"]["mesh"]["s6_inside"] is True and "different_stations" not in two["Z7"]["mesh"]
+    assert "station_z_m" not in two["Z7"]["columns"]["zhou_n30"]
+    # the same slab on both meshes (centres 1 mm apart) is one station: the S6 statement stands
+    same = {"zhou_n20": 116.7925, "zhou_n30": 116.7915}
+    one = {e["id"]: e for e in K.build_rows(cols, by, stations=same)}
+    assert (
+        one["Z9b"]["mesh"]["s6"]
+        == K.mesh_statement("Z9b", by["Z9b"]["ours"], n30["Z9b"]["ours"])["s6"]
+    )
+    assert not one["Z9b"]["mesh"].get("different_stations")
+    # no station known (a product without it): nothing is claimed, the statement is the old one
+    none = {e["id"]: e for e in K.build_rows(cols, by)}
+    assert none["Z9c"]["mesh"]["s6"] is not None
+
+
+def test_table_prints_the_station_of_each_z9_slab_read(world, capsys):
+    world.put("zhou_n20", {"Z5": 0.4, "Z6": 0.2}, z_last=116.79248)
+    world.put("zhou_n30", {"Z5": 0.4, "Z6": 0.2, "Z9b": -0.34, "Z9c": -0.36}, z_last=117.00319)
+    assert table() == 0
+    md = (world.base / "table.md").read_text()
+    for zid in ("Z9b", "Z9c"):
+        ln = next(x for x in md.splitlines() if x.startswith(f"| {zid} "))
+        assert "(last slab z 116.792)" in ln and "(last slab z 117.003)" in ln
+        assert "DIFFERENT STATIONS" in ln and "no S6 statement" in ln
+        assert "OUTSIDE" not in ln and "inside" not in ln.split("|")[-2]
+        assert "CLASS DIFFERS between meshes" in ln  # a fact of the two reads, kept
+    z7 = next(x for x in md.splitlines() if x.startswith("| Z7 "))
+    assert "last slab" not in z7 and "(limit 1): inside" in z7
+    assert "0.75 m inboard" not in md
+    rows = {e["id"]: e for e in K.load(world.base / "result.json")["rows"]}
+    assert rows["Z9b"]["mesh"]["stations_z_m"] == [116.79248, 117.00319]

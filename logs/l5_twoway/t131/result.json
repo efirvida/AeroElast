@@ -3,6 +3,7 @@
  "estimator": "flat_cut",
  "preset_sha256": "d34c05136c39b97dc145b7483b431b93b6c285e8c140e59326a6725d60cc43ce",
  "definition": "Z1 - Z6 CCBlade's integral; rows, references, bands and classes of logs/l5_twoway/t71/README.md section 2",
+ "relative_difference_rule": "(ours - Zhou) / |Zhou| (T71's stated rule; T142). The reader's products (`zhou.md` / `zhou.json` of T71 and of each case folder) keep their historical sign, which is the opposite one for the rows with a negative reference (Z8, Z8d, Z9a, Z9b, Z9c; Z5 / Z6 are judged by their gap in pp): `rel_pct_t71_reader` of `result.json`. The reference compared is the paper's \"Present\" method; the ALM-GEBT value is the one in brackets.",
  "columns": {
   "zhou_n20": {
    "state": "read",
@@ -73,6 +74,7 @@
    "t71": {
     "ours": 2.5444669189532867,
     "rel_pct": 0.5718149783907833,
+    "rel_pct_t71_reader": 0.5718149783907833,
     "pp": null,
     "class": "PASS"
    },
@@ -80,6 +82,7 @@
     "zhou_n20": {
      "ours": 2.5444669189532867,
      "rel_pct": 0.5718149783907833,
+     "rel_pct_t71_reader": 0.5718149783907833,
      "pp": null,
      "class": "PASS",
      "minus_t71": 0.0,
@@ -88,6 +91,7 @@
     "zhou_n30": {
      "ours": 2.5444669189532867,
      "rel_pct": 0.5718149783907833,
+     "rel_pct_t71_reader": 0.5718149783907833,
      "pp": null,
      "class": "PASS",
      "minus_t71": 0.0,
@@ -112,6 +116,7 @@
    "t71": {
     "ours": 16.39565856445036,
     "rel_pct": 1.7731754466192573,
+    "rel_pct_t71_reader": 1.7731754466192573,
     "pp": null,
     "class": "PASS"
    },
@@ -119,6 +124,7 @@
     "zhou_n20": {
      "ours": 16.39565856445036,
      "rel_pct": 1.7731754466192573,
+     "rel_pct_t71_reader": 1.7731754466192573,
      "pp": null,
      "class": "PASS",
      "minus_t71": 0.0,
@@ -127,6 +133,7 @@
     "zhou_n30": {
      "ours": 16.39565856445036,
      "rel_pct": 1.7731754466192573,
+     "rel_pct_t71_reader": 1.7731754466192573,
      "pp": null,
      "class": "PASS",
      "minus_t71": 0.0,
@@ -151,6 +158,7 @@
    "t71": {
     "ours": 2.250767667506297,
     "rel_pct": 2.307621250286229,
+    "rel_pct_t71_reader": 2.307621250286229,
     "pp": null,
     "class": "PASS"
    },
@@ -158,6 +166,7 @@
     "zhou_n20": {
      "ours": 2.257532510075567,
      "rel_pct": 2.61511409434394,
+     "rel_pct_t71_reader": 2.61511409434394,
      "pp": null,
      "class": "PASS",
      "minus_t71": 0.006764842569269902,
@@ -166,6 +175,7 @@
     "zhou_n30": {
      "ours": 2.259885666246851,
      "rel_pct": 2.722075738493235,
+     "rel_pct_t71_reader": 2.722075738493235,
      "pp": null,
      "class": "PASS",
      "minus_t71": 0.009117998740554079,
@@ -190,6 +200,7 @@
    "t71": {
     "ours": 15.273029420654911,
     "rel_pct": 3.4758090830278476,
+    "rel_pct_t71_reader": 3.4758090830278476,
     "pp": null,
     "class": "PASS"
    },
@@ -197,6 +208,7 @@
     "zhou_n20": {
      "ours": 15.291992367758185,
      "rel_pct": 3.60428433440505,
+     "rel_pct_t71_reader": 3.60428433440505,
      "pp": null,
      "class": "PASS",
      "minus_t71": 0.018962947103274175,
@@ -205,6 +217,7 @@
     "zhou_n30": {
      "ours": 15.298659924433249,
      "rel_pct": 3.6494574826100967,
+     "rel_pct_t71_reader": 3.6494574826100967,
      "pp": null,
      "class": "PASS",
      "minus_t71": 0.025630503778337754,
@@ -228,14 +241,16 @@
    "diagnostic": false,
    "t71": {
     "ours": -11.542663386946595,
-    "rel_pct": -11.506247366742684,
+    "rel_pct": 11.506247366742684,
+    "rel_pct_t71_reader": -11.506247366742684,
     "pp": 1.5008148739229572,
     "class": "resolved gap (> 0.2 pp), to explain"
    },
    "columns": {
     "zhou_n20": {
      "ours": -11.276798560059687,
-     "rel_pct": -13.544544372875645,
+     "rel_pct": 13.544544372875645,
+     "rel_pct_t71_reader": -13.544544372875645,
      "pp": 1.7666797008098651,
      "class": "resolved gap (> 0.2 pp), to explain",
      "minus_t71": 0.26586482688690793,
@@ -243,7 +258,8 @@
     },
     "zhou_n30": {
      "ours": -11.18431725665755,
-     "rel_pct": -14.25356769895869,
+     "rel_pct": 14.25356769895869,
+     "rel_pct_t71_reader": -14.25356769895869,
      "pp": 1.8591610042120017,
      "class": "resolved gap (> 0.2 pp), to explain",
      "minus_t71": 0.3583461302890445,
@@ -267,14 +283,16 @@
    "diagnostic": false,
    "t71": {
     "ours": -6.847112236342701,
-    "rel_pct": -18.291127312977085,
+    "rel_pct": 18.291127312977085,
+    "rel_pct_t71_reader": -18.291127312977085,
     "pp": 1.5327760318137216,
     "class": "resolved gap (> 0.2 pp), to explain"
    },
    "columns": {
     "zhou_n20": {
      "ours": -6.73145389283224,
-     "rel_pct": -19.671316878868584,
+     "rel_pct": 19.671316878868584,
+     "rel_pct_t71_reader": -19.671316878868584,
      "pp": 1.6484343753241824,
      "class": "resolved gap (> 0.2 pp), to explain",
      "minus_t71": 0.11565834351046078,
@@ -282,7 +300,8 @@
     },
     "zhou_n30": {
      "ours": -6.6907872941173725,
-     "rel_pct": -20.156604956865998,
+     "rel_pct": 20.156604956865998,
+     "rel_pct_t71_reader": -20.156604956865998,
      "pp": 1.6891009740390501,
      "class": "resolved gap (> 0.2 pp), to explain",
      "minus_t71": 0.15632494222532856,
@@ -307,6 +326,7 @@
    "t71": {
     "ours": 13.778244905856136,
     "rel_pct": -0.5898635941115726,
+    "rel_pct_t71_reader": -0.5898635941115726,
     "pp": null,
     "class": "PASS; inside the reference's own spread"
    },
@@ -314,6 +334,7 @@
     "zhou_n20": {
      "ours": 13.8440081382226,
      "rel_pct": -0.11538139810532977,
+     "rel_pct_t71_reader": -0.11538139810532977,
      "pp": null,
      "class": "PASS; inside the reference's own spread",
      "minus_t71": 0.06576323236646431,
@@ -322,6 +343,7 @@
     "zhou_n30": {
      "ours": 13.858078349024105,
      "rel_pct": -0.013864725655809984,
+     "rel_pct_t71_reader": -0.013864725655809984,
      "pp": null,
      "class": "PASS; inside the reference's own spread",
      "minus_t71": 0.07983344316796881,
@@ -346,6 +368,7 @@
    "t71": {
     "ours": 13.781980138539042,
     "rel_pct": -0.5629138633546638,
+    "rel_pct_t71_reader": -0.5629138633546638,
     "pp": null,
     "class": "PASS; inside the reference's own spread"
    },
@@ -353,6 +376,7 @@
     "zhou_n20": {
      "ours": 13.847780629722921,
      "rel_pct": -0.08816284471196978,
+     "rel_pct_t71_reader": -0.08816284471196978,
      "pp": null,
      "class": "PASS; inside the reference's own spread",
      "minus_t71": 0.06580049118387876,
@@ -361,6 +385,7 @@
     "zhou_n30": {
      "ours": 13.85961267002519,
      "rel_pct": -0.002794588562837763,
+     "rel_pct_t71_reader": -0.002794588562837763,
      "pp": null,
      "class": "PASS; inside the reference's own spread",
      "minus_t71": 0.07763253148614702,
@@ -384,14 +409,16 @@
    "diagnostic": false,
    "t71": {
     "ours": -1.3918737317762777,
-    "rel_pct": 14.088010801334239,
+    "rel_pct": -14.088010801334239,
+    "rel_pct_t71_reader": 14.088010801334239,
     "pp": null,
     "class": "RED; outside the reference's own spread"
    },
    "columns": {
     "zhou_n20": {
      "ours": -1.3966675915267384,
-     "rel_pct": 14.480950125142499,
+     "rel_pct": -14.480950125142499,
+     "rel_pct_t71_reader": 14.480950125142499,
      "pp": null,
      "class": "RED; outside the reference's own spread",
      "minus_t71": -0.0047938597504606495,
@@ -399,7 +426,8 @@
     },
     "zhou_n30": {
      "ours": -1.3995187780626204,
-     "rel_pct": 14.714653939559042,
+     "rel_pct": -14.714653939559042,
+     "rel_pct_t71_reader": 14.714653939559042,
      "pp": null,
      "class": "RED; outside the reference's own spread",
      "minus_t71": -0.0076450462863426605,
@@ -423,14 +451,16 @@
    "diagnostic": true,
    "t71": {
     "ours": -1.406249090302267,
-    "rel_pct": 15.266318877235019,
+    "rel_pct": -15.266318877235019,
+    "rel_pct_t71_reader": 15.266318877235019,
     "pp": null,
     "class": "RED; outside the reference's own spread"
    },
    "columns": {
     "zhou_n20": {
      "ours": -1.4108903526448362,
-     "rel_pct": 15.646750216789851,
+     "rel_pct": -15.646750216789851,
+     "rel_pct_t71_reader": 15.646750216789851,
      "pp": null,
      "class": "RED; outside the reference's own spread",
      "minus_t71": -0.004641262342569119,
@@ -438,7 +468,8 @@
     },
     "zhou_n30": {
      "ours": -1.4129667335012595,
-     "rel_pct": 15.816945368955704,
+     "rel_pct": -15.816945368955704,
+     "rel_pct_t71_reader": 15.816945368955704,
      "pp": null,
      "class": "RED; outside the reference's own spread",
      "minus_t71": -0.0067176431989923735,
@@ -462,14 +493,16 @@
    "diagnostic": false,
    "t71": {
     "ours": -3.7636347921424256,
-    "rel_pct": 4.5454108928451475,
+    "rel_pct": -4.5454108928451475,
+    "rel_pct_t71_reader": 4.5454108928451475,
     "pp": null,
     "class": "PASS; inside the reference's own spread"
    },
    "columns": {
     "zhou_n20": {
      "ours": -3.6259351188958036,
-     "rel_pct": 0.720419969327879,
+     "rel_pct": -0.720419969327879,
+     "rel_pct_t71_reader": 0.720419969327879,
      "pp": null,
      "class": "PASS; inside the reference's own spread",
      "minus_t71": 0.13769967324662202,
@@ -477,7 +510,8 @@
     },
     "zhou_n30": {
      "ours": -3.6049548643202747,
-     "rel_pct": 0.13763512000761757,
+     "rel_pct": -0.13763512000761757,
+     "rel_pct_t71_reader": 0.13763512000761757,
      "pp": null,
      "class": "PASS; inside the reference's own spread",
      "minus_t71": 0.1586799278221509,
@@ -501,34 +535,47 @@
    "diagnostic": false,
    "t71": {
     "ours": -3.331955975182271,
-    "rel_pct": -7.445667356048025,
+    "rel_pct": 7.445667356048025,
+    "rel_pct_t71_reader": -7.445667356048025,
     "pp": null,
-    "class": "RED; outside the reference's own spread"
+    "class": "RED; outside the reference's own spread",
+    "station_z_m": 116.79248275661081
    },
    "columns": {
     "zhou_n20": {
      "ours": -3.2175475379533642,
-     "rel_pct": -10.623679501295435,
+     "rel_pct": 10.623679501295435,
+     "rel_pct_t71_reader": -10.623679501295435,
      "pp": null,
      "class": "RED; outside the reference's own spread",
      "minus_t71": 0.11440843722890692,
-     "class_differs_from_t71": false
+     "class_differs_from_t71": false,
+     "station_z_m": 116.79248275661081
     },
     "zhou_n30": {
      "ours": -3.5612219625180264,
-     "rel_pct": -1.0771677078326047,
+     "rel_pct": 1.0771677078326047,
+     "rel_pct_t71_reader": -1.0771677078326047,
      "pp": null,
      "class": "PASS; inside the reference's own spread",
      "minus_t71": -0.2292659873357552,
-     "class_differs_from_t71": true
+     "class_differs_from_t71": true,
+     "station_z_m": 117.00319428590856
     }
    },
    "mesh": {
     "n30_minus_n20": -0.34367442456466213,
-    "s6": 9.650463469613701,
+    "s6": null,
     "s6_unit": "%",
     "s6_limit": 1.0,
-    "s6_inside": false,
+    "s6_inside": null,
+    "different_stations": true,
+    "stations_z_m": [
+     116.79248275661081,
+     117.00319428590856
+    ],
+    "difference_of_the_two_reads": 9.650463469613701,
+    "note": "two stations, not a mesh sensitivity: no S6 statement (L300)",
     "class_differs_between_meshes": true
    }
   },
@@ -540,34 +587,47 @@
    "diagnostic": false,
    "t71": {
     "ours": -3.3156447247748004,
-    "rel_pct": -7.898757645144439,
+    "rel_pct": 7.898757645144439,
+    "rel_pct_t71_reader": -7.898757645144439,
     "pp": null,
-    "class": "RED; outside the reference's own spread"
+    "class": "RED; outside the reference's own spread",
+    "station_z_m": 116.79248275661081
    },
    "columns": {
     "zhou_n20": {
      "ours": -3.2048503201281684,
-     "rel_pct": -10.976379996439768,
+     "rel_pct": 10.976379996439768,
+     "rel_pct_t71_reader": -10.976379996439768,
      "pp": null,
      "class": "RED; outside the reference's own spread",
      "minus_t71": 0.11079440464663204,
-     "class_differs_from_t71": false
+     "class_differs_from_t71": false,
+     "station_z_m": 116.79248275661081
     },
     "zhou_n30": {
      "ours": -3.5677916375234844,
-     "rel_pct": -0.8946767354587659,
+     "rel_pct": 0.8946767354587659,
+     "rel_pct_t71_reader": -0.8946767354587659,
      "pp": null,
      "class": "PASS; inside the reference's own spread",
      "minus_t71": -0.25214691274868395,
-     "class_differs_from_t71": true
+     "class_differs_from_t71": true,
+     "station_z_m": 117.00319428590856
     }
    },
    "mesh": {
     "n30_minus_n20": -0.362941317395316,
-    "s6": 10.172716186061947,
+    "s6": null,
     "s6_unit": "%",
     "s6_limit": 1.0,
-    "s6_inside": false,
+    "s6_inside": null,
+    "different_stations": true,
+    "stations_z_m": [
+     116.79248275661081,
+     117.00319428590856
+    ],
+    "difference_of_the_two_reads": 10.172716186061947,
+    "note": "two stations, not a mesh sensitivity: no S6 statement (L300)",
     "class_differs_between_meshes": true
    }
   }
@@ -616,7 +676,7 @@
      "row": "Z8",
      "predicted": "RED",
      "measured": "RED",
-     "rel_pct": 14.480950125142499,
+     "rel_pct": -14.480950125142499,
      "hit": true
     },
     {
@@ -679,7 +739,7 @@
      "row": "Z8",
      "predicted": "RED",
      "measured": "RED",
-     "rel_pct": 14.714653939559042,
+     "rel_pct": -14.714653939559042,
      "hit": true
     },
     {

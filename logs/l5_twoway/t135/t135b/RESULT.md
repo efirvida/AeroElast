@@ -1,3 +1,8 @@
+> **STATUS UPDATE 2026-12-27 (T142; added at the top, nothing below this block was changed).**
+> The line below "Independent verification: none of these numbers was verified by a second reader" (line 113 before this block) is superseded: T135b was independently verified,
+> PASS (L316 of `odd/tasks/l5-two-way.md`: the 12 twins differ only in `BlTwist`; shifts and additivity reproduce; "all of the read term's D3 effect is made outboard of
+> 0.7 / 0.8 R" holds as a net statement). What L316 lists as NOT SHOWN stays not shown. No number of this file moved.
+
 # L5 T135b RESULT: the split of the box feed between the span inboard and outboard of 0.7 R (2026-12-26)
 
 **FIXED-FIELD ESTIMATE.** Fixed-geometry OpenFAST / AeroDyn twins on the stored mean field of the T126 `cut` runs; only the twist profile handed
