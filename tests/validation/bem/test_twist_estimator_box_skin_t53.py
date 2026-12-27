@@ -1,4 +1,4 @@
-"""``bem.twist_estimator: box_skin`` against the T53 tool's stored ``skin_between_arc`` reads on the time-mean deformed state of run 11786724 (T51, N20).
+"""``bem.twist_estimator: box_skin`` against the T53 tool's stored ``skin_between_arc`` reads on the time-mean deformed state of run 11800098 (T126 ``ring_n20``, N20).
 
 README ``logs/l5_twoway/t61/README.md`` section 4 (5), tolerance fixed by the parent before any run: at the strips bracketing 0.6 R and 0.95 R,
 ``|participant box_skin - T53 skin_between_arc| <= 0.06 deg`` (the distance 0.0514 deg measured between T53's ``skin_between_arc`` and ``box``, rounded up).
@@ -6,7 +6,14 @@ This is NOT a check against the T53 ``box`` read (webs included): the participan
 equals T53's stored ``skin_arc`` at every strip (``1e-6`` deg, the same code path and data), the strips that read the box are finite, and the strips that fall back are exactly
 the ones where the stored read is NaN or the ones the README names (the set is printed; a difference from T53's NaN set is reported by the one-pass tool, not asserted away here).
 
-Mesh: N20 chord-scaled of run 11786724, built by the participant's own ``_build_mesh`` from the run's ``case/fluid.yaml`` (about 4 min): run on SLURM.
+Reference RE-MEASURED on 2026-12-27 (T137, ``logs/l5_twoway/t137/README.md`` and ``RESULT.md``; tree 7b7a9842): run ``$SCRATCH/l5_twoway/t126/ring_n20-11800098`` on the corrected
+mesher (f7f18809), its mean field ``logs/l5_twoway/t128/ring_n20/long/means.npz`` and the reads ``logs/l5_twoway/t137/reads_t137.json`` (``tools/l5tw_t53_reads.build`` through
+``logs/l5_twoway/t137/regen.py``, working-tree ``aeroelast``, the estimator set to ``ring`` explicitly).  The assertions and the tolerances (1e-6 m of ``f1_field``, 1e-6 deg,
+0.06 deg) are the ones of T61, unchanged.  The old reference was run 11786724 (T51) with ``logs/l5_twoway/t51/means.npz`` and ``logs/l5_twoway/t53/reads_t51.json``, all on the
+pre-fix mesher: since f7f18809 moved 151 trailing-edge nodes by up to 1.09 mm the fixture's 1e-6 m guard rejected that field and the four tests errored at setup (L292).
+The run's ``case/fluid.yaml`` has no ``twist_estimator`` key; nothing here reads a default: the fixture asks for ``box_skin`` explicitly and takes the ring read by removing the boxes.
+
+Mesh: N20 chord-scaled of run 11800098, built by the participant's own ``_build_mesh`` from the run's ``case/fluid.yaml`` (about 4 min): run on SLURM.
 Skipped when the run directory or the stored field is not on this machine.
 """
 
@@ -25,14 +32,14 @@ pytest.importorskip("_aeroelast", reason="Rust backend not available")
 
 REPO = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(REPO / "tools"))
-RUN = Path(os.environ.get("SCRATCH", "/nonexistent")) / "l5_twoway/t51/n20_sv_tight60_kgu_false-11786724"
-MEANS = REPO / "logs/l5_twoway/t51/means.npz"
-T53 = REPO / "logs/l5_twoway/t53/reads_t51.json"
+RUN = Path(os.environ.get("SCRATCH", "/nonexistent")) / "l5_twoway/t126/ring_n20-11800098"
+MEANS = REPO / "logs/l5_twoway/t128/ring_n20/long/means.npz"
+T53 = REPO / "logs/l5_twoway/t137/reads_t137.json"
 R_ROTOR = 120.97
 TOL_BOX_DEG = 0.06
 TOL_RING_DEG = 1e-6
 
-pytestmark = pytest.mark.skipif(not (RUN / "case/fluid.yaml").exists() or not MEANS.exists() or not T53.exists(), reason="run 11786724 / its stored field not available")
+pytestmark = pytest.mark.skipif(not (RUN / "case/fluid.yaml").exists() or not MEANS.exists() or not T53.exists(), reason="run 11800098 / its stored field not available")
 
 
 @pytest.fixture(scope="module")
