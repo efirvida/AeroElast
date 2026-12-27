@@ -1,0 +1,152 @@
+{
+ "H06": {
+  "switch": 0.6,
+  "half": 0.05,
+  "inboard": "cut",
+  "tip": {
+   "tip_z": 116.5095413887148,
+   "tip_crv": 10.16823296862753,
+   "tip_swp": -1.490648957813765,
+   "tip_ang": 12.296682357724825,
+   "tip_tw": 2.6108915789314047
+  },
+  "blade_sha256": "f0e193de1d6c5ff114a05bcd87f28623428b3e9151a9ebb1d5ffbdad0cb5b3b0",
+  "other_files_byte_equal_to_stored_none": {
+   "BeamDyn.dat": true,
+   "ElastoDyn.dat": true,
+   "AeroDyn15.dat": true,
+   "run.fst": true,
+   "IEA-15-240-RWT_BeamDyn_blade.dat": true
+  },
+  "profile_check": {
+   "inboard_read_max_abs_deg": 0.0,
+   "outboard_read_max_abs_deg": 0.0,
+   "nodes_in_blend": 5
+  }
+ },
+ "H07": {
+  "switch": 0.7,
+  "half": 0.05,
+  "inboard": "cut",
+  "tip": {
+   "tip_z": 116.5095413887148,
+   "tip_crv": 10.16823296862753,
+   "tip_swp": -1.490648957813765,
+   "tip_ang": 12.296682357724825,
+   "tip_tw": 2.6108915789314047
+  },
+  "blade_sha256": "b7d43515d217ba3c8cdbdad70ba3833957fc3994f45bc524a09279f63338d2e6",
+  "other_files_byte_equal_to_stored_none": {
+   "BeamDyn.dat": true,
+   "ElastoDyn.dat": true,
+   "AeroDyn15.dat": true,
+   "run.fst": true,
+   "IEA-15-240-RWT_BeamDyn_blade.dat": true
+  },
+  "profile_check": {
+   "inboard_read_max_abs_deg": 0.0,
+   "outboard_read_max_abs_deg": 0.0,
+   "nodes_in_blend": 5
+  }
+ },
+ "H08": {
+  "switch": 0.8,
+  "half": 0.05,
+  "inboard": "cut",
+  "tip": {
+   "tip_z": 116.5095413887148,
+   "tip_crv": 10.16823296862753,
+   "tip_swp": -1.490648957813765,
+   "tip_ang": 12.296682357724825,
+   "tip_tw": 2.6108915789314047
+  },
+  "blade_sha256": "dd54b517c95210335212abe15eb55046588b91a3ad9a46c099aca1740ebf14d1",
+  "other_files_byte_equal_to_stored_none": {
+   "BeamDyn.dat": true,
+   "ElastoDyn.dat": true,
+   "AeroDyn15.dat": true,
+   "run.fst": true,
+   "IEA-15-240-RWT_BeamDyn_blade.dat": true
+  },
+  "profile_check": {
+   "inboard_read_max_abs_deg": 0.0,
+   "outboard_read_max_abs_deg": 0.0,
+   "nodes_in_blend": 5
+  }
+ },
+ "I07": {
+  "switch": 0.7,
+  "half": 0.05,
+  "inboard": "box",
+  "tip": {
+   "tip_z": 116.5095413887148,
+   "tip_crv": 10.16823296862753,
+   "tip_swp": -1.490648957813765,
+   "tip_ang": 12.296682357724825,
+   "tip_tw": 2.5915503021804236
+  },
+  "blade_sha256": "dada4dd8314c15c1608519d334b2be4f1bfc5ad17484e319204a017996fb5aac",
+  "other_files_byte_equal_to_stored_none": {
+   "BeamDyn.dat": true,
+   "ElastoDyn.dat": true,
+   "AeroDyn15.dat": true,
+   "run.fst": true,
+   "IEA-15-240-RWT_BeamDyn_blade.dat": true
+  },
+  "profile_check": {
+   "inboard_read_max_abs_deg": 0.0,
+   "outboard_read_max_abs_deg": 0.0,
+   "nodes_in_blend": 5
+  }
+ },
+ "H07s": {
+  "switch": 0.7,
+  "half": 0.0,
+  "inboard": "cut",
+  "tip": {
+   "tip_z": 116.5095413887148,
+   "tip_crv": 10.16823296862753,
+   "tip_swp": -1.490648957813765,
+   "tip_ang": 12.296682357724825,
+   "tip_tw": 2.6108915789314047
+  },
+  "blade_sha256": "8416c21c0ce0565e0bc092f83850210f475006ad103e0d7bc58a6074cd42e7fb",
+  "other_files_byte_equal_to_stored_none": {
+   "BeamDyn.dat": true,
+   "ElastoDyn.dat": true,
+   "AeroDyn15.dat": true,
+   "run.fst": true,
+   "IEA-15-240-RWT_BeamDyn_blade.dat": true
+  },
+  "profile_check": {
+   "inboard_read_max_abs_deg": 0.0,
+   "outboard_read_max_abs_deg": 0.0,
+   "nodes_in_blend": 0
+  }
+ },
+ "I07s": {
+  "switch": 0.7,
+  "half": 0.0,
+  "inboard": "box",
+  "tip": {
+   "tip_z": 116.5095413887148,
+   "tip_crv": 10.16823296862753,
+   "tip_swp": -1.490648957813765,
+   "tip_ang": 12.296682357724825,
+   "tip_tw": 2.5915503021804236
+  },
+  "blade_sha256": "df999b3fa222f8fb943ff9163d99674701ac20522697b348388e5fd0729c9960",
+  "other_files_byte_equal_to_stored_none": {
+   "BeamDyn.dat": true,
+   "ElastoDyn.dat": true,
+   "AeroDyn15.dat": true,
+   "run.fst": true,
+   "IEA-15-240-RWT_BeamDyn_blade.dat": true
+  },
+  "profile_check": {
+   "inboard_read_max_abs_deg": 0.0,
+   "outboard_read_max_abs_deg": 0.0,
+   "nodes_in_blend": 0
+  }
+ }
+}

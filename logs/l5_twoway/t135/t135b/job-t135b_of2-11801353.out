@@ -1,0 +1,22 @@
+slurmstepd: error: Unable to create TMPDIR [/tmp/gpMbKU1H/gaNw46hS]: No such file or directory
+slurmstepd: error: Setting TMPDIR to /tmp
+job 11801353 T135b TAGS=n20 n30 CASES=H07s I07s start 2026-12-26T23:24:02-03:00 node sdumont6065 snapshot HEAD 137b3dffb5d8646999192372d2905574e3c92592
+pre-set: written and hashed 2026-12-26T23:13:09-03:00, before any twin deck of T135b was built or run
+82ae22127ed8e7e787d163f4290ad72d54d1941a4a311ccbcd3a9c197c9d4c36  tools/l5tw_t135b_hybrid.py
+48c494852b2cc9f8afe171a977e0fc8034a394f3d968dc768c1f2760e04132b2  tools/l5tw_t132_d3.py
+0067393392f3c86bd26e529916bf8736878f4ef8fd818729e5532c1e0f6a309c  logs/l5_twoway/t135/t135b/README.md
+1c0bd7f8e360f9aaa706a0fbc56c0766f15d9cc265d6695ccd6fc4ffde534a76  /var/spool/slurmd/slurmd/job11801353/slurm_s
+IMPORT PROOF /scratch/leahk/eduardo.donestevez/tmp/l5_t126/snap/src/aeroelast/__init__.py /scratch/leahk/eduardo.donestevez/tmp/l5_t126/snap/src/_aeroelast/__init__.py
+n30 H07s Time Ratio (Sim/CPU):  0.22767 |  | OpenFAST terminated normally.
+n30 H07s wall 268 s
+n20 I07s Time Ratio (Sim/CPU):  0.22759 |  | OpenFAST terminated normally.
+n20 I07s wall 268 s
+n20 H07s Time Ratio (Sim/CPU):  0.22749 |  | OpenFAST terminated normally.
+n20 H07s wall 269 s
+of n20 H07s: rc 0 at 2026-12-26T23:28:36-03:00
+of n20 I07s: rc 0 at 2026-12-26T23:28:36-03:00
+of n30 H07s: rc 0 at 2026-12-26T23:28:36-03:00
+n30 I07s Time Ratio (Sim/CPU):  0.22614 |  | OpenFAST terminated normally.
+n30 I07s wall 273 s
+of n30 I07s: rc 0 at 2026-12-26T23:28:40-03:00
+end 2026-12-26T23:28:40-03:00 rc 0

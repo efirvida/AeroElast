@@ -1,0 +1,34 @@
+slurmstepd: error: Unable to create TMPDIR [/tmp/gpMbKU1H/gaNw46hS]: No such file or directory
+slurmstepd: error: Setting TMPDIR to /tmp
+job 11801342 T135b TAGS=n20 n30 CASES=H06 H07 H08 I07 start 2026-12-26T23:14:48-03:00 node sdumont6065 snapshot HEAD 137b3dffb5d8646999192372d2905574e3c92592
+pre-set: written and hashed 2026-12-26T23:13:09-03:00, before any twin deck of T135b was built or run
+82ae22127ed8e7e787d163f4290ad72d54d1941a4a311ccbcd3a9c197c9d4c36  tools/l5tw_t135b_hybrid.py
+48c494852b2cc9f8afe171a977e0fc8034a394f3d968dc768c1f2760e04132b2  tools/l5tw_t132_d3.py
+0067393392f3c86bd26e529916bf8736878f4ef8fd818729e5532c1e0f6a309c  logs/l5_twoway/t135/t135b/README.md
+1c0bd7f8e360f9aaa706a0fbc56c0766f15d9cc265d6695ccd6fc4ffde534a76  /var/spool/slurmd/slurmd/job11801342/slurm_s
+IMPORT PROOF /scratch/leahk/eduardo.donestevez/tmp/l5_t126/snap/src/aeroelast/__init__.py /scratch/leahk/eduardo.donestevez/tmp/l5_t126/snap/src/_aeroelast/__init__.py
+n30 H08 Time Ratio (Sim/CPU):  0.22571 |  | OpenFAST terminated normally.
+n30 H08 wall 297 s
+n30 H06 Time Ratio (Sim/CPU):  0.2254 |  | OpenFAST terminated normally.
+n30 H06 wall 299 s
+n20 I07 Time Ratio (Sim/CPU):  0.22534 |  | OpenFAST terminated normally.
+n20 I07 wall 309 s
+n20 H06 Time Ratio (Sim/CPU):  0.2254 |  | OpenFAST terminated normally.
+n20 H06 wall 312 s
+of n20 H06: rc 0 at 2026-12-26T23:21:23-03:00
+n30 H07 Time Ratio (Sim/CPU):  0.22577 |  | OpenFAST terminated normally.
+n30 H07 wall 312 s
+n30 I07 Time Ratio (Sim/CPU):  0.22534 |  | OpenFAST terminated normally.
+n30 I07 wall 312 s
+n20 H08 Time Ratio (Sim/CPU):  0.22609 |  | OpenFAST terminated normally.
+n20 H08 wall 328 s
+n20 H07 Time Ratio (Sim/CPU):  0.22634 |  | OpenFAST terminated normally.
+n20 H07 wall 336 s
+of n20 H07: rc 0 at 2026-12-26T23:21:47-03:00
+of n20 H08: rc 0 at 2026-12-26T23:21:47-03:00
+of n20 I07: rc 0 at 2026-12-26T23:21:47-03:00
+of n30 H06: rc 0 at 2026-12-26T23:21:47-03:00
+of n30 H07: rc 0 at 2026-12-26T23:21:47-03:00
+of n30 H08: rc 0 at 2026-12-26T23:21:47-03:00
+of n30 I07: rc 0 at 2026-12-26T23:21:47-03:00
+end 2026-12-26T23:21:47-03:00 rc 0

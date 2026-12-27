@@ -1,0 +1,5 @@
+written and hashed 2026-12-26T23:13:09-03:00, before any twin deck of T135b was built or run
+0067393392f3c86bd26e529916bf8736878f4ef8fd818729e5532c1e0f6a309c  README.md
+5a9f46321020525c42ef84a31644995d03ddb73bfd1a899dbfd4c514f98607e9  predictions.json
+cd32d6b25a2857a59f83f414fc91c603e6efb80b61fe13f7459322426f8a0884  profiles.json
+d0237eabe503cf777c0cccbb4076543e0d91f9efcac19ae5d8d9d7db7fddb093  tool_at_preset.txt

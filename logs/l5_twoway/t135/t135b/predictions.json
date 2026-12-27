@@ -1,0 +1,230 @@
+{
+ "n20": {
+  "kernel": {
+   "D3": [
+    0.021333802745577068,
+    -0.1510106753358728
+   ],
+   "D1": [
+    0.1680613481654637,
+    -0.3034680442129691
+   ]
+  },
+  "kernel_equals_t132_predictions_json": {
+   "D3": 0.0,
+   "D1": 0.0
+  },
+  "kernel_miss_on_stored_twist_twin_pp": {
+   "D3": 0.10300301008347557,
+   "D1": -0.04930396038910656
+  },
+  "stored_full_box_minus_cut": {
+   "D3": 1.8516268240939002,
+   "D1": 1.3963062308050778
+  },
+  "cases": {
+   "H06": {
+    "switch": 0.6,
+    "half": 0.05,
+    "inboard": "cut",
+    "max_abs_dtwist_deg": 1.1110957674480586,
+    "shift_pred": {
+     "D3": 1.8940699833456034,
+     "D1": 1.7857166073505646
+    }
+   },
+   "H07": {
+    "switch": 0.7,
+    "half": 0.05,
+    "inboard": "cut",
+    "max_abs_dtwist_deg": 1.1110957674480586,
+    "shift_pred": {
+     "D3": 1.9482381883333608,
+     "D1": 1.800118308597943
+    }
+   },
+   "H08": {
+    "switch": 0.8,
+    "half": 0.05,
+    "inboard": "cut",
+    "max_abs_dtwist_deg": 1.1110957674480586,
+    "shift_pred": {
+     "D3": 1.8841402774637468,
+     "D1": 1.751026959465265
+    }
+   },
+   "I07": {
+    "switch": 0.7,
+    "half": 0.05,
+    "inboard": "box",
+    "max_abs_dtwist_deg": 0.21335881203597115,
+    "shift_pred": {
+     "D3": -0.0966113642394606,
+     "D1": -0.40381207779286565
+    }
+   },
+   "H07s": {
+    "switch": 0.7,
+    "half": 0.0,
+    "inboard": "cut",
+    "max_abs_dtwist_deg": 1.1110957674480586,
+    "shift_pred": {
+     "D3": 1.9533500808923387,
+     "D1": 1.8024843376964927
+    }
+   },
+   "I07s": {
+    "switch": 0.7,
+    "half": 0.0,
+    "inboard": "box",
+    "max_abs_dtwist_deg": 0.21335881203597115,
+    "shift_pred": {
+     "D3": -0.10172325679843847,
+     "D1": -0.40617810689141526
+    }
+   }
+  },
+  "additivity_pred_H07_I07": {
+   "D3": {
+    "sum": 1.8516268240939002,
+    "full": 1.8516268240939002,
+    "residual": 0.0,
+    "within_resolution": true
+   },
+   "D1": {
+    "sum": 1.3963062308050773,
+    "full": 1.3963062308050778,
+    "residual": -4.440892098500626e-16,
+    "within_resolution": true
+   }
+  },
+  "additivity_pred_H07s_I07s": {
+   "D3": {
+    "sum": 1.8516268240939002,
+    "full": 1.8516268240939002,
+    "residual": 0.0,
+    "within_resolution": true
+   },
+   "D1": {
+    "sum": 1.3963062308050775,
+    "full": 1.3963062308050778,
+    "residual": -2.220446049250313e-16,
+    "within_resolution": true
+   }
+  }
+ },
+ "n30": {
+  "kernel": {
+   "D3": [
+    0.024015521498064976,
+    -0.15692583968265092
+   ],
+   "D1": [
+    0.18305086908197848,
+    -0.32926817727552204
+   ]
+  },
+  "kernel_equals_t132_predictions_json": {
+   "D3": 0.0,
+   "D1": 0.0
+  },
+  "kernel_miss_on_stored_twist_twin_pp": {
+   "D3": 0.06730977997128385,
+   "D1": -0.10624903008587161
+  },
+  "stored_full_box_minus_cut": {
+   "D3": 1.572748792922507,
+   "D1": 1.2293745293741831
+  },
+  "cases": {
+   "H06": {
+    "switch": 0.6,
+    "half": 0.05,
+    "inboard": "cut",
+    "max_abs_dtwist_deg": 1.087182693879397,
+    "shift_pred": {
+     "D3": 1.6209931847016987,
+     "D1": 1.6070160110645932
+    }
+   },
+   "H07": {
+    "switch": 0.7,
+    "half": 0.05,
+    "inboard": "cut",
+    "max_abs_dtwist_deg": 1.087182693879397,
+    "shift_pred": {
+     "D3": 1.682828315361872,
+     "D1": 1.6257759661143436
+    }
+   },
+   "H08": {
+    "switch": 0.8,
+    "half": 0.05,
+    "inboard": "cut",
+    "max_abs_dtwist_deg": 1.087182693879397,
+    "shift_pred": {
+     "D3": 1.6362772460788222,
+     "D1": 1.5855067481592724
+    }
+   },
+   "I07": {
+    "switch": 0.7,
+    "half": 0.05,
+    "inboard": "box",
+    "max_abs_dtwist_deg": 0.20485501828101327,
+    "shift_pred": {
+     "D3": -0.11007952243936489,
+     "D1": -0.39640143674016043
+    }
+   },
+   "H07s": {
+    "switch": 0.7,
+    "half": 0.0,
+    "inboard": "cut",
+    "max_abs_dtwist_deg": 1.087182693879397,
+    "shift_pred": {
+     "D3": 1.6848952508840889,
+     "D1": 1.6264090038997565
+    }
+   },
+   "I07s": {
+    "switch": 0.7,
+    "half": 0.0,
+    "inboard": "box",
+    "max_abs_dtwist_deg": 0.20485501828101327,
+    "shift_pred": {
+     "D3": -0.11214645796158168,
+     "D1": -0.3970344745255733
+    }
+   }
+  },
+  "additivity_pred_H07_I07": {
+   "D3": {
+    "sum": 1.572748792922507,
+    "full": 1.572748792922507,
+    "residual": 0.0,
+    "within_resolution": true
+   },
+   "D1": {
+    "sum": 1.2293745293741831,
+    "full": 1.2293745293741831,
+    "residual": 0.0,
+    "within_resolution": true
+   }
+  },
+  "additivity_pred_H07s_I07s": {
+   "D3": {
+    "sum": 1.5727487929225072,
+    "full": 1.572748792922507,
+    "residual": 2.220446049250313e-16,
+    "within_resolution": true
+   },
+   "D1": {
+    "sum": 1.2293745293741831,
+    "full": 1.2293745293741831,
+    "residual": 0.0,
+    "within_resolution": true
+   }
+  }
+ }
+}

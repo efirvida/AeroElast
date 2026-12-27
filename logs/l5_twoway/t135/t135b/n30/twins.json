@@ -1,0 +1,197 @@
+{
+ "tag": "n30",
+ "rigid_source": "/scratch/leahk/eduardo.donestevez/l5_twoway/t80/rigid",
+ "rigid_channel": {
+  "thrust": 2483818.337531486,
+  "torque": 20063682.304785892,
+  "power": 15884043.324937027
+ },
+ "runs": {
+  "H06": {
+   "D": {
+    "D1": -2.1594197823990413,
+    "D2": -2.1594186834725138,
+    "D3": -8.681665350135114
+   },
+   "channel": {
+    "thrust": 2268181.541561713,
+    "torque": 19630423.400503777,
+    "power": 15541040.151133502
+   },
+   "imposed_max_abs_deg": 0.00026981024268590836,
+   "lag_net": -0.0022410800257182117,
+   "gates": {
+    "G-B4'": true,
+    "G-field": true,
+    "lag_net": true,
+    "window": true
+   },
+   "gates_pass": true,
+   "n_window": 794
+  },
+  "H07": {
+   "D": {
+    "D1": -2.144106900558207,
+    "D2": -2.1441041595279375,
+    "D3": -8.61777604782301
+   },
+   "channel": {
+    "thrust": 2269768.435768262,
+    "torque": 19633496.057934508,
+    "power": 15543472.455919396
+   },
+   "imposed_max_abs_deg": 0.00026948206203303293,
+   "lag_net": -0.002242191130097382,
+   "gates": {
+    "G-B4'": true,
+    "G-field": true,
+    "lag_net": true,
+    "window": true
+   },
+   "gates_pass": true,
+   "n_window": 794
+  },
+  "H08": {
+   "D": {
+    "D1": -2.166407134628645,
+    "D2": -2.1664046258249914,
+    "D3": -8.665304236018834
+   },
+   "channel": {
+    "thrust": 2268587.9219143577,
+    "torque": 19629021.76322418,
+    "power": 15539930.277078087
+   },
+   "imposed_max_abs_deg": 0.0002702272889250068,
+   "lag_net": -0.0022408138038474412,
+   "gates": {
+    "G-B4'": true,
+    "G-field": true,
+    "lag_net": true,
+    "window": true
+   },
+   "gates_pass": true,
+   "n_window": 794
+  },
+  "I07": {
+   "D": {
+    "D1": -3.4133653322412805,
+    "D2": -3.4133625057681805,
+    "D3": -10.37855656706661
+   },
+   "channel": {
+    "thrust": 2226033.846347607,
+    "torque": 19378836.095717885,
+    "power": 15341862.89672544
+   },
+   "imposed_max_abs_deg": 0.00028914232439203325,
+   "lag_net": -0.002180190365744794,
+   "gates": {
+    "G-B4'": true,
+    "G-field": true,
+    "lag_net": true,
+    "window": true
+   },
+   "gates_pass": true,
+   "n_window": 794
+  },
+  "H07s": {
+   "D": {
+    "D1": -2.143618315559359,
+    "D2": -2.1436154134846563,
+    "D3": -8.615626010444544
+   },
+   "channel": {
+    "thrust": 2269821.838790932,
+    "torque": 19633594.118387908,
+    "power": 15543550.062972292
+   },
+   "imposed_max_abs_deg": 0.000269468429084041,
+   "lag_net": -0.002242254523110665,
+   "gates": {
+    "G-B4'": true,
+    "G-field": true,
+    "lag_net": true,
+    "window": true
+   },
+   "gates_pass": true,
+   "n_window": 794
+  },
+  "I07s": {
+   "D": {
+    "D1": -3.413938678253403,
+    "D2": -3.4139365595269644,
+    "D3": -10.380727292508162
+   },
+   "channel": {
+    "thrust": 2225979.9294710327,
+    "torque": 19378720.919395465,
+    "power": 15341771.826196473
+   },
+   "imposed_max_abs_deg": 0.00028911916805518523,
+   "lag_net": -0.0021802557461327865,
+   "gates": {
+    "G-B4'": true,
+    "G-field": true,
+    "lag_net": true,
+    "window": true
+   },
+   "gates_pass": true,
+   "n_window": 794
+  }
+ },
+ "stored": {
+  "none": {
+   "D": {
+    "D1": -3.3934581497531813,
+    "D2": -3.3934579371053264,
+    "D3": -10.28454686468956
+   },
+   "channel": {
+    "thrust": 2228368.876574307,
+    "torque": 19382829.68513854,
+    "power": 15345024.962216625
+   },
+   "imposed_max_abs_deg": 0.0002886148859395643,
+   "lag_net": -0.0021822083233857814,
+   "gates": {
+    "G-B4'": true,
+    "G-field": true,
+    "lag_net": true,
+    "window": true
+   },
+   "gates_pass": true,
+   "n_window": 794,
+   "reread_minus_stored_D": {
+    "D1": 0.0,
+    "D3": 0.0
+   }
+  },
+  "Va": {
+   "D": {
+    "D1": -2.164083620378998,
+    "D2": -2.1640817952848668,
+    "D3": -8.711798071767053
+   },
+   "channel": {
+    "thrust": 2267433.0994962216,
+    "torque": 19629487.80856423,
+    "power": 15540299.345088162
+   },
+   "imposed_max_abs_deg": 0.0002699701923085662,
+   "lag_net": -0.002240276997455215,
+   "gates": {
+    "G-B4'": true,
+    "G-field": true,
+    "lag_net": true,
+    "window": true
+   },
+   "gates_pass": true,
+   "n_window": 794,
+   "reread_minus_stored_D": {
+    "D1": 0.0,
+    "D3": 0.0
+   }
+  }
+ }
+}

@@ -1,0 +1,4 @@
+FAILED tools/tests/test_l5tw_t135b_hybrid.py::test_weighted_mean_of_a_constant_is_the_constant_on_either_side
+FAILED tools/tests/test_l5tw_t135b_hybrid.py::test_weighted_mean_uses_trapezoid_span_weights_times_the_thrust_per_unit_span
+FAILED tools/tests/test_l5tw_t135b_hybrid.py::test_span_fraction_of_the_aerodyn_nodes_ends_at_one_at_the_tip
+========================= 19 failed, 1 passed in 1.00s =========================
