@@ -937,7 +937,7 @@ mesh 400, one build per station):
 | 0.65 - 1.0 R | within 3e-5 | within 4e-4 | within 8e-4 | within 0.0003 c |
 
 On the rows (`logs/l5_twoway/t92/RESULT.md`): the reference tip flap goes from 14.1509 m (official
-yaml, "style 0") to 13.6076 m (0R), so F1 of the run then read moved from -0.22 % to +3.76 %; the D
+yaml, "style 0") to 13.6076 m (0R), so F1 of the run then read (11790528, pre-fix mesher) moved from -0.22 % to +3.76 % (on the closing runs: +0.36 / +0.33 % to +4.37 / +4.33 %, N20 / N30, L328); the D
 nodal gaps moved by 0.07 pp; no row changed class. NOT SHOWN: the cause of the root-span
 differences; a replicate or a mesh convergence of either SONATA table; that 201 points is itself a
 converged resampling.

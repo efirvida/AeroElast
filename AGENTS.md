@@ -203,7 +203,7 @@ full-suite measurement before a merge.
   twist read for the span where the skin is outside linear validity (`box_skin` as implemented steps at the tip: the webs end at
   z 112.2 m and the tip strips fall back to the ring); for L3 the taper bend-twist term against a tapered beam reference and the
   root to 0.3 R; the causes of the Zhou gaps (Z5, Z6, Z8); the provenance of the OpenFAST reference is settled
-  (section 4.10 of the validation record; F1 is +3.76 % against 0R and -0.22 % against the official-yaml build).
+  (section 4.10 of the validation record; the margin of F1 depends on which of the two SONATA builds is the reference, L328).
 - Traps found at the closure: `logs/` is git-ignored, so evidence must be added with `git add -f` (the closing table itself was
   on disk only until 2026-12-27); a case key no code reads is ignored, with a WARNING since T139 (`tests/exp_feedback_off/*` are
   feedback-ON cases; `include_pitching_moment` is read by no code); cases, templates and stored-run tools written before T127 are
