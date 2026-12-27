@@ -1,0 +1,1397 @@
+{
+ "title": "DIAGNOSTIC, OUTSIDE THE PRE-SET (health gate failed: 5998 of 5999 converged windows): L5 T135 box_n30 (BEM fed by box_skin) beside its flat_cut partner of the accepted table (T128)",
+ "label": "DIAGNOSTIC, OUTSIDE THE PRE-SET (health gate failed: 5998 of 5999 converged windows)",
+ "diagnostic": true,
+ "not": "not a row of the T135 table; T135 is not a two-mesh result under the pre-set; no verdict of the pre-set is issued",
+ "stand_in": false,
+ "cases": [
+  "box_n30"
+ ],
+ "waiver": {
+  "case": "box_n30",
+  "run": "box_n30-11801339",
+  "failed_gate": "health",
+  "failed_check": "converged_ok",
+  "converged": 5998,
+  "converged_minimum": 5999,
+  "windows": 6000,
+  "non_converged_windows": [
+   43,
+   45
+  ]
+ },
+ "failed_under_preset": [
+  "health (T61 verdict and drift)"
+ ],
+ "diagnostic_readme_sha256": "f94a5a3813f237f02ecc629ab857872d7a4dd1bf3e836cf34efcf6638feede36",
+ "preset_rev1_sha256": "b8703d71699321428bb9f718f6c37734b184217cf87df12d7c427368d6ceccac",
+ "cut_table": {
+  "file": "logs/l5_twoway/t128/result.json",
+  "sha256": "1a85f88b11867daa24c4d76bcaf5326589c837dfba97526ed9c751f7c87a439b"
+ },
+ "n20_table": {
+  "file": "/scratch/leahk/eduardo.donestevez/fem-shell/logs/l5_twoway/t135/result_box_n20.json",
+  "sha256": "61f9a49b4b6671b68e2875bd4d8f1a26690966e84826baa864a1f9a1485cc07b"
+ },
+ "runs": {
+  "box_n30": "/scratch/leahk/eduardo.donestevez/l5_twoway/t135/box_n30-11801339"
+ },
+ "partners": {
+  "box_n30": "/scratch/leahk/eduardo.donestevez/l5_twoway/t126/cut_n30-11800097"
+ },
+ "health": {
+  "run": "/scratch/leahk/eduardo.donestevez/l5_twoway/t135/box_n30-11801339",
+  "partner_run": "/scratch/leahk/eduardo.donestevez/l5_twoway/t126/cut_n30-11800097",
+  "box_gate": {
+   "name": "estimator lines of fluid.log (box_skin)",
+   "lines": [
+    "BEM twist estimator box_skin: 44 of 53 strips read the box"
+   ],
+   "flat_cut_line": null,
+   "box_strips": 44,
+   "n_strips": 53,
+   "fallback_strips": [
+    0,
+    1,
+    2,
+    3,
+    48,
+    49,
+    50,
+    51,
+    52
+   ],
+   "rows_bracketed_by_fallback": [],
+   "pass": true
+  },
+  "partner_fallback_strips": [
+   0
+  ],
+  "root_failures": "recorded, none"
+ },
+ "fallback_strips": [
+  0,
+  1,
+  2,
+  3,
+  48,
+  49,
+  50,
+  51,
+  52
+ ],
+ "checks": {
+  "box_n30": {
+   "long read is of the run": true,
+   "nodal table is of the run": true,
+   "nodal measure used the corrected twin": true,
+   "mesh of the run = mesh of the twin": true,
+   "nodal gates": true,
+   "nodal rigid of measure = twin": true,
+   "strip radii of the W read = twin": true,
+   "W rows of the long read = run_means with this task's twin": true,
+   "twin built from the run's own case/fluid.yaml": true,
+   "twin carries the estimator of the run": true
+  }
+ },
+ "rows": [
+  {
+   "id": "P1",
+   "definition": "T64 table definition",
+   "diagnostic": false,
+   "unit": "MW",
+   "q0_0R": 15.273785761953112,
+   "N20": {
+    "box": null,
+    "cut": {
+     "value": 15.266749672544082,
+     "rel_pct": -0.046066440361869354,
+     "gap": -0.007036089409030666,
+     "class": "PASS"
+    },
+    "box_minus_cut": null,
+    "class_changed": false,
+    "not_finished": true,
+    "prediction": null
+   },
+   "N30": {
+    "box": {
+     "value": 15.424617947103274,
+     "rel_pct": 0.9875232473528728,
+     "gap": 0.15083218515016128,
+     "class": "PASS"
+    },
+    "cut": {
+     "value": 15.269563677581864,
+     "rel_pct": -0.027642684250328564,
+     "gap": -0.004222084371248158,
+     "class": "PASS"
+    },
+    "box_minus_cut": 0.15505426952140944,
+    "class_changed": false,
+    "not_finished": false,
+    "prediction": null,
+    "preset_figure": null
+   },
+   "mesh": {
+    "box": null,
+    "cut": {
+     "d_mesh": 0.0028140050377825077,
+     "s6_change": 0.01842885034045807,
+     "s6_unit": "%",
+     "s6_inside": true,
+     "fraction_of_5pct_band": 0.0036847512223094994
+    }
+   },
+   "n30_minus_n20": {
+    "label": "diagnostic, not a mesh statement of the pre-set",
+    "n20": 15.43445838790932,
+    "difference": -0.009840440806046402,
+    "d_mesh": 0.009840440806046402,
+    "s6_change": -0.06379698245877413,
+    "s6_unit": "%",
+    "s6_inside": true,
+    "fraction_of_5pct_band": 0.012885398498332834
+   }
+  },
+  {
+   "id": "P2",
+   "definition": "T64 table definition",
+   "diagnostic": false,
+   "unit": "MN m",
+   "q0_0R": 19.292846081203397,
+   "N20": {
+    "box": null,
+    "cut": {
+     "value": 19.283957443324933,
+     "rel_pct": -0.04607219609306101,
+     "gap": -0.008888637878463612,
+     "class": "PASS"
+    },
+    "box_minus_cut": null,
+    "class_changed": false,
+    "not_finished": true,
+    "prediction": null
+   },
+   "N30": {
+    "box": {
+     "value": 19.483366511335014,
+     "rel_pct": 0.9875185305979084,
+     "gap": 0.1905204301316168,
+     "class": "PASS"
+    },
+    "cut": {
+     "value": 19.287512367758186,
+     "rel_pct": -0.02764606851037854,
+     "gap": -0.005333713445210719,
+     "class": "PASS"
+    },
+    "box_minus_cut": 0.1958541435768275,
+    "class_changed": false,
+    "not_finished": false,
+    "prediction": null,
+    "preset_figure": null
+   },
+   "mesh": {
+    "box": null,
+    "cut": {
+     "d_mesh": 0.003554924433252893,
+     "s6_change": 0.018431223091244536,
+     "s6_unit": "%",
+     "s6_inside": true,
+     "fraction_of_5pct_band": 0.0036852255165362863
+    }
+   },
+   "n30_minus_n20": {
+    "label": "diagnostic, not a mesh statement of the pre-set",
+    "n20": 19.49579658690176,
+    "difference": -0.01243007556674769,
+    "d_mesh": 0.01243007556674769,
+    "s6_change": -0.06379839726115162,
+    "s6_unit": "%",
+    "s6_inside": true,
+    "fraction_of_5pct_band": 0.012885683651265991
+   }
+  },
+  {
+   "id": "P3",
+   "definition": "T64 table definition",
+   "diagnostic": false,
+   "unit": "MN",
+   "q0_0R": 2.175033289396002,
+   "N20": {
+    "box": null,
+    "cut": {
+     "value": 2.232273231738035,
+     "rel_pct": 2.6316812078737817,
+     "gap": 0.057239942342033334,
+     "class": "PASS"
+    },
+    "box_minus_cut": null,
+    "class_changed": false,
+    "not_finished": true,
+    "prediction": null
+   },
+   "N30": {
+    "box": {
+     "value": 2.276181988664987,
+     "rel_pct": 4.650443731694498,
+     "gap": 0.10114869926898518,
+     "class": "PASS"
+    },
+    "cut": {
+     "value": 2.2332454659949623,
+     "rel_pct": 2.6763809493290935,
+     "gap": 0.0582121765989605,
+     "class": "PASS"
+    },
+    "box_minus_cut": 0.04293652267002468,
+    "class_changed": false,
+    "not_finished": false,
+    "prediction": null,
+    "preset_figure": {
+     "kind": "statement",
+     "stated_about": 0.02,
+     "box_minus_cut": 0.04293652267002468
+    }
+   },
+   "mesh": {
+    "box": null,
+    "cut": {
+     "d_mesh": 0.0009722342569271625,
+     "s6_change": 0.04353458998265601,
+     "s6_unit": "%",
+     "s6_inside": true,
+     "fraction_of_5pct_band": 0.00893994829106407
+    }
+   },
+   "n30_minus_n20": {
+    "label": "diagnostic, not a mesh statement of the pre-set",
+    "n20": 2.2808708287153654,
+    "difference": -0.004688840050378396,
+    "d_mesh": 0.004688840050378396,
+    "s6_change": -0.2059958330980585,
+    "s6_unit": "%",
+    "s6_inside": true,
+    "fraction_of_5pct_band": 0.04311511068118381
+   }
+  },
+  {
+   "id": "D1",
+   "definition": "nodal at X+U (reported)",
+   "diagnostic": false,
+   "unit": "pp",
+   "q0_0R": -3.842060774323488,
+   "N20": {
+    "box": null,
+    "cut": {
+     "value": -4.14057209278243,
+     "rel_pct": 7.7695626382043415,
+     "gap": -0.2985113184589423,
+     "class": "resolved-"
+    },
+    "box_minus_cut": null,
+    "class_changed": false,
+    "not_finished": true,
+    "prediction": null
+   },
+   "N30": {
+    "box": {
+     "value": -3.1713947580635042,
+     "rel_pct": -17.455892960935138,
+     "gap": 0.6706660162599838,
+     "class": "resolved+"
+    },
+    "cut": {
+     "value": -4.122501431539246,
+     "rel_pct": 7.299224913097269,
+     "gap": -0.28044065721575784,
+     "class": "resolved-"
+    },
+    "box_minus_cut": 0.9511066734757416,
+    "class_changed": true,
+    "not_finished": false,
+    "prediction": null,
+    "preset_figure": {
+     "kind": "interval",
+     "interval": [
+      0.3,
+      1.5
+     ],
+     "measured": 0.9511066734757416,
+     "unit": "pp"
+    }
+   },
+   "mesh": {
+    "box": null,
+    "cut": {
+     "d_mesh": 0.01807066124318446,
+     "s6_change": 0.01807066124318446,
+     "s6_unit": "pp",
+     "s6_inside": true,
+     "fraction_of_0p2pp": 0.0903533062159223
+    }
+   },
+   "n30_minus_n20": {
+    "label": "diagnostic, not a mesh statement of the pre-set",
+    "n20": -3.1116488939791034,
+    "difference": -0.05974586408440086,
+    "d_mesh": 0.05974586408440086,
+    "s6_change": -0.05974586408440086,
+    "s6_unit": "pp",
+    "s6_inside": true,
+    "fraction_of_0p2pp": 0.2987293204220043
+   }
+  },
+  {
+   "id": "D1",
+   "definition": "CCBlade integral (diagnostic)",
+   "diagnostic": true,
+   "unit": "pp",
+   "q0_0R": -3.842060774323488,
+   "N20": {
+    "box": null,
+    "cut": {
+     "value": -3.5625131550012226,
+     "rel_pct": -7.275981191929182,
+     "gap": 0.27954761932226546,
+     "class": "resolved+"
+    },
+    "box_minus_cut": null,
+    "class_changed": false,
+    "not_finished": true,
+    "prediction": null
+   },
+   "N30": {
+    "box": {
+     "value": -2.565285848757724,
+     "rel_pct": -33.23151299683903,
+     "gap": 1.276774925565764,
+     "class": "resolved+"
+    },
+    "cut": {
+     "value": -3.5447375590404806,
+     "rel_pct": -7.738639046785001,
+     "gap": 0.2973232152830074,
+     "class": "resolved+"
+    },
+    "box_minus_cut": 0.9794517102827567,
+    "class_changed": false,
+    "not_finished": false,
+    "prediction": null,
+    "preset_figure": null
+   },
+   "mesh": {
+    "box": null,
+    "cut": {
+     "d_mesh": 0.017775595960741963,
+     "s6_change": 0.017775595960741963,
+     "s6_unit": "pp",
+     "s6_inside": true,
+     "fraction_of_0p2pp": 0.08887797980370982
+    }
+   },
+   "n30_minus_n20": {
+    "label": "diagnostic, not a mesh statement of the pre-set",
+    "n20": -2.5031254412619126,
+    "difference": -0.06216040749581131,
+    "d_mesh": 0.06216040749581131,
+    "s6_change": -0.06216040749581131,
+    "s6_unit": "pp",
+    "s6_inside": true,
+    "fraction_of_0p2pp": 0.31080203747905655
+   }
+  },
+  {
+   "id": "D2",
+   "definition": "nodal at X+U (reported)",
+   "diagnostic": false,
+   "unit": "pp",
+   "q0_0R": -3.842058923278122,
+   "N20": {
+    "box": null,
+    "cut": {
+     "value": -4.139779258053069,
+     "rel_pct": 7.748978886584212,
+     "gap": -0.2977203347749464,
+     "class": "resolved-"
+    },
+    "box_minus_cut": null,
+    "class_changed": false,
+    "not_finished": true,
+    "prediction": null
+   },
+   "N30": {
+    "box": {
+     "value": -3.169214416737404,
+     "rel_pct": -17.512602486758166,
+     "gap": 0.6728445065407183,
+     "class": "resolved+"
+    },
+    "cut": {
+     "value": -4.121636339497394,
+     "rel_pct": 7.276760242415303,
+     "gap": -0.2795774162192721,
+     "class": "resolved-"
+    },
+    "box_minus_cut": 0.9524219227599904,
+    "class_changed": true,
+    "not_finished": false,
+    "prediction": null,
+    "preset_figure": {
+     "kind": "interval",
+     "interval": [
+      0.3,
+      1.5
+     ],
+     "measured": 0.9524219227599904,
+     "unit": "pp"
+    }
+   },
+   "mesh": {
+    "box": null,
+    "cut": {
+     "d_mesh": 0.018142918555674292,
+     "s6_change": 0.018142918555674292,
+     "s6_unit": "pp",
+     "s6_inside": true,
+     "fraction_of_0p2pp": 0.09071459277837146
+    }
+   },
+   "n30_minus_n20": {
+    "label": "diagnostic, not a mesh statement of the pre-set",
+    "n20": -3.110704838409931,
+    "difference": -0.058509578327472944,
+    "d_mesh": 0.058509578327472944,
+    "s6_change": -0.058509578327472944,
+    "s6_unit": "pp",
+    "s6_inside": true,
+    "fraction_of_0p2pp": 0.2925478916373647
+   }
+  },
+  {
+   "id": "D2",
+   "definition": "CCBlade integral (diagnostic)",
+   "diagnostic": true,
+   "unit": "pp",
+   "q0_0R": -3.842058923278122,
+   "N20": {
+    "box": null,
+    "cut": {
+     "value": -3.5625146422988707,
+     "rel_pct": -7.275897807958098,
+     "gap": 0.27954428097925144,
+     "class": "resolved+"
+    },
+    "box_minus_cut": null,
+    "class_changed": false,
+    "not_finished": true,
+    "prediction": null
+   },
+   "N30": {
+    "box": {
+     "value": -2.565286291586511,
+     "rel_pct": -33.231469302981,
+     "gap": 1.2767726316916113,
+     "class": "resolved+"
+    },
+    "cut": {
+     "value": -3.54473675754744,
+     "rel_pct": -7.738615457698417,
+     "gap": 0.29732216573068193,
+     "class": "resolved+"
+    },
+    "box_minus_cut": 0.9794504659609293,
+    "class_changed": false,
+    "not_finished": false,
+    "prediction": null,
+    "preset_figure": null
+   },
+   "mesh": {
+    "box": null,
+    "cut": {
+     "d_mesh": 0.017777884751430495,
+     "s6_change": 0.017777884751430495,
+     "s6_unit": "pp",
+     "s6_inside": true,
+     "fraction_of_0p2pp": 0.08888942375715247
+    }
+   },
+   "n30_minus_n20": {
+    "label": "diagnostic, not a mesh statement of the pre-set",
+    "n20": -2.50312450586454,
+    "difference": -0.06216178572197073,
+    "d_mesh": 0.06216178572197073,
+    "s6_change": -0.06216178572197073,
+    "s6_unit": "pp",
+    "s6_inside": true,
+    "fraction_of_0p2pp": 0.31080892860985365
+   }
+  },
+  {
+   "id": "D3",
+   "definition": "nodal at X+U (reported)",
+   "diagnostic": false,
+   "unit": "pp",
+   "q0_0R": -12.428730555394477,
+   "N20": {
+    "box": null,
+    "cut": {
+     "value": -10.792931372299646,
+     "rel_pct": -13.161434112712655,
+     "gap": 1.6357991830948304,
+     "class": "resolved+"
+    },
+    "box_minus_cut": null,
+    "class_changed": false,
+    "not_finished": true,
+    "prediction": null
+   },
+   "N30": {
+    "box": {
+     "value": -8.981817364824014,
+     "rel_pct": -27.733429212321205,
+     "gap": 3.446913190570463,
+     "class": "resolved+"
+    },
+    "cut": {
+     "value": -10.755518235918787,
+     "rel_pct": -13.462455493891612,
+     "gap": 1.6732123194756898,
+     "class": "resolved+"
+    },
+    "box_minus_cut": 1.773700871094773,
+    "class_changed": false,
+    "not_finished": false,
+    "prediction": null,
+    "preset_figure": {
+     "kind": "shift",
+     "predicted": 1.6,
+     "measured": 1.773700871094773,
+     "unit": "pp",
+     "measured_minus_predicted": 0.17370087109477295
+    }
+   },
+   "mesh": {
+    "box": null,
+    "cut": {
+     "d_mesh": 0.03741313638085941,
+     "s6_change": 0.03741313638085941,
+     "s6_unit": "pp",
+     "s6_inside": true,
+     "fraction_of_0p2pp": 0.18706568190429707
+    }
+   },
+   "n30_minus_n20": {
+    "label": "diagnostic, not a mesh statement of the pre-set",
+    "n20": -8.781655127685388,
+    "difference": -0.2001622371386258,
+    "d_mesh": 0.2001622371386258,
+    "s6_change": -0.2001622371386258,
+    "s6_unit": "pp",
+    "s6_inside": false,
+    "fraction_of_0p2pp": 1.000811185693129
+   }
+  },
+  {
+   "id": "D3",
+   "definition": "CCBlade integral (diagnostic)",
+   "diagnostic": true,
+   "unit": "pp",
+   "q0_0R": -12.428730555394477,
+   "N20": {
+    "box": null,
+    "cut": {
+     "value": -10.313082209529716,
+     "rel_pct": -17.02224001425874,
+     "gap": 2.115648345864761,
+     "class": "resolved+"
+    },
+    "box_minus_cut": null,
+    "class_changed": false,
+    "not_finished": true,
+    "prediction": null
+   },
+   "N30": {
+    "box": {
+     "value": -8.548942848451958,
+     "rel_pct": -31.216283027863724,
+     "gap": 3.879787706942519,
+     "class": "resolved+"
+    },
+    "cut": {
+     "value": -10.274020372190837,
+     "rel_pct": -17.336526635605797,
+     "gap": 2.1547101832036404,
+     "class": "resolved+"
+    },
+    "box_minus_cut": 1.7250775237388787,
+    "class_changed": false,
+    "not_finished": false,
+    "prediction": null,
+    "preset_figure": null
+   },
+   "mesh": {
+    "box": null,
+    "cut": {
+     "d_mesh": 0.03906183733887936,
+     "s6_change": 0.03906183733887936,
+     "s6_unit": "pp",
+     "s6_inside": true,
+     "fraction_of_0p2pp": 0.19530918669439679
+    }
+   },
+   "n30_minus_n20": {
+    "label": "diagnostic, not a mesh statement of the pre-set",
+    "n20": -8.360557481395665,
+    "difference": -0.18838536705629316,
+    "d_mesh": 0.18838536705629316,
+    "s6_change": -0.18838536705629316,
+    "s6_unit": "pp",
+    "s6_inside": true,
+    "fraction_of_0p2pp": 0.9419268352814658
+   }
+  },
+  {
+   "id": "F1",
+   "definition": "T64 table definition",
+   "diagnostic": false,
+   "unit": "m",
+   "q0_0R": 13.607561055304647,
+   "N20": {
+    "box": null,
+    "cut": {
+     "value": 14.201596109047061,
+     "rel_pct": 4.3654777761283015,
+     "gap": 0.5940350537424148,
+     "class": "PASS"
+    },
+    "box_minus_cut": null,
+    "class_changed": false,
+    "not_finished": true,
+    "prediction": null
+   },
+   "N30": {
+    "box": {
+     "value": 14.833949084787454,
+     "rel_pct": 9.01254842435355,
+     "gap": 1.2263880294828073,
+     "class": "RED+"
+    },
+    "cut": {
+     "value": 14.196674702223397,
+     "rel_pct": 4.32931106848935,
+     "gap": 0.5891136469187508,
+     "class": "PASS"
+    },
+    "box_minus_cut": 0.6372743825640566,
+    "class_changed": true,
+    "not_finished": false,
+    "prediction": null,
+    "preset_figure": {
+     "kind": "statement",
+     "stated_range": [
+      0.05,
+      0.15
+     ],
+     "box_minus_cut": 0.6372743825640566
+    }
+   },
+   "mesh": {
+    "box": null,
+    "cut": {
+     "d_mesh": 0.004921406823664043,
+     "s6_change": -0.03466591245408533,
+     "s6_unit": "%",
+     "s6_inside": true,
+     "fraction_of_5pct_band": 0.007233341527790577
+    }
+   },
+   "n30_minus_n20": {
+    "label": "diagnostic, not a mesh statement of the pre-set",
+    "n20": 14.931384394011939,
+    "difference": -0.09743530922448507,
+    "d_mesh": 0.09743530922448507,
+    "s6_change": -0.6568399868947046,
+    "s6_unit": "%",
+    "s6_inside": true,
+    "fraction_of_5pct_band": 0.14320760175682148
+   }
+  },
+  {
+   "id": "E1",
+   "definition": "T64 table definition",
+   "diagnostic": false,
+   "unit": "m",
+   "q0_0R": -1.4343001809813363,
+   "N20": {
+    "box": null,
+    "cut": {
+     "value": -1.4321564318554998,
+     "rel_pct": -0.14946307295100603,
+     "gap": 0.0021437491258364805,
+     "class": "PASS"
+    },
+    "box_minus_cut": null,
+    "class_changed": false,
+    "not_finished": true,
+    "prediction": null
+   },
+   "N30": {
+    "box": {
+     "value": -1.473326202901753,
+     "rel_pct": 2.720910339264937,
+     "gap": -0.03902602192041682,
+     "class": "PASS"
+    },
+    "cut": {
+     "value": -1.4337516470526774,
+     "rel_pct": -0.038244011674293255,
+     "gap": 0.0005485339286588342,
+     "class": "PASS"
+    },
+    "box_minus_cut": -0.039574555849075654,
+    "class_changed": false,
+    "not_finished": false,
+    "prediction": null,
+    "preset_figure": null
+   },
+   "mesh": {
+    "box": null,
+    "cut": {
+     "d_mesh": 0.0015952151971776463,
+     "s6_change": -0.11126161218066496,
+     "s6_unit": "%",
+     "s6_inside": true,
+     "fraction_of_5pct_band": 0.022243812255342717
+    }
+   },
+   "n30_minus_n20": {
+    "label": "diagnostic, not a mesh statement of the pre-set",
+    "n20": -1.476209426657071,
+    "difference": 0.0028832237553180207,
+    "d_mesh": 0.0028832237553180207,
+    "s6_change": 0.19569486714072137,
+    "s6_unit": "%",
+    "s6_inside": true,
+    "fraction_of_5pct_band": 0.0402039098028328
+   }
+  },
+  {
+   "id": "W1",
+   "definition": "T64 table definition",
+   "diagnostic": false,
+   "unit": "deg",
+   "q0_0R": -0.9710152796550429,
+   "N20": {
+    "box": null,
+    "cut": {
+     "value": -0.38704289750623316,
+     "rel_pct": -60.140390618391535,
+     "gap": 0.5839723821488096,
+     "class": "diag RED-"
+    },
+    "box_minus_cut": null,
+    "class_changed": false,
+    "not_finished": true,
+    "prediction": null,
+    "flat_cut_reread": {
+     "value": null,
+     "status": "no re-read product"
+    }
+   },
+   "N30": {
+    "box": {
+     "value": -0.4407960482972869,
+     "rel_pct": -54.604622858882145,
+     "gap": 0.530219231357756,
+     "class": "diag RED-"
+    },
+    "cut": {
+     "value": -0.38601397473773214,
+     "rel_pct": -60.24635422061895,
+     "gap": 0.5850013049173107,
+     "class": "diag RED-"
+    },
+    "box_minus_cut": -0.05478207355955478,
+    "class_changed": false,
+    "not_finished": false,
+    "prediction": null,
+    "flat_cut_reread": {
+     "value": -0.3413605729780762,
+     "status": "re-read"
+    },
+    "preset_figure": {
+     "kind": "value",
+     "predicted": -0.48,
+     "measured": -0.4407960482972869,
+     "unit": "deg",
+     "measured_minus_predicted": 0.03920395170271307
+    }
+   },
+   "mesh": {
+    "box": null,
+    "cut": {
+     "d_mesh": 0.0010289227685010283,
+     "s6_change": 0.2665506525249779,
+     "s6_unit": "%",
+     "s6_inside": true,
+     "fraction_of_5pct_band": 0.02119272044548171
+    }
+   },
+   "n30_minus_n20": {
+    "label": "diagnostic, not a mesh statement of the pre-set",
+    "n20": -0.4380723075945339,
+    "difference": -0.002723740702752997,
+    "d_mesh": 0.002723740702752997,
+    "s6_change": -0.617914047386382,
+    "s6_unit": "%",
+    "s6_inside": true,
+    "fraction_of_5pct_band": 0.05610088244379876
+   }
+  },
+  {
+   "id": "W2",
+   "definition": "T64 table definition",
+   "diagnostic": false,
+   "unit": "deg",
+   "q0_0R": -2.552549963324281,
+   "N20": {
+    "box": null,
+    "cut": {
+     "value": -1.9602768432210682,
+     "rel_pct": -23.20319400650922,
+     "gap": 0.592273120103213,
+     "class": "diag RED-"
+    },
+    "box_minus_cut": null,
+    "class_changed": false,
+    "not_finished": true,
+    "prediction": null,
+    "flat_cut_reread": {
+     "value": null,
+     "status": "no re-read product"
+    }
+   },
+   "N30": {
+    "box": {
+     "value": -1.781778627919065,
+     "rel_pct": -30.196131181754104,
+     "gap": 0.7707713354052161,
+     "class": "diag RED-"
+    },
+    "cut": {
+     "value": -1.9405226641453355,
+     "rel_pct": -23.977093807083783,
+     "gap": 0.6120272991789457,
+     "class": "diag RED-"
+    },
+    "box_minus_cut": 0.15874403622627042,
+    "class_changed": false,
+    "not_finished": false,
+    "prediction": null,
+    "flat_cut_reread": {
+     "value": -1.866672402610638,
+     "status": "re-read"
+    },
+    "preset_figure": {
+     "kind": "value",
+     "predicted": -1.85,
+     "measured": -1.781778627919065,
+     "unit": "deg",
+     "measured_minus_predicted": 0.06822137208093504
+    }
+   },
+   "mesh": {
+    "box": null,
+    "cut": {
+     "d_mesh": 0.019754179075732736,
+     "s6_change": 1.0179823941625064,
+     "s6_unit": "%",
+     "s6_inside": false,
+     "fraction_of_5pct_band": 0.15477996011491293
+    }
+   },
+   "n30_minus_n20": {
+    "label": "diagnostic, not a mesh statement of the pre-set",
+    "n20": -1.764383040729751,
+    "difference": -0.01739558718931411,
+    "d_mesh": 0.01739558718931411,
+    "s6_change": -0.9763046271146699,
+    "s6_unit": "%",
+    "s6_inside": true,
+    "fraction_of_5pct_band": 0.1362996802355178
+   }
+  },
+  {
+   "id": "W3",
+   "definition": "T64 table definition",
+   "diagnostic": false,
+   "unit": "deg",
+   "q0_0R": -3.8499281473276903,
+   "N20": {
+    "box": null,
+    "cut": {
+     "value": -4.228515094597657,
+     "rel_pct": 9.833610726806707,
+     "gap": -0.37858694726996633,
+     "class": "NOT CLASSED (L274)"
+    },
+    "box_minus_cut": null,
+    "class_changed": false,
+    "not_finished": true,
+    "prediction": null,
+    "flat_cut_reread": {
+     "value": null,
+     "status": "no re-read product"
+    }
+   },
+   "N30": {
+    "box": {
+     "value": -3.2113146077899883,
+     "rel_pct": -16.58767423960824,
+     "gap": 0.638613539537702,
+     "class": "NOT CLASSED (L274)"
+    },
+    "cut": {
+     "value": -4.214202536537105,
+     "rel_pct": 9.461849033786883,
+     "gap": -0.36427438920941446,
+     "class": "NOT CLASSED (L274)"
+    },
+    "box_minus_cut": 1.0028879287471164,
+    "class_changed": false,
+    "not_finished": false,
+    "prediction": null,
+    "flat_cut_reread": {
+     "value": -4.176309764138387,
+     "status": "re-read"
+    },
+    "preset_figure": {
+     "kind": "value",
+     "predicted": -3.25,
+     "measured": -3.2113146077899883,
+     "unit": "deg",
+     "measured_minus_predicted": 0.03868539221001166
+    }
+   },
+   "mesh": {
+    "box": null,
+    "cut": {
+     "d_mesh": 0.014312558060551872,
+     "s6_change": 0.33962672502002694,
+     "s6_unit": "%",
+     "s6_inside": true,
+     "fraction_of_5pct_band": 0.07435233860396327
+    }
+   },
+   "n30_minus_n20": {
+    "label": "diagnostic, not a mesh statement of the pre-set",
+    "n20": -3.151813039388338,
+    "difference": -0.05950156840165022,
+    "d_mesh": 0.05950156840165022,
+    "s6_change": -1.8528725979482563,
+    "s6_unit": "%",
+    "s6_inside": false,
+    "fraction_of_5pct_band": 0.3091048254651267
+   }
+  },
+  {
+   "id": "R1",
+   "definition": "T64 table definition",
+   "diagnostic": false,
+   "unit": "MW",
+   "q0_0R": 15.884170437835659,
+   "N20": {
+    "box": null,
+    "cut": {
+     "value": 15.830721197745325,
+     "rel_pct": -0.33649374576728563,
+     "gap": -0.053449240090333916,
+     "class": "PASS"
+    },
+    "box_minus_cut": null,
+    "class_changed": false,
+    "not_finished": true,
+    "prediction": null
+   },
+   "N30": {
+    "box": {
+     "value": 15.830721197745325,
+     "rel_pct": -0.33649374576728563,
+     "gap": -0.053449240090333916,
+     "class": "PASS"
+    },
+    "cut": {
+     "value": 15.830721197745325,
+     "rel_pct": -0.33649374576728563,
+     "gap": -0.053449240090333916,
+     "class": "PASS"
+    },
+    "box_minus_cut": 0.0,
+    "class_changed": false,
+    "not_finished": false,
+    "prediction": null,
+    "preset_figure": null
+   },
+   "mesh": {
+    "box": null,
+    "cut": {
+     "d_mesh": 0.0,
+     "s6_change": 0.0,
+     "s6_unit": "%",
+     "s6_inside": true,
+     "fraction_of_5pct_band": 0.0
+    }
+   },
+   "n30_minus_n20": {
+    "label": "diagnostic, not a mesh statement of the pre-set",
+    "n20": 15.830721197745325,
+    "difference": 0.0,
+    "d_mesh": 0.0,
+    "s6_change": 0.0,
+    "s6_unit": "%",
+    "s6_inside": true,
+    "fraction_of_5pct_band": 0.0
+   }
+  },
+  {
+   "id": "R2",
+   "definition": "T64 table definition",
+   "diagnostic": false,
+   "unit": "MN m",
+   "q0_0R": 20.063843663080124,
+   "N20": {
+    "box": null,
+    "cut": {
+     "value": 19.996329613736652,
+     "rel_pct": -0.3364960895688496,
+     "gap": -0.0675140493434725,
+     "class": "PASS"
+    },
+    "box_minus_cut": null,
+    "class_changed": false,
+    "not_finished": true,
+    "prediction": null
+   },
+   "N30": {
+    "box": {
+     "value": 19.996329613736652,
+     "rel_pct": -0.3364960895688496,
+     "gap": -0.0675140493434725,
+     "class": "PASS"
+    },
+    "cut": {
+     "value": 19.996329613736652,
+     "rel_pct": -0.3364960895688496,
+     "gap": -0.0675140493434725,
+     "class": "PASS"
+    },
+    "box_minus_cut": 0.0,
+    "class_changed": false,
+    "not_finished": false,
+    "prediction": null,
+    "preset_figure": null
+   },
+   "mesh": {
+    "box": null,
+    "cut": {
+     "d_mesh": 0.0,
+     "s6_change": 0.0,
+     "s6_unit": "%",
+     "s6_inside": true,
+     "fraction_of_5pct_band": 0.0
+    }
+   },
+   "n30_minus_n20": {
+    "label": "diagnostic, not a mesh statement of the pre-set",
+    "n20": 19.996329613736652,
+    "difference": 0.0,
+    "d_mesh": 0.0,
+    "s6_change": 0.0,
+    "s6_unit": "%",
+    "s6_inside": true,
+    "fraction_of_5pct_band": 0.0
+   }
+  },
+  {
+   "id": "R3",
+   "definition": "T64 table definition",
+   "diagnostic": false,
+   "unit": "MN",
+   "q0_0R": 2.483731376967736,
+   "N20": {
+    "box": null,
+    "cut": {
+     "value": 2.488961920793342,
+     "rel_pct": 0.21059217088090776,
+     "gap": 0.005230543825606393,
+     "class": "PASS"
+    },
+    "box_minus_cut": null,
+    "class_changed": false,
+    "not_finished": true,
+    "prediction": null
+   },
+   "N30": {
+    "box": {
+     "value": 2.488961920793342,
+     "rel_pct": 0.21059217088090776,
+     "gap": 0.005230543825606393,
+     "class": "PASS"
+    },
+    "cut": {
+     "value": 2.488961920793342,
+     "rel_pct": 0.21059217088090776,
+     "gap": 0.005230543825606393,
+     "class": "PASS"
+    },
+    "box_minus_cut": 0.0,
+    "class_changed": false,
+    "not_finished": false,
+    "prediction": null,
+    "preset_figure": null
+   },
+   "mesh": {
+    "box": null,
+    "cut": {
+     "d_mesh": 0.0,
+     "s6_change": 0.0,
+     "s6_unit": "%",
+     "s6_inside": true,
+     "fraction_of_5pct_band": 0.0
+    }
+   },
+   "n30_minus_n20": {
+    "label": "diagnostic, not a mesh statement of the pre-set",
+    "n20": 2.488961920793342,
+    "difference": 0.0,
+    "d_mesh": 0.0,
+    "s6_change": 0.0,
+    "s6_unit": "%",
+    "s6_inside": true,
+    "fraction_of_5pct_band": 0.0
+   }
+  }
+ ],
+ "class_differs_from_partner": [
+  "D1: resolved- -> resolved+",
+  "D2: resolved- -> resolved+",
+  "F1: PASS -> RED+"
+ ],
+ "fed_twist_tip": {
+  "status": "re-read gates passed",
+  "strips": [
+   {
+    "strip": 44,
+    "r_m": 109.0312244897959,
+    "r_R": 0.901307964700305,
+    "reads": "box",
+    "fed_deg": -2.8884311162951257,
+    "step_from_previous_deg": null,
+    "flat_cut_reread_deg": -3.789974931607689,
+    "ring_read_deg": -3.7788117205688563
+   },
+   {
+    "strip": 45,
+    "r_m": 111.41897959183672,
+    "r_R": 0.921046371760244,
+    "reads": "box",
+    "fed_deg": -2.9703143481942886,
+    "step_from_previous_deg": -0.08188323189916291,
+    "flat_cut_reread_deg": -3.772192210196667,
+    "ring_read_deg": -3.762706581324932
+   },
+   {
+    "strip": 46,
+    "r_m": 113.80673469387754,
+    "r_R": 0.9407847788201831,
+    "reads": "box",
+    "fed_deg": -3.0134745154681744,
+    "step_from_previous_deg": -0.04316016727388572,
+    "flat_cut_reread_deg": -3.8333182238468213,
+    "ring_read_deg": -3.8302814945783057
+   },
+   {
+    "strip": 47,
+    "r_m": 116.19448979591836,
+    "r_R": 0.960523185880122,
+    "reads": "box",
+    "fed_deg": -3.4372351826105616,
+    "step_from_previous_deg": -0.42376066714238725,
+    "flat_cut_reread_deg": -4.567983893643029,
+    "ring_read_deg": -4.5407303165334385
+   },
+   {
+    "strip": 48,
+    "r_m": 118.58224489795919,
+    "r_R": 0.9802615929400611,
+    "reads": "ring (fallback)",
+    "fed_deg": -3.761994524464408,
+    "step_from_previous_deg": -0.32475934185384636,
+    "flat_cut_reread_deg": -3.782826349332557,
+    "ring_read_deg": -3.7608679486477286
+   },
+   {
+    "strip": 49,
+    "r_m": 119.215,
+    "r_R": 0.9854922708109449,
+    "reads": "ring (fallback)",
+    "fed_deg": -3.35607971596422,
+    "step_from_previous_deg": 0.4059148085001878,
+    "flat_cut_reread_deg": -3.392640652824343,
+    "ring_read_deg": -3.3548662560715687
+   },
+   {
+    "strip": 50,
+    "r_m": 119.8,
+    "r_R": 0.9903281805406299,
+    "reads": "ring (fallback)",
+    "fed_deg": -3.177884866080713,
+    "step_from_previous_deg": 0.1781948498835071,
+    "flat_cut_reread_deg": -3.2121172349859224,
+    "ring_read_deg": -3.176634189907546
+   },
+   {
+    "strip": 51,
+    "r_m": 120.385,
+    "r_R": 0.995164090270315,
+    "reads": "ring (fallback)",
+    "fed_deg": -3.3502607569407097,
+    "step_from_previous_deg": -0.1723758908599966,
+    "flat_cut_reread_deg": -3.3538978073975434,
+    "ring_read_deg": -3.349024054659376
+   },
+   {
+    "strip": 52,
+    "r_m": 120.97,
+    "r_R": 1.0,
+    "reads": "ring (fallback)",
+    "fed_deg": -3.754965326659222,
+    "step_from_previous_deg": -0.4047045697185121,
+    "flat_cut_reread_deg": -3.7339347410844876,
+    "ring_read_deg": -3.7537912171037675
+   }
+  ],
+  "sign_changes_of_the_step": 2,
+  "from_rR": 0.9
+ },
+ "twins": {
+  "N30": {
+   "difference": {
+    "nodes": [
+     70681,
+     70681
+    ],
+    "elements": [
+     70756,
+     70756
+    ],
+    "r_m_max_abs": 0.0,
+    "twist_ref_deg_max_abs": 0.0,
+    "twist_mesh_to_bem_equal": true,
+    "ccblade_rel": {
+     "thrust_N": 0.0,
+     "torque_Nm": 0.0,
+     "power_W": 0.0
+    },
+    "nodal_rel": {
+     "thrust": 0.0,
+     "torque": 1.3322676295501878e-15,
+     "power": 1.3322676295501878e-15
+    },
+    "nodal_rel_as_pp_of_D": {
+     "thrust": 0.0,
+     "torque": 1.3322676295501878e-13,
+     "power": 1.3322676295501878e-13
+    }
+   },
+   "values": {
+    "CCBlade thrust_N": [
+     2488961.9207933424,
+     2488961.9207933424,
+     0.0
+    ],
+    "CCBlade torque_Nm": [
+     19996329.61373665,
+     19996329.61373665,
+     0.0
+    ],
+    "CCBlade power_W": [
+     15830721.197745325,
+     15830721.197745325,
+     0.0
+    ],
+    "nodal thrust": [
+     2488972.416953083,
+     2488972.416953083,
+     0.0
+    ],
+    "nodal torque": [
+     19995817.062687054,
+     19995817.06268703,
+     1.3322676295501878e-15
+    ],
+    "nodal power": [
+     15830315.420639098,
+     15830315.420639077,
+     1.3322676295501878e-15
+    ]
+   },
+   "bem_cfg_keys_that_differ": {
+    "twist_estimator": [
+     "box_skin",
+     "flat_cut"
+    ]
+   }
+  }
+ },
+ "twin_equal_to_T128": true,
+ "reread": {
+  "status": null,
+  "pass": true,
+  "gates": {
+   "nodes": {
+    "pass": true,
+    "max_distance_m": 1.4212589332811784e-14,
+    "tolerance_m": 1e-05,
+    "one_to_one": true
+   },
+   "rigid twin": {
+    "pass": true,
+    "max_difference": 0.0
+   },
+   "G-B0a (own estimator on the mean field = fed csv)": {
+    "station_deg": 0.001124753679969892,
+    "strips_deg": 0.0012506761731669869,
+    "limits_deg": [
+     0.005,
+     0.02
+    ],
+    "pass": true
+   }
+  },
+  "own_estimator": "box_skin",
+  "fed": {
+   "W1": -0.4407960482972869,
+   "W2": -1.781778627919065,
+   "W3": -3.2113146077899883
+  },
+  "own": {
+   "W1": -0.440381967829555,
+   "W2": -1.7809803470520673,
+   "W3": -3.2101898541100184
+  },
+  "flat_cut": {
+   "W1": -0.3413605729780762,
+   "W2": -1.866672402610638,
+   "W3": -4.176309764138387
+  },
+  "ring": {
+   "W1": -0.34185857042978524,
+   "W2": -1.8168814061771752,
+   "W3": -4.161966975142975
+  },
+  "own_runtime_fallbacks": 0
+ }
+}

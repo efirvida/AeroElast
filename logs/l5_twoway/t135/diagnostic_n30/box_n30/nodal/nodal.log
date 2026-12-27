@@ -1,0 +1,36 @@
+--------------------------------------------------------------------------
+WARNING: There is at least non-excluded one OpenFabrics device found,
+but there are no active ports detected (or Open MPI was unable to use
+them).  This is most certainly not what you wanted.  Check your
+cables, subnet manager configuration, etc.  The openib BTL will be
+ignored for this job.
+
+  Local host: sdumont6248
+--------------------------------------------------------------------------
+[   2.4 s] IMPORT PROOF aeroelast /scratch/leahk/eduardo.donestevez/tmp/l5_t135/snap/src/aeroelast/__init__.py | _aeroelast /scratch/leahk/eduardo.donestevez/tmp/l5_t135/snap/src/_aeroelast/__init__.py | force_projection /scratch/leahk/eduardo.donestevez/tmp/l5_t135/snap/src/aeroelast/solvers/bem/force_projection.py
+WARNING:aeroelast.solvers.bem.fsi_participant:BEM twist estimator box_skin: strips [0, 1, 2, 3, 48, 49, 50, 51, 52] have no junction window within 1.0 m (or fewer than three box nodes) and read the ring (production) estimator
+WARNING:aeroelast.solvers.bem.force_projection:BEM->shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=53 skipped_rings=0 (rings, in 0 of 53 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+[ 467.6 s] rigid (24 azimuths, single blade): T +0.000e+00, T_dir +0.000e+00, Q_strip -6.661e-16, Qt_nodal -1.289e-03, Q_total_nodal -3.043e-05, Mn_over_Mc -4.316e-05, Mn_over_M -9.300e-03
+[ 467.6 s] rigid twin: nodal rotor T 2488972.416953 Q 19995817.062687; CCBlade (stored twin equal) T 2488961.920793 Q 19996329.613737; gate R {'thrust_rel': 0.0, 'torque_rel': 0.0, 'pass': True}; gate N {'thrust_rel': 4.217083296120805e-06, 'torque_rel': -2.563225649399037e-05, 'pass': True}; omega gate 0.0e+00
+[ 468.9 s] box_n30-11801339 t=54.0: Qt/Q_ccb - 1 +3.398e-03 = T1 -1.226e-03 + T2 +4.547e-04 + T3 +4.169e-03 (outside +0.0e+00); T3a (span shortening x cos precone) +4.169e-03; Qr/Q -9.883e-03; gate strip torque 2.0e-07
+[ 469.7 s] box_n30-11801339 t=56.0: Qt/Q_ccb - 1 +3.230e-03 = T1 -1.289e-03 + T2 +4.583e-04 + T3 +4.060e-03 (outside +0.0e+00); T3a (span shortening x cos precone) +4.060e-03; Qr/Q -9.793e-03; gate strip torque 1.1e-07
+[ 470.5 s] box_n30-11801339 t=58.0: Qt/Q_ccb - 1 +3.362e-03 = T1 -1.301e-03 + T2 +4.646e-04 + T3 +4.198e-03 (outside +0.0e+00); T3a (span shortening x cos precone) +4.198e-03; Qr/Q -9.976e-03; gate strip torque 2.5e-08
+[ 471.3 s] box_n30-11801339 t=60.0: Qt/Q_ccb - 1 +3.531e-03 = T1 -1.240e-03 + T2 +4.614e-04 + T3 +4.309e-03 (outside +0.0e+00); T3a (span shortening x cos precone) +4.309e-03; Qr/Q -1.007e-02; gate strip torque 4.2e-08
+[ 471.7 s] wrote logs/l5_twoway/t135/diagnostic_n30/box_n30/nodal/measure.json
+--------------------------------------------------------------------------
+WARNING: There is at least non-excluded one OpenFabrics device found,
+but there are no active ports detected (or Open MPI was unable to use
+them).  This is most certainly not what you wanted.  Check your
+cables, subnet manager configuration, etc.  The openib BTL will be
+ignored for this job.
+
+  Local host: sdumont6248
+--------------------------------------------------------------------------
+[   2.8 s] IMPORT PROOF aeroelast /scratch/leahk/eduardo.donestevez/tmp/l5_t135/snap/src/aeroelast/__init__.py | _aeroelast /scratch/leahk/eduardo.donestevez/tmp/l5_t135/snap/src/_aeroelast/__init__.py | force_projection /scratch/leahk/eduardo.donestevez/tmp/l5_t135/snap/src/aeroelast/solvers/bem/force_projection.py
+[   3.6 s] t=54.0: nodal torque 6.610286e+06 csv 6.610286e+06; thrust 748683.099345 csv 748683.100000
+[   4.3 s] t=56.0: nodal torque 6.318503e+06 csv 6.318503e+06; thrust 753506.247860 csv 753506.200000
+[   4.9 s] t=58.0: nodal torque 6.297076e+06 csv 6.297076e+06; thrust 761135.750502 csv 761135.800000
+[   5.6 s] t=60.0: nodal torque 6.597771e+06 csv 6.597771e+06; thrust 757126.777536 csv 757126.800000
+[   5.6 s] gate G1': {'max_torque_rel': 3.019097682965821e-08, 'max_thrust_rel': 6.503170602023545e-08, 'pass': True}
+[   5.7 s] wrote logs/l5_twoway/t135/diagnostic_n30/box_n30/nodal/flex.json
+[   1.1 s] wrote logs/l5_twoway/t135/diagnostic_n30/box_n30/nodal/table.json and table.md

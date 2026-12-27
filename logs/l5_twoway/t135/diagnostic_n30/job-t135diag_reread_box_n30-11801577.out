@@ -1,0 +1,15 @@
+job 11801577 T135 STEP=reread CASES=box_n30 STANDIN=false DIAG=true products=logs/l5_twoway/t135/diagnostic_n30 start 2026-12-27T09:02:04-03:00 snapshot HEAD 137b3dffb5d8646999192372d2905574e3c92592 CASES ccc82221b1c1507c22fc5e8bc259999b7f02206f 
+env overrides that reach the mesher: []
+7f9d89b5e9c1106dcf982026e40f34bf9497d4ec608f7aa6eceae899524eb49b  tools/l5tw_t135_read.py
+351e2884af69f840da61b77bcb549b686b40d619ea92868511d8e00f619e76a9  tools/l5tw_t129_read.py
+47b9ecaf946148c2040890058b0bc1b4cf771d32f7db9e49e88950a8ffe893f7  tools/l5tw_t128_read.py
+8ab43b48bd6415f44ae1aabe8eb4c5b83013aff3acb7e844bde1aeb86e3e7a3a  tools/l5tw_t126_read.py
+29a864560152dd2e3a27be6cc92ebcc33f0fb84558bcb2f6aa1efb4cc2d7fa84  tools/l5tw_t65_nodal.py
+19bb4b5d0dc2f5d74f905a14991b3a7a13763c540890d50b2add725f6006efa2  tools/l5tw_t5f_core.py
+8195c776ec8cdc3e455c0ddca3cf5a44f8934601c624bdc35c16171b161bee3e  tools/l5tw_t5f_report.py
+76c7ad18cbb497680b90a431343c7e1bd9c4a874d3a05540a797587a77a5a174  tools/l5tw_t47_rebase.py
+af85bc6f18aca3dbb0f7b640c657092e5f1134ad2e047a4adfac6b36beaf557c  /var/spool/slurmd/slurmd/job11801577/slurm_script
+IMPORT PROOF /scratch/leahk/eduardo.donestevez/tmp/l5_t135/snap/src/aeroelast/__init__.py /scratch/leahk/eduardo.donestevez/tmp/l5_t135/snap/src/_aeroelast/__init__.py
+READY (T135 names): box_n30
+reread box_n30: rc 0 at 2026-12-27T09:11:52-03:00
+end 2026-12-27T09:11:52-03:00 rc 0

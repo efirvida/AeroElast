@@ -1,0 +1,24 @@
+{
+ "case": "box_n30",
+ "accepted": true,
+ "refused": [],
+ "waiver": {
+  "case": "box_n30",
+  "run": "box_n30-11801339",
+  "failed_gate": "health",
+  "failed_check": "converged_ok",
+  "converged": 5998,
+  "converged_minimum": 5999,
+  "windows": 6000,
+  "non_converged_windows": [
+   43,
+   45
+  ]
+ },
+ "failed_under_preset": [
+  "health (T61 verdict and drift)"
+ ],
+ "health_read": "/scratch/leahk/eduardo.donestevez/fem-shell/logs/l5_twoway/t135/box_n30/gates.json",
+ "health_read_sha256": "ad8b8a27f3d5e3896f4c6348782f5861066bd03cb7b997f1ab8479d3bd4d2aac",
+ "diagnostic_readme_sha256": "f94a5a3813f237f02ecc629ab857872d7a4dd1bf3e836cf34efcf6638feede36"
+}

@@ -522,3 +522,216 @@ def test_table_lists_the_reread_product_when_it_is_of_the_run(synthetic_runs, ca
     assert w["W2"]["N30"]["flat_cut_reread"]["value"] is None
     assert "another run" in w["W2"]["N30"]["flat_cut_reread"]["status"]
     capsys.readouterr()
+
+
+# ------------------------------------------------------------------------------- the diagnostic read of box_n30 (user decision 2026-12-27; outside the pre-set)
+WAIVER_LINE = (
+    "    WAIVER case=box_n30 run=box_n30-11801339 failed_gate=health failed_check=converged_ok "
+    "converged=5998 converged_minimum=5999 windows=6000 non_converged_windows=43,45\n"
+)
+RECORDED = {"case": "box_n30", "run": "box_n30-11801339", "failed_gate": "health", "failed_check": "converged_ok",
+            "converged": 5998, "converged_minimum": 5999, "windows": 6000, "non_converged_windows": [43, 45]}  # fmt: skip
+
+
+def failed_health(converged=5998, windows=(43, 45), **over):
+    """``(gates.json, health_t61.json)`` of a completed run whose only failed check is ``converged_ok`` (the shape ``cmd_health`` writes)."""
+    v = {"healthy": False, "reached_span": True, "converged_ok": False, "converged": converged, "converged_minimum": 5999,
+         "ratio": 0.988, "ratio_limit": 1.5, "non_finite": 0, "growth_new": 1.00006, "growth_limit": 1.001, "growth_ok": True,
+         "root_search_read_window": 0, "root_search_ok": True}  # fmt: skip
+    v |= {k: x for k, x in over.items() if k in v}
+    health = {"name": K.HEALTH_GATE, "pass": False, "healthy": False, "t61_verdict": v, "drift_ok": over.get("drift_ok", True),
+              "root_failures_unknown": False}  # fmt: skip
+    gates = [
+        {"name": "G-S job COMPLETED 0:0", "pass": True},
+        health,
+        {"name": "estimator lines of fluid.log (box_skin)", "pass": True},
+    ]
+    g = {"case": "box_n30", "stand_in": False, "run": str(K.RUNS["box_n30"].resolve()), "opened": True, "failed": [K.HEALTH_GATE],
+         "gates": gates, "partner_run": "p", "partner_fallback_strips": [0], "root_failures": "recorded, none",
+         "box_gate": {"box_strips": 44, "n_strips": 53, "fallback_strips": [0, 1, 2, 3, 48, 49, 50, 51, 52], "rows_bracketed_by_fallback": []}}  # fmt: skip
+    its = {"windows": 6000, "converged": converged, "non_converged_windows": list(windows)}
+    h61 = {"new": {"run": g["run"], "its": its, "t_end": over.get("t_end", 60.0)}, "verdict": v}
+    return g, h61
+
+
+def test_waiver_line_is_parsed_and_must_be_unique():
+    assert K.parse_waiver("text\n" + WAIVER_LINE + "more\n") == RECORDED
+    for bad in ("no line\n", WAIVER_LINE * 2, WAIVER_LINE.replace("converged=5998 ", "")):
+        with pytest.raises(ValueError):
+            K.parse_waiver(bad)
+
+
+def test_waiver_accepts_exactly_the_recorded_failure():
+    g, h61 = failed_health()
+    assert K.waiver_reasons("box_n30", g, h61, RECORDED) == []
+    assert "5998 of 5999 converged windows" in K.diag_label(RECORDED)
+    assert K.diag_label(RECORDED) == "DIAGNOSTIC, OUTSIDE THE PRE-SET (health gate failed: 5998 of 5999 converged windows)"  # fmt: skip
+
+
+@pytest.mark.parametrize(
+    "kw",
+    [{"converged": 5997}, {"windows": (43, 46)}, {"windows": (43,)}, {"growth_ok": False}, {"non_finite": 1}, {"ratio": 1.6},
+     {"reached_span": False}, {"root_search_ok": False}, {"drift_ok": False}, {"t_end": 59.0}, {"converged_minimum": 5998}],
+)  # fmt: skip
+def test_waiver_refuses_any_other_failure_or_count(kw):
+    g, h61 = failed_health(**kw)
+    assert K.waiver_reasons("box_n30", g, h61, RECORDED)
+
+
+def test_waiver_refuses_another_failed_gate_another_case_another_run_or_a_passing_run():
+    g, h61 = failed_health()
+    more = g | {"failed": [K.HEALTH_GATE, "estimator lines of fluid.log (box_skin)"]}
+    assert K.waiver_reasons("box_n30", more, h61, RECORDED)
+    hidden = json.loads(json.dumps(g))
+    hidden["gates"][2]["pass"] = False  # a failed gate the list does not name
+    assert K.waiver_reasons("box_n30", hidden, h61, RECORDED)
+    assert K.waiver_reasons("box_n20", g, h61, RECORDED)
+    assert K.waiver_reasons("box_n30", g | {"run": "/elsewhere/box_n30-1"}, h61, RECORDED)
+    assert K.waiver_reasons("box_n30", g | {"failed": []}, h61, RECORDED)  # nothing to waive
+    assert K.waiver_reasons("box_n30", g, h61 | {"new": h61["new"] | {"run": "/x/other-2"}}, RECORDED)  # fmt: skip
+
+
+def test_mode_diagnostic_is_off_by_default_and_has_its_own_folder():
+    assert not K.Mode(False).diagnostic and K.Mode(False).base == K.BASE
+    d = K.Mode(False, True)
+    assert d.base == K.BASE / "diagnostic_n30" and d.run("box_n30") == K.RUNS["box_n30"]
+    assert d.task == "T135" and d.logs == K.BASE
+
+
+def test_the_real_box_n30_health_read_is_refused_by_the_pre_set_and_taken_by_the_diagnostic():
+    """The recorded products of the real run (read-only): the normal mode refuses it exactly as before; the diagnostic mode accepts it."""
+    if not (K.BASE / "box_n30/gates.json").exists():
+        pytest.skip("no health read of box_n30 in this tree")
+    g, why = K.health_of("box_n30", K.Mode(False))
+    assert why == ["box_n30: health gate failed: health (T61 verdict and drift)"] and g["failed"]
+    assert K.main(["ready", "--case", "box_n30"]) == K.EXIT_REFUSED
+    g, why = K.health_of("box_n30", K.Mode(False, True))
+    assert why == [] and g["failed"] == [] and g["failed_under_preset"] == [K.HEALTH_GATE]
+    assert g["diagnostic_waiver"]["converged"] == 5998
+    assert K.health_of("box_n20", K.Mode(False, True))[1]  # the diagnostic is of box_n30 alone
+
+
+@pytest.fixture
+def diag(task, monkeypatch):
+    """The synthetic task with a box_n30 whose health read failed on ``converged_ok`` alone, and a hashed diagnostic README carrying the waiver line."""
+    g, h61 = failed_health()
+    digest = json.loads((task / "box_n30/gates.json").read_text())["preset_rev1_sha256"]
+    K.write(
+        task / "box_n30/gates.json", g | {"preset_rev1_sha256": digest, "coupling_mesh": [1, 2]}
+    )
+    K.write(task / "box_n30/health_t61.json", h61)
+    d = task / "diagnostic_n30"
+    d.mkdir()
+    (d / "README.md").write_text("diagnostic\n" + WAIVER_LINE)
+    sha = hashlib.sha256((d / "README.md").read_bytes()).hexdigest()
+    (d / "preset_sha256.txt").write_text(f"{sha}  README.md  rev1\n")
+    monkeypatch.setattr(
+        K,
+        "load_box",
+        lambda c, g, m: (closing_rows(c), {"nodal gates": True}, twin_of(int(c[-2:]))),
+    )
+    return task
+
+
+def snapshot(base, skip="diagnostic_n30"):
+    """Every file outside the diagnostic folder, with its bytes."""
+    files = [p for p in base.rglob("*") if p.is_file() and skip not in p.relative_to(base).parts]
+    return {p.relative_to(base).as_posix(): p.read_bytes() for p in files}
+
+
+def test_normal_mode_still_refuses_box_n30_and_writes_nothing_of_it(diag, capsys):
+    assert K.main(["ready", "--case", "box_n30"]) == 6 and K.main(["table"]) == 6
+    assert K.main(["table", "--case", "box_n30"]) == 6
+    assert (
+        f"box_n30: health gate failed: {K.HEALTH_GATE}"
+        in json.loads((diag / "refused.json").read_text())["refused"]
+    )
+    assert not list(diag.glob("result*.json")) and not list(diag.glob("table*.md"))
+    assert not [p for p in (diag / "diagnostic_n30").iterdir() if p.name not in ("README.md", "preset_sha256.txt")]  # fmt: skip
+    capsys.readouterr()
+
+
+def test_diagnostic_ready_and_health_accept_only_box_n30(diag, capsys):
+    before = snapshot(diag)
+    assert K.main(["ready", "--diagnostic", "--case", "box_n30"]) == 0
+    assert K.main(["health", "--diagnostic", "--case", "box_n30"]) == 0
+    w = json.loads((diag / "diagnostic_n30/box_n30/waiver.json").read_text())
+    assert w["accepted"] and w["waiver"]["non_converged_windows"] == [43, 45]
+    assert K.main(["ready", "--diagnostic", "--case", "box_n20"]) == 6
+    assert K.main(["ready", "--diagnostic"]) == 6  # both cases: box_n20 is not a diagnostic case
+    assert snapshot(diag) == before
+    capsys.readouterr()
+
+
+@pytest.mark.parametrize("what", ["count", "gate", "readme", "no_readme"])
+def test_diagnostic_refuses_anything_but_the_recorded_failure(diag, monkeypatch, capsys, what):
+    monkeypatch.setattr(K, "load_box", boom)
+    if what == "count":
+        g, h61 = failed_health(converged=5997, windows=(43, 45, 47))
+        K.write(diag / "box_n30/health_t61.json", h61)
+        old = json.loads((diag / "box_n30/gates.json").read_text())
+        K.write(diag / "box_n30/gates.json", old | {"gates": g["gates"]})
+    elif what == "gate":
+        old = json.loads((diag / "box_n30/gates.json").read_text())
+        K.write(diag / "box_n30/gates.json", old | {"failed": [*old["failed"], "in-job proof"]})
+    elif what == "readme":
+        (diag / "diagnostic_n30/README.md").write_text("edited\n" + WAIVER_LINE)
+    else:
+        (diag / "diagnostic_n30/README.md").unlink()
+    want = 3 if what in ("readme", "no_readme") else 6
+    assert K.main(["ready", "--diagnostic", "--case", "box_n30"]) == want
+    assert K.main(["table", "--diagnostic", "--case", "box_n30"]) == want
+    assert not list((diag / "diagnostic_n30").glob("result*")) and not list((diag / "diagnostic_n30").glob("table*.md"))  # fmt: skip
+    capsys.readouterr()
+
+
+def test_diagnostic_table_stays_in_its_folder_is_labelled_and_issues_no_verdict(diag, capsys):
+    rr = {"case": "box_n30", "run": str(K.RUNS["box_n30"].resolve()), "pass": True, "stand_in": False, "gates": {},
+          "flat_cut": {"W1": -0.4, "W2": -1.9, "W3": -4.1}, "own": {"W1": -0.5, "W2": -1.8, "W3": -3.2}, "own_estimator": "box_skin",
+          "strip_r_m": [100.0, 105.0, 110.0, 115.0, 119.0], "strip_fed_deg": [-2.0, -2.5, -2.9, -3.4, -3.1],
+          "strip_flat_cut_deg": [-2.5, -3.0, -3.5, -4.0, -4.2], "strip_ring_deg": [-2.4, -2.9, -3.3, -3.4, -3.1]}  # fmt: skip
+    K.write(diag / "diagnostic_n30/box_n30/reread.json", rr)
+    n20 = {"rows": [{"id": r["id"], "diagnostic": bool(r["diagnostic"]), "N20": {"box": {"value": r["ours_n20"]}}} for r in CLOSING["rows"]]}  # fmt: skip
+    K.write(diag / "result_box_n20.json", n20)
+    before = snapshot(diag)
+    assert K.main(["table", "--diagnostic", "--case", "box_n30"]) == 0
+    assert (
+        snapshot(diag) == before
+    )  # nothing outside diagnostic_n30/ is written, removed or changed
+    d = diag / "diagnostic_n30"
+    doc = json.loads((d / "result_diagnostic_box_n30.json").read_text())
+    text = (d / "table_diagnostic_box_n30.md").read_text()
+    label = "DIAGNOSTIC, OUTSIDE THE PRE-SET (health gate failed: 5998 of 5999 converged windows)"
+    heads = [ln for ln in text.splitlines() if ln.startswith("#")]
+    assert len(heads) >= 6 and all(label in ln for ln in heads) and doc["title"].startswith(label)
+    assert "HIT" not in text and "MISS" not in text and "verdict" not in json.dumps(doc["rows"])
+    assert all(r["N30"]["prediction"] is None for r in doc["rows"])
+    dead = {(r["id"], r["diagnostic"]): r for r in json.loads((K.T128 / "result.json").read_text())["rows"]}  # fmt: skip
+    for r in doc["rows"]:
+        c, x = r["N30"], dead[(r["id"], r["diagnostic"])]
+        assert c["cut"]["value"] == x["values"]["cut_n30"]
+        assert c["box_minus_cut"] == c["box"]["value"] - c["cut"]["value"]
+        m = r["n30_minus_n20"]
+        assert m["difference"] == c["box"]["value"] - m["n20"]
+        assert m["label"] == "diagnostic, not a mesh statement of the pre-set"
+    assert "diagnostic, not a mesh statement of the pre-set" in text
+    w = {r["id"]: r for r in doc["rows"] if r["id"].startswith("W")}
+    assert w["W3"]["N30"]["flat_cut_reread"] == {"value": -4.1, "status": "re-read"}
+    tip = doc["fed_twist_tip"]
+    assert [s["strip"] for s in tip["strips"]] == [2, 3, 4]  # r/R >= 0.9 of the synthetic radii
+    assert [s["reads"] for s in tip["strips"]] == [
+        "ring (fallback)",
+        "ring (fallback)",
+        "box",
+    ]  # fallback strips 2 and 3 of the synthetic gate
+    assert (
+        tip["strips"][2]["step_from_previous_deg"] == pytest.approx(0.3)
+        and tip["sign_changes_of_the_step"] == 1
+    )
+    assert doc["failed_under_preset"] == [K.HEALTH_GATE] and doc["waiver"] == RECORDED
+    capsys.readouterr()
+
+
+def test_diagnostic_and_stand_in_do_not_combine(diag):
+    with pytest.raises(SystemExit):
+        K.main(["ready", "--diagnostic", "--stand-in", "--case", "box_n30"])

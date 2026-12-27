@@ -79,16 +79,27 @@ EXIT_PRESET, EXIT_SRC, EXIT_REFUSED, EXIT_STAND_IN = 3, 5, 6, 7
 _BOX_LINE = re.compile(r"BEM twist estimator box_skin: (\d+) of (\d+) strips read the box")
 _BOX_WARN = re.compile(r"BEM twist estimator box_skin: strips \[([0-9, ]*)\] have no junction")
 NOT_FINISHED = "run not finished"
+#: ``--diagnostic`` (user decision 2026-12-27, ``logs/l5_twoway/t135/diagnostic_n30/README.md``): the one case read OUTSIDE the pre-set, and its folder
+DIAG_DIR, DIAG_CASE = "diagnostic_n30", "box_n30"
+HEALTH_GATE = "health (T61 verdict and drift)"
+NOT_A_MESH_STATEMENT = "diagnostic, not a mesh statement of the pre-set"
+_WAIVER = re.compile(r"^\s*WAIVER\s+(\S.*)$", re.M)
+_WAIVER_KEYS = ("case", "run", "failed_gate", "failed_check", "converged", "converged_minimum", "windows", "non_converged_windows")  # fmt: skip
 
 load, write, sha = R129.load, R129.write, R129.sha
 
 
 @dataclass(frozen=True)
 class Mode(R129.Mode):
-    """Where a reading looks: the task itself, or the dry validation on the ``flat_cut`` partners (this task's names for T129's ``Mode``)."""
+    """Where a reading looks: the task itself, or the dry validation on the ``flat_cut`` partners (this task's names for T129's ``Mode``).
+    ``diagnostic``: the read of ``DIAG_CASE`` outside the pre-set; the run is the task's, every product goes to ``BASE / DIAG_DIR``."""
+
+    diagnostic: bool = False
 
     @property
     def base(self) -> Path:
+        if self.diagnostic:
+            return BASE / DIAG_DIR
         return BASE / "read_chain_check" if self.stand_in else BASE
 
     @property
@@ -122,6 +133,68 @@ def t129_names():
 
 
 # ---------------------------------------------------------------------------------------- pure
+def parse_waiver(text: str) -> dict:
+    """The one ``WAIVER key=value ...`` line of the diagnostic README: the failure the diagnostic read accepts, and nothing else."""
+    found = _WAIVER.findall(text)
+    if len(found) != 1:
+        raise ValueError(f"{len(found)} WAIVER lines in the diagnostic README (one expected)")
+    kv = dict(tok.split("=", 1) for tok in found[0].split())
+    if set(kv) != set(_WAIVER_KEYS):
+        raise ValueError(f"WAIVER line keys {sorted(kv)} are not {sorted(_WAIVER_KEYS)}")
+    out = {k: kv[k] for k in _WAIVER_KEYS[:4]}
+    out |= {k: int(kv[k]) for k in _WAIVER_KEYS[4:7]}
+    return out | {"non_converged_windows": [int(x) for x in kv["non_converged_windows"].split(",")]}
+
+
+def diag_label(w: dict) -> str:
+    """The title every diagnostic table carries."""
+    return f"DIAGNOSTIC, OUTSIDE THE PRE-SET (health gate failed: {w['converged']} of {w['converged_minimum']} converged windows)"
+
+
+def failed_health_checks(health: dict, h61: dict) -> list[str]:
+    """The checks of the health gate that do not hold (those of ``l5tw_t61_health`` verdict, the drift and the 60 s end of ``cmd_health``)."""
+    v = health["t61_verdict"]
+    ok = {
+        "reached_span": v["reached_span"] is True,
+        "converged_ok": v["converged_ok"] is True,
+        "ratio": v["ratio"] <= v["ratio_limit"],
+        "non_finite": v["non_finite"] == 0,
+        "growth_ok": v["growth_ok"] is True,
+        "root_search_ok": v["root_search_ok"] is not False,
+        "drift_ok": health["drift_ok"] is True,
+        "t_end": abs(h61["new"]["t_end"] - 60.0) < 1e-6,
+    }
+    return [k for k, good in ok.items() if not good]
+
+
+def waiver_reasons(case: str, gates: dict, h61: dict, w: dict) -> list[str]:
+    """Why a failed health read is NOT the failure recorded in the diagnostic README (``w``, ``parse_waiver``); empty = it is exactly that one."""
+    run = Path(gates["run"]).name
+    if case != w["case"] or case != DIAG_CASE:
+        return [f"{case}: the diagnostic read is of {w['case']} alone"]
+    if run != w["run"] or Path(h61["new"]["run"]).name != w["run"]:
+        return [f"{case}: the health read is of {run}, the diagnostic README records {w['run']}"]
+    not_passed = [g["name"] for g in gates["gates"] if not g["pass"]]
+    if gates["failed"] != [HEALTH_GATE] or not_passed != [HEALTH_GATE] or w["failed_gate"] != "health":  # fmt: skip
+        return [f"{case}: failed gates {sorted(set(gates['failed']) | set(not_passed))}: the diagnostic read accepts '{HEALTH_GATE}' alone"]  # fmt: skip
+    health = next(g for g in gates["gates"] if g["name"] == HEALTH_GATE)
+    checks = failed_health_checks(health, h61)
+    if checks != [w["failed_check"]]:
+        return [f"{case}: failed health checks {checks}: the diagnostic read accepts ['{w['failed_check']}'] alone"]  # fmt: skip
+    v, its = health["t61_verdict"], h61["new"]["its"]
+    seen = {
+        "converged": v["converged"],
+        "converged_minimum": v["converged_minimum"],
+        "windows": its["windows"],
+        "non_converged_windows": list(its["non_converged_windows"]),
+    }
+    if its["converged"] != v["converged"]:
+        return [f"{case}: the health verdict and its iteration record disagree on the converged count"]  # fmt: skip
+    return [
+        f"{case}: {k} is {x}, the diagnostic README records {w[k]}" for k, x in seen.items() if x != w[k]
+    ]  # fmt: skip
+
+
 def box_gate(log: str, r) -> dict:
     """README 4: no ``flat_cut`` line in ``fluid.log``; the participant's ``box_skin`` line(s) with the box and fallback strips, listed (``r``: the strip radii, m)."""
     import l5tw_t126_read as R126
@@ -565,19 +638,85 @@ def render(doc: dict) -> str:
 
 
 # --------------------------------------------------------------------------------------- steps
-def presets_moved() -> list[str]:
-    """The pre-sets whose hash moved (this task's rev1 line; T128's, whose table is the cut column)."""
+def presets_moved(diagnostic: bool = False) -> list[str]:
+    """The pre-sets whose hash moved (this task's rev1 line; T128's, whose table is the cut column; with ``diagnostic`` the diagnostic README too)."""
     import l5tw_t126_read as R126
     import l5tw_t128_read as R128
 
     bad = [] if R126.preset_ok(BASE) else ["logs/l5_twoway/t135/README.md (rev1)"]
-    return bad + ([] if R128.preset_ok() else ["logs/l5_twoway/t128/README.md"])
+    bad += [] if R128.preset_ok() else ["logs/l5_twoway/t128/README.md"]
+    if diagnostic:
+        try:
+            same = R126.preset_ok(BASE / DIAG_DIR)
+        except OSError:
+            same = False
+        bad += [] if same else [f"logs/l5_twoway/t135/{DIAG_DIR}/README.md (rev1, or absent)"]
+    return bad
+
+
+def diagnostic_health_of(case: str) -> tuple[dict | None, list[str]]:
+    """The health read made UNDER THE PRE-SET (``BASE/<case>/gates.json``, read, never rewritten), accepted only when its failure is exactly the one of the
+    diagnostic README.  Accepted: a copy with ``failed`` emptied (the loaders refuse a non-empty one), the pre-set's list kept as ``failed_under_preset``."""
+    path = BASE / case / "gates.json"
+    if case != DIAG_CASE:
+        return None, [f"{case}: the diagnostic read is of {DIAG_CASE} alone"]
+    if not path.exists():
+        return None, [f"{case}: no health read ({path})"]
+    g = load(path)
+    why = []
+    if g.get("stand_in") or Path(g["run"]) != RUNS[case].resolve():
+        why.append(f"{case}: the health read is of {g['run']} (stand-in {g.get('stand_in')})")
+    if not g.get("opened"):
+        why.append(f"{case}: the run was not opened by the health read")
+    if g.get("preset_rev1_sha256") != sha(BASE / "README.md"):
+        why.append(f"{case}: the health read was made under another pre-set")
+    try:
+        w = parse_waiver((BASE / DIAG_DIR / "README.md").read_text())
+        why += waiver_reasons(case, g, load(BASE / case / "health_t61.json"), w)
+    except (OSError, ValueError, KeyError, StopIteration) as exc:
+        return g, [*why, f"{case}: the diagnostic waiver cannot be checked: {exc!r}"]
+    if why:
+        return g, why
+    waived = {"failed": [], "failed_under_preset": g["failed"], "diagnostic_waiver": w}
+    return g | waived | {"diagnostic_label": diag_label(w)}, []
 
 
 def health_of(case: str, mode: Mode) -> tuple[dict | None, list[str]]:
     """``l5tw_t129_read.health_of`` with this task's names: ``(gates.json, reasons it may not be read)``; the only door to a run's products."""
+    if mode.diagnostic:
+        return diagnostic_health_of(case)
     with t129_names() as r129:
         return r129.health_of(case, mode)
+
+
+def mode_of(a) -> Mode:
+    return Mode(a.stand_in, bool(getattr(a, "diagnostic", False)))
+
+
+def cmd_diag_health(a) -> int:
+    """``health --diagnostic``: no health read is made or changed; the pre-set's one is checked against the diagnostic README and the answer recorded."""
+    moved = presets_moved(True)
+    if moved:
+        print("\n".join(f"pre-set hash moved: {p}" for p in moved))
+        return EXIT_PRESET
+    g, why = diagnostic_health_of(a.case)
+    if a.case == DIAG_CASE:
+        rec = {
+            "case": a.case,
+            "accepted": not why,
+            "refused": why,
+            "waiver": (g or {}).get("diagnostic_waiver"),
+            "failed_under_preset": (g or {}).get("failed_under_preset"),
+            "health_read": str(BASE / a.case / "gates.json"),
+            "health_read_sha256": sha(BASE / a.case / "gates.json") if g else None,
+            "diagnostic_readme_sha256": sha(BASE / DIAG_DIR / "README.md"),
+        }
+        write(BASE / DIAG_DIR / a.case / "waiver.json", rec)
+    if why:
+        print("NOT READ, not even as a diagnostic:\n" + "\n".join(why))
+        return EXIT_REFUSED
+    print(f"{a.case}: {g['diagnostic_label']}: accepted for a diagnostic read; under the pre-set it stays NOT READABLE {g['failed_under_preset']}")  # fmt: skip
+    return 0
 
 
 def refuse(base: Path, why: list[str], checks: dict | None = None, stale: tuple = ()) -> int:
@@ -597,6 +736,8 @@ def cmd_health(a) -> int:
     import l5tw_t126_read as R126
     import l5tw_t135_cases as C135
 
+    if getattr(a, "diagnostic", False):
+        return cmd_diag_health(a)
     mode = Mode(a.stand_in)
     moved = presets_moved()
     if moved:
@@ -687,8 +828,8 @@ def cmd_health(a) -> int:
 
 
 def cmd_ready(a) -> int:
-    mode = Mode(a.stand_in)
-    why = [f"pre-set hash moved: {p}" for p in presets_moved()]
+    mode = mode_of(a)
+    why = [f"pre-set hash moved: {p}" for p in presets_moved(mode.diagnostic)]
     for c in a.case:
         why += health_of(c, mode)[1]
     print("\n".join(why) if why else f"READY ({mode.task} names): " + " ".join(a.case))
@@ -725,9 +866,9 @@ def cmd_reread(a) -> int:
     import l5tw_t118_read as T118
     import l5tw_t126_read as R126
 
-    mode = Mode(a.stand_in)
+    mode = mode_of(a)
     gates, why = health_of(a.case, mode)
-    why = [f"pre-set hash moved: {p}" for p in presets_moved()] + why
+    why = [f"pre-set hash moved: {p}" for p in presets_moved(mode.diagnostic)] + why
     if why:
         print("NOT READ:\n" + "\n".join(why))
         return EXIT_REFUSED
@@ -795,6 +936,8 @@ def cmd_reread(a) -> int:
         "strip_flat_cut_deg": cut.tolist(),
         "strip_ring_deg": ring.tolist(),
     }
+    if mode.diagnostic:
+        doc["diagnostic"] = gates["diagnostic_label"]
     write(mode.base / a.case / "reread.json", doc)
     keys = ("own_estimator", "gates", "pass", "fed", "own", "flat_cut", "ring")
     print(json.dumps({k: doc[k] for k in keys}, indent=1, default=float))
@@ -816,6 +959,8 @@ def load_reread(base: Path, case: str, gates: dict, mode: Mode) -> dict | None:
 def cmd_table(a) -> int:
     import l5tw_t107_read as T107
 
+    if getattr(a, "diagnostic", False):
+        return cmd_diag_table(a)
     mode = Mode(a.stand_in)
     base = mode.base
     cases = tuple(c for c in CASES if c in a.case)
@@ -925,6 +1070,292 @@ def cmd_table(a) -> int:
     return 0
 
 
+# --------------------------------------------------------------------------------------- the diagnostic table (outside the pre-set)
+_VERDICT_KEYS = ("verdict", "miss_size", "limit", "inside_stated_range", "class_changed")
+
+
+def fed_twist_tip(rr: dict | None, fallback: list[int], from_rR: float = 0.9) -> dict:
+    """The fed elastic twist per strip from ``from_rR`` to the tip (the csv the BEM read, mean of the last revolution), which estimator each strip read, and
+    the ``flat_cut`` / ring reads of the same mean field beside it (from the re-read product; without it: a status)."""
+    import l5tw_t5_core as C5
+
+    if rr is None or "status" in rr or "strip_fed_deg" not in rr:
+        return {"status": (rr or {}).get("status", "no re-read product"), "strips": []}
+    out, prev = [], None
+    for k, (r, fed) in enumerate(zip(rr["strip_r_m"], rr["strip_fed_deg"], strict=True)):
+        if r >= from_rR * C5.R_ROTOR:
+            out.append(
+                {
+                    "strip": k,
+                    "r_m": r,
+                    "r_R": r / C5.R_ROTOR,
+                    "reads": "ring (fallback)" if k in fallback else "box",
+                    "fed_deg": fed,
+                    "step_from_previous_deg": None if prev is None else fed - prev,
+                    "flat_cut_reread_deg": rr["strip_flat_cut_deg"][k],
+                    "ring_read_deg": rr["strip_ring_deg"][k],
+                }
+            )
+            prev = fed
+    steps = [s["step_from_previous_deg"] for s in out[1:]]
+    flips = sum(1 for a, b in zip(steps, steps[1:], strict=False) if a * b < 0)
+    return {"status": "re-read gates passed" if rr["pass"] else "re-read gates FAILED", "strips": out,
+            "sign_changes_of_the_step": flips, "from_rR": from_rR}  # fmt: skip
+
+
+def diag_rows(rows: list[dict], n20_doc: dict | None) -> list[dict]:
+    """The rows of ``build_table`` for the diagnostic: the pre-set's verdicts removed (its figures kept beside the measurement), N30 minus N20 as information."""
+    n20 = {}
+    if n20_doc is not None and not n20_doc.get("stand_in"):
+        n20 = {(r["id"], bool(r["diagnostic"])): r["N20"]["box"] for r in n20_doc["rows"]}
+    for r in rows:
+        c = r["N30"]
+        p, c["prediction"] = c["prediction"], None
+        c["preset_figure"] = None if p is None else {k: v for k, v in p.items() if k not in _VERDICT_KEYS}  # fmt: skip
+        b20 = n20.get((r["id"], bool(r["diagnostic"])))
+        r["mesh"]["box"] = None
+        if b20 is None:
+            r["n30_minus_n20"] = {"label": NOT_A_MESH_STATEMENT, "n20": None, "difference": None}
+            continue
+        v20, v30 = b20["value"], c["box"]["value"]
+        r["n30_minus_n20"] = {"label": NOT_A_MESH_STATEMENT, "n20": v20, "difference": v30 - v20}
+        r["n30_minus_n20"] |= R129.mesh_statement(r["id"], v20, v30, r["q0_0R"])
+    return rows
+
+
+def _diag_row_lines(doc: dict) -> list[str]:
+    L = [
+        "## box_n30 beside its `flat_cut` partner cut_n30-11800097 (classes as information)",
+        "",
+        "| row (unit) | 0R | box | gap | class (information) | cut (T128) | gap | class | box - cut | class differs |",
+        "|" + "---|" * 10,
+    ]
+    for r in doc["rows"]:
+        c, f, x = r["N30"], r["N30"]["box"], r["N30"]["cut"]
+        tag = " diag, CCBlade" if r["diagnostic"] else " nodal" if r["id"].startswith("D") else ""
+        cells = [f"{r['id']}{tag} ({r['unit']})", _g(r["q0_0R"]), _g(f["value"]), _g(f["gap"], "+.4g")]  # fmt: skip
+        cells += [f["class"], _g(x["value"]), _g(x["gap"], "+.4g"), x["class"]]
+        cells += [_g(c["box_minus_cut"], "+.4g"), "YES" if c["class_changed"] else "no"]
+        L.append("| " + " | ".join(cells) + " |")
+    L += [
+        "",
+        "## W rows: the fed read beside the `flat_cut` RE-READ of the same mean field (a re-read, not a row)",
+        "",
+        "| row | fed read of box_n30 | flat_cut re-read of its mean field | status of the re-read | fed read of the flat_cut partner (T128) |",
+        "|---|---|---|---|---|",
+    ]
+    for r in doc["rows"]:
+        c = r["N30"]
+        if "flat_cut_reread" in c:
+            rr = c["flat_cut_reread"]
+            L.append(f"| {r['id']} | {_g(c['box']['value'])} | {_g(rr['value'])} | {rr['status']} | {_g(c['cut']['value'])} |")  # fmt: skip
+    return L
+
+
+def _diag_tip_lines(doc: dict) -> list[str]:
+    t = doc["fed_twist_tip"]
+    L = [
+        "",
+        "## Fed elastic twist per strip from 0.9 R to the tip (deg, mesh sense; mean of the last revolution of the csv the BEM read)",
+        "",
+        f"Status: {t['status']}. Fallback strips of the run (read the ring): {doc['fallback_strips']}.",
+    ]
+    if not t["strips"]:
+        return L
+    L += [
+        f"Sign changes of the strip-to-strip step: {t['sign_changes_of_the_step']} (a monotonic profile has none).",
+        "",
+        "| strip | r (m) | r/R | reads | fed twist | step from the previous strip | flat_cut re-read | ring read |",
+        "|" + "---|" * 8,
+    ]
+    for s in t["strips"]:
+        cells = [str(s["strip"]), f"{s['r_m']:.3f}", f"{s['r_R']:.4f}", s["reads"], f"{s['fed_deg']:+.4f}"]  # fmt: skip
+        cells += [_g(s["step_from_previous_deg"], "+.4f"), f"{s['flat_cut_reread_deg']:+.4f}", f"{s['ring_read_deg']:+.4f}"]  # fmt: skip
+        L.append("| " + " | ".join(cells) + " |")
+    return L
+
+
+def _diag_mesh_lines(doc: dict) -> list[str]:
+    L = [
+        "",
+        f"## N30 minus N20 of the box column ({NOT_A_MESH_STATEMENT})",
+        "",
+        (
+            "N20: `result_box_n20.json` (read under the pre-set). N30: this diagnostic read. The S6 arithmetic (1 % on values, 0.2 pp on deltas) is shown as "
+            f"information: {NOT_A_MESH_STATEMENT}. Two meshes are a difference, not a convergence proof."
+        ),
+        "",
+        "| row | box N20 | box N30 (diagnostic) | N30 - N20 | share | S6 arithmetic | cut d_mesh (T128) | cut S6 |",
+        "|" + "---|" * 8,
+    ]
+    for r in doc["rows"]:
+        m, x = r["n30_minus_n20"], r["mesh"]["cut"]
+        if m["n20"] is None:
+            L.append(f"| {_tag(r)} | no N20 product | {_g(r['N30']['box']['value'])} | | | | | |")
+            continue
+        share = f"{m['fraction_of_0p2pp']:.2f} of 0.2 pp" if "fraction_of_0p2pp" in m else f"{100 * m['fraction_of_5pct_band']:.2g} % of band"  # fmt: skip
+        cells = [_tag(r), _g(m["n20"]), _g(r["N30"]["box"]["value"]), _g(m["difference"], "+.4g"), share]  # fmt: skip
+        cells += ["inside" if m["s6_inside"] else "OUTSIDE", f"{x['d_mesh']:.2g}", "inside" if x["s6_inside"] else "OUTSIDE"]  # fmt: skip
+        L.append("| " + " | ".join(cells) + " |")
+    return L
+
+
+def render_diag(doc: dict) -> str:
+    w, label = doc["waiver"], doc["label"]
+    L = [
+        f"# {doc['title']}",
+        "",
+        (
+            f"**This is not a row of the T135 table and no verdict of the pre-set is issued for it.** The run failed one health gate of the pre-set "
+            f"(`{w['failed_check']}`: {w['converged']} converged windows of {w['windows']} against the minimum {w['converged_minimum']}; windows "
+            f"{w['non_converged_windows']} at the iteration cap), so under the pre-set none of its rows is read. It is read here by the user's decision of "
+            f"2026-12-27, recorded with its ground and limits in `logs/l5_twoway/t135/{DIAG_DIR}/README.md` (sha256 {doc['diagnostic_readme_sha256'][:12]}...). "
+            "Rows, references (OpenFAST BeamDyn style 0R), bands and classes are T128's, unchanged; classes are listed as information. T135 stays a one-mesh "
+            "result under the pre-set (N20). A row nearer to OpenFAST is not thereby more correct."
+        ),
+        "",
+        "## Run and health read",
+        "",
+        "| case | run | flat_cut partner | failed under the pre-set | strips reading the box | fallback strips (read the ring) | W stations a fallback strip brackets | root-search failures |",
+        "|" + "---|" * 8,
+    ]
+    h, b = doc["health"], doc["health"]["box_gate"]
+    L.append(
+        f"| {DIAG_CASE} | {h['run']} | {h['partner_run']} | {'; '.join(doc['failed_under_preset'])} ({w['failed_check']} alone) | "
+        f"{b['box_strips']} of {b['n_strips']} | {b['fallback_strips']} | {', '.join(b['rows_bracketed_by_fallback']) or 'none'} | {h['root_failures']} |"
+    )
+    L += [""] + _diag_row_lines(doc) + _diag_tip_lines(doc) + _diag_mesh_lines(doc)
+    L += [
+        "",
+        "## Figures of the pre-set (section 3) beside the measurement: listed, no verdict of the pre-set is issued",
+        "",
+        "| cell | figure written before the runs | measured | measured - figure |",
+        "|---|---|---|---|",
+    ]
+    for r in doc["rows"]:
+        p = r["N30"]["preset_figure"]
+        if p is None:
+            continue
+        if p["kind"] == "interval":
+            fig, meas, dev = f"{p['interval'][0]:+.2f} to {p['interval'][1]:+.2f} {p['unit']} (box - cut)", p["measured"], None  # fmt: skip
+        elif p["kind"] == "statement":
+            rng = p.get("stated_range")
+            fig = f"up by {rng[0]} - {rng[1]} (box - cut)" if rng else f"up by about {p['stated_about']:+.2f} (box - cut)"  # fmt: skip
+            meas, dev = p["box_minus_cut"], None
+        else:
+            what = "box - cut" if p["kind"] == "shift" else "fed read"
+            fig, meas, dev = f"{p['predicted']:+.2f} {p['unit']} ({what})", p["measured"], p["measured_minus_predicted"]  # fmt: skip
+        L.append(f"| {r['id']} N30 | {fig} | {meas:+.4f} | {_g(dev, '+.4f')} |")
+    L += [
+        "",
+        "## Rigid twin: this read's (the run's own `case/fluid.yaml`) beside T128's (expected equal: the estimator does not act on a rigid blade)",
+        "",
+        "| mesh | quantity | this read | T128 | relative difference |",
+        "|---|---|---|---|---|",
+    ]
+    t = doc["twins"]["N30"]
+    L += [f"| N30 | {k} | {a:.9g} | {b_:.9g} | {rel:+.3e} |" for k, (a, b_, rel) in t["values"].items()]  # fmt: skip
+    L.append(f"| N30 | bem keys that differ | {t['bem_cfg_keys_that_differ'] or 'none'} | | |")
+    text = "\n".join(L) + "\n"
+    return re.sub(r"^## ", f"## {label}: ", text, flags=re.M)
+
+
+def cmd_diag_table(a) -> int:
+    """``table --diagnostic``: ``DIAG_CASE`` beside its partner, written under ``BASE / DIAG_DIR`` only; no table or result of T135 is written, removed or changed."""
+    import l5tw_t107_read as T107
+
+    mode = Mode(False, True)
+    base = mode.base
+    products = (base / f"result_diagnostic_{DIAG_CASE}.json", base / f"table_diagnostic_{DIAG_CASE}.md")  # fmt: skip
+    moved = presets_moved(True)
+    if moved:
+        return refuse(base, [f"pre-set hash moved: {p}" for p in moved], stale=products)
+    if list(a.case) != [DIAG_CASE]:
+        return refuse(
+            base, [f"the diagnostic table is of --case {DIAG_CASE} alone"], stale=products
+        )
+    gates, why = health_of(DIAG_CASE, mode)
+    dead_doc = load(T128 / "result.json")
+    if dead_doc["failed_checks"] or dead_doc["preset_sha256"] != sha(T128 / "README.md"):
+        why.append("T128's result.json carries failed checks or another pre-set")
+    partner = Path(load(T126 / PARTNER[DIAG_CASE] / "gates.json")["run"]).name
+    if Path(dead_doc["runs"][PARTNER[DIAG_CASE]]).name != partner:
+        why.append("T128's result.json is not of the partner run")
+    checks = {}
+    if not why:
+        try:
+            rows, checks, twin = load_box(DIAG_CASE, gates, mode)
+        except OSError as exc:
+            why.append(f"{DIAG_CASE}: products of the reading steps not found: {exc}")
+        why += [f"{DIAG_CASE}: check failed: {k}" for k, ok in checks.items() if not ok]
+    if why:
+        return refuse(base, why, {DIAG_CASE: checks}, stale=products)
+    (base / "refused.json").unlink(missing_ok=True)
+    box = {DIAG_CASE: {(r["id"], r["diagnostic"]): r for r in T107.reread(rows, load(CLOSING))}}
+    rr = load_reread(base, DIAG_CASE, gates, mode)
+    n20_path = BASE / "result_box_n20.json"
+    n20_doc = load(n20_path) if n20_path.exists() else None
+    table = diag_rows(build_table(box, dead_doc["rows"], {DIAG_CASE: rr} if rr else {}), n20_doc)
+    twins = {"N30": R129.twin_beside(twin, load(T128 / "rigid_n30.json"))}
+    label = gates["diagnostic_label"]
+    keep = ("run", "partner_run", "box_gate", "partner_fallback_strips", "root_failures")
+    doc = {
+        "title": f"{label}: L5 T135 {DIAG_CASE} (BEM fed by box_skin) beside its flat_cut partner of the accepted table (T128)",
+        "label": label,
+        "diagnostic": True,
+        "not": "not a row of the T135 table; T135 is not a two-mesh result under the pre-set; no verdict of the pre-set is issued",
+        "stand_in": False,
+        "cases": [DIAG_CASE],
+        "waiver": gates["diagnostic_waiver"],
+        "failed_under_preset": gates["failed_under_preset"],
+        "diagnostic_readme_sha256": sha(base / "README.md"),
+        "preset_rev1_sha256": sha(BASE / "README.md"),
+        "cut_table": {
+            "file": "logs/l5_twoway/t128/result.json",
+            "sha256": sha(T128 / "result.json"),
+        },  # fmt: skip
+        "n20_table": {"file": str(n20_path), "sha256": sha(n20_path) if n20_doc else None},
+        "runs": {DIAG_CASE: gates["run"]},
+        "partners": {DIAG_CASE: dead_doc["runs"][PARTNER[DIAG_CASE]]},
+        "health": {k: gates.get(k) for k in keep},
+        "fallback_strips": gates["box_gate"]["fallback_strips"],
+        "checks": {DIAG_CASE: checks},
+        "rows": table,
+        "class_differs_from_partner": [
+            f"{_tag(r)}: {r['N30']['cut']['class']} -> {r['N30']['box']['class']}"
+            for r in table
+            if r["N30"]["class_changed"]
+        ],  # fmt: skip
+        "fed_twist_tip": fed_twist_tip(rr, gates["box_gate"]["fallback_strips"]),
+        "twins": twins,
+        "twin_equal_to_T128": all(
+            abs(rel) <= T107.IDENTITY_RTOL for _a, _b, rel in twins["N30"]["values"].values()
+        ),  # fmt: skip
+        "reread": None
+        if rr is None
+        else {
+            k: rr.get(k)
+            for k in (
+                "status",
+                "pass",
+                "gates",
+                "own_estimator",
+                "fed",
+                "own",
+                "flat_cut",
+                "ring",
+                "own_runtime_fallbacks",
+            )
+        },  # fmt: skip
+    }
+    write(products[0], doc)
+    text = render_diag(doc)
+    products[1].write_text(text)
+    print(text)
+    print(f"rigid twin N30 equal to T128's (1e-9 relative): {doc['twin_equal_to_T128']}")
+    return 0
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -944,7 +1375,14 @@ def main(argv=None) -> int:
         if name == "reread":
             p.add_argument("--src-root", type=Path, required=True)
             p.add_argument("--tol", type=float, default=1e-5, help="m; the solid's vtu points minus U against the participant's nodes")  # fmt: skip
+        p.add_argument(
+            "--diagnostic",
+            action="store_true",
+            help=f"read {DIAG_CASE} OUTSIDE the pre-set (its one failed health check, as recorded in {DIAG_DIR}/README.md); products under {DIAG_DIR}/",
+        )
     a = ap.parse_args(argv)
+    if a.diagnostic and a.stand_in:
+        ap.error("--diagnostic and --stand-in do not combine")
     return a.fn(a)
 
 
