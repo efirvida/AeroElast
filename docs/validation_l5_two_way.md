@@ -1010,7 +1010,23 @@ section 5. After the deletion the six runs checked (`t126/cut_n20`, `cut_n30`, `
 The frozen Rust extension (md5 8d1ae33ad5c32e2b6310420b5b270fb6), which is in no commit, was copied out of scratch to
 `/prj/leahk/eduardo.donestevez/aeroelast_frozen/l5_t34_so/` on 2026-12-27.
 
-A second list (superseded L5 runs and large temporary folders) is prepared separately and is deleted only on the user's approval.
+Second tier, deleted on 2026-12-27 by the user's decision (tier S1 of the second inventory: superseded runs and folders that no
+committed tool, test or document reads and whose numbers are in a committed product; 573 absolute paths, 28.4 GiB, tracked in
+`logs/l5_twoway/cleanup_2026-12-27/second_list_s1.txt`, record `delete_second.log`: deleted 573, skipped 0, failed 0). Largest:
+the one-way run `l5_oneway/full-11743499` (6.6 GiB), `tmp/l5_t116_verify` (3.8 GiB), 122 unreachable meshes of
+`tmp/v2_blade_cache` (1.75 GiB), test-tree copies, and coupled N30 runs of early December that predate the fixes. Also deleted:
+177 untracked CalculiX `*.frd` / `*.12d` files and the Python venv `logs/check/l3-d3` inside `logs/` (record `delete_logs.log`;
+no tracked file was touched), and the merged, clean worktrees `fem-shell-ladder` and `fem-shell-rm-dead` (their branches remain).
+
+Kept: tier S2 (25.2 GiB: superseded as results, but a committed tool or test opens them by path; five test files SKIP silently
+when their scratch path is absent, so deleting S2 would hide tests instead of failing them), S3 and S4. Checked in place after
+the deletion: the runs of the closure, `l5_twoway/t3/common` (every 0R deck resolves its inputs through a symlink to it),
+`t5d/of_flex` (deck source of the T80 rigid twin), `t92/runs`. Group scratch 1.858 T -> 1.831 T of 2 T.
+
+Before the second tier was deleted the following were put under version control or copied out of scratch: the OpenFAST style 0R
+reference inputs (`logs/l5_twoway/t92/reference_inputs/`: rigid blade file, resampled-airfoil yaml, common deck inputs), the
+READMEs and tables of 25 early L5 log folders, and copies of the production code snapshot and of the SONATA / ANBA4 sources
+under `/prj/leahk/eduardo.donestevez/aeroelast_frozen/`.
 
 ## 6. Open after the closure
 
