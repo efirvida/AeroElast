@@ -203,11 +203,13 @@ Z1 - Z4 and Z7 - Z9, with the spread of Zhou's two codes printed beside it; Z5 /
 with the 0.2 pp resolution, no PASS / RED.
 
 **Sign of the relative difference.** The rule is `(ours - Zhou) / |Zhou|` (T71 README section 2).
-`table.md` prints the opposite sign for the rows whose reference is negative (Z8, Z9a, Z9b, Z9c),
-a known defect of the wrapped reader; magnitudes and classes are unaffected (L300, correction 1).
-The table below carries the corrected sign; the sign printed in `table.md` is in the last column.
+The first `table.md` printed the opposite sign for the rows whose reference is negative (Z8, Z8d,
+Z9a, Z9b, Z9c), a defect of the wrapped T71 reader (L300, correction 1). It was regenerated on
+2026-12-27 (T142, `logs/l5_twoway/t142/`): every value, magnitude and class is bit-equal, only the
+signs, the column header and the Z9b / Z9c station cells changed. The first file is kept as
+`table_2026-12-26_wrong_sign.md`; what it printed is in the last column.
 
-| row | Zhou | N20 | N30 | (ours - Zhou) / abs(Zhou), % or gap pp, N20 / N30 | class N20 / N30 | N30 - N20 (S6) | as printed in `table.md` |
+| row | Zhou | N20 | N30 | (ours - Zhou) / abs(Zhou), % or gap pp, N20 / N30 | class N20 / N30 | N30 - N20 (S6) | as printed on 2026-12-26 |
 |---|---|---|---|---|---|---|---|
 | Z1 rigid thrust (MN) | +2.5300 | +2.5445 | +2.5445 | +0.57 / +0.57 | PASS / PASS | +0.0000 (inside) | +0.57 / +0.57 |
 | Z2 rigid power (MW) | +16.1100 | +16.3957 | +16.3957 | +1.77 / +1.77 | PASS / PASS | +0.0000 (inside) | +1.77 / +1.77 |
@@ -221,11 +223,12 @@ The table below carries the corrected sign; the sign printed in `table.md` is in
 
 Diagnostic rows of the same table, not verdicts (S16): Z7d tip flap at the tip node +13.8478 /
 +13.8596 m (-0.09 / -0.00 %, PASS); Z8d tip edge at the tip node -1.4109 / -1.4130 m (-15.65 / -15.82 %
-by the same sign rule, RED; printed +15.65 / +15.82; L300 names Z8, Z9a, Z9b, Z9c only); Z9b rigid-slab torsion extrapolated to
+by the same sign rule, RED; first printed +15.65 / +15.82; L300 names Z8, Z9a, Z9b, Z9c only); Z9b rigid-slab torsion extrapolated to
 z 117 -3.2175 / -3.5612 deg (corrected sign +10.62 / +1.08 %; RED / PASS) and Z9c last slab
 -3.2049 / -3.5678 deg (+10.98 / +0.89 %; RED / PASS). The class change of Z9b / Z9c between the
 meshes follows the slab selection (the N20 read uses the slab at z 116.79, the N30 read the one
-at 117.003) and is NOT SHOWN as a mesh sensitivity (L300, correction 3).
+at 117.003) and is NOT SHOWN as a mesh sensitivity (L300, correction 3); the regenerated table
+prints the station of each value and gives no S6 statement for these two rows.
 
 * Our tip edge displacement is LARGER in magnitude than Zhou's by 14.5 / 14.7 % (L300).
 * Z9a is fed by `flat_cut` (52 of 53 strips read the flat cut, fallback strip [0]; the tip strip
@@ -645,8 +648,8 @@ Shell participant (`solid.yaml`):
 | `output` | `write_interval: 2.0` s (nodal fields, `write_vtk: true`), folder `results` |
 | `bem` block | `precone: -4.0`, `cone_structure: true`, `hub_radius: 3.97` |
 
-The time step of the structure is the preCICE window. The comment "100 s" in the headers of the
-yamls and of `precice-config.xml` is stale: `max-time` is 60, and the run script refuses a case
+The time step of the structure is the preCICE window. The comment "100 s" in the headers of
+`solid.yaml` and `precice-config.xml` is stale: `max-time` is 60, and the run script refuses a case
 whose `precice-config.xml` does not hold `<max-time value="60" />`.
 
 preCICE (`precice-config.xml`):
@@ -1143,15 +1146,15 @@ FORMULATION LIMIT.
 ## 7. Differences between the log entries and the files, found while writing
 
 Found on 2026-12-27 by re-opening every source table after writing sections 2 and 3. None
-changes a class or a statement of the closure.
+changes a class or a statement of the closure. Items resolved later the same day say so.
 
 1. **The closing table's folder is not in git.** L317 and the feature document cite
    `logs/l5_twoway/t128/` as the product of the closing table; `git ls-files` returns nothing
-   for it (section 5.3). The numbers of section 2.1 were copied from the files on disk and
+   for it (section 5.3). RESOLVED: tracked since commit bede6e8c. The numbers of section 2.1 were copied from the files on disk and
    agree with L283 and with the T128 columns of the T129 and T135 tables.
 2. **Sign of Z8 and Z9 in `logs/l5_twoway/t131/table.md`.** L317 gives Z8 as -14.5 / -14.7 %;
    the file prints +14.48 / +14.71. The file carries the known sign defect of the wrapped reader
-   for negative references and was not regenerated; L300 is the correction (section 2.3).
+   for negative references; L300 is the correction (section 2.3). RESOLVED: regenerated (T142).
 3. **(B), "+0.36 / +0.37 deg at 0.6 R with `flat_cut`".** L317 writes this as "the linear twist
    difference carried by the flap force". In `logs/l5_twoway/t133/RESULT.md` section 11 the
    figure +0.362 / +0.369 deg is the TOTAL of all load components with the `flat_cut` read; the
@@ -1163,38 +1166,46 @@ changes a class or a statement of the closure.
    (`logs/l5_twoway/t130/RESULT.md` section 2). Both are within the 0.2 pp resolution.
 5. **`logs/l5_twoway/t135/t135b/RESULT.md` section 6** still says "Independent verification:
    none of these numbers was verified by a second reader". It was written before the
-   verification; L316 records T135b as PASS. The file was not updated.
+   verification; L316 records T135b as PASS. A dated status block at its top says so (T142).
 6. **`logs/l5_twoway/t135/table_box_n20.md`** is titled "box_n20 only (the other run not
    finished)" and its N30 block says "run not finished". The run finished and failed a health
-   gate (L315); the N30 values exist only in the diagnostic table (section 2.5).
+   gate (L315); the N30 values exist only in the diagnostic table (section 2.5). A dated status
+   block at its top says so (T142).
 7. **`logs/l5_twoway/t128/RESULT.md`** says "The acceptance of this table is the user's and is
    NOT given". It was written before the decision; the acceptance was given on 2026-12-26 (S21,
-   L285) and confirmed with the compensation statement attached on 2026-12-27 (S28, L317).
-8. **Stale comments in the case files**: "100 s" in the headers of `solid.yaml`, `fluid.yaml`
+   L285) and confirmed with the compensation statement attached on 2026-12-27 (S28, L317). A
+   dated status block at its top says so (T142).
+8. **Stale comments in the case files**: "100 s" in the headers of `solid.yaml`
    and `precice-config.xml` (the runs are 60 s); "5e-3 s ... 7.55 RPM" and "element_size=0.25,
    n_samples=300" in comments of `precice-config.xml` (the window is 1e-2 s, the mesh is the
    chord-scaled gmsh mesh); `cases/l5_twoway_rated/README.md` opens with "PREPARED, NOT RUN".
-   The keys, not the comments, are what section 4.3 records.
+   The keys, not the comments, are what section 4.3 records. The full list is
+   `cases/l5_twoway_rated/COMMENTS_ERRATA.md`; the case files stay byte-equal to the runs'.
 9. **Rounding in L317**: W1 "+0.58 / +0.59 deg" is +0.584 / +0.585 in the table (N30
    +0.5850013 in `result.json`).
-10. **Files the reading chain needs that are not in git** (besides `logs/l5_twoway/t128/`):
+10. **Files the reading chain needs that were not in git** (besides `logs/l5_twoway/t128/`;
+    RESOLVED: tracked since commit e5ea5b6f):
     `logs/l5_twoway/t22/health.py` (the drift step of the health gate),
     `logs/l5_twoway/t44/dt_refs5.json` (read by `tools/l5tw_t128_read.py:113`),
     `logs/l5_twoway/t23/rigid_cone_N20_t23.json`, `t69/rigid_cone_N30_t69.json`,
     `t65/measure.json`, `t69/nodal/measure.json` (the pre-fix twins of `twins.json`).
 11. **Reading tools changed after the tables were made.** `tools/l5tw_t65_nodal.py` (the D1 - D3
-    nodal tool) and `tools/l5tw_t64_ladder.py` are modified in the working tree since
-    2026-12-27 10:02 (T136 pin of key-less cases, uncommitted). The tables were made with
+    nodal tool) and `tools/l5tw_t64_ladder.py` were modified on
+    2026-12-27 (T136 pin of key-less cases, commit 4ff09402). The tables were made with
     sha256 `29a86456...` of `l5tw_t65_nodal.py` (`logs/l5_twoway/t128/login_nodal.log`); the
-    file on disk is `c5bbbad3...`. A re-read today runs a different file.
-12. **Column header of `logs/l5_twoway/t131/table.md`** (line 8) says "Zhou (ALM-GEBT)". The
+    file on disk was `c5bbbad3...` when this was written. A re-read today runs a different file;
+    an independent verifier re-read `cut_n20` with it and got D1 - D3 equal to round-off (L322).
+12. **Column header of `logs/l5_twoway/t131/table.md`** said "Zhou (ALM-GEBT)" (corrected, T142). The
     value compared is the paper's "Present" method (LL-FVW + GEBT); ALM-GEBT is the value in
     brackets (`logs/l5_twoway/t71/README.md` lines 48, 58).
 13. **D1 and D2 nodal are not the same number** (-4.1406 against -4.1398 pp, N20), although
     power = omega x torque on the rigid side and in CCBlade's integral: the flexible nodal power
     is read from the solid's column "Aero Power Rotor Equivalent [W]", not formed as omega x
     torque (`tools/l5tw_t65_nodal.py:115`; the tool records the ratio as a consistency value
-    with no limit). The difference is 0.0008 pp.
+    with no limit). Cause (T142): that column is the phase sum P(t) + P(t - T/3) + P(t - 2T/3) of
+    one blade's power, so two thirds of its last-revolution mean comes from windows 2.65 s and
+    5.29 s earlier. With omega x torque D1 would be -4.1398 / -4.1216 pp (N20 / N30), equal to
+    D2: a shift of +0.0008 / +0.0009 pp, no class change. Not applied.
 14. **The `flat_cut` profile is not monotonic at the tip.** Mean field of the production runs,
     N20 / N30: -3.8325 / -3.8269 deg at 0.9 R, -4.2275 / -4.2131 at 0.95 R, -3.8570 / -3.8340
     at 1.0 R (`logs/l5_twoway/t135/t135b/RESULT.md` lines 95 - 97); per strip on the box_n30
