@@ -1,0 +1,9 @@
+PASS G-S job COMPLETED 0:0 [COMPLETED|0:0]
+PASS SLURM log: both participants exit 0, COMPLETE
+PASS in-job proof T126 PROOF OK
+PASS case = production case + exactly the recorded lines
+PASS health (T61 verdict and drift)
+PASS root-search failures recorded and observable
+PASS flat_cut line of fluid.log, fallback strips = the partner run's
+box_n30 (T126 names): READABLE
+exit 0

@@ -1,0 +1,31 @@
+OUT OF CHAIN: box_gate() alone on the fluid.log of T68's box_skin run (pre-fix mesher, N20); strip radii of cut_n20 (corrected mesher) used for the count and the brackets only
+/scratch/leahk/eduardo.donestevez/l5_twoway/t68/n20_sv_tight60_t68_box_kgu_false-11791379
+{
+ "name": "estimator lines of fluid.log (box_skin)",
+ "lines": [
+  "BEM twist estimator box_skin: 43 of 53 strips read the box"
+ ],
+ "flat_cut_line": null,
+ "box_strips": 43,
+ "n_strips": 53,
+ "fallback_strips": [
+  0,
+  1,
+  2,
+  3,
+  37,
+  48,
+  49,
+  50,
+  51,
+  52
+ ],
+ "rows_bracketed_by_fallback": [],
+ "pass": true
+}
+box_gate on the flat_cut run cut_n20 (must FAIL): False BEM twist estimator flat_cut: 52 of 53 strips
+box_gate on the flat_cut run cut_n30 (must FAIL): False BEM twist estimator flat_cut: 52 of 53 strips
+0.6 R = 72.58 m lies between strips 28 (70.83 m) and 29 (73.21 m)
+0.8 R = 96.78 m lies between strips 38 (94.70 m) and 39 (97.09 m)
+0.95 R = 114.92 m lies between strips 46 (113.81 m) and 47 (116.19 m)
+strips 48..52 at [118.58, 119.22, 119.8, 120.39, 120.97]

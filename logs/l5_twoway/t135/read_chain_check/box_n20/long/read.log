@@ -1,0 +1,119 @@
+--------------------------------------------------------------------------
+WARNING: There was an error initializing an OpenFabrics device.
+
+  Local host:   sdumont18
+  Local device: mlx5_0
+--------------------------------------------------------------------------
+snapshots [54.0, 56.0, 58.0, 60.0]; 38485 nodes; sum F (rotor frame) = [ 97235.17821106 740081.70439455  88696.87428502]; max |U| = [ 1.43687941 14.12843328  1.90966361]; written logs/l5_twoway/t135/read_chain_check/box_n20/long/means.npz
+sampling error (tip displacement, snapshot mean vs whole-revolution mean): X +0.0003 m (+0.019 %); Y +0.0009 m (+0.007 %); Z +0.0001 m (+0.007 %)
+# L5 two-way T5f: coned two-way measurement (K_G revolution-mean fix), common definitions
+
+## Health: K_G trigger and stability
+
+| run | last window s | windows | max disp last m | stable to 60 s | growth last/prev 5 s | K_G rebuilds (step: def_ratio) |
+|---|---|---|---|---|---|---|
+| n20 | 60.00 | 6000 | 14.464 | True | 0.9999 | 1: 0 |
+
+## Common definitions (blade frame): tip flap / edge at the reference axis z = 117, twist deg (mesh sense)
+
+| quantity | OpenFAST | n20 ours | n20 rel % (S5) |
+|---|---|---|---|
+| tip flap m | +15.035 | +14.202 | -5.54 RED |
+| tip edge m (|.|) | -1.567 | -1.432 | -8.58 RED |
+| twist 0.6 R rigid-slab | -0.909 | -0.431 | -52.59 RED |
+| twist 0.8 R rigid-slab | -2.409 | -2.125 | -11.77 RED |
+| twist 0.95 R rigid-slab | -3.672 | -4.999 | +36.14 RED |
+| twist 0.6 R production read | -0.909 | -0.387 | -57.40 RED |
+| twist 0.8 R production read | -2.409 | -1.960 | -18.61 RED |
+| twist 0.95 R production read | -3.672 | -4.229 | +15.17 RED |
+| twist 0.6 R production vs AeroDyn effective | -0.976 | -0.387 | -60.35 RED |
+| twist 0.8 R production vs AeroDyn effective | -2.541 | -1.960 | -22.84 RED |
+| twist 0.95 R production vs AeroDyn effective | -3.847 | -4.229 | +9.91 RED |
+
+## Integral means and flexible minus rigid (tools/l5tw_t5_report), T5 definitions
+
+# L5 two-way T5 report (principal run `n20`)
+
+- run `n20`: /scratch/leahk/eduardo.donestevez/l5_twoway/t126/cut_n20-11800099; t_end 60.00 s, 6000 windows, mesh 33091 nodes / 33138 elements, twist weights `skin_arc`, drift last/prev rev (%): power -0.000, thrust -0.000, torque -0.000
+
+## vs OpenFAST SONATA (flexible, last revolution to 60 s)
+
+| run | quantity | ours | OpenFAST | rel % | S5 |
+|---|---|---|---|---|---|
+| n20 | power_MW | 15.2667 | 15.3109 | -0.29 | PASS |
+| n20 | thrust_MN | 2.2323 | 2.1843 | +2.19 | PASS |
+| n20 | torque_MNm | 19.2840 | 19.3399 | -0.29 | PASS |
+| n20 | tip_flap_m (tip node, |.|) | 14.106 | 15.035 | -6.18 | RED |
+| n20 | tip_edge_m (tip node, |.|) | 1.437 | -1.567 | -8.29 | RED |
+| n20 | twist r/R 0.6 [deg] | -0.387 | -0.909 | -57.40 (+0.52 deg) | RED |
+| n20 | twist r/R 0.8 [deg] | -1.960 | -2.409 | -18.61 (+0.45 deg) | RED |
+| n20 | twist r/R 0.95 [deg] | -4.229 | -3.672 | +15.17 (-0.56 deg) | RED |
+
+Flexible minus rigid (percent of rigid), ours vs OpenFAST:
+
+| run | quantity | ours | OpenFAST | diff pp | delta rel % | S5 |
+|---|---|---|---|---|---|---|
+| n20 | power_MW | -3.563 | -2.726 | -0.836 | +30.7 | RED |
+| n20 | thrust_MN | -10.313 | -11.780 | +1.467 | -12.5 | RED |
+| n20 | torque_MNm | -3.563 | -2.717 | -0.846 | +31.1 | RED |
+
+Our rigid vs OpenFAST rigid (%): power_MW +0.576, thrust_MN +0.524, torque_MNm +0.585
+
+## vs OpenFAST DECK (flexible, last revolution to 60 s)
+
+| run | quantity | ours | OpenFAST | rel % | S5 |
+|---|---|---|---|---|---|
+| n20 | power_MW | 15.2667 | 15.3513 | -0.55 | PASS |
+| n20 | thrust_MN | 2.2323 | 2.1857 | +2.13 | PASS |
+| n20 | torque_MNm | 19.2840 | 19.3908 | -0.55 | PASS |
+| n20 | tip_flap_m (tip node, |.|) | 14.106 | 14.583 | -3.27 | PASS |
+| n20 | tip_edge_m (tip node, |.|) | 1.437 | -1.324 | +8.51 | RED |
+| n20 | twist r/R 0.6 [deg] | -0.387 | -1.040 | -62.80 (+0.65 deg) | RED |
+| n20 | twist r/R 0.8 [deg] | -1.960 | -2.457 | -20.22 (+0.50 deg) | RED |
+| n20 | twist r/R 0.95 [deg] | -4.229 | -3.570 | +18.46 (-0.66 deg) | RED |
+
+Flexible minus rigid (percent of rigid), ours vs OpenFAST:
+
+| run | quantity | ours | OpenFAST | diff pp | delta rel % | S5 |
+|---|---|---|---|---|---|---|
+| n20 | power_MW | -3.563 | -2.469 | -1.093 | +44.3 | RED |
+| n20 | thrust_MN | -10.313 | -11.723 | +1.410 | -12.0 | RED |
+| n20 | torque_MNm | -3.563 | -2.461 | -1.102 | +44.8 | RED |
+
+Our rigid vs OpenFAST rigid (%): power_MW +0.576, thrust_MN +0.524, torque_MNm +0.585
+
+## Known sensitivities (quoted from the Log; every red above carries these, none is added by this report)
+
+- twist load-introduction band (L10, L12): changing the shell twist to BeamDyn phi_z moves the two-way delta by torque(=power) / thrust +0.945 / -0.462 pp (wall-flow shell) and -0.618 / -2.684 pp (min-norm shell) vs SONATA; r/R 0.6-0.95 carries >= 76 % of the torque effect; wall-flow and min-norm shells differ by 1.40 pp torque (the L12 band: this run's n20wf - n20).
+- mesh band of the twist read (L7): wall-flow deltas 0.26 pp torque / 0.42 pp thrust over N20-N26 (not converged); min-norm deltas <= 0.10 pp torque; twist at r/R 0.95 N20-N30 0.06 deg min-norm, 0.18 deg wall-flow.
+- geometric nonlinearity (L11, L13): BeamDyn nl - lin in the force channel at r/R 0.6 / 0.8 / 0.95 = -0.38 / -0.69 / -0.78 deg (tip flap -0.82 m at N8); absent from the linear shell solve; the TL shell path does not reach rated (L13, L15, L16).
+- model-form edge (L9): shell tip edge 5.3-5.9 % stiffer than SONATA BeamDyn (+11.95 % vs the deck BeamDyn); tip flap -3.99 % vs SONATA (pass); twist r/R 0.95 vs SONATA +3.45 % (min-norm), shell twist ~0 inboard of r/R 0.6 where BeamDyn has -0.2 to -0.8 deg.
+- OpenFAST input (L3): SONATA vs deck BeamDyn blade: delta flex-rigid 0.26 pp torque; tip flap +3.1 %, edge +18.3 %, tip rotation +7.6 %.
+- BEM feedback channels (L4, L8): our BEM with the flap channel gets thrust -11.33 / torque -2.69 vs OpenFAST -11.72 / -2.49 on the same OpenFAST field; AeroDyn's channel torque effect is 1/0.7 of ours (cause not isolated); edge/sweep not fed (sign disagreement, L4).
+- Zhou et al. 2025 (cone = tilt = 0, 7.55 rpm): rigid 16.11 MW / 2.53 MN, flexible 14.76 MW / 2.20 MN, tip flap 13.86 m, edge -1.22 m, torsion -3.60 deg: NOT compared (different operating configuration, -6/-4 vs 0/0 is +2.44 % torque, L4); no 0/0 two-way case was run in T5.
+
+
+# L5 T135 box_n20 (R rows here are the constants of t44/dt_refs5.json, not this run's twin)
+
+ours = T135 box_n20 and its stored rigid twin, from `logs/l5_twoway/t135/read_chain_check/box_n20/long/report.json`; stored reference = t3 flex / rigid at DT 0.01 (same file); artefact-free reference q0 = Richardson value of the DT 0.005 / 0.0025 / 0.00125 runs and loose = ModCoupling 1 at DT 0.01 (corroboration), from `logs/l5_twoway/t44/dt_refs5.json`. rel = 100 (ours / ref - 1), S5 band 5 % (`l5tw_t5_core.verdict`); gap = ours - reference in the unit of the row (pp for the deltas).
+
+| id | quantity | ours | stored ref | q0 (+- unc.) | loose ref | rel stored | rel q0 | rel loose | gap stored | gap q0 | verdict stored | verdict q0 | verdict loose |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| P1 | mean power (MW) | +15.2667 | +15.3109 | +15.2548 (+- 0.00017) | +15.2548 | -0.288 % | +0.078 % | +0.078 % | -0.04417 | +0.011957 | PASS | PASS | PASS |
+| P2 | mean torque (MN m) | +19.284 | +19.3399 | +19.2689 (+- 0.00022) | +19.2689 | -0.289 % | +0.078 % | +0.078 % | -0.055904 | +0.015103 | PASS | PASS | PASS |
+| P3 | mean thrust (MN) | +2.23227 | +2.18433 | +2.18146 (+- 1.7e-05) | +2.18147 | +2.195 % | +2.330 % | +2.329 % | +0.047943 | +0.050818 | PASS | PASS | PASS |
+| D1 | flex-minus-rigid power, % of rigid (%) | -3.56251 | -2.72605 | -3.96183 (+- 0.0011) | -3.96122 | +30.684 % | -10.079 % | -10.065 % | -0.83646 | +0.39931 | RED | RED | RED |
+| D2 | flex-minus-rigid torque, % (%) | -3.56251 | -2.71699 | -3.96182 (+- 0.0011) | -3.96121 | +31.120 % | -10.079 % | -10.065 % | -0.84552 | +0.3993 | RED | RED | RED |
+| D3 | flex-minus-rigid thrust, % (%) | -10.3131 | -11.7799 | -12.1715 (+- 0.00052) | -12.1726 | -12.452 % | -15.268 % | -15.276 % | +1.4668 | +1.8584 | RED | RED | RED |
+| F1 | tip flap, axis read z 117 (m) | +14.2016 | +15.0352 | +14.9992 (+- 0.00052) | +14.9989 | -5.545 % | -5.318 % | -5.316 % | -0.83364 | -0.79761 | RED | RED | RED |
+| E1 | tip edge, axis read z 117 (m) | -1.43216 | -1.56652 | -1.56022 (+- 0.00011) | -1.56039 | -8.577 % | -8.208 % | -8.218 % | +0.13436 | +0.12806 | RED | RED | RED |
+| W1 | twist 0.6 R, production read (deg) | -0.387043 | -0.90857 | -0.908093 (+- 8.3e-06) | -0.908196 | -57.401 % | -57.378 % | -57.383 % | +0.52153 | +0.52105 | RED | RED | RED |
+| W2 | twist 0.8 R, production read (deg) | -1.96028 | -2.40851 | -2.40714 (+- 3e-05) | -2.40731 | -18.610 % | -18.564 % | -18.570 % | +0.44823 | +0.44687 | RED | RED | RED |
+| W3 | twist 0.95 R, production read (deg) | -4.22852 | -3.67158 | -3.67061 (+- 5.7e-07) | -3.6708 | +15.169 % | +15.199 % | +15.193 % | -0.55693 | -0.55791 | RED | RED | RED |
+| R1 | our rigid power vs OpenFAST rigid (MW) | +15.8307 | +15.74 | +15.8842 (+- 0.00036) | +15.884 | +0.576 % | -0.337 % | -0.336 % | +0.090721 | -0.05349 | PASS | PASS | PASS |
+| R2 | our rigid torque vs OpenFAST rigid (MN m) | +19.9963 | +19.88 | +20.0639 (+- 0.00046) | +20.0637 | +0.585 % | -0.337 % | -0.336 % | +0.11633 | -0.067563 | PASS | PASS | PASS |
+| R3 | our rigid thrust vs OpenFAST rigid (MN) | +2.48896 | +2.476 | +2.48377 (+- 1.2e-05) | +2.48382 | +0.524 % | +0.209 % | +0.207 % | +0.012962 | +0.0051935 | PASS | PASS | PASS |
+
+Rows whose verdict changes with the re-base: none.
+Rows where the loose-coupled reference gives a different verdict than q0: none.
+

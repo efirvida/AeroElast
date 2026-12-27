@@ -1,0 +1,6 @@
+2026-12-26T23:21:47-03:00
+attempt 1 STEP=rigid STANDIN=true: sbatch: error: AssocMaxSubmitJobLimit
+2026-12-26T23:28:24-03:00 attempt 2 STEP=reread STANDIN=true: sbatch: error: AssocMaxSubmitJobLimit
+2026-12-26T23:33:40-03:00 attempt 3 STEP=reread STANDIN=true: 11801356
+2026-12-26T23:34:02-03:00 attempt 4 boxcase rigid (committed box case, N20): sbatch: error: AssocMaxSubmitJobLimit
+2026-12-26T23:43:19-03:00 attempt 5 boxcase rigid (committed box case, N20): 11801358

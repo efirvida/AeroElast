@@ -1,0 +1,1 @@
+rigid twins: COPIES of logs/l5_twoway/t128/rigid_n{20,30}.json (STEP=rigid not run at 2026-12-26T23:21:47-03:00: AssocMaxSubmitJobLimit); replaced if a STEP=rigid job runs later

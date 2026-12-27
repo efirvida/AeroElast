@@ -1,0 +1,103 @@
+{
+ "case": "box_n20",
+ "stand_in": true,
+ "task": "T126",
+ "estimator": "flat_cut",
+ "run": "/scratch/leahk/eduardo.donestevez/l5_twoway/t126/cut_n20-11800099",
+ "partner": "cut_n20",
+ "partner_run": "/scratch/leahk/eduardo.donestevez/l5_twoway/t126/cut_n20-11800099",
+ "ref": "/scratch/leahk/eduardo.donestevez/l5_twoway/t64/n20_sv_tight60_t64_kgu_false-11790528",
+ "log": [
+  "/scratch/leahk/eduardo.donestevez/fem-shell/logs/l5_twoway/t126/run-l5t126_cut_n20-11800099.out"
+ ],
+ "preset_rev1_sha256": "b8703d71699321428bb9f718f6c37734b184217cf87df12d7c427368d6ceccac",
+ "coupling_mesh": [
+  33091,
+  33138
+ ],
+ "box_gate": null,
+ "fallback_strips": [
+  0
+ ],
+ "partner_fallback_strips": [
+  0
+ ],
+ "root_failures": "recorded, none",
+ "opened": true,
+ "gates": [
+  {
+   "name": "G-S job COMPLETED 0:0",
+   "pass": true,
+   "job": "11800099",
+   "state": "COMPLETED|0:0"
+  },
+  {
+   "name": "SLURM log: both participants exit 0, COMPLETE",
+   "pass": true
+  },
+  {
+   "name": "in-job proof T126 PROOF OK",
+   "pass": true
+  },
+  {
+   "name": "case = production case + exactly the recorded lines",
+   "pass": true,
+   "job_line_true": true,
+   "repeated_check": true
+  },
+  {
+   "name": "health (T61 verdict and drift)",
+   "healthy": true,
+   "pass": true,
+   "t61_verdict": {
+    "healthy": true,
+    "reached_span": true,
+    "converged_ok": true,
+    "converged": 6000,
+    "converged_minimum": 5999,
+    "ratio": 1.0343222629271516,
+    "ratio_limit": 1.5,
+    "non_finite": 0,
+    "growth_new": 0.9999267185536179,
+    "growth_limit": 1.001,
+    "growth_ok": true,
+    "root_search_read_window": 0,
+    "root_search_ok": true
+   },
+   "drift": {
+    "power": -3.440071537445818e-06,
+    "thrust": -1.6288392376184758e-06,
+    "torque": -3.4568753983036137e-06
+   },
+   "drift_limit": 0.0001,
+   "drift_ok": true,
+   "root_failures": {
+    "status": "recorded, none",
+    "unknown": false,
+    "read_window_converged": 0,
+    "rows": 415,
+    "windows_with_failure": 48,
+    "fluid_log_nan_lines": 10187
+   },
+   "root_failures_unknown": false
+  },
+  {
+   "name": "root-search failures recorded and observable",
+   "pass": true,
+   "status": "recorded, none"
+  },
+  {
+   "name": "flat_cut line of fluid.log, fallback strips = the partner run's",
+   "line": "BEM twist estimator flat_cut: 52 of 53 strips",
+   "fallback_strips": [
+    0
+   ],
+   "blocked_rows": [],
+   "pass": true,
+   "partner_fallback_strips": [
+    0
+   ]
+  }
+ ],
+ "failed": []
+}

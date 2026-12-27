@@ -1,0 +1,61 @@
+--------------------------------------------------------------------------
+WARNING: There is at least non-excluded one OpenFabrics device found,
+but there are no active ports detected (or Open MPI was unable to use
+them).  This is most certainly not what you wanted.  Check your
+cables, subnet manager configuration, etc.  The openib BTL will be
+ignored for this job.
+
+  Local host: sdumont6065
+--------------------------------------------------------------------------
+IMPORT PROOF /scratch/leahk/eduardo.donestevez/tmp/l5_t135/snap/src/aeroelast/__init__.py /scratch/leahk/eduardo.donestevez/tmp/l5_t135/snap/src/aeroelast/solvers/bem/fsi_participant.py /scratch/leahk/eduardo.donestevez/tmp/l5_t135/snap/src/aeroelast/solvers/bem/section_contour.py
+WARNING:aeroelast.solvers.bem.fsi_participant:BEM twist estimator flat_cut: no skin element is cut at the centre of strips [0]; they read the ring (production) estimator
+WARNING:aeroelast.solvers.bem.fsi_participant:BEM twist estimator flat_cut: no skin element is cut at the centre of strips [0]; they read the ring (production) estimator
+{
+ "own_estimator": "flat_cut",
+ "gates": {
+  "nodes": {
+   "pass": true,
+   "max_distance_m": 1.4212589332811784e-14,
+   "tolerance_m": 1e-05,
+   "one_to_one": true
+  },
+  "rigid twin": {
+   "pass": true,
+   "max_difference": 0.0
+  },
+  "G-B0a (own estimator on the mean field = fed csv)": {
+   "station_deg": 0.0010853223400788536,
+   "strips_deg": 0.0011420932791006422,
+   "limits_deg": [
+    0.005,
+    0.02
+   ],
+   "pass": true
+  },
+  "re-initialised flat_cut = the constructed one": {
+   "pass": true,
+   "max_abs_deg": 0.0
+  }
+ },
+ "pass": true,
+ "fed": {
+  "W1": -0.38601397473773214,
+  "W2": -1.9405226641453355,
+  "W3": -4.214202536537105
+ },
+ "own": {
+  "W1": -0.3856105923129881,
+  "W2": -1.9397156843603527,
+  "W3": -4.213117214197026
+ },
+ "flat_cut": {
+  "W1": -0.3856105923129881,
+  "W2": -1.9397156843603527,
+  "W3": -4.213117214197026
+ },
+ "ring": {
+  "W1": -0.3861410106741499,
+  "W2": -1.8908240116694062,
+  "W3": -4.199743431834503
+ }
+}

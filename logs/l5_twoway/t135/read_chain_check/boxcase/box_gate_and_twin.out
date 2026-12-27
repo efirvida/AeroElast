@@ -1,0 +1,7 @@
+box_gate on the construction log of the committed box case (frozen T135 snapshot, corrected mesher, N20); NOT a fluid.log of a run
+{"name": "estimator lines of fluid.log (box_skin)", "lines": ["BEM twist estimator box_skin: 43 of 53 strips read the box"], "flat_cut_line": null, "box_strips": 43, "n_strips": 53, "fallback_strips": [0, 1, 2, 3, 37, 48, 49, 50, 51, 52], "rows_bracketed_by_fallback": [], "pass": true}
+fallback strips at r [m]: {0: 3.97, 1: 6.36, 2: 8.75, 3: 11.13, 37: 92.32, 48: 118.58, 49: 119.22, 50: 119.8, 51: 120.39, 52: 120.97} r/R: {0: 0.033, 1: 0.053, 2: 0.072, 3: 0.092, 37: 0.763, 48: 0.98, 49: 0.985, 50: 0.99, 51: 0.995, 52: 1.0}
+twin_keys_ok (box_skin, dead load): True
+bem keys that differ from T128's twin: {'twist_estimator': ['box_skin', 'flat_cut']}
+relative differences from T128's twin: {'CCBlade thrust_N': 0.0, 'CCBlade torque_Nm': 0.0, 'CCBlade power_W': 0.0, 'nodal thrust': 0.0, 'nodal torque': 2.220446049250313e-16, 'nodal power': 2.220446049250313e-16} r 0.0 twist ref 0.0
+nodes/elements 33091 33138 T128 33091 33138 gmsh_skin sha equal True

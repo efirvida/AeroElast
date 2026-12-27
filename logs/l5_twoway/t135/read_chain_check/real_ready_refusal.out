@@ -1,0 +1,7 @@
+box_n20: no health read (/scratch/leahk/eduardo.donestevez/fem-shell/logs/l5_twoway/t135/box_n20/gates.json)
+box_n30: no health read (/scratch/leahk/eduardo.donestevez/fem-shell/logs/l5_twoway/t135/box_n30/gates.json)
+ready (real names, runs in flight, no health read): exit 6
+IMPORT PROOF /scratch/leahk/eduardo.donestevez/tmp/l5_t135/snap/src/aeroelast/__init__.py /scratch/leahk/eduardo.donestevez/tmp/l5_t135/snap/src/_aeroelast/__init__.py
+box_n20: no health read (/scratch/leahk/eduardo.donestevez/fem-shell/logs/l5_twoway/t135/box_n20/gates.json)
+not ready: no run is opened
+sbatch script by bash, real names, STEP=read CASES=box_n20: exit 6
