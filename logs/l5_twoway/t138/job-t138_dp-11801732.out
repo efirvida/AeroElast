@@ -1,0 +1,19 @@
+slurmstepd: error: Unable to create TMPDIR [/tmp/gpMbKU1H/garruJRe]: No such file or directory
+slurmstepd: error: Setting TMPDIR to /tmp
+job 11801732 T138 dp start 2026-12-27T12:54:46-03:00; host sdumont6279; tree 70cc8fce
+eab3cab516d511c6cb52a77c207f9e5d  /scratch/leahk/eduardo.donestevez/openfast-5.0.0-dp/bin/openfast
+openfast rig_dt010/rigid exit 0 wall 180 s 2026-12-27T12:57:48-03:00
+openfast flex_dt010/flex exit 0 wall 210 s 2026-12-27T12:58:18-03:00
+== flex_dt010/flex
+  - Precision: double
+
+  OpenFAST terminated normally.
+
+-rw-r--r-- 1 eduardo.donestevez leahk 129261185 Dec 27 12:58 /scratch/leahk/eduardo.donestevez/tmp/l5_t138/dp/flex_dt010/flex/run.out
+== rig_dt010/rigid
+  - Precision: double
+
+  OpenFAST terminated normally.
+
+-rw-r--r-- 1 eduardo.donestevez leahk 129261185 Dec 27 12:57 /scratch/leahk/eduardo.donestevez/tmp/l5_t138/dp/rig_dt010/rigid/run.out
+end 2026-12-27T12:58:18-03:00

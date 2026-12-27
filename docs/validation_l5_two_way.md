@@ -880,12 +880,13 @@ symmetrised at eta 0.50; one SONATA build per station, no replicate, no mesh-con
 statement; the Richardson ladder is first-order with observed orders 0.58 - 1.1, "not asymptotic
 for the twist rows".
 
-AeroDyn and driver settings of the 0R decks. **Not recorded in the repository** in a file this
-document can cite: the committed manifest of the original generator
-(`cases/l5_twoway_rated/openfast_deck_manifest.json`) lists `UA_Mod: 0`, while S6 states
-`UA_Mod 3`, and the q0 decks are later re-runs (`logs/l5_twoway/t44/README.md`, part C). Read on
-2026-12-27 from the deck on scratch, `$SCRATCH/l5_twoway/t92/runs/flex_dt010/flex/`
-(`AeroDyn15.dat`, `run.fst`):
+AeroDyn and driver settings of the 0R decks. Recorded since 2026-12-27 (T138, section 4.10): the
+manifest of the generator (`cases/l5_twoway_rated/openfast_deck_manifest.json`) now carries the
+override table of the generation the reference decks use (`UA_Mod 3`) and the sha256 of their
+`AeroDyn15.dat` (`0a4aeb81...6260`, one file in all 17 reference decks); until that date it was the
+manifest of a superseded first generation and listed `UA_Mod: 0`. The q0 decks are later re-runs
+of the generated ones (`logs/l5_twoway/t44/README.md`, part C). Read on 2026-12-27 from the deck
+on scratch, `$SCRATCH/l5_twoway/t92/runs/flex_dt010/flex/` (`AeroDyn15.dat`, `run.fst`):
 
 | file | settings read |
 |---|---|
@@ -893,13 +894,100 @@ document can cite: the committed manifest of the original generator
 | `AeroDyn15.dat` | `Wake_Mod 1` (BEMT), `BEM_Mod 1`, `Skew_Mod 1`, `TipLoss True`, `HubLoss True`, `TanInd True`, `AIDrag True`, `TIDrag True`, `DBEMT_Mod 0`, `UA_Mod 3`, `TwrPotent 0`, `TwrShadow 0` |
 
 The generated decks and run directories exist on scratch only (`$SCRATCH/l5_twoway/t92/runs`,
-`.../t92/blades`); if they are deleted the settings above have no other record than this table.
+`.../t92/blades`); tracked are the deck inputs under `logs/l5_twoway/t92/reference_inputs/`
+(`common/`, the resampled yaml, the rigid 0R blade), the 0R blade and table under
+`logs/l5_twoway/t92/products/`, and the manifest above. `AeroDyn15.dat`, `run.fst`, `BeamDyn.dat`
+and `ElastoDyn.dat` themselves are tracked by hash only: if the scratch decks are deleted they
+are regenerated with `tools/l5_twoway_openfast_deck.py` (not possible today as written: its deck
+root `/scratch/leahk/eduardo.donestevez/ofruns/OpenFAST` no longer exists) plus the two edits of
+`run.fst` listed in section 4.10.
 The conversion of the IEA deck to OpenFAST v5 is recorded in Engram (AGENTS.md, "Build,
 environment, dependencies").
 
 The Zhou reference values are those of `logs/l5_twoway/t71/README.md` section 2 (Table 6 of the
 paper for thrust and power, rigid / flexible: 2.53 / 2.20 MN, 16.11 / 14.76 MW; tip flap, edge
 and torsion 13.86 m, -1.22 m, -3.60 deg, with the paper's second code at 14.10, -1.27, -3.77).
+Citation and the source of each value: section 4.10.
+
+### 4.10 Provenance of the OpenFAST reference
+
+Source: `logs/l5_twoway/t138/RESULT.md` (T138, 2026-12-27; scripts and outputs beside it). Four
+questions left open by the writing of this record (L320 (b1)) and their answers. No number of
+sections 2 and 3 is changed by any of them.
+
+**(1) The 0R blade is built from a resampled-airfoil yaml.** The resampled yaml differs from the
+official one in the point lists of the eight airfoil outlines and in nothing else (11 526 leaves
+equal; chord, twist, reference axis, layup, webs, materials identical). The outlines are the same
+curves: at most 3.2e-4 chord between the two polylines, thickness within 2.2e-4 relative. It was
+resampled because SONATA blends two master airfoils point by point by index, and the official
+masters have unequal point counts (257 with the LE at index 129, 200 with the LE at 100): between
+such masters SONATA's outline is 4 - 5 % thinner than the yaml's `rthick`
+(`logs/l5_twoway/t90/RESULT_b.md`), while the shell follows `rthick`. So it is a change of the
+discretisation of the input and not of the blade, but not a small change of the reference. SONATA
+table of the resampled yaml over that of the official yaml (same job 11795978, `cutoff_style` 0,
+mesh 400, one build per station):
+
+| span | EI_flap | EI_edge | GJ | shear centre, chordwise |
+|---|---|---|---|---|
+| 0 - 0.20 R | 0.977 .. 1.000 | 0.976 .. 1.016 | 1.000 .. 1.003 | up to +0.0108 c (eta 0.10) |
+| 0.25 - 0.60 R | 1.016 .. 1.139, mean 1.084 | 1.002 .. 1.007 | 1.014 .. 1.092, mean 1.056 | -0.0015 .. -0.0067 c |
+| 0.65 - 1.0 R | within 3e-5 | within 4e-4 | within 8e-4 | within 0.0003 c |
+
+On the rows (`logs/l5_twoway/t92/RESULT.md`): the reference tip flap goes from 14.1509 m (official
+yaml, "style 0") to 13.6076 m (0R), so F1 of the run then read moved from -0.22 % to +3.76 %; the D
+nodal gaps moved by 0.07 pp; no row changed class. NOT SHOWN: the cause of the root-span
+differences; a replicate or a mesh convergence of either SONATA table; that 201 points is itself a
+converged resampling.
+
+**(2) `UA_Mod`.** Every reference deck uses `UA_Mod 3`: the eight ladder decks and the control of
+`$SCRATCH/l5_twoway/t92/runs` and the eight `t44/ref_dt*` decks they copy share one `AeroDyn15.dat`
+(sha256 `0a4aeb81...6260`). The committed manifest said 0 because it was written by the first
+version of the generator (commit 9e27d312, 2026-11-16); the generator was changed to 3 the same day
+(68ed452e: with quasi-steady aerodynamics the flexible deck self-excites) and the decks regenerated,
+but the committed copy was not refreshed. It is corrected: the four values that differed now equal
+the regenerated manifest, the old ones are kept in it under
+`superseded_first_generation_2026-11-16`. The reference decks differ from the generator's output in
+`run.fst` (`DT` of the rung; `OutFmt "ES14.6E3"` instead of `"ES10.3E2"`) and in the blade file.
+Effect of UA 0 against 3, stored rigid-structure twins of T44 (`logs/l5_twoway/t44/means.json`):
+rigid thrust -0.007 %, rigid power -0.046 %, the flexible-minus-rigid delta of a deformed twin
++0.001 pp (thrust) and +0.003 pp (power). NOT SHOWN: UA 0 on the flexible rows.
+
+**(3) Single precision.** The reference binary is single precision (GCC 15.3.0, built Sep 19
+2026). The DT 0.01 rung of the 0R ladder, flexible and rigid, was re-run with the double-precision
+binary (GCC 14.2.0, built Oct 27 2026; job 11801732) and read with the reader of the closing
+table. Single minus double: power and torque +2.7e-5 relative (flexible), +4.2e-5 (rigid); thrust
++1.0e-5 / +1.7e-5; tip flap +2.8e-4 m (+2.0e-5); tip edge -4.4e-4 m (3.0e-4); twist at 0.6 / 0.8 /
+0.95 R -1.2e-4 / -2.0e-4 / -2.4e-4 deg; D1 = D2 -0.0015 pp, D3 -0.0006 pp. That is three orders
+below the 5 % bands and two below the 0.2 pp resolution of the delta rows: no class depends on it.
+It is, however, larger than the uncertainty stored with q0 (`unc.style0R` of
+`logs/l5_twoway/t92/closing_table.json`) in 11 of 13 rows, by up to a factor 20: that uncertainty
+is the difference of two successive Richardson estimates and is not an error bar of the reference.
+NOT SHOWN: the difference on q0 itself (one rung of four was run); precision separated from the
+compiler (the two binaries are different builds). For scale, the time step moves the reference far
+more: the rigid power rises 0.94 % from DT 0.01 s to q0 and D1 goes from -2.69 % to -3.84 %.
+
+**(4) The Zhou values.** Zhou, Shen, Ma, Ouyang, Du, "Unsteady aeroelastic performance of the 15 MW
+floating offshore wind turbine under surge condition", *Energy* 336 (2025) 138488,
+doi:10.1016/j.energy.2025.138488. The PDF is held outside the repository and is not added. Every
+value used is a printed table value, none is digitised from a figure:
+
+| value | table | rows |
+|---|---|---|
+| thrust rigid / flexible 2.53 / 2.20 MN | Table 6 (p11), fixed condition | Z1, Z3 |
+| power rigid / flexible 16.11 / 14.76 MW | Table 6, fixed condition | Z2, Z4 |
+| reductions -13.0435 % (thrust), -8.3799 % (power) | computed from the Table 6 values above (the table prints 13.04 and 8.38) | Z5, Z6 |
+| tip flap 13.86 m, edge -1.22 m, torsion -3.60 deg | Table 4 (p10), row "Present" | Z7, Z8, Z9 |
+| 14.10 m, -1.27 m, -3.77 deg | Table 4, row "ALM-GEBT" (the paper's Ref. [67]) | the spread of the two codes used beside Z7 - Z9 |
+
+Read from the PDF in entry L98 and recorded in `logs/l5_twoway/t71/README.md` section 2; not
+re-read at this date. Not stated in the paper: blade pitch, prebend and presweep, the version of
+the blade data, the station of the torsion value, the averaging window.
+
+**Health references without a root-failure record.** The runs the health gates compare against
+(11790528 for T126 / T129 / T135, 11790528 and 11782182 for T131) have no
+`bem_root_failures.csv`. The readers take only the iteration statistics from a reference run; the
+root-failure check is made on the run under test alone, so the reference's state enters no verdict,
+and it is not reported at all (neither as unknown nor as zero). It is unknown.
 
 ## 5. Where the evidence lives
 

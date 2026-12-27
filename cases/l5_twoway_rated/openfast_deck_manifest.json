@@ -2,19 +2,19 @@
  "deck_root": "/scratch/leahk/eduardo.donestevez/ofruns/OpenFAST",
  "generated": {
   "common/IEA-15-240-RWT_InflowFile.dat": "1e791d5d49a1e31ae6ee5aca6414fd4d0bef277d1552729c16607aab932b9bd1",
-  "flex/AeroDyn15.dat": "1ce5596bf5ba8922e257c6cf0a36526963c2f6ae455151010437e49e1637db30",
+  "flex/AeroDyn15.dat": "0a4aeb8161513c2416435e808470cb1fd920f0d8fd6bfab33bbd280223846260",
   "flex/BeamDyn.dat": "72725a0fe77eec8d502b3bc8780a0d8c1b43edb46cf966015888bda6d6d9f7a9",
   "flex/ElastoDyn.dat": "8e568510a2d060c481732a1229fa661983a7d296a983b72443d5a1a1b3b8f0bd",
   "flex/IEA-15-240-RWT_BeamDyn_blade.dat": "fd21470e1db4c43f4a267610804c8e183bd5bb6b3243c06a4e0880b05e67e982",
   "flex/run.fst": "78b38bfaf530bff9bf520d7dfa7f5de5018787be9378f5098c9cfc2fe6e20e67",
-  "rigid/AeroDyn15.dat": "1ce5596bf5ba8922e257c6cf0a36526963c2f6ae455151010437e49e1637db30",
+  "rigid/AeroDyn15.dat": "0a4aeb8161513c2416435e808470cb1fd920f0d8fd6bfab33bbd280223846260",
   "rigid/BeamDyn.dat": "72725a0fe77eec8d502b3bc8780a0d8c1b43edb46cf966015888bda6d6d9f7a9",
   "rigid/ElastoDyn.dat": "8e568510a2d060c481732a1229fa661983a7d296a983b72443d5a1a1b3b8f0bd",
   "rigid/IEA-15-240-RWT_BeamDyn_blade.dat": "90ca4de6cc07beabbd28084818913d33cb9b69656d45e4778a48e1806e791c8b",
   "rigid/run.fst": "78b38bfaf530bff9bf520d7dfa7f5de5018787be9378f5098c9cfc2fe6e20e67"
  },
  "generator": "l5_twoway_openfast_deck.py",
- "generator_sha256": "82b531fa96fe8971685c5cdadb449063754497d6cf0bb7a149e109d21935e977",
+ "generator_sha256": "0bce1e0a603658679bed91d1e34552269c81abec1accd693c654e56589ec7aa7",
  "options": {
   "aerodyn_overrides": {
    "BEM_Mod": "1",
@@ -23,7 +23,7 @@
    "TwrAero": "False",
    "TwrPotent": "0",
    "TwrShadow": "0",
-   "UA_Mod": "0",
+   "UA_Mod": "3",
    "Wake_Mod": "1"
   },
   "dt": 0.01,
@@ -33,6 +33,7 @@
   "tmax": 60.0,
   "wind": 10.59
  },
+ "reference_decks_note_2026-12-27": "This manifest describes the output of tools/l5_twoway_openfast_deck.py. The decks of the closing-table reference (style 0R: $SCRATCH/l5_twoway/t92/runs/*, copies of t44/ref_dt*) share AeroDyn15.dat (sha256 0a4aeb81...), BeamDyn.dat and ElastoDyn.dat with it and differ in run.fst (DT of the ladder rung; OutFmt ES14.6E3 instead of ES10.3E2) and in IEA-15-240-RWT_BeamDyn_blade.dat (the SONATA style-0R blade). Record: logs/l5_twoway/t138/RESULT.md section 2.",
  "sources": {
   "IEA-15-240-RWT-Monopile/IEA-15-240-RWT-Monopile.fst": "22d0ab0668413a3102c0e309e32080f31a6e68b444c48549bdb48a9e201cd255",
   "IEA-15-240-RWT-Monopile/IEA-15-240-RWT-Monopile_AeroDyn15.dat": "45635b5e062f56b6f92d4f66ce13ba4725bc5b21b2ab05cbf3b88f450be25bd6",
@@ -143,6 +144,16 @@
   "IEA-15-240-RWT/IEA-15-240-RWT_BeamDyn_blade.dat": "bbc76b78ba2a09fbe863663dbb807e9cdbe000af423441580874e694bce28608",
   "IEA-15-240-RWT/IEA-15-240-RWT_ElastoDyn_blade.dat": "d36381fc1b69c68c3c66a741c42a1c5bbe657856cfe2146e69bcd7791357033d",
   "IEA-15-240-RWT/IEA-15-240-RWT_InflowFile.dat": "c689735d8de10925ef47c926cf5a2bc4810dcfb84a62e7379f34796d07380730"
+ },
+ "superseded_first_generation_2026-11-16": {
+  "generated.flex/AeroDyn15.dat": "1ce5596bf5ba8922e257c6cf0a36526963c2f6ae455151010437e49e1637db30",
+  "generated.rigid/AeroDyn15.dat": "1ce5596bf5ba8922e257c6cf0a36526963c2f6ae455151010437e49e1637db30",
+  "generator_sha256": "82b531fa96fe8971685c5cdadb449063754497d6cf0bb7a149e109d21935e977",
+  "options.aerodyn_overrides.UA_Mod": "0",
+  "reason": "commit 68ed452e changed the generator to UA_Mod 3 (quasi-steady aero made the flexible deck self-excite) and the decks were regenerated, but the committed copy of the manifest was not refreshed",
+  "replaced_by": "T138 (odd/tasks/l5-two-way.md), from the regenerated manifest $SCRATCH/l5_twoway/openfast/manifest.json (written 2026-11-16 12:58 by the generator of commit 68ed452e)",
+  "replaced_on": "2026-12-27",
+  "what": "values of this file as committed in 9e27d312 (first generation of the decks, UA_Mod 0); no reference run of the L5 closing table used that generation"
  },
  "version": "1"
 }

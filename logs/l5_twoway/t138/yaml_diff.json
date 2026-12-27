@@ -1,0 +1,234 @@
+{
+ "official": {
+  "path": "tests/IEA15MW/reference/upstream/IEA-15-240-RWT.yaml",
+  "sha256": "af51499e4d4b35293f9c6bca7701a9af6df0b3884c532891b1cc133efd420978"
+ },
+ "resampled": {
+  "path": "logs/l5_twoway/t92/reference_inputs/IEA-15-240-RWT_resampled.yaml",
+  "sha256": "5f92514aea2abb45d115bdb648678576f64f29ff08ea6a43551654499fd9324d"
+ },
+ "n_leaves_compared_equal_structure": 11526,
+ "n_differences": 16,
+ "difference_groups": {
+  "/airfoils[0]/coordinates/x": {
+   "n": 1,
+   "kinds": [
+    "list length"
+   ]
+  },
+  "/airfoils[0]/coordinates/y": {
+   "n": 1,
+   "kinds": [
+    "list length"
+   ]
+  },
+  "/airfoils[1]/coordinates/x": {
+   "n": 1,
+   "kinds": [
+    "list length"
+   ]
+  },
+  "/airfoils[1]/coordinates/y": {
+   "n": 1,
+   "kinds": [
+    "list length"
+   ]
+  },
+  "/airfoils[2]/coordinates/x": {
+   "n": 1,
+   "kinds": [
+    "list length"
+   ]
+  },
+  "/airfoils[2]/coordinates/y": {
+   "n": 1,
+   "kinds": [
+    "list length"
+   ]
+  },
+  "/airfoils[3]/coordinates/x": {
+   "n": 1,
+   "kinds": [
+    "list length"
+   ]
+  },
+  "/airfoils[3]/coordinates/y": {
+   "n": 1,
+   "kinds": [
+    "list length"
+   ]
+  },
+  "/airfoils[4]/coordinates/x": {
+   "n": 1,
+   "kinds": [
+    "list length"
+   ]
+  },
+  "/airfoils[4]/coordinates/y": {
+   "n": 1,
+   "kinds": [
+    "list length"
+   ]
+  },
+  "/airfoils[5]/coordinates/x": {
+   "n": 1,
+   "kinds": [
+    "list length"
+   ]
+  },
+  "/airfoils[5]/coordinates/y": {
+   "n": 1,
+   "kinds": [
+    "list length"
+   ]
+  },
+  "/airfoils[6]/coordinates/x": {
+   "n": 1,
+   "kinds": [
+    "list length"
+   ]
+  },
+  "/airfoils[6]/coordinates/y": {
+   "n": 1,
+   "kinds": [
+    "list length"
+   ]
+  },
+  "/airfoils[7]/coordinates/x": {
+   "n": 1,
+   "kinds": [
+    "list length"
+   ]
+  },
+  "/airfoils[7]/coordinates/y": {
+   "n": 1,
+   "kinds": [
+    "list length"
+   ]
+  }
+ },
+ "differences_outside_airfoil_coordinates": [],
+ "top_level_keys_equal": {
+  "windIO_version": true,
+  "name": true,
+  "assembly": true,
+  "components": true,
+  "airfoils": false,
+  "materials": true,
+  "control": true
+ },
+ "airfoils": [
+  {
+   "name": "circular",
+   "n_official": 101,
+   "n_resampled": 201,
+   "le_index_official": 50,
+   "le_index_resampled": 100,
+   "max_dev_official_pts_to_resampled_polyline_chord": 1.1196904988053986e-06,
+   "max_dev_resampled_pts_to_official_polyline_chord": 0.0002709856036574904,
+   "tc_official": 1.0,
+   "tc_resampled": 0.9999999996834923,
+   "tc_rel_diff": -3.1650770893065783e-10,
+   "rthick_yaml": 1.0,
+   "all_non_coordinate_keys_equal": true
+  },
+  {
+   "name": "SNL-FFA-W3-500",
+   "n_official": 200,
+   "n_resampled": 201,
+   "le_index_official": 100,
+   "le_index_resampled": 100,
+   "max_dev_official_pts_to_resampled_polyline_chord": 0.00012327097926127662,
+   "max_dev_resampled_pts_to_official_polyline_chord": 0.00031785020530867365,
+   "tc_official": 0.4985897455173318,
+   "tc_resampled": 0.4986549479780188,
+   "tc_rel_diff": 0.0001307737699645659,
+   "rthick_yaml": 0.5,
+   "all_non_coordinate_keys_equal": true
+  },
+  {
+   "name": "FFA-W3-211",
+   "n_official": 200,
+   "n_resampled": 201,
+   "le_index_official": 100,
+   "le_index_resampled": 100,
+   "max_dev_official_pts_to_resampled_polyline_chord": 0.00010914812948954412,
+   "max_dev_resampled_pts_to_official_polyline_chord": 4.7302694392143316e-05,
+   "tc_official": 0.2109965092359009,
+   "tc_resampled": 0.21101535531527674,
+   "tc_rel_diff": 8.931938942533759e-05,
+   "rthick_yaml": 0.211,
+   "all_non_coordinate_keys_equal": true
+  },
+  {
+   "name": "FFA-W3-241",
+   "n_official": 200,
+   "n_resampled": 201,
+   "le_index_official": 100,
+   "le_index_resampled": 100,
+   "max_dev_official_pts_to_resampled_polyline_chord": 0.0001396198840725532,
+   "max_dev_resampled_pts_to_official_polyline_chord": 5.6023541616394016e-05,
+   "tc_official": 0.24102939927328926,
+   "tc_resampled": 0.24106896169476652,
+   "tc_rel_diff": 0.0001641394020669039,
+   "rthick_yaml": 0.241,
+   "all_non_coordinate_keys_equal": true
+  },
+  {
+   "name": "FFA-W3-270blend",
+   "n_official": 257,
+   "n_resampled": 201,
+   "le_index_official": 129,
+   "le_index_resampled": 100,
+   "max_dev_official_pts_to_resampled_polyline_chord": 8.266596039203074e-05,
+   "max_dev_resampled_pts_to_official_polyline_chord": 0.00020977232872647085,
+   "tc_official": 0.2699477628866602,
+   "tc_resampled": 0.26988860776061674,
+   "tc_rel_diff": -0.00021913545573008932,
+   "rthick_yaml": 0.27,
+   "all_non_coordinate_keys_equal": true
+  },
+  {
+   "name": "FFA-W3-301",
+   "n_official": 200,
+   "n_resampled": 201,
+   "le_index_official": 100,
+   "le_index_resampled": 100,
+   "max_dev_official_pts_to_resampled_polyline_chord": 8.320690036349076e-05,
+   "max_dev_resampled_pts_to_official_polyline_chord": 5.8867659930871875e-05,
+   "tc_official": 0.3009515094115568,
+   "tc_resampled": 0.30098756885046984,
+   "tc_rel_diff": 0.00011981810286831887,
+   "rthick_yaml": 0.301,
+   "all_non_coordinate_keys_equal": true
+  },
+  {
+   "name": "FFA-W3-330blend",
+   "n_official": 257,
+   "n_resampled": 201,
+   "le_index_official": 129,
+   "le_index_resampled": 100,
+   "max_dev_official_pts_to_resampled_polyline_chord": 7.953949393171966e-05,
+   "max_dev_resampled_pts_to_official_polyline_chord": 8.48116172476948e-05,
+   "tc_official": 0.33087528844555997,
+   "tc_resampled": 0.33087026136796427,
+   "tc_rel_diff": -1.5193270006096415e-05,
+   "rthick_yaml": 0.33,
+   "all_non_coordinate_keys_equal": true
+  },
+  {
+   "name": "FFA-W3-360",
+   "n_official": 200,
+   "n_resampled": 201,
+   "le_index_official": 100,
+   "le_index_resampled": 100,
+   "max_dev_official_pts_to_resampled_polyline_chord": 0.00010385982848640824,
+   "max_dev_resampled_pts_to_official_polyline_chord": 6.516023751055054e-05,
+   "tc_official": 0.3605397096667164,
+   "tc_resampled": 0.3605691587275553,
+   "tc_rel_diff": 8.168049191066073e-05,
+   "rthick_yaml": 0.36,
+   "all_non_coordinate_keys_equal": true
+  }
+ ]
+}
