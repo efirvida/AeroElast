@@ -1,0 +1,724 @@
+{
+ "gates": {
+  "G-A1 shell twin closure (rel L2 of U)": {
+   "value": 4.460298997246569e-06,
+   "limit": 0.0001,
+   "pass": true
+  },
+  "G-A2 BeamDyn pipeline reproduces T53's t51 stations": {
+   "nl": {
+    "max_rel": 0.0,
+    "limit": 1e-06,
+    "pass": true
+   },
+   "lin": {
+    "max_rel": 0.0,
+    "limit": 1e-06,
+    "pass": true
+   },
+   "pass": true
+  },
+  "G-A3 load identity (t64 rows against the nodal field)": {
+   "force_rel": 8.880088079693422e-15,
+   "moment_rel": 4.440892098500626e-15,
+   "limits": [
+    1e-09,
+    0.005
+   ],
+   "pass": true,
+   "force_field_N": [
+    97102.10944190524,
+    741400.6794894887,
+    36620.7655122975
+   ],
+   "moment_field_Nm": [
+    -54261363.53347375,
+    6029148.199983512,
+    -55208.046719115955
+   ],
+   "moment_rows_Nm": [
+    -54261363.533474,
+    6029148.199983514,
+    -55208.04671911575
+   ],
+   "n_rows": 236
+  }
+ },
+ "gates_ok": true,
+ "tables": {
+  "flap": {
+   "stations": [
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9,
+    0.95
+   ],
+   "shell": [
+    0.45704841180389,
+    1.1064486932405757,
+    2.091975053419438,
+    3.4719431962204106,
+    5.319747471629221,
+    7.698012891721851,
+    10.680787190022311,
+    12.35504313176117
+   ],
+   "BDlin": [
+    0.4876338040930181,
+    1.177143850605741,
+    2.2565202618767235,
+    3.795851647246566,
+    5.8614473238309355,
+    8.466826992574903,
+    11.623227541909811,
+    13.408922614576076
+   ],
+   "BDnl": [
+    0.4836127038974448,
+    1.1646300696362943,
+    2.2305115326500666,
+    3.746924763450493,
+    5.773179710581453,
+    8.324303842071162,
+    11.402993088149923,
+    13.132224048517175
+   ],
+   "OpenFAST": [
+    0.47817956228830766,
+    1.1527756736308201,
+    2.2110154776548065,
+    3.7218259640296734,
+    5.7498019617476785,
+    8.319134328073636,
+    11.441749611721317,
+    13.197232512516601
+   ]
+  },
+  "edge": {
+   "stations": [
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9,
+    0.95
+   ],
+   "shell": [
+    -0.09224981575542952,
+    -0.21405381986636754,
+    -0.371492458048332,
+    -0.5553902536779872,
+    -0.7586150669594336,
+    -0.9767514974396349,
+    -1.1974726872456203,
+    -1.3100691960968105
+   ],
+   "BDlin": [
+    -0.09468098231626372,
+    -0.21731793132713811,
+    -0.37865037418357617,
+    -0.569424709463884,
+    -0.7829442736590969,
+    -1.01220933306414,
+    -1.251905972544133,
+    -1.373120259135989
+   ],
+   "BDnl": [
+    -0.09372985822630353,
+    -0.2148492234561521,
+    -0.3742125573117605,
+    -0.563675542729447,
+    -0.7783250981028538,
+    -1.0131150912311775,
+    -1.265872572261528,
+    -1.3977753890031415
+   ],
+   "OpenFAST": [
+    -0.09404405025968987,
+    -0.2157794131634438,
+    -0.37648103469015826,
+    -0.5682484039248968,
+    -0.7865308650714458,
+    -1.0269132059271142,
+    -1.2878407738507147,
+    -1.4245753856369892
+   ]
+  },
+  "twist": {
+   "stations": [
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9,
+    0.95
+   ],
+   "shell": [
+    -0.03284758320353553,
+    -0.09187926401987037,
+    -0.22876085588312292,
+    -0.4377271154688199,
+    -1.0131887363277285,
+    -2.4058051756608334,
+    -5.514753436210966,
+    -5.10298431427067
+   ],
+   "BDlin": [
+    -0.04817893457656962,
+    -0.17418973727219783,
+    -0.36831357459517855,
+    -0.6610959037157709,
+    -1.1915398183742894,
+    -2.0312079506651752,
+    -2.9323127104189384,
+    -3.3688581036618923
+   ],
+   "BDnl": [
+    -0.04863899923405544,
+    -0.22470631602394525,
+    -0.5020742764761447,
+    -0.9003970692287246,
+    -1.5410508281469466,
+    -2.426348858022129,
+    -3.346320632244539,
+    -3.8169986402175207
+   ],
+   "OpenFAST": [
+    -0.04993745950879623,
+    -0.2280667222971678,
+    -0.5061314854759413,
+    -0.9080934659585079,
+    -1.5483913724414697,
+    -2.407139968142752,
+    -3.274321253894355,
+    -3.6706145688478125
+   ],
+   "shell production ring": [
+    -0.13599482036023722,
+    -0.12630476142655178,
+    -0.22461734689848867,
+    -0.3942356874635654,
+    -0.9048681227216666,
+    -2.185432366230254,
+    -3.9310511258105105,
+    -4.321379999445307
+   ],
+   "shell box_skin": [
+    -0.005678758181407185,
+    -0.13349212374128192,
+    -0.2786666580836331,
+    -0.4881431398240935,
+    -0.9159359555530563,
+    -1.8872803168737837,
+    -2.996804802195374,
+    -3.328296337590721
+   ],
+   "BD tangent": [
+    [
+     -0.048689474389851134,
+     -0.17869787508109758,
+     -0.3900612799114816,
+     -0.7056247143916176,
+     -1.2543776977195638,
+     -2.115470996755195,
+     -3.035790828061179,
+     -3.480767336388626
+    ],
+    [
+     -0.049147215111246735,
+     -0.22919064284690566,
+     -0.5235059092988671,
+     -0.9439948232031947,
+     -1.6020371052500166,
+     -2.5059947129641404,
+     -3.4419033041027003,
+     -3.918726319054876
+    ]
+   ]
+  }
+ },
+ "rows": {
+  "tip flap": {
+   "values": {
+    "shell": 14.119445144642066,
+    "BDlin": 15.253208840000015,
+    "BDnl": 14.9217749,
+    "OpenFAST": 14.998962348487677
+   },
+   "terms": {
+    "gap": -0.8795172038456105,
+    "linear stiffness (shell - BDlin)": -1.133763695357949,
+    "nonlinearity (BDlin - BDnl)": 0.33143394000001436,
+    "loads + closure (BDnl - OF)": -0.07718744848767578
+   },
+   "relative_to_OF_pct": {
+    "gap": -5.863853668079185,
+    "linear stiffness (shell - BDlin)": -7.558947539276041,
+    "nonlinearity (BDlin - BDnl)": 2.20971246076521,
+    "loads + closure (BDnl - OF)": -0.5146185895683543
+   },
+   "class": "CAUSE MEASURED",
+   "term": "linear stiffness (shell - BDlin)",
+   "share": 1.2890750634560284,
+   "shares": {
+    "linear stiffness (shell - BDlin)": 1.2890750634560284,
+    "nonlinearity (BDlin - BDnl)": -0.37683622168031394,
+    "loads + closure (BDnl - OF)": 0.0877611582242855
+   },
+   "terms_carrying_80pct": [
+    "linear stiffness (shell - BDlin)"
+   ]
+  },
+  "tip edge": {
+   "values": {
+    "shell": -1.4254630259368233,
+    "BDlin": -1.4912821665000002,
+    "BDnl": -1.52888155,
+    "OpenFAST": -1.5601693485626449
+   },
+   "terms": {
+    "gap": 0.1347063226258216,
+    "linear stiffness (shell - BDlin)": 0.06581914056317695,
+    "nonlinearity (BDlin - BDnl)": 0.037599383499999695,
+    "loads + closure (BDnl - OF)": 0.031287798562644964
+   },
+   "relative_to_OF_pct": {
+    "gap": -8.634083392929366,
+    "linear stiffness (shell - BDlin)": -4.218717706755033,
+    "nonlinearity (BDlin - BDnl)": -2.4099552740629924,
+    "loads + closure (BDnl - OF)": -2.005410412111341
+   },
+   "class": "UNKNOWN",
+   "term": "linear stiffness (shell - BDlin)",
+   "share": 0.4886121102571038,
+   "shares": {
+    "linear stiffness (shell - BDlin)": 0.4886121102571038,
+    "nonlinearity (BDlin - BDnl)": 0.2791211486371044,
+    "loads + closure (BDnl - OF)": 0.23226674110579174
+   },
+   "terms_carrying_80pct": []
+  },
+  "twist 0.6 R (rigid-slab read)": {
+   "values": {
+    "shell": -0.4377271154688199,
+    "BDlin": -0.6610959037157709,
+    "BDnl": -0.9003970692287246,
+    "OpenFAST": -0.9080934659585079
+   },
+   "terms": {
+    "gap": 0.470366350489688,
+    "linear stiffness (shell - BDlin)": 0.22336878824695094,
+    "nonlinearity (BDlin - BDnl)": 0.23930116551295377,
+    "loads + closure (BDnl - OF)": 0.007696396729783284
+   },
+   "class": "CAUSE CONSISTENT BUT NOT ISOLATED",
+   "term": "nonlinearity (BDlin - BDnl)",
+   "share": 0.5087548572805487,
+   "shares": {
+    "linear stiffness (shell - BDlin)": 0.4748825846372867,
+    "nonlinearity (BDlin - BDnl)": 0.5087548572805487,
+    "loads + closure (BDnl - OF)": 0.016362558082164542
+   },
+   "terms_carrying_80pct": []
+  },
+  "twist 0.6 R (production ring read)": {
+   "values": {
+    "shell ring": -0.3942356874635654,
+    "shell slab": -0.4377271154688199,
+    "BDlin": -0.6610959037157709,
+    "BDnl": -0.9003970692287246,
+    "OpenFAST": -0.9080934659585079
+   },
+   "terms": {
+    "gap": 0.5138577784949425,
+    "read definition (ring - slab)": 0.04349142800525452,
+    "linear stiffness (shell - BDlin)": 0.22336878824695094,
+    "nonlinearity (BDlin - BDnl)": 0.23930116551295377,
+    "loads + closure (BDnl - OF)": 0.007696396729783284
+   },
+   "class": "UNKNOWN",
+   "term": "nonlinearity (BDlin - BDnl)",
+   "share": 0.46569532568690897,
+   "shares": {
+    "read definition (ring - slab)": 0.08463709186739998,
+    "linear stiffness (shell - BDlin)": 0.43468990369511235,
+    "nonlinearity (BDlin - BDnl)": 0.46569532568690897,
+    "loads + closure (BDnl - OF)": 0.014977678750578713
+   },
+   "terms_carrying_80pct": []
+  },
+  "twist 0.8 R (rigid-slab read)": {
+   "values": {
+    "shell": -2.4058051756608334,
+    "BDlin": -2.0312079506651752,
+    "BDnl": -2.426348858022129,
+    "OpenFAST": -2.407139968142752
+   },
+   "terms": {
+    "gap": 0.0013347924819187007,
+    "linear stiffness (shell - BDlin)": -0.3745972249956582,
+    "nonlinearity (BDlin - BDnl)": 0.3951409073569536,
+    "loads + closure (BDnl - OF)": -0.019208889879376745
+   },
+   "class": "CAUSE MEASURED",
+   "term": "nonlinearity (BDlin - BDnl)",
+   "share": 296.0317148242829,
+   "shares": {
+    "linear stiffness (shell - BDlin)": -280.6407962810762,
+    "nonlinearity (BDlin - BDnl)": 296.0317148242829,
+    "loads + closure (BDnl - OF)": -14.390918543206716
+   },
+   "terms_carrying_80pct": [
+    "nonlinearity (BDlin - BDnl)"
+   ]
+  },
+  "twist 0.8 R (production ring read)": {
+   "values": {
+    "shell ring": -2.185432366230254,
+    "shell slab": -2.4058051756608334,
+    "BDlin": -2.0312079506651752,
+    "BDnl": -2.426348858022129,
+    "OpenFAST": -2.407139968142752
+   },
+   "terms": {
+    "gap": 0.22170760191249794,
+    "read definition (ring - slab)": 0.22037280943057924,
+    "linear stiffness (shell - BDlin)": -0.3745972249956582,
+    "nonlinearity (BDlin - BDnl)": 0.3951409073569536,
+    "loads + closure (BDnl - OF)": -0.019208889879376745
+   },
+   "class": "CAUSE MEASURED",
+   "term": "nonlinearity (BDlin - BDnl)",
+   "share": 1.7822614287844996,
+   "shares": {
+    "read definition (ring - slab)": 0.9939794915898035,
+    "linear stiffness (shell - BDlin)": -1.6896002742544736,
+    "nonlinearity (BDlin - BDnl)": 1.7822614287844996,
+    "loads + closure (BDnl - OF)": -0.0866406461198294
+   },
+   "terms_carrying_80pct": [
+    "read definition (ring - slab)",
+    "nonlinearity (BDlin - BDnl)"
+   ]
+  },
+  "twist 0.95 R (rigid-slab read)": {
+   "values": {
+    "shell": -5.10298431427067,
+    "BDlin": -3.3688581036618923,
+    "BDnl": -3.8169986402175207,
+    "OpenFAST": -3.6706145688478125
+   },
+   "terms": {
+    "gap": -1.4323697454228577,
+    "linear stiffness (shell - BDlin)": -1.7341262106087778,
+    "nonlinearity (BDlin - BDnl)": 0.44814053655562835,
+    "loads + closure (BDnl - OF)": -0.1463840713697082
+   },
+   "class": "CAUSE MEASURED",
+   "term": "linear stiffness (shell - BDlin)",
+   "share": 1.2106693932556059,
+   "shares": {
+    "linear stiffness (shell - BDlin)": 1.2106693932556059,
+    "nonlinearity (BDlin - BDnl)": -0.3128665192682706,
+    "loads + closure (BDnl - OF)": 0.10219712601266467
+   },
+   "terms_carrying_80pct": [
+    "linear stiffness (shell - BDlin)"
+   ]
+  },
+  "twist 0.95 R (production ring read)": {
+   "values": {
+    "shell ring": -4.321379999445307,
+    "shell slab": -5.10298431427067,
+    "BDlin": -3.3688581036618923,
+    "BDnl": -3.8169986402175207,
+    "OpenFAST": -3.6706145688478125
+   },
+   "terms": {
+    "gap": -0.6507654305974948,
+    "read definition (ring - slab)": 0.7816043148253629,
+    "linear stiffness (shell - BDlin)": -1.7341262106087778,
+    "nonlinearity (BDlin - BDnl)": 0.44814053655562835,
+    "loads + closure (BDnl - OF)": -0.1463840713697082
+   },
+   "class": "CAUSE MEASURED",
+   "term": "linear stiffness (shell - BDlin)",
+   "share": 2.6647485085626084,
+   "shares": {
+    "read definition (ring - slab)": -1.2010538330343383,
+    "linear stiffness (shell - BDlin)": 2.6647485085626084,
+    "nonlinearity (BDlin - BDnl)": -0.6886360514635387,
+    "loads + closure (BDnl - OF)": 0.2249413759352689
+   },
+   "terms_carrying_80pct": [
+    "linear stiffness (shell - BDlin)"
+   ]
+  },
+  "twist 0.6 R (box_skin read, POST HOC)": {
+   "values": {
+    "shell box_skin": -0.4881431398240935,
+    "BDlin": -0.6610959037157709,
+    "BDnl": -0.9003970692287246,
+    "OpenFAST": -0.9080934659585079
+   },
+   "terms": {
+    "gap": 0.4199503261344144,
+    "linear stiffness (box_skin read - BDlin)": 0.17295276389167735,
+    "nonlinearity (BDlin - BDnl)": 0.23930116551295377,
+    "loads + closure (BDnl - OF)": 0.007696396729783284
+   },
+   "class": "CAUSE CONSISTENT BUT NOT ISOLATED",
+   "term": "nonlinearity (BDlin - BDnl)",
+   "share": 0.569832074463874,
+   "shares": {
+    "linear stiffness (box_skin read - BDlin)": 0.4118410038722532,
+    "nonlinearity (BDlin - BDnl)": 0.569832074463874,
+    "loads + closure (BDnl - OF)": 0.018326921663872887
+   },
+   "terms_carrying_80pct": []
+  },
+  "twist 0.8 R (box_skin read, POST HOC)": {
+   "values": {
+    "shell box_skin": -1.8872803168737837,
+    "BDlin": -2.0312079506651752,
+    "BDnl": -2.426348858022129,
+    "OpenFAST": -2.407139968142752
+   },
+   "terms": {
+    "gap": 0.5198596512689684,
+    "linear stiffness (box_skin read - BDlin)": 0.1439276337913915,
+    "nonlinearity (BDlin - BDnl)": 0.3951409073569536,
+    "loads + closure (BDnl - OF)": -0.019208889879376745
+   },
+   "class": "CAUSE CONSISTENT BUT NOT ISOLATED",
+   "term": "nonlinearity (BDlin - BDnl)",
+   "share": 0.7600915100689609,
+   "shares": {
+    "linear stiffness (box_skin read - BDlin)": 0.2768586356722755,
+    "nonlinearity (BDlin - BDnl)": 0.7600915100689609,
+    "loads + closure (BDnl - OF)": -0.036950145741236465
+   },
+   "terms_carrying_80pct": []
+  },
+  "twist 0.95 R (box_skin read, POST HOC)": {
+   "values": {
+    "shell box_skin": -3.328296337590721,
+    "BDlin": -3.3688581036618923,
+    "BDnl": -3.8169986402175207,
+    "OpenFAST": -3.6706145688478125
+   },
+   "terms": {
+    "gap": 0.3423182312570914,
+    "linear stiffness (box_skin read - BDlin)": 0.040561766071171235,
+    "nonlinearity (BDlin - BDnl)": 0.44814053655562835,
+    "loads + closure (BDnl - OF)": -0.1463840713697082
+   },
+   "class": "CAUSE MEASURED",
+   "term": "nonlinearity (BDlin - BDnl)",
+   "share": 1.3091342956228973,
+   "shares": {
+    "linear stiffness (box_skin read - BDlin)": 0.11849139884316626,
+    "nonlinearity (BDlin - BDnl)": 1.3091342956228973,
+    "loads + closure (BDnl - OF)": -0.42762569446606347
+   },
+   "terms_carrying_80pct": [
+    "nonlinearity (BDlin - BDnl)"
+   ]
+  }
+ },
+ "axial": {
+  "fields": {
+   "twin (K_eff, run 11790528 loads)": {
+    "reference_point_axial": 0.8954737166167632,
+    "centroid_axial": 0.8949356889451825,
+    "y_cen": -3.967521966528558,
+    "y_ref": -3.9794481457028685,
+    "z_last": 116.79248275661078,
+    "n_nodes": 688,
+    "theta_tip": 0.293287923012194,
+    "flap_tip": 14.059715529063038,
+    "axial_profile_last": 0.8954737166167632,
+    "prebend_term_tip": 0.8860333291000668,
+    "second_order_term_tip": -1.3703964543419394,
+    "lever_prediction": 0.003497804319504774
+   },
+   "centrifugal alone (T36 f)": {
+    "reference_point_axial": 0.0692083581902112,
+    "centroid_axial": 0.06915492638220512,
+    "y_cen": -3.967521966528558,
+    "y_ref": -3.9794481457028685,
+    "z_last": 116.79248275661078,
+    "n_nodes": 688,
+    "theta_tip": 0.01976677675605561,
+    "flap_tip": 1.0813526680561456,
+    "axial_profile_last": 0.0692083581902112,
+    "prebend_term_tip": 0.06566225133326656,
+    "second_order_term_tip": -0.007617600103081771,
+    "lever_prediction": 0.00023574212129131292
+   },
+   "K only, aero alone (T36 k)": {
+    "reference_point_axial": 0.9229857964934709,
+    "centroid_axial": 0.9224623400487023,
+    "y_cen": -3.967521966528558,
+    "y_ref": -3.9794481457028685,
+    "z_last": 116.79248275661078,
+    "n_nodes": 688,
+    "theta_tip": 0.3090370814342227,
+    "flap_tip": 14.454596422585764,
+    "axial_profile_last": 0.9229857964934709,
+    "prebend_term_tip": 0.916486399758798,
+    "second_order_term_tip": -1.4639464025029214,
+    "lever_prediction": 0.003685631604690488
+   },
+   "K + K_G, aero alone (T39 g)": {
+    "reference_point_axial": 0.8370091979383112,
+    "centroid_axial": 0.836404431267325,
+    "y_cen": -3.967521966528558,
+    "y_ref": -3.9794481457028685,
+    "z_last": 116.79248275661078,
+    "n_nodes": 688,
+    "theta_tip": 0.2783638603389197,
+    "flap_tip": 13.125359341563447,
+    "axial_profile_last": 0.8370091979383112,
+    "prebend_term_tip": 0.8308470830248197,
+    "second_order_term_tip": -1.2041332244381073,
+    "lever_prediction": 0.0033198172740546675
+   },
+   "K + K_SP, aero alone (T39 r)": {
+    "reference_point_axial": 0.9238192741423106,
+    "centroid_axial": 0.923408255910723,
+    "y_cen": -3.967521966528558,
+    "y_ref": -3.9794481457028685,
+    "z_last": 116.79248275661078,
+    "n_nodes": 688,
+    "theta_tip": 0.30933574150435666,
+    "flap_tip": 14.471917338656752,
+    "axial_profile_last": 0.9238192741423106,
+    "prebend_term_tip": 0.9174890048171451,
+    "second_order_term_tip": -1.4671857326707514,
+    "lever_prediction": 0.003689193478199118
+   },
+   "K_eff, aero alone (T36 a)": {
+    "reference_point_axial": 0.837667707952086,
+    "centroid_axial": 0.837158728607402,
+    "y_cen": -3.967521966528558,
+    "y_ref": -3.9794481457028685,
+    "z_last": 116.79248275661078,
+    "n_nodes": 688,
+    "theta_tip": 0.2786037197588988,
+    "flap_tip": 13.139294474762957,
+    "axial_profile_last": 0.837667707952086,
+    "prebend_term_tip": 0.8316504126947122,
+    "second_order_term_tip": -1.2064890708880305,
+    "lever_prediction": 0.0033226778804739845
+   }
+  },
+  "stretch_tip": 0.0692083581902112,
+  "twin_tip": 0.8954737166167632,
+  "R_ax1_stretch_explains": false,
+  "R_ax2": {
+   "extra_to_explain": 0.826265358426552,
+   "lever_prediction": 0.003497804319504774,
+   "class": "REFUTED",
+   "ratio": 0.004233269958413365,
+   "centroid_axial_twin": 0.8949356889451825,
+   "centroid_minus_stretch": 0.8257807625629774,
+   "centroid_read_says_point_not_section": false
+  },
+  "R_ax5_prebend": {
+   "twin (K_eff, run 11790528 loads)": {
+    "prebend_term": 0.8860333291000668,
+    "second_order_term_if_it_were_nonlinear": -1.3703964543419394,
+    "prediction_with_stretch": 0.955241687290278,
+    "tip_axial": 0.8954737166167632,
+    "class": "CONFIRMED",
+    "ratio": 1.0667445281357082
+   },
+   "centrifugal alone (T36 f)": {
+    "prebend_term": 0.06566225133326656,
+    "second_order_term_if_it_were_nonlinear": -0.007617600103081771,
+    "prediction_with_stretch": 0.06566225133326656,
+    "tip_axial": 0.0692083581902112,
+    "class": null,
+    "ratio": null
+   },
+   "K only, aero alone (T36 k)": {
+    "prebend_term": 0.916486399758798,
+    "second_order_term_if_it_were_nonlinear": -1.4639464025029214,
+    "prediction_with_stretch": 0.9856947579490092,
+    "tip_axial": 0.9229857964934709,
+    "class": "CONFIRMED",
+    "ratio": 1.0679414154516536
+   },
+   "K + K_G, aero alone (T39 g)": {
+    "prebend_term": 0.8308470830248197,
+    "second_order_term_if_it_were_nonlinear": -1.2041332244381073,
+    "prediction_with_stretch": 0.9000554412150309,
+    "tip_axial": 0.8370091979383112,
+    "class": "CONFIRMED",
+    "ratio": 1.0753232383013387
+   },
+   "K + K_SP, aero alone (T39 r)": {
+    "prebend_term": 0.9174890048171451,
+    "second_order_term_if_it_were_nonlinear": -1.4671857326707514,
+    "prediction_with_stretch": 0.9866973630073563,
+    "tip_axial": 0.9238192741423106,
+    "class": "CONFIRMED",
+    "ratio": 1.0680631922552415
+   },
+   "K_eff, aero alone (T36 a)": {
+    "prebend_term": 0.8316504126947122,
+    "second_order_term_if_it_were_nonlinear": -1.2064890708880305,
+    "prediction_with_stretch": 0.9008587708849234,
+    "tip_axial": 0.837667707952086,
+    "class": "CONFIRMED",
+    "ratio": 1.0754369093292682
+   }
+  },
+  "R_ax3": {
+   "K only": 1.1018519488473166,
+   "K + K_G": 0.9992138768063714,
+   "K + K_SP": 1.1028469467933129,
+   "term": "linear stiffness / kinematics (K only carries >= 50 %)"
+  },
+  "OpenFAST_carrier_fo": {
+   "dTDz_flex_minus_rigid": -0.6086184301614923,
+   "prebend_term": 0.9422902063884823,
+   "second_order_term": -1.5388042961163217,
+   "sum": -0.5965140897278395,
+   "linear_part_implied": 0.9301858659548294,
+   "class_of_prebend_term_for_linear_part": "CONFIRMED"
+  },
+  "R_ax4": {
+   "bd_lin_minus_base": 0.6610810799999991,
+   "bd_nl_minus_base": -0.6512601751,
+   "reading": false
+  },
+  "BeamDyn_prebend_check": {
+   "lin": {
+    "tip_axial_minus_base": 0.6610810799999991,
+    "prebend_term": 0.8881516185154237,
+    "second_order_term": -1.3664115633568876
+   },
+   "nl": {
+    "tip_axial_minus_base": -0.6512601751,
+    "prebend_term": 0.8645544213777029,
+    "second_order_term": -1.2958577071326605
+   }
+  }
+ },
+ "bd_tip": {
+  "lin_minus_base": 0.6610810799999991,
+  "nl_minus_base": -0.6512601751,
+  "base_tip": 0.0644488111,
+  "z_tip": 117.0
+ }
+}
