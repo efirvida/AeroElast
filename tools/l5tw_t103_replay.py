@@ -47,10 +47,11 @@ def run_replay(a, stamp) -> dict:
     import l5tw_t68_span as SP
 
     proof = {m: SP.import_proof(m, a.snap_src) for m in ("aeroelast", "_aeroelast", "aeroelast.solvers.bem.force_projection")}  # FIRST: the tools below edit sys.path
+    import l5tw_t136_pin as PIN
     import l5tw_t58_axial as T58
     import l5tw_t65_nodal as N65
 
-    part, _cfg = T58.build_participant(a.run)
+    part, _cfg = PIN.build_participant(a.run, T58.build_participant)  # T136: a stored case without the key read the ring
     xp = np.asarray(part._ref_coords, float)
     mz = np.load(a.means)
     up0 = mz["U"][T58.match_nodes(xp, mz["X"])]

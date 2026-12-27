@@ -21,6 +21,7 @@ bem:
   hub_radius: 0.0
   n_blades: 1
   deformed_twist: @DEFORMED_TWIST@     # two-way: the production twist read feeds the law; one-way: false
+  twist_estimator: ring   # T136: written before T127 (b1778715), when an absent key read the ring; pinned so that an absent key no longer means flat_cut here (the ring of a case older than 2026-11-29 had other weights: 546acf7a) (legal with deformed_twist false)
   structural_velocity: false     # no Velocity in this precice-config; results keep their provenance (l5-two-way L62)
   deformed_radius: false
   deformed_precurve: false

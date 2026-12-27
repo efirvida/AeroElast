@@ -40,6 +40,7 @@ bem:
   span_direction: [0.0, 0.0, 1.0]
   normal_direction: [0.0, 1.0, 0.0]
   deformed_twist: true            # two-way: BEM twist = reference twist + shell section rotation (production estimator, equal nodal weights)
+  twist_estimator: ring   # T136: written before T127 (b1778715), when an absent key read the ring; pinned so that an absent key no longer means flat_cut here (the ring of a case older than 2026-11-29 had other weights: 546acf7a)
   deformed_radius: true           # two-way: BEM radii follow the deformed node positions
   include_pitching_moment: true   # production behaviour (the projector always applies Cm)
 output:

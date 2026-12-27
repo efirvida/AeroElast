@@ -75,6 +75,10 @@ class Setup:
         self.tw_ref = np.array([s.twist for s in self.ba.stations])
         self.cfg = yaml.safe_load(self.fluid_yaml.read_text())
         self.cfg["config_file"] = str((self.fluid_yaml.parent / self.cfg["config_file"]).resolve())
+        import l5tw_t136_pin as PIN
+
+        # T136: the run this tool reads (11780239, T24) was stored before T127 without bem.twist_estimator and read the ring; a case that has the key is untouched
+        print(f"T136 twist_estimator of {self.fluid_yaml}: {PIN.pin_stored(self.cfg, run)}", file=sys.stderr)
         self.prod = None
 
     def participant(self):

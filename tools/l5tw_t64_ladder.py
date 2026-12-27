@@ -207,11 +207,12 @@ def main(argv=None) -> int:
     def stamp(msg):
         print(f"[{time.time() - t0:6.1f} s] {msg}", flush=True)
 
+    import l5tw_t136_pin as PIN
     import l5tw_t58_axial as T58
     import aeroelast.solvers.bem.force_projection as fpm
 
     stamp(f"force_projection imported from {fpm.__file__}")
-    part_on, _cfg = T58.build_participant(a.on)
+    part_on, _cfg = PIN.build_participant(a.on, T58.build_participant)  # T136: a stored case without the key read the ring
     azs = np.arange(0.0, 360.0, 15.0)
     doc = {"config": {"src": str(fpm.__file__), "on": str(a.on), "off": None if a.off is None else str(a.off), "gate_bound": GATE, "has_integration_lengths": hasattr(part_on, "_integration_lengths")}}
     doc["rigid"] = rigid_ladder(part_on, azs, stamp)
@@ -224,7 +225,7 @@ def main(argv=None) -> int:
     if not a.rigid_only:
         doc["on"] = state_run(a.on, part_on, TIMES, stamp)
         del part_on
-        part_off, _ = T58.build_participant(a.off)
+        part_off, _ = PIN.build_participant(a.off, T58.build_participant)  # T136: a stored case without the key read the ring
         doc["off"] = state_run(a.off, part_off, TIMES, stamp)
     a.out.parent.mkdir(parents=True, exist_ok=True)
     a.out.write_text(json.dumps(doc, indent=1, default=float) + "\n")

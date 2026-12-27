@@ -1,0 +1,33 @@
+F..F....                                                                 [100%]
+=================================== FAILURES ===================================
+E   AssertionError: ../STEP_A_PRESET.md: OK
+      job 777 T114 Step A start 2026-12-27T10:12:17-03:00 nodes ? cases: ok1 ok2
+      openfast: OpenFAST-v5.0.0 (stub) 
+      commit fatal: not a git repository (or any parent up to mount point /)
+      Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+      fatal: not a git repository (or any parent up to mount point /)
+      Stopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).
+      c2042bc93ef5ed920f69c374b3df1e69d77b856ee912f362b3cfb15b4f6e66ef  l5_twoway_openfast_deck.py
+      df401b3cf7939fcf328b8cabe225a98640f4bde6fc3ac83611c44b2db6bb51aa  l5tw_t114_trigaux_stepa.py
+      fcf68f6b5702ff9f9a3a93d8c7c1048c61a5d91a8e5013a73d304e2cc78eedc3  l5tw_t38_fluid_term.py
+      baef3ae4091d117ccdf10627749a3d921d595a0e08f85601ff880df3bf74273e  l5_t114_run.sbatch
+      case ok1 start 2026-12-27T10:12:17-03:00 on sdumont6259
+      case ok1 rc 0 wall 0 s;   OpenFAST terminated normally. 
+      case ok2 start 2026-12-27T10:12:17-03:00 on sdumont6259
+      case ok2 rc 0 wall 0 s;   OpenFAST terminated normally. 
+      runs end 2026-12-27T10:12:17-03:00 srun rc 0
+      FAILED case ok1 (rc 0)
+      FAILED case ok2 (rc 0)
+      end 2026-12-27T10:12:17-03:00 failed cases: 2
+      
+    assert 1 == 0
+     +  where 1 = CompletedProcess(args=['bash', '/scratch/leahk/eduardo.donestevez/tmp/l5_t136/job-11801619/bt_after_17/test_all_cases_...srun rc 0\nFAILED case ok1 (rc 0)\nFAILED case ok2 (rc 0)\nend 2026-12-27T10:12:17-03:00 failed cases: 2\n', stderr='').returncode
+/scratch/leahk/eduardo.donestevez/fem-shell/tools/tests/test_l5tw_t114_sbatch.py:89: AssertionError: ../STEP_A_PRESET.md: OK
+E   AssertionError: assert 1 == 0
+     +  where 1 = CompletedProcess(args=['bash', '/scratch/leahk/eduardo.donestevez/tmp/l5_t136/job-11801619/bt_after_17/test_a_stale_pa...26-12-27T10:12:18-03:00 srun rc 0\nFAILED case ok1 (rc 0)\nend 2026-12-27T10:12:18-03:00 failed cases: 1\n', stderr='').returncode
+     +    where CompletedProcess(args=['bash', '/scratch/leahk/eduardo.donestevez/tmp/l5_t136/job-11801619/bt_after_17/test_a_stale_pa...26-12-27T10:12:18-03:00 srun rc 0\nFAILED case ok1 (rc 0)\nend 2026-12-27T10:12:18-03:00 failed cases: 1\n', stderr='') = run({'preset': PosixPath('/scratch/leahk/eduardo.donestevez/tmp/l5_t136/job-11801619/bt_after_17/test_a_stale_pass_of_an_e...ath('/scratch/leahk/eduardo.donestevez/tmp/l5_t136/job-11801619/bt_after_17/test_a_stale_pass_of_an_earlie0/bin'), ...}, 'ok1', 1)
+/scratch/leahk/eduardo.donestevez/fem-shell/tools/tests/test_l5tw_t114_sbatch.py:110: AssertionError: assert 1 == 0
+=========================== short test summary info ============================
+FAILED tools/tests/test_l5tw_t114_sbatch.py::test_all_cases_normal_gives_exit_zero_and_a_provenance_record
+FAILED tools/tests/test_l5tw_t114_sbatch.py::test_a_stale_pass_of_an_earlier_run_does_not_count
+2 failed, 6 passed in 1.64s

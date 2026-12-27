@@ -147,9 +147,10 @@ def main(argv=None) -> int:
     def stamp(msg):
         print(f"[{time.time() - t0:6.1f} s] {msg}", flush=True)
 
+    import l5tw_t136_pin as PIN
     import l5tw_t58_axial as T58
 
-    part, _cfg = T58.build_participant(a.off)
+    part, _cfg = PIN.build_participant(a.off, T58.build_participant)  # T136: a stored case without the key read the ring
     stamp("participant built")
     doc = {"config": {"run": str(a.off)}}
     doc["rigid"] = rigid_part(part, np.arange(0.0, 360.0, 15.0))

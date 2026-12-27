@@ -115,11 +115,12 @@ def run_replay(a, stamp) -> dict:
     import l5tw_t68_span as SP
 
     proof = {m: SP.import_proof(m, a.src_root) for m in ("aeroelast", "aeroelast.solvers.bem.force_projection", "aeroelast.solvers.bem.fsi_participant")}  # FIRST: the tools below edit sys.path
+    import l5tw_t136_pin as PIN
     import l5tw_t58_axial as T58
     import l5tw_t65_nodal as N65
 
     modes = {m: MODES[m] for m in a.modes}
-    part, cfg = T58.build_participant(a.run)
+    part, cfg = PIN.build_participant(a.run, T58.build_participant)  # T136: a stored case without the key read the ring
     keys_in_case = {k: cfg["bem"].get(k) for k in ("deformed_precurve", "deformed_presweep", "deformed_load_direction", "deformed_moment_axis", "twist_estimator")}
     stamp(f"case bem keys {keys_in_case}")
     xp = np.asarray(part._ref_coords, float)

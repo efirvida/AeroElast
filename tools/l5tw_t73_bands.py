@@ -201,10 +201,11 @@ def run_job(a, stamp) -> dict:
     import l5tw_t5d_defs as D
     import l5tw_t5d_core as C
     import l5tw_t5f_core as F5
+    import l5tw_t136_pin as PIN
     import l5tw_t58_axial as T58
     import l5tw_t65_nodal as N65
 
-    part, _cfg = T58.build_participant(a.run)
+    part, _cfg = PIN.build_participant(a.run, T58.build_participant)  # T136: a stored case without the key read the ring
     xp = np.asarray(part._ref_coords, float)
     of = json.load(open(a.of))
     stored = json.load(open(K68.T23_RIGID))

@@ -1,0 +1,96 @@
+{
+ "mesh": "(160, 8)",
+ "n_strips": 20,
+ "rows": [
+  {
+   "two_way": true,
+   "weights": "production",
+   "key": null,
+   "effective": "flat_cut",
+   "reason": "default (bem.twist_estimator absent)",
+   "weights_mode": "skin_arc",
+   "tip_twist_rad": 0.0019195934915989558,
+   "tip_vs_closed_pct": 1.8760905377791959
+  },
+  {
+   "two_way": true,
+   "weights": "production",
+   "key": "ring",
+   "effective": "ring",
+   "reason": "bem.twist_estimator",
+   "weights_mode": "skin_arc",
+   "tip_twist_rad": 0.0019195934960347994,
+   "tip_vs_closed_pct": 1.87609077319697
+  },
+  {
+   "two_way": true,
+   "weights": "equal",
+   "key": null,
+   "effective": "flat_cut",
+   "reason": "default (bem.twist_estimator absent)",
+   "weights_mode": "equal_nodal_no_skin_edges",
+   "tip_twist_rad": 0.0019195934915989558,
+   "tip_vs_closed_pct": 1.8760905377791959
+  },
+  {
+   "two_way": true,
+   "weights": "equal",
+   "key": "ring",
+   "effective": "ring",
+   "reason": "bem.twist_estimator",
+   "weights_mode": "equal_nodal_no_skin_edges",
+   "tip_twist_rad": 0.0018732787226094648,
+   "tip_vs_closed_pct": -0.5819130027930663
+  },
+  {
+   "two_way": false,
+   "weights": "production",
+   "key": null,
+   "effective": "none",
+   "reason": "bem.deformed_twist false: the elastic twist is not fed",
+   "weights_mode": "skin_arc",
+   "tip_twist_rad": 0.0007426471055578705,
+   "tip_vs_closed_pct": 0.327845018239481
+  },
+  {
+   "two_way": false,
+   "weights": "production",
+   "key": "ring",
+   "effective": "none",
+   "reason": "bem.deformed_twist false: the elastic twist is not fed",
+   "weights_mode": "skin_arc",
+   "tip_twist_rad": 0.0007426471055578705,
+   "tip_vs_closed_pct": 0.327845018239481
+  },
+  {
+   "two_way": false,
+   "weights": "equal",
+   "key": null,
+   "effective": "none",
+   "reason": "bem.deformed_twist false: the elastic twist is not fed",
+   "weights_mode": "equal_nodal_no_skin_edges",
+   "tip_twist_rad": 0.0007364177647693889,
+   "tip_vs_closed_pct": -0.513707224427784
+  },
+  {
+   "two_way": false,
+   "weights": "equal",
+   "key": "ring",
+   "effective": "none",
+   "reason": "bem.deformed_twist false: the elastic twist is not fed",
+   "weights_mode": "equal_nodal_no_skin_edges",
+   "tip_twist_rad": 0.0007364177647693889,
+   "tip_vs_closed_pct": -0.513707224427784
+  }
+ ],
+ "two_way_True": {
+  "keyless equal == keyless production (bitwise)": true,
+  "ring equal == ring production (bitwise)": false,
+  "keyless equal == ring equal (bitwise)": false
+ },
+ "two_way_False": {
+  "keyless equal == keyless production (bitwise)": false,
+  "ring equal == ring production (bitwise)": false,
+  "keyless equal == ring equal (bitwise)": true
+ }
+}

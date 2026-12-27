@@ -46,6 +46,7 @@ bem:
   - 0.0
   - 1.0
   - 0.0
+  twist_estimator: ring   # T136: written before T127 (b1778715), when an absent key read the ring; pinned so that an absent key no longer means flat_cut here (the ring of a case older than 2026-11-29 had other weights: 546acf7a)
 output:
   folder: bem_fsi_results_dlc_1_1
   log_interval: 1

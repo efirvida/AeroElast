@@ -1,0 +1,16 @@
+FFFF..........                                                           [100%]
+=================================== FAILURES ===================================
+E   AttributeError: 'BEMFSIParticipant' object has no attribute '_bem_cfg'
+/scratch/leahk/eduardo.donestevez/fem-shell/src/aeroelast/solvers/bem/fsi_participant.py:2405: AttributeError: 'BEMFSIParticipant' object has no attribute '_bem_cfg'
+E   AttributeError: 'BEMFSIParticipant' object has no attribute '_bem_cfg'
+/scratch/leahk/eduardo.donestevez/fem-shell/src/aeroelast/solvers/bem/fsi_participant.py:2405: AttributeError: 'BEMFSIParticipant' object has no attribute '_bem_cfg'
+E   AttributeError: 'BEMFSIParticipant' object has no attribute '_bem_cfg'
+/scratch/leahk/eduardo.donestevez/fem-shell/src/aeroelast/solvers/bem/fsi_participant.py:2405: AttributeError: 'BEMFSIParticipant' object has no attribute '_bem_cfg'
+E   AttributeError: 'BEMFSIParticipant' object has no attribute '_bem_cfg'
+/scratch/leahk/eduardo.donestevez/fem-shell/src/aeroelast/solvers/bem/fsi_participant.py:2405: AttributeError: 'BEMFSIParticipant' object has no attribute '_bem_cfg'
+=========================== short test summary info ============================
+FAILED tests/software/test_fsi_output_switch.py::test_default_writes_every_product_of_the_window
+FAILED tests/software/test_fsi_output_switch.py::test_explicit_true_is_the_default
+FAILED tests/software/test_fsi_output_switch.py::test_switch_off_writes_no_vtu_and_no_pvd_but_both_csv
+FAILED tests/software/test_fsi_output_switch.py::test_the_csv_content_does_not_depend_on_the_switch
+4 failed, 10 passed in 2.68s

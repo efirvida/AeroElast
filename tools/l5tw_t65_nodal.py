@@ -356,10 +356,11 @@ def lever_run(run: Path, part, ref_rotor, times, stamp) -> dict:
 
 
 def measure(a, stamp) -> dict:
+    import l5tw_t136_pin as PIN
     import l5tw_t58_axial as T58
 
     proof = import_proof(stamp)
-    part, _cfg = T58.build_participant(a.run)
+    part, _cfg = PIN.build_participant(a.run, T58.build_participant)  # T136: a stored case without the key read the ring
     ref_rotor = reference_rotor(part._bem_solver.rotor)  # the reference arrays, copied before any rebuild
     stored = json.loads(a.stored_rigid.read_text())
     omega = float(stored["omega_rad_s"])

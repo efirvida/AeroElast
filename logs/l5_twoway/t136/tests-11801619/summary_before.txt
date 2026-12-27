@@ -1,0 +1,40 @@
+tests/test_structural_velocity_default.py :: 11 passed in 2.93s
+tests/software/test_fsi_output_switch.py :: 4 failed, 10 passed in 2.99s
+tests/test_deformed_presweep_default.py :: 16 passed in 4.86s
+tests/software/test_windio2_rigid_variant.py :: 4 passed in 6.06s
+tests/test_frontiersin_2025_yaw_fsi.py :: 39 passed, 3 skipped in 3.26s
+tests/test_removed_config_keys.py :: 8 passed in 1.93s
+tests/test_ch6_dlc_prepared_cases.py :: 45 passed in 9.36s
+tests/test_solver_type_removed_inertial.py :: 8 passed in 2.12s
+tests/software/rotor/test_rotor_solver_wiring.py :: 3 passed in 4.53s
+tools/tests/test_l5tw_t103_budget.py :: 5 passed in 1.21s
+tools/tests/test_l5tw_sbatch_exit_status.py :: 16 passed in 4.37s
+tools/tests/test_l5tw_t107_read.py :: 41 passed in 3.90s
+tools/tests/test_l5tw_t103_def.py :: 15 passed in 8.78s
+tools/tests/test_l5tw_t107_replay.py :: 6 passed in 0.73s
+tools/tests/test_l5tw_t118_cases.py :: 11 passed in 1.24s
+tools/tests/test_l5tw_t114_sbatch.py :: 2 failed, 6 passed in 1.67s
+tools/tests/test_l5tw_t118_ref0r.py :: 9 passed in 1.71s
+tools/tests/test_l5tw_t118_smoke.py :: 11 passed in 1.56s
+tools/tests/test_l5tw_t136_pin.py :: no tests ran in 0.00s
+tools/tests/test_l5tw_t118_read.py :: 25 passed in 10.75s
+tools/tests/test_l5tw_t46_frame_rerun.py :: 39 passed in 4.32s
+tools/tests/test_l5tw_t58_axial.py :: 10 passed in 1.63s
+tools/tests/test_l5tw_t58_health.py :: 3 passed in 0.53s
+tools/tests/test_l5tw_t61_health.py :: 15 passed in 4.52s
+tools/tests/test_l5tw_t61_longread.py :: 3 passed in 0.46s
+tools/tests/test_l5tw_t61_onepass.py :: 11 passed in 1.07s
+tools/tests/test_l5tw_t64_ladder.py :: 5 passed in 1.66s
+tools/tests/test_l5tw_t64_tip.py :: 2 passed in 0.55s
+tools/tests/test_l5tw_t5_core.py :: 14 passed in 26.28s
+tools/tests/test_l5tw_t64_variant.py :: 4 passed in 3.04s
+tools/tests/test_l5tw_t73_bands.py :: 16 passed in 1.91s
+tools/tests/test_l5tw_t75_bd.py :: 4 passed in 0.94s
+tools/tests/test_l5tw_t65_nodal.py :: 41 passed in 6.08s
+tools/tests/test_l5tw_t75_dec.py :: 6 passed in 0.82s
+tools/tests/test_l5tw_t75_core.py :: 34 passed in 2.96s
+tools/tests/test_l5tw_t75_fields.py :: 8 passed in 1.57s
+tools/tests/test_l5tw_t75_read.py :: 11 passed in 0.94s
+tools/tests/test_l5tw_t75_twin.py :: 2 passed in 0.69s
+tools/tests/test_l5tw_t86_zhou_bands.py :: 29 passed in 2.39s
+tests/validation/fsi_analytic/test_case3_static_flow.py :: 10 passed in 213.78s (0:03:33)
