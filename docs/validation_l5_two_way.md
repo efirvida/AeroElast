@@ -988,7 +988,29 @@ list; T129, T131 and T135 ran after it).
 
 ### 5.5 Scratch clean-up of 2026-12-27
 
-to be filled by the parent after the clean-up
+First tier, deleted on 2026-12-27 by the user's decision (the exact list, 1044 absolute paths, is tracked in
+`logs/l5_twoway/cleanup_2026-12-27/delete_final.txt`, the per-path record in `delete.log`, the groups in `groups.md`):
+
+| group | size | what was lost |
+|---|---|---|
+| dry, smoke and login-node runs | 0.03 GiB | aborted, dry and smoke attempts; no result of a closure |
+| per-job TMPDIRs without data products | about 1 GiB | MPI segments, caches, intermediate files |
+| pytest basetemps and `check-*` | 0.14 GiB | nothing |
+| OpenMPI session directories | 0.61 GiB | nothing |
+| CalculiX `*.frd` and OpenFAST `*.chkp` | 1.13 GiB | fields and restart points; `.inp`, `.dat`, `.out` remain |
+| verifier scratch copies | 0.66 GiB | mutated tree copies and temporaries; the verifiers' scripts remain |
+| cargo `target` (`tmp/l5_t34/target`) | 2.41 GiB | build cache; rebuilt from the commit |
+| OpenFAST `run.out` time series of T38 (OLAF), T110 and T114 (Trigaux) | 9.87 GiB | the time series; their means and standard deviations are in tracked json; re-reading needs an OpenFAST re-run |
+
+Kept on purpose: the 48 per-job TMPDIRs that hold data products (`a2_with_data.txt`); every `fields.vtu`; the frozen code
+snapshots; the OpenFAST style 0R reference series of the closing table (they were not in the list); every run directory of
+section 5. After the deletion the six runs checked (`t126/cut_n20`, `cut_n30`, `t129/fol_n20`, `t131/zhou_n30`, `t135/box_n20`,
+`t64` 11790528) and the frozen extension were in place; group scratch 1.876 T -> 1.858 T of 2 T.
+
+The frozen Rust extension (md5 8d1ae33ad5c32e2b6310420b5b270fb6), which is in no commit, was copied out of scratch to
+`/prj/leahk/eduardo.donestevez/aeroelast_frozen/l5_t34_so/` on 2026-12-27.
+
+A second list (superseded L5 runs and large temporary folders) is prepared separately and is deleted only on the user's approval.
 
 ## 6. Open after the closure
 
