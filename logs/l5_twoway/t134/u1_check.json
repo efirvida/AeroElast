@@ -1,0 +1,150 @@
+{
+ "n20": [
+  {
+   "band": [
+    0.3,
+    0.4
+   ],
+   "shear_force_N": 654034.2537088234,
+   "flap_moment_Nm": 26941797.00049225,
+   "F_arm_m": 0.12498435729790708,
+   "shell_actual_deg": 0.2976721434769166,
+   "shell_model_deg": 0.2614517858965519,
+   "beamdyn_actual_deg": 0.10592345671181054,
+   "beamdyn_model_deg": 0.06356175585099692,
+   "d_actual_deg": 0.19174868676510606,
+   "d_model_deg": 0.19789003004555494,
+   "part_shear_centre_deg": -0.002819087252001246,
+   "part_lever_slope_deg": 0.18920030721003953,
+   "part_compliance_deg": 0.011508810087516672
+  },
+  {
+   "band": [
+    0.4,
+    0.5
+   ],
+   "shear_force_N": 582241.5045184547,
+   "flap_moment_Nm": 19456317.48161449,
+   "F_arm_m": 0.1229439724133872,
+   "shell_actual_deg": 0.2856451086290051,
+   "shell_model_deg": 0.22291450182871614,
+   "beamdyn_actual_deg": 0.16613404176110247,
+   "beamdyn_model_deg": 0.1010116253123411,
+   "d_actual_deg": 0.11951106686790264,
+   "d_model_deg": 0.12190287651637503,
+   "part_shear_centre_deg": 0.02249139403321777,
+   "part_lever_slope_deg": 0.08511326012702809,
+   "part_compliance_deg": 0.01429822235612915
+  },
+  {
+   "band": [
+    0.5,
+    0.6
+   ],
+   "shear_force_N": 492969.6349393799,
+   "flap_moment_Nm": 12939020.116412386,
+   "F_arm_m": 0.1302275519677928,
+   "shell_actual_deg": 0.3798140483473843,
+   "shell_model_deg": 0.30209657900471554,
+   "beamdyn_actual_deg": 0.20233875301410745,
+   "beamdyn_model_deg": 0.12688636414538987,
+   "d_actual_deg": 0.17747529533327683,
+   "d_model_deg": 0.17521021485932564,
+   "part_shear_centre_deg": 0.03104875820574293,
+   "part_lever_slope_deg": 0.13105833739424685,
+   "part_compliance_deg": 0.013103119259335856
+  },
+  {
+   "band": [
+    0.6,
+    0.7
+   ],
+   "shear_force_N": 387077.9417123239,
+   "flap_moment_Nm": 7600820.091799141,
+   "F_arm_m": 0.1413319499042994,
+   "shell_actual_deg": 0.34120003269480104,
+   "shell_model_deg": 0.24540548412083715,
+   "beamdyn_actual_deg": 0.18337672923222464,
+   "beamdyn_model_deg": 0.07569012686586434,
+   "d_actual_deg": 0.15782330346257636,
+   "d_model_deg": 0.1697153572549728,
+   "part_shear_centre_deg": -0.025150755246429304,
+   "part_lever_slope_deg": 0.18340898710830258,
+   "part_compliance_deg": 0.01145712539309954
+  }
+ ],
+ "n30": [
+  {
+   "band": [
+    0.3,
+    0.4
+   ],
+   "shear_force_N": 654292.1921729587,
+   "flap_moment_Nm": 26956056.16702732,
+   "F_arm_m": 0.12387156296196554,
+   "shell_actual_deg": 0.3028467315868353,
+   "shell_model_deg": 0.2657050377119733,
+   "beamdyn_actual_deg": 0.1060368106013703,
+   "beamdyn_model_deg": 0.06261466572432678,
+   "d_actual_deg": 0.19680992098546501,
+   "d_model_deg": 0.2030903719876465,
+   "part_shear_centre_deg": -0.0059106864059619455,
+   "part_lever_slope_deg": 0.1963846251081665,
+   "part_compliance_deg": 0.01261643328544195
+  },
+  {
+   "band": [
+    0.4,
+    0.5
+   ],
+   "shear_force_N": 582864.1914908162,
+   "flap_moment_Nm": 19463090.57093975,
+   "F_arm_m": 0.12255097004111815,
+   "shell_actual_deg": 0.2844817016205705,
+   "shell_model_deg": 0.22434290287832487,
+   "beamdyn_actual_deg": 0.16668570170305302,
+   "beamdyn_model_deg": 0.10058701308985742,
+   "d_actual_deg": 0.11779599991751746,
+   "d_model_deg": 0.12375588978846744,
+   "part_shear_centre_deg": 0.023393249913368906,
+   "part_lever_slope_deg": 0.08532014269694749,
+   "part_compliance_deg": 0.015042497178151067
+  },
+  {
+   "band": [
+    0.5,
+    0.6
+   ],
+   "shear_force_N": 493203.6802948959,
+   "flap_moment_Nm": 12941625.917724863,
+   "F_arm_m": 0.12727133316773484,
+   "shell_actual_deg": 0.37807576307551494,
+   "shell_model_deg": 0.29673459986381195,
+   "beamdyn_actual_deg": 0.20244913078531182,
+   "beamdyn_model_deg": 0.1213024941435031,
+   "d_actual_deg": 0.17562663229020314,
+   "d_model_deg": 0.17543210572030885,
+   "part_shear_centre_deg": 0.030750210812575857,
+   "part_lever_slope_deg": 0.13269203647544853,
+   "part_compliance_deg": 0.011989858432284475
+  },
+  {
+   "band": [
+    0.6,
+    0.7
+   ],
+   "shear_force_N": 387537.57800097496,
+   "flap_moment_Nm": 7600710.806421467,
+   "F_arm_m": 0.14101204461638397,
+   "shell_actual_deg": 0.3356608215001953,
+   "shell_model_deg": 0.2426545528966187,
+   "beamdyn_actual_deg": 0.18202565939538118,
+   "beamdyn_model_deg": 0.07483095729524948,
+   "d_actual_deg": 0.15363516210481418,
+   "d_model_deg": 0.1678235956013692,
+   "part_shear_centre_deg": -0.024264156604192434,
+   "part_lever_slope_deg": 0.18139420353784821,
+   "part_compliance_deg": 0.010693548667713411
+  }
+ ]
+}

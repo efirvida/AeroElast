@@ -1,0 +1,15 @@
+slurmstepd: error: Unable to create TMPDIR [/tmp/gpMbKU1H/gazpVgme]: No such file or directory
+slurmstepd: error: Setting TMPDIR to /tmp
+job 11801309 T134 STEPS=solve bd TAGS=n20 n30 start 2026-12-26T21:31:21-03:00 node sdumont6262 snapshot HEAD 137b3dffb5d8646999192372d2905574e3c92592
+preset: 2026-12-26T21:23:36-03:00 fdbff8d4d5f7dd34
+addendum1: 2026-12-26T21:26:23-03:00 609d777263daa4c2
+addendum2: 2026-12-26T21:29:51-03:00 249c6d3eda55f0fb
+env overrides that reach the mesher: []
+fd223db5dd48abe5afa7a0c8c58fab728b3ff81d6f27eaa35b458ce80dfac72e  /scratch/leahk/eduardo.donestevez/tmp/l5_t13
+fdbff8d4d5f7dd342dd7272640cd160607af64ec9f0c285f3f2769a6ba240606  logs/l5_twoway/t134/README.md
+85349934e5e00cbc46b6442619525126d4e7b38377b0cc7bb5617dad1bef8a77  /var/spool/slurmd/slurmd/job11801309/slurm_s
+IMPORT PROOF /scratch/leahk/eduardo.donestevez/tmp/l5_t126/snap/src/aeroelast/__init__.py /scratch/leahk/eduardo.donestevez/tmp/l5_t126/snap/src/_aeroelast/__init__.py
+solve n20: rc 0 at 2026-12-26T21:36:38-03:00
+solve n30: rc 0 at 2026-12-26T21:42:43-03:00
+bd: rc 0 at 2026-12-26T21:42:43-03:00
+end 2026-12-26T21:42:43-03:00 rc 0

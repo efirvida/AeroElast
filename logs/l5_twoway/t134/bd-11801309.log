@@ -1,0 +1,8 @@
+[    12s] 0.3 R: GLL node 4 at z 41.249 (station 32.321)
+[    12s] 0.4 R: GLL node 5 at z 58.570 (station 44.418)
+[    13s] 0.5 R: GLL node 5 at z 58.570 (station 56.515)
+[    14s] 0.6 R: GLL node 6 at z 75.877 (station 68.612)
+[    15s] 0.7 R: GLL node 7 at z 91.629 (station 80.709)
+[    15s] 0.8 R: GLL node 8 at z 104.431 (station 92.806)
+[    16s] 0.9 R: GLL node 9 at z 113.153 (station 104.903)
+[    16s] wrote /scratch/leahk/eduardo.donestevez/fem-shell/logs/l5_twoway/t134/u1_bd.json

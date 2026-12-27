@@ -1,0 +1,77 @@
+IMPORT PROOF aeroelast /scratch/leahk/eduardo.donestevez/tmp/l5_t126/snap/src/aeroelast/__init__.py (expected under /scratch/leahk/eduardo.donestevez/tmp/l5_t126/snap/src)
+IMPORT PROOF _aeroelast /scratch/leahk/eduardo.donestevez/tmp/l5_t126/snap/src/_aeroelast/__init__.py (expected under /scratch/leahk/eduardo.donestevez/tmp/l5_t126/snap/src)
+env overrides that reach the mesher: {'V2_BLADE_MESHER': 'gmsh', 'V2_BLADE_CHORD_DIVISIONS': '20'}
+[     2s] 0.3 R loads: R_F [0.0, 1.0, 0.0] x -0.8322; R_T Mz 1.000000000000 |F| 1.3e-16; S_F [0.0, 1.0, 0.0] x +0.3534; S_T Mz 1.000000 F [0.0, -0.0, 0.0]; band {'strip': 14, 'strip_r': 37.39857142857142, 'band': [36.204693877551016, 38.59244897959183], 'n_nodes': 475, 'z_range': [32.426217416434625, 34.45827928726453], 'F_flap_resultant_N': 10976.349283636326, 'M_torque_resultant_Nm': -6357.5387494884035}
+[     2s] 0.4 R loads: R_F [0.0, 1.0, 0.0] x -0.8212; R_T Mz 1.000000000000 |F| 1.4e-16; S_F [-0.0012, 1.0, 0.0] x +0.2423; S_T Mz 1.000000 F [-0.001162, -0.003055, 0.0]; band {'strip': 19, 'strip_r': 49.33734693877551, 'band': [48.143469387755104, 50.53122448979592], 'n_nodes': 490, 'z_range': [44.17570287449616, 46.44873145990169], 'F_flap_resultant_N': 14138.5175606848, 'M_torque_resultant_Nm': -7016.906266201348}
+[     2s] 0.5 R loads: R_F [0.0, 1.0, 0.0] x -0.7954; R_T Mz 1.000000000000 |F| 1.2e-16; S_F [-0.0, 1.0, 0.0] x +0.1697; S_T Mz 1.000000 F [-0.0, -0.0, 0.0]; band {'strip': 24, 'strip_r': 61.27612244897959, 'band': [60.082244897959185, 62.47], 'n_nodes': 518, 'z_range': [56.16210903980424, 58.34179607324489], 'F_flap_resultant_N': 17692.498494201725, 'M_torque_resultant_Nm': -7620.741522611529}
+[     2s] 0.6 R loads: R_F [0.0, 1.0, 0.0] x -0.7264; R_T Mz 1.000000000000 |F| 5.9e-17; S_F [-0.0, 1.0, 0.0] x +0.1428; S_T Mz 1.000000 F [-0.0, -0.0, 0.0]; band {'strip': 29, 'strip_r': 73.21489795918367, 'band': [72.02102040816325, 74.40877551020407], 'n_nodes': 717, 'z_range': [68.05973034726334, 70.43311644385318], 'F_flap_resultant_N': 20981.605800247216, 'M_torque_resultant_Nm': -7707.210524682833}
+[     2s] 0.7 R loads: R_F [0.0, 1.0, 0.0] x -0.6224; R_T Mz 1.000000000000 |F| 4.0e-16; S_F [0.0011, 1.0, 0.0] x +0.1520; S_T Mz 1.000000 F [0.001087, 0.002528, 0.0]; band {'strip': 34, 'strip_r': 85.15367346938775, 'band': [83.95979591836735, 86.34755102040816], 'n_nodes': 661, 'z_range': [80.0464172606244, 82.37754436959298], 'F_flap_resultant_N': 23873.932903950557, 'M_torque_resultant_Nm': -7899.0257783581565}
+[     2s] 0.8 R loads: R_F [0.0, 1.0, 0.0] x -0.4966; R_T Mz 1.000000000000 |F| 1.7e-16; S_F [0.0034, 1.0, 0.0] x +0.1760; S_T Mz 1.000000 F [0.002993, -0.014252, 0.0]; band {'strip': 39, 'strip_r': 97.09244897959182, 'band': [95.89857142857142, 98.28632653061223], 'n_nodes': 814, 'z_range': [91.98944111287086, 94.31604676227937], 'F_flap_resultant_N': 25456.03280112368, 'M_torque_resultant_Nm': -7037.922420284611}
+[     2s] 0.9 R loads: R_F [0.0, 1.0, 0.0] x -0.3535; R_T Mz 1.000000000000 |F| 2.0e-15; S_F [-0.0036, 1.0, 0.0] x +0.1919; S_T Mz 1.000000 F [-0.003642, 0.006945, 0.0]; band {'strip': 44, 'strip_r': 109.0312244897959, 'band': [107.83734693877551, 110.22510204081631], 'n_nodes': 941, 'z_range': [103.86819942118937, 106.2353001407362], 'F_flap_resultant_N': 20203.060979218604, 'M_torque_resultant_Nm': -5331.001326283374}
+[1/6] Setting up mesh...
+      Generating mesh with: GmshBladeMesh
+      Blade coned by bem.precone = -4 deg about [0.0, 0.0, -3.97]
+      Renumbering mesh (algorithm=rcm)...
+        Building adjacency graph (38,485 nodes, 39,667 elements)...
+        Adjacency matrix: 314,314 non-zeros
+        Applying Reverse Cuthill-McKee algorithm...
+        Nodes: 38,485 reordered
+        Elements: 39,667 reordered
+        Bandwidth: 33,646 -> 129 (99.6% reduction)
+        Node sets updated: 4
+        Element sets updated: 33034
+                           Mesh Topology                           
+┏━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ Property   ┃                                              Value ┃
+┡━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ Nodes      │                                             38,485 │
+│ Elements   │                                             39,667 │
+│ Node sets  │ RootNodes, TipNodes, allOuterShellNods, allWebNods │
+│   quad     │                                             39,502 │
+│   triangle │                                                165 │
+└────────────┴────────────────────────────────────────────────────┘
+                            Element Size Statistics                             
+┏━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ Metric            ┃                    Min ┃   Mean ┃                    Max ┃
+┡━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ Edge length       │                 0.0053 │ 0.1990 │                 0.6304 │
+│ Element max edge  │                 0.0248 │ 0.2521 │                 0.6304 │
+│ Element min edge  │                 0.0053 │ 0.1594 │                 0.3593 │
+│ Aspect ratio      │                   1.06 │   1.65 │                   5.91 │
+├───────────────────┼────────────────────────┼────────┼────────────────────────┤
+│ Bounding box      │      (-3.810, -12.477, │        │         (2.572, 2.261, │
+│                   │                -0.172) │        │               116.436) │
+│ Domain size       │                        │        │        (6.382, 14.738, │
+│                   │                        │        │               116.607) │
+└───────────────────┴────────────────────────┴────────┴────────────────────────┘
+                  RBF Support-Radius Guidance                   
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ Metric                        ┃                        Value ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ Edge length min               │                   0.005272 m │
+│ Edge length max               │                   0.630415 m │
+│ Edge length mean              │                   0.199002 m │
+│ Edge length median            │                   0.191602 m │
+├───────────────────────────────┼──────────────────────────────┤
+│ Surface 'allOuterShellNods'   │                              │
+│   Nodes                       │                       33,091 │
+│   NN spacing min              │                   0.000339 m │
+│   NN spacing max              │                   0.332784 m │
+│   NN spacing mean             │                   0.139246 m │
+│   Recommended radius (4×mean) │                   0.556986 m │
+│   Conservative (3×max)        │                   0.998353 m │
+│   Bounding box min            │ (-3.8098, -12.4769, -0.1716) │
+│   Bounding box max            │   (2.5718, 2.2607, 116.4355) │
+└───────────────────────────────┴──────────────────────────────┘
+[2/6] Creating material...
+      Composite properties from blade YAML: 33029 element sets
+[3/6] Building model configuration...
+      Solver type: LinearDynamicFSIRotor
+      Element family: SHELL
+[   134s] solid mesh of the case: 38485 nodes; generator params {'yaml_file': '/scratch/leahk/eduardo.donestevez/fem-shell/tests/IEA15MW/reference/upstream/IEA-15-240-RWT.yaml', 'skin_reference': 'mid', 'chord_divisions': 20, 'web_min_thickness': 0.001, 'span_aspect': 1.0, 'h_range': [0.05, 0.25]}; renumber rcm; span_direction (0.0, -0.0697564737441253, 0.9975640502598242)
+[   206s] K_eff = K + K_G + K_SP assembled: 230910 dofs, 230526 free
+[   226s] K_eff factorised
+[   238s] 28 solves on K_eff; worst backward error 4.02e-17
+[   258s] parked K factorised
+[   261s] parked solves; worst backward error 4.02e-17
+[   263s] wrote /scratch/leahk/eduardo.donestevez/l5_twoway/t134/n20/u1_fields.npz and /scratch/leahk/eduardo.donestevez/fem-shell/logs/l5_twoway/t134/n20/u1_solve.json

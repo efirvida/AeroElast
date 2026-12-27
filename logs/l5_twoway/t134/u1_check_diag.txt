@@ -1,0 +1,8 @@
+n20 [0.3, 0.4] Mz of F: f_y x 81.7 kN m, -f_x y 34.2 kN m | twist of the left-out part: shell +0.0481 BeamDyn +0.0459 deg | model + left-out against actual: shell +0.3095 / +0.2977, BeamDyn +0.1095 / +0.1059
+n20 [0.4, 0.5] Mz of F: f_y x 71.6 kN m, -f_x y 26.2 kN m | twist of the left-out part: shell +0.0606 BeamDyn +0.0567 deg | model + left-out against actual: shell +0.2835 / +0.2856, BeamDyn +0.1577 / +0.1661
+n20 [0.5, 0.6] Mz of F: f_y x 64.2 kN m, -f_x y 18.8 kN m | twist of the left-out part: shell +0.0759 BeamDyn +0.0726 deg | model + left-out against actual: shell +0.3780 / +0.3798, BeamDyn +0.1995 / +0.2023
+n20 [0.6, 0.7] Mz of F: f_y x 54.7 kN m, -f_x y 12.1 kN m | twist of the left-out part: shell +0.0912 BeamDyn +0.0869 deg | model + left-out against actual: shell +0.3366 / +0.3412, BeamDyn +0.1626 / +0.1834
+n30 [0.3, 0.4] Mz of F: f_y x 81.0 kN m, -f_x y 35.2 kN m | twist of the left-out part: shell +0.0496 BeamDyn +0.0473 deg | model + left-out against actual: shell +0.3153 / +0.3028, BeamDyn +0.1099 / +0.1060
+n30 [0.4, 0.5] Mz of F: f_y x 71.4 kN m, -f_x y 26.8 kN m | twist of the left-out part: shell +0.0621 BeamDyn +0.0580 deg | model + left-out against actual: shell +0.2865 / +0.2845, BeamDyn +0.1586 / +0.1667
+n30 [0.5, 0.6] Mz of F: f_y x 62.8 kN m, -f_x y 19.3 kN m | twist of the left-out part: shell +0.0778 BeamDyn +0.0747 deg | model + left-out against actual: shell +0.3745 / +0.3781, BeamDyn +0.1960 / +0.2024
+n30 [0.6, 0.7] Mz of F: f_y x 54.6 kN m, -f_x y 12.8 kN m | twist of the left-out part: shell +0.0960 BeamDyn +0.0918 deg | model + left-out against actual: shell +0.3387 / +0.3357, BeamDyn +0.1666 / +0.1820
