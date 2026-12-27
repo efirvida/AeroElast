@@ -1,0 +1,13 @@
+{
+ "run": {
+  "n_windows": 6000,
+  "t_end": 60.0,
+  "t0": 6.0,
+  "t1": 60.0,
+  "f_fft_Hz": 0.7109872510009615,
+  "n_blocks": 34,
+  "error": "only 0 period blocks with half-amplitude >= 0.02 m",
+  "column": "Tip Disp Y [m]",
+  "run_dir": "/scratch/leahk/eduardo.donestevez/l5_twoway/t26/n20_zhou00_kgu_false-11781410"
+ }
+}

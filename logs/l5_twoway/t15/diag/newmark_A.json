@@ -1,0 +1,123 @@
+{
+ "describe": "GmshBladeMesh yaml=IEA-15-240-RWT.yaml sizing=chord-scaled chord_divisions=30 span_aspect=1 min_band_elements=2 min_band_fraction=1 skin_reference=mid eta_bounds=(0.0, 1.0) tip_cap=True",
+ "nodes": 83953,
+ "elements": 85721,
+ "n_free": 503142,
+ "eta_k": 0.0079414,
+ "eta_m": 0.11117,
+ "omega": 0.7916813487046279,
+ "dt": 0.01,
+ "mass": {
+  "true_translational_total_kg": 66861.99545868777,
+  "m_diag_prod_translational_total_kg": 37.37582143595763,
+  "m_diag_prod_zero_dofs": 266786,
+  "m_diag_prod_zero_rotational_dofs": 133545,
+  "n_rotational_free_dofs": 251571,
+  "m_diag_prod_median": 0.0,
+  "true_rowsum_median": 0.004345562177897783
+ },
+ "runs": [
+  {
+   "label": "production m_diag",
+   "inertia_Keff_sym": {
+    "negative": 3,
+    "zero": 0,
+    "positive": 503139
+   },
+   "steps_done": 150,
+   "max_abs_v_history": [
+    [
+     1,
+     0.0008124798808085611
+    ],
+    [
+     4,
+     0.0019608712190982004
+    ],
+    [
+     7,
+     0.002248593287525738
+    ],
+    [
+     10,
+     0.0025288206297640657
+    ],
+    [
+     25,
+     0.004756851763669417
+    ],
+    [
+     40,
+     0.009564739310976596
+    ],
+    [
+     55,
+     0.019944370387269483
+    ],
+    [
+     70,
+     0.04232380562941881
+    ],
+    [
+     85,
+     0.09054498135744449
+    ],
+    [
+     100,
+     0.19442111983704619
+    ],
+    [
+     115,
+     0.4181760305201933
+    ],
+    [
+     130,
+     0.9001905366064022
+    ],
+    [
+     145,
+     1.93871373605026
+    ]
+   ],
+   "max_abs_u_last": 0.00032019978410012366,
+   "node_dof_of_max_u_last": 33689,
+   "growth_rate_per_s_last_third": 5.111400087984718,
+   "node_of_max_u_last": 5614
+  },
+  {
+   "label": "control: true row-sum lumped mass",
+   "inertia_Keff_sym": {
+    "negative": 2,
+    "zero": 0,
+    "positive": 503140
+   },
+   "steps_done": 25,
+   "max_abs_v_history": [
+    [
+     1,
+     0.001201872827398682
+    ],
+    [
+     4,
+     0.24417381656900378
+    ],
+    [
+     7,
+     40.07133227876973
+    ],
+    [
+     10,
+     6575.295173394681
+    ],
+    [
+     25,
+     782230642998774.8
+    ]
+   ],
+   "max_abs_u_last": 2703021334482.3394,
+   "node_dof_of_max_u_last": 33856,
+   "growth_rate_per_s_last_third": NaN,
+   "node_of_max_u_last": 5642
+  }
+ ]
+}

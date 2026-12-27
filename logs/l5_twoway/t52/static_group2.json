@@ -1,0 +1,335 @@
+{
+ "config": {
+  "group": "group2",
+  "run_case_solid": "/scratch/leahk/eduardo.donestevez/l5_twoway/t51/n20_sv_tight60_kgu_false-11786724/case/solid.yaml",
+  "of_run": "/scratch/leahk/eduardo.donestevez/l5_twoway/t52/of_g2/R0/flex/run.out",
+  "sonata": "logs/l5_twoway/t3/IEA-15-240-RWT_BeamDyn_blade_sonata.dat",
+  "order": 10,
+  "omega_rad_s": 0.7916813487046278,
+  "shell_mesh": {
+   "describe": "GmshBladeMesh yaml=IEA-15-240-RWT.yaml sizing=chord-scaled chord_divisions=20 span_aspect=1 min_band_elements=2 min_band_fraction=1 skin_reference=mid eta_bounds=(0.0, 1.0) tip_cap=True web_min_thickness=0.001",
+   "nodes": 38485,
+   "elements": 39667,
+   "solid_yaml": "/scratch/leahk/eduardo.donestevez/l5_twoway/t51/n20_sv_tight60_kgu_false-11786724/case/solid.yaml",
+   "renumber": "rcm"
+  }
+ },
+ "runs": {
+  "R0": {
+   "of_run": "/scratch/leahk/eduardo.donestevez/l5_twoway/t52/of_g2/R0/flex/run.out",
+   "tip_edge_mean": -1.566520897367758,
+   "tip_edge_p2p_last_rev": 0.15054236999999993,
+   "gate_identity": {
+    "value": -1.566520897367758,
+    "stored": -1.566520895465995,
+    "pass": true
+   },
+   "P": {
+    "flap": 15.035240126245178,
+    "edge": -1.5665278326098948
+   },
+   "A": {
+    "edge": -1.50286829,
+    "flap": 14.575263
+   },
+   "t3": {
+    "edge": 0.0636595426098947,
+    "flap": -0.45997712624517817
+   },
+   "H2b_i": {
+    "openfast_applied": {
+     "Fxr": 724014.0134483627,
+     "Fyr": -98499.42080692695,
+     "Fzr": -83646.70491549118,
+     "Mxr": 6075098.644836272,
+     "Myr": 52936624.065491185,
+     "Mzr": 54127.099935894206
+    },
+    "ours_rows": {
+     "Fxr": 727447.1908486016,
+     "Fyr": -98353.7341022724,
+     "Fzr": 35610.17605608276,
+     "Mxr": 6005706.203082024,
+     "Myr": 52956945.16616361,
+     "Mzr": -58114.64906842545
+    },
+    "d": {
+     "Fxr": 0.004741865953515533,
+     "Fyr": 0.0014790615362106452,
+     "Fzr": 1.425721205540134,
+     "Mxr": -0.011422438681424599,
+     "Myr": 0.00038387602215213696,
+     "Mzr": -0.2106477110202075
+    },
+    "reading": "force magnitude differs (max |d| 142.57 %)"
+   },
+   "DF_channels_max_abs": 0.0,
+   "H4a": {
+    "inertial_openfast": {
+     "Fxr": 89110.48459068022,
+     "Fyr": 9979.343844206567,
+     "Fzr": 1274767.134688791
+    },
+    "inertial_beamdyn": {
+     "Fxr": 89096.1211513984,
+     "Fyr": 10055.320002272405,
+     "Fzr": 1274586.8239439172
+    },
+    "d": {
+     "Fxr": -0.00016118686087049453,
+     "Fyr": 0.005945313044692519,
+     "Fzr": -0.00014144602568353238
+    },
+    "reading": "same inertial state (max |d| 0.59 %)"
+   },
+   "H4c": {
+    "scale": -2.3489551072074257,
+    "A": {
+     "edge": -1.5646863,
+     "flap": 15.0262413
+    },
+    "t3_after": {
+     "edge": 0.001841532609894836,
+     "flap": -0.008998826245177227
+    },
+    "reading": {
+     "edge": "closes: the term goes from +0.06366 to +0.00184 m (<= 1 % of q0)",
+     "flap": "closes: the term goes from -0.45998 to -0.00900 m (<= 1 % of q0)"
+    },
+    "sensitivity_axial_zero": {
+     "edge": -0.01802218,
+     "flap": 0.13063430000000054
+    }
+   },
+   "H4d": {
+    "iterations": [
+     {
+      "it": 1,
+      "edge": -1.52850497,
+      "flap": 14.8521881
+     },
+     {
+      "it": 2,
+      "edge": -1.52825201,
+      "flap": 14.8494158
+     },
+     {
+      "it": 3,
+      "edge": -1.52825415,
+      "flap": 14.849432
+     }
+    ],
+    "converged": true,
+    "A": {
+     "edge": -1.52825415,
+     "flap": 14.849432
+    },
+    "t3_after": {
+     "edge": 0.03827368260989483,
+     "flap": -0.18580812624517762
+    },
+    "reading": {
+     "edge": "partial: the term goes from +0.06366 to +0.03827 m",
+     "flap": "partial: the term goes from -0.45998 to -0.18581 m"
+    },
+    "applied_follow": {
+     "Fxr": 722640.4387435124,
+     "Fyr": -97197.70193348038,
+     "Fzr": -86263.42196810532,
+     "Mxr": 5884710.8518372895,
+     "Myr": 52316442.44915634,
+     "Mzr": -58588.503954714935
+    },
+    "d_applied_vs_openfast": {
+     "Fxr": -0.0018971659102400644,
+     "Fyr": 0.013215497743871315,
+     "Fzr": -0.03128296631956786,
+     "Mxr": -0.03133904552493298,
+     "Myr": -0.011715549060468664,
+     "Mzr": -0.21153700977078896
+    },
+    "reading_applied": "force magnitude differs (max |d| 3.13 %)",
+    "root_follow": {
+     "Fxr": 811669.25,
+     "Fyr": -87221.8125,
+     "Fzr": 1188314.0,
+     "Mxr": 5983289.5,
+     "Myr": 54057492.0,
+     "Mzr": 47406.3086,
+     "AppliedFxr": 0.0,
+     "AppliedFyr": 0.0,
+     "AppliedFzr": 0.0,
+     "AppliedMxr": 0.0,
+     "AppliedMyr": 0.0,
+     "AppliedMzr": 0.0
+    },
+    "max_slope_deg": 16.830033999761103
+   }
+  },
+  "R1": {
+   "of_run": "/scratch/leahk/eduardo.donestevez/l5_twoway/t52/of_g2/R1/flex/run.out",
+   "tip_edge_mean": -1.5809928185012594,
+   "tip_edge_p2p_last_rev": 0.050419329999999984,
+   "gate_steady": {
+    "p2p": 0.050419329999999984,
+    "limit": 0.0001,
+    "pass": false
+   },
+   "P": {
+    "flap": 15.111340189946857,
+    "edge": -1.5809998248535067
+   },
+   "A": {
+    "edge": -1.51636171,
+    "flap": 14.6467075
+   },
+   "t3": {
+    "edge": 0.06463811485350668,
+    "flap": -0.4646326899468569
+   },
+   "H2b_i": {
+    "openfast_applied": {
+     "Fxr": 728761.6353110832,
+     "Fyr": -99892.74659622167,
+     "Fzr": -84735.12300440806,
+     "Mxr": 6160451.901763224,
+     "Myr": 53260525.531486146,
+     "Mzr": 56049.91929256927
+    },
+    "ours_rows": {
+     "Fxr": 732295.6336822759,
+     "Fyr": -99745.44998911659,
+     "Fzr": 35815.531290836865,
+     "Mxr": 6089672.323894005,
+     "Myr": 53284106.76292068,
+     "Mzr": -56300.58238312212
+    },
+    "d": {
+     "Fxr": 0.0048493199970442704,
+     "Fyr": 0.001474547573513684,
+     "Fzr": 1.4226763356320813,
+     "Mxr": -0.011489348346175786,
+     "Myr": 0.00044275251134333885,
+     "Mzr": -0.2095479629089298
+    },
+    "reading": "force magnitude differs (max |d| 142.27 %)"
+   },
+   "DF_channels_max_abs": 0.0,
+   "H4a": {
+    "inertial_openfast": {
+     "Fxr": 89108.5827279595,
+     "Fyr": 9919.8427675063,
+     "Fzr": 1274764.1412915618
+    },
+    "inertial_beamdyn": {
+     "Fxr": 89095.42831772415,
+     "Fyr": 9997.71558911659,
+     "Fzr": 1274585.5887091632
+    },
+    "d": {
+     "Fxr": -0.00014762225851476266,
+     "Fyr": 0.006093748507803525,
+     "Fzr": -0.00014006715173021518
+    },
+    "reading": "same inertial state (max |d| 0.61 %)"
+   },
+   "H4c": {
+    "scale": -2.3658764773395085,
+    "A": {
+     "edge": -1.5792551,
+     "flap": 15.1054583
+    },
+    "t3_after": {
+     "edge": 0.0017447248535067406,
+     "flap": -0.0058818899468562336
+    },
+    "reading": {
+     "edge": "closes: the term goes from +0.06464 to +0.00174 m (<= 1 % of q0)",
+     "flap": "closes: the term goes from -0.46463 to -0.00588 m (<= 1 % of q0)"
+    },
+    "sensitivity_axial_zero": {
+     "edge": -0.01823783000000012,
+     "flap": 0.13217069999999964
+    }
+   },
+   "H4d": {
+    "iterations": [
+     {
+      "it": 1,
+      "edge": -1.54247832,
+      "flap": 14.9274025
+     },
+     {
+      "it": 2,
+      "edge": -1.54221857,
+      "flap": 14.9245548
+     },
+     {
+      "it": 3,
+      "edge": -1.54222071,
+      "flap": 14.9245729
+     }
+    ],
+    "converged": true,
+    "A": {
+     "edge": -1.54222071,
+     "flap": 14.9245729
+    },
+    "t3_after": {
+     "edge": 0.0387791148535066,
+     "flap": -0.18676728994685732
+    },
+    "reading": {
+     "edge": "partial: the term goes from +0.06464 to +0.03878 m",
+     "flap": "partial: the term goes from -0.46463 to -0.18677 m"
+    },
+    "applied_follow": {
+     "Fxr": 727372.0427621014,
+     "Fyr": -98565.80177737032,
+     "Fzr": -87418.16525032629,
+     "Mxr": 5966575.262367048,
+     "Myr": 52630875.44605867,
+     "Mzr": -56806.56741412918
+    },
+    "d_applied_vs_openfast": {
+     "Fxr": -0.0019067860897872397,
+     "Fyr": 0.013283695403981804,
+     "Fzr": -0.031663873855221215,
+     "Mxr": -0.03147117167503329,
+     "Myr": -0.011822077967579316,
+     "Mzr": -0.21049168929135398
+    },
+    "reading_applied": "force magnitude differs (max |d| 3.17 %)",
+    "root_follow": {
+     "Fxr": 816399.875,
+     "Fyr": -88647.9688,
+     "Fzr": 1187157.12,
+     "Mxr": 6066178.0,
+     "Myr": 54361484.0,
+     "Mzr": 49331.2891,
+     "AppliedFxr": 0.0,
+     "AppliedFyr": 0.0,
+     "AppliedFzr": 0.0,
+     "AppliedMxr": 0.0,
+     "AppliedMyr": 0.0,
+     "AppliedMzr": 0.0
+    },
+    "max_slope_deg": 16.914699506452337
+   }
+  }
+ },
+ "H3": {
+  "t3_R0": {
+   "edge": 0.0636595426098947,
+   "flap": -0.45997712624517817
+  },
+  "t3_R1": {
+   "edge": 0.06463811485350668,
+   "flap": -0.4646326899468569
+  },
+  "share_azimuthal_edge": -0.0009785722436119748,
+  "reading_edge": "null: the term stays +0.06464 m (change +0.00098 m <= 0.1 % of q0)",
+  "reading_flap": "null: the term stays -0.46463 m (change -0.00466 m <= 0.1 % of q0)"
+ },
+ "elapsed_s": 483.4063675403595
+}

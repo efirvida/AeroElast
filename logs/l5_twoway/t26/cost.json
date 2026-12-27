@@ -1,0 +1,21 @@
+{
+ "run": {
+  "windows": 6000,
+  "total_iterations": 33617,
+  "iters_mean": 5.602833333333334,
+  "iters_max": 30,
+  "iters_min": 3,
+  "iters_mean_first_10s": 6.306,
+  "iters_mean_last_rev": 5.654911838790932,
+  "iters_max_last_rev": 9,
+  "windows_not_converged": 2,
+  "kg_rebuilds": [
+   {
+    "step": 1,
+    "kg_u": "false",
+    "def_ratio": "0.0000e0"
+   }
+  ],
+  "sacct": "04:23:33|sequana_cpu|sdumont[6047-6048]"
+ }
+}

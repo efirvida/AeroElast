@@ -1,0 +1,19 @@
+# case files of the generator, MAXT=60, T51 recipe (PRESWEEP=true), against run 11786724's case/
+## FOLLOW unset (/scratch/leahk/eduardo.donestevez/l5_twoway/t58/dry_off-login2535725)
+fluid.yaml: byte-identical
+solid.yaml: byte-identical
+precice-config.xml: byte-identical
+## FOLLOW=true (/scratch/leahk/eduardo.donestevez/l5_twoway/t58/dry_on-login2535778)
+47a48
+>   deformed_load_direction: true   # T58 (S5 S11): Np rides the normal of the DEFORMED flap-plane axis the BEM is given (flap plane only)
+solid.yaml: byte-identical
+precice-config.xml: byte-identical
+## case of the short run (11788981) against the T51 case, MAXT=10:
+diff -r /scratch/leahk/eduardo.donestevez/l5_twoway/t51/n20_sv_tight60_kgu_false-11786724/case/fluid.yaml /scratch/leahk/eduardo.donestevez/l5_twoway/t58/n20_sv_tight10_follow_kgu_false-11788981/case/fluid.yaml
+47a48
+>   deformed_load_direction: true   # T58 (S5 S11): Np rides the normal of the DEFORMED flap-plane axis the BEM is given (flap plane only)
+diff -r /scratch/leahk/eduardo.donestevez/l5_twoway/t51/n20_sv_tight60_kgu_false-11786724/case/precice-config.xml /scratch/leahk/eduardo.donestevez/l5_twoway/t58/n20_sv_tight10_follow_kgu_false-11788981/case/precice-config.xml
+130c130
+<     <max-time value="60" />
+---
+>     <max-time value="10" />

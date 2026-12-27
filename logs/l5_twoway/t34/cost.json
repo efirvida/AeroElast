@@ -1,0 +1,40 @@
+{
+ "ref": {
+  "windows": 6000,
+  "total_iterations": 34287,
+  "iters_mean": 5.7145,
+  "iters_max": 30,
+  "iters_min": 3,
+  "iters_mean_first_10s": 6.356,
+  "iters_mean_last_rev": 5.709068010075566,
+  "iters_max_last_rev": 10,
+  "windows_not_converged": 2,
+  "kg_rebuilds": [
+   {
+    "step": 1,
+    "kg_u": "false",
+    "def_ratio": "0.0000e0"
+   }
+  ],
+  "sacct": "04:30:39|sequana_cpu|sdumont6279"
+ },
+ "head": {
+  "windows": 6000,
+  "total_iterations": 33937,
+  "iters_mean": 5.656166666666667,
+  "iters_max": 22,
+  "iters_min": 3,
+  "iters_mean_first_10s": 5.913,
+  "iters_mean_last_rev": 5.589420654911839,
+  "iters_max_last_rev": 9,
+  "windows_not_converged": 0,
+  "kg_rebuilds": [
+   {
+    "step": 1,
+    "kg_u": "false",
+    "def_ratio": "0.0000e0"
+   }
+  ],
+  "sacct": "05:27:23|sequana_cpu|sdumont[6045,6273]"
+ }
+}

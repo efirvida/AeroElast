@@ -1,0 +1,85 @@
+{
+ "tag": "n40",
+ "floor_m": 0.002,
+ "mesh": {
+  "describe": "GmshBladeMesh yaml=IEA-15-240-RWT.yaml sizing=chord-scaled chord_divisions=40 span_aspect=1 min_band_elements=2 min_band_fraction=1 skin_reference=mid eta_bounds=(0.0, 1.0) tip_cap=True web_min_thickness=0.002",
+  "nodes": 182196,
+  "elements": 185014,
+  "solid_yaml": "/scratch/leahk/eduardo.donestevez/fem-shell/logs/l5_twoway/t40/cases/n40_floor0.002/case/solid.yaml",
+  "renumber": "rcm"
+ },
+ "web_end_z_m": 112.25368460340876,
+ "modes": [
+  {
+   "nu": -0.839708404930579,
+   "lambda": 1.1908895923015952,
+   "z_of_largest_node": 112.98769209911431,
+   "z_energy_mean": 112.49575578489831,
+   "web_nodes_energy_share": 3.6786032707238884e-05,
+   "along_span": {
+    "edges": 5054,
+    "sign_change_fraction": 0.0,
+    "nodes_per_wavelength": null
+   },
+   "across": {
+    "edges": 5054,
+    "sign_change_fraction": 0.01187178472497032,
+    "nodes_per_wavelength": 168.46666666666667
+   }
+  },
+  {
+   "nu": -0.8212112110993309,
+   "lambda": 1.217713526659396,
+   "z_of_largest_node": 112.51837401920218,
+   "z_energy_mean": 112.72897826476675,
+   "web_nodes_energy_share": 7.6160739608217865e-06,
+   "along_span": {
+    "edges": 3922,
+    "sign_change_fraction": 0.0,
+    "nodes_per_wavelength": null
+   },
+   "across": {
+    "edges": 3922,
+    "sign_change_fraction": 0.00815910249872514,
+    "nodes_per_wavelength": 245.12499999999997
+   }
+  },
+  {
+   "nu": -0.718384232426635,
+   "lambda": 1.3920127347757805,
+   "z_of_largest_node": 113.84009195186101,
+   "z_energy_mean": 112.92398070328835,
+   "web_nodes_energy_share": 1.78211866330902e-05,
+   "along_span": {
+    "edges": 5198,
+    "sign_change_fraction": 0.0,
+    "nodes_per_wavelength": null
+   },
+   "across": {
+    "edges": 5198,
+    "sign_change_fraction": 0.007310504040015391,
+    "nodes_per_wavelength": 273.57894736842104
+   }
+  },
+  {
+   "nu": -0.7042303204548526,
+   "lambda": 1.4199899819055135,
+   "z_of_largest_node": 113.45783253667841,
+   "z_energy_mean": 113.33544706848508,
+   "web_nodes_energy_share": 1.4485169461212501e-05,
+   "along_span": {
+    "edges": 4088,
+    "sign_change_fraction": 0.0,
+    "nodes_per_wavelength": null
+   },
+   "across": {
+    "edges": 4088,
+    "sign_change_fraction": 0.003913894324853229,
+    "nodes_per_wavelength": 511.0
+   }
+  }
+ ],
+ "negative_pivots_K_plus_K_SP": 0,
+ "negative_pivots_K_eff": 0,
+ "elapsed_s": 1684.4945375919342
+}

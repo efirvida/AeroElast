@@ -1,0 +1,19 @@
+{
+ "run": {
+  "windows": 6000,
+  "t_end": 60.0,
+  "nan_or_inf_cells": 0,
+  "power_mean_last_rev": 15592270.289672544,
+  "power_drift_last_vs_prev_rev": -6.025716690554781e-07,
+  "thrust_mean_last_rev": 2273446.863979849,
+  "thrust_drift_last_vs_prev_rev": -2.836380735190834e-07,
+  "torque_mean_last_rev": 19695133.727959696,
+  "torque_drift_last_vs_prev_rev": -6.074966748572259e-07,
+  "tip_flap_mean_last_rev": 13.941217317380355,
+  "tip_flap_drift_last_vs_prev_rev": -6.721271581822082e-07,
+  "tip_edge_mean_last_rev": 1.4299491486146094,
+  "tip_edge_drift_last_vs_prev_rev": -9.04542453839054e-07,
+  "maxU_growth_last5s_over_prev5s": 1.0000007109230482,
+  "tip_flap_pk_pk_last_rev_m": 9.999999999976694e-05
+ }
+}

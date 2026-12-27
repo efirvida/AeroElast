@@ -1,0 +1,13 @@
+--------------------------------------------------------------------------
+WARNING: There was an error initializing an OpenFabrics device.
+
+  Local host:   sdumont17
+  Local device: mlx5_0
+--------------------------------------------------------------------------
+T46 PROOF aeroelast from /scratch/leahk/eduardo.donestevez/tmp/l5_t46/snap/src/aeroelast/__init__.py
+T46 PROOF _aeroelast from /scratch/leahk/eduardo.donestevez/tmp/l5_t46/snap/src/_aeroelast/__init__.py
+T46 PROOF engine from /scratch/leahk/eduardo.donestevez/tmp/l5_t46/snap/src/aeroelast/solvers/bem/engine.py
+T46 PROOF CCBlade rotor precone +4.000000 deg, tilt +6.000000 deg (deck bem.precone -4.0, bem.tilt -6.0)
+WARNING:aeroelast.solvers.bem.force_projection:BEM->shell projection strip diagnostics: empty_strips=0 distribute_fallbacks=53 skipped_rings=0 (rings, in 0 of 53 strips); the loads are applied as before, but these strips did not take the full wall-flow path
+T46 PROOF rigid twin on this tree: thrust 2488961.9207933424 torque 19996329.61373665 power 15830721.197745325; stored (T23) 2488961.9207933424 / 19996329.613736656 / 15830721.197745327; largest relative difference 1.863e-16
+T46 PROOF OK (frame hand-off and import path)

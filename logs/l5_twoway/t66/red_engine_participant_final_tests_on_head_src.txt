@@ -1,0 +1,87 @@
+============================= test session starts ==============================
+collected 9 items
+
+tests/bem/test_bem_failed_strips.py FFFF..FFF                            [100%]
+
+=================================== FAILURES ===================================
+_____________ test_compute_reports_strips_whose_root_search_failed _____________
+tests/bem/test_bem_failed_strips.py:75: in test_compute_reports_strips_whose_root_search_failed
+    assert res.failed_strips == (TIP,)
+           ^^^^^^^^^^^^^^^^^
+E   AttributeError: 'BEMResult' object has no attribute 'failed_strips'
+__________________ test_a_state_without_failure_reports_none ___________________
+tests/bem/test_bem_failed_strips.py:87: in test_a_state_without_failure_reports_none
+    assert res.failed_strips == ()
+           ^^^^^^^^^^^^^^^^^
+E   AttributeError: 'BEMResult' object has no attribute 'failed_strips'
+_______ test_a_failed_search_that_loads_the_strip_finite_is_reported_too _______
+tests/bem/test_bem_failed_strips.py:99: in test_a_failed_search_that_loads_the_strip_finite_is_reported_too
+    assert res.failed_strips == (TIP,) and res.failed_sector_strips == (TIP,) and res.n_failed_evaluations == 3
+           ^^^^^^^^^^^^^^^^^
+E   AttributeError: 'BEMResult' object has no attribute 'failed_strips'
+____________ test_all_seventeen_calls_are_counted_on_a_tilted_rotor ____________
+tests/bem/test_bem_failed_strips.py:108: in test_all_seventeen_calls_are_counted_on_a_tilted_rotor
+    assert res.n_failed_evaluations == printed
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'BEMResult' object has no attribute 'n_failed_evaluations'
+_________ test_participant_records_and_logs_each_failed_sub_iteration __________
+tests/bem/test_bem_failed_strips.py:227: in test_participant_records_and_logs_each_failed_sub_iteration
+    header, rows = _rows(tmp_path)
+                   ^^^^^^^^^^^^^^^
+tests/bem/test_bem_failed_strips.py:214: in _rows
+    lines = (tmp_path / "bem_root_failures.csv").read_text().splitlines()
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../venv/lib/python3.12/pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../venv/lib/python3.12/pathlib.py:1013: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: '/scratch/leahk/eduardo.donestevez/tmp/l5_t66/pt/pytest-of-eduardo.donestevez/pytest-3/test_participant_records_and_l0/bem_root_failures.csv'
+___________ test_participant_without_failure_writes_the_header_only ____________
+tests/bem/test_bem_failed_strips.py:241: in test_participant_without_failure_writes_the_header_only
+    header, rows = _rows(tmp_path)  # recorded, none
+                   ^^^^^^^^^^^^^^^
+tests/bem/test_bem_failed_strips.py:214: in _rows
+    lines = (tmp_path / "bem_root_failures.csv").read_text().splitlines()
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../venv/lib/python3.12/pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../venv/lib/python3.12/pathlib.py:1013: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: '/scratch/leahk/eduardo.donestevez/tmp/l5_t66/pt/pytest-of-eduardo.donestevez/pytest-3/test_participant_without_failu0/bem_root_failures.csv'
+_________________ test_participant_time_is_the_window_end_time _________________
+tests/bem/test_bem_failed_strips.py:249: in test_participant_time_is_the_window_end_time
+    _, rows = _rows(tmp_path)
+              ^^^^^^^^^^^^^^^
+tests/bem/test_bem_failed_strips.py:214: in _rows
+    lines = (tmp_path / "bem_root_failures.csv").read_text().splitlines()
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../venv/lib/python3.12/pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../venv/lib/python3.12/pathlib.py:1013: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: '/scratch/leahk/eduardo.donestevez/tmp/l5_t66/pt/pytest-of-eduardo.donestevez/pytest-3/test_participant_time_is_the_w0/bem_root_failures.csv'
+=============================== warnings summary ===============================
+tests/bem/test_bem_failed_strips.py::test_compute_reports_strips_whose_root_search_failed
+tests/bem/test_bem_failed_strips.py::test_a_failed_search_that_loads_the_strip_finite_is_reported_too
+tests/bem/test_bem_failed_strips.py::test_all_seventeen_calls_are_counted_on_a_tilted_rotor
+tests/bem/test_bem_failed_strips.py::test_the_watch_is_removed_after_the_call
+tests/bem/test_bem_failed_strips.py::test_the_brentq_spy_is_removed_and_rethrows
+  /scratch/leahk/eduardo.donestevez/fem-shell/.sources/build/ccblade/ccblade/ccblade.py:998: UserWarning: error.  check input values.
+    warnings.warn("error.  check input values.")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/bem/test_bem_failed_strips.py::test_compute_reports_strips_whose_root_search_failed
+FAILED tests/bem/test_bem_failed_strips.py::test_a_state_without_failure_reports_none
+FAILED tests/bem/test_bem_failed_strips.py::test_a_failed_search_that_loads_the_strip_finite_is_reported_too
+FAILED tests/bem/test_bem_failed_strips.py::test_all_seventeen_calls_are_counted_on_a_tilted_rotor
+FAILED tests/bem/test_bem_failed_strips.py::test_participant_records_and_logs_each_failed_sub_iteration
+FAILED tests/bem/test_bem_failed_strips.py::test_participant_without_failure_writes_the_header_only
+FAILED tests/bem/test_bem_failed_strips.py::test_participant_time_is_the_window_end_time
+=================== 7 failed, 2 passed, 5 warnings in 5.36s ====================

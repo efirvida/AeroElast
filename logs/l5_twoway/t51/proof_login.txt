@@ -1,0 +1,7 @@
+T51 PROOF aeroelast from /scratch/leahk/eduardo.donestevez/tmp/l5_t51/snap/src/aeroelast/__init__.py
+T51 PROOF _aeroelast from /scratch/leahk/eduardo.donestevez/tmp/l5_t51/snap/src/_aeroelast/__init__.py
+T51 PROOF engine from /scratch/leahk/eduardo.donestevez/tmp/l5_t51/snap/src/aeroelast/solvers/bem/engine.py
+T51 PROOF CCBlade rotor precone +4.000000 deg, tilt +6.000000 deg (deck bem.precone -4.0, bem.tilt -6.0)
+T51 PROOF rigid twin on this tree: thrust 2488961.9207933424 torque 19996329.61373665 power 15830721.197745325; stored (T23) 2488961.9207933424 / 19996329.613736656 / 15830721.197745327; largest relative difference 1.863e-16
+T51 PROOF presweep: config deformed_presweep True, participant solver kwarg use_presweep True, BEM solver use_presweep True (reference sweep max |.| 0.000e+00 m, so the reference solver's own presweep array is absent); a probe of 0.1 m along the rotor tangent moves the presweep by max 1.000000e-01 m; the rebuilt CCBlade presweep matches the request to 0.000e+00 m
+T51 PROOF OK (frame hand-off and import path, presweep path)

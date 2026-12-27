@@ -1,0 +1,46 @@
+{
+ "verdict": {
+  "healthy": true,
+  "reached_span": true,
+  "converged_ok": true,
+  "converged": 998,
+  "converged_minimum": 998,
+  "ratio": 0.984416393953561,
+  "ratio_limit": 1.5,
+  "non_finite": 0,
+  "growth_new": 1.0001417213664345,
+  "growth_limit": 1.001,
+  "growth_ok": true
+ },
+ "new_its": {
+  "windows": 1000,
+  "converged": 998,
+  "at_cap": 2,
+  "mean": 6.317,
+  "max": 30,
+  "non_converged_windows": [
+   13,
+   14
+  ]
+ },
+ "ref_its": {
+  "windows": 1000,
+  "converged": 999,
+  "at_cap": 1,
+  "mean": 6.417,
+  "max": 30,
+  "non_converged_windows": [
+   44
+  ]
+ },
+ "info": {
+  "ref_non_converged_in_span": [
+   44
+  ],
+  "new_non_converged_in_span": [
+   13,
+   14
+  ],
+  "ref_growth": 1.0009759788689716
+ }
+}

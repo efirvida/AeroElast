@@ -1,0 +1,5 @@
+# T59 dry case (/scratch/leahk/eduardo.donestevez/l5_twoway/t59/n20_sv_tight60_follow_kgu_false-login2640812) against run 11786724's case/
+47a48
+>   deformed_load_direction: true   # T58 (S5 S11): Np rides the normal of the DEFORMED flap-plane axis the BEM is given (flap plane only)
+solid.yaml: byte-identical
+precice-config.xml: byte-identical

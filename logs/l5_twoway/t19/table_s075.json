@@ -1,0 +1,32 @@
+{
+ "s_075": {
+  "n_windows": 3000,
+  "t_end": 30.0,
+  "t0": 6.0,
+  "t1": 30.0,
+  "f_fft_Hz": 0.7467240214068243,
+  "n_blocks": 16,
+  "fit_t_from": 5.99344943482091,
+  "fit_t_to": 29.516550565179088,
+  "n_cycles": 17.6,
+  "sigma_per_s": -0.04041792721030138,
+  "sigma_se": 0.007948865411499235,
+  "sigma_first_half": -0.06809556679986463,
+  "sigma_first_half_se": 0.031187340399811653,
+  "sigma_second_half": -0.02331714746626154,
+  "sigma_second_half_se": 0.006431204436548916,
+  "f_Hz": 0.746781334708355,
+  "f_first_half_Hz": 0.7560059686593502,
+  "f_second_half_Hz": 0.7442128494213919,
+  "mean_m": 15.041927954931973,
+  "mean_first_block_m": 14.910276462585031,
+  "mean_last_block_m": 15.17999149659864,
+  "amp_first_m": 4.86187,
+  "amp_last_m": 1.4384849999999991,
+  "amp_max_m": 4.86187,
+  "verdict": "decay",
+  "e_fold_s": 24.741496385918783,
+  "column": "Tip Disp Y [m]",
+  "run_dir": "/scratch/leahk/eduardo.donestevez/l5_twoway/t19/s_075-11778915"
+ }
+}

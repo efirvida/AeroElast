@@ -1,0 +1,221 @@
+{
+ "cases_abs": {
+  "rigid": {
+   "thrust": 2488961.9207933433,
+   "torque": 19996329.613736663,
+   "power": 15830721.197745325
+  },
+  "bem_of_field": {
+   "thrust": 2210860.265209853,
+   "torque": 19440946.24752148,
+   "power": 15391034.545331977
+  },
+  "bem_our_field": {
+   "thrust": 2268600.058896307,
+   "torque": 19601706.56734635,
+   "power": 15518305.492149102
+  },
+  "our_field_with_of_twist": {
+   "thrust": 2215492.2394615393,
+   "torque": 19496895.295796692,
+   "power": 15435328.363329245
+  },
+  "our_field_with_of_radius": {
+   "thrust": 2262634.8917376287,
+   "torque": 19548933.579501484,
+   "power": 15476526.101956919
+  },
+  "our_field_with_of_flap": {
+   "thrust": 2269838.8706870954,
+   "torque": 19596854.367457286,
+   "power": 15514464.095996754
+  },
+  "of_field_with_our_twist": {
+   "thrust": 2263836.3887358354,
+   "torque": 19543973.359586284,
+   "power": 15472599.188364593
+  },
+  "of_field_with_our_radius": {
+   "thrust": 2216676.4035753664,
+   "torque": 19493501.18862095,
+   "power": 15432641.311982693
+  },
+  "of_field_with_our_flap": {
+   "thrust": 2209713.37827395,
+   "torque": 19444450.983932603,
+   "power": 15393809.17978079
+  },
+  "static_bd_up4_ad_nl": {
+   "thrust": 2206270.3457234288,
+   "torque": 19426144.053889755,
+   "power": 15379315.924713809
+  },
+  "static_bd_up4_ours_nl": {
+   "thrust": 2202952.4651500816,
+   "torque": 19379159.7240804,
+   "power": 15342119.307122378
+  },
+  "static_bd_up4_ours_lin": {
+   "thrust": 2260370.9114037757,
+   "torque": 19616326.530301325,
+   "power": 15529879.844139328
+  },
+  "static_bd_up0_ours_nl": {
+   "thrust": 2240495.31019357,
+   "torque": 19574454.547149755,
+   "power": 15496730.576044949
+  }
+ },
+ "delta_pct": {
+  "bem_of_field": {
+   "thrust": -11.173399370242143,
+   "torque": -2.777426542487371,
+   "power": -2.777426542487338
+  },
+  "bem_our_field": {
+   "thrust": -8.853565016647469,
+   "torque": -1.9734774031691438,
+   "power": -1.9734774031692215
+  },
+  "our_field_with_of_twist": {
+   "thrust": -10.987298722699501,
+   "torque": -2.4976299530333756,
+   "power": -2.497629953033309
+  },
+  "our_field_with_of_radius": {
+   "thrust": -9.093229878887588,
+   "torque": -2.2373907755943168,
+   "power": -2.2373907755943057
+  },
+  "our_field_with_of_flap": {
+   "thrust": -8.803792789099951,
+   "torque": -1.9977428557936716,
+   "power": -1.9977428557936716
+  },
+  "of_field_with_our_twist": {
+   "thrust": -9.044956862407538,
+   "torque": -2.262196427486518,
+   "power": -2.2621964274864292
+  },
+  "of_field_with_our_radius": {
+   "thrust": -10.939722096318272,
+   "torque": -2.5146036039048303,
+   "power": -2.5146036039048414
+  },
+  "of_field_with_our_flap": {
+   "thrust": -11.219478296814778,
+   "torque": -2.7598996439073598,
+   "power": -2.7598996439073264
+  },
+  "static_bd_up4_ad_nl": {
+   "thrust": -11.357810366974519,
+   "torque": -2.8514510955811256,
+   "power": -2.8514510955812145
+  },
+  "static_bd_up4_ours_nl": {
+   "thrust": -11.491114157025661,
+   "torque": -3.086415865201053,
+   "power": -3.0864158652009865
+  },
+  "static_bd_up4_ours_lin": {
+   "thrust": -9.184190705364648,
+   "torque": -1.9003641707040608,
+   "power": -1.9003641707040053
+  },
+  "static_bd_up0_ours_nl": {
+   "thrust": -9.98274053628655,
+   "torque": -2.1097625151022537,
+   "power": -2.1097625151022426
+  }
+ },
+ "swap_our_field_with_of_pp": {
+  "our_field_with_of_twist": {
+   "thrust": -2.1337337060520323,
+   "torque": -0.5241525498642319,
+   "power": -0.5241525498640875
+  },
+  "our_field_with_of_radius": {
+   "thrust": -0.23966486224011874,
+   "torque": -0.263913372425173,
+   "power": -0.26391337242508417
+  },
+  "our_field_with_of_flap": {
+   "thrust": 0.049772227547517645,
+   "torque": -0.02426545262452784,
+   "power": -0.024265452624450123
+  }
+ },
+ "swap_of_field_with_our_pp": {
+  "of_field_with_our_twist": {
+   "thrust": 2.1284425078346043,
+   "torque": 0.5152301150008531,
+   "power": 0.5152301150009087
+  },
+  "of_field_with_our_radius": {
+   "thrust": 0.2336772739238704,
+   "torque": 0.2628229385825409,
+   "power": 0.2628229385824965
+  },
+  "of_field_with_our_flap": {
+   "thrust": -0.046078926572635126,
+   "torque": 0.01752689858001144,
+   "power": 0.01752689858001144
+  }
+ },
+ "chain_delta_pp": {
+  "torque": {
+   "structure (our shell field -> BeamDyn straight, our loads)": 0.13628511193310988,
+   "cone (BeamDyn straight -> coned)": 0.9766533500987995,
+   "load (our -> AeroDyn mean loads, BeamDyn coned)": -0.23496476961992752,
+   "reference closure (BeamDyn static -> OpenFAST coupled field)": -0.07402455309375444,
+   "aero model (BEM -> AeroDyn)": -0.06043187929409832,
+   "total": 0.7435172600241291,
+   "values": [
+    -1.9734774031691438,
+    -2.1097625151022537,
+    -3.086415865201053,
+    -2.8514510955811256,
+    -2.777426542487371,
+    -2.716994663193273
+   ]
+  },
+  "thrust": {
+   "structure (our shell field -> BeamDyn straight, our loads)": 1.1291755196390802,
+   "cone (BeamDyn straight -> coned)": 1.5083736207391123,
+   "load (our -> AeroDyn mean loads, BeamDyn coned)": -0.13330379005114246,
+   "reference closure (BeamDyn static -> OpenFAST coupled field)": -0.18441099673237638,
+   "aero model (BEM -> AeroDyn)": 0.6064885614588729,
+   "total": 2.9263229150535466,
+   "values": [
+    -8.853565016647469,
+    -9.98274053628655,
+    -11.491114157025661,
+    -11.357810366974519,
+    -11.173399370242143,
+    -11.779887931701015
+   ]
+  }
+ },
+ "openfast_two_way_delta_pct": {
+  "power_MW": -2.726052125374867,
+  "thrust_MN": -11.779887931701015,
+  "torque_MNm": -2.716994663193273
+ },
+ "ours_two_way_delta_pct": {
+  "power_MW": -2.011160889861563,
+  "thrust_MN": -8.876366180942863,
+  "torque_MNm": -2.011160102507248
+ },
+ "split_torque_pp": {
+  "total_gap_ours_minus_of": 0.705834560686025,
+  "field_share(BEM our field - BEM OF field)": 0.8039491393182274,
+  "aero_model_share(BEM OF field - AeroDyn)": -0.06043187929409832,
+  "static_closure(ours two-way - BEM our field)": -0.037682699338104086
+ },
+ "split_thrust_pp": {
+  "total_gap_ours_minus_of": 2.903521750758152,
+  "field_share(BEM our field - BEM OF field)": 2.3198343535946737,
+  "aero_model_share(BEM OF field - AeroDyn)": 0.6064885614588729,
+  "static_closure(ours two-way - BEM our field)": -0.02280116429539447
+ }
+}

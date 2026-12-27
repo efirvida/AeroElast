@@ -1,0 +1,45 @@
+{
+ "kgu_true": {
+  "windows": 6000,
+  "total_iterations": 24233,
+  "iters_mean": 4.038833333333334,
+  "iters_max": 20,
+  "iters_min": 2,
+  "iters_mean_first_10s": 4.233,
+  "iters_mean_last_rev": 4.0,
+  "iters_max_last_rev": 4,
+  "windows_not_converged": 0,
+  "kg_rebuilds": [
+   {
+    "step": 1,
+    "kg_u": "true",
+    "def_ratio": "4.7606e-8"
+   },
+   {
+    "step": 663,
+    "kg_u": "true",
+    "def_ratio": "1.0008e-2"
+   }
+  ],
+  "sacct": "03:36:02|sequana_cpu|sdumont6049"
+ },
+ "kgu_false": {
+  "windows": 6000,
+  "total_iterations": 24183,
+  "iters_mean": 4.0305,
+  "iters_max": 12,
+  "iters_min": 4,
+  "iters_mean_first_10s": 4.183,
+  "iters_mean_last_rev": 4.0,
+  "iters_max_last_rev": 4,
+  "windows_not_converged": 0,
+  "kg_rebuilds": [
+   {
+    "step": 1,
+    "kg_u": "false",
+    "def_ratio": "0.0000e0"
+   }
+  ],
+  "sacct": "03:28:33|sequana_cpu|sdumont6147"
+ }
+}

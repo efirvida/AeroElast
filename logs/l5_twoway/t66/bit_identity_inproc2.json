@@ -1,0 +1,116 @@
+{
+ "bit_identical": true,
+ "missing_cases": [],
+ "cases": {
+  "reference": {
+   "n_fields_compared": 23,
+   "differing_fields": [],
+   "max_abs_diff": {},
+   "only_in_old": [],
+   "only_in_new": [
+    "failed_sector_strips",
+    "failed_strips",
+    "n_failed_evaluations"
+   ]
+  },
+  "startup_s0.5": {
+   "n_fields_compared": 23,
+   "differing_fields": [],
+   "max_abs_diff": {},
+   "only_in_old": [],
+   "only_in_new": [
+    "failed_sector_strips",
+    "failed_strips",
+    "n_failed_evaluations"
+   ]
+  },
+  "startup_s0.96": {
+   "n_fields_compared": 23,
+   "differing_fields": [],
+   "max_abs_diff": {},
+   "only_in_old": [],
+   "only_in_new": [
+    "failed_sector_strips",
+    "failed_strips",
+    "n_failed_evaluations"
+   ]
+  },
+  "startup_s0.98": {
+   "n_fields_compared": 23,
+   "differing_fields": [],
+   "max_abs_diff": {},
+   "only_in_old": [],
+   "only_in_new": [
+    "failed_sector_strips",
+    "failed_strips",
+    "n_failed_evaluations"
+   ]
+  },
+  "startup_s1": {
+   "n_fields_compared": 23,
+   "differing_fields": [],
+   "max_abs_diff": {},
+   "only_in_old": [],
+   "only_in_new": [
+    "failed_sector_strips",
+    "failed_strips",
+    "n_failed_evaluations"
+   ]
+  },
+  "startup_s1.2": {
+   "n_fields_compared": 23,
+   "differing_fields": [],
+   "max_abs_diff": {},
+   "only_in_old": [],
+   "only_in_new": [
+    "failed_sector_strips",
+    "failed_strips",
+    "n_failed_evaluations"
+   ]
+  },
+  "startup_s1.5": {
+   "n_fields_compared": 23,
+   "differing_fields": [],
+   "max_abs_diff": {},
+   "only_in_old": [],
+   "only_in_new": [
+    "failed_sector_strips",
+    "failed_strips",
+    "n_failed_evaluations"
+   ]
+  },
+  "stored_t2": {
+   "n_fields_compared": 23,
+   "differing_fields": [],
+   "max_abs_diff": {},
+   "only_in_old": [],
+   "only_in_new": [
+    "failed_sector_strips",
+    "failed_strips",
+    "n_failed_evaluations"
+   ]
+  },
+  "stored_t20": {
+   "n_fields_compared": 23,
+   "differing_fields": [],
+   "max_abs_diff": {},
+   "only_in_old": [],
+   "only_in_new": [
+    "failed_sector_strips",
+    "failed_strips",
+    "n_failed_evaluations"
+   ]
+  },
+  "stored_t60": {
+   "n_fields_compared": 23,
+   "differing_fields": [],
+   "max_abs_diff": {},
+   "only_in_old": [],
+   "only_in_new": [
+    "failed_sector_strips",
+    "failed_strips",
+    "n_failed_evaluations"
+   ]
+  }
+ }
+}

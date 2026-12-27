@@ -1,0 +1,58 @@
+# T34 suite on afb47968: evidence extract (2026-12-15). Copied, not edited, from /scratch/leahk/eduardo.donestevez/tmp/l5_t34/suite_tree_head/logs/check
+
+## sacct -j 11786611,11786690 -X -o JobID,State,ExitCode,Elapsed,NNodes,NodeList
+JobID             State ExitCode    Elapsed   NNodes        NodeList 
+------------ ---------- -------- ---------- -------- --------------- 
+11786611         FAILED      2:0   00:01:39        1     sdumont6190 
+11786690      COMPLETED      0:0   05:13:06        1     sdumont6190 
+
+## 11786611 (first resubmission): head of full-slurm-11786611.log (first 4 lines; the 'now-passes' / 'now-runs' lines after them are the classifier reading an empty run, no test ran)
+check[full]: ruff: no changed .py files (repo total: 20 rule buckets)
+check[full]: mesh-size: OK (9 registered file(s) with element_size >= 0.3, no new)
+check[full]: pytest: ! _pytest.outcomes.Exit: l5_t34_probe: no git on PATH of the pytest process (host sdumont6190); the run cannot end check[full]: OK !
+check[full]: log: logs/check/full-20261214T170556.log
+(last line) check[full]: FAIL — pytest did not complete (rc=3); see logs/check/full-20261214T170556.log
+
+## 11786690: full-slurm-11786690.log, verbatim (31 lines)
+check[full]: ruff: no changed .py files (repo total: 20 rule buckets)
+check[full]: mesh-size: OK (9 registered file(s) with element_size >= 0.3, no new)
+check[full]: pytest: 26 failed, 2341 passed, 16 skipped, 12 xfailed, 8 warnings in 18748.31s (5:12:28)
+check[full]: log: logs/check/full-20261214T170925.log
+  KNOWN-RED  tests/software/mesh/test_blade_mesh_gmsh_adapter.py::test_runner_gmsh_blade_dispatch_is_unchanged
+  KNOWN-RED  tests/test_bd_static_reference.py::test_build_preserves_geometry_and_matrices
+  KNOWN-RED  tests/validation/bem/test_force_projection_load_frame.py::test_normal_load_rides_the_rotor_plane_normal
+  KNOWN-RED  tests/validation/bem/test_force_projection_load_frame.py::test_tangential_load_rides_the_rotor_plane_tangential
+  KNOWN-RED  tests/validation/bem/test_force_projection_load_frame.py::test_load_direction_does_not_follow_the_section_twist
+  KNOWN-RED  tests/validation/bem/test_wall_flow_activation.py::test_without_the_property_map_every_strip_falls_back
+  KNOWN-RED  tests/validation/blade/test_blade_iea15mw_validation.py::test_blade_modal_frequencies_match_beamdyn_p20[5]
+  KNOWN-RED  tests/validation/blade/test_blade_iea15mw_validation.py::test_blade_modal_frequencies_match_beamdyn_p20[6]
+  KNOWN-RED  tests/validation/blade/test_blade_iea15mw_validation.py::test_blade_modal_frequencies_match_beamdyn_p20[7]
+  KNOWN-RED  tests/validation/blade/test_blade_rated_twist.py::test_section_moment_as_a_couple_sets_the_physical_sign
+  KNOWN-RED  tests/validation/blade/test_blade_rated_twist.py::test_rated_tip_twist_matches_zhou_with_the_physical_load_path
+  KNOWN-RED  tests/validation/blade/test_blade_rated_twist.py::test_rated_twist_with_the_validated_application_and_the_measured_section_distortion
+  KNOWN-RED  tests/validation/blade/test_blade_rated_twist.py::test_rated_twist_under_production_loads
+  KNOWN-RED  tests/validation/blade/test_blade_twist_mechanism.py::test_blade_twist_is_load_path_dominated
+  KNOWN-RED  tests/validation/blade/test_blade_twist_mechanism.py::test_mesh_free_edges_document_the_open_finding
+  KNOWN-RED  tests/validation/blade/v2/test_v2_iea15mw_s1_sectional.py::TestV2S1SectionalProperties::test_edgewise_ei_matches_beamdyn
+  KNOWN-RED  tests/validation/blade/v2/test_v2_iea15mw_s1_sectional.py::TestV2S1SectionalProperties::test_flapwise_ei_within_band
+  KNOWN-RED  tests/validation/blade/v2/test_v2_iea15mw_s1_sectional.py::TestV2S1SectionalProperties::test_gj_distribution_matches_beamdyn
+  KNOWN-RED  tests/validation/blade/v2/test_v2_iea15mw_s1_sectional.py::TestV2S1SectionalProperties::test_ea_clt_distribution_matches_beamdyn
+  KNOWN-RED  tests/validation/blade/v2/test_v2_iea15mw_s2_static_prescribed.py::TestV2S2StaticPrescribed::test_dominant_component_matches_beam[LC4_distributed]
+  KNOWN-RED  tests/validation/blade/v2/test_v2_iea15mw_s7_torsion.py::test_v2_s7_global_torsion_ratio_within_band
+  KNOWN-RED  tests/validation/blade/v2/test_v2_iea15mw_v02_natural_frequencies.py::TestV2BladeNaturalFrequencies::test_1st_flapwise_frequency
+  KNOWN-RED  tests/validation/blade/v2/test_v2_iea15mw_v02_natural_frequencies.py::TestV2BladeNaturalFrequencies::test_1st_edgewise_frequency
+  KNOWN-RED  tests/validation/blade/v2/test_v2_iea15mw_v02_natural_frequencies.py::TestV2BladeNaturalFrequencies::test_2nd_flapwise_frequency
+  KNOWN-RED  tests/validation/parity/test_thin_walled_tube_projection.py::test_production_projector_reproduces_the_exact_twist
+  KNOWN-RED  tests/validation/rotor/test_bem_fsi_deformed_geometry.py::test_elastic_twist_matches_the_nodal_section_rotation
+check[full]: OK
+
+## 11786690: pytest log full-20261214T170925.log, summary line and SKIPPED counts per file
+317:26 failed, 2341 passed, 16 skipped, 12 xfailed, 8 warnings in 18748.31s (5:12:28)
+FAILED lines: 26; SKIPPED lines: 16
+      5 SKIPPED tests/test_dlc_fsi_bem_dual_solver.py
+      3 SKIPPED tests/test_frontiersin_2025_yaw_fsi.py
+      2 SKIPPED tests/test_sharpy_rotor_physical.py
+      3 SKIPPED tests/validation/blade/test_blade_section_frame_tear.py
+      1 SKIPPED tests/validation/blade/test_blade_section_torsion_stiffness.py
+      2 SKIPPED tests/validation/blade/test_blade_twist_anchor_beam.py
+NEW-FAIL / NEW-SKIP lines in full-slurm-11786690.log: 0

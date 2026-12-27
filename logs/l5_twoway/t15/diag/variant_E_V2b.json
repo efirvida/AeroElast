@@ -1,0 +1,472 @@
+{
+ "variant": "V2b",
+ "description": "web elements inside the foam taper removed (web ends where the taper starts)",
+ "describe": "GmshBladeMesh yaml=IEA-15-240-RWT.yaml sizing=chord-scaled chord_divisions=20 span_aspect=1 min_band_elements=2 min_band_fraction=1 skin_reference=mid eta_bounds=(0.0, 1.0) tip_cap=True",
+ "arrays": "arrays_E.npz",
+ "nodes": 38341,
+ "elements": 39475,
+ "n_free": 229662,
+ "omega": 0.7916813487046279,
+ "eta_k": 0.007941045,
+ "eta_m": 0.11117012,
+ "variant_facts": {
+  "variant": "V2b",
+  "description": "web elements inside the foam taper removed (web ends where the taper starts)",
+  "raw_elements_before": 39648,
+  "threshold_mm": null,
+  "per_web": {
+   "web0": {
+    "elements_before": 3281,
+    "elements_removed": 96,
+    "z_last_kept_node": 109.85740295720451,
+    "z_first_removed_node": 109.81967378790806,
+    "rule": "foam < 20.0000 mm outboard of z 109.8574",
+    "thickness_mm_of_thickest_removed": 20.72623875159,
+    "thickness_mm_of_thinnest_kept": 21.04137376254
+   },
+   "web1": {
+    "elements_before": 3248,
+    "elements_removed": 96,
+    "z_last_kept_node": 109.85418941922599,
+    "z_first_removed_node": 109.8196406306481,
+    "rule": "foam < 20.0000 mm outboard of z 109.8542",
+    "thickness_mm_of_thickest_removed": 20.72556226636,
+    "thickness_mm_of_thinnest_kept": 21.04137205646
+   }
+  },
+  "n_elements_removed": 192,
+  "n_nodes_removed": 144,
+  "raw_elements_after": 39456,
+  "raw_nodes_after": 38341
+ },
+ "mass_total_kg_abs_rowsum_x": 66712.81754264189,
+ "mass_total_kg_signed_x": 66712.81754264189,
+ "web_info": {
+  "web0": {
+   "n_elements": 3185,
+   "z_end_any_node": 109.85696711994368,
+   "z_end_web_only_nodes": 109.83694733451603,
+   "n_free_end_nodes": 3,
+   "last_row_n_elements": 1,
+   "last_row_thickness_mm_min_max": [
+    21.04137376254,
+    21.04137376254
+   ],
+   "n_elements_thinner_than_1mm": 0,
+   "n_elements_thinner_than_2mm": 16
+  },
+  "web1": {
+   "n_elements": 3152,
+   "z_end_any_node": 109.85375143361485,
+   "z_end_web_only_nodes": 109.83487329398721,
+   "n_free_end_nodes": 3,
+   "last_row_n_elements": 1,
+   "last_row_thickness_mm_min_max": [
+    21.04137205646,
+    21.04137205646
+   ],
+   "n_elements_thinner_than_1mm": 0,
+   "n_elements_thinner_than_2mm": 16
+  }
+ },
+ "surfaces": {
+  "skin": 33119,
+  "tip_cap": 19,
+  "web0": 3185,
+  "web1": 3152
+ },
+ "inertia_A": {
+  "negative": 2,
+  "zero": 0,
+  "positive": 229660
+ },
+ "negative_found_of_count": [
+  2,
+  2
+ ],
+ "negative_eigenvalues": [
+  -438.758469212642,
+  -383.08413353018886
+ ],
+ "negative_modes": [
+  {
+   "omega2": -438.758469212642,
+   "top_node": 3623,
+   "top_node_share": 0.013838294674424436,
+   "top_node_class": "skin",
+   "top_node_z": 110.7073606919411,
+   "top_node_surface": "skin",
+   "z_support_90_min_max": [
+    109.61979796427629,
+    113.10463627350568
+   ],
+   "n_support_nodes_90": 258,
+   "rotation_fraction": 0.9762228605326235,
+   "share_web_only_nodes": 6.308081687143369e-07,
+   "share_web_free_end_nodes": 1.88178330248244e-07,
+   "share_skin_nodes": 0.9999972459664138,
+   "share_cap_ring": 2.2710327334931863e-09,
+   "rayleigh_per_unit_mass": {
+    "K": 8039.784585849,
+    "K_G": -8478.489451790587,
+    "K_SP": -0.053603258965798664
+   }
+  },
+  {
+   "omega2": -383.08413353018886,
+   "top_node": 3301,
+   "top_node_share": 0.016375607059895072,
+   "top_node_class": "skin",
+   "top_node_z": 111.40647751214564,
+   "top_node_surface": "skin",
+   "z_support_90_min_max": [
+    109.00679064133755,
+    113.20653350225469
+   ],
+   "n_support_nodes_90": 284,
+   "rotation_fraction": 0.9751145433349797,
+   "share_web_only_nodes": 1.3740708050052808e-07,
+   "share_web_free_end_nodes": 1.6204400289956526e-08,
+   "share_skin_nodes": 0.9999995522633526,
+   "share_cap_ring": 1.3670121247074018e-07,
+   "rayleigh_per_unit_mass": {
+    "K": 7399.567984248733,
+    "K_G": -7782.598636314356,
+    "K_SP": -0.05348145620917924
+   }
+  }
+ ],
+ "eigenvalues_nearest_zero": [
+  -438.7584692241701,
+  -383.08413353710137,
+  11.607573007575292,
+  18.814964355557734,
+  89.37225387274593,
+  168.71663237357535,
+  175.60022851743804,
+  298.2274793987625,
+  328.1709266827393,
+  484.52517147045745,
+  520.8586227920791,
+  555.7894843628062,
+  602.2706629537839,
+  615.019909380632,
+  660.3787832916532,
+  717.3317256133913,
+  750.4464530638232,
+  834.3824053115127,
+  902.2563958277932,
+  941.8630431371619,
+  1109.2316572547347,
+  1155.5702797116408,
+  1370.3862373224176,
+  1441.95646160657
+ ],
+ "modes_positive": [
+  {
+   "omega2": 11.607573007575292,
+   "freq_hz": 0.5422391161522698,
+   "flap_frac": 0.942414371991429,
+   "edge_frac": 0.04672604173294721,
+   "torsion_frac": 2.5169725046339962e-05,
+   "flap_over_flap_plus_edge": 0.9527609618567587
+  },
+  {
+   "omega2": 18.814964355557734,
+   "freq_hz": 0.6903539778065859,
+   "flap_frac": 0.04708785380619584,
+   "edge_frac": 0.9516106200911054,
+   "torsion_frac": 0.0005588917900513859,
+   "flap_over_flap_plus_edge": 0.047149219746417684
+  },
+  {
+   "omega2": 89.37225387274593,
+   "freq_hz": 1.5046014877011558,
+   "flap_frac": 0.9734271051387591,
+   "edge_frac": 0.010252614658618686,
+   "torsion_frac": 0.005363844416126746,
+   "flap_over_flap_plus_edge": 0.9895772836907418
+  },
+  {
+   "omega2": 168.71663237357535,
+   "freq_hz": 2.0672789417637754,
+   "flap_frac": 0.16396695296885333,
+   "edge_frac": 0.8308481549145118,
+   "torsion_frac": 0.043794800028736244,
+   "flap_over_flap_plus_edge": 0.16482153484552556
+  },
+  {
+   "omega2": 175.60022851743804,
+   "freq_hz": 2.1090295754950796,
+   "flap_frac": 0.8080098740141257,
+   "edge_frac": 0.16782295097366454,
+   "torsion_frac": 0.34207973836416977,
+   "flap_over_flap_plus_edge": 0.8280207975420745
+  },
+  {
+   "omega2": 298.2274793987625,
+   "freq_hz": 2.7484887305278116,
+   "flap_frac": 0.9267865108574656,
+   "edge_frac": 0.04822467854222907,
+   "torsion_frac": 0.24178321644486706,
+   "flap_over_flap_plus_edge": 0.9505393588642602
+  },
+  {
+   "omega2": 328.1709266827393,
+   "freq_hz": 2.8831695548691716,
+   "flap_frac": 0.9505804482137529,
+   "edge_frac": 0.03000526326475528,
+   "torsion_frac": 0.05801738221121074,
+   "flap_over_flap_plus_edge": 0.9694006725638353
+  },
+  {
+   "omega2": 484.52517147045745,
+   "freq_hz": 3.5033078610754944,
+   "flap_frac": 0.9179042483455296,
+   "edge_frac": 0.06021717505066736,
+   "torsion_frac": 0.7755141278100677,
+   "flap_over_flap_plus_edge": 0.9384358898493568
+  },
+  {
+   "omega2": 520.8586227920791,
+   "freq_hz": 3.632286200577103,
+   "flap_frac": 0.9142915292762728,
+   "edge_frac": 0.0618040979618404,
+   "torsion_frac": 0.7072774593387454,
+   "flap_over_flap_plus_edge": 0.9366823329219119
+  },
+  {
+   "omega2": 555.7894843628062,
+   "freq_hz": 3.7521076880736017,
+   "flap_frac": 0.9152264521421557,
+   "edge_frac": 0.061352325386929335,
+   "torsion_frac": 0.7609893548779486,
+   "flap_over_flap_plus_edge": 0.9371762659617062
+  },
+  {
+   "omega2": 602.2706629537839,
+   "freq_hz": 3.9058538261029705,
+   "flap_frac": 0.8570909518838756,
+   "edge_frac": 0.12507890893291843,
+   "torsion_frac": 0.798162473889898,
+   "flap_over_flap_plus_edge": 0.8726504305183015
+  },
+  {
+   "omega2": 615.019909380632,
+   "freq_hz": 3.9469781219956412,
+   "flap_frac": 0.8580940709271699,
+   "edge_frac": 0.11966840835920473,
+   "torsion_frac": 0.2906697120601086,
+   "flap_over_flap_plus_edge": 0.877609940149733
+  },
+  {
+   "omega2": 660.3787832916532,
+   "freq_hz": 4.089937651584593,
+   "flap_frac": 0.523162485590025,
+   "edge_frac": 0.46731316669387984,
+   "torsion_frac": 0.38496615355578434,
+   "flap_over_flap_plus_edge": 0.5281931811081696
+  },
+  {
+   "omega2": 717.3317256133913,
+   "freq_hz": 4.262654674711214,
+   "flap_frac": 0.5961753584381991,
+   "edge_frac": 0.3840374676567491,
+   "torsion_frac": 0.22302961651522488,
+   "flap_over_flap_plus_edge": 0.60821011781012
+  },
+  {
+   "omega2": 750.4464530638232,
+   "freq_hz": 4.35993471524003,
+   "flap_frac": 0.868465852288605,
+   "edge_frac": 0.1075661586578857,
+   "torsion_frac": 0.5626725417010744,
+   "flap_over_flap_plus_edge": 0.8897923864673504
+  },
+  {
+   "omega2": 834.3824053115127,
+   "freq_hz": 4.597298470746251,
+   "flap_frac": 0.9130816283956469,
+   "edge_frac": 0.06609704882735241,
+   "torsion_frac": 0.15114646082970645,
+   "flap_over_flap_plus_edge": 0.9324974589777557
+  },
+  {
+   "omega2": 902.2563958277932,
+   "freq_hz": 4.780629821847265,
+   "flap_frac": 0.9272147226916149,
+   "edge_frac": 0.04973080196526707,
+   "torsion_frac": 0.3399142259404105,
+   "flap_over_flap_plus_edge": 0.9490956243617235
+  },
+  {
+   "omega2": 941.8630431371619,
+   "freq_hz": 4.884431347650192,
+   "flap_frac": 0.9201630505460343,
+   "edge_frac": 0.05395809552907606,
+   "torsion_frac": 0.5491779292336613,
+   "flap_over_flap_plus_edge": 0.9446084342317361
+  },
+  {
+   "omega2": 1109.2316572547347,
+   "freq_hz": 5.300676005157306,
+   "flap_frac": 0.9316350696106167,
+   "edge_frac": 0.045084493771665346,
+   "torsion_frac": 0.3674120818761309,
+   "flap_over_flap_plus_edge": 0.953840902279522
+  },
+  {
+   "omega2": 1155.5702797116408,
+   "freq_hz": 5.410262205343905,
+   "flap_frac": 0.9358453745378823,
+   "edge_frac": 0.04131112088337348,
+   "torsion_frac": 0.4270793213957613,
+   "flap_over_flap_plus_edge": 0.9577231271787596
+  },
+  {
+   "omega2": 1370.3862373224176,
+   "freq_hz": 5.891713579525844,
+   "flap_frac": 0.9214172721819296,
+   "edge_frac": 0.055237048916466,
+   "torsion_frac": 0.5048608708059893,
+   "flap_over_flap_plus_edge": 0.943442579709939
+  },
+  {
+   "omega2": 1441.95646160657,
+   "freq_hz": 6.043606858712248,
+   "flap_frac": 0.9229249671300582,
+   "edge_frac": 0.0533673204830569,
+   "torsion_frac": 0.4546892399076055,
+   "flap_over_flap_plus_edge": 0.9453367386384545
+  }
+ ],
+ "first_modes": {
+  "flap": {
+   "freq_hz": 0.5422391161522698,
+   "omega2": 11.607573007575292,
+   "flap_over_flap_plus_edge": 0.9527609618567587,
+   "torsion_frac": 2.5169725046339962e-05
+  },
+  "edge": {
+   "freq_hz": 0.6903539778065859,
+   "omega2": 18.814964355557734,
+   "flap_over_flap_plus_edge": 0.047149219746417684,
+   "torsion_frac": 0.0005588917900513859
+  },
+  "torsion": {
+   "freq_hz": 3.5033078610754944,
+   "omega2": 484.52517147045745,
+   "flap_over_flap_plus_edge": 0.9384358898493568,
+   "torsion_frac": 0.7755141278100677
+  }
+ },
+ "m_diag_prod_translational_total_kg": 18.730848735108665,
+ "newmark": {
+  "true_mass": {
+   "label": "(a) true row-sum lumped mass",
+   "steps_requested": 150,
+   "steps_done": 150,
+   "diverged_before_end": false,
+   "growth_rate_per_s_last_third": 22.227887988185127,
+   "max_abs_v_start": 0.0005148768470061715,
+   "max_abs_v_end": 671347610.0358782,
+   "max_abs_u_last": 30310066.189364843,
+   "node_dof_of_max_u_last": 21467,
+   "stable": false,
+   "max_abs_v_history": [
+    [
+     1,
+     0.0005148768470061715
+    ],
+    [
+     7,
+     0.00021971557158902448
+    ],
+    [
+     13,
+     0.00012993140284611396
+    ],
+    [
+     19,
+     0.0002256768740714809
+    ],
+    [
+     25,
+     0.0007121435957875411
+    ],
+    [
+     35,
+     0.006113961111050265
+    ],
+    [
+     65,
+     4.367924443233221
+    ],
+    [
+     95,
+     3296.8538583967666
+    ],
+    [
+     125,
+     2586344.3444020217
+    ]
+   ],
+   "node_of_max_u_last": 3577,
+   "z_of_max_u_node": 110.80724758627441,
+   "class_of_max_u_node": "skin"
+  },
+  "production_m_diag": {
+   "label": "(b) production m_diag",
+   "steps_requested": 150,
+   "steps_done": 150,
+   "diverged_before_end": false,
+   "growth_rate_per_s_last_third": 19.089038571903203,
+   "max_abs_v_start": 0.00034066647358197165,
+   "max_abs_v_end": 69217490.68801713,
+   "max_abs_u_last": 32932.56144495088,
+   "node_dof_of_max_u_last": 19811,
+   "stable": false,
+   "max_abs_v_history": [
+    [
+     1,
+     0.00034066647358197165
+    ],
+    [
+     7,
+     8.98705802665306e-05
+    ],
+    [
+     13,
+     0.00030172451130735026
+    ],
+    [
+     19,
+     0.0009556360306351878
+    ],
+    [
+     25,
+     0.003005422771266054
+    ],
+    [
+     35,
+     0.020264891837291053
+    ],
+    [
+     65,
+     6.21671320054449
+    ],
+    [
+     95,
+     1907.9871211003538
+    ],
+    [
+     125,
+     585659.0851251384
+    ]
+   ],
+   "node_of_max_u_last": 3301,
+   "z_of_max_u_node": 111.40647751214564,
+   "class_of_max_u_node": "skin"
+  }
+ }
+}

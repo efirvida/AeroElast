@@ -1,0 +1,9 @@
+{
+ "ok": true,
+ "override": true,
+ "state": "FAILED|2:0",
+ "accepted_state": "FAILED|2:0",
+ "reason": "sbatch script l5_t24_tight.sbatch edited on disk (mtime 10:13:06; commit fb33c0ec) while the job ran; bash resumed parsing the shifted file after the simulation (syntax error after fluid exit 0 and solid exit 0); simulation complete: 6000 windows to t=60",
+ "message": "OVERRIDE: job state FAILED|2:0 accepted, reason: sbatch script l5_t24_tight.sbatch edited on disk (mtime 10:13:06; commit fb33c0ec) while the job ran; bash resumed parsing the shifted file after the simulation (syntax error after fluid exit 0 and solid exit 0); simulation complete: 6000 windows to t=60",
+ "job": "11789095"
+}

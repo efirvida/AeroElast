@@ -1,0 +1,15 @@
+run /scratch/leahk/eduardo.donestevez/l5_twoway/t27/n20_twscale0_kgu_false-11781411
+windows in bem_report.csv 317, last t 3.17 s, non-finite cells 0; nan/inf lines solid.log 0, fluid.log 0
+iterations: windows 317, mean 8.584, max 30 (window 32), windows at 30: [32], Convergence != 1: [32], windows >= 9 its: 112
+Max Disp / Tip Disp Mag: max over all windows 1.64570, after 1 s 1.00222
+tip Y 16.9413 m, tip X 1.4038 m, thrust 2.4554e+06, torque 1.9065e+07, power 1.5093e+07 at window 317
+K_G: [2026-12-11T10:52:19Z INFO  aeroelast_solvers::petsc::fsi::rotor_fsi] RotorFsi: K_G rebuilt at step 1, ω=0.7917 rad/s, K_G(u)=false, def_ratio=0.0000e0, ||K_G||_F = 1.994e8
+
+vs /scratch/leahk/eduardo.donestevez/l5_twoway/t24/n20_sv_tight60_kgu_false-11780239: common windows 317
+  Tip Disp Y [m]   last window +2.285e-01  max|.| 2.335e-01  mean last 20 +2.279e-01  run 1.69413e+01 ref 1.37903e+01
+  Tip Disp X [m]   last window +1.136e-01  max|.| 1.571e+00  mean last 20 +1.030e-01  run 1.40384e+00 ref 1.26064e+00
+  Thrust [N]       last window +1.148e-01  max|.| 1.680e-01  mean last 20 +1.159e-01  run 2.45537e+06 ref 2.20248e+06
+  Torque [N.m]     last window +1.438e-03  max|.| 2.659e-01  mean last 20 +8.472e-03  run 1.90646e+07 ref 1.90372e+07
+  Power [W]        last window +1.438e-03  max|.| 2.659e-01  mean last 20 +8.472e-03  run 1.50931e+07 ref 1.50714e+07
+
+# written 2026-12-11T08:18:58-03:00 by: scripts/aeroenv.sh python -I logs/l5_twoway/t26/health_early.py <run> [<11780239>]

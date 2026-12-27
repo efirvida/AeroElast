@@ -1,0 +1,247 @@
+{
+ "run": "/scratch/leahk/eduardo.donestevez/l5_twoway/t66/n20_sv_tight0.6_t66_kgu_false-11791358",
+ "csv_rows": 391,
+ "warning_lines": 391,
+ "rows_equal_warning_lines": true,
+ "sum_evaluations_csv": 8787,
+ "printed_NaNs_at_lines_fluid_log": 8787,
+ "converged_rows": 41,
+ "converged_row_times_s": [
+  0.06,
+  0.07,
+  0.08,
+  0.09,
+  0.1,
+  0.11,
+  0.12,
+  0.13,
+  0.14,
+  0.15,
+  0.16,
+  0.17,
+  0.18,
+  0.19,
+  0.2,
+  0.21,
+  0.22,
+  0.23,
+  0.24,
+  0.25,
+  0.26,
+  0.27,
+  0.28,
+  0.29,
+  0.3,
+  0.31,
+  0.32,
+  0.33,
+  0.34,
+  0.35,
+  0.36,
+  0.37,
+  0.38,
+  0.39,
+  0.4,
+  0.41,
+  0.42,
+  0.43,
+  0.47,
+  0.48,
+  0.49
+ ],
+ "converged_rows_with_real_azimuth_strip": [
+  [
+   0.13,
+   "52"
+  ],
+  [
+   0.14,
+   "52"
+  ],
+  [
+   0.15,
+   "52"
+  ],
+  [
+   0.16,
+   "52"
+  ],
+  [
+   0.17,
+   "52"
+  ],
+  [
+   0.18,
+   "52"
+  ],
+  [
+   0.19,
+   "52"
+  ],
+  [
+   0.2,
+   "52"
+  ],
+  [
+   0.21,
+   "52"
+  ],
+  [
+   0.22,
+   "52"
+  ],
+  [
+   0.23,
+   "52"
+  ],
+  [
+   0.24,
+   "52"
+  ],
+  [
+   0.25,
+   "52"
+  ],
+  [
+   0.26,
+   "52"
+  ],
+  [
+   0.27,
+   "52"
+  ],
+  [
+   0.28,
+   "51;52"
+  ],
+  [
+   0.29,
+   "50;51;52"
+  ],
+  [
+   0.3,
+   "49;50;51;52"
+  ],
+  [
+   0.31,
+   "48;49;50"
+  ],
+  [
+   0.32,
+   "47;48"
+  ],
+  [
+   0.33,
+   "47"
+  ],
+  [
+   0.34,
+   "47"
+  ],
+  [
+   0.36,
+   "46"
+  ],
+  [
+   0.37,
+   "46"
+  ],
+  [
+   0.41,
+   "45"
+  ],
+  [
+   0.42,
+   "45"
+  ],
+  [
+   0.43,
+   "45"
+  ],
+  [
+   0.48,
+   "45"
+  ]
+ ],
+ "windows_with_any_failure": 47,
+ "first_time_s": 0.02,
+ "last_time_s": 0.5,
+ "strips_seen": [
+  42,
+  43,
+  44,
+  45,
+  46,
+  47,
+  48,
+  49,
+  50,
+  51,
+  52
+ ],
+ "health_default_read_window_54_60": {
+  "recorded": true,
+  "rows": 391,
+  "converged_rows": 41,
+  "windows_with_failure": 47,
+  "read_window_converged": 0,
+  "first_time": 0.02,
+  "last_time": 0.5,
+  "strips": [
+   42,
+   43,
+   44,
+   45,
+   46,
+   47,
+   48,
+   49,
+   50,
+   51,
+   52
+  ],
+  "read_window": [
+   54.0,
+   60.0
+  ],
+  "fluid_log_nan_lines": 8787
+ },
+ "health_read_window_0.10_0.60_would_fail": {
+  "recorded": true,
+  "rows": 391,
+  "converged_rows": 41,
+  "windows_with_failure": 47,
+  "read_window_converged": 37,
+  "first_time": 0.02,
+  "last_time": 0.5,
+  "strips": [
+   42,
+   43,
+   44,
+   45,
+   46,
+   47,
+   48,
+   49,
+   50,
+   51,
+   52
+  ],
+  "read_window": [
+   0.1,
+   0.6
+  ],
+  "fluid_log_nan_lines": 8787
+ },
+ "verdict_fields_default": {
+  "healthy": true,
+  "root_search_read_window": 0,
+  "root_search_ok": true
+ },
+ "verdict_fields_window_0.10_0.60": {
+  "healthy": false,
+  "root_search_read_window": 37,
+  "root_search_ok": false
+ },
+ "last_warning_matches_last_row": true
+}

@@ -1,0 +1,126 @@
+{
+ "config": {
+  "run_case_solid": "/scratch/leahk/eduardo.donestevez/l5_twoway/t51/n20_sv_tight60_kgu_false-11786724/case/solid.yaml",
+  "of_run": "/scratch/leahk/eduardo.donestevez/l5_twoway/t52/of_dt00125/flex/run.out",
+  "sonata": "logs/l5_twoway/t3/IEA-15-240-RWT_BeamDyn_blade_sonata.dat",
+  "order": 10,
+  "omega_rad_s": 0.7916813487046278,
+  "shell_mesh": {
+   "describe": "GmshBladeMesh yaml=IEA-15-240-RWT.yaml sizing=chord-scaled chord_divisions=20 span_aspect=1 min_band_elements=2 min_band_fraction=1 skin_reference=mid eta_bounds=(0.0, 1.0) tip_cap=True web_min_thickness=0.001",
+   "nodes": 38485,
+   "elements": 39667,
+   "solid_yaml": "/scratch/leahk/eduardo.donestevez/l5_twoway/t51/n20_sv_tight60_kgu_false-11786724/case/solid.yaml",
+   "renumber": "rcm"
+  }
+ },
+ "base_gate": {
+  "edge": -1.49776757,
+  "flap": 14.5454473,
+  "cross_edge": -1.49776757,
+  "cross_flap": 14.5454473,
+  "max_abs_diff_m": 0.0,
+  "limit_m": 1e-06,
+  "pass": true
+ },
+ "openfast_profile_read": {
+  "flap": 15.003484028026717,
+  "edge": -1.5609515587205791
+ },
+ "base": {
+  "edge": -1.49776757,
+  "flap": 14.5454473
+ },
+ "t3_base": {
+  "edge": 0.06318398872057918,
+  "flap": -0.4580367280267179
+ },
+ "H1a": {
+  "noload_flap_on_minus_off_m": 1.1450747755827995,
+  "rotation_applied": true,
+  "E_rot": {
+   "edge": 0.03586149000000005,
+   "flap": -0.3008461000000011
+  },
+  "total_omega0": {
+   "edge": -1.53362906,
+   "flap": 14.8462934
+  },
+  "bound": {
+   "edge": "excluded as the cause: the whole rotation effect +0.0359 m is smaller than the term +0.0632 m",
+   "flap": "excluded as the cause: the whole rotation effect -0.3008 m is smaller than the term -0.4580 m"
+  }
+ },
+ "H2a": {
+  "openfast": {
+   "Fxr": 812332.5068010077,
+   "Fyr": -88304.32600125944,
+   "Fzr": 1191506.942065491,
+   "Mxr": 6084552.042191436,
+   "Myr": 54105542.884130985,
+   "Mzr": 45742.65697732998
+  },
+  "beamdyn_static": {
+   "Fxr": 815709.375,
+   "Fyr": -88092.0625,
+   "Fzr": 1310129.38,
+   "Mxr": 5975100.5,
+   "Myr": 53749432.0,
+   "Mzr": 41191.75
+  },
+  "d": {
+   "Fxr": 0.004157002422924763,
+   "Fyr": 0.002403772395662843,
+   "Fzr": 0.09955664859902151,
+   "Mxr": -0.01798843060795238,
+   "Myr": -0.006581781923778293,
+   "Mzr": -0.008358475853577121
+  },
+  "reading": "force magnitude differs (max |d| 9.96 %)"
+ },
+ "H2c": {
+  "consistent": {
+   "edge": -1.50843966,
+   "flap": 14.7155008
+  },
+  "dL": {
+   "edge": -0.010672090000000134,
+   "flap": 0.17005349999999986
+  },
+  "t3_after": {
+   "edge": 0.05251189872057904,
+   "flap": -0.28798322802671805
+  },
+  "root_consistent": {
+   "Fxr": 815773.125,
+   "Fyr": -88129.7422,
+   "Fzr": 1310346.0,
+   "Mxr": 5974701.0,
+   "Myr": 53736328.0,
+   "Mzr": 40877.6562
+  },
+  "reading": {
+   "edge": "partial: the term goes from +0.06318 to +0.05251 m",
+   "flap": "partial: the term goes from -0.45804 to -0.28798 m"
+  }
+ },
+ "H1b": {
+  "rows": 1202,
+  "dt": 0.005,
+  "t_final": 6.005,
+  "edge": {
+   "first_row": -1.49776757,
+   "mean_last2s": -0.7817027169749101,
+   "p2p_last2s": 1.7040689472000001,
+   "D": 0.7160648530250898,
+   "reading": "closes: the static case lacks a dynamic / inertial effect of +0.71606 m"
+  },
+  "flap": {
+   "first_row": 14.5454473,
+   "mean_last2s": 15.506684974314215,
+   "p2p_last2s": 0.4329766999999993,
+   "D": 0.9612376743142157,
+   "reading": "closes: the static case lacks a dynamic / inertial effect of +0.96124 m"
+  }
+ },
+ "elapsed_s": 351.6414461135864
+}

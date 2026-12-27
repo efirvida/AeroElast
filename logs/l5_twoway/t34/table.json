@@ -1,0 +1,178 @@
+[
+ {
+  "q": "power MW (last-revolution mean)",
+  "ref": 15.39779603274559,
+  "head": 15.39780846347607,
+  "diff": 1.243073047874077e-05,
+  "d": 8.073058282045732e-05,
+  "kind": "rel",
+  "class": "IDENTICAL",
+  "verdict_ref": "PASS",
+  "verdict_head": "PASS"
+ },
+ {
+  "q": "torque MN m",
+  "ref": 19.44948687657431,
+  "head": 19.44950226700252,
+  "diff": 1.539042821008252e-05,
+  "d": 7.913025319253706e-05,
+  "kind": "rel",
+  "class": "IDENTICAL",
+  "verdict_ref": "PASS",
+  "verdict_head": "PASS"
+ },
+ {
+  "q": "thrust MN",
+  "ref": 2.236146298488665,
+  "head": 2.2361471095717884,
+  "diff": 8.110831233310023e-07,
+  "d": 3.627146953127287e-05,
+  "kind": "rel",
+  "class": "IDENTICAL",
+  "verdict_ref": "PASS",
+  "verdict_head": "PASS"
+ },
+ {
+  "q": "flex-rigid power % of rigid",
+  "ref": -2.7347153650927436,
+  "head": -2.734636842261573,
+  "diff": 7.85228311706021e-05,
+  "d": 7.85228311706021e-05,
+  "kind": "pp",
+  "class": "IDENTICAL",
+  "verdict_ref": "PASS",
+  "verdict_head": "PASS"
+ },
+ {
+  "q": "flex-rigid torque %",
+  "ref": -2.734715558932821,
+  "head": -2.7346385926669714,
+  "diff": 7.696626584952071e-05,
+  "d": 7.696626584952071e-05,
+  "kind": "pp",
+  "class": "IDENTICAL",
+  "verdict_ref": "PASS",
+  "verdict_head": "PASS"
+ },
+ {
+  "q": "flex-rigid thrust %",
+  "ref": -10.157472486525377,
+  "head": -10.157439899320375,
+  "diff": 3.2587205001988195e-05,
+  "d": 3.2587205001988195e-05,
+  "kind": "pp",
+  "class": "IDENTICAL",
+  "verdict_ref": "RED",
+  "verdict_head": "RED"
+ },
+ {
+  "q": "tip flap m, axis read z 117",
+  "ref": 14.190964209992444,
+  "head": 14.19093559746517,
+  "diff": -2.861252727370811e-05,
+  "d": -0.00020162496959551802,
+  "kind": "rel",
+  "class": "IDENTICAL",
+  "verdict_ref": "RED",
+  "verdict_head": "RED"
+ },
+ {
+  "q": "tip edge m, axis read z 117",
+  "ref": -1.4345064492134454,
+  "head": -1.4345066589282518,
+  "diff": -2.0971480640952223e-07,
+  "d": -1.4619300354105135e-05,
+  "kind": "rel",
+  "class": "IDENTICAL",
+  "verdict_ref": "RED",
+  "verdict_head": "RED"
+ },
+ {
+  "q": "tip flap m, tip node (csv)",
+  "ref": 14.095370843828714,
+  "head": 14.095392594458437,
+  "diff": 2.1750629722205872e-05,
+  "d": 0.00015431044676436314,
+  "kind": "rel",
+  "class": "IDENTICAL",
+  "verdict_ref": "RED",
+  "verdict_head": "RED"
+ },
+ {
+  "q": "tip edge m, tip node (csv)",
+  "ref": 1.4393554168765743,
+  "head": 1.439358074307305,
+  "diff": 2.6574307305793354e-06,
+  "d": 0.00018462644454737977,
+  "kind": "rel",
+  "class": "IDENTICAL",
+  "verdict_ref": "RED",
+  "verdict_head": "RED"
+ },
+ {
+  "q": "twist 0.6 R deg, production read",
+  "ref": -0.3788411693929013,
+  "head": -0.3788393686506295,
+  "diff": 1.80074227179583e-06,
+  "d": 0.00047532908703706796,
+  "kind": "rel",
+  "class": "IDENTICAL",
+  "verdict_ref": "RED",
+  "verdict_head": "RED"
+ },
+ {
+  "q": "twist 0.6 R deg, rigid-slab read",
+  "ref": -0.4227874235738648,
+  "head": -0.42279861898879323,
+  "diff": -1.1195414928444336e-05,
+  "d": -0.002648000934798004,
+  "kind": "rel",
+  "class": "IDENTICAL",
+  "verdict_ref": "RED",
+  "verdict_head": "RED"
+ },
+ {
+  "q": "twist 0.8 R deg, production read",
+  "ref": -2.1444257981032546,
+  "head": -2.1444229285790457,
+  "diff": 2.869524208914953e-06,
+  "d": 0.00013381317327244656,
+  "kind": "rel",
+  "class": "IDENTICAL",
+  "verdict_ref": "RED",
+  "verdict_head": "RED"
+ },
+ {
+  "q": "twist 0.8 R deg, rigid-slab read",
+  "ref": -2.3617259685669483,
+  "head": -2.3617326840956303,
+  "diff": -6.715528682033067e-06,
+  "d": -0.000284348344025193,
+  "kind": "rel",
+  "class": "IDENTICAL",
+  "verdict_ref": "PASS",
+  "verdict_head": "PASS"
+ },
+ {
+  "q": "twist 0.95 R deg, production read",
+  "ref": -4.270231458632218,
+  "head": -4.2702347253172,
+  "diff": -3.2666849820728316e-06,
+  "d": -7.649901448478325e-05,
+  "kind": "rel",
+  "class": "IDENTICAL",
+  "verdict_ref": "RED",
+  "verdict_head": "RED"
+ },
+ {
+  "q": "twist 0.95 R deg, rigid-slab read",
+  "ref": -5.017249073463233,
+  "head": -5.017234983637644,
+  "diff": 1.4089825588925464e-05,
+  "d": 0.00028082770822457386,
+  "kind": "rel",
+  "class": "IDENTICAL",
+  "verdict_ref": "RED",
+  "verdict_head": "RED"
+ }
+]

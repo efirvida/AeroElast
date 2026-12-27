@@ -1,0 +1,80 @@
+{
+ "q0": -3.67061,
+ "stored": -3.67158,
+ "rows": [
+  {
+   "name": "production ring (skin_arc re-read on this field)",
+   "value_deg": -4.24097776386896,
+   "gap_q0_deg": -0.5703677638689602,
+   "err_q0_pct": 15.538773224857998,
+   "colour_q0": "RED",
+   "gap_stored_deg": -0.56939776386896,
+   "err_stored_pct": 15.508248870212823,
+   "colour_stored": "RED"
+  },
+  {
+   "name": "box_skin as fed (run csv, per-window mean)",
+   "value_deg": -3.2195959007391224,
+   "gap_q0_deg": 0.45101409926087754,
+   "err_q0_pct": -12.287170232219646,
+   "colour_q0": "RED",
+   "gap_stored_deg": 0.4519840992608777,
+   "err_stored_pct": -12.310343210848673,
+   "colour_stored": "RED"
+  },
+  {
+   "name": "box_skin re-read on the mean field (skin_between_arc)",
+   "value_deg": -3.2183233862151646,
+   "gap_q0_deg": 0.45228661378483537,
+   "err_q0_pct": -12.321837890291679,
+   "colour_q0": "RED",
+   "gap_stored_deg": 0.4532566137848355,
+   "err_stored_pct": -12.345001710022267,
+   "colour_stored": "RED"
+  },
+  {
+   "name": "T53 box (webs, not coupled)",
+   "value_deg": -3.2390208623290904,
+   "gap_q0_deg": 0.43158913767090956,
+   "err_q0_pct": -11.757967685777285,
+   "colour_q0": "RED",
+   "gap_stored_deg": 0.4325591376709097,
+   "err_stored_pct": -11.781280475188058,
+   "colour_stored": "RED"
+  }
+ ],
+ "station_strips": {
+  "skin_arc": [
+   46,
+   47
+  ],
+  "box": [
+   46,
+   47
+  ],
+  "skin_web": [
+   46,
+   47
+  ],
+  "skin_noTE_arc": [
+   46,
+   47
+  ],
+  "skin_noTE_equal": [
+   46,
+   47
+  ],
+  "full_noTE_arc": [
+   46,
+   47
+  ],
+  "skin_between_arc": [
+   46,
+   47
+  ],
+  "equal": [
+   46,
+   47
+  ]
+ }
+}

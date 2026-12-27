@@ -1,0 +1,38 @@
+{
+ "predicted_twist_deg": -5.021080982856338,
+ "predicted_twist_deg_diag_K66": -4.827651621637325,
+ "target_interaction_FxFy_deg": -0.9194272475071469,
+ "criterion": {
+  "consistent": false,
+  "ratio": 5.461096564703786
+ },
+ "D_nl_total_deg": -0.446711673945309,
+ "B1_beamdyn_linear_response_deg": -5.000352833329861,
+ "B1_criterion": {
+  "consistent": false,
+  "ratio": 5.4385519320722455
+ },
+ "B1_ratio_to_D_nl": 11.193691871016684,
+ "B1_closure_rel_max": 0.007166433510746122,
+ "B2_dT_root_Nm": 118238.16187647075,
+ "B2_dT_at_station_Nm": 3.6421132858846192,
+ "B2_closure_rel": 0.016015910764234375,
+ "B2_pred_C55_deg": -0.5053432309240496,
+ "B2_beamdyn_linear_response_deg": -0.4974792523941804,
+ "B2_ratio_to_D_nl": 1.1136473063273626,
+ "B2_criterion": {
+  "consistent": true,
+  "ratio": 1.1136473063273626
+ },
+ "B2_ratio_C55_to_D_nl": 1.1312514545700432,
+ "B2_ratio_to_FxFy_interaction": 0.5410751679842003,
+ "B1_sum_Mz_Nm": -392999.12802008423,
+ "B1_M_t_root_Nm": -395634.1655252738,
+ "ratio_to_D_nl": 11.240093500379555,
+ "M_t_root_Nm": -395634.1655252738,
+ "M_t_at_station_Nm": -2005.5029861327157,
+ "sum_Fy_N": -96716.65302784397,
+ "tip_flap_m": 14.8700466,
+ "C55_at_station": 1.613077326021365e-07,
+ "K66_at_station": 6694260.091793215
+}

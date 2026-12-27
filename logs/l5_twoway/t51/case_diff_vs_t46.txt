@@ -1,0 +1,2 @@
+47a48
+>   deformed_presweep: true         # T51 (S7): BEM presweep = reference sweep + edge displacement toward the trailing edge

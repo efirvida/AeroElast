@@ -1,0 +1,236 @@
+{
+ "rows": [
+  {
+   "q": "thrust MN, rigid twin (11780192)",
+   "ours": 2.5444669189532867,
+   "zhou": 2.53,
+   "rel_pct": 0.5718149783907833,
+   "verdict": "PASS",
+   "definition": "BEM-only, same mesh and configuration (L78)"
+  },
+  {
+   "q": "power MW, rigid twin",
+   "ours": 16.39565856445036,
+   "zhou": 16.11,
+   "rel_pct": 1.7731754466192573,
+   "verdict": "PASS",
+   "definition": "BEM-only"
+  },
+  {
+   "q": "thrust MN, flexible (last-revolution mean)",
+   "ours": 2.236146298488665,
+   "zhou": 2.2,
+   "rel_pct": 1.6430135676665847,
+   "verdict": "PASS",
+   "definition": "per-window csv, last whole revolution"
+  },
+  {
+   "q": "power MW, flexible",
+   "ours": 15.39779603274559,
+   "zhou": 14.76,
+   "rel_pct": 4.321111332964711,
+   "verdict": "PASS",
+   "definition": "per-window csv, last whole revolution"
+  },
+  {
+   "q": "flex-minus-rigid thrust % of rigid",
+   "ours": -12.11729726835885,
+   "zhou": -13.043478260869552,
+   "rel_pct": -7.1007209425820506,
+   "pp": 0.9261809925107016,
+   "verdict": "RED",
+   "definition": "(flexible mean - rigid twin 11780192) / rigid twin; Zhou (flexible - rigid) / rigid from Table 6"
+  },
+  {
+   "q": "flex-minus-rigid power % of rigid",
+   "ours": -6.086138765223925,
+   "zhou": -8.379888268156423,
+   "rel_pct": -27.372077401661144,
+   "pp": 2.2937495029324975,
+   "verdict": "RED",
+   "definition": "(flexible mean - rigid twin 11780192) / rigid twin; Zhou (flexible - rigid) / rigid from Table 6"
+  },
+  {
+   "q": "tip flap m, BeamDyn-like axis read z 117",
+   "ours": 14.261736899487254,
+   "zhou": 13.86,
+   "rel_pct": 2.8985346283351587,
+   "verdict": "PASS",
+   "definition": "BD frame flap = mesh Y (downwind +), reference axis, rigid-slab fit extrapolated to z 117; mean of 4 snapshots 54-60 s"
+  },
+  {
+   "q": "tip flap m, tip node (csv Tip Disp Y)",
+   "ours": 14.095370843828714,
+   "zhou": 13.86,
+   "rel_pct": 1.6982023364265242,
+   "verdict": "PASS",
+   "definition": "mesh Y of the preCICE watchpoint node, last-revolution mean (a skin node, not the reference axis)"
+  },
+  {
+   "q": "tip edge m, axis read z 117 (BD frame)",
+   "ours": -2.0095854034028564,
+   "zhou": -1.22,
+   "rel_pct": 64.72011503302102,
+   "verdict": "RED",
+   "definition": "BD frame edge = -mesh X: negative = toward the leading edge; Zhou: positive toward the trailing edge, so the signs are the same convention"
+  },
+  {
+   "q": "tip edge m, tip node (csv Tip Disp X, sign flipped)",
+   "ours": -1.4393554168765743,
+   "zhou": -1.22,
+   "rel_pct": 17.979952202997907,
+   "verdict": "RED",
+   "definition": "csv column is mesh X (+ = toward LE); -X puts it in the BD / Zhou sign"
+  },
+  {
+   "q": "tip torsion deg, production tip strip (r 120.97)",
+   "ours": -4.011793573177935,
+   "zhou": -3.6,
+   "rel_pct": 11.438710366053751,
+   "verdict": "RED",
+   "definition": "elastic section rotation of the outermost BEM strip, skin wall-length weights, mesh sense (nose-down negative); the tip ring is distorted by the cap (L26)"
+  },
+  {
+   "q": "tip torsion deg, rigid-slab, extrapolated to z 117",
+   "ours": -3.808202069677637,
+   "zhou": -3.6,
+   "rel_pct": 5.783390824378798,
+   "verdict": "RED",
+   "definition": "6-parameter rigid slab fit of the 0.5 m slab, last slab z 116.25, linear continuation of the last two slabs to z 117"
+  },
+  {
+   "q": "tip torsion deg, rigid-slab, last slab (no extrapolation)",
+   "ours": -3.4986148085185276,
+   "zhou": -3.6,
+   "rel_pct": -2.8162553189297945,
+   "verdict": "PASS",
+   "definition": "same fit at the last slab, z 116.25 (0.75 m inboard of the tip)"
+  }
+ ],
+ "zhou": {
+  "rigid_MN": 2.53,
+  "rigid_MW": 16.11,
+  "flex_MN": 2.2,
+  "flex_MW": 14.76,
+  "tip_flap_m": 13.86,
+  "tip_edge_m": -1.22,
+  "tip_twist_deg": -3.6
+ },
+ "zhou_deltas_pct": {
+  "thrust": -13.043478260869552,
+  "power": -8.379888268156423
+ },
+ "main_reads": {
+  "flap": 14.261736899487254,
+  "edge": -2.0095854034028564,
+  "tors_slab_117": -3.808202069677637,
+  "tors_slab_last": -3.4986148085185276,
+  "z_last": 116.25326143653334,
+  "profile_tail": [
+   [
+    114.73433869919582,
+    -5.134654610403471
+   ],
+   [
+    115.23672322280434,
+    -3.7529729745934706
+   ],
+   [
+    115.77251089465133,
+    -3.2993024241800812
+   ],
+   [
+    116.25326143653334,
+    -3.4986148085185276
+   ]
+  ]
+ },
+ "snapshot_groups": {
+  "54-60 s": {
+   "flap": 14.261736899487254,
+   "edge": -2.0095854034028564,
+   "tors_slab_117": -3.808202069677637,
+   "tors_slab_last": -3.4986148085185276,
+   "z_last": 116.25326143653334,
+   "profile_tail": [
+    [
+     114.73433869919582,
+     -5.134654610403471
+    ],
+    [
+     115.23672322280434,
+     -3.7529729745934706
+    ],
+    [
+     115.77251089465133,
+     -3.2993024241800812
+    ],
+    [
+     116.25326143653334,
+     -3.4986148085185276
+    ]
+   ]
+  },
+  "52-58 s": {
+   "flap": 14.2611137996719,
+   "edge": -2.0094221099651914,
+   "tors_slab_117": -3.806606718033356,
+   "tors_slab_last": -3.4969595873042274,
+   "z_last": 116.25326143653334,
+   "profile_tail": [
+    [
+     114.73433869919582,
+     -5.132836474160709
+    ],
+    [
+     115.23672322280434,
+     -3.7512079160527083
+    ],
+    [
+     115.77251089465133,
+     -3.2976086589161806
+    ],
+    [
+     116.25326143653334,
+     -3.4969595873042274
+    ]
+   ]
+  },
+  "50-56 s": {
+   "flap": 14.259844917294602,
+   "edge": -2.0092500162276536,
+   "tors_slab_117": -3.806159652673092,
+   "tors_slab_last": -3.4965886297167805,
+   "z_last": 116.25326143653334,
+   "profile_tail": [
+    [
+     114.73433869919582,
+     -5.132186133014337
+    ],
+    [
+     115.23672322280434,
+     -3.7508165714776793
+    ],
+    [
+     115.77251089465133,
+     -3.2972866995388346
+    ],
+    [
+     116.25326143653334,
+     -3.4965886297167805
+    ]
+   ]
+  }
+ },
+ "spread": {
+  "flap": 0.001891982192651298,
+  "edge": 0.0003353871752027615,
+  "tors_slab_117": 0.002042417004544994,
+  "tors_slab_last": 0.0020261788017470472
+ },
+ "context": {
+  "twist_prod_0.6": -0.3788411693929013,
+  "twist_prod_0.8": -2.1444257981032546,
+  "twist_prod_0.95": -4.270231458632218
+ }
+}

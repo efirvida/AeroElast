@@ -1,0 +1,63 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.9, pytest-9.0.3, pluggy-1.6.0
+rootdir: /scratch/leahk/eduardo.donestevez/fem-shell
+configfile: pyproject.toml
+plugins: anyio-4.13.0
+collected 11 items
+
+test_l5tw_t61_health.py .....FFFFFF                                      [100%]
+
+=================================== FAILURES ===================================
+_____________ test_run_without_the_record_is_not_recorded_not_zero _____________
+test_l5tw_t61_health.py:78: in test_run_without_the_record_is_not_recorded_not_zero
+    out = H.root_failure_check(tmp_path)
+          ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'l5tw_t61_health' has no attribute 'root_failure_check'
+____________________ test_header_only_is_recorded_with_zero ____________________
+test_l5tw_t61_health.py:85: in test_header_only_is_recorded_with_zero
+    out = H.root_failure_check(tmp_path)
+          ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'l5tw_t61_health' has no attribute 'root_failure_check'
+____________ test_only_converged_rows_inside_the_read_window_count _____________
+test_l5tw_t61_health.py:100: in test_only_converged_rows_inside_the_read_window_count
+    out = H.root_failure_check(tmp_path)
+          ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'l5tw_t61_health' has no attribute 'root_failure_check'
+_____________ test_read_window_ends_are_inclusive_and_configurable _____________
+test_l5tw_t61_health.py:110: in test_read_window_ends_are_inclusive_and_configurable
+    assert H.root_failure_check(tmp_path)["read_window_converged"] == 2
+           ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'l5tw_t61_health' has no attribute 'root_failure_check'
+_ test_verdict_fails_on_a_read_window_failure_and_ignores_a_run_without_the_record _
+test_l5tw_t61_health.py:117: in test_verdict_fails_on_a_read_window_failure_and_ignores_a_run_without_the_record
+    assert base["healthy"] is True and base["root_search_read_window"] is None and base["root_search_ok"] is None
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'root_search_read_window'
+________________________ test_main_exit_code_and_record ________________________
+test_l5tw_t61_health.py:148: in test_main_exit_code_and_record
+    code, doc = _main(tmp_path, old, ref)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^
+test_l5tw_t61_health.py:139: in _main
+    code = H.main(["--run", str(run), "--ref", str(ref), "--windows", "20", "--read-window", "15", "20", "--out", str(out)])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../l5tw_t61_health.py:55: in main
+    a = ap.parse_args(argv)
+        ^^^^^^^^^^^^^^^^^^^
+../../../venv/lib/python3.12/argparse.py:1908: in parse_args
+    self.error(msg)
+../../../venv/lib/python3.12/argparse.py:2650: in error
+    self.exit(2, _('%(prog)s: error: %(message)s\n') % args)
+../../../venv/lib/python3.12/argparse.py:2637: in exit
+    _sys.exit(status)
+E   SystemExit: 2
+----------------------------- Captured stderr call -----------------------------
+usage: __main__.py [-h] --run RUN --ref REF [--windows WINDOWS] --out OUT
+__main__.py: error: unrecognized arguments: --read-window 15 20
+=========================== short test summary info ============================
+FAILED test_l5tw_t61_health.py::test_run_without_the_record_is_not_recorded_not_zero
+FAILED test_l5tw_t61_health.py::test_header_only_is_recorded_with_zero - Attr...
+FAILED test_l5tw_t61_health.py::test_only_converged_rows_inside_the_read_window_count
+FAILED test_l5tw_t61_health.py::test_read_window_ends_are_inclusive_and_configurable
+FAILED test_l5tw_t61_health.py::test_verdict_fails_on_a_read_window_failure_and_ignores_a_run_without_the_record
+FAILED test_l5tw_t61_health.py::test_main_exit_code_and_record - SystemExit: 2
+========================= 6 failed, 5 passed in 1.14s ==========================

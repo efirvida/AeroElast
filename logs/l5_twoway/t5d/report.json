@@ -1,0 +1,569 @@
+{
+ "reported": {
+  "openfast": {
+   "tip_flap": 15.035239294710326,
+   "tip_edge": -1.5665163727959697,
+   "twist_0.6": -0.9085699954773085,
+   "twist_0.8": -2.4085059601240744,
+   "twist_0.95": -3.6715815414794046
+  },
+  "ours": {
+   "tip_flap": 13.853825453400502,
+   "tip_edge": -1.417146589420655,
+   "twist_0.6": -0.2580652956867562,
+   "twist_0.8": -1.9708324234201784,
+   "twist_0.95": -3.939373867177622
+  }
+ },
+ "common": {
+  "openfast": {
+   "tip_flap": 15.035239294710326,
+   "tip_edge": -1.5665163727959697,
+   "twist_0.6": -0.9085699954773085,
+   "twist_0.8": -2.4085059601240744,
+   "twist_0.95": -3.6715815414794046
+  },
+  "ours": {
+   "tip_flap": 13.844936779823426,
+   "tip_edge": -1.413251014875406,
+   "twist_0.6": -0.2949124045193341,
+   "twist_0.8": -2.099361310123671,
+   "twist_0.95": -4.517730142466852
+  }
+ },
+ "chains": {
+  "tip_flap": {
+   "openfast_reported": 15.035239294710326,
+   "ours_reported": 13.853825453400502,
+   "gap_reported": 1.1814138413098245,
+   "openfast_common": 15.035239294710326,
+   "ours_common": 13.844936779823426,
+   "gap_common": 1.1903025148869002,
+   "definition_shift_ours": -0.008888673577075679,
+   "chain_values": {
+    "openfast": 15.035239294710326,
+    "bd_ad_nl_cone": 14.7270355,
+    "bd_ours_nl_cone": 15.5081863,
+    "bd_ours_lin_cone": 15.710518840000015,
+    "shell_ours_cone": 14.530988462464157,
+    "shell_ours_straight": 13.825922719321929,
+    "ours": 13.844936779823426
+   },
+   "steps": {
+    "ref_closure": 0.30820379471032666,
+    "load": -0.7811508000000007,
+    "nonlinearity": -0.20233254000001466,
+    "structure": 1.1795303775358583,
+    "cone": 0.705065743142228,
+    "ours_closure": -0.019014060501497454,
+    "total": 1.1903025148869002
+   },
+   "shares": {
+    "ref_closure": 0.25892896205433247,
+    "load": -0.6562624124794224,
+    "nonlinearity": -0.16998413215924343,
+    "structure": 0.9909500843556015,
+    "cone": 0.5923416394774413,
+    "ours_closure": -0.015974141248709474
+   },
+   "shell_load_ad_minus_ours_cone": -0.7657512271581179,
+   "bd_load_ad_minus_ours_cone": -0.7811508000000007,
+   "structure_straight_bd_lin_minus_shell": 1.1191489786780657,
+   "cone_effect_shell": 0.705065743142228,
+   "cone_effect_bd_nl": 0.8739643000000008
+  },
+  "tip_edge": {
+   "openfast_reported": -1.5665163727959697,
+   "ours_reported": -1.417146589420655,
+   "gap_reported": -0.1493697833753147,
+   "openfast_common": -1.5665163727959697,
+   "ours_common": -1.413251014875406,
+   "gap_common": -0.15326535792056362,
+   "definition_shift_ours": 0.0038955745452489143,
+   "chain_values": {
+    "openfast": -1.5665163727959697,
+    "bd_ad_nl_cone": -1.51906836,
+    "bd_ours_nl_cone": -1.58135068,
+    "bd_ours_lin_cone": -1.5293576164999998,
+    "shell_ours_cone": -1.4600700939357543,
+    "shell_ours_straight": -1.4162719782850977,
+    "ours": -1.413251014875406
+   },
+   "steps": {
+    "ref_closure": -0.047448012795969774,
+    "load": 0.06228232,
+    "nonlinearity": -0.0519930635000001,
+    "structure": -0.06928752256424553,
+    "cone": -0.04379811565065661,
+    "ours_closure": -0.0030209634096916016,
+    "total": -0.15326535792056362
+   },
+   "shares": {
+    "ref_closure": 0.3095808044278457,
+    "load": -0.4063691942198739,
+    "nonlinearity": 0.3392355859498775,
+    "structure": 0.4520755603504138,
+    "cone": 0.2857665701166266,
+    "ours_closure": 0.019710673375110285
+   },
+   "shell_load_ad_minus_ours_cone": 0.058415455430864016,
+   "bd_load_ad_minus_ours_cone": 0.06228232,
+   "structure_straight_bd_lin_minus_shell": -0.05111034431490258,
+   "cone_effect_shell": -0.04379811565065661,
+   "cone_effect_bd_nl": -0.07351457999999989
+  },
+  "twist_0.6": {
+   "openfast_reported": -0.9085699954773085,
+   "ours_reported": -0.2580652956867562,
+   "gap_reported": -0.6505046997905524,
+   "openfast_common": -0.9085699954773085,
+   "ours_common": -0.2949124045193341,
+   "gap_common": -0.6136575909579745,
+   "definition_shift_ours": -0.03684710883257791,
+   "chain_values": {
+    "openfast": -0.9085699954773085,
+    "bd_ad_nl_cone": -0.9087847392672814,
+    "bd_ours_nl_cone": -0.8910132664138897,
+    "bd_ours_lin_cone": -0.6283445277268193,
+    "shell_ours_cone": -0.38895980026743804,
+    "shell_ours_straight": -0.271296310976573,
+    "ours": -0.2949124045193341
+   },
+   "steps": {
+    "ref_closure": 0.00021474378997288213,
+    "load": -0.017771472853391757,
+    "nonlinearity": -0.2626687386870704,
+    "structure": -0.23938472745938122,
+    "cone": -0.11766348929086506,
+    "ours_closure": 0.02361609354276112,
+    "total": -0.6136575909579745
+   },
+   "shares": {
+    "ref_closure": -0.0003499407375335288,
+    "load": 0.02895991692313118,
+    "nonlinearity": 0.4280379523652938,
+    "structure": 0.39009495032185654,
+    "cone": 0.19174127563089674,
+    "ours_closure": -0.038484154503644744
+   },
+   "shell_load_ad_minus_ours_cone": -0.04953967754631344,
+   "bd_load_ad_minus_ours_cone": -0.017771472853391757,
+   "structure_straight_bd_lin_minus_shell": -0.18998717205801013,
+   "cone_effect_shell": -0.11766348929086506,
+   "cone_effect_bd_nl": -0.15057486964629574
+  },
+  "twist_0.8": {
+   "openfast_reported": -2.4085059601240744,
+   "ours_reported": -1.9708324234201784,
+   "gap_reported": -0.43767353670389597,
+   "openfast_common": -2.4085059601240744,
+   "ours_common": -2.099361310123671,
+   "gap_common": -0.30914465000040314,
+   "definition_shift_ours": -0.12852888670349283,
+   "chain_values": {
+    "openfast": -2.4085059601240744,
+    "bd_ad_nl_cone": -2.4345937309889045,
+    "bd_ours_nl_cone": -2.424187235193232,
+    "bd_ours_lin_cone": -1.9691760568309031,
+    "shell_ours_cone": -2.2861885127182786,
+    "shell_ours_straight": -1.9982986847070496,
+    "ours": -2.099361310123671
+   },
+   "steps": {
+    "ref_closure": 0.026087770864830162,
+    "load": -0.010406495795672654,
+    "nonlinearity": -0.45501117836232874,
+    "structure": 0.3170124558873755,
+    "cone": -0.287889828011229,
+    "ours_closure": 0.10106262541662159,
+    "total": -0.30914465000040314
+   },
+   "shares": {
+    "ref_closure": -0.0843869394627924,
+    "load": 0.03366222186170482,
+    "nonlinearity": 1.4718390836190611,
+    "structure": -1.0254502411313346,
+    "cone": 0.931246353481626,
+    "ours_closure": -0.3269104783682648
+   },
+   "shell_load_ad_minus_ours_cone": -0.07839216453712128,
+   "bd_load_ad_minus_ours_cone": -0.010406495795672654,
+   "structure_straight_bd_lin_minus_shell": 0.2943963175335582,
+   "cone_effect_shell": -0.287889828011229,
+   "cone_effect_bd_nl": -0.24834643924088606
+  },
+  "twist_0.95": {
+   "openfast_reported": -3.6715815414794046,
+   "ours_reported": -3.939373867177622,
+   "gap_reported": 0.2677923256982173,
+   "openfast_common": -3.6715815414794046,
+   "ours_common": -4.517730142466852,
+   "gap_common": 0.8461486009874473,
+   "definition_shift_ours": -0.57835627528923,
+   "chain_values": {
+    "openfast": -3.6715815414794046,
+    "bd_ad_nl_cone": -3.7938832566352367,
+    "bd_ours_nl_cone": -3.8154271247455234,
+    "bd_ours_lin_cone": -3.277265199527008,
+    "shell_ours_cone": -4.959912316062949,
+    "shell_ours_straight": -4.092589435227214,
+    "ours": -4.517730142466852
+   },
+   "steps": {
+    "ref_closure": 0.1223017151558321,
+    "load": 0.021543868110286635,
+    "nonlinearity": -0.5381619252185152,
+    "structure": 1.6826471165359411,
+    "cone": -0.8673228808357356,
+    "ours_closure": 0.42514070723963826,
+    "total": 0.8461486009874473
+   },
+   "shares": {
+    "ref_closure": 0.14453928661361276,
+    "load": 0.02546109286849278,
+    "nonlinearity": -0.6360134905269422,
+    "structure": 1.988595282876209,
+    "cone": -1.0250243040330955,
+    "ours_closure": 0.5024421322017234
+   },
+   "shell_load_ad_minus_ours_cone": -0.1050428855378076,
+   "bd_load_ad_minus_ours_cone": 0.021543868110286635,
+   "structure_straight_bd_lin_minus_shell": 1.131183128418483,
+   "cone_effect_shell": -0.8673228808357356,
+   "cone_effect_bd_nl": -0.3035066124825625
+  }
+ },
+ "shell_load": {},
+ "structure_straight": {},
+ "delta": {
+  "cases_abs": {
+   "rigid": {
+    "thrust": 2488961.9207933433,
+    "torque": 19996329.613736663,
+    "power": 15830721.197745325
+   },
+   "bem_of_field": {
+    "thrust": 2210860.265209853,
+    "torque": 19440946.24752148,
+    "power": 15391034.545331977
+   },
+   "bem_our_field": {
+    "thrust": 2268600.058896307,
+    "torque": 19601706.56734635,
+    "power": 15518305.492149102
+   },
+   "our_field_with_of_twist": {
+    "thrust": 2215492.2394615393,
+    "torque": 19496895.295796692,
+    "power": 15435328.363329245
+   },
+   "our_field_with_of_radius": {
+    "thrust": 2262634.8917376287,
+    "torque": 19548933.579501484,
+    "power": 15476526.101956919
+   },
+   "our_field_with_of_flap": {
+    "thrust": 2269838.8706870954,
+    "torque": 19596854.367457286,
+    "power": 15514464.095996754
+   },
+   "of_field_with_our_twist": {
+    "thrust": 2263836.3887358354,
+    "torque": 19543973.359586284,
+    "power": 15472599.188364593
+   },
+   "of_field_with_our_radius": {
+    "thrust": 2216676.4035753664,
+    "torque": 19493501.18862095,
+    "power": 15432641.311982693
+   },
+   "of_field_with_our_flap": {
+    "thrust": 2209713.37827395,
+    "torque": 19444450.983932603,
+    "power": 15393809.17978079
+   },
+   "static_bd_up4_ad_nl": {
+    "thrust": 2206270.3457234288,
+    "torque": 19426144.053889755,
+    "power": 15379315.924713809
+   },
+   "static_bd_up4_ours_nl": {
+    "thrust": 2202952.4651500816,
+    "torque": 19379159.7240804,
+    "power": 15342119.307122378
+   },
+   "static_bd_up4_ours_lin": {
+    "thrust": 2260370.9114037757,
+    "torque": 19616326.530301325,
+    "power": 15529879.844139328
+   },
+   "static_bd_up0_ours_nl": {
+    "thrust": 2240495.31019357,
+    "torque": 19574454.547149755,
+    "power": 15496730.576044949
+   }
+  },
+  "delta_pct": {
+   "bem_of_field": {
+    "thrust": -11.173399370242143,
+    "torque": -2.777426542487371,
+    "power": -2.777426542487338
+   },
+   "bem_our_field": {
+    "thrust": -8.853565016647469,
+    "torque": -1.9734774031691438,
+    "power": -1.9734774031692215
+   },
+   "our_field_with_of_twist": {
+    "thrust": -10.987298722699501,
+    "torque": -2.4976299530333756,
+    "power": -2.497629953033309
+   },
+   "our_field_with_of_radius": {
+    "thrust": -9.093229878887588,
+    "torque": -2.2373907755943168,
+    "power": -2.2373907755943057
+   },
+   "our_field_with_of_flap": {
+    "thrust": -8.803792789099951,
+    "torque": -1.9977428557936716,
+    "power": -1.9977428557936716
+   },
+   "of_field_with_our_twist": {
+    "thrust": -9.044956862407538,
+    "torque": -2.262196427486518,
+    "power": -2.2621964274864292
+   },
+   "of_field_with_our_radius": {
+    "thrust": -10.939722096318272,
+    "torque": -2.5146036039048303,
+    "power": -2.5146036039048414
+   },
+   "of_field_with_our_flap": {
+    "thrust": -11.219478296814778,
+    "torque": -2.7598996439073598,
+    "power": -2.7598996439073264
+   },
+   "static_bd_up4_ad_nl": {
+    "thrust": -11.357810366974519,
+    "torque": -2.8514510955811256,
+    "power": -2.8514510955812145
+   },
+   "static_bd_up4_ours_nl": {
+    "thrust": -11.491114157025661,
+    "torque": -3.086415865201053,
+    "power": -3.0864158652009865
+   },
+   "static_bd_up4_ours_lin": {
+    "thrust": -9.184190705364648,
+    "torque": -1.9003641707040608,
+    "power": -1.9003641707040053
+   },
+   "static_bd_up0_ours_nl": {
+    "thrust": -9.98274053628655,
+    "torque": -2.1097625151022537,
+    "power": -2.1097625151022426
+   }
+  },
+  "swap_our_field_with_of_pp": {
+   "our_field_with_of_twist": {
+    "thrust": -2.1337337060520323,
+    "torque": -0.5241525498642319,
+    "power": -0.5241525498640875
+   },
+   "our_field_with_of_radius": {
+    "thrust": -0.23966486224011874,
+    "torque": -0.263913372425173,
+    "power": -0.26391337242508417
+   },
+   "our_field_with_of_flap": {
+    "thrust": 0.049772227547517645,
+    "torque": -0.02426545262452784,
+    "power": -0.024265452624450123
+   }
+  },
+  "swap_of_field_with_our_pp": {
+   "of_field_with_our_twist": {
+    "thrust": 2.1284425078346043,
+    "torque": 0.5152301150008531,
+    "power": 0.5152301150009087
+   },
+   "of_field_with_our_radius": {
+    "thrust": 0.2336772739238704,
+    "torque": 0.2628229385825409,
+    "power": 0.2628229385824965
+   },
+   "of_field_with_our_flap": {
+    "thrust": -0.046078926572635126,
+    "torque": 0.01752689858001144,
+    "power": 0.01752689858001144
+   }
+  },
+  "chain_delta_pp": {
+   "torque": {
+    "structure (our shell field -> BeamDyn straight, our loads)": 0.13628511193310988,
+    "cone (BeamDyn straight -> coned)": 0.9766533500987995,
+    "load (our -> AeroDyn mean loads, BeamDyn coned)": -0.23496476961992752,
+    "reference closure (BeamDyn static -> OpenFAST coupled field)": -0.07402455309375444,
+    "aero model (BEM -> AeroDyn)": -0.06043187929409832,
+    "total": 0.7435172600241291,
+    "values": [
+     -1.9734774031691438,
+     -2.1097625151022537,
+     -3.086415865201053,
+     -2.8514510955811256,
+     -2.777426542487371,
+     -2.716994663193273
+    ]
+   },
+   "thrust": {
+    "structure (our shell field -> BeamDyn straight, our loads)": 1.1291755196390802,
+    "cone (BeamDyn straight -> coned)": 1.5083736207391123,
+    "load (our -> AeroDyn mean loads, BeamDyn coned)": -0.13330379005114246,
+    "reference closure (BeamDyn static -> OpenFAST coupled field)": -0.18441099673237638,
+    "aero model (BEM -> AeroDyn)": 0.6064885614588729,
+    "total": 2.9263229150535466,
+    "values": [
+     -8.853565016647469,
+     -9.98274053628655,
+     -11.491114157025661,
+     -11.357810366974519,
+     -11.173399370242143,
+     -11.779887931701015
+    ]
+   }
+  },
+  "openfast_two_way_delta_pct": {
+   "power_MW": -2.726052125374867,
+   "thrust_MN": -11.779887931701015,
+   "torque_MNm": -2.716994663193273
+  },
+  "ours_two_way_delta_pct": {
+   "power_MW": -2.011160889861563,
+   "thrust_MN": -8.876366180942863,
+   "torque_MNm": -2.011160102507248
+  },
+  "split_torque_pp": {
+   "total_gap_ours_minus_of": 0.705834560686025,
+   "field_share(BEM our field - BEM OF field)": 0.8039491393182274,
+   "aero_model_share(BEM OF field - AeroDyn)": -0.06043187929409832,
+   "static_closure(ours two-way - BEM our field)": -0.037682699338104086
+  },
+  "split_thrust_pp": {
+   "total_gap_ours_minus_of": 2.903521750758152,
+   "field_share(BEM our field - BEM OF field)": 2.3198343535946737,
+   "aero_model_share(BEM OF field - AeroDyn)": 0.6064885614588729,
+   "static_closure(ours two-way - BEM our field)": -0.02280116429539447
+  }
+ },
+ "loads_regions": [
+  {
+   "r_over_R": [
+    0.0,
+    0.25
+   ],
+   "thrust_ours_MN": 0.12530935379785252,
+   "thrust_AD_MN": 0.13411326533387713,
+   "torque_ours_MNm": 0.9815299396656225,
+   "torque_AD_MNm": 1.0626710331064133,
+   "Mp_ours_kNm": -57.20627795705419,
+   "Mm_AD_kNm": -60.22510520966658,
+   "alpha_ours_mean": 26.72241417262705,
+   "alpha_AD_mean": 24.77436546767161,
+   "W_ours_mean": 16.883922629763486,
+   "Vrel_AD_mean": 16.9793734928837
+  },
+  {
+   "r_over_R": [
+    0.25,
+    0.5
+   ],
+   "thrust_ours_MN": 0.4805650584981427,
+   "thrust_AD_MN": 0.47655655441911104,
+   "torque_ours_MNm": 4.065495591183563,
+   "torque_AD_MNm": 4.066597261884898,
+   "Mp_ours_kNm": -248.31084378722613,
+   "Mm_AD_kNm": -247.4614505185469,
+   "alpha_ours_mean": 7.044312667316729,
+   "alpha_AD_mean": 6.961487214900238,
+   "W_ours_mean": 37.543759167510245,
+   "Vrel_AD_mean": 37.533925650697704
+  },
+  {
+   "r_over_R": [
+    0.5,
+    0.75
+   ],
+   "thrust_ours_MN": 0.8440428788198119,
+   "thrust_AD_MN": 0.795611213206641,
+   "torque_ours_MNm": 7.179831096285774,
+   "torque_AD_MNm": 7.029172532205247,
+   "Mp_ours_kNm": -302.61288627527045,
+   "Mm_AD_kNm": -300.9352250364703,
+   "alpha_ours_mean": 6.13873576555352,
+   "alpha_AD_mean": 5.635267820137546,
+   "W_ours_mean": 60.642473164109134,
+   "Vrel_AD_mean": 60.589869735970495
+  },
+  {
+   "r_over_R": [
+    0.75,
+    0.9
+   ],
+   "thrust_ours_MN": 0.5798191543951838,
+   "thrust_AD_MN": 0.5594473751680585,
+   "torque_ours_MNm": 5.245057012552688,
+   "torque_AD_MNm": 5.111263986296827,
+   "Mp_ours_kNm": -153.22152418089732,
+   "Mm_AD_kNm": -152.87717996312304,
+   "alpha_ours_mean": 5.0544893317291395,
+   "alpha_AD_mean": 4.782165139955444,
+   "W_ours_mean": 80.30748365782135,
+   "Vrel_AD_mean": 80.10980457357229
+  },
+  {
+   "r_over_R": [
+    0.9,
+    1.0
+   ],
+   "thrust_ours_MN": 0.2375251234781087,
+   "thrust_AD_MN": 0.22607508763773812,
+   "torque_ours_MNm": 2.105954337018749,
+   "torque_AD_MNm": 2.0416395162677237,
+   "Mp_ours_kNm": -58.71450406822458,
+   "Mm_AD_kNm": -58.35238850855957,
+   "alpha_ours_mean": 2.6949434903730927,
+   "alpha_AD_mean": 1.4765092103362716,
+   "W_ours_mean": 93.49088828539932,
+   "Vrel_AD_mean": 93.04373730894031
+  }
+ ],
+ "applied_root_flap_moment_MNm": {
+  "ours_up0": 55.330971665291884,
+  "ours_up4": 55.375230392941155,
+  "ad_up0": 52.95698604592608,
+  "ad_up4": 52.99828147602479
+ },
+ "load_control": {
+  "strip_r_max_abs_diff_vs_ref_r": 0.4556180644670462,
+  "rel_norm_projected_mean_strips_vs_mean_field": 0.006397889764594673,
+  "resultant_N": {
+   "ours_field": [
+    97783.27970998987,
+    752276.6608912655,
+    37483.2582363372
+   ],
+   "ours_projected": [
+    98165.56555328712,
+    756276.9471277429,
+    37778.292637177976
+   ],
+   "ad_projected": [
+    98353.69645461199,
+    727447.531386384,
+    35610.21217435887
+   ]
+  },
+  "rel_norm_ad_vs_ours": 0.06479196270892564
+ }
+}

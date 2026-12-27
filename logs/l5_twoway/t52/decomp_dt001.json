@@ -1,0 +1,104 @@
+{
+ "definition": "tip edge, BeamDyn frame, axis read z 117; gap = ours - q0",
+ "q0_source": "logs/l5_twoway/t44/dt_refs5.json",
+ "ours_source": "logs/l5_twoway/t51/table.json row 'tip edge m, axis read z 117' column new",
+ "t51": {
+  "inputs_m": {
+   "O": -1.4180143173079556,
+   "S": -1.417993024649659,
+   "B": -1.52075124,
+   "A": -1.50286853,
+   "P": -1.5665233096495041,
+   "T": -1.5665163727959697,
+   "Q": -1.5602187915139003
+  },
+  "gap": 0.14220447420594473,
+  "gap_pct_of_ref": 9.114393120977725,
+  "terms_m": {
+   "t0_coupled_vs_static": -2.1292658296534483e-05,
+   "t1_structure": 0.10275821535034102,
+   "t2_loads": -0.01788271000000008,
+   "t3_static_vs_openfast_profile": 0.06365477964950417,
+   "t4_read_definition": -6.93685353447826e-06,
+   "t5_dt_vs_q0": -0.006297581282069364
+  },
+  "terms_pct_of_ref": {
+   "t0_coupled_vs_static": -0.0013647225896999962,
+   "t1_structure": 6.586141373841127,
+   "t2_loads": -1.1461668130947364,
+   "t3_static_vs_openfast_profile": 4.079862388257682,
+   "t4_read_definition": -0.00044460774169674896,
+   "t5_dt_vs_q0": -0.4036344976949509
+  },
+  "arithmetic_check_m": 0.0,
+  "closure_residual_m": 0.05732896885560379,
+  "closure_residual_pct_of_ref": 3.6744185602313353,
+  "user_form_m": {
+   "structure": 0.10273692269204449,
+   "loads": 0.039467551513900245,
+   "residual": 0.0
+  },
+  "reading": "unexplained share of +0.0573 m (+3.67 % of the reference, limit 1 %)",
+  "label": "T51 run 11786724 (N20, edge channel on): AeroDyn loads and OpenFAST profile / tip node from /scratch/leahk/eduardo.donestevez/l5_twoway/t5d/of_flex/run.out, reference q0",
+  "l77_ratios": {
+   "structure_pct": -6.75706931202903,
+   "load_pct": 1.201853285067167
+  },
+  "structure_split_m": {
+   "linear": 0.06521048185034028,
+   "nonlinear": 0.037547733500000735,
+   "total": 0.10275821535034102
+  },
+  "shell_under_ad_loads_m": -1.4011532186623414
+ },
+ "stored": {
+  "inputs_m": {
+   "O": -1.43451,
+   "S": -1.434483691750481,
+   "B": -1.53758812,
+   "A": -1.50286853,
+   "P": -1.5665233096495041,
+   "T": -1.5665163727959697,
+   "Q": -1.5602187915139003
+  },
+  "gap": 0.12570879151390035,
+  "gap_pct_of_ref": 8.057125846556655,
+  "terms_m": {
+   "t0_coupled_vs_static": -2.6308249518880444e-05,
+   "t1_structure": 0.10310442824951882,
+   "t2_loads": -0.03471958999999991,
+   "t3_static_vs_openfast_profile": 0.06365477964950417,
+   "t4_read_definition": -6.93685353447826e-06,
+   "t5_dt_vs_q0": -0.006297581282069364
+  },
+  "terms_pct_of_ref": {
+   "t0_coupled_vs_static": -0.0016861897614598794,
+   "t1_structure": 6.608331396231631,
+   "t2_loads": -2.225302642734552,
+   "t3_static_vs_openfast_profile": 4.079862388257682,
+   "t4_read_definition": -0.00044460774169674896,
+   "t5_dt_vs_q0": -0.4036344976949509
+  },
+  "arithmetic_check_m": 0.0,
+  "closure_residual_m": 0.057323953264381444,
+  "closure_residual_pct_of_ref": 3.674097093059575,
+  "user_form_m": {
+   "structure": 0.10307811999999994,
+   "loads": 0.022630671513900413,
+   "residual": 0.0
+  },
+  "reading": "unexplained share of +0.0573 m (+3.67 % of the reference, limit 1 %)",
+  "label": "stored run 11780239 (N20): AeroDyn loads and OpenFAST from /scratch/leahk/eduardo.donestevez/l5_twoway/t5d/of_flex/run.out, reference q0 (t5 carries that run's DT artefact)",
+  "l77_ratios": {
+   "structure_pct": -6.705594749881316,
+   "load_pct": 2.3787886038583617
+  },
+  "structure_split_m": {
+   "linear": 0.06604762474951897,
+   "nonlinear": 0.037056803499999846,
+   "total": 0.10310442824951882
+  },
+  "shell_under_ad_loads_m": -1.4011532186623465,
+  "openfast_tip_dt001_source": "/scratch/leahk/eduardo.donestevez/l5_twoway/t5d/of_flex/run.out"
+ }
+}

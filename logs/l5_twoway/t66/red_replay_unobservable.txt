@@ -1,0 +1,12 @@
+E   TypeError: int() argument must be a string, a bytes-like object or a real number, not 'NoneType'
+E   KeyError: 'root_search_observable'
+E   TypeError: int() argument must be a string, a bytes-like object or a real number, not 'NoneType'
+    a = {"c": {**R.dump(np.zeros((2, 3)), result(observable=False), PART), "failed_strips": np.array([], dtype=int)}}
+E   TypeError: int() argument must be a string, a bytes-like object or a real number, not 'NoneType'
+E   TypeError: int() argument must be a string, a bytes-like object or a real number, not 'NoneType'
+FAILED test_l5tw_t66_replay.py::test_dump_of_an_unobservable_result_carries_a_marker_and_no_zeros
+FAILED test_l5tw_t66_replay.py::test_dump_of_an_observable_result_keeps_the_failure_fields
+FAILED test_l5tw_t66_replay.py::test_two_unobservable_results_are_compared_on_the_loads_only
+FAILED test_l5tw_t66_replay.py::test_failure_fields_present_on_one_unobservable_side_are_not_compared
+FAILED test_l5tw_t66_replay.py::test_observable_against_unobservable_is_not_identical
+========================= 5 failed, 4 passed in 0.57s ==========================

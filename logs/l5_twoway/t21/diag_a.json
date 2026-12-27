@@ -1,0 +1,611 @@
+{
+ "omega": 0.7916813487046279,
+ "n_free": 138126,
+ "n_nodes": 23070,
+ "KG_X0_norm": 167024142.67564803,
+ "KG_X0_rel_diff_to_production": 8.509430392479236e-10,
+ "lumped_mass_min": 8.778087597564251e-11,
+ "states": {
+  "x0": {
+   "spec": "x0",
+   "scale": 1.0,
+   "t": 0.0,
+   "def_ratio": 0.0,
+   "max_translation": 0.0,
+   "max_rotation_component": 0.0,
+   "tip_node20_u": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "element_geometry": {
+    "area_ratio_min_max": [
+     1.0,
+     1.0
+    ],
+    "edge_stretch_max": 1.0,
+    "n_elements_stretch_gt_2": 0,
+    "normal_cos_min": 0.9999999999999998,
+    "n_elements_normal_rot_gt_60deg": 0,
+    "worst_stretch_elements": [
+     {
+      "elem": 0,
+      "stretch": 1.0,
+      "X0_centroid": [
+       -0.058,
+       -12.377,
+       116.425
+      ]
+     },
+     {
+      "elem": 1,
+      "stretch": 1.0,
+      "X0_centroid": [
+       -0.02,
+       -12.371,
+       116.426
+      ]
+     },
+     {
+      "elem": 2,
+      "stretch": 1.0,
+      "X0_centroid": [
+       -0.055,
+       -12.422,
+       116.427
+      ]
+     },
+     {
+      "elem": 3,
+      "stretch": 1.0,
+      "X0_centroid": [
+       -0.018,
+       -12.422,
+       116.427
+      ]
+     },
+     {
+      "elem": 4,
+      "stretch": 1.0,
+      "X0_centroid": [
+       0.018,
+       -12.368,
+       116.427
+      ]
+     }
+    ]
+   },
+   "KG_norm": 167024142.67564803,
+   "KG_rel_change_vs_X0": 0.0,
+   "rebuild_force_step_norm": 0.0,
+   "rebuild_energy_half_u_dK_u": 0.0,
+   "inertia": {
+    "negative": 0,
+    "zero": 0,
+    "positive": 138126
+   },
+   "eigenvalues_nearest_zero_lumped": [
+    11.573216930118777,
+    18.782845374176,
+    89.42754819533523,
+    169.47324490927727,
+    327.4679991660683,
+    532.6207048378149
+   ],
+   "eigenvalues_nearest_zero_modes": [
+    {
+     "lambda_lumped": 11.573216930118777,
+     "top_node": 20,
+     "top_node_share": 0.00017413171642380912,
+     "top_node_X0": [
+      -0.315,
+      -12.435,
+      116.424
+     ],
+     "node_class": "skin",
+     "n_support_nodes_90": 8698,
+     "support_z_min_max": [
+      83.84758917984291,
+      116.4355491842767
+     ],
+     "rotation_fraction": 0.0009133533725835589,
+     "rayleigh_per_unit_mass": 1.0000000000000089
+    },
+    {
+     "lambda_lumped": 18.782845374176,
+     "top_node": 20,
+     "top_node_share": 0.0001683423050968345,
+     "top_node_X0": [
+      -0.315,
+      -12.435,
+      116.424
+     ],
+     "node_class": "skin",
+     "n_support_nodes_90": 9112,
+     "support_z_min_max": [
+      81.82440167439245,
+      116.4355491842767
+     ],
+     "rotation_fraction": 0.001002070614078132,
+     "rayleigh_per_unit_mass": 1.0000000000000135
+    },
+    {
+     "lambda_lumped": 89.42754819533523,
+     "top_node": 1574,
+     "top_node_share": 0.00035666727711778344,
+     "top_node_X0": [
+      -1.051,
+      -11.758,
+      112.469
+     ],
+     "node_class": "skin",
+     "n_support_nodes_90": 4791,
+     "support_z_min_max": [
+      98.45848794343658,
+      116.4355491842767
+     ],
+     "rotation_fraction": 0.029066554708819463,
+     "rayleigh_per_unit_mass": 0.9999999999999937
+    }
+   ]
+  },
+  "ubar:4.5": {
+   "spec": "ubar:4.5",
+   "scale": 1.0,
+   "t": 4.5,
+   "def_ratio": 0.004308751617468477,
+   "logged_def_ratio_at_rebuild": 0.010026,
+   "max_translation": 3.100579110894738,
+   "max_rotation_component": 0.598753011540623,
+   "tip_node20_u": [
+    -0.293,
+    3.057,
+    0.425
+   ],
+   "element_geometry": {
+    "area_ratio_min_max": [
+     0.9990073354991316,
+     1.1688330670419713
+    ],
+    "edge_stretch_max": 1.1682875539531556,
+    "n_elements_stretch_gt_2": 0,
+    "normal_cos_min": 0.8555743573975753,
+    "n_elements_normal_rot_gt_60deg": 0,
+    "worst_stretch_elements": [
+     {
+      "elem": 4516,
+      "stretch": 1.1682875539531556,
+      "X0_centroid": [
+       -1.455,
+       -10.178,
+       102.497
+      ]
+     },
+     {
+      "elem": 4473,
+      "stretch": 1.1682875539531556,
+      "X0_centroid": [
+       -1.449,
+       -10.204,
+       102.664
+      ]
+     },
+     {
+      "elem": 4430,
+      "stretch": 1.1663902025657313,
+      "X0_centroid": [
+       -1.444,
+       -10.23,
+       102.829
+      ]
+     },
+     {
+      "elem": 4559,
+      "stretch": 1.166340530250521,
+      "X0_centroid": [
+       -1.461,
+       -10.151,
+       102.32
+      ]
+     },
+     {
+      "elem": 4602,
+      "stretch": 1.1648101477103125,
+      "X0_centroid": [
+       -1.466,
+       -10.124,
+       102.146
+      ]
+     }
+    ]
+   },
+   "KG_norm": 166964052.00311875,
+   "KG_rel_change_vs_X0": 0.0005380765895539392,
+   "rebuild_force_step_norm": 33.139828343856536,
+   "rebuild_energy_half_u_dK_u": -30.341921138035648,
+   "inertia": {
+    "negative": 0,
+    "zero": 0,
+    "positive": 138126
+   },
+   "eigenvalues_nearest_zero_lumped": [
+    11.570510131512057,
+    18.780602554730514,
+    89.38685699925433,
+    169.43656031085993,
+    327.111620963504,
+    516.1978354388759
+   ],
+   "eigenvalues_nearest_zero_modes": [
+    {
+     "lambda_lumped": 11.570510131512057,
+     "top_node": 20,
+     "top_node_share": 0.00017409484323812835,
+     "top_node_X0": [
+      -0.315,
+      -12.435,
+      116.424
+     ],
+     "node_class": "skin",
+     "n_support_nodes_90": 8697,
+     "support_z_min_max": [
+      83.84758917984291,
+      116.4355491842767
+     ],
+     "rotation_fraction": 0.0009969853127662336,
+     "rayleigh_per_unit_mass": 0.9999999999999883
+    },
+    {
+     "lambda_lumped": 18.780602554730514,
+     "top_node": 20,
+     "top_node_share": 0.00016833545722373623,
+     "top_node_X0": [
+      -0.315,
+      -12.435,
+      116.424
+     ],
+     "node_class": "skin",
+     "n_support_nodes_90": 9111,
+     "support_z_min_max": [
+      81.82440167439245,
+      116.4355491842767
+     ],
+     "rotation_fraction": 0.0010523028386102543,
+     "rayleigh_per_unit_mass": 0.9999999999999964
+    },
+    {
+     "lambda_lumped": 89.38685699925433,
+     "top_node": 1641,
+     "top_node_share": 0.0003720790792563031,
+     "top_node_X0": [
+      -1.059,
+      -11.717,
+      112.222
+     ],
+     "node_class": "skin",
+     "n_support_nodes_90": 4788,
+     "support_z_min_max": [
+      98.29649685997701,
+      116.4355491842767
+     ],
+     "rotation_fraction": 0.035076309166246634,
+     "rayleigh_per_unit_mass": 0.9999999999999986
+    }
+   ]
+  },
+  "ubar:13.91": {
+   "spec": "ubar:13.91",
+   "scale": 1.0,
+   "t": 13.91,
+   "def_ratio": 0.02027030907850635,
+   "logged_def_ratio_at_rebuild": 0.020037,
+   "max_translation": 15.567484471630141,
+   "max_rotation_component": 2.9180320201309646,
+   "tip_node20_u": [
+    1.259,
+    15.375,
+    2.091
+   ],
+   "element_geometry": {
+    "area_ratio_min_max": [
+     0.9942939870297015,
+     3.0406526614284366
+    ],
+    "edge_stretch_max": 3.025849844534648,
+    "n_elements_stretch_gt_2": 220,
+    "normal_cos_min": 0.33093854246178933,
+    "n_elements_normal_rot_gt_60deg": 212,
+    "worst_stretch_elements": [
+     {
+      "elem": 4473,
+      "stretch": 3.025849844534648,
+      "X0_centroid": [
+       -1.449,
+       -10.204,
+       102.664
+      ]
+     },
+     {
+      "elem": 4516,
+      "stretch": 3.025849844534648,
+      "X0_centroid": [
+       -1.455,
+       -10.178,
+       102.497
+      ]
+     },
+     {
+      "elem": 4430,
+      "stretch": 3.018086845920226,
+      "X0_centroid": [
+       -1.444,
+       -10.23,
+       102.829
+      ]
+     },
+     {
+      "elem": 4559,
+      "stretch": 3.01262881716265,
+      "X0_centroid": [
+       -1.461,
+       -10.151,
+       102.32
+      ]
+     },
+     {
+      "elem": 4602,
+      "stretch": 3.0088266650650395,
+      "X0_centroid": [
+       -1.466,
+       -10.124,
+       102.146
+      ]
+     }
+    ]
+   },
+   "KG_norm": 166162002.83099487,
+   "KG_rel_change_vs_X0": 0.0075315025378493005,
+   "rebuild_force_step_norm": 2539.0438994593596,
+   "rebuild_energy_half_u_dK_u": -6260.273635759416,
+   "inertia": {
+    "negative": 0,
+    "zero": 0,
+    "positive": 138126
+   },
+   "eigenvalues_nearest_zero_lumped": [
+    11.548856048052256,
+    18.76423500249492,
+    88.98098259078809,
+    169.25730013985043,
+    262.63133366783967,
+    342.8112666557741
+   ],
+   "eigenvalues_nearest_zero_modes": [
+    {
+     "lambda_lumped": 11.548856048052256,
+     "top_node": 20,
+     "top_node_share": 0.00017390855952866636,
+     "top_node_X0": [
+      -0.315,
+      -12.435,
+      116.424
+     ],
+     "node_class": "skin",
+     "n_support_nodes_90": 8691,
+     "support_z_min_max": [
+      84.0817725251249,
+      116.4355491842767
+     ],
+     "rotation_fraction": 0.0015983202452286402,
+     "rayleigh_per_unit_mass": 0.999999999999999
+    },
+    {
+     "lambda_lumped": 18.76423500249492,
+     "top_node": 20,
+     "top_node_share": 0.00016834619717969777,
+     "top_node_X0": [
+      -0.315,
+      -12.435,
+      116.424
+     ],
+     "node_class": "skin",
+     "n_support_nodes_90": 9110,
+     "support_z_min_max": [
+      81.82440167439245,
+      116.4355491842767
+     ],
+     "rotation_fraction": 0.001193754145986274,
+     "rayleigh_per_unit_mass": 0.99999999999999
+    },
+    {
+     "lambda_lumped": 88.98098259078809,
+     "top_node": 1440,
+     "top_node_share": 0.005408120387038414,
+     "top_node_X0": [
+      -1.169,
+      -11.868,
+      112.959
+     ],
+     "node_class": "skin",
+     "n_support_nodes_90": 4446,
+     "support_z_min_max": [
+      94.64544399367458,
+      116.4355491842767
+     ],
+     "rotation_fraction": 0.19363455973851013,
+     "rayleigh_per_unit_mass": 1.0000000000000036
+    }
+   ]
+  },
+  "raw:12": {
+   "spec": "raw:12",
+   "scale": 1.0,
+   "t": 12.0,
+   "def_ratio": 0.03235176355470772,
+   "max_translation": 22.488573263218708,
+   "max_rotation_component": 4.3303038726663345,
+   "tip_node20_u": [
+    2.481,
+    22.149,
+    3.003
+   ],
+   "element_geometry": {
+    "area_ratio_min_max": [
+     0.991633766614229,
+     4.371569900212995
+    ],
+    "edge_stretch_max": 4.330725419627189,
+    "n_elements_stretch_gt_2": 439,
+    "normal_cos_min": 0.2321843233621632,
+    "n_elements_normal_rot_gt_60deg": 439,
+    "worst_stretch_elements": [
+     {
+      "elem": 4516,
+      "stretch": 4.330725419627189,
+      "X0_centroid": [
+       -1.455,
+       -10.178,
+       102.497
+      ]
+     },
+     {
+      "elem": 4473,
+      "stretch": 4.330725419627189,
+      "X0_centroid": [
+       -1.449,
+       -10.204,
+       102.664
+      ]
+     },
+     {
+      "elem": 4430,
+      "stretch": 4.317323295231227,
+      "X0_centroid": [
+       -1.444,
+       -10.23,
+       102.829
+      ]
+     },
+     {
+      "elem": 4559,
+      "stretch": 4.31445788963002,
+      "X0_centroid": [
+       -1.461,
+       -10.151,
+       102.32
+      ]
+     },
+     {
+      "elem": 4602,
+      "stretch": 4.310368146476698,
+      "X0_centroid": [
+       -1.466,
+       -10.124,
+       102.146
+      ]
+     }
+    ]
+   },
+   "KG_norm": 165341309.38486275,
+   "KG_rel_change_vs_X0": 0.014791433140747608,
+   "rebuild_force_step_norm": 7214.856276087925,
+   "rebuild_energy_half_u_dK_u": -21148.010321616253,
+   "inertia": {
+    "negative": 1,
+    "zero": 0,
+    "positive": 138125
+   },
+   "negative_found_of_count": [
+    1,
+    1
+   ],
+   "negative_eigenvalues_lumped": [
+    -471.50540304836807
+   ],
+   "negative_modes": [
+    {
+     "lambda_lumped": -471.50540304836807,
+     "top_node": 1407,
+     "top_node_share": 0.04669345062972011,
+     "top_node_X0": [
+      -1.164,
+      -11.888,
+      113.083
+     ],
+     "node_class": "skin",
+     "n_support_nodes_90": 78,
+     "support_z_min_max": [
+      112.2172216560441,
+      114.06739299923443
+     ],
+     "rotation_fraction": 0.9813840022909298,
+     "rayleigh_per_unit_mass": 1.0000000000000924
+    }
+   ],
+   "eigenvalues_nearest_zero_lumped": [
+    -471.5054030526821,
+    11.531612933888821,
+    18.750490745674043,
+    89.30602989412168,
+    169.49520774284684,
+    328.67025222504884
+   ],
+   "eigenvalues_nearest_zero_modes": [
+    {
+     "lambda_lumped": -471.5054030526821,
+     "top_node": 1407,
+     "top_node_share": 0.046693450629787234,
+     "top_node_X0": [
+      -1.164,
+      -11.888,
+      113.083
+     ],
+     "node_class": "skin",
+     "n_support_nodes_90": 78,
+     "support_z_min_max": [
+      112.2172216560441,
+      114.06739299923443
+     ],
+     "rotation_fraction": 0.9813840022908643,
+     "rayleigh_per_unit_mass": 1.0000000000001377
+    },
+    {
+     "lambda_lumped": 11.531612933888821,
+     "top_node": 20,
+     "top_node_share": 0.00017419634509815141,
+     "top_node_X0": [
+      -0.315,
+      -12.435,
+      116.424
+     ],
+     "node_class": "skin",
+     "n_support_nodes_90": 8690,
+     "support_z_min_max": [
+      84.0817725251249,
+      116.4355491842767
+     ],
+     "rotation_fraction": 0.0012776499955211543,
+     "rayleigh_per_unit_mass": 0.9999999999999997
+    },
+    {
+     "lambda_lumped": 18.750490745674043,
+     "top_node": 20,
+     "top_node_share": 0.0001684596866140006,
+     "top_node_X0": [
+      -0.315,
+      -12.435,
+      116.424
+     ],
+     "node_class": "skin",
+     "n_support_nodes_90": 9110,
+     "support_z_min_max": [
+      81.82440167439245,
+      116.4355491842767
+     ],
+     "rotation_fraction": 0.0010484050762186743,
+     "rayleigh_per_unit_mass": 1.0000000000000133
+    }
+   ]
+  }
+ }
+}

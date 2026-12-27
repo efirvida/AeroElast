@@ -1,0 +1,7 @@
+T51 PROOF presweep: config deformed_presweep None, participant solver kwarg use_presweep None, BEM solver use_presweep False (reference sweep max |.| 0.000e+00 m, so the reference solver's own presweep array is absent); a probe of 0.1 m along the rotor tangent moves the presweep by max nan m; the rebuilt CCBlade presweep matches the request to inf m
+T51 PROOF PROBLEM bem.deformed_presweep is not true in the participant's config
+T51 PROOF PROBLEM the participant's BEM solver kwargs do not carry use_presweep
+T51 PROOF PROBLEM the BEM solver was built with use_presweep False
+T51 PROOF PROBLEM a probe displacement moves the presweep by nan m (the channel feeds nothing)
+T51 PROOF PROBLEM the rebuilt CCBlade presweep differs from the requested one by inf m
+T51 PROOF FAILED

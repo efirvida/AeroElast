@@ -1,0 +1,35 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.9, pytest-9.0.3, pluggy-1.6.0
+rootdir: /scratch/leahk/eduardo.donestevez/fem-shell
+configfile: pyproject.toml
+plugins: anyio-4.13.0
+collected 15 items
+
+test_l5tw_t61_health.py ...........FFFF                                  [100%]
+
+=================================== FAILURES ===================================
+______ test_status_distinguishes_not_recorded_recorded_and_not_observable ______
+test_l5tw_t61_health.py:170: in test_status_distinguishes_not_recorded_recorded_and_not_observable
+    assert H.root_failure_check(tmp_path / "none")["status"] == "not recorded"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'status'
+_______ test_unobservable_read_window_is_none_not_zero_and_does_not_fail _______
+test_l5tw_t61_health.py:180: in test_unobservable_read_window_is_none_not_zero_and_does_not_fail
+    assert out["recorded"] is True and out["status"] == "not observable"
+                                       ^^^^^^^^^^^^^
+E   KeyError: 'status'
+____ test_a_known_read_window_failure_still_fails_next_to_unobservable_rows ____
+test_l5tw_t61_health.py:191: in test_a_known_read_window_failure_still_fails_next_to_unobservable_rows
+    assert out["read_window_converged"] == 1 and out["status"] == "not observable"
+E   assert (2 == 1)
+______ test_unobservable_rows_outside_the_read_window_do_not_hide_a_zero _______
+test_l5tw_t61_health.py:197: in test_unobservable_rows_outside_the_read_window_do_not_hide_a_zero
+    assert out["unobservable_read_window_converged"] == 0 and out["read_window_converged"] == 0
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'unobservable_read_window_converged'
+=========================== short test summary info ============================
+FAILED test_l5tw_t61_health.py::test_status_distinguishes_not_recorded_recorded_and_not_observable
+FAILED test_l5tw_t61_health.py::test_unobservable_read_window_is_none_not_zero_and_does_not_fail
+FAILED test_l5tw_t61_health.py::test_a_known_read_window_failure_still_fails_next_to_unobservable_rows
+FAILED test_l5tw_t61_health.py::test_unobservable_rows_outside_the_read_window_do_not_hide_a_zero
+========================= 4 failed, 11 passed in 0.87s =========================

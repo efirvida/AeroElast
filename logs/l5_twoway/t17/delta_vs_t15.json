@@ -1,0 +1,178 @@
+[
+ {
+  "quantity": "power",
+  "unit": "MW",
+  "t15": 15.351558841309823,
+  "t17": 1.3305230566624684,
+  "abs": -14.021035784647355,
+  "rel_pct": -91.33297751442585,
+  "verdict_t15": "PASS",
+  "verdict_t17": "RED",
+  "spread_t17": 3.6228217992139506
+ },
+ {
+  "quantity": "torque",
+  "unit": "MN m",
+  "t15": 19.391083098236773,
+  "t17": 1.6806294937531485,
+  "abs": -17.710453604483625,
+  "rel_pct": -91.33297771331831,
+  "verdict_t15": "PASS",
+  "verdict_t17": "RED",
+  "spread_t17": 4.576111024241808
+ },
+ {
+  "quantity": "thrust",
+  "unit": "MN",
+  "t15": 2.2281168576826196,
+  "t17": 1.6531913478010074,
+  "abs": -0.5749255098816122,
+  "rel_pct": -25.803202731456842,
+  "verdict_t15": "PASS",
+  "verdict_t17": "RED",
+  "spread_t17": 0.12903151478827368
+ },
+ {
+  "quantity": "flex-rigid P",
+  "unit": "% of rigid",
+  "t15": -3.0267879173044077,
+  "t17": -91.59530990380927,
+  "abs": -88.56852198650486,
+  "rel_pct": 2926.1555287752726,
+  "verdict_t15": "RED",
+  "verdict_t17": "RED",
+  "spread_t17": null
+ },
+ {
+  "quantity": "flex-rigid Q",
+  "unit": "% of rigid",
+  "t15": -3.0267880515637335,
+  "t17": -91.59531010831795,
+  "abs": -88.56852205675422,
+  "rel_pct": 2926.1554013006275,
+  "verdict_t15": "RED",
+  "verdict_t17": "RED",
+  "spread_t17": null
+ },
+ {
+  "quantity": "flex-rigid T",
+  "unit": "% of rigid",
+  "t15": -10.480074481315482,
+  "t17": -33.579082347950816,
+  "abs": -23.099007866635333,
+  "rel_pct": 220.40881396232118,
+  "verdict_t15": "RED",
+  "verdict_t17": "RED",
+  "spread_t17": null
+ },
+ {
+  "quantity": "tip flap, axis z 117",
+  "unit": "m",
+  "t15": 14.06873305285126,
+  "t17": 12.255226405679945,
+  "abs": -1.8135066471713142,
+  "rel_pct": -12.890333766079786,
+  "verdict_t15": "RED",
+  "verdict_t17": "RED",
+  "spread_t17": 2.995788192388458
+ },
+ {
+  "quantity": "tip flap, tip node (window mean)",
+  "unit": "m",
+  "t15": 13.974344055415617,
+  "t17": 8.66599728588161,
+  "abs": -5.3083467695340065,
+  "rel_pct": -37.986375235099565,
+  "verdict_t15": "RED",
+  "verdict_t17": "RED",
+  "spread_t17": 1.334318646371857
+ },
+ {
+  "quantity": "tip edge, axis z 117",
+  "unit": "m",
+  "t15": -1.4235416092370203,
+  "t17": -1.2204768862974527,
+  "abs": 0.20306472293956768,
+  "rel_pct": -14.264755004134011,
+  "verdict_t15": "RED",
+  "verdict_t17": "RED",
+  "spread_t17": 0.17255849549517147
+ },
+ {
+  "quantity": "tip edge, tip node (window mean)",
+  "unit": "m",
+  "t15": 1.4282728010075567,
+  "t17": 0.32913371268639785,
+  "abs": -1.099139088321159,
+  "rel_pct": -76.95582297343934,
+  "verdict_t15": "RED",
+  "verdict_t17": "RED",
+  "spread_t17": 0.18313523906013424
+ },
+ {
+  "quantity": "twist 0.6 R production read",
+  "unit": "deg",
+  "t15": -0.38322543424058464,
+  "t17": -1.0033237134470436,
+  "abs": -0.620098279206459,
+  "rel_pct": 161.81031419150747,
+  "verdict_t15": "RED",
+  "verdict_t17": "RED",
+  "spread_t17": 0.1784924604818311
+ },
+ {
+  "quantity": "twist 0.6 R rigid-slab read",
+  "unit": "deg",
+  "t15": -0.4279629257848504,
+  "t17": 5.197925172980781,
+  "abs": 5.625888098765632,
+  "rel_pct": -1314.573707161244,
+  "verdict_t15": "RED",
+  "verdict_t17": "RED",
+  "spread_t17": 1.7781306062269944
+ },
+ {
+  "quantity": "twist 0.8 R production read",
+  "unit": "deg",
+  "t15": -2.116824880186026,
+  "t17": -2.5984241963054977,
+  "abs": -0.4815993161194716,
+  "rel_pct": 22.751023035837935,
+  "verdict_t15": "RED",
+  "verdict_t17": "RED",
+  "spread_t17": 0.14690826472230345
+ },
+ {
+  "quantity": "twist 0.8 R rigid-slab read",
+  "unit": "deg",
+  "t15": -2.3817671605706594,
+  "t17": 4.750517450478894,
+  "abs": 7.132284611049553,
+  "rel_pct": -299.4534784559165,
+  "verdict_t15": "PASS",
+  "verdict_t17": "RED",
+  "spread_t17": 2.9963280765684153
+ },
+ {
+  "quantity": "twist 0.95 R production read",
+  "unit": "deg",
+  "t15": -4.330717305958223,
+  "t17": -4.1231520963541355,
+  "abs": 0.20756520960408764,
+  "rel_pct": -4.792859818361228,
+  "verdict_t15": "RED",
+  "verdict_t17": "RED",
+  "spread_t17": 0.2785511942318788
+ },
+ {
+  "quantity": "twist 0.95 R rigid-slab read",
+  "unit": "deg",
+  "t15": -5.417525475980251,
+  "t17": -1.2443835686465836,
+  "abs": 4.173141907333667,
+  "rel_pct": -77.03040670202988,
+  "verdict_t15": "RED",
+  "verdict_t17": "RED",
+  "spread_t17": 4.993361172306433
+ }
+]

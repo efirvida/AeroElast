@@ -1,0 +1,523 @@
+{
+ "rows": [
+  {
+   "name": "power MW (last-revolution mean)",
+   "kind": "rel",
+   "ref": 15.39779603274559,
+   "new": 15.39779603274559,
+   "diff": 0.0,
+   "d": 0.0,
+   "class": "IDENTICAL",
+   "verdict_ref": "PASS",
+   "verdict_new": "PASS",
+   "moved": false,
+   "margin_ref": 0.5674162017032414,
+   "margin_new": 0.5674162017032414
+  },
+  {
+   "name": "torque MN m",
+   "kind": "rel",
+   "ref": 19.44948687657431,
+   "new": 19.44948687657431,
+   "diff": 0.0,
+   "d": 0.0,
+   "class": "IDENTICAL",
+   "verdict_ref": "PASS",
+   "verdict_new": "PASS",
+   "moved": false,
+   "margin_ref": 0.5668366127567159,
+   "margin_new": 0.5668366127567159
+  },
+  {
+   "name": "thrust MN",
+   "kind": "rel",
+   "ref": 2.236146298488665,
+   "new": 2.236146298488665,
+   "diff": 0.0,
+   "d": 0.0,
+   "class": "IDENTICAL",
+   "verdict_ref": "PASS",
+   "verdict_new": "PASS",
+   "moved": false,
+   "margin_ref": 2.3721838859105393,
+   "margin_new": 2.3721838859105393
+  },
+  {
+   "name": "flex-rigid power % of rigid",
+   "kind": "pp",
+   "ref": -2.7347153650927436,
+   "new": -2.7347153650927436,
+   "diff": 0.0,
+   "d": 0.0,
+   "class": "IDENTICAL",
+   "verdict_ref": "PASS",
+   "verdict_new": "PASS",
+   "moved": false,
+   "margin_ref": -0.008663239717876525,
+   "margin_new": -0.008663239717876525
+  },
+  {
+   "name": "flex-rigid torque %",
+   "kind": "pp",
+   "ref": -2.734715558932821,
+   "new": -2.734715558932821,
+   "diff": 0.0,
+   "d": 0.0,
+   "class": "IDENTICAL",
+   "verdict_ref": "PASS",
+   "verdict_new": "PASS",
+   "moved": false,
+   "margin_ref": -0.017720895739548048,
+   "margin_new": -0.017720895739548048
+  },
+  {
+   "name": "flex-rigid thrust %",
+   "kind": "pp",
+   "ref": -10.157472486525377,
+   "new": -10.157472486525377,
+   "diff": 0.0,
+   "d": 0.0,
+   "class": "IDENTICAL",
+   "verdict_ref": "RED",
+   "verdict_new": "RED",
+   "moved": false,
+   "margin_ref": 1.6224154451756387,
+   "margin_new": 1.6224154451756387
+  },
+  {
+   "name": "tip flap m, axis read z 117",
+   "kind": "rel",
+   "ref": 14.190964209992444,
+   "new": 14.190964209992444,
+   "diff": 0.0,
+   "d": 0.0,
+   "class": "IDENTICAL",
+   "verdict_ref": "RED",
+   "verdict_new": "RED",
+   "moved": false,
+   "margin_ref": -5.615308597149593,
+   "margin_new": -5.615308597149593
+  },
+  {
+   "name": "tip edge m, axis read z 117",
+   "kind": "rel",
+   "ref": -1.4345064492134454,
+   "new": -1.4345064492134454,
+   "diff": 0.0,
+   "d": 0.0,
+   "class": "IDENTICAL",
+   "verdict_ref": "RED",
+   "verdict_new": "RED",
+   "moved": false,
+   "margin_ref": -8.426973753674128,
+   "margin_new": -8.426973753674128
+  },
+  {
+   "name": "tip flap m, tip node (csv)",
+   "kind": "rel",
+   "ref": 14.095370843828714,
+   "new": 14.095370843828714,
+   "diff": 0.0,
+   "d": 0.0,
+   "class": "IDENTICAL",
+   "verdict_ref": "RED",
+   "verdict_new": "RED",
+   "moved": false,
+   "margin_ref": -6.251104039376843,
+   "margin_new": -6.251104039376843
+  },
+  {
+   "name": "tip edge m, tip node (csv)",
+   "kind": "rel",
+   "ref": 1.4393554168765743,
+   "new": 1.4393554168765743,
+   "diff": 0.0,
+   "d": 0.0,
+   "class": "IDENTICAL",
+   "verdict_ref": "RED",
+   "verdict_new": "RED",
+   "moved": false,
+   "margin_ref": -8.117435484726808,
+   "margin_new": -8.117435484726808
+  },
+  {
+   "name": "twist 0.6 R deg, production read",
+   "kind": "rel",
+   "ref": -0.3788411693929013,
+   "new": -0.3788411693929013,
+   "diff": 0.0,
+   "d": 0.0,
+   "class": "IDENTICAL",
+   "verdict_ref": "RED",
+   "verdict_new": "RED",
+   "moved": false,
+   "margin_ref": -58.30357911017294,
+   "margin_new": -58.30357911017294
+  },
+  {
+   "name": "twist 0.6 R deg, rigid-slab read",
+   "kind": "rel",
+   "ref": -0.4227874235738648,
+   "new": -0.4227874235738648,
+   "diff": 0.0,
+   "d": 0.0,
+   "class": "IDENTICAL",
+   "verdict_ref": "RED",
+   "verdict_new": "RED",
+   "moved": false,
+   "margin_ref": -53.4667196057077,
+   "margin_new": -53.4667196057077
+  },
+  {
+   "name": "twist 0.8 R deg, production read",
+   "kind": "rel",
+   "ref": -2.1444257981032546,
+   "new": -2.1444257981032546,
+   "diff": 0.0,
+   "d": 0.0,
+   "class": "IDENTICAL",
+   "verdict_ref": "RED",
+   "verdict_new": "RED",
+   "moved": false,
+   "margin_ref": -10.964480320705361,
+   "margin_new": -10.964480320705361
+  },
+  {
+   "name": "twist 0.8 R deg, rigid-slab read",
+   "kind": "rel",
+   "ref": -2.3617259685669483,
+   "new": -2.3617259685669483,
+   "diff": 0.0,
+   "d": 0.0,
+   "class": "IDENTICAL",
+   "verdict_ref": "PASS",
+   "verdict_new": "PASS",
+   "moved": false,
+   "margin_ref": -1.9422825739952132,
+   "margin_new": -1.9422825739952132
+  },
+  {
+   "name": "twist 0.95 R deg, production read",
+   "kind": "rel",
+   "ref": -4.270231458632218,
+   "new": -4.270231458632218,
+   "diff": 0.0,
+   "d": 0.0,
+   "class": "IDENTICAL",
+   "verdict_ref": "RED",
+   "verdict_new": "RED",
+   "moved": false,
+   "margin_ref": 16.304960420723692,
+   "margin_new": 16.304960420723692
+  },
+  {
+   "name": "twist 0.95 R deg, rigid-slab read",
+   "kind": "rel",
+   "ref": -5.017249073463233,
+   "new": -5.017249073463233,
+   "diff": 0.0,
+   "d": 0.0,
+   "class": "IDENTICAL",
+   "verdict_ref": "RED",
+   "verdict_new": "RED",
+   "moved": false,
+   "margin_ref": 36.65089599076734,
+   "margin_new": 36.65089599076734
+  }
+ ],
+ "expectation": {
+  "integral": "confirmed",
+  "deflection_twist": "not changed above the T34 floor (change part refuted)"
+ },
+ "verdict_rows_moved": [],
+ "one_p": {
+  "tip_flap_m/back0": {
+   "ref": {
+    "mean": 14.095324904823116,
+    "A": 0.11324006096017651,
+    "phi_deg": -135.53177312258597,
+    "a_cos": -0.08081252676420744,
+    "b_sin": -0.07932620578502887,
+    "n": 794
+   },
+   "new": {
+    "mean": 14.095324904823116,
+    "A": 0.11324006096017651,
+    "phi_deg": -135.53177312258597,
+    "a_cos": -0.08081252676420744,
+    "b_sin": -0.07932620578502887,
+    "n": 794
+   },
+   "change": {
+    "dA_pct": 0.0,
+    "dphi_deg": 0.0,
+    "d_a_cos": 0.0,
+    "d_b_sin": 0.0
+   }
+  },
+  "tip_flap_m/back1": {
+   "ref": {
+    "mean": 14.09533169063118,
+    "A": 0.11325050808919593,
+    "phi_deg": -135.53576687471465,
+    "a_cos": -0.08082551192065457,
+    "b_sin": -0.07932789046246697,
+    "n": 794
+   },
+   "new": {
+    "mean": 14.09533169063118,
+    "A": 0.11325050808919593,
+    "phi_deg": -135.53576687471465,
+    "a_cos": -0.08082551192065457,
+    "b_sin": -0.07932789046246697,
+    "n": 794
+   },
+   "change": {
+    "dA_pct": 0.0,
+    "dphi_deg": 0.0,
+    "d_a_cos": 0.0,
+    "d_b_sin": 0.0
+   }
+  },
+  "tip_flap_m/back2": {
+   "ref": {
+    "mean": 14.095349982171381,
+    "A": 0.11323088192143425,
+    "phi_deg": -135.5298033079048,
+    "a_cos": -0.08080324920198276,
+    "b_sin": -0.07932255378584364,
+    "n": 793
+   },
+   "new": {
+    "mean": 14.095349982171381,
+    "A": 0.11323088192143425,
+    "phi_deg": -135.5298033079048,
+    "a_cos": -0.08080324920198276,
+    "b_sin": -0.07932255378584364,
+    "n": 793
+   },
+   "change": {
+    "dA_pct": 0.0,
+    "dphi_deg": 0.0,
+    "d_a_cos": 0.0,
+    "d_b_sin": 0.0
+   }
+  },
+  "tip_edge_toward_TE_m/back0": {
+   "ref": {
+    "mean": -1.4393514924414095,
+    "A": 0.011095305136959995,
+    "phi_deg": -14.717332562540497,
+    "a_cos": 0.010731278650833405,
+    "b_sin": -0.0028187682771767596,
+    "n": 794
+   },
+   "new": {
+    "mean": -1.4393514924414095,
+    "A": 0.011095305136959995,
+    "phi_deg": -14.717332562540497,
+    "a_cos": 0.010731278650833405,
+    "b_sin": -0.0028187682771767596,
+    "n": 794
+   },
+   "change": {
+    "dA_pct": 0.0,
+    "dphi_deg": 0.0,
+    "d_a_cos": 0.0,
+    "d_b_sin": 0.0
+   }
+  },
+  "tip_edge_toward_TE_m/back1": {
+   "ref": {
+    "mean": -1.4393523098141443,
+    "A": 0.011096887073030868,
+    "phi_deg": -14.71217451746924,
+    "a_cos": 0.010733062437009541,
+    "b_sin": -0.00281820393776859,
+    "n": 794
+   },
+   "new": {
+    "mean": -1.4393523098141443,
+    "A": 0.011096887073030868,
+    "phi_deg": -14.71217451746924,
+    "a_cos": 0.010733062437009541,
+    "b_sin": -0.00281820393776859,
+    "n": 794
+   },
+   "change": {
+    "dA_pct": 0.0,
+    "dphi_deg": 0.0,
+    "d_a_cos": 0.0,
+    "d_b_sin": 0.0
+   }
+  },
+  "tip_edge_toward_TE_m/back2": {
+   "ref": {
+    "mean": -1.4393547964046223,
+    "A": 0.01109532414473701,
+    "phi_deg": -14.721134873088102,
+    "a_cos": 0.010731109949569209,
+    "b_sin": -0.002819485259234531,
+    "n": 793
+   },
+   "new": {
+    "mean": -1.4393547964046223,
+    "A": 0.01109532414473701,
+    "phi_deg": -14.721134873088102,
+    "a_cos": 0.010731109949569209,
+    "b_sin": -0.002819485259234531,
+    "n": 793
+   },
+   "change": {
+    "dA_pct": 0.0,
+    "dphi_deg": 0.0,
+    "d_a_cos": 0.0,
+    "d_b_sin": 0.0
+   }
+  },
+  "thrust_N/back0": {
+   "ref": {
+    "mean": 2236149.7752080504,
+    "A": 9833.600062865296,
+    "phi_deg": 58.24479171712139,
+    "a_cos": 5175.337373363939,
+    "b_sin": 8361.553280835255,
+    "n": 794
+   },
+   "new": {
+    "mean": 2236149.7752080504,
+    "A": 9833.600062865296,
+    "phi_deg": 58.24479171712139,
+    "a_cos": 5175.337373363939,
+    "b_sin": 8361.553280835255,
+    "n": 794
+   },
+   "change": {
+    "dA_pct": 0.0,
+    "dphi_deg": 0.0,
+    "d_a_cos": 0.0,
+    "d_b_sin": 0.0
+   }
+  },
+  "thrust_N/back1": {
+   "ref": {
+    "mean": 2236149.8485866254,
+    "A": 9833.337094912678,
+    "phi_deg": 58.24497619105093,
+    "a_cos": 5175.1720548278745,
+    "b_sin": 8361.346340459433,
+    "n": 794
+   },
+   "new": {
+    "mean": 2236149.8485866254,
+    "A": 9833.337094912678,
+    "phi_deg": 58.24497619105093,
+    "a_cos": 5175.1720548278745,
+    "b_sin": 8361.346340459433,
+    "n": 794
+   },
+   "change": {
+    "dA_pct": 0.0,
+    "dphi_deg": 0.0,
+    "d_a_cos": 0.0,
+    "d_b_sin": 0.0
+   }
+  },
+  "thrust_N/back2": {
+   "ref": {
+    "mean": 2236150.85348746,
+    "A": 9834.525184262486,
+    "phi_deg": 58.243379739627436,
+    "a_cos": 5176.030333691149,
+    "b_sin": 8362.212361845528,
+    "n": 793
+   },
+   "new": {
+    "mean": 2236150.85348746,
+    "A": 9834.525184262486,
+    "phi_deg": 58.243379739627436,
+    "a_cos": 5176.030333691149,
+    "b_sin": 8362.212361845528,
+    "n": 793
+   },
+   "change": {
+    "dA_pct": 0.0,
+    "dphi_deg": 0.0,
+    "d_a_cos": 0.0,
+    "d_b_sin": 0.0
+   }
+  },
+  "torque_Nm/back0": {
+   "ref": {
+    "mean": 19449537.99591989,
+    "A": 148234.16784608542,
+    "phi_deg": -16.61440307928154,
+    "a_cos": 142045.4991810141,
+    "b_sin": -42384.48630617031,
+    "n": 794
+   },
+   "new": {
+    "mean": 19449537.99591989,
+    "A": 148234.16784608542,
+    "phi_deg": -16.61440307928154,
+    "a_cos": 142045.4991810141,
+    "b_sin": -42384.48630617031,
+    "n": 794
+   },
+   "change": {
+    "dA_pct": 0.0,
+    "dphi_deg": 0.0,
+    "d_a_cos": 0.0,
+    "d_b_sin": 0.0
+   }
+  },
+  "torque_Nm/back1": {
+   "ref": {
+    "mean": 19449539.16393297,
+    "A": 148233.84931612737,
+    "phi_deg": -16.616500236318966,
+    "a_cos": 142043.64248815196,
+    "b_sin": -42389.59438086691,
+    "n": 794
+   },
+   "new": {
+    "mean": 19449539.16393297,
+    "A": 148233.84931612737,
+    "phi_deg": -16.616500236318966,
+    "a_cos": 142043.64248815196,
+    "b_sin": -42389.59438086691,
+    "n": 794
+   },
+   "change": {
+    "dA_pct": 0.0,
+    "dphi_deg": 0.0,
+    "d_a_cos": 0.0,
+    "d_b_sin": 0.0
+   }
+  },
+  "torque_Nm/back2": {
+   "ref": {
+    "mean": 19449557.822834354,
+    "A": 148243.19457099718,
+    "phi_deg": -16.609324105238002,
+    "a_cos": 142057.9058825377,
+    "b_sin": -42374.47478002039,
+    "n": 793
+   },
+   "new": {
+    "mean": 19449557.822834354,
+    "A": 148243.19457099718,
+    "phi_deg": -16.609324105238002,
+    "a_cos": 142057.9058825377,
+    "b_sin": -42374.47478002039,
+    "n": 793
+   },
+   "change": {
+    "dA_pct": 0.0,
+    "dphi_deg": 0.0,
+    "d_a_cos": 0.0,
+    "d_b_sin": 0.0
+   }
+  }
+ }
+}

@@ -1,0 +1,8 @@
+run /scratch/leahk/eduardo.donestevez/l5_twoway/t26/n20_zhou00_kgu_false-11781410
+windows in bem_report.csv 496, last t 4.96 s, non-finite cells 0; nan/inf lines solid.log 0, fluid.log 0
+iterations: windows 496, mean 6.935, max 30 (window 55), windows at 30: [55, 56], Convergence != 1: [55, 56], windows >= 9 its: 76
+Max Disp / Tip Disp Mag: max over all windows 1.57685, after 1 s 1.00288
+tip Y 13.8793 m, tip X 1.3871 m, thrust 2.2713e+06, torque 1.9577e+07, power 1.5499e+07 at window 496
+K_G: [2026-12-11T10:52:29Z INFO  aeroelast_solvers::petsc::fsi::rotor_fsi] RotorFsi: K_G rebuilt at step 1, ω=0.7917 rad/s, K_G(u)=false, def_ratio=0.0000e0, ||K_G||_F = 8.534e7
+
+# written 2026-12-11T08:18:56-03:00 by: scripts/aeroenv.sh python -I logs/l5_twoway/t26/health_early.py <run> [<11780239>]

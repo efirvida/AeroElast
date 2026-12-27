@@ -1,0 +1,5 @@
+solid.yaml byte-identical to T51
+precice-config.xml byte-identical to T51
+diff fluid.yaml T51 -> T61 (TWEST=box_skin):
+45a46
+>   twist_estimator: box_skin   # T61 (S5 S11): section rotation read on the skin between the outer web junctions (not the T53 box); ring fallback where there is no junction window

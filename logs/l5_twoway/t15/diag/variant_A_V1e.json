@@ -1,0 +1,470 @@
+{
+ "variant": "V1e",
+ "description": "web total thickness floor 0.6 mm (foam ply raised)",
+ "describe": "GmshBladeMesh yaml=IEA-15-240-RWT.yaml sizing=chord-scaled chord_divisions=30 span_aspect=1 min_band_elements=2 min_band_fraction=1 skin_reference=mid eta_bounds=(0.0, 1.0) tip_cap=True",
+ "arrays": "arrays_A.npz",
+ "nodes": 83953,
+ "elements": 85721,
+ "n_free": 503142,
+ "omega": 0.7916813487046279,
+ "eta_k": 0.0079414,
+ "eta_m": 0.11117,
+ "variant_facts": {
+  "variant": "V1e",
+  "description": "web total thickness floor 0.6 mm (foam ply raised)",
+  "raw_elements_before": 85687,
+  "mode": "foam",
+  "floor_mm": 0.6,
+  "n_web_elements_changed": 10,
+  "web_reference": {
+   "web0": {
+    "layers_mm": [
+     [
+      "glass_biax",
+      0.52033
+     ],
+     [
+      "medium_density_foam",
+      20.0
+     ],
+     [
+      "glass_biax",
+      0.52033
+     ]
+    ],
+    "z_ref_top": 109.85740295720451,
+    "n_taper_elements": 216
+   },
+   "web1": {
+    "layers_mm": [
+     [
+      "glass_biax",
+      0.52032
+     ],
+     [
+      "medium_density_foam",
+      20.0
+     ],
+     [
+      "glass_biax",
+      0.52032
+     ]
+    ],
+    "z_ref_top": 109.85418941922599,
+    "n_taper_elements": 167
+   }
+  },
+  "raw_elements_after": 85687,
+  "raw_nodes_after": 83953
+ },
+ "mass_total_kg_abs_rowsum_x": 66861.9971624736,
+ "mass_total_kg_signed_x": 66861.9971624736,
+ "web_info": {
+  "web0": {
+   "n_elements": 7513,
+   "z_end_any_node": 112.24401382206949,
+   "z_end_web_only_nodes": 112.23852065983681,
+   "n_free_end_nodes": 4,
+   "last_row_n_elements": 1,
+   "last_row_thickness_mm_min_max": [
+    0.6000000000000001,
+    0.6000000000000001
+   ],
+   "n_elements_thinner_than_1mm": 36,
+   "n_elements_thinner_than_2mm": 42
+  },
+  "web1": {
+   "n_elements": 7452,
+   "z_end_any_node": 112.24054244089622,
+   "z_end_web_only_nodes": 112.23356995862326,
+   "n_free_end_nodes": 3,
+   "last_row_n_elements": 1,
+   "last_row_thickness_mm_min_max": [
+    0.6000000000000001,
+    0.6000000000000001
+   ],
+   "n_elements_thinner_than_1mm": 32,
+   "n_elements_thinner_than_2mm": 36
+  }
+ },
+ "surfaces": {
+  "skin": 70722,
+  "tip_cap": 34,
+  "web0": 7513,
+  "web1": 7452
+ },
+ "inertia_A": {
+  "negative": 1,
+  "zero": 0,
+  "positive": 503141
+ },
+ "negative_found_of_count": [
+  1,
+  1
+ ],
+ "negative_eigenvalues": [
+  -81516.27307545673
+ ],
+ "negative_modes": [
+  {
+   "omega2": -81516.27307545673,
+   "top_node": 5639,
+   "top_node_share": 0.49812938514303357,
+   "top_node_class": "web_only",
+   "top_node_z": 112.22659747635035,
+   "top_node_surface": "web",
+   "z_support_90_min_max": [
+    112.21962499407736,
+    112.22659747635035
+   ],
+   "n_support_nodes_90": 2,
+   "rotation_fraction": 0.9990928248476687,
+   "share_web_only_nodes": 0.9999999033447016,
+   "share_web_free_end_nodes": 0.9459823435111839,
+   "share_skin_nodes": 6.812213637790324e-08,
+   "share_cap_ring": 1.3969777145302097e-12,
+   "rayleigh_per_unit_mass": {
+    "K": 282692.367382281,
+    "K_G": -364207.59326351323,
+    "K_SP": -1.0471942370332419
+   }
+  }
+ ],
+ "eigenvalues_nearest_zero": [
+  11.596578546904915,
+  18.786993335426335,
+  89.52682682649517,
+  169.08085807610675,
+  327.06990899173377,
+  455.4440282736256,
+  506.1328465111821,
+  537.0246213196548,
+  584.6692641460389,
+  632.9170662913122,
+  667.9841904257037,
+  696.1389725955362,
+  727.5444858140514,
+  819.848651085312,
+  843.2582730738654,
+  943.9258591411933,
+  993.4225028637804,
+  1164.1726013757961,
+  1278.9017693215717,
+  1395.5883844232017,
+  1495.2887046376197,
+  1556.356901480145,
+  1652.7604910850048,
+  1735.4565410425528
+ ],
+ "modes_positive": [
+  {
+   "omega2": 11.596578546904915,
+   "freq_hz": 0.5419822562994446,
+   "flap_frac": 0.9422257794691866,
+   "edge_frac": 0.04691249998604382,
+   "torsion_frac": 2.431338648036036e-05,
+   "flap_over_flap_plus_edge": 0.9525723541789517
+  },
+  {
+   "omega2": 18.786993335426335,
+   "freq_hz": 0.6898406341007515,
+   "flap_frac": 0.047264999338821855,
+   "edge_frac": 0.9514336584827492,
+   "torsion_frac": 0.0005572904615029659,
+   "flap_over_flap_plus_edge": 0.047326587423196766
+  },
+  {
+   "omega2": 89.52682682649517,
+   "freq_hz": 1.5059020603780222,
+   "flap_frac": 0.9731137107726093,
+   "edge_frac": 0.010644696241249899,
+   "torsion_frac": 0.005312894414727153,
+   "flap_over_flap_plus_edge": 0.9891795626188739
+  },
+  {
+   "omega2": 169.08085807610675,
+   "freq_hz": 2.069509161101568,
+   "flap_frac": 0.04557414199563777,
+   "edge_frac": 0.9524697143515675,
+   "torsion_frac": 0.025176653044700334,
+   "flap_over_flap_plus_edge": 0.04566346629539612
+  },
+  {
+   "omega2": 327.06990899173377,
+   "freq_hz": 2.8783289558715386,
+   "flap_frac": 0.9612331820409923,
+   "edge_frac": 0.02234935731306393,
+   "torsion_frac": 0.023464070815562826,
+   "flap_over_flap_plus_edge": 0.9772775985554387
+  },
+  {
+   "omega2": 455.4440282736256,
+   "freq_hz": 3.396547071200328,
+   "flap_frac": 0.9193730684768202,
+   "edge_frac": 0.05859944467978337,
+   "torsion_frac": 0.7604789256099699,
+   "flap_over_flap_plus_edge": 0.9400806833612922
+  },
+  {
+   "omega2": 506.1328465111821,
+   "freq_hz": 3.5805718498858057,
+   "flap_frac": 0.913279368559143,
+   "edge_frac": 0.0627954564746669,
+   "torsion_frac": 0.7240851618430366,
+   "flap_over_flap_plus_edge": 0.9356653251737215
+  },
+  {
+   "omega2": 537.0246213196548,
+   "freq_hz": 3.6882234977420243,
+   "flap_frac": 0.9165198007233497,
+   "edge_frac": 0.05991494084421802,
+   "torsion_frac": 0.7390479419822089,
+   "flap_over_flap_plus_edge": 0.9386390730546615
+  },
+  {
+   "omega2": 584.6692641460389,
+   "freq_hz": 3.848356203711245,
+   "flap_frac": 0.8855974258659973,
+   "edge_frac": 0.09379132262926489,
+   "torsion_frac": 0.8473462845448603,
+   "flap_over_flap_plus_edge": 0.9042348375214987
+  },
+  {
+   "omega2": 632.9170662913122,
+   "freq_hz": 4.00399507692229,
+   "flap_frac": 0.8877855556666532,
+   "edge_frac": 0.0949591072862936,
+   "torsion_frac": 0.7453719818766034,
+   "flap_over_flap_plus_edge": 0.9033735711156539
+  },
+  {
+   "omega2": 667.9841904257037,
+   "freq_hz": 4.113421593646251,
+   "flap_frac": 0.19022294649636506,
+   "edge_frac": 0.8035880115272713,
+   "torsion_frac": 0.07258425183228712,
+   "flap_over_flap_plus_edge": 0.1914075760189403
+  },
+  {
+   "omega2": 696.1389725955362,
+   "freq_hz": 4.199214946955581,
+   "flap_frac": 0.9157544850116239,
+   "edge_frac": 0.05970180453056055,
+   "torsion_frac": 0.6607868964983662,
+   "flap_over_flap_plus_edge": 0.9387960227735261
+  },
+  {
+   "omega2": 727.5444858140514,
+   "freq_hz": 4.292891463079859,
+   "flap_frac": 0.840945289387823,
+   "edge_frac": 0.13338509755896658,
+   "torsion_frac": 0.44638822432276326,
+   "flap_over_flap_plus_edge": 0.8631007517101578
+  },
+  {
+   "omega2": 819.848651085312,
+   "freq_hz": 4.557083380176892,
+   "flap_frac": 0.916953034424521,
+   "edge_frac": 0.059567031780568054,
+   "torsion_frac": 0.3200646504255482,
+   "flap_over_flap_plus_edge": 0.9390007089029364
+  },
+  {
+   "omega2": 843.2582730738654,
+   "freq_hz": 4.6216860111878475,
+   "flap_frac": 0.8733712505975527,
+   "edge_frac": 0.1066939064397475,
+   "torsion_frac": 0.19757026851765516,
+   "flap_over_flap_plus_edge": 0.8911359049205676
+  },
+  {
+   "omega2": 943.9258591411933,
+   "freq_hz": 4.889777227001153,
+   "flap_frac": 0.9297006914074869,
+   "edge_frac": 0.046789002734828215,
+   "torsion_frac": 0.27547214765754124,
+   "flap_over_flap_plus_edge": 0.95208448894494
+  },
+  {
+   "omega2": 993.4225028637804,
+   "freq_hz": 5.016341890438986,
+   "flap_frac": 0.9181679663357415,
+   "edge_frac": 0.05711612670168698,
+   "torsion_frac": 0.6514150668937029,
+   "flap_over_flap_plus_edge": 0.941436421336675
+  },
+  {
+   "omega2": 1164.1726013757961,
+   "freq_hz": 5.430362463394482,
+   "flap_frac": 0.9161912655393198,
+   "edge_frac": 0.05916075725421331,
+   "torsion_frac": 0.6593695847722068,
+   "flap_over_flap_plus_edge": 0.9393441999691872
+  },
+  {
+   "omega2": 1278.9017693215717,
+   "freq_hz": 5.6916570748320225,
+   "flap_frac": 0.9163131686812328,
+   "edge_frac": 0.05833327916072165,
+   "torsion_frac": 0.5939251692606431,
+   "flap_over_flap_plus_edge": 0.9401492928129147
+  },
+  {
+   "omega2": 1395.5883844232017,
+   "freq_hz": 5.945642668947923,
+   "flap_frac": 0.9148754948467331,
+   "edge_frac": 0.06061106636153435,
+   "torsion_frac": 0.6343720241651285,
+   "flap_over_flap_plus_edge": 0.9378658109995287
+  },
+  {
+   "omega2": 1495.2887046376197,
+   "freq_hz": 6.154356616269927,
+   "flap_frac": 0.9464572037216873,
+   "edge_frac": 0.03311115910434462,
+   "torsion_frac": 0.18626673407967007,
+   "flap_over_flap_plus_edge": 0.966198215090553
+  },
+  {
+   "omega2": 1556.356901480145,
+   "freq_hz": 6.278772241208658,
+   "flap_frac": 0.925351126027331,
+   "edge_frac": 0.05221978448058666,
+   "torsion_frac": 0.4696220379104552,
+   "flap_over_flap_plus_edge": 0.9465821006749733
+  },
+  {
+   "omega2": 1652.7604910850048,
+   "freq_hz": 6.470310062779529,
+   "flap_frac": 0.8931858936084167,
+   "edge_frac": 0.08705246047351725,
+   "torsion_frac": 0.6990532459244712,
+   "flap_over_flap_plus_edge": 0.9111925583088938
+  },
+  {
+   "omega2": 1735.4565410425528,
+   "freq_hz": 6.630205707560452,
+   "flap_frac": 0.893245050835264,
+   "edge_frac": 0.08452862788013428,
+   "torsion_frac": 0.424381499829253,
+   "flap_over_flap_plus_edge": 0.9135499045227028
+  }
+ ],
+ "first_modes": {
+  "flap": {
+   "freq_hz": 0.5419822562994446,
+   "omega2": 11.596578546904915,
+   "flap_over_flap_plus_edge": 0.9525723541789517,
+   "torsion_frac": 2.431338648036036e-05
+  },
+  "edge": {
+   "freq_hz": 0.6898406341007515,
+   "omega2": 18.786993335426335,
+   "flap_over_flap_plus_edge": 0.047326587423196766,
+   "torsion_frac": 0.0005572904615029659
+  },
+  "torsion": {
+   "freq_hz": 3.396547071200328,
+   "omega2": 455.4440282736256,
+   "flap_over_flap_plus_edge": 0.9400806833612922,
+   "torsion_frac": 0.7604789256099699
+  }
+ },
+ "m_diag_prod_translational_total_kg": 37.37582143595763,
+ "newmark": {
+  "true_mass": {
+   "label": "(a) true row-sum lumped mass",
+   "steps_requested": 150,
+   "steps_done": 50,
+   "diverged_before_end": true,
+   "growth_rate_per_s_last_third": 85.629173151803,
+   "max_abs_v_start": 0.0005131071519014892,
+   "max_abs_v_end": 530622387769280.1,
+   "max_abs_u_last": 1071248647085.2,
+   "node_dof_of_max_u_last": 33839,
+   "stable": false,
+   "max_abs_v_history": [
+    [
+     1,
+     0.0005131071519014892
+    ],
+    [
+     7,
+     0.05435029031328219
+    ],
+    [
+     13,
+     9.228399964298639
+    ],
+    [
+     19,
+     1571.8807107866521
+    ],
+    [
+     25,
+     267741.82674397924
+    ],
+    [
+     35,
+     1401341427.4394665
+    ]
+   ],
+   "node_of_max_u_last": 5639,
+   "z_of_max_u_node": 112.22659747635035,
+   "class_of_max_u_node": "web_only"
+  },
+  "production_m_diag": {
+   "label": "(b) production m_diag",
+   "steps_requested": 150,
+   "steps_done": 150,
+   "diverged_before_end": false,
+   "growth_rate_per_s_last_third": 0.04422893278333242,
+   "max_abs_v_start": 0.00038945138501903187,
+   "max_abs_v_end": 3.5088704480756784e-05,
+   "max_abs_u_last": 9.448784171540635e-11,
+   "node_dof_of_max_u_last": 468004,
+   "stable": false,
+   "max_abs_v_history": [
+    [
+     1,
+     0.00038945138501903187
+    ],
+    [
+     7,
+     8.880873522382807e-05
+    ],
+    [
+     13,
+     5.2661940447201454e-05
+    ],
+    [
+     19,
+     3.1106734863699504e-05
+    ],
+    [
+     25,
+     2.9712330469860362e-05
+    ],
+    [
+     35,
+     3.114348340558061e-05
+    ],
+    [
+     65,
+     3.3311289755142894e-05
+    ],
+    [
+     95,
+     3.4211284721951306e-05
+    ],
+    [
+     125,
+     3.473800936095992e-05
+    ]
+   ],
+   "node_of_max_u_last": 78000,
+   "z_of_max_u_node": 9.560025628062029,
+   "class_of_max_u_node": "web_only"
+  }
+ }
+}

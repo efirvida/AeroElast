@@ -1,0 +1,107 @@
+{
+ "windows_expected": 1000,
+ "new": {
+  "run": "/scratch/leahk/eduardo.donestevez/l5_twoway/t61/n20_sv_tight10_box_kgu_false-11789159",
+  "its": {
+   "windows": 1000,
+   "converged": 998,
+   "at_cap": 2,
+   "mean": 6.317,
+   "max": 30,
+   "non_converged_windows": [
+    13,
+    14
+   ]
+  },
+  "report_rows": 1000,
+  "t_end": 10.0,
+  "non_finite_cells": 0,
+  "nan_inf_lines": {
+   "solid.log": 0,
+   "fluid.log": 0
+  },
+  "maxU_growth_last5s_over_prev5s_on_span": 1.0001417213664345
+ },
+ "ref": {
+  "run": "/scratch/leahk/eduardo.donestevez/l5_twoway/t51/n20_sv_tight60_kgu_false-11786724",
+  "its": {
+   "windows": 1000,
+   "converged": 999,
+   "at_cap": 1,
+   "mean": 6.417,
+   "max": 30,
+   "non_converged_windows": [
+    44
+   ]
+  },
+  "report_rows": 1000,
+  "t_end": 10.0,
+  "non_finite_cells": 0,
+  "nan_inf_lines": {
+   "solid.log": 0,
+   "fluid.log": 0
+  },
+  "maxU_growth_last5s_over_prev5s_on_span": 1.0009759788689716
+ },
+ "verdict": {
+  "healthy": true,
+  "reached_span": true,
+  "converged_ok": true,
+  "converged": 998,
+  "converged_minimum": 998,
+  "ratio": 0.984416393953561,
+  "ratio_limit": 1.5,
+  "non_finite": 0,
+  "growth_new": 1.0001417213664345,
+  "growth_limit": 1.001,
+  "growth_ok": true
+ },
+ "info": {
+  "ref_non_converged_in_span": [
+   44
+  ],
+  "new_non_converged_in_span": [
+   13,
+   14
+  ],
+  "ref_growth": 1.0009759788689716
+ },
+ "per_window_difference_vs_ref": {
+  "Tip Disp Y [m]": {
+   "last_window": 0.048956411232131215,
+   "max_abs": 0.04947240762452368,
+   "mean_last_20": 0.048861734137560654,
+   "new": 14.60976,
+   "ref": 13.9279
+  },
+  "Tip Disp X [m]": {
+   "last_window": 0.02932950325589908,
+   "max_abs": 0.2269444249741532,
+   "mean_last_20": 0.027128273142620812,
+   "new": 1.441928,
+   "ref": 1.400842
+  },
+  "Thrust [N]": {
+   "last_window": 0.022975924022358533,
+   "max_abs": 0.05256463469842424,
+   "mean_last_20": 0.022970792894701775,
+   "new": 2255087.0,
+   "ref": 2204438.0
+  },
+  "Torque [N.m]": {
+   "last_window": 0.010624997380037141,
+   "max_abs": 0.06329915215575384,
+   "mean_last_20": 0.010866385569406427,
+   "new": 19287010.0,
+   "ref": 19084240.0
+  },
+  "Power [W]": {
+   "last_window": 0.010625046331105911,
+   "max_abs": 0.06329898915139356,
+   "mean_last_20": 0.010866453974136558,
+   "new": 15269170.0,
+   "ref": 15108640.0
+  }
+ },
+ "common_windows": 1000
+}

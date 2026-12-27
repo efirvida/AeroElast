@@ -1,0 +1,71 @@
+============================= test session starts ==============================
+collected 14 items
+
+tests/bem/test_bem_failed_strips.py .F....FFFF...F                       [100%]
+
+=================================== FAILURES ===================================
+__________________ test_a_state_without_failure_reports_none ___________________
+tests/bem/test_bem_failed_strips.py:94: in test_a_state_without_failure_reports_none
+    assert res.root_search_observable is True
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'BEMResult' object has no attribute 'root_search_observable'
+__________ test_a_bypassed_spy_reports_unavailable_not_an_empty_tuple __________
+tests/bem/test_bem_failed_strips.py:160: in test_a_bypassed_spy_reports_unavailable_not_an_empty_tuple
+    assert res.failed_strips is None
+E   assert () is None
+E    +  where () = BEMResult(r=array([  3.97      ,   6.3577551 ,   8.7455102 ,  11.13326531,\n        13.52102041,  15.90877551,  18.2965...046259, CQ=0.0549734314941078, Mb=68213439.71821669, failed_strips=(), failed_sector_strips=(), n_failed_evaluations=0).failed_strips
+_____________ test_unavailable_is_reported_even_without_a_failure ______________
+tests/bem/test_bem_failed_strips.py:171: in test_unavailable_is_reported_even_without_a_failure
+    assert res.root_search_observable is False and res.failed_strips is None
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'BEMResult' object has no attribute 'root_search_observable'
+________________ test_unavailable_logs_one_warning_per_process _________________
+tests/bem/test_bem_failed_strips.py:179: in test_unavailable_logs_one_warning_per_process
+    assert len(warnings_) == 1
+E   assert 0 == 1
+E    +  where 0 = len([])
+__ test_a_ccblade_without_the_module_level_name_is_unavailable_and_left_alone __
+tests/bem/test_bem_failed_strips.py:202: in test_a_ccblade_without_the_module_level_name_is_unavailable_and_left_alone
+    res = bem.compute(V_INF, OMEGA_RPM, 0.0, structural_velocity=_velocity(n, TIP, 0.05))
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/aeroelast/solvers/bem/engine.py:386: in compute
+    return self._compute(v_inf, omega, pitch, azimuth)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/aeroelast/solvers/bem/engine.py:493: in _compute
+    with self._watch_root_searches(failed):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../venv/lib/python3.12/contextlib.py:137: in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+src/aeroelast/solvers/bem/engine.py:436: in _watch_root_searches
+    real_brentq = ccmod.brentq
+                  ^^^^^^^^^^^^
+E   AttributeError: module 'ccblade.ccblade' has no attribute 'brentq'
+___________ test_participant_records_not_observable_instead_of_zero ____________
+tests/bem/test_bem_failed_strips.py:344: in test_participant_records_not_observable_instead_of_zero
+    p.run()
+src/aeroelast/solvers/bem/fsi_participant.py:999: in run
+    self._record_root_failures(bem_result, converged, dt)
+src/aeroelast/solvers/bem/fsi_participant.py:1053: in _record_root_failures
+    real, sector = list(bem_result.failed_strips), list(bem_result.failed_sector_strips)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: 'NoneType' object is not iterable
+=============================== warnings summary ===============================
+tests/bem/test_bem_failed_strips.py::test_compute_reports_strips_whose_root_search_failed
+tests/bem/test_bem_failed_strips.py::test_a_failed_search_that_loads_the_strip_finite_is_reported_too
+tests/bem/test_bem_failed_strips.py::test_all_seventeen_calls_are_counted_on_a_tilted_rotor
+tests/bem/test_bem_failed_strips.py::test_the_watch_is_removed_after_the_call
+tests/bem/test_bem_failed_strips.py::test_the_brentq_spy_is_removed_and_rethrows
+tests/bem/test_bem_failed_strips.py::test_a_bypassed_spy_reports_unavailable_not_an_empty_tuple
+  /scratch/leahk/eduardo.donestevez/fem-shell/.sources/build/ccblade/ccblade/ccblade.py:998: UserWarning: error.  check input values.
+    warnings.warn("error.  check input values.")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/bem/test_bem_failed_strips.py::test_a_state_without_failure_reports_none
+FAILED tests/bem/test_bem_failed_strips.py::test_a_bypassed_spy_reports_unavailable_not_an_empty_tuple
+FAILED tests/bem/test_bem_failed_strips.py::test_unavailable_is_reported_even_without_a_failure
+FAILED tests/bem/test_bem_failed_strips.py::test_unavailable_logs_one_warning_per_process
+FAILED tests/bem/test_bem_failed_strips.py::test_a_ccblade_without_the_module_level_name_is_unavailable_and_left_alone
+FAILED tests/bem/test_bem_failed_strips.py::test_participant_records_not_observable_instead_of_zero
+=================== 6 failed, 8 passed, 6 warnings in 5.35s ====================

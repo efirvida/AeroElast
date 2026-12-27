@@ -1,0 +1,4011 @@
+{
+ "yaml": "case/solid.yaml",
+ "describe": "GmshBladeMesh yaml=IEA-15-240-RWT.yaml sizing=chord-scaled chord_divisions=30 span_aspect=1 min_band_elements=2 min_band_fraction=1 skin_reference=mid eta_bounds=(0.0, 1.0) tip_cap=False",
+ "nodes": 83953,
+ "elements": 85687,
+ "omega": 0.7916813487046279,
+ "eta_k": 0.007941059255969657,
+ "eta_m": 0.11117364604828411,
+ "n_free_dofs": 503142,
+ "asymmetry_A": 4.1202492309839086e-17,
+ "asymmetry_KG": 1.235448806451399e-16,
+ "mesh_facts": {
+  "surfaces": {
+   "skin": 70722,
+   "web0": 7513,
+   "web1": 7452
+  },
+  "z_blade_max_node": 117.00524419744745,
+  "webs": {
+   "web0": {
+    "n_elements": 7513,
+    "z_end_any_node": 112.24401382206949,
+    "z_end_web_only_nodes": 112.23875460047422,
+    "last_rows_z_top": [
+     112.2163,
+     112.222,
+     112.2276,
+     112.2332,
+     112.2388,
+     112.244
+    ],
+    "n_last_row_elements": 5,
+    "last_row_thickness_mm_min_max": [
+     0.31978176612000003,
+     0.31978176612000003
+    ],
+    "n_elements_thinner_than_1mm": 36,
+    "free_end_nodes": [
+     5612,
+     5614,
+     5616,
+     5621
+    ],
+    "last_row_elements": [
+     {
+      "id": 5656,
+      "area_m2": 0.004303767359989981,
+      "aspect_edge": 1.2366721276667807,
+      "z_min": 112.15497403540972,
+      "z_max": 112.2331531336152,
+      "thickness_mm": 0.31978176612000003,
+      "layers": [
+       [
+        "glass_biax",
+        0.0079,
+        0.0
+       ],
+       [
+        "medium_density_foam",
+        0.304,
+        0.0
+       ],
+       [
+        "glass_biax",
+        0.0079,
+        0.0
+       ]
+      ]
+     },
+     {
+      "id": 5657,
+      "area_m2": 0.004303578533083696,
+      "aspect_edge": 1.2366140410744668,
+      "z_min": 112.14936421918985,
+      "z_max": 112.22755166675618,
+      "thickness_mm": 0.31978176612000003,
+      "layers": [
+       [
+        "glass_biax",
+        0.0079,
+        0.0
+       ],
+       [
+        "medium_density_foam",
+        0.304,
+        0.0
+       ],
+       [
+        "glass_biax",
+        0.0079,
+        0.0
+       ]
+      ]
+     },
+     {
+      "id": 5659,
+      "area_m2": 0.00430338970617793,
+      "aspect_edge": 1.2365593848286802,
+      "z_min": 112.14375440296999,
+      "z_max": 112.22195019989714,
+      "thickness_mm": 0.31978176612000003,
+      "layers": [
+       [
+        "glass_biax",
+        0.0079,
+        0.0
+       ],
+       [
+        "medium_density_foam",
+        0.304,
+        0.0
+       ],
+       [
+        "glass_biax",
+        0.0079,
+        0.0
+       ]
+      ]
+     },
+     {
+      "id": 5661,
+      "area_m2": 0.004303956186943408,
+      "aspect_edge": 1.2367336441094277,
+      "z_min": 112.16058385162955,
+      "z_max": 112.23875460047422,
+      "thickness_mm": 0.31978176612000003,
+      "layers": [
+       [
+        "glass_biax",
+        0.0079,
+        0.0
+       ],
+       [
+        "medium_density_foam",
+        0.304,
+        0.0
+       ],
+       [
+        "glass_biax",
+        0.0079,
+        0.0
+       ]
+      ]
+     },
+     {
+      "id": 5666,
+      "area_m2": 0.004056805494037914,
+      "aspect_edge": 1.3119737827629658,
+      "z_min": 112.16619366784938,
+      "z_max": 112.24401382206949,
+      "thickness_mm": 0.31978176612000003,
+      "layers": [
+       [
+        "glass_biax",
+        0.0079,
+        0.0
+       ],
+       [
+        "medium_density_foam",
+        0.304,
+        0.0
+       ],
+       [
+        "glass_biax",
+        0.0079,
+        0.0
+       ]
+      ]
+     }
+    ]
+   },
+   "web1": {
+    "n_elements": 7452,
+    "z_end_any_node": 112.24054244089622,
+    "z_end_web_only_nodes": 112.23375301314901,
+    "last_rows_z_top": [
+     112.1612,
+     112.168,
+     112.2195,
+     112.2266,
+     112.2338,
+     112.2405
+    ],
+    "n_last_row_elements": 4,
+    "last_row_thickness_mm_min_max": [
+     0.31978176612000003,
+     0.31978176612000003
+    ],
+    "n_elements_thinner_than_1mm": 32,
+    "free_end_nodes": [
+     5639,
+     5642,
+     5644
+    ],
+    "last_row_elements": [
+     {
+      "id": 5684,
+      "area_m2": 0.005484364836092014,
+      "aspect_edge": 1.033236473071191,
+      "z_min": 112.15403568168912,
+      "z_max": 112.23375301314901,
+      "thickness_mm": 0.31978176612000003,
+      "layers": [
+       [
+        "glass_biax",
+        0.0079,
+        0.0
+       ],
+       [
+        "medium_density_foam",
+        0.304,
+        0.0
+       ],
+       [
+        "glass_biax",
+        0.0079,
+        0.0
+       ]
+      ]
+     },
+     {
+      "id": 5685,
+      "area_m2": 0.0054840589570097536,
+      "aspect_edge": 1.0332878916216768,
+      "z_min": 112.14688429685239,
+      "z_max": 112.22662082053641,
+      "thickness_mm": 0.31978176612000003,
+      "layers": [
+       [
+        "glass_biax",
+        0.0079,
+        0.0
+       ],
+       [
+        "medium_density_foam",
+        0.304,
+        0.0
+       ],
+       [
+        "glass_biax",
+        0.0079,
+        0.0
+       ]
+      ]
+     },
+     {
+      "id": 5688,
+      "area_m2": 0.0052391820062175866,
+      "aspect_edge": 1.016137537478069,
+      "z_min": 112.14003108337714,
+      "z_max": 112.21948862792372,
+      "thickness_mm": 0.31978176612000003,
+      "layers": [
+       [
+        "glass_biax",
+        0.0079,
+        0.0
+       ],
+       [
+        "medium_density_foam",
+        0.304,
+        0.0
+       ],
+       [
+        "glass_biax",
+        0.0079,
+        0.0
+       ]
+      ]
+     },
+     {
+      "id": 5690,
+      "area_m2": 0.005236635534347303,
+      "aspect_edge": 1.0169927074869884,
+      "z_min": 112.16118706652581,
+      "z_max": 112.24054244089622,
+      "thickness_mm": 0.31978176612000003,
+      "layers": [
+       [
+        "glass_biax",
+        0.0079,
+        0.0
+       ],
+       [
+        "medium_density_foam",
+        0.304,
+        0.0
+       ],
+       [
+        "glass_biax",
+        0.0079,
+        0.0
+       ]
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "M_checks": {
+  "all_nodes": {
+   "n_nodes": 83953,
+   "diag_trans_min": 0.0,
+   "diag_rot_min": 0.0,
+   "n_nonpositive_diag": 576,
+   "lumped_abs_rowsum_trans_min": 0.0
+  },
+  "cap_ring_nodes": {
+   "n_nodes": 0
+  },
+  "web_last_row_nodes": {
+   "n_nodes": 22,
+   "diag_trans_min": 6.514437495572243e-05,
+   "diag_rot_min": 9.746735716331986e-13,
+   "n_nonpositive_diag": 0,
+   "lumped_abs_rowsum_trans_min": 0.00014659784909534503
+  },
+  "web_free_end_nodes": {
+   "n_nodes": 7,
+   "diag_trans_min": 6.515704935058247e-05,
+   "diag_rot_min": 9.748632027059493e-13,
+   "n_nonpositive_diag": 0,
+   "lumped_abs_rowsum_trans_min": 0.00014662632413171026
+  },
+  "n_negative_offdiag_rowsum_rows": 288
+ },
+ "inertia_M": {
+  "negative": 0,
+  "zero": 0,
+  "positive": 503142
+ },
+ "inertia_A": {
+  "negative": 1,
+  "zero": 0,
+  "positive": 503141
+ },
+ "inertia_shifted": {
+  "-25.0": {
+   "negative": 1,
+   "zero": 0,
+   "positive": 503141
+  },
+  "-400.0": {
+   "negative": 1,
+   "zero": 0,
+   "positive": 503141
+  },
+  "-10000.0": {
+   "negative": 1,
+   "zero": 0,
+   "positive": 503141
+  },
+  "-1000000.0": {
+   "negative": 0,
+   "zero": 0,
+   "positive": 503142
+  },
+  "-100000.0": {
+   "negative": 1
+  },
+  "-316227.7660168379": {
+   "negative": 0
+  },
+  "-177827.94100389228": {
+   "negative": 1
+  },
+  "-237137.3705661655": {
+   "negative": 0
+  },
+  "-205352.50264571462": {
+   "negative": 1
+  }
+ },
+ "eigenvalue_brackets": [
+  {
+   "k": 1,
+   "lo": -237137.3705661655,
+   "hi": -205352.50264571462
+  }
+ ],
+ "eigs": {
+  "nev_requested": 8,
+  "lambda_omega2": [
+   -233876.50590122235,
+   11.597300910795422,
+   18.78893935898521,
+   89.5623185282566,
+   169.17974102430145,
+   327.19807111862985,
+   456.51411787850657,
+   506.475699988887,
+   537.5553352684273
+  ],
+  "rel_error": [
+   1.141126215635475e-17,
+   1.5763583254432816e-08,
+   9.951516120267904e-09,
+   1.2404464563946187e-09,
+   6.75379857578319e-10,
+   2.2454767099053527e-10,
+   1.9352044527828437e-11,
+   1.0736474374979559e-11,
+   1.0419224335259962e-11
+  ],
+  "freq_hz_positive": [
+   null,
+   0.5419991363780375,
+   0.6898763612482472,
+   1.5062005280701372,
+   2.0701142244382553,
+   2.878892836284002,
+   3.4005349128073954,
+   3.581784381036762,
+   3.690045488969302
+  ]
+ },
+ "modes": [
+  {
+   "index": 0,
+   "omega2": -233876.50590122235,
+   "rayleigh": {
+    "K": 366186.7652030369,
+    "K_G": -600061.9334363362,
+    "K_SP": -1.337667933559238,
+    "sum": -233876.5059012329
+   },
+   "growth_rate_undamped_per_s": 483.60780173733997,
+   "efold_s_undamped": 0.0020677912895688275,
+   "modal_damping_c_per_s": 2908.021974875212,
+   "growth_rate_rayleigh_per_s": 78.31549784237654,
+   "n_support_nodes_90pct": 2,
+   "z_support_min_max": [
+    112.21948862792372,
+    112.22662082053641
+   ],
+   "z_weighted_mean": 112.22258338891048,
+   "weight_share_by_node_class": {
+    "skin": 1.7427762436795827e-07,
+    "cap_ring": 0.0,
+    "web_only": 0.9999997913665676,
+    "web_skin_joint": 3.435580791677534e-08
+   },
+   "support_node_class_counts": {
+    "skin": 0,
+    "cap_ring": 0,
+    "web_only": 2,
+    "web_skin_joint": 0
+   },
+   "weight_share_on_web_free_end_nodes": 0.9887718971304914,
+   "weight_share_on_web_last_row_nodes": 0.9988853646761561,
+   "weight_share_on_cap_ring_nodes": 0.0,
+   "dof_family_share": {
+    "translation": 0.0004318115458645523,
+    "rotation": 0.9995681884541353
+   },
+   "probe_node": {
+    "id": 5639,
+    "weight_share": 0.524195706723226,
+    "rank": 0,
+    "in_support_90pct": true,
+    "z_blade": 112.22662082053641,
+    "class": "web_only"
+   },
+   "te_distance_median_support": 0.4676605679548522,
+   "top_nodes": [
+    {
+     "node": 5639,
+     "weight_share": 0.524195706723226,
+     "z_blade": 112.22662082053641,
+     "xyz_blade": [
+      -0.35207,
+      -3.51138,
+      112.22662
+     ],
+     "class": "web_only",
+     "te_distance": 0.4677423463660905,
+     "dof_amp_rel": [
+      -0.0199,
+      -0.0005,
+      -0.0001,
+      0.0179,
+      -0.6511,
+      -1.0
+     ],
+     "elements": [
+      {
+       "id": 5684,
+       "surface": "web1",
+       "n_nodes": 4,
+       "thickness_mm": 0.31978176612000003,
+       "layup_set": "SEC68110",
+       "layers_mat_mm_deg": [
+        [
+         "glass_biax",
+         0.0079,
+         0.0
+        ],
+        [
+         "medium_density_foam",
+         0.304,
+         0.0
+        ],
+        [
+         "glass_biax",
+         0.0079,
+         0.0
+        ]
+       ],
+       "area_m2": 0.005484364836092014,
+       "edge_min_m": 0.07291385955041171,
+       "edge_max_m": 0.07533725907987557,
+       "aspect_edge": 1.033236473071191
+      },
+      {
+       "id": 5685,
+       "surface": "web1",
+       "n_nodes": 4,
+       "thickness_mm": 0.31978176612000003,
+       "layup_set": "SEC68110",
+       "layers_mat_mm_deg": [
+        [
+         "glass_biax",
+         0.0079,
+         0.0
+        ],
+        [
+         "medium_density_foam",
+         0.304,
+         0.0
+        ],
+        [
+         "glass_biax",
+         0.0079,
+         0.0
+        ]
+       ],
+       "area_m2": 0.0054840589570097536,
+       "edge_min_m": 0.0729102312057858,
+       "edge_max_m": 0.07533725908027539,
+       "aspect_edge": 1.0332878916216768
+      }
+     ]
+    },
+    {
+     "node": 5642,
+     "weight_share": 0.45207999009695216,
+     "z_blade": 112.21948862792372,
+     "xyz_blade": [
+      -0.35033,
+      -3.58612,
+      112.21949
+     ],
+     "class": "web_only",
+     "te_distance": 0.46757878954361387,
+     "dof_amp_rel": [
+      -0.0276,
+      -0.0008,
+      -0.0002,
+      0.0267,
+      -1.0,
+      0.6037
+     ],
+     "elements": [
+      {
+       "id": 5685,
+       "surface": "web1",
+       "n_nodes": 4,
+       "thickness_mm": 0.31978176612000003,
+       "layup_set": "SEC68110",
+       "layers_mat_mm_deg": [
+        [
+         "glass_biax",
+         0.0079,
+         0.0
+        ],
+        [
+         "medium_density_foam",
+         0.304,
+         0.0
+        ],
+        [
+         "glass_biax",
+         0.0079,
+         0.0
+        ]
+       ],
+       "area_m2": 0.0054840589570097536,
+       "edge_min_m": 0.0729102312057858,
+       "edge_max_m": 0.07533725908027539,
+       "aspect_edge": 1.0332878916216768
+      },
+      {
+       "id": 5688,
+       "surface": "web1",
+       "n_nodes": 4,
+       "thickness_mm": 0.31978176612000003,
+       "layup_set": "SEC68110",
+       "layers_mat_mm_deg": [
+        [
+         "glass_biax",
+         0.0079,
+         0.0
+        ],
+        [
+         "medium_density_foam",
+         0.304,
+         0.0
+        ],
+        [
+         "glass_biax",
+         0.0079,
+         0.0
+        ]
+       ],
+       "area_m2": 0.0052391820062175866,
+       "edge_min_m": 0.07175232536605253,
+       "edge_max_m": 0.0729102312057858,
+       "aspect_edge": 1.016137537478069
+      }
+     ]
+    },
+    {
+     "node": 5644,
+     "weight_share": 0.01249620003436184,
+     "z_blade": 112.23375301314901,
+     "xyz_blade": [
+      -0.3538,
+      -3.43665,
+      112.23375
+     ],
+     "class": "web_only",
+     "te_distance": 0.4679956958136718,
+     "dof_amp_rel": [
+      0.0338,
+      0.0006,
+      0.0002,
+      0.0005,
+      0.0863,
+      1.0
+     ],
+     "elements": [
+      {
+       "id": 5684,
+       "surface": "web1",
+       "n_nodes": 4,
+       "thickness_mm": 0.31978176612000003,
+       "layup_set": "SEC68110",
+       "layers_mat_mm_deg": [
+        [
+         "glass_biax",
+         0.0079,
+         0.0
+        ],
+        [
+         "medium_density_foam",
+         0.304,
+         0.0
+        ],
+        [
+         "glass_biax",
+         0.0079,
+         0.0
+        ]
+       ],
+       "area_m2": 0.005484364836092014,
+       "edge_min_m": 0.07291385955041171,
+       "edge_max_m": 0.07533725907987557,
+       "aspect_edge": 1.033236473071191
+      },
+      {
+       "id": 5690,
+       "surface": "web1",
+       "n_nodes": 4,
+       "thickness_mm": 0.31978176612000003,
+       "layup_set": "SEC68110",
+       "layers_mat_mm_deg": [
+        [
+         "glass_biax",
+         0.0079,
+         0.0
+        ],
+        [
+         "medium_density_foam",
+         0.304,
+         0.0
+        ],
+        [
+         "glass_biax",
+         0.0079,
+         0.0
+        ]
+       ],
+       "area_m2": 0.005236635534347303,
+       "edge_min_m": 0.07170552735498596,
+       "edge_max_m": 0.07292399840652948,
+       "aspect_edge": 1.0169927074869884
+      }
+     ]
+    },
+    {
+     "node": 5711,
+     "weight_share": 0.003733578149505887,
+     "z_blade": 112.15403568168912,
+     "xyz_blade": [
+      -0.35213,
+      -3.50447,
+      112.15404
+     ],
+     "class": "web_only",
+     "te_distance": 0.46817906407757043,
+     "dof_amp_rel": [
+      0.0626,
+      0.0013,
+      0.0003,
+      -0.0116,
+      1.0,
+      0.3794
+     ],
+     "elements": [
+      {
+       "id": 5684,
+       "surface": "web1",
+       "n_nodes": 4,
+       "thickness_mm": 0.31978176612000003,
+       "layup_set": "SEC68110",
+       "layers_mat_mm_deg": [
+        [
+         "glass_biax",
+         0.0079,
+         0.0
+        ],
+        [
+         "medium_density_foam",
+         0.304,
+         0.0
+        ],
+        [
+         "glass_biax",
+         0.0079,
+         0.0
+        ]
+       ],
+       "area_m2": 0.005484364836092014,
+       "edge_min_m": 0.07291385955041171,
+       "edge_max_m": 0.07533725907987557,
+       "aspect_edge": 1.033236473071191
+      },
+      {
+       "id": 5685,
+       "surface": "web1",
+       "n_nodes": 4,
+       "thickness_mm": 0.31978176612000003,
+       "layup_set": "SEC68110",
+       "layers_mat_mm_deg": [
+        [
+         "glass_biax",
+         0.0079,
+         0.0
+        ],
+        [
+         "medium_density_foam",
+         0.304,
+         0.0
+        ],
+        [
+         "glass_biax",
+         0.0079,
+         0.0
+        ]
+       ],
+       "area_m2": 0.0054840589570097536,
+       "edge_min_m": 0.0729102312057858,
+       "edge_max_m": 0.07533725908027539,
+       "aspect_edge": 1.0332878916216768
+      },
+      {
+       "id": 5758,
+       "surface": "web1",
+       "n_nodes": 4,
+       "thickness_mm": 0.9487455719200001,
+       "layup_set": "SEC75298",
+       "layers_mat_mm_deg": [
+        [
+         "glass_biax",
+         0.0234,
+         0.0
+        ],
+        [
+         "medium_density_foam",
+         0.9019,
+         0.0
+        ],
+        [
+         "glass_biax",
+         0.0234,
+         0.0
+        ]
+       ],
+       "area_m2": 0.005319702717622558,
+       "edge_min_m": 0.07007662498120223,
+       "edge_max_m": 0.07558536529245997,
+       "aspect_edge": 1.0786102400441722
+      },
+      {
+       "id": 5759,
+       "surface": "web1",
+       "n_nodes": 4,
+       "thickness_mm": 0.94876460591,
+       "layup_set": "SEC75321",
+       "layers_mat_mm_deg": [
+        [
+         "glass_biax",
+         0.0234,
+         0.0
+        ],
+        [
+         "medium_density_foam",
+         0.9019,
+         0.0
+        ],
+        [
+         "glass_biax",
+         0.0234,
+         0.0
+        ]
+       ],
+       "area_m2": 0.005319745522495758,
+       "edge_min_m": 0.07007662498120223,
+       "edge_max_m": 0.07558596044070416,
+       "aspect_edge": 1.0786187328653425
+      }
+     ]
+    },
+    {
+     "node": 5713,
+     "weight_share": 0.0035030732896958335,
+     "z_blade": 112.14688429685239,
+     "xyz_blade": [
+      -0.35041,
+      -3.57944,
+      112.14688
+     ],
+     "class": "web_only",
+     "te_distance": 0.4680902909518515,
+     "dof_amp_rel": [
+      0.0396,
+      0.0011,
+      -0.0001,
+      -0.0145,
+      0.643,
+      -1.0
+     ],
+     "elements": [
+      {
+       "id": 5685,
+       "surface": "web1",
+       "n_nodes": 4,
+       "thickness_mm": 0.31978176612000003,
+       "layup_set": "SEC68110",
+       "layers_mat_mm_deg": [
+        [
+         "glass_biax",
+         0.0079,
+         0.0
+        ],
+        [
+         "medium_density_foam",
+         0.304,
+         0.0
+        ],
+        [
+         "glass_biax",
+         0.0079,
+         0.0
+        ]
+       ],
+       "area_m2": 0.0054840589570097536,
+       "edge_min_m": 0.0729102312057858,
+       "edge_max_m": 0.07533725908027539,
+       "aspect_edge": 1.0332878916216768
+      },
+      {
+       "id": 5688,
+       "surface": "web1",
+       "n_nodes": 4,
+       "thickness_mm": 0.31978176612000003,
+       "layup_set": "SEC68110",
+       "layers_mat_mm_deg": [
+        [
+         "glass_biax",
+         0.0079,
+         0.0
+        ],
+        [
+         "medium_density_foam",
+         0.304,
+         0.0
+        ],
+        [
+         "glass_biax",
+         0.0079,
+         0.0
+        ]
+       ],
+       "area_m2": 0.0052391820062175866,
+       "edge_min_m": 0.07175232536605253,
+       "edge_max_m": 0.0729102312057858,
+       "aspect_edge": 1.016137537478069
+      },
+      {
+       "id": 5759,
+       "surface": "web1",
+       "n_nodes": 4,
+       "thickness_mm": 0.94876460591,
+       "layup_set": "SEC75321",
+       "layers_mat_mm_deg": [
+        [
+         "glass_biax",
+         0.0234,
+         0.0
+        ],
+        [
+         "medium_density_foam",
+         0.9019,
+         0.0
+        ],
+        [
+         "glass_biax",
+         0.0234,
+         0.0
+        ]
+       ],
+       "area_m2": 0.005319745522495758,
+       "edge_min_m": 0.07007662498120223,
+       "edge_max_m": 0.07558596044070416,
+       "aspect_edge": 1.0786187328653425
+      },
+      {
+       "id": 5761,
+       "surface": "web1",
+       "n_nodes": 4,
+       "thickness_mm": 0.95526532817,
+       "layup_set": "SEC75344",
+       "layers_mat_mm_deg": [
+        [
+         "glass_biax",
+         0.0236,
+         0.0
+        ],
+        [
+         "medium_density_foam",
+         0.9081,
+         0.0
+        ],
+        [
+         "glass_biax",
+         0.0236,
+         0.0
+        ]
+       ],
+       "area_m2": 0.005187478189771459,
+       "edge_min_m": 0.07092181040681632,
+       "edge_max_m": 0.07303466455535106,
+       "aspect_edge": 1.0297913171761288
+      }
+     ]
+    },
+    {
+     "node": 5715,
+     "weight_share": 0.002876785694629278,
+     "z_blade": 112.16118706652581,
+     "xyz_blade": [
+      -0.35386,
+      -3.42949,
+      112.16119
+     ],
+     "class": "web_only",
+     "te_distance": 0.4683850128451653,
+     "dof_amp_rel": [
+      0.0323,
+      0.0005,
+      0.0002,
+      -0.0112,
+      0.5491,
+      1.0
+     ],
+     "elements": [
+      {
+       "id": 5684,
+       "surface": "web1",
+       "n_nodes": 4,
+       "thickness_mm": 0.31978176612000003,
+       "layup_set": "SEC68110",
+       "layers_mat_mm_deg": [
+        [
+         "glass_biax",
+         0.0079,
+         0.0
+        ],
+        [
+         "medium_density_foam",
+         0.304,
+         0.0
+        ],
+        [
+         "glass_biax",
+         0.0079,
+         0.0
+        ]
+       ],
+       "area_m2": 0.005484364836092014,
+       "edge_min_m": 0.07291385955041171,
+       "edge_max_m": 0.07533725907987557,
+       "aspect_edge": 1.033236473071191
+      },
+      {
+       "id": 5690,
+       "surface": "web1",
+       "n_nodes": 4,
+       "thickness_mm": 0.31978176612000003,
+       "layup_set": "SEC68110",
+       "layers_mat_mm_deg": [
+        [
+         "glass_biax",
+         0.0079,
+         0.0
+        ],
+        [
+         "medium_density_foam",
+         0.304,
+         0.0
+        ],
+        [
+         "glass_biax",
+         0.0079,
+         0.0
+        ]
+       ],
+       "area_m2": 0.005236635534347303,
+       "edge_min_m": 0.07170552735498596,
+       "edge_max_m": 0.07292399840652948,
+       "aspect_edge": 1.0169927074869884
+      },
+      {
+       "id": 5758,
+       "surface": "web1",
+       "n_nodes": 4,
+       "thickness_mm": 0.9487455719200001,
+       "layup_set": "SEC75298",
+       "layers_mat_mm_deg": [
+        [
+         "glass_biax",
+         0.0234,
+         0.0
+        ],
+        [
+         "medium_density_foam",
+         0.9019,
+         0.0
+        ],
+        [
+         "glass_biax",
+         0.0234,
+         0.0
+        ]
+       ],
+       "area_m2": 0.005319702717622558,
+       "edge_min_m": 0.07007662498120223,
+       "edge_max_m": 0.07558536529245997,
+       "aspect_edge": 1.0786102400441722
+      },
+      {
+       "id": 5763,
+       "surface": "web1",
+       "n_nodes": 4,
+       "thickness_mm": 0.95524629418,
+       "layup_set": "SEC75275",
+       "layers_mat_mm_deg": [
+        [
+         "glass_biax",
+         0.0236,
+         0.0
+        ],
+        [
+         "medium_density_foam",
+         0.908,
+         0.0
+        ],
+        [
+         "glass_biax",
+         0.0236,
+         0.0
+        ]
+       ],
+       "area_m2": 0.005184615227208796,
+       "edge_min_m": 0.07092094631415481,
+       "edge_max_m": 0.07305048564616014,
+       "aspect_edge": 1.030026944685315
+      }
+     ]
+    },
+    {
+     "node": 5783,
+     "weight_share": 0.0005743329202496908,
+     "z_blade": 112.08427467414289,
+     "xyz_blade": [
+      -0.3522,
+      -3.49782,
+      112.08427
+     ],
+     "class": "web_only",
+     "te_distance": 0.46861419991096653,
+     "dof_amp_rel": [
+      0.043,
+      0.001,
+      0.0,
+      -0.027,
+      1.0,
+      0.9169
+     ],
+     "elements": [
+      {
+       "id": 5758,
+       "surface": "web1",
+       "n_nodes": 4,
+       "thickness_mm": 0.9487455719200001,
+       "layup_set": "SEC75298",
+       "layers_mat_mm_deg": [
+        [
+         "glass_biax",
+         0.0234,
+         0.0
+        ],
+        [
+         "medium_density_foam",
+         0.9019,
+         0.0
+        ],
+        [
+         "glass_biax",
+         0.0234,
+         0.0
+        ]
+       ],
+       "area_m2": 0.005319702717622558,
+       "edge_min_m": 0.07007662498120223,
+       "edge_max_m": 0.07558536529245997,
+       "aspect_edge": 1.0786102400441722
+      },
+      {
+       "id": 5759,
+       "surface": "web1",
+       "n_nodes": 4,
+       "thickness_mm": 0.94876460591,
+       "layup_set": "SEC75321",
+       "layers_mat_mm_deg": [
+        [
+         "glass_biax",
+         0.0234,
+         0.0
+        ],
+        [
+         "medium_density_foam",
+         0.9019,
+         0.0
+        ],
+        [
+         "glass_biax",
+         0.0234,
+         0.0
+        ]
+       ],
+       "area_m2": 0.005319745522495758,
+       "edge_min_m": 0.07007662498120223,
+       "edge_max_m": 0.07558596044070416,
+       "aspect_edge": 1.0786187328653425
+      },
+      {
+       "id": 5832,
+       "surface": "web1",
+       "n_nodes": 4,
+       "thickness_mm": 1.5598170807699998,
+       "layup_set": "SEC75297",
+       "layers_mat_mm_deg": [
+        [
+         "glass_biax",
+         0.0385,
+         0.0
+        ],
+        [
+         "medium_density_foam",
+         1.4827,
+         0.0
+        ],
+        [
+         "glass_biax",
+         0.0385,
+         0.0
+        ]
+       ],
+       "area_m2": 0.005210600287888442,
+       "edge_min_m": 0.06857891791860979,
+       "edge_max_m": 0.07582786033005844,
+       "aspect_edge": 1.1057021987435232
+      },
+      {
+       "id": 5833,
+       "surface": "web1",
+       "n_nodes": 4,
+       "thickness_mm": 1.5598710589900002,
+       "layup_set": "SEC75320",
+       "layers_mat_mm_deg": [
+        [
+         "glass_biax",
+         0.0385,
+         0.0
+        ],
+        [
+         "medium_density_foam",
+         1.4828,
+         0.0
+        ],
+        [
+         "glass_biax",
+         0.0385,
+         0.0
+        ]
+       ],
+       "area_m2": 0.00521062050900644,
+       "edge_min_m": 0.06857891791860979,
+       "edge_max_m": 0.07582912416081748,
+       "aspect_edge": 1.1057206275959663
+      }
+     ]
+    },
+    {
+     "node": 5785,
+     "weight_share": 0.0004723332654624574,
+     "z_blade": 112.0762591987438,
+     "xyz_blade": [
+      -0.35047,
+      -3.57296,
+      112.07626
+     ],
+     "class": "web_only",
+     "te_distance": 0.4684092497236466,
+     "dof_amp_rel": [
+      0.0374,
+      0.001,
+      0.0,
+      -0.0144,
+      1.0,
+      -0.8358
+     ],
+     "elements": [
+      {
+       "id": 5759,
+       "surface": "web1",
+       "n_nodes": 4,
+       "thickness_mm": 0.94876460591,
+       "layup_set": "SEC75321",
+       "layers_mat_mm_deg": [
+        [
+         "glass_biax",
+         0.0234,
+         0.0
+        ],
+        [
+         "medium_density_foam",
+         0.9019,
+         0.0
+        ],
+        [
+         "glass_biax",
+         0.0234,
+         0.0
+        ]
+       ],
+       "area_m2": 0.005319745522495758,
+       "edge_min_m": 0.07007662498120223,
+       "edge_max_m": 0.07558596044070416,
+       "aspect_edge": 1.0786187328653425
+      },
+      {
+       "id": 5761,
+       "surface": "web1",
+       "n_nodes": 4,
+       "thickness_mm": 0.95526532817,
+       "layup_set": "SEC75344",
+       "layers_mat_mm_deg": [
+        [
+         "glass_biax",
+         0.0236,
+         0.0
+        ],
+        [
+         "medium_density_foam",
+         0.9081,
+         0.0
+        ],
+        [
+         "glass_biax",
+         0.0236,
+         0.0
+        ]
+       ],
+       "area_m2": 0.005187478189771459,
+       "edge_min_m": 0.07092181040681632,
+       "edge_max_m": 0.07303466455535106,
+       "aspect_edge": 1.0297913171761288
+      },
+      {
+       "id": 5833,
+       "surface": "web1",
+       "n_nodes": 4,
+       "thickness_mm": 1.5598710589900002,
+       "layup_set": "SEC75320",
+       "layers_mat_mm_deg": [
+        [
+         "glass_biax",
+         0.0385,
+         0.0
+        ],
+        [
+         "medium_density_foam",
+         1.4828,
+         0.0
+        ],
+        [
+         "glass_biax",
+         0.0385,
+         0.0
+        ]
+       ],
+       "area_m2": 0.00521062050900644,
+       "edge_min_m": 0.06857891791860979,
+       "edge_max_m": 0.07582912416081748,
+       "aspect_edge": 1.1057206275959663
+      },
+      {
+       "id": 5835,
+       "surface": "web1",
+       "n_nodes": 4,
+       "thickness_mm": 1.58293727884,
+       "layup_set": "SEC75343",
+       "layers_mat_mm_deg": [
+        [
+         "glass_biax",
+         0.0391,
+         0.0
+        ],
+        [
+         "medium_density_foam",
+         1.5047,
+         0.0
+        ],
+        [
+         "glass_biax",
+         0.0391,
+         0.0
+        ]
+       ],
+       "area_m2": 0.005140876636108106,
+       "edge_min_m": 0.06909193462709921,
+       "edge_max_m": 0.07316226733281632,
+       "aspect_edge": 1.0589118357690428
+      }
+     ]
+    }
+   ],
+   "top_elements_by_mean_node_weight": [
+    {
+     "id": 5685,
+     "surface": "web1",
+     "thickness_mm": 0.31978176612000003,
+     "area_m2": 0.0054840589570097536,
+     "edge_min_m": 0.0729102312057858,
+     "edge_max_m": 0.07533725908027539,
+     "aspect_edge": 1.0332878916216768
+    },
+    {
+     "id": 5684,
+     "surface": "web1",
+     "thickness_mm": 0.31978176612000003,
+     "area_m2": 0.005484364836092014,
+     "edge_min_m": 0.07291385955041171,
+     "edge_max_m": 0.07533725907987557,
+     "aspect_edge": 1.033236473071191
+    },
+    {
+     "id": 5688,
+     "surface": "web1",
+     "thickness_mm": 0.31978176612000003,
+     "area_m2": 0.0052391820062175866,
+     "edge_min_m": 0.07175232536605253,
+     "edge_max_m": 0.0729102312057858,
+     "aspect_edge": 1.016137537478069
+    },
+    {
+     "id": 5690,
+     "surface": "web1",
+     "thickness_mm": 0.31978176612000003,
+     "area_m2": 0.005236635534347303,
+     "edge_min_m": 0.07170552735498596,
+     "edge_max_m": 0.07292399840652948,
+     "aspect_edge": 1.0169927074869884
+    },
+    {
+     "id": 5759,
+     "surface": "web1",
+     "thickness_mm": 0.94876460591,
+     "area_m2": 0.005319745522495758,
+     "edge_min_m": 0.07007662498120223,
+     "edge_max_m": 0.07558596044070416,
+     "aspect_edge": 1.0786187328653425
+    },
+    {
+     "id": 5758,
+     "surface": "web1",
+     "thickness_mm": 0.9487455719200001,
+     "area_m2": 0.005319702717622558,
+     "edge_min_m": 0.07007662498120223,
+     "edge_max_m": 0.07558536529245997,
+     "aspect_edge": 1.0786102400441722
+    },
+    {
+     "id": 5761,
+     "surface": "web1",
+     "thickness_mm": 0.95526532817,
+     "area_m2": 0.005187478189771459,
+     "edge_min_m": 0.07092181040681632,
+     "edge_max_m": 0.07303466455535106,
+     "aspect_edge": 1.0297913171761288
+    },
+    {
+     "id": 5763,
+     "surface": "web1",
+     "thickness_mm": 0.95524629418,
+     "area_m2": 0.005184615227208796,
+     "edge_min_m": 0.07092094631415481,
+     "edge_max_m": 0.07305048564616014,
+     "aspect_edge": 1.030026944685315
+    }
+   ]
+  },
+  {
+   "index": 1,
+   "omega2": 11.597300910795422,
+   "rayleigh": {
+    "K": 10.611429799377037,
+    "K_G": 1.022083815403593,
+    "K_SP": -0.03621270735987905,
+    "sum": 11.597300907420752
+   },
+   "freq_hz": 0.5419991363780375,
+   "n_support_nodes_90pct": 32065,
+   "z_support_min_max": [
+    82.8939788476356,
+    117.00524419744745
+   ],
+   "z_weighted_mean": 102.26513471784746,
+   "weight_share_by_node_class": {
+    "skin": 0.8633585757853982,
+    "cap_ring": 0.0,
+    "web_only": 0.09837298651414642,
+    "web_skin_joint": 0.03826843770045518
+   },
+   "support_node_class_counts": {
+    "skin": 27303,
+    "cap_ring": 0,
+    "web_only": 3387,
+    "web_skin_joint": 1375
+   },
+   "weight_share_on_web_free_end_nodes": 0.000688010435098189,
+   "weight_share_on_web_last_row_nodes": 0.001492342178617675,
+   "weight_share_on_cap_ring_nodes": 0.0,
+   "dof_family_share": {
+    "translation": 0.9984363705525084,
+    "rotation": 0.0015636294474915813
+   },
+   "probe_node": {
+    "id": 5639,
+    "weight_share": 0.00014249930585580602,
+    "rank": 2,
+    "in_support_90pct": true,
+    "z_blade": 112.22662082053641,
+    "class": "web_only"
+   },
+   "te_distance_median_support": 0.43667861086635573,
+   "top_nodes": [
+    {
+     "node": 5642,
+     "weight_share": 0.0002187776784603151,
+     "z_blade": 112.21948862792372,
+     "xyz_blade": [
+      -0.35033,
+      -3.58612,
+      112.21949
+     ],
+     "class": "web_only",
+     "te_distance": 0.46757878954361387,
+     "dof_amp_rel": [
+      -0.0882,
+      -0.4775,
+      -0.0617,
+      0.0408,
+      -1.0,
+      -0.2001
+     ],
+     "elements": [
+      {
+       "id": 5685,
+       "surface": "web1",
+       "n_nodes": 4,
+       "thickness_mm": 0.31978176612000003,
+       "layup_set": "SEC68110",
+       "layers_mat_mm_deg": [
+        [
+         "glass_biax",
+         0.0079,
+         0.0
+        ],
+        [
+         "medium_density_foam",
+         0.304,
+         0.0
+        ],
+        [
+         "glass_biax",
+         0.0079,
+         0.0
+        ]
+       ],
+       "area_m2": 0.0054840589570097536,
+       "edge_min_m": 0.0729102312057858,
+       "edge_max_m": 0.07533725908027539,
+       "aspect_edge": 1.0332878916216768
+      },
+      {
+       "id": 5688,
+       "surface": "web1",
+       "n_nodes": 4,
+       "thickness_mm": 0.31978176612000003,
+       "layup_set": "SEC68110",
+       "layers_mat_mm_deg": [
+        [
+         "glass_biax",
+         0.0079,
+         0.0
+        ],
+        [
+         "medium_density_foam",
+         0.304,
+         0.0
+        ],
+        [
+         "glass_biax",
+         0.0079,
+         0.0
+        ]
+       ],
+       "area_m2": 0.0052391820062175866,
+       "edge_min_m": 0.07175232536605253,
+       "edge_max_m": 0.0729102312057858,
+       "aspect_edge": 1.016137537478069
+      }
+     ]
+    },
+    {
+     "node": 5644,
+     "weight_share": 0.00016400397081296438,
+     "z_blade": 112.23375301314901,
+     "xyz_blade": [
+      -0.3538,
+      -3.43665,
+      112.23375
+     ],
+     "class": "web_only",
+     "te_distance": 0.4679956958136718,
+     "dof_amp_rel": [
+      -0.0887,
+      -0.6412,
+      -0.0809,
+      0.0037,
+      0.5553,
+      1.0
+     ],
+     "elements": [
+      {
+       "id": 5684,
+       "surface": "web1",
+       "n_nodes": 4,
+       "thickness_mm": 0.31978176612000003,
+       "layup_set": "SEC68110",
+       "layers_mat_mm_deg": [
+        [
+         "glass_biax",
+         0.0079,
+         0.0
+        ],
+        [
+         "medium_density_foam",
+         0.304,
+         0.0
+        ],
+        [
+         "glass_biax",
+         0.0079,
+         0.0
+        ]
+       ],
+       "area_m2": 0.005484364836092014,
+       "edge_min_m": 0.07291385955041171,
+       "edge_max_m": 0.07533725907987557,
+       "aspect_edge": 1.033236473071191
+      },
+      {
+       "id": 5690,
+       "surface": "web1",
+       "n_nodes": 4,
+       "thickness_mm": 0.31978176612000003,
+       "layup_set": "SEC68110",
+       "layers_mat_mm_deg": [
+        [
+         "glass_biax",
+         0.0079,
+         0.0
+        ],
+        [
+         "medium_density_foam",
+         0.304,
+         0.0
+        ],
+        [
+         "glass_biax",
+         0.0079,
+         0.0
+        ]
+       ],
+       "area_m2": 0.005236635534347303,
+       "edge_min_m": 0.07170552735498596,
+       "edge_max_m": 0.07292399840652948,
+       "aspect_edge": 1.0169927074869884
+      }
+     ]
+    },
+    {
+     "node": 5639,
+     "weight_share": 0.00014249930585580602,
+     "z_blade": 112.22662082053641,
+     "xyz_blade": [
+      -0.35207,
+      -3.51138,
+      112.22662
+     ],
+     "class": "web_only",
+     "te_distance": 0.4677423463660905,
+     "dof_amp_rel": [
+      -0.0937,
+      -0.7016,
+      -0.0896,
+      0.0291,
+      -0.5438,
+      -1.0
+     ],
+     "elements": [
+      {
+       "id": 5684,
+       "surface": "web1",
+       "n_nodes": 4,
+       "thickness_mm": 0.31978176612000003,
+       "layup_set": "SEC68110",
+       "layers_mat_mm_deg": [
+        [
+         "glass_biax",
+         0.0079,
+         0.0
+        ],
+        [
+         "medium_density_foam",
+         0.304,
+         0.0
+        ],
+        [
+         "glass_biax",
+         0.0079,
+         0.0
+        ]
+       ],
+       "area_m2": 0.005484364836092014,
+       "edge_min_m": 0.07291385955041171,
+       "edge_max_m": 0.07533725907987557,
+       "aspect_edge": 1.033236473071191
+      },
+      {
+       "id": 5685,
+       "surface": "web1",
+       "n_nodes": 4,
+       "thickness_mm": 0.31978176612000003,
+       "layup_set": "SEC68110",
+       "layers_mat_mm_deg": [
+        [
+         "glass_biax",
+         0.0079,
+         0.0
+        ],
+        [
+         "medium_density_foam",
+         0.304,
+         0.0
+        ],
+        [
+         "glass_biax",
+         0.0079,
+         0.0
+        ]
+       ],
+       "area_m2": 0.0054840589570097536,
+       "edge_min_m": 0.0729102312057858,
+       "edge_max_m": 0.07533725908027539,
+       "aspect_edge": 1.0332878916216768
+      }
+     ]
+    },
+    {
+     "node": 5711,
+     "weight_share": 0.00014044954684350823,
+     "z_blade": 112.15403568168912,
+     "xyz_blade": [
+      -0.35213,
+      -3.50447,
+      112.15404
+     ],
+     "class": "web_only",
+     "te_distance": 0.46817906407757043,
+     "dof_amp_rel": [
+      -0.1025,
+      -0.7462,
+      -0.0953,
+      0.0009,
+      0.6653,
+      1.0
+     ],
+     "elements": [
+      {
+       "id": 5684,
+       "surface": "web1",
+       "n_nodes": 4,
+       "thickness_mm": 0.31978176612000003,
+       "layup_set": "SEC68110",
+       "layers_mat_mm_deg": [
+        [
+         "glass_biax",
+         0.0079,
+         0.0
+        ],
+        [
+         "medium_density_foam",
+         0.304,
+         0.0
+        ],
+        [
+         "glass_biax",
+         0.0079,
+         0.0
+        ]
+       ],
+       "area_m2": 0.005484364836092014,
+       "edge_min_m": 0.07291385955041171,
+       "edge_max_m": 0.07533725907987557,
+       "aspect_edge": 1.033236473071191
+      },
+      {
+       "id": 5685,
+       "surface": "web1",
+       "n_nodes": 4,
+       "thickness_mm": 0.31978176612000003,
+       "layup_set": "SEC68110",
+       "layers_mat_mm_deg": [
+        [
+         "glass_biax",
+         0.0079,
+         0.0
+        ],
+        [
+         "medium_density_foam",
+         0.304,
+         0.0
+        ],
+        [
+         "glass_biax",
+         0.0079,
+         0.0
+        ]
+       ],
+       "area_m2": 0.0054840589570097536,
+       "edge_min_m": 0.0729102312057858,
+       "edge_max_m": 0.07533725908027539,
+       "aspect_edge": 1.0332878916216768
+      },
+      {
+       "id": 5758,
+       "surface": "web1",
+       "n_nodes": 4,
+       "thickness_mm": 0.9487455719200001,
+       "layup_set": "SEC75298",
+       "layers_mat_mm_deg": [
+        [
+         "glass_biax",
+         0.0234,
+         0.0
+        ],
+        [
+         "medium_density_foam",
+         0.9019,
+         0.0
+        ],
+        [
+         "glass_biax",
+         0.0234,
+         0.0
+        ]
+       ],
+       "area_m2": 0.005319702717622558,
+       "edge_min_m": 0.07007662498120223,
+       "edge_max_m": 0.07558536529245997,
+       "aspect_edge": 1.0786102400441722
+      },
+      {
+       "id": 5759,
+       "surface": "web1",
+       "n_nodes": 4,
+       "thickness_mm": 0.94876460591,
+       "layup_set": "SEC75321",
+       "layers_mat_mm_deg": [
+        [
+         "glass_biax",
+         0.0234,
+         0.0
+        ],
+        [
+         "medium_density_foam",
+         0.9019,
+         0.0
+        ],
+        [
+         "glass_biax",
+         0.0234,
+         0.0
+        ]
+       ],
+       "area_m2": 0.005319745522495758,
+       "edge_min_m": 0.07007662498120223,
+       "edge_max_m": 0.07558596044070416,
+       "aspect_edge": 1.0786187328653425
+      }
+     ]
+    },
+    {
+     "node": 5713,
+     "weight_share": 0.00013365833531293477,
+     "z_blade": 112.14688429685239,
+     "xyz_blade": [
+      -0.35041,
+      -3.57944,
+      112.14688
+     ],
+     "class": "web_only",
+     "te_distance": 0.4680902909518515,
+     "dof_amp_rel": [
+      -0.1273,
+      -0.9073,
+      -0.1172,
+      -0.0053,
+      1.0,
+      -0.9944
+     ],
+     "elements": [
+      {
+       "id": 5685,
+       "surface": "web1",
+       "n_nodes": 4,
+       "thickness_mm": 0.31978176612000003,
+       "layup_set": "SEC68110",
+       "layers_mat_mm_deg": [
+        [
+         "glass_biax",
+         0.0079,
+         0.0
+        ],
+        [
+         "medium_density_foam",
+         0.304,
+         0.0
+        ],
+        [
+         "glass_biax",
+         0.0079,
+         0.0
+        ]
+       ],
+       "area_m2": 0.0054840589570097536,
+       "edge_min_m": 0.0729102312057858,
+       "edge_max_m": 0.07533725908027539,
+       "aspect_edge": 1.0332878916216768
+      },
+      {
+       "id": 5688,
+       "surface": "web1",
+       "n_nodes": 4,
+       "thickness_mm": 0.31978176612000003,
+       "layup_set": "SEC68110",
+       "layers_mat_mm_deg": [
+        [
+         "glass_biax",
+         0.0079,
+         0.0
+        ],
+        [
+         "medium_density_foam",
+         0.304,
+         0.0
+        ],
+        [
+         "glass_biax",
+         0.0079,
+         0.0
+        ]
+       ],
+       "area_m2": 0.0052391820062175866,
+       "edge_min_m": 0.07175232536605253,
+       "edge_max_m": 0.0729102312057858,
+       "aspect_edge": 1.016137537478069
+      },
+      {
+       "id": 5759,
+       "surface": "web1",
+       "n_nodes": 4,
+       "thickness_mm": 0.94876460591,
+       "layup_set": "SEC75321",
+       "layers_mat_mm_deg": [
+        [
+         "glass_biax",
+         0.0234,
+         0.0
+        ],
+        [
+         "medium_density_foam",
+         0.9019,
+         0.0
+        ],
+        [
+         "glass_biax",
+         0.0234,
+         0.0
+        ]
+       ],
+       "area_m2": 0.005319745522495758,
+       "edge_min_m": 0.07007662498120223,
+       "edge_max_m": 0.07558596044070416,
+       "aspect_edge": 1.0786187328653425
+      },
+      {
+       "id": 5761,
+       "surface": "web1",
+       "n_nodes": 4,
+       "thickness_mm": 0.95526532817,
+       "layup_set": "SEC75344",
+       "layers_mat_mm_deg": [
+        [
+         "glass_biax",
+         0.0236,
+         0.0
+        ],
+        [
+         "medium_density_foam",
+         0.9081,
+         0.0
+        ],
+        [
+         "glass_biax",
+         0.0236,
+         0.0
+        ]
+       ],
+       "area_m2": 0.005187478189771459,
+       "edge_min_m": 0.07092181040681632,
+       "edge_max_m": 0.07303466455535106,
+       "aspect_edge": 1.0297913171761288
+      }
+     ]
+    },
+    {
+     "node": 90,
+     "weight_share": 4.909686627975771e-05,
+     "z_blade": 116.999625790331,
+     "xyz_blade": [
+      -0.30555,
+      -4.00486,
+      116.99963
+     ],
+     "class": "skin",
+     "te_distance": 0.3356327443746039,
+     "dof_amp_rel": [
+      -0.1826,
+      -1.0,
+      -0.132,
+      0.0304,
+      -0.0043,
+      0.0132
+     ],
+     "elements": [
+      {
+       "id": 94,
+       "surface": "skin",
+       "n_nodes": 4,
+       "thickness_mm": 2.0,
+       "layup_set": "SEC46318",
+       "layers_mat_mm_deg": [
+        [
+         "glass_triax",
+         1.0,
+         0.0
+        ],
+        [
+         "Gelcoat",
+         1.0,
+         0.0
+        ]
+       ],
+       "area_m2": 9.415347685706343e-05,
+       "edge_min_m": 0.005077943617661361,
+       "edge_max_m": 0.03085269891214274,
+       "aspect_edge": 6.075825419730025
+      },
+      {
+       "id": 96,
+       "surface": "skin",
+       "n_nodes": 4,
+       "thickness_mm": 2.0,
+       "layup_set": "SEC46318",
+       "layers_mat_mm_deg": [
+        [
+         "glass_triax",
+         1.0,
+         0.0
+        ],
+        [
+         "Gelcoat",
+         1.0,
+         0.0
+        ]
+       ],
+       "area_m2": 0.00035012621897480956,
+       "edge_min_m": 0.018255831728200646,
+       "edge_max_m": 0.03049445058058845,
+       "aspect_edge": 1.6703950296322152
+      }
+     ]
+    },
+    {
+     "node": 88,
+     "weight_share": 4.9092167628839503e-05,
+     "z_blade": 116.99955214294171,
+     "xyz_blade": [
+      -0.31061,
+      -4.00534,
+      116.99955
+     ],
+     "class": "skin",
+     "te_distance": 0.3309351187270602,
+     "dof_amp_rel": [
+      -0.1826,
+      -1.0,
+      -0.132,
+      0.028,
+      -0.0039,
+      0.0097
+     ],
+     "elements": [
+      {
+       "id": 49,
+       "surface": "skin",
+       "n_nodes": 4,
+       "thickness_mm": 2.0,
+       "layup_set": "SEC46318",
+       "layers_mat_mm_deg": [
+        [
+         "glass_triax",
+         1.0,
+         0.0
+        ],
+        [
+         "Gelcoat",
+         1.0,
+         0.0
+        ]
+       ],
+       "area_m2": 7.354746053637602e-05,
+       "edge_min_m": 0.004916533310488476,
+       "edge_max_m": 0.031179285098869764,
+       "aspect_edge": 6.341721519989455
+      },
+      {
+       "id": 94,
+       "surface": "skin",
+       "n_nodes": 4,
+       "thickness_mm": 2.0,
+       "layup_set": "SEC46318",
+       "layers_mat_mm_deg": [
+        [
+         "glass_triax",
+         1.0,
+         0.0
+        ],
+        [
+         "Gelcoat",
+         1.0,
+         0.0
+        ]
+       ],
+       "area_m2": 9.415347685706343e-05,
+       "edge_min_m": 0.005077943617661361,
+       "edge_max_m": 0.03085269891214274,
+       "aspect_edge": 6.075825419730025
+      }
+     ]
+    },
+    {
+     "node": 92,
+     "weight_share": 4.9085855776453094e-05,
+     "z_blade": 116.99978587995525,
+     "xyz_blade": [
+      -0.28739,
+      -4.00303,
+      116.99979
+     ],
+     "class": "skin",
+     "te_distance": 0.3525100500441543,
+     "dof_amp_rel": [
+      -0.1827,
+      -1.0,
+      -0.1319,
+      0.0326,
+      -0.0059,
+      0.0199
+     ],
+     "elements": [
+      {
+       "id": 96,
+       "surface": "skin",
+       "n_nodes": 4,
+       "thickness_mm": 2.0,
+       "layup_set": "SEC46318",
+       "layers_mat_mm_deg": [
+        [
+         "glass_triax",
+         1.0,
+         0.0
+        ],
+        [
+         "Gelcoat",
+         1.0,
+         0.0
+        ]
+       ],
+       "area_m2": 0.00035012621897480956,
+       "edge_min_m": 0.018255831728200646,
+       "edge_max_m": 0.03049445058058845,
+       "aspect_edge": 1.6703950296322152
+      },
+      {
+       "id": 98,
+       "surface": "skin",
+       "n_nodes": 4,
+       "thickness_mm": 2.0,
+       "layup_set": "SEC46318",
+       "layers_mat_mm_deg": [
+        [
+         "glass_triax",
+         1.0,
+         0.0
+        ],
+        [
+         "Gelcoat",
+         1.0,
+         0.0
+        ]
+       ],
+       "area_m2": 0.00034663348335943207,
+       "edge_min_m": 0.0182809400083464,
+       "edge_max_m": 0.0289886694092157,
+       "aspect_edge": 1.5857318822763244
+      }
+     ]
+    }
+   ],
+   "top_elements_by_mean_node_weight": [
+    {
+     "id": 5685,
+     "surface": "web1",
+     "thickness_mm": 0.31978176612000003,
+     "area_m2": 0.0054840589570097536,
+     "edge_min_m": 0.0729102312057858,
+     "edge_max_m": 0.07533725908027539,
+     "aspect_edge": 1.0332878916216768
+    },
+    {
+     "id": 5684,
+     "surface": "web1",
+     "thickness_mm": 0.31978176612000003,
+     "area_m2": 0.005484364836092014,
+     "edge_min_m": 0.07291385955041171,
+     "edge_max_m": 0.07533725907987557,
+     "aspect_edge": 1.033236473071191
+    },
+    {
+     "id": 5688,
+     "surface": "web1",
+     "thickness_mm": 0.31978176612000003,
+     "area_m2": 0.0052391820062175866,
+     "edge_min_m": 0.07175232536605253,
+     "edge_max_m": 0.0729102312057858,
+     "aspect_edge": 1.016137537478069
+    },
+    {
+     "id": 5759,
+     "surface": "web1",
+     "thickness_mm": 0.94876460591,
+     "area_m2": 0.005319745522495758,
+     "edge_min_m": 0.07007662498120223,
+     "edge_max_m": 0.07558596044070416,
+     "aspect_edge": 1.0786187328653425
+    },
+    {
+     "id": 5690,
+     "surface": "web1",
+     "thickness_mm": 0.31978176612000003,
+     "area_m2": 0.005236635534347303,
+     "edge_min_m": 0.07170552735498596,
+     "edge_max_m": 0.07292399840652948,
+     "aspect_edge": 1.0169927074869884
+    },
+    {
+     "id": 5758,
+     "surface": "web1",
+     "thickness_mm": 0.9487455719200001,
+     "area_m2": 0.005319702717622558,
+     "edge_min_m": 0.07007662498120223,
+     "edge_max_m": 0.07558536529245997,
+     "aspect_edge": 1.0786102400441722
+    },
+    {
+     "id": 5761,
+     "surface": "web1",
+     "thickness_mm": 0.95526532817,
+     "area_m2": 0.005187478189771459,
+     "edge_min_m": 0.07092181040681632,
+     "edge_max_m": 0.07303466455535106,
+     "aspect_edge": 1.0297913171761288
+    },
+    {
+     "id": 94,
+     "surface": "skin",
+     "thickness_mm": 2.0,
+     "area_m2": 9.415347685706343e-05,
+     "edge_min_m": 0.005077943617661361,
+     "edge_max_m": 0.03085269891214274,
+     "aspect_edge": 6.075825419730025
+    }
+   ]
+  },
+  {
+   "index": 2,
+   "omega2": 18.78893935898521,
+   "rayleigh": {
+    "K": 18.488265388440347,
+    "K_G": 0.8978101695720969,
+    "K_SP": -0.5971362047086328,
+    "sum": 18.788939353303807
+   },
+   "freq_hz": 0.6898763612482472,
+   "n_support_nodes_90pct": 33662,
+   "z_support_min_max": [
+    80.69677523796459,
+    117.00524419744745
+   ],
+   "z_weighted_mean": 101.4617733267084,
+   "weight_share_by_node_class": {
+    "skin": 0.8614361487196935,
+    "cap_ring": 0.0,
+    "web_only": 0.09985973307068328,
+    "web_skin_joint": 0.038704118209622974
+   },
+   "support_node_class_counts": {
+    "skin": 28608,
+    "cap_ring": 0,
+    "web_only": 3595,
+    "web_skin_joint": 1459
+   },
+   "weight_share_on_web_free_end_nodes": 0.00027756988796762843,
+   "weight_share_on_web_last_row_nodes": 0.0008715585847950922,
+   "weight_share_on_cap_ring_nodes": 0.0,
+   "dof_family_share": {
+    "translation": 0.9989217244944023,
+    "rotation": 0.0010782755055976645
+   },
+   "probe_node": {
+    "id": 5639,
+    "weight_share": 3.9458687266551436e-05,
+    "rank": 5912,
+    "in_support_90pct": true,
+    "z_blade": 112.22662082053641,
+    "class": "web_only"
+   },
+   "te_distance_median_support": 0.47958969290909104,
+   "top_nodes": [
+    {
+     "node": 90,
+     "weight_share": 4.7403517966702895e-05,
+     "z_blade": 116.999625790331,
+     "xyz_blade": [
+      -0.30555,
+      -4.00486,
+      116.99963
+     ],
+     "class": "skin",
+     "te_distance": 0.3356327443746039,
+     "dof_amp_rel": [
+      1.0,
+      -0.2885,
+      -0.038,
+      0.0122,
+      0.0138,
+      0.0205
+     ],
+     "elements": [
+      {
+       "id": 94,
+       "surface": "skin",
+       "n_nodes": 4,
+       "thickness_mm": 2.0,
+       "layup_set": "SEC46318",
+       "layers_mat_mm_deg": [
+        [
+         "glass_triax",
+         1.0,
+         0.0
+        ],
+        [
+         "Gelcoat",
+         1.0,
+         0.0
+        ]
+       ],
+       "area_m2": 9.415347685706343e-05,
+       "edge_min_m": 0.005077943617661361,
+       "edge_max_m": 0.03085269891214274,
+       "aspect_edge": 6.075825419730025
+      },
+      {
+       "id": 96,
+       "surface": "skin",
+       "n_nodes": 4,
+       "thickness_mm": 2.0,
+       "layup_set": "SEC46318",
+       "layers_mat_mm_deg": [
+        [
+         "glass_triax",
+         1.0,
+         0.0
+        ],
+        [
+         "Gelcoat",
+         1.0,
+         0.0
+        ]
+       ],
+       "area_m2": 0.00035012621897480956,
+       "edge_min_m": 0.018255831728200646,
+       "edge_max_m": 0.03049445058058845,
+       "aspect_edge": 1.6703950296322152
+      }
+     ]
+    },
+    {
+     "node": 88,
+     "weight_share": 4.7403404105041306e-05,
+     "z_blade": 116.99955214294171,
+     "xyz_blade": [
+      -0.31061,
+      -4.00534,
+      116.99955
+     ],
+     "class": "skin",
+     "te_distance": 0.3309351187270602,
+     "dof_amp_rel": [
+      1.0,
+      -0.2886,
+      -0.038,
+      0.0106,
+      0.014,
+      0.0196
+     ],
+     "elements": [
+      {
+       "id": 49,
+       "surface": "skin",
+       "n_nodes": 4,
+       "thickness_mm": 2.0,
+       "layup_set": "SEC46318",
+       "layers_mat_mm_deg": [
+        [
+         "glass_triax",
+         1.0,
+         0.0
+        ],
+        [
+         "Gelcoat",
+         1.0,
+         0.0
+        ]
+       ],
+       "area_m2": 7.354746053637602e-05,
+       "edge_min_m": 0.004916533310488476,
+       "edge_max_m": 0.031179285098869764,
+       "aspect_edge": 6.341721519989455
+      },
+      {
+       "id": 94,
+       "surface": "skin",
+       "n_nodes": 4,
+       "thickness_mm": 2.0,
+       "layup_set": "SEC46318",
+       "layers_mat_mm_deg": [
+        [
+         "glass_triax",
+         1.0,
+         0.0
+        ],
+        [
+         "Gelcoat",
+         1.0,
+         0.0
+        ]
+       ],
+       "area_m2": 9.415347685706343e-05,
+       "edge_min_m": 0.005077943617661361,
+       "edge_max_m": 0.03085269891214274,
+       "aspect_edge": 6.075825419730025
+      }
+     ]
+    },
+    {
+     "node": 48,
+     "weight_share": 4.7402130661156995e-05,
+     "z_blade": 116.9985265380394,
+     "xyz_blade": [
+      -0.31527,
+      -4.00651,
+      116.99853
+     ],
+     "class": "skin",
+     "te_distance": 0.3447011852443361,
+     "dof_amp_rel": [
+      1.0,
+      -0.2887,
+      -0.0379,
+      0.0087,
+      0.014,
+      0.0184
+     ],
+     "elements": [
+      {
+       "id": 48,
+       "surface": "skin",
+       "n_nodes": 4,
+       "thickness_mm": 2.0,
+       "layup_set": "SEC46318",
+       "layers_mat_mm_deg": [
+        [
+         "glass_triax",
+         1.0,
+         0.0
+        ],
+        [
+         "Gelcoat",
+         1.0,
+         0.0
+        ]
+       ],
+       "area_m2": 7.552218202157759e-05,
+       "edge_min_m": 0.00485540095295067,
+       "edge_max_m": 0.031179285098869764,
+       "aspect_edge": 6.421567528820012
+      },
+      {
+       "id": 49,
+       "surface": "skin",
+       "n_nodes": 4,
+       "thickness_mm": 2.0,
+       "layup_set": "SEC46318",
+       "layers_mat_mm_deg": [
+        [
+         "glass_triax",
+         1.0,
+         0.0
+        ],
+        [
+         "Gelcoat",
+         1.0,
+         0.0
+        ]
+       ],
+       "area_m2": 7.354746053637602e-05,
+       "edge_min_m": 0.004916533310488476,
+       "edge_max_m": 0.031179285098869764,
+       "aspect_edge": 6.341721519989455
+      }
+     ]
+    },
+    {
+     "node": 92,
+     "weight_share": 4.739836298391173e-05,
+     "z_blade": 116.99978587995525,
+     "xyz_blade": [
+      -0.28739,
+      -4.00303,
+      116.99979
+     ],
+     "class": "skin",
+     "te_distance": 0.3525100500441543,
+     "dof_amp_rel": [
+      1.0,
+      -0.2881,
+      -0.0383,
+      0.0148,
+      0.0135,
+      0.0228
+     ],
+     "elements": [
+      {
+       "id": 96,
+       "surface": "skin",
+       "n_nodes": 4,
+       "thickness_mm": 2.0,
+       "layup_set": "SEC46318",
+       "layers_mat_mm_deg": [
+        [
+         "glass_triax",
+         1.0,
+         0.0
+        ],
+        [
+         "Gelcoat",
+         1.0,
+         0.0
+        ]
+       ],
+       "area_m2": 0.00035012621897480956,
+       "edge_min_m": 0.018255831728200646,
+       "edge_max_m": 0.03049445058058845,
+       "aspect_edge": 1.6703950296322152
+      },
+      {
+       "id": 98,
+       "surface": "skin",
+       "n_nodes": 4,
+       "thickness_mm": 2.0,
+       "layup_set": "SEC46318",
+       "layers_mat_mm_deg": [
+        [
+         "glass_triax",
+         1.0,
+         0.0
+        ],
+        [
+         "Gelcoat",
+         1.0,
+         0.0
+        ]
+       ],
+       "area_m2": 0.00034663348335943207,
+       "edge_min_m": 0.0182809400083464,
+       "edge_max_m": 0.0289886694092157,
+       "aspect_edge": 1.5857318822763244
+      }
+     ]
+    },
+    {
+     "node": 47,
+     "weight_share": 4.7396677857481265e-05,
+     "z_blade": 116.999092831241,
+     "xyz_blade": [
+      -0.31045,
+      -4.00634,
+      116.99909
+     ],
+     "class": "skin",
+     "te_distance": 0.3417041935448273,
+     "dof_amp_rel": [
+      1.0,
+      -0.2886,
+      -0.038,
+      0.0064,
+      0.0144,
+      0.0162
+     ],
+     "elements": [
+      {
+       "id": 47,
+       "surface": "skin",
+       "n_nodes": 4,
+       "thickness_mm": 2.0,
+       "layup_set": "SEC46318",
+       "layers_mat_mm_deg": [
+        [
+         "glass_triax",
+         1.0,
+         0.0
+        ],
+        [
+         "Gelcoat",
+         1.0,
+         0.0
+        ]
+       ],
+       "area_m2": 9.639062134861693e-05,
+       "edge_min_m": 0.005071840361095352,
+       "edge_max_m": 0.030859286723225,
+       "aspect_edge": 6.084435732626333
+      },
+      {
+       "id": 48,
+       "surface": "skin",
+       "n_nodes": 4,
+       "thickness_mm": 2.0,
+       "layup_set": "SEC46318",
+       "layers_mat_mm_deg": [
+        [
+         "glass_triax",
+         1.0,
+         0.0
+        ],
+        [
+         "Gelcoat",
+         1.0,
+         0.0
+        ]
+       ],
+       "area_m2": 7.552218202157759e-05,
+       "edge_min_m": 0.00485540095295067,
+       "edge_max_m": 0.031179285098869764,
+       "aspect_edge": 6.421567528820012
+      }
+     ]
+    },
+    {
+     "node": 46,
+     "weight_share": 4.7391194517592525e-05,
+     "z_blade": 116.99922339391732,
+     "xyz_blade": [
+      -0.30548,
+      -4.00534,
+      116.99922
+     ],
+     "class": "skin",
+     "te_distance": 0.33569568460478133,
+     "dof_amp_rel": [
+      1.0,
+      -0.2885,
+      -0.0381,
+      0.0046,
+      0.0151,
+      0.0139
+     ],
+     "elements": [
+      {
+       "id": 46,
+       "surface": "skin",
+       "n_nodes": 4,
+       "thickness_mm": 2.0,
+       "layup_set": "SEC46318",
+       "layers_mat_mm_deg": [
+        [
+         "glass_triax",
+         1.0,
+         0.0
+        ],
+        [
+         "Gelcoat",
+         1.0,
+         0.0
+        ]
+       ],
+       "area_m2": 0.00035493818689172417,
+       "edge_min_m": 0.018242692981206236,
+       "edge_max_m": 0.03070902671208123,
+       "aspect_edge": 1.6833603867432243
+      },
+      {
+       "id": 47,
+       "surface": "skin",
+       "n_nodes": 4,
+       "thickness_mm": 2.0,
+       "layup_set": "SEC46318",
+       "layers_mat_mm_deg": [
+        [
+         "glass_triax",
+         1.0,
+         0.0
+        ],
+        [
+         "Gelcoat",
+         1.0,
+         0.0
+        ]
+       ],
+       "area_m2": 9.639062134861693e-05,
+       "edge_min_m": 0.005071840361095352,
+       "edge_max_m": 0.030859286723225,
+       "aspect_edge": 6.084435732626333
+      }
+     ]
+    },
+    {
+     "node": 94,
+     "weight_share": 4.738675216879995e-05,
+     "z_blade": 116.999850451296,
+     "xyz_blade": [
+      -0.26915,
+      -4.00183,
+      116.99985
+     ],
+     "class": "skin",
+     "te_distance": 0.3694584910039601,
+     "dof_amp_rel": [
+      1.0,
+      -0.2877,
+      -0.0385,
+      0.0148,
+      0.0133,
+      0.0229
+     ],
+     "elements": [
+      {
+       "id": 98,
+       "surface": "skin",
+       "n_nodes": 4,
+       "thickness_mm": 2.0,
+       "layup_set": "SEC46318",
+       "layers_mat_mm_deg": [
+        [
+         "glass_triax",
+         1.0,
+         0.0
+        ],
+        [
+         "Gelcoat",
+         1.0,
+         0.0
+        ]
+       ],
+       "area_m2": 0.00034663348335943207,
+       "edge_min_m": 0.0182809400083464,
+       "edge_max_m": 0.0289886694092157,
+       "aspect_edge": 1.5857318822763244
+      },
+      {
+       "id": 100,
+       "surface": "skin",
+       "n_nodes": 4,
+       "thickness_mm": 2.0,
+       "layup_set": "SEC46318",
+       "layers_mat_mm_deg": [
+        [
+         "glass_triax",
+         1.0,
+         0.0
+        ],
+        [
+         "Gelcoat",
+         1.0,
+         0.0
+        ]
+       ],
+       "area_m2": 0.00034138550853291883,
+       "edge_min_m": 0.018287673750935696,
+       "edge_max_m": 0.027703267376416398,
+       "aspect_edge": 1.51486010488343
+      }
+     ]
+    },
+    {
+     "node": 114,
+     "weight_share": 4.7385887299331206e-05,
+     "z_blade": 116.98077852541628,
+     "xyz_blade": [
+      -0.34088,
+      -4.00529,
+      116.98078
+     ],
+     "class": "skin",
+     "te_distance": 0.3278333924254258,
+     "dof_amp_rel": [
+      1.0,
+      -0.2891,
+      -0.0376,
+      0.0098,
+      0.014,
+      0.0192
+     ],
+     "elements": [
+      {
+       "id": 48,
+       "surface": "skin",
+       "n_nodes": 4,
+       "thickness_mm": 2.0,
+       "layup_set": "SEC46318",
+       "layers_mat_mm_deg": [
+        [
+         "glass_triax",
+         1.0,
+         0.0
+        ],
+        [
+         "Gelcoat",
+         1.0,
+         0.0
+        ]
+       ],
+       "area_m2": 7.552218202157759e-05,
+       "edge_min_m": 0.00485540095295067,
+       "edge_max_m": 0.031179285098869764,
+       "aspect_edge": 6.421567528820012
+      },
+      {
+       "id": 49,
+       "surface": "skin",
+       "n_nodes": 4,
+       "thickness_mm": 2.0,
+       "layup_set": "SEC46318",
+       "layers_mat_mm_deg": [
+        [
+         "glass_triax",
+         1.0,
+         0.0
+        ],
+        [
+         "Gelcoat",
+         1.0,
+         0.0
+        ]
+       ],
+       "area_m2": 7.354746053637602e-05,
+       "edge_min_m": 0.004916533310488476,
+       "edge_max_m": 0.031179285098869764,
+       "aspect_edge": 6.341721519989455
+      },
+      {
+       "id": 118,
+       "surface": "skin",
+       "n_nodes": 4,
+       "thickness_mm": 2.0,
+       "layup_set": "SEC46318",
+       "layers_mat_mm_deg": [
+        [
+         "glass_triax",
+         1.0,
+         0.0
+        ],
+        [
+         "Gelcoat",
+         1.0,
+         0.0
+        ]
+       ],
+       "area_m2": 8.148891912649113e-05,
+       "edge_min_m": 0.005302848884329669,
+       "edge_max_m": 0.03153762790225188,
+       "aspect_edge": 5.9472990066618765
+      },
+      {
+       "id": 120,
+       "surface": "skin",
+       "n_nodes": 4,
+       "thickness_mm": 2.0,
+       "layup_set": "SEC46318",
+       "layers_mat_mm_deg": [
+        [
+         "glass_triax",
+         1.0,
+         0.0
+        ],
+        [
+         "Gelcoat",
+         1.0,
+         0.0
+        ]
+       ],
+       "area_m2": 8.41229431609296e-05,
+       "edge_min_m": 0.0052463776841665975,
+       "edge_max_m": 0.03153762790225188,
+       "aspect_edge": 6.011314815826442
+      }
+     ]
+    }
+   ],
+   "top_elements_by_mean_node_weight": [
+    {
+     "id": 49,
+     "surface": "skin",
+     "thickness_mm": 2.0,
+     "area_m2": 7.354746053637602e-05,
+     "edge_min_m": 0.004916533310488476,
+     "edge_max_m": 0.031179285098869764,
+     "aspect_edge": 6.341721519989455
+    },
+    {
+     "id": 94,
+     "surface": "skin",
+     "thickness_mm": 2.0,
+     "area_m2": 9.415347685706343e-05,
+     "edge_min_m": 0.005077943617661361,
+     "edge_max_m": 0.03085269891214274,
+     "aspect_edge": 6.075825419730025
+    },
+    {
+     "id": 48,
+     "surface": "skin",
+     "thickness_mm": 2.0,
+     "area_m2": 7.552218202157759e-05,
+     "edge_min_m": 0.00485540095295067,
+     "edge_max_m": 0.031179285098869764,
+     "aspect_edge": 6.421567528820012
+    },
+    {
+     "id": 96,
+     "surface": "skin",
+     "thickness_mm": 2.0,
+     "area_m2": 0.00035012621897480956,
+     "edge_min_m": 0.018255831728200646,
+     "edge_max_m": 0.03049445058058845,
+     "aspect_edge": 1.6703950296322152
+    },
+    {
+     "id": 47,
+     "surface": "skin",
+     "thickness_mm": 2.0,
+     "area_m2": 9.639062134861693e-05,
+     "edge_min_m": 0.005071840361095352,
+     "edge_max_m": 0.030859286723225,
+     "aspect_edge": 6.084435732626333
+    },
+    {
+     "id": 98,
+     "surface": "skin",
+     "thickness_mm": 2.0,
+     "area_m2": 0.00034663348335943207,
+     "edge_min_m": 0.0182809400083464,
+     "edge_max_m": 0.0289886694092157,
+     "aspect_edge": 1.5857318822763244
+    },
+    {
+     "id": 46,
+     "surface": "skin",
+     "thickness_mm": 2.0,
+     "area_m2": 0.00035493818689172417,
+     "edge_min_m": 0.018242692981206236,
+     "edge_max_m": 0.03070902671208123,
+     "aspect_edge": 1.6833603867432243
+    },
+    {
+     "id": 118,
+     "surface": "skin",
+     "thickness_mm": 2.0,
+     "area_m2": 8.148891912649113e-05,
+     "edge_min_m": 0.005302848884329669,
+     "edge_max_m": 0.03153762790225188,
+     "aspect_edge": 5.9472990066618765
+    }
+   ]
+  },
+  {
+   "index": 3,
+   "omega2": 89.5623185282566,
+   "rayleigh": {
+    "K": 86.80127774986316,
+    "K_G": 2.7778618353421916,
+    "K_SP": -0.016821060364581267,
+    "sum": 89.56231852484076
+   },
+   "freq_hz": 1.5062005280701372,
+   "n_support_nodes_90pct": 17315,
+   "z_support_min_max": [
+    95.09793142665602,
+    117.00524419744745
+   ],
+   "z_weighted_mean": 108.5094764695277,
+   "weight_share_by_node_class": {
+    "skin": 0.8661464212601995,
+    "cap_ring": 0.0,
+    "web_only": 0.10966398085702422,
+    "web_skin_joint": 0.02418959788277642
+   },
+   "support_node_class_counts": {
+    "skin": 15265,
+    "cap_ring": 0,
+    "web_only": 1450,
+    "web_skin_joint": 600
+   },
+   "weight_share_on_web_free_end_nodes": 0.032745284912262605,
+   "weight_share_on_web_last_row_nodes": 0.0494597235516013,
+   "weight_share_on_cap_ring_nodes": 0.0,
+   "dof_family_share": {
+    "translation": 0.9194479971238994,
+    "rotation": 0.08055200287610094
+   },
+   "probe_node": {
+    "id": 5639,
+    "weight_share": 0.008267725786752644,
+    "rank": 2,
+    "in_support_90pct": true,
+    "z_blade": 112.22662082053641,
+    "class": "web_only"
+   },
+   "te_distance_median_support": 0.3962173185589575,
+   "top_nodes": [
+    {
+     "node": 5642,
+     "weight_share": 0.014349606655034987,
+     "z_blade": 112.21948862792372,
+     "xyz_blade": [
+      -0.35033,
+      -3.58612,
+      112.21949
+     ],
+     "class": "web_only",
+     "te_distance": 0.46757878954361387,
+     "dof_amp_rel": [
+      0.005,
+      0.0637,
+      0.0109,
+      -0.0353,
+      1.0,
+      0.2056
+     ],
+     "elements": [
+      {
+       "id": 5685,
+       "surface": "web1",
+       "n_nodes": 4,
+       "thickness_mm": 0.31978176612000003,
+       "layup_set": "SEC68110",
+       "layers_mat_mm_deg": [
+        [
+         "glass_biax",
+         0.0079,
+         0.0
+        ],
+        [
+         "medium_density_foam",
+         0.304,
+         0.0
+        ],
+        [
+         "glass_biax",
+         0.0079,
+         0.0
+        ]
+       ],
+       "area_m2": 0.0054840589570097536,
+       "edge_min_m": 0.0729102312057858,
+       "edge_max_m": 0.07533725908027539,
+       "aspect_edge": 1.0332878916216768
+      },
+      {
+       "id": 5688,
+       "surface": "web1",
+       "n_nodes": 4,
+       "thickness_mm": 0.31978176612000003,
+       "layup_set": "SEC68110",
+       "layers_mat_mm_deg": [
+        [
+         "glass_biax",
+         0.0079,
+         0.0
+        ],
+        [
+         "medium_density_foam",
+         0.304,
+         0.0
+        ],
+        [
+         "glass_biax",
+         0.0079,
+         0.0
+        ]
+       ],
+       "area_m2": 0.0052391820062175866,
+       "edge_min_m": 0.07175232536605253,
+       "edge_max_m": 0.0729102312057858,
+       "aspect_edge": 1.016137537478069
+      }
+     ]
+    },
+    {
+     "node": 5644,
+     "weight_share": 0.009860130125815233,
+     "z_blade": 112.23375301314901,
+     "xyz_blade": [
+      -0.3538,
+      -3.43665,
+      112.23375
+     ],
+     "class": "web_only",
+     "te_distance": 0.4679956958136718,
+     "dof_amp_rel": [
+      -0.0235,
+      0.0858,
+      0.0138,
+      0.0035,
+      -0.5592,
+      -1.0
+     ],
+     "elements": [
+      {
+       "id": 5684,
+       "surface": "web1",
+       "n_nodes": 4,
+       "thickness_mm": 0.31978176612000003,
+       "layup_set": "SEC68110",
+       "layers_mat_mm_deg": [
+        [
+         "glass_biax",
+         0.0079,
+         0.0
+        ],
+        [
+         "medium_density_foam",
+         0.304,
+         0.0
+        ],
+        [
+         "glass_biax",
+         0.0079,
+         0.0
+        ]
+       ],
+       "area_m2": 0.005484364836092014,
+       "edge_min_m": 0.07291385955041171,
+       "edge_max_m": 0.07533725907987557,
+       "aspect_edge": 1.033236473071191
+      },
+      {
+       "id": 5690,
+       "surface": "web1",
+       "n_nodes": 4,
+       "thickness_mm": 0.31978176612000003,
+       "layup_set": "SEC68110",
+       "layers_mat_mm_deg": [
+        [
+         "glass_biax",
+         0.0079,
+         0.0
+        ],
+        [
+         "medium_density_foam",
+         0.304,
+         0.0
+        ],
+        [
+         "glass_biax",
+         0.0079,
+         0.0
+        ]
+       ],
+       "area_m2": 0.005236635534347303,
+       "edge_min_m": 0.07170552735498596,
+       "edge_max_m": 0.07292399840652948,
+       "aspect_edge": 1.0169927074869884
+      }
+     ]
+    },
+    {
+     "node": 5639,
+     "weight_share": 0.008267725786752644,
+     "z_blade": 112.22662082053641,
+     "xyz_blade": [
+      -0.35207,
+      -3.51138,
+      112.22662
+     ],
+     "class": "web_only",
+     "te_distance": 0.4677423463660905,
+     "dof_amp_rel": [
+      -0.0288,
+      0.0932,
+      0.0155,
+      -0.021,
+      0.5509,
+      1.0
+     ],
+     "elements": [
+      {
+       "id": 5684,
+       "surface": "web1",
+       "n_nodes": 4,
+       "thickness_mm": 0.31978176612000003,
+       "layup_set": "SEC68110",
+       "layers_mat_mm_deg": [
+        [
+         "glass_biax",
+         0.0079,
+         0.0
+        ],
+        [
+         "medium_density_foam",
+         0.304,
+         0.0
+        ],
+        [
+         "glass_biax",
+         0.0079,
+         0.0
+        ]
+       ],
+       "area_m2": 0.005484364836092014,
+       "edge_min_m": 0.07291385955041171,
+       "edge_max_m": 0.07533725907987557,
+       "aspect_edge": 1.033236473071191
+      },
+      {
+       "id": 5685,
+       "surface": "web1",
+       "n_nodes": 4,
+       "thickness_mm": 0.31978176612000003,
+       "layup_set": "SEC68110",
+       "layers_mat_mm_deg": [
+        [
+         "glass_biax",
+         0.0079,
+         0.0
+        ],
+        [
+         "medium_density_foam",
+         0.304,
+         0.0
+        ],
+        [
+         "glass_biax",
+         0.0079,
+         0.0
+        ]
+       ],
+       "area_m2": 0.0054840589570097536,
+       "edge_min_m": 0.0729102312057858,
+       "edge_max_m": 0.07533725908027539,
+       "aspect_edge": 1.0332878916216768
+      }
+     ]
+    },
+    {
+     "node": 5711,
+     "weight_share": 0.008147177240811244,
+     "z_blade": 112.15403568168912,
+     "xyz_blade": [
+      -0.35213,
+      -3.50447,
+      112.15404
+     ],
+     "class": "web_only",
+     "te_distance": 0.46817906407757043,
+     "dof_amp_rel": [
+      -0.0279,
+      0.0985,
+      0.0164,
+      0.0079,
+      -0.6684,
+      -1.0
+     ],
+     "elements": [
+      {
+       "id": 5684,
+       "surface": "web1",
+       "n_nodes": 4,
+       "thickness_mm": 0.31978176612000003,
+       "layup_set": "SEC68110",
+       "layers_mat_mm_deg": [
+        [
+         "glass_biax",
+         0.0079,
+         0.0
+        ],
+        [
+         "medium_density_foam",
+         0.304,
+         0.0
+        ],
+        [
+         "glass_biax",
+         0.0079,
+         0.0
+        ]
+       ],
+       "area_m2": 0.005484364836092014,
+       "edge_min_m": 0.07291385955041171,
+       "edge_max_m": 0.07533725907987557,
+       "aspect_edge": 1.033236473071191
+      },
+      {
+       "id": 5685,
+       "surface": "web1",
+       "n_nodes": 4,
+       "thickness_mm": 0.31978176612000003,
+       "layup_set": "SEC68110",
+       "layers_mat_mm_deg": [
+        [
+         "glass_biax",
+         0.0079,
+         0.0
+        ],
+        [
+         "medium_density_foam",
+         0.304,
+         0.0
+        ],
+        [
+         "glass_biax",
+         0.0079,
+         0.0
+        ]
+       ],
+       "area_m2": 0.0054840589570097536,
+       "edge_min_m": 0.0729102312057858,
+       "edge_max_m": 0.07533725908027539,
+       "aspect_edge": 1.0332878916216768
+      },
+      {
+       "id": 5758,
+       "surface": "web1",
+       "n_nodes": 4,
+       "thickness_mm": 0.9487455719200001,
+       "layup_set": "SEC75298",
+       "layers_mat_mm_deg": [
+        [
+         "glass_biax",
+         0.0234,
+         0.0
+        ],
+        [
+         "medium_density_foam",
+         0.9019,
+         0.0
+        ],
+        [
+         "glass_biax",
+         0.0234,
+         0.0
+        ]
+       ],
+       "area_m2": 0.005319702717622558,
+       "edge_min_m": 0.07007662498120223,
+       "edge_max_m": 0.07558536529245997,
+       "aspect_edge": 1.0786102400441722
+      },
+      {
+       "id": 5759,
+       "surface": "web1",
+       "n_nodes": 4,
+       "thickness_mm": 0.94876460591,
+       "layup_set": "SEC75321",
+       "layers_mat_mm_deg": [
+        [
+         "glass_biax",
+         0.0234,
+         0.0
+        ],
+        [
+         "medium_density_foam",
+         0.9019,
+         0.0
+        ],
+        [
+         "glass_biax",
+         0.0234,
+         0.0
+        ]
+       ],
+       "area_m2": 0.005319745522495758,
+       "edge_min_m": 0.07007662498120223,
+       "edge_max_m": 0.07558596044070416,
+       "aspect_edge": 1.0786187328653425
+      }
+     ]
+    },
+    {
+     "node": 5713,
+     "weight_share": 0.007688052086389698,
+     "z_blade": 112.14688429685239,
+     "xyz_blade": [
+      -0.35041,
+      -3.57944,
+      112.14688
+     ],
+     "class": "web_only",
+     "te_distance": 0.4680902909518515,
+     "dof_amp_rel": [
+      -0.0308,
+      0.119,
+      0.0202,
+      0.0161,
+      -1.0,
+      0.9977
+     ],
+     "elements": [
+      {
+       "id": 5685,
+       "surface": "web1",
+       "n_nodes": 4,
+       "thickness_mm": 0.31978176612000003,
+       "layup_set": "SEC68110",
+       "layers_mat_mm_deg": [
+        [
+         "glass_biax",
+         0.0079,
+         0.0
+        ],
+        [
+         "medium_density_foam",
+         0.304,
+         0.0
+        ],
+        [
+         "glass_biax",
+         0.0079,
+         0.0
+        ]
+       ],
+       "area_m2": 0.0054840589570097536,
+       "edge_min_m": 0.0729102312057858,
+       "edge_max_m": 0.07533725908027539,
+       "aspect_edge": 1.0332878916216768
+      },
+      {
+       "id": 5688,
+       "surface": "web1",
+       "n_nodes": 4,
+       "thickness_mm": 0.31978176612000003,
+       "layup_set": "SEC68110",
+       "layers_mat_mm_deg": [
+        [
+         "glass_biax",
+         0.0079,
+         0.0
+        ],
+        [
+         "medium_density_foam",
+         0.304,
+         0.0
+        ],
+        [
+         "glass_biax",
+         0.0079,
+         0.0
+        ]
+       ],
+       "area_m2": 0.0052391820062175866,
+       "edge_min_m": 0.07175232536605253,
+       "edge_max_m": 0.0729102312057858,
+       "aspect_edge": 1.016137537478069
+      },
+      {
+       "id": 5759,
+       "surface": "web1",
+       "n_nodes": 4,
+       "thickness_mm": 0.94876460591,
+       "layup_set": "SEC75321",
+       "layers_mat_mm_deg": [
+        [
+         "glass_biax",
+         0.0234,
+         0.0
+        ],
+        [
+         "medium_density_foam",
+         0.9019,
+         0.0
+        ],
+        [
+         "glass_biax",
+         0.0234,
+         0.0
+        ]
+       ],
+       "area_m2": 0.005319745522495758,
+       "edge_min_m": 0.07007662498120223,
+       "edge_max_m": 0.07558596044070416,
+       "aspect_edge": 1.0786187328653425
+      },
+      {
+       "id": 5761,
+       "surface": "web1",
+       "n_nodes": 4,
+       "thickness_mm": 0.95526532817,
+       "layup_set": "SEC75344",
+       "layers_mat_mm_deg": [
+        [
+         "glass_biax",
+         0.0236,
+         0.0
+        ],
+        [
+         "medium_density_foam",
+         0.9081,
+         0.0
+        ],
+        [
+         "glass_biax",
+         0.0236,
+         0.0
+        ]
+       ],
+       "area_m2": 0.005187478189771459,
+       "edge_min_m": 0.07092181040681632,
+       "edge_max_m": 0.07303466455535106,
+       "aspect_edge": 1.0297913171761288
+      }
+     ]
+    },
+    {
+     "node": 5783,
+     "weight_share": 0.00038933778668420917,
+     "z_blade": 112.08427467414289,
+     "xyz_blade": [
+      -0.3522,
+      -3.49782,
+      112.08427
+     ],
+     "class": "web_only",
+     "te_distance": 0.46861419991096653,
+     "dof_amp_rel": [
+      0.0319,
+      0.4746,
+      0.0789,
+      -0.0097,
+      -0.6099,
+      -1.0
+     ],
+     "elements": [
+      {
+       "id": 5758,
+       "surface": "web1",
+       "n_nodes": 4,
+       "thickness_mm": 0.9487455719200001,
+       "layup_set": "SEC75298",
+       "layers_mat_mm_deg": [
+        [
+         "glass_biax",
+         0.0234,
+         0.0
+        ],
+        [
+         "medium_density_foam",
+         0.9019,
+         0.0
+        ],
+        [
+         "glass_biax",
+         0.0234,
+         0.0
+        ]
+       ],
+       "area_m2": 0.005319702717622558,
+       "edge_min_m": 0.07007662498120223,
+       "edge_max_m": 0.07558536529245997,
+       "aspect_edge": 1.0786102400441722
+      },
+      {
+       "id": 5759,
+       "surface": "web1",
+       "n_nodes": 4,
+       "thickness_mm": 0.94876460591,
+       "layup_set": "SEC75321",
+       "layers_mat_mm_deg": [
+        [
+         "glass_biax",
+         0.0234,
+         0.0
+        ],
+        [
+         "medium_density_foam",
+         0.9019,
+         0.0
+        ],
+        [
+         "glass_biax",
+         0.0234,
+         0.0
+        ]
+       ],
+       "area_m2": 0.005319745522495758,
+       "edge_min_m": 0.07007662498120223,
+       "edge_max_m": 0.07558596044070416,
+       "aspect_edge": 1.0786187328653425
+      },
+      {
+       "id": 5832,
+       "surface": "web1",
+       "n_nodes": 4,
+       "thickness_mm": 1.5598170807699998,
+       "layup_set": "SEC75297",
+       "layers_mat_mm_deg": [
+        [
+         "glass_biax",
+         0.0385,
+         0.0
+        ],
+        [
+         "medium_density_foam",
+         1.4827,
+         0.0
+        ],
+        [
+         "glass_biax",
+         0.0385,
+         0.0
+        ]
+       ],
+       "area_m2": 0.005210600287888442,
+       "edge_min_m": 0.06857891791860979,
+       "edge_max_m": 0.07582786033005844,
+       "aspect_edge": 1.1057021987435232
+      },
+      {
+       "id": 5833,
+       "surface": "web1",
+       "n_nodes": 4,
+       "thickness_mm": 1.5598710589900002,
+       "layup_set": "SEC75320",
+       "layers_mat_mm_deg": [
+        [
+         "glass_biax",
+         0.0385,
+         0.0
+        ],
+        [
+         "medium_density_foam",
+         1.4828,
+         0.0
+        ],
+        [
+         "glass_biax",
+         0.0385,
+         0.0
+        ]
+       ],
+       "area_m2": 0.00521062050900644,
+       "edge_min_m": 0.06857891791860979,
+       "edge_max_m": 0.07582912416081748,
+       "aspect_edge": 1.1057206275959663
+      }
+     ]
+    },
+    {
+     "node": 5785,
+     "weight_share": 0.00028213806559929024,
+     "z_blade": 112.0762591987438,
+     "xyz_blade": [
+      -0.35047,
+      -3.57296,
+      112.07626
+     ],
+     "class": "web_only",
+     "te_distance": 0.4684092497236466,
+     "dof_amp_rel": [
+      0.0254,
+      0.5624,
+      0.0955,
+      -0.0172,
+      -1.0,
+      0.5564
+     ],
+     "elements": [
+      {
+       "id": 5759,
+       "surface": "web1",
+       "n_nodes": 4,
+       "thickness_mm": 0.94876460591,
+       "layup_set": "SEC75321",
+       "layers_mat_mm_deg": [
+        [
+         "glass_biax",
+         0.0234,
+         0.0
+        ],
+        [
+         "medium_density_foam",
+         0.9019,
+         0.0
+        ],
+        [
+         "glass_biax",
+         0.0234,
+         0.0
+        ]
+       ],
+       "area_m2": 0.005319745522495758,
+       "edge_min_m": 0.07007662498120223,
+       "edge_max_m": 0.07558596044070416,
+       "aspect_edge": 1.0786187328653425
+      },
+      {
+       "id": 5761,
+       "surface": "web1",
+       "n_nodes": 4,
+       "thickness_mm": 0.95526532817,
+       "layup_set": "SEC75344",
+       "layers_mat_mm_deg": [
+        [
+         "glass_biax",
+         0.0236,
+         0.0
+        ],
+        [
+         "medium_density_foam",
+         0.9081,
+         0.0
+        ],
+        [
+         "glass_biax",
+         0.0236,
+         0.0
+        ]
+       ],
+       "area_m2": 0.005187478189771459,
+       "edge_min_m": 0.07092181040681632,
+       "edge_max_m": 0.07303466455535106,
+       "aspect_edge": 1.0297913171761288
+      },
+      {
+       "id": 5833,
+       "surface": "web1",
+       "n_nodes": 4,
+       "thickness_mm": 1.5598710589900002,
+       "layup_set": "SEC75320",
+       "layers_mat_mm_deg": [
+        [
+         "glass_biax",
+         0.0385,
+         0.0
+        ],
+        [
+         "medium_density_foam",
+         1.4828,
+         0.0
+        ],
+        [
+         "glass_biax",
+         0.0385,
+         0.0
+        ]
+       ],
+       "area_m2": 0.00521062050900644,
+       "edge_min_m": 0.06857891791860979,
+       "edge_max_m": 0.07582912416081748,
+       "aspect_edge": 1.1057206275959663
+      },
+      {
+       "id": 5835,
+       "surface": "web1",
+       "n_nodes": 4,
+       "thickness_mm": 1.58293727884,
+       "layup_set": "SEC75343",
+       "layers_mat_mm_deg": [
+        [
+         "glass_biax",
+         0.0391,
+         0.0
+        ],
+        [
+         "medium_density_foam",
+         1.5047,
+         0.0
+        ],
+        [
+         "glass_biax",
+         0.0391,
+         0.0
+        ]
+       ],
+       "area_m2": 0.005140876636108106,
+       "edge_min_m": 0.06909193462709921,
+       "edge_max_m": 0.07316226733281632,
+       "aspect_edge": 1.0589118357690428
+      }
+     ]
+    },
+    {
+     "node": 5715,
+     "weight_share": 0.00015544273480334235,
+     "z_blade": 112.16118706652581,
+     "xyz_blade": [
+      -0.35386,
+      -3.42949,
+      112.16119
+     ],
+     "class": "web_only",
+     "te_distance": 0.4683850128451653,
+     "dof_amp_rel": [
+      0.0703,
+      0.9413,
+      0.1525,
+      -0.0406,
+      -1.0,
+      -0.7602
+     ],
+     "elements": [
+      {
+       "id": 5684,
+       "surface": "web1",
+       "n_nodes": 4,
+       "thickness_mm": 0.31978176612000003,
+       "layup_set": "SEC68110",
+       "layers_mat_mm_deg": [
+        [
+         "glass_biax",
+         0.0079,
+         0.0
+        ],
+        [
+         "medium_density_foam",
+         0.304,
+         0.0
+        ],
+        [
+         "glass_biax",
+         0.0079,
+         0.0
+        ]
+       ],
+       "area_m2": 0.005484364836092014,
+       "edge_min_m": 0.07291385955041171,
+       "edge_max_m": 0.07533725907987557,
+       "aspect_edge": 1.033236473071191
+      },
+      {
+       "id": 5690,
+       "surface": "web1",
+       "n_nodes": 4,
+       "thickness_mm": 0.31978176612000003,
+       "layup_set": "SEC68110",
+       "layers_mat_mm_deg": [
+        [
+         "glass_biax",
+         0.0079,
+         0.0
+        ],
+        [
+         "medium_density_foam",
+         0.304,
+         0.0
+        ],
+        [
+         "glass_biax",
+         0.0079,
+         0.0
+        ]
+       ],
+       "area_m2": 0.005236635534347303,
+       "edge_min_m": 0.07170552735498596,
+       "edge_max_m": 0.07292399840652948,
+       "aspect_edge": 1.0169927074869884
+      },
+      {
+       "id": 5758,
+       "surface": "web1",
+       "n_nodes": 4,
+       "thickness_mm": 0.9487455719200001,
+       "layup_set": "SEC75298",
+       "layers_mat_mm_deg": [
+        [
+         "glass_biax",
+         0.0234,
+         0.0
+        ],
+        [
+         "medium_density_foam",
+         0.9019,
+         0.0
+        ],
+        [
+         "glass_biax",
+         0.0234,
+         0.0
+        ]
+       ],
+       "area_m2": 0.005319702717622558,
+       "edge_min_m": 0.07007662498120223,
+       "edge_max_m": 0.07558536529245997,
+       "aspect_edge": 1.0786102400441722
+      },
+      {
+       "id": 5763,
+       "surface": "web1",
+       "n_nodes": 4,
+       "thickness_mm": 0.95524629418,
+       "layup_set": "SEC75275",
+       "layers_mat_mm_deg": [
+        [
+         "glass_biax",
+         0.0236,
+         0.0
+        ],
+        [
+         "medium_density_foam",
+         0.908,
+         0.0
+        ],
+        [
+         "glass_biax",
+         0.0236,
+         0.0
+        ]
+       ],
+       "area_m2": 0.005184615227208796,
+       "edge_min_m": 0.07092094631415481,
+       "edge_max_m": 0.07305048564616014,
+       "aspect_edge": 1.030026944685315
+      }
+     ]
+    }
+   ],
+   "top_elements_by_mean_node_weight": [
+    {
+     "id": 5685,
+     "surface": "web1",
+     "thickness_mm": 0.31978176612000003,
+     "area_m2": 0.0054840589570097536,
+     "edge_min_m": 0.0729102312057858,
+     "edge_max_m": 0.07533725908027539,
+     "aspect_edge": 1.0332878916216768
+    },
+    {
+     "id": 5684,
+     "surface": "web1",
+     "thickness_mm": 0.31978176612000003,
+     "area_m2": 0.005484364836092014,
+     "edge_min_m": 0.07291385955041171,
+     "edge_max_m": 0.07533725907987557,
+     "aspect_edge": 1.033236473071191
+    },
+    {
+     "id": 5688,
+     "surface": "web1",
+     "thickness_mm": 0.31978176612000003,
+     "area_m2": 0.0052391820062175866,
+     "edge_min_m": 0.07175232536605253,
+     "edge_max_m": 0.0729102312057858,
+     "aspect_edge": 1.016137537478069
+    },
+    {
+     "id": 5759,
+     "surface": "web1",
+     "thickness_mm": 0.94876460591,
+     "area_m2": 0.005319745522495758,
+     "edge_min_m": 0.07007662498120223,
+     "edge_max_m": 0.07558596044070416,
+     "aspect_edge": 1.0786187328653425
+    },
+    {
+     "id": 5690,
+     "surface": "web1",
+     "thickness_mm": 0.31978176612000003,
+     "area_m2": 0.005236635534347303,
+     "edge_min_m": 0.07170552735498596,
+     "edge_max_m": 0.07292399840652948,
+     "aspect_edge": 1.0169927074869884
+    },
+    {
+     "id": 5758,
+     "surface": "web1",
+     "thickness_mm": 0.9487455719200001,
+     "area_m2": 0.005319702717622558,
+     "edge_min_m": 0.07007662498120223,
+     "edge_max_m": 0.07558536529245997,
+     "aspect_edge": 1.0786102400441722
+    },
+    {
+     "id": 5761,
+     "surface": "web1",
+     "thickness_mm": 0.95526532817,
+     "area_m2": 0.005187478189771459,
+     "edge_min_m": 0.07092181040681632,
+     "edge_max_m": 0.07303466455535106,
+     "aspect_edge": 1.0297913171761288
+    },
+    {
+     "id": 5833,
+     "surface": "web1",
+     "thickness_mm": 1.5598710589900002,
+     "area_m2": 0.00521062050900644,
+     "edge_min_m": 0.06857891791860979,
+     "edge_max_m": 0.07582912416081748,
+     "aspect_edge": 1.1057206275959663
+    }
+   ]
+  }
+ ],
+ "negative_modes": 1
+}

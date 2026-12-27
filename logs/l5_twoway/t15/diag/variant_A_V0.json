@@ -1,0 +1,473 @@
+{
+ "variant": "V0",
+ "description": "baseline (unchanged arrays)",
+ "describe": "GmshBladeMesh yaml=IEA-15-240-RWT.yaml sizing=chord-scaled chord_divisions=30 span_aspect=1 min_band_elements=2 min_band_fraction=1 skin_reference=mid eta_bounds=(0.0, 1.0) tip_cap=True",
+ "arrays": "arrays_A.npz",
+ "nodes": 83953,
+ "elements": 85721,
+ "n_free": 503142,
+ "omega": 0.7916813487046279,
+ "eta_k": 0.0079414,
+ "eta_m": 0.11117,
+ "variant_facts": {
+  "variant": "V0",
+  "description": "baseline (unchanged arrays)",
+  "raw_elements_before": 85687,
+  "raw_elements_after": 85687,
+  "raw_nodes_after": 83953
+ },
+ "mass_total_kg_abs_rowsum_x": 66861.99545868777,
+ "mass_total_kg_signed_x": 66861.99545868777,
+ "web_info": {
+  "web0": {
+   "n_elements": 7513,
+   "z_end_any_node": 112.24401382206949,
+   "z_end_web_only_nodes": 112.23852065983681,
+   "n_free_end_nodes": 4,
+   "last_row_n_elements": 1,
+   "last_row_thickness_mm_min_max": [
+    0.31978176612000003,
+    0.31978176612000003
+   ],
+   "n_elements_thinner_than_1mm": 36,
+   "n_elements_thinner_than_2mm": 42
+  },
+  "web1": {
+   "n_elements": 7452,
+   "z_end_any_node": 112.24054244089622,
+   "z_end_web_only_nodes": 112.23356995862326,
+   "n_free_end_nodes": 3,
+   "last_row_n_elements": 1,
+   "last_row_thickness_mm_min_max": [
+    0.31978176612000003,
+    0.31978176612000003
+   ],
+   "n_elements_thinner_than_1mm": 32,
+   "n_elements_thinner_than_2mm": 36
+  }
+ },
+ "surfaces": {
+  "skin": 70722,
+  "tip_cap": 34,
+  "web0": 7513,
+  "web1": 7452
+ },
+ "inertia_A": {
+  "negative": 3,
+  "zero": 0,
+  "positive": 503139
+ },
+ "negative_found_of_count": [
+  3,
+  3
+ ],
+ "negative_eigenvalues": [
+  -477492.83987668285,
+  -37707.743458021345,
+  -4840.303716762529
+ ],
+ "negative_modes": [
+  {
+   "omega2": -477492.83987668285,
+   "top_node": 5639,
+   "top_node_share": 0.5165897859954762,
+   "top_node_class": "web_only",
+   "top_node_z": 112.22659747635035,
+   "top_node_surface": "web",
+   "z_support_90_min_max": [
+    112.21962499407736,
+    112.22659747635035
+   ],
+   "n_support_nodes_90": 2,
+   "rotation_fraction": 0.9996014313255444,
+   "share_web_only_nodes": 0.9999999888363487,
+   "share_web_free_end_nodes": 0.9855265903624537,
+   "share_skin_nodes": 7.2867063352835876e-09,
+   "share_cap_ring": 6.223145970133757e-15,
+   "rayleigh_per_unit_mass": {
+    "K": 332328.48595193314,
+    "K_G": -809819.9419555713,
+    "K_SP": -1.383873076179659
+   }
+  },
+  {
+   "omega2": -37707.743458021345,
+   "top_node": 5642,
+   "top_node_share": 0.26383790041885197,
+   "top_node_class": "web_only",
+   "top_node_z": 112.21962499407736,
+   "top_node_surface": "web",
+   "z_support_90_min_max": [
+    112.14702139235193,
+    112.23356995862326
+   ],
+   "n_support_nodes_90": 5,
+   "rotation_fraction": 0.9991808787250943,
+   "share_web_only_nodes": 0.9999993905927089,
+   "share_web_free_end_nodes": 0.6145920438203626,
+   "share_skin_nodes": 4.277779320563354e-07,
+   "share_cap_ring": 1.688885804459114e-11,
+   "rayleigh_per_unit_mass": {
+    "K": 482049.1000729422,
+    "K_G": -519755.913209382,
+    "K_SP": -0.9303215830504968
+   }
+  },
+  {
+   "omega2": -4840.303716762529,
+   "top_node": 5619,
+   "top_node_share": 0.4724874613923416,
+   "top_node_class": "web_only",
+   "top_node_z": 112.21654801090601,
+   "top_node_surface": "web",
+   "z_support_90_min_max": [
+    112.21654801090601,
+    112.22204117313873
+   ],
+   "n_support_nodes_90": 2,
+   "rotation_fraction": 0.9991643039320851,
+   "share_web_only_nodes": 0.9999999958878673,
+   "share_web_free_end_nodes": 0.5246966803442613,
+   "share_skin_nodes": 3.2650173606415466e-09,
+   "share_cap_ring": 1.661619106954499e-13,
+   "rayleigh_per_unit_mass": {
+    "K": 110297.00412208153,
+    "K_G": -115136.27580519725,
+    "K_SP": -1.0320335867586528
+   }
+  }
+ ],
+ "eigenvalues_nearest_zero": [
+  11.596585034874275,
+  18.787003937762094,
+  89.5268261276835,
+  169.08104354968376,
+  327.0670073181609,
+  455.443401640098,
+  506.12669409112306,
+  537.0168233484532,
+  584.6625752432587,
+  632.8969486844328,
+  667.945493505035,
+  696.0467978329525,
+  726.9196799981004,
+  819.726141028019,
+  843.1773952155488,
+  943.4610306163564,
+  993.3118498806084,
+  1164.1487390305278,
+  1278.2465356270827,
+  1395.0699858794785,
+  1495.190459149358,
+  1556.2631326664655,
+  1652.6541323944703,
+  1735.398074704505
+ ],
+ "modes_positive": [
+  {
+   "omega2": 11.596585034874275,
+   "freq_hz": 0.5419824079115674,
+   "flap_frac": 0.9422257661978737,
+   "edge_frac": 0.046912516577722614,
+   "torsion_frac": 2.431395450100568e-05,
+   "flap_over_flap_plus_edge": 0.9525723375642862
+  },
+  {
+   "omega2": 18.787003937762094,
+   "freq_hz": 0.6898408287545968,
+   "flap_frac": 0.047265017768334146,
+   "edge_frac": 0.9514336397941784,
+   "torsion_frac": 0.0005572910524417857,
+   "flap_over_flap_plus_edge": 0.04732660588899974
+  },
+  {
+   "omega2": 89.5268261276835,
+   "freq_hz": 1.5059020545007786,
+   "flap_frac": 0.9731137860324287,
+   "edge_frac": 0.010644598141435013,
+   "torsion_frac": 0.005312929066093596,
+   "flap_over_flap_plus_edge": 0.9891796620870743
+  },
+  {
+   "omega2": 169.08104354968376,
+   "freq_hz": 2.0695102961773117,
+   "flap_frac": 0.04557491732561986,
+   "edge_frac": 0.9524689366517034,
+   "torsion_frac": 0.025176971851998926,
+   "flap_over_flap_plus_edge": 0.04566424325343862
+  },
+  {
+   "omega2": 327.0670073181609,
+   "freq_hz": 2.87831618797489,
+   "flap_frac": 0.961232082218297,
+   "edge_frac": 0.02235022055954918,
+   "torsion_frac": 0.023465702297423122,
+   "flap_over_flap_plus_edge": 0.9772767154345626
+  },
+  {
+   "omega2": 455.443401640098,
+   "freq_hz": 3.3965447345893804,
+   "flap_frac": 0.9193730823292154,
+   "edge_frac": 0.0585994224134012,
+   "torsion_frac": 0.7604784357451901,
+   "flap_over_flap_plus_edge": 0.9400807056136784
+  },
+  {
+   "omega2": 506.12669409112306,
+   "freq_hz": 3.580550087566713,
+   "flap_frac": 0.9132810537159753,
+   "edge_frac": 0.06279363163239254,
+   "torsion_frac": 0.7240749330265958,
+   "flap_over_flap_plus_edge": 0.935667185539208
+  },
+  {
+   "omega2": 537.0168233484532,
+   "freq_hz": 3.6881967198589574,
+   "flap_frac": 0.916520249360531,
+   "edge_frac": 0.05991433383110914,
+   "torsion_frac": 0.7390413029118903,
+   "flap_over_flap_plus_edge": 0.938639684764883
+  },
+  {
+   "omega2": 584.6625752432587,
+   "freq_hz": 3.848334190108246,
+   "flap_frac": 0.8856001220312707,
+   "edge_frac": 0.09378823763083526,
+   "torsion_frac": 0.8473442719747946,
+   "flap_over_flap_plus_edge": 0.9042379494246872
+  },
+  {
+   "omega2": 632.8969486844328,
+   "freq_hz": 4.003931441855949,
+   "flap_frac": 0.8877749858038826,
+   "edge_frac": 0.09496362116809844,
+   "torsion_frac": 0.7450838901713863,
+   "flap_over_flap_plus_edge": 0.9033683825033589
+  },
+  {
+   "omega2": 667.945493505035,
+   "freq_hz": 4.113302444827501,
+   "flap_frac": 0.19119782770244995,
+   "edge_frac": 0.80259861062501,
+   "torsion_frac": 0.07308659108597415,
+   "flap_over_flap_plus_edge": 0.19239133924069216
+  },
+  {
+   "omega2": 696.0467978329525,
+   "freq_hz": 4.198936931739203,
+   "flap_frac": 0.9161214725656809,
+   "edge_frac": 0.05931724297778137,
+   "torsion_frac": 0.6621418108576309,
+   "flap_over_flap_plus_edge": 0.9391891648008528
+  },
+  {
+   "omega2": 726.9196799981004,
+   "freq_hz": 4.291047727254876,
+   "flap_frac": 0.8398060106563465,
+   "edge_frac": 0.13455796726184763,
+   "torsion_frac": 0.4441576464598558,
+   "flap_over_flap_plus_edge": 0.8619017427662491
+  },
+  {
+   "omega2": 819.726141028019,
+   "freq_hz": 4.556742884767715,
+   "flap_frac": 0.9167359608922517,
+   "edge_frac": 0.059795621380897716,
+   "torsion_frac": 0.31855833395293787,
+   "flap_over_flap_plus_edge": 0.938767345095274
+  },
+  {
+   "omega2": 843.1773952155488,
+   "freq_hz": 4.62146437029711,
+   "flap_frac": 0.8733527078315747,
+   "edge_frac": 0.10667864692797817,
+   "torsion_frac": 0.1990710716761146,
+   "flap_over_flap_plus_edge": 0.891147720519461
+  },
+  {
+   "omega2": 943.4610306163564,
+   "freq_hz": 4.888573113457267,
+   "flap_frac": 0.9297922836455753,
+   "edge_frac": 0.04671968832356195,
+   "torsion_frac": 0.27381777345619795,
+   "flap_over_flap_plus_edge": 0.9521565637036158
+  },
+  {
+   "omega2": 993.3118498806084,
+   "freq_hz": 5.016062508478721,
+   "flap_frac": 0.9181306520253236,
+   "edge_frac": 0.05715523511500176,
+   "torsion_frac": 0.653039776253871,
+   "flap_over_flap_plus_edge": 0.9413964296329675
+  },
+  {
+   "omega2": 1164.1487390305278,
+   "freq_hz": 5.430306809341165,
+   "flap_frac": 0.9161857488178534,
+   "edge_frac": 0.059165165959742534,
+   "torsion_frac": 0.6593028318071856,
+   "flap_over_flap_plus_edge": 0.9393396109407108
+  },
+  {
+   "omega2": 1278.2465356270827,
+   "freq_hz": 5.690198853652958,
+   "flap_frac": 0.9163041340273002,
+   "edge_frac": 0.05832784333804872,
+   "torsion_frac": 0.5928294063670173,
+   "flap_over_flap_plus_edge": 0.940153981510311
+  },
+  {
+   "omega2": 1395.0699858794785,
+   "freq_hz": 5.944538296478714,
+   "flap_frac": 0.9149451816812236,
+   "edge_frac": 0.06055057726294755,
+   "torsion_frac": 0.6358721512373252,
+   "flap_over_flap_plus_edge": 0.9379284054207632
+  },
+  {
+   "omega2": 1495.190459149358,
+   "freq_hz": 6.154154432002487,
+   "flap_frac": 0.9464784953211814,
+   "edge_frac": 0.033090084165864043,
+   "torsion_frac": 0.18621257303314157,
+   "flap_over_flap_plus_edge": 0.9662197370773246
+  },
+  {
+   "omega2": 1556.2631326664655,
+   "freq_hz": 6.278583093754093,
+   "flap_frac": 0.9253724605948933,
+   "edge_frac": 0.05220006509981397,
+   "torsion_frac": 0.46931291902961075,
+   "flap_over_flap_plus_edge": 0.9466023607172079
+  },
+  {
+   "omega2": 1652.6541323944703,
+   "freq_hz": 6.470101870249195,
+   "flap_frac": 0.8932830571075271,
+   "edge_frac": 0.08695114293446972,
+   "torsion_frac": 0.7001657611365205,
+   "flap_over_flap_plus_edge": 0.9112955425032667
+  },
+  {
+   "omega2": 1735.398074704505,
+   "freq_hz": 6.630094023083205,
+   "flap_frac": 0.8931319302041402,
+   "edge_frac": 0.08464373648971862,
+   "torsion_frac": 0.4237069916765449,
+   "flap_over_flap_plus_edge": 0.913432355321417
+  }
+ ],
+ "first_modes": {
+  "flap": {
+   "freq_hz": 0.5419824079115674,
+   "omega2": 11.596585034874275,
+   "flap_over_flap_plus_edge": 0.9525723375642862,
+   "torsion_frac": 2.431395450100568e-05
+  },
+  "edge": {
+   "freq_hz": 0.6898408287545968,
+   "omega2": 18.787003937762094,
+   "flap_over_flap_plus_edge": 0.04732660588899974,
+   "torsion_frac": 0.0005572910524417857
+  },
+  "torsion": {
+   "freq_hz": 3.3965447345893804,
+   "omega2": 455.443401640098,
+   "flap_over_flap_plus_edge": 0.9400807056136784,
+   "torsion_frac": 0.7604784357451901
+  }
+ },
+ "m_diag_prod_translational_total_kg": 37.37582143595763,
+ "newmark": {
+  "true_mass": {
+   "label": "(a) true row-sum lumped mass",
+   "steps_requested": 150,
+   "steps_done": 25,
+   "diverged_before_end": true,
+   "growth_rate_per_s_last_third": 170.013973895828,
+   "max_abs_v_start": 0.001201872827398682,
+   "max_abs_v_end": 782230642998774.8,
+   "max_abs_u_last": 2703021334482.3394,
+   "node_dof_of_max_u_last": 33856,
+   "stable": false,
+   "max_abs_v_history": [
+    [
+     1,
+     0.001201872827398682
+    ],
+    [
+     7,
+     40.07133227876973
+    ],
+    [
+     13,
+     1078944.5863357477
+    ],
+    [
+     19,
+     29051394401.175205
+    ],
+    [
+     25,
+     782230642998774.8
+    ]
+   ],
+   "node_of_max_u_last": 5642,
+   "z_of_max_u_node": 112.21962499407736,
+   "class_of_max_u_node": "web_only"
+  },
+  "production_m_diag": {
+   "label": "(b) production m_diag",
+   "steps_requested": 150,
+   "steps_done": 150,
+   "diverged_before_end": false,
+   "growth_rate_per_s_last_third": 5.111400087984718,
+   "max_abs_v_start": 0.0008124798808085611,
+   "max_abs_v_end": 2.503847253692098,
+   "max_abs_u_last": 0.00032019978410012366,
+   "node_dof_of_max_u_last": 33689,
+   "stable": false,
+   "max_abs_v_history": [
+    [
+     1,
+     0.0008124798808085611
+    ],
+    [
+     7,
+     0.002248593287525738
+    ],
+    [
+     13,
+     0.002849844839113804
+    ],
+    [
+     19,
+     0.0036584012419577207
+    ],
+    [
+     25,
+     0.004756851763669417
+    ],
+    [
+     35,
+     0.00753766384235915
+    ],
+    [
+     65,
+     0.032895009026335055
+    ],
+    [
+     95,
+     0.15066290886625905
+    ],
+    [
+     125,
+     0.6971322675552699
+    ]
+   ],
+   "node_of_max_u_last": 5614,
+   "z_of_max_u_node": 112.22204117313873,
+   "class_of_max_u_node": "web_only"
+  }
+ }
+}

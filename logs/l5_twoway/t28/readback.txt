@@ -1,0 +1,17 @@
+dir: /scratch/leahk/eduardo.donestevez/l5_twoway/t28/n30_sv_tight60_kgu_false-login245501
+kg_use_deformed_coords: kg_use_deformed_coords: false|
+convergence limits: relative-convergence-measure limit="1e-6" data="Displacement"|relative-convergence-measure limit="1e-6" data="Force"|
+structural_velocity (fluid.yaml key; absent=default on) : 
+  solid send_velocity_to_precice: 
+  Velocity lines in precice: 6
+deformed_precurve/twist/radius: deformed_twist: true|deformed_radius: true|deformed_precurve: true|
+twist_feedback_scale: 
+
+tilt/precone/cone_structure fluid: tilt: -6.0|precone: -4.0|cone_structure: true|
+bem block solid: precone: -4.0|cone_structure: true|hub_radius: 3.97|
+chord_divisions fluid/solid: # vs cases/l5_twoway_rated: + deformed_precurve (S7), chord_divisions N, wall_flow_realisation WF (false = min-norm principal, true = L12 band).|chord_divisions: 30|
+chord_divisions: 30|
+web_min_thickness fluid/solid: web_min_thickness: 0.001|
+web_min_thickness: 0.001|
+wall_flow_realisation: # vs cases/l5_twoway_rated: + deformed_precurve (S7), chord_divisions N, wall_flow_realisation WF (false = min-norm principal, true = L12 band).|wall_flow_realisation: false|
+end time (precice max-time): <max-time value="60" />

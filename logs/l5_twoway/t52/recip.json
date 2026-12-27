@@ -1,0 +1,20 @@
+{
+ "work_asymmetry": 1.8821274828810633e-10,
+ "matrix_asymmetry": 1.6807335842344958e-17,
+ "limits": {
+  "work": 1e-08,
+  "matrix": 1e-10
+ },
+ "reading": "symmetric to solver precision: the gate failure is the (non work-conjugate) read, no defect shown in K_eff",
+ "W_edge_through_flap_solution": -1.5562738830664278,
+ "W_flap_through_edge_solution": -1.5562738833593384,
+ "probe_N": 1000.0,
+ "shell_mesh": {
+  "describe": "GmshBladeMesh yaml=IEA-15-240-RWT.yaml sizing=chord-scaled chord_divisions=20 span_aspect=1 min_band_elements=2 min_band_fraction=1 skin_reference=mid eta_bounds=(0.0, 1.0) tip_cap=True web_min_thickness=0.001",
+  "nodes": 38485,
+  "elements": 39667,
+  "solid_yaml": "/scratch/leahk/eduardo.donestevez/l5_twoway/t51/n20_sv_tight60_kgu_false-11786724/case/solid.yaml",
+  "renumber": "rcm"
+ },
+ "elapsed_s": 239.10561180114746
+}

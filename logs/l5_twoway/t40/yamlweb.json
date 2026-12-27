@@ -1,0 +1,367 @@
+{
+ "z": {
+  "100.0": {
+   "web0": {
+    "arc_start_end": [
+     0.3982642027614178,
+     0.6048872483501035
+    ],
+    "total_laminate_mm": 21.336349924585218,
+    "layers_mm": {
+     "web0_skinLE": 0.6681749622926094,
+     "web0_filler": 20.0,
+     "web0_skinTE": 0.6681749622926094
+    }
+   },
+   "web1": {
+    "arc_start_end": [
+     0.2630627066307244,
+     0.7399453932286452
+    ],
+    "total_laminate_mm": 21.336349924585218,
+    "layers_mm": {
+     "web1_skinLE": 0.6681749622926094,
+     "web1_filler": 20.0,
+     "web1_skinTE": 0.6681749622926094
+    }
+   },
+   "shell_thickness_mm": {
+    "min": 1.0,
+    "median": 3.8312143765089997,
+    "max": 22.95625517154915,
+    "fraction_of_arc_below_2mm": 0.023032629558541268,
+    "fraction_of_arc_below_1mm": 0.0
+   }
+  },
+  "105.0": {
+   "web0": {
+    "arc_start_end": [
+     0.3997981794614867,
+     0.603207380162752
+    ],
+    "total_laminate_mm": 21.18552036199095,
+    "layers_mm": {
+     "web0_skinLE": 0.5927601809954751,
+     "web0_filler": 20.0,
+     "web0_skinTE": 0.5927601809954751
+    }
+   },
+   "web1": {
+    "arc_start_end": [
+     0.2511171366257929,
+     0.7515079496424513
+    ],
+    "total_laminate_mm": 21.18552036199095,
+    "layers_mm": {
+     "web1_skinLE": 0.5927601809954751,
+     "web1_filler": 20.0,
+     "web1_skinTE": 0.5927601809954751
+    }
+   },
+   "shell_thickness_mm": {
+    "min": 1.0,
+    "median": 3.0856406702991412,
+    "max": 14.909772372003054,
+    "fraction_of_arc_below_2mm": 0.023032629558541268,
+    "fraction_of_arc_below_1mm": 0.0
+   }
+  },
+  "108.0": {
+   "web0": {
+    "arc_start_end": [
+     0.4012124237405803,
+     0.6015819516512179
+    ],
+    "total_laminate_mm": 21.09502262443439,
+    "layers_mm": {
+     "web0_skinLE": 0.5475113122171945,
+     "web0_filler": 20.0,
+     "web0_skinTE": 0.5475113122171945
+    }
+   },
+   "web1": {
+    "arc_start_end": [
+     0.24257486183473911,
+     0.7596563715567861
+    ],
+    "total_laminate_mm": 21.09502262443439,
+    "layers_mm": {
+     "web1_skinLE": 0.5475113122171945,
+     "web1_filler": 20.0,
+     "web1_skinTE": 0.5475113122171945
+    }
+   },
+   "shell_thickness_mm": {
+    "min": 1.0,
+    "median": 3.010099743339476,
+    "max": 11.067589929470712,
+    "fraction_of_arc_below_2mm": 0.023032629558541268,
+    "fraction_of_arc_below_1mm": 0.0
+   }
+  },
+  "110.0": {
+   "web0": {
+    "arc_start_end": [
+     0.4023528173455473,
+     0.6002519809166018
+    ],
+    "total_laminate_mm": 19.601009634623022,
+    "layers_mm": {
+     "web0_skinLE": 0.48426550107222244,
+     "web0_filler": 18.632478632478577,
+     "web0_skinTE": 0.48426550107222244
+    }
+   },
+   "web1": {
+    "arc_start_end": [
+     0.23626459169158087,
+     0.7656367616568124
+    ],
+    "total_laminate_mm": 19.601009634623022,
+    "layers_mm": {
+     "web1_skinLE": 0.48426550107222244,
+     "web1_filler": 18.632478632478577,
+     "web1_skinTE": 0.48426550107222244
+    }
+   },
+   "shell_thickness_mm": {
+    "min": 1.0,
+    "median": 3.001477794666418,
+    "max": 8.8593930207298,
+    "fraction_of_arc_below_2mm": 0.023032629558541268,
+    "fraction_of_arc_below_1mm": 0.0
+   }
+  },
+  "111.0": {
+   "web0": {
+    "arc_start_end": [
+     0.4030016318544573,
+     0.5994742777355999
+    ],
+    "total_laminate_mm": 10.789546587865898,
+    "layers_mm": {
+     "web0_skinLE": 0.2665681657278292,
+     "web0_filler": 10.25641025641024,
+     "web0_skinTE": 0.2665681657278292
+    }
+   },
+   "web1": {
+    "arc_start_end": [
+     0.23272166697702568,
+     0.7689798393767995
+    ],
+    "total_laminate_mm": 10.789546587865898,
+    "layers_mm": {
+     "web1_skinLE": 0.2665681657278292,
+     "web1_filler": 10.25641025641024,
+     "web1_skinTE": 0.2665681657278292
+    }
+   },
+   "shell_thickness_mm": {
+    "min": 1.0,
+    "median": 3.0008134649539917,
+    "max": 7.972334060431788,
+    "fraction_of_arc_below_2mm": 0.023032629558541268,
+    "fraction_of_arc_below_1mm": 0.0
+   }
+  },
+  "112.0": {
+   "web0": {
+    "arc_start_end": [
+     0.40365044636336733,
+     0.5986965745545981
+    ],
+    "total_laminate_mm": 1.9780835411086595,
+    "layers_mm": {
+     "web0_skinLE": 0.04887083038343314,
+     "web0_filler": 1.8803418803417933,
+     "web0_skinTE": 0.04887083038343314
+    }
+   },
+   "web1": {
+    "arc_start_end": [
+     0.22917874226247043,
+     0.7723229170967866
+    ],
+    "total_laminate_mm": 1.9780835411086595,
+    "layers_mm": {
+     "web1_skinLE": 0.04887083038343314,
+     "web1_filler": 1.8803418803417933,
+     "web1_skinTE": 0.04887083038343314
+    }
+   },
+   "shell_thickness_mm": {
+    "min": 1.0,
+    "median": 3.000149135241565,
+    "max": 7.085275100133765,
+    "fraction_of_arc_below_2mm": 0.023032629558541268,
+    "fraction_of_arc_below_1mm": 0.0
+   }
+  },
+  "112.4": {
+   "web0": {
+    "arc_start_end": [
+     0.39713432904824103,
+     0.6051926937251413
+    ],
+    "total_laminate_mm": 0.0,
+    "layers_mm": {
+     "web0_skinLE": 0.0,
+     "web0_filler": 0.0,
+     "web0_skinTE": 0.0
+    }
+   },
+   "web1": {
+    "arc_start_end": [
+     0.23461520584008125,
+     0.7669138345228779
+    ],
+    "total_laminate_mm": 0.0,
+    "layers_mm": {
+     "web1_skinLE": 0.0,
+     "web1_filler": 0.0,
+     "web1_skinTE": 0.0
+    }
+   },
+   "shell_thickness_mm": {
+    "min": 1.0,
+    "median": 3.0,
+    "max": 6.7647218831784866,
+    "fraction_of_arc_below_2mm": 0.023032629558541268,
+    "fraction_of_arc_below_1mm": 0.0
+   }
+  },
+  "113.0": {
+   "web0": {
+    "arc_start_end": [
+     0.3743603726734145,
+     0.6279971989121845
+    ],
+    "total_laminate_mm": 0.0,
+    "layers_mm": {
+     "web0_skinLE": 0.0,
+     "web0_filler": 0.0,
+     "web0_skinTE": 0.0
+    }
+   },
+   "web1": {
+    "arc_start_end": [
+     0.25591931424680353,
+     0.7458567018920849
+    ],
+    "total_laminate_mm": 0.0,
+    "layers_mm": {
+     "web1_skinLE": 0.0,
+     "web1_filler": 0.0,
+     "web1_skinTE": 0.0
+    }
+   },
+   "shell_thickness_mm": {
+    "min": 1.0,
+    "median": 3.0,
+    "max": 6.349643343583328,
+    "fraction_of_arc_below_2mm": 0.023032629558541268,
+    "fraction_of_arc_below_1mm": 0.0
+   }
+  },
+  "114.0": {
+   "web0": {
+    "arc_start_end": [
+     0.3364037787153703,
+     0.6660047075572567
+    ],
+    "total_laminate_mm": 0.0,
+    "layers_mm": {
+     "web0_skinLE": 0.0,
+     "web0_filler": 0.0,
+     "web0_skinTE": 0.0
+    }
+   },
+   "web1": {
+    "arc_start_end": [
+     0.2914261615913407,
+     0.7107614808407632
+    ],
+    "total_laminate_mm": 0.0,
+    "layers_mm": {
+     "web1_skinLE": 0.0,
+     "web1_filler": 0.0,
+     "web1_skinTE": 0.0
+    }
+   },
+   "shell_thickness_mm": {
+    "min": 1.0,
+    "median": 3.0,
+    "max": 5.657845777591401,
+    "fraction_of_arc_below_2mm": 0.023032629558541268,
+    "fraction_of_arc_below_1mm": 0.0
+   }
+  },
+  "116.0": {
+   "web0": {
+    "arc_start_end": [
+     0.3107827772325875,
+     0.6913817690709985
+    ],
+    "total_laminate_mm": 0.0,
+    "layers_mm": {
+     "web0_skinLE": 0.0,
+     "web0_filler": 0.0,
+     "web0_skinTE": 0.0
+    }
+   },
+   "web1": {
+    "arc_start_end": [
+     0.3107827772325875,
+     0.6913817690709985
+    ],
+    "total_laminate_mm": 0.0,
+    "layers_mm": {
+     "web1_skinLE": 0.0,
+     "web1_filler": 0.0,
+     "web1_skinTE": 0.0
+    }
+   },
+   "shell_thickness_mm": {
+    "min": 1.0,
+    "median": 3.0,
+    "max": 4.516927488224178,
+    "fraction_of_arc_below_2mm": 0.023032629558541268,
+    "fraction_of_arc_below_1mm": 0.0
+   }
+  },
+  "117.0": {
+   "web0": {
+    "arc_start_end": [
+     0.3090661411456019,
+     0.6929001625242511
+    ],
+    "total_laminate_mm": 0.0,
+    "layers_mm": {
+     "web0_skinLE": 0.0,
+     "web0_filler": 0.0,
+     "web0_skinTE": 0.0
+    }
+   },
+   "web1": {
+    "arc_start_end": [
+     0.3090661411456019,
+     0.6929001625242511
+    ],
+    "total_laminate_mm": 0.0,
+    "layers_mm": {
+     "web1_skinLE": 0.0,
+     "web1_filler": 0.0,
+     "web1_skinTE": 0.0
+    }
+   },
+   "shell_thickness_mm": {
+    "min": 1.0,
+    "median": 4.0000000000001235,
+    "max": 4.0000000000001235,
+    "fraction_of_arc_below_2mm": 0.023032629558541268,
+    "fraction_of_arc_below_1mm": 0.0
+   }
+  }
+ }
+}

@@ -1,0 +1,115 @@
+{
+ "config": {
+  "run": "/scratch/leahk/eduardo.donestevez/l5_twoway/t51/n20_sv_tight60_kgu_false-11786724",
+  "snapshots_s": [
+   54.0,
+   56.0,
+   58.0,
+   60.0
+  ],
+  "angles_deg": [
+   2449.44,
+   2540.16,
+   2630.88,
+   2721.6
+  ],
+  "bem_flags": {
+   "deformed_precurve": true,
+   "deformed_presweep": true,
+   "deformed_twist": true,
+   "deformed_radius": true,
+   "structural_velocity": null,
+   "precone": -4.0,
+   "tilt": -6.0
+  },
+  "nodes_stored": 38485,
+  "nodes_participant": 33091,
+  "n_strips": 53
+ },
+ "result": {
+  "stored_T51_kN": {
+   "Fxr": 738.1151773674459,
+   "Fyr": -96.716653027844,
+   "Fzr": 36.41548411699532
+  },
+  "offline_key_off_kN": {
+   "Fxr": 738.1266566054204,
+   "Fyr": -96.69436056857134,
+   "Fzr": 36.41670057227517
+  },
+  "offline_key_on_kN": {
+   "Fxr": 733.951687836251,
+   "Fyr": -96.69436056857134,
+   "Fzr": -80.38094373390571
+  },
+  "openfast_applied_R0_kN": {
+   "Fxr": 724.0140134483627,
+   "Fyr": -98.49942080692695,
+   "Fzr": -83.64670491549118
+  },
+  "G_off": {
+   "fxr_rel": 1.5552095833371027e-05,
+   "fyr_rel": -0.0002304924599307867,
+   "fzr_diff_kN": 0.0012164552798452632,
+   "pass": true
+  },
+  "reading": {
+   "axial_in_band": true,
+   "fxr_ok": true,
+   "fyr_ok": true,
+   "met": true,
+   "fzr_minus_openfast_kN": 3.265761181585475,
+   "fxr_rel_change": -0.0056561685339608925,
+   "fyr_rel_change": 0.0
+  },
+  "reading_if_it_were_released": {
+   "axial_in_band": true,
+   "fxr_ok": true,
+   "fyr_ok": true,
+   "met": true,
+   "fzr_minus_openfast_kN": 3.265761181585475,
+   "fxr_rel_change": -0.0056561685339608925,
+   "fyr_rel_change": 0.0
+  },
+  "info_thrust_N": {
+   "key_off": 733788.3165507251,
+   "key_on": 737770.9096040648,
+   "rel_change": 0.005427441352651163
+  },
+  "info_torque_Nm": {
+   "key_off": 6368411.988072294,
+   "key_on": 6389456.249938105,
+   "rel_change": 0.003304475574951171
+  },
+  "t57_one_pass_prediction_Fzr_kN": -79.12
+ },
+ "slab_scatter": {
+  "strip_level_stored": {
+   "n_judged": 47,
+   "max_deg": 1.398541526762992e-07,
+   "limit_deg": 0.05,
+   "pass": true
+  },
+  "slab_level_stored": {
+   "max_deg": 2.0917958966949484,
+   "mean_deg": 0.04790198793566303,
+   "n_judged": 211,
+   "n_over_0.15deg": 14
+  },
+  "slab_level_offline_key_off": {
+   "max_deg": 2.091587459870954,
+   "mean_deg": 0.047901931955494886,
+   "n_judged": 211,
+   "n_over_0.15deg": 14
+  },
+  "strip_level_offline_key_off": {
+   "n_judged": 47,
+   "max_deg": 5.486456825524566e-14,
+   "limit_deg": 0.05,
+   "pass": true
+  },
+  "strip_width_m_median": 2.3877551020408134,
+  "slab_width_m": 0.5,
+  "n_strips": 53
+ }
+}
