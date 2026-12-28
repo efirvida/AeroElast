@@ -10,7 +10,9 @@
 #   scripts/check_sbatch.sh full [--record] [-- extra sbatch options]
 #   scripts/check_sbatch.sh full --only <file|node id> [--only ...] [--record]   # forwarded to check.sh
 #   scripts/check_sbatch.sh quick [--record]
-# Defaults: partition sequana_cpu, 240 min, 4 tasks (--ntasks only; no nodes, cpus-per-task or mem); log logs/check/<mode>-slurm-%j.log.
+# Defaults: partition sequana_cpu, 240 min, 4 tasks (--ntasks only; no nodes, cpus-per-task or mem); the whole full
+# suite takes 600 min, 16 tasks: it needs about 6.5 h serial (11801777 hit 4 h at 80 %) and the es 0.125 CalculiX
+# modal deck of test_blade_iea15mw_mesh_convergence.py runs out of memory with 4 tasks (32 GB, 11802162); log logs/check/<mode>-slurm-%j.log.
 
 set -euo pipefail
 
@@ -29,7 +31,7 @@ while [ "$#" -gt 0 ]; do
             [ "$#" -ge 2 ] || { echo "check_sbatch.sh: --only needs a file or node id" >&2; exit 2; }
             shift; only="$only --only $(printf %q "$1")" ;;
         --) shift; sbatch_extra=("$@"); break ;;
-        -h | --help) sed -n '3,13p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; exit 0 ;;
+        -h | --help) sed -n '3,15p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; exit 0 ;;
         *) echo "check_sbatch.sh: unknown argument '$1' (quick|full|--only <sel>|--record|-- sbatch options)" >&2; exit 2 ;;
     esac
     shift
@@ -37,7 +39,7 @@ done
 
 command -v git >/dev/null || { echo "check_sbatch.sh: git not on PATH; run this on the login node" >&2; exit 2; }
 
-snap="$REPO_ROOT/logs/check/git-snapshot-$(date +%Y%m%dT%H%M%S)"
+snap="$REPO_ROOT/logs/check/git-snapshot-$(date +%Y%m%dT%H%M%S)-$$"
 mkdir -p "$snap"
 rev="$(git rev-parse --short HEAD)"
 [ -z "$(git status --porcelain --untracked-files=no)" ] || rev="$rev+dirty"
@@ -48,7 +50,9 @@ git ls-files --cached --others --exclude-standard tests tools src scripts >"$sna
     git ls-files --others --exclude-standard -- '*.py'
 } | sort -u >"$snap/changed_py"
 
-sbatch --partition=sequana_cpu --time=240 --ntasks=4 \
+minutes=240 tasks=4
+if [ "$mode" = full ] && [ -z "$only" ]; then minutes=600 tasks=16; fi
+sbatch --partition=sequana_cpu --time="$minutes" --ntasks="$tasks" \
     --job-name="check-$mode" --output="logs/check/$mode-slurm-%j.log" \
     --export="ALL,CHECK_GIT_SNAPSHOT=$snap,OMP_NUM_THREADS=1,OPENBLAS_NUM_THREADS=1,RAYON_NUM_THREADS=4,PYTHONDONTWRITEBYTECODE=1" \
     ${sbatch_extra[@]+"${sbatch_extra[@]}"} \

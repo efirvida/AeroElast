@@ -125,7 +125,8 @@ if [ ! -d "$SOURCES_DIR" ] && { [ "$mode" = "full" ] || [ "$record" = "1" ]; }; 
     exit 2
 fi
 
-log="$LOG_DIR/$mode${only[0]+-only}-$(date +%Y%m%dT%H%M%S).log"
+# The job id (or pid) keeps jobs that start in the same second apart: 11802160-11802162 shared a log.
+log="$LOG_DIR/$mode${only[0]+-only}-$(date +%Y%m%dT%H%M%S)-${SLURM_JOB_ID:-$$}.log"
 
 # ---- git facts ------------------------------------------------------------------------
 # A SLURM compute node has no git (job 11617933): scripts/check_sbatch.sh snapshots the

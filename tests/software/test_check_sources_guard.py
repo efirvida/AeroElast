@@ -230,3 +230,26 @@ def test_captured_output_that_starts_like_a_summary_line_is_not_a_test(sandbox):
     assert len(red) == 1 and red[0].endswith("::test_really_fails"), red
     assert _skip_entries(registry / "known-skip-quick.txt") == []
     assert res.returncode == 0, res.stdout + res.stderr
+
+
+def test_two_runs_started_in_the_same_second_keep_separate_logs(sandbox, tmp_path):
+    """Jobs 11802160-11802162 started together, shared one log and printed each other's summary."""
+    registry, _, selection = sandbox
+    selection.write_text(NO_SKIP)
+    frozen = tmp_path / "bin"
+    frozen.mkdir()
+    (frozen / "date").write_text("#!/bin/sh\necho 20000101T000000\n")
+    (frozen / "date").chmod(0o755)
+    env = {"CHECK_REGISTRY_DIR": str(registry), "CHECK_SELECTION": str(selection),
+           "PATH": f"{frozen}:{os.environ['PATH']}"}
+    logs = []
+    try:
+        for job in ("1", "2"):
+            res = _run("quick", SLURM_JOB_ID=job, **env)
+            assert res.returncode == 0, res.stdout + res.stderr
+            logs += [ln.split("log: ")[1] for ln in res.stdout.splitlines() if "log: " in ln]
+        assert len(logs) == 2 and logs[0] != logs[1], logs
+    finally:
+        for name in logs:
+            (ROOT / name).unlink(missing_ok=True)
+            (ROOT / f"{name}.ruff").unlink(missing_ok=True)
