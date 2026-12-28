@@ -173,6 +173,18 @@ torque by 1.65 percentage points of the rigid value, and on thrust by 0.88.
 | Turbulence and gusts | constant hub wind speed | load spectra, fatigue |
 | Aeroelastic change of the airfoil | the polars are those of the design shape | flexible trailing edges |
 
+The skewed-wake difference is easy to isolate. For the rigid IEA 15 MW rotor at rated speed in uniform wind, tilted by 6 deg, the torque
+of one blade oscillates once per revolution as follows:
+
+| Model | Amplitude | Phase (0 = largest with the blade up) |
+|---|---|---|
+| AeroElast | 0.292 MN m | 27.6 deg |
+| AeroDyn, quasi-steady, skew correction off | 0.291 MN m | 27.8 deg |
+| AeroDyn, quasi-steady, skew correction on | 0.163 MN m | 123.4 deg |
+
+Without the correction the two codes agree within 0.4 % and 0.3 deg. The correction itself is worth 0.35 MN m, about 5 % of the blade's
+mean torque. It cancels in the sum of three blades, so rotor torque and power are not affected; the loads of a single blade are.
+
 The first row has been measured; see [Known limits](limits.md#4-quasi-steady-aerodynamics).
 
 **When CCBlade finds no solution.** For some inflow conditions the equation for $\phi$ has no root in the interval that is
