@@ -120,13 +120,15 @@ def main() -> int:
     for d in range(3):
         f_aero[js * dpn + d] = lz["total"][:, d]
         mass[d::dpn] = nodal_m
-    ref = float(np.linalg.norm(f_aero[free]))
+    # the applied load of PRESET.md is the whole one, centrifugal and aerodynamic; with the aerodynamic part alone the round-off floor
+    # of f_int (5e-3 N) sits at 1.06e-6 and a converged state is refused (first attempt, job 11802578)
+    ref = float(np.linalg.norm((f_cf0 + f_aero)[free]))
     solver = R8.TangentSolver(asm, ksp)
     dofs = np.arange(n, dtype=np.int64)
     a.work.mkdir(parents=True, exist_ok=True)
     log_path = a.work / "march.json"
-    doc = json.loads(log_path.read_text()) if log_path.exists() else {"mesh": info, "aero_norm_N": ref, "states": []}
-    stamp(f"{n} dofs, {len(free)} free, |f_aero| {ref:.4e} N, |f_cf0| {np.linalg.norm(f_cf0[free]):.4e} N; resuming from {doc['states'][-1:] or 'zero'}")
+    doc = json.loads(log_path.read_text()) if log_path.exists() else {"mesh": info, "load_norm_N": ref, "states": []}
+    stamp(f"{n} dofs, {len(free)} free, |f_cf0 + f_aero| {ref:.4e} N, |f_cf0| {np.linalg.norm(f_cf0[free]):.4e} N; resuming from {doc['states'][-1:] or 'zero'}")
 
     class Budget(Exception):
         pass
