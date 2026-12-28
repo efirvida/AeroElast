@@ -166,7 +166,8 @@ def bem_parity() -> dict:
         td = Path(td)
         primary = ob.write_bem_primary(PRIMARY, td / "AD_clean.dat")
         blade_aero = ob.build_blade_aero_from_aerodyn(primary)
-        dvr = ob.write_aerodyn_dvr(td / "a1.dvr", primary, CASES, tmax=60.0)
+        # dt 0.25 s: with 1 s steps the mean over a 7.9 s revolution is off by up to 0.7 deg of alpha near the root
+        dvr = ob.write_aerodyn_dvr(td / "a1.dvr", primary, CASES, dt=0.25, tmax=40.0)
         outs = ob.run_aerodyn_driver(driver, dvr, td)
         reference = ob.parse_aerodyn_outs(outs)
 
@@ -612,14 +613,14 @@ def test_spanwise_loads_match_aerodyn(bem_parity, case_index):
     """Interior-span angle of attack and normal coefficient match AeroDyn."""
     case = CASES[case_index]
     ref = bem_parity["reference"][case_index]
-    computed = bem_parity["solver"].compute(*case)
+    # AeroDyn's values are means over the last revolution and the rotor is tilted: average ours over the azimuth too.
+    turn = [bem_parity["solver"].compute(*case, azimuth=az) for az in np.arange(12) * 30.0]
     interior = bem_parity["interior"]
 
-    d_alpha = np.abs(computed.alpha - ref.alpha_deg)[interior]
+    d_alpha = np.abs(np.mean([c.alpha for c in turn], axis=0) - ref.alpha_deg)[interior]
     # AeroDyn's Cn is normal to the chord.  CCBlade's own ``cn`` is normal to the rotor plane, so it is rebuilt here from Cl, Cd and
     # alpha; comparing the two directions gave a false difference that grew to 9 % where the inflow angle is large.
-    alpha = np.deg2rad(computed.alpha)
-    cn = computed.cl * np.cos(alpha) + computed.cd * np.sin(alpha)
+    cn = np.mean([c.cl * np.cos(np.deg2rad(c.alpha)) + c.cd * np.sin(np.deg2rad(c.alpha)) for c in turn], axis=0)
     d_cn = np.abs((cn - ref.cn) / np.where(ref.cn == 0.0, np.nan, ref.cn))[interior]
 
     max_alpha = float(d_alpha.max())
