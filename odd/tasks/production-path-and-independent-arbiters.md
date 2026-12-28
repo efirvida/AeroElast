@@ -73,7 +73,7 @@ measurements.
 - [x] P1d Re-check the sign work's claims under the same lens. **Done 2026-10-08**: the results
   stand - the cross-path test `test_the_two_moment_applications_agree_in_sign` did exercise the
   production projector, and the defective side was the test-local one - and both the test docstring
-  and the sign section of `docs/validation_closures.md` now say so explicitly, naming the projector
+  and the sign section of `docs/records/validation_closures.md` now say so explicitly, naming the projector
   **the arbiter** and its chain as anchored to measured geometry
   (`tools/diagnose_leading_edge.py`: leading edge at `+x`, downwind at `+y`, `+z` moves the leading
   edge downwind) rather than to the cross-check it participates in. Prose only; `regression --group
@@ -135,7 +135,7 @@ this question.
   2026-10-08**: the live texts say it in
   `tests/validation/blade/test_blade_rated_twist.py` (module docstring, both four-application test
   docstrings, the withdrawn-magnitude print and the `spread_omega > 2.0` comment), in
-  `docs/validation_closures.md` and in `odd/tasks/application-exact-case-validation.md`, each
+  `docs/records/validation_closures.md` and in `odd/tasks/application-exact-case-validation.md`, each
   pointing at store group 35 as what bounds the production pattern.
 - Comments already posted on #14 that overstated the scope get a correction; the repository's own
   practice in this session has been to correct such statements rather than leave them.
@@ -237,7 +237,7 @@ about, are the fallback and the headline is `+8.1048 deg`.
 rotation about its reference axis; ours is a **shell's** tip section rotation, which carries the
 section distortion the beam cannot represent (`distortion/|omega| = 1.6728`). A shell magnitude
 against their `-3.60 deg` is therefore **not transferable**, and the live repo statement of that is
-`docs/validation_closures.md:244` ("Twist del shell ~5x la viga: fisica del modelo ... Las
+`docs/records/validation_closures.md:244` ("Twist del shell ~5x la viga: fisica del modelo ... Las
 referencias beam-based (Zhou/Ma/BeamDyn) son cota inferior"). The arbitrable counterpart is
 beam-vs-beam: under Zhou's own Fig. 11 loads the shell gives `+5.7822 deg` (1.61x) and **our beam
 `-2.0790 deg` against their `-3.60 deg`**, a `0.58x` twist (`tools/diagnose_zhou_loads_reverse.py`);
@@ -253,7 +253,7 @@ group 27's call-site rows did not move.
 
 **Prose audit.** Every quoted production figure (`+8.1048`, `+9.6669`) in the test docstrings
 (`:234`, `:1128`, `:1141`, `:1155`, `:1177`, `:1183`), `odd/tasks/rated-twist-sign-convention.md:41`
-and `docs/validation_closures.md:27` matches the live run; nothing was stale. The `1.61x` figures are
+and `docs/records/validation_closures.md:27` matches the live run; nothing was stale. The `1.61x` figures are
 correctly scoped to the Fig.-11 tool run, not the production rated number.
 
 **Not a row.** The magnitude stays withdrawn from the store: it is compared with a beam number under
@@ -270,10 +270,10 @@ arbiter does **not** decide.
 | question | arbiter | what it decides | live evidence | what it does **not** decide |
 | --- | --- | --- | --- | --- |
 | Is the load **application pattern** right? | Bredt closed form on the closed tube, driven through the production `ForceProjector.project()` | the pattern (transverse force + its transfer moment): `0.22%` / `0.09%` of the exact discrete response, `0.03` quadrature on the continuum comparand | store **group 35**, `tests/validation/parity/test_thin_walled_tube_projection.py`, commit `6780835` | the blade's geometry, any magnitude against a paper |
-| Is our **sectional stiffness** right? | OpenFAST MBC3 / BeamDyn deck, rotating modal (S-7) | `GJ` and the sectional stiffness: `+23.9%` sectional against `~3.8%` *softer* globally -- **corrected 2026-10-10** (commit `72f64de`, T8 + `s7-torsion-ratio.md` §E7): the old global `+6.4%` was an artifact of `run_torsion_case` applying `0.897777 * torque`, so the recorded anchor `0.939603` is `1.046588` load-correct and the convergence record reads `1.1183 -> 1.0390`, never crossing 1.0 | group 34, issue #20, `docs/validation_closures.md` S-7, `odd/tasks/openfast-flexible-coupled-arbiter.md` T8 | the twist magnitude, the load application. **Sectional and global now disagree in sign; that is open** |
+| Is our **sectional stiffness** right? | OpenFAST MBC3 / BeamDyn deck, rotating modal (S-7) | `GJ` and the sectional stiffness: `+23.9%` sectional against `~3.8%` *softer* globally -- **corrected 2026-10-10** (commit `72f64de`, T8 + `s7-torsion-ratio.md` §E7): the old global `+6.4%` was an artifact of `run_torsion_case` applying `0.897777 * torque`, so the recorded anchor `0.939603` is `1.046588` load-correct and the convergence record reads `1.1183 -> 1.0390`, never crossing 1.0 | group 34, issue #20, `docs/records/validation_closures.md` S-7, `odd/tasks/openfast-flexible-coupled-arbiter.md` T8 | the twist magnitude, the load application. **Sectional and global now disagree in sign; that is open** |
 | Is our **structural response** right for a given load? | CalculiX S8R, same blade, **the same nodal load** | the shell's response to that load: MITC4 `+8.0980` vs S8R `+8.4396` = **4.22%** at the converged 0.25 m mesh (each code converged on its own sequence) | `tools/ccx_blade_twist_arbitration.py`, `odd/tasks/force-projection-shear-flow.md:202-204` | the load itself (it is fed our nodal vector) and the coupled response |
 | Is our **coupled** response right? | OpenFAST flexible rated (**P2b: reference run 2026-10-10**) | the aeroelastic response, *once our side is settled*: the reference is a window mean with a +-0.6 deg cycle, our side ends on a sustained ~5 s cycle's load maximum, and the beam reference for the field's own aero torque refuses our shell's own response to that same aero field in sign and by 2.3-16x | `$SCRATCH/bfs16/openfast-flexible/blade1_torsion_profile.csv`, `tools/openfast_flexible_rated_reference.py`, `odd/tasks/openfast-flexible-coupled-arbiter.md` T1-T8 | the sectional stiffness (that is S-7's), the paper's definition of "torsion", and the centrifugal/inertial torsion -- **measured in T7: 6-16 % of the aero twist path, 0.1-0.4 % of the aero axial moment, so it is *not* the missing term**; **T8 localises what remains in the flapwise (thrust) component**, whose whole axial moment the shell answers with an opposite-sign, non-beam-shaped twist, i.e. the cross-sectional distortion this arbiter was built **not** to bound |
-| Is our magnitude **comparable with the paper**? | Zhou et al. 2025 Table 4 | **nothing about our model**: it is a GEBT beam number and our shell carries the section distortion a beam cannot (`distortion/\|omega\| = 1.6728`) | `docs/validation_closures.md:244` | any shell magnitude; the arbitrable pair is **beam-vs-beam** (our `-2.0790` vs their `-3.60`) |
+| Is our magnitude **comparable with the paper**? | Zhou et al. 2025 Table 4 | **nothing about our model**: it is a GEBT beam number and our shell carries the section distortion a beam cannot (`distortion/\|omega\| = 1.6728`) | `docs/records/validation_closures.md:244` | any shell magnitude; the arbitrable pair is **beam-vs-beam** (our `-2.0790` vs their `-3.60`) |
 
 Rules that follow, and that the write-up must keep:
 
@@ -337,5 +337,5 @@ Consequences, all measured:
 (`label`, `source`) and preserve `validates`, `tolerance.justification`, `notes` and the `measured`
 blocks, the way `regression --write` preserves prose; "stale" should then mean a citation mismatch,
 not a whole-file mismatch. Until it is fixed, `coherence` and that test are unsafe to run on a store
-with hand-written prose - which is the intended style (`docs/adding-validation-tests.md` steps 6-7:
+with hand-written prose - which is the intended style (`docs/records/adding-validation-tests.md` steps 6-7:
 "complete the comparisons by hand where the code cannot state them").

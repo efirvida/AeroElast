@@ -10,7 +10,7 @@
 > `tests/validation/bem/test_force_projection_load_frame.py`. Verified on the
 > campaign's own case at `max-time 5.0`: **500/500 windows, mean 2.60 sub-iterations**
 > against the 2026-09-30 campaign's 4.08. Ladders, the consequence table and the
-> known trade-off are in `docs/validation_closures.md`, section "#19 y #26"; the
+> known trade-off are in `docs/records/validation_closures.md`, section "#19 y #26"; the
 > store and the roadmap (#18) are reconciled.
 >
 > **In flight when this handoff was written.** The 30 s gate,
@@ -844,7 +844,7 @@ magnitudes agree, and this is the measured pair.
         13.9 m) is a magnitude gap (here +6.28° vs +3.6° ≈ 1.7×). **Correction
         2026-10-13:** the "#14 shell over-twist, 1.61×" label is not a validated cause. The 1.61× is
         the figure of a diagnostic with foreign loads, not the production rated case
-        (`docs/validation_closures.md`, S-7 block), and the shell is stiffer than the BeamDyn deck
+        (`docs/records/validation_closures.md`, S-7 block), and the shell is stiffer than the BeamDyn deck
         (#20). See T7d/T7e and `shell-twist-mixed-mesh.md`. Separate finding, not tuned.
         Both rows converged to 4 digits over the last 3 iterations.
       **Pre-registered expectation for `11613528`** (written before the result, from the
@@ -939,7 +939,7 @@ magnitudes agree, and this is the measured pair.
         6.4 % global / 23.9 % sectional, #20; independent-code response 4.22 %; Zhou
         comparison non-transferable because of section distortion). **Superseded by T7e:**
         the load side is ruled out as the main source (same load, shell 2.82x the beam); the
-        open candidates are in the shell's own response, see `shell-twist-mixed-mesh.md`. Recorded in `docs/validation_closures.md` as an open magnitude gap
+        open candidates are in the shell's own response, see `shell-twist-mixed-mesh.md`. Recorded in `docs/records/validation_closures.md` as an open magnitude gap
         that does not block re-anchoring. Proposed, not run: Zhou's Fig. 11 load on the
         coupled shell to separate load from structure. Script: not committed (scratch).
   - [x] T7e Zhou's published loads on our shell and beam (2026-10-13, existing
@@ -952,7 +952,7 @@ magnitudes agree, and this is the measured pair.
         mesh effect in the shell). Not a named defect; still an open magnitude gap that does
         not block re-anchoring. Next, not run: a closed section with an analytic torsion
         solution, shell vs beam.
-  - Leftovers for T8: `docs/model_parity_audit.md:51` (stale MATCH claim),
+  - Leftovers for T8: `docs/records/model_parity_audit.md:51` (stale MATCH claim),
     `tools/diagnose_tangential_sense.py:84`, `tools/diagnose_twist_sense_frame.py:11`.
 - [x] T8 Reconcile the store and the closure log. Finding: both ids named here were
       already gone (`1b5256c`, 2026-10-09: `force_projection_sense_p5` removed,
@@ -960,7 +960,7 @@ magnitudes agree, and this is the measured pair.
       `reference_projection_geometry_approximation`), and groups 27/35 carry no
       `tangential_direction` claim, so the store needed no edit
       (`validation_matrix.py check`: 211 rows, 286 comparisons, 0 errors). Done: new
-      closure section in `docs/validation_closures.md`, `docs/model_parity_audit.md`
+      closure section in `docs/records/validation_closures.md`, `docs/records/model_parity_audit.md`
       A23 corrected, `tools/diagnose_tangential_sense.py` no longer builds a `-x`
       participant (it would raise) and reports the refusal. `diagnose_twist_sense_frame.py:11`
       already says "used to". Not run: the diagnose script itself (needs the full env).

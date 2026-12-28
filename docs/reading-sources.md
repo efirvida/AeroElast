@@ -1,5 +1,8 @@
 # Reading sources
 
+> Detailed rules, written for maintainers of the evidence store. For an introduction read
+> [Adding a validation](developer/adding-validation.md).
+
 The single protocol for turning a held source into a quotable equation, table cell,
 figure value or number. Every document that quotes a source points here. Do not restate
 these rules elsewhere: restating them is how they drift apart, which is what this file

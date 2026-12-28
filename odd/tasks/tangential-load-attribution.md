@@ -3,7 +3,7 @@
 Status: DELIVERED 2026-10-08 (T1-T5 closed; issue #15 closed, #18 map updated)
 Owner: this session
 Related: issue #15 (roadmap item 3 of #18); issue #14 (item 2, closed as documented
-non-transferability and building on the same Zhou publication); `docs/validation_results_v01_v02_v04.md`
+non-transferability and building on the same Zhou publication); `docs/records/validation_results_v01_v02_v04.md`
 §5.9 and §5.11; `docs/validation_plots/plot_spanwise_loads.py`; `tools/diagnose_zhou_loads_reverse.py`.
 
 ## Why this exists
@@ -81,7 +81,7 @@ Zhou digitised   : intNp 732.2 kN   intTp  70.0 kN   int(Tp r) 4.923 MNm
 - [x] **T4 - Land the attribution: write-up, store, closures.** **Done 2026-10-08** (`5bfad2a`):
   §5.9 and the `V-09` entry rewritten with the frame declared, `docs/validation_plots/plot_spanwise_loads.py`
   rotates before overlaying, `gaps.yaml` gains `zhou_spanwise_load_frame` (`not_validated`,
-  `citations_forbidden: true`), and `docs/validation_closures.md` carries the #15 section and the
+  `citations_forbidden: true`), and `docs/records/validation_closures.md` carries the #15 section and the
   re-run trigger. The report's old numbers stay as non-reproducible record. `check` 198 / 259 / 0.
 - [x] **T5 - Independent read-only verification, then close.**
   A separate verifier re-derives the frame identity and the quadrature band from the raw CSVs and the
@@ -134,7 +134,7 @@ Zhou digitised   : intNp 732.2 kN   intTp  70.0 kN   int(Tp r) 4.923 MNm
 ## Evidence pointers
 
 - `docs/validation_data/zhou_2025_fig11_loads.csv`, `docs/validation_data/zhou_2025_fig10_aoa.csv`
-- `docs/validation_results_v01_v02_v04.md` §5.9 (`:769`), §5.11 (`:800`), §5.11.1 (`:811`)
+- `docs/records/validation_results_v01_v02_v04.md` §5.9 (`:769`), §5.11 (`:800`), §5.11.1 (`:811`)
 - `docs/validation_plots/plot_spanwise_loads.py`, `tools/diagnose_zhou_loads_reverse.py`
 - `src/aeroelast/solvers/bem/engine.py` (`Np`, `Tp`, `qc`, `Mp`), `tests/support/openfast_bem.py`
 - Probes (outside the repo): `$SCRATCH/tp_diag/{probe.py,mapping.py,frame.py,frame2.py}` and their logs

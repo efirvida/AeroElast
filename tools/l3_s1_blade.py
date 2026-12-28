@@ -47,7 +47,7 @@ def main() -> int:
     ap.add_argument("--out", required=True)
     args = ap.parse_args()
     if args.element_size is not None and args.element_size >= 0.3:
-        raise SystemExit("element_size >= 0.3 is not converged (docs/blade_mesh_size_rule.md)")
+        raise SystemExit("element_size >= 0.3 is not converged (docs/records/blade_mesh_size_rule.md)")
 
     from aeroelast.models.blade.model import build_rust_properties
     from aeroelast.postprocess.sectional import SectionalExtractor

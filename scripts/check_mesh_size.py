@@ -11,7 +11,7 @@ a positional size passed to a mesh builder (``build_assembly(0.5)``) or a tuple 
 
 A line of the registry is ``path  v1,v2  category  # note``. A file may carry the listed values
 and no other >= THRESHOLD value. The registry is debt, not permission: new entries need the reason
-in ``docs/blade_mesh_size_rule.md``. A listed file that no longer has a coarse value is reported
+in ``docs/records/blade_mesh_size_rule.md``. A listed file that no longer has a coarse value is reported
 as cleared so the entry can be deleted.
 
 On a node without ``git`` (SLURM compute nodes) the file list comes from the snapshot that
@@ -106,7 +106,7 @@ def main() -> int:
         for f, v in sorted(new.items()):
             print(f"mesh-size: NEW coarse mesh {sorted(v)} m in {f}")
         print(f"mesh-size: FAIL - the blade is meshed at 0.15-0.25 m (AGENTS.md rule 9, "
-              f"docs/blade_mesh_size_rule.md); {len(new)} file(s) outside the debt registry")
+              f"docs/records/blade_mesh_size_rule.md); {len(new)} file(s) outside the debt registry")
         return 1
     print(f"mesh-size: OK ({len(found)} registered file(s) with element_size >= {THRESHOLD}, no new)")
     return 0

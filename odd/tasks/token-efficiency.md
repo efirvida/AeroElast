@@ -72,7 +72,7 @@ carefully and puts the detail in a skill that is loaded on demand.
 - **All three `--ignore=` flags in `AGENTS.md` are dead.** `tests/test_blade_mesh.py`,
   `tests/test_rotor_inertial.py` and `tests/test_vol_mesh.py` do not exist. The stale
   flags are harmless but they hide that the command has not been re-derived since the
-  2026-09-30 merge, which is exactly what `docs/origin_main_integration_2026-09-30.md`
+  2026-09-30 merge, which is exactly what `docs/records/origin_main_integration_2026-09-30.md`
   already says about the `vol_mesh` one.
 - **The full suite is not a smoke test.** 20–26 min wall time on 2026-09-30/10-01, and
   192 000–267 000 warnings. A re-run on the same tree on 2026-10-09 reached only 47 % of
@@ -140,7 +140,7 @@ carefully and puts the detail in a skill that is loaded on demand.
    family and the wrong "max stride 6" rule (real rule: `MeshAssembler._FAMILY_PROPERTIES`,
    mixed meshes infer from `dofs_per_node == 6`). References to the old filename updated in
    `tests/test_iea15mw_v05_structural_properties.py` and
-   `docs/blade_input_divergence_utd_vs_official.md`.
+   `docs/records/blade_input_divergence_utd_vs_official.md`.
 8. [x] **WU-8 (make the rules passive)** Turned the usage tips into mechanisms instead of
    advice, at three layers: `.pi/extensions/session-guard.ts` (project extension, zero prompt
    cost — status-bar budget meter at 150 k / 250 k / 500 k plus one-off notifications, and a

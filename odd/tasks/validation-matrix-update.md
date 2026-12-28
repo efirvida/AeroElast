@@ -64,7 +64,7 @@ the distinction explicitly (`xfail` = "we know and have named the gap").
       items became `xfail`.
 - [x] T3 — Launch the cheapest matrix items in cost order, recording real durations.
 - [x] T4 — Investigate the G1/G2 deltas against independent references (no band edits).
-- [ ] T5 — Refresh `docs/origin_main_integration_2026-09-30.md` (or a successor) with
+- [ ] T5 — Refresh `docs/records/origin_main_integration_2026-09-30.md` (or a successor) with
       the per-group verdict and the campaign launch plan.
 
 ## Progress
@@ -93,7 +93,7 @@ second-order (0.5 -> 0.25 = 4.6%, 0.25 -> 0.125 = 0.84%, observed order ~2.4, 0.
 within ~0.2% of the Richardson limit).  The `convergence_b1_b2_results_official`
 column (flap 17.84 m) is a different geometry and does not read as convergence.
 
-Full write-up: `docs/origin_main_integration_2026-09-30.md`, section "G4 FSI
+Full write-up: `docs/records/origin_main_integration_2026-09-30.md`, section "G4 FSI
 campaigns: the finished before/after".  Open follow-up: a clean element A/B needs one
 campaign re-run with the case config held fixed.
 
@@ -108,7 +108,7 @@ Chasing why the FSI over-de-loads, the mechanism is the shell's elastic twist fe
 the BEM's deformed-geometry feedback: rigid BEM 16.51 MW / 2.54 MN (matches Zhou rigid)
 vs FSI 12.96 MW / 1.73 MN, i.e. **-21%/-32% against Zhou's -8%/-13%**. The extraction
 is clean (a controlled field test: pure flap -> 0.3 deg, real torsion -> exact), so the
-twist is a real FEM response: ~8.9 deg vs BeamDyn's 0.98 deg (`docs/twist_distortion_diagnosis.md`,
+twist is a real FEM response: ~8.9 deg vs BeamDyn's 0.98 deg (`docs/records/twist_distortion_diagnosis.md`,
 open since 2026-09-16).
 
 A controlled flat coupon (`tests/test_laminate_bend_twist.py`, `xfail`) gives shell/CLT

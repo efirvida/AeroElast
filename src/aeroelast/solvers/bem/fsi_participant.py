@@ -90,7 +90,7 @@ opposite sign, so without it the tip is fed 1.1 m *outward* while it really
 moves inward.  The integral above is the moderate-rotation completion of
 the inextensibility condition :math:`(1+w')^2 + (y_0'+v')^2 = 1 + y_0'^2`;
 the linear part stays with the structural solve.  Reference
-(``radii_linear_kinematics_axial_term``, ``docs/validation_closures.md``):
+(``radii_linear_kinematics_axial_term``, ``docs/records/validation_closures.md``):
 on BeamDyn's own geometrically exact static field under the same load the
 formula reproduces BeamDyn's tip axial displacement (-1.339 m) to 0.3 % of
 the second-order term.  The truncation is :math:`O(\theta^4)` in the
@@ -2570,7 +2570,7 @@ def build_from_config(
     """Construct a :class:`BEMFSIParticipant` from a YAML config dict.
 
     The dict is expected to match the schema documented in
-    ``docs/cli-reference.md`` for ``aeroelast-bem-fsi``.
+    ``docs/records/cli-reference.md`` for ``aeroelast-bem-fsi``.
 
     Parameters
     ----------

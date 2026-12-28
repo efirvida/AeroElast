@@ -77,7 +77,7 @@ is **~82-89 deg off the span in every bin** (the Z fallback of `rotate_constitut
 only when X is exactly normal, which never holds once the blade is twisted). Sets with a triangle:
 LE/TE panels 52, shear webs 26, TE reinforcement 4, spar cap 4, leading edge 2. (An earlier pass
 at 0.5 m, 43 triangles, was discarded: 0.5 m is not a converged blade mesh,
-`docs/blade_mesh_size_rule.md`. The strip of E1 does not depend on the blade mesh.)
+`docs/records/blade_mesh_size_rule.md`. The strip of E1 does not depend on the blade mesh.)
 
 ## Reading, and what is NOT shown
 
@@ -110,7 +110,7 @@ and section distortion (reading (i)). Do NOT propose the #34 fix as a remedy for
 unless E3 shows an effect; #34 is a correctness defect on its own and can be reported on its own.
 Possible outward-facing step (maintainer's decision): comment the E1/E2 numbers on issue #34.
 
-**Mesh rule (2026-10-13):** every blade run in this feature uses 0.25 m or finer; see `docs/blade_mesh_size_rule.md`. Re-run E3 on the same mesh as the baseline (a) above.
+**Mesh rule (2026-10-13):** every blade run in this feature uses 0.25 m or finer; see `docs/records/blade_mesh_size_rule.md`. Re-run E3 on the same mesh as the baseline (a) above.
 
 ## E3 result (2026-10-13, 0.25 m, one run per mode, nothing tuned)
 
@@ -150,7 +150,7 @@ under the same load (Zhou's, +5.855 vs +2.079 deg at 0.25 m). #34 is ruled out b
 - Idea: find a case where shell and beam have an independent reference AND the section distorts.
   The closed rectangular tube is distortion-free (shell 0.998 of Bredt), so it validates torsion
   but not this. Candidates to check first, in the repo: `tests/test_box_multicell_torsion.py`,
-  `docs/twist_distortion_diagnosis.md` (S-8c, `distortion/|omega|`), `tools/diagnose_zhou_loads_reverse.py`
+  `docs/records/twist_distortion_diagnosis.md` (S-8c, `distortion/|omega|`), `tools/diagnose_zhou_loads_reverse.py`
   with the section-distortion split already printed by `test_blade_rated_twist._ring_kinematics`.
 - Pre-register before running: the metric (`omega` vs `theta_fit` of the tip ring, i.e. the
   distortion share), the reference (an independent 3D/shell code, CalculiX S8R, or an analytic
@@ -169,7 +169,7 @@ under the same load (Zhou's, +5.855 vs +2.079 deg at 0.25 m). #34 is ruled out b
   different from 1 within 5 % confirms the h-scaling. Expected weight on the blade is small for the
   same reason as #34 (triangles are 0.12 % of the area); say so if it is.
 
-Conventions that must carry over: blade mesh 0.15-0.25 m only (`docs/blade_mesh_size_rule.md`);
+Conventions that must carry over: blade mesh 0.15-0.25 m only (`docs/records/blade_mesh_size_rule.md`);
 bootstrap `scripts/aeroenv.sh` with `PYTHONPATH=$PWD/src`, never `python -I`; the Zhou-load tool
 needs the git-ignored `.sources` symlink to the main checkout; thresholds are committed before the
 run; nothing is tuned toward Zhou. Work in this worktree/branch; commits are local, no push.
@@ -180,7 +180,7 @@ run; nothing is tuned toward Zhou. Work in this worktree/branch; commits are loc
 - Mesh-size guard: `scripts/check_mesh_size.py`, called by `scripts/check.sh`; shrink-only registry
   `scripts/mesh-size-debt.txt`. Found 45 files with `element_size >= 0.3`, **21 of them at 1.0 m**
   (validation tests and diagnostics), which the first 0.5 m inventory had missed. Debt, same
-  deferral as the 0.5 m anchors (`docs/blade_mesh_size_rule.md`).
+  deferral as the 0.5 m anchors (`docs/records/blade_mesh_size_rule.md`).
 
 ## Line A pre-registration (2026-10-13, committed BEFORE the tool is written or run)
 
@@ -188,7 +188,7 @@ run; nothing is tuned toward Zhou. Work in this worktree/branch; commits are loc
 Zhou-load case where it turns 2.82x the beam? This separates "the shell implementation or its
 discretisation is off" from "the shell model gives this and the beam cannot".
 
-**Case.** Production blade, `element_size = 0.25` m (`docs/blade_mesh_size_rule.md`), root
+**Case.** Production blade, `element_size = 0.25` m (`docs/records/blade_mesh_size_rule.md`), root
 clamped, the SAME nodal force vector `f` that `tools/diagnose_zhou_loads_reverse.py` builds with
 `ForceProjector` from Zhou's loads (translations only, no nodal moments), applied to:
 - ours: `PyMeshAssembler` MITC4/MITC3, `ZHOU_TRIANGLE_AXIS=asis` (production);

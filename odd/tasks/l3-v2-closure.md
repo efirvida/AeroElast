@@ -101,7 +101,7 @@ Present the R1-R6 table with: residual at HEAD, cause, cross-check, sensitivity 
 
 ### T7 -- write the closure (1 h)
 
-- `docs/validation_closures.md`: L3 v2 section, one row per R1-R6 (number, cause, evidence path, sensitivity, verdict).
+- `docs/records/validation_closures.md`: L3 v2 section, one row per R1-R6 (number, cause, evidence path, sensitivity, verdict).
 - `odd/tasks/thesis-validation-plan.md`: L3 re-closed on v2 with the date, revision and the user's verbatim acceptance.
 - Store: `gaps.yaml` / `levels.yaml` limitations for D1, D2, EA, V-02 with the T2 numbers; `contract` verdicts restamped
   only where the residual is `same`; `tools/validation_matrix.py check` 0 errors.
@@ -188,7 +188,7 @@ the S-2 slab-width sweep (S10) and the w6 base/V1/V2 already measured on N20 (L8
 
 ### T17 -- store and closure (S7-S12)
 `tools/validation_matrix.py regression --group` per group, residuals recorded as measured (never `--write` over a moved
-residual), the L3 v2 closure written into `docs/validation_closures.md` and `odd/tasks/thesis-validation-plan.md`, the
+residual), the L3 v2 closure written into `docs/records/validation_closures.md` and `odd/tasks/thesis-validation-plan.md`, the
 limitations D1/D2/EA/V-02 into the store, `check` at 0 errors, then L5 opens.
 
 ## Specs, phase 3 (brackets B and C, user decision 2026-11-24: "pues manda a implementar el solver de seccion para
@@ -398,7 +398,7 @@ limitations D1/D2/EA/V-02 into the store, `check` at 0 errors, then L5 opens.
   **for the quantity it reports**, that a mesh converged for one quantity is not converged for another, that all numbers
   compared against each other must come from the same mesh configuration, and that the configuration the code will
   actually build (including env overrides) is read and stated before running. The old numbers (0.5 m rejected, N15-N30)
-  stay as evidence in docs/blade_mesh_size_rule.md and odd/tasks/gmsh-chord-scaled-mesh.md, not as the rule.
+  stay as evidence in docs/records/blade_mesh_size_rule.md and odd/tasks/gmsh-chord-scaled-mesh.md, not as the rule.
   Verified before any re-measure: `V2_BLADE_CHORD_DIVISIONS=20` yields the identical cache key to the explicit
   `chord_divisions=20, span_aspect=1.0` call the w6 tooling uses (6a32ea374cd4...), and both meshes are already cached,
   so moving the tests onto N20 regenerates nothing.

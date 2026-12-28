@@ -560,7 +560,7 @@ Branch: `feat/rotating-local-tip-modes` from `29897f1`; delivery: `single-pr`; c
   Harness slip on the first run (assembler element proxies carry no nodes), fixed; no bound was touched.
 
 - L39 (2026-10-19) User verbatim: "creo que ese hallazgo lo podemos resolver aqui, y tambien las desiciones abiertas"; TE_FLAT
-  decision S10 (verbatim in Specs). T5 CLOSED in docs/validation_closures.md "Modos locales de punta en rotación: K_G sin B κ".
+  decision S10 (verbatim in Specs). T5 CLOSED in docs/records/validation_closures.md "Modos locales de punta en rotación: K_G sin B κ".
   S-4 re-measured after 41e9a16 (SLURM 11619165, mid es 0.25, 7.56 rpm, logs/check/t5/analyse-mid-025-kgfix.txt) vs 11618419:
   1F 0.547361 -> 0.547261 (-3.40 -> -3.41 % vs ED), 1E 0.700651 -> 0.700597 (-6.09 -> -6.10 %), 2F 1.536760 -> 1.532877 Hz
   (-6.13 -> -6.37 %): 2F moved, S-4 docstring updated, band untouched. Mid rotating local modes 2.17/2.92/2.96/3.61 Hz gone (first
@@ -584,7 +584,7 @@ regression at the new revision (tools/validation_matrix.py regression, SLURM), n
 audit (odd/tasks/validation-l3-b3-audit.md); (3) B3 L3. Pre-existing ruff B905 in tests/test_iea15mw_s4_rotating_modal.py, not ours.
 
 ## Handoff 2026-10-19 (15) - superseded by (16): T5 closure
-Supersedes (14). Step A and T8 DONE (L38). Remaining: T5 (record the finding in docs/validation_closures.md, S-4 docstring only if
+Supersedes (14). Step A and T8 DONE (L38). Remaining: T5 (record the finding in docs/records/validation_closures.md, S-4 docstring only if
 a number moved: the 11619070 S-4 reds are the registered ones), TE_FLAT sliver decision (L28), old-mode Rayleigh flag 9.37 vs 7.29
 (L29). No push; branch feat/rotating-local-tip-modes.
 
@@ -622,7 +622,7 @@ Step B next (see L33: the 3-8x is a suspect measurement, validate the procedure 
 ## Handoff 2026-10-19 (10) - START HERE: read the full-suite result, then lambda1 vs CCX
 Supersedes (9). Step 1 of (9) is DONE (L31). State: fix 41e9a16 + docs, branch feat/rotating-local-tip-modes, no push; full suite SLURM 11619021 (sequana_cpu, --ntasks=4 only, log logs/check/full-slurm-11619021.log, snapshot logs/check/git-snapshot-20261019T153609, revision 9fb7385 clean; 11619005 and 11619020 were cancelled: 48 cpus requested / bad snapshot export).
 Read only L27-L31 and this handoff; mem_search "k-g-prestress-coupling". Rebuild the .so first only if crates/ changed.
-Step A - read the suite: tail of the log, then compare against scripts/known-red-full.txt (untracked, not from this feature; do NOT --record unless a real run justifies it, and say which run). Report every failure outside the four documented-red tests; for each, was it red before 41e9a16? (baseline: docs/origin_main_integration_2026-09-30.md and the 54a6386 behaviour; if needed re-run only that test on a worktree of 54a6386 - never infer). Expect K_G-dependent anchors with unsymmetric laminates to move: report numbers, never widen a band.
+Step A - read the suite: tail of the log, then compare against scripts/known-red-full.txt (untracked, not from this feature; do NOT --record unless a real run justifies it, and say which run). Report every failure outside the four documented-red tests; for each, was it red before 41e9a16? (baseline: docs/records/origin_main_integration_2026-09-30.md and the 54a6386 behaviour; if needed re-run only that test on a worktree of 54a6386 - never infer). Expect K_G-dependent anchors with unsymmetric laminates to move: report numbers, never widen a band.
 Step B - the user's priority: lambda1 3.22 vs CCX 2.29 (+41 %), also 2nd/3rd 4.07/4.30 vs 2.57/4.18. Known: prestress now agrees (L27), K_G recipe consistent, load-work ratio MITC4/CCX = 0.844 (L-T7 static), ours stiffer. Candidate splits to test, in order: (i) T7(iv) parked TE-panel K vs CCX (isolates K from K_G); (ii) lambda with K_G held fixed and K swapped / or CCX K_G and our K, on the same mesh; (iii) MITC4 vs S8R membrane-bending coupling (B) and shear-correction path in the sandwich TE panels (T7(iii) xfails: A55 = sum G_k t_k); (iv) TE_FLAT sliver strip sensitivity (L28: 2.85 vs 3.22 bracket); (v) D E2 term deliberately excluded (L28): quantify lambda with it included only on non-sliver elements. Small SLURM jobs, 4 cpus, dev for <20 min (rule below).
 Step C (after A/B): T5 closure note, S-4 docstring only if a number moves, TE_FLAT decision, T7(ii), old-mode Rayleigh flag 9.37 vs 7.29 (L29). S-4 criterion: user decided 5 % is his yardstick and 5-6 % between different codes is acceptable context; ElastoDyn is the only arbiter that rotates (BeamDyn 7.56 rpm failed 4/4); do not change the band without him.
 SLURM rules (user, 2026-10-19; in AGENTS.md): request ONLY --ntasks=N (no nodes, cpus-per-task or mem); <20 min -> sequana_cpu_dev; longer -> the partition (sequana_cpu or bigmem) with fewer of my running jobs (cap ~4 per partition); several small jobs. Account has a submit/slot cap (AssocMaxSubmitJobLimit): chain with scripts like logs/check/kgrevalid/submit_rest.sh.
@@ -644,8 +644,8 @@ Step 1 - the tests that led to this diagnosis (K_G-dependent), run as ONE SLURM 
   tests/validation/rotor/test_rotor_rust_parity.py, tests/test_inertial_rotor_rust_parity.py,
   tests/test_inertial_corotational_eigen_parity.py, tests/validation/blade/test_blade_deloading_vs_reference.py.
 - S-5/S-6 (tests/test_iea15mw_s5_oneway.py, s6) only if time allows in the same job; else step 2.
-Report every anchor number that moved vs the recorded values (docs/origin_main_integration_2026-09-30.md,
-docs/validation_closures.md, test docstrings); never widen a band; a moved anchor is a finding.
+Report every anchor number that moved vs the recorded values (docs/records/origin_main_integration_2026-09-30.md,
+docs/records/validation_closures.md, test docstrings); never widen a band; a moved anchor is a finding.
 Also re-run the local-mode diagnosis that started this (S1-S4): update tools/diagnose_rotating_prestress.py
 (:111-163) to asm._rust.compute_prestress_field, then rerun its solve/buckle sbatch at es 0.25 oml to NEW
 output names (do not overwrite *-oml-025.npz baselines) and check whether the low-beam-fraction tip modes at

@@ -41,7 +41,7 @@ Extend the existing blade/rotor mesher so that it can:
   `NacelleMesh`, WindIO component reader.
 - **WU3** — `TurbineMesh` assembly and per-component export.
 - **WU4** — `aeroelast mesh` subcommands.
-- **WU5** — docs (`docs/cli-reference.md`, `README.md`).
+- **WU5** — docs (`docs/records/cli-reference.md`, `README.md`).
 
 ## Acceptance criteria
 
@@ -86,7 +86,7 @@ Implemented and committed as six work units:
 | `97fe652` | nacelle length = overhang + typing | `components.py`, test |
 | `0ebbf62` | `TurbineMesh` assembly | `core/mesh/turbine.py`, `__init__.py`, `tests/test_turbine_mesh.py` |
 | WU4 | `aeroelast mesh` CLI | `cli/mesh.py`, `cli/aeroelast.py`, `tests/test_cli_mesh.py` |
-| WU5 | docs | `docs/mesh-cli.md`, `README.md`, `docs/cli-reference.md` |
+| WU5 | docs | `docs/records/mesh-cli.md`, `README.md`, `docs/records/cli-reference.md` |
 
 ### Design notes
 

@@ -56,7 +56,7 @@ Removed: the solid `wedge6_me_trace_matches_volume` Rust failure plus the 37
   writer branches, CLI branches, exports.
 - Tests: delete the two solid test files; remove the solid branch from
   `test_beam_4cases_parity.py`.
-- Docs: README, `docs/cli-reference.md`, `.github/**`, `tools/`.
+- Docs: README, `docs/records/cli-reference.md`, `.github/**`, `tools/`.
 
 ### Out of scope
 - The vendored NuMAD tree (decision 2).
@@ -109,7 +109,7 @@ Removed: the solid `wedge6_me_trace_matches_volume` Rust failure plus the 37
 | Delete (9 solid tests) | `tests/test_solid_elements.py` |
 | Delete | `tests/test_vol_mesh.py` |
 | Remove HEXA8 branch | `tests/test_beam_4cases_parity.py:247-480` |
-| Update | `README.md:23,346`, `docs/cli-reference.md:290-851`, `.github/copilot-instructions.md:112-160`, `.github/agents/fem-reviewer.agent.md:13` |
+| Update | `README.md:23,346`, `docs/records/cli-reference.md:290-851`, `.github/copilot-instructions.md:112-160`, `.github/agents/fem-reviewer.agent.md:13` |
 
 ## Execution slices
 
@@ -137,7 +137,7 @@ slice B closes the workspace. **Do not commit between A and B.**
 | A | `aeroelast-core` only (6 files): `elements/solid.rs`, `elements/mod.rs`, `elements/reference.rs`, `assembly/topology.rs`, `assembly/assembler.rs`, `materials/mod.rs` | `cargo check -p aeroelast-core` → 0 errors; `cargo test -p aeroelast-core` → exactly 1 failure (the known mitc4 drill). `-p aeroelast-py` is EXPECTED to fail here. |
 | B | `aeroelast-mesh` + `aeroelast-solvers` + `aeroelast-py`: `mesh/src/entities.rs`, `mesh/src/io/hdf5.rs`, `solvers/.../rotor_fsi.rs`, `solvers/.../linear_elastic.rs`, `py/src/elements.rs`, `py/src/lib.rs`, `py/src/mesh.rs`, `py/src/assembler.rs` | `cargo check -p aeroelast-py` in BOTH feature configurations → 0 errors; exactly 31 `wrap_pyfunction!` + 6 `add_class` (37 registrations) |
 | C | Python mesh layer, config, assembler maps, solvers, CLI, exports, tools | `python -c "import aeroelast"`; no dangling reference to a removed symbol |
-| D | Delete `tests/test_vol_mesh.py`; fix `tests/test_beam_4cases_parity.py:277`; clean the stale solid prose in `postprocess/stress_recovery.py`; update README, `docs/cli-reference.md` and `.github/**` | full `pytest -m "not slow"`; expected **37 failed / 330 passed / 27 skipped / 11 errors**, the pre-existing baseline |
+| D | Delete `tests/test_vol_mesh.py`; fix `tests/test_beam_4cases_parity.py:277`; clean the stale solid prose in `postprocess/stress_recovery.py`; update README, `docs/records/cli-reference.md` and `.github/**` | full `pytest -m "not slow"`; expected **37 failed / 330 passed / 27 skipped / 11 errors**, the pre-existing baseline |
 
 ## Progress
 
@@ -170,7 +170,7 @@ which read as generic helpers but are solid-only with zero consumers.
 - `src/aeroelast/postprocess/stress_recovery.py` still has docstrings naming solid
   element families (lines 16, 299, 316-323, 385). No code identifier dangles; this is
   prose residue.
-- README, `docs/cli-reference.md` and `.github/**` still advertise the removed volume
+- README, `docs/records/cli-reference.md` and `.github/**` still advertise the removed volume
   generators and the `SOLID` family.
 
 Every writer task for these slices must state explicitly: **never run `cargo fmt`,

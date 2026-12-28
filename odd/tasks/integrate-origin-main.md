@@ -59,7 +59,7 @@ export LD_LIBRARY_PATH=/scratch/app_sequana/gcc/14.2.0/lib64:/scratch/app_sequan
 # Rust rebuild: maturin develop --release in crates/aeroelast-py (VIRTUAL_ENV set); pip install -e does NOT recompile
 ```
 
-Suite command (`docs/validation_closures.md`):
+Suite command (`docs/records/validation_closures.md`):
 
 ```bash
 python -m pytest tests/ -q --tb=short \
@@ -119,14 +119,14 @@ Historical baseline: 923 passed / 26 skipped / 4 xfailed / 0 failed.
       artifacts and the gravity-load unit bug were fixed.
 - [x] T7 — Write the before/after comparison on the validation subset, including
       which previously-failing or xfail items closed.
-      Commit: `docs/origin_main_integration_2026-09-30.md`.
-- [x] T8 — Update `docs/validation_closures.md` and `CLAUDE.md` with the new
+      Commit: `docs/records/origin_main_integration_2026-09-30.md`.
+- [x] T8 — Update `docs/records/validation_closures.md` and `CLAUDE.md` with the new
       state and the inherited limitations.
       Both updated in the same commit as T7.
 
 ## Outcome
 
-See `docs/origin_main_integration_2026-09-30.md`.  In one line: the merge lands the
+See `docs/records/origin_main_integration_2026-09-30.md`.  In one line: the merge lands the
 reviewed element and the CCX writer fix, and while measuring it we also found and fixed a
 real composite gravity-load unit bug and four merge artifacts — but 28 CalculiX tests are
 blocked by one degenerate blade-mesh element, and six of our validation anchors moved

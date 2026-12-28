@@ -398,7 +398,7 @@ off both by > 5 % -> a shell finding: propose the fix, wait for the maintainer's
 ### [ ] P4. Close (one session)
 
 One attribution table for D1/D2/D3. Ships, per #33: the verdict in `contract.yaml`, the closure
-section in `docs/validation_closures.md`, the comment on this issue; the #33 row updated.
+section in `docs/records/validation_closures.md`, the comment on this issue; the #33 row updated.
 
 ## Strict rules (apply to every phase)
 

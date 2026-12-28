@@ -73,7 +73,7 @@ wall-flow realisation must move those two numbers **toward** -13.04% / -8.38%. I
 move them, the load-distribution hypothesis for that gap is dead. Either outcome is a result.
 (Corrected 2026-10-11: the gap used to be attributed to `radii_datum_definition_bias`, but that
 bias moved the production row by only `-0.38% / -0.17%` and cannot explain a 2x gap; it is
-closed, see `docs/validation_closures.md`. Post-fix production row: `-26.08% / -15.39%`.)
+closed, see `docs/records/validation_closures.md`. Post-fix production row: `-26.08% / -15.39%`.)
 
 ## Design
 
@@ -260,7 +260,7 @@ its guard.
 **T6 - store and closure.** Row(s) for the activated realisation, `gaps.yaml`
 `moment_realization_over_delivers` narrowed to what production now does (and the multi-cell limit
 it still does not do: web nodes are not in the coupling mesh), the section in
-`docs/validation_closures.md`, the comment and close of #16, and the new issue for the latent
+`docs/records/validation_closures.md`, the comment and close of #16, and the new issue for the latent
 gate defect. Closes when the register matches production and #16 is closed.
 
 ## Traps
@@ -269,7 +269,7 @@ gate defect. Closes when the register matches production and #16 is closed.
   `bash -lc 'module load glu gcc/14.2.0_sequana; export LD_LIBRARY_PATH=/scratch/app_sequana/gcc/14.2.0/lib64:$LD_LIBRARY_PATH; ...'`
   or the import dies with `CXXABI_1.3.15`. `scripts/aeroenv.sh <cmd>` wraps it.
 - **The tree is shared.** There are staged/modified files from another session (`CLAUDE.md ->
-  AGENTS.md`, `docs/blade_input_divergence_utd_vs_official.md`,
+  AGENTS.md`, `docs/records/blade_input_divergence_utd_vs_official.md`,
   `tests/test_iea15mw_v05_structural_properties.py`, `odd/tasks/token-efficiency.md`). Never
   `git add -A`; commit with explicit pathspecs.
 - **Mesh size.** `element_size: 0.25` on the official deck gives 27609 coupling nodes; the T1-T4

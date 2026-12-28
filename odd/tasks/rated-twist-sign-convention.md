@@ -32,7 +32,7 @@ sign for a rotate-dominated section, and at the tip the file itself measures
 
 ### E2 - the frame derivation fixes the sense, and it is `omega > 0`
 
-`docs/validation_closures.md` states the convention once, from the deck and the load frame:
+`docs/records/validation_closures.md` states the convention once, from the deck and the load frame:
 the leading edge sits at `+x` and the load frame's downwind thrust at `+y`, so a rigid `+z`
 rotation moves the leading edge downwind and **nose-down is `omega > 0`**. Corroborated by the
 de-loading sign (a nose-down twist lowers the angle of attack and the thrust, and the measured

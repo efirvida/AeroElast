@@ -231,7 +231,7 @@ def main(argv=None) -> int:
     if not all((args.yaml, args.beamdyn, args.blade_length, args.out)):
         ap.error("--yaml, --beamdyn, --blade-length and --out are required")
     if args.element_size is not None and args.element_size >= 0.3:
-        raise SystemExit("element_size >= 0.3 is not converged (docs/blade_mesh_size_rule.md)")
+        raise SystemExit("element_size >= 0.3 is not converged (docs/records/blade_mesh_size_rule.md)")
     bands = tuple(zip(args.bands[::2], args.bands[1::2], strict=True)) if args.bands else BANDS
     length = args.blade_length
 

@@ -669,7 +669,7 @@ es 0.125 confirmation: SLURM 11626148 (`logs/check/l3/t14/`, worktree rev in `re
 20 failed, 1630 passed, 44 skipped, 5 h 21; all 20 recorded by `--record` into `scripts/known-red-full.txt` (uncommitted).
 Against the a9ca498 registry: out `test_blade_mesh` x2 (re-pinned bd3e73f) and CCX tip axial x2 (now pass); in
 `test_blade_section_frame_tear` x2 and `test_blade_section_torsion_stiffness`. These three are **not regressions**: the
-a9ca498 run had no `.sources/` and skipped them (c778dd4); they were red already on 2026-10-19/22 (`docs/validation_closures.md:1867`,
+a9ca498 run had no `.sources/` and skipped them (c778dd4); they were red already on 2026-10-19/22 (`docs/records/validation_closures.md:1867`,
 guard docstring). Same values in the 3185da6 and bd3e73f runs and standalone (`logs/check/l3-guards/frame-axis.log`): deterministic.
 - tear signature: root tear gone (0 free edges at z 9.55 / 11.94; 34 at 9.55 on 2026-10-22), tip 4 edges at z 112.22 (in the
   r > 111 m band already excluded by section 22.10). The guard pins a mesh that no longer exists.

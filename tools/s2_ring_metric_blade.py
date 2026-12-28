@@ -87,7 +87,7 @@ def main():
     if args.cases and not set(args.cases) <= {name for name, _ in CASES}:
         raise SystemExit(f"--cases: unknown {sorted(set(args.cases) - {name for name, _ in CASES})}")
     if args.element_size is not None and args.element_size >= 0.3:
-        raise SystemExit("element_size >= 0.3 is not converged (docs/blade_mesh_size_rule.md)")
+        raise SystemExit("element_size >= 0.3 is not converged (docs/records/blade_mesh_size_rule.md)")
 
     from production_rings import tip_ring
     from v2_blade_mesh import blade_generator

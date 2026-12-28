@@ -46,14 +46,14 @@ absorbed into #27.
 > defects found while running T5; a closing comment on **#27** (comment 6088796371) plus close; the
 > **#18** body updated (item 4 out of the open table, `Closed 2026-10-09` block, `#28` in the closed
 > index, `#29` at P4) and the closure record written as the `#27` section of
-> `docs/validation_closures.md`.
+> `docs/records/validation_closures.md`.
 >
 > **Environment:** every command needs
 > `bash -lc 'module load glu gcc/14.2.0_sequana; export LD_LIBRARY_PATH=/scratch/app_sequana/gcc/14.2.0/lib64:$LD_LIBRARY_PATH; ...'`
 > or the import dies on `CXXABI_1.3.15`.
 >
 > **The working tree is not ours right now:** a staged `CLAUDE.md -> AGENTS.md` rename plus
-> modified `docs/blade_input_divergence_utd_vs_official.md`,
+> modified `docs/records/blade_input_divergence_utd_vs_official.md`,
 > `tests/test_iea15mw_v05_structural_properties.py`, `odd/tasks/token-efficiency.md` and
 > `scripts/---` appeared during this session and belong to another session. Never
 > `git add -A` here.
@@ -284,7 +284,7 @@ must be corrected in the same push as the closure.
   evidence, the satisfied `closes-when`, the moved anchor and the bound caveat, then close; **#18**
   body updated per its own maintenance rule (open-table row removed, closed-index rows for #27 and
   #28, `#29` at P4 with its Entry/closes-when, the order section and "State to settle" refreshed);
-  closure record `docs/validation_closures.md` § `#27` (Spanish, like its neighbours); push
+  closure record `docs/records/validation_closures.md` § `#27` (Spanish, like its neighbours); push
   `adce7ab..a198ce0`.
 * **T7 - guards. Verified green during T4-T6 and not a remaining task:** the isotropic outer-fibre
   test (`test_shell_stress_ccx_parity.py`) stays green and unchanged in its numbers - measured

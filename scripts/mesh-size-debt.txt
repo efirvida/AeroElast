@@ -3,7 +3,7 @@
 # Categories: convergence-study (keep: coarse end of a study), geometry-only (turbine/tower/aero/
 # fluid mesh, no structural blade result read from it), anchor-05 (blade at 0.5 m, carries a
 # measured anchor), blade-10 (blade at 1.0 m, carries a measured result). The last two are debt:
-# re-measure on 0.15-0.25 m when docs/blade_mesh_size_rule.md says it is mandatory.
+# re-measure on 0.15-0.25 m when docs/records/blade_mesh_size_rule.md says it is mandatory.
 src/aeroelast/core/mesh/generators.py 0.5 geometry-only
 tests/IEA15MW/_short_hcoarse/solid_h_coarse.yaml 0.5 convergence-study
 tests/IEA15MW/_short_hcoarse_dt5e3/solid_h_coarse.yaml 0.5 convergence-study

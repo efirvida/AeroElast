@@ -238,7 +238,7 @@ gaps:
       O(deformation gradient x chord) - chord-scale against a blade-scale
       deformation - and it is not quantified here.
     evidence: >-
-      `docs/validation_closures.md`, section "#19 y #26: la proyeccion conserva
+      `docs/records/validation_closures.md`, section "#19 y #26: la proyeccion conserva
       la geometria de referencia..." (2026-10-08);
       `odd/tasks/coupled-divergence.md`; guard
       `tests/validation/rotor/test_bem_fsi_deformed_geometry.py::test_force_projection_geometry_stays_on_the_reference`.

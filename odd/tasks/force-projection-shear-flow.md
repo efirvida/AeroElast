@@ -259,7 +259,7 @@ Each re-run writes a new output directory and is compared against the stored sna
   it, with a test that exercises the production entry point (not a test-local copy of the rule).
 - Tests as cheap as the physics allows: one tube solve is seconds; one blade solve is ~40-90 s
   and ~450 MB. Run the full suite **once, serially, alone** (peak 4.26 GB).
-- Store rules (`docs/validation-workflow.md`): a bound must be a module-level literal (an
+- Store rules (`docs/records/validation-workflow.md`): a bound must be a module-level literal (an
   imported alias reads `UNREADABLE`); one source file per group; one print shape per group;
   adjudications go in `docs/validation/adjudications/<group>-<slug>.yaml`; `extract --write`
   regenerates the row's `justification` and `notes` from the code.

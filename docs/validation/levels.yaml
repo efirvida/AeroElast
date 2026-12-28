@@ -194,12 +194,12 @@ levels:
         reason: S-6 one-way dynamic; its NaN is open.
       - evidence: 'planned: coupled rated run against OpenFAST coupled at the same operating point'
         reason: >-
-          Done 2026-12-26/27 (T128, closed by the user L317), outside the store: docs/validation_l5_two_way.md. It
+          Done 2026-12-26/27 (T128, closed by the user L317), outside the store: docs/records/validation_l5_two_way.md. It
           stays listed because no store row carries it; its D3 and F1 are accepted with a declared compensation.
       - evidence: 'planned: coupled run against a published IEA 15 MW FSI result'
         reason: >-
           Zhou 2025 was declared non-transferable (#14); a second, independent arbiter is
-          needed next to OpenFAST coupled. The Zhou rows were read on 2026-12-26 (T131, docs/validation_l5_two_way.md),
+          needed next to OpenFAST coupled. The Zhou rows were read on 2026-12-26 (T131, docs/records/validation_l5_two_way.md),
           outside the store, with gaps Z5, Z6 and Z8 of unattributed cause.
 
   - id: L6

@@ -140,11 +140,11 @@ an artefact but the new definition bias.
 - [x] T2 Rewrite the store entry from the measured numbers. **Done 2026-10-07**:
   `force_projection_axial_extension` leaves `docs/validation/gaps.yaml`; the new defect
   `radii_datum_definition_bias` enters it with the measured numbers; the closure section and
-  its re-run trigger land in `docs/validation_closures.md` (header date 2026-10-07); the
+  its re-run trigger land in `docs/records/validation_closures.md` (header date 2026-10-07); the
   `out_of_scope` reason for the deloading module in `docs/validation/groups.yaml` follows the
   four radii rows; and the dangling reference to the removed id in
   `tests/test_blade_ccx_parity.py` now points at the closure section. Surfaces:
-  `docs/validation/gaps.yaml`, `docs/validation_closures.md`,
+  `docs/validation/gaps.yaml`, `docs/records/validation_closures.md`,
   `tests/validation/blade/test_blade_deloading_vs_reference.py`, `docs/validation/groups.yaml`,
   `tests/test_blade_ccx_parity.py`.
 - [x] T3 Verify. **Done 2026-10-07** (`gentle-ai-verify`, read-only): `5 passed`; 16 of 17
@@ -165,7 +165,7 @@ an artefact but the new definition bias.
 | commit | what |
 | --- | --- |
 | `9d14dba` | the measurement: the de-loading fixture splits the radii feedback into definition bias, deformation increment (projection) and increment (path), plus the pinned span-projection identity |
-| `7bd497e` | the store rewrite: `radii_datum_definition_bias` replaces `force_projection_axial_extension`; closure section and re-run trigger in `docs/validation_closures.md` |
+| `7bd497e` | the store rewrite: `radii_datum_definition_bias` replaces `force_projection_axial_extension`; closure section and re-run trigger in `docs/records/validation_closures.md` |
 | `4e1f3a3` | the CCX parity test's optional mesh narrowed, and its pointer to the removed store id repointed at the closure section |
 
 Gate results: `tests/validation/blade/test_blade_deloading_vs_reference.py` 5 passed;
@@ -198,6 +198,6 @@ question is settled without it.
 Production radii row `+1.24% / +0.95%` -> `+1.89% / +1.86%`. What remains is a new open defect,
 `radii_linear_kinematics_axial_term`: the fed increment is 99.2 % linear prebend kinematics, and
 the omitted second-order shortening is `-2.15 m` at the tip against `+1.10 m` fed. Numbers and
-re-run trigger: `docs/validation_closures.md`, section "`radii_datum_definition_bias`: un solo
+re-run trigger: `docs/records/validation_closures.md`, section "`radii_datum_definition_bias`: un solo
 datum".
 

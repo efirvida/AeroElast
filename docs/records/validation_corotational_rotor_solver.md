@@ -108,7 +108,7 @@ Interpretacion: el participante BEM reproduce el nivel nominal del rotor dentro 
 \* Modos de contexto: utiles para posicionar el modelo, pero no parte de la asercion automatica principal.
 † Modo cuya identificacion fue confirmada por participacion modal por direccion (ver §2.2.1): 2do edgewise puro (ratio Tx/Ty = 42.87) y 1er torsional puro (unica direccion con Rz notable). Antes de §2.2.1 estos quedaban como "contexto" por incertidumbre de identificacion; ahora pasan a aserciones cerradas.
 
-![Comparacion modal multi-metodo - IEA 15 MW](figures/fig_v02_modal_comparison.png)
+![Comparacion modal multi-metodo - IEA 15 MW](../figures/fig_v02_modal_comparison.png)
 
 Lectura defendible:
 
@@ -150,7 +150,7 @@ Cierres formales:
 
 El diagrama de Campbell combina los autovalores estructurales de §2.2 con las lineas de excitacion armonica mP (m = 1, 3, 6, 9 — siendo 3P, 6P, 9P los armonicos dominantes para un rotor de 3 palas). Su funcion es identificar cruces modal-armonica dentro del rango operativo y, en particular, evaluar la separacion en $\Omega_{rated} = 7.518$ RPM.
 
-![Diagrama de Campbell - IEA 15 MW blade](validation_plots/figures/fig_v02_campbell_diagram.png)
+![Diagrama de Campbell - IEA 15 MW blade](../validation_plots/figures/fig_v02_campbell_diagram.png)
 
 *Figura: diagrama de Campbell estatico (sin endurecimiento centrifugo). Lineas horizontales = frecuencias naturales de §2.2; lineas diagonales discontinuas = armonicos mP de la velocidad de rotacion; linea vertical punteada = $\Omega_{rated} = 7.518$ RPM. Etiquetas: F = flapwise, E = edgewise, T = torsional.*
 
@@ -240,7 +240,7 @@ Deflexiones tip nominales publicadas:
 
 La diferencia edgewise respecto a Zhou indica que la campana corrotacional no debe venderse como reconstruccion punto a punto del campo GEBT; la lectura defendible es mas acotada: el solver cae en la escala correcta de deformacion flapwise y produce una potencia media consistente con la literatura flexible en la condicion nominal.
 
-![Series temporales de deflexion tip - rama corrotacional](figures/fig_5_1_timeseries_deflection_corotational.png)
+![Series temporales de deflexion tip - rama corrotacional](../figures/fig_5_1_timeseries_deflection_corotational.png)
 
 *Figura: historia temporal de las deflexiones tip flapwise y edgewise de la campana corrotacional yaw=$0^\circ$. La linea vertical marca el inicio de la ventana estadistica $t \ge 20$ s; las lineas horizontales comparan la media propia de la corrida con la referencia LL-FVW+GEBT de Zhou 2025.*
 
@@ -279,15 +279,15 @@ Comparacion sintetica frente a Ma et al. 2025:
 | 30 | 9.967 | 11.9 | 11.646 | 12.86 | 1.762 | 1.75 |
 | 40 | 6.623 | 9.7 | 10.663 | 11.85 | 1.544 | 1.43 |
 
-![Barrido de yaw corrotacional con referencias de literatura](figures/fig_5_2_yaw_sweep_corotational.png)
+![Barrido de yaw corrotacional con referencias de literatura](../figures/fig_5_2_yaw_sweep_corotational.png)
 
 *Figura: barrido yaw de la rama corrotacional. Panel (a): $C_P$ frente a la ley geometrica $\cos^3(\gamma)$. Panel (b): potencia media frente a la banda LL-FVW digitalizada de Ma 2025. Panel (c): deflexion flapwise tip con la amplitud ciclica propia de la campana y la referencia de Ma.*
 
-![Comparacion de valores medios vs literatura - rama corrotacional](figures/fig_5_2b_literature_comparison_corotational.png)
+![Comparacion de valores medios vs literatura - rama corrotacional](../figures/fig_5_2b_literature_comparison_corotational.png)
 
 *Figura: comparacion de flapwise tip, edgewise tip y thrust medio entre la rama corrotacional, Ma 2025 y el punto nominal de Zhou 2025 en yaw=$0^\circ$.*
 
-![Comparacion spanwise corrotacional vs Ma 2025](figures/fig_5_2c_ma_fig16_digitization_corotational.png)
+![Comparacion spanwise corrotacional vs Ma 2025](../figures/fig_5_2c_ma_fig16_digitization_corotational.png)
 
 *Figura: perfiles spanwise flapwise y edgewise de la rama corrotacional para yaw=$10^\circ$-$40^\circ$, comparados con la digitalizacion de Ma 2025 Fig. 16. La figura separa la lectura distribuida de la comparacion de valores medios.*
 
@@ -330,7 +330,7 @@ Las cifras anteriores fueron recalculadas directamente sobre los logs preCICE de
 
 ### 3.5 Cargas spanwise {#spanwise}
 
-![Distribucion spanwise de cargas BEM](figures/fig_5_4_6_spanwise_loads.png)
+![Distribucion spanwise de cargas BEM](../figures/fig_5_4_6_spanwise_loads.png)
 
 *Figura: distribucion spanwise media de $N_p(r)$, $T_p(r)$ y $M_p(r)$ del participante BEM CCBlade en condicion rated, yaw=$0^\circ$. La referencia externa es una digitalizacion aproximada de Zhou et al. 2025 Fig. 11.*
 
@@ -353,7 +353,7 @@ Lectura defendible:
 
 ### 3.6 AoA e inducciones {#aoa}
 
-![Distribucion spanwise de AoA, $a$ y $a'$](figures/fig_5_4_8_aoa_induction.png)
+![Distribucion spanwise de AoA, $a$ y $a'$](../figures/fig_5_4_8_aoa_induction.png)
 
 *Figura: (a) angulo de ataque $\alpha(r)$, (b) induccion axial $a(r)$ y (c) induccion tangencial $a'(r)$ para el barrido corrotacional de yaw, con superposicion de Zhou Fig. 10 en yaw=$0^\circ$ y Ma Fig. 17 en yaw=$10^\circ$-$40^\circ$.*
 
@@ -394,7 +394,7 @@ La referencia interna mas fuerte para interpretar el caso flexible es el rotor B
 
 La diferencia de torque rigido entre ambos puntos operativos es $-2.40$ %. El valor rigido a V-01 (20.576 MN m) coincide exactamente con el reportado en la tabla §2.1, lo cual confirma la sanidad del baseline. La comparacion flexible-vs-rigido es **apples-to-apples dentro del punto V-04**: ambos usan el mismo BEM, mismo blade, misma V/$\Omega$; el deficit aeroelastico medido $(-7.38 \%)$ **no** esta contaminado por el sesgo BEM de V-01. Lo que el lector debe evitar es comparar el flex FSI V-04 (18.599 MN m) contra el rigido NREL V-01 (20.576 MN m), que daria un deficit espurio de $-9.61$ % mezclando aeroelasticidad mas diferencia de punto operativo.
 
-![Analisis temporal de torque y potencia - rama corrotacional](figures/fig_5_4_7_torque_signal_analysis_corotational.png)
+![Analisis temporal de torque y potencia - rama corrotacional](../figures/fig_5_4_7_torque_signal_analysis_corotational.png)
 
 *Figura: historia de torque frente al rotor rigido BEM, senales normalizadas en la ventana estacionaria $t \in [40,100]$ s y dispersion centrada torque-flapwise para la rama corrotacional.*
 
@@ -421,7 +421,7 @@ Frecuencias dominantes en la misma ventana estacionaria:
 | Flapwise | 0.540 Hz ($\approx f_{1,\mathrm{flap}}$) | El caso nominal conserva una huella clara del primer modo flapwise. |
 | Resultante | 0.540 Hz ($\approx f_{1,\mathrm{flap}}$) | La magnitud total hereda la misma firma modal del flapwise. |
 
-![Influencia separada de edgewise, flapwise y resultante sobre torque y potencia - rama corrotacional](figures/fig_5_4_7b_component_influence_corotational.png)
+![Influencia separada de edgewise, flapwise y resultante sobre torque y potencia - rama corrotacional](../figures/fig_5_4_7b_component_influence_corotational.png)
 
 *Figura: correlacion y sensibilidad de torque/potencia respecto de edgewise, flapwise y resultante para yaw=$0^\circ$. Flapwise domina tanto por correlacion como por ganancia, mientras edgewise queda como canal acompanante y no dominante.*
 
@@ -447,15 +447,15 @@ Lectura modal del barrido yaw en la rama corrotacional:
 - el copoder dominante permanece anclado en 1P para edgewise entre yaw=$0^\circ$ y $30^\circ$, con fase positiva creciente;
 - flapwise presenta una excepcion clara en yaw=$10^\circ$, donde el maximo copoder salta cerca de $f_{1,\mathrm{flap}}$ antes de volver a 1P y quedar en antifase desde yaw=$20^\circ$ en adelante.
 
-![Consistencia por componente a lo largo del barrido yaw - rama corrotacional](figures/fig_5_4_7c_yaw_component_consistency_corotational.png)
+![Consistencia por componente a lo largo del barrido yaw - rama corrotacional](../figures/fig_5_4_7c_yaw_component_consistency_corotational.png)
 
 *Figura: evolucion de correlacion y sensibilidad con torque para edgewise, flapwise y resultante a lo largo del barrido yaw. El componente dominante deja de ser flapwise puro y migra hacia la resultante cuando el yaw reorganiza simultaneamente la cinematica out-of-plane e in-plane.*
 
-![Cierre modal del acoplamiento torque-deformacion - rama corrotacional](figures/fig_5_4_7d_yaw_modal_closure_corotational.png)
+![Cierre modal del acoplamiento torque-deformacion - rama corrotacional](../figures/fig_5_4_7d_yaw_modal_closure_corotational.png)
 
 *Figura: frecuencia dominante y fase del torque respecto de cada componente de deformacion en la rama corrotacional. La lectura fisica ya no depende solo de Pearson o de la pendiente: tambien depende de si el acoplamiento se organiza en 1P o cerca del primer flapwise, y de con que desfase aparece.*
 
-![Espectros FFT de deflexion tip - rama corrotacional](figures/fig_5_5_1_fft_cargas_corotational.png)
+![Espectros FFT de deflexion tip - rama corrotacional](../figures/fig_5_5_1_fft_cargas_corotational.png)
 
 *Figura: espectros FFT del nodo fijo de punta de la rama corrotacional. Flapwise conserva dos escalas claras: 1P y una banda cercana a $f_{1,\mathrm{flap}}$; edgewise queda dominado por 1P, coherente con la carga tangencial global del caso nominal.*
 
@@ -463,7 +463,7 @@ Lectura modal del barrido yaw en la rama corrotacional:
 
 La comparacion anterior mira la deformacion estructural por separado. Para cerrar la pregunta fisica clave —si los picos de deformacion y torque son la misma cosa o solo viven cerca en frecuencia— se superpone el FFT normalizado de $Q(t)$, $Y_{tip}(t)$ y $X_{tip}(t)$ usando la misma serie `bem_report.csv` y la misma ventana $[40,100]$ s.
 
-![Superposicion FFT torque-deformacion - rama corrotacional](figures/fig_5_4_7q_torque_deformation_fft_overlay.png)
+![Superposicion FFT torque-deformacion - rama corrotacional](../figures/fig_5_4_7q_torque_deformation_fft_overlay.png)
 
 *Figura: superposicion espectral de torque rotor-equivalente, deformacion flapwise y deformacion edgewise para yaw=$0^\circ$. Las lineas grises marcan ordenes rotacionales $mP$; las lineas grises oscuras son multiplos de 3 que sobrevivirian en una suma ideal de rotor de tres palas; las lineas naranjas marcan frecuencias modales estructurales estaticas.*
 
@@ -480,7 +480,7 @@ Lectura cuantitativa de los marcadores principales, normalizada por el pico maxi
 
 Al repetir la lectura sobre todo el barrido yaw se obtiene una respuesta mas matizada: el patron basico no desaparece, pero tampoco es identico para todos los yaw. La estructura robusta es que torque y edgewise siguen dominados por ordenes rotacionales bajos. La componente flapwise, en cambio, cambia de jerarquia: en yaw bajo aparecen 1P y 4P casi co-dominantes, mientras que desde yaw=$20^\circ$ el marcador 1P pasa a controlar la amplitud normalizada.
 
-![Mapa yaw de marcadores FFT torque-deformacion - rama corrotacional](figures/fig_5_4_7r_torque_deformation_yaw_marker_map.png)
+![Mapa yaw de marcadores FFT torque-deformacion - rama corrotacional](../figures/fig_5_4_7r_torque_deformation_yaw_marker_map.png)
 
 *Figura: amplitud FFT relativa en marcadores $1P$, $2P$, $3P$, $4P$, $f_{1F}$ y $f_{1E}$ para torque, flapwise y edgewise. Cada bloque se normaliza por el maximo de su propia señal y yaw; por lo tanto la figura compara jerarquias espectrales, no amplitudes absolutas entre yaw.*
 
@@ -496,7 +496,7 @@ La conclusion importante es triple. Primero, el acoplamiento torque-deformacion 
 
 Por eso no conviene llamar "modo" a todo pico que cae cerca de una frecuencia propia. El pico flapwise principal de esta señal aparece en 4P (0.504 Hz), unos 0.050 Hz por debajo del $f_{1F}$ estatico (0.554 Hz). Es una respuesta rotacional en vecindad modal, no una identificacion modal cerrada. La evidencia modal mas limpia sigue siendo el analisis de autovalores y participacion modal de §2.2; el FFT muestra como esos modos son excitados o filtrados por la dinamica aerodinamica y por la convencion multi-pala usada para reportar cargas.
 
-![Cierre numerico de la cadena deformacion-torque-potencia - rama corrotacional](figures/fig_5_4_7e_power_chain_closure_corotational.png)
+![Cierre numerico de la cadena deformacion-torque-potencia - rama corrotacional](../figures/fig_5_4_7e_power_chain_closure_corotational.png)
 
 *Figura: verificacion explicita de que potencia hereda la misma estructura de acoplamiento que el torque cuando $\Omega$ es constante. Cada punto es una combinacion componente-yaw de la rama corrotacional.*
 
@@ -504,29 +504,29 @@ El barrido corrotacional muestra un cambio real de componente dominante con yaw:
 
 #### 3.7.5 Arquitectura azimutal, proxies de trabajo y localizacion spanwise
 
-![Senales plegadas por azimut alrededor del pico 1P del torque - rama corrotacional](figures/fig_5_4_7f_azimuthal_folded_signals_corotational.png)
+![Senales plegadas por azimut alrededor del pico 1P del torque - rama corrotacional](../figures/fig_5_4_7f_azimuthal_folded_signals_corotational.png)
 
 *Figura: senales rotor-equivalentes y deformaciones de punta plegadas por vuelta, con el origen azimutal alineado al pico 1P del torque. En el caso nominal corrotacional, thrust, torque y potencia colapsan sobre una misma firma 1P.*
 
-![Presupuesto armonico por yaw para la rama corrotacional](figures/fig_5_4_7g_harmonic_budget_corotational.png)
+![Presupuesto armonico por yaw para la rama corrotacional](../figures/fig_5_4_7g_harmonic_budget_corotational.png)
 
 *Figura: presupuesto 1P/2P/3P de thrust, torque, edgewise y flapwise para el barrido corrotacional.*
 
-![Proxies ciclo-a-ciclo entre cargas aerodinamicas y flapwise - rama corrotacional](figures/fig_5_4_7h_hysteresis_work_loops_corotational.png)
+![Proxies ciclo-a-ciclo entre cargas aerodinamicas y flapwise - rama corrotacional](../figures/fig_5_4_7h_hysteresis_work_loops_corotational.png)
 
 *Figura: lazos medios por vuelta entre torque/thrust centrados y flapwise centrado para yaw=$0^\circ$. El area firmada resume la orientacion del intercambio dentro de cada vuelta y evita reducir la lectura a una sola correlacion lineal. Estos lazos son proxies comparativos de acoplamiento, no una integral exacta de trabajo estructural.*
 
-![Proxies comparativos por vuelta para la rama corrotacional](figures/fig_5_4_7i_cycle_work_proxy_corotational.png)
+![Proxies comparativos por vuelta para la rama corrotacional](../figures/fig_5_4_7i_cycle_work_proxy_corotational.png)
 
 *Figura: resumen yaw de los proxies por vuelta $\oint Q'\,dY$, $\oint T'\,dY$, $\langle Q'\dot{Y}\rangle$ y $\langle T'\dot{Y}\rangle$ para la rama corrotacional.*
 
 El caso yaw=$0^\circ$ muestra que thrust, torque y potencia se pliegan sobre una firma 1P casi colapsada cuando el azimut se alinea al pico 1P del torque. A medida que crece yaw, el presupuesto armonico confirma que la cadena tangencial deja de ser puramente monoperiodica y gana peso 2P, mientras los proxies ciclo-a-ciclo muestran un cambio de signo del lazo tangencial $\oint Q'\,dY$ entre yaw=$10^\circ$ y yaw=$20^\circ$: con la ventana definitiva $[40, 100]$ s pasa de aproximadamente +0.265 MJ m en yaw=$0^\circ$ a -0.094 MJ m en yaw=$30^\circ$, con una atenuacion adicional a -0.034 MJ m en yaw=$40^\circ$. El proxy axial $\oint T'\,dY$, en cambio, cae monotonicamente de +0.029 MJ en yaw=$0^\circ$ a -0.023 MJ en yaw=$40^\circ$, cruzando cero entre yaw=$10^\circ$ y yaw=$20^\circ$. Fisicamente, el cambio de signo no significa que el canal estructural se vuelva una fuente neta de energia; significa que cambia la orientacion fase-carga del ciclo medio: la carga tangencial y la deformacion flapwise dejan de recorrer el lazo en el mismo sentido efectivo que en yaw bajo. Respecto a la ventana previa $[20, 70]$ s, los modulos de los lazos son aproximadamente 2-5 veces menores: el transitorio inicial inflaba los proxies; en regimen estacionario verdadero el intercambio por vuelta es mas pequeño y mas regular. La conclusion mecanistica permanece: el acoplamiento flapwise no desaparece con yaw, pero cambia de orientacion y severidad dentro de cada vuelta, y la transicion de signo del proxy tangencial ocurre cerca de yaw=$15^\circ$.
 
-![Mapas azimut-span de la modulacion seccional bajo yaw](figures/fig_5_4_7j_azimuthal_spanwise_maps.png)
+![Mapas azimut-span de la modulacion seccional bajo yaw](../figures/fig_5_4_7j_azimuthal_spanwise_maps.png)
 
 *Figura: una sola pala representada en coordenadas (fase dentro de una vuelta, posicion spanwise). Filas: fuerza normal $N_p$, fuerza tangencial $T_p$ y AoA. Columnas: yaw=$0^\circ$, $20^\circ$ y $40^\circ$. El color muestra desviacion respecto de la media local en esa misma estacion radial.*
 
-![Severidad ciclica spanwise por yaw](figures/fig_5_4_7k_spanwise_cyclic_intensity.png)
+![Severidad ciclica spanwise por yaw](../figures/fig_5_4_7k_spanwise_cyclic_intensity.png)
 
 *Figura: severidad ciclica por estacion radial y por magnitud, normalizada por la media local. La figura responde donde del span la modulacion se vuelve mas intensa al crecer yaw.*
 
@@ -542,7 +542,7 @@ Conclusion mecanistica: el yaw no introduce una modulacion uniforme sobre toda l
 
 #### 3.7.6 Presupuesto radial del torque armonico
 
-![Presupuesto radial del torque armonico](figures/fig_5_4_7p_radial_torque_harmonic_budget.png)
+![Presupuesto radial del torque armonico](../figures/fig_5_4_7p_radial_torque_harmonic_budget.png)
 
 *Figura: presupuesto radial del torque armonico en la campana corrotacional. El panel de 0P muestra participacion radial del torque medio; los paneles armonicos muestran de donde nace la actividad seccional 1P y 2P.*
 
@@ -561,11 +561,11 @@ Esta advertencia es importante: una pala puede volverse muy ciclica localmente a
 
 #### 3.7.7 Canal aero-estructural reversible
 
-![Intercambio aero-estructural instantaneo normalizado](figures/fig_5_4_7l_structural_power_exchange.png)
+![Intercambio aero-estructural instantaneo normalizado](../figures/fig_5_4_7l_structural_power_exchange.png)
 
 *Figura: intercambio instantaneo $P_{\mathrm{str}}$ durante una vuelta, normalizado por la potencia aerodinamica media de esa misma vuelta. Las areas positivas representan energia que entra al movimiento estructural; las negativas, energia que vuelve al canal aerodinamico.*
 
-![Energia intercambiada con el canal estructural en las ultimas 3 vueltas](figures/fig_5_4_7m_structural_energy_channel.png)
+![Energia intercambiada con el canal estructural en las ultimas 3 vueltas](../figures/fig_5_4_7m_structural_energy_channel.png)
 
 *Figura: contabilidad por vuelta del canal aero-estructural sobre las ultimas tres vueltas disponibles de la campana corrotacional.*
 
@@ -652,13 +652,13 @@ Lectura defendible:
 
 Las secciones 3.2-3.7 cubren validacion fisica y mecanismo aeroestructural. Esta seccion cierra el hilo numerico con graficos de convergencia construidos desde los logs preCICE de la **misma campana corrotacional** analizada en el informe (`frontiersin_results_corotational_100s/yaw_*`, ventana $40 < t \le 100$ s).
 
-![Iteraciones preCICE de la campana corrotacional](figures/fig_5_4_5a_precice_iterations_corotational.png)
+![Iteraciones preCICE de la campana corrotacional](../figures/fig_5_4_5a_precice_iterations_corotational.png)
 
 *Figura: diagnostico de subiteraciones preCICE por ventana en $40 < t \le 100$ s. Izquierda: media y desviacion estandar de iteraciones por yaw junto al maximo observado. Derecha: distribucion porcentual de ventanas que cierran en 2, 3, 4 o al menos 5 subiteraciones.*
 
 La lectura de estabilidad iterativa es directa: el valor medio permanece cerca de 3 subiteraciones por ventana en todo el barrido y no crece con yaw. Los maximos aislados tampoco indican degradacion monotona: el maximo global aparece en yaw=$10^\circ$ (16 subiteraciones), mientras yaw=$40^\circ$ mantiene una media menor que yaw=$0^\circ$. En distribucion, casi todas las ventanas convergen en 2-4 subiteraciones; las ventanas con al menos 5 subiteraciones son marginales.
 
-![Residuales finales preCICE de la campana corrotacional](figures/fig_5_4_5b_precice_residuals_corotational.png)
+![Residuales finales preCICE de la campana corrotacional](../figures/fig_5_4_5b_precice_residuals_corotational.png)
 
 *Figura: distribucion de residuales relativos finales por ventana en $40 < t \le 100$ s. Las cajas muestran la distribucion central, los bigotes el rango 5-95 %, los marcadores oscuros el maximo observado y la linea punteada el umbral $10^{-4}$.*
 

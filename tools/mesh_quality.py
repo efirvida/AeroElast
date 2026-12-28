@@ -227,7 +227,7 @@ def run_v2(args):
         from v2_blade_mesh import REFERENCE_CHORD_DIVISIONS, REFERENCE_SPAN_ASPECT
 
         if args.element_size is not None and args.element_size >= 0.3:
-            raise SystemExit("element_size >= 0.3 is not converged (docs/blade_mesh_size_rule.md)")
+            raise SystemExit("element_size >= 0.3 is not converged (docs/records/blade_mesh_size_rule.md)")
         blade = Blade()
         blade.read_yaml(args.yaml)
         sizing = ({"element_size": args.element_size, "h_range": (0.05, 0.25)} if args.element_size is not None

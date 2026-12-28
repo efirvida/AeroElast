@@ -209,7 +209,7 @@ Fuentes: [74] y [26] = HWAC2 + viga Timoshenko (implementaciones independientes)
 
 ⁺ Valor Bernardi 2025 para 1er edgewise (0.727 Hz): el más alto de todos los métodos, +15.5 % sobre AeroElast (0.629 Hz) y +11.5 % sobre la columna HWAC2+Timo [74] (0.692 Hz). Su modelo usa vigas Euler-Bernoulli sin torsión de Vlásov; una posible causa es que la homogenización seccional subestime la rigidez de flexión en el plano en esa implementación. La dispersión total para el 1er edgewise abarca 0.547–0.727 Hz (±14 % respecto a la mediana 0.638 Hz), lo que establece el ancho de banda de incertidumbre metodológica para este modo.
 
-![Comparación modal multi-método — IEA 15 MW](figures/fig_v02_modal_comparison.png)
+![Comparación modal multi-método — IEA 15 MW](../figures/fig_v02_modal_comparison.png)
 *Figura: Frecuencias naturales de la pala IEA 15 MW comparadas entre los 8 métodos de la Tabla 3 (Zhou et al. 2025 + Bernardi et al. 2025). AeroElast Shell (rojo) destacado. Barras ausentes = no reportado en esa fuente.*
 
 **Observaciones**:
@@ -357,7 +357,7 @@ La edgewise de AeroElast (−0.548 m) es notablemente menor que la de Zhou (−1
 
 La potencia nominal de AeroElast (14.71 MW) coincide con la de Zhou flexible (14.76 MW) con un error de −0.34 %, confirmando consistencia entre ambos modelos FSI con pala flexible. El thrust FSI rotor-equivalente de la campaña nueva es 2.010 MN: queda por debajo del valor flexible de Zhou (2.20 MN, −8.6 %) y muy por debajo del valor rígido V-01/Zhou (~2.52–2.53 MN), coherente con una pala flexible y con el sesgo esperado de un BEM frente a LL-FVW en cargas de empuje.
 
-![Series temporales de deflexión tip — flapwise y edgewise](figures/fig_5_1_timeseries_deflection.png)
+![Series temporales de deflexión tip — flapwise y edgewise](../figures/fig_5_1_timeseries_deflection.png)
 
 *Figura: Series temporales de deflexión de punta (yaw=0°, condición rated). Eje X: tiempo desde t=0 s; la línea vertical marca el inicio de la ventana estadística t=20 s. Corrotacional (rojo sólido) vs. inercial (azul discontinuo). Líneas de puntos: medias propias de simulación. Líneas de guiones: valores de referencia de la literatura (Zhou LL-FVW+GEBT y ALM-GEBT, Tabla 4 [Zhou Energy 2025]). Panel superior: deflexión flapwise — ambos solvers se sitúan ~1.1 m por debajo de Zhou, consistente con la menor carga aerodinámica del modelo BEM frente a LL-FVW. Panel inferior: deflexión edgewise — la oscilación 1P dominada por peso propio es claramente visible; la media de AeroElast (≈−0.55 m) queda por encima de la referencia Zhou (−1.22 m) porque el BEM no transfiere la componente tangencial completa de la carga.*
 
@@ -387,7 +387,7 @@ No se observa divergencia numérica en el barrido corrotacional actualizado: los
 | 30  | 0.6780 | 0.6495 | +2.85 pp |
 | 40  | 0.4506 | 0.4495 | +0.11 pp |
 
-![Barrido de yaw — Corrotacional vs Inercial](figures/fig_5_2_yaw_sweep.png)
+![Barrido de yaw — Corrotacional vs Inercial](../figures/fig_5_2_yaw_sweep.png)
 *Figura: Barrido de yaw, corrotacional (círculo rojo) vs. inercial (triángulo azul) vs. Ma et al. 2025 LL-FVW+GEBT (diamante verde). Izq.: C_P vs. ley cos³(γ) — ambos solvers BEM siguen la ley cos³ con excelente acuerdo. Centro: potencia aerodinámica — se añade la referencia Ma et al. [LL-FVW] y la curva P₀·cos^1.5 que describe su tendencia; la diferencia BEM–LL-FVW es pequeña a yaw bajo y crece hasta ~19–46 % a yaw=30°–40°, coherente con la mayor capacidad del modelo LL-FVW para capturar la recuperación de estela sesgada. Der.: deflexión flapwise — la serie Ma usa los **valores medios de punta en r/R=1 digitalizados de Fig. 16** para yaw=10°–40°; Ma no publica yaw=0° en esa figura y el corte de punta decrece con yaw. AeroElast queda por debajo de Ma en todo el barrido; esta comparación debe leerse como evidencia de escala, no como validación punto a punto de la deformada bajo yaw. La campaña inercial actualizada completa todos los yaw hasta 70 s sin marcador de divergencia.*
 
 ---
@@ -471,7 +471,7 @@ Ambos solvers muestran deflexiones flapwise medias muy similares en todo el barr
 
 [Ma Frontiers 2025] publica un barrido yaw=10°–40° con el mismo IEA-15 MW a condición rated (V=10.59 m/s, Ω=7.55 rpm, sin control de paso) usando LL-FVW + GEBT. Los datos de potencia (leídos de Figure 15) y deflexión flapwise tip (Figure 16) permiten la siguiente comparación directa:
 
-![Comparación spanwise Ma 2025 vs AeroElast](figures/fig_5_2c_ma_fig16_digitization.png)
+![Comparación spanwise Ma 2025 vs AeroElast](../figures/fig_5_2c_ma_fig16_digitization.png)
 
 *Figura: comparación spanwise entre la digitalización de Ma et al. 2025 Figure 16 y perfiles medios AeroElast extraídos de nodos VTU representativos en la ventana estacionaria. Se comparan solo deflexión flapwise y edgewise, que sí tienen una contraparte estructural directamente comparable en los VTU; la torsión de Ma Fig. 16c se omite porque AeroElast todavía no exporta una torsión shell equivalente. En edgewise, la curva corrotacional se alinea al signo firmado de `Tip Disp X [m]` de `bem_report.csv`, porque el `U_x` exportado por los VTU yawados usa la convención opuesta. La campaña inercial actualizada aporta perfiles válidos para yaw=40° en la misma ventana `20 <= t <= 70` s. La figura original no incluye yaw=0° y las barras de error del artículo no representan curvas medias adicionales.*
 
@@ -496,7 +496,7 @@ Observaciones:
 
 La figura siguiente presenta tres paneles comparando los dos solvers AeroElast con Ma et al. 2025 y Zhou 2025 en función del ángulo de yaw:
 
-![Comparación con literatura — valores medios](figures/fig_5_2b_literature_comparison.png)
+![Comparación con literatura — valores medios](../figures/fig_5_2b_literature_comparison.png)
 
 **Figura 5** — Comparación con literatura, IEA 15 MW, condición rated: (a) deflexión flapwise tip `r/R=1` extraída de Ma Figure 16, (b) deflexión edgewise tip con el signo original extraída de Ma Figure 16, (c) thrust medio rotor-equivalente comparado con Ma Figure 15. ◇ = Ma et al. 2025 [LL-FVW+GEBT]; □ = Zhou 2025 [LL-FVW+GEBT] (solo yaw=0°). Los valores Ma son: flapwise = 13.77, 13.45, 12.86, 11.85 m; edgewise = −1.24, −1.15, −1.03, −0.90 m; thrust = 2.15, 2.00, 1.75, 1.43 MN para yaw=10°–40°. Ma no publica yaw=0° en esas figuras; por eso no se interpola ningún punto Ma en yaw=0°.
 
@@ -541,7 +541,7 @@ El **flapwise** muestra dos escalas distintas: ambos solvers conservan una compo
 
 El **edgewise** está dominado por 1P en ambos solvers (1.83 m corrotacional, 1.21 m inercial), consistente con la excitación gravitatoria/tangencial. En esa componente no aparece un pico estructural comparable en f₁_edge; por tanto, la discrepancia media edgewise frente a Zhou/Ma debe interpretarse principalmente como diferencia de carga tangencial media, no como resonancia modal no resuelta. El pico secundario visible en el inercial alrededor de 0.25 Hz no coincide con las frecuencias modales tabuladas de V-02 y debe tratarse como contenido dinámico de la formulación/carga, no como identificación modal directa.
 
-![Espectros FFT de deflexión de punta](figures/fig_5_5_1_fft_cargas.png)
+![Espectros FFT de deflexión de punta](../figures/fig_5_5_1_fft_cargas.png)
 *Figura: espectros FFT de un solo lado con ventana Hann de las deflexiones flapwise (`UY`) y edgewise (`UX`) de un nodo fijo de punta (`node=8`, `Z0=117.000 m`), yaw=0°. Corrotacional (rojo, línea continua) vs. inercial (azul, línea discontinua). Líneas punteadas verticales: 1P (0.1253 Hz), 3P (0.3759 Hz), f₁_flap (0.5537 Hz), f₁_edge (0.6290 Hz). Observaciones clave: (a) el edgewise está dominado por 1P en ambos solvers; (b) el flapwise corrotacional muestra un pico marcado cerca de f₁_flap, ausente en el inercial; (c) el contenido en 3P es secundario respecto a 1P y f₁_flap.*
 
 ---
@@ -686,7 +686,7 @@ La ventana de régimen permanente se define como el último 30% de la corrida co
 
 La respuesta tiene dos escalas bien separadas. El pico máximo de **8.35 m** ocurre durante el arranque, cuando la rampa de fuerza todavía está excitando la dinámica transitoria de la pala. Después de `t ≥ 35 s`, la pala queda en un régimen casi estacionario alrededor de **4.70 m**, con oscilación residual muy pequeña (`std = 0.026 m`). En coordenadas globales exportadas, la componente dominante es `X`; por lo tanto, este caso no debe leerse como una comparación directa componente-a-componente con el flapwise de operación nominal. La métrica comparable con los DLC parqueados es la **magnitud máxima de deflexión**, no la etiqueta modal de una componente aislada.
 
-![Deformación temporal del caso parqueado V50](figures/fig_5_8_1_parked_v50_deformation.png)
+![Deformación temporal del caso parqueado V50](../figures/fig_5_8_1_parked_v50_deformation.png)
 *Figura: evolución temporal de la deflexión máxima estructural y de la magnitud de desplazamiento de punta exportada por BEM para `bem_90_50_S`. La línea horizontal punteada marca la escala de deflexión parqueada de los DLC 6.x de NREL (~8 m), usada como referencia de orden de magnitud. El pico de AeroElast (**8.35 m** en `t = 0.63 s`) cae en esa escala; después de la rampa inicial la respuesta decae y se estabiliza en `4.705 ± 0.026 m` durante la ventana final `t ≥ 35 s`.*
 
 #### Caracterización frecuencial flapwise/edgewise
@@ -707,7 +707,7 @@ donde `K_G` recoge la rigidez geométrica asociada al estado de esfuerzos y `K_{
 
 Para evitar sobreinterpretar la orientación de ejes de una pala aislada en bandera, el análisis usa los canales exportados por BEM como **proxies**: `Tip Disp X [m]` para el canal edgewise dominante y `Tip Disp Y [m]` para el canal flapwise. La FFT se calcula desde `t = 2.0 s`, después de la rampa de fuerza, con ventana de Hann y resolución `Δf = 0.0208 Hz`.
 
-![Caracterización frecuencial del caso parqueado V50](figures/fig_5_8_2_parked_v50_frequency.png)
+![Caracterización frecuencial del caso parqueado V50](../figures/fig_5_8_2_parked_v50_frequency.png)
 *Figura: izquierda, oscilaciones centradas de los canales X/Y después de la rampa de fuerza; derecha, espectro FFT one-sided. Las líneas verticales grises muestran las frecuencias naturales V-02 de la pala estacionaria sin carga (`f₁,flap = 0.554 Hz`, `f₁,edge = 0.629 Hz`) solo como referencia interna. Los picos observados en el transitorio cargado aparecen desplazados a frecuencias mayores; esto no contradice V-02, porque la FFT mide la respuesta de un sistema stress-stiffened, amortiguado y aeroelásticamente acoplado, no el autoproblema modal sin carga.*
 
 | Canal | Frecuencia dominante observada | Amplitud FFT | RMS post-rampa | Referencia V-02 sin carga | Desplazamiento vs V-02 | Lectura |
@@ -853,7 +853,7 @@ La información útil que sí se conserva ya quedó absorbida en §5.9: las inte
 
 Zhou et al. 2025 publica explícitamente la **Figure 10** ("Comparison of spanwise distributions of the angle of attack along the IEA-15 MW blade") como validación entre modelos rígido vs flexible. Ma et al. 2025 extiende la misma métrica a yaw=10°–40° en su **Figure 17**. AeroElast genera la misma familia de curvas y permite contrastar si el BEM acoplado predice la escala de ángulo de ataque y su caída con yaw.
 
-![Distribución spanwise de AoA, $a$ y $a'$](figures/fig_5_4_8_aoa_induction.png)
+![Distribución spanwise de AoA, $a$ y $a'$](../figures/fig_5_4_8_aoa_induction.png)
 *Figura: (a) ángulo de ataque $\alpha(r)$; (b) factor de inducción axial $a(r)$; (c) factor de inducción tangencial $a'(r)$. Cinco curvas AeroElast, una por ángulo de yaw del barrido, recortadas a $r/R \ge 0.15$. Se superponen Zhou et al. 2025 Fig. 10 para yaw=0° y Ma et al. 2025 Fig. 17 para yaw=10°–40°. **Observaciones**: AeroElast reproduce la tendencia decreciente del AoA hacia la punta, pero queda por encima de Zhou en yaw=0°: diferencia media aproximada de +3.09° en todos los puntos digitalizados y +2.43° en $0.30 \le r/R \le 0.90$. Frente a Ma, AeroElast también predice AoA mayor a yaw=10°–40°, aunque conserva el orden relativo con yaw. Esa diferencia es coherente con el mayor torque/CT del BEM de AeroElast respecto a la referencia rígida de V-01 y debe tratarse como sesgo aerodinámico cuantificable, no como error estructural. El factor de inducción axial alcanza valores cercanos al límite de Betz en la zona media-outboard a yaw=0° y aumenta con yaw elevado, mientras que $a'$ decrece hacia la punta.*
 
 La lectura metodológica del sesgo AoA debe separarse por causa probable. La fracción más defendible se asocia a configuración del participante BEM (discretización radial, interpolación de polares y convenciones de postproceso), porque el sesgo aparece de forma sistemática en el span. Una segunda fracción puede provenir de diferencias de condición operativa y de modelado respecto de referencias externas (BEM acoplado vs LL-FVW/GEBT). La fracción restante no queda aislada con la evidencia actual: sin corridas pareadas bajo condiciones idénticas de viento, control y punto operativo, no es posible asignar causalidad cuantitativa única al +3.09°/+2.43°.
@@ -904,7 +904,7 @@ La consecuencia metodológica es importante: las métricas de esta sección no c
 
 Con las dos campañas completas, la comparación entre formulaciones puede hacerse caso a caso y muestra por separado tres capas de evidencia: equivalencia de medias, similitud temporal de las señales integradas y discrepancia espectral en las resultantes de rotor. El postproceso usa las mismas 5 001 muestras por yaw y por solver en la ventana `20 <= t <= 70` s, emparejadas por `Time [s]`.
 
-![Matriz pareada inercial vs corrotacional](figures/fig_5_12_1_solver_pairwise_matrix.png)
+![Matriz pareada inercial vs corrotacional](../figures/fig_5_12_1_solver_pairwise_matrix.png)
 *Figura: matriz de comparación pareada entre los solveres inercial y corrotacional. Panel (a): sesgo medio relativo de señales integradas de `bem_report.csv`. Panel (b): razón de desviaciones estándar inercial/corrotacional para señales dinámicas integradas. Panel (c): correlación temporal pareada entre señales centradas. Panel (d): razón de amplitudes 1P inercial/corrotacional en `rotor_performance.csv`. **Lectura clave**: las medias y las señales integradas son muy parecidas, pero las resultantes dinámicas de rotor siguen sin ser equivalentes.*
 
 La primera capa cierra la pregunta de equivalencia media. Las diferencias relativas entre solvers se mantienen subporcentuales en todo el barrido yaw:
@@ -939,7 +939,7 @@ La tercera capa separa esa dinámica BEM integrada de las resultantes de rotor g
 
 Esta es la frontera de interpretación más importante del bloque. El hecho de que `Max Displacement [m]` tenga razón 1P cercana a 1.0 en todo el barrido descarta que la anomalía sea simplemente una vibración estructural inercial mayor. La discrepancia aparece al formar resultantes de rotor y momentos de hub, por lo que el siguiente diagnóstico debe apuntar a la composición de cargas, cambios de marco, convención de potencia rotor-equivalente y cancelación multi-pala en `rotor_performance.csv`. En consecuencia, la formulación inercial queda validada para medias y tendencias integradas de `bem_report.csv`, pero todavía no para cargas dinámicas de rotor/hub.
 
-![Análisis temporal de la señal de torque del rotor](figures/fig_5_4_7_torque_signal_analysis.png)
+![Análisis temporal de la señal de torque del rotor](../figures/fig_5_4_7_torque_signal_analysis.png)
 *Figura: (a) torque aeroelástico completo para ambos solvers sobre la línea constante del rotor rígido BEM. (b) y (c) series normalizadas de torque y deformación flapwise en régimen permanente para corrotacional e inercial, respectivamente. (d) diagrama de dispersión de las fluctuaciones centradas $(Q-\bar{Q})$ versus $(Y_{tip}-\bar{Y}_{tip})$, con ajuste lineal por solver. **Hallazgo clave**: el efecto aeroelástico medio sobre el torque es casi el mismo en ambos solvers, pero la sensibilidad dinámica de torque frente a la deformación no lo es.*
 
 | Solver | $Q_{\mathrm{rig}}$ [MNm] | $\bar{Q}$ [MNm] | $\Delta \bar{Q} = \bar{Q} - Q_{\mathrm{rig}}$ [MNm] | $\Delta \bar{Q}/Q_{\mathrm{rig}}$ [%] | $\bar{Y}_{tip}$ [m] |
@@ -956,7 +956,7 @@ La comparación con el rotor rígido cambia el significado físico del resultado
 
 La primera proyección de ese acoplamiento se mantiene sobre flapwise porque sigue siendo la coordenada estructural más interpretable para el lector y la más alineada con la comparación externa. Sin embargo, esa lectura ya no puede tomarse como única. Para responder qué componente influye más sobre torque y potencia, se comparan ahora por separado la correlación centrada y la sensibilidad lineal respecto de `edgewise`, `flapwise` y `resultante`.
 
-![Influencia separada de edgewise, flapwise y resultante sobre torque y potencia](figures/fig_5_4_7b_component_influence.png)
+![Influencia separada de edgewise, flapwise y resultante sobre torque y potencia](../figures/fig_5_4_7b_component_influence.png)
 *Figura: comparación separada del acoplamiento entre deformación de punta y respuesta aerodinámica. Paneles (a)–(b): correlación y sensibilidad con torque. Paneles (c)–(d): correlación y sensibilidad con potencia. **Lectura clave**: en yaw=0° ambos solvers quedan dominados por flapwise en la señal integrada `bem_report.csv`; con yaw creciente, la componente dominante migra entre edgewise, flapwise y resultante según formulación y punto operativo.*
 
 | Solver | Componente | $r_Q$ | $dQ/dU$ [MNm/m] | $r_P$ | $dP/dU$ [MW/m] |
@@ -983,7 +983,7 @@ Esta tabla muestra por qué la comparación componente a componente es necesaria
 
 **Extensión al barrido yaw.** El mismo análisis se extendió a todo el barrido yaw disponible para evaluar si la influencia observada a yaw=0° se conserva o cambia con el ángulo. La lógica de postproceso usa la misma ventana estacionaria que el resto del informe (`20 <= t <= 70` s). Con ese criterio, las campañas corrotacional e inercial quedan utilizables completas para yaw=0°–40°; ya no se excluye yaw=40° ni se usa una rama truncada histórica.
 
-![Consistencia del acoplamiento por componente a lo largo del barrido yaw](figures/fig_5_4_7c_yaw_component_consistency.png)
+![Consistencia del acoplamiento por componente a lo largo del barrido yaw](../figures/fig_5_4_7c_yaw_component_consistency.png)
 *Figura: evolución del acoplamiento torque-deformación por componente a lo largo del barrido yaw. Paneles (a)–(b): correlación con torque para corrotacional e inercial. Paneles (c)–(d): sensibilidad $dQ/dU$ para corrotacional e inercial. La potencia no se replotea porque, con $\Omega$ constante, repite el mismo ranking cualitativo que el torque y queda registrada en el CSV exportado. **Lectura clave**: el componente dominante no es fijo; cambia con yaw y también depende de la formulación estructural.*
 
 | Solver | Métrica | yaw=0° | yaw=10° | yaw=20° | yaw=30° | yaw=40° |
@@ -997,7 +997,7 @@ La figura y la tabla confirman que la pregunta no puede responderse con un únic
 
 **Cierre modal del barrido yaw.** Para que la cadena deformación $\rightarrow$ torque no quede apoyada solo en Pearson y pendiente, se añadió un postproceso cruzado en frecuencia sobre la misma ventana estacionaria. El criterio usado es simple y verificable: para cada componente se calcula el copoder cruzado con el torque en la banda 0.05–1.0 Hz, se selecciona la frecuencia de máximo copoder $f_c$, y en esa frecuencia se reporta la fase del torque respecto de la deformación. El CSV exportado también guarda la coherencia puntual en ese pico; en estas corridas válidas resulta prácticamente unitaria en todos los casos, lo cual es consistente con señales casi armónicas y confirma que la información discriminante no está en la magnitud de coherencia sino en **qué frecuencia** domina y **con qué fase** aparece el acoplamiento.
 
-![Cierre modal del acoplamiento torque-deformación en el barrido yaw](figures/fig_5_4_7d_yaw_modal_closure.png)
+![Cierre modal del acoplamiento torque-deformación en el barrido yaw](../figures/fig_5_4_7d_yaw_modal_closure.png)
 *Figura: cierre modal del acoplamiento torque-deformación a lo largo del barrido yaw. Paneles (a)–(b): frecuencia de máximo copoder $f_c$ para corrotacional e inercial. La línea punteada marca 1P ($\approx 0.122$ Hz). Paneles (c)–(d): fase del torque respecto de cada componente de deformación en esa misma frecuencia. Convención: fase positiva significa que el torque adelanta a la deformación. **Lectura clave**: la amplitud media y la correlación no alcanzan; la misma cadena deformación→torque puede operar a distinta frecuencia dominante y con distinto desfase según solver y yaw.*
 
 | Solver | Lectura modal dominante |
@@ -1011,19 +1011,19 @@ Este cierre modal refuerza la interpretación anterior y corrige la lectura prev
 
 **Cierre de la cadena deformación $\rightarrow$ torque $\rightarrow$ potencia.** El último paso era demostrar que la potencia no introduce una física nueva en estas corridas nominales, sino que hereda exactamente la estructura de acoplamiento del torque porque la velocidad angular está fijada en toda la campaña. Para evitar que eso quede como una afirmación verbal, el mismo postproceso emparejó, caso por caso, las métricas de torque y de potencia para todos los solver-yaw-componente válidos y verificó cuatro igualdades numéricas: misma correlación con la deformación, misma frecuencia de acoplamiento, misma fase y relación de pendientes $dP/dU = \Omega\, dQ/dU$.
 
-![Cierre numérico de la cadena deformación-torque-potencia](figures/fig_5_4_7e_power_chain_closure.png)
+![Cierre numérico de la cadena deformación-torque-potencia](../figures/fig_5_4_7e_power_chain_closure.png)
 *Figura: verificación explícita de que la potencia hereda la misma estructura de acoplamiento que el torque cuando $\Omega$ es constante. Panel (a): sensibilidad de potencia vs sensibilidad de torque; la recta punteada es $dP/dU = \Omega\, dQ/dU$. Panel (b): igualdad de correlaciones. Panel (c): igualdad de frecuencia de máximo copoder. Panel (d): igualdad de fase. Cada punto representa una combinación solver-yaw-componente válida. **Resultado**: la cadena queda cerrada numéricamente, no solo conceptualmente.*
 
 La verificación es prácticamente exacta dentro de precisión numérica: la razón media $(dP/dU)/(dQ/dU)$ vale $0.790634\ \mathrm{rad/s}$, con una dispersión de solo $6.36\times 10^{-6}\ \mathrm{rad/s}$, coincidiendo con la velocidad angular impuesta. A la vez, las diferencias máximas entre potencia y torque son despreciables: $|\Delta r| < 7.4\times 10^{-7}$, $|\Delta f_c| = 0$ Hz y $|\Delta \phi| < 1.8\times 10^{-4}$ grados. En otras palabras: para esta campaña rated, la potencia **no** modifica la lectura física del acoplamiento; la hace visible en unidades energéticas, pero la estructura modal y temporal ya está completamente contenida en la relación deformación-torque.
 
 **Descomposición azimutal por vuelta.** Quedaba todavía una pregunta que las métricas integradas no resuelven por sí solas: si la modulación observada en `thrust`, torque y potencia responde a una firma por revolución 1P, a contenido 2P/3P, o a una mezcla que cambia con yaw. Los `bem_report.csv` no almacenan azimut explícito, así que el postproceso lo reconstruye como $\psi(t)=\Omega\,(t-t_0)$ usando la misma hipótesis de velocidad angular constante ya verificada arriba. Para evitar que la comparación dependa de una fase absoluta que el solver no exporta, cada caso se realinea de modo que $\psi=0^\circ$ coincida con el máximo 1P del torque. El promedio 0P queda entonces representado por las medias ya reportadas; lo que sigue analiza solo las fluctuaciones centradas alrededor de ese valor medio.
 
-![Señales plegadas por azimut alrededor del pico 1P del torque](figures/fig_5_4_7f_azimuthal_folded_signals.png)
+![Señales plegadas por azimut alrededor del pico 1P del torque](../figures/fig_5_4_7f_azimuthal_folded_signals.png)
 *Figura: señales plegadas por vuelta para `yaw=0°`, con el origen azimutal fijado en el máximo 1P del torque. Paneles (a) y (c): `thrust`, torque y potencia normalizados. Paneles (b) y (d): deformaciones de punta `edgewise`, `flapwise` y `resultante`. **Lectura clave**: con la campaña inercial actualizada, ambos solvers muestran una firma integrada 1P dominante en `bem_report.csv`; las diferencias relevantes quedan en amplitud, fase y reparto armónico secundario.*
 
 La lectura de yaw=0° cambia con la campaña nueva. En el corrotacional, `thrust`, torque y potencia colapsan casi sobre la misma onda 1P: el máximo dominante de `thrust` queda apenas unos $4.3^\circ$ por detrás del máximo 1P del torque. En el inercial actualizado ocurre lo mismo en términos cualitativos: `thrust`, torque y potencia conservan una firma 1P dominante, con una fase de thrust apenas adelantada unos $4.8^\circ$ respecto del torque. `Edgewise` alcanza su máximo decenas de grados después del crest de torque, mientras `flapwise` aporta una modulación 1P débil sobre una forma más compleja. El desacople fuerte 2P del diagnóstico anterior ya no está soportado por `bem_report.csv`.
 
-![Presupuesto armónico por yaw para las fluctuaciones centradas](figures/fig_5_4_7g_harmonic_budget.png)
+![Presupuesto armónico por yaw para las fluctuaciones centradas](../figures/fig_5_4_7g_harmonic_budget.png)
 *Figura: presupuesto armónico dinámico para `thrust`, torque, `edgewise` y `flapwise` a lo largo del barrido yaw. Cada barra muestra la fracción de varianza explicada por 1P, 2P y 3P en las fluctuaciones centradas; el remanente gris es contenido no capturado por esos tres armónicos. La campaña inercial actualizada incluye yaw=40° con ventana estacionaria completa.*
 
 El presupuesto armónico confirma que no se trata de una curiosidad visual de `yaw=0°`. En el corrotacional, `thrust` acompaña al torque con una firma 1P dominante en `yaw=0°`–`20°`; en `yaw=30°` el torque queda prácticamente repartido entre 1P y 2P, y en `yaw=40°` vuelve a ser claramente 1P, mientras `thrust` queda 2P-dominante. En el inercial actualizado, torque y potencia permanecen 1P-dominantes en todos los yaw, incluida la nueva ventana yaw=40°. `Edgewise` mantiene una mezcla 1P/2P relativamente estable, mientras `flapwise` gana contenido 1P a yaw altos. O sea: la diferencia entre formulaciones en `bem_report.csv` existe, pero es una diferencia de reparto armónico secundario y fase, no la antigua separación 2P de torque/potencia inercial.
@@ -1032,12 +1032,12 @@ Esta descomposición cierra un hueco importante en la cadena interpretativa. La 
 
 **Proxy de acoplamiento por ciclo y amortiguamiento aeroelástico efectivo.** La pregunta siguiente era todavía más fuerte: si ambas formulaciones ven la misma carga media, ¿por qué una conserva acoplamiento flapwise claro y la otra no? El primer candidato obvio, el trabajo del rotor por vuelta $W_{\mathrm{rot}}=\oint Q\,d\theta$, resulta casi inútil para responder eso porque queda dominado por el torque medio. De hecho, con las mismas corridas steady el valor medio por revolución difiere menos de **0.2 %** entre solveres en todo el barrido yaw, así que ese escalar no discrimina el mecanismo flapwise. Por eso el postproceso usa magnitudes centradas alrededor de la media y mide dos familias de proxies por ciclo: (i) un lazo firmado tangencial $\oint Q'\,dY$, que no es trabajo mecánico estricto pero sí un indicador compacto del acoplamiento entre torque fluctuante y flapwise; y (ii) un proxy axial más cercano a trabajo, $\oint T'\,dY$, junto con su versión temporal equivalente $\langle T'\dot{Y}\rangle$. Bajo la convención exportada de `Tip Disp Y [m]`, cambiar el signo de $Y$ invertiría todos los signos absolutos, pero **no** alteraría la diferencia relativa entre formulaciones.
 
-![Proxies ciclo-a-ciclo entre cargas aerodinámicas y flapwise](figures/fig_5_4_7h_hysteresis_work_loops.png)
+![Proxies ciclo-a-ciclo entre cargas aerodinámicas y flapwise](../figures/fig_5_4_7h_hysteresis_work_loops.png)
 *Figura: lazos medios por vuelta a `yaw=0°`, con azimut alineado al máximo 1P del torque. Paneles (a)–(b): proxy tangencial $Q'$ vs. $Y'$. Paneles (c)–(d): proxy axial $T'$ vs. $Y'$. El área firmada de cada lazo resume la orientación neta del intercambio dentro de una vuelta. **Lectura clave**: con la campaña inercial actualizada, ambos solvers tienen el mismo signo de lazo en yaw=0°; la diferencia está en magnitud, no en inversión de sentido.*
 
 El resultado en `yaw=0°` ahora es más consistente entre formulaciones. El lazo tangencial $\oint Q'\,dY$ vale **+0.593 MJ·m** en el corrotacional y **+0.973 MJ·m** en el inercial. El proxy axial, más cercano a trabajo porque combina fuerza rotor-equivalente con desplazamiento flapwise, también conserva el mismo signo: **+0.117 MJ** en el corrotacional y **+0.211 MJ** en el inercial. Es decir, la campaña completada elimina la antigua lectura de inversión de signo en yaw=0°; lo que queda es una mayor magnitud del lazo inercial bajo la misma convención de `Tip Disp Y [m]`.
 
-![Proxies comparativos por vuelta para el acoplamiento flapwise](figures/fig_5_4_7i_cycle_work_proxy.png)
+![Proxies comparativos por vuelta para el acoplamiento flapwise](../figures/fig_5_4_7i_cycle_work_proxy.png)
 *Figura: resumen yaw del lazo firmado y de la cuadratura carga-velocidad para el acoplamiento flapwise. Panel (a): $\oint Q'\,dY$. Panel (b): $\oint T'\,dY$. Panel (c): $\langle Q'\dot{Y}\rangle$. Panel (d): $\langle T'\dot{Y}\rangle$. La línea horizontal en cero separa ambos signos del proxy. **Lectura clave**: el trabajo del rotor permanece casi idéntico entre solveres, mientras el acoplamiento flapwise-carga cambia de magnitud y cruza de signo en el proxy tangencial a yaw alto.*
 
 El barrido yaw cierra la historia actualizada. En el corrotacional, el proxy tangencial $\oint Q'\,dY$ es positivo en `yaw=0°`–`20°` y cambia de signo en `yaw=30°`–`40°` (+0.593, +0.383, +0.145, −0.105 y −0.211 MJ·m). En la rama inercial ocurre la misma transición, con magnitudes mayores: +0.973, +0.689, +0.311, −0.151 y −0.378 MJ·m. El proxy axial $\oint T'\,dY$ permanece **positivo en todo el barrido válido** para ambos solveres: cae de **+0.117 MJ** a **+0.024 MJ** en corrotacional y de **+0.211 MJ** a **+0.056 MJ** en inercial. La misma tendencia aparece en las métricas equivalentes de cuadratura $\langle Q'\dot{Y}\rangle$ y $\langle T'\dot{Y}\rangle$.
@@ -1057,14 +1057,14 @@ Para construirla se reutilizaron directamente los `bem_sectional.csv` por paso d
 - La figura de mapas responde **cuándo** y **dónde** ocurre la modulación durante la vuelta.
 - La figura de curvas responde **dónde** esa modulación es más intensa, pero ya no dice en qué fase ocurre.
 
-![Mapas azimut-span de la modulación seccional bajo yaw](figures/fig_5_4_7j_azimuthal_spanwise_maps.png)
+![Mapas azimut-span de la modulación seccional bajo yaw](../figures/fig_5_4_7j_azimuthal_spanwise_maps.png)
 *Figura: una sola pala representada en coordenadas (fase dentro de una vuelta, posición spanwise). Filas: fuerza normal $N_p$, fuerza tangencial $T_p$ y ángulo de ataque. Columnas: `yaw=0°`, `20°` y `40°`. Cada color muestra cuánto se aparta esa estación radial de su valor medio a lo largo de la vuelta. **Interpretación directa**: si un panel está casi blanco, esa magnitud apenas cambia durante la vuelta; si aparece una banda roja o azul extensa, muchas estaciones suben o bajan juntas en esa fase; si el color fuerte se concentra cerca de raíz o punta, la modulación nace en esa región del span.*
 
 La lectura física sale mejor si se compara columna por columna. En `yaw=0°`, casi todo el mapa permanece cerca del blanco salvo la zona más outboard: la pala todavía se comporta casi como un rotor axisimétrico y la modulación intra-vuelta queda concentrada donde la velocidad relativa es mayor. En `yaw=20°`, esa lectura cambia: en AoA y en $N_p$ aparece una banda inboard claramente organizada en fase, lo que significa que la mitad interior de la pala ya no solo ve un cambio de carga media, sino una alternancia cíclica bien definida durante la vuelta. En `yaw=40°`, esa banda se intensifica todavía más para AoA y arrastra también a $N_p$. La carga tangencial $T_p$ cuenta otra historia: mantiene una concentración fuerte hacia punta en `yaw=0°` y `20°`, y recién a `yaw=40°` la modulación se reparte de manera claramente spanwise. En otras palabras: el yaw primero reorganiza la incidencia y la carga normal en la pala interior, y solo después convierte esa asimetría en una redistribución tangencial de todo el span.
 
 Ese punto es importante porque evita una lectura equivocada. El mapa no dice que “la raíz cargue más que la punta” en valor absoluto; dice que **la parte inboard empieza a oscilar más a lo largo de la vuelta** cuando crece yaw. Es una figura de modulación cíclica, no de carga media.
 
-![Severidad cíclica spanwise por yaw](figures/fig_5_4_7k_spanwise_cyclic_intensity.png)
+![Severidad cíclica spanwise por yaw](../figures/fig_5_4_7k_spanwise_cyclic_intensity.png)
 *Figura: resumen unidimensional de los mapas anteriores. Para cada estación radial se calcula cuánto oscila la señal durante la vuelta, normalizado por su propia media local. Esta figura ya no dice en qué fase aparece la modulación; solo dice **dónde del span** esa modulación es más intensa. **Interpretación directa**: una curva alta en una región radial indica que esa parte de la pala es especialmente sensible a la variación intra-vuelta.*
 
 | Magnitud | `yaw=0°` | `yaw=20°` | `yaw=40°` | Lectura física |
@@ -1085,7 +1085,7 @@ $$
 
 donde el factor 3 lleva la pala exportada por el BEM a la convención rotor-equivalente usada por `bem_report.csv`. La integración se hizo con regla trapezoidal e interpolación en los límites de banda, para que las tres bandas particionen el mismo integral radial y no se pierdan los intervalos que cruzan `0.40R` y `0.70R`. Esta distinción es importante: con esa partición, el torque medio reconstruido desde las secciones cierra contra el torque global BEM con razones entre **0.995 y 0.998** en todo el barrido yaw.
 
-![Presupuesto radial del torque armónico](figures/fig_5_4_7p_radial_torque_harmonic_budget.png)
+![Presupuesto radial del torque armónico](../figures/fig_5_4_7p_radial_torque_harmonic_budget.png)
 *Figura: presupuesto radial del torque armónico en la campaña corrotacional. Panel superior izquierdo: comparación entre la amplitud armónica de la pala seccional rotor-equivalente y el torque global de `bem_report.csv`. Panel superior derecho: participación radial del torque medio. Paneles inferiores: origen radial de la actividad 1P y 2P de la señal seccional. **Lectura clave**: el promedio de torque sí se reconstruye muy bien desde las cargas seccionales, pero los armónicos globales bajo yaw no son una suma directa de una pala multiplicada por tres; quedan filtrados por la recomposición de fase entre palas.*
 
 La figura separa dos hechos que conviene no mezclar. El primero es el presupuesto medio: el torque 0P permanece dominado por la zona outboard, que aporta aproximadamente **46.3–47.8 %** del total, seguida por midspan con **36.0–36.3 %** e inboard con **16.3–17.4 %**. Esto es coherente con la palanca radial del término $T_p r$ y con la lectura clásica de extracción de potencia: el torque medio no nace de la raíz, sino de la mitad exterior de la pala.
@@ -1136,12 +1136,12 @@ $$
 
 es la energía almacenada que la estructura libera de más dentro de la ventana. Esta es la escala más clara para interpretar el resultado: no compara contra $E_+$, sino contra la energía total extraída por el rotor. Si $E_{\mathrm{release}}>0$, la estructura está descargando energía que ya tenía almacenada antes o al inicio del intervalo.
 
-![Intercambio aero-estructural instantáneo normalizado](figures/fig_5_4_7l_structural_power_exchange.png)
+![Intercambio aero-estructural instantáneo normalizado](../figures/fig_5_4_7l_structural_power_exchange.png)
 *Figura: intercambio instantáneo $P_{\mathrm{str}}$ durante la última vuelta disponible, normalizado por la potencia aerodinámica media de esa vuelta. Las áreas verdes son $E_+$: energía que entra al movimiento estructural. Las áreas naranjas son $E_-$: energía que sale desde la estructura y vuelve al canal aerodinámico. El recuadro de cada panel muestra la integral de esas áreas y el balance $E_{\mathrm{net}}=E_+-E_-$. **Lectura clave**: el intercambio no es un flujo constante, sino una alternancia desfasada de entrada y devolución de energía dentro de la vuelta.*
 
 La primera figura está diseñada para evitar una lectura engañosa por escala. Si se graficara $P_{\mathrm{aero}}$ y $P_{\mathrm{str}}$ en el mismo eje, la potencia total del rotor dominaría visualmente y el intercambio estructural quedaría casi oculto. Por eso aquí se muestra $P_{\mathrm{str}}/\bar{P}_{\mathrm{aero}}$: no para decir que la estructura genera ese porcentaje de potencia neta, sino para ver con claridad qué parte de la energía extraída entra y sale temporalmente del movimiento de la pala. En la última vuelta, por ejemplo, `yaw=0°` muestra $E_+\approx2.83\%$, $E_-\approx3.24\%$ y $E_{\mathrm{net}}\approx-0.41\%$ de $E_{\mathrm{aero}}$. La estructura devuelve un poco más de lo que recibe dentro de esa vuelta porque esa vuelta no empieza desde una pala descargada: empieza con energía estructural acumulada por la historia previa.
 
-![Energía intercambiada con el canal estructural en las últimas 3 vueltas](figures/fig_5_4_7m_structural_energy_channel.png)
+![Energía intercambiada con el canal estructural en las últimas 3 vueltas](../figures/fig_5_4_7m_structural_energy_channel.png)
 *Figura: integración por vuelta del canal aero-estructural sobre las últimas tres vueltas disponibles del barrido corrotacional. Panel superior: balance firmado; $E_+$ se dibuja positivo porque entra a la estructura, $-E_-$ se dibuja negativo porque sale desde la estructura, y los marcadores negros muestran $E_{\mathrm{net}}$. Panel inferior: diferencia media $E_- - E_+$ normalizada por $E_{\mathrm{aero}}$, es decir, la parte devuelta de más dentro de la ventana; la banda gris no es una oscilación instantánea, sino la variabilidad entre esas tres vueltas ($\pm1\sigma$). **Lectura clave**: aunque $E_-$ sea algo mayor que $E_+$, el exceso medio real es pequeño: solo ~0.35–0.42 % de la energía aerodinámica extraída, y su variabilidad aumenta hacia yaw alto.*
 
 | Yaw [°] | Hacia la estructura [% de $E_{\rm aero}$] | Devuelta desde la estructura [% de $E_{\rm aero}$] | Neto del canal estructural [% de $E_{\rm aero}$] |
@@ -1272,7 +1272,7 @@ La señal $Q(t)$ del `bem_report.csv` se centra, se aplica ventana Hann y se cal
 
 **Script**: `docs/validation_plots/plot_stress_field.py`. Lee un snapshot único en régimen permanente ($t = 30.95$ s en este caso) y grafica la distribución espacial de $\varepsilon_1$ en las superficies TOP y BOT, junto con las envolventes spanwise de $|\varepsilon_1|$ y $|\gamma_{\max}|$ para TOP/MID/BOT.
 
-![Deformaciones recuperadas por capa del laminado](figures/fig_5_4_9_layer_strain_field.png)
+![Deformaciones recuperadas por capa del laminado](../figures/fig_5_4_9_layer_strain_field.png)
 *Figura: deformaciones recuperadas por capa en el snapshot $t = 30.95$ s. **Panel (a) y (b)**: distribución espacial de $\varepsilon_1$ en TOP y BOT sobre el plano (spanwise, chordwise). **Panel (c)**: envolvente spanwise de $|\varepsilon_1|$ por banda de 30 secciones para TOP/MID/BOT. **Panel (d)**: envolvente spanwise de $|\gamma_{\max}|$ por capa. **Hallazgo clave**: el campo recuperado muestra dos regiones de interés: una zona inboard de alta cuerda compatible con spar-cap/root loading, y un máximo outboard cercano a la punta. Ese máximo debe tratarse como diagnóstico de recovery/mesh y no como comparación cerrada con tensiones de referencia hasta exportar deformaciones por ply en ejes materiales.*
 
 **Comparación cualitativa con Escalera Mendoza 2023 [R4]**:
@@ -1299,7 +1299,7 @@ El **tip clearance geométrico** (distancia mínima dinámica entre la superfici
 - Pico DLC 1.4 (envelope de diseño): **22.8 m**
 - Margen mínimo de diseño DLC: **7.2 m**
 
-![Trayectoria de punta y margen tip-tower proxy](figures/fig_5_4_10_tip_clearance.png)
+![Trayectoria de punta y margen tip-tower proxy](../figures/fig_5_4_10_tip_clearance.png)
 *Figura: (a) trayectoria de la punta de pala en el plano (edgewise X, flapwise Y) para los cinco ángulos de yaw del barrido. Cada nube elíptica representa la oscilación dinámica en régimen permanente; los marcadores grandes son las medias. La línea roja punteada marca el clearance unbent de 30 m. (b) proxy de margen tip-tower vs. tiempo, calculado como `30 m - Tip Disp Y` y no como una distancia mínima geométrica pala-torre completa. La línea roja discontinua marca el margen mínimo del DLC 1.4 (7.2 m). **Hallazgo clave**: en operación rated yaw=0–40°, el proxy de margen mínimo de AeroElast es de 15.6 m (yaw=0°, pico transitorio), muy por encima del margen DLC mínimo de 7.2 m. Esto indica margen por deflexión de punta, pero no equivale a clearance geométrico certificado.*
 
 | Yaw [°] | Flap medio [m] | Flap máx [m] | Margen proxy mínimo [m] |
@@ -1320,7 +1320,7 @@ El margen proxy aumenta con yaw a medida que la deflexión flapwise disminuye, c
 
 El análisis espectral estático de §5.5 colapsa el eje temporal y reporta amplitudes integradas. El waterfall (STFT) muestra cómo evolucionan los picos espectrales durante el transitorio, lo cual añade dos lecturas que la FFT estática no puede dar: (1) **cuánto dura el transitorio antes de alcanzar régimen permanente**, y (2) **qué frecuencias persisten** y cuáles son artefactos del transitorio.
 
-![Espectrograma waterfall — corrotacional vs inercial](figures/fig_5_4_11_waterfall_spectrogram.png)
+![Espectrograma waterfall — corrotacional vs inercial](../figures/fig_5_4_11_waterfall_spectrogram.png)
 *Figura: STFT del desplazamiento flapwise (`UY`) de un nodo fijo de punta. Panel superior: corrotacional. Panel inferior: inercial. Líneas horizontales: 1P, 3P, $f_{1,\rm flap}$, $f_{1,\rm edge}$. **Observaciones clave**: (i) en el corrotacional, durante el transitorio inicial ($t < 20$ s) se excita fuertemente el primer modo flapwise ($f \approx 0.55$ Hz), con magnitud de varios metros; este pico decae a régimen permanente pero **persiste** con magnitud reducida, evidenciando acoplamiento aeroelástico entre carga 1P y modo flap. (ii) En el inercial, no se observa un pico comparable en $f_{1,\rm flap}$; la dinámica permanece dominada por contenido 1P y baja frecuencia. (iii) El transitorio del corrotacional se asienta hacia $t \approx 20-25$ s, lo cual justifica empíricamente la elección de la ventana de régimen permanente $t \geq 20$ s usada en todo el análisis.*
 
 ---
@@ -1331,7 +1331,7 @@ El análisis espectral estático de §5.5 colapsa el eje temporal y reporta ampl
 
 Este tipo de visualización es estándar en papers de turbinas eólicas y agrega valor de storytelling al lector que necesita ver inmediatamente dónde se concentra la carga del rotor.
 
-![Mapa 3D de cargas aerodinámicas](figures/fig_5_4_12_rotor_load_map.png)
+![Mapa 3D de cargas aerodinámicas](../figures/fig_5_4_12_rotor_load_map.png)
 *Figura: rotor completo de tres palas IEA 15 MW con magnitud de la fuerza aerodinámica nodal codificada por color (escala viridis, en N/nodo). Snapshot $t = 30.95$ s, yaw=0°. **Hallazgo visual**: la carga máxima (zonas amarillas) se concentra en la región outboard de las palas (alrededor del 80–95% del span), consistente con la distribución spanwise de $N_p$ del §5.9. La torre está representada esquemáticamente con la línea gris vertical para contexto. La distribución es simétrica entre las tres palas a yaw=0°; el mismo script con yaw>0° muestra la asimetría azimutal característica.*
 
 > *Observación*: para yaw>0° este mismo script muestra automáticamente la asimetría de cargas entre las tres palas (efecto de la velocidad relativa cíclica del yaw misalignment). Generar la versión yaw=20° o 40° produce una imagen muy visual de ese fenómeno.
@@ -1342,7 +1342,7 @@ Este tipo de visualización es estándar en papers de turbinas eólicas y agrega
 
 El cuerpo V-04 de este dossier cierra validacion fisica y evidencia mecanistica principal. La capa de robustez numerica y convergencia del solver corrotacional queda consolidada en el informe corrotacional:
 
-- `docs/validation_corotational_rotor_solver.md` (seccion 3.8)
+- `docs/records/validation_corotational_rotor_solver.md` (seccion 3.8)
 
 Esa seccion consolidada agrega, con trazabilidad a `docs/validation_data/generated`, tres bloques que este dossier no desarrolla con suficiente profundidad:
 
@@ -1420,7 +1420,7 @@ El profiling por ventana permite separar el costo de cada fase del lazo FSI y ve
 | Wall time total / tiempo simulado | **675.65 s/s** (~11.3 min por segundo simulado) |
 | Subiteraciones medias por ventana (de §5.6) | ~3 |
 
-![Cost breakdown por fase](figures/fig_5_6_cost_breakdown.png)
+![Cost breakdown por fase](../figures/fig_5_6_cost_breakdown.png)
 *Figura: distribución porcentual del wall time del solver estructural por fase del lazo FSI. Stacked-bar con todas las fases que superan el 0.1 % del total. **Hallazgo**: el solve estructural (`newmark_step`, azul oscuro) ocupa solo el 16 % del wall time. El callback Python (verde) — que en este momento incluye logging y stress recovery completos — es el mayor consumidor (60.8 %). Esto valida cuantitativamente la afirmación central de §4.2 del artículo: la reutilización de factorización mantiene el solve estructural barato; el costo dominante está en el postprocesamiento, no en el álgebra lineal.*
 
 ### 6.3 Interpretación y oportunidades de optimización

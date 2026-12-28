@@ -29,7 +29,7 @@ out_of_scope:
       Load transfer: the nodal resultants, directions and path weights the projector applies equal the ones
       CCBlade integrates (its own defineCurvature / thrustTorque, or the same weights derived by hand). It is
       conservation of the load our BEM produced, not a comparison of that load with an independent reference.
-      The OpenFAST comparison of the coupled result is outside the store (docs/validation_l5_two_way.md).
+      The OpenFAST comparison of the coupled result is outside the store (docs/records/validation_l5_two_way.md).
   - files:
       - tests/validation/bem/test_deformed_load_direction.py
       - tests/validation/bem/test_deformed_moment_axis.py
@@ -49,7 +49,7 @@ out_of_scope:
       The section-rotation estimators: an imposed rigid or affine field is read back exactly, a bending rotation
       does not leak, fallbacks are named, and stored reads of our own tools are reproduced (a regression guard).
       They show that an estimator reads the rotation of its definition; which definition is right against
-      OpenFAST is argued in docs/validation_l5_two_way.md.
+      OpenFAST is argued in docs/records/validation_l5_two_way.md.
   - files:
       - tests/validation/bem/test_prebend_guard.py
       - tests/validation/bem/test_ring_grouping_production.py
@@ -96,7 +96,7 @@ out_of_scope:
       conservation, node assignment, and that the loads ride the section
       rather than a fixed global axis. They assert properties of our own
       load path, and the defects they document live in gaps.yaml while they
-      are open; the closure record (docs/validation_closures.md, "#19 y #26",
+      are open; the closure record (docs/records/validation_closures.md, "#19 y #26",
       2026-10-08) names the second of these as its evidence.
   - files:
       - tests/validation/bem/test_coupling_diagnostics.py
@@ -140,7 +140,7 @@ out_of_scope:
       independent reference, so rule 6 leaves it no row. The defect it
       documents - the `+31%` tangential comparison was frame-mixed - is
       recorded in gaps.yaml under `zhou_spanwise_load_frame`, with its closure
-      in docs/validation_closures.md (issue #15).
+      in docs/records/validation_closures.md (issue #15).
 
   - files:
       - tests/validation/bem/test_bem_participant_rotor_frame.py
@@ -375,7 +375,7 @@ groups:
       - tests/validation/parity/test_blade_iea15mw_mesh_convergence.py
     provenance_note: >-
       The reference is CalculiX 2.23, read from the binary. This is the test
-      `docs/validation-environment.md` singles out as version-sensitive:
+      `docs/records/validation-environment.md` singles out as version-sensitive:
       under CCX 2.23 the high-mode worst gap is 2.12%, and issue #8 measured
       4.03% under CCX 2.20. That is why the version is part of the reference
       and is recorded here beside the numbers.
@@ -392,7 +392,7 @@ groups:
     # helper: that helper is no longer followed, and the comparison against
     # Bredt is written in each test body through the suite's assertion helper
     # with the reference named, which is what the extractor reads. See
-    # docs/adding-validation-tests.md.
+    # docs/records/adding-validation-tests.md.
     #
     # The one declaration left is transitional and it is the last thing the
     # criterion has not caught up with: the extractor still counts a bare
@@ -463,7 +463,7 @@ groups:
     slug: isotropic_shell
     # No reference_kind: the comparison states its own kind and its
     # reference, so the group declares neither.
-    # See docs/adding-validation-tests.md.
+    # See docs/records/adding-validation-tests.md.
     source_files:
       - tests/validation/parity/test_isotropic_shell_parity.py
     provenance_note: >-
@@ -478,7 +478,7 @@ groups:
       (CalculiX element types against the closed form)
     slug: ccx_element_types
     # No reference_kind: every comparison states its own. See
-    # docs/adding-validation-tests.md.
+    # docs/records/adding-validation-tests.md.
     source_files:
       - tests/validation/parity/test_ccx_shell_element_types_parity.py
     # Transitional, and the last mile of the criterion: the extractor still
@@ -788,7 +788,7 @@ groups:
         reason: >-
           Escalera Mendoza 2023 (escalera2023) models the UTD NuMAD conversion
           of the blade, which this repository disowns as an input
-          (docs/blade_input_divergence_utd_vs_official.md: 30-75 % thinner
+          (docs/records/blade_input_divergence_utd_vs_official.md: 30-75 % thinner
           outboard TE reinforcement). Its mass and its DLC 1.4 static tip
           describe a different blade from the official v1.1 yaml the model is
           built from, so they are not an independent reference for it. The
@@ -1271,11 +1271,11 @@ groups:
       own assertion measured it stiffer. The table does not reproduce at HEAD at
       any mesh size, with or without the element-winding canonicalisation that
       `22d3ccc` removed, and the four independent sources that agree on the
-      direction (this test, S-1's sectional `GJ`, `docs/model_parity_audit.md`,
+      direction (this test, S-1's sectional `GJ`, `docs/records/model_parity_audit.md`,
       and the pre-merge closure's `GJ = 1.080`) all put the shell on the stiffer
       side. The table was replaced with rows measured at HEAD and the direction
       is now stated once. Evidence: issue #20, `odd/tasks/s7-torsion-ratio.md`,
-      and `docs/validation_closures.md` section S-7 (2026-10-07).
+      and `docs/records/validation_closures.md` section S-7 (2026-10-07).
 
   - id: "35"
     title: >-
@@ -1470,7 +1470,7 @@ groups:
       coverage of the coupling elements, and a resultant identical between
       the two realisations to machine precision while the distribution moves
       (relative L2 92 %). Evidence: `odd/tasks/bem-wall-flow-activation.md`,
-      `docs/validation_closures.md` section "#16", and the gap entry
+      `docs/records/validation_closures.md` section "#16", and the gap entry
       `moment_realization_over_delivers` in `docs/validation/gaps.yaml`.
 
   - id: '38'

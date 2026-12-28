@@ -1,8 +1,11 @@
 # Validation policy
 
+> Detailed rules, written for maintainers of the evidence store. For an introduction read
+> [Adding a validation](developer/adding-validation.md).
+
 The rules that decide what this project may cite as validation evidence, and where every
 number lives. The rows are in `docs/validation/`; this file is the policy that reads them.
-Read `docs/adding-validation-tests.md` before adding a test and `docs/reading-sources.md`
+Read `docs/developer/adding-validation.md` before adding a test and `docs/reading-sources.md`
 before quoting a source.
 
 This file replaces the prose that used to wrap the validation matrix. The matrix is gone
@@ -94,4 +97,4 @@ version recorded an 8.5% deviation on a thin twisted beam that no longer existed
    `docs/validation/references.yaml`; a citation without a page and a locator is not
    evidence (`docs/reading-sources.md`).
 4. If a number is not in the store, it is not a result yet: add the test
-   (`docs/adding-validation-tests.md`) or report the gap.
+   (`docs/developer/adding-validation.md`) or report the gap.

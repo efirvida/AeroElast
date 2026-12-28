@@ -80,7 +80,7 @@ An anchor that moves is a finding to report, never a tolerance to widen.
 them as `KNOWN-RED` and exits non-zero only for anything else. Today `known-red-quick.txt` holds no
 entry (`test_corotational_is_frame_objective_tl_is_not` was replaced by the green
 `test_tangent_is_frame_objective_under_rigid_rotation`; the history is in
-`docs/origin_main_integration_2026-09-30.md` §C) and `known-red-full.txt` holds 24 entries in 12 files
+`docs/records/origin_main_integration_2026-09-30.md` §C) and `known-red-full.txt` holds 24 entries in 12 files
 (blade v2 S-1 / S-2 / S-7 / V-02, BeamDyn modal and static reference, rated twist, twist mechanism,
 BEM load-frame guards, wall-flow fallback, deformed-geometry twist, gmsh adapter dispatch); the BEM suite
 `tests/validation/bem tests/bem` closes at 4 of them (3 in `test_force_projection_load_frame.py`, 1 in
@@ -104,12 +104,12 @@ Read the file before the directory. Whole-doc reads of `odd/tasks/*.md` (up to 7
 | Rust per-iteration FSI loop | `crates/aeroelast-solvers/src/petsc/fsi/rotor_fsi.rs` |
 | PyO3 crate (maturin root) | `crates/aeroelast-py/Cargo.toml` |
 | stress / ply recovery | `src/aeroelast/postprocess/stress_recovery.py` |
-| theory: FSI rotor formulation | `docs/formulations/teoria_formulacion_fsi_rotor.md` |
+| theory: FSI rotor formulation | `docs/records/formulations/teoria_formulacion_fsi_rotor.md` |
 | theory: frames, inertial forces | `docs/formulations/solvers.md` |
 | shell/element formulation | `docs/formulations/shell-elements.md`, `mitc4plusd-2025-extract.md` |
-| before/after of the 2026-09-30 merge, anchors, open decisions | `docs/origin_main_integration_2026-09-30.md` |
-| validation closures and re-run triggers | `docs/validation_closures.md` |
-| consolidated rotor validation report | `docs/validation_corotational_rotor_solver.md` |
+| before/after of the 2026-09-30 merge, anchors, open decisions | `docs/records/origin_main_integration_2026-09-30.md` |
+| validation closures and re-run triggers | `docs/records/validation_closures.md` |
+| consolidated rotor validation report | `docs/records/validation_corotational_rotor_solver.md` |
 | validation matrix (must stay at 0 errors) | `tools/validation_matrix.py check` |
 | official IEA 15 MW blade input | `tests/IEA15MW/reference/upstream/IEA-15-240-RWT.yaml` (the only blade input; windIO 1.x and the UTD xlsx are rejected) |
 

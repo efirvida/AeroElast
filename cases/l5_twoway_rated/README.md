@@ -1,6 +1,6 @@
 > **STATUS UPDATE 2026-12-27 (T142; added at the top, nothing below this block was changed).**
 > The opening "PREPARED, NOT RUN" below is the state of the first commit of this folder, not the present one: step 4 closed and the cases of this folder were RUN. L5 two-way was
-> CLOSED on 2026-12-27 (L317 of `odd/tasks/l5-two-way.md`; record `docs/validation_l5_two_way.md`): production runs `t126_cut_n20` / `t126_cut_n30` (coupled 60 s, jobs 11800099 / 11800097),
+> CLOSED on 2026-12-27 (L317 of `odd/tasks/l5-two-way.md`; record `docs/records/validation_l5_two_way.md`): production runs `t126_cut_n20` / `t126_cut_n30` (coupled 60 s, jobs 11800099 / 11800097),
 > closing table `logs/l5_twoway/t128/`; sensitivities `t129_fol_*` (follower load), `t135_box_*` (`box_skin` fed to the BEM); Zhou configuration `t131_zhou_*`.
 > Stale comments inside the committed case files (which are not edited: a run and its committed case stay byte-equal) are listed in `COMMENTS_ERRATA.md`.
 
@@ -9,7 +9,7 @@
 PREPARED, NOT RUN. Step 4 (one-way, SLURM 11741547) is not closed, so this case claims no numbers
 (strict order, odd/tasks/thesis-validation-plan.md). Spec: plan S2, S3 (5 % ceiling, every number an independent reference).
 
-Operating point: 10.59 m/s uniform (no shear), 7.56 rpm fixed, pitch 0, tilt -6, precone -4 (deck values: negative = upwind, as written in the YAML; the BEM engine converts them to CCBlade's own frame at its hand-off, `docs/formulations/teoria_formulacion_fsi_rotor.md` 2.6), tower off, wake off,
+Operating point: 10.59 m/s uniform (no shear), 7.56 rpm fixed, pitch 0, tilt -6, precone -4 (deck values: negative = upwind, as written in the YAML; the BEM engine converts them to CCBlade's own frame at its hand-off, `docs/records/formulations/teoria_formulacion_fsi_rotor.md` 2.6), tower off, wake off,
 gravity off, air 1.225 kg/m3. Mesh: gmsh chord-scaled N20, AR 1, mid skin (reference mesh; same as cases/l5_oneway_rated).
 
 ## Files
@@ -17,7 +17,7 @@ gravity off, air 1.225 kg/m3. Mesh: gmsh chord-scaled N20, AR 1, mid skin (refer
 | file | what |
 |---|---|
 | `fluid/fluid.yaml`, `solid/solid.yaml`, `precice-config.xml` | full 100 s run (dt 0.01 s). Copy of the one-way case; the ONLY functional change is `bem.deformed_twist: true`, `bem.deformed_radius: true` (the BEM twist and radii follow the shell). tilt/precone explicit and labelled |
-| `t107_n20/` | L5 T107 (`odd/tasks/l5-two-way.md`): the case of run 11790528 (T64 production N20, 60 s: `wall_flow_realisation false`, structural velocity on, `kg_use_deformed_coords false`, coupling limit 1e-6, `cone_structure true`, `web_min_thickness 0.001`, mesh `GmshBladeMesh` chord-scaled N20 / span AR 1 / mid skin / tip cap, absolute paths of this checkout) byte for byte, plus the two completed follower keys `bem.deformed_load_direction: true` and `bem.deformed_moment_axis: true` (direction of `Np`, axis of `Mp`, AeroDyn's rule; `docs/cli-reference.md`). Launched by `scripts/slurm/l5_t107_n20.sbatch` from a frozen snapshot; its pre-set reading is `logs/l5_twoway/t107/README.md`. The rigid twin of the D1-D3 delta must use the same two keys. Not run by the writer. |
+| `t107_n20/` | L5 T107 (`odd/tasks/l5-two-way.md`): the case of run 11790528 (T64 production N20, 60 s: `wall_flow_realisation false`, structural velocity on, `kg_use_deformed_coords false`, coupling limit 1e-6, `cone_structure true`, `web_min_thickness 0.001`, mesh `GmshBladeMesh` chord-scaled N20 / span AR 1 / mid skin / tip cap, absolute paths of this checkout) byte for byte, plus the two completed follower keys `bem.deformed_load_direction: true` and `bem.deformed_moment_axis: true` (direction of `Np`, axis of `Mp`, AeroDyn's rule; `docs/records/cli-reference.md`). Launched by `scripts/slurm/l5_t107_n20.sbatch` from a frozen snapshot; its pre-set reading is `logs/l5_twoway/t107/README.md`. The rigid twin of the D1-D3 delta must use the same two keys. Not run by the writer. |
 | `smoke/` | 0.5 s timing smoke, same files with `max-time 0.5` and `*_smoke` output folders |
 | `openfast_deck_manifest.json` | copy of the generated OpenFAST deck manifest (sha256 of every source and generated file, options) |
 | `../../tools/l5_twoway_openfast_deck.py` | reproducible generator of the OpenFAST decks (`--smoke S` runs each deck S seconds) |

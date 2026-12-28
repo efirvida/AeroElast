@@ -742,7 +742,7 @@ references:
       a held copy.
     recovered_from:
       - README.md
-      - docs/formulations/teoria_formulacion_fsi_rotor.md:862
+      - docs/records/formulations/teoria_formulacion_fsi_rotor.md:862
     cited_by_declared:
       - "src/aeroelast/postprocess/stress_recovery.py:103"
       - "src/aeroelast/solvers/fsi/stress_stiffened_dynamic.py:54"
@@ -795,7 +795,7 @@ references:
       a held copy.
     recovered_from:
       - README.md
-      - docs/formulations/teoria_formulacion_fsi_rotor.md:855
+      - docs/records/formulations/teoria_formulacion_fsi_rotor.md:855
     cited_by_declared: []
     notes: >-
       3rd ed., §4.9–4.10. A classical mechanics text rather than a finite
@@ -969,7 +969,7 @@ references:
     notes: >-
       LGPL-3.0 — partitioned FSI coupling. Upstream: <https://precice.org>.
       The source states no publication year; the repository pins version 3.4.0
-      (`docs/validation-environment.md`). The prose also names
+      (`docs/records/validation-environment.md`). The prose also names
       `crates/aeroelast-solvers/Cargo.toml:19`, which lies outside the scanned
       source suffixes and is reported instead of declared.
 
@@ -1024,7 +1024,7 @@ references:
       expects the older 15.00 naming (`WakeMod`) and rejects it. The tests will
       skip when the binary is absent, following `conftest.ccx_bin_or_skip`. Not
       yet used by the code. The source states no publication year; the
-      repository pins version 4.2.1 (`docs/validation-environment.md`).
+      repository pins version 4.2.1 (`docs/records/validation-environment.md`).
     orphan_ok: true
 
   - key: petsc
@@ -1049,7 +1049,7 @@ references:
     notes: >-
       BSD-2-Clause — sparse linear algebra and KSP solvers. Upstream:
       <https://petsc.org>. The source states no publication year; the
-      repository pins version 3.25.5 (`docs/validation-environment.md`).
+      repository pins version 3.25.5 (`docs/records/validation-environment.md`).
 
   - key: slepc
     section: "4. Software and vendored code"
@@ -1072,7 +1072,7 @@ references:
     notes: >-
       BSD-2-Clause — eigenvalue problems for modal analysis. Upstream:
       <https://slepc.upv.es>. The source states no publication year; the
-      repository pins version 3.25.1 (`docs/validation-environment.md`).
+      repository pins version 3.25.1 (`docs/records/validation-environment.md`).
 
   - key: ccblade
     section: "4. Software and vendored code"
@@ -1096,7 +1096,7 @@ references:
       Apache-2.0 — blade element momentum (BEM) aerodynamics. Upstream:
       <https://github.com/WISDEM/CCBlade>. The source states no publication
       year; the repository pins version 1.3.1
-      (`docs/validation-environment.md`).
+      (`docs/records/validation-environment.md`).
 
   - key: neuralfoil
     section: "4. Software and vendored code"
@@ -1118,7 +1118,7 @@ references:
       Apache-2.0 — neural-network airfoil aerodynamics. Upstream:
       <https://github.com/peterdsharples/NeuralFoil>. The source states no
       publication year; the repository pins version 0.3.3
-      (`docs/validation-environment.md`). The code names it at
+      (`docs/records/validation-environment.md`). The code names it at
       `src/aeroelast/models/blade/aerodynamics.py:315` (`_generate_polars_neuralfoil`);
       the line was :319 when the prose site was recorded as stale, and moved with
       the edit of that file, so the site is now the declared one.
@@ -1645,7 +1645,7 @@ references:
       comparison. Its equations must be read with vision before use; the
       documents that cite it are in `cited_by_docs`.
     cited_by_docs:
-      - docs/formulations/teoria_formulacion_fsi_rotor.md:867
+      - docs/records/formulations/teoria_formulacion_fsi_rotor.md:867
     orphan_ok: true
 
   - key: shen2005

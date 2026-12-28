@@ -167,7 +167,7 @@ Decisions only the user can take (what remains: Q3 for E1 and W3, Q7):
 - Q6 (ANSWERED, L137: "Sí, lanzarla ahora (recomendado)" = (a); job 11786596 failed, resubmitted as 11786611, PENDING, L142). Full suite on the current tree (item 4): (a) run it before closing; (b) declare it NOT shown and close without it.
 - Q7 (NEW, from T47). The stock-deck reference (the "deck" column; D1 / D2 / D3 deck values -2.469 / -2.461 / -11.723 %) carries the artefact and has no artefact-free value: (a) leave it as stored and marked, since the deck is only the input-difference reference (S3); (b) open one run pair (stock deck at ModCoupling 1 or a smaller DT) to give it a value.
 
-Bookkeeping at the closure, parent, NOT done here: status lines of T21 and T22 (T6, T24 and T46 corrected 2026-12-14; T6 itself is NOT closed) and `thesis-validation-plan.md` T4 / T5; the AGENTS.md "section rotation (twist)" row; `docs/validation_closures.md` rows that carry L5 numbers.
+Bookkeeping at the closure, parent, NOT done here: status lines of T21 and T22 (T6, T24 and T46 corrected 2026-12-14; T6 itself is NOT closed) and `thesis-validation-plan.md` T4 / T5; the AGENTS.md "section rotation (twist)" row; `docs/records/validation_closures.md` rows that carry L5 numbers.
 
 ## 7. Where two Log entries disagree (later wins, both named)
 

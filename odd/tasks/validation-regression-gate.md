@@ -110,7 +110,7 @@ Rules:
       warnings. Commits `fc24808` (36) and `9cd0c02` (26, the same loop shape: 3 coupons, 0.90% /
       0.51% / 0.24%). Group 26's gate stays red on 6 pre-existing `unclaimed` tests.
 - [x] **T7 — the docs that state the old model.** `odd/tasks/validation-matrix-store.md` §8,
-      `docs/validation-policy.md` rule 2, and the `#29` section in `docs/validation_closures.md`.
+      `docs/validation-policy.md` rule 2, and the `#29` section in `docs/records/validation_closures.md`.
 - [x] **T8 — published (2026-10-10, authorized).** Push `a9769bb..ae25e03`. Comment on #29
       (`6098795177`) with the measured outcome, and #29 closed. #18's body updated: the #29 row left the
       open table, **#31** and **#32** entered P4 with their Entry/closes-when, the `Closed 2026-10-10 —
@@ -142,7 +142,7 @@ every run.
   `docs/validation` — this is #24, not something to reproduce. Copy the store to a scratch directory first.
 - **The commit is pathspec-scoped.** The tree is shared with another session
   (`src/aeroelast/cli/run_bem_fsi.py`, `tests/validation/bem/test_wall_flow_activation.py`,
-  `docs/blade_input_divergence_utd_vs_official.md`, `scripts/`, `.pi/` are dirty and not ours). Never
+  `docs/records/blade_input_divergence_utd_vs_official.md`, `scripts/`, `.pi/` are dirty and not ours). Never
   `git add -A`.
 - **Bootstrap every command that imports `aeroelast`:** `scripts/aeroenv.sh <cmd>`. `tools/validation_matrix.py`
   itself needs only PyYAML, but `collect_nodes` shells out to pytest.

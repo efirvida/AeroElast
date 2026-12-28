@@ -217,7 +217,7 @@ a DOI printed on a copy nobody holds.
 
 ### A row behaves differently on another machine
 
-**Check:** `docs/validation-environment.md` pins the versions the rows were measured
+**Check:** `docs/records/validation-environment.md` pins the versions the rows were measured
 under. CalculiX, OpenFAST and the polars are version-sensitive; a missing tool makes a row
 `skip`, and a skip is not a pass.
 

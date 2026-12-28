@@ -26,7 +26,7 @@ Follows the closure of L5 (`l5-two-way.md` L317, L331, L332). L5 stays closed wh
 | M7 | defects found while the theory was checked against the code (list in L4) | done, 5d545642; (d) in Rust pending | `src/aeroelast/solvers/fsi/rotor.py` |
 | M5 | user guide with two examples that run, configuration (250 defaults checked by script) and command reference | done, reviewed by the parent | `docs/user-guide/`, `docs/reference/`, `examples/` |
 | M8 | defects found by running the documented features (L11): 13 confirmed and fixed, 4 more found on the way; PLANE refused, SHELL everywhere | done, reviewed by the parent (L13) | `src/aeroelast`, `tests/software/` |
-| M6 | developer guide, README, documentation index, changelog, citation file; superseded and Spanish records moved out of the reader's path | waits M3 - M5 | |
+| M6 | README, documentation index, developer guide, changelog, citation file; 21 records moved to `docs/records/` | done, reviewed by the parent; paths in `AGENTS.md` and in test comments still name the old place | |
 | M4 | validation report: elements to rigid aerodynamics and analytic cases written, 21 figures read critically; coupled, dynamic and nonlinear chapters wait D5, N3 | first part done | `docs/validation-report/` |
 | E1 | why the quadrilateral shell is stiffer than published on coarse curved meshes | done (L9, L10) | `logs/quad_element/` |
 | E2 | the 2025 membrane field in the quadrilateral, measured before / after on branch `element/membrane-2025` (9b97a548) | done, NOT adopted (L12); the user may decide otherwise | worktree `fem-shell-membrane`, `logs/membrane_2025/` there |

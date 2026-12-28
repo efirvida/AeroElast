@@ -8,7 +8,7 @@ name: Validation store
 # `regression` is NOT here. Re-measuring the baselines needs the built
 # environment (the Rust extension, CalculiX, OpenFAST, the polars), which the
 # Makefile CI builds but this job does not. Run it locally inside the pinned
-# environment, as `docs/validation-environment.md` describes. The rule it
+# environment, as `docs/records/validation-environment.md` describes. The rule it
 # enforces is in `docs/validation-policy.md`.
 
 on:

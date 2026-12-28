@@ -1,7 +1,7 @@
 [project]
 name = "aeroelast"
 version = "0.1.0"
-description = "Experimental FEM toolkit for shell, solid, and FSI simulations with optional preCICE coupling"
+description = "Aeroelasticity of wind turbine blades: composite shell finite elements coupled to blade element momentum aerodynamics through preCICE"
 authors = [
     { name = "Eduardo Firvida", email = "efirvida@gmail.com" }
 ]

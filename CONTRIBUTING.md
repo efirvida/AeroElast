@@ -1,97 +1,60 @@
 # Contributing to AeroElast
 
-Contributions are allowed and welcome even though the project itself is not
-open-source in the OSI sense.
+Contributions are welcome: problem reports, corrections of the documentation, tests, reproducible cases, fixes, new features. AeroElast is distributed under a
+[research license](LICENSE) that is not an open-source license, so please read the [terms](#terms) first.
 
-## What is welcome
+## Report a problem
 
-- bug reports
-- documentation improvements
-- tests and reproducible cases
-- solver fixes
-- performance improvements
-- new examples and tooling
+[Open an issue](https://github.com/efirvida/AeroElast/issues) with
 
-## Before contributing
+- the commit (`git rev-parse HEAD`), the operating system and how you installed it;
+- the input files, as small as possible, and the command;
+- what you got and what you expected. For a wrong number, name the reference, the load and the mesh.
 
-Please keep in mind:
+[Troubleshooting](docs/user-guide/06-troubleshooting.md) and [Known limits](docs/theory/limits.md) may already have the answer.
 
-- the project license allows public use only for non-commercial research,
-  academic, educational, or evaluation purposes
-- submitting a contribution does not grant you commercial usage rights to the
-  project as a whole
-- you should only submit code, data, or documentation that you have the right
-  to contribute
+## Change the code
 
-## Contribution terms
+1. [Install](docs/getting-started/installation.md) with the development tools and read the [developer guide](docs/developer/README.md).
+2. For a new feature, open an issue first and describe the question it answers. A new dependency needs a good reason.
+3. Make one change per pull request.
+4. Add a test. For a fix, it must fail before your change.
+5. Run the tests that belong to [the kind of change](docs/developer/testing.md#which-tests-for-which-change). After a change under `crates/`,
+   [rebuild](docs/developer/building.md#the-rebuild-rule) first.
+6. If a default or a result changes, say so in the pull request, with the numbers before and after, and add it to the [changelog](CHANGELOG.md).
+7. Update the documentation. Input keys are described in the [configuration reference](docs/reference/configuration.md).
 
-By submitting any contribution to this repository, you agree that:
+Write comments and documentation in English, for a reader who knows the methods and not the project.
 
-- you are legally allowed to submit the contribution
-- the contribution may be reviewed, modified, rejected, or merged by the
-  maintainer
-- if accepted, the contribution becomes part of the project and may be used,
-  distributed, relicensed, or sublicensed by the maintainer under the project
-  licensing model
-- public versions of accepted contributions will normally be distributed under
-  the repository license unless explicitly agreed otherwise in writing
+## Rules for tests
 
-## Test rules (inviolable)
+A test that cannot fail is worse than no test, because it certifies something nobody measured.
 
-These govern every test in this repository. They exist because a test that cannot fail is
-worse than no test: it certifies a result nobody measured.
+1. **The tolerance is at most 5 %** for a comparison with a reference, unless the scatter of the reference itself justifies more. The reason is then written next to it.
+2. **The tolerance is chosen before the run**, never to fit the result. If a comparison misses it, report the miss. Do not widen the tolerance.
+3. **A test is as strict as the physics allows.** If a magnitude cannot be compared yet, assert what is certain: a sign, an invariant, an order. Report the
+   magnitude, and add a check that fails when it comes within the tolerance, so that it is then asserted.
+4. **A sign needs no tolerance.** "The blade twists nose-down at rated wind" is true or false.
+5. **The reference is independent of the code under test**: another program, a published table, a closed form. The same formula repeated in the test is not a reference.
+6. **Every physical comparison is in the evidence store**, `docs/validation/`, with its reference, tolerance and measured error. The number of entries must match
+   the tests that pytest collects.
+7. **A published value is read on the page, by eye**, and recorded with its source, page and table or equation. Text extracted from a PDF is not reliable enough. See
+   [reading-sources.md](docs/reading-sources.md).
+8. **The directory says what a test is.** `tests/validation/<topic>/` for a physical quantity against an independent reference, `tests/software/<topic>/` for everything
+   else, `tests/support/` for shared helpers.
 
-1. **No tolerance above 5%.** A test comparing against a reference asserts inside 5% unless
-   the reference's own scatter justifies more, and then the reason is written next to the
-   tolerance. The tolerance audit is a query: `validation_matrix list --gt5` names every
-   comparison above the rule, and each carries the written reason it is allowed to be.
-2. **A tolerance is never chosen to accommodate the measured result.** It comes from the
-   reference's own scatter or from a stated theoretical error, and it is written *before* the
-   run. If a comparison misses the bound, the deliverable is the **finding** - a flagged
-   residual, a documented limitation, an issue - never a wider window. A window picked so
-   that today's number passes is exactly the failure mode this rule exists to stop.
-3. **A test must be as restrictive as the physics allows.** When a magnitude comparison is not
-   yet inside the bound, assert what the physics *does* pin - the sign, an invariant, a
-   dominance relation, a self-consistency between two of our own models - and report the
-   magnitude as a residual. Carry a **guard** that fails once the residual enters the bound, so
-   the claim gets promoted to an asserted row instead of being left loose:
-   `assert abs(1.0 - ratio) > 0.05, "the residual is now inside 5%: promote it to an asserted row"`.
-4. **A sign or physical-sense assertion needs no tolerance**, and it is the strongest
-   statement available while a magnitude is unsettled: "the twist is nose-down at rated" is a
-   physics claim, and it is either true or false.
-5. **The reference must be independent of the implementation under test**: a different code, a
-   published table extracted from the paper itself, or a closed form. A formula re-implemented
-   inside the test is not a reference.
-6. **Every physics test row appears in the validation store** (`docs/validation/`) with its
-   reference, tolerance, measured margin and flags, and the row counts must reconcile with
-   `pytest -o addopts="" --collect-only`. A row that cannot fail is flagged there, never
-   counted as evidence. The store is the rector: `docs/validation-policy.md` says what may be
-   cited and `docs/adding-validation-tests.md` says how a row is added.
-7. **A quoted source value is read, not extracted.** Every number, equation, table cell
-   or figure value used as a reference is read from the rendered page with vision and
-   recorded with its source key, printed page and locator. `pdftotext` is never the
-   device for a value you will quote, and a citation without provenance is not evidence.
-   The protocol is `docs/reading-sources.md`.
+[Adding a validation](docs/developer/adding-validation.md) shows how to follow them. Some tests fail today and are
+[left failing on purpose](docs/developer/testing.md#known-failures).
 
-8. **A test's directory says whether it belongs to the validation scheme.**
-   `tests/validation/<domain>/` holds a test that validates a physical quantity against an
-   independent reference; `tests/software/<domain>/` holds everything else; `tests/support/`
-   holds the shared helpers. A validation test needs a group and a row, a software test needs
-   neither, and `check` refuses a row that claims a test from `tests/software/`. Write the
-   test where it belongs instead of declaring it in a list, and let the directory answer the
-   question.
+## Terms
 
-Rules 1-6 are the contract a test must satisfy; `docs/adding-validation-tests.md` is the
-procedure that satisfies it, rule 8 is where the test goes, and `docs/reading-sources.md` is
-how a source value is read.
+- The license allows non-commercial research, academic, educational and evaluation use. Contributing does not give you commercial rights to the project.
+- Submit only code, data and text that you have the right to contribute.
 
-## Practical guidance
+By submitting a contribution you agree that
 
-- keep changes focused
-- include tests when fixing behavior
-- document non-obvious assumptions
-- avoid adding new dependencies without justification
+- it may be reviewed, modified, rejected or merged by the maintainer;
+- if it is accepted, it becomes part of the project and may be used, distributed, relicensed or sublicensed by the maintainer under the licensing model of the project;
+- public versions of it will normally be distributed under the license of the repository, unless agreed otherwise in writing.
 
-## Legal note
-
-If you need commercial use rights, a separate written agreement is required.
+Commercial use of the software requires a separate written agreement.

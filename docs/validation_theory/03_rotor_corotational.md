@@ -359,7 +359,7 @@ flowchart TD
 
 ## Formulacion inertial (retirada)
 
-El solver inercial (`LinearDynamicFSIRotorInertial`, informe 04) fue eliminado el 2026-12-09 por decision del usuario: el solver corrotacional es el unico solver de rotor y un YAML que pida `LinearDynamicFSIRotorInertial` se rechaza al cargar la configuracion, con un mensaje que nombra `LinearDynamicFSIRotorCorotational`. Por eso ya no existe la validacion cruzada corrotacional-vs-inercial que se describia aqui; la validacion del solver corrotacional se apoya en las referencias independientes de los anclajes (OpenFAST, Zhou; ver `docs/validation_closures.md`).
+El solver inercial (`LinearDynamicFSIRotorInertial`, informe 04) fue eliminado el 2026-12-09 por decision del usuario: el solver corrotacional es el unico solver de rotor y un YAML que pida `LinearDynamicFSIRotorInertial` se rechaza al cargar la configuracion, con un mensaje que nombra `LinearDynamicFSIRotorCorotational`. Por eso ya no existe la validacion cruzada corrotacional-vs-inercial que se describia aqui; la validacion del solver corrotacional se apoya en las referencias independientes de los anclajes (OpenFAST, Zhou; ver `docs/records/validation_closures.md`).
 
 ## Mensaje central para el articulo
 

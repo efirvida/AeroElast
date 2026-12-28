@@ -575,7 +575,7 @@ radially so that each BEM station spans at least two nodes.
 Both keys follow the deck convention (OpenFAST `PreCone` / `ShftTilt`, windIO prebend): **negative = upwind**
 (IEA 15 MW: `precone: -4`, `tilt: -6`). Write them that way; the BEM engine converts to CCBlade's own frame
 (`x` downwind: positive = upwind) at its single hand-off, so no case YAML needs a sign change. Derivation and
-the reason (the pre-T45 engine ran the x-mirror of the machine): `docs/formulations/teoria_formulacion_fsi_rotor.md` section 2.6.
+the reason (the pre-T45 engine ran the x-mirror of the machine): `docs/records/formulations/teoria_formulacion_fsi_rotor.md` section 2.6.
 
 ### BEM deformation feedback keys (`bem.deformed_*`)
 

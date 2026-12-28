@@ -2,7 +2,7 @@
 
 > **Superseded method (note 2026-11-20):** closures citing NuMAD, the UTD xlsx blade or the windIO v1 yaml were measured on inputs retired by `odd/tasks/gmsh-official-mesher.md` (S9); the current mesher is gmsh (`GmshBladeMesh`, key `BladeMesh` kept as alias) on the windIO v2 yaml. Recorded numbers are unchanged; re-measurements are logged in that task.
 
-> **L5 two-way closure (2026-12-27):** the closing table, the declared limits and the configuration to reproduce are in `docs/validation_l5_two_way.md`.
+> **L5 two-way closure (2026-12-27):** the closing table, the declared limits and the configuration to reproduce are in `docs/records/validation_l5_two_way.md`.
 
 Registro de los ítems de validación **cerrados**, con su evidencia y el
 **disparador de re-ejecución** (qué cambio de código o de input invalida el
@@ -24,7 +24,7 @@ artículo y evita re-auditar lo ya cerrado.
 > el fix del writer CCX y los fixes del solver modal). **Todos los cierres de G1 y G2 de
 > abajo quedaron invalidados**: son el disparador de re-ejecución que este documento define.
 > Estado medido antes/después, regresiones y próximos pasos:
-> `docs/origin_main_integration_2026-09-30.md`.  Resumen: 933→905 passed, 6→15 failed,
+> `docs/records/origin_main_integration_2026-09-30.md`.  Resumen: 933→905 passed, 6→15 failed,
 > 0→22 errors; 28 tests de CalculiX bloqueados por un elemento degenerado de la malla de
 > pala; V-02 2F, S-4 rotante, S-7, S-6 (NaN), box EI, D-Tube y elástica se movieron.
 
@@ -120,7 +120,7 @@ geometría de pala (yaml/twist), o el generador de malla `BladeMesh`.
 | Ítem | Resultado | Evidencia |
 |---|---|---|
 | V-01 BEM rated | thrust +2.67 %, torque +3.34 %, ΔCP máx 0.0121 (6 puntos); rígido 2.541 MN | `test_iea15mw_v01_rotor_performance.py` |
-| Seccional vs AeroDyn | mid-span ~5 %, total +8.5 % | `docs/shell_vs_beam_sectional_validation.md`, S-5 |
+| Seccional vs AeroDyn | mid-span ~5 %, total +8.5 % | `docs/records/shell_vs_beam_sectional_validation.md`, S-5 |
 | Contrato VLM/BEM | mismo dataset de entrada y tendencia con pitch (potencia regulada, thrust cae) | `test_aero_backend_contract_coherence.py` |
 | Motor BEM | 19/19 tests | `test_bem_engine.py` |
 
@@ -966,12 +966,12 @@ cuarto del camino a `1.286`. ⇒ La tabla es un registro irrecuperable de la ven
 `0.125`, así que `ELEMENT_SIZE = 0.25` se sostiene (el costo de `0.125` es 42 s de malla +
 230 s de solve y **12 GB de RSS pico**). La dirección "más rígida" la sostienen cuatro fuentes
 independientes (este test, `1/0.939603 = 1.064`; el `GJ` seccional de S-1, `+23.9 %`;
-`docs/model_parity_audit.md`, `0.84`; y el `GJ = 1.080` pre-merge, `1/1.080 = 0.926`) y solo la
+`docs/records/model_parity_audit.md`, `0.84`; y el `GJ = 1.080` pre-merge, `1/1.080 = 0.926`) y solo la
 tabla disiente.
 
 **Qué se quemó:** la tabla de convergencia del módulo (reemplazada por las filas medidas
 arriba), el "expected 0.84" del docstring, y la fila de
-`docs/origin_main_integration_2026-09-30.md:156`, que además comparaba un ratio de `GJ` contra un
+`docs/records/origin_main_integration_2026-09-30.md:156`, que además comparaba un ratio de `GJ` contra un
 ratio de twist (recíprocos). La cota `_RATIO_TOL = 0.30` **no** se tocó: no es el defecto y el
 `6.04 %` medido la pasa por 24 puntos. La aserción del par aplicado sigue sin referente
 independiente y va declarada como tal en el store.
@@ -1111,7 +1111,7 @@ transferible**. El patrón de la aplicación está acotado aparte: el tubo cerra
 `ForceProjector` de producción reproduce la respuesta discreta exacta al `0.22 % / 0.09 %` (store
 grupo **35**, `tests/validation/parity/test_thin_walled_tube_projection.py`).
 
-**El paper no lleva el claim.** `docs/article_draft_wind_energy.md` compara contra Zhou flapwise
+**El paper no lleva el claim.** `docs/records/article_draft_wind_energy.md` compara contra Zhou flapwise
 (12.78 vs 13.86 m), potencia (14.71 vs 14.76 MW, `-0.34 %`), thrust y frecuencias (Tabla 3); **no**
 hay ningún claim de magnitud torsional contra él.
 
@@ -1758,7 +1758,7 @@ ajuste de parámetros).**
   candidatos que quedan están en la respuesta del shell y se ven en la prueba de abajo.
 - *No hecho*: ningún parámetro se movió hacia Zhou.
 
-**Prueba que separa carga de estructura (2026-10-13, malla de la pala a 0.25 m; a 0.5 m dio +5.955°, no citable, `docs/blade_mesh_size_rule.md`, `tools/diagnose_zhou_loads_reverse.py`, sin
+**Prueba que separa carga de estructura (2026-10-13, malla de la pala a 0.25 m; a 0.5 m dio +5.955°, no citable, `docs/records/blade_mesh_size_rule.md`, `tools/diagnose_zhou_loads_reverse.py`, sin
 modificar, log en `logs/check/zhou_loads_reverse_t7e.log`).** Las cargas publicadas de Zhou (Fig. 11,
 momento `Mp` reconstruido) aplicadas con el proyector de producción al shell y a la viga estándar
 del deck, mismo convenio (nariz abajo positivo):
@@ -1933,7 +1933,7 @@ modelado del borde de fuga en `BladeMesh`.
 Clave opt-in del bloque `bem` (junto a `deformed_twist` / `deformed_radius`; `BEMConfig`, por defecto `false`). Con `true`, el
 precurve que recibe CCBlade por franja es el prebend de referencia más el desplazamiento medio de la franja a lo largo de la normal
 de carga hacia sotavento (flap, + sotavento): `precurve = -(prebend + u·n)` (`BEMFSIParticipant._compute_deformed_prebend`,
-`_rebuild_bem_solver(..., prebend=)`). **Corrección de signo (T45, 2026-12-14)**: eso era lo que el motor entregaba a CCBlade hasta T44 (junto con `precone` y `tilt` en el signo del deck, es decir, la imagen especular de la máquina; `logs/l5_twoway/t42/README.md`). Desde T45 `BEMSolver` convierte en un único punto y entrega `precurve = +(prebend + u·n)`, `precone_CCBlade = -bem.precone`, `tilt_CCBlade = -bem.tilt` (CCBlade tiene `x` hacia sotavento; `docs/formulations/teoria_formulacion_fsi_rotor.md` 2.6). La geometría física, las medias azimutales y los números de esta sección no cambian (invariantes a 3e-16); sí cambia el signo de la carga por azimut y del barrido. El texto de arriba se conserva como estaba escrito. No se alimenta el borde (sweep: signo sin arbitrar, `odd/tasks/l5-two-way.md` L4) ni
+`_rebuild_bem_solver(..., prebend=)`). **Corrección de signo (T45, 2026-12-14)**: eso era lo que el motor entregaba a CCBlade hasta T44 (junto con `precone` y `tilt` en el signo del deck, es decir, la imagen especular de la máquina; `logs/l5_twoway/t42/README.md`). Desde T45 `BEMSolver` convierte en un único punto y entrega `precurve = +(prebend + u·n)`, `precone_CCBlade = -bem.precone`, `tilt_CCBlade = -bem.tilt` (CCBlade tiene `x` hacia sotavento; `docs/records/formulations/teoria_formulacion_fsi_rotor.md` 2.6). La geometría física, las medias azimutales y los números de esta sección no cambian (invariantes a 3e-16); sí cambia el signo de la carga por azimut y del barrido. El texto de arriba se conserva como estaba escrito. No se alimenta el borde (sweep: signo sin arbitrar, `odd/tasks/l5-two-way.md` L4) ni
 el axial. **Sin doble conteo**: `(r_def, precurve)` son las dos coordenadas del punto deformado del eje en el marco de la pala;
 el acortamiento axial de segundo orden vive solo en `r_def`, el precurve es una coordenada transversal y no se corrige por él.
 Con la clave apagada el camino es el de antes (verificado bit a bit contra HEAD, `logs/l5_twoway/t7/bitidentity_key_off.json`).

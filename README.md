@@ -1,406 +1,192 @@
 # AeroElast
 
-AeroElast is a high-performance finite element toolkit for structural and
-aeroelastic simulation of shell and plane structures, with a focus on
-wind turbine blade FSI (fluid–structure interaction).
+AeroElast computes how a long, flexible wind turbine blade bends and twists in the wind, and what that does to the loads on the
+rotor. The blade is modelled with composite **shell** finite elements, wall by wall, instead of the usual beam; the loads come from a
+**blade element momentum** (BEM) model of the rotor. The two are coupled in both directions with [preCICE](https://precice.org),
+the numerical core is written in Rust, and you use it from the command line or from Python.
 
-The project combines a **Rust computation core** with **Python ergonomics**:
+It is research software. It has been compared in detail with OpenFAST, CalculiX and published benchmarks, and this page says
+where the comparisons fail as well as where they pass.
 
-- `crates/aeroelast-core` — pure Rust FEM kernels (MITC3/MITC4 shell elements,
-  materials, assembly, quadrature), no PETSc or Python dependencies
-- `crates/aeroelast-mesh` — Rust mesh data types (Node, Element, MeshModel)
-- `crates/aeroelast-solvers` — PETSc/SLEPc-backed assemblers and modal/static/
-  dynamic/FSI solvers exposed through FFI
-- `crates/aeroelast-py` — PyO3 bindings that call the Rust kernels from Python
-- `src/aeroelast` — the Python package: YAML-driven CLI, mesh generators,
-  preCICE coupling, post-processing, and monitoring tools
+![Worst error of each group of comparisons divided by its tolerance](docs/validation-report/figures/overview.png)
 
-AeroElast is designed for research and engineering evaluation. Interfaces and
-workflows are evolving rather than frozen.
+*Each line is a group of comparisons and shows its worst error divided by the accepted tolerance. A circle left of 1: every comparison
+passes. A cross: at least one fails. The elements, the solver, the rigid-rotor aerodynamics and the analytic coupled cases pass. Coarse
+meshes of curved shells and several comparisons between the shell blade and beam models of the same blade do not. The
+[validation report](docs/validation-report/README.md) explains each one.*
 
-## Current Scope
+## What it can and cannot do
 
-- finite element support for plane and shell elements
-- isotropic, orthotropic, and laminated composite material models
-- static, dynamic, modal, and FSI structural solvers
-- rotor-oriented FSI workflows with angular-velocity feedback to CFD
-- BEM-based aerodynamic coupling for blade performance studies
-- mesh generation, mesh import/export, and node-set selection tools
-- checkpointing, restart, and post-processing helpers
-- command-line tools for running, monitoring, and reconstructing simulations
+| | Feature |
+|---|---|
+| **Validated** | Shell elements (triangle and quadrilateral), isotropic and composite, on meshes that are fine enough |
+| | Linear statics and natural frequencies of plates, shells and closed sections |
+| | Statics with large rotations, for strips and beams |
+| | BEM loads of a rigid rotor, against OpenFAST AeroDyn |
+| | Mean loads and deflections of the flexible IEA 15 MW rotor at rated wind, two-way coupled, within the [known limits](docs/theory/limits.md) |
+| **Validated in part** | Blade structure: agrees with a second shell code; against beam models, torsion and several deflections, frequencies and section stiffnesses are outside the tolerance |
+| **Compared, not validated** | Periodic loads of the flexible rotor in wind shear: the oscillation of thrust and flap deflection is 14 % and 25 % too large (preliminary) |
+| **Available, not validated** | The coupled rotor at other wind speeds and during transients |
+| | Statics with large rotations on a whole blade |
+| | Coupling with OpenFOAM or another flow solver through preCICE |
+| | Coupled solvers for structures that do not rotate; transient analysis without coupling (checked on a cantilever only) |
+| | A vortex lattice model of the aerodynamics (experimental) |
+| **Not modelled** | Geometric nonlinearity of the coupled blade |
+| | Dynamic stall, dynamic inflow, skewed-wake correction |
+| | Turbulence, gusts, tower shadow |
+| | Tower, drivetrain, controller; only one blade is modelled with shells |
 
-## Project Status
+If you need a certified load calculation, or a whole turbine with its controller, use an established aeroelastic code. AeroElast is
+for questions about the blade that a beam cannot answer, and for studying the method itself.
 
-This repository is a research and engineering prototype. It is a good fit for:
+## Quick start
 
-- evaluating FEM formulations and solver behavior
-- building custom structural or FSI workflows
-- running rotor and blade-oriented studies
-- testing integration patterns around OpenFOAM, preCICE, and PETSc
-
-It is not yet presented as a finished end-user product with a frozen API,
-turnkey installers, or broad industrial validation.
-
-## Main Capabilities
-
-### Structural analysis
-
-- `LinearStaticSolver` for linear static problems
-- `LinearDynamicSolver` for transient structural dynamics (Newmark-β)
-- `ModalSolver` for modal analysis (SLEPc)
-- geometric (stress-stiffened) nonlinearity and co-rotational formulations
-
-### FSI workflows
-
-- `LinearDynamicFSISolver` for structural coupling through preCICE
-- `LinearDynamicFSIRotorSolver` for rotating systems with inertial effects,
-  torque-driven omega updates, and CFD feedback
-- BEM-FSI coupling for aerodynamic blade analysis
-- automatic checkpoint/restart support for long-running coupled simulations
-
-### Rust computation core
-
-- MITC3 and MITC4 shell element kernels
-- composite laminate materials with failure criteria
-- zero-allocation hot paths in the dynamic Newmark stepper
-- direct LU solvers for robust transient dynamics
-- PyO3 bindings exposed as the `aeroelast` Python extension
-
-### Mesh and model utilities
-
-- built-in mesh generators such as `SquareShapeMesh`, `BoxSurfaceMesh`,
-  `MultiFlapMesh`, `BladeMesh`, and `RotorMesh`; the blade mesher is gmsh
-  (`GmshBladeMesh`; the YAML key `BladeMesh` is kept as an alias) and reads the
-  windIO v2 blade definition (`tests/IEA15MW/reference/upstream/IEA-15-240-RWT.yaml`).
-  The reference mesh is chord-scaled N20, aspect ratio 1; element-size meshes
-  use 0.15-0.25 m. windIO v1 yaml and Excel (xlsx) blade input are rejected.
-- turbine component meshers (`TowerMesh`, `NacelleMesh`) and a
-  full `TurbineMesh` assembly of blades + nacelle + tower
-- mesh import/export utilities for common engineering formats
-- geometric node-set creation from coordinate, box, distance, and direction
-  criteria
-
-### Monitoring and recovery tools
-
-- `aeroelast-monitor` for live TUI-based monitoring of FSI runs
-- `aeroelast-reconstruct-csv` to recover rotor performance histories from
-  checkpoint data
-
-## Installation
-
-The Python package targets Python 3.12+. The Rust extension (`_aeroelast`) is
-required and is built automatically during `pip install` via maturin.
-
-Recommended dev install using a dedicated conda environment with the native
-solver dependencies (PETSc/SLEPc and their Python bindings, MPI, preCICE).
-`hdf5` is pinned to 1.14 because the Rust HDF5 bindings do not support the
-HDF5 2.x series.
+**Install** with conda (Linux). The extension is compiled on your machine and needs a [Rust toolchain](https://rustup.rs):
 
 ```bash
-conda create -n aeroelast-dev -c conda-forge python=3.12 petsc slepc petsc4py slepc4py openmpi precice pyprecice hdf5=1.14
-conda activate aeroelast-dev
+git clone https://github.com/efirvida/AeroElast.git
 cd AeroElast
+conda create -n aeroelast-dev -c conda-forge \
+    python=3.12 petsc slepc petsc4py slepc4py openmpi "precice=3.4" pyprecice hdf5=1.14 \
+    pkg-config c-compiler cxx-compiler fortran-compiler
+conda activate aeroelast-dev
 export HDF5_DIR="$CONDA_PREFIX"
 export PKG_CONFIG_PATH="$CONDA_PREFIX/lib/pkgconfig:$CONDA_PREFIX/share/pkgconfig"
-
-# On SDumont instead: `module load glu gcc/14.2.0_sequana` and see Makefile.sdumont.
 pip install -e .
 ```
 
-`pip install -e .` builds the Rust extension (`_aeroelast`) with maturin and
-registers the available CLI commands. The two `export` lines point the Rust
-build scripts at the conda-provided HDF5, PETSc/SLEPc and preCICE. Without the
-compiled extension the package cannot import, so the conda env (or an
-equivalent environment providing PETSc/SLEPc/preCICE) is mandatory.
+The [installation guide](docs/getting-started/installation.md) covers other systems, the BEM library and the usual problems.
 
-On SDumont, load GCC before any `aeroelast`/`fem-shell-*` execution and keep
-its `libstdc++` first in `LD_LIBRARY_PATH` to satisfy `GLIBCXX_3.4.32+`
-runtime requirements.
-
-If you need Triangle-based meshing helpers, install the optional extra:
+**Run** the natural frequencies of the 117 m blade of the IEA 15 MW turbine. This needs no knowledge of preCICE and takes about a minute:
 
 ```bash
-pip install -e .[mesh]
+cd examples/blade_static_modal
+aeroelast modal.yaml --validate     # reads the file and reports mistakes
+aeroelast modal.yaml
 ```
-
-For BEM-coupled aerodynamic analysis (CCBlade + NeuralFoil):
-
-```bash
-pip install -e .[bem]
-```
-
-> Note: CCBlade ships a Fortran extension that pip cannot build reliably on its
-> own. See the `bem` extra comments in `pyproject.toml` for the manual
-> two-step build, or use `make -f Makefile.sdumont ccblade` on SDumont.
-
-The SHARPy and VLM aerodynamic backends are legacy, outside the validation
-path (BEM is the validated aerodynamic model), and their removal is planned
-(`odd/tasks/aero-vlm-sharpy-removal.md`); the code and the `sharpy` extra still
-exist. Install the extra only if you need it:
-
-```bash
-pip install -e .[sharpy]
-```
-
-### Optional external dependencies
-
-Some workflows require software that is not bundled with this repository:
-
-- preCICE for FSI coupling
-- OpenFOAM for CFD-side coupled simulations
-- PETSc/SLEPc (C libraries) for the native solver crates, plus `petsc4py`
-  and `slepc4py` for the Python solver layer and test suite
-- an MPI runtime for distributed runs where applicable
-
-If preCICE is not available in the environment, the Rust extension cannot be
-linked (the `fsi` feature is on by default) and the build will fail.
-
-## Quick Start
-
-Generate a simulation template:
-
-```bash
-aeroelast-fsi --template > simulation.yaml
-```
-
-Validate the configuration:
-
-```bash
-aeroelast-fsi simulation.yaml --validate
-```
-
-Preview the resolved configuration without running the solver:
-
-```bash
-aeroelast-fsi simulation.yaml --preview
-```
-
-Run the simulation:
-
-```bash
-aeroelast-fsi simulation.yaml
-```
-
-Monitor a running case:
-
-```bash
-aeroelast-monitor /path/to/workdir
-```
-
-Reconstruct rotor performance CSV data from checkpoints:
-
-```bash
-aeroelast-reconstruct-csv results/
-```
-
-Generate meshes with the `mesh` subcommand (see
-[docs/mesh-cli.md](docs/mesh-cli.md)):
-
-```bash
-# Blade shell mesh (gmsh reference mesh N20, AR 1), windIO v2 input
-aeroelast mesh blade tests/IEA15MW/reference/upstream/IEA-15-240-RWT.yaml --out blade.stl
-# --no-webs gives the CFD outer surface (the webbed mesh with the web elements and orphan nodes dropped)
-
-# Tapered tower from the WindIO definition (`nacelle` is a separate subcommand)
-aeroelast mesh tower tests/IEA15MW/reference/upstream/IEA-15-240-RWT.yaml --out tower.obj
-
-# Whole turbine, one file per component
-aeroelast mesh turbine tests/IEA15MW/reference/upstream/IEA-15-240-RWT.yaml --out-dir meshes/ --format stl
-```
-
-## CLI Commands
-
-The package provides these command-line entry points:
-
-- `aeroelast` - main CLI entry point (`aeroelast mesh ...` generates meshes)
-- `aeroelast-fsi` - run or inspect YAML-defined simulations
-- `aeroelast-bem-fsi` - run BEM-coupled FSI simulations
-- `aeroelast-monitor` - monitor rotor/FSI runs from CSV output
-- `aeroelast-reconstruct-csv` - rebuild missing rotor performance histories
-- `fem-shell-fsi`, `fem-shell-aero-fsi`, `fem-shell-aero-report-info`,
-  `fem-shell-bem-fsi`, `fem-shell-monitor`, `fem-shell-reconstruct-csv` -
-  deprecated aliases, kept for backwards compatibility
-
-Detailed CLI documentation is available in
-[docs/cli-reference.md](docs/cli-reference.md) for the simulation runner and
-[docs/mesh-cli.md](docs/mesh-cli.md) for mesh generation.
-
-Generic Aero-FSI report consumers should also read
-[docs/aero-fsi-report-schema.md](docs/aero-fsi-report-schema.md), which explains
-the generated CSV files and the accompanying schema manifest.
-
-A historical IEA-15 MW VLM-versus-BEM record (not part of the current
-validation order) is kept in
-[docs/vlm-bem-iea15mw-validation.md](docs/vlm-bem-iea15mw-validation.md).
-
-## Repository Layout
 
 ```text
-AeroElast/
-├── crates/                # Rust workspace
-│   ├── aeroelast-core/    # Pure FEM kernels (elements, materials, assembly)
-│   ├── aeroelast-mesh/    # Mesh data types
-│   ├── aeroelast-solvers/ # PETSc/SLEPc-backed solvers
-│   └── aeroelast-py/      # PyO3 bindings
-├── docs/                  # User-facing documentation
-├── scripts/               # aeroenv.sh bootstrap, check.sh test gate
-├── tools/                 # Validation-store and diagnostic tools
-├── src/aeroelast/         # Python package source
-│   ├── cli/               # CLI entry points
-│   ├── core/              # Mesh, BCs, materials, config
-│   ├── constitutive/      # Failure criteria and constitutive helpers
-│   ├── elements/          # Element implementations
-│   ├── models/            # Blade model (windIO v2 reader, vendored pyNuMAD objects)
-│   ├── postprocess/       # Output and analysis utilities
-│   └── solvers/           # Static, dynamic, modal, FSI, BEM and aero solvers
-└── tests/                 # Unit, regression and validation tests (tests/validation/)
+  Mode   Freq [Hz]
+     1      0.5162     first flapwise
+     2      0.6842     first edgewise
+     3      1.4756     second flapwise
+     4      2.0740     second edgewise
 ```
 
-## Tests and Validation
+(shortened; the program prints six modes and more columns.) The mode shapes are in `modal_results/`, for
+[ParaView](https://www.paraview.org). [First run](docs/user-guide/01-first-run.md) explains the input file line by line and applies a
+load next.
 
-- Automated tests live under `tests/`; the benchmark and reference cases are
-  under `tests/validation/` (e.g. `tests/validation/benchmarks/`)
-- Every command that imports the package needs the environment bootstrap
-  (the extension is built against GCC 14):
+## The coupled rotor
+
+The second example turns the same blade at 7.56 rpm in a wind of 10.59 m/s and exchanges loads and displacements with the BEM until both
+sides agree, 20 time steps in about three minutes. It also needs CCBlade, which is
+[built by hand](docs/getting-started/installation.md#ccblade-built-by-hand).
 
 ```bash
-scripts/aeroenv.sh python -c "import aeroelast"
-scripts/check.sh quick   # ~13 s smoke gate, says nothing about physics
-scripts/check.sh full    # the full suite (long; submit it as a SLURM job)
+cd examples/rotor_bem_coupled       # from the root of the repository
+aeroelast-fsi solid.yaml --validate # checks the structure file, also against the preCICE file
+./run.sh                            # starts the structure and the aerodynamics
 ```
 
-Some benchmark cases are intentionally heavier and are not suitable for a
-quick local smoke test. A few tests are documented as known-red (listed in
-`scripts/known-red-quick.txt` and `scripts/known-red-full.txt`); several of
-them are element-accuracy questions rather than solver bugs. The validation
-rules are in [docs/validation-policy.md](docs/validation-policy.md).
+Both examples use a coarse mesh, meant for learning. [Their page](examples/rotor_bem_coupled/README.md) gives the numbers to expect
+and the two settings that lead to the validated run, which takes hours on a cluster node.
+
+| Command | |
+|---|---|
+| `aeroelast` | structural analyses; `aeroelast mesh` writes blade and turbine meshes |
+| `aeroelast-fsi`, `aeroelast-bem-fsi` | the two sides of a coupled run |
+| `aeroelast-monitor` | watch a coupled run in the terminal |
+| `aeroelast-reconstruct-csv` | repair a rotor report from its checkpoints |
+
+The package used to be called `fem-shell`. The commands `fem-shell-fsi`, `fem-shell-bem-fsi`, `fem-shell-monitor` and
+`fem-shell-reconstruct-csv` still work as deprecated aliases; in new scripts use the names above. All options are in the
+[command-line reference](docs/reference/command-line.md).
+
+## Validation at a glance
+
+The evidence is built in levels, each resting on the one before. A comparison passes when its error is within 5 %, unless a tighter
+tolerance is stated.
+
+| Level | Compared with | Comparisons | Worst error | Outside the tolerance |
+|---|---|---:|---:|---|
+| Shell elements | published benchmarks, closed forms | 159 | 4.3 % | none |
+| Curved shells on coarse meshes | published element | 4 | 26 % | all 4; the error vanishes with refinement |
+| Linear solver, laminates | closed forms, CalculiX | 140 | 3.7 % | none |
+| Three real blades | CalculiX, same mesh | 36 | 1.2 % | 1, against a tolerance of 1 % |
+| IEA 15 MW blade: sections, deflections, frequencies | BeamDyn | 22 | 12 % | 7, and one mode not identified |
+| Torsion under a tip moment, three blades | BeamDyn | 3 | 77 % | all 3; 18 % on the 15 MW blade |
+| IEA 22 MW and 3.4 MW blades: mass, modes, deflections | BeamDyn | 18 | 31 % | 7 |
+| Deflections of the three blades | BeamDyn, recomputed sections | 24 | 32 % | 10 |
+| Rigid rotor, thrust and torque | OpenFAST AeroDyn | 22 | 1.2 % | none, tolerance 1.5 % |
+| Rotating beam; torsional divergence | closed forms | 8 | 4.4 % | none, tolerance 2 to 10 % |
+
+No comparison uses measurements on a real blade or rotor. Data, figures and the scripts that make them are in the
+[validation report](docs/validation-report/README.md).
+
+**The coupled rotor.** IEA 15 MW at rated wind, steady and uniform, against OpenFAST 5.0 with BeamDyn and AeroDyn; mean over the
+last revolution, two meshes:
+
+| Quantity | Difference |
+|---|---:|
+| Power, torque | below 0.1 % |
+| Thrust | +2.7 % |
+| Flapwise tip deflection | +4.3 % |
+| Edgewise tip deflection | below 0.2 % |
+| Section twist at 60 % and 80 % of the radius | 0.6 deg |
+
+> **Read these numbers with care.** The changes of thrust, torque and flap deflection caused by the flexibility of the blade agree partly
+> because two limits of the linear shell act in opposite directions: it misses a nose-down twist that appears at large
+> deflection, and it exaggerates the bending of the thin trailing panel near the tip. The twist distribution is therefore *not*
+> validated, and the errors need not cancel for another blade or wind speed. [Known limits](docs/theory/limits.md) gives the
+> size of each effect and a checklist to go through before you trust a result.
+
+**The same rotor in wind shear: outside the criterion.** With a power-law wind profile (exponent 0.2) the loads of a blade oscillate once per
+revolution. The part of this oscillation caused by the shear, against OpenFAST with unsteady airfoils:
+
+| Quantity, one blade | Amplitude | Phase | Within 5 % |
+|---|---:|---:|---|
+| Thrust | +14 % | -2.3 deg | **no** |
+| Flap deflection near the tip | +25 % | -5.8 deg | **no** |
+| Torque | -2.6 % | +0.7 deg | yes, but partly because two differences cancel |
+
+These values are *preliminary*: they come from the coarser of the two meshes, and the run on the finer one is not finished. The section of
+the linear shell twists much more with a change of load than the nonlinear beam does. That explains a part of the gap, not all of
+it ([details](docs/theory/limits.md#5-periodic-loads-on-the-flexible-blade)). Do not use the coupled model for fatigue loads.
 
 ## Documentation
 
-- [docs/cli-reference.md](docs/cli-reference.md) — CLI reference for the
-  simulation runner
-- [docs/mesh-cli.md](docs/mesh-cli.md) — mesh generation CLI
-  (`aeroelast mesh blade|rotor|nacelle|tower|turbine`)
-- [docs/formulations/](docs/formulations/) — theory documents: the shell element,
-  the material models, the solvers, the two paper extracts, and the FSI rotor
-  formulation (Spanish)
-- [docs/validation-policy.md](docs/validation-policy.md) — validation policy
-- [docs/windio2-input.md](docs/windio2-input.md) — windIO v2 blade input
-- [docs/blade_mesh_size_rule.md](docs/blade_mesh_size_rule.md) — blade mesh
-  size rule and its evidence
+| I want to | Start here |
+|---|---|
+| install it | [Installation](docs/getting-started/installation.md) |
+| run a case | [User guide](docs/user-guide/README.md), [examples](examples/README.md) |
+| look up a key, a command, a unit | [Configuration](docs/reference/configuration.md), [commands](docs/reference/command-line.md), [Python API](docs/reference/python-api.md), [units and signs](docs/reference/units-and-frames.md) |
+| understand the model | [Theory](docs/theory/README.md) |
+| know whether to trust it | [Known limits](docs/theory/limits.md), [validation report](docs/validation-report/README.md) |
+| change the code | [Developer guide](docs/developer/README.md), [contributing](CONTRIBUTING.md) |
+| see what changed | [Changelog](CHANGELOG.md) |
 
-Generic Aero-FSI runs now emit an `aero_report_schema.json` manifest alongside
-their CSV outputs. It records the report files, schema versions, and stable
-field ordering so downstream tools do not have to infer column meaning from the
-first emitted row.
+The complete index is in [docs/README.md](docs/README.md).
 
-See [docs/aero-fsi-report-schema.md](docs/aero-fsi-report-schema.md) for the
-quick path and field-level guidance.
+## How to cite
 
-The `StressRecovery` class (`src/aeroelast/postprocess/stress_recovery.py`)
-computes element-centroidal and node-averaged stress and strain fields from the
-displacement solution.
+Use the entry in [`CITATION.cff`](CITATION.cff); on GitHub, *Cite this repository* converts it to BibTeX. There is no DOI yet,
+so name the commit you used: results depend on it. Please cite the methods as well. The sources of the elements, the
+coupling and the BEM are listed at the end of each [theory chapter](docs/theory/README.md) and in the
+[bibliography](docs/validation/references.yaml).
 
+## License
 
-## Third-Party Code and References
+AeroElast is distributed under its own research license; see [LICENSE](LICENSE). **It is not an open-source license.** You may use,
+copy, modify and distribute the software for non-commercial research, academic, educational or evaluation purposes, if you keep the
+license text and identify your substantial modifications. Commercial use, including internal commercial research and
+development, needs prior written permission from the copyright holder. This paragraph is a summary; the license text decides.
 
-AeroElast builds on external codes and scientific literature. As a research
-project, we give credit where credit is due and respect every license
-involved.
+The blade reader contains modified code from [pyNuMAD](https://github.com/sandialabs/pyNuMAD) (Sandia National Laboratories, BSD
+3-Clause; [license](src/aeroelast/models/blade/numad/LICENSE), [notice](src/aeroelast/models/blade/numad/NOTICE)). PETSc,
+SLEPc, preCICE, Gmsh, CCBlade and the other dependencies keep their own licenses.
 
-### Embedded / vendored code
+## Contact
 
-- **pyNuMAD** (Sandia National Laboratories) — a modified copy of its blade
-  definition objects, I/O and gmsh skin-meshing helpers is vendored
-  (attribution kept; its own mesher was retired in favour of `GmshBladeMesh`) under `src/aeroelast/models/blade/numad/`, under the
-  **BSD 3-Clause License**. See the [LICENSE](src/aeroelast/models/blade/numad/LICENSE)
-  and [NOTICE](src/aeroelast/models/blade/numad/NOTICE) files shipped with it.
-  Upstream: <https://github.com/sandialabs/pyNuMAD>
-
-### Coupling and solver ecosystem
-
-| Code | Purpose | License | Upstream |
-|------|---------|---------|----------|
-| preCICE | Partitioned FSI coupling | LGPL-3.0 | <https://precice.org> |
-| OpenFOAM | CFD-side coupled simulations | GPL-3.0 | <https://openfoam.org> |
-| PETSc | Sparse linear algebra, KSP solvers | BSD-2-Clause | <https://petsc.org> |
-| SLEPc | Eigenvalue problems (modal analysis) | BSD-2-Clause | <https://slepc.upv.es> |
-| CCBlade | Blade element momentum (BEM) aerodynamics | Apache-2.0 | <https://github.com/WISDEM/CCBlade> |
-| NeuralFoil | Neural-network airfoil aerodynamics | Apache-2.0 | <https://github.com/peterdsharples/NeuralFoil> |
-
-### Core Python / Rust dependencies
-
-The Python package depends on NumPy, SciPy, Matplotlib, meshio, Gmsh,
-Polars, PyVista, Shapely, Trimesh, NetworkX, Rich, Textual, MPI4Py, HDF5,
-and related libraries; the Rust crates depend on nalgebra, rayon, PyO3, and
-numpy. Each library is distributed under its own license, which is reproduced
-in the corresponding package metadata.
-
-### Scientific references
-
-The canonical bibliography for this repository is
-[docs/validation/references.yaml](docs/validation/references.yaml). It lists the shell element
-formulations, the constitutive and failure models, the time-integration and
-finite element references, the partitioned FSI coupling and BEM aerodynamics
-references, and the third-party software this project builds on, with full
-author lists and a DOI wherever one could be verified.
-
-The formulation implemented in this repository is documented in
-[docs/formulations/teoria_formulacion_fsi_rotor.md](docs/formulations/teoria_formulacion_fsi_rotor.md). Publications are
-cited by bibliographic reference (authors, venue, DOI) and by their key in
-`docs/validation/references.yaml`, never by a file path: the repository does not
-distribute articles. Copies used during development are local only, in the
-gitignored `.sources/papers/`; `references.yaml` records which entries have a held
-copy (`held_files`) and marks every field that still needs verification.
-
-## Validation Summary
-
-Validation follows a strict ladder set by the thesis plan
-(`odd/tasks/thesis-validation-plan.md`); the evidence lives in the validation
-store `docs/validation/` (levels in
-[docs/validation/levels.yaml](docs/validation/levels.yaml)), driven by
-`tools/validation_matrix.py` and governed by
-[docs/validation-policy.md](docs/validation-policy.md). The acceptance ceiling
-is 5 % relative error against an independent reference. No numbers are
-repeated here; read them in the store and in
-[docs/validation_closures.md](docs/validation_closures.md).
-
-| level | scope | status |
-|---|---|---|
-| L1 | MITC shell elements against published results | closed |
-| L2 | linear structural solver against published results and CalculiX | closed |
-| L3 | blade structure against OpenFAST/BeamDyn decks | closed 2026-11-14 with declared deck differences D1-D4; re-closure on the windIO v2 pipeline planned (`odd/tasks/l3-v2-closure.md`) |
-| L4 | built-in BEM (rigid blade) against OpenFAST AeroDyn | closed |
-| L5 | coupled FSI, one-way and two-way, against OpenFAST and Zhou | open |
-| L6 | preCICE + OpenFOAM, tower, wake | out of scope (CFD project) |
-
-> Note: the benchmark tests under `tests/validation/benchmarks/` use tight
-> tolerances; the documented failures there are element-accuracy limits, not
-> solver regressions (see `scripts/known-red-full.txt` and
-> `docs/origin_main_integration_2026-09-30.md`).
-
-## Limitations
-
-At this stage, users should expect some rough edges:
-
-- documentation is still being expanded
-- workflows are stronger for research and custom engineering use than for
-  packaged end-user operation
-- some advanced FSI setups depend heavily on external solver configuration,
-  mesh quality, and restart discipline
-- APIs and configuration details may evolve as the project matures
-
-## License and Usage
-
-This repository includes a restrictive research license in [LICENSE](LICENSE).
-
-In short:
-
-- use is allowed for non-commercial research, academic, educational, and
-  evaluation purposes
-- commercial use is not allowed without prior written permission
-- contributions are welcome and governed by [CONTRIBUTING.md](CONTRIBUTING.md)
-
-This is not an OSI-approved open-source license. If you later want broader
-adoption, external packaging, or community growth, you should expect to revisit
-this choice.
+Questions, problems and requests: [open an issue](https://github.com/efirvida/AeroElast/issues). For a wrong result, attach the
+input files and say what you compare with.

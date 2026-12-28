@@ -40,7 +40,7 @@ Audit work: produces measured verdict proposals; the maintainer closes or reopen
 - Environment: the store and the test labels name **OpenFAST 4.2.1**. On this cluster the only binaries are
   `conda-envs/openfast/bin/openfast` and `tools/openfast-env/bin/openfast`, both **v5.0.0** (GCC 14.3). `find_openfast_bin`
   finds neither (it looks at `<venv>/../openfast` and `~/miniconda3/envs`), so without `OPENFAST_BIN` all 12 rows skip.
-  `docs/validation-environment.md:30-36` records that v5 refuses the 4.x driver input this test writes.
+  `docs/records/validation-environment.md:30-36` records that v5 refuses the 4.x driver input this test writes.
 
 ## T2 inventory (source `tests/validation/bem/test_bem_openfast_parity.py` at 2b95e5f)
 

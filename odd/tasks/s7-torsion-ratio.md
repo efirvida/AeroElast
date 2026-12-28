@@ -103,10 +103,10 @@ Four independent sources agree, and only the stale table disagrees:
 | source | value | direction |
 | --- | --- | --- |
 | live S-7 at HEAD (`es=0.250`) | `0.939603` -> `1/ratio = 1.064` | **stiffer +6.4 %** |
-| S-1 sectional, per `docs/validation_closures.md` G2 | shell `GJ` **+23.9 %** | stiffer |
-| `docs/model_parity_audit.md:125,295` | ratio `0.84`, "+17-19 % stiffer" | stiffer |
-| pre-merge closure line `docs/validation_closures.md:84` | `shell/viga GJ = 1.080` -> `1/1.080 = 0.926` | stiffer |
-| the committed table + `docs/origin_main_integration_2026-09-30.md:156` | `1.273 .. 1.406` | softer |
+| S-1 sectional, per `docs/records/validation_closures.md` G2 | shell `GJ` **+23.9 %** | stiffer |
+| `docs/records/model_parity_audit.md:125,295` | ratio `0.84`, "+17-19 % stiffer" | stiffer |
+| pre-merge closure line `docs/records/validation_closures.md:84` | `shell/viga GJ = 1.080` -> `1/1.080 = 0.926` | stiffer |
+| the committed table + `docs/records/origin_main_integration_2026-09-30.md:156` | `1.273 .. 1.406` | softer |
 
 The S-1 sectional `GJ` and the S-7 global twist measure the same physical quantity two
 ways, and they agree on the sign. The pre-merge `1.080` (`GJ` ratio) sits 1.5 % from the
@@ -356,11 +356,11 @@ Proposed for the maintainer, nothing applied:
   at the module's current path. Bound untouched. `2 passed`; `ruff check` and
   `ruff format --check` clean.
 - [x] T3 Correct the documents that read the stale side. **Done 2026-10-07**, commit
-  `9a09772`: the anchor row of `docs/origin_main_integration_2026-09-30.md` and its
+  `9a09772`: the anchor row of `docs/records/origin_main_integration_2026-09-30.md` and its
   next-steps list are marked superseded (the row had also compared a `GJ` ratio against a
-  twist ratio, which are reciprocals); `docs/model_parity_audit.md` no longer attributes
+  twist ratio, which are reciprocals); `docs/records/model_parity_audit.md` no longer attributes
   S-1's sectional `+17-19 %` to S-7 nor quotes the derived `0.84` as the measurement;
-  `docs/validation_closures.md` carries the measured record, the converged fixture and the
+  `docs/records/validation_closures.md` carries the measured record, the converged fixture and the
   re-run trigger, and its G2 S-7 row moves to the re-measured `GJ = 1.071`. The sites that
   already named the stiffer side were re-checked and left as they were.
 - [x] T4 Give S-7 its store home. **Done 2026-10-07**, commit `73a0736`: group 34 in
@@ -434,7 +434,7 @@ Proposed for the maintainer, nothing applied:
 - The row files under `docs/validation/rows/` are written by the store with one long line
   per scalar, so the prose linter flags all 31 of them; the fields are machine-owned and a
   re-write re-collapses any attempt to reflow them.
-- `docs/validation_closures.md:84` (`GJ = 1.080`) is now marked as the invalidated
+- `docs/records/validation_closures.md:84` (`GJ = 1.080`) is now marked as the invalidated
   pre-merge reading and the G2 row carries the re-measured `1.071`; nothing further owed.
 - The S-1-versus-S-7 tension (`+23.9 %` sectional against `+6.4 %` global) is already in
   the closure table and is not opened here.

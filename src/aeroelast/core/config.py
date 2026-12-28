@@ -552,7 +552,7 @@ class BEMConfig:
     hub_height: float = 150.0
     shear_exp: float = 0.2
     # ``precone`` / ``tilt`` [deg] follow the deck convention (OpenFAST PreCone / ShftTilt: negative = upwind); the BEM engine converts
-    # them to CCBlade's own frame (x downwind) at its one hand-off (docs/formulations/teoria_formulacion_fsi_rotor.md 2.6).
+    # them to CCBlade's own frame (x downwind) at its one hand-off (docs/records/formulations/teoria_formulacion_fsi_rotor.md 2.6).
     precone: float = 0.0
     # Build the structure (and the BEM-FSI coupling mesh) with the blade coned by ``precone`` about the hub.  On by default: a
     # coned BEM on a straight structure is an inconsistent model.  No effect at precone 0; needs ``hub_radius`` > 0 otherwise.

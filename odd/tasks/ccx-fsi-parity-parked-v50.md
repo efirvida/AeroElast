@@ -120,7 +120,7 @@ or "both diverge" (aero/config problem); all artifacts reproducible from the rep
 **Risks**
 - Degenerate blade element (CCX `nonpositive jacobian`, element 2790 class) —
   mesh at 0.25 m passed CCX modal before; if the deck hits it, regenerate with
-  the workaround from `docs/origin_main_integration_2026-09-30.md`.
+  the workaround from `docs/records/origin_main_integration_2026-09-30.md`.
 - CCX implicit dynamics is HHT (α-method), not Newmark-β — small transient
   differences acceptable; verdict rests on settle-vs-diverge, not pointwise match.
 - MITC4Composite vs S4R laminate equivalence already validated by existing

@@ -174,7 +174,7 @@ La regla de esta version es simple:
 | `Ct` | 0.7718 | 0.78657 | +0.01477 abs | <= 0.05 abs |
 | Muestra de curva (6 puntos) | workbook [R1] | reproducida | max `|dCp| = 0.0121`, max `|dCt| = 0.0150` | <= 0.05 abs |
 
-![V-01 BEM curve](figures/v01_bem_curve.png)
+![V-01 BEM curve](../figures/v01_bem_curve.png)
 
 **Lectura.** V-01 queda cerrado. La desviacion es pequena, sistematica y plenamente compatible con una implementacion BEM coherente con la referencia del IEA 15 MW.
 
@@ -195,7 +195,7 @@ La regla de esta version es simple:
 | 2do edgewise | 2.167 | preservado como referencia, no cerrado por test versionado |
 | 1er torsional | 4.459 | preservado como referencia, no cerrado por test versionado |
 
-![V-02 modal frequencies](figures/v02_modal_frequencies.png)
+![V-02 modal frequencies](../figures/v02_modal_frequencies.png)
 
 **Lectura.** Lo formalmente cerrado hoy son tres modos. El resto de la informacion modal no se pierde: queda retenida como contexto de literatura y como objetivo de expansion futura del test suite.
 
@@ -215,7 +215,7 @@ La regla de esta version es simple:
 | Tip edgewise | -1.7925 m |
 | Tip flapwise | -0.1331 m |
 
-![V-03 gravity balance](figures/v03_gravity_balance.png)
+![V-03 gravity balance](../figures/v03_gravity_balance.png)
 
 **Lectura.** El cierre fuerte de V-03 es la consistencia del ensamblaje. La deflexion absoluta se conserva como indicador auxiliar, pero la referencia cerrada hoy es equilibrio + masa.
 
@@ -247,7 +247,7 @@ La regla de esta version es simple:
 | Scordelis-Lo roof, regular | 0.9973 | 0.9988 | +0.15 % | validado |
 | Hyperbolic paraboloid, regular, `t/L = 1e-3` | 0.9762 | 0.9761 | -0.01 % | validado |
 
-![Shell validation summary](figures/shell_validation_summary.png)
+![Shell validation summary](../figures/shell_validation_summary.png)
 
 **Lectura.** Esta seleccion retiene los casos que hoy caen dentro de la banda de aceptacion. El benchmark `hook` sigue explicitamente afuera porque reproduce `0.9927` vs `1.1200`, es decir `-11.37 %`.
 

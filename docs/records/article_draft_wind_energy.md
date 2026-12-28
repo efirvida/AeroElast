@@ -625,7 +625,7 @@ El primer bloque verifica que el participante BEM reproduce el desempeño integr
 
 En una muestra de seis puntos de operación de la curva de potencia, la discrepancia máxima queda acotada por $|\Delta C_P| = 0.0121$ y $|\Delta C_T| = 0.0150$, muy por debajo de la banda de aceptación usada en el test suite. Esto cierra el bloque aerodinámico con una referencia trazable y regenerable desde el repositorio.
 
-![Curva de potencia BEM — comparación con paquete IEA-15-240-RWT](figures/v01_bem_curve.png)
+![Curva de potencia BEM — comparación con paquete IEA-15-240-RWT](../figures/v01_bem_curve.png)
 *Figura: Coeficiente de potencia $C_P$ (izquierda) y coeficiente de empuje $C_T$ (derecha) en función de la velocidad de viento. Línea sólida azul: referencia tabular del paquete IEA-15-240-RWT [R1]. Marcadores rojos: AeroElast (BEM CCBlade). Los seis puntos cubren desde 5 m/s hasta 15.5 m/s, abarcando régimen sub-rated, condición nominal y régimen super-rated controlado por pitch.*
 
 ### 5.3 Validación estructural de la pala estacionaria
@@ -666,7 +666,7 @@ El segundo bloque estructural verifica la pala completa en condición estacionar
 
 Como contexto adicional de literatura, el 2do edgewise (1.98 Hz AeroElast vs. 2.17 Hz en el paquete IEA-15-240-RWT) y el 1er torsional ($\approx 4.54$ Hz vs. 4.46 Hz) se preservan como modos de contexto. La discrepancia del 2do edgewise queda dentro de la dispersión inter-método observada en la Tabla 3 multi-fuente (rango 1.671 – 2.267 Hz, $\pm 15$ % alrededor de la mediana 1.95 Hz) y podría reflejar un mode-swap flap-edge no resuelto sin un análisis adicional de energía modal por dirección.
 
-![Comparación modal multi-método — IEA 15 MW](figures/fig_v02_modal_comparison.png)
+![Comparación modal multi-método — IEA 15 MW](../figures/fig_v02_modal_comparison.png)
 *Figura: Frecuencias naturales de la pala IEA 15 MW comparadas a través de ocho métodos independientes (datos de Zhou et al. 2025 Tabla 3, complementados con Bernardi et al. 2025 y AeroElast Shell). AeroElast (rojo) queda dentro del rango central de los modos fundamentales en todos los casos. La dispersión inter-método para el 1er flapwise es $\pm 10$ %, para el 1er edgewise $\pm 14$ % y para el 1er torsional $\pm 10$ %, lo que delimita el piso de incertidumbre intrínseca del campo.*
 
 #### 5.3.3 Respuesta estática bajo gravedad y consistencia de masa
@@ -713,7 +713,7 @@ La tabla siguiente resume primero las medias temporales de la corrida `frontiers
 
 Todas las diferencias medias quedan por debajo de 0.5 % en yaw $0^\circ$. Al extender el cálculo pareado a yaw $0^\circ$–$40^\circ$, la conclusión se conserva: el sesgo medio absoluto entre marcos es 0.426 % para flapwise, 0.308 % para thrust, 0.123 % para torque y 0.123 % para potencia. La caída con yaw también coincide: la potencia media ajusta $P/P_0 \sim \cos^n(\gamma)$ con $n=3.034$ para el corrotacional y $n=3.021$ para el inercial. Por tanto, ambos marcos son equivalentes para promedios temporales de `bem_report.csv` en toda la campaña completada. La dinámica fina de resultantes de rotor difiere de manera más visible entre los dos marcos y se discute en la Sección 5.4.5.
 
-![Matriz pareada inercial vs. corrotacional](figures/fig_5_12_1_solver_pairwise_matrix.png)
+![Matriz pareada inercial vs. corrotacional](../figures/fig_5_12_1_solver_pairwise_matrix.png)
 *Figura: comparación pareada entre marcos usando las mismas 5 001 muestras por yaw en la ventana `20 <= t <= 70` s. Las medias de `bem_report.csv` son subporcentuales, las señales integradas conservan correlación temporal alta, y la discrepancia dominante aparece en la amplitud 1P de las resultantes de `rotor_performance.csv`.*
 
 #### 5.4.3 Barrido de yaw — comparación con literatura LL-FVW
@@ -751,13 +751,13 @@ El análisis FFT (ventana Hann, $\Delta f = 0.020$ Hz) sobre las campañas `fron
 
 El solver inercial, en cambio, conserva una **anomalía sistemática en resultantes dinámicas de rotor**: la amplitud 1P de potencia en `rotor_performance.csv` alcanza 13.990 MW frente a 0.2395 MW del corrotacional, un factor $\sim 58\times$. En los momentos de hub, Tilt Moment $T_x$ alcanza 48.55 MNm frente a 1.85 MNm ($\sim 26\times$), y Yaw Moment $T_z$ alcanza 47.93 MNm frente a 0.307 MNm ($\sim 156\times$). Esta anomalía no debe mezclarse con el `bem_report.csv`, donde la potencia p-p integrada queda mucho más cercana (0.932 MW vs. 0.739 MW, $\sim +26$ %) y la correlación temporal pareada de torque/potencia permanece entre 0.981 y 0.988 en todo el barrido. Los promedios temporales del inercial siguen siendo correctos; la anomalía afecta las resultantes dinámicas de rotor. Esta es la principal razón por la que la formulación corrotacional se mantiene como variante de producción para cargas dinámicas en el caso de sistema de este artículo.
 
-![Series temporales de deflexión de punta — yaw=0°](figures/fig_5_1_timeseries_deflection.png)
+![Series temporales de deflexión de punta — yaw=0°](../figures/fig_5_1_timeseries_deflection.png)
 *Figura: Series temporales de deflexión de punta en condición rated, yaw=$0^\circ$. Panel superior: flapwise. Panel inferior: edgewise. Corrotacional (rojo continuo) vs. inercial (azul discontinuo). Líneas de referencia: media propia de cada solver y valores externos de Zhou et al. 2025 LL-FVW+GEBT.*
 
-![Barrido de yaw — corrotacional vs. inercial vs. literatura](figures/fig_5_2_yaw_sweep.png)
+![Barrido de yaw — corrotacional vs. inercial vs. literatura](../figures/fig_5_2_yaw_sweep.png)
 *Figura: Barrido completo de yaw. Izquierda: coeficiente de potencia $C_P$ vs. ley geométrica $\cos^3(\gamma)$. Centro: potencia aerodinámica AeroElast (BEM) vs. Ma et al. 2025 (LL-FVW) y curva $P_0 \cdot \cos^{1.5}$. Derecha: deflexión flapwise media. El offset BEM–LL-FVW es la misma firma sistemática a lo largo de todo el barrido y no depende de la formulación estructural.*
 
-![Espectros FFT de cargas características](figures/fig_5_5_1_fft_cargas.png)
+![Espectros FFT de cargas características](../figures/fig_5_5_1_fft_cargas.png)
 *Figura: FFT de cinco señales en condición rated, yaw=$0^\circ$ (ventana Hann, escala log-y). De arriba a abajo: empuje aerodinámico (Aero Thrust), potencia aerodinámica (Aero Power), momento de inclinación de hub (Tilt Moment $T_x$), momento de guiñada de hub (Yaw Moment $T_z$) y desplazamiento de punta (Tip Displacement). Corrotacional (rojo continuo) vs. inercial (azul discontinuo). Las amplitudes 1P de $T_x$ y $T_z$ del inercial son un orden de magnitud superiores a las del corrotacional — anomalía sistemática del marco inercial discutida en el texto.*
 
 ### 5.5 Efecto de $K_G$ y $K_{SP}$ — caso parqueado y barrido de yaw

@@ -37,16 +37,16 @@ The gmsh skin mesher sized by the local chord, `chord_divisions` N = 20 with `sp
 
 ## Evidence (all already in the repository; nothing here is new measurement except 5)
 
-1. **Static flap tip, coupled convergence study** (`docs/origin_main_integration_2026-09-30.md`,
+1. **Static flap tip, coupled convergence study** (`docs/records/origin_main_integration_2026-09-30.md`,
    section "Convergence", `tests/IEA15MW/convergence_b1_b2`): h 0.5 -> 0.25 m moves the flap tip
    7.7344 -> 7.3805 m (**4.58 %**); h 0.25 -> 0.125 m moves it 7.3805 -> 7.3187 m (**0.84 %**),
    observed order ~2.4, Richardson limit ~7.307 m. The document's own verdict: "0.125 m is the
    usable reference mesh and 0.5 m is the outlier".
-2. **Blade torsion** (`docs/validation_closures.md`, 2026-09-19 MITC3 batch): `GJ_beam/GJ_shell`
+2. **Blade torsion** (`docs/records/validation_closures.md`, 2026-09-19 MITC3 batch): `GJ_beam/GJ_shell`
    0.932 at 0.5 m vs 0.954 at 0.25 m (CalculiX 0.930 / 0.953).
 3. **Aeroelastic twist** (same document, item 4): about 9.9 deg at 0.5 m vs 5-6 deg at 0.25 m on
    the pre-fix element (so the size of the gap is not a current number, its direction and order
-   are); `docs/twist_distortion_diagnosis.md`: S-8c at 0.125 m gives mid +1.57 deg, tip
+   are); `docs/records/twist_distortion_diagnosis.md`: S-8c at 0.125 m gives mid +1.57 deg, tip
    +6.43 deg, i.e. the excess twist persists under refinement.
 4. **Modal convergence** (`docs/validation_data/generated/s2e_mesh_convergence.csv`, 1.0 / 0.5 /
    0.25 m): the first edgewise frequency is already within 0.03 % at 0.5 m (0.697503 vs
@@ -75,12 +75,12 @@ each with its own before/after.
   `tests/IEA15MW/convergence_b1_b2/*`, `tests/IEA15MW/_short_hcoarse*/solid_h_coarse.yaml`.
 - Factual remark kept: `src/aeroelast/core/mesh/generators.py:1177` (upstream's own test pins
   9277 nodes at 0.5 m).
-- Historical measurements quoted at 0.5 m (`docs/twist_distortion_diagnosis.md`,
-  `docs/origin_main_integration_2026-09-30.md`, `docs/validation_closures.md` item 4): records,
+- Historical measurements quoted at 0.5 m (`docs/records/twist_distortion_diagnosis.md`,
+  `docs/records/origin_main_integration_2026-09-30.md`, `docs/records/validation_closures.md` item 4): records,
   not instructions; left as written.
 
 Already moved to 0.25 m on 2026-10-13: the CLI/doc examples (`cli/run_fsi.py`, `run_bem_fsi.py`,
-`run_aero_fsi.py`, `docs/cli-reference.md`, `docs/mesh-cli.md`) and the diagnostics without an
+`run_aero_fsi.py`, `docs/records/cli-reference.md`, `docs/records/mesh-cli.md`) and the diagnostics without an
 anchor (`diagnose_newmark_only`, `diagnose_load_point_sign`, `diagnose_rotating_assembly`,
 `diagnose_damping_matrix`, `debug_kg_magnitudes`, `diagnose_zhou_loads_reverse`,
 `diagnose_mixed_mesh_consistency`).

@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below, and name the commit you used."
+type: software
+title: "AeroElast: shell finite element and blade element momentum aeroelasticity of wind turbine blades"
+abstract: >-
+  AeroElast couples a composite shell finite element model of a wind turbine blade in a rotating frame to a
+  blade element momentum model of the rotor, through preCICE. The numerical core is written in Rust, the
+  interface in Python.
+authors:
+  - family-names: Firvida
+    given-names: Eduardo
+version: 0.1.0
+repository-code: "https://github.com/efirvida/AeroElast"
+url: "https://github.com/efirvida/AeroElast"
+license-url: "https://github.com/efirvida/AeroElast/blob/main/LICENSE"
+keywords:
+  - aeroelasticity
+  - wind turbine blade
+  - shell finite elements
+  - composite laminates
+  - blade element momentum
+  - fluid-structure interaction

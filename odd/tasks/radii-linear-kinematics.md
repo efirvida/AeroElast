@@ -2,7 +2,7 @@
 
 Store gap: `radii_linear_kinematics_axial_term` (`docs/validation/gaps.yaml`, level L5).
 Predecessor, closed 2026-10-11: `radii_datum_definition_bias` (`d61993a`, `b155c95`; closure
-section in `docs/validation_closures.md`).
+section in `docs/records/validation_closures.md`).
 
 ## State before T2 (2026-10-11)
 
@@ -72,7 +72,7 @@ lumped as `tools/run_s4_rotating_modal.py`. Rigid-blade rated aero load. Tip str
   - the cross-check now equals the production row
   - tip `dr`: +1.1056 -> -1.0478 m (BeamDyn -1.3146 m; the shell flap is 9.15 % lower)
 - Gap removed from `docs/validation/gaps.yaml`. The closure section is in
-  `docs/validation_closures.md`.
+  `docs/records/validation_closures.md`.
 - Not done: AeroDyn also keeps the interior tip-loss distances and the `r` denominator
   undeformed. Here they move by `dr_tip - dr_k`, and that effect is unmeasured.
 

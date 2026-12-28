@@ -15,7 +15,7 @@ Related: issue **#30** (roadmap item `P2` of **#18**), issue **#16** (blocked by
 
 ## The measured state (do not re-measure; it is already on the record)
 
-`odd/tasks/bem-wall-flow-activation.md` §T5/T6 and `docs/validation_closures.md` §`#16` hold
+`odd/tasks/bem-wall-flow-activation.md` §T5/T6 and `docs/records/validation_closures.md` §`#16` hold
 the numbers. In one line: with the same per-strip resultant (`|dF| = 1.403e-16`,
 `|dM| = 5.984e-16` in the activation guard) the coupled tip section rotation moves from
 `+2.583` to `-27.404` deg (`ROTZ`) / `+1.208` to `-9.270` deg (best fit), flapwise tip
@@ -187,7 +187,7 @@ Closes when the sign flip is reproduced statically or the mechanism is shown to 
 **T4 - the verdict and the closure.** Whichever reading is demonstrated, on the case that has the
 reference. Already settled by T2: the wall flow is the physical realisation on a case with a
 reference. Deliverable: the row(s) in `docs/validation/rows/`, the gap narrowed in `gaps.yaml`, the
-section in `docs/validation_closures.md`, and the comment that closes #30 (which unblocks #16's
+section in `docs/records/validation_closures.md`, and the comment that closes #30 (which unblocks #16's
 activation decision). Closes when register and issue agree - and, if T3b reproduces the sign flip, the
 activation decision is the wall flow *and* a declared residual for the coupled rotation field.
 

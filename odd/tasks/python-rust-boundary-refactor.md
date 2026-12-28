@@ -221,7 +221,7 @@ Per item: write a parity test old-vs-new on a fixed case, switch the caller, del
 Scope and checklist in the "Mesher" section. Gate: the reference mesh (gmsh chord-scaled N20
 AR 1) must come out identical - same node count, connectivity and coordinates - before and
 after every step. A step that changes the mesh is a mesher change, not a refactor, and goes
-through the convergence evidence of `docs/blade_mesh_size_rule.md`.
+through the convergence evidence of `docs/records/blade_mesh_size_rule.md`.
 
 ### P9 - One CLI and one input language
 

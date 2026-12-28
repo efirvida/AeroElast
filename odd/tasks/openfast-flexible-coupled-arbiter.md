@@ -15,7 +15,7 @@ still marked `[ ]` / *"not yet run"* (§P2b). This document is the P2b work unit
 `bem.wall_flow_realisation` and does **not** close #16; those are consequences of the number.
 
 **Boundary.** No `src/` or `crates/` change. No validation-store row until the comparison is
-actually measured against our side. No change to `docs/validation_closures.md` until then.
+actually measured against our side. No change to `docs/records/validation_closures.md` until then.
 
 ---
 

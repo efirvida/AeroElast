@@ -71,7 +71,7 @@ Solver (ABC)
     └── StressStiffenedFSISolver                 # non-rotor, K_G updated per step (fsi/stress_stiffened_dynamic.py)
 ```
 
-The corotational solver is production. See [docs/formulations/teoria_formulacion_fsi_rotor.md](../docs/formulations/teoria_formulacion_fsi_rotor.md) for the theoretical derivation.
+The corotational solver is production. See [docs/records/formulations/teoria_formulacion_fsi_rotor.md](../docs/records/formulations/teoria_formulacion_fsi_rotor.md) for the theoretical derivation.
 
 ### Data Flow
 
@@ -103,7 +103,7 @@ fem-shell-fsi --list-generators             # available mesh generators
 fem-shell-fsi --template -g BoxSurfaceMesh  # template with generator example
 ```
 
-Full reference: [docs/cli-reference.md](../docs/cli-reference.md)
+Full reference: [docs/records/cli-reference.md](../docs/records/cli-reference.md)
 
 ## Build and Test
 
@@ -228,6 +228,6 @@ This project uses SDD for substantial changes. The `.github/agents/`, `.github/s
 
 ### Documentation Index
 Key docs under `docs/` for context before touching solvers:
-- [teoria_formulacion_fsi_rotor.md](../docs/formulations/teoria_formulacion_fsi_rotor.md) — full theoretical derivation of the corotational FSI rotor
+- [teoria_formulacion_fsi_rotor.md](../docs/records/formulations/teoria_formulacion_fsi_rotor.md) — full theoretical derivation of the corotational FSI rotor
 - [shell-elements.md](../docs/formulations/shell-elements.md) — shell element formulations (MITC4+/D)
-- [validation_closures.md](../docs/validation_closures.md) — validation closures and re-run triggers
+- [validation_closures.md](../docs/records/validation_closures.md) — validation closures and re-run triggers

@@ -222,7 +222,7 @@ below is trusted against its independent reference or declared with cause and to
 - L13 (2026-11-15) User: "q hacemos?" -> parent recommended: fix the mesher sign, re-measure the orientation-dependent L3 rows
   on the login node, rerun T1/T3, SLURM-only items later. User: "arreglalo aqui". Parent: T11 opened.
 - L14 (2026-11-16) Parent: T11 fix verified. geometry.py `angle = correction - twist` (chord at psi = -twist), v2_blade
-  CACHE_VERSION 4 with geometry.py in the digest, apply_ad_loads frame at psi = -BlTwist, docs/windio2-input.md updated.
+  CACHE_VERSION 4 with geometry.py in the digest, apply_ad_loads frame at psi = -BlTwist, docs/records/windio2-input.md updated.
   tests/software/mesh/test_windio2_frames.py: GREEN 17 passed; against HEAD geometry.py RED 8 failed / 9 passed
   (logs/check/l5_oneway/t11/frames_{green,red}.log). check.sh quick OK (75 passed, 1 xfailed); the one ruff F541 in the
   touched files is pre-existing. Every pre-fix v2/gmsh cache entry is now unreachable; L3 orientation rows re-open until

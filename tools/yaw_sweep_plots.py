@@ -62,7 +62,7 @@ import numpy as np
 
 # ---------------------------------------------------------------------------
 # Published reference data
-# (All values from the papers cited in docs/iea15mw_validation_reference.md)
+# (All values from the papers cited in docs/records/iea15mw_validation_reference.md)
 # ---------------------------------------------------------------------------
 
 # --- Ma et al. 2025 [R14] / Zhou et al. 2025 [R11] — yaw sweep ---
@@ -90,7 +90,7 @@ DLC_MAX_FLAP = 22.8  # m  (Gaertner et al. 2020 [R1], NREL/TP-5000-75698)
 BERNARDI2025_YAW_DEG = 0  # only yaw=0° in this study
 BERNARDI2025_FLAP = 16.0  # m, LES+ALM+CSD, U_inf=10 m/s
 
-# --- V-04 acceptance band (docs/iea15mw_validation_reference.md §5) ---
+# --- V-04 acceptance band (docs/records/iea15mw_validation_reference.md §5) ---
 # Upper bound: Bernardi [R17] LES+CSD = 16 m (BEM-FSI should be below LES)
 # Lower bound: ~9 m (physically unreasonable to be below this at rated, yaw=0°)
 # Note: no numeric flapwise reference vs yaw is available from BEM/LL-FVW papers;

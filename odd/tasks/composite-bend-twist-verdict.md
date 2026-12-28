@@ -97,7 +97,7 @@ decidable at coupon resolution.
 | `tests/test_composite_ccx_parity.py` | **no** | **never** | same |
 | `tests/test_laminate_shear_coupling.py` | **no** | **never** | same |
 | `tests/test_box_torsion_bending_benchmark.py` | **no** | **never** | same |
-| `docs/twist_distortion_diagnosis.md` ("open since 2026-09-16") | **no** | **never** | `ls docs/` |
+| `docs/records/twist_distortion_diagnosis.md` ("open since 2026-09-16") | **no** | **never** | `ls docs/` |
 | FSI campaign numbers (`16.51 MW`, `2.541 MN`, `12.34 MW`, `-25%/-35%`, `Zhou 2025`) | **no** | **no** | repo-wide grep over `*.md/*.py/*.json/*.yaml`; `examples/fsi/` holds only the preCICE perpendicular-flap tutorial |
 
 **Consequence.** The issue's reproduction cannot be executed against this tree. Either the

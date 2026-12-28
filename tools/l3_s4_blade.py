@@ -54,7 +54,7 @@ def main():
     ap.add_argument("--n-modes", type=int, default=12, help="12 = the S-4 test")
     args = ap.parse_args()
     if args.element_size is not None and args.element_size >= 0.3:
-        ap.error("element_size >= 0.3 is not allowed (docs/blade_mesh_size_rule.md)")
+        ap.error("element_size >= 0.3 is not allowed (docs/records/blade_mesh_size_rule.md)")
 
     asm, mesh = build_assembly(Path(args.yaml), args.element_size)
     freqs, modes, free = assemble_rotating(asm, mesh, omega_from_rpm(args.rpm), n_modes=args.n_modes)

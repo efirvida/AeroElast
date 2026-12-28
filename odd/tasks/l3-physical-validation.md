@@ -607,7 +607,7 @@ Retomamos odd/tasks/l3-physical-validation.md, T5, desde L32 (receta de reanudac
   - `test_blade_twist_anchor_beam.py:320-366` keeps a stale nose-down conversion of the beam twist. It needs an identity conversion plus a same-sign assertion.
   - `tools/diagnose_moment_reference.py:84` keeps the old Mp axis.
   - `tools/diagnose_zhou_loads_reverse.py`, `tools/diagnose_sign_chain.py:23,136` and `tools/diagnose_applied_torsion_sign.py` keep the old prose.
-  - Docs: `docs/origin_main_integration_2026-09-30.md:14` and `docs/validation_closures.md:34,633` still say "+z = nose-down".
+  - Docs: `docs/records/origin_main_integration_2026-09-30.md:14` and `docs/records/validation_closures.md:34,633` still say "+z = nose-down".
   - The message at `test_bem_fsi_deformed_geometry.py:315` has the wrong wording.
 - **Remaining residual of finding 1:**
   - tip twist −3.13° vs OpenFAST −3.40° (−7.9 %) and Zhou −3.60°;
@@ -626,7 +626,7 @@ Retomamos odd/tasks/l3-physical-validation.md, T5, desde L32 (receta de reanudac
 ### L36 — Follow-ups committed, P5 row re-measured, full suite launched; T5.d first readings (2026-10-23)
 - **L35 step 2 done, `7189314`.** The anchor-beam test no longer negates the beam twist: beam and shell are both nose-up positive. It now also asserts that the shell and the beam twist the tip the same way. SLURM 11622758: 2 passed. Tip readings are reported, not asserted: beam −1.7765°, ring −4.0462° (ratio +2.28), mean θz −2.9720° (ratio +1.67).
   - The diagnose tools (`moment_reference`, `sign_chain`, `applied_torsion_sign`, `zhou_loads_reverse`) now use the production Mp axis and nose-up-positive prose.
-  - `docs/origin_main_integration_2026-09-30.md` and `docs/validation_closures.md` carry a "reversed by 4ee98ab" note with the OpenFAST numbers.
+  - `docs/records/origin_main_integration_2026-09-30.md` and `docs/records/validation_closures.md` carry a "reversed by 4ee98ab" note with the OpenFAST numbers.
   - The `test_bem_fsi_deformed_geometry.py:315` wording was re-read: it is already consistent (a failure means +z, nose-up), so it was left unchanged. Ruff clean; `check.sh quick` OK.
 - **L35 step 3 done, `8e1c516`.** The group 27 P5 row is re-measured at 4ee98ab: **1.9099 % against the unchanged 2 % bound** (ee50e3a read 1.2919 %).
   - **Finding:** 0754a8a, before the sign fix, already read 1.9099 % (`logs/check/l3-sign-fix/before-rt-11622678.log`). So 4ee98ab did not move it; the shift happened between ee50e3a and 0754a8a and is not bisected. Headroom is now 0.09 pp.

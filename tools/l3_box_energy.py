@@ -581,7 +581,7 @@ def main(argv=None) -> int:
     if not args.out:
         ap.error("--out is required")
     if args.mode in ("blade", "prismatic") and args.element_size is not None and args.element_size >= 0.3:
-        raise SystemExit("element_size >= 0.3 is not converged (docs/blade_mesh_size_rule.md)")
+        raise SystemExit("element_size >= 0.3 is not converged (docs/records/blade_mesh_size_rule.md)")
     if args.mode in ("blade", "prismatic") and not args.yaml:
         ap.error("--yaml is required")
     if args.mode == "blade" and not args.deck:
