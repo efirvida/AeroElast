@@ -1,0 +1,2 @@
+roof MITC4, drill off, EAS-4 membrane: 1.0503 1.0058 0.9973
+cyl MITC4, drill off, EAS-4 membrane: 0.3921 0.7565 0.9322

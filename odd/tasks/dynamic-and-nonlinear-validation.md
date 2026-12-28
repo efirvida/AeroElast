@@ -68,3 +68,8 @@ Tracked case files without these keys are pinned to the old values, so that a st
 - L8 (2026-12-28, S4) Report figures read by the worker and by the parent. New: E1 (hidden because the tests use 16 elements per side only). Dismissed: the "9 % lower Cn near stall" was a comparison of
   two directions (`test_bem_openfast_parity.py`, fixed: chord-normal on both sides); the soft torsion at 8 - 25 % of the span is real shell behaviour (CalculiX on the same mesh gives the same points, three
   meshes agree), not an extraction artefact, as the parent first suspected the text claimed; the edgewise drift of the rotating beam is the reference's missing shear.
+- L9 (2026-12-28) E1 cause found (worker; figure read by the parent): the drill-membrane strain of Ko, Bathe & Zhang 2025 Eq. 18 (`b_drill_membrane_2025`, `mitc4.rs:1206`) uses the facet normal; on a curved mesh the
+  nodal bending rotation has a component along it and is charged at membrane stiffness. With the term off the roof gives 0.945 / 0.973 / 0.989, the published MITC4 curve (0.943 / 0.973 / 0.989). Effect on the N20
+  blade with the term x 0.1: deflections <= +0.21 %, twist <= +0.30 %, first 8 frequencies <= -0.10 %: no conclusion of L3 - L5 depends on it. The term cannot be removed (flat one-element-deep cantilever 0.997 -> 0.666).
+  A bare factor 0.1 is NOT adopted: a correction with a physical basis is being tried first. Any change is in Rust, needs a rebuild and the re-measure of the L1 - L3 anchors, and is the user's decision.
+

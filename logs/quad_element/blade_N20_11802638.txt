@@ -1,0 +1,29 @@
+slurmstepd: error: Unable to create TMPDIR [/tmp/gpnlIRZn/gaki2J8g]: No such file or directory
+slurmstepd: error: Setting TMPDIR to /tmp
+--------------------------------------------------------------------------
+WARNING: There is at least non-excluded one OpenFabrics device found,
+but there are no active ports detected (or Open MPI was unable to use
+them).  This is most certainly not what you wanted.  Check your
+cables, subnet manager configuration, etc.  The openib BTL will be
+ignored for this job.
+
+  Local host: sdumont6048
+--------------------------------------------------------------------------
+[   3s] v2 mesh: mesher=gmsh chord N=20 AR=1 min_band=2/1.0 eta=(0.0, 1.0) skin=mid nodes=38485 elements=39648 sections=33029 cache=f3448ebee8934412 env=none
+[   7s] rust K, M; quads 39485 tri 163
+[ 151s] element matrices
+[ 154s] port against rust, rows without triangles: max|dK|/max|K| = 5.5e-11
+[ 203s] drill scale 1.0 | residual 2.3e-11
+    {'flap_tip': '8.5082 (+0.000 %)', 'edge_tip': '3.8518 (+0.000 %)', 'distr_tip': '8.5879 (+0.000 %)', 'torque_twist50': '0.477188 (+0.000 %)', 'distr_twist50': '-0.845873 (+0.000 %)', 'torque_twist70': '1.71701 (+0.000 %)', 'distr_twist70': '-2.24619 (+0.000 %)', 'torque_twist90': '7.07765 (+0.000 %)', 'distr_twist90': '-5.96727 (+0.000 %)', 'work_flap': '425410 (+0.000 %)', 'work_edge': '192590 (+0.000 %)', 'work_torque': '695858 (+0.000 %)', 'work_distr': '677397 (+0.000 %)', 'f1': '0.518114 (+0.000 %)', 'f2': '0.684337 (+0.000 %)', 'f3': '1.48086 (+0.000 %)', 'f4': '2.06659 (+0.000 %)', 'f5': '2.86099 (+0.000 %)', 'f6': '3.85871 (+0.000 %)', 'f7': '4.12135 (+0.000 %)', 'f8': '4.36079 (+0.000 %)'}
+[ 249s] drill scale 0.1 | residual 2.3e-11
+    {'flap_tip': '8.52339 (+0.179 %)', 'edge_tip': '3.85971 (+0.205 %)', 'distr_tip': '8.59096 (+0.036 %)', 'torque_twist50': '0.477538 (+0.073 %)', 'distr_twist50': '-0.846742 (+0.103 %)', 'torque_twist70': '1.71876 (+0.102 %)', 'distr_twist70': '-2.24871 (+0.112 %)', 'torque_twist90': '7.08013 (+0.035 %)', 'distr_twist90': '-5.97039 (+0.052 %)', 'work_flap': '426169 (+0.179 %)', 'work_edge': '192985 (+0.205 %)', 'work_torque': '714765 (+2.717 %)', 'work_distr': '677648 (+0.037 %)', 'f1': '0.518012 (-0.020 %)', 'f2': '0.683999 (-0.049 %)', 'f3': '1.48056 (-0.020 %)', 'f4': '2.06511 (-0.072 %)', 'f5': '2.86016 (-0.029 %)', 'f6': '3.85711 (-0.041 %)', 'f7': '4.11823 (-0.076 %)', 'f8': '4.35972 (-0.024 %)'}
+[ 291s] drill scale 0.01 | residual 3.0e-11
+    {'flap_tip': '8.51957 (+0.134 %)', 'edge_tip': '3.85931 (+0.195 %)', 'distr_tip': '8.59123 (+0.039 %)', 'torque_twist50': '0.478004 (+0.171 %)', 'distr_twist50': '-0.847901 (+0.240 %)', 'torque_twist70': '1.72208 (+0.295 %)', 'distr_twist70': '-2.25284 (+0.296 %)', 'torque_twist90': '7.08769 (+0.142 %)', 'distr_twist90': '-5.97643 (+0.154 %)', 'work_flap': '425978 (+0.134 %)', 'work_edge': '192965 (+0.195 %)', 'work_torque': '708458 (+1.811 %)', 'work_distr': '677677 (+0.041 %)', 'f1': '0.518002 (-0.022 %)', 'f2': '0.683966 (-0.054 %)', 'f3': '1.48048 (-0.025 %)', 'f4': '2.06488 (-0.083 %)', 'f5': '2.8599 (-0.038 %)', 'f6': '3.85498 (-0.097 %)', 'f7': '4.11789 (-0.084 %)', 'f8': '4.35957 (-0.028 %)'}
+[ 331s] drill scale 0.001 | residual 2.2e-11
+    {'flap_tip': '8.51594 (+0.091 %)', 'edge_tip': '3.85906 (+0.188 %)', 'distr_tip': '8.59129 (+0.039 %)', 'torque_twist50': '0.478432 (+0.261 %)', 'distr_twist50': '-0.849 (+0.370 %)', 'torque_twist70': '1.72254 (+0.322 %)', 'distr_twist70': '-2.25402 (+0.348 %)', 'torque_twist90': '7.08947 (+0.167 %)', 'distr_twist90': '-5.97834 (+0.186 %)', 'work_flap': '425797 (+0.091 %)', 'work_edge': '192953 (+0.188 %)', 'work_torque': '701710 (+0.841 %)', 'work_distr': '677687 (+0.043 %)', 'f1': '0.517997 (-0.023 %)', 'f2': '0.683952 (-0.056 %)', 'f3': '1.4804 (-0.031 %)', 'f4': '1.92626 (-6.791 %)', 'f5': '2.06462 (-27.836 %)', 'f6': '2.19282 (-43.172 %)', 'f7': '2.24377 (-45.557 %)', 'f8': '2.3061 (-47.117 %)'}
+turning angle across span-wise edges [deg]: median 3.90 p90 13.18 p99 164.88; share of edges > 20 deg (fold rule) 0.072
+  span 0.0-0.2: angle median 5.51 p90 8.83 p99 37.96 | angle*L/h median 0.28 p90 0.54 p99 4.04 | area share with angle >2.5/5/10 deg: 0.84 0.59 0.07
+  span 0.2-0.4: angle median 5.13 p90 15.00 p99 118.56 | angle*L/h median 0.36 p90 6.55 p99 16.64 | area share with angle >2.5/5/10 deg: 0.66 0.47 0.23
+  span 0.4-0.6: angle median 5.23 p90 16.90 p99 153.45 | angle*L/h median 0.35 p90 6.48 p99 23.03 | area share with angle >2.5/5/10 deg: 0.67 0.51 0.25
+  span 0.6-0.8: angle median 3.70 p90 10.99 p99 171.43 | angle*L/h median 0.28 p90 3.81 p99 110.16 | area share with angle >2.5/5/10 deg: 0.63 0.33 0.11
+  span 0.8-1.0: angle median 2.97 p90 16.45 p99 174.74 | angle*L/h median 0.68 p90 7.70 p99 152.68 | area share with angle >2.5/5/10 deg: 0.56 0.19 0.09

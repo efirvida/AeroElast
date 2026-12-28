@@ -1,0 +1,10 @@
+chordwise parameter range 0.0 1.0
+eta 0.05-0.20  LE band s 0.45-0.55: angle median 8.4 p90 12.3 max 15.3  angle*L/h median 0.60 p90 2.70 (n 451); s 0.1-0.4 and 0.6-0.9: median 4.4
+eta 0.20-0.40  LE band s 0.45-0.55: angle median 15.5 p90 23.6 max 30.2  angle*L/h median 8.68 p90 13.72 (n 461); s 0.1-0.4 and 0.6-0.9: median 3.0
+eta 0.40-0.60  LE band s 0.45-0.55: angle median 25.4 p90 46.9 max 60.8  angle*L/h median 11.89 p90 22.98 (n 536); s 0.1-0.4 and 0.6-0.9: median 3.7
+eta 0.60-0.80  LE band s 0.45-0.55: angle median 24.5 p90 77.0 max 80.0  angle*L/h median 9.84 p90 28.52 (n 542); s 0.1-0.4 and 0.6-0.9: median 3.2
+eta 0.80-0.99  LE band s 0.45-0.55: angle median 23.0 p90 56.8 max 78.0  angle*L/h median 13.06 p90 32.62 (n 983); s 0.1-0.4 and 0.6-0.9: median 2.1
+roof N 4 angle 10.0 angle*L/h 4.36
+roof N 8 angle 5.0 angle*L/h 1.09
+roof N 16 angle 2.5 angle*L/h 0.27
+roof N 32 angle 1.25 angle*L/h 0.07
