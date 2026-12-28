@@ -1,0 +1,5 @@
+set,points,worst_thrust_error_pct,worst_torque_error_pct,tolerance_pct,status
+"uniform wind, zero pitch",3,-0.68,-0.73,1.5,pass
+operating schedule,6,1.23,-0.91,1.5,pass
+yaw 10 deg / shear 0.2,2,-0.79,-0.65,1.5,pass
+airfoil tables of the windIO file,3,0.31,-0.99,3.0,pass

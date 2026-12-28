@@ -1,0 +1,37 @@
+load,z_m,shell_m,beamdyn_m,error_pct
+weight,111.719,-1.9564,-2.0518,-4.65
+weight,112.909,-1.9964,-2.0934,-4.63
+weight,113.952,-2.031,-2.1285,-4.58
+weight,114.845,-2.0607,-2.1583,-4.52
+weight,115.587,-2.0827,-2.1837,-4.63
+weight,116.175,-2.1016,-2.2028,-4.59
+weight,116.607,-2.1144,-2.2186,-4.69
+weight,116.883,-2.1211,-2.2268,-4.75
+weight,117.0,-2.1225,-2.2315,-4.88
+"tip force, flapwise",111.719,60.9363,63.4036,-3.89
+"tip force, flapwise",112.909,64.9903,67.0539,-3.08
+"tip force, flapwise",113.952,68.839,70.484,-2.33
+"tip force, flapwise",114.845,72.3294,73.6116,-1.74
+"tip force, flapwise",115.587,75.1919,76.3618,-1.53
+"tip force, flapwise",116.175,77.6987,78.6728,-1.24
+"tip force, flapwise",116.607,79.783,80.4792,-0.86
+"tip force, flapwise",116.883,81.8869,81.7137,0.21
+"tip force, flapwise",117.0,82.4506,82.2733,0.22
+"tip force, edgewise",111.719,30.4826,28.4801,7.03
+"tip force, edgewise",112.909,32.0705,29.7461,7.81
+"tip force, edgewise",113.952,33.5315,30.8928,8.54
+"tip force, edgewise",114.845,34.8811,31.9038,9.33
+"tip force, edgewise",115.587,35.9953,32.7645,9.86
+"tip force, edgewise",116.175,36.9477,33.4621,10.42
+"tip force, edgewise",116.607,37.6141,33.9851,10.68
+"tip force, edgewise",116.883,38.1015,34.3239,11.01
+"tip force, edgewise",117.0,38.2199,34.4694,10.88
+"distributed, flapwise",111.719,7.5907,8.0128,-5.27
+"distributed, flapwise",112.909,7.8433,8.2457,-4.88
+"distributed, flapwise",113.952,8.062,8.4531,-4.63
+"distributed, flapwise",114.845,8.2415,8.632,-4.52
+"distributed, flapwise",115.587,8.3537,8.7803,-4.86
+"distributed, flapwise",116.175,8.4494,8.8988,-5.05
+"distributed, flapwise",116.607,8.5224,8.9841,-5.14
+"distributed, flapwise",116.883,8.5628,9.04,-5.28
+"distributed, flapwise",117.0,8.5711,9.0626,-5.42

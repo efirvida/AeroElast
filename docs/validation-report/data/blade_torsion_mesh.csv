@@ -1,0 +1,4 @@
+mesh,twist_ratio,error_pct,tolerance_pct,status
+N15,1.17833,17.83,5.0,FAIL
+N20,1.176426,17.64,5.0,FAIL
+N30,1.175126,17.51,5.0,FAIL

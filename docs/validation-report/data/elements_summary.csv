@@ -1,0 +1,20 @@
+benchmark,reference,comparisons,worst_error_pct,tolerance_pct,closest_to_limit_pct,status
+"Square plate, clamped and supported",Ko et al. 2017,12,0.44,5.0,9,pass
+"Circular plate, clamped and supported",Ko et al. 2017,6,0.39,5.0,8,pass
+Pinched cylinder,Ko et al. 2017; MacNeal and Harder 1985,3,1.5,5.0,30,pass
+Scordelis-Lo roof,Ko et al. 2017,6,2.73,5.0,55,pass
+"Scordelis-Lo roof, smoothed triangle",Lee and Lee 2019,3,3.86,5.0,77,pass
+"Twisted beam, thick and thin",Ko et al. 2017; Simo et al. 1989,6,0.25,1.0,25,pass
+Hook,Ko et al. 2017,1,0.33,3.0,11,pass
+"Hemisphere, with and without cut-out",Ko et al. 2017,6,1.39,5.0,28,pass
+Hyperbolic paraboloid,Ko et al. 2017,4,2.03,5.0,41,pass
+"Cantilever strips, static",beam theory,20,3.7,5.0,74,pass
+"Cantilever strips, first frequency",beam theory,4,4.34,5.0,87,pass
+Laminated strips,classical lamination theory; CalculiX,26,3.85,5.0,84,pass
+"D-shaped tube, bending and torsion",beam theory; Bredt-Batho,2,0.91,2.0,45,pass
+"Large rotation, end moment (up to 270 deg)",exact elastica,14,3.9,5.0,78,pass
+"Large deflection, tip force",exact elastica,10,3.42,5.0,71,pass
+"Large deflection, strip and twisted beam","CalculiX, nonlinear",15,0.81,1.5,54,pass
+Plate buckling,Kirchhoff and first-order shear closed forms,9,0.12,1.0,15,pass
+Stress of a rotating strip,equilibrium,4,0.01,0.0104,100,pass
+Mass matrix,exact integrals,8,0.0,1e-10,0,pass

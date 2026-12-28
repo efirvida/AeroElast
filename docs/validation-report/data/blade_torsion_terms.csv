@@ -1,0 +1,7 @@
+term,points
+choice of the reference stiffness,1.0
+"softer sections, inner 20 % of the span",13.32
+"softer sections, 20 % to 85 % of the span",4.46
+way of reading the section rotation,-1.14
+total,17.64
+check: difference from CalculiX,0.06

@@ -1,0 +1,105 @@
+# Validation report
+
+This report says how far the results of this code can be trusted, and where they cannot. It is written for someone who knows
+finite elements, blade element momentum (BEM) theory and aeroelasticity, and has not seen the project before.
+
+The code couples a composite shell model of a wind turbine blade to a BEM model of the rotor. An error in the final number, say
+the torque of the flexible rotor, could come from the element, the laminate, the blade model, the aerodynamics or the exchange
+between them. The evidence is therefore built in levels, each resting on the one below.
+
+1. **Elements.** Do the shell elements reproduce published benchmarks and closed forms?
+2. **Linear solver and laminates.** Do assembled structures, isotropic and composite, agree with theory and with a second code?
+3. **Blade structure.** Does the shell model of a real blade agree with a second shell code and with the reference beam models?
+4. **Rigid-rotor aerodynamics.** Does the BEM model agree with OpenFAST when the blades do not deform?
+5. **Analytic aeroelastic cases.** Does the coupled machinery find the right answer where the answer is known exactly?
+6. **The coupled rotor.** Does the flexible rotor agree with independent aeroelastic codes?
+
+## Result in one table
+
+A comparison passes when its relative error is within 5 %, unless a tighter tolerance is stated. The tolerance belongs to the
+test and was not adjusted to the result.
+
+<!-- table: summary -->
+
+| Level | What is tested | Reference | Comparisons | Worst error, % | Tolerance, % | Result |
+|---|---|---|---:|---:|---:|---|
+| 1 | Shell elements | published benchmarks, closed forms | 159 | 4.34 | 5 or less | pass |
+| 1 | Curved shells on coarse meshes, 4 and 8 elements per side | published element | 4 | 26.30 | 5 | 4 of 4 fail |
+| 2 | Linear solver and laminates | closed forms, CalculiX | 140 | 3.65 | 5 or less | pass |
+| 3 | Blade against a second shell code, three blades | CalculiX, same mesh | 36 | 1.22 | 1 | 1 of 36 fail |
+| 3 | Blade sections, IEA 15 MW | BeamDyn deck | 5 | 8.16 | 5 | 3 of 5 fail |
+| 3 | Blade deflections, IEA 15 MW | BeamDyn | 7 | 11.93 | 5 | 2 of 7 fail |
+| 3 | Blade torsion under a tip moment, three blades | BeamDyn decks | 3 | 76.60 | 5 | 3 of 3 fail |
+| 3 | Blade frequencies, IEA 15 MW | BeamDyn | 10 | 7.07 | 5 | 2 of 10 fail, 1 not identified |
+| 3 | IEA 22 MW and 3.4 MW blades: mass, modes, deflections | their BeamDyn decks | 18 | 31.33 | 5 | 7 of 18 fail |
+| 3 | Deflections of the three blades | BeamDyn with SONATA sections | 24 | 31.78 | 5 | 10 of 24 fail |
+| 4 | Rigid rotor, thrust and torque | OpenFAST AeroDyn | 22 | 1.23 | 1.5 | pass |
+| 4 | Rigid rotor, performance table | WISDEM (same method, not independent) | 14 | 3.29 | 5 | agrees, not counted as validation |
+| 5 | Rotating beam, frequencies | beam equation | 2 | 0.59 | 2 | pass |
+| 5 | Torsional divergence, two-way | closed form | 6 | 4.37 | 2 to 10 | pass |
+
+<!-- end table -->
+
+![Worst error of each group divided by its tolerance](figures/overview.png)
+
+**What passes.** The elements, the solver, the rigid-rotor aerodynamics and the analytic aeroelastic cases pass every test.
+On the real blades the shell model agrees with CalculiX, an independent shell code, within 1 % in 35 of 36 comparisons.
+
+**What does not.** On coarse curved meshes the quadrilateral is up to 26 % less accurate than the published element it implements,
+although it converges to the right answer ([chapter 1](01-elements.md)). The project's own tests use a finer mesh and do not show this.
+All the other failures are in the blade structure, and nearly all are against *beam* models of the same blade. The most important
+is torsion: under a tip moment the shell twists 17.64 % more than its reference beam on the 15 MW blade,
+18.51 % more on the 22 MW blade and about 77 % more on the 3.4 MW blade. The 3.4 MW blade also fails most deflections.
+[Chapter 3](03-blade-structure.md) gives the size and origin of each failure, and its effect on rotor torque and thrust where that
+was measured: below 1 % at the rated point of the 15 MW rotor.
+
+## Chapters
+
+| Chapter | Content |
+|---|---|
+| [1. Shell elements](01-elements.md) | published benchmarks, large rotations, buckling, mass |
+| [2. Linear solver and composites](02-linear-solver-and-composites.md) | laminates, closed sections, ply stress, vibration |
+| [3. Blade structure](03-blade-structure.md) | the IEA 15 MW blade, then the 22 MW and 3.4 MW blades |
+| [4. Rigid-rotor aerodynamics](04-rigid-rotor-aerodynamics.md) | thrust, torque and span loads against AeroDyn |
+| [5. Analytic aeroelastic cases](05-analytic-aeroelastic-cases.md) | time integration, rotating beam, torsional divergence |
+| Coupled rotor (`coupled-rotor.md`) | *in preparation* |
+| Rotor in wind shear (`dynamic-shear.md`) | *in preparation* |
+| Geometrically nonlinear blade (`nonlinear-blade.md`) | *in preparation* |
+
+Until those three chapters exist, this report makes no claim about the coupled rotor, its response to wind shear, or the blade at
+large deflection.
+
+## Kinds of reference
+
+Not all agreement is worth the same, so each table names its reference.
+
+- **Closed form.** An exact or textbook solution. It decides on its own.
+- **Published result.** A number printed in a paper for the same element or problem.
+- **Reference model.** The OpenFAST input files released with a reference turbine. Agreement shows that the code describes the
+  same turbine, not that the turbine was measured.
+- **Second code.** CalculiX, on the same mesh. It separates mistakes in this code from limits of shell theory: if both shells
+  differ from a beam in the same way, the code is not the cause.
+
+No comparison in these chapters uses a measurement on a real blade or rotor.
+
+## How to read the plots
+
+- Most plots show the result and the reference together, along the span or against mesh size, so that a local error is visible
+  even where an average looks good.
+- Green areas are the accepted tolerance. In plots of *error divided by tolerance*, the limit is the vertical line at 1.
+- Signed errors are this code minus the reference, over the reference. A positive deflection error means the shell is softer.
+- Circles are passes; crosses and hatched red bars are failures.
+- Meshes named N15, N20 or N30 have that many elements along the local chord.
+
+## Data and reproduction
+
+Every number in a table or plot is in [`data/`](data/). The scripts rebuild the report from the repository root:
+
+```bash
+python docs/validation-report/extract_data.py          # data files and tables
+python docs/validation-report/make_figures.py          # figures
+python docs/validation-report/extract_data.py --check  # tables match the data, links resolve
+```
+
+`extract_data.py --rerun` also repeats the shorter measurements; it needs CCBlade and OpenFAST 5.0.0. Each chapter ends with the
+commands that repeat its tests.

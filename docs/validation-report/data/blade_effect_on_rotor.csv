@@ -1,0 +1,5 @@
+difference,torque_and_power_pct,thrust_pct
+torsional stiffness (8.16 %),0.599,0.891
+"torsional stiffness, as the coupled solver applies the loads",0.29,0.68
+edgewise bending stiffness (7.58 %),-0.025,-0.084
+flapwise bending stiffness (4.97 %) and distributed load (5.23 %),-0.32,-0.29

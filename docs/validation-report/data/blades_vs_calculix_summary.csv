@@ -1,0 +1,4 @@
+blade,pairs,within_1_pct,worst_error_pct,worst_case,status
+IEA-15,12,12,-0.761,"tip force, flapwise",pass
+IEA-22,12,11,-1.22,"rated, 2nd edge",FAIL
+IEA-3.4,12,12,-0.866,"tip force, flapwise",pass

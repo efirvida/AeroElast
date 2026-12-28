@@ -1,0 +1,21 @@
+element,path,angle_deg,quantity,error,error_unit,tolerance,status,test
+MITC3+,load path,90,axial displacement,0.0782,%,5.0,pass,tests/validation/benchmarks/test_mitc3_benchmarks.py::test_equilibrium_path
+MITC3+,load path,90,transverse displacement,0.1218,%,5.0,pass,tests/validation/benchmarks/test_mitc3_benchmarks.py::test_equilibrium_path
+MITC3+,load path,180,axial displacement,0.1628,%,5.0,pass,tests/validation/benchmarks/test_mitc3_benchmarks.py::test_equilibrium_path
+MITC3+,load path,180,transverse displacement,0.0443,%,5.0,pass,tests/validation/benchmarks/test_mitc3_benchmarks.py::test_equilibrium_path
+MITC3+,load path,270,axial displacement,0.034,%,5.0,pass,tests/validation/benchmarks/test_mitc3_benchmarks.py::test_equilibrium_path
+MITC3+,load path,270,transverse displacement,0.3908,%,5.0,pass,tests/validation/benchmarks/test_mitc3_benchmarks.py::test_equilibrium_path
+MITC3+,load path,360,axial displacement,0.3554,%,5.0,pass,tests/validation/benchmarks/test_mitc3_benchmarks.py::test_equilibrium_path
+MITC3+,load path,360,transverse displacement,0.0198117,m,0.5,pass,tests/validation/benchmarks/test_mitc3_benchmarks.py::test_equilibrium_path
+MITC3+,ten elements,360,axial displacement,0.3554,%,5.0,pass,tests/validation/benchmarks/test_mitc3_benchmarks.py::test_simo_vu_quoc_rollup_360
+MITC3+,ten elements,360,transverse displacement,0.0198117,m,0.5,pass,tests/validation/benchmarks/test_mitc3_benchmarks.py::test_simo_vu_quoc_rollup_360
+MITC4+,load path,90,axial displacement,0.0592,%,5.0,pass,tests/validation/benchmarks/test_large_rotation_benchmarks.py::test_equilibrium_path
+MITC4+,load path,90,transverse displacement,0.0775,%,5.0,pass,tests/validation/benchmarks/test_large_rotation_benchmarks.py::test_equilibrium_path
+MITC4+,load path,180,axial displacement,0.3206,%,5.0,pass,tests/validation/benchmarks/test_large_rotation_benchmarks.py::test_equilibrium_path
+MITC4+,load path,180,transverse displacement,0.1897,%,5.0,pass,tests/validation/benchmarks/test_large_rotation_benchmarks.py::test_equilibrium_path
+MITC4+,load path,270,axial displacement,0.1019,%,5.0,pass,tests/validation/benchmarks/test_large_rotation_benchmarks.py::test_equilibrium_path
+MITC4+,load path,270,transverse displacement,3.905,%,5.0,pass,tests/validation/benchmarks/test_large_rotation_benchmarks.py::test_equilibrium_path
+MITC4+,load path,360,axial displacement,0.9941,%,5.0,pass,tests/validation/benchmarks/test_large_rotation_benchmarks.py::test_equilibrium_path
+MITC4+,load path,360,transverse displacement,0.00291895,m,0.5,pass,tests/validation/benchmarks/test_large_rotation_benchmarks.py::test_equilibrium_path
+MITC4+,ten elements,360,axial displacement,0.5904,%,5.0,pass,tests/validation/benchmarks/test_large_rotation_benchmarks.py::test_simo_vu_quoc_rollup_360
+MITC4+,ten elements,360,transverse displacement,0.00100272,m,0.5,pass,tests/validation/benchmarks/test_large_rotation_benchmarks.py::test_simo_vu_quoc_rollup_360

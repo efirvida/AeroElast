@@ -616,7 +616,11 @@ def test_spanwise_loads_match_aerodyn(bem_parity, case_index):
     interior = bem_parity["interior"]
 
     d_alpha = np.abs(computed.alpha - ref.alpha_deg)[interior]
-    d_cn = np.abs((computed.cn - ref.cn) / np.where(ref.cn == 0.0, np.nan, ref.cn))[interior]
+    # AeroDyn's Cn is normal to the chord.  CCBlade's own ``cn`` is normal to the rotor plane, so it is rebuilt here from Cl, Cd and
+    # alpha; comparing the two directions gave a false difference that grew to 9 % where the inflow angle is large.
+    alpha = np.deg2rad(computed.alpha)
+    cn = computed.cl * np.cos(alpha) + computed.cd * np.sin(alpha)
+    d_cn = np.abs((cn - ref.cn) / np.where(ref.cn == 0.0, np.nan, ref.cn))[interior]
 
     max_alpha = float(d_alpha.max())
     mean_cn = float(np.nanmean(d_cn))

@@ -1,0 +1,7 @@
+what,against,error,unit,tolerance,status
+Cl,official airfoil table,0.2333,%,1.0,pass
+Cd,official airfoil table,0.1275,%,1.0,pass
+CL,AeroDyn Theory Manual,0.0,-,1e-10,pass
+CD,AeroDyn Theory Manual,0.0,-,1e-10,pass
+CL at 90 deg,AeroDyn Theory Manual,8.6705e-17,-,1e-10,pass
+CD minus Cd_max at 90 deg,AeroDyn Theory Manual,0.0,-,1e-10,pass

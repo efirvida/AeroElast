@@ -1,0 +1,8 @@
+load,station,shell_m,beamdyn_m,error_pct,tolerance_pct,status,asserted
+weight,tip,-2.125,-2.231,-4.75,5.0,pass,yes
+"tip force, flapwise",tip,85.086,82.273,3.42,5.0,pass,no
+"tip force, edgewise",tip,38.581,34.469,11.93,5.0,FAIL,no
+"distributed, flapwise",tip,8.589,9.063,-5.23,5.0,FAIL,yes
+weight,z = 114.8 m,-2.06,-2.158,-4.57,5.0,pass,yes
+"tip force, flapwise",z = 114.8 m,72.281,73.612,-1.81,5.0,pass,yes
+"distributed, flapwise",z = 114.8 m,8.236,8.632,-4.59,5.0,pass,yes

@@ -1,0 +1,7 @@
+blade,mesh,error_pct,tolerance_pct,status
+IEA-15,N20,17.64,5.0,FAIL
+IEA-22,N20,18.51,5.0,FAIL
+IEA-3.4,N15,68.8,5.0,FAIL
+IEA-3.4,N20,71.2,5.0,FAIL
+IEA-3.4,N30,77.8,5.0,FAIL
+IEA-3.4,N40,76.6,5.0,FAIL

@@ -1,0 +1,4 @@
+wind_m_s,largest_angle_difference_deg,mean_force_difference_pct,largest_force_difference_pct,at_radius_m
+8.0,0.027,0.09,0.33,30.235
+9.0,0.028,0.08,0.27,30.235
+12.0,0.039,0.05,0.11,30.235

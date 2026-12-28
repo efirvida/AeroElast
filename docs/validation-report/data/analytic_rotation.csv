@@ -1,0 +1,9 @@
+direction,mesh,coefficient,reference,with_shear_and_rotary_inertia,error_pct,tolerance_pct,status,frequency_error_pct,frequency_tolerance_pct,frequency_status
+flapwise,40 x 2,1.18856,1.19103,1.18809,-0.21,3.0,pass,17.0,2.0,FAIL
+flapwise,80 x 4,1.18902,1.19103,1.18809,-0.17,3.0,pass,4.57,2.0,FAIL
+flapwise,160 x 8,1.18888,1.19103,1.18809,-0.18,3.0,pass,1.19,2.0,pass
+flapwise,240 x 12,1.18881,1.19103,1.18809,-0.19,3.0,pass,0.55,2.0,pass
+edgewise,40 x 2,0.18822,0.18847,0.18669,-0.13,3.0,pass,17.3,2.0,FAIL
+edgewise,80 x 4,0.18785,0.18847,0.18669,-0.33,3.0,pass,4.67,2.0,FAIL
+edgewise,160 x 8,0.18749,0.18847,0.18669,-0.52,3.0,pass,1.24,2.0,pass
+edgewise,240 x 12,0.18738,0.18847,0.18669,-0.58,3.0,pass,0.59,2.0,pass

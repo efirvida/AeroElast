@@ -1,0 +1,5 @@
+element_size_m,error_pct,tolerance_pct,status
+0.5,13.98,5.0,FAIL
+0.35,8.26,5.0,FAIL
+0.25,5.23,5.0,FAIL
+0.125,0.93,5.0,pass

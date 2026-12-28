@@ -1,0 +1,37 @@
+blade,case,error_pct,tolerance_pct,status
+IEA-15,"parked, 1st flap",-0.003,1.0,pass
+IEA-15,"parked, 1st edge",0.073,1.0,pass
+IEA-15,"parked, 2nd flap",0.052,1.0,pass
+IEA-15,"parked, 2nd edge",0.142,1.0,pass
+IEA-15,"rated, 1st flap",0.01,1.0,pass
+IEA-15,"rated, 1st edge",-0.028,1.0,pass
+IEA-15,"rated, 2nd flap",0.082,1.0,pass
+IEA-15,"rated, 2nd edge",-0.27,1.0,pass
+IEA-15,weight,-0.003,1.0,pass
+IEA-15,"tip force, flapwise",-0.761,1.0,pass
+IEA-15,"tip force, edgewise",-0.479,1.0,pass
+IEA-15,"distributed, flapwise",-0.022,1.0,pass
+IEA-22,"parked, 1st flap",0.032,1.0,pass
+IEA-22,"parked, 1st edge",0.029,1.0,pass
+IEA-22,"parked, 2nd flap",0.048,1.0,pass
+IEA-22,"parked, 2nd edge",0.051,1.0,pass
+IEA-22,"rated, 1st flap",0.042,1.0,pass
+IEA-22,"rated, 1st edge",-0.242,1.0,pass
+IEA-22,"rated, 2nd flap",-0.034,1.0,pass
+IEA-22,"rated, 2nd edge",-1.22,1.0,FAIL
+IEA-22,weight,-0.068,1.0,pass
+IEA-22,"tip force, flapwise",-0.337,1.0,pass
+IEA-22,"tip force, edgewise",-0.156,1.0,pass
+IEA-22,"distributed, flapwise",-0.078,1.0,pass
+IEA-3.4,"parked, 1st flap",0.245,1.0,pass
+IEA-3.4,"parked, 1st edge",0.38,1.0,pass
+IEA-3.4,"parked, 2nd flap",0.195,1.0,pass
+IEA-3.4,"parked, 2nd edge",0.631,1.0,pass
+IEA-3.4,"rated, 1st flap",0.071,1.0,pass
+IEA-3.4,"rated, 1st edge",0.259,1.0,pass
+IEA-3.4,"rated, 2nd flap",0.155,1.0,pass
+IEA-3.4,"rated, 2nd edge",0.502,1.0,pass
+IEA-3.4,weight,-0.441,1.0,pass
+IEA-3.4,"tip force, flapwise",-0.866,1.0,pass
+IEA-3.4,"tip force, edgewise",-0.705,1.0,pass
+IEA-3.4,"distributed, flapwise",-0.433,1.0,pass

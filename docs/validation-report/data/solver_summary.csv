@@ -1,0 +1,18 @@
+benchmark,reference,comparisons,worst_error_pct,tolerance_pct,closest_to_limit_pct,status
+"Isotropic cantilever, four loads",beam theory; CalculiX,7,2.84,5.0,57,pass
+"Isotropic cantilever, five modes",CalculiX,1,0.73,5.0,15,pass
+Orthotropic cantilever,beam theory; CalculiX,2,3.65,5.0,73,pass
+"Laminate [0/90/45/-45]s, static",lamination theory; CalculiX,6,1.68,2.5,67,pass
+"Five laminates, axial load",lamination theory; CalculiX,10,1.5,2.5,60,pass
+"Five laminates, bending",lamination theory; CalculiX,10,1.74,3.0,58,pass
+Membrane-bending coupling,lamination theory; CalculiX,6,0.37,2.0,18,pass
+"Five laminates, five modes each",CalculiX,5,1.08,3.0,36,pass
+Bend-twist coupling of an unbalanced strip,free-edge lamination theory; Ritz; CalculiX solid,12,2.91,5.0,58,pass
+Outer-fibre and ply stress,beam and lamination theory; CalculiX,25,3.41,5.0,68,pass
+Torsion of closed tubes,Bredt-Batho,10,0.58,5.0,12,pass
+Closed box: mass and stiffness,thin-wall theory,6,0.34,0.5,68,pass
+Closed box: parked modes,Timoshenko beam; torsion wave,5,0.48,2.0,24,pass
+Closed box: stiffening by rotation,rotating beam equation; Wright et al. 1982,2,0.6,3.0,20,pass
+"Closed composite tubes: EA, EI, GJ",thin-wall theory of the laminate,28,1.12,2.0,56,pass
+D-shaped tube under its own weight,beam theory; CalculiX,3,0.97,5.0,19,pass
+"Free vibration, time integration",beam theory; exact recursion,2,2.82,5.0,56,pass

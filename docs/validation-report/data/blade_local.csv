@@ -1,0 +1,10 @@
+blade,quantity,lowest,lowest_at_pct,highest,highest_at_pct
+IEA-15,flapwise bending stiffness,0.9277,13,1.1109,5
+IEA-15,edgewise bending stiffness,0.6246,95,1.0995,56
+IEA-22,flapwise bending stiffness,0.5048,4,0.9997,44
+IEA-22,edgewise bending stiffness,0.6847,4,1.0199,69
+IEA-3.4,flapwise bending stiffness,0.5394,9,1.0329,56
+IEA-3.4,edgewise bending stiffness,0.7267,16,1.2345,20
+IEA-15,axial stiffness,0.9433,95,1.0916,38
+IEA-15,mass per length,0.8998,95,1.1127,25
+IEA-15,torsional stiffness,0.1214,7,7.9745,93

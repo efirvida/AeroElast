@@ -1,0 +1,7 @@
+case,q_ratio,tip_error_pct,tolerance_pct,amplification,amplification_closed_form,status
+no feedback,0.4,0.33,2.0,,,pass
+with feedback,0.2,0.6,2.51,1.2606,1.2572,pass
+with feedback,0.4,1.04,3.36,1.6983,1.6864,pass
+with feedback,0.6,1.88,5.04,2.5848,2.5455,pass
+with feedback,0.8,4.37,10.05,5.3312,5.1247,pass
+"with feedback, lift behind the axis",0.6,-0.11,2.0,0.6125,0.6152,pass

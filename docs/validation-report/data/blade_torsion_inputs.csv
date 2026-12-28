@@ -1,0 +1,5 @@
+model,twist_ratio,twist_ratio_full_cap
+"beam, released section data",0.9568,
+"beam, SONATA sections with trailing-edge adhesive",1.0066,0.9949
+"beam, SONATA sections without adhesive",1.2203,1.2028
+shell (no adhesive),1.1764,

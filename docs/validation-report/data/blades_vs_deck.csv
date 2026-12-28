@@ -1,0 +1,28 @@
+blade,case,error_pct,calculix_error_pct,tolerance_pct,status
+IEA-15,mass,0.16,,5.0,pass
+IEA-15,"parked, 1st flap",2.19,2.19,5.0,pass
+IEA-15,"parked, 1st edge",-1.29,-1.37,5.0,pass
+IEA-15,"parked, 2nd flap",-0.02,-0.07,5.0,pass
+IEA-15,"parked, 2nd edge",-3.34,-3.47,5.0,pass
+IEA-15,weight,-4.75,-4.75,5.0,pass
+IEA-15,"tip force, flapwise",3.42,4.21,5.0,pass
+IEA-15,"tip force, edgewise",11.93,12.47,5.0,FAIL
+IEA-15,"distributed, flapwise",-5.23,-5.21,5.0,FAIL
+IEA-22,mass,-0.88,,5.0,pass
+IEA-22,"parked, 1st flap",-1.98,-2.01,5.0,pass
+IEA-22,"parked, 1st edge",-2.54,-2.57,5.0,pass
+IEA-22,"parked, 2nd flap",-1.62,-1.66,5.0,pass
+IEA-22,"parked, 2nd edge",-2.59,-2.64,5.0,pass
+IEA-22,weight,3.45,3.52,5.0,pass
+IEA-22,"tip force, flapwise",17.24,17.63,5.0,FAIL
+IEA-22,"tip force, edgewise",4.52,4.68,5.0,pass
+IEA-22,"distributed, flapwise",2.42,2.5,5.0,pass
+IEA-3.4,mass,-1.2,,5.0,pass
+IEA-3.4,"parked, 1st flap",-5.57,-5.8,5.0,FAIL
+IEA-3.4,"parked, 1st edge",-4.98,-5.34,5.0,pass
+IEA-3.4,"parked, 2nd flap",-3.57,-3.76,5.0,pass
+IEA-3.4,"parked, 2nd edge",-5.5,-6.09,5.0,FAIL
+IEA-3.4,weight,9.92,10.41,5.0,FAIL
+IEA-3.4,"tip force, flapwise",31.33,32.48,5.0,FAIL
+IEA-3.4,"tip force, edgewise",9.34,10.12,5.0,FAIL
+IEA-3.4,"distributed, flapwise",6.72,7.18,5.0,FAIL

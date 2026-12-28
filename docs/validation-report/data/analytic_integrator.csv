@@ -1,0 +1,11 @@
+check,reference,error_pct,tolerance_pct,status
+Total mass in each direction,exact wall mass,0.0,1e-08,pass
+Lumped mass of each degree of freedom,row sums of the mass matrix,0.0,1e-10,pass
+"Tip history, 32 steps per period",exact recursion,0.0,0.0001,pass
+"Period error, 32 steps per period",(omega dt)^2 / 12,0.2574,1.0,pass
+"Tip history, 64 steps per period",exact recursion,0.0,0.0001,pass
+"Period error, 64 steps per period",(omega dt)^2 / 12,0.0643,1.0,pass
+Ratio of the two period errors,second-order accuracy,0.1932,3.0,pass
+"First flapwise frequency, 160 x 8 mesh",Timoshenko beam,1.4363,2.0,pass
+"Step load, peak over static deflection","2, less the share of the higher modes",2.34,3.05,pass
+"Step load, mean over static deflection",1,0.0025,0.018,pass

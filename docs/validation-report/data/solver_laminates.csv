@@ -1,0 +1,21 @@
+laminate,load,reference,error_pct,tolerance_pct,status
+uni_0,axial,lamination theory,0.332,3.0,pass
+uni_0,axial,CalculiX,0.0686,2.5,pass
+uni_90,axial,lamination theory,1.3551,3.0,pass
+uni_90,axial,CalculiX,1.5016,2.5,pass
+sym_0_90s,axial,lamination theory,0.9244,3.0,pass
+sym_0_90s,axial,CalculiX,0.3941,2.5,pass
+asym_0_90,axial,lamination theory,0.4899,3.0,pass
+asym_0_90,axial,CalculiX,0.0861,2.5,pass
+quasi_iso,axial,lamination theory,0.1194,3.0,pass
+quasi_iso,axial,CalculiX,0.2453,2.5,pass
+uni_0,bending,lamination theory,0.3238,3.0,pass
+uni_0,bending,CalculiX,0.5079,1.0,pass
+uni_90,bending,lamination theory,0.3672,3.0,pass
+uni_90,bending,CalculiX,0.2532,1.0,pass
+sym_0_90s,bending,lamination theory,0.2816,3.0,pass
+sym_0_90s,bending,CalculiX,0.2684,1.0,pass
+asym_0_90,bending,lamination theory,0.2935,3.0,pass
+asym_0_90,bending,CalculiX,0.1076,1.0,pass
+quasi_iso,bending,lamination theory,1.7383,3.0,pass
+quasi_iso,bending,CalculiX,0.1864,1.0,pass

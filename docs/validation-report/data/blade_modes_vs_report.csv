@@ -1,0 +1,3 @@
+mode,shell_hz,report_hz,error_pct,tolerance_pct,status
+1st flap,0.51844,0.5585,-7.17,5.0,FAIL
+1st edge,0.68469,0.6406,6.88,5.0,FAIL

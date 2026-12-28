@@ -26,7 +26,8 @@ Follows the closure of L5 (`l5-two-way.md` L317, L331, L332). L5 stays closed wh
 | M7 | defects found while the theory was checked against the code (list in L4) | done, 5d545642; (d) in Rust pending; `n_blades` from YAML pending | `src/aeroelast/solvers/fsi/rotor.py` |
 | M5 | user guide with two examples that run (one without preCICE), configuration and command reference | waits M2 | `docs/user-guide/`, `docs/reference/`, `examples/` |
 | M6 | developer guide, README, documentation index, changelog, citation file; superseded and Spanish records moved out of the reader's path | waits M3 - M5 | |
-| M4 | validation report with configurations, tables and figures, failures included: chapters elements to rigid aerodynamics running; coupled, dynamic and nonlinear chapters wait D5, N3 | running | `docs/validation-report/` |
+| M4 | validation report: elements to rigid aerodynamics and analytic cases written, 21 figures read critically; coupled, dynamic and nonlinear chapters wait D5, N3 | first part done | `docs/validation-report/` |
+| E1 | the quadrilateral shell is stiffer than published MITC4 (not only MITC4+) on coarse curved meshes: Scordelis-Lo 0.772 / 0.908 / 0.970 at 4 / 8 / 16 per side against 1.048 / 1.005 / 0.997 (MITC4+) and 0.943 at 4 (MITC4); the triangle matches | running | `logs/quad_element/` |
 
 ## M2 decisions (2026-12-28, S2 S3)
 Method options become the validated value; case data never gets a silent default.
@@ -64,4 +65,6 @@ Tracked case files without these keys are pinned to the old values, so that a st
   pre-set reference ours should lead by about those angles; against the quasi-steady deck it should pass if structure and coupling are right. Figure read: the edge motion of the lightly damped deck still
   rings until about 45 s, so the edge row is taken from the last two turns only, as pre-set.
 - L7 (2026-12-28) M7 done and committed (5d545642). Nonlinear march at 65 % of the centrifugal load, where the old mesh failed between 66 and 75 %.
-
+- L8 (2026-12-28, S4) Report figures read by the worker and by the parent. New: E1 (hidden because the tests use 16 elements per side only). Dismissed: the "9 % lower Cn near stall" was a comparison of
+  two directions (`test_bem_openfast_parity.py`, fixed: chord-normal on both sides); the soft torsion at 8 - 25 % of the span is real shell behaviour (CalculiX on the same mesh gives the same points, three
+  meshes agree), not an extraction artefact, as the parent first suspected the text claimed; the edgewise drift of the rotating beam is the reference's missing shear.
