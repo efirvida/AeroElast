@@ -1,5 +1,5 @@
 from abc import ABC, abstractmethod
-from typing import Dict, List, Set, Tuple
+from typing import Dict, List, Optional, Sequence, Set, Tuple
 
 import meshio
 import numpy as np
@@ -7,7 +7,20 @@ import numpy as np
 from aeroelast.core.assembler import MeshAssembler
 from aeroelast.core.bc import BodyForce, DirichletCondition, NodalLoad
 from aeroelast.core.mesh import MeshModel
+from aeroelast.core.mesh.entities import ElementType
 from aeroelast.elements import ElementFamily
+
+_LINEAR_ELEMENTS = (ElementType.triangle, ElementType.quad)
+
+
+def check_shell_elements(mesh: MeshModel) -> None:
+    """``ValueError`` when the mesh holds an element for which there is no shell formulation (every quadratic one)."""
+    names = sorted({e.element_type.name for e in mesh.elements if e.element_type not in _LINEAR_ELEMENTS})
+    if names:
+        raise ValueError(
+            f"SHELL elements have three or four nodes; this mesh holds {', '.join(names)}. "
+            "Build it with quadratic: false and refine it instead."
+        )
 
 
 class Solver(ABC):
@@ -43,6 +56,9 @@ class Solver(ABC):
     neumann_conditions : List[NeumannCondition]
         List of Neumann boundary conditions.
     """
+
+    #: Whether ``solve`` applies a Dirichlet value other than zero; the others refuse it.
+    applies_prescribed_displacements = False
 
     def __init__(self, mesh: MeshModel, fem_model_properties: dict):
         # Validate required keys in fem_model_properties
@@ -80,6 +96,9 @@ class Solver(ABC):
                 )
             self.thickness = elements_cfg.get("thickness")
 
+        if self.element_family == ElementFamily.SHELL:
+            check_shell_elements(mesh)
+
         self.mesh_obj = mesh
         self.model_properties = fem_model_properties
         self.domain = MeshAssembler(mesh=self.mesh_obj, model=self.model_properties)
@@ -91,7 +110,12 @@ class Solver(ABC):
     def vector_form(self) -> Dict[str, Tuple]:
         return self.domain.vector_form
 
-    def get_dofs_by_nodeset_name(self, name: str, only_geometric_dofs: bool = True) -> Set[int]:
+    def get_dofs_by_nodeset_name(
+        self,
+        name: str,
+        only_geometric_dofs: bool = True,
+        components: Optional[Sequence[int]] = None,
+    ) -> Set[int]:
         """
         Retrieve the degrees of freedom (DOFs) associated with a given node set.
 
@@ -99,6 +123,9 @@ class Solver(ABC):
         ----------
         name : str
             Name of the node set.
+        components : sequence of int, optional
+            Components of each node, counted from 0: 0, 1, 2 the displacements along x, y, z and, for shells, 3, 4, 5 the
+            rotations about x, y, z.  None (default) takes all of them.
 
         Returns
         -------
@@ -113,15 +140,19 @@ class Solver(ABC):
         dofs_per_node = self.domain.dofs_per_node
         node_ids = self.get_nodeids_by_nodeset_name(name)
         node_id_to_index = self.mesh_obj.node_id_to_index
+        if components is None:
+            components = range(dofs_per_node)
+        elif not components or not all(type(c) is int and 0 <= c < dofs_per_node for c in components):
+            raise ValueError(
+                f"components of node set '{name}' must be a list of whole numbers from 0 to {dofs_per_node - 1}, "
+                f"got {components!r}"
+            )
 
         # Use node index (not node ID) to calculate DOF positions
         return {
-            dof
+            node_id_to_index[node_id] * dofs_per_node + component
             for node_id in node_ids
-            for dof in range(
-                node_id_to_index[node_id] * dofs_per_node,
-                (node_id_to_index[node_id] + 1) * dofs_per_node,
-            )
+            for component in components
         }
 
     def get_nodeids_by_nodeset_name(self, name: str) -> Set[int]:
@@ -148,7 +179,17 @@ class Solver(ABC):
         ----------
         bcs : List[DirichletCondition]
             List of Dirichlet boundary conditions.
+
+        Raises
+        ------
+        ValueError
+            If a value is not zero and this solver cannot apply it.
         """
+        if not self.applies_prescribed_displacements and any(bc.value != 0.0 for bc in bcs):
+            raise ValueError(
+                f"{type(self).__name__} cannot apply a prescribed displacement other than zero; "
+                "only the linear static solver (LinearStatic) does"
+            )
         self.dirichlet_conditions.extend(bcs)
 
     def add_body_forces(self, bcs: List[BodyForce]) -> None:
@@ -174,6 +215,27 @@ class Solver(ABC):
             dividing the total force by the number of nodes beforehand.
         """
         self.nodal_loads.extend(loads)
+
+    def _build_f_ext(self) -> np.ndarray:
+        """Assemble the external force vector from body + nodal loads."""
+        f = np.zeros(self.domain.dofs_count, dtype=np.float64)
+
+        for force in self.body_forces:
+            fe = self.domain.assemble_load_vector(force)
+            f += np.asarray(fe.getArray(), dtype=np.float64)
+
+        for load in self.nodal_loads:
+            f[np.asarray(load.dofs, dtype=np.int64)] += load.force
+
+        return f
+
+    def _nodal_solution(self) -> np.ndarray:
+        """The displacement solution as ``(n_nodes, dofs_per_node)``."""
+        u = getattr(self, "u", None)
+        if u is None:
+            raise AttributeError("No displacement solution found. Run solve() first.")
+        array = u if isinstance(u, np.ndarray) else u.array  # a PETSc vector
+        return np.asarray(array).reshape(-1, self.domain.dofs_per_node)
 
     # =========================================================================
     # Stress Recovery / Post-processing
@@ -248,7 +310,7 @@ class Solver(ABC):
             σ_total = σ_membrane + z · κ · E / (1 - ν²)
         where κ is the curvature.
         """
-        from .stress_recovery import StressLocation, StressRecovery, StressType
+        from aeroelast.postprocess.stress_recovery import StressLocation, StressRecovery, StressType
 
         if not hasattr(self, "u") or self.u is None:
             raise AttributeError(
@@ -327,7 +389,7 @@ class Solver(ABC):
         AttributeError
             If the solution (self.u) has not been computed yet.
         """
-        from .stress_recovery import StressLocation, StressRecovery
+        from aeroelast.postprocess.stress_recovery import StressLocation, StressRecovery
 
         if not hasattr(self, "u") or self.u is None:
             raise AttributeError(
@@ -401,7 +463,7 @@ class Solver(ABC):
         # 'vector_form' is assumed to be a dict mapping vector field names to lists of component names.
         vector_form = self.vector_form
         vector_components = [comp for vector in vector_form.values() for comp in vector]
-        U = self.u.array.reshape(-1, self.domain.dofs_per_node)
+        U = self._nodal_solution()
 
         points = self.mesh_obj.coords_array
         point_data: Dict[str, np.ndarray] = {}
@@ -450,17 +512,14 @@ class Solver(ABC):
                 warnings.warn(f"Could not compute stresses: {e}", stacklevel=2)
 
         # Assemble cells from the mesh element map
-        cells = []
-        for element in self.mesh_obj.element_map.values():
-            if element:
-                cells.append(
-                    (
-                        element.element_type.name,
-                        [element.node_ids],
-                    )
-                )
+        node_index = self.mesh_obj.node_id_to_index
+        cells: Dict[str, List] = {}
+        for element in self.mesh_obj.elements:
+            cells.setdefault(element.element_type.name, []).append(
+                [node_index[node_id] for node_id in element.node_ids]
+            )
 
-        mesh_object = meshio.Mesh(points, cells=cells, point_data=point_data)
+        mesh_object = meshio.Mesh(points, cells=list(cells.items()), point_data=point_data)
         mesh_object.write(output_file, file_format="vtk")
 
     def view_results(self):
@@ -469,7 +528,7 @@ class Solver(ABC):
         # 'vector_form' is assumed to be a dict mapping vector field names to lists of component names.
         vector_form = self.vector_form
         vector_components = [comp for vector in vector_form.values() for comp in vector]
-        U = self.u.array.reshape(-1, len(vector_components))  # self.u must be defined after solving
+        U = self._nodal_solution()
 
         point_data: Dict[str, np.ndarray] = {}
 

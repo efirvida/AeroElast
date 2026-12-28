@@ -1,7 +1,7 @@
 """Linear static solver — PETSc KSP CG + GAMG via Rust assembler."""
 
 import logging
-from typing import Optional
+from typing import Dict, Optional
 
 import numpy as np
 
@@ -19,6 +19,8 @@ class StaticLinearSolver(Solver):
     The Python layer only orchestrates BCs and forwards COO triplets to
     _aeroelast.linear_static_solve_coo.
     """
+
+    applies_prescribed_displacements = True
 
     def __init__(self, mesh: MeshModel, fem_model_properties: dict):
         super().__init__(mesh, fem_model_properties)
@@ -50,7 +52,13 @@ class StaticLinearSolver(Solver):
         n_dof = self.domain.dofs_count
 
         f = self._build_f_ext()
-        free_dofs = self._compute_free_dofs(n_dof)
+        prescribed = self._prescribed_displacements()
+        free_dofs = np.setdiff1d(np.arange(n_dof, dtype=np.int64), np.fromiter(prescribed, np.int64, len(prescribed)))
+        u_fixed = np.zeros(n_dof, dtype=np.float64)
+        u_fixed[list(prescribed)] = list(prescribed.values())
+        moved = bool(u_fixed.any())
+        if moved:  # K_ff u_f = f_f - K_fc u_c
+            np.subtract.at(f, k_rows, k_vals * u_fixed[k_cols])
 
         self.u = np.asarray(
             _aeroelast.linear_static_solve_coo(
@@ -64,6 +72,9 @@ class StaticLinearSolver(Solver):
             dtype=np.float64,
         )
 
+        if moved:
+            self.u[list(prescribed)] = list(prescribed.values())
+
         _log.info("KSP converged — n_free=%d", len(free_dofs))
         return self.u
 
@@ -76,29 +87,11 @@ class StaticLinearSolver(Solver):
         else:
             print("  (not solved yet)")
 
-    def _build_f_ext(self) -> np.ndarray:
-        """Assemble the external force vector from body + nodal loads."""
-        n = self.domain.dofs_count
-        f = np.zeros(n, dtype=np.float64)
-
-        for force in self.body_forces:
-            fe = self.domain.assemble_load_vector(force)
-            f += np.asarray(fe.getArray(), dtype=np.float64)
-
-        for load in self.nodal_loads:
-            dofs = np.asarray(load.dofs, dtype=np.int64)
-            vals = np.asarray(load.force, dtype=np.float64)
-            if len(dofs) != len(vals):
-                raise ValueError(
-                    f"Nodal load dof/value length mismatch: {len(dofs)} != {len(vals)}"
-                )
-            f[dofs] += vals
-
-        return f
-
-    def _compute_free_dofs(self, n_dof: int) -> np.ndarray:
-        """Return sorted array of unconstrained DOF indices."""
-        constrained: set = set()
+    def _prescribed_displacements(self) -> Dict[int, float]:
+        """Constrained DOF index -> prescribed value; two different values for one DOF are an error."""
+        prescribed: Dict[int, float] = {}
         for bc in self.dirichlet_conditions:
-            constrained.update(bc.dofs)
-        return np.array(sorted(set(range(n_dof)) - constrained), dtype=np.int64)
+            for dof in bc.dofs:
+                if not np.isclose(prescribed.setdefault(dof, bc.value), bc.value):
+                    raise ValueError(f"Conflicting values for DOF {dof}: {prescribed[dof]} vs {bc.value}")
+        return prescribed

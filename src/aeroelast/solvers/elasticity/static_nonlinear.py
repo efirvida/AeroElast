@@ -348,29 +348,6 @@ class StaticNonlinearSolver(Solver):
     # Internal helpers
     # ------------------------------------------------------------------
 
-    def _build_f_ext(self) -> np.ndarray:
-        """Assemble the external force vector from body + nodal loads."""
-        n = self.domain.dofs_count
-        f = np.zeros(n, dtype=np.float64)
-
-        # Distributed/body loads
-        for force in self.body_forces:
-            fe = self.domain.assemble_load_vector(force)
-            f += np.asarray(fe.getArray(), dtype=np.float64)
-
-        # Concentrated nodal loads
-        for load in self.nodal_loads:
-            dofs = np.asarray(load.dofs, dtype=np.int64)
-            vals = np.asarray(load.force, dtype=np.float64)
-            if len(dofs) != len(vals):
-                raise ValueError(
-                    "Nodal load dof/value length mismatch in nonlinear solver: "
-                    f"{len(dofs)} != {len(vals)}"
-                )
-            f[dofs] += vals
-
-        return f
-
     def _collect_dirichlet_dofs(self) -> np.ndarray:
         """Collect all constrained DOF indices from Dirichlet BCs."""
         dofs: List[int] = []

@@ -25,7 +25,7 @@ Follows the closure of L5 (`l5-two-way.md` L317, L331, L332). L5 stays closed wh
 | M3 | installation guide and theory chapters | done, reviewed by the parent | `docs/getting-started/`, `docs/theory/` |
 | M7 | defects found while the theory was checked against the code (list in L4) | done, 5d545642; (d) in Rust pending | `src/aeroelast/solvers/fsi/rotor.py` |
 | M5 | user guide with two examples that run, configuration (250 defaults checked by script) and command reference | done, reviewed by the parent | `docs/user-guide/`, `docs/reference/`, `examples/` |
-| M8 | defects found by running the documented features (list in L11): silent wrong results first, then crashes; the guide is corrected with each | running | `src/aeroelast` |
+| M8 | defects found by running the documented features (L11): 13 confirmed and fixed, 4 more found on the way; PLANE refused, SHELL everywhere | done, reviewed by the parent (L13) | `src/aeroelast`, `tests/software/` |
 | M6 | developer guide, README, documentation index, changelog, citation file; superseded and Spanish records moved out of the reader's path | waits M3 - M5 | |
 | M4 | validation report: elements to rigid aerodynamics and analytic cases written, 21 figures read critically; coupled, dynamic and nonlinear chapters wait D5, N3 | first part done | `docs/validation-report/` |
 | E1 | why the quadrilateral shell is stiffer than published on coarse curved meshes | done (L9, L10) | `logs/quad_element/` |
@@ -86,3 +86,7 @@ Tracked case files without these keys are pinned to the old values, so that a st
 - L12 (2026-12-28) E2 read, figure examined by the parent. Not adopted: curved coarse meshes improve (roof N=4 0.772 -> 0.958), but the present element IS the published MITC4/D on flat distorted meshes (within 0.06 %) and the
   revised one misses the published MITC4+/D by up to 4 %, loses 7.5 % on a trapezoidal cantilever and is 41 % too soft on a mirrored distorted roof at N=4. The paper's Eq. (B.2) as printed fails the patch test (1.8e-3). Blade
   N20: <= 0.21 %. Asking the authors would settle it. The report states this for the reader (chapter 1).
+- L13 (2026-12-28) M8 done. The BEM output, twist, thrust and torque of the validated case and the rotor K, M, K_G are bit-identical to before (worker's check on one shared mesh, at rest and in one bent state). `family: PLANE`
+  failed for every case and was the default of non-blade meshes: now refused, SHELL is the only family. OPEN, reported and not fixed: Rust double free in `static_linear.rs` when CG and GMRES both fail; the
+  modal solver on some flat rectangular meshes finds a singular matrix (free rotation about the normal); `coupling.restart_max_time_gap` never reaches the solver; two misplaced keys in `parked_v50/solid_v50.yaml`; the
+  coupling node order differs between processes. The long tests of M2 (11802636) run on a tree that changed under them: a full suite is needed at the end.

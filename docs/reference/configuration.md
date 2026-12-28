@@ -22,8 +22,9 @@ of its case and the two are the same.
 
 **Misspelled keys.** An unknown key is an error in `solver.rotor`, `solver.newmark`, `solver.damping`, `mesh.file`,
 `mesh.export_parts` and in the `bem` block of the structure file. In the aerodynamics file it gives a warning and is listed in
-`bem_unread_case_keys.json`. **Everywhere else it is ignored without a message**, including the other blocks of the structure file and
-the parameters of `GmshBladeMesh`. When a setting seems to do nothing, check its spelling first.
+`bem_unread_case_keys.json`. In every other block of the structure file, the parameters of the mesh generator included, it is ignored and
+one warning at the start lists all such keys with their place. The `params` of a node set and the mesh parameters of the aerodynamics
+file are not checked.
 
 ---
 
@@ -79,7 +80,7 @@ Leave the block out for a blade mesh: the laminates come from the blade file. If
 
 | Key | Type | Default | Unit | Validated | Meaning |
 |---|---|---|---|---|---|
-| `elements.family` | `SHELL`, `PLANE` | `SHELL` for blade and rotor meshes, `PLANE` otherwise | | `SHELL` | `PLANE` is a two-dimensional membrane with two degrees of freedom per node |
+| `elements.family` | `SHELL` | `SHELL` | | `SHELL` | the only family. `PLANE`, found in old files, is refused: a flat shell loaded in its own plane is in plane stress |
 | `elements.thickness` | number | `null` | m | — | shell thickness; needed for `SHELL` with a `material` block |
 | `elements.span_direction` | vector | `[0, 0, 1]` for a blade or rotor mesh without `material`, `null` otherwise | | `[0, 0, 1]` | axis from which the fibre angles are measured. It turns with the cone |
 | `elements.shear_correction` | number | `null` | | — | **no effect** on a solution. Used only when a uniform isotropic shell is exported to CalculiX (then 5/6 if null) |
@@ -94,7 +95,7 @@ Leave the block out for a blade mesh: the laminates come from the blade file. If
 | `solver.continuation_steps` | int | `null` = 8 | | — | `NonlinearStatic` | initial number of load steps. Use 16 to 32 for a blade |
 | `solver.continuation_max_steps` | int | `null` = 64 | | — | `NonlinearStatic` | most load steps, halved ones included |
 | `solver.diagnostics` | bool | `null` = false | | — | `NonlinearStatic` | one line per load step in the log |
-| `solver.total_time` | number | `null` | s | — | `LinearDynamic` | duration. In a coupled run the preCICE file decides; a different value here only gives a warning |
+| `solver.total_time` | number | `null` | s | — | `LinearDynamic` | end time. In a coupled run the preCICE file decides; a different value here only gives a warning |
 | `solver.time_step` | number | `null` | s | — | `LinearDynamic` | time step; as above |
 | `solver.use_critical_dt` | bool | `false` | | — | `LinearDynamic` | derive the step from the highest frequency |
 | `solver.safety_factor` | number in (0, 1] | `0.8` | | — | `LinearDynamic` | factor on that step |
@@ -121,14 +122,14 @@ Leave the block out for a blade mesh: the laminates come from the blade file. If
 | `LinearDynamicFSIRotorCorotational` | another name for the same solver | as above |
 | `LinearDynamicFSI` | non-rotating structure coupled through preCICE | available, not validated |
 | `StressStiffenedDynamicFSI` | the same, stiffness updated with the stress | available, not validated |
-| `BEMStandalone` | loads of the rigid rotor on a mesh | loads agree with the validated engine; the run stops with an error at its last output, see [Outputs](../user-guide/05-outputs.md#bemstandalone) |
-| `LinearDynamic` | transient without coupling | **do not use**: it ignores the loads of the case and returns zero displacement |
+| `BEMStandalone` | loads of the rigid rotor on a mesh | loads agree with the validated engine; see [Outputs](../user-guide/05-outputs.md#bemstandalone) |
+| `LinearDynamic` | transient without coupling | constant loads applied suddenly; checked on a cantilever, not on a blade |
 | `AeroFSI`, `BEMFSI` | aerodynamic participant from `aeroelast` | experimental; use `aeroelast-bem-fsi` |
 
 When the file has a `bem` or an `aero` block and no `solver.type`, the type becomes `BEMFSI` or `AeroFSI`.
 
 **From Python only.** The nonlinear static solver has the further options `scheme` (`newton`, the default, or `ul`), `newton_rtol`
-(1e-5), `newton_etol` (1e-10) and `newton_max_it` (25). In a YAML file they are ignored without a message; see
+(1e-5), `newton_etol` (1e-10) and `newton_max_it` (25). In a YAML file they are ignored, with a warning; see
 [Python API](python-api.md#nonlinear-static).
 
 #### `solver.newmark`
@@ -140,7 +141,7 @@ When the file has a `bem` or an `aero` block and no `solver.type`, the type beco
 
 #### `solver.damping`
 
-Rayleigh damping, $\mathbf C = \eta_k\mathbf K + \eta_m\mathbf M$. **Without this block a coupled run has no structural damping.** With it, and
+For the coupled solvers and `LinearDynamic`. Rayleigh damping, $\mathbf C = \eta_k\mathbf K + \eta_m\mathbf M$. **Without this block a coupled run has no structural damping.** With it, and
 without `eta_m` and `eta_k`, the two coefficients follow from a modal analysis at the start.
 
 | Key | Type | Default | Unit | Validated | Meaning |
@@ -179,8 +180,11 @@ For `LinearDynamicFSIRotor`.
 | `solver.rotor.send_omega_to_precice` | bool | `true` | | `true` | write the live speed. `false` writes the initial value in every window |
 | `solver.rotor.send_velocity_to_precice` | bool | `null` = true | | — | write the structural velocity. Must agree with `bem.structural_velocity` and the preCICE file |
 | `solver.rotor.velocity_write_data` | string | `Velocity` | | — | its preCICE name |
+| `solver.rotor.omega_mesh_name` | string | `GlobalSolidMesh` | | — | preCICE mesh of one vertex that carries the rotor speed |
+| `solver.rotor.omega_write_data` | string | `AngularVelocity` | | — | preCICE name of the rotor speed |
 | `solver.rotor.omega_rebuild_rel_high` | number | `0.005` | | — | relative change of ω² that rebuilds the rotation-dependent matrices soon after a rebuild |
 | `solver.rotor.omega_rebuild_rel_low` | number | `0.003` | | — | the same, later than ten steps after a rebuild |
+| `solver.rotor.ksp_omega_threshold` | number | `1e-4` | rad/s | — | smallest speed used as the reference of those relative changes; keeps them finite near standstill |
 | `solver.rotor.kg_update_interval` | int | `0` | windows | `0` | check the stress stiffness only every N windows; 0 = no such restriction |
 | `solver.rotor.kg_use_deformed_coords` | bool | `false` | | `false` | stress stiffness on the deformed shape. Led to divergence in a test: leave it off |
 | `solver.rotor.kg_deflection_rebuild_rel_high` | number | `0.01` | | — | rebuild threshold of that option |
@@ -197,12 +201,12 @@ For `LinearDynamicFSIRotor`.
 | Key | Type | Default | Unit | Validated | Meaning |
 |---|---|---|---|---|---|
 | `boundary_conditions.dirichlet[].nodeset` | string | required | | `RootNodes` | nodes to fix |
-| `boundary_conditions.dirichlet[].value` | number | `0.0` | m, rad | `0.0` | write 0. The static solvers treat every listed node as fixed at zero, whatever the value |
-| `boundary_conditions.dirichlet[].components` | list | `null` | | — | **no effect**: all degrees of freedom of the node are fixed |
-| `boundary_conditions.body_forces[].value` | vector | required | m/s² | — | acceleration; multiplied by the density of the material. `[0, 0, -9.81]` is the weight. Static solvers only |
+| `boundary_conditions.dirichlet[].value` | number | `0.0` | m, rad | `0.0` | imposed displacement or rotation. Other than 0 only with `LinearStatic`; the other solvers stop with an error |
+| `boundary_conditions.dirichlet[].components` | list | `null` | | — | what to fix: 0, 1, 2 the displacements along x, y, z; 3, 4, 5 the rotations about x, y, z. `null` = all of them |
+| `boundary_conditions.body_forces[].value` | vector | required | m/s² | — | acceleration; multiplied by the density of the material. `[0, 0, -9.81]` is the weight. Static solvers and `LinearDynamic` only |
 | `loads.nodal[].nodeset` | string | `null` | | — | the total is shared equally by the nodes of the set |
 | `loads.nodal[].node` | int | `null` | | — | a single node instead. Give exactly one of the two |
-| `loads.nodal[].value` | list | required | N, N m | — | `[Fx, Fy, Fz]`, or six values with moments for a shell. Static solvers only |
+| `loads.nodal[].value` | list | required | N, N m | — | `[Fx, Fy, Fz]`, or six values with moments for a shell. Static solvers and `LinearDynamic` only |
 
 ### `coupling`
 
@@ -227,9 +231,9 @@ For `LinearDynamicFSIRotor`.
 | `output.write_interval` | number | `0.0` | s | `2.0` | time between checkpoints (fields and restart data); 0 = none. Use a multiple of the time step |
 | `output.start_from` | `startTime`, `latestTime`, `firstTime` | `startTime` | | `startTime` | `startTime`: from rest; `latestTime`: from the last checkpoint; `firstTime`: from rest, at the time of the first checkpoint. See [Restart](../user-guide/05-outputs.md#restart) |
 | `output.start_time` | number | `0.0` | s | — | time label of a start from rest |
-| `output.save_deformed_mesh` | bool | `true` | | `false` | write the deformed mesh with each checkpoint. **Set `false` if you may restart** |
+| `output.save_deformed_mesh` | bool | `true` | | `false` | write the deformed mesh with each checkpoint, for other programs. A restart does not read it |
 | `output.deformed_mesh_scale` | number | `1.0` | | — | factor on the displacement in the checkpoint geometry. Display only: leave it at 1 |
-| `output.write_initial_state` | bool | `true` | | — | meant for a checkpoint at t = 0; the coupled solvers write none |
+| `output.write_initial_state` | bool | `true` | | — | checkpoint at t = 0 of `LinearDynamic`; the coupled solvers write none |
 | `output.write_vtk` | bool | `true` | | `true` | **no effect** |
 | `output.vtk_file` | path | `null` | | — | **no effect** |
 
@@ -307,9 +311,9 @@ The block accepts all the keys of a rotor. The others matter only for `BEMStanda
 | `bem.tilt` | number | `0.0` | deg | `-6.0` | negative = rotor facing up, for an upwind machine |
 | `bem.precone` | number | `0.0` | deg | `-4.0` | negative = tip upwind |
 | `bem.cone_structure` | bool | `true` | | `true` | the coupling mesh is coned too. The same as in the structure file |
-| `bem.hub_radius` | number | `0.0` | m | `3.97` | centre of the cone, `[0, 0, -hub_radius]`. The same as in the structure file. The *radii* of the aerodynamics come from the hub diameter in the blade file, not from this key |
+| `bem.hub_radius` | number | `0.0` | m | `3.97` | centre of the cone, `[0, 0, -hub_radius]`. The same as in the structure file. The *radii* of the aerodynamics come from the hub diameter in the blade file, not from this key; a different value gives a warning |
 | `bem.hub_height` | number | `150.0` | m | `150.0` | matters only with shear |
-| `bem.n_blades` | int | `3` | | `3` | **no effect**: the number of blades is read from the blade file |
+| `bem.n_blades` | int | `3` | | `3` | **not used**: the number of blades is read from the blade file. A different value gives a warning |
 | `bem.azimuth` | number | `0.0` | deg | — | azimuth of the modelled blade when the rotor angle is zero; 0 = up |
 | `bem.air_density` | number | `1.225` | kg/m³ | `1.225` | |
 | `bem.dynamic_viscosity` | number | `1.81206e-05` | Pa s | `1.81206e-05` | for the Reynolds number |
@@ -450,14 +454,14 @@ Also accepted: `hub_diameter`, `rotor_diameter` (other ways to give the hub radi
 | `SquareShapeMesh.height` | number | required | m | |
 | `SquareShapeMesh.nx` | int | required | | elements along x |
 | `SquareShapeMesh.ny` | int | required | | elements along y |
-| `SquareShapeMesh.quadratic` | bool | `false` | | not for quadrilateral shells: it stops the program |
+| `SquareShapeMesh.quadratic` | bool | `false` | | not for shells: it stops with an error |
 | `SquareShapeMesh.triangular` | bool | `false` | | |
 | `BoxSurfaceMesh.center` | point | required | m | surface of a box |
 | `BoxSurfaceMesh.dims` | vector | required | m | |
 | `BoxSurfaceMesh.nx` | int | required | | |
 | `BoxSurfaceMesh.ny` | int | required | | |
 | `BoxSurfaceMesh.nz` | int | required | | |
-| `BoxSurfaceMesh.quadratic` | bool | `false` | | |
+| `BoxSurfaceMesh.quadratic` | bool | `false` | | as above |
 | `BoxSurfaceMesh.triangular` | bool | `false` | | |
 | `MultiFlapMesh.n_flaps` | int | required | | flaps on a common base, in the xy plane |
 | `MultiFlapMesh.flap_width` | number | required | m | |
@@ -468,7 +472,7 @@ Also accepted: `hub_diameter`, `rotor_diameter` (other ways to give the hub radi
 | `MultiFlapMesh.ny_flap` | int | `20` | | |
 | `MultiFlapMesh.nx_base_segment` | int | `10` | | |
 | `MultiFlapMesh.ny_base` | int | `2` | | |
-| `MultiFlapMesh.quadratic` | bool | `false` | | |
+| `MultiFlapMesh.quadratic` | bool | `false` | | as above |
 
 The node sets of each generator are listed in [Meshes](../user-guide/02-meshes.md#node-sets).
 
@@ -480,11 +484,11 @@ The node sets of each generator are listed in [Meshes](../user-guide/02-meshes.m
 |---|---|---|
 | structure | `solver.atol`, `rtol`, `stol`, `max_it`, `continuation`, `diagnostics_every`, `debug_interface`, `solver_type` | one warning that names them |
 | structure | `solver.rotor.force_jump_factor`, `solver.rotor.transform_displacement_to_inertial` | nothing |
-| structure | `boundary_conditions.dirichlet[].components`, `coupling.force_max_cap`, `output.write_vtk`, `output.vtk_file` | nothing |
+| structure | `coupling.force_max_cap`, `output.write_vtk`, `output.vtk_file` | nothing |
 | structure | `mesh.generator.coupling_node_set` | nothing; the wetted surface is `coupling.boundaries` |
 | structure | `elements.shear_correction`, `elements.drilling_scale`, `solver.nl_*` | nothing; used by the CalculiX export only |
 | structure | `bem.polar_source`, `bem.include_pitching_moment` | nothing |
-| aerodynamics | `bem.n_blades` | nothing; the blade file decides |
+| aerodynamics, `BEMStandalone` | `bem.n_blades` | a warning when it differs from the blade file, which decides |
 | aerodynamics | any key that is not listed on this page, for example `bem.include_pitching_moment` | a warning, and `bem_unread_case_keys.json` |
 
 **Refused.** These keys and values existed once and stop the program with an explanation: solver type `LinearDynamicFSIRotorInertial`;

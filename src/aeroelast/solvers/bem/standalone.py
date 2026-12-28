@@ -130,8 +130,8 @@ class BEMStandaloneSolver:
             blade_file,
             default_re=float(self._bem_cfg.get("default_re", 1e7)),
             neuralfoil_model=self._bem_cfg.get("neuralfoil_model", "large"),
-            hub_radius=float(self._bem_cfg.get("hub_radius", 0.0)),
-            n_blades=int(self._bem_cfg.get("n_blades", 3)),
+            hub_radius=self._bem_cfg.get("hub_radius"),
+            n_blades=self._bem_cfg.get("n_blades"),
             viterna_ar=float(self._bem_cfg.get("viterna_ar", 17.0)),
             viterna_confidence_threshold=float(
                 self._bem_cfg.get("viterna_confidence_threshold", 0.5)
@@ -177,31 +177,14 @@ class BEMStandaloneSolver:
                 import meshio
 
                 coords = self.mesh.coords_array
-                # Build cell connectivity for meshio
-                cells = []
+                node_index = self.mesh.node_id_to_index
+                cell_blocks: Dict[str, list] = {}
                 for elem in self.mesh.elements:
-                    n_nds = len(elem.connectivity)
-                    if n_nds == 3:
-                        cell_type = "triangle"
-                    elif n_nds == 4:
-                        cell_type = "quad"
-                    elif n_nds == 6:
-                        cell_type = "triangle6"
-                    elif n_nds == 8:
-                        cell_type = "quad8"
-                    else:
-                        continue
-                    cells.append((cell_type, [elem.connectivity]))
-
-                # Group by cell type
-                cell_blocks: dict[str, list] = {}
-                for ctype, conn in cells:
-                    cell_blocks.setdefault(ctype, []).append(conn[0])
-                meshio_cells = [(k, np.array(v)) for k, v in cell_blocks.items()]
+                    cell_blocks.setdefault(elem.element_type.name, []).append([node_index[i] for i in elem.node_ids])
 
                 m = meshio.Mesh(
                     points=coords,
-                    cells=meshio_cells,
+                    cells=list(cell_blocks.items()),
                     point_data={"Force": self.nodal_forces},
                 )
                 m.write(str(out / "bem_nodal_forces.vtu"))

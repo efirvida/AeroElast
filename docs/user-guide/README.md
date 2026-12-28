@@ -31,6 +31,6 @@ If you are new, read page 1 and run its example. Page 4 assumes pages 1 and 2.
 | `LinearDynamicFSI`, `StressStiffenedDynamicFSI`: non-rotating structures | available, not validated |
 | Coupling with OpenFOAM or another CFD code | available, not validated |
 | `AeroFSI` with a vortex lattice method | experimental, not validated |
-| `LinearDynamic`: transient without coupling | **does not work**; see [page 3](03-structural-analyses.md#transient-analysis) |
+| `LinearDynamic`: transient without coupling, constant loads | checked on a cantilever, not on a blade; see [page 3](03-structural-analyses.md#transient-analysis) |
 
 The numbers are in the [validation report](../validation-report/README.md).

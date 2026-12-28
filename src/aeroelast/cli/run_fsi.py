@@ -93,7 +93,7 @@ coupling:
 @SURFACES@
 """
 
-_PLANE_HEAD = """# FSI Simulation Configuration
+_ISOTROPIC_HEAD = """# FSI Simulation Configuration
 # ============================
 mesh:
   source: "generator"   # or "file", with  file: {path: "mesh.h5", format: "auto"}
@@ -135,7 +135,7 @@ boundary_conditions:
   dirichlet:
     - nodeset: "bottom"   # Name of node set in mesh
       value: 0.0
-  body_forces: []         # - value: [0, -9810, 0]
+  body_forces: []         # - value: [0, -9.81, 0]   # acceleration [m/s2], times the density; static solvers and LinearDynamic
 
 coupling:
   participant: "Solid"
@@ -189,7 +189,7 @@ _BLADE_GENERATORS = {
 """,
 }
 
-_PLANE_GENERATORS = {
+_ISOTROPIC_GENERATORS = {
     "SquareShapeMesh": """  generator:
     type: "SquareShapeMesh"
     params:
@@ -197,7 +197,7 @@ _PLANE_GENERATORS = {
       height: 1.0      # Height in Y direction [m]
       nx: 4            # Elements in X direction
       ny: 26           # Elements in Y direction
-      quadratic: true  # Use quadratic elements
+      quadratic: false  # the shell elements are linear
       triangular: false
 """,
     "BoxSurfaceMesh": """  generator:
@@ -223,14 +223,14 @@ _PLANE_GENERATORS = {
       ny_flap: 26          # Elements per flap height
       nx_base_segment: 10  # Elements in base segments
       ny_base: 2           # Elements in base height
-      quadratic: true
+      quadratic: false
 """,
 }
 
-GENERATOR_TEMPLATES = {**_PLANE_GENERATORS, **_BLADE_GENERATORS}
+GENERATOR_TEMPLATES = {**_ISOTROPIC_GENERATORS, **_BLADE_GENERATORS}
 
 # node sets of the wetted surface of each non-blade generator
-_PLANE_SURFACES = {
+_ISOTROPIC_SURFACES = {
     "SquareShapeMesh": ("left", "top", "right"),
     "BoxSurfaceMesh": ("left", "right", "front", "back", "top"),
     "MultiFlapMesh": ("flaps_left", "flaps_top", "flaps_right"),
@@ -257,13 +257,10 @@ def render_template(generator_type: str = "GmshBladeMesh") -> str:
         if rotor:
             text = text.replace("the blade root is at z = 0, the hub centre at z = -hub_radius", "the hub centre is the origin")
     else:
-        text, interval = _PLANE_HEAD + _OUTPUT_TAIL, "0.1"
-        box = generator_type == "BoxSurfaceMesh"
+        text, interval = _ISOTROPIC_HEAD + _OUTPUT_TAIL, "0.1"
         values = {
-            "@ELEMENTS@": '  family: "SHELL"    # "PLANE" for 2D, "SHELL" for 3D shell\n  thickness: 0.1     # m'
-            if box
-            else '  family: "PLANE"    # "PLANE" for 2D, "SHELL" for 3D shell (which needs a thickness)',
-            "@SURFACES@": _items(_PLANE_SURFACES[generator_type]),
+            "@ELEMENTS@": '  family: "SHELL"\n  thickness: 0.1     # m',
+            "@SURFACES@": _items(_ISOTROPIC_SURFACES[generator_type]),
         }
     values["@GENERATOR@"] = GENERATOR_TEMPLATES[generator_type].rstrip("\n")
     values["@INTERVAL@"] = interval

@@ -23,8 +23,7 @@ results without going through files.
 | Failure criteria | `tsai_wu_failure_index`, `hashin_failure_indices`, `max_stress_failure_index`, `evaluate_ply_failure`, `FailureMode`, `FailureResult` |
 | Elements | `ElementFamily` |
 
-Which of these are validated: see the [table of solver types](configuration.md#solver). `LinearDynamicSolver` does not give usable
-results.
+Which of these are validated: see the [table of solver types](configuration.md#solver).
 
 ## Run a case file
 
@@ -151,7 +150,13 @@ data = {"U": linear.u.reshape(-1, 6)[:, :3], "von_mises_top": fields["TOP_von_mi
 meshio.Mesh(mesh.coords_array, list(cells.items()), point_data=data).write("strip.vtu")
 ```
 
-Use these lines for a static result: the solver's own methods `write_results` and `compute_stresses` fail at present.
+The solvers have shortcuts for a file and for one layer:
+
+```python
+linear.write_results("strip.vtk", include_stresses=True)
+top = linear.compute_stresses(location="top")          # nodal; top.sigma_xx, top.von_mises, ...
+strain = linear.compute_strains(location="top")
+```
 
 ## Blade mesh
 

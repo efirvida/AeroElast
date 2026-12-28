@@ -22,9 +22,10 @@ Example YAML configuration:
       time_step: 0.001
 """
 
+import difflib
 import logging
 import xml.etree.ElementTree as ET
-from dataclasses import dataclass, field
+from dataclasses import asdict, dataclass, field, fields
 from enum import Enum
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Union
@@ -209,8 +210,8 @@ class MaterialType(str, Enum):
 class ElementFamily(str, Enum):
     """Element family type.
 
-    Supported families: ``PLANE`` (2-D plane stress/strain) and ``SHELL``
-    (3-D shell).
+    Only ``SHELL`` has elements.  ``PLANE`` (two-dimensional) is a name that old
+    case files may carry; a case that asks for it is refused.
     """
 
     PLANE = "PLANE"
@@ -446,11 +447,15 @@ class RotorConfig:
     include_centrifugal: bool = True
     include_coriolis: bool = True
     include_euler: bool = True
+    # Smallest rotor speed [rad/s] used as the reference of the relative change that rebuilds K_G and K_SP
+    ksp_omega_threshold: float = 1e-4
     kg_update_interval: int = 0
     use_corotational_kt: bool = False
     kt_coro_update_freq: int = 1
     force_ramp_time: float = 0.0
     send_omega_to_precice: bool = True
+    omega_mesh_name: str = "GlobalSolidMesh"  # preCICE mesh of one vertex that carries the rotor speed
+    omega_write_data: str = "AngularVelocity"
     # None = solver default: on for the corotational rotor solver, off for the stress-stiffened
     # solver (odd/tasks/l5-two-way.md L62).
     send_velocity_to_precice: Optional[bool] = None
@@ -499,11 +504,14 @@ class RotorConfig:
             "include_centrifugal": self.include_centrifugal,
             "include_coriolis": self.include_coriolis,
             "include_euler": self.include_euler,
+            "ksp_omega_threshold": self.ksp_omega_threshold,
             "kg_update_interval": self.kg_update_interval,
             "use_corotational_kt": self.use_corotational_kt,
             "kt_coro_update_freq": self.kt_coro_update_freq,
             "force_ramp_time": self.force_ramp_time,
             "send_omega_to_precice": self.send_omega_to_precice,
+            "omega_mesh_name": self.omega_mesh_name,
+            "omega_write_data": self.omega_write_data,
             "send_velocity_to_precice": self.send_velocity_to_precice,
             "velocity_write_data": self.velocity_write_data,
             "force_jump_factor": self.force_jump_factor,
@@ -589,6 +597,15 @@ class BEMConfig:
     # otherwise); the key absent is legal without it, and on a mesh without skin elements it falls back to the ring by name (fsi_participant.py).
     twist_estimator: str = "flat_cut"
     include_pitching_moment: bool = True
+
+    def as_given(self) -> Dict[str, Any]:
+        """The block as a dict, without a blade count or hub radius that the case file does not state."""
+        block = asdict(self)
+        stated = getattr(self, "_stated_keys", block)
+        for key in ("n_blades", "hub_radius"):
+            if key not in stated:
+                del block[key]
+        return block
 
 
 def require_wind_speed(value: Optional[float]) -> float:
@@ -797,6 +814,11 @@ class ElementConfig:
         )
         if self.family not in valid_families:
             raise ValueError(f"Invalid element family: {self.family}")
+        if self.family == ElementFamily.PLANE.value:
+            raise ValueError(
+                "elements.family: PLANE is not available, the two-dimensional elements were removed. Use SHELL with a "
+                "thickness: a flat shell loaded in its own plane is in plane stress"
+            )
 
 
 @dataclass
@@ -944,7 +966,8 @@ class DirichletBCConfig:
 
     nodeset: str
     value: float = 0.0
-    components: Optional[List[int]] = None  # Optional: specific DOF components
+    # Components to fix, counted from 0: displacements 0, 1, 2 and, for a shell, rotations 3, 4, 5.  None = all of them.
+    components: Optional[List[int]] = None
 
 
 @dataclass
@@ -1102,6 +1125,113 @@ class PostprocessConfig:
                     self.watchpoint_files.append(f)
 
 
+# =============================================================================
+# Keys of a structure file
+# =============================================================================
+
+
+def _names(cls, *more: str) -> frozenset:
+    return frozenset(f.name for f in fields(cls)) | frozenset(more)
+
+
+#: Parameters each mesh generator reads.  ``precone`` is read for every blade mesh, to refuse a value that differs from
+#: ``bem.precone``; the keys of retired options are listed because the generator refuses them with an explanation.
+GENERATOR_PARAM_KEYS: Dict[str, frozenset] = {
+    MeshGeneratorType.SQUARE.value: _names(SquareMeshParams),
+    MeshGeneratorType.BOX.value: _names(BoxMeshParams),
+    MeshGeneratorType.MULTIFLAP.value: _names(MultiFlapMeshParams),
+    MeshGeneratorType.BLADE.value: _names(
+        BladeMeshParams, "n_samples", "span_grading", "airfoil_spacing", "refine_tip", "max_bay_length", "laminate_per_row",
+        "include_webs", "h_range", "min_band_elements", "min_band_fraction", "airfoil_dir", "excel_file", "precone",
+    ),
+    MeshGeneratorType.GMSH_BLADE.value: _names(
+        GmshBladeMeshParams, "span_aspect", "h_range", "min_band_elements", "min_band_fraction", "eta_bounds", "excel_file",
+        "precone",
+    ),
+    MeshGeneratorType.ROTOR.value: _names(
+        RotorMeshParams, "n_samples", "airfoil_spacing", "include_webs", "airfoil_dir", "hub_diameter", "rotor_diameter",
+        "excel_file", "precone",
+    ),
+}
+
+# Block -> keys read in it; "[]" marks a list of blocks.  ``solver.rotor``, ``solver.newmark``, ``solver.damping``, ``bem``,
+# ``mesh.file`` and ``mesh.export_parts`` are not here: an unknown key in them is an error already.
+_STRUCTURE_KEYS: Dict[str, frozenset] = {
+    "mesh": _names(MeshConfig, "output_vtk"),
+    "mesh.generator": _names(MeshGeneratorConfig, "coupling_node_set"),
+    "mesh.node_sets[]": _names(NodeSetConfig),
+    "material": _names(MaterialConfig),
+    "elements": _names(ElementConfig),
+    "solver": _names(SolverConfig, *REMOVED_SOLVER_KEYS),
+    "boundary_conditions": _names(BoundaryConditionsConfig),
+    "boundary_conditions.dirichlet[]": _names(DirichletBCConfig),
+    "boundary_conditions.body_forces[]": _names(BodyForceConfig),
+    "loads": _names(LoadsConfig),
+    "loads.nodal[]": _names(NodalLoadConfig),
+    "coupling": _names(CouplingConfig, "interface"),
+    "coupling.interface": frozenset({"coupling_mesh", "write_data", "read_data"}),
+    "output": _names(OutputConfig),
+    "postprocess": _names(PostprocessConfig) - {"watchpoint_files"},
+    "performance": frozenset({"fluid_density", "flow_velocity"}),
+}
+
+
+def _blocks(data: Any, path: str) -> List[tuple]:
+    """``(printed path, mapping)`` of every block at ``path``."""
+    found = [("", data)]
+    for part in path.split("."):
+        name, is_list = part.removesuffix("[]"), part.endswith("[]")
+        nested = []
+        for prefix, node in found:
+            child = node.get(name) if isinstance(node, dict) else None
+            here = f"{prefix}.{name}" if prefix else name
+            if is_list:
+                nested += [(f"{here}[{i}]", item) for i, item in enumerate(child if isinstance(child, list) else [])]
+            else:
+                nested.append((here, child))
+        found = nested
+    return [(where, node) for where, node in found if isinstance(node, dict)]
+
+
+def unknown_case_keys(data: Dict[str, Any]) -> List[str]:
+    """Paths of the keys of a structure file that nothing reads, with the closest known name; empty for a correct file.
+
+    The files of the aerodynamic participants (a ``BEMFSI`` or ``AeroFSI`` type, stated or implied) have other keys and are
+    not checked here.
+    """
+    solver = data.get("solver") or {}
+    kind = solver.get("type") if isinstance(solver, dict) else None
+    aerodynamic = (SolverType.BEM_FSI.value, SolverType.AERO_FSI.value)
+    if kind in aerodynamic or (kind is None and ("aero" in data or "bem" in data)):
+        return []
+
+    blocks = [("", data, _names(FSISimulationConfig, "performance"))]
+    for path, known in _STRUCTURE_KEYS.items():
+        blocks += [(where, node, known) for where, node in _blocks(data, path)]
+    for where, params in _blocks(data, "mesh.generator.params"):
+        known = GENERATOR_PARAM_KEYS.get(data["mesh"]["generator"].get("type"))
+        if known is not None:
+            blocks.append((where, params, known))
+
+    unknown = []
+    for where, node, known in blocks:
+        for key in node:
+            if key not in known:
+                close = difflib.get_close_matches(str(key), sorted(known), n=1, cutoff=0.75)
+                hint = f" (did you mean {close[0]}?)" if close else ""
+                unknown.append(f"{where}.{key}{hint}" if where else f"{key}{hint}")
+    return unknown
+
+
+def warn_unknown_case_keys(data: Dict[str, Any]) -> None:
+    """Log one warning naming the keys of the structure file that nothing reads; nothing when there is none."""
+    unknown = unknown_case_keys(data)
+    if unknown:
+        logger.warning(
+            "Unknown keys in the case file, IGNORED (the case runs as if they were absent): %s", ", ".join(unknown)
+        )
+
+
 @dataclass
 class FSISimulationConfig:
     """Complete FSI simulation configuration."""
@@ -1165,6 +1295,8 @@ class FSISimulationConfig:
         FSISimulationConfig
             Validated configuration object.
         """
+        warn_unknown_case_keys(data)
+
         # Parse mesh configuration
         mesh_data = data.get("mesh", {})
         mesh_file = None
@@ -1244,10 +1376,7 @@ class FSISimulationConfig:
             # Composite blade: without it the fibre follows edge 0->1, which is chordwise.
             span_direction = [0.0, 0.0, 1.0]
         element_config = ElementConfig(
-            # a blade or a rotor is a shell; every other mesh keeps the plane default
-            family=elem_data.get(
-                "family", ElementFamily.SHELL.value if is_blade_mesh else ElementFamily.PLANE.value
-            ),
+            family=elem_data.get("family", ElementFamily.SHELL.value),
             thickness=elem_data.get("thickness"),
             span_direction=span_direction,
             shear_correction=elem_data.get("shear_correction"),
@@ -1439,6 +1568,7 @@ class FSISimulationConfig:
         bem_data = data.get("bem")
         if bem_data:
             bem_config = BEMConfig(**bem_data)
+            bem_config._stated_keys = frozenset(bem_data)
         if solver_config.type in (SolverType.BEM_STANDALONE.value, SolverType.BEM_FSI.value):
             require_wind_speed((bem_data or {}).get("wind_speed"))
 
@@ -1471,11 +1601,32 @@ class FSISimulationConfig:
             },
             "boundary_conditions": {
                 "dirichlet": [
-                    {"nodeset": bc.nodeset, "value": bc.value}
+                    {
+                        "nodeset": bc.nodeset,
+                        "value": bc.value,
+                        **({"components": list(bc.components)} if bc.components is not None else {}),
+                    }
                     for bc in self.boundary_conditions.dirichlet
+                ],
+                "body_forces": [{"value": bf.value} for bf in self.boundary_conditions.body_forces],
+            },
+            "loads": {
+                "nodal": [
+                    {
+                        "value": load.value,
+                        **({"nodeset": load.nodeset} if load.nodeset is not None else {"node": load.node}),
+                    }
+                    for load in self.loads.nodal
                 ],
             },
         }
+
+        # Solver options that differ from their defaults (the unread ones are not worth keeping)
+        written = {"type", "total_time", "time_step", "newmark", "damping", "rotor", *UNREAD_SOLVER_KEYS}
+        for option in fields(SolverConfig):
+            value = getattr(self.solver, option.name)
+            if option.name not in written and value != option.default:
+                result["solver"][option.name] = value
 
         # Add mesh specifics
         if self.mesh.file:
@@ -1518,8 +1669,10 @@ class FSISimulationConfig:
             result["elements"]["shear_correction"] = self.elements.shear_correction
         if self.elements.drilling_scale is not None:
             result["elements"]["drilling_scale"] = self.elements.drilling_scale
+        if self.elements.span_direction is not None:
+            result["elements"]["span_direction"] = list(self.elements.span_direction)
 
-        if self.material.G:
+        if self.material is not None and self.material.G:
             result["material"]["G"] = self.material.G
 
         if self.solver.newmark:
@@ -1592,6 +1745,12 @@ class FSISimulationConfig:
                 result["postprocess"]["watchpoint_file"] = self.postprocess.watchpoint_file
             if self.postprocess.plots:
                 result["postprocess"]["plots"] = self.postprocess.plots
+            for key in ("fluid_density", "flow_velocity"):
+                if getattr(self.postprocess, key) is not None:
+                    result["postprocess"][key] = getattr(self.postprocess, key)
+
+        if self.bem is not None:
+            result["bem"] = {key: value for key, value in self.bem.as_given().items() if value is not None}
 
         return result
 

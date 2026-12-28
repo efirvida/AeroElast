@@ -336,8 +336,13 @@ class LinearDynamicFSIRotorCorotationalSolver(LinearDynamicFSISolver):
         Mass-proportional Rayleigh damping. Default: 0.0
     solver.eta_k : float
         Stiffness-proportional Rayleigh damping. Default: 0.0
-    solver.solver_type : str
-        Linear solver type: "auto", "direct", "iterative". Default: "auto"
+    solver.rotor.omega_mesh_name : str
+        preCICE mesh of one vertex that carries the rotor speed. Default: "GlobalSolidMesh"
+    solver.rotor.omega_write_data : str
+        preCICE name of the rotor speed. Default: "AngularVelocity"
+    solver.rotor.ksp_omega_threshold : float
+        Smallest rotor speed [rad/s] used as the reference of the relative change
+        that rebuilds K_G and K_SP. Default: 1e-4
 
     Theoretical Limitations & Risks
     -------------------------------
@@ -514,14 +519,6 @@ class LinearDynamicFSIRotorCorotationalSolver(LinearDynamicFSISolver):
         self._force_max_magnitude: Optional[float] = float(_fmax) if _fmax is not None else None
         self._force_jump_factor: float = float(rotor_cfg.get("force_jump_factor", 1000.0))
         self._max_force_seen: float = 0.0  # running maximum |F_total| observed
-
-        # On restart, CFD may produce transient force spikes while it re-stabilizes.
-        # During the grace period, forces that exceed the jump factor are clamped
-        # to the last known maximum instead of aborting the simulation.
-        self._restart_force_grace_windows: int = int(
-            rotor_cfg.get("restart_force_grace_windows", 5)
-        )
-        self._restart_grace_remaining: int = 0
 
         # transform_displacement_to_inertial: If True, transforms displacement
         # from rotating frame to inertial frame using R(θ)·u before sending to preCICE.
@@ -1473,7 +1470,7 @@ class LinearDynamicFSIRotorCorotationalSolver(LinearDynamicFSISolver):
         if self.domain.spatial_dim == 2 and _iface_coords.shape[1] > 2:
             _iface_coords = _iface_coords[:, :2]
         self._interface_coords = _iface_coords
-        raw_dofs = np.array([self.domain._node_dofs_map[nid] for nid in sorted_node_ids])
+        raw_dofs = self._dofs_of_nodes(sorted_node_ids)
         if raw_dofs.ndim == 2 and raw_dofs.shape[1] > 3:
             self._interface_dofs = raw_dofs[:, :3].astype(int)
         else:

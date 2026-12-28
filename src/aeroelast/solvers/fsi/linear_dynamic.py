@@ -58,8 +58,6 @@ class LinearDynamicFSISolver(LinearDynamicSolver):
             Maximum force magnitude per node (for clipping).
         solver.force_ramp_time : float, optional
             Time over which to ramp forces from 0 to 1.
-        solver.solver_type : str, optional
-            Linear solver type: "auto", "direct", "iterative". Default: "auto".
         solver.damping.enabled : bool, optional
             Enable Rayleigh damping. Default: True.
         solver.damping.eta_m : float, optional
@@ -73,9 +71,7 @@ class LinearDynamicFSISolver(LinearDynamicSolver):
         solver.damping.mode_j : int, optional
             Second reference mode for auto-computation. Default: 2.
         solver.force_max_magnitude : float, optional
-            Absolute upper bound on total force magnitude (divergence check).
-        solver.force_jump_factor : float, optional
-            Relative spike detector threshold. Default: 1000.
+            Upper limit of the force on each node.
     """
 
     def __init__(self, mesh: MeshModel, fem_model_properties: Dict):
@@ -548,6 +544,14 @@ class LinearDynamicFSISolver(LinearDynamicSolver):
     # Utility
     # =========================================================================
 
+    def _dofs_of_nodes(self, node_ids) -> np.ndarray:
+        """Global DOF indices of the nodes, ``(n_nodes, dofs_per_node)``."""
+        dofs = self.domain._node_dofs_map
+        if dofs is None:  # a structure of one material: the assembler numbers the DOFs in the order of the nodes
+            n, index = self.domain.dofs_per_node, self.mesh_obj.node_id_to_index
+            return np.array([range(n * index[nid], n * (index[nid] + 1)) for nid in node_ids])
+        return np.array([dofs[nid] for nid in node_ids])
+
     def _is_primary_rank(self) -> bool:
         """Always True in serial."""
         return True
@@ -755,7 +759,7 @@ class LinearDynamicFSISolver(LinearDynamicSolver):
             interface_coords = interface_coords[:, :2]
         self._interface_coords = interface_coords
 
-        raw_dofs = np.array([self.domain._node_dofs_map[nid] for nid in sorted_node_ids])
+        raw_dofs = self._dofs_of_nodes(sorted_node_ids)
         # For shell elements (6 DOFs/node), keep only translational DOFs
         if raw_dofs.ndim == 2 and raw_dofs.shape[1] > 3:
             self._interface_dofs = raw_dofs[:, :3].astype(PETSc.IntType)

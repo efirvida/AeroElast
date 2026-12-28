@@ -32,10 +32,24 @@ boundary_conditions:
       value: 0.0
 ```
 
-This **fixes all the degrees of freedom** of the nodes, displacements and rotations. There is no hinge or roller yet: the key
-`components` is accepted and ignored. A value other than zero has no effect in a static analysis.
+This **fixes all the degrees of freedom** of the nodes, displacements and rotations. To fix some of them, list their numbers:
 
-A structure without support is singular; a modal analysis then needs at least enough supports to prevent rigid motion.
+```yaml
+    - nodeset: RootNodes
+      components: [0, 1, 2]     # a hinge: displacements fixed, rotations free
+```
+
+| Number | 0, 1, 2 | 3, 4, 5 |
+|---|---|---|
+| Fixes | displacement along $x$, $y$, $z$ | rotation about $x$, $y$, $z$ |
+
+**An imposed displacement.** With `LinearStatic`, `value` moves the listed components by that amount, in m or rad. Give `components` with it;
+without them the rotations get the same value. The other analyses stop with an error if a value is not zero.
+
+A static analysis needs enough supports to prevent every rigid motion, and says so if they are missing.
+
+A flat plate of quadrilateral elements does not resist the rotation about its own normal. If the supports leave it free, the program
+fixes it at the supported nodes and prints a line. The bending of the plate does not change.
 
 ## Loads
 
@@ -172,10 +186,26 @@ the first of eight load steps had not converged after a quarter of an hour. No r
 
 ## Transient analysis
 
-**`LinearDynamic` does not work at present.** It accepts a case and finishes without an error, but it ignores the loads of the case,
-and every displacement in its result is zero. Do not use it.
+`LinearDynamic` computes the motion after the loads of the case are applied **suddenly at the start**; they then stay constant. The structure
+starts at rest. Without damping it swings about the static deflection and reaches about twice its value.
 
-For the motion of a blade in time, use the [coupled rotor solver](04-rotor-with-bem.md). It is a different program part and it has been
-validated.
+```yaml
+solver:
+  type: LinearDynamic
+  total_time: 10.0     # s, end time
+  time_step: 0.01      # s; about 1/50 of the shortest period you want to resolve
+  damping: {zeta: 0.02}
+output:
+  write_interval: 0.1  # s, a multiple of the time step
+```
+
+- Loads and supports are written as for a static analysis. Loads that change in time have no key.
+- Without a `damping` block there is no damping.
+- The fields go to `output.folder`, one directory per output time; open `results.pvd` in ParaView. They hold displacement, velocity and
+  acceleration, no stresses. In Python, `solver.time_history` has the displacement at every step.
+- `start_from: latestTime` continues from the last output time. `total_time` is still the end time, not the remaining time.
+
+It is checked on a cantilever: mean, peak, period and damping of the motion agree with the static and modal solutions. It has not been
+validated on a blade. For a rotating blade in the wind use the [coupled rotor solver](04-rotor-with-bem.md).
 
 Next: [Rotor with BEM](04-rotor-with-bem.md).

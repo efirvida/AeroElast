@@ -1106,6 +1106,7 @@ class BEMFSIParticipant:
                 self._last_forces = forces
                 self._previous_iteration_forces = None
                 self._window_count += 1
+                iterations = self._iteration_count + 1  # the counter holds the repeated ones
                 self._iteration_count = 0
                 current_time = self._window_count * dt
 
@@ -1122,6 +1123,7 @@ class BEMFSIParticipant:
                         bem_result,
                         displacements,
                         current_time,
+                        iterations=iterations,
                     )
 
         adapter.finalize()
@@ -2523,6 +2525,7 @@ class BEMFSIParticipant:
         bem_result: BEMResult,
         displacements: np.ndarray,
         current_time: float,
+        iterations: int,
     ) -> None:
         """Log a diagnostic summary for this time window."""
         if len(displacements) == 0:
@@ -2540,7 +2543,7 @@ class BEMFSIParticipant:
             "| tip=(%.4f, %.4f, %.4f) mag=%.4f m | max_disp=%.4f m",
             current_time,
             self._window_count,
-            self._iteration_count,
+            iterations,
             bem_result.thrust * 1e-3,
             bem_result.torque * 1e-3,
             bem_result.power * 1e-3,
@@ -2625,8 +2628,8 @@ def build_from_config(
         blade_file,
         default_re=float(bem_cfg.get("default_re", 1e7)),
         neuralfoil_model=bem_cfg.get("neuralfoil_model", "large"),
-        hub_radius=float(bem_cfg.get("hub_radius", 0.0)),
-        n_blades=int(bem_cfg.get("n_blades", 3)),
+        hub_radius=bem_cfg.get("hub_radius"),
+        n_blades=bem_cfg.get("n_blades"),
         viterna_ar=float(bem_cfg.get("viterna_ar", 17.0)),
         viterna_confidence_threshold=float(bem_cfg.get("viterna_confidence_threshold", 0.5)),
     )

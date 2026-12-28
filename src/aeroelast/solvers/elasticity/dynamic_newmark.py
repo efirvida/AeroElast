@@ -10,19 +10,24 @@ from petsc4py import PETSc
 from rich.progress import track
 from slepc4py import SLEPc
 
-from aeroelast.core.bc import BodyForce, BoundaryConditionManager
+from aeroelast.core.bc import BoundaryConditionManager
 from aeroelast.core.mesh import MeshModel
 from aeroelast.solvers.checkpoint import CheckpointManager
 from aeroelast.solvers.solver import Solver
 
 
-# FIXME: This class is not well implemented
 class DynamicNewmarkSolver(Solver):
     """
     Transient structural solver using the Newmark-β scheme with PETSc KSP.
 
-    Integrates  M·ü + C·u̇ + K·u = F(t)  in time using the implicit
+    Integrates  M·ü + C·u̇ + K·u = F  in time using the implicit
     constant-average-acceleration method (β=0.25, γ=0.5 by default).
+
+    The body forces and nodal loads are applied suddenly at the start and stay
+    constant.  The structure starts at rest, or from the last checkpoint with
+    ``start_from: latestTime``.  ``total_time`` is the end time, also after a
+    restart.  The damping is C = η_k·K + η_m·M with the coefficients of the
+    ``damping`` block, or ``eta_k`` and ``eta_m`` given directly; none by default.
 
     Parameters
     ----------
@@ -32,6 +37,13 @@ class DynamicNewmarkSolver(Solver):
         Dictionary with material and element properties. Required ``solver``
         sub-keys: ``total_time``, and either ``time_step`` or
         ``use_critical_dt: true``.
+
+    Attributes
+    ----------
+    u, v, a : np.ndarray
+        Displacement, velocity and acceleration of all DOFs at the end time.
+    time_history : dict
+        Time -> displacement of all DOFs, for every step (``save_history``).
     """
 
     def __init__(self, mesh: MeshModel, fem_model_properties: Dict):
@@ -65,6 +77,7 @@ class DynamicNewmarkSolver(Solver):
         }
 
         params = dict(self.solver_params)
+        self._stated_eta = {key: params[key] for key in ("eta_m", "eta_k") if params.get(key) is not None}
         if "startFrom" in params and "start_from" not in params:
             params["start_from"] = params["startFrom"]
         if "startTime" in params and "start_time" not in params:
@@ -130,6 +143,12 @@ class DynamicNewmarkSolver(Solver):
                 deformed_mesh_scale=self.solver_params.get("deformed_mesh_scale", 1.0),
                 write_initial_state=write_initial_state,
             )
+
+    def close(self) -> None:
+        """Stop the checkpoint writer; while it runs the Python process does not end, not even after an error."""
+        writer = self._checkpoint_manager._async_writer if self._checkpoint_manager is not None else None
+        if writer is not None:
+            writer.shutdown()
 
     def _try_restore_checkpoint(self) -> Optional[Dict]:
         """Attempt to restore from latest checkpoint if start_from == 'latestTime'."""
@@ -212,184 +231,167 @@ class DynamicNewmarkSolver(Solver):
         omega_max = np.sqrt(eigval.real)
         return self.solver_params["safety_factor"] * 2.0 / omega_max
 
-    def solve(self) -> Tuple[PETSc.Vec, PETSc.Vec, PETSc.Vec]:
-        """Run the Newmark-β time integration loop."""
+    def solve(self) -> Tuple[np.ndarray, np.ndarray, np.ndarray]:
+        """Run the Newmark-β time integration loop.
+
+        Returns
+        -------
+        tuple of np.ndarray
+            Displacement, velocity and acceleration of all DOFs at the end time.
+        """
+        total_time = self.solver_params.get("total_time")
+        if total_time is None:
+            raise ValueError("solver.total_time is required: the end time of the transient analysis, in s")
+        if not self.solver_params["use_critical_dt"] and self.solver_params.get("time_step") is None:
+            raise ValueError("solver.time_step is required (in s) unless solver.use_critical_dt is true")
+
         K = self.domain.assemble_stiffness_matrix()
         M = self.domain.assemble_mass_matrix()
-        F = self.domain.assemble_load_vector(BodyForce([1.0, 1.0, 1.0]))
+        F = K.createVecRight()
+        F.setArray(self._build_f_ext())
+        bc_manager = BoundaryConditionManager(K, F, M, self.domain.dofs_per_node)
+        bc_manager.apply_dirichlet(self.dirichlet_conditions)
+        K, F, M = bc_manager.reduced_system
+        self.free_dofs = bc_manager.free_dofs
         C = self._create_damping_matrix(K, M)
 
-        bc_applier = BoundaryConditionManager(K, F, M)
-        bc_applier.apply_dirichlet(self.dirichlet_conditions)
-        K_red, F_red, M_red = bc_applier.reduced_system
-        C_red = bc_applier.reduce_matrix(C)
-        self.free_dofs = bc_applier.free_dofs
-
-        ksp = PETSc.KSP().create(self.comm)
-        ksp.setType("cg")
-        ksp.getPC().setType("ilu")
-        ksp.setFromOptions()
-
         if self.solver_params["use_critical_dt"]:
-            dt = self._compute_critical_timestep(K_red, M_red)
+            dt = self._compute_critical_timestep(K, M)
         else:
             dt = self.solver_params["time_step"]
+
+        u, v, a, t0, step0 = self._initial_state(K, C, M, F)
+        n_steps = int(np.ceil((total_time - t0) / dt - 1e-6))
+        if n_steps < 1:
+            raise ValueError(
+                f"solver.total_time = {total_time:g} s is the end time and the run starts at t = {t0:g} s: nothing to compute"
+            )
 
         beta = self.solver_params["beta"]
         gamma = self.solver_params["gamma"]
         a0 = 1.0 / (beta * dt**2)
-        a1_v = 1.0 / (beta * dt)       # Newmark a2: multiplies v in M-history
-        a1_c = gamma / (beta * dt)     # Newmark a1: multiplies u in C-history
-        a3 = 1.0 / (2 * beta) - 1.0   # Newmark a3
-        a4 = gamma / beta - 1.0        # Newmark a4: multiplies v in C-history
-        a5 = dt / 2.0 * (gamma / beta - 2.0)  # Newmark a5: multiplies a in C-history
+        a1 = gamma / (beta * dt)
 
-        K_eff = self._assemble_effective_matrix(K_red, M_red, C_red, a0, a1_c)
-        ksp.setOperators(K_eff)
+        K_eff = K.copy()
+        K_eff.axpy(a0, M)
+        K_eff.axpy(a1, C)
+        ksp = self._direct_solver(K_eff)
 
-        u, v, a = self._initialize_state_vectors(K_red)
-        u_new, v_new, a_new = [K_red.createVecRight() for _ in range(3)]
+        self._record(t0, step0, dt, u, v, a, checkpoint=step0 == 0)
+        u_new, rhs, history, product = (K.createVecRight() for _ in range(4))
+        for k in track(range(1, n_steps + 1), description="Processing..."):
+            F.copy(rhs)
+            # M·(a0·u + v/(β·dt) + (1/(2β) - 1)·a)
+            history.set(0.0)
+            history.maxpy([a0, 1.0 / (beta * dt), 0.5 / beta - 1.0], [u, v, a])
+            M.mult(history, product)
+            rhs.axpy(1.0, product)
+            # C·(a1·u + (γ/β - 1)·v + dt/2·(γ/β - 2)·a)
+            history.set(0.0)
+            history.maxpy([a1, gamma / beta - 1.0, 0.5 * dt * (gamma / beta - 2.0)], [u, v, a])
+            C.mult(history, product)
+            rhs.axpy(1.0, product)
+            ksp.solve(rhs, u_new)
 
-        n_steps = int(self.solver_params["total_time"] / dt) + 1
-        for step in track(range(n_steps), description="Processing..."):
-            t = step * dt
-
-            F_eff = self._compute_effective_force(
-                M_red, C_red, u, v, a, a0, a1_v, a3, a1_c, a4, a5, t
-            )
-            ksp.solve(F_eff, u_new)
-            self._update_acceleration(u_new, u, v, a, a_new, a0, a1_v, a3)
-            self._update_velocity(v, a, a_new, v_new, dt, gamma)
-
-            u.copy(u_new)
-            v.copy(v_new)
-            a.copy(a_new)
-            self.u = bc_applier.expand_solution(u_new)
-
-            if self.solver_params["save_history"] and self.comm.rank == 0:
-                self._store_results(t, bc_applier.expand_solution(u_new))
+            # a_new = a0·(u_new - u) - v/(β·dt) - (1/(2β) - 1)·a
+            u_new.copy(history)
+            history.axpy(-1.0, u)
+            history.scale(a0)
+            history.maxpy([-1.0 / (beta * dt), 1.0 - 0.5 / beta], [v, a])
+            # v_new = v + dt·((1 - γ)·a + γ·a_new)
+            v.maxpy([dt * (1.0 - gamma), dt * gamma], [a, history])
+            history.copy(a)
+            u_new.copy(u)
+            self._record(t0 + k * dt, step0 + k, dt, u, v, a, checkpoint=True)
 
         if self._checkpoint_manager is not None:
             self._checkpoint_manager.finalize(timeout=60.0)
 
-        return u, v, a
+        return self.u, self.v, self.a
 
-    def _update_acceleration(
-        self,
-        u_new: PETSc.Vec,
-        u: PETSc.Vec,
-        v: PETSc.Vec,
-        a: PETSc.Vec,
-        a_new: PETSc.Vec,
-        a0: float,
-        a1_v: float,
-        a3: float,
-    ):
-        """Update acceleration: a_new = a0*(u_new - u) - a1_v*v - a3*a."""
-        delta_u = u_new.duplicate()
-        delta_u.copy(u_new)
-        delta_u.axpy(-1.0, u)
+    def _initial_state(
+        self, K: PETSc.Mat, C: PETSc.Mat, M: PETSc.Mat, F: PETSc.Vec
+    ) -> Tuple[PETSc.Vec, PETSc.Vec, PETSc.Vec, float, int]:
+        """``(u, v, a, time, step)`` at the start: at rest under the load, or the state of the checkpoint."""
+        u, v, a = (K.createVecRight() for _ in range(3))
+        restart = self._try_restore_checkpoint()
+        if restart is not None and "u_red" in restart:
+            if len(restart["u_red"]) != u.getSize():
+                raise ValueError(
+                    f"The checkpoint holds {len(restart['u_red'])} free degrees of freedom and this case has {u.getSize()}: "
+                    "mesh or supports changed since it was written"
+                )
+            for vec, name in ((u, "u_red"), (v, "v_red"), (a, "a_red")):
+                vec.setArray(restart[name])
+            return u, v, a, float(restart["t"]), int(restart["time_step"])
+        u.set(0.0)
+        v.set(0.0)
+        self._direct_solver(M).solve(F, a)  # M·a = F at u = v = 0
+        t0 = self.solver_params["start_time"] if restart is None else restart["t"]
+        return u, v, a, float(t0), 0
 
-        a_new.set(0.0)
-        a_new.axpy(a0, delta_u)
-        a_new.axpy(-a1_v, v)
-        a_new.axpy(-a3, a)
+    def _direct_solver(self, matrix: PETSc.Mat) -> PETSc.KSP:
+        """A factorisation of ``matrix``, reused by every ``solve``."""
+        ksp = PETSc.KSP().create(self.comm)
+        ksp.setType("preonly")
+        ksp.getPC().setType("lu")
+        ksp.setOperators(matrix)
+        ksp.setErrorIfNotConverged(True)
+        return ksp
 
-    def _update_velocity(
-        self,
-        v: PETSc.Vec,
-        a: PETSc.Vec,
-        a_new: PETSc.Vec,
-        v_new: PETSc.Vec,
-        dt: float,
-        gamma: float,
-    ):
-        """Update velocity: v_new = v + dt*((1-γ)*a + γ*a_new)."""
-        v_new.copy(v)
-        v_new.axpy(dt * (1 - gamma), a)
-        v_new.axpy(dt * gamma, a_new)
+    def _record(
+        self, t: float, step: int, dt: float, u: PETSc.Vec, v: PETSc.Vec, a: PETSc.Vec, checkpoint: bool
+    ) -> None:
+        """Expand the state to all DOFs, keep it, and write a checkpoint when one is due."""
+        reduced = [np.array(vec.getArray(readonly=True)) for vec in (u, v, a)]
+        full = []
+        for values in reduced:
+            array = np.zeros(self.domain.dofs_count, dtype=np.float64)
+            array[self.free_dofs] = values
+            full.append(array)
+        self.u, self.v, self.a = full
+        if self.solver_params["save_history"]:
+            self.time_history[t] = self.u
+        if checkpoint:
+            self._handle_checkpoint(t, step, dt, *reduced, *full)
 
-    def _store_results(self, t: float, u: PETSc.Vec):
-        """Store full displacement at time t (MPI rank 0 only)."""
-        scatter, u_full = PETSc.Scatter.toZero(u)
-        scatter.scatter(u, u_full, False)
-        if self.comm.rank == 0:
-            self.time_history[t] = u_full.getArray().copy()
+    def _rayleigh_coefficients(self, K: PETSc.Mat, M: PETSc.Mat) -> Tuple[float, float]:
+        """``(eta_k, eta_m)`` of the ``damping`` block, of the two keys given directly, or zero."""
+        cfg = self.solver_params.get("damping") or {}
+        if not cfg.get("enabled", True):
+            return 0.0, 0.0
+        stated = {key: cfg[key] for key in ("eta_k", "eta_m") if cfg.get(key) is not None} or self._stated_eta
+        if stated or not cfg:
+            return float(stated.get("eta_k", 0.0)), float(stated.get("eta_m", 0.0))
+
+        import _aeroelast  # noqa: PLC0415
+
+        def coo(matrix):
+            indptr, cols, values = matrix.getValuesCSR()
+            rows = np.repeat(np.arange(len(indptr) - 1, dtype=np.int32), np.diff(indptr))
+            return rows, cols.astype(np.int32), values.astype(np.float64)
+
+        zeta = cfg.get("zeta", 0.02)
+        mode_i, mode_j = int(cfg.get("mode_i", 1)), int(cfg.get("mode_j", 2))
+        eta_k, eta_m = _aeroelast.compute_rayleigh_auto(
+            *coo(K),
+            *coo(M),
+            np.arange(K.getSize()[0], dtype=np.int32),
+            int(cfg.get("num_modes", max(mode_j + 2, 6))),
+            mode_i,
+            mode_j,
+            float(zeta if cfg.get("zeta_1") is None else cfg["zeta_1"]),
+            float(zeta if cfg.get("zeta_2") is None else cfg["zeta_2"]),
+        )
+        return eta_k, eta_m
 
     def _create_damping_matrix(self, K: PETSc.Mat, M: PETSc.Mat) -> PETSc.Mat:
         """Build Rayleigh damping matrix C = η_k·K + η_m·M."""
+        eta_k, eta_m = self._rayleigh_coefficients(K, M)
         C = K.copy()
-        C.scale(self.solver_params["eta_k"])
-        C.axpy(self.solver_params["eta_m"], M)
+        C.scale(eta_k)
+        C.axpy(eta_m, M)
         return C
-
-    def _assemble_effective_matrix(
-        self, K: PETSc.Mat, M: PETSc.Mat, C: PETSc.Mat, a0: float, a1_c: float
-    ) -> PETSc.Mat:
-        """Assemble K_eff = K + a0·M + a1_c·C."""
-        K_eff = K.duplicate()
-        K_eff.axpy(a0, M)
-        K_eff.axpy(a1_c, C)
-        return K_eff
-
-    def _initialize_state_vectors(self, K: PETSc.Mat) -> Tuple[PETSc.Vec, PETSc.Vec, PETSc.Vec]:
-        """Initialize u, v, a state vectors to zero."""
-        u = K.createVecRight()
-        v = K.createVecRight()
-        a = K.createVecRight()
-        u.set(0.0)
-        v.set(0.0)
-        a.set(0.0)
-        return u, v, a
-
-    def _compute_effective_force(
-        self,
-        M: PETSc.Mat,
-        C: PETSc.Mat,
-        u: PETSc.Vec,
-        v: PETSc.Vec,
-        a: PETSc.Vec,
-        a0: float,
-        a1_v: float,
-        a3: float,
-        a1_c: float,
-        a4: float,
-        a5: float,
-        t: float,
-    ) -> PETSc.Vec:
-        """Compute Newmark effective force:
-
-        F_eff = F(t)
-              + M·(a0·u + a2·v + a3·a)      [a2 = a1_v = 1/(β·dt)]
-              + C·(a1·u + a4·v + a5·a)      [a1 = a1_c = γ/(β·dt)]
-        """
-        F_eff = self._time_dependent_load(t)
-
-        temp = M.createVecRight()
-        # M-history
-        M.mult(u, temp)
-        F_eff.axpy(a0, temp)
-        M.mult(v, temp)
-        F_eff.axpy(a1_v, temp)
-        M.mult(a, temp)
-        F_eff.axpy(a3, temp)
-        # C-history (was missing — without this, Rayleigh damping has no effect on RHS)
-        C.mult(u, temp)
-        F_eff.axpy(a1_c, temp)
-        C.mult(v, temp)
-        F_eff.axpy(a4, temp)
-        C.mult(a, temp)
-        F_eff.axpy(a5, temp)
-
-        return F_eff
-
-    def _time_dependent_load(self, t: float) -> PETSc.Vec:
-        if t <= 0.2:
-            F = self.domain.assemble_load_vector(BodyForce(np.array([0.0, 1.0, 1.5]) * t / 0.2))
-            return PETSc.Vec().createWithArray(F.array[self.free_dofs])
-        else:
-            arr = np.zeros(len(self.free_dofs))
-            return PETSc.Vec().createWithArray(arr)
 
     def write_results(self, output_file: str | None = None) -> None:
         """Write time-history results to VTK/PVD files."""
@@ -405,15 +407,14 @@ class DynamicNewmarkSolver(Solver):
         if not hasattr(self, "u"):
             raise AttributeError("self.u no está definido. Ejecute el solucionador primero.")
 
-        multi_step = hasattr(self, "time_history") and self.time_history is not None
+        multi_step = bool(self.time_history)
 
         cells_dict = {}
-        for element in self.mesh_obj.element_map.values():
-            if element:
-                cell_type = element.element_type.name
-                if cell_type not in cells_dict:
-                    cells_dict[cell_type] = []
-                cells_dict[cell_type].append(element.node_ids)
+        node_index = self.mesh_obj.node_id_to_index
+        for element in self.mesh_obj.elements:
+            cells_dict.setdefault(element.element_type.name, []).append(
+                [node_index[node_id] for node_id in element.node_ids]
+            )
         cells = [(ctype, np.array(conns)) for ctype, conns in cells_dict.items()]
 
         base, _ = os.path.splitext(output_file)

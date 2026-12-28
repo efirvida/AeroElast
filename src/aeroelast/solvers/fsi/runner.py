@@ -18,8 +18,9 @@ import logging
 import os
 import time
 from pathlib import Path
-from typing import Any, Dict, Optional, Union
+from typing import TYPE_CHECKING, Any, Dict, Optional, Union
 
+import numpy as np
 from rich.console import Console
 from rich.panel import Panel
 from rich.table import Table
@@ -51,8 +52,12 @@ from ...core.mesh.cone import (
     structure_precone,
 )
 from ...core.mesh.generators import reject_excel_file
+from ...core.mesh.entities import ElementType
 from ...core.mesh.gmsh_blade import GmshBladeMesh
 from ...elements import ElementFamily as ElemFamily
+
+if TYPE_CHECKING:
+    from ...core.bc import DirichletCondition
 
 logger = logging.getLogger(__name__)
 
@@ -227,6 +232,30 @@ class FSIRunner:
             type(self.solver).__name__,
         )
 
+        try:
+            result = self._constrain_and_solve()
+        except BaseException:
+            close = getattr(self.solver, "close", None)  # else the checkpoint writer keeps the failed process alive
+            if close is not None:
+                close()
+            raise
+
+        # Step 7: Post-processing
+        if self._is_modal:
+            self._print_modal_results(result)
+        elif self._is_bem:
+            self._print_bem_results(result)
+        elif self.config.solver.type in ("LinearStatic", "NonlinearStatic"):
+            self._print_static_tip_results(result)
+            self._run_postprocessing()
+        else:
+            self._run_postprocessing()
+
+        self._console.print("\n[bold green]Simulation completed successfully.[/bold green]")
+        return self.solver
+
+    def _constrain_and_solve(self) -> Any:
+        """Steps 5 and 6 of :meth:`run`; returns what the solver returns."""
         # Step 5: Apply boundary conditions (skip for BEM standalone)
         if not self._is_bem:
             logger.info("[runner] Step 5: _apply_boundary_conditions...")
@@ -246,20 +275,7 @@ class FSIRunner:
                 raise
             raise
         logger.info("[runner] Step 6 done in %.2fs", time.perf_counter() - _t)
-
-        # Step 7: Post-processing
-        if self._is_modal:
-            self._print_modal_results(result)
-        elif self._is_bem:
-            self._print_bem_results(result)
-        elif self.config.solver.type in ("LinearStatic", "NonlinearStatic"):
-            self._print_static_tip_results(result)
-            self._run_postprocessing()
-        else:
-            self._run_postprocessing()
-
-        self._console.print("\n[bold green]Simulation completed successfully.[/bold green]")
-        return self.solver
+        return result
 
     def export_calculix(
         self,
@@ -300,7 +316,13 @@ class FSIRunner:
         # Determine boundary node set for clamping
         boundary_nodeset = None
         if self.config.boundary_conditions and self.config.boundary_conditions.dirichlet:
-            boundary_nodeset = self.config.boundary_conditions.dirichlet[0].nodeset
+            supports = self.config.boundary_conditions.dirichlet
+            boundary_nodeset = supports[0].nodeset
+            if len(supports) > 1 or supports[0].components is not None or supports[0].value != 0.0:
+                logger.warning(
+                    "The CalculiX file clamps every degree of freedom of node set '%s' and holds no other support: "
+                    "edit it if the case says otherwise", boundary_nodeset
+                )
 
         # Determine solver type for CalculiX step generation
         solver_type = self.config.solver.type  # e.g. "Modal", "LinearStatic", "LinearDynamic"
@@ -473,21 +495,15 @@ class FSIRunner:
         """Load or generate the mesh based on configuration."""
         self._console.print("\n[bold cyan]\\[1/6] Setting up mesh...[/bold cyan]")
 
-        mesh = None
-
-        # Check for restart from checkpoint (latestTime)
-        if self.config.output and self.config.output.start_from == "latestTime":
-            mesh = self._try_load_checkpoint_mesh()
-
-        if mesh is None:
-            if self.config.mesh.source == MeshSource.FILE.value:
-                mesh = self._load_mesh_from_file()
-            else:
-                mesh = self._generate_mesh()
-            # S39: the coned structure, once, after generation and before every consumer.  Same helper and same
-            # source (``bem.precone`` + ``bem.cone_structure``) as the BEM-FSI fluid participant
-            # (``run_bem_fsi._build_mesh``); the hub is the rotor's rotation centre.  No-op for precone 0 / flag off.
-            self._apply_cone(mesh)
+        # A restart builds the same undeformed mesh as the first run: the displacement of the checkpoint is measured from it.
+        if self.config.mesh.source == MeshSource.FILE.value:
+            mesh = self._load_mesh_from_file()
+        else:
+            mesh = self._generate_mesh()
+        # S39: the coned structure, once, after generation and before every consumer.  Same helper and same
+        # source (``bem.precone`` + ``bem.cone_structure``) as the BEM-FSI fluid participant
+        # (``run_bem_fsi._build_mesh``); the hub is the rotor's rotation centre.  No-op for precone 0 / flag off.
+        self._apply_cone(mesh)
 
         # Renumber mesh if configured
         if self.config.mesh.renumber:
@@ -567,8 +583,6 @@ class FSIRunner:
         """Print mesh topology and element size statistics."""
         from collections import Counter
         from itertools import combinations
-
-        import numpy as np
 
         # --- Topology overview ---
         topo = Table(
@@ -681,41 +695,6 @@ class FSIRunner:
         )
 
         self._console.print(stats)
-
-    def _try_load_checkpoint_mesh(self) -> Optional[MeshModel]:
-        """Try to load deformed mesh from latest checkpoint."""
-        from ..checkpoint import CheckpointManager
-
-        output_folder = self.config.output.folder if self.config.output else "results"
-
-        self._console.print("      Attempting to restore mesh from latest checkpoint...")
-
-        # Create a minimal checkpoint manager to find latest
-        cm = CheckpointManager(
-            output_folder=output_folder,
-            write_interval=0.0,
-            mesh_obj=None,
-            vector_form={},
-            dofs_per_node=3,
-            async_write=False,
-        )
-
-        latest = cm.find_latest()
-        if latest is not None:
-            deformed_path = Path(latest.path) / "deformed_mesh.h5"
-            if deformed_path.exists():
-                self._console.print(
-                    f"      [green]✓[/green] Restored deformed mesh: {deformed_path}"
-                )
-                return MeshModel.load(str(deformed_path))
-            else:
-                self._console.print(
-                    "      [yellow]⚠[/yellow]  No deformed mesh found in latest checkpoint"
-                )
-        else:
-            self._console.print("      [yellow]⚠[/yellow]  No checkpoints found")
-
-        return None
 
     def _load_mesh_from_file(self) -> MeshModel:
         """Load mesh from H5 or pickle file."""
@@ -920,8 +899,6 @@ class FSIRunner:
         """Log mesh size statistics and RBF support-radius guidance."""
         from itertools import combinations
 
-        import numpy as np
-
         # Edge lengths for RBF radius estimation
         edge_lengths = []
         for elem in mesh.elements:
@@ -997,8 +974,6 @@ class FSIRunner:
 
     def _validate_rbf_radius(self, mesh: MeshModel) -> None:
         """Compare preCICE RBF support-radius against coupling surface spacing."""
-        import numpy as np
-
         if not self._precice_info or not self._precice_info.rbf_mappings:
             return
         if not self.config.coupling or not self.config.coupling.boundaries:
@@ -1199,12 +1174,7 @@ class FSIRunner:
         """Build the model configuration dictionary for the solver."""
         self._console.print("\n[bold cyan]\\[3/6] Building model configuration...[/bold cyan]")
 
-        # Element family mapping
-        family_map = {
-            ElementFamily.PLANE.value: ElemFamily.PLANE,
-            ElementFamily.SHELL.value: ElemFamily.SHELL,
-        }
-        elem_family = family_map[self.config.elements.family]
+        elem_family = ElemFamily.SHELL  # the only family a case can have (ElementConfig refuses the others)
 
         # Base configuration
         model_config: Dict[str, Any] = {
@@ -1340,9 +1310,7 @@ class FSIRunner:
 
         # Forward BEM configuration (for BEMStandalone solver)
         if self.config.bem:
-            from dataclasses import asdict
-
-            model_config["bem"] = asdict(self.config.bem)
+            model_config["bem"] = self.config.bem.as_given()
             cone_deg = self._structure_precone()
             if cone_deg != 0.0:  # the load normal turns with the coned mesh, like the span above
                 normal = cone_directions(cone_deg, normal=self.config.bem.normal_direction)[1]
@@ -1438,19 +1406,30 @@ class FSIRunner:
         dirichlet_conditions = []
         for bc_config in self.config.boundary_conditions.dirichlet:
             try:
-                dofs = self.solver.get_dofs_by_nodeset_name(bc_config.nodeset)
-                dirichlet_conditions.append(DirichletCondition(dofs, bc_config.value))
-                self._console.print(
-                    f"      Dirichlet BC: [bold]'{bc_config.nodeset}'[/bold] = {bc_config.value} ({len(dofs)} DOFs)"
-                )
+                if bc_config.components is None:
+                    dofs = self.solver.get_dofs_by_nodeset_name(bc_config.nodeset)
+                else:
+                    dofs = self.solver.get_dofs_by_nodeset_name(bc_config.nodeset, components=bc_config.components)
             except KeyError:
                 raise ValueError(
                     f"Node set '{bc_config.nodeset}' not found in mesh. "
                     f"Available: {list(self.mesh.node_sets.keys())}"
                 )
+            condition = DirichletCondition(dofs, bc_config.value)
+            try:
+                self.solver.add_dirichlet_conditions([condition])
+            except ValueError as exc:
+                raise ValueError(f"boundary_conditions.dirichlet, node set '{bc_config.nodeset}': {exc}") from exc
+            dirichlet_conditions.append(condition)
+            which = "" if bc_config.components is None else f", components {list(bc_config.components)}"
+            self._console.print(
+                f"      Dirichlet BC: [bold]'{bc_config.nodeset}'[/bold] = {bc_config.value} ({len(dofs)} DOFs{which})"
+            )
 
-        if dirichlet_conditions:
-            self.solver.add_dirichlet_conditions(dirichlet_conditions)
+        extra = self._fix_rotation_about_the_normal()
+        if extra is not None:
+            self.solver.add_dirichlet_conditions([extra])
+        self._refuse_rigid_motion()
 
         # Apply body forces
         body_forces = []
@@ -1508,10 +1487,69 @@ class FSIRunner:
         self._console.print(f"      Total body forces: {len(body_forces)}")
         self._console.print(f"      Total nodal loads: {len(nodal_loads)}")
 
+    def _constrained_dofs(self) -> np.ndarray:
+        return np.array(sorted({dof for bc in self.solver.dirichlet_conditions for dof in bc.dofs}), dtype=np.int64)
+
+    def _fix_rotation_about_the_normal(self) -> "Optional[DirichletCondition]":
+        """The extra support of a flat quadrilateral shell whose supports leave the rotation about its normal free.
+
+        These elements have no stiffness against two patterns of that rotation when all of them lie in one plane, so the
+        stiffness matrix is singular.  Fixed at the supported nodes; the bending of the plate does not depend on it.
+        """
+        from ...core.bc import DirichletCondition
+
+        fixed = self._constrained_dofs()
+        partial = any(bc.components is not None for bc in self.config.boundary_conditions.dirichlet)
+        if not partial or not fixed.size or self.solver.domain.dofs_per_node != 6:
+            return None
+        if not any(e.element_type == ElementType.quad for e in self.mesh.elements):
+            return None
+        coords = np.asarray(self.mesh.coords_array, dtype=float)
+        _, sizes, axes = np.linalg.svd(coords - coords.mean(axis=0), full_matrices=False)
+        if sizes[2] > 1e-9 * sizes[0]:
+            return None  # not flat
+        rotations = np.bincount(fixed[fixed % 6 >= 3] % 6, minlength=6)[3:] > 0
+        axis = int(np.argmax(np.abs(axes[2])))
+        if abs(axes[2][axis]) < 1.0 - 1e-9:
+            if rotations.all():
+                return None
+            raise ValueError(
+                "boundary_conditions: this flat shell is inclined to the global axes and its supports leave the rotation about "
+                "its normal free, which these elements do not resist. Fix all the rotations of one node set (components 3, 4, 5)"
+            )
+        if rotations[axis]:
+            return None
+        nodes = np.unique(fixed // 6)
+        self._console.print(
+            f"      Flat shell: rotation about its normal (component {3 + axis}) fixed at the {len(nodes)} supported nodes"
+        )
+        return DirichletCondition((6 * nodes + 3 + axis).tolist(), 0.0)
+
+    def _refuse_rigid_motion(self) -> None:
+        """``ValueError`` when the supports of a static analysis let the structure move as a rigid body."""
+        if self.config.solver.type not in (SolverType.LINEAR_STATIC.value, SolverType.NONLINEAR_STATIC.value):
+            return
+        fixed, dofs_per_node = self._constrained_dofs(), self.solver.domain.dofs_per_node
+        coords = np.asarray(self.mesh.coords_array, dtype=float)
+        coords = (coords - coords.mean(axis=0)) / np.ptp(coords, axis=0).max()
+        n_nodes, plane = len(coords), dofs_per_node == 2
+        motion = np.zeros((n_nodes, dofs_per_node, 3 if plane else 6))
+        for axis in range(2 if plane else 3):
+            motion[:, axis, axis] = 1.0
+        for column, axis in enumerate((2,) if plane else (0, 1, 2)):
+            spin = np.eye(3)[axis]
+            motion[:, :3, (2 if plane else 3) + column] = np.cross(spin, coords)[:, :dofs_per_node]
+            if not plane:
+                motion[:, 3 + axis, 3 + column] = 1.0
+        held = motion.reshape(n_nodes * dofs_per_node, -1)[fixed]
+        if not fixed.size or np.linalg.matrix_rank(held, tol=1e-8 * np.sqrt(len(fixed))) < held.shape[1]:
+            raise ValueError(
+                "boundary_conditions.dirichlet: the supports let the structure move as a rigid body, so a static analysis has "
+                "no unique answer. Fix more node sets or more components"
+            )
+
     def _print_modal_results(self, result) -> None:
         """Print modal analysis results (frequencies and mode shapes)."""
-        import numpy as np
-
         frequencies, mode_shapes = result
         n = len(frequencies)
 
@@ -1637,7 +1675,6 @@ class FSIRunner:
         """Extract tip-node displacements from the static solution and print + save to CSV."""
         import csv
 
-        import numpy as np
         from rich.table import Table
 
         # --- find tip node (max Z coordinate) ---
@@ -1645,7 +1682,7 @@ class FSIRunner:
         nodes = self.mesh.nodes
         tip_node = max(nodes, key=lambda n: n.z)
         tip_index = nodes.index(tip_node)  # sequential index in the list
-        dof_per_node = 6  # MITC shell: 6 DOFs per node
+        dof_per_node = self.solver.domain.dofs_per_node
 
         # --- extract u_full from solver ---
         # result is a PETSc.Vec; convert to numpy
@@ -1658,7 +1695,7 @@ class FSIRunner:
         base = tip_index * dof_per_node
         ux = float(u_array[base])
         uy = float(u_array[base + 1])
-        uz = float(u_array[base + 2])
+        uz = float(u_array[base + 2]) if dof_per_node > 2 else 0.0  # a plane element has no uz
 
         # --- print table ---
         table = Table(title="Tip Node Displacements", show_header=True, header_style="bold cyan")

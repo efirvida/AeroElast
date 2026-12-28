@@ -17,9 +17,15 @@ Problems with building and importing the program are on the [installation page](
 | `Node set '…' not found in mesh` | the message lists the names that exist |
 | `Material configuration is required` | every mesh except a generated blade needs a `material` block |
 | `The key 'thickness' is missing` | `SHELL` with a `material` block needs `elements.thickness` |
+| `SHELL elements have three or four nodes` | set `quadratic: false` in the mesh parameters and refine the mesh instead |
+| `the supports let the structure move as a rigid body` | fix more node sets or more [components](03-structural-analyses.md#supports) |
+| `cannot apply a prescribed displacement other than zero` | only `LinearStatic` can; write `value: 0.0` |
+| `PETSc error 71` in a modal analysis of a flat plate | on some flat meshes of rectangles the rotation about the normal has no stiffness, and the modal solver finds a singular matrix; use `triangular: true`, or another division of the mesh. Curved and folded shells such as blades are not affected |
+| `elements.family: PLANE is not available` | the two-dimensional elements were removed; use `SHELL` with a thickness |
 
 **A setting has no effect.** Probably it is misspelled, stands in the wrong block, or is one of the
-[keys without effect](../reference/configuration.md#keys-without-effect). Most blocks ignore an unknown key without a message.
+[keys without effect](../reference/configuration.md#keys-without-effect). Look for `Unknown keys in the case file` near the start of the log:
+one warning lists them all.
 
 ## The coupled run waits for ever
 
@@ -51,7 +57,8 @@ Both logs end near *Setting up primary communication*. One program waits for the
 | `Cp` is enormous | `postprocess.flow_velocity` is missing; the default is 1 m/s |
 | two different values at the same time in a report | output of two runs in one file |
 | stress is zero in most rows | steps without stress recovery; see [Outputs](05-outputs.md#structural_reportcsv) |
-| loads jump after a restart | `save_deformed_mesh`; see [Restart](05-outputs.md#restart) |
+| loads jump after a restart | mesh, supports or blade file changed since the first part; see [Restart](05-outputs.md#restart) |
+| number of blades or hub radius is not the one of the case | the blade file decides; a warning names both values |
 | the tip moves outward although the blade bends | [a property of the linear model](../theory/limits.md#1-no-geometric-nonlinearity) |
 
 When nothing explains a result, go down one level: the rigid rotor, then one-way coupling, then two-way. The step at which it goes wrong

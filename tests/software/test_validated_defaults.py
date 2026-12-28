@@ -140,19 +140,15 @@ def test_the_mesh_size_is_still_required():
 # --- element family --------------------------------------------------------------------------------------------------------
 
 
-@pytest.mark.parametrize(
-    ("gen_type", "family"),
-    [("BladeMesh", "SHELL"), ("GmshBladeMesh", "SHELL"), ("RotorMesh", "SHELL"), ("SquareShapeMesh", "PLANE")],
-)
-def test_element_family_follows_the_generator(gen_type, family):
-    mesh = {"source": "generator", "generator": {"type": gen_type, "params": {}}}
-    assert FSISimulationConfig.from_dict(_case(mesh=mesh)).elements.family == family
-    for stated in ("PLANE", "SHELL"):
-        assert FSISimulationConfig.from_dict(_case(mesh=mesh, elements={"family": stated})).elements.family == stated
-
-
-def test_element_family_of_a_mesh_file_stays_plane():
-    assert FSISimulationConfig.from_dict(_case(mesh={"source": "file", "file": {"path": "m.h5"}})).elements.family == "PLANE"
+@pytest.mark.parametrize("gen_type", ["BladeMesh", "GmshBladeMesh", "RotorMesh", "SquareShapeMesh", None])
+def test_every_mesh_is_made_of_shells_and_plane_elements_are_refused(gen_type):
+    """PLANE was the default of every non-blade mesh and has no elements behind it: such a case failed when it was assembled."""
+    mesh = {"source": "file", "file": {"path": "m.h5"}}
+    if gen_type:
+        mesh = {"source": "generator", "generator": {"type": gen_type, "params": {}}}
+    assert FSISimulationConfig.from_dict(_case(mesh=mesh)).elements.family == "SHELL"
+    with pytest.raises(ValueError, match="PLANE is not available"):
+        FSISimulationConfig.from_dict(_case(mesh=mesh, elements={"family": "PLANE"}))
 
 
 # --- wind speed ------------------------------------------------------------------------------------------------------------

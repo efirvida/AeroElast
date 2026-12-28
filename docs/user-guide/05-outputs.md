@@ -159,8 +159,7 @@ fill several gigabytes.
 ### `BEMStandalone`
 
 Computes the loads of the rigid rotor once and puts them on the mesh, without preCICE. It writes `bem_global_loads.csv` (thrust, torque and power
-of the rotor) and `bem_sectional_loads.csv` into `output.folder`. It then stops with the error `'MeshElement' object has no attribute
-'connectivity'` while it writes the ParaView file. The two tables are complete and correct.
+of the rotor), `bem_sectional_loads.csv` and, for ParaView, `bem_nodal_forces.vtu` into `output.folder`.
 
 ## One blade or the rotor?
 
@@ -195,7 +194,7 @@ Open `bem_fsi_results/results.pvd` for the loads. This mesh is undeformed: apply
 
 The structure can continue from its last checkpoint. The BEM has no memory and just continues with it.
 
-1. Before the *first* run: set `write_interval` above 0 and `save_deformed_mesh: false` in `solid.yaml`.
+1. Before the *first* run: set `write_interval` above 0 in `solid.yaml`.
 2. Move `bem_fsi_results` elsewhere. The BEM counts time from zero in every run and would overwrite its folders.
 3. In `solid.yaml` set `start_from: latestTime`. Leave `results/` where it is.
 4. In `precice-config.xml` set `max-time` to the *remaining* time.
@@ -204,7 +203,7 @@ The structure can continue from its last checkpoint. The BEM has no memory and j
 The structure log then says `Restored from checkpoint at t = …`, and its reports continue at that time. In `bem_report.csv` of the second part add
 the restart time to `Time [s]`.
 
-> **With `save_deformed_mesh: true`, the default, a restart gives a wrong result.** The program takes the deformed mesh for the undeformed one
-> and then adds the deformation again. In a test the thrust jumped by 25 % at the restart.
+> **Do not change the mesh, the supports or the blade file between the two parts.** The second part builds the undeformed mesh again from
+> `solid.yaml` and puts the stored displacement on it.
 
 Next: [Troubleshooting](06-troubleshooting.md).

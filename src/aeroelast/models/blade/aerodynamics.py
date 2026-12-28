@@ -6,6 +6,7 @@ NeuralFoil as a fallback for polar generation. Provides interpolated blade aerod
 properties along the span for use by BEM solvers.
 """
 
+import logging
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import List, Optional
@@ -14,6 +15,8 @@ import numpy as np
 import yaml
 
 from aeroelast.models.blade.windio import normalize_windio
+
+logger = logging.getLogger(__name__)
 
 
 @dataclass
@@ -429,13 +432,27 @@ def _generate_polars_neuralfoil(
     ]
 
 
+def _warn_values_not_used(stated: dict, in_file: dict, blade_file: str) -> None:
+    """One warning naming the values of the case that differ from those of the blade file, which are the ones used.
+
+    None, and the zero that callers pass for a value the case does not give, state nothing.
+    """
+    differing = [
+        f"bem.{key} = {stated[key]:g} in the case, {value:g} in {blade_file}"
+        for key, value in in_file.items()
+        if stated[key] and not np.isclose(float(stated[key]), float(value), rtol=1e-6)
+    ]
+    if differing:
+        logger.warning("The aerodynamics use the values of the blade file, not those of the case: %s", "; ".join(differing))
+
+
 def load_blade_aero(
     blade_file: str,
     default_re: float = 1e7,
     neuralfoil_model: str = "large",
     *,
-    hub_radius: float = 0.0,
-    n_blades: int = 3,
+    hub_radius: Optional[float] = None,
+    n_blades: Optional[int] = None,
     airfoil_dir: Optional[str] = None,
     viterna_ar: float = 17.0,
     viterna_confidence_threshold: float = 0.5,
@@ -449,8 +466,8 @@ def load_blade_aero(
     as a fallback to generate Cl/Cd/Cm from the airfoil coordinates.
 
     NuMAD Excel files (.xlsx/.xls) are rejected with ``ValueError``: that reader is
-    retired.  ``hub_radius``, ``n_blades`` and ``airfoil_dir`` fed only that path and are
-    ignored (kept in the signature for existing callers).
+    retired.  ``airfoil_dir`` fed only that path and is ignored (kept in the signature for
+    existing callers).
 
     Parameters
     ----------
@@ -460,10 +477,10 @@ def load_blade_aero(
         Reynolds number used for NeuralFoil polar generation.
     neuralfoil_model : str
         NeuralFoil model size ("xlarge", "large", "medium", "small", "xsmall").
-    hub_radius : float
-        Ignored (fed the retired Excel path; YAML reads it from the file).
-    n_blades : int
-        Ignored (fed the retired Excel path; YAML reads it from the file).
+    hub_radius : float, optional
+        The value the case states.  The blade file decides; a different value here only gives a warning.
+    n_blades : int, optional
+        As ``hub_radius``.
     airfoil_dir : str or None
         Ignored (fed the retired Excel path).
     viterna_ar : float
@@ -480,6 +497,7 @@ def load_blade_aero(
     BladeAero
         Complete blade aerodynamic definition.
     """
+    stated = {"n_blades": n_blades, "hub_radius": hub_radius}
     blade_path = Path(blade_file)
     ext = blade_path.suffix.lower()
 
@@ -505,6 +523,7 @@ def load_blade_aero(
     hub_osb = hub_data.get("outer_shape_bem", hub_data)
     hub_diameter = float(hub_osb.get("diameter", 0))
     hub_radius = hub_diameter / 2.0
+    _warn_values_not_used(stated, {"n_blades": n_blades, "hub_radius": hub_radius}, blade_path.name)
 
     # --- Blade outer shape BEM ---
     blade_bem = data["components"]["blade"]["outer_shape_bem"]

@@ -497,6 +497,8 @@ class BoxSurfaceMesh:
     def _create_mesh_model(self, MeshModelClass) -> "MeshModel":
         """Converts Gmsh mesh to MeshModel instance"""
         mesh_model = MeshModelClass()
+        Node._id_counter = 0  # the numbering does not depend on the meshes made before
+        self.tag_map = {}
 
         elementTypes, elementTags, nodeTags = gmsh.model.mesh.getElements(2)
 
@@ -519,10 +521,9 @@ class BoxSurfaceMesh:
         coords = np.array(coords).reshape(-1, 3)
 
         for tag, coord in zip(node_tags, coords, strict=False):
-            if tag in geometric_node_tags:
-                mesh_model.add_node(Node(coord, geometric_node=True))
-            else:
-                mesh_model.add_node(Node(coord, geometric_node=False))
+            node = Node(coord, geometric_node=tag in geometric_node_tags)
+            self.tag_map[int(tag)] = node
+            mesh_model.add_node(node)
 
         self._add_elements(mesh_model)
         self._create_node_sets(mesh_model)
@@ -540,7 +541,7 @@ class BoxSurfaceMesh:
                 connectivity = elem_node_tags.reshape(-1, num_nodes)
 
                 for nodes in connectivity:
-                    node_objs = [mesh_model.get_node_by_id(int(nt - 1)) for nt in nodes]
+                    node_objs = [self.tag_map[int(tag)] for tag in nodes]
                     e_type = ELEMENT_NODES_MAP.get(len(nodes), ElementType.quad)
                     mesh_model.add_element(MeshElement(nodes=node_objs, element_type=e_type))
 
@@ -566,11 +567,11 @@ class BoxSurfaceMesh:
                 continue
 
             node_tags = gmsh.model.mesh.getNodesForPhysicalGroup(dim, tag)[0]
-            face_sets[name].update((tag - 1 for tag in node_tags))
+            face_sets[name].update(int(tag) for tag in node_tags)
 
-        for name, node_ids in face_sets.items():
-            if node_ids:
-                node_objs = {mesh_model.get_node_by_id(nid) for nid in node_ids}
+        for name, face_tags in face_sets.items():
+            if face_tags:
+                node_objs = {self.tag_map[tag] for tag in face_tags}
                 mesh_model.add_node_set(NodeSet(name=name, nodes=node_objs))
 
         all_nodes = set(mesh_model.nodes)
@@ -894,6 +895,7 @@ class MultiFlapMesh:
         coords = np.array(coords).reshape(-1, 3)
 
         self._gmsh_tag_to_id = {}
+        Node._id_counter = 0  # the numbering does not depend on the meshes made before
         for i, (tag, coord) in enumerate(zip(node_tags, coords, strict=False)):
             is_geometric = tag in geometric_node_tags
             mesh_model.add_node(Node(coord, geometric_node=is_geometric))
