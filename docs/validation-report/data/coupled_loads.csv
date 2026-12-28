@@ -1,0 +1,416 @@
+source,rotor,radius_m,alpha_deg,normal_N_m,tangential_N_m
+this code,rigid,3.97,53.3894,113.7,-44.0
+this code,rigid,6.358,48.9811,124.3,-59.6
+this code,rigid,8.746,41.3791,139.6,-92.0
+this code,rigid,11.133,35.2277,155.4,-130.4
+this code,rigid,13.521,30.3635,173.2,-176.4
+this code,rigid,15.909,19.3104,1303.1,680.7
+this code,rigid,18.297,16.2342,1657.7,765.8
+this code,rigid,20.684,14.0563,2006.5,815.6
+this code,rigid,23.072,12.4947,2347.5,837.7
+this code,rigid,25.46,11.2921,2692.7,846.7
+this code,rigid,27.848,9.3491,3280.2,1015.0
+this code,rigid,30.235,8.6287,3619.4,1022.0
+this code,rigid,32.623,8.0606,3949.4,1025.8
+this code,rigid,35.011,7.6495,4278.3,1027.6
+this code,rigid,37.399,7.3506,4604.6,1028.0
+this code,rigid,39.786,7.3221,4843.2,1031.4
+this code,rigid,42.174,7.147,5162.6,1030.9
+this code,rigid,44.562,6.9896,5485.7,1029.8
+this code,rigid,46.95,6.8378,5813.0,1027.7
+this code,rigid,49.337,6.9389,5972.7,1030.2
+this code,rigid,51.725,6.7966,6295.0,1027.7
+this code,rigid,54.113,6.6741,6616.8,1024.6
+this code,rigid,56.501,6.5702,6939.4,1021.5
+this code,rigid,58.888,6.4816,7262.5,1018.3
+this code,rigid,61.276,6.5323,7459.0,1021.8
+this code,rigid,63.664,6.4687,7779.7,1019.4
+this code,rigid,66.052,6.4125,8100.2,1016.3
+this code,rigid,68.439,6.3581,8416.9,1012.2
+this code,rigid,70.827,6.3073,8730.2,1007.6
+this code,rigid,73.215,6.3352,8937.5,1012.6
+this code,rigid,75.603,6.2997,9245.2,1009.0
+this code,rigid,77.99,6.2776,9554.5,1005.7
+this code,rigid,80.378,6.2717,9866.3,1002.7
+this code,rigid,82.766,6.2876,10185.0,999.8
+this code,rigid,85.154,6.3289,10513.1,996.4
+this code,rigid,87.541,6.4599,10753.0,1002.1
+this code,rigid,89.929,6.5738,11130.4,997.0
+this code,rigid,92.317,6.6997,11506.0,991.0
+this code,rigid,94.705,6.8238,11860.4,984.1
+this code,rigid,97.092,6.9305,12170.3,976.6
+this code,rigid,99.48,7.006,12412.5,968.3
+this code,rigid,101.868,7.0019,12523.0,958.9
+this code,rigid,104.256,6.9486,12528.2,945.2
+this code,rigid,106.643,6.8605,12444.1,924.3
+this code,rigid,109.031,6.7292,12259.0,893.8
+this code,rigid,111.419,6.5403,11954.8,849.9
+this code,rigid,113.807,6.2633,11496.4,786.1
+this code,rigid,116.194,5.822,10801.1,687.4
+this code,rigid,118.582,5.0172,9641.9,512.9
+this code,rigid,119.215,4.7237,9196.0,452.1
+this code,rigid,119.8,4.4401,8594.4,388.3
+this code,rigid,120.385,4.2027,7254.0,304.6
+this code,rigid,120.97,5.4681,2890.2,190.3
+"this code, AeroDyn tables",rigid,3.97,53.4059,113.9,-44.1
+"this code, AeroDyn tables",rigid,6.358,48.9895,124.5,-59.6
+"this code, AeroDyn tables",rigid,8.746,40.8896,168.7,-59.0
+"this code, AeroDyn tables",rigid,11.133,33.5973,296.7,27.9
+"this code, AeroDyn tables",rigid,13.521,26.6524,617.6,266.9
+"this code, AeroDyn tables",rigid,15.909,19.5858,1280.1,622.6
+"this code, AeroDyn tables",rigid,18.297,15.7684,1744.7,765.6
+"this code, AeroDyn tables",rigid,20.684,13.5887,2100.4,834.4
+"this code, AeroDyn tables",rigid,23.072,11.8177,2494.8,890.4
+"this code, AeroDyn tables",rigid,25.46,10.4226,2897.4,944.2
+"this code, AeroDyn tables",rigid,27.848,9.3897,3275.7,987.9
+"this code, AeroDyn tables",rigid,30.235,8.5803,3636.7,1015.8
+"this code, AeroDyn tables",rigid,32.623,8.0024,3971.3,1027.5
+"this code, AeroDyn tables",rigid,35.011,7.635,4286.7,1031.0
+"this code, AeroDyn tables",rigid,37.399,7.4045,4585.9,1031.9
+"this code, AeroDyn tables",rigid,39.786,7.2419,4882.6,1031.9
+"this code, AeroDyn tables",rigid,42.174,7.1219,5177.6,1031.6
+"this code, AeroDyn tables",rigid,44.562,7.0197,5471.0,1031.2
+"this code, AeroDyn tables",rigid,46.95,6.9241,5762.2,1030.2
+"this code, AeroDyn tables",rigid,49.337,6.824,6054.4,1028.6
+"this code, AeroDyn tables",rigid,51.725,6.733,6344.8,1026.5
+"this code, AeroDyn tables",rigid,54.113,6.6555,6633.7,1024.3
+"this code, AeroDyn tables",rigid,56.501,6.5881,6925.1,1022.2
+"this code, AeroDyn tables",rigid,58.888,6.5317,7216.6,1020.4
+"this code, AeroDyn tables",rigid,61.276,6.4853,7509.2,1018.8
+"this code, AeroDyn tables",rigid,63.664,6.4472,7804.7,1017.5
+"this code, AeroDyn tables",rigid,66.052,6.413,8100.6,1015.7
+"this code, AeroDyn tables",rigid,68.439,6.378,8392.7,1013.3
+"this code, AeroDyn tables",rigid,70.827,6.3441,8681.7,1010.7
+"this code, AeroDyn tables",rigid,73.215,6.3141,8968.7,1008.4
+"this code, AeroDyn tables",rigid,75.603,6.2928,9256.5,1006.6
+"this code, AeroDyn tables",rigid,77.99,6.2831,9546.4,1005.0
+"this code, AeroDyn tables",rigid,80.378,6.2888,9837.9,1003.7
+"this code, AeroDyn tables",rigid,82.766,6.3169,10133.3,1002.9
+"this code, AeroDyn tables",rigid,85.154,6.3702,10436.4,1001.7
+"this code, AeroDyn tables",rigid,87.541,6.4557,10763.2,999.3
+"this code, AeroDyn tables",rigid,89.929,6.5781,11123.7,995.7
+"this code, AeroDyn tables",rigid,92.317,6.7098,11487.2,990.8
+"this code, AeroDyn tables",rigid,94.705,6.8359,11836.6,984.2
+"this code, AeroDyn tables",rigid,97.092,6.9431,12144.2,976.8
+"this code, AeroDyn tables",rigid,99.48,7.0188,12383.9,968.4
+"this code, AeroDyn tables",rigid,101.868,7.0142,12492.3,958.8
+"this code, AeroDyn tables",rigid,104.256,6.9602,12496.2,944.8
+"this code, AeroDyn tables",rigid,106.643,6.8713,12411.3,923.7
+"this code, AeroDyn tables",rigid,109.031,6.7394,12225.7,893.0
+"this code, AeroDyn tables",rigid,111.419,6.55,11921.4,848.9
+"this code, AeroDyn tables",rigid,113.807,6.2727,11464.6,785.1
+"this code, AeroDyn tables",rigid,116.194,5.8306,10775.2,686.9
+"this code, AeroDyn tables",rigid,118.582,5.0225,9621.1,512.2
+"this code, AeroDyn tables",rigid,120.97,6.4978,3157.3,264.9
+N20,flexible,3.97,73.3542,31.0,-0.6
+N20,flexible,6.358,48.9826,124.3,-59.6
+N20,flexible,8.746,41.3869,139.6,-92.0
+N20,flexible,11.133,35.2379,155.5,-130.4
+N20,flexible,13.521,30.3749,173.3,-176.4
+N20,flexible,15.909,19.3307,1303.0,680.7
+N20,flexible,18.297,16.2594,1658.2,766.2
+N20,flexible,20.684,14.0748,2008.0,816.7
+N20,flexible,23.072,12.5028,2349.4,839.3
+N20,flexible,25.46,11.2858,2694.2,848.7
+N20,flexible,27.848,9.3364,3280.8,1018.3
+N20,flexible,30.235,8.6098,3618.9,1026.2
+N20,flexible,32.623,8.0346,3947.1,1030.6
+N20,flexible,35.011,7.6092,4271.5,1032.9
+N20,flexible,37.399,7.3048,4595.5,1033.8
+N20,flexible,39.786,7.2847,4836.7,1037.3
+N20,flexible,42.174,7.1204,5161.1,1037.3
+N20,flexible,44.562,6.9641,5485.2,1036.4
+N20,flexible,46.95,6.8041,5808.8,1034.8
+N20,flexible,49.337,6.8928,5961.4,1037.2
+N20,flexible,51.725,6.7474,6282.1,1035.8
+N20,flexible,54.113,6.6259,6605.3,1034.1
+N20,flexible,56.501,6.5169,6924.8,1032.1
+N20,flexible,58.888,6.4094,7234.5,1029.4
+N20,flexible,61.276,6.4301,7409.2,1031.8
+N20,flexible,63.664,6.3414,7708.7,1028.6
+N20,flexible,66.052,6.2706,8015.2,1025.7
+N20,flexible,68.439,6.2073,8321.9,1023.5
+N20,flexible,70.827,6.1343,8613.2,1019.8
+N20,flexible,73.215,6.1237,8786.8,1024.3
+N20,flexible,75.603,6.0444,9049.2,1021.0
+N20,flexible,77.99,5.9632,9294.8,1016.3
+N20,flexible,80.378,5.8777,9518.5,1009.9
+N20,flexible,82.766,5.8037,9733.3,1004.5
+N20,flexible,85.154,5.7373,9933.7,997.3
+N20,flexible,87.541,5.7359,10044.3,998.3
+N20,flexible,89.929,5.7204,10267.4,992.3
+N20,flexible,92.317,5.6941,10459.1,984.7
+N20,flexible,94.705,5.6362,10591.9,973.3
+N20,flexible,97.092,5.4941,10595.7,955.4
+N20,flexible,99.48,5.1499,10321.1,926.6
+N20,flexible,101.868,4.9402,10161.2,899.6
+N20,flexible,104.256,4.4958,9664.4,852.3
+N20,flexible,106.643,3.9582,9003.7,790.5
+N20,flexible,109.031,3.6945,8648.5,744.5
+N20,flexible,111.419,3.4861,8328.1,698.4
+N20,flexible,113.807,3.1342,7795.5,633.9
+N20,flexible,116.194,2.3522,6709.2,534.8
+N20,flexible,118.582,2.1254,6283.3,426.7
+N20,flexible,119.215,2.1238,6209.3,388.0
+N20,flexible,119.8,2.0739,5959.7,354.6
+N20,flexible,120.385,1.5746,4685.7,251.9
+N20,flexible,120.97,2.4406,1896.5,147.8
+N30,flexible,3.97,73.3036,31.0,-0.6
+N30,flexible,6.358,48.9825,124.3,-59.6
+N30,flexible,8.746,41.3868,139.6,-92.0
+N30,flexible,11.133,35.2379,155.5,-130.4
+N30,flexible,13.521,30.3748,173.3,-176.4
+N30,flexible,15.909,19.3307,1303.0,680.7
+N30,flexible,18.297,16.2596,1658.3,766.2
+N30,flexible,20.684,14.0752,2008.1,816.7
+N30,flexible,23.072,12.5029,2349.4,839.3
+N30,flexible,25.46,11.2865,2694.3,848.8
+N30,flexible,27.848,9.3365,3281.1,1018.3
+N30,flexible,30.235,8.6104,3619.1,1026.2
+N30,flexible,32.623,8.0348,3947.3,1030.6
+N30,flexible,35.011,7.6095,4271.4,1032.8
+N30,flexible,37.399,7.3059,4595.7,1033.9
+N30,flexible,39.786,7.2861,4837.2,1037.4
+N30,flexible,42.174,7.1225,5162.0,1037.3
+N30,flexible,44.562,6.9665,5486.4,1036.4
+N30,flexible,46.95,6.8058,5809.7,1034.8
+N30,flexible,49.337,6.8938,5962.2,1037.2
+N30,flexible,51.725,6.7484,6282.9,1035.9
+N30,flexible,54.113,6.6269,6606.1,1034.2
+N30,flexible,56.501,6.5176,6925.3,1032.0
+N30,flexible,58.888,6.4106,7235.5,1029.5
+N30,flexible,61.276,6.431,7409.7,1031.8
+N30,flexible,63.664,6.3434,7710.3,1028.8
+N30,flexible,66.052,6.2734,8017.4,1026.1
+N30,flexible,68.439,6.2071,8322.0,1023.2
+N30,flexible,70.827,6.1358,8614.7,1020.0
+N30,flexible,73.215,6.1239,8787.2,1024.3
+N30,flexible,75.603,6.0427,9047.7,1020.4
+N30,flexible,77.99,5.964,9296.0,1016.1
+N30,flexible,80.378,5.8823,9523.3,1010.9
+N30,flexible,82.766,5.8084,9738.5,1004.7
+N30,flexible,85.154,5.7466,9944.1,997.4
+N30,flexible,87.541,5.7504,10060.4,999.3
+N30,flexible,89.929,5.7323,10280.5,992.6
+N30,flexible,92.317,5.7058,10472.7,984.7
+N30,flexible,94.705,5.6453,10602.3,973.7
+N30,flexible,97.092,5.5111,10615.7,956.5
+N30,flexible,99.48,5.155,10326.7,927.0
+N30,flexible,101.868,4.9341,10153.1,897.8
+N30,flexible,104.256,4.4787,9642.5,850.0
+N30,flexible,106.643,3.9483,8990.8,790.1
+N30,flexible,109.031,3.7062,8663.2,746.5
+N30,flexible,111.419,3.5058,8352.8,701.4
+N30,flexible,113.807,3.1817,7854.4,637.4
+N30,flexible,116.194,2.3159,6664.3,531.0
+N30,flexible,118.582,2.1239,6281.8,427.7
+N30,flexible,119.215,2.1367,6224.7,389.3
+N30,flexible,119.8,2.0873,5975.1,355.3
+N30,flexible,120.385,1.6023,4713.7,252.1
+N30,flexible,120.97,2.4577,1902.4,148.1
+N20 box,flexible,3.97,73.3606,31.0,-0.6
+N20 box,flexible,6.358,48.9821,124.3,-59.6
+N20 box,flexible,8.746,41.3865,139.6,-92.0
+N20 box,flexible,11.133,35.238,155.5,-130.4
+N20 box,flexible,13.521,30.3529,173.3,-176.4
+N20 box,flexible,15.909,19.4301,1301.8,679.2
+N20 box,flexible,18.297,16.3763,1658.3,765.0
+N20 box,flexible,20.684,14.2133,2012.5,816.9
+N20 box,flexible,23.072,12.6803,2359.7,840.8
+N20 box,flexible,25.46,11.4449,2709.7,851.0
+N20 box,flexible,27.848,9.4542,3303.7,1019.6
+N20 box,flexible,30.235,8.709,3643.2,1027.3
+N20 box,flexible,32.623,8.1204,3972.2,1031.6
+N20 box,flexible,35.011,7.6885,4298.2,1033.6
+N20 box,flexible,37.399,7.3695,4620.0,1034.4
+N20 box,flexible,39.786,7.3223,4852.9,1037.9
+N20 box,flexible,42.174,7.1326,5167.0,1037.4
+N20 box,flexible,44.562,6.9628,5484.7,1036.4
+N20 box,flexible,46.95,6.8045,5809.2,1034.8
+N20 box,flexible,49.337,6.8955,5963.1,1037.1
+N20 box,flexible,51.725,6.7416,6278.8,1035.6
+N20 box,flexible,54.113,6.6067,6592.9,1033.7
+N20 box,flexible,56.501,6.4898,6906.2,1031.5
+N20 box,flexible,58.888,6.3854,7217.0,1028.8
+N20 box,flexible,61.276,6.4133,7396.7,1031.1
+N20 box,flexible,63.664,6.3258,7696.3,1027.7
+N20 box,flexible,66.052,6.2469,7995.5,1024.6
+N20 box,flexible,68.439,6.1747,8293.5,1022.2
+N20 box,flexible,70.827,6.097,8579.2,1018.2
+N20 box,flexible,73.215,6.0874,8753.2,1022.4
+N20 box,flexible,75.603,6.0143,9020.0,1019.1
+N20 box,flexible,77.99,5.94,9271.3,1014.2
+N20 box,flexible,80.378,5.8678,9507.6,1007.7
+N20 box,flexible,82.766,5.8128,9742.1,1002.5
+N20 box,flexible,85.154,5.7703,9968.7,995.6
+N20 box,flexible,87.541,5.7874,10098.4,996.6
+N20 box,flexible,89.929,5.7857,10337.8,990.6
+N20 box,flexible,92.317,5.7304,10497.9,981.8
+N20 box,flexible,94.705,5.7271,10694.1,971.6
+N20 box,flexible,97.092,5.6219,10742.7,954.7
+N20 box,flexible,99.48,5.5005,10737.8,936.5
+N20 box,flexible,101.868,5.2794,10570.3,910.9
+N20 box,flexible,104.256,5.0122,10299.0,877.0
+N20 box,flexible,106.643,4.7312,9965.9,836.3
+N20 box,flexible,109.031,4.4594,9601.5,791.7
+N20 box,flexible,111.419,4.1931,9204.3,741.5
+N20 box,flexible,113.807,3.8831,8715.6,678.4
+N20 box,flexible,116.194,3.2432,7794.6,591.6
+N20 box,flexible,118.582,2.6533,6910.2,441.1
+N20 box,flexible,119.215,2.1009,6175.3,379.2
+N20 box,flexible,119.8,2.1097,5994.6,350.8
+N20 box,flexible,120.385,1.6101,4716.2,248.8
+N20 box,flexible,120.97,2.4914,1912.0,148.2
+N30 box,flexible,3.97,73.311,31.0,-0.6
+N30 box,flexible,6.358,48.9826,124.3,-59.6
+N30 box,flexible,8.746,41.3863,139.6,-92.0
+N30 box,flexible,11.133,35.2377,155.5,-130.4
+N30 box,flexible,13.521,30.3285,173.3,-176.4
+N30 box,flexible,15.909,19.4002,1302.2,679.7
+N30 box,flexible,18.297,16.35,1658.3,765.3
+N30 box,flexible,20.684,14.2162,2012.7,816.9
+N30 box,flexible,23.072,12.6381,2357.4,840.5
+N30 box,flexible,25.46,11.4413,2709.4,851.0
+N30 box,flexible,27.848,9.4541,3303.9,1019.7
+N30 box,flexible,30.235,8.7079,3643.0,1027.3
+N30 box,flexible,32.623,8.1189,3971.8,1031.5
+N30 box,flexible,35.011,7.6872,4297.6,1033.6
+N30 box,flexible,37.399,7.3691,4619.6,1034.4
+N30 box,flexible,39.786,7.3214,4852.3,1037.9
+N30 box,flexible,42.174,7.1321,5166.6,1037.4
+N30 box,flexible,44.562,6.9644,5485.5,1036.4
+N30 box,flexible,46.95,6.8046,5809.2,1034.7
+N30 box,flexible,49.337,6.894,5962.5,1037.2
+N30 box,flexible,51.725,6.7407,6278.3,1035.6
+N30 box,flexible,54.113,6.606,6592.6,1033.7
+N30 box,flexible,56.501,6.489,6905.6,1031.4
+N30 box,flexible,58.888,6.3856,7217.2,1028.9
+N30 box,flexible,61.276,6.4142,7397.1,1031.1
+N30 box,flexible,63.664,6.327,7697.4,1028.0
+N30 box,flexible,66.052,6.2486,7996.7,1025.1
+N30 box,flexible,68.439,6.1732,8292.5,1021.9
+N30 box,flexible,70.827,6.0971,8579.4,1018.5
+N30 box,flexible,73.215,6.0856,8751.8,1022.4
+N30 box,flexible,75.603,6.0094,9015.5,1018.4
+N30 box,flexible,77.99,5.9366,9268.4,1014.1
+N30 box,flexible,80.378,5.8657,9505.6,1008.8
+N30 box,flexible,82.766,5.8047,9733.9,1002.6
+N30 box,flexible,85.154,5.76,9957.8,995.4
+N30 box,flexible,87.541,5.7777,10088.6,997.4
+N30 box,flexible,89.929,5.7717,10322.6,990.6
+N30 box,flexible,92.317,5.7563,10527.8,982.7
+N30 box,flexible,94.705,5.7111,10675.9,971.7
+N30 box,flexible,97.092,5.6145,10734.5,955.6
+N30 box,flexible,99.48,5.4787,10711.8,936.5
+N30 box,flexible,101.868,5.2448,10528.3,908.2
+N30 box,flexible,104.256,4.972,10249.7,874.1
+N30 box,flexible,106.643,4.6954,9921.8,835.6
+N30 box,flexible,109.031,4.43,9565.8,792.3
+N30 box,flexible,111.419,4.168,9174.1,742.8
+N30 box,flexible,113.807,3.8522,8678.3,677.4
+N30 box,flexible,116.194,3.1809,7719.4,587.3
+N30 box,flexible,118.582,2.1927,6359.0,425.0
+N30 box,flexible,119.215,2.1983,6292.0,384.2
+N30 box,flexible,119.8,2.1566,6049.5,352.4
+N30 box,flexible,120.385,1.6482,4755.5,249.7
+N30 box,flexible,120.97,2.5102,1918.7,148.6
+OpenFAST,rigid,3.97,57.8817,46.8,-14.0
+OpenFAST,rigid,6.358,48.9767,124.4,-59.6
+OpenFAST,rigid,8.746,40.879,168.6,-59.0
+OpenFAST,rigid,11.133,33.5816,297.0,28.3
+OpenFAST,rigid,13.521,26.6468,626.3,275.2
+OpenFAST,rigid,15.909,19.5936,1291.1,631.7
+OpenFAST,rigid,18.297,15.7897,1761.0,775.6
+OpenFAST,rigid,20.684,13.6119,2110.5,840.4
+OpenFAST,rigid,23.072,11.8446,2503.8,897.8
+OpenFAST,rigid,25.46,10.4539,2905.9,952.3
+OpenFAST,rigid,27.848,9.421,3280.0,994.0
+OpenFAST,rigid,30.235,8.6103,3643.0,1021.7
+OpenFAST,rigid,32.623,8.0288,3977.8,1032.8
+OpenFAST,rigid,35.011,7.6567,4292.9,1035.5
+OpenFAST,rigid,37.399,7.4228,4591.9,1035.8
+OpenFAST,rigid,39.786,7.2575,4888.3,1035.3
+OpenFAST,rigid,42.174,7.1352,5183.0,1034.7
+OpenFAST,rigid,44.562,7.0312,5476.0,1033.9
+OpenFAST,rigid,46.95,6.9343,5766.9,1032.6
+OpenFAST,rigid,49.337,6.8332,6058.9,1030.9
+OpenFAST,rigid,51.725,6.7411,6349.3,1028.6
+OpenFAST,rigid,54.113,6.6626,6637.9,1026.1
+OpenFAST,rigid,56.501,6.594,6928.7,1023.7
+OpenFAST,rigid,58.888,6.5363,7219.4,1021.6
+OpenFAST,rigid,61.276,6.4885,7511.2,1019.7
+OpenFAST,rigid,63.664,6.4493,7805.9,1018.1
+OpenFAST,rigid,66.052,6.4144,8101.3,1016.2
+OpenFAST,rigid,68.439,6.3792,8393.4,1013.7
+OpenFAST,rigid,70.827,6.3452,8682.3,1011.1
+OpenFAST,rigid,73.215,6.3151,8969.3,1008.8
+OpenFAST,rigid,75.603,6.2937,9257.1,1006.9
+OpenFAST,rigid,77.99,6.284,9547.0,1005.3
+OpenFAST,rigid,80.378,6.2896,9838.5,1004.0
+OpenFAST,rigid,82.766,6.3178,10133.9,1003.3
+OpenFAST,rigid,85.154,6.3713,10437.1,1002.1
+OpenFAST,rigid,87.541,6.4571,10764.1,999.8
+OpenFAST,rigid,89.929,6.5799,11124.4,996.3
+OpenFAST,rigid,92.317,6.7119,11488.0,991.4
+OpenFAST,rigid,94.705,6.8382,11838.3,985.1
+OpenFAST,rigid,97.092,6.9455,12146.2,977.8
+OpenFAST,rigid,99.48,7.0213,12386.0,969.5
+OpenFAST,rigid,101.868,7.0169,12494.8,960.0
+OpenFAST,rigid,104.256,6.9631,12499.1,946.1
+OpenFAST,rigid,106.643,6.8745,12414.4,925.1
+OpenFAST,rigid,109.031,6.7429,12228.1,894.4
+OpenFAST,rigid,111.419,6.5535,11924.4,850.4
+OpenFAST,rigid,113.807,6.2761,11468.9,786.7
+OpenFAST,rigid,116.194,5.8342,10779.5,688.5
+OpenFAST,rigid,118.582,5.0257,9624.1,513.7
+OpenFAST,rigid,120.97,1.238,1465.4,-19.1
+OpenFAST,flexible,3.97,57.8817,46.8,-14.0
+OpenFAST,flexible,6.358,48.9775,124.4,-59.6
+OpenFAST,flexible,8.746,40.8816,168.6,-59.0
+OpenFAST,flexible,11.133,33.5866,297.1,28.3
+OpenFAST,flexible,13.521,26.6548,626.5,275.2
+OpenFAST,flexible,15.909,19.6035,1291.7,632.2
+OpenFAST,flexible,18.297,15.7992,1762.4,776.4
+OpenFAST,flexible,20.684,13.62,2112.3,841.3
+OpenFAST,flexible,23.072,11.8531,2506.3,899.0
+OpenFAST,flexible,25.46,10.4622,2909.3,953.9
+OpenFAST,flexible,27.848,9.4271,3284.0,996.0
+OpenFAST,flexible,30.235,8.6121,3646.9,1023.9
+OpenFAST,flexible,32.623,8.0236,3980.6,1035.3
+OpenFAST,flexible,35.011,7.6432,4293.6,1038.5
+OpenFAST,flexible,37.399,7.3984,4588.9,1039.2
+OpenFAST,flexible,39.786,7.2185,4879.3,1039.0
+OpenFAST,flexible,42.174,7.0779,5165.3,1038.5
+OpenFAST,flexible,44.562,6.9517,5446.2,1037.8
+OpenFAST,flexible,46.95,6.8303,5722.3,1036.7
+OpenFAST,flexible,49.337,6.7035,5997.1,1035.4
+OpenFAST,flexible,51.725,6.5844,6267.6,1034.0
+OpenFAST,flexible,54.113,6.4761,6532.5,1032.4
+OpenFAST,flexible,56.501,6.3724,6794.6,1030.5
+OpenFAST,flexible,58.888,6.2736,7050.0,1028.3
+OpenFAST,flexible,61.276,6.1788,7299.3,1025.8
+OpenFAST,flexible,63.664,6.0863,7543.8,1023.0
+OpenFAST,flexible,66.052,5.9955,7783.5,1020.3
+OpenFAST,flexible,68.439,5.9015,8014.2,1017.7
+OpenFAST,flexible,70.827,5.8016,8231.7,1014.7
+OpenFAST,flexible,73.215,5.6956,8434.2,1011.1
+OpenFAST,flexible,75.603,5.5868,8622.3,1006.6
+OpenFAST,flexible,77.99,5.4774,8796.1,1001.1
+OpenFAST,flexible,80.378,5.3706,8954.6,994.7
+OpenFAST,flexible,82.766,5.273,9100.0,987.6
+OpenFAST,flexible,85.154,5.1914,9241.2,980.5
+OpenFAST,flexible,87.541,5.1392,9400.8,974.2
+OpenFAST,flexible,89.929,5.1205,9587.9,968.8
+OpenFAST,flexible,92.317,5.1047,9766.5,961.8
+OpenFAST,flexible,94.705,5.0768,9917.0,952.0
+OpenFAST,flexible,97.092,5.0207,10010.8,938.2
+OpenFAST,flexible,99.48,4.9237,10024.0,919.5
+OpenFAST,flexible,101.868,4.7345,9886.1,891.8
+OpenFAST,flexible,104.256,4.4942,9642.0,856.7
+OpenFAST,flexible,106.643,4.225,9321.9,815.2
+OpenFAST,flexible,109.031,3.9231,8921.5,766.3
+OpenFAST,flexible,111.419,3.5837,8437.5,709.4
+OpenFAST,flexible,113.807,3.1925,7856.9,642.5
+OpenFAST,flexible,116.194,2.7136,7144.2,560.3
+OpenFAST,flexible,118.582,2.052,6191.8,445.1
+OpenFAST,flexible,120.97,-3.0671,-15.1,-19.2

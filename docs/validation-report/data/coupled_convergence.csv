@@ -1,0 +1,5 @@
+run,steps,mean_iterations,last_turn_mean,last_turn_max,not_converged,not_converged_at_s,no_bem_solution_until_s
+N20,6000,5.74,5.64,9,0,,0.49
+N30,6000,5.86,5.8,10,1,0.43,0.49
+N20 box,6000,5.86,5.79,10,1,0.43,0.51
+N30 box,6000,5.48,4.25,9,2,0.43 and 0.45,0.51

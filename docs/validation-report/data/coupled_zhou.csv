@@ -1,0 +1,8 @@
+rotor,quantity,zhou,zhou_second_code,n20,n30,n20_error_pct,n30_error_pct,tolerance_pct,status
+rigid,"Thrust, MN",2.53,,2.544,2.544,0.57,0.57,5,pass
+rigid,"Power, MW",16.11,,16.396,16.396,1.77,1.77,5,pass
+flexible,"Thrust, MN",2.2,,2.258,2.26,2.62,2.72,5,pass
+flexible,"Power, MW",14.76,,15.292,15.299,3.6,3.65,5,pass
+flexible,"Tip deflection, flapwise, m",13.86,14.1,13.844,13.858,-0.12,-0.01,5,pass
+flexible,"Tip deflection, edgewise, m",-1.22,-1.27,-1.397,-1.4,14.48,14.71,5,FAIL
+flexible,"Tip twist, deg",-3.6,-3.77,-3.626,-3.605,0.72,0.14,5,pass

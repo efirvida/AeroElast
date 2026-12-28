@@ -1,0 +1,5 @@
+quantity,n20_swing,n20_change_pct,n30_swing,n30_change_pct,openfast_swing,openfast_change_pct
+"Rotor thrust, MN",2.74e-05,0.0001,2.92e-05,3e-05,0.00139,0.003
+"Rotor torque, MN m",0.000739,0.0003,0.000739,7e-05,0.0355,0.0006
+"Tip deflection, flapwise, m",0.265,0.0002,0.264,0.0002,0.481,0.001
+"Tip deflection, edgewise, m",0.0612,0.0004,0.0613,0.0003,0.135,0.1

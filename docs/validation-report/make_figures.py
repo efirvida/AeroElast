@@ -523,6 +523,120 @@ def analytic_divergence() -> None:
     save(fig, "analytic_divergence")
 
 
+# source in the data -> (label, colour, line, marker)
+COUPLED = {"OpenFAST": ("OpenFAST, BeamDyn", "black", "-", None), "N20": ("this code, N20", BLUE, "-", "o"),
+           "N30": ("this code, N30", ORANGE, "--", "s"), "N20 box": ("box reading, N20", GREEN, "-", "^"),
+           "N30 box": ("box reading, N30", PURPLE, "--", "v")}
+RADIUS = 120.97
+
+
+def coupled_twist() -> None:
+    rows = read("coupled_twist")
+    fig, (ax, bx) = plt.subplots(1, 2, figsize=(12, 4.6))
+    data = {k: [r for r in rows if r["source"] == k] for k in COUPLED}
+    x0, y0 = (col(data["OpenFAST"], k) for k in ("radius_m", "twist_deg"))
+    for source, (label, c, ls, m) in COUPLED.items():
+        x, y = col(data[source], "radius_m"), col(data[source], "twist_deg")
+        ax.plot(x / RADIUS, y, ls, color=c, marker=m, ms=3.5, lw=2 if m is None else 1.2, label=label)
+        if m:
+            bx.plot(x / RADIUS, y - np.interp(x, x0, y0), ls, color=c, marker=m, ms=3.5, lw=1.2, label=label)
+    bx.axhline(0, color="black", lw=2)
+    ax.set_ylabel("elastic twist, deg (negative: nose-down)")
+    bx.set_ylabel("difference from OpenFAST, deg")
+    ax.legend(fontsize=9)
+    bx.annotate("webs end", (116.2 / RADIUS, -0.72), ha="right", xytext=(-4, 0), textcoords="offset points", fontsize=9)
+    for a in (ax, bx):
+        a.axvspan(0.7, 1.0, color=GREY, alpha=0.10, lw=0)
+        a.axvline(116.2 / RADIUS, color=GREY, ls=":", lw=1.2)
+        a.set_xlabel("radius over tip radius")
+    fig.tight_layout()
+    save(fig, "coupled_twist")
+
+
+def coupled_loads() -> None:
+    rows = read("coupled_loads")
+
+    def pick(source, rotor):
+        return [r for r in rows if r["source"] == source and r["rotor"] == rotor]
+
+    fig, axes = plt.subplots(2, 3, figsize=(14, 7.2), sharex=True)
+    quantities = (("alpha_deg", 1, "angle of attack, deg"), ("normal_N_m", 1e-3, "normal load, kN/m"), ("tangential_N_m", 1e-3, "tangential load, kN/m"))
+    for j, (key, scale, label) in enumerate(quantities):
+        ax, bx = axes[:, j]
+        for rotor, ls in (("rigid", "--"), ("flexible", "-")):
+            ref, own = pick("OpenFAST", rotor), pick("this code" if rotor == "rigid" else "N20", rotor)
+            ax.plot(col(ref, "radius_m") / RADIUS, scale * col(ref, key), ls, color="black", lw=1.6, label=f"OpenFAST, {rotor}")
+            ax.plot(col(own, "radius_m") / RADIUS, scale * col(own, key), "o" if rotor == "flexible" else "s", color=BLUE if rotor == "flexible" else ORANGE,
+                    ms=4, mfc="white", label=f"this code, {rotor}")
+        for source, rigid, c, ls, m, name in (("OpenFAST", "OpenFAST", "black", "-", None, "OpenFAST"), ("N20", "this code", BLUE, "-", "o", "this code, N20"),
+                                              ("N20 box", "this code", GREEN, "-", "^", "box reading, N20")):
+            bend, stiff = pick(source, "flexible"), pick(rigid, "rigid")
+            bx.plot(col(stiff, "radius_m") / RADIUS, scale * (col(bend, key) - col(stiff, key)), ls, color=c, marker=m, ms=3.5, lw=1.4, label=name)
+        tables = pick("this code, AeroDyn tables", "rigid")
+        if key == "tangential_N_m":
+            inner = [r for r in tables if float(r["radius_m"]) < 0.3 * RADIUS]
+            ax.plot(col(inner, "radius_m") / RADIUS, scale * col(inner, key), "+", color=RED, ms=8, label="this code, rigid,\nAeroDyn's airfoil tables")
+            ax.legend(fontsize=9, loc="lower center")
+        bx.axhline(0, color=GREY, lw=0.8)
+        ax.set_ylabel(label)
+        bx.set_ylabel("flexible minus rigid, " + label.split(", ")[1])
+        bx.set_xlabel("radius over tip radius")
+    axes[0, 0].set_ylim(0, 20)
+    axes[1, 0].set_ylim(-4, 2)
+    axes[0, 1].legend(fontsize=9)
+    axes[1, 1].legend(fontsize=9)
+    fig.tight_layout()
+    save(fig, "coupled_loads")
+
+
+def coupled_deflection() -> None:
+    rows = read("coupled_deflection")
+    fig, axes = plt.subplots(2, 2, figsize=(11, 6.6), sharex=True, height_ratios=[1.6, 1])
+    data = {k: [r for r in rows if r["source"] == k] for k in COUPLED}
+    ref = data["OpenFAST"]
+    for j, (key, label) in enumerate((("flap_m", "flapwise deflection, m (positive: downwind)"), ("edge_m", "edgewise deflection, m"))):
+        for source in ("OpenFAST", "N20", "N30", "N20 box"):
+            name, c, ls, m = COUPLED[source]
+            x, y = col(data[source], "radius_m"), col(data[source], key)
+            axes[0, j].plot(x / RADIUS, y, ls, color=c, marker=m, ms=3, markevery=3, lw=2 if m is None else 1.2, label=name)
+            if m:
+                axes[1, j].plot(x / RADIUS, y - np.interp(x, col(ref, "radius_m"), col(ref, key)), ls, color=c, marker=m, ms=3, markevery=3, lw=1.2)
+        axes[0, j].set_ylabel(label)
+        axes[1, j].set_ylabel("minus OpenFAST, m")
+        axes[1, j].axhline(0, color="black", lw=2)
+        axes[1, j].set_xlabel("radius over tip radius")
+    axes[0, 0].legend(fontsize=9)
+    fig.tight_layout()
+    save(fig, "coupled_deflection")
+
+
+def coupled_history() -> None:
+    rows = read("coupled_history")
+    fig, axes = plt.subplots(2, 2, figsize=(12, 6.8), width_ratios=[1.5, 1])
+    for i, (key, label) in enumerate((("tip_flap_m", "tip deflection, flapwise, m"), ("thrust_MN", "three times the thrust of one blade, MN"))):
+        for source in ("OpenFAST", "N20", "N30"):
+            name, c, ls, _ = COUPLED[source]
+            mine = [r for r in rows if r["source"] == source]
+            t, y = col(mine, "time_s"), col(mine, key)
+            if source == "OpenFAST" and key == "thrust_MN":
+                name = "OpenFAST, whole rotor"
+            for ax in axes[i]:
+                ax.plot(t, y, ls, color=c, lw=1.6, label=name)
+        axes[i, 0].set_ylabel(label)
+        axes[i, 0].set_xlim(0, 30)
+        axes[i, 1].set_xlim(60 - 2 * 60 / 7.56, 60)
+        late = [float(r[key]) for r in rows if float(r["time_s"]) > 44 and "box" not in r["source"]]
+        pad = 0.15 * (max(late) - min(late))
+        axes[i, 1].set_ylim(min(late) - pad, max(late) + pad)
+        axes[i, 0].legend(fontsize=9, loc="lower right")
+    axes[0, 0].set_title("start", fontsize=11)
+    axes[0, 1].set_title("last two revolutions", fontsize=11)
+    for ax in axes[1]:
+        ax.set_xlabel("time, s")
+    fig.tight_layout()
+    save(fig, "coupled_history")
+
+
 if __name__ == "__main__":
     overview()
     family_errors("elements", "elements_errors")
@@ -530,6 +644,6 @@ if __name__ == "__main__":
     for draw in (elements_published, elements_convergence, large_rotation, solver_laminates, blade_stiffness, blade_mass_axial, blade_errors,
                  blade_tip_region,
                  blade_torsion, blades_calculix, blades_vs_deck, blades_stiffness, blades_loads, aero_rotor, aero_span, aero_pitch,
-                 analytic_rotation, analytic_divergence):
+                 analytic_rotation, analytic_divergence, coupled_twist, coupled_loads, coupled_deflection, coupled_history):
         draw()
     print(f"{len(list(OUT.glob('*.png')))} figures in {OUT.name}/")

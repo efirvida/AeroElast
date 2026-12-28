@@ -13,3 +13,6 @@ level,what,reference,comparisons,worst_error_pct,tolerance_pct,status,worst_shar
 4,"Rigid rotor, performance table","WISDEM (same method, not independent)",14,3.29,5,"agrees, not counted as validation",0.66
 5,"Rotating beam, frequencies",beam equation,2,0.59,2,pass,0.29
 5,"Torsional divergence, two-way",closed form,6,4.37,2 to 10,pass,0.43
+6,"Coupled rotor: power, torque, thrust, tip deflections",OpenFAST with BeamDyn,10,4.37,5,"pass, partly by cancellation",0.87
+6,Coupled rotor: section twist at 0.6 and 0.8 R,OpenFAST with BeamDyn,4,60.2,5,4 of 4 fail,12.04
+6,"Coupled and rigid rotor, no tilt or cone, with weight",Zhou et al. 2025,14,14.71,5,2 of 14 fail,2.94

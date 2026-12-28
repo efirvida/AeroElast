@@ -103,3 +103,6 @@ Tracked case files without these keys are pinned to the old values, so that a st
 - L16 (2026-12-28) NONLINEAR MARCH, diagnosis at 85 - 90 % of the centrifugal load (`logs/nl_blade/diagnose.py`, job 11802766): the tangent has NO negative pivot, so the blade is not unstable there; Newton overshoots a soft
   trailing panel at z 94 - 95 m (steps of 4 mm where the skin is 2 - 3 mm thick) and falls into a two-cycle. Same place as T56 / T123, on the CORRECTED mesh: the defective strip was not the only cause (the pre-set suggested it).
   Remedy: energy line search and an extrapolated start (3 more tests); no change of the equations or of the convergence criterion. Job 11802771 resumes from 85 %.
+- L17 (2026-12-28) Chapter 6 (coupled rotor at rated wind) written and its four figures read by the worker and the parent. To remember: THREE SONATA builds of the reference blade exist; against the first (default ply cut) our tip would
+  fail (flap -5.3 %, edge -8.2 %); the choice of the third rests on fidelity to the blade file but was made after the results against the other two were known, and the chapter says so. The near-zero tip edge error is a zero crossing
+  (4 - 5 % at 0.5 - 0.7 R). The sign of the torque change difference depends on the definition (nodal -0.30, BEM integral +0.28 points).

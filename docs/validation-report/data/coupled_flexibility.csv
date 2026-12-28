@@ -1,0 +1,7 @@
+quantity,sum_of,openfast,n20,n30,n20_minus_openfast,n30_minus_openfast,resolved
+power,nodal forces,-3.84,-4.14,-4.12,-0.30,-0.28,yes
+power,BEM integral,-3.84,-3.56,-3.54,+0.28,+0.30,yes
+torque,nodal forces,-3.84,-4.14,-4.12,-0.30,-0.28,yes
+torque,BEM integral,-3.84,-3.56,-3.54,+0.28,+0.30,yes
+thrust,nodal forces,-12.43,-10.79,-10.76,+1.64,+1.67,yes
+thrust,BEM integral,-12.43,-10.31,-10.27,+2.12,+2.15,yes

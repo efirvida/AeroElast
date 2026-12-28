@@ -63,7 +63,7 @@ This example is too coarse and too short for results. Two settings lead to the c
 Three more keep the output small: `write_interval: 2.0` in `solid.yaml`, `write_vtu: false` and `log_interval: 100` in
 `fluid.yaml`.
 
-That run takes about five hours on one node of a cluster. Its loads and deflections become steady: 2.24 MN thrust, 19.3 MN m torque
+That run takes four to five hours on one node of a cluster. Its loads and deflections become steady: 2.24 MN thrust, 19.3 MN m torque
 and 14.2 m tip deflection in the BEM report at 60 s. How far these values can be trusted is the subject of [Known limits](../../docs/theory/limits.md); read it
 before you use them.
 

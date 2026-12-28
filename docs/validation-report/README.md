@@ -37,6 +37,9 @@ test and was not adjusted to the result.
 | 4 | Rigid rotor, performance table | WISDEM (same method, not independent) | 14 | 3.29 | 5 | agrees, not counted as validation |
 | 5 | Rotating beam, frequencies | beam equation | 2 | 0.59 | 2 | pass |
 | 5 | Torsional divergence, two-way | closed form | 6 | 4.37 | 2 to 10 | pass |
+| 6 | Coupled rotor: power, torque, thrust, tip deflections | OpenFAST with BeamDyn | 10 | 4.37 | 5 | pass, partly by cancellation |
+| 6 | Coupled rotor: section twist at 0.6 and 0.8 R | OpenFAST with BeamDyn | 4 | 60.20 | 5 | 4 of 4 fail |
+| 6 | Coupled and rigid rotor, no tilt or cone, with weight | Zhou et al. 2025 | 14 | 14.71 | 5 | 2 of 14 fail |
 
 <!-- end table -->
 
@@ -47,11 +50,15 @@ On the real blades the shell model agrees with CalculiX, an independent shell co
 
 **What does not.** On coarse curved meshes the quadrilateral is up to 26 % less accurate than the published element it implements,
 although it converges to the right answer ([chapter 1](01-elements.md)). The project's own tests use a finer mesh and do not show this.
-All the other failures are in the blade structure, and nearly all are against *beam* models of the same blade. The most important
+In the blade structure nearly all failures are against *beam* models of the same blade. The most important
 is torsion: under a tip moment the shell twists 17.64 % more than its reference beam on the 15 MW blade,
 18.51 % more on the 22 MW blade and about 77 % more on the 3.4 MW blade. The 3.4 MW blade also fails most deflections.
 [Chapter 3](03-blade-structure.md) gives the size and origin of each failure, and its effect on rotor torque and thrust where that
 was measured: below 1 % at the rated point of the 15 MW rotor.
+
+**The coupled rotor passes with a reservation.** At rated wind its mean power, torque, thrust and tip deflections are within 5 % of OpenFAST. The
+twist of its sections is not, and the agreement in thrust and flapwise deflection depends partly on two errors that cancel. Against a published
+second study the edgewise deflection is 14.7 % too large, for a reason we do not know. [Chapter 6](06-coupled-rotor.md) gives the details.
 
 ## Chapters
 
@@ -62,11 +69,11 @@ was measured: below 1 % at the rated point of the 15 MW rotor.
 | [3. Blade structure](03-blade-structure.md) | the IEA 15 MW blade, then the 22 MW and 3.4 MW blades |
 | [4. Rigid-rotor aerodynamics](04-rigid-rotor-aerodynamics.md) | thrust, torque and span loads against AeroDyn |
 | [5. Analytic aeroelastic cases](05-analytic-aeroelastic-cases.md) | time integration, rotating beam, torsional divergence |
-| Coupled rotor (`coupled-rotor.md`) | *in preparation* |
+| [6. The coupled rotor](06-coupled-rotor.md) | steady state at rated wind against OpenFAST and a published study |
 | Rotor in wind shear (`dynamic-shear.md`) | *in preparation* |
 | Geometrically nonlinear blade (`nonlinear-blade.md`) | *in preparation* |
 
-Until those three chapters exist, this report makes no claim about the coupled rotor, its response to wind shear, or the blade at
+Until those two chapters exist, this report makes no claim about the response of the coupled rotor to wind shear, or about the blade at
 large deflection.
 
 ## Kinds of reference
@@ -79,6 +86,8 @@ Not all agreement is worth the same, so each table names its reference.
   same turbine, not that the turbine was measured.
 - **Second code.** CalculiX, on the same mesh. It separates mistakes in this code from limits of shell theory: if both shells
   differ from a beam in the same way, the code is not the cause.
+- **Second aeroelastic code.** OpenFAST, or a published study, for the coupled rotor. Both models are approximate, so agreement supports both and a
+  difference does not say which is wrong.
 
 No comparison in these chapters uses a measurement on a real blade or rotor.
 

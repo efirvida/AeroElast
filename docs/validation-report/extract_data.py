@@ -8,7 +8,9 @@ Every table of the report sits between two HTML comments, ``<!-- table: NAME -->
 writes what is between them from ``data/NAME.csv``, so a number in a table cannot differ from the data file.
 
 Sources: the evidence store (``docs/validation/rows``), the cross-model study (``docs/validation_cross_model.md``), the
-closing records of the blade and of the analytic cases, and ``--rerun``, which runs the public tests and keeps their numbers.
+closing records of the blade and of the analytic cases, the stored readings of the coupled rotor (``logs/l5_twoway``), and
+``--rerun``, which runs the public tests and keeps their numbers. ``--from-runs`` refreshes the curves of the coupled rotor
+from the output of the runs themselves, which is too large for the repository (``COUPLED_RUNS`` names its folder).
 ``--rerun`` needs the compiled extension, CCBlade and OpenFAST 5.0.0 (``OPENFAST_BIN``); it takes about five minutes.
 """
 
@@ -606,6 +608,288 @@ def chapter_analytic() -> None:
 
 
 # --- summary -------------------------------------------------------------------------------------------------------------
+# --- chapter 6: the coupled rotor -------------------------------------------------------------------------------------------
+COUPLED = ROOT / "logs/l5_twoway"
+RESOLUTION = 0.2  # percentage points: smaller differences between two changes due to flexibility are not interpreted
+
+
+def coupled_json(name: str) -> dict:
+    import json
+
+    return json.loads((COUPLED / name).read_text())
+
+
+def chapter_coupled() -> None:
+    def pick(rows, key, nodal=True):
+        return next(r for r in rows if r["id"] == key and r["diagnostic"] is not nodal)
+
+    main = coupled_json("t128/result.json")["rows"]
+    names = {"P1": ("Power", "MW"), "P2": ("Torque", "MN m"), "P3": ("Thrust", "MN"), "F1": ("Tip deflection, flapwise", "m"),
+             "E1": ("Tip deflection, edgewise", "m"), "R1": ("Power", "MW"), "R2": ("Torque", "MN m"), "R3": ("Thrust", "MN")}
+    rows = []
+    for key in ("R1", "R2", "R3", "P1", "P2", "P3", "F1", "E1"):
+        r = pick(main, key)
+        ref, a, b = r["q0_0R"], r["values"]["cut_n20"], r["values"]["cut_n30"]
+        ea, eb = pct(a, ref), pct(b, ref)
+        rows.append(dict(rotor="rigid" if key[0] == "R" else "flexible", quantity=names[key][0], unit=names[key][1],
+                         openfast=round(ref, 3), n20=round(a, 3), n30=round(b, 3), n20_error_pct=round(ea, 2),
+                         n30_error_pct=round(eb, 2), tolerance_pct=5, status=judge(max(abs(ea), abs(eb)), 5)))
+    write("coupled_openfast", rows)
+
+    rows = []
+    for key, name in (("D1", "power"), ("D2", "torque"), ("D3", "thrust")):
+        for nodal, how in ((True, "nodal forces"), (False, "BEM integral")):
+            r = pick(main, key, nodal)
+            a, b = r["values"]["cut_n20"], r["values"]["cut_n30"]
+            rows.append(dict(quantity=name, sum_of=how, openfast=round(r["q0_0R"], 2), n20=round(a, 2), n30=round(b, 2),
+                             n20_minus_openfast=f"{a - r['q0_0R']:+.2f}", n30_minus_openfast=f"{b - r['q0_0R']:+.2f}",
+                             resolved="yes" if min(abs(a - r["q0_0R"]), abs(b - r["q0_0R"])) > RESOLUTION else "no"))
+    write("coupled_flexibility", rows)
+
+    rows = []
+    for key, station in (("W1", 0.6), ("W2", 0.8), ("W3", 0.95)):
+        r = pick(main, key)
+        ref, a, b = r["q0_0R"], r["values"]["cut_n20"], r["values"]["cut_n30"]
+        judged = station < 0.9
+        rows.append(dict(station=station, openfast=round(ref, 2), n20=round(a, 2), n30=round(b, 2), n20_minus_openfast=f"{a - ref:+.2f}",
+                         n30_minus_openfast=f"{b - ref:+.2f}", n20_error_pct=round(pct(a, ref), 1), n30_error_pct=round(pct(b, ref), 1),
+                         status="FAIL" if judged else "not judged"))
+    write("coupled_twist_stations", rows)
+
+    # The same reference rotor with the blade stiffness computed in three ways.
+    ref = coupled_json("t92/closing_table.json")["rows"]
+    builds = (("style2", "sections cut at the ply ends (default of the section tool)"),
+              ("style0", "full plies"), ("style0R", "full plies, resampled airfoils (used here)"))
+    rows = []
+    for key, name in builds:
+        q = {i: next(r for r in ref if r["id"] == i)["q0"][key] for i in ("P2", "P3", "F1", "E1", "D3")}
+        own = {i: pick(main, i)["values"]["cut_n20"] for i in q}
+        rows.append(dict(build=name, flap_m=round(q["F1"], 2), our_flap_error_pct=round(pct(own["F1"], q["F1"]), 2), edge_m=round(q["E1"], 3),
+                         our_edge_error_pct=round(pct(own["E1"], q["E1"]), 2), thrust_MN=round(q["P3"], 3),
+                         our_thrust_error_pct=round(pct(own["P3"], q["P3"]), 2), torque_MNm=round(q["P2"], 2),
+                         our_torque_error_pct=round(pct(own["P2"], q["P2"]), 2), thrust_change=round(q["D3"], 2)))
+    write("coupled_reference_builds", rows)
+
+    zhou = {r["id"]: r for r in coupled_json("t131/result.json")["rows"]}
+    rows = []
+    for key, state, name in (("Z1", "rigid", "Thrust, MN"), ("Z2", "rigid", "Power, MW"), ("Z3", "flexible", "Thrust, MN"),
+                             ("Z4", "flexible", "Power, MW"), ("Z7", "flexible", "Tip deflection, flapwise, m"),
+                             ("Z8", "flexible", "Tip deflection, edgewise, m"), ("Z9a", "flexible", "Tip twist, deg")):
+        r = zhou[key]
+        a, b = (r["columns"][f"zhou_{m}"]["ours"] for m in ("n20", "n30"))
+        ea, eb = pct(a, r["zhou"]), pct(b, r["zhou"])
+        rows.append(dict(rotor=state, quantity=name, zhou=r["zhou"], zhou_second_code={"Z7": 14.10, "Z8": -1.27, "Z9a": -3.77}.get(key, ""),
+                         n20=round(a, 3), n30=round(b, 3), n20_error_pct=round(ea, 2), n30_error_pct=round(eb, 2), tolerance_pct=5,
+                         status=judge(max(abs(ea), abs(eb)), 5)))
+    write("coupled_zhou", rows)
+    rows = []
+    for key, name in (("Z5", "thrust"), ("Z6", "power")):
+        r = zhou[key]
+        a, b = (r["columns"][f"zhou_{m}"]["ours"] for m in ("n20", "n30"))
+        rows.append(dict(quantity=name, zhou=round(r["zhou"], 2), n20=round(a, 2), n30=round(b, 2),
+                         n20_minus_zhou=f"{a - r['zhou']:+.2f}", n30_minus_zhou=f"{b - r['zhou']:+.2f}"))
+    write("coupled_zhou_flexibility", rows)
+
+    box = {"N20": coupled_json("t135/result_box_n20.json")["rows"],
+           "N30": coupled_json("t135/diagnostic_n30/result_diagnostic_box_n30.json")["rows"]}
+    rows = []
+    for key, name, nodal in (("P3", "Thrust, MN", True), ("P2", "Torque, MN m", True), ("F1", "Tip deflection, flapwise, m", True),
+                             ("D3", "Change of thrust due to flexibility, % of rigid", True),
+                             ("D2", "Change of torque due to flexibility, % of rigid", True),
+                             ("W1", "Twist at 0.6 R, deg", True), ("W2", "Twist at 0.8 R, deg", True), ("W3", "Twist at 0.95 R, deg", True)):
+        row = dict(quantity=name)
+        for mesh in ("N20", "N30"):
+            r = pick(box[mesh], key, nodal)
+            ref, cut, bx = r["q0_0R"], r[mesh]["cut"]["value"], r[mesh]["box"]["value"]
+            row["openfast"] = round(ref, 3 if abs(ref) < 5 and key[0] == "P" else 2)
+            for reading, v in (("flat_cut", cut), ("box_skin", bx)):
+                gap = f"{round(pct(v, ref), 1) or 0.0:+.1f} %".replace("+0.0", "0.0") if key in ("P3", "P2", "F1") else f"{v - ref:+.2f}"
+                row[f"{reading}_{mesh.lower()}"] = f"{v:.3f} ({gap})" if key == "P3" else f"{v:.2f} ({gap})"
+        rows.append(row)
+    write("coupled_twist_reading", rows)
+
+    rows = []
+    for key, name, unit in (("P1", "Power", "MW"), ("P2", "Torque", "MN m"), ("P3", "Thrust", "MN"), ("F1", "Tip deflection, flapwise", "m"),
+                            ("E1", "Tip deflection, edgewise", "m"), ("D2", "Change of torque due to flexibility", "% of rigid"),
+                            ("D3", "Change of thrust due to flexibility", "% of rigid"), ("W1", "Twist at 0.6 R", "deg"),
+                            ("W2", "Twist at 0.8 R", "deg"), ("W3", "Twist at 0.95 R", "deg")):
+        v = pick(main, key)["values"]
+        a, b = v["cut_n20"], v["cut_n30"]
+        delta = key[0] == "D"
+        rows.append(dict(quantity=name, unit=unit, n20=f"{a:.4g}", n30=f"{b:.4g}", difference=f"{b - a:+.2g}",
+                         relative_pct="" if delta else round(100 * (b - a) / abs(b), 2), criterion="0.2 points" if delta else "1 %",
+                         status=judge(b - a, RESOLUTION) if delta else judge(100 * (b - a) / b, 1.0)))
+    write("coupled_meshes", rows)
+
+    # Where along the span the thrust is lost: the normal load integrated over parts of the blade, in % of the rigid blade.
+    import numpy as np
+
+    loads, bend = read("coupled_loads"), read("coupled_deflection")
+
+    def curve(rows, x, y, **which):
+        mine = [r for r in rows if all(r[k] == v for k, v in which.items())]
+        return np.array([float(r[x]) for r in mine]), np.array([float(r[y]) for r in mine])
+
+    parts = ((0.0, 0.4), (0.4, 0.7), (0.7, 0.85), (0.85, 1.0), (0.0, 1.0))
+    rows = [dict(part=f"{a:g} to {b:g} R" if (a, b) != (0.0, 1.0) else "whole blade") for a, b in parts]
+    for column, source, rigid in (("openfast", "OpenFAST", "OpenFAST"), ("n20", "N20", "this code"), ("n30", "N30", "this code"),
+                                  ("box_n20", "N20 box", "this code")):
+        r, flexible = curve(loads, "radius_m", "normal_N_m", source=source, rotor="flexible")
+        _, stiff = curve(loads, "radius_m", "normal_N_m", source=rigid, rotor="rigid")
+        for row, (a, b) in zip(rows, parts):
+            x = np.unique(np.clip(np.r_[a * 120.97, r, b * 120.97], max(a * 120.97, r[0]), min(b * 120.97, r[-1])))
+            row[column] = round(float(100 * np.trapezoid(np.interp(x, r, flexible - stiff), x) / np.trapezoid(stiff, r)), 2)
+    write("coupled_load_split", rows)
+
+    rows = []
+    for station in (0.5, 0.6, 0.7, 0.8, 0.9):
+        row = dict(station=station)
+        for key, name in (("flap_m", "flap"), ("edge_m", "edge")):
+            v = {k: float(np.interp(station * 120.97, *curve(bend, "radius_m", key, source=k))) for k in ("OpenFAST", "N20", "N30")}
+            row |= {f"{name}_openfast_m": round(v["OpenFAST"], 3), f"{name}_n20_m": round(v["N20"], 3),
+                    f"{name}_n20_error_pct": round(pct(v["N20"], v["OpenFAST"]), 2), f"{name}_n30_error_pct": round(pct(v["N30"], v["OpenFAST"]), 2)}
+        rows.append(row)
+    write("coupled_deflection_errors", rows)
+
+
+def from_runs() -> None:
+    """Curves along the span and in time from the output of the coupled runs and of OpenFAST; two minutes."""
+    import json
+    import os
+
+    import numpy as np
+
+    sys.path[:0] = [str(ROOT), str(ROOT / "tools")]
+    import l5tw_t4_run as beam_nodes
+    import l5tw_t4_shape as shape
+    import l5tw_t5_core as core
+    import l5tw_t5d_core as section
+    import l5tw_t5d_defs as axis
+    import l5tw_t5f_core as frames
+
+    from aeroelast.models.blade.aerodynamics import load_blade_aero
+    from aeroelast.solvers.bem.engine import BEMSolver
+
+    runs = Path(os.environ.get("COUPLED_RUNS") or Path(os.environ["SCRATCH"]) / "l5_twoway")
+    turn, hub = 60 / 7.56, 3.97
+    ours = {"N20": "t126/cut_n20-11800099", "N30": "t126/cut_n30-11800097", "N20 box": "t135/box_n20-11801338", "N30 box": "t135/box_n30-11801339"}
+    means = {"N20": "t128/cut_n20", "N30": "t128/cut_n30", "N20 box": "t135/box_n20", "N30 box": "t135/diagnostic_n30/box_n30"}
+    loads, twist, bend, history, ripple = [], [], [], [], {}
+
+    def add_loads(source, rotor, r, alpha, normal, tangential):
+        for x, a, n, t in zip(r, alpha, normal, tangential):
+            loads.append(dict(source=source, rotor=rotor, radius_m=round(float(x), 3), alpha_deg=round(float(a), 4),
+                              normal_N_m=round(float(n), 1), tangential_N_m=round(float(t), 1)))
+
+    # The rigid rotor: the BEM of the runs at 24 blade positions. It must give the thrust and torque of the stored rigid rotor.
+    rigid = json.loads((COUPLED / "t128/rigid_n20.json").read_text())
+    solver = BEMSolver(load_blade_aero(str(ROOT / "tests/IEA15MW/reference/upstream/IEA-15-240-RWT.yaml")), rho=1.225, mu=1.81206e-5,
+                       shear_exp=0.0, tilt=-6.0, precone=-4.0, hub_height=150.0)
+    around = [solver.compute(10.59, 7.56, 0.0, azimuth=15.0 * i) for i in range(24)]
+    for name, stored in (("thrust", "thrust_N"), ("torque", "torque_Nm")):
+        if abs(np.mean([getattr(a, name) for a in around]) / rigid[stored] - 1) > 1e-6:
+            raise SystemExit(f"the rigid rotor does not reproduce the stored {name}")
+    add_loads("this code", "rigid", around[0].r, *(np.mean([getattr(a, k) for a in around], axis=0) for k in ("alpha", "Np", "Tp")))
+
+    # The same with the airfoil tables of the AeroDyn files, to tell a difference of input from a difference of method.
+    import tempfile
+
+    import tests.validation.bem.test_bem_openfast_parity as p
+
+    with tempfile.TemporaryDirectory() as td:
+        deck = p.ob.build_blade_aero_from_aerodyn(p.ob.write_bem_primary(p.PRIMARY, Path(td) / "AD.dat"))
+    solver = BEMSolver(deck, rho=1.225, mu=1.81206e-5, shear_exp=0.0, tilt=-6.0, precone=-4.0, hub_height=150.0)
+    around = [solver.compute(10.59, 7.56, 0.0, azimuth=15.0 * i) for i in range(24)]
+    add_loads("this code, AeroDyn tables", "rigid", around[0].r, *(np.mean([getattr(a, k) for a in around], axis=0) for k in ("alpha", "Np", "Tp")))
+
+    def turn_statistics(source, t, values):
+        if source.endswith("box"):
+            return
+        for name, v in values.items():
+            now, before = v[(t > 60 - turn + 1e-6)], v[(t > 60 - 2 * turn + 1e-6) & (t <= 60 - turn + 1e-6)]
+            row = ripple.setdefault(name, dict(quantity=name))
+            key = source.lower()
+            row[f"{key}_swing"] = f"{np.ptp(now):.3g}"
+            row[f"{key}_change_pct"] = f"{abs(100 * (now.mean() / before.mean() - 1)):.1g}"
+
+    def add_history(source, t, thrust, torque, flap, edge):
+        # The BEM report gives three times one blade. The rotor is the sum of the blades, a third of a turn apart.
+        rotor = [v if source == "OpenFAST" else sum(np.interp(t - k * turn / 3, t, v) for k in range(3)) / 3 for v in (thrust, torque)]
+        turn_statistics(source, t, {"Rotor thrust, MN": rotor[0], "Rotor torque, MN m": rotor[1], "Tip deflection, flapwise, m": flap,
+                                    "Tip deflection, edgewise, m": edge})
+        step = int(round(0.1 / (t[1] - t[0])))
+        first = step - 1 if t[0] > 0 else 0
+        for i in range(first, len(t), step):
+            history.append(dict(source=source, time_s=round(float(t[i]), 2), thrust_MN=round(float(thrust[i]), 4), torque_MNm=round(float(torque[i]), 3),
+                                tip_flap_m=round(float(flap[i]), 3), tip_edge_m=round(float(edge[i]), 3)))
+
+    key_points = beam_nodes.kp_rows((runs / "t92/runs/flex_dt00125/flex/BeamDyn.dat").read_text())[0]
+    sense = float(rigid["twist_mesh_to_bem"])
+    iterations = []
+    for source, folder in ours.items():
+        root = runs / folder
+        times = [round(60 - 0.04 * k, 6) for k in range(199)]
+        strips = [core.read_csv_columns(root / "bem_fsi_results" / core.window_dir_name(t) / "bem_sectional.csv") for t in times]
+        mean = {k: np.mean([s[k] for s in strips], axis=0) for k in ("alpha[deg]", "Np[N/m]", "Tp[N/m]", "twist[deg]")}
+        r = np.array(rigid["r_m"])
+        add_loads(source, "flexible", r, mean["alpha[deg]"], mean["Np[N/m]"], mean["Tp[N/m]"])
+        for x, v in zip(r, core.elastic_twist_mesh_deg(mean["twist[deg]"], np.array(rigid["twist_ref_deg"]), sense)):
+            twist.append(dict(source=source, radius_m=round(float(x), 3), twist_deg=round(float(v), 4)))
+        d = np.load(COUPLED / means[source] / "long/means.npz")
+        skin = np.linalg.norm(d["U"], axis=1) > 0
+        profile = axis.ours_profiles(*frames.blade_frame_fields(d["X"][skin], d["U"][skin], -4.0), key_points)
+        keep = np.unique(np.r_[np.arange(0, len(profile["z"]), 4), len(profile["z"]) - 1])
+        for i in keep:
+            bend.append(dict(source=source, radius_m=round(float(profile["z"][i]) + hub, 3), flap_m=round(float(profile["flap"][i]), 4),
+                             edge_m=round(float(profile["edge"][i]), 4)))
+        rep = core.read_csv_columns(root / "bem_fsi_results/bem_report.csv")
+        tip = section.mesh_to_bd(section.to_blade_frame_vectors(np.column_stack([rep[f"Tip Disp {k} [m]"] for k in "XYZ"]), -4.0))
+        add_history(source, rep["Time [s]"], rep["Thrust [N]"] / 1e6, rep["Torque [N.m]"] / 1e6, tip[:, 0], tip[:, 1])
+        log = np.loadtxt(root / "precice-Solid-iterations.log", skiprows=1)
+        late = log[:, 0] * 0.01 > 60 - turn
+        bad = log[log[:, 3] != 1, 0] * 0.01
+        fails = np.loadtxt(root / "bem_fsi_results/bem_root_failures.csv", delimiter=",", skiprows=1, usecols=(0, 3))
+        kept = fails[fails[:, 1] == 1, 0]
+        iterations.append(dict(run=source, steps=len(log), mean_iterations=round(float(log[:, 2].mean()), 2), last_turn_mean=round(float(log[late, 2].mean()), 2),
+                               last_turn_max=int(log[late, 2].max()), not_converged=len(bad),
+                               not_converged_at_s=" and ".join(f"{b:.2f}" for b in bad), no_bem_solution_until_s=round(float(kept.max()), 2)))
+    write("coupled_convergence", iterations)
+
+    # OpenFAST: the finest of its four time steps. Fx and Fy are normal and tangential to the rotor plane, like our loads.
+    for rotor, folder in (("rigid", "rig_dt00125/rigid"), ("flexible", "flex_dt00125/flex")):
+        with open(runs / "t92/runs" / folder / "run.out") as f:
+            head = [next(f) for _ in range(8)]
+            names = {n: i for i, n in enumerate(head[6].split())}
+            wanted = ["Time", "RtAeroFxh", "RtAeroMxh", "B1TipTDxr", "B1TipTDyr"]
+            wanted += [f"AB1N{k:03d}{c}" for c in ("Alpha", "Fx", "Fy") for k in range(1, 51)]
+            wanted += [f"B1N{k:03d}_{c}" for c in ("TDxr", "TDyr", "RDzr") for k in range(1, 52)]
+            index = [names[w] for w in wanted]
+            data = []
+            for n, line in enumerate(f):
+                late = 60 - float(line.split(None, 1)[0]) < turn - 1e-6
+                if late or n % 2 == 0:  # the start at 0.01 s, the last turn in full
+                    cells = line.split()
+                    data.append([float(cells[i]) for i in index])
+        data = np.array(data)
+        t = data[:, 0]
+        last = data[t > 60 - turn + 1e-6].mean(axis=0)
+        stations = [float(line.split()[0]) + hub for line in (runs / "t92/runs/flex_dt0025/common/IEA-15-240-RWT_AeroDyn15_blade.dat").read_text().splitlines()[6:56]]
+        add_loads("OpenFAST", rotor, stations, last[5:55], last[55:105], last[105:155])
+        if rotor == "flexible":
+            z = shape.arc_to_z(key_points[:, 0], key_points[:, 2], beam_nodes.qp_arcs())
+            for i, x in enumerate(z):
+                twist.append(dict(source="OpenFAST", radius_m=round(float(x) + hub, 3), twist_deg=round(float(core.wm_angle_deg(last[257 + i])), 4)))
+                bend.append(dict(source="OpenFAST", radius_m=round(float(x) + hub, 3), flap_m=round(float(last[155 + i]), 4), edge_m=round(float(last[206 + i]), 4)))
+            grid = np.arange(0, 6001) * 0.01
+            pickup = [np.interp(grid, t, data[:, k]) for k in range(1, 5)]
+            add_history("OpenFAST", grid, pickup[0] / 1e6, pickup[1] / 1e6, pickup[2], pickup[3])
+    write("coupled_loads", loads)
+    write("coupled_twist", twist)
+    write("coupled_deflection", bend)
+    write("coupled_history", history)
+    write("coupled_last_turn", list(ripple.values()))
+
+
 def chapter_summary() -> None:
     e, s = read("elements_summary"), read("solver_summary")
 
@@ -625,6 +909,13 @@ def chapter_summary() -> None:
     wis = read("aero_vs_wisdem")
     aero_worst = max(top(aero, "thrust_error_pct"), top(aero, "torque_error_pct"))
     wis_worst = top(wis, "error_pct")
+    co = [r for r in read("coupled_openfast") if r["rotor"] == "flexible"]
+    tw = [r for r in read("coupled_twist_stations") if r["status"] != "not judged"]
+    zh = read("coupled_zhou")
+
+    def both(rows):  # the two meshes
+        return max(top(rows, "n20_error_pct"), top(rows, "n30_error_pct"))
+
     rot = [r for r in read("analytic_rotation") if r["mesh"] == "240 x 12"]
     out = [
         ("1", "Shell elements", "published benchmarks, closed forms", sum(int(r["comparisons"]) for r in e),
@@ -651,6 +942,11 @@ def chapter_summary() -> None:
          "agrees, not counted as validation"),
         ("5", "Rotating beam, frequencies", "beam equation", len(rot), top(rot, "frequency_error_pct"), "2", "pass"),
         ("5", "Torsional divergence, two-way", "closed form", len(an), top(an, "tip_error_pct"), "2 to 10", "pass"),
+        ("6", "Coupled rotor: power, torque, thrust, tip deflections", "OpenFAST with BeamDyn", 2 * len(co), both(co), "5",
+         "pass, partly by cancellation"),
+        ("6", "Coupled rotor: section twist at 0.6 and 0.8 R", "OpenFAST with BeamDyn", 2 * len(tw), both(tw), "5", f"{2 * fails(tw)} of {2 * len(tw)} fail"),
+        ("6", "Coupled and rigid rotor, no tilt or cone, with weight", "Zhou et al. 2025", 2 * len(zh), both(zh), "5",
+         f"{2 * fails(zh)} of {2 * len(zh)} fail"),
     ]
     # Checks whose tolerance is itself the expected discretisation error, or round-off, are left out of the closest approach.
     def closest(rows):
@@ -936,6 +1232,8 @@ def rerun_aero() -> None:
 
 # --- tables in the chapters -----------------------------------------------------------------------------------------------
 def fmt(value: str, column: str, name: str) -> str:
+    if name.startswith("coupled_") and column in ("n20", "n30", "openfast", "zhou"):
+        return value
     if value == "FAIL":
         return "**fail**"
     if value == "":
@@ -1027,6 +1325,45 @@ TABLES = {
     "analytic_divergence": ("analytic_divergence", None, [
         ("Case", "case"), ("Dynamic pressure over divergence", "q_ratio"), ("Amplification", "amplification"),
         ("Closed form", "amplification_closed_form"), ("Tip twist error, %", "tip_error_pct"), *ERR[1:]]),
+    "coupled_openfast": ("coupled_openfast", None, [
+        ("Rotor", "rotor"), ("Quantity", "quantity"), ("Unit", "unit"), ("OpenFAST", "openfast"), ("N20", "n20"), ("N30", "n30"),
+        ("Error N20, %", "n20_error_pct"), ("Error N30, %", "n30_error_pct"), *ERR[1:]]),
+    "coupled_flexibility": ("coupled_flexibility", None, [
+        ("Change of", "quantity"), ("Our value from", "sum_of"), ("OpenFAST, %", "openfast"), ("N20, %", "n20"), ("N30, %", "n30"),
+        ("N20 minus OpenFAST, points", "n20_minus_openfast"), ("N30 minus OpenFAST, points", "n30_minus_openfast"),
+        ("Larger than 0.2 points", "resolved")]),
+    "coupled_twist_stations": ("coupled_twist_stations", None, [
+        ("Radius over tip radius", "station"), ("OpenFAST, deg", "openfast"), ("N20, deg", "n20"), ("N30, deg", "n30"),
+        ("N20 minus OpenFAST, deg", "n20_minus_openfast"), ("N30 minus OpenFAST, deg", "n30_minus_openfast"),
+        ("Error N20, %", "n20_error_pct"), ("Error N30, %", "n30_error_pct"), ("Result", "status")]),
+    "coupled_reference_builds": ("coupled_reference_builds", None, [
+        ("Blade sections of the reference", "build"), ("Tip flap, m", "flap_m"), ("Our error, %", "our_flap_error_pct"), ("Tip edge, m", "edge_m"),
+        ("Our error, %", "our_edge_error_pct"), ("Thrust, MN", "thrust_MN"), ("Our error, %", "our_thrust_error_pct"),
+        ("Torque, MN m", "torque_MNm"), ("Our error, %", "our_torque_error_pct"), ("Change of thrust, %", "thrust_change")]),
+    "coupled_load_split": ("coupled_load_split", None, [
+        ("Part of the blade", "part"), ("OpenFAST", "openfast"), ("N20", "n20"), ("N30", "n30"), ("Box reading, N20", "box_n20")]),
+    "coupled_deflection_errors": ("coupled_deflection_errors", None, [
+        ("Radius over tip radius", "station"), ("Flap, OpenFAST, m", "flap_openfast_m"), ("Flap, N20, m", "flap_n20_m"), ("Error, %", "flap_n20_error_pct"),
+        ("Edge, OpenFAST, m", "edge_openfast_m"), ("Edge, N20, m", "edge_n20_m"), ("Error, %", "edge_n20_error_pct")]),
+    "coupled_zhou": ("coupled_zhou", None, [
+        ("Rotor", "rotor"), ("Quantity", "quantity"), ("Zhou et al.", "zhou"), ("Second code in the paper", "zhou_second_code"), ("N20", "n20"), ("N30", "n30"),
+        ("Error N20, %", "n20_error_pct"), ("Error N30, %", "n30_error_pct"), *ERR[1:]]),
+    "coupled_zhou_flexibility": ("coupled_zhou_flexibility", None, [
+        ("Change of", "quantity"), ("Zhou et al., %", "zhou"), ("N20, %", "n20"), ("N30, %", "n30"), ("N20 minus Zhou, points", "n20_minus_zhou"),
+        ("N30 minus Zhou, points", "n30_minus_zhou")]),
+    "coupled_twist_reading": ("coupled_twist_reading", None, [
+        ("Quantity", "quantity"), ("OpenFAST", "openfast"), ("Default, N20", "flat_cut_n20"), ("Box, N20", "box_skin_n20"),
+        ("Default, N30", "flat_cut_n30"), ("Box, N30", "box_skin_n30")]),
+    "coupled_meshes": ("coupled_meshes", None, [
+        ("Quantity", "quantity"), ("Unit", "unit"), ("N20", "n20"), ("N30", "n30"), ("N30 minus N20", "difference"),
+        ("Relative, %", "relative_pct"), ("Criterion", "criterion"), ("Result", "status")]),
+    "coupled_last_turn": ("coupled_last_turn", None, [
+        ("Quantity", "quantity"), ("Swing, N20", "n20_swing"), ("Swing, N30", "n30_swing"), ("Swing, OpenFAST", "openfast_swing"),
+        ("Drift N20, %", "n20_change_pct"), ("Drift N30, %", "n30_change_pct"), ("Drift OpenFAST, %", "openfast_change_pct")]),
+    "coupled_convergence": ("coupled_convergence", None, [
+        ("Run", "run"), ("Time steps", "steps"), ("Mean iterations", "mean_iterations"), ("Mean, last revolution", "last_turn_mean"),
+        ("Most, last revolution", "last_turn_max"), ("Steps not converged", "not_converged"), ("at, s", "not_converged_at_s"),
+        ("Last accepted step with a section without BEM solution, s", "no_bem_solution_until_s")]),
 }
 
 
@@ -1068,6 +1405,7 @@ def main() -> None:
     parser.add_argument("--rerun", action="store_true", help="repeat the measurements that the evidence store does not hold")
     parser.add_argument("--rerun-aero", action="store_true", help="the same, for the rigid-rotor chapter only (one minute)")
     parser.add_argument("--from-logs", action="store_true", help="refresh the data along the span from the stored blade runs")
+    parser.add_argument("--from-runs", action="store_true", help="refresh the curves of the coupled rotor from the output of the runs")
     parser.add_argument("--rerun-profiles", action="store_true", help="refinement series and twist profile only (two minutes)")
     parser.add_argument("--check", action="store_true", help="write nothing; report stale tables and broken links")
     args = parser.parse_args()
@@ -1075,6 +1413,8 @@ def main() -> None:
         rerun()
     if args.from_logs:
         from_logs()
+    if args.from_runs:
+        from_runs()
     if args.rerun_aero:
         sys.path.insert(0, str(ROOT))
         rerun_aero()
@@ -1082,7 +1422,7 @@ def main() -> None:
         sys.path.insert(0, str(ROOT))
         rerun_profiles()
     if not args.check:
-        for step in (chapter_elements, chapter_solver, chapter_blade, chapter_aero, chapter_analytic, chapter_summary):
+        for step in (chapter_elements, chapter_solver, chapter_blade, chapter_aero, chapter_analytic, chapter_coupled, chapter_summary):
             step()
     problems = fill(args.check)
     print("\n".join(problems) or "tables, links and figures: consistent with data/")
