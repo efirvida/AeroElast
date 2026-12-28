@@ -100,3 +100,6 @@ Tracked case files without these keys are pinned to the old values, so that a st
   Consequence: the size of C1 on our own shell (task N2) now decides the dynamic result too. Root-search failures: one strip, a few windows, also inside the read window (t = 58.3 s): size not measured.
 - L15 (2026-12-28) Long tests after the default change (11802636): 1265 passed, 6 failed, all registered. The tree changed during the run (L13), so a full suite on the final tree is still due. The documentation worker (M6) was cut by a
   usage limit with its moves staged and is resumed.
+- L16 (2026-12-28) NONLINEAR MARCH, diagnosis at 85 - 90 % of the centrifugal load (`logs/nl_blade/diagnose.py`, job 11802766): the tangent has NO negative pivot, so the blade is not unstable there; Newton overshoots a soft
+  trailing panel at z 94 - 95 m (steps of 4 mm where the skin is 2 - 3 mm thick) and falls into a two-cycle. Same place as T56 / T123, on the CORRECTED mesh: the defective strip was not the only cause (the pre-set suggested it).
+  Remedy: energy line search and an extrapolated start (3 more tests); no change of the equations or of the convergence criterion. Job 11802771 resumes from 85 %.

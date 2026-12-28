@@ -56,6 +56,31 @@ def test_advance_uses_the_robust_solver_only_after_the_halvings():
     assert calls[:2] == [(1.0, False), (0.5, False)] and any(r for _, r in calls)
 
 
+def test_the_energy_step_stops_the_overshoot_of_a_soft_spring_that_stiffens():
+    """f = 1e-3 u + u^3: soft at rest, so the first full step is a hundred times too long."""
+    load = 0.1
+    residual = lambda u: 1e-3 * u + u**3 - load  # noqa: E731
+    tangents = []
+
+    def solve(u, rhs):
+        tangents.append(u)
+        return rhs / (1e-3 + 3 * u**2)
+
+    u = nl.newton(np.zeros(1), residual, solve, load, 1e-10, 30)
+    assert u is not None and abs(residual(u)[0]) <= 1e-10 * load and len(tangents) <= 8
+
+
+def test_a_step_starts_from_the_line_through_the_last_two_states():
+    starts = []
+
+    def eq(u, level, robust):
+        starts.append((round(level, 6), float(u)))
+        return 3.0 * level  # a linear path: the extrapolated start is already the answer
+
+    nl.advance(1.5, 0.5, 1.0, eq, before=(0.25, 0.75))
+    assert starts == [(1.0, 3.0)]
+
+
 def test_advance_reports_the_last_level_reached_when_everything_fails():
     u, got, ok = nl.advance(0, 0.0, 1.0, lambda u, level, robust: u if level <= 0.25 else None, halvings=3)
     assert not ok and got == 0.25

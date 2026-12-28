@@ -20,6 +20,26 @@ MU_PATH = (0.25, 0.5, 0.65, 0.8, 0.9, 1.0)
 LAM_PATH = (0.02, 0.05, 0.1, 0.2, 0.35, 0.5, 0.65, 0.8, 0.9, 1.0)
 
 
+def energy_step(u, du, R, residual, slack=0.5):
+    """The state ``u + s du`` with ``s`` in (0, 1] near the minimum of the energy along ``du``, and its residual.
+
+    The slope of the energy is ``g(s) = du . R(u + s du)``. The full step is taken unless it goes past the minimum by more than
+    ``slack`` of the initial slope; then the zero of ``g`` is found (Brent). No search when ``du`` is not a descent
+    direction, which means a tangent that is not positive definite.
+    """
+    trial = u + du
+    Rt = residual(trial)
+    g0, g1 = float(du @ R), float(du @ Rt)
+    if not g0 < 0.0 or not np.isfinite(g1) or g1 <= slack * -g0:
+        return trial, Rt
+    from scipy.optimize import brentq
+
+    known = {0.0: g0, 1.0: g1}
+    best = brentq(lambda s: known[s] if s in known else float(du @ residual(u + s * du)), 0.0, 1.0, xtol=1e-4, rtol=1e-3)
+    trial = u + best * du
+    return trial, residual(trial)
+
+
 def newton(u0, residual, solve, ref, rtol, max_it, log=None, grow=1e3, keep=0.0):
     """Newton iterations; ``None`` when they do not converge.
 
@@ -38,10 +58,10 @@ def newton(u0, residual, solve, ref, rtol, max_it, log=None, grow=1e3, keep=0.0)
         if fresh and tangents >= max_it:
             return None
         tangents += fresh
-        # the full step even when the residual rises: a membrane-dominated shell goes through |R| 25 times larger before it
-        # converges (T56), and a backtracking on |R| then takes only tiny steps (0.529 -> 0.464 in the first smoke run)
-        trial = u + (solve(u, -R) if fresh or not keep else solve.again(-R))
-        Rt = residual(trial)
+        # The residual norm is no guide: a membrane-dominated shell goes through |R| 25 times larger before it converges, and a
+        # soft panel is overshot by a step whose residual was already small. The energy is (dead loads, conservative problem).
+        du = solve(u, -R) if fresh or not keep else solve.again(-R)
+        trial, Rt = energy_step(u, du, R, residual)
         rt = float(np.linalg.norm(Rt))
         it += 1
         if not np.isfinite(rt) or rt > grow * max(ref, r):
@@ -93,12 +113,16 @@ def pseudo_time(u0, residual, solve, mass, ref, rtol, tau0, max_steps, log=None,
     return u, float(np.linalg.norm(residual(u))) <= rtol * ref
 
 
-def advance(u, a, b, equilibrium, halvings=3):
-    """March the load parameter from ``a`` to ``b``: ``equilibrium(u, level, robust)`` returns the state or ``None``; the robust one is the last resort."""
+def advance(u, a, b, equilibrium, halvings=3, before=None):
+    """March the load parameter from ``a`` to ``b``: ``equilibrium(u, level, robust)`` returns the state or ``None``; the robust one is the last resort.
+
+    A step starts from the line through the last two states; ``before`` is the ``(level, state)`` that precedes ``u``.
+    """
     step, fails = b - a, 0
     while a < b - 1e-12:
         level = min(a + step, b)
-        out = equilibrium(u, level, False)
+        start = u if before is None else u + (u - before[1]) * (level - a) / (a - before[0])
+        out = equilibrium(start, level, False)
         if out is None and fails < halvings:
             step, fails = step / 2, fails + 1
             continue
@@ -106,7 +130,7 @@ def advance(u, a, b, equilibrium, halvings=3):
             out = equilibrium(u, level, True)
             if out is None:
                 return u, a, False
-        u, a, fails = out, level, 0
+        before, u, a, fails = (a, u), out, level, 0
         step = max(step, 1e-12) * 2
     return u, b, True
 
@@ -224,7 +248,7 @@ def main() -> int:
         def run(uf, robust):
             tag = f"mu {mu:.4f} lam {lam:.4f}"
             if not robust:
-                return newton(uf, full_residual, solve, ref, a.rtol, 14, log=lambda i, r: stamp(f"{tag} newton {i} residual {r:.3e} (tangents {counts[0]})"), keep=KEEP)
+                return newton(uf, full_residual, solve, ref, a.rtol, 25, log=lambda i, r: stamp(f"{tag} newton {i} residual {r:.3e} (tangents {counts[0]})"), keep=KEEP)
             out, ok = pseudo_time(uf, full_residual, solve, mass[free], ref, a.rtol, 1e-2, 200, keep=KEEP, log=lambda i, tau, r: stamp(f"{tag} pseudo-time {i} tau {tau:.2e} residual {r:.3e}"),
                                   on_state=lambda v: np.save(a.work / "pseudo_last.npy", v))
             return out if ok else None
@@ -242,6 +266,11 @@ def main() -> int:
         k = int(np.argmax(xs[:, 2]))
         stamp(f"STATE mu {mu:.4f} lam {lam:.4f}: tip node u = {U[k].round(4).tolist()} m")
 
+    def previous(name, level):
+        """The state before ``level`` on the same branch of the path, for the extrapolated start."""
+        on = [s for s in doc["states"] if (s["lam"] == 0.0 if name == "mu" else s["mu"] == 1.0) and s[name] < level - 1e-12]
+        return (on[-1][name], np.load(a.work / on[-1]["file"])) if on else None
+
     last = doc["states"][-1] if doc["states"] else None
     u = np.load(a.work / last["file"]) if last else np.zeros(len(free))
     mu, lam = (last["mu"], last["lam"]) if last else (0.0, 0.0)
@@ -258,7 +287,7 @@ def main() -> int:
                         store(out, level if name == "mu" else 1.0, 0.0 if name == "mu" else level)
                     return out
 
-                u, got, ok = advance(u, start, target, eq)
+                u, got, ok = advance(u, start, target, eq, before=previous(name, start))
                 if name == "mu":
                     mu = got
                 else:
