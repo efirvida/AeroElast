@@ -19,6 +19,8 @@ from __future__ import annotations
 
 import numpy as np
 
+from aeroelast.core.config import BEMConfig, MeshGeneratorType
+
 
 def cone_rotation(precone_deg: float) -> np.ndarray:
     """Rotation matrix of the cone: ``R_x(-precone)`` (about the tangential axis, ``+z`` -> ``(0, sin c, cos c)``).
@@ -87,13 +89,28 @@ def cone_pivot(hub_radius, rotation_center=None) -> tuple[float, float, float]:
 def structure_precone(bem_cfg, structure_precone=None) -> float:
     """The precone the structure is built with: ``bem.precone`` when ``bem.cone_structure`` is true, else 0.
 
-    ``bem.cone_structure`` (default false) is the opt-in: a case that sets ``bem.precone`` for the aerodynamics only
-    (every legacy case, straight structure) keeps its geometry bit-for-bit.  The fluid and the structure YAML of one
-    coupled case must both carry ``cone_structure: true`` and the same ``precone``.
+    ``bem.cone_structure`` defaults to true (since 2026-12-28).  A case that sets ``bem.precone`` for the aerodynamics
+    only says ``cone_structure: false`` and keeps its straight structure bit-for-bit.  The fluid and the structure YAML
+    of one coupled case must both carry the same ``precone``, ``hub_radius`` and ``cone_structure``: a structure YAML
+    without a ``bem`` block is not coned, because it states no precone.
     """
-    if not bem_cfg or not bool(bem_cfg.get("cone_structure", False)):
+    if not bem_cfg or not bool(bem_cfg.get("cone_structure", BEMConfig.cone_structure)):
         return 0.0
     return resolve_precone(bem_cfg.get("precone", 0.0), structure_precone)
+
+
+def check_cone_generator(precone_deg: float, generator_type) -> None:
+    """``ValueError`` when a non-zero cone would be applied to a rotor mesh.
+
+    The cone is one rigid rotation of the whole mesh about the hub of a single blade.  Applied to a ``RotorMesh`` it would
+    tilt the rotor instead of coning its blades.
+    """
+    if float(precone_deg) != 0.0 and generator_type == MeshGeneratorType.ROTOR.value:
+        raise ValueError(
+            f"bem.precone = {float(precone_deg):g} deg cannot be applied to a RotorMesh: the cone rotates the mesh as one body, "
+            "which is right for a single blade only. Set bem.cone_structure: false to keep the rotor straight (the precone "
+            "then acts on the aerodynamics only), or use a single-blade mesh"
+        )
 
 
 def cone_mesh(mesh, precone_deg: float, center):

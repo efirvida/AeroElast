@@ -131,12 +131,13 @@ writes the ``Velocity``, so the run would otherwise finish as if it were in the 
 ``false`` reads nothing; it must go together with ``send_velocity_to_precice: false`` on
 the solid and a preCICE configuration without the data, or preCICE fails at initialize.
 
-**Deformed out-of-plane axis** (``bem.deformed_precurve``, default ``false``, opt-in; S7 of
+**Deformed out-of-plane axis** (``bem.deformed_precurve``, default ``true`` since 2026-12-28; S7 of
 ``odd/tasks/l5-two-way.md``).  With the key on, each strip's prebend is the reference prebend plus the strip-mean
 displacement along the downwind load normal (flap, positive downwind), which the engine passes to CCBlade as
 ``precurve = +prebend`` (its frame has ``x`` downwind; :meth:`BEMFSIParticipant._compute_deformed_prebend`: derivation, sign and why the axial
 shortening in ``r_def`` is not counted twice).  It is independent of ``deformed_radius`` / ``deformed_twist`` and
-does not feed the edge (sweep) displacement (that is ``deformed_presweep``, below).  Default false leaves every result of the participant bit-identical.
+does not feed the edge (sweep) displacement (that is ``deformed_presweep``, below).  ``false`` gives the BEM the reference prebend; a case that
+feeds no deformation to the BEM (a one-way case) sets it.
 
 **Deformed in-plane axis** (``bem.deformed_presweep``, default ``true`` since the user decision of 2026-12-15; T50 / S7 of
 ``odd/tasks/l5-two-way.md``).
@@ -153,8 +154,8 @@ so with no displacement (a rigid step) the default changes nothing.
 The BEM computes ``Np`` normal to the deformed blade it is given, but the projector applies it on the normal of the REFERENCE blade.
 With the key on, the strip load normal ``cos(a_k) n0 - sin(a_k) span`` takes ``a_k`` of the deformed axis
 (:meth:`BEMFSIParticipant._compute_deformed_load_cone`: the angle, its frame, how it composes with the precone and the reference prebend,
-flap plane only).  Only the direction changes; the projector is not rebuilt (see ``_compute_forces``).  Needs ``deformed_precurve: true``
-(``ValueError`` at construction otherwise).  Default false leaves every result of the participant bit-identical.
+flap plane only).  Only the direction changes; the projector is not rebuilt (see ``_compute_forces``).  Needs ``deformed_precurve`` on, its
+default (``ValueError`` at construction with ``false``).  Default false leaves every result of the participant bit-identical.
 
 **Deformed moment axis** (``bem.deformed_moment_axis``, default ``false``, opt-in; T107 / S5 S7 S10 of ``odd/tasks/l5-two-way.md``, after T103).
 The other half of the load direction: AeroDyn applies ``Mp`` about the section's own axis, the tangent of the axis whose normal ``Np`` rides, and the
@@ -316,6 +317,7 @@ import numpy as np
 from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import connected_components
 
+from aeroelast.core.config import BEMConfig, require_wind_speed
 from aeroelast.core.mesh.cone import cone_directions, structure_precone
 from aeroelast.core.mesh.entities import ElementType
 from aeroelast.core.mesh.model import MeshModel
@@ -547,12 +549,12 @@ def twist_estimator_mode(bem_config: dict) -> str:
 def follower_load_direction_enabled(bem_config: dict) -> bool:
     """``bem.deformed_load_direction`` (default ``false``): the strip load normal follows the deformed axis.
 
-    The load can follow only an axis the BEM was given, so the key needs ``bem.deformed_precurve: true``; without it ``ValueError``
+    The load can follow only an axis the BEM was given, so ``bem.deformed_precurve: false`` with this key is a ``ValueError``
     (a silent no-op would let a case believe it applies follower loads).
     """
     if not bool(bem_config.get("deformed_load_direction", False)):
         return False
-    if not bool(bem_config.get("deformed_precurve", False)):
+    if not bool(bem_config.get("deformed_precurve", BEMConfig.deformed_precurve)):
         raise ValueError(
             "bem.deformed_load_direction: true needs bem.deformed_precurve: true -- the load direction follows the deformed "
             "out-of-plane axis the BEM is given, and without that channel the BEM sees the reference axis"
@@ -607,7 +609,7 @@ class BEMFSIParticipant:
     bem_config : dict
         BEM operating conditions and solver options.  Recognised keys:
 
-        * ``wind_speed``           – free-stream wind speed [m/s]
+        * ``wind_speed``           – free-stream wind speed [m/s] (required, no default)
         * ``omega``                – rotor angular velocity [rad/s] (converted to RPM for CCBlade)
         * ``pitch``                – collective pitch angle [deg]
         * ``azimuth``              – blade azimuth angle [deg] (default 0)
@@ -618,7 +620,7 @@ class BEMFSIParticipant:
         * ``precone``              – precone angle [deg] (default 0)
         * ``tilt``                 – shaft tilt angle [deg] (default 0)
         * ``yaw``                  – nacelle yaw misalignment angle [deg] (default 0)
-        * ``cone_structure``       – the mesh was coned by ``precone`` about the hub (default false); ``span_direction``
+        * ``cone_structure``       – the mesh was coned by ``precone`` about the hub (default true); ``span_direction``
           and ``normal_direction`` are then the straight-blade vectors and rotate with the cone
         * ``span_direction``       – unit vector along blade span (default Z)
         * ``normal_direction``     – sense reference for the section normal
@@ -787,7 +789,7 @@ class BEMFSIParticipant:
 
         # S39: with ``bem.cone_structure`` the mesh the participant receives was coned about the hub by the CLI
         # (``run_bem_fsi._build_mesh``), so the configured straight-blade span/normal rotate with it from the one
-        # source, ``bem.precone``.  Off (default) leaves both vectors exactly as configured.
+        # source, ``bem.precone``.  ``cone_structure: false`` (or precone 0) leaves both vectors exactly as configured.
         _cone_deg = structure_precone(bem_config)
         if _cone_deg != 0.0:
             self._span_dir, self._normal_dir = cone_directions(_cone_deg, self._span_dir, self._normal_dir)
@@ -1415,7 +1417,7 @@ class BEMFSIParticipant:
     def _compute_deformed_prebend(self, displacements: np.ndarray) -> np.ndarray | None:
         r"""Per-strip prebend of the deformed axis [m]: reference prebend plus the out-of-plane displacement.
 
-        ``None`` unless ``bem.deformed_precurve`` is true (default false), in which case the BEM keeps the
+        ``None`` when ``bem.deformed_precurve`` is false (default true), in which case the BEM keeps the
         stations' reference prebend exactly as before the key existed.
 
         **What is fed.**  ``prebend_k = prebend_k^ref + mean_i(u_i . n)`` over the strip's nodes, with ``n`` the
@@ -1459,7 +1461,7 @@ class BEMFSIParticipant:
         ndarray, shape (n_strips,) or None
             Prebend per strip, in the station order of ``_blade_aero``; ``None`` when the key is off.
         """
-        if not bool(self._bem_cfg.get("deformed_precurve", False)):
+        if not bool(self._bem_cfg.get("deformed_precurve", BEMConfig.deformed_precurve)):
             return None
         prebend = np.array([st.prebend for st in self._blade_aero.stations], dtype=float)
         n = self._normal_dir
@@ -2137,7 +2139,7 @@ class BEMFSIParticipant:
         bem_result : BEMResult
             Full BEM output (Np, Tp, alpha, Cl, Cd, integrated loads).
         """
-        v_inf = float(self._bem_cfg.get("wind_speed", 45.0))
+        v_inf = require_wind_speed(self._bem_cfg.get("wind_speed"))
         # _current_omega is in rad/s (received from Solid via preCICE or YAML).
         # CCBlade expects RPM.
         import math as _math  # noqa: PLC0415
@@ -2593,6 +2595,7 @@ def build_from_config(
     blade_file = cfg.get("blade_file")
     if blade_file is None:
         raise ValueError("'blade_file' is required in the BEM-FSI configuration.")
+    require_wind_speed(bem_cfg.get("wind_speed"))
 
     # omega can be a scalar (constant) or a dict with initial + preCICE config:
     #   omega: 0.7917                        # constant

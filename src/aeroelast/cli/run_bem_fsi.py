@@ -26,28 +26,31 @@ The YAML file must contain at minimum::
     mesh:
       source: "generator"           # "generator" or "file"
       generator:
-        type: "BladeMesh"
+        type: "GmshBladeMesh"
         params:
           yaml_file: "path/to/blade.yaml"
-          element_size: 0.25
+          skin_reference: "mid"
+          chord_divisions: 20
+          web_min_thickness: 0.001
 
     bem:
-      wind_speed: 10.59             # v_inf [m/s]
-      omega: 7.56                   # angular velocity [rad/s]
+      wind_speed: 10.59             # v_inf [m/s], required
+      omega: 0.7917                 # angular velocity [rad/s]
       pitch: 0.0                    # collective pitch [deg]
       air_density: 1.225
       dynamic_viscosity: 1.81e-5
       hub_height: 150.0
       shear_exp: 0.2
       n_blades: 3
-      hub_radius: 3.0
+      hub_radius: 3.97
       default_re: 1.0e7
       neuralfoil_model: "large"
-      precone: 0.0
-      tilt: 0.0
+      precone: -4.0
+      cone_structure: true          # default; false = straight blade mesh, precone in the aerodynamics only
+      tilt: -6.0
       span_direction: [0.0, 0.0, 1.0]
-      normal_direction: [1.0, 0.0, 0.0]
-      tangential_direction: [0.0, 1.0, 0.0]
+      normal_direction: [0.0, 1.0, 0.0]
+      deformed_precurve: true       # default
 
     output:
       folder: "bem_fsi_results"
@@ -89,21 +92,27 @@ blade_file: "path/to/blade.yaml"
 mesh:
   source: "generator"
   generator:
-    type: "BladeMesh"
+    type: "GmshBladeMesh"
     params:
-      yaml_file: "path/to/blade.yaml"
-      element_size: 0.25
+      yaml_file: "path/to/blade.yaml"   # windIO 2.x blade definition
+      skin_reference: "mid"       # same surface as the structure mesh
+      chord_divisions: 20         # elements per local chord (required: there is no default mesh size)
+      span_aspect: 1.0            # spanwise over chordwise element size
+      web_min_thickness: 0.001    # m, floor on the web laminate where it tapers to zero; null = no floor
+    coupling_node_set: "allOuterShellNods"   # outer skin only: the shear webs carry no aerodynamic load
   # Optional: write mesh to file for inspection / preCICE support-radius tuning
   # output_file: "fluid_mesh.vtk"
-    # Optional: export separate rotor blades when using RotorMesh
-    # export_parts:
-    #   enabled: true
-    #   format: "stl"
-    #   output_dir: "blade_parts"
 
 bem:
-  wind_speed: 10.59           # m/s
+  wind_speed: 10.59           # m/s (required)
   omega: 0.7917               # rad/s (7.56 rpm, rated speed of the IEA-15)
+  # A spinning rotor receives its speed and angle from the structure. Replace the line above by this block and exchange
+  # AngularVelocity and Theta in the preCICE configuration; a plain number runs only for a parked rotor (0.0):
+  # omega:
+  #   initial: 0.7917
+  #   mesh: "GlobalFluidMesh"
+  #   data: "AngularVelocity"
+  #   vertex: [0.0, 0.0, 0.0]
   pitch: 0.0                  # deg
   azimuth: 0.0                # deg (blade position around rotor disc)
   air_density: 1.225          # kg/m³
@@ -111,17 +120,21 @@ bem:
   hub_height: 150.0           # m
   shear_exp: 0.2
   n_blades: 3
-  hub_radius: 3.0             # m
+  hub_radius: 3.97            # m, as in the structure case
   default_re: 1.0e7
   neuralfoil_model: "large"
-  precone: 0.0                # deg
-  tilt: 0.0                   # deg
-  span_direction: [0.0, 0.0, 1.0]
-  normal_direction: [1.0, 0.0, 0.0]
-  tangential_direction: [0.0, 1.0, 0.0]
-  # The wall-flow moment realisation is OFF by default: on the coupled gate case it moves the
-  # tip section rotation by ~30 deg at an identical per-strip resultant, and that movement is
-  # not attributed yet, so the strips keep the minimum-norm distribution unless a case asks.
+  precone: -4.0               # deg, negative = tip upwind; as in the structure case
+  cone_structure: true        # the blade mesh is coned by precone, as in the structure case
+  tilt: -6.0                  # deg
+  span_direction: [0.0, 0.0, 1.0]     # along the blade
+  normal_direction: [0.0, 1.0, 0.0]   # downwind
+  # Feedback of the deformed blade to the aerodynamics. For one-way coupling set these four and structural_velocity to false.
+  deformed_twist: true
+  deformed_radius: true
+  deformed_precurve: true     # out-of-plane deflection of the blade axis
+  deformed_presweep: true     # in-plane deflection of the blade axis
+  structural_velocity: true   # inflow relative to the moving blade; the structure sends "Velocity"
+  # How the pitching moment of a strip is spread over the skin nodes. false = minimum-norm forces, the validated choice.
   wall_flow_realisation: false
 
 output:
@@ -233,7 +246,7 @@ def _build_mesh(cfg: dict, config_path: Path):
         (off by default) through :func:`_effective_element_properties`.
     """
     from aeroelast.core.config import MeshGeneratorType, MeshSource
-    from aeroelast.core.mesh.cone import cone_mesh, cone_pivot, structure_precone
+    from aeroelast.core.mesh.cone import check_cone_generator, cone_mesh, cone_pivot, structure_precone
     from aeroelast.core.mesh import (
         BladeMesh,
         BoxSurfaceMesh,
@@ -245,6 +258,10 @@ def _build_mesh(cfg: dict, config_path: Path):
 
     mesh_cfg = cfg.get("mesh", {})
     source = mesh_cfg.get("source", "generator")
+    bem_cfg_ = cfg.get("bem", {})
+    cone_deg = structure_precone(bem_cfg_)
+    if source != MeshSource.FILE.value:  # refused before the mesh is built
+        check_cone_generator(cone_deg, mesh_cfg.get("generator", {}).get("type"))
     # Only the generator branch reads it; the node-set filter below asks for
     # ``coupling_node_set`` only when the source is not a file.
     # ``generator`` is bound only by the BladeMesh/RotorMesh generators; the
@@ -278,9 +295,9 @@ def _build_mesh(cfg: dict, config_path: Path):
         if gen_type == MeshGeneratorType.GMSH_BLADE.value:
             from aeroelast.core.mesh.gmsh_blade import gmsh_blade_from_config  # noqa: PLC0415
 
-            # same surface as the BladeMesh branch below: the coupling mesh is the aerodynamic (outer mould line) surface;
-            # the sizing must be stated (rule 9), no silent element_size=0.25 (odd/tasks/l3-v2-closure.md L38)
-            generator = gmsh_blade_from_config(_resolve(params["yaml_file"]), params, default_skin="oml")
+            # the structure's default surface: the two meshes of one interface must be the same surface;
+            # the sizing must be stated, there is no silent element size
+            generator = gmsh_blade_from_config(_resolve(params["yaml_file"]), params, default_skin="mid")
             mesh = generator.generate(renumber=None)
 
         elif gen_type == MeshGeneratorType.BLADE.value:
@@ -293,6 +310,7 @@ def _build_mesh(cfg: dict, config_path: Path):
             # only the keys the config gives reach BladeMesh: absent size = the S7c reference mesh, NuMAD-only keys = its S7b error
             generator = BladeMesh(
                 yaml_file=yaml_file,
+                skin_reference=params.get("skin_reference", "mid"),  # the structure's default surface, as above
                 **({"airfoil_dir": airfoil_dir} if airfoil_dir else {}),
                 **{
                     k: params[k]
@@ -370,12 +388,14 @@ def _build_mesh(cfg: dict, config_path: Path):
 
     # S39: the coned structure.  The same helper the structure runner calls (``SolverRunner._setup_mesh``), after
     # mesh generation and before every consumer (node-set filter, projector, VTU), about the hub; ``bem.precone`` is
-    # the single source and the call is a no-op unless ``bem.cone_structure`` is true.
-    bem_cfg_ = cfg.get("bem", {})
-    cone_deg = structure_precone(bem_cfg_)
+    # the single source; no-op at precone 0 or with ``bem.cone_structure: false``.
     if cone_deg != 0.0:
         cone_mesh(mesh, cone_deg, cone_pivot(bem_cfg_.get("hub_radius")))
-        logging.info("[BEM-FSI] Structure coned by bem.precone = %.3f deg about the hub", cone_deg)
+        logging.info(
+            "[BEM-FSI] Mesh coned by bem.precone = %.3f deg about the hub; the structure case must state the same "
+            "bem.precone and bem.hub_radius",
+            cone_deg,
+        )
 
     # Optional: write full mesh for inspection (before any node-set filter)
     output_file = mesh_cfg.get("output_file")
@@ -537,6 +557,14 @@ def main(argv=None) -> int:
         mesh_gen["airfoil_dir"] = _resolve(mesh_gen["airfoil_dir"])
 
     os.chdir(workdir)
+
+    from aeroelast.core.config import require_wind_speed
+
+    try:
+        require_wind_speed(cfg.get("bem", {}).get("wind_speed"))  # before the mesh, which takes minutes
+    except ValueError as exc:
+        logging.error("Invalid case: %s", exc)
+        return 1
 
     # Build the mesh (user's responsibility to configure)
     try:

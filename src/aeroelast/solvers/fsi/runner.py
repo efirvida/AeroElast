@@ -32,6 +32,7 @@ from ...core.config import (
     MeshGeneratorType,
     MeshSource,
     SolverType,
+    require_wind_speed,
 )
 from ...core.material import IsotropicMaterial, OrthotropicMaterial
 from ...core.mesh import (
@@ -42,7 +43,13 @@ from ...core.mesh import (
     RotorMesh,
     SquareShapeMesh,
 )
-from ...core.mesh.cone import cone_directions, cone_mesh, cone_pivot, structure_precone
+from ...core.mesh.cone import (
+    check_cone_generator,
+    cone_directions,
+    cone_mesh,
+    cone_pivot,
+    structure_precone,
+)
 from ...core.mesh.generators import reject_excel_file
 from ...core.mesh.gmsh_blade import GmshBladeMesh
 from ...elements import ElementFamily as ElemFamily
@@ -510,14 +517,16 @@ class FSIRunner:
         return mesh
 
     def _structure_precone(self) -> float:
-        """Precone [deg] of the structure: ``bem.precone`` when ``bem.cone_structure`` is true, else 0 (S39)."""
+        """Precone [deg] of the structure: ``bem.precone`` unless ``bem.cone_structure`` is false, then 0."""
         bem = self.config.bem
         if bem is None:
             return 0.0
         params = (self.config.mesh.generator.params if self.config.mesh.generator else None) or {}
-        return structure_precone(
+        cone_deg = structure_precone(
             {"precone": bem.precone, "cone_structure": bem.cone_structure}, params.get("precone")
         )
+        check_cone_generator(cone_deg, self.config.mesh.generator.type if self.config.mesh.generator else None)
+        return cone_deg
 
     def _apply_cone(self, mesh: MeshModel) -> None:
         cone_deg = self._structure_precone()
@@ -1207,7 +1216,7 @@ class FSIRunner:
                 "solver_type": self.config.solver.solver_type,
                 "debug_interface": self.config.solver.debug_interface,
                 "num_modes": self.config.solver.num_modes,
-                # NonlinearStatic (SNES) convergence — None values keep solver defaults
+                # NonlinearStatic load stepping: None (key absent in the case) keeps the solver's default
                 "atol": self.config.solver.atol,
                 "rtol": self.config.solver.rtol,
                 "stol": self.config.solver.stol,
@@ -1313,7 +1322,11 @@ class FSIRunner:
 
         # Add rotor configuration (for LinearDynamicFSIRotor)
         if self.config.solver.rotor:
-            model_config["solver"]["rotor"] = self.config.solver.rotor.to_dict()
+            rotor = self.config.solver.rotor.to_dict()
+            generator = self.config.mesh.generator
+            if rotor.get("n_blades") is None and generator and generator.type == MeshGeneratorType.ROTOR.value:
+                rotor["n_blades"] = 1  # the mesh holds every blade: its loads are already those of the rotor
+            model_config["solver"]["rotor"] = rotor
 
         # Forward postprocess performance parameters to solver
         if self.config.postprocess:
@@ -1330,6 +1343,10 @@ class FSIRunner:
             from dataclasses import asdict
 
             model_config["bem"] = asdict(self.config.bem)
+            cone_deg = self._structure_precone()
+            if cone_deg != 0.0:  # the load normal turns with the coned mesh, like the span above
+                normal = cone_directions(cone_deg, normal=self.config.bem.normal_direction)[1]
+                model_config["bem"]["normal_direction"] = [float(v) for v in normal]
 
         # Forward blade file path for BEM / aero loading
         if self.config.mesh.generator and self.config.mesh.generator.params:
@@ -1397,6 +1414,8 @@ class FSIRunner:
 
         elif solver_type == SolverType.BEM_STANDALONE.value:
             from ..bem.standalone import BEMStandaloneSolver
+
+            require_wind_speed(model_config.get("bem", {}).get("wind_speed"))
 
             solver = BEMStandaloneSolver(self.mesh, model_config)
 

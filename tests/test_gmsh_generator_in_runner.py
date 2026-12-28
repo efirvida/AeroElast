@@ -67,7 +67,12 @@ def test_the_generator_type_exists_and_has_typed_params():
 def test_runner_generates_with_the_gmsh_class_and_the_mid_surface_by_default(spy):
     mesh = FSIRunner._generate_mesh(_runner({"yaml_file": "blade.yaml", "element_size": 0.177}))
     assert mesh.tag == "gmsh-mesh"
-    assert spy.calls[-1] == {"yaml_file": "blade.yaml", "element_size": 0.177, "skin_reference": "mid"}
+    assert spy.calls[-1] == {
+        "yaml_file": "blade.yaml",
+        "element_size": 0.177,
+        "skin_reference": "mid",
+        "web_min_thickness": 0.001,  # default of a mesh built from a case file since 2026-12-28
+    }
 
 
 def test_runner_honours_the_surface_key_for_the_gmsh_generator(spy):

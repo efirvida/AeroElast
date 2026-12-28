@@ -11,6 +11,7 @@ from typing import Any, Dict, Optional
 
 import numpy as np
 
+from aeroelast.core.config import require_wind_speed
 from aeroelast.core.mesh.model import MeshModel
 from aeroelast.models.blade.aerodynamics import BladeAero, load_blade_aero
 from aeroelast.solvers.bem.engine import BEMResult, BEMSolver
@@ -72,7 +73,7 @@ class BEMStandaloneSolver:
             shear_exp=self._bem_cfg.get("shear_exp", 0.2),
         )
 
-        v_inf = self._bem_cfg.get("wind_speed", 45.0)
+        v_inf = require_wind_speed(self._bem_cfg.get("wind_speed"))
         omega = self._bem_cfg.get("omega", 0.0)
         pitch = self._bem_cfg.get("pitch", 0.0)
         azimuth = self._bem_cfg.get("azimuth", 0.0)

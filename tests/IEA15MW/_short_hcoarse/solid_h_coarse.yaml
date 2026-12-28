@@ -10,6 +10,7 @@ mesh:
       skin_reference: mid  # explicit: what the runner resolved for BladeMesh configs
       chord_divisions: 20  # reference mesh N20, span AR 1 (AGENTS.md rule 9)
       span_aspect: 1
+      web_min_thickness: null   # explicit: the default changed to 0.001 m on 2026-12-28
   renumber: rcm
   output_file: solid_mesh.vtu
 elements:

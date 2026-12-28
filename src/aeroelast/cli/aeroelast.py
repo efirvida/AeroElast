@@ -344,7 +344,7 @@ Mesh generation (see `aeroelast mesh --help`):
         # Reuse the template from run_fsi to keep them in sync
         from aeroelast.cli.run_fsi import TEMPLATE_CONFIG
 
-        print(TEMPLATE_CONFIG)
+        print(TEMPLATE_CONFIG, end="")
         return 0
 
     if args.export_mesh or args.export_parts_dir:

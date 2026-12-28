@@ -27,216 +27,169 @@ import logging
 import sys
 from pathlib import Path
 
-# Template YAML configuration
-TEMPLATE_CONFIG = """# FSI Simulation Configuration
-# ============================
-# This file defines a complete FSI simulation for AeroElast.
+# ---------------------------------------------------------------------------------------------------------------------------
+# Templates.  A template is a head (generator, sets, material, solver) plus the blocks every case shares; ``render_template``
+# puts them together into ONE case file, so ``--template > case.yaml`` always loads.
+# ---------------------------------------------------------------------------------------------------------------------------
+_BLADE_HEAD = """# Structure side of a coupled blade case (rotating blade, preCICE)
+# ================================================================
+# The options below are the ones the validated rated case of the IEA-15 runs with. Replace the blade file and the operating
+# point with yours. The fluid side is a separate file: aeroelast-bem-fsi --template
+# "precone", "hub_radius" and "cone_structure" must be the same in both files.
 
-#============================================================================
-# MESH CONFIGURATION
-#============================================================================
 mesh:
-  # Option 1: Load from file (recommended for production)
-  source: "file"  # "file" or "generator"
-  file:
-    path: "mesh.h5"  # Supports .h5, .hdf5, .pkl, .pickle
-    format: "auto"   # "auto", "hdf5", or "pickle"
+  source: "generator"   # or "file", with  file: {path: "mesh.h5"}
+@GENERATOR@
+  renumber: "rcm"       # bandwidth reduction before the factorisation
+  # output_file: "mesh.vtk"   # write the mesh (.vtk, .vtu, .msh, .inp, .h5, .obj, .stl)
 
-  # Option 2: Generate programmatically
-  # source: "generator"
-  # generator:
-  #   # Available types: "SquareShapeMesh", "BoxSurfaceMesh",
-  #   #                  "MultiFlapMesh", "RotorMesh", "BladeMesh"
-  #   type: "SquareShapeMesh"
-  #   params:
-  #     width: 0.1
-  #     height: 1.0
-  #     nx: 4
-  #     ny: 26
-  #     quadratic: true
-  #     triangular: false
+# No material block: the laminates come from the blade file.
+elements:
+  family: "SHELL"
+  span_direction: [0.0, 0.0, 1.0]   # fibre reference axis, along the blade
 
-  # Optional: Write mesh to file for visualization
-  # Supported formats: .vtk, .vtu, .msh, .inp (CalculiX), .h5/.hdf5, .obj, .stl
-  output_file: "mesh.vtk"
+# Blade cone. The structure reads only these three keys of the block.
+bem:
+  precone: @PRECONE@          # deg, negative = tip upwind
+  hub_radius: 3.97       # m
+  cone_structure: @CONE@   # the blade is meshed with its precone; false = straight structure
 
-    # Optional: Export separate files for rotor blades.
-    # Currently this supports RotorMesh blade parts only; hub geometry is not generated.
-    # export_parts:
-    #   enabled: true
-    #   format: "stl"
-    #   output_dir: "mesh_parts"
+solver:
+  type: "LinearDynamicFSIRotor"   # rotating frame
+  total_time: 60.0       # s, must match <max-time> of the preCICE configuration
+  time_step: 0.01        # s, must match <time-window-size>
+  newmark: {beta: 0.25, gamma: 0.5}
+  damping:
+    enabled: true        # Rayleigh, from a modal analysis of the mesh
+    zeta: 0.03           # damping ratio at modes mode_i and mode_j
+    mode_i: 1
+    mode_j: 2
+    num_modes: 10
+  stress_output_interval: 50   # recover stresses every N time windows
+  rotor:
+    omega: 0.7917                      # rad/s (7.56 rpm)
+    rotation_axis: [0.0, 1.0, 0.0]
+    rotation_center: [0.0, 0.0, @CENTER@]   # the blade root is at z = 0, the hub centre at z = -hub_radius
+    gravity: [0.0, 0.0, 0.0]           # m/s2; [0, 0, -9.81] to include the weight
+    include_geometric_stiffness: true
+    include_spin_softening: true
+    include_centrifugal: true
+    include_coriolis: true
+    include_euler: true
+    send_omega_to_precice: true
+    send_velocity_to_precice: true     # the fluid side needs it: the BEM inflow is relative to the moving blade
 
-  # Optional: Renumber mesh for better solver performance
-  # renumber: "rcm"  # Reverse Cuthill-McKee reordering
+boundary_conditions:
+  dirichlet:
+@ROOTS@
 
-  # Optional: Create node sets by geometric criteria (after loading)
-  # node_sets:
-  #   - name: "coupling_surface"
-  #     criteria_type: "all"       # "all", "coordinate", "box", "distance", "direction"
-  #     on_surface: true           # Only surface nodes
+coupling:
+  participant: "Solid"
+  config_file: "precice-config.xml"
+  coupling_mesh: "Solid-Mesh"
+  write_data: ["Displacement"]
+  read_data: ["Force"]
+  boundaries:
+@SURFACES@
+"""
+
+_PLANE_HEAD = """# FSI Simulation Configuration
+# ============================
+mesh:
+  source: "generator"   # or "file", with  file: {path: "mesh.h5", format: "auto"}
+@GENERATOR@
+  # output_file: "mesh.vtk"   # write the mesh (.vtk, .vtu, .msh, .inp, .h5, .obj, .stl)
+  # renumber: "rcm"           # Reverse Cuthill-McKee reordering
+  # node_sets:                # node sets by geometric criteria
   #   - name: "fixed_base"
-  #     criteria_type: "direction"
-  #     params:
-  #       point: [0, 0, 0]
-  #       direction: [0, 1, 0]
-  #       method: "radial"
-  #       distance: 0.03
-  #       mode: "inside"
+  #     criteria_type: "direction"   # "all", "coordinate", "box", "distance", "direction"
+  #     params: {point: [0, 0, 0], direction: [0, 1, 0], method: "radial", distance: 0.03, mode: "inside"}
 
-#============================================================================
-# MATERIAL DEFINITION
-#============================================================================
 material:
   type: "isotropic"  # "isotropic" or "orthotropic"
   name: "Steel"
-
-  # Isotropic material properties
   E: 4.0e6       # Young's modulus [Pa]
   nu: 0.3        # Poisson's ratio [-]
-  rho: 3000.0    # Density [kg/m³]
+  rho: 3000.0    # Density [kg/m3]
+  # Orthotropic: E: [E1, E2, E3], G: [G12, G23, G31], nu: [nu12, nu23, nu31]
 
-  # Orthotropic properties (uncomment if type: "orthotropic")
-  # E: [E1, E2, E3]        # Young's modulus in 3 directions
-  # G: [G12, G23, G31]     # Shear modulus in 3 planes
-  # nu: [nu12, nu23, nu31] # Poisson's ratios in 3 planes
-
-#============================================================================
-# ELEMENT CONFIGURATION
-#============================================================================
 elements:
-  family: "PLANE"    # "PLANE" for 2D, "SHELL" for 3D shell
-  # thickness: 0.1   # Required only for SHELL elements
+@ELEMENTS@
 
-#============================================================================
-# SOLVER CONFIGURATION
-#============================================================================
 solver:
-  # Solver type: "LinearStatic", "LinearDynamic", "LinearDynamicFSI",
-  #              "LinearDynamicFSIRotor", or "Modal"
+  # "LinearStatic", "NonlinearStatic", "LinearDynamic", "LinearDynamicFSI", "LinearDynamicFSIRotor" or "Modal"
   type: "LinearDynamicFSI"
-
-  # Time parameters
   total_time: 5.0    # Total simulation time [s]
   time_step: 0.001   # Time step size [s]
-
-  # Newmark-β integration parameters (optional)
   newmark:
-    beta: 0.25   # Newmark beta (0.25 = constant average acceleration)
-    gamma: 0.5   # Newmark gamma (0.5 = no numerical damping)
-
-  # Rayleigh damping parameters (optional)
+    beta: 0.25   # 0.25 = constant average acceleration
+    gamma: 0.5   # 0.5 = no numerical damping
   damping:
     eta_m: 1.0e-4  # Mass proportional damping
     eta_k: 1.0e-4  # Stiffness proportional damping
-
-  # Advanced options
   use_critical_dt: false  # Auto-calculate critical time step
   safety_factor: 0.8      # Safety factor for critical dt
-  solver_type: "auto"     # Linear algebra solver: "auto", "direct", "iterative"
-  # debug_interface: false  # Verbose preCICE data exchange logging
-  # num_modes: 6            # Number of modes to extract (Modal solver only)
+  # num_modes: 6          # Number of modes to extract (Modal solver only)
 
-  # Rotor configuration (required for LinearDynamicFSIRotor solver)
-  # rotor:
-  #   omega: 0.7917           # Angular velocity [rad/s]
-  #   omega_ramp_time: 0.5    # Linear ramp time for omega [s]
-  #   rotation_axis: [1, 0, 0]
-  #   rotation_center: [0, 0, 0]
-  #   include_geometric_stiffness: true
-  #   include_centrifugal: true
-  #   include_coriolis: true
-  #   include_euler: true
-  #   include_spin_softening: true
-  #   send_omega_to_precice: true
-  #   transform_displacement_to_inertial: true
-  #   force_ramp_time: 0.0
-  #   force_max_magnitude: null    # null = disabled
-  #   force_jump_factor: 1000.0
-  #   gravity: [0, 0, -9.81]
-  #   fluid_density: 1.225
-  #   flow_velocity: 10.0
-  #   radius: null                 # Rotor radius [m], null = auto
-  #   moment_of_inertia: null      # null, float, or "auto"
-  #   shaft_torque: 0.0            # External shaft torque [N·m] (+drives, -resists)
-
-#============================================================================
-# BOUNDARY CONDITIONS
-#============================================================================
 boundary_conditions:
-  # Dirichlet (fixed displacement) conditions
   dirichlet:
     - nodeset: "bottom"   # Name of node set in mesh
-      value: 0.0          # Prescribed displacement value
-    # - nodeset: "left"
-    #   value: 0.0
-    #   components: [0, 1]  # Optional: fix only specific DOFs
+      value: 0.0
+  body_forces: []         # - value: [0, -9810, 0]
 
-  # Body forces (optional)
-  body_forces: []
-    # - value: [0, -9810, 0]  # Gravity in -Y direction
-
-#============================================================================
-# FSI COUPLING (preCICE) - Required for LinearDynamicFSI solver
-#============================================================================
 coupling:
-  # preCICE participant configuration
-  participant: "Solid"                    # preCICE participant name
-  config_file: "../precice-config.xml"    # Path to preCICE config (relative to this file)
-  coupling_mesh: "Solid-Mesh"             # Name of coupling mesh in preCICE config
-
-  # Data exchange (can be lists for multiple fields)
-  write_data:
-    - "Displacement"      # Data to write to preCICE
-  read_data:
-    - "Force"             # Data to read from preCICE
-
-  # Coupling boundaries (from mesh node sets)
-  boundaries:
-    - "left"
-    - "top"
-    - "right"
-
-  # Force limiting (optional, for stability)
-  # force_max_cap: 1.0e6       # Maximum force per node [N]
-  # force_ramp_time: 0.01      # Ramp time for force application [s]
-
-#============================================================================
-# OUTPUT & CHECKPOINT CONFIGURATION
-#============================================================================
-output:
-  folder: "results"         # Output folder for checkpoints
-  write_interval: 0.1       # Checkpoint interval [s] (0 = disabled)
-
-  # Restart configuration (OpenFOAM-style)
-  start_from: "startTime"   # "startTime" or "latestTime"
-  start_time: 0.0           # Initial time if start_from="startTime"
-
-  # Deformed mesh output
-  save_deformed_mesh: true  # Save deformed mesh at checkpoints
-  deformed_mesh_scale: 1.0  # Scale factor for displacements
-
-  # VTK output
-  write_vtk: true
-  vtk_file: "mesh.vtk"
-
-  # Initial state
-  write_initial_state: true  # Write t=0 state
-
-#============================================================================
-# POST-PROCESSING (optional)
-#============================================================================
-postprocess:
-  # preCICE watchpoint file for plotting
-  watchpoint_file: "precice-Solid-watchpoint-Flap-Tip.log"
-
-  # Automatic plot generation
-  plots:
-    displacement: "displacement.png"
-    force: "force.png"
+  participant: "Solid"
+  config_file: "../precice-config.xml"    # relative to this file
+  coupling_mesh: "Solid-Mesh"
+  write_data: ["Displacement"]
+  read_data: ["Force"]
+  boundaries:             # node sets of the wetted surface
+@SURFACES@
+  # force_max_cap: 1.0e6  # Maximum force per node [N]
+  # force_ramp_time: 0.01 # Ramp time for force application [s]
 """
 
-GENERATOR_TEMPLATES = {
+_OUTPUT_TAIL = """
+output:
+  folder: "results"
+  write_interval: @INTERVAL@       # checkpoint interval [s], 0 = disabled
+  start_from: "startTime"   # "startTime" or "latestTime" (restart)
+  start_time: 0.0
+  save_deformed_mesh: false
+  write_vtk: true
+"""
+
+_BLADE_GENERATORS = {
+    "GmshBladeMesh": """  generator:
+    type: "GmshBladeMesh"
+    params:
+      yaml_file: "path/to/blade.yaml"   # windIO 2.x blade definition
+      skin_reference: "mid"       # shell on the laminate mid-surface; the same surface on both sides of the coupling
+      chord_divisions: 20         # elements per local chord (required: there is no default mesh size)
+      span_aspect: 1.0            # spanwise over chordwise element size
+      web_min_thickness: 0.001    # m, floor on the web laminate where it tapers to zero; null = no floor
+""",
+    "BladeMesh": """  generator:
+    type: "BladeMesh"   # prefer GmshBladeMesh: this generator has no web_min_thickness option
+    params:
+      yaml_file: "path/to/blade.yaml"   # windIO 2.x blade definition
+      skin_reference: "mid"
+      chord_divisions: 20
+      span_aspect: 1.0
+""",
+    "RotorMesh": """  generator:
+    type: "RotorMesh"   # all the blades, straight: a precone needs a single-blade mesh
+    params:
+      yaml_file: "path/to/blade.yaml"   # windIO 2.x blade definition
+      n_blades: 3
+      hub_radius: 3.97
+      chord_divisions: 20
+      span_aspect: 1.0
+  # export_parts: {enabled: true, format: "stl", output_dir: "blade_parts"}   # one file per blade
+""",
+}
+
+_PLANE_GENERATORS = {
     "SquareShapeMesh": """  generator:
     type: "SquareShapeMesh"
     params:
@@ -272,29 +225,55 @@ GENERATOR_TEMPLATES = {
       ny_base: 2           # Elements in base height
       quadratic: true
 """,
-    "RotorMesh": """  generator:
-    type: "RotorMesh"
-    params:
-      yaml_file: "reference_turbines/yamls/IEA-15-240-RWT.yaml"  # Path to blade YAML
-      n_blades: 3          # Number of blades in rotor
-            hub_radius: null     # Hub radius [m] (null = use blade definition or derive from rotor radius)
-      chord_divisions: 20  # Reference mesh: elements per local chord (AGENTS rule 9)
-      span_aspect: 1
-    export_parts:
-        enabled: true
-        format: "stl"
-        output_dir: "blade_parts"
-""",
-    "BladeMesh": """  generator:
-    type: "BladeMesh"
-    params:
-      yaml_file: "IEA-15-240-RWT.yaml"  # Path to a windIO 2.x blade YAML (built with gmsh)
-      chord_divisions: 20  # Reference mesh: elements per local chord (AGENTS rule 9)
-      span_aspect: 1
-# Note: When using BladeMesh, the 'material' section can be omitted.
-# Composite properties are extracted automatically from the blade YAML sections.
-""",
 }
+
+GENERATOR_TEMPLATES = {**_PLANE_GENERATORS, **_BLADE_GENERATORS}
+
+# node sets of the wetted surface of each non-blade generator
+_PLANE_SURFACES = {
+    "SquareShapeMesh": ("left", "top", "right"),
+    "BoxSurfaceMesh": ("left", "right", "front", "back", "top"),
+    "MultiFlapMesh": ("flaps_left", "flaps_top", "flaps_right"),
+}
+
+
+def render_template(generator_type: str = "GmshBladeMesh") -> str:
+    """One complete case file for ``generator_type``; the default is the validated single-blade case."""
+
+    def _items(names, suffix=""):
+        return "\n".join(f'    - {suffix}"{name}"' for name in names)
+
+    if generator_type in _BLADE_GENERATORS:
+        rotor = generator_type == "RotorMesh"
+        blades = [f"_blade_{i}" for i in (1, 2, 3)] if rotor else [""]
+        text, interval = _BLADE_HEAD + _OUTPUT_TAIL, "2.0"
+        values = {
+            "@PRECONE@": "0.0" if rotor else "-4.0",
+            "@CONE@": "false" if rotor else "true",
+            "@CENTER@": "0.0" if rotor else "-3.97",
+            "@ROOTS@": _items([f"RootNodes{b}" for b in blades], "nodeset: "),
+            "@SURFACES@": _items([f"allOuterShellNods{b}" for b in blades]),
+        }
+        if rotor:
+            text = text.replace("the blade root is at z = 0, the hub centre at z = -hub_radius", "the hub centre is the origin")
+    else:
+        text, interval = _PLANE_HEAD + _OUTPUT_TAIL, "0.1"
+        box = generator_type == "BoxSurfaceMesh"
+        values = {
+            "@ELEMENTS@": '  family: "SHELL"    # "PLANE" for 2D, "SHELL" for 3D shell\n  thickness: 0.1     # m'
+            if box
+            else '  family: "PLANE"    # "PLANE" for 2D, "SHELL" for 3D shell (which needs a thickness)',
+            "@SURFACES@": _items(_PLANE_SURFACES[generator_type]),
+        }
+    values["@GENERATOR@"] = GENERATOR_TEMPLATES[generator_type].rstrip("\n")
+    values["@INTERVAL@"] = interval
+    for marker, value in values.items():
+        text = text.replace(marker, value)
+    return text
+
+
+#: What ``--template`` prints without ``--generator`` (``aeroelast --template`` prints the same).
+TEMPLATE_CONFIG = render_template()
 
 
 def setup_logging(verbose: bool = False) -> None:
@@ -307,13 +286,9 @@ def setup_logging(verbose: bool = False) -> None:
     )
 
 
-def print_template(generator_type: str = None) -> None:
-    """Print template configuration to stdout."""
-    print(TEMPLATE_CONFIG)
-
-    if generator_type and generator_type in GENERATOR_TEMPLATES:
-        print("\n# Example generator configuration for", generator_type)
-        print(GENERATOR_TEMPLATES[generator_type])
+def print_template(generator_type: str | None = None) -> None:
+    """Print one complete template case to stdout (the validated blade case without a generator)."""
+    print(render_template(generator_type) if generator_type else TEMPLATE_CONFIG, end="")
 
 
 def list_generators() -> None:
@@ -340,6 +315,10 @@ def list_generators() -> None:
     print("   Single wind turbine blade mesh from WindIO YAML definition")
     print("   Node sets: RootNodes, allOuterShellNods")
     print("   Material: auto-extracted composite properties from YAML sections")
+
+    print("\n6. GmshBladeMesh (recommended for a single blade)")
+    print("   Same blade mesher as BladeMesh, with every meshing option (web_min_thickness, tip_cap, ...)")
+    print("   Node sets and material: as BladeMesh")
 
     print("\nUse --template --generator <name> for example configuration")
 
@@ -463,7 +442,7 @@ Examples:
         "--generator",
         "-g",
         choices=list(GENERATOR_TEMPLATES.keys()),
-        help="Include specific generator template",
+        help="Print the template case for this mesh generator (default: GmshBladeMesh, the validated blade case)",
     )
 
     parser.add_argument(

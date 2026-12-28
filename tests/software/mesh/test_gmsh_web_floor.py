@@ -178,10 +178,13 @@ def test_none_is_off_and_numbers_are_floats():
 
 
 def test_wiring_and_description():
-    off = gmsh_blade_from_config(YAML, {"chord_divisions": 20}, default_skin="mid")
+    # a case file that wants no floor says null: since 2026-12-28 an absent key means 0.001 m there (the class default stays off)
+    off = gmsh_blade_from_config(YAML, {"chord_divisions": 20, "web_min_thickness": None}, default_skin="mid")
+    default = gmsh_blade_from_config(YAML, {"chord_divisions": 20}, default_skin="mid")
+    assert default.web_min_thickness == 0.001
     on = gmsh_blade_from_config(YAML, {"chord_divisions": 20, "web_min_thickness": 0.00075}, default_skin="mid")
     assert off.web_min_thickness is None and on.web_min_thickness == 0.00075
-    assert off.describe().endswith("tip_cap=True")  # the default description is the one logs and tests already carry
+    assert off.describe().endswith("tip_cap=True")  # without a floor the description is the one before the option existed
     assert on.describe().endswith("tip_cap=True web_min_thickness=0.00075")
 
 

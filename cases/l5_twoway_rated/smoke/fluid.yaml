@@ -15,6 +15,7 @@ mesh:
       chord_divisions: 20         # reference mesh: gmsh chord-scaled N20, span AR 1
       span_aspect: 1.0
       h_range: [0.05, 0.25]
+      web_min_thickness: null   # explicit: the default changed to 0.001 m on 2026-12-28
     coupling_node_set: allOuterShellNods
 bem:
   wind_speed: 10.59               # m/s, rated, uniform
@@ -43,6 +44,8 @@ bem:
   twist_estimator: ring   # T136: written before T127 (b1778715), when an absent key read the ring; pinned so that an absent key no longer means flat_cut here (the ring of a case older than 2026-11-29 had other weights: 546acf7a)
   deformed_radius: true           # two-way: BEM radii follow the deformed node positions
   include_pitching_moment: true   # production behaviour (the projector always applies Cm)
+  deformed_precurve: false   # explicit: the default changed to true on 2026-12-28
+  cone_structure: false   # explicit: the default changed to true on 2026-12-28
 output:
   folder: bem_fsi_results_smoke
   log_interval: 1

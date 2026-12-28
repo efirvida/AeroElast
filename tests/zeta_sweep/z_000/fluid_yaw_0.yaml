@@ -12,6 +12,7 @@ mesh:
       yaml_file: ../../IEA15MW/reference/upstream/IEA-15-240-RWT.yaml
       skin_reference: mid  # explicit: what the runner resolved for BladeMesh configs
       element_size: 0.25
+      web_min_thickness: null   # explicit: the default changed to 0.001 m on 2026-12-28
     coupling_node_set: allOuterShellNods
   output_file: fluid_mesh.vtu
 bem:
@@ -48,6 +49,7 @@ bem:
   - 0.0
   - 1.0
   - 0.0
+  deformed_precurve: false   # explicit: the default changed to true on 2026-12-28
 output:
   folder: fluid
   log_interval: 1

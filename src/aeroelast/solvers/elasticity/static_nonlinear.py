@@ -46,6 +46,8 @@ class StaticNonlinearSolver(Solver):
     diagnostics : bool
         Emit per-step diagnostics (default: False).
 
+    An option that is absent or ``None`` takes its default (``FSIRunner`` passes ``None`` for every key the case file omits).
+
     ``atol``, ``rtol``, ``stol``, ``max_it`` and ``continuation`` belonged to the historical SNES
     path and are not read any more.
 
@@ -139,6 +141,7 @@ class StaticNonlinearSolver(Solver):
         f_ext = self._build_f_ext()
         dirichlet_dofs = self._collect_dirichlet_dofs()
         params = self.solver_params if isinstance(self.solver_params, dict) else {}
+        params = {key: value for key, value in params.items() if value is not None}
 
         n_dof = self.domain.dofs_count
         free_dofs = np.array(

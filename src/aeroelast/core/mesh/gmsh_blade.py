@@ -25,6 +25,8 @@ from typing import Any, Dict, Optional, Tuple
 
 import numpy as np
 
+from aeroelast.core.config import GmshBladeMeshParams
+
 SKIN_REFERENCES = ("mid", "oml")
 
 
@@ -614,7 +616,8 @@ class GmshBladeMesh:
         when ``eta_bounds[1] == 1.0``: a spanwise patch that does not reach the tip gets no cap.
     web_min_thickness : float, optional
         Floor [m] on the total laminate thickness of the web elements at the free outboard end of each web (:func:`floor_web_thickness`;
-        default None = OFF: the mesh is then exactly the one without this option).  The windIO layup tapers the whole web laminate to
+        default None = OFF: the mesh is then exactly the one without this option; a mesh built from a case file through
+        :func:`gmsh_blade_from_config` gets 0.001 m unless the case says otherwise).  The windIO layup tapers the whole web laminate to
         zero, which leaves 0.3-0.5 mm cells at the free end whose rotation is a negative mode of ``K + K_G + K_SP``.  Realised by
         thickening the core (foam) ply of those elements only; the faces keep their windIO thickness.  Applied to the arrays before the
         tip cap and the mid-surface inset (neither depends on the web thickness).  Printed by :meth:`describe` only when set.  The value
@@ -672,7 +675,10 @@ class GmshBladeMesh:
         arrays = self._arrays()
         self.web_floor = None
         if self.web_min_thickness is not None:
-            arrays = floor_web_thickness(arrays, self.web_min_thickness)
+            try:
+                arrays = floor_web_thickness(arrays, self.web_min_thickness)
+            except ValueError as exc:
+                raise ValueError(f"{exc}. To build this blade without the floor set web_min_thickness: null") from exc
             self.web_floor = arrays.pop("web_floor")
             _LOG.info("web_min_thickness %g m: %d web elements raised, +%.4g kg", self.web_min_thickness, self.web_floor["n_changed"],
                       self.web_floor["added_mass_kg"])
@@ -707,6 +713,10 @@ def gmsh_blade_from_config(yaml_file, params: Dict[str, Any], default_skin: str)
     the YAML gave no sizing, while ``BladeMesh`` with no sizing builds the chord-scaled N20 mesh: the same mesher, two
     silent defaults (odd/tasks/l3-v2-closure.md L38).  A mesh is a physical choice, so it is stated or the run stops.
     ``default_skin`` is the entry point's surface when the block does not name one.
+
+    ``web_min_thickness`` defaults here to 0.001 m (``GmshBladeMeshParams``), unlike the class: without it the free end of a web
+    can carry cells of a few tenths of a millimetre, which are unstable under rotation.  ``web_min_thickness: null`` builds the
+    web exactly as the laminate of the blade file tapers.
     """
     # a key left blank in the YAML (``element_size:``) loads as None: that states no sizing either (review R3-001)
     params = {k: v for k, v in params.items() if not (k in ("element_size", "chord_divisions") and v is None)}
@@ -714,6 +724,7 @@ def gmsh_blade_from_config(yaml_file, params: Dict[str, Any], default_skin: str)
         raise ValueError("GmshBladeMesh: state the mesh sizing in the generator block (element_size or chord_divisions); "
                          "a physical analysis runs on a mesh demonstrated converged for what it reports (AGENTS.md rule 9)")
     kw = {k: params[k] for k in _GMSH_SIZING_KEYS if k in params}
+    kw.setdefault("web_min_thickness", GmshBladeMeshParams.web_min_thickness)
     if "h_range" in kw:
         kw["h_range"] = tuple(kw["h_range"])
     if "eta_bounds" in params:

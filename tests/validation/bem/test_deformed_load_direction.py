@@ -119,8 +119,7 @@ def test_moment_axis_key_is_declared_defaults_off_and_reads_the_same_through_bot
 
 
 def test_key_without_the_deformed_precurve_is_refused():
-    with pytest.raises(ValueError, match="deformed_precurve"):
-        fp.follower_load_direction_enabled({"deformed_load_direction": True})
+    assert fp.follower_load_direction_enabled({"deformed_load_direction": True}) is True  # precurve is on by default since 2026-12-28
     with pytest.raises(ValueError, match="deformed_precurve"):
         fp.follower_load_direction_enabled({"deformed_load_direction": True, "deformed_precurve": False})
     assert fp.follower_load_direction_enabled({"deformed_load_direction": True, "deformed_precurve": True}) is True

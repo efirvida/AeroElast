@@ -153,9 +153,10 @@ def test_larger_coning_stays_inside_the_second_order_band():
     assert _residual(off, beta) > 5.0 * res
 
 
-def test_key_off_or_absent_is_the_head_path_bit_for_bit():
+def test_key_off_is_the_reference_prebend_path_bit_for_bit():
+    """The key is stated: since 2026-12-28 an absent key means true (``test_absent_key_is_the_key_on``)."""
     beta = 0.02
-    for cfg in (dict(BASE_CFG), {**BASE_CFG, "deformed_precurve": False}):
+    for cfg in ({**BASE_CFG, "deformed_precurve": False},):
         p = _stub(cfg)
         u = _coning_field(p, beta)
         r_def, twist_def = p._compute_deformed_geometry(u)
@@ -196,6 +197,15 @@ def test_empty_strip_keeps_its_reference_prebend():
     assert pre[4] != p._blade_aero.prebend[4]
 
 
-def test_config_key_exists_and_defaults_off():
-    assert BEMConfig.__dataclass_fields__["deformed_precurve"].default is False
-    assert BEMConfig(deformed_precurve=True).deformed_precurve is True
+def test_absent_key_is_the_key_on():
+    absent, on = _stub(dict(BASE_CFG)), _stub({**BASE_CFG, "deformed_precurve": True})
+    u = _coning_field(on, 0.02)
+    got, ref = _loads(absent, u, 0.0), _loads(on, u, 0.0)
+    for name in ("Np", "Tp", "thrust", "torque", "power"):
+        np.testing.assert_array_equal(getattr(got, name), getattr(ref, name))
+
+
+def test_config_key_exists_and_defaults_on():
+    """The default changed from false to true on 2026-12-28."""
+    assert BEMConfig.__dataclass_fields__["deformed_precurve"].default is True
+    assert BEMConfig(deformed_precurve=False).deformed_precurve is False

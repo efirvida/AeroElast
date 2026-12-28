@@ -12,6 +12,7 @@ mesh:
       yaml_file: ../reference/upstream/IEA-15-240-RWT.yaml
       skin_reference: mid  # explicit: what the runner resolved for BladeMesh configs
       element_size: 0.25
+      web_min_thickness: null   # explicit: the default changed to 0.001 m on 2026-12-28
     coupling_node_set: allOuterShellNods
   output_file: fluid_mesh.vtu
 bem:
@@ -49,6 +50,7 @@ bem:
   - 1.0
   - 0.0
   twist_estimator: ring   # T136: written before T127 (b1778715), when an absent key read the ring; pinned so that an absent key no longer means flat_cut here (the ring of a case older than 2026-11-29 had other weights: 546acf7a)
+  deformed_precurve: false   # explicit: the default changed to true on 2026-12-28
 output:
   folder: fluid
   log_interval: 1

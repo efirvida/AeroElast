@@ -15,6 +15,7 @@ mesh:
       chord_divisions: 20         # reference mesh: gmsh chord-scaled N20, span AR 1
       span_aspect: 1.0
       h_range: [0.05, 0.25]
+      web_min_thickness: null   # explicit: the default changed to 0.001 m on 2026-12-28
     coupling_node_set: allOuterShellNods
 bem:
   wind_speed: 10.59               # m/s, rated, uniform
@@ -44,6 +45,8 @@ bem:
   deformed_radius: false          # one-way: BEM radii stay the deck radii
   deformed_presweep: false         # one-way: no edge feedback (key defaults true; l5-two-way L147)
   include_pitching_moment: true   # production behaviour (the projector always applies Cm)
+  deformed_precurve: false   # explicit: the default changed to true on 2026-12-28
+  cone_structure: false   # explicit: the default changed to true on 2026-12-28
 output:
   folder: bem_fsi_results_smoke
   log_interval: 1

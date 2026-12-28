@@ -21,9 +21,9 @@ Follows the closure of L5 (`l5-two-way.md` L317, L331, L332). L5 stays closed wh
 | N3 | reads N1 - N5 (box, flat_cut, panel, axis) | waits N2 | |
 | N4 | N30 | waits N2 | |
 | M1 | inventories: options, existing documentation | done | L3 |
-| M2 | defaults in the code = the options with the best validated results; decisions in "M2 decisions" below | running | `src/aeroelast` |
+| M2 | defaults in the code = the options with the best validated results; decisions in "M2 decisions" below | done, reviewed by the parent; long tests on SLURM | `src/aeroelast`, 147 case files pinned |
 | M3 | installation guide and theory chapters | done, reviewed by the parent | `docs/getting-started/`, `docs/theory/` |
-| M7 | defects found while the theory was checked against the code (list in L4) | done, 5d545642; (d) in Rust pending; `n_blades` from YAML pending | `src/aeroelast/solvers/fsi/rotor.py` |
+| M7 | defects found while the theory was checked against the code (list in L4) | done, 5d545642; (d) in Rust pending | `src/aeroelast/solvers/fsi/rotor.py` |
 | M5 | user guide with two examples that run (one without preCICE), configuration and command reference | waits M2 | `docs/user-guide/`, `docs/reference/`, `examples/` |
 | M6 | developer guide, README, documentation index, changelog, citation file; superseded and Spanish records moved out of the reader's path | waits M3 - M5 | |
 | M4 | validation report: elements to rigid aerodynamics and analytic cases written, 21 figures read critically; coupled, dynamic and nonlinear chapters wait D5, N3 | first part done | `docs/validation-report/` |

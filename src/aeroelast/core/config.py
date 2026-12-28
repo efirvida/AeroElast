@@ -22,6 +22,7 @@ Example YAML configuration:
       time_step: 0.001
 """
 
+import logging
 import xml.etree.ElementTree as ET
 from dataclasses import dataclass, field
 from enum import Enum
@@ -29,6 +30,8 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Union
 
 import yaml
+
+logger = logging.getLogger(__name__)
 
 # =============================================================================
 # preCICE Configuration Parser
@@ -268,6 +271,30 @@ REMOVED_SOLVER_KEYS: Dict[str, str] = {
 }
 
 
+# `solver` keys that a case file may carry and that no solver reads (kept loadable: many existing cases set them).
+UNREAD_SOLVER_KEYS: tuple = (
+    "solver_type",
+    "atol",
+    "rtol",
+    "stol",
+    "max_it",
+    "continuation",
+    "diagnostics_every",
+    "debug_interface",
+)
+
+
+def warn_unread_solver_keys(solver_data: Dict[str, Any]) -> None:
+    """Log one warning naming the ``solver`` keys of the case that have no effect; nothing when there is none."""
+    unread = [f"solver.{key}" for key in UNREAD_SOLVER_KEYS if key in solver_data]
+    if solver_data.get("solver_type") in ("direct", "auto"):
+        unread.remove("solver.solver_type")  # what happens anyway: every solver factorises directly
+    if unread:
+        logger.warning(
+            "These keys have no effect, no solver reads them: %s. The case runs as if they were absent.", ", ".join(unread)
+        )
+
+
 def reject_removed_solver_type(solver_type: Any) -> None:
     """Raise ValueError when ``solver_type`` names a solver that no longer exists."""
     if solver_type in REMOVED_SOLVER_TYPES:
@@ -365,7 +392,7 @@ class BladeMeshParams:
     element_size: Optional[float] = None  # None (and no chord_divisions): reference mesh N20 AR 1
     chord_divisions: Optional[int] = None
     span_aspect: Optional[float] = None
-    skin_reference: str = "oml"  # "oml" | "mid"
+    skin_reference: str = "mid"  # "mid" | "oml"; a case file is built on "mid" when the key is absent
     tip_cap: bool = True  # close the open tip ring with shell elements (TipCapEls)
 
 
@@ -380,7 +407,9 @@ class GmshBladeMeshParams:
     chord_divisions: Optional[int] = None
     skin_reference: str = "mid"  # "mid" | "oml"
     tip_cap: bool = True  # close the open tip ring with shell elements (TipCapEls)
-    web_min_thickness: Optional[float] = None  # [m] floor on the web laminate at each web's free end (None = off, the default mesh)
+    # [m] floor on the web laminate at each web's free end; null switches it off.  This is the default of a mesh built from a
+    # case file (``gmsh_blade_from_config`` reads it here); the ``GmshBladeMesh`` class itself applies no floor unless asked.
+    web_min_thickness: Optional[float] = 0.001
 
 
 @dataclass
@@ -404,6 +433,9 @@ class RotorConfig:
     """
 
     omega: float = 0.0
+    # Blades of the rotor that the modelled structure stands for: its rotor-equivalent power and its coefficients are sums over
+    # them.  None = 3 for a single-blade mesh, 1 for a RotorMesh, which holds every blade.
+    n_blades: Optional[int] = None
     omega_ramp_time: float = 0.0
     moment_of_inertia: Optional[Union[float, str]] = None  # float, "auto", or None
     shaft_torque: float = 0.0
@@ -502,7 +534,9 @@ class BEMConfig:
     n_blades: int = 3
     air_density: float = 1.225
     dynamic_viscosity: float = 1.81206e-5
-    wind_speed: float = 45.0
+    # [m/s] Required wherever a BEM is evaluated (``require_wind_speed``).  The structure side of a coupled case carries this block
+    # only for ``precone`` and ``hub_radius`` and leaves it out.
+    wind_speed: Optional[float] = None
     omega: float = 0.0
     pitch: float = 0.0
     hub_radius: float = 0.0
@@ -511,9 +545,10 @@ class BEMConfig:
     # ``precone`` / ``tilt`` [deg] follow the deck convention (OpenFAST PreCone / ShftTilt: negative = upwind); the BEM engine converts
     # them to CCBlade's own frame (x downwind) at its one hand-off (docs/formulations/teoria_formulacion_fsi_rotor.md 2.6).
     precone: float = 0.0
-    # S39: build the structure (and the BEM-FSI coupling mesh) with the blade coned by ``precone`` about the hub;
-    # off by default so a case that states ``precone`` for the aerodynamics only keeps its straight structure.
-    cone_structure: bool = False
+    # Build the structure (and the BEM-FSI coupling mesh) with the blade coned by ``precone`` about the hub.  On by default: a
+    # coned BEM on a straight structure is an inconsistent model.  No effect at precone 0; needs ``hub_radius`` > 0 otherwise.
+    # ``false`` keeps the structure straight and gives ``precone`` to the aerodynamics only.
+    cone_structure: bool = True
     tilt: float = 0.0
     yaw: float = 0.0
     polar_source: str = "yaml"
@@ -531,9 +566,9 @@ class BEMConfig:
     deformed_twist: bool = True
     deformed_radius: bool = True
     # S7 (l5-two-way): feed the BEM the deformed out-of-plane axis, precurve = reference prebend + the strip-mean flap
-    # displacement along the downwind normal (edge/sweep is not fed).  Opt-in: false keeps the reference prebend, so
-    # existing results keep their provenance.
-    deformed_precurve: bool = False
+    # displacement along the downwind normal (edge/sweep is not fed).  On by default (since 2026-12-28); false keeps the
+    # reference prebend.
+    deformed_precurve: bool = True
     # L5 T50 (S7, edge twin of ``deformed_precurve``): feed the BEM the deformed in-plane axis, presweep = reference sweep + the
     # strip-mean displacement toward the trailing edge (flap and axial are not fed here).  On by default (user decision
     # 2026-12-15, l5-two-way S7); independent of ``deformed_precurve`` and of the other feedback keys, so a case that feeds no
@@ -541,7 +576,7 @@ class BEMConfig:
     deformed_presweep: bool = True
     # L5 T58 (S5 S11): the strip load normal follows the DEFORMED flap-plane axis the BEM was given (CCBlade's cone of the deformed
     # path), not the reference blade's; only the direction of ``Np`` changes, the projector is not rebuilt.  Opt-in; needs
-    # ``deformed_precurve: true`` (``ValueError`` otherwise).  False is the reference direction, bit-identical to before the key.
+    # ``deformed_precurve`` on, its default (``ValueError`` otherwise).  False is the reference direction, bit-identical to before the key.
     deformed_load_direction: bool = False
     # L5 T107 (S5 S7 S10): the pitching moment ``Mp`` acts about the tangent of the axis the load normal rides (AeroDyn's rule): the reference axis, or the
     # deformed one together with ``deformed_load_direction``.  Opt-in, no prerequisite; False is the constant coned span axis, bit-identical to before the key.
@@ -553,6 +588,13 @@ class BEMConfig:
     # otherwise); the key absent is legal without it, and on a mesh without skin elements it falls back to the ring by name (fsi_participant.py).
     twist_estimator: str = "flat_cut"
     include_pitching_moment: bool = True
+
+
+def require_wind_speed(value: Optional[float]) -> float:
+    """``bem.wind_speed`` [m/s] of the case; ``ValueError`` when it is absent or null (it is case data, there is no default)."""
+    if value is None:
+        raise ValueError("bem.wind_speed is required: state the free-stream wind speed in m/s in the bem block of the case file")
+    return float(value)
 
 
 @dataclass
@@ -810,24 +852,25 @@ class SolverConfig:
     damping: Optional[DampingConfig] = None
     use_critical_dt: bool = False
     safety_factor: float = 0.8
-    # Linear algebra solver: "auto", "direct", or "iterative"
+    # Accepted and read by nothing (see UNREAD_SOLVER_KEYS)
     solver_type: str = "auto"
     # Rotor-specific configuration (for LinearDynamicFSIRotor)
     rotor: Optional[RotorConfig] = None
     # Modal analysis settings
     num_modes: int = 6
-    # Debug interface mode (verbose preCICE data exchange logging)
+    # Accepted and read by nothing (see UNREAD_SOLVER_KEYS)
     debug_interface: bool = False
-    # Nonlinear static solver (SNES) convergence settings
-    atol: Optional[float] = None  # Absolute residual tolerance  (default: 1e-10)
-    rtol: Optional[float] = None  # Relative residual tolerance  (default: 1e-8)
-    stol: Optional[float] = None  # Step-length tolerance        (default: 1e-8)
-    max_it: Optional[int] = None  # Maximum Newton iterations    (default: 50)
+    # Settings of an earlier nonlinear solver, accepted and read by nothing (see UNREAD_SOLVER_KEYS)
+    atol: Optional[float] = None
+    rtol: Optional[float] = None
+    stol: Optional[float] = None
+    max_it: Optional[int] = None
     continuation: Optional[bool] = None
+    # Nonlinear static load stepping; None = the solver's own default (StaticNonlinearSolver)
     continuation_steps: Optional[int] = None
     continuation_max_steps: Optional[int] = None
     diagnostics: Optional[bool] = None
-    diagnostics_every: Optional[int] = None
+    diagnostics_every: Optional[int] = None  # read by nothing (see UNREAD_SOLVER_KEYS)
     # Rotor FSI: stress recovery every N preCICE windows (None -> solver default 1)
     stress_output_interval: Optional[int] = None
     # CCX nonlinear static step controls (for export parity/stability)
@@ -1191,15 +1234,19 @@ class FSISimulationConfig:
         elem_data = data.get("elements", {})
         span_direction = elem_data.get("span_direction")
         generator_type = mesh_generator.type if mesh_generator is not None else None
-        if span_direction is None and not data.get("material") and generator_type in (
+        is_blade_mesh = generator_type in (
             MeshGeneratorType.BLADE.value,
             MeshGeneratorType.GMSH_BLADE.value,
             MeshGeneratorType.ROTOR.value,
-        ):
+        )
+        if span_direction is None and not data.get("material") and is_blade_mesh:
             # Composite blade: without it the fibre follows edge 0->1, which is chordwise.
             span_direction = [0.0, 0.0, 1.0]
         element_config = ElementConfig(
-            family=elem_data.get("family", "PLANE"),
+            # a blade or a rotor is a shell; every other mesh keeps the plane default
+            family=elem_data.get(
+                "family", ElementFamily.SHELL.value if is_blade_mesh else ElementFamily.PLANE.value
+            ),
             thickness=elem_data.get("thickness"),
             span_direction=span_direction,
             shear_correction=elem_data.get("shear_correction"),
@@ -1210,6 +1257,7 @@ class FSISimulationConfig:
         solver_data = data.get("solver", {})
         reject_removed_solver_type(solver_data.get("type"))
         reject_removed_solver_keys(solver_data)
+        warn_unread_solver_keys(solver_data)
         newmark_data = solver_data.get("newmark", {})
         damping_data = solver_data.get("damping", {})
 
@@ -1390,6 +1438,8 @@ class FSISimulationConfig:
         bem_data = data.get("bem")
         if bem_data:
             bem_config = BEMConfig(**bem_data)
+        if solver_config.type in (SolverType.BEM_STANDALONE.value, SolverType.BEM_FSI.value):
+            require_wind_speed((bem_data or {}).get("wind_speed"))
 
         return cls(
             mesh=mesh_config,

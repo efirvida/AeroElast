@@ -139,7 +139,7 @@ def _recorded_build(monkeypatch, cfg):
 
     monkeypatch.setattr(fp, "load_blade_aero", lambda *a, **k: "blade_aero")
     monkeypatch.setattr(fp, "BEMFSIParticipant", _factory)
-    full = {"blade_file": "blade.yaml", "bem": {}, **cfg}
+    full = {"blade_file": "blade.yaml", "bem": {"wind_speed": 10.0}, **cfg}  # the wind speed is required since 2026-12-28
     assert fp.build_from_config(mesh="mesh", cfg=full) is built
     return seen
 

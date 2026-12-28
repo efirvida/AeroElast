@@ -10,6 +10,7 @@ mesh:
       chord_divisions: 20
       span_aspect: 1.0
       h_range: [0.05, 0.25]
+      web_min_thickness: null   # explicit: the default changed to 0.001 m on 2026-12-28
     coupling_node_set: allOuterShellNods
   renumber: rcm
 elements:

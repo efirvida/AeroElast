@@ -155,7 +155,7 @@ class _Recorder:
 
 def _stub(cfg):
     p = object.__new__(fp.BEMFSIParticipant)
-    p._bem_cfg = dict(cfg)
+    p._bem_cfg = {"wind_speed": 10.59, **cfg}  # the wind speed has no default
     p._strip_node_indices = [np.array([0, 1, 2, 3]), np.array([4, 5, 6, 7]), np.array([], dtype=int)]
     p._projector = _Projector()
     p._bem_solver = _Recorder()

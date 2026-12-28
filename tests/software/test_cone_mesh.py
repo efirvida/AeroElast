@@ -4,7 +4,8 @@ Three groups, each with the reference it is checked against:
 
 1. **precone 0 is the identity, bit for bit** (the contract that S-4, the v2 L3 tests and Zhou-secondary stay unchanged):
    coordinates ``np.array_equal`` before and after, span exactly ``[0, 0, 1]``, normal exactly ``[0, 1, 0]``; also
-   ``bem.cone_structure`` off with ``bem.precone = -4`` (every legacy case: precone for the aerodynamics only).
+   ``bem.cone_structure: false`` with ``bem.precone = -4`` (precone for the aerodynamics only; the key defaults to true
+   since 2026-12-28, before that an absent key meant false).
 2. **geometry**: the cone is a rigid rotation about the hub (hub point fixed, lengths kept) that takes the blade tip to
    **-y** (upwind, the side the windIO prebend lies on: tip y = -3.98 m on the official yaml, so +y is downwind and the
    rotor axis) for ``precone = -4`` (ElastoDyn sign), with ``R z = (0, sin c, cos c)``.
@@ -87,16 +88,16 @@ def test_precone_zero_leaves_coords_and_span_bit_identical():
     span, normal = cone_directions(0.0)
     assert np.array_equal(span, [0.0, 0.0, 1.0]) and np.array_equal(normal, [0.0, 1.0, 0.0])
     assert np.array_equal(cone_rotation(0.0), np.eye(3))
-    # the structure side asks for 0 whenever the cone is not opted into, whatever precone says
-    for bem in ({}, {"precone": -4.0}, {"precone": -4.0, "cone_structure": False}, {"precone": 0.0, "cone_structure": True}):
+    # the structure side asks for 0 whenever the cone is switched off, whatever precone says
+    for bem in ({}, {"precone": -4.0, "cone_structure": False}, {"precone": 0.0, "cone_structure": True}):
         assert structure_precone(bem) == 0.0, bem
 
 
-def test_precone_nonzero_without_opt_in_is_not_applied():
-    """Legacy cases state ``bem.precone`` for the aerodynamics only: the structure stays straight."""
+def test_precone_nonzero_with_the_cone_off_is_not_applied():
+    """A case that states ``bem.precone`` for the aerodynamics only says ``cone_structure: false``: the structure stays straight."""
     mesh = _Mesh(_points())
     before = mesh.coords_array.copy()
-    cone_mesh(mesh, structure_precone({"precone": -4.0}), HUB)
+    cone_mesh(mesh, structure_precone({"precone": -4.0, "cone_structure": False}), HUB)
     assert np.array_equal(mesh.coords_array, before)
 
 
