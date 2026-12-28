@@ -1,0 +1,34 @@
+.                                                                        [100%]
+==================================== PASSES ====================================
+___________________ test_blade_modal_gap_converges_with_mesh ___________________
+---------------------------- Captured stdout setup -----------------------------
+  Converted to quadratic: 76014 nodes (51018 midside nodes added)
+CalculiX mesh files written:
+  - Mesh file: /scratch/leahk/eduardo.donestevez/tmp/check-full-11802188/pytest/blade_mesh_convergence0/blade_es0.25.msh
+  - Names file: /scratch/leahk/eduardo.donestevez/tmp/check-full-11802188/pytest/blade_mesh_convergence0/blade_es0.25.nam
+  - Main input file: /scratch/leahk/eduardo.donestevez/tmp/check-full-11802188/pytest/blade_mesh_convergence0/blade_es0.25.inp
+  es=0.25 m: 24996 nodes, 149976 dofs  ae=[0.5184 0.6846 1.4815 2.07   2.8642 3.8687 4.1366 4.4974]
+  Converted to quadratic: 148065 nodes (99182 midside nodes added)
+CalculiX mesh files written:
+  - Mesh file: /scratch/leahk/eduardo.donestevez/tmp/check-full-11802188/pytest/blade_mesh_convergence0/blade_es0.18.msh
+  - Names file: /scratch/leahk/eduardo.donestevez/tmp/check-full-11802188/pytest/blade_mesh_convergence0/blade_es0.18.nam
+  - Main input file: /scratch/leahk/eduardo.donestevez/tmp/check-full-11802188/pytest/blade_mesh_convergence0/blade_es0.18.inp
+  es=0.18 m: 48883 nodes, 293298 dofs  ae=[0.5184 0.6844 1.4816 2.0673 2.8627 3.8608 4.1257 4.4408]
+  Converted to quadratic: 303717 nodes (203131 midside nodes added)
+CalculiX mesh files written:
+  - Mesh file: /scratch/leahk/eduardo.donestevez/tmp/check-full-11802188/pytest/blade_mesh_convergence0/blade_es0.12.msh
+  - Names file: /scratch/leahk/eduardo.donestevez/tmp/check-full-11802188/pytest/blade_mesh_convergence0/blade_es0.12.nam
+  - Main input file: /scratch/leahk/eduardo.donestevez/tmp/check-full-11802188/pytest/blade_mesh_convergence0/blade_es0.12.inp
+  es=0.12 m: 100586 nodes, 603516 dofs  ae=[0.5182 0.6846 1.4811 2.066  2.8607 3.8511 4.1206 4.3579]
+----------------------------- Captured stdout call -----------------------------
+  es=0.25 m gaps by finest CCX mode: ['0.02%', '0.04%', '0.12%', '0.25%', '0.39%', '0.33%', '0.45%', '2.44%']
+  es=0.25 m pairing MAC by finest CCX mode: ['1.000', '1.000', '1.000', '1.000', '0.999', '0.993', '0.994', '0.926']
+  es=0.18 m gaps by finest CCX mode: ['0.04%', '0.01%', '0.04%', '0.10%', '0.12%', '0.17%', '0.13%', '0.94%']
+  es=0.18 m pairing MAC by finest CCX mode: ['1.000', '1.000', '1.000', '1.000', '1.000', '0.999', '0.999', '0.980']
+  es=0.12 m gaps by finest CCX mode: ['0.05%', '0.03%', '0.02%', '0.05%', '0.04%', '0.01%', '0.01%', '0.98%']
+  es=0.12 m pairing MAC by finest CCX mode: ['1.000', '1.000', '1.000', '1.000', '1.000', '0.998', '0.999', '0.987']
+worst low-mode gap on the finest mesh vs the CalculiX frequencies for the same blade and mesh: 0.0507% (bound: 1.0000%)
+worst high-mode gap on the finest mesh (linear MITC4 vs quadratic S8R discretisation) vs the CalculiX frequencies for the same blade and mesh: 0.9843% (bound: 5.0000%)
+=========================== short test summary info ============================
+PASSED tests/validation/parity/test_blade_iea15mw_mesh_convergence.py::test_blade_modal_gap_converges_with_mesh
+1 passed in 3492.43s (0:58:12)
