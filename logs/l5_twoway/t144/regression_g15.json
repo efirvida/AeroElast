@@ -1,0 +1,129 @@
+[
+  {
+    "row": "mitc3_benchmarks.test_linear_tip_deflection_euler_bernoul.single",
+    "comparison": 0,
+    "label": "rtol at line 252",
+    "verdict": "same",
+    "baseline": 0.0824,
+    "current": 0.0824,
+    "delta": 0.0,
+    "digest": "26f83f0d3fd0e983",
+    "stored_digest": "26f83f0d3fd0e983",
+    "value": null,
+    "expected": null,
+    "text": "EB tip deflection vs the Euler-Bernoulli closed form P L^3 / (3 E I): 0.0824% (bound: 2.0000%)"
+  },
+  {
+    "row": "mitc3_benchmarks.test_linear_tip_moment_sign.single",
+    "comparison": 0,
+    "label": "rtol at line 303",
+    "verdict": "same",
+    "baseline": 0.0,
+    "current": 0.0,
+    "delta": 0.0,
+    "digest": "8911219cf0551533",
+    "stored_digest": "8911219cf0551533",
+    "value": null,
+    "expected": null,
+    "text": "moment tip deflection vs the linear-theory tip deflection lambda L / 2: 0.0000% (bound: 2.0000%)"
+  },
+  {
+    "row": "mitc3_benchmarks.test_equilibrium_path.1_5707963267948966_3_6338_6_3662",
+    "comparison": 0,
+    "label": "rtol at line 377 (label=u_tip)",
+    "verdict": "same",
+    "baseline": 0.0782,
+    "current": 0.0782,
+    "delta": 0.0,
+    "digest": "9cf5fb96dcb8299f",
+    "stored_digest": "9cf5fb96dcb8299f",
+    "value": null,
+    "expected": null,
+    "text": "\u03bb=0.50\u03c0 u_tip vs the elastica reference table of Simo & Vu-Quoc (1986) and Bathe & Bolourchi (1979): 0.0782% (bound: 5.0000%)"
+  },
+  {
+    "row": "mitc3_benchmarks.test_equilibrium_path.1_5707963267948966_3_6338_6_3662",
+    "comparison": 1,
+    "label": "rtol at line 377 (label=w_tip)",
+    "verdict": "same",
+    "baseline": 0.1218,
+    "current": 0.1218,
+    "delta": 0.0,
+    "digest": "7e09f7255db602f2",
+    "stored_digest": "7e09f7255db602f2",
+    "value": null,
+    "expected": null,
+    "text": "\u03bb=0.50\u03c0 w_tip vs the elastica reference table of Simo & Vu-Quoc (1986) and Bathe & Bolourchi (1979): 0.1218% (bound: 5.0000%)"
+  },
+  {
+    "row": "mitc3_benchmarks.test_equilibrium_path.3_141592653589793_10_0_6_3662",
+    "comparison": 0,
+    "label": "rtol at line 377 (label=u_tip)",
+    "verdict": "same",
+    "baseline": 0.1628,
+    "current": 0.1628,
+    "delta": 0.0,
+    "digest": "89414de93caf5780",
+    "stored_digest": "89414de93caf5780",
+    "value": null,
+    "expected": null,
+    "text": "\u03bb=1.00\u03c0 u_tip vs the elastica reference table of Simo & Vu-Quoc (1986) and Bathe & Bolourchi (1979): 0.1628% (bound: 5.0000%)"
+  },
+  {
+    "row": "mitc3_benchmarks.test_equilibrium_path.3_141592653589793_10_0_6_3662",
+    "comparison": 1,
+    "label": "rtol at line 377 (label=w_tip)",
+    "verdict": "same",
+    "baseline": 0.0443,
+    "current": 0.0443,
+    "delta": 0.0,
+    "digest": "8979d39c4ec65966",
+    "stored_digest": "8979d39c4ec65966",
+    "value": null,
+    "expected": null,
+    "text": "\u03bb=1.00\u03c0 w_tip vs the elastica reference table of Simo & Vu-Quoc (1986) and Bathe & Bolourchi (1979): 0.0443% (bound: 5.0000%)"
+  },
+  {
+    "row": "mitc3_benchmarks.test_equilibrium_path.4_71238898038469_12_122_2_1221",
+    "comparison": 0,
+    "label": "rtol at line 377 (label=u_tip)",
+    "verdict": "same",
+    "baseline": 0.034,
+    "current": 0.034,
+    "delta": 0.0,
+    "digest": "3220c5f9ba429cf8",
+    "stored_digest": "3220c5f9ba429cf8",
+    "value": null,
+    "expected": null,
+    "text": "\u03bb=1.50\u03c0 u_tip vs the elastica reference table of Simo & Vu-Quoc (1986) and Bathe & Bolourchi (1979): 0.0340% (bound: 5.0000%)"
+  },
+  {
+    "row": "mitc3_benchmarks.test_equilibrium_path.4_71238898038469_12_122_2_1221",
+    "comparison": 1,
+    "label": "rtol at line 377 (label=w_tip)",
+    "verdict": "same",
+    "baseline": 0.3908,
+    "current": 0.3908,
+    "delta": 0.0,
+    "digest": "29ed7f5a4dfe39ba",
+    "stored_digest": "29ed7f5a4dfe39ba",
+    "value": null,
+    "expected": null,
+    "text": "\u03bb=1.50\u03c0 w_tip vs the elastica reference table of Simo & Vu-Quoc (1986) and Bathe & Bolourchi (1979): 0.3908% (bound: 5.0000%)"
+  },
+  {
+    "row": "mitc3_benchmarks.test_equilibrium_path.6_283185307179586_10_0_0_0",
+    "verdict": "unmapped",
+    "detail": "1 printed residual(s) for 2 asserted comparison(s)"
+  },
+  {
+    "row": "mitc3_benchmarks.test_simo_vu_quoc_rollup_360.10",
+    "verdict": "unmapped",
+    "detail": "1 printed residual(s) for 2 asserted comparison(s)"
+  },
+  {
+    "row": null,
+    "verdict": "unclaimed",
+    "detail": "tests/validation/benchmarks/test_mitc3_benchmarks.py::test_cantilever_large_rotation_half_circle[10]"
+  }
+]

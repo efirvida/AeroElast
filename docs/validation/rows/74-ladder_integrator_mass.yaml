@@ -19,8 +19,13 @@ rows:
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
-      status: not_measured
-      margin_pct: null
+      status: measured
+      run: 1a7da051
+      date: '2026-12-27'
+      raw: null
+      margin_pct: 0.0
+      text: 'stepper lumped mass, per-direction total vs exact thin-wall mass rho * perimeter * t * L: 0.0000% (bound: 0.0000%)'
+      digest: 8911219cf0551533
   flags: []
   notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
 - id: ladder_integrator_mass.test_stepper_lumped_mass_is_row_sum_by_r.single
@@ -42,8 +47,13 @@ rows:
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
-      status: not_measured
-      margin_pct: null
+      status: measured
+      run: 1a7da051
+      date: '2026-12-27'
+      raw: null
+      margin_pct: 0.0
+      text: 'stepper m_diag per reduced DOF vs scipy row sum of |M| by reduced row: 0.0000% (bound: 0.0000%)'
+      digest: 8911219cf0551533
   flags: []
   notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
 - id: ladder_integrator_mass.test_free_vibration_period_elongation.32
@@ -65,8 +75,13 @@ rows:
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
-      status: not_measured
-      margin_pct: null
+      status: measured
+      run: 1a7da051
+      date: '2026-12-27'
+      raw: null
+      margin_pct: 0.0
+      text: 'stepper tip history, N=32 vs exact Newmark recursion of the discrete first mode: 0.0000% (bound: 0.0001%)'
+      digest: 8911219cf0551533
   - label: rtol at line 146
     asserted: true
     reference:
@@ -79,8 +94,13 @@ rows:
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
-      status: not_measured
-      margin_pct: null
+      status: measured
+      run: 1a7da051
+      date: '2026-12-27'
+      raw: null
+      margin_pct: 0.2574
+      text: 'stepper period elongation, N=32 vs average-acceleration Newmark elongation (omega dt)^2/12: 0.2574% (bound: 1.0000%)'
+      digest: a0c9982106b2cd7d
   flags: []
   notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
 - id: ladder_integrator_mass.test_free_vibration_period_elongation.64
@@ -102,8 +122,13 @@ rows:
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
-      status: not_measured
-      margin_pct: null
+      status: measured
+      run: 1a7da051
+      date: '2026-12-27'
+      raw: null
+      margin_pct: 0.0
+      text: 'stepper tip history, N=64 vs exact Newmark recursion of the discrete first mode: 0.0000% (bound: 0.0001%)'
+      digest: 8911219cf0551533
   - label: rtol at line 146
     asserted: true
     reference:
@@ -116,8 +141,13 @@ rows:
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
-      status: not_measured
-      margin_pct: null
+      status: measured
+      run: 1a7da051
+      date: '2026-12-27'
+      raw: null
+      margin_pct: 0.0643
+      text: 'stepper period elongation, N=64 vs average-acceleration Newmark elongation (omega dt)^2/12: 0.0643% (bound: 1.0000%)'
+      digest: 389ab385bf53ce52
   flags: []
   notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
 - id: ladder_integrator_mass.test_free_vibration_elongation_trend.single
@@ -139,8 +169,13 @@ rows:
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
-      status: not_measured
-      margin_pct: null
+      status: measured
+      run: 1a7da051
+      date: '2026-12-27'
+      raw: null
+      margin_pct: 0.1932
+      text: 'elongation trend between the two dt vs (dt_32/dt_64)^2 from the O(dt^2) elongation: 0.1932% (bound: 3.0000%)'
+      digest: a731057b91b83349
   flags: []
   notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
 - id: ladder_integrator_mass.test_discrete_flap_frequency_vs_beam_ref.single
@@ -162,7 +197,12 @@ rows:
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
-      status: not_measured
-      margin_pct: null
+      status: measured
+      run: 1a7da051
+      date: '2026-12-27'
+      raw: null
+      margin_pct: 1.4363
+      text: 'discrete lumped first flap frequency, finest mesh vs cantilever Timoshenko shear/rotary bending (bound of the parked closed-section benchmark): 1.4363% (bound: 2.0000%)'
+      digest: 52758878c4951689
   flags: []
   notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'

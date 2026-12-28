@@ -1,0 +1,7 @@
+check[full]: recorded 0 known-red entry(ies) in scope (194 test(s)), kept 24 outside in scripts/known-red-full.txt
+check[full]: recorded 0 known-skip entry(ies) in scope (194 test(s)), kept 24 outside in scripts/known-skip-full.txt
+check[full]: ruff: issues in 2 changed file(s)
+check[full]: mesh-size: OK (9 registered file(s) with element_size >= 0.3, no new)
+check[full]: pytest: 194 passed in 616.72s (0:10:16)
+check[full]: log: logs/check/full-only-20261227T204034.log
+check[full]: OK

@@ -1,0 +1,238 @@
+[
+  {
+    "row": "ladder_torsional_divergence.test_code_matches_the_symbolic_solution.single",
+    "comparison": 0,
+    "label": "rtol at line 62",
+    "verdict": "new_baseline",
+    "baseline": null,
+    "current": 0.0,
+    "delta": null,
+    "digest": "8911219cf0551533",
+    "stored_digest": null,
+    "value": null,
+    "expected": null,
+    "text": "theta(z) implementation vs the symbolic expression, evaluated in float64: 0.0000% (bound: 0.0000%)"
+  },
+  {
+    "row": "ladder_torsional_divergence.test_code_matches_the_symbolic_solution.single",
+    "comparison": 1,
+    "label": "rtol at line 72",
+    "verdict": "new_baseline",
+    "baseline": null,
+    "current": 0.0,
+    "delta": null,
+    "digest": "8911219cf0551533",
+    "stored_digest": null,
+    "value": null,
+    "expected": null,
+    "text": "ODE residual of the implementation vs theta'' + lam2 (theta + alpha0) = 0, central differences h = l/4000: 0.0000% (bound: 0.0010%)"
+  },
+  {
+    "row": "ladder_torsional_divergence.test_strip_and_total_force_and_moment_eq.no_twist_ac_ahead_min_norm",
+    "verdict": "unmapped",
+    "detail": "5 printed residual(s) for 1 asserted comparison(s)"
+  },
+  {
+    "row": "ladder_torsional_divergence.test_strip_and_total_force_and_moment_eq.no_twist_ac_ahead_wall_flow",
+    "verdict": "unmapped",
+    "detail": "5 printed residual(s) for 1 asserted comparison(s)"
+  },
+  {
+    "row": "ladder_torsional_divergence.test_strip_and_total_force_and_moment_eq.no_twist_ac_behind_min_norm",
+    "verdict": "unmapped",
+    "detail": "5 printed residual(s) for 1 asserted comparison(s)"
+  },
+  {
+    "row": "ladder_torsional_divergence.test_strip_and_total_force_and_moment_eq.no_twist_ac_behind_wall_flow",
+    "verdict": "unmapped",
+    "detail": "5 printed residual(s) for 1 asserted comparison(s)"
+  },
+  {
+    "row": "ladder_torsional_divergence.test_strip_and_total_force_and_moment_eq.twisted_ac_ahead_min_norm",
+    "verdict": "unmapped",
+    "detail": "5 printed residual(s) for 1 asserted comparison(s)"
+  },
+  {
+    "row": "ladder_torsional_divergence.test_strip_and_total_force_and_moment_eq.twisted_ac_ahead_wall_flow",
+    "verdict": "unmapped",
+    "detail": "5 printed residual(s) for 1 asserted comparison(s)"
+  },
+  {
+    "row": "ladder_torsional_divergence.test_strip_and_total_force_and_moment_eq.twisted_ac_behind_min_norm",
+    "verdict": "unmapped",
+    "detail": "5 printed residual(s) for 1 asserted comparison(s)"
+  },
+  {
+    "row": "ladder_torsional_divergence.test_strip_and_total_force_and_moment_eq.twisted_ac_behind_wall_flow",
+    "verdict": "unmapped",
+    "detail": "5 printed residual(s) for 1 asserted comparison(s)"
+  },
+  {
+    "row": "ladder_torsional_divergence.test_gj_is_bredt_and_converged_and_the_e.single",
+    "comparison": 0,
+    "label": "rtol at line 90",
+    "verdict": "new_baseline",
+    "baseline": null,
+    "current": 0.0196,
+    "delta": null,
+    "digest": "4b632d2ae4be6372",
+    "stored_digest": null,
+    "value": null,
+    "expected": null,
+    "text": "GJ (160,8) vs (240,16) vs GJ on (240,16), the finest mesh (self-convergence of the torsion rigidity): 0.0196% (bound: 0.0500%)"
+  },
+  {
+    "row": "ladder_torsional_divergence.test_gj_is_bredt_and_converged_and_the_e.single",
+    "comparison": 1,
+    "label": "rtol at line 97",
+    "verdict": "new_baseline",
+    "baseline": null,
+    "current": 0.2641,
+    "delta": null,
+    "digest": "41095af6b43a6e71",
+    "stored_digest": null,
+    "value": null,
+    "expected": null,
+    "text": "GJ of the (160,8) box vs Bredt-Batho G 4 A^2 t / p: 0.2641% (bound: 1.0000%)"
+  },
+  {
+    "row": "ladder_torsional_divergence.test_law_values_by_hand_including_the_en.single",
+    "verdict": "unmapped",
+    "detail": "0 printed residual(s) for 2 asserted comparison(s)"
+  },
+  {
+    "row": "ladder_torsional_divergence.test_production_read_and_law_have_the_si.single",
+    "verdict": "unmapped",
+    "detail": "1 printed residual(s) for 2 asserted comparison(s)"
+  },
+  {
+    "row": null,
+    "verdict": "unclaimed",
+    "detail": "tests/validation/fsi_analytic/test_case3_closed_form.py::test_aerodynamic_centre_behind_the_axis_reduces_the_load"
+  },
+  {
+    "row": null,
+    "verdict": "unclaimed",
+    "detail": "tests/validation/fsi_analytic/test_case3_closed_form.py::test_divergence_pressure_formula_and_blow_up"
+  },
+  {
+    "row": null,
+    "verdict": "unclaimed",
+    "detail": "tests/validation/fsi_analytic/test_case3_closed_form.py::test_hyperbolic_form_for_the_aerodynamic_centre_behind_the_axis"
+  },
+  {
+    "row": null,
+    "verdict": "unclaimed",
+    "detail": "tests/validation/fsi_analytic/test_case3_closed_form.py::test_min_integral_is_the_exact_green_function_integral"
+  },
+  {
+    "row": null,
+    "verdict": "unclaimed",
+    "detail": "tests/validation/fsi_analytic/test_case3_closed_form.py::test_ode_boundary_conditions_and_tip_by_substitution"
+  },
+  {
+    "row": null,
+    "verdict": "unclaimed",
+    "detail": "tests/validation/fsi_analytic/test_case3_closed_form.py::test_one_way_limit_is_the_small_q_limit_of_the_two_way_solution"
+  },
+  {
+    "row": null,
+    "verdict": "unclaimed",
+    "detail": "tests/validation/fsi_analytic/test_case3_closed_form.py::test_strip_discretisation_of_the_law_is_second_order_and_small_at_twenty_strips[0.2]"
+  },
+  {
+    "row": null,
+    "verdict": "unclaimed",
+    "detail": "tests/validation/fsi_analytic/test_case3_closed_form.py::test_strip_discretisation_of_the_law_is_second_order_and_small_at_twenty_strips[0.4]"
+  },
+  {
+    "row": null,
+    "verdict": "unclaimed",
+    "detail": "tests/validation/fsi_analytic/test_case3_closed_form.py::test_strip_discretisation_of_the_law_is_second_order_and_small_at_twenty_strips[0.6]"
+  },
+  {
+    "row": null,
+    "verdict": "unclaimed",
+    "detail": "tests/validation/fsi_analytic/test_case3_closed_form.py::test_strip_discretisation_of_the_law_is_second_order_and_small_at_twenty_strips[0.8]"
+  },
+  {
+    "row": null,
+    "verdict": "unclaimed",
+    "detail": "tests/validation/fsi_analytic/test_case3_closed_form.py::test_tip_amplification_and_divergence_pressure[0.2]"
+  },
+  {
+    "row": null,
+    "verdict": "unclaimed",
+    "detail": "tests/validation/fsi_analytic/test_case3_closed_form.py::test_tip_amplification_and_divergence_pressure[0.4]"
+  },
+  {
+    "row": null,
+    "verdict": "unclaimed",
+    "detail": "tests/validation/fsi_analytic/test_case3_closed_form.py::test_tip_amplification_and_divergence_pressure[0.6]"
+  },
+  {
+    "row": null,
+    "verdict": "unclaimed",
+    "detail": "tests/validation/fsi_analytic/test_case3_closed_form.py::test_tip_amplification_and_divergence_pressure[0.8]"
+  },
+  {
+    "row": null,
+    "verdict": "unclaimed",
+    "detail": "tests/validation/fsi_analytic/test_case3_closed_form.py::test_two_way_sensitivity_matches_numerical_derivative"
+  },
+  {
+    "row": null,
+    "verdict": "unclaimed",
+    "detail": "tests/validation/fsi_analytic/test_case3_load_conservation.py::test_uniform_untwisted_lift_integrates_to_the_closed_integrals"
+  },
+  {
+    "row": null,
+    "verdict": "unclaimed",
+    "detail": "tests/validation/fsi_analytic/test_case3_static_flow.py::test_estimator_and_load_realisation_sensitivities"
+  },
+  {
+    "row": null,
+    "verdict": "unclaimed",
+    "detail": "tests/validation/fsi_analytic/test_case3_static_flow.py::test_one_way_twist_is_converged_in_the_mesh_for_the_quantity_reported[min_norm]"
+  },
+  {
+    "row": null,
+    "verdict": "unclaimed",
+    "detail": "tests/validation/fsi_analytic/test_case3_static_flow.py::test_one_way_twist_is_converged_in_the_mesh_for_the_quantity_reported[wall_flow]"
+  },
+  {
+    "row": null,
+    "verdict": "unclaimed",
+    "detail": "tests/validation/fsi_analytic/test_case3_static_flow.py::test_one_way_twist_vs_the_closed_form_and_its_stage_decomposition"
+  },
+  {
+    "row": null,
+    "verdict": "unclaimed",
+    "detail": "tests/validation/fsi_analytic/test_case3_static_flow.py::test_sign_check_aerodynamic_centre_behind_the_axis_reduces_the_load"
+  },
+  {
+    "row": null,
+    "verdict": "unclaimed",
+    "detail": "tests/validation/fsi_analytic/test_case3_static_flow.py::test_two_way_twist_profile_and_amplification_vs_the_closed_form[0.2]"
+  },
+  {
+    "row": null,
+    "verdict": "unclaimed",
+    "detail": "tests/validation/fsi_analytic/test_case3_static_flow.py::test_two_way_twist_profile_and_amplification_vs_the_closed_form[0.4]"
+  },
+  {
+    "row": null,
+    "verdict": "unclaimed",
+    "detail": "tests/validation/fsi_analytic/test_case3_static_flow.py::test_two_way_twist_profile_and_amplification_vs_the_closed_form[0.6]"
+  },
+  {
+    "row": null,
+    "verdict": "unclaimed",
+    "detail": "tests/validation/fsi_analytic/test_case3_static_flow.py::test_two_way_twist_profile_and_amplification_vs_the_closed_form[0.8]"
+  },
+  {
+    "row": null,
+    "verdict": "unclaimed",
+    "detail": "tests/validation/fsi_analytic/test_case3_synthetic_law.py::test_participant_overrides_only_the_law_entry_points_and_restores_the_seam"
+  }
+]

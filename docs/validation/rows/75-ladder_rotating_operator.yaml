@@ -19,8 +19,13 @@ rows:
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
-      status: not_measured
-      margin_pct: null
+      status: measured
+      run: 1a7da051
+      date: '2026-12-27'
+      raw: null
+      margin_pct: 0.2574
+      text: 'stepper period elongation, k=0.0 y, N=32 vs average-acceleration Newmark elongation (omega dt)^2/12 on the scipy eigenpair of K + K_G + K_SP: 0.2574% (bound: 1.0000%)'
+      digest: a0c9982106b2cd7d
   - label: rtol at line 162 (n_per=32)
     asserted: true
     reference:
@@ -33,8 +38,13 @@ rows:
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
-      status: not_measured
-      margin_pct: null
+      status: measured
+      run: 1a7da051
+      date: '2026-12-27'
+      raw: null
+      margin_pct: 0.0
+      text: 'stepper tip history, k=0.0 y, N=32 vs exact Newmark recursion u_0 cos(2 pi n / N) of the discrete mode: 0.0000% (bound: 0.0001%)'
+      digest: 8911219cf0551533
   - label: rtol at line 158 (n_per=64)
     asserted: true
     reference:
@@ -47,8 +57,13 @@ rows:
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
-      status: not_measured
-      margin_pct: null
+      status: measured
+      run: 1a7da051
+      date: '2026-12-27'
+      raw: null
+      margin_pct: 0.0643
+      text: 'stepper period elongation, k=0.0 y, N=64 vs average-acceleration Newmark elongation (omega dt)^2/12 on the scipy eigenpair of K + K_G + K_SP: 0.0643% (bound: 1.0000%)'
+      digest: 389ab385bf53ce52
   - label: rtol at line 162 (n_per=64)
     asserted: true
     reference:
@@ -61,8 +76,13 @@ rows:
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
-      status: not_measured
-      margin_pct: null
+      status: measured
+      run: 1a7da051
+      date: '2026-12-27'
+      raw: null
+      margin_pct: 0.0
+      text: 'stepper tip history, k=0.0 y, N=64 vs exact Newmark recursion u_0 cos(2 pi n / N) of the discrete mode: 0.0000% (bound: 0.0001%)'
+      digest: 8911219cf0551533
   - label: rtol at line 166
     asserted: true
     reference:
@@ -75,8 +95,13 @@ rows:
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
-      status: not_measured
-      margin_pct: null
+      status: measured
+      run: 1a7da051
+      date: '2026-12-27'
+      raw: null
+      margin_pct: 0.1932
+      text: 'period elongation trend, k=0.0 y vs elongation ratio (dt_32 / dt_64)^2: 0.1932% (bound: 3.0000%)'
+      digest: a731057b91b83349
   flags: []
   notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
 - id: ladder_rotating_operator.test_a_stepper_period_elongation_is_newm.0_0_x
@@ -98,8 +123,13 @@ rows:
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
-      status: not_measured
-      margin_pct: null
+      status: measured
+      run: 1a7da051
+      date: '2026-12-27'
+      raw: null
+      margin_pct: 0.2574
+      text: 'stepper period elongation, k=0.0 x, N=32 vs average-acceleration Newmark elongation (omega dt)^2/12 on the scipy eigenpair of K + K_G + K_SP: 0.2574% (bound: 1.0000%)'
+      digest: a0c9982106b2cd7d
   - label: rtol at line 162 (n_per=32)
     asserted: true
     reference:
@@ -112,8 +142,13 @@ rows:
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
-      status: not_measured
-      margin_pct: null
+      status: measured
+      run: 1a7da051
+      date: '2026-12-27'
+      raw: null
+      margin_pct: 0.0
+      text: 'stepper tip history, k=0.0 x, N=32 vs exact Newmark recursion u_0 cos(2 pi n / N) of the discrete mode: 0.0000% (bound: 0.0001%)'
+      digest: 8911219cf0551533
   - label: rtol at line 158 (n_per=64)
     asserted: true
     reference:
@@ -126,8 +161,13 @@ rows:
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
-      status: not_measured
-      margin_pct: null
+      status: measured
+      run: 1a7da051
+      date: '2026-12-27'
+      raw: null
+      margin_pct: 0.0643
+      text: 'stepper period elongation, k=0.0 x, N=64 vs average-acceleration Newmark elongation (omega dt)^2/12 on the scipy eigenpair of K + K_G + K_SP: 0.0643% (bound: 1.0000%)'
+      digest: 389ab385bf53ce52
   - label: rtol at line 162 (n_per=64)
     asserted: true
     reference:
@@ -140,8 +180,13 @@ rows:
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
-      status: not_measured
-      margin_pct: null
+      status: measured
+      run: 1a7da051
+      date: '2026-12-27'
+      raw: null
+      margin_pct: 0.0
+      text: 'stepper tip history, k=0.0 x, N=64 vs exact Newmark recursion u_0 cos(2 pi n / N) of the discrete mode: 0.0000% (bound: 0.0001%)'
+      digest: 8911219cf0551533
   - label: rtol at line 166
     asserted: true
     reference:
@@ -154,8 +199,13 @@ rows:
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
-      status: not_measured
-      margin_pct: null
+      status: measured
+      run: 1a7da051
+      date: '2026-12-27'
+      raw: null
+      margin_pct: 0.1932
+      text: 'period elongation trend, k=0.0 x vs elongation ratio (dt_32 / dt_64)^2: 0.1932% (bound: 3.0000%)'
+      digest: a731057b91b83349
   flags: []
   notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
 - id: ladder_rotating_operator.test_a_stepper_period_elongation_is_newm.0_4_y
@@ -177,8 +227,13 @@ rows:
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
-      status: not_measured
-      margin_pct: null
+      status: measured
+      run: 1a7da051
+      date: '2026-12-27'
+      raw: null
+      margin_pct: 0.2574
+      text: 'stepper period elongation, k=0.4 y, N=32 vs average-acceleration Newmark elongation (omega dt)^2/12 on the scipy eigenpair of K + K_G + K_SP: 0.2574% (bound: 1.0000%)'
+      digest: a0c9982106b2cd7d
   - label: rtol at line 162 (n_per=32)
     asserted: true
     reference:
@@ -191,8 +246,13 @@ rows:
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
-      status: not_measured
-      margin_pct: null
+      status: measured
+      run: 1a7da051
+      date: '2026-12-27'
+      raw: null
+      margin_pct: 0.0
+      text: 'stepper tip history, k=0.4 y, N=32 vs exact Newmark recursion u_0 cos(2 pi n / N) of the discrete mode: 0.0000% (bound: 0.0001%)'
+      digest: 8911219cf0551533
   - label: rtol at line 158 (n_per=64)
     asserted: true
     reference:
@@ -205,8 +265,13 @@ rows:
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
-      status: not_measured
-      margin_pct: null
+      status: measured
+      run: 1a7da051
+      date: '2026-12-27'
+      raw: null
+      margin_pct: 0.0643
+      text: 'stepper period elongation, k=0.4 y, N=64 vs average-acceleration Newmark elongation (omega dt)^2/12 on the scipy eigenpair of K + K_G + K_SP: 0.0643% (bound: 1.0000%)'
+      digest: 389ab385bf53ce52
   - label: rtol at line 162 (n_per=64)
     asserted: true
     reference:
@@ -219,8 +284,13 @@ rows:
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
-      status: not_measured
-      margin_pct: null
+      status: measured
+      run: 1a7da051
+      date: '2026-12-27'
+      raw: null
+      margin_pct: 0.0
+      text: 'stepper tip history, k=0.4 y, N=64 vs exact Newmark recursion u_0 cos(2 pi n / N) of the discrete mode: 0.0000% (bound: 0.0001%)'
+      digest: 8911219cf0551533
   - label: rtol at line 166
     asserted: true
     reference:
@@ -233,8 +303,13 @@ rows:
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
-      status: not_measured
-      margin_pct: null
+      status: measured
+      run: 1a7da051
+      date: '2026-12-27'
+      raw: null
+      margin_pct: 0.1932
+      text: 'period elongation trend, k=0.4 y vs elongation ratio (dt_32 / dt_64)^2: 0.1932% (bound: 3.0000%)'
+      digest: a731057b91b83349
   flags: []
   notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
 - id: ladder_rotating_operator.test_a_stepper_period_elongation_is_newm.0_4_x
@@ -256,8 +331,13 @@ rows:
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
-      status: not_measured
-      margin_pct: null
+      status: measured
+      run: 1a7da051
+      date: '2026-12-27'
+      raw: null
+      margin_pct: 0.2574
+      text: 'stepper period elongation, k=0.4 x, N=32 vs average-acceleration Newmark elongation (omega dt)^2/12 on the scipy eigenpair of K + K_G + K_SP: 0.2574% (bound: 1.0000%)'
+      digest: a0c9982106b2cd7d
   - label: rtol at line 162 (n_per=32)
     asserted: true
     reference:
@@ -270,8 +350,13 @@ rows:
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
-      status: not_measured
-      margin_pct: null
+      status: measured
+      run: 1a7da051
+      date: '2026-12-27'
+      raw: null
+      margin_pct: 0.0
+      text: 'stepper tip history, k=0.4 x, N=32 vs exact Newmark recursion u_0 cos(2 pi n / N) of the discrete mode: 0.0000% (bound: 0.0001%)'
+      digest: 8911219cf0551533
   - label: rtol at line 158 (n_per=64)
     asserted: true
     reference:
@@ -284,8 +369,13 @@ rows:
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
-      status: not_measured
-      margin_pct: null
+      status: measured
+      run: 1a7da051
+      date: '2026-12-27'
+      raw: null
+      margin_pct: 0.0643
+      text: 'stepper period elongation, k=0.4 x, N=64 vs average-acceleration Newmark elongation (omega dt)^2/12 on the scipy eigenpair of K + K_G + K_SP: 0.0643% (bound: 1.0000%)'
+      digest: 389ab385bf53ce52
   - label: rtol at line 162 (n_per=64)
     asserted: true
     reference:
@@ -298,8 +388,13 @@ rows:
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
-      status: not_measured
-      margin_pct: null
+      status: measured
+      run: 1a7da051
+      date: '2026-12-27'
+      raw: null
+      margin_pct: 0.0
+      text: 'stepper tip history, k=0.4 x, N=64 vs exact Newmark recursion u_0 cos(2 pi n / N) of the discrete mode: 0.0000% (bound: 0.0001%)'
+      digest: 8911219cf0551533
   - label: rtol at line 166
     asserted: true
     reference:
@@ -312,8 +407,13 @@ rows:
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
-      status: not_measured
-      margin_pct: null
+      status: measured
+      run: 1a7da051
+      date: '2026-12-27'
+      raw: null
+      margin_pct: 0.1933
+      text: 'period elongation trend, k=0.4 x vs elongation ratio (dt_32 / dt_64)^2: 0.1933% (bound: 3.0000%)'
+      digest: 14528c350edc3c8b
   flags: []
   notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
 - id: ladder_rotating_operator.test_a_stepper_period_elongation_is_newm.0_8_y
@@ -335,8 +435,13 @@ rows:
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
-      status: not_measured
-      margin_pct: null
+      status: measured
+      run: 1a7da051
+      date: '2026-12-27'
+      raw: null
+      margin_pct: 0.2574
+      text: 'stepper period elongation, k=0.8 y, N=32 vs average-acceleration Newmark elongation (omega dt)^2/12 on the scipy eigenpair of K + K_G + K_SP: 0.2574% (bound: 1.0000%)'
+      digest: a0c9982106b2cd7d
   - label: rtol at line 162 (n_per=32)
     asserted: true
     reference:
@@ -349,8 +454,13 @@ rows:
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
-      status: not_measured
-      margin_pct: null
+      status: measured
+      run: 1a7da051
+      date: '2026-12-27'
+      raw: null
+      margin_pct: 0.0
+      text: 'stepper tip history, k=0.8 y, N=32 vs exact Newmark recursion u_0 cos(2 pi n / N) of the discrete mode: 0.0000% (bound: 0.0001%)'
+      digest: 8911219cf0551533
   - label: rtol at line 158 (n_per=64)
     asserted: true
     reference:
@@ -363,8 +473,13 @@ rows:
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
-      status: not_measured
-      margin_pct: null
+      status: measured
+      run: 1a7da051
+      date: '2026-12-27'
+      raw: null
+      margin_pct: 0.0643
+      text: 'stepper period elongation, k=0.8 y, N=64 vs average-acceleration Newmark elongation (omega dt)^2/12 on the scipy eigenpair of K + K_G + K_SP: 0.0643% (bound: 1.0000%)'
+      digest: 389ab385bf53ce52
   - label: rtol at line 162 (n_per=64)
     asserted: true
     reference:
@@ -377,8 +492,13 @@ rows:
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
-      status: not_measured
-      margin_pct: null
+      status: measured
+      run: 1a7da051
+      date: '2026-12-27'
+      raw: null
+      margin_pct: 0.0
+      text: 'stepper tip history, k=0.8 y, N=64 vs exact Newmark recursion u_0 cos(2 pi n / N) of the discrete mode: 0.0000% (bound: 0.0001%)'
+      digest: 8911219cf0551533
   - label: rtol at line 166
     asserted: true
     reference:
@@ -391,8 +511,13 @@ rows:
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
-      status: not_measured
-      margin_pct: null
+      status: measured
+      run: 1a7da051
+      date: '2026-12-27'
+      raw: null
+      margin_pct: 0.1932
+      text: 'period elongation trend, k=0.8 y vs elongation ratio (dt_32 / dt_64)^2: 0.1932% (bound: 3.0000%)'
+      digest: a731057b91b83349
   flags: []
   notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
 - id: ladder_rotating_operator.test_a_stepper_period_elongation_is_newm.0_8_x
@@ -414,8 +539,13 @@ rows:
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
-      status: not_measured
-      margin_pct: null
+      status: measured
+      run: 1a7da051
+      date: '2026-12-27'
+      raw: null
+      margin_pct: 0.2574
+      text: 'stepper period elongation, k=0.8 x, N=32 vs average-acceleration Newmark elongation (omega dt)^2/12 on the scipy eigenpair of K + K_G + K_SP: 0.2574% (bound: 1.0000%)'
+      digest: a0c9982106b2cd7d
   - label: rtol at line 162 (n_per=32)
     asserted: true
     reference:
@@ -428,8 +558,13 @@ rows:
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
-      status: not_measured
-      margin_pct: null
+      status: measured
+      run: 1a7da051
+      date: '2026-12-27'
+      raw: null
+      margin_pct: 0.0
+      text: 'stepper tip history, k=0.8 x, N=32 vs exact Newmark recursion u_0 cos(2 pi n / N) of the discrete mode: 0.0000% (bound: 0.0001%)'
+      digest: 8911219cf0551533
   - label: rtol at line 158 (n_per=64)
     asserted: true
     reference:
@@ -442,8 +577,13 @@ rows:
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
-      status: not_measured
-      margin_pct: null
+      status: measured
+      run: 1a7da051
+      date: '2026-12-27'
+      raw: null
+      margin_pct: 0.0643
+      text: 'stepper period elongation, k=0.8 x, N=64 vs average-acceleration Newmark elongation (omega dt)^2/12 on the scipy eigenpair of K + K_G + K_SP: 0.0643% (bound: 1.0000%)'
+      digest: 389ab385bf53ce52
   - label: rtol at line 162 (n_per=64)
     asserted: true
     reference:
@@ -456,8 +596,13 @@ rows:
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
-      status: not_measured
-      margin_pct: null
+      status: measured
+      run: 1a7da051
+      date: '2026-12-27'
+      raw: null
+      margin_pct: 0.0
+      text: 'stepper tip history, k=0.8 x, N=64 vs exact Newmark recursion u_0 cos(2 pi n / N) of the discrete mode: 0.0000% (bound: 0.0001%)'
+      digest: 8911219cf0551533
   - label: rtol at line 166
     asserted: true
     reference:
@@ -470,8 +615,13 @@ rows:
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
-      status: not_measured
-      margin_pct: null
+      status: measured
+      run: 1a7da051
+      date: '2026-12-27'
+      raw: null
+      margin_pct: 0.1932
+      text: 'period elongation trend, k=0.8 x vs elongation ratio (dt_32 / dt_64)^2: 0.1932% (bound: 3.0000%)'
+      digest: a731057b91b83349
   flags: []
   notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
 - id: ladder_rotating_operator.test_a_stepper_period_elongation_is_newm.1_2_y
@@ -493,8 +643,13 @@ rows:
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
-      status: not_measured
-      margin_pct: null
+      status: measured
+      run: 1a7da051
+      date: '2026-12-27'
+      raw: null
+      margin_pct: 0.2574
+      text: 'stepper period elongation, k=1.2 y, N=32 vs average-acceleration Newmark elongation (omega dt)^2/12 on the scipy eigenpair of K + K_G + K_SP: 0.2574% (bound: 1.0000%)'
+      digest: a0c9982106b2cd7d
   - label: rtol at line 162 (n_per=32)
     asserted: true
     reference:
@@ -507,8 +662,13 @@ rows:
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
-      status: not_measured
-      margin_pct: null
+      status: measured
+      run: 1a7da051
+      date: '2026-12-27'
+      raw: null
+      margin_pct: 0.0
+      text: 'stepper tip history, k=1.2 y, N=32 vs exact Newmark recursion u_0 cos(2 pi n / N) of the discrete mode: 0.0000% (bound: 0.0001%)'
+      digest: 8911219cf0551533
   - label: rtol at line 158 (n_per=64)
     asserted: true
     reference:
@@ -521,8 +681,13 @@ rows:
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
-      status: not_measured
-      margin_pct: null
+      status: measured
+      run: 1a7da051
+      date: '2026-12-27'
+      raw: null
+      margin_pct: 0.0643
+      text: 'stepper period elongation, k=1.2 y, N=64 vs average-acceleration Newmark elongation (omega dt)^2/12 on the scipy eigenpair of K + K_G + K_SP: 0.0643% (bound: 1.0000%)'
+      digest: 389ab385bf53ce52
   - label: rtol at line 162 (n_per=64)
     asserted: true
     reference:
@@ -535,8 +700,13 @@ rows:
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
-      status: not_measured
-      margin_pct: null
+      status: measured
+      run: 1a7da051
+      date: '2026-12-27'
+      raw: null
+      margin_pct: 0.0
+      text: 'stepper tip history, k=1.2 y, N=64 vs exact Newmark recursion u_0 cos(2 pi n / N) of the discrete mode: 0.0000% (bound: 0.0001%)'
+      digest: 8911219cf0551533
   - label: rtol at line 166
     asserted: true
     reference:
@@ -549,8 +719,13 @@ rows:
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
-      status: not_measured
-      margin_pct: null
+      status: measured
+      run: 1a7da051
+      date: '2026-12-27'
+      raw: null
+      margin_pct: 0.1932
+      text: 'period elongation trend, k=1.2 y vs elongation ratio (dt_32 / dt_64)^2: 0.1932% (bound: 3.0000%)'
+      digest: a731057b91b83349
   flags: []
   notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
 - id: ladder_rotating_operator.test_a_stepper_period_elongation_is_newm.1_2_x
@@ -572,8 +747,13 @@ rows:
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
-      status: not_measured
-      margin_pct: null
+      status: measured
+      run: 1a7da051
+      date: '2026-12-27'
+      raw: null
+      margin_pct: 0.2574
+      text: 'stepper period elongation, k=1.2 x, N=32 vs average-acceleration Newmark elongation (omega dt)^2/12 on the scipy eigenpair of K + K_G + K_SP: 0.2574% (bound: 1.0000%)'
+      digest: a0c9982106b2cd7d
   - label: rtol at line 162 (n_per=32)
     asserted: true
     reference:
@@ -586,8 +766,13 @@ rows:
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
-      status: not_measured
-      margin_pct: null
+      status: measured
+      run: 1a7da051
+      date: '2026-12-27'
+      raw: null
+      margin_pct: 0.0
+      text: 'stepper tip history, k=1.2 x, N=32 vs exact Newmark recursion u_0 cos(2 pi n / N) of the discrete mode: 0.0000% (bound: 0.0001%)'
+      digest: 8911219cf0551533
   - label: rtol at line 158 (n_per=64)
     asserted: true
     reference:
@@ -600,8 +785,13 @@ rows:
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
-      status: not_measured
-      margin_pct: null
+      status: measured
+      run: 1a7da051
+      date: '2026-12-27'
+      raw: null
+      margin_pct: 0.0643
+      text: 'stepper period elongation, k=1.2 x, N=64 vs average-acceleration Newmark elongation (omega dt)^2/12 on the scipy eigenpair of K + K_G + K_SP: 0.0643% (bound: 1.0000%)'
+      digest: 389ab385bf53ce52
   - label: rtol at line 162 (n_per=64)
     asserted: true
     reference:
@@ -614,8 +804,13 @@ rows:
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
-      status: not_measured
-      margin_pct: null
+      status: measured
+      run: 1a7da051
+      date: '2026-12-27'
+      raw: null
+      margin_pct: 0.0
+      text: 'stepper tip history, k=1.2 x, N=64 vs exact Newmark recursion u_0 cos(2 pi n / N) of the discrete mode: 0.0000% (bound: 0.0001%)'
+      digest: 8911219cf0551533
   - label: rtol at line 166
     asserted: true
     reference:
@@ -628,8 +823,13 @@ rows:
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
-      status: not_measured
-      margin_pct: null
+      status: measured
+      run: 1a7da051
+      date: '2026-12-27'
+      raw: null
+      margin_pct: 0.1932
+      text: 'period elongation trend, k=1.2 x vs elongation ratio (dt_32 / dt_64)^2: 0.1932% (bound: 3.0000%)'
+      digest: a731057b91b83349
   flags: []
   notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
 - id: ladder_rotating_operator.test_a_flap_is_blind_to_spin_softening.single
@@ -651,8 +851,13 @@ rows:
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
-      status: not_measured
-      margin_pct: null
+      status: measured
+      run: 1a7da051
+      date: '2026-12-27'
+      raw: null
+      margin_pct: 0.0125
+      text: 'flap frequency without spin softening vs K_SP = -Omega^2 m (I - n n^T) has no entry along the axis (flap): 0.0125% (bound: 0.1000%)'
+      digest: 42e5c53e1a333f69
   flags: []
   notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
 - id: ladder_rotating_operator.test_b_southwell_and_frequency_mesh_tren.y
@@ -674,8 +879,13 @@ rows:
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
-      status: not_measured
-      margin_pct: null
+      status: measured
+      run: 1a7da051
+      date: '2026-12-27'
+      raw: null
+      margin_pct: 0.1863
+      text: 'stepper Southwell coefficient, y mode, mesh (240, 12) vs rotating Euler-Bernoulli ODE finite-speed Southwell coefficient (rotating_beam_ritz); Wright et al. 1982 low-speed limit: 0.1863% (bound: 3.0000%)'
+      digest: a06c80cd724068ee
   - label: rtol at line 296
     asserted: true
     reference:
@@ -688,8 +898,13 @@ rows:
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
-      status: not_measured
-      margin_pct: null
+      status: measured
+      run: 1a7da051
+      date: '2026-12-27'
+      raw: null
+      margin_pct: 0.5512
+      text: 'stepper rotating frequency, y mode, mesh (240, 12) vs sqrt(f_Timoshenko^2 + K_Ritz (Omega/2pi)^2): 0.5512% (bound: 2.0000%)'
+      digest: d6e9dd650aae4ffc
   flags: []
   notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
 - id: ladder_rotating_operator.test_b_southwell_and_frequency_mesh_tren.x
@@ -711,8 +926,13 @@ rows:
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
-      status: not_measured
-      margin_pct: null
+      status: measured
+      run: 1a7da051
+      date: '2026-12-27'
+      raw: null
+      margin_pct: 0.5791
+      text: 'stepper Southwell coefficient, x mode, mesh (240, 12) vs rotating Euler-Bernoulli ODE finite-speed Southwell coefficient (rotating_beam_ritz); Wright et al. 1982 low-speed limit: 0.5791% (bound: 3.0000%)'
+      digest: 0a4c3be8e2fce218
   - label: rtol at line 296
     asserted: true
     reference:
@@ -725,8 +945,13 @@ rows:
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
-      status: not_measured
-      margin_pct: null
+      status: measured
+      run: 1a7da051
+      date: '2026-12-27'
+      raw: null
+      margin_pct: 0.5911
+      text: 'stepper rotating frequency, x mode, mesh (240, 12) vs sqrt(f_Timoshenko^2 + K_Ritz (Omega/2pi)^2): 0.5911% (bound: 2.0000%)'
+      digest: e325d6cde81541a6
   flags: []
   notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
 - id: ladder_rotating_operator.test_c_frame_and_sum_rule_at_the_finest.single

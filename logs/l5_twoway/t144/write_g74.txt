@@ -1,0 +1,13 @@
+wrote 8 measurement(s) and the source digest
+NEW      ladder_integrator_mass.test_stepper_total_mass_is_rho_volume_ea.single [rtol at line 97]: 0.0% (stepper lumped mass, per-direction total vs exact thin-wall mass rho * perimeter * t * L: 0.0000% (bound: 0.0000%))
+NEW      ladder_integrator_mass.test_stepper_lumped_mass_is_row_sum_by_r.single [rtol at line 115]: 0.0% (stepper m_diag per reduced DOF vs scipy row sum of |M| by reduced row: 0.0000% (bound: 0.0000%))
+NEW      ladder_integrator_mass.test_free_vibration_period_elongation.32 [rtol at line 143]: 0.0% (stepper tip history, N=32 vs exact Newmark recursion of the discrete first mode: 0.0000% (bound: 0.0001%))
+NEW      ladder_integrator_mass.test_free_vibration_period_elongation.32 [rtol at line 146]: 0.2574% (stepper period elongation, N=32 vs average-acceleration Newmark elongation (omega dt)^2/12: 0.2574% (bound: 1.0000%))
+NEW      ladder_integrator_mass.test_free_vibration_period_elongation.64 [rtol at line 143]: 0.0% (stepper tip history, N=64 vs exact Newmark recursion of the discrete first mode: 0.0000% (bound: 0.0001%))
+NEW      ladder_integrator_mass.test_free_vibration_period_elongation.64 [rtol at line 146]: 0.0643% (stepper period elongation, N=64 vs average-acceleration Newmark elongation (omega dt)^2/12: 0.0643% (bound: 1.0000%))
+NEW      ladder_integrator_mass.test_free_vibration_elongation_trend.single [rtol at line 166]: 0.1932% (elongation trend between the two dt vs (dt_32/dt_64)^2 from the O(dt^2) elongation: 0.1932% (bound: 3.0000%))
+NEW      ladder_integrator_mass.test_discrete_flap_frequency_vs_beam_ref.single [rtol at line 193]: 1.4363% (discrete lumped first flap frequency, finest mesh vs cantilever Timoshenko shear/rotary bending (bound of the parked closed-section benchmark): 1.4363% (bound: 2.0000%))
+UNCLAIMED tests/validation/fsi_analytic/test_case1_integrator_mass.py::test_inertial_caller_lumped_mass_is_ordered_diagonal tests/validation/fsi_analytic/test_case1_integrator_mass.py::test_inertial_caller_lumped_mass_is_ordered_diagonal
+UNCLAIMED tests/validation/fsi_analytic/test_case1_integrator_mass.py::test_step_load_peak_and_mean tests/validation/fsi_analytic/test_case1_integrator_mass.py::test_step_load_peak_and_mean
+regression: 8 new_baseline, 2 unclaimed
+source digest: none stored yet; --write records it

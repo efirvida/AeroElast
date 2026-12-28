@@ -1031,3 +1031,9 @@ Per-group regressions, no `--write` anywhere (SLURM 11764274 groups 28/29, 11764
   `crates/aeroelast-core/src/elements/mitc4.rs:3011` and `mitc3.rs:1596` (own tests `mitc4.rs:8777,8790`,
   `mitc3.rs:1938,1948`; no Python or other Rust caller); it computes nothing any validation row reads, and its deletion
   is already scheduled after the suite in `odd/tasks/l5-one-way.md:496`.
+
+### 19.3 T144 (2026-12-27): the store follows the code again
+
+Record: `odd/tasks/l5-two-way.md` L331. **`coherence` without `--store <copy>` rewrites the real row files**: run it on a copy,
+compare, then copy the files over. Groups 74-76 (FSI analytic ladder) added on L5; the extractor follows a helper defined
+inside a test (groups 15 / 16).

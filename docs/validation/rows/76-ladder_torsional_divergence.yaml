@@ -19,8 +19,13 @@ rows:
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
-      status: not_measured
-      margin_pct: null
+      status: measured
+      run: 1a7da051
+      date: '2026-12-27'
+      raw: null
+      margin_pct: 0.0
+      text: 'theta(z) implementation vs the symbolic expression, evaluated in float64: 0.0000% (bound: 0.0000%)'
+      digest: 8911219cf0551533
   - label: rtol at line 72
     asserted: true
     reference:
@@ -33,8 +38,13 @@ rows:
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
-      status: not_measured
-      margin_pct: null
+      status: measured
+      run: 1a7da051
+      date: '2026-12-27'
+      raw: null
+      margin_pct: 0.0
+      text: 'ODE residual of the implementation vs theta'''' + lam2 (theta + alpha0) = 0, central differences h = l/4000: 0.0000% (bound: 0.0010%)'
+      digest: 8911219cf0551533
   flags: []
   notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
 - id: ladder_torsional_divergence.test_strip_and_total_force_and_moment_eq.no_twist_ac_ahead_min_norm
@@ -240,8 +250,13 @@ rows:
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
-      status: not_measured
-      margin_pct: null
+      status: measured
+      run: 1a7da051
+      date: '2026-12-27'
+      raw: null
+      margin_pct: 0.0196
+      text: 'GJ (160,8) vs (240,16) vs GJ on (240,16), the finest mesh (self-convergence of the torsion rigidity): 0.0196% (bound: 0.0500%)'
+      digest: 4b632d2ae4be6372
   - label: rtol at line 97
     asserted: true
     reference:
@@ -254,8 +269,13 @@ rows:
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
-      status: not_measured
-      margin_pct: null
+      status: measured
+      run: 1a7da051
+      date: '2026-12-27'
+      raw: null
+      margin_pct: 0.2641
+      text: 'GJ of the (160,8) box vs Bredt-Batho G 4 A^2 t / p: 0.2641% (bound: 1.0000%)'
+      digest: 41095af6b43a6e71
   flags: []
   notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
 - id: ladder_torsional_divergence.test_law_values_by_hand_including_the_en.single
