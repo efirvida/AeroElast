@@ -6,6 +6,7 @@ Follows the closure of L5 (`l5-two-way.md` L317, L331, L332). L5 stays closed wh
 - S1 (user, 2026-12-28, verbatim): "haz eso", on the two studies proposed: (1) a dynamic coupled case against OpenFAST; (2) the nonlinear static of the real blade.
 - S2 (standing, `l5-two-way.md` S33): the agent decides with its own recommendations while the physics is not degraded; every measurement is checked.
 - S3 (user, 2026-12-28, verbatim): "cuando este todo dejalo todo bien documentado teniendo en cuenta que es una documentacion para usuarios y desarrolladores no para agentes de IA. La documentacion debe ser tanto tectnica como nivel de usuario, y amena para el lector, completamente en ingles, dejando las opciones con mejores resultados por defecto en el codigo y la documentacion de todas las configuraciones y opciones y especificaciones tecnicas. Debe incluir tambien el informe de las validaciones hechas con sus configuraciones resultados, tablas y graficos, en formato markdown para que quien lo revise en github interesandose por el codigo pueda confiar en el. En lo que se ha hecho para validarlo y en como se usa. siempre usando lenguaje tecnico pero ameno para un usuario lector con conocimiento de los metodos implementados. No usas lenguajes o estructuras hechas para agentes de IA"
+- S4 (user, 2026-12-28, verbatim): "cuando generes los graficos revisalos visualmente analizalos para corroborar que explican lo que quieres explicar si es necesario mejoralos, si vez algo que no te cuadra diferencias inexplicables revisa los resultados relanza los recrea los graficos, o sea qu elos graficos te sirvan tambien de herramienta de diagnostico [...] En conclusion luego de graficar mira los graficos con mirada critica hacia el grafico y hacia sus resultados"
 
 ## Tasks
 | id | what | state | where |
@@ -55,3 +56,6 @@ Tracked case files without these keys are pinned to the old values, so that a st
   all terms on, coefficients not used). Reported and NOT confirmed: the torque-driven speed update is first order (`rotor_physics.rs:841`); `Makefile.fedora` / `.wsl` pin preCICE 3.3.0 against a
   binding that needs 3.4. (d) is fixed in Rust only when no job loads the installed extension; until then a warning. Sign error of row N1 of the nonlinear pre-set corrected before any loaded state
   (`logs/nl_blade/ADDENDUM_1.md`).
+- L5 (2026-12-28, S4) First figure read critically (`logs/dyn_shear/fig/rigid.png`): the uniform-wind panels showed another phase and almost twice the amplitude in our blade torque. The difference
+  is a pure cosine of the azimuth (0.349 MN m at -0.1 deg) and disappears with AeroDyn's Skew_Mod 0 (ours +0.4 %, -0.3 deg): `logs/dyn_shear/SKEW.md`. The reason given in PRESET.md for comparing
+  increments is now measured, not assumed.
