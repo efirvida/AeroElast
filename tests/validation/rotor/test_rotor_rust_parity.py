@@ -187,13 +187,19 @@ class TestMapOmegaProvider:
         assert mode == "ramped_computed"
         assert shaft_tau == pytest.approx(0.0)
 
-    def test_table_omega_fallback(self):
-        """TableOmega has no Rust counterpart — should fall back to 'constant'."""
-        p = TableOmega([0.0, 1.0, 2.0], [0.0, 5.0, 5.0])
-        mode, omega, *rest = self._map(p)
+    def test_table_omega_is_refused(self):
+        """The compiled loop has no speed table: refused, not run at the first value of the table.
+
+        This test used to accept a 0 -> 5 rad/s table running as a constant 0 rad/s.
+        """
+        with pytest.raises(NotImplementedError, match="TableOmega"):
+            self._map(TableOmega([0.0, 1.0, 2.0], [0.0, 5.0, 5.0]))
+
+    def test_table_omega_with_one_repeated_speed_is_a_constant(self):
+        mode, omega, *rest = self._map(TableOmega([0.0, 1.0], [5.0, 5.0]))
 
         assert mode == "constant"
-        assert_allclose(omega, 0.0)  # value at t=0
+        assert_allclose(omega, 5.0)
         assert all(v is None for v in rest)
 
 
@@ -338,13 +344,15 @@ class TestRotorAutoInertia:
 
     def test_compute_estimated_inertia_matches_point_mass_sum(self):
         solver = object.__new__(LinearDynamicFSIRotorSolver)
-        solver.M = self._FakeMat([2.0, 0.0, 0.0, 3.0, 0.0, 0.0])
+        # masses 2 kg and 3 kg, equal in the three directions (rows, columns, values of a diagonal mass matrix)
+        dofs, values = np.arange(6), np.array([2.0, 2.0, 2.0, 3.0, 3.0, 3.0])
         solver.domain = SimpleNamespace(
             nodes=[
                 SimpleNamespace(coords=np.array([1.0, 0.0, 0.0], dtype=np.float64)),
                 SimpleNamespace(coords=np.array([0.0, 2.0, 0.0], dtype=np.float64)),
             ],
             dofs_per_node=3,
+            _rust=SimpleNamespace(assemble_m=lambda: (dofs, dofs, values)),
         )
         solver._coord_transforms = SimpleNamespace(
             center=np.array([0.0, 0.0, 0.0], dtype=np.float64),

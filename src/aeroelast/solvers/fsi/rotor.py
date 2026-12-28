@@ -144,8 +144,9 @@ OmegaProvider Modes
                          α = ω_target/t_ramp during ramp, 0 after.
     ComputedOmega:       Dynamic ω from torque balance (Euler integration).
     RampedComputedOmega: Two-phase — linear ramp then dynamic torque balance.
-    TableOmega:          Prescribed ω(t) from tabulated time-series.
-    FunctionOmega:       Prescribed ω(t) from user callable.
+    TableOmega, FunctionOmega: prescribed ω(t). The compiled time loop does not
+                         support them: the solver raises NotImplementedError
+                         (a table with one repeated speed runs as a constant).
 
 Angular velocity is exchanged with the fluid solver via preCICE on a
 dedicated GlobalSolidMesh (single vertex at rotation center). OpenFOAM
@@ -162,6 +163,11 @@ forces/power only, consistent with standard wind energy definitions):
     Cp = P_aero / (½ · ρ · V∞³ · π · R²)
     Cq = τ_aero / (½ · ρ · V∞² · π · R² · R)
     TSR = ω · R / V∞
+
+Thrust, τ_aero and P_aero as reported are those of the modelled structure,
+usually one blade. In Ct, Cp and Cq they are the loads of the whole rotor: the
+sum over ``n_blades`` blades, each taken from the history of the modelled blade
+at its own azimuth (see ``_rotor_performance_coefficients``).
 
 Additionally, the solver reports a torque breakdown (aerodynamic, inertial,
 gravitational, total), the net non-aerodynamic torque
@@ -199,6 +205,7 @@ from .corotational import (
     InertialForcesCalculator,
     RampedComputedOmega,
     RampedOmega,
+    TableOmega,
 )
 from .linear_dynamic import LinearDynamicFSISolver
 
@@ -313,11 +320,13 @@ class LinearDynamicFSIRotorCorotationalSolver(LinearDynamicFSISolver):
     solver.rotor.include_spin_softening : bool
         Include K_SP for spin softening. Default: True.
         When True, centrifugal force stays at X₀ (K_SP captures the correction).
-        When False, no spin softening correction is applied.
+        When False, no spin softening correction is applied and the Coriolis
+        matrix is lost too, whatever include_coriolis says (a warning is logged).
     solver.rotor.include_centrifugal : bool
         Include centrifugal forces on RHS. Default: True
     solver.rotor.include_coriolis : bool
-        Include Coriolis forces on RHS. Default: True
+        Include the Coriolis matrix on the LHS. Default: True.
+        Has no effect when include_spin_softening is False.
     solver.rotor.include_euler : bool
         Include Euler forces at deformed coords (only when α ≠ 0). Default: True
     solver.rotor.gravity : list[float]
@@ -472,6 +481,13 @@ class LinearDynamicFSIRotorCorotationalSolver(LinearDynamicFSISolver):
         self._include_spin_softening = rotor_cfg.get("include_spin_softening", True)
         self._include_centrifugal = rotor_cfg.get("include_centrifugal", True)
         self._include_coriolis = rotor_cfg.get("include_coriolis", True)
+        if self._include_coriolis and not self._include_spin_softening:
+            # The compiled loop builds the Coriolis matrix inside its spin-softening update.
+            _logger.warning(
+                "include_spin_softening: false also removes the Coriolis matrix from the equation of "
+                "motion, although include_coriolis is true. The run has neither effect. Set "
+                "include_coriolis: false to state this explicitly, or switch spin softening on."
+            )
         self._include_euler = rotor_cfg.get("include_euler", True)
         self._kg_update_interval = int(rotor_cfg.get("kg_update_interval", 0))
         self._use_corotational_kt = bool(rotor_cfg.get("use_corotational_kt", False))
@@ -592,6 +608,11 @@ class LinearDynamicFSIRotorCorotationalSolver(LinearDynamicFSISolver):
         # (~8 s at 7.55 RPM).
         self._power_phase_history: "collections.deque[Tuple[float, float, float]]" = (
             collections.deque(maxlen=6000)
+        )
+        # Same idea for (t, thrust, torque_aero, power_aero), used by the rotor
+        # coefficients (see _rotor_performance_coefficients).
+        self._load_phase_history: "collections.deque[Tuple[float, ...]]" = collections.deque(
+            maxlen=6000
         )
 
         # State tracking for dynamic updates
@@ -1107,7 +1128,8 @@ class LinearDynamicFSIRotorCorotationalSolver(LinearDynamicFSISolver):
               aerodynamic, non-aerodynamic, inertial, gravitational, total
         4. Power: aerodynamic (extracted from wind), total (net after
               structural losses), structural efficiency (clamped [0, 1])
-        5. Performance coefficients (aero-based): Cp, Cq, Ct, TSR
+        5. Performance coefficients (aero-based): Cp, Cq, Ct of the whole
+              rotor (all blades), TSR
         6. Torque vector components in the **global (inertial) frame**:
            aerodynamic and total (X, Y, Z)
         7. Structural response: max displacement, deformed radius
@@ -1143,11 +1165,11 @@ class LinearDynamicFSIRotorCorotationalSolver(LinearDynamicFSISolver):
         structural_efficiency : float
             Structural efficiency in [0, 1], based on opposing non-aerodynamic torque [-].
         cp : float
-            Power coefficient (aero) [-].
+            Rotor power coefficient (aero, all blades) [-].
         cq : float
-            Torque coefficient (aero) [-].
+            Rotor torque coefficient (aero, all blades) [-].
         ct : float
-            Thrust coefficient [-].
+            Rotor thrust coefficient (all blades) [-].
         tsr : float
             Tip speed ratio [-].
         torque_aero_global : np.ndarray, shape (3,)
@@ -1279,34 +1301,50 @@ class LinearDynamicFSIRotorCorotationalSolver(LinearDynamicFSISolver):
             (aero_power_rotor, total_power_rotor) — instantaneous rotor
             totals [W].
         """
-        history = getattr(self, "_power_phase_history", None)
+        aero_rotor, total_rotor = self._phase_sum(
+            getattr(self, "_power_phase_history", None),
+            t,
+            (power_aero, power_total),
+            omega_rad,
+            n_blades,
+        )
+        return aero_rotor, total_rotor
+
+    @staticmethod
+    def _phase_sum(
+        history: Optional["collections.deque"],
+        t: float,
+        values: Tuple[float, ...],
+        omega_rad: float,
+        n_blades: int,
+    ) -> Tuple[float, ...]:
+        """Sum each single-blade value over the blades, ``Σ_k x(t - k·T/n_blades)``.
+
+        Appends ``(t, *values)`` to ``history`` and interpolates linearly in it.
+        A blade whose sample is not covered by the history yet, a rotor at rest
+        and a missing history all use the current value, i.e. ``n_blades`` times
+        it when no sample is available.
+        """
         if history is None or abs(omega_rad) <= _MIN_DENOMINATOR:
-            return power_aero * n_blades, power_total * n_blades
+            return tuple(value * n_blades for value in values)
 
-        history.append((float(t), float(power_aero), float(power_total)))
+        history.append((float(t), *(float(value) for value in values)))
         if len(history) < 3:
-            return power_aero * n_blades, power_total * n_blades
+            return tuple(value * n_blades for value in values)
 
-        period = 2.0 * np.pi / abs(omega_rad)
-        lag = period / n_blades
+        lag = 2.0 * np.pi / abs(omega_rad) / n_blades
+        samples = np.array(history, dtype=np.float64)
+        times = samples[:, 0]
 
-        times = np.fromiter((s[0] for s in history), dtype=np.float64, count=len(history))
-        pa_hist = np.fromiter((s[1] for s in history), dtype=np.float64, count=len(history))
-        pt_hist = np.fromiter((s[2] for s in history), dtype=np.float64, count=len(history))
-
-        aero_rotor = float(power_aero)
-        total_rotor = float(power_total)
+        totals = [float(value) for value in values]
         for k in range(1, n_blades):
             target = t - k * lag
-            if target <= times[0]:
-                # History not deep enough — fall back to current phase value.
-                aero_rotor += power_aero
-                total_rotor += power_total
-                continue
-            aero_rotor += float(np.interp(target, times, pa_hist))
-            total_rotor += float(np.interp(target, times, pt_hist))
-
-        return aero_rotor, total_rotor
+            covered = target > times[0]
+            for i, value in enumerate(values):
+                totals[i] += (
+                    float(np.interp(target, times, samples[:, i + 1])) if covered else value
+                )
+        return tuple(totals)
 
     # =========================================================================
     # Main Solve Method
@@ -1341,6 +1379,9 @@ class LinearDynamicFSIRotorCorotationalSolver(LinearDynamicFSISolver):
         Tuple[PETSc.Vec, PETSc.Vec, PETSc.Vec]
             Final (displacement, velocity, acceleration) vectors.
         """
+        # Refuse an unsupported speed history now, not after the matrices are assembled.
+        self._map_omega_provider()
+
         checkpoint_state = self._try_restore_checkpoint()
         t_restart = (
             float(checkpoint_state.get("t", self.solver_params.get("start_time", 0.0)))
@@ -1386,7 +1427,8 @@ class LinearDynamicFSIRotorCorotationalSolver(LinearDynamicFSISolver):
             estimated_inertia = self._compute_estimated_inertia()
             if self._is_primary_rank():
                 print(
-                    f"  ↳ Auto-computed Moment of Inertia: {estimated_inertia:.4e} kg·m²",
+                    f"  ↳ Auto-computed Moment of Inertia: {estimated_inertia:.4e} kg·m² "
+                    "(modelled structure only, without hub)",
                     flush=True,
                 )
 
@@ -1591,6 +1633,12 @@ class LinearDynamicFSIRotorCorotationalSolver(LinearDynamicFSISolver):
         tuple
         ``(mode, omega, omega_target, t_ramp, moment_of_inertia, shaft_torque)``
         where optional values are ``None`` when not applicable.
+
+        Raises
+        ------
+        NotImplementedError
+            If the provider prescribes a speed history. The compiled loop would
+            keep its initial value for the whole run.
         """
         p = self._omega_provider
         if isinstance(p, ConstantOmega):
@@ -1615,9 +1663,13 @@ class LinearDynamicFSIRotorCorotationalSolver(LinearDynamicFSISolver):
                 float(p._I),
                 float(p._tau_shaft),
             )
-        # Fallback for TableOmega / FunctionOmega: sample current omega at t=0
-        omega_val, _ = p.get_omega(0.0)
-        return "constant", float(omega_val), None, None, None, None
+        if isinstance(p, TableOmega) and np.all(p._omegas == p._omegas[0]):
+            return "constant", float(p._omegas[0]), None, None, None, None
+        raise NotImplementedError(
+            f"{type(p).__name__} is not supported: the compiled time loop supports constant, ramped "
+            "and torque-driven rotor speed only. Use ConstantOmega, RampedOmega, ComputedOmega or "
+            "RampedComputedOmega (inputs omega, omega_ramp_time and moment_of_inertia)."
+        )
 
     def _resolve_restart_omega_state(
         self,
@@ -1720,48 +1772,46 @@ class LinearDynamicFSIRotorCorotationalSolver(LinearDynamicFSISolver):
             )
         return state
 
-    def _compute_estimated_inertia(self) -> float:
-        """Estimate total moment of inertia about the rotation axis.
+    def _nodal_masses(self) -> np.ndarray:
+        """Translational mass of every node [kg], as the time loop uses it.
 
-        Computes the parallel-axis contribution of all mesh nodes:
+        Row sums of the consistent mass matrix, so they add up to the mass of the
+        mesh. The matrix is assembled anew because applying the boundary conditions
+        sets the clamped rows of ``self.M`` to zero.
+        """
+        rows, _, vals = self.domain._rust.assemble_m()
+        dofs_per_node = self.domain.dofs_per_node
+        n_nodes = len(self.domain.nodes)
+        return _per_node_translational_masses(
+            np.asarray(rows), np.asarray(vals), dofs_per_node, n_nodes, n_nodes * dofs_per_node
+        )
+
+    def _compute_estimated_inertia(self) -> float:
+        """Moment of inertia of the modelled structure about the rotation axis.
 
             I = Σᵢ mᵢ · r_⊥,ᵢ²
 
-        where mᵢ is the lumped mass from the first translational DOF diagonal
-        entry and r_⊥,ᵢ is the perpendicular distance from the node to the
-        rotation axis.
+        with mᵢ the nodal mass (``_nodal_masses``) and r_⊥,ᵢ the distance of node i
+        from the rotation axis.
+
+        This is the inertia of what is **in the mesh**, normally one blade, not of
+        the rotor. The compiled loop solves ``I·dω/dt = τ_aero + τ_gravity + τ_shaft``
+        with the aerodynamic and gravity torques of the modelled structure, so one
+        blade's torque goes with one blade's inertia, and ``shaft_torque`` must be one
+        blade's share as well. The hub and the drivetrain are not in the mesh and
+        therefore not in the estimate: to include them, give ``moment_of_inertia`` as
+        a number, the blade plus its share (one third for three blades) of the rest.
 
         Returns
         -------
         float
-            Total moment of inertia [kg·m²] about the rotation axis.
+            Moment of inertia of the modelled structure [kg·m²].
         """
-        if self.M is None:
-            _logger.warning("Mass matrix not available for inertia estimation.")
-            return 1.0
-
-        diag_vec = self.M.getDiagonal()
-        mass_array = diag_vec.getArray(readonly=True)
-
-        nodes = self.domain.nodes
-        dofs_per_node = self.domain.dofs_per_node
-        total_inertia = 0.0
-
-        center = self._coord_transforms.center
-        axis = self._coord_transforms.axis
-        limit_idx = len(mass_array)
-
-        node_idx = np.arange(len(nodes)) * dofs_per_node
-        valid = node_idx < limit_idx
-        masses = np.where(valid, mass_array[np.minimum(node_idx, limit_idx - 1)], 0.0)
-        coords = np.array([node.coords for node in nodes], dtype=np.float64)
-        r_vec = coords - center
-        proj = r_vec @ axis
+        coords = np.array([node.coords for node in self.domain.nodes], dtype=np.float64)
+        r_vec = self._ensure_3d_vectors(coords) - self._coord_transforms.center
+        proj = r_vec @ self._coord_transforms.axis
         r_perp_sq = np.einsum("ij,ij->i", r_vec, r_vec) - proj**2
-        total_inertia = float(np.dot(masses, r_perp_sq))
-
-        diag_vec.destroy()
-        return total_inertia
+        return float(np.dot(self._nodal_masses(), r_perp_sq))
 
     def _compute_rotor_radius(
         self,
@@ -1894,8 +1944,13 @@ class LinearDynamicFSIRotorCorotationalSolver(LinearDynamicFSISolver):
         torque_aero: float,
         omega: float,
         radius: float,
+        power_aero: Optional[float] = None,
     ) -> Tuple[float, float, float, float]:
-        """Compute ``Ct``, ``Cp``, ``Cq`` and ``TSR`` using the given rotor radius.
+        """Compute ``Ct``, ``Cp``, ``Cq`` and ``TSR`` of the given loads.
+
+        The loads are normalised with the full disc of ``radius``, so pass the loads
+        of the whole rotor to obtain rotor coefficients. ``power_aero`` defaults to
+        ``torque_aero * omega``.
 
         Sign convention note
         --------------------
@@ -1907,7 +1962,7 @@ class LinearDynamicFSIRotorCorotationalSolver(LinearDynamicFSISolver):
         """
         area = np.pi * radius * radius
         q_dyn = 0.5 * self._fluid_density * self._flow_velocity * self._flow_velocity
-        power_extracted = torque_aero * omega
+        power_extracted = torque_aero * omega if power_aero is None else power_aero
         torque_extracted = torque_aero
 
         denom_force = q_dyn * area
@@ -1923,6 +1978,33 @@ class LinearDynamicFSIRotorCorotationalSolver(LinearDynamicFSISolver):
             else 0.0
         )
         return ct, cp, cq, tsr
+
+    def _rotor_performance_coefficients(
+        self,
+        t: float,
+        thrust: float,
+        torque_aero: float,
+        power_aero: float,
+        omega: float,
+        radius: float,
+    ) -> Tuple[float, float, float, float]:
+        """Rotor ``Ct``, ``Cp``, ``Cq`` and ``TSR`` from the loads of the modelled blade.
+
+        Thrust, torque and power are summed over the blades with the construction of
+        ``_rotor_power_phase_sum``, so ``Cp`` belongs to the rotor-equivalent power of
+        the same output row. A model that contains the complete rotor needs
+        ``n_blades: 1``. Call it once per converged window: it stores the sample.
+        """
+        thrust_rotor, torque_rotor, power_rotor = self._phase_sum(
+            getattr(self, "_load_phase_history", None),
+            t,
+            (thrust, torque_aero, power_aero),
+            omega,
+            int(getattr(self, "_n_blades", 3)),
+        )
+        return self._compute_performance_coefficients(
+            thrust_rotor, torque_rotor, omega, radius, power_aero=power_rotor
+        )
 
     def _solve_via_rust(
         self,
@@ -1978,12 +2060,7 @@ class LinearDynamicFSIRotorCorotationalSolver(LinearDynamicFSISolver):
         # ── Per-node scalar mass from the mass matrix (partition of unity:
         # row-sum over the translational rows — valid for consistent AND
         # lumped mass matrices) ──
-        mr, mc, mv = self.domain._rust.assemble_m()
-        mr = np.asarray(mr)
-        mv = np.asarray(mv)
-        dofs = self.domain.dofs_per_node
-        n_nodes = len(self.domain.nodes)
-        all_node_masses = _per_node_translational_masses(mr, mv, dofs, n_nodes, n_full_dofs)
+        all_node_masses = self._nodal_masses()
 
         # ── OmegaProvider mapping ───────────────────────────────────────────
         omega_mode, omega_val, omega_target, t_ramp, moi, shaft_tau = self._map_omega_provider()
@@ -2231,17 +2308,13 @@ class LinearDynamicFSIRotorCorotationalSolver(LinearDynamicFSISolver):
 
             thrust = float(np.dot(np.sum(iface_force_local, axis=0), self._coord_transforms.axis))
             deformed_radius = self._compute_rotor_radius(interface_coords_nodes, iface_u_local)
-            ct, cp, cq, tsr = self._compute_performance_coefficients(
-                thrust,
-                tau_aero,
-                omega_window,
-                deformed_radius,
-            )
-
             torque_non_aero = tau_total - tau_aero
             # Since T7c the driving force points to +X (leading edge), so tau_aero > 0
             # for a wind turbine: power_aero > 0 means energy extracted from the wind.
             power_aero, power_total = self._aerodynamic_powers(tau_aero, tau_total, omega_window)
+            ct, cp, cq, tsr = self._rotor_performance_coefficients(
+                t, thrust, tau_aero, power_aero, omega_window, deformed_radius
+            )
             structural_efficiency = (
                 float(np.clip(-torque_non_aero / tau_aero, 0.0, 1.0))
                 if abs(tau_aero) > _MIN_DENOMINATOR

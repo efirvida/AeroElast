@@ -111,9 +111,9 @@ The torque follows the same rule, since the two are proportional at constant spe
 by three gives the correct *mean*, but it also triples the once-per-revolution oscillation, which cancels in a balanced
 three-bladed rotor.
 
-The code applies the rule to power and writes the columns `... Rotor Equivalent [W]` of `rotor_performance.csv`
-(`_rotor_power_phase_sum` in [`rotor.py`](../../src/aeroelast/solvers/fsi/rotor.py)). To obtain the rotor torque, apply it
-to the single-blade torque column, or divide the equivalent power by $\omega$.
+The code applies the rule to power, torque and thrust ([`rotor.py`](../../src/aeroelast/solvers/fsi/rotor.py), `_phase_sum`).
+In `rotor_performance.csv` it gives the columns `... Rotor Equivalent [W]` and the coefficients `Cp`, `Cq` and `Ct`. To obtain
+the rotor torque in N m, apply the rule to the single-blade torque column, or divide the equivalent power by $\omega$.
 
 The rule is **valid** when
 
@@ -126,10 +126,15 @@ the blades interact through the hub. Until the history covers $2T/3$, the code u
 samples. The history holds 6000 steps, which is 60 s at a step of 0.01 s; with a much smaller step it can be shorter than
 $2T/3$, and the fallback then stays active.
 
-> The other columns of `rotor_performance.csv` belong to the *modelled* structure. With one blade, `Aero Thrust`,
-> `Aero Torque` and the coefficients `Ct`, `Cp` and `Cq` contain the load of one blade, although the coefficients are
-> normalised with the full rotor disc. Multiply their mean by the number of blades to compare with rotor data. The BEM's
-> own report, `bem_report.csv`, refers to the whole rotor.
+> `Cp`, `Cq` and `Ct` are **rotor** coefficients: the load of all blades over the full rotor disc. The force, torque and other
+> power columns of `rotor_performance.csv` belong to the *modelled* structure: with one blade, `Aero Thrust` and `Aero Torque`
+> are the load of one blade. Multiply their mean by the number of blades to compare with rotor data. The BEM's own report,
+> `bem_report.csv`, refers to the whole rotor.
+>
+> The number of blades is taken as 3 and is written in the column `Blade Count [-]`. The case file has no input for it: only
+> code that builds the solver itself can set `n_blades` in `solver_params["performance"]`. If the mesh already contains the
+> complete rotor, divide the three coefficients and the rotor-equivalent powers by three. In files written by earlier versions
+> the coefficients contain the load of one blade only.
 
 ## Limits
 

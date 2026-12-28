@@ -163,9 +163,9 @@ INFO_TEXT = """\
   [bold]η struct[/]      Structural efficiency = −τ_non_aero / τ_aero
                   clamped (0, 1)
                   [green]< 5%[/] good · [yellow]5–20%[/] moderate · [red]> 20%[/] high loss
-  [bold]Cp[/]            P_aero / (½·ρ·V∞³·π·R²)
-  [bold]Cq[/]            τ_aero / (½·ρ·V∞²·π·R³)
-  [bold]Ct[/]            Thrust / (½·ρ·V∞²·π·R²)
+  [bold]Cp[/]            P_aero / (½·ρ·V∞³·π·R²)  (whole rotor)
+  [bold]Cq[/]            τ_aero / (½·ρ·V∞²·π·R³)  (whole rotor)
+  [bold]Ct[/]            Thrust / (½·ρ·V∞²·π·R²)  (whole rotor)
   [bold]TSR[/]           ω·R / V∞
 
 [bold yellow]■ STRUCTURE[/]

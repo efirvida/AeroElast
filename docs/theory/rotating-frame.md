@@ -87,7 +87,7 @@ The two parts must not be counted twice. The code therefore evaluates $\mathbf F
 spin softening is on (the default), and at the deformed position when it is off.
 
 > Switching `include_spin_softening` off also removes the Coriolis matrix, because both are installed by the same
-> routine (`apply_ksp`), whatever `include_coriolis` says.
+> routine (`apply_ksp`), whatever `include_coriolis` says. The solver logs a warning when `include_coriolis` is still on.
 
 ## Stress stiffening
 
@@ -212,12 +212,12 @@ The torque balance is $I\dot\omega = \tau_{aero} + \tau_{g} + \tau_{shaft}$. The
 the rotor, so a generator is negative. Inertial forces of the rotating frame are excluded because they do not accelerate
 the rotor.
 
-> **Give the inertia as a number.** `moment_of_inertia: auto` currently underestimates it, because it uses the diagonal of the
-> consistent mass matrix where the row sums are needed (`_compute_estimated_inertia`). For a flat plate of quadrilaterals it
-> returned 45 % of the exact value. The rotor would then accelerate about twice as fast as it should.
->
 > With a one-blade model, $\tau_{aero}$ and $\tau_g$ are those of **one blade**. Give one blade's share of
 > `moment_of_inertia` and `shaft_torque`.
+>
+> `moment_of_inertia: auto` computes the inertia of what is in the mesh, $\sum_i m_i r_i^2$ with the nodal masses of the time
+> loop (`_compute_estimated_inertia`). For a one-blade model that is one blade, as the torque balance needs, but **without the
+> hub and the drivetrain**. To include them, give a number: the blade plus one third of the rest for a three-bladed rotor.
 
 Within a time step the speed is constant and equal to its mean over the step, $\bar\omega = \omega + \dot\omega\Delta t/2$,
 and the angle advances by $\bar\omega\Delta t$ (`kinematics_over_step`).
@@ -228,8 +228,9 @@ one step older than that rule requires. The update is therefore **first-order ac
 run in which the speed varies.
 
 Two further classes, `TableOmega` and `FunctionOmega`, exist in
-[`corotational.py`](../../src/aeroelast/solvers/fsi/corotational.py), but the coupled loop does not follow them: it takes
-their value at $t=0$ and keeps it constant.
+[`corotational.py`](../../src/aeroelast/solvers/fsi/corotational.py), but the coupled loop cannot follow a prescribed speed
+history. The solver stops with `NotImplementedError` if it is given one; only a table that repeats a single speed is accepted,
+as a constant.
 
 ## Limits
 
