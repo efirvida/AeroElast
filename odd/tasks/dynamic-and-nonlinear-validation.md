@@ -19,10 +19,12 @@ Follows the closure of L5 (`l5-two-way.md` L317, L331, L332). L5 stays closed wh
 | N2 | N20 march, corrected mesh | job 11802578, restartable | `$SCRATCH/nl_blade/n20` |
 | N3 | reads N1 - N5 (box, flat_cut, panel, axis) | waits N2 | |
 | N4 | N30 | waits N2 | |
-| M1 | inventory: options (done), existing documentation (running) | running | |
+| M1 | inventories: options, existing documentation | done | L3 |
 | M2 | defaults in the code = the options with the best validated results; decisions in "M2 decisions" below | running | `src/aeroelast` |
-| M3 | user guide, configuration reference, theory / developer guide, README, in English, for human readers | waits M1, M2 | `docs/` |
-| M4 | validation report with configurations, tables and figures, failures included | waits D5, N3 | `docs/` |
+| M3 | installation guide and theory chapters | running | `docs/getting-started/`, `docs/theory/` |
+| M5 | user guide with two examples that run (one without preCICE), configuration and command reference | waits M2 | `docs/user-guide/`, `docs/reference/`, `examples/` |
+| M6 | developer guide, README, documentation index, changelog, citation file; superseded and Spanish records moved out of the reader's path | waits M3 - M5 | |
+| M4 | validation report with configurations, tables and figures, failures included: chapters elements to rigid aerodynamics running; coupled, dynamic and nonlinear chapters wait D5, N3 | running | `docs/validation-report/` |
 
 ## M2 decisions (2026-12-28, S2 S3)
 Method options become the validated value; case data never gets a silent default.
@@ -44,3 +46,5 @@ Tracked case files without these keys are pinned to the old values, so that a st
   steps and was removed.
 - L2 (2026-12-28) G1 read: rigid 1P increment agrees with quasi-steady AeroDyn (torque +0.66 % / -0.12 deg, thrust +1.61 % / -0.11 deg) and fails in phase against the
   pre-set UA_Mod 3 reference (5.60 / 4.35 deg, limit 2.9). Attribution runs declared in ADDENDUM_2 before any coupled result. G3 passes (0.14 %, 0.12 deg at most).
+- L3 (2026-12-28) Inventories read. No publishable figure exists (dead links; the old plot inputs are the invalid mirrored-twist campaign); no runnable example ships; README
+  states L5 open. Layout: `docs/getting-started`, `docs/user-guide`, `docs/reference`, `docs/theory`, `docs/developer`, `docs/validation-report`.
