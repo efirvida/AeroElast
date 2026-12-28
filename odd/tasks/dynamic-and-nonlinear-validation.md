@@ -23,7 +23,7 @@ Follows the closure of L5 (`l5-two-way.md` L317, L331, L332). L5 stays closed wh
 | M1 | inventories: options, existing documentation | done | L3 |
 | M2 | defaults in the code = the options with the best validated results; decisions in "M2 decisions" below | running | `src/aeroelast` |
 | M3 | installation guide and theory chapters | done, reviewed by the parent | `docs/getting-started/`, `docs/theory/` |
-| M7 | defects found while the theory was checked against the code (list in L4) | running | `src/aeroelast/solvers/fsi/rotor.py` |
+| M7 | defects found while the theory was checked against the code (list in L4) | done, 5d545642; (d) in Rust pending; `n_blades` from YAML pending | `src/aeroelast/solvers/fsi/rotor.py` |
 | M5 | user guide with two examples that run (one without preCICE), configuration and command reference | waits M2 | `docs/user-guide/`, `docs/reference/`, `examples/` |
 | M6 | developer guide, README, documentation index, changelog, citation file; superseded and Spanish records moved out of the reader's path | waits M3 - M5 | |
 | M4 | validation report with configurations, tables and figures, failures included: chapters elements to rigid aerodynamics running; coupled, dynamic and nonlinear chapters wait D5, N3 | running | `docs/validation-report/` |
@@ -59,3 +59,9 @@ Tracked case files without these keys are pinned to the old values, so that a st
 - L5 (2026-12-28, S4) First figure read critically (`logs/dyn_shear/fig/rigid.png`): the uniform-wind panels showed another phase and almost twice the amplitude in our blade torque. The difference
   is a pure cosine of the azimuth (0.349 MN m at -0.1 deg) and disappears with AeroDyn's Skew_Mod 0 (ours +0.4 %, -0.3 deg): `logs/dyn_shear/SKEW.md`. The reason given in PRESET.md for comparing
   increments is now measured, not assumed.
+- L6 (2026-12-28) OpenFAST flexible, UA_Mod 0, mu x 6 read (`logs/dyn_shear/flex_openfast.txt`, `fig/flex_openfast.png`): periodic (drift 1e-4 or less), no self-excitation. Unsteady airfoil aerodynamics
+  delays the shear increment by 5.19 deg (torque), 4.28 (thrust), 2.54 (tip flap), 3.25 (edge) and lowers its amplitude by 2.1 - 2.9 %. EXPECTATION stated before the coupled run is read: against the
+  pre-set reference ours should lead by about those angles; against the quasi-steady deck it should pass if structure and coupling are right. Figure read: the edge motion of the lightly damped deck still
+  rings until about 45 s, so the edge row is taken from the last two turns only, as pre-set.
+- L7 (2026-12-28) M7 done and committed (5d545642). Nonlinear march at 65 % of the centrifugal load, where the old mesh failed between 66 and 75 %.
+

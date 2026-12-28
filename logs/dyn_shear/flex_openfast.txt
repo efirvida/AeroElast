@@ -1,0 +1,4 @@
+torque UA3 1.6063e+06 @ -27.84 | UA3 mu6 1.6016e+06 @ -27.70 | UA0 mu6 1.6377e+06 @ -22.51 | UA3-UA0 at mu6: amp -2.20 % phase -5.19 deg drift ['1e-04', '3e-05']
+thrust UA3 74427 @ -24.67 | UA3 mu6 74230 @ -24.50 | UA0 mu6 75845 @ -20.22 | UA3-UA0 at mu6: amp -2.13 % phase -4.28 deg drift ['2e-04', '2e-05']
+flap UA3 1.5572 @ -31.53 | UA3 mu6 1.5508 @ -31.94 | UA0 mu6 1.5965 @ -29.40 | UA3-UA0 at mu6: amp -2.86 % phase -2.54 deg drift ['4e-06', '9e-07']
+edge UA3 0.30049 @ 149.49 | UA3 mu6 0.29951 @ 149.07 | UA0 mu6 0.30774 @ 152.32 | UA3-UA0 at mu6: amp -2.67 % phase -3.25 deg drift ['8e-05', '3e-05']
