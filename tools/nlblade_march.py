@@ -20,27 +20,53 @@ MU_PATH = (0.25, 0.5, 0.65, 0.8, 0.9, 1.0)
 LAM_PATH = (0.02, 0.05, 0.1, 0.2, 0.35, 0.5, 0.65, 0.8, 0.9, 1.0)
 
 
-def newton(u0, residual, solve, ref, rtol, max_it, log=None, grow=1e3):
-    """Full Newton; ``None`` when it does not converge."""
+def newton(u0, residual, solve, ref, rtol, max_it, log=None, grow=1e3, keep=0.0):
+    """Newton iterations; ``None`` when they do not converge.
+
+    ``keep`` > 0 reuses the factorised tangent while each iteration lowers the residual below ``keep`` times the previous one:
+    a tangent of the blade costs 60 s and a residual 1.4 s. The converged state is the same, only the path to it differs.
+    ``max_it`` counts tangents.
+    """
     u, R = u0.copy(), residual(u0)
     r = float(np.linalg.norm(R))
-    for it in range(max_it):
+    fresh, tangents, it = True, 0, 0
+    while True:
         if log:
             log(it, r / ref)
         if r <= rtol * ref:
             return u
+        if fresh and tangents >= max_it:
+            return None
+        tangents += fresh
         # the full step even when the residual rises: a membrane-dominated shell goes through |R| 25 times larger before it
         # converges (T56), and a backtracking on |R| then takes only tiny steps (0.529 -> 0.464 in the first smoke run)
-        trial = u + solve(u, -R)
+        trial = u + (solve(u, -R) if fresh or not keep else solve.again(-R))
         Rt = residual(trial)
         rt = float(np.linalg.norm(Rt))
+        it += 1
         if not np.isfinite(rt) or rt > grow * max(ref, r):
             return None
+        if not fresh and rt > r:  # the old tangent is worn out: drop the step and refresh
+            fresh = True
+            continue
+        fresh = not keep or rt > keep * r
         u, R, r = trial, Rt, rt
-    return u if r <= rtol * ref else None
 
 
-def pseudo_time(u0, residual, solve, mass, ref, rtol, tau0, max_steps, log=None, inner_it=12, on_state=None):
+class _Shifted:
+    """``solve`` of the pseudo-time step: the same tangent plus ``diag``."""
+
+    def __init__(self, solve, diag):
+        self.solve, self.diag = solve, diag
+
+    def __call__(self, u, rhs):
+        return self.solve(u, rhs, self.diag)
+
+    def again(self, rhs):
+        return self.solve.again(rhs)
+
+
+def pseudo_time(u0, residual, solve, mass, ref, rtol, tau0, max_steps, log=None, inner_it=12, on_state=None, keep=0.0):
     """Backward Euler of ``mass du/dtau = -residual(u)`` to a rest state; ``tau`` grows with success and shrinks with failure.
 
     ``solve(u, rhs, diag)`` solves ``(K_T(u) + diag) du = rhs``. Returns ``(u, converged)``; ``u`` satisfies the unmodified
@@ -54,7 +80,8 @@ def pseudo_time(u0, residual, solve, mass, ref, rtol, tau0, max_steps, log=None,
         if r <= rtol:
             return u, True
         diag, base = mass / tau, u
-        out = newton(base, lambda v: residual(v) + diag * (v - base), lambda v, rhs: solve(v, rhs, diag), ref, max(rtol, 1e-3 * r), inner_it)
+        shifted = _Shifted(solve, diag)
+        out = newton(base, lambda v: residual(v) + diag * (v - base), shifted, ref, max(rtol, 1e-3 * r), inner_it, keep=keep)
         if out is None:
             tau *= 0.2
             if tau < tau0 * 1e-9:
@@ -84,6 +111,60 @@ def advance(u, a, b, equilibrium, halvings=3):
     return u, b, True
 
 
+class Factorised:
+    """``(K_T(u) + mu K_SP + diag) du = rhs`` on the free DOFs, MUMPS; ``again`` reuses the last factorisation.
+
+    ``K_T`` is kept between calls at the same state, so a new ``diag`` (another pseudo-time step) costs a factorisation only.
+    """
+
+    def __init__(self, asm, free, ksp_triplets, mu, deadline, budget, counts):
+        self.asm, self.free, self.triplets, self.mu = asm, free, ksp_triplets, mu
+        self.deadline, self.budget, self.counts = deadline, budget, counts
+        self.at = self.matrix = self.ksp = None
+
+    def __call__(self, uf, rhs, diag=None):
+        from petsc4py import PETSc
+
+        if time.time() > self.deadline:
+            raise self.budget
+        if self.at is None or not np.array_equal(self.at, uf):
+            u = np.zeros(self.asm.dofs_count)
+            u[self.free] = uf
+            r, c, v = self.asm._rust.assemble_kt(np.ascontiguousarray(u))
+            rows, cols, vals = self.triplets
+            full = self.asm._coo_to_petsc(np.concatenate([np.asarray(r, np.int64), rows]), np.concatenate([np.asarray(c, np.int64), cols]),
+                                          np.concatenate([np.asarray(v, float), self.mu * vals]))
+            index = PETSc.IS().createGeneral(self.free.astype(PETSc.IntType))
+            self.matrix, self.at = full.createSubMatrix(index, index), uf.copy()
+            full.destroy()
+            self.counts[0] += 1
+        A = self.matrix.copy()
+        if diag is not None:
+            shift = A.createVecLeft()
+            shift.setArray(diag)
+            A.setDiagonal(shift, addv=PETSc.InsertMode.ADD_VALUES)
+            A.assemble()
+        if self.ksp is not None:
+            self.ksp.destroy()
+        self.ksp = PETSc.KSP().create()
+        self.ksp.setOperators(A)
+        self.ksp.setType("preonly")
+        self.ksp.getPC().setType("lu")
+        self.ksp.getPC().setFactorSolverType("mumps")
+        self.ksp.setErrorIfNotConverged(True)
+        return self.again(rhs)
+
+    def again(self, rhs):
+        x, b = self.ksp.getOperators()[0].createVecs()
+        b.setArray(rhs)
+        self.ksp.solve(b, x)
+        return x.getArray().copy()
+
+
+#: an iteration that lowers the residual by this factor keeps its tangent
+KEEP = 0.5
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--tag", choices=("n20", "n30"), required=True)
@@ -100,7 +181,6 @@ def main() -> int:
     import l5_oneway_bd_parity as bp
     import l5tw_t5d_cross as X5
     import l5tw_t8_core as C8
-    import l5tw_t8_run as R8
     import l5tw_t133_split as T133
     from scipy.sparse import coo_matrix
 
@@ -123,8 +203,7 @@ def main() -> int:
     # the applied load of PRESET.md is the whole one, centrifugal and aerodynamic; with the aerodynamic part alone the round-off floor
     # of f_int (5e-3 N) sits at 1.06e-6 and a converged state is refused (first attempt, job 11802578)
     ref = float(np.linalg.norm((f_cf0 + f_aero)[free]))
-    solver = R8.TangentSolver(asm, ksp)
-    dofs = np.arange(n, dtype=np.int64)
+    counts = [0]
     a.work.mkdir(parents=True, exist_ok=True)
     log_path = a.work / "march.json"
     doc = json.loads(log_path.read_text()) if log_path.exists() else {"mesh": info, "load_norm_N": ref, "states": []}
@@ -140,27 +219,13 @@ def main() -> int:
             fint = np.asarray(asm._rust.assemble_fint(np.ascontiguousarray(u), True), float)
             return (fint - mu * f_cf0 + mu * (Ksp @ u) - lam * f_aero)[free]
 
-        def solve(uf, rhs, diag=None):
-            if time.time() - t0 > a.budget_s:
-                raise Budget
-            u = np.zeros(n)
-            u[free] = uf
-            v = mu * ksp[2]
-            if diag is None:
-                solver.ksp_triplets = (ksp[0], ksp[1], v)
-            else:
-                full = np.zeros(n)
-                full[free] = diag
-                solver.ksp_triplets = (np.concatenate([ksp[0], dofs]), np.concatenate([ksp[1], dofs]), np.concatenate([v, full]))
-            b = np.zeros(n)
-            b[free] = rhs
-            return solver(u, b, free)[free]
+        solve = Factorised(asm, free, ksp, mu, t0 + a.budget_s, Budget, counts)
 
         def run(uf, robust):
             tag = f"mu {mu:.4f} lam {lam:.4f}"
             if not robust:
-                return newton(uf, full_residual, solve, ref, a.rtol, 14, log=lambda i, r: stamp(f"{tag} newton {i} residual {r:.3e} (LU {solver.n_factor})"))
-            out, ok = pseudo_time(uf, full_residual, solve, mass[free], ref, a.rtol, 1e-2, 60, log=lambda i, tau, r: stamp(f"{tag} pseudo-time {i} tau {tau:.2e} residual {r:.3e}"),
+                return newton(uf, full_residual, solve, ref, a.rtol, 14, log=lambda i, r: stamp(f"{tag} newton {i} residual {r:.3e} (tangents {counts[0]})"), keep=KEEP)
+            out, ok = pseudo_time(uf, full_residual, solve, mass[free], ref, a.rtol, 1e-2, 200, keep=KEEP, log=lambda i, tau, r: stamp(f"{tag} pseudo-time {i} tau {tau:.2e} residual {r:.3e}"),
                                   on_state=lambda v: np.save(a.work / "pseudo_last.npy", v))
             return out if ok else None
 

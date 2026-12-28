@@ -59,3 +59,34 @@ def test_advance_uses_the_robust_solver_only_after_the_halvings():
 def test_advance_reports_the_last_level_reached_when_everything_fails():
     u, got, ok = nl.advance(0, 0.0, 1.0, lambda u, level, robust: u if level <= 0.25 else None, halvings=3)
     assert not ok and got == 0.25
+
+
+class _Counting:
+    """The truss tangent with a kept value, counting how often it is formed."""
+
+    def __init__(self):
+        self.formed, self.k = 0, None
+
+    def __call__(self, u, rhs, diag=0.0):
+        self.formed += 1
+        self.k = tangent(u) + diag
+        return rhs / self.k
+
+    def again(self, rhs):
+        return rhs / self.k
+
+
+def test_a_kept_tangent_reaches_the_same_state_with_fewer_tangents():
+    residual, _ = problem(0.8 * LIMIT)
+    every, kept = _Counting(), _Counting()
+    a = nl.newton(np.zeros(1), residual, every, LIMIT, 1e-12, 60)
+    b = nl.newton(np.zeros(1), residual, kept, LIMIT, 1e-12, 60, keep=0.5)
+    assert b[0] == pytest.approx(a[0], rel=1e-9) and kept.formed < every.formed
+
+
+def test_pseudo_time_with_a_kept_tangent_crosses_the_snap_through_too():
+    p = 1.2 * LIMIT
+    residual, _ = problem(p)
+    start = nl.newton(np.zeros(1), problem(0.95 * LIMIT)[0], _Counting(), LIMIT, 1e-12, 30)
+    u, ok = nl.pseudo_time(start, residual, _Counting(), np.ones(1), LIMIT, 1e-10, 1.0, 400, keep=0.5)
+    assert ok and u[0] > 2 * H and fint(u[0]) == pytest.approx(p, rel=1e-8)
