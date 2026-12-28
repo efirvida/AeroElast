@@ -1,0 +1,31 @@
+--------------------------------------------------------------------------
+WARNING: There was an error initializing an OpenFabrics device.
+
+  Local host:   sdumont18
+  Local device: mlx5_0
+--------------------------------------------------------------------------
+1. distorted roof with the pattern of Fig. 17(b): axial ratios 1:2:..:N, opposite on crown and free edge. Published MITC4 0.9389 0.9607 0.9831, MITC4+ 1.040 0.9973 0.9942
+  plain MITC4              0.7819 0.9011 0.9663
+  code                     0.6246 0.8156 0.9369
+  old + (b)                0.6507 0.8242 0.9380
+  new membrane + V^D       0.8507 0.9380 0.9783
+  new membrane + (a)       0.9637 0.9795 0.9901
+  new membrane + (b)       0.8724 0.9427 0.9787
+  new membrane + (d)       0.8583 0.9407 0.9786
+  new membrane, off        0.9594 0.9793 0.9901
+2. closed box of tests/test_box_torsion_bending_benchmark.py (nx 8, ny 80): GJ/exact, EI/exact, and K against the code
+  rust 1.0001 1.0109
+  code                     1.0001 1.0109   |K-K_code|/|K| 0e+00
+  old + (b)                1.0001 1.0109   |K-K_code|/|K| 0e+00
+  new membrane + V^D       1.0001 1.0065   |K-K_code|/|K| 6e-02
+  new membrane + (a)       1.0001 1.0065   |K-K_code|/|K| 6e-02
+  new membrane + (b)       1.0001 1.0065   |K-K_code|/|K| 6e-02
+  new membrane + (d)       1.0001 1.0065   |K-K_code|/|K| 6e-02
+  new membrane, off        1.0001 1.0050   |K-K_code|/|K| 6e-02
+3. folded plate cantilever (two 1 m wide strips, length 4, h 0.02, end moment about the span axis-normal of strip 1): tip rotation, coarse / fine
+  fold 15 deg, n=2: code 0.949; old + (b) 0.947; new membrane + V^D 0.975; new membrane + (a) 0.988; new membrane + (b) 0.971; new membrane + (d) 0.969; new membrane, off 0.988
+  fold 15 deg, n=4: code 0.984; old + (b) 0.985; new membrane + V^D 0.993; new membrane + (a) 0.997; new membrane + (b) 0.993; new membrane + (d) 0.993; new membrane, off 0.997
+  fold 45 deg, n=2: code 0.982; old + (b) 0.982; new membrane + V^D 0.986; new membrane + (a) 0.986; new membrane + (b) 0.986; new membrane + (d) 0.986; new membrane, off 0.987
+  fold 45 deg, n=4: code 0.994; old + (b) 0.994; new membrane + V^D 0.995; new membrane + (a) 0.995; new membrane + (b) 0.995; new membrane + (d) 0.995; new membrane, off 0.996
+  fold 90 deg, n=2: code 0.987; old + (b) 0.987; new membrane + V^D 0.987; new membrane + (a) 0.987; new membrane + (b) 0.987; new membrane + (d) 0.987; new membrane, off 0.988
+  fold 90 deg, n=4: code 0.995; old + (b) 0.995; new membrane + V^D 0.996; new membrane + (a) 0.996; new membrane + (b) 0.996; new membrane + (d) 0.996; new membrane, off 0.996

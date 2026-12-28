@@ -27,7 +27,8 @@ Follows the closure of L5 (`l5-two-way.md` L317, L331, L332). L5 stays closed wh
 | M5 | user guide with two examples that run (one without preCICE), configuration and command reference | waits M2 | `docs/user-guide/`, `docs/reference/`, `examples/` |
 | M6 | developer guide, README, documentation index, changelog, citation file; superseded and Spanish records moved out of the reader's path | waits M3 - M5 | |
 | M4 | validation report: elements to rigid aerodynamics and analytic cases written, 21 figures read critically; coupled, dynamic and nonlinear chapters wait D5, N3 | first part done | `docs/validation-report/` |
-| E1 | the quadrilateral shell is stiffer than published MITC4 (not only MITC4+) on coarse curved meshes: Scordelis-Lo 0.772 / 0.908 / 0.970 at 4 / 8 / 16 per side against 1.048 / 1.005 / 0.997 (MITC4+) and 0.943 at 4 (MITC4); the triangle matches | running | `logs/quad_element/` |
+| E1 | why the quadrilateral shell is stiffer than published on coarse curved meshes | done (L9, L10) | `logs/quad_element/` |
+| E2 | the 2025 membrane field (Eq. 24b) in the quadrilateral, linear and nonlinear, on branch `element/membrane-2025` in its own worktree with its own build; element and blade anchors before / after; ADOPTION IS THE USER'S DECISION | running | worktree `fem-shell-membrane` |
 
 ## M2 decisions (2026-12-28, S2 S3)
 Method options become the validated value; case data never gets a silent default.
@@ -72,4 +73,7 @@ Tracked case files without these keys are pinned to the old values, so that a st
   nodal bending rotation has a component along it and is charged at membrane stiffness. With the term off the roof gives 0.945 / 0.973 / 0.989, the published MITC4 curve (0.943 / 0.973 / 0.989). Effect on the N20
   blade with the term x 0.1: deflections <= +0.21 %, twist <= +0.30 %, first 8 frequencies <= -0.10 %: no conclusion of L3 - L5 depends on it. The term cannot be removed (flat one-element-deep cantilever 0.997 -> 0.666).
   A bare factor 0.1 is NOT adopted: a correction with a physical basis is being tried first. Any change is in Rust, needs a rebuild and the re-measure of the L1 - L3 anchors, and is the user's decision.
-
+- L10 (2026-12-28) L9 corrected: the drill term leaking bending accounts for about a fifth of the roof loss. The main cause is the membrane field: the code uses Eq. 27 of the 2017 paper; the 2025 paper (whose drill term the
+  code has) uses an improved one, Eq. 24b. With 24b and no drill the port reproduces published MITC4+ (1.049 / 1.006 / 0.997 / 0.996 against 1.048 / 1.005 / 0.997 / 0.996); with 24b and the drill as coded
+  0.958 / 0.979 / 0.990. N20 blade: tip deflection <= +0.21 %, twist <= 0.03 %, first 12 frequencies <= 0.08 %. UNEXPLAINED: in the paper the drill lowers the roof error slightly, in our code it raises it;
+  the variant with the nodal director behaves like the paper but strains under rigid rotation (7e-3).

@@ -1,0 +1,52 @@
+
+port of code still 0.7724: 0.7724
+
+1. improved membrane (2025 Eq. 24b), drill off, against published MITC4+ 1.048 1.005 0.9973 0.9958 / 0.3904 0.7548 0.9313 0.9878
+roof 1.0489 1.0056 0.9973 0.9958
+cyl 0.3826 0.7528 0.9315 0.9885
+
+2. roof and cylinder, N=4 8 16
+plus V^D, Eq. 6f (code)         0.7724 0.9077 0.9701  | 0.3314 0.7143 0.9182  |
+plus a  th.n_i                  0.9500 0.9740 0.9889  | 0.3314 0.7166 0.9224  |
+plus b  (th-W).n_i              0.8081 0.9139 0.9707  | 0.3314 0.7077 0.9166  |
+plus nonorth th.n_i/(n_i.V^D)   0.9500 0.9740 0.9889  | 0.3314 0.7166 0.9224  |
+plus d  dth.n_edge              0.8037 0.9133 0.9706  | 0.3314 0.7073 0.9165  |
+plus25 V^D, Eq. 6f (code)         0.9580 0.9786 0.9903  | 0.3583 0.7354 0.9263  |
+plus25 a  th.n_i                  1.0333 1.0011 0.9962  | 0.3583 0.7347 0.9283  |
+plus25 b  (th-W).n_i              0.9841 0.9821 0.9906  | 0.3583 0.7289 0.9252  |
+plus25 nonorth th.n_i/(n_i.V^D)   1.0333 1.0011 0.9962  | 0.3583 0.7347 0.9283  |
+plus25 d  dth.n_edge              0.9774 0.9814 0.9905  | 0.3583 0.7282 0.9250  |
+
+3. zero modes (eig < 1e-10 max) [and smallest nonzero/max]; rigid residual |K R|/|K|; asymmetry
+V^D, Eq. 6f (code)         flat 8[1e-05] rb 2e-16; distorted 7[1e-06] rb 2e-16; warped 7[1e-06] rb 1e-16; fold 15 7[5e-06] rb 3e-16; fold 90 6[5e-06] rb 1e-16; cylinder 4x4 7[1e-06] rb 1e-16 ; asym 4e-17
+a  th.n_i                  flat 8[1e-05] rb 2e-16; distorted 7[1e-06] rb 2e-16; warped 7[1e-06] rb 7e-03; fold 15 7[5e-06] rb 2e-03; fold 90 6[5e-06] rb 1e-16; cylinder 4x4 5[4e-10] rb 5e-05 ; asym 4e-17
+b  (th-W).n_i              flat 8[1e-05] rb 2e-16; distorted 7[1e-06] rb 2e-16; warped 7[1e-06] rb 3e-16; fold 15 7[5e-06] rb 2e-16; fold 90 6[5e-06] rb 1e-16; cylinder 4x4 7[1e-06] rb 1e-16 ; asym 2e-17
+nonorth th.n_i/(n_i.V^D)   flat 8[1e-05] rb 2e-16; distorted 7[1e-06] rb 2e-16; warped 7[1e-06] rb 7e-03; fold 15 7[5e-06] rb 2e-03; fold 90 6[5e-06] rb 1e-16; cylinder 4x4 5[4e-10] rb 5e-05 ; asym 4e-17
+d  dth.n_edge              flat 8[1e-05] rb 2e-16; distorted 7[1e-06] rb 2e-16; warped 7[8e-08] rb 1e-16; fold 15 6[2e-08] rb 3e-16; fold 90 6[5e-06] rb 1e-16; cylinder 4x4 6[2e-09] rb 1e-16 ; asym 4e-17
+drill x0.1                 flat 8[1e-05] rb 2e-16; distorted 7[1e-08] rb 2e-16; warped 7[1e-08] rb 1e-16; fold 15 7[5e-06] rb 3e-16; fold 90 6[5e-06] rb 1e-16; cylinder 4x4 7[8e-07] rb 1e-16 ; asym 4e-17
+
+4. patch tests, max interior error: exx eyy exy kxx kyy kxy
+plus V^D, Eq. 6f (code)         2e-16 3e-16 2e-16 4e-13 1e-13 3e-13
+plus a  th.n_i                  2e-16 3e-16 2e-16 4e-13 1e-13 3e-13
+plus b  (th-W).n_i              2e-16 3e-16 2e-16 4e-13 1e-13 3e-13
+plus nonorth th.n_i/(n_i.V^D)   2e-16 3e-16 2e-16 4e-13 1e-13 3e-13
+plus d  dth.n_edge              2e-16 3e-16 2e-16 4e-13 1e-13 3e-13
+plus25 V^D, Eq. 6f (code)         2e-16 3e-16 4e-16 4e-13 1e-13 3e-13
+plus25 a  th.n_i                  2e-16 3e-16 4e-16 4e-13 1e-13 3e-13
+plus25 b  (th-W).n_i              2e-16 3e-16 4e-16 4e-13 1e-13 3e-13
+plus25 nonorth th.n_i/(n_i.V^D)   2e-16 3e-16 4e-16 4e-13 1e-13 3e-13
+plus25 d  dth.n_edge              2e-16 3e-16 4e-16 4e-13 1e-13 3e-13
+
+5. flat cantilever 10x1 in-plane tip shear / exact: rectangular, trapezoidal
+plus V^D, Eq. 6f (code)         0.9965 0.6512
+plus a  th.n_i                  0.9965 0.6512
+plus b  (th-W).n_i              0.9965 0.6512
+plus nonorth th.n_i/(n_i.V^D)   0.9965 0.6512
+plus d  dth.n_edge              0.9965 0.6512
+plus drill off                  0.6660 0.4844
+plus25 V^D, Eq. 6f (code)         0.9965 0.6019
+plus25 a  th.n_i                  0.9965 0.6019
+plus25 b  (th-W).n_i              0.9965 0.6019
+plus25 nonorth th.n_i/(n_i.V^D)   0.9965 0.6019
+plus25 d  dth.n_edge              0.9965 0.6019
+plus25 drill off                  0.9965 0.5862

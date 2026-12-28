@@ -1,0 +1,15 @@
+axial mirrored | plain MITC4            0.9508 0.9643 0.9841
+axial mirrored | code                   0.8334 0.9332 0.9770
+axial mirrored | new membrane + V^D     1.0049 0.9953 0.9948
+axial mirrored | new membrane + (b)     1.0379 0.9988 0.9951
+axial mirrored | new membrane, off      1.0529 1.0010 0.9951
+both | plain MITC4            0.6666 0.8508 0.9512
+both | code                   0.5415 0.7726 0.9227
+both | new membrane + V^D     0.7891 0.9218 0.9750
+both | new membrane + (b)     0.8310 0.9303 0.9761
+both | new membrane, off      0.8673 0.9469 0.9819
+both mirrored | plain MITC4            1.0282 1.0047 0.9966
+both mirrored | code                   1.1520 1.0665 1.0202
+both mirrored | new membrane + V^D     1.4080 1.1601 1.0466
+both mirrored | new membrane + (b)     1.4254 1.1614 1.0467
+both mirrored | new membrane, off      1.4791 1.1608 1.0436

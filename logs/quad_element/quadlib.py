@@ -22,7 +22,7 @@ def local_directors(x):
 def c2l(J):
     a=np.linalg.inv(J); a11,a12,a21,a22=a[0,0],a[0,1],a[1,0],a[1,1]
     return np.array([[a11**2,a21**2,a11*a21],[a12**2,a22**2,a12*a22],[2*a11*a12,2*a21*a22,a11*a22+a12*a21]])
-def element(x,vb,vs,E,nu,h,drill='full',dscale=1.,mem='plus',shear_k=1.,pen=1e-6,vpen=None,abd=None):
+def element(x,vb,vs,E,nu,h,drill='full',dscale=1.,mem='plus',shear_k=1.,pen=1e-6,vpen=None,abd=None,dmode='VD'):
     """24x24 stiffness in GLOBAL dofs. All vectors stay in global components (frame only enters the strain map)."""
     xr,xs,xd=XI@x/4,ET@x/4,(XI*ET)@x/4
     e3=unit(np.cross(xr,xs)); e1=x[1]-x[0]; e1=unit(e1-e1@e3*e3); e2=np.cross(e3,e1); e12=np.array([e1,e2])
@@ -41,6 +41,16 @@ def element(x,vb,vs,E,nu,h,drill='full',dscale=1.,mem='plus',shear_k=1.,pen=1e-6
     M=np.linalg.inv(np.array([xr,xs,e3])).T; cr,cs=xd@M[0],xd@M[1]; d=cr*cr+cs*cs-1
     a=[cr*(cr-1)/2/d,cr*(cr+1)/2/d,cs*(cs-1)/2/d,cs*(cs+1)/2/d,2*cr*cs/d]
     def membrane(r,s):
+        if mem=='plus25':
+            bil=a[0]*A+a[1]*Bq+a[2]*Cc+a[3]*Dd+a[4]*Ee
+            rc,sc,ql,sl=.5*(A+Bq)-bil,.5*(Cc+Dd)-bil,.5*(A-Bq),.5*(Cc-Dd)
+            def bar(p,q):   # strain at (p,q) in the constant centre basis, [rr,ss,rs]
+                e=np.array([rc+ql*q+bil*q*q,sc+sl*p+bil*p*p,Ee+.5*ql*p+.5*sl*q+bil*p*q])
+                P=np.linalg.inv(np.array([[1+cr*q,cs*q],[cr*p,1+cs*p]]))
+                return np.array([P[0,0]**2*e[0]+P[0,1]**2*e[1]+2*P[0,0]*P[0,1]*e[2],P[1,0]**2*e[0]+P[1,1]**2*e[1]+2*P[1,0]*P[1,1]*e[2]])
+            lam=j0/(np.cross(gr(s),gs(r))@(h/2*N(r,s)@vb)); f=np.sqrt(3)/2*lam
+            B=np.array([rc+f*s*(bar(0,G)[0]-bar(0,-G)[0]),sc+f*r*(bar(G,0)[1]-bar(-G,0)[1]),2*Ee])
+            return c2l(jl(0,0))@B
         if mem=='bil': B=cov(r,s)
         else: B=np.array([
           .5*(1-2*a[0]+s+2*a[0]*s*s)*A+.5*(1-2*a[1]-s+2*a[1]*s*s)*Bq+(s*s-1)*(a[2]*Cc+a[3]*Dd+a[4]*Ee),
@@ -70,11 +80,22 @@ def element(x,vb,vs,E,nu,h,drill='full',dscale=1.,mem='plus',shear_k=1.,pen=1e-6
     j0=np.cross(xr,xs)@(h/2*vs.mean(0))
     def drillB(r,s):
         j=np.cross(gr(s),gs(r))@(h/2*N(r,s)@vb); B=np.zeros((3,24))
+        ei=np.linalg.inv(jl(0,0)); p,q=dN(0,0); Wm=np.zeros((3,24))   # element rotation from displacements at the centre
+        if dmode=='b':
+            for i in range(4):
+                d1,d2=p[i]*ei[0,0]+q[i]*ei[1,0],p[i]*ei[0,1]+q[i]*ei[1,1]
+                Wm[:,6*i:6*i+3]=np.outer(e1,d2*e3)-np.outer(e2,d1*e3)+.5*np.outer(e3,d1*e2-d2*e1)
+        def rot(i):         # scalar drill rotation of node i (row over the 24 dofs)
+            v={'VD':e3,'a':vb[i],'b':vb[i],'nonorth':vb[i]/(vb[i]@e3)}[dmode]; R=-(v@Wm) if dmode=='b' else np.zeros(24)
+            R[6*i+3:6*i+6]+=v; return R
+        def diff(i,m):
+            if dmode!='edge': return rot(m)-rot(i)
+            v=unit(vb[i]+vb[m]); R=np.zeros(24); R[6*m+3:6*m+6]=v; R[6*i+3:6*i+6]=-v; return R
         for (i,m),(rm,sm),(hr,hs) in zip([(1,2),(2,3),(3,0),(0,1)],[(1,0),(0,1),(-1,0),(0,-1)],
               [(0,-s*(1+r)),(-r*(1+s),0),(0,-s*(1-r)),(-r*(1-s),0)]):
             xm=(x[i]-x[m])/8; c1=xm@-np.cross(gr(sm),e3); c2=xm@np.cross(gs(rm),e3)
             co=j0/j*np.array([hr*c1,-hs*c2,hs*c1-hr*c2])
-            B[:,6*m+3:6*m+6]+=np.outer(co,e3); B[:,6*i+3:6*i+6]-=np.outer(co,e3)
+            B+=np.outer(co,diff(i,m))
         return c2l(jl(0,0))@B
     Kt=np.zeros((24,24)); area=0
     for r in (-G,G):

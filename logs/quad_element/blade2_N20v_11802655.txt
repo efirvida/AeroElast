@@ -1,0 +1,22 @@
+slurmstepd: error: Unable to create TMPDIR [/tmp/gpnlIRZn/gaftlXDP]: No such file or directory
+slurmstepd: error: Setting TMPDIR to /tmp
+--------------------------------------------------------------------------
+WARNING: There is at least non-excluded one OpenFabrics device found,
+but there are no active ports detected (or Open MPI was unable to use
+them).  This is most certainly not what you wanted.  Check your
+cables, subnet manager configuration, etc.  The openib BTL will be
+ignored for this job.
+
+  Local host: sdumont6189
+--------------------------------------------------------------------------
+[   4s] v2 mesh: mesher=gmsh chord N=20 AR=1 min_band=2/1.0 eta=(0.0, 1.0) skin=mid nodes=38485 elements=39648 sections=33029 cache=f3448ebee8934412 env=none
+[   9s] rust K, M; quads 39485 tri 163
+[ 219s] element matrices
+[ 222s] port against rust, rows without triangles: max|dK|/max|K| = 5.5e-11
+[ 275s] variant: code | residual 2.7e-11
+    {'flap_tip': '8.5082 (+0.000 %)', 'edge_tip': '3.8518 (+0.000 %)', 'distr_tip': '8.5879 (+0.000 %)', 'torque_twist50': '0.477188 (+0.000 %)', 'distr_twist50': '-0.845873 (+0.000 %)', 'torque_twist70': '1.71701 (+0.000 %)', 'distr_twist70': '-2.24619 (+0.000 %)', 'torque_twist90': '7.07765 (+0.000 %)', 'distr_twist90': '-5.96727 (+0.000 %)', 'work_flap': '425410 (+0.000 %)', 'work_edge': '192590 (+0.000 %)', 'work_torque': '695858 (+0.000 %)', 'work_distr': '677397 (+0.000 %)', 'f1': '0.518114 (+0.000 %)', 'f2': '0.684337 (+0.000 %)', 'f3': '1.48086 (+0.000 %)', 'f4': '2.06659 (+0.000 %)', 'f5': '2.86099 (+0.000 %)', 'f6': '3.85871 (+0.000 %)', 'f7': '4.12135 (+0.000 %)', 'f8': '4.36079 (+0.000 %)', 'f9': '4.59689 (+0.000 %)', 'f10': '4.68679 (+0.000 %)', 'f11': '4.85118 (+0.000 %)', 'f12': '5.11098 (+0.000 %)'}
+[ 323s] variant: new membrane + V^D | residual 3.8e-11
+    {'flap_tip': '8.5191 (+0.128 %)', 'edge_tip': '3.85999 (+0.213 %)', 'distr_tip': '8.59106 (+0.037 %)', 'torque_twist50': '0.477204 (+0.003 %)', 'distr_twist50': '-0.846065 (+0.023 %)', 'torque_twist70': '1.71703 (+0.001 %)', 'distr_twist70': '-2.24654 (+0.015 %)', 'torque_twist90': '7.07656 (-0.015 %)', 'distr_twist90': '-5.96815 (+0.015 %)', 'work_flap': '425955 (+0.128 %)', 'work_edge': '192999 (+0.213 %)', 'work_torque': '708159 (+1.768 %)', 'work_distr': '677658 (+0.039 %)', 'f1': '0.518007 (-0.021 %)', 'f2': '0.683985 (-0.051 %)', 'f3': '1.48057 (-0.019 %)', 'f4': '2.06508 (-0.073 %)', 'f5': '2.86022 (-0.027 %)', 'f6': '3.85835 (-0.009 %)', 'f7': '4.11813 (-0.078 %)', 'f8': '4.35986 (-0.021 %)', 'f9': '4.59602 (-0.019 %)', 'f10': '4.68546 (-0.029 %)', 'f11': '4.84967 (-0.031 %)', 'f12': '5.10813 (-0.056 %)'}
+[ 371s] variant: new membrane + (b) | residual 2.6e-11
+    {'flap_tip': '8.52003 (+0.139 %)', 'edge_tip': '3.86006 (+0.215 %)', 'distr_tip': '8.59108 (+0.037 %)', 'torque_twist50': '0.477204 (+0.003 %)', 'distr_twist50': '-0.846062 (+0.022 %)', 'torque_twist70': '1.71702 (+0.001 %)', 'distr_twist70': '-2.24653 (+0.015 %)', 'torque_twist90': '7.07653 (-0.016 %)', 'distr_twist90': '-5.9682 (+0.016 %)', 'work_flap': '426002 (+0.139 %)', 'work_edge': '193003 (+0.215 %)', 'work_torque': '709941 (+2.024 %)', 'work_distr': '677659 (+0.039 %)', 'f1': '0.518007 (-0.021 %)', 'f2': '0.683986 (-0.051 %)', 'f3': '1.48057 (-0.019 %)', 'f4': '2.06508 (-0.073 %)', 'f5': '2.86021 (-0.027 %)', 'f6': '3.85836 (-0.009 %)', 'f7': '4.11813 (-0.078 %)', 'f8': '4.35985 (-0.022 %)', 'f9': '4.59601 (-0.019 %)', 'f10': '4.68544 (-0.029 %)', 'f11': '4.84965 (-0.031 %)', 'f12': '5.10805 (-0.057 %)'}
+slurmstepd: error: *** JOB 11802655 ON sdumont6189 CANCELLED AT 2026-12-28T15:39:07 ***
