@@ -131,10 +131,9 @@ $2T/3$, and the fallback then stays active.
 > are the load of one blade. Multiply their mean by the number of blades to compare with rotor data. The BEM's own report,
 > `bem_report.csv`, refers to the whole rotor.
 >
-> The number of blades is taken as 3 and is written in the column `Blade Count [-]`. The case file has no input for it: only
-> code that builds the solver itself can set `n_blades` in `solver_params["performance"]`. If the mesh already contains the
-> complete rotor, divide the three coefficients and the rotor-equivalent powers by three. In files written by earlier versions
-> the coefficients contain the load of one blade only.
+> The number of blades is `solver.rotor.n_blades`: 3 when it is not given, or 1 for a `RotorMesh`, which already contains every
+> blade. It is written in the column `Blade Count [-]`. In files written by earlier versions the coefficients contain the load of
+> one blade only.
 
 ## Limits
 

@@ -488,6 +488,7 @@ class RotorConfig:
     def to_dict(self) -> Dict[str, Any]:
         """Convert to the dict format expected by the rotor solver."""
         d: Dict[str, Any] = {
+            "n_blades": self.n_blades,
             "omega": self.omega,
             "omega_ramp_time": self.omega_ramp_time,
             "shaft_torque": self.shaft_torque,
