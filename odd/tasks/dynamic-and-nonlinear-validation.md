@@ -19,10 +19,24 @@ Follows the closure of L5 (`l5-two-way.md` L317, L331, L332). L5 stays closed wh
 | N2 | N20 march, corrected mesh | job 11802578, restartable | `$SCRATCH/nl_blade/n20` |
 | N3 | reads N1 - N5 (box, flat_cut, panel, axis) | waits N2 | |
 | N4 | N30 | waits N2 | |
-| M1 | inventory: existing documentation; every option with its default and its production value | running | |
-| M2 | defaults in the code = the options with the best validated results (each change with its evidence and test) | waits M1 | |
+| M1 | inventory: options (done), existing documentation (running) | running | |
+| M2 | defaults in the code = the options with the best validated results; decisions in "M2 decisions" below | running | `src/aeroelast` |
 | M3 | user guide, configuration reference, theory / developer guide, README, in English, for human readers | waits M1, M2 | `docs/` |
 | M4 | validation report with configurations, tables and figures, failures included | waits D5, N3 | `docs/` |
+
+## M2 decisions (2026-12-28, S2 S3)
+Method options become the validated value; case data never gets a silent default.
+1. `bem.deformed_precurve`: false -> true (the flap channel; every validated two-way run has it on).
+2. `bem.cone_structure`: false -> true, both participants (no effect at precone 0; with precone, a BEM coned and a structure not coned is an inconsistent model).
+3. Fluid-side `skin_reference` of the gmsh blade mesh: `oml` -> `mid`, the solid side's default (two meshes of one interface must be the same surface).
+4. `web_min_thickness`: none -> 0.001 m for meshes built from a case YAML; the `GmshBladeMesh` class default stays off (every structural anchor builds through it).
+   Only if the three windIO v2 blades of the repository build with it; otherwise report and leave it.
+5. `elements.family`: SHELL when the generator is a blade or rotor mesh, PLANE otherwise.
+6. `bem.wind_speed`: 45 m/s silently -> required, with a clear error.
+7. `NonlinearStatic` from YAML fails when `continuation_steps` is omitted (the runner passes None): fix.
+8. Keys that are parsed and read by nothing (`solver_type`, `atol`, `rtol`, `stol`, `max_it`, `continuation`, `diagnostics_every`, `debug_interface`): a WARNING when a case sets one.
+9. `chord_divisions` stays mandatory (a blade mesh is never built without a stated size); templates carry 20, the converged value.
+Tracked case files without these keys are pinned to the old values, so that a stored case keeps its physics.
 
 ## Log
 - L1 (2026-12-28) Explorers: our BEM is quasi-steady and evaluated at the instantaneous azimuth; wind and pitch are constant, so shear is the only periodic case with no
