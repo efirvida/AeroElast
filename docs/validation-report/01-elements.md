@@ -71,6 +71,20 @@ For a user this means: on a curved shell, judge the mesh by refinement and do no
 reports. The blade meshes of [chapter 3](03-blade-structure.md) are fine enough for this not to matter, since they agree with
 CalculiX within about 1 %.
 
+**Why the quadrilateral starts so stiff.** The element combines two published ingredients. Its membrane strain field is that of Ko, Lee
+and Bathe (2017). Its drilling rotation, the rotation about the normal, is that of Ko, Bathe and Zhang
+([2025](https://doi.org/10.1016/j.compstruc.2024.107622)), who also revised the membrane field. We implemented the revised field in a
+separate branch to see what it changes:
+
+![Effect of the revised membrane field on curved and on flat distorted meshes](figures/elements_membrane_variant.png)
+
+On the two curved problems (left and centre) the revised field moves the curve onto the published MITC4 one. On flat distorted meshes
+(right) the present element reproduces the published element with the same ingredients, MITC4/D, within 0.06 %, while the revised one
+departs from the published MITC4+/D by up to 4 %; a roof with a mirrored distorted mesh even becomes 41 % too flexible at four elements
+per side. We could not reproduce the revised element from its printed equations, so **the code keeps the present field**. On the 15 MW
+blade the choice is immaterial: with 20 elements along the chord the revised field changes tip deflections by at most 0.21 %, twist by
+0.02 % and the first eight frequencies by 0.08 %.
+
 **The distorted meshes carry less weight.** The paper shows the pattern in a drawing, and this project chose, among several readings,
 the one that best reproduced the published pinched cylinder. The close agreement in that case, 0.04 %, is therefore partly a fit. The
 triangle does not match the paper on these meshes, by up to 14 % on the coarsest, which suggests that the pattern is still not the same.

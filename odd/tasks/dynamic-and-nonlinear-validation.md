@@ -29,7 +29,7 @@ Follows the closure of L5 (`l5-two-way.md` L317, L331, L332). L5 stays closed wh
 | M6 | developer guide, README, documentation index, changelog, citation file; superseded and Spanish records moved out of the reader's path | waits M3 - M5 | |
 | M4 | validation report: elements to rigid aerodynamics and analytic cases written, 21 figures read critically; coupled, dynamic and nonlinear chapters wait D5, N3 | first part done | `docs/validation-report/` |
 | E1 | why the quadrilateral shell is stiffer than published on coarse curved meshes | done (L9, L10) | `logs/quad_element/` |
-| E2 | the 2025 membrane field (Eq. 24b) in the quadrilateral, linear and nonlinear, on branch `element/membrane-2025` in its own worktree with its own build; element and blade anchors before / after; ADOPTION IS THE USER'S DECISION | running | worktree `fem-shell-membrane` |
+| E2 | the 2025 membrane field in the quadrilateral, measured before / after on branch `element/membrane-2025` (9b97a548) | done, NOT adopted (L12); the user may decide otherwise | worktree `fem-shell-membrane`, `logs/membrane_2025/` there |
 
 ## M2 decisions (2026-12-28, S2 S3)
 Method options become the validated value; case data never gets a silent default.
@@ -83,3 +83,6 @@ Tracked case files without these keys are pinned to the old values, so that a st
   ignored (the blade file decides); misspelled keys ignored in most blocks of the structure file. CRASHES: `BEMStandalone` after its CSV, `compute_stresses` / `compute_strains`, `write_results` on static
   results, `to_dict` without material, `BoxSurfaceMesh` after another mesh. The validated cases use none of these paths: they do not restart, clamp every DOF of the root, state the same hub radius and blade
   number as the blade file, and carry only known keys.
+- L12 (2026-12-28) E2 read, figure examined by the parent. Not adopted: curved coarse meshes improve (roof N=4 0.772 -> 0.958), but the present element IS the published MITC4/D on flat distorted meshes (within 0.06 %) and the
+  revised one misses the published MITC4+/D by up to 4 %, loses 7.5 % on a trapezoidal cantilever and is 41 % too soft on a mirrored distorted roof at N=4. The paper's Eq. (B.2) as printed fails the patch test (1.8e-3). Blade
+  N20: <= 0.21 %. Asking the authors would settle it. The report states this for the reader (chapter 1).
