@@ -20,6 +20,8 @@ RUNS = {
     "rig_s_ua0": ("rig", 0.2, 0.0025, 0, 1.0),
     "flex_u_mu6": ("flex", 0.0, 0.0025, 3, 6.0),
     "flex_s_mu6": ("flex", 0.2, 0.0025, 3, 6.0),
+    "flex_u_ua0_mu6": ("flex", 0.0, 0.0025, 0, 6.0),  # logs/dyn_shear/ADDENDUM_2.md
+    "flex_s_ua0_mu6": ("flex", 0.2, 0.0025, 0, 6.0),
 }
 AERO_CHANNELS = [f'"B{b}Aero{c}"' for b in (1, 2, 3) for c in ("Fx", "Fy", "Fz", "Mx", "My", "Mz", "Pwr")]
 
@@ -61,7 +63,8 @@ def build(source: Path, out: Path) -> None:
         deck = source / f"{kind}_dt0025"
         run = out / name
         if run.exists():
-            raise FileExistsError(run)
+            print(name, "exists, kept")
+            continue
         inner = "flex" if kind == "flex" else "rigid"
         run.mkdir(parents=True)
         (run / "common").symlink_to((deck / "common").resolve())
