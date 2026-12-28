@@ -13,7 +13,7 @@ Follows the closure of L5 (`l5-two-way.md` L317, L331, L332). L5 stays closed wh
 |---|---|---|---|
 | D1 | pre-set, decks, cases, reader (10 tests) | done, 806599dc | `logs/dyn_shear/PRESET.md`, `ADDENDUM_1.md`, `tools/dynshear_*.py` |
 | D2 | OpenFAST, 10 runs | job 11802577 | `$SCRATCH/dyn_shear/of` |
-| D3 | coupled shear runs N20 / N30 | jobs 11802573 / 11802574 | `$SCRATCH/dyn_shear/n20-*`, `n30-*` |
+| D3 | coupled shear runs N20 / N30 | N20 done (11802573) and read (L14); N30 running (11802574) | `$SCRATCH/dyn_shear/n20-11802573`, `n30-11802574` |
 | D4 | gate G1: rigid BEM azimuth sweep against rigid OpenFAST | not started | |
 | D5 | verdict S1 - S3, sensitivities | waits D2 - D4 | |
 | N1 | march tool with pseudo-time fallback (4 tests), pre-set | done, b940a02b | `logs/nl_blade/PRESET.md`, `tools/nlblade_march.py` |
@@ -90,3 +90,13 @@ Tracked case files without these keys are pinned to the old values, so that a st
   failed for every case and was the default of non-blade meshes: now refused, SHELL is the only family. OPEN, reported and not fixed: Rust double free in `static_linear.rs` when CG and GMRES both fail; the
   modal solver on some flat rectangular meshes finds a singular matrix (free rotation about the normal); `coupling.restart_max_time_gap` never reaches the solver; two misplaced keys in `parked_v50/solid_v50.yaml`; the
   coupling node order differs between processes. The long tests of M2 (11802636) run on a tree that changed under them: a full suite is needed at the end.
+- L14 (2026-12-28) COUPLED SHEAR, N20, against the pre-set reference (OpenFAST, UA_Mod 3), once-per-revolution increment due to shear: S1 blade torque -2.58 % / +0.69 deg PASS; S2 blade thrust +14.21 % / -2.25 deg
+  FAIL; S3 flap at 115.4 m +24.56 % / -5.84 deg FAIL; edge (diagnostic) +4.63 % / -6.06 deg. Against UA_Mod 0: torque -4.45 % / -4.63 deg, thrust +12.07 % / -6.71, flap +21.50 % / -7.98: ALL FAIL. THE EXPECTATION OF L6
+  WAS WRONG: the gap is not unsteady aerodynamics. S1 passes by compensation (OpenFAST's unsteady delay against our extra lag); do not quote it alone. Runs periodic (drift <= 1.4e-6 shear, 3e-4 uniform); figure read.
+  Verdict needs N30 (G4). Files: `logs/dyn_shear/coupled_n20.{txt,json}`, `fig/coupled_n20.png`, `fig/twist_n20.png`, `twist_to_load.txt`.
+  CAUSE, partly shown: our section twists 0.20 / 0.26 deg nose-UP with the load at 0.6 / 0.8 R, OpenFAST's 0.006 / 0.047 the other way. The STATIC shell responses of T133 (flap and edge loads scaled by the 1P / mean ratios of
+  thrust and torque, 0.115 and 0.245) give 0.20 / 0.30: it is the static bend-twist of the linear shell, not a dynamic defect; the same two limits as L5 (3.2 B, 3.3 C1), and an oscillating load meets them undiluted by the
+  pitching moment. NOT CLOSED: twist plus flap velocity, linearised in our BEM, leave 45 % of the thrust gap and 79 % of the torque gap unexplained (geometry feedback not included; the flap shape is assumed).
+  Consequence: the size of C1 on our own shell (task N2) now decides the dynamic result too. Root-search failures: one strip, a few windows, also inside the read window (t = 58.3 s): size not measured.
+- L15 (2026-12-28) Long tests after the default change (11802636): 1265 passed, 6 failed, all registered. The tree changed during the run (L13), so a full suite on the final tree is still due. The documentation worker (M6) was cut by a
+  usage limit with its moves staged and is resumed.

@@ -1,0 +1,25 @@
+BeamDyn nodes 51 around 114.07421819553785 116.99968909255728
+torque: drift ours u/s 1.7e-04 1.4e-06
+  increment 1P ours 1.5649e+06 @ -27.15 | unsteady 1.6063e+06 @ -27.84 | amp -2.58 % phase +0.69 deg PASS
+  increment 1P ours 1.5649e+06 @ -27.15 | quasi 1.6377e+06 @ -22.51 | amp -4.45 % phase -4.63 deg FAIL
+  ours      mean u 6.38889e+06 s 6.17075e+06 change -2.181e+05 | shear 1P 1.4369e+06 @ -21.66 2P 1.1141e+05 @ 119.40 3P 7796 @ -85.79
+  unsteady  mean u 6.43495e+06 s 6.22333e+06 change -2.116e+05 | shear 1P 1.333e+06 @ -22.33 2P 1.2139e+05 @ 118.41 3P 7804.4 @ -87.00
+  quasi     mean u 6.43256e+06 s 6.218e+06 change -2.146e+05 | shear 1P 1.3078e+06 @ -17.10 2P 1.3084e+05 @ 124.08 3P 9501.1 @ -84.73
+thrust: drift ours u/s 2.1e-04 1.2e-06
+  increment 1P ours 85002 @ -26.93 | unsteady 74427 @ -24.67 | amp +14.21 % phase -2.25 deg FAIL
+  increment 1P ours 85002 @ -26.93 | quasi 75845 @ -20.22 | amp +12.07 % phase -6.71 deg FAIL
+  ours      mean u 740113 s 726236 change -1.388e+04 | shear 1P 84825 @ -30.89 2P 6784.5 @ 130.74 3P 711.05 @ -82.45
+  unsteady  mean u 725180 s 714108 change -1.107e+04 | shear 1P 67486 @ -30.09 2P 6154 @ 131.62 3P 590.5 @ -82.19
+  quasi     mean u 725135 s 713984 change -1.115e+04 | shear 1P 66489 @ -26.55 2P 6394.1 @ 136.07 3P 707.48 @ -79.78
+flap: drift ours u/s 1.3e-04 4.1e-06
+  increment 1P ours 1.8732 @ -37.28 | unsteady 1.5039 @ -31.44 | amp +24.56 % phase -5.84 deg FAIL
+  increment 1P ours 1.8732 @ -37.28 | quasi 1.5417 @ -29.31 | amp +21.50 % phase -7.98 deg FAIL
+  ours      mean u 13.7051 s 13.3429 change -0.3622 | shear 1P 1.7483 @ -37.93 2P 0.22837 @ 119.62 3P 0.03705 @ -70.88
+  unsteady  mean u 13.1659 s 12.8858 change -0.2801 | shear 1P 1.2802 @ -33.64 2P 0.19446 @ 125.61 3P 0.034107 @ -68.26
+  quasi     mean u 13.1663 s 12.8849 change -0.2814 | shear 1P 1.2908 @ -31.47 2P 0.2077 @ 126.84 3P 0.035581 @ -69.38
+edge: drift ours u/s 2.9e-04 5.1e-06
+  increment 1P ours 0.30566 @ 143.48 | unsteady 0.29213 @ 149.54 | amp +4.63 % phase -6.06 deg FAIL
+  increment 1P ours 0.30566 @ 143.48 | quasi 0.29916 @ 152.39 | amp +2.17 % phase -8.91 deg FAIL
+  ours      mean u -1.41373 s -1.36315 change +0.05058 | shear 1P 0.27842 @ 145.54 2P 0.032773 @ -66.40 3P 0.0047975 @ 96.23
+  unsteady  mean u -1.40095 s -1.35515 change +0.04579 | shear 1P 0.24166 @ 150.75 2P 0.032718 @ -56.37 3P 0.0054969 @ 115.30
+  quasi     mean u -1.40128 s -1.35518 change +0.0461 | shear 1P 0.24211 @ 153.58 2P 0.034651 @ -55.14 3P 0.005009 @ 107.09

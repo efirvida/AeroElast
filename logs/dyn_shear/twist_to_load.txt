@@ -1,0 +1,2 @@
+thrust [N] | observed 13121 @ -69.4 | twist 11286 @ -41.3 | flap velocity 10340 @ -159.1 | both 11208 @ -96.1 | left 5908.4 @ -11.1 = 45 % of the gap
+torque [N m] | observed 1.4866e+05 @ -144.1 | twist 3994 @ -172.7 | flap velocity 2.5034e+05 @ -158.9 | both 2.5422e+05 @ -159.2 | left 1.1719e+05 @ 1.6 = 79 % of the gap
