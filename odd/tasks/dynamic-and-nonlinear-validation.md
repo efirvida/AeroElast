@@ -24,7 +24,8 @@ Follows the closure of L5 (`l5-two-way.md` L317, L331, L332). L5 stays closed wh
 | M2 | defaults in the code = the options with the best validated results; decisions in "M2 decisions" below | done, reviewed by the parent; long tests on SLURM | `src/aeroelast`, 147 case files pinned |
 | M3 | installation guide and theory chapters | done, reviewed by the parent | `docs/getting-started/`, `docs/theory/` |
 | M7 | defects found while the theory was checked against the code (list in L4) | done, 5d545642; (d) in Rust pending | `src/aeroelast/solvers/fsi/rotor.py` |
-| M5 | user guide with two examples that run (one without preCICE), configuration and command reference | waits M2 | `docs/user-guide/`, `docs/reference/`, `examples/` |
+| M5 | user guide with two examples that run, configuration (250 defaults checked by script) and command reference | done, reviewed by the parent | `docs/user-guide/`, `docs/reference/`, `examples/` |
+| M8 | defects found by running the documented features (list in L11): silent wrong results first, then crashes; the guide is corrected with each | running | `src/aeroelast` |
 | M6 | developer guide, README, documentation index, changelog, citation file; superseded and Spanish records moved out of the reader's path | waits M3 - M5 | |
 | M4 | validation report: elements to rigid aerodynamics and analytic cases written, 21 figures read critically; coupled, dynamic and nonlinear chapters wait D5, N3 | first part done | `docs/validation-report/` |
 | E1 | why the quadrilateral shell is stiffer than published on coarse curved meshes | done (L9, L10) | `logs/quad_element/` |
@@ -77,3 +78,8 @@ Tracked case files without these keys are pinned to the old values, so that a st
   code has) uses an improved one, Eq. 24b. With 24b and no drill the port reproduces published MITC4+ (1.049 / 1.006 / 0.997 / 0.996 against 1.048 / 1.005 / 0.997 / 0.996); with 24b and the drill as coded
   0.958 / 0.979 / 0.990. N20 blade: tip deflection <= +0.21 %, twist <= 0.03 %, first 12 frequencies <= 0.08 %. UNEXPLAINED: in the paper the drill lowers the roof error slightly, in our code it raises it;
   the variant with the nodal director behaves like the paper but strains under rigid rotation (7e-3).
+- L11 (2026-12-28) Defects found by the writer of the user guide (worker's evidence, not yet confirmed one by one). SILENT WRONG RESULTS: `LinearDynamic` ignores the case loads; a restart with the default
+  `save_deformed_mesh: true` counts the deformation twice (thrust +25 %); `dirichlet.components` ignored; non-zero prescribed displacements ignored; `bem.n_blades` and the aerodynamic use of `bem.hub_radius`
+  ignored (the blade file decides); misspelled keys ignored in most blocks of the structure file. CRASHES: `BEMStandalone` after its CSV, `compute_stresses` / `compute_strains`, `write_results` on static
+  results, `to_dict` without material, `BoxSurfaceMesh` after another mesh. The validated cases use none of these paths: they do not restart, clamp every DOF of the root, state the same hub radius and blade
+  number as the blade file, and carry only known keys.

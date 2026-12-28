@@ -35,7 +35,11 @@ The YAML file must contain at minimum::
 
     bem:
       wind_speed: 10.59             # v_inf [m/s], required
-      omega: 0.7917                 # angular velocity [rad/s]
+      omega:                        # rotor speed, received from the structure
+        initial: 0.7917             # [rad/s], until the first exchange
+        mesh: "GlobalFluidMesh"
+        data: "AngularVelocity"
+        vertex: [0.0, 0.0, 0.0]
       pitch: 0.0                    # collective pitch [deg]
       air_density: 1.225
       dynamic_viscosity: 1.81e-5
@@ -105,14 +109,13 @@ mesh:
 
 bem:
   wind_speed: 10.59           # m/s (required)
-  omega: 0.7917               # rad/s (7.56 rpm, rated speed of the IEA-15)
-  # A spinning rotor receives its speed and angle from the structure. Replace the line above by this block and exchange
-  # AngularVelocity and Theta in the preCICE configuration; a plain number runs only for a parked rotor (0.0):
-  # omega:
-  #   initial: 0.7917
-  #   mesh: "GlobalFluidMesh"
-  #   data: "AngularVelocity"
-  #   vertex: [0.0, 0.0, 0.0]
+  # Rotor speed. A spinning rotor receives its speed and its angle from the structure in every time window: exchange
+  # AngularVelocity and Theta in the preCICE configuration. A plain number runs only for a parked rotor (omega: 0.0).
+  omega:
+    initial: 0.7917           # rad/s (7.56 rpm, rated speed of the IEA-15), used until the first value arrives
+    mesh: "GlobalFluidMesh"   # one-vertex mesh of this participant in the preCICE configuration
+    data: "AngularVelocity"
+    vertex: [0.0, 0.0, 0.0]
   pitch: 0.0                  # deg
   azimuth: 0.0                # deg (blade position around rotor disc)
   air_density: 1.225          # kg/m³

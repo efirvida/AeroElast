@@ -1,0 +1,34 @@
+# Deflection of the IEA 15 MW blade under a flapwise force of 100 kN at the tip.
+# Run:  aeroelast static_tip_load.yaml        (from this directory)
+
+mesh:
+  source: generator
+  generator:
+    type: GmshBladeMesh
+    params:
+      yaml_file: ../../tests/IEA15MW/reference/upstream/IEA-15-240-RWT.yaml   # windIO 2.x, relative to this file
+      skin_reference: mid        # shell on the middle of the laminate
+      chord_divisions: 8         # coarse, for learning. Converged for this blade: 20
+      span_aspect: 1.0
+      web_min_thickness: 0.001   # m
+  renumber: rcm
+
+elements:
+  family: SHELL
+  span_direction: [0.0, 0.0, 1.0]
+
+solver:
+  type: LinearStatic
+
+boundary_conditions:
+  dirichlet:
+    - nodeset: RootNodes
+      value: 0.0
+
+loads:
+  nodal:
+    - nodeset: TipNodes          # the total is shared equally by the nodes of the set
+      value: [0.0, 100000.0, 0.0]   # N; +y is flapwise, towards the tower
+
+output:
+  folder: static_results         # full displacement field goes to static_results.h5

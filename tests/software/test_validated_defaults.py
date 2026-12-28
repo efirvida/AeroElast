@@ -326,6 +326,17 @@ def test_template_of_each_generator_is_one_case_that_loads(capsys, monkeypatch, 
     assert not caplog.records and cfg.validate() == []
 
 
+def test_fluid_template_states_a_rotor_speed_that_a_spinning_rotor_accepts():
+    """A plain number is refused for a spinning rotor: it brings no rotor angle.  The template must not print one."""
+    fp = pytest.importorskip("aeroelast.solvers.bem.fsi_participant")
+    from aeroelast.cli import run_bem_fsi
+
+    omega = yaml.safe_load(run_bem_fsi._TEMPLATE)["bem"]["omega"]
+    fp._check_theta_source(omega["mesh"], omega["initial"])
+    with pytest.raises(ValueError, match="theta"):
+        fp._check_theta_source(None, omega["initial"])
+
+
 def test_fluid_template_is_the_validated_blade_and_matches_the_structure(capsys, monkeypatch):
     from aeroelast.cli import run_bem_fsi, run_fsi
     from aeroelast.solvers.bem.case_keys import unread_case_keys
@@ -338,5 +349,11 @@ def test_fluid_template_is_the_validated_blade_and_matches_the_structure(capsys,
     structure = yaml.safe_load(run_fsi.render_template())
     for key in ("precone", "hub_radius", "cone_structure"):
         assert fluid["bem"][key] == structure["bem"][key], key
-    assert fluid["bem"]["omega"] == structure["solver"]["rotor"]["omega"]
+    omega = fluid["bem"]["omega"]
+    assert omega == {
+        "initial": structure["solver"]["rotor"]["omega"],
+        "mesh": "GlobalFluidMesh",
+        "data": "AngularVelocity",
+        "vertex": [0.0, 0.0, 0.0],
+    }
     assert fluid["mesh"]["generator"]["params"] == structure["mesh"]["generator"]["params"]

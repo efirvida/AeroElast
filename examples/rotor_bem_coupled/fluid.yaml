@@ -1,0 +1,51 @@
+# Aerodynamics participant: blade element momentum model of the same rotor in a uniform wind of 10.59 m/s (rated).
+# Started by run.sh together with solid.yaml. Lines marked "validated:" show the value of the validated run.
+
+participant: Fluid
+config_file: precice-config.xml
+coupling_mesh: Fluid-Mesh
+blade_file: ../../tests/IEA15MW/reference/upstream/IEA-15-240-RWT.yaml   # aerofoils, chord, twist, polars
+
+mesh:
+  source: generator
+  generator:
+    type: GmshBladeMesh
+    params:                      # the same as in solid.yaml, so that the two meshes match node by node
+      yaml_file: ../../tests/IEA15MW/reference/upstream/IEA-15-240-RWT.yaml
+      skin_reference: mid
+      chord_divisions: 8         # validated: 20
+      span_aspect: 1.0
+      web_min_thickness: 0.001   # m
+    coupling_node_set: allOuterShellNods
+
+bem:
+  wind_speed: 10.59              # m/s
+  shear_exp: 0.0                 # uniform wind; the default is 0.2
+  omega:                         # speed and angle of the rotor come from the structure
+    initial: 0.7916813487046279  # rad/s, until the first exchange
+    mesh: GlobalFluidMesh
+    data: AngularVelocity
+    vertex: [0.0, 0.0, 0.0]
+  pitch: 0.0                     # deg
+  n_blades: 3                    # for the reader: the number used is the one in the blade file
+  hub_radius: 3.97               # m, centre of the cone
+  hub_height: 150.0              # m
+  precone: -4.0                  # deg, negative = tip upwind
+  cone_structure: true
+  tilt: -6.0                     # deg, negative = shaft tilted up on the upwind side
+  yaw: 0.0
+  air_density: 1.225
+  dynamic_viscosity: 1.81206e-5
+  span_direction: [0.0, 0.0, 1.0]
+  normal_direction: [0.0, 1.0, 0.0]   # downwind
+  # What the aerodynamics see of the deformed blade. These are the defaults, written out so that you can switch them off.
+  deformed_twist: true
+  deformed_radius: true
+  deformed_precurve: true
+  deformed_presweep: true
+  structural_velocity: true
+
+output:
+  folder: bem_fsi_results
+  log_interval: 1                # one summary line per time window; validated: 100
+  write_vtu: true                # surface fields for ParaView in every window; validated: false (large)

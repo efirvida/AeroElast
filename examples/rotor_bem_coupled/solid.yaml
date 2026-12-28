@@ -1,0 +1,69 @@
+# Structure participant: one blade of the IEA 15 MW rotor, rotating at its rated speed (7.56 rpm).
+# Started by run.sh together with fluid.yaml. Lines marked "validated:" show the value of the validated run.
+#
+# precone, hub_radius and cone_structure, and the whole mesh generator block, must be the same in both files.
+
+mesh:
+  source: generator
+  generator:
+    type: GmshBladeMesh
+    params:
+      yaml_file: ../../tests/IEA15MW/reference/upstream/IEA-15-240-RWT.yaml   # relative to this file
+      skin_reference: mid
+      chord_divisions: 8         # validated: 20
+      span_aspect: 1.0
+      web_min_thickness: 0.001   # m
+  renumber: rcm
+
+# No material block: the laminates come from the blade file.
+elements:
+  family: SHELL
+  span_direction: [0.0, 0.0, 1.0]
+
+# The structure uses only these keys of the block, to build the blade with its cone about the hub.
+bem:
+  precone: -4.0                  # deg, negative = tip upwind
+  hub_radius: 3.97               # m
+  cone_structure: true
+
+solver:
+  type: LinearDynamicFSIRotor    # duration and time step come from precice-config.xml
+  stress_output_interval: 50     # recover stresses every 50 time windows
+  newmark: {beta: 0.25, gamma: 0.5}
+  damping:
+    enabled: true
+    zeta: 0.03                   # damping ratio at the two modes below
+    mode_i: 1
+    mode_j: 2
+    num_modes: 10
+  rotor:
+    n_blades: 3                  # one blade is modelled; Cp, Ct and rotor power are for three
+    omega: 0.7916813487046279    # rad/s = 7.56 rpm, constant
+    rotation_axis: [0.0, 1.0, 0.0]
+    rotation_center: [0.0, 0.0, -3.97]   # the blade root is at z = 0, the hub centre one hub radius below it
+    gravity: [0.0, 0.0, 0.0]     # m/s2; [0.0, 0.0, -9.81] adds the weight
+    send_velocity_to_precice: true       # the BEM uses the wind relative to the moving blade
+
+boundary_conditions:
+  dirichlet:
+    - nodeset: RootNodes
+      value: 0.0
+
+coupling:
+  participant: Solid
+  config_file: precice-config.xml
+  coupling_mesh: Solid-Mesh
+  write_data: Displacement
+  read_data: Force
+  boundaries: [allOuterShellNods]   # the skin; the shear webs are inside
+
+output:
+  folder: results
+  write_interval: 0.1            # s, fields and restart data; validated: 2.0
+  start_from: startTime
+  save_deformed_mesh: false
+
+# Used only to normalise Cp, Ct and Cq in rotor_performance.csv.
+postprocess:
+  fluid_density: 1.225
+  flow_velocity: 10.59

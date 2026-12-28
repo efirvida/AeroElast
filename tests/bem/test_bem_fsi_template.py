@@ -22,5 +22,5 @@ def test_template_parses_and_every_key_is_read():
 
 
 def test_template_omega_is_the_rated_speed_in_rad_per_s():
-    omega = yaml.safe_load(_TEMPLATE.replace("    azimuth", "  azimuth"))["bem"]["omega"]
+    omega = yaml.safe_load(_TEMPLATE.replace("    azimuth", "  azimuth"))["bem"]["omega"]["initial"]
     assert omega == pytest.approx(7.56 * 2 * math.pi / 60, abs=1e-4)

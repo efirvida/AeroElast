@@ -1,0 +1,10 @@
+# What the examples write
+modal_results/
+modal_modes.npy
+*.h5
+*.csv
+*.log
+results/
+bem_fsi_results/
+precice-run/
+precice-profiling/

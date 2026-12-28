@@ -1,0 +1,31 @@
+# Natural frequencies of the IEA 15 MW blade, clamped at the root and not rotating.
+# Run:  aeroelast modal.yaml        (from this directory)
+
+mesh:
+  source: generator
+  generator:
+    type: GmshBladeMesh
+    params:
+      yaml_file: ../../tests/IEA15MW/reference/upstream/IEA-15-240-RWT.yaml   # windIO 2.x, relative to this file
+      skin_reference: mid        # shell on the middle of the laminate
+      chord_divisions: 8         # coarse, for learning. Converged for this blade: 20
+      span_aspect: 1.0           # elements as long along the span as along the chord
+      web_min_thickness: 0.001   # m
+  renumber: rcm                  # reorders the nodes; faster factorisation, same result
+
+# No material block: the laminates come from the blade file.
+elements:
+  family: SHELL
+  span_direction: [0.0, 0.0, 1.0]   # reference axis of the fibre angles: along the blade
+
+solver:
+  type: Modal
+  num_modes: 6
+
+boundary_conditions:
+  dirichlet:
+    - nodeset: RootNodes         # all six degrees of freedom of the root ring
+      value: 0.0
+
+output:
+  folder: results
