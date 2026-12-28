@@ -21,7 +21,8 @@ Follows the closure of L5 (`l5-two-way.md` L317, L331, L332). L5 stays closed wh
 | N4 | N30 | waits N2 | |
 | M1 | inventories: options, existing documentation | done | L3 |
 | M2 | defaults in the code = the options with the best validated results; decisions in "M2 decisions" below | running | `src/aeroelast` |
-| M3 | installation guide and theory chapters | running | `docs/getting-started/`, `docs/theory/` |
+| M3 | installation guide and theory chapters | done, reviewed by the parent | `docs/getting-started/`, `docs/theory/` |
+| M7 | defects found while the theory was checked against the code (list in L4) | running | `src/aeroelast/solvers/fsi/rotor.py` |
 | M5 | user guide with two examples that run (one without preCICE), configuration and command reference | waits M2 | `docs/user-guide/`, `docs/reference/`, `examples/` |
 | M6 | developer guide, README, documentation index, changelog, citation file; superseded and Spanish records moved out of the reader's path | waits M3 - M5 | |
 | M4 | validation report with configurations, tables and figures, failures included: chapters elements to rigid aerodynamics running; coupled, dynamic and nonlinear chapters wait D5, N3 | running | `docs/validation-report/` |
@@ -48,3 +49,9 @@ Tracked case files without these keys are pinned to the old values, so that a st
   pre-set UA_Mod 3 reference (5.60 / 4.35 deg, limit 2.9). Attribution runs declared in ADDENDUM_2 before any coupled result. G3 passes (0.14 %, 0.12 deg at most).
 - L3 (2026-12-28) Inventories read. No publishable figure exists (dead links; the old plot inputs are the invalid mirrored-twist campaign); no runnable example ships; README
   states L5 open. Layout: `docs/getting-started`, `docs/user-guide`, `docs/reference`, `docs/theory`, `docs/developer`, `docs/validation-report`.
+- L4 (2026-12-28) Defects found by checking the theory against the code, confirmed by the parent in the source: (a) `rotor_performance.csv` Cp / Cq / Ct divide ONE blade's load by the
+  whole disc; (b) `moment_of_inertia: auto` uses the diagonal of the consistent mass, not the lumped row sum (45 % of the exact value on a plate, worker's number); (c) `TableOmega` /
+  `FunctionOmega` are silently frozen at omega(0) by `_map_omega_provider`; (d) `include_spin_softening: false` also removes Coriolis (`apply_ksp`, Rust). None touches a validated case (constant omega,
+  all terms on, coefficients not used). Reported and NOT confirmed: the torque-driven speed update is first order (`rotor_physics.rs:841`); `Makefile.fedora` / `.wsl` pin preCICE 3.3.0 against a
+  binding that needs 3.4. (d) is fixed in Rust only when no job loads the installed extension; until then a warning. Sign error of row N1 of the nonlinear pre-set corrected before any loaded state
+  (`logs/nl_blade/ADDENDUM_1.md`).

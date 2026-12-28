@@ -442,7 +442,7 @@ Supporting numbers and their limits:
 
 ### 3.3 (C) Limits of our linear shell: two, of opposite effect on the comparison
 
-**(C1) No geometric nonlinearity of the section twist.** BeamDyn nonlinear minus BeamDyn linear
+**(C1) No geometric nonlinearity of the section twist.** BeamDyn linear minus BeamDyn nonlinear (the nonlinear section is the more nose-down)
 under our loads: **+0.211 / +0.208 deg at 0.6 R and +0.361 / +0.353 deg at 0.8 R**
 (`logs/l5_twoway/t130/RESULT.md` section 2, term F-nl: +0.2109 / +0.2078 and +0.3613 / +0.3533),
 worth **+1.88 / +1.83 pp of D3** (`logs/l5_twoway/t132/RESULT.md` section 6, order mean +1.878 /
