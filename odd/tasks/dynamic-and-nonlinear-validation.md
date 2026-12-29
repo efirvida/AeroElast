@@ -116,3 +116,12 @@ Tracked case files without these keys are pinned to the old values, so that a st
 - L20 (2026-12-29) Chapter 7 (wind shear) written; figures read by the worker and the parent. L14 REFINED: with the pitching moment (2.3 % oscillation) the static estimate is 0.16 / 0.21 deg against 0.20 / 0.26 in the coupled run (0.20 / 0.30
   without it); a LINEAR beam would also twist nose-up (0.11 / 0.13), so more than half of the twist gap seems to be geometric nonlinearity (inference, not run). Gate G2 is not met by one series: the edge deflection of the lightly damped
   unsteady reference drifts 8.1 % (uniform) and 1.8 % (shear); edge is a diagnostic and the damped deck gives the same reading.
+- L21 (2026-12-29) HANDOFF; the session was closed by the user while two jobs run. Read L14, L18 - L20 and this entry.
+  1. Full suite: job 11802883, tree dffb5ce9, 6623 tests, log `logs/check/full-slurm-11802883.log`. Compare every failure with `scripts/known-red-full.txt` (22 entries); a new one is investigated. A "now-runs" list means nothing if the
+     run was cut (11802876 was: wrong conftest, fixed). NEW-SKIP / now-passes entries: re-record only after reading them. The es 0.125 modal test needs 87 GB and about 1 h.
+  2. Nonlinear static beyond the snap: job 11802872, `logs/nl_blade/march-11802872.out`, states in `$SCRATCH/nl_blade/n20`, budget 26000 s. If it reaches mu = lam = 1: rows N1 - N5 of `logs/nl_blade/PRESET.md` + ADDENDUM_1. If not: do
+     not retry; the result is the snap at 0.862 of the centrifugal load on one mesh (L18).
+  3. Then: chapter `docs/validation-report/08-nonlinear-blade.md` (announced as in preparation in the report README; figure from `logs/nl_blade/panel_path.py`), and `docs/theory/limits.md` section 1 with the outcome.
+  4. Final check: links, `extract_data.py --check`, old document paths in `AGENTS.md` (15 lines, `docs/X.md` -> `docs/records/X.md`) and its registry count, `.pi` skill, `validation_matrix.py check`.
+  5. PUSH ONLY WITH THE USER'S WORD. Everything is on `feat/windio2-support`, local. `element/membrane-2025` (not adopted) is local too.
+  Open with the user: how to go on towards the tower passage (thesis on mean values with declared limits, or a geometrically nonlinear coupled shell first); the membrane field (recommended: leave it).
