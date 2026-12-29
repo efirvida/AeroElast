@@ -282,6 +282,9 @@ time, and the rotor loads at the rated point were computed again on the deformed
 
 <!-- end table -->
 
+The differences in brackets, and this calculation, belong to the mesh before the correction of the trailing edge; on the present mesh
+they are 8.41, 7.19, 5.23 and 5.12 %. The calculation was not repeated.
+
 All changes are below 1 %. For torsion the correction was applied outboard of 60 % of the span, where twist affects the loads. The
 effect of the axial stiffness was not isolated: it acts only through the change in rotor radius, which is very small. These numbers
 hold for a one-way calculation; the coupled rotor has [its own chapter](06-coupled-rotor.md).

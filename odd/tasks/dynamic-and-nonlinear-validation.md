@@ -160,3 +160,6 @@ Tracked case files without these keys are pinned to the old values, so that a st
   identical, group 11 rotor totals within 0.002 points.
 - L26 (2026-12-29) COMBINED MARCH: 11803105 reached no state (25 % step of the aerodynamic load too large for the minimiser from zero); 11803106 cancelled by me after 22 s. Small first steps and Newton first (cff7fbfa),
   note in `logs/nl_blade/PRESET_2_note.md`. Ids of the new jobs: `$SCRATCH/tmp/nl_together.ids`.
+- L27 (2026-12-29) USER DECISION ("si" to recording today's measurements of groups 23, 38, 39, 40 and 11, no tolerance touched): STORE UPDATED. 23 / 38 / 39 / 40 read from the logs of jobs 11803069 - 72 through the tool's
+  own `regression --write` (prints taken from the logs, revision eda52081; src, crates and tests identical from there to HEAD); 11 re-run (51 s). Rows compared with HEAD: identical apart from `measured`. `check`: 412 rows,
+  0 errors. The report reads the store again. Prose of `contract.yaml` that quotes the old numbers was not rewritten. March: 11803147 (dev) running, 11803148 (long, 8 h) after it.

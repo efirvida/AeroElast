@@ -20,12 +20,12 @@ rows:
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
       status: measured
-      run: 8be86e1
-      date: '2026-11-15'
+      run: 226ecd01
+      date: '2026-12-29'
       raw: null
-      margin_pct: 0.6638
-      text: 'thrust, yaw and shear case vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck: 0.6638% (bound: 1.5000%)'
-      digest: 0cb2ebeef766828a
+      margin_pct: 0.6608
+      text: 'thrust, yaw and shear case vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck: 0.6608% (bound: 1.5000%)'
+      digest: b304583274095fcc
   - label: rtol at line 258
     asserted: true
     reference:
@@ -39,12 +39,12 @@ rows:
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
       status: measured
-      run: 8be86e1
-      date: '2026-11-15'
+      run: 226ecd01
+      date: '2026-12-29'
       raw: null
-      margin_pct: 0.6579
-      text: 'torque, yaw and shear case vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck: 0.6579% (bound: 1.5000%)'
-      digest: 64d8315027bc7d75
+      margin_pct: 0.6473
+      text: 'torque, yaw and shear case vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck: 0.6473% (bound: 1.5000%)'
+      digest: 0baaa6eb59ba9309
   flags: []
   notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
 - id: openfast_parity.test_yaw_and_shear_match_aerodyn.1
@@ -67,12 +67,12 @@ rows:
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
       status: measured
-      run: 8be86e1
-      date: '2026-11-15'
+      run: 226ecd01
+      date: '2026-12-29'
       raw: null
-      margin_pct: 0.7904
-      text: 'thrust, yaw and shear case vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck: 0.7904% (bound: 1.5000%)'
-      digest: 3e887c94c88195ba
+      margin_pct: 0.7891
+      text: 'thrust, yaw and shear case vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck: 0.7891% (bound: 1.5000%)'
+      digest: f2d5eb1a7a2d9168
   - label: rtol at line 258
     asserted: true
     reference:
@@ -86,12 +86,12 @@ rows:
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
       status: measured
-      run: 8be86e1
-      date: '2026-11-15'
+      run: 226ecd01
+      date: '2026-12-29'
       raw: null
-      margin_pct: 0.2538
-      text: 'torque, yaw and shear case vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck: 0.2538% (bound: 1.5000%)'
-      digest: 6184b3afc1a46c30
+      margin_pct: 0.2496
+      text: 'torque, yaw and shear case vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck: 0.2496% (bound: 1.5000%)'
+      digest: 79c29922efe34d70
   flags: []
   notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
 - id: openfast_parity.test_bem_with_repo_default_polars_matche.0
@@ -114,12 +114,12 @@ rows:
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
       status: measured
-      run: 8be86e1
-      date: '2026-11-15'
+      run: 226ecd01
+      date: '2026-12-29'
       raw: null
-      margin_pct: 0.5211
-      text: 'thrust with the repository''s own polars vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck: 0.5211% (bound: 3.0000%)'
-      digest: 43ea5a0f3b10411b
+      margin_pct: 0.3064
+      text: 'thrust with the repository''s own polars vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck: 0.3064% (bound: 3.0000%)'
+      digest: fd6e759ea280c908
   - label: rtol at line 314
     asserted: true
     reference:
@@ -133,12 +133,12 @@ rows:
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
       status: measured
-      run: 8be86e1
-      date: '2026-11-15'
+      run: 226ecd01
+      date: '2026-12-29'
       raw: null
-      margin_pct: 0.7191
-      text: 'torque with the repository''s own polars vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck: 0.7191% (bound: 3.0000%)'
-      digest: e2b7c8eac6af91f8
+      margin_pct: 0.9893
+      text: 'torque with the repository''s own polars vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck: 0.9893% (bound: 3.0000%)'
+      digest: 3e30fbf17d0710ef
   flags: []
   notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
 - id: openfast_parity.test_bem_with_repo_default_polars_matche.1
@@ -161,12 +161,12 @@ rows:
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
       status: measured
-      run: 8be86e1
-      date: '2026-11-15'
+      run: 226ecd01
+      date: '2026-12-29'
       raw: null
-      margin_pct: 0.5041
-      text: 'thrust with the repository''s own polars vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck: 0.5041% (bound: 3.0000%)'
-      digest: 8a115ea5f7929c54
+      margin_pct: 0.2954
+      text: 'thrust with the repository''s own polars vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck: 0.2954% (bound: 3.0000%)'
+      digest: 235b1a8d01fee5e8
   - label: rtol at line 314
     asserted: true
     reference:
@@ -180,12 +180,12 @@ rows:
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
       status: measured
-      run: 8be86e1
-      date: '2026-11-15'
+      run: 226ecd01
+      date: '2026-12-29'
       raw: null
-      margin_pct: 0.2947
-      text: 'torque with the repository''s own polars vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck: 0.2947% (bound: 3.0000%)'
-      digest: 861adddf14601293
+      margin_pct: 0.5577
+      text: 'torque with the repository''s own polars vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck: 0.5577% (bound: 3.0000%)'
+      digest: 14728bd3451f03ce
   flags: []
   notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
 - id: openfast_parity.test_bem_with_repo_default_polars_matche.2
@@ -208,12 +208,12 @@ rows:
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
       status: measured
-      run: 8be86e1
-      date: '2026-11-15'
+      run: 226ecd01
+      date: '2026-12-29'
       raw: null
-      margin_pct: 0.3113
-      text: 'thrust with the repository''s own polars vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck: 0.3113% (bound: 3.0000%)'
-      digest: 198733b595044d62
+      margin_pct: 0.1153
+      text: 'thrust with the repository''s own polars vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck: 0.1153% (bound: 3.0000%)'
+      digest: caa91df6a01bd2f1
   - label: rtol at line 314
     asserted: true
     reference:
@@ -227,12 +227,12 @@ rows:
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
       status: measured
-      run: 8be86e1
-      date: '2026-11-15'
+      run: 226ecd01
+      date: '2026-12-29'
       raw: null
-      margin_pct: 0.0268
-      text: 'torque with the repository''s own polars vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck: 0.0268% (bound: 3.0000%)'
-      digest: 293fa7afa40593cf
+      margin_pct: 0.216
+      text: 'torque with the repository''s own polars vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck: 0.2160% (bound: 3.0000%)'
+      digest: 9e130bc10464baf7
   flags: []
   notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
 - id: openfast_parity.test_viterna_extension_matches_official.single
@@ -255,8 +255,8 @@ rows:
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
       status: measured
-      run: 8be86e1
-      date: '2026-11-15'
+      run: 226ecd01
+      date: '2026-12-29'
       raw: null
       margin_pct: 0.2333
       text: 'Cl, Viterna extension against the official table vs the official AeroDyn polar tables, Viterna extension like-for-like: 0.2333% (bound: 1.0000%)'
@@ -274,8 +274,8 @@ rows:
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
       status: measured
-      run: 8be86e1
-      date: '2026-11-15'
+      run: 226ecd01
+      date: '2026-12-29'
       raw: null
       margin_pct: 0.1275
       text: 'Cd, Viterna extension against the official table vs the official AeroDyn polar tables, Viterna extension like-for-like: 0.1275% (bound: 1.0000%)'
@@ -302,12 +302,12 @@ rows:
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
       status: measured
-      run: 8be86e1
-      date: '2026-11-15'
+      run: 226ecd01
+      date: '2026-12-29'
       raw: null
-      margin_pct: 0.6836
-      text: 'rotor thrust vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck: 0.6836% (bound: 1.5000%)'
-      digest: 27165fb09c6899a5
+      margin_pct: 0.6819
+      text: 'rotor thrust vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck: 0.6819% (bound: 1.5000%)'
+      digest: 3a39084477b8c899
   - label: rtol at line 478
     asserted: true
     reference:
@@ -321,12 +321,12 @@ rows:
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
       status: measured
-      run: 8be86e1
-      date: '2026-11-15'
+      run: 226ecd01
+      date: '2026-12-29'
       raw: null
-      margin_pct: 0.7321
-      text: 'rotor torque vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck: 0.7321% (bound: 1.5000%)'
-      digest: 84645acdb424315c
+      margin_pct: 0.7252
+      text: 'rotor torque vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck: 0.7252% (bound: 1.5000%)'
+      digest: 375cd26886ae993e
   flags: []
   notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
 - id: openfast_parity.test_rotor_performance_matches_aerodyn.1
@@ -349,12 +349,12 @@ rows:
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
       status: measured
-      run: 8be86e1
-      date: '2026-11-15'
+      run: 226ecd01
+      date: '2026-12-29'
       raw: null
-      margin_pct: 0.6085
-      text: 'rotor thrust vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck: 0.6085% (bound: 1.5000%)'
-      digest: cbcb1c66975e6f20
+      margin_pct: 0.6065
+      text: 'rotor thrust vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck: 0.6065% (bound: 1.5000%)'
+      digest: 135105dc17e0cef1
   - label: rtol at line 478
     asserted: true
     reference:
@@ -368,12 +368,12 @@ rows:
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
       status: measured
-      run: 8be86e1
-      date: '2026-11-15'
+      run: 226ecd01
+      date: '2026-12-29'
       raw: null
-      margin_pct: 0.4877
-      text: 'rotor torque vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck: 0.4877% (bound: 1.5000%)'
-      digest: fb12101fc814d3fc
+      margin_pct: 0.4812
+      text: 'rotor torque vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck: 0.4812% (bound: 1.5000%)'
+      digest: e4954ed89c5ffb94
   flags: []
   notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
 - id: openfast_parity.test_rotor_performance_matches_aerodyn.2
@@ -396,12 +396,12 @@ rows:
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
       status: measured
-      run: 8be86e1
-      date: '2026-11-15'
+      run: 226ecd01
+      date: '2026-12-29'
       raw: null
-      margin_pct: 0.4793
-      text: 'rotor thrust vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck: 0.4793% (bound: 1.5000%)'
-      digest: e9d1a48fbe74c58c
+      margin_pct: 0.4795
+      text: 'rotor thrust vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck: 0.4795% (bound: 1.5000%)'
+      digest: 7c11b322549b1c96
   - label: rtol at line 478
     asserted: true
     reference:
@@ -415,12 +415,12 @@ rows:
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
       status: measured
-      run: 8be86e1
-      date: '2026-11-15'
+      run: 226ecd01
+      date: '2026-12-29'
       raw: null
-      margin_pct: 0.2786
-      text: 'rotor torque vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck: 0.2786% (bound: 1.5000%)'
-      digest: 0a161fe637f134ee
+      margin_pct: 0.2794
+      text: 'rotor torque vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck: 0.2794% (bound: 1.5000%)'
+      digest: 4485bc7b56029ac8
   flags: []
   notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
 - id: openfast_parity.test_v01_points_match_aerodyn.0
@@ -443,12 +443,12 @@ rows:
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
       status: measured
-      run: 8be86e1
-      date: '2026-11-15'
+      run: 226ecd01
+      date: '2026-12-29'
       raw: null
-      margin_pct: 0.3782
-      text: 'rotor thrust, V-01 point vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck: 0.3782% (bound: 1.5000%)'
-      digest: a003301aa7ac6c43
+      margin_pct: 0.3756
+      text: 'rotor thrust, V-01 point vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck: 0.3756% (bound: 1.5000%)'
+      digest: 98858cc20d132ba8
   - label: rtol at line 551
     asserted: true
     reference:
@@ -462,12 +462,12 @@ rows:
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
       status: measured
-      run: 8be86e1
-      date: '2026-11-15'
+      run: 226ecd01
+      date: '2026-12-29'
       raw: null
-      margin_pct: 0.9153
-      text: 'rotor torque, V-01 point vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck: 0.9153% (bound: 1.5000%)'
-      digest: 406c8fd0224da74c
+      margin_pct: 0.9081
+      text: 'rotor torque, V-01 point vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck: 0.9081% (bound: 1.5000%)'
+      digest: 0f4196ec56f13324
   flags: []
   notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
 - id: openfast_parity.test_v01_points_match_aerodyn.1
@@ -490,12 +490,12 @@ rows:
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
       status: measured
-      run: 8be86e1
-      date: '2026-11-15'
+      run: 226ecd01
+      date: '2026-12-29'
       raw: null
-      margin_pct: 0.5214
-      text: 'rotor thrust, V-01 point vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck: 0.5214% (bound: 1.5000%)'
-      digest: 346c152dfa72a53a
+      margin_pct: 0.5207
+      text: 'rotor thrust, V-01 point vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck: 0.5207% (bound: 1.5000%)'
+      digest: 60e44d1575bcc89d
   - label: rtol at line 551
     asserted: true
     reference:
@@ -509,12 +509,12 @@ rows:
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
       status: measured
-      run: 8be86e1
-      date: '2026-11-15'
+      run: 226ecd01
+      date: '2026-12-29'
       raw: null
-      margin_pct: 0.3225
-      text: 'rotor torque, V-01 point vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck: 0.3225% (bound: 1.5000%)'
-      digest: ee9cc058f5c23ec7
+      margin_pct: 0.3209
+      text: 'rotor torque, V-01 point vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck: 0.3209% (bound: 1.5000%)'
+      digest: 1b3a719bf8f5718a
   flags: []
   notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
 - id: openfast_parity.test_v01_points_match_aerodyn.2
@@ -537,12 +537,12 @@ rows:
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
       status: measured
-      run: 8be86e1
-      date: '2026-11-15'
+      run: 226ecd01
+      date: '2026-12-29'
       raw: null
-      margin_pct: 0.5212
-      text: 'rotor thrust, V-01 point vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck: 0.5212% (bound: 1.5000%)'
-      digest: d168ff8e3f11626b
+      margin_pct: 0.5205
+      text: 'rotor thrust, V-01 point vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck: 0.5205% (bound: 1.5000%)'
+      digest: 224617691526f037
   - label: rtol at line 551
     asserted: true
     reference:
@@ -556,12 +556,12 @@ rows:
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
       status: measured
-      run: 8be86e1
-      date: '2026-11-15'
+      run: 226ecd01
+      date: '2026-12-29'
       raw: null
-      margin_pct: 0.3224
-      text: 'rotor torque, V-01 point vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck: 0.3224% (bound: 1.5000%)'
-      digest: 01de392a3ffc30f3
+      margin_pct: 0.3206
+      text: 'rotor torque, V-01 point vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck: 0.3206% (bound: 1.5000%)'
+      digest: 7ca4719709ebec4c
   flags: []
   notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
 - id: openfast_parity.test_v01_points_match_aerodyn.3
@@ -584,12 +584,12 @@ rows:
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
       status: measured
-      run: 8be86e1
-      date: '2026-11-15'
+      run: 226ecd01
+      date: '2026-12-29'
       raw: null
-      margin_pct: 0.5168
-      text: 'rotor thrust, V-01 point vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck: 0.5168% (bound: 1.5000%)'
-      digest: 38040966a29dc25b
+      margin_pct: 0.5161
+      text: 'rotor thrust, V-01 point vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck: 0.5161% (bound: 1.5000%)'
+      digest: 32667fb99e7bb9dd
   - label: rtol at line 551
     asserted: true
     reference:
@@ -603,12 +603,12 @@ rows:
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
       status: measured
-      run: 8be86e1
-      date: '2026-11-15'
+      run: 226ecd01
+      date: '2026-12-29'
       raw: null
-      margin_pct: 0.3168
-      text: 'rotor torque, V-01 point vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck: 0.3168% (bound: 1.5000%)'
-      digest: c2a895838bec83e9
+      margin_pct: 0.3148
+      text: 'rotor torque, V-01 point vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck: 0.3148% (bound: 1.5000%)'
+      digest: 4f995749bfa28d3e
   flags: []
   notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
 - id: openfast_parity.test_v01_points_match_aerodyn.4
@@ -631,12 +631,12 @@ rows:
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
       status: measured
-      run: 8be86e1
-      date: '2026-11-15'
+      run: 226ecd01
+      date: '2026-12-29'
       raw: null
-      margin_pct: 0.1565
-      text: 'rotor thrust, V-01 point vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck: 0.1565% (bound: 1.5000%)'
-      digest: 93a4309f4b90a13b
+      margin_pct: 0.1567
+      text: 'rotor thrust, V-01 point vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck: 0.1567% (bound: 1.5000%)'
+      digest: f481a6a9cf0cc4ff
   - label: rtol at line 551
     asserted: true
     reference:
@@ -650,12 +650,12 @@ rows:
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
       status: measured
-      run: 8be86e1
-      date: '2026-11-15'
+      run: 226ecd01
+      date: '2026-12-29'
       raw: null
-      margin_pct: 0.2997
-      text: 'rotor torque, V-01 point vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck: 0.2997% (bound: 1.5000%)'
-      digest: d04face0db588488
+      margin_pct: 0.2996
+      text: 'rotor torque, V-01 point vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck: 0.2996% (bound: 1.5000%)'
+      digest: 518d1c67aeb5a335
   flags: []
   notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
 - id: openfast_parity.test_v01_points_match_aerodyn.5
@@ -678,8 +678,8 @@ rows:
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
       status: measured
-      run: 8be86e1
-      date: '2026-11-15'
+      run: 226ecd01
+      date: '2026-12-29'
       raw: null
       margin_pct: 1.2341
       text: 'rotor thrust, V-01 point vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck: 1.2341% (bound: 1.5000%)'
@@ -697,12 +697,12 @@ rows:
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
       status: measured
-      run: 8be86e1
-      date: '2026-11-15'
+      run: 226ecd01
+      date: '2026-12-29'
       raw: null
-      margin_pct: 0.2339
-      text: 'rotor torque, V-01 point vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck: 0.2339% (bound: 1.5000%)'
-      digest: b4050a2196cc8065
+      margin_pct: 0.2337
+      text: 'rotor torque, V-01 point vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck: 0.2337% (bound: 1.5000%)'
+      digest: 5267ff3ea2d1a714
   flags: []
   notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
 - id: openfast_parity.test_prebend_outboard_alpha_matches_aero.0
@@ -725,12 +725,12 @@ rows:
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
       status: measured
-      run: 8be86e1
-      date: '2026-11-15'
+      run: 226ecd01
+      date: '2026-12-29'
       raw: null
-      margin_pct: 0.0222182
-      text: 'mean outboard angle-of-attack offset (prebend) vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck, outboard 80-116 m: 0.0222182 deg (bound: 0.07 deg)'
-      digest: 0c9fdad4a8ed050f
+      margin_pct: 0.0228907
+      text: 'mean outboard angle-of-attack offset (prebend) vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck, outboard 80-116 m: 0.0228907 deg (bound: 0.07 deg)'
+      digest: 7db70680d34b0cc3
   flags: []
   notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
 - id: openfast_parity.test_prebend_outboard_alpha_matches_aero.1
@@ -753,12 +753,12 @@ rows:
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
       status: measured
-      run: 8be86e1
-      date: '2026-11-15'
+      run: 226ecd01
+      date: '2026-12-29'
       raw: null
-      margin_pct: 0.0237181
-      text: 'mean outboard angle-of-attack offset (prebend) vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck, outboard 80-116 m: 0.0237181 deg (bound: 0.07 deg)'
-      digest: 9321cd3cb65802d6
+      margin_pct: 0.024275
+      text: 'mean outboard angle-of-attack offset (prebend) vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck, outboard 80-116 m: 0.024275 deg (bound: 0.07 deg)'
+      digest: 5a10ed5808e6b8a9
   flags: []
   notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
 - id: openfast_parity.test_prebend_outboard_alpha_matches_aero.2
@@ -781,12 +781,12 @@ rows:
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
       status: measured
-      run: 8be86e1
-      date: '2026-11-15'
+      run: 226ecd01
+      date: '2026-12-29'
       raw: null
-      margin_pct: 0.0176006
-      text: 'mean outboard angle-of-attack offset (prebend) vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck, outboard 80-116 m: 0.0176006 deg (bound: 0.07 deg)'
-      digest: e2eea29f1505f6d5
+      margin_pct: 0.0181437
+      text: 'mean outboard angle-of-attack offset (prebend) vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck, outboard 80-116 m: 0.0181437 deg (bound: 0.07 deg)'
+      digest: cd6495450c325256
   flags: []
   notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
 - id: openfast_parity.test_prebend_outboard_alpha_matches_aero.3
@@ -809,12 +809,12 @@ rows:
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
       status: measured
-      run: 8be86e1
-      date: '2026-11-15'
+      run: 226ecd01
+      date: '2026-12-29'
       raw: null
-      margin_pct: 0.00875196
-      text: 'mean outboard angle-of-attack offset (prebend) vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck, outboard 80-116 m: 0.00875196 deg (bound: 0.07 deg)'
-      digest: ce024b93f6b299cb
+      margin_pct: 0.00836814
+      text: 'mean outboard angle-of-attack offset (prebend) vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck, outboard 80-116 m: 0.00836814 deg (bound: 0.07 deg)'
+      digest: a07c22fe379a864f
   flags: []
   notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
 - id: openfast_parity.test_prebend_outboard_alpha_matches_aero.4
@@ -837,12 +837,12 @@ rows:
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
       status: measured
-      run: 8be86e1
-      date: '2026-11-15'
+      run: 226ecd01
+      date: '2026-12-29'
       raw: null
-      margin_pct: 0.0230758
-      text: 'mean outboard angle-of-attack offset (prebend) vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck, outboard 80-116 m: 0.0230758 deg (bound: 0.07 deg)'
-      digest: 7b3d5623e2fdfe34
+      margin_pct: 0.0230784
+      text: 'mean outboard angle-of-attack offset (prebend) vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck, outboard 80-116 m: 0.0230784 deg (bound: 0.07 deg)'
+      digest: b1de2992e642f308
   flags: []
   notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
 - id: openfast_parity.test_prebend_outboard_alpha_matches_aero.5
@@ -865,12 +865,12 @@ rows:
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
       status: measured
-      run: 8be86e1
-      date: '2026-11-15'
+      run: 226ecd01
+      date: '2026-12-29'
       raw: null
-      margin_pct: 0.0460656
-      text: 'mean outboard angle-of-attack offset (prebend) vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck, outboard 80-116 m: 0.0460656 deg (bound: 0.07 deg)'
-      digest: 3d5b7d16f2351743
+      margin_pct: 0.0460632
+      text: 'mean outboard angle-of-attack offset (prebend) vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck, outboard 80-116 m: 0.0460632 deg (bound: 0.07 deg)'
+      digest: 596a7f5997f57511
   flags: []
   notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
 - id: openfast_parity.test_spanwise_loads_match_aerodyn.0
@@ -893,12 +893,12 @@ rows:
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
       status: measured
-      run: 8be86e1
-      date: '2026-11-15'
+      run: 226ecd01
+      date: '2026-12-29'
       raw: null
-      margin_pct: 0.317424
-      text: 'interior angle of attack vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck, interior stations: 0.317424 deg (bound: 2 deg)'
-      digest: 8097451345d323cb
+      margin_pct: 0.0269046
+      text: 'interior angle of attack vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck, interior stations: 0.0269046 deg (bound: 2 deg)'
+      digest: 5444e63078ad16d8
   - label: rtol at line 644
     asserted: true
     reference:
@@ -912,12 +912,12 @@ rows:
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
       status: measured
-      run: 8be86e1
-      date: '2026-11-15'
+      run: 226ecd01
+      date: '2026-12-29'
       raw: null
-      margin_pct: 1.4576
-      text: 'interior mean normal force coefficient vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck, interior stations: 1.4576% (bound: 2.5000%)'
-      digest: 67aea054add0996f
+      margin_pct: 0.088
+      text: 'interior mean normal force coefficient vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck, interior stations: 0.0880% (bound: 2.5000%)'
+      digest: 5fb48d0ac7101349
   flags: []
   notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
 - id: openfast_parity.test_spanwise_loads_match_aerodyn.1
@@ -940,12 +940,12 @@ rows:
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
       status: measured
-      run: 8be86e1
-      date: '2026-11-15'
+      run: 226ecd01
+      date: '2026-12-29'
       raw: null
-      margin_pct: 0.445183
-      text: 'interior angle of attack vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck, interior stations: 0.445183 deg (bound: 2 deg)'
-      digest: 9ab24133f5b1c1f2
+      margin_pct: 0.0275472
+      text: 'interior angle of attack vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck, interior stations: 0.0275472 deg (bound: 2 deg)'
+      digest: f3e896fedcbcdcb4
   - label: rtol at line 644
     asserted: true
     reference:
@@ -959,12 +959,12 @@ rows:
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
       status: measured
-      run: 8be86e1
-      date: '2026-11-15'
+      run: 226ecd01
+      date: '2026-12-29'
       raw: null
-      margin_pct: 1.5888
-      text: 'interior mean normal force coefficient vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck, interior stations: 1.5888% (bound: 2.5000%)'
-      digest: 5b444afc4ed0c31e
+      margin_pct: 0.0817
+      text: 'interior mean normal force coefficient vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck, interior stations: 0.0817% (bound: 2.5000%)'
+      digest: 87ce53eaa0db1d17
   flags: []
   notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
 - id: openfast_parity.test_spanwise_loads_match_aerodyn.2
@@ -987,12 +987,12 @@ rows:
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
       status: measured
-      run: 8be86e1
-      date: '2026-11-15'
+      run: 226ecd01
+      date: '2026-12-29'
       raw: null
-      margin_pct: 0.954102
-      text: 'interior angle of attack vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck, interior stations: 0.954102 deg (bound: 2 deg)'
-      digest: 4700669f3dc02e9d
+      margin_pct: 0.038873
+      text: 'interior angle of attack vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck, interior stations: 0.038873 deg (bound: 2 deg)'
+      digest: abeea2e51ddb7ea9
   - label: rtol at line 644
     asserted: true
     reference:
@@ -1006,11 +1006,11 @@ rows:
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
       status: measured
-      run: 8be86e1
-      date: '2026-11-15'
+      run: 226ecd01
+      date: '2026-12-29'
       raw: null
-      margin_pct: 1.7293
-      text: 'interior mean normal force coefficient vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck, interior stations: 1.7293% (bound: 2.5000%)'
-      digest: 0237fff2561dff57
+      margin_pct: 0.0536
+      text: 'interior mean normal force coefficient vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck, interior stations: 0.0536% (bound: 2.5000%)'
+      digest: 05819f679fbe74fb
   flags: []
   notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'

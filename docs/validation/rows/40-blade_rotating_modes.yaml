@@ -20,12 +20,12 @@ rows:
       justification: 'Maintainer rule 2026-10-16: every L3 tolerance <= 5 %. Pass/fail is decided against OpenFAST v5 BeamDyn single member p20 on the official v1.1 deck (K8.2: the model that uses the whole deck defines the structure aeroelast must reproduce); ElastoDyn MBC3 is printed as a comparison, not a criterion (maintainer 2026-10-20). The two decks disagree by 6-8 % on this blade (recorded finding about the references).'
     measured:
       status: measured
-      run: fc95af9d
-      date: '2026-11-30'
-      raw: 0.518182
-      margin_pct: 2.1888
-      text: 'S-4 v2 parked 1st flap vs BeamDyn vs OpenFAST v5.0.0 BeamDyn p20 (official v1.1 deck) parked 1st flap, Hz: 0.518182 vs 0.507083 (error: 2.1888%, bound: 5.0000%)'
-      digest: 8cd125a34cbc42c9
+      run: eda52081
+      date: '2026-12-29'
+      raw: 0.518373
+      margin_pct: 2.2266
+      text: 'S-4 v2 parked 1st flap vs BeamDyn vs OpenFAST v5.0.0 BeamDyn p20 (official v1.1 deck) parked 1st flap, Hz: 0.518373 vs 0.507083 (error: 2.2266%, bound: 5.0000%)'
+      digest: 2d12d6b95036ce69
     expected: 0.507083
   - label: First edge frequency
     asserted: true
@@ -40,12 +40,12 @@ rows:
       justification: 'Maintainer rule 2026-10-16: every L3 tolerance <= 5 %. Pass/fail is decided against OpenFAST v5 BeamDyn single member p20 on the official v1.1 deck (K8.2: the model that uses the whole deck defines the structure aeroelast must reproduce); ElastoDyn MBC3 is printed as a comparison, not a criterion (maintainer 2026-10-20). The two decks disagree by 6-8 % on this blade (recorded finding about the references).'
     measured:
       status: measured
-      run: fc95af9d
-      date: '2026-11-30'
-      raw: 0.684404
-      margin_pct: 1.294
-      text: 'S-4 v2 parked 1st edge vs BeamDyn vs OpenFAST v5.0.0 BeamDyn p20 (official v1.1 deck) parked 1st edge, Hz: 0.684404 vs 0.693376 (error: 1.2940%, bound: 5.0000%)'
-      digest: 2a539dd89ed5a395
+      run: eda52081
+      date: '2026-12-29'
+      raw: 0.684622
+      margin_pct: 1.2625
+      text: 'S-4 v2 parked 1st edge vs BeamDyn vs OpenFAST v5.0.0 BeamDyn p20 (official v1.1 deck) parked 1st edge, Hz: 0.684622 vs 0.693376 (error: 1.2625%, bound: 5.0000%)'
+      digest: 06bf1bd572f48230
     expected: 0.693376
   - label: Second flap frequency
     asserted: true
@@ -60,12 +60,12 @@ rows:
       justification: 'Maintainer rule 2026-10-16: every L3 tolerance <= 5 %. Pass/fail is decided against OpenFAST v5 BeamDyn single member p20 on the official v1.1 deck (K8.2: the model that uses the whole deck defines the structure aeroelast must reproduce); ElastoDyn MBC3 is printed as a comparison, not a criterion (maintainer 2026-10-20). The two decks disagree by 6-8 % on this blade (recorded finding about the references).'
     measured:
       status: measured
-      run: fc95af9d
-      date: '2026-11-30'
-      raw: 1.48066
-      margin_pct: 0.0159
-      text: 'S-4 v2 parked 2nd flap vs BeamDyn vs OpenFAST v5.0.0 BeamDyn p20 (official v1.1 deck) parked 2nd flap, Hz: 1.48066 vs 1.4809 (error: 0.0159%, bound: 5.0000%)'
-      digest: e64645ec3eb92ba8
+      run: eda52081
+      date: '2026-12-29'
+      raw: 1.48175
+      margin_pct: 0.0571
+      text: 'S-4 v2 parked 2nd flap vs BeamDyn vs OpenFAST v5.0.0 BeamDyn p20 (official v1.1 deck) parked 2nd flap, Hz: 1.48175 vs 1.4809 (error: 0.0571%, bound: 5.0000%)'
+      digest: f76a5fd2ada29a10
     expected: 1.4809
   flags: []
   notes: 'Repointed (L-S85, odd/tasks/gmsh-official-mesher.md) from the v1 test tests/test_iea15mw_s4_rotating_modal.py::test_s4_rotating_modal_vs_openfast[0.0], deleted at c70247c, to its windIO v2 + gmsh twin. measured = not_measured: the v1 values live in history only, they came from another test on another mesh. Reference, tolerance and band unchanged. Re-measure with `tools/validation_matrix.py regression --group 40`. Earlier note: Judged against BeamDyn p20 (K8) at 4d64ea8, es 0.25, mid-surface; ElastoDyn printed as comparison only. Parked es 0.125 (SLURM 11619955) moves each family <= 0.14 pp (K7.2), all within 5 % of BeamDyn. Rated 1E is judged in the rated row against the BeamDyn driver (K10). Verdicts in contract.yaml. Re-measured 2026-11-27 (L92 S36 a, SLURM 11761773, gmsh chord-scaled N20 AR 1, V2_BLADE_CHORD_DIVISIONS=20, HEAD 3289464): the moves against the stored values (run 590ee3c, es 0.25) are the cause ''mesh es 0.25 -> N20 (rule 9)'' and the reworded test print; full
@@ -100,12 +100,12 @@ rows:
       justification: 'Maintainer rule 2026-10-16: every L3 tolerance <= 5 %. Pass/fail is decided against OpenFAST v5 BeamDyn single member p20 on the official v1.1 deck (K8.2: the model that uses the whole deck defines the structure aeroelast must reproduce); ElastoDyn MBC3 is printed as a comparison, not a criterion (maintainer 2026-10-20). The two decks disagree by 6-8 % on this blade (recorded finding about the references).'
     measured:
       status: measured
-      run: fc95af9d
-      date: '2026-11-30'
-      raw: 0.541152
-      margin_pct: 1.7196
-      text: 'S-4 v2 rated 1st flap vs BeamDyn vs OpenFAST v5.0.0 BeamDyn p20 (official v1.1 deck) rated at 7.56 rpm 1st flap, Hz: 0.541152 vs 0.532003 (error: 1.7196%, bound: 5.0000%)'
-      digest: 5e3dd5aa7de7fec1
+      run: eda52081
+      date: '2026-12-29'
+      raw: 0.541338
+      margin_pct: 1.7546
+      text: 'S-4 v2 rated 1st flap vs BeamDyn vs OpenFAST v5.0.0 BeamDyn p20 (official v1.1 deck) rated at 7.56 rpm 1st flap, Hz: 0.541338 vs 0.532003 (error: 1.7546%, bound: 5.0000%)'
+      digest: 56ad9edf9e89e9b1
     expected: 0.532003
   - label: First edge frequency
     asserted: false
@@ -135,12 +135,12 @@ rows:
       justification: 'Maintainer rule 2026-10-16: every L3 tolerance <= 5 %. Pass/fail is decided against OpenFAST v5 BeamDyn single member p20 on the official v1.1 deck (K8.2: the model that uses the whole deck defines the structure aeroelast must reproduce); ElastoDyn MBC3 is printed as a comparison, not a criterion (maintainer 2026-10-20). The two decks disagree by 6-8 % on this blade (recorded finding about the references).'
     measured:
       status: measured
-      run: fc95af9d
-      date: '2026-11-30'
-      raw: 1.50606
-      margin_pct: 0.1325
-      text: 'S-4 v2 rated 2nd flap vs BeamDyn vs OpenFAST v5.0.0 BeamDyn p20 (official v1.1 deck) rated at 7.56 rpm 2nd flap, Hz: 1.50606 vs 1.50806 (error: 0.1325%, bound: 5.0000%)'
-      digest: 29618a65e284d491
+      run: eda52081
+      date: '2026-12-29'
+      raw: 1.50731
+      margin_pct: 0.0495
+      text: 'S-4 v2 rated 2nd flap vs BeamDyn vs OpenFAST v5.0.0 BeamDyn p20 (official v1.1 deck) rated at 7.56 rpm 2nd flap, Hz: 1.50731 vs 1.50806 (error: 0.0495%, bound: 5.0000%)'
+      digest: 031f9af84a24b74d
     expected: 1.508057
   flags:
   - info_only

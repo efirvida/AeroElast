@@ -78,30 +78,11 @@ def store_rows(group: str) -> list[dict]:
     return yaml.safe_load(path.read_text())["rows"]
 
 
-def subject(text: str) -> str:
-    """What a printed comparison is about: the words before the numbers."""
-    return re.split(r"\[m\]| vs ", text)[0].strip()
-
-
-def current_blade() -> dict[str, tuple[float, str]]:
-    """What the blade tests print with the present mesh, by subject: (error, text).
-
-    The store holds these groups as measured before the trailing edge of the mesh was corrected (December 2026)."""
-    out = {}
-    for line in (ROOT / "logs/blade_current/residuals.txt").read_text().splitlines():
-        if m := re.search(rf"({SIGNED}|{NUM})%(?:, | \()bound", line):
-            out.setdefault(subject(line), (abs(float(m.group(1))), line.strip()))
-    return out
-
-
-def comparisons(group: str, stored: bool = False):
-    """(test, comparison) of every asserted comparison of a store group; the IEA 15 MW blade as measured with the present mesh."""
-    new = current_blade() if group in ("23", "38", "39", "40") and not stored else {}
+def comparisons(group: str):
+    """(test, comparison) of every asserted comparison of a store group."""
     for row in store_rows(group):
         for c in row["comparisons"]:
             if c["asserted"]:
-                if new and (hit := new.get(subject(c["measured"]["text"] or ""))):
-                    c = {**c, "measured": {**c["measured"], "margin_pct": hit[0], "text": hit[1]}}
                 yield row["tests"][0], c
 
 
@@ -359,15 +340,15 @@ def chapter_blade() -> None:
                           lowest_at_pct=round(100 * float(low["span_fraction"])), highest=high["ratio"],
                           highest_at_pct=round(100 * float(high["span_fraction"]))))
     write("blade_local", local)
-    # The averages of the station data must be the stored results.
-    for quantity, key in (("axial", "ea"), ("mass", "mass"), ("torsional", "gj"), ("flapwise", "flapwise"), ("edgewise", "edgewise")):
+    # The averages of the station data must be the results of the test on the mesh the stations come from, which is the one before
+    # the correction of the trailing edge (measured 2026-11-30 at 841f277e; the store holds the present mesh).
+    for quantity, before in (("axial", 7.0168), ("mass", 3.9696), ("torsional", 8.1623), ("flapwise", 4.9663), ("edgewise", 7.5774)):
         mine = [r for r in read("blade_span_stiffness") if r["blade"] == "IEA-15" and r["quantity"].startswith(quantity)]
         last = max(float(r["z_m"]) for r in mine)  # the test takes its band from the last station, not from the tip
         band = [abs(float(r["ratio"]) - 1) for r in mine if 0.2 * last <= float(r["z_m"]) <= 0.85 * last]
-        (stored,) = [c["measured"]["margin_pct"] for t, c in comparisons("38", stored=True) if f"test_{key}_" in t]
         mean = 100 * sum(band) / len(band)
-        if abs(mean - stored) > 0.1:
-            raise SystemExit(f"{quantity}: stations average {mean:.2f} %, stored {stored:.2f} %")
+        if abs(mean - before) > 0.1:
+            raise SystemExit(f"{quantity}: stations average {mean:.2f} %, the test gave {before:.2f} %")
     write("blade_section_origin", [
         dict(quantity=q, shell_signed_error_pct=first(md_row(iea15, key)[1]), layup_alone_error_pct=first(md_row(iea15, key)[7]))
         for key, q in (("S-1 EI_flap", "flapwise bending stiffness"), ("S-1 EI_edge", "edgewise bending stiffness"),

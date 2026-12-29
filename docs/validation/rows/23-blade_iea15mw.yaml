@@ -20,12 +20,12 @@ rows:
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
       status: measured
-      run: 73b2b19
-      date: '2026-10-28'
+      run: eda52081
+      date: '2026-12-29'
       raw: null
-      margin_pct: 0.0465
-      text: 'matched blade mode 0 vs CalculiX S8R (binary version in the run log), the same mesh and composite properties: 0.0465% (bound: 5.0000%)'
-      digest: 6ded5a3a01c78004
+      margin_pct: 0.0158
+      text: 'matched blade mode 0 vs CalculiX S8R (binary version in the run log), the same mesh and composite properties: 0.0158% (bound: 5.0000%)'
+      digest: a71f1d280d863fb7
   flags: []
   notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
 - id: blade_iea15mw.test_blade_modal_frequencies_match_ccx.1
@@ -48,12 +48,12 @@ rows:
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
       status: measured
-      run: 73b2b19
-      date: '2026-10-28'
+      run: eda52081
+      date: '2026-12-29'
       raw: null
-      margin_pct: 0.0473
-      text: 'matched blade mode 1 vs CalculiX S8R (binary version in the run log), the same mesh and composite properties: 0.0473% (bound: 5.0000%)'
-      digest: 729094e56cfc61c6
+      margin_pct: 0.0394
+      text: 'matched blade mode 1 vs CalculiX S8R (binary version in the run log), the same mesh and composite properties: 0.0394% (bound: 5.0000%)'
+      digest: ce9d5c54c6ff41bc
   flags: []
   notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
 - id: blade_iea15mw.test_blade_modal_frequencies_match_ccx.2
@@ -76,12 +76,12 @@ rows:
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
       status: measured
-      run: 73b2b19
-      date: '2026-10-28'
+      run: eda52081
+      date: '2026-12-29'
       raw: null
-      margin_pct: 0.0096
-      text: 'matched blade mode 2 vs CalculiX S8R (binary version in the run log), the same mesh and composite properties: 0.0096% (bound: 5.0000%)'
-      digest: 752877322bbdd8dd
+      margin_pct: 0.1196
+      text: 'matched blade mode 2 vs CalculiX S8R (binary version in the run log), the same mesh and composite properties: 0.1196% (bound: 5.0000%)'
+      digest: ef32e28c05f6ffe2
   flags: []
   notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
 - id: blade_iea15mw.test_blade_modal_frequencies_match_ccx.3
@@ -104,12 +104,12 @@ rows:
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
       status: measured
-      run: 73b2b19
-      date: '2026-10-28'
+      run: eda52081
+      date: '2026-12-29'
       raw: null
-      margin_pct: 0.0475
-      text: 'matched blade mode 3 vs CalculiX S8R (binary version in the run log), the same mesh and composite properties: 0.0475% (bound: 5.0000%)'
-      digest: 57f59a14ebab866e
+      margin_pct: 0.2525
+      text: 'matched blade mode 3 vs CalculiX S8R (binary version in the run log), the same mesh and composite properties: 0.2525% (bound: 5.0000%)'
+      digest: 4d568839fed87d9d
   flags: []
   notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
 - id: blade_iea15mw.test_blade_modal_frequencies_match_ccx.4
@@ -132,12 +132,12 @@ rows:
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
       status: measured
-      run: 73b2b19
-      date: '2026-10-28'
+      run: eda52081
+      date: '2026-12-29'
       raw: null
-      margin_pct: 0.1202
-      text: 'matched blade mode 4 vs CalculiX S8R (binary version in the run log), the same mesh and composite properties: 0.1202% (bound: 5.0000%)'
-      digest: 417cb33c0e0d4d22
+      margin_pct: 0.393
+      text: 'matched blade mode 4 vs CalculiX S8R (binary version in the run log), the same mesh and composite properties: 0.3930% (bound: 5.0000%)'
+      digest: 2ee763fdcb6ae4e5
   flags: []
   notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
 - id: blade_iea15mw.test_blade_modal_frequencies_match_beamd.3
@@ -160,12 +160,12 @@ rows:
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
       status: measured
-      run: 73b2b19
-      date: '2026-10-28'
+      run: eda52081
+      date: '2026-12-29'
       raw: null
-      margin_pct: 2.1119
-      text: '2nd edge (reference mode 4) against BeamDyn p20 vs OpenFAST v5.0.0 BeamDyn p20, official v1.1 deck, parked MBC3: 2.1119% (bound: 5.0000%)'
-      digest: abc5748e29e65eab
+      margin_pct: 3.1143
+      text: '2nd edge (reference mode 4) against BeamDyn p20 vs OpenFAST v5.0.0 BeamDyn p20, official v1.1 deck, parked MBC3: 3.1143% (bound: 5.0000%)'
+      digest: 706ca3d2616f34b0
   flags: []
   notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
 - id: blade_iea15mw.test_blade_modal_frequencies_match_beamd.4
@@ -188,12 +188,12 @@ rows:
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
       status: measured
-      run: 73b2b19
-      date: '2026-10-28'
+      run: eda52081
+      date: '2026-12-29'
       raw: null
-      margin_pct: 2.5443
-      text: '3rd flap (reference mode 5) against BeamDyn p20 vs OpenFAST v5.0.0 BeamDyn p20, official v1.1 deck, parked MBC3: 2.5443% (bound: 5.0000%)'
-      digest: 3ff6e1c914cc4fb8
+      margin_pct: 2.4274
+      text: '3rd flap (reference mode 5) against BeamDyn p20 vs OpenFAST v5.0.0 BeamDyn p20, official v1.1 deck, parked MBC3: 2.4274% (bound: 5.0000%)'
+      digest: d5d1d5af3f74dc99
   flags: []
   notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
 - id: blade_iea15mw.test_blade_modal_frequencies_match_beamd.5
@@ -216,12 +216,12 @@ rows:
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
       status: measured
-      run: 73b2b19
-      date: '2026-10-28'
+      run: eda52081
+      date: '2026-12-29'
       raw: null
-      margin_pct: 7.0664
-      text: '1st torsion (reference mode 6) against BeamDyn p20 vs OpenFAST v5.0.0 BeamDyn p20, official v1.1 deck, parked MBC3: 7.0664% (bound: 5.0000%)'
-      digest: 430805869c9941ce
+      margin_pct: 5.4946
+      text: '1st torsion (reference mode 6) against BeamDyn p20 vs OpenFAST v5.0.0 BeamDyn p20, official v1.1 deck, parked MBC3: 5.4946% (bound: 5.0000%)'
+      digest: 6a15caf693937b88
   flags: []
   notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
 - id: blade_iea15mw.test_blade_modal_frequencies_match_beamd.6
@@ -244,12 +244,12 @@ rows:
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
       status: measured
-      run: 73b2b19
-      date: '2026-10-28'
+      run: eda52081
+      date: '2026-12-29'
       raw: null
-      margin_pct: 5.046
-      text: '3rd edge (reference mode 7) against BeamDyn p20 vs OpenFAST v5.0.0 BeamDyn p20, official v1.1 deck, parked MBC3: 5.0460% (bound: 5.0000%)'
-      digest: abe6bef87c862c1d
+      margin_pct: 5.553
+      text: '3rd edge (reference mode 7) against BeamDyn p20 vs OpenFAST v5.0.0 BeamDyn p20, official v1.1 deck, parked MBC3: 5.5530% (bound: 5.0000%)'
+      digest: 7a1dcff42e50be9a
   flags: []
   notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
 - id: blade_iea15mw.test_blade_modal_frequencies_match_beamd.7
@@ -271,11 +271,12 @@ rows:
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
-      status: not_printed
-      run: 73b2b19
-      date: '2026-10-28'
+      status: measured
+      run: eda52081
+      date: '2026-12-29'
       raw: null
-      margin_pct: null
-      text: 'not identifiable by shape (T21, S17): BeamDyn 4F pairs with shell mode 9 (4.6340 Hz) at bending MAC 0.924 < 0.95 (combined 0.870), so the test fails before the residual print; the -4.35 % gap of that pair is not judged. The earlier 3.0599 % (64976d8) compared frequencies of modes that are not the same shape and is withdrawn. SLURM 11627068.'
+      margin_pct: 7.1694
+      text: '4th flap (reference mode 8) against BeamDyn p20 vs OpenFAST v5.0.0 BeamDyn p20, official v1.1 deck, parked MBC3: 7.1694% (bound: 5.0000%)'
+      digest: 2d467d679558c4d7
   flags: []
   notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
