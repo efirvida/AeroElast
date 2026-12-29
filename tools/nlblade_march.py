@@ -234,12 +234,32 @@ class Factorised:
 KEEP = 0.5
 
 
+def march(u, level, eq, path=MU_PATH, before=None):
+    """``advance`` through the levels of ``path`` above ``level``; ``before`` is the state before the first one, for the extrapolated start."""
+    for target in path:
+        if target <= level + 1e-12:
+            continue
+        old = (level, u)
+        u, level, ok = advance(u, level, target, eq, before=before)
+        if not ok:
+            return u, level, False
+        before = old
+    return u, level, True
+
+
+def same_path(doc, together, work):
+    """Refuse to continue states of the other load path; a log written before the option existed is of the first path."""
+    if doc.setdefault("together", False if doc["states"] else together) != together:
+        raise SystemExit(f"{work} holds the states of the other load path")
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--tag", choices=("n20", "n30"), required=True)
     ap.add_argument("--work", type=Path, required=True)
     ap.add_argument("--budget-s", type=float, default=27000.0)
     ap.add_argument("--rtol", type=float, default=1e-6)
+    ap.add_argument("--together", action="store_true", help="both loads in proportion (PRESET_2.md) instead of centrifugal first; needs its own --work")
     a = ap.parse_args()
     t0 = time.time()
 
@@ -316,11 +336,26 @@ def main() -> int:
         on = [s for s in doc["states"] if (s["lam"] == 0.0 if name == "mu" else s["mu"] == 1.0) and s[name] < level - 1e-12]
         return (on[-1][name], np.load(a.work / on[-1]["file"])) if on else None
 
+    same_path(doc, a.together, a.work)
     last = doc["states"][-1] if doc["states"] else None
     u = np.load(a.work / last["file"]) if last else np.zeros(len(free))
     mu, lam = (last["mu"], last["lam"]) if last else (0.0, 0.0)
     try:
-        for name, path in (("mu", MU_PATH), ("lam", LAM_PATH)):
+        if a.together:
+
+            def both(uf, level, robust):
+                out = equilibrium(level, level)(uf, robust)
+                if out is not None:
+                    store(out, level, level)
+                return out
+
+            on = [s for s in doc["states"] if s["mu"] < mu - 1e-12]
+            u, mu, ok = march(u, mu, both, before=(on[-1]["mu"], np.load(a.work / on[-1]["file"])) if on else None)
+            lam = mu
+            if not ok:
+                stamp(f"STOPPED at mu = lam = {mu:.4f}")
+                return 4
+        for name, path in () if a.together else (("mu", MU_PATH), ("lam", LAM_PATH)):
             for target in path:
                 start = mu if name == "mu" else lam
                 if target <= start + 1e-12:

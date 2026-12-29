@@ -89,6 +89,33 @@ def test_advance_reports_the_last_level_reached_when_everything_fails():
     assert not ok and got == 0.25
 
 
+def test_march_follows_two_loads_applied_together_and_resumes_where_it_stopped():
+    """Truss with a second, linear load -s * k * u, as the centrifugal term K_SP u: both grow with s."""
+    k, seen = 0.02, []
+
+    def eq(u, s, robust):
+        seen.append(round(s, 6))
+        residual = lambda v: fint(v) + s * k * v - s * 0.8 * LIMIT  # noqa: E731
+        return nl.newton(u, residual, lambda v, rhs, diag=0.0: rhs / (tangent(v) + s * k + diag), LIMIT, 1e-12, 60)
+
+    u, s, ok = nl.march(np.zeros(1), 0.0, eq)
+    assert ok and s == 1.0 and seen == list(nl.MU_PATH)
+    assert fint(u[0]) + k * u[0] == pytest.approx(0.8 * LIMIT, rel=1e-9)
+    seen.clear()
+    half = eq(np.zeros(1), 0.5, False)
+    again, s, ok = nl.march(half, 0.5, eq)
+    assert ok and seen == [0.5, *[x for x in nl.MU_PATH if x > 0.5]] and again[0] == pytest.approx(u[0], rel=1e-8)
+
+
+def test_states_of_one_load_path_are_not_continued_on_the_other(tmp_path):
+    nl.same_path({"states": []}, True, tmp_path)
+    nl.same_path({"states": [1]}, False, tmp_path)  # a log older than the option
+    nl.same_path({"states": [1], "together": True}, True, tmp_path)
+    for doc, together in (({"states": [1]}, True), ({"states": [1], "together": True}, False)):
+        with pytest.raises(SystemExit):
+            nl.same_path(doc, together, tmp_path)
+
+
 class _Counting:
     """The truss tangent with a kept value, counting how often it is formed."""
 
