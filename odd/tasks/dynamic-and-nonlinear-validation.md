@@ -163,3 +163,6 @@ Tracked case files without these keys are pinned to the old values, so that a st
 - L27 (2026-12-29) USER DECISION ("si" to recording today's measurements of groups 23, 38, 39, 40 and 11, no tolerance touched): STORE UPDATED. 23 / 38 / 39 / 40 read from the logs of jobs 11803069 - 72 through the tool's
   own `regression --write` (prints taken from the logs, revision eda52081; src, crates and tests identical from there to HEAD); 11 re-run (51 s). Rows compared with HEAD: identical apart from `measured`. `check`: 412 rows,
   0 errors. The report reads the store again. Prose of `contract.yaml` that quotes the old numbers was not rewritten. March: 11803147 (dev) running, 11803148 (long, 8 h) after it.
+- L28 (2026-12-29) MESH SERIES, job 11803073: 1 passed (64 min). Shell against CalculiX, worst of 8 modes 2.44 / 0.94 / 0.98 % at 0.25 / 0.177 / 0.125 m, first seven at most 0.45 %. The report table (13.98 / 8.26 / 5.23 / 0.93 at
+  0.5 / 0.35 / 0.25 / 0.125) was the October series of the deleted mesher: replaced, source `logs/blade_current/mesh_series.txt`. STORE group 5 still holds that October series (13.98 % FAIL): not in the user's
+  authorisation of L27, not written. With this the full-suite coverage is the union of 11802883 and the reruns 11803069 - 74; the new skip of 11803071 (`test_full_cached_mesh_has_what_v1_consumers_read`) passes when run again.

@@ -269,7 +269,7 @@ def blade_errors() -> None:
     ax.set_ylim(-9, 7)
     ax.legend(fontsize=9, ncols=3, loc="upper right")
     h, e = col(series, "element_size_m"), col(series, "error_pct")
-    bx.plot(h, e, "o-", color=BLUE, label="worst mode below 4.3 Hz")
+    bx.plot(h, e, "o-", color=BLUE, label="worst of the first eight modes")
     bx.axhline(5, color=RED, lw=1.5, label="tolerance")
     bx.set_xscale("log")
     bx.set_xticks(h, [f"{v:g}" for v in h])

@@ -461,14 +461,13 @@ def chapter_blade() -> None:
         rows.append(dict(mode=mode, shell_hz=value, report_hz=ref, error_pct=round(pct(value, ref), 2), tolerance_pct=5.0,
                          status=judge(pct(value, ref), 5.0)))
     write("blade_modes_vs_report", rows)
-    doc = (ROOT / "tests/validation/parity/test_blade_iea15mw_mesh_convergence.py").read_text()
-    s = grab(doc, r"mode 8 is \+([\d.]+) / \+([\d.]+) / \+([\d.]+) % at 0\.5 / 0\.35 / 0\.25 m")
-    (fine,) = grab(doc, r"it measures ([\d.]+) % there with")
-    low, high = [c["measured"]["margin_pct"] for _, c in comparisons("5")]
-    if round(high, 2) != s[0]:
-        raise SystemExit("the stored high-mode gap is not the 0.5 m value")
-    write("blade_high_mode_mesh", [dict(element_size_m=h, error_pct=e, tolerance_pct=5.0, status=judge(e, 5.0))
-                                   for h, e in zip((0.5, 0.35, 0.25, 0.125), (*s, fine))])
+    series = (ROOT / "logs/blade_current/mesh_series.txt").read_text()
+    rows = []
+    for size, gaps in re.findall(r"es=([\d.]+) m gaps by finest CCX mode: \[(.*)\]", series):
+        g = [float(x) for x in re.findall(r"([\d.]+)%", gaps)]
+        rows.append(dict(element_size_m={"0.18": 0.177, "0.12": 0.125}.get(size, float(size)), first_seven_pct=max(g[:-1]), error_pct=max(g),
+                         tolerance_pct=5.0, status=judge(max(g), 5.0)))
+    write("blade_high_mode_mesh", rows)
 
 
 # --- chapter 4: rigid rotor ---------------------------------------------------------------------------------------------
@@ -1664,7 +1663,8 @@ TABLES = {
         ("Error, without adhesive, %", "without_adhesive_pct"), ("Tolerance, %", "tolerance_pct"), ("Result", "status")]),
     "blades_tip_force_refined": ("blades_tip_force_refined", None, [("Blade", "blade"), *ERR]),
     "blade_modes_vs_report": ("blade_modes_vs_report", None, [("Mode", "mode"), ("Shell, Hz", "shell_hz"), ("Report, Hz", "report_hz"), *ERR]),
-    "blade_high_mode_mesh": ("blade_high_mode_mesh", None, [("Element size, m", "element_size_m"), *ERR]),
+    "blade_high_mode_mesh": ("blade_high_mode_mesh", None, [("Element size, m", "element_size_m"),
+                                                           ("Worst of modes 1 to 7, %", "first_seven_pct"), *ERR]),
     "aero_rotor_summary": ("aero_rotor_summary", None, [
         ("Set", "set"), ("Points", "points"), ("Worst thrust error, %", "worst_thrust_error_pct"),
         ("Worst torque error, %", "worst_torque_error_pct"), ("Tolerance, %", "tolerance_pct"), ("Result", "status")]),

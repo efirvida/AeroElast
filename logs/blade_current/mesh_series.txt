@@ -1,0 +1,6 @@
+# job 11803073, full-only-20261229T114425-11803073.log
+  es=0.25 m gaps by finest CCX mode: ['0.02%', '0.04%', '0.12%', '0.25%', '0.39%', '0.33%', '0.45%', '2.44%']
+  es=0.18 m gaps by finest CCX mode: ['0.04%', '0.01%', '0.04%', '0.10%', '0.12%', '0.17%', '0.13%', '0.94%']
+  es=0.12 m gaps by finest CCX mode: ['0.05%', '0.03%', '0.02%', '0.05%', '0.04%', '0.01%', '0.01%', '0.98%']
+worst low-mode gap on the finest mesh vs the CalculiX frequencies for the same blade and mesh: 0.0507% (bound: 1.0000%)
+worst high-mode gap on the finest mesh (linear MITC4 vs quadratic S8R discretisation) vs the CalculiX frequencies for the same blade and mesh: 0.9843% (bound: 5.0000%)

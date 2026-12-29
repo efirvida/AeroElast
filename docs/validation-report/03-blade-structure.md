@@ -56,21 +56,22 @@ The tolerance here is 1 %, because both codes solve the same problem. The one fa
 blade at rated speed. The same mode agrees within 0.06 % when parked, so the difference comes from the stiffening by rotation; its
 exact origin was not established.
 
-Higher modes need a finer mesh. On an earlier series of uniform meshes the worst of the first eight modes, near 4 Hz, was
-(right-hand plot under *Frequencies*):
+Higher modes need a finer mesh. On uniform meshes of the 15 MW blade, the worst of the first eight modes, up to about 4.5 Hz, was
+(right-hand plot under *Frequencies*; the error is that of the eighth mode):
 
 <!-- table: blade_high_mode_mesh -->
 
-| Element size, m | Error, % | Tolerance, % | Result |
-|---|---:|---:|---|
-| 0.5 | 13.98 | 5.0 | **fail** |
-| 0.35 | 8.26 | 5.0 | **fail** |
-| 0.25 | 5.23 | 5.0 | **fail** |
-| 0.125 | 0.93 | 5.0 | pass |
+| Element size, m | Worst of modes 1 to 7, % | Error, % | Tolerance, % | Result |
+|---|---:|---:|---:|---|
+| 0.25 | 0.45 | 2.44 | 5.0 | pass |
+| 0.177 | 0.17 | 0.94 | 5.0 | pass |
+| 0.125 | 0.05 | 0.98 | 5.0 | pass |
 
 <!-- end table -->
 
-The low modes in that series are within 0.52 %. Results above about 4 Hz should not be trusted on a 0.25 m mesh.
+The first seven modes are within 0.5 % on every mesh. The eighth stays near 1 % on the two finer ones
+and no longer improves: this code uses linear elements and CalculiX quadratic ones, so the two need not meet exactly. An earlier
+version of this table gave 5.23 % at 0.25 m; it had been measured with a mesh generator that no longer exists.
 
 ## The 15 MW blade against BeamDyn
 
