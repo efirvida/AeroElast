@@ -312,6 +312,11 @@ def main() -> int:
 
         def run(uf, robust):
             tag = f"mu {mu:.4f} lam {lam:.4f}"
+            if not robust and a.together:
+                # the aerodynamic load bends the whole blade: Newton does that in a few tangents, the minimiser in hundreds of residuals
+                out = newton(uf, full_residual, solve, ref, a.rtol, 12, log=lambda i, r: stamp(f"{tag} newton {i} residual {r:.3e} (tangents {counts[0]})"))
+                if out is not None:
+                    return out
             if not robust:
                 return minimise(uf, full_residual, solve, ref, a.rtol, log=lambda i, r: stamp(f"{tag} minimise {i} residual {r:.3e} (tangents {counts[0]})") if i % 10 == 0 else None)
             out, ok = pseudo_time(uf, full_residual, solve, mass[free], ref, a.rtol, 1e-2, 200, keep=KEEP, log=lambda i, tau, r: stamp(f"{tag} pseudo-time {i} tau {tau:.2e} residual {r:.3e}"),
@@ -350,7 +355,7 @@ def main() -> int:
                 return out
 
             on = [s for s in doc["states"] if s["mu"] < mu - 1e-12]
-            u, mu, ok = march(u, mu, both, before=(on[-1]["mu"], np.load(a.work / on[-1]["file"])) if on else None)
+            u, mu, ok = march(u, mu, both, path=LAM_PATH, before=(on[-1]["mu"], np.load(a.work / on[-1]["file"])) if on else None)
             lam = mu
             if not ok:
                 stamp(f"STOPPED at mu = lam = {mu:.4f}")
