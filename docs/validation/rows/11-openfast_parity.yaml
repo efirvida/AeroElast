@@ -7,7 +7,7 @@ rows:
   - tests/validation/bem/test_bem_openfast_parity.py::test_yaw_and_shear_match_aerodyn[0]
   validates: Yaw misalignment and power-law shear match AeroDyn within 1.5%.
   comparisons:
-  - label: rtol at line 250
+  - label: rtol at line 251
     asserted: true
     reference:
       kind: code
@@ -15,7 +15,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.015
-      source: tests/validation/bem/test_bem_openfast_parity.py:250
+      source: tests/validation/bem/test_bem_openfast_parity.py:251
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -26,7 +26,7 @@ rows:
       margin_pct: 0.6638
       text: 'thrust, yaw and shear case vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck: 0.6638% (bound: 1.5000%)'
       digest: 0cb2ebeef766828a
-  - label: rtol at line 257
+  - label: rtol at line 258
     asserted: true
     reference:
       kind: code
@@ -34,7 +34,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.015
-      source: tests/validation/bem/test_bem_openfast_parity.py:257
+      source: tests/validation/bem/test_bem_openfast_parity.py:258
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -54,7 +54,7 @@ rows:
   - tests/validation/bem/test_bem_openfast_parity.py::test_yaw_and_shear_match_aerodyn[1]
   validates: Yaw misalignment and power-law shear match AeroDyn within 1.5%.
   comparisons:
-  - label: rtol at line 250
+  - label: rtol at line 251
     asserted: true
     reference:
       kind: code
@@ -62,7 +62,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.015
-      source: tests/validation/bem/test_bem_openfast_parity.py:250
+      source: tests/validation/bem/test_bem_openfast_parity.py:251
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -73,7 +73,7 @@ rows:
       margin_pct: 0.7904
       text: 'thrust, yaw and shear case vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck: 0.7904% (bound: 1.5000%)'
       digest: 3e887c94c88195ba
-  - label: rtol at line 257
+  - label: rtol at line 258
     asserted: true
     reference:
       kind: code
@@ -81,7 +81,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.015
-      source: tests/validation/bem/test_bem_openfast_parity.py:257
+      source: tests/validation/bem/test_bem_openfast_parity.py:258
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -101,7 +101,7 @@ rows:
   - tests/validation/bem/test_bem_openfast_parity.py::test_bem_with_repo_default_polars_matches_aerodyn[0]
   validates: 'A3: the repository''s own (YAML) polars move the BEM by <= 3% vs OpenFAST.'
   comparisons:
-  - label: rtol at line 306
+  - label: rtol at line 307
     asserted: true
     reference:
       kind: code
@@ -109,7 +109,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.03
-      source: tests/validation/bem/test_bem_openfast_parity.py:306
+      source: tests/validation/bem/test_bem_openfast_parity.py:307
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -120,7 +120,7 @@ rows:
       margin_pct: 0.5211
       text: 'thrust with the repository''s own polars vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck: 0.5211% (bound: 3.0000%)'
       digest: 43ea5a0f3b10411b
-  - label: rtol at line 313
+  - label: rtol at line 314
     asserted: true
     reference:
       kind: code
@@ -128,7 +128,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.03
-      source: tests/validation/bem/test_bem_openfast_parity.py:313
+      source: tests/validation/bem/test_bem_openfast_parity.py:314
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -148,7 +148,7 @@ rows:
   - tests/validation/bem/test_bem_openfast_parity.py::test_bem_with_repo_default_polars_matches_aerodyn[1]
   validates: 'A3: the repository''s own (YAML) polars move the BEM by <= 3% vs OpenFAST.'
   comparisons:
-  - label: rtol at line 306
+  - label: rtol at line 307
     asserted: true
     reference:
       kind: code
@@ -156,7 +156,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.03
-      source: tests/validation/bem/test_bem_openfast_parity.py:306
+      source: tests/validation/bem/test_bem_openfast_parity.py:307
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -167,7 +167,7 @@ rows:
       margin_pct: 0.5041
       text: 'thrust with the repository''s own polars vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck: 0.5041% (bound: 3.0000%)'
       digest: 8a115ea5f7929c54
-  - label: rtol at line 313
+  - label: rtol at line 314
     asserted: true
     reference:
       kind: code
@@ -175,7 +175,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.03
-      source: tests/validation/bem/test_bem_openfast_parity.py:313
+      source: tests/validation/bem/test_bem_openfast_parity.py:314
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -195,7 +195,7 @@ rows:
   - tests/validation/bem/test_bem_openfast_parity.py::test_bem_with_repo_default_polars_matches_aerodyn[2]
   validates: 'A3: the repository''s own (YAML) polars move the BEM by <= 3% vs OpenFAST.'
   comparisons:
-  - label: rtol at line 306
+  - label: rtol at line 307
     asserted: true
     reference:
       kind: code
@@ -203,7 +203,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.03
-      source: tests/validation/bem/test_bem_openfast_parity.py:306
+      source: tests/validation/bem/test_bem_openfast_parity.py:307
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -214,7 +214,7 @@ rows:
       margin_pct: 0.3113
       text: 'thrust with the repository''s own polars vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck: 0.3113% (bound: 3.0000%)'
       digest: 198733b595044d62
-  - label: rtol at line 313
+  - label: rtol at line 314
     asserted: true
     reference:
       kind: code
@@ -222,7 +222,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.03
-      source: tests/validation/bem/test_bem_openfast_parity.py:313
+      source: tests/validation/bem/test_bem_openfast_parity.py:314
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -242,7 +242,7 @@ rows:
   - tests/validation/bem/test_bem_openfast_parity.py::test_viterna_extension_matches_official_from_official_data
   validates: 'A3: fed the *official* attached polar, Viterna reproduces the official extension.'
   comparisons:
-  - label: rtol at line 372
+  - label: rtol at line 373
     asserted: true
     reference:
       kind: code
@@ -250,7 +250,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.01
-      source: tests/validation/bem/test_bem_openfast_parity.py:372
+      source: tests/validation/bem/test_bem_openfast_parity.py:373
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -261,7 +261,7 @@ rows:
       margin_pct: 0.2333
       text: 'Cl, Viterna extension against the official table vs the official AeroDyn polar tables, Viterna extension like-for-like: 0.2333% (bound: 1.0000%)'
       digest: 20ce80bc3d10709b
-  - label: rtol at line 379
+  - label: rtol at line 380
     asserted: true
     reference:
       kind: code
@@ -269,7 +269,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.01
-      source: tests/validation/bem/test_bem_openfast_parity.py:379
+      source: tests/validation/bem/test_bem_openfast_parity.py:380
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -289,7 +289,7 @@ rows:
   - tests/validation/bem/test_bem_openfast_parity.py::test_rotor_performance_matches_aerodyn[0]
   validates: Rotor thrust and torque from CCBlade within 1.5% of AeroDyn.
   comparisons:
-  - label: rtol at line 470
+  - label: rtol at line 471
     asserted: true
     reference:
       kind: code
@@ -297,7 +297,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.015
-      source: tests/validation/bem/test_bem_openfast_parity.py:470
+      source: tests/validation/bem/test_bem_openfast_parity.py:471
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -308,7 +308,7 @@ rows:
       margin_pct: 0.6836
       text: 'rotor thrust vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck: 0.6836% (bound: 1.5000%)'
       digest: 27165fb09c6899a5
-  - label: rtol at line 477
+  - label: rtol at line 478
     asserted: true
     reference:
       kind: code
@@ -316,7 +316,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.015
-      source: tests/validation/bem/test_bem_openfast_parity.py:477
+      source: tests/validation/bem/test_bem_openfast_parity.py:478
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -336,7 +336,7 @@ rows:
   - tests/validation/bem/test_bem_openfast_parity.py::test_rotor_performance_matches_aerodyn[1]
   validates: Rotor thrust and torque from CCBlade within 1.5% of AeroDyn.
   comparisons:
-  - label: rtol at line 470
+  - label: rtol at line 471
     asserted: true
     reference:
       kind: code
@@ -344,7 +344,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.015
-      source: tests/validation/bem/test_bem_openfast_parity.py:470
+      source: tests/validation/bem/test_bem_openfast_parity.py:471
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -355,7 +355,7 @@ rows:
       margin_pct: 0.6085
       text: 'rotor thrust vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck: 0.6085% (bound: 1.5000%)'
       digest: cbcb1c66975e6f20
-  - label: rtol at line 477
+  - label: rtol at line 478
     asserted: true
     reference:
       kind: code
@@ -363,7 +363,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.015
-      source: tests/validation/bem/test_bem_openfast_parity.py:477
+      source: tests/validation/bem/test_bem_openfast_parity.py:478
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -383,7 +383,7 @@ rows:
   - tests/validation/bem/test_bem_openfast_parity.py::test_rotor_performance_matches_aerodyn[2]
   validates: Rotor thrust and torque from CCBlade within 1.5% of AeroDyn.
   comparisons:
-  - label: rtol at line 470
+  - label: rtol at line 471
     asserted: true
     reference:
       kind: code
@@ -391,7 +391,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.015
-      source: tests/validation/bem/test_bem_openfast_parity.py:470
+      source: tests/validation/bem/test_bem_openfast_parity.py:471
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -402,7 +402,7 @@ rows:
       margin_pct: 0.4793
       text: 'rotor thrust vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck: 0.4793% (bound: 1.5000%)'
       digest: e9d1a48fbe74c58c
-  - label: rtol at line 477
+  - label: rtol at line 478
     asserted: true
     reference:
       kind: code
@@ -410,7 +410,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.015
-      source: tests/validation/bem/test_bem_openfast_parity.py:477
+      source: tests/validation/bem/test_bem_openfast_parity.py:478
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -430,7 +430,7 @@ rows:
   - tests/validation/bem/test_bem_openfast_parity.py::test_v01_points_match_aerodyn[0]
   validates: 'V-01 operating points: thrust and torque within 1.5% of AeroDyn (A1 setup).'
   comparisons:
-  - label: rtol at line 543
+  - label: rtol at line 544
     asserted: true
     reference:
       kind: code
@@ -438,7 +438,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.015
-      source: tests/validation/bem/test_bem_openfast_parity.py:543
+      source: tests/validation/bem/test_bem_openfast_parity.py:544
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -449,7 +449,7 @@ rows:
       margin_pct: 0.3782
       text: 'rotor thrust, V-01 point vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck: 0.3782% (bound: 1.5000%)'
       digest: a003301aa7ac6c43
-  - label: rtol at line 550
+  - label: rtol at line 551
     asserted: true
     reference:
       kind: code
@@ -457,7 +457,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.015
-      source: tests/validation/bem/test_bem_openfast_parity.py:550
+      source: tests/validation/bem/test_bem_openfast_parity.py:551
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -477,7 +477,7 @@ rows:
   - tests/validation/bem/test_bem_openfast_parity.py::test_v01_points_match_aerodyn[1]
   validates: 'V-01 operating points: thrust and torque within 1.5% of AeroDyn (A1 setup).'
   comparisons:
-  - label: rtol at line 543
+  - label: rtol at line 544
     asserted: true
     reference:
       kind: code
@@ -485,7 +485,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.015
-      source: tests/validation/bem/test_bem_openfast_parity.py:543
+      source: tests/validation/bem/test_bem_openfast_parity.py:544
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -496,7 +496,7 @@ rows:
       margin_pct: 0.5214
       text: 'rotor thrust, V-01 point vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck: 0.5214% (bound: 1.5000%)'
       digest: 346c152dfa72a53a
-  - label: rtol at line 550
+  - label: rtol at line 551
     asserted: true
     reference:
       kind: code
@@ -504,7 +504,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.015
-      source: tests/validation/bem/test_bem_openfast_parity.py:550
+      source: tests/validation/bem/test_bem_openfast_parity.py:551
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -524,7 +524,7 @@ rows:
   - tests/validation/bem/test_bem_openfast_parity.py::test_v01_points_match_aerodyn[2]
   validates: 'V-01 operating points: thrust and torque within 1.5% of AeroDyn (A1 setup).'
   comparisons:
-  - label: rtol at line 543
+  - label: rtol at line 544
     asserted: true
     reference:
       kind: code
@@ -532,7 +532,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.015
-      source: tests/validation/bem/test_bem_openfast_parity.py:543
+      source: tests/validation/bem/test_bem_openfast_parity.py:544
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -543,7 +543,7 @@ rows:
       margin_pct: 0.5212
       text: 'rotor thrust, V-01 point vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck: 0.5212% (bound: 1.5000%)'
       digest: d168ff8e3f11626b
-  - label: rtol at line 550
+  - label: rtol at line 551
     asserted: true
     reference:
       kind: code
@@ -551,7 +551,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.015
-      source: tests/validation/bem/test_bem_openfast_parity.py:550
+      source: tests/validation/bem/test_bem_openfast_parity.py:551
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -571,7 +571,7 @@ rows:
   - tests/validation/bem/test_bem_openfast_parity.py::test_v01_points_match_aerodyn[3]
   validates: 'V-01 operating points: thrust and torque within 1.5% of AeroDyn (A1 setup).'
   comparisons:
-  - label: rtol at line 543
+  - label: rtol at line 544
     asserted: true
     reference:
       kind: code
@@ -579,7 +579,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.015
-      source: tests/validation/bem/test_bem_openfast_parity.py:543
+      source: tests/validation/bem/test_bem_openfast_parity.py:544
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -590,7 +590,7 @@ rows:
       margin_pct: 0.5168
       text: 'rotor thrust, V-01 point vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck: 0.5168% (bound: 1.5000%)'
       digest: 38040966a29dc25b
-  - label: rtol at line 550
+  - label: rtol at line 551
     asserted: true
     reference:
       kind: code
@@ -598,7 +598,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.015
-      source: tests/validation/bem/test_bem_openfast_parity.py:550
+      source: tests/validation/bem/test_bem_openfast_parity.py:551
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -618,7 +618,7 @@ rows:
   - tests/validation/bem/test_bem_openfast_parity.py::test_v01_points_match_aerodyn[4]
   validates: 'V-01 operating points: thrust and torque within 1.5% of AeroDyn (A1 setup).'
   comparisons:
-  - label: rtol at line 543
+  - label: rtol at line 544
     asserted: true
     reference:
       kind: code
@@ -626,7 +626,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.015
-      source: tests/validation/bem/test_bem_openfast_parity.py:543
+      source: tests/validation/bem/test_bem_openfast_parity.py:544
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -637,7 +637,7 @@ rows:
       margin_pct: 0.1565
       text: 'rotor thrust, V-01 point vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck: 0.1565% (bound: 1.5000%)'
       digest: 93a4309f4b90a13b
-  - label: rtol at line 550
+  - label: rtol at line 551
     asserted: true
     reference:
       kind: code
@@ -645,7 +645,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.015
-      source: tests/validation/bem/test_bem_openfast_parity.py:550
+      source: tests/validation/bem/test_bem_openfast_parity.py:551
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -665,7 +665,7 @@ rows:
   - tests/validation/bem/test_bem_openfast_parity.py::test_v01_points_match_aerodyn[5]
   validates: 'V-01 operating points: thrust and torque within 1.5% of AeroDyn (A1 setup).'
   comparisons:
-  - label: rtol at line 543
+  - label: rtol at line 544
     asserted: true
     reference:
       kind: code
@@ -673,7 +673,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.015
-      source: tests/validation/bem/test_bem_openfast_parity.py:543
+      source: tests/validation/bem/test_bem_openfast_parity.py:544
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -684,7 +684,7 @@ rows:
       margin_pct: 1.2341
       text: 'rotor thrust, V-01 point vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck: 1.2341% (bound: 1.5000%)'
       digest: 299ab1241a5883cb
-  - label: rtol at line 550
+  - label: rtol at line 551
     asserted: true
     reference:
       kind: code
@@ -692,7 +692,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.015
-      source: tests/validation/bem/test_bem_openfast_parity.py:550
+      source: tests/validation/bem/test_bem_openfast_parity.py:551
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -712,7 +712,7 @@ rows:
   - tests/validation/bem/test_bem_openfast_parity.py::test_prebend_outboard_alpha_matches_aerodyn[0]
   validates: 'The BEM carries the deck prebend (BlCrvAC) like AeroDyn: outboard mean alpha offset <= 0.07 deg.'
   comparisons:
-  - label: atol at line 600
+  - label: atol at line 601
     asserted: true
     reference:
       kind: code
@@ -720,7 +720,7 @@ rows:
     tolerance:
       kind: atol
       value: 0.07
-      source: tests/validation/bem/test_bem_openfast_parity.py:600
+      source: tests/validation/bem/test_bem_openfast_parity.py:601
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -740,7 +740,7 @@ rows:
   - tests/validation/bem/test_bem_openfast_parity.py::test_prebend_outboard_alpha_matches_aerodyn[1]
   validates: 'The BEM carries the deck prebend (BlCrvAC) like AeroDyn: outboard mean alpha offset <= 0.07 deg.'
   comparisons:
-  - label: atol at line 600
+  - label: atol at line 601
     asserted: true
     reference:
       kind: code
@@ -748,7 +748,7 @@ rows:
     tolerance:
       kind: atol
       value: 0.07
-      source: tests/validation/bem/test_bem_openfast_parity.py:600
+      source: tests/validation/bem/test_bem_openfast_parity.py:601
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -768,7 +768,7 @@ rows:
   - tests/validation/bem/test_bem_openfast_parity.py::test_prebend_outboard_alpha_matches_aerodyn[2]
   validates: 'The BEM carries the deck prebend (BlCrvAC) like AeroDyn: outboard mean alpha offset <= 0.07 deg.'
   comparisons:
-  - label: atol at line 600
+  - label: atol at line 601
     asserted: true
     reference:
       kind: code
@@ -776,7 +776,7 @@ rows:
     tolerance:
       kind: atol
       value: 0.07
-      source: tests/validation/bem/test_bem_openfast_parity.py:600
+      source: tests/validation/bem/test_bem_openfast_parity.py:601
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -796,7 +796,7 @@ rows:
   - tests/validation/bem/test_bem_openfast_parity.py::test_prebend_outboard_alpha_matches_aerodyn[3]
   validates: 'The BEM carries the deck prebend (BlCrvAC) like AeroDyn: outboard mean alpha offset <= 0.07 deg.'
   comparisons:
-  - label: atol at line 600
+  - label: atol at line 601
     asserted: true
     reference:
       kind: code
@@ -804,7 +804,7 @@ rows:
     tolerance:
       kind: atol
       value: 0.07
-      source: tests/validation/bem/test_bem_openfast_parity.py:600
+      source: tests/validation/bem/test_bem_openfast_parity.py:601
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -824,7 +824,7 @@ rows:
   - tests/validation/bem/test_bem_openfast_parity.py::test_prebend_outboard_alpha_matches_aerodyn[4]
   validates: 'The BEM carries the deck prebend (BlCrvAC) like AeroDyn: outboard mean alpha offset <= 0.07 deg.'
   comparisons:
-  - label: atol at line 600
+  - label: atol at line 601
     asserted: true
     reference:
       kind: code
@@ -832,7 +832,7 @@ rows:
     tolerance:
       kind: atol
       value: 0.07
-      source: tests/validation/bem/test_bem_openfast_parity.py:600
+      source: tests/validation/bem/test_bem_openfast_parity.py:601
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -852,7 +852,7 @@ rows:
   - tests/validation/bem/test_bem_openfast_parity.py::test_prebend_outboard_alpha_matches_aerodyn[5]
   validates: 'The BEM carries the deck prebend (BlCrvAC) like AeroDyn: outboard mean alpha offset <= 0.07 deg.'
   comparisons:
-  - label: atol at line 600
+  - label: atol at line 601
     asserted: true
     reference:
       kind: code
@@ -860,7 +860,7 @@ rows:
     tolerance:
       kind: atol
       value: 0.07
-      source: tests/validation/bem/test_bem_openfast_parity.py:600
+      source: tests/validation/bem/test_bem_openfast_parity.py:601
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -880,7 +880,7 @@ rows:
   - tests/validation/bem/test_bem_openfast_parity.py::test_spanwise_loads_match_aerodyn[0]
   validates: Interior-span angle of attack and normal coefficient match AeroDyn.
   comparisons:
-  - label: atol at line 631
+  - label: atol at line 636
     asserted: true
     reference:
       kind: code
@@ -888,7 +888,7 @@ rows:
     tolerance:
       kind: atol
       value: 2.0
-      source: tests/validation/bem/test_bem_openfast_parity.py:631
+      source: tests/validation/bem/test_bem_openfast_parity.py:636
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -899,7 +899,7 @@ rows:
       margin_pct: 0.317424
       text: 'interior angle of attack vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck, interior stations: 0.317424 deg (bound: 2 deg)'
       digest: 8097451345d323cb
-  - label: rtol at line 639
+  - label: rtol at line 644
     asserted: true
     reference:
       kind: code
@@ -907,7 +907,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.025
-      source: tests/validation/bem/test_bem_openfast_parity.py:639
+      source: tests/validation/bem/test_bem_openfast_parity.py:644
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -927,7 +927,7 @@ rows:
   - tests/validation/bem/test_bem_openfast_parity.py::test_spanwise_loads_match_aerodyn[1]
   validates: Interior-span angle of attack and normal coefficient match AeroDyn.
   comparisons:
-  - label: atol at line 631
+  - label: atol at line 636
     asserted: true
     reference:
       kind: code
@@ -935,7 +935,7 @@ rows:
     tolerance:
       kind: atol
       value: 2.0
-      source: tests/validation/bem/test_bem_openfast_parity.py:631
+      source: tests/validation/bem/test_bem_openfast_parity.py:636
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -946,7 +946,7 @@ rows:
       margin_pct: 0.445183
       text: 'interior angle of attack vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck, interior stations: 0.445183 deg (bound: 2 deg)'
       digest: 9ab24133f5b1c1f2
-  - label: rtol at line 639
+  - label: rtol at line 644
     asserted: true
     reference:
       kind: code
@@ -954,7 +954,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.025
-      source: tests/validation/bem/test_bem_openfast_parity.py:639
+      source: tests/validation/bem/test_bem_openfast_parity.py:644
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -974,7 +974,7 @@ rows:
   - tests/validation/bem/test_bem_openfast_parity.py::test_spanwise_loads_match_aerodyn[2]
   validates: Interior-span angle of attack and normal coefficient match AeroDyn.
   comparisons:
-  - label: atol at line 631
+  - label: atol at line 636
     asserted: true
     reference:
       kind: code
@@ -982,7 +982,7 @@ rows:
     tolerance:
       kind: atol
       value: 2.0
-      source: tests/validation/bem/test_bem_openfast_parity.py:631
+      source: tests/validation/bem/test_bem_openfast_parity.py:636
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -993,7 +993,7 @@ rows:
       margin_pct: 0.954102
       text: 'interior angle of attack vs OpenFAST 5.0.0 AeroDyn, official IEA 15 MW deck, interior stations: 0.954102 deg (bound: 2 deg)'
       digest: 4700669f3dc02e9d
-  - label: rtol at line 639
+  - label: rtol at line 644
     asserted: true
     reference:
       kind: code
@@ -1001,7 +1001,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.025
-      source: tests/validation/bem/test_bem_openfast_parity.py:639
+      source: tests/validation/bem/test_bem_openfast_parity.py:644
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:

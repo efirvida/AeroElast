@@ -1074,7 +1074,7 @@ groups:
     slug: rotor_rust_parity
     source_files:
       - tests/validation/rotor/test_rotor_rust_parity.py
-    # Twenty-eight of the thirty-three tests are machinery for the parity.
+    # Twenty-nine of the thirty-four tests are machinery for the parity.
     # They are declared by test rather than by line, which is what the three
     # entries below are for.
     non_validation_tests:
@@ -1086,7 +1086,8 @@ groups:
           - test_computed_omega_with_initial_and_torque
           - test_ramped_computed_omega
           - test_ramped_computed_default_shaft_torque
-          - test_table_omega_fallback
+          - test_table_omega_is_refused
+          - test_table_omega_with_one_repeated_speed_is_a_constant
           - test_omega_provider_type_constant
           - test_omega_provider_type_ramped
           - test_omega_provider_type_computed
@@ -2125,3 +2126,24 @@ groups:
       test_case3_static_flow.py (one-way, two-way at 0.2 - 0.8 of divergence, sign check): their bounds come from
       ladder_case3 helpers, which the extractor does not read. They are asserted by the tests and are the main result of
       the case, so this group understates it.
+
+  - id: '77'
+    title: >-
+      `tests/validation/rotor/test_rotor_outputs_and_inertia.py` (rotor coefficients of the output file and estimated
+      inertia against closed forms)
+    slug: rotor_outputs_and_inertia
+    reference_kind: analytical
+    source_files:
+      - tests/validation/rotor/test_rotor_outputs_and_inertia.py
+    non_validation_tests:
+      - tests:
+          - test_csv_coefficients_of_a_complete_rotor_model_are_not_multiplied
+          - test_prescribed_speed_history_is_refused_before_any_assembly
+          - test_table_with_one_repeated_speed_is_a_constant_speed
+          - test_warning_when_spin_softening_off_also_drops_coriolis
+        reason: >-
+          Option handling: a complete rotor model is not multiplied by the blade count, unsupported speed histories are
+          refused, and a warning announces the loss of the Coriolis matrix. Properties of our own code.
+    provenance_note: >-
+      Added 2026-12-29. Cp, Cq and Ct of rotor_performance.csv against the sum of a prescribed closed-form load over three
+      blades, and the estimated inertia and nodal mass of a plate against the exact integrals.

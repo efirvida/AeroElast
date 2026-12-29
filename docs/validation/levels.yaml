@@ -167,7 +167,7 @@ levels:
     # '69'-'71' (force projection on the gmsh mesh, BEM participant, window torque and
     # power sign) assigned by the maintainer 2026-11-24; 69 and 70 are self-referenced.
     # '74'-'76' the FSI analytic ladder (T144, 2026-12-27): unaudited, so they open the level, not close it.
-    groups: ['29', '30', '31', '35', '37', '69', '70', '71', '74', '75', '76']
+    groups: ['29', '30', '31', '35', '37', '69', '70', '71', '74', '75', '76', '77']
     depends_on:
       - src/aeroelast/solvers/fsi
       - crates/aeroelast-solvers/src/petsc/fsi
