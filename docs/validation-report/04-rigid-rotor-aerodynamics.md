@@ -184,8 +184,7 @@ python -m pytest tests/test_iea15mw_v01_rotor_performance.py -s              # W
 ```
 
 Without OpenFAST the comparisons with AeroDyn are skipped, not failed. The rotor loads in this chapter come from a new run made for
-this report; it repeats the stored errors within 0.01 percentage points. The set with the windIO airfoil tables moved by up to 0.27
-points since it was last recorded, still far inside its tolerance.
+this report; it repeats the stored errors within 0.01 percentage points.
 
 ## References
 
