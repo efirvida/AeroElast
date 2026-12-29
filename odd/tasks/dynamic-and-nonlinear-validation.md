@@ -171,3 +171,7 @@ Tracked case files without these keys are pinned to the old values, so that a st
 - L30 (2026-12-29) MATERIAL N30 (job 11803164, the output lost earlier, repeated): 798 of 70722 skin elements differ > 5 % (1.13 %, 0.25 % of the area), all in the last strip at the trailing edge, z > 80 m; mass +0.011 %.
   Same picture as N20 and element size 0.25: the deliberate trailing-edge fill, no assignment error. MARCH 11803148 stalls at mu = lam = 0.05 (Newton residual down to 8e-3, then growing); weakest mode of the 0.02 state
   under calculation (11803165, `logs/nl_blade/smallest_eigenvalue_together.py`). User preference: single-node jobs go to `sequana_cpu` first.
+- L31 (2026-12-29) 11803165 READ, AND MY FIRST READING OF IT WITHDRAWN: smallest eigenvalue 0.0087 at mu = lam = 0.02 against K_T(0), six modes clustered at z 104 - 105 m, 0 negative pivots. I told the user "0.9 % of the
+  stiffness left": wrong. In the K0 metric lambda falls as (deflection / thickness)^-2 without loss of stability (lambda mu^2 = 0.0019 constant from mu 0.25 to 0.8 on the centrifugal path; only its collapse after 0.85 is the
+  limit point; advisor). `critical_if_linear` in `smallest_eigenvalue_together.json` means nothing for the same reason. Test that decides: modes with the lumped-mass metric at 0 and at 0.02, and the spanwise strain of the
+  panel (`logs/nl_blade/panel_modes.py`, job 11803168). Skin there: 2.2 mm triax + 1 mm coating, no core (windIO). No resubmission with other steps before that is read.
