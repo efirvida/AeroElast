@@ -260,9 +260,34 @@ the paper's two codes. The tip twist agrees within 1 %, but in view of the previ
 
 <!-- end table -->
 
-**The changes due to flexibility differ by 1.6 to 1.9 points**, for power much more than against OpenFAST. We do not know the cause of this
-nor of the edgewise failure. The methods differ in the wake, the unsteady airfoils and the beam, and the paper does not state the blade pitch, the prebend,
-the version of the blade data or the averaging interval. Neither side can be taken as the truth.
+**The changes due to flexibility differ by 1.6 to 1.9 points**, for power much more than against OpenFAST.
+
+To find where these differences come from we ran OpenFAST in the configuration of the paper, without tilt and precone and with gravity, for four sets of blade sections:
+
+<!-- table: coupled_zhou_openfast -->
+
+| Source | Tip flap, m | Tip edge, m | Tip twist, deg | Change of thrust, % | Change of power, % |
+|---|---:|---:|---:|---:|---:|
+| OpenFAST, sections released with the turbine | 14.10 | -1.28 | -3.39 | -13.18 | -6.63 |
+| OpenFAST, sections of this chapter | 13.16 | -1.39 | -3.87 | -13.46 | -6.60 |
+| OpenFAST, full plies | 13.69 | -1.43 | -3.82 | -13.45 | -6.80 |
+| OpenFAST, sections cut at the ply ends | 14.51 | -1.51 | -3.70 | -13.44 | -7.09 |
+| this code, N20 | 13.84 | -1.40 | -3.63 | -11.28 | -6.73 |
+| Zhou et al. | 13.86 | -1.22 | -3.60 | -13.04 | -8.38 |
+| second code in the paper | 14.10 | -1.27 | -3.77 | - | - |
+
+<!-- end table -->
+
+- **Edgewise deflection: it depends on the blade data.** OpenFAST gives anything from -1.28 m to -1.51 m, a spread of 17 %, only by changing how the sections were computed. With the
+  sections built from the same blade file as our shell it gives -1.39 m; we get -1.40 m. With the sections released with the turbine it gives -1.28 m, close to
+  the two codes of the paper. The likely reading is that the paper used the released sections, and that our 14.5 % is a difference between blades. It cannot be settled, because the
+  paper does not say which data it used, and the natural frequencies it lists fit three of the four sets equally well.
+- **Change of thrust: a limit of our model.** OpenFAST gives -13.2 % to -13.5 % with every set, close to the paper. Ours is about 2 points smaller, as in the comparison
+  with OpenFAST above and for the same reason, the missing nonlinear twist.
+- **Change of power: not our structure.** OpenFAST gives -6.6 % to -7.1 %, and so do we, -6.7 %. The paper stands alone with -8.4 %. **The cause is not
+  established.** The obvious candidate is its free-vortex wake, but replacing the BEM of OpenFAST by its own free-vortex wake does not support it: with the smoothing of the vortices
+  recommended for OpenFAST the change moves 0.6 points towards the paper, a third of the difference, and with the smoothing given in the paper it moves 2.1 points *away* from
+  it. What remains are the unsteady airfoils of the paper and the inputs it does not state, such as the blade pitch and the averaging interval.
 
 ## Mesh, time and convergence
 

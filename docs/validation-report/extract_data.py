@@ -520,6 +520,10 @@ def chapter_aero() -> None:
                          mean_force_difference_pct=round(sum(errors) / len(errors), 2), largest_force_difference_pct=round(max(errors), 2),
                          at_radius_m=mine[errors.index(max(errors))]["radius_m"]))
     write("aero_span_summary", span)
+    text = (ROOT / "logs/dyn_shear/tip_station.txt").read_text()  # logs/dyn_shear/tip_station.py
+    write("aero_tip_rule", [
+        dict(wind_m_s=v, thrust=f"{float(a):+.2f}", thrust_all=f"{float(b):+.2f}", torque=f"{float(c):+.2f}", torque_all=f"{float(d):+.2f}")
+        for v, a, b, c, d in re.findall(r"\((\S+), .*?total (\S+), .*?all stations (\S+) \| torque (\S+) \S+ (\S+)", text)])
     write("aero_outboard_angle", [
         dict(point=int(re.search(r"\[(\d)\]", t).group(1)), difference_deg=round(c["measured"]["margin_pct"], 3), tolerance_deg=0.07)
         for t, c in comparisons("11") if "prebend_outboard" in t])
@@ -691,6 +695,19 @@ def chapter_coupled() -> None:
         rows.append(dict(quantity=name, zhou=round(r["zhou"], 2), n20=round(a, 2), n30=round(b, 2),
                          n20_minus_zhou=f"{a - r['zhou']:+.2f}", n30_minus_zhou=f"{b - r['zhou']:+.2f}"))
     write("coupled_zhou_flexibility", rows)
+
+    # The same case in OpenFAST (no tilt or precone, gravity on, loose coupling), with four sets of blade sections.
+    cases, rows = coupled_json("t110/report.json")["cases"], []
+    keys = ("Z7", "Z8", "Z9b", "Z5", "Z6")
+    names = ("flap_m", "edge_m", "twist_deg", "thrust_change", "power_change")
+    for key, name in (("deck_g_lc", "OpenFAST, sections released with the turbine"), ("s0r_g_lc", "OpenFAST, sections of this chapter"),
+                      ("s0_g_lc", "OpenFAST, full plies"), ("s2_g_lc", "OpenFAST, sections cut at the ply ends")):
+        rows.append(dict(source=name) | {n: f"{cases[key]['values'][k]:.2f}" for n, k in zip(names, keys)})
+    ours = [zhou[k]["columns"]["zhou_n20"]["ours"] for k in ("Z7", "Z8", "Z9a", "Z5", "Z6")]
+    rows += [dict(source="this code, N20") | {n: f"{v:.2f}" for n, v in zip(names, ours)},
+             dict(source="Zhou et al.") | {n: f"{zhou[k]['zhou']:.2f}" for n, k in zip(names, ("Z7", "Z8", "Z9a", "Z5", "Z6"))},
+             dict(source="second code in the paper", flap_m="14.10", edge_m="-1.27", twist_deg="-3.77", thrust_change="-", power_change="-")]
+    write("coupled_zhou_openfast", rows)
 
     box = {"N20": coupled_json("t135/result_box_n20.json")["rows"],
            "N30": coupled_json("t135/diagnostic_n30/result_diagnostic_box_n30.json")["rows"]}
@@ -1657,6 +1674,9 @@ TABLES = {
         ("Set", "set"), ("Points", "points"), ("Worst thrust error, %", "worst_thrust_error_pct"),
         ("Worst torque error, %", "worst_torque_error_pct"), ("Tolerance, %", "tolerance_pct"), ("Result", "status")]),
     "aero_rotor": ("aero_rotor", lambda r: r["set"] != "windIO airfoils", ROTOR),
+    "aero_tip_rule": ("aero_tip_rule", None, [
+        ("Wind, m/s", "wind_m_s"), ("Thrust error, %", "thrust"), ("with the full last interval, %", "thrust_all"),
+        ("Torque error, %", "torque"), ("with the full last interval, %", "torque_all")]),
     "aero_span_summary": ("aero_span_summary", None, [
         ("Wind, m/s", "wind_m_s"), ("Largest angle difference, deg", "largest_angle_difference_deg"),
         ("Mean force difference, %", "mean_force_difference_pct"), ("Largest force difference, %", "largest_force_difference_pct"),
@@ -1705,6 +1725,9 @@ TABLES = {
     "coupled_zhou_flexibility": ("coupled_zhou_flexibility", None, [
         ("Change of", "quantity"), ("Zhou et al., %", "zhou"), ("N20, %", "n20"), ("N30, %", "n30"), ("N20 minus Zhou, points", "n20_minus_zhou"),
         ("N30 minus Zhou, points", "n30_minus_zhou")]),
+    "coupled_zhou_openfast": ("coupled_zhou_openfast", None, [
+        ("Source", "source"), ("Tip flap, m", "flap_m"), ("Tip edge, m", "edge_m"), ("Tip twist, deg", "twist_deg"),
+        ("Change of thrust, %", "thrust_change"), ("Change of power, %", "power_change")]),
     "coupled_twist_reading": ("coupled_twist_reading", None, [
         ("Quantity", "quantity"), ("OpenFAST", "openfast"), ("Default, N20", "flat_cut_n20"), ("Box, N20", "box_skin_n20"),
         ("Default, N30", "flat_cut_n30"), ("Box, N30", "box_skin_n30")]),

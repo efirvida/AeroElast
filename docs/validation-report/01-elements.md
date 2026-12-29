@@ -38,7 +38,8 @@ One mesh cannot tell slow convergence from a wrong answer, so the two cylindrica
 All series converge to the reference. But the quadrilateral of this code gets there **more slowly than the published MITC4+ element**.
 On the roof with 4 elements per side it is 26 % below the published value, and with 8 it is 10 % below; from 32 on, the difference
 is under 1 %. It is also slower than the older MITC4 element. The triangle on the same regular meshes matches the paper within
-0.5 % on the roof, so the loads and supports are right and the difference is in the quadrilateral. Its cause was not established.
+0.5 % on the roof, so the loads and supports are right and the difference is in the quadrilateral. The cause is its membrane strain field,
+as explained [below](#why-the-quadrilateral-starts-so-stiff).
 
 <!-- table: elements_convergence -->
 
@@ -71,14 +72,18 @@ For a user this means: on a curved shell, judge the mesh by refinement and do no
 reports. The blade meshes of [chapter 3](03-blade-structure.md) are fine enough for this not to matter, since they agree with
 CalculiX within about 1 %.
 
-**Why the quadrilateral starts so stiff.** The element combines two published ingredients. Its membrane strain field is that of Ko, Lee
+#### Why the quadrilateral starts so stiff
+
+The element combines two published ingredients. Its membrane strain field is that of Ko, Lee
 and Bathe (2017). Its drilling rotation, the rotation about the normal, is that of Ko, Bathe and Zhang
 ([2025](https://doi.org/10.1016/j.compstruc.2024.107622)), who also revised the membrane field. We implemented the revised field in a
 separate branch to see what it changes:
 
 ![Effect of the revised membrane field on curved and on flat distorted meshes](figures/elements_membrane_variant.png)
 
-On the two curved problems (left and centre) the revised field moves the curve onto the published MITC4 one. On flat distorted meshes
+On the two curved problems (left and centre) the revised field moves the curve onto the published MITC4 one. On the roof this recovers about four fifths of
+the loss. The last fifth comes from the drilling term, which picks up a little bending on a curved mesh; in the paper that term slightly *improves* the roof, in our code it
+makes it worse, and we do not know why. On flat distorted meshes
 (right) the present element reproduces the published element with the same ingredients, MITC4/D, within 0.06 %, while the revised one
 departs from the published MITC4+/D by up to 4 %; a roof with a mirrored distorted mesh even becomes 41 % too flexible at four elements
 per side. We could not reproduce the revised element from its printed equations, so **the code keeps the present field**. On the 15 MW

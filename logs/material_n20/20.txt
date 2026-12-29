@@ -1,0 +1,20 @@
+but there are no active ports detected (or Open MPI was unable to use
+them).  This is most certainly not what you wanted.  Check your
+cables, subnet manager configuration, etc.  The openib BTL will be
+ignored for this job.
+#### 20: 33119 skin elements, >5 %: 521 = 1.57 % by count, 0.25 % by area; mass +0.0122 %; signed dev of the bad: mean +175.1 %, min -1, max +301
+ z range [m] : bad elements / all, strip mass error %, strip per-material error % (materials with > 5 % of the strip)
+   0- 10:    0 /  2617   -0.000  glass_triax -0.00
+  10- 20:    0 /  2309   -0.000  CarbonUD -0.00, glass_triax -0.00, glass_uni +0.00, medium_density_foam -0.00
+  20- 30:    1 /  1935   +0.011  CarbonUD +0.00, glass_triax +0.03, glass_uni +0.00, medium_density_foam -0.00
+  30- 40:    0 /  2102   +0.021  CarbonUD -0.00, glass_triax +0.10, glass_uni -0.00, medium_density_foam +0.00
+  40- 50:    0 /  2007   +0.000  CarbonUD +0.00, glass_triax -0.00, glass_uni +0.00, medium_density_foam -0.00
+  50- 60:    0 /  2147   -0.000  CarbonUD -0.00, glass_triax +0.00, glass_uni -0.00, medium_density_foam -0.00
+  60- 70:    0 /  2486   +0.000  CarbonUD +0.00, glass_triax +0.00, glass_uni +0.00
+  70- 80:    0 /  2915   -0.000  CarbonUD +0.00, glass_triax +0.00, glass_uni -0.00
+  80- 90:   14 /  2968   +0.004  CarbonUD +0.00, glass_triax +0.02, glass_uni +0.00
+  90-100:  156 /  3551   +0.302  CarbonUD -0.00, Gelcoat +0.00, glass_triax +0.92
+ 100-110:  180 /  4140   +0.403  CarbonUD -0.00, Gelcoat +0.00, glass_triax +1.10
+ 110-120:  170 /  3942   +0.617  CarbonUD -0.00, Gelcoat +0.00, glass_triax +1.10
+ arc position histogram (0 = TE one side, 1 = TE other side): [261, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 260]
+ worst: [([-1.83, -2.16, 95.45], 0.998, '+301 %'), ([-1.83, -2.16, 95.45], 0.004, '+299 %'), ([-1.81, -2.16, 95.48], 0.996, '+298 %'), ([-1.81, -2.16, 95.48], 0.004, '+298 %'), ([-1.81, -2.17, 95.57], 0.995, '+298 %')]

@@ -93,8 +93,23 @@ taken normal to the *chord* on both sides. The automated test does neither: it r
 rotor plane with one normal to the chord. It therefore reports larger differences, up to 0.95 degrees and 1.7 % on average, which come from
 the comparison and not from the solver.
 
-One question stays open. The section forces agree within 0.4 %, yet the total thrust is 0.5 % to 0.7 % lower at zero pitch. The difference must
-come from the ends of the blade, which are not compared, or from how each code adds up the forces. It was not traced.
+**Why the totals differ more than the sections.** The section forces agree within 0.4 %, yet the total thrust is 0.5 % to 0.7 % lower at zero pitch. The cause is how the
+forces are added up at the tip. CCBlade sets the load to zero at the tip radius. The released files have a station exactly there, 2.4 m from the
+previous one, so CCBlade moves it inward to the middle of that interval, and the part of the load beyond it is partly lost. When the same section forces are added
+over the full interval, the difference changes sign and drops below 0.2 % in thrust and 0.3 % in torque:
+
+<!-- table: aero_tip_rule -->
+
+| Wind, m/s | Thrust error, % | with the full last interval, % | Torque error, % | with the full last interval, % |
+|---|---:|---:|---:|---:|
+| 8.0 | -0.68 | +0.11 | -0.72 | -0.09 |
+| 9.0 | -0.61 | +0.13 | -0.48 | +0.10 |
+| 12.0 | -0.48 | +0.18 | -0.28 | +0.26 |
+
+<!-- end table -->
+
+This is a property of the *station layout*, not of the aerodynamics. The coupled runs use other stations, 0.6 m apart at the tip with the last one inside the tip radius. There, with rigid blades
+in uniform wind at rated speed, the thrust of one blade adds up to within 0.3 % of AeroDyn. If you supply your own stations, keep them close together near the tip.
 
 ## Beyond stall
 

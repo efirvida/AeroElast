@@ -17,9 +17,11 @@ Follows the closure of L5 (`l5-two-way.md` L317, L331, L332). L5 stays closed wh
 | D4 | gate G1: rigid BEM azimuth sweep against rigid OpenFAST | not started | |
 | D5 | verdict S1 - S3, sensitivities | done (L14, L19): S1 passes by compensation, S2 and S3 FAIL on both meshes | `logs/dyn_shear/coupled_n{20,30}.txt` |
 | N1 | march tool with pseudo-time fallback (4 tests), pre-set | done, b940a02b | `logs/nl_blade/PRESET.md`, `tools/nlblade_march.py` |
-| N2 | N20 march, corrected mesh | job 11802578, restartable | `$SCRATCH/nl_blade/n20` |
-| N3 | reads N1 - N5 (box, flat_cut, panel, axis) | waits N2 | |
-| N4 | N30 | waits N2 | |
+| N2 | N20 march, corrected mesh, centrifugal load first | ended: snap of the trailing panel at 86.2 % of the centrifugal load, not retried (L18, chapter 8) | `$SCRATCH/nl_blade/n20` |
+| N3 | reads N1 - N5 (box, flat_cut, panel, axis) | not measurable on that path; waits N5b | |
+| N4 | N30 | only if N5b reaches s = 1 | |
+| N5b | N20, both loads in proportion (user's go-ahead 2026-12-29) | tool and 2 tests done (bb0edfdf); waits for a free submission slot | `logs/nl_blade/PRESET_2.md`, `$SCRATCH/nl_blade/n20_together` |
+| X1 | every difference of the report explained and classified: physics, implementation, or limit of a compared model (user's criterion, 2026-12-29) | L22 | table in L22 |
 | M1 | inventories: options, existing documentation | done | L3 |
 | M2 | defaults in the code = the options with the best validated results; decisions in "M2 decisions" below | done, reviewed by the parent; long tests on SLURM | `src/aeroelast`, 147 case files pinned |
 | M3 | installation guide and theory chapters | done, reviewed by the parent | `docs/getting-started/`, `docs/theory/` |
@@ -27,7 +29,7 @@ Follows the closure of L5 (`l5-two-way.md` L317, L331, L332). L5 stays closed wh
 | M5 | user guide with two examples that run, configuration (250 defaults checked by script) and command reference | done, reviewed by the parent | `docs/user-guide/`, `docs/reference/`, `examples/` |
 | M8 | defects found by running the documented features (L11): 13 confirmed and fixed, 4 more found on the way; PLANE refused, SHELL everywhere | done, reviewed by the parent (L13) | `src/aeroelast`, `tests/software/` |
 | M6 | README, documentation index, developer guide, changelog, citation file; 21 records moved to `docs/records/` | done, reviewed by the parent; paths in `AGENTS.md` and in test comments still name the old place | |
-| M4 | validation report: elements to rigid aerodynamics and analytic cases written, 21 figures read critically; coupled, dynamic and nonlinear chapters wait D5, N3 | first part done | `docs/validation-report/` |
+| M4 | validation report: elements to rigid aerodynamics and analytic cases written, 21 figures read critically; coupled, shear and nonlinear chapters | done | `docs/validation-report/` |
 | E1 | why the quadrilateral shell is stiffer than published on coarse curved meshes | done (L9, L10) | `logs/quad_element/` |
 | E2 | the 2025 membrane field in the quadrilateral, measured before / after on branch `element/membrane-2025` (9b97a548) | done, NOT adopted (L12); the user may decide otherwise | worktree `fem-shell-membrane`, `logs/membrane_2025/` there |
 
@@ -125,3 +127,20 @@ Tracked case files without these keys are pinned to the old values, so that a st
   4. Final check: links, `extract_data.py --check`, old document paths in `AGENTS.md` (15 lines, `docs/X.md` -> `docs/records/X.md`) and its registry count, `.pi` skill, `validation_matrix.py check`.
   5. PUSH ONLY WITH THE USER'S WORD. Everything is on `feat/windio2-support`, local. `element/membrane-2025` (not adopted) is local too.
   Open with the user: how to go on towards the tower passage (thesis on mean values with declared limits, or a geometrically nonlinear coupled shell first); the membrane field (recommended: leave it).
+- L22 (2026-12-29) USER'S CRITERION (verbatim): "recuerda q es una validacion codigo-vs-codigo entonces lo que no odemos es dejar ninguna diferencia sin explicacion, pero las que tenemos pudieran ser o fisicas o de
+  implementacion o limites de modelos que comparamos"; literature allowed as evidence. LEDGER:
+
+  | difference | cause | class | evidence |
+  |---|---|---|---|
+  | shear: thrust +12 / +14 %, flap +22 / +25 %, torque phase | linear structure: sections twist nose-up, then more load, then more flap motion | limit of our model | `logs/beam_increment/` (one beam, linear +0.110 / +0.134 deg, nonlinear +0.008 / -0.027, OpenFAST -0.006 / -0.047; pre-set bb0edfdf); `logs/dyn_shear/replay.txt` (our BEM under OpenFAST's motion +3.5 % -0.5 deg / +0.4 % -0.2 deg; under ours it returns our run); `flap_from_load.txt`. Replaces the 45 % / 79 % left over of chapter 7 |
+  | rigid rotor: total thrust -0.5 .. -0.7 % with equal section forces | CCBlade moves a station that sits on the tip radius and drops part of the last interval; full interval +0.1 .. +0.2 % | implementation of the integration rule (CCBlade), station layout | `logs/dyn_shear/tip_station.txt` |
+  | Zhou: tip edge +14.5 % | blade sections: OpenFAST alone spans -1.28 .. -1.51 m over four sets; same sections as the shell -1.39 against our -1.40 | input data of the paper, not stated | T110 `report.json` |
+  | Zhou: change of thrust +1.8 points | as the first row: OpenFAST -13.2 .. -13.5 with every set | limit of our model | T110 |
+  | Zhou: change of power +1.7 points | OPEN. Not our structure (OpenFAST -6.6 .. -7.1, ours -6.7); OpenFAST's vortex wake moves it 0.6 towards or 2.1 away (T38 15.3) | side of the paper | T110, T38 |
+  | roof, coarse meshes | membrane field (four fifths), drilling term (one fifth; its sign against the paper OPEN) | implementation choice | L9, L10, L12 |
+  | material: 1.57 % of the skin elements of N20 off by > 5 % (limit 1 %) | all lie in the trailing-edge strip (first and last twentieth of the contour) at z > 80 m, consistent with the deliberate fill of f7f18809 (not matched element by element); 0.25 % of the area against 0.47 % on es 0.25, mass +0.012 %: the test counts elements and N20 has more small ones there | deliberate | `logs/material_n20/` |
+  | shell against linear beam, twist under flapwise load | taper of the blade, an ESTIMATE (T133); Zhao et al. 2025 (doi 10.3390/en18184907) report up to 31 % on the torsion of another blade, not checked against a shell | limit of the reference beam, NOT SHOWN | open: one tapered box, shell against beam |
+  | 2nd edgewise mode of the 22 MW blade at rated speed, -1.22 % against CalculiX (limit 1 %) | OPEN; parked it agrees within 0.06 % | - | chapter 3 |
+  | twist peak at 0.98 - 0.99 R | OPEN; outside the usable range of the read | - | chapter 7 |
+
+  Suite: 11803070 (9 known red, 55 passed, gate OK) and 11803074 (tools/tests 3847 passed, 8 skipped, 0 failed) read.

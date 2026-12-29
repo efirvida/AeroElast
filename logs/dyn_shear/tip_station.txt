@@ -1,0 +1,5 @@
+stations 50 last three [116.19442411 118.58217782 120.96993152] Rhub, Rtip 3.97 120.9699315223028 | length CCBlade 115.97550507287252 trapezoid 117.1481386040238
+largest length differences at [(np.float64(118.58), np.float64(-0.588)), (np.float64(6.36), np.float64(-0.585)), (np.float64(3.97), np.float64(0.0)), (np.float64(109.03), np.float64(-0.0)), (np.float64(56.5), np.float64(-0.0))]
+(8.0, 7.56, 0.0) thrust, % of AeroDyn: CCBlade total -0.682, its rule on our strips -0.682, trapezoid of all stations 0.110 | torque -0.725 -0.715 -0.094 | last loads N/m [8664. 7946. 2666.]
+(9.0, 7.56, 0.0) thrust, % of AeroDyn: CCBlade total -0.607, its rule on our strips -0.606, trapezoid of all stations 0.134 | torque -0.481 -0.473 0.101 | last loads N/m [9458. 8579. 2859.]
+(12.0, 7.56, 0.0) thrust, % of AeroDyn: CCBlade total -0.480, its rule on our strips -0.480, trapezoid of all stations 0.180 | torque -0.279 -0.275 0.256 | last loads N/m [11860. 10617.  3412.]
