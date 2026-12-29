@@ -20,12 +20,12 @@ rows:
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
       status: measured
-      run: 7dfe78d
-      date: '2026-10-22'
-      raw: 0.005138
-      margin_pct: 0.5138
-      text: 'worst low-mode gap on the finest mesh vs the CalculiX frequencies for the same blade and mesh: 0.5138 %, bound 1 % PASS (full suite SLURM 11622087 (logs/check/full-20261022T160155.log) at 7dfe78d; first printed value of this comparison in a full-suite log, the 0.1948 % stored at 1d9a665 is the previous record).'
-      digest: 80a7c7a60508611e
+      run: eda52081
+      date: '2026-12-29'
+      raw: null
+      margin_pct: 0.0507
+      text: 'worst low-mode gap on the finest mesh vs the CalculiX frequencies for the same blade and mesh: 0.0507% (bound: 1.0000%)'
+      digest: 6e2775aa3651d938
   - label: rtol at line 241
     asserted: true
     reference:
@@ -39,11 +39,11 @@ rows:
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
       status: measured
-      run: 7dfe78d
-      date: '2026-10-22'
-      raw: 0.139784
-      margin_pct: 13.9784
-      text: 'worst high-mode gap, an element-order difference not discretisation: 13.9784 % against the CalculiX frequencies for the same blade and mesh, bound 5 % FAIL (full suite SLURM 11622087 (logs/check/full-20261022T160155.log) at 7dfe78d, 20-degree fold-director criterion; 7d20c81 9.2182 %). Scratch variant with the coarse LE averaged: 13.9766 % (L22), so the move belongs to the true-fold nodes.'
-      digest: 04340b1d07f6552e
+      run: eda52081
+      date: '2026-12-29'
+      raw: null
+      margin_pct: 0.9843
+      text: 'worst high-mode gap on the finest mesh (linear MITC4 vs quadratic S8R discretisation) vs the CalculiX frequencies for the same blade and mesh: 0.9843% (bound: 5.0000%)'
+      digest: 4e6f6ef42af6b017
   flags: []
   notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'

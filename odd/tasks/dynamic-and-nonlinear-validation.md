@@ -166,3 +166,5 @@ Tracked case files without these keys are pinned to the old values, so that a st
 - L28 (2026-12-29) MESH SERIES, job 11803073: 1 passed (64 min). Shell against CalculiX, worst of 8 modes 2.44 / 0.94 / 0.98 % at 0.25 / 0.177 / 0.125 m, first seven at most 0.45 %. The report table (13.98 / 8.26 / 5.23 / 0.93 at
   0.5 / 0.35 / 0.25 / 0.125) was the October series of the deleted mesher: replaced, source `logs/blade_current/mesh_series.txt`. STORE group 5 still holds that October series (13.98 % FAIL): not in the user's
   authorisation of L27, not written. With this the full-suite coverage is the union of 11802883 and the reruns 11803069 - 74; the new skip of 11803071 (`test_full_cached_mesh_has_what_v1_consumers_read`) passes when run again.
+- L29 (2026-12-29) USER DECISION ("si" to recording group 5): store group 5 now 0.0507 % (bound 1 %) and 0.9843 % (bound 5 %), job 11803073, no tolerance touched. MARCH 11803147: first converged state of the combined
+  path, mu = lam = 0.02, tip 0.31 m flapwise, seven tangents.
