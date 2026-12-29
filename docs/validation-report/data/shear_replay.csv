@@ -1,0 +1,7 @@
+motion,thrust,thrust_phase,torque,torque_phase
+"none, rigid blade",+32.7,+20.3,+35.5,+22.5
+OpenFAST,+3.5,-0.5,+0.4,-0.2
+"OpenFAST, twist from this code",+20.7,-3.1,+5.0,-0.7
+"OpenFAST, flapwise motion from this code",-6.0,-5.2,-8.3,-5.4
+"OpenFAST, edgewise motion from this code",+3.5,-0.4,+0.4,-0.2
+this code,+11.8,-7.4,-3.8,-5.6

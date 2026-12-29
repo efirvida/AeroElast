@@ -128,12 +128,11 @@ agreement is partly a cancellation: our model leaves out the delay of the unstea
 Against OpenFAST with quasi-steady airfoils, where the first difference is absent, the torque is 4.5 % low and 4.6 deg late.
 
 Unsteady airfoil aerodynamics does not explain the gap, because thrust and flap differ about as much from the quasi-steady
-OpenFAST (+12 % and +22 %). Part of the cause is the twist. When the load rises, the section of the linear shell turns nose-up by 0.20 deg at 0.6 R and
-0.26 deg at 0.8 R, which raises the load further. The nonlinear beam hardly turns: 0.01 and 0.05 deg, in the other direction. The shell
-shows the same twist under a static load, so this is the effect of [limits 1 and 2](#1-no-geometric-nonlinearity) and of the
-bend-twist difference in [section 3](#3-the-two-limits-partly-cancel), not a fault of the time integration. It is not the whole
-explanation: in a simplified estimate, twist and flap velocity together leave 45 % of the thrust difference and 79 % of the torque
-difference from the quasi-steady OpenFAST unexplained.
+OpenFAST (+12 % and +22 %). **The cause is the linear structure.** When the load rises, the section of the linear shell turns nose-up by 0.20 deg at 0.6 R and
+0.26 deg at 0.8 R, which raises the load further. The nonlinear beam hardly turns: 0.01 and 0.05 deg, in the other direction. The same change of load on
+one beam model shows it directly: +0.11 and +0.13 deg if the beam is linear, +0.01 and -0.03 deg if it is nonlinear. This is
+[limit 1](#1-no-geometric-nonlinearity); a third to a half of the difference in twist is the bend-twist difference of [section 3](#3-the-two-limits-partly-cancel).
+The aerodynamics is not the cause: given the blade motion of OpenFAST, our BEM returns its oscillating thrust and torque within 3.5 % and 0.5 deg.
 
 **In practice:** do not use the coupled model for fatigue loads or for the amplitude of flapwise motion. Good agreement of the mean
 values says nothing about the oscillation around them. Faster changes of load, such as the passage of the tower, have not been tested; expect them

@@ -1,0 +1,3 @@
+uniform tip flap ours/OpenFAST from the load alone 1.163341059354355 -7.526420731062697
+tapered tip flap ours/OpenFAST from the load alone 1.1838997979147625 -7.961319077868546
+linear/nonlinear flap at .986R same load 1.0453751347465874

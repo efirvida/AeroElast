@@ -1130,13 +1130,27 @@ def chapter_shear() -> None:
                                static_beam_moment=f"{beam_all:+.2f}"))
     write("shear_twist_stations", rows)
 
-    text, rows = (SHEAR / "twist_to_load.txt").read_text(), []
-    for key, name, scale in (("thrust [N]", "Thrust, kN", 1e3), ("torque [N m]", "Torque, MN m", 1e6)):
-        line = next(x for x in text.splitlines() if x.startswith(key))
-        v = [float(x) for x in re.findall(r"([\d.e+]+) @", line)]
-        rows.append(dict(quantity=name) | {k: f"{x / scale:.3g}" for k, x in zip(("gap", "twist", "flap_velocity", "together", "left"), v)}
-                    | dict(left_pct=re.search(r"= (\d+) %", line).group(1)))
-    write("shear_estimate", rows)
+    # The same increment of load on one beam model, linear and nonlinear, beside the coupled beam (in phase with its thrust).
+    beam, rows = json.loads((ROOT / "logs/beam_increment/result.json").read_text()), []
+    mine = [r for r in twist if r["source"] == quasi]
+    r, load = np.array([float(x["radius_m"]) for x in mine]), increment("flexible", quasi, "thrust")
+    for station in (0.4, 0.6, 0.8, 0.9, 0.95):
+        c = complex(*(np.interp(station * 120.97, r, [float(x[k]) for x in mine]) for k in ("re_deg", "im_deg")))
+        linear, nonlinear = (np.interp(station * 120.97 - 3.97, beam["z"], beam[k]["rdzr"]) for k in ("linear", "nonlinear"))
+        rows.append(dict(station=station, linear=f"{linear:+.3f}", nonlinear=f"{nonlinear:+.3f}", openfast=f"{(c / load).real * abs(load):+.3f}"))
+    write("shear_beam_increment", rows)
+
+    # Our BEM driven by recorded motions of the blade (logs/dyn_shear/replay.py), against the loads of quasi-steady OpenFAST.
+    replay, rows = json.loads((SHEAR / "replay.json").read_text()), []
+    for key, name in (("rigid", "none, rigid blade"), ("OpenFAST motion", "OpenFAST"), ("our twist, mean and oscillation", "OpenFAST, twist from this code"),
+                      ("our flap", "OpenFAST, flapwise motion from this code"), ("our edge", "OpenFAST, edgewise motion from this code"),
+                      ("all ours", "this code")):
+        row = dict(motion=name)
+        for k, q in enumerate(("thrust", "torque")):
+            ratio = complex(*replay[key][k]) / complex(*replay["openfast"][q])
+            row |= {q: f"{100 * (abs(ratio) - 1):+.1f}", f"{q}_phase": f"{angle(ratio):+.1f}"}
+        rows.append(row)
+    write("shear_replay", rows)
 
 
 PANEL = ([-1.65, -9.02, 94.85], [-1.67, -9.05, 95.03], [-1.50, -8.89, 94.21])  # nodes of the thin trailing panel, m
@@ -1731,9 +1745,12 @@ TABLES = {
         ("Radius over tip radius", "station"), ("Coupled run, N20, deg", "n20"), ("Linear shell, flap and edge loads, deg", "static_shell"),
         ("with pitching moment, deg", "static_shell_moment"), ("Linear beam, flap and edge loads, deg", "static_beam"),
         ("with pitching moment, deg", "static_beam_moment")]),
-    "shear_estimate": ("shear_estimate", None, [
-        ("Quantity", "quantity"), ("Gap to explain", "gap"), ("From the twist", "twist"), ("From the flap velocity", "flap_velocity"),
-        ("Both together", "together"), ("Left over", "left"), ("Left over, % of the gap", "left_pct")]),
+    "shear_beam_increment": ("shear_beam_increment", None, [
+        ("Radius over tip radius", "station"), ("Beam, linear, deg", "linear"), ("Beam, nonlinear, deg", "nonlinear"),
+        ("Coupled OpenFAST, quasi-steady, deg", "openfast")]),
+    "shear_replay": ("shear_replay", None, [
+        ("Motion of the blade taken from", "motion"), ("Thrust, amplitude, %", "thrust"), ("phase, deg", "thrust_phase"),
+        ("Torque, amplitude, %", "torque"), ("phase, deg", "torque_phase")]),
     "shear_runs": ("shear_runs", None, [
         ("Run", "run"), ("Wind", "wind"), ("Time steps", "steps"), ("Steps not converged", "not_converged"),
         ("of these in the last two revolutions", "not_converged_last_two_turns"), ("Mean iterations, last two revolutions", "mean_iterations"),

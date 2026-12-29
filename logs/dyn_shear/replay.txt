@@ -1,0 +1,9 @@
+OpenFAST {'thrust': '     75845 @  -20.22', 'torque': '1.6377e+06 @  -22.51', 'flap': '    1.5965 @  -29.40', 'edge': '   0.30774 @  152.32'} mean thrust 713984.3282416576 torque 6217999.059560868
+rigid                              thrust 1.0064e+05 @    0.09 (+32.69 % +20.30 deg) torque 2.2191e+06 @   -0.03 (+35.50 % +22.48 deg) mean 8.1603e+05 6.468e+06
+OpenFAST motion                    thrust      78513 @  -20.69 ( +3.52 %  -0.48 deg) torque 1.6445e+06 @  -22.76 ( +0.41 %  -0.25 deg) mean 7.1892e+05 6.2166e+06
+without the velocity               thrust      89773 @    1.79 (+18.36 % +22.01 deg) torque 1.8638e+06 @    1.26 (+13.81 % +23.77 deg) mean 7.1846e+05 6.2311e+06
+our twist, oscillation only        thrust      90439 @  -23.49 (+19.24 %  -3.27 deg) torque 1.6916e+06 @  -23.32 ( +3.29 %  -0.81 deg) mean 7.1934e+05 6.2283e+06
+our twist, mean and oscillation    thrust      91567 @  -23.32 (+20.73 %  -3.10 deg) torque 1.7203e+06 @  -23.16 ( +5.04 %  -0.65 deg) mean 7.3168e+05 6.241e+06
+our flap                           thrust      71316 @  -25.46 ( -5.97 %  -5.25 deg) torque 1.5026e+06 @  -27.92 ( -8.25 %  -5.41 deg) mean 7.1876e+05 6.2071e+06
+our edge                           thrust      78471 @  -20.66 ( +3.46 %  -0.44 deg) torque 1.6435e+06 @  -22.70 ( +0.35 %  -0.19 deg) mean 7.1889e+05 6.2162e+06
+all ours                           thrust      84795 @  -27.59 (+11.80 %  -7.37 deg) torque 1.5759e+06 @  -28.15 ( -3.78 %  -5.64 deg) mean 7.3158e+05 6.2303e+06

@@ -5,8 +5,9 @@ revolution. Does the coupled model give the right size and timing of this oscill
 
 **Answer in short.** No. The oscillation of the thrust of a blade is 14 % too large and that of its flapwise deflection 25 % too large, against a
 tolerance of 5 %. The torque is within the tolerance, but only because two differences cancel. A finer mesh gives the same result. With a *rigid*
-blade the same comparison succeeds, so the problem lies in the flexible blade and its coupling. **Periodic loads computed with this version are not
-validated.**
+blade the same comparison succeeds. The difference starts in the structure: the sections of a *linear* shell twist nose-up when the load rises, and those of a
+nonlinear blade hardly twist. Given the blade motion of OpenFAST, our aerodynamics returns the loads of OpenFAST within the tolerance.
+**Periodic loads computed with this version are not validated.**
 
 ## Why wind shear
 
@@ -204,9 +205,29 @@ and with BeamDyn in linear form. Scaled by the share of each load that oscillate
 The shell estimate is about the size of what the coupled run shows. It ignores timing, and assumes that the oscillating load has the same distribution
 along the blade as the mean load, so agreement within some hundredths of a degree is all that can be expected.
 
-The last column is instructive. **A beam would also twist nose-up if it were linear.** So the larger part of the gap seems to come from the first limit of
-[chapter 6](06-coupled-rotor.md#why-the-agreement-is-partly-luck), the missing geometric nonlinearity, and the smaller part from the difference between shell and linear beam in how bending
-twists the blade. This is an inference: we have not run the beam in linear form in sheared wind.
+**A beam also twists nose-up if it is linear.** To test this directly we applied the same change of load to one beam model, BeamDyn, in two ways: in linear
+form, and in nonlinear form around the full mean load. The criterion was fixed before the run: nonlinearity is the main cause if it removes at least half of the
+difference between the linear beam and OpenFAST at both 0.6 R and 0.8 R.
+
+<!-- table: shear_beam_increment -->
+
+| Radius over tip radius | Beam, linear, deg | Beam, nonlinear, deg | Coupled OpenFAST, quasi-steady, deg |
+|---|---:|---:|---:|
+| 0.4 | +0.043 | +0.012 | +0.008 |
+| 0.6 | +0.110 | +0.008 | -0.006 |
+| 0.8 | +0.134 | -0.027 | -0.047 |
+| 0.9 | +0.141 | -0.031 | -0.044 |
+| 0.95 | +0.155 | -0.029 | -0.037 |
+
+<!-- end table -->
+
+It removes nearly 90 % of it at both. The last column is the part of the coupled result that moves with the thrust. The reason is geometric: under the mean
+load the tip is bent about 14 m downwind, and on a bent blade every change of the edge and flap loads acts with a lever arm that twists the sections
+nose-down. A linear model has no such lever arm.
+
+So the difference in twist between our blade and OpenFAST has two parts. The larger one, a half to two thirds, is **the missing geometric nonlinearity**: 0.10 deg at 0.6 R and 0.16 deg at
+0.8 R. The rest, 0.05 to 0.12 deg depending on whether the static or the coupled twist of the shell is used, is the difference between the shell and a linear beam: the shell also twists when it is bent flapwise. We attribute that to the taper of the blade, which the
+beam sections do not represent ([chapter 6](06-coupled-rotor.md#why-the-agreement-is-partly-luck)); that attribution rests on an estimate.
 
 The cancellation of chapter 6 does not help here. There, the exaggerated bending of the thin trailing panel turned the outer sections nose-down and offset part of the missing
 nonlinear twist. That panel is bent mainly by the load that makes the pitching moment, and this load hardly oscillates: 2.3 %, against 11.5 % for the flapwise load.
@@ -215,24 +236,45 @@ nonlinear twist. That panel is bent mainly by the load that makes the pitching m
 the shell under the flapwise load. The dip at 0.96 R is where the shear webs end. The narrow peak at 0.98 R to 0.99 R lies beyond the webs, where the twist of chapter 6 also jumps from
 section to section; we have no explanation for its height. Values in this region should not be used as results.
 
-### What this does not explain
+### From the twist to the loads
 
-To see whether the twist accounts for the gap, we put the difference in twist into our BEM and computed the change of load, and then did the same with the difference in the
-velocity of the flapwise motion. The comparison is with quasi-steady OpenFAST, on N20:
+Is the twist enough to explain the loads, or is there also an error in the aerodynamics or in the coupling? To separate them we gave our BEM a *recorded* motion of the
+blade: twist, flapwise and edgewise position and their velocity, at 24 azimuths of one revolution. The wake was free to react. The table gives the difference
+from the loads of quasi-steady OpenFAST.
 
-<!-- table: shear_estimate -->
+<!-- table: shear_replay -->
 
-| Quantity | Gap to explain | From the twist | From the flap velocity | Both together | Left over | Left over, % of the gap |
-|---|---:|---:|---:|---:|---:|---:|
-| Thrust, kN | 13.1 | 11.3 | 10.3 | 11.2 | 5.91 | 45 |
-| Torque, MN m | 0.149 | 0.00399 | 0.25 | 0.254 | 0.117 | 79 |
+| Motion of the blade taken from | Thrust, amplitude, % | phase, deg | Torque, amplitude, % | phase, deg |
+|---|---:|---:|---:|---:|
+| none, rigid blade | +32.7 | +20.3 | +35.5 | +22.5 |
+| OpenFAST | +3.5 | -0.5 | +0.4 | -0.2 |
+| OpenFAST, twist from this code | +20.7 | -3.1 | +5.0 | -0.7 |
+| OpenFAST, flapwise motion from this code | -6.0 | -5.2 | -8.3 | -5.4 |
+| OpenFAST, edgewise motion from this code | +3.5 | -0.4 | +0.4 | -0.2 |
+| this code | +11.8 | -7.4 | -3.8 | -5.6 |
 
 <!-- end table -->
 
-The columns are amplitudes of oscillations with different phases, so they do not add up as plain numbers. **45 % of the gap in thrust and 79 % of the gap in torque remain
-unexplained.** The twist alone would cause a thrust error of nearly the right size, but not at the right moment, and it hardly affects the torque. The estimate is
-linear, leaves out the change of the blade's geometry in the BEM, and assumes that the flapwise motion has the same shape along the blade in both codes. One of these simplifications
-may be the reason, or there may be a cause that we have not found.
+- **With the motion of OpenFAST our BEM gives the loads of OpenFAST**, within 3.5 % and 0.5 deg. Both quantities pass. The aerodynamics and the way the deformation enters it are
+  therefore not the cause. Of the 3.5 % in thrust, 1.6 % is already there on the rigid blade; the other two points we have not traced.
+- **With our own motion it gives our coupled result** (+12 % and -6.7 deg in thrust, -4.5 % and -4.6 deg in torque) within 1 % and about 1 deg. So nothing is lost between the BEM and the coupled run.
+- **Our twist alone raises the thrust by 17 points.** The larger flapwise motion then takes part of it back, because a blade that moves with the wind feels less of it, and delays
+  both loads. That is why the torque ends up slightly low and late although the twist hardly changes it.
+
+The flapwise motion is itself a consequence. Our load along the blade, applied to a cantilever, gives a tip oscillation 16 % to 18 % larger and 8 deg later than the load of OpenFAST does. The linear
+beam is another 4.5 % more flexible than the nonlinear one for the same change of load. Together this gives 22 % to 24 %; the observed difference is 21.5 % and 8 deg.
+
+The chain is complete: **the linear structure twists the wrong way, the load rises too much, and the blade then moves too much.** What remains open is inside the tolerance.
+
+Three simplifications: our runs record the flapwise and edgewise motion at one point near the tip, so its shape along the blade was taken from OpenFAST; the test was made
+on N20 only, which gives the same loads as N30 within 0.1 %; and motion above three oscillations per revolution was left out. An earlier version of this chapter left 45 % of the
+gap in thrust and 79 % of that in torque unexplained. That estimate was linear, about the undeformed blade in uniform wind. The table replaces it.
+
+### Is this known?
+
+Yes, in kind. Gözcü and Verelst compared linear and nonlinear blade models in HAWC2 for two 10 MW turbines. For the more flexible one, their linear model overestimated the fatigue load in
+flap by up to 24 % and the edgewise one by up to 26 %. That is another turbine, in turbulent wind and with a linear *beam*, so it supports the direction of our
+result, not its size.
 
 ## Checks
 
@@ -295,8 +337,10 @@ of N20. It had one when the step was accepted.
 **Supported.** On a rigid blade, the once-per-revolution change of torque and thrust caused by shear agrees with quasi-steady AeroDyn within 2 % and 0.2 deg. Against
 unsteady airfoils the amplitudes agree within 3 %, and our loads come 4 to 6 deg early.
 
+**Also supported.** Given the motion of the flexible blade in OpenFAST, our BEM returns its oscillating thrust and torque within 3.5 % and 0.5 deg.
+
 **Not supported.** The oscillation of the flexible, coupled blade. Thrust and flapwise deflection fail clearly, on both meshes and against both versions of the
-reference. The torque passes against one of them by cancellation.
+reference. The torque passes against one of them by cancellation. The cause is a limit of the model, the linear structure, not a fault found in the code.
 
 **What this means for you:**
 
@@ -329,6 +373,8 @@ The runs were made with the same earlier version of the code as those of chapter
 
 ## References
 
+- O. Gözcü, D. R. Verelst, *The effects of blade structural model fidelity on wind turbine load analysis and computation time*, Wind Energy Science 5, 503-517, 2020.
+  [doi:10.5194/wes-5-503-2020](https://doi.org/10.5194/wes-5-503-2020)
 - J. G. Leishman, T. S. Beddoes, *A semi-empirical model for dynamic stall*, Journal of the American Helicopter Society 34(3), 3-17, 1989. The unsteady airfoil models of AeroDyn
   descend from this work.
 - OpenFAST, <https://github.com/OpenFAST/openfast>, with the documentation of AeroDyn.
