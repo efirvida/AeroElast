@@ -1,12 +1,12 @@
 blade,load,sonata_setting,with_adhesive_pct,without_adhesive_pct,tolerance_pct,status
-IEA-15,weight,default,-5.93,-5.62,5.0,FAIL
-IEA-15,weight,full cap,-4.0,-3.72,5.0,pass
-IEA-15,"tip force, flapwise",default,0.16,-0.13,5.0,pass
-IEA-15,"tip force, flapwise",full cap,4.87,4.55,5.0,pass
-IEA-15,"tip force, edgewise",default,-4.82,-6.25,5.0,pass
-IEA-15,"tip force, edgewise",full cap,-0.4,-1.87,5.0,pass
-IEA-15,"distributed, flapwise",default,-9.11,-9.31,5.0,FAIL
-IEA-15,"distributed, flapwise",full cap,-3.68,-3.9,5.0,pass
+IEA-15,weight,default,-5.97,-5.66,5.0,FAIL
+IEA-15,weight,full cap,-4.04,-3.76,5.0,pass
+IEA-15,"tip force, flapwise",default,-1.62,-1.91,5.0,pass
+IEA-15,"tip force, flapwise",full cap,3.0,2.69,5.0,pass
+IEA-15,"tip force, edgewise",default,-6.07,-7.48,5.0,FAIL
+IEA-15,"tip force, edgewise",full cap,-1.7,-3.15,5.0,pass
+IEA-15,"distributed, flapwise",default,-9.01,-9.21,5.0,FAIL
+IEA-15,"distributed, flapwise",full cap,-3.57,-3.79,5.0,pass
 IEA-22,weight,default,-0.96,-0.5,5.0,pass
 IEA-22,weight,full cap,1.22,1.64,5.0,pass
 IEA-22,"tip force, flapwise",default,7.49,7.49,5.0,FAIL

@@ -30,12 +30,12 @@ table gives the worst error in amplitude.
 | 1 | Curved shells on coarse meshes, 4 and 8 elements per side | published element | 4 | 26.30 | 5 | 4 of 4 fail |
 | 2 | Linear solver and laminates | closed forms, CalculiX | 140 | 3.65 | 5 or less | pass |
 | 3 | Blade against a second shell code, three blades | CalculiX, same mesh | 36 | 1.22 | 1 | 1 of 36 fail |
-| 3 | Blade sections, IEA 15 MW | BeamDyn deck | 5 | 8.16 | 5 | 3 of 5 fail |
-| 3 | Blade deflections, IEA 15 MW | BeamDyn | 7 | 11.93 | 5 | 2 of 7 fail |
+| 3 | Blade sections, IEA 15 MW | BeamDyn deck | 5 | 8.41 | 5 | 4 of 5 fail |
+| 3 | Blade deflections, IEA 15 MW | BeamDyn | 7 | 10.46 | 5 | 2 of 7 fail |
 | 3 | Blade torsion under a tip moment, three blades | BeamDyn decks | 3 | 76.60 | 5 | 3 of 3 fail |
-| 3 | Blade frequencies, IEA 15 MW | BeamDyn | 10 | 7.07 | 5 | 2 of 10 fail, 1 not identified |
+| 3 | Blade frequencies, IEA 15 MW | BeamDyn | 10 | 7.17 | 5 | 3 of 10 fail |
 | 3 | IEA 22 MW and 3.4 MW blades: mass, modes, deflections | their BeamDyn decks | 18 | 31.33 | 5 | 7 of 18 fail |
-| 3 | Deflections of the three blades | BeamDyn with SONATA sections | 24 | 31.78 | 5 | 10 of 24 fail |
+| 3 | Deflections of the three blades | BeamDyn with SONATA sections | 24 | 31.78 | 5 | 11 of 24 fail |
 | 4 | Rigid rotor, thrust and torque | OpenFAST AeroDyn | 22 | 1.23 | 1.5 | pass |
 | 4 | Rigid rotor, performance table | WISDEM (same method, not independent) | 14 | 3.29 | 5 | agrees, not counted as validation |
 | 5 | Rotating beam, frequencies | beam equation | 2 | 0.59 | 2 | pass |

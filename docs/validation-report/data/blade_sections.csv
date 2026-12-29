@@ -1,6 +1,6 @@
 quantity,error_pct,tolerance_pct,status
-torsional stiffness,8.16,5.0,FAIL
-edgewise bending stiffness,7.58,5.0,FAIL
-axial stiffness,7.02,5.0,FAIL
-flapwise bending stiffness,4.97,5.0,pass
-mass per length,3.97,5.0,pass
+torsional stiffness,8.41,5.0,FAIL
+edgewise bending stiffness,7.19,5.0,FAIL
+axial stiffness,7.01,5.0,FAIL
+flapwise bending stiffness,5.23,5.0,FAIL
+mass per length,3.43,5.0,pass

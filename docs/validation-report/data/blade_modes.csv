@@ -1,11 +1,11 @@
 state,mode,shell_hz,beamdyn_hz,error_pct,tolerance_pct,status,mesh
-parked,1st flap,0.5182,0.5071,2.19,5.0,pass,N20
-parked,1st edge,0.6844,0.6934,-1.29,5.0,pass,N20
-parked,2nd flap,1.4807,1.4809,-0.02,5.0,pass,N20
-rated,1st flap,0.5412,0.532,1.72,5.0,pass,N20
-rated,2nd flap,1.5061,1.5081,-0.13,5.0,pass,N20
-parked,2nd edge,2.0653,2.1366,-3.34,5.0,pass,N20
-parked,3rd flap,,2.9355,-2.54,5.0,pass,uniform 0.25 m
-parked,1st torsion,3.8044,4.0937,-7.07,5.0,FAIL,uniform 0.25 m
-parked,3rd edge,4.1588,4.3798,-5.05,5.0,FAIL,uniform 0.25 m
-parked,4th flap,4.634,4.8448,-4.35,5.0,not identified,uniform 0.25 m
+parked,1st flap,0.5184,0.5071,2.23,5.0,pass,N20
+parked,1st edge,0.6846,0.6934,-1.26,5.0,pass,N20
+parked,2nd flap,1.4817,1.4809,0.06,5.0,pass,N20
+rated,1st flap,0.5413,0.532,1.75,5.0,pass,N20
+rated,2nd flap,1.5073,1.5081,-0.05,5.0,pass,N20
+parked,2nd edge,2.07,2.1366,-3.11,5.0,pass,uniform 0.25 m
+parked,3rd flap,2.8642,2.9355,-2.43,5.0,pass,uniform 0.25 m
+parked,1st torsion,3.8687,4.0937,-5.49,5.0,FAIL,uniform 0.25 m
+parked,3rd edge,4.1366,4.3798,-5.55,5.0,FAIL,uniform 0.25 m
+parked,4th flap,4.4974,4.8448,-7.17,5.0,FAIL,uniform 0.25 m

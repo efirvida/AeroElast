@@ -1,0 +1,83 @@
+# job 11803069, full-only-20261229T110114-11803069.log
+S-4 v2 parked 1st flap vs BeamDyn vs OpenFAST v5.0.0 BeamDyn p20 (official v1.1 deck) parked 1st flap, Hz: 0.518373 vs 0.507083 (error: 2.2266%, bound: 5.0000%)
+S-4 v2 parked 1st edge vs BeamDyn vs OpenFAST v5.0.0 BeamDyn p20 (official v1.1 deck) parked 1st edge, Hz: 0.684622 vs 0.693376 (error: 1.2625%, bound: 5.0000%)
+S-4 v2 parked 2nd flap vs BeamDyn vs OpenFAST v5.0.0 BeamDyn p20 (official v1.1 deck) parked 2nd flap, Hz: 1.48175 vs 1.4809 (error: 0.0571%, bound: 5.0000%)
+S-4 v2 rated 1st flap vs BeamDyn vs OpenFAST v5.0.0 BeamDyn p20 (official v1.1 deck) rated at 7.56 rpm 1st flap, Hz: 0.541338 vs 0.532003 (error: 1.7546%, bound: 5.0000%)
+S-4 v2 rated 2nd flap vs BeamDyn vs OpenFAST v5.0.0 BeamDyn p20 (official v1.1 deck) rated at 7.56 rpm 2nd flap, Hz: 1.50731 vs 1.50806 (error: 0.0495%, bound: 5.0000%)
+# job 11803070, full-only-20261229T110115-11803070.log
+[S1 S28] mid-span 0.2-0.85 means; columns: raw deck | load-case deck | shell | principal/raw deck
+[S1 S28] EI_edge  [GNm2] (K44 | 1/Kinv44 | principal):    15.575 |    13.992 |    13.354 |    14.054
+[S1 S28] EI_flap  [GNm2] (K55 | 1/Kinv55 | principal):     6.289 |     6.268 |     6.596 |     6.248
+[S1 S28] GJ       [GNm2] (K66 | 1/Kinv66 | raw K66):     0.370 |     0.368 |     0.323 |     0.370
+[S1 S28] EA       [GN]   (K33 | K33 strain | raw K33):    17.399 |    17.399 |    18.694 |    17.399
+[S1 S28] mean |rel err| / signed mean vs principal: edgewise_ei=7.36/-4.36%  flapwise_ei=5.23/+4.06%  mass=3.43/+2.48%  gj=9.73/-9.73%  ea=7.01/+6.88%
+[S1 S28] mean |rel err| / signed mean vs load_case: edgewise_ei=7.19/-4.18%  flapwise_ei=5.23/+3.95%  mass=3.43/+2.48%  gj=8.41/-8.37%  ea=7.01/+6.88%
+S-1 EI_edge mid-span mean |rel err| (windIO v2 mesh) vs BeamDyn blade deck of the official IEA 15 MW reference turbine (IEA-15-240-RWT_BeamDyn_blade.dat, 6x6 section matrices; each stiffness is that of the load case the shell applies, from the full 6x6: GJ = 1/(K^-1)[6,6], EI = 1/(K^-1)[4,4] / [5,5], EA = K33; S28): 7.1870% (bound: 5.0000%)
+S-1 EI_flap mid-span mean |rel err| (windIO v2 mesh) vs BeamDyn blade deck of the official IEA 15 MW reference turbine (IEA-15-240-RWT_BeamDyn_blade.dat, 6x6 section matrices; each stiffness is that of the load case the shell applies, from the full 6x6: GJ = 1/(K^-1)[6,6], EI = 1/(K^-1)[4,4] / [5,5], EA = K33; S28): 5.2262% (bound: 5.0000%)
+S-1 GJ(r) mid-span mean |rel err| (windIO v2 mesh) vs BeamDyn blade deck of the official IEA 15 MW reference turbine (IEA-15-240-RWT_BeamDyn_blade.dat, 6x6 section matrices; each stiffness is that of the load case the shell applies, from the full 6x6: GJ = 1/(K^-1)[6,6], EI = 1/(K^-1)[4,4] / [5,5], EA = K33; S28): 8.4096% (bound: 5.0000%)
+S-1 EA(r) CLT mid-span mean |rel err| (windIO v2 mesh) vs BeamDyn blade deck of the official IEA 15 MW reference turbine (IEA-15-240-RWT_BeamDyn_blade.dat, 6x6 section matrices; each stiffness is that of the load case the shell applies, from the full 6x6: GJ = 1/(K^-1)[6,6], EI = 1/(K^-1)[4,4] / [5,5], EA = K33; S28): 7.0097% (bound: 5.0000%)
+S-2 v2 LC4_distributed uy [m]: shell tip-ring mean (arc-weighted) 8.598693 vs OpenFAST BeamDyn p60 9.062631 (signed error: -5.1192%, bound: 5.0000%); single argmax-z node 8.602359 (node vs ring +0.0426%), unweighted ring mean 8.596491
+shell/beam twist ratio over the 0.20-0.85 z_tip band, production rings with skin wall-length weights, tip torque about the ring normal (windIO v2 mesh) vs BeamDyn blade deck of the official IEA 15 MW reference turbine (IEA-15-240-RWT_BeamDyn_blade.dat, K[5,5] per station), integrated as a Timoshenko torsion beam: 1.17605 vs 1 (error: 17.6052%, bound: 5.0000%)
+1st flapwise natural frequency [Hz] vs NREL/TP-5000-75698 Table 5-2, 1st flapwise [R1]: 0.518373 vs 0.5585 (error: 7.1847%, bound: 5.0000%)
+1st edgewise natural frequency [Hz] vs NREL/TP-5000-75698 Table 5-2, 1st edgewise [R1]: 0.684622 vs 0.6406 (error: 6.8720%, bound: 5.0000%)
+qi.ea finest mesh N=64 vs closed-form thin-wall beam theory from the laminate ABD (Jones 2nd ed. Sec. 4.3, Reddy 2nd ed. Sec. 3.3, Bredt): 4.25429e+09 vs 4.26049e+09 (error: 0.1456%, bound: 2.0928%)
+qi.ea_clt finest mesh N=64 vs closed-form thin-wall beam theory from the laminate ABD (Jones 2nd ed. Sec. 4.3, Reddy 2nd ed. Sec. 3.3, Bredt): 4.25878e+09 vs 4.26049e+09 (error: 0.0402%, bound: 2.0928%)
+qi.gj finest mesh N=64 vs closed-form thin-wall beam theory from the laminate ABD (Jones 2nd ed. Sec. 4.3, Reddy 2nd ed. Sec. 3.3, Bredt): 1.50906e+09 vs 1.5129e+09 (error: 0.2536%, bound: 2.0928%)
+qi.ei_flap finest mesh N=64 vs closed-form thin-wall beam theory from the laminate ABD (Jones 2nd ed. Sec. 4.3, Reddy 2nd ed. Sec. 3.3, Bredt): 2.07639e+09 vs 2.0673e+09 (error: 0.4399%, bound: 2.7077%)
+qi.ei_edge finest mesh N=64 vs closed-form thin-wall beam theory from the laminate ABD (Jones 2nd ed. Sec. 4.3, Reddy 2nd ed. Sec. 3.3, Bredt): 2.07639e+09 vs 2.0673e+09 (error: 0.4399%, bound: 2.7077%)
+pm30.ea finest mesh N=64 vs closed-form thin-wall beam theory from the laminate ABD (Jones 2nd ed. Sec. 4.3, Reddy 2nd ed. Sec. 3.3, Bredt): 3.28616e+09 vs 3.29117e+09 (error: 0.1523%, bound: 2.0590%)
+pm30.ea_clt finest mesh N=64 vs closed-form thin-wall beam theory from the laminate ABD (Jones 2nd ed. Sec. 4.3, Reddy 2nd ed. Sec. 3.3, Bredt): 3.28985e+09 vs 3.29117e+09 (error: 0.0402%, bound: 2.0590%)
+pm30.gj finest mesh N=64 vs closed-form thin-wall beam theory from the laminate ABD (Jones 2nd ed. Sec. 4.3, Reddy 2nd ed. Sec. 3.3, Bredt): 1.59029e+09 vs 1.59433e+09 (error: 0.2536%, bound: 2.0590%)
+pm30.ei_flap finest mesh N=64 vs closed-form thin-wall beam theory from the laminate ABD (Jones 2nd ed. Sec. 4.3, Reddy 2nd ed. Sec. 3.3, Bredt): 1.60642e+09 vs 1.60656e+09 (error: 0.0089%, bound: 2.0003%)
+pm30.ei_edge finest mesh N=64 vs closed-form thin-wall beam theory from the laminate ABD (Jones 2nd ed. Sec. 4.3, Reddy 2nd ed. Sec. 3.3, Bredt): 1.60642e+09 vs 1.60656e+09 (error: 0.0089%, bound: 2.0003%)
+ud30.ea finest mesh N=64 vs closed-form thin-wall beam theory from the laminate ABD (Jones 2nd ed. Sec. 4.3, Reddy 2nd ed. Sec. 3.3, Bredt): 2.59529e+09 vs 2.59948e+09 (error: 0.1611%, bound: 2.0928%)
+ud30.ea_clt finest mesh N=64 vs closed-form thin-wall beam theory from the laminate ABD (Jones 2nd ed. Sec. 4.3, Reddy 2nd ed. Sec. 3.3, Bredt): 2.59844e+09 vs 2.59948e+09 (error: 0.0402%, bound: 2.0928%)
+ud30.gj finest mesh N=64 vs closed-form thin-wall beam theory from the laminate ABD (Jones 2nd ed. Sec. 4.3, Reddy 2nd ed. Sec. 3.3, Bredt): 1.22959e+09 vs 1.23216e+09 (error: 0.2091%, bound: 2.0928%)
+sandwich.ea finest mesh N=64 vs closed-form thin-wall beam theory from the laminate ABD (Jones 2nd ed. Sec. 4.3, Reddy 2nd ed. Sec. 3.3, Bredt): 4.1351e+08 vs 4.13904e+08 (error: 0.0953%, bound: 2.0928%)
+sandwich.ea_clt finest mesh N=64 vs closed-form thin-wall beam theory from the laminate ABD (Jones 2nd ed. Sec. 4.3, Reddy 2nd ed. Sec. 3.3, Bredt): 4.13738e+08 vs 4.13904e+08 (error: 0.0402%, bound: 2.0928%)
+sandwich.gj finest mesh N=64 vs closed-form thin-wall beam theory from the laminate ABD (Jones 2nd ed. Sec. 4.3, Reddy 2nd ed. Sec. 3.3, Bredt): 4.87254e+08 vs 4.88074e+08 (error: 0.1680%, bound: 2.0928%)
+sandwich.ei_flap finest mesh N=64 vs closed-form thin-wall beam theory from the laminate ABD (Jones 2nd ed. Sec. 4.3, Reddy 2nd ed. Sec. 3.3, Bredt): 2.01331e+08 vs 2.00837e+08 (error: 0.2462%, bound: 2.0173%)
+sandwich.ei_edge finest mesh N=64 vs closed-form thin-wall beam theory from the laminate ABD (Jones 2nd ed. Sec. 4.3, Reddy 2nd ed. Sec. 3.3, Bredt): 2.01331e+08 vs 2.00837e+08 (error: 0.2462%, bound: 2.0173%)
+step.ea finest mesh N=32 vs closed-form thin-wall beam theory from the laminate ABD (Jones 2nd ed. Sec. 4.3, Reddy 2nd ed. Sec. 3.3, Bredt): 6.87598e+08 vs 6.84413e+08 (error: 0.4654%, bound: 2.2419%)
+step.ea_clt finest mesh N=32 vs closed-form thin-wall beam theory from the laminate ABD (Jones 2nd ed. Sec. 4.3, Reddy 2nd ed. Sec. 3.3, Bredt): 3.59471e+09 vs 3.59496e+09 (error: 0.0070%, bound: 2.2419%)
+step.gj finest mesh N=32 vs closed-form thin-wall beam theory from the laminate ABD (Jones 2nd ed. Sec. 4.3, Reddy 2nd ed. Sec. 3.3, Bredt): 5.58706e+08 vs 5.6471e+08 (error: 1.0633%, bound: 3.6116%)
+step.ei_flap finest mesh N=32 vs closed-form thin-wall beam theory from the laminate ABD (Jones 2nd ed. Sec. 4.3, Reddy 2nd ed. Sec. 3.3, Bredt): 5.15201e+08 vs 5.15706e+08 (error: 0.0980%, bound: 2.0005%)
+step.ei_edge finest mesh N=32 vs closed-form thin-wall beam theory from the laminate ABD (Jones 2nd ed. Sec. 4.3, Reddy 2nd ed. Sec. 3.3, Bredt): 7.50018e+08 vs 7.56898e+08 (error: 0.9089%, bound: 2.0005%)
+step_control.ea finest mesh N=32 vs closed-form thin-wall beam theory from the laminate ABD (Jones 2nd ed. Sec. 4.3, Reddy 2nd ed. Sec. 3.3, Bredt): 5.61006e+08 vs 5.59703e+08 (error: 0.2328%, bound: 2.0036%)
+step_control.ea_clt finest mesh N=32 vs closed-form thin-wall beam theory from the laminate ABD (Jones 2nd ed. Sec. 4.3, Reddy 2nd ed. Sec. 3.3, Bredt): 7.30812e+08 vs 7.31988e+08 (error: 0.1606%, bound: 2.0036%)
+step_control.gj finest mesh N=32 vs closed-form thin-wall beam theory from the laminate ABD (Jones 2nd ed. Sec. 4.3, Reddy 2nd ed. Sec. 3.3, Bredt): 2.80101e+08 vs 2.83284e+08 (error: 1.1235%, bound: 2.0036%)
+step_control.ei_flap finest mesh N=32 vs closed-form thin-wall beam theory from the laminate ABD (Jones 2nd ed. Sec. 4.3, Reddy 2nd ed. Sec. 3.3, Bredt): 3.54631e+08 vs 3.54334e+08 (error: 0.0837%, bound: 2.0001%)
+step_control.ei_edge finest mesh N=32 vs closed-form thin-wall beam theory from the laminate ABD (Jones 2nd ed. Sec. 4.3, Reddy 2nd ed. Sec. 3.3, Bredt): 2.64392e+08 vs 2.64205e+08 (error: 0.0705%, bound: 2.0001%)
+S-1 m(r) mid-span mean |rel err| (windIO v2 mesh) vs BeamDyn blade deck of the official IEA 15 MW reference turbine (IEA-15-240-RWT_BeamDyn_blade.dat, 6x6 section matrices; each stiffness is that of the load case the shell applies, from the full 6x6: GJ = 1/(K^-1)[6,6], EI = 1/(K^-1)[4,4] / [5,5], EA = K33; S28): 3.4257% (bound: 5.0000%)
+S-2 v2 LC1_gravity uy [m]: shell tip-ring mean (arc-weighted) -2.124515 vs OpenFAST BeamDyn p60 -2.231483 (signed error: -4.7936%, bound: 5.0000%); single argmax-z node -2.123887 (node vs ring -0.0296%), unweighted ring mean -2.124194
+S-2 v2 LC2_tip_flap uy [m]: shell tip-ring mean (arc-weighted) 83.572358 vs OpenFAST BeamDyn p60 82.273278 (signed error: +1.5790%, bound: 5.0000%); single argmax-z node 87.007635 (node vs ring +4.1105%), unweighted ring mean 83.244620
+S-2 v2 LC3_tip_edge ux [m]: shell tip-ring mean (arc-weighted) 38.076202 vs OpenFAST BeamDyn p60 34.469441 (signed error: +10.4636%, bound: 5.0000%); single argmax-z node 38.102549 (node vs ring +0.0692%)
+S-2 v2 LC1 station uy [m] shell z-slab mean (|dz|<0.25 m, area weighted) -2.058217 (BeamDyn -2.158325, signed -4.6382%) vs OpenFAST v5.0.0 BeamDyn p60 node 56 (z 114.845 m, 4.33 chords): 4.6382% (bound: 5.0000%)
+S-2 v2 LC2 station uy [m] shell z-slab mean (|dz|<0.25 m, area weighted) 72.369830 (BeamDyn 73.611629, signed -1.6870%) vs OpenFAST v5.0.0 BeamDyn p60 node 56 (z 114.845 m, 4.33 chords): 1.6870% (bound: 5.0000%)
+S-2 v2 LC4 station uy [m] shell z-slab mean (|dz|<0.25 m, area weighted) 8.228569 (BeamDyn 8.632019, signed -4.6739%) vs OpenFAST v5.0.0 BeamDyn p60 node 56 (z 114.845 m, 4.33 chords): 4.6739% (bound: 5.0000%)
+V-03 v2 assembled total blade mass [kg] vs BeamDyn blade deck of the official IEA 15 MW reference turbine v1.1 (IEA-15-240-RWT_BeamDyn_blade.dat, M11 integrated over the reference-axis arc length): 67101 vs 66996.9 (error: 0.1554%, bound: 5.0000%)
+V-05 v2 assembled shell mass [kg] vs BeamDyn v1.1 deck mass (integral of M11 over the 117.149 m reference axis): 67101 vs 66996.9 (error: 0.1554%, bound: 5.0000%)
+# job 11803071, full-only-20261229T110115-11803071.log
+case vs closed form: -20.0000% (bound: 5.0000%)
+case vs closed form: -3 deg (bound: 1 deg)
+case vs closed form: 5.0000% (bound: 5.0000%)
+case vs closed form: -5.0000% (bound: 5.0000%)
+w vs x: 50.0000% (bound: 10.0000%)
+# job 11803072, full-only-20261229T110913-11803072.log
+  beamdyn-p20[5] 1st torsion: shell mode 6 aero=3.8687 ref=4.0937 signed=-5.49% MAC twist=0.992 combined=0.836
+1st torsion (reference mode 6) against BeamDyn p20 vs OpenFAST v5.0.0 BeamDyn p20, official v1.1 deck, parked MBC3: 5.4946% (bound: 5.0000%)
+  beamdyn-p20[6] 3rd edge: shell mode 7 aero=4.1366 ref=4.3798 signed=-5.55% MAC bending=0.996 combined=0.995
+3rd edge (reference mode 7) against BeamDyn p20 vs OpenFAST v5.0.0 BeamDyn p20, official v1.1 deck, parked MBC3: 5.5530% (bound: 5.0000%)
+  beamdyn-p20[7] 4th flap: shell mode 8 aero=4.4974 ref=4.8448 signed=-7.17% MAC bending=0.957 combined=0.902
+4th flap (reference mode 8) against BeamDyn p20 vs OpenFAST v5.0.0 BeamDyn p20, official v1.1 deck, parked MBC3: 7.1694% (bound: 5.0000%)
+blade mass vs Escalera Mendoza et al. 2023, AIAA 2023-2093, blade mass: 1.4321% (bound: 5.0000%)
+matched blade mode 0 vs CalculiX S8R (binary version in the run log), the same mesh and composite properties: 0.0158% (bound: 5.0000%)
+matched blade mode 1 vs CalculiX S8R (binary version in the run log), the same mesh and composite properties: 0.0394% (bound: 5.0000%)
+matched blade mode 2 vs CalculiX S8R (binary version in the run log), the same mesh and composite properties: 0.1196% (bound: 5.0000%)
+matched blade mode 3 vs CalculiX S8R (binary version in the run log), the same mesh and composite properties: 0.2525% (bound: 5.0000%)
+matched blade mode 4 vs CalculiX S8R (binary version in the run log), the same mesh and composite properties: 0.3930% (bound: 5.0000%)
+static tip deflection vs CalculiX S8R (binary version in the run log), the same mesh and composite properties: 1.1361% (bound: 5.0000%)
+  beamdyn-p20[3] 2nd edge: shell mode 4 aero=2.0700 ref=2.1366 signed=-3.11% MAC bending=0.996 combined=0.996
+2nd edge (reference mode 4) against BeamDyn p20 vs OpenFAST v5.0.0 BeamDyn p20, official v1.1 deck, parked MBC3: 3.1143% (bound: 5.0000%)
+  beamdyn-p20[4] 3rd flap: shell mode 5 aero=2.8642 ref=2.9355 signed=-2.43% MAC bending=0.996 combined=0.995
+3rd flap (reference mode 5) against BeamDyn p20 vs OpenFAST v5.0.0 BeamDyn p20, official v1.1 deck, parked MBC3: 2.4274% (bound: 5.0000%)

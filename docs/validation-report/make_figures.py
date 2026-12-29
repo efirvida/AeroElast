@@ -264,7 +264,7 @@ def blade_errors() -> None:
         if r["state"] == "parked":
             note = r["mode"].split()[0] + ("*" if r["status"].startswith("not") else "")
             ax.annotate(note, (float(r["beamdyn_hz"]), float(r["error_pct"])), xytext=(6, 6), textcoords="offset points", fontsize=9)
-    ax.set_xlabel("frequency, Hz  (band: ±5 %; *: mode not clearly identified)")
+    ax.set_xlabel("frequency, Hz  (band: ±5 %)")
     ax.set_ylabel("shell against BeamDyn, %")
     ax.set_ylim(-9, 7)
     ax.legend(fontsize=9, ncols=3, loc="upper right")

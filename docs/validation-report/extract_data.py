@@ -78,11 +78,30 @@ def store_rows(group: str) -> list[dict]:
     return yaml.safe_load(path.read_text())["rows"]
 
 
-def comparisons(group: str):
-    """(test, comparison) of every asserted comparison of a store group."""
+def subject(text: str) -> str:
+    """What a printed comparison is about: the words before the numbers."""
+    return re.split(r"\[m\]| vs ", text)[0].strip()
+
+
+def current_blade() -> dict[str, tuple[float, str]]:
+    """What the blade tests print with the present mesh, by subject: (error, text).
+
+    The store holds these groups as measured before the trailing edge of the mesh was corrected (December 2026)."""
+    out = {}
+    for line in (ROOT / "logs/blade_current/residuals.txt").read_text().splitlines():
+        if m := re.search(rf"({SIGNED}|{NUM})%(?:, | \()bound", line):
+            out.setdefault(subject(line), (abs(float(m.group(1))), line.strip()))
+    return out
+
+
+def comparisons(group: str, stored: bool = False):
+    """(test, comparison) of every asserted comparison of a store group; the IEA 15 MW blade as measured with the present mesh."""
+    new = current_blade() if group in ("23", "38", "39", "40") and not stored else {}
     for row in store_rows(group):
         for c in row["comparisons"]:
             if c["asserted"]:
+                if new and (hit := new.get(subject(c["measured"]["text"] or ""))):
+                    c = {**c, "measured": {**c["measured"], "margin_pct": hit[0], "text": hit[1]}}
                 yield row["tests"][0], c
 
 
@@ -294,7 +313,9 @@ def chapter_blade() -> None:
     rows.sort(key=lambda r: -r["error_pct"])
     write("blade_sections", rows)
 
-    tip = grab(cross, rf"shell (-2\.1254) / ({NUM}) / ({NUM}) / ({NUM}) m\)\.")
+    old_tip = grab(cross, rf"shell (-2\.1254) / ({NUM}) / ({NUM}) / ({NUM}) m\)\.")
+    printed = (ROOT / "logs/blade_current/residuals.txt").read_text()
+    tip = [grab(printed, rf"S-2 v2 {lc}_\w+ u[xy] \[m\]: shell tip-ring mean \(arc-weighted\) ({NUM})")[0] for lc in LOADS]
     src = (ROOT / "tests/validation/blade/v2/test_v2_iea15mw_s2_static_prescribed.py").read_text()
     lc1, lc2, lc4 = grab(src, rf'"LC1_gravity": ({NUM}), "LC2_tip_flap": ({NUM}), "LC4_distributed": ({NUM})')
     (lc3,) = grab(src, rf"_BD_STATIC_LC3_UX = ({NUM})")
@@ -322,22 +343,12 @@ def chapter_blade() -> None:
         rows.append(dict(state=state, mode=mode, shell_hz=round(value, 4), beamdyn_hz=round(ref, 4), error_pct=round(e, 2),
                          tolerance_pct=5.0, status=judge(e, 5.0), mesh="N20"))
     iea15 = md_section(cross, BLADES["IEA-15"])
-    e = first(md_row(iea15, "parked 2E")[1])
-    (hz,) = grab(iea15, rf"shell 0\.518182 / 0\.684404 / 1\.480665 / ({NUM})\)")
-    rows.append(dict(state="parked", mode="2nd edge", shell_hz=round(hz, 4), beamdyn_hz=round(hz / (1 + e / 100), 4), error_pct=e,
-                     tolerance_pct=5.0, status=judge(e, 5.0), mesh="N20"))
     contract = (ROOT / "docs/validation/contract.yaml").read_text()
-    higher = [("3rd flap", None, 2.9355, "beamdyn_p20[4]"), ("1st torsion", 3.8044, 4.0937, "beamdyn_p20[5]"),
-              ("3rd edge", 4.1588, 4.3798, "beamdyn_p20[6]")]
-    for mode, value, ref, key in higher:
-        (e,) = [c["measured"]["margin_pct"] for t, c in comparisons("23") if key in t]
-        if value:
-            grab(contract, rf"({re.escape(str(value))}) Hz vs (?:BeamDyn )?({re.escape(str(ref))}) Hz")
-        rows.append(dict(state="parked", mode=mode, shell_hz=value or "", beamdyn_hz=ref or "", error_pct=-round(e, 2),
-                         tolerance_pct=5.0, status=judge(round(e, 3), 5.0), mesh="uniform 0.25 m"))
-    e4 = grab(contract, r"4\.6340 Hz, (-4\.35) %\) at bending MAC (0\.924)")
-    rows.append(dict(state="parked", mode="4th flap", shell_hz=4.6340, beamdyn_hz=4.8448, error_pct=e4[0], tolerance_pct=5.0,
-                     status="not identified", mesh="uniform 0.25 m"))
+    for value, ref, e, label in [(*grab(m.group(0), rf"aero=({NUM}) ref=({NUM}) signed=({SIGNED})%"), m.group(1)) for m in
+                                 re.finditer(r"beamdyn-p20\[\d\] (.*?): shell mode .*", printed)]:
+        rows.append(dict(state="parked", mode=label, shell_hz=value, beamdyn_hz=ref, error_pct=e, tolerance_pct=5.0,
+                         status=judge(e, 5.0), mesh="uniform 0.25 m"))
+    rows[5:] = sorted(rows[5:], key=lambda r: r["beamdyn_hz"])
     write("blade_modes", rows)
     local = []
     data = [r for r in read("blade_span_stiffness") if 0.03 <= float(r["span_fraction"]) <= 0.95]
@@ -353,7 +364,7 @@ def chapter_blade() -> None:
         mine = [r for r in read("blade_span_stiffness") if r["blade"] == "IEA-15" and r["quantity"].startswith(quantity)]
         last = max(float(r["z_m"]) for r in mine)  # the test takes its band from the last station, not from the tip
         band = [abs(float(r["ratio"]) - 1) for r in mine if 0.2 * last <= float(r["z_m"]) <= 0.85 * last]
-        (stored,) = [c["measured"]["margin_pct"] for t, c in comparisons("38") if f"test_{key}_" in t]
+        (stored,) = [c["measured"]["margin_pct"] for t, c in comparisons("38", stored=True) if f"test_{key}_" in t]
         mean = 100 * sum(band) / len(band)
         if abs(mean - stored) > 0.1:
             raise SystemExit(f"{quantity}: stations average {mean:.2f} %, stored {stored:.2f} %")
@@ -434,6 +445,9 @@ def chapter_blade() -> None:
         for lc in LOADS:
             row = [r for r in addendum.splitlines() if re.match(rf"\| \**{lc}\b", r)][0].split("|")
             a2, w2, a0, w0 = first(row[2 + k].replace("*", ""), 4)
+            if blade == "IEA-15":  # the beams are the same; the shell was measured again
+                n = list(LOADS).index(lc)
+                a2, w2, a0, w0 = (round(pct((1 + x / 100) * tip[n], old_tip[n]), 2) for x in (a2, w2, a0, w0))
             for setting, a, w in (("default", a2, w2), ("full cap", a0, w0)):
                 best = min(abs(a), abs(w))
                 beams.append(dict(blade=blade, load=LOADS[lc], sonata_setting=setting, with_adhesive_pct=a,
@@ -1296,7 +1310,7 @@ def chapter_summary() -> None:
         ("3", "Blade torsion under a tip moment, three blades", "BeamDyn decks", 3, top(tor, "error_pct"), "5",
          f"{fails(tor)} of {len(tor)} fail"),
         ("3", "Blade frequencies, IEA 15 MW", "BeamDyn", len(mo), top(mo, "error_pct"), "5",
-         f"{fails(mo)} of {len(mo)} fail, 1 not identified"),
+         f"{fails(mo)} of {len(mo)} fail"),
         ("3", "IEA 22 MW and 3.4 MW blades: mass, modes, deflections", "their BeamDyn decks", len(other), top(other, "error_pct"), "5",
          f"{fails(other)} of {len(other)} fail"),
         ("3", "Deflections of the three blades", "BeamDyn with SONATA sections", len(son),

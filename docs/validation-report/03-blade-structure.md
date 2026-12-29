@@ -90,15 +90,18 @@ The section properties are first given as averages of the absolute error between
 
 | Section property | Mean absolute error, % | Tolerance, % | Result |
 |---|---:|---:|---|
-| torsional stiffness | 8.16 | 5.0 | **fail** |
-| edgewise bending stiffness | 7.58 | 5.0 | **fail** |
-| axial stiffness | 7.02 | 5.0 | **fail** |
-| flapwise bending stiffness | 4.97 | 5.0 | pass |
-| mass per length | 3.97 | 5.0 | pass |
+| torsional stiffness | 8.41 | 5.0 | **fail** |
+| edgewise bending stiffness | 7.19 | 5.0 | **fail** |
+| axial stiffness | 7.01 | 5.0 | **fail** |
+| flapwise bending stiffness | 5.23 | 5.0 | **fail** |
+| mass per length | 3.43 | 5.0 | pass |
 
 <!-- end table -->
 
-Three of five fail. The averages hide more than they show, so here are the curves.
+Four of five fail. Flapwise bending stiffness misses the tolerance by 0.23 points; an earlier version of this report gave 4.97 % and a
+pass, measured before the trailing edge of the mesh was corrected in December 2026. The averages hide more than they show, so here
+are the curves. The curves, the table of layup against shell, and the frequencies and CalculiX values of the comparison of three
+blades still come from the mesh before that correction. The correction moved the averages above by at most 0.6 points.
 
 ![Bending and torsional stiffness along the span](figures/blade_stiffness.png)
 
@@ -108,7 +111,7 @@ The shaded range is the one averaged. The curves change the reading of the table
 
 - **Flapwise stiffness** is 6 % to 8 % high from 30 % to 65 % of the span and close to the reference elsewhere.
 - **Edgewise stiffness** is not uniformly wrong. It is about 12 % low near 12 % and 25 % of the span, 10 % *high* at 56 %, and then falls
-  steadily to 37 % low at 95 %. The outer part lies outside the averaged range, and so does not appear in the 7.58 %.
+  steadily to 37 % low at 95 %. The outer part lies outside the averaged range, and so does not appear in the average.
 - **Torsional stiffness** agrees within a few per cent from 35 % to 60 % of the span. It is up to 19 % low near 75 % and far too low
   near the root.
 - **Axial stiffness** is smoothly high, by up to 9 %.
@@ -145,25 +148,24 @@ describe quite the same blade. The shell adds at most 1.9 percentage points. For
 
 | Load | Station | Shell, m | BeamDyn, m | Error, % | Tolerance, % | Result | Asserted by the test |
 |---|---:|---:|---:|---:|---:|---|---:|
-| weight | tip | -2.125 | -2.231 | -4.75 | 5.0 | pass | yes |
-| tip force, flapwise | tip | 85.086 | 82.273 | 3.42 | 5.0 | pass | no |
-| tip force, edgewise | tip | 38.581 | 34.469 | 11.93 | 5.0 | **fail** | no |
-| distributed, flapwise | tip | 8.589 | 9.063 | -5.23 | 5.0 | **fail** | yes |
-| weight | z = 114.8 m | -2.06 | -2.158 | -4.57 | 5.0 | pass | yes |
-| tip force, flapwise | z = 114.8 m | 72.281 | 73.612 | -1.81 | 5.0 | pass | yes |
-| distributed, flapwise | z = 114.8 m | 8.236 | 8.632 | -4.59 | 5.0 | pass | yes |
+| weight | tip | -2.125 | -2.231 | -4.79 | 5.0 | pass | yes |
+| tip force, flapwise | tip | 83.572 | 82.273 | 1.58 | 5.0 | pass | no |
+| tip force, edgewise | tip | 38.076 | 34.469 | 10.46 | 5.0 | **fail** | no |
+| distributed, flapwise | tip | 8.599 | 9.063 | -5.12 | 5.0 | **fail** | yes |
+| weight | z = 114.8 m | -2.058 | -2.158 | -4.64 | 5.0 | pass | yes |
+| tip force, flapwise | z = 114.8 m | 72.37 | 73.612 | -1.69 | 5.0 | pass | yes |
+| distributed, flapwise | z = 114.8 m | 8.229 | 8.632 | -4.67 | 5.0 | pass | yes |
 
 <!-- end table -->
 
 ![Error of the deflection over the last five metres](figures/blade_tip_region.png)
 
 - **Weight and distributed load**: the shell deflects 4.5 % to 5.4 % less, almost constantly over the last five metres. The error sits on
-  the tolerance, so whether a station passes depends on where it is read: the distributed load passes at 114.8 m and fails at 111.7 m and at
-  the tip. It is better described as a 5 % difference than as a pass or a fail.
+  the tolerance, so whether a station passes depends on where it is read: the distributed load passes at 114.8 m and fails at the tip. It is better described as a 5 % difference than as a pass or a fail.
 - **Flapwise tip force**: the error moves from -3.9 % to about zero within five metres. The shell bends locally at the loaded end, which
   offsets its higher stiffness. The good value at the tip is a cancellation.
 - **Edgewise tip force**: a clear failure, 7 % at 111.7 m and 11 % at the tip, so it is not only a local effect of the load. It fits the low
-  edgewise stiffness of the outer blade. The test prints this value but does not assert it. CalculiX gives 12.47 %.
+  edgewise stiffness of the outer blade. The test prints this value but does not assert it. CalculiX, on the mesh before the correction of the trailing edge, gave 12.47 %.
 
 The values in the table average the tip ring or a slice of the blade, and the figure uses slices of 0.5 m, so they differ slightly.
 
@@ -173,28 +175,31 @@ The values in the table average the tip ring or a slice of the blade, and the fi
 
 | State | Mode | Shell, Hz | BeamDyn, Hz | Error, % | Tolerance, % | Result | Mesh |
 |---|---:|---:|---:|---:|---:|---|---:|
-| parked | 1st flap | 0.5182 | 0.5071 | 2.19 | 5.0 | pass | N20 |
-| parked | 1st edge | 0.6844 | 0.6934 | -1.29 | 5.0 | pass | N20 |
-| parked | 2nd flap | 1.4807 | 1.4809 | -0.02 | 5.0 | pass | N20 |
-| rated | 1st flap | 0.5412 | 0.532 | 1.72 | 5.0 | pass | N20 |
-| rated | 2nd flap | 1.5061 | 1.5081 | -0.13 | 5.0 | pass | N20 |
-| parked | 2nd edge | 2.0653 | 2.1366 | -3.34 | 5.0 | pass | N20 |
-| parked | 3rd flap | - | 2.9355 | -2.54 | 5.0 | pass | uniform 0.25 m |
-| parked | 1st torsion | 3.8044 | 4.0937 | -7.07 | 5.0 | **fail** | uniform 0.25 m |
-| parked | 3rd edge | 4.1588 | 4.3798 | -5.05 | 5.0 | **fail** | uniform 0.25 m |
-| parked | 4th flap | 4.634 | 4.8448 | -4.35 | 5.0 | not identified | uniform 0.25 m |
+| parked | 1st flap | 0.5184 | 0.5071 | 2.23 | 5.0 | pass | N20 |
+| parked | 1st edge | 0.6846 | 0.6934 | -1.26 | 5.0 | pass | N20 |
+| parked | 2nd flap | 1.4817 | 1.4809 | 0.06 | 5.0 | pass | N20 |
+| rated | 1st flap | 0.5413 | 0.532 | 1.75 | 5.0 | pass | N20 |
+| rated | 2nd flap | 1.5073 | 1.5081 | -0.05 | 5.0 | pass | N20 |
+| parked | 2nd edge | 2.07 | 2.1366 | -3.11 | 5.0 | pass | uniform 0.25 m |
+| parked | 3rd flap | 2.8642 | 2.9355 | -2.43 | 5.0 | pass | uniform 0.25 m |
+| parked | 1st torsion | 3.8687 | 4.0937 | -5.49 | 5.0 | **fail** | uniform 0.25 m |
+| parked | 3rd edge | 4.1366 | 4.3798 | -5.55 | 5.0 | **fail** | uniform 0.25 m |
+| parked | 4th flap | 4.4974 | 4.8448 | -7.17 | 5.0 | **fail** | uniform 0.25 m |
 
 <!-- end table -->
 
 ![Frequency error against frequency, and against mesh size](figures/blade_errors.png)
 
-The errors are not scattered. They fall steadily with frequency, for flap and edge alike, from +2 % to -5 %. A likely reason is that
+The errors are not scattered. They fall steadily with frequency, for flap and edge alike, from +2 % to -7 %. A likely reason is that
 higher modes bend the outer blade more, and there the shell is softer than the beam. The higher modes were computed on a coarser mesh,
 which makes them too stiff, so a finer mesh would move them further down, not back into the band.
 
-The modes that matter most for the rotor, the first two flapwise and the first two edgewise, are within 3.4 %. The first torsion
-mode fails at 7.07 %, consistent with the lower torsional stiffness. The third edgewise mode misses by 0.05 points. The fourth
-flapwise mode has no clear partner: the shell spreads its shape over several modes, so its error is not meaningful.
+The modes that matter most for the rotor, the first two flapwise and the first two edgewise, are within 3.2 %. Three higher modes
+fail: the first torsion mode at 5.49 %, consistent with the lower torsional stiffness, the third edgewise at 5.55 % and the fourth
+flapwise at 7.17 %. Each was paired with the beam mode of the same shape, not of the nearest frequency.
+
+An earlier version of this report gave 7.07 %, 5.05 % and "not identified" for these three. Those values had been measured in October
+2026 on an older blade file and with a mesh generator that no longer exists.
 
 The first edgewise mode at rated speed is not judged, because the BeamDyn driver produces an artefact in the rotor plane when it
 rotates. The shell is 1.38 % below that value.
@@ -290,7 +295,9 @@ together. That is the case everywhere.
 
 One blade could agree by luck. The same method was therefore applied to two more, each against its own reference.
 
-**Against the released beam data.** Errors above 5 % are in bold.
+**Against the released beam data.** Errors above 5 % are in bold. The 15 MW column and its CalculiX values share the mesh before the
+correction of the trailing edge, so they differ slightly from the tables above: by 1.8 points for the flapwise tip force, 1.5 for the
+edgewise one and at most 0.3 for the rest.
 
 <!-- table: blades_vs_deck_wide -->
 
@@ -328,14 +335,14 @@ within 5 % of either.
 
 | Blade | Load | SONATA setting | Error, with adhesive, % | Error, without adhesive, % | Tolerance, % | Result |
 |---|---:|---:|---:|---:|---:|---|
-| IEA-15 | weight | default | -5.93 | -5.62 | 5.0 | **fail** |
-| IEA-15 | weight | full cap | -4.0 | -3.72 | 5.0 | pass |
-| IEA-15 | tip force, flapwise | default | 0.16 | -0.13 | 5.0 | pass |
-| IEA-15 | tip force, flapwise | full cap | 4.87 | 4.55 | 5.0 | pass |
-| IEA-15 | tip force, edgewise | default | -4.82 | -6.25 | 5.0 | pass |
-| IEA-15 | tip force, edgewise | full cap | -0.4 | -1.87 | 5.0 | pass |
-| IEA-15 | distributed, flapwise | default | -9.11 | -9.31 | 5.0 | **fail** |
-| IEA-15 | distributed, flapwise | full cap | -3.68 | -3.9 | 5.0 | pass |
+| IEA-15 | weight | default | -5.97 | -5.66 | 5.0 | **fail** |
+| IEA-15 | weight | full cap | -4.04 | -3.76 | 5.0 | pass |
+| IEA-15 | tip force, flapwise | default | -1.62 | -1.91 | 5.0 | pass |
+| IEA-15 | tip force, flapwise | full cap | 3.0 | 2.69 | 5.0 | pass |
+| IEA-15 | tip force, edgewise | default | -6.07 | -7.48 | 5.0 | **fail** |
+| IEA-15 | tip force, edgewise | full cap | -1.7 | -3.15 | 5.0 | pass |
+| IEA-15 | distributed, flapwise | default | -9.01 | -9.21 | 5.0 | **fail** |
+| IEA-15 | distributed, flapwise | full cap | -3.57 | -3.79 | 5.0 | pass |
 | IEA-22 | weight | default | -0.96 | -0.5 | 5.0 | pass |
 | IEA-22 | weight | full cap | 1.22 | 1.64 | 5.0 | pass |
 | IEA-22 | tip force, flapwise | default | 7.49 | 7.49 | 5.0 | **fail** |
@@ -357,8 +364,8 @@ within 5 % of either.
 
 ![Tip deflections of three blades against BeamDyn](figures/blades_loads.png)
 
-- **15 MW**: with the full cap, all four loads pass. With the default, weight and distributed load fail. The very small flapwise
-  error with the default setting, 0.16 %, is a cancellation of larger differences and not a sign of accuracy.
+- **15 MW**: with the full cap, all four loads pass. With the default, only the flapwise tip force passes, and that small error is a
+  cancellation of larger differences and not a sign of accuracy.
 - **22 MW**: only the flapwise tip force fails, at 7.49 % and 10.68 %.
 - **3.4 MW**: the flapwise tip force fails by about 30 %, the weight by 7 %, and with the full cap all four loads fail.
 

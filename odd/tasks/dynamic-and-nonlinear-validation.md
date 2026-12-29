@@ -152,3 +152,11 @@ Tracked case files without these keys are pinned to the old values, so that a st
 - L24 (2026-12-29) TRAILING-EDGE ADHESIVE, asked by the user ("que dice el modelo fisico? y esa sera la respuesta"). The published windIO file (byte-identical to upstream master, blob 64d7f0e4) defines the material
   (line 1087) and NO layer uses it; NREL/TP-5000-75698 (text read) does not contain the word; SONATA `converter_WT.py` adds it outboard of eta 0.2, so the BeamDyn references of L5 (0R included, `t92/README.md`) have it.
   Consequence: the shell stays as the file (S5 of `l3-v2-closure.md`, standing decision of the user); no adhesive run is launched. GJ over deck at eta 0.8: 0.957 with, 0.815 without (L31 there).
+- L25 (2026-12-29) STALE BLADE NUMBERS IN CHAPTER 3, FOUND AND CORRECTED. Trigger: job 11803072 printed 1T -5.49 / 3E -5.55 / 4F -7.17 % where the report had -7.07 / -5.05 / "not identified". Causes: group 23 of the
+  store dates from 2026-10-28 (windIO 1.x file and the deleted mesher); groups 38 / 39 / 40 from 2026-11-30, before f7f18809 (trailing-edge fill). Against us: mid-span EI_flap 4.97 -> 5.23 % (pass -> FAIL, already in
+  known-red), 4F now identified (MAC 0.957) and FAIL, tip force edgewise against SONATA default -4.82 -> -6.07 % (FAIL; full cap passes). In favour: tip force flapwise 3.42 -> 1.58, edgewise 11.93 -> 10.46, 1T 7.07 -> 5.49.
+  Report now reads `logs/blade_current/residuals.txt` (jobs 11803069 - 72) through `current_blade()`; the STORE IS UNTOUCHED (rule: `--write` only when `same`): re-recording 23 / 38 / 39 / 40 and 11 is a user decision.
+  Still from the mesh before the fix, and said so in the text: span curves, layup-against-shell table, three-blade comparison, effect-on-rotor table. Unchanged today: S-7 ratio 1.1761 (report 1.1764), groups 3 and 18
+  identical, group 11 rotor totals within 0.002 points.
+- L26 (2026-12-29) COMBINED MARCH: 11803105 reached no state (25 % step of the aerodynamic load too large for the minimiser from zero); 11803106 cancelled by me after 22 s. Small first steps and Newton first (cff7fbfa),
+  note in `logs/nl_blade/PRESET_2_note.md`. Ids of the new jobs: `$SCRATCH/tmp/nl_together.ids`.
