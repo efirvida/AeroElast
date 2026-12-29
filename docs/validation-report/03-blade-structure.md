@@ -242,7 +242,9 @@ Three findings narrow it down.
    percentage point. Most of it comes from the inner 20 % of the span, where the twist itself is tiny. The average of 17.64 % gives
    that region more weight than its share of the total twist.
 3. **The reference is uncertain by a similar amount.** Beam sections computed from the blade file twist about 21 % more without the
-   trailing-edge adhesive than with it. The shell has no adhesive, and falls close to the beam without it.
+   trailing-edge adhesive than with it. The blade file lists an adhesive among its materials but no
+   layer uses it, and the definition report does not mention one. The section tool SONATA adds it by itself, in about the last 8 cm of the contour on each side, outboard of 20 % of the span. The shell follows the file, so it has no
+   adhesive, and falls close to the beam without it.
 
 <!-- table: blade_torsion_inputs -->
 

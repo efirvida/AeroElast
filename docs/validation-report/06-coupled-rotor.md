@@ -44,7 +44,8 @@ stiffness multiplied by 1000. Its results still depend on the time step at 0.01 
 0.00125 s; the curves in the figures are from the smallest step.
 
 **The stiffness of the reference blade is itself uncertain.** BeamDyn needs a stiffness matrix at each station. We computed them with
-SONATA, a finite-element tool for cross-sections, from the same windIO file as the shell. The result depends on how it is used:
+SONATA, a finite-element tool for cross-sections, from the same windIO file as the shell. SONATA adds an adhesive at the trailing edge that the file does not place and the shell does not
+have ([chapter 3](03-blade-structure.md#torsion)). The result also depends on how it is used:
 
 <!-- table: coupled_reference_builds -->
 
