@@ -86,6 +86,50 @@ class _Shifted:
         return self.solve.again(rhs)
 
 
+def minimise(u0, residual, solve, ref, rtol, tangents=4, per_tangent=60, memory=30, log=None):
+    """Equilibrium as the minimum of the energy: L-BFGS preconditioned with a factorised tangent; ``None`` if it is not reached.
+
+    Newton on a thin shell alternates between bending a soft panel and repairing the membrane strain that the bending spoiled, with
+    a new tangent each time. Here the repair reuses one factorisation and the memory of the previous steps, at the cost of a residual
+    per iteration. The equations and the convergence test are those of ``newton``.
+    """
+    u, R = u0.copy(), residual(u0)
+    count = 0
+    for _ in range(tangents):
+        if np.linalg.norm(R) <= rtol * ref:
+            return u
+        solve(u, -R)  # factorises the tangent at u
+        pairs = []
+        for _ in range(per_tangent):
+            r = float(np.linalg.norm(R))
+            if log:
+                log(count, r / ref)
+            if r <= rtol * ref:
+                return u
+            q, alphas = R.copy(), []
+            for s, y, rho in reversed(pairs):
+                alphas.append(rho * float(s @ q))
+                q -= alphas[-1] * y
+            d = solve.again(q)
+            for (s, y, rho), alpha in zip(pairs, reversed(alphas), strict=True):
+                d += (alpha - rho * float(y @ d)) * s
+            if not float(d @ R) > 0.0:
+                if not pairs:
+                    return None  # the tangent is not positive definite: not a minimum
+                pairs = []
+                continue
+            trial, Rt = energy_step(u, -d, R, residual, slack=0.9)
+            if not np.all(np.isfinite(Rt)):
+                return None
+            s, y = trial - u, Rt - R
+            sy = float(s @ y)
+            if sy > 1e-12 * np.linalg.norm(s) * np.linalg.norm(y):
+                pairs = (pairs + [(s, y, 1.0 / sy)])[-memory:]
+            u, R = trial, Rt
+            count += 1
+    return u if np.linalg.norm(R) <= rtol * ref else None
+
+
 def pseudo_time(u0, residual, solve, mass, ref, rtol, tau0, max_steps, log=None, inner_it=12, on_state=None, keep=0.0):
     """Backward Euler of ``mass du/dtau = -residual(u)`` to a rest state; ``tau`` grows with success and shrinks with failure.
 
@@ -121,7 +165,8 @@ def advance(u, a, b, equilibrium, halvings=3, before=None):
     step, fails = b - a, 0
     while a < b - 1e-12:
         level = min(a + step, b)
-        start = u if before is None else u + (u - before[1]) * (level - a) / (a - before[0])
+        # never further than the last step itself: beyond a snap of a panel the line leads nowhere
+        start = u if before is None else u + (u - before[1]) * min(1.0, (level - a) / (a - before[0]))
         out = equilibrium(start, level, False)
         if out is None and fails < halvings:
             step, fails = step / 2, fails + 1
@@ -248,7 +293,7 @@ def main() -> int:
         def run(uf, robust):
             tag = f"mu {mu:.4f} lam {lam:.4f}"
             if not robust:
-                return newton(uf, full_residual, solve, ref, a.rtol, 25, log=lambda i, r: stamp(f"{tag} newton {i} residual {r:.3e} (tangents {counts[0]})"), keep=KEEP)
+                return minimise(uf, full_residual, solve, ref, a.rtol, log=lambda i, r: stamp(f"{tag} minimise {i} residual {r:.3e} (tangents {counts[0]})") if i % 10 == 0 else None)
             out, ok = pseudo_time(uf, full_residual, solve, mass[free], ref, a.rtol, 1e-2, 200, keep=KEEP, log=lambda i, tau, r: stamp(f"{tag} pseudo-time {i} tau {tau:.2e} residual {r:.3e}"),
                                   on_state=lambda v: np.save(a.work / "pseudo_last.npy", v))
             return out if ok else None

@@ -77,8 +77,11 @@ def test_a_step_starts_from_the_line_through_the_last_two_states():
         starts.append((round(level, 6), float(u)))
         return 3.0 * level  # a linear path: the extrapolated start is already the answer
 
-    nl.advance(1.5, 0.5, 1.0, eq, before=(0.25, 0.75))
-    assert starts == [(1.0, 3.0)]
+    nl.advance(1.5, 0.5, 0.75, eq, before=(0.25, 0.75))
+    assert starts == [(0.75, 2.25)]
+    starts.clear()
+    nl.advance(1.5, 0.5, 1.5, eq, before=(0.25, 0.75))
+    assert starts == [(1.5, 2.25)]  # capped at one step length
 
 
 def test_advance_reports_the_last_level_reached_when_everything_fails():
@@ -115,3 +118,42 @@ def test_pseudo_time_with_a_kept_tangent_crosses_the_snap_through_too():
     start = nl.newton(np.zeros(1), problem(0.95 * LIMIT)[0], _Counting(), LIMIT, 1e-12, 30)
     u, ok = nl.pseudo_time(start, residual, _Counting(), np.ones(1), LIMIT, 1e-10, 1.0, 400, keep=0.5)
     assert ok and u[0] > 2 * H and fint(u[0]) == pytest.approx(p, rel=1e-8)
+
+
+class _Dense:
+    def __init__(self, tangent):
+        self.tangent, self.formed = tangent, 0
+
+    def __call__(self, u, rhs):
+        self.formed += 1
+        self.k = self.tangent(u)
+        return self.again(rhs)
+
+    def again(self, rhs):
+        return np.linalg.solve(self.k, rhs)
+
+
+def test_minimise_solves_a_soft_bending_mode_tied_to_a_stiff_membrane_with_few_tangents():
+    """Energy 1/2 A (x + y^2)^2 + 1/2 b y^2 - p y, a panel that bends (y) and stretches (x).
+
+    ``A y^2 / b`` is the square of the deflection in wall thicknesses: 100 here, ten thicknesses, more than a panel of the blade
+    moves in one load step.
+    """
+    A, b, p = 1100.0, 1.0, 0.3
+
+    def residual(u):
+        x, y = u
+        e = x + y**2
+        return np.array([A * e, 2 * A * e * y + b * y - p])
+
+    def tangent(u):
+        x, y = u
+        return np.array([[A, 2 * A * y], [2 * A * y, 4 * A * y**2 + 2 * A * (x + y**2) + b]])
+
+    solve = _Dense(tangent)
+    u = nl.minimise(np.zeros(2), residual, solve, p, 1e-6, tangents=4)
+    assert u is not None and u[1] == pytest.approx(p / b, rel=1e-5) and u[0] == pytest.approx(-((p / b) ** 2), rel=1e-5)
+
+
+def test_minimise_refuses_a_state_that_is_not_a_minimum():
+    assert nl.minimise(np.zeros(1), lambda u: -u - 1.0, _Dense(lambda u: np.array([[-1.0]])), 1.0, 1e-8) is None

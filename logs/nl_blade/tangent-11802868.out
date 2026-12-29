@@ -1,0 +1,106 @@
+TAG n20 WORK /scratch/leahk/eduardo.donestevez/nl_blade/n20 snapshot HEAD 137b3dffb5d8646999192372d2905574e3c92592 start 2026-12-28T23:19:35-03:00
+WARNING: There was an error initializing an OpenFabrics device.
+[1/6] Setting up mesh...
+      Generating mesh with: GmshBladeMesh
+      Blade coned by bem.precone = -4 deg about [0.0, 0.0, -3.97]
+      Renumbering mesh (algorithm=rcm)...
+        Building adjacency graph (38,485 nodes, 39,667 elements)...
+        Adjacency matrix: 314,314 non-zeros
+        Applying Reverse Cuthill-McKee algorithm...
+        Nodes: 38,485 reordered
+        Elements: 39,667 reordered
+        Bandwidth: 33,646 -> 129 (99.6% reduction)
+        Node sets updated: 4
+        Element sets updated: 33034
+                           Mesh Topology                           
+┏━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ Property   ┃                                              Value ┃
+┡━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ Nodes      │                                             38,485 │
+│ Elements   │                                             39,667 │
+│ Node sets  │ RootNodes, TipNodes, allOuterShellNods, allWebNods │
+│   quad     │                                             39,502 │
+│   triangle │                                                165 │
+└────────────┴────────────────────────────────────────────────────┘
+                            Element Size Statistics                             
+┏━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ Metric            ┃                    Min ┃   Mean ┃                    Max ┃
+┡━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ Edge length       │                 0.0053 │ 0.1990 │                 0.6304 │
+│ Element max edge  │                 0.0248 │ 0.2521 │                 0.6304 │
+│ Element min edge  │                 0.0053 │ 0.1594 │                 0.3593 │
+│ Aspect ratio      │                   1.06 │   1.65 │                   5.91 │
+├───────────────────┼────────────────────────┼────────┼────────────────────────┤
+│ Bounding box      │      (-3.810, -12.477, │        │         (2.572, 2.261, │
+│                   │                -0.172) │        │               116.436) │
+│ Domain size       │                        │        │        (6.382, 14.738, │
+│                   │                        │        │               116.607) │
+└───────────────────┴────────────────────────┴────────┴────────────────────────┘
+                  RBF Support-Radius Guidance                   
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ Metric                        ┃                        Value ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ Edge length min               │                   0.005272 m │
+│ Edge length max               │                   0.630415 m │
+│ Edge length mean              │                   0.199002 m │
+│ Edge length median            │                   0.191602 m │
+├───────────────────────────────┼──────────────────────────────┤
+│ Surface 'allOuterShellNods'   │                              │
+│   Nodes                       │                       33,091 │
+│   NN spacing min              │                   0.000339 m │
+│   NN spacing max              │                   0.332784 m │
+│   NN spacing mean             │                   0.139246 m │
+│   Recommended radius (4×mean) │                   0.556986 m │
+│   Conservative (3×max)        │                   0.998353 m │
+│   Bounding box min            │ (-3.8098, -12.4769, -0.1716) │
+│   Bounding box max            │   (2.5718, 2.2607, 116.4355) │
+└───────────────────────────────┴──────────────────────────────┘
+[2/6] Creating material...
+      Composite properties from blade YAML: 33029 element sets
+[3/6] Building model configuration...
+      Solver type: LinearDynamicFSIRotor
+      Element family: SHELL
+solid mesh of the case: 38485 nodes; generator params {'yaml_file': '/scratch/leahk/eduardo.donestevez/fem-shell/tests/IEA15MW/reference/upstream/IEA-15-240-RWT.yaml', 'skin_reference': 'mid', 'chord_divisions': 20, 'web_min_thickness': 0.001, 'span_aspect': 1.0, 'h_range': [0.05, 0.25]}; renumber rcm; span_direction (0.0, -0.0697564737441253, 0.9975640502598242)
+DIAG [  353s] start 6.806e-03 neg 0
+DIAG [  353s] step 1 transl [([-1.65, -9.02, 94.85], 8.17e-05), ([-1.67, -9.05, 95.03], 7.88e-05), ([-1.66, -9.06, 95.13], 7.56e-05)] rot [([-1.76, -9.04, 94.84], 0.00138), ([-1.8, -9.08, 95.02], 0.00113), ([-1.78, -9.09, 95.11], 0.00104)]
+DIAG [  441s] after step 1 4.340e-04 neg 0
+DIAG [  441s] residual 1 transl [([-1.84, -9.1, 95.11], 1.89), ([-1.84, -9.09, 95.02], 1.81), ([-1.84, -9.08, 94.95], 1.52)] rot [([-1.65, -9.02, 94.85], 0.00268), ([-1.66, -8.97, 94.49], 0.00167), ([-1.8, -9.08, 95.02], 0.00138)]
+DIAG [  441s] step 2 transl [([-1.65, -9.02, 94.85], 0.000189), ([-1.67, -9.05, 95.03], 0.000184), ([-1.66, -9.06, 95.13], 0.000177)] rot [([-1.76, -9.04, 94.84], 0.00304), ([-1.8, -9.08, 95.02], 0.00256), ([-1.78, -9.09, 95.11], 0.00237)]
+DIAG [  499s] converged asymmetry 2.0049509560854076e-16
+DIAG [  502s] converged path h 0.01 |K d - FD|/|K d| = 7.460e-03; energy d.K.d 0.267206 FD 0.266995
+DIAG [  505s] converged path h 0.001 |K d - FD|/|K d| = 6.855e-02; energy d.K.d 0.267206 FD 0.26729
+DIAG [  507s] converged path h 0.0001 |K d - FD|/|K d| = 6.654e-01; energy d.K.d 0.267206 FD 0.236572
+DIAG [  507s]   path error at transl [([0.09, -5.79, 67.33], 2.67), ([-0.14, -5.71, 66.61], 2.42), ([-0.14, -5.82, 67.66], 2.35)] rot [([0.08, -3.71, 41.55], 0.276), ([0.09, -5.6, 65.47], 0.272), ([-0.13, -3.22, 33.06], 0.268)]
+DIAG [  510s] converged step2 h 0.01 |K d - FD|/|K d| = 3.699e-03; energy d.K.d 0.000157353 FD 0.000157348
+DIAG [  513s] converged step2 h 0.001 |K d - FD|/|K d| = 3.659e-02; energy d.K.d 0.000157353 FD 0.000157106
+DIAG [  516s] converged step2 h 0.0001 |K d - FD|/|K d| = 3.697e-01; energy d.K.d 0.000157353 FD 0.000156487
+DIAG [  516s]   step2 error at transl [([-0.1, -4.89, 67.26], 2.81), ([-0.14, -5.54, 64.88], 2.71), ([-0.14, -5.69, 66.42], 2.35)] rot [([0.08, -3.75, 42.3], 0.326), ([0.09, -4.64, 54.53], 0.299), ([-0.14, -3.36, 35.65], 0.264)]
+DIAG [  518s] converged random h 0.01 |K d - FD|/|K d| = 3.359e-09; energy d.K.d 5.16895e+06 FD 5.16895e+06
+DIAG [  521s] converged random h 0.001 |K d - FD|/|K d| = 1.692e-08; energy d.K.d 5.16895e+06 FD 5.16895e+06
+DIAG [  524s] converged random h 0.0001 |K d - FD|/|K d| = 1.676e-07; energy d.K.d 5.16895e+06 FD 5.16895e+06
+DIAG [  524s]   random error at transl [([-0.14, -5.82, 67.66], 2.85), ([0.09, -5.46, 64.06], 2.5), ([0.13, -4.76, 66.15], 2.42)] rot [([0.08, -4.35, 51.01], 0.278), ([0.08, -3.74, 42.05], 0.272), ([0.08, -4.22, 49.26], 0.265)]
+DIAG [  582s] iterate asymmetry 2.0049389860168495e-16
+DIAG [  585s] iterate step2 h 0.01 |K d - FD|/|K d| = 6.842e-02; energy d.K.d 2.3699e-05 FD 2.37597e-05
+DIAG [  588s] iterate step2 h 0.001 |K d - FD|/|K d| = 6.691e-01; energy d.K.d 2.3699e-05 FD 2.36224e-05
+DIAG [  590s] iterate step2 h 0.0001 |K d - FD|/|K d| = 6.550e+00; energy d.K.d 2.3699e-05 FD 1.89855e-05
+DIAG [  590s]   step2 error at transl [([-0.14, -5.58, 65.28], 2.05), ([0.13, -4.51, 63.98], 1.94), ([0.18, -6.17, 77.02], 1.89)] rot [([0.08, -4.49, 52.77], 0.389), ([0.08, -4.51, 53.0], 0.332), ([0.09, -5.81, 67.5], 0.29)]
+DIAG [  592s] along step 2 0 slope -2.3689e-05 residual 4.340e-04
+DIAG [  593s] along step 2 0.05 slope -2.2542e-05 residual 4.180e-04
+DIAG [  594s] along step 2 0.1 slope -2.1463e-05 residual 4.135e-04
+DIAG [  596s] along step 2 0.2 slope -1.9464e-05 residual 4.387e-04
+DIAG [  597s] along step 2 0.4 slope -1.5766e-05 residual 6.264e-04
+DIAG [  598s] along step 2 0.7 slope -9.5675e-06 residual 1.251e-03
+DIAG [  600s] along step 2 1.0 slope -3.3681e-07 residual 2.288e-03
+DIAG [  600s] elem 11063 4 dist 0.047 edges [0.111, 0.098, 0.11, 0.103] ['SEC26441', 'allOuterShellEls']
+DIAG [  600s] elem 11018 4 dist 0.048 edges [0.126, 0.084, 0.135, 0.075] ['SEC26450', 'allOuterShellEls']
+DIAG [  600s] elem 11009 4 dist 0.055 edges [0.084, 0.075, 0.135, 0.098] ['SEC26440', 'allOuterShellEls']
+DIAG [  600s] elem 11074 4 dist 0.056 edges [0.095, 0.126, 0.116, 0.114] ['SEC26454', 'allOuterShellEls']
+DIAG [  600s] elem 11064 4 dist 0.061 edges [0.084, 0.111, 0.11, 0.116] ['SEC26444', 'allOuterShellEls']
+DIAG [  600s] elem 11019 4 dist 0.099 edges [0.135, 0.084, 0.085, 0.096] ['SEC26452', 'allOuterShellEls']
+DIAG [  600s] elem 11072 3 dist 0.108 edges [0.116, 0.034, 0.112] ['SEC26473', 'allOuterShellEls']
+DIAG [  600s] elem 11075 3 dist 0.108 edges [0.112, 0.034, 0.116] ['SEC26473', 'allOuterShellEls']
+DIAG [  600s] elem 11081 4 dist 0.108 edges [0.095, 0.126, 0.093, 0.085] ['SEC26453', 'allOuterShellEls']
+DIAG [  600s] elem 11010 4 dist 0.125 edges [0.055, 0.075, 0.043, 0.075] ['SEC26472', 'allOuterShellEls']
+DIAG [  600s] elem 11011 4 dist 0.125 edges [0.043, 0.075, 0.055, 0.075] ['SEC26475', 'allOuterShellEls']
+DIAG [  600s] elem 11008 4 dist 0.127 edges [0.135, 0.09, 0.085, 0.11] ['SEC26445', 'allOuterShellEls']
+rc 0 end 2026-12-28T23:30:17-03:00
