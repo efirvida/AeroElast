@@ -25,7 +25,7 @@ meshes of curved shells and several comparisons between the shell blade and beam
 | | BEM loads of a rigid rotor, against OpenFAST AeroDyn |
 | | Mean loads and deflections of the flexible IEA 15 MW rotor at rated wind, two-way coupled, within the [known limits](docs/theory/limits.md) |
 | **Validated in part** | Blade structure: agrees with a second shell code; against beam models, torsion and several deflections, frequencies and section stiffnesses are outside the tolerance |
-| **Compared, not validated** | Periodic loads of the flexible rotor in wind shear: the oscillation of thrust and flap deflection is 14 % and 25 % too large (preliminary) |
+| **Compared, not validated** | Periodic loads of the flexible rotor in wind shear: the oscillation of thrust and flap deflection is 14 % and 25 % too large, on two meshes |
 | **Available, not validated** | The coupled rotor at other wind speeds and during transients |
 | | Statics with large rotations on a whole blade |
 | | Coupling with OpenFOAM or another flow solver through preCICE |
@@ -144,15 +144,15 @@ last revolution, two meshes:
 **The same rotor in wind shear: outside the criterion.** With a power-law wind profile (exponent 0.2) the loads of a blade oscillate once per
 revolution. The part of this oscillation caused by the shear, against OpenFAST with unsteady airfoils:
 
-| Quantity, one blade | Amplitude | Phase | Within 5 % |
+| Quantity, one blade | Amplitude | Phase | Within 5 % and 2.9 deg |
 |---|---:|---:|---|
 | Thrust | +14 % | -2.3 deg | **no** |
 | Flap deflection near the tip | +25 % | -5.8 deg | **no** |
 | Torque | -2.6 % | +0.7 deg | yes, but partly because two differences cancel |
 
-These values are *preliminary*: they come from the coarser of the two meshes, and the run on the finer one is not finished. The section of
-the linear shell twists much more with a change of load than the nonlinear beam does. That explains a part of the gap, not all of
-it ([details](docs/theory/limits.md#5-periodic-loads-on-the-flexible-blade)). Do not use the coupled model for fatigue loads.
+A finer mesh does not help: the two meshes differ by 0.24 % at most. The section of the linear shell twists much more with a change of load than
+the nonlinear beam does. That explains a part of the gap, not all of it
+([wind shear in the validation report](docs/validation-report/07-wind-shear.md)). Do not use the coupled model for fatigue loads.
 
 ## Documentation
 

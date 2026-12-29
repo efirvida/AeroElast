@@ -1,0 +1,9 @@
+run,wind,torque,thrust,flap,edge
+N20,uniform,0.017,0.021,0.013,0.029
+N20,shear,0.00014,0.00012,0.00041,0.00051
+N30,uniform,0.0029,0.00058,0.012,0.0052
+N30,shear,0.001,0.0017,0.0094,0.0059
+"OpenFAST, unsteady",uniform,0.063,0.34,0.12,8.1
+"OpenFAST, unsteady",shear,0.0058,0.058,0.0014,1.8
+"OpenFAST, quasi-steady",uniform,0.015,0.017,0.00034,0.0082
+"OpenFAST, quasi-steady",shear,0.0025,0.0015,7.7e-05,0.0034

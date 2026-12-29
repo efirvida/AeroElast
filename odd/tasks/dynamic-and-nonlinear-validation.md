@@ -113,3 +113,6 @@ Tracked case files without these keys are pinned to the old values, so that a st
   of the running rotor: the aerodynamic load acts at the same time. Last attempt, bounded: job 11802872 looks for the state beyond the snap by energy minimisation (8 h). If it fails, the result is the limit point.
 - L19 (2026-12-29) SHEAR VERDICT. N30 read (figure too): torque -2.51 % / +0.69 deg, thrust +14.31 % / -2.25, flap at 115.4 m +24.85 % / -5.83, edge +4.99 % / -6.07 (diagnostic). N20 against N30: 0.24 % and 0.01 deg at most on
   the verdict rows, so G4 PASSES and the gap is not the mesh. S1 PASS (by compensation, L14), S2 FAIL, S3 FAIL against the pre-set reference; all three fail against UA_Mod 0. The coupled model is NOT validated for periodic loads.
+- L20 (2026-12-29) Chapter 7 (wind shear) written; figures read by the worker and the parent. L14 REFINED: with the pitching moment (2.3 % oscillation) the static estimate is 0.16 / 0.21 deg against 0.20 / 0.26 in the coupled run (0.20 / 0.30
+  without it); a LINEAR beam would also twist nose-up (0.11 / 0.13), so more than half of the twist gap seems to be geometric nonlinearity (inference, not run). Gate G2 is not met by one series: the edge deflection of the lightly damped
+  unsteady reference drifts 8.1 % (uniform) and 1.8 % (shear); edge is a diagnostic and the damped deck gives the same reading.

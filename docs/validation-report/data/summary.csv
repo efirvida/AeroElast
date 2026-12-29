@@ -16,3 +16,6 @@ level,what,reference,comparisons,worst_error_pct,tolerance_pct,status,worst_shar
 6,"Coupled rotor: power, torque, thrust, tip deflections",OpenFAST with BeamDyn,10,4.37,5,"pass, partly by cancellation",0.87
 6,Coupled rotor: section twist at 0.6 and 0.8 R,OpenFAST with BeamDyn,4,60.2,5,4 of 4 fail,12.04
 6,"Coupled and rigid rotor, no tilt or cone, with weight",Zhou et al. 2025,14,14.71,5,2 of 14 fail,2.94
+7,"Rigid blade in wind shear, one airfoil model","AeroDyn, quasi-steady airfoils",2,1.61,5 and 2.9 deg,pass,0.32
+7,"Rigid blade in wind shear, different airfoil models","AeroDyn, unsteady airfoils",2,2.25,5 and 2.9 deg,"2 of 2 fail, by phase",1.93
+7,"Coupled rotor in wind shear: oscillating torque, thrust, flap","OpenFAST, unsteady airfoils",6,24.85,5 and 2.9 deg,4 of 6 fail,4.97

@@ -1,0 +1,4 @@
+model,torque_MNm,torque_phase,thrust_kN,thrust_phase
+this code,0.292,27.6,18.2,-51.0
+"OpenFAST, quasi-steady, skewed-wake correction off",0.291,27.8,17.9,-50.4
+"OpenFAST, quasi-steady, skewed-wake correction on",0.163,123.4,14.3,-105.2

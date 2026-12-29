@@ -1,0 +1,5 @@
+quantity,amplitude_pct,phase_deg
+Torque,+0.08,+0.000
+Thrust,+0.09,+0.002
+Flap deflection near the tip,+0.23,+0.011
+Edge deflection near the tip,+0.34,-0.003

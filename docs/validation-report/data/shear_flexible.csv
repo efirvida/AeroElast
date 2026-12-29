@@ -1,0 +1,9 @@
+reference,quantity,unit,openfast,n20,n30,n20_amplitude_pct,n30_amplitude_pct,n20_phase_deg,n30_phase_deg,status
+unsteady airfoils,Torque,MN m,1.606,1.565,1.566,-2.58,-2.51,+0.69,+0.69,pass
+unsteady airfoils,Thrust,kN,74.43,85,85.08,+14.21,+14.31,-2.25,-2.25,FAIL
+unsteady airfoils,Flap deflection near the tip,m,1.504,1.873,1.878,+24.56,+24.85,-5.84,-5.83,FAIL
+unsteady airfoils,Edge deflection near the tip,m,0.2921,0.3057,0.3067,+4.63,+4.99,-6.06,-6.07,"FAIL, supplementary"
+quasi-steady airfoils,Torque,MN m,1.638,1.565,1.566,-4.45,-4.37,-4.63,-4.63,FAIL
+quasi-steady airfoils,Thrust,kN,75.84,85,85.08,+12.07,+12.17,-6.71,-6.71,FAIL
+quasi-steady airfoils,Flap deflection near the tip,m,1.542,1.873,1.878,+21.50,+21.78,-7.98,-7.96,FAIL
+quasi-steady airfoils,Edge deflection near the tip,m,0.2992,0.3057,0.3067,+2.17,+2.52,-8.91,-8.91,"FAIL, supplementary"

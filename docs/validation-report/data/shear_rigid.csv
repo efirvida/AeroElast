@@ -1,0 +1,5 @@
+reference,quantity,unit,openfast,this_code,amplitude_pct,openfast_phase,this_phase,phase_deg,status
+quasi-steady airfoils,Torque,MN m,2.205,2.219,+0.66,0.09,-0.03,-0.12,pass
+quasi-steady airfoils,Thrust,kN,99.05,100.6,+1.61,0.20,0.09,-0.11,pass
+unsteady airfoils,Torque,MN m,2.186,2.219,+1.49,-5.63,-0.03,+5.60,FAIL
+unsteady airfoils,Thrust,kN,98.43,100.6,+2.25,-4.26,0.09,+4.35,FAIL

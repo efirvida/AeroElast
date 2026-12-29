@@ -14,7 +14,7 @@ record is in [the two-way validation](../records/validation_l5_two_way.md).
 | [2. Thin trailing panel outboard](#2-the-thin-trailing-panel-outboard) | section twist beyond 0.7 R, thrust | about 1 deg at 0.9 R to 0.95 R |
 | [3. Limits 1 and 2 partly cancel](#3-the-two-limits-partly-cancel) | thrust, torque, flap | tip flap error 4.4 % with both, 9.7 % without the second |
 | [4. Quasi-steady aerodynamics](#4-quasi-steady-aerodynamics) | phase of periodic loads | 5.6 deg at once per revolution |
-| [5. Periodic loads on the flexible blade](#5-periodic-loads-on-the-flexible-blade) | oscillating thrust and flap in wind shear | +14 % and +25 % (preliminary) |
+| [5. Periodic loads on the flexible blade](#5-periodic-loads-on-the-flexible-blade) | oscillating thrust and flap in wind shear | +14 % and +25 %, on both meshes |
 | [6. What has been validated](#6-what-has-been-validated-and-what-has-not) | transients, gusts, turbulence, whole turbine | not modelled or not validated |
 
 ## 1. No geometric nonlinearity
@@ -111,14 +111,11 @@ model grows with frequency. In stall, or for fast pitch action, the model lacks 
 
 ## 5. Periodic loads on the flexible blade
 
-> **Preliminary.** These results come from one mesh, with 20 elements along the chord. The run with 30 is not finished, so their
-> mesh dependence is unknown.
-
 We repeated the shear comparison with the *flexible* blade, coupled in both directions: rated speed, exponent 0.2, against OpenFAST
 with BeamDyn and unsteady airfoils. The quantity is again the once-per-revolution change caused by the shear. A negative phase
-means that our response comes later.
+means that our response comes later. The meshes with 20 and 30 elements along the chord give the same result, within 0.24 % and 0.02 deg.
 
-| Quantity, one blade | Amplitude | Phase | Within the 5 % criterion |
+| Quantity, one blade | Amplitude | Phase | Within 5 % and 2.9 deg |
 |---|---|---|---|
 | Torque | -2.6 % | +0.7 deg | yes, but see below |
 | Thrust | **+14 %** | -2.3 deg | **no** |
@@ -133,10 +130,14 @@ OpenFAST (+12 % and +22 %). Part of the cause is the twist. When the load rises,
 0.26 deg at 0.8 R, which raises the load further. The nonlinear beam hardly turns: 0.01 and 0.05 deg, in the other direction. The shell
 shows the same twist under a static load, so this is the effect of [limits 1 and 2](#1-no-geometric-nonlinearity) and of the
 bend-twist difference in [section 3](#3-the-two-limits-partly-cancel), not a fault of the time integration. It is not the whole
-explanation: in a simplified estimate, twist and flap velocity together leave about 45 % of the thrust difference unexplained.
+explanation: in a simplified estimate, twist and flap velocity together leave 45 % of the thrust difference and 79 % of the torque
+difference from the quasi-steady OpenFAST unexplained.
 
 **In practice:** do not use the coupled model for fatigue loads or for the amplitude of flapwise motion. Good agreement of the mean
-values says nothing about the oscillation around them.
+values says nothing about the oscillation around them. Faster changes of load, such as the passage of the tower, have not been tested; expect them
+to suffer from this limit and from the [missing airfoil delay](#4-quasi-steady-aerodynamics).
+
+The complete comparison, with curves and checks, is in the [validation report](../validation-report/07-wind-shear.md).
 
 ## 6. What has been validated, and what has not
 
@@ -147,7 +148,7 @@ tip deflections agree within 5 %, on both meshes.
 
 - the section twist distribution, for the reasons above: the difference is about 0.6 deg at 0.6 R and 0.8 R;
 - periodic loads of the coupled, flexible blade: **compared, not validated**. Thrust and flap in wind shear are outside the 5 %
-  criterion ([section 5](#5-periodic-loads-on-the-flexible-blade));
+  criterion on both meshes ([section 5](#5-periodic-loads-on-the-flexible-blade));
 - any other time-dependent response of the coupled blade;
 - gusts, turbulence, start-up, shut-down, control;
 - operating points other than rated;

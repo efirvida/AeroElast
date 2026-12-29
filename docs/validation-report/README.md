@@ -12,12 +12,14 @@ between them. The evidence is therefore built in levels, each resting on the one
 3. **Blade structure.** Does the shell model of a real blade agree with a second shell code and with the reference beam models?
 4. **Rigid-rotor aerodynamics.** Does the BEM model agree with OpenFAST when the blades do not deform?
 5. **Analytic aeroelastic cases.** Does the coupled machinery find the right answer where the answer is known exactly?
-6. **The coupled rotor.** Does the flexible rotor agree with independent aeroelastic codes?
+6. **The coupled rotor.** Does the flexible rotor agree with independent aeroelastic codes in steady wind?
+7. **Wind shear.** Does it also respond correctly when the load changes during each revolution?
 
 ## Result in one table
 
 A comparison passes when its relative error is within 5 %, unless a tighter tolerance is stated. The tolerance belongs to the
-test and was not adjusted to the result.
+test and was not adjusted to the result. At level 7 a comparison has two parts, amplitude within 5 % and phase within 2.9 deg, and both must hold; the
+table gives the worst error in amplitude.
 
 <!-- table: summary -->
 
@@ -40,6 +42,9 @@ test and was not adjusted to the result.
 | 6 | Coupled rotor: power, torque, thrust, tip deflections | OpenFAST with BeamDyn | 10 | 4.37 | 5 | pass, partly by cancellation |
 | 6 | Coupled rotor: section twist at 0.6 and 0.8 R | OpenFAST with BeamDyn | 4 | 60.20 | 5 | 4 of 4 fail |
 | 6 | Coupled and rigid rotor, no tilt or cone, with weight | Zhou et al. 2025 | 14 | 14.71 | 5 | 2 of 14 fail |
+| 7 | Rigid blade in wind shear, one airfoil model | AeroDyn, quasi-steady airfoils | 2 | 1.61 | 5 and 2.9 deg | pass |
+| 7 | Rigid blade in wind shear, different airfoil models | AeroDyn, unsteady airfoils | 2 | 2.25 | 5 and 2.9 deg | 2 of 2 fail, by phase |
+| 7 | Coupled rotor in wind shear: oscillating torque, thrust, flap | OpenFAST, unsteady airfoils | 6 | 24.85 | 5 and 2.9 deg | 4 of 6 fail |
 
 <!-- end table -->
 
@@ -60,6 +65,11 @@ was measured: below 1 % at the rated point of the 15 MW rotor.
 twist of its sections is not, and the agreement in thrust and flapwise deflection depends partly on two errors that cancel. Against a published
 second study the edgewise deflection is 14.7 % too large, for a reason we do not know. [Chapter 6](06-coupled-rotor.md) gives the details.
 
+**The coupled rotor fails in wind shear.** The part of the load that oscillates once per revolution is 14 % too large in thrust and 25 % too large in
+flapwise deflection, on both meshes. The torque passes only because two differences cancel. With rigid blades and the same kind of airfoil model the comparison
+succeeds, so the cause is in the flexible blade: its sections twist nose-up with the load, which those of the reference do not. That explains only a part of the gap.
+Do not use this version for fatigue or other periodic loads. [Chapter 7](07-wind-shear.md) gives the details.
+
 ## Chapters
 
 | Chapter | Content |
@@ -70,11 +80,10 @@ second study the edgewise deflection is 14.7 % too large, for a reason we do not
 | [4. Rigid-rotor aerodynamics](04-rigid-rotor-aerodynamics.md) | thrust, torque and span loads against AeroDyn |
 | [5. Analytic aeroelastic cases](05-analytic-aeroelastic-cases.md) | time integration, rotating beam, torsional divergence |
 | [6. The coupled rotor](06-coupled-rotor.md) | steady state at rated wind against OpenFAST and a published study |
-| Rotor in wind shear (`dynamic-shear.md`) | *in preparation* |
+| [7. Wind shear](07-wind-shear.md) | loads and deflections that oscillate once per revolution, against OpenFAST |
 | Geometrically nonlinear blade (`nonlinear-blade.md`) | *in preparation* |
 
-Until those two chapters exist, this report makes no claim about the response of the coupled rotor to wind shear, or about the blade at
-large deflection.
+Until that chapter exists, this report makes no claim about the shell model of a blade at large deflection.
 
 ## Kinds of reference
 
@@ -96,6 +105,7 @@ No comparison in these chapters uses a measurement on a real blade or rotor.
 - Most plots show the result and the reference together, along the span or against mesh size, so that a local error is visible
   even where an average looks good.
 - Green areas are the accepted tolerance. In plots of *error divided by tolerance*, the limit is the vertical line at 1.
+- In chapter 7 the accepted region is a rectangle in the plane of amplitude and phase.
 - Signed errors are this code minus the reference, over the reference. A positive deflection error means the shell is softer.
 - Circles are passes; crosses and hatched red bars are failures.
 - Meshes named N15, N20 or N30 have that many elements along the local chord.

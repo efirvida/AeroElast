@@ -1,0 +1,5 @@
+quantity,unit,openfast_change,openfast_2p,openfast_3p,n20_change,n20_2p,n20_3p,n30_change,n30_2p,n30_3p
+Torque,MN m,-0.212,0.121,0.0078,-0.218,0.111,0.0078,-0.218,0.112,0.0078
+Thrust,kN,-11.1,6.15,0.59,-13.9,6.78,0.71,-13.9,6.79,0.71
+Flap deflection near the tip,m,-0.28,0.194,0.034,-0.362,0.228,0.037,-0.363,0.229,0.037
+Edge deflection near the tip,m,+0.0458,0.0327,0.0055,+0.0506,0.0328,0.0048,+0.0507,0.0329,0.0048

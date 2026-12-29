@@ -1,0 +1,9 @@
+change,quantity,amplitude_pct,phase_deg
+time step 0.005 s instead of 0.0025 s,Torque,+0.13,+0.11
+time step 0.005 s instead of 0.0025 s,Thrust,+0.07,+0.12
+time step 0.005 s instead of 0.0025 s,Flap deflection near the tip,+0.09,+0.12
+time step 0.005 s instead of 0.0025 s,Edge deflection near the tip,+0.14,+0.11
+structural damping six times larger,Torque,-0.29,+0.14
+structural damping six times larger,Thrust,-0.26,+0.17
+structural damping six times larger,Flap deflection near the tip,-0.41,-0.41
+structural damping six times larger,Edge deflection near the tip,-0.33,-0.43

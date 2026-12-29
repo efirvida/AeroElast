@@ -309,7 +309,8 @@ how much the mean moved between the last two revolutions ("drift").
 The means are steady to 0.001 % or better in our runs, but **the oscillation itself does not agree**: the swing of our tip is about half that of
 OpenFAST. The likely cause is that AeroDyn corrects the induction for the skewed wake of a tilted rotor and our BEM does not. On rigid blades this was
 tested, and switching the correction off in AeroDyn makes the oscillating loads agree within 2 %
-([Aerodynamics](../theory/aerodynamics.md)). On flexible blades it was not. The means above are not affected.
+([Aerodynamics](../theory/aerodynamics.md)). On flexible blades it was not. The means above are not affected. [Chapter 7](07-wind-shear.md) compares oscillating loads
+in a way that removes this difference.
 
 The plotted thrust oscillates more than that of OpenFAST for another reason: `bem_report.csv` gives three times the load of the *one* blade that is
 modelled. In a rotor the three blades are a third of a turn apart, and the oscillation cancels. The table uses that sum.
@@ -340,7 +341,7 @@ rotor within 5 % of OpenFAST, and the effect of flexibility on power and torque 
 - *The section twist.* It is off by about 0.6 deg over the middle of the blade, and outboard of 0.7 R it is dominated by an unrealistic panel deflection.
 - *The same accuracy elsewhere.* The cancellation belongs to this blade at this load. Another blade, laminate or wind speed may not have it.
 - *The effect of flexibility on thrust.* It is 1.6 points too small, and would be 3.5 points too small without the cancellation.
-- *Oscillating loads*, gusts, start-up and any other time-dependent response.
+- *Oscillating loads*, gusts, start-up and any other time-dependent response. [Chapter 7](07-wind-shear.md) tests one such case, wind shear, and the model fails it.
 - *The edgewise deflection* beyond one reference: it agrees with OpenFAST and disagrees with Zhou et al.
 
 [Known limits](../theory/limits.md) turns this into practical advice.

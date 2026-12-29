@@ -45,7 +45,7 @@ def status_colour(rows):
 
 def overview() -> None:
     rows = [r for r in read("summary") if "not counted" not in r["status"]][::-1]
-    fig, ax = plt.subplots(figsize=(9, 5.3))
+    fig, ax = plt.subplots(figsize=(9, 6.1))
     x, y = col(rows, "worst_share_of_tolerance"), np.arange(len(rows))
     ax.axvspan(0, 1, color=GREEN, alpha=0.10)
     ax.axvline(1, color="black", lw=1.2)
@@ -637,6 +637,137 @@ def coupled_history() -> None:
     save(fig, "coupled_history")
 
 
+# source in the data -> (label, colour, line)
+SHEAR = {"OpenFAST, unsteady": ("OpenFAST, unsteady airfoils", "black", "-"), "OpenFAST, quasi-steady": ("OpenFAST, quasi-steady airfoils", GREEN, "--"),
+         "N20": ("this code, N20", BLUE, "-"), "N30": ("this code, N30", ORANGE, "--"), "this code": ("this code", BLUE, "-")}
+
+
+def shear_curves(rotor: str) -> dict:
+    data = {}
+    for r in read("shear_curves"):
+        if r["rotor"] == rotor:
+            data.setdefault(r["source"], []).append(r)
+    return data
+
+
+def azimuth_axis(ax) -> None:
+    ax.set_xlim(0, 360)
+    ax.set_xticks(range(0, 361, 90))
+
+
+def shear_rigid() -> None:
+    data = shear_curves("rigid")
+    fig, axes = plt.subplots(2, 3, figsize=(14, 7), sharex=True)
+    for ax, (q, name) in zip(axes, (("torque", "torque of one blade, MN m"), ("thrust", "thrust of one blade, kN"))):
+        for source in ("OpenFAST, unsteady", "OpenFAST, quasi-steady", "this code"):
+            label, c, ls = SHEAR[source]
+            rows, x = data[source], col(data[source], "azimuth_deg")
+            own = col(data["this code"], f"{q}_increment")
+            ax[0].plot(x, col(rows, f"{q}_uniform"), ls, color=c, lw=2, label=label.replace("OpenFAST", "AeroDyn"))
+            ax[1].plot(x, col(rows, f"{q}_increment"), ls, color=c, lw=2)
+            if source != "this code":
+                ax[2].plot(x, own - col(rows, f"{q}_increment"), ls, color=c, lw=2)
+        ax[2].axhline(0, color=GREY, lw=0.8)
+        ax[0].set_ylabel(name)
+        for a in ax:
+            azimuth_axis(a)
+    axes[0, 0].legend(fontsize=9)
+    for a, title in zip(axes[0], ("uniform wind (tilt only)", "change caused by shear", "this change: this code minus each AeroDyn")):
+        a.set_title(title, fontsize=11)
+    for a in axes[1]:
+        a.set_xlabel("azimuth, deg (0: blade up)")
+    fig.tight_layout()
+    save(fig, "shear_rigid")
+
+
+def shear_increment() -> None:
+    data = shear_curves("flexible")
+    fig, axes = plt.subplots(4, 2, figsize=(12, 13), sharex=True)
+    for ax, (q, name) in zip(axes, (("torque", "torque, MN m"), ("thrust", "thrust, kN"), ("flap", "flap deflection, m"), ("edge", "edge deflection, m"))):
+        for source in ("OpenFAST, unsteady", "OpenFAST, quasi-steady", "N20", "N30"):
+            label, c, ls = SHEAR[source]
+            ax[0].plot(col(data[source], "azimuth_deg"), col(data[source], f"{q}_increment"), ls, color=c, lw=2, label=label)
+        for source in ("OpenFAST, unsteady", "OpenFAST, quasi-steady"):
+            for mesh, ls in (("N20", "-"), ("N30", ":")):
+                ax[1].plot(col(data[mesh], "azimuth_deg"), col(data[mesh], f"{q}_increment") - col(data[source], f"{q}_increment"), ls,
+                           color=SHEAR[source][1], lw=2, label=f"{mesh} minus {SHEAR[source][0]}")
+        ax[1].axhline(0, color=GREY, lw=0.8)
+        ax[0].set_ylabel(name)
+        for a in ax:
+            azimuth_axis(a)
+    axes[0, 0].set_title("change caused by shear, one blade", fontsize=11)
+    axes[0, 1].set_title("difference from OpenFAST", fontsize=11)
+    axes[0, 0].legend(fontsize=9)
+    axes[2, 1].legend(fontsize=8, loc="upper right")
+    for a in axes[-1]:
+        a.set_xlabel("azimuth, deg (0: blade up)")
+    fig.tight_layout()
+    save(fig, "shear_increment")
+
+
+def shear_errors() -> None:
+    """Amplitude and phase differences in one plane, with the accepted region."""
+    fig, ax = plt.subplots(figsize=(8.5, 5.6))
+    ax.add_patch(plt.Rectangle((-5, -2.9), 10, 5.8, color=GREEN, alpha=0.15, lw=0))
+    ax.axhline(0, color=GREY, lw=0.8)
+    ax.axvline(0, color=GREY, lw=0.8)
+    marker = {"Torque": "o", "Thrust": "s", "Flap deflection near the tip": "^", "Edge deflection near the tip": "D"}
+    for r in read("shear_flexible"):
+        full = r["reference"].startswith("unsteady")
+        x, y = float(r["n30_amplitude_pct"]), float(r["n30_phase_deg"])
+        ax.plot(x, y, marker[r["quantity"]], color=BLUE, mfc=BLUE if full else "white", ms=9, mew=1.8)
+        name = r["quantity"].split()[0].lower()
+        ax.annotate(name, (x, y), xytext=(9, -4), textcoords="offset points", fontsize=10)
+    for r in read("shear_rigid"):
+        full = r["reference"].startswith("unsteady")
+        x, y = float(r["amplitude_pct"]), float(r["phase_deg"])
+        ax.plot(x, y, marker[r["quantity"]], color=ORANGE, mfc=ORANGE if full else "white", ms=9, mew=1.8)
+        if full:
+            ax.annotate(r["quantity"].lower(), (x, y), xytext=(9, -4), textcoords="offset points", fontsize=10)
+    for c, face, label in ((BLUE, BLUE, "flexible, against unsteady airfoils"), (BLUE, "white", "flexible, against quasi-steady airfoils"),
+                           (ORANGE, ORANGE, "rigid, against unsteady airfoils"), (ORANGE, "white", "rigid, against quasi-steady airfoils")):
+        ax.plot([], [], "o", color=c, mfc=face, mew=1.8, ms=8, label=label)
+    ax.set_xlim(-8, 30)
+    ax.set_ylim(-11, 8)
+    ax.set_xlabel("difference in amplitude, %")
+    ax.set_ylabel("difference in phase, deg (negative: this code is later)")
+    ax.legend(fontsize=9, loc="upper right")
+    save(fig, "shear_errors")
+
+
+def shear_twist() -> None:
+    rows, readings = read("shear_twist"), read("shear_harmonics")
+    fig, axes = plt.subplots(1, 3, figsize=(15, 4.8))
+    for source in ("OpenFAST, unsteady", "OpenFAST, quasi-steady", "N20", "N30"):
+        label, c, ls = SHEAR[source]
+        mine = [r for r in rows if r["source"] == source]
+        x, y = col(mine, "radius_m") / RADIUS, col(mine, "re_deg") + 1j * col(mine, "im_deg")
+        load = {r["wind"]: complex(float(r["re1"]), float(r["im1"])) for r in readings
+                if (r["rotor"], r["source"], r["quantity"]) == ("flexible", source, "thrust")}
+        turn = np.angle(load["shear"] - load["uniform"])
+        style = dict(color=c, lw=1.6, marker="." if source in ("N20", "N30") else None, ms=5)
+        axes[0].plot(x, abs(y), ls, label=label, **style)
+        axes[1].plot(x, (np.degrees(np.angle(y) - turn) + 270) % 360 - 270, ls, **style)
+        axes[2].plot(x, (y * np.exp(-1j * turn)).real, ls, **style)
+    st = read("shear_twist_stations")
+    axes[2].plot(col(st, "station"), col(st, "static_shell_moment"), "^", color=RED, ms=8, label="static estimate, linear shell")
+    axes[2].plot(col(st, "station"), col(st, "static_beam_moment"), "v", color=PURPLE, ms=8, label="static estimate, linear beam")
+    axes[2].axhline(0, color=GREY, lw=0.8)
+    axes[1].set_ylim(-275, 95)
+    axes[1].set_yticks(range(-270, 91, 45))
+    axes[0].set_ylabel("amplitude, deg")
+    axes[1].set_ylabel("phase against the thrust of the same model, deg")
+    axes[2].set_ylabel("part in phase with the thrust, deg (positive: nose-up)")
+    axes[0].legend(fontsize=9)
+    axes[2].legend(fontsize=9, loc="upper left")
+    for ax in axes:
+        ax.axvline(116.2 / RADIUS, color=GREY, ls=":", lw=1.2)
+        ax.set_xlabel("radius over tip radius")
+    axes[0].annotate("webs end", (116.2 / RADIUS, 0.09), ha="right", xytext=(-4, 0), textcoords="offset points", fontsize=9)
+    fig.tight_layout()
+    save(fig, "shear_twist")
+
+
 if __name__ == "__main__":
     overview()
     family_errors("elements", "elements_errors")
@@ -644,6 +775,7 @@ if __name__ == "__main__":
     for draw in (elements_published, elements_convergence, large_rotation, solver_laminates, blade_stiffness, blade_mass_axial, blade_errors,
                  blade_tip_region,
                  blade_torsion, blades_calculix, blades_vs_deck, blades_stiffness, blades_loads, aero_rotor, aero_span, aero_pitch,
-                 analytic_rotation, analytic_divergence, coupled_twist, coupled_loads, coupled_deflection, coupled_history):
+                 analytic_rotation, analytic_divergence, coupled_twist, coupled_loads, coupled_deflection, coupled_history,
+                 shear_rigid, shear_increment, shear_errors, shear_twist):
         draw()
     print(f"{len(list(OUT.glob('*.png')))} figures in {OUT.name}/")

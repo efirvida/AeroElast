@@ -1,0 +1,3 @@
+quantity,gap,twist,flap_velocity,together,left,left_pct
+"Thrust, kN",13.1,11.3,10.3,11.2,5.91,45
+"Torque, MN m",0.149,0.00399,0.25,0.254,0.117,79

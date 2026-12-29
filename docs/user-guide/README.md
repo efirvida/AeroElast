@@ -27,7 +27,7 @@ If you are new, read page 1 and run its example. Page 4 assumes pages 1 and 2.
 | Statics with large rotations | validated on strips and beams; not practical on a whole blade yet |
 | BEM loads of the rigid rotor | validated against OpenFAST |
 | Rotor with BEM, two-way, steady rated wind | mean loads and deflections compared with OpenFAST; read the [known limits](../theory/limits.md) first |
-| Rotor with BEM in wind shear | compared with OpenFAST and outside the tolerance: thrust and flap oscillate too much, see [known limits](../theory/limits.md) |
+| Rotor with BEM in wind shear | **not valid for periodic loads or fatigue.** On two meshes the thrust oscillates 14 % and the flap deflection 25 % too much against OpenFAST; see [wind shear](../validation-report/07-wind-shear.md) |
 | Rotor with BEM in other winds, during transients | available, not validated |
 | `LinearDynamicFSI`, `StressStiffenedDynamicFSI`: non-rotating structures | available, not validated |
 | Coupling with OpenFOAM or another CFD code | available, not validated |

@@ -10,7 +10,8 @@ writes what is between them from ``data/NAME.csv``, so a number in a table canno
 Sources: the evidence store (``docs/validation/rows``), the cross-model study (``docs/validation_cross_model.md``), the
 closing records of the blade and of the analytic cases, the stored readings of the coupled rotor (``logs/l5_twoway``), and
 ``--rerun``, which runs the public tests and keeps their numbers. ``--from-runs`` refreshes the curves of the coupled rotor
-from the output of the runs themselves, which is too large for the repository (``COUPLED_RUNS`` names its folder).
+from the output of the runs themselves, which is too large for the repository (``COUPLED_RUNS`` names its folder), and
+``--from-shear-runs`` those of the runs in wind shear (``dyn_shear``, beside that folder).
 ``--rerun`` needs the compiled extension, CCBlade and OpenFAST 5.0.0 (``OPENFAST_BIN``); it takes about five minutes.
 """
 
@@ -890,6 +891,253 @@ def from_runs() -> None:
     write("coupled_last_turn", list(ripple.values()))
 
 
+# --- chapter 7: the coupled rotor in wind shear ------------------------------------------------------------------------------
+SHEAR = ROOT / "logs/dyn_shear"
+SHEAR_TOL = (5.0, 2.9)  # amplitude in %, phase in deg; fixed before the runs
+SHEAR_QUANTITIES = {"torque": ("Torque", "MN m", 1e6), "thrust": ("Thrust", "kN", 1e3),
+                    "flap": ("Flap deflection near the tip", "m", 1), "edge": ("Edge deflection near the tip", "m", 1)}
+
+
+def from_shear_runs() -> None:
+    """Harmonics, curves and twist of the runs in sheared wind and of their twins in uniform wind; three minutes."""
+    import json
+    import os
+
+    import numpy as np
+
+    sys.path[:0] = [str(ROOT), str(ROOT / "tools")]
+    import l5tw_t5d_defs as axis
+
+    from tools import dynshear_read as rd
+
+    scratch = Path(os.environ.get("COUPLED_RUNS") or Path(os.environ["SCRATCH"]) / "l5_twoway").parent
+    names = tuple(SHEAR_QUANTITIES)
+    grid = np.arange(0, 361, 5.0)
+    station = 115.36  # distance from the root of the skin node whose motion our runs record
+    key_points = axis.T4.kp_rows(axis.BD_MAIN.read_text())[0]
+    z = np.asarray(axis.S.arc_to_z(key_points[:, 0], key_points[:, 2], axis.T4.qp_arcs()))
+    i = int(np.searchsorted(z, station))
+    w = (station - z[i - 1]) / (z[i] - z[i - 1])
+    harmonics, curves, twist, checks = [], [], [], []
+
+    def add_harmonics(rotor, source, wind, quantity, mean, h, drift):
+        row = dict(rotor=rotor, source=source, wind=wind, quantity=quantity, mean=f"{mean:.8g}")
+        for n in range(3):
+            row |= {f"re{n + 1}": f"{h[n].real:.8g}", f"im{n + 1}": f"{h[n].imag:.8g}"}
+        harmonics.append(row | dict(drift_pct="" if drift is None else f"{100 * drift:.2g}"))
+
+    def on_grid(psi, x):
+        a = np.degrees(psi) % 360
+        o = np.argsort(a)
+        return np.interp(grid, a[o], x[o], period=360)
+
+    def add_curves(rotor, source, uniform, sheared):
+        for k, a in enumerate(grid):
+            row = dict(rotor=rotor, source=source, azimuth_deg=int(a))
+            for q in names:
+                known = q in uniform
+                row |= {f"{q}_uniform": f"{uniform[q][k]:.6g}" if known else "", f"{q}_increment": f"{sheared[q][k] - uniform[q][k]:.6g}" if known else ""}
+            curves.append(row)
+
+    def openfast(folder, flexible):
+        t, psi, s, d = rd.read_openfast(scratch / "dyn_shear" / folder / "deck/run.out")
+        for q, c in (("flap", "TDxr"), ("edge", "TDyr")):
+            s[q] = (1 - w) * d[f"B1N{i:03d}_{c}"] + w * d[f"B1N{i + 1:03d}_{c}"]
+        return t, psi, {q: s[q] for q in (names if flexible else names[:2])}, d
+
+    def add_pair(rotor, source, runs):
+        last = []
+        for wind, (t, psi, s, _) in zip(("uniform", "shear"), runs):
+            for q, r in rd.reading(t, psi, s).items():
+                add_harmonics(rotor, source, wind, q, r["mean"], r["h"], r["drift"])
+            m = rd.window(t, 1)
+            last.append({q: on_grid(psi[m], x[m]) / SHEAR_QUANTITIES[q][2] for q, x in s.items()})
+        return last
+
+    def add_twist(source, radius, uniform, sheared):
+        """Rows from the twist, nose-up positive: (azimuth, twist [time, station])."""
+        read_one = lambda p, y: [rd.harmonics(p, y[:, j], 3) for j in range(y.shape[1])]  # noqa: E731
+        for r, a, b in zip(radius, read_one(*uniform), read_one(*sheared)):
+            d = b[1][0] - a[1][0]
+            twist.append(dict(source=source, radius_m=round(float(r), 3), re_deg=f"{d.real:.6f}", im_deg=f"{d.imag:.6f}"))
+
+    # OpenFAST, flexible.
+    for source, tail in (("OpenFAST, unsteady", ""), ("OpenFAST, quasi-steady", "_ua0_mu6"), ("OpenFAST, unsteady, step 0.005 s", "_dt005"),
+                         ("OpenFAST, unsteady, damping x 6", "_mu6")):
+        runs = [openfast(f"of/flex_{k}{tail}", True) for k in "us"]
+        pair = add_pair("flexible", source, runs)
+        if tail in ("", "_ua0_mu6"):
+            add_curves("flexible", source, *pair)
+            both = []
+            for t, psi, _, d in runs:
+                m = rd.window(t, 2)
+                both.append((psi[m], np.column_stack([axis.C5.wm_angle_deg(d[f"B1N{k:03d}_RDzr"][m]) for k in range(1, len(z) + 1)])))
+            add_twist(source, z + 3.97, *both)
+
+    # This code, flexible. The BEM file counts twist nose-down positive.
+    for source, uniform, sheared in (("N20", "l5_twoway/t126/cut_n20-11800099", "dyn_shear/n20-11802573"),
+                                     ("N30", "l5_twoway/t126/cut_n30-11800097", "dyn_shear/n30-11802574")):
+        runs, both = [], []
+        for wind, folder in (("uniform", uniform), ("shear", sheared)):
+            root = scratch / folder
+            t, psi, s = rd.read_ours(root)
+            runs.append((t, psi, {"torque": s["torque"], "thrust": s["thrust"], "flap": s["flap"], "edge": -s["edge_x"]}, None))
+            steps = np.arange(6000 - 1580, 6001, 10)  # 159 of the 0.1 s samples: two turns
+            strips = np.array([np.loadtxt(root / f"bem_fsi_results/{n / 100:g}/bem_sectional.csv", delimiter=",", skiprows=1, usecols=(0, 3, 16, 17)) for n in steps])
+            radius = strips[0, :, 0]
+            both.append((rd.OMEGA * steps / 100, -strips[:, :, 1]))
+            mean, first = rd.harmonics(both[-1][0], (strips[:, :, 2] * strips[:, :, 3]).sum(axis=1), 3)
+            add_harmonics("flexible", source, wind, "pitching moment", mean, first, None)
+            log = np.loadtxt(root / "precice-Solid-iterations.log", skiprows=1)
+            fails = np.loadtxt(root / "bem_fsi_results/bem_root_failures.csv", delimiter=",", skiprows=1, usecols=(0, 3), ndmin=2)
+            late = log[:, 0] * 0.01 > 60 - 2 * rd.PERIOD
+            checks.append(dict(run=source, wind=wind, steps=len(log), not_converged=int((log[:, 3] != 1).sum()),
+                               not_converged_last_two_turns=int((log[late, 3] != 1).sum()), mean_iterations=round(float(log[late, 2].mean()), 2),
+                               last_failure_accepted_s=f"{fails[fails[:, 1] == 1, 0].max(initial=0):.2f}",
+                               failures_in_iterations_last_two_turns=int((fails[:, 0] > 60 - 2 * rd.PERIOD).sum())))
+        add_curves("flexible", source, *add_pair("flexible", source, runs))
+        add_twist(source, radius, *both)
+
+    # The rigid blade: our BEM swept over the azimuth against AeroDyn on a blade of 1000 times the stiffness.
+    for source, tail in (("OpenFAST, unsteady", ""), ("OpenFAST, quasi-steady", "_ua0")):
+        add_curves("rigid", source, *add_pair("rigid", source, [openfast(f"of/rig_{k}{tail}", False) for k in "us"]))
+    for state in ("on", "off"):
+        t, psi, s, _ = openfast(f"of_skew/{state}", False)
+        for q, r in rd.reading(t, psi, s).items():
+            add_harmonics("rigid", f"OpenFAST, quasi-steady, skew correction {state}", "uniform", q, r["mean"], r["h"], r["drift"])
+    stored = json.loads((SHEAR / "rigid_ours.json").read_text())
+    for wind in ("uniform", "shear"):
+        for q in ("torque", "thrust"):
+            r = stored[wind][q]
+            add_harmonics("rigid", "this code", wind, q, r["mean"], np.array(r["re"]) + 1j * np.array(r["im"]), None)
+    d = np.load(SHEAR / "rigid_curves.npz")
+    add_curves("rigid", "this code", *({q: on_grid(d[f"ours_{k}_psi"], d[f"ours_{k}_{q}"]) / SHEAR_QUANTITIES[q][2] for q in ("torque", "thrust")}
+                                       for k in "us"))
+    write("shear_harmonics", harmonics)
+    write("shear_curves", curves)
+    write("shear_twist", twist)
+    write("shear_runs", checks)
+
+
+def chapter_shear() -> None:
+    import json
+
+    import numpy as np
+
+    data = {(r["rotor"], r["source"], r["wind"], r["quantity"]): r for r in read("shear_harmonics")}
+    unsteady, quasi = "OpenFAST, unsteady", "OpenFAST, quasi-steady"
+
+    def h(rotor, source, wind, q, n=1):
+        r = data[rotor, source, wind, q]
+        return complex(float(r[f"re{n}"]), float(r[f"im{n}"]))
+
+    def increment(rotor, source, q):
+        return h(rotor, source, "shear", q) - h(rotor, source, "uniform", q)
+
+    def gap(a, b):
+        return 100 * (abs(a) / abs(b) - 1), float(np.degrees(np.angle(a / b)))
+
+    def result(*gaps):
+        return judge(max(max(abs(a) / SHEAR_TOL[0], abs(p) / SHEAR_TOL[1]) for a, p in gaps), 1.0)
+
+    angle = lambda c: float(np.degrees(np.angle(c)))  # noqa: E731
+    names = {unsteady: "unsteady airfoils", quasi: "quasi-steady airfoils"}
+
+    rows = []
+    for source in (quasi, unsteady):
+        for q in ("torque", "thrust"):
+            name, unit, scale = SHEAR_QUANTITIES[q]
+            a, b = increment("rigid", "this code", q), increment("rigid", source, q)
+            g = gap(a, b)
+            rows.append(dict(reference=names[source], quantity=name, unit=unit, openfast=f"{abs(b) / scale:.4g}", this_code=f"{abs(a) / scale:.4g}",
+                             amplitude_pct=f"{g[0]:+.2f}", openfast_phase=f"{angle(b):.2f}", this_phase=f"{angle(a):.2f}",
+                             phase_deg=f"{g[1]:+.2f}", status=result(g)))
+    write("shear_rigid", rows)
+
+    rows = []
+    for source, name in (("this code", "this code"), ("OpenFAST, quasi-steady, skew correction off", "OpenFAST, quasi-steady, skewed-wake correction off"),
+                         ("OpenFAST, quasi-steady, skew correction on", "OpenFAST, quasi-steady, skewed-wake correction on")):
+        t, f = h("rigid", source, "uniform", "torque"), h("rigid", source, "uniform", "thrust")
+        rows.append(dict(model=name, torque_MNm=f"{abs(t) / 1e6:.3f}", torque_phase=f"{angle(t):.1f}", thrust_kN=f"{abs(f) / 1e3:.1f}", thrust_phase=f"{angle(f):.1f}"))
+    write("shear_skew", rows)
+
+    rows, short = [], []
+    for source, label in ((unsteady, "unsteady"), (quasi, "quasi")):
+        for q, (name, unit, scale) in SHEAR_QUANTITIES.items():
+            b = increment("flexible", source, q)
+            a = {m: increment("flexible", m, q) for m in ("N20", "N30")}
+            g = {m: gap(v, b) for m, v in a.items()}
+            for m in a:  # the first reading of the runs must give the same numbers
+                old = json.loads((SHEAR / f"coupled_{m.lower()}.json").read_text())[f"{q}_{label}"]
+                if abs(100 * old["amp"] - g[m][0]) > 0.01 or abs(old["phase_deg"] - g[m][1]) > 0.01:
+                    raise SystemExit(f"shear, {q}, {m}: the runs do not give the stored reading")
+            rows.append(dict(reference=names[source], quantity=name, unit=unit, openfast=f"{abs(b) / scale:.4g}", n20=f"{abs(a['N20']) / scale:.4g}",
+                             n30=f"{abs(a['N30']) / scale:.4g}", n20_amplitude_pct=f"{g['N20'][0]:+.2f}", n30_amplitude_pct=f"{g['N30'][0]:+.2f}",
+                             n20_phase_deg=f"{g['N20'][1]:+.2f}", n30_phase_deg=f"{g['N30'][1]:+.2f}",
+                             status=result(*g.values()) + (", supplementary" if q == "edge" else "")))
+    write("shear_flexible", rows)
+
+    rows = []
+    for q, (name, unit, scale) in SHEAR_QUANTITIES.items():
+        g = gap(increment("flexible", "N30", q), increment("flexible", "N20", q))
+        rows.append(dict(quantity=name, amplitude_pct=f"{g[0]:+.2f}", phase_deg=f"{g[1]:+.3f}"))
+    write("shear_meshes", rows)
+
+    rows = []
+    for source, what in ((f"{unsteady}, step 0.005 s", "time step 0.005 s instead of 0.0025 s"), (f"{unsteady}, damping x 6", "structural damping six times larger")):
+        for q, (name, *_) in SHEAR_QUANTITIES.items():
+            g = gap(increment("flexible", source, q), increment("flexible", unsteady, q))
+            rows.append(dict(change=what, quantity=name, amplitude_pct=f"{g[0]:+.2f}", phase_deg=f"{g[1]:+.2f}"))
+    write("shear_reference_checks", rows)
+
+    rows = []
+    for source in ("N20", "N30", unsteady, quasi):
+        for wind in ("uniform", "shear"):
+            rows.append(dict(run=source, wind=wind) | {q: data["flexible", source, wind, q]["drift_pct"] for q in SHEAR_QUANTITIES})
+    write("shear_periodicity", rows)
+
+    rows = []
+    for q, (name, unit, scale) in SHEAR_QUANTITIES.items():
+        row = dict(quantity=name, unit=unit)
+        for source, key in ((unsteady, "openfast"), ("N20", "n20"), ("N30", "n30")):
+            u, s = (float(data["flexible", source, wind, q]["mean"]) / scale for wind in ("uniform", "shear"))
+            row |= {f"{key}_change": f"{s - u:+.3g}", f"{key}_2p": f"{abs(h('flexible', source, 'shear', q, 2)) / scale:.3g}",
+                    f"{key}_3p": f"{abs(h('flexible', source, 'shear', q, 3)) / scale:.2g}"}
+        rows.append(row)
+    write("shear_mean_and_harmonics", rows)
+
+    # Twist: in phase with the thrust of the same model, so that "nose-up when the load rises" has a sign.
+    twist, rows = read("shear_twist"), []
+    mean_ratio = {q: abs(increment("flexible", "N20", q) / float(data["flexible", "N20", "uniform", q]["mean"])) for q in ("thrust", "torque", "pitching moment")}
+    static = (ROOT / "logs/l5_twoway/t133/tables_both_reads.md").read_text()
+
+    def unit_twist(load, station):  # twist under the mean flapwise (F) or edgewise (E) load or pitching moment (M) alone: shell, linear beam
+        cells = [c.strip() for c in re.search(rf"^\| {station} \|.*$", static.split(f"\n## {load}\n")[1], re.M).group(0).split("|")]
+        return float(cells[3].split("/")[0]), float(cells[4].split("/")[0])
+
+    for station in (0.4, 0.6, 0.8, 0.9, 0.95):
+        row = dict(station=station)
+        for source, key in (("N20", "n20"), ("N30", "n30"), (unsteady, "openfast"), (quasi, "openfast_quasi")):
+            mine = [r for r in twist if r["source"] == source]
+            r = np.array([float(x["radius_m"]) for x in mine])
+            c = complex(*(np.interp(station * 120.97, r, [float(x[k]) for x in mine]) for k in ("re_deg", "im_deg")))
+            load = increment("flexible", source, "thrust")
+            row |= {key: f"{abs(c):.3f}", f"{key}_phase": f"{angle(c / load):.0f}"}
+        shell, beam = (mean_ratio["thrust"] * f + mean_ratio["torque"] * e for f, e in zip(unit_twist("F", station), unit_twist("E", station)))
+        shell_all, beam_all = (v + mean_ratio["pitching moment"] * m for v, m in zip((shell, beam), unit_twist("M", station)))
+        rows.append(row | dict(static_shell=f"{shell:+.2f}", static_shell_moment=f"{shell_all:+.2f}", static_beam=f"{beam:+.2f}",
+                               static_beam_moment=f"{beam_all:+.2f}"))
+    write("shear_twist_stations", rows)
+
+    text, rows = (SHEAR / "twist_to_load.txt").read_text(), []
+    for key, name, scale in (("thrust [N]", "Thrust, kN", 1e3), ("torque [N m]", "Torque, MN m", 1e6)):
+        line = next(x for x in text.splitlines() if x.startswith(key))
+        v = [float(x) for x in re.findall(r"([\d.e+]+) @", line)]
+        rows.append(dict(quantity=name) | {k: f"{x / scale:.3g}" for k, x in zip(("gap", "twist", "flap_velocity", "together", "left"), v)}
+                    | dict(left_pct=re.search(r"= (\d+) %", line).group(1)))
+    write("shear_estimate", rows)
+
+
 def chapter_summary() -> None:
     e, s = read("elements_summary"), read("solver_summary")
 
@@ -915,6 +1163,19 @@ def chapter_summary() -> None:
 
     def both(rows):  # the two meshes
         return max(top(rows, "n20_error_pct"), top(rows, "n30_error_pct"))
+
+    sr, sf = read("shear_rigid"), read("shear_flexible")
+
+    def sheared(rows, reference):  # amplitude and phase of each reading: number, failures, worst amplitude, worst share of a tolerance
+        keys = [(a, t) for k in ("n20", "n30") for a, t in ((f"{k}_amplitude_pct", SHEAR_TOL[0]), (f"{k}_phase_deg", SHEAR_TOL[1]))]
+        keys = keys if "n20" in rows[0] else [("amplitude_pct", SHEAR_TOL[0]), ("phase_deg", SHEAR_TOL[1])]
+        mine = [r for r in rows if r["reference"] == reference and "supplementary" not in r["status"]]
+        share = [max(abs(float(r[a])) / ta, abs(float(r[p])) / tp) for r in mine for (a, ta), (p, tp) in zip(keys[::2], keys[1::2])]
+        worst = max(abs(float(r[a])) for r in mine for a, _ in keys[::2])
+        n = sum(x > 1 for x in share)
+        return len(share), worst, f"{n} of {len(share)} fail" if n else "pass", max(share)
+
+    shear = [sheared(sr, "quasi-steady airfoils"), sheared(sr, "unsteady airfoils"), sheared(sf, "unsteady airfoils")]
 
     rot = [r for r in read("analytic_rotation") if r["mesh"] == "240 x 12"]
     out = [
@@ -947,6 +1208,9 @@ def chapter_summary() -> None:
         ("6", "Coupled rotor: section twist at 0.6 and 0.8 R", "OpenFAST with BeamDyn", 2 * len(tw), both(tw), "5", f"{2 * fails(tw)} of {2 * len(tw)} fail"),
         ("6", "Coupled and rigid rotor, no tilt or cone, with weight", "Zhou et al. 2025", 2 * len(zh), both(zh), "5",
          f"{2 * fails(zh)} of {2 * len(zh)} fail"),
+        ("7", "Rigid blade in wind shear, one airfoil model", "AeroDyn, quasi-steady airfoils", *shear[0][:2], "5 and 2.9 deg", shear[0][2]),
+        ("7", "Rigid blade in wind shear, different airfoil models", "AeroDyn, unsteady airfoils", *shear[1][:2], "5 and 2.9 deg", f"{shear[1][2]}, by phase"),
+        ("7", "Coupled rotor in wind shear: oscillating torque, thrust, flap", "OpenFAST, unsteady airfoils", *shear[2][:2], "5 and 2.9 deg", shear[2][2]),
     ]
     # Checks whose tolerance is itself the expected discretisation error, or round-off, are left out of the closest approach.
     def closest(rows):
@@ -954,6 +1218,7 @@ def chapter_summary() -> None:
 
     share = {0: closest(e), 2: closest(s),
              13: max(abs(float(r["tip_error_pct"])) / float(r["tolerance_pct"]) for r in an)}
+    share |= {len(out) - 3 + k: s[3] for k, s in enumerate(shear)}
     out = [(*r, round(share.get(i) or r[4] / float(r[5]), 2)) for i, r in enumerate(out)]
     keys = ("level", "what", "reference", "comparisons", "worst_error_pct", "tolerance_pct", "status", "worst_share_of_tolerance")
     write("summary", [dict(zip(keys, r)) for r in out])
@@ -1232,6 +1497,8 @@ def rerun_aero() -> None:
 
 # --- tables in the chapters -----------------------------------------------------------------------------------------------
 def fmt(value: str, column: str, name: str) -> str:
+    if name.startswith("shear_"):
+        return value.replace("FAIL", "**fail**")
     if name.startswith("coupled_") and column in ("n20", "n30", "openfast", "zhou"):
         return value
     if value == "FAIL":
@@ -1364,6 +1631,40 @@ TABLES = {
         ("Run", "run"), ("Time steps", "steps"), ("Mean iterations", "mean_iterations"), ("Mean, last revolution", "last_turn_mean"),
         ("Most, last revolution", "last_turn_max"), ("Steps not converged", "not_converged"), ("at, s", "not_converged_at_s"),
         ("Last accepted step with a section without BEM solution, s", "no_bem_solution_until_s")]),
+    "shear_rigid": ("shear_rigid", None, [
+        ("AeroDyn with", "reference"), ("Quantity", "quantity"), ("Unit", "unit"), ("Amplitude, AeroDyn", "openfast"), ("Amplitude, this code", "this_code"),
+        ("Difference, %", "amplitude_pct"), ("Phase, AeroDyn, deg", "openfast_phase"), ("Phase, this code, deg", "this_phase"),
+        ("Difference, deg", "phase_deg"), ("Result", "status")]),
+    "shear_skew": ("shear_skew", None, [
+        ("Model", "model"), ("Torque, MN m", "torque_MNm"), ("Phase, deg", "torque_phase"), ("Thrust, kN", "thrust_kN"), ("Phase, deg", "thrust_phase")]),
+    "shear_flexible": ("shear_flexible", None, [
+        ("OpenFAST with", "reference"), ("Quantity", "quantity"), ("Unit", "unit"), ("OpenFAST", "openfast"), ("N20", "n20"), ("N30", "n30"),
+        ("Amplitude N20, %", "n20_amplitude_pct"), ("Amplitude N30, %", "n30_amplitude_pct"), ("Phase N20, deg", "n20_phase_deg"),
+        ("Phase N30, deg", "n30_phase_deg"), ("Result", "status")]),
+    "shear_meshes": ("shear_meshes", None, [("Quantity", "quantity"), ("Amplitude, N30 against N20, %", "amplitude_pct"), ("Phase, deg", "phase_deg")]),
+    "shear_reference_checks": ("shear_reference_checks", None, [
+        ("Change in OpenFAST", "change"), ("Quantity", "quantity"), ("Amplitude, %", "amplitude_pct"), ("Phase, deg", "phase_deg")]),
+    "shear_periodicity": ("shear_periodicity", None, [
+        ("Run", "run"), ("Wind", "wind"), ("Torque, %", "torque"), ("Thrust, %", "thrust"), ("Flap, %", "flap"), ("Edge, %", "edge")]),
+    "shear_mean_and_harmonics": ("shear_mean_and_harmonics", None, [
+        ("Quantity, one blade", "quantity"), ("Unit", "unit"), ("Change of mean, OpenFAST", "openfast_change"), ("N20", "n20_change"), ("N30", "n30_change"),
+        ("Twice per revolution, OpenFAST", "openfast_2p"), ("N20", "n20_2p"), ("N30", "n30_2p"),
+        ("Three times, OpenFAST", "openfast_3p"), ("N20", "n20_3p"), ("N30", "n30_3p")]),
+    "shear_twist_stations": ("shear_twist_stations", None, [
+        ("Radius over tip radius", "station"), ("N20, deg", "n20"), ("phase, deg", "n20_phase"), ("N30, deg", "n30"), ("phase, deg", "n30_phase"),
+        ("OpenFAST unsteady, deg", "openfast"), ("phase, deg", "openfast_phase"), ("OpenFAST quasi-steady, deg", "openfast_quasi"),
+        ("phase, deg", "openfast_quasi_phase")]),
+    "shear_twist_static": ("shear_twist_stations", None, [
+        ("Radius over tip radius", "station"), ("Coupled run, N20, deg", "n20"), ("Linear shell, flap and edge loads, deg", "static_shell"),
+        ("with pitching moment, deg", "static_shell_moment"), ("Linear beam, flap and edge loads, deg", "static_beam"),
+        ("with pitching moment, deg", "static_beam_moment")]),
+    "shear_estimate": ("shear_estimate", None, [
+        ("Quantity", "quantity"), ("Gap to explain", "gap"), ("From the twist", "twist"), ("From the flap velocity", "flap_velocity"),
+        ("Both together", "together"), ("Left over", "left"), ("Left over, % of the gap", "left_pct")]),
+    "shear_runs": ("shear_runs", None, [
+        ("Run", "run"), ("Wind", "wind"), ("Time steps", "steps"), ("Steps not converged", "not_converged"),
+        ("of these in the last two revolutions", "not_converged_last_two_turns"), ("Mean iterations, last two revolutions", "mean_iterations"),
+        ("Last accepted step with a section without BEM solution, s", "last_failure_accepted_s")]),
 }
 
 
@@ -1406,6 +1707,7 @@ def main() -> None:
     parser.add_argument("--rerun-aero", action="store_true", help="the same, for the rigid-rotor chapter only (one minute)")
     parser.add_argument("--from-logs", action="store_true", help="refresh the data along the span from the stored blade runs")
     parser.add_argument("--from-runs", action="store_true", help="refresh the curves of the coupled rotor from the output of the runs")
+    parser.add_argument("--from-shear-runs", action="store_true", help="the same for the runs in wind shear")
     parser.add_argument("--rerun-profiles", action="store_true", help="refinement series and twist profile only (two minutes)")
     parser.add_argument("--check", action="store_true", help="write nothing; report stale tables and broken links")
     args = parser.parse_args()
@@ -1415,6 +1717,8 @@ def main() -> None:
         from_logs()
     if args.from_runs:
         from_runs()
+    if args.from_shear_runs:
+        from_shear_runs()
     if args.rerun_aero:
         sys.path.insert(0, str(ROOT))
         rerun_aero()
@@ -1422,7 +1726,8 @@ def main() -> None:
         sys.path.insert(0, str(ROOT))
         rerun_profiles()
     if not args.check:
-        for step in (chapter_elements, chapter_solver, chapter_blade, chapter_aero, chapter_analytic, chapter_coupled, chapter_summary):
+        for step in (chapter_elements, chapter_solver, chapter_blade, chapter_aero, chapter_analytic, chapter_coupled, chapter_shear,
+                     chapter_summary):
             step()
     problems = fill(args.check)
     print("\n".join(problems) or "tables, links and figures: consistent with data/")

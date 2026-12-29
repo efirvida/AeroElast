@@ -67,8 +67,9 @@ The Python class `GmshBladeMesh` itself still has no web thickness floor; the ne
 - New: [installation](docs/getting-started/installation.md), [user guide](docs/user-guide/README.md), [reference](docs/reference/configuration.md),
   [theory](docs/theory/README.md) with [known limits](docs/theory/limits.md), [validation report](docs/validation-report/README.md) and
   [developer guide](docs/developer/README.md).
-- [Known limits](docs/theory/limits.md#5-periodic-loads-on-the-flexible-blade) reports the first comparison of the coupled rotor in wind shear: oscillating thrust and
-  flap deflection are outside the 5 % criterion (preliminary, one mesh).
+- The validation report has a chapter on the [coupled rotor in wind shear](docs/validation-report/07-wind-shear.md). **The comparison fails:** on two meshes the oscillation of
+  thrust and flap deflection is 14 % and 25 % too large against OpenFAST, so periodic loads and fatigue are not validated. See also
+  [known limits](docs/theory/limits.md#5-periodic-loads-on-the-flexible-blade).
 - Earlier reports, superseded pages and working notes moved to [`docs/records/`](docs/records/README.md).
 
 [Unreleased]: https://github.com/efirvida/AeroElast/commits/main
