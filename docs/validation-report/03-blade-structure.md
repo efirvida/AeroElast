@@ -276,7 +276,7 @@ time, and the rotor loads at the rated point were computed again on the deformed
 
 All changes are below 1 %. For torsion the correction was applied outboard of 60 % of the span, where twist affects the loads. The
 effect of the axial stiffness was not isolated: it acts only through the change in rotor radius, which is very small. These numbers
-hold for a one-way calculation; the coupled rotor has its own chapter, in preparation.
+hold for a one-way calculation; the coupled rotor has [its own chapter](06-coupled-rotor.md).
 
 ## Three blades
 

@@ -27,7 +27,7 @@ meshes of curved shells and several comparisons between the shell blade and beam
 | **Validated in part** | Blade structure: agrees with a second shell code; against beam models, torsion and several deflections, frequencies and section stiffnesses are outside the tolerance |
 | **Compared, not validated** | Periodic loads of the flexible rotor in wind shear: the oscillation of thrust and flap deflection is 14 % and 25 % too large, on two meshes |
 | **Available, not validated** | The coupled rotor at other wind speeds and during transients |
-| | Statics with large rotations on a whole blade |
+| | Statics with large rotations on a whole blade: [the attempt on the IEA 15 MW blade](docs/validation-report/08-nonlinear-blade.md) stopped before the rated load |
 | | Coupling with OpenFOAM or another flow solver through preCICE |
 | | Coupled solvers for structures that do not rotate; transient analysis without coupling (checked on a cantilever only) |
 | | A vortex lattice model of the aerodynamics (experimental) |

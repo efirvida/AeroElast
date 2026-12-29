@@ -1,0 +1,127 @@
+TAG n20 WORK /scratch/leahk/eduardo.donestevez/nl_blade/n20 snapshot HEAD 137b3dffb5d8646999192372d2905574e3c92592 start 2026-12-28T23:54:42-03:00
+WARNING: There was an error initializing an OpenFabrics device.
+[1/6] Setting up mesh...
+      Generating mesh with: GmshBladeMesh
+      Blade coned by bem.precone = -4 deg about [0.0, 0.0, -3.97]
+      Renumbering mesh (algorithm=rcm)...
+        Building adjacency graph (38,485 nodes, 39,667 elements)...
+        Adjacency matrix: 314,314 non-zeros
+        Applying Reverse Cuthill-McKee algorithm...
+        Nodes: 38,485 reordered
+        Elements: 39,667 reordered
+        Bandwidth: 33,646 -> 129 (99.6% reduction)
+        Node sets updated: 4
+        Element sets updated: 33034
+                           Mesh Topology                           
+┏━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ Property   ┃                                              Value ┃
+┡━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ Nodes      │                                             38,485 │
+│ Elements   │                                             39,667 │
+│ Node sets  │ RootNodes, TipNodes, allOuterShellNods, allWebNods │
+│   quad     │                                             39,502 │
+│   triangle │                                                165 │
+└────────────┴────────────────────────────────────────────────────┘
+                            Element Size Statistics                             
+┏━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ Metric            ┃                    Min ┃   Mean ┃                    Max ┃
+┡━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ Edge length       │                 0.0053 │ 0.1990 │                 0.6304 │
+│ Element max edge  │                 0.0248 │ 0.2521 │                 0.6304 │
+│ Element min edge  │                 0.0053 │ 0.1594 │                 0.3593 │
+│ Aspect ratio      │                   1.06 │   1.65 │                   5.91 │
+├───────────────────┼────────────────────────┼────────┼────────────────────────┤
+│ Bounding box      │      (-3.810, -12.477, │        │         (2.572, 2.261, │
+│                   │                -0.172) │        │               116.436) │
+│ Domain size       │                        │        │        (6.382, 14.738, │
+│                   │                        │        │               116.607) │
+└───────────────────┴────────────────────────┴────────┴────────────────────────┘
+                  RBF Support-Radius Guidance                   
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ Metric                        ┃                        Value ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ Edge length min               │                   0.005272 m │
+│ Edge length max               │                   0.630415 m │
+│ Edge length mean              │                   0.199002 m │
+│ Edge length median            │                   0.191602 m │
+├───────────────────────────────┼──────────────────────────────┤
+│ Surface 'allOuterShellNods'   │                              │
+│   Nodes                       │                       33,091 │
+│   NN spacing min              │                   0.000339 m │
+│   NN spacing max              │                   0.332784 m │
+│   NN spacing mean             │                   0.139246 m │
+│   Recommended radius (4×mean) │                   0.556986 m │
+│   Conservative (3×max)        │                   0.998353 m │
+│   Bounding box min            │ (-3.8098, -12.4769, -0.1716) │
+│   Bounding box max            │   (2.5718, 2.2607, 116.4355) │
+└───────────────────────────────┴──────────────────────────────┘
+[2/6] Creating material...
+      Composite properties from blade YAML: 33029 element sets
+[3/6] Building model configuration...
+      Solver type: LinearDynamicFSIRotor
+      Element family: SHELL
+[    230s] solid mesh of the case: 38485 nodes; generator params {'yaml_file': '/scratch/leahk/eduardo.donestevez/fem-shell/tests/IEA15MW/reference/upstream/IEA-15-240-RWT.yaml', 'skin_reference': 'mid', 'chord_divisions': 20, 'web_min_thickness': 0.001, 'span_aspect': 1.0, 'h_range': [0.05, 0.25]}; renumber rcm; span_direction (0.0, -0.0697564737441253, 0.9975640502598242)
+[    321s] 230910 dofs, 230526 free, |f_cf0 + f_aero| 1.2215e+04 N, |f_cf0| 1.0780e+04 N; resuming from [{'mu': 0.8609375000000001, 'lam': 0.0, 'file': 'u_mu0.8609_lam0.0000.npy', 't': 15304.767125844955}]
+[    427s] mu 0.9000 lam 0.0000 minimise 0 residual 3.334e-02 (tangents 1)
+[    491s] mu 0.9000 lam 0.0000 minimise 10 residual 1.171e-01 (tangents 1)
+[    610s] mu 0.9000 lam 0.0000 minimise 20 residual 8.670e-01 (tangents 1)
+[    757s] mu 0.9000 lam 0.0000 minimise 30 residual 2.704e+00 (tangents 1)
+[    882s] mu 0.9000 lam 0.0000 minimise 40 residual 3.496e+00 (tangents 1)
+[    999s] mu 0.9000 lam 0.0000 minimise 50 residual 4.670e+00 (tangents 1)
+[   1214s] mu 0.9000 lam 0.0000 minimise 60 residual 5.174e+00 (tangents 2)
+[   1363s] mu 0.8805 lam 0.0000 minimise 0 residual 1.634e-02 (tangents 3)
+[   1450s] mu 0.8805 lam 0.0000 minimise 10 residual 1.140e-01 (tangents 3)
+[   1571s] mu 0.8805 lam 0.0000 minimise 20 residual 1.005e+00 (tangents 3)
+[   1711s] mu 0.8805 lam 0.0000 minimise 30 residual 2.795e+00 (tangents 3)
+[   1830s] mu 0.8805 lam 0.0000 minimise 40 residual 3.023e+00 (tangents 3)
+[   1945s] mu 0.8805 lam 0.0000 minimise 50 residual 5.121e+00 (tangents 3)
+[   2144s] mu 0.8805 lam 0.0000 minimise 60 residual 6.094e+00 (tangents 4)
+[   2286s] mu 0.8707 lam 0.0000 minimise 0 residual 8.225e-03 (tangents 5)
+[   2367s] mu 0.8707 lam 0.0000 minimise 10 residual 1.516e-01 (tangents 5)
+[   2500s] mu 0.8707 lam 0.0000 minimise 20 residual 1.127e+00 (tangents 5)
+[   2630s] mu 0.8707 lam 0.0000 minimise 30 residual 2.305e+00 (tangents 5)
+[   2765s] mu 0.8707 lam 0.0000 minimise 40 residual 5.960e+00 (tangents 5)
+[   2884s] mu 0.8707 lam 0.0000 minimise 50 residual 4.964e+00 (tangents 5)
+[   3099s] mu 0.8707 lam 0.0000 minimise 60 residual 6.500e+00 (tangents 6)
+[   3245s] mu 0.8658 lam 0.0000 minimise 0 residual 4.873e-03 (tangents 7)
+[   3327s] mu 0.8658 lam 0.0000 minimise 10 residual 1.301e-01 (tangents 7)
+[   3461s] mu 0.8658 lam 0.0000 minimise 20 residual 8.674e-01 (tangents 7)
+[   3591s] mu 0.8658 lam 0.0000 minimise 30 residual 2.157e+00 (tangents 7)
+[   3718s] mu 0.8658 lam 0.0000 minimise 40 residual 3.955e+00 (tangents 7)
+[   3841s] mu 0.8658 lam 0.0000 minimise 50 residual 6.739e+00 (tangents 7)
+[   4062s] mu 0.8658 lam 0.0000 minimise 60 residual 7.513e+00 (tangents 8)
+[   4064s] mu 0.8658 lam 0.0000 pseudo-time 0 tau 1.00e-02 residual 4.310e-03
+[   4174s] mu 0.8658 lam 0.0000 pseudo-time 1 tau 3.00e-02 residual 2.215e-04
+[   5439s] mu 0.8658 lam 0.0000 pseudo-time 2 tau 6.00e-03 residual 2.215e-04
+[   5553s] mu 0.8658 lam 0.0000 pseudo-time 3 tau 1.80e-02 residual 2.068e-04
+[   5875s] mu 0.8658 lam 0.0000 pseudo-time 4 tau 5.40e-02 residual 1.714e-04
+[   7165s] mu 0.8658 lam 0.0000 pseudo-time 5 tau 1.08e-02 residual 1.714e-04
+[   8460s] mu 0.8658 lam 0.0000 pseudo-time 6 tau 2.16e-03 residual 1.714e-04
+[   8572s] mu 0.8658 lam 0.0000 pseudo-time 7 tau 6.48e-03 residual 1.672e-04
+[   8799s] mu 0.8658 lam 0.0000 pseudo-time 8 tau 1.94e-02 residual 1.555e-04
+[  10149s] mu 0.8658 lam 0.0000 pseudo-time 9 tau 3.89e-03 residual 1.555e-04
+[  10365s] mu 0.8658 lam 0.0000 pseudo-time 10 tau 1.17e-02 residual 1.487e-04
+[  11761s] mu 0.8658 lam 0.0000 pseudo-time 11 tau 2.33e-03 residual 1.487e-04
+[  11983s] mu 0.8658 lam 0.0000 pseudo-time 12 tau 7.00e-03 residual 1.446e-04
+[  13383s] mu 0.8658 lam 0.0000 pseudo-time 13 tau 1.40e-03 residual 1.446e-04
+[  13597s] mu 0.8658 lam 0.0000 pseudo-time 14 tau 4.20e-03 residual 1.422e-04
+[  14916s] mu 0.8658 lam 0.0000 pseudo-time 15 tau 8.40e-04 residual 1.422e-04
+[  15138s] mu 0.8658 lam 0.0000 pseudo-time 16 tau 2.52e-03 residual 1.407e-04
+[  16563s] mu 0.8658 lam 0.0000 pseudo-time 17 tau 5.04e-04 residual 1.407e-04
+[  16775s] mu 0.8658 lam 0.0000 pseudo-time 18 tau 1.51e-03 residual 1.398e-04
+[  18063s] mu 0.8658 lam 0.0000 pseudo-time 19 tau 3.02e-04 residual 1.398e-04
+[  18279s] mu 0.8658 lam 0.0000 pseudo-time 20 tau 9.07e-04 residual 1.393e-04
+[  18506s] mu 0.8658 lam 0.0000 pseudo-time 21 tau 2.72e-03 residual 1.377e-04
+[  19915s] mu 0.8658 lam 0.0000 pseudo-time 22 tau 5.44e-04 residual 1.377e-04
+[  20141s] mu 0.8658 lam 0.0000 pseudo-time 23 tau 1.63e-03 residual 1.370e-04
+[  21481s] mu 0.8658 lam 0.0000 pseudo-time 24 tau 3.27e-04 residual 1.370e-04
+[  21695s] mu 0.8658 lam 0.0000 pseudo-time 25 tau 9.80e-04 residual 1.370e-04
+[  22694s] mu 0.8658 lam 0.0000 pseudo-time 26 tau 1.96e-04 residual 1.370e-04
+[  22851s] mu 0.8658 lam 0.0000 pseudo-time 27 tau 5.88e-04 residual 1.374e-04
+[  23783s] mu 0.8658 lam 0.0000 pseudo-time 28 tau 1.18e-04 residual 1.374e-04
+[  23934s] mu 0.8658 lam 0.0000 pseudo-time 29 tau 3.53e-04 residual 1.378e-04
+[  24164s] mu 0.8658 lam 0.0000 pseudo-time 30 tau 1.06e-03 residual 1.466e-04
+[  25330s] mu 0.8658 lam 0.0000 pseudo-time 31 tau 2.12e-04 residual 1.466e-04
+[  25768s] mu 0.8658 lam 0.0000 pseudo-time 32 tau 6.35e-04 residual 1.901e-04
+[  26101s] time budget reached at mu 0.8609 lam 0.0000: resubmit to continue
+rc 3 end 2026-12-29T07:10:11-03:00

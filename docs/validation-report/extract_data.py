@@ -11,7 +11,8 @@ Sources: the evidence store (``docs/validation/rows``), the cross-model study (`
 closing records of the blade and of the analytic cases, the stored readings of the coupled rotor (``logs/l5_twoway``), and
 ``--rerun``, which runs the public tests and keeps their numbers. ``--from-runs`` refreshes the curves of the coupled rotor
 from the output of the runs themselves, which is too large for the repository (``COUPLED_RUNS`` names its folder), and
-``--from-shear-runs`` those of the runs in wind shear (``dyn_shear``, beside that folder).
+``--from-shear-runs`` those of the runs in wind shear (``dyn_shear``, beside that folder). ``--from-nonlinear-states`` reads the
+converged states of the geometrically nonlinear blade (``nl_blade``, there too) and ``logs/nl_blade/smallest_eigenvalue.json``.
 ``--rerun`` needs the compiled extension, CCBlade and OpenFAST 5.0.0 (``OPENFAST_BIN``); it takes about five minutes.
 """
 
@@ -1138,6 +1139,78 @@ def chapter_shear() -> None:
     write("shear_estimate", rows)
 
 
+PANEL = ([-1.65, -9.02, 94.85], [-1.67, -9.05, 95.03], [-1.50, -8.89, 94.21])  # nodes of the thin trailing panel, m
+
+
+def from_nonlinear_states() -> None:
+    """Motion of the trailing panel and smallest stiffness along the converged states; a few seconds."""
+    import json
+    import os
+
+    import numpy as np
+
+    scratch = Path(os.environ.get("COUPLED_RUNS") or Path(os.environ["SCRATCH"]) / "l5_twoway").parent
+    folder = scratch / "nl_blade/n20"
+    x = np.load(scratch / "l5_twoway/t133/n20/u_fields.npz")["X"]
+    states = [s for s in json.loads((folder / "march.json").read_text())["states"] if s["lam"] == 0]
+    stiffness = {round(r["mu"], 6): r for r in json.loads((ROOT / "logs/nl_blade/smallest_eigenvalue.json").read_text())}
+    n = 6 * len(x)
+    clamped = (n - len(np.load(folder / states[0]["file"]))) // 6
+    free = np.setdiff1d(np.arange(n), (np.argsort(x[:, 2])[:clamped, None] * 6 + np.arange(6)).ravel())
+    fields = []
+    for s in states:
+        u = np.zeros(n)
+        u[free] = np.load(folder / s["file"])
+        fields.append(u.reshape(-1, 6)[:, :3])
+    nodes = [int(np.argmin(np.linalg.norm(x - p, axis=1))) for p in PANEL]
+    # motion relative to the affine motion of the skin and webs 0.5 m to 1 m away, along its direction in the last state
+    distance = np.linalg.norm(x - x[nodes[0]], axis=1)
+    ring = np.where((distance > 0.5) & (distance < 1.0))[0]
+    base = np.column_stack([x[ring], np.ones(len(ring))])
+    motion = []
+    for k in nodes:
+        r = np.array([u[k] - np.append(x[k], 1) @ np.linalg.lstsq(base, u[ring], rcond=None)[0] for u in fields])
+        motion.append(1e3 * r @ (r[-1] / np.linalg.norm(r[-1])))
+    rows = []
+    for i, s in enumerate(states):
+        e = stiffness.get(round(s["mu"], 6))
+        rows.append(dict(load_pct=f"{100 * s['mu']:.4f}", **{f"panel_{k + 1}_mm": f"{m[i]:.4f}" for k, m in enumerate(motion)},
+                         smallest_stiffness="" if e is None else f"{e['eigenvalues'][0]:.6g}",
+                         second_stiffness="" if e is None else f"{e['eigenvalues'][1]:.6g}",
+                         mode_peak_z_m="" if e is None else e["peak"][2], mode_share_1m_pct="" if e is None else f"{100 * e['share_within_1m']:.0f}"))
+    write("nonlinear_states", rows)
+
+
+def chapter_nonlinear() -> None:
+    """Load at which the panel snaps, from two signs of a limit point: near it (rate)^-2 and (stiffness)^2 fall to zero linearly."""
+    import numpy as np
+
+    rows = read("nonlinear_states")
+    load = np.array([float(r["load_pct"]) for r in rows])
+    middle = 0.5 * (load[1:] + load[:-1])
+    out, path = [], []
+    zero = lambda x, y: float(x[-1] - y[-1] * (x[-1] - x[-2]) / (y[-1] - y[-2]))  # noqa: E731
+    for k, p in enumerate(PANEL):
+        m = np.array([float(r[f"panel_{k + 1}_mm"]) for r in rows])
+        rate = np.diff(m) / np.diff(load)
+        # the chord of a square-root branch has the slope of the branch where (limit - x)^(1/2) is the mean of its two ends
+        limit = zero(middle, rate**-2.0)
+        for _ in range(50):
+            q = np.sqrt(limit - load)
+            limit = zero(limit - (0.5 * (q[1:] + q[:-1])) ** 2, rate**-2.0)
+        out.append(dict(sign=f"speed of the panel at {p[2]:.2f} m from the root", limit_pct=f"{limit:.2f}"))
+        if k == 0:
+            path = rate
+    known = [(float(r["load_pct"]), float(r["smallest_stiffness"])) for r in rows if r["smallest_stiffness"]]
+    x, y = np.array(known).T
+    out.append(dict(sign="smallest stiffness of the blade", limit_pct=f"{zero(x, y**2):.2f}"))
+    write("nonlinear_limit", out)
+    write("nonlinear_path", [dict(load_pct=f"{float(r['load_pct']):.2f}", panel_mm=f"{float(r['panel_1_mm']):.2f}",
+                                  rate="" if i == 0 else f"{path[i - 1]:.2f}",
+                                  stiffness_pct="" if not r["smallest_stiffness"] else f"{100 * float(r['smallest_stiffness']):.3g}")
+                             for i, r in enumerate(rows)])
+
+
 def chapter_summary() -> None:
     e, s = read("elements_summary"), read("solver_summary")
 
@@ -1665,6 +1738,10 @@ TABLES = {
         ("Run", "run"), ("Wind", "wind"), ("Time steps", "steps"), ("Steps not converged", "not_converged"),
         ("of these in the last two revolutions", "not_converged_last_two_turns"), ("Mean iterations, last two revolutions", "mean_iterations"),
         ("Last accepted step with a section without BEM solution, s", "last_failure_accepted_s")]),
+    "nonlinear_path": ("nonlinear_path", None, [
+        ("Centrifugal load, % of its value at 7.56 rpm", "load_pct"), ("Motion of the panel, mm", "panel_mm"),
+        ("Speed since the previous state, mm per % of load", "rate"), ("Smallest stiffness, % of the unloaded blade", "stiffness_pct")]),
+    "nonlinear_limit": ("nonlinear_limit", None, [("Estimated from", "sign"), ("Limit load, % of the centrifugal load", "limit_pct")]),
 }
 
 
@@ -1708,6 +1785,7 @@ def main() -> None:
     parser.add_argument("--from-logs", action="store_true", help="refresh the data along the span from the stored blade runs")
     parser.add_argument("--from-runs", action="store_true", help="refresh the curves of the coupled rotor from the output of the runs")
     parser.add_argument("--from-shear-runs", action="store_true", help="the same for the runs in wind shear")
+    parser.add_argument("--from-nonlinear-states", action="store_true", help="the same for the geometrically nonlinear blade")
     parser.add_argument("--rerun-profiles", action="store_true", help="refinement series and twist profile only (two minutes)")
     parser.add_argument("--check", action="store_true", help="write nothing; report stale tables and broken links")
     args = parser.parse_args()
@@ -1719,6 +1797,8 @@ def main() -> None:
         from_runs()
     if args.from_shear_runs:
         from_shear_runs()
+    if args.from_nonlinear_states:
+        from_nonlinear_states()
     if args.rerun_aero:
         sys.path.insert(0, str(ROOT))
         rerun_aero()
@@ -1727,7 +1807,7 @@ def main() -> None:
         rerun_profiles()
     if not args.check:
         for step in (chapter_elements, chapter_solver, chapter_blade, chapter_aero, chapter_analytic, chapter_coupled, chapter_shear,
-                     chapter_summary):
+                     chapter_nonlinear, chapter_summary):
             step()
     problems = fill(args.check)
     print("\n".join(problems) or "tables, links and figures: consistent with data/")

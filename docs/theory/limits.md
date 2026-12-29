@@ -33,8 +33,10 @@ We measured the effect with BeamDyn, by applying the same loads to its linear an
 (Elastic twist is counted positive nose-up in our output, so the linear model reads +0.21 and +0.36 deg relative to the
 nonlinear one.)
 
-These numbers come from the *beam* model. The corresponding calculation with the shell of the real blade has not been
-completed, so the effect has not been shown on the shell itself.
+These numbers come from the *beam* model. We tried the same calculation with the shell of the real blade, and it stopped before the
+rated load: at 86 % of the centrifugal load the thin trailing panel 95 m from the root (the one of [limit 2](#2-the-thin-trailing-panel-outboard)) snaps, and
+no state beyond the snap was found. This was seen on one mesh and without aerodynamic load. The effect has therefore not been shown on the shell itself. See
+[the validation report](../validation-report/08-nonlinear-blade.md).
 
 **In practice:** expect the error to grow with deflection, and more than proportionally. At low wind it is small. Do not
 use the model for deflections well beyond those of normal operation.

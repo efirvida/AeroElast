@@ -1,0 +1,72 @@
+TAG n20 WORK /scratch/leahk/eduardo.donestevez/nl_blade/n20 snapshot HEAD 137b3dffb5d8646999192372d2905574e3c92592 start 2026-12-29T11:01:34-03:00
+WARNING: There was an error initializing an OpenFabrics device.
+[1/6] Setting up mesh...
+      Generating mesh with: GmshBladeMesh
+      Blade coned by bem.precone = -4 deg about [0.0, 0.0, -3.97]
+      Renumbering mesh (algorithm=rcm)...
+        Building adjacency graph (38,485 nodes, 39,667 elements)...
+        Adjacency matrix: 314,314 non-zeros
+        Applying Reverse Cuthill-McKee algorithm...
+        Nodes: 38,485 reordered
+        Elements: 39,667 reordered
+        Bandwidth: 33,646 -> 129 (99.6% reduction)
+        Node sets updated: 4
+        Element sets updated: 33034
+                           Mesh Topology                           
+┏━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ Property   ┃                                              Value ┃
+┡━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ Nodes      │                                             38,485 │
+│ Elements   │                                             39,667 │
+│ Node sets  │ RootNodes, TipNodes, allOuterShellNods, allWebNods │
+│   quad     │                                             39,502 │
+│   triangle │                                                165 │
+└────────────┴────────────────────────────────────────────────────┘
+                            Element Size Statistics                             
+┏━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ Metric            ┃                    Min ┃   Mean ┃                    Max ┃
+┡━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ Edge length       │                 0.0053 │ 0.1990 │                 0.6304 │
+│ Element max edge  │                 0.0248 │ 0.2521 │                 0.6304 │
+│ Element min edge  │                 0.0053 │ 0.1594 │                 0.3593 │
+│ Aspect ratio      │                   1.06 │   1.65 │                   5.91 │
+├───────────────────┼────────────────────────┼────────┼────────────────────────┤
+│ Bounding box      │      (-3.810, -12.477, │        │         (2.572, 2.261, │
+│                   │                -0.172) │        │               116.436) │
+│ Domain size       │                        │        │        (6.382, 14.738, │
+│                   │                        │        │               116.607) │
+└───────────────────┴────────────────────────┴────────┴────────────────────────┘
+                  RBF Support-Radius Guidance                   
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ Metric                        ┃                        Value ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ Edge length min               │                   0.005272 m │
+│ Edge length max               │                   0.630415 m │
+│ Edge length mean              │                   0.199002 m │
+│ Edge length median            │                   0.191602 m │
+├───────────────────────────────┼──────────────────────────────┤
+│ Surface 'allOuterShellNods'   │                              │
+│   Nodes                       │                       33,091 │
+│   NN spacing min              │                   0.000339 m │
+│   NN spacing max              │                   0.332784 m │
+│   NN spacing mean             │                   0.139246 m │
+│   Recommended radius (4×mean) │                   0.556986 m │
+│   Conservative (3×max)        │                   0.998353 m │
+│   Bounding box min            │ (-3.8098, -12.4769, -0.1716) │
+│   Bounding box max            │   (2.5718, 2.2607, 116.4355) │
+└───────────────────────────────┴──────────────────────────────┘
+[2/6] Creating material...
+      Composite properties from blade YAML: 33029 element sets
+[3/6] Building model configuration...
+      Solver type: LinearDynamicFSIRotor
+      Element family: SHELL
+solid mesh of the case: 38485 nodes; generator params {'yaml_file': '/scratch/leahk/eduardo.donestevez/fem-shell/tests/IEA15MW/reference/upstream/IEA-15-240-RWT.yaml', 'skin_reference': 'mid', 'chord_divisions': 20, 'web_min_thickness': 0.001, 'span_aspect': 1.0, 'h_range': [0.05, 0.25]}; renumber rcm; span_direction (0.0, -0.0697564737441253, 0.9975640502598242)
+DIAG [  345s] {'mu': 0.8609375000000001, 'eigenvalues': [0.0003510883647121942, 0.0023884703059835347, 0.004150341091158605, 0.005108584215487964], 'iterations': 4, 'residual': 1.8631299173852916e-08, 'load_work': 0.09143435884707495, 'peak': [-1.65, -9.02, 94.85], 'share_within_1m': 0.6119146681249337}
+DIAG [  453s] {'mu': 0.8593750000000001, 'eigenvalues': [0.0005588096767630432, 0.002396169020782337, 0.0036191074499022434, 0.004849980006720674], 'iterations': 2, 'residual': 3.352996399401754e-07, 'load_work': 0.09437201558692683, 'peak': [-1.65, -9.02, 94.85], 'share_within_1m': 0.60631424040872}
+DIAG [  560s] {'mu': 0.8562500000000001, 'eigenvalues': [0.0008415738039637741, 0.0024158331405733312, 0.003551413625055898, 0.004827311401771669], 'iterations': 3, 'residual': 1.420155543014521e-07, 'load_work': 0.09866264341794603, 'peak': [-1.65, -9.02, 94.85], 'share_within_1m': 0.5977075093567519}
+DIAG [  668s] {'mu': 0.8500000000000001, 'eigenvalues': [0.0012458801762004466, 0.0024555492349200314, 0.0036082473482322882, 0.004882654484977126], 'iterations': 3, 'residual': 7.659970970269581e-07, 'load_work': 0.10551991814631013, 'peak': [-1.53, -9.05, 95.25], 'share_within_1m': 0.5830967139231108}
+DIAG [  776s] {'mu': 0.8, 'eigenvalues': [0.002761262205463343, 0.0031798963291000413, 0.004157153941999355, 0.005600431232151048], 'iterations': 3, 'residual': 3.5874922564166447e-06, 'load_work': 0.1377074704519761, 'peak': [-1.19, -10.17, 102.8], 'share_within_1m': 0.01829986148891734}
+DIAG [  885s] {'mu': 0.65, 'eigenvalues': [0.004303063203806496, 0.00604683352610077, 0.007691256580558262, 0.009107825051905412], 'iterations': 5, 'residual': 5.112312118503963e-06, 'load_work': 0.14212870817910755, 'peak': [-1.19, -10.17, 102.8], 'share_within_1m': 0.00114037205228343}
+DIAG [  993s] {'mu': 0.5, 'eigenvalues': [0.007475584157300671, 0.010267138505500808, 0.012949263316048223, 0.016573366255149227], 'iterations': 4, 'residual': 1.2620720352521788e-05, 'load_work': 0.17846270368464498, 'peak': [-1.2, -10.15, 102.67], 'share_within_1m': 0.0011623415800980743}
+DIAG [ 1101s] {'mu': 0.25, 'eigenvalues': [0.03084878683532925, 0.04042052676526172, 0.04706082355565057, 0.05856804547124243], 'iterations': 4, 'residual': 4.128503732104476e-05, 'load_work': 0.33901646424537124, 'peak': [-1.2, -10.11, 102.43], 'share_within_1m': 0.0016651358954686759}
+rc 0 end 2026-12-29T11:20:18-03:00

@@ -14,6 +14,7 @@ between them. The evidence is therefore built in levels, each resting on the one
 5. **Analytic aeroelastic cases.** Does the coupled machinery find the right answer where the answer is known exactly?
 6. **The coupled rotor.** Does the flexible rotor agree with independent aeroelastic codes in steady wind?
 7. **Wind shear.** Does it also respond correctly when the load changes during each revolution?
+8. **Large deflection.** How much does the linear blade model leave out? *Attempted, not answered.*
 
 ## Result in one table
 
@@ -70,6 +71,9 @@ flapwise deflection, on both meshes. The torque passes only because two differen
 succeeds, so the cause is in the flexible blade: its sections twist nose-up with the load, which those of the reference do not. That explains only a part of the gap.
 Do not use this version for fatigue or other periodic loads. [Chapter 7](07-wind-shear.md) gives the details.
 
+**What we could not measure.** The coupled solver treats the blade as linear. A nonlinear calculation with the same shell, meant to measure what this leaves out, stopped at 86 % of the
+centrifugal load, where a thin panel near the trailing edge snaps. [Chapter 8](08-nonlinear-blade.md) describes it.
+
 ## Chapters
 
 | Chapter | Content |
@@ -81,9 +85,10 @@ Do not use this version for fatigue or other periodic loads. [Chapter 7](07-wind
 | [5. Analytic aeroelastic cases](05-analytic-aeroelastic-cases.md) | time integration, rotating beam, torsional divergence |
 | [6. The coupled rotor](06-coupled-rotor.md) | steady state at rated wind against OpenFAST and a published study |
 | [7. Wind shear](07-wind-shear.md) | loads and deflections that oscillate once per revolution, against OpenFAST |
-| Geometrically nonlinear blade (`nonlinear-blade.md`) | *in preparation* |
+| [8. The blade at large deflection](08-nonlinear-blade.md) | an attempt that stopped before the rated load, and why |
 
-Until that chapter exists, this report makes no claim about the shell model of a blade at large deflection.
+Level 8 has no row in the table above, because none of its comparisons could be made. This report therefore makes no claim about the shell model of a
+blade at large deflection.
 
 ## Kinds of reference
 

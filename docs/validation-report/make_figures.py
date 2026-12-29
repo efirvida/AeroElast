@@ -768,6 +768,44 @@ def shear_twist() -> None:
     save(fig, "shear_twist")
 
 
+def nonlinear_panel() -> None:
+    """The thin trailing panel along the converged states, and the two signs of a limit point."""
+    rows = read("nonlinear_states")
+    limits = [float(r["limit_pct"]) for r in read("nonlinear_limit")]
+    load, limit = col(rows, "load_pct"), limits[0]
+    fig, axes = plt.subplots(1, 3, figsize=(15, 4.6))
+    for k, (z, c, m) in enumerate((("94.85 m", BLUE, "o"), ("95.03 m", ORANGE, "s"), ("94.21 m", PURPLE, "^"))):
+        axes[0].plot(load, col(rows, f"panel_{k + 1}_mm"), m + "-", color=c, ms=6, label=f"node {z} from the root")
+    axes[0].axvspan(limit, 100, color=RED, alpha=0.10, lw=0)
+    axes[0].annotate("no nearby\nequilibrium", (limit + 5, 1.6), xytext=(60, 0.5), ha="center", fontsize=10, arrowprops=dict(arrowstyle="->", color=GREY))
+    axes[0].set_xlim(0, 100)
+    axes[0].set_ylim(0, None)
+    axes[0].set_ylabel("motion of the panel against its surroundings, mm")
+    axes[0].legend(fontsize=9, loc="upper left")
+    known = [r for r in rows if r["smallest_stiffness"]]
+    x, y = col(known, "load_pct"), 100 * col(known, "smallest_stiffness")
+    axes[1].semilogy(x, y, "o-", color=BLUE, ms=6, label="softest pattern")
+    axes[1].annotate("up to here the softest\npattern is 102.8 m\nfrom the root", (80, y[np.argmin(abs(x - 80))]), xytext=(44, 0.075), fontsize=9,
+                     arrowprops=dict(arrowstyle="->", color=GREY))
+    axes[1].semilogy(x, 100 * col(known, "second_stiffness"), "s--", color=GREY, ms=5, label="second softest")
+    axes[1].axvline(limit, color=RED, lw=1.5)
+    axes[1].set_ylabel("stiffness, % of the unloaded blade")
+    axes[1].legend(fontsize=9, loc="upper right")
+    near = x > 84
+    axes[2].plot(x[near], y[near] ** 2, "o", color=BLUE, ms=7, label="converged states")
+    a, b = (x[-2], x[-1]), (y[-2] ** 2, y[-1] ** 2)
+    line = np.array([x[near][0], limits[-1]])
+    axes[2].plot(line, b[1] + (line - a[1]) * (b[1] - b[0]) / (a[1] - a[0]), "--", color=BLUE, lw=1.3, label="line through the last two")
+    axes[2].axvline(limit, color=RED, lw=1.5, label="limit from the speed of the panel")
+    axes[2].set_ylim(0, None)
+    axes[2].set_ylabel("square of the smallest stiffness, %$^2$")
+    axes[2].legend(fontsize=9)
+    for ax in axes:
+        ax.set_xlabel("centrifugal load, % of its value at 7.56 rpm")
+    fig.tight_layout()
+    save(fig, "nonlinear_panel")
+
+
 if __name__ == "__main__":
     overview()
     family_errors("elements", "elements_errors")
@@ -776,6 +814,6 @@ if __name__ == "__main__":
                  blade_tip_region,
                  blade_torsion, blades_calculix, blades_vs_deck, blades_stiffness, blades_loads, aero_rotor, aero_span, aero_pitch,
                  analytic_rotation, analytic_divergence, coupled_twist, coupled_loads, coupled_deflection, coupled_history,
-                 shear_rigid, shear_increment, shear_errors, shear_twist):
+                 shear_rigid, shear_increment, shear_errors, shear_twist, nonlinear_panel):
         draw()
     print(f"{len(list(OUT.glob('*.png')))} figures in {OUT.name}/")
