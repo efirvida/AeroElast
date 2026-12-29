@@ -1,0 +1,16 @@
+#### 30: 70722 skin elements, >5 %: 798 = 1.13 % by count, 0.25 % by area; mass +0.0108 %; signed dev of the bad: mean +174.3 %, min -0, max +299
+ z range [m] : bad elements / all, strip mass error %, strip per-material error % (materials with > 5 % of the strip)
+   0- 10:    0 /  5685   -0.000  glass_triax -0.00
+  10- 20:    0 /  4760   +0.000  CarbonUD -0.00, glass_triax +0.00, glass_uni +0.00, medium_density_foam +0.00
+  20- 30:    0 /  4423   +0.003  CarbonUD +0.00, glass_triax +0.01, glass_uni -0.00, medium_density_foam -0.00
+  30- 40:    0 /  4315   +0.009  CarbonUD +0.00, glass_triax +0.05, glass_uni -0.00, medium_density_foam -0.00
+  40- 50:    0 /  4258   +0.000  CarbonUD +0.00, glass_triax +0.00, glass_uni +0.00, medium_density_foam +0.00
+  50- 60:    0 /  4888   +0.000  CarbonUD +0.00, glass_triax +0.00, glass_uni +0.00, medium_density_foam +0.00
+  60- 70:    0 /  5569   -0.000  CarbonUD +0.00, glass_triax +0.00, glass_uni -0.00
+  70- 80:    0 /  6019   -0.000  CarbonUD -0.00, glass_triax +0.00, glass_uni +0.00
+  80- 90:   20 /  6539   +0.004  CarbonUD +0.00, glass_triax +0.02, glass_uni -0.00
+  90-100:  228 /  7664   +0.302  CarbonUD -0.00, Gelcoat +0.00, glass_triax +0.92
+ 100-110:  264 /  8829   +0.401  CarbonUD -0.00, Gelcoat +0.00, glass_triax +1.09
+ 110-120:  286 /  7773   +0.615  CarbonUD -0.00, Gelcoat +0.00, glass_triax +1.10
+ arc position histogram (0 = TE one side, 1 = TE other side): [399, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 399]
+ worst: [([-1.82, -2.16, 95.43], 0.997, '+299 %'), ([-1.82, -2.16, 95.43], 0.003, '+299 %'), ([-1.81, -2.17, 95.55], 0.995, '+298 %'), ([-1.81, -2.16, 95.55], 0.005, '+298 %'), ([-1.83, -2.16, 95.47], 0.001, '+298 %')]

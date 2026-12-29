@@ -168,3 +168,6 @@ Tracked case files without these keys are pinned to the old values, so that a st
   authorisation of L27, not written. With this the full-suite coverage is the union of 11802883 and the reruns 11803069 - 74; the new skip of 11803071 (`test_full_cached_mesh_has_what_v1_consumers_read`) passes when run again.
 - L29 (2026-12-29) USER DECISION ("si" to recording group 5): store group 5 now 0.0507 % (bound 1 %) and 0.9843 % (bound 5 %), job 11803073, no tolerance touched. MARCH 11803147: first converged state of the combined
   path, mu = lam = 0.02, tip 0.31 m flapwise, seven tangents.
+- L30 (2026-12-29) MATERIAL N30 (job 11803164, the output lost earlier, repeated): 798 of 70722 skin elements differ > 5 % (1.13 %, 0.25 % of the area), all in the last strip at the trailing edge, z > 80 m; mass +0.011 %.
+  Same picture as N20 and element size 0.25: the deliberate trailing-edge fill, no assignment error. MARCH 11803148 stalls at mu = lam = 0.05 (Newton residual down to 8e-3, then growing); weakest mode of the 0.02 state
+  under calculation (11803165, `logs/nl_blade/smallest_eigenvalue_together.py`). User preference: single-node jobs go to `sequana_cpu` first.
