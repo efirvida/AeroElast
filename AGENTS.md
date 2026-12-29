@@ -64,12 +64,12 @@ The product of this repository is numbers that survive scrutiny, not code that r
    A documented-red test (`scripts/known-red-full.txt`) is a finding, not a bug to patch away.
 3. **Convergence, not single values.** Prefer a mesh-refinement trend or a global scalar such as
    the work done by the load (`W = ½ Σ f·u`) over one node's displacement, which moves with node
-   count (`docs/origin_main_integration_2026-09-30.md` §B).
+   count (`docs/records/origin_main_integration_2026-09-30.md` §B).
 4. **Suspect units, signs, and frames before suspecting the physics.** Nearly every "wrong"
    result in this repo turned out to be one of the three; the `tools/diagnose_*` scripts exist
    for exactly those hunts.
 5. **State the baseline.** A before/after claim needs the revision, the environment, and the
-   same command on both sides. Read `docs/origin_main_integration_2026-09-30.md` before
+   same command on both sides. Read `docs/records/origin_main_integration_2026-09-30.md` before
    measuring: it holds the suite before/after counts and the anchors that moved.
 6. **Rebuild before believing a Rust-side number**: `cd crates/aeroelast-py && maturin develop
    --release`. `pip install -e .` does not recompile Rust, and a stale `.so` silently answers.
@@ -77,7 +77,7 @@ The product of this repository is numbers that survive scrutiny, not code that r
    `tests/IEA15MW/reference/upstream/IEA-15-240-RWT.yaml` is the only blade input; windIO 1.x
    yamls and the UTD xlsx blade are rejected/deleted. The UTD blade had a 30–75 % thinner TE
    reinforcement outboard (≈30 % less edgewise stiffness; +40–55 % static tip deflection); that
-   comparison survives only as history in `docs/blade_input_divergence_utd_vs_official.md`.
+   comparison survives only as history in `docs/records/blade_input_divergence_utd_vs_official.md`.
 8. **Report negative and null results.** A reference that disagrees is the deliverable.
 9. **Mesh: every physical analysis runs on a mesh demonstrated converged for the quantity it
    reports.** That is the whole rule, and it is a physical criterion, not a number: no element
@@ -95,7 +95,7 @@ The product of this repository is numbers that survive scrutiny, not code that r
      self-evident: the v2 blade tests silently built an unconverged-for-purpose mesh for weeks
      because nobody set `V2_BLADE_CHORD_DIVISIONS` (same document, L9).
    - Convergence evidence measured so far, as evidence and not as the rule:
-     `docs/blade_mesh_size_rule.md` (element-size meshes; 0.5 m rejected: flap tip 4.6 % from
+     `docs/records/blade_mesh_size_rule.md` (element-size meshes; 0.5 m rejected: flap tip 4.6 % from
      0.25 m, 0.84 % between 0.25 and 0.125) and `odd/tasks/gmsh-chord-scaled-mesh.md`
      (chord-scaled meshes: N15-N30 converged, N > 30 out of range for ring-based BEM quantities,
      AR 2 rejected by the quality gate).
@@ -133,13 +133,13 @@ The product of this repository is numbers that survive scrutiny, not code that r
 | Rust per-sub-iteration FSI loop | `crates/aeroelast-solvers/src/petsc/fsi/rotor_fsi.rs` |
 | Rust Newmark stepper, cached KSP | `crates/aeroelast-solvers/src/petsc/elasticity/dynamic_newmark.rs` |
 | PyO3 crate (maturin root) | `crates/aeroelast-py/Cargo.toml` |
-| theory: FSI rotor formulation | `docs/formulations/teoria_formulacion_fsi_rotor.md` |
+| theory: FSI rotor formulation | `docs/records/formulations/teoria_formulacion_fsi_rotor.md` |
 | theory: frames, inertial forces, solvers | `docs/formulations/solvers.md` |
 | theory: shell elements, MITC4+/D | `docs/formulations/shell-elements.md`, `mitc4plusd-2025-extract.md` |
-| merge state, anchors, open decisions | `docs/origin_main_integration_2026-09-30.md` |
-| closures and re-run triggers | `docs/validation_closures.md` |
-| consolidated rotor validation report | `docs/validation_corotational_rotor_solver.md` |
-| L5 two-way validation record (results, limits, how to reproduce) | `docs/validation_l5_two_way.md` |
+| merge state, anchors, open decisions | `docs/records/origin_main_integration_2026-09-30.md` |
+| closures and re-run triggers | `docs/records/validation_closures.md` |
+| consolidated rotor validation report | `docs/records/validation_corotational_rotor_solver.md` |
+| L5 two-way validation record (results, limits, how to reproduce) | `docs/records/validation_l5_two_way.md` |
 | validation matrix (`tools/validation_matrix.py check`) | `odd/tasks/validation-matrix-store.md` |
 | feature/ODD documents | `odd/tasks/*.md` (up to 747 kB: `l5-two-way.md`; read the section, not the file; that one from the top to `## Log` plus the entries named) |
 
@@ -169,11 +169,11 @@ deltas live in the documents listed here — do not duplicate numbers into this 
 | anchor | what it closes | where its deltas are recorded |
 |---|---|---|
 | S-0, S-1, S-3 | omega-zero consistency, sectional, Newmark transient | the docstrings of `tests/test_iea15mw_s*.py` and `tests/validation/blade/v2/test_v2_iea15mw_s*.py` |
-| S-2 | static prescribed (gravity and LC sets) vs beam references | `docs/origin_main_integration_2026-09-30.md`; official blade closes at +8.1 % |
+| S-2 | static prescribed (gravity and LC sets) vs beam references | `docs/records/origin_main_integration_2026-09-30.md`; official blade closes at +8.1 % |
 | S-4 | rotating modal vs OpenFAST v5 MBC3 at 7.56 rpm | converged es 0.25 (0.125 within 0.35 %): 1st flap −1.4 %, 1st edge −5.6 % (rejected at 5 %), 2nd flap −1.7 %; one ElastoDyn arbiter, see `odd/tasks/validation-l3-b3-audit.md` "B3-2 RESULT" |
-| S-5, S-6 | one-way 100 s rated run; one-way dynamic (S-6 NaN open) | `docs/validation_closures.md` |
-| S-7 | torsion ratio | `docs/validation_closures.md` (superseded 2026-10-07: 0.9396 → 0.9336) |
-| V-01/V-02/V-03/V-05 | rotor performance, natural frequencies (2F open), gravity, structural properties | `docs/validation_results_v01_v02_v04.md` |
+| S-5, S-6 | one-way 100 s rated run; one-way dynamic (S-6 NaN open) | `docs/records/validation_closures.md` |
+| S-7 | torsion ratio | `docs/records/validation_closures.md` (superseded 2026-10-07: 0.9396 → 0.9336) |
+| V-01/V-02/V-03/V-05 | rotor performance, natural frequencies (2F open), gravity, structural properties | `docs/records/validation_results_v01_v02_v04.md` |
 | box EI, D-Tube, UL elastica | element-level benchmarks | test docstrings + the integration doc |
 
 Minimum evidence by change type: docs/refactor → `check.sh quick`; element, DOF, convention or
@@ -181,10 +181,10 @@ BC → quick **plus** the matching reference test; solver formulation → the an
 reference, never "it runs"; anything under `crates/` → `maturin develop --release`, then a
 full-suite measurement before a merge.
 
-## L5 two-way state (CLOSED 2026-12-27; pointers; the numbers live in `docs/validation_l5_two_way.md` and `odd/tasks/l5-two-way.md`)
+## L5 two-way state (CLOSED 2026-12-27; pointers; the numbers live in `docs/records/validation_l5_two_way.md` and `odd/tasks/l5-two-way.md`)
 
 - **Closed by the user's decision** (entry L317 of `odd/tasks/l5-two-way.md`; record for a reader and for reproduction:
-  `docs/validation_l5_two_way.md`). Resume from L317, then L320 - L322. Read the odd document from the top to `## Log` plus the
+  `docs/records/validation_l5_two_way.md`). Resume from L317, then L320 - L322. Read the odd document from the top to `## Log` plus the
   entries named, never whole.
 - Production, unchanged by the closure: twist read `flat_cut`, dead load. Closing table T128 (`logs/l5_twoway/t128/`, corrected
   mesher f7f18809, N20 / N30, against OpenFAST BeamDyn style 0R): P1 - P3, R1 - R3, F1, E1 PASS; D1 / D2 nodal resolved-, D3 nodal
