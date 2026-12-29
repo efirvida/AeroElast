@@ -90,7 +90,8 @@ trailing panel matters in your case.
 
 The reference has a limit of its own. Its beam sections contain no coupling between bending and twist, while the taper of the
 real blade produces some. At 0.6 R this accounts for about 0.36 deg of the difference: the shell twists less nose-down than
-even the linear beam. The explanation by taper rests on an estimate, not on a dedicated test.
+even the linear beam. A separate calculation supports this at 0.6 R, where taper gives 0.20 of the
+0.23 deg found without centrifugal stiffening; no independent model of the whole blade has confirmed it.
 
 ## 4. Quasi-steady aerodynamics
 

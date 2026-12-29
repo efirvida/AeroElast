@@ -113,7 +113,8 @@ The shaded range is the one averaged. The curves change the reading of the table
   near the root.
 - **Axial stiffness** is smoothly high, by up to 9 %.
 - **Mass** jumps between neighbouring stations near 25 % and 32 % of the span. They differ in opposite directions and the
-  total mass is right, which suggests that a row of elements is assigned to the wrong side of a station. This was not checked.
+  total mass is right. The mesh is not at fault: between 20 m and 50 m from the root the skin mass of every half-metre slice agrees with the blade file within 0.31 %. The jumps
+  come from the way the curve is read, which counts whole rows of elements on one side of a station or the other.
 - At the **last station**, near 99 %, every curve jumps. The blade closes there and the reference drops to almost nothing, so
   the ratio means little.
 

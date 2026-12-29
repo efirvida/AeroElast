@@ -197,7 +197,9 @@ shell's twist under a flapwise force on the same mesh.
    18 mm. The default twist reading includes this movement, about 1 deg nose-down near 0.9 R. It unloads the tip by an estimated 1.9 / 1.7 points
    of the change of thrust.
 3. **The reference beam has no bend-twist coupling.** In the real, tapered blade a flapwise load also twists the sections. The shell contains
-   this, the beam sections do not. It accounts for about 0.36 deg at 0.6 R. The explanation by taper rests on an estimate, not on a dedicated test.
+   this, the beam sections do not. It accounts for about 0.36 deg at 0.6 R. The size of this effect was calculated separately at 0.6 R, by comparing the shell with a
+   beam made of untapered slices of the same shell: 0.20 deg of the 0.23 deg between shell and linear beam under the same loads, without the centrifugal stiffening. No independent
+   three-dimensional model of the whole blade has confirmed it, and outboard of 0.6 R the calculation did not converge.
 
 The first and the third make our blade carry more load than the reference, the second less. **The first two have nearly the same size and
 opposite signs.** To see the result without the second, we repeated the runs with the twist read only from the box between the shear webs (`twist_estimator: box_skin`):

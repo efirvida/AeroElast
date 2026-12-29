@@ -227,7 +227,7 @@ nose-down. A linear model has no such lever arm.
 
 So the difference in twist between our blade and OpenFAST has two parts. The larger one, a half to two thirds, is **the missing geometric nonlinearity**: 0.10 deg at 0.6 R and 0.16 deg at
 0.8 R. The rest, 0.05 to 0.12 deg depending on whether the static or the coupled twist of the shell is used, is the difference between the shell and a linear beam: the shell also twists when it is bent flapwise. We attribute that to the taper of the blade, which the
-beam sections do not represent ([chapter 6](06-coupled-rotor.md#why-the-agreement-is-partly-luck)); that attribution rests on an estimate.
+beam sections do not represent ([chapter 6](06-coupled-rotor.md#why-the-agreement-is-partly-luck)); a separate calculation supports it at 0.6 R only.
 
 The cancellation of chapter 6 does not help here. There, the exaggerated bending of the thin trailing panel turned the outer sections nose-down and offset part of the missing
 nonlinear twist. That panel is bent mainly by the load that makes the pitching moment, and this load hardly oscillates: 2.3 %, against 11.5 % for the flapwise load.
