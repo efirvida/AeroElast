@@ -352,7 +352,7 @@ def find_openfast_bin() -> Optional[Path]:
     The parity harness writes OpenFAST 5.0.0 AeroDyn driver inputs. On the
     cluster, set ``OPENFAST_BIN`` to the binary in ``conda-envs/openfast``;
     the environment fallback locations below do not cover that installation.
-    See ``docs/validation-environment.md`` for the version and invocation.
+    See ``docs/records/validation-environment.md`` for the version and invocation.
     """
     env = os.environ.get("OPENFAST_BIN")
     if env and Path(env).exists():

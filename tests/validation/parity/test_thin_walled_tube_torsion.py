@@ -457,7 +457,7 @@ def _self_equilibrated_validation(
     independent reference, so none of them is a store row, and the store reads none of them.
 
     The comparison against the Bredt rate is *not* here: it is written in the two tests, where the
-    store can read it. See `docs/adding-validation-tests.md`.
+    store can read it. See `docs/records/adding-validation-tests.md`.
     """
     coords, conn, rings, n_ring = _tube_mesh()
     asm, K = _assemble(coords, conn, elem_type, prop)

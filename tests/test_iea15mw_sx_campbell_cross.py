@@ -5,7 +5,7 @@ the single-blade shell's frequencies must fall close to the OF frequency
 NEAREST to them in each family band (flap / edge).  The comparison
 tolerates 10%: the shell's edgewise sits ~-5% below the MBC3 and the flap
 shows the documented K_G over-response that grows with Omega (see
-docs/shell_vs_beam_sectional_validation.md and the S-4 notes).
+docs/records/shell_vs_beam_sectional_validation.md and the S-4 notes).
 
 Consumes:
   * docs/validation_data/generated/sx_campbell.csv (the shell sweep)

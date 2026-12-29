@@ -359,7 +359,7 @@ def _compare_modal_frequencies(
     """Print the modal comparison and return the per-mode relative errors.
 
     The assertion is not here: it is written in the test that calls this, where the store reads it, and the
-    worst of the returned errors is what it asserts. See docs/adding-validation-tests.md.
+    worst of the returned errors is what it asserts. See docs/records/adding-validation-tests.md.
     """
     print("\n[Modal Comparison]")
     print(f"  AeroElast frequencies (Hz): {freqs_ae}")

@@ -24,7 +24,7 @@ ring angle (the trailing edge is blunt, reading 102.00 deg at the 0.25 m mesh, m
 102.19 deg at the former 1.0 m mesh).  Its 97.3 deg companion reproduced at 1.0 m but reads 130.90 deg
 at 0.25 m: that corner is mesh-dependent.
 
-Mesh: ``element_size=0.25`` (``docs/blade_mesh_size_rule.md``; 32656 nodes, 33813 elements, 671
+Mesh: ``element_size=0.25`` (``docs/records/blade_mesh_size_rule.md``; 32656 nodes, 33813 elements, 671
 stations; the skin keeps its default reference because this is a section-frame/geometry guard, not a
 beam-reference comparison).  The free-edge tear signature pinned in the last test is the current
 mesh's: one interior tear, 4 free edges at z~112.22 (measured 2026-10-28, l3-closure T18/T19).  The

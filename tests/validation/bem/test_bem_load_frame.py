@@ -22,7 +22,7 @@ Two facts that item 3 of the roadmap (#18) turned on, pinned so they cannot drif
 The file is an investigation of frames, not a measurement of our model against an
 independent physical reference, so it is declared `out_of_scope` in
 `docs/validation/groups.yaml`. The measured numbers, the closure and the citation ban
-live in `docs/validation_closures.md` and `docs/validation/gaps.yaml`.
+live in `docs/records/validation_closures.md` and `docs/validation/gaps.yaml`.
 """
 
 from __future__ import annotations

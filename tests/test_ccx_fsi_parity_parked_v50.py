@@ -3,7 +3,7 @@
 Gate for the campaign documented in ``odd/tasks/ccx-fsi-parity-parked-v50.md``:
 the generated CalculiX deck must be a faithful, runnable model of the parked V50
 solid *before* any coupled hour is spent on SLURM.  It runs on the converged
-working mesh (0.25 m, ``docs/blade_mesh_size_rule.md``), the same mesh as the
+working mesh (0.25 m, ``docs/records/blade_mesh_size_rule.md``), the same mesh as the
 production deck (``--element-size 0.25``) of the coupled campaign.
 
 The tool under test (``tools/ccx_fsi_parity_parked_v50.py``) already existed when
@@ -32,7 +32,7 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT / "tests"))
 
 from tests.support.ccx_io import fail_ccx, parse_ccx_frequencies, run_ccx  # noqa: E402
-from conftest import ccx_bin_or_skip  # noqa: E402
+from tests.conftest import ccx_bin_or_skip  # noqa: E402
 
 
 def _load_parity_tool() -> Any:

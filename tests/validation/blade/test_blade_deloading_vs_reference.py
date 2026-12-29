@@ -455,7 +455,7 @@ def test_deformed_radii_are_the_second_order_span_projection(deloading):
     the second is the shortening of a near-inextensible axis under the same bending, which the
     linear solve cannot produce and which is about twice as large with the opposite sign.  The
     formula was checked against BeamDyn's own geometrically exact field under this load
-    (``docs/validation_closures.md``): it reproduces BeamDyn's tip axial displacement to 0.3 %
+    (``docs/records/validation_closures.md``): it reproduces BeamDyn's tip axial displacement to 0.3 %
     of the second-order term.  A path measure of the deformed centroid line lengthens instead;
     it is printed beside it and **never fed to the BEM**.
 

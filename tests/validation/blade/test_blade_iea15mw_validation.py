@@ -43,7 +43,7 @@ CCX agrees.
 Mesh choice.  The blade is meshed at ``element_size`` 0.25 m with the skin on the
 mid-surface (``skin_reference="mid"``, as the S-1/S-2/S-5/S-6/S-7 anchors do, because every
 comparison here is a structural response against a beam/section reference); 1.0 m and 0.5 m are
-not converged for this blade (``docs/blade_mesh_size_rule.md``).  Measured 2026-10-22, 1.0 m OML
+not converged for this blade (``docs/records/blade_mesh_size_rule.md``).  Measured 2026-10-22, 1.0 m OML
 skin -> 0.25 m mid skin: the AeroElast-vs-CCX gap falls from up to 1.64% to at most 0.14% over
 the five matched modes (so the 1.0 m parity was discretisation noise), the static tip gap to
 CCX from 1.17% to 0.44%, and 1st flapwise / 1st edgewise move 0.543 / 0.702 -> 0.525 / 0.695 Hz.
@@ -90,7 +90,7 @@ sys.path.insert(0, str(REPO_ROOT / "tools"))
 import l3_mode_shapes  # noqa: E402
 YAML = V2_BLADE_YAML  # windIO 2.x official file (gmsh-official-mesher T14)
 
-#: Working mesh of the blade (docs/blade_mesh_size_rule.md): 1.0 m is not converged.
+#: Working mesh of the blade (docs/records/blade_mesh_size_rule.md): 1.0 m is not converged.
 ELEMENT_SIZE = 0.25
 #: The blade axis in this mesh (mesh z runs 0..117 m).  Required by both the
 #: assembler and the CCX writer so ply angles are measured from the span.

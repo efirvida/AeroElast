@@ -9,7 +9,7 @@
 turbine: IEA-15MW
 
 reference:
-  internal: docs/validation_results_v01_v02_v04.md
+  internal: docs/records/validation_results_v01_v02_v04.md
   closes_gap: "F5 — convergencia h y dt no reportada"
   campaign_baseline: frontiersin_2025_yaw_cases.yaml (yaw_deg=0, corotacional)
 
