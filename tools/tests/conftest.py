@@ -22,7 +22,43 @@ DECK_DIR = (
     REPO_ROOT
     / "tests/IEA15MW/validation papers/github-IEA-15-240-RWT/OpenFAST/IEA-15-240-RWT"
 )
+
+# Many tools also set variables when they are imported, which happens while pytest collects this directory. In a run together
+# with tests/ those values reached every blade test there, which then ran silently on another mesh (job 11802883). They are
+# therefore in force only while a test of this directory runs.
+TOOL_PREFIXES = ("V2_BLADE_", "W6_", "IEA15_")
+
+
+def _tool_environment() -> dict[str, str]:
+    return {k: v for k, v in os.environ.items() if k.startswith(TOOL_PREFIXES)}
+
+
+def _set_tool_environment(wanted: dict[str, str]) -> None:
+    for key in _tool_environment().keys() - wanted.keys():
+        del os.environ[key]
+    os.environ.update(wanted)
+
+
+_ENV_BEFORE = _tool_environment()
+_ENV_TOOLS: dict[str, str] = {}
 os.environ.setdefault("IEA15_DECK_DIR", str(DECK_DIR))
+
+
+def pytest_collection_finish() -> None:
+    _ENV_TOOLS.update(_tool_environment())
+    _set_tool_environment(_ENV_BEFORE)
+
+
+@pytest.hookimpl(hookwrapper=True)
+def pytest_runtest_protocol(item):
+    """Module fixtures are set up inside this hook. pytest calls it for every test of the run, so the directory is checked here."""
+    if Path(__file__).parent not in item.path.parents:
+        yield
+        return
+    outside = _tool_environment()
+    _set_tool_environment({**outside, **_ENV_TOOLS})
+    yield
+    _set_tool_environment(outside)
 
 
 def snapshot(root: Path) -> dict[str, bytes]:

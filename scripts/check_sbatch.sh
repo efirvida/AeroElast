@@ -56,5 +56,5 @@ sbatch --partition=sequana_cpu --time="$minutes" --ntasks="$tasks" \
     --job-name="check-$mode" --output="logs/check/$mode-slurm-%j.log" \
     --export="ALL,CHECK_GIT_SNAPSHOT=$snap,OMP_NUM_THREADS=1,OPENBLAS_NUM_THREADS=1,RAYON_NUM_THREADS=4,PYTHONDONTWRITEBYTECODE=1" \
     ${sbatch_extra[@]+"${sbatch_extra[@]}"} \
-    --wrap="scripts/check.sh $mode$only$record"
+    --wrap="[ \"\${SLURM_JOB_NUM_NODES:-1}\" -eq 1 ] || { echo 'check_sbatch.sh: the allocation is split across nodes, so this job has only part of its memory (11802883: every CalculiX run was killed); resubmit' >&2; exit 3; }; scripts/check.sh $mode$only$record"
 echo "check_sbatch.sh: snapshot ${snap#"$REPO_ROOT"/} (revision $rev)"

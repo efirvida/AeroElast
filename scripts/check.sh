@@ -294,7 +294,8 @@ healed=()
 while IFS= read -r id; do
     [ -n "$id" ] || continue
     in_scope "$id" || continue
-    printf '%s\n' ${failed_ids[@]+"${failed_ids[@]}"} | grep -qxF -- "$id" || healed+=("$id")
+    # an entry that errored did not run, so it did not pass (11802883 reported three of them as healed)
+    printf '%s\n' ${failed_ids[@]+"${failed_ids[@]}"} ${error_ids[@]+"${error_ids[@]%% - *}"} | grep -qxF -- "$id" || healed+=("$id")
 done <<<"$known"
 
 # Skips are classified only against a recorded registry; without one they are just counted.
