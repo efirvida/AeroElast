@@ -13,9 +13,9 @@ Follows the closure of L5 (`l5-two-way.md` L317, L331, L332). L5 stays closed wh
 |---|---|---|---|
 | D1 | pre-set, decks, cases, reader (10 tests) | done, 806599dc | `logs/dyn_shear/PRESET.md`, `ADDENDUM_1.md`, `tools/dynshear_*.py` |
 | D2 | OpenFAST, 10 runs | job 11802577 | `$SCRATCH/dyn_shear/of` |
-| D3 | coupled shear runs N20 / N30 | N20 done (11802573) and read (L14); N30 running (11802574) | `$SCRATCH/dyn_shear/n20-11802573`, `n30-11802574` |
+| D3 | coupled shear runs N20 / N30 | done (11802573, 11802574) | `$SCRATCH/dyn_shear/n20-11802573`, `n30-11802574` |
 | D4 | gate G1: rigid BEM azimuth sweep against rigid OpenFAST | not started | |
-| D5 | verdict S1 - S3, sensitivities | waits D2 - D4 | |
+| D5 | verdict S1 - S3, sensitivities | done (L14, L19): S1 passes by compensation, S2 and S3 FAIL on both meshes | `logs/dyn_shear/coupled_n{20,30}.txt` |
 | N1 | march tool with pseudo-time fallback (4 tests), pre-set | done, b940a02b | `logs/nl_blade/PRESET.md`, `tools/nlblade_march.py` |
 | N2 | N20 march, corrected mesh | job 11802578, restartable | `$SCRATCH/nl_blade/n20` |
 | N3 | reads N1 - N5 (box, flat_cut, panel, axis) | waits N2 | |
@@ -111,3 +111,5 @@ Tracked case files without these keys are pinned to the old values, so that a st
   numerical two-cycle" was wrong; the tangent is positive definite because every state is below the limit. The tangent itself is right (matches central differences to 3e-9, symmetric; `tangent_check.py`, job 11802868): no element
   defect. The targets 0.8625 and above had no nearby equilibrium. The panel motion is 5 - 9 mm on a 2 - 3 mm skin. Single mesh: whether the limit load is converged is NOT SHOWN. A pure centrifugal state is not a state
   of the running rotor: the aerodynamic load acts at the same time. Last attempt, bounded: job 11802872 looks for the state beyond the snap by energy minimisation (8 h). If it fails, the result is the limit point.
+- L19 (2026-12-29) SHEAR VERDICT. N30 read (figure too): torque -2.51 % / +0.69 deg, thrust +14.31 % / -2.25, flap at 115.4 m +24.85 % / -5.83, edge +4.99 % / -6.07 (diagnostic). N20 against N30: 0.24 % and 0.01 deg at most on
+  the verdict rows, so G4 PASSES and the gap is not the mesh. S1 PASS (by compensation, L14), S2 FAIL, S3 FAIL against the pre-set reference; all three fail against UA_Mod 0. The coupled model is NOT validated for periodic loads.

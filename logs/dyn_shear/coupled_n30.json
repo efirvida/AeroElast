@@ -1,0 +1,42 @@
+{
+ "torque_unsteady": {
+  "amp": -0.025064559515390106,
+  "phase_deg": 0.6910287613319479,
+  "pass": true
+ },
+ "torque_quasi": {
+  "amp": -0.04374753326030434,
+  "phase_deg": -4.634542871983783,
+  "pass": false
+ },
+ "thrust_unsteady": {
+  "amp": 0.14309120653660212,
+  "phase_deg": -2.252580850021055,
+  "pass": false
+ },
+ "thrust_quasi": {
+  "amp": 0.12171929534929538,
+  "phase_deg": -6.7078966772146895,
+  "pass": false
+ },
+ "flap_unsteady": {
+  "amp": 0.24846414096696967,
+  "phase_deg": -5.826301653289611,
+  "pass": false
+ },
+ "flap_quasi": {
+  "amp": 0.21784572398438473,
+  "phase_deg": -7.964307571791148,
+  "pass": false
+ },
+ "edge_unsteady": {
+  "amp": 0.049919371963785375,
+  "phase_deg": -6.067338251572192,
+  "pass": false
+ },
+ "edge_quasi": {
+  "amp": 0.025237511816652347,
+  "phase_deg": -8.909863025758284,
+  "pass": false
+ }
+}

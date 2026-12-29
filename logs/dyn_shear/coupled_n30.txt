@@ -1,0 +1,12 @@
+torque: drift ours u/s 2.9e-05 1.0e-05
+  increment 1P ours 1.5661e+06 @ -27.15 | unsteady 1.6063e+06 @ -27.84 | amp -2.51 % phase +0.69 deg PASS
+  increment 1P ours 1.5661e+06 @ -27.15 | quasi 1.6377e+06 @ -22.51 | amp -4.37 % phase -4.63 deg FAIL
+thrust: drift ours u/s 5.8e-06 1.7e-05
+  increment 1P ours 85077 @ -26.92 | unsteady 74427 @ -24.67 | amp +14.31 % phase -2.25 deg FAIL
+  increment 1P ours 85077 @ -26.92 | quasi 75845 @ -20.22 | amp +12.17 % phase -6.71 deg FAIL
+flap: drift ours u/s 1.2e-04 9.4e-05
+  increment 1P ours 1.8776 @ -37.27 | unsteady 1.5039 @ -31.44 | amp +24.85 % phase -5.83 deg FAIL
+  increment 1P ours 1.8776 @ -37.27 | quasi 1.5417 @ -29.31 | amp +21.78 % phase -7.96 deg FAIL
+edge: drift ours u/s 5.2e-05 5.9e-05
+  increment 1P ours 0.30671 @ 143.48 | unsteady 0.29213 @ 149.54 | amp +4.99 % phase -6.07 deg FAIL
+  increment 1P ours 0.30671 @ 143.48 | quasi 0.29916 @ 152.39 | amp +2.52 % phase -8.91 deg FAIL
