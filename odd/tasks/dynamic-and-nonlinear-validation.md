@@ -20,7 +20,7 @@ Follows the closure of L5 (`l5-two-way.md` L317, L331, L332). L5 stays closed wh
 | N2 | N20 march, corrected mesh, centrifugal load first | ended: snap of the trailing panel at 86.2 % of the centrifugal load, not retried (L18, chapter 8) | `$SCRATCH/nl_blade/n20` |
 | N3 | reads N1 - N5 (box, flat_cut, panel, axis) | not measurable on that path; waits N5b | |
 | N4 | N30 | only if N5b reaches s = 1 | |
-| N5b | N20, both loads in proportion (user's go-ahead 2026-12-29) | tool and 2 tests done (bb0edfdf); waits for a free submission slot | `logs/nl_blade/PRESET_2.md`, `$SCRATCH/nl_blade/n20_together` |
+| N5b | N20, both loads in proportion (user's go-ahead 2026-12-29) | tool and 2 tests done (bb0edfdf); submitted 2026-12-29: 11803105 (dev, 20 min) then 11803106 (long, 8 h, resumes it) | `logs/nl_blade/PRESET_2.md`, `$SCRATCH/nl_blade/n20_together` |
 | X1 | every difference of the report explained and classified: physics, implementation, or limit of a compared model (user's criterion, 2026-12-29) | L22 | table in L22 |
 | M1 | inventories: options, existing documentation | done | L3 |
 | M2 | defaults in the code = the options with the best validated results; decisions in "M2 decisions" below | done, reviewed by the parent; long tests on SLURM | `src/aeroelast`, 147 case files pinned |
