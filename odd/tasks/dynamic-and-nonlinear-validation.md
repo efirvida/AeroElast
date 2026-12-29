@@ -175,3 +175,7 @@ Tracked case files without these keys are pinned to the old values, so that a st
   stiffness left": wrong. In the K0 metric lambda falls as (deflection / thickness)^-2 without loss of stability (lambda mu^2 = 0.0019 constant from mu 0.25 to 0.8 on the centrifugal path; only its collapse after 0.85 is the
   limit point; advisor). `critical_if_linear` in `smallest_eigenvalue_together.json` means nothing for the same reason. Test that decides: modes with the lumped-mass metric at 0 and at 0.02, and the spanwise strain of the
   panel (`logs/nl_blade/panel_modes.py`, job 11803168). Skin there: 2.2 mm triax + 1 mm coating, no core (windIO). No resubmission with other steps before that is read.
+- L32 (2026-12-29) PANEL MODES WITH THE MASS METRIC (11803168, `logs/nl_blade/panel_modes_mass_metric.json`), states 0 / 0.02 / 0.035 of both loads, 0 negative pivots in all three. Global modes unmoved (0.518 / 0.684 / 1.481 Hz).
+  Panel modes at z 100 - 104 m: about 4.3 -> 3.8 -> 3.6 Hz (tracked by place only; they mix with 1T at 3.85 Hz): slow softening, no approach to zero up to 0.035. Spanwise strain there -28 to +31e-6 at 0.035, compression
+  on one side of the section only. NOT a proof that there is no snap between 0.035 and 0.05: on the centrifugal path the collapse came in the last 5 % before the limit, and at 0.05 the Newton residual grows by a constant
+  factor 1.85, as along an unstable direction. State 0.035 converged (tip 0.542 m, proportional to the load). Deciding run: pseudo-time from 0.035 (`--robust`, own folder), beside 11803148.

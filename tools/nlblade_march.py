@@ -260,6 +260,7 @@ def main() -> int:
     ap.add_argument("--budget-s", type=float, default=27000.0)
     ap.add_argument("--rtol", type=float, default=1e-6)
     ap.add_argument("--together", action="store_true", help="both loads in proportion (PRESET_2.md) instead of centrifugal first; needs its own --work")
+    ap.add_argument("--robust", action="store_true", help="pseudo-time at once, without trying Newton and the minimiser: it follows a panel that snaps")
     a = ap.parse_args()
     t0 = time.time()
 
@@ -312,6 +313,7 @@ def main() -> int:
 
         def run(uf, robust):
             tag = f"mu {mu:.4f} lam {lam:.4f}"
+            robust = robust or a.robust
             if not robust and a.together:
                 # the aerodynamic load bends the whole blade: Newton does that in a few tangents, the minimiser in hundreds of residuals
                 out = newton(uf, full_residual, solve, ref, a.rtol, 12, log=lambda i, r: stamp(f"{tag} newton {i} residual {r:.3e} (tangents {counts[0]})"))
