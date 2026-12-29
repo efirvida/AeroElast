@@ -277,7 +277,8 @@ def blade_errors() -> None:
     bx.set_ylim(0)
     bx.set_xlabel("element size, m")
     bx.set_ylabel("against CalculiX on the same mesh, %")
-    bx.legend(fontsize=9, loc="upper left")
+    bx.set_ylim(0, 6.2)
+    bx.legend(loc="upper left", frameon=False)
     fig.tight_layout()
     save(fig, "blade_errors")
 
