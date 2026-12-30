@@ -1308,7 +1308,7 @@ OTHER_STUDIES = (
      "**contradicts** the direction, and warns against shells where torsion matters"),
     ("same", "Antunes et al. (2024): 12.6 m blade", "under pure torsion beam, shell and solid agree within 0.1 to 0.2 deg at the tip; the first torsion frequency of the beam is about 15 % higher than that of the solid model",
      "**against us** for the static twist, for us in the frequency"),
-    ("same", "two 3D models of this blade, quoted by Ma, Li et al. (2025)", "first torsion mode at 3.91 Hz (Lu et al.) and at 4.30 Hz (Zhang et al.); beams give 4.07 to 4.69 Hz", "**mixed**: ours is at 3.87 Hz, near the first and 10 % below the second"),
+    ("same", "two 3D models of this blade: Lu et al., quoted by Ma, Li et al. (2025), and Zhang et al. (2023)", "first torsion mode at 3.91 Hz (Lu et al.) and at 4.30 Hz (Zhang et al.); beams give 4.07 to 4.69 Hz", "**mixed**: ours is at 3.87 Hz, near the first and 10 % below the second"),
     ("Shell and beam twist differently along the span under a real load", "Antunes et al. (2024): 12.6 m blade", "over part of the span the twist of shells and solids varies in the opposite direction to the beam; deflections agree. The cause is not settled; they suspect abrupt changes of the structure and 3D effects",
      "the same symptom"),
     ("The reference beam treats each section as part of a prismatic beam", "Bertolini et al. (2019)", "taper couples bending and shear; prismatic sections miss it and give wrong shear stresses",

@@ -2466,10 +2466,12 @@ references:
     year: 2023
     doi: "10.1016/j.oceaneng.2023.115785"
     doi_status: verified_externally
-    held: false
+    held: true
+    held_files:
+      - ".sources/papers/Aerodynamic and structural analysis for blades of a 15MW floating offshore wind turbine.pdf"
     verification: external_record
     verification_note: >-
-      Bibliographic data read from api.crossref.org on 2026-12-29. Content read for chapter 9 of the validation report: NOT read: its frequencies are quoted by ma2025yaw and greco2026.
+      Bibliographic data read from api.crossref.org on 2026-12-29. Content read on 2026-12-30: model description, table 4, figure 7, mesh convergence (table 5), frequencies (table 6) and tip deformation. No unidirectional edge glass is listed; that does not explain its frequencies (logs/zhang2023).
     bibliographic_gaps: []
     notes: >-
       Used as context in docs/validation-report/09-other-studies.md; no comparison of the store takes a value from it.
