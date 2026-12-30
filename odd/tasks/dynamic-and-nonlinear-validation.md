@@ -382,3 +382,8 @@ Tracked case files without these keys are pinned to the old values, so that a st
   it removes a compensation already declared, and the linear kinematics (L72) would then show alone.
   Before the change: (1) the box read has no webs beyond z 112.2 m and falls back to the ring (step at the tip): a continuous definition is needed; (2) the nonlinear blade must tell what the panel
   does at load; (3) rule written before the coupled runs, N20 and N30, before / after table. src/ is not touched while the full suite 11803747 runs.
+- **L74 (2026-12-30) NONLINEAR WHOLE BLADE, N20 half-step run (11803703): stable state at 30 % of the load** (0 negative eigenvalues, residual / applied 9.9e-8, viscosity zero).
+  Change of the twist under E (nonlinear - linear), shell / beam at the same load: 0.4 R -0.0149 / -0.0146 (1.02), 0.6 R -0.0383 / -0.0387 (0.99), 0.7 R -0.0494 / -0.0497 (0.99),
+  0.8 R -0.0513 / -0.0587 (0.87), 0.9 R -0.0407 / -0.0656 (0.62). E twist itself at 0.6 / 0.8 R: 0.0358 / 0.0607 deg, half or nearly half of the linear value (0.0742 / 0.1120); no sign change yet
+  (the beam changes sign near 75 %). The ratio at 0.8 R is the same at 15 and 30 % (0.87); at 0.9 R 0.53 and 0.62 (0.80 before buckling). NOT the verdict: that needs the full load, N30 and the path check.
+  Open: the shortfall outboard of 0.7 R; it already exists before buckling at 0.9 R (0.80), so buckling cannot be its only cause.
