@@ -346,3 +346,16 @@ Tracked case files without these keys are pinned to the old values, so that a st
   value and with a taper bend-twist entry repeats shell and solid. So the shell carries the term correctly and a prismatic 6x6 cannot.
   STILL OPEN on the real blade: the AMOUNT (+0.23 to +0.53 deg at 0.6 R against a gap of +0.32), without a 3D solid of the blade; the table's own shear-centre locus does not give it (L231).
   Zhao 2025 (abstract) agrees in direction; Camarena 2025 disagrees for their blade. The taper is the supported cause of the linear gap, not a closed number.
+- **L71 (2026-12-30) TWO PAPERS READ IN FULL (text and tables from the publishers' open versions; figures not seen).**
+  **Scott, Greaves, Macquart, Pirrera 2022 (JPCS 2265 032029).** ANSYS SHELL281 model of this blade, clamped root, shear forces on 100 reference-line nodes tied to the SPAR CAPS by RBE3
+  (our cap loading is the same idea). Table 4, baseline, critical buckling mode: 110 m, load factor 0.03 (flap max); 103 m, 0.04 (edge max); 112 m, 0.03 (flap min); 115 m, 0.47 (edge min).
+  "non-linear analyses would be preferable but do not converge for the baseline blade". Ours: modes at 100 to 113 m, first instability between 0.072 and 0.080 of the MEAN RATED load.
+  Same place and same order; the factors are not directly comparable (theirs: ultimate envelopes with safety factors, larger than ours; envelope values are in a figure not read).
+  Difference to keep: they attribute the tip modes to the thin spar caps ("likely"), panels elsewhere; our modes peak on the trailing skin. The published abstract says "structurally
+  infeasible"; "dynamically and" (L69) is only on the university page.
+  **Zhao, Wang, Li, Wang 2025 (Energies 18:4907).** Taper term = bend-twist entries -y_p EI from the slope y_p of the shear-centre offset along the span, taken from the Bladed theory manual.
+  It is the entry of T106 (L231). DTU 10 MW: torsion -0.34 deg, -31.44 % near 10 m/s; Bladed (has taper) turns much less than HAWC2 (has not). No 3D model as arbiter.
+  Reasons not to lean on it: (i) the added GJ + y_p^2 EI with those entries leaves 1/(K^-1)_44 = GJ, so "additional torsional stiffness" is not the mechanism, the coupling is;
+  (ii) Case 1, where taper brings the error from 16.4 to 1.78 %, is described with ONE constant section, where y_p should be zero; not explained in the text; (iii) the sign (nose up or down) is not stated.
+  (iv) ON OUR BLADE the same recipe with the table's own shear-centre locus moves the twist the WRONG way (-0.169 deg at 0.6 R, L231).
+  So Zhao 2025 supports that the term matters for a blade, NOT its sign or size on ours. L69 and L70 claimed "agrees in direction": WITHDRAWN. Our evidence for the taper stays the box (T105).
