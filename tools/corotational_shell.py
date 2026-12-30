@@ -34,10 +34,19 @@ class CorotationalShell:
             Ke = v[at].reshape(len(el), 6 * k, 6 * k)
             nodes = dofs[:, ::6] // 6
             Xe = self.X[nodes]
+            self.eta, self.held = 0.0, None
             self.groups.append((k, nodes, dofs, 0.5 * (Ke + Ke.transpose(0, 2, 1)), Xe - Xe.mean(1, keepdims=True)))
 
     def rest(self):
         return self.X.copy(), np.tile(np.eye(3), (len(self.X), 1, 1))
+
+    def hold(self, state, eta):
+        """Artificial viscosity for the next equilibrium: every element also resists its change of local deformation since ``state`` with ``eta`` times ``K_e``.
+
+        It is one implicit step of a stiffness-proportional damper: no force under rigid motion, none once the state stops changing, and none for ``eta = 0``."""
+        self.eta = 0.0
+        self.evaluate(state)
+        self.eta, self.held = float(eta), self.deformation
 
     def move(self, state, du):
         x, Ra = state
@@ -48,8 +57,8 @@ class CorotationalShell:
         """Internal force, and optionally the tangent as COO triplets (degrees of freedom: displacement, spatial spin)."""
         x, Ra = state
         f, trip = np.zeros(self.n), []
-        self.energy, self.local_rotation, self.local_strain = 0.0, 0.0, 0.0
-        for k, nodes, dofs, Ke, Xc in self.groups:
+        self.energy, self.local_rotation, self.deformation = 0.0, 0.0, []
+        for ig, (k, nodes, dofs, Ke, Xc) in enumerate(self.groups):
             ne = len(nodes)
             xc = x[nodes] - x[nodes].mean(1, keepdims=True)
             U, _, Vt = np.linalg.svd(np.einsum("eai,eaj->eij", xc, Xc))
@@ -61,7 +70,11 @@ class CorotationalShell:
             th = Rotation.from_matrix(Rb.reshape(-1, 3, 3)).as_rotvec().reshape(ne, k, 3)
             d = np.concatenate([xb - Xc, th], 2).reshape(ne, 6 * k)
             q = np.einsum("eij,ej->ei", Ke, d)
-            self.energy += 0.5 * float((d * q).sum())
+            self.energy += 0.5 * float((d * q).sum())  # elastic part only
+            self.deformation.append(d)
+            if self.eta:
+                q += self.eta * np.einsum("eij,ej->ei", Ke, d - self.held[ig])
+                Ke = (1 + self.eta) * Ke
             self.local_rotation = max(self.local_rotation, float(np.linalg.norm(th, axis=2).max()))
             nq, mq = q.reshape(ne, k, 6)[:, :, :3], q.reshape(ne, k, 6)[:, :, 3:]
             t2 = (th**2).sum(2)
@@ -87,22 +100,41 @@ class CorotationalShell:
             np.add.at(f, dofs, np.einsum("eij,eaj->eai", R, g.reshape(ne, 2 * k, 3)).reshape(ne, 6 * k))
             if not tangent:
                 continue
-            Kt = np.einsum("eji,ejk->eik", B, np.einsum("eij,ejk->eik", Ke, B))
+            Kt = np.swapaxes(B, 1, 2) @ (Ke @ B)
             for a in range(2 * k):  # the force turns with the element frame
-                Kt[:, 3 * a : 3 * a + 3] -= np.einsum("eij,ejk->eik", skew(g[:, 3 * a : 3 * a + 3]), G)
-            W = sum(np.einsum("eij,ejk->eik", skew(nq[:, a]), B[:, 6 * a : 6 * a + 3]) for a in range(k))
-            Kt += np.einsum("eji,ejk->eik", G, W)
-            T = np.zeros((ne, 6 * k, 6 * k))
+                Kt[:, 3 * a : 3 * a + 3] -= skew(g[:, 3 * a : 3 * a + 3]) @ G
+            # everything that acts through the spin of the element frame is collected in W and multiplied by its transpose once
+            W = sum(skew(nq[:, a]) @ B[:, 6 * a : 6 * a + 3] for a in range(k))
+            # the frame fit itself changes with the deformed shape
+            net = np.cross(xb, nq).sum(1) + np.einsum("eaji,eaj->ei", H, mq)
+            v = np.einsum("eji,ej->ei", Mi, net)
+            for a in range(k):
+                N = np.einsum("ei,ej->eij", v, Xc[:, a])
+                W += (N - N.transpose(0, 2, 1)) @ B[:, 6 * a : 6 * a + 3]
+            # the moment conjugate to the spin, H^T m, also changes with the local rotation (Felippa and Haugen 2005, moment correction)
+            small = np.maximum(t, 0.05)
+            mu = np.where(t < 0.05, 1 / 360 + t2 / 7560, (small**2 + 4 * np.cos(small) + small * np.sin(small) - 4) / (4 * small**4 * np.sin(small / 2) ** 2))
+            SSm = np.einsum("eaij,eajk,eak->eai", S, S, mq, optimize=True)
+            Lm = c[..., None, None] * ((th * mq).sum(2)[..., None, None] * np.eye(3) + th[..., :, None] * mq[..., None, :] - 2 * mq[..., :, None] * th[..., None, :])
+            Lm += mu[..., None, None] * SSm[..., :, None] * th[..., None, :] - 0.5 * skew(mq)
+            for a in range(k):
+                i = 6 * a + 3
+                D = Lm[:, a] @ B[:, i : i + 3]
+                Kt[:, i : i + 3] += D
+                W -= D
+            Kt += np.swapaxes(G, 1, 2) @ W
+            Rt = np.swapaxes(R, 1, 2)
             for a in range(2 * k):
-                T[:, 3 * a : 3 * a + 3, 3 * a : 3 * a + 3] = R
-            Kt = np.einsum("eij,ejk,elk->eil", T, Kt, T, optimize=True)
+                Kt[:, 3 * a : 3 * a + 3] = R @ Kt[:, 3 * a : 3 * a + 3]
+            for a in range(2 * k):
+                Kt[:, :, 3 * a : 3 * a + 3] = Kt[:, :, 3 * a : 3 * a + 3] @ Rt
             trip.append((np.repeat(dofs, 6 * k, 1).ravel(), np.tile(dofs, (1, 6 * k)).ravel(), Kt.ravel()))
         if not tangent:
             return f
         return f, tuple(np.concatenate([p[i] for p in trip]) for i in range(3))
 
 
-def newton(shell, state, load, solve, free, reference, tol=1e-7, max_it=30, log=None):
+def newton(shell, state, load, solve, free, reference, tol=1e-7, max_it=30, log=None, min_steps=0):
     """Equilibrium under ``load`` from ``state``. ``solve(triplets, rhs)`` returns the step.
 
     Full steps on purpose: in a thin shell the residual first rises (membrane force of a bending step) and shortening the step for that stalls the iteration."""
@@ -113,7 +145,35 @@ def newton(shell, state, load, solve, free, reference, tol=1e-7, max_it=30, log=
         hist.append(float(np.linalg.norm(r[free]) / reference))
         if log:
             log(hist[-1])
-        if hist[-1] <= tol or not np.isfinite(hist[-1]) or (len(hist) > 4 and hist[-1] > 1e3 * max(hist[0], 1)):
+        if (hist[-1] <= tol and len(hist) > min_steps) or not np.isfinite(hist[-1]) or (len(hist) > 4 and hist[-1] > 1e3 * max(hist[0], 1)) or (shell.eta and len(hist) > 5 and hist[-1] > 1e-2):
             break
         state = shell.move(state, solve(K, r))
     return state, hist
+
+
+def settle(shell, state, load, solve, negatives, free, reference, eta, tol, rough=1e-4, max_it=14, log=None):
+    """Stable static equilibrium at a fixed load, reached by damped steps and closed without viscosity.
+
+    ``negatives(triplets)`` counts the negative eigenvalues of the symmetric part of a tangent. A damped step is taken only with a positive definite damped
+    tangent (with less viscosity it would be drawn back to the unstable state), and the viscosity falls only where the undamped tangent is positive definite.
+    Returns (state, residuals of the undamped solve or None)."""
+    for _ in range(80):
+        stable = negatives(shell.evaluate(state, tangent=True)[1]) == 0
+        if stable and eta < 0.05:
+            end, h = newton(shell, state, load, solve, free, reference, tol=tol, max_it=max_it, log=log)
+            if h[-1] <= tol and negatives(shell.evaluate(end, tangent=True)[1]) == 0:
+                return end, h
+            eta = 0.3
+        shell.hold(state, eta)
+        while not stable and negatives(shell.evaluate(state, tangent=True)[1]):
+            eta *= 2
+            shell.hold(state, eta)
+        new, h = newton(shell, state, load, solve, free, reference, tol=rough, max_it=max_it, log=log, min_steps=1)
+        shell.eta = 0.0
+        if h[-1] <= rough:
+            state, eta = new, eta / 3 if stable else eta
+        else:
+            eta *= 4
+            if eta > 1000:
+                break
+    return state, None

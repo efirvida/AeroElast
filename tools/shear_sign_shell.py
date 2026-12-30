@@ -1,6 +1,6 @@
-"""Nonlinear equilibrium of the whole shell blade and its tangent response to the flap, edge and moment increments; rule in logs/shell_shear_sign/PRESET_shell.md and ADDENDUM_2.md.
+"""Nonlinear equilibrium of the whole shell blade and its tangent response to the flap, edge and moment increments; rule in logs/shell_shear_sign/PRESET_shell.md, ADDENDUM_2.md and ADDENDUM_3.md.
 
-Usage: shear_sign_shell.py <chord divisions 20|30> <budget in s> [first step]
+Usage: shear_sign_shell.py <chord divisions 20|30> <budget in s> [largest load step] [name of the run]
 """
 import json, os, sys, time
 from pathlib import Path
@@ -16,21 +16,78 @@ SHARE = {"F": 0.115, "E": 0.245, "M": 0.023}
 HUB, R = 3.97, 120.97
 
 
+class Pattern:
+    """COO triplets of one fixed sparsity to a PETSc matrix on the free degrees of freedom; the order is worked out once."""
+
+    def __init__(self, asm, free, trip):
+        r, c = (np.asarray(t).astype(np.int64) for t in trip[:2])
+        new = np.full(asm.dofs_count, -1, np.int64)
+        new[free] = np.arange(len(free))
+        self.keep = np.flatnonzero((new[r] >= 0) & (new[c] >= 0))
+        n = len(free)
+        key, self.slot = np.unique(new[r[self.keep]] * n + new[c[self.keep]], return_inverse=True)
+        self.col = (key % n).astype(PETSc.IntType)
+        self.ptr = np.r_[0, np.cumsum(np.bincount(key // n, minlength=n))].astype(PETSc.IntType)
+        self.mirror = np.searchsorted(key, (key % n) * n + key // n)
+        if not (key[self.mirror] == (key % n) * n + key // n).all():
+            raise ValueError("the sparsity is not symmetric")
+        self.n, self.comm = n, asm.comm
+
+    def values(self, trip, symmetric=False):
+        v = np.bincount(self.slot, np.asarray(trip[2])[self.keep], len(self.col))
+        return 0.5 * (v + v[self.mirror]) if symmetric else v
+
+    def matrix(self, trip, symmetric=False):
+        v = self.values(trip, symmetric)
+        A = PETSc.Mat().createAIJ((self.n, self.n), csr=(self.ptr, self.col, v), comm=self.comm)
+        if symmetric:
+            A.setOption(PETSc.Mat.Option.SYMMETRIC, True)
+        return A
+
+
 class Factor:
     """MUMPS factorisation of one tangent, kept for several right-hand sides."""
 
-    def __init__(self, asm, free, trip):
-        r, c, v = (np.asarray(t) for t in trip)
-        A = asm._coo_to_petsc(r.astype(np.int64), c.astype(np.int64), v.astype(float))
-        s = PETSc.IS().createGeneral(free.astype(PETSc.IntType), comm=asm.comm)
-        self.A = A.createSubMatrix(s, s)
-        A.destroy()
+    def __init__(self, asm, free, trip, pattern, symmetric=False):
+        self.A, self.pattern, self.symmetric = pattern.matrix(trip, symmetric), pattern, symmetric
         self.ksp = PETSc.KSP().create(asm.comm)
         self.ksp.setOperators(self.A)
         self.ksp.setType("preonly")
-        self.ksp.getPC().setType("lu")
+        self.ksp.getPC().setType("cholesky" if symmetric else "lu")
         self.ksp.getPC().setFactorSolverType("mumps")
+        PETSc.Options()["mat_mumps_icntl_24"] = 1  # null pivots are reported; the inertia count needs it
         self.free, self.n = free, asm.dofs_count
+
+    def update(self, trip):
+        """New values in the same sparsity: the ordering is kept, only the numerical factorisation is repeated."""
+        p = self.pattern
+        self.A.setValuesCSR(p.ptr, p.col, p.values(trip, self.symmetric))
+        self.A.assemble()
+        self.ksp.setOperators(self.A)
+
+    def solve_near(self, trip, f, its=40):
+        """Solve with the new tangent by GMRES on the factorisation kept from an earlier one; refactorise when that is not enough. True second value = refactorised."""
+        k = self.ksp
+        self.update(trip)
+        k.setType("gmres")
+        k.setGMRESRestart(its)
+        k.setNormType(PETSc.KSP.NormType.UNPRECONDITIONED)
+        k.setPCSide(PETSc.PC.Side.RIGHT)
+        k.setTolerances(rtol=1e-6, atol=0.0, max_it=its)
+        k.getPC().setReusePreconditioner(True)
+        u = self.solve(f)
+        if k.getConvergedReason() > 0:
+            return u, False
+        k.getPC().setReusePreconditioner(False)
+        k.setOperators(self.A)
+        u = self.solve(f)
+        if k.getConvergedReason() <= 0:
+            raise RuntimeError(f"linear solve failed: {k.getConvergedReason()}")
+        return u, True
+
+    def negatives(self):
+        self.ksp.setUp()
+        return int(self.ksp.getPC().getFactorMatrix().getInertia()[0])
 
     def solve(self, f):
         b, x = self.A.createVecRight(), self.A.createVecLeft()
@@ -57,10 +114,10 @@ def rigid_angle(P, U):
     return float(np.degrees(4 * np.arctan(np.tan(t / 4) * ax[2])))
 
 
-def main(n, budget, step):
+def main(n, budget, step, name):
     import l5tw_t5d_core as C5D
     import l5tw_t133_split as T
-    from corotational_shell import CorotationalShell, newton
+    from corotational_shell import CorotationalShell, newton, settle
     from l7k_shell import min_norm
     from l7l_rings import mesh_rings, skin_wall_edges
     from scipy.spatial import cKDTree
@@ -139,13 +196,16 @@ def main(n, budget, step):
         return out
 
     zero = np.zeros(nd)
-    lin = Factor(asm, free, asm._rust.assemble_k())
+    k0 = asm._rust.assemble_k()
+    lin = Factor(asm, free, k0, Pattern(asm, free, k0))
     L = response(lin, zero, inc)
     Lp = response(lin, zero, {k: s * vec(prod[k]) for k, s in SHARE.items()})
     ul = lin.solve(cap["total"])
     lin.close()
     shell = CorotationalShell(asm, X)
-    kt = Factor(asm, free, shell.evaluate(shell.rest(), tangent=True)[1])
+    rest = shell.evaluate(shell.rest(), tangent=True)[1]
+    pattern = Pattern(asm, free, rest)
+    kt = Factor(asm, free, rest, pattern)
     L0 = response(kt, zero, inc)
     g1 = max(float(np.abs(L0[k] - L[k]).max() / np.abs(L[k]).max()) for k in L)
     say(f"G1 {g1:.2e}; tip of the linear mean {xyz(ul)[np.argmax(X[:, 2])].round(3)}")
@@ -153,46 +213,77 @@ def main(n, budget, step):
         say(f"linear {k} caps {at(L[k])} production loading {at(Lp[k])}  (0.4 0.6 0.8 0.9 R, deg)")
 
     rec = {"n": n, "G1": g1, "r_R": span.tolist(), "linear": {k: v.tolist() for k, v in L.items()}, "linear_production": {k: v.tolist() for k, v in Lp.items()}, "states": [], "failures": []}
-    out = REPO / f"logs/shell_shear_sign/shell_n{n}.json"
+    out = REPO / f"logs/shell_shear_sign/shell_n{n}_{name}.json"
     keep = Path(os.environ["SCRATCH"]) / "shear_sign_shell"
     keep.mkdir(exist_ok=True)
     F, fn = cap["total"], np.linalg.norm(cap["total"][free])
-    state, lam, dlam = shell.rest(), 0.0, step
+    kt.close()
+    count = {"solve": 0, "refactor": 0, "inertia": 0}
+    lu, ldl = Factor(asm, free, rest, pattern), Factor(asm, free, rest, pattern, symmetric=True)
+    lu.ksp.setUp()
 
     def solve(K, r):
-        fac = Factor(asm, free, K)
-        du = fac.solve(r)
-        fac.close()
+        count["solve"] += 1
+        du, again = lu.solve_near(K, r)
+        count["refactor"] += again
         return du
 
-    while lam < 1 - 1e-12 and dlam > 2e-3 and time.time() - t0 < budget:
-        goal = min(1.0, lam + dlam)
-        guess = shell.move(state, kt.solve((goal - lam) * F))
-        new, hist = newton(shell, guess, goal * F, solve, free, fn, tol=min(1e-7, 9e-7 * goal), max_it=14, log=lambda v: say(f"    {goal:.4f} residual {v:.2e} largest local rotation {np.degrees(shell.local_rotation):.2f} deg"))
-        if not hist[-1] <= min(1e-7, 9e-7 * goal):
-            r = np.zeros(nd)
-            r[free] = (shell.evaluate(new) - goal * F)[free]
-            e = (r.reshape(-1, 6)[:, :3] ** 2).sum(1)
-            q = int(np.argmax(e))
-            rec["failures"].append({"goal": goal, "residuals": hist, "xyz": X[q].tolist(), "on_web": bool(q in web), "on_cap": bool(any(q in c for c in caps))})
-            say(f"FAILED at {goal:.4f}: residual {hist[-1]:.1e} after {len(hist)}, largest at {X[q].round(2)}")
-            dlam *= 0.5
+    def negatives(K):
+        count["inertia"] += 1
+        ldl.update(K)
+        return ldl.negatives()
+
+    def log(v):
+        say(f"      eta {shell.eta:.3f} residual {v:.2e} largest local rotation {np.degrees(shell.local_rotation):.1f} deg")
+
+    stable0 = negatives(rest)
+    known = keep / "n20_0.0797.npz"
+    past = negatives(shell.evaluate(tuple(np.load(known)[k] for k in "xR"), tangent=True)[1]) if n == 20 else None
+    rec["G5_check"] = {"rest": stable0, "n20_0.0797": past}
+    say(f"G5 negative eigenvalues: at rest {stable0}, at the saved state 0.0797 {past}")
+
+    state, lam, dlam, eta = shell.rest(), 0.0, min(step, 0.03), 0.5
+    for goal in (0.0625, 0.15, 0.30, 0.50, 0.75, 1.0):
+        while lam < goal - 1e-12:
+            if time.time() - t0 > budget or dlam < 1e-4 or eta > 1e4:
+                out.write_text(json.dumps(rec) + "\n")
+                say(f"end at load fraction {lam:.4f}, step {dlam:.1e}, eta {eta:.1e}, {count}")
+                return
+            neg = negatives(shell.evaluate(state, tangent=True)[1])
+            shell.hold(state, eta)
+            while neg and negatives(shell.evaluate(state, tangent=True)[1]):
+                eta *= 2
+                shell.hold(state, eta)
+            nxt = goal if goal - lam < 1.3 * dlam else lam + dlam
+            new, hist = newton(shell, state, nxt * F, solve, free, fn, tol=1e-4, max_it=10, log=log)
+            shell.eta = 0.0
+            ok = hist[-1] <= 1e-4
+            say(f"  {lam:.4f} -> {nxt:.4f} eta {eta:.3f} negative {neg} iterations {len(hist)} {'ok' if ok else 'FAILED'} {count}")
+            if ok:
+                state, lam, dlam = new, nxt, min(step, 1.3 * dlam)
+                eta = max(eta / 1.5, 0.2) if not neg else eta
+                np.savez_compressed(keep / f"n{n}_{name}_last.npz", x=state[0], R=state[1], load=lam)
+            else:
+                dlam, eta = 0.5 * dlam, 4 * eta
+        tol = min(1e-7, 1e-6 * lam)
+        rest_, hist = settle(shell, state, lam * F, solve, negatives, free, fn, eta, tol, log=log)
+        if hist is None:
+            rec["failures"].append({"goal": goal, "why": "no stable static state found"})
+            say(f"NO STATIC STATE at {goal}")
             continue
-        kt.close()
-        state, lam = new, goal
-        kt = Factor(asm, free, shell.evaluate(state, tangent=True)[1])
+        state = rest_
+        kt = Factor(asm, free, shell.evaluate(state, tangent=True)[1], pattern)
         u = np.zeros(nd)
         u.reshape(-1, 6)[:, :3] = state[0] - X
         N = response(kt, u, inc)
+        kt.close()
         tip = xyz(u)[np.argmax(X[:, 2])]
-        rec["states"].append({"load": lam, "residual": hist[-1] / lam, "iterations": len(hist), "tip": tip.tolist(), "local_rotation_deg": float(np.degrees(shell.local_rotation)), "mean_angle": angle(u).tolist(), **{k: v.tolist() for k, v in N.items()}})
-        np.savez_compressed(keep / f"n{n}_{lam:.4f}.npz", x=state[0], R=state[1])
+        rec["states"].append({"load": lam, "residual": hist[-1] / lam, "tip": tip.tolist(), "local_rotation_deg": float(np.degrees(shell.local_rotation)), "mean_angle": angle(u).tolist(), **{k: v.tolist() for k, v in N.items()}})
+        np.savez_compressed(keep / f"n{n}_{name}_{lam:.4f}.npz", x=state[0], R=state[1])
         out.write_text(json.dumps(rec) + "\n")
-        say(f"load {lam:.4f} it {len(hist)} tip {tip.round(3)} | E {at(N['E'])} F {at(N['F'])} M {at(N['M'])}")
-        dlam = dlam * 1.25 if len(hist) <= 5 else dlam
-    out.write_text(json.dumps(rec) + "\n")
-    say(f"end at load fraction {lam:.4f}")
+        say(f"load {lam:.4f} stable, residual/applied {hist[-1] / lam:.1e}, tip {tip.round(3)} | E {at(N['E'])} F {at(N['F'])} M {at(N['M'])}")
+    say(f"end at load fraction {lam:.4f} {count}")
 
 
 if __name__ == "__main__":
-    main(int(sys.argv[1]), float(sys.argv[2]), float(sys.argv[3]) if len(sys.argv) > 3 else 0.02)
+    main(int(sys.argv[1]), float(sys.argv[2]), float(sys.argv[3]) if len(sys.argv) > 3 else 0.05, sys.argv[4] if len(sys.argv) > 4 else "damped")

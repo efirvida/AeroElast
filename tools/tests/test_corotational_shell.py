@@ -15,7 +15,7 @@ from aeroelast.elements import ElementFamily
 from tests.conftest import ccx_bin_or_skip
 from tests.support.strip_cantilever import ELASTICA, STEEL, build_cantilever_mesh
 from tests.validation.benchmarks import test_twisted_beam_nlgeom_calculix as TB
-from tools.corotational_shell import CorotationalShell, newton
+from tools.corotational_shell import CorotationalShell, newton, settle
 
 
 def model(length, width, nx, ny, material, thickness, twist=0.0, triangles=False):
@@ -114,3 +114,56 @@ def test_twisted_beam_matches_calculix(tmp_path, case, load, nl, nw, tol):
     err = np.linalg.norm(u[tip] - ccx) / np.linalg.norm(ccx)
     print(case, "ours", u[tip].round(4), "ccx", np.round(ccx, 4), "error %.4f" % err, "iterations", its)
     assert err < tol
+
+
+def test_the_viscosity_is_consistent_and_silent_under_rigid_motion():
+    shell, X = twisted(8, 2)
+    rng = np.random.default_rng(3)
+    a = shell.move(shell.rest(), 1e-2 * rng.standard_normal(shell.n))
+    plain = shell.evaluate(a)
+    shell.hold(a, 0.7)
+    assert np.allclose(shell.evaluate(a), plain, rtol=1e-12)
+    R = Rotation.from_rotvec([0.4, -0.9, 0.3]).as_matrix()
+    assert np.linalg.norm(shell.evaluate((a[0] @ R.T, R @ a[1])) - (plain.reshape(-1, 3) @ R.T).ravel()) < 1e-8 * np.linalg.norm(plain)
+    b, v = shell.move(a, 1e-2 * rng.standard_normal(shell.n)), rng.standard_normal(shell.n)
+    _, (r, c, k) = shell.evaluate(b, tangent=True)
+    num = (shell.evaluate(shell.move(b, 1e-6 * v)) - shell.evaluate(shell.move(b, -1e-6 * v))) / 2e-6
+    assert np.linalg.norm(num - np.bincount(r, k * v[c], shell.n)) < 1e-6 * np.linalg.norm(num)
+
+
+@pytest.mark.parametrize("start", ["small", "far"])
+def test_buckled_plate_reached_through_the_viscosity(start):
+    """Square plate, simply supported, unloaded edges held in their plane, end shortening 1.5 times the critical one; amplitude of the one-term von Karman solution."""
+    a, h, E, nu = 1.0, 0.01, 70e9, 0.3
+    shell, X = model(a, a, 16, 16, IsotropicMaterial(name="Al", E=E, nu=nu, rho=2700.0), h)
+    q = 4 * np.pi**2 * E * h**2 / (12 * (1 - nu**2) * a**2)
+    e = 1.5 * q * (1 - nu) / E
+    amp = np.sqrt((E * e / (1 - nu) - q) / (E * (1 + 2 / (1 - nu))) * 8 * a**2 / np.pi**2)
+    y = X[:, 1] - X[:, 1].min()
+    ex, ey = (X[:, 0] < 1e-9) | (X[:, 0] > a - 1e-9), (y < 1e-9) | (y > a - 1e-9)
+    fixed = np.r_[6 * np.flatnonzero(ex), 6 * np.flatnonzero(ey) + 1, 6 * np.flatnonzero(ex | ey) + 2, 6 * np.flatnonzero(ex | ey) + 5]  # the last: a flat regular mesh has a free alternating drilling pattern
+    free = np.setdiff1d(np.arange(shell.n), fixed)
+
+    def step(K, r):
+        A = sp.coo_matrix((K[2], (K[0], K[1])), shape=(shell.n,) * 2).tocsc()[free][:, free]
+        du = np.zeros(shell.n)
+        du[free] = sla.spsolve(A, r[free])
+        return du
+
+    def negatives(K):
+        A = sp.coo_matrix((K[2], (K[0], K[1])), shape=(shell.n,) * 2).tocsc()[free][:, free]
+        lu = sla.splu((0.5 * (A + A.T)).tocsc(), permc_spec="MMD_AT_PLUS_A", diag_pivot_thresh=0.0, options={"SymmetricMode": True})
+        return int((lu.U.diagonal() < 0).sum())
+
+    x, Ra = shell.rest()
+    x[:, 0] -= e * X[:, 0]
+    shape = np.sin(np.pi * X[:, 0] / a) * np.sin(np.pi * y / a)
+    x[:, 2] += (0.02 if start == "small" else -0.3) * amp * shape
+    state, hist = settle(shell, (x, Ra), np.zeros(shell.n), step, negatives, free, E * h * e * a, eta=1.0, tol=1e-8)
+    assert hist is not None and hist[-1] <= 1e-8
+    w = state[0][:, 2]
+    print(np.abs(w).max() / amp)
+    assert abs(np.abs(w).max() / amp - 1) < 0.03, np.abs(w).max() / amp
+    _, K = shell.evaluate(state, tangent=True)
+    A = sp.coo_matrix((K[2], (K[0], K[1])), shape=(shell.n,) * 2).tocsc()[free][:, free]
+    assert sla.eigsh(0.5 * (A + A.T), k=1, sigma=0, return_eigenvectors=False)[0] > 0
