@@ -372,3 +372,13 @@ Tracked case files without these keys are pinned to the old values, so that a st
   Reading: the opposite sign of the production model in shear is a limit of LINEAR kinematics, known in the literature, with the cause identified; not an implementation error as far as
   the shell has been followed. NOT yet shown: the sign change in the shell itself (needs about 75 % of the load), N30, path independence. No verdict under PRESET_shell.md until then.
 - S21 (user, 2026-12-30) GitHub: push whenever there are commits, and merge into main (replaces "push only on my word"). Twist read of the BEM: do what is physically most real or consistent.
+- **L73 (2026-12-30) WHICH TWIST THE BEM SHOULD READ: argument from physics and literature (user decision S21), nothing changed in the code yet.**
+  Gebauer, Prigge, Ahrens, Wein, Balzani 2025 (WES 10:679, text read except the end of Appendix B; figures not seen): nonlinear ANSYS shell of this blade at rated wind. The section
+  shape changes in the trailing panels near 0.21 and 0.75 R, attributed outboard to "transition to buckling"; they put it in the POLARS, not in the twist. Effect on the
+  root moments: at most -1.4 % in-plane, +0.71 % out-of-plane. Not covered by them: torsion loads, and the span beyond 0.82 R, where their model carries no bending moment.
+  Argument: our BEM uses the polars of the UNDEFORMED airfoil. The consistent input is the rotation of the section as a rigid body. A deflection of the trailing panel changes the shape,
+  so it belongs to the polars; read as twist it is counted as a change of angle of attack of the whole airfoil. In addition the production read takes that deflection from linear theory, far above buckling.
+  Candidate: the rotation of the load-carrying box. Known price (T135, validation_l5_two_way.md): D3 goes to 3.4 - 3.6 pp from OpenFAST and F1 leaves the 5 % band. That is not a reason against it:
+  it removes a compensation already declared, and the linear kinematics (L72) would then show alone.
+  Before the change: (1) the box read has no webs beyond z 112.2 m and falls back to the ring (step at the tip): a continuous definition is needed; (2) the nonlinear blade must tell what the panel
+  does at load; (3) rule written before the coupled runs, N20 and N30, before / after table. src/ is not touched while the full suite 11803747 runs.
