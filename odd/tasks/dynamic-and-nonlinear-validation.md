@@ -435,3 +435,6 @@ Tracked case files without these keys are pinned to the old values, so that a st
   first load level. Cause: the residual has a round-off floor of about 2e-8 to 4e-8 of the FULL load, and the closing tolerance is 1e-6 of the APPLIED load, so below about 4 % of the load it cannot be met. Moving the
   origin (L82) was enough for one mesh only. Tolerance unchanged; first level is now 5 % (tip) and 6.25 % (whole blade); the rule of the study does not use the dropped level. Replaced by 11803827 and 11803828; the closed-tip
   check is resubmitted. Its linear part (L82) stands; its nonlinear part has no result yet.
+- L84 (2026-12-30) PORT CHECK, N20 (job 11803826): the frozen production code plus the ported read gives the twists of the reviewed version on the stored production field, 53 strips, largest difference 1.5e-13 deg (`flat_cut`)
+  and 4.7e-13 deg (`box_cut`); strip 0 reads the ring in both. The production runs of T126 can therefore be the partners on N20; N30 is queued. Cases, script and draft rule of the two coupled runs: `logs/l5_twoway/boxcut/`
+  (not sealed, not launched: they wait for the tip study).
