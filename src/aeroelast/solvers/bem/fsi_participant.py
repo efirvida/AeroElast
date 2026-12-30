@@ -318,6 +318,7 @@ from aeroelast.models.blade.aerodynamics import (
     BladeAero,
     load_blade_aero,
 )
+from aeroelast.solvers.bem.box_cut import BoxCut
 from aeroelast.solvers.bem.engine import BEMResult, BEMSolver
 from aeroelast.solvers.bem.force_projection import (
     RING_EDGE_SLOPE,
@@ -352,7 +353,8 @@ SECTION_WEIGHTS_EQUAL_NO_SKIN_EDGES = "equal_nodal_no_skin_edges"
 TWIST_ESTIMATOR_RING = "ring"
 TWIST_ESTIMATOR_BOX_SKIN = "box_skin"
 TWIST_ESTIMATOR_FLAT_CUT = "flat_cut"
-TWIST_ESTIMATORS = (TWIST_ESTIMATOR_RING, TWIST_ESTIMATOR_BOX_SKIN, TWIST_ESTIMATOR_FLAT_CUT)
+TWIST_ESTIMATOR_BOX_CUT = "box_cut"
+TWIST_ESTIMATORS = (TWIST_ESTIMATOR_RING, TWIST_ESTIMATOR_BOX_SKIN, TWIST_ESTIMATOR_FLAT_CUT, TWIST_ESTIMATOR_BOX_CUT)
 #: A strip ring with no junction window of its own borrows the window of the nearest ring that has one within this span distance [m]
 #: (the web chord positions vary slowly along the span; the ``WINDOW_BORROW_M`` of ``tools/l5tw_t33_twist_diag.py``).
 BOX_SKIN_WINDOW_BORROW_M = 1.0
@@ -399,6 +401,22 @@ def skin_corner_rows(mesh: MeshModel) -> np.ndarray:
         elif element.element_type in (ElementType.quad, ElementType.quad8, ElementType.quad9):
             rows.append([index[node_id] for node_id in element.node_ids[:4]])
     return np.asarray(rows, dtype=np.intp).reshape(-1, 4)
+
+
+def web_junction_edges(mesh: MeshModel, full: MeshModel) -> np.ndarray:
+    """``(J, 2)`` edges shared by a skin and a shear-web element (the web junction lines), as node indices of the coupling mesh ``mesh``.
+
+    ``full`` is the shell mesh that still has its webs; ``mesh`` keeps the skin nodes, so every junction node is in both.
+    """
+    index = mesh.node_id_to_index
+    to_coupling = np.array([index.get(node.id, -1) for node in full.nodes], dtype=np.intp)
+    web = np.sort(to_coupling[mesh_corner_edges(full, _web_elements(full))].reshape(-1, 2), axis=1)
+    corners = skin_corner_rows(mesh)
+    cycle = np.where(corners < 0, corners[:, :1], corners)
+    skin = np.sort(np.stack([cycle, np.roll(cycle, -1, axis=1)], axis=-1).reshape(-1, 2), axis=1)
+    n = len(mesh.nodes)
+    web = web[web[:, 0] >= 0]
+    return web[np.isin(web[:, 0] * n + web[:, 1], skin[:, 0] * n + skin[:, 1])]
 
 
 @dataclass
@@ -657,6 +675,7 @@ class BEMFSIParticipant:
     _strip_cut_operators: list[tuple[np.ndarray, np.ndarray] | None] | None = None
     #: Strips that read the ring although ``flat_cut`` is on: no skin element is cut at the strip centre (fixed at construction).
     flat_cut_fallback_strips: tuple[int, ...] = ()
+    box_cut_fallback_strips: tuple[int, ...] = ()
     #: ``output.write_vtu``: per-window ``fields.vtu`` / ``bem_sections.vtu`` / ``results.pvd`` (L30: a 6000-window run is
     #: ~21 GB).  Class-level so that a participant built without ``__init__`` keeps the historical "write".
     _write_vtu: bool = True
@@ -1754,6 +1773,9 @@ class BEMFSIParticipant:
         self._strip_cut_operators = None
         self.flat_cut_fallback_strips = ()
         mode = twist_estimator_mode(self._bem_cfg)
+        if mode == TWIST_ESTIMATOR_BOX_CUT:
+            self._init_box_cut()
+            return
         if mode == TWIST_ESTIMATOR_FLAT_CUT:
             self._init_flat_cut()
         if mode != TWIST_ESTIMATOR_BOX_SKIN:
@@ -1864,6 +1886,53 @@ class BEMFSIParticipant:
                 "BEM twist estimator flat_cut: no skin element is cut at the centre of strips %s; they read the ring (production) "
                 "estimator",
                 list(self.flat_cut_fallback_strips),
+            )
+
+    def _init_box_cut(self) -> None:
+        r"""Fix the box read of every strip for ``bem.twist_estimator: box_cut``, once, on the reference geometry.
+
+        Strip ``k`` reads :meth:`box_cut.BoxCut.operator` at ``_strip_centres[k]``, the height ``flat_cut`` uses.  The web junction lines come
+        from the full shell mesh (``viz_mesh``; the coupling mesh has lost its webs), the chordwise direction is ``normal x span``.  A strip
+        whose centre the skin does not reach (strip 0 of the gmsh blades: the plane only touches the root ring) reads the ring, is
+        listed in ``box_cut_fallback_strips`` and a WARNING names it.
+
+        ``ValueError`` where the key could not act: no shear-web element set, no section with two webs, no tip cap (``TipCapEls``: without it no
+        section holds its shape beyond the webs), or no strip with a box.
+        """
+        if not _web_elements(self._viz_mesh):
+            raise ValueError(
+                "bem.twist_estimator: box_cut needs the shear webs: the mesh has no web element set (allWebEls / *_SW), so there is no box"
+            )
+        cap = self._viz_mesh.element_sets.get("TipCapEls")
+        index = self._mesh.node_id_to_index
+        closed = [] if cap is None else [index[i] for element in cap.elements for i in element.node_ids if i in index]
+        if not closed:
+            raise ValueError("bem.twist_estimator: box_cut needs the tip cap (element set TipCapEls): beyond the webs only a closed tip holds its shape")
+        box = BoxCut(
+            self._ref_coords,
+            skin_corner_rows(self._mesh),
+            web_junction_edges(self._mesh, self._viz_mesh),
+            self._span_dir,
+            np.cross(self._normal_dir, self._span_dir),
+            float(self._mesh_span[closed].min()),
+        )
+        operators = [box.operator(float(centre)) if np.isfinite(centre) else None for centre in self._strip_centres]
+        self._strip_cut_operators = operators
+        self.box_cut_fallback_strips = tuple(k for k, op in enumerate(operators) if op is None)
+        n_read = len(operators) - len(self.box_cut_fallback_strips)
+        if n_read == 0:
+            raise ValueError("bem.twist_estimator: box_cut found no box at any strip centre")
+        logger.info(
+            "BEM twist estimator box_cut: %d of %d strips read the box (cut up to %.2f m, interpolated from there to the tip section at %.2f m)",
+            n_read,
+            len(operators),
+            box.box_end,
+            box.tip_height,
+        )
+        if self.box_cut_fallback_strips:
+            logger.warning(
+                "BEM twist estimator box_cut: no box is cut at the centre of strips %s; they read the ring estimator",
+                list(self.box_cut_fallback_strips),
             )
 
     # -----------------------------------------------------------------------
