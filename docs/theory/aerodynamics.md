@@ -105,16 +105,17 @@ displacement of a set of skin points by least squares, weighted by wall length, 
 \Omega_s = \tfrac12\,(A_{21}-A_{12})
 ```
 
-The three options of `twist_estimator` differ in the points they use.
+The options of `twist_estimator` differ in the points they use.
 
 | Estimator | Points | Valid when | Weak point |
 |---|---|---|---|
 | `flat_cut` (default) | the skin, cut by a plane normal to the span at the strip centre | the mesh carries skin elements; converges better with the mesh than `ring` | includes the local bending of the trailing panel |
 | `ring` | the ring of mesh nodes nearest to the strip centre | also for a node-only mesh | mesh rings are not flat, so the reading depends on the ring chosen: 0.10 to 0.13 deg of error at 0.8 R; includes the trailing panel too |
 | `box_skin` | the skin between the outer shear webs | the webs exist and the question is the rotation of the structural box | without webs, near the tip, it falls back to `ring`, which causes a jump along the span |
+| `box_cut` | the same cut as `flat_cut`, only the walls between the outer shear webs; from one chord before the web ends to the tip, a straight line between the last box section and the capped tip | the blade has two webs and a tip cap | near the tip it is an interpolation, not a reading of each strip; not yet used in a coupled run |
 
-As long as the section keeps its shape, the three agree. Outboard of about 0.7 R on the IEA 15 MW blade they do not: the
-thin trailing panel bends locally, the whole-skin estimators count part of that bending as twist, and `box_skin` does not.
+As long as the section keeps its shape, they agree. Outboard of about 0.7 R on the IEA 15 MW blade they do not: the
+thin trailing panel bends locally, the whole-skin estimators count part of that bending as twist, and `box_skin` and `box_cut` do not.
 The difference is about 1 deg at 0.9 R to 0.95 R. [Known limits](limits.md#2-the-thin-trailing-panel-outboard) explains why
 neither reading can be called correct there.
 

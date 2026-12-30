@@ -339,7 +339,7 @@ The block accepts all the keys of a rotor. The others matter only for `BEMStanda
 | `bem.deformed_precurve` | bool | `true` | `true` | flapwise deflection of the axis |
 | `bem.deformed_presweep` | bool | `true` | `true` | edgewise deflection. `false` also removes the sweep of the undeformed blade |
 | `bem.structural_velocity` | bool | `true` | — | wind relative to the moving blade: the aerodynamic damping. Needs `Velocity` in the preCICE file |
-| `bem.twist_estimator` | `flat_cut`, `ring`, `box_skin` | `flat_cut` | `flat_cut` | how the section rotation is read from the shell. Compare with `box_skin` to see how much the trailing panel matters. [Theory](../theory/aerodynamics.md#section-rotation) |
+| `bem.twist_estimator` | `flat_cut`, `ring`, `box_skin`, `box_cut` | `flat_cut` | `flat_cut` | how the section rotation is read from the shell. Compare with `box_skin` or `box_cut` (continuous up to the tip) to see how much the trailing panel matters. [Theory](../theory/aerodynamics.md#section-rotation) |
 | `bem.twist_feedback_scale` | number | `1.0` | — | factor on the elastic twist. A diagnostic: only 1 is physical |
 | `bem.deformed_load_direction` | bool | `false` | — | the load turns with the deformed axis. Needs `deformed_precurve` |
 | `bem.deformed_moment_axis` | bool | `false` | — | the pitching moment acts about the axis the load is normal to |

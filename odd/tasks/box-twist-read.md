@@ -1,5 +1,8 @@
 # box-twist-read: a section rotation for the BEM that follows the load-carrying box up to the tip
 
+> Sections 1 - 6 were written before any displacement field was read with the new estimator. **The definition of section 4 failed for the part without webs**
+> (criterion C4b) and was replaced after seeing the fields: sections 7 and 8 hold the result and the definition that is implemented.
+
 Branch `fix/boxread`. Origin: `dynamic-and-nonlinear-validation.md` L73 (user decision S21: use what is physically most real or
 consistent; closeness to OpenFAST is not an argument). This work adds an **opt-in** value, `bem.twist_estimator: box_cut`. The default
 (`flat_cut`) and the values `ring` and `box_skin` do not change. No coupled run is launched here.
@@ -85,3 +88,97 @@ the two solutions as well as that of the reads. The same difference is given for
 
 Question on `box_skin` at 0.2 R (+0.15 deg, L305), to be split with the same data: (i) `box_skin` minus `box_cut` isolates the ring path (tilt, node window);
 (ii) `box_cut` minus `flat_cut` is the choice of the support; (iii) the two halves of the antisymmetric part (slope of the caps, relative slide of the caps) show whether the box shears.
+
+## 7. Result of the first definition: rejected beyond the webs
+
+Mean fields of the coupled runs `cut_n20-11800099` and `cut_n30-11800097`; elastic twist in the BEM sense, deg. Files: `logs/box_twist_read/` (`table.md`, `twist.png`,
+`reads_*.json`), tool `tools/boxread_eval.py`.
+
+| z (m) | box window cut there, N20 / N30 | slope of the caps / slide of the caps, N20 | |
+|---|---|---|---|
+| 109.8 | 3.05 / 3.08 | 2.51 / 3.60 | webs still there |
+| 112.2 | 3.41 / 3.48 | 3.24 / 3.59 | web end |
+| 114.6 | **7.59 / 7.59** | **13.0 / 2.2** | no webs |
+| 116.4 | 4.24 / 4.22 | 4.6 / 3.9 | |
+| 117.0 | 3.77 / 3.74 | 3.75 / 3.79 | closed by the tip cap |
+
+- C4b fails: 0.027 deg per cm against 0.01. C7 passed (at least 88 % of the window on carbon) and was the wrong test: lying on the caps is not keeping the shape. Without webs the two caps lean by more than 10 deg
+  as thin plates, while their relative slide stays near 2 deg. A rigid section would give the same value twice.
+- It is not the window: cap edges (option a) give 7.81 at z 114.6 m and web planes held in metres (option b') 7.77. It is not the mesh: N20 and N30 agree to 0.05 deg.
+- It is not torsion: the stored nodal loads and the GJ of the SONATA beam give a beam about 0.1 deg between z 110 m and the tip.
+- The whole skin does not escape it: at z 114.6 m its slope and slide are 8.4 and -0.6 deg; `flat_cut` reads their mean, 3.9.
+
+So **between the web end and the tip cap no local read is a section rotation** in this linear shell. Whether the real blade leans like this is not known: the plates are 4 - 6 mm thick, and linear theory is suspect for them as for the trailing panel.
+
+## 8. Implemented definition (chosen after section 7, on the kinematics above, not on any comparison with OpenFAST)
+
+- Up to the last box section: section 4 unchanged. The last box section is one local chord inboard of the web end (z 110.25 m): the disturbance of an end decays over about the largest
+  dimension of the section (Saint-Venant). Moving it from 109.0 to 111.5 m changes the read there from 3.04 to 3.15 deg (N20).
+- From there to the tip: a straight line in the span coordinate between that section and the section closed by the tip cap, read with the held chord fractions. The cap keeps that section in shape:
+  slope and slide differ there by 0.02 deg (N20 and N30), against 11 deg at z 114.6 m.
+- It is still one fixed linear functional per strip, exact for a rigid motion, with no ring fallback at the tip. It needs the element set `TipCapEls` and raises without it.
+
+Compared with option (c), last rotation plus a twist rate: the line takes the rate from two measured sections, so it returns an imposed smooth twist; a constant value would not (error up to 0.6 deg for the field of C4a).
+
+**Limits of this definition.** (1) Strips 47 - 52 are interpolated, not measured. The line rises 0.70 deg over the last 6.8 m, where a beam would gain about 0.1 deg: the capped tip section really turns by that
+amount in the linear shell, carried by the soft part without webs. A beam-like answer at the tip would be about 3.2 deg instead of 3.8; the difference is the uncertainty of the outer 6 %
+of the span. (2) The rate of twist changes at z 110.25 m (0.02 to 0.10 deg/m); the value does not jump. (3) The box is not rigid either: slope and slide differ by about 1.1 deg at z 110 m, 0.28 at 100 m, 0.01 at 93 m
+and 0.7 at 19 m. The read is the mean, which removes a uniform shear of the box but not a local bend of the caps. (4) The rule asks for two webs, a tip cap and webs longer than one chord.
+
+New criterion, written with this definition and therefore **not** a pre-set one: C8, a distortion between the last box section and the tip section does not change the read (synthetic, 1e-12 rad).
+
+## 9. Results against the criteria
+
+| | result | |
+|---|---|---|
+| C1 | synthetic below 1e-12 rad; 4e-16 rad (N20), 7e-16 rad (N30), all strips | pass |
+| C2 | strip 0 only, both meshes | pass |
+| C3 | synthetic 0; N20 2.03 % at strip 3 (z 7.2 m), below 1.3 % elsewhere; N30 0.98 % | **N20 strip 3 misses the 2 % bound**; it lies inboard of the webs, in the thick root tube, where the read is 0.003 deg. `flat_cut` takes 18 - 25 % |
+| C4a | 0.004 deg on both meshes. On the synthetic blade, whose outer part is 27 % of the span instead of 6 %, the straight line is 0.09 deg from the quadratic field; that test compares with the line | pass on the real meshes |
+| C4b | 0.001 deg per cm | pass with the new definition, fail with the first |
+| C5 | see section 11 | |
+| C6 | N30 - N20 up to z 95.5 m: 0.023 deg (`flat_cut` 0.021) | pass |
+| C6, outside its range | beyond z 95.5 m: 0.041 deg (`flat_cut` 0.060) | reported, no convergence claimed: two meshes, two coupled solutions |
+| C7 | 88 % or more | pass, and shown to be the wrong test (section 7) |
+| C8 | below 1e-12 rad | pass |
+
+Twist per strip near the tip (deg, N20 / N30):
+
+| strip | z (m) | `flat_cut` | `box_skin` | `box_cut` |
+|---|---|---|---|---|
+| 45 | 107.44 | 3.850 / 3.835 | 2.999 / 3.035 | 2.997 / 3.033 |
+| 46 | 109.83 | 3.957 / 3.897 | 3.055 / 3.085 | 3.052 / 3.083 |
+| 47 | 112.22 | 4.536 / 4.574 | 3.425 / 3.487 | 3.272 / 3.285 |
+| 48 | 114.61 | 3.897 / 3.908 | 3.231 / 3.886 | 3.519 / 3.514 |
+| 49 | 115.24 | 3.519 / 3.507 | 3.604 / 3.470 | 3.585 / 3.575 |
+| 50 | 115.82 | 3.339 / 3.322 | 3.376 / 3.285 | 3.646 / 3.631 |
+| 51 | 116.41 | 3.504 / 3.458 | 3.523 / 3.452 | 3.706 / 3.687 |
+| 52 | 116.99 | 3.857 / 3.834 | 3.875 / 3.853 | 3.767 / 3.743 |
+
+The figure shows the sawtooth of `box_skin` and the peak of `flat_cut` at the web end (4.5 deg, then 3.3); `box_cut` has neither.
+
+## 10. The `box_skin` excess at 0.2 R (L305)
+
+Here the mean total field is read; L305 split it by load component, which the stored fields do not allow. At 0.2 R (BEM sense) `flat_cut` +0.024 / +0.023, `box_skin` -0.187 / -0.160, `box_cut` -0.164 / -0.164 deg (N20 / N30).
+
+- The node-ring path of `box_skin` is not the main cause: the clean cut with the same box keeps nearly all of the difference. It does add a mesh error of up to 0.04 deg (strip 8: -0.201 on N20, -0.152 on N30,
+  against -0.165 / -0.166 with `box_cut`).
+- The rest, about 0.19 deg, is the choice of the support. The section does not keep its shape there: at z 19 m the caps slope by -0.51 deg and slide by +0.18; the whole skin gives -0.24 and +0.26.
+  The box is 0.7 m wide in a chord of 5.6 m and 2.6 m high, so its slope comes from a short piece of cap and any local bend of the caps counts fully.
+- Reading: distortion of the section entering the mean, no coding defect found. **Open**: which mechanism bends the caps under the flap force, and which of the two reads is nearer to a rigid rotation inboard of 0.3 R.
+  The argument for the box (it keeps its shape, the panel does not) holds outboard of about 0.7 R; it is **not** shown inboard.
+
+## 11. State of the checks
+
+SEE_CHECKS
+
+## 12. Runs needed before any decision on the default (none was launched)
+
+1. `box_cut` on N20 and N30: the T126 cases `t126_cut_n20` / `t126_cut_n30` with the single line `twist_estimator: box_cut`, 60 s, dead load. The partners exist (T126 `flat_cut`, T135 `box_skin`), so no other run is needed for the table.
+2. Launch form of `scripts/slurm/l5_t135_run.sbatch`: `--nodes=1 --ntasks=8`, `--time=10:00:00` (N20) and `14:00:00` (N30), first a smoke run (`SMOKE=true MAXT=0.4`). That script is tied to its own task: it needs a copy with the new case names,
+   the estimator name, a hashed pre-set and an expected case diff.
+3. Code: a frozen snapshot of commit 137b3dff plus the `box_cut` change, with the extension md5 8d1ae33a..., so that the estimator is the only difference from the partners. HEAD would mix in later changes.
+4. Cost, from the partners (elapsed): N20 4 h 16 min and 4 h 31 min, N30 7 h 00 min and 6 h 57 min. About 11.5 h of run time in all, 8 tasks, 1.3 GB of scratch per run.
+5. Write before launching: health gates of T135, the prediction (inboard of z 110 m the read equals `box_skin` within 0.04 deg on this field, so D1 - D3 and F1 should land near the T135 values; the tip strips differ by up to 0.4 deg but carry little load), and that a
+   row nearer to OpenFAST is not a reason to choose.
+6. Not answered by these runs: the nonlinear deflection of the panel and of the caps beyond the webs, and the inboard question of section 10.

@@ -227,6 +227,87 @@ def run(name: str, cache: Path) -> None:
     print("done", name, flush=True)
 
 
+def table(data: dict) -> str:
+    a, b = data["n20"], data["n30"]
+    z, r = np.array(a["centre_m"]), np.array(a["ref_r_m"])
+    get = lambda d, key: np.array([np.nan if v is None else v for v in (d["elastic_deg"][key] if key in ESTIMATORS else d[key])], dtype=float)  # noqa: E731
+    lines = ["# Section rotation of the stored runs, read four ways", "",
+             "Elastic twist added to the BEM twist (deg). Mean field of the coupled runs " + " and ".join(f"`{d['run']}`" for d in (a, b)) + ", whose BEM was fed by `flat_cut`.",
+             "Slope and slide are the two halves of the box read at the strip itself; `box at strip` is their mean, the read that was rejected beyond the webs.", "",
+             "| strip | z (m) | r/R | flat_cut N20 / N30 | box_skin N20 / N30 | **box_cut** N20 / N30 | N30 - N20: flat_cut | box_cut | box at strip N20 | slope / slide N20 |", "|" + "---|" * 10]
+    f, s_, c = (tuple(get(d, e) for d in (a, b)) for e in ("flat_cut", "box_skin", "box_cut"))
+    local, slope, slide = (get(a, k) for k in ("local_deg", "box_slope_deg", "box_slide_deg"))
+    mark = lambda k: "*" if k in a["fallback"]["box_skin"] else ""  # noqa: E731
+    for k in range(len(z)):
+        lines.append(f"| {k} | {z[k]:.2f} | {r[k] / R_ROTOR:.3f} | {f[0][k]:+.3f} / {f[1][k]:+.3f} | {s_[0][k]:+.3f}{mark(k)} / {s_[1][k]:+.3f} | **{c[0][k]:+.3f}** / {c[1][k]:+.3f} "
+                     f"| {f[1][k] - f[0][k]:+.3f} | {c[1][k] - c[0][k]:+.3f} | {local[k]:+.3f} | {slope[k]:+.3f} / {slide[k]:+.3f} |")
+    lines += ["", "`*` = the strip has no box in `box_skin` on N20 and reads the whole ring.", "", "At stations (interpolated on the strips):", "",
+              "| r/R | " + " | ".join(f"{e} N20 / N30" for e in ESTIMATORS) + " |", "|" + "---|" * 5]
+    for station in (0.2, 0.3, 0.4, 0.6, 0.7, 0.8, 0.9, 0.95):
+        lines.append(f"| {station} | " + " | ".join(" / ".join(f"{np.interp(station * R_ROTOR, r, get(d, e)):+.3f}" for d in (a, b)) for e in ESTIMATORS) + " |")
+    lines += ["", "Criteria (`odd/tasks/box-twist-read.md`):", "", "| | N20 | N30 |", "|---|---|---|"]
+    both = lambda title, fun: lines.append(f"| {title} | {fun(a)} | {fun(b)} |")  # noqa: E731
+    both("re-read `flat_cut` minus the twist the run was fed, max (deg)", lambda d: f"{d['fed_minus_reread_deg']:.4f}")
+    both("C1 rigid motion, `box_cut`, max error (rad)", lambda d: f"{max(d['rigid_error_rad']['box_cut']):.1e}")
+    both("C2 strips on the ring", lambda d: str(d["fallback"]["box_cut"]))
+    both("C3 trailing panel read, strips up to the last box section, max (% of phi; strip)", lambda d: "{:.2f} (strip {})".format(*max((abs(v), k) for k, v in enumerate(d["leak_pct"]) if v is not None and d["centre_m"][k] <= d["box_end_m"])))
+    both("C3 at the last box section / at the tip section (% of phi)", lambda d: f"{d['anchors']['box_end']['leak_pct']:.2f} / {d['anchors']['tip']['leak_pct']:.2f}")
+    both("the same for `flat_cut`, range (% of phi)", lambda d: "{:.1f} - {:.1f}".format(min(v for v in d["leak_flat_pct"] if v is not None), max(v for v in d["leak_flat_pct"] if v is not None)))
+    both("C4a smooth imposed twist, `box_cut`, max error (deg)", lambda d: f"{np.abs(d['smooth_error_deg']['box_cut']).max():.4f}")
+    both("C4b change per cm across the web end, max (deg)", lambda d: f"{np.abs(np.diff(d['sweep']['box_cut_deg'])).max():.4f}")
+    both("C6 abs(N30 - N20), strips up to z 95.5 m: `box_cut` / `flat_cut`, max (deg)", lambda d: f"{np.abs(c[1] - c[0])[z <= 95.51].max():.3f} / {np.abs(f[1] - f[0])[z <= 95.51].max():.3f}" if d is a else "")
+    both("the same, strips beyond z 95.5 m", lambda d: f"{np.abs(c[1] - c[0])[z > 95.51].max():.3f} / {np.abs(f[1] - f[0])[z > 95.51].max():.3f}" if d is a else "")
+    both("last box section, tip section (m)", lambda d: f"{d['box_end_m']:.2f}, {d['tip_height_m']:.2f}")
+    for label in ("box_end", "tip"):
+        both(f"box slope / slide at the {'last box' if label == 'box_end' else 'tip'} section (deg)", lambda d, label=label: "{slope_deg:+.3f} / {slide_deg:+.3f}".format(**d["anchors"][label]))
+        both("whole skin slope / slide there (deg)", lambda d, label=label: "{skin_slope_deg:+.3f} / {skin_slide_deg:+.3f}".format(**d["anchors"][label]))
+    both("box read against the height of the last box section (deg)", lambda d: ", ".join(f"{h} m {v:+.3f}" for h, v in d["box_end_sensitivity_deg"].items()))
+    both("twist a SONATA beam gains from there to the tip, T / GJ (deg, magnitude)", lambda d: f"{d['beam_twist_beyond_box_end_deg']:.3f}")
+    return "\n".join(lines) + "\n"
+
+
+def figure(data: dict, path: Path) -> None:
+    import matplotlib
+
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    ink, soft, colour = "#191919", "#666666", {"box_cut": "#257de0", "flat_cut": "#f47230", "box_skin": "#00b894"}
+    plt.rcParams |= {"font.size": 9, "axes.edgecolor": soft, "axes.labelcolor": ink, "xtick.color": soft, "ytick.color": soft, "text.color": ink}
+    fig, (left, right) = plt.subplots(1, 2, figsize=(12, 5), width_ratios=(1.25, 1), layout="constrained")
+    for name, style in (("n20", "-"), ("n30", "--")):
+        d = data[name]
+        z = np.array(d["centre_m"])
+        for estimator in ("flat_cut", "box_skin", "box_cut"):
+            y = np.array(d["elastic_deg"][estimator])
+            left.plot(z, y, style, color=colour[estimator], lw=1.8, label=f"{estimator}, {name.upper()}")
+            right.plot(z[z > 98], y[z > 98], style, color=colour[estimator], lw=1.8, marker="o" if name == "n20" else None, ms=4)
+        right.plot(d["fine"]["height_m"], d["fine"]["local_deg"], style, color="#9c9c9c", lw=1.4, label=f"box window cut at every height (rejected), {name.upper()}")
+    left.set(title="Whole span", xlabel="span coordinate z (m)", ylabel="elastic twist fed to the BEM (deg)")
+    right.set(title="Outer 19 m", xlabel="span coordinate z (m)", xlim=(98, 117.5))
+    right.axvline(data["n20"]["web_heights_m"][1], color=soft, lw=0.8, ls=":")
+    right.text(data["n20"]["web_heights_m"][1] + 0.15, 0.6, "webs end", ha="left", color=soft)
+    right.axvline(data["n20"]["box_end_m"], color=soft, lw=0.8, ls=":")
+    right.text(data["n20"]["box_end_m"] - 0.15, 1.1, "last box section read", ha="right", color=soft)
+    right.set_ylim(0, 9)
+    for axes in (left, right):
+        axes.grid(color="#e6e6e6", lw=0.6)
+        axes.set_axisbelow(True)
+        axes.spines[["top", "right"]].set_visible(False)
+        axes.legend(frameon=False, loc="upper left")
+    fig.savefig(path, dpi=130)
+
+
+def report(cache: Path, out: Path) -> None:
+    data = {name: json.loads((cache / f"reads_{name}.json").read_text()) for name in RUNS}
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "table.md").write_text(table(data))
+    for name in RUNS:
+        (out / f"reads_{name}.json").write_text((cache / f"reads_{name}.json").read_text())
+    figure(data, out / "twist.png")
+    print((out / "table.md").read_text())
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("action", choices=("run", "report"))
