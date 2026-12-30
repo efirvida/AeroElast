@@ -393,3 +393,6 @@ Tracked case files without these keys are pinned to the old values, so that a st
   -0.170 at 0.025, -0.171 at 0.05, -0.170 at 0.0625, against -0.213 for the beam: ratio 0.80 long before buckling. Independent of the mesh (N20 -0.01064, N30 -0.01059 deg at 0.0625).
   (b) After buckling the ratio falls further (0.53 at 0.15, 0.62 at 0.30, N20 only). (a) is therefore not buckling, not the mesh and not the load step; its cause is NOT identified. Candidates to test:
   the tip structure (no webs beyond z 112.2 m, twist read at the web nodes), and the stiffness of our shell outboard against the SONATA beam (GJ -14 % at 93.6 m, -9.4 / -25.6 % further out).
+- S22 (user, 2026-12-30): do in parallel what does not overlap. Also: the list of open items barely shrinks. Closure now depends on five items only: shear sign on the nonlinear shell, the BEM twist read,
+  the triangle defect, full suite + merge, report. The rest goes to the report as it stands (explained / not explained), reopened only on evidence of an error in our code.
+  Running: worktree fem-shell-triangle (branch fix/triangle), worktree fem-shell-boxread (branch fix/boxread). Done: cause of the sign change in chapter 7 of the report (table and figure `shear_twist_offset`).

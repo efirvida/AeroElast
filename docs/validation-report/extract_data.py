@@ -1151,6 +1151,12 @@ def chapter_shear() -> None:
         rows.append(dict(station=station, linear=f"{linear:+.3f}", nonlinear=f"{nonlinear:+.3f}", openfast=f"{(c / load).real * abs(load):+.3f}"))
     write("shear_beam_increment", rows)
 
+    # Twist under the oscillating edgewise load of an unloaded cantilever, its axis moved towards the working shape (tools/edge_torsion_lever.py).
+    lever, rows = (ROOT / "logs/shell_shear_sign/edge_torsion_lever.txt").read_text(), []
+    for offset, values in re.findall(r"tip offset from the root axis\s+(\S+) m\s+twist \[(.*?)\]", lever):
+        rows.append(dict(offset=f"{float(offset):+.1f}") | {f"r{k}": f"{float(v):+.3f}" for k, v in zip((40, 60, 80, 90), values.split(","))})
+    write("shear_twist_offset", rows)
+
     # Our BEM driven by recorded motions of the blade (logs/dyn_shear/replay.py), against the loads of quasi-steady OpenFAST.
     replay, rows = json.loads((SHEAR / "replay.json").read_text()), []
     for key, name in (("rigid", "none, rigid blade"), ("OpenFAST motion", "OpenFAST"), ("our twist, mean and oscillation", "OpenFAST, twist from this code"),
@@ -1847,6 +1853,8 @@ TABLES = {
         ("Radius over tip radius", "station"), ("Coupled run, N20, deg", "n20"), ("Linear shell, flap and edge loads, deg", "static_shell"),
         ("with pitching moment, deg", "static_shell_moment"), ("Linear beam, flap and edge loads, deg", "static_beam"),
         ("with pitching moment, deg", "static_beam_moment")]),
+    "shear_twist_offset": ("shear_twist_offset", None, [
+        ("Tip offset from the root axis, m (positive: downwind)", "offset"), ("Twist at 0.4 R, deg", "r40"), ("0.6 R", "r60"), ("0.8 R", "r80"), ("0.9 R", "r90")]),
     "shear_beam_increment": ("shear_beam_increment", None, [
         ("Radius over tip radius", "station"), ("Beam, linear, deg", "linear"), ("Beam, nonlinear, deg", "nonlinear"),
         ("Coupled OpenFAST, quasi-steady, deg", "openfast")]),

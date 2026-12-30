@@ -769,6 +769,24 @@ def shear_twist() -> None:
     save(fig, "shear_twist")
 
 
+def shear_twist_offset() -> None:
+    rows = read("shear_twist_offset")
+    fig, ax = plt.subplots(figsize=(7.6, 4.8))
+    x = col(rows, "offset")
+    for key, label, c, marker in (("r60", "0.6 R", BLUE, "o"), ("r80", "0.8 R", ORANGE, "s")):
+        ax.plot(x, col(rows, key), marker=marker, color=c, lw=1.8, label=label)
+    ax.axhline(0, color=GREY, lw=0.8)
+    ax.axvline(0, color=GREY, lw=0.8, ls=":")
+    for at, text, side in ((x[0], "shape as built", "left"), (x[-1], "shape under the mean load", "right")):
+        ax.axvline(at, color=GREY, lw=0.8, ls="--")
+        ax.annotate(text, (at, -0.235 if side == "left" else 0.03), xytext=(5 if side == "left" else -5, 0), textcoords="offset points", ha=side, fontsize=9)
+    ax.set_xlabel("tip offset from the root axis, m (positive: downwind)")
+    ax.set_ylabel("twist under the oscillating edgewise load, deg\n(positive: nose-up)")
+    ax.legend(title="radius")
+    fig.tight_layout()
+    save(fig, "shear_twist_offset")
+
+
 def nonlinear_panel() -> None:
     """The thin trailing panel along the converged states, and the two signs of a limit point."""
     rows = read("nonlinear_states")
@@ -849,6 +867,6 @@ if __name__ == "__main__":
                  blade_tip_region,
                  blade_torsion, blades_calculix, blades_vs_deck, blades_stiffness, blades_loads, aero_rotor, aero_span, aero_pitch,
                  analytic_rotation, analytic_divergence, coupled_twist, coupled_loads, coupled_deflection, coupled_history,
-                 shear_rigid, shear_increment, shear_errors, shear_twist, nonlinear_panel, nonlinear_together):
+                 shear_rigid, shear_increment, shear_errors, shear_twist, shear_twist_offset, nonlinear_panel, nonlinear_together):
         draw()
     print(f"{len(list(OUT.glob('*.png')))} figures in {OUT.name}/")

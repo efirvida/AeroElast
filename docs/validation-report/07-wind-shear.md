@@ -221,9 +221,34 @@ difference between the linear beam and OpenFAST at both 0.6 R and 0.8 R.
 
 <!-- end table -->
 
-It removes nearly 90 % of it at both. The last column is the part of the coupled result that moves with the thrust. The reason is geometric: under the mean
-load the tip is bent about 14 m downwind, and on a bent blade every change of the edge and flap loads acts with a lever arm that twists the sections
-nose-down. A linear model has no such lever arm.
+It removes nearly 90 % of it at both. The last column is the part of the coupled result that moves with the thrust.
+
+**The reason is the shape of the blade.** An edgewise load twists the inner sections because the outer part of the blade does not lie on their axis. This blade is built curved
+upwind, with the tip 4 m in front of the root axis; there the oscillating edgewise load turns the sections nose-up. Under the mean load the tip lies 10.7 m behind that axis. The lever arm has changed
+side, and the same load turns the sections nose-down. A linear model always computes with the shape as built.
+
+To test this, we moved only the axis of an unloaded blade from one shape towards the other, and applied the same oscillating edgewise load each time. This is a separate short calculation from
+statics, with the section stiffness of the reference, and uses neither BeamDyn nor the shell:
+
+<!-- table: shear_twist_offset -->
+
+| Tip offset from the root axis, m (positive: downwind) | Twist at 0.4 R, deg | 0.6 R | 0.8 R | 0.9 R |
+|---|---:|---:|---:|---:|
+| -4.0 | +0.042 | +0.101 | +0.133 | +0.142 |
+| -0.3 | +0.016 | +0.037 | +0.041 | +0.044 |
+| +3.4 | -0.009 | -0.026 | -0.050 | -0.054 |
+| +7.1 | -0.034 | -0.088 | -0.140 | -0.150 |
+| +10.7 | -0.059 | -0.148 | -0.226 | -0.242 |
+
+<!-- end table -->
+
+![Twist under the edgewise load against the offset of the tip](figures/shear_twist_offset.png)
+
+The sign changes when the tip lies one to two metres downwind of the root axis. The shape alone goes too far: with the forces of the mean load also present, the same calculation gives -0.04 deg at 0.6 R and
+-0.07 deg at 0.8 R, close to the -0.03 and -0.06 deg of BeamDyn for the edgewise load.
+
+Gözcü, Barlas and Dou (2023) describe the same mechanism: in a blade curved upwind, the coupling between edgewise load and torsion first falls and then changes sign as the blade bends downwind, and a geometrically linear model
+cannot follow it. One of their examples is the blade of this turbine.
 
 So the difference in twist between our blade and OpenFAST has two parts. The larger one, a half to two thirds, is **the missing geometric nonlinearity**: 0.10 deg at 0.6 R and 0.16 deg at
 0.8 R. The rest, 0.05 to 0.12 deg depending on whether the static or the coupled twist of the shell is used, is the difference between the shell and a linear beam: the shell also twists when it is bent flapwise. We attribute that to the taper of the blade, which the
@@ -376,6 +401,8 @@ The runs were made with the same earlier version of the code as those of chapter
 
 - O. Gözcü, D. R. Verelst, *The effects of blade structural model fidelity on wind turbine load analysis and computation time*, Wind Energy Science 5, 503-517, 2020.
   [doi:10.5194/wes-5-503-2020](https://doi.org/10.5194/wes-5-503-2020)
+- O. Gözcü, E. Barlas, S. Dou, *A correction method for large deflections of cantilever beams with a modal approach*, Wind Energy Science 8, 109-124, 2023.
+  [article](https://wes.copernicus.org/articles/8/109/2023/)
 - J. G. Leishman, T. S. Beddoes, *A semi-empirical model for dynamic stall*, Journal of the American Helicopter Society 34(3), 3-17, 1989. The unsteady airfoil models of AeroDyn
   descend from this work.
 - OpenFAST, <https://github.com/OpenFAST/openfast>, with the documentation of AeroDyn.
