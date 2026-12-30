@@ -417,3 +417,5 @@ Tracked case files without these keys are pinned to the old values, so that a st
   the corotational tool used now does not have this defect. Remaining 3 - 6 % not analysed.
   Same day: the closing iterations of `settle` were cut at 14 and sent the N20 main run back to the viscous steps at 30 % (residual 1.9e-6 at the cut); cap now 30, tolerance unchanged, 32 tests pass. The two running
   jobs keep the old cap; N30 (pending) gets the new one.
+- L80 (2026-12-30) PATH CHECK at 30 % of the load, N20: the main run (step 0.04) reaches the state of the half-step run (step 0.02): E, F, M twists equal to the decimals stored at 0.4 - 0.95 R, both with 0 negative
+  eigenvalues. Two independent agreements beyond buckling (15 and 30 %). The half-step run is settling at 50 % (1 negative eigenvalue left).
