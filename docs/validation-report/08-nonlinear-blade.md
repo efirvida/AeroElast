@@ -11,6 +11,11 @@ described in [chapter 6](06-coupled-rotor.md#why-the-agreement-is-partly-luck) t
 This chapter is short, and has no pass or fail. It is here because a calculation that stops is a result too, and because it shows where the linear
 model of this blade is weakest.
 
+> **Warning: the numbers of this chapter are being replaced.** After these runs we found an error in the triangular element of the nonlinear formulation used here: it produced a false force when it
+> rotated. The mesh has about 160 triangles among 39,648 elements. On a simplified blade with the same mesh, that was enough to make the loss of tip deflection by nonlinearity 22 % larger than in CalculiX;
+> with the corrected element the difference is 5 %. We do not know how much it moved the loads of 86 % and 4.9 % given below. The linear and the coupled runs of the other chapters do not use this formulation.
+> A new calculation, with a method free of this error, is under way.
+
 ## Why it matters
 
 Chapters 6 and 7 trace the errors of the coupled rotor to two limits of a linear shell. It leaves out the twist that comes from bending the blade far out
