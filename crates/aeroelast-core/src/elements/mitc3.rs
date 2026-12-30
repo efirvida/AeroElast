@@ -1613,6 +1613,7 @@ mod tests {
     use crate::elements::corotational_utils;
     use crate::materials::isotropic::IsotropicMaterial;
     use crate::materials::Material;
+    use nalgebra::Rotation3;
 
     /// Build a simple flat right-triangle in the XY plane.
     /// Nodes: (0,0,0), (1,0,0), (0,1,0)
@@ -2386,6 +2387,154 @@ mod tests {
                 error < 1e-9,
                 "Gauss point {gp}: smoothed strain {strain:?} != {expected:?} (rel {error:.3e})"
             );
+        }
+    }
+
+    // ------------------------------------------------------------------
+    // Nonlinear path: objectivity and tangent consistency
+    // ------------------------------------------------------------------
+
+    /// Objectivity bound, relative to the force of a 0.1 % stretch. Round-off of the membrane
+    /// term (`eps |C| h` against `1e-3 |C| h`) is about 1e-12.
+    const TOL_OBJECTIVITY: f64 = 1e-11;
+
+    const FLAT_TRI: [f64; 9] = [0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.3, 0.8, 0.0];
+    const TILTED_TRI: [f64; 9] = [0.1, 0.0, 0.2, 1.1, 0.1, 0.4, 0.3, 0.9, 0.5];
+
+    /// Triangles under test: flat and tilted, with and without membrane-bending coupling.
+    fn nonlinear_cases() -> Vec<(&'static str, [f64; 9], Mitc3Precomputed)> {
+        let h = 0.01;
+        let iso = IsotropicMaterial::new(70.0e9, 0.3, 2700.0).constitutive(h, 5.0 / 6.0);
+        let mut coupled = iso.clone();
+        // Unsymmetric section, anisotropic coupling; stays positive definite.
+        coupled.cb_coupling = Matrix3::new(1.0, 0.2, 0.1, 0.2, -0.5, 0.05, 0.1, 0.05, 0.3)
+            * (iso.cm[(0, 0)] * h / 10.0);
+        let mut out = Vec::new();
+        for (name, c) in [("flat", FLAT_TRI), ("tilted", TILTED_TRI)] {
+            out.push((name, c, Mitc3Precomputed::new(&c, iso.clone(), h, 70.0e9, 1.0)));
+            out.push((name, c, Mitc3Precomputed::new(&c, coupled.clone(), h, 70.0e9, 1.0)));
+        }
+        out
+    }
+
+    fn stretch_force(pre: &Mitc3Precomputed, c: &[f64; 9]) -> f64 {
+        let mut u = Vec18::zeros();
+        for i in 0..3 {
+            for k in 0..3 {
+                u[6 * i + k] = 1.0e-3 * c[3 * i + k];
+            }
+        }
+        compute_fint_global(pre, &u, true).norm()
+    }
+
+    /// Rotation axes, in global components: the two in-plane ones, the normal, one oblique.
+    fn rotation_axes(pre: &Mitc3Precomputed) -> [Vector3<f64>; 4] {
+        let to_global = pre.t3.transpose();
+        [
+            to_global * Vector3::x(),
+            to_global * Vector3::y(),
+            to_global * Vector3::z(),
+            to_global * Vector3::new(1.0, 2.0, -1.0).normalize(),
+        ]
+    }
+
+    /// The motion `x -> Q (X + u)`, `R_i -> Q R_i` of a state `u`.
+    fn superpose_rotation(c: &[f64; 9], u: &Vec18, q: &Rotation3<f64>) -> Vec18 {
+        let mut out = Vec18::zeros();
+        for i in 0..3 {
+            let x0 = Vector3::new(c[3 * i], c[3 * i + 1], c[3 * i + 2]);
+            let ui: Vector3<f64> = u.fixed_rows::<3>(6 * i).into_owned();
+            let ri = Rotation3::from_scaled_axis(u.fixed_rows::<3>(6 * i + 3).into_owned());
+            out.fixed_rows_mut::<3>(6 * i).copy_from(&(q * (x0 + ui) - x0));
+            out.fixed_rows_mut::<3>(6 * i + 3).copy_from(&(q * ri).scaled_axis());
+        }
+        out
+    }
+
+    /// A strained state with different finite rotations at the three nodes.
+    fn deformed_state() -> Vec18 {
+        Vec18::from_column_slice(&[
+            0.01, -0.02, 0.05, 0.30, -0.20, 0.10, //
+            -0.03, 0.01, 0.12, 0.10, -0.45, 0.25, //
+            0.02, 0.04, -0.08, 0.50, -0.10, -0.15,
+        ])
+    }
+
+    #[test]
+    fn nonlinear_rigid_rotation_gives_no_internal_force() {
+        let mut worst = (0.0_f64, String::new());
+        for (name, c, pre) in nonlinear_cases() {
+            let scale = stretch_force(&pre, &c);
+            for (k, axis) in rotation_axes(&pre).iter().enumerate() {
+                for angle in [1.0e-3, 0.05, 0.2, 1.0, 2.5] {
+                    let q = Rotation3::from_scaled_axis(axis * angle);
+                    let u = superpose_rotation(&c, &Vec18::zeros(), &q);
+                    let rel = compute_fint_global(&pre, &u, true).norm() / scale;
+                    if rel > worst.0 {
+                        worst = (rel, format!("{name}, axis {k}, {angle} rad"));
+                    }
+                }
+            }
+        }
+        assert!(worst.0 < TOL_OBJECTIVITY, "false force {:.3e} at {}", worst.0, worst.1);
+    }
+
+    /// A rigid rotation superposed on a DEFORMED state only rotates the nodal forces. A rotation
+    /// from rest leaves the curvature at zero, so it cannot see a non-objective bending term.
+    #[test]
+    fn nonlinear_force_rotates_with_a_deformed_element() {
+        let mut worst = 0.0_f64;
+        for (_, c, pre) in nonlinear_cases() {
+            let u = deformed_state();
+            let f = compute_fint_global(&pre, &u, true);
+            for axis in rotation_axes(&pre) {
+                let q = Rotation3::from_scaled_axis(axis * 0.7);
+                let fq = compute_fint_global(&pre, &superpose_rotation(&c, &u, &q), true);
+                for i in 0..3 {
+                    let expected = q * f.fixed_rows::<3>(6 * i).into_owned();
+                    let got = fq.fixed_rows::<3>(6 * i).into_owned();
+                    worst = worst.max((got - expected).norm() / f.norm());
+                }
+            }
+        }
+        assert!(worst < TOL_OBJECTIVITY, "force is not objective: {worst:.3e}");
+    }
+
+    #[test]
+    fn nonlinear_tangent_is_the_symmetric_derivative_of_the_force() {
+        let mut large = deformed_state();
+        large *= 3.0; // nodal rotations up to 1.6 rad
+        for (name, c, pre) in nonlinear_cases() {
+            let q = Rotation3::from_scaled_axis(Vector3::new(0.4, -0.3, 0.5));
+            let rotated = superpose_rotation(&c, &deformed_state(), &q);
+            for u in [Vec18::zeros(), deformed_state(), rotated, large] {
+                let kt = compute_kt_global(&pre, &u);
+                let mut fd = Mat18::zeros();
+                let step = 1.0e-3;
+                for j in 0..18 {
+                    // Fourth-order central difference.
+                    let f = |a: f64| {
+                        let mut v = u;
+                        v[j] += a * step;
+                        compute_fint_global(&pre, &v, true)
+                    };
+                    let d = (8.0 * (f(1.0) - f(-1.0)) - (f(2.0) - f(-2.0))) / (12.0 * step);
+                    fd.set_column(j, &d);
+                }
+                let err = (kt - fd).norm() / kt.norm();
+                let asym = (fd - fd.transpose()).norm() / kt.norm();
+                assert!(err < 1.0e-9, "{name}: tangent against differences {err:.3e}");
+                assert!(asym < 1.0e-9, "{name}: derivative of the force is not symmetric {asym:.3e}");
+            }
+        }
+    }
+
+    #[test]
+    fn nonlinear_path_linearizes_to_the_element_stiffness() {
+        for (name, _, pre) in nonlinear_cases() {
+            let k0 = compute_ke_global(&pre);
+            let err = (compute_kt_global(&pre, &Vec18::zeros()) - k0).norm() / k0.norm();
+            assert!(err < 1.0e-13, "{name}: K_T(0) against K_0 {err:.3e}");
         }
     }
 }
