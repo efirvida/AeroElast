@@ -389,3 +389,7 @@ Tracked case files without these keys are pinned to the old values, so that a st
   Open: the shortfall outboard of 0.7 R; it already exists before buckling at 0.9 R (0.80), so buckling cannot be its only cause.
 - **L75 (2026-12-30) PATH CHECK at 15 % of the load, N20 (gate G6, partial):** the main run (step 0.04, 11803707) and the half-step run (step 0.02, 11803703) end in the same stable state beyond
   buckling: E, F, M twists equal to the four decimals stored at 0.4 - 0.95 R (no difference to 0.01 % of the linear value). G6 asks for the comparison at the loads used by the verdict; it is repeated there.
+- **L76 (2026-12-30) THE SHORTFALL AT 0.9 R HAS TWO PARTS (from states already stored).** (a) Present from the first load and proportional to it: change under E at 0.9 R per unit of load fraction
+  -0.170 at 0.025, -0.171 at 0.05, -0.170 at 0.0625, against -0.213 for the beam: ratio 0.80 long before buckling. Independent of the mesh (N20 -0.01064, N30 -0.01059 deg at 0.0625).
+  (b) After buckling the ratio falls further (0.53 at 0.15, 0.62 at 0.30, N20 only). (a) is therefore not buckling, not the mesh and not the load step; its cause is NOT identified. Candidates to test:
+  the tip structure (no webs beyond z 112.2 m, twist read at the web nodes), and the stiffness of our shell outboard against the SONATA beam (GJ -14 % at 93.6 m, -9.4 / -25.6 % further out).
