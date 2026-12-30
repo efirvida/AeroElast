@@ -108,7 +108,7 @@ a hundred times above our limit. **This does not show that there is no such stat
 | 4.62 | 4.72 | 2.37 | 0.1547 | 0.115 | - |
 | 4.81 | 5.49 | 4.13 | 0.1547 | 0.105 | 0.128 |
 | 4.86 | 5.86 | 7.97 | 0.1546 | 0.0684 | 0.0684 |
-| 4.87 | 6.02 | 13.68 | 0.1546 | - | - |
+| 4.87 | 6.02 | 13.68 | 0.1546 | 0.044 | 0.044 |
 
 <!-- end table -->
 
@@ -130,7 +130,8 @@ grows thirteenfold over the same range (table).
 
 The stiffness tells the same story, with one complication: two places compete. At 4.6 % and 4.8 % of the loads the softest pattern sits 104 m from the root. The pattern of the panel at 95 m is
 stiffer at 4.8 %, but it falls faster, and at 4.86 % it is the softest of all. Its square, followed on its own, reaches zero at 4.88 %, the same load as the
-speed of the panel gives (right). It rests on two states only, so it confirms the first estimate and would be weak alone.
+speed of the panel gives (right). The last state was a test: from the two before it we expected 0.042 % there,
+and the calculation gave 0.044 %, at the same place.
 
 **The aerodynamic load is what drives the panel here.** At 4.9 % of the loads, the centrifugal part alone would be far from its own limit of 86 %. This agrees with chapter 6, where linear theory
 bends this part of the skin much too far under the aerodynamic load.

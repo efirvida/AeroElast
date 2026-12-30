@@ -1267,6 +1267,7 @@ def snap(states: str, limits: str, table: str) -> None:
 def chapter_other_studies() -> None:
     """Published results for the same or similar blades. Each was read in the source named in chapter 9; our own values come from the current data."""
     write("other_studies", [dict(zip(("difference", "study", "reports", "verdict"), row, strict=True)) for row in OTHER_STUDIES])
+    write("fluid_or_structure", [dict(zip(("changed", "codes", "twist", "edge"), row, strict=True)) for row in FLUID_OR_STRUCTURE])
     own = {(r["state"], r["mode"]): r for r in read("blade_modes")}
     modes = ("1st flap", "1st edge", "2nd flap", "2nd edge", "1st torsion")
     keys = ("flap_1", "edge_1", "flap_2", "edge_2", "torsion_1")
@@ -1280,6 +1281,13 @@ PUBLISHED_HZ = (
     ("HAWC2, Li et al. (2023)", 0.512, 0.692, 1.509, 2.120, 4.314),
     ("nonlinear beam, Ma, Li et al. (2025)", 0.523, 0.665, 1.475, 2.124, 4.072),
     ("3D model, Lu et al. (2022)", 0.555, 0.642, 1.598, 1.925, 3.911),
+)
+# Read from figures 4.8 and 4.9 of the Task 47 report: twist 110 m and edgewise deflection 118 m from the rotor axis (EllipSys3D twist: +-0.02 deg).
+FLUID_OR_STRUCTURE = (
+    ("only the fluid", "BeamDyn (IWES): BEM, then free-vortex wake", "-1.64 and -1.64", "0.69 and 0.76"),
+    ("only the fluid", "HAWC2 (DTU): BEM, then BEM with a near-wake model", "-2.32 and -2.32", "0.67 and 0.67"),
+    ("the fluid; both structures are multibody, of the same group", "DTU: HAWC2 with BEM, then EllipSys3D (CFD)", "-2.32 and -2.16", "0.67 and 0.65"),
+    ("the structure and its input, all with BEM", "all BEM codes that model torsion", "-1.64 to -2.61", "0.55 to 0.83"),
 )
 OTHER_STUDIES = (
     ("In wind shear, oscillating thrust and flap are too large; means are good", "Gözcü and Verelst (2020): two 10 MW turbines, HAWC2",
@@ -1856,6 +1864,7 @@ TABLES = {
         ("Smallest stiffness of the blade, % of the unloaded blade", "stiffness_pct"), ("Stiffness at the panel, same unit", "panel_stiffness_pct")]),
     "nonlinear_limit_together": ("nonlinear_limit_together", None, [("Estimated from", "sign"), ("Limit load, % of both rated loads", "limit_pct")]),
     "other_studies": ("other_studies", None, [("Our difference", "difference"), ("Study", "study"), ("What it reports", "reports"), ("Verdict", "verdict")]),
+    "fluid_or_structure": ("fluid_or_structure", None, [("What changes", "changed"), ("Codes", "codes"), ("Twist, deg", "twist"), ("Edgewise deflection, m", "edge")]),
     "published_frequencies": ("published_frequencies", None, [("Source", "source"), ("1st flap", "flap_1"), ("1st edge", "edge_1"), ("2nd flap", "flap_2"), ("2nd edge", "edge_2"), ("1st torsion", "torsion_1")]),
 }
 
@@ -1863,7 +1872,7 @@ TABLES = {
 def table(name: str) -> str:
     source, keep, columns = TABLES[name]
     lines = ["| " + " | ".join(h for h, _ in columns) + " |",
-             "|" + "|".join("---" if i == 0 else "---:" if c not in ("status", "reference", "what", "study", "reports", "verdict") else "---"
+             "|" + "|".join("---" if i == 0 else "---:" if c not in ("status", "reference", "what", "study", "reports", "verdict", "codes") else "---"
                             for i, (_, c) in enumerate(columns)) + "|"]
     for r in read(source):
         if keep is None or keep(r):

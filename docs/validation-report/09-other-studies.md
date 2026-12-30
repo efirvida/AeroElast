@@ -61,6 +61,38 @@ In their study the load was fixed in advance and did not react to the motion. It
 - **Chuang et al. (2025)** report 12.7 % less thrust with a nonlinear than with a linear blade, for this turbine. Their linear model has no torsion at all, so most of that is torsion being present or absent, not nonlinearity.
 - **Zhang et al. (2023)** give a first edgewise frequency of 0.547 Hz for a 3D model of this blade, against 0.62 to 0.72 Hz in the other sources we found, ours included (0.685 Hz). We could not read the full paper to learn why.
 
+## Could a better fluid model explain a difference?
+
+The part of this code that matters most is the structure. Its aerodynamics is a BEM, simpler than a vortex wake or CFD. So a difference may come from the fluid and say nothing about the structure. To find
+out, only one of the two must change. IEA Wind Task 47 offers such pairs, for this turbine at 7.5 m/s:
+
+<!-- table: fluid_or_structure -->
+
+| What changes | Codes | Twist, deg | Edgewise deflection, m |
+|---|---|---:|---:|
+| only the fluid | BeamDyn (IWES): BEM, then free-vortex wake | -1.64 and -1.64 | 0.69 and 0.76 |
+| only the fluid | HAWC2 (DTU): BEM, then BEM with a near-wake model | -2.32 and -2.32 | 0.67 and 0.67 |
+| the fluid; both structures are multibody, of the same group | DTU: HAWC2 with BEM, then EllipSys3D (CFD) | -2.32 and -2.16 | 0.67 and 0.65 |
+| the structure and its input, all with BEM | all BEM codes that model torsion | -1.64 to -2.61 | 0.55 to 0.83 |
+
+<!-- end table -->
+
+*Twist 110 m and edgewise deflection 118 m from the rotor axis, read from the figures of the report.*
+
+In that case a better fluid model changes the twist by 0.16 deg at most, while the structure and its input change it by about 1 deg. The edgewise deflection is different: a vortex wake raises it by about 10 %.
+This is one steady wind speed below rated; it says nothing about oscillating loads.
+
+Applied to our own differences:
+
+| Our difference | Fluid or structure? | How we know |
+|---|---|---|
+| Section twist and change of thrust, against OpenFAST | structure | both codes use a BEM, and on the rigid rotor they agree |
+| Oscillating thrust in wind shear | structure | with the motion of OpenFAST our BEM returns the loads of OpenFAST ([chapter 7](07-wind-shear.md)) |
+| Change of power, against Zhou et al. | not our structure; the fluid is **possible, not shown** | OpenFAST, with a nonlinear beam and a BEM, gives the same as we do. Trigaux et al. see a larger loss with a vortex wake. But OpenFAST with its own vortex wake moved towards the paper or away from it, depending on the smoothing of the vortices ([chapter 6](06-coupled-rotor.md)) |
+| Edgewise tip deflection, against Zhou et al. | blade data, more likely than fluid | in the table above the vortex wake *raises* this deflection, and Zhou et al., with a vortex wake, find less than we do |
+
+So the fluid is a candidate for one of our differences, the change of power. It does not excuse the two opposite signs: those come from the structure.
+
 ## How far apart are published models of this blade?
 
 Frequencies of the blade at rest, in Hz:

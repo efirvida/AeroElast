@@ -1,0 +1,5 @@
+changed,codes,twist,edge
+only the fluid,"BeamDyn (IWES): BEM, then free-vortex wake",-1.64 and -1.64,0.69 and 0.76
+only the fluid,"HAWC2 (DTU): BEM, then BEM with a near-wake model",-2.32 and -2.32,0.67 and 0.67
+"the fluid; both structures are multibody, of the same group","DTU: HAWC2 with BEM, then EllipSys3D (CFD)",-2.32 and -2.16,0.67 and 0.65
+"the structure and its input, all with BEM",all BEM codes that model torsion,-1.64 to -2.61,0.55 to 0.83
