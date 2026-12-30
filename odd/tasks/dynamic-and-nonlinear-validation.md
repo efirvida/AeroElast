@@ -334,3 +334,15 @@ Tracked case files without these keys are pinned to the old values, so that a st
   Literature (web extracts; Scott et al. 2022 only through WES-2025-285, which adds foam near the tip for this reason): localized instability near the tip of this blade.
   WES-2024-91 (nonlinear shell of this blade) reports stability issues with a load frame at the tip and a possible buckle at 80 % span.
   Next: a path through buckling (damped or dynamic, as Toledo de Almeida 2023 does), under a new addendum written before the run.
+- **L69 (2026-12-30) Path through buckling, tool ready.** `ADDENDUM_3.md` written before any state beyond buckling. Vanishing viscosity (`CorotationalShell.hold`, `settle`):
+  plate at 1.5 times critical shortening 0.990 of the one-term von Karman amplitude from two far starts; 32 tests pass. The tangent lacked two terms (moment correction, change of the
+  frame fit; 9e-4 against differences, now 1e-6); equilibria were not affected. G5 check on N20: 0 negative eigenvalues at rest, 2 at the saved 0.0797. Runs: 11803702 (step 0.04), 11803703 (0.02).
+  Literature: Scott et al. 2022 (abstract, publisher page): the IEA 15 MW blade is "dynamically and structurally infeasible" in aero-servo-elastic and FE analyses.
+  Zhao et al. 2025 (Energies 18:4907, ABSTRACT ONLY): in a corotational beam the taper effect reduces the torsion of the DTU 10 MW blade by up to 31.44 % at rated wind.
+  Same direction as our shell-beam gap (L60, L61); supports the taper term, against Camarena 2025; formulation and figures still to be read; benchmark still needed.
+- **L70 (2026-12-30) CORRECTION: the tapered benchmark exists.** L312 (e), L61 and L69 ask for a check of the taper term on a tapered case; it was done on 2026-12-22 (T105, T106; L229 and L231 of
+  `l5-two-way.md`; `logs/l5_twoway/t105/RESULT.md`). Canonical single-cell box, 2:1 taper, force position of zero twist in three windows: our shell -0.0894 / -0.0934 / -0.0935 m, CalculiX solid
+  -0.0901 / -0.0941 / -0.0928 m, theory with taper -0.0900 m, stepwise prismatic beam -0.155 / -0.137 / -0.119 m; the untapered control holds. BeamDyn with the plain table repeats the prismatic
+  value and with a taper bend-twist entry repeats shell and solid. So the shell carries the term correctly and a prismatic 6x6 cannot.
+  STILL OPEN on the real blade: the AMOUNT (+0.23 to +0.53 deg at 0.6 R against a gap of +0.32), without a 3D solid of the blade; the table's own shear-centre locus does not give it (L231).
+  Zhao 2025 (abstract) agrees in direction; Camarena 2025 disagrees for their blade. The taper is the supported cause of the linear gap, not a closed number.
