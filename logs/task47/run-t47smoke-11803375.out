@@ -1,0 +1,25 @@
+--------------------------------------------------------------------------
+WARNING: There is at least non-excluded one OpenFabrics device found,
+but there are no active ports detected (or Open MPI was unable to use
+them).  This is most certainly not what you wanted.  Check your
+cables, subnet manager configuration, etc.  The openib BTL will be
+ignored for this job.
+
+  Local host: sdumont6230
+--------------------------------------------------------------------------
+/scratch/leahk/eduardo.donestevez/tmp/l5_t126/snap/src/aeroelast/__init__.py /scratch/leahk/eduardo.donestevez/tmp/l5_t126/snap/src/_aeroelast/__init__.py
+752bf43958f2c1b03cefe2836f54615cbafe2e3ddf210d3abee5bfceb6b7130e  case/fluid.yaml
+d205b248602ef14a76c9354a53bbb0ef6fbd9c4d1122497aba8c75c88d2b6fb4  case/precice-config.xml
+05714e509678caa881cb95fa6f7a22249655eb4f543d58e76766281f3ab2672b  case/solid.yaml
+run=/scratch/leahk/eduardo.donestevez/task47/v22_n20-11803375 start 2026-12-29T23:32:00-03:00
+fluid 0 solid 0 end 2026-12-29T23:41:36-03:00
+23:36:50 [INFO] BEM twist estimator flat_cut: 52 of 53 strips read the flat cut at their centre
+23:36:50 [WARNING] BEM twist estimator flat_cut: no skin element is cut at the centre of strips [0]; they read the ring (production) estimator
+==> solid.log <==
+
+Simulation completed successfully.
+
+==> fluid.log <==
+There is one unused database option. It is:
+Option left: name:-pc_factor_mat_solver_type value: mumps source: environment
+v22_n20 COMPLETE
