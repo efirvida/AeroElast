@@ -27,7 +27,7 @@ for name, run in zip(("n20", "n30"), sys.argv[1:3], strict=True):
     for d in results.iterdir():
         if d.is_dir() and float(d.name) > rows[-1]["Time [s]"] - turn and (d / "bem_sectional.csv").exists():
             twists.append(np.genfromtxt(d / "bem_sectional.csv", delimiter=",", skip_header=1)[:, 3])
-    twist = np.mean(twists, axis=0) - np.array(rigid["twist_ref_deg"])
+    twist = np.array(rigid["twist_ref_deg"]) - np.mean(twists, axis=0)  # nose-down negative, as the report and openfast.json (rigid minus flexible blade angle)
     r = np.array(rigid["r_m"])
     result[name] = {
         "sections_averaged": len(twists),
