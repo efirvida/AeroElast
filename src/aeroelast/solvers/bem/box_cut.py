@@ -1,17 +1,20 @@
 """Section rotation of the load-carrying box, read on a flat cut of the skin (``bem.twist_estimator: box_cut``).
 
-The BEM uses the polars of the undeformed airfoil, so the twist it needs is the rotation of the section as a rigid body.  The
-box (two spar caps and the shear webs between them) keeps its shape; the trailing panel does not, and a fit over the whole skin
-reads part of its deflection as rotation.  This module cuts the skin with a plane perpendicular to the span and keeps only the
-walls between the outer web junctions, one piece on each surface.
+The BEM uses the polars of the undeformed airfoil, so the twist it needs is the rotation of the section as a rigid body.  Outboard,
+the box (two spar caps and the shear webs between them) deforms far less than the trailing panel, whose deflection a fit over the
+whole skin reads as rotation.  This module cuts the skin with a plane perpendicular to the span and keeps only the walls between
+the outer web junctions, one piece on each surface, clipped at the junctions.
 
-* Where the webs exist, the edges of the two pieces are the points where the plane crosses the web junction lines.
-* Where they do not (towards the tip, and at the root where the webs start from one line), the chord fractions of the nearest full
-  box section are kept and applied to the local chordwise extent.  The window shrinks with the section and stays on the caps.
-* Walls are clipped at the edges, never selected node by node, so the read is a continuous function of the height.
+Where the webs end, no part of the section keeps its shape: the caps lose their support and bend locally, by several degrees on the
+IEA 15 MW blade.  No cut is read there.  The rotation is interpolated linearly between two sections that are held in shape:
 
-The read is linear in the nodal displacement and exact for any rigid motion.  Beyond the web end there is no closed box: the read
-is then the common rotation of the two cap strips.  Design, limits and acceptance criteria: ``odd/tasks/box-twist-read.md``.
+* the last box section clear of the web end (one local chord inboard of it, the usual decay length of an end disturbance);
+* the tip section, closed by the tip cap.
+
+At the root, inboard of the first full box section, the window keeps the chord fractions of that section.
+
+The read is linear in the nodal displacement, exact for any rigid motion and continuous along the span.  Design, limits, the rejected
+alternatives and the acceptance criteria: ``odd/tasks/box-twist-read.md``.
 """
 
 from __future__ import annotations
@@ -74,11 +77,21 @@ class BoxCut:
     junction_edges : (J, 2) mesh edges shared by a skin and a shear-web element (the web junction lines).
     span_dir : span direction, the normal of the cuts.
     chord_dir : chordwise direction the web separation is measured along; its part along the span is removed.
+    tip_height : span coordinate of the section the tip cap closes.
 
-    ``ValueError`` when no height has a full box section (fewer than two webs, or no web at all).
+    ``ValueError`` when no height has a full box section (fewer than two webs, or no web at all), when the box is shorter than the
+    distance kept from the web end, or when the tip section cannot be read.
     """
 
-    def __init__(self, coords: np.ndarray, corners: np.ndarray, junction_edges: np.ndarray, span_dir: np.ndarray, chord_dir: np.ndarray):
+    def __init__(
+        self,
+        coords: np.ndarray,
+        corners: np.ndarray,
+        junction_edges: np.ndarray,
+        span_dir: np.ndarray,
+        chord_dir: np.ndarray,
+        tip_height: float,
+    ):
         self._coords = np.asarray(coords, dtype=float)
         self._corners = np.asarray(corners, dtype=np.intp).reshape(-1, 4)
         self._junctions = np.asarray(junction_edges, dtype=np.intp).reshape(-1, 2)
@@ -98,6 +111,15 @@ class BoxCut:
         start = int(np.argmax(separation >= FULL_BOX_SEPARATION * np.nanmedian(separation)))
         #: Heights sampled along the junction lines that have a full box section; the first and the last bound the part read at the junctions.
         self.full_heights = middle[start:][np.isfinite(separation[start:])]
+        web_end, self.tip_height = float(self.full_heights[-1]), float(tip_height)
+        x = self._cut(web_end)[2]
+        #: The box is read up to here, one local chord inboard of the web end; from here to ``tip_height`` the rotation is interpolated.
+        self.box_end = web_end - float(x.max() - x.min())
+        if self.box_end <= self.full_heights[0]:
+            raise ValueError("the webs are shorter than one chord: no box section is clear of their end")
+        self._outer = [self._read(h) for h in (self.box_end, self.tip_height)]
+        if any(op is None for op in self._outer):
+            raise ValueError(f"the box cannot be read at its last section ({self.box_end:.2f} m) or at the tip section ({self.tip_height:.2f} m)")
 
     # -- window -------------------------------------------------------------------------------------------------
     def _junction_points(self, height: float) -> np.ndarray | None:
@@ -215,11 +237,25 @@ class BoxCut:
             element=np.repeat(element[keep], 2),
         )
 
-    def operator(self, height: float) -> tuple[np.ndarray, np.ndarray] | None:
-        """``(nodes (m,), gains (m, 3))`` with ``rotation about the span [rad] = sum(gains * U[nodes])``; ``None`` where no box can be cut."""
+    def _read(self, height: float) -> tuple[np.ndarray, np.ndarray] | None:
+        """:meth:`operator` read on the cut at ``height`` itself, wherever that is."""
         contour = self.contour(height)
         parts = None if contour is None else contour.affine_gains(self.chord, self.normal)
         if parts is None:
             return None
         nodes, slope, slide = parts
         return nodes, 0.5 * (slope + slide)
+
+    def operator(self, height: float) -> tuple[np.ndarray, np.ndarray] | None:
+        """``(nodes (m,), gains (m, 3))`` with ``rotation about the span [rad] = sum(gains * U[nodes])``; ``None`` where the skin is not cut.
+
+        Up to ``box_end`` the cut at ``height``; beyond it the linear interpolation in the span coordinate between the reads at ``box_end``
+        and at ``tip_height`` (the tip read itself above it).
+        """
+        if height <= self.box_end:
+            return self._read(height)
+        if self._cut(height) is None:
+            return None
+        s = min((height - self.box_end) / (self.tip_height - self.box_end), 1.0)
+        (box_nodes, box_gains), (tip_nodes, tip_gains) = self._outer
+        return np.concatenate([box_nodes, tip_nodes]), np.concatenate([(1.0 - s) * box_gains, s * tip_gains])

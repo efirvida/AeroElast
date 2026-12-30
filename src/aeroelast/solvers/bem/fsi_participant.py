@@ -177,8 +177,8 @@ never reaches the participant.  ``ring`` is bit-identical to the participant bef
 (:func:`section_contour.flat_cut_rotation_operator`, :meth:`BEMFSIParticipant._init_flat_cut`): the read whose static mesh convergence
 T125 measured (0.05 deg out to z 93.5 m with the production load; none at 0.95 R; L273 / L274), where the nearest-ring read carries a
 read error of 0.10 - 0.13 deg at 0.8 R.  A strip with no cut reads the ring and is listed (``flat_cut_fallback_strips``).
-``box_cut`` (opt-in) reads the same cut, clipped to the walls between the outer web junctions and continued beyond the web ends at the
-same chord fractions, so it follows the box up to the tip without a ring fallback there (:mod:`aeroelast.solvers.bem.box_cut`,
+``box_cut`` (opt-in) reads the same cut, clipped to the walls between the outer web junctions; from one chord inboard of the web ends to the tip,
+where no part of the section keeps its shape, it interpolates between the last box section and the capped tip section, so no strip there falls back on the ring (:mod:`aeroelast.solvers.bem.box_cut`,
 :meth:`BEMFSIParticipant._init_box_cut`; definition, limits and criteria in ``odd/tasks/box-twist-read.md``).
 With the key absent, a coupling mesh without skin elements reads the ring through a named fallback (one WARNING), and ``deformed_twist: false``
 builds nothing; ``flat_cut`` asked for explicitly raises in both cases.  The estimator really in effect is ``twist_estimator_effective`` /
@@ -2023,18 +2023,25 @@ class BEMFSIParticipant:
         whose centre the skin does not reach (strip 0 of the gmsh blades: the plane only touches the root ring) reads the ring, is
         listed in ``box_cut_fallback_strips`` and a WARNING names it.
 
-        ``ValueError`` where the key could not act: no shear-web element set, no section with two webs, or no strip with a box.
+        ``ValueError`` where the key could not act: no shear-web element set, no section with two webs, no tip cap (``TipCapEls``: without it no
+        section holds its shape beyond the webs), or no strip with a box.
         """
         if not _web_elements(self._viz_mesh):
             raise ValueError(
                 "bem.twist_estimator: box_cut needs the shear webs: the mesh has no web element set (allWebEls / *_SW), so there is no box"
             )
+        cap = self._viz_mesh.element_sets.get("TipCapEls")
+        index = self._mesh.node_id_to_index
+        closed = [] if cap is None else [index[i] for element in cap.elements for i in element.node_ids if i in index]
+        if not closed:
+            raise ValueError("bem.twist_estimator: box_cut needs the tip cap (element set TipCapEls): beyond the webs only a closed tip holds its shape")
         box = BoxCut(
             self._ref_coords,
             skin_corner_rows(self._mesh),
             web_junction_edges(self._mesh, self._viz_mesh),
             self._span_dir,
             np.cross(self._normal_dir, self._span_dir),
+            float(self._mesh_span[closed].min()),
         )
         operators = [box.operator(float(centre)) if np.isfinite(centre) else None for centre in self._strip_centres]
         self._strip_cut_operators = operators
@@ -2043,11 +2050,11 @@ class BEMFSIParticipant:
         if n_read == 0:
             raise ValueError("bem.twist_estimator: box_cut found no box at any strip centre")
         logger.info(
-            "BEM twist estimator box_cut: %d of %d strips read the box at their centre (webs from %.2f to %.2f m, chord fractions held outside)",
+            "BEM twist estimator box_cut: %d of %d strips read the box (cut up to %.2f m, interpolated from there to the tip section at %.2f m)",
             n_read,
             len(operators),
-            box.full_heights[0],
-            box.full_heights[-1],
+            box.box_end,
+            box.tip_height,
         )
         if self.box_cut_fallback_strips:
             logger.warning(

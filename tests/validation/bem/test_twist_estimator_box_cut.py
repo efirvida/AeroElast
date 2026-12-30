@@ -4,7 +4,7 @@ Definition, limits and the criteria C1 - C7 quoted here: ``odd/tasks/box-twist-r
 
 The synthetic blade is tapered, pretwisted and prebent, with node rows that are not perpendicular to the span.  Its two webs start
 from one line near the root and end before the tip, as on the IEA 15 MW blade.  The taper is linear and the pretwist is constant
-outboard of the web end, so there the held chord fractions fall on mesh lines and exact results can be asked for.
+outboard of the web end, so the window at the capped tip falls on mesh lines and exact results can be asked for.
 """
 
 from __future__ import annotations
@@ -57,7 +57,7 @@ def _thickness(x0):
     return 0.35 * np.sqrt(max((x0 + 2.0) * (0.8 - x0), 0.0)) / 1.4
 
 
-def _blade(webs: bool = True):
+def _blade(webs: bool = True, tip_cap: bool = True):
     """``(full mesh, coupling mesh)``; ring node ``j`` of row ``k`` is coupling node ``k * N_RING + j`` (trailing edge, upper, leading edge, lower)."""
     columns = [-2.0, *X_HALF, 0.8, *reversed(X_HALF)]
     rows, webs_in = [], {}
@@ -86,17 +86,21 @@ def _blade(webs: bool = True):
             for c, a, b in zip((AFT, FORE), webs_in[k], webs_in[k + 1], strict=True):
                 web.append(MeshElement([lo[c], a, b, hi[c]], ElementType.quad))
                 web.append(MeshElement([a, lo[N_RING - c], hi[N_RING - c], b], ElementType.quad))
+    tip = rows[-1]
+    cap = [MeshElement([tip[j], tip[j + 1], tip[N_RING - j - 1], tip[N_RING - j]], ElementType.quad) for j in range(1, len(X_HALF))]
     nodes = [n for ring in rows for n in ring] + ([n for pair in webs_in.values() for n in pair] if webs else [])
-    full = MeshModel(nodes=nodes, elements=skin + web)
+    full = MeshModel(nodes=nodes, elements=skin + web + (cap if tip_cap else []))
     full.add_element_set(ElementSet(name="shell", elements=set(skin)))
+    if tip_cap:
+        full.add_element_set(ElementSet(name="TipCapEls", elements=set(cap)))
     if webs:
         full.add_element_set(ElementSet(name="allWebEls", elements=set(web)))
     return full, full.subset_to_nodes([n.id for ring in rows for n in ring])
 
 
-def _participant(cfg, webs: bool = True):
+def _participant(cfg, webs: bool = True, tip_cap: bool = True):
     """What the twist reads need of a participant: one strip per entry of ``CENTRES``, its read ring the nearest node row."""
-    full, coupling = _blade(webs)
+    full, coupling = _blade(webs, tip_cap)
     p = object.__new__(fp.BEMFSIParticipant)
     p._bem_cfg = dict(cfg)
     p._mesh, p._viz_mesh = coupling, full
@@ -191,8 +195,13 @@ def test_smooth_twist_has_no_step_where_the_webs_end(box):
     u = _section_rotation_field(box, theta) + _panel_field(box)
     reads = _reads(box, u)
     outer = CENTRES > 2.6
-    assert np.abs(reads - theta(CENTRES))[outer].max() < SMOOTH
-    assert np.abs(np.diff(reads) - np.diff(theta(CENTRES)))[outer[1:] & outer[:-1]].max() < 2.0 * SMOOTH
+    box_end = _cut_of(box).box_end
+    # up to box_end the imposed twist itself; beyond it the straight line between the two sections.  This blade leaves 27 % of its span to that line, the
+    # IEA blade 6 %: there the line is within 0.01 deg of the same imposed twist (tools/boxread_eval.py, C4a on the real meshes)
+    line = np.interp(CENTRES, [box_end, LENGTH], theta(np.array([box_end, LENGTH])))
+    expected = np.where(CENTRES <= box_end, theta(CENTRES), line)
+    assert np.abs(reads - expected)[outer].max() < SMOOTH
+    assert np.abs(np.diff(reads) - np.diff(expected))[outer[1:] & outer[:-1]].max() < 2.0 * SMOOTH
     # box_skin on the same field: the strips without webs read the whole ring, a step the imposed twist does not have
     skin = _participant({"twist_estimator": "box_skin"})
     k = int(np.flatnonzero(OUTBOARD)[-1])
@@ -201,27 +210,43 @@ def test_smooth_twist_has_no_step_where_the_webs_end(box):
 
 
 def _cut_of(p):
-    return BoxCut(p._ref_coords, fp.skin_corner_rows(p._mesh), fp.web_junction_edges(p._mesh, p._viz_mesh), SPAN, np.cross(NORMAL, SPAN))
+    return BoxCut(p._ref_coords, fp.skin_corner_rows(p._mesh), fp.web_junction_edges(p._mesh, p._viz_mesh), SPAN, np.cross(NORMAL, SPAN), LENGTH)
 
 
-def test_read_is_continuous_in_height_across_both_ends_of_the_webs(box):
+def test_distortion_outboard_of_the_last_box_section_is_not_read(box):
+    """C8: where the webs have ended the caps bend locally; only the two sections that hold their shape are read there."""
+    cut = _cut_of(box)
+    x, y, z = box._ref_coords.T
+    bump = np.sin(np.pi * np.clip((z - cut.box_end - 0.6) / (LENGTH - 0.6 - cut.box_end - 0.6), 0.0, 1.0)) ** 2  # zero at both sections
+    tilt = np.column_stack([np.zeros_like(z), 0.2 * bump * x, np.zeros_like(z)])  # the caps slope, the webless section does not turn as a body
+    twist = lambda h: 0.01 + 0.002 * h  # noqa: E731
+    u = _section_rotation_field(box, twist)
+    assert np.abs(_reads(box, u + tilt) - _reads(box, u)).max() < EXACT
+    middle = 0.5 * (cut.box_end + LENGTH)
+    nodes, gains = cut._read(middle)
+    assert abs(np.sum(gains * tilt[nodes])) > 0.05  # a cut there would read it
+
+
+def test_read_is_continuous_in_height_at_every_change_of_rule(box):
     cut = _cut_of(box)
     x, y, z = box._ref_coords.T
     u = 1e-2 * np.column_stack([np.sin(3.0 * y + z), np.cos(2.0 * x + 0.5 * z), x * y])  # smooth, not affine: every wall reads something else
     value = lambda h: float(np.sum((op := cut.operator(h))[1] * u[op[0]]))  # noqa: E731
-    first, last = cut.full_heights[[0, -1]]
+    first, last = cut.full_heights[0], cut.box_end
     row = z[N_RING * 20 + 3]  # a node height: an element enters the cut
-    for h in (first, last, row, 17.3):
+    for h in (first, last, row, 17.3, LENGTH - 1e-6):
         assert abs(value(h + 1e-9) - value(h - 1e-9)) < 1e-8
     assert abs(value(last + 0.5) - value(last)) > 1e-5  # the field is not constant
 
 
-def test_window_is_the_junctions_then_the_held_fractions(box):
+def test_window_and_the_two_sections_of_the_outer_part(box):
     cut = _cut_of(box)
     np.testing.assert_allclose(cut.window(9.0)[:, 0], [_place(-0.35, s * _thickness(-0.35), 9.0)[0] for s in (-1, 1)], atol=2e-3)
-    for h in (17.0, 19.7):  # no pretwist there: the junction columns themselves
-        np.testing.assert_allclose(cut.window(h), _scale(h) * np.array([[-0.35, 0.35]] * 2), atol=1e-9)
+    np.testing.assert_allclose(cut.window(LENGTH), _scale(LENGTH) * np.array([[-0.35, 0.35]] * 2), atol=1e-9)  # the capped tip: held chord fractions
     assert cut.full_heights[0] > 0.9 * LENGTH * (WEB_FULL_ROW - 1) / (N_ROWS - 1)  # the part where the webs diverge is not a box
+    web_end = cut.full_heights[-1]
+    assert abs(web_end - LENGTH * WEB_END_ROW / (N_ROWS - 1)) < LENGTH / (N_ROWS - 1)  # within one node row
+    assert abs(web_end - cut.box_end - 2.8 * _scale(web_end)) < 1e-6  # one local chord
     assert cut.window(LENGTH + 5.0) is None and cut.operator(LENGTH + 5.0) is None
 
 
@@ -245,11 +270,16 @@ def test_blade_without_webs_is_refused():
         _participant({"twist_estimator": "box_cut"}, webs=False)
 
 
+def test_blade_without_a_tip_cap_is_refused():
+    with pytest.raises(ValueError, match="TipCapEls"):
+        _participant({"twist_estimator": "box_cut"}, tip_cap=False)
+
+
 def test_one_web_is_not_a_box(box):
     edges = fp.web_junction_edges(box._mesh, box._viz_mesh)
     one = edges[np.isin(edges[:, 0] % N_RING, (AFT, N_RING - AFT))]
     with pytest.raises(ValueError, match="two shear webs"):
-        BoxCut(box._ref_coords, fp.skin_corner_rows(box._mesh), one, SPAN, np.cross(NORMAL, SPAN))
+        BoxCut(box._ref_coords, fp.skin_corner_rows(box._mesh), one, SPAN, np.cross(NORMAL, SPAN), LENGTH)
 
 
 def test_provenance_record_names_the_fallback_strip(box, tmp_path, caplog):
