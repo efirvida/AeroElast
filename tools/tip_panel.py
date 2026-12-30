@@ -51,14 +51,14 @@ def write(build, out, ends, load, kind):
     inner = np.array([np.hypot(*(outline - q).T).min() for q in corner]) > 0.08  # only web nodes are that far from the outline
     x_web = corner[inner, 0].min() - 0.010  # aft face of the rear web, with the skin column glued to it
     chord = x_nose - x_te
-    oml = {tuple(np.round(corner[i], 6)) for i in meta["oml_ids"]}
+    on_outline = lambda q: np.hypot(*(outline - q[:2]).T).min() < 2e-6  # noqa: E731
     # outer faces of the trailing panels
     pressure, nodal, area = [], {}, {"suction": 0.0, "pressure": 0.0}
     for e, c in E.items():
         for f, loc in FACES.items():
             ids = [c[k] for k in loc]
             p = np.array([X[i] for i in ids[:4]])
-            if not all(tuple(np.round(q[:2], 6)) in oml for q in p) or np.ptp(p[:, 2]) < 1e-6 or p[:, 0].max() > x_web + 1e-6:
+            if np.ptp(p[:, 2]) < 1e-6 or p[:, 0].max() > x_web + 1e-6 or not all(on_outline(q) for q in p):
                 continue
             centre, n = p.mean(0), 0.5 * np.cross(p[2] - p[0], p[3] - p[1])
             body = np.mean([X[i] for i in c], axis=0)
@@ -75,8 +75,10 @@ def write(build, out, ends, load, kind):
     end = [i for i in used if X[i][2] < 1e-6 and X[i][0] < x_web - 1e-6]
     sym = [i for i in used if abs(X[i][2] - half) < 1e-5]
     # read: outline corner nodes at the symmetry plane
-    at = {tuple(np.round(X[i][:2], 6)): i for i in sym}
-    line = [at[tuple(np.round(corner[i], 6))] for i in meta["oml_ids"]]
+    flat = np.array([X[i][:2] for i in sym])
+    near = [np.hypot(*(flat - q).T) for q in outline]
+    assert max(d.min() for d in near) < 2e-6
+    line = [sym[int(d.argmin())] for d in near]
     rows = lambda ids: "".join(", ".join(map(str, ids[k : k + 12])) + ",\n" for k in range(0, len(ids), 12))  # noqa: E731
     with open(out / "run.inp", "w") as g:
         g.write("*NODE, NSET=ALLN\n" + "".join(f"{i}, {X[i][0]:.12g}, {X[i][1]:.12g}, {X[i][2]:.12g}\n" for i in used))

@@ -1,0 +1,22 @@
+logs/tip_panel/PRESET.md: OK
+free_proj_tiny ccx rc 0 read rc 0 4 s
+held_cp_tiny ccx rc 0 read rc 0 4 s
+held_proj_tiny ccx rc 0 read rc 0 4 s
+free_cp_tiny ccx rc 0 read rc 0 4 s
+fine build rc 0
+fine_held_cp_lin write FAILED
+fine_held_proj_lin write FAILED
+fine_free_cp_lin write FAILED
+fine_free_proj_lin write FAILED
+fine_held_cp_dyn write FAILED
+fine_held_proj_dyn write FAILED
+fine_free_cp_dyn write FAILED
+fine_free_proj_dyn write FAILED
+held_cp_static ccx rc 0 read rc 0 208 s
+held_proj_static ccx rc 0 read rc 0 222 s
+free_proj_static ccx rc 0 read rc 0 347 s
+held_proj_dyn ccx rc 0 read rc 0 511 s
+free_cp_static ccx rc 201 read rc 0 547 s
+held_cp_dyn ccx rc 0 read rc 0 554 s
+free_proj_dyn ccx rc 0 read rc 0 597 s
+free_cp_dyn ccx rc 124 read rc 0 18019 s
