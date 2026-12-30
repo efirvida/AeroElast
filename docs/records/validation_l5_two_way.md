@@ -240,6 +240,8 @@ prints the station of each value and gives no S6 statement for these two rows.
 * The causes of the Z5 / Z6 gaps and of Z8 are NOT MEASURED. They are declared as a difference
   of methods under S14 (Zhou: LL-FVW with Beddoes-Leishman and GEBT, loose coupling; ours: BEM
   and a shell, iterated within the window). Neither code is taken as the truth (S14).
+  Two earlier tests bear on Z8 without separating the causes (note of 2026-12-29): other section data in
+  OpenFAST (T110), and Zhou's digitised loads on our shell (T38, `logs/l5_twoway/t38/README.md` 4.3).
 * The same edge row against OpenFAST 0R in the deck configuration (E1) is PASS at -0.15 /
   -0.04 % (section 2.1).
 

@@ -281,12 +281,13 @@ To find where these differences come from we ran OpenFAST in the configuration o
 
 <!-- end table -->
 
-- **Edgewise deflection: it depends on the blade data.** OpenFAST gives anything from -1.28 m to -1.51 m, a spread of 17 %, only by changing how the sections were computed. With the
+- **Edgewise deflection: blade data, loads or both.** OpenFAST gives anything from -1.28 m to -1.51 m, a spread of 17 %, only by changing how the sections were computed. With the
   sections built from the same blade file as our shell it gives -1.39 m; we get -1.40 m. With the sections released with the turbine it gives -1.28 m, close to
-  the two codes of the paper. The likely reading is that the paper used the released sections, and that our 14.5 % is a difference between blades. It cannot be settled, because the
+  the two codes of the paper. One reading is that the paper used the released sections, and that much of our 14.5 % is a difference between blades. It cannot be settled, because the
   paper does not say which data it used, and the natural frequencies it lists fit three of the four sets equally well.
-  The loads are a second candidate. In an earlier static test we applied the loads read from the figures of the paper to our shell: the deflection went from -1.44 m to -1.31 m, which closes 60 % of the gap to -1.22 m. That is an upper
-  estimate, because the loads read from the figures give 4.5 % less power than the paper states. Why its loads are lower, the wake model or the inputs, we do not know.
+  The loads are a second candidate. In a static test made before the present mesh generator, on the coarser mesh only and without weight, we applied the loads read from the figures of the paper to our shell. The deflection went from
+  -1.44 m (the present coupled runs give -1.40 m) to -1.31 m, 60 % of the gap in that test. This is probably too high, because the loads read from the figures give 4.5 % less power than the paper states. It also depends on the pitching
+  moment, which the paper does not publish: we used our own, and with none the deflection is -1.41 m. Why their loads are lower, the wake model, the inputs or the deformation of their blade, we do not know.
 - **Change of thrust: a limit of our model.** OpenFAST gives -13.2 % to -13.5 % with every set, close to the paper. Ours is about 2 points smaller, as in the comparison
   with OpenFAST above and for the same reason, the missing nonlinear twist.
 - **Change of power: not our structure.** OpenFAST gives -6.6 % to -7.1 %, and so do we, -6.7 %. The paper stands alone with -8.4 %. **The cause is not
