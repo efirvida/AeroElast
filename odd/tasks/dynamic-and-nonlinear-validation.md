@@ -359,3 +359,15 @@ Tracked case files without these keys are pinned to the old values, so that a st
   (ii) Case 1, where taper brings the error from 16.4 to 1.78 %, is described with ONE constant section, where y_p should be zero; not explained in the text; (iii) the sign (nose up or down) is not stated.
   (iv) ON OUR BLADE the same recipe with the table's own shear-centre locus moves the twist the WRONG way (-0.169 deg at 0.6 R, L231).
   So Zhao 2025 supports that the term matters for a blade, NOT its sign or size on ours. L69 and L70 claimed "agrees in direction": WITHDRAWN. Our evidence for the taper stays the box (T105).
+- **L72 (2026-12-30) WHY THE TWIST UNDER THE EDGE LOAD CHANGES SIGN: the blade starts bent upwind and works bent downwind.**
+  Source: Gözcü et al. 2023 (WES 8:109, passages re-read on the publisher's page): in a prebent blade the edge-torsion coupling "first reduces and then changes sign with flapwise bending
+  deflections"; geometrically linear models cannot capture it; shown on the IEA 15 MW blade, where their linear model is out of phase with HAWC2 in torsion and lengthens instead of shortening.
+  Own check, `tools/edge_torsion_lever.py` (cantilever from statics on its deformed curve, SONATA 0R 6x6; no BeamDyn, no shell), output in `logs/shell_shear_sign/edge_torsion_lever.txt`:
+  (a) E increment at 0.6 / 0.8 R, linear +0.101 / +0.133 (BeamDyn +0.094 / +0.128), about the mean load -0.043 / -0.067 (BeamDyn -0.033 / -0.063). Bending within 5.1 %.
+  The sign of the deck twist was chosen on bending only.
+  (b) Moving ONLY the axis of an unloaded blade by a fraction of the mean deflection: tip offset -4.0, -0.3, +3.4, +7.1, +10.7 m gives +0.101, +0.038, -0.026, -0.088, -0.148 deg at 0.6 R.
+  The shape alone changes the sign. (c) Classic torque of a bent beam, no fit: edge moment on flap curvature -0.234 / -0.324, flap moment on edge curvature +0.099 / +0.144, sum -0.136 / -0.181,
+  against -0.144 / -0.200 of the full calculation. A first version of the formula lacked the integral to the tip and was wrong; corrected from equilibrium, not from the comparison.
+  Shell, first STABLE state beyond buckling (N20, load step 0.02, load 0.15): change under E -0.0191 / -0.0253 deg against the beam -0.0191 / -0.0290: ratio 1.00 / 0.87.
+  Reading: the opposite sign of the production model in shear is a limit of LINEAR kinematics, known in the literature, with the cause identified; not an implementation error as far as
+  the shell has been followed. NOT yet shown: the sign change in the shell itself (needs about 75 % of the load), N30, path independence. No verdict under PRESET_shell.md until then.
