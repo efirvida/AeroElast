@@ -264,7 +264,8 @@ from the loads of quasi-steady OpenFAST.
 The flapwise motion is itself a consequence. Our load along the blade, applied to a cantilever, gives a tip oscillation 16 % to 18 % larger and 8 deg later than the load of OpenFAST does. The linear
 beam is another 4.5 % more flexible than the nonlinear one for the same change of load. Together this gives 22 % to 24 %; the observed difference is 21.5 % and 8 deg.
 
-The chain is complete: **the linear structure twists the wrong way, the load rises too much, and the blade then moves too much.** What remains open is inside the tolerance.
+The chain from the twist to the loads is complete: **the linear shell turns nose-up where the reference hardly turns, the load rises more, and the blade then moves more.** What remains open in the loads is inside the tolerance.
+The part of the twist that we attribute to taper is only partly shown.
 
 Three simplifications: our runs record the flapwise and edgewise motion at one point near the tip, so its shape along the blade was taken from OpenFAST; the test was made
 on N20 only, which gives the same loads as N30 within 0.1 %; and motion above three oscillations per revolution was left out. An earlier version of this chapter left 45 % of the

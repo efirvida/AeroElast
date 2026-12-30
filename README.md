@@ -152,8 +152,9 @@ revolution. The part of this oscillation caused by the shear, against OpenFAST w
 | Flap deflection near the tip | +25 % | -5.8 deg | **no** |
 | Torque | -2.6 % | +0.7 deg | yes, but partly because two differences cancel |
 
-A finer mesh does not help: the two meshes differ by 0.24 % at most. The section of the linear shell twists much more with a change of load than
-the nonlinear beam does. That explains a part of the gap, not all of it
+A finer mesh does not help: the two meshes differ by 0.24 % at most. When the load rises, the sections of the linear shell
+turn nose-up, while those of the nonlinear beam hardly turn. This twist, and the larger flapwise motion, explain the gap in the loads. A half to two thirds of the difference in
+twist is missing geometric nonlinearity; the rest is only partly explained
 ([wind shear in the validation report](docs/validation-report/07-wind-shear.md)). Do not use the coupled model for fatigue loads.
 
 ## Documentation

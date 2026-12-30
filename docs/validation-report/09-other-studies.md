@@ -34,8 +34,8 @@ coupling of the unloaded blade for ever. They call the lengthening "nonphysical"
 For the twist in wind shear the direct evidence is our own. One beam model, computed with and without geometric nonlinearity, changes the sign of its twist: at 0.8 R, +0.134 deg when linear and -0.027 deg when nonlinear, for the same increase of load
 ([chapter 7](07-wind-shear.md)). The published case has the same geometric cause under a different load. We found nobody who reports it for wind shear.
 
-Nonlinearity is not the whole story of the twist, though. It reverses the sign in the *beam*, and it is a half to two thirds of the difference between our blade and OpenFAST. By our estimate the shell would still turn slightly nose-up with it, by
-0.05 to 0.10 deg. We attribute the rest to the taper of the blade, which the reference beam leaves out; this is only partly shown ([chapter 7](07-wind-shear.md)). So we cannot say yet which sign the real answer has.
+Nonlinearity is not the whole story of the twist, though. In the *beam* it removes the nose-up twist at 0.6 R and reverses it from 0.8 R outwards, but it is only a half to two thirds of the difference between our blade and OpenFAST. By our estimate the shell would still turn slightly nose-up with it, by
+0.05 to 0.10 deg. That estimate takes the effect from the beam; nobody has computed it on the shell. We attribute the rest to the taper of the blade, which the reference beam leaves out; this is only partly shown ([chapter 7](07-wind-shear.md)). So we cannot say yet which sign a model with both effects, large deflection and taper, would give.
 
 **What follows.** For the axial movement the error is in the choice of linear theory. For the twist, linear theory is the larger part and the rest is open. We found no programming error behind either. That does not make the results acceptable: *neither quantity may be used.*
 
@@ -87,7 +87,7 @@ out, only one of the two must change. IEA Wind Task 47 offers such pairs, for th
 In that case a better fluid model changes the twist by 0.16 deg at most, while different BEM codes differ by about 1 deg. The last row mixes structure, blade input, BEM version and user: two groups with the same code, OpenFAST with BeamDyn, already differ by
 0.2 deg. The edgewise deflection is more sensitive to the fluid: over four pairs of codes, a vortex wake raises it by 0 to 10 %.
 
-**In wind shear the fluid may matter more.** The same report compares codes in shear, on a smaller turbine of 2.3 MW: the load amplitudes of BEM codes are up to 20 % *higher* than those of vortex wakes and CFD, and the BEM codes also differ among themselves. Our code and OpenFAST both use a BEM and
+**In wind shear the fluid may matter more.** The same report compares codes in shear, on a smaller turbine of 2.3 MW with rigid blades: the load amplitudes of BEM codes are up to 20 % *higher* than those of vortex wakes and CFD, and the BEM codes also differ among themselves. Our code and OpenFAST both use a BEM and
 may share this error. Agreement between them cannot reveal it.
 
 Applied to our own differences:
@@ -97,9 +97,9 @@ Applied to our own differences:
 | Section twist and change of thrust, against OpenFAST | structure | both codes use a BEM, and on the rigid rotor they agree |
 | Oscillating thrust in wind shear, against OpenFAST | structure | with the motion of OpenFAST our BEM returns the loads of OpenFAST with quasi-steady airfoils, inside the tolerance ([chapter 7](07-wind-shear.md)). Against a vortex wake or CFD a second difference, from the fluid, is possible |
 | Change of power, against Zhou et al. | not our structure; the fluid is **possible, not shown** | OpenFAST, with a nonlinear beam and a BEM, gives the same as we do. Trigaux et al. see a larger loss with a vortex wake, but on their rigid rotor BEM gives less power than the vortex wake, while ours gives more than Zhou et al. OpenFAST with its own vortex wake moved towards the paper or away from it, depending on the smoothing of the vortices ([chapter 6](06-coupled-rotor.md)) |
-| Edgewise tip deflection, against Zhou et al. | blade data, more likely than fluid | the section data alone move OpenFAST from -1.28 m to -1.51 m ([chapter 6](06-coupled-rotor.md)). In the pairs above a vortex wake raises this deflection or leaves it, while Zhou et al., with one, find less than we do. In a static estimate of our own (not shown in this report), the loads of a vortex wake moved it either way, by a third of the gap at most |
+| Edgewise tip deflection, against Zhou et al. | **both possible, not separated**: blade data and loads | the section data alone move OpenFAST from -1.28 m to -1.51 m ([chapter 6](06-coupled-rotor.md)). In the pairs above a vortex wake raises this deflection or leaves it, while Zhou et al., with one, find less than we do. In a static estimate of our own (not shown in this report), the loads of a vortex wake moved it either way, by a third of the gap at most. But the loads that Zhou et al. publish, applied to our blade, close up to about 60 percent of the gap ([chapter 6](06-coupled-rotor.md#against-zhou-et-al)) |
 
-So the fluid is a candidate for one of our present differences, the change of power, and it may add an error in wind shear that our reference cannot show. It does not excuse the two opposite signs: our code and OpenFAST differ there in the structure, not in the fluid.
+So the fluid is a candidate for two of our present differences, both against Zhou et al.: the change of power and a part of the edgewise deflection. It may also add an error in wind shear that our reference cannot show. It does not excuse the two opposite signs: our code and OpenFAST differ there in the structure, not in the fluid.
 
 ## How far apart are published models of this blade?
 

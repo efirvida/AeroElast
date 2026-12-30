@@ -285,6 +285,8 @@ To find where these differences come from we ran OpenFAST in the configuration o
   sections built from the same blade file as our shell it gives -1.39 m; we get -1.40 m. With the sections released with the turbine it gives -1.28 m, close to
   the two codes of the paper. The likely reading is that the paper used the released sections, and that our 14.5 % is a difference between blades. It cannot be settled, because the
   paper does not say which data it used, and the natural frequencies it lists fit three of the four sets equally well.
+  The loads are a second candidate. In an earlier static test we applied the loads read from the figures of the paper to our shell: the deflection went from -1.44 m to -1.31 m, which closes 60 % of the gap to -1.22 m. That is an upper
+  estimate, because the loads read from the figures give 4.5 % less power than the paper states. Why its loads are lower, the wake model or the inputs, we do not know.
 - **Change of thrust: a limit of our model.** OpenFAST gives -13.2 % to -13.5 % with every set, close to the paper. Ours is about 2 points smaller, as in the comparison
   with OpenFAST above and for the same reason, the missing nonlinear twist.
 - **Change of power: not our structure.** OpenFAST gives -6.6 % to -7.1 %, and so do we, -6.7 %. The paper stands alone with -8.4 %. **The cause is not
