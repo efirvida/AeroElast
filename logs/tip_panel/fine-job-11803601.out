@@ -1,0 +1,6 @@
+fine_free_proj_lin ccx rc 0 23 s
+fine_held_proj_lin ccx rc 0 23 s
+fine_held_cp_lin ccx rc 0 23 s
+fine_held_cp_static ccx rc 0 580 s
+fine_held_proj_static ccx rc 0 616 s
+fine_free_proj_static ccx rc 0 967 s
