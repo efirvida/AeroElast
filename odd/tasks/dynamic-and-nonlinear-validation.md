@@ -448,3 +448,11 @@ Tracked case files without these keys are pinned to the old values, so that a st
   negative twist of the beam and adds positive twist, growing towards the end of the webs (0.94 - 0.96 R: +113 to +135 mdeg against -3). Same onset at 6 %, 30 % and 50 % of the load. This is the span where the coreless
   trailing panel leaves linear validity (L309), but a common location is not a cause. Next test: is the section read there a rigid rotation (residual of the fit on the web nodes), or does the box itself distort?
 - L87 (2026-12-30) PORT CHECK, N30 (job 11803832): 53 strips, largest difference 5.1e-14 deg (`flat_cut`) and 4.1e-13 deg (`box_cut`). With L84: both T126 production runs can be the partners; two coupled runs are enough.
+- L88 (2026-12-30) OUTBOARD SHORTFALL, N20 (job 11803838, `tools/shear_outboard_check.py`, stored states, 106 s). The study puts the load increment on the caps and lumps all the load beyond the last web section (z 112.22 m;
+  1908 N of 97193 N and 3876 N m under E) on that one section. Ratio shell / beam of the E twist change at 0.6 / 0.8 / 0.9 / 0.94 R, increment on the caps (as pre-set) against the production distribution on the skin:
+  6.25 % of the load 1.01 / 0.95 / 0.80 / 0.56 against 1.04 / 1.04 / 0.98 / 0.90; 30 %: 0.99 / 0.87 / 0.62 / 0.33 against 1.02 / 0.95 / 0.75 / 0.62; 50 %: 0.98 / 0.87 / 0.65 / 0.39 against 1.01 / 0.94 / 0.79 / 0.68.
+  Reading: the shortfall present from the first load is an artefact of MY load application, not of the shell. A smaller one (0.79 at 0.9 R) remains at 30 - 50 % and is absent at 6 %, so it comes with the
+  mean state, whose load is also lumped (not separated yet) and which has passed local instabilities.
+  With the tip load dropped the spike at the web end also goes (0.955 R at 30 %: -0.0056 -> -0.1049 per unit load), which locates the artefact; those variants carry less load than the beam and are not compared with it.
+  Sections: the part of the motion that is not rigid is 1 - 2 % at 6 % of the load, and at 50 % 13 % at 0.6 R and up to 23 % at 0.955 R (caps): the angle is less clean at high load.
+  The pre-set verdict keeps the caps loading (chosen before the runs); the skin loading is reported beside it as a sensitivity. At 0.6 and 0.8 R both are inside the band.
