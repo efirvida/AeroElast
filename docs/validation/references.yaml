@@ -430,7 +430,7 @@ references:
       authors, title, journal, volume, pages and year read off the held copy;
       DOI printed as http://dx.doi.org/10.1016/j.compstruc.2017.08.003
     cited_by_declared:
-      - "src/aeroelast/core/mesh/generators.py:78"
+      - "src/aeroelast/core/mesh/generators.py:68"
     cited_by_stale:
       - "tests/validation/benchmarks/test_ko2017_performance.py:4-7"
     code_mentions:
@@ -1113,13 +1113,13 @@ references:
     held: false
     verification: unverified
     cited_by_declared:
-      - "src/aeroelast/models/blade/aerodynamics.py:315"
+      - "src/aeroelast/models/blade/aerodynamics.py:335"
     notes: >-
       Apache-2.0 — neural-network airfoil aerodynamics. Upstream:
       <https://github.com/peterdsharples/NeuralFoil>. The source states no
       publication year; the repository pins version 0.3.3
       (`docs/records/validation-environment.md`). The code names it at
-      `src/aeroelast/models/blade/aerodynamics.py:315` (`_generate_polars_neuralfoil`);
+      `src/aeroelast/models/blade/aerodynamics.py:335` (`_generate_polars_neuralfoil`);
       the line was :319 when the prose site was recorded as stale, and moved with
       the edit of that file, so the site is now the declared one.
 
@@ -1340,7 +1340,7 @@ references:
     held: false
     verification: unverified
     cited_by_declared:
-      - "tests/validation/blade/v2/test_v2_iea15mw_s7_torsion.py:101"
+      - "tests/validation/blade/v2/test_v2_iea15mw_s7_torsion.py:25"
       - "tools/run_s7_torsion.py:45"
     code_mentions:
       - "IEA-15-240-RWT_BeamDyn_blade.dat"
@@ -2225,4 +2225,338 @@ references:
     notes: >-
       Second, independent source for the thin twisted beam benchmark, whose Ko et al. (2017)
       reference is Ko's own 3D solution.
+    orphan_ok: true
+
+  - key: gozcu2023
+    section: >-
+      5. Verification benchmarks, reference models and validation literature
+    kind: journal
+    authors: ["Gözcü, Ozan", "Barlas, Emre", "Dou, Suguang"]
+    title: "A correction method for large deflections of cantilever beams with a modal approach"
+    venue: "Wind Energy Science"
+    volume: "8"
+    pages: "109-124"
+    year: 2023
+    doi: "10.5194/wes-8-109-2023"
+    doi_status: verified_externally
+    held: false
+    verification: external_record
+    verification_note: >-
+      Bibliographic data read from api.crossref.org on 2026-12-29. Content read for chapter 9 of the validation report: full text (open access).
+    bibliographic_gaps: []
+    notes: >-
+      Used as context in docs/validation-report/09-other-studies.md; no comparison of the store takes a value from it.
+    orphan_ok: true
+
+  - key: ma2024
+    section: >-
+      5. Verification benchmarks, reference models and validation literature
+    kind: journal
+    authors: ["Ma, Xinwen", "Peng, Xianghua", "Sun, Jingwei", "Chen, Yan", "Huang, Zhihong"]
+    title: "A Comprehensive Investigation of Linear and Nonlinear Beam Models on Flexible Wind Turbine Blade Load Calculations"
+    venue: "Journal of Marine Science and Engineering"
+    volume: "12"
+    pages: "548"
+    year: 2024
+    doi: "10.3390/jmse12040548"
+    doi_status: verified_externally
+    held: false
+    verification: external_record
+    verification_note: >-
+      Bibliographic data read from api.crossref.org on 2026-12-29. Content read for chapter 9 of the validation report: full text (open access).
+    bibliographic_gaps: []
+    notes: >-
+      Used as context in docs/validation-report/09-other-studies.md; no comparison of the store takes a value from it.
+    orphan_ok: true
+
+  - key: schepers2025
+    section: >-
+      5. Verification benchmarks, reference models and validation literature
+    kind: report
+    authors: ["Schepers, J.G.", "Boorsma, K.", "Boisard, R.", "Bangga, G.", "Jonkman, J.", "Kelley, C.", "Branlard, E.", "Goncalves Pinto, W.", "Imiela, M.", "Hach, O.", "Greco, L.", "Testa, C.", "Aryan, N.", "Madsen, H.A.", "Croce, A.", "Cacciola, S.", "Pirrung, G.R.", "Sorensen, N.", "Grinderslev, C.", "Bernardini, C.", "Cherubini, S.", "Bianchini, A.", "Papi, F.", "Pagamonici, L.", "Braud, C.", "Honing, L.", "Theron, J.N.", "Mohan, K."]
+    title: "Task 47, TURBINIA, Turbulent Inflow Innovative Aerodynamics, Final Technical Report, Phase I"
+    venue: "Zenodo"
+    year: 2025
+    doi: "10.5281/zenodo.17897185"
+    doi_status: verified_externally
+    held: false
+    verification: external_record
+    verification_note: >-
+      Bibliographic data read from api.datacite.org on 2026-12-29. Content read for chapter 9 of the validation report: the report itself, sections 3.4 and 4.2, tables 3.3, 4.2 and 4.3, figures 4.8 and 4.9.
+    bibliographic_gaps: ["volume", "pages"]
+    notes: >-
+      Used as context in docs/validation-report/09-other-studies.md; no comparison of the store takes a value from it.
+    orphan_ok: true
+
+  - key: camarena2025
+    section: >-
+      5. Verification benchmarks, reference models and validation literature
+    kind: journal
+    authors: ["Camarena, Ernesto", "Anderson, Evan"]
+    title: "A critical verification of beam and shell models of wind turbine blades"
+    venue: "Composite Structures"
+    volume: "360"
+    pages: "118999"
+    year: 2025
+    doi: "10.1016/j.compstruct.2025.118999"
+    doi_status: verified_externally
+    held: false
+    verification: external_record
+    verification_note: >-
+      Bibliographic data read from api.crossref.org on 2026-12-29. Content read for chapter 9 of the validation report: full text of the accepted manuscript (OSTI 2566659).
+    bibliographic_gaps: []
+    notes: >-
+      Used as context in docs/validation-report/09-other-studies.md; no comparison of the store takes a value from it.
+    orphan_ok: true
+
+  - key: tavares2022
+    section: >-
+      5. Verification benchmarks, reference models and validation literature
+    kind: journal
+    authors: ["Tavares, Rodrigo P.", "Bouwman, Vincent", "Van Paepegem, W."]
+    title: "Finite element analysis of wind turbine blades subjected to torsional loads: Shell vs solid elements"
+    venue: "Composite Structures"
+    volume: "280"
+    pages: "114905"
+    year: 2022
+    doi: "10.1016/j.compstruct.2021.114905"
+    doi_status: verified_externally
+    held: false
+    verification: external_record
+    verification_note: >-
+      Bibliographic data read from api.crossref.org on 2026-12-29. Content read for chapter 9 of the validation report: extracts of the accepted manuscript, Table 1 included.
+    bibliographic_gaps: []
+    notes: >-
+      Used as context in docs/validation-report/09-other-studies.md; no comparison of the store takes a value from it.
+    orphan_ok: true
+
+  - key: antunes2024
+    section: >-
+      5. Verification benchmarks, reference models and validation literature
+    kind: journal
+    authors: ["Antunes, A M", "Verelst, D R", "Riva, R", "Kim, T", "Haselbach, P U", "Zahle, F", "Berring, P"]
+    title: "Static response of wind turbine blades: Comparison of low- and high-fidelity numerical models"
+    venue: "Journal of Physics: Conference Series"
+    volume: "2767"
+    pages: "052037"
+    year: 2024
+    doi: "10.1088/1742-6596/2767/5/052037"
+    doi_status: verified_externally
+    held: false
+    verification: external_record
+    verification_note: >-
+      Bibliographic data read from api.crossref.org on 2026-12-29. Content read for chapter 9 of the validation report: full text (open access).
+    bibliographic_gaps: []
+    notes: >-
+      Used as context in docs/validation-report/09-other-studies.md; no comparison of the store takes a value from it.
+    orphan_ok: true
+
+  - key: rinker2020
+    section: >-
+      5. Verification benchmarks, reference models and validation literature
+    kind: journal
+    authors: ["Rinker, Jennifer", "Gaertner, Evan", "Zahle, Frederik", "Skrzypiński, Witold", "Abbas, Nikhar", "Bredmose, Henrik", "Barter, Garrett", "Dykes, Katherine"]
+    title: "Comparison of loads from HAWC2 and OpenFAST for the IEA Wind 15 MW Reference Wind Turbine"
+    venue: "Journal of Physics: Conference Series"
+    volume: "1618"
+    pages: "052052"
+    year: 2020
+    doi: "10.1088/1742-6596/1618/5/052052"
+    doi_status: verified_externally
+    held: false
+    verification: external_record
+    verification_note: >-
+      Bibliographic data read from api.crossref.org on 2026-12-29. Content read for chapter 9 of the validation report: full text (open access).
+    bibliographic_gaps: []
+    notes: >-
+      Used as context in docs/validation-report/09-other-studies.md; no comparison of the store takes a value from it.
+    orphan_ok: true
+
+  - key: li2023bendtwist
+    section: >-
+      5. Verification benchmarks, reference models and validation literature
+    kind: journal
+    authors: ["Li, Bei", "Tian, De", "Wu, Xiaoxuan", "Meng, Huiwen", "Su, Yi"]
+    title: "The Impact of Bend–Twist Coupling on Structural Characteristics and Flutter Limit of Ultra-Long Flexible Wind Turbine Composite Blades"
+    venue: "Energies"
+    volume: "16"
+    pages: "5829"
+    year: 2023
+    doi: "10.3390/en16155829"
+    doi_status: verified_externally
+    held: false
+    verification: external_record
+    verification_note: >-
+      Bibliographic data read from api.crossref.org on 2026-12-29. Content read for chapter 9 of the validation report: full text (open access).
+    bibliographic_gaps: []
+    notes: >-
+      Used as context in docs/validation-report/09-other-studies.md; no comparison of the store takes a value from it.
+    orphan_ok: true
+
+  - key: haselbach2017
+    section: >-
+      5. Verification benchmarks, reference models and validation literature
+    kind: journal
+    authors: ["Haselbach, Philipp Ulrich"]
+    title: "An advanced structural trailing edge modelling method for wind turbine blades"
+    venue: "Composite Structures"
+    volume: "180"
+    pages: "521-530"
+    year: 2017
+    doi: "10.1016/j.compstruct.2017.08.029"
+    doi_status: verified_externally
+    held: false
+    verification: external_record
+    verification_note: >-
+      Bibliographic data read from api.crossref.org on 2026-12-29. Content read for chapter 9 of the validation report: long extracts of the accepted manuscript.
+    bibliographic_gaps: []
+    notes: >-
+      Used as context in docs/validation-report/09-other-studies.md; no comparison of the store takes a value from it.
+    orphan_ok: true
+
+  - key: eder2015
+    section: >-
+      5. Verification benchmarks, reference models and validation literature
+    kind: report
+    authors: ["M.A. Eder", "K. Branner", "P. Berring", "F. Belloni", "H.S. Toft", "J.D. Sørensen", "A. Corre", "T. Lindby", "A. Quispitupa", "T.K. Petersen"]
+    title: "Experimental Blade Research - phase 2"
+    venue: "Department of Wind Energy, DTU"
+    year: 2015
+    doi: "10.13140/rg.2.2.34523.57124"
+    doi_status: verified_externally
+    held: false
+    verification: external_record
+    verification_note: >-
+      Bibliographic data read from api.datacite.org on 2026-12-29. Content read for chapter 9 of the validation report: long extracts of the report.
+    bibliographic_gaps: ["volume", "pages"]
+    notes: >-
+      Used as context in docs/validation-report/09-other-studies.md; no comparison of the store takes a value from it.
+    orphan_ok: true
+
+  - key: greco2026
+    section: >-
+      5. Verification benchmarks, reference models and validation literature
+    kind: journal
+    authors: ["Greco, Luca", "Aryan, Navid", "Testa, Claudio"]
+    title: "Application of a modular engineering aeroelastic framework to a utility-scale wind turbine in shear"
+    venue: "Journal of Physics: Conference Series"
+    volume: "3224"
+    pages: "042017"
+    year: 2026
+    doi: "10.1088/1742-6596/3224/4/042017"
+    doi_status: verified_externally
+    held: false
+    verification: external_record
+    verification_note: >-
+      Bibliographic data read from api.crossref.org on 2026-12-29. Content read for chapter 9 of the validation report: full text (open access).
+    bibliographic_gaps: []
+    notes: >-
+      Used as context in docs/validation-report/09-other-studies.md; no comparison of the store takes a value from it.
+    orphan_ok: true
+
+  - key: zhang2023
+    section: >-
+      5. Verification benchmarks, reference models and validation literature
+    kind: journal
+    authors: ["Zhang, Yuchen", "Song, Yue", "Shen, Cong", "Chen, Nian-Zhong"]
+    title: "Aerodynamic and structural analysis for blades of a 15MW floating offshore wind turbine"
+    venue: "Ocean Engineering"
+    volume: "287"
+    pages: "115785"
+    year: 2023
+    doi: "10.1016/j.oceaneng.2023.115785"
+    doi_status: verified_externally
+    held: false
+    verification: external_record
+    verification_note: >-
+      Bibliographic data read from api.crossref.org on 2026-12-29. Content read for chapter 9 of the validation report: NOT read: its frequencies are quoted by ma2025yaw and greco2026.
+    bibliographic_gaps: []
+    notes: >-
+      Used as context in docs/validation-report/09-other-studies.md; no comparison of the store takes a value from it.
+    orphan_ok: true
+
+  - key: gozcu2020
+    section: >-
+      5. Verification benchmarks, reference models and validation literature
+    kind: journal
+    authors: ["Gözcü, Ozan", "Verelst, David R."]
+    title: "The effects of blade structural model fidelity on wind turbine load analysis and computation time"
+    venue: "Wind Energy Science"
+    volume: "5"
+    pages: "503-517"
+    year: 2020
+    doi: "10.5194/wes-5-503-2020"
+    doi_status: verified_externally
+    held: false
+    verification: external_record
+    verification_note: >-
+      Bibliographic data read from api.crossref.org on 2026-12-29. Content read for chapter 9 of the validation report: full text (open access).
+    bibliographic_gaps: []
+    notes: >-
+      Used as context in docs/validation-report/09-other-studies.md; no comparison of the store takes a value from it.
+    orphan_ok: true
+
+  - key: chuang2025
+    section: >-
+      5. Verification benchmarks, reference models and validation literature
+    kind: journal
+    authors: ["Chuang, Zhenju", "Xia, Lulin", "Qu, Yan", "Li, Wenhua", "Li, Jiawen"]
+    title: "Investigation of Structural Nonlinearity Effects on the Aeroelastic and Wake Characteristics of a 15 MW Wind Turbine"
+    venue: "Journal of Marine Science and Engineering"
+    volume: "13"
+    pages: "116"
+    year: 2025
+    doi: "10.3390/jmse13010116"
+    doi_status: verified_externally
+    held: false
+    verification: external_record
+    verification_note: >-
+      Bibliographic data read from api.crossref.org on 2026-12-29. Content read for chapter 9 of the validation report: full text (open access).
+    bibliographic_gaps: []
+    notes: >-
+      Used as context in docs/validation-report/09-other-studies.md; no comparison of the store takes a value from it.
+    orphan_ok: true
+
+  - key: trigaux2024
+    section: >-
+      5. Verification benchmarks, reference models and validation literature
+    kind: journal
+    authors: ["Trigaux, Francois", "Chatelain, Philippe", "Winckelmans, Grégoire"]
+    title: "Investigation of blade flexibility effects on the loads and wake of a 15 MW wind turbine using a flexible actuator line method"
+    venue: "Wind Energy Science"
+    volume: "9"
+    pages: "1765-1789"
+    year: 2024
+    doi: "10.5194/wes-9-1765-2024"
+    doi_status: verified_externally
+    held: false
+    verification: external_record
+    verification_note: >-
+      Bibliographic data read from api.crossref.org on 2026-12-29. Content read for chapter 9 of the validation report: full text (open access).
+    bibliographic_gaps: []
+    notes: >-
+      Used as context in docs/validation-report/09-other-studies.md; no comparison of the store takes a value from it.
+    orphan_ok: true
+
+  - key: ma2025yaw
+    section: >-
+      5. Verification benchmarks, reference models and validation literature
+    kind: journal
+    authors: ["Ma, Lu", "Li, Yijia", "Zhou, Le", "Yang, Dinghua", "Shen, Xin", "Du, Zhaohui"]
+    title: "Study on the aeroelastic performance of 15 MW wind turbine under yaw condition"
+    venue: "Frontiers in Energy Research"
+    volume: "13"
+    pages: "1571567"
+    year: 2025
+    doi: "10.3389/fenrg.2025.1571567"
+    doi_status: verified_externally
+    held: true
+    held_files:
+    - ".sources/papers/fenrg-13-1571567.pdf"
+    verification: external_record
+    verification_note: >-
+      Bibliographic data read from api.crossref.org on 2026-12-29. Content read for chapter 9 of the validation report: held PDF, frequency table.
+    bibliographic_gaps: []
+    notes: >-
+      Used as context in docs/validation-report/09-other-studies.md; no comparison of the store takes a value from it.
     orphan_ok: true
