@@ -589,7 +589,7 @@ What the BEM participant takes from the structure each coupling step, one key pe
 | `deformed_presweep` | `true` | edge (in-plane) axis displacement toward the trailing edge as CCBlade `presweep` |
 | `deformed_load_direction` | `false` | the strip load normal `Np` follows the deformed flap-plane axis the BEM is given (follower loads); needs `deformed_precurve: true` |
 | `deformed_moment_axis` | `false` | the pitching moment `Mp` acts about the tangent of the axis the load normal rides (AeroDyn's rule), the reference axis or, with `deformed_load_direction`, the deformed one; no other key needed |
-| `twist_estimator` | `flat_cut` | which section-rotation estimator feeds the BEM twist: `flat_cut` (default since T127: the flat cut of the skin at the strip centre), `ring` (opt-in, the whole read ring) or `box_skin` (opt-in, the skin between the outer shear-web junctions); an explicit `flat_cut` or `box_skin` needs `deformed_twist: true`; the estimator in effect is written to `bem_twist_estimator.json` |
+| `twist_estimator` | `flat_cut` | which section-rotation estimator feeds the BEM twist: `flat_cut` (default since T127: the flat cut of the skin at the strip centre), `ring` (opt-in, the whole read ring) `box_skin` (opt-in, the skin between the outer shear-web junctions) or `box_cut` (opt-in, the flat cut between those junctions, continuous to the tip); an explicit `flat_cut`, `box_skin` or `box_cut` needs `deformed_twist: true`; the estimator in effect is written to `bem_twist_estimator.json` |
 
 `deformed_presweep` defaults to `true` (user decision 2026-12-15; `odd/tasks/l5-two-way.md` S7, T50 / T51). It is independent of the
 other three keys, so a case that feeds **no** deformation to the BEM (a one-way case: `deformed_twist: false`, `deformed_radius: false`)
@@ -632,6 +632,10 @@ one within 1.0 m of span; a strip with none (or with fewer than three box nodes,
 logged at WARNING and kept in `box_skin_fallback_strips`, the run-time ones counted in `last_box_skin_runtime_fallbacks`. A value other than `flat_cut` / `ring` / `box_skin`, an explicit
 `flat_cut` or `box_skin` with `deformed_twist: false`, an explicit `flat_cut` on a coupling mesh without skin elements, and `box_skin` on a mesh without a shear-web element set (`allWebEls` /
 `*_SW`) raise `ValueError` at construction.
+
+`box_cut` (opt-in, `odd/tasks/box-twist-read.md`) reads the cut of `flat_cut`, clipped to the skin walls between the outer web junctions. It stops one local chord inboard of the web ends; from there to the
+tip the rotation is interpolated linearly in the span coordinate between that section and the section closed by the tip cap, because no part of a section without webs keeps its shape. A strip whose centre no skin
+element crosses (strip 0) reads the `ring` and is kept in `box_cut_fallback_strips`. It raises `ValueError` with `deformed_twist: false`, without a shear-web element set or two webs, and without the element set `TipCapEls`.
 
 The estimator really in effect is `twist_estimator_effective` with its `twist_estimator_reason`, and the run writes it at start to **`bem_twist_estimator.json`** in the output folder (`key`: the
 case file's value, `null` = absent; `effective`; `reason`; `fallback_strips`; `n_strips`; `section_weights_mode`). `effective` is `ring` instead of the estimator asked for when every strip fell back
