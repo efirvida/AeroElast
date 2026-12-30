@@ -23,9 +23,9 @@ import pytest
 pytest.importorskip("petsc4py", reason="PETSc not available")
 _aeroelast = pytest.importorskip("_aeroelast", reason="Rust backend not available")
 
-from petsc4py import PETSc
+from petsc4py import PETSc  # noqa: E402  (after the importorskip above)
 
-from tests.support.assertions import assert_relative_error, assert_residual_below
+from tests.support.assertions import assert_relative_error, assert_residual_below  # noqa: E402
 
 try:
     from aeroelast.solvers.fsi.corotational import (
@@ -175,7 +175,7 @@ def _plate_solver(nx=20, ny=4):
     n_dofs = 6 * len(coords)
     mass = PETSc.Mat().createAIJ((n_dofs, n_dofs), nnz=60, comm=PETSc.COMM_SELF)
     mass.setOption(PETSc.Mat.Option.NEW_NONZERO_ALLOCATION_ERR, False)
-    for r, c, v in zip(rows, cols, vals):
+    for r, c, v in zip(rows, cols, vals, strict=True):
         mass.setValue(int(r), int(c), float(v), addv=PETSc.InsertMode.ADD_VALUES)
     mass.assemble()
     clamped = [6 * j * (nx + 1) + d for j in range(ny + 1) for d in range(6)]

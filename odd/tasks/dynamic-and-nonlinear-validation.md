@@ -371,3 +371,4 @@ Tracked case files without these keys are pinned to the old values, so that a st
   Shell, first STABLE state beyond buckling (N20, load step 0.02, load 0.15): change under E -0.0191 / -0.0253 deg against the beam -0.0191 / -0.0290: ratio 1.00 / 0.87.
   Reading: the opposite sign of the production model in shear is a limit of LINEAR kinematics, known in the literature, with the cause identified; not an implementation error as far as
   the shell has been followed. NOT yet shown: the sign change in the shell itself (needs about 75 % of the load), N30, path independence. No verdict under PRESET_shell.md until then.
+- S21 (user, 2026-12-30) GitHub: push whenever there are commits, and merge into main (replaces "push only on my word"). Twist read of the BEM: do what is physically most real or consistent.
