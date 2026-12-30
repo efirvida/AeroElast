@@ -113,7 +113,7 @@ def newton(shell, state, load, solve, free, reference, tol=1e-7, max_it=30, log=
         hist.append(float(np.linalg.norm(r[free]) / reference))
         if log:
             log(hist[-1])
-        if hist[-1] <= tol or not np.isfinite(hist[-1]):
+        if hist[-1] <= tol or not np.isfinite(hist[-1]) or (len(hist) > 4 and hist[-1] > 1e3 * max(hist[0], 1)):
             break
         state = shell.move(state, solve(K, r))
     return state, hist

@@ -14,3 +14,42 @@ WARNING: There was an error initializing an OpenFabrics device.
 [    53s] linear M caps [-0.0113, -0.034, -0.08, -0.1123] production loading [-0.0109, -0.0338, -0.0772, -0.1015]  (0.4 0.6 0.8 0.9 R, deg)
 [    57s]     0.1000 residual 2.24e+00 largest local rotation 23.08 deg
 [    76s]     0.1000 residual 2.00e-03 largest local rotation 16.91 deg
+[    96s]     0.1000 residual 1.33e+01 largest local rotation 17.77 deg
+[   116s]     0.1000 residual 4.05e+00 largest local rotation 18.54 deg
+[   136s]     0.1000 residual 4.69e+01 largest local rotation 119.68 deg
+[   156s]     0.1000 residual 3.36e+02 largest local rotation 178.20 deg
+[   176s]     0.1000 residual 1.04e+03 largest local rotation 179.95 deg
+[   196s]     0.1000 residual 2.54e+05 largest local rotation 179.99 deg
+[   216s]     0.1000 residual 1.02e+06 largest local rotation 180.00 deg
+[   236s]     0.1000 residual 5.75e+07 largest local rotation 180.00 deg
+[   256s]     0.1000 residual 5.72e+09 largest local rotation 180.00 deg
+[   276s]     0.1000 residual 2.22e+11 largest local rotation 180.00 deg
+[   296s]     0.1000 residual 1.02e+13 largest local rotation 180.00 deg
+[   316s]     0.1000 residual 3.96e+14 largest local rotation 180.00 deg
+[   335s]     0.1000 residual 1.30e+17 largest local rotation 180.00 deg
+[   356s]     0.1000 residual 1.67e+18 largest local rotation 180.00 deg
+[   375s]     0.1000 residual 8.77e+19 largest local rotation 180.00 deg
+[   395s]     0.1000 residual 4.04e+21 largest local rotation 180.00 deg
+[   415s]     0.1000 residual 4.92e+25 largest local rotation 180.00 deg
+[   435s]     0.1000 residual 3.72e+28 largest local rotation 180.00 deg
+[   453s] FAILED at 0.1000: residual 3.7e+28 after 20, largest at [ 0.15  0.9  45.41]
+[   457s]     0.0500 residual 5.60e-01 largest local rotation 11.53 deg
+[   477s]     0.0500 residual 3.79e-04 largest local rotation 8.68 deg
+[   497s]     0.0500 residual 5.60e-04 largest local rotation 7.44 deg
+[   516s]     0.0500 residual 3.52e-06 largest local rotation 7.21 deg
+[   536s]     0.0500 residual 4.74e-08 largest local rotation 7.20 deg
+[   559s] load 0.0500 it 5 tip [0.074 0.72  0.041] | E [0.0239, 0.0679, 0.1029, 0.1132] F [0.0313, 0.0814, 0.137, 0.171] M [-0.0113, -0.0341, -0.0802, -0.1127]
+[   562s]     0.1250 residual 1.27e+00 largest local rotation 13.33 deg
+[   582s]     0.1250 residual 8.87e-04 largest local rotation 11.42 deg
+[   602s]     0.1250 residual 6.33e-01 largest local rotation 9.72 deg
+[   622s]     0.1250 residual 3.96e-02 largest local rotation 8.58 deg
+[   642s]     0.1250 residual 1.73e-01 largest local rotation 8.48 deg
+[   662s]     0.1250 residual 2.10e-02 largest local rotation 8.69 deg
+[   681s]     0.1250 residual 7.44e-01 largest local rotation 8.58 deg
+[   701s]     0.1250 residual 4.03e-02 largest local rotation 8.43 deg
+[   721s]     0.1250 residual 5.91e-02 largest local rotation 8.22 deg
+[   741s]     0.1250 residual 1.27e-02 largest local rotation 8.14 deg
+[   761s]     0.1250 residual 1.99e+01 largest local rotation 15.24 deg
+[   781s]     0.1250 residual 9.33e+00 largest local rotation 18.54 deg
+[   801s]     0.1250 residual 1.77e+02 largest local rotation 150.94 deg
+slurmstepd: error: *** JOB 11803646 ON sdumont6274 CANCELLED AT 2026-12-30T11:31:55 ***

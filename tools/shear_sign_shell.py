@@ -165,10 +165,10 @@ def main(n, budget, step):
         fac.close()
         return du
 
-    while lam < 1 - 1e-12 and dlam > 1e-3 and time.time() - t0 < budget:
+    while lam < 1 - 1e-12 and dlam > 2e-3 and time.time() - t0 < budget:
         goal = min(1.0, lam + dlam)
         guess = shell.move(state, kt.solve((goal - lam) * F))
-        new, hist = newton(shell, guess, goal * F, solve, free, fn, tol=1e-7, max_it=20, log=lambda v: say(f"    {goal:.4f} residual {v:.2e} largest local rotation {np.degrees(shell.local_rotation):.2f} deg"))
+        new, hist = newton(shell, guess, goal * F, solve, free, fn, tol=1e-7, max_it=14, log=lambda v: say(f"    {goal:.4f} residual {v:.2e} largest local rotation {np.degrees(shell.local_rotation):.2f} deg"))
         if not hist[-1] <= 1e-7:
             r = np.zeros(nd)
             r[free] = (shell.evaluate(new) - goal * F)[free]
@@ -189,7 +189,7 @@ def main(n, budget, step):
         np.savez_compressed(keep / f"n{n}_{lam:.4f}.npz", x=state[0], R=state[1])
         out.write_text(json.dumps(rec) + "\n")
         say(f"load {lam:.4f} it {len(hist)} tip {tip.round(3)} | E {at(N['E'])} F {at(N['F'])} M {at(N['M'])}")
-        dlam = dlam * 1.5 if len(hist) <= 7 else dlam
+        dlam = dlam * 1.25 if len(hist) <= 5 else dlam
     out.write_text(json.dumps(rec) + "\n")
     say(f"end at load fraction {lam:.4f}")
 

@@ -1,6 +1,6 @@
 """Twist increment of the beam (linear, nonlinear about the mean load) by load component and rotation speed; rule in logs/shell_shear_sign/PRESET_beam.md.
 
-Usage: shear_sign_beam.py <omega_factor: 0 or 1> <component: all|F|E|M>
+Usage: shear_sign_beam.py <omega_factor: 0 or 1> <component: all|F|E|M> [fraction of the mean load]
 """
 import json, os, sys
 from pathlib import Path
@@ -15,7 +15,7 @@ SHARE = {"F": 0.115, "E": 0.245, "M": 0.023}
 
 
 def main():
-    factor, comp = float(sys.argv[1]), sys.argv[2]
+    factor, comp, mean = float(sys.argv[1]), sys.argv[2], float(sys.argv[3]) if len(sys.argv) > 3 else 1.0
     B.SONATA, B.OMEGA = T.BLADE_0R.resolve(), B.OMEGA * factor
     h, d = B.harness(), json.loads(Path(T._p("n20")["bd"]).read_text())
     slab = d["config"]["slab_m"]
@@ -30,10 +30,11 @@ def main():
 
     def around(s):
         x = tot.copy()
+        x[:, 1:7] *= mean
         x[:, 1:7] += s * inc[:, 1:7]
         return x
 
-    work = Path(os.environ["SCRATCH"]) / "beam_increment" / f"w{factor:g}_{comp}"
+    work = Path(os.environ["SCRATCH"]) / "beam_increment" / (f"w{factor:g}_{comp}" + ("" if mean == 1 else f"_m{mean:g}"))
     A = {}
     for n, rows in {"noload": None, "lin": B.scaled(inc, 0.01), "plus": around(1), "minus": around(-1)}.items():
         (work / n).mkdir(parents=True, exist_ok=True)
@@ -42,10 +43,10 @@ def main():
     out = {"omega_factor": factor, "component": comp, "z": z.tolist()}
     for a in ("rdzr", "flap", "edge"):
         out[a] = {"linear": ((A["lin"][a] - A["noload"][a]) * 100).tolist(), "nonlinear": ((A["plus"][a] - A["minus"][a]) / 2).tolist()}
-    Path(f"logs/shell_shear_sign/beam_w{factor:g}_{comp}.json").write_text(json.dumps(out) + "\n")
+    Path(f"logs/shell_shear_sign/beam_w{factor:g}_{comp}{"" if mean == 1 else f"_m{mean:g}"}.json").write_text(json.dumps(out) + "\n")
     at = lambda v, x: float(np.interp(x * 120.97 - 3.97, z, v))
     for x in (0.4, 0.6, 0.8, 0.9, 0.95):
-        print(f"w{factor:g} {comp:3s} {x:.2f} " + " | ".join(f"{a} {at(out[a]['linear'], x):+.4f} {at(out[a]['nonlinear'], x):+.4f}" for a in ("rdzr", "flap", "edge")))
+        print(f"w{factor:g} {comp:3s} mean {mean:g} {x:.2f} " + " | ".join(f"{a} {at(out[a]['linear'], x):+.4f} {at(out[a]['nonlinear'], x):+.4f}" for a in ("rdzr", "flap", "edge")))
 
 
 main()

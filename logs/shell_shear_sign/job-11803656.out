@@ -1,0 +1,81 @@
+logs/shell_shear_sign/PRESET_shell.md: OK
+logs/shell_shear_sign/ADDENDUM_1.md: OK
+logs/shell_shear_sign/ADDENDUM_2.md: OK
+--------------------------------------------------------------------------
+WARNING: There was an error initializing an OpenFabrics device.
+
+  Local host:   sdumont6258
+  Local device: mlx5_0
+--------------------------------------------------------------------------
+[     7s] N20: 38485 nodes, 230910 dofs, z -0.016..117.005; stored nodes 33091, largest mismatch 1.45e-14 m
+[    54s] G1 1.74e-10; tip of the linear mean [ 1.472 14.386  0.899]
+[    54s] linear F caps [0.0297, 0.0807, 0.1387, 0.1734] production loading [0.0256, 0.0781, 0.1225, 0.1281]  (0.4 0.6 0.8 0.9 R, deg)
+[    54s] linear E caps [0.0264, 0.0742, 0.112, 0.1217] production loading [0.0263, 0.0742, 0.1104, 0.1176]  (0.4 0.6 0.8 0.9 R, deg)
+[    54s] linear M caps [-0.0113, -0.034, -0.08, -0.1123] production loading [-0.0109, -0.0338, -0.0772, -0.1015]  (0.4 0.6 0.8 0.9 R, deg)
+[    58s]     0.0250 residual 1.40e-01 largest local rotation 5.76 deg
+[    76s]     0.0250 residual 6.48e-05 largest local rotation 4.98 deg
+[    95s]     0.0250 residual 1.14e-05 largest local rotation 5.08 deg
+[   114s]     0.0250 residual 4.38e-08 largest local rotation 5.09 deg
+[   134s] load 0.0250 it 4 tip [0.037 0.36  0.022] | E [0.0252, 0.071, 0.1075, 0.1174] F [0.0305, 0.0811, 0.1379, 0.1723] M [-0.0113, -0.034, -0.0801, -0.1125]
+[   138s]     0.0563 residual 2.20e-01 largest local rotation 8.74 deg
+[   156s]     0.0563 residual 8.38e-05 largest local rotation 7.97 deg
+[   175s]     0.0563 residual 2.86e-04 largest local rotation 7.63 deg
+[   194s]     0.0563 residual 5.91e-06 largest local rotation 7.60 deg
+[   213s]     0.0563 residual 1.36e-07 largest local rotation 7.60 deg
+[   231s]     0.0563 residual 3.03e-08 largest local rotation 7.60 deg
+[   252s] load 0.0563 it 6 tip [0.083 0.81  0.046] | E [0.0236, 0.0671, 0.1018, 0.1121] F [0.0315, 0.0815, 0.1368, 0.1707] M [-0.0113, -0.0341, -0.0803, -0.1127]
+[   256s]     0.0875 residual 2.22e-01 largest local rotation 9.73 deg
+[   274s]     0.0875 residual 1.35e-04 largest local rotation 9.13 deg
+[   293s]     0.0875 residual 1.59e-01 largest local rotation 8.40 deg
+[   311s]     0.0875 residual 9.01e-03 largest local rotation 8.19 deg
+[   330s]     0.0875 residual 1.51e-02 largest local rotation 8.42 deg
+[   349s]     0.0875 residual 3.07e-03 largest local rotation 8.55 deg
+[   367s]     0.0875 residual 3.35e-03 largest local rotation 8.64 deg
+[   386s]     0.0875 residual 1.18e-03 largest local rotation 8.68 deg
+[   405s]     0.0875 residual 2.00e-03 largest local rotation 8.71 deg
+[   424s]     0.0875 residual 3.19e-02 largest local rotation 8.72 deg
+[   442s]     0.0875 residual 2.43e-02 largest local rotation 8.73 deg
+[   461s]     0.0875 residual 5.09e-03 largest local rotation 8.73 deg
+[   480s]     0.0875 residual 7.94e-02 largest local rotation 8.71 deg
+[   498s]     0.0875 residual 5.08e-02 largest local rotation 8.74 deg
+[   515s] FAILED at 0.0875: residual 5.1e-02 after 14, largest at [ -1.09  -3.02 107.02]
+[   518s]     0.0719 residual 5.56e-02 largest local rotation 8.62 deg
+[   537s]     0.0719 residual 1.01e-04 largest local rotation 8.43 deg
+[   555s]     0.0719 residual 2.39e-03 largest local rotation 8.35 deg
+[   574s]     0.0719 residual 7.45e-05 largest local rotation 8.35 deg
+[   593s]     0.0719 residual 6.07e-05 largest local rotation 8.36 deg
+[   612s]     0.0719 residual 1.01e-06 largest local rotation 8.36 deg
+[   630s]     0.0719 residual 3.09e-08 largest local rotation 8.36 deg
+[   651s] load 0.0719 it 7 tip [0.106 1.035 0.057] | E [0.0229, 0.0651, 0.099, 0.1095] F [0.032, 0.0818, 0.1362, 0.1697] M [-0.0113, -0.0341, -0.0803, -0.1128]
+[   654s]     0.0875 residual 5.75e-02 largest local rotation 8.98 deg
+[   673s]     0.0875 residual 2.81e-04 largest local rotation 8.76 deg
+[   691s]     0.0875 residual 2.24e-03 largest local rotation 8.73 deg
+[   710s]     0.0875 residual 5.91e-03 largest local rotation 8.73 deg
+[   729s]     0.0875 residual 1.62e-02 largest local rotation 8.73 deg
+[   747s]     0.0875 residual 1.29e+03 largest local rotation 179.67 deg
+[   749s] FAILED at 0.0875: residual 1.3e+03 after 6, largest at [ -1.11  -2.94 106.12]
+[   752s]     0.0797 residual 1.44e-02 largest local rotation 8.66 deg
+[   771s]     0.0797 residual 1.83e-04 largest local rotation 8.60 deg
+[   789s]     0.0797 residual 6.91e-04 largest local rotation 8.60 deg
+[   808s]     0.0797 residual 6.53e-05 largest local rotation 8.60 deg
+[   827s]     0.0797 residual 4.79e-05 largest local rotation 8.60 deg
+[   845s]     0.0797 residual 6.95e-07 largest local rotation 8.60 deg
+[   864s]     0.0797 residual 3.07e-08 largest local rotation 8.60 deg
+[   885s] load 0.0797 it 7 tip [0.117 1.147 0.062] | E [0.0225, 0.0641, 0.0979, 0.1096] F [0.0322, 0.0819, 0.1354, 0.1665] M [-0.0113, -0.0341, -0.0804, -0.1131]
+[   888s]     0.0875 residual 3.42e-02 largest local rotation 8.79 deg
+[   907s]     0.0875 residual 1.95e-03 largest local rotation 8.73 deg
+[   926s]     0.0875 residual 4.43e-02 largest local rotation 8.73 deg
+[   944s]     0.0875 residual 1.87e-03 largest local rotation 8.73 deg
+[   963s]     0.0875 residual 3.19e-03 largest local rotation 8.73 deg
+[   981s]     0.0875 residual 8.55e-04 largest local rotation 8.73 deg
+[  1000s]     0.0875 residual 3.43e-04 largest local rotation 8.73 deg
+[  1019s]     0.0875 residual 2.97e-04 largest local rotation 8.73 deg
+[  1037s]     0.0875 residual 1.68e-04 largest local rotation 8.73 deg
+[  1056s]     0.0875 residual 1.82e-04 largest local rotation 8.73 deg
+[  1074s]     0.0875 residual 8.56e-05 largest local rotation 8.73 deg
+[  1093s]     0.0875 residual 2.31e-04 largest local rotation 8.73 deg
+[  1112s]     0.0875 residual 2.67e-05 largest local rotation 8.73 deg
+[  1130s]     0.0875 residual 9.49e-04 largest local rotation 8.73 deg
+[  1147s] FAILED at 0.0875: residual 9.5e-04 after 14, largest at [ -1.16  -2.81 104.62]
+[  1147s] end at load fraction 0.0797
+rc 0 1193 s
