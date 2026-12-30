@@ -1,4 +1,4 @@
-"""Nonlinear equilibrium of the whole shell blade and its tangent response to the flap, edge and moment increments; rule in logs/shell_shear_sign/PRESET_shell.md.
+"""Nonlinear equilibrium of the whole shell blade and its tangent response to the flap, edge and moment increments; rule in logs/shell_shear_sign/PRESET_shell.md and ADDENDUM_1.md.
 
 Usage: shear_sign_shell.py <chord divisions 20|30> <budget in s> [first step]
 """
@@ -151,10 +151,24 @@ def main(n, budget, step):
     for k in L:
         say(f"linear {k} caps {at(L[k])} production loading {at(Lp[k])}  (0.4 0.6 0.8 0.9 R, deg)")
 
-    rec = {"n": n, "G1": g1, "r_R": span.tolist(), "linear": {k: v.tolist() for k, v in L.items()}, "linear_production": {k: v.tolist() for k, v in Lp.items()}, "states": [], "failures": []}
+    rec = {"n": n, "G1": g1, "r_R": span.tolist(), "linear": {k: v.tolist() for k, v in L0.items()}, "linear_production_element": {k: v.tolist() for k, v in L.items()}, "linear_production": {k: v.tolist() for k, v in Lp.items()}, "states": [], "failures": []}
     out = REPO / f"logs/shell_shear_sign/shell_n{n}.json"
     keep = Path(os.environ["SCRATCH"]) / "shear_sign_shell"
     keep.mkdir(exist_ok=True)
+    s1 = ((X[:, 2] - zmin) / 117) ** 2
+    q = {"flap": np.zeros(nd), "edge": np.zeros(nd)}
+    q["flap"][1::6], q["flap"][3::6] = s1, -2 * (X[:, 2] - zmin) / 117**2
+    q["edge"][0::6], q["edge"][4::6] = s1, 2 * (X[:, 2] - zmin) / 117**2
+    tan = Factor(asm, np.arange(nd), asm._rust.assemble_kt(q["flap"]))  # never factorised, only multiplied
+    rec["G5"] = {}
+    for k, v in q.items():
+        b, y = tan.A.createVecRight(), tan.A.createVecLeft()
+        b.setArray(v)
+        tan.A.mult(b, y)
+        ref = y.getArray().copy()
+        rec["G5"][k] = [float(np.linalg.norm((fint(q["flap"] + e * v) - fint(q["flap"] - e * v)) / (2 * e) - ref) / np.linalg.norm(ref)) for e in (1e-1, 1e-2, 1e-3)]
+    tan.close()
+    say("G5 tangent against differences (steps 0.1, 0.01, 0.001 m):", rec["G5"])
     F, fn = cap["total"], np.linalg.norm(cap["total"][free])
     u, lam, dlam = zero, 0.0, step
     while lam < 1 - 1e-12 and dlam > 1e-3 and time.time() - t0 < budget:
@@ -165,7 +179,7 @@ def main(n, budget, step):
             r = fint(w) - goal * F
             res = float(np.linalg.norm(r[free]) / (goal * fn))
             hist.append(res)
-            if res <= 1e-6:
+            if res * goal <= 1e-7:
                 ok = True
                 break
             if not np.isfinite(res) or res > 1e6 or time.time() - t0 > budget:

@@ -1,6 +1,6 @@
 #!/bin/bash
 # Nonlinear whole-blade shell and its tangent response (logs/shell_shear_sign/PRESET_shell.md).
-#   sbatch --partition=sequana_cpu_dev --ntasks=16 --time=00:20:00 scripts/slurm/shear_sign_shell.sbatch 20 1080
+#   sbatch --partition=sequana_cpu --ntasks=16 --time=06:00:00 scripts/slurm/shear_sign_shell.sbatch 20 20000 0.1
 #SBATCH --job-name=shearsh
 #SBATCH --output=logs/shell_shear_sign/job-%j.out
 set -u; cd /scratch/leahk/eduardo.donestevez/fem-shell || exit 2
