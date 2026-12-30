@@ -396,3 +396,12 @@ Tracked case files without these keys are pinned to the old values, so that a st
 - S22 (user, 2026-12-30): do in parallel what does not overlap. Also: the list of open items barely shrinks. Closure now depends on five items only: shear sign on the nonlinear shell, the BEM twist read,
   the triangle defect, full suite + merge, report. The rest goes to the report as it stands (explained / not explained), reopened only on evidence of an error in our code.
   Running: worktree fem-shell-triangle (branch fix/triangle), worktree fem-shell-boxread (branch fix/boxread). Done: cause of the sign change in chapter 7 of the report (table and figure `shear_twist_offset`).
+- **L77 (2026-12-30) TRIANGLE DEFECT OF THE NONLINEAR PATH: FOUND AND CORRECTED on branch fix/triangle (6cad9313, bbfcf978, d433eccb), not yet merged nor installed.** Closes "line of the code not found yet" (L67).
+  Cause (`mitc3.rs` at 74897168, l. 1372, 1377-1378, tangent l. 1257): only the membrane strain was finite; shear, bending, coupling and drilling used the linear stiffness times the total rotation.
+  Now all strains use the rotated nodal axes on the deformed base vectors; tangent = second derivative of the same energy. Linear K, M and the corotational tangent bit-identical (reported by the author of the fix).
+  Repeated independently on both private builds (`tools/diagnose_rigid_rotation_elements.py`): triangles 1e-5 - 3e-2 before, 1e-13 - 5e-13 after; quadrilaterals identical.
+  Reported by the author, not repeated: elastica with triangles +32.5 / +122 % -> -0.42 / -0.79 % (alpha 2, 128x4); twisted beam against CalculiX 22 % -> 0.10 %; 170 Rust tests; objectivity file 67 passed.
+  Coefficient of the drilling penalty unchanged (0.15 E h^2 has units N, needs N/m: depends on the length unit; open).
+  BEARING ON EARLIER WORK: the statement of l5-two-way L23 - L25 "our TL path is verified" rested on quadrilaterals only (T11c). The gap of T11b (flap softening 22 - 28 % above CalculiX on a blade mesh with triangles)
+  is being repeated before / after with everything else equal (`scripts/slurm/t11_triangle.sbatch`, N8 and N20). Expectation written before the result: none on size; if the gap stays, its cause is elsewhere.
+  Coupled runs are not affected (corotational tangent). Chapter 8 of the report used this path and must be rewritten with the corotational march.
