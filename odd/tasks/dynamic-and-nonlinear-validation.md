@@ -438,3 +438,7 @@ Tracked case files without these keys are pinned to the old values, so that a st
 - L84 (2026-12-30) PORT CHECK, N20 (job 11803826): the frozen production code plus the ported read gives the twists of the reviewed version on the stored production field, 53 strips, largest difference 1.5e-13 deg (`flat_cut`)
   and 4.7e-13 deg (`box_cut`); strip 0 reads the ring in both. The production runs of T126 can therefore be the partners on N20; N30 is queued. Cases, script and draft rule of the two coupled runs: `logs/l5_twoway/boxcut/`
   (not sealed, not launched: they wait for the tip study).
+- L85 (2026-12-30) SHELL AT 50 % OF THE LOAD, N20, half-step run 11803703: stable (0 negative eigenvalues), residual 8.1e-8 of the applied load, tip flap 7.21 m. Change of the E twist (nonlinear minus linear), ratio
+  shell / beam at the same load: 0.4 R 1.01, 0.6 R 0.98, 0.7 R 0.98, 0.8 R 0.87, 0.9 R 0.65. The ratios at 0.6 and 0.8 R have not moved since 30 % of the load (0.99, 0.87) and lie inside the pre-set band (0.75 - 1.25).
+  The E twist of the shell fell from 0.0742 / 0.1120 (linear) to 0.0105 / 0.0264 deg at 0.6 / 0.8 R. It has NOT changed sign yet; the last slope puts zero at 0.58 and 0.65 of the load, an extrapolation; the beam
+  crosses between 50 and 75 %. Verdict not given yet: it needs the sign after the crossing (75 %), the path check of the main run at 50 % (G6) and the N30 mesh (G4).
