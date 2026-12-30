@@ -22,8 +22,12 @@ EI = E * B * H**3 / 12.0
 STEEL = IsotropicMaterial(name="Steel", E=E, nu=0.3, rho=7800.0)
 
 
-def build_cantilever_mesh(L: float = 1.0, b: float = 0.1, nx: int = 8, ny: int = 4) -> MeshModel:
+def build_cantilever_mesh(
+    L: float = 1.0, b: float = 0.1, nx: int = 8, ny: int = 4, *, triangles: bool = False
+) -> MeshModel:
     """The rectangular MITC4 cantilever strip the deleted helper built.
+
+    ``triangles=True`` splits every quadrilateral into two MITC3+ triangles.
 
     Reproduced with the old dimensions (``nx=8``, ``ny=4``, ``L=1.0``, ``b=0.1``) so the
     recorded elastica table stays comparable: a ``clamped`` node set at ``x=0`` and a
@@ -45,12 +49,16 @@ def build_cantilever_mesh(L: float = 1.0, b: float = 0.1, nx: int = 8, ny: int =
 
     for j in range(ny):
         for i in range(nx):
-            mesh.add_element(
-                MeshElement(
-                    nodes=[grid[(i, j)], grid[(i + 1, j)], grid[(i + 1, j + 1)], grid[(i, j + 1)]],
-                    element_type=ElementType.quad,
-                )
-            )
+            quad = [grid[(i, j)], grid[(i + 1, j)], grid[(i + 1, j + 1)], grid[(i, j + 1)]]
+            if triangles:
+                for corners in ((0, 1, 2), (0, 2, 3)):
+                    mesh.add_element(
+                        MeshElement(
+                            nodes=[quad[c] for c in corners], element_type=ElementType.triangle
+                        )
+                    )
+            else:
+                mesh.add_element(MeshElement(nodes=quad, element_type=ElementType.quad))
 
     clamped = {n for n in mesh.nodes if np.isclose(n.x, 0.0, atol=1e-12)}
     free = {n for n in mesh.nodes if np.isclose(n.x, L, atol=1e-12)}
@@ -90,12 +98,21 @@ ELASTICA_REFERENCE = (
 )
 
 
-def solve_strip(alpha: float, *, b: float, nx: int, ny: int, steps: int, scheme: str | None):
+def solve_strip(
+    alpha: float,
+    *,
+    b: float,
+    nx: int,
+    ny: int,
+    steps: int,
+    scheme: str | None,
+    triangles: bool = False,
+):
     """Tip (w/L, u/L) of the dead-tip-loaded strip of width ``b``."""
     solver_cfg: dict = {"continuation_steps": steps, "continuation_max_steps": 4 * steps}
     if scheme is not None:
         solver_cfg["scheme"] = scheme
-    mesh = build_cantilever_mesh(L=L, b=b, nx=nx, ny=ny)
+    mesh = build_cantilever_mesh(L=L, b=b, nx=nx, ny=ny, triangles=triangles)
     cfg = {
         "solver": solver_cfg,
         "elements": {

@@ -188,3 +188,88 @@ def test_small_displacement_kt_coro_agrees_with_tl():
     k_c = _coo_to_dense(rows_c, cols_c, vals_c, asm.dofs_count)
     err = _rel_err(k_c, k_tl, k_tl)
     assert err < 1e-2
+
+
+def _rotation_matrix(axis: np.ndarray, angle: float) -> np.ndarray:
+    x, y, z = axis
+    k = np.array([[0.0, -z, y], [z, 0.0, -x], [-y, x, 0.0]])
+    return np.eye(3) + math.sin(angle) * k + (1.0 - math.cos(angle)) * (k @ k)
+
+
+def _build_patch(element: str, shape: str) -> tuple[np.ndarray, PyMeshAssembler]:
+    """The cantilever strip, flat or bent to a cylinder, with quadrilaterals or triangles."""
+    nodes, quads = _build_cantilever_mesh(nx=4, ny=2)
+    if shape == "cylinder":
+        radius = 0.3
+        x = nodes[:, 0].copy()
+        nodes[:, 0] = radius * np.sin(x / radius)
+        nodes[:, 2] = radius * (1.0 - np.cos(x / radius))
+    if element == "triangle":
+        conn = [[q[c] for c in corners] for q in quads for corners in ((0, 1, 2), (0, 2, 3))]
+    else:
+        conn = quads
+    asm = PyMeshAssembler(
+        node_coords=nodes,
+        connectivity=conn,
+        elem_types=[len(c) for c in conn],
+        materials=_materials(len(conn)),
+    )
+    return nodes, asm
+
+
+def _rigid_motion(nodes: np.ndarray, axis: np.ndarray, angle: float) -> tuple[np.ndarray, np.ndarray]:
+    """Rigid rotation with the nodal rotation vectors that belong to it (MITC3+ needs them)."""
+    r = _rotation_matrix(axis, angle)
+    u = np.zeros((len(nodes), 6))
+    u[:, :3] = nodes @ r.T - nodes
+    u[:, 3:] = angle * axis
+    return u.ravel(), r
+
+
+AXES = {
+    "x": np.array([1.0, 0.0, 0.0]),
+    "y": np.array([0.0, 1.0, 0.0]),
+    "z": np.array([0.0, 0.0, 1.0]),
+    "oblique": np.array([1.0, 2.0, -1.0]) / math.sqrt(6.0),
+}
+
+
+@pytest.mark.parametrize("angle_deg", [1.0, 10.0, 90.0])
+@pytest.mark.parametrize("axis", list(AXES))
+@pytest.mark.parametrize("shape", ["flat", "cylinder"])
+@pytest.mark.parametrize("element", ["quad", "triangle"])
+def test_rigid_motion_about_any_axis_produces_no_internal_force(element, shape, axis, angle_deg):
+    """f_int = 0 for a rigid rotation about in-plane, normal and oblique axes."""
+    nodes, asm = _build_patch(element, shape)
+    u, _ = _rigid_motion(nodes, AXES[axis], math.radians(angle_deg))
+    stretch = np.zeros((len(nodes), 6))
+    stretch[:, :3] = 1e-3 * nodes
+    scale = np.linalg.norm(asm.assemble_fint(stretch.ravel(), True))
+    assert_residual_below(
+        np.linalg.norm(asm.assemble_fint(u, True)) / scale,
+        atol=TOL_OBJECTIVITY,
+        unit="",
+        kind="analytical",
+        reference_name="a rigid motion produces no strain, f_int(u_rigid) = 0",
+        what=f"{element} internal force, {shape} patch, axis {axis}, {angle_deg:g} deg",
+    )
+
+
+@pytest.mark.parametrize("assemble", ["assemble_kt", "assemble_kt_corotational"])
+@pytest.mark.parametrize("axis", list(AXES))
+def test_triangle_tangent_is_frame_objective(assemble, axis):
+    """K_t(u_rigid) == T K0 T^T on the translational block of a triangle mesh."""
+    nodes, asm = _build_patch("triangle", "cylinder")
+    idx = _translation_dof_indices(len(nodes))
+    n = asm.dofs_count
+    k0 = _coo_to_dense(*asm.assemble_kt(np.zeros(n)), n)[np.ix_(idx, idx)]
+    u, r = _rigid_motion(nodes, AXES[axis], math.radians(30.0))
+    k = _coo_to_dense(*getattr(asm, assemble)(u), n)[np.ix_(idx, idx)]
+    assert_residual_below(
+        _rel_err(k, _transform_translation_submatrix(k0, r, len(nodes)), k0),
+        atol=TOL_OBJECTIVITY,
+        unit="",
+        kind="analytical",
+        reference_name="frame objectivity identity K_t(u_rigid) = T K0 T^T",
+        what=f"MITC3+ tangent under rigid rotation ({assemble}, axis {axis})",
+    )
