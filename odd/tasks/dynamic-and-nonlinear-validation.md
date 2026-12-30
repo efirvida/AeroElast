@@ -419,3 +419,10 @@ Tracked case files without these keys are pinned to the old values, so that a st
   jobs keep the old cap; N30 (pending) gets the new one.
 - L80 (2026-12-30) PATH CHECK at 30 % of the load, N20: the main run (step 0.04) reaches the state of the half-step run (step 0.02): E, F, M twists equal to the decimals stored at 0.4 - 0.95 R, both with 0 negative
   eigenvalues. Two independent agreements beyond buckling (15 and 30 %). The half-step run is settling at 50 % (1 negative eigenvalue left).
+- **L81 (2026-12-30) BOX READ `box_cut` REVIEWED (branch fix/boxread, 5 commits), not merged.** Up to z 110.25 m it reads the skin between the outer webs on a flat cut; beyond, a line to the section closed by the tip cap.
+  Reported by its author: 17 new tests, BEM suites 485 passed / 4 known reds, default and other reads bit-identical; N20 - N30 0.023 deg up to z 95.5 m. One pre-set criterion missed (panel leak 2.03 % at strip 3, bound 2 %),
+  and the first definition of the outer part was replaced after seeing the fields.
+  Objection in the review: it rejects a local read beyond the webs because a beam gains only 0.1 deg there, but its own line rises 0.70 deg. Decided by calculation: outer blade alone under the production load, linear and
+  nonlinear (`tools/tip_nonlinear.py`, rule in `logs/tip_nonlinear/PRESET.md`).
+  FOUND ON THE WAY: `tests/support/v2_blade.build_v2_blade` leaves the tip OPEN (43 free edges); the coupled runs close it with the cap. All structural studies on that mesh, and the whole-blade nonlinear marches, have an open tip.
+  The marches carry no load beyond the web end, so 0.6 and 0.8 R should not notice (not measured); tip values of earlier structural studies may (0.9 R part of L76: to be checked).
