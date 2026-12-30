@@ -113,7 +113,7 @@ So **between the web end and the tip cap no local read is a section rotation** i
 ## 8. Implemented definition (chosen after section 7, on the kinematics above, not on any comparison with OpenFAST)
 
 - Up to the last box section: section 4 unchanged. The last box section is one local chord inboard of the web end (z 110.25 m): the disturbance of an end decays over about the largest
-  dimension of the section (Saint-Venant). Moving it from 109.0 to 111.5 m changes the read there from 3.04 to 3.15 deg (N20).
+  dimension of the section (Saint-Venant). That height is 0.4 m inside the part where the web laminate tapers (from eta 0.9388, z 109.84 m); the effect is about 0.02 deg. Moving it from 109.0 to 111.5 m changes the read there from 3.04 to 3.15 deg (N20).
 - From there to the tip: a straight line in the span coordinate between that section and the section closed by the tip cap, read with the held chord fractions. The cap keeps that section in shape:
   slope and slide differ there by 0.02 deg (N20 and N30), against 11 deg at z 114.6 m.
 - It is still one fixed linear functional per strip, exact for a rigid motion, with no ring fallback at the tip. It needs the element set `TipCapEls` and raises without it.
@@ -166,19 +166,30 @@ Here the mean total field is read; L305 split it by load component, which the st
 - The rest, about 0.19 deg, is the choice of the support. The section does not keep its shape there: at z 19 m the caps slope by -0.51 deg and slide by +0.18; the whole skin gives -0.24 and +0.26.
   The box is 0.7 m wide in a chord of 5.6 m and 2.6 m high, so its slope comes from a short piece of cap and any local bend of the caps counts fully.
 - Reading: distortion of the section entering the mean, no coding defect found. **Open**: which mechanism bends the caps under the flap force, and which of the two reads is nearer to a rigid rotation inboard of 0.3 R.
-  The argument for the box (it keeps its shape, the panel does not) holds outboard of about 0.7 R; it is **not** shown inboard.
+  The argument for the box holds outboard of about 0.7 R in this form: the box distorts much less than the whole skin. Difference of slope and slide, box against skin (deg, N20 / N30): z 95.5 m 0.06 / 0.03 against 3.1 / 3.3;
+  z 105 m 0.57 / 0.57 against 5.2 / 5.5; z 109.8 m 1.09 / 0.94 against 2.5 / 2.4. It is **not** shown inboard of 0.3 R. Half of the box difference, 0.3 deg at 105 m and 0.5 deg at 110 m, is the scale of what
+  "the rotation of the box" leaves undefined there.
 
 ## 11. State of the checks
 
-SEE_CHECKS
+Code tested: commit 27aedbcd (`src/` and `tests/` have not changed since).
+
+- C5: the twist of all 53 strips is bit-identical (`array_equal`) before (74897168) and after for `flat_cut`, `ring` and `box_skin`, N20 and N30.
+- `tests/validation/bem/test_twist_estimator_box_cut.py`: 17 passed.
+- `tests/validation/bem` and `tests/bem` without the T53 file (job 11803774): 485 passed, 4 failed, 1 xfailed. The four are in `scripts/known-red-full.txt`: three of `test_force_projection_load_frame.py`, one of `test_wall_flow_activation.py`.
+- T53 `box_skin` test, box kinematics, ring estimator tests, `test_bem_fsi_deformed_geometry.py` and eight tool test files (job 11803775): 232 passed, 1 failed, 4 skipped, 2 xfailed. The failure is the registered
+  `test_elastic_twist_matches_the_nodal_section_rotation`; the skips are T115 tests whose stored fields are not in this worktree.
+- `scripts/check.sh quick`: 75 passed, 1 xfailed.
+- Not run: the full suite; any coupled run. The note on `twist_estimator` in `AGENTS.md` does not mention `box_cut` yet (to do at the merge).
 
 ## 12. Runs needed before any decision on the default (none was launched)
 
 1. `box_cut` on N20 and N30: the T126 cases `t126_cut_n20` / `t126_cut_n30` with the single line `twist_estimator: box_cut`, 60 s, dead load. The partners exist (T126 `flat_cut`, T135 `box_skin`), so no other run is needed for the table.
 2. Launch form of `scripts/slurm/l5_t135_run.sbatch`: `--nodes=1 --ntasks=8`, `--time=10:00:00` (N20) and `14:00:00` (N30), first a smoke run (`SMOKE=true MAXT=0.4`). That script is tied to its own task: it needs a copy with the new case names,
    the estimator name, a hashed pre-set and an expected case diff.
-3. Code: a frozen snapshot of commit 137b3dff plus the `box_cut` change, with the extension md5 8d1ae33a..., so that the estimator is the only difference from the partners. HEAD would mix in later changes.
+3. Code: to keep the estimator as the only difference from the partners, a frozen snapshot of commit 137b3dff plus the `box_cut` change, with the extension md5 8d1ae33a.... **Not ready**: `git apply --check` of the change on 137b3dff
+   fails in `config.py` and `fsi_participant.py` (the code around it changed since), so it needs a manual port. The alternative, HEAD for `box_cut`, needs new `flat_cut` partners from HEAD too and doubles the cost.
 4. Cost, from the partners (elapsed): N20 4 h 16 min and 4 h 31 min, N30 7 h 00 min and 6 h 57 min. About 11.5 h of run time in all, 8 tasks, 1.3 GB of scratch per run.
-5. Write before launching: health gates of T135, the prediction (inboard of z 110 m the read equals `box_skin` within 0.04 deg on this field, so D1 - D3 and F1 should land near the T135 values; the tip strips differ by up to 0.4 deg but carry little load), and that a
+5. Write before launching: health gates of T135, the prediction (inboard of z 110 m the read equals `box_skin` within 0.04 deg on this field except at strip 4, where the webs start, 0.10 / 0.13 deg on N20 / N30, and at strip 37 on N20, where `box_skin` reads the ring, 0.06 deg; so D1 - D3 and F1 should land near the T135 values; the tip strips differ by up to 0.4 deg but carry little load), and that a
    row nearer to OpenFAST is not a reason to choose.
 6. Not answered by these runs: the nonlinear deflection of the panel and of the caps beyond the webs, and the inboard question of section 10.
