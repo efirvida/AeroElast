@@ -456,3 +456,11 @@ Tracked case files without these keys are pinned to the old values, so that a st
   With the tip load dropped the spike at the web end also goes (0.955 R at 30 %: -0.0056 -> -0.1049 per unit load), which locates the artefact; those variants carry less load than the beam and are not compared with it.
   Sections: the part of the motion that is not rigid is 1 - 2 % at 6 % of the load, and at 50 % 13 % at 0.6 R and up to 23 % at 0.955 R (caps): the angle is less clean at high load.
   The pre-set verdict keeps the caps loading (chosen before the runs); the skin loading is reported beside it as a sensitivity. At 0.6 and 0.8 R both are inside the band.
+- L89 (2026-12-30) PATH CHECK AT 50 % OF THE LOAD, N20 (G6): the main run 11803707 (step 0.04) and the half-step run 11803703 (step 0.02) end in the same stable state (0 negative eigenvalues, residuals 6.3e-8 and 8.1e-8 of the applied
+  load). E twist at 0.4 - 0.9 R equal within 1e-5 deg, F within 7e-5 deg. The states differ only at the open tip: 85 nodes by more than 1 mm, at most 5.2 mm, at z 114 m (F twist there 0.014 deg at 0.96 R): a local
+  fold with more than one resting shape, outside the stations of the verdict. At 15 % and 30 % the states are equal within 6e-9 m.
+- L90 (2026-12-30) TIP STUDY AT 20 % OF THE LOAD (11803812 N20 clamp 100 m, 11803827 N20 clamp 90 m; N30 not there yet), values divided by the load, linear -> nonlinear: trailing panel W-B(105) +0.77 -> +6.9 and +0.64 -> +9.3 deg;
+  tip section against the box T-B(110) +1.02 -> +9.1 and +0.96 -> +8.3 deg; box B(110)-B(105) stays small (+0.16 -> +0.16 and +0.03).
+  The ratios r1 and r2 are about 9 to 14 and 9, not between 0 and 1. THE RULE DID NOT FORESEE THIS: read literally (r2 > 0.8) it lets `box_cut` be anchored on the tip section, but it was written to ask whether the linear deflection
+  is too large, and here it is too small by a factor of about 9. A literal pass would not mean what the rule meant. No decision on it: written down now, before the higher loads and N30 are known. What the runs do show so far: the linear
+  shell gives neither the panel nor the tip section correctly, and the box between the webs is the only part that keeps its rotation.
