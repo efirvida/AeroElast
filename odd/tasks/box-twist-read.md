@@ -50,7 +50,10 @@ The rotation is the antisymmetric part of the wall-length-weighted affine fit of
   clipping makes the read a continuous function of the height, where nodes entering or leaving a window make it jump.
 - Window with webs: the four points where the plane crosses the junction lines of the outer webs (edges shared by a skin and a web element).
 - Window without webs: the four **chord fractions** at the nearest full box section, applied to the chordwise extent of the local cut. A full box section has
-  four junction points and a web separation of at least 0.9 of the median separation; this rule leaves out the root part where the webs start from one line.
+  four junction points and lies outboard of the first height where the web separation reaches 0.9 of its median; this leaves out the root part where the webs
+  start from one line. (Amended before any displacement field was read: the first text asked for 0.9 of the median at every height, which on a blade whose webs
+  approach each other towards the tip would stop the box early; the synthetic test blade showed it. On the IEA blade, webs 0.7 m apart throughout, both give the same.
+  Webs that meet in a point at their outer end are not covered.)
 - Chordwise direction: `normal x span` of the participant, the normal of the web planes.
 - A strip whose cut does not exist (strip 0: the plane only touches the root ring, as for `flat_cut`) reads the ring and is listed. Nothing else may fall back.
 

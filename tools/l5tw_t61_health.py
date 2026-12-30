@@ -75,7 +75,7 @@ def root_failure_check(run: Path, read_window: tuple[float, float] = READ_WINDOW
 
 def twist_estimator_record(run: Path) -> dict:
     """Which section-rotation estimator fed the BEM twist of ``run`` (T127).  ``status``: ``"recorded"`` (``bem_fsi_results/bem_twist_estimator.json``, written since T127),
-    ``"from fluid.log"`` (an older run whose log names ``flat_cut`` or ``box_skin``) or ``"not recorded"`` (neither: ``effective`` is ``None``; the participant before T127 logged
+    ``"from fluid.log"`` (an older run whose log names ``flat_cut``, ``box_skin`` or ``box_cut``) or ``"not recorded"`` (neither: ``effective`` is ``None``; the participant before T127 logged
     nothing for ``ring``, so the run's own ``case/fluid.yaml`` and code revision decide, not this tool)."""
     path, log = run / "bem_fsi_results" / "bem_twist_estimator.json", run / "fluid.log"
     if path.exists():
@@ -85,9 +85,9 @@ def twist_estimator_record(run: Path) -> dict:
         with open(log, errors="replace") as f:
             lines = [ln for ln in f if "BEM twist estimator" in ln]
         for ln in lines:
-            if m := re.search(r"BEM twist estimator (flat_cut|box_skin): (\d+) of (\d+) strips", ln):
+            if m := re.search(r"BEM twist estimator (flat_cut|box_skin|box_cut): (\d+) of (\d+) strips", ln):
                 out.update(status="from fluid.log", effective=m[1], n_strips=int(m[3]), fallback_strips=[] if m[2] == m[3] else None)
-            elif m := re.search(r"BEM twist estimator (?:flat_cut|box_skin): .*?strips \[([0-9, ]+)\]", ln):
+            elif m := re.search(r"BEM twist estimator (?:flat_cut|box_skin|box_cut): .*?strips \[([0-9, ]+)\]", ln):
                 out["fallback_strips"] = [int(x) for x in m[1].split(",")]
     return out
 

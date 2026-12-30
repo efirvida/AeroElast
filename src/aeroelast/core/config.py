@@ -593,7 +593,8 @@ class BEMConfig:
     # L5 T61 (S5 S11): which section-rotation estimator feeds the BEM twist.  ``flat_cut`` (default since T127, user decision L281; T126) reads the flat
     # cut of the skin at the strip centre (the read of T125's mesh-convergence evidence); ``ring`` reads the strip's mesh ring (the default until
     # T127, bit-identical to before the key); ``box_skin`` reads the skin between the outer shear-web junctions (T53 ``skin_between_arc``; not the T53 ``box``, which
-    # needs web displacements the BEM never receives).  ``flat_cut`` / ``box_skin`` in a case file need ``deformed_twist: true`` (``ValueError``
+    # needs web displacements the BEM never receives); ``box_cut`` reads the flat cut clipped to the box between the webs, continued to the tip
+    # (odd/tasks/box-twist-read.md).  ``flat_cut`` / ``box_skin`` / ``box_cut`` in a case file need ``deformed_twist: true`` (``ValueError``
     # otherwise); the key absent is legal without it, and on a mesh without skin elements it falls back to the ring by name (fsi_participant.py).
     twist_estimator: str = "flat_cut"
     include_pitching_moment: bool = True
