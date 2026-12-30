@@ -1,4 +1,4 @@
-"""Nonlinear equilibrium of the whole shell blade and its tangent response to the flap, edge and moment increments; rule in logs/shell_shear_sign/PRESET_shell.md and ADDENDUM_1.md.
+"""Nonlinear equilibrium of the whole shell blade and its tangent response to the flap, edge and moment increments; rule in logs/shell_shear_sign/PRESET_shell.md and ADDENDUM_2.md.
 
 Usage: shear_sign_shell.py <chord divisions 20|30> <budget in s> [first step]
 """
@@ -60,6 +60,7 @@ def rigid_angle(P, U):
 def main(n, budget, step):
     import l5tw_t5d_core as C5D
     import l5tw_t133_split as T
+    from corotational_shell import CorotationalShell, newton
     from l7k_shell import min_norm
     from l7l_rings import mesh_rings, skin_wall_edges
     from scipy.spatial import cKDTree
@@ -138,79 +139,57 @@ def main(n, budget, step):
         return out
 
     zero = np.zeros(nd)
-    fint = lambda u: np.asarray(asm._rust.assemble_fint(np.ascontiguousarray(u), True))  # noqa: E731
     lin = Factor(asm, free, asm._rust.assemble_k())
     L = response(lin, zero, inc)
     Lp = response(lin, zero, {k: s * vec(prod[k]) for k, s in SHARE.items()})
     ul = lin.solve(cap["total"])
     lin.close()
-    kt = Factor(asm, free, asm._rust.assemble_kt(zero))
+    shell = CorotationalShell(asm, X)
+    kt = Factor(asm, free, shell.evaluate(shell.rest(), tangent=True)[1])
     L0 = response(kt, zero, inc)
     g1 = max(float(np.abs(L0[k] - L[k]).max() / np.abs(L[k]).max()) for k in L)
     say(f"G1 {g1:.2e}; tip of the linear mean {xyz(ul)[np.argmax(X[:, 2])].round(3)}")
     for k in L:
         say(f"linear {k} caps {at(L[k])} production loading {at(Lp[k])}  (0.4 0.6 0.8 0.9 R, deg)")
 
-    rec = {"n": n, "G1": g1, "r_R": span.tolist(), "linear": {k: v.tolist() for k, v in L0.items()}, "linear_production_element": {k: v.tolist() for k, v in L.items()}, "linear_production": {k: v.tolist() for k, v in Lp.items()}, "states": [], "failures": []}
+    rec = {"n": n, "G1": g1, "r_R": span.tolist(), "linear": {k: v.tolist() for k, v in L.items()}, "linear_production": {k: v.tolist() for k, v in Lp.items()}, "states": [], "failures": []}
     out = REPO / f"logs/shell_shear_sign/shell_n{n}.json"
     keep = Path(os.environ["SCRATCH"]) / "shear_sign_shell"
     keep.mkdir(exist_ok=True)
-    s1 = ((X[:, 2] - zmin) / 117) ** 2
-    q = {"flap": np.zeros(nd), "edge": np.zeros(nd)}
-    q["flap"][1::6], q["flap"][3::6] = s1, -2 * (X[:, 2] - zmin) / 117**2
-    q["edge"][0::6], q["edge"][4::6] = s1, 2 * (X[:, 2] - zmin) / 117**2
-    tan = Factor(asm, np.arange(nd), asm._rust.assemble_kt(q["flap"]))  # never factorised, only multiplied
-    rec["G5"] = {}
-    for k, v in q.items():
-        b, y = tan.A.createVecRight(), tan.A.createVecLeft()
-        b.setArray(v)
-        tan.A.mult(b, y)
-        ref = y.getArray().copy()
-        rec["G5"][k] = [float(np.linalg.norm((fint(q["flap"] + e * v) - fint(q["flap"] - e * v)) / (2 * e) - ref) / np.linalg.norm(ref)) for e in (1e-1, 1e-2, 1e-3)]
-    tan.close()
-    say("G5 tangent against differences (steps 0.1, 0.01, 0.001 m):", rec["G5"])
     F, fn = cap["total"], np.linalg.norm(cap["total"][free])
-    u, lam, dlam = zero, 0.0, step
+    state, lam, dlam = shell.rest(), 0.0, step
+
+    def solve(K, r):
+        fac = Factor(asm, free, K)
+        du = fac.solve(r)
+        fac.close()
+        return du
+
     while lam < 1 - 1e-12 and dlam > 1e-3 and time.time() - t0 < budget:
         goal = min(1.0, lam + dlam)
-        w = u + kt.solve((goal - lam) * F)
-        ok, hist = False, []
-        for it in range(25):
-            r = fint(w) - goal * F
-            res = float(np.linalg.norm(r[free]) / (goal * fn))
-            hist.append(res)
-            if res * goal <= 1e-7:
-                ok = True
-                break
-            if not np.isfinite(res) or res > 1e6 or time.time() - t0 > budget:
-                break
-            fac = Factor(asm, free, asm._rust.assemble_kt(np.ascontiguousarray(w)))
-            du = fac.solve(-r)
-            fac.close()
-            a, g0 = 1.0, float(du[free] @ r[free])
-            for _ in range(5):  # keep the residual along the step from reversing with more than 0.8 of its start
-                g1a = float(du[free] @ (fint(w + a * du) - goal * F)[free])
-                if np.isfinite(g1a) and abs(g1a) <= 0.8 * abs(g0):
-                    break
-                a *= 0.5
-            w = w + a * du
-        if not ok:
-            e = (np.where(np.isin(np.arange(nd), free), r, 0).reshape(-1, 6)[:, :3] ** 2).sum(1)
+        guess = shell.move(state, kt.solve((goal - lam) * F))
+        new, hist = newton(shell, guess, goal * F, solve, free, fn, tol=1e-7, max_it=20, log=lambda v: say(f"    {goal:.4f} residual {v:.2e} largest local rotation {np.degrees(shell.local_rotation):.2f} deg"))
+        if not hist[-1] <= 1e-7:
+            r = np.zeros(nd)
+            r[free] = (shell.evaluate(new) - goal * F)[free]
+            e = (r.reshape(-1, 6)[:, :3] ** 2).sum(1)
             q = int(np.argmax(e))
-            rec["failures"].append({"goal": goal, "residuals": hist, "z": float(X[q, 2]), "on_web": bool(q in web), "on_cap": bool(any(q in c for c in caps)), "xyz": X[q].tolist()})
-            say(f"FAILED at {goal:.4f}: residuals {hist[0]:.1e} .. {hist[-1]:.1e} ({len(hist)}), largest at z {X[q, 2]:.2f} web {q in web}")
+            rec["failures"].append({"goal": goal, "residuals": hist, "xyz": X[q].tolist(), "on_web": bool(q in web), "on_cap": bool(any(q in c for c in caps))})
+            say(f"FAILED at {goal:.4f}: residual {hist[-1]:.1e} after {len(hist)}, largest at {X[q].round(2)}")
             dlam *= 0.5
             continue
         kt.close()
-        u, lam = w, goal
-        kt = Factor(asm, free, asm._rust.assemble_kt(np.ascontiguousarray(u)))
+        state, lam = new, goal
+        kt = Factor(asm, free, shell.evaluate(state, tangent=True)[1])
+        u = np.zeros(nd)
+        u.reshape(-1, 6)[:, :3] = state[0] - X
         N = response(kt, u, inc)
         tip = xyz(u)[np.argmax(X[:, 2])]
-        rec["states"].append({"load": lam, "residual": res, "iterations": len(hist), "tip": tip.tolist(), "mean_angle": angle(u).tolist(), **{k: v.tolist() for k, v in N.items()}})
-        np.save(keep / f"n{n}_{lam:.4f}.npy", u)
+        rec["states"].append({"load": lam, "residual": hist[-1] / lam, "iterations": len(hist), "tip": tip.tolist(), "local_rotation_deg": float(np.degrees(shell.local_rotation)), "mean_angle": angle(u).tolist(), **{k: v.tolist() for k, v in N.items()}})
+        np.savez_compressed(keep / f"n{n}_{lam:.4f}.npz", x=state[0], R=state[1])
         out.write_text(json.dumps(rec) + "\n")
         say(f"load {lam:.4f} it {len(hist)} tip {tip.round(3)} | E {at(N['E'])} F {at(N['F'])} M {at(N['M'])}")
-        dlam = dlam * 1.5 if len(hist) <= 6 else dlam
+        dlam = dlam * 1.5 if len(hist) <= 7 else dlam
     out.write_text(json.dumps(rec) + "\n")
     say(f"end at load fraction {lam:.4f}")
 
