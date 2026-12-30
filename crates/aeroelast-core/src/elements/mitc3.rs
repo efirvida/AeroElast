@@ -1102,9 +1102,9 @@ pub fn build_t18_deformed(frame: &LocalFrame3) -> DMatrix<f64> {
 // ============================================================================
 // Nonlinear: Displacement gradient, Green-Lagrange strain
 // ============================================================================
-// Uncited: Cartesian total-Lagrangian formulation with the CST field. Jeon, Lee,
-// Lee & Bathe (2015), C&S 146:91-104, is the MITC3+ nonlinear paper, but it uses
-// MITC-interpolated covariant strains, so no source is confirmed for this path.
+// Total-Lagrangian formulation in the element's Cartesian axes. Jeon, Lee, Lee & Bathe
+// (2015), C&S 146:91-104, is the MITC3+ nonlinear paper; this path was derived from the
+// linear element (see "Kinematics" below) and has not been compared with it term by term.
 
 /// Compute displacement gradient H = ∂u/∂X at centroid.
 ///
@@ -1246,45 +1246,19 @@ pub fn compute_k_sigma_local(
 
 /// Compute tangent stiffness K_T (18×18) in GLOBAL coordinates.
 ///
-/// K_T = K_0 + K_L(u) + K_σ(u) for Total Lagrangian formulation.
+/// It is the exact derivative of [`compute_fint_global`]`(.., true)`: the Hessian of the
+/// strain energy `1/2 e^T W e` of [`NonlinearStrain`], so it is symmetric at every state.
+/// `K_T(0)` equals [`compute_ke_global`] to round-off.
 ///
-/// `u_global` is the 18-DOF displacement vector in global coordinates.
+/// `u_global` is the 18-DOF displacement vector in global coordinates; its rotations are
+/// total rotation vectors.
 pub fn compute_kt_global(pre: &Mitc3Precomputed, u_global: &Vec18) -> Mat18 {
-    // Transform displacement to local
     let u_local = global_to_local_disp(u_global, &pre.t3);
-
-    // Reference stiffness K_0
-    let k0 = compute_ke_local(pre);
-
-    // Displacement gradient
-    let h_mat = displacement_gradient(pre, &u_local);
-
-    // Current membrane stress
-    let eps_gl = gl_strain_voigt(&h_mat);
-    let sigma_m = &pre.constitutive.cm_raw * &eps_gl;
-
-    // Geometric stiffness
-    let k_sigma = compute_k_sigma_local(pre, &sigma_m);
-
-    // Initial displacement stiffness K_L
-    let dh = &pre.dh;
-    let b_l = compute_b_l(dh);
-    let b_nl = compute_b_nl(dh, &h_mat);
-    let cm_raw = &pre.constitutive.cm_raw;
-    let area = pre.area;
-    let h = pre.thickness;
-
-    // K_L = area·h·(B_L^T·C·B_NL + B_NL^T·C·B_L + B_NL^T·C·B_NL)
-    let k_l = area
-        * h
-        * (b_l.transpose() * cm_raw * &b_nl
-            + b_nl.transpose() * cm_raw * &b_l
-            + b_nl.transpose() * cm_raw * &b_nl);
-
-    let k_t_local = k0 + k_l + k_sigma;
-    let k_t_local = 0.5 * (&k_t_local + k_t_local.transpose());
-
-    transform_to_global(&k_t_local, &pre.t3)
+    let strain = NonlinearStrain::new(pre, &u_local);
+    let w = section_stiffness(pre);
+    let k_local =
+        strain.b.transpose() * w * strain.b + strain.geometric_stiffness(pre, &(w * strain.e));
+    transform_to_global(&(0.5 * (k_local + k_local.transpose())), &pre.t3)
 }
 
 /// Compute first-order corotational tangent stiffness for MITC3 in global coordinates.
@@ -1347,9 +1321,256 @@ fn compute_kt_local(pre: &Mitc3Precomputed, u_local: &Vec18) -> Mat18 {
 // Nonlinear: Internal forces
 // ============================================================================
 
+// Kinematics. The local reference axes are `E1, E2, E3` and `F_x, F_y` are the columns of the
+// deformation gradient of the mid-surface, constant over the element. Each node carries the
+// triad `R(theta_i) E_a`, with `theta_i` the TOTAL rotation vector (the convention of the
+// quadrilateral and of the solvers). The generalised strains are
+//
+//   E     = Green-Lagrange membrane strain                                (3, constant)
+//   psi_i = [F_x . d_i, F_y . d_i],   d_i = R(theta_i) E3                 (2 per node)
+//   gam_i = 1/2 [F_x . R(theta_i) E2 - F_y . R(theta_i) E1]               (1 per node)
+//
+// All of them are scalar products of vectors that rotate together, so they vanish for any rigid
+// motion. Their linear parts are the strains of the linear element: `psi_i` is
+// `[w,x + theta_y, w,y - theta_x]` at node i and `gam_i` is `(v,x - u,y)/2 - theta_z`.
+//
+// The director is `d(r,s) = sum h_i d_i + f4 q`. The Green-Lagrange bending and tied shear
+// strains, `sym(x,a . d,b)` and `x,a . d` at the tying points, therefore depend on the nodes
+// only through `psi_i`, by the operators of the linear element with `w = 0`,
+// `theta_y = psi_x`, `theta_x = -psi_y`. The two bubble unknowns are taken as the covariant
+// components `x,a . q`; they are free parameters that are condensed out, so this choice does not
+// change the element, and it makes the bubble operators those of the linear element too.
+// Hence the energy is `1/2 e^T W e` with the constant condensed `W` of the linear element.
+//
+// Neglected, as in the linear element: the `zeta^2` part of the Green-Lagrange strain, of
+// relative order `h kappa` against the bending strain.
+
+/// Number of generalised strains: membrane (3), `psi` (3 nodes x 2), drilling (3).
+const N_STRAIN: usize = 12;
+type VecStrain = SVector<f64, N_STRAIN>;
+type MatStrain = SMatrix<f64, N_STRAIN, N_STRAIN>;
+
+/// Stiffness `W` of the generalised strains, from the linear element.
+///
+/// The bubble-condensed membrane, bending, shear and coupling block is `P^T K P`, where `K` is
+/// [`compute_ke_local`] without drilling and `P` gives nodal displacements that produce each unit
+/// strain. The drilling block integrates the penalty on `sum h_i gam_i`.
+fn section_stiffness(pre: &Mitc3Precomputed) -> MatStrain {
+    let mut no_drill = pre.clone();
+    no_drill.k_drill = 0.0;
+    let k = compute_ke_local(&no_drill);
+
+    let mut p = SMatrix::<f64, 18, 9>::zeros();
+    for i in 0..3 {
+        let (x, y) = (pre.local_coords[2 * i], pre.local_coords[2 * i + 1]);
+        p[(6 * i, 0)] = x; // Exx
+        p[(6 * i + 1, 1)] = y; // Eyy
+        p[(6 * i, 2)] = y; // 2 Exy
+        p[(6 * i + 4, 3 + 2 * i)] = 1.0; // psi_x = theta_y
+        p[(6 * i + 3, 4 + 2 * i)] = -1.0; // psi_y = -theta_x
+    }
+
+    let mut w = MatStrain::zeros();
+    w.fixed_view_mut::<9, 9>(0, 0).copy_from(&(p.transpose() * k * p));
+    for gp in 0..N_GAUSS {
+        let h = shape_functions(GAUSS_R[gp], GAUSS_S[gp]);
+        let mut block = w.fixed_view_mut::<3, 3>(9, 9);
+        block += (GAUSS_W[gp] * pre.area * pre.k_drill) * (h * h.transpose());
+    }
+    w
+}
+
+/// Coefficients of the finite rotation
+/// `R(theta) a = c a + s theta x a + k theta (theta . a)` and their first and second derivatives
+/// with respect to `x = theta . theta`.
+struct RotationCoefficients {
+    c: [f64; 3],
+    s: [f64; 3],
+    k: [f64; 3],
+}
+
+impl RotationCoefficients {
+    fn new(theta: &Vector3<f64>) -> Self {
+        let x = theta.dot(theta);
+        let (c, s, s1, s2, k, k1, k2);
+        if x < 0.25 {
+            // sum_n (-x)^n / (2n + m)!, with m = 1 for s and m = 2 for k.
+            let series = |m: usize| {
+                let mut out = [0.0_f64; 3];
+                let mut factorial = 1.0;
+                for j in 1..=m {
+                    factorial *= j as f64;
+                }
+                let mut sign = 1.0;
+                for n in 0..9_usize {
+                    let a = sign / factorial;
+                    let nf = n as f64;
+                    out[0] += a * x.powi(n as i32);
+                    if n >= 1 {
+                        out[1] += a * nf * x.powi(n as i32 - 1);
+                    }
+                    if n >= 2 {
+                        out[2] += a * nf * (nf - 1.0) * x.powi(n as i32 - 2);
+                    }
+                    factorial *= ((2 * n + m + 1) * (2 * n + m + 2)) as f64;
+                    sign = -sign;
+                }
+                out
+            };
+            [s, s1, s2] = series(1);
+            [k, k1, k2] = series(2);
+            c = 1.0 - x * k;
+        } else {
+            let angle = x.sqrt();
+            c = angle.cos();
+            s = angle.sin() / angle;
+            k = (1.0 - c) / x;
+            s1 = (c - s) / (2.0 * x);
+            s2 = -(0.5 * s + 3.0 * s1) / (2.0 * x);
+            k1 = (0.5 * s - k) / x;
+            k2 = (0.5 * s1 - 2.0 * k1) / x;
+        }
+        Self { c: [c, -0.5 * s, -0.5 * s1], s: [s, s1, s2], k: [k, k1, k2] }
+    }
+
+    /// `R(theta) a`.
+    fn rotate(&self, theta: &Vector3<f64>, a: &Vector3<f64>) -> Vector3<f64> {
+        self.c[0] * a + self.s[0] * theta.cross(a) + self.k[0] * theta.dot(a) * theta
+    }
+
+    /// Gradient of `p . R(theta) a` with respect to `theta`.
+    fn gradient(&self, theta: &Vector3<f64>, p: &Vector3<f64>, a: &Vector3<f64>) -> Vector3<f64> {
+        let beta = a.cross(p);
+        let (tp, ta) = (theta.dot(p), theta.dot(a));
+        let g1 = self.c[1] * p.dot(a) + self.s[1] * theta.dot(&beta) + self.k[1] * tp * ta;
+        2.0 * g1 * theta + self.s[0] * beta + self.k[0] * (ta * p + tp * a)
+    }
+
+    /// Matrix `d(R(theta) a)/d theta`.
+    fn derivative(&self, theta: &Vector3<f64>, a: &Vector3<f64>) -> Matrix3<f64> {
+        let row = |p: Vector3<f64>| self.gradient(theta, &p, a).transpose();
+        Matrix3::from_rows(&[row(Vector3::x()), row(Vector3::y()), row(Vector3::z())])
+    }
+
+    /// Hessian of `p . R(theta) a` with respect to `theta`.
+    fn hessian(&self, theta: &Vector3<f64>, p: &Vector3<f64>, a: &Vector3<f64>) -> Matrix3<f64> {
+        let beta = a.cross(p);
+        let (tp, ta) = (theta.dot(p), theta.dot(a));
+        let m = ta * p + tp * a;
+        let g = |n: usize| self.c[n] * p.dot(a) + self.s[n] * theta.dot(&beta) + self.k[n] * tp * ta;
+        let v = self.s[1] * beta + self.k[1] * m;
+        2.0 * g(1) * Matrix3::identity()
+            + 4.0 * g(2) * theta * theta.transpose()
+            + 2.0 * (theta * v.transpose() + v * theta.transpose())
+            + self.k[0] * (p * a.transpose() + a * p.transpose())
+    }
+}
+
+/// The generalised strains `e` of a state and their derivative `b = de/du`, in local axes.
+struct NonlinearStrain {
+    e: VecStrain,
+    b: SMatrix<f64, N_STRAIN, 18>,
+    f_x: Vector3<f64>,
+    f_y: Vector3<f64>,
+    theta: [Vector3<f64>; 3],
+    rotation: [RotationCoefficients; 3],
+}
+
+impl NonlinearStrain {
+    fn new(pre: &Mitc3Precomputed, u_local: &Vec18) -> Self {
+        let dh = &pre.dh;
+        let (e1, e2, e3) = (Vector3::x(), Vector3::y(), Vector3::z());
+        let h_mat = displacement_gradient(pre, u_local);
+        let f_x: Vector3<f64> = e1 + h_mat.column(0);
+        let f_y: Vector3<f64> = e2 + h_mat.column(1);
+        let theta: [Vector3<f64>; 3] =
+            core::array::from_fn(|i| u_local.fixed_rows::<3>(6 * i + 3).into_owned());
+        let rotation: [RotationCoefficients; 3] =
+            core::array::from_fn(|i| RotationCoefficients::new(&theta[i]));
+
+        let mut e = VecStrain::zeros();
+        let mut b = SMatrix::<f64, N_STRAIN, 18>::zeros();
+        e.fixed_rows_mut::<3>(0).copy_from(&gl_strain_voigt(&h_mat));
+        b.fixed_rows_mut::<3>(0).copy_from(&(compute_b_l(dh) + compute_b_nl(dh, &h_mat)));
+
+        for i in 0..3 {
+            let (rot, th) = (&rotation[i], &theta[i]);
+            let (t1, t2, d) = (rot.rotate(th, &e1), rot.rotate(th, &e2), rot.rotate(th, &e3));
+            let (px, py, gz) = (3 + 2 * i, 4 + 2 * i, 9 + i);
+            e[px] = f_x.dot(&d);
+            e[py] = f_y.dot(&d);
+            e[gz] = 0.5 * (f_x.dot(&t2) - f_y.dot(&t1));
+            for j in 0..3 {
+                let (hx, hy) = (dh[(0, j)], dh[(1, j)]);
+                for k in 0..3 {
+                    b[(px, 6 * j + k)] = hx * d[k];
+                    b[(py, 6 * j + k)] = hy * d[k];
+                    b[(gz, 6 * j + k)] = 0.5 * (hx * t2[k] - hy * t1[k]);
+                }
+            }
+            let g_x = rot.gradient(th, &f_x, &e3);
+            let g_y = rot.gradient(th, &f_y, &e3);
+            let g_z = 0.5 * (rot.gradient(th, &f_x, &e2) - rot.gradient(th, &f_y, &e1));
+            for k in 0..3 {
+                b[(px, 6 * i + 3 + k)] = g_x[k];
+                b[(py, 6 * i + 3 + k)] = g_y[k];
+                b[(gz, 6 * i + 3 + k)] = g_z[k];
+            }
+        }
+        Self { e, b, f_x, f_y, theta, rotation }
+    }
+
+    /// `sum_a s_a d2e_a/du2` for the generalised stresses `s = W e`.
+    fn geometric_stiffness(&self, pre: &Mitc3Precomputed, s: &VecStrain) -> Mat18 {
+        let dh = &pre.dh;
+        let (e1, e2, e3) = (Vector3::x(), Vector3::y(), Vector3::z());
+        let mut k = Mat18::zeros();
+
+        // Membrane: the forces s[0..3] on the quadratic part of E.
+        for i in 0..3 {
+            for j in 0..3 {
+                let v = s[0] * dh[(0, i)] * dh[(0, j)]
+                    + s[1] * dh[(1, i)] * dh[(1, j)]
+                    + s[2] * (dh[(0, i)] * dh[(1, j)] + dh[(1, i)] * dh[(0, j)]);
+                for c in 0..3 {
+                    k[(6 * i + c, 6 * j + c)] += v;
+                }
+            }
+        }
+
+        for i in 0..3 {
+            let (rot, th) = (&self.rotation[i], &self.theta[i]);
+            let (sx, sy, sz) = (s[3 + 2 * i], s[4 + 2 * i], 0.5 * s[9 + i]);
+            let (d1, d2, d3) =
+                (rot.derivative(th, &e1), rot.derivative(th, &e2), rot.derivative(th, &e3));
+            for j in 0..3 {
+                let (hx, hy) = (dh[(0, j)], dh[(1, j)]);
+                let block = (sx * hx + sy * hy) * d3 + sz * (hx * d2 - hy * d1);
+                let mut upper = k.fixed_view_mut::<3, 3>(6 * j, 6 * i + 3);
+                upper += block;
+                let mut lower = k.fixed_view_mut::<3, 3>(6 * i + 3, 6 * j);
+                lower += block.transpose();
+            }
+            let mut rotational = k.fixed_view_mut::<3, 3>(6 * i + 3, 6 * i + 3);
+            rotational += rot.hessian(th, &(sx * self.f_x + sy * self.f_y), &e3)
+                + sz * (rot.hessian(th, &self.f_x, &e2) - rot.hessian(th, &self.f_y, &e1));
+        }
+        k
+    }
+}
+
 /// Compute internal force vector f_int (18) in GLOBAL coordinates.
+///
+/// `nonlinear = false` is `K u`. `nonlinear = true` is the gradient of the strain energy of
+/// [`NonlinearStrain`], objective for finite rotations; its rotational components are conjugate
+/// to the total rotation vector.
 pub fn compute_fint_global(pre: &Mitc3Precomputed, u_global: &Vec18, nonlinear: bool) -> Vec18 {
     let u_local = global_to_local_disp(u_global, &pre.t3);
+    if nonlinear {
+        let strain = NonlinearStrain::new(pre, &u_local);
+        let f_local = strain.b.transpose() * (section_stiffness(pre) * strain.e);
+        return local_to_global_force(&f_local, &pre.t3);
+    }
     let area = pre.area;
     let cm_raw = &pre.constitutive.cm_raw;
     let h = pre.thickness;
@@ -1379,23 +1600,11 @@ pub fn compute_fint_global(pre: &Mitc3Precomputed, u_global: &Vec18, nonlinear: 
     }
 
     // Membrane
-    if nonlinear {
-        let h_mat = displacement_gradient(pre, &u_local);
-        let eps_gl = gl_strain_voigt(&h_mat);
-        let sigma_m = cm_raw * &eps_gl;
-
-        let b_l = compute_b_l(dh);
-        let b_nl = compute_b_nl(dh, &h_mat);
-        let b_total = b_l + b_nl;
-
-        f_int += (area * h) * (b_total.transpose() * &sigma_m);
-    } else {
-        let bm = b_membrane(dh);
-        let eps_m = &bm * &u_local;
-        // Use cm_raw * eps → σ, then Bm^T * σ * h * area
-        let sigma_m = cm_raw * &eps_m;
-        f_int += (area * h) * (bm.transpose() * &sigma_m);
-    }
+    let bm = b_membrane(dh);
+    let eps_m = &bm * &u_local;
+    // Use cm_raw * eps → σ, then Bm^T * σ * h * area
+    let sigma_m = cm_raw * &eps_m;
+    f_int += (area * h) * (bm.transpose() * &sigma_m);
 
     // Transform to global
     local_to_global_force(&f_int, &pre.t3)
