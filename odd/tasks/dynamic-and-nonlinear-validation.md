@@ -387,3 +387,5 @@ Tracked case files without these keys are pinned to the old values, so that a st
   0.8 R -0.0513 / -0.0587 (0.87), 0.9 R -0.0407 / -0.0656 (0.62). E twist itself at 0.6 / 0.8 R: 0.0358 / 0.0607 deg, half or nearly half of the linear value (0.0742 / 0.1120); no sign change yet
   (the beam changes sign near 75 %). The ratio at 0.8 R is the same at 15 and 30 % (0.87); at 0.9 R 0.53 and 0.62 (0.80 before buckling). NOT the verdict: that needs the full load, N30 and the path check.
   Open: the shortfall outboard of 0.7 R; it already exists before buckling at 0.9 R (0.80), so buckling cannot be its only cause.
+- **L75 (2026-12-30) PATH CHECK at 15 % of the load, N20 (gate G6, partial):** the main run (step 0.04, 11803707) and the half-step run (step 0.02, 11803703) end in the same stable state beyond
+  buckling: E, F, M twists equal to the four decimals stored at 0.4 - 0.95 R (no difference to 0.01 % of the linear value). G6 asks for the comparison at the loads used by the verdict; it is repeated there.
