@@ -340,7 +340,7 @@ Tracked case files without these keys are pinned to the old values, so that a st
   Literature: Scott et al. 2022 (abstract, publisher page): the IEA 15 MW blade is "dynamically and structurally infeasible" in aero-servo-elastic and FE analyses.
   Zhao et al. 2025 (Energies 18:4907, ABSTRACT ONLY): in a corotational beam the taper effect reduces the torsion of the DTU 10 MW blade by up to 31.44 % at rated wind.
   Same direction as our shell-beam gap (L60, L61); supports the taper term, against Camarena 2025; formulation and figures still to be read; benchmark still needed.
-- **L70 (2026-12-30) CORRECTION: the tapered benchmark exists.** L312 (e), L61 and L69 ask for a check of the taper term on a tapered case; it was done on 2026-12-22 (T105, T106; L229 and L231 of
+- **L70 (2026-12-30) CORRECTION: the tapered benchmark exists.** L65 (e), L61 and L69 ask for a check of the taper term on a tapered case; it was done on 2026-12-22 (T105, T106; L229 and L231 of
   `l5-two-way.md`; `logs/l5_twoway/t105/RESULT.md`). Canonical single-cell box, 2:1 taper, force position of zero twist in three windows: our shell -0.0894 / -0.0934 / -0.0935 m, CalculiX solid
   -0.0901 / -0.0941 / -0.0928 m, theory with taper -0.0900 m, stepwise prismatic beam -0.155 / -0.137 / -0.119 m; the untapered control holds. BeamDyn with the plain table repeats the prismatic
   value and with a taper bend-twist entry repeats shell and solid. So the shell carries the term correctly and a prismatic 6x6 cannot.
