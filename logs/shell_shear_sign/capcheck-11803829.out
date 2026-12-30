@@ -1,0 +1,50 @@
+--------------------------------------------------------------------------
+WARNING: There was an error initializing an OpenFabrics device.
+
+  Local host:   sdumont6079
+  Local device: mlx5_0
+--------------------------------------------------------------------------
+[     6s] N20: 38485 nodes, 230910 dofs, z -0.016..117.005; stored nodes 33091, largest mismatch 1.45e-14 m
+[    55s] G1 4.07e-10; tip of the linear mean [ 1.471 14.387  0.899]
+[    55s] linear F caps [0.0295, 0.0802, 0.1395, 0.1744] production loading [0.0256, 0.0778, 0.1233, 0.1291]  (0.4 0.6 0.8 0.9 R, deg)
+[    55s] linear E caps [0.0263, 0.0744, 0.1124, 0.1221] production loading [0.0263, 0.0744, 0.1108, 0.118]  (0.4 0.6 0.8 0.9 R, deg)
+[    55s] linear M caps [-0.0112, -0.034, -0.0803, -0.1127] production loading [-0.0109, -0.0339, -0.0775, -0.1019]  (0.4 0.6 0.8 0.9 R, deg)
+[    81s] G5 negative eigenvalues: at rest 0, at the saved state 0.0797 None
+[    97s]       eta 0.500 residual 3.00e-02 largest local rotation 0.0 deg
+[   100s]       eta 0.500 residual 1.35e-01 largest local rotation 0.3 deg
+[   108s]       eta 0.500 residual 3.17e-05 largest local rotation 1.0 deg
+[   108s]   0.0000 -> 0.0300 eta 0.500 negative 0 iterations 3 ok {'solve': 2, 'refactor': 0, 'inertia': 2}
+[   179s]       eta 2.667 residual 4.25e-02 largest local rotation 1.0 deg
+[   188s]       eta 2.667 residual 1.11e-01 largest local rotation 1.6 deg
+[   213s]       eta 2.667 residual 3.05e-05 largest local rotation 1.3 deg
+[   213s]   0.0300 -> 0.0625 eta 2.667 negative 1 iterations 3 ok {'solve': 4, 'refactor': 1, 'inertia': 7}
+[   226s]     settling at 0.0625: step 0, 1 negative eigenvalues, eta 2.667, {'solve': 4, 'refactor': 1, 'inertia': 8}
+[   257s]       eta 2.667 residual 3.09e-02 largest local rotation 1.3 deg
+[   262s]       eta 2.667 residual 5.87e-02 largest local rotation 1.7 deg
+[   268s]       eta 2.667 residual 9.84e-06 largest local rotation 2.2 deg
+[   281s]     settling at 0.0625: step 1, 1 negative eigenvalues, eta 2.667, {'solve': 6, 'refactor': 1, 'inertia': 11}
+[   312s]       eta 1.333 residual 2.25e-02 largest local rotation 2.2 deg
+[   319s]       eta 1.333 residual 4.89e-02 largest local rotation 10.0 deg
+[   327s]       eta 1.333 residual 1.10e-04 largest local rotation 8.0 deg
+[   352s]       eta 1.333 residual 1.87e-04 largest local rotation 6.0 deg
+[   356s]       eta 1.333 residual 3.01e-05 largest local rotation 5.1 deg
+[   369s]     settling at 0.0625: step 2, 0 negative eigenvalues, eta 1.333, {'solve': 10, 'refactor': 2, 'inertia': 14}
+[   373s]       eta 1.333 residual 1.29e-02 largest local rotation 5.1 deg
+[   378s]       eta 1.333 residual 1.60e-02 largest local rotation 6.2 deg
+[   383s]       eta 1.333 residual 1.82e-06 largest local rotation 6.0 deg
+[   395s]     settling at 0.0625: step 3, 0 negative eigenvalues, eta 0.444, {'solve': 12, 'refactor': 2, 'inertia': 15}
+[   399s]       eta 0.444 residual 7.35e-03 largest local rotation 6.0 deg
+[   405s]       eta 0.444 residual 8.52e-03 largest local rotation 7.0 deg
+[   411s]       eta 0.444 residual 6.69e-06 largest local rotation 6.8 deg
+[   424s]     settling at 0.0625: step 4, 0 negative eigenvalues, eta 0.148, {'solve': 14, 'refactor': 2, 'inertia': 16}
+[   427s]       eta 0.148 residual 2.27e-03 largest local rotation 6.8 deg
+[   435s]       eta 0.148 residual 1.11e-03 largest local rotation 7.2 deg
+[   443s]       eta 0.148 residual 7.95e-06 largest local rotation 7.2 deg
+[   455s]     settling at 0.0625: step 5, 0 negative eigenvalues, eta 0.049, {'solve': 16, 'refactor': 2, 'inertia': 17}
+[   458s]       eta 0.000 residual 2.95e-04 largest local rotation 7.2 deg
+[   467s]       eta 0.000 residual 1.84e-04 largest local rotation 7.3 deg
+[   476s]       eta 0.000 residual 3.15e-07 largest local rotation 7.3 deg
+[   485s]       eta 0.000 residual 3.07e-08 largest local rotation 7.3 deg
+[   517s] load 0.0625 stable, residual/applied 4.9e-07, tip [0.092 0.899 0.05 ] | E [0.0232, 0.0664, 0.101, 0.1114] F [0.0315, 0.0812, 0.1373, 0.1713] M [-0.0113, -0.0341, -0.0806, -0.1132]
+[   517s] end at load fraction 0.0625 {'solve': 19, 'refactor': 2, 'inertia': 18}
+rc 0 520 s

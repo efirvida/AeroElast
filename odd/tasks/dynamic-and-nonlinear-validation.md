@@ -442,3 +442,8 @@ Tracked case files without these keys are pinned to the old values, so that a st
   shell / beam at the same load: 0.4 R 1.01, 0.6 R 0.98, 0.7 R 0.98, 0.8 R 0.87, 0.9 R 0.65. The ratios at 0.6 and 0.8 R have not moved since 30 % of the load (0.99, 0.87) and lie inside the pre-set band (0.75 - 1.25).
   The E twist of the shell fell from 0.0742 / 0.1120 (linear) to 0.0105 / 0.0264 deg at 0.6 / 0.8 R. It has NOT changed sign yet; the last slope puts zero at 0.58 and 0.65 of the load, an extrapolation; the beam
   crosses between 50 and 75 %. Verdict not given yet: it needs the sign after the crossing (75 %), the path check of the main run at 50 % (G6) and the N30 mesh (G4).
+- L86 (2026-12-30) CLOSED TIP, nonlinear, whole blade N20 at 6.25 % of the load (job 11803829, tip cap added, script = `tools/shear_sign_shell.py` with the mesh closed): ratio shell / beam of the E twist change, open -> closed:
+  0.8 R 0.947 -> 0.952, 0.9 R 0.801 -> 0.804, 0.95 R 0.418 -> 0.421. The open tip is not the cause of the outboard shortfall (checked at this load level only).
+  WHERE it is born (stored states, change per span segment, per unit load): from the root to 0.7 R shell and beam agree segment by segment within 3 mdeg of 35 - 80; from 0.7 - 0.75 R outward the shell stops adding the
+  negative twist of the beam and adds positive twist, growing towards the end of the webs (0.94 - 0.96 R: +113 to +135 mdeg against -3). Same onset at 6 %, 30 % and 50 % of the load. This is the span where the coreless
+  trailing panel leaves linear validity (L309), but a common location is not a cause. Next test: is the section read there a rigid rotation (residual of the fit on the web nodes), or does the box itself distort?
