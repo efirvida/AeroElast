@@ -323,3 +323,14 @@ Tracked case files without these keys are pinned to the old values, so that a st
   The existing test has quadrilaterals only. N20 has 163 triangles in 39648 elements. Line of the code not found yet.
   Bearing on earlier nonlinear blade results (T123 stop at about 4 %; T8 / T9 / T11 proxy): possible where their meshes have triangles; not measured. L25 (flat strip of quadrilaterals) stays valid.
   Tool without the defect: `tools/corotational_shell.py` (17 tests, quadrilaterals; a triangle case is to be added). Fixing `crates/` is pending (needs a rebuild of the extension).
+- **L68 (2026-12-30) The nonlinear march of the whole blade stops because the outer trailing panels buckle, at 7-8 % of the mean load.**
+  Evidence in `logs/shell_shear_sign/`. (a) Lowest eigenvalue of K_T x = lam K_0 x on N20: +0.093, +0.020 at load 0.025, 0.0563 and two negative values at 0.0797
+  (`buckling_n20.json`); modes on the skin at z 100-113 m. The state at 0.0797 is an UNSTABLE equilibrium and is not used. The tangent agrees with differences of the
+  force (3e-7, random direction). (b) Flat simply supported orthotropic plate with the width, laminate and strain of the model: 0.045-0.076 at z 100 m, 0.042-0.071 at 103 m,
+  0.151-0.256 at 95 m (`buckling_plate_check.txt`; range = which in-plane modulus; no curvature). The panel is 1.2-1.3 m wide and 3.3-3.9 mm thick.
+  (c) Below buckling, change of the box twist under E, shell / beam at 0.6, 0.8 R: N20 1.01, 0.95 (load 0.0563 and 0.0719); N30 1.01, 0.94 (0.0625).
+  G3: the N20 states at 0.0563 and 0.0719 pass; the N30 states missed it (1.2e-6 to 2.4e-6 of the applied load against 1e-6), rerun with a tighter tolerance.
+  NO verdict on the sign: it changes near 75 % of the load in the beam, and the shell has been followed to 7 %.
+  Literature (web extracts; Scott et al. 2022 only through WES-2025-285, which adds foam near the tip for this reason): localized instability near the tip of this blade.
+  WES-2024-91 (nonlinear shell of this blade) reports stability issues with a load frame at the tip and a possible buckle at 80 % span.
+  Next: a path through buckling (damped or dynamic, as Toledo de Almeida 2023 does), under a new addendum written before the run.

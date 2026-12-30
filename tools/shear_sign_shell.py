@@ -168,8 +168,8 @@ def main(n, budget, step):
     while lam < 1 - 1e-12 and dlam > 2e-3 and time.time() - t0 < budget:
         goal = min(1.0, lam + dlam)
         guess = shell.move(state, kt.solve((goal - lam) * F))
-        new, hist = newton(shell, guess, goal * F, solve, free, fn, tol=1e-7, max_it=14, log=lambda v: say(f"    {goal:.4f} residual {v:.2e} largest local rotation {np.degrees(shell.local_rotation):.2f} deg"))
-        if not hist[-1] <= 1e-7:
+        new, hist = newton(shell, guess, goal * F, solve, free, fn, tol=min(1e-7, 9e-7 * goal), max_it=14, log=lambda v: say(f"    {goal:.4f} residual {v:.2e} largest local rotation {np.degrees(shell.local_rotation):.2f} deg"))
+        if not hist[-1] <= min(1e-7, 9e-7 * goal):
             r = np.zeros(nd)
             r[free] = (shell.evaluate(new) - goal * F)[free]
             e = (r.reshape(-1, 6)[:, :3] ** 2).sum(1)

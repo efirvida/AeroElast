@@ -1,0 +1,12 @@
+z 95.0 panel width 1.50 m; compressed-side strain at 0.0563: median -2.60e-05 min -5.10e-05; section SEC25244 Laminate([0/0/0/0], h=6.7729mm)
+    D11 583.3 D22 350.8 D12 169.0 D66 149.2  N_cr(simply supported, flat) 8018 N/m  strain 6.97e-05..1.18e-04; load fraction at buckling 0.151..0.256
+z 100.0 panel width 1.34 m; compressed-side strain at 0.0563: median -2.53e-05 min -4.62e-05; section SEC25286 Laminate([0/0/0], h=3.8798mm)
+    D11 99.1 D22 60.7 D12 28.7 D66 25.6  N_cr(simply supported, flat) 1745 N/m  strain 2.02e-05..3.40e-05; load fraction at buckling 0.045..0.076
+z 103.0 panel width 1.23 m; compressed-side strain at 0.0563: median -2.32e-05 min -4.13e-05; section SEC25310 Laminate([0/0/0], h=3.3031mm)
+    D11 58.8 D22 36.3 D12 17.1 D66 15.3  N_cr(simply supported, flat) 1220 N/m  strain 1.75e-05..2.93e-05; load fraction at buckling 0.042..0.071
+z 106.0 panel width 1.12 m; compressed-side strain at 0.0563: median -1.77e-05 min -3.53e-05; section SEC25335 Laminate([0/0/0], h=3.0618mm)
+    D11 46.1 D22 28.5 D12 13.4 D66 12.0  N_cr(simply supported, flat) 1150 N/m  strain 1.83e-05..3.05e-05; load fraction at buckling 0.058..0.097
+z 110.0 panel width 0.98 m; compressed-side strain at 0.0563: median -1.09e-05 min -2.12e-05; section SEC25375 Laminate([0/0/0], h=3.0019mm)
+    D11 43.3 D22 26.8 D12 12.6 D66 11.3  N_cr(simply supported, flat) 1422 N/m  strain 2.33e-05..3.88e-05; load fraction at buckling 0.120..0.200
+z 113.0 panel width 0.87 m; compressed-side strain at 0.0563: median -2.31e-05 min -3.58e-05; section SEC19982 Laminate([0/0], h=2.0000mm)
+    D11 12.4 D22 7.7 D12 3.6 D66 3.2  N_cr(simply supported, flat) 514 N/m  strain 1.59e-05..2.56e-05; load fraction at buckling 0.039..0.063

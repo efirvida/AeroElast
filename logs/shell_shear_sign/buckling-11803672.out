@@ -1,0 +1,35 @@
+--------------------------------------------------------------------------
+WARNING: There was an error initializing an OpenFabrics device.
+
+  Local host:   sdumont6274
+  Local device: mlx5_0
+--------------------------------------------------------------------------
+[     7s] N20: 38485 nodes
+[    47s] load 0.0250 mode 0 value +0.09275 peak at [ -1.55  -2.83 103.86] mean z 104.7 +- 3.4 m skin True web False
+[    47s] load 0.0250 mode 1 value +0.11366 peak at [ -1.23  -3.63 112.9 ] mean z 111.6 +- 3.6 m skin True web False
+[    47s] load 0.0250 mode 2 value +0.13456 peak at [ -1.47  -3.03 106.21] mean z 105.2 +- 4.5 m skin True web False
+[    47s] load 0.0250 mode 3 value +0.15437 peak at [ -1.18  -2.73 103.62] mean z 104.9 +- 4.0 m skin True web False
+[    47s] load 0.0250 mode 4 value +0.16728 peak at [ -1.22  -2.63 102.45] mean z 106.0 +- 4.7 m skin True web False
+[    47s] load 0.0250 mode 5 value +0.17742 peak at [ -0.89  -3.65 113.81] mean z 107.9 +- 5.2 m skin True web False
+[    47s] load 0.0250 mode 6 value +0.18477 peak at [ -0.92  -3.55 112.71] mean z 109.3 +- 5.2 m skin True web False
+[    47s] load 0.0250 mode 7 value +0.19076 peak at [ -0.92  -3.57 112.91] mean z 107.6 +- 5.2 m skin True web False
+[    52s] load 0.0250 tangent against differences {'mode': 0.013712196670165504, 'mode_quotient': [15559.215637059851, 15559.194427224087], 'random': 2.7790179915058645e-07, 'random_quotient': [116173466987271.31, 116173467093423.81]}
+[    85s] load 0.0563 mode 0 value +0.01980 peak at [ -0.93  -3.54 112.61] mean z 110.9 +- 3.4 m skin True web False
+[    85s] load 0.0563 mode 1 value +0.02054 peak at [ -0.93  -3.54 112.61] mean z 105.6 +- 4.2 m skin True web False
+[    85s] load 0.0563 mode 2 value +0.02601 peak at [ -0.92  -3.57 112.91] mean z 112.5 +- 1.6 m skin True web False
+[    85s] load 0.0563 mode 3 value +0.02863 peak at [ -1.22  -2.62 102.33] mean z 105.6 +- 4.2 m skin True web False
+[    85s] load 0.0563 mode 4 value +0.02957 peak at [ -1.18  -2.73 103.62] mean z 104.3 +- 3.1 m skin True web False
+[    85s] load 0.0563 mode 5 value +0.02968 peak at [ -1.2   -2.66 102.87] mean z 104.1 +- 3.4 m skin True web False
+[    85s] load 0.0563 mode 6 value +0.03207 peak at [ -1.14  -2.85 105.06] mean z 106.1 +- 5.0 m skin True web False
+[    85s] load 0.0563 mode 7 value +0.03453 peak at [ -1.17  -2.78 104.25] mean z 103.8 +- 2.8 m skin True web False
+[    90s] load 0.0563 tangent against differences {'mode': 0.0955359135378122, 'mode_quotient': [1895.7296606591096, 1895.728283579747], 'random': 2.921460520105465e-07, 'random_quotient': [110736297796341.11, 110736298238939.11]}
+[   119s] load 0.0797 mode 0 value +0.00081 peak at [ -1.28  -2.45 100.29] mean z 101.6 +- 1.9 m skin True web False
+[   119s] load 0.0797 mode 1 value +0.00162 peak at [ -1.26  -2.5  100.87] mean z 101.9 +- 1.9 m skin True web False
+[   119s] load 0.0797 mode 2 value -0.00202 peak at [ -1.2   -2.68 103.12] mean z 103.1 +- 1.3 m skin True web False
+[   119s] load 0.0797 mode 3 value -0.00327 peak at [ -1.18  -2.74 103.75] mean z 103.3 +- 1.0 m skin True web False
+[   119s] load 0.0797 mode 4 value +0.00500 peak at [ -1.22  -2.63 102.45] mean z 103.0 +- 2.6 m skin True web False
+[   119s] load 0.0797 mode 5 value +0.00501 peak at [ -0.94  -3.49 112.12] mean z 111.4 +- 3.0 m skin True web False
+[   119s] load 0.0797 mode 6 value +0.00529 peak at [ -1.2   -2.66 102.87] mean z 102.6 +- 2.1 m skin True web False
+[   119s] load 0.0797 mode 7 value +0.00927 peak at [ -1.12  -2.92 105.89] mean z 104.8 +- 1.9 m skin True web False
+[   125s] load 0.0797 tangent against differences {'mode': 0.7487865160501918, 'mode_quotient': [193.4105153471981, 193.40780404155132], 'random': 3.02122384420754e-07, 'random_quotient': [111312707848640.08, 111312707761510.34]}
+rc 0 176 s
