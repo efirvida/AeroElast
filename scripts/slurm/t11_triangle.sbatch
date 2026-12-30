@@ -19,7 +19,7 @@ export V2_BLADE_MESHER=gmsh
 export IEA15_DECK_DIR="$PWD/tests/IEA15MW/validation papers/github-IEA-15-240-RWT/OpenFAST/IEA-15-240-RWT"
 out=${OUT:-logs/l5_twoway/t11a/run}
 YOUNG=${YOUNGJSON:-logs/l5_twoway/t10/run/t10_N8.json}                     # the proxy modulus: N8 calibration, the same E at every N (T11b)
-T10ARG=""; [ -f "logs/l5_twoway/t10/run/t10_N${N}.json" ] && T10ARG="--t10-json logs/l5_twoway/t10/run/t10_N${N}.json"
+T10ARG=""   # no identity check against the T10 run: today's mesh is not that of December 5 (both cases here share one mesh)
 mkdir -p "$out"
 echo "job ${SLURM_JOB_ID:-login} N=$N kind=$KIND states=[$STATES] snapshot $SNAP nodes=${SLURM_JOB_NUM_NODES:-?} nproc=$(nproc) extra=[${EXTRA:-}] start $(date -Is)"
 scripts/aeroenv.sh python -c 'import aeroelast, _aeroelast; print("aeroelast from", aeroelast.__file__, "extension", _aeroelast.__file__)'

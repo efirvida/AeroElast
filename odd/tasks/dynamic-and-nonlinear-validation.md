@@ -405,3 +405,6 @@ Tracked case files without these keys are pinned to the old values, so that a st
   BEARING ON EARLIER WORK: the statement of l5-two-way L23 - L25 "our TL path is verified" rested on quadrilaterals only (T11c). The gap of T11b (flap softening 22 - 28 % above CalculiX on a blade mesh with triangles)
   is being repeated before / after with everything else equal (`scripts/slurm/t11_triangle.sbatch`, N8 and N20). Expectation written before the result: none on size; if the gap stays, its cause is elsewhere.
   Coupled runs are not affected (corotational tangent). Chapter 8 of the report used this path and must be rewritten with the corotational march.
+- L78 (2026-12-30) Triangle before / after on the T11b proxy: two submissions stopped before computing (11803778/79: frozen December code gave a coupling mesh of the old mesher; 11803781/82: identity check against
+  the old mesh). Third one with HEAD source for everything and without that check. RULE, before the result: "before" against "after" is the measurement of the triangle. The stored CalculiX N20 values
+  (relative tip-flap effect at full load -3.50 %, ours then -4.37 %) are used only if "before" gives -4.37 +- 0.10 %; otherwise CalculiX is repeated on today's mesh.
