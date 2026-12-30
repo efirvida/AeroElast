@@ -2266,7 +2266,7 @@ references:
       Bibliographic data read from api.crossref.org on 2026-12-29. Content read for chapter 9 of the validation report: full text (open access).
     bibliographic_gaps: []
     notes: >-
-      Used as context in docs/validation-report/09-other-studies.md and 07-wind-shear.md; no comparison of the store takes a value from it.
+      Used as context in docs/validation-report/09-other-studies.md; no comparison of the store takes a value from it.
     orphan_ok: true
 
   - key: schepers2025
@@ -2285,7 +2285,7 @@ references:
       Bibliographic data read from api.datacite.org on 2026-12-29. Content read for chapter 9 of the validation report: the report itself, sections 3.4 and 4.2, tables 3.3, 4.2 and 4.3, figures 4.8 and 4.9.
     bibliographic_gaps: ["volume", "pages"]
     notes: >-
-      Used as context in docs/validation-report/09-other-studies.md and 07-wind-shear.md; no comparison of the store takes a value from it.
+      Used as context in docs/validation-report/09-other-studies.md; no comparison of the store takes a value from it.
     orphan_ok: true
 
   - key: camarena2025
@@ -2306,7 +2306,7 @@ references:
       Bibliographic data read from api.crossref.org on 2026-12-29. Content read for chapter 9 of the validation report: full text of the accepted manuscript (OSTI 2566659).
     bibliographic_gaps: []
     notes: >-
-      Used as context in docs/validation-report/09-other-studies.md and 07-wind-shear.md; no comparison of the store takes a value from it.
+      Used as context in docs/validation-report/09-other-studies.md; no comparison of the store takes a value from it.
     orphan_ok: true
 
   - key: tavares2022
@@ -2327,7 +2327,7 @@ references:
       Bibliographic data read from api.crossref.org on 2026-12-29. Content read for chapter 9 of the validation report: extracts of the accepted manuscript, Table 1 included.
     bibliographic_gaps: []
     notes: >-
-      Used as context in docs/validation-report/09-other-studies.md and 07-wind-shear.md; no comparison of the store takes a value from it.
+      Used as context in docs/validation-report/09-other-studies.md; no comparison of the store takes a value from it.
     orphan_ok: true
 
   - key: antunes2024
@@ -2348,7 +2348,7 @@ references:
       Bibliographic data read from api.crossref.org on 2026-12-29. Content read for chapter 9 of the validation report: full text (open access).
     bibliographic_gaps: []
     notes: >-
-      Used as context in docs/validation-report/09-other-studies.md and 07-wind-shear.md; no comparison of the store takes a value from it.
+      Used as context in docs/validation-report/09-other-studies.md; no comparison of the store takes a value from it.
     orphan_ok: true
 
   - key: rinker2020
@@ -2369,7 +2369,7 @@ references:
       Bibliographic data read from api.crossref.org on 2026-12-29. Content read for chapter 9 of the validation report: full text (open access).
     bibliographic_gaps: []
     notes: >-
-      Used as context in docs/validation-report/09-other-studies.md and 07-wind-shear.md; no comparison of the store takes a value from it.
+      Used as context in docs/validation-report/09-other-studies.md; no comparison of the store takes a value from it.
     orphan_ok: true
 
   - key: li2023bendtwist
@@ -2390,7 +2390,7 @@ references:
       Bibliographic data read from api.crossref.org on 2026-12-29. Content read for chapter 9 of the validation report: full text (open access).
     bibliographic_gaps: []
     notes: >-
-      Used as context in docs/validation-report/09-other-studies.md and 07-wind-shear.md; no comparison of the store takes a value from it.
+      Used as context in docs/validation-report/09-other-studies.md; no comparison of the store takes a value from it.
     orphan_ok: true
 
   - key: haselbach2017
@@ -2411,7 +2411,7 @@ references:
       Bibliographic data read from api.crossref.org on 2026-12-29. Content read for chapter 9 of the validation report: long extracts of the accepted manuscript.
     bibliographic_gaps: []
     notes: >-
-      Used as context in docs/validation-report/09-other-studies.md and 07-wind-shear.md; no comparison of the store takes a value from it.
+      Used as context in docs/validation-report/09-other-studies.md; no comparison of the store takes a value from it.
     orphan_ok: true
 
   - key: eder2015
@@ -2430,7 +2430,7 @@ references:
       Bibliographic data read from api.datacite.org on 2026-12-29. Content read for chapter 9 of the validation report: long extracts of the report.
     bibliographic_gaps: ["volume", "pages"]
     notes: >-
-      Used as context in docs/validation-report/09-other-studies.md and 07-wind-shear.md; no comparison of the store takes a value from it.
+      Used as context in docs/validation-report/09-other-studies.md; no comparison of the store takes a value from it.
     orphan_ok: true
 
   - key: greco2026
@@ -2451,7 +2451,7 @@ references:
       Bibliographic data read from api.crossref.org on 2026-12-29. Content read for chapter 9 of the validation report: full text (open access).
     bibliographic_gaps: []
     notes: >-
-      Used as context in docs/validation-report/09-other-studies.md and 07-wind-shear.md; no comparison of the store takes a value from it.
+      Used as context in docs/validation-report/09-other-studies.md; no comparison of the store takes a value from it.
     orphan_ok: true
 
   - key: zhang2023
@@ -2474,7 +2474,7 @@ references:
       Bibliographic data read from api.crossref.org on 2026-12-29. Content read on 2026-12-30: model description, table 4, figure 7, mesh convergence (table 5), frequencies (table 6) and tip deformation. No unidirectional edge glass is listed; that does not explain its frequencies (logs/zhang2023).
     bibliographic_gaps: []
     notes: >-
-      Used as context in docs/validation-report/09-other-studies.md and 07-wind-shear.md; no comparison of the store takes a value from it.
+      Used as context in docs/validation-report/09-other-studies.md; no comparison of the store takes a value from it.
     orphan_ok: true
 
   - key: gozcu2020
@@ -2495,7 +2495,7 @@ references:
       Bibliographic data read from api.crossref.org on 2026-12-29. Content read for chapter 9 of the validation report: full text (open access).
     bibliographic_gaps: []
     notes: >-
-      Used as context in docs/validation-report/09-other-studies.md and 07-wind-shear.md; no comparison of the store takes a value from it.
+      Used as context in docs/validation-report/09-other-studies.md; no comparison of the store takes a value from it.
     orphan_ok: true
 
   - key: chuang2025
@@ -2516,7 +2516,7 @@ references:
       Bibliographic data read from api.crossref.org on 2026-12-29. Content read for chapter 9 of the validation report: full text (open access).
     bibliographic_gaps: []
     notes: >-
-      Used as context in docs/validation-report/09-other-studies.md and 07-wind-shear.md; no comparison of the store takes a value from it.
+      Used as context in docs/validation-report/09-other-studies.md; no comparison of the store takes a value from it.
     orphan_ok: true
 
   - key: trigaux2024
@@ -2537,7 +2537,7 @@ references:
       Bibliographic data read from api.crossref.org on 2026-12-29. Content read for chapter 9 of the validation report: full text (open access).
     bibliographic_gaps: []
     notes: >-
-      Used as context in docs/validation-report/09-other-studies.md and 07-wind-shear.md; no comparison of the store takes a value from it.
+      Used as context in docs/validation-report/09-other-studies.md; no comparison of the store takes a value from it.
     orphan_ok: true
 
   - key: ma2025yaw
@@ -2560,5 +2560,5 @@ references:
       Bibliographic data read from api.crossref.org on 2026-12-29. Content read for chapter 9 of the validation report: held PDF, frequency table.
     bibliographic_gaps: []
     notes: >-
-      Used as context in docs/validation-report/09-other-studies.md and 07-wind-shear.md; no comparison of the store takes a value from it.
+      Used as context in docs/validation-report/09-other-studies.md; no comparison of the store takes a value from it.
     orphan_ok: true
