@@ -9,6 +9,7 @@ from scipy.spatial.transform import Rotation
 
 from aeroelast.core.assembler import MeshAssembler
 from aeroelast.core.material import IsotropicMaterial
+from aeroelast.core.mesh.entities import ElementSet, ElementType, MeshElement
 from aeroelast.core.properties import ShellProperty
 from aeroelast.elements import ElementFamily
 from tests.conftest import ccx_bin_or_skip
@@ -17,19 +18,33 @@ from tests.validation.benchmarks import test_twisted_beam_nlgeom_calculix as TB
 from tools.corotational_shell import CorotationalShell, newton
 
 
-def model(length, width, nx, ny, material, thickness, twist=0.0):
+def model(length, width, nx, ny, material, thickness, twist=0.0, triangles=False):
     mesh = build_cantilever_mesh(L=length, b=width, nx=nx, ny=ny)
     if twist:
         for n in mesh.nodes:
             p, y = twist * n.x / length, n.y - width / 2
             n.coords[1], n.coords[2] = float(y * math.cos(p)), float(y * math.sin(p))
+    mesh = split(mesh) if triangles else mesh
     asm = MeshAssembler(mesh, {"elements": {"element_family": ElementFamily.SHELL, "span_direction": (1.0, 0.0, 0.0), "properties": {"plate": ShellProperty(material=material, thickness=thickness)}}})
     X = np.array([n.coords for n in mesh.nodes], float)
     return CorotationalShell(asm, X), X
 
 
-def twisted(nx=24, ny=4):
-    return model(TB.LENGTH, TB.WIDTH, nx, ny, IsotropicMaterial(name="Simo", E=TB.YOUNG, nu=TB.POISSON, rho=1.0), TB.THICKNESS, TB.TWIST)
+def split(mesh):
+    """The same surface with every quadrilateral cut into two triangles."""
+    out = type(mesh)()
+    for n in mesh.nodes:
+        out.add_node(n)
+    for e in list(mesh.elements):
+        q = list(e.nodes)
+        for s in ((0, 1, 2), (0, 2, 3)):
+            out.add_element(MeshElement(nodes=[q[i] for i in s], element_type=ElementType.triangle))
+    out.add_element_set(ElementSet("plate", set(out.elements)))
+    return out
+
+
+def twisted(nx=24, ny=4, triangles=False):
+    return model(TB.LENGTH, TB.WIDTH, nx, ny, IsotropicMaterial(name="Simo", E=TB.YOUNG, nu=TB.POISSON, rho=1.0), TB.THICKNESS, TB.TWIST, triangles)
 
 
 def solve(shell, X, load, steps):
@@ -51,8 +66,9 @@ def solve(shell, X, load, steps):
 
 @pytest.mark.parametrize("axis", [(1, 0, 0), (0, 1, 0), (0, 0, 1), (1, 2, -1)])
 @pytest.mark.parametrize("angle", [0.05, 0.5, 2.5])
-def test_a_rigid_motion_of_a_curved_shell_gives_no_force(axis, angle):
-    shell, X = twisted()
+@pytest.mark.parametrize("triangles", [False, True])
+def test_a_rigid_motion_of_a_curved_shell_gives_no_force(axis, angle, triangles):
+    shell, X = twisted(triangles=triangles)
     R = Rotation.from_rotvec(angle * np.array(axis) / np.linalg.norm(axis)).as_matrix()
     f = shell.evaluate((X @ R.T + [1.0, -2.0, 3.0], np.tile(R, (len(X), 1, 1))))
     stretch = shell.evaluate((X * 1.001, shell.rest()[1]))

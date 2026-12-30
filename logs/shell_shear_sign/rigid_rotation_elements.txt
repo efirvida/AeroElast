@@ -1,0 +1,21 @@
+in plane axis x  4.09e-13 6.21e-14 1.16e-13
+in plane axis y  3.81e-13 3.16e-13 2.09e-13
+normal axis z    4.16e-13 3.20e-13 3.35e-13
+x and z          3.62e-13 3.12e-13 4.16e-13
+y and z          3.83e-13 2.52e-13 4.28e-13
+case flat triangles         (1, 0, 0) 7.33e-05 5.86e-04 4.68e-03
+case flat triangles         (0, 1, 0) 5.26e-05 4.21e-04 3.36e-03
+case flat triangles         (0, 0, 1) 1.14e-05 9.14e-05 7.30e-04
+case flat triangles         (1, 2, -1) 1.34e-03 5.49e-03 2.32e-02
+case cylinder quads         (1, 0, 0) 3.93e-13 1.67e-13 2.06e-13
+case cylinder quads         (0, 1, 0) 3.47e-13 2.75e-13 3.31e-13
+case cylinder quads         (0, 0, 1) 3.88e-13 2.57e-13 2.45e-13
+case cylinder quads         (1, 2, -1) 4.64e-13 3.94e-13 5.03e-13
+case cylinder triangles     (1, 0, 0) 7.72e-05 6.17e-04 4.93e-03
+case cylinder triangles     (0, 1, 0) 1.65e-03 6.63e-03 2.70e-02
+case cylinder triangles     (0, 0, 1) 1.62e-03 6.43e-03 2.54e-02
+case cylinder triangles     (1, 2, -1) 2.09e-03 8.40e-03 3.39e-02
+case twisted quads          (1, 0, 0) 3.76e-13 2.33e-13 1.63e-13
+case twisted quads          (0, 1, 0) 3.54e-13 3.47e-13 2.94e-13
+case twisted quads          (0, 0, 1) 3.25e-13 4.42e-13 3.84e-13
+case twisted quads          (1, 2, -1) 3.69e-13 3.39e-13 6.32e-13

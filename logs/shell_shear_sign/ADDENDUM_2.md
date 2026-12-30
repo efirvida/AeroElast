@@ -7,3 +7,6 @@
   rigid rotation up to 2.5 rad, force = gradient of the energy, tangent against differences, elastica (0.1 %), 90 deg twisted beam against CalculiX NLGEOM (0.04 % and 0.95 %).
 * Addendum 1 is therefore withdrawn: the original G1 applies again (tangent at rest = production stiffness, 1e-6). G5 is covered by the tests above.
 * March tolerance stays 1e-7 of the full load; G3 unchanged. Verdict rule, loads, reads and stations unchanged.
+
+CORRECTION (same day, no nonlinear state read yet): the cause given above is wrong. The false force comes only from the TRIANGLES of the nonlinear path; its quadrilaterals are exact, curved ones included
+(`rigid_rotation_elements.txt`). The replacement and every rule stay as written.

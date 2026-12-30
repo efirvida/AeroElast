@@ -1,0 +1,16 @@
+logs/shell_shear_sign/PRESET_shell.md: OK
+logs/shell_shear_sign/ADDENDUM_1.md: OK
+logs/shell_shear_sign/ADDENDUM_2.md: OK
+--------------------------------------------------------------------------
+WARNING: There was an error initializing an OpenFabrics device.
+
+  Local host:   sdumont6274
+  Local device: mlx5_0
+--------------------------------------------------------------------------
+[     4s] N20: 38485 nodes, 230910 dofs, z -0.016..117.005; stored nodes 33091, largest mismatch 1.45e-14 m
+[    53s] G1 1.74e-10; tip of the linear mean [ 1.472 14.386  0.899]
+[    53s] linear F caps [0.0297, 0.0807, 0.1387, 0.1734] production loading [0.0256, 0.0781, 0.1225, 0.1281]  (0.4 0.6 0.8 0.9 R, deg)
+[    53s] linear E caps [0.0264, 0.0742, 0.112, 0.1217] production loading [0.0263, 0.0742, 0.1104, 0.1176]  (0.4 0.6 0.8 0.9 R, deg)
+[    53s] linear M caps [-0.0113, -0.034, -0.08, -0.1123] production loading [-0.0109, -0.0338, -0.0772, -0.1015]  (0.4 0.6 0.8 0.9 R, deg)
+[    57s]     0.1000 residual 2.24e+00 largest local rotation 23.08 deg
+[    76s]     0.1000 residual 2.00e-03 largest local rotation 16.91 deg

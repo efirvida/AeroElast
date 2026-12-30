@@ -318,6 +318,8 @@ Tracked case files without these keys are pinned to the old values, so that a st
   (d) Twist peak near the tip. Camarena 2025 saw the shell twist fall towards the tip and traced it to element size; Antunes sees local shell deformation where the webs end, in solid too. Ours does not change between N20 and N30; to be checked against that second cause.
   (e) SONATA against solid at 82 m (10 %): no direct precedent; HAWC2 against solid 15 % in first torsion frequency (Antunes) gives the order of magnitude.
 - L67 (2026-12-30) DEFECT IN THE NONLINEAR SHELL PATH (not used by any coupled run; `StaticNonlinearSolver` scheme newton and `assemble_kt` use it). A rigid rotation of a curved shell gives a false internal force, second order in the rotation.
-  Cause read in `mitc4.rs` (`node_director_terms`, `GlIncrement`): the rotation component along the normal is dropped. The existing test turns a flat plate in its plane with zero nodal rotations, so it could not see it.
-  It bears on earlier nonlinear results of ours on the blade: T123 (stop at about 4 %), T8 / T9 / T11 (proxy blade, 22 - 28 % against CalculiX, L24 of `l5-two-way.md`). Those are suspect until repeated. L25's flat strip benchmark stays valid.
-  Tool without the defect: `tools/corotational_shell.py` (17 tests). Fixing `src/` / `crates/` is pending (needs a rebuild of the extension).
+  CORRECTED the same day (first text blamed the director update of the quadrilateral, from reading only; a test refuted it): the defect is in the TRIANGLE of the nonlinear path (`mitc3.rs`, `compute_fint_global`).
+  Quadrilaterals are exact (1e-13: flat, cylinder, twisted; any axis; to 0.2 rad); triangles give 1e-3 - 3e-2 of the force of a 0.1 % stretch at 0.05 - 0.2 rad (`tools/diagnose_rigid_rotation_elements.py`, `logs/shell_shear_sign/rigid_rotation_elements.txt`).
+  The existing test has quadrilaterals only. N20 has 163 triangles in 39648 elements. Line of the code not found yet.
+  Bearing on earlier nonlinear blade results (T123 stop at about 4 %; T8 / T9 / T11 proxy): possible where their meshes have triangles; not measured. L25 (flat strip of quadrilaterals) stays valid.
+  Tool without the defect: `tools/corotational_shell.py` (17 tests, quadrilaterals; a triangle case is to be added). Fixing `crates/` is pending (needs a rebuild of the extension).
