@@ -1,0 +1,74 @@
+logs/shell_shear_sign/PRESET_shell.md: OK
+logs/shell_shear_sign/ADDENDUM_1.md: OK
+logs/shell_shear_sign/ADDENDUM_2.md: OK
+logs/shell_shear_sign/ADDENDUM_3.md: OK
+--------------------------------------------------------------------------
+WARNING: There was an error initializing an OpenFabrics device.
+
+  Local host:   sdumont6131
+  Local device: mlx5_0
+--------------------------------------------------------------------------
+[     9s] N20: 38485 nodes, 230910 dofs, z -0.016..117.005; stored nodes 33091, largest mismatch 1.45e-14 m
+[    73s] G1 3.74e-10; tip of the linear mean [ 1.472 14.386  0.899]
+[    73s] linear F caps [0.0297, 0.0807, 0.1387, 0.1734] production loading [0.0256, 0.0781, 0.1225, 0.1281]  (0.4 0.6 0.8 0.9 R, deg)
+[    73s] linear E caps [0.0264, 0.0742, 0.112, 0.1217] production loading [0.0263, 0.0742, 0.1104, 0.1176]  (0.4 0.6 0.8 0.9 R, deg)
+[    73s] linear M caps [-0.0113, -0.034, -0.08, -0.1123] production loading [-0.0109, -0.0338, -0.0772, -0.1015]  (0.4 0.6 0.8 0.9 R, deg)
+[   120s] G5 negative eigenvalues: at rest 0, at the saved state 0.0797 2
+[   140s]       eta 0.500 residual 3.00e-02 largest local rotation 0.0 deg
+[   145s]       eta 0.500 residual 1.34e-01 largest local rotation 4.6 deg
+[   154s]       eta 0.500 residual 6.60e-05 largest local rotation 4.3 deg
+[   154s]   0.0000 -> 0.0300 eta 0.500 negative 0 iterations 3 ok {'solve': 2, 'refactor': 0, 'inertia': 3}
+[   175s]       eta 0.333 residual 4.25e-02 largest local rotation 4.3 deg
+[   187s]       eta 0.333 residual 3.04e-01 largest local rotation 9.0 deg
+[   216s]       eta 0.333 residual 1.18e-04 largest local rotation 7.8 deg
+[   224s]       eta 0.333 residual 1.72e-04 largest local rotation 7.3 deg
+[   232s]       eta 0.333 residual 7.01e-07 largest local rotation 7.3 deg
+[   232s]   0.0300 -> 0.0625 eta 0.333 negative 0 iterations 5 ok {'solve': 6, 'refactor': 1, 'inertia': 4}
+[   252s]       eta 0.222 residual 1.06e-02 largest local rotation 7.3 deg
+[   260s]       eta 0.222 residual 2.09e-02 largest local rotation 7.9 deg
+[   267s]       eta 0.222 residual 1.51e-05 largest local rotation 7.8 deg
+[   287s]       eta 0.074 residual 1.94e-03 largest local rotation 7.8 deg
+[   297s]       eta 0.074 residual 8.84e-04 largest local rotation 8.0 deg
+[   307s]       eta 0.074 residual 6.76e-06 largest local rotation 7.9 deg
+[   326s]       eta 0.000 residual 1.34e-04 largest local rotation 7.9 deg
+[   337s]       eta 0.000 residual 4.91e-05 largest local rotation 8.0 deg
+[   347s]       eta 0.000 residual 3.63e-08 largest local rotation 8.0 deg
+[   386s] load 0.0625 stable, residual/applied 5.8e-07, tip [0.092 0.9   0.051] | E [0.0233, 0.0663, 0.1007, 0.111] F [0.0317, 0.0816, 0.1366, 0.1703] M [-0.0113, -0.0341, -0.0803, -0.1128]
+[   406s]       eta 0.222 residual 4.00e-02 largest local rotation 8.0 deg
+[   417s]       eta 0.222 residual 2.99e-01 largest local rotation 9.9 deg
+[   428s]       eta 0.222 residual 3.37e-04 largest local rotation 9.3 deg
+[   458s]       eta 0.222 residual 1.06e-01 largest local rotation 9.0 deg
+[   487s]       eta 0.222 residual 5.88e-03 largest local rotation 9.0 deg
+[   498s]       eta 0.222 residual 1.50e-02 largest local rotation 9.0 deg
+[   498s]   0.0625 -> 0.1025 eta 0.222 negative 0 iterations 6 FAILED {'solve': 17, 'refactor': 3, 'inertia': 9}
+[   518s]       eta 0.889 residual 2.00e-02 largest local rotation 8.0 deg
+[   548s]       eta 0.889 residual 4.80e-02 largest local rotation 8.6 deg
+[   555s]       eta 0.889 residual 1.14e-05 largest local rotation 8.5 deg
+[   555s]   0.0625 -> 0.0825 eta 0.889 negative 0 iterations 3 ok {'solve': 19, 'refactor': 4, 'inertia': 10}
+[   575s]       eta 0.593 residual 3.54e-02 largest local rotation 8.5 deg
+[   584s]       eta 0.593 residual 1.80e-01 largest local rotation 9.6 deg
+[   613s]       eta 0.593 residual 1.60e-04 largest local rotation 9.3 deg
+[   621s]       eta 0.593 residual 8.64e-04 largest local rotation 9.2 deg
+[   629s]       eta 0.593 residual 7.46e-06 largest local rotation 9.2 deg
+[   629s]   0.0825 -> 0.1085 eta 0.593 negative 0 iterations 5 ok {'solve': 23, 'refactor': 5, 'inertia': 11}
+[   664s]       eta 0.395 residual 5.47e-02 largest local rotation 9.2 deg
+[   673s]       eta 0.395 residual 5.12e-01 largest local rotation 9.8 deg
+[   703s]       eta 0.395 residual 2.01e-03 largest local rotation 8.8 deg
+[   733s]       eta 0.395 residual 2.84e+00 largest local rotation 8.3 deg
+[   762s]       eta 0.395 residual 2.09e-01 largest local rotation 8.5 deg
+[   792s]       eta 0.395 residual 8.61e-01 largest local rotation 8.4 deg
+[   792s]   0.1085 -> 0.1500 eta 0.395 negative 8 iterations 6 FAILED {'solve': 28, 'refactor': 9, 'inertia': 13}
+[   827s]       eta 1.580 residual 3.01e-02 largest local rotation 9.2 deg
+[   857s]       eta 1.580 residual 8.05e-02 largest local rotation 9.5 deg
+[   864s]       eta 1.580 residual 4.11e-05 largest local rotation 9.4 deg
+[   864s]   0.1085 -> 0.1254 eta 1.580 negative 8 iterations 3 ok {'solve': 30, 'refactor': 10, 'inertia': 15}
+[   900s]       eta 1.580 residual 4.30e-02 largest local rotation 9.4 deg
+[   909s]       eta 1.580 residual 1.66e-01 largest local rotation 9.6 deg
+[   939s]       eta 1.580 residual 3.15e-04 largest local rotation 9.4 deg
+[   946s]       eta 1.580 residual 2.49e-03 largest local rotation 9.4 deg
+[   953s]       eta 1.580 residual 1.84e-05 largest local rotation 9.4 deg
+[   953s]   0.1254 -> 0.1500 eta 1.580 negative 13 iterations 5 ok {'solve': 34, 'refactor': 11, 'inertia': 17}
+[   988s]       eta 1.580 residual 2.64e-02 largest local rotation 9.4 deg
+[   996s]       eta 1.580 residual 7.41e-02 largest local rotation 9.1 deg
+[  1005s]       eta 1.580 residual 4.01e-04 largest local rotation 9.1 deg
+slurmstepd: error: *** JOB 11803702 ON sdumont6131 CANCELLED AT 2026-12-30T13:38:14 ***

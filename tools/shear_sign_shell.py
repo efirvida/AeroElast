@@ -266,7 +266,7 @@ def main(n, budget, step, name):
             else:
                 dlam, eta = 0.5 * dlam, 4 * eta
         tol = min(1e-7, 1e-6 * lam)
-        rest_, hist = settle(shell, state, lam * F, solve, negatives, free, fn, eta, tol, log=log)
+        rest_, hist = settle(shell, state, lam * F, solve, negatives, free, fn, eta, tol, log=log, note=lambda i, k, e: say(f"    settling at {lam:.4f}: step {i}, {k} negative eigenvalues, eta {e:.3f}, {count}"))
         if hist is None:
             rec["failures"].append({"goal": goal, "why": "no stable static state found"})
             say(f"NO STATIC STATE at {goal}")

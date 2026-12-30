@@ -151,23 +151,35 @@ def newton(shell, state, load, solve, free, reference, tol=1e-7, max_it=30, log=
     return state, hist
 
 
-def settle(shell, state, load, solve, negatives, free, reference, eta, tol, rough=1e-4, max_it=14, log=None):
+def settle(shell, state, load, solve, negatives, free, reference, eta, tol, rough=1e-4, max_it=14, log=None, note=None):
     """Stable static equilibrium at a fixed load, reached by damped steps and closed without viscosity.
 
     ``negatives(triplets)`` counts the negative eigenvalues of the symmetric part of a tangent. A damped step is taken only with a positive definite damped
     tangent (with less viscosity it would be drawn back to the unstable state), and the viscosity falls only where the undamped tangent is positive definite.
     Returns (state, residuals of the undamped solve or None)."""
-    for _ in range(80):
-        stable = negatives(shell.evaluate(state, tangent=True)[1]) == 0
+    for turn in range(150):
+        count = negatives(shell.evaluate(state, tangent=True)[1])
+        stable = count == 0
+        if note:
+            note(turn, count, eta)
         if stable and eta < 0.05:
             end, h = newton(shell, state, load, solve, free, reference, tol=tol, max_it=max_it, log=log)
             if h[-1] <= tol and negatives(shell.evaluate(end, tangent=True)[1]) == 0:
                 return end, h
             eta = 0.3
         shell.hold(state, eta)
-        while not stable and negatives(shell.evaluate(state, tangent=True)[1]):
-            eta *= 2
-            shell.hold(state, eta)
+        if not stable:  # the smallest viscosity that keeps the damped tangent positive definite, within a factor 2: the fastest safe way down
+            if negatives(shell.evaluate(state, tangent=True)[1]) == 0:
+                shell.hold(state, eta / 2)
+                if negatives(shell.evaluate(state, tangent=True)[1]) == 0:
+                    eta /= 2
+                shell.hold(state, eta)
+            else:
+                eta *= 2
+                shell.hold(state, eta)
+                while negatives(shell.evaluate(state, tangent=True)[1]):
+                    eta *= 2
+                    shell.hold(state, eta)
         new, h = newton(shell, state, load, solve, free, reference, tol=rough, max_it=max_it, log=log, min_steps=1)
         shell.eta = 0.0
         if h[-1] <= rough:
