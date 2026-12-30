@@ -274,7 +274,7 @@ gap in thrust and 79 % of that in torque unexplained. That estimate was linear, 
 
 Yes, in kind. Gözcü and Verelst compared linear and nonlinear blade models in HAWC2 for two 10 MW turbines. For the more flexible one, their linear model overestimated the fatigue load in
 flap by up to 24 % and the edgewise one by up to 26 %. That is another turbine, in turbulent wind and with a linear *beam*, so it supports the direction of our
-result, not its size. A later study with the blade of *this* turbine finds the same change of sign in the twist; see [chapter 9](09-other-studies.md#opposite-signs).
+result, not its size. A later study with the blade of *this* turbine finds a related reversal of the torsion, under oscillating weight instead of shear; see [chapter 9](09-other-studies.md#opposite-signs).
 
 ## Checks
 

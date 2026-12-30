@@ -6,3 +6,4 @@ source,flap_1,edge_1,flap_2,edge_2,torsion_1
 "HAWC2, Li et al. (2023)",0.512,0.692,1.509,2.120,4.314
 "nonlinear beam, Ma, Li et al. (2025)",0.523,0.665,1.475,2.124,4.072
 "3D model, Lu et al. (2022)",0.555,0.642,1.598,1.925,3.911
+"3D model, Zhang et al. (2023)",0.465,0.547,1.452,1.671,4.295

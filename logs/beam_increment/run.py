@@ -15,7 +15,8 @@ for c, s in (('F', .115), ('E', .245), ('M', .023)):
 def plus(s): x = tot.copy(); x[:, 1:7] += s * inc[:, 1:7]; return x
 work = Path(os.environ['SCRATCH']) / 'beam_increment'; work.mkdir(exist_ok=True)
 jobs = {'noload': None, 'lin': B.scaled(inc, .01), 'mean': plus(0), 'plus': plus(1), 'minus': plus(-1), 'plus_half': plus(.5), 'minus_half': plus(-.5)}
-with ThreadPoolExecutor(4) as ex: res = dict(zip(jobs, ex.map(lambda n: B.bd_run_full(h, work / n if (work / n).mkdir(exist_ok=True) is None else 0, f'up4_{n}', jobs[n]), jobs)))
+# one run at a time: the driver writer of the harness is shared, and four threads mixed up the input of minus_half
+with ThreadPoolExecutor(1) as ex: res = dict(zip(jobs, ex.map(lambda n: B.bd_run_full(h, work / n if (work / n).mkdir(exist_ok=True) is None else 0, f'up4_{n}', jobs[n]), jobs)))
 A = {n: {a: np.asarray(v) for a, v in B.angles(r).items()} for n, r in res.items()}; z = res['mean']['z']
 L = {a: (A['lin'][a] - A['noload'][a]) * 100 for a in ('rdzr', 'flap', 'edge')}; N = {a: (A['plus'][a] - A['minus'][a]) / 2 for a in L}; H = {a: A['plus_half'][a] - A['minus_half'][a] for a in L}
 print('r/R | linear | nonlinear around the mean | same, half step   (RDzr deg; flap)')
