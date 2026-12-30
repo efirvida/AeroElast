@@ -1,7 +1,7 @@
 # Coupled runs with the BEM fed by `box_cut`, N20 and N30: rule
 
-**Status: draft, not sealed.** It is sealed (sha256 in `preset_sha256.txt`, tag rev1) before the first run, after two inputs arrive: the equality check of the port
-(`logs/box_twist_read/port/`) and the nonlinear study of the tip (`logs/tip_nonlinear/`), which decides whether the read may be anchored on the tip section. The job script refuses to start without the seal.
+**Status: draft, not sealed.** It is sealed (sha256 in `preset_sha256.txt`, tag rev1) before the first run. The equality check of the port has passed on N20 and N30
+(`logs/box_twist_read/port/`). Still missing: the nonlinear study of the tip (`logs/tip_nonlinear/`), which decides whether the read may be anchored on the tip section. The job script refuses to start without the seal.
 
 ## Question
 How much does every row of the accepted table (`logs/l5_twoway/t128/`) move when the BEM reads the rotation of the box instead of the rotation of the whole skin?

@@ -447,3 +447,4 @@ Tracked case files without these keys are pinned to the old values, so that a st
   WHERE it is born (stored states, change per span segment, per unit load): from the root to 0.7 R shell and beam agree segment by segment within 3 mdeg of 35 - 80; from 0.7 - 0.75 R outward the shell stops adding the
   negative twist of the beam and adds positive twist, growing towards the end of the webs (0.94 - 0.96 R: +113 to +135 mdeg against -3). Same onset at 6 %, 30 % and 50 % of the load. This is the span where the coreless
   trailing panel leaves linear validity (L309), but a common location is not a cause. Next test: is the section read there a rigid rotation (residual of the fit on the web nodes), or does the box itself distort?
+- L87 (2026-12-30) PORT CHECK, N30 (job 11803832): 53 strips, largest difference 5.1e-14 deg (`flat_cut`) and 4.1e-13 deg (`box_cut`). With L84: both T126 production runs can be the partners; two coupled runs are enough.
