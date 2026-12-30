@@ -45,7 +45,8 @@ def main():
     f3 = np.zeros_like(X)
     f3[near] = C5D.to_blade_frame_vectors(d["total"], T.PRECONE)
 
-    shell = CorotationalShell(asm, X)
+    near_origin = X - X[X[:, 2] > clamp].mean(0)  # small coordinates: at 110 m from the origin their round-off alone leaves a residual of 1e-5 of a 2 % load
+    shell = CorotationalShell(asm, near_origin)
     held = X[:, 2] <= clamp + 1e-9
     kept = []
     for k, nodes, dofs, Ke, Xc in shell.groups:
@@ -90,7 +91,7 @@ def main():
         """Rotation about the span (deg) of the box window and of the whole skin at every height, for the displacement e * u3, divided by e; positive nose-up as in the BEM."""
         return -np.array([(turn(b, u3, e), turn(w, u3, e)) for b, w in cuts])
 
-    disp = lambda s: s[0] - X  # noqa: E731
+    disp = lambda s: s[0] - near_origin  # noqa: E731
     near_z = lambda h: int(np.argmin(abs(heights - h)))  # noqa: E731
     z, tip, tip_nodes = heights, len(heights) - 1, cap_nodes
 
@@ -135,7 +136,8 @@ def main():
                 eta = max(eta / 1.5, 0.1) if not neg else eta
             else:
                 dlam, eta = 0.5 * dlam, 4 * eta
-        done, hist = settle(shell, state, lam * F, solve, negatives, free, fn, eta, 1e-6 * lam)
+        done, hist = settle(shell, state, lam * F, solve, negatives, free, fn, eta, 1e-6 * lam, log=lambda v: say(f"        eta {shell.eta:.3f} residual {v / lam:.1e} of the applied load"),
+                            note=lambda i, k, e: say(f"    settling at {lam:.3f}: step {i}, {k} negative eigenvalues, eta {e:.3f}"))
         if hist is None:
             say(f"NO STABLE STATE at {goal}")
             continue

@@ -426,3 +426,8 @@ Tracked case files without these keys are pinned to the old values, so that a st
   nonlinear (`tools/tip_nonlinear.py`, rule in `logs/tip_nonlinear/PRESET.md`).
   FOUND ON THE WAY: `tests/support/v2_blade.build_v2_blade` leaves the tip OPEN (43 free edges); the coupled runs close it with the cap. All structural studies on that mesh, and the whole-blade nonlinear marches, have an open tip.
   The marches carry no load beyond the web end, so 0.6 and 0.8 R should not notice (not measured); tip values of earlier structural studies may (0.9 R part of L76: to be checked).
+- L82 (2026-12-30) `box_cut` merged into the working branch as an opt-in value (default unchanged; 61 twist tests pass, quick gate OK). The full suite 11803747 started on that merged tree (its log names the revision
+  of submission, b33b2fe0; the tree tested is bbe0c496 plus files outside src/ and crates/). The triangle (crates/) is not in it.
+  Tip submodel: the first jobs (11803800-02) stalled at 2 % of the load: residual fixed at 1.2e-5 of the applied load, the round-off of coordinates of 110 m. Origin moved to the model; tolerance unchanged; it then closes at 8.7e-7.
+  Closed tip against open tip, whole blade, linear, E at 0.4 / 0.6 / 0.8 / 0.9 R: 0.0263 / 0.0744 / 0.1124 / 0.1221 against 0.0264 / 0.0742 / 0.1120 / 0.1217 deg: the open tip does not matter there in the linear response.
+  Port of `box_cut` to the frozen code of the T126 runs: branch port/box-cut-t126 (70 lines); equality check pending (`tools/boxcut_port_check.py`). It allows two paired coupled runs instead of four.
