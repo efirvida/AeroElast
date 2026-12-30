@@ -84,11 +84,11 @@ was measured: below 1 % at the rated point of the 15 MW rotor.
 
 **The coupled rotor passes with a reservation.** At rated wind its mean power, torque, thrust and tip deflections are within 5 % of OpenFAST. The
 twist of its sections is not, and the agreement in thrust and flapwise deflection depends partly on two errors that cancel. Against a published
-second study the edgewise deflection is 14.7 % too large, for a reason we do not know. [Chapter 6](06-coupled-rotor.md) gives the details.
+second study the edgewise deflection is 14.7 % too large, probably because the two studies used different blade data, which we cannot confirm. [Chapter 6](06-coupled-rotor.md) gives the details.
 
 **The coupled rotor fails in wind shear.** The part of the load that oscillates once per revolution is 14 % too large in thrust and 25 % too large in
 flapwise deflection, on both meshes. The torque passes only because two differences cancel. With rigid blades and the same kind of airfoil model the comparison
-succeeds, so the cause is in the flexible blade: its sections twist nose-up with the load, which those of the reference do not. That explains only a part of the gap.
+succeeds, so the cause is in the flexible blade: its sections twist nose-up with the load, which those of the reference do not. This twist, and the larger flapwise motion that follows from it, explain the gap in the loads.
 Do not use this version for fatigue or other periodic loads. [Chapter 7](07-wind-shear.md) gives the details.
 
 **What we could not measure.** The coupled solver treats the blade as linear. A nonlinear calculation with the same shell, meant to measure what this leaves out, stopped before the rated load on both
