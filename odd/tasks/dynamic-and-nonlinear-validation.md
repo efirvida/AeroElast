@@ -431,3 +431,7 @@ Tracked case files without these keys are pinned to the old values, so that a st
   Tip submodel: the first jobs (11803800-02) stalled at 2 % of the load: residual fixed at 1.2e-5 of the applied load, the round-off of coordinates of 110 m. Origin moved to the model; tolerance unchanged; it then closes at 8.7e-7.
   Closed tip against open tip, whole blade, linear, E at 0.4 / 0.6 / 0.8 / 0.9 R: 0.0263 / 0.0744 / 0.1124 / 0.1221 against 0.0264 / 0.0742 / 0.1120 / 0.1217 deg: the open tip does not matter there in the linear response.
   Port of `box_cut` to the frozen code of the T126 runs: branch port/box-cut-t126 (70 lines); equality check pending (`tools/boxcut_port_check.py`). It allows two paired coupled runs instead of four.
+- L83 (2026-12-30) The round-off stall came back: tip runs 11803813 (N20, clamp 90 m) and 11803814 (N30) and the nonlinear part of the closed-tip check 11803811 (whole blade, time limit) sat on a constant residual at the
+  first load level. Cause: the residual has a round-off floor of about 2e-8 to 4e-8 of the FULL load, and the closing tolerance is 1e-6 of the APPLIED load, so below about 4 % of the load it cannot be met. Moving the
+  origin (L82) was enough for one mesh only. Tolerance unchanged; first level is now 5 % (tip) and 6.25 % (whole blade); the rule of the study does not use the dropped level. Replaced by 11803827 and 11803828; the closed-tip
+  check is resubmitted. Its linear part (L82) stands; its nonlinear part has no result yet.

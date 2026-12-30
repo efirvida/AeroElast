@@ -116,7 +116,7 @@ def main():
         return ldl.negatives()
 
     state, lam, dlam, eta = shell.rest(), 0.0, min(step, 0.02), 0.3
-    for goal in (0.02, 0.05, 0.1, 0.2, 0.3, 0.5, 0.75, 1.0):
+    for goal in (0.05, 0.1, 0.2, 0.3, 0.5, 0.75, 1.0):  # below 5 % the closing tolerance (1e-6 of the applied load) is under the round-off of the residual (2e-8 to 4e-8 of the full load)
         while lam < goal - 1e-12:
             if time.time() - t0 > budget or dlam < 1e-5 or eta > 1e4:
                 say(f"end at {lam:.4f} step {dlam:.1e} eta {eta:.1e}")
