@@ -1,0 +1,14 @@
+nonlinear minus linear, uniform-thickness proxy, N20, parked; ratio to CalculiX
+load 0.5 tip_flap   ccx -0.1473 before -0.1820 (1.24) after -0.1388 (0.94) December -0.1849 (1.25)
+load 0.5 tip_edge   ccx -0.0305 before -0.0314 (1.03) after -0.0291 (0.96) December -0.0317 (1.04)
+load 0.5 tip_axial  ccx -1.2423 before -1.1972 (0.96) after -1.2005 (0.97) December -1.2073 (0.97)
+load 0.5 0.6        ccx +0.0063 before +0.0061 (0.97) after +0.0065 (1.04) December +0.0060 (0.96)
+load 0.5 0.8        ccx +0.0181 before +0.0159 (0.88) after +0.0178 (0.99) December +0.0157 (0.87)
+load 0.5 0.95       ccx +0.0332 before +0.0287 (0.86) after +0.0324 (0.98) December +0.0288 (0.87)
+load 1   tip_flap   ccx -0.6436 before -0.7824 (1.22) after -0.6096 (0.95) December -0.7938 (1.23)
+load 1   tip_edge   ccx -0.0786 before -0.0827 (1.05) after -0.0753 (0.96) December -0.0833 (1.06)
+load 1   tip_axial  ccx -2.3776 before -2.2628 (0.95) after -2.3013 (0.97) December -2.2804 (0.96)
+load 1   0.6        ccx +0.0082 before +0.0075 (0.92) after +0.0086 (1.06) December +0.0073 (0.89)
+load 1   0.8        ccx +0.0278 before +0.0182 (0.65) after +0.0276 (0.99) December +0.0178 (0.64)
+load 1   0.95       ccx +0.0572 before +0.0369 (0.65) after +0.0557 (0.97) December +0.0369 (0.65)
+relative flap effect at full load, percent: ccx -3.50, before -4.32, after -3.37, December -4.37

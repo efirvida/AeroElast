@@ -408,3 +408,12 @@ Tracked case files without these keys are pinned to the old values, so that a st
 - L78 (2026-12-30) Triangle before / after on the T11b proxy: two submissions stopped before computing (11803778/79: frozen December code gave a coupling mesh of the old mesher; 11803781/82: identity check against
   the old mesh). Third one with HEAD source for everything and without that check. RULE, before the result: "before" against "after" is the measurement of the triangle. The stored CalculiX N20 values
   (relative tip-flap effect at full load -3.50 %, ours then -4.37 %) are used only if "before" gives -4.37 +- 0.10 %; otherwise CalculiX is repeated on today's mesh.
+- **L79 (2026-12-30) THE "22-28 % EXCESS SOFTENING" OF T11b WAS OUR TRIANGLE. CLOSED.** Jobs 11803783 (before) / 11803784 (after), same mesh, code and load, only the extension differs;
+  `logs/l5_twoway/t11a_triangle/summary.txt`. Rule of L78 met: "before" gives a relative tip-flap effect of -4.32 % (December -4.37), so the stored CalculiX values are used.
+  Nonlinear minus linear at full load, ours / CalculiX, before -> after: tip flap 1.22 -> 0.95, edge 1.05 -> 0.96, axial 0.95 -> 0.97, twist 0.6 R 0.92 -> 1.06, 0.8 R 0.65 -> 0.99, 0.95 R 0.65 -> 0.97.
+  Relative flap effect: CalculiX -3.50, before -4.32, after -3.37 %. The linear solution agrees before and after to about ten digits. A few triangles (163 of 39648 elements in the N20 mesh) were enough.
+  Limits: one mesh size (N20), uniform-thickness isotropic proxy, not the real laminate; the CalculiX values are on the December mesh.
+  CORRECTS l5-two-way L24 ("FINDING ... which code is right is not established"): CalculiX was right. It also withdraws the use of the old nonlinear path on blade meshes (T8, T9, T12, T56 part B, T123, nl_blade);
+  the corotational tool used now does not have this defect. Remaining 3 - 6 % not analysed.
+  Same day: the closing iterations of `settle` were cut at 14 and sent the N20 main run back to the viscous steps at 30 % (residual 1.9e-6 at the cut); cap now 30, tolerance unchanged, 32 tests pass. The two running
+  jobs keep the old cap; N30 (pending) gets the new one.

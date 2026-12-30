@@ -163,7 +163,7 @@ def settle(shell, state, load, solve, negatives, free, reference, eta, tol, roug
         if note:
             note(turn, count, eta)
         if stable and eta < 0.05:
-            end, h = newton(shell, state, load, solve, free, reference, tol=tol, max_it=max_it, log=log)
+            end, h = newton(shell, state, load, solve, free, reference, tol=tol, max_it=max(max_it, 30), log=log)  # a cut here sends the state back to the viscous steps
             if h[-1] <= tol and negatives(shell.evaluate(end, tangent=True)[1]) == 0:
                 return end, h
             eta = 0.3
