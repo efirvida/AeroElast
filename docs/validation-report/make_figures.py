@@ -807,6 +807,40 @@ def nonlinear_panel() -> None:
     save(fig, "nonlinear_panel")
 
 
+def nonlinear_together() -> None:
+    """Both loads growing together: the panel runs away while the blade stays proportional to the load."""
+    rows = read("nonlinear_states_together")
+    limits = [float(r["limit_pct"]) for r in read("nonlinear_limit_together")]
+    load, limit = col(rows, "load_pct"), limits[0]
+    fig, axes = plt.subplots(1, 3, figsize=(15, 4.6))
+    for k, (z, c, m) in enumerate((("94.85 m", BLUE, "o"), ("95.03 m", ORANGE, "s"), ("94.21 m", PURPLE, "^"))):
+        axes[0].plot(load, col(rows, f"panel_{k + 1}_mm"), m + "-", color=c, ms=6, label=f"node {z} from the root")
+    axes[0].set_ylabel("motion of the panel against its surroundings, mm")
+    axes[0].set_ylim(0, None)
+    axes[0].legend(fontsize=9, loc="upper left")
+    panel, tip = col(rows, "panel_1_mm") / load, col(rows, "tip_flap_m") / load
+    axes[1].plot(load, panel / panel[0], "o-", color=BLUE, ms=6, label="panel, 94.85 m from the root")
+    axes[1].plot(load, tip / tip[0], "s-", color=GREY, ms=6, label="blade tip, flapwise")
+    axes[1].set_ylabel("motion per unit of load, relative to the first state")
+    axes[1].legend(fontsize=9, loc="upper left")
+    known = [r for r in rows if r["panel_stiffness"]]
+    x, y = col(known, "load_pct"), 100 * col(known, "panel_stiffness")
+    near = x > 4
+    other = [r for r in rows if r["smallest_stiffness"] and float(r["load_pct"]) > 4 and float(r["mode_peak_z_m"]) > 97]
+    axes[2].plot(col(other, "load_pct"), (100 * col(other, "smallest_stiffness")) ** 2, "D", mfc="none", color=GREY, ms=7, label="softest elsewhere, 104 m from the root")
+    axes[2].plot(x[near], y[near] ** 2, "o", color=BLUE, ms=7, label="at the panel, 95 m from the root")
+    line = np.array([x[near][0], limits[-1]])
+    axes[2].plot(line, y[-1] ** 2 + (line - x[-1]) * (y[-1] ** 2 - y[-2] ** 2) / (x[-1] - x[-2]), "--", color=BLUE, lw=1.3, label="line through the last two")
+    axes[2].set_ylabel("square of the stiffness, %$^2$")
+    axes[2].set_ylim(0, None)
+    for ax in axes:
+        ax.axvline(limit, color=RED, lw=1.5, label="limit from the speed of the panel" if ax is axes[2] else None)
+        ax.set_xlabel("both loads, % of their rated values")
+    axes[2].legend(fontsize=9)
+    fig.tight_layout()
+    save(fig, "nonlinear_together")
+
+
 if __name__ == "__main__":
     overview()
     family_errors("elements", "elements_errors")
@@ -815,6 +849,6 @@ if __name__ == "__main__":
                  blade_tip_region,
                  blade_torsion, blades_calculix, blades_vs_deck, blades_stiffness, blades_loads, aero_rotor, aero_span, aero_pitch,
                  analytic_rotation, analytic_divergence, coupled_twist, coupled_loads, coupled_deflection, coupled_history,
-                 shear_rigid, shear_increment, shear_errors, shear_twist, nonlinear_panel):
+                 shear_rigid, shear_increment, shear_errors, shear_twist, nonlinear_panel, nonlinear_together):
         draw()
     print(f"{len(list(OUT.glob('*.png')))} figures in {OUT.name}/")

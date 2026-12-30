@@ -1,0 +1,8 @@
+source,flap_1,edge_1,flap_2,edge_2,torsion_1
+"this code, shell",0.518,0.685,1.482,2.070,3.869
+"BeamDyn, reference of chapter 3",0.507,0.693,1.481,2.137,4.094
+"BeamDyn, Rinker et al. (2020)",0.517,0.630,1.603,1.964,4.694
+"HAWC2, Rinker et al. (2020)",0.521,0.619,1.559,1.933,4.475
+"HAWC2, Li et al. (2023)",0.512,0.692,1.509,2.120,4.314
+"nonlinear beam, Ma, Li et al. (2025)",0.523,0.665,1.475,2.124,4.072
+"3D model, Lu et al. (2022)",0.555,0.642,1.598,1.925,3.911

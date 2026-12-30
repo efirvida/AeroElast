@@ -1,0 +1,66 @@
+TAG n20 WORK /scratch/leahk/eduardo.donestevez/nl_blade/n20 snapshot HEAD 137b3dffb5d8646999192372d2905574e3c92592 start 2026-12-29T23:09:22-03:00
+WARNING: There was an error initializing an OpenFabrics device.
+[1/6] Setting up mesh...
+      Generating mesh with: GmshBladeMesh
+      Blade coned by bem.precone = -4 deg about [0.0, 0.0, -3.97]
+      Renumbering mesh (algorithm=rcm)...
+        Building adjacency graph (38,485 nodes, 39,667 elements)...
+        Adjacency matrix: 314,314 non-zeros
+        Applying Reverse Cuthill-McKee algorithm...
+        Nodes: 38,485 reordered
+        Elements: 39,667 reordered
+        Bandwidth: 33,646 -> 129 (99.6% reduction)
+        Node sets updated: 4
+        Element sets updated: 33034
+                           Mesh Topology                           
+┏━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ Property   ┃                                              Value ┃
+┡━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ Nodes      │                                             38,485 │
+│ Elements   │                                             39,667 │
+│ Node sets  │ RootNodes, TipNodes, allOuterShellNods, allWebNods │
+│   quad     │                                             39,502 │
+│   triangle │                                                165 │
+└────────────┴────────────────────────────────────────────────────┘
+                            Element Size Statistics                             
+┏━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ Metric            ┃                    Min ┃   Mean ┃                    Max ┃
+┡━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ Edge length       │                 0.0053 │ 0.1990 │                 0.6304 │
+│ Element max edge  │                 0.0248 │ 0.2521 │                 0.6304 │
+│ Element min edge  │                 0.0053 │ 0.1594 │                 0.3593 │
+│ Aspect ratio      │                   1.06 │   1.65 │                   5.91 │
+├───────────────────┼────────────────────────┼────────┼────────────────────────┤
+│ Bounding box      │      (-3.810, -12.477, │        │         (2.572, 2.261, │
+│                   │                -0.172) │        │               116.436) │
+│ Domain size       │                        │        │        (6.382, 14.738, │
+│                   │                        │        │               116.607) │
+└───────────────────┴────────────────────────┴────────┴────────────────────────┘
+                  RBF Support-Radius Guidance                   
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ Metric                        ┃                        Value ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ Edge length min               │                   0.005272 m │
+│ Edge length max               │                   0.630415 m │
+│ Edge length mean              │                   0.199002 m │
+│ Edge length median            │                   0.191602 m │
+├───────────────────────────────┼──────────────────────────────┤
+│ Surface 'allOuterShellNods'   │                              │
+│   Nodes                       │                       33,091 │
+│   NN spacing min              │                   0.000339 m │
+│   NN spacing max              │                   0.332784 m │
+│   NN spacing mean             │                   0.139246 m │
+│   Recommended radius (4×mean) │                   0.556986 m │
+│   Conservative (3×max)        │                   0.998353 m │
+│   Bounding box min            │ (-3.8098, -12.4769, -0.1716) │
+│   Bounding box max            │   (2.5718, 2.2607, 116.4355) │
+└───────────────────────────────┴──────────────────────────────┘
+[2/6] Creating material...
+      Composite properties from blade YAML: 33029 element sets
+[3/6] Building model configuration...
+      Solver type: LinearDynamicFSIRotor
+      Element family: SHELL
+solid mesh of the case: 38485 nodes; generator params {'yaml_file': '/scratch/leahk/eduardo.donestevez/fem-shell/tests/IEA15MW/reference/upstream/IEA-15-240-RWT.yaml', 'skin_reference': 'mid', 'chord_divisions': 20, 'web_min_thickness': 0.001, 'span_aspect': 1.0, 'h_range': [0.05, 0.25]}; renumber rcm; span_direction (0.0, -0.0697564737441253, 0.9975640502598242)
+DIAG [  261s] aerodynamic load on 33091 nodes of 38485 largest nodal force N 68.75062899653983
+DIAG [  549s] {'mu': 0.04812500000000001, 'eigenvalues': [0.0010452078235187727, 0.0012822964052132916, 0.0015644023970783209, 0.002038079171237433, 0.003103752923509555, 0.003792983723638694], 'negative_pivots': 0, 'iterations': 6, 'critical_if_linear': [0.04817535325612409, 0.048186789747271704, 0.04820040482885441, 0.04822328286838275, 0.04827483315453533, 0.04830823233897951], 'modes': [{'peak': [-1.15, -10.4, 104.28], 'share_within_1m': 0.31089502384135803}, {'peak': [-1.53, -9.05, 95.25], 'share_within_1m': 0.6318736253440436}, {'peak': [-1.02, -11.12, 108.81], 'share_within_1m': 0.3509478929143668}]}
+rc 0 end 2026-12-29T23:18:58-03:00

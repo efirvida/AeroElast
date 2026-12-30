@@ -106,14 +106,15 @@ The package used to be called `fem-shell`. The commands `fem-shell-fsi`, `fem-sh
 ## Validation at a glance
 
 The evidence is built in levels, each resting on the one before. A comparison passes when its error is within 5 %, unless a tighter
-tolerance is stated.
+tolerance is stated. Where the answer is known (elements, solver, analytic cases) this is a strict limit. For the blade and the rotor, where two different models are compared, it is
+only a mark of closeness; what counts there is that each difference has a cause and that both models move the same way ([other studies](docs/validation-report/09-other-studies.md)).
 
 | Level | Compared with | Comparisons | Worst error | Outside the tolerance |
 |---|---|---:|---:|---|
 | Shell elements | published benchmarks, closed forms | 159 | 4.3 % | none |
 | Curved shells on coarse meshes | published element | 4 | 26 % | all 4; the error vanishes with refinement |
 | Linear solver, laminates | closed forms, CalculiX | 140 | 3.7 % | none |
-| Three real blades | CalculiX, same mesh | 36 | 1.2 % | 1, against a tolerance of 1 % |
+| Three reference blades | CalculiX, same mesh | 36 | 1.2 % | 1, against a tolerance of 1 % |
 | IEA 15 MW blade: sections, deflections, frequencies | BeamDyn | 22 | 12 % | 7, and one mode not identified |
 | Torsion under a tip moment, three blades | BeamDyn | 3 | 77 % | all 3; 18 % on the 15 MW blade |
 | IEA 22 MW and 3.4 MW blades: mass, modes, deflections | BeamDyn | 18 | 31 % | 7 |
@@ -121,7 +122,8 @@ tolerance is stated.
 | Rigid rotor, thrust and torque | OpenFAST AeroDyn | 22 | 1.2 % | none, tolerance 1.5 % |
 | Rotating beam; torsional divergence | closed forms | 8 | 4.4 % | none, tolerance 2 to 10 % |
 
-No comparison uses measurements on a real blade or rotor. Data, figures and the scripts that make them are in the
+**These are comparisons with exact solutions and with other codes, not with experiments.** The turbines are reference designs, known as data files. We have no test of them, so we cannot say which code is closer to a real one. "Validated" on this
+page means agreement within a tolerance fixed beforehand; [the report](docs/validation-report/README.md#what-this-evidence-is-and-what-it-is-not) says what that can and cannot show. Data, figures and the scripts that make them are in the
 [validation report](docs/validation-report/README.md).
 
 **The coupled rotor.** IEA 15 MW at rated wind, steady and uniform, against OpenFAST 5.0 with BeamDyn and AeroDyn; mean over the

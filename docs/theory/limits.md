@@ -33,9 +33,9 @@ We measured the effect with BeamDyn, by applying the same loads to its linear an
 (Elastic twist is counted positive nose-up in our output, so the linear model reads +0.21 and +0.36 deg relative to the
 nonlinear one.)
 
-These numbers come from the *beam* model. We tried the same calculation with the shell of the real blade, and it stopped before the
-rated load: at 86 % of the centrifugal load the thin trailing panel 95 m from the root (the one of [limit 2](#2-the-thin-trailing-panel-outboard)) snaps, and
-no state beyond the snap was found. This was seen on one mesh and without aerodynamic load. The effect has therefore not been shown on the shell itself. See
+These numbers come from the *beam* model. We tried the same calculation with the shell of the full blade, and it stopped before the
+rated load. The thin trailing panel 95 m from the root (the one of [limit 2](#2-the-thin-trailing-panel-outboard)) snaps first: at 86 % of the centrifugal load
+when it acts alone, and at 4.9 % of the loads when the centrifugal and the aerodynamic load grow together. No state beyond the snap was found. This was seen on one mesh. The effect has therefore not been shown on the shell itself. See
 [the validation report](../validation-report/08-nonlinear-blade.md).
 
 **In practice:** expect the error to grow with deflection, and more than proportionally. At low wind it is small. Do not
@@ -43,7 +43,8 @@ use the model for deflections well beyond those of normal operation.
 
 The shortening of the projected span is also a nonlinear effect. For the aerodynamics it is restored explicitly (see
 [Aerodynamics](aerodynamics.md#radius-and-span-shortening)). In the structural output it is absent, so the axial tip
-displacement of the shell is not comparable with that of a nonlinear beam: it can even have the opposite sign.
+displacement of the shell is not comparable with that of a nonlinear beam: it has the opposite sign, as [published](../validation-report/09-other-studies.md#opposite-signs) for another
+linear model of this blade. Do not use it.
 
 ## 2. The thin trailing panel outboard
 
@@ -89,7 +90,7 @@ speed or another laminate. We recommend running both estimators: the difference 
 trailing panel matters in your case.
 
 The reference has a limit of its own. Its beam sections contain no coupling between bending and twist, while the taper of the
-real blade produces some. At 0.6 R this accounts for about 0.36 deg of the difference: the shell twists less nose-down than
+blade produces some. At 0.6 R this accounts for about 0.36 deg of the difference: the shell twists less nose-down than
 even the linear beam. A separate calculation supports this at 0.6 R, where taper gives 0.20 of the
 0.23 deg found without centrifugal stiffening; no independent model of the whole blade has confirmed it.
 

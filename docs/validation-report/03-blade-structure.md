@@ -1,6 +1,6 @@
 # 3. Blade structure
 
-**Question.** Does the shell model of a real blade have the right mass, stiffness, frequencies and deflections?
+**Question.** Does the shell model of a full blade have the same mass, stiffness, frequencies and deflections as other codes give it?
 
 This is the chapter with failures. In short:
 

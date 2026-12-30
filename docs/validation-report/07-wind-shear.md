@@ -41,7 +41,7 @@ sheared wind we subtract the result of the *same code* in uniform wind. What rem
 The subtraction is needed because the tilt of the rotor alone also causes an oscillation once per revolution, and the two codes treat it differently. The
 rigid blade [below](#first-the-rigid-blade) shows how much.
 
-**Tolerance.** 5 % in amplitude and 2.9 deg in phase. An error of 2.9 deg in phase is as large as one of 5 % in amplitude. A quantity passes
+**Tolerance.** 5 % in amplitude and 2.9 deg in phase, a mark of closeness that we chose ourselves. An error of 2.9 deg in phase is as large as one of 5 % in amplitude. A quantity passes
 only if both hold, on both meshes. Torque, thrust and flapwise deflection were chosen as the quantities to judge; the edgewise deflection was declared
 supplementary. All this, and the choice of the reference, was written down before the runs. **Neither the tolerance nor the reference was changed
 afterwards.** The quasi-steady version of the flexible reference was added after the rigid blade had been read, and before any coupled result was known.
@@ -274,7 +274,7 @@ gap in thrust and 79 % of that in torque unexplained. That estimate was linear, 
 
 Yes, in kind. Gözcü and Verelst compared linear and nonlinear blade models in HAWC2 for two 10 MW turbines. For the more flexible one, their linear model overestimated the fatigue load in
 flap by up to 24 % and the edgewise one by up to 26 %. That is another turbine, in turbulent wind and with a linear *beam*, so it supports the direction of our
-result, not its size.
+result, not its size. A later study with the blade of *this* turbine finds the same change of sign in the twist; see [chapter 9](09-other-studies.md#opposite-signs).
 
 ## Checks
 

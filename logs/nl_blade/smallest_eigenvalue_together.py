@@ -24,6 +24,9 @@ def tangent(uf, mu, pivots=False):
     return solve, neg
 
 st = json.load(open(W + 'march.json'))['states']
+PICK = int(os.environ['STATE']) if 'STATE' in os.environ else None  # one state per job, so that the jobs run side by side
+if PICK is not None: st = [st[PICK]]
+OUT = 'logs/nl_blade/smallest_eigenvalue_together%s.json' % ('' if PICK is None else f'_{PICK}')
 lz = np.load(T133._p('n20')['loads']); js = T133._match(lz['X'], X); fa = np.zeros(n)
 for d in range(3): fa[js * 6 + d] = lz['total'][:, d]
 say('aerodynamic load on', len(js), 'nodes of', len(X), 'largest nodal force N', float(np.linalg.norm(lz['total'], axis=1).max()))
@@ -42,4 +45,4 @@ for s in st:
     for k in range(3):
         d = full(Q[:, k]).reshape(-1, 6)[:, :3]; e = (d ** 2).sum(1); p = X[np.argmax(e)]
         row['modes'].append(dict(peak=p.round(2).tolist(), share_within_1m=float(e[np.linalg.norm(X - p, axis=1) < 1].sum() / e.sum())))
-    out.append(row); say(row); json.dump(out, open('logs/nl_blade/smallest_eigenvalue_together.json', 'w'), indent=1)
+    out.append(row); say(row); json.dump(out, open(OUT, 'w'), indent=1)

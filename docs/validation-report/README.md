@@ -9,17 +9,37 @@ between them. The evidence is therefore built in levels, each resting on the one
 
 1. **Elements.** Do the shell elements reproduce published benchmarks and closed forms?
 2. **Linear solver and laminates.** Do assembled structures, isotropic and composite, agree with theory and with a second code?
-3. **Blade structure.** Does the shell model of a real blade agree with a second shell code and with the reference beam models?
+3. **Blade structure.** Does the shell model of a full blade agree with a second shell code and with the reference beam models?
 4. **Rigid-rotor aerodynamics.** Does the BEM model agree with OpenFAST when the blades do not deform?
 5. **Analytic aeroelastic cases.** Does the coupled machinery find the right answer where the answer is known exactly?
 6. **The coupled rotor.** Does the flexible rotor agree with independent aeroelastic codes in steady wind?
 7. **Wind shear.** Does it also respond correctly when the load changes during each revolution?
 8. **Large deflection.** How much does the linear blade model leave out? *Attempted, not answered.*
 
+## What this evidence is, and what it is not
+
+**The blade and rotor comparisons are between codes. None uses a measurement.** The IEA 15, 22 and 3.4 MW turbines are reference designs, published as data files. We know of no test of these blades at full scale and have used none, and no exact solution
+exists for them. So we have nothing that could tell us which code is right about such a blade.
+
+| Compared with | Levels | What agreement shows | What it cannot show |
+|---|---|---|---|
+| Exact solutions | 1, 2, 5 and published benchmarks | the equations are solved correctly for that problem | that the same holds for every feature of a full blade |
+| Another code with the same kind of model (CalculiX, AeroDyn) | 2, 3, 4 | the two implementations agree | an error of theory common to both |
+| Another code with a different model (OpenFAST with a beam, a published study) | 3, 6, 7 | two descriptions lead to similar loads and deflections | that either of them describes a real rotor |
+
+Three rules follow, and the chapters keep to them.
+
+- **A difference is not automatically our error.** It can come from this code, from the reference or its input data, or from the comparison. Each chapter says which, where we could find out, and says so where we could not. "Error" in the
+  tables means the difference from the reference.
+- **Agreement is not proof.** Two codes can agree by a cancellation, as in chapter 6, or share an assumption.
+- **"Validated" is used here in this limited sense:** compared with exact solutions or independent codes, within a tolerance fixed beforehand. In the stricter usage of engineering standards, where validation means comparison with
+  experiments, this work is verification and code-to-code comparison, and the validation of the blade and rotor model is still to be done.
+
 ## Result in one table
 
-A comparison passes when its relative error is within 5 %, unless a tighter tolerance is stated. The tolerance belongs to the
-test and was not adjusted to the result. At level 7 a comparison has two parts, amplitude within 5 % and phase within 2.9 deg, and both must hold; the
+A comparison passes when its relative error is within 5 %, unless a tighter tolerance is stated. **The 5 % is our own choice, not a standard, and it means two things.** At levels 1, 2 and 5 the
+answer is known, and a larger error on a converged mesh would be a mistake in the code: there it is a strict limit. For the blade and the rotor, levels 3, 6 and 7, two different models are compared and must differ somewhat. There it is only a mark of
+closeness: "fail" means "not close, look for the cause", and "pass" does not mean "right". [Chapter 9](09-other-studies.md#how-we-judge-a-difference) gives the full rule. The tolerance was not adjusted to the result. At level 7 a comparison has two parts, amplitude within 5 % and phase within 2.9 deg, and both must hold; the
 table gives the worst error in amplitude.
 
 <!-- table: summary -->
@@ -52,7 +72,7 @@ table gives the worst error in amplitude.
 ![Worst error of each group divided by its tolerance](figures/overview.png)
 
 **What passes.** The elements, the solver, the rigid-rotor aerodynamics and the analytic aeroelastic cases pass every test.
-On the real blades the shell model agrees with CalculiX, an independent shell code, within 1 % in 35 of 36 comparisons.
+On the reference blades the shell model agrees with CalculiX, an independent shell code, within 1 % in 35 of 36 comparisons.
 
 **What does not.** On coarse curved meshes the quadrilateral is up to 26 % less accurate than the published element it implements,
 although it converges to the right answer ([chapter 1](01-elements.md)). The project's own tests use a finer mesh and do not show this.
@@ -71,8 +91,8 @@ flapwise deflection, on both meshes. The torque passes only because two differen
 succeeds, so the cause is in the flexible blade: its sections twist nose-up with the load, which those of the reference do not. That explains only a part of the gap.
 Do not use this version for fatigue or other periodic loads. [Chapter 7](07-wind-shear.md) gives the details.
 
-**What we could not measure.** The coupled solver treats the blade as linear. A nonlinear calculation with the same shell, meant to measure what this leaves out, stopped at 86 % of the
-centrifugal load, where a thin panel near the trailing edge snaps. [Chapter 8](08-nonlinear-blade.md) describes it.
+**What we could not measure.** The coupled solver treats the blade as linear. A nonlinear calculation with the same shell, meant to measure what this leaves out, stopped before the rated load on both
+paths we tried, because a thin panel near the trailing edge snaps. [Chapter 8](08-nonlinear-blade.md) describes it.
 
 ## Chapters
 
@@ -86,6 +106,7 @@ centrifugal load, where a thin panel near the trailing edge snaps. [Chapter 8](0
 | [6. The coupled rotor](06-coupled-rotor.md) | steady state at rated wind against OpenFAST and a published study |
 | [7. Wind shear](07-wind-shear.md) | loads and deflections that oscillate once per revolution, against OpenFAST |
 | [8. The blade at large deflection](08-nonlinear-blade.md) | an attempt that stopped before the rated load, and why |
+| [9. Other studies](09-other-studies.md) | what published work with other codes, and some tests, say about our differences |
 
 Level 8 has no row in the table above, because none of its comparisons could be made. This report therefore makes no claim about the shell model of a
 blade at large deflection.

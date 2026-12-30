@@ -1168,17 +1168,36 @@ PANEL = ([-1.65, -9.02, 94.85], [-1.67, -9.05, 95.03], [-1.50, -8.89, 94.21])  #
 
 
 def from_nonlinear_states() -> None:
-    """Motion of the trailing panel and smallest stiffness along the converged states; a few seconds."""
+    """Converged states of the two load paths: centrifugal load alone, and centrifugal and aerodynamic load growing together."""
+    import json
+
+    nonlinear_path_states("nl_blade/n20", lambda s: s["lam"] == 0,
+                          json.loads((ROOT / "logs/nl_blade/smallest_eigenvalue.json").read_text()), "nonlinear_states")
+    together = [r for f in sorted((ROOT / "logs/nl_blade").glob("smallest_eigenvalue_together*.json")) for r in json.loads(f.read_text())]
+    nonlinear_path_states("nl_blade/n20_together", lambda s: s["lam"] == s["mu"],
+                          [{**r, **r["modes"][0]} for r in together], "nonlinear_states_together")
+
+
+def panel_stiffness(e: dict | None) -> str:
+    """Stiffness of the softest pattern that peaks at the panel itself (within 1.5 m of 95 m from the root), if it is among the ones computed."""
+    if e is None:
+        return ""
+    modes = e.get("modes") or [e]
+    return next((f"{v:.6g}" for v, m in zip(e["eigenvalues"], modes, strict=False) if abs(m["peak"][2] - 95.0) < 1.5), "")
+
+
+def nonlinear_path_states(folder: str, on_path, eigenvalues: list, name: str) -> None:
+    """Motion of the trailing panel, tip deflection and smallest stiffness along the converged states of one path; a few seconds."""
     import json
     import os
 
     import numpy as np
 
     scratch = Path(os.environ.get("COUPLED_RUNS") or Path(os.environ["SCRATCH"]) / "l5_twoway").parent
-    folder = scratch / "nl_blade/n20"
+    folder = scratch / folder
     x = np.load(scratch / "l5_twoway/t133/n20/u_fields.npz")["X"]
-    states = [s for s in json.loads((folder / "march.json").read_text())["states"] if s["lam"] == 0]
-    stiffness = {round(r["mu"], 6): r for r in json.loads((ROOT / "logs/nl_blade/smallest_eigenvalue.json").read_text())}
+    states = [s for s in json.loads((folder / "march.json").read_text())["states"] if on_path(s)]
+    stiffness = {round(r["mu"], 6): r for r in eigenvalues}
     n = 6 * len(x)
     clamped = (n - len(np.load(folder / states[0]["file"]))) // 6
     free = np.setdiff1d(np.arange(n), (np.argsort(x[:, 2])[:clamped, None] * 6 + np.arange(6)).ravel())
@@ -1197,20 +1216,27 @@ def from_nonlinear_states() -> None:
         r = np.array([u[k] - np.append(x[k], 1) @ np.linalg.lstsq(base, u[ring], rcond=None)[0] for u in fields])
         motion.append(1e3 * r @ (r[-1] / np.linalg.norm(r[-1])))
     rows = []
+    tip = int(np.argmax(x[:, 2]))
     for i, s in enumerate(states):
         e = stiffness.get(round(s["mu"], 6))
-        rows.append(dict(load_pct=f"{100 * s['mu']:.4f}", **{f"panel_{k + 1}_mm": f"{m[i]:.4f}" for k, m in enumerate(motion)},
+        rows.append(dict(load_pct=f"{100 * s['mu']:.4f}", **{f"panel_{k + 1}_mm": f"{m[i]:.4f}" for k, m in enumerate(motion)}, tip_flap_m=f"{fields[i][tip, 1]:.4f}",
                          smallest_stiffness="" if e is None else f"{e['eigenvalues'][0]:.6g}",
                          second_stiffness="" if e is None else f"{e['eigenvalues'][1]:.6g}",
+                         panel_stiffness=panel_stiffness(e),
                          mode_peak_z_m="" if e is None else e["peak"][2], mode_share_1m_pct="" if e is None else f"{100 * e['share_within_1m']:.0f}"))
-    write("nonlinear_states", rows)
+    write(name, rows)
 
 
 def chapter_nonlinear() -> None:
+    snap("nonlinear_states", "nonlinear_limit", "nonlinear_path")
+    snap("nonlinear_states_together", "nonlinear_limit_together", "nonlinear_path_together")
+
+
+def snap(states: str, limits: str, table: str) -> None:
     """Load at which the panel snaps, from two signs of a limit point: near it (rate)^-2 and (stiffness)^2 fall to zero linearly."""
     import numpy as np
 
-    rows = read("nonlinear_states")
+    rows = read(states)
     load = np.array([float(r["load_pct"]) for r in rows])
     middle = 0.5 * (load[1:] + load[:-1])
     out, path = [], []
@@ -1226,14 +1252,61 @@ def chapter_nonlinear() -> None:
         out.append(dict(sign=f"speed of the panel at {p[2]:.2f} m from the root", limit_pct=f"{limit:.2f}"))
         if k == 0:
             path = rate
-    known = [(float(r["load_pct"]), float(r["smallest_stiffness"])) for r in rows if r["smallest_stiffness"]]
+    known = [(float(r["load_pct"]), float(r["panel_stiffness"])) for r in rows if r["panel_stiffness"]]
     x, y = np.array(known).T
-    out.append(dict(sign="smallest stiffness of the blade", limit_pct=f"{zero(x, y**2):.2f}"))
-    write("nonlinear_limit", out)
-    write("nonlinear_path", [dict(load_pct=f"{float(r['load_pct']):.2f}", panel_mm=f"{float(r['panel_1_mm']):.2f}",
+    out.append(dict(sign="stiffness of the softest pattern at the panel", limit_pct=f"{zero(x, y**2):.2f}"))
+    write(limits, out)
+    write(table, [dict(load_pct=f"{float(r['load_pct']):.2f}", panel_mm=f"{float(r['panel_1_mm']):.2f}",
+                                  tip_per_load=f"{float(r['tip_flap_m']) / float(r['load_pct']):.4f}",
                                   rate="" if i == 0 else f"{path[i - 1]:.2f}",
-                                  stiffness_pct="" if not r["smallest_stiffness"] else f"{100 * float(r['smallest_stiffness']):.3g}")
+                                  stiffness_pct="" if not r["smallest_stiffness"] else f"{100 * float(r['smallest_stiffness']):.3g}",
+                                  panel_stiffness_pct="" if not r["panel_stiffness"] else f"{100 * float(r['panel_stiffness']):.3g}")
                              for i, r in enumerate(rows)])
+
+
+def chapter_other_studies() -> None:
+    """Published results for the same or similar blades. Each was read in the source named in chapter 9; our own values come from the current data."""
+    write("other_studies", [dict(zip(("difference", "study", "reports", "verdict"), row, strict=True)) for row in OTHER_STUDIES])
+    own = {(r["state"], r["mode"]): r for r in read("blade_modes")}
+    modes = ("1st flap", "1st edge", "2nd flap", "2nd edge", "1st torsion")
+    keys = ("flap_1", "edge_1", "flap_2", "edge_2", "torsion_1")
+    rows = [("this code, shell", *(own["parked", m]["shell_hz"] for m in modes)), ("BeamDyn, reference of chapter 3", *(own["parked", m]["beamdyn_hz"] for m in modes)), *PUBLISHED_HZ]
+    write("published_frequencies", [dict(source=n, **{k: f"{float(v):.3f}" for k, v in zip(keys, values, strict=True)}) for n, *values in rows])
+
+
+PUBLISHED_HZ = (
+    ("BeamDyn, Rinker et al. (2020)", 0.517, 0.630, 1.603, 1.964, 4.694),
+    ("HAWC2, Rinker et al. (2020)", 0.521, 0.619, 1.559, 1.933, 4.475),
+    ("HAWC2, Li et al. (2023)", 0.512, 0.692, 1.509, 2.120, 4.314),
+    ("nonlinear beam, Ma, Li et al. (2025)", 0.523, 0.665, 1.475, 2.124, 4.072),
+    ("3D model, Lu et al. (2022)", 0.555, 0.642, 1.598, 1.925, 3.911),
+)
+OTHER_STUDIES = (
+    ("In wind shear, oscillating thrust and flap are too large; means are good", "Gözcü and Verelst (2020): two 10 MW turbines, HAWC2",
+     "the linear model overestimates fatigue loads by up to 24 % in flap and 26 % edgewise; power and thrust hardly change", "**supports**"),
+    ("same", "Ma, Peng et al. (2024)", "the linear beam *underestimates* flap and edge fatigue loads by 7 % to 8 %",
+     "**contradicts**. Their linear beam does not couple bending and torsion at all, a different simplification from ours"),
+    ("Flexibility costs 1.7 points less power than in Zhou et al., who use a vortex wake", "Trigaux et al. (2024): this turbine at 9 m/s, one beam model, three kinds of aerodynamics",
+     "the power coefficient falls by 1.8 % with BEM, 5.0 % with a vortex wake and 5.5 % with an actuator line. Their reason: BEM predicts less change of the axial induction when the blade bends out of the rotor plane",
+     "**supports** the direction and offers a cause. Our own test with the vortex wake of OpenFAST was not conclusive, so the cause stays open"),
+    ("Edgewise tip deflection 14.7 % larger than in Zhou et al.", "IEA Wind Task 47 (2025): this turbine at 7.5 m/s", "the codes give 0.35 m to 0.86 m at the tip; those with a linear modal blade are among the lowest",
+     "**supports** the reading that this quantity depends strongly on the model and the blade data"),
+    ("Section twist 0.6 deg from OpenFAST", "IEA Wind Task 47 (2025)", "codes with torsion give -1.9 to -3.1 deg at the tip and about -1.2 to -2.0 deg at 0.8 R",
+     "**context only**. The codes disagree by more than our difference; that does not make ours right"),
+    ("Under a tip moment the shell twists 18 % more than the beam", "Tavares et al. (2022): 43 m blade", "shells on the middle surface, like ours, are about 10 % softer in torsion than solid elements, and about 5 % once the solid model had the right thickness; shells on the outer surface about 30 % softer",
+     "**supports** a part of it, in direction"),
+    ("same", "Camarena and Anderson (2025): 100 m blade", "shells on the outer surface twist 24 % *less* than solid elements, and less wrongly on finer meshes; the beam is within 5.6 %",
+     "**contradicts** the direction, and warns against shells where torsion matters"),
+    ("same", "Lu et al. (2022), quoted by Li et al. (2023): 3D model of this blade", "first torsion mode at 3.91 Hz, below the beams in the next table (4.07 to 4.69 Hz)", "**supports**: ours is at 3.87 Hz"),
+    ("Shell and beam twist differently along the span under a real load", "Antunes et al. (2024): 12.6 m blade", "over part of the span the twist of shells and solids varies in the opposite direction to the beam; deflections agree; cause not identified",
+     "the same symptom, unexplained there too"),
+    ("The reference beam treats each section as part of a prismatic beam", "Bertolini et al. (2019)", "taper couples bending and shear; prismatic sections miss it and give wrong shear stresses",
+     "**supports** the limit we declare. Camarena and Anderson see no harm from it in the twist of their blade"),
+    ("A thin trailing panel moves far more than the box, and snaps", "Eder et al. (2015): three 34 m blades **tested to failure**", "waves in the trailing edge from low load, growing faster than the load, caused by geometric nonlinearity",
+     "**supports** that trailing panels deform locally and nonlinearly. The report describes growing waves, not a sudden jump"),
+    ("same", "Haselbach (2017): the same kind of blade, with test data", "a model of shells alone gives much larger waves than measured; with the glue joint as solid elements they are about right",
+     "**against us**. Our blade has no glue, because its file places none, so our panel is probably too free"),
+)
 
 
 def chapter_summary() -> None:
@@ -1777,13 +1850,20 @@ TABLES = {
         ("Centrifugal load, % of its value at 7.56 rpm", "load_pct"), ("Motion of the panel, mm", "panel_mm"),
         ("Speed since the previous state, mm per % of load", "rate"), ("Smallest stiffness, % of the unloaded blade", "stiffness_pct")]),
     "nonlinear_limit": ("nonlinear_limit", None, [("Estimated from", "sign"), ("Limit load, % of the centrifugal load", "limit_pct")]),
+    "nonlinear_path_together": ("nonlinear_path_together", None, [
+        ("Both loads, % of their rated values", "load_pct"), ("Motion of the panel, mm", "panel_mm"),
+        ("Speed since the previous state, mm per % of load", "rate"), ("Tip deflection per % of load, m", "tip_per_load"),
+        ("Smallest stiffness of the blade, % of the unloaded blade", "stiffness_pct"), ("Stiffness at the panel, same unit", "panel_stiffness_pct")]),
+    "nonlinear_limit_together": ("nonlinear_limit_together", None, [("Estimated from", "sign"), ("Limit load, % of both rated loads", "limit_pct")]),
+    "other_studies": ("other_studies", None, [("Our difference", "difference"), ("Study", "study"), ("What it reports", "reports"), ("Verdict", "verdict")]),
+    "published_frequencies": ("published_frequencies", None, [("Source", "source"), ("1st flap", "flap_1"), ("1st edge", "edge_1"), ("2nd flap", "flap_2"), ("2nd edge", "edge_2"), ("1st torsion", "torsion_1")]),
 }
 
 
 def table(name: str) -> str:
     source, keep, columns = TABLES[name]
     lines = ["| " + " | ".join(h for h, _ in columns) + " |",
-             "|" + "|".join("---" if i == 0 else "---:" if c not in ("status", "reference", "what") else "---"
+             "|" + "|".join("---" if i == 0 else "---:" if c not in ("status", "reference", "what", "study", "reports", "verdict") else "---"
                             for i, (_, c) in enumerate(columns)) + "|"]
     for r in read(source):
         if keep is None or keep(r):
@@ -1842,7 +1922,7 @@ def main() -> None:
         rerun_profiles()
     if not args.check:
         for step in (chapter_elements, chapter_solver, chapter_blade, chapter_aero, chapter_analytic, chapter_coupled, chapter_shear,
-                     chapter_nonlinear, chapter_summary):
+                     chapter_nonlinear, chapter_other_studies, chapter_summary):
             step()
     problems = fill(args.check)
     print("\n".join(problems) or "tables, links and figures: consistent with data/")

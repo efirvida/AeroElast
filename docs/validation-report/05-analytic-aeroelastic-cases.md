@@ -3,7 +3,7 @@
 **Question.** Does the coupled machinery (time integration, rotating frame, load transfer and feedback) find the right answer on
 problems whose answer is known exactly?
 
-On a real blade, a difference from another code can come from the model or from the coupling. Here the structure is a plain box beam
+On a full blade, a difference from another code can come from the model or from the coupling. Here the structure is a plain box beam
 and the theory is complete, so only the machinery is left to blame. Three cases add one ingredient at a time.
 
 ## Configuration

@@ -70,7 +70,7 @@ outer ply, and 3.03 % on the small transverse curvature in bending.
 
 **Closed sections.** The torsion of an isotropic tube is within 0.6 % of the Bredt-Batho formula. For the composite tubes, the axial,
 bending and torsional stiffness are within 1.2 % of thin-wall theory. This matters in the next chapter: the same extraction, on
-the same kind of section with a known answer, does *not* show the torsional difference found on the real blade.
+the same kind of section with a known answer, does *not* show the torsional difference found on the full blade.
 
 **Rotation.** Spinning a beam stiffens it. The increase of the squared frequency with the squared rotor speed is within 0.6 % of the
 rotating-beam equation, flapwise and edgewise.
