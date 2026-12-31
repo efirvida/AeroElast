@@ -517,3 +517,13 @@ Tracked case files without these keys are pinned to the old values, so that a st
   Held minus anchored: D3 0.24 pp, F1 0.81 % of the anchored value; much smaller than anchored minus production, so criterion 4 HOLDS. Criterion 1 holds for the N20 runs, criterion 3 holds on N20. Criterion 2 needs
   `boxcut_n30` (11803919, pending). NO DECISION YET. The coupling was expected to reduce the shifts: it did for D1, not for D3 (+2.02 against +1.8). The anchored run is within 0.03 pp (D nodal) and 0.01 m (F1) of
   the T135 run with `box_skin` (-8.782 pp, 14.931 m): the ring fallback of its tip strips did not drive that result.
+- L104 (2026-12-31) FULL LOAD CLOSED ON N20 (11803977): residual 3.1e-8 of the applied load, 0 negative eigenvalues, no viscosity, largest local rotation 29.3 deg. Section twist under the flapwise shear load E, deg:
+  | r/R | linear shell | nonlinear shell | nonlinear beam (same load) | change shell / change beam |
+  |---|---|---|---|---|
+  | 0.4 | +0.0264 | -0.0206 | -0.0089 | 0.97 |
+  | 0.6 | +0.0742 | -0.0454 | -0.0332 | 0.94 |
+  | 0.8 | +0.1120 | -0.0363 | -0.0634 | 0.77 |
+  | 0.9 | +0.1217 | -0.0131 | -0.0780 | 0.63 |
+  The shell has the sign of the nonlinear beam at every station; at 75 % 0.9 R was still positive (+0.0144). Rule at 0.6 and 0.8 R (0.75 - 1.25): inside, but 0.8 R is near the lower edge and its ratio falls with
+  the load (0.87 at 50 %, 0.84 at 75 %, 0.77). 0.9 R stays short as in L-entries before; it is outside the rule and only partly explained by the way the load is applied.
+  STILL MISSING before the verdict: G4 (N30, 11803949, settling at 75 % with 68 negative eigenvalues, not closing yet) and G6 (second path, 11803880, 75 %). At 100 % there is one path and one mesh only.
