@@ -8,6 +8,8 @@ from pathlib import Path
 
 import pytest
 
+from tests.support.assertions import assert_residual_below
+
 TOOL = Path(__file__).resolve().parents[3] / "tools/maes_beams.py"
 SOLID = {"D1": (321, 499, 90.8), "D2": (449, 650, 204), "D3": (316, 455, 96.4), "D5": (571, 759, 200)}
 
@@ -25,6 +27,11 @@ def test_section_compliance(beams, name):
     branches = beams.section(name)
     theory = abs(beams.theory(branches)) * 1e6
     shell = abs(beams.shell(branches, 5e-3)[0]) * 1e6
-    for (i, j), solid in zip(((0, 0), (1, 1), (0, 1)), SOLID[name], strict=True):
-        assert shell[i, j] == pytest.approx(solid, rel=0.05)
-        assert shell[i, j] == pytest.approx(theory[i, j], rel=0.05)
+    solid = SOLID[name]
+    pairs = ((0, 0), (1, 1), (0, 1))
+    to_solid = max(abs(shell[ij] / ref - 1) for ij, ref in zip(pairs, solid, strict=True))
+    to_theory = max(abs(shell[ij] / theory[ij] - 1) for ij in pairs)
+    assert_residual_below(to_solid, tol=0.05, reference_name="quadratic solid model of the thesis (tables 4.4 to 4.8)",
+                          kind="paper", what=f"{name}: S44, S66, S46, largest difference")
+    assert_residual_below(to_theory, tol=0.05, reference_name="thin-walled laminated beam theory",
+                          kind="analytical", what=f"{name}: S44, S66, S46, largest difference")

@@ -2045,6 +2045,30 @@ references:
       apply to this thesis.
     orphan_ok: true
 
+  - key: maes2021thesis
+    section: >-
+      5. Verification benchmarks, reference models and validation literature
+    kind: thesis
+    authors:
+      - "Maes, V. K."
+    title: >-
+      On the sensitivity and validation of bending, twisting, and bend-twist coupling behaviour of wind turbine blade
+      cross-sections
+    venue: "University of Bristol"
+    year: 2021
+    doi: null
+    doi_status: not_applicable
+    held: true
+    held_files:
+      - .sources/papers/PGR_submission_Maes_Vincent_1539001_Corrections.pdf
+    verification: verified_pdf
+    verification_note: >-
+      Author, title and university from the title page of the held PDF; year and link from the reference list of Maes et al.,
+      Wind Energy Science 9 (2024) 165.
+    cited_by_declared: []
+    notes: >-
+      PhD thesis, 224 pp. Tables 4.4 to 4.8: compliances of the glass beams D1, D2, D3 and D5.
+
   - key: frontera2022
     section: "6.2 Actuator-line, actuator-surface and vortex methods (CFD side)"
     kind: thesis

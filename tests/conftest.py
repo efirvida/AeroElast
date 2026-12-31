@@ -83,6 +83,40 @@ _ensure_shared_lib("libstdc++.so.6", _GCC14_LIB_PATH)
 
 
 # ---------------------------------------------------------------------------
+# Environment variables that select the blade mesh
+# ---------------------------------------------------------------------------
+# Many files under tools/ set these when they are imported. A test that loads such a tool must not change the mesh of the
+# test files that run after it: in job 11803747 test_maes_beams.py left the N = 20 mesh on for every test of blade/v2.
+_MESH_PREFIXES = ("V2_BLADE_", "W6_")
+
+
+def _mesh_environment() -> dict[str, str]:
+    return {k: v for k, v in os.environ.items() if k.startswith(_MESH_PREFIXES)}
+
+
+def _restore_mesh_environment(wanted: dict[str, str]) -> None:
+    for key in _mesh_environment().keys() - wanted.keys():
+        del os.environ[key]
+    os.environ.update(wanted)
+
+
+_MESH_ENV_AT_START = _mesh_environment()
+
+
+@pytest.hookimpl(trylast=True)  # after tools/tests/conftest.py, which keeps these values for its own tests
+def pytest_collection_finish() -> None:
+    _restore_mesh_environment(_MESH_ENV_AT_START)
+
+
+@pytest.fixture(scope="module", autouse=True)
+def _mesh_environment_ends_with_the_module():
+    """Each test file leaves the mesh variables as it found them."""
+    before = _mesh_environment()
+    yield
+    _restore_mesh_environment(before)
+
+
+# ---------------------------------------------------------------------------
 # Entity id counters
 # ---------------------------------------------------------------------------
 @pytest.fixture(autouse=True)

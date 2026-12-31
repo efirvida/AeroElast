@@ -1,0 +1,194 @@
+group: '78'
+rows:
+- id: maes_bend_twist_beams.test_section_compliance.d1
+  group: '78'
+  title: test_section_compliance[D1]
+  tests:
+  - tests/validation/benchmarks/test_maes_beams.py::test_section_compliance[D1]
+  validates: section_compliance
+  comparisons:
+  - label: rtol at line 34
+    asserted: true
+    reference:
+      kind: paper
+      label: quadratic solid model of the thesis (tables 4.4 to 4.8)
+      citation: maes2021thesis
+    tolerance:
+      kind: rtol
+      value: 0.05
+      source: tests/validation/benchmarks/test_maes_beams.py:34
+      justified: true
+      justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+    measured:
+      status: measured
+      run: 80de8c5c
+      date: '2026-12-31'
+      raw: null
+      margin_pct: 1.9985
+      text: 'D1: S44, S66, S46, largest difference vs quadratic solid model of the thesis (tables 4.4 to 4.8): 1.9985% (bound: 5.0000%)'
+      digest: 1ee2523fa9b42de3
+  - label: rtol at line 36
+    asserted: true
+    reference:
+      kind: analytical
+      label: thin-walled laminated beam theory
+    tolerance:
+      kind: rtol
+      value: 0.05
+      source: tests/validation/benchmarks/test_maes_beams.py:36
+      justified: true
+      justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+    measured:
+      status: measured
+      run: 80de8c5c
+      date: '2026-12-31'
+      raw: null
+      margin_pct: 1.6079
+      text: 'D1: S44, S66, S46, largest difference vs thin-walled laminated beam theory: 1.6079% (bound: 5.0000%)'
+      digest: 192640f8eacb0105
+  flags: []
+  notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
+- id: maes_bend_twist_beams.test_section_compliance.d2
+  group: '78'
+  title: test_section_compliance[D2]
+  tests:
+  - tests/validation/benchmarks/test_maes_beams.py::test_section_compliance[D2]
+  validates: section_compliance
+  comparisons:
+  - label: rtol at line 34
+    asserted: true
+    reference:
+      kind: paper
+      label: quadratic solid model of the thesis (tables 4.4 to 4.8)
+      citation: maes2021thesis
+    tolerance:
+      kind: rtol
+      value: 0.05
+      source: tests/validation/benchmarks/test_maes_beams.py:34
+      justified: true
+      justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+    measured:
+      status: measured
+      run: 80de8c5c
+      date: '2026-12-31'
+      raw: null
+      margin_pct: 1.6086
+      text: 'D2: S44, S66, S46, largest difference vs quadratic solid model of the thesis (tables 4.4 to 4.8): 1.6086% (bound: 5.0000%)'
+      digest: 0fb42c290c03c280
+  - label: rtol at line 36
+    asserted: true
+    reference:
+      kind: analytical
+      label: thin-walled laminated beam theory
+    tolerance:
+      kind: rtol
+      value: 0.05
+      source: tests/validation/benchmarks/test_maes_beams.py:36
+      justified: true
+      justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+    measured:
+      status: measured
+      run: 80de8c5c
+      date: '2026-12-31'
+      raw: null
+      margin_pct: 0.4464
+      text: 'D2: S44, S66, S46, largest difference vs thin-walled laminated beam theory: 0.4464% (bound: 5.0000%)'
+      digest: 000b0a3c9af575ac
+  flags: []
+  notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
+- id: maes_bend_twist_beams.test_section_compliance.d3
+  group: '78'
+  title: test_section_compliance[D3]
+  tests:
+  - tests/validation/benchmarks/test_maes_beams.py::test_section_compliance[D3]
+  validates: section_compliance
+  comparisons:
+  - label: rtol at line 34
+    asserted: true
+    reference:
+      kind: paper
+      label: quadratic solid model of the thesis (tables 4.4 to 4.8)
+      citation: maes2021thesis
+    tolerance:
+      kind: rtol
+      value: 0.05
+      source: tests/validation/benchmarks/test_maes_beams.py:34
+      justified: true
+      justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+    measured:
+      status: measured
+      run: 80de8c5c
+      date: '2026-12-31'
+      raw: null
+      margin_pct: 2.4628
+      text: 'D3: S44, S66, S46, largest difference vs quadratic solid model of the thesis (tables 4.4 to 4.8): 2.4628% (bound: 5.0000%)'
+      digest: 496f5c4484df7e67
+  - label: rtol at line 36
+    asserted: true
+    reference:
+      kind: analytical
+      label: thin-walled laminated beam theory
+    tolerance:
+      kind: rtol
+      value: 0.05
+      source: tests/validation/benchmarks/test_maes_beams.py:36
+      justified: true
+      justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+    measured:
+      status: measured
+      run: 80de8c5c
+      date: '2026-12-31'
+      raw: null
+      margin_pct: 0.5078
+      text: 'D3: S44, S66, S46, largest difference vs thin-walled laminated beam theory: 0.5078% (bound: 5.0000%)'
+      digest: 9a98ca15f2b8fa9e
+  flags: []
+  notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'
+- id: maes_bend_twist_beams.test_section_compliance.d5
+  group: '78'
+  title: test_section_compliance[D5]
+  tests:
+  - tests/validation/benchmarks/test_maes_beams.py::test_section_compliance[D5]
+  validates: section_compliance
+  comparisons:
+  - label: rtol at line 34
+    asserted: true
+    reference:
+      kind: paper
+      label: quadratic solid model of the thesis (tables 4.4 to 4.8)
+      citation: maes2021thesis
+    tolerance:
+      kind: rtol
+      value: 0.05
+      source: tests/validation/benchmarks/test_maes_beams.py:34
+      justified: true
+      justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+    measured:
+      status: measured
+      run: 80de8c5c
+      date: '2026-12-31'
+      raw: null
+      margin_pct: 2.5004
+      text: 'D5: S44, S66, S46, largest difference vs quadratic solid model of the thesis (tables 4.4 to 4.8): 2.5004% (bound: 5.0000%)'
+      digest: 02b66aa583257697
+  - label: rtol at line 36
+    asserted: true
+    reference:
+      kind: analytical
+      label: thin-walled laminated beam theory
+    tolerance:
+      kind: rtol
+      value: 0.05
+      source: tests/validation/benchmarks/test_maes_beams.py:36
+      justified: true
+      justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
+    measured:
+      status: measured
+      run: 80de8c5c
+      date: '2026-12-31'
+      raw: null
+      margin_pct: 0.3329
+      text: 'D5: S44, S66, S46, largest difference vs thin-walled laminated beam theory: 0.3329% (bound: 5.0000%)'
+      digest: dd0109b86cb3102f
+  flags: []
+  notes: 'Derived by `validation_matrix extract` from the code alone: the human-facing description and the adjudicated reference land in the pilot''s T5/T6. No margin is measured yet.'

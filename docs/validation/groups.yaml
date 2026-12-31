@@ -42,6 +42,7 @@ out_of_scope:
       reference.
   - files:
       - tests/validation/bem/test_section_rotation_bending_leak.py
+      - tests/validation/bem/test_twist_estimator_box_cut.py
       - tests/validation/bem/test_twist_estimator_box_skin.py
       - tests/validation/bem/test_twist_estimator_box_skin_t53.py
       - tests/validation/bem/test_twist_estimator_flat_cut.py
@@ -2147,3 +2148,18 @@ groups:
     provenance_note: >-
       Added 2026-12-29. Cp, Cq and Ct of rotor_performance.csv against the sum of a prescribed closed-form load over three
       blades, and the estimated inertia and nodal mass of a plate against the exact integrals.
+
+  - id: '78'
+    title: >-
+      `tests/validation/benchmarks/test_maes_beams.py` (bend-twist coupled glass beams of the Maes thesis: section
+      compliances against its solid model and against thin-walled laminated beam theory)
+    slug: maes_bend_twist_beams
+    reference_kind: paper
+    citation: maes2021thesis
+    source_files:
+      - tests/validation/benchmarks/test_maes_beams.py
+    provenance_note: >-
+      Added 2026-12-31. Four sections (D1, D2, D3, D5) with published dimensions, lay-ups and ply properties. Compliances
+      S44 (bending), S66 (torsion) and S46 (coupling, magnitude only: its sign depends on how a ply angle is counted) against
+      the quadratic solid model of the thesis and against thin-walled laminated beam theory written independently in
+      tools/maes_beams.py. The laboratory tests of the thesis are not asserted. Mesh study: logs/maes_beams.

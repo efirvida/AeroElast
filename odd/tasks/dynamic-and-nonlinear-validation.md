@@ -501,3 +501,9 @@ Tracked case files without these keys are pinned to the old values, so that a st
   No number from it. Resumed from its state on arrival at 100 % with the corrected closing: 11803977.
 - L101 (2026-12-31) The trailing panel at 20 % of the load on N30 confirms L98: largest motion behind mid-chord at z 105 m 57 mm linear -> 165 mm nonlinear (N20 55 -> 171), trailing edge +18 -> -80 mm (N20 +14 -> -86), box within
   1.1 mm. The two meshes agree within 4 % on the panel and 8 % on the trailing edge. The statement holds for up to 20 % of the load.
+- L102 (2026-12-31) FULL SUITE 11803747 (tree bbe0c496): 6616 passed, 23 failed, 2 of them new. DEFECT IN THE SUITE, NOT IN THE SOLVER: `test_maes_beams.py` (added by 51dbed1f) loads a tool while it runs, and that tool sets
+  V2_BLADE_CHORD_DIVISIONS=20 for the process. `benchmarks/` runs before `blade/`, so the blade tests after it that take their size from this variable ran on N20 and not on the 0.25 m mesh they ask for (the mesh identity they print says so).
+  New red 1, `test_material_fidelity_against_the_yaml[IEA-15-h0.25]` 1.57 % > 1 %, is the known N20 value; on 0.25 m it is 0.67 % (runs of 12-25 and 12-29). The same reach holds for the known reds and for the
+  "now passes" of `test_flapwise_ei_within_band`: the blade results of 11803747 are not evidence for the 0.25 m mesh. 11802883 had the same symptom from another source (f7d19759).
+  Fix: `tests/conftest.py` restores the mesh variables after collection and at the end of every test file; `tests/software/test_mesh_environment_isolation.py` fails without it.
+  New red 2: two validation files not declared in the store. `test_twist_estimator_box_cut.py` joins the other estimator guards (out of scope); the Maes beams are group 78 on L2, 8 comparisons, 0.33 - 2.50 % against 5 %.

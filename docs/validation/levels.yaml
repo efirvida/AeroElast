@@ -75,6 +75,8 @@ levels:
       - '58'
       # '73' closed composite tubes through the v2 blade's laminate assembly and inset, against ABD beam theory (T49a)
       - '73'
+      # '78' tested bend-twist coupled glass beams (Maes thesis), against its solid model and thin-walled beam theory
+      - '78'
     depends_on:
       - src/aeroelast/core/assembler.py
       - src/aeroelast/solvers/elasticity
