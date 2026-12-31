@@ -548,3 +548,13 @@ Tracked case files without these keys are pinned to the old values, so that a st
   0.95 / 0.94, 0.87 / 0.85, 0.87 / 0.76. The band starts at 0.75. On N20 the value at 0.8 R after the change of sign at 75 % is only -0.0116 deg, 10 % of the linear value. So at 0.8 R the rule may FAIL on N30, in G4, in
   the ratio, or in the sign itself. At 0.4 - 0.7 R the two meshes agree within 0.4 %. The rule is not changed: if 0.8 R fails, the verdict is negative there and the cause is looked for (local buckles, load introduction).
   Under F the outboard difference is larger (0.8 R 16 %, 0.9 R 24 % at 30 %); F and M take no part in the rule.
+- L111 (2026-12-31) SEALED RULE OF `box_cut`: ALL FOUR CRITERIA HOLD. N30 run 11803919 COMPLETED, every health gate passes, strip 0 only reads the ring, rigid twin equal to T128's (`logs/l5_twoway/boxcut/read/boxcut_n30/`).
+  | row | box - production, N20 | N30 | difference (limit 0.5) | held - anchored, N20 | gap to OpenFAST on N30: production / box |
+  |---|---|---|---|---|---|
+  | D1 = D2 nodal, pp | +1.05 | +1.01 | 0.05 | +0.04 | -0.28 / +0.73 |
+  | D3 nodal, pp | +2.02 | +1.89 | 0.13 | +0.24 | +1.67 / +3.56 |
+  | F1, % | +5.07 | +4.83 | 0.25 | +0.81 | +4.33 / +9.36 |
+  By the rule `box_cut` becomes the default (user instruction S21: physics, not closeness to OpenFAST). Ground: the polars belong to the undeformed airfoil, and the box is the part of the section that keeps its shape (within
+  about 1 mm, shown up to 20 % of the load). Limit: the read neglects what the deformed panel does to the air; it does not show that this is zero. The change takes F1 out of the 5 % reference and removes the declared
+  compensation of L317; the accepted table T128 stays as the record of `flat_cut`. D3 moved a little more than the uncoupled prediction (+1.8 / +1.7). Implementation follows on this branch only, not on main, until the
+  tests and the full suite are clean.

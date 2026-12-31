@@ -1,0 +1,363 @@
+{
+ "case": "boxcut_n30",
+ "run": "/scratch/leahk/eduardo.donestevez/l5_twoway/boxcut/boxcut_n30-11803919",
+ "partner_run": "/scratch/leahk/eduardo.donestevez/l5_twoway/t126/cut_n30-11800097",
+ "fallback_strips": [
+  0
+ ],
+ "checks": {
+  "long read is of the run": true,
+  "nodal table is of the run": true,
+  "nodal measure used the corrected twin": true,
+  "mesh of the run = mesh of the twin": true,
+  "nodal gates": true,
+  "nodal rigid of measure = twin": true,
+  "strip radii of the W read = twin": true,
+  "W rows of the long read = run_means with this task's twin": true,
+  "twin built from the run's own case/fluid.yaml": true,
+  "twin carries the estimator of the run": true
+ },
+ "rigid_twin_equal_to_T128": true,
+ "rows": [
+  {
+   "id": "P1",
+   "diagnostic": false,
+   "unit": "MW",
+   "q0_0R": 15.273785761953112,
+   "box": {
+    "value": 15.433548677581863,
+    "rel_pct": 1.045994215963919,
+    "gap": 0.15976291562875033,
+    "class": "PASS"
+   },
+   "cut": {
+    "value": 15.269563677581864,
+    "rel_pct": -0.027642684250328564,
+    "gap": -0.004222084371248158,
+    "class": "PASS"
+   },
+   "box_minus_cut": 0.1639849999999985,
+   "class_changed": false
+  },
+  {
+   "id": "P2",
+   "diagnostic": false,
+   "unit": "MN m",
+   "q0_0R": 19.292846081203397,
+   "box": {
+    "value": 19.494647418136022,
+    "rel_pct": 1.04599049867109,
+    "gap": 0.20180133693262547,
+    "class": "PASS"
+   },
+   "cut": {
+    "value": 19.287512367758186,
+    "rel_pct": -0.02764606851037854,
+    "gap": -0.005333713445210719,
+    "class": "PASS"
+   },
+   "box_minus_cut": 0.2071350503778362,
+   "class_changed": false
+  },
+  {
+   "id": "P3",
+   "diagnostic": false,
+   "unit": "MN",
+   "q0_0R": 2.175033289396002,
+   "box": {
+    "value": 2.278868968513854,
+    "rel_pct": 4.773981144292594,
+    "gap": 0.1038356791178523,
+    "class": "PASS"
+   },
+   "cut": {
+    "value": 2.2332454659949623,
+    "rel_pct": 2.6763809493290935,
+    "gap": 0.0582121765989605,
+    "class": "PASS"
+   },
+   "box_minus_cut": 0.0456235025188918,
+   "class_changed": false
+  },
+  {
+   "id": "D1",
+   "diagnostic": false,
+   "unit": "pp",
+   "q0_0R": -3.842060774323488,
+   "box": {
+    "value": -3.1151738339336927,
+    "rel_pct": -18.91919423158489,
+    "gap": 0.7268869403897953,
+    "class": "resolved+"
+   },
+   "cut": {
+    "value": -4.122501431539246,
+    "rel_pct": 7.299224913097269,
+    "gap": -0.28044065721575784,
+    "class": "resolved-"
+   },
+   "box_minus_cut": 1.0073275976055531,
+   "class_changed": true
+  },
+  {
+   "id": "D1",
+   "diagnostic": true,
+   "unit": "pp",
+   "q0_0R": -3.842060774323488,
+   "box": {
+    "value": -2.508871928210248,
+    "rel_pct": -34.69983752008683,
+    "gap": 1.3331888461132402,
+    "class": "resolved+"
+   },
+   "cut": {
+    "value": -3.5447375590404806,
+    "rel_pct": -7.738639046785001,
+    "gap": 0.2973232152830074,
+    "class": "resolved+"
+   },
+   "box_minus_cut": 1.0358656308302328,
+   "class_changed": false
+  },
+  {
+   "id": "D2",
+   "diagnostic": false,
+   "unit": "pp",
+   "q0_0R": -3.842058923278122,
+   "box": {
+    "value": -3.114187536501446,
+    "rel_pct": -18.944826232796075,
+    "gap": 0.727871386776676,
+    "class": "resolved+"
+   },
+   "cut": {
+    "value": -4.121636339497394,
+    "rel_pct": 7.276760242415303,
+    "gap": -0.2795774162192721,
+    "class": "resolved-"
+   },
+   "box_minus_cut": 1.007448802995948,
+   "class_changed": true
+  },
+  {
+   "id": "D2",
+   "diagnostic": true,
+   "unit": "pp",
+   "q0_0R": -3.842058923278122,
+   "box": {
+    "value": -2.5088714043601166,
+    "rel_pct": -34.69981969408483,
+    "gap": 1.3331875189180056,
+    "class": "resolved+"
+   },
+   "cut": {
+    "value": -3.54473675754744,
+    "rel_pct": -7.738615457698417,
+    "gap": 0.29732216573068193,
+    "class": "resolved+"
+   },
+   "box_minus_cut": 1.0358653531873236,
+   "class_changed": false
+  },
+  {
+   "id": "D3",
+   "diagnostic": false,
+   "unit": "pp",
+   "q0_0R": -12.428730555394477,
+   "box": {
+    "value": -8.86875380141794,
+    "rel_pct": -28.643124397216823,
+    "gap": 3.559976753976537,
+    "class": "resolved+"
+   },
+   "cut": {
+    "value": -10.755518235918787,
+    "rel_pct": -13.462455493891612,
+    "gap": 1.6732123194756898,
+    "class": "resolved+"
+   },
+   "box_minus_cut": 1.8867644345008472,
+   "class_changed": false
+  },
+  {
+   "id": "D3",
+   "diagnostic": true,
+   "unit": "pp",
+   "q0_0R": -12.428730555394477,
+   "box": {
+    "value": -8.440987004434469,
+    "rel_pct": -32.084882146143215,
+    "gap": 3.9877435509600083,
+    "class": "resolved+"
+   },
+   "cut": {
+    "value": -10.274020372190837,
+    "rel_pct": -17.336526635605797,
+    "gap": 2.1547101832036404,
+    "class": "resolved+"
+   },
+   "box_minus_cut": 1.833033367756368,
+   "class_changed": false
+  },
+  {
+   "id": "F1",
+   "diagnostic": false,
+   "unit": "m",
+   "q0_0R": 13.607561055304647,
+   "box": {
+    "value": 14.881741731143322,
+    "rel_pct": 9.363769676726609,
+    "gap": 1.2741806758386751,
+    "class": "RED+"
+   },
+   "cut": {
+    "value": 14.196674702223397,
+    "rel_pct": 4.32931106848935,
+    "gap": 0.5891136469187508,
+    "class": "PASS"
+   },
+   "box_minus_cut": 0.6850670289199243,
+   "class_changed": true
+  },
+  {
+   "id": "E1",
+   "diagnostic": false,
+   "unit": "m",
+   "q0_0R": -1.4343001809813363,
+   "box": {
+    "value": -1.4759201853785462,
+    "rel_pct": 2.901763867082119,
+    "gap": -0.04162000439720992,
+    "class": "PASS"
+   },
+   "cut": {
+    "value": -1.4337516470526774,
+    "rel_pct": -0.038244011674293255,
+    "gap": 0.0005485339286588342,
+    "class": "PASS"
+   },
+   "box_minus_cut": -0.042168538325868754,
+   "class_changed": false
+  },
+  {
+   "id": "W1",
+   "diagnostic": false,
+   "unit": "deg",
+   "q0_0R": -0.9710152796550429,
+   "box": {
+    "value": -0.43784514808451674,
+    "rel_pct": -54.90852129123416,
+    "gap": 0.5331701315705262,
+    "class": "diag RED-"
+   },
+   "cut": {
+    "value": -0.38601397473773214,
+    "rel_pct": -60.24635422061895,
+    "gap": 0.5850013049173107,
+    "class": "diag RED-"
+   },
+   "box_minus_cut": -0.05183117334678461,
+   "class_changed": false
+  },
+  {
+   "id": "W2",
+   "diagnostic": false,
+   "unit": "deg",
+   "q0_0R": -2.552549963324281,
+   "box": {
+    "value": -1.7675528437558374,
+    "rel_pct": -30.75344776194362,
+    "gap": 0.7849971195684438,
+    "class": "diag RED-"
+   },
+   "cut": {
+    "value": -1.9405226641453355,
+    "rel_pct": -23.977093807083783,
+    "gap": 0.6120272991789457,
+    "class": "diag RED-"
+   },
+   "box_minus_cut": 0.17296982038949804,
+   "class_changed": false
+  },
+  {
+   "id": "W3",
+   "diagnostic": false,
+   "unit": "deg",
+   "q0_0R": -3.8499281473276903,
+   "box": {
+    "value": -3.0929523789909643,
+    "rel_pct": -19.662075222420906,
+    "gap": 0.756975768336726,
+    "class": "NOT CLASSED (L274)"
+   },
+   "cut": {
+    "value": -4.214202536537105,
+    "rel_pct": 9.461849033786883,
+    "gap": -0.36427438920941446,
+    "class": "NOT CLASSED (L274)"
+   },
+   "box_minus_cut": 1.1212501575461404,
+   "class_changed": false
+  },
+  {
+   "id": "R1",
+   "diagnostic": false,
+   "unit": "MW",
+   "q0_0R": 15.884170437835659,
+   "box": {
+    "value": 15.830721197745325,
+    "rel_pct": -0.33649374576728563,
+    "gap": -0.053449240090333916,
+    "class": "PASS"
+   },
+   "cut": {
+    "value": 15.830721197745325,
+    "rel_pct": -0.33649374576728563,
+    "gap": -0.053449240090333916,
+    "class": "PASS"
+   },
+   "box_minus_cut": 0.0,
+   "class_changed": false
+  },
+  {
+   "id": "R2",
+   "diagnostic": false,
+   "unit": "MN m",
+   "q0_0R": 20.063843663080124,
+   "box": {
+    "value": 19.996329613736652,
+    "rel_pct": -0.3364960895688496,
+    "gap": -0.0675140493434725,
+    "class": "PASS"
+   },
+   "cut": {
+    "value": 19.996329613736652,
+    "rel_pct": -0.3364960895688496,
+    "gap": -0.0675140493434725,
+    "class": "PASS"
+   },
+   "box_minus_cut": 0.0,
+   "class_changed": false
+  },
+  {
+   "id": "R3",
+   "diagnostic": false,
+   "unit": "MN",
+   "q0_0R": 2.483731376967736,
+   "box": {
+    "value": 2.488961920793342,
+    "rel_pct": 0.21059217088090776,
+    "gap": 0.005230543825606393,
+    "class": "PASS"
+   },
+   "cut": {
+    "value": 2.488961920793342,
+    "rel_pct": 0.21059217088090776,
+    "gap": 0.005230543825606393,
+    "class": "PASS"
+   },
+   "box_minus_cut": 0.0,
+   "class_changed": false
+  }
+ ]
+}
