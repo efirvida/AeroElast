@@ -537,3 +537,6 @@ Tracked case files without these keys are pinned to the old values, so that a st
 - L107 (2026-12-31) PATH CHECK AT FULL LOAD, N20: the main path (11803707 -> 11803880) and the half-step path (11803703 -> 11803977) close in the same stable state, residuals 3.0e-8 and 3.1e-8. Twist under E equal within
   4.2e-5 deg at 0.4 - 0.8 R and 1.5e-4 deg at 0.9 R (under F 1.2e-3 and 4.9e-3, under M 2.2e-5 and 8.1e-5); tip deflection 14.312 against 14.325 m, the difference being near the tip as at lower loads. L104 stands on two paths.
   Missing for the verdict: G4 (N30). 11803949 is down to 13 negative eigenvalues at 75 % with half an hour left; its continuation from the saved state is chained (11804023).
+- L108 (2026-12-31) N30 AT 75 %: 11803949 ended at its 6 h limit while settling, 13 negative eigenvalues (peak 72); no number from it. Continued from its last saved state by 11804023. N30 at 15 % of the load CLOSED by 11803731
+  (0 negative eigenvalues, residual 3.9e-7): twist under E at 0.4 / 0.6 / 0.8 / 0.9 R +0.0189 / +0.0549 / +0.0871 / +0.1058 against N20 +0.0190 / +0.0551 / +0.0867 / +0.1046 deg, that is within 1 % of the linear value.
+  G4 therefore holds at 15 %, beyond the first local buckles; the verdict needs it at a load where the sign has changed.
