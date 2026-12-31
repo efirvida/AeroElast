@@ -534,3 +534,6 @@ Tracked case files without these keys are pinned to the old values, so that a st
   4.4e-8 of the applied load. Twist under E equal within 3e-6 deg at 0.4 - 0.8 R and 1.4e-4 deg at 0.9 R (under F 1.7e-4 and 1.1e-3, under M 2e-6 and 8e-5); tip deflection 10.765 against 10.772 m. The two states differ only
   near the tip, as at 50 % (L89). So the sign change at 0.6 and 0.8 R at 75 % does not depend on the path. The same job goes on to 100 %, where a second path is not required by the rule but would confirm L104.
   Missing for the verdict: G4 only (N30). 11803949 is at 41 negative eigenvalues, from a peak of 72; 11803731 (all levels) and the coupled `boxcut_n30` (11803919) started at 05:02.
+- L107 (2026-12-31) PATH CHECK AT FULL LOAD, N20: the main path (11803707 -> 11803880) and the half-step path (11803703 -> 11803977) close in the same stable state, residuals 3.0e-8 and 3.1e-8. Twist under E equal within
+  4.2e-5 deg at 0.4 - 0.8 R and 1.5e-4 deg at 0.9 R (under F 1.2e-3 and 4.9e-3, under M 2.2e-5 and 8.1e-5); tip deflection 14.312 against 14.325 m, the difference being near the tip as at lower loads. L104 stands on two paths.
+  Missing for the verdict: G4 (N30). 11803949 is down to 13 negative eigenvalues at 75 % with half an hour left; its continuation from the saved state is chained (11804023).
