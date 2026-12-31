@@ -494,3 +494,6 @@ Tracked case files without these keys are pinned to the old values, so that a st
   1.3 mm in all of them. So chapters 6 - 8 of the report are wrong where they say that linear theory bends this panel "much too far": up to 20 % of the load the nonlinear panel moves about three times MORE, and the trailing edge the
   other way. Not known at full load (no stable state found beyond 20 %). The load is nodal, from the BEM projector, not a surface pressure. The argument for reading the box does not need the old statement: the polars belong to the undeformed
   airfoil and the box is what keeps its shape. TO DO in the report: correct those statements when chapter 8 is rewritten.
+- L99 (2026-12-31) State transfer to N30 abandoned: the three variants (11803931) start with 1200 or more negative eigenvalues, worse than the first (316). 11803907 cancelled before it ever ran. Instead 11803949: N30 from its own stable
+  state at 6.25 %, climbing with viscosity straight to 75 % and settling only there (SHEAR_GOALS), the load the verdict needs. On N20 most of the time went into settling at the lower levels. The final state must meet the same
+  tolerance and stability test. The march through all levels (11803731) stays.

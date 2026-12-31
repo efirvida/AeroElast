@@ -248,7 +248,8 @@ def main(n, budget, step, name, start=None, start_load=0.0):
         state, lam, dlam, eta = (q["x"], q["R"]), start_load, step, 2.0
         rec["start"] = {"file": str(start), "load": lam}
         say(f"start from {start} at load fraction {lam}")
-    for goal in (0.0625, 0.15, 0.30, 0.50, 0.75, 1.0):
+    goals = [float(g) for g in os.environ.get("SHEAR_GOALS", "0.0625 0.15 0.30 0.50 0.75 1.0").split()]  # loads where a stable state is sought
+    for goal in goals:
         if goal < lam - 1e-9:
             continue
         while lam < goal - 1e-12:
