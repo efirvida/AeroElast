@@ -37,6 +37,9 @@ def main():
     for f in (0.0625, 0.15, 0.3, 0.5, 0.75, 1.0):
         a, _ = run(f"f{f:g}", B.scaled(tot, f))
         beam["nonlinear"][f"{f:g}"] = {k: (a[k] - zero[k]).tolist() for k in zero}
+    def at(x, v):
+        return float(np.interp(x * 120.97 - 3.97, z, v))
+
     rows = []
     for name in ("n20_half", "n20_full", "n30_main", "n30_direct3", "n30_full"):
         p = OUT / f"shell_{name}.json"
@@ -45,12 +48,11 @@ def main():
         s = json.loads(p.read_text())
         for q in s["states"]:
             for x in STATIONS:
-                at = lambda v: float(np.interp(x * 120.97 - 3.97, z, v))  # noqa: B023, E731
                 b = beam["nonlinear"][f"{round(q['load'], 4):g}"]
                 sl = q["load"] * sum(np.interp(x, s["r_R"], s["linear"][c]) / SHARE[c] for c in SHARE)
                 rows.append(dict(run=name, load=q["load"], station=x, shell_linear=float(sl), shell_nonlinear=float(np.interp(x, s["r_R"], q["mean_angle"])),
-                                 beam_linear=q["load"] * at(beam["linear"]["rdzr"]), beam_nonlinear=at(b["rdzr"]),
-                                 beam_change_tangent=at(b["tangent"]) - q["load"] * at(beam["linear"]["tangent"])))
+                                 beam_linear=q["load"] * at(x, beam["linear"]["rdzr"]), beam_nonlinear=at(x, b["rdzr"]),
+                                 beam_change_tangent=at(x, b["tangent"]) - q["load"] * at(x, beam["linear"]["tangent"])))
     (OUT / "mean_twist.json").write_text(json.dumps({"beam": beam, "rows": rows}) + "\n")
     for r in rows:
         ds, db = r["shell_nonlinear"] - r["shell_linear"], r["beam_nonlinear"] - r["beam_linear"]
