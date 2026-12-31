@@ -482,3 +482,6 @@ Tracked case files without these keys are pinned to the old values, so that a st
   beam nonlinear -0.0033), 0.8 R -0.0116 deg (linear +0.1120, beam -0.0190). Change nonlinear minus linear against the beam at the same load: ratio 0.96 at 0.6 R, 0.84 at 0.8 R (0.4 R 0.99, 0.7 R 0.94, 0.9 R 0.65): inside the
   pre-set band (0.75 - 1.25), same sign. The crossing lies between 50 and 75 % in shell and beam alike. At 0.9 R the shell is still positive (+0.0144 against -0.0288): the outboard shortfall of L88.
   Missing for the verdict: path check at 75 % (G6; resumed run 11803880) and the N30 mesh (G4).
+- L96 (2026-12-30) COUPLED RUNS SUBMITTED: `boxcut_n20` 11803917, `boxheld_n20` 11803918, `boxcut_n30` 11803919 (rule `logs/l5_twoway/boxcut/README.md`, sha256 c8a38fed...). Before them: the held variant equals `box_cut` on 47 of 53
+  strips and keeps 3.067 deg on the last six (job 11803894); a coupled trial of 0.05 s completed (11803899, 52 of 53 strips read the box, strip 0 the ring).
+  The tip run N30 11803828 ended at its time limit while settling at 30 %; last stable load 20 %, as on N20. The N30 whole blade is also started from the N20 state at 75 % (11803907); the run from zero (11803731) stays as a control.
