@@ -33,19 +33,19 @@ Finished. See results/, bem_fsi_results/ and precice-Solid-iterations.log
 
 | Time, s | Thrust, MN | Torque, MN m | Tip deflection downwind, m | Thrust with 20 divisions, MN | Tip deflection with 20 divisions, m |
 |---:|---:|---:|---:|---:|---:|
-| 0.01 | 2.384 | 17.34 | 0.011 | 2.382 | 0.011 |
-| 0.10 | 1.312 | 5.34 | 0.793 | 1.309 | 0.792 |
-| 0.20 | 0.909 | 3.71 | 1.809 | 0.908 | 1.801 |
+| 0.01 | 2.386 | 17.33 | 0.011 | 2.384 | 0.011 |
+| 0.10 | 1.311 | 5.34 | 0.795 | 1.308 | 0.794 |
+| 0.20 | 0.909 | 3.71 | 1.812 | 0.909 | 1.803 |
 
 **Why does the thrust fall by more than half?** The run starts with a blade at rest and the full load on it. The blade is thrown
 downwind, at 10 m/s at the tip after 0.2 s, so the outer part moves almost as fast as the wind and has little load. This is a
 numerical start-up, not a physical one. In the long run described below the blade swings out and settles within about ten seconds.
 
-**Did it converge?** The fifth column of `precice-Solid-iterations.log`, `Convergence`, must be 1. Here it is in all 20 steps, after 8
-to 15 iterations.
+**Did it converge?** The fourth column of `precice-Solid-iterations.log`, `Convergence`, must be 1. Here it is in all 20 steps, after 8
+to 22 iterations.
 
 **Warnings about "CCBlade root search failed"** are expected in this run. In the first second some tip sections see a wind for
-which the BEM equation has no solution. They are listed in `bem_root_failures.csv`. In the long run the last entry is at 1.24 s; an entry
+which the BEM equation has no solution. They are listed in `bem_root_failures.csv`. In the long run the last entry is at 0.52 s; an entry
 in the time you analyse would be a reason to stop and look.
 
 To look at the blade, open `results/results.pvd` (the deformed structure, with stresses) or `bem_fsi_results/results.pvd` (the forces)
@@ -63,8 +63,8 @@ This example is too coarse and too short for results. Two settings lead to the c
 Three more keep the output small: `write_interval: 2.0` in `solid.yaml`, `write_vtu: false` and `log_interval: 100` in
 `fluid.yaml`.
 
-That run takes four to five hours on one node of a cluster. Its loads and deflections become steady: 2.24 MN thrust, 19.3 MN m torque
-and 14.2 m tip deflection in the BEM report at 60 s. How far these values can be trusted is the subject of [Known limits](../../docs/theory/limits.md); read it
+That run takes four to five hours on one node of a cluster. Its loads and deflections become steady: 2.29 MN thrust, 19.5 MN m torque
+and 15.0 m tip deflection in the BEM report at 60 s. How far these values can be trusted is the subject of [Known limits](../../docs/theory/limits.md); read it
 before you use them.
 
 ## If it does not run
