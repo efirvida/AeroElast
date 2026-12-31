@@ -499,3 +499,5 @@ Tracked case files without these keys are pinned to the old values, so that a st
   tolerance and stability test. The march through all levels (11803731) stays.
 - L100 (2026-12-31) FULL LOAD REACHED, N20, not closed: the half-step run 11803703 climbed to 100 % and was settling there with 0 - 1 negative eigenvalues when its 12 h ended (old closing algorithm, state of the settling not saved).
   No number from it. Resumed from its state on arrival at 100 % with the corrected closing: 11803977.
+- L101 (2026-12-31) The trailing panel at 20 % of the load on N30 confirms L98: largest motion behind mid-chord at z 105 m 57 mm linear -> 165 mm nonlinear (N20 55 -> 171), trailing edge +18 -> -80 mm (N20 +14 -> -86), box within
+  1.1 mm. The two meshes agree within 4 % on the panel and 8 % on the trailing edge. The statement holds for up to 20 % of the load.

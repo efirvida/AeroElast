@@ -33,3 +33,10 @@ n30_z100_0.10.npz: 10% of the load; mm relative to the box: trailing edge | larg
    z 106 chord 2.23 m  linear    +9.1 |   27.2 |   0.2    nonlinear   -11.1 |   65.8 |   0.1
    z 108 chord 2.14 m  linear    +7.5 |   23.2 |   0.4    nonlinear   -12.2 |   66.7 |   0.2
    z 110 chord 2.05 m  linear    +4.1 |   17.1 |   0.5    nonlinear   -13.0 |   63.8 |   0.3
+n30_z100_0.20.npz: 20% of the load; mm relative to the box: trailing edge | largest behind mid-chord | largest inside the box
+   z 102 chord 2.41 m  linear    +9.4 |   56.8 |   0.2    nonlinear   -32.8 |   83.1 |   0.2
+   z 104 chord 2.32 m  linear   +16.7 |   59.0 |   0.2    nonlinear   -66.8 |  144.8 |   0.3
+   z 105 chord 2.28 m  linear   +18.2 |   57.1 |   0.3    nonlinear   -79.8 |  165.4 |   0.3
+   z 106 chord 2.23 m  linear   +18.2 |   54.4 |   0.4    nonlinear   -89.9 |  181.2 |   0.3
+   z 108 chord 2.14 m  linear   +15.0 |   46.3 |   0.7    nonlinear   -99.9 |  194.5 |   0.3
+   z 110 chord 2.05 m  linear    +8.2 |   34.2 |   1.0    nonlinear   -99.7 |  191.7 |   1.1
