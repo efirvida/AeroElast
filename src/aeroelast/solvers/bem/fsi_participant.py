@@ -354,7 +354,9 @@ TWIST_ESTIMATOR_RING = "ring"
 TWIST_ESTIMATOR_BOX_SKIN = "box_skin"
 TWIST_ESTIMATOR_FLAT_CUT = "flat_cut"
 TWIST_ESTIMATOR_BOX_CUT = "box_cut"
-TWIST_ESTIMATORS = (TWIST_ESTIMATOR_RING, TWIST_ESTIMATOR_BOX_SKIN, TWIST_ESTIMATOR_FLAT_CUT, TWIST_ESTIMATOR_BOX_CUT)
+#: Study variant of ``box_cut``: the rotation of the last box section is kept to the tip.
+TWIST_ESTIMATOR_BOX_CUT_HELD = "box_cut_held"
+TWIST_ESTIMATORS = (TWIST_ESTIMATOR_RING, TWIST_ESTIMATOR_BOX_SKIN, TWIST_ESTIMATOR_FLAT_CUT, TWIST_ESTIMATOR_BOX_CUT, TWIST_ESTIMATOR_BOX_CUT_HELD)
 #: A strip ring with no junction window of its own borrows the window of the nearest ring that has one within this span distance [m]
 #: (the web chord positions vary slowly along the span; the ``WINDOW_BORROW_M`` of ``tools/l5tw_t33_twist_diag.py``).
 BOX_SKIN_WINDOW_BORROW_M = 1.0
@@ -1773,8 +1775,8 @@ class BEMFSIParticipant:
         self._strip_cut_operators = None
         self.flat_cut_fallback_strips = ()
         mode = twist_estimator_mode(self._bem_cfg)
-        if mode == TWIST_ESTIMATOR_BOX_CUT:
-            self._init_box_cut()
+        if mode in (TWIST_ESTIMATOR_BOX_CUT, TWIST_ESTIMATOR_BOX_CUT_HELD):
+            self._init_box_cut(hold_outer=mode == TWIST_ESTIMATOR_BOX_CUT_HELD)
             return
         if mode == TWIST_ESTIMATOR_FLAT_CUT:
             self._init_flat_cut()
@@ -1888,7 +1890,7 @@ class BEMFSIParticipant:
                 list(self.flat_cut_fallback_strips),
             )
 
-    def _init_box_cut(self) -> None:
+    def _init_box_cut(self, hold_outer: bool = False) -> None:
         r"""Fix the box read of every strip for ``bem.twist_estimator: box_cut``, once, on the reference geometry.
 
         Strip ``k`` reads :meth:`box_cut.BoxCut.operator` at ``_strip_centres[k]``, the height ``flat_cut`` uses.  The web junction lines come
@@ -1915,6 +1917,7 @@ class BEMFSIParticipant:
             self._span_dir,
             np.cross(self._normal_dir, self._span_dir),
             float(self._mesh_span[closed].min()),
+            hold_outer=hold_outer,
         )
         operators = [box.operator(float(centre)) if np.isfinite(centre) else None for centre in self._strip_centres]
         self._strip_cut_operators = operators
@@ -1923,7 +1926,7 @@ class BEMFSIParticipant:
         if n_read == 0:
             raise ValueError("bem.twist_estimator: box_cut found no box at any strip centre")
         logger.info(
-            "BEM twist estimator box_cut: %d of %d strips read the box (cut up to %.2f m, interpolated from there to the tip section at %.2f m)",
+            "BEM twist estimator box_cut: %d of %d strips read the box (cut up to %.2f m, " + ("held from there to the tip; tip section at %.2f m)" if hold_outer else "interpolated from there to the tip section at %.2f m)"),
             n_read,
             len(operators),
             box.box_end,

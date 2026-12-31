@@ -78,6 +78,7 @@ class BoxCut:
     span_dir : span direction, the normal of the cuts.
     chord_dir : chordwise direction the web separation is measured along; its part along the span is removed.
     tip_height : span coordinate of the section the tip cap closes.
+    hold_outer : keep the rotation of the last box section up to the tip instead of interpolating to the tip section (study variant).
 
     ``ValueError`` when no height has a full box section (fewer than two webs, or no web at all), when the box is shorter than the
     distance kept from the web end, or when the tip section cannot be read.
@@ -91,7 +92,9 @@ class BoxCut:
         span_dir: np.ndarray,
         chord_dir: np.ndarray,
         tip_height: float,
+        hold_outer: bool = False,
     ):
+        self._hold_outer = bool(hold_outer)
         self._coords = np.asarray(coords, dtype=float)
         self._corners = np.asarray(corners, dtype=np.intp).reshape(-1, 4)
         self._junctions = np.asarray(junction_edges, dtype=np.intp).reshape(-1, 2)
@@ -256,6 +259,8 @@ class BoxCut:
             return self._read(height)
         if self._cut(height) is None:
             return None
+        if self._hold_outer:
+            return self._outer[0]
         s = min((height - self.box_end) / (self.tip_height - self.box_end), 1.0)
         (box_nodes, box_gains), (tip_nodes, tip_gains) = self._outer
         return np.concatenate([box_nodes, tip_nodes]), np.concatenate([(1.0 - s) * box_gains, s * tip_gains])
