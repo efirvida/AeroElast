@@ -475,3 +475,6 @@ Tracked case files without these keys are pinned to the old values, so that a st
   The nonlinear tip turns MORE than the linear one, so this study does not support holding the box rotation to the tip either (that gives less).
   WRITTEN BEFORE THE NUMBER: the outer part of `box_cut` (straight line to the tip section) is compared with a variant that holds the rotation of the last box section to the tip, uncoupled BEM on the stored mean fields of T126,
   N20 and N30. If D1, D2, D3 and F1 move by less than 0.5 pp, `box_cut` stays as reviewed and the difference is quoted as uncertainty; otherwise the variant is built and both are reported as bounds.
+- L94 (2026-12-30) OUTER PART OF `box_cut` (threshold L93; job 11803881, production BEM uncoupled on the stored mean fields; `tools/boxcut_outer_check.py`, `tools/boxcut_outer_flap.py`). Held minus anchored, N20 / N30: D1 = D2 +0.10 / +0.09 pp,
+  D3 +0.21 / +0.19 pp, F1 +0.88 / +0.81 % (beam influence line with the BeamDyn flap stiffness; linear, uncoupled). F1 is above 0.5: the variant is built (`box_cut_held`, only on branch port/box-cut-t126, commit 520333be)
+  and run coupled on N20. Box minus production (`flat_cut`), uncoupled: D3 +1.8 / +1.7 pp, D1 = D2 +1.3 pp, F1 about +5 %. Final rule: `logs/l5_twoway/boxcut/README.md`.

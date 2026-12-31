@@ -37,4 +37,11 @@ for estimator in ("flat_cut", "box_cut"):
     d = np.abs(np.degrees(twist - p._ref_twist) - np.array(want[estimator])).max()
     worst = max(worst, d)
     print(f"{name} {estimator}: largest difference over {len(twist)} strips {d:.2e} deg", flush=True)
+cfg["bem"]["twist_estimator"] = "box_cut_held"
+h = fp.build_from_config(mesh, cfg, viz_mesh=full)
+held = np.degrees(h._compute_deformed_geometry(means["U"][index])[1] - h._ref_twist)
+box = np.degrees(twist - p._ref_twist)
+z = np.asarray(h._strip_centres)
+same = np.abs(held - box) < 1e-12
+print(f"{name} box_cut_held: equal to box_cut on {same.sum()} strips up to z {z[same].max():.1f} m; beyond it {held[~same].round(3)} deg against {box[~same].round(3)}")
 print("EQUAL" if worst < 1e-9 else "DIFFERENT")

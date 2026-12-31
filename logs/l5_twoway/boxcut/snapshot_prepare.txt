@@ -1,6 +1,6 @@
 # Snapshot, prepared once from the repo root AFTER the commit that carries the tool and the cases; never repeated while a job is pending or running.
 S=$SCRATCH/tmp/l5_boxcut/snap; T=$SCRATCH/tmp/l5_t126/snap
-test ! -e $S && mkdir -p $S && mkdir -p $S/src && cp -a $T/src/_aeroelast $S/src/ && git archive 3e919611 src/aeroelast | tar -x -C $S \
-  && git archive HEAD tools/l5tw_boxcut_cases.py cases/l5_twoway_rated/boxcut_n20 cases/l5_twoway_rated/boxcut_n30 | tar -x -C $S \
-  && { echo "HEAD $(git rev-parse 3e919611)"; echo "CASES $(git rev-parse HEAD)"; } > $S/COMMIT \
+test ! -e $S && mkdir -p $S && mkdir -p $S/src && cp -a $T/src/_aeroelast $S/src/ && git archive 520333be src/aeroelast | tar -x -C $S \
+  && git archive HEAD tools/l5tw_boxcut_cases.py cases/l5_twoway_rated/boxcut_n20 cases/l5_twoway_rated/boxcut_n30 cases/l5_twoway_rated/boxheld_n20 | tar -x -C $S \
+  && { echo "HEAD $(git rev-parse 520333be)"; echo "CASES $(git rev-parse HEAD)"; } > $S/COMMIT \
   && (cd $S && find src tools cases -type f | sort | xargs sha256sum > SHA256) && diff -rq -x __pycache__ $T/src $S/src   # expected: fsi_participant.py differs, box_cut.py only in $S

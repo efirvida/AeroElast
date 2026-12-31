@@ -1,0 +1,4 @@
+--- ref/fluid.yaml
++++ case/fluid.yaml
+@@ -45,0 +46 @@
++  twist_estimator: box_cut_held  # as box_cut up to the last box section; its rotation is kept from there to the tip (study variant)

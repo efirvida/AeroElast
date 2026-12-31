@@ -1,26 +1,35 @@
-# Coupled runs with the BEM fed by `box_cut`, N20 and N30: rule
+# Coupled runs with the BEM fed by `box_cut`: rule
 
-**Status: draft, not sealed.** It is sealed (sha256 in `preset_sha256.txt`, tag rev1) before the first run. The equality check of the port has passed on N20 and N30
-(`logs/box_twist_read/port/`). Still missing: the nonlinear study of the tip (`logs/tip_nonlinear/`), which decides whether the read may be anchored on the tip section. The job script refuses to start without the seal.
+Written before any of these coupled runs. Never edited after its hash is taken (`preset_sha256.txt`, rev1).
 
 ## Question
-How much does every row of the accepted table (`logs/l5_twoway/t128/`) move when the BEM reads the rotation of the box instead of the rotation of the whole skin?
+How much does every row of the accepted table (`logs/l5_twoway/t128/`) move when the BEM reads the rotation of the box between the webs instead of the rotation of the whole skin?
 
 ## Runs
-`cases/l5_twoway_rated/boxcut_n20` and `boxcut_n30`: the cases of the production runs `cut_n20-11800099` and `cut_n30-11800097` with one line changed (`twist_estimator`). Same frozen code plus the port of the read
-(commit 3e919611), same extension, same meshes, dead load, 60 s. The production runs are the partners; they are not repeated, which is valid only if the port check says EQUAL for `flat_cut` and for `box_cut`.
+| Run | Mesh | Read of the twist |
+|---|---|---|
+| `boxcut_n20`, `boxcut_n30` | N20, N30 | `box_cut`: the box up to z 110.25 m, then a straight line to the section closed by the tip cap |
+| `boxheld_n20` | N20 | the same up to z 110.25 m, then the rotation of that last box section kept to the tip |
+
+Each case is that of the production run (`cut_n20-11800099`, `cut_n30-11800097`) with one line changed. Frozen production code plus the ported read, same extension, same meshes, dead load, 60 s. The production runs are the partners;
+they are not repeated because the port gives the twists of the reviewed version on both meshes within 5e-13 deg (`logs/box_twist_read/port/`).
+
+## Why the second read of the tip
+Beyond the webs no section keeps its shape. The nonlinear study of the outer blade (`logs/tip_nonlinear/`) does not decide how to read it: stable states exist only up to 20 % of the load, and there the tip section turns more than
+in linear theory (1.8 deg against 0.2 deg), a case its rule did not foresee. Uncoupled, on the stored mean field, the choice moves D1 = D2 by 0.1 pp and D3 by 0.2 pp, below the threshold of 0.5 pp fixed beforehand, but the tip flap
+deflection F1 by 0.8 to 0.9 %, above it. So both are run on N20. They are two assumptions; the true value need not lie between them.
 
 ## What decides the default
-Physics, fixed by the user on 2026-12-30: the read that is most real or consistent, not the one closest to OpenFAST. **The distance to OpenFAST is reported for both reads and decides nothing.**
-`box_cut` becomes the default if all of these hold:
-1. the tip study allows its outer part (or that part is changed as the study says, before these runs);
-2. both runs pass the health gates of `logs/l5_twoway/t135/README.md` section 4, with this folder's names;
-3. the change (box minus cut) of D1, D2, D3 and F1 has the same sign on N20 and N30 and differs between them by less than the mesh difference of the production pair, or by less than 0.5 pp;
-4. no strip other than strip 0 falls back to the ring.
-If one fails, `flat_cut` stays the default, and the reason is reported.
+Physics (user, 2026-12-30): the read that is most real or consistent, not the one closest to OpenFAST. **The distance to OpenFAST is reported and decides nothing.** The argument for the box: the polars belong to the undeformed airfoil, so
+the bending of the thin trailing panel is not a twist of the section the BEM knows. `box_cut` becomes the default if all hold:
+1. the runs pass the health gates of `logs/l5_twoway/t135/README.md` section 4, with this folder's names;
+2. box minus production of D1, D2, D3 and F1 has the same sign on N20 and N30, and the two values differ by less than 0.5 pp (F1: 0.5 % of the deflection);
+3. no strip other than strip 0 falls back to the ring;
+4. the choice at the tip (`boxheld_n20` minus `boxcut_n20`) is smaller than the change being introduced (`boxcut_n20` minus production) in D3 and in F1. It is quoted beside every result as the uncertainty of the read.
+If one fails, `flat_cut` stays the default and the reason is reported.
 
-## Prediction, written before the runs
-From T135 (`box_skin`, a similar read except at the tip and near the root): D3 moves away from OpenFAST, to a gap of 3 to 4 pp, and F1 leaves the 5 % band. A result far from this needs an explanation before it is used.
+## Prediction, from the uncoupled calculation (box minus production, N20 / N30)
+D3 +1.8 / +1.7 pp, D1 = D2 +1.3 / +1.3 pp, F1 +5 / +5 %; held minus anchored: D3 +0.2 pp, F1 +0.9 %. All move away from OpenFAST in D3. The coupling should reduce them somewhat. A result far from this needs an explanation before it is used.
 
 ## What it cannot say
 That the read closer to OpenFAST is more correct; how a nonlinear shell would twist; anything about a blade in service.

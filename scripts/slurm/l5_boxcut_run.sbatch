@@ -1,7 +1,7 @@
 #!/bin/bash
 # Production case with the BEM fed by the `box_cut` read instead of `flat_cut` (the only difference from the T126 cut cases), coupled 60 s, N20 and N30, dead load.
 #   CASE = boxcut_n20 | boxcut_n30 (cases/l5_twoway_rated/<CASE>)      SMOKE=true MAXT=0.4 / DRYONLY=true as in T126.
-# Code: SNAP = src/aeroelast of commit 3e919611 (137b3dff, the T126 production code, plus the port of box_cut) + the same .so + the tool and cases.  SNAP/COMMIT: "HEAD <src commit>" and "CASES <commit>".
+# Code: SNAP = src/aeroelast of commit 520333be (137b3dff, the T126 production code, plus the port of box_cut) + the same .so + the tool and cases.  SNAP/COMMIT: "HEAD <src commit>" and "CASES <commit>".
 # preparation: logs/l5_twoway/boxcut/snapshot_prepare.txt (once, after the commit; never while a job is pending or running)
 #   sbatch --partition=<p> --nodes=1 --ntasks=8 --time=10:00:00 --job-name=l5boxcut_boxcut_n20 --export=ALL,CASE=boxcut_n20 scripts/slurm/l5_boxcut_run.sbatch
 #   sbatch --partition=<p> --nodes=1 --ntasks=8 --time=14:00:00 --job-name=l5boxcut_boxcut_n30 --export=ALL,CASE=boxcut_n30 scripts/slurm/l5_boxcut_run.sbatch
@@ -19,7 +19,7 @@ cd "$REPO" || exit 2
 : "${SNAP:=$SCRATCH/tmp/l5_boxcut/snap}" "${REF:=$SCRATCH/l5_twoway/t64/n20_sv_tight60_t64_kgu_false-11790528}"
 LOGS=$REPO/logs/l5_twoway/boxcut
 SO_MD5_EXPECTED=8d1ae33ad5c32e2b6310420b5b270fb6   # the T34 .so, as in runs 11790528, 11791945, 11796547
-case "$CASE" in boxcut_n20|boxcut_n30) EST=box_cut ;; *) echo "unknown CASE $CASE"; exit 2 ;; esac
+case "$CASE" in boxcut_n20|boxcut_n30) EST=box_cut ;; boxheld_n20) EST=box_cut_held ;; *) echo "unknown CASE $CASE"; exit 2 ;; esac
 N=${CASE##*_n}
 export PYTHONPATH=$SNAP/src PYTHONDONTWRITEBYTECODE=1
 export TMPDIR=$SCRATCH/tmp/l5_boxcut/job-${SLURM_JOB_ID}; mkdir -p "$TMPDIR"

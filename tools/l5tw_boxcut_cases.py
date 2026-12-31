@@ -21,15 +21,16 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[1]
 SCRATCH = Path(os.environ.get("SCRATCH", "/scratch/leahk/eduardo.donestevez"))
 REF_CASE = SCRATCH / "l5_twoway/t64/n20_sv_tight60_t64_kgu_false-11790528/case"
-CASES = {"boxcut_n20": "t126_cut_n20", "boxcut_n30": "t126_cut_n30"}
+CASES = {"boxcut_n20": "t126_cut_n20", "boxcut_n30": "t126_cut_n30", "boxheld_n20": "t126_cut_n20"}
 FILES = ("fluid.yaml", "solid.yaml", "precice-config.xml")
 OLD = "  twist_estimator: flat_cut       # T126 (L275): opt-in, the section rotation on the flat cut of the skin at the strip centre"
 NEW = "  twist_estimator: box_cut       # the flat cut between the outer web junctions, continued to the tip section (odd/tasks/box-twist-read.md)"
+HELD = "  twist_estimator: box_cut_held  # as box_cut up to the last box section; its rotation is kept from there to the tip (study variant)"
 MAXT = '<max-time value="60" />'
 
 
-def build(base: Path, out: Path) -> Path:
-    """Copy ``base`` to ``out`` and replace the one line ``OLD`` of fluid.yaml by ``NEW``."""
+def build(base: Path, out: Path, new: str = NEW) -> Path:
+    """Copy ``base`` to ``out`` and replace the one line ``OLD`` of fluid.yaml by ``new``."""
     out.mkdir(parents=True, exist_ok=True)
     for f in FILES:
         shutil.copyfile(base / f, out / f)
@@ -39,7 +40,7 @@ def build(base: Path, out: Path) -> Path:
         raise ValueError(
             f"{base}/fluid.yaml: the line {OLD!r} must match exactly once, found {len(idx)}"
         )
-    lines[idx[0]] = NEW
+    lines[idx[0]] = new
     (out / "fluid.yaml").write_text("\n".join(lines))
     return out
 
@@ -87,9 +88,7 @@ def main(argv=None) -> int:
         )
         return 0 if ok else 6
     for name, base in CASES.items():
-        out = build(
-            REPO / "cases/l5_twoway_rated" / base, REPO / f"cases/l5_twoway_rated/{name}"
-        )
+        out = build(REPO / "cases/l5_twoway_rated" / base, REPO / f"cases/l5_twoway_rated/{name}", HELD if name.startswith("boxheld") else NEW)
         text = case_diff(a.ref, out)
         (REPO / "logs/l5_twoway/boxcut").mkdir(parents=True, exist_ok=True)
         (REPO / f"logs/l5_twoway/boxcut/expected_case_diff_{name}.txt").write_text(text)
