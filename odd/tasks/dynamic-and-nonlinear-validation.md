@@ -478,3 +478,7 @@ Tracked case files without these keys are pinned to the old values, so that a st
 - L94 (2026-12-30) OUTER PART OF `box_cut` (threshold L93; job 11803881, production BEM uncoupled on the stored mean fields; `tools/boxcut_outer_check.py`, `tools/boxcut_outer_flap.py`). Held minus anchored, N20 / N30: D1 = D2 +0.10 / +0.09 pp,
   D3 +0.21 / +0.19 pp, F1 +0.88 / +0.81 % (beam influence line with the BeamDyn flap stiffness; linear, uncoupled). F1 is above 0.5: the variant is built (`box_cut_held`, only on branch port/box-cut-t126, commit 520333be)
   and run coupled on N20. Box minus production (`flat_cut`), uncoupled: D3 +1.8 / +1.7 pp, D1 = D2 +1.3 pp, F1 about +5 %. Final rule: `logs/l5_twoway/boxcut/README.md`.
+- L95 (2026-12-30) SHELL AT 75 % OF THE LOAD, N20, half-step run 11803703: stable (0 negative eigenvalues), residual 4.4e-8 of the applied load, tip flap 10.77 m. THE E TWIST HAS CHANGED SIGN: 0.6 R -0.0189 deg (linear +0.0742,
+  beam nonlinear -0.0033), 0.8 R -0.0116 deg (linear +0.1120, beam -0.0190). Change nonlinear minus linear against the beam at the same load: ratio 0.96 at 0.6 R, 0.84 at 0.8 R (0.4 R 0.99, 0.7 R 0.94, 0.9 R 0.65): inside the
+  pre-set band (0.75 - 1.25), same sign. The crossing lies between 50 and 75 % in shell and beam alike. At 0.9 R the shell is still positive (+0.0144 against -0.0288): the outboard shortfall of L88.
+  Missing for the verdict: path check at 75 % (G6; resumed run 11803880) and the N30 mesh (G4).

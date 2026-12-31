@@ -1,0 +1,16 @@
+--------------------------------------------------------------------------
+WARNING: There was an error initializing an OpenFabrics device.
+
+  Local host:   sdumont6274
+  Local device: mlx5_0
+--------------------------------------------------------------------------
+aeroelast /scratch/leahk/eduardo.donestevez/tmp/portchk/pp/aeroelast/__init__.py | extension /scratch/leahk/eduardo.donestevez/tmp/portchk/pp/_aeroelast/__init__.py | key in the case: flat_cut
+mesh built 33091
+WARNING:aeroelast.solvers.bem.fsi_participant:BEM twist estimator flat_cut: no skin element is cut at the centre of strips [0]; they read the ring (production) estimator
+n20 flat_cut: largest difference over 53 strips 2.03e-13 deg
+WARNING:aeroelast.solvers.bem.fsi_participant:BEM twist estimator box_cut: no box is cut at the centre of strips [0]; they read the ring estimator
+n20 box_cut: largest difference over 53 strips 5.54e-13 deg
+WARNING:aeroelast.solvers.bem.fsi_participant:BEM twist estimator box_cut: no box is cut at the centre of strips [0]; they read the ring estimator
+n20 box_cut_held: equal to box_cut on 47 strips up to z 109.8 m; beyond it [3.067 3.067 3.067 3.067 3.067 3.067] deg against [3.272 3.519 3.585 3.646 3.706 3.767]
+EQUAL
+rc 0 360 s
