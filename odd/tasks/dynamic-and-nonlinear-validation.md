@@ -542,3 +542,9 @@ Tracked case files without these keys are pinned to the old values, so that a st
   G4 therefore holds at 15 %, beyond the first local buckles; the verdict needs it at a load where the sign has changed.
 - L109 (2026-12-31) DOCUMENTATION CORRECTED: the statement that linear theory bends the trailing panel "much too far", and the simple estimate of 12 - 18 mm, are removed from chapters 6 - 8 of the report, `docs/theory/limits.md`,
   the user guide and the README. Replaced by the measurement at 20 % of the load (L98, L101). Chapter 8 keeps its warning until the march of the whole blade has its verdict; its rewrite is pending.
+- L110 (2026-12-31) N30 AT 30 % OF THE LOAD CLOSED (11803731, residual 3.0e-7, 0 negative eigenvalues; the job ended at its limit while settling 50 %, continued by 11804176). Twist under E, N20 | N30, deg, and the difference in
+  percent of the linear value: 0.4 R +0.0115 | +0.0115 (0.1), 0.6 R +0.0358 | +0.0357 (0.2), 0.7 R +0.0445 | +0.0449 (0.4), 0.8 R +0.0607 | +0.0671 (5.8), 0.9 R +0.0810 | +0.0947 (11.3). G4 (10 % at 0.6 and 0.8 R) holds at 30 %.
+  WARNING, before the 75 % state is known: outboard the meshes part as the load grows (0.8 R: 0.2 % at 6 %, 0.3 % at 15 %, 5.8 % at 30 %), and the finer mesh changes LESS. Change of shell over change of beam at 0.8 R, N20 / N30:
+  0.95 / 0.94, 0.87 / 0.85, 0.87 / 0.76. The band starts at 0.75. On N20 the value at 0.8 R after the change of sign at 75 % is only -0.0116 deg, 10 % of the linear value. So at 0.8 R the rule may FAIL on N30, in G4, in
+  the ratio, or in the sign itself. At 0.4 - 0.7 R the two meshes agree within 0.4 %. The rule is not changed: if 0.8 R fails, the verdict is negative there and the cause is looked for (local buckles, load introduction).
+  Under F the outboard difference is larger (0.8 R 16 %, 0.9 R 24 % at 30 %); F and M take no part in the rule.
