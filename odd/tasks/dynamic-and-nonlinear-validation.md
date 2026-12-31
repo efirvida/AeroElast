@@ -527,3 +527,6 @@ Tracked case files without these keys are pinned to the old values, so that a st
   The shell has the sign of the nonlinear beam at every station; at 75 % 0.9 R was still positive (+0.0144). Rule at 0.6 and 0.8 R (0.75 - 1.25): inside, but 0.8 R is near the lower edge and its ratio falls with
   the load (0.87 at 50 %, 0.84 at 75 %, 0.77). 0.9 R stays short as in L-entries before; it is outside the rule and only partly explained by the way the load is applied.
   STILL MISSING before the verdict: G4 (N30, 11803949, settling at 75 % with 68 negative eigenvalues, not closing yet) and G6 (second path, 11803880, 75 %). At 100 % there is one path and one mesh only.
+- L105 (2026-12-31) SUITE CLEAN, MAIN MERGED. Repeat of the Maes beams plus `tests/validation/blade` in that order (11803991, b4a2ce2c): 117 passed, 15 failed, all known reds; the 11 meshes printed are the 0.25 m one with
+  no override. `test_flapwise_ei_within_band` is red again (5.23 % against 5 %): its "now passes" in 11803747 was the N20 mesh, so the registry stays as it is. Material balance alone, twice: 0.67 % (11803988).
+  With the rest of 11803747 (no change under `src/` or `crates/` since its tree) only known reds remain. Not covered: `fix/triangle`, whose merge needs its own full suite.
