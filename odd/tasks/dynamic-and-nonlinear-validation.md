@@ -485,3 +485,7 @@ Tracked case files without these keys are pinned to the old values, so that a st
 - L96 (2026-12-30) COUPLED RUNS SUBMITTED: `boxcut_n20` 11803917, `boxheld_n20` 11803918, `boxcut_n30` 11803919 (rule `logs/l5_twoway/boxcut/README.md`, sha256 c8a38fed...). Before them: the held variant equals `box_cut` on 47 of 53
   strips and keeps 3.067 deg on the last six (job 11803894); a coupled trial of 0.05 s completed (11803899, 52 of 53 strips read the box, strip 0 the ring).
   The tip run N30 11803828 ended at its time limit while settling at 30 %; last stable load 20 %, as on N20. The N30 whole blade is also started from the N20 state at 75 % (11803907); the run from zero (11803731) stays as a control.
+- L97 (2026-12-31) STATE TRANSFER N20 -> N30 at 75 % of the load, a starting point only (N30 must reach its own equilibrium to the same tolerance). First version wrong: thin-plate splines on flat walls sent nodes 62 m away
+  (11803916; the long job 11803907 was held and never used it). Now the rigid motion of each section plus a small remainder: largest displacement 10.843 m on both meshes. It starts with 316 negative eigenvalues
+  and needs a viscosity of 128 (N20 started with 16 and 2.5): too slow for a 16 h job. Elastic energy of the carried state 3.3 % above N20, 23 of the 37 kJ beyond 90 m, the span of the local folds of the thin
+  skin, which N20 resolves with few elements. Variants under test (11803931): only the section motion beyond 85 m or 70 m, or a wider smoothing. The N30 march from zero (11803731) stays as the independent route.
