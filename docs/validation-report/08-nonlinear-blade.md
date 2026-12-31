@@ -6,7 +6,7 @@ deformed blade, under the mean load of the rated point?
 **Answer in short.** We do not know: **the calculation did not reach that load.** A small, thin panel near the trailing edge, 95 m from the root,
 snaps first. With the centrifugal load alone it does so at 86 % of that load. With the centrifugal and the aerodynamic load growing together it does so at only
 4.9 % of both. We did not find a state beyond the snap on either path. The two errors of the linear blade
-described in [chapter 6](06-coupled-rotor.md#why-our-blade-twists-less) therefore remain without a calculation on the shell itself.
+described in [chapter 6](06-coupled-rotor.md#why-our-blade-twists-less) were therefore not measured by the runs described here.
 
 This chapter is short, and has no pass or fail. It is here because a calculation that stops is a result too, and because it shows where the linear
 model of this blade is weakest.
@@ -14,7 +14,8 @@ model of this blade is weakest.
 > **Warning: the numbers of this chapter are being replaced.** After these runs we found an error in the triangular element of the nonlinear formulation used here: it produced a false force when it
 > rotated. The mesh has about 160 triangles among 39,648 elements. On a simplified blade with the same mesh, that was enough to make the loss of tip deflection by nonlinearity 22 % larger than in CalculiX;
 > with the corrected element the difference is 5 %. We do not know how much it moved the loads of 86 % and 4.9 % given below. The linear and the coupled runs of the other chapters do not use this formulation.
-> A new calculation, with a method free of this error, is under way.
+> A new calculation, with a method free of this error, passes the buckling of the panels and reaches the full load on the mesh N20 and 75 % of it on N30. Its first results are in
+> [chapter 6](06-coupled-rotor.md#why-our-blade-twists-less); this chapter will be rewritten around it.
 
 ## Why it matters
 

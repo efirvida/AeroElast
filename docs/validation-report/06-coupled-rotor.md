@@ -197,7 +197,17 @@ shell's twist under a flapwise force on the same mesh.
 
 1. **Our shell is linear.** When a blade bends far, the loads act about its bent axis and twist it further nose-down. The linear model
    leaves this out. Measured by running BeamDyn in linear and nonlinear form under our loads, it is worth 0.21 deg at 0.6 R and
-   0.36 deg at 0.8 R, or about 1.9 points of the change of thrust. It has not been shown on the shell itself.
+   0.36 deg at 0.8 R, or about 1.9 points of the change of thrust. A separate nonlinear calculation
+   with our own shell shows it too. It has the mean loads of the rated point, but no rotation, and the loads act on the spar caps (mesh N20; elastic twist in deg):
+
+   | Radius over tip radius | Shell, linear | Shell, nonlinear | Beam, linear | Beam, nonlinear |
+   |---|---:|---:|---:|---:|
+   | 0.6 | -0.47 | -0.66 | -0.71 | -0.96 |
+   | 0.8 | -1.82 | -2.67 | -2.20 | -2.64 |
+   | 0.9 | -2.88 | -4.43 | -3.15 | -3.63 |
+
+   Nonlinearity turns both models further nose-down. At 0.8 R the nonlinear shell agrees with the nonlinear beam. At 0.6 R it adds three quarters of what it adds in the beam. At 0.9 R it adds three times as much,
+   and we do not know why; the skin panels have buckled there. The mesh N30 confirms the change within 8 % up to 75 % of the load; its run at full load is not finished. The coupled rotor has not been run with this nonlinear shell.
 2. **The reference beam has no bend-twist coupling.** In the real, tapered blade a flapwise load also twists the sections. The shell contains
    this, the beam sections do not. It accounts for about 0.36 deg at 0.6 R. The size of this effect was calculated separately at 0.6 R, by comparing the shell with a
    beam made of untapered slices of the same shell: 0.20 deg of the 0.23 deg between shell and linear beam under the same loads, without the centrifugal stiffening. No independent

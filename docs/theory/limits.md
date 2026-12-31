@@ -33,10 +33,17 @@ We measured the effect with BeamDyn, by applying the same loads to its linear an
 (Elastic twist is counted positive nose-up in our output, so the linear model reads +0.21 and +0.36 deg relative to the
 nonlinear one.)
 
-These numbers come from the *beam* model. We tried the same calculation with the shell of the full blade, and it stopped before the
-rated load. The thin trailing panel 95 m from the root (the one of [limit 2](#2-the-thin-trailing-panel-outboard)) snaps first: at 86 % of the centrifugal load
-when it acts alone, and at 4.9 % of the loads when the centrifugal and the aerodynamic load grow together. No state beyond the snap was found. This was seen on one mesh. The effect has therefore not been shown on the shell itself. See
-[the validation report](../validation-report/08-nonlinear-blade.md).
+These numbers come from the *beam* model. The shell of the full blade shows the same effect. We applied the mean loads of the rated point to it without rotation, in a nonlinear calculation that follows the
+blade past the buckling of its thin panels (20 elements along the chord; elastic twist in deg):
+
+| Radius over tip radius | Shell, linear | Shell, nonlinear | Beam, linear | Beam, nonlinear |
+|---|---:|---:|---:|---:|
+| 0.6 | -0.47 | -0.66 | -0.71 | -0.96 |
+| 0.8 | -1.82 | -2.67 | -2.20 | -2.64 |
+| 0.9 | -2.88 | -4.43 | -3.15 | -3.63 |
+
+At 0.8 R the nonlinear shell agrees with the nonlinear beam. At 0.9 R it twists 0.8 deg more, which we cannot explain. The finer mesh gives the same change within 8 % up to 75 % of the load. This calculation is a separate
+tool: the coupled solver is still linear.
 
 **In practice:** expect the error to grow with deflection, and more than proportionally. At low wind it is small. Do not
 use the model for deflections well beyond those of normal operation.

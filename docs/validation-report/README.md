@@ -92,7 +92,8 @@ succeeds, so the cause is in the flexible blade: its sections twist nose-up with
 Do not use this version for fatigue or other periodic loads. [Chapter 7](07-wind-shear.md) gives the details.
 
 **What we could not measure.** The coupled solver treats the blade as linear. A nonlinear calculation with the same shell, meant to measure what this leaves out, stopped before the rated load on both
-paths we tried, because a thin panel near the trailing edge snaps. [Chapter 8](08-nonlinear-blade.md) describes it.
+paths we tried, because a thin panel near the trailing edge snaps ([chapter 8](08-nonlinear-blade.md)). A newer method passes that point; it confirms on the shell that linearity leaves out nose-down twist
+([chapter 6](06-coupled-rotor.md#why-our-blade-twists-less)).
 
 ## Chapters
 
