@@ -1,8 +1,9 @@
 """Linear and nonlinear equilibrium of the outer blade alone under its production load; rule in logs/tip_nonlinear/PRESET.md.
 
-Usage: tip_nonlinear.py <20|30> <clamp height, m> <budget, s> [largest load step]
+Usage: tip_nonlinear.py <20|30> <clamp height, m> <budget, s> [largest load step] [highest load fraction]   (stable states are saved in $SCRATCH/tip_nonlinear)
 """
 import json
+import os
 import sys
 import time
 
@@ -15,6 +16,7 @@ from shear_sign_shell import REPO, Factor, Pattern
 def main():
     n, clamp, budget = int(sys.argv[1]), float(sys.argv[2]), float(sys.argv[3])
     step = float(sys.argv[4]) if len(sys.argv) > 4 else 0.05
+    highest = float(sys.argv[5]) if len(sys.argv) > 5 else 1.0
     import l5tw_t5d_core as C5D
     import l5tw_t133_split as T
     from corotational_shell import CorotationalShell, newton, settle
@@ -108,7 +110,9 @@ def main():
     linear = read(ul, 1e-4)
     say(f"linear          {fmt(show(linear), 1.0)}  (deg at full load); tip {ul[tip_nodes].mean(0).round(3)} m")
     rec = {"n": n, "clamp": clamp, "z": z.tolist(), "linear": linear.tolist(), "states": []}
-    out = REPO / f"logs/tip_nonlinear/n{n}_z{clamp:.0f}.json"
+    out = REPO / f"logs/tip_nonlinear/n{n}_z{clamp:.0f}{'' if highest >= 1 else '_states'}.json"
+    keep = Path(os.environ["SCRATCH"]) / "tip_nonlinear"
+    keep.mkdir(exist_ok=True)
     solve = lambda K, r: lu.solve_near(K, r)[0]  # noqa: E731
 
     def negatives(K):
@@ -116,7 +120,7 @@ def main():
         return ldl.negatives()
 
     state, lam, dlam, eta = shell.rest(), 0.0, min(step, 0.02), 0.3
-    for goal in (0.05, 0.1, 0.2, 0.3, 0.5, 0.75, 1.0):  # below 5 % the closing tolerance (1e-6 of the applied load) is under the round-off of the residual (2e-8 to 4e-8 of the full load)
+    for goal in [g for g in (0.05, 0.1, 0.2, 0.3, 0.5, 0.75, 1.0) if g <= highest]:  # below 5 % the closing tolerance (1e-6 of the applied load) is under the round-off of the residual (2e-8 to 4e-8 of the full load)
         while lam < goal - 1e-12:
             if time.time() - t0 > budget or dlam < 1e-5 or eta > 1e4:
                 say(f"end at {lam:.4f} step {dlam:.1e} eta {eta:.1e}")
@@ -144,6 +148,7 @@ def main():
         state = done
         a = read(disp(state))
         rec["states"].append({"load": lam, "residual": hist[-1] / lam, "read": a.tolist(), "tip": disp(state)[tip_nodes].mean(0).tolist()})
+        np.savez_compressed(keep / f"n{n}_z{clamp:.0f}_{lam:.2f}.npz", X=near_origin, x=state[0], linear=ul, load=lam)
         out.write_text(json.dumps(rec) + "\n")
         say(f"load {lam:.3f} STABLE {fmt(show(a), lam)}  (divided by the load)")
     say("done")

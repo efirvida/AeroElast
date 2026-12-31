@@ -48,9 +48,8 @@ def loads(p, U, twist):
         p._azimuth_deg = lambda psi=psi: float(psi)
         forces, res = p._compute_forces(U)
         x, n, s = p._ref_coords + U, p._normal_dir, p._span_dir
-        chord = np.cross(s, n)
         z = x @ s
-        fn, ft = forces @ n, forces @ chord
+        fn = forces @ n
         rows.append([fn.sum(), np.cross(x, forces).sum(0) @ n, (fn * z).sum(), (fn * np.clip(z - 60.0, 0, None)).sum(), res.thrust, res.torque])
     del p._compute_deformed_geometry
     return np.mean(rows, 0)
