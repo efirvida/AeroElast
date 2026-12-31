@@ -497,3 +497,5 @@ Tracked case files without these keys are pinned to the old values, so that a st
 - L99 (2026-12-31) State transfer to N30 abandoned: the three variants (11803931) start with 1200 or more negative eigenvalues, worse than the first (316). 11803907 cancelled before it ever ran. Instead 11803949: N30 from its own stable
   state at 6.25 %, climbing with viscosity straight to 75 % and settling only there (SHEAR_GOALS), the load the verdict needs. On N20 most of the time went into settling at the lower levels. The final state must meet the same
   tolerance and stability test. The march through all levels (11803731) stays.
+- L100 (2026-12-31) FULL LOAD REACHED, N20, not closed: the half-step run 11803703 climbed to 100 % and was settling there with 0 - 1 negative eigenvalues when its 12 h ended (old closing algorithm, state of the settling not saved).
+  No number from it. Resumed from its state on arrival at 100 % with the corrected closing: 11803977.
