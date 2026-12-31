@@ -255,7 +255,7 @@ What was compared with OpenFAST is one rotor, at its rated point, in steady unif
 deflections. Two limits are important enough to repeat here:
 
 - the structure is linear, so it misses part of the twist that comes with large bending;
-- outboard of 70 % of the radius the section twist includes a local bending of the thin trailing panel, which linear theory
+- outboard of 70 % of the radius the section twist includes a local bending of the thin trailing panel, far beyond the
   range of linear theory.
 
 They act in opposite directions, and part of the good agreement is due to that. [Known limits](../theory/limits.md) gives the numbers and a
