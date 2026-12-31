@@ -19,8 +19,8 @@ model of this blade is weakest.
 ## Why it matters
 
 Chapters 6 and 7 trace the errors of the coupled rotor to two limits of a linear shell. It leaves out the twist that comes from bending the blade far out
-of its plane, and it lets the thin trailing panel bend much too far. The size of the first was measured with a *beam* model, and that of the second comes from a
-simple estimate. A nonlinear calculation with the shell would have measured both.
+of its plane, and it bends the thin trailing panel by many times its thickness, where linear theory no longer holds. The size of the first was measured with a *beam* model. For the second, a
+separate nonlinear calculation of the outer blade reached 20 % of the load ([chapter 6](06-coupled-rotor.md#why-the-agreement-is-partly-luck)). A calculation of the whole blade at full load would have measured both.
 
 ## Configuration
 
@@ -138,8 +138,8 @@ stiffer at 4.8 %, but it falls faster, and at 4.86 % it is the softest of all. I
 speed of the panel gives (right). The last state was a test: from the two before it we expected 0.042 % there,
 and the calculation gave 0.044 %, at the same place.
 
-**The aerodynamic load is what drives the panel here.** At 4.9 % of the loads, the centrifugal part alone would be far from its own limit of 86 %. This agrees with chapter 6, where linear theory
-bends this part of the skin much too far under the aerodynamic load.
+**The aerodynamic load is what drives the panel here.** At 4.9 % of the loads, the centrifugal part alone would be far from its own limit of 86 %. This agrees with chapter 6, where the
+aerodynamic load bends this part of the skin far beyond the range of linear theory.
 
 Beyond the limit we searched once more by letting the blade creep towards rest, at 5 % of both loads, for about seven hours on 8 cores. The imbalance fell to
 six hundred-thousandths of the load, sixty times above our limit, and then grew again.
@@ -163,8 +163,8 @@ cannot describe this panel, in agreement with what chapter 6 found by another wa
 
 **Not supported.**
 
-- *Any number for the nonlinear blade at the rated point.* The missing twist of 0.21 deg at 0.6 R and 0.36 deg at 0.8 R is still a result of the beam model, and the 12 to 18 mm of
-  panel deflection still an estimate.
+- *Any number for the nonlinear blade at the rated point.* The missing twist of 0.21 deg at 0.6 R and 0.36 deg at 0.8 R is still a result of the beam model, and the
+  deflection of the panel at full load is not known.
 - *That such a panel would snap on a built blade in operation, or at 5 % of its load.* The mesh was not refined, the load is not a real surface pressure, its direction was fixed, the partial loads of the second path do not occur on a
   rotor, the blade is a design on paper, and we have no second code or test to compare the snap with.
 - *That the jump is as sharp on a blade with a glued trailing edge.* In [published tests](09-other-studies.md) trailing edges deform in waves from low load, but models made only of shells exaggerate them, and ours has no adhesive.

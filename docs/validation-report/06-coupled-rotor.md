@@ -193,9 +193,11 @@ shell's twist under a flapwise force on the same mesh.
 1. **Our shell is linear.** When a blade bends far, the loads act about its bent axis and twist it further nose-down. The linear model
    leaves this out. Measured by running BeamDyn in linear and nonlinear form under our loads, it is worth 0.21 deg at 0.6 R and
    0.36 deg at 0.8 R, or about 1.9 points of the change of thrust. It has not been shown on the shell itself.
-2. **The trailing panel is too soft in linear theory.** Outboard of 0.7 R the skin near the trailing edge is only 2 to 3 mm thick. The linear
-   shell bends it by 56 / 68 mm at 0.8 R and 213 / 249 mm at 0.9 R (N20 / N30), far beyond the range of linear plate theory; a simple nonlinear estimate gives 12 to
-   18 mm. The default twist reading includes this movement, about 1 deg nose-down near 0.9 R. It unloads the tip by an estimated 1.9 / 1.7 points
+2. **The trailing panel is outside the range of linear theory.** Outboard of 0.7 R the skin near the trailing edge is only 2 to 3 mm thick. The linear
+   shell bends it by 56 / 68 mm at 0.8 R and 213 / 249 mm at 0.9 R (N20 / N30), many times its thickness. A nonlinear calculation of the outer blade does not make this movement smaller.
+   At 20 % of the load, the highest at which it found a stable state, the panel 105 m from the root moves 171 / 165 mm, against 55 / 57 mm in linear theory, and the trailing edge
+   goes to the other side; the box between the webs keeps its shape within about 1 mm. So the linear movement is wrong in size and direction, and its value at full load is not known.
+   The default twist reading includes this movement, about 1 deg nose-down near 0.9 R. It unloads the tip by an estimated 1.9 / 1.7 points
    of the change of thrust.
 3. **The reference beam has no bend-twist coupling.** In the real, tapered blade a flapwise load also twists the sections. The shell contains
    this, the beam sections do not. It accounts for about 0.36 deg at 0.6 R. The size of this effect was calculated separately at 0.6 R, by comparing the shell with a

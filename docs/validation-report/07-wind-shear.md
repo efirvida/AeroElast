@@ -254,7 +254,7 @@ So the difference in twist between our blade and OpenFAST has two parts. The lar
 0.8 R. The rest, 0.05 to 0.12 deg depending on whether the static or the coupled twist of the shell is used, is the difference between the shell and a linear beam: the shell also twists when it is bent flapwise. We attribute that to the taper of the blade, which the
 beam sections do not represent ([chapter 6](06-coupled-rotor.md#why-the-agreement-is-partly-luck)); a separate calculation supports it at 0.6 R only.
 
-The cancellation of chapter 6 does not help here. There, the exaggerated bending of the thin trailing panel turned the outer sections nose-down and offset part of the missing
+The cancellation of chapter 6 does not help here. There, the bending of the thin trailing panel, as linear theory gives it, turned the outer sections nose-down and offset part of the missing
 nonlinear twist. That panel is bent mainly by the load that makes the pitching moment, and this load hardly oscillates: 2.3 %, against 11.5 % for the flapwise load.
 
 **Beyond 0.8 R our curve is not smooth.** The same dips appear on both meshes at the same stations, so they are not numerical noise. The one at 0.88 R is also present in the static twist of

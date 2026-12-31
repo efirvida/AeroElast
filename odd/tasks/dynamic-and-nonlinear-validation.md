@@ -540,3 +540,5 @@ Tracked case files without these keys are pinned to the old values, so that a st
 - L108 (2026-12-31) N30 AT 75 %: 11803949 ended at its 6 h limit while settling, 13 negative eigenvalues (peak 72); no number from it. Continued from its last saved state by 11804023. N30 at 15 % of the load CLOSED by 11803731
   (0 negative eigenvalues, residual 3.9e-7): twist under E at 0.4 / 0.6 / 0.8 / 0.9 R +0.0189 / +0.0549 / +0.0871 / +0.1058 against N20 +0.0190 / +0.0551 / +0.0867 / +0.1046 deg, that is within 1 % of the linear value.
   G4 therefore holds at 15 %, beyond the first local buckles; the verdict needs it at a load where the sign has changed.
+- L109 (2026-12-31) DOCUMENTATION CORRECTED: the statement that linear theory bends the trailing panel "much too far", and the simple estimate of 12 - 18 mm, are removed from chapters 6 - 8 of the report, `docs/theory/limits.md`,
+  the user guide and the README. Replaced by the measurement at 20 % of the load (L98, L101). Chapter 8 keeps its warning until the march of the whole blade has its verdict; its rewrite is pending.

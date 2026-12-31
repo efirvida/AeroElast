@@ -139,7 +139,7 @@ last revolution, two meshes:
 
 > **Read these numbers with care.** The changes of thrust, torque and flap deflection caused by the flexibility of the blade agree partly
 > because two limits of the linear shell act in opposite directions: it misses a nose-down twist that appears at large
-> deflection, and it exaggerates the bending of the thin trailing panel near the tip. The twist distribution is therefore *not*
+> deflection, and it bends the thin trailing panel near the tip far beyond the range of linear theory. The twist distribution is therefore *not*
 > validated, and the errors need not cancel for another blade or wind speed. [Known limits](docs/theory/limits.md) gives the
 > size of each effect and a checklist to go through before you trust a result.
 

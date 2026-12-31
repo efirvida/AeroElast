@@ -57,8 +57,10 @@ sandwich core. Linear theory predicts that this panel bends, relative to the str
 | 0.9 R | 213 / 249 mm |
 
 That is up to roughly a hundred times the wall thickness. Linear plate theory holds for deflections well below *one*
-thickness; beyond that, membrane tension stiffens the panel. A simple nonlinear estimate gives 12 to 18 mm. The load on the
-panel is realistic, but the computed deflection is not.
+thickness, so the computed deflection cannot be trusted. It is not simply too large: in a nonlinear calculation of the outer
+blade, at 20 % of the load, the panel 105 m from the root moved about three times as far as in linear theory (171 / 165 mm
+against 55 / 57 mm) and the trailing edge went to the other side, while the box between the webs kept its shape within about
+1 mm. At 30 % and 50 % of the load no stable state was found, so the deflection at full load is not known.
 
 It matters because the default section twist is read from the whole skin and so includes the panel's movement: about 1 deg of
 additional nose-down twist at 0.9 R to 0.95 R. Reading only the box between the webs (`box_skin`) avoids the panel, but the
