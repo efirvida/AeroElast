@@ -464,3 +464,9 @@ Tracked case files without these keys are pinned to the old values, so that a st
   The ratios r1 and r2 are about 9 to 14 and 9, not between 0 and 1. THE RULE DID NOT FORESEE THIS: read literally (r2 > 0.8) it lets `box_cut` be anchored on the tip section, but it was written to ask whether the linear deflection
   is too large, and here it is too small by a factor of about 9. A literal pass would not mean what the rule meant. No decision on it: written down now, before the higher loads and N30 are known. What the runs do show so far: the linear
   shell gives neither the panel nor the tip section correctly, and the box between the webs is the only part that keeps its rotation.
+- L91 (2026-12-30) SHELL AT 75 %: the main run 11803707 ended at its time limit while settling at 75 % (1 - 2 negative eigenvalues left; no stable state, no number). The half-step run is stable there (0 negative eigenvalues since
+  step 65) but does not close: the undamped iterations miss, and `settle` then went back to a high viscosity and repeated the same slow approach (residual 7.1e-5, 6.4e-5, 6.0e-5 of the full load per turn). Defect of the
+  algorithm. Fixed in `tools/corotational_shell.py`: after a missed closing it goes on with less viscosity; tolerance and stability test unchanged; 32 tests pass. `tools/shear_sign_shell.py` now saves the state while
+  settling and can start from a saved state. Resumed from the 75 % state of the main run: 11803880. The running half-step job keeps the old algorithm; the N30 job (pending) will read the new one.
+- L92 (2026-12-30) TIP STUDY, end of the N20 runs: no stable state found at 30 % nor 50 % with either clamp (150 damped steps each, 8 to 33 negative eigenvalues left): "not found", not "does not exist". Last stable load 20 %; N30 is
+  also stable at 20 % and gives the same: W-B(105) +6.55, T-B(110) +9.09, B(110)-B(105) +0.164 deg per unit load (N20 +6.92, +9.11, +0.164).

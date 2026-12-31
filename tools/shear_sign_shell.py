@@ -1,6 +1,6 @@
 """Nonlinear equilibrium of the whole shell blade and its tangent response to the flap, edge and moment increments; rule in logs/shell_shear_sign/PRESET_shell.md, ADDENDUM_2.md and ADDENDUM_3.md.
 
-Usage: shear_sign_shell.py <chord divisions 20|30> <budget in s> [largest load step] [name of the run]
+Usage: shear_sign_shell.py <chord divisions 20|30> <budget in s> [largest load step] [name of the run] [saved state to start from] [its load fraction]
 """
 import json, os, sys, time
 from pathlib import Path
@@ -114,7 +114,7 @@ def rigid_angle(P, U):
     return float(np.degrees(4 * np.arctan(np.tan(t / 4) * ax[2])))
 
 
-def main(n, budget, step, name):
+def main(n, budget, step, name, start=None, start_load=0.0):
     import l5tw_t5d_core as C5D
     import l5tw_t133_split as T
     from corotational_shell import CorotationalShell, newton, settle
@@ -243,7 +243,14 @@ def main(n, budget, step, name):
     say(f"G5 negative eigenvalues: at rest {stable0}, at the saved state 0.0797 {past}")
 
     state, lam, dlam, eta = shell.rest(), 0.0, min(step, 0.03), 0.5
+    if start:
+        q = np.load(start)
+        state, lam, dlam, eta = (q["x"], q["R"]), start_load, step, 2.0
+        rec["start"] = {"file": str(start), "load": lam}
+        say(f"start from {start} at load fraction {lam}")
     for goal in (0.0625, 0.15, 0.30, 0.50, 0.75, 1.0):
+        if goal < lam - 1e-9:
+            continue
         while lam < goal - 1e-12:
             if time.time() - t0 > budget or dlam < 1e-4 or eta > 1e4:
                 out.write_text(json.dumps(rec) + "\n")
@@ -266,7 +273,8 @@ def main(n, budget, step, name):
             else:
                 dlam, eta = 0.5 * dlam, 4 * eta
         tol = min(1e-7, 1e-6 * lam)
-        rest_, hist = settle(shell, state, lam * F, solve, negatives, free, fn, eta, tol, log=log, note=lambda i, k, e: say(f"    settling at {lam:.4f}: step {i}, {k} negative eigenvalues, eta {e:.3f}, {count}"))
+        rest_, hist = settle(shell, state, lam * F, solve, negatives, free, fn, eta, tol, log=log, note=lambda i, k, e: say(f"    settling at {lam:.4f}: step {i}, {k} negative eigenvalues, eta {e:.3f}, {count}"),
+                             save=lambda q: np.savez_compressed(keep / f"n{n}_{name}_settling.npz", x=q[0], R=q[1], load=lam))
         if hist is None:
             rec["failures"].append({"goal": goal, "why": "no stable static state found"})
             say(f"NO STATIC STATE at {goal}")
@@ -286,4 +294,4 @@ def main(n, budget, step, name):
 
 
 if __name__ == "__main__":
-    main(int(sys.argv[1]), float(sys.argv[2]), float(sys.argv[3]) if len(sys.argv) > 3 else 0.05, sys.argv[4] if len(sys.argv) > 4 else "damped")
+    main(int(sys.argv[1]), float(sys.argv[2]), float(sys.argv[3]) if len(sys.argv) > 3 else 0.05, sys.argv[4] if len(sys.argv) > 4 else "damped", sys.argv[5] if len(sys.argv) > 5 else None, float(sys.argv[6]) if len(sys.argv) > 6 else 0.0)

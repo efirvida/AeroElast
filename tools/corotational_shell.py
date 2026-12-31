@@ -151,22 +151,27 @@ def newton(shell, state, load, solve, free, reference, tol=1e-7, max_it=30, log=
     return state, hist
 
 
-def settle(shell, state, load, solve, negatives, free, reference, eta, tol, rough=1e-4, max_it=14, log=None, note=None):
+def settle(shell, state, load, solve, negatives, free, reference, eta, tol, rough=1e-4, max_it=14, log=None, note=None, save=None):
     """Stable static equilibrium at a fixed load, reached by damped steps and closed without viscosity.
 
     ``negatives(triplets)`` counts the negative eigenvalues of the symmetric part of a tangent. A damped step is taken only with a positive definite damped
     tangent (with less viscosity it would be drawn back to the unstable state), and the viscosity falls only where the undamped tangent is positive definite.
     Returns (state, residuals of the undamped solve or None)."""
+    close_below = 0.05
     for turn in range(150):
+        if save:
+            save(state)
         count = negatives(shell.evaluate(state, tangent=True)[1])
         stable = count == 0
         if note:
             note(turn, count, eta)
-        if stable and eta < 0.05:
+        if stable and eta < close_below:
             end, h = newton(shell, state, load, solve, free, reference, tol=tol, max_it=max(max_it, 30), log=log)  # a cut here sends the state back to the viscous steps
             if h[-1] <= tol and negatives(shell.evaluate(end, tangent=True)[1]) == 0:
                 return end, h
-            eta = 0.3
+            # not close enough yet: go on settling with less viscosity (returning to a high one only repeats the same slow approach)
+            close_below = eta / 2 if eta > 1e-3 else 0.05
+            eta = eta if eta > 1e-3 else 0.3
         shell.hold(state, eta)
         if not stable:  # the smallest viscosity that keeps the damped tangent positive definite, within a factor 2: the fastest safe way down
             if negatives(shell.evaluate(state, tangent=True)[1]) == 0:
