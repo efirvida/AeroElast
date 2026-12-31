@@ -21,6 +21,7 @@ mesh:
     coupling_node_set: allOuterShellNods
   output_file: fluid_mesh.vtu
 bem:
+  twist_estimator: ring   # explicit: the reading this case was made with; the default is box_cut since 2026-12-31
   # Ma et al. 2025 (doi:10.3389/fenrg.2025.1571567)
   # IEA-15MW rated condition, uniform inflow, yaw=0 deg (aligned)
   wind_speed: 10.59

@@ -252,14 +252,14 @@ Each program is one process with several threads. Limit the threads if you run s
 ## Before you use a result
 
 What was compared with OpenFAST is one rotor, at its rated point, in steady uniform wind, and there the *mean* loads and
-deflections. Two limits are important enough to repeat here:
+deflections. Two points are important enough to repeat here:
 
-- the structure is linear, so it misses part of the twist that comes with large bending;
-- outboard of 70 % of the radius the section twist includes a local bending of the thin trailing panel, far beyond the
-  range of linear theory.
+- the structure is linear, so it misses part of the nose-down twist that comes with large bending. The blade then carries too much load: at the rated point of
+  this rotor the thrust is 4.9 % and the tip flap deflection 9.7 % larger than in OpenFAST;
+- the twist given to the BEM is that of the box between the shear webs. The bending of the thin trailing panel, outboard of 70 % of the radius, is left out,
+  because linear theory gives it wrongly. Run the case again with `twist_estimator: flat_cut`, which includes it, to see how much it matters.
 
-They act in opposite directions, and part of the good agreement is due to that. [Known limits](../theory/limits.md) gives the numbers and a
-checklist.
+[Known limits](../theory/limits.md) gives the numbers and a checklist.
 
 **CFD instead of BEM.** The structure side does not know who computes the force. An OpenFOAM participant can take the place of the BEM: it needs
 its own preCICE configuration and the preCICE adapter. This has been used, not validated, and there is no example here.

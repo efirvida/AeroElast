@@ -109,17 +109,18 @@ The options of `twist_estimator` differ in the points they use.
 
 | Estimator | Points | Valid when | Weak point |
 |---|---|---|---|
-| `flat_cut` (default) | the skin, cut by a plane normal to the span at the strip centre | the mesh carries skin elements; converges better with the mesh than `ring` | includes the local bending of the trailing panel |
+| `flat_cut` | the skin, cut by a plane normal to the span at the strip centre | the mesh carries skin elements; converges better with the mesh than `ring` | includes the local bending of the trailing panel |
 | `ring` | the ring of mesh nodes nearest to the strip centre | also for a node-only mesh | mesh rings are not flat, so the reading depends on the ring chosen: 0.10 to 0.13 deg of error at 0.8 R; includes the trailing panel too |
 | `box_skin` | the skin between the outer shear webs | the webs exist and the question is the rotation of the structural box | without webs, near the tip, it falls back to `ring`, which causes a jump along the span |
-| `box_cut` | the same cut as `flat_cut`, only the walls between the outer shear webs; from one chord before the web ends to the tip, a straight line between the last box section and the capped tip | the blade has two webs and a tip cap | near the tip it is an interpolation, not a reading of each strip; not yet used in a coupled run |
+| `box_cut` (default) | the same cut as `flat_cut`, only the walls between the outer shear webs; from one chord before the web ends to the tip, a straight line between the last box section and the capped tip | the blade has two webs and a tip cap | near the tip it is an interpolation, not a reading of each strip; ignores what the deformed panel does to the air |
 
 As long as the section keeps its shape, they agree. Outboard of about 0.7 R on the IEA 15 MW blade they do not: the
 thin trailing panel bends locally, the whole-skin estimators count part of that bending as twist, and `box_skin` and `box_cut` do not.
-The difference is about 1 deg at 0.9 R to 0.95 R. [Known limits](limits.md#2-the-thin-trailing-panel-outboard) explains why
-neither reading can be called correct there.
+The difference is about 1 deg at 0.9 R to 0.95 R. The box is the default because the airfoil tables belong to a section that keeps its shape, and the box is the part that
+does. [Known limits](limits.md#2-the-thin-trailing-panel-outboard) gives the evidence and what this choice leaves out.
 
-A strip that cannot use the requested estimator falls back to `ring` and is named in a warning. The estimator that was
+If the file does not name an estimator and the blade has no box (no pair of webs, or no tip cap), `flat_cut` is used, with a warning; a mesh without skin elements uses `ring`. If the file does name
+one that the mesh cannot provide, the run stops. A single strip that cannot use the estimator falls back to `ring` and is named in a warning. The estimator that was
 really used is written to `bem_twist_estimator.json` in the output folder.
 
 ## From the BEM to the mesh

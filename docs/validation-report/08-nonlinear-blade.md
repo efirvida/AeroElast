@@ -6,7 +6,7 @@ deformed blade, under the mean load of the rated point?
 **Answer in short.** We do not know: **the calculation did not reach that load.** A small, thin panel near the trailing edge, 95 m from the root,
 snaps first. With the centrifugal load alone it does so at 86 % of that load. With the centrifugal and the aerodynamic load growing together it does so at only
 4.9 % of both. We did not find a state beyond the snap on either path. The two errors of the linear blade
-described in [chapter 6](06-coupled-rotor.md#why-the-agreement-is-partly-luck) therefore remain without a calculation on the shell itself.
+described in [chapter 6](06-coupled-rotor.md#why-our-blade-twists-less) therefore remain without a calculation on the shell itself.
 
 This chapter is short, and has no pass or fail. It is here because a calculation that stops is a result too, and because it shows where the linear
 model of this blade is weakest.
@@ -20,7 +20,7 @@ model of this blade is weakest.
 
 Chapters 6 and 7 trace the errors of the coupled rotor to two limits of a linear shell. It leaves out the twist that comes from bending the blade far out
 of its plane, and it bends the thin trailing panel by many times its thickness, where linear theory no longer holds. The size of the first was measured with a *beam* model. For the second, a
-separate nonlinear calculation of the outer blade reached 20 % of the load ([chapter 6](06-coupled-rotor.md#why-the-agreement-is-partly-luck)). A calculation of the whole blade at full load would have measured both.
+separate nonlinear calculation of the outer blade reached 20 % of the load ([chapter 6](06-coupled-rotor.md#two-ways-to-read-the-twist)). A calculation of the whole blade at full load would have measured both.
 
 ## Configuration
 

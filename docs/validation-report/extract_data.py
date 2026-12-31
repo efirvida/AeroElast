@@ -623,13 +623,16 @@ def chapter_coupled() -> None:
     def pick(rows, key, nodal=True):
         return next(r for r in rows if r["id"] == key and r["diagnostic"] is not nodal)
 
-    main = coupled_json("t128/result.json")["rows"]
+    # N20 and N30 are the runs with the default twist reading, ``box_cut``; "skin" is ``flat_cut``, the default until 31 December 2026.
+    read_box = {m: coupled_json(f"boxcut/read/boxcut_{m}/result.json")["rows"] for m in ("n20", "n30")}
+    main = [dict(r, values={m: next(q["box"]["value"] for q in read_box[m] if (q["id"], q["diagnostic"]) == (r["id"], r["diagnostic"]))
+                            for m in ("n20", "n30")}) for r in coupled_json("t128/result.json")["rows"]]
     names = {"P1": ("Power", "MW"), "P2": ("Torque", "MN m"), "P3": ("Thrust", "MN"), "F1": ("Tip deflection, flapwise", "m"),
              "E1": ("Tip deflection, edgewise", "m"), "R1": ("Power", "MW"), "R2": ("Torque", "MN m"), "R3": ("Thrust", "MN")}
     rows = []
     for key in ("R1", "R2", "R3", "P1", "P2", "P3", "F1", "E1"):
         r = pick(main, key)
-        ref, a, b = r["q0_0R"], r["values"]["cut_n20"], r["values"]["cut_n30"]
+        ref, a, b = r["q0_0R"], r["values"]["n20"], r["values"]["n30"]
         ea, eb = pct(a, ref), pct(b, ref)
         rows.append(dict(rotor="rigid" if key[0] == "R" else "flexible", quantity=names[key][0], unit=names[key][1],
                          openfast=round(ref, 3), n20=round(a, 3), n30=round(b, 3), n20_error_pct=round(ea, 2),
@@ -640,7 +643,7 @@ def chapter_coupled() -> None:
     for key, name in (("D1", "power"), ("D2", "torque"), ("D3", "thrust")):
         for nodal, how in ((True, "nodal forces"), (False, "BEM integral")):
             r = pick(main, key, nodal)
-            a, b = r["values"]["cut_n20"], r["values"]["cut_n30"]
+            a, b = r["values"]["n20"], r["values"]["n30"]
             rows.append(dict(quantity=name, sum_of=how, openfast=round(r["q0_0R"], 2), n20=round(a, 2), n30=round(b, 2),
                              n20_minus_openfast=f"{a - r['q0_0R']:+.2f}", n30_minus_openfast=f"{b - r['q0_0R']:+.2f}",
                              resolved="yes" if min(abs(a - r["q0_0R"]), abs(b - r["q0_0R"])) > RESOLUTION else "no"))
@@ -649,7 +652,7 @@ def chapter_coupled() -> None:
     rows = []
     for key, station in (("W1", 0.6), ("W2", 0.8), ("W3", 0.95)):
         r = pick(main, key)
-        ref, a, b = r["q0_0R"], r["values"]["cut_n20"], r["values"]["cut_n30"]
+        ref, a, b = r["q0_0R"], r["values"]["n20"], r["values"]["n30"]
         judged = station < 0.9
         rows.append(dict(station=station, openfast=round(ref, 2), n20=round(a, 2), n30=round(b, 2), n20_minus_openfast=f"{a - ref:+.2f}",
                          n30_minus_openfast=f"{b - ref:+.2f}", n20_error_pct=round(pct(a, ref), 1), n30_error_pct=round(pct(b, ref), 1),
@@ -663,7 +666,7 @@ def chapter_coupled() -> None:
     rows = []
     for key, name in builds:
         q = {i: next(r for r in ref if r["id"] == i)["q0"][key] for i in ("P2", "P3", "F1", "E1", "D3")}
-        own = {i: pick(main, i)["values"]["cut_n20"] for i in q}
+        own = {i: pick(main, i)["values"]["n20"] for i in q}
         rows.append(dict(build=name, flap_m=round(q["F1"], 2), our_flap_error_pct=round(pct(own["F1"], q["F1"]), 2), edge_m=round(q["E1"], 3),
                          our_edge_error_pct=round(pct(own["E1"], q["E1"]), 2), thrust_MN=round(q["P3"], 3),
                          our_thrust_error_pct=round(pct(own["P3"], q["P3"]), 2), torque_MNm=round(q["P2"], 2),
@@ -703,8 +706,6 @@ def chapter_coupled() -> None:
              dict(source="second code in the paper", flap_m="14.10", edge_m="-1.27", twist_deg="-3.77", thrust_change="-", power_change="-")]
     write("coupled_zhou_openfast", rows)
 
-    box = {"N20": coupled_json("t135/result_box_n20.json")["rows"],
-           "N30": coupled_json("t135/diagnostic_n30/result_diagnostic_box_n30.json")["rows"]}
     rows = []
     for key, name, nodal in (("P3", "Thrust, MN", True), ("P2", "Torque, MN m", True), ("F1", "Tip deflection, flapwise, m", True),
                              ("D3", "Change of thrust due to flexibility, % of rigid", True),
@@ -712,10 +713,10 @@ def chapter_coupled() -> None:
                              ("W1", "Twist at 0.6 R, deg", True), ("W2", "Twist at 0.8 R, deg", True), ("W3", "Twist at 0.95 R, deg", True)):
         row = dict(quantity=name)
         for mesh in ("N20", "N30"):
-            r = pick(box[mesh], key, nodal)
-            ref, cut, bx = r["q0_0R"], r[mesh]["cut"]["value"], r[mesh]["box"]["value"]
+            r = pick(read_box[mesh.lower()], key, nodal)
+            ref, cut, bx = r["q0_0R"], r["cut"]["value"], r["box"]["value"]
             row["openfast"] = round(ref, 3 if abs(ref) < 5 and key[0] == "P" else 2)
-            for reading, v in (("flat_cut", cut), ("box_skin", bx)):
+            for reading, v in (("box_cut", bx), ("flat_cut", cut)):
                 gap = f"{round(pct(v, ref), 1) or 0.0:+.1f} %".replace("+0.0", "0.0") if key in ("P3", "P2", "F1") else f"{v - ref:+.2f}"
                 row[f"{reading}_{mesh.lower()}"] = f"{v:.3f} ({gap})" if key == "P3" else f"{v:.2f} ({gap})"
         rows.append(row)
@@ -727,7 +728,7 @@ def chapter_coupled() -> None:
                             ("D3", "Change of thrust due to flexibility", "% of rigid"), ("W1", "Twist at 0.6 R", "deg"),
                             ("W2", "Twist at 0.8 R", "deg"), ("W3", "Twist at 0.95 R", "deg")):
         v = pick(main, key)["values"]
-        a, b = v["cut_n20"], v["cut_n30"]
+        a, b = v["n20"], v["n30"]
         delta = key[0] == "D"
         rows.append(dict(quantity=name, unit=unit, n20=f"{a:.4g}", n30=f"{b:.4g}", difference=f"{b - a:+.2g}",
                          relative_pct="" if delta else round(100 * (b - a) / abs(b), 2), criterion="0.2 points" if delta else "1 %",
@@ -746,7 +747,7 @@ def chapter_coupled() -> None:
     parts = ((0.0, 0.4), (0.4, 0.7), (0.7, 0.85), (0.85, 1.0), (0.0, 1.0))
     rows = [dict(part=f"{a:g} to {b:g} R" if (a, b) != (0.0, 1.0) else "whole blade") for a, b in parts]
     for column, source, rigid in (("openfast", "OpenFAST", "OpenFAST"), ("n20", "N20", "this code"), ("n30", "N30", "this code"),
-                                  ("box_n20", "N20 box", "this code")):
+                                  ("skin_n20", "N20 skin", "this code")):
         r, flexible = curve(loads, "radius_m", "normal_N_m", source=source, rotor="flexible")
         _, stiff = curve(loads, "radius_m", "normal_N_m", source=rigid, rotor="rigid")
         for row, (a, b) in zip(rows, parts):
@@ -785,8 +786,8 @@ def from_runs() -> None:
 
     runs = Path(os.environ.get("COUPLED_RUNS") or Path(os.environ["SCRATCH"]) / "l5_twoway")
     turn, hub = 60 / 7.56, 3.97
-    ours = {"N20": "t126/cut_n20-11800099", "N30": "t126/cut_n30-11800097", "N20 box": "t135/box_n20-11801338", "N30 box": "t135/box_n30-11801339"}
-    means = {"N20": "t128/cut_n20", "N30": "t128/cut_n30", "N20 box": "t135/box_n20", "N30 box": "t135/diagnostic_n30/box_n30"}
+    ours = {"N20": "boxcut/boxcut_n20-11803917", "N30": "boxcut/boxcut_n30-11803919", "N20 skin": "t126/cut_n20-11800099", "N30 skin": "t126/cut_n30-11800097"}
+    means = {"N20": "boxcut/read/boxcut_n20/boxcut_n20", "N30": "boxcut/read/boxcut_n30/boxcut_n30", "N20 skin": "t128/cut_n20", "N30 skin": "t128/cut_n30"}
     loads, twist, bend, history, ripple = [], [], [], [], {}
 
     def add_loads(source, rotor, r, alpha, normal, tangential):
@@ -816,7 +817,7 @@ def from_runs() -> None:
     add_loads("this code, AeroDyn tables", "rigid", around[0].r, *(np.mean([getattr(a, k) for a in around], axis=0) for k in ("alpha", "Np", "Tp")))
 
     def turn_statistics(source, t, values):
-        if source.endswith("box"):
+        if source.endswith("skin"):
             return
         for name, v in values.items():
             now, before = v[(t > 60 - turn + 1e-6)], v[(t > 60 - 2 * turn + 1e-6) & (t <= 60 - turn + 1e-6)]
@@ -1306,7 +1307,7 @@ OTHER_STUDIES = (
      "**suggests a cause**, no more. Their rigid rotor gives less power with BEM than with a vortex wake, ours gives more than Zhou et al.; IEA Wind Task 47 finds a loss of 3 % at most; and our own test with a vortex wake was not conclusive"),
     ("Edgewise tip deflection 14.7 % larger than in Zhou et al.", "IEA Wind Task 47 (2025): this turbine at 7.5 m/s", "the codes give 0.35 m to 0.86 m at the tip; most of those with a linear modal blade are among the lowest",
      "**context only**. The quantity depends strongly on the model and the blade data"),
-    ("Section twist 0.6 deg from OpenFAST", "IEA Wind Task 47 (2025)", "codes with torsion give -1.9 to -3.1 deg at the tip and about -1.2 to -2.0 deg at 0.8 R",
+    ("Section twist 0.5 to 0.8 deg from OpenFAST", "IEA Wind Task 47 (2025)", "codes with torsion give -1.9 to -3.1 deg at the tip and about -1.2 to -2.0 deg at 0.8 R",
      "**context only**. The codes disagree by more than our difference; that does not make ours right"),
     ("Under a tip moment the shell twists 18 % more than the beam, on average along the span", "Tavares et al. (2022): 43 m blade", "under a tip moment, shells on the middle surface, like ours, twist 11 % (quadratic elements) to 19 % (linear) more than solids. Shells on the outer surface twist 30 % to 35 % more, mostly because the software makes the drilling rotation too soft. With the thickness of the solid model corrected, 5 % to 12 % remain for the middle surface (our arithmetic; the paper states 5 %)",
      "**supports** the direction. Their reference is a solid model, ours is a beam"),
@@ -1392,7 +1393,7 @@ def chapter_summary() -> None:
         ("5", "Rotating beam, frequencies", "beam equation", len(rot), top(rot, "frequency_error_pct"), "2", "pass"),
         ("5", "Torsional divergence, two-way", "closed form", len(an), top(an, "tip_error_pct"), "2 to 10", "pass"),
         ("6", "Coupled rotor: power, torque, thrust, tip deflections", "OpenFAST with BeamDyn", 2 * len(co), both(co), "5",
-         "pass, partly by cancellation"),
+         f"{2 * fails(co)} of {2 * len(co)} fail"),
         ("6", "Coupled rotor: section twist at 0.6 and 0.8 R", "OpenFAST with BeamDyn", 2 * len(tw), both(tw), "5", f"{2 * fails(tw)} of {2 * len(tw)} fail"),
         ("6", "Coupled and rigid rotor, no tilt or cone, with weight", "Zhou et al. 2025", 2 * len(zh), both(zh), "5",
          f"{2 * fails(zh)} of {2 * len(zh)} fail"),
@@ -1800,7 +1801,7 @@ TABLES = {
         ("Our error, %", "our_edge_error_pct"), ("Thrust, MN", "thrust_MN"), ("Our error, %", "our_thrust_error_pct"),
         ("Torque, MN m", "torque_MNm"), ("Our error, %", "our_torque_error_pct"), ("Change of thrust, %", "thrust_change")]),
     "coupled_load_split": ("coupled_load_split", None, [
-        ("Part of the blade", "part"), ("OpenFAST", "openfast"), ("N20", "n20"), ("N30", "n30"), ("Box reading, N20", "box_n20")]),
+        ("Part of the blade", "part"), ("OpenFAST", "openfast"), ("N20", "n20"), ("N30", "n30"), ("Whole skin, N20", "skin_n20")]),
     "coupled_deflection_errors": ("coupled_deflection_errors", None, [
         ("Radius over tip radius", "station"), ("Flap, OpenFAST, m", "flap_openfast_m"), ("Flap, N20, m", "flap_n20_m"), ("Error, %", "flap_n20_error_pct"),
         ("Edge, OpenFAST, m", "edge_openfast_m"), ("Edge, N20, m", "edge_n20_m"), ("Error, %", "edge_n20_error_pct")]),
@@ -1814,8 +1815,8 @@ TABLES = {
         ("Source", "source"), ("Tip flap, m", "flap_m"), ("Tip edge, m", "edge_m"), ("Tip twist, deg", "twist_deg"),
         ("Change of thrust, %", "thrust_change"), ("Change of power, %", "power_change")]),
     "coupled_twist_reading": ("coupled_twist_reading", None, [
-        ("Quantity", "quantity"), ("OpenFAST", "openfast"), ("Default, N20", "flat_cut_n20"), ("Box, N20", "box_skin_n20"),
-        ("Default, N30", "flat_cut_n30"), ("Box, N30", "box_skin_n30")]),
+        ("Quantity", "quantity"), ("OpenFAST", "openfast"), ("Box (default), N20", "box_cut_n20"), ("Whole skin, N20", "flat_cut_n20"),
+        ("Box (default), N30", "box_cut_n30"), ("Whole skin, N30", "flat_cut_n30")]),
     "coupled_meshes": ("coupled_meshes", None, [
         ("Quantity", "quantity"), ("Unit", "unit"), ("N20", "n20"), ("N30", "n30"), ("N30 minus N20", "difference"),
         ("Relative, %", "relative_pct"), ("Criterion", "criterion"), ("Result", "status")]),

@@ -17,7 +17,8 @@ one number describes it.
 
 ## Configuration
 
-Everything is as in [chapter 6](06-coupled-rotor.md#configuration), including the two meshes N20 and N30, except the wind.
+Everything is as in [chapter 6](06-coupled-rotor.md#configuration), including the two meshes N20 and N30, except the wind and the twist reading. **These runs were made with
+`twist_estimator: flat_cut`, the default at the time, and have not been repeated with the present default.**
 
 | | |
 |---|---|
@@ -252,9 +253,9 @@ cannot follow it. One of their examples is the blade of this turbine.
 
 So the difference in twist between our blade and OpenFAST has two parts. The larger one, a half to two thirds, is **the missing geometric nonlinearity**: 0.10 deg at 0.6 R and 0.16 deg at
 0.8 R. The rest, 0.05 to 0.12 deg depending on whether the static or the coupled twist of the shell is used, is the difference between the shell and a linear beam: the shell also twists when it is bent flapwise. We attribute that to the taper of the blade, which the
-beam sections do not represent ([chapter 6](06-coupled-rotor.md#why-the-agreement-is-partly-luck)); a separate calculation supports it at 0.6 R only.
+beam sections do not represent ([chapter 6](06-coupled-rotor.md#why-our-blade-twists-less)); a separate calculation supports it at 0.6 R only.
 
-The cancellation of chapter 6 does not help here. There, the bending of the thin trailing panel, as linear theory gives it, turned the outer sections nose-down and offset part of the missing
+The compensation that the whole-skin reading gives in chapter 6 does not help here. There, the bending of the thin trailing panel, as linear theory gives it, turned the outer sections nose-down and offset part of the missing
 nonlinear twist. That panel is bent mainly by the load that makes the pitching moment, and this load hardly oscillates: 2.3 %, against 11.5 % for the flapwise load.
 
 **Beyond 0.8 R our curve is not smooth.** The same dips appear on both meshes at the same stations, so they are not numerical noise. The one at 0.88 R is also present in the static twist of

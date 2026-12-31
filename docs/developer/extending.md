@@ -86,7 +86,7 @@ Tests: `tests/software/test_structural_cases_from_file.py` runs small cases from
 3. Decide what a strip does when the estimator cannot be evaluated there. The existing ones fall back to `ring`, name the strips in a warning, and record
    it in `bem_twist_estimator.json`. Keep it that way.
 
-Tests, following `tests/validation/bem/test_twist_estimator_flat_cut.py`:
+Tests, following `tests/validation/bem/test_twist_estimator_box_cut.py`:
 
 | Test | Expected |
 |---|---|

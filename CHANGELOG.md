@@ -7,11 +7,14 @@ so name the commit you used when you report a result. This file begins with the 
 
 ### Changed: results of an old case file can differ
 
+**The section twist is now read from the box between the shear webs** (`box_cut`, 31 December 2026). On the IEA 15 MW rotor at rated wind this raises thrust by 2 %, power by 1 % and the tip flap
+deflection by 5 %. The results are further from OpenFAST than before; [Known limits](docs/theory/limits.md#3-what-this-does-to-the-rotor) says why we prefer them. For a few days in December the default was `flat_cut`.
+
 The options used in the validated coupled runs are now the defaults. **To keep the previous behaviour, write the old value into the file:**
 
 | Key | File | Before | Now | To keep the old behaviour |
 |---|---|---|---|---|
-| `bem.twist_estimator` | aerodynamics | `ring` | `flat_cut`: the section rotation is read on a flat cut of the skin | `twist_estimator: ring` |
+| `bem.twist_estimator` | aerodynamics | `ring`, then `flat_cut` | `box_cut`: the section rotation is read from the box between the webs | `twist_estimator: ring` or `flat_cut` |
 | `bem.deformed_precurve` | aerodynamics | `false` | `true`: the BEM sees the flapwise deflection | `deformed_precurve: false` |
 | `bem.cone_structure` | both | `false` | `true`: the blade mesh is coned by `bem.precone`. No effect without precone | `cone_structure: false`, in **both** files |
 | `skin_reference` of the blade mesh | aerodynamics | `oml`, the outer surface | `mid`, the mid-surface, as in the structure file | `skin_reference: oml` |
@@ -40,7 +43,7 @@ The Python class `GmshBladeMesh` itself still has no web thickness floor; the ne
 
 ### Added
 
-- Options `bem.twist_estimator: flat_cut` and `bem.deformed_moment_axis`. The second lets the pitching moment follow the deformed blade; off by default.
+- Options `bem.twist_estimator: flat_cut` and `box_cut`, and `bem.deformed_moment_axis`. The second lets the pitching moment follow the deformed blade; off by default.
 - Warnings for input that has no effect: unknown keys in both files, solver options that nothing reads, rotor data that differ from the blade file, and
   `include_spin_softening: false`, which also removes the Coriolis term.
 - `bem_unread_case_keys.json` and `bem_twist_estimator.json` record how the aerodynamics file was understood.

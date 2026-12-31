@@ -11,8 +11,8 @@ record is in [the two-way validation](../records/validation_l5_two_way.md).
 | Limit | Affects | Size |
 |---|---|---|
 | [1. No geometric nonlinearity](#1-no-geometric-nonlinearity) | section twist, thrust | 0.21 deg at 0.6 R, 0.36 deg at 0.8 R |
-| [2. Thin trailing panel outboard](#2-the-thin-trailing-panel-outboard) | section twist beyond 0.7 R, thrust | about 1 deg at 0.9 R to 0.95 R |
-| [3. Limits 1 and 2 partly cancel](#3-the-two-limits-partly-cancel) | thrust, torque, flap | tip flap error 4.4 % with both, 9.7 % without the second |
+| [2. Thin trailing panel outboard](#2-the-thin-trailing-panel-outboard) | shape of the skin beyond 0.7 R; the twist only if read from the whole skin | about 1 deg at 0.9 R to 0.95 R |
+| [3. What this does to the rotor](#3-what-this-does-to-the-rotor) | thrust, torque, flap | tip flap 9.7 % too large, thrust 4.9 % |
 | [4. Quasi-steady aerodynamics](#4-quasi-steady-aerodynamics) | phase of periodic loads | 5.6 deg at once per revolution |
 | [5. Periodic loads on the flexible blade](#5-periodic-loads-on-the-flexible-blade) | oscillating thrust and flap in wind shear | +14 % and +25 %, on both meshes |
 | [6. What has been validated](#6-what-has-been-validated-and-what-has-not) | transients, gusts, turbulence, whole turbine | not modelled or not validated |
@@ -62,34 +62,34 @@ blade, at 20 % of the load, the panel 105 m from the root moved about three time
 against 55 / 57 mm) and the trailing edge went to the other side, while the box between the webs kept its shape within about
 1 mm. At 30 % and 50 % of the load no stable state was found, so the deflection at full load is not known.
 
-It matters because the default section twist is read from the whole skin and so includes the panel's movement: about 1 deg of
-additional nose-down twist at 0.9 R to 0.95 R. Reading only the box between the webs (`box_skin`) avoids the panel, but the
-webs end before the tip, and what the correct aerodynamic twist of such a deformed section would be is a separate question.
+The BEM needs one twist angle for each section, so it matters what is read. `flat_cut` reads the whole skin and counts the movement of the panel as about 1 deg of additional nose-down twist at 0.9 R to
+0.95 R. The default, `box_cut`, reads only the box between the shear webs, the part that keeps its shape. The reason is that the lift and drag tables
+belong to the undeformed airfoil. What the deformed panel does to the air is neglected; we have not shown that it is small.
 
-**In practice:** do not use the section twist outboard of about 0.7 R as a result. At 0.95 R, no reading of the section twist
-converged with mesh refinement.
+The webs end before the tip. From one chord inboard of their end, `box_cut` is a straight line between the last box section and the closed tip. Holding the last box value to the tip instead changes the tip flap deflection
+by 0.8 % and the change of thrust by 0.24 points.
 
-## 3. The two limits partly cancel
+**In practice:** do not use skin deflections near the trailing edge outboard of about 0.7 R. Do not use the section twist outboard of 0.94 R as a result: it is an interpolation.
 
-The first limit leaves out nose-down twist, which makes the blade carry too much load. The second adds nose-down twist near the tip,
-which unloads it. In integrated quantities they compensate in part. The comparison below replaces the default twist reading
-with `box_skin`, which removes the second effect and leaves the first (coarser mesh, 20 elements along the chord):
+## 3. What this does to the rotor
 
-| Quantity | OpenFAST | Default (`flat_cut`) | With `box_skin` |
+The nose-down twist that the first limit leaves out makes the blade carry too much load. With the default reading nothing hides it. With the whole-skin reading, the movement of the panel unloads the tip
+and compensates in part (coarser mesh, 20 elements along the chord):
+
+| Quantity | OpenFAST | Default (`box_cut`) | With `flat_cut` |
 |---|---|---|---|
-| Rotor thrust | 2.175 MN | 2.232 MN (+2.6 %) | 2.281 MN (+4.9 %) |
-| Tip flap deflection | 13.61 m | 14.20 m (+4.4 %) | 14.93 m (+9.7 %) |
-| Change of thrust due to flexibility | -12.4 % | -10.8 % | -8.8 % |
-| Change of torque due to flexibility | -3.8 % | -4.1 % | -3.1 % |
+| Rotor thrust | 2.175 MN | 2.281 MN (+4.9 %) | 2.232 MN (+2.6 %) |
+| Rotor torque | 19.29 MN m | 19.50 MN m (+1.1 %) | 19.28 MN m (0.0 %) |
+| Tip flap deflection | 13.61 m | 14.92 m (+9.7 %) | 14.20 m (+4.4 %) |
+| Change of thrust due to flexibility | -12.4 % | -8.8 % | -10.8 % |
+| Change of torque due to flexibility | -3.8 % | -3.1 % | -4.1 % |
 
 The last two rows compare the flexible rotor with the rigid one, in percent of the rigid value. For our model they use the sum
 of the nodal forces on the deformed blade.
 
-**About half of the agreement in the thrust change, and the fact that the tip flap error stays below 5 %, depend on this
-compensation.** The default configuration reproduces the integrated response of this blade at this operating point. It does
-not follow that its twist distribution is right, or that the errors will cancel equally well for another blade, another wind
-speed or another laminate. We recommend running both estimators: the difference between them indicates how much the
-trailing panel matters in your case.
+**`flat_cut` is closer to OpenFAST, and that is not a reason to prefer it.** The agreement comes from two errors of opposite sign, which need not cancel for another blade, another wind
+speed or another laminate. It was the default until 31 December 2026, and the results in wind shear below and the comparison with Zhou et al. in the report were made with it. We recommend running both
+readings: the difference between them indicates how much the trailing panel matters in your case.
 
 The reference has a limit of its own. Its beam sections contain no coupling between bending and twist, while the taper of the
 blade produces some. At 0.6 R this accounts for about 0.36 deg of the difference: the shell twists less nose-down than

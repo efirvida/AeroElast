@@ -1,0 +1,14 @@
+== iea15
+iea15 coupling mesh 33091 nodes
+WARNING:aeroelast.solvers.bem.fsi_participant:BEM twist estimator box_cut: no box is cut at the centre of strips [0]; they read the ring estimator
+iea15 reads box_cut | default (bem.twist_estimator absent) | strips 53 | read the ring: (0,)
+iea15 reads box_cut | default (bem.twist_estimator absent) | strips 53 | read the ring: (0,)
+== task47
+task47 coupling mesh 33091 nodes
+WARNING:aeroelast.solvers.bem.fsi_participant:BEM twist estimator box_cut: no box is cut at the centre of strips [0]; they read the ring estimator
+task47 reads box_cut | default (bem.twist_estimator absent) | strips 53 | read the ring: (0,)
+task47 reads box_cut | default (bem.twist_estimator absent) | strips 53 | read the ring: (0,)
+== iea22
+iea22 coupling mesh 41981 nodes
+iea22 box cut from 7.03 to 128.43 m, tip section 136.96 m; strips without a box: []
+iea22 box cut from 7.03 to 128.43 m, tip section 136.96 m; strips without a box: []

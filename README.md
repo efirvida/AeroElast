@@ -131,16 +131,15 @@ last revolution, two meshes:
 
 | Quantity | Difference |
 |---|---:|
-| Power, torque | below 0.1 % |
-| Thrust | +2.7 % |
-| Flapwise tip deflection | +4.3 % |
-| Edgewise tip deflection | below 0.2 % |
-| Section twist at 60 % and 80 % of the radius | 0.6 deg |
+| Power, torque | +1.1 % |
+| Thrust | +4.9 % |
+| Flapwise tip deflection | **+9.7 %**, outside the 5 % |
+| Edgewise tip deflection | +2.9 % |
+| Section twist at 60 % and 80 % of the radius | 0.5 and 0.8 deg less nose-down |
 
-> **Read these numbers with care.** The changes of thrust, torque and flap deflection caused by the flexibility of the blade agree partly
-> because two limits of the linear shell act in opposite directions: it misses a nose-down twist that appears at large
-> deflection, and it bends the thin trailing panel near the tip far beyond the range of linear theory. The twist distribution is therefore *not*
-> validated, and the errors need not cancel for another blade or wind speed. [Known limits](docs/theory/limits.md) gives the
+> **Read these numbers with care.** The shell is linear and misses a nose-down twist that appears at large deflection, so the blade keeps too much load and bends too far. The twist
+> distribution is *not* validated. An earlier default read the twist from the whole skin and gave 4.4 % in flap, but only because the unrealistic bending of the thin trailing panel, which it counted as twist, made up for part of
+> what is missing. The present default reads the box between the shear webs. [Known limits](docs/theory/limits.md) gives the
 > size of each effect and a checklist to go through before you trust a result.
 
 **The same rotor in wind shear: outside the criterion.** With a power-law wind profile (exponent 0.2) the loads of a blade oscillate once per

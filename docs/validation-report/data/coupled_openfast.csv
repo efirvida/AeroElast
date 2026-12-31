@@ -2,8 +2,8 @@ rotor,quantity,unit,openfast,n20,n30,n20_error_pct,n30_error_pct,tolerance_pct,s
 rigid,Power,MW,15.884,15.831,15.831,-0.34,-0.34,5,pass
 rigid,Torque,MN m,20.064,19.996,19.996,-0.34,-0.34,5,pass
 rigid,Thrust,MN,2.484,2.489,2.489,0.21,0.21,5,pass
-flexible,Power,MW,15.274,15.267,15.27,-0.05,-0.03,5,pass
-flexible,Torque,MN m,19.293,19.284,19.288,-0.05,-0.03,5,pass
-flexible,Thrust,MN,2.175,2.232,2.233,2.63,2.68,5,pass
-flexible,"Tip deflection, flapwise",m,13.608,14.202,14.197,4.37,4.33,5,pass
-flexible,"Tip deflection, edgewise",m,-1.434,-1.432,-1.434,-0.15,-0.04,5,pass
+flexible,Power,MW,15.274,15.438,15.434,1.08,1.05,5,pass
+flexible,Torque,MN m,19.293,19.501,19.495,1.08,1.05,5,pass
+flexible,Thrust,MN,2.175,2.281,2.279,4.88,4.77,5,pass
+flexible,"Tip deflection, flapwise",m,13.608,14.922,14.882,9.66,9.36,5,FAIL
+flexible,"Tip deflection, edgewise",m,-1.434,-1.477,-1.476,2.94,2.9,5,pass

@@ -526,8 +526,8 @@ def analytic_divergence() -> None:
 
 # source in the data -> (label, colour, line, marker)
 COUPLED = {"OpenFAST": ("OpenFAST, BeamDyn", "black", "-", None), "N20": ("this code, N20", BLUE, "-", "o"),
-           "N30": ("this code, N30", ORANGE, "--", "s"), "N20 box": ("box reading, N20", GREEN, "-", "^"),
-           "N30 box": ("box reading, N30", PURPLE, "--", "v")}
+           "N30": ("this code, N30", ORANGE, "--", "s"), "N20 skin": ("whole-skin reading, N20", GREEN, "-", "^"),
+           "N30 skin": ("whole-skin reading, N30", PURPLE, "--", "v")}
 RADIUS = 120.97
 
 
@@ -570,7 +570,7 @@ def coupled_loads() -> None:
             ax.plot(col(own, "radius_m") / RADIUS, scale * col(own, key), "o" if rotor == "flexible" else "s", color=BLUE if rotor == "flexible" else ORANGE,
                     ms=4, mfc="white", label=f"this code, {rotor}")
         for source, rigid, c, ls, m, name in (("OpenFAST", "OpenFAST", "black", "-", None, "OpenFAST"), ("N20", "this code", BLUE, "-", "o", "this code, N20"),
-                                              ("N20 box", "this code", GREEN, "-", "^", "box reading, N20")):
+                                              ("N20 skin", "this code", GREEN, "-", "^", "whole-skin reading, N20")):
             bend, stiff = pick(source, "flexible"), pick(rigid, "rigid")
             bx.plot(col(stiff, "radius_m") / RADIUS, scale * (col(bend, key) - col(stiff, key)), ls, color=c, marker=m, ms=3.5, lw=1.4, label=name)
         tables = pick("this code, AeroDyn tables", "rigid")
@@ -596,7 +596,7 @@ def coupled_deflection() -> None:
     data = {k: [r for r in rows if r["source"] == k] for k in COUPLED}
     ref = data["OpenFAST"]
     for j, (key, label) in enumerate((("flap_m", "flapwise deflection, m (positive: downwind)"), ("edge_m", "edgewise deflection, m"))):
-        for source in ("OpenFAST", "N20", "N30", "N20 box"):
+        for source in ("OpenFAST", "N20", "N30", "N20 skin"):
             name, c, ls, m = COUPLED[source]
             x, y = col(data[source], "radius_m"), col(data[source], key)
             axes[0, j].plot(x / RADIUS, y, ls, color=c, marker=m, ms=3, markevery=3, lw=2 if m is None else 1.2, label=name)
@@ -626,7 +626,7 @@ def coupled_history() -> None:
         axes[i, 0].set_ylabel(label)
         axes[i, 0].set_xlim(0, 30)
         axes[i, 1].set_xlim(60 - 2 * 60 / 7.56, 60)
-        late = [float(r[key]) for r in rows if float(r["time_s"]) > 44 and "box" not in r["source"]]
+        late = [float(r[key]) for r in rows if float(r["time_s"]) > 44 and "skin" not in r["source"]]
         pad = 0.15 * (max(late) - min(late))
         axes[i, 1].set_ylim(min(late) - pad, max(late) + pad)
         axes[i, 0].legend(fontsize=9, loc="lower right")

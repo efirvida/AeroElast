@@ -1,11 +1,11 @@
 quantity,unit,n20,n30,difference,relative_pct,criterion,status
-Power,MW,15.27,15.27,+0.0028,0.02,1 %,pass
-Torque,MN m,19.28,19.29,+0.0036,0.02,1 %,pass
-Thrust,MN,2.232,2.233,+0.00097,0.04,1 %,pass
-"Tip deflection, flapwise",m,14.2,14.2,-0.0049,-0.03,1 %,pass
-"Tip deflection, edgewise",m,-1.432,-1.434,-0.0016,-0.11,1 %,pass
-Change of torque due to flexibility,% of rigid,-4.14,-4.122,+0.018,,0.2 points,pass
-Change of thrust due to flexibility,% of rigid,-10.79,-10.76,+0.037,,0.2 points,pass
-Twist at 0.6 R,deg,-0.387,-0.386,+0.001,0.27,1 %,pass
-Twist at 0.8 R,deg,-1.96,-1.941,+0.02,1.02,1 %,FAIL
-Twist at 0.95 R,deg,-4.229,-4.214,+0.014,0.34,1 %,pass
+Power,MW,15.44,15.43,-0.0047,-0.03,1 %,pass
+Torque,MN m,19.5,19.49,-0.0059,-0.03,1 %,pass
+Thrust,MN,2.281,2.279,-0.0022,-0.1,1 %,pass
+"Tip deflection, flapwise",m,14.92,14.88,-0.04,-0.27,1 %,pass
+"Tip deflection, edgewise",m,-1.477,-1.476,+0.0006,0.04,1 %,pass
+Change of torque due to flexibility,% of rigid,-3.087,-3.114,-0.027,,0.2 points,pass
+Change of thrust due to flexibility,% of rigid,-8.774,-8.869,-0.094,,0.2 points,pass
+Twist at 0.6 R,deg,-0.4378,-0.4378,-5.2e-05,-0.01,1 %,pass
+Twist at 0.8 R,deg,-1.745,-1.768,-0.022,-1.25,1 %,FAIL
+Twist at 0.95 R,deg,-3.067,-3.093,-0.026,-0.84,1 %,pass

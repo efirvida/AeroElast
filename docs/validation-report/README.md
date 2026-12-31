@@ -31,7 +31,7 @@ Three rules follow, and the chapters keep to them.
 
 - **A difference is not automatically our error.** It can come from this code, from the reference or its input data, or from the comparison. Each chapter says which, where we could find out, and says so where we could not. "Error" in the
   tables means the difference from the reference.
-- **Agreement is not proof.** Two codes can agree by a cancellation, as in chapter 6, or share an assumption.
+- **Agreement is not proof.** Two codes can agree by a cancellation, as our earlier twist reading did in chapter 6, or share an assumption.
 - **"Validated" is used here in this limited sense:** compared with exact solutions or independent codes, within a tolerance fixed beforehand. In the stricter usage of engineering standards, where validation means comparison with
   experiments, this work is verification and code-to-code comparison, and the validation of the blade and rotor model is still to be done.
 
@@ -60,8 +60,8 @@ table gives the worst error in amplitude.
 | 4 | Rigid rotor, performance table | WISDEM (same method, not independent) | 14 | 3.29 | 5 | agrees, not counted as validation |
 | 5 | Rotating beam, frequencies | beam equation | 2 | 0.59 | 2 | pass |
 | 5 | Torsional divergence, two-way | closed form | 6 | 4.37 | 2 to 10 | pass |
-| 6 | Coupled rotor: power, torque, thrust, tip deflections | OpenFAST with BeamDyn | 10 | 4.37 | 5 | pass, partly by cancellation |
-| 6 | Coupled rotor: section twist at 0.6 and 0.8 R | OpenFAST with BeamDyn | 4 | 60.20 | 5 | 4 of 4 fail |
+| 6 | Coupled rotor: power, torque, thrust, tip deflections | OpenFAST with BeamDyn | 10 | 9.66 | 5 | 2 of 10 fail |
+| 6 | Coupled rotor: section twist at 0.6 and 0.8 R | OpenFAST with BeamDyn | 4 | 54.90 | 5 | 4 of 4 fail |
 | 6 | Coupled and rigid rotor, no tilt or cone, with weight | Zhou et al. 2025 | 14 | 14.71 | 5 | 2 of 14 fail |
 | 7 | Rigid blade in wind shear, one airfoil model | AeroDyn, quasi-steady airfoils | 2 | 1.61 | 5 and 2.9 deg | pass |
 | 7 | Rigid blade in wind shear, different airfoil models | AeroDyn, unsteady airfoils | 2 | 2.25 | 5 and 2.9 deg | 2 of 2 fail, by phase |
@@ -82,8 +82,8 @@ is torsion: under a tip moment the shell twists 17.64 % more than its reference 
 [Chapter 3](03-blade-structure.md) gives the size and origin of each failure, and its effect on rotor torque and thrust where that
 was measured: below 1 % at the rated point of the 15 MW rotor.
 
-**The coupled rotor passes with a reservation.** At rated wind its mean power, torque, thrust and tip deflections are within 5 % of OpenFAST. The
-twist of its sections is not, and the agreement in thrust and flapwise deflection depends partly on two errors that cancel. Against a published
+**The coupled rotor passes in part.** At rated wind its mean power, torque, thrust and edgewise tip deflection are within 5 % of OpenFAST. The flapwise tip deflection is 9 % to 10 % too large, because
+the sections twist 0.5 to 0.8 deg less nose-down and the blade keeps more load. An earlier way of reading the twist gave 4.4 % in flap, by two errors that partly cancelled; we replaced it. Against a published
 second study the edgewise deflection is 14.7 % too large, because of different blade data, different loads or both, which we could not separate. [Chapter 6](06-coupled-rotor.md) gives the details.
 
 **The coupled rotor fails in wind shear.** The part of the load that oscillates once per revolution is 14 % too large in thrust and 25 % too large in
