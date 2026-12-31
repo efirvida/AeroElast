@@ -252,17 +252,42 @@ def test_window_and_the_two_sections_of_the_outer_part(box):
 
 # -- C5 and the key -------------------------------------------------------------------------------------------------
 def test_default_and_key():
-    assert BEMConfig.__dataclass_fields__["twist_estimator"].default == "flat_cut"
-    assert fp.twist_estimator_mode({}) == fp.TWIST_ESTIMATOR_DEFAULT == "flat_cut"
+    assert BEMConfig.__dataclass_fields__["twist_estimator"].default == "box_cut"
+    assert fp.twist_estimator_mode({}) == fp.TWIST_ESTIMATOR_DEFAULT == "box_cut"
     assert fp.twist_estimator_mode({"twist_estimator": "box_cut"}) == "box_cut"
     with pytest.raises(ValueError, match="deformed_twist"):
         fp.twist_estimator_mode({"twist_estimator": "box_cut", "deformed_twist": False})
 
 
-@pytest.mark.parametrize("cfg", [{}, {"twist_estimator": "ring"}, {"twist_estimator": "box_skin"}])
+@pytest.mark.parametrize("cfg", [{"twist_estimator": "flat_cut"}, {"twist_estimator": "ring"}, {"twist_estimator": "box_skin"}])
 def test_other_estimators_build_no_box_cut(cfg, monkeypatch):
     monkeypatch.setattr(fp.BEMFSIParticipant, "_init_box_cut", lambda self: pytest.fail("box_cut built without its key"))
     assert _participant(cfg).box_cut_fallback_strips == ()
+
+
+def test_absent_key_is_the_explicit_box_cut_bit_for_bit():
+    absent, explicit = _participant({}), _participant({"twist_estimator": "box_cut"})
+    assert (absent.twist_estimator_effective, absent.twist_estimator_reason) == ("box_cut", fp.TWIST_ESTIMATOR_REASON_DEFAULT)
+    assert absent.box_cut_fallback_strips == explicit.box_cut_fallback_strips
+    for a, b in zip(absent._strip_cut_operators, explicit._strip_cut_operators, strict=True):
+        assert (a is None) == (b is None)
+        if a is not None:
+            np.testing.assert_array_equal(a[0], b[0])
+            np.testing.assert_array_equal(a[1], b[1])
+
+
+@pytest.mark.parametrize(("missing", "word"), [({"webs": False}, "shear webs"), ({"tip_cap": False}, "TipCapEls")])
+def test_absent_key_without_a_box_reads_the_flat_cut_by_name(missing, word, caplog):
+    with caplog.at_level("WARNING"):
+        absent = _participant({}, **missing)
+    flat = _participant({"twist_estimator": "flat_cut"}, **missing)
+    assert (absent.twist_estimator_effective, absent.twist_estimator_reason) == ("flat_cut", fp.TWIST_ESTIMATOR_REASON_NO_BOX)
+    assert any("flat_cut is read instead" in r.getMessage() and word in r.getMessage() for r in caplog.records)
+    assert absent.flat_cut_fallback_strips == flat.flat_cut_fallback_strips
+    for a, b in zip(absent._strip_cut_operators, flat._strip_cut_operators, strict=True):
+        assert (a is None) == (b is None)
+        if a is not None:
+            np.testing.assert_array_equal(a[1], b[1])
 
 
 def test_blade_without_webs_is_refused():

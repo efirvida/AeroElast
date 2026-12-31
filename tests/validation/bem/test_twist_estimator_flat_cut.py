@@ -180,11 +180,11 @@ def _twist_rate(p):
 def test_key_values_and_refusals():
     from aeroelast.core.config import BEMConfig
 
-    assert BEMConfig.__dataclass_fields__["twist_estimator"].default == "flat_cut"
+    assert BEMConfig.__dataclass_fields__["twist_estimator"].default == "box_cut"
     assert "flat_cut" in fp.TWIST_ESTIMATORS
     assert fp.twist_estimator_mode({"twist_estimator": "flat_cut"}) == "flat_cut"
-    assert fp.twist_estimator_mode({}) == "flat_cut"
-    assert fp.twist_estimator_mode({"deformed_twist": False}) == "flat_cut"  # legal: no estimator acts
+    assert fp.twist_estimator_mode({}) == "box_cut"
+    assert fp.twist_estimator_mode({"deformed_twist": False}) == "box_cut"  # legal: no estimator acts
     with pytest.raises(ValueError, match="deformed_twist"):
         fp.twist_estimator_mode({"twist_estimator": "flat_cut", "deformed_twist": False})
 
@@ -248,7 +248,7 @@ def test_mesh_without_elements_raises():
 
 
 # ---------------------------------------------------------------------------------------------------------------
-# Part C: the key absent (T127)
+# Part C: the key absent (T127). This stub has no shear web, so the default box_cut falls back to flat_cut by name.
 # ---------------------------------------------------------------------------------------------------------------
 LOGGER = "aeroelast.solvers.bem.fsi_participant"
 
@@ -304,7 +304,8 @@ def test_a_mesh_no_strip_centre_cuts_is_named_ring_not_flat_cut(cfg, caplog):
         p._init_twist_estimator()
     assert p.flat_cut_fallback_strips == tuple(range(7))
     assert (p.twist_estimator_effective, p.twist_estimator_reason) == ("ring", fp.TWIST_ESTIMATOR_REASON_NO_STRIP_CUT)
-    assert len([r for r in caplog.records if r.levelno >= logging.WARNING]) == 1  # the strip rule's own
+    named = [r.getMessage() for r in caplog.records if r.levelno >= logging.WARNING]
+    assert len(named) == (1 if cfg else 2)  # the strip rule's own; with the key absent also "no box on this mesh"
     ring = _cut_stub({"twist_estimator": "ring"}, offset=1.0e3)
     ring._init_twist_estimator()
     u = _field(p)
@@ -365,7 +366,7 @@ def test_twist_disabled_after_construction_is_named_none():
     assert (p.twist_estimator_effective, p.twist_estimator_reason) == ("none", fp.TWIST_ESTIMATOR_REASON_NOT_FED)
     np.testing.assert_array_equal(p._compute_deformed_geometry(_field(p))[1], p._ref_twist)
     p._bem_cfg["deformed_twist"] = True
-    assert (p.twist_estimator_effective, p.twist_estimator_reason) == ("flat_cut", fp.TWIST_ESTIMATOR_REASON_DEFAULT)
+    assert (p.twist_estimator_effective, p.twist_estimator_reason) == ("flat_cut", fp.TWIST_ESTIMATOR_REASON_NO_BOX)
 
 
 @pytest.mark.parametrize("mode", ["ring", "box_skin", "flat_cut"])
@@ -401,5 +402,5 @@ def test_estimator_in_effect_is_written_and_read_by_the_health_tool(tmp_path):
     new = health.twist_estimator_record(run)
     assert new["status"] == "recorded"
     assert new["key"] is None  # absent in the case file
-    assert (new["effective"], new["reason"]) == ("flat_cut", fp.TWIST_ESTIMATOR_REASON_DEFAULT)
+    assert (new["effective"], new["reason"]) == ("flat_cut", fp.TWIST_ESTIMATOR_REASON_NO_BOX)
     assert (new["fallback_strips"], new["n_strips"]) == ([6], 7)
