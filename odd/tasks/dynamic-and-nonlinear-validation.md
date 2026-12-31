@@ -530,3 +530,7 @@ Tracked case files without these keys are pinned to the old values, so that a st
 - L105 (2026-12-31) SUITE CLEAN, MAIN MERGED. Repeat of the Maes beams plus `tests/validation/blade` in that order (11803991, b4a2ce2c): 117 passed, 15 failed, all known reds; the 11 meshes printed are the 0.25 m one with
   no override. `test_flapwise_ei_within_band` is red again (5.23 % against 5 %): its "now passes" in 11803747 was the N20 mesh, so the registry stays as it is. Material balance alone, twice: 0.67 % (11803988).
   With the rest of 11803747 (no change under `src/` or `crates/` since its tree) only known reds remain. Not covered: `fix/triangle`, whose merge needs its own full suite.
+- L106 (2026-12-31) PATH CHECK AT 75 % OF THE LOAD, N20 (G6): PASS. The march resumed from the main run (11803880) and the half-step run (11803703) close in the same stable state: 0 negative eigenvalues, residuals 8.3e-8 and
+  4.4e-8 of the applied load. Twist under E equal within 3e-6 deg at 0.4 - 0.8 R and 1.4e-4 deg at 0.9 R (under F 1.7e-4 and 1.1e-3, under M 2e-6 and 8e-5); tip deflection 10.765 against 10.772 m. The two states differ only
+  near the tip, as at 50 % (L89). So the sign change at 0.6 and 0.8 R at 75 % does not depend on the path. The same job goes on to 100 %, where a second path is not required by the rule but would confirm L104.
+  Missing for the verdict: G4 only (N30). 11803949 is at 41 negative eigenvalues, from a peak of 72; 11803731 (all levels) and the coupled `boxcut_n30` (11803919) started at 05:02.
