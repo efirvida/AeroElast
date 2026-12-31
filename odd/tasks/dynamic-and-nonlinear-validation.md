@@ -507,3 +507,13 @@ Tracked case files without these keys are pinned to the old values, so that a st
   "now passes" of `test_flapwise_ei_within_band`: the blade results of 11803747 are not evidence for the 0.25 m mesh. 11802883 had the same symptom from another source (f7d19759).
   Fix: `tests/conftest.py` restores the mesh variables after collection and at the end of every test file; `tests/software/test_mesh_environment_isolation.py` fails without it.
   New red 2: two validation files not declared in the store. `test_twist_estimator_box_cut.py` joins the other estimator guards (out of scope); the Maes beams are group 78 on L2, 8 comparisons, 0.33 - 2.50 % against 5 %.
+- L103 (2026-12-31) COUPLED RUNS WITH `box_cut`, N20 (11803917 anchored at the tip section, 11803918 last box section held to the tip). All health gates of the sealed rule pass; 52 of 53 strips read the box, strip 0 the ring;
+  rigid twins equal to T128's. Reader `tools/l5tw_boxcut_read.py` (T135's reader with other names), tables `logs/l5_twoway/boxcut/read/*/table.md`. Reference: OpenFAST BeamDyn 0R. This run minus production (`cut_n20-11800099`):
+  | row | anchored | held | predicted, uncoupled (anchored) | gap to OpenFAST: production / anchored / held |
+  |---|---|---|---|---|
+  | D1 nodal (D2 the same within 0.001 pp) | +1.05 pp | +1.09 pp | +1.3 pp | -0.30 / +0.75 / +0.79 pp |
+  | D3 nodal | +2.02 pp | +2.26 pp | +1.8 pp | +1.64 / +3.65 / +3.89 pp |
+  | F1 | +5.07 % | +5.92 % | +5 % | +4.4 / +9.7 / +10.5 % |
+  Held minus anchored: D3 0.24 pp, F1 0.81 % of the anchored value; much smaller than anchored minus production, so criterion 4 HOLDS. Criterion 1 holds for the N20 runs, criterion 3 holds on N20. Criterion 2 needs
+  `boxcut_n30` (11803919, pending). NO DECISION YET. The coupling was expected to reduce the shifts: it did for D1, not for D3 (+2.02 against +1.8). The anchored run is within 0.03 pp (D nodal) and 0.01 m (F1) of
+  the T135 run with `box_skin` (-8.782 pp, 14.931 m): the ring fallback of its tip strips did not drive that result.
