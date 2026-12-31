@@ -470,3 +470,8 @@ Tracked case files without these keys are pinned to the old values, so that a st
   settling and can start from a saved state. Resumed from the 75 % state of the main run: 11803880. The running half-step job keeps the old algorithm; the N30 job (pending) will read the new one.
 - L92 (2026-12-30) TIP STUDY, end of the N20 runs: no stable state found at 30 % nor 50 % with either clamp (150 damped steps each, 8 to 33 negative eigenvalues left): "not found", not "does not exist". Last stable load 20 %; N30 is
   also stable at 20 % and gives the same: W-B(105) +6.55, T-B(110) +9.09, B(110)-B(105) +0.164 deg per unit load (N20 +6.92, +9.11, +0.164).
+- L93 (2026-12-30) Rule of the tip study: NOT DECIDED (ratios outside the range it foresaw; last stable load 20 %). Correction of L90 and of what was reported from it: values divided by the load are not a prediction for the full load
+  after local buckling. At 20 % of the load the angles are: panel W-B(105) 1.38 / 1.85 / 1.31 deg (N20 clamp 100, N20 clamp 90, N30) against 0.15 / 0.13 / 0.14 linear; tip T-B(110) 1.82 / 1.67 / 1.82 against 0.20 / 0.19 / 0.20.
+  The nonlinear tip turns MORE than the linear one, so this study does not support holding the box rotation to the tip either (that gives less).
+  WRITTEN BEFORE THE NUMBER: the outer part of `box_cut` (straight line to the tip section) is compared with a variant that holds the rotation of the last box section to the tip, uncoupled BEM on the stored mean fields of T126,
+  N20 and N30. If D1, D2, D3 and F1 move by less than 0.5 pp, `box_cut` stays as reviewed and the difference is quoted as uncertainty; otherwise the variant is built and both are reported as bounds.
