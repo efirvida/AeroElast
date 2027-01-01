@@ -231,7 +231,7 @@ shell's twist under a flapwise force on the same mesh.
    | 0.8 | -1.82 | -2.67 | -2.20 | -2.64 |
    | 0.9 | -2.88 | -4.43 | -3.15 | -3.63 |
 
-   Nonlinearity turns both models further nose-down. At 0.8 R the nonlinear shell agrees with the nonlinear beam. At 0.6 R it adds three quarters of what it adds in the beam. At 0.9 R it adds three times as much,
+   Nonlinearity turns both models further nose-down. At 0.8 R the nonlinear shell ends where the nonlinear beam does, but by compensation: the twist missing in the linear shell is made up by the buckling of the skin. At 0.6 R it adds three quarters of what it adds in the beam. At 0.9 R it adds three times as much,
    because the skin has buckled there: with a skin that cannot buckle the excess disappears ([chapter 8](08-nonlinear-blade.md#why-shell-and-beam-differ-in-size)). The mesh N30 confirms the change within 8 % up to 75 % of the load; at full load no stable state was found on it. The coupled rotor has not been run with this nonlinear shell.
 2. **The reference beam has no bend-twist coupling.** In the real, tapered blade a flapwise load also twists the sections. The shell contains
    this, the beam sections do not. It accounts for about 0.36 deg at 0.6 R. Two tests show it. The first was made at 0.6 R, by comparing the shell with a

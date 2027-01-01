@@ -3093,14 +3093,18 @@ def test_contract_command_writes_nothing(tmp_path: Path) -> None:
 
 
 def test_contract_verdict_expires_when_its_levels_code_changes(tmp_path: Path) -> None:
-    # The fixture's test file did not change after AGENTS.md's parent commit, AGENTS.md did:
+    # A test file that did not change after AGENTS.md's parent commit, while AGENTS.md did:
     # standing in for the element code, it must expire the verdict only through depends_on.
     added = _git("log", "--format=%H", "--diff-filter=A", "-n1", "--", "AGENTS.md")
     rev = _git("rev-parse", f"{added}^")
-    assert not _git("log", "--format=%h", f"{rev}..HEAD", "--", NODE_ID.split("::")[0])
+    unchanged = next(
+        path
+        for path in _git("ls-files", "tests/validation/**/test_*.py").splitlines()
+        if not _git("log", "--format=%h", f"{rev}..HEAD", "--", path)
+    )
     level = {"id": "L1", "title": "elements", "scope": "the fixture group", "groups": ["3"]}
     for depends_on, expected in (([], "trusted"), (["AGENTS.md"], "stale")):
-        store = write_store(tmp_path / expected, [make_row()])
+        store = write_store(tmp_path / expected, [make_row(tests=[f"{unchanged}::test_it"])])
         write_contract(
             store, [trusted(audited_rev=rev)], levels=[{**level, "depends_on": depends_on}]
         )

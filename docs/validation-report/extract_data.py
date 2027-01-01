@@ -475,7 +475,7 @@ def chapter_blade() -> None:
     import json
 
     known, rows = json.loads((ROOT / "logs/l3xm/preload_modes.json").read_text()), []
-    for blade, name in (("iea15", "IEA-15"), ("iea22", "IEA-22"), ("iea34", "IEA-3.4")):
+    for blade, name in (("iea22", "IEA-22"), ("iea34", "IEA-3.4")):  # the stored CalculiX run of the IEA-15 blade is on an older mesh
         for i, mode in enumerate(("1st flap", "1st edge", "2nd flap", "2nd edge")):
             ours, full, ccx = (known[blade][k][i] for k in ("stress only", "stress and deformation", "calculix"))
             rows.append({"blade": name, "mode": mode, "ours": f"{ours:.4f}", "full": f"{full:.4f}", "calculix": f"{ccx:.4f}", "error": f"{100 * (ours / ccx - 1):+.2f}", "error_full": f"{100 * (full / ccx - 1):+.2f}"})

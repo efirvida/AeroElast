@@ -125,7 +125,8 @@ would meet it too. The remaining fifth is treated [below](#why-shell-and-beam-di
 
 - **At 0.6 R** nonlinearity adds 0.19 deg of nose-down twist in the shell and 0.25 deg in the beam at full load. The shell still ends 0.3 deg short of the beam. That part is there already in the linear models, and chapter 6 attributes it to the
   taper of the blade, which the beam sections leave out.
-- **At 0.8 R** the nonlinear shell and the nonlinear beam end at the same value, -2.67 and -2.64 deg. They get there differently: the shell starts 0.4 deg short and nonlinearity adds twice as much. Part of this agreement may be chance.
+- **At 0.8 R** the nonlinear shell and the nonlinear beam end at the same value, -2.67 and -2.64 deg. This agreement is a compensation, not evidence that the models are equal there: the linear shell starts 0.4 deg short, and the buckled skin adds about 0.5 deg that the beam does not have. Without buckling the nonlinear change at 0.8 R is -0.38 deg, against
+  -0.85 deg as built and -0.44 deg in the beam.
 - **At 0.9 R** the shell turns 0.8 deg more than the beam, because its skin has buckled; see below.
 
 ## Why shell and beam differ in size
@@ -157,8 +158,10 @@ At 0.9 R:
 
 *Mean load (left).* As built, the shell adds three times the nonlinear twist of the beam. Without buckling it adds about three quarters of it. The excess is therefore the effect of the buckled skin.
 
-*Edgewise load (right).* As built, the ratio falls from 0.98 to about 0.8 when the skin buckles. Without buckling it stays near 0.9 at every load. Most of the decline is due to buckling. About a tenth, 0.02 deg, is not: it arises between 0.8 R and 0.9 R,
-next to the section on which the mean load of the outer blade acts. We did not divide it further.
+*Edgewise load (right).* As built, the ratio falls from 0.98 to about 0.8 when the skin buckles. Without buckling it stays near 0.9 at every load. Of that tenth, 0.06 comes from the extra layers themselves: it is there at the lowest load, where the blade as built has not buckled
+and gives 0.98. Only 0.03 grows with the load.
+
+**The change of sign does not depend on buckling.** Without buckling, at 75 % of the load, the change of the edgewise load turns the sections by -0.022 deg at 0.6 R, -0.031 deg at 0.8 R and -0.028 deg at 0.9 R. The finer mesh gives the same within 0.0005 deg.
 
 Other authors report the same effect. Calculations of composite wing structures give a torsional stiffness after buckling of 0.35 to 0.72 of the value before (Stammel and Bisagni). Hahn and Haupt find that buckling of the skin of a wing box
 couples bending with torsion. For this very blade, Gebauer et al. find the strongest deformation of the sections near 20 % and 80 % of the span, and relate the outer one to the transition to buckling.
@@ -200,7 +203,7 @@ The box between the webs keeps its shape within about 1 mm. At 30 % and 50 % no 
 
 - *That a nonlinear coupled solver would agree with OpenFAST.* It has not been built. Here the loads are given and do not react to the deformation.
 - *The size of the twist at 0.9 R.* It depends on the buckled skin: 0.8 deg of it under the mean load. A model with solid elements or with adhesive could buckle later and give less.
-- *N30 at full load.* We found equilibria there, but none that is stable. The values at full load rest on N20 alone.
+- *N30 at full load.* We found no stable state there. The values at full load rest on N20 alone.
 - *Buckling of a built blade.* The model has no adhesive at the trailing edge, the load is not a surface pressure, and models made only of shells [exaggerate such waves](09-other-studies.md). The load at which the skin buckles must not be used for design.
 - *The effect of rotation.* The blade does not turn here, and the centrifugal load would stiffen it a little.
 

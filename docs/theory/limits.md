@@ -42,7 +42,7 @@ blade past the buckling of its thin panels (20 elements along the chord; elastic
 | 0.8 | -1.82 | -2.67 | -2.20 | -2.64 |
 | 0.9 | -2.88 | -4.43 | -3.15 | -3.63 |
 
-At 0.8 R the nonlinear shell agrees with the nonlinear beam. At 0.9 R it twists 0.8 deg more, because its thin skin has buckled. The finer mesh gives the same change within 8 % up to 75 % of the load. This calculation is a separate
+At 0.8 R the nonlinear shell ends where the nonlinear beam does, but by compensation: the twist missing in the linear shell is made up by the buckling of its skin. At 0.9 R it twists 0.8 deg more, because its thin skin has buckled. The finer mesh gives the same change within 8 % up to 75 % of the load. This calculation is a separate
 tool: the coupled solver is still linear.
 
 **In practice:** expect the error to grow with deflection, and more than proportionally. At low wind it is small. Do not

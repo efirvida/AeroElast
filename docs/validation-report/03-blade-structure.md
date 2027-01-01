@@ -63,10 +63,6 @@ add this deformation to our stiffness, and change nothing else, the four frequen
 
 | Blade | Mode at rated speed | This code, Hz | With the centrifugal deformation, Hz | CalculiX, Hz | Error, % | Error with the deformation, % |
 |---|---:|---:|---:|---:|---:|---:|
-| IEA-15 | 1st flap | 0.5411 | 0.5410 | 0.5411 | 0 | -0.02 |
-| IEA-15 | 1st edge | 0.6897 | 0.6904 | 0.6900 | -0.04 | +0.06 |
-| IEA-15 | 2nd flap | 1.5063 | 1.5060 | 1.5048 | 0.10 | +0.08 |
-| IEA-15 | 2nd edge | 2.0772 | 2.0859 | 2.0815 | -0.21 | +0.21 |
 | IEA-22 | 1st flap | 0.4075 | 0.4074 | 0.4073 | 0.04 | +0.03 |
 | IEA-22 | 1st edge | 0.5123 | 0.5137 | 0.5135 | -0.24 | +0.02 |
 | IEA-22 | 2nd flap | 1.0831 | 1.0842 | 1.0834 | -0.03 | +0.07 |
@@ -78,7 +74,8 @@ add this deformation to our stiffness, and change nothing else, the four frequen
 
 <!-- end table -->
 
-So this is a limit of a linear modal analysis, and CalculiX is the more complete of the two here. On the other two blades, which move 0.4 m and 0.2 m, the effect is small: it changes the frequencies by 0.4 % at most and does not bring them closer. All their differences are below 0.7 % either way.
+So this is a limit of a linear modal analysis, and CalculiX is the more complete of the two here. On the 3.4 MW blade, which moves only 0.2 m, it changes the four frequencies by 0.13 % at most and does not bring them closer; the differences stay below 0.7 % either way. The 15 MW blade is left out because its stored CalculiX run belongs to the mesh before the
+correction of the trailing edge.
 
 Higher modes need a finer mesh. On uniform meshes of the 15 MW blade, the worst of the first eight modes, up to about 4.5 Hz, was
 (right-hand plot under *Frequencies*; the error is that of the eighth mode):

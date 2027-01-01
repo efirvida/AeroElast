@@ -4,8 +4,9 @@ nobuckle <aft|skin>: nonlinear march with extra bending stiffness on the skin be
     it is thick and soft, so it adds little in-plane stiffness (printed). If the extra twist under the mean load comes from buckled panels it must vanish here.
 ribs: linear response with the sections kept from changing shape in their plane, which is what a beam assumes (rigid: only rigid motion of each ring;
     stretch: also uniform stretch in two directions, so that most of the Poisson contraction stays free).
+nobuckle held: the nonlinear march with the same condition (`HeldSections`). The skin cannot buckle either, so what is left is the nonlinear twist of a beam.
 
-Usage: shear_mechanism_check.py <20|30> nobuckle <aft|skin> | ribs
+Usage: shear_mechanism_check.py <20|30> nobuckle <aft|skin|held> | ribs
 """
 import json, os, sys, time
 from pathlib import Path
@@ -18,7 +19,67 @@ import numpy as np  # noqa: E402
 
 from shear_sign_shell import HUB, R, SHARE, Factor, Pattern, rigid_angle  # noqa: E402
 
+PENALTY = 1e10  # against a change of shape of a ring in its plane [N/m]; ten times more leaves a rounding error above the tolerance of the march
 LAYER, BENDING, Z0 = 0.2, 3000.0, 50.0  # thickness [m] and bending stiffness [N m] of the added layer, and where it starts [m]
+
+
+def held_modes(p, lift):
+    """In-plane motions of a ring that do not deform it: two shifts, the turn, and the two tilts of a ring that is not flat."""
+    z, o = np.zeros(len(p)), np.ones(len(p))
+    modes = [np.c_[o, z], np.c_[z, o], np.c_[-p[:, 1], p[:, 0]]] + ([np.c_[lift, z], np.c_[z, lift]] if np.ptp(lift) > 1e-9 else [])
+    return np.linalg.qr(np.column_stack([m.ravel() for m in modes]))[0]
+
+
+class HeldSections:
+    """A corotational shell whose rings keep their shape in their own plane, whatever the size of their displacement and rotation.
+
+    Each ring has a frame that turns with it (best fit). In that frame, the part of the in-plane displacement that deforms the ring costs `PENALTY`.
+    Force and tangent follow as for the elements in `corotational_shell.py`."""
+
+    def __init__(self, shell, rings):
+        self.shell, self.eta, self.rings = shell, 0.0, []
+        for r in rings:
+            Y = shell.X[r] - shell.X[r].mean(0)
+            Q = held_modes(Y[:, :2], Y[:, 2])
+            P = np.zeros((3 * len(r), 3 * len(r)))
+            at = (3 * np.arange(len(r))[:, None] + np.arange(2)).ravel()
+            P[np.ix_(at, at)] = PENALTY * (np.eye(len(at)) - Q @ Q.T)
+            self.rings.append((r, (6 * r[:, None] + np.arange(3)).ravel(), Y, P))
+
+    def rest(self):
+        return self.shell.rest()
+
+    def move(self, state, du):
+        return self.shell.move(state, du)
+
+    def evaluate(self, state, tangent=False):
+        from corotational_shell import skew
+
+        out = self.shell.evaluate(state, tangent)
+        f, trips = (out[0], [out[1]]) if tangent else (out, [])
+        self.strain = 0.0  # largest in-plane deformation left [m]
+        for r, dof, Y, P in self.rings:
+            m, xc = len(r), state[0][r] - state[0][r].mean(0)
+            U, _, Vt = np.linalg.svd(xc.T @ Y)
+            R = U @ np.diag([1, 1, np.sign(np.linalg.det(U) * np.linalg.det(Vt))]) @ Vt
+            y = xc @ R
+            q = P @ (y - Y).ravel()
+            self.strain = max(self.strain, np.abs(q).max() / PENALTY)
+            Mi = np.linalg.inv((y * Y).sum() * np.eye(3) - y.T @ Y)
+            G = (Mi @ skew(Y)).transpose(1, 0, 2).reshape(3, 3 * m)  # spin of the frame
+            B = np.eye(3 * m) - np.tile(np.eye(3) / m, (m, m)) + skew(y).reshape(3 * m, 3) @ G
+            g = B.T @ q
+            f[dof] += (g.reshape(m, 3) @ R.T).ravel()
+            if not tangent:
+                continue
+            nq = q.reshape(m, 3)
+            K = B.T @ P @ B - skew(g.reshape(m, 3)).reshape(3 * m, 3) @ G
+            v = Mi.T @ np.cross(y, nq).sum(0)
+            N = v[:, None] * Y[:, None, :]
+            K += G.T @ ((skew(nq) + N - N.transpose(0, 2, 1)).transpose(1, 0, 2).reshape(3, 3 * m) @ B)
+            K = np.einsum("ij,ajbk,lk->aibl", R, K.reshape(m, 3, m, 3), R, optimize=True).reshape(3 * m, 3 * m)
+            trips.append((np.repeat(dof, 3 * m), np.tile(dof, 3 * m), K.ravel()))
+        return (f, tuple(np.concatenate(t) for t in zip(*trips))) if tangent else f
 
 
 def main(n, mode, where_added=None):
@@ -129,30 +190,36 @@ def main(n, mode, where_added=None):
             fac.close()
         out = f"mechanism_ribs_n{n}"
     else:
-        E = 12 * BENDING * (1 - 0.3**2) / LAYER**3
-        layer = MeshAssembler(mesh, {"elements": {"element_family": ElementFamily.SHELL, "material": IsotropicMaterial(name="layer", E=E, nu=0.3, rho=1.0), "thickness": LAYER}})
-        extra = np.asarray(layer._rust.assemble_k()[2])
-        size = np.array([(6 * len(e.node_ids)) ** 2 for e in asm.elements])
-        index = mesh.node_id_to_index
-        on = np.zeros(len(size), bool)
-        skin_set, web_set = np.isin(np.arange(len(X)), skin), np.isin(np.arange(len(X)), web)
-        for i, e in enumerate(asm.elements):
-            q = np.array([index[a] for a in e.node_ids])
-            c = X[q].mean(0)
-            if c[2] < Z0 or not skin_set[q].all() or web_set[q].all():
-                continue
-            ax, lo, hi, aft = edge[owner[q[0]]]
-            s = c[:2] @ ax
-            behind = s > hi if aft > 0 else s < lo
-            on[i] = behind or (where_added == "skin" and (s > hi or s < lo))
-        K = (trip[0], trip[1], trip[2] + extra * np.repeat(on, size))
-        say(f"layer on {on.sum()} of {len(on)} elements, E {E:.3g} Pa, in-plane {E * LAYER:.3g} N/m")
+        held = where_added == "held"
+        if held:
+            K = HeldSections(CorotationalShell(asm, X), all_rings).evaluate((X.copy(), np.tile(np.eye(3), (len(X), 1, 1))), tangent=True)[1]
+        else:
+            E = 12 * BENDING * (1 - 0.3**2) / LAYER**3
+            layer = MeshAssembler(mesh, {"elements": {"element_family": ElementFamily.SHELL, "material": IsotropicMaterial(name="layer", E=E, nu=0.3, rho=1.0), "thickness": LAYER}})
+            extra = np.asarray(layer._rust.assemble_k()[2])
+            size = np.array([(6 * len(e.node_ids)) ** 2 for e in asm.elements])
+            index = mesh.node_id_to_index
+            on = np.zeros(len(size), bool)
+            skin_set, web_set = np.isin(np.arange(len(X)), skin), np.isin(np.arange(len(X)), web)
+            for i, e in enumerate(asm.elements):
+                q = np.array([index[a] for a in e.node_ids])
+                c = X[q].mean(0)
+                if c[2] < Z0 or not skin_set[q].all() or web_set[q].all():
+                    continue
+                ax, lo, hi, aft = edge[owner[q[0]]]
+                s = c[:2] @ ax
+                behind = s > hi if aft > 0 else s < lo
+                on[i] = behind or (where_added == "skin" and (s > hi or s < lo))
+            K = (trip[0], trip[1], trip[2] + extra * np.repeat(on, size))
+            say(f"layer on {on.sum()} of {len(on)} elements, E {E:.3g} Pa, in-plane {E * LAYER:.3g} N/m")
         cap = {k: vec(to_caps(v)) for k, v in prod.items()}
-        lin = {}
+        lin, full = {}, {}
         for name, K_ in (("as built", trip), ("with layer", K)):
             fac = Factor(asm, free, K_, Pattern(asm, free, K_))
             lin[name] = {k: small(fac.solve(f), box) for k, f in {**cap, "E_skin": vec(prod["E"])}.items()}
+            fac_total = small(fac.solve(cap["total"]), sections)
             fac.close()
+            full[name] = fac_total
             for k in lin[name]:
                 say(f"linear {name:10s} {k:6s} {at(lin[name][k])}")
         result["linear"] = {a: {k: v.tolist() for k, v in b.items()} for a, b in lin.items()}
@@ -163,7 +230,7 @@ def main(n, mode, where_added=None):
             class _rust:  # noqa: N801
                 assemble_k = staticmethod(lambda: K)
 
-        shell = CorotationalShell(Wrapped, X)
+        shell = HeldSections(CorotationalShell(asm, X), all_rings) if held else CorotationalShell(Wrapped, X)
         rest = shell.evaluate(shell.rest(), tangent=True)[1]
         pattern = Pattern(asm, free, rest)
         lu, ldl = Factor(asm, free, rest, pattern), Factor(asm, free, rest, pattern, symmetric=True)
@@ -176,7 +243,7 @@ def main(n, mode, where_added=None):
                 nxt = min(goal, lam + step)
                 new, hist = newton(shell, state, nxt * F, lambda k, r: lu.solve_near(k, r)[0], free, fn, tol=1e-7, max_it=15)
                 if hist[-1] <= 1e-7:
-                    state, lam, step = new, nxt, min(1.5 * step, 0.125)
+                    state, lam, step = new, nxt, min(1.5 * step, 0.0625 if held else 0.125)
                 else:
                     step /= 2
                     say(f"  step to {nxt:.4f} failed ({hist[-1]:.1e}); step {step:.4f}")
@@ -198,8 +265,9 @@ def main(n, mode, where_added=None):
                 tan[k] = (read(u + 0.05 * du, box) - read(u - 0.05 * du, box)) / (0.1 * SHARE[k[0]])
             kt.close()
             change = mean - lam * lin["with layer"]["total"]
-            result["states"].append({"load": lam, "negative": neg, "mean_angle": mean.tolist(), "change": change.tolist(), **{k: v.tolist() for k, v in tan.items()}})
-            say(f"load {lam:.4f} negative eigenvalues {neg} tip {xyz(u)[np.argmax(X[:, 2])].round(2)}\n   mean   {at(mean)}\n   change {at(change)}\n" + "\n".join(f"   {k}      {at(v)}" for k, v in tan.items()))
+            change_skin = read(u, sections) - lam * full["with layer"]
+            result["states"].append({"load": lam, "negative": neg, "mean_angle": mean.tolist(), "change": change.tolist(), "change_skin": change_skin.tolist(), **{k: v.tolist() for k, v in tan.items()}})
+            say(f"load {lam:.4f} negative eigenvalues {neg} tip {xyz(u)[np.argmax(X[:, 2])].round(2)}\n   mean   {at(mean)}\n   change {at(change)}\n   skin   {at(change_skin)}\n" + "\n".join(f"   {k}      {at(v)}" for k, v in tan.items()))
             np.savez_compressed(Path(os.environ["SCRATCH"]) / f"shear_sign_shell/n{n}_layer_{where_added}_{lam:.4f}.npz", x=state[0], R=state[1])
             (REPO / f"logs/shell_shear_sign/mechanism_{where_added}_n{n}.json").write_text(json.dumps(result) + "\n")
         return

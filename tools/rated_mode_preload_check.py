@@ -41,7 +41,7 @@ def modes(k, asm, free):
 
 
 def stored_calculix(blade):
-    """Frequencies of the stored CalculiX run on the same mesh."""
+    """Frequencies of the stored CalculiX run. Same mesh for iea22 and iea34; the iea15 run is from before the correction of the trailing edge of the mesh."""
     path = REPO / f"logs/l3xm/{blade}/N20/ccx_ps/{blade}/N20/modal_ccx_rated/result.json"  # plane stress through the thickness, as the shell
     return sorted(json.loads(path.read_text())["freqs_hz"])[:MODES]
 
