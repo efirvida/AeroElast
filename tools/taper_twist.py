@@ -18,6 +18,7 @@ sys.path[:0] = [str(REPO), str(REPO / "tools")]
 import l5tw_t5d_core as frame  # noqa: E402
 import l5tw_t133_split as split  # noqa: E402
 from shear_sign_shell import HUB, SHARE, R  # noqa: E402
+from twist_p1 import parse_blade  # noqa: E402
 
 LOGS = REPO / "logs/shell_shear_sign"
 WALLS = np.array([0.0054, 0.0034, 0.0035, 0.0028])
@@ -25,10 +26,10 @@ EDGES = np.array([0.3, 0.4, 0.5, 0.6, 0.7])
 
 
 def main():
-    k = json.loads((REPO / "logs/sonata_style0/t2/products/sonata_style0_base_r1.json").read_text())
-    gj = np.array([1 / np.linalg.inv((np.array(m) + np.array(m).T) / 2)[5, 5] for m in k["K"]])
+    eta, K, _ = parse_blade(split.BLADE_0R.resolve())
+    gj = np.array([1 / np.linalg.inv((m + m.T) / 2)[5, 5] for m in K])
     radius = np.arange(0.3 * R, 0.7 * R + 0.05, 0.1)
-    stiff = np.exp(np.interp((radius - HUB) / 117.0, k["eta"], np.log(gj)))
+    stiff = np.exp(np.interp((radius - HUB) / 117.0, eta, np.log(gj)))
 
     def steps(x, values):
         return np.diff(np.interp(EDGES, x, values))

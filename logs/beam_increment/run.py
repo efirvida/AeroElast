@@ -6,7 +6,7 @@ import numpy as np
 sys.path[:0] = ['.', 'tools']
 import l5tw_t133_split as T, l5tw_t53_bd as B
 B.SONATA = T.BLADE_0R.resolve(); h = B.harness(); d = json.loads(Path(T._p('n20')['bd']).read_text())
-slab = d['config']['slab_m']; k = lambda z: np.round(np.asarray(z) / slab).astype(int)
+slab = d['config']['slab_m']; k = lambda z: np.floor(np.asarray(z) / slab).astype(int)
 tot = np.array(d['rows']['total'], float); q = k(d['z_rows']['total']); pos = {int(a): i for i, a in enumerate(q)}
 inc = np.zeros_like(tot); inc[:, 0] = tot[:, 0]
 for c, s in (('F', .115), ('E', .245), ('M', .023)):

@@ -6,7 +6,7 @@ ribs: linear response with the sections kept from changing shape in their plane,
     stretch: also uniform stretch in two directions, so that most of the Poisson contraction stays free).
 nobuckle held: the nonlinear march with the same condition (`HeldSections`). The skin cannot buckle either, so what is left is the nonlinear twist of a beam.
 
-Usage: shear_mechanism_check.py <20|30> nobuckle <aft|skin|held> | ribs
+Usage: shear_mechanism_check.py <20|30> nobuckle <aft|skin|held|heldskin> | ribs
 """
 import json, os, sys, time
 from pathlib import Path
@@ -190,7 +190,7 @@ def main(n, mode, where_added=None):
             fac.close()
         out = f"mechanism_ribs_n{n}"
     else:
-        held = where_added == "held"
+        held = where_added in ("held", "heldskin")
         if held:
             K = HeldSections(CorotationalShell(asm, X), all_rings).evaluate((X.copy(), np.tile(np.eye(3), (len(X), 1, 1))), tangent=True)[1]
         else:
@@ -212,7 +212,8 @@ def main(n, mode, where_added=None):
                 on[i] = behind or (where_added == "skin" and (s > hi or s < lo))
             K = (trip[0], trip[1], trip[2] + extra * np.repeat(on, size))
             say(f"layer on {on.sum()} of {len(on)} elements, E {E:.3g} Pa, in-plane {E * LAYER:.3g} N/m")
-        cap = {k: vec(to_caps(v)) for k, v in prod.items()}
+        # heldskin: the load where the coupled solver puts it. The other marches move it to the caps, and all of it beyond the webs to the last section with webs.
+        cap = {k: vec(v if where_added == "heldskin" else to_caps(v)) for k, v in prod.items()}
         lin, full = {}, {}
         for name, K_ in (("as built", trip), ("with layer", K)):
             fac = Factor(asm, free, K_, Pattern(asm, free, K_))
@@ -235,7 +236,9 @@ def main(n, mode, where_added=None):
         pattern = Pattern(asm, free, rest)
         lu, ldl = Factor(asm, free, rest, pattern), Factor(asm, free, rest, pattern, symmetric=True)
         lu.ksp.setUp()
-        F, fn = cap["total"], np.linalg.norm(cap["total"][free])
+        # the residual is measured against the load on the caps in every march: the same tolerance in newtons
+        F, fn = cap["total"], np.linalg.norm(vec(to_caps(prod["total"]))[free])
+        say(f"norm of the load {np.linalg.norm(F[free]):.3g} N, reference of the residual {fn:.3g} N")
         state, lam, step = shell.rest(), 0.0, 0.0625
         result["states"] = []
         for goal in (0.0625, 0.15, 0.3, 0.5, 0.75, 1.0):

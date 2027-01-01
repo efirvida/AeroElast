@@ -215,17 +215,17 @@ difference between the linear beam and OpenFAST at both 0.6 R and 0.8 R.
 | Radius over tip radius | Beam, linear, deg | Beam, nonlinear, deg | Coupled OpenFAST, quasi-steady, deg |
 |---|---:|---:|---:|
 | 0.4 | +0.043 | +0.012 | +0.008 |
-| 0.6 | +0.110 | +0.008 | -0.006 |
-| 0.8 | +0.134 | -0.027 | -0.047 |
-| 0.9 | +0.141 | -0.031 | -0.044 |
-| 0.95 | +0.155 | -0.029 | -0.037 |
+| 0.6 | +0.109 | +0.007 | -0.006 |
+| 0.8 | +0.133 | -0.028 | -0.047 |
+| 0.9 | +0.141 | -0.032 | -0.044 |
+| 0.95 | +0.154 | -0.031 | -0.037 |
 
 <!-- end table -->
 
 It removes nearly 90 % of it at both. The last column is the part of the coupled result that moves with the thrust.
 
 **The reason is the shape of the blade.** An edgewise load twists the inner sections because the outer part of the blade does not lie on their axis. This blade is built curved
-upwind, with the tip 4 m in front of the root axis; there the oscillating edgewise load turns the sections nose-up. Under the mean load the tip lies 10.7 m behind that axis. The lever arm has changed
+upwind, with the tip 4 m in front of the root axis; there the oscillating edgewise load turns the sections nose-up. Under the mean load the tip lies 10 m behind that axis. The lever arm has changed
 side, and the same load turns the sections nose-down. A linear model always computes with the shape as built.
 
 To test this, we moved only the axis of an unloaded blade from one shape towards the other, and applied the same oscillating edgewise load each time. This is a separate short calculation from
@@ -235,18 +235,18 @@ statics, with the section stiffness of the reference, and uses neither BeamDyn n
 
 | Tip offset from the root axis, m (positive: downwind) | Twist at 0.4 R, deg | 0.6 R | 0.8 R | 0.9 R |
 |---|---:|---:|---:|---:|
-| -4.0 | +0.042 | +0.101 | +0.133 | +0.142 |
-| -0.3 | +0.016 | +0.037 | +0.041 | +0.044 |
-| +3.4 | -0.009 | -0.026 | -0.050 | -0.054 |
-| +7.1 | -0.034 | -0.088 | -0.140 | -0.150 |
-| +10.7 | -0.059 | -0.148 | -0.226 | -0.242 |
+| -4.0 | +0.040 | +0.096 | +0.127 | +0.136 |
+| -0.4 | +0.017 | +0.039 | +0.043 | +0.045 |
+| +3.1 | -0.006 | -0.018 | -0.042 | -0.045 |
+| +6.6 | -0.029 | -0.074 | -0.124 | -0.135 |
+| +10.1 | -0.051 | -0.129 | -0.205 | -0.221 |
 
 <!-- end table -->
 
 ![Twist under the edgewise load against the offset of the tip](figures/shear_twist_offset.png)
 
-The sign changes when the tip lies one to two metres downwind of the root axis. The shape alone goes too far: with the forces of the mean load also present, the same calculation gives -0.04 deg at 0.6 R and
--0.07 deg at 0.8 R, close to the -0.03 and -0.06 deg of BeamDyn for the edgewise load.
+The sign changes when the tip lies one to two metres downwind of the root axis. The shape alone goes too far: with the forces of the mean load also present, the same calculation gives -0.03 deg at 0.6 R and
+-0.05 deg at 0.8 R, close to the -0.03 and -0.07 deg of BeamDyn for the edgewise load. The difference at 0.8 R is a [numerical error of BeamDyn](08-nonlinear-blade.md#how-exact-is-the-beam) with the order used in the released model.
 
 Gözcü, Barlas and Dou (2023) describe the same mechanism: in a blade curved upwind, the coupling between edgewise load and torsion first falls and then changes sign as the blade bends downwind, and a geometrically linear model
 cannot follow it. One of their examples is the blade of this turbine.

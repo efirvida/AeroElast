@@ -869,15 +869,17 @@ def nonlinear_cause() -> None:
     for mesh, c, m, ls in (("N20", BLUE, "o", "-"), ("N30", ORANGE, "s", "--")):
         mine = [r for r in rows if r["mesh"] == mesh]
         for ax, key in zip(axes, ("mean", "edge")):
-            for kind, face, label in (("built", c, "shell as built"), ("stiff", "none", "shell that cannot buckle")):
+            for kind, face, label in (("built", c, "shell as built"), ("stiff", "none", "shell that cannot buckle"), ("held", GREEN, "sections keep their shape")):
                 part = [r for r in mine if r[f"{key}_{kind}"] != ""]
-                ax.plot(col(part, "load_pct"), col(part, f"{key}_{kind}"), ls, color=c, marker=m, mfc=face, ms=6 if mesh == "N20" else 9, lw=1.3, label=f"{label}, {mesh}")
+                if not part:
+                    continue
+                ax.plot(col(part, "load_pct"), col(part, f"{key}_{kind}"), ls, color=GREEN if kind == "held" else c, marker=m, mfc=face, ms=6 if mesh == "N20" else 9, lw=1.3, label=f"{label}, {mesh}")
     beam = [r for r in rows if r["mesh"] == "N20" and r["mean_beam"] != ""]
-    axes[0].plot(col(beam, "load_pct"), col(beam, "mean_beam"), color="black", lw=1.8, label="BeamDyn")
+    axes[0].plot(col(beam, "load_pct"), col(beam, "mean_beam"), color="black", lw=1.8, label="beam, integrated directly")
     axes[1].axhline(1, color="black", lw=1.2)
     axes[0].set_ylabel("nonlinear minus linear twist, deg")
     axes[1].set_ylabel("nonlinear change, shell over beam")
-    axes[1].set_ylim(0, 1.1)
+    axes[1].set_ylim(0, 1.25)
     axes[0].set_title("mean load, 0.9 R", fontsize=11)
     axes[1].set_title("change of the edgewise load on the skin, 0.9 R", fontsize=11)
     for ax in axes:

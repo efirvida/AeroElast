@@ -12,10 +12,14 @@ import meshio
 import numpy as np
 
 REPO = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(REPO), str(REPO / "tools")]
+from l5tw_t133_split import BLADE_0R  # noqa: E402
+from twist_p1 import parse_blade  # noqa: E402
+
 B = {"geometry": {"n20": [0.0054, 0.0034, 0.0035, 0.0028], "n30": [0.0054, 0.0034, 0.0035, 0.0028]}, "unit loads": {"n20": [0.00523, 0.00202, 0.00262, 0.00335], "n30": [0.00542, 0.00202, 0.00266, 0.00332]}}
 R, HUB = 120.97, 3.97
-k = json.load(open(REPO / "logs/sonata_style0/t2/products/sonata_style0_base_r1.json"))
-eta, gj = np.array(k["eta"]), np.array([1 / np.linalg.inv((np.array(m) + np.array(m).T) / 2)[5, 5] for m in k["K"]])
+eta, K, _ = parse_blade(BLADE_0R.resolve())
+gj = np.array([1 / np.linalg.inv((m + m.T) / 2)[5, 5] for m in K])
 for n, run in zip(("n20", "n30"), sys.argv[1:3], strict=True):
     f = meshio.read(Path(run) / "results/60/fields.vtu")
     z, fy = f.points[:, 2] - f.point_data["U"][:, 2], f.point_data["F_AERO"][:, 1]

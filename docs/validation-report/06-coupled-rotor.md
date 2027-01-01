@@ -70,6 +70,9 @@ We consider the third the most faithful to the blade file. The choice rests on t
 other two were known. It matters: between the second and the third the tip flap moves by 4 %, and **against the first build our tip deflections would
 fail**, by 5.3 % in flap and 8.2 % in edge. Thrust and torque hardly depend on the choice.
 
+**The reference has a small numerical error near the tip.** BeamDyn describes the blade with one polynomial of order 10, the setting of the released model, and the blade softens too quickly near the tip for it. Under our mean loads, without rotation, this makes the nonlinear twist too
+large by 0.1 deg at 0.9 R and by 0.2 deg at 0.95 R. Up to 0.8 R the error is at most 0.03 deg. [Chapter 8](08-nonlinear-blade.md#how-exact-is-the-beam) shows how it was measured. The tables use the released setting.
+
 ## Against OpenFAST
 
 ### Loads and tip deflections
@@ -242,18 +245,18 @@ shell's twist under a flapwise force on the same mesh.
 
 | Mesh | Radius over tip radius | Torsional flexibility, shell over beam | Shell minus beam, blade as it is, deg | Same, sections keep their shape, deg | Estimate from the inclination of the walls, deg |
 |---|---:|---:|---:|---:|---:|
-| N20 | 0.4 | 0.98 | +0.18 | +0.11 | +0.20 |
-| N20 | 0.5 | 0.97 | +0.29 | +0.23 | +0.36 |
-| N20 | 0.6 | 1.05 | +0.42 | +0.39 | +0.54 |
-| N20 | 0.7 | 1.07 | +0.60 | +0.57 | +0.69 |
-| N30 | 0.4 | 1.02 | +0.18 | +0.13 | +0.20 |
-| N30 | 0.5 | 0.97 | +0.29 | +0.24 | +0.36 |
-| N30 | 0.6 | 1.05 | +0.41 | +0.40 | +0.54 |
-| N30 | 0.7 | 1.05 | +0.58 | +0.57 | +0.69 |
+| N20 | 0.4 | 0.99 | +0.18 | +0.11 | +0.19 |
+| N20 | 0.5 | 0.98 | +0.29 | +0.23 | +0.34 |
+| N20 | 0.6 | 1.05 | +0.42 | +0.39 | +0.51 |
+| N20 | 0.7 | 1.07 | +0.60 | +0.57 | +0.66 |
+| N30 | 0.4 | 1.03 | +0.18 | +0.13 | +0.19 |
+| N30 | 0.5 | 0.98 | +0.29 | +0.24 | +0.34 |
+| N30 | 0.6 | 1.05 | +0.41 | +0.40 | +0.51 |
+| N30 | 0.7 | 1.05 | +0.58 | +0.57 | +0.66 |
 
 <!-- end table -->
 
-   With sections that keep their shape, shell and beam have the same twist at 0.3 R within 0.002 deg under the whole mean load, and the same torsional flexibility within 7 %. What is left grows steadily outwards. It has the sign and, from 0.5 R, about 65 % to 85 % of the size of
+   With sections that keep their shape, shell and beam have the same twist at 0.3 R within 0.002 deg under the whole mean load, and the same torsional flexibility within 7 %. What is left grows steadily outwards. It has the sign and, from 0.5 R, about 70 % to 85 % of the size of
    an estimate that uses only the inclination of the walls. So the difference is not the torsional stiffness and not a change of shape: it is twist caused by flapwise bending, which sections without taper cannot have. CalculiX gives the same twist as our shell on the same mesh.
    A solid model of the piece of this blade between 62 m and 90 m gives the same effect within 5 % for a load at the tip. For loads closer to the section it is weaker than in the shell, whose dependence on the distance is a third steeper, so the shell may overstate it somewhat.
 
@@ -396,8 +399,8 @@ The runs used the whole-skin reading. The box values come from the same runs, re
 - **The sign is the same as in all codes, and our twist is too small.** From 60 m to 100 m it lies outside the published range, by 0.1 to 0.5 deg. Our own OpenFAST run is at the edge of that range too, and up to 0.1 deg outside it from 60 m to 80 m. At 110 m the whole-skin reading lies inside, but only because it counts the movement of the
   trailing panel; the box does not.
 - **Here the missing nonlinearity is not the reason.** At this wind speed BeamDyn in linear and in nonlinear form differ by less than 0.1 deg. Under the same loads the linear beam already twists more than our shell, by 0.2 to 0.5 deg between 60 m and 90 m.
-- **The taper of the blade explains most of it.** The separate estimate of its bend-twist term, [limit 2 above](#why-our-blade-twists-less), gives 0.40 deg at 0.7 R, and the gap between the box and the linear beam grows by 0.40 to 0.41 deg
-  from 0.3 R to there. Closer to the root the estimate is too large: by 40 % at 60 m. We combined the two after seeing the gap, so this is an explanation, not a prediction.
+- **The taper of the blade explains most of it.** The separate estimate of its bend-twist term, [limit 2 above](#why-our-blade-twists-less), gives 0.38 deg at 0.7 R, and the gap between the box and the linear beam grows by 0.40 to 0.41 deg
+  from 0.3 R to there. Closer to the root the estimate is too large: by a third at 60 m. We combined the two after seeing the gap, so this is an explanation, not a prediction.
 
 If this is right, the other codes share the limit, because most of them describe the blade as a beam made of sections without taper. No test of this blade exists that could decide.
 

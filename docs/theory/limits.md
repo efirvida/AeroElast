@@ -98,7 +98,9 @@ of the nodal forces on the deformed blade.
 speed or another laminate. It was the default until 31 December 2026, and the results in wind shear below and the comparison with Zhou et al. in the report were made with it. We recommend running both
 readings: the difference between them indicates how much the trailing panel matters in your case.
 
-The reference has a limit of its own. Its beam sections contain no coupling between bending and twist, while the taper of the
+The reference has a small numerical error as well: near the tip, BeamDyn with the released settings twists too much, by 0.1 deg at 0.9 R and 0.2 deg at 0.95 R under the full mean load ([measured here](../validation-report/08-nonlinear-blade.md#how-exact-is-the-beam)).
+
+It also has a limit of its own. Its beam sections contain no coupling between bending and twist, while the taper of the
 blade produces some. At 0.6 R this accounts for about 0.36 deg of the difference: the shell twists less nose-down than
 even the linear beam. Two separate tests show it, and a solid
 model of part of the blade gives the same effect ([validation report, chapter 6](../validation-report/06-coupled-rotor.md#why-our-blade-twists-less)).

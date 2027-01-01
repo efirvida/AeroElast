@@ -44,8 +44,7 @@ def data(sign, ds=0.5):
         s = np.linalg.norm(v)
         tilt = Rotation.from_rotvec(v / max(s, 1e-15) * np.arctan2(s, t[i][2])).as_matrix()
         E0[i] = tilt @ Rotation.from_rotvec([0, 0, tw[i]]).as_matrix()
-    q = json.loads((REPO / "logs/sonata_style0/t2/products/sonata_style0_base_r1.json").read_text())
-    eta, K = np.array(q["eta"]), np.array(q["K"])
+    eta, K, _ = tp.parse_blade(T.BLADE_0R.resolve())
     K = 0.5 * (K + K.transpose(0, 2, 1))
     s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(c, axis=0), axis=1))]
     Ki = np.stack([[np.interp(s / s[-1], eta, K[:, a, b]) for b in range(6)] for a in range(6)]).transpose(2, 0, 1)

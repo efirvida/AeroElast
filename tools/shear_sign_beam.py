@@ -19,7 +19,7 @@ def main():
     B.SONATA, B.OMEGA = T.BLADE_0R.resolve(), B.OMEGA * factor
     h, d = B.harness(), json.loads(Path(T._p("n20")["bd"]).read_text())
     slab = d["config"]["slab_m"]
-    key = lambda z: np.round(np.asarray(z) / slab).astype(int)
+    key = lambda z: np.floor(np.asarray(z) / slab).astype(int)  # as the slabs were made; rounding would merge neighbours
     tot = np.array(d["rows"]["total"], float)
     pos = {int(a): i for i, a in enumerate(key(d["z_rows"]["total"]))}
     inc = np.zeros_like(tot)
