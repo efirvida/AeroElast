@@ -55,3 +55,29 @@ def test_newton_scheme_narrow_strip_matches_the_elastica(alpha):
         reference_name=ELASTICA_REFERENCE,
         what=f"alpha={alpha} tip u/L, narrow strip, newton scheme",
     )
+
+
+@pytest.mark.parametrize("alpha", [1.0, 2.0])
+def test_newton_scheme_triangle_strip_matches_the_elastica(alpha):
+    """The same strip with MITC3+ triangles only.
+
+    Triangles converge more slowly than quadrilaterals: at alpha = 2 the shortening is
+    -4.44, -2.24, -1.30 and -0.79 % from the elastica on 16x2, 32x2, 64x2 and 128x4 cells
+    (quadrilaterals, 64x2: -0.71 %), so the 1 % band is applied on the finest of these meshes.
+    """
+    w_ref, u_ref = ELASTICA[alpha]
+    w, u = solve_strip(alpha, b=0.025, nx=128, ny=4, steps=8, scheme="newton", triangles=True)
+    assert_residual_below(
+        abs(w - w_ref) / w_ref,
+        tol=0.01,
+        kind="paper",
+        reference_name=ELASTICA_REFERENCE,
+        what=f"alpha={alpha} tip w/L, narrow strip of triangles, newton scheme",
+    )
+    assert_residual_below(
+        abs(u - u_ref) / abs(u_ref),
+        tol=0.01,
+        kind="paper",
+        reference_name=ELASTICA_REFERENCE,
+        what=f"alpha={alpha} tip u/L, narrow strip of triangles, newton scheme",
+    )

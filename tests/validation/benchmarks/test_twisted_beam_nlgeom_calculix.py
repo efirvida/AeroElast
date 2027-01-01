@@ -78,8 +78,10 @@ def _ccx_tip(tmp_path, ccx_bin: str, case: str, load: float, nl: int, nw: int) -
     return read_dat_displacements(inp.with_suffix(".dat"))[tip]
 
 
-def _ours_tip(case: str, load: float, nl: int, nw: int, scheme: str | None) -> np.ndarray:
-    mesh = build_cantilever_mesh(L=LENGTH, b=WIDTH, nx=nl, ny=nw)
+def _ours_tip(
+    case: str, load: float, nl: int, nw: int, scheme: str | None, *, triangles: bool = False
+) -> np.ndarray:
+    mesh = build_cantilever_mesh(L=LENGTH, b=WIDTH, nx=nl, ny=nw, triangles=triangles)
     centre = min(
         (n for n in mesh.nodes if abs(n.x - LENGTH) < 1e-9), key=lambda n: abs(n.y - WIDTH / 2)
     )
@@ -140,4 +142,22 @@ def test_twisted_beam_default_scheme_matches_calculix_nlgeom(tmp_path, case, loa
         kind="code",
         reference_name=CCX_NAME,
         what=f"twisted beam {case} P={load:g} tip displacement vector, {nl}x{nw}",
+    )
+
+
+@pytest.mark.parametrize("case,load,tol", [("in-plane", 10.0, 0.01), ("out-of-plane", 5.0, 0.015)])
+def test_twisted_beam_of_triangles_matches_calculix_nlgeom(tmp_path, case, load, tol):
+    """The same beam with MITC3+ triangles only (two per cell), rotations about several axes.
+
+    Measured 2026-12-30 on 24x4, 48x8 and 96x16 cells: in-plane 0.17, 0.09 and 0.10 %,
+    out-of-plane 2.87, 0.99 and 0.26 %.
+    """
+    ccx = _ccx_tip(tmp_path, ccx_bin_or_skip(), case, load, 48, 8)
+    ours = _ours_tip(case, load, 48, 8, scheme=None, triangles=True)
+    assert_residual_below(
+        float(np.linalg.norm(ours - ccx)) / float(np.linalg.norm(ccx)),
+        tol=tol,
+        kind="code",
+        reference_name=CCX_NAME,
+        what=f"twisted beam of triangles, {case} P={load:g} tip displacement vector, 48x8",
     )
