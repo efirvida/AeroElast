@@ -251,6 +251,9 @@ The sign changes when the tip lies one to two metres downwind of the root axis. 
 Gözcü, Barlas and Dou (2023) describe the same mechanism: in a blade curved upwind, the coupling between edgewise load and torsion first falls and then changes sign as the blade bends downwind, and a geometrically linear model
 cannot follow it. One of their examples is the blade of this turbine.
 
+**The shell itself confirms it.** With large rotations, and around the deflected blade, the twist of our shell under this edgewise load changes sign as well, on both meshes at 75 % of the mean load and on the coarser one at its full value
+([chapter 8](08-nonlinear-blade.md#twist-under-a-change-of-the-edgewise-load)).
+
 So the difference in twist between our blade and OpenFAST has two parts. The larger one, a half to two thirds, is **the missing geometric nonlinearity**: 0.10 deg at 0.6 R and 0.16 deg at
 0.8 R. The rest, 0.05 to 0.12 deg depending on whether the static or the coupled twist of the shell is used, is the difference between the shell and a linear beam: the shell also twists when it is bent flapwise. We attribute that to the taper of the blade, which the
 beam sections do not represent ([chapter 6](06-coupled-rotor.md#why-our-blade-twists-less)); a separate calculation supports it at 0.6 R only.

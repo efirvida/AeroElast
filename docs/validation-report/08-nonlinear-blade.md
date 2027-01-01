@@ -1,200 +1,165 @@
 # 8. The blade at large deflection
 
-**Question.** The coupled solver treats the blade as linear. What does the same shell model give when the equilibrium is written on the
-deformed blade, under the mean load of the rated point?
+**Question.** The coupled solver treats the blade as linear. At the rated point the tip moves about 14 m. What does the same shell model give when the
+equilibrium is written on the deformed blade?
 
-**Answer in short.** We do not know: **the calculation did not reach that load.** A small, thin panel near the trailing edge, 95 m from the root,
-snaps first. With the centrifugal load alone it does so at 86 % of that load. With the centrifugal and the aerodynamic load growing together it does so at only
-4.9 % of both. We did not find a state beyond the snap on either path. The two errors of the linear blade
-described in [chapter 6](06-coupled-rotor.md#why-our-blade-twists-less) were therefore not measured by the runs described here.
+**Answer in short.** The shell then twists as a nonlinear beam does, in the two respects in which our linear results are wrong:
 
-This chapter is short, and has no pass or fail. It is here because a calculation that stops is a result too, and because it shows where the linear
-model of this blade is weakest.
+- **Under a change of the edgewise load** the linear shell turns nose-up and the nonlinear shell, at 75 % of the rated load and above, nose-down, at 0.6 R and 0.8 R. This is the error behind [chapter 7](07-wind-shear.md).
+- **Under the mean load** the nonlinear shell turns further nose-down than the linear one. This is part of the missing twist of [chapter 6](06-coupled-rotor.md#why-our-blade-twists-less).
 
-> **Warning: the numbers of this chapter are being replaced.** After these runs we found an error in the triangular element of the nonlinear formulation used here: it produced a false force when it
-> rotated. The mesh has about 160 triangles among 39,648 elements. On a simplified blade with the same mesh, that was enough to make the loss of tip deflection by nonlinearity 22 % larger than in CalculiX;
-> with the corrected element the difference is 5 %. We do not know how much it moved the loads of 86 % and 4.9 % given below. The linear and the coupled runs of the other chapters do not use this formulation.
-> A new calculation, with a method free of this error, passes the buckling of the panels and reaches the full load on the mesh N20 and 75 % of it on N30. Its first results are in
-> [chapter 6](06-coupled-rotor.md#why-our-blade-twists-less); this chapter will be rewritten around it.
+Both hold on two meshes up to 75 % of the load, and on the coarser one at full load. Near the tip, at 0.9 R, shell and beam still differ in size, and we can explain only part of it.
+The calculation is a separate study. **The coupled solver remains linear.**
 
-## Why it matters
-
-Chapters 6 and 7 trace the errors of the coupled rotor to two limits of a linear shell. It leaves out the twist that comes from bending the blade far out
-of its plane, and it bends the thin trailing panel by many times its thickness, where linear theory no longer holds. The size of the first was measured with a *beam* model. For the second, a
-separate nonlinear calculation of the outer blade reached 20 % of the load ([chapter 6](06-coupled-rotor.md#two-ways-to-read-the-twist)). A calculation of the whole blade at full load would have measured both.
+> This chapter replaces an earlier one, whose calculation stopped at a local snap of the skin at 4.9 % of the load. That formulation had an error in its triangular
+> element, which produced a false force when it rotated. Its numbers are withdrawn. The error did not affect the linear or the coupled results.
 
 ## Configuration
 
 | | |
 |---|---|
-| Blade | IEA 15 MW, clamped at the root, precone -4 deg |
-| Mesh | N20, 38,485 nodes, the mesh of chapter 6; no second mesh |
-| Formulation | total Lagrangian, large rotations; checked in [chapter 1](01-elements.md) |
-| Centrifugal load | at 7.56 rpm, following the deflection |
-| Aerodynamic load | mean load of the coupled run of chapter 6, with fixed direction |
-| First path | centrifugal load from zero to its full value, then the aerodynamic load |
-| Second path | both loads growing together from zero to their full values |
-| Accepted state | force imbalance below one millionth of the applied load |
+| Blade | IEA 15 MW, clamped at the root, not rotating |
+| Meshes | N20 and N30, those of chapter 6 |
+| Element | the linear element of the coupled solver in a frame that turns with each element (corotational): large rotations, small strains |
+| Mean load | the mean load of the coupled run of chapter 6 with the whole-skin reading, in steps up to its full value, with fixed direction |
+| Where it acts | on the spar caps, with the same force and moment in every section, so that no load falls on the thin trailing panels; the load beyond the end of the webs acts on the last section that has them |
+| Change of load | a quarter of the edgewise part of the mean load, the size of its oscillation in wind shear |
+| Twist | best-fit rotation of the shear webs |
+| Reference | BeamDyn, linear and nonlinear, with the same loads and the blade sections of chapter 6 |
+| Accepted state | force imbalance below one millionth of the load, no artificial damping, and **stable** |
 
-Both paths end at the same problem, the blade under its full loads. Each path was fixed before its first run, together with the comparisons to be made at full
-load: twist, panel deflection, tip deflection and axial displacement against the linear shell and BeamDyn, and the change of twist under a small change of load. **None of them could be made.**
+The conditions for the edgewise load were written down before the first run: the nonlinear change of the twist at 0.6 R and 0.8 R must have the sign of the beam's and 0.75 to 1.25 of its size, and the two meshes must agree
+within 10 % of the linear twist. There was no such rule for the mean load. We looked at it afterwards, so that part is exploratory.
 
-A path is a route for the calculation, not a condition of the turbine. The first one was expected to stiffen the blade before the aerodynamic load arrives. The second was tried
-after the first had failed. A rotor at 7.56 rpm carries its whole centrifugal load, so "4.9 % of both loads" does not describe a turbine in light wind.
+**Checks of the method.** A rigid rotation of up to 2.5 rad gives no force. A cantilever bent far agrees with theory within 0.5 %. A beam twisted by 90 deg agrees with the nonlinear solution of CalculiX within 1.5 %. A plate compressed
+to 1.5 times its buckling shortening reaches 99 % of the amplitude of an approximate classical solution.
 
-## First path: the centrifugal load
+## The skin buckles early
 
-<!-- table: nonlinear_path -->
+The unsupported panels near the trailing edge, 2 to 4 mm thick and about 100 m from the root, buckle at 7 % to 8 % of the load. An estimate for flat plates gives 4 % to 10 % between 100 m and 106 m.
+Scott et al. (2022) also found very early buckling in a shell model of this blade: at 3 % to 4 % of their own extreme loads, between 103 m and 112 m. They suspect the thin spar caps; in our model the trailing skin moves most. This is a local wave in the
+skin; the blade goes on carrying load.
 
-| Centrifugal load, % of its value at 7.56 rpm | Motion of the panel, mm | Speed since the previous state, mm per % of load | Smallest stiffness, % of the unloaded blade |
-|---|---:|---:|---:|
-| 25.00 | 0.78 | - | 3.08 |
-| 50.00 | 2.09 | 0.05 | 0.748 |
-| 65.00 | 3.16 | 0.07 | 0.43 |
-| 80.00 | 4.71 | 0.10 | 0.276 |
-| 85.00 | 5.74 | 0.21 | 0.125 |
-| 85.62 | 5.99 | 0.40 | 0.0842 |
-| 85.94 | 6.17 | 0.58 | 0.0559 |
-| 86.09 | 6.31 | 0.88 | 0.0351 |
+To pass this point the calculation adds an artificial viscosity, which slows the sudden movement of the panel, and then removes it. Published analyses of blade shells use similar devices. The viscosity chooses the way, not the destination: every
+state used here is in equilibrium without it. A state also counts as stable only if no small movement would lower its energy. Many equilibria of a buckled skin are not stable, and finding a stable one took most of the computing time.
 
-<!-- end table -->
+**Does the result depend on the way?** A buckled skin can have several stable shapes. On N20 we went to each load twice, with steps of different size. At 75 % and 100 % of the load the twist from the edgewise load
+agrees within 0.00005 deg up to 0.8 R and 0.00015 deg at 0.9 R. On N30 there is one way only.
 
-The second column is the motion of the skin at one point of the panel, 94.85 m from the root, relative to the skin half a metre to a metre away. The skin is 2 to 3 mm thick
-there and has no sandwich core. The last column is explained [below](#two-signs-of-a-snap).
+## Twist under a change of the edgewise load
 
-![Motion and stiffness of the trailing panel along the converged states](figures/nonlinear_panel.png)
+<!-- table: nonlinear_edge_high -->
 
-Up to 80 % of the load the panel moves steadily, at a slowly growing speed. From there the panel moves faster and faster, while the rest of the blade behaves normally: the tip moves 0.94 m, nearly in
-proportion to the load. This is how a shallow curved panel behaves shortly before it snaps through, like the lid of a jar.
-
-### Two signs of a snap
-
-Near such a *limit point* theory predicts two things. The deflection follows a square root of the distance to the limit load, so its speed grows without bound. And
-one deformation pattern of the structure loses its stiffness, whose square falls to zero along a straight line.
-
-We looked at both. The stiffness is that of the softest deformation pattern, divided by the stiffness of the unloaded blade against the same pattern.
-
-**Only the approach to zero has a meaning here, not the percentage itself.** The value is already 3 % at a quarter of the load, and that is not a loss of 97 % of the stiffness.
-A thin skin bends easily, but only in directions that do not stretch it, and these directions turn with the blade. The same pattern would stretch the unloaded skin, so the
-comparison makes it look soft. Zero is different: there the structure offers no resistance, whatever it is compared with.
-
-<!-- table: nonlinear_limit -->
-
-| Estimated from | Limit load, % of the centrifugal load |
-|---|---:|
-| speed of the panel at 94.85 m from the root | 86.20 |
-| speed of the panel at 95.03 m from the root | 86.20 |
-| speed of the panel at 94.21 m from the root | 86.24 |
-| stiffness of the softest pattern at the panel | 86.20 |
+| Mesh | Load, % of rated | Radius over tip radius | Shell, linear, deg | Shell, nonlinear, deg | Beam, linear, deg | Beam, nonlinear, deg | Change, shell over beam |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| N20 | 50 | 0.6 | +0.0742 | +0.0105 | +0.0937 | +0.0287 | 0.98 |
+| N20 | 50 | 0.8 | +0.1120 | +0.0264 | +0.1281 | +0.0294 | 0.87 |
+| N20 | 50 | 0.9 | +0.1217 | +0.0504 | +0.1353 | +0.0251 | 0.65 |
+| N20 | 75 | 0.6 | +0.0742 | -0.0189 | +0.0937 | -0.0033 | 0.96 |
+| N20 | 75 | 0.8 | +0.1120 | -0.0116 | +0.1281 | -0.0190 | 0.84 |
+| N20 | 75 | 0.9 | +0.1217 | +0.0144 | +0.1353 | -0.0288 | 0.65 |
+| N20 | 100 | 0.6 | +0.0742 | -0.0454 | +0.0937 | -0.0332 | 0.94 |
+| N20 | 100 | 0.8 | +0.1120 | -0.0363 | +0.1281 | -0.0634 | 0.77 |
+| N20 | 100 | 0.9 | +0.1217 | -0.0131 | +0.1353 | -0.0780 | 0.63 |
+| N30 | 50 | 0.6 | +0.0740 | +0.0102 | +0.0937 | +0.0287 | 0.98 |
+| N30 | 50 | 0.8 | +0.1117 | +0.0267 | +0.1281 | +0.0294 | 0.86 |
+| N30 | 50 | 0.9 | +0.1215 | +0.0506 | +0.1353 | +0.0251 | 0.64 |
+| N30 | 75 | 0.6 | +0.0740 | -0.0195 | +0.0937 | -0.0033 | 0.96 |
+| N30 | 75 | 0.8 | +0.1117 | -0.0068 | +0.1281 | -0.0190 | 0.81 |
+| N30 | 75 | 0.9 | +0.1215 | +0.0170 | +0.1353 | -0.0288 | 0.64 |
 
 <!-- end table -->
 
-The estimates come from different quantities, and they agree within 0.04 % of the load. They are extrapolations from the last three states for the speed and the last two for the stiffness.
+![Twist from the edgewise load along the span, and the nonlinear change against the load](figures/nonlinear_twist.png)
 
-Near the limit the softest pattern is the panel itself: its largest motion is at 94.85 m from the root, and 61 % of the motion (as a sum of squares) lies within one metre of that point. The load
-also pushes along this pattern, which is what distinguishes a snap from buckling. Up to 80 % of the load a different place is the softest, 102.8 m from the root. It keeps its
-stiffness near the limit.
+**The sign changes in the shell as in the beam.** At 0.6 R and 0.8 R the linear shell turns nose-up. At 75 % of the load both meshes turn nose-down. The nonlinear change is 0.96 of the beam's at 0.6 R and 0.81 to 0.84 at 0.8 R; at full load,
+on N20, 0.94 and 0.77. The condition fixed beforehand is met. At these loads the two meshes differ by at most 4.3 % of the linear twist at these stations. At 30 % of the load, soon after the skin has buckled, they differ more: 6 % at 0.8 R and 11 % at 0.9 R.
 
-### Beyond the snap
+So the nose-up twist in wind shear comes mostly from using the shell in linear form. The same element and the same blade model give the right sign when the rotations are large.
 
-Above the limit load there is no equilibrium close to the last one, and an ordinary load step cannot converge. We searched for a more distant state in two ways:
-by minimising the energy, at four loads between 86.6 % and 90 %, and by letting the blade move as if in a very viscous fluid until it rests, at 86.6 %, for about six hours on 8 cores. The first
-diverged. In the second the imbalance stopped falling at a little more than one ten-thousandth of the load,
-a hundred times above our limit. **This does not show that there is no such state**, only that we did not find it with this effort.
+The twist is less sharply defined at high load: between 0.6 R and 0.9 R up to 22 % of the motion of the webs under the change of load is then a change of shape, not a rotation, against less than 3 % at 6 % of the load.
 
-## Second path: both loads together
+**At 0.9 R the shell makes only two thirds of the change of the beam.** Part of this comes from the way we load it. All the load beyond the end of the webs acts on one section, close to 0.95 R, and disturbs the twist around it.
+We therefore repeated the last step, from the same equilibrium states, with the change of load spread over the skin as in the coupled solver:
 
-<!-- table: nonlinear_path_together -->
+<!-- table: nonlinear_spread -->
 
-| Both loads, % of their rated values | Motion of the panel, mm | Speed since the previous state, mm per % of load | Tip deflection per % of load, m | Smallest stiffness of the blade, % of the unloaded blade | Stiffness at the panel, same unit |
-|---|---:|---:|---:|---:|---:|
-| 2.00 | 1.06 | - | 0.1550 | 0.871 | - |
-| 3.50 | 2.66 | 1.07 | 0.1548 | - | - |
-| 4.25 | 3.83 | 1.56 | 0.1547 | - | - |
-| 4.62 | 4.72 | 2.37 | 0.1547 | 0.115 | - |
-| 4.81 | 5.49 | 4.13 | 0.1547 | 0.105 | 0.128 |
-| 4.86 | 5.86 | 7.97 | 0.1546 | 0.0684 | 0.0684 |
-| 4.87 | 6.02 | 13.68 | 0.1546 | 0.044 | 0.044 |
-
-<!-- end table -->
-
-![Panel, blade tip and stiffness with both loads growing together](figures/nonlinear_together.png)
-
-The same panel runs away, and much earlier. The rest of the blade does not notice: the tip deflection stays proportional to the load within 0.3 % (middle). The speed of the panel, in contrast,
-grows thirteenfold over the same range (table).
-
-<!-- table: nonlinear_limit_together -->
-
-| Estimated from | Limit load, % of both rated loads |
-|---|---:|
-| speed of the panel at 94.85 m from the root | 4.88 |
-| speed of the panel at 95.03 m from the root | 4.88 |
-| speed of the panel at 94.21 m from the root | 4.88 |
-| stiffness of the softest pattern at the panel | 4.88 |
+| Mesh | Load, % of rated | Radius over tip radius | Shell, change on the caps, deg | Shell, change on the skin, deg | Beam, deg | Change, shell over beam, caps | Same, skin |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| N20 | 75 | 0.6 | -0.0189 | -0.0218 | -0.0033 | 0.96 | 0.99 |
+| N20 | 75 | 0.8 | -0.0116 | -0.0249 | -0.0190 | 0.84 | 0.92 |
+| N20 | 75 | 0.9 | +0.0144 | -0.0143 | -0.0288 | 0.65 | 0.80 |
+| N20 | 100 | 0.6 | -0.0454 | -0.0494 | -0.0332 | 0.94 | 0.97 |
+| N20 | 100 | 0.8 | -0.0363 | -0.0548 | -0.0634 | 0.77 | 0.86 |
+| N20 | 100 | 0.9 | -0.0131 | -0.0509 | -0.0780 | 0.63 | 0.79 |
+| N30 | 75 | 0.6 | -0.0195 | -0.0227 | -0.0033 | 0.96 | 1.00 |
+| N30 | 75 | 0.8 | -0.0068 | -0.0211 | -0.0190 | 0.81 | 0.89 |
+| N30 | 75 | 0.9 | +0.0170 | -0.0130 | -0.0288 | 0.64 | 0.80 |
 
 <!-- end table -->
 
-The stiffness tells the same story, with one complication: two places compete. At 4.6 % and 4.8 % of the loads the softest pattern sits 104 m from the root. The pattern of the panel at 95 m is
-stiffer at 4.8 %, but it falls faster, and at 4.86 % it is the softest of all. Its square, followed on its own, reaches zero at 4.88 %, the same load as the
-speed of the panel gives (right). The last state was a test: from the two before it we expected 0.042 % there,
-and the calculation gave 0.044 %, at the same place.
+With the load spread, the sign also changes at 0.9 R, on both meshes, and the shell makes 0.8 of the change of the beam. This second way was added after the first results, so it does not enter the condition above; at 0.6 R and 0.8 R it
+would meet it too. The remaining fifth is not explained. It is absent at 6 % of the load, before the skin buckles. The mean load, which is still concentrated, may also contribute.
 
-**The aerodynamic load is what drives the panel here.** At 4.9 % of the loads, the centrifugal part alone would be far from its own limit of 86 %. This agrees with chapter 6, where the
-aerodynamic load bends this part of the skin far beyond the range of linear theory.
+## Twist under the mean load
 
-Beyond the limit we searched once more by letting the blade creep towards rest, at 5 % of both loads, for about seven hours on 8 cores. The imbalance fell to
-six hundred-thousandths of the load, sixty times above our limit, and then grew again.
+<!-- table: nonlinear_mean_high -->
 
-## Could it be a mistake?
+| Mesh | Load, % of rated | Radius over tip radius | Shell, linear, deg | Shell, nonlinear, deg | Beam, linear, deg | Beam, nonlinear, deg | Change, shell over beam |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| N20 | 75 | 0.6 | -0.35 | -0.47 | -0.53 | -0.69 | 0.72 |
+| N20 | 75 | 0.8 | -1.36 | -1.84 | -1.65 | -1.94 | 1.64 |
+| N20 | 75 | 0.9 | -2.16 | -3.12 | -2.37 | -2.68 | 3.01 |
+| N20 | 100 | 0.6 | -0.47 | -0.66 | -0.71 | -0.96 | 0.76 |
+| N20 | 100 | 0.8 | -1.82 | -2.67 | -2.20 | -2.64 | 1.93 |
+| N20 | 100 | 0.9 | -2.88 | -4.43 | -3.15 | -3.63 | 3.28 |
+| N30 | 75 | 0.6 | -0.36 | -0.47 | -0.53 | -0.69 | 0.74 |
+| N30 | 75 | 0.8 | -1.37 | -1.87 | -1.65 | -1.94 | 1.73 |
+| N30 | 75 | 0.9 | -2.15 | -3.18 | -2.37 | -2.68 | 3.24 |
 
-- **Tangent stiffness.** It agrees with numerical differentiation of the internal forces within 4 parts in 10^9 in a random direction, and is symmetric to round-off. An error there would
-  slow the iterations down, but could not move the converged states, nor the limit found from the motion of the panel.
-- **Mesh defect.** Earlier attempts stopped at the same place on a mesh with a strip of elements only 1 mm wide. That strip has been removed and the panel still snaps.
-- **Mesh size.** Not excluded, on either path. The elements of the panel are about 0.1 m wide, few for a pattern this small, and [chapter 1](01-elements.md) shows that our quadrilateral is
-  too stiff on coarse curved meshes. **The values of 86 % and 4.9 % belong to this mesh. We have not shown that they are converged.**
-- **Material and thickness.** They follow the blade file. The panel really has no core there.
-- **Distribution of the aerodynamic load around the section.** A BEM gives one force and one moment per section, not a pressure on the skin. The code spreads them over the skin nodes so that force and moment are right,
-  and that distribution is not the pressure of a real airfoil. For the blade as a whole this hardly matters. For the bending of one thin panel it does, so **the value of 4.9 % also depends on it.**
+<!-- end table -->
+
+![Elastic twist under the mean load against the load](figures/nonlinear_mean.png)
+
+- **At 0.6 R** nonlinearity adds 0.19 deg of nose-down twist in the shell and 0.25 deg in the beam at full load. The shell still ends 0.3 deg short of the beam. That part is there already in the linear models, and chapter 6 attributes it to the
+  taper of the blade, which the beam sections leave out.
+- **At 0.8 R** the nonlinear shell and the nonlinear beam end at the same value, -2.67 and -2.64 deg. They get there differently: the shell starts 0.4 deg short and nonlinearity adds twice as much. Part of this agreement may be chance.
+- **At 0.9 R** the shell turns 0.8 deg more than the beam. We cannot explain it. The concentrated load near the tip and a loss of torsional stiffness in the buckled skin are candidates that we have not tested.
+
+## The trailing panel
+
+A separate calculation of the outer blade alone, loaded on the whole skin, looked at the panel itself. At 20 % of the load the skin 105 m from the root moves 171 / 165 mm (N20 / N30), against 55 / 57 mm in linear theory, and the trailing edge goes to the other side.
+The box between the webs keeps its shape within about 1 mm. At 30 % and 50 % no stable state was found. This is why the twist given to the BEM is now [read from the box](06-coupled-rotor.md#two-ways-to-read-the-twist).
 
 ## Conclusion
 
-**Supported.** On this mesh the thin trailing panel 95 m from the root is the first part of the blade to lose its stiffness: at 86 % of the centrifugal load when it acts alone, and at 4.9 %
-of both loads when they grow together. The event is local; the deflection of the blade as a whole stays regular up to it. Linear theory
-cannot describe this panel, in agreement with what chapter 6 found by another way.
+**Supported.** Our shell model contains the mechanism that decides the sign of the twist under edgewise load, and the additional nose-down twist under the mean load. Our coupled results miss both because the coupled solver is linear.
 
 **Not supported.**
 
-- *Any number for the nonlinear blade at the rated point.* The missing twist of 0.21 deg at 0.6 R and 0.36 deg at 0.8 R is still a result of the beam model, and the
-  deflection of the panel at full load is not known.
-- *That such a panel would snap on a built blade in operation, or at 5 % of its load.* The mesh was not refined, the load is not a real surface pressure, its direction was fixed, the partial loads of the second path do not occur on a
-  rotor, the blade is a design on paper, and we have no second code or test to compare the snap with.
-- *That the jump is as sharp on a blade with a glued trailing edge.* In [published tests](09-other-studies.md) trailing edges deform in waves from low load, but models made only of shells exaggerate them, and ours has no adhesive.
-- *Anything new about chapter 7.* The cause given there for the errors in wind shear rests on a beam computed with and without geometric nonlinearity, not on this calculation.
+- *That a nonlinear coupled solver would agree with OpenFAST.* It has not been built. Here the loads are given and do not react to the deformation.
+- *Twist near the tip.* At 0.9 R shell and beam differ by a fifth to a third of the change under the edgewise load, depending on where the load acts, and by 0.8 deg under the mean load.
+- *N30 at full load.* No stable state has been found there so far.
+- *Buckling of a built blade.* The model has no adhesive at the trailing edge, the load is not a surface pressure, and models made only of shells [exaggerate such waves](09-other-studies.md). The load at which the skin buckles must not be used for design.
+- *The effect of rotation.* The blade does not turn here, and the centrifugal load would stiffen it a little.
 
-**What this means for you:**
-
-- The coupled solver is linear and does not notice any of this. It gives a result where the nonlinear model finds a panel at the end of its stability.
-- Do not use skin deflections, or the section twist read from the whole skin, near the trailing edge outboard of about 0.7 R.
-- If you run your own nonlinear static analysis of a blade with thin panels, expect it to stop at a local snap. That says little about the strength of the blade as
-  a whole.
-
-A next attempt would need a method that can follow a path through a limit point (arc length), and a realistic pressure on the skin. Neither has been done.
+**What this means for you.** The nonlinear calculation is a research script. For coupled runs, expect too little nose-down twist, and do not use periodic loads. [Known limits](../theory/limits.md) gives the sizes.
 
 ## Reproduce
 
-The states of this chapter come from a research script that is not part of the user interface, and need the output of the run of chapter 6:
+The scripts are not part of the user interface. They need the loads of the coupled runs and, for N30, several days on 16 cores.
 
 ```bash
-python tools/nlblade_march.py --tag n20 --work <folder>             # first path; restartable, many hours
-python tools/nlblade_march.py --tag n20 --work <folder> --together  # second path
-python docs/validation-report/extract_data.py --from-nonlinear-states
+python tools/shear_sign_shell.py 20 20500 0.04 main       # mesh, seconds, load step, name; restartable
+python tools/shear_sign_beam.py 0 E 0.75                  # the beam at 75 % of the load
+python tools/shear_outboard_check.py 20 1000              # change of load on the caps and on the skin
+python tools/shear_mean_twist.py                          # twist under the mean load
+python docs/validation-report/extract_data.py
 ```
 
-The conditions fixed before the run, and the check of the tangent, are in [`logs/nl_blade`](../../logs/nl_blade/). The data are in [`data/`](data/) (files `nonlinear_*.csv`).
+The conditions fixed before the runs, their later additions and all accepted states are in [`logs/shell_shear_sign`](../../logs/shell_shear_sign/); those of the outer blade are in [`logs/tip_nonlinear`](../../logs/tip_nonlinear/).
 
 ## References
 
-- M. A. Crisfield, *A fast incremental/iterative solution procedure that handles "snap-through"*, Computers & Structures 13(1-3), 55-62, 1981.
-  [doi:10.1016/0045-7949(81)90108-5](https://doi.org/10.1016/0045-7949(81)90108-5)
-- E. Riks, *An incremental approach to the solution of snapping and buckling problems*, International Journal of Solids and Structures 15(7), 529-551, 1979.
-  [doi:10.1016/0020-7683(79)90081-7](https://doi.org/10.1016/0020-7683(79)90081-7)
+- S. Scott, P. Greaves, T. Macquart, A. Pirrera, *Comparison of blade optimisation strategies for the IEA 15MW reference turbine*, Journal of Physics: Conference Series 2265, 032029, 2022.
+  [doi:10.1088/1742-6596/2265/3/032029](https://doi.org/10.1088/1742-6596/2265/3/032029)

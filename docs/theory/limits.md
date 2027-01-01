@@ -142,7 +142,7 @@ Unsteady airfoil aerodynamics does not explain the gap, because thrust and flap 
 OpenFAST (+12 % and +22 %). **The cause is the linear structure.** When the load rises, the section of the linear shell turns nose-up by 0.20 deg at 0.6 R and
 0.26 deg at 0.8 R, which raises the load further. The nonlinear beam hardly turns: 0.01 and 0.05 deg, in the other direction. The same change of load on
 one beam model shows it directly: +0.11 and +0.13 deg if the beam is linear, +0.01 and -0.03 deg if it is nonlinear. This is
-[limit 1](#1-no-geometric-nonlinearity); a third to a half of the difference in twist is the bend-twist difference of [section 3](#3-the-two-limits-partly-cancel).
+[limit 1](#1-no-geometric-nonlinearity), and our shell with large rotations [shows it too](../validation-report/08-nonlinear-blade.md#twist-under-a-change-of-the-edgewise-load); a third to a half of the difference in twist is the bend-twist difference of [chapter 6 of the report](../validation-report/06-coupled-rotor.md#why-our-blade-twists-less).
 The aerodynamics is not the cause: given the blade motion of OpenFAST, our BEM returns its oscillating thrust and torque within 3.5 % and 0.5 deg.
 
 **In practice:** do not use the coupled model for fatigue loads or for the amplitude of flapwise motion. Good agreement of the mean

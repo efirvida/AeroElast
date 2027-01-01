@@ -91,9 +91,8 @@ flapwise deflection, on both meshes. The torque passes only because two differen
 succeeds, so the cause is in the flexible blade: its sections twist nose-up with the load, which those of the reference do not. This twist, and the larger flapwise motion that follows mostly from it, explain the gap in the loads.
 Do not use this version for fatigue or other periodic loads. [Chapter 7](07-wind-shear.md) gives the details.
 
-**What we could not measure.** The coupled solver treats the blade as linear. A nonlinear calculation with the same shell, meant to measure what this leaves out, stopped before the rated load on both
-paths we tried, because a thin panel near the trailing edge snaps ([chapter 8](08-nonlinear-blade.md)). A newer method passes that point; it confirms on the shell that linearity leaves out nose-down twist
-([chapter 6](06-coupled-rotor.md#why-our-blade-twists-less)).
+**What the linear blade leaves out.** A nonlinear calculation with the same shell, separate from the coupled solver, changes the twist as a nonlinear beam does: it reverses its sign under a change of the edgewise load and adds nose-down twist under
+the mean load. So a large part of the two errors above comes from linear theory. Near the tip shell and beam still differ in size, and we can explain only part of it. [Chapter 8](08-nonlinear-blade.md) gives the details.
 
 ## Chapters
 
@@ -106,7 +105,7 @@ paths we tried, because a thin panel near the trailing edge snaps ([chapter 8](0
 | [5. Analytic aeroelastic cases](05-analytic-aeroelastic-cases.md) | time integration, rotating beam, torsional divergence |
 | [6. The coupled rotor](06-coupled-rotor.md) | steady state at rated wind against OpenFAST and a published study |
 | [7. Wind shear](07-wind-shear.md) | loads and deflections that oscillate once per revolution, against OpenFAST |
-| [8. The blade at large deflection](08-nonlinear-blade.md) | an attempt that stopped before the rated load, and why |
+| [8. The blade at large deflection](08-nonlinear-blade.md) | the same shell with large rotations: the twist that the linear solver misses |
 | [9. Other studies](09-other-studies.md) | what published work with other codes, and some tests, say about our differences |
 
 Level 8 has no row in the table above, because none of its comparisons could be made. This report therefore makes no claim about the shell model of a

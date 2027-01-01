@@ -95,7 +95,7 @@ Tests, following `tests/validation/bem/test_twist_estimator_box_cut.py`:
 | nose-up torsion | a smaller twist angle in the BEM, a larger angle of attack |
 | twist under one fixed load on several meshes | convergence. This is where most candidates fail outboard |
 
-Compare the final candidate with the others in a coupled run. [Known limits](../theory/limits.md#3-the-two-limits-partly-cancel) shows why a better estimator can move the
+Compare the final candidate with the others in a coupled run. [Known limits](../theory/limits.md#3-what-this-does-to-the-rotor) shows why a better estimator can move the
 result away from the reference.
 
 ## An aerodynamic model

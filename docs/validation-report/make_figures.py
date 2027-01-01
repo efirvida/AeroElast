@@ -787,76 +787,62 @@ def shear_twist_offset() -> None:
     save(fig, "shear_twist_offset")
 
 
-def nonlinear_panel() -> None:
-    """The thin trailing panel along the converged states, and the two signs of a limit point."""
-    rows = read("nonlinear_states")
-    limits = [float(r["limit_pct"]) for r in read("nonlinear_limit")]
-    load, limit = col(rows, "load_pct"), limits[0]
-    fig, axes = plt.subplots(1, 3, figsize=(15, 4.6))
-    for k, (z, c, m) in enumerate((("94.85 m", BLUE, "o"), ("95.03 m", ORANGE, "s"), ("94.21 m", PURPLE, "^"))):
-        axes[0].plot(load, col(rows, f"panel_{k + 1}_mm"), m + "-", color=c, ms=6, label=f"node {z} from the root")
-    axes[0].axvspan(limit, 100, color=RED, alpha=0.10, lw=0)
-    axes[0].annotate("no nearby\nequilibrium", (limit + 5, 1.6), xytext=(60, 0.5), ha="center", fontsize=10, arrowprops=dict(arrowstyle="->", color=GREY))
-    axes[0].set_xlim(0, 100)
-    axes[0].set_ylim(0, None)
-    axes[0].set_ylabel("motion of the panel against its surroundings, mm")
-    axes[0].legend(fontsize=9, loc="upper left")
-    known = [r for r in rows if r["smallest_stiffness"]]
-    x, y = col(known, "load_pct"), 100 * col(known, "smallest_stiffness")
-    axes[1].semilogy(x, y, "o-", color=BLUE, ms=6, label="softest pattern")
-    axes[1].annotate("up to here the softest\npattern is 102.8 m\nfrom the root", (80, y[np.argmin(abs(x - 80))]), xytext=(44, 0.075), fontsize=9,
-                     arrowprops=dict(arrowstyle="->", color=GREY))
-    axes[1].semilogy(x, 100 * col(known, "second_stiffness"), "s--", color=GREY, ms=5, label="second softest")
-    axes[1].axvline(limit, color=RED, lw=1.5)
-    axes[1].set_ylabel("stiffness, % of the unloaded blade")
-    axes[1].legend(fontsize=9, loc="upper right")
-    near = x > 84
-    axes[2].plot(x[near], y[near] ** 2, "o", color=BLUE, ms=7, label="converged states")
-    a, b = (x[-2], x[-1]), (y[-2] ** 2, y[-1] ** 2)
-    line = np.array([x[near][0], limits[-1]])
-    axes[2].plot(line, b[1] + (line - a[1]) * (b[1] - b[0]) / (a[1] - a[0]), "--", color=BLUE, lw=1.3, label="line through the last two")
-    axes[2].axvline(limit, color=RED, lw=1.5, label="limit from the speed of the panel")
-    axes[2].set_ylim(0, None)
-    axes[2].set_ylabel("square of the smallest stiffness, %$^2$")
-    axes[2].legend(fontsize=9)
-    for ax in axes:
-        ax.set_xlabel("centrifugal load, % of its value at 7.56 rpm")
+def nonlinear_twist() -> None:
+    """Twist under the edgewise load along the span, and the nonlinear change against the load."""
+    span, rows = read("nonlinear_edge_span"), read("nonlinear_edge")
+    fig, axes = plt.subplots(1, 2, figsize=(12.5, 4.8))
+    ax = axes[0]
+    for mesh, load, c, m in (("N20", "100", BLUE, "o"), ("N20", "75", BLUE, "o"), ("N30", "75", ORANGE, "s")):
+        mine = [r for r in span if r["mesh"] == mesh and r["load_pct"] == load]
+        x = col(mine, "station")
+        if load == "75":
+            ax.plot(x, col(mine, "shell_nonlinear"), "-" if mesh == "N20" else "--", color=c, marker=m, ms=4, markevery=2 if mesh == "N20" else (1, 2), lw=1.3, label=f"shell, nonlinear, {mesh}")
+        elif mesh == "N20":
+            ax.plot(x, col(mine, "shell_linear"), ":", color=c, lw=2, label="shell, linear")
+    beam = [r for r in span if r["mesh"] == "N20" and r["load_pct"] == "75"]
+    ax.plot(col(beam, "station"), col(beam, "shell_skin"), "-.", color=GREEN, lw=1.8, label="the same, change of load on the skin, N20")
+    ax.plot(col(beam, "station"), col(beam, "beam_linear"), ":", color="black", lw=2, label="BeamDyn, linear")
+    ax.plot(col(beam, "station"), col(beam, "beam_nonlinear"), "-", color="black", lw=1.8, label="BeamDyn, nonlinear")
+    ax.axhline(0, color=GREY, lw=0.8)
+    ax.set_xlabel("radius over tip radius")
+    ax.set_ylabel("twist from the edgewise load, deg (positive: nose-up)")
+    ax.set_title("at 75 % of the load", fontsize=11)
+    ax.legend(fontsize=9, loc="upper left")
+    bx = axes[1]
+    for station, c in (("0.6", BLUE), ("0.8", ORANGE), ("0.9", GREEN)):
+        for mesh, m, ls in (("N20", "o", "-"), ("N30", "s", " ")):
+            mine = sorted((r for r in rows if r["mesh"] == mesh and r["station"] == station), key=lambda r: float(r["load_pct"]))
+            bx.plot(col(mine, "load_pct"), col(mine, "shell_nonlinear") - col(mine, "shell_linear"), ls, color=c, marker=m, mfc=c if mesh == "N20" else "none", ms=6 if mesh == "N20" else 9, lw=1.3,
+                    label=f"shell, {mesh}, {station} R")
+        mine = sorted((r for r in rows if r["mesh"] == "N20" and r["station"] == station), key=lambda r: float(r["load_pct"]))
+        bx.plot(col(mine, "load_pct"), col(mine, "beam_nonlinear") - col(mine, "beam_linear"), "--", color=c, lw=1.3, label=f"BeamDyn, {station} R")
+    bx.set_xlabel("load, % of the rated point")
+    bx.set_ylabel("nonlinear minus linear twist, deg")
+    bx.set_title("change of load on the spar caps", fontsize=11)
+    bx.set_ylim(-0.3, 0.005)
+    bx.legend(fontsize=8, ncols=3, loc="lower left")
     fig.tight_layout()
-    save(fig, "nonlinear_panel")
+    save(fig, "nonlinear_twist")
 
 
-def nonlinear_together() -> None:
-    """Both loads growing together: the panel runs away while the blade stays proportional to the load."""
-    rows = read("nonlinear_states_together")
-    limits = [float(r["limit_pct"]) for r in read("nonlinear_limit_together")]
-    load, limit = col(rows, "load_pct"), limits[0]
-    fig, axes = plt.subplots(1, 3, figsize=(15, 4.6))
-    for k, (z, c, m) in enumerate((("94.85 m", BLUE, "o"), ("95.03 m", ORANGE, "s"), ("94.21 m", PURPLE, "^"))):
-        axes[0].plot(load, col(rows, f"panel_{k + 1}_mm"), m + "-", color=c, ms=6, label=f"node {z} from the root")
-    axes[0].set_ylabel("motion of the panel against its surroundings, mm")
-    axes[0].set_ylim(0, None)
-    axes[0].legend(fontsize=9, loc="upper left")
-    panel, tip = col(rows, "panel_1_mm") / load, col(rows, "tip_flap_m") / load
-    axes[1].plot(load, panel / panel[0], "o-", color=BLUE, ms=6, label="panel, 94.85 m from the root")
-    axes[1].plot(load, tip / tip[0], "s-", color=GREY, ms=6, label="blade tip, flapwise")
-    axes[1].set_ylabel("motion per unit of load, relative to the first state")
-    axes[1].legend(fontsize=9, loc="upper left")
-    known = [r for r in rows if r["panel_stiffness"]]
-    x, y = col(known, "load_pct"), 100 * col(known, "panel_stiffness")
-    near = x > 4
-    other = [r for r in rows if r["smallest_stiffness"] and float(r["load_pct"]) > 4 and float(r["mode_peak_z_m"]) > 97]
-    axes[2].plot(col(other, "load_pct"), (100 * col(other, "smallest_stiffness")) ** 2, "D", mfc="none", color=GREY, ms=7, label="softest elsewhere, 104 m from the root")
-    axes[2].plot(x[near], y[near] ** 2, "o", color=BLUE, ms=7, label="at the panel, 95 m from the root")
-    line = np.array([x[near][0], limits[-1]])
-    axes[2].plot(line, y[-1] ** 2 + (line - x[-1]) * (y[-1] ** 2 - y[-2] ** 2) / (x[-1] - x[-2]), "--", color=BLUE, lw=1.3, label="line through the last two")
-    axes[2].set_ylabel("square of the stiffness, %$^2$")
-    axes[2].set_ylim(0, None)
-    for ax in axes:
-        ax.axvline(limit, color=RED, lw=1.5, label="limit from the speed of the panel" if ax is axes[2] else None)
-        ax.set_xlabel("both loads, % of their rated values")
-    axes[2].legend(fontsize=9)
+def nonlinear_mean() -> None:
+    rows = read("nonlinear_mean")
+    fig, axes = plt.subplots(1, 3, figsize=(13, 4.3))
+    for ax, station in zip(axes, ("0.6", "0.8", "0.9")):
+        for mesh, m, ls in (("N20", "o", "-"), ("N30", "s", " ")):
+            mine = sorted((r for r in rows if r["mesh"] == mesh and r["station"] == station), key=lambda r: float(r["load_pct"]))
+            x = col(mine, "load_pct")
+            ax.plot(x, col(mine, "shell_nonlinear"), ls, color=BLUE if mesh == "N20" else ORANGE, marker=m, mfc=BLUE if mesh == "N20" else "none", ms=5 if mesh == "N20" else 9, lw=1.4, label=f"shell, nonlinear, {mesh}")
+            if mesh == "N20":
+                ax.plot(x, col(mine, "shell_linear"), ":", color=BLUE, lw=2, label="shell, linear")
+                ax.plot(x, col(mine, "beam_linear"), ":", color="black", lw=2, label="BeamDyn, linear")
+                ax.plot(x, col(mine, "beam_nonlinear"), "-", color="black", lw=1.6, label="BeamDyn, nonlinear")
+        ax.set_title(f"{station} R", fontsize=11)
+        ax.set_xlabel("load, % of the rated point")
+    axes[0].set_ylabel("elastic twist, deg (negative: nose-down)")
+    axes[0].legend(fontsize=9)
     fig.tight_layout()
-    save(fig, "nonlinear_together")
+    save(fig, "nonlinear_mean")
 
 
 if __name__ == "__main__":
@@ -867,6 +853,6 @@ if __name__ == "__main__":
                  blade_tip_region,
                  blade_torsion, blades_calculix, blades_vs_deck, blades_stiffness, blades_loads, aero_rotor, aero_span, aero_pitch,
                  analytic_rotation, analytic_divergence, coupled_twist, coupled_loads, coupled_deflection, coupled_history,
-                 shear_rigid, shear_increment, shear_errors, shear_twist, shear_twist_offset, nonlinear_panel, nonlinear_together):
+                 shear_rigid, shear_increment, shear_errors, shear_twist, shear_twist_offset, nonlinear_twist, nonlinear_mean):
         draw()
     print(f"{len(list(OUT.glob('*.png')))} figures in {OUT.name}/")

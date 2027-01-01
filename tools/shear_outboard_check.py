@@ -1,6 +1,6 @@
 """Outboard shortfall of the twist change of the shell: effect of where the increment is applied and of the load beyond the webs, at the stored states.
 
-Usage: shear_outboard_check.py 20 1000 0.02 outboard   (reads the states saved by shear_sign_shell.py; the last three arguments are not used)
+Usage: shear_outboard_check.py <20|30> 1000 0.02 outboard   (reads the states saved by shear_sign_shell.py; the last three arguments are not used)
 """
 import json, os, sys, time
 from pathlib import Path
@@ -221,7 +221,10 @@ def main(n, budget, step, name):
     result = {"grid": grid}
     say("r/R", grid)
     base = {}
-    for name_, file in (("0", None), ("0.0625", "n20_main_0.0625"), ("0.3", "n20_half_0.3000"), ("0.5", "n20_half_0.5000")):
+    states = (("0", None), ("0.0625", "n20_main_0.0625"), ("0.3", "n20_half_0.3000"), ("0.5", "n20_half_0.5000"), ("0.75", "n20_half_0.7500"), ("1", "n20_full_1.0000"))
+    if n == 30:
+        states = (("0", None), ("0.5", "n30_main2_0.5000"), ("0.75", "n30_direct3_0.7500"))
+    for name_, file in states:
         state, u = shell.rest(), np.zeros(nd)
         if file:
             q = np.load(Path(os.environ["SCRATCH"]) / f"shear_sign_shell/{file}.npz")
@@ -237,7 +240,7 @@ def main(n, budget, step, name):
             say(f"load {name_:6s} {k:24s} {'change/load' if file else 'twist      '} {(g(N[k] - base[k]) / float(name_) if file else g(N[k])).round(4)} | not rigid {g(m).round(2)}")
         kt.close()
     result["r_R"] = span.tolist()
-    (REPO / "logs/shell_shear_sign/outboard_check.json").write_text(json.dumps(result) + "\n")
+    (REPO / f"logs/shell_shear_sign/outboard_check{'' if n == 20 else '_n30'}.json").write_text(json.dumps(result) + "\n")
 
 
 if __name__ == "__main__":

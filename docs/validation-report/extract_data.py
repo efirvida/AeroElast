@@ -11,8 +11,7 @@ Sources: the evidence store (``docs/validation/rows``), the cross-model study (`
 closing records of the blade and of the analytic cases, the stored readings of the coupled rotor (``logs/l5_twoway``), and
 ``--rerun``, which runs the public tests and keeps their numbers. ``--from-runs`` refreshes the curves of the coupled rotor
 from the output of the runs themselves, which is too large for the repository (``COUPLED_RUNS`` names its folder), and
-``--from-shear-runs`` those of the runs in wind shear (``dyn_shear``, beside that folder). ``--from-nonlinear-states`` reads the
-converged states of the geometrically nonlinear blade (``nl_blade``, there too) and ``logs/nl_blade/smallest_eigenvalue.json``.
+``--from-shear-runs`` those of the runs in wind shear (``dyn_shear``, beside that folder).
 ``--rerun`` needs the compiled extension, CCBlade and OpenFAST 5.0.0 (``OPENFAST_BIN``); it takes about five minutes.
 """
 
@@ -1171,104 +1170,65 @@ def chapter_shear() -> None:
     write("shear_replay", rows)
 
 
-PANEL = ([-1.65, -9.02, 94.85], [-1.67, -9.05, 95.03], [-1.50, -8.89, 94.21])  # nodes of the thin trailing panel, m
-
-
-def from_nonlinear_states() -> None:
-    """Converged states of the two load paths: centrifugal load alone, and centrifugal and aerodynamic load growing together."""
-    import json
-
-    nonlinear_path_states("nl_blade/n20", lambda s: s["lam"] == 0,
-                          json.loads((ROOT / "logs/nl_blade/smallest_eigenvalue.json").read_text()), "nonlinear_states")
-    together = [r for f in sorted((ROOT / "logs/nl_blade").glob("smallest_eigenvalue_together*.json")) for r in json.loads(f.read_text())]
-    nonlinear_path_states("nl_blade/n20_together", lambda s: s["lam"] == s["mu"],
-                          [{**r, **r["modes"][0]} for r in together], "nonlinear_states_together")
-
-
-def panel_stiffness(e: dict | None) -> str:
-    """Stiffness of the softest pattern that peaks at the panel itself (within 1.5 m of 95 m from the root), if it is among the ones computed."""
-    if e is None:
-        return ""
-    modes = e.get("modes") or [e]
-    return next((f"{v:.6g}" for v, m in zip(e["eigenvalues"], modes, strict=False) if abs(m["peak"][2] - 95.0) < 1.5), "")
-
-
-def nonlinear_path_states(folder: str, on_path, eigenvalues: list, name: str) -> None:
-    """Motion of the trailing panel, tip deflection and smallest stiffness along the converged states of one path; a few seconds."""
-    import json
-    import os
-
-    import numpy as np
-
-    scratch = Path(os.environ.get("COUPLED_RUNS") or Path(os.environ["SCRATCH"]) / "l5_twoway").parent
-    folder = scratch / folder
-    x = np.load(scratch / "l5_twoway/t133/n20/u_fields.npz")["X"]
-    states = [s for s in json.loads((folder / "march.json").read_text())["states"] if on_path(s)]
-    stiffness = {round(r["mu"], 6): r for r in eigenvalues}
-    n = 6 * len(x)
-    clamped = (n - len(np.load(folder / states[0]["file"]))) // 6
-    free = np.setdiff1d(np.arange(n), (np.argsort(x[:, 2])[:clamped, None] * 6 + np.arange(6)).ravel())
-    fields = []
-    for s in states:
-        u = np.zeros(n)
-        u[free] = np.load(folder / s["file"])
-        fields.append(u.reshape(-1, 6)[:, :3])
-    nodes = [int(np.argmin(np.linalg.norm(x - p, axis=1))) for p in PANEL]
-    # motion relative to the affine motion of the skin and webs 0.5 m to 1 m away, along its direction in the last state
-    distance = np.linalg.norm(x - x[nodes[0]], axis=1)
-    ring = np.where((distance > 0.5) & (distance < 1.0))[0]
-    base = np.column_stack([x[ring], np.ones(len(ring))])
-    motion = []
-    for k in nodes:
-        r = np.array([u[k] - np.append(x[k], 1) @ np.linalg.lstsq(base, u[ring], rcond=None)[0] for u in fields])
-        motion.append(1e3 * r @ (r[-1] / np.linalg.norm(r[-1])))
-    rows = []
-    tip = int(np.argmax(x[:, 2]))
-    for i, s in enumerate(states):
-        e = stiffness.get(round(s["mu"], 6))
-        rows.append(dict(load_pct=f"{100 * s['mu']:.4f}", **{f"panel_{k + 1}_mm": f"{m[i]:.4f}" for k, m in enumerate(motion)}, tip_flap_m=f"{fields[i][tip, 1]:.4f}",
-                         smallest_stiffness="" if e is None else f"{e['eigenvalues'][0]:.6g}",
-                         second_stiffness="" if e is None else f"{e['eigenvalues'][1]:.6g}",
-                         panel_stiffness=panel_stiffness(e),
-                         mode_peak_z_m="" if e is None else e["peak"][2], mode_share_1m_pct="" if e is None else f"{100 * e['share_within_1m']:.0f}"))
-    write(name, rows)
 
 
 def chapter_nonlinear() -> None:
-    snap("nonlinear_states", "nonlinear_limit", "nonlinear_path")
-    snap("nonlinear_states_together", "nonlinear_limit_together", "nonlinear_path_together")
+    """Twist of the nonlinear shell under the loads of the rated point, beside BeamDyn with the same loads; stable states only."""
+    import json
 
-
-def snap(states: str, limits: str, table: str) -> None:
-    """Load at which the panel snaps, from two signs of a limit point: near it (rate)^-2 and (stiffness)^2 fall to zero linearly."""
     import numpy as np
 
-    rows = read(states)
-    load = np.array([float(r["load_pct"]) for r in rows])
-    middle = 0.5 * (load[1:] + load[:-1])
-    out, path = [], []
-    zero = lambda x, y: float(x[-1] - y[-1] * (x[-1] - x[-2]) / (y[-1] - y[-2]))  # noqa: E731
-    for k, p in enumerate(PANEL):
-        m = np.array([float(r[f"panel_{k + 1}_mm"]) for r in rows])
-        rate = np.diff(m) / np.diff(load)
-        # the chord of a square-root branch has the slope of the branch where (limit - x)^(1/2) is the mean of its two ends
-        limit = zero(middle, rate**-2.0)
-        for _ in range(50):
-            q = np.sqrt(limit - load)
-            limit = zero(limit - (0.5 * (q[1:] + q[:-1])) ** 2, rate**-2.0)
-        out.append(dict(sign=f"speed of the panel at {p[2]:.2f} m from the root", limit_pct=f"{limit:.2f}"))
-        if k == 0:
-            path = rate
-    known = [(float(r["load_pct"]), float(r["panel_stiffness"])) for r in rows if r["panel_stiffness"]]
-    x, y = np.array(known).T
-    out.append(dict(sign="stiffness of the softest pattern at the panel", limit_pct=f"{zero(x, y**2):.2f}"))
-    write(limits, out)
-    write(table, [dict(load_pct=f"{float(r['load_pct']):.2f}", panel_mm=f"{float(r['panel_1_mm']):.2f}",
-                                  tip_per_load=f"{float(r['tip_flap_m']) / float(r['load_pct']):.4f}",
-                                  rate="" if i == 0 else f"{path[i - 1]:.2f}",
-                                  stiffness_pct="" if not r["smallest_stiffness"] else f"{100 * float(r['smallest_stiffness']):.3g}",
-                                  panel_stiffness_pct="" if not r["panel_stiffness"] else f"{100 * float(r['panel_stiffness']):.3g}")
-                             for i, r in enumerate(rows)])
+    logs = ROOT / "logs/shell_shear_sign"
+    runs = {"n20": ("half", "full"), "n30": ("main", "main2", "direct3", "full", "full2", "full3", "full4")}
+    at = lambda x, r, v: float(np.interp(x, r, v))  # noqa: E731
+    rows, mean, curves = [], [], []
+    for mesh, names in runs.items():
+        for name in names:
+            path = logs / f"shell_{mesh}_{name}.json"
+            d = json.loads(path.read_text()) if path.exists() else {"states": []}
+            for q in d["states"]:
+                load = round(q["load"], 4)
+                b = json.loads((logs / f"beam_w0_E{'' if load == 1 else f'_m{load:g}'}.json").read_text())
+                r = (np.array(b["z"]) + 3.97) / 120.97
+                for x in (0.4, 0.6, 0.7, 0.8, 0.9):
+                    sl, sn, bl, bn = at(x, d["r_R"], d["linear"]["E"]), at(x, d["r_R"], q["E"]), at(x, r, b["rdzr"]["linear"]), at(x, r, b["rdzr"]["nonlinear"])
+                    rows.append({"mesh": mesh.upper(), "load_pct": f"{100 * load:g}", "station": x, "shell_linear": f"{sl:+.4f}", "shell_nonlinear": f"{sn:+.4f}",
+                                 "beam_linear": f"{bl:+.4f}", "beam_nonlinear": f"{bn:+.4f}", "change_ratio": f"{(sn - sl) / (bn - bl):.2f}"})
+                if load >= 0.75:
+                    for x in np.arange(0.2, 0.951, 0.025):
+                        curves.append({"mesh": mesh.upper(), "load_pct": f"{100 * load:g}", "station": f"{x:.3f}", "shell_linear": f"{at(x, d['r_R'], d['linear']['E']):.4f}",
+                                       "shell_nonlinear": f"{at(x, d['r_R'], q['E']):.4f}", "beam_linear": f"{at(x, r, b['rdzr']['linear']):.4f}",
+                                       "beam_nonlinear": f"{at(x, r, b['rdzr']['nonlinear']):.4f}"})
+    for q in json.loads((logs / "mean_twist.json").read_text())["rows"]:
+        mesh, name = q["run"].split("_")
+        if name in runs[mesh]:
+            mean.append({"mesh": mesh.upper(), "load_pct": f"{100 * round(q['load'], 4):g}", "station": q["station"],
+                         **{k: f"{q[k]:+.2f}" for k in ("shell_linear", "shell_nonlinear", "beam_linear", "beam_nonlinear")},
+                         "change_ratio": f"{(q['shell_nonlinear'] - q['shell_linear']) / (q['beam_nonlinear'] - q['beam_linear']):.2f}"})
+    spread = []
+    for mesh, suffix in (("N20", ""), ("N30", "_n30")):
+        d = json.loads((logs / f"outboard_check{suffix}.json").read_text())
+        for load in ("0.5", "0.75", "1"):
+            if f"{load}|skin" not in d:
+                continue
+            b = json.loads((logs / f"beam_w0_E{'' if load == '1' else '_m' + load}.json").read_text())
+            r = (np.array(b["z"]) + 3.97) / 120.97
+            for x in (0.6, 0.8, 0.9):
+                new = {k: at(x, d["r_R"], d[f"{load}|{k}"]["twist"]) for k in ("caps", "skin")}
+                old = {k: at(x, d["r_R"], d[f"0|{k}"]["twist"]) for k in ("caps", "skin")}
+                change = at(x, r, b["rdzr"]["nonlinear"]) - at(x, r, b["rdzr"]["linear"])
+                spread.append({"mesh": mesh, "load_pct": f"{100 * float(load):g}", "station": x, "caps": f"{new['caps']:+.4f}", "skin": f"{new['skin']:+.4f}",
+                               "beam": f"{at(x, r, b['rdzr']['nonlinear']):+.4f}", "caps_ratio": f"{(new['caps'] - old['caps']) / change:.2f}",
+                               "skin_ratio": f"{(new['skin'] - old['skin']) / change:.2f}"})
+            for c in curves:
+                if c["mesh"] == mesh and c["load_pct"] == f"{100 * float(load):g}":
+                    c["shell_skin"] = f"{at(float(c['station']), d['r_R'], d[f'{load}|skin']['twist']):.4f}"
+    write("nonlinear_spread", [r for r in spread if float(r["load_pct"]) >= 75])
+    write("nonlinear_edge", rows)
+    write("nonlinear_edge_span", curves)
+    write("nonlinear_mean", mean)
+    write("nonlinear_edge_high", [r for r in rows if float(r["load_pct"]) >= 50 and r["station"] in (0.6, 0.8, 0.9)])
+    write("nonlinear_mean_high", [r for r in mean if float(r["load_pct"]) >= 75 and r["station"] in (0.6, 0.8, 0.9)])
 
 
 def chapter_other_studies() -> None:
@@ -1320,7 +1280,7 @@ OTHER_STUDIES = (
      "the same symptom"),
     ("The reference beam treats each section as part of a prismatic beam", "Bertolini et al. (2019)", "taper couples bending and shear; prismatic sections miss it and give wrong shear stresses",
      "**supports** that such sections miss effects of taper; it does not show the effect on twist. Camarena and Anderson see no harm from it in the twist of their blade"),
-    ("A thin trailing panel moves far more than the box, and snaps", "Eder et al. (2015): three 34 m blades **tested to failure**", "strong waves (buckling) of the trailing edge at about half the load; measurements and simulations show them growing from low load, faster than the load, because of geometric nonlinearity",
+    ("A thin trailing panel moves far more than the box, and buckles", "Eder et al. (2015): three 34 m blades **tested to failure**", "strong waves (buckling) of the trailing edge at about half the load; measurements and simulations show them growing from low load, faster than the load, because of geometric nonlinearity",
      "**supports** that trailing panels deform locally and nonlinearly. The report describes growing waves, not a sudden jump"),
     ("same", "Haselbach (2017): the same kind of blade, with test data", "a model of shells alone gives much larger waves than measured; with the glue joint as solid elements they are about right",
      "**against us**. Our blade has no glue, because its file places none, so our panel is probably too free"),
@@ -1866,15 +1826,13 @@ TABLES = {
         ("Run", "run"), ("Wind", "wind"), ("Time steps", "steps"), ("Steps not converged", "not_converged"),
         ("of these in the last two revolutions", "not_converged_last_two_turns"), ("Mean iterations, last two revolutions", "mean_iterations"),
         ("Last accepted step with a section without BEM solution, s", "last_failure_accepted_s")]),
-    "nonlinear_path": ("nonlinear_path", None, [
-        ("Centrifugal load, % of its value at 7.56 rpm", "load_pct"), ("Motion of the panel, mm", "panel_mm"),
-        ("Speed since the previous state, mm per % of load", "rate"), ("Smallest stiffness, % of the unloaded blade", "stiffness_pct")]),
-    "nonlinear_limit": ("nonlinear_limit", None, [("Estimated from", "sign"), ("Limit load, % of the centrifugal load", "limit_pct")]),
-    "nonlinear_path_together": ("nonlinear_path_together", None, [
-        ("Both loads, % of their rated values", "load_pct"), ("Motion of the panel, mm", "panel_mm"),
-        ("Speed since the previous state, mm per % of load", "rate"), ("Tip deflection per % of load, m", "tip_per_load"),
-        ("Smallest stiffness of the blade, % of the unloaded blade", "stiffness_pct"), ("Stiffness at the panel, same unit", "panel_stiffness_pct")]),
-    "nonlinear_limit_together": ("nonlinear_limit_together", None, [("Estimated from", "sign"), ("Limit load, % of both rated loads", "limit_pct")]),
+    "nonlinear_edge_high": ("nonlinear_edge_high", None, [("Mesh", "mesh"), ("Load, % of rated", "load_pct"), ("Radius over tip radius", "station"), ("Shell, linear, deg", "shell_linear"), ("Shell, nonlinear, deg", "shell_nonlinear"),
+        ("Beam, linear, deg", "beam_linear"), ("Beam, nonlinear, deg", "beam_nonlinear"), ("Change, shell over beam", "change_ratio")]),
+    "nonlinear_spread": ("nonlinear_spread", None, [("Mesh", "mesh"), ("Load, % of rated", "load_pct"), ("Radius over tip radius", "station"),
+        ("Shell, change on the caps, deg", "caps"), ("Shell, change on the skin, deg", "skin"), ("Beam, deg", "beam"),
+        ("Change, shell over beam, caps", "caps_ratio"), ("Same, skin", "skin_ratio")]),
+    "nonlinear_mean_high": ("nonlinear_mean_high", None, [("Mesh", "mesh"), ("Load, % of rated", "load_pct"), ("Radius over tip radius", "station"), ("Shell, linear, deg", "shell_linear"), ("Shell, nonlinear, deg", "shell_nonlinear"),
+        ("Beam, linear, deg", "beam_linear"), ("Beam, nonlinear, deg", "beam_nonlinear"), ("Change, shell over beam", "change_ratio")]),
     "other_studies": ("other_studies", None, [("Our difference", "difference"), ("Study", "study"), ("What it reports", "reports"), ("Verdict", "verdict")]),
     "fluid_or_structure": ("fluid_or_structure", None, [("What changes", "changed"), ("Codes", "codes"), ("Twist, deg", "twist"), ("Edgewise deflection, m", "edge")]),
     "published_frequencies": ("published_frequencies", None, [("Source", "source"), ("1st flap", "flap_1"), ("1st edge", "edge_1"), ("2nd flap", "flap_2"), ("2nd edge", "edge_2"), ("1st torsion", "torsion_1")]),
@@ -1921,7 +1879,6 @@ def main() -> None:
     parser.add_argument("--from-logs", action="store_true", help="refresh the data along the span from the stored blade runs")
     parser.add_argument("--from-runs", action="store_true", help="refresh the curves of the coupled rotor from the output of the runs")
     parser.add_argument("--from-shear-runs", action="store_true", help="the same for the runs in wind shear")
-    parser.add_argument("--from-nonlinear-states", action="store_true", help="the same for the geometrically nonlinear blade")
     parser.add_argument("--rerun-profiles", action="store_true", help="refinement series and twist profile only (two minutes)")
     parser.add_argument("--check", action="store_true", help="write nothing; report stale tables and broken links")
     args = parser.parse_args()
@@ -1933,8 +1890,6 @@ def main() -> None:
         from_runs()
     if args.from_shear_runs:
         from_shear_runs()
-    if args.from_nonlinear_states:
-        from_nonlinear_states()
     if args.rerun_aero:
         sys.path.insert(0, str(ROOT))
         rerun_aero()
