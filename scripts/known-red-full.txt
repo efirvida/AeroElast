@@ -29,6 +29,8 @@
 #   at 2026-12-27T20:50:57-03:00, revision d83a60d4: 194 test(s) re-measured
 # Partially re-derived by: scripts/check.sh full --only tests/validation/blade/test_blade_rated_twist.py::test_rated_tip_twist_matches_zhou_with_the_physical_load_path --only tests/validation/blade/test_blade_rated_twist.py::test_rated_twist_with_the_validated_application_and_the_measured_section_distortion --record
 #   at 2026-12-27T22:57:09-03:00, revision 55c2729e: 2 test(s) re-measured
+# Partially re-derived by: scripts/check.sh full --only tests/validation/benchmarks/test_ko2017_performance.py --only tests/validation/benchmarks/test_ko2017_mesh_patterns.py --record
+#   at 2027-01-01T15:49:13-03:00, revision 78872a25: 32 test(s) re-measured
 tests/software/mesh/test_blade_mesh_gmsh_adapter.py::test_runner_gmsh_blade_dispatch_is_unchanged
 tests/test_bd_static_reference.py::test_build_preserves_geometry_and_matrices
 tests/validation/blade/test_blade_iea15mw_validation.py::test_blade_modal_frequencies_match_beamdyn_p20[5]
@@ -51,3 +53,5 @@ tests/validation/rotor/test_bem_fsi_deformed_geometry.py::test_elastic_twist_mat
 tests/validation/bem/test_force_projection_load_frame.py::test_normal_load_rides_the_rotor_plane_normal
 tests/validation/bem/test_force_projection_load_frame.py::test_tangential_load_rides_the_rotor_plane_tangential
 tests/validation/bem/test_force_projection_load_frame.py::test_load_direction_does_not_follow_the_section_twist
+tests/validation/benchmarks/test_ko2017_performance.py::test_3_7_hemisphere_cutout_tables_15_to_16[0.0004-0.002-expected_mitc41-True]
+tests/validation/benchmarks/test_ko2017_performance.py::test_3_9_hyperbolic_paraboloid_tables_18_to_19[0.0001-3.6-expected_mitc41-0.00023856-True]
