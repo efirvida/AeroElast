@@ -1,0 +1,91 @@
+problem,element,variant,elements_per_side,displacement
+roof,quadrilateral,published,4,1.048
+roof,quadrilateral,published,8,1.005
+roof,quadrilateral,published,16,0.9973
+roof,quadrilateral,this code,4,0.7724
+roof,quadrilateral,this code,8,0.9077
+roof,quadrilateral,this code,16,0.9701
+roof,quadrilateral,no drilling term,4,0.9468
+roof,quadrilateral,no drilling term,8,0.9735
+roof,quadrilateral,no drilling term,16,0.9888
+roof,quadrilateral,drilling about the element normal,4,0.7727
+roof,quadrilateral,drilling about the element normal,8,0.9114
+roof,quadrilateral,drilling about the element normal,16,0.9767
+roof,quadrilateral,drilling about the surface normal at the node,4,0.9667
+roof,quadrilateral,drilling about the surface normal at the node,8,0.9806
+roof,quadrilateral,drilling about the surface normal at the node,16,0.9908
+cylinder,quadrilateral,published,4,0.3904
+cylinder,quadrilateral,published,8,0.7548
+cylinder,quadrilateral,published,16,0.9313
+cylinder,quadrilateral,this code,4,0.3314
+cylinder,quadrilateral,this code,8,0.7143
+cylinder,quadrilateral,this code,16,0.9182
+cylinder,quadrilateral,no drilling term,4,0.3794
+cylinder,quadrilateral,no drilling term,8,0.7474
+cylinder,quadrilateral,no drilling term,16,0.9287
+cylinder,quadrilateral,drilling about the element normal,4,0.3314
+cylinder,quadrilateral,drilling about the element normal,8,0.7115
+cylinder,quadrilateral,drilling about the element normal,16,0.9169
+cylinder,quadrilateral,drilling about the surface normal at the node,4,0.3803
+cylinder,quadrilateral,drilling about the surface normal at the node,8,0.7484
+cylinder,quadrilateral,drilling about the surface normal at the node,16,0.9292
+hemisphere,quadrilateral,published,4,0.5502
+hemisphere,quadrilateral,published,8,0.9048
+hemisphere,quadrilateral,published,16,0.9736
+hemisphere,quadrilateral,this code,4,0.0045
+hemisphere,quadrilateral,this code,8,0.0822
+hemisphere,quadrilateral,this code,16,0.6388
+hemisphere,quadrilateral,no drilling term,4,0.5237
+hemisphere,quadrilateral,no drilling term,8,0.8633
+hemisphere,quadrilateral,no drilling term,16,0.9735
+hemisphere,quadrilateral,drilling about the element normal,4,0.0034
+hemisphere,quadrilateral,drilling about the element normal,8,0.0742
+hemisphere,quadrilateral,drilling about the element normal,16,0.6324
+hemisphere,quadrilateral,drilling about the surface normal at the node,4,0.5263
+hemisphere,quadrilateral,drilling about the surface normal at the node,8,0.8809
+hemisphere,quadrilateral,drilling about the surface normal at the node,16,0.9742
+paraboloid,quadrilateral,published,4,0.5302
+paraboloid,quadrilateral,published,8,0.8843
+paraboloid,quadrilateral,published,16,0.9936
+paraboloid,quadrilateral,this code,4,0.0017
+paraboloid,quadrilateral,this code,8,0.0452
+paraboloid,quadrilateral,this code,16,0.4806
+paraboloid,quadrilateral,no drilling term,4,0.5273
+paraboloid,quadrilateral,no drilling term,8,0.8732
+paraboloid,quadrilateral,no drilling term,16,0.9898
+paraboloid,quadrilateral,drilling about the element normal,4,0.0018
+paraboloid,quadrilateral,drilling about the element normal,8,0.0463
+paraboloid,quadrilateral,drilling about the element normal,16,0.4838
+paraboloid,quadrilateral,drilling about the surface normal at the node,4,0.531
+paraboloid,quadrilateral,drilling about the surface normal at the node,8,0.8796
+paraboloid,quadrilateral,drilling about the surface normal at the node,16,0.9935
+roof,triangle,published,4,0.6695
+roof,triangle,published,8,0.8577
+roof,triangle,published,16,0.955
+roof,triangle,this code,4,0.6683
+roof,triangle,this code,8,0.8574
+roof,triangle,this code,16,0.9551
+roof,triangle,no penalty,4,0.672
+roof,triangle,no penalty,8,0.8586
+roof,triangle,no penalty,16,0.9552
+roof,triangle,penalty 0.15 E h^2,4,0.6664
+roof,triangle,penalty 0.15 E h^2,8,0.8561
+roof,triangle,penalty 0.15 E h^2,16,0.9544
+roof,triangle,penalty 0.01 G h,4,0.6683
+roof,triangle,penalty 0.01 G h,8,0.8574
+roof,triangle,penalty 0.01 G h,16,0.955
+cylinder,triangle,published,4,0.4074
+cylinder,triangle,published,8,0.7681
+cylinder,triangle,published,16,0.9308
+cylinder,triangle,this code,4,0.3972
+cylinder,triangle,this code,8,0.7634
+cylinder,triangle,this code,16,0.9303
+cylinder,triangle,no penalty,4,0.4076
+cylinder,triangle,no penalty,8,0.7684
+cylinder,triangle,no penalty,16,0.9309
+cylinder,triangle,penalty 0.15 E h^2,4,0.3794
+cylinder,triangle,penalty 0.15 E h^2,8,0.7414
+cylinder,triangle,penalty 0.15 E h^2,16,0.9233
+cylinder,triangle,penalty 0.01 G h,4,0.3971
+cylinder,triangle,penalty 0.01 G h,8,0.763
+cylinder,triangle,penalty 0.01 G h,16,0.9294

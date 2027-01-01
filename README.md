@@ -11,7 +11,7 @@ where the comparisons fail as well as where they pass.
 ![Worst error of each group of comparisons divided by its tolerance](docs/validation-report/figures/overview.png)
 
 *Each line is a group of comparisons and shows its worst error divided by the accepted tolerance. A circle left of 1: every comparison
-passes. A cross: at least one fails. The elements, the solver, the rigid-rotor aerodynamics and the analytic coupled cases pass. Coarse
+passes. A cross: at least one fails. The solver, the rigid-rotor aerodynamics and the analytic coupled cases pass, and the elements all but two of 159. Coarse
 meshes of curved shells and several comparisons between the shell blade and beam models of the same blade do not. The
 [validation report](docs/validation-report/README.md) explains each one.*
 
@@ -111,7 +111,7 @@ only a mark of closeness; what counts there is that each difference has a cause 
 
 | Level | Compared with | Comparisons | Worst error | Outside the tolerance |
 |---|---|---:|---:|---|
-| Shell elements | published benchmarks, closed forms | 159 | 4.3 % | none |
+| Shell elements | published benchmarks, closed forms | 159 | 52 % | 2, both very thin and doubly curved on a distorted mesh; [explained](docs/validation-report/01-elements.md#why-the-quadrilateral-starts-so-stiff) |
 | Curved shells on coarse meshes | published element | 4 | 26 % | all 4; the error vanishes with refinement |
 | Linear solver, laminates | closed forms, CalculiX | 140 | 3.7 % | none |
 | Three reference blades | CalculiX, same mesh | 36 | 1.2 % | 1, against a tolerance of 1 % |

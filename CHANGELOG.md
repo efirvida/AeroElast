@@ -55,6 +55,10 @@ The Python class `GmshBladeMesh` itself still has no web thickness floor; the ne
 
 - **Triangular shell element with large rotations.** It produced a false force when it rotated, because only its membrane strain was written for large rotations. This affects nonlinear static analyses (`StaticNonlinearSolver`) of meshes
   that contain triangles; repeat them. Linear, modal and coupled results do not change: the stiffness and mass of the blade mesh are identical to the last bit.
+- **Drilling stiffness of the triangular element.** It was proportional to the square of the thickness, so it depended on the unit of length. It is now 1 % of the in-plane shear stiffness. Coarse curved meshes
+  of thick shells become up to 7 % more flexible and agree with the published element; the blade changes by less than 0.001 %.
+- **Distorted meshes of the published benchmarks.** They were meshes of rectangles instead of the oblique ones of the paper. With the right meshes two comparisons fail;
+  [chapter 1](docs/validation-report/01-elements.md) explains them.
 - **Restart:** the deformation at the restart time was counted twice.
 - **`LinearDynamic`** ignored the loads. It now applies them, and has no damping unless the case asks for it.
 - **Supports:** a support that holds only some components was not respected.

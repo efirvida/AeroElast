@@ -166,12 +166,11 @@ impl MeshAssembler {
                     assert_eq!(coords.len(), 9, "MITC3 needs 3 nodes × 3 coords");
                     let mut c9 = [0.0f64; 9];
                     c9.copy_from_slice(&coords);
-                    let (constitutive, thickness, e_mod, drilling_scale) = build_constitutive_mitc3(mat);
+                    let (constitutive, thickness, drilling_scale) = build_constitutive_mitc3(mat);
                     PrecomputedElem::Tri(Mitc3Precomputed::new(
                         &c9,
                         constitutive,
                         thickness,
-                        e_mod,
                         drilling_scale,
                     ))
                 }
@@ -303,10 +302,10 @@ impl MeshAssembler {
                 ElemType::Mitc3 | ElemType::Mitc3Composite => {
                     let mut c9 = [0.0f64; 9];
                     c9.copy_from_slice(&coords);
-                    let (constitutive, thickness, e_mod, drilling_scale) =
+                    let (constitutive, thickness, drilling_scale) =
                         build_constitutive_mitc3(mat);
                     PrecomputedElem::Tri(Mitc3Precomputed::new(
-                        &c9, constitutive, thickness, e_mod, drilling_scale,
+                        &c9, constitutive, thickness, drilling_scale,
                     ))
                 }
                 ElemType::Mitc4 | ElemType::Mitc4Composite => {
@@ -1098,7 +1097,7 @@ impl MeshAssembler {
 
 fn build_constitutive_mitc3(
     mat: &MaterialSpec,
-) -> (crate::materials::ShellConstitutive, f64, f64, f64) {
+) -> (crate::materials::ShellConstitutive, f64, f64) {
     match mat {
         MaterialSpec::Isotropic {
             e,
@@ -1110,11 +1109,11 @@ fn build_constitutive_mitc3(
         } => {
             let iso = IsotropicMaterial::new(*e, *nu, *rho);
             let constitutive = iso.constitutive(*thickness, *shear_correction);
-            (constitutive, *thickness, *e, *drilling_scale)
+            (constitutive, *thickness, *drilling_scale)
         }
-        MaterialSpec::Composite { cm, cb_coupling, cb, cs, thickness, e_equiv, .. } => {
+        MaterialSpec::Composite { cm, cb_coupling, cb, cs, thickness, .. } => {
             let constitutive = composite_constitutive(cm, cb_coupling, cb, cs, *thickness);
-            (constitutive, *thickness, *e_equiv, 1.0)
+            (constitutive, *thickness, 1.0)
         }
         _ => panic!("Shell element requires Isotropic or Composite MaterialSpec"),
     }

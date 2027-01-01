@@ -65,7 +65,8 @@ class SquareShapeMesh:
     triangular : bool
         Use triangular elements
     distorted : bool
-        Apply Ko2017 ratio-based mesh distortion (default: False)
+        Grade the element sides 1:2:...:n in both directions (default: False). The mesh lines stay parallel to
+        the edges, so this is not the oblique distorted mesh of Ko et al. (2017)
     """
 
     def __init__(
@@ -86,8 +87,8 @@ class SquareShapeMesh:
         self.triangular = triangular
         self.distorted = distorted
 
-    def _apply_ko2017_distortion(self, mesh_model: "MeshModel") -> None:
-        """Apply Ko2017 ratio-based mesh distortion in-place."""
+    def _grade_sides(self, mesh_model: "MeshModel") -> None:
+        """Grade the element sides 1:2:...:n in place."""
         if not self.distorted:
             return
 
@@ -131,7 +132,7 @@ class SquareShapeMesh:
             gmsh.model.mesh.optimize()
 
             mesh_model = self._create_mesh_model(MeshModel)
-            self._apply_ko2017_distortion(mesh_model)
+            self._grade_sides(mesh_model)
             return mesh_model
         finally:
             gmsh.finalize()
@@ -1879,7 +1880,8 @@ class CylindricalSurfaceMesh:
     triangular : bool
         Use triangular elements instead of quads (default: False)
     distorted : bool
-        Apply Ko2017 ratio-based mesh distortion (default: False)
+        Grade the element sides 1:2:...:n in both directions (default: False). The mesh lines stay parallel to
+        the edges, so this is not the oblique distorted mesh of Ko et al. (2017)
     """
 
     def __init__(
@@ -2026,8 +2028,8 @@ class CylindricalSurfaceMesh:
         if self.quadratic:
             gmsh.option.setNumber("Mesh.ElementOrder", 2)
 
-    def _apply_ko2017_distortion(self, mesh_model: "MeshModel") -> None:
-        """Apply Ko2017 ratio-based mesh distortion in-place.
+    def _grade_sides(self, mesh_model: "MeshModel") -> None:
+        """Grade the element sides 1:2:...:n in place.
 
         The distortion pattern uses monotonically increasing segment lengths
         with ratios 1:2:3:...:n for both parametric directions.
@@ -2126,7 +2128,7 @@ class CylindricalSurfaceMesh:
                 mesh_model.add_node_set(NodeSet(name=name, nodes=nodes_set))
 
         # Apply distortion if requested
-        self._apply_ko2017_distortion(mesh_model)
+        self._grade_sides(mesh_model)
 
         return mesh_model
 
@@ -2151,7 +2153,8 @@ class HyperbolicParaboloidMesh(SquareShapeMesh):
     triangular : bool
         Use triangular elements instead of quads (default: False)
     distorted : bool
-        Apply Ko2017 ratio-based mesh distortion (default: False)
+        Grade the element sides 1:2:...:n in both directions (default: False). The mesh lines stay parallel to
+        the edges, so this is not the oblique distorted mesh of Ko et al. (2017)
     """
 
     def __init__(self, length, c, nx, ny, thickness=None, triangular=False, distorted=False):
@@ -2165,8 +2168,8 @@ class HyperbolicParaboloidMesh(SquareShapeMesh):
         super()._create_geometry()
         pass
 
-    def _apply_ko2017_distortion(self, mesh_model: "MeshModel") -> None:
-        """Apply Ko2017 ratio-based mesh distortion in-place."""
+    def _grade_sides(self, mesh_model: "MeshModel") -> None:
+        """Grade the element sides 1:2:...:n in place."""
         if not self.distorted:
             return
 
@@ -2228,7 +2231,7 @@ class HyperbolicParaboloidMesh(SquareShapeMesh):
             mesh_model = self._create_mesh_model(MeshModel)
 
             # Apply distortion if requested
-            self._apply_ko2017_distortion(mesh_model)
+            self._grade_sides(mesh_model)
 
             return mesh_model
 
@@ -2474,7 +2477,8 @@ class SphericalSurfaceMesh:
     triangular : bool
         Use triangular elements instead of quads (default: False)
     distorted : bool
-        Apply Ko2017 ratio-based mesh distortion (default: False)
+        Grade the element sides 1:2:...:n in both directions (default: False). The mesh lines stay parallel to
+        the edges, so this is not the oblique distorted mesh of Ko et al. (2017)
 
     Example
     -------
@@ -2513,8 +2517,8 @@ class SphericalSurfaceMesh:
         self.triangular = triangular
         self.distorted = distorted
 
-    def _apply_ko2017_distortion(self, mesh_model: "MeshModel") -> None:
-        """Apply Ko2017 ratio-based mesh distortion in-place."""
+    def _grade_sides(self, mesh_model: "MeshModel") -> None:
+        """Grade the element sides 1:2:...:n in place."""
         if not self.distorted:
             return
 
@@ -2615,6 +2619,6 @@ class SphericalSurfaceMesh:
         mesh_model.add_node_set(NodeSet("phi_max", phi_max_nodes))
 
         # Apply distortion if requested
-        self._apply_ko2017_distortion(mesh_model)
+        self._grade_sides(mesh_model)
 
         return mesh_model

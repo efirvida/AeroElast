@@ -47,7 +47,7 @@ table gives the worst error in amplitude.
 
 | Level | What is tested | Reference | Comparisons | Worst error, % | Tolerance, % | Result |
 |---|---|---|---:|---:|---:|---|
-| 1 | Shell elements | published benchmarks, closed forms | 159 | 4.34 | 5 or less | pass |
+| 1 | Shell elements | published benchmarks, closed forms | 159 | 51.63 | 5 or less | **fail** |
 | 1 | Curved shells on coarse meshes, 4 and 8 elements per side | published element | 4 | 26.30 | 5 | 4 of 4 fail |
 | 2 | Linear solver and laminates | closed forms, CalculiX | 140 | 3.65 | 5 or less | pass |
 | 3 | Blade against a second shell code, three blades | CalculiX, same mesh | 36 | 1.22 | 1 | 1 of 36 fail |
@@ -72,11 +72,11 @@ table gives the worst error in amplitude.
 
 ![Worst error of each group divided by its tolerance](figures/overview.png)
 
-**What passes.** The elements, the solver, the rigid-rotor aerodynamics and the analytic aeroelastic cases pass every test.
+**What passes.** The solver, the rigid-rotor aerodynamics and the analytic aeroelastic cases pass every test, and the elements all but two of 159.
 On the reference blades the shell model agrees with CalculiX, an independent shell code, within 1 % in 35 of 36 comparisons.
 
-**What does not.** On coarse curved meshes the quadrilateral is up to 26 % less accurate than the published element it implements,
-although it converges to the right answer ([chapter 1](01-elements.md)). The project's own tests use a finer mesh and do not show this.
+**What does not.** The quadrilateral is too stiff on coarse curved meshes, by up to 26 %, and by up to 52 % on very thin shells that are curved in two directions and meshed with distorted
+elements. It converges to the right answer as the mesh is refined. The cause is the term that gives stiffness to the rotation about the normal, and it changes the blade by 0.3 % at most ([chapter 1](01-elements.md#why-the-quadrilateral-starts-so-stiff)).
 In the blade structure nearly all failures are against *beam* models of the same blade. The most important
 is torsion: under a tip moment the shell twists 17.64 % more than its reference beam on the 15 MW blade,
 18.51 % more on the 22 MW blade and about 77 % more on the 3.4 MW blade. The 3.4 MW blade also fails most deflections.

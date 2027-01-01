@@ -1,4 +1,6 @@
-"""Does the composite triangle's drilling penalty (#38) change a physical response? (Line B.)
+"""Historical (until January 2027): the penalty no longer depends on ``e_equiv``, so the scaling below has no effect and its control fails.
+
+Does the composite triangle's drilling penalty (#38) change a physical response? (Line B.)
 
 Gates were committed beforehand (42c645c, odd/tasks/shell-twist-mixed-mesh.md "Line B
 pre-registration"):

@@ -26,8 +26,15 @@ error of its own, and a correct implementation has to reproduce that error too.
 
 ![Displacement of each benchmark, this code and published](figures/elements_published.png)
 
-The largest difference is 2.73 %, on the Scordelis-Lo roof with a regular mesh. The square plates agree to four digits on regular
-meshes, as they should: on a flat, regular mesh there is only one way to build this element.
+35 of the 37 comparisons are within the 5 % tolerance, and **two fail**: the hemisphere with a cut-out (34 % too stiff) and the hyperbolic
+paraboloid (52 % too stiff), both at the smallest thickness, 1/2500 of the radius and 1/10000 of the length, and both on distorted meshes. The cause is known and is
+[explained below](#why-the-quadrilateral-starts-so-stiff). The same shells pass on regular meshes, and at ten times the thickness on distorted
+ones. Apart from these two, the largest difference is 2.73 %, on the Scordelis-Lo roof. The thin square plates agree to four digits on regular meshes, as they
+should: on a flat, regular mesh there is only one way to build this element.
+
+These failures were hidden until January 2027. The distorted meshes of the paper are defined by a drawing: straight lines that join graded points on opposite
+edges, so that the lines are oblique. Our tests used a graded mesh of rectangles instead, which is much easier for the element. The meshes now follow the
+drawings; the references and tolerances are the same as before.
 
 ### Coarse meshes on curved shells
 
@@ -37,9 +44,10 @@ One mesh cannot tell slow convergence from a wrong answer, so the two cylindrica
 
 All series converge to the reference. But the quadrilateral of this code gets there **more slowly than the published MITC4+ element**.
 On the roof with 4 elements per side it is 26 % below the published value, and with 8 it is 10 % below; from 32 on, the difference
-is under 1 %. It is also slower than the older MITC4 element. The triangle on the same regular meshes matches the paper within
-0.5 % on the roof, so the loads and supports are right and the difference is in the quadrilateral. The cause is its membrane strain field,
-as explained [below](#why-the-quadrilateral-starts-so-stiff).
+is under 1 %. It is also slower than the older MITC4 element.
+
+The triangle follows the published MITC3+ within 0.7 % on every mesh but the coarsest of the pinched cylinder, where it is 2.6 % below. The loads, the supports and the
+distorted meshes are therefore right, and the difference is in the quadrilateral.
 
 <!-- table: elements_convergence -->
 
@@ -50,49 +58,59 @@ as explained [below](#why-the-quadrilateral-starts-so-stiff).
 | Scordelis-Lo roof | regular | 16 | 0.9701 | 0.9973 | -2.73 |
 | Scordelis-Lo roof | regular | 32 | 0.9888 | 0.9958 | -0.70 |
 | Scordelis-Lo roof | regular | 64 | 0.9942 | 0.996 | -0.18 |
-| Scordelis-Lo roof | distorted | 4 | 0.8598 | 1.04 | -17.33 |
-| Scordelis-Lo roof | distorted | 8 | 0.9446 | 0.9973 | -5.28 |
-| Scordelis-Lo roof | distorted | 16 | 0.9809 | 0.9942 | -1.34 |
-| Scordelis-Lo roof | distorted | 32 | 0.9916 | 0.9948 | -0.32 |
-| Scordelis-Lo roof | distorted | 64 | 0.9949 | 0.9957 | -0.08 |
+| Scordelis-Lo roof | distorted | 4 | 0.8334 | 1.04 | -19.87 |
+| Scordelis-Lo roof | distorted | 8 | 0.9332 | 0.9973 | -6.43 |
+| Scordelis-Lo roof | distorted | 16 | 0.977 | 0.9942 | -1.73 |
+| Scordelis-Lo roof | distorted | 32 | 0.9905 | 0.9948 | -0.43 |
+| Scordelis-Lo roof | distorted | 64 | 0.9945 | 0.9957 | -0.12 |
 | Pinched cylinder | regular | 4 | 0.3314 | 0.3904 | -15.11 |
 | Pinched cylinder | regular | 8 | 0.7143 | 0.7548 | -5.37 |
 | Pinched cylinder | regular | 16 | 0.9182 | 0.9313 | -1.41 |
 | Pinched cylinder | regular | 32 | 0.985 | 0.9878 | -0.28 |
 | Pinched cylinder | regular | 64 | 1.0046 | 1.005 | -0.04 |
-| Pinched cylinder | distorted | 4 | 0.3567 | 0.3793 | -5.96 |
-| Pinched cylinder | distorted | 8 | 0.7454 | 0.7535 | -1.07 |
-| Pinched cylinder | distorted | 16 | 0.9317 | 0.9321 | -0.04 |
-| Pinched cylinder | distorted | 32 | 0.9894 | 0.9886 | 0.08 |
-| Pinched cylinder | distorted | 64 | 1.0062 | 1.005 | 0.12 |
+| Pinched cylinder | distorted | 4 | 0.345 | 0.3793 | -9.04 |
+| Pinched cylinder | distorted | 8 | 0.7373 | 0.7535 | -2.15 |
+| Pinched cylinder | distorted | 16 | 0.9281 | 0.9321 | -0.43 |
+| Pinched cylinder | distorted | 32 | 0.9882 | 0.9886 | -0.04 |
+| Pinched cylinder | distorted | 64 | 1.0058 | 1.005 | 0.08 |
 
 <!-- end table -->
 
 For a user this means: on a curved shell, judge the mesh by refinement and do not rely on the coarse-mesh accuracy that the paper
-reports. The blade meshes of [chapter 3](03-blade-structure.md) are fine enough for this not to matter, since they agree with
-CalculiX within about 1 %.
+reports. Be most careful with shells that are very thin, curved in two directions and meshed with distorted quadrilaterals. The blade meshes of
+[chapter 3](03-blade-structure.md) are far from that case: they agree with CalculiX within about 1 %.
 
 #### Why the quadrilateral starts so stiff
 
-The element combines two published ingredients. Its membrane strain field is that of Ko, Lee
-and Bathe (2017). Its drilling rotation, the rotation about the normal, is that of Ko, Bathe and Zhang
-([2025](https://doi.org/10.1016/j.compstruc.2024.107622)), who also revised the membrane field. We implemented the revised field in a
-separate branch to see what it changes:
+The element combines two published ingredients. Its membrane strain field is that of Ko, Lee and Bathe (2017). Its drilling strain, which gives stiffness to the
+rotation about the normal, is that of Ko, Bathe and Zhang ([2025](https://doi.org/10.1016/j.compstruc.2024.107622)). To find out which one is responsible, and whether our program
+contains a mistake, we wrote both elements a second time in Python from the papers alone
+([`tools/independent_shell_elements.py`](../../tools/independent_shell_elements.py)) and changed one ingredient at a time.
+
+![This code, the published element and the independent elements](figures/elements_cause.png)
+
+- **The program does what the equations say.** The independent element with the same two ingredients (crosses) falls on our results (blue) in all four problems, also where they are wrong.
+- **The drilling strain is the cause.** Without it the independent element gives the published value of the cylinder, the hemisphere and the paraboloid within 1 % at 16 elements per side.
+- **What matters is the normal about which the drilling rotation is measured.** The 2025 paper uses one normal for each element, at its centre, and so does our code. On a curved surface that normal is
+  tilted against the normal of the surface at the nodes. A part of the bending rotation then counts as drilling and is charged with the membrane stiffness, which is larger than the
+  bending stiffness by a factor of order (size / thickness)². This is why the error grows as the shell gets thinner and disappears as the elements get smaller. Measured about the normal
+  that neighbouring elements share at each node (green), the same strain does no harm.
+
+The roof keeps one more difference. On a regular mesh of rectangles the membrane field printed in 2017 is identical to that of the older MITC4 element. It cannot give 1.048 with four elements, the
+published MITC4+ value; it gives 0.947, next to the published MITC4 value of 0.943. The revised field of the 2025 paper does give 1.049.
+
+**Why the code keeps this element.** The remedy needs one normal per node shared by the elements around it. A blade has edges where three walls meet, and there such a normal does
+not exist without extra rules. The revised membrane field is not a remedy either: we implemented it in a separate branch, and on flat distorted meshes it departs from the published element by up to 4 %, while the present one reproduces
+the published element with the same ingredients, MITC4/D, within 0.06 %:
 
 ![Effect of the revised membrane field on curved and on flat distorted meshes](figures/elements_membrane_variant.png)
 
-On the two curved problems (left and centre) the revised field moves the curve onto the published MITC4 one. On the roof this recovers about four fifths of
-the loss. The last fifth comes from the drilling term, which picks up a little bending on a curved mesh; in the paper that term slightly *improves* the roof, in our code it
-makes it worse, and we do not know why. On flat distorted meshes
-(right) the present element reproduces the published element with the same ingredients, MITC4/D, within 0.06 %, while the revised one
-departs from the published MITC4+/D by up to 4 %; a roof with a mirrored distorted mesh even becomes 41 % too flexible at four elements
-per side. We could not reproduce the revised element from its printed equations, so **the code keeps the present field**. On the 15 MW
-blade the choice is immaterial: with 20 elements along the chord the revised field changes tip deflections by at most 0.21 %, twist by
-0.02 % and the first eight frequencies by 0.08 %.
+**What it does to the blade.** Very little. Reducing the drilling stiffness ten times on the 15 MW blade, with 20 elements along the chord, changes deflections by at most 0.21 %, twist by 0.30 % and the first eight frequencies by 0.10 %. The
+revised membrane field changes them by at most 0.21 %, 0.02 % and 0.08 %.
 
-**The distorted meshes carry less weight.** The paper shows the pattern in a drawing, and this project chose, among several readings,
-the one that best reproduced the published pinched cylinder. The close agreement in that case, 0.04 %, is therefore partly a fit. The
-triangle does not match the paper on these meshes, by up to 14 % on the coarsest, which suggests that the pattern is still not the same.
+**The triangle had a smaller error of the same kind**, and it is corrected. Its drilling penalty was proportional to the square of the thickness, so its size depended on the unit of length, and
+it made the coarse cylinder 7 % too stiff. It is now 1 % of the in-plane shear stiffness of the wall. On the blade, where triangles cover 0.1 % of the surface, the correction changes the tip deflection and the frequencies
+by less than 0.001 % and the twist by less than 0.001 degrees.
 
 <details>
 <summary>All 37 comparisons with Ko et al. (2017)</summary>
@@ -107,12 +125,12 @@ triangle does not match the paper on these meshes, by up to 14 % on the coarsest
 | square plate | t/L = 0.001, supported, regular | 0.9998 | 0.9998 | 0 | 5.0 | pass |
 | square plate | t/L = 0.0001, clamped, regular | 0.9979 | 0.9979 | 0 | 5.0 | pass |
 | square plate | t/L = 0.0001, supported, regular | 0.9998 | 0.9998 | 0 | 5.0 | pass |
-| square plate | t/L = 0.01, clamped, distorted | 0.9991 | 1.0020 | -0.29 | 5.0 | pass |
-| square plate | t/L = 0.01, supported, distorted | 1.0074 | 1.0030 | 0.44 | 5.0 | pass |
-| square plate | t/L = 0.001, clamped, distorted | 0.9975 | 1.0010 | -0.35 | 5.0 | pass |
-| square plate | t/L = 0.001, supported, distorted | 0.9998 | 1.0030 | -0.32 | 5.0 | pass |
-| square plate | t/L = 0.0001, clamped, distorted | 0.9974 | 1.0010 | -0.36 | 5.0 | pass |
-| square plate | t/L = 0.0001, supported, distorted | 0.9996 | 1.0030 | -0.34 | 5.0 | pass |
+| square plate | t/L = 0.01, clamped, distorted | 1.0045 | 1.0020 | 0.25 | 5.0 | pass |
+| square plate | t/L = 0.01, supported, distorted | 1.0068 | 1.0030 | 0.38 | 5.0 | pass |
+| square plate | t/L = 0.001, clamped, distorted | 1.0028 | 1.0010 | 0.18 | 5.0 | pass |
+| square plate | t/L = 0.001, supported, distorted | 1.0027 | 1.0030 | -0.03 | 5.0 | pass |
+| square plate | t/L = 0.0001, clamped, distorted | 1.0028 | 1.0010 | 0.18 | 5.0 | pass |
+| square plate | t/L = 0.0001, supported, distorted | 1.0026 | 1.0030 | -0.04 | 5.0 | pass |
 | circular plate | t/L = 0.01, clamped | 0.9971 | 1.0010 | -0.39 | 5.0 | pass |
 | circular plate | t/L = 0.001, clamped | 0.9967 | 0.9997 | -0.30 | 5.0 | pass |
 | circular plate | t/L = 0.0001, clamped | 0.9967 | 0.9997 | -0.30 | 5.0 | pass |
@@ -120,24 +138,24 @@ triangle does not match the paper on these meshes, by up to 14 % on the coarsest
 | circular plate | t/L = 0.001, supported | 0.9974 | 0.9988 | -0.14 | 5.0 | pass |
 | circular plate | t/L = 0.0001, supported | 0.9974 | 0.9988 | -0.14 | 5.0 | pass |
 | pinched cylinder | regular | 0.9182 | 0.9313 | -1.41 | 5.0 | pass |
-| pinched cylinder | distorted | 0.9317 | 0.9321 | -0.04 | 5.0 | pass |
+| pinched cylinder | distorted | 0.9281 | 0.9321 | -0.43 | 5.0 | pass |
 | scordelis lo | regular | 0.9701 | 0.9973 | -2.73 | 5.0 | pass |
-| scordelis lo | distorted | 0.9809 | 0.9942 | -1.34 | 5.0 | pass |
+| scordelis lo | distorted | 0.9770 | 0.9942 | -1.73 | 5.0 | pass |
 | twisted beam | t/L = 0.02667, in-plane | 0.9981 | 0.9971 | 0.10 | 1.0 | pass |
 | twisted beam | t/L = 0.02667, out-of-plane | 0.9998 | 0.9973 | 0.25 | 1.0 | pass |
 | twisted beam | t/L = 0.0002667, in-plane | 0.9972 | 0.9978 | -0.06 | 1.0 | pass |
 | twisted beam | t/L = 0.0002667, out-of-plane | 0.9981 | 0.9982 | -0.01 | 1.0 | pass |
 | hook | - | 0.9814 | 0.9782 | 0.33 | 3.0 | pass |
 | hemisphere cutout | t/L = 0.004, regular | 0.9963 | 1.0030 | -0.67 | 5.0 | pass |
-| hemisphere cutout | t/L = 0.004, distorted | 1.0011 | 0.9958 | 0.53 | 5.0 | pass |
+| hemisphere cutout | t/L = 0.004, distorted | 0.9836 | 0.9958 | -1.23 | 5.0 | pass |
 | hemisphere cutout | t/L = 0.0004, regular | 0.9816 | 0.9834 | -0.18 | 5.0 | pass |
-| hemisphere cutout | t/L = 0.0004, distorted | 0.9871 | 0.9736 | 1.39 | 5.0 | pass |
+| hemisphere cutout | t/L = 0.0004, distorted | 0.6388 | 0.9736 | -34.39 | 5.0 | **fail** |
 | full hemisphere | t/L = 0.004 | 0.9912 | 0.9960 | -0.48 | 5.0 | pass |
 | full hemisphere | t/L = 0.0004 | 0.9772 | 0.9798 | -0.27 | 5.0 | pass |
 | hyperbolic paraboloid | t/L = 0.001, regular | 0.9681 | 0.9762 | -0.83 | 5.0 | pass |
-| hyperbolic paraboloid | t/L = 0.001, distorted | 0.9955 | 0.9904 | 0.51 | 5.0 | pass |
+| hyperbolic paraboloid | t/L = 0.001, distorted | 0.9729 | 0.9904 | -1.77 | 5.0 | pass |
 | hyperbolic paraboloid | t/L = 0.0001, regular | 0.9681 | 0.9777 | -0.98 | 5.0 | pass |
-| hyperbolic paraboloid | t/L = 0.0001, distorted | 1.0138 | 0.9936 | 2.03 | 5.0 | pass |
+| hyperbolic paraboloid | t/L = 0.0001, distorted | 0.4806 | 0.9936 | -51.63 | 5.0 | **fail** |
 
 <!-- end table -->
 
@@ -187,15 +205,15 @@ These are small beams of constant section. They support the element, the laminat
 
 | Benchmark | Reference | Comparisons | Worst error, % | Its tolerance, % | Closest approach to a tolerance, % of it | Result |
 |---|---|---:|---:|---:|---:|---|
-| Square plate, clamped and supported | Ko et al. 2017 | 12 | 0.44 | 5.0 | 9 | pass |
+| Square plate, clamped and supported | Ko et al. 2017 | 12 | 0.38 | 5.0 | 8 | pass |
 | Circular plate, clamped and supported | Ko et al. 2017 | 6 | 0.39 | 5.0 | 8 | pass |
 | Pinched cylinder | Ko et al. 2017; MacNeal and Harder 1985 | 3 | 1.50 | 5.0 | 30 | pass |
 | Scordelis-Lo roof | Ko et al. 2017 | 6 | 2.73 | 5.0 | 55 | pass |
 | Scordelis-Lo roof, smoothed triangle | Lee and Lee 2019 | 3 | 3.86 | 5.0 | 77 | pass |
 | Twisted beam, thick and thin | Ko et al. 2017; Simo et al. 1989 | 6 | 0.25 | 1.0 | 25 | pass |
 | Hook | Ko et al. 2017 | 1 | 0.33 | 3.0 | 11 | pass |
-| Hemisphere, with and without cut-out | Ko et al. 2017 | 6 | 1.39 | 5.0 | 28 | pass |
-| Hyperbolic paraboloid | Ko et al. 2017 | 4 | 2.03 | 5.0 | 41 | pass |
+| Hemisphere, with and without cut-out | Ko et al. 2017 | 6 | 34.39 | 5.0 | 688 | **fail** |
+| Hyperbolic paraboloid | Ko et al. 2017 | 4 | 51.63 | 5.0 | 1033 | **fail** |
 | Cantilever strips, static | beam theory | 20 | 3.70 | 5.0 | 74 | pass |
 | Cantilever strips, first frequency | beam theory | 4 | 4.34 | 5.0 | 87 | pass |
 | Laminated strips | classical lamination theory; CalculiX | 26 | 3.85 | 5.0 | 84 | pass |
@@ -262,8 +280,8 @@ where that effect vanishes, the error is at most 0.71 %.
 
 ## Conclusion and limits
 
-Every test passes, and every series converges to the right answer. The tests use 16 elements per side, however, and that hid a
-weakness of the quadrilateral on coarse curved meshes.
+Every series converges to the right answer, and every test passes except two published comparisons on very thin, doubly curved shells with distorted meshes. The cause of both is the
+drilling strain of the quadrilateral, which also makes coarse curved meshes too stiff. It changes the blade by 0.3 % at most.
 
 - Two of the published comparisons, the hyperbolic paraboloid at thickness 1/10000, rest on the paper alone. CalculiX did not
   converge well enough at that thickness to confirm the reference.
@@ -273,7 +291,8 @@ weakness of the quadrilateral on coarse curved meshes.
 ## Reproduce
 
 ```bash
-python -m pytest tests/validation/benchmarks/test_ko2017_performance.py -s          # published benchmarks
+python -m pytest tests/validation/benchmarks/test_ko2017_performance.py -s          # published benchmarks; two fail
+python tools/independent_shell_elements.py                                          # the elements written from the papers
 python -m pytest tests/validation/benchmarks/test_large_rotation_benchmarks.py -s   # MITC4+ roll-up
 python -m pytest tests/validation/benchmarks/test_mitc3_benchmarks.py -s            # MITC3+ roll-up
 python -m pytest tests/validation/benchmarks/test_maes_beams.py -s                 # tested glass beams

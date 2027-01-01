@@ -371,8 +371,11 @@ doi:10.1016/j.compstruc.2014.02.005 (`lee2014`).
   and returns `k_bs_cond = k_uu + k_mb_sym - k_uq_full * inv_qq * k_qu_full` (18×18);
   the full local matrix is `km + k_drill_total + k_bs_cond`.
 - **Drilling.** A single-row penalty on `theta_z`, assembled over the 3-point rule
-  with `k_drill = E * h^2 * 0.15 * drilling_scale` — an expression that carries no
-  source comment here and is not attributed to a work. Note that this is MITC3+'s own
+  with `k_drill = 0.01 * G h * drilling_scale`, a fraction of the in-plane shear
+  stiffness of the section (a penalty of the kind of Hughes & Brezzi 1989; the factor
+  is a numerical choice). Until January 2027 it was `0.15 * E * h^2`, whose units are
+  not those of a membrane stiffness, so the result depended on the length unit and
+  coarse curved meshes of thick shells were too stiff. Note that this is MITC3+'s own
   construction and is unrelated to the MITC4+/D drilling of §2.5, which is a strain
   contribution with no penalty coefficient at all.
 

@@ -70,10 +70,10 @@ En la teoria de Reissner-Mindlin, la rotacion en el plano del elemento ($\theta_
 Para suprimir este modo se agrega una rigidez de penalizacion:
 
 $$
-k_{\rm drill} = 0.15\, E\, t^2.
+k_{\rm drill} = 0.01\, G\, t.
 $$
 
-Este valor no representa ninguna fisica del problema de lamina: es una penalizacion que fija el modo de perforacion sin perturbar los resultados de deflexion ni de frecuencia en los modos fisicos. El factor $0.15$ fue calibrado para que la penalizacion sea lo suficientemente pequena para no afectar los modos fisicos y lo suficientemente grande para eliminar la singularidad en el ensamble.
+Este valor no representa ninguna fisica del problema de lamina: es una penalizacion que fija el modo de perforacion, proporcional a la rigidez de cortante en el plano $G\,t$. Hasta enero de 2027 era $0.15\,E\,t^2$, cuyo valor dependia de la unidad de longitud y endurecia las mallas gruesas de laminas curvas.
 
 ### Formulacion corrotacional para grandes rotaciones
 

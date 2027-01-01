@@ -85,3 +85,20 @@ adjudications:
     decided_by: maintainer
     date: 2026-10-03
     status: normalized
+
+  - id: ADJ-0004
+    row: ko2017.test_3_7_hemisphere_cutout_tables_15_to.0_0004_0_002_expected_mitc41_true
+    field: measured
+    candidate_code: "34.39% (and 51.63% for the thin hyperbolic paraboloid)"
+    candidate_md: "1.39% and 2.03%, recorded at df7b351"
+    verdict: the earlier values were measured on the wrong meshes
+    resolution: >-
+      The distorted meshes were graded meshes of rectangles. The paper draws
+      oblique lines that join graded points on opposite edges (Figs. 3(c) and
+      9(c)). Twelve residuals moved when the meshes were corrected; references
+      and tolerances did not. The two failures come from the drilling strain
+      measured about the element normal, as
+      tools/independent_shell_elements.py shows.
+    decided_by: measurement, pending the maintainer's review
+    date: 2027-01-01
+    status: normalized

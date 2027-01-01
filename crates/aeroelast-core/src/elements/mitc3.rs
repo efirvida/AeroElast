@@ -232,6 +232,13 @@ fn rotate_constitutive_to_local(
 // Precomputation
 // ============================================================================
 
+/// Drilling penalty over the in-plane shear stiffness of the section.
+///
+/// The triangle has no stiffness of its own about its normal, so any small positive value removes the
+/// free rotation. On a curved surface the facets meet at an angle and the penalty also resists a part of
+/// the bending rotation, so a large value makes coarse meshes too stiff.
+const DRILL_FRACTION: f64 = 0.01;
+
 impl Mitc3Precomputed {
     /// Create precomputed data for a MITC3+ element.
     ///
@@ -243,7 +250,6 @@ impl Mitc3Precomputed {
         coords: &[f64; 9],
         constitutive: ShellConstitutive,
         thickness: f64,
-        e_modulus: f64,
         drilling_scale: f64,
     ) -> Self {
         let p1 = Vector3::new(coords[0], coords[1], coords[2]);
@@ -315,9 +321,10 @@ impl Mitc3Precomputed {
         // splitting), the material must be rotated to avoid a frame mismatch.
         let constitutive = rotate_constitutive_to_local(constitutive, &e1, &e3);
 
-        // Drilling stiffness. No source is established for the 0.15 factor;
-        // it is the same uncited penalty as in mitc4.rs.
-        let k_drill = e_modulus * thickness * thickness * 0.15 * drilling_scale;
+        // Stiffness of the penalty on `(dv/dx - du/dy)/2 - theta_z` (Hughes & Brezzi 1989), per unit
+        // area: a fraction of the in-plane shear stiffness `G h` of the section, so it has the same
+        // units as the membrane stiffness and the result does not depend on the length unit.
+        let k_drill = DRILL_FRACTION * constitutive.cm[(2, 2)] * drilling_scale;
 
         // Precompute tying point shear evaluations (extended space)
         let tying_ext_a =
@@ -552,8 +559,7 @@ fn b_membrane(dh: &Matrix2x3) -> Mat3x18 {
 type RowVec18 = SMatrix<f64, 1, 18>;
 
 /// Drilling B-row (1×18): gamma = (dv/dx - du/dy)/2 - theta_z.
-/// No source is cited here; `mitc4.rs::b_drill` applies the same operator with an
-/// unverified "Hughes & Brezzi" attribution (see docs/references.md §1).
+/// The drilling strain of Hughes & Brezzi (1989), used here as a penalty.
 fn b_drill(r: f64, s: f64, dh: &Matrix2x3) -> RowVec18 {
     let h = shape_functions(r, s);
     let mut bd = RowVec18::zeros();
@@ -1772,6 +1778,31 @@ pub fn compute_element_stress(
 #[cfg(test)]
 mod tests {
 
+    #[test]
+    fn the_stiffness_does_not_depend_on_the_length_unit() {
+        // The same triangle in metres and in millimetres. Forces per unit of displacement scale with
+        // E h, that is 1e-3 in N/mm against N/m; each rotation index adds one factor of length.
+        let build = |scale: f64| {
+            let coords = [0.0, 0.0, 0.0, 1.0, 0.1, 0.0, 0.2, 0.9, 0.3].map(|x| x * scale);
+            let h = 0.04 * scale;
+            let mat = crate::isotropic::IsotropicMaterial::new(7.0e10 / (scale * scale), 0.3, 1.0);
+            compute_ke_global(&Mitc3Precomputed::new(&coords, mat.constitutive(h, 5.0 / 6.0), h, 1.0))
+        };
+        let (metres, millimetres) = (build(1.0), build(1000.0));
+        for i in 0..18 {
+            for j in 0..18 {
+                let rotations = (i % 6 / 3 + j % 6 / 3) as i32;
+                let expected = metres[(i, j)] * 1000.0_f64.powi(rotations - 1);
+                let size = metres[(i, i)].max(metres[(j, j)]) * 1000.0_f64.powi(rotations - 1);
+                assert!(
+                    (millimetres[(i, j)] - expected).abs() < 1e-9 * size,
+                    "entry ({i}, {j}): {} against {expected}",
+                    millimetres[(i, j)]
+                );
+            }
+        }
+    }
+
     // Analytic affine membrane strain and constant curvature on a flat element.
     fn prestress_case(coupled: bool, membrane: bool) {
         let mut pre = make_pre();
@@ -1831,7 +1862,7 @@ mod tests {
         let mat = IsotropicMaterial::new(2.0e11, 0.3, 7800.0);
         let shell = mat.constitutive(thickness, 5.0 / 6.0);
         let node_coords: [f64; 9] = [0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0];
-        Mitc3Precomputed::new(&node_coords, shell, thickness, 2.0e11, 1.0)
+        Mitc3Precomputed::new(&node_coords, shell, thickness, 1.0)
     }
 
     #[test]
@@ -2382,7 +2413,7 @@ mod tests {
             IsotropicMaterial::new(2.0e11, 0.3, 7800.0).constitutive(0.01, 5.0 / 6.0);
         shell.cb_coupling = SMatrix::<f64, 3, 3>::identity() * 1.0e6;
         let coords: [f64; 9] = [0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0];
-        let pre = Mitc3Precomputed::new(&coords, shell, 0.01, 2.0e11, 1.0);
+        let pre = Mitc3Precomputed::new(&coords, shell, 0.01, 1.0);
 
         let frames = [triangle_frame(&pre)];
         let neighbours = [[None, None, None]];
@@ -2540,7 +2571,7 @@ mod tests {
             coords[3 * i + 1] = p[1];
             coords[3 * i + 2] = p[2];
         }
-        Mitc3Precomputed::new(&coords, shell, thickness, 2.0e11, 1.0)
+        Mitc3Precomputed::new(&coords, shell, thickness, 1.0)
     }
 
     #[test]
@@ -2620,8 +2651,8 @@ mod tests {
             * (iso.cm[(0, 0)] * h / 10.0);
         let mut out = Vec::new();
         for (name, c) in [("flat", FLAT_TRI), ("tilted", TILTED_TRI)] {
-            out.push((name, c, Mitc3Precomputed::new(&c, iso.clone(), h, 70.0e9, 1.0)));
-            out.push((name, c, Mitc3Precomputed::new(&c, coupled.clone(), h, 70.0e9, 1.0)));
+            out.push((name, c, Mitc3Precomputed::new(&c, iso.clone(), h, 1.0)));
+            out.push((name, c, Mitc3Precomputed::new(&c, coupled.clone(), h, 1.0)));
         }
         out
     }

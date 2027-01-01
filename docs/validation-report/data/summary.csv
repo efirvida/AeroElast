@@ -1,5 +1,5 @@
 level,what,reference,comparisons,worst_error_pct,tolerance_pct,status,worst_share_of_tolerance
-1,Shell elements,"published benchmarks, closed forms",159,4.34,5 or less,pass,0.87
+1,Shell elements,"published benchmarks, closed forms",159,51.63,5 or less,FAIL,10.33
 1,"Curved shells on coarse meshes, 4 and 8 elements per side",published element,4,26.3,5,4 of 4 fail,5.26
 2,Linear solver and laminates,"closed forms, CalculiX",140,3.65,5 or less,pass,0.73
 3,"Blade against a second shell code, three blades","CalculiX, same mesh",36,1.22,1,1 of 36 fail,1.22

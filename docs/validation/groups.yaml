@@ -209,6 +209,13 @@ out_of_scope:
       not a comparison.
 
   - files:
+      - tests/validation/benchmarks/test_ko2017_mesh_patterns.py
+    reason: >-
+      It checks the coordinates of the distorted benchmark meshes against the
+      drawings of the paper. It solves nothing; the comparisons on those meshes
+      are in group 3.
+
+  - files:
       - tests/validation/blade/test_blade_twist_mechanism.py
     reason: >-
       An investigation rather than a validation: it measures what actually
@@ -320,8 +327,9 @@ groups:
         The 5% bound is the suite rule (CONTRIBUTING test rule 1); the
         per-case values in 3.5 and 3.6 are tighter and stated in the code.
     headline: >-
-      31 benchmark cases; worst 2.73% (Scordelis-Lo regular), tolerance 5%;
-      most under 1%
+      31 benchmark cases, tolerance 5%; two fail on the distorted meshes drawn
+      in the paper (thin hemisphere 34%, thin paraboloid 52%); worst of the
+      others 2.73% (Scordelis-Lo regular)
     provenance_note: >-
       Every case prints `Norm vs Kirchhoff: <value> (expected: <cell>,
       error: <x>%)`. The measured margin is the value printed at `e879eba`

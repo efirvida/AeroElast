@@ -77,8 +77,8 @@ def family_errors(name: str, figure: str) -> None:
     ax.set_yticks(range(len(order)), order[::-1])
     ax.set_ylim(-0.7, len(order) - 0.3)
     ax.set_xscale("log")
-    ax.set_xlim(floor * 0.7, 3)
-    ax.set_xticks([0.001, 0.01, 0.1, 0.5, 1], ["≤ 0.001", "0.01", "0.1", "0.5", "1"])
+    ax.set_xlim(floor * 0.7, 20)
+    ax.set_xticks([0.001, 0.01, 0.1, 0.5, 1, 10], ["≤ 0.001", "0.01", "0.1", "0.5", "1", "10"])
     ax.minorticks_off()
     ax.set_xlabel("error divided by its tolerance (one point per comparison; right of the line fails)")
     save(fig, figure)
@@ -93,7 +93,12 @@ def elements_published() -> None:
     ax.axhline(1, color="black", lw=0.8)
     ax.set_ylabel("displacement over\nreference solution")
     ax.set_ylim(0.9, 1.02)
-    ax.legend(loc="lower right")
+    for i, r in enumerate(rows):
+        if float(r["this_code"]) < 0.9:
+            ax.annotate(f"{float(r['this_code']):.2f}", (i, 0.9), (i, 0.925), color=BLUE, ha="right", arrowprops=dict(arrowstyle="->", color=BLUE))
+            bx.annotate(f"{float(r['error_pct']):.0f} %", (i - 0.45, -7), color=BLUE, ha="right", va="center")
+    bx.set_ylim(-8, 6)
+    ax.legend(loc="lower left")
     names, starts = [], []
     for i, r in enumerate(rows):
         if not names or names[-1] != r["problem"]:
@@ -142,6 +147,38 @@ def elements_convergence() -> None:
     axes[1, 1].legend(loc="lower right", fontsize=9)
     fig.tight_layout()
     save(fig, "elements_convergence")
+
+
+def elements_cause() -> None:
+    """Independent elements with and without the drilling strain, and about which normal it is measured."""
+    rows = [r for r in read("elements_independent") if r["element"] == "quadrilateral"]
+    styles = {
+        "published": (ORANGE, "s", "--", "published MITC4+", 9),
+        "this code": (BLUE, "o", "-", "this code", 9),
+        "drilling about the element normal": ("black", "x", "none", "independent, drilling about the element normal", 7),
+        "no drilling term": (GREY, "^", ":", "independent, no drilling term", 6),
+        "drilling about the surface normal at the node": (GREEN, "D", "-", "independent, drilling about the normal at the node", 5),
+    }
+    titles = {"roof": "Scordelis-Lo roof, regular", "cylinder": "Pinched cylinder, regular",
+              "hemisphere": "Hemisphere, thickness 1/2500 of R, distorted", "paraboloid": "Paraboloid, thickness 1/10000 of L, distorted"}
+    fig, axes = plt.subplots(2, 2, figsize=(10, 7.4), sharex=True)
+    for ax, (problem, title) in zip(axes.ravel(), titles.items()):
+        for variant, (color, marker, line, label, size) in styles.items():
+            mine = [r for r in rows if (r["problem"], r["variant"]) == (problem, variant)]
+            ax.plot(col(mine, "elements_per_side"), col(mine, "displacement"), ls=line, marker=marker, color=color, ms=size,
+                    mfc="none" if variant == "published" else color, label=label)
+        ax.axhline(1, color="black", lw=0.8)
+        ax.set_title(title, fontsize=11)
+        ax.set_xscale("log")
+        ax.set_xticks([4, 8, 16], ["4", "8", "16"])
+        ax.minorticks_off()
+    for ax in axes[:, 0]:
+        ax.set_ylabel("displacement over reference")
+    for ax in axes[1]:
+        ax.set_xlabel("elements per side")
+    fig.legend(*axes[0, 0].get_legend_handles_labels(), loc="lower center", ncol=2, fontsize=9)
+    fig.tight_layout(rect=(0, 0.11, 1, 1))
+    save(fig, "elements_cause")
 
 
 def large_rotation() -> None:
@@ -849,7 +886,7 @@ if __name__ == "__main__":
     overview()
     family_errors("elements", "elements_errors")
     family_errors("solver", "solver_errors")
-    for draw in (elements_published, elements_convergence, large_rotation, solver_laminates, blade_stiffness, blade_mass_axial, blade_errors,
+    for draw in (elements_published, elements_convergence, elements_cause, large_rotation, solver_laminates, blade_stiffness, blade_mass_axial, blade_errors,
                  blade_tip_region,
                  blade_torsion, blades_calculix, blades_vs_deck, blades_stiffness, blades_loads, aero_rotor, aero_span, aero_pitch,
                  analytic_rotation, analytic_divergence, coupled_twist, coupled_loads, coupled_deflection, coupled_history,

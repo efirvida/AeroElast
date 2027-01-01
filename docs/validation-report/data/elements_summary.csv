@@ -1,13 +1,13 @@
 benchmark,reference,comparisons,worst_error_pct,tolerance_pct,closest_to_limit_pct,status
-"Square plate, clamped and supported",Ko et al. 2017,12,0.44,5.0,9,pass
+"Square plate, clamped and supported",Ko et al. 2017,12,0.38,5.0,8,pass
 "Circular plate, clamped and supported",Ko et al. 2017,6,0.39,5.0,8,pass
 Pinched cylinder,Ko et al. 2017; MacNeal and Harder 1985,3,1.5,5.0,30,pass
 Scordelis-Lo roof,Ko et al. 2017,6,2.73,5.0,55,pass
 "Scordelis-Lo roof, smoothed triangle",Lee and Lee 2019,3,3.86,5.0,77,pass
 "Twisted beam, thick and thin",Ko et al. 2017; Simo et al. 1989,6,0.25,1.0,25,pass
 Hook,Ko et al. 2017,1,0.33,3.0,11,pass
-"Hemisphere, with and without cut-out",Ko et al. 2017,6,1.39,5.0,28,pass
-Hyperbolic paraboloid,Ko et al. 2017,4,2.03,5.0,41,pass
+"Hemisphere, with and without cut-out",Ko et al. 2017,6,34.39,5.0,688,FAIL
+Hyperbolic paraboloid,Ko et al. 2017,4,51.63,5.0,1033,FAIL
 "Cantilever strips, static",beam theory,20,3.7,5.0,74,pass
 "Cantilever strips, first frequency",beam theory,4,4.34,5.0,87,pass
 Laminated strips,classical lamination theory; CalculiX,26,3.85,5.0,84,pass

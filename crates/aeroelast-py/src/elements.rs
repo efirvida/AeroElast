@@ -41,7 +41,7 @@ pub(crate) fn batch_ke_mitc3<'py>(
             for i in 0..9 {
                 node_coords[i] = coords_arr[[e, i]];
             }
-            let pre = Mitc3Precomputed::new(&node_coords, constitutive.clone(), thickness, e_mod, 1.0);
+            let pre = Mitc3Precomputed::new(&node_coords, constitutive.clone(), thickness, 1.0);
             let ke = mitc3::compute_ke_global(&pre);
             let mut flat = [0.0f64; 324];
             for i in 0..18 {
@@ -87,7 +87,7 @@ pub(crate) fn batch_me_mitc3<'py>(
             for i in 0..9 {
                 node_coords[i] = coords_arr[[e, i]];
             }
-            let pre = Mitc3Precomputed::new(&node_coords, constitutive.clone(), thickness, e_mod, 1.0);
+            let pre = Mitc3Precomputed::new(&node_coords, constitutive.clone(), thickness, 1.0);
             let me = mitc3::compute_me_global(&pre, rho);
             let mut flat = [0.0f64; 324];
             for i in 0..18 {
@@ -134,7 +134,7 @@ pub(crate) fn batch_kt_mitc3<'py>(
             for i in 0..9 {
                 node_coords[i] = coords_arr[[e, i]];
             }
-            let pre = Mitc3Precomputed::new(&node_coords, constitutive.clone(), thickness, e_mod, 1.0);
+            let pre = Mitc3Precomputed::new(&node_coords, constitutive.clone(), thickness, 1.0);
 
             let mut u = mitc3::Vec18::zeros();
             for i in 0..18 {
@@ -188,7 +188,7 @@ pub(crate) fn batch_fint_mitc3<'py>(
             for i in 0..9 {
                 node_coords[i] = coords_arr[[e, i]];
             }
-            let pre = Mitc3Precomputed::new(&node_coords, constitutive.clone(), thickness, e_mod, 1.0);
+            let pre = Mitc3Precomputed::new(&node_coords, constitutive.clone(), thickness, 1.0);
 
             let mut u = mitc3::Vec18::zeros();
             for i in 0..18 {
@@ -271,7 +271,7 @@ pub(crate) fn assemble_smoothed_mitc3<'py>(
                 c[3 * local + axis] = coords[[node, axis]];
             }
         }
-        let pre = Mitc3Precomputed::new(&c, constitutive.clone(), thickness, e_mod, 1.0);
+        let pre = Mitc3Precomputed::new(&c, constitutive.clone(), thickness, 1.0);
         frames.push(TriangleFrame {
             j_mat: pre.j_mat,
             area: pre.area,
@@ -600,7 +600,8 @@ pub(crate) fn batch_ke_mitc3_composite<'py>(
     let cb_arr = cb_flat.as_array();
     let cs_arr = cs_flat.as_array();
     let h_arr = thickness.as_array();
-    let e_arr = e_equiv.as_array();
+    // Kept in the signature for callers; the drilling penalty uses the section's own shear stiffness.
+    let _e_arr = e_equiv.as_array();
     let n_elem = coords_arr.nrows();
 
     let results: Vec<[f64; 324]> = (0..n_elem)
@@ -623,10 +624,9 @@ pub(crate) fn batch_ke_mitc3_composite<'py>(
                 cs[i] = cs_arr[[e, i]];
             }
             let h = h_arr[e];
-            let e_eq = e_arr[e];
 
             let constitutive = composite_constitutive(&a, &b, &d, &cs, h);
-            let pre = Mitc3Precomputed::new(&node_coords, constitutive, h, e_eq, 1.0);
+            let pre = Mitc3Precomputed::new(&node_coords, constitutive, h, 1.0);
             let ke = mitc3::compute_ke_global(&pre);
             let mut flat = [0.0f64; 324];
             for i in 0..18 {
@@ -677,7 +677,7 @@ pub(crate) fn batch_me_mitc3_composite<'py>(
                 cs: nalgebra::Matrix2::identity(),
                 cm_raw: nalgebra::Matrix3::identity(),
             };
-            let pre = Mitc3Precomputed::new(&node_coords, dummy, 1.0, 1.0, 1.0);
+            let pre = Mitc3Precomputed::new(&node_coords, dummy, 1.0, 1.0);
             let me = mitc3::compute_me_composite_global(&pre, m_trans, m_rot);
             let mut flat = [0.0f64; 324];
             for i in 0..18 {

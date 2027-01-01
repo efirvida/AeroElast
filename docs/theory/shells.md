@@ -54,9 +54,13 @@ angle, for instance where a web joins a spar cap: there the drilling rotation of
 other. The two elements solve this differently.
 
 - **MITC4+/D** adds a drill-membrane strain to the membrane strain. Its stiffness follows from the material law, so there
-  is nothing to tune.
-- **MITC3+** adds a penalty on the drilling strain with stiffness $k_d = 0.15 E h^2 s$, where $s$ is the input
-  `drilling_scale` (1 by default). The factor 0.15 is a numerical choice with no published source.
+  is nothing to tune. The strain is measured about the normal at the centre of each element, as published. On a curved
+  surface that normal differs from the one of the surface at the nodes, and the term then also resists a part of the bending
+  rotation: coarse curved meshes are too stiff, and very thin ones can lock. See
+  [chapter 1 of the validation report](../validation-report/01-elements.md#why-the-quadrilateral-starts-so-stiff).
+- **MITC3+** adds a penalty on the drilling strain with stiffness $k_d = 0.01\, G h\, s$, where $G h$ is the in-plane shear
+  stiffness of the section and $s$ is the input `drilling_scale` (1 by default). The factor is a numerical choice: small enough
+  not to stiffen a curved mesh, large enough to remove the free rotation.
 
 ## Laminates
 

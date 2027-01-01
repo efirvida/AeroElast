@@ -1570,9 +1570,10 @@ def rerun_profiles() -> None:
         roof = problem.startswith("Scordelis")
         radius, angle, t, mat, ref = (25.0, 40.0, 0.25, k.MAT_SC, 0.3024) if roof else (300.0, 90.0, 3.0, k.MAT_CYL, 1.8248e-5)
         geometry = dict(radius=radius, length=radius, angle_deg=angle, nx=n, ny=n)
-        mesh = k._build_cylindrical_patch(**geometry, triangular=triangular)
+        # The published triangle meshes are cut along opposite diagonals in the two problems.
+        mesh = k._build_cylindrical_patch(**geometry, triangular=triangular, other_diagonal=triangular and not roof)
         if distorted:
-            k._distort_cylindrical_patch(mesh, **geometry)
+            k._distort_cylindrical_patch(mesh, **geometry, roof=roof)
         nodes = sorted(mesh.nodes, key=lambda a: a.id)
         index = {a.id: i for i, a in enumerate(nodes)}
         connectivity = [[index[a.id] for a in e.nodes] for e in mesh.elements]

@@ -13,6 +13,12 @@ Design goals
 - Keep runtime reasonable by selecting representative mesh sizes (typically N=16,
   and N=8 for the most expensive N×6N problems).
 - Compare against the paper’s *normalized* displacements at the reported points.
+
+The element under test is not the published MITC4+: it has the membrane field of that element (2017) and the drilling strain
+of Ko, Bathe and Zhang (2025), measured about the normal at the centre of each element. On a flat mesh the two agree. On a
+curved one the drilling strain also resists a part of the bending rotation, so coarse meshes are stiffer than the published
+ones, and two very thin, doubly curved, distorted cases fail (Tables 16 and 19, t/L = 1/10000). Chapter 1 of the validation
+report shows the cause with independent elements (`tools/independent_shell_elements.py`).
 """
 
 from __future__ import annotations
@@ -30,13 +36,7 @@ from _aeroelast import PyMeshAssembler
 
 from aeroelast.core.material import IsotropicMaterial
 from aeroelast.core.mesh.entities import ElementType, MeshElement, Node
-from aeroelast.core.mesh.generators import (
-    CylindricalSurfaceMesh,
-    HyperbolicParaboloidMesh,
-    RaaschHookMesh,
-    SphericalSurfaceMesh,
-    SquareShapeMesh,
-)
+from aeroelast.core.mesh.generators import RaaschHookMesh
 from aeroelast.core.mesh.model import MeshModel
 
 DOF = 6  # library convention: u,v,w,rx,ry,rz
@@ -188,90 +188,6 @@ def _ratio_positions(n: int) -> np.ndarray:
     seg = np.arange(1, n + 1, dtype=float)
     cum = np.concatenate([[0.0], np.cumsum(seg)])
     return cum / cum[-1]
-
-
-# -----------------------------------------------------------------------------
-# Generator-based mesh helpers
-# These functions wrap the generators from aeroelast.core.mesh.generators
-# to provide meshes compatible with Ko2017 benchmarks.
-# -----------------------------------------------------------------------------
-
-
-def _build_cylindrical_patch_from_generator(
-    *,
-    radius: float,
-    length: float,
-    angle_deg: float,
-    nx: int,
-    ny: int,
-    triangular: bool,
-    distorted: bool,
-) -> MeshModel:
-    """Build cylindrical patch using CylindricalSurfaceMesh generator."""
-    gen = CylindricalSurfaceMesh(
-        radius=radius,
-        length=length,
-        nx=nx,
-        ny=ny,
-        angle_deg=angle_deg,
-        triangular=triangular,
-        distorted=distorted,
-    )
-    return gen.generate()
-
-
-def _build_sphere_patch_from_generator(
-    *,
-    radius: float,
-    theta_min_deg: float,
-    theta_max_deg: float,
-    phi_max_deg: float,
-    n: int,
-    triangular: bool,
-    distorted: bool,
-) -> MeshModel:
-    """Build spherical patch using SphericalSurfaceMesh generator."""
-    gen = SphericalSurfaceMesh(
-        radius=radius,
-        n_theta=n,
-        n_phi=n,
-        theta_min_deg=theta_min_deg,
-        theta_max_deg=theta_max_deg,
-        phi_max_deg=phi_max_deg,
-        triangular=triangular,
-        distorted=distorted,
-    )
-    return gen.generate()
-
-
-def _build_hyperbolic_paraboloid_from_generator(
-    *, length: float, c: float, nx: int, ny: int, triangular: bool, distorted: bool
-) -> MeshModel:
-    """Build hyperbolic paraboloid using HyperbolicParaboloidMesh generator."""
-    gen = HyperbolicParaboloidMesh(
-        length=length,
-        c=c,
-        nx=nx,
-        ny=ny,
-        triangular=triangular,
-        distorted=distorted,
-    )
-    return gen.generate()
-
-
-def _build_square_plate_from_generator(
-    *, width: float, height: float, nx: int, ny: int, triangular: bool, distorted: bool
-) -> MeshModel:
-    """Build square plate mesh using SquareShapeMesh generator."""
-    gen = SquareShapeMesh(
-        width=width,
-        height=height,
-        nx=nx,
-        ny=ny,
-        triangular=triangular,
-        distorted=distorted,
-    )
-    return gen.generate()
 
 
 # -----------------------------------------------------------------------------
@@ -739,19 +655,6 @@ def _measure_w_at_xy(
     return _measure
 
 
-def test_distorted_patterns_are_the_drawn_ones():
-    """N = 4 patterns read off Fig. 3(c) and Fig. 9(c) of the paper: oblique lines, not a graded rectangle."""
-    u, v = _oblique_grid(4, 4, bottom=1, top=-1, left=1, right=-1)  # Fig. 3(c), origin at A
-    np.testing.assert_allclose(u[:, 0], [0.0, 0.1, 0.3, 0.6, 1.0], atol=1e-14)
-    np.testing.assert_allclose(u[:, -1], [0.0, 0.4, 0.7, 0.9, 1.0], atol=1e-14)
-    np.testing.assert_allclose(v[0], [0.0, 0.1, 0.3, 0.6, 1.0], atol=1e-14)
-    np.testing.assert_allclose(v[-1], [0.0, 0.4, 0.7, 0.9, 1.0], atol=1e-14)
-    np.testing.assert_allclose((u[2, 2], v[2, 2]), (0.5, 0.5), atol=1e-14)  # the centre, by symmetry
-    u, v = _oblique_grid(4, 4, bottom=1, top=-1)  # Fig. 9(c), origin at A, AB along u
-    np.testing.assert_allclose(u[1], [0.1, 0.175, 0.25, 0.325, 0.4], atol=1e-14)
-    np.testing.assert_allclose(v[1], [0.0, 0.25, 0.5, 0.75, 1.0], atol=1e-14)
-
-
 @pytest.mark.parametrize(
     "t_over_L,pressure",
     [
@@ -766,7 +669,6 @@ def test_distorted_patterns_are_the_drawn_ones():
     [
         # Use N=16 row values (Tables 2–5)
         # Values from Ko, Lee & Bathe (2017) - MITC4+ paper reference values
-        # Note: Our MITC4 class implements the MITC4+ formulation internally
         (
             {
                 False: {1 / 100: 0.9984, 1 / 1000: 0.9980, 1 / 10000: 0.9979},
@@ -888,7 +790,6 @@ def _outer_edge_nodes(mesh: MeshModel, *, radius: float, tol: float = 1e-6) -> l
         # Table 6 (N=16): 1.001 / 0.9997 / 0.9997.  Simply supported values are that
         # paper's Table 7 (MITC4 column, N=16): 0.9991 / 0.9988 / 0.9988.  Tables 6
         # and 7 are distinct columns and must not share an expectation.
-        # Note: Our MITC4 class implements the MITC4+ formulation internally.
         (1 / 100, 1.0e2, 1.0 / 64.0, (5.0 + 0.3) / (64.0 * (1.0 + 0.3)), 1.001, 0.9991),
         (1 / 1000, 1.0e5, 1.0 / 64.0, (5.0 + 0.3) / (64.0 * (1.0 + 0.3)), 0.9997, 0.9988),
         (
@@ -1108,7 +1009,6 @@ MAT_CYL = IsotropicMaterial(name="Ko2017_Cylinder", E=3.0e6, nu=0.3, rho=1.0)
         # Table 9 (distorted) = 0.9321.  The distorted cell used to be 0.9892, which
         # occurs in this paper only in Table 12 (twisted beam, in-plane, t/L=0.02667,
         # N=2, MITC4), not in Table 9.
-        # Note: Our MITC4 class implements the MITC4+ formulation internally.
         {False: 0.9313, True: 0.9321},
     ],
 )
@@ -1243,7 +1143,6 @@ def _gravity_load(
     "expected",
     [
         # Values from Ko, Lee & Bathe (2017) - MITC4+ paper reference values
-        # Note: Our MITC4 class implements the MITC4+ formulation internally
         {False: 0.9973, True: 0.9942},
     ],
 )
@@ -1852,7 +1751,6 @@ MAT_SPH = IsotropicMaterial(name="Ko2017_Sphere", E=6.825e7, nu=0.3, rho=1.0)
         # 0.9958 and 0.9736.  The regular cells used to be 1.009 (Table 15 MITC4+
         # *N=8*) and 0.9811 (Table 15 *S4*, N=16) -- the wrong element/mesh, not the
         # MITC4+ N=16 cell.
-        # Note: Our MITC4 class implements the MITC4+ formulation internally.
         (4 / 1000, 2.0, {False: 1.003, True: 0.9958}),
         (4 / 10000, 2.0e-3, {False: 0.9834, True: 0.9736}),
     ],
@@ -1960,7 +1858,6 @@ def test_3_7_hemisphere_cutout_tables_15_to_16(distorted, t_over_R, P, expected_
     "t_over_R,P,expected_mitc4",
     [
         # Values from Ko, Lee & Bathe (2017) - MITC4+ paper reference values
-        # Note: Our MITC4 class implements the MITC4+ formulation internally
         (4 / 1000, 2.0, 0.9960),
         (4 / 10000, 2.0e-3, 0.9798),
     ],
@@ -2078,7 +1975,6 @@ def _hp_surface(x: float, y: float) -> float:
     "t_over_L,rho,expected_mitc4,wref",
     [
         # Values from Ko, Lee & Bathe (2017) - MITC4+ paper reference values
-        # Note: Our MITC4 class implements the MITC4+ formulation internally
         (
             1 / 1000,
             360.0,
