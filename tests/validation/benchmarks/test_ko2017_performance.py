@@ -279,44 +279,44 @@ def _build_square_plate_from_generator(
 # -----------------------------------------------------------------------------
 
 
-def _apply_structured_distortion_xy(
-    mesh: MeshModel, *, x0: float, x1: float, y0: float, y1: float, nx: int, ny: int
-) -> None:
-    """Distort a structured (nx×ny elements) mesh in-place by remapping x and y levels.
+def _oblique_grid(
+    nu: int, nv: int, *, bottom: int, top: int, left: int = 0, right: int = 0
+) -> tuple[np.ndarray, np.ndarray]:
+    """Node positions `u[i, j]`, `v[i, j]` in the unit square of a distorted mesh of Ko et al. (2017).
 
-    Assumes the mesh was generated on a tensor-product grid with (nx+1) distinct x levels
-    and (ny+1) distinct y levels.
+    The paper draws two patterns, both made of straight lines that join opposite edges. Each edge is uniform
+    (0), or graded 1:2:...:n with the short segment at its start (+1) or at its end (-1). In the drawings
+    opposite edges are graded in OPPOSITE senses, so the lines are oblique:
+
+    - Fig. 3(c), plate and hemisphere with cut-out: both pairs of edges are graded.
+    - Fig. 9(c), pinched cylinder, roof and hyperbolic paraboloid: only one pair is graded.
     """
-    x_levels = np.linspace(x0, x1, nx + 1)
-    y_levels = np.linspace(y0, y1, ny + 1)
-    x_dist = x0 + _ratio_positions(nx) * (x1 - x0)
-    y_dist = y0 + _ratio_positions(ny) * (y1 - y0)
 
-    # For robustness, snap by nearest level index.
-    for node in mesh.nodes:
-        x, y, z = node.coords
-        ix = int(np.argmin(np.abs(x_levels - x)))
-        iy = int(np.argmin(np.abs(y_levels - y)))
-        node.coords[0] = float(x_dist[ix])
-        node.coords[1] = float(y_dist[iy])
-        node.coords[2] = float(z)
+    def edge(code: int, n: int) -> np.ndarray:
+        if code == 0:
+            return np.linspace(0.0, 1.0, n + 1)
+        graded = _ratio_positions(n)
+        return graded if code > 0 else 1.0 - graded[::-1]
+
+    u0, u1 = edge(bottom, nu)[:, None], edge(top, nu)[:, None]
+    v0, v1 = edge(left, nv)[None, :], edge(right, nv)[None, :]
+    # Intersection of the line u = u0 + (u1 - u0) v with the line v = v0 + (v1 - v0) u.
+    u = (u0 + (u1 - u0) * v0) / (1.0 - (u1 - u0) * (v1 - v0))
+    return u, v0 + (v1 - v0) * u
 
 
-def _apply_structured_distortion_param(
+def _remap_nodes(
     mesh: MeshModel,
-    u: np.ndarray,
-    v: np.ndarray,
-    u_dist: np.ndarray,
-    v_dist: np.ndarray,
+    grid: tuple[np.ndarray, np.ndarray],
     uv_get: Callable[[Node], tuple[float, float]],
     uv_set: Callable[[Node, float, float], None],
 ) -> None:
-    """Generic remapping of structured u/v levels by snapping to nearest level index."""
+    """Move the nodes of a uniform mesh of the unit square (after `uv_get`) to the positions of `grid`."""
+    u, v = grid
     for node in mesh.nodes:
         uu, vv = uv_get(node)
-        iu = int(np.argmin(np.abs(u - uu)))
-        iv = int(np.argmin(np.abs(v - vv)))
-        uv_set(node, float(u_dist[iu]), float(v_dist[iv]))
+        i, j = round(uu * (u.shape[0] - 1)), round(vv * (u.shape[1] - 1))
+        uv_set(node, float(u[i, j]), float(v[i, j]))
 
 
 def _build_structured_mesh_xy(
@@ -691,8 +691,16 @@ def _quarter_square_plate_mesh(*, n: int, distorted: bool, triangular: bool) -> 
         triangular=triangular,
     )
     if distorted:
-        _apply_structured_distortion_xy(
-            mesh, x0=0.0, x1=L_PLATE_HALF, y0=0.0, y1=L_PLATE_HALF, nx=n, ny=n
+        # Fig. 3(c). Its origin A is the plate centre, which is the corner (L/2, L/2) here. The pattern does
+        # not change when it is turned by 180 degrees, so the codes are those of the drawing.
+        def uv_set(node: Node, u: float, v: float) -> None:
+            node.coords[0], node.coords[1] = u * L_PLATE_HALF, v * L_PLATE_HALF
+
+        _remap_nodes(
+            mesh,
+            _oblique_grid(n, n, bottom=1, top=-1, left=1, right=-1),
+            lambda node: (node.coords[0] / L_PLATE_HALF, node.coords[1] / L_PLATE_HALF),
+            uv_set,
         )
     return mesh
 
@@ -729,6 +737,19 @@ def _measure_w_at_xy(
         return float(u[ii * DOF + 2])
 
     return _measure
+
+
+def test_distorted_patterns_are_the_drawn_ones():
+    """N = 4 patterns read off Fig. 3(c) and Fig. 9(c) of the paper: oblique lines, not a graded rectangle."""
+    u, v = _oblique_grid(4, 4, bottom=1, top=-1, left=1, right=-1)  # Fig. 3(c), origin at A
+    np.testing.assert_allclose(u[:, 0], [0.0, 0.1, 0.3, 0.6, 1.0], atol=1e-14)
+    np.testing.assert_allclose(u[:, -1], [0.0, 0.4, 0.7, 0.9, 1.0], atol=1e-14)
+    np.testing.assert_allclose(v[0], [0.0, 0.1, 0.3, 0.6, 1.0], atol=1e-14)
+    np.testing.assert_allclose(v[-1], [0.0, 0.4, 0.7, 0.9, 1.0], atol=1e-14)
+    np.testing.assert_allclose((u[2, 2], v[2, 2]), (0.5, 0.5), atol=1e-14)  # the centre, by symmetry
+    u, v = _oblique_grid(4, 4, bottom=1, top=-1)  # Fig. 9(c), origin at A, AB along u
+    np.testing.assert_allclose(u[1], [0.1, 0.175, 0.25, 0.325, 0.4], atol=1e-14)
+    np.testing.assert_allclose(v[1], [0.0, 0.25, 0.5, 0.75, 1.0], atol=1e-14)
 
 
 @pytest.mark.parametrize(
@@ -943,9 +964,20 @@ def test_3_2_circular_plate_tables_6_to_7(
 
 
 def _build_cylindrical_patch(
-    *, radius: float, length: float, angle_deg: float, nx: int, ny: int, triangular: bool
+    *,
+    radius: float,
+    length: float,
+    angle_deg: float,
+    nx: int,
+    ny: int,
+    triangular: bool,
+    other_diagonal: bool = False,
 ) -> MeshModel:
-    # Structured in (theta,z)
+    """Structured mesh in (theta, z). `other_diagonal` splits the squares from n10 to n01.
+
+    Ko et al. (2017) split along D-B. That is n00-n11 on the roof (Fig. 11) and n10-n01 on the pinched
+    cylinder (Fig. 9), where the loaded point C sits at the origin of the patch.
+    """
     theta0 = 0.0
     theta1 = np.radians(angle_deg)
     zs = np.linspace(0.0, length, ny + 1)
@@ -973,7 +1005,10 @@ def _build_cylindrical_patch(
             n10 = grid[(i + 1, j)]
             n11 = grid[(i + 1, j + 1)]
             n01 = grid[(i, j + 1)]
-            if triangular:
+            if triangular and other_diagonal:
+                add_tri(n00, n10, n01)
+                add_tri(n10, n11, n01)
+            elif triangular:
                 add_tri(n00, n10, n11)
                 add_tri(n00, n11, n01)
             else:
@@ -982,40 +1017,31 @@ def _build_cylindrical_patch(
 
 
 def _distort_cylindrical_patch(
-    mesh: MeshModel, *, radius: float, length: float, angle_deg: float, nx: int, ny: int
+    mesh: MeshModel, *, radius: float, length: float, angle_deg: float, nx: int, ny: int, roof: bool
 ) -> None:
-    """Distorted mesh of Ko et al. (2017), C&S 193:187-206, Fig. 9(c).
+    """Distorted mesh of Ko et al. (2017), C&S 193:187-206, Fig. 9(c), drawn on the structure in Fig. 9(d)
+    (pinched cylinder) and Fig. 11(c) (Scordelis-Lo roof).
 
-    The paper labels the ratio `L4:L3:L2:L1 = 4:3:2:1` on the `D -> C` edge of
-    Fig. 9(c), and Fig. 9(a) places `A, B` at one end of the cylinder and
-    `D, C` at the other along the axis: the graded direction is the AXIAL one,
-    and the circumferential direction stays uniform.
-
-    Measured on the pinched cylinder, Table 9, MITC4+, N=16 (cell `0.9321`):
-    grading the axial direction only gives `0.93174` (0.038% off) while grading
-    BOTH directions gives `0.98224` (5.379% off, outside the 5% window). The
-    auxiliary probe `mode=theta_only` gives `0.97031` (4.10%), so the axial
-    attribution is not ambiguous. Fig. 11(c) reuses this same pattern for the
-    Scordelis-Lo roof, which is why both tests share this helper.
+    The two straight edges, AB and CD, are graded along the axis in opposite senses; the curved edges are
+    uniform. Here `u` is the angle and `v` the axial position, so CD is `u = 0` on the cylinder (C, the loaded
+    point, at `v = 0`), with its short segment at C, and AB has its short segment at the far end. On the roof
+    the free edge AB is `u = 1`, with its short segment at A, the point where the deflection is read.
     """
-    thetas = np.linspace(0.0, np.radians(angle_deg), nx + 1)
-    zs = np.linspace(0.0, length, ny + 1)
-    theta_dist = thetas  # uniform: the paper grades the axial edge only
-    z_dist = _ratio_positions(ny) * length
+    angle = np.radians(angle_deg)
 
     def uv_get(node: Node) -> tuple[float, float]:
         x, y, z = node.coords
-        th = float(np.arctan2(y, x))
-        if th < 0:
-            th += 2 * np.pi
-        return th, float(z)
+        return float(np.arctan2(y, x)) / angle, float(z) / length
 
-    def uv_set(node: Node, th: float, z: float) -> None:
-        node.coords[0] = float(radius * np.cos(th))
-        node.coords[1] = float(radius * np.sin(th))
-        node.coords[2] = float(z)
+    def uv_set(node: Node, u: float, v: float) -> None:
+        node.coords[0] = float(radius * np.cos(u * angle))
+        node.coords[1] = float(radius * np.sin(u * angle))
+        node.coords[2] = float(v * length)
 
-    _apply_structured_distortion_param(mesh, thetas, zs, theta_dist, z_dist, uv_get, uv_set)
+    left, right = (-1, 1) if roof else (1, -1)
+    _remap_nodes(
+        mesh, _oblique_grid(nx, ny, bottom=0, top=0, left=left, right=right), uv_get, uv_set
+    )
 
 
 def _pinched_cylinder_fixed(
@@ -1102,7 +1128,9 @@ def test_3_3_pinched_cylinder_tables_8_to_9(distorted, expected):
             radius=R, length=L_half, angle_deg=angle, nx=n, ny=n, triangular=use_triangular
         )
         if distorted:
-            _distort_cylindrical_patch(mesh, radius=R, length=L_half, angle_deg=angle, nx=n, ny=n)
+            _distort_cylindrical_patch(
+                mesh, radius=R, length=L_half, angle_deg=angle, nx=n, ny=n, roof=False
+            )
         return mesh
 
     case = _Case(
@@ -1241,7 +1269,9 @@ def test_3_4_scordelis_lo_tables_10_to_11(distorted, expected):
             radius=R, length=L_half, angle_deg=u0_deg, nx=n, ny=n, triangular=use_triangular
         )
         if distorted:
-            _distort_cylindrical_patch(mesh, radius=R, length=L_half, angle_deg=u0_deg, nx=n, ny=n)
+            _distort_cylindrical_patch(
+                mesh, radius=R, length=L_half, angle_deg=u0_deg, nx=n, ny=n, roof=True
+            )
         mesh_name = f"scordelis_{'dist' if distorted else 'reg'}_MITC4_N{n}.vtk"
         _save_mesh_vtk(mesh, mesh_name)
         return mesh
@@ -1768,27 +1798,25 @@ def _distort_sphere_patch(
     phi_max_deg: float,
     n: int,
 ) -> None:
-    thetas = np.linspace(np.radians(theta_min_deg), np.radians(theta_max_deg), n + 1)
-    phis = np.linspace(0.0, np.radians(phi_max_deg), n + 1)
-    th_dist = np.radians(theta_min_deg) + _ratio_positions(n) * (
-        np.radians(theta_max_deg) - np.radians(theta_min_deg)
-    )
-    ph_dist = _ratio_positions(n) * np.radians(phi_max_deg)
+    """Fig. 17(c) of Ko et al. (2017): the pattern of Fig. 3(c) in the two angles of the sphere.
+
+    Here `u` runs along the equator from A to B and `v` from the cut-out down to the equator. The short
+    segments meet at A (the loaded point) and at the opposite corner C.
+    """
+    th0, th1, ph1 = np.radians(theta_min_deg), np.radians(theta_max_deg), np.radians(phi_max_deg)
 
     def uv_get(node: Node) -> tuple[float, float]:
         x, y, z = map(float, node.coords)
         th = float(np.arccos(np.clip(z / radius, -1.0, 1.0)))
-        ph = float(np.arctan2(y, x))
-        if ph < 0:
-            ph += 2 * np.pi
-        return th, ph
+        return float(np.arctan2(y, x)) / ph1, (th - th0) / (th1 - th0)
 
-    def uv_set(node: Node, th: float, ph: float) -> None:
+    def uv_set(node: Node, u: float, v: float) -> None:
+        th, ph = th0 + v * (th1 - th0), u * ph1
         node.coords[0] = float(radius * np.sin(th) * np.cos(ph))
         node.coords[1] = float(radius * np.sin(th) * np.sin(ph))
         node.coords[2] = float(radius * np.cos(th))
 
-    _apply_structured_distortion_param(mesh, thetas, phis, th_dist, ph_dist, uv_get, uv_set)
+    _remap_nodes(mesh, _oblique_grid(n, n, bottom=-1, top=1, left=-1, right=1), uv_get, uv_set)
 
 
 def _sphere_symmetry_fixed(
@@ -2071,11 +2099,9 @@ def test_3_9_hyperbolic_paraboloid_tables_18_to_19(distorted, t_over_L, rho, exp
     The hyperbolic paraboloid (saddle surface z = y^2 - x^2) is a challenging benchmark
     due to its double curvature with opposite signs. MITC4+ is expected to handle it.
     """
-    # Use N=16. The paper uses Nx2N elements on a half domain (L x L/2).
-    # This corresponds to 2N x 2N elements on the full domain (L x L).
+    # N=16, with the N x 2N elements of the paper on the half y >= 0 and symmetry on y = 0.
     n = 16
-    nx = 2 * n
-    ny = 2 * n
+    nx, ny = 2 * n, n
     L = 1.0
     t = L * t_over_L
 
@@ -2085,7 +2111,7 @@ def test_3_9_hyperbolic_paraboloid_tables_18_to_19(distorted, t_over_L, rho, exp
         mesh = _build_structured_mesh_xy(
             x0=-0.5,
             x1=0.5,
-            y0=-0.5,
+            y0=0.0,
             y1=0.5,
             nx=nx,
             ny=ny,
@@ -2093,28 +2119,29 @@ def test_3_9_hyperbolic_paraboloid_tables_18_to_19(distorted, t_over_L, rho, exp
             surface_z=_hp_surface,
         )
         if distorted:
-            # Keep the saddle mesh distorted, but soften the perturbation so the
-            # element layout stays closer to the Ko et al. benchmark geometry.
-            x_levels = np.linspace(-0.5, 0.5, nx + 1)
-            y_levels = np.linspace(-0.5, 0.5, ny + 1)
-            x_dist = -0.5 + (0.85 * _ratio_positions(nx) + 0.15 * np.linspace(0.0, 1.0, nx + 1))
-            y_dist = -0.5 + (0.85 * _ratio_positions(ny) + 0.15 * np.linspace(0.0, 1.0, ny + 1))
-            for node in mesh.nodes:
-                x, y, _ = node.coords
-                ix = int(np.argmin(np.abs(x_levels - x)))
-                iy = int(np.argmin(np.abs(y_levels - y)))
-                node.coords[0] = float(x_dist[ix])
-                node.coords[1] = float(y_dist[iy])
-            for node in mesh.nodes:
-                x, y, _ = node.coords
-                node.coords[2] = _hp_surface(float(x), float(y))
+            # Fig. 21(c): the pattern of Fig. 9(c). The edges DC (y = 0) and AB (y = 1/2), which run from the
+            # clamped edge to the free one, are graded: DC with its short segment at C, AB with it at A.
+            def uv_set(node: Node, u: float, v: float) -> None:
+                node.coords[0], node.coords[1] = u - 0.5, 0.5 * v
+                node.coords[2] = _hp_surface(u - 0.5, 0.5 * v)
+
+            _remap_nodes(
+                mesh,
+                _oblique_grid(nx, ny, bottom=-1, top=1),
+                lambda node: (node.coords[0] + 0.5, 2.0 * node.coords[1]),
+                uv_set,
+            )
         return mesh
 
     def fixed(mesh: MeshModel, m: dict[int, int]) -> list[int]:
         fixed_dofs: list[int] = []
         # Clamp one edge (x=-0.5): u=v=w=rx=ry=rz=0
         fixed_dofs += _clamped_edge_fixed_dofs(mesh, m, x=-0.5, tol=1e-6)
-        return fixed_dofs
+        # Symmetry on y=0: v=rx=rz=0
+        for node in mesh.nodes:
+            if abs(node.coords[1]) < 1e-9:
+                fixed_dofs += [m[node.id] * DOF + k for k in (1, 3, 5)]
+        return sorted(set(fixed_dofs))
 
     case = _Case(
         name=f"hyperbolic_{'dist' if distorted else 'reg'}_MITC4_t{t_over_L}",
