@@ -131,6 +131,10 @@ def measure(twist, total, edge, small, loads):
     return out
 
 
+def name_of(order, refine):
+    return f"o{order}_{refine}"
+
+
 def main():
     B.SONATA, B.OMEGA = T.BLADE_0R.resolve(), 0.0
     h = B.harness()
@@ -142,13 +146,17 @@ def main():
         undo = refined(order, refine)
         count = iter(range(1000))
 
-        def twist(rows, name=f"o{order}_{refine}", count=count):
+        def twist(rows, name=name_of(order, refine), count=count):
             case = work / name / str(next(count))
             case.mkdir(parents=True, exist_ok=True)
             r = B.bd_run_full(h, case, "up4_run", rows)
             return here(r["z"], B.angles(r)["rdzr"])
 
         out["beamdyn"][f"{order}"] = measure(twist, total, edge, 1e-2, (0.3, 1.0))
+        case = work / name_of(order, refine) / "tip"
+        case.mkdir(parents=True, exist_ok=True)
+        r = B.angles(B.bd_run_full(h, case, "up4_run", total))
+        out["beamdyn"][f"{order}"]["tip"] = [float(r["flap"][-1]), float(r["edge"][-1])]  # full mean load, m
         undo()
         print("BeamDyn, order", order, json.dumps(out["beamdyn"][f"{order}"]["loads"]), flush=True)
     case = work / "o10_2/0/up4_run"
@@ -160,6 +168,8 @@ def main():
         z = b.r0[:, 2]
         out["direct"][f"{len(b.s)}"] = {k: here(z, v).tolist() for k, v in whole.items() if k != "loads"} | {"loads": {q: {k: here(z, v).tolist() for k, v in w.items()} for q, w in whole["loads"].items()}}
         print("direct,", len(b.s), "points", json.dumps(out["direct"][f"{len(b.s)}"]["loads"]), flush=True)
+    out["direct"][f"{len(b.s)}"]["tip"] = b.shift(mix(total, edge, 1, 0))[-1].tolist()
+    print("tip flap and edge, full mean load, m:", {k: np.round(v["tip"], 3).tolist() for k, v in out["beamdyn"].items()}, "direct", np.round(out["direct"][f"{len(b.s)}"]["tip"], 3).tolist())
     small = 1e-3
     for name, (a, c) in {"mean": (small, 0), "edge": (0, small)}.items():  # linear displacements under the whole mean load and its whole edgewise part
         whole[f"{name}_shift"] = ((b.shift(mix(total, edge, a, c)) - b.shift(mix(total, edge, -a, -c))) / (2 * small)).round(7).tolist()

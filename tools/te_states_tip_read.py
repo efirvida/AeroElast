@@ -7,7 +7,9 @@ T={float(k):v for k,v in json.load(open("logs/te_states/table.json")).items()}
 for (z,s,n,L),d in sorted(D.items()):
     if L==8 and (z,s,n,16.0) in D:
         e=D[z,s,n,16.0]; g=8*d["chord"]/(e["end_rotation"]-d["end_rotation"]); r=T[z]["solid_"+{"base":"B","glue":"C"}[s]]; print(f"prism {z} {s} N{n:g} {g:.4e} vs solid {100*(g/r-1):+.1f} % vs SONATA {100*(g/T[z]['sonata_C']-1):+.1f} %")
-s0=json.load(open("logs/sonata_style0/t2/products/sonata_style0_base_r1.json")); e=np.array(s0["eta"])*117; gs=np.array([1/np.linalg.inv((np.array(k)+np.array(k).T)/2)[5,5] for k in s0["K"]])
+import sys; sys.path[:0]=[".","tools"]
+from l5tw_t133_split import BLADE_0R; from twist_p1 import parse_blade
+_eta,_K,_=parse_blade(BLADE_0R.resolve()); e=_eta*117; gs=np.array([1/np.linalg.inv((k+k.T)/2)[5,5] for k in _K])
 for n in (20,30):
     try: r=json.load(open(f"logs/te_states/shell/tip_n{n}.txt"))
     except FileNotFoundError: continue

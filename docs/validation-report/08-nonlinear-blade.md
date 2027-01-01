@@ -9,7 +9,7 @@ equilibrium is written on the deformed blade?
 - **Under the mean load** the nonlinear shell turns further nose-down than the linear one. This is part of the missing twist of [chapter 6](06-coupled-rotor.md#why-our-blade-twists-less).
 
 Both hold on two meshes up to 75 % of the load, and on the coarser one at full load. Where shell and beam still differ in size, [we found the causes](#why-shell-and-beam-differ-in-size): the skin buckles near the tip and the sections
-deform near the root, which a beam cannot do, and the beam reference itself is not fully resolved near the tip. With sections that keep their shape, and a fully resolved beam, the two models agree: from 0.4 R to 0.95 R within 4 % under a change of the
+deform near the root, which a beam cannot do, and the beam reference itself is not fully resolved near the tip. With sections that keep their shape, and a fully resolved beam, the two models agree on N20: from 0.4 R to 0.95 R within 4 % under a change of the
 edgewise load, and within 0.03 deg under the mean load.
 The calculation is a separate study. **The coupled solver remains linear.**
 
@@ -197,8 +197,8 @@ couples bending with torsion. For this very blade, Gebauer et al. find the stron
 - **At 0.25 R** the shell that cannot buckle is 0.09 deg above the beam at full load. With sections that keep their shape the difference is 0.002 deg. So it comes from the sections near the root, where the round root becomes an airfoil and the sections change shape;
   [chapter 6](06-coupled-rotor.md#section-twist) shows the same under linear theory. The sections outboard are carried along, so the offset persists there.
 - **At 0.8 R and 0.9 R** it matters where the load acts. With the load on the caps, and all the load beyond the webs on one section, the shell still lacks 0.04 and 0.08 deg at full load. With the load on the skin 0.02 deg are left.
-- **The last 0.02 deg under the mean load** come from a slightly different deflected shape. The nonlinear twist is the moment of the loads about the bent axis. Computed from the linear deflection of each model, with one torsional stiffness for both and no fitted value, the shell should add 0.86 to
-  0.90 of the twist of the beam between 0.6 R and 0.9 R when the load is small. It adds 0.85 to 0.88.
+- **The last 0.02 deg under the mean load** are consistent with the slightly different deflected shape of the two models, but this is an estimate and not a proof. The nonlinear twist is the moment of the loads about the bent axis. Computed from the linear deflection of each model, with one torsional stiffness for both and no fitted value, the shell should add 0.86 to
+  0.90 of the twist of the beam between 0.6 R and 0.9 R when the load is small. It adds 0.85 to 0.88. The estimate is not exact: under the edgewise load it gives 1.07 to 1.09, where the calculation gives 1.00 to 1.02.
 - **Under the edgewise load** (last column) nothing is left to explain from 0.4 R outwards. The ratio of 1.2 at 0.25 R is a difference of 0.001 deg.
 
 On N30 this calculation has been followed to half of the load, with the load on the caps. It agrees with N20 within 0.002 deg at all stations.
@@ -221,9 +221,9 @@ solved the same beam in another way. A cantilever under given loads can be integ
 <!-- end table -->
 
 As the order rises, BeamDyn moves towards the beam integrated directly. At order 24 the two agree within 0.01 deg in every column. At order 10, the change under the edgewise load is too large by 4 % at 0.6 R, 11 % at 0.8 R and 18 % at 0.9 R. At 0.9 R the twist under the full mean load is too
-large by 0.1 deg of 3.5 deg. Up to 0.8 R the error of the mean twist is at most 0.03 deg.
+large by 0.1 deg of 3.5 deg. Up to 0.8 R the error of the mean twist is at most 0.03 deg. The tip moves 13.92 m downwind at order 10 and 14.05 m in the direct calculation, 0.9 % more.
 
-OpenFAST uses the same settings in [chapter 6](06-coupled-rotor.md) and [chapter 7](07-wind-shear.md). We kept them, because they are those of the released model, and we did not repeat the coupled runs. Up to 0.9 R the differences in twist found there are at least five times larger than this error.
+OpenFAST uses the same settings in [chapter 6](06-coupled-rotor.md) and [chapter 7](07-wind-shear.md). We kept them, because they are those of the released model, and we did not repeat the coupled runs. [Chapter 3](03-blade-structure.md) is not affected: its beams use orders from 20 to 60. Up to 0.9 R the differences in twist found there are at least five times larger than this error.
 
 ## The trailing panel
 
@@ -237,7 +237,7 @@ The box between the webs keeps its shape within about 1 mm. At 30 % and 50 % no 
 **Not supported.**
 
 - *That a nonlinear coupled solver would agree with OpenFAST.* It has not been built. Here the loads are given and do not react to the deformation.
-- *The size of the twist at 0.9 R.* It depends on the buckled skin: 0.8 deg of it under the mean load. A model with solid elements or with adhesive could buckle later and give less.
+- *The size of the twist at 0.9 R.* It depends on the buckled skin: 1.2 deg of it under the mean load. A model with solid elements or with adhesive could buckle later and give less.
 - *N30 at full load.* We found no stable state there. The values at full load rest on N20 alone.
 - *Buckling of a built blade.* The model has no adhesive at the trailing edge, the load is not a surface pressure, and models made only of shells [exaggerate such waves](09-other-studies.md). The load at which the skin buckles must not be used for design.
 - *The effect of rotation.* The blade does not turn here, and the centrifugal load would stiffen it a little.

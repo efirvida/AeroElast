@@ -22,6 +22,7 @@ def data(sign, ds=0.5):
     import l5tw_t5d_core as C5D
     import l5tw_t53_bd as B
 
+    B.SONATA = T.BLADE_0R.resolve()
     B.harness()
     import l5_oneway_bd_parity as bp
     import twist_p1 as tp

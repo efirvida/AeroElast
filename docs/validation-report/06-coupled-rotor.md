@@ -71,7 +71,7 @@ other two were known. It matters: between the second and the third the tip flap 
 fail**, by 5.3 % in flap and 8.2 % in edge. Thrust and torque hardly depend on the choice.
 
 **The reference has a small numerical error near the tip.** BeamDyn describes the blade with one polynomial of order 10, the setting of the released model, and the blade softens too quickly near the tip for it. Under our mean loads, without rotation, this makes the nonlinear twist too
-large by 0.1 deg at 0.9 R and by 0.2 deg at 0.95 R. Up to 0.8 R the error is at most 0.03 deg. [Chapter 8](08-nonlinear-blade.md#how-exact-is-the-beam) shows how it was measured. The tables use the released setting.
+large by 0.1 deg at 0.9 R and by 0.2 deg at 0.95 R. Up to 0.8 R the error is at most 0.03 deg. It also makes the tip flap 0.9 % too small, so about one of the 9 to 10 points by which ours is larger belongs to the reference; the result would still fail. [Chapter 8](08-nonlinear-blade.md#how-exact-is-the-beam) shows how it was measured. The tables use the released setting.
 
 ## Against OpenFAST
 

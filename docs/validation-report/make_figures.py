@@ -853,6 +853,7 @@ def nonlinear_twist() -> None:
                     label=f"shell, {mesh}, {station} R")
         mine = sorted((r for r in rows if r["mesh"] == "N20" and r["station"] == station), key=lambda r: float(r["load_pct"]))
         bx.plot(col(mine, "load_pct"), col(mine, "beam_nonlinear") - col(mine, "beam_linear"), "--", color=c, lw=1.3, label=f"BeamDyn, {station} R")
+        bx.plot(col(mine, "load_pct"), col(mine, "change_exact"), ":", color=c, lw=2, label=f"beam, direct, {station} R")
     bx.set_xlabel("load, % of the rated point")
     bx.set_ylabel("nonlinear minus linear twist, deg")
     bx.set_title("change of load on the spar caps", fontsize=11)

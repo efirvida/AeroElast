@@ -93,7 +93,7 @@ succeeds, so the cause is in the flexible blade: its sections twist nose-up with
 Do not use this version for fatigue or other periodic loads. [Chapter 7](07-wind-shear.md) gives the details.
 
 **What the linear blade leaves out.** A nonlinear calculation with the same shell, separate from the coupled solver, changes the twist as a nonlinear beam does: it reverses its sign under a change of the edgewise load and adds nose-down twist under
-the mean load. So a large part of the two errors above comes from linear theory. Where the nonlinear shell and the beam still differ, the causes are known: the sections of the shell change shape, by buckling near the tip and without it near the root, which a beam cannot do, and the beam reference has a small numerical error near the tip. Without them the two models agree within 4 % under
+the mean load. So a large part of the two errors above comes from linear theory. Where the nonlinear shell and the beam still differ, the causes are known: the sections of the shell change shape, by buckling near the tip and without it near the root, which a beam cannot do, and the beam reference has a small numerical error near the tip. Without them the two models agree, on the mesh where this was tested, within 4 % under
 a change of the edgewise load, and within 0.03 deg under the mean load, from 0.4 R outwards. [Chapter 8](08-nonlinear-blade.md) gives the details.
 
 ## Chapters

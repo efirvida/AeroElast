@@ -80,7 +80,8 @@ def full6(kp, rows, kind, props, band=None, nsub=64):
     import l5_oneway_bd_parity as p
 
     blade = p.DECK_DIR / "IEA-15-240-RWT_BeamDyn_blade.dat"
-    deck = tp.Deck(kp, blade, tp.twist_deg_of((p.DECK_DIR / "IEA-15-240-RWT_BeamDyn.dat").read_text()))
+    deck = tp.Deck(kp, blade, -tp.twist_deg_of(  # BeamDyn changes the sign of the twist when it reads the file
+        (p.DECK_DIR / "IEA-15-240-RWT_BeamDyn.dat").read_text()))
     eta, arc, K, R = deck.dense(nsub)
     z = np.interp(eta * deck.length, deck.arc_kp, kp[:, 2])
     K = K.copy()

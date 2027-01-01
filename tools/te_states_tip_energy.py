@@ -1,6 +1,8 @@
 """Print the torsional stiffness from the strain energy stored by tools/te_states_tip.py (odd L55, L56)."""
 import json,numpy as np
-s0=json.load(open("logs/sonata_style0/t2/products/sonata_style0_base_r1.json")); e=np.array(s0["eta"])*117; gs=np.array([1/np.linalg.inv((np.array(k)+np.array(k).T)/2)[5,5] for k in s0["K"]])
+import sys; sys.path[:0]=[".","tools"]
+from l5tw_t133_split import BLADE_0R; from twist_p1 import parse_blade
+_eta,_K,_=parse_blade(BLADE_0R.resolve()); e=_eta*117; gs=np.array([1/np.linalg.inv((k+k.T)/2)[5,5] for k in _K])
 import os
 for n in (20,30):
     p=f"logs/te_states/shell/tip_n{n}.txt"
