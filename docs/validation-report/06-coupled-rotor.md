@@ -318,6 +318,45 @@ To find where these differences come from we ran OpenFAST in the configuration o
   recommended for OpenFAST the change moves 0.6 points towards the paper, a third of the difference, and with the smoothing given in the paper it moves 2.1 points *away* from
   it. What remains are the unsteady airfoils of the paper and the inputs it does not state, such as the blade pitch and the averaging interval.
 
+## Against IEA Wind Task 47
+
+The final report of Task 47 compares many codes on this turbine. We ran its case V2.2: a uniform wind of 7.5 m/s, 5.33 rpm, no tilt, cone or yaw. The load is lower than at rated wind and the tip moves 8 m instead of 14 m.
+The conditions for reading the result were written down before the runs. First, our OpenFAST model had to lie within 0.3 deg of one of the two published BeamDyn curves, and it does (0.12 deg).
+
+<!-- table: task47_global -->
+
+| Quantity | OpenFAST | N20 | N30 |
+|---|---:|---:|---:|
+| Tip deflection, flapwise, m | 7.98 | 8.27 | 8.27 |
+| Tip deflection, edgewise, size, m | 0.776 | 0.808 | 0.808 |
+| Change of thrust due to flexibility, % | -5.80 | -4.58 | -4.53 |
+| Change of power due to flexibility, % | -1.52 | -1.23 | -1.20 |
+
+<!-- end table -->
+
+The runs used the whole-skin reading. The box values come from the same runs, read afterwards, so the BEM did not use them. The published values were read from a figure, within 0.01 deg; codes without torsion are left out. Twist in deg:
+
+<!-- table: task47_twist -->
+
+| Radius, m | Published codes, deg | Number of codes | OpenFAST, our run | Shell N20, whole skin | N30, whole skin | N20, box | N30, box | Beam, linear, loads of N30 | Beam, nonlinear, same loads |
+|---|---:|---|---:|---:|---:|---:|---:|---:|---:|
+| 60 | -0.21 to -0.50 | 7 | -0.20 | -0.05 | -0.05 | -0.08 | -0.08 | -0.28 | -0.26 |
+| 70 | -0.44 to -0.77 | 8 | -0.35 | -0.08 | -0.08 | -0.13 | -0.13 | -0.43 | -0.42 |
+| 80 | -0.67 to -1.28 | 7 | -0.59 | -0.21 | -0.20 | -0.25 | -0.25 | -0.66 | -0.67 |
+| 90 | -0.91 to -1.70 | 9 | -0.93 | -0.50 | -0.49 | -0.49 | -0.49 | -1.00 | -1.05 |
+| 100 | -1.28 to -2.10 | 8 | -1.33 | -1.07 | -1.06 | -0.96 | -0.98 | -1.43 | -1.49 |
+| 110 | -1.64 to -2.61 | 6 | -1.69 | -1.71 | -1.69 | -1.35 | -1.37 | -1.81 | -1.90 |
+
+<!-- end table -->
+
+- **The sign is the same as in all codes, and our twist is too small.** From 60 m to 100 m it lies outside the published range, by 0.1 to 0.5 deg. Our own OpenFAST run is at the edge of that range too, and up to 0.1 deg outside it from 60 m to 80 m. At 110 m the whole-skin reading lies inside, but only because it counts the movement of the
+  trailing panel; the box does not.
+- **Here the missing nonlinearity is not the reason.** At this wind speed BeamDyn in linear and in nonlinear form differ by less than 0.1 deg. Under the same loads the linear beam already twists more than our shell, by 0.2 to 0.5 deg between 60 m and 90 m.
+- **The taper of the blade explains most of it.** The separate estimate of its bend-twist term, [limit 2 above](#why-our-blade-twists-less), gives 0.40 deg at 0.7 R, and the gap between the box and the linear beam grows by 0.40 to 0.41 deg
+  from 0.3 R to there. Closer to the root the estimate is too large: by 40 % at 60 m. We combined the two after seeing the gap, so this is an explanation, not a prediction.
+
+If this is right, the other codes share the limit, because most of them describe the blade as a beam made of sections without taper. No test of this blade exists that could decide.
+
 ## Mesh, time and convergence
 
 **Mesh.** The criterion between the two meshes is 1 %, or 0.2 points for changes.
@@ -415,6 +454,8 @@ On 8 processor cores the stored runs took 3.6 hours for N20 and 7.0 hours for N3
 `bem_fsi_results/<time>/bem_sectional.csv` for the sections. For the whole-skin reading add `twist_estimator: flat_cut` to the `bem` block of `fluid.yaml`. For the
 case of Zhou et al. set `tilt` to 0, `precone` to 0 in both files, and `gravity: [0.0, 0.0, -9.81]`.
 
+The cases of IEA Wind Task 47 are in [`cases/task47`](../../cases/task47/). The rules fixed before those runs, their results and the values read from the published figure are in [`logs/task47`](../../logs/task47/).
+
 The runs of this chapter were made with an earlier version of the code. Later changes were checked to leave the matrices and the aerodynamic loads of
 this case unchanged, but the long runs were not repeated. The complete technical record, with every setting of the reference, is in
 [the two-way validation](../records/validation_l5_two_way.md). The curves come from the output of the runs, which is too large for the
@@ -427,4 +468,5 @@ repository; `extract_data.py --from-runs` rebuilds them where it is available.
 - E. Gaertner et al., NREL/TP-5000-75698, 2020. [doi:10.2172/1603478](https://doi.org/10.2172/1603478)
 - Q. Wang, M. A. Sprague, J. Jonkman, N. Johnson, B. Jonkman, *BeamDyn: a high-fidelity wind turbine blade solver in the FAST modular framework*,
   Wind Energy 20, 1439-1462, 2017. [doi:10.1002/we.2101](https://doi.org/10.1002/we.2101)
+- Schepers et al., *IEA Wind TCP Task 47, TURBINIA: final technical report, phase I*, 2025. [doi:10.5281/zenodo.17897185](https://doi.org/10.5281/zenodo.17897185)
 - OpenFAST, <https://github.com/OpenFAST/openfast>; SONATA, <https://github.com/NLRWindSystems/SONATA>

@@ -560,6 +560,60 @@ def rotating_timoshenko(edgewise: bool, elements: int = 800, speed: float = 0.4)
     return float((eigh(k + omega**2 * g, m, subset_by_index=[0, 0])[0][0] - parked) / omega**2)
 
 
+# V. Maes, PhD thesis, University of Bristol: quadratic solid (tables 4.4 to 4.8) and tests (tables 5.8 to 5.11), in 1e-6 / (N m^2).
+# Tests: average, smallest and largest of the load positions. Bending is derived there by two fits; the average is the mean of both, the range covers both.
+MAES_TESTS = {
+    "D1": ("box", {"S44": (321, (321.1 + 313.4) / 2, 308.0, 331.6), "S66": (499, 499.3, 482.9, 515.8), "S46": (90.8, 92.9, 86.1, 98.6)}),
+    "D2": ("ellipse", {"S44": (449, (406.4 + 411.8) / 2, 403.7, 418.5), "S66": (650, 632.8, 593.4, 677.8), "S46": (204, 218.2, 201.2, 232.5)}),
+    "D3": ("box with a central web", {"S44": (316, (291.9 + 291.3) / 2, 258.3, 313.4), "S66": (455, 468.5, 459.8, 477.2), "S46": (96.4, 103.3, 99.4, 110.2)}),
+    "D5": ("airfoil-like", {"S44": (571, (494.4 + 536.1) / 2, 345.0, 626.6), "S66": (759, 876.9, 870.8, 881.6), "S46": (200, 235.5, 194.4, 296.9)}),
+}
+
+
+def chapter_beams() -> None:
+    """Tested glass beams: section compliances of the shell, finest mesh, beside theory, a solid model and the tests of the thesis."""
+    import json
+
+    rows = []
+    for beam, (shape, values) in MAES_TESTS.items():
+        d = json.loads((ROOT / f"logs/maes_beams/{beam}_1.25.json").read_text())
+        for key, name in (("S44", "bending"), ("S66", "torsion"), ("S46", "bend-twist")):
+            solid, test, low, high = values[key]
+            ours, theory = abs(d[f"shell_{key}"]), abs(d[f"theory_{key}"])
+            rows.append({"beam": f"{beam}, {shape}", "term": name, "shell": f"{ours:.1f}", "theory_pct": f"{100 * (ours / theory - 1):+.1f}", "solid_pct": f"{100 * (ours / solid - 1):+.1f}",
+                         "test": f"{test:.1f}", "test_range": f"{low:.1f} to {high:.1f}", "test_pct": f"{100 * (ours / test - 1):+.1f}"})
+    write("tested_beams", rows)
+
+
+def chapter_task47() -> None:
+    """Case V2.2 of IEA Wind Task 47: section twist of our runs, of OpenFAST and of BeamDyn under our loads, beside the published codes."""
+    import json
+
+    import numpy as np
+
+    logs = ROOT / "logs/task47"
+    load = lambda name: json.loads((logs / f"{name}.json").read_text())  # noqa: E731
+    result, published, openfast = load("result"), load("digitised")["stations"], {q[0]: q[1] for q in load("gate")["deg"]}
+    rows = []
+    for s in (60, 70, 80, 90, 100, 110):
+        codes = [v[0] for v in published[str(s)] if v[0] < -0.05]  # rigid participants and codes without torsion are left out
+        row = {"radius": s, "published": f"{max(codes):.2f} to {min(codes):.2f}", "codes": len(codes), "openfast": f"{openfast[s]:+.2f}"}
+        for n in ("n20", "n30"):
+            box, beam = load(f"box_{n}"), load(f"beam_{n}")
+            row[f"{n}_skin"] = f"{np.interp(s, result[n]['r_m'], result[n]['twist_deg']):+.2f}"
+            row[f"{n}_box"] = f"{np.interp(s, box['r_m'], -box['sense'] * np.array(box['box_skin'])):+.2f}"
+            z = np.array(beam["z_m"]) + 3.97
+            sign = np.sign(np.interp(110, z, beam["nonlinear"]["twist_deg"])) * np.sign(openfast[110])
+            row[f"{n}_beam_linear"], row[f"{n}_beam_nonlinear"] = (f"{sign * np.interp(s, z, beam[k]['twist_deg']):+.2f}" for k in ("linear", "nonlinear"))
+        rows.append(row)
+    write("task47_twist", rows)
+    of = load("openfast")["cases"]
+    power = 100 * (of["flex"]["power_W"] / of["rigid"]["power_W"] - 1)
+    lines = [("Tip deflection, flapwise, m", "flap_m", abs(of["flex"]["flap"]), 2), ("Tip deflection, edgewise, size, m", "edge_m", abs(of["flex"]["edge"]), 3),
+             ("Change of thrust due to flexibility, %", "thrust_change_pct", of["flex"]["thrust_change_pct"], 2), ("Change of power due to flexibility, %", "power_change_pct", power, 2)]
+    write("task47_global", [{"quantity": q, "openfast": f"{ref:.{n}f}", **{m: f"{result[m][k]:.{n}f}" for m in ("n20", "n30")}} for q, k, ref, n in lines])
+
+
 def chapter_analytic() -> None:
     text = LADDER.read_text()
     TIMOSHENKO = {"flapwise": round(rotating_timoshenko(False), 5), "edgewise": round(rotating_timoshenko(True), 5)}
@@ -1828,6 +1882,11 @@ TABLES = {
         ("Last accepted step with a section without BEM solution, s", "last_failure_accepted_s")]),
     "nonlinear_edge_high": ("nonlinear_edge_high", None, [("Mesh", "mesh"), ("Load, % of rated", "load_pct"), ("Radius over tip radius", "station"), ("Shell, linear, deg", "shell_linear"), ("Shell, nonlinear, deg", "shell_nonlinear"),
         ("Beam, linear, deg", "beam_linear"), ("Beam, nonlinear, deg", "beam_nonlinear"), ("Change, shell over beam", "change_ratio")]),
+    "tested_beams": ("tested_beams", None, [("Beam", "beam"), ("Compliance", "term"), ("Shell, 1e-6 / (N m2)", "shell"), ("From theory, %", "theory_pct"), ("From the solid model, %", "solid_pct"),
+        ("Test, average", "test"), ("Test, range", "test_range"), ("From the test average, %", "test_pct")]),
+    "task47_global": ("task47_global", None, [("Quantity", "quantity"), ("OpenFAST", "openfast"), ("N20", "n20"), ("N30", "n30")]),
+    "task47_twist": ("task47_twist", None, [("Radius, m", "radius"), ("Published codes, deg", "published"), ("Number of codes", "codes"), ("OpenFAST, our run", "openfast"), ("Shell N20, whole skin", "n20_skin"),
+        ("N30, whole skin", "n30_skin"), ("N20, box", "n20_box"), ("N30, box", "n30_box"), ("Beam, linear, loads of N30", "n30_beam_linear"), ("Beam, nonlinear, same loads", "n30_beam_nonlinear")]),
     "nonlinear_spread": ("nonlinear_spread", None, [("Mesh", "mesh"), ("Load, % of rated", "load_pct"), ("Radius over tip radius", "station"),
         ("Shell, change on the caps, deg", "caps"), ("Shell, change on the skin, deg", "skin"), ("Beam, deg", "beam"),
         ("Change, shell over beam, caps", "caps_ratio"), ("Same, skin", "skin_ratio")]),
@@ -1898,7 +1957,7 @@ def main() -> None:
         rerun_profiles()
     if not args.check:
         for step in (chapter_elements, chapter_solver, chapter_blade, chapter_aero, chapter_analytic, chapter_coupled, chapter_shear,
-                     chapter_nonlinear, chapter_other_studies, chapter_summary):
+                     chapter_beams, chapter_task47, chapter_nonlinear, chapter_other_studies, chapter_summary):
             step()
     problems = fill(args.check)
     print("\n".join(problems) or "tables, links and figures: consistent with data/")

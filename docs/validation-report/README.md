@@ -33,7 +33,8 @@ Three rules follow, and the chapters keep to them.
   tables means the difference from the reference.
 - **Agreement is not proof.** Two codes can agree by a cancellation, as our earlier twist reading did in chapter 6, or share an assumption.
 - **"Validated" is used here in this limited sense:** compared with exact solutions or independent codes, within a tolerance fixed beforehand. In the stricter usage of engineering standards, where validation means comparison with
-  experiments, this work is verification and code-to-code comparison, and the validation of the blade and rotor model is still to be done.
+  experiments, this work is verification and code-to-code comparison, and the validation of the blade and rotor model is still to be done. The only measurements used are those of four small glass beams
+  ([chapter 1](01-elements.md#beams-tested-in-a-laboratory)).
 
 ## Result in one table
 

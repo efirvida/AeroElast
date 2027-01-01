@@ -148,6 +148,39 @@ four cases pass a tolerance of 1 %, the worst at 0.25 %. Earlier project notes l
 8.7 %. Those figures came from expected values copied from the wrong table of the paper. With the published values the errors are
 0.06 % and 0.01 %, confirmed by a new run for this report.
 
+## Beams tested in a laboratory
+
+This is the only comparison with measurements in the report. Maes built and tested glass beams, 1.5 m long, whose fibres are laid at 20 degrees so that bending also twists them. Four of them are modelled here from the printed dimensions and the
+measured properties of the plies. The table gives the compliance of the section, the inverse of its stiffness. The acceptance limit, fixed before the runs, is 5 % against thin-walled beam theory and against the solid model of
+the thesis. For the tests no limit was set.
+
+<!-- table: tested_beams -->
+
+| Beam | Compliance | Shell, 1e-6 / (N m2) | From theory, % | From the solid model, % | Test, average | Test, range | From the test average, % |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| D1, box | bending | 322.8 | -0.1 | +0.6 | 317.2 | 308.0 to 331.6 | +1.8 |
+| D1, box | torsion | 490.4 | -2.4 | -1.7 | 499.3 | 482.9 to 515.8 | -1.8 |
+| D1, box | bend-twist | 92.1 | -0.3 | +1.4 | 92.9 | 86.1 to 98.6 | -0.9 |
+| D2, ellipse | bending | 446.7 | -0.2 | -0.5 | 409.1 | 403.7 to 418.5 | +9.2 |
+| D2, ellipse | torsion | 643.9 | -0.4 | -0.9 | 632.8 | 593.4 to 677.8 | +1.7 |
+| D2, ellipse | bend-twist | 207.1 | -0.3 | +1.5 | 218.2 | 201.2 to 232.5 | -5.1 |
+| D3, box with a central web | bending | 309.3 | -0.2 | -2.1 | 291.6 | 258.3 to 313.4 | +6.1 |
+| D3, box with a central web | torsion | 451.2 | -0.9 | -0.8 | 468.5 | 459.8 to 477.2 | -3.7 |
+| D3, box with a central web | bend-twist | 95.2 | -0.4 | -1.2 | 103.3 | 99.4 to 110.2 | -7.8 |
+| D5, airfoil-like | bending | 576.1 | -0.3 | +0.9 | 515.2 | 345.0 to 626.6 | +11.8 |
+| D5, airfoil-like | torsion | 762.1 | -1.0 | +0.4 | 876.9 | 870.8 to 881.6 | -13.1 |
+| D5, airfoil-like | bend-twist | 204.0 | -0.4 | +2.0 | 235.5 | 194.4 to 296.9 | -13.4 |
+
+<!-- end table -->
+
+- **Against theory and the solid model** every value is within 5 %. Halving the elements from 2.5 mm to 1.25 mm changes the torsion values by less than 0.3 %.
+- **Against the tests** the torsion of the first three beams is within 4 %. Bending and bend-twist are up to 9 % away in these three, and the solid model is off by as much. For the ellipse the author suspects that the built shape
+  differs from the drawing.
+- **The airfoil-like beam** is 13 % more flexible in torsion in the test than in our shell, and than in every model of the thesis. The author explains that its section warps, so that the twist measured at one point of the surface is not that of
+  the section. Its bending values differ widely between load positions.
+
+These are small beams of constant section. They support the element, the laminate and the coupling between bending and twist. They say nothing about a blade with thin panels, webs of sandwich and a tapered shape.
+
 ## All element tests
 
 <!-- table: elements_summary -->
@@ -238,6 +271,7 @@ weakness of the quadrilateral on coarse curved meshes.
 python -m pytest tests/validation/benchmarks/test_ko2017_performance.py -s          # published benchmarks
 python -m pytest tests/validation/benchmarks/test_large_rotation_benchmarks.py -s   # MITC4+ roll-up
 python -m pytest tests/validation/benchmarks/test_mitc3_benchmarks.py -s            # MITC3+ roll-up
+python -m pytest tests/validation/benchmarks/test_maes_beams.py -s                 # tested glass beams
 python -m pytest tests/validation/element -s                                        # laminates, mass, buckling, prestress
 ```
 
@@ -259,3 +293,4 @@ The file and test name of every comparison are in [`data/elements_all.csv`](data
 - K. E. Bisshopp, D. C. Drucker, *Large deflection of cantilever beams*, Quarterly of Applied Mathematics 3, 272-275, 1945.
 - R. H. MacNeal, R. L. Harder, *A proposed standard set of problems to test finite element accuracy*, Finite Elements in Analysis
   and Design 1, 3-20, 1985.
+- V. K. Maes, *On the sensitivity and validation of bending, twisting, and bend-twist coupling behaviour of wind turbine blade cross-sections*, PhD thesis, University of Bristol, 2021.

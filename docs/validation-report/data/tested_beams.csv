@@ -1,0 +1,13 @@
+beam,term,shell,theory_pct,solid_pct,test,test_range,test_pct
+"D1, box",bending,322.8,-0.1,+0.6,317.2,308.0 to 331.6,+1.8
+"D1, box",torsion,490.4,-2.4,-1.7,499.3,482.9 to 515.8,-1.8
+"D1, box",bend-twist,92.1,-0.3,+1.4,92.9,86.1 to 98.6,-0.9
+"D2, ellipse",bending,446.7,-0.2,-0.5,409.1,403.7 to 418.5,+9.2
+"D2, ellipse",torsion,643.9,-0.4,-0.9,632.8,593.4 to 677.8,+1.7
+"D2, ellipse",bend-twist,207.1,-0.3,+1.5,218.2,201.2 to 232.5,-5.1
+"D3, box with a central web",bending,309.3,-0.2,-2.1,291.6,258.3 to 313.4,+6.1
+"D3, box with a central web",torsion,451.2,-0.9,-0.8,468.5,459.8 to 477.2,-3.7
+"D3, box with a central web",bend-twist,95.2,-0.4,-1.2,103.3,99.4 to 110.2,-7.8
+"D5, airfoil-like",bending,576.1,-0.3,+0.9,515.2,345.0 to 626.6,+11.8
+"D5, airfoil-like",torsion,762.1,-1.0,+0.4,876.9,870.8 to 881.6,-13.1
+"D5, airfoil-like",bend-twist,204.0,-0.4,+2.0,235.5,194.4 to 296.9,-13.4

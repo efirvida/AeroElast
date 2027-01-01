@@ -122,7 +122,7 @@ only a mark of closeness; what counts there is that each difference has a cause 
 | Rigid rotor, thrust and torque | OpenFAST AeroDyn | 22 | 1.2 % | none, tolerance 1.5 % |
 | Rotating beam; torsional divergence | closed forms | 8 | 4.4 % | none, tolerance 2 to 10 % |
 
-**These are comparisons with exact solutions and with other codes, not with experiments.** The turbines are reference designs, known as data files. We have no test of them, so we cannot say which code is closer to a real one. "Validated" on this
+**These are comparisons with exact solutions and with other codes, not with experiments**, except for four small glass beams [tested in a laboratory](docs/validation-report/01-elements.md#beams-tested-in-a-laboratory). The turbines are reference designs, known as data files. We have no test of them, so we cannot say which code is closer to a real one. "Validated" on this
 page means agreement within a tolerance fixed beforehand; [the report](docs/validation-report/README.md#what-this-evidence-is-and-what-it-is-not) says what that can and cannot show. Data, figures and the scripts that make them are in the
 [validation report](docs/validation-report/README.md).
 
