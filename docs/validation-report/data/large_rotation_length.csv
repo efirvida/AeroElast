@@ -1,12 +1,12 @@
 element,angle_deg,quantity,exact_over_length,error_pct_of_exact,error_pct_of_length
-MITC3+,90,axial displacement,0.3634,0.0782,0.0284
-MITC3+,90,transverse displacement,0.6366,0.1218,0.0775
-MITC3+,180,axial displacement,1.0,0.1628,0.1628
-MITC3+,180,transverse displacement,0.6366,0.0443,0.0282
-MITC3+,270,axial displacement,1.2122,0.034,0.0412
-MITC3+,270,transverse displacement,0.2122,0.3908,0.0829
-MITC3+,360,axial displacement,1.0,0.3554,0.3554
-MITC3+,360,transverse displacement,0.0,,0.1981
+MITC3+,90,axial displacement,0.3634,0.1783,0.0648
+MITC3+,90,transverse displacement,0.6366,0.1033,0.0658
+MITC3+,180,axial displacement,1.0,0.004,0.004
+MITC3+,180,transverse displacement,0.6366,0.408,0.2597
+MITC3+,270,axial displacement,1.2122,0.1628,0.1973
+MITC3+,270,transverse displacement,0.2122,0.9069,0.1925
+MITC3+,360,axial displacement,1.0,0.0038,0.0038
+MITC3+,360,transverse displacement,0.0,,0.0
 MITC4+,90,axial displacement,0.3634,0.0592,0.0215
 MITC4+,90,transverse displacement,0.6366,0.0775,0.0493
 MITC4+,180,axial displacement,1.0,0.3206,0.3206

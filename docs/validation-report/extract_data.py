@@ -1524,7 +1524,7 @@ def rerun() -> None:
 
     text = pytest_output("tests/validation/fsi_analytic/test_case3_static_flow.py")
     rows = []
-    e = grab(text, rf"tip: measured {NUM}  closed {NUM} \(({SIGNED})%\)")
+    e = grab(text, rf"tip: measured {NUM} closed {NUM} \(({SIGNED})%\)")
     rows.append(dict(case="no feedback", q_ratio=0.4, tip_error_pct=round(e[0], 2), tolerance_pct=2.0, amplification="",
                      amplification_closed_form="", status=judge(e[0], 2.0)))
     for r, e, a, b, tol in re.findall(

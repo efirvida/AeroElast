@@ -227,7 +227,11 @@ thick.
 The error is shown as a distance, because a relative error grows by itself where the exact displacement approaches zero. The
 quadrilateral has 3.9 % on the transverse displacement at 270 degrees, close to the tolerance and far above its other values. As a
 distance it is 0.8 % of the length, and at 360 degrees the same error appears in the axial direction as 1.0 %. It is one error in the
-angle of the tip that grows steadily with rotation, about three times larger for the quadrilateral than for the triangle.
+angle of the tip that grows steadily with rotation.
+
+The triangle does not have that error. What remains is the error of replacing an arc by ten straight segments, which can be calculated:
+0.10, 0.41 and 0.93 % on the transverse displacement at 90, 180 and 270 degrees, against 0.10, 0.41 and 0.91 % obtained. At the full
+circle the ten segments close into a polygon and the error vanishes.
 
 At the full circle the exact transverse displacement is zero, so a relative error has no meaning and the error is given as a length.
 
@@ -235,10 +239,10 @@ At the full circle the exact transverse displacement is zero, so a relative erro
 
 | Element | Run | Quantity | Error | Unit | Tolerance | Result |
 |---|---:|---:|---:|---:|---:|---|
-| MITC3+ | load path | axial displacement | 0.36 | % | 5.0 | pass |
-| MITC3+ | load path | transverse displacement | 0.02 | m | 0.5 | pass |
-| MITC3+ | ten elements | axial displacement | 0.36 | % | 5.0 | pass |
-| MITC3+ | ten elements | transverse displacement | 0.02 | m | 0.5 | pass |
+| MITC3+ | load path | axial displacement | 0.0038 | % | 5.0 | pass |
+| MITC3+ | load path | transverse displacement | 5.4e-08 | m | 0.5 | pass |
+| MITC3+ | ten elements | axial displacement | 0.0038 | % | 5.0 | pass |
+| MITC3+ | ten elements | transverse displacement | 5.4e-08 | m | 0.5 | pass |
 | MITC4+ | load path | axial displacement | 0.99 | % | 5.0 | pass |
 | MITC4+ | load path | transverse displacement | 0.0029 | m | 0.5 | pass |
 | MITC4+ | ten elements | axial displacement | 0.59 | % | 5.0 | pass |
@@ -246,7 +250,8 @@ At the full circle the exact transverse displacement is zero, so a relative erro
 
 <!-- end table -->
 
-A rigid rotation of up to 30 degrees produces no internal force beyond round-off, for the quadrilateral.
+A rigid rotation of up to 90 degrees about any axis, on a flat or a curved patch, produces no internal force beyond round-off, for both
+elements. An earlier version of the triangle failed this test; see the changelog.
 
 No large-rotation case exceeds 5 %.
 

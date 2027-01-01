@@ -158,10 +158,10 @@ Mass matrix,"element mass block, worst entry relative error over the three direc
 Mass matrix,"element mass block, worst entry relative error over the three directions",,,0.0,%,1e-10,pass,the closed form element mass block,tests/validation/element/test_mass_matrix_validation.py::TestExactConsistentMassCoefficients::test_translational_block[quad4-9-coords1-1.0]
 Mass matrix,rotary inertia per rotational direction,,,0.0,%,1e-10,pass,the closed form rho h^3 / 12 A rotary inertia,tests/validation/element/test_mass_matrix_validation.py::TestExactConsistentMassCoefficients::test_rotary_inertia_block[tri3-5-coords0-0.5]
 Mass matrix,rotary inertia per rotational direction,,,0.0,%,1e-10,pass,the closed form rho h^3 / 12 A rotary inertia,tests/validation/element/test_mass_matrix_validation.py::TestExactConsistentMassCoefficients::test_rotary_inertia_block[quad4-9-coords1-1.0]
-Full circle,"MITC3+ axial displacement, 360 deg, load path",,,0.3554,%,5.0,pass,exact elastica,tests/validation/benchmarks/test_mitc3_benchmarks.py::test_equilibrium_path
-Full circle,"MITC3+ transverse displacement, 360 deg, load path",,,0.0198117,m,0.5,pass,exact elastica,tests/validation/benchmarks/test_mitc3_benchmarks.py::test_equilibrium_path
-Full circle,"MITC3+ axial displacement, 360 deg, ten elements",,,0.3554,%,5.0,pass,exact elastica,tests/validation/benchmarks/test_mitc3_benchmarks.py::test_simo_vu_quoc_rollup_360
-Full circle,"MITC3+ transverse displacement, 360 deg, ten elements",,,0.0198117,m,0.5,pass,exact elastica,tests/validation/benchmarks/test_mitc3_benchmarks.py::test_simo_vu_quoc_rollup_360
+Full circle,"MITC3+ axial displacement, 360 deg, load path",,,0.0038,%,5.0,pass,exact elastica,tests/validation/benchmarks/test_mitc3_benchmarks.py::test_equilibrium_path
+Full circle,"MITC3+ transverse displacement, 360 deg, load path",,,5.36883e-08,m,0.5,pass,exact elastica,tests/validation/benchmarks/test_mitc3_benchmarks.py::test_equilibrium_path
+Full circle,"MITC3+ axial displacement, 360 deg, ten elements",,,0.0038,%,5.0,pass,exact elastica,tests/validation/benchmarks/test_mitc3_benchmarks.py::test_simo_vu_quoc_rollup_360
+Full circle,"MITC3+ transverse displacement, 360 deg, ten elements",,,5.36883e-08,m,0.5,pass,exact elastica,tests/validation/benchmarks/test_mitc3_benchmarks.py::test_simo_vu_quoc_rollup_360
 Full circle,"MITC4+ axial displacement, 360 deg, load path",,,0.9941,%,5.0,pass,exact elastica,tests/validation/benchmarks/test_large_rotation_benchmarks.py::test_equilibrium_path
 Full circle,"MITC4+ transverse displacement, 360 deg, load path",,,0.00291895,m,0.5,pass,exact elastica,tests/validation/benchmarks/test_large_rotation_benchmarks.py::test_equilibrium_path
 Full circle,"MITC4+ axial displacement, 360 deg, ten elements",,,0.5904,%,5.0,pass,exact elastica,tests/validation/benchmarks/test_large_rotation_benchmarks.py::test_simo_vu_quoc_rollup_360
