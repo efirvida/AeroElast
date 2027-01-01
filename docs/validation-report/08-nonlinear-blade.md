@@ -8,7 +8,8 @@ equilibrium is written on the deformed blade?
 - **Under a change of the edgewise load** the linear shell turns nose-up and the nonlinear shell, at 75 % of the rated load and above, nose-down, at 0.6 R and 0.8 R. This is the error behind [chapter 7](07-wind-shear.md).
 - **Under the mean load** the nonlinear shell turns further nose-down than the linear one. This is part of the missing twist of [chapter 6](06-coupled-rotor.md#why-our-blade-twists-less).
 
-Both hold on two meshes up to 75 % of the load, and on the coarser one at full load. Near the tip, at 0.9 R, shell and beam still differ in size, and we can explain only part of it.
+Both hold on two meshes up to 75 % of the load, and on the coarser one at full load. Where shell and beam still differ in size, [the cause is the shape of the sections](#why-shell-and-beam-differ-in-size): the skin buckles near the tip, and the sections
+deform near the root. A beam can do neither.
 The calculation is a separate study. **The coupled solver remains linear.**
 
 > This chapter replaces an earlier one, whose calculation stopped at a local snap of the skin at 4.9 % of the load. That formulation had an error in its triangular
@@ -44,7 +45,8 @@ To pass this point the calculation adds an artificial viscosity, which slows the
 state used here is in equilibrium without it. A state also counts as stable only if no small movement would lower its energy. Many equilibria of a buckled skin are not stable, and finding a stable one took most of the computing time.
 
 **Does the result depend on the way?** A buckled skin can have several stable shapes. On N20 we went to each load twice, with steps of different size. At 75 % and 100 % of the load the twist from the edgewise load
-agrees within 0.00005 deg up to 0.8 R and 0.00015 deg at 0.9 R. On N30 there is one way only.
+agrees within 0.00005 deg up to 0.8 R and 0.00015 deg at 0.9 R.
+On N30 we did the same up to 75 % of the load: there the two ways agree within 0.0012 deg for the edgewise load and 0.003 deg for the mean load.
 
 ## Twist under a change of the edgewise load
 
@@ -99,7 +101,7 @@ We therefore repeated the last step, from the same equilibrium states, with the 
 <!-- end table -->
 
 With the load spread, the sign also changes at 0.9 R, on both meshes, and the shell makes 0.8 of the change of the beam. This second way was added after the first results, so it does not enter the condition above; at 0.6 R and 0.8 R it
-would meet it too. The remaining fifth is not explained. It is absent at 6 % of the load, before the skin buckles. The mean load, which is still concentrated, may also contribute.
+would meet it too. The remaining fifth is treated [below](#why-shell-and-beam-differ-in-size).
 
 ## Twist under the mean load
 
@@ -124,7 +126,66 @@ would meet it too. The remaining fifth is not explained. It is absent at 6 % of 
 - **At 0.6 R** nonlinearity adds 0.19 deg of nose-down twist in the shell and 0.25 deg in the beam at full load. The shell still ends 0.3 deg short of the beam. That part is there already in the linear models, and chapter 6 attributes it to the
   taper of the blade, which the beam sections leave out.
 - **At 0.8 R** the nonlinear shell and the nonlinear beam end at the same value, -2.67 and -2.64 deg. They get there differently: the shell starts 0.4 deg short and nonlinearity adds twice as much. Part of this agreement may be chance.
-- **At 0.9 R** the shell turns 0.8 deg more than the beam. We cannot explain it. The concentrated load near the tip and a loss of torsional stiffness in the buckled skin are candidates that we have not tested.
+- **At 0.9 R** the shell turns 0.8 deg more than the beam, because its skin has buckled; see below.
+
+## Why shell and beam differ in size
+
+A beam section cannot change its shape. A shell section can, and it does so in two ways.
+
+**Near the tip the skin buckles.** To test this we repeated the calculation with one change: the skin behind the webs received extra layers that make it too stiff to buckle. They leave the linear twist almost unchanged.
+At 0.9 R:
+
+<!-- table: nonlinear_cause -->
+
+| Mesh | Load, % of rated | Mean load: shell as built, deg | Shell that cannot buckle, deg | Beam, deg | Edgewise load, shell over beam: as built | Same, cannot buckle |
+|---|---:|---:|---:|---:|---:|---:|
+| N20 | 6.25 | -0.00 | -0.00 | -0.00 | 0.98 | 0.92 |
+| N20 | 15 | -0.04 | -0.01 | -0.02 | - | 0.92 |
+| N20 | 30 | -0.19 | -0.05 | -0.06 | 0.75 | 0.91 |
+| N20 | 50 | -0.51 | -0.12 | -0.16 | 0.79 | 0.90 |
+| N20 | 75 | -0.96 | -0.23 | -0.32 | 0.80 | 0.90 |
+| N20 | 100 | -1.55 | -0.35 | -0.47 | 0.79 | 0.89 |
+| N30 | 6.25 | -0.00 | -0.00 | -0.00 | - | 0.92 |
+| N30 | 15 | -0.05 | -0.01 | -0.02 | - | 0.91 |
+| N30 | 30 | -0.21 | -0.05 | -0.06 | - | 0.91 |
+| N30 | 50 | - | -0.12 | - | 0.79 | 0.90 |
+| N30 | 75 | -1.03 | -0.23 | -0.32 | 0.80 | 0.89 |
+
+<!-- end table -->
+
+![Nonlinear change of the twist at 0.9 R with and without buckling](figures/nonlinear_cause.png)
+
+*Mean load (left).* As built, the shell adds three times the nonlinear twist of the beam. Without buckling it adds about three quarters of it. The excess is therefore the effect of the buckled skin.
+
+*Edgewise load (right).* As built, the ratio falls from 0.98 to about 0.8 when the skin buckles. Without buckling it stays near 0.9 at every load. Most of the decline is due to buckling. About a tenth, 0.02 deg, is not: it arises between 0.8 R and 0.9 R,
+next to the section on which the mean load of the outer blade acts. We did not divide it further.
+
+Other authors report the same effect. Calculations of composite wing structures give a torsional stiffness after buckling of 0.35 to 0.72 of the value before (Stammel and Bisagni). Hahn and Haupt find that buckling of the skin of a wing box
+couples bending with torsion. For this very blade, Gebauer et al. find the strongest deformation of the sections near 20 % and 80 % of the span, and relate the outer one to the transition to buckling.
+
+**Near the root the sections deform without buckling.** The same model without buckling, under the mean load, along the span:
+
+<!-- table: nonlinear_origin -->
+
+| Mesh | Load, % of rated | Radius over tip radius | Shell that cannot buckle, deg | Beam, deg | Shell minus beam, deg | Twist added since 0.25 R, shell over beam |
+|---|---:|---:|---:|---:|---:|---:|
+| N20 | 75 | 0.25 | +0.055 | +0.005 | +0.051 | - |
+| N20 | 75 | 0.4 | +0.017 | -0.035 | +0.051 | 0.99 |
+| N20 | 75 | 0.6 | -0.109 | -0.159 | +0.050 | 1.00 |
+| N20 | 75 | 0.8 | -0.244 | -0.289 | +0.045 | 1.02 |
+| N20 | 100 | 0.25 | +0.097 | +0.009 | +0.088 | - |
+| N20 | 100 | 0.4 | +0.033 | -0.052 | +0.085 | 1.05 |
+| N20 | 100 | 0.6 | -0.173 | -0.251 | +0.078 | 1.04 |
+| N20 | 100 | 0.8 | -0.376 | -0.440 | +0.064 | 1.05 |
+| N30 | 75 | 0.25 | +0.055 | +0.005 | +0.051 | - |
+| N30 | 75 | 0.4 | +0.016 | -0.035 | +0.051 | 1.00 |
+| N30 | 75 | 0.6 | -0.109 | -0.159 | +0.050 | 1.00 |
+| N30 | 75 | 0.8 | -0.245 | -0.289 | +0.044 | 1.02 |
+
+<!-- end table -->
+
+The difference between shell and beam is already there at 0.25 R, and it stays nearly constant from there to 0.8 R. Outboard of 0.25 R the shell adds the same nonlinear twist as the beam, within a tenth (last column). So the smaller change at 0.6 R does not
+come from a weaker nonlinear effect. It is an offset from the root region, where the round root becomes an airfoil and the sections change shape; [chapter 6](06-coupled-rotor.md#section-twist) shows that directly.
 
 ## The trailing panel
 
@@ -138,8 +199,8 @@ The box between the webs keeps its shape within about 1 mm. At 30 % and 50 % no 
 **Not supported.**
 
 - *That a nonlinear coupled solver would agree with OpenFAST.* It has not been built. Here the loads are given and do not react to the deformation.
-- *Twist near the tip.* At 0.9 R shell and beam differ by a fifth to a third of the change under the edgewise load, depending on where the load acts, and by 0.8 deg under the mean load.
-- *N30 at full load.* No stable state has been found there so far.
+- *The size of the twist at 0.9 R.* It depends on the buckled skin: 0.8 deg of it under the mean load. A model with solid elements or with adhesive could buckle later and give less.
+- *N30 at full load.* We found equilibria there, but none that is stable. The values at full load rest on N20 alone.
 - *Buckling of a built blade.* The model has no adhesive at the trailing edge, the load is not a surface pressure, and models made only of shells [exaggerate such waves](09-other-studies.md). The load at which the skin buckles must not be used for design.
 - *The effect of rotation.* The blade does not turn here, and the centrifugal load would stiffen it a little.
 
@@ -154,6 +215,7 @@ python tools/shear_sign_shell.py 20 20500 0.04 main       # mesh, seconds, load 
 python tools/shear_sign_beam.py 0 E 0.75                  # the beam at 75 % of the load
 python tools/shear_outboard_check.py 20 1000              # change of load on the caps and on the skin
 python tools/shear_mean_twist.py                          # twist under the mean load
+python tools/shear_mechanism_check.py 20 nobuckle aft     # the same blade with a skin that cannot buckle
 python docs/validation-report/extract_data.py
 ```
 
@@ -161,5 +223,8 @@ The conditions fixed before the runs, their later additions and all accepted sta
 
 ## References
 
+- J. Gebauer, F. Prigge, D. Ahrens, L. Wein, C. Balzani, *Wind Energy Science* 10, 679, 2025, on the deformation of the sections of this blade and its effect on the loads. [wes.copernicus.org/articles/10/679/2025](https://wes.copernicus.org/articles/10/679/2025/)
+- D. Hahn, M. Haupt, *CEAS Aeronautical Journal*, 2022, on the bending-torsion coupling of a wing box with buckled skin. [doi:10.1007/s13272-022-00586-2](https://doi.org/10.1007/s13272-022-00586-2)
+- S. Stammel, C. Bisagni, 34th Congress of the International Council of the Aeronautical Sciences (ICAS), paper 0727, 2024, on the stiffness of composite wing structures before and after buckling. [paper (PDF)](https://www.icas.org/icas_archive/icas2024/data/papers/icas2024_0727_paper.pdf)
 - S. Scott, P. Greaves, T. Macquart, A. Pirrera, *Comparison of blade optimisation strategies for the IEA 15MW reference turbine*, Journal of Physics: Conference Series 2265, 032029, 2022.
   [doi:10.1088/1742-6596/2265/3/032029](https://doi.org/10.1088/1742-6596/2265/3/032029)

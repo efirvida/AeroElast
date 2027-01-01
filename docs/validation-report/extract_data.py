@@ -470,6 +470,22 @@ def chapter_blade() -> None:
 
 
 # --- chapter 4: rigid rotor ---------------------------------------------------------------------------------------------
+
+    # written by tools/rated_mode_preload_check.py
+    import json
+
+    known, rows = json.loads((ROOT / "logs/l3xm/preload_modes.json").read_text()), []
+    for blade, name in (("iea15", "IEA-15"), ("iea22", "IEA-22"), ("iea34", "IEA-3.4")):
+        for i, mode in enumerate(("1st flap", "1st edge", "2nd flap", "2nd edge")):
+            ours, full, ccx = (known[blade][k][i] for k in ("stress only", "stress and deformation", "calculix"))
+            rows.append({"blade": name, "mode": mode, "ours": f"{ours:.4f}", "full": f"{full:.4f}", "calculix": f"{ccx:.4f}", "error": f"{100 * (ours / ccx - 1):+.2f}", "error_full": f"{100 * (full / ccx - 1):+.2f}"})
+    write("preload_modes", rows)
+
+    # written by tools/edge_stiffness_34.py
+    edge = [r for r in read("edge_stiffness_34") if 0.10 < float(r["span_fraction"]) < 0.30]
+    write("edge_stiffness_34_table", [r | {"ratio": f"{float(r['shell']) / float(r['deck']):.2f}", "cut_ratio": f"{float(r['cut_section']) / float(r['deck']):.2f}"} for r in edge])
+
+
 def chapter_aero() -> None:
     rows, stored = read("aero_rotor"), {}
     for t, c in comparisons("11"):
@@ -1277,6 +1293,62 @@ def chapter_nonlinear() -> None:
             for c in curves:
                 if c["mesh"] == mesh and c["load_pct"] == f"{100 * float(load):g}":
                     c["shell_skin"] = f"{at(float(c['station']), d['r_R'], d[f'{load}|skin']['twist']):.4f}"
+
+    # Why: the same march with the skin behind the webs made too stiff to buckle, and the linear blade with sections that keep their shape
+    # (tools/shear_mechanism_check.py). Changes are nonlinear minus linear, each from its own linear value.
+    def beam(component, load):
+        b = json.loads((logs / f"beam_w0_{component}{'' if load == 1 else f'_m{load:g}'}.json").read_text())
+        return (np.array(b["z"]) + 3.97) / 120.97, np.array(b["rdzr"]["nonlinear"]) - np.array(b["rdzr"]["linear"])
+
+    cause, origin = [], []
+    for mesh, suffix in (("N20", ""), ("N30", "_n30")):
+        stiff = json.loads((logs / f"mechanism_aft_{mesh.lower()}.json").read_text())
+        built = json.loads((logs / f"outboard_check{suffix}.json").read_text())
+        r = stiff["r_R"]
+        per_load = at(0.9, r, stiff["linear"]["as built"]["E_skin"]) / at(0.9, built["r_R"], built["0|skin"]["twist"])  # one is for the whole load, the other for its oscillation
+        for q in stiff["states"]:
+            load = q["load"]
+            x, change = beam("E", load)
+            edge = at(0.9, x, change)
+            row = {"mesh": mesh, "load_pct": f"{100 * load:g}", "negative": q["negative"], "mean_stiff": f"{at(0.9, r, q['change']):+.2f}",
+                   "edge_stiff": f"{(at(0.9, r, q['E_skin']) - at(0.9, r, stiff['linear']['with layer']['E_skin'])) / per_load / edge:.2f}", "mean_built": "", "mean_beam": "", "edge_built": ""}
+            if f"{load:g}|skin" in built:
+                row["edge_built"] = f"{(at(0.9, built['r_R'], built[f'{load:g}|skin']['twist']) - at(0.9, built['r_R'], built['0|skin']['twist'])) / edge:.2f}"
+            for m in json.loads((logs / "mean_twist.json").read_text())["rows"]:
+                run_mesh, name = m["run"].split("_")
+                if run_mesh == mesh.lower() and name in runs[run_mesh] and abs(m["load"] - load) < 1e-3 and m["station"] == 0.9:
+                    row["mean_built"], row["mean_beam"] = f"{m['shell_nonlinear'] - m['shell_linear']:+.2f}", f"{m['beam_nonlinear'] - m['beam_linear']:+.2f}"
+            cause.append(row)
+        whole = json.loads((logs / "mean_twist.json").read_text())["beam"]
+        span = (np.array(whole["z"]) + 3.97) / 120.97
+        for q in stiff["states"]:
+            if q["load"] < 0.75:
+                continue
+            both = {x: (at(x, r, q["change"]), at(x, span, whole["nonlinear"][f"{q['load']:g}"]["rdzr"]) - q["load"] * at(x, span, whole["linear"]["rdzr"])) for x in (0.25, 0.4, 0.6, 0.8)}
+            for x in (0.25, 0.4, 0.6, 0.8):
+                (shell, ref), (shell0, ref0) = both[x], both[0.25]
+                origin.append({"mesh": mesh, "load_pct": f"{100 * q['load']:g}", "station": x, "shell": f"{shell:+.3f}", "beam": f"{ref:+.3f}", "difference": f"{shell - ref:+.3f}",
+                               "ratio": f"{(shell - shell0) / (ref - ref0):.2f}" if x > 0.25 else ""})
+    write("nonlinear_cause", cause)
+    write("nonlinear_origin", origin)
+
+    # Linear response to the loads of the coupled runs, with the blade as it is and with sections that keep their shape (tools/tip_twist_shape_check.py).
+    shape, wave = [], []
+    for mesh in ("n20", "n30"):
+        d = json.loads((logs / f"tip_shape_{mesh}.json").read_text())
+        name = mesh.upper()
+        x = np.array(d["radius_m"]) / 120.97
+        for k, r in enumerate(x):
+            if d["mean"]["run, box"][k] is None:
+                continue
+            shape.append({"mesh": name, "station": f"{r:.3f}"} | {key.replace(", ", "_").replace(" ", "_"): f"{v[k]:+.3f}" for key, v in d["mean"].items()})
+            wave.append({"mesh": name, "station": f"{r:.3f}", "run": f"{d['oscillation']['run, stored field'][k]:.3f}", "built": f"{d['oscillation']['as built'][k]:.3f}",
+                         "held": f"{d['oscillation']['held in shape'][k]:.3f}"})
+    write("section_shape_mean", shape)
+    write("section_shape_wave", wave)
+    near = lambda rows, stations: [min((r for r in rows if r["mesh"] == m), key=lambda r: abs(float(r["station"]) - s)) for m in ("N20", "N30") for s in stations]  # noqa: E731
+    write("section_shape_root", near(shape, (0.15, 0.19, 0.23, 0.6, 0.8)))
+    write("section_shape_tip", near(wave, (0.6, 0.8, 0.96, 0.99, 1.0)))
     write("nonlinear_spread", [r for r in spread if float(r["load_pct"]) >= 75])
     write("nonlinear_edge", rows)
     write("nonlinear_edge_span", curves)
@@ -1891,6 +1963,20 @@ TABLES = {
     "nonlinear_spread": ("nonlinear_spread", None, [("Mesh", "mesh"), ("Load, % of rated", "load_pct"), ("Radius over tip radius", "station"),
         ("Shell, change on the caps, deg", "caps"), ("Shell, change on the skin, deg", "skin"), ("Beam, deg", "beam"),
         ("Change, shell over beam, caps", "caps_ratio"), ("Same, skin", "skin_ratio")]),
+    "nonlinear_cause": ("nonlinear_cause", None, [("Mesh", "mesh"), ("Load, % of rated", "load_pct"), ("Mean load: shell as built, deg", "mean_built"), ("Shell that cannot buckle, deg", "mean_stiff"), ("Beam, deg", "mean_beam"),
+        ("Edgewise load, shell over beam: as built", "edge_built"), ("Same, cannot buckle", "edge_stiff")]),
+    "nonlinear_origin": ("nonlinear_origin", None, [("Mesh", "mesh"), ("Load, % of rated", "load_pct"), ("Radius over tip radius", "station"), ("Shell that cannot buckle, deg", "shell"), ("Beam, deg", "beam"),
+        ("Shell minus beam, deg", "difference"), ("Twist added since 0.25 R, shell over beam", "ratio")]),
+    "section_shape_root": ("section_shape_root", None, [("Mesh", "mesh"), ("Radius over tip radius", "station"), ("Coupled run, box, deg", "run_box"), ("Static, blade as it is, box, deg", "as_built_box"),
+        ("Static, sections keep their shape, box, deg", "held_in_shape_box"), ("Coupled run, whole skin, deg", "run_skin"), ("Static, sections keep their shape, whole skin, deg", "held_in_shape_skin")]),
+    "taper_twist": ("taper_twist", None, [("Mesh", "mesh"), ("Radius over tip radius", "station"), ("Torsional flexibility, shell over beam", "compliance"), ("Shell minus beam, blade as it is, deg", "built"),
+        ("Same, sections keep their shape, deg", "held"), ("Estimate from the inclination of the walls, deg", "walls")]),
+    "preload_modes": ("preload_modes", None, [("Blade", "blade"), ("Mode at rated speed", "mode"), ("This code, Hz", "ours"), ("With the centrifugal deformation, Hz", "full"), ("CalculiX, Hz", "calculix"),
+        ("Error, %", "error"), ("Error with the deformation, %", "error_full")]),
+    "section_shape_tip": ("section_shape_tip", None, [("Mesh", "mesh"), ("Radius over tip radius", "station"), ("Coupled run, deg", "run"), ("Steady oscillation, blade as it is, deg", "built"),
+        ("Same, sections keep their shape, deg", "held")]),
+    "edge_stiffness_34": ("edge_stiffness_34_table", None, [("Span fraction", "span_fraction"), ("Shell, 10⁹ N m²", "shell"), ("CalculiX", "calculix"), ("Shell, sections keep their shape", "rigid_sections"),
+        ("From the cut section, no deformation", "cut_section"), ("Released beam data", "deck"), ("Shell over released data", "ratio"), ("Cut section over released data", "cut_ratio")]),
     "nonlinear_mean_high": ("nonlinear_mean_high", None, [("Mesh", "mesh"), ("Load, % of rated", "load_pct"), ("Radius over tip radius", "station"), ("Shell, linear, deg", "shell_linear"), ("Shell, nonlinear, deg", "shell_nonlinear"),
         ("Beam, linear, deg", "beam_linear"), ("Beam, nonlinear, deg", "beam_nonlinear"), ("Change, shell over beam", "change_ratio")]),
     "other_studies": ("other_studies", None, [("Our difference", "difference"), ("Study", "study"), ("What it reports", "reports"), ("Verdict", "verdict")]),

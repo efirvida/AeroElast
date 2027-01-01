@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+import shutil
 import subprocess
 from pathlib import Path
 
@@ -73,6 +74,8 @@ def test_templates_and_tracked_cases_have_only_keys_that_are_read():
 
     for name in GENERATOR_TEMPLATES:
         assert config_module.unknown_case_keys(yaml.safe_load(render_template(name))) == []
+    if shutil.which("git") is None:  # some compute nodes have no git
+        pytest.skip("git is not installed here")
     listed = subprocess.run(["git", "ls-files", "cases/*.yaml", "examples/*.yaml"], cwd=REPO, capture_output=True, text=True)
     if listed.returncode != 0:
         pytest.skip("not a git checkout")

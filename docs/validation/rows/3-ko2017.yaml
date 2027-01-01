@@ -7,7 +7,7 @@ rows:
   - tests/validation/benchmarks/test_ko2017_performance.py::test_3_1_square_plate_tables_2_to_5[expected_table2_30-expected_table4_50-False-0.01-100.0]
   validates: 3_1_square_plate_tables_2_to_5
   comparisons:
-  - label: rtol at line 804
+  - label: rtol at line 727
     asserted: true
     reference:
       kind: paper
@@ -16,7 +16,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.05
-      source: tests/validation/benchmarks/test_ko2017_performance.py:804
+      source: tests/validation/benchmarks/test_ko2017_performance.py:727
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -28,7 +28,7 @@ rows:
       text: 'Norm vs Kirchhoff: 0.9996 (expected: 0.9984, error: 0.12%)'
       digest: a13202cddedde57f
     expected: 0.9984
-  - label: rtol at line 832
+  - label: rtol at line 755
     asserted: true
     reference:
       kind: paper
@@ -37,7 +37,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.05
-      source: tests/validation/benchmarks/test_ko2017_performance.py:832
+      source: tests/validation/benchmarks/test_ko2017_performance.py:755
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -58,7 +58,7 @@ rows:
   - tests/validation/benchmarks/test_ko2017_performance.py::test_3_1_square_plate_tables_2_to_5[expected_table2_30-expected_table4_50-False-0.001-100000.0]
   validates: 3_1_square_plate_tables_2_to_5
   comparisons:
-  - label: rtol at line 804
+  - label: rtol at line 727
     asserted: true
     reference:
       kind: paper
@@ -67,7 +67,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.05
-      source: tests/validation/benchmarks/test_ko2017_performance.py:804
+      source: tests/validation/benchmarks/test_ko2017_performance.py:727
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -79,7 +79,7 @@ rows:
       text: 'Norm vs Kirchhoff: 0.9980 (expected: 0.9980, error: 0.00%)'
       digest: 0e1c76238bd05705
     expected: 0.998
-  - label: rtol at line 832
+  - label: rtol at line 755
     asserted: true
     reference:
       kind: paper
@@ -88,7 +88,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.05
-      source: tests/validation/benchmarks/test_ko2017_performance.py:832
+      source: tests/validation/benchmarks/test_ko2017_performance.py:755
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -109,7 +109,7 @@ rows:
   - tests/validation/benchmarks/test_ko2017_performance.py::test_3_1_square_plate_tables_2_to_5[expected_table2_30-expected_table4_50-False-0.0001-100000000.0]
   validates: 3_1_square_plate_tables_2_to_5
   comparisons:
-  - label: rtol at line 804
+  - label: rtol at line 727
     asserted: true
     reference:
       kind: paper
@@ -118,7 +118,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.05
-      source: tests/validation/benchmarks/test_ko2017_performance.py:804
+      source: tests/validation/benchmarks/test_ko2017_performance.py:727
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -130,7 +130,7 @@ rows:
       text: 'Norm vs Kirchhoff: 0.9979 (expected: 0.9979, error: 0.00%)'
       digest: be499cbbd4eba6df
     expected: 0.9979
-  - label: rtol at line 832
+  - label: rtol at line 755
     asserted: true
     reference:
       kind: paper
@@ -139,7 +139,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.05
-      source: tests/validation/benchmarks/test_ko2017_performance.py:832
+      source: tests/validation/benchmarks/test_ko2017_performance.py:755
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -160,7 +160,7 @@ rows:
   - tests/validation/benchmarks/test_ko2017_performance.py::test_3_1_square_plate_tables_2_to_5[expected_table2_30-expected_table4_50-True-0.01-100.0]
   validates: 3_1_square_plate_tables_2_to_5
   comparisons:
-  - label: rtol at line 804
+  - label: rtol at line 727
     asserted: true
     reference:
       kind: paper
@@ -169,7 +169,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.05
-      source: tests/validation/benchmarks/test_ko2017_performance.py:804
+      source: tests/validation/benchmarks/test_ko2017_performance.py:727
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -181,7 +181,7 @@ rows:
       text: 'Norm vs Kirchhoff: 1.0045 (expected: 1.0020, error: 0.25%)'
       digest: 515d3d38d8072c47
     expected: 1.002
-  - label: rtol at line 832
+  - label: rtol at line 755
     asserted: true
     reference:
       kind: paper
@@ -190,7 +190,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.05
-      source: tests/validation/benchmarks/test_ko2017_performance.py:832
+      source: tests/validation/benchmarks/test_ko2017_performance.py:755
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -211,7 +211,7 @@ rows:
   - tests/validation/benchmarks/test_ko2017_performance.py::test_3_1_square_plate_tables_2_to_5[expected_table2_30-expected_table4_50-True-0.001-100000.0]
   validates: 3_1_square_plate_tables_2_to_5
   comparisons:
-  - label: rtol at line 804
+  - label: rtol at line 727
     asserted: true
     reference:
       kind: paper
@@ -220,7 +220,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.05
-      source: tests/validation/benchmarks/test_ko2017_performance.py:804
+      source: tests/validation/benchmarks/test_ko2017_performance.py:727
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -232,7 +232,7 @@ rows:
       text: 'Norm vs Kirchhoff: 1.0028 (expected: 1.0010, error: 0.18%)'
       digest: f4ba0998c9b46f32
     expected: 1.001
-  - label: rtol at line 832
+  - label: rtol at line 755
     asserted: true
     reference:
       kind: paper
@@ -241,7 +241,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.05
-      source: tests/validation/benchmarks/test_ko2017_performance.py:832
+      source: tests/validation/benchmarks/test_ko2017_performance.py:755
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -262,7 +262,7 @@ rows:
   - tests/validation/benchmarks/test_ko2017_performance.py::test_3_1_square_plate_tables_2_to_5[expected_table2_30-expected_table4_50-True-0.0001-100000000.0]
   validates: 3_1_square_plate_tables_2_to_5
   comparisons:
-  - label: rtol at line 804
+  - label: rtol at line 727
     asserted: true
     reference:
       kind: paper
@@ -271,7 +271,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.05
-      source: tests/validation/benchmarks/test_ko2017_performance.py:804
+      source: tests/validation/benchmarks/test_ko2017_performance.py:727
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -283,7 +283,7 @@ rows:
       text: 'Norm vs Kirchhoff: 1.0028 (expected: 1.0010, error: 0.18%)'
       digest: f4ba0998c9b46f32
     expected: 1.001
-  - label: rtol at line 832
+  - label: rtol at line 755
     asserted: true
     reference:
       kind: paper
@@ -292,7 +292,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.05
-      source: tests/validation/benchmarks/test_ko2017_performance.py:832
+      source: tests/validation/benchmarks/test_ko2017_performance.py:755
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -313,7 +313,7 @@ rows:
   - tests/validation/benchmarks/test_ko2017_performance.py::test_3_2_circular_plate_tables_6_to_7[True-0.01-100.0-0.015625-0.06370192307692307-1.001-0.9991]
   validates: 3_2_circular_plate_tables_6_to_7
   comparisons:
-  - label: rtol at line 930
+  - label: rtol at line 852
     asserted: true
     reference:
       kind: paper
@@ -322,7 +322,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.05
-      source: tests/validation/benchmarks/test_ko2017_performance.py:930
+      source: tests/validation/benchmarks/test_ko2017_performance.py:852
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -343,7 +343,7 @@ rows:
   - tests/validation/benchmarks/test_ko2017_performance.py::test_3_2_circular_plate_tables_6_to_7[True-0.001-100000.0-0.015625-0.06370192307692307-0.9997-0.9988]
   validates: 3_2_circular_plate_tables_6_to_7
   comparisons:
-  - label: rtol at line 930
+  - label: rtol at line 852
     asserted: true
     reference:
       kind: paper
@@ -352,7 +352,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.05
-      source: tests/validation/benchmarks/test_ko2017_performance.py:930
+      source: tests/validation/benchmarks/test_ko2017_performance.py:852
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -373,7 +373,7 @@ rows:
   - tests/validation/benchmarks/test_ko2017_performance.py::test_3_2_circular_plate_tables_6_to_7[True-0.0001-100000000.0-0.015625-0.06370192307692307-0.9997-0.9988]
   validates: 3_2_circular_plate_tables_6_to_7
   comparisons:
-  - label: rtol at line 930
+  - label: rtol at line 852
     asserted: true
     reference:
       kind: paper
@@ -382,7 +382,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.05
-      source: tests/validation/benchmarks/test_ko2017_performance.py:930
+      source: tests/validation/benchmarks/test_ko2017_performance.py:852
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -403,7 +403,7 @@ rows:
   - tests/validation/benchmarks/test_ko2017_performance.py::test_3_2_circular_plate_tables_6_to_7[False-0.01-100.0-0.015625-0.06370192307692307-1.001-0.9991]
   validates: 3_2_circular_plate_tables_6_to_7
   comparisons:
-  - label: rtol at line 930
+  - label: rtol at line 852
     asserted: true
     reference:
       kind: paper
@@ -412,7 +412,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.05
-      source: tests/validation/benchmarks/test_ko2017_performance.py:930
+      source: tests/validation/benchmarks/test_ko2017_performance.py:852
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -433,7 +433,7 @@ rows:
   - tests/validation/benchmarks/test_ko2017_performance.py::test_3_2_circular_plate_tables_6_to_7[False-0.001-100000.0-0.015625-0.06370192307692307-0.9997-0.9988]
   validates: 3_2_circular_plate_tables_6_to_7
   comparisons:
-  - label: rtol at line 930
+  - label: rtol at line 852
     asserted: true
     reference:
       kind: paper
@@ -442,7 +442,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.05
-      source: tests/validation/benchmarks/test_ko2017_performance.py:930
+      source: tests/validation/benchmarks/test_ko2017_performance.py:852
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -463,7 +463,7 @@ rows:
   - tests/validation/benchmarks/test_ko2017_performance.py::test_3_2_circular_plate_tables_6_to_7[False-0.0001-100000000.0-0.015625-0.06370192307692307-0.9997-0.9988]
   validates: 3_2_circular_plate_tables_6_to_7
   comparisons:
-  - label: rtol at line 930
+  - label: rtol at line 852
     asserted: true
     reference:
       kind: paper
@@ -472,7 +472,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.05
-      source: tests/validation/benchmarks/test_ko2017_performance.py:930
+      source: tests/validation/benchmarks/test_ko2017_performance.py:852
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -493,7 +493,7 @@ rows:
   - tests/validation/benchmarks/test_ko2017_performance.py::test_3_3_pinched_cylinder_tables_8_to_9[expected0-False]
   validates: 3_3_pinched_cylinder_tables_8_to_9
   comparisons:
-  - label: rtol at line 1121
+  - label: rtol at line 1049
     asserted: true
     reference:
       kind: paper
@@ -502,7 +502,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.05
-      source: tests/validation/benchmarks/test_ko2017_performance.py:1121
+      source: tests/validation/benchmarks/test_ko2017_performance.py:1049
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -523,7 +523,7 @@ rows:
   - tests/validation/benchmarks/test_ko2017_performance.py::test_3_3_pinched_cylinder_tables_8_to_9[expected0-True]
   validates: 3_3_pinched_cylinder_tables_8_to_9
   comparisons:
-  - label: rtol at line 1121
+  - label: rtol at line 1049
     asserted: true
     reference:
       kind: paper
@@ -532,7 +532,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.05
-      source: tests/validation/benchmarks/test_ko2017_performance.py:1121
+      source: tests/validation/benchmarks/test_ko2017_performance.py:1049
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -553,7 +553,7 @@ rows:
   - tests/validation/benchmarks/test_ko2017_performance.py::test_3_4_scordelis_lo_tables_10_to_11[expected0-False]
   validates: Scordelis-Lo roof benchmark (Ko et al. 2017, Tables 10-11).
   comparisons:
-  - label: rtol at line 1281
+  - label: rtol at line 1210
     asserted: true
     reference:
       kind: paper
@@ -562,7 +562,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.05
-      source: tests/validation/benchmarks/test_ko2017_performance.py:1281
+      source: tests/validation/benchmarks/test_ko2017_performance.py:1210
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -583,7 +583,7 @@ rows:
   - tests/validation/benchmarks/test_ko2017_performance.py::test_3_4_scordelis_lo_tables_10_to_11[expected0-True]
   validates: Scordelis-Lo roof benchmark (Ko et al. 2017, Tables 10-11).
   comparisons:
-  - label: rtol at line 1281
+  - label: rtol at line 1210
     asserted: true
     reference:
       kind: paper
@@ -592,7 +592,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.05
-      source: tests/validation/benchmarks/test_ko2017_performance.py:1281
+      source: tests/validation/benchmarks/test_ko2017_performance.py:1210
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -613,7 +613,7 @@ rows:
   - tests/validation/benchmarks/test_ko2017_performance.py::test_3_5_twisted_beam_tables_12_to_13[0.02667-In-plane-1.0-0.005424-0.001754-0.9971-0.01]
   validates: MacNeal-Harder twisted beam benchmark.
   comparisons:
-  - label: rtol at line 1484
+  - label: rtol at line 1413
     asserted: true
     reference:
       kind: paper
@@ -622,7 +622,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.01
-      source: tests/validation/benchmarks/test_ko2017_performance.py:1484
+      source: tests/validation/benchmarks/test_ko2017_performance.py:1413
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -643,7 +643,7 @@ rows:
   - tests/validation/benchmarks/test_ko2017_performance.py::test_3_5_twisted_beam_tables_12_to_13[0.02667-Out-of-plane-1.0-0.005424-0.001754-0.9973-0.01]
   validates: MacNeal-Harder twisted beam benchmark.
   comparisons:
-  - label: rtol at line 1484
+  - label: rtol at line 1413
     asserted: true
     reference:
       kind: paper
@@ -652,7 +652,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.01
-      source: tests/validation/benchmarks/test_ko2017_performance.py:1484
+      source: tests/validation/benchmarks/test_ko2017_performance.py:1413
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -673,7 +673,7 @@ rows:
   - tests/validation/benchmarks/test_ko2017_performance.py::test_3_5_twisted_beam_tables_12_to_13[0.0002667-In-plane-1e-06-0.005256-0.001294-0.9978-0.01]
   validates: MacNeal-Harder twisted beam benchmark.
   comparisons:
-  - label: rtol at line 1484
+  - label: rtol at line 1413
     asserted: true
     reference:
       kind: paper
@@ -682,7 +682,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.01
-      source: tests/validation/benchmarks/test_ko2017_performance.py:1484
+      source: tests/validation/benchmarks/test_ko2017_performance.py:1413
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -703,7 +703,7 @@ rows:
   - tests/validation/benchmarks/test_ko2017_performance.py::test_3_5_twisted_beam_tables_12_to_13[0.0002667-Out-of-plane-1e-06-0.005256-0.001294-0.9982-0.01]
   validates: MacNeal-Harder twisted beam benchmark.
   comparisons:
-  - label: rtol at line 1484
+  - label: rtol at line 1413
     asserted: true
     reference:
       kind: paper
@@ -712,7 +712,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.01
-      source: tests/validation/benchmarks/test_ko2017_performance.py:1484
+      source: tests/validation/benchmarks/test_ko2017_performance.py:1413
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -733,7 +733,7 @@ rows:
   - tests/validation/benchmarks/test_ko2017_performance.py::test_3_6_hook_table_14_minimal_fix[0.9782]
   validates: Hook test using RaaschHookMesh generator (Table 14 from Ko et al. 2017).
   comparisons:
-  - label: rtol at line 1699
+  - label: rtol at line 1628
     asserted: true
     reference:
       kind: paper
@@ -742,7 +742,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.03
-      source: tests/validation/benchmarks/test_ko2017_performance.py:1699
+      source: tests/validation/benchmarks/test_ko2017_performance.py:1628
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -763,7 +763,7 @@ rows:
   - tests/validation/benchmarks/test_ko2017_performance.py::test_3_7_hemisphere_cutout_tables_15_to_16[0.004-2.0-expected_mitc40-False]
   validates: Hemisphere with cutout benchmark.
   comparisons:
-  - label: rtol at line 1921
+  - label: rtol at line 1847
     asserted: true
     reference:
       kind: paper
@@ -772,7 +772,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.05
-      source: tests/validation/benchmarks/test_ko2017_performance.py:1921
+      source: tests/validation/benchmarks/test_ko2017_performance.py:1847
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -793,7 +793,7 @@ rows:
   - tests/validation/benchmarks/test_ko2017_performance.py::test_3_7_hemisphere_cutout_tables_15_to_16[0.004-2.0-expected_mitc40-True]
   validates: Hemisphere with cutout benchmark.
   comparisons:
-  - label: rtol at line 1921
+  - label: rtol at line 1847
     asserted: true
     reference:
       kind: paper
@@ -802,7 +802,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.05
-      source: tests/validation/benchmarks/test_ko2017_performance.py:1921
+      source: tests/validation/benchmarks/test_ko2017_performance.py:1847
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -823,7 +823,7 @@ rows:
   - tests/validation/benchmarks/test_ko2017_performance.py::test_3_7_hemisphere_cutout_tables_15_to_16[0.0004-0.002-expected_mitc41-False]
   validates: Hemisphere with cutout benchmark.
   comparisons:
-  - label: rtol at line 1921
+  - label: rtol at line 1847
     asserted: true
     reference:
       kind: paper
@@ -832,7 +832,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.05
-      source: tests/validation/benchmarks/test_ko2017_performance.py:1921
+      source: tests/validation/benchmarks/test_ko2017_performance.py:1847
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -853,7 +853,7 @@ rows:
   - tests/validation/benchmarks/test_ko2017_performance.py::test_3_7_hemisphere_cutout_tables_15_to_16[0.0004-0.002-expected_mitc41-True]
   validates: Hemisphere with cutout benchmark.
   comparisons:
-  - label: rtol at line 1921
+  - label: rtol at line 1847
     asserted: true
     reference:
       kind: paper
@@ -862,7 +862,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.05
-      source: tests/validation/benchmarks/test_ko2017_performance.py:1921
+      source: tests/validation/benchmarks/test_ko2017_performance.py:1847
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -883,7 +883,7 @@ rows:
   - tests/validation/benchmarks/test_ko2017_performance.py::test_3_8_full_hemisphere_table_17[0.004-2.0-0.996]
   validates: Full hemisphere benchmark.
   comparisons:
-  - label: rtol at line 2026
+  - label: rtol at line 1951
     asserted: true
     reference:
       kind: paper
@@ -892,7 +892,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.05
-      source: tests/validation/benchmarks/test_ko2017_performance.py:2026
+      source: tests/validation/benchmarks/test_ko2017_performance.py:1951
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -913,7 +913,7 @@ rows:
   - tests/validation/benchmarks/test_ko2017_performance.py::test_3_8_full_hemisphere_table_17[0.0004-0.002-0.9798]
   validates: Full hemisphere benchmark.
   comparisons:
-  - label: rtol at line 2026
+  - label: rtol at line 1951
     asserted: true
     reference:
       kind: paper
@@ -922,7 +922,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.05
-      source: tests/validation/benchmarks/test_ko2017_performance.py:2026
+      source: tests/validation/benchmarks/test_ko2017_performance.py:1951
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -943,7 +943,7 @@ rows:
   - tests/validation/benchmarks/test_ko2017_performance.py::test_3_9_hyperbolic_paraboloid_tables_18_to_19[0.001-360.0-expected_mitc40-0.0002878-False]
   validates: Hyperbolic paraboloid benchmark (Ko et al. 2017, Tables 18-19).
   comparisons:
-  - label: rtol at line 2135
+  - label: rtol at line 2058
     asserted: true
     reference:
       kind: paper
@@ -952,7 +952,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.05
-      source: tests/validation/benchmarks/test_ko2017_performance.py:2135
+      source: tests/validation/benchmarks/test_ko2017_performance.py:2058
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -973,7 +973,7 @@ rows:
   - tests/validation/benchmarks/test_ko2017_performance.py::test_3_9_hyperbolic_paraboloid_tables_18_to_19[0.001-360.0-expected_mitc40-0.0002878-True]
   validates: Hyperbolic paraboloid benchmark (Ko et al. 2017, Tables 18-19).
   comparisons:
-  - label: rtol at line 2135
+  - label: rtol at line 2058
     asserted: true
     reference:
       kind: paper
@@ -982,7 +982,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.05
-      source: tests/validation/benchmarks/test_ko2017_performance.py:2135
+      source: tests/validation/benchmarks/test_ko2017_performance.py:2058
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -1003,7 +1003,7 @@ rows:
   - tests/validation/benchmarks/test_ko2017_performance.py::test_3_9_hyperbolic_paraboloid_tables_18_to_19[0.0001-3.6-expected_mitc41-0.00023856-False]
   validates: Hyperbolic paraboloid benchmark (Ko et al. 2017, Tables 18-19).
   comparisons:
-  - label: rtol at line 2135
+  - label: rtol at line 2058
     asserted: true
     reference:
       kind: paper
@@ -1012,7 +1012,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.05
-      source: tests/validation/benchmarks/test_ko2017_performance.py:2135
+      source: tests/validation/benchmarks/test_ko2017_performance.py:2058
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:
@@ -1033,7 +1033,7 @@ rows:
   - tests/validation/benchmarks/test_ko2017_performance.py::test_3_9_hyperbolic_paraboloid_tables_18_to_19[0.0001-3.6-expected_mitc41-0.00023856-True]
   validates: Hyperbolic paraboloid benchmark (Ko et al. 2017, Tables 18-19).
   comparisons:
-  - label: rtol at line 2135
+  - label: rtol at line 2058
     asserted: true
     reference:
       kind: paper
@@ -1042,7 +1042,7 @@ rows:
     tolerance:
       kind: rtol
       value: 0.05
-      source: tests/validation/benchmarks/test_ko2017_performance.py:2135
+      source: tests/validation/benchmarks/test_ko2017_performance.py:2058
       justified: true
       justification: extracted from the code; whether the justification holds is adjudicated in the pilot (T6)
     measured:

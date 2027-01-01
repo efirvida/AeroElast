@@ -13,8 +13,8 @@ Hyperbolic paraboloid,Ko et al. 2017,4,51.63,5.0,1033,FAIL
 Laminated strips,classical lamination theory; CalculiX,26,3.85,5.0,84,pass
 "D-shaped tube, bending and torsion",beam theory; Bredt-Batho,2,0.91,2.0,45,pass
 "Large rotation, end moment (up to 270 deg)",exact elastica,14,3.9,5.0,78,pass
-"Large deflection, tip force",exact elastica,10,3.42,5.0,71,pass
-"Large deflection, strip and twisted beam","CalculiX, nonlinear",15,0.81,1.5,54,pass
+"Large deflection, tip force",exact elastica,14,3.42,5.0,79,pass
+"Large deflection, strip and twisted beam","CalculiX, nonlinear",17,0.96,1.5,64,pass
 Plate buckling,Kirchhoff and first-order shear closed forms,9,0.12,1.0,15,pass
 Stress of a rotating strip,equilibrium,4,0.01,0.0104,100,pass
 Mass matrix,exact integrals,8,0.0,1e-10,0,pass

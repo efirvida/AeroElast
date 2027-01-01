@@ -34,10 +34,10 @@ coupling of the unloaded blade for ever. They call the lengthening "nonphysical"
 For the twist in wind shear the direct evidence is our own. One beam model, computed with and without geometric nonlinearity, changes the sign of its twist: at 0.8 R, +0.134 deg when linear and -0.027 deg when nonlinear, for the same increase of load
 ([chapter 7](07-wind-shear.md)). The published case has the same geometric cause under a different load. We found nobody who reports it for wind shear.
 
-Nonlinearity is not the whole story of the twist, though. In the *beam* it removes the nose-up twist at 0.6 R and reverses it from 0.8 R outwards, but it is only a half to two thirds of the difference between our blade and OpenFAST. By our estimate the shell would still turn slightly nose-up with it, by
-0.05 to 0.10 deg. That estimate takes the effect from the beam; nobody has computed it on the shell. We attribute the rest to the taper of the blade, which the reference beam leaves out; this is only partly shown ([chapter 7](07-wind-shear.md)). So we cannot say yet which sign a model with both effects, large deflection and taper, would give.
+Nonlinearity is not the whole story of the twist, though. In the *beam* it removes the nose-up twist at 0.6 R and reverses it from 0.8 R outwards, but it is only a half to two thirds of the difference between our blade and OpenFAST. The rest comes from the taper of the blade, which the
+reference beam leaves out ([chapter 6](06-coupled-rotor.md#why-our-blade-twists-less)). A model with both effects, large deflection and taper, is our shell in nonlinear form. Under a change of the edgewise load it turns nose-down at 75 % of the rated load and above, as the beam does ([chapter 8](08-nonlinear-blade.md)).
 
-**What follows.** For the axial movement the error is in the choice of linear theory. For the twist, linear theory is the larger part and the rest is open. We found no programming error behind either. That does not make the results acceptable: *neither quantity may be used.*
+**What follows.** For the axial movement the error is in the choice of linear theory. For the twist, linear theory is the larger part and the taper, missing in the reference, the rest. We found no programming error behind either. That does not make the results acceptable: *neither quantity may be used.*
 
 ## Each difference and its counterpart
 

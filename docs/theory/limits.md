@@ -42,7 +42,7 @@ blade past the buckling of its thin panels (20 elements along the chord; elastic
 | 0.8 | -1.82 | -2.67 | -2.20 | -2.64 |
 | 0.9 | -2.88 | -4.43 | -3.15 | -3.63 |
 
-At 0.8 R the nonlinear shell agrees with the nonlinear beam. At 0.9 R it twists 0.8 deg more, which we cannot explain. The finer mesh gives the same change within 8 % up to 75 % of the load. This calculation is a separate
+At 0.8 R the nonlinear shell agrees with the nonlinear beam. At 0.9 R it twists 0.8 deg more, because its thin skin has buckled. The finer mesh gives the same change within 8 % up to 75 % of the load. This calculation is a separate
 tool: the coupled solver is still linear.
 
 **In practice:** expect the error to grow with deflection, and more than proportionally. At low wind it is small. Do not
@@ -100,8 +100,8 @@ readings: the difference between them indicates how much the trailing panel matt
 
 The reference has a limit of its own. Its beam sections contain no coupling between bending and twist, while the taper of the
 blade produces some. At 0.6 R this accounts for about 0.36 deg of the difference: the shell twists less nose-down than
-even the linear beam. A separate calculation supports this at 0.6 R, where taper gives 0.20 of the
-0.23 deg found without centrifugal stiffening; no independent model of the whole blade has confirmed it.
+even the linear beam. Two separate tests show it, and a solid
+model of part of the blade gives the same effect ([validation report, chapter 6](../validation-report/06-coupled-rotor.md#why-our-blade-twists-less)).
 
 ## 4. Quasi-steady aerodynamics
 

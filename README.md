@@ -111,14 +111,14 @@ only a mark of closeness; what counts there is that each difference has a cause 
 
 | Level | Compared with | Comparisons | Worst error | Outside the tolerance |
 |---|---|---:|---:|---|
-| Shell elements | published benchmarks, closed forms | 159 | 52 % | 2, both very thin and doubly curved on a distorted mesh; [explained](docs/validation-report/01-elements.md#why-the-quadrilateral-starts-so-stiff) |
+| Shell elements | published benchmarks, closed forms | 165 | 52 % | 2, both very thin and doubly curved on a distorted mesh; [explained](docs/validation-report/01-elements.md#why-the-quadrilateral-starts-so-stiff) |
 | Curved shells on coarse meshes | published element | 4 | 26 % | all 4; the error vanishes with refinement |
 | Linear solver, laminates | closed forms, CalculiX | 140 | 3.7 % | none |
 | Three reference blades | CalculiX, same mesh | 36 | 1.2 % | 1, against a tolerance of 1 % |
-| IEA 15 MW blade: sections, deflections, frequencies | BeamDyn | 22 | 12 % | 7, and one mode not identified |
+| IEA 15 MW blade: sections, deflections, frequencies | BeamDyn | 22 | 10 % | 9 |
 | Torsion under a tip moment, three blades | BeamDyn | 3 | 77 % | all 3; 18 % on the 15 MW blade |
 | IEA 22 MW and 3.4 MW blades: mass, modes, deflections | BeamDyn | 18 | 31 % | 7 |
-| Deflections of the three blades | BeamDyn, recomputed sections | 24 | 32 % | 10 |
+| Deflections of the three blades | BeamDyn, recomputed sections | 24 | 32 % | 11 |
 | Rigid rotor, thrust and torque | OpenFAST AeroDyn | 22 | 1.2 % | none, tolerance 1.5 % |
 | Rotating beam; torsional divergence | closed forms | 8 | 4.4 % | none, tolerance 2 to 10 % |
 

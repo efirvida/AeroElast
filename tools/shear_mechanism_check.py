@@ -103,7 +103,10 @@ def main(n, mode, where_added=None):
             for r in all_rings:
                 p = X[r, :2] - X[r, :2].mean(0)
                 z, o = np.zeros(len(r)), np.ones(len(r))
-                modes = [np.c_[o, z], np.c_[z, o], np.c_[-p[:, 1], p[:, 0]]]
+                lift = X[r, 2] - X[r, 2].mean()  # a ring is not flat: when the section tilts, its nodes move in the plane with their height
+                modes = [np.c_[o, z], np.c_[z, o], np.c_[-p[:, 1], p[:, 0]], np.c_[lift, z], np.c_[z, lift]]
+                if np.ptp(lift) < 1e-9:
+                    modes = modes[:3]
                 if free_stretch:
                     modes += [np.c_[p[:, 0], z], np.c_[z, p[:, 1]]]
                 Q = np.linalg.qr(np.column_stack([m.ravel() for m in modes]))[0]
@@ -113,6 +116,8 @@ def main(n, mode, where_added=None):
             return tuple(np.concatenate([a, *b]) for a, b in zip(trip, (r_, c_, v_)))
 
         loads = {k: vec(v) for k, v in prod.items()}
+        heights = np.array([np.ptp(X[r, 2]) for r in all_rings])
+        say(f"height of the rings [m]: median {np.median(heights):.3f}, largest {heights.max():.3f}")
         say("r/R", grid)
         for name, K in (("as built", trip), ("rigid", rib(False)), ("stretch", rib(True))):
             fac = Factor(asm, free, K, Pattern(asm, free, K))
@@ -120,7 +125,7 @@ def main(n, mode, where_added=None):
                 u = fac.solve(f)
                 a, b = small(u, box), small(u, sections)
                 result[f"{name}|{k}"] = {"box": a.tolist(), "skin": b.tolist(), "tip": xyz(u)[np.argmax(X[:, 2])].tolist()}
-                say(f"{name:9s} {k:6s} box {at(a)}\n{'':27s}skin {at(b)}")
+                say(f"{name:9s} {k:6s} tip {np.round(result[f'{name}|{k}']['tip'], 2)} box {at(a)}\n{'':27s}skin {at(b)}")
             fac.close()
         out = f"mechanism_ribs_n{n}"
     else:

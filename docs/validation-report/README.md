@@ -47,7 +47,7 @@ table gives the worst error in amplitude.
 
 | Level | What is tested | Reference | Comparisons | Worst error, % | Tolerance, % | Result |
 |---|---|---|---:|---:|---:|---|
-| 1 | Shell elements | published benchmarks, closed forms | 159 | 51.63 | 5 or less | **fail** |
+| 1 | Shell elements | published benchmarks, closed forms | 165 | 51.63 | 5 or less | **fail** |
 | 1 | Curved shells on coarse meshes, 4 and 8 elements per side | published element | 4 | 26.30 | 5 | 4 of 4 fail |
 | 2 | Linear solver and laminates | closed forms, CalculiX | 140 | 3.65 | 5 or less | pass |
 | 3 | Blade against a second shell code, three blades | CalculiX, same mesh | 36 | 1.22 | 1 | 1 of 36 fail |
@@ -93,7 +93,7 @@ succeeds, so the cause is in the flexible blade: its sections twist nose-up with
 Do not use this version for fatigue or other periodic loads. [Chapter 7](07-wind-shear.md) gives the details.
 
 **What the linear blade leaves out.** A nonlinear calculation with the same shell, separate from the coupled solver, changes the twist as a nonlinear beam does: it reverses its sign under a change of the edgewise load and adds nose-down twist under
-the mean load. So a large part of the two errors above comes from linear theory. Near the tip shell and beam still differ in size, and we can explain only part of it. [Chapter 8](08-nonlinear-blade.md) gives the details.
+the mean load. So a large part of the two errors above comes from linear theory. Where the nonlinear shell and the beam still differ, the sections of the shell change shape, by buckling near the tip and without it near the root, which a beam cannot do. [Chapter 8](08-nonlinear-blade.md) gives the details.
 
 ## Chapters
 
@@ -109,8 +109,7 @@ the mean load. So a large part of the two errors above comes from linear theory.
 | [8. The blade at large deflection](08-nonlinear-blade.md) | the same shell with large rotations: the twist that the linear solver misses |
 | [9. Other studies](09-other-studies.md) | what published work with other codes, and some tests, say about our differences |
 
-Level 8 has no row in the table above, because none of its comparisons could be made. This report therefore makes no claim about the shell model of a
-blade at large deflection.
+The chapter on large deflection has no row in the table above, because it studies a separate calculation and not the coupled solver. It does not validate the coupled solver for a blade at large deflection.
 
 ## Kinds of reference
 

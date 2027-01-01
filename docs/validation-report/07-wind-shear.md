@@ -255,15 +255,38 @@ cannot follow it. One of their examples is the blade of this turbine.
 ([chapter 8](08-nonlinear-blade.md#twist-under-a-change-of-the-edgewise-load)).
 
 So the difference in twist between our blade and OpenFAST has two parts. The larger one, a half to two thirds, is **the missing geometric nonlinearity**: 0.10 deg at 0.6 R and 0.16 deg at
-0.8 R. The rest, 0.05 to 0.12 deg depending on whether the static or the coupled twist of the shell is used, is the difference between the shell and a linear beam: the shell also twists when it is bent flapwise. We attribute that to the taper of the blade, which the
-beam sections do not represent ([chapter 6](06-coupled-rotor.md#why-our-blade-twists-less)); a separate calculation supports it at 0.6 R only.
+0.8 R. The rest, 0.05 to 0.12 deg depending on whether the static or the coupled twist of the shell is used, is the difference between the shell and a linear beam: the shell also twists when it is bent flapwise. That comes from the taper of the blade, which the
+beam sections do not represent ([chapter 6](06-coupled-rotor.md#why-our-blade-twists-less) shows it between 0.4 R and 0.7 R).
 
 The compensation that the whole-skin reading gives in chapter 6 does not help here. There, the bending of the thin trailing panel, as linear theory gives it, turned the outer sections nose-down and offset part of the missing
 nonlinear twist. That panel is bent mainly by the load that makes the pitching moment, and this load hardly oscillates: 2.3 %, against 11.5 % for the flapwise load.
 
 **Beyond 0.8 R our curve is not smooth.** The same dips appear on both meshes at the same stations, so they are not numerical noise. The one at 0.88 R is also present in the static twist of
-the shell under the flapwise load. The dip at 0.96 R is where the shear webs end. The narrow peak at 0.98 R to 0.99 R lies beyond the webs, where the twist of chapter 6 also jumps from
-section to section; we have no explanation for its height. Values in this region should not be used as results.
+the shell under the flapwise load. The dip at 0.96 R is where the shear webs end. The narrow peak at 0.98 R to 0.99 R lies beyond the webs.
+
+**These dips and the peak are changes of shape, not rotations.** We applied the oscillating load of the coupled run to the same blade, with its inertia and centrifugal stiffening, once as it is and once with sections that keep their shape:
+
+<!-- table: section_shape_tip -->
+
+| Mesh | Radius over tip radius | Coupled run, deg | Steady oscillation, blade as it is, deg | Same, sections keep their shape, deg |
+|---|---:|---:|---:|---:|
+| N20 | 0.605 | 0.202 | 0.204 | 0.184 |
+| N20 | 0.802 | 0.268 | 0.273 | 0.268 |
+| N20 | 0.959 | 0.184 | 0.192 | 0.317 |
+| N20 | 0.989 | 0.333 | 0.340 | 0.268 |
+| N20 | 0.998 | 0.256 | 0.264 | 0.266 |
+| N30 | 0.605 | 0.202 | 0.204 | 0.188 |
+| N30 | 0.802 | 0.269 | 0.274 | 0.266 |
+| N30 | 0.959 | 0.179 | 0.187 | 0.309 |
+| N30 | 0.989 | 0.317 | 0.324 | 0.262 |
+| N30 | 0.998 | 0.252 | 0.259 | 0.261 |
+
+<!-- end table -->
+
+![Oscillating twist near the tip, with and without deformation of the sections](figures/section_shape_tip.png)
+
+The blade as it is gives the coupled result within 0.01 deg, with every dip and the peak. With the sections held in shape the dips and the peak disappear; only a gentle fall beyond the webs is left. So nothing is wrong in the coupling or in the loads: beyond the webs nothing keeps the thin skin in shape, and the whole-skin
+reading turns this into an angle. Values in this region should not be used as rotations of the blade. Up to 0.8 R the deformation of the sections changes the curve by a tenth at most, so the error of this chapter does not come from it.
 
 ### From the twist to the loads
 
@@ -285,7 +308,7 @@ from the loads of quasi-steady OpenFAST.
 <!-- end table -->
 
 - **With the motion of OpenFAST our BEM gives the loads of OpenFAST**, within 3.5 % and 0.5 deg. Both quantities pass. The aerodynamics and the way the deformation enters it are
-  therefore not the cause. Of the 3.5 % in thrust, 1.6 % is already there on the rigid blade; the other two points we have not traced.
+  therefore not the cause. Of the 3.5 % in thrust, 1.6 % is already there on the rigid blade; we did not divide the other two points, because the comparison is inside its tolerance.
 - **With our own motion it gives our coupled result** (+12 % and -6.7 deg in thrust, -4.5 % and -4.6 deg in torque) within 1 % and about 1 deg. So nothing is lost between the BEM and the coupled run.
 - **Our twist alone raises the thrust by 17 points.** The larger flapwise motion then takes part of it back, because a blade that moves with the wind feels less of it, and delays
   both loads. That is why the torque ends up slightly low and late although the twist hardly changes it.
@@ -293,8 +316,8 @@ from the loads of quasi-steady OpenFAST.
 The flapwise motion is itself a consequence. Our load along the blade, applied to a cantilever, gives a tip oscillation 16 % to 18 % larger and 8 deg later than the load of OpenFAST does. The linear
 beam is another 4.5 % more flexible than the nonlinear one for the same change of load. Together this gives 22 % to 24 %; the observed difference is 21.5 % and 8 deg.
 
-The chain from the twist to the loads is complete: **the linear shell turns nose-up where the reference hardly turns, the load rises more, and the blade then moves more.** What remains open in the loads is inside the tolerance.
-The part of the twist that we attribute to taper is only partly shown.
+The chain from the twist to the loads is complete: **the linear shell turns nose-up where the reference hardly turns, the load rises more, and the blade then moves more.** What remains in the loads is inside the tolerance.
+The part of the twist that comes from taper is shown for the mean load in [chapter 6](06-coupled-rotor.md#why-our-blade-twists-less).
 
 Three simplifications: our runs record the flapwise and edgewise motion at one point near the tip, so its shape along the blade was taken from OpenFAST; the test was made
 on N20 only, which gives the same loads as N30 within 0.1 %; and motion above three oscillations per revolution was left out. An earlier version of this chapter left 45 % of the

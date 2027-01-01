@@ -53,8 +53,32 @@ load serves to compare linear stiffness.
 ![This code against CalculiX for three blades](figures/blades_calculix.png)
 
 The tolerance here is 1 %, because both codes solve the same problem. The one failure is the second edgewise mode of the 22 MW
-blade at rated speed. The same mode agrees within 0.06 % when parked, so the difference comes from the stiffening by rotation; its
-exact origin was not established.
+blade at rated speed. The same mode agrees within 0.06 % when parked, so the difference comes from the rotation.
+
+**The cause is the deformation by the centrifugal load.** CalculiX first solves the static response to this load. The modes that follow include both the stress and the deformation of that state
+([manual](https://www.dhondt.de/ccx_2.22.pdf), `*FREQUENCY` with `PERTURBATION`). Our modal solver is linear: it includes the stress but keeps the blade in its original shape. The centrifugal load pulls the curved blade of the 22 MW turbine straight, by 1.1 m at the tip. When we
+add this deformation to our stiffness, and change nothing else, the four frequencies of that blade agree with CalculiX within 0.1 %:
+
+<!-- table: preload_modes -->
+
+| Blade | Mode at rated speed | This code, Hz | With the centrifugal deformation, Hz | CalculiX, Hz | Error, % | Error with the deformation, % |
+|---|---:|---:|---:|---:|---:|---:|
+| IEA-15 | 1st flap | 0.5411 | 0.5410 | 0.5411 | 0 | -0.02 |
+| IEA-15 | 1st edge | 0.6897 | 0.6904 | 0.6900 | -0.04 | +0.06 |
+| IEA-15 | 2nd flap | 1.5063 | 1.5060 | 1.5048 | 0.10 | +0.08 |
+| IEA-15 | 2nd edge | 2.0772 | 2.0859 | 2.0815 | -0.21 | +0.21 |
+| IEA-22 | 1st flap | 0.4075 | 0.4074 | 0.4073 | 0.04 | +0.03 |
+| IEA-22 | 1st edge | 0.5123 | 0.5137 | 0.5135 | -0.24 | +0.02 |
+| IEA-22 | 2nd flap | 1.0831 | 1.0842 | 1.0834 | -0.03 | +0.07 |
+| IEA-22 | 2nd edge | 1.4664 | 1.4857 | 1.4845 | -1.22 | +0.08 |
+| IEA-3.4 | 1st flap | 0.7524 | 0.7533 | 0.7518 | 0.07 | +0.20 |
+| IEA-3.4 | 1st edge | 0.9502 | 0.9511 | 0.9477 | 0.26 | +0.36 |
+| IEA-3.4 | 2nd flap | 2.2350 | 2.2358 | 2.2315 | 0.15 | +0.19 |
+| IEA-3.4 | 2nd edge | 2.9351 | 2.9382 | 2.9205 | 0.50 | +0.61 |
+
+<!-- end table -->
+
+So this is a limit of a linear modal analysis, and CalculiX is the more complete of the two here. On the other two blades, which move 0.4 m and 0.2 m, the effect is small: it changes the frequencies by 0.4 % at most and does not bring them closer. All their differences are below 0.7 % either way.
 
 Higher modes need a finer mesh. On uniform meshes of the 15 MW blade, the worst of the first eight modes, up to about 4.5 Hz, was
 (right-hand plot under *Frequencies*; the error is that of the eighth mode):
@@ -326,8 +350,28 @@ The section stiffness shows where the other two blades differ:
 On the 22 MW blade the shell follows the reference from 20 % to 90 % of the span, but has about half its flapwise stiffness at one place near
 4 %. The 3.4 MW blade has a similar, wider dip near 10 %. Both lie where the round root becomes an airfoil, the same region where the 15 MW
 blade is soft in torsion. Beam theory assumes that sections keep their shape; in this region the shell sections deform. The
-3.4 MW curve has two more features. Its edgewise ratio jumps from 0.73 at 16 % of the span to 1.23 at 20 %, which was not explained and may come
-from the extraction. Outboard of 85 % its flapwise ratio falls to between 0.55 and 0.95, partly because the reference has few stations there. On all three
+3.4 MW curve has two more features. Its edgewise ratio jumps from 0.73 at 16 % of the span to 1.23 at 20 %. This is the same effect, as four readings of the stiffness show:
+
+<!-- table: edge_stiffness_34 -->
+
+| Span fraction | Shell, 10⁹ N m² | CalculiX | Shell, sections keep their shape | From the cut section, no deformation | Released beam data | Shell over released data | Cut section over released data |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 0.113 | 4.39 | 4.37 | 6.08 | 5.82 | 5.38 | 0.82 | 1.08 |
+| 0.136 | 4.58 | 4.58 | 6.25 | 5.89 | 5.44 | 0.84 | 1.08 |
+| 0.157 | 3.83 | 3.85 | 6.05 | 5.58 | 5.28 | 0.73 | 1.06 |
+| 0.180 | 4.07 | 4.05 | 5.24 | 4.82 | 4.58 | 0.89 | 1.05 |
+| 0.201 | 4.92 | 4.89 | 4.65 | 4.28 | 3.99 | 1.23 | 1.07 |
+| 0.224 | 3.90 | 3.88 | 4.31 | 4.00 | 3.77 | 1.03 | 1.06 |
+| 0.248 | 3.51 | 3.50 | 4.00 | 3.72 | 3.53 | 0.99 | 1.05 |
+| 0.267 | 3.67 | 3.67 | 3.70 | 3.49 | 3.30 | 1.11 | 1.06 |
+| 0.291 | 3.32 | 3.30 | 3.33 | 3.20 | 3.02 | 1.10 | 1.06 |
+
+<!-- end table -->
+
+CalculiX gives the same jump, so it is not an error of our element. The stiffness computed from the cut section, which uses the laminate and the geometry but no deformation, follows the released data smoothly, 5 % to 10 % above them. And when the sections of the
+shell are kept in shape, the jump disappears. So the blade file and the layup are right. The stiffness in the figure is moment divided by curvature, and where the sections deform this is no longer a property of the section.
+
+Outboard of 85 % its flapwise ratio falls to between 0.55 and 0.95, partly because the reference has few stations there. On all three
 blades the ratio is unreliable in the last few per cent, where the reference drops to almost nothing.
 
 **Against beams built from the same blade file.** SONATA has a setting for how a ply ends. By default it cuts 4 % to 9 % of the

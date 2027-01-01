@@ -862,6 +862,31 @@ def nonlinear_twist() -> None:
     save(fig, "nonlinear_twist")
 
 
+def nonlinear_cause() -> None:
+    """The change at 0.9 R with and without buckling of the skin behind the webs."""
+    rows = read("nonlinear_cause")
+    fig, axes = plt.subplots(1, 2, figsize=(11, 4.4))
+    for mesh, c, m, ls in (("N20", BLUE, "o", "-"), ("N30", ORANGE, "s", "--")):
+        mine = [r for r in rows if r["mesh"] == mesh]
+        for ax, key in zip(axes, ("mean", "edge")):
+            for kind, face, label in (("built", c, "shell as built"), ("stiff", "none", "shell that cannot buckle")):
+                part = [r for r in mine if r[f"{key}_{kind}"] != ""]
+                ax.plot(col(part, "load_pct"), col(part, f"{key}_{kind}"), ls, color=c, marker=m, mfc=face, ms=6 if mesh == "N20" else 9, lw=1.3, label=f"{label}, {mesh}")
+    beam = [r for r in rows if r["mesh"] == "N20" and r["mean_beam"] != ""]
+    axes[0].plot(col(beam, "load_pct"), col(beam, "mean_beam"), color="black", lw=1.8, label="BeamDyn")
+    axes[1].axhline(1, color="black", lw=1.2)
+    axes[0].set_ylabel("nonlinear minus linear twist, deg")
+    axes[1].set_ylabel("nonlinear change, shell over beam")
+    axes[1].set_ylim(0, 1.1)
+    axes[0].set_title("mean load, 0.9 R", fontsize=11)
+    axes[1].set_title("change of the edgewise load on the skin, 0.9 R", fontsize=11)
+    for ax in axes:
+        ax.set_xlabel("load, % of the rated point")
+        ax.legend(fontsize=9, loc="lower left")
+    fig.tight_layout()
+    save(fig, "nonlinear_cause")
+
+
 def nonlinear_mean() -> None:
     rows = read("nonlinear_mean")
     fig, axes = plt.subplots(1, 3, figsize=(13, 4.3))
@@ -882,6 +907,45 @@ def nonlinear_mean() -> None:
     save(fig, "nonlinear_mean")
 
 
+def section_shape() -> None:
+    """The same loads on the blade as it is and on a blade whose sections keep their shape: mean twist near the root, oscillating twist near the tip."""
+    rows = read("section_shape_mean")
+    fig, axes = plt.subplots(1, 2, figsize=(11, 4.4), sharey=True)
+    for ax, mesh in zip(axes, ("N20", "N30")):
+        mine = [r for r in rows if r["mesh"] == mesh and float(r["station"]) <= 0.6]
+        x = col(mine, "station")
+        for key, c, m, label in (("run_box", BLUE, "o", "coupled run, box"), ("run_skin", GREEN, "s", "coupled run, whole skin")):
+            ax.plot(x, col(mine, key), m, color=c, ms=5, label=label)
+        ax.plot(x, col(mine, "as_built_box"), color=BLUE, lw=1.2, label="static, blade as it is, box")
+        ax.plot(x, col(mine, "as_built_skin"), color=GREEN, lw=1.2, label="static, blade as it is, whole skin")
+        ax.plot(x, col(mine, "held_in_shape_box"), color=RED, lw=1.8, label="static, sections keep their shape, both readings")
+        ax.axhline(0, color=GREY, lw=0.8)
+        ax.set_title(mesh, fontsize=11)
+        ax.set_xlabel("radius over tip radius")
+    axes[0].set_ylabel("mean elastic twist, deg (positive: nose-up)")
+    axes[0].legend(fontsize=9, loc="lower left")
+    fig.tight_layout()
+    save(fig, "section_shape_root")
+
+    rows = read("section_shape_wave")
+    fig, axes = plt.subplots(1, 2, figsize=(11, 4.4), sharey=True)
+    for ax, mesh in zip(axes, ("N20", "N30")):
+        mine = [r for r in rows if r["mesh"] == mesh and float(r["station"]) >= 0.6]
+        x = col(mine, "station")
+        ax.plot(x, col(mine, "run"), "o", color=BLUE, ms=6, label="coupled run")
+        ax.plot(x, col(mine, "built"), color=BLUE, lw=1.3, label="steady oscillation, blade as it is")
+        ax.plot(x, col(mine, "held"), color=RED, lw=1.8, label="same, sections keep their shape")
+        ax.axvline(116.2 / RADIUS, color=GREY, ls=":", lw=1.2)
+        ax.annotate("webs end", (116.2 / RADIUS, 0.02), ha="right", xytext=(-4, 0), textcoords="offset points", fontsize=9)
+        ax.set_ylim(0, 0.38)
+        ax.set_title(mesh, fontsize=11)
+        ax.set_xlabel("radius over tip radius")
+    axes[0].set_ylabel("amplitude of the twist, deg")
+    axes[0].legend(fontsize=9, loc="lower left")
+    fig.tight_layout()
+    save(fig, "section_shape_tip")
+
+
 if __name__ == "__main__":
     overview()
     family_errors("elements", "elements_errors")
@@ -890,6 +954,6 @@ if __name__ == "__main__":
                  blade_tip_region,
                  blade_torsion, blades_calculix, blades_vs_deck, blades_stiffness, blades_loads, aero_rotor, aero_span, aero_pitch,
                  analytic_rotation, analytic_divergence, coupled_twist, coupled_loads, coupled_deflection, coupled_history,
-                 shear_rigid, shear_increment, shear_errors, shear_twist, shear_twist_offset, nonlinear_twist, nonlinear_mean):
+                 shear_rigid, shear_increment, shear_errors, shear_twist, shear_twist_offset, nonlinear_twist, nonlinear_mean, nonlinear_cause, section_shape):
         draw()
     print(f"{len(list(OUT.glob('*.png')))} figures in {OUT.name}/")

@@ -154,8 +154,33 @@ between 0.5 and 0.9 deg from there to the tip. N20 and N30 lie nearly on top of 
 Read from the whole skin (green and purple), the curve drops steeply between 0.8 R and 0.9 R, crosses the reference and jumps from section to section near the tip.
 That drop is the movement of the thin trailing-edge panel, not a rotation of the blade.
 
-Two features of the box reading need care. Near 0.2 R it shows a nose-up twist of 0.17 deg that neither the reference nor the whole-skin reading has; we have not explained it, and there is
-little load there. From one chord inboard of the end of the shear webs, at 0.96 R, to the tip there is no box, and the reading is a straight line between the last box section and
+**Near 0.2 R the box shows 0.17 deg nose-up, which is a change of shape and not a rotation.** Neither the reference nor the whole-skin reading has it. To find out what it is, we applied the mean loads of the coupled run to the same blade in a static calculation,
+once as it is and once with every section kept from changing its shape in its own plane:
+
+<!-- table: section_shape_root -->
+
+| Mesh | Radius over tip radius | Coupled run, box, deg | Static, blade as it is, box, deg | Static, sections keep their shape, box, deg | Coupled run, whole skin, deg | Static, sections keep their shape, whole skin, deg |
+|---|---:|---:|---:|---:|---:|---:|
+| N20 | 0.151 | +0.122 | +0.122 | +0.005 | +0.015 | +0.006 |
+| N20 | 0.191 | +0.167 | +0.167 | +0.002 | -0.012 | +0.002 |
+| N20 | 0.230 | +0.140 | +0.140 | +0.002 | -0.061 | +0.002 |
+| N20 | 0.605 | -0.465 | -0.464 | -0.381 | -0.368 | -0.381 |
+| N20 | 0.802 | -1.793 | -1.791 | -1.598 | -1.927 | -1.599 |
+| N30 | 0.151 | +0.123 | +0.123 | +0.004 | +0.015 | +0.004 |
+| N30 | 0.191 | +0.167 | +0.167 | +0.003 | -0.011 | +0.003 |
+| N30 | 0.230 | +0.139 | +0.138 | +0.004 | -0.060 | +0.004 |
+| N30 | 0.605 | -0.463 | -0.462 | -0.371 | -0.367 | -0.371 |
+| N30 | 0.802 | -1.811 | -1.809 | -1.631 | -1.908 | -1.632 |
+
+<!-- end table -->
+
+![Mean twist of the inner blade, with and without deformation of the sections](figures/section_shape_root.png)
+
+The static calculation gives the twist of the coupled run. With the sections held in shape the value near 0.2 R vanishes, and both readings give the same number. So this is where the round root becomes an airfoil: the box is sheared, and the two readings
+see it differently. A beam has no such effect. Gebauer et al. (2025) also find a maximum of section deformation near 20 % of the span of this blade. It has little effect on the loads, because there is little load there. Further out, the change of shape is a smaller part
+of the twist: the box turns a fifth more at 0.6 R, and a tenth more at 0.8 R, than it would with rigid sections.
+
+Near the tip the box reading has a limit. From one chord inboard of the end of the shear webs, at 0.96 R, to the tip there is no box, and the reading is a straight line between the last box section and
 the closed tip. The value at 0.95 R is on that part, and is not judged.
 
 ### Loads along the span
@@ -207,11 +232,30 @@ shell's twist under a flapwise force on the same mesh.
    | 0.9 | -2.88 | -4.43 | -3.15 | -3.63 |
 
    Nonlinearity turns both models further nose-down. At 0.8 R the nonlinear shell agrees with the nonlinear beam. At 0.6 R it adds three quarters of what it adds in the beam. At 0.9 R it adds three times as much,
-   and we do not know why; the skin panels have buckled there. The mesh N30 confirms the change within 8 % up to 75 % of the load; its run at full load is not finished. The coupled rotor has not been run with this nonlinear shell.
+   because the skin has buckled there: with a skin that cannot buckle the excess disappears ([chapter 8](08-nonlinear-blade.md#why-shell-and-beam-differ-in-size)). The mesh N30 confirms the change within 8 % up to 75 % of the load; at full load no stable state was found on it. The coupled rotor has not been run with this nonlinear shell.
 2. **The reference beam has no bend-twist coupling.** In the real, tapered blade a flapwise load also twists the sections. The shell contains
-   this, the beam sections do not. It accounts for about 0.36 deg at 0.6 R. The size of this effect was calculated separately at 0.6 R, by comparing the shell with a
-   beam made of untapered slices of the same shell: 0.20 deg of the 0.23 deg between shell and linear beam under the same loads, without the centrifugal stiffening. No independent
-   three-dimensional model of the whole blade has confirmed it, and outboard of 0.6 R the calculation did not converge.
+   this, the beam sections do not. It accounts for about 0.36 deg at 0.6 R. Two tests show it. The first was made at 0.6 R, by comparing the shell with a
+   beam made of untapered slices of the same shell: 0.20 deg of the 0.23 deg between shell and linear beam under the same loads, without the centrifugal stiffening.
+   Outboard of 0.6 R that calculation did not converge. A second test does not need it. It uses the flapwise load alone, gives the beam the torsional stiffness of the shell, and counts the twist from 0.3 R:
+
+<!-- table: taper_twist -->
+
+| Mesh | Radius over tip radius | Torsional flexibility, shell over beam | Shell minus beam, blade as it is, deg | Same, sections keep their shape, deg | Estimate from the inclination of the walls, deg |
+|---|---:|---:|---:|---:|---:|
+| N20 | 0.4 | 0.98 | +0.18 | +0.11 | +0.20 |
+| N20 | 0.5 | 0.97 | +0.29 | +0.23 | +0.36 |
+| N20 | 0.6 | 1.05 | +0.42 | +0.39 | +0.54 |
+| N20 | 0.7 | 1.07 | +0.60 | +0.57 | +0.69 |
+| N30 | 0.4 | 1.02 | +0.18 | +0.13 | +0.20 |
+| N30 | 0.5 | 0.97 | +0.29 | +0.24 | +0.36 |
+| N30 | 0.6 | 1.05 | +0.41 | +0.40 | +0.54 |
+| N30 | 0.7 | 1.05 | +0.58 | +0.57 | +0.69 |
+
+<!-- end table -->
+
+   With sections that keep their shape, shell and beam have the same twist at 0.3 R within 0.002 deg under the whole mean load, and the same torsional flexibility within 7 %. What is left grows steadily outwards. It has the sign and, from 0.5 R, about 65 % to 85 % of the size of
+   an estimate that uses only the inclination of the walls. So the difference is not the torsional stiffness and not a change of shape: it is twist caused by flapwise bending, which sections without taper cannot have. CalculiX gives the same twist as our shell on the same mesh.
+   A solid model of the piece of this blade between 62 m and 90 m gives the same effect within 5 % for a load at the tip. For loads closer to the section it is weaker than in the shell, whose dependence on the distance is a third steeper, so the shell may overstate it somewhat.
 
 Both make our blade carry more load than the reference, and more load bends it further.
 
@@ -310,11 +354,11 @@ To find where these differences come from we ran OpenFAST in the configuration o
   paper does not say which data it used, and the natural frequencies it lists fit three of the four sets equally well.
   The loads are a second candidate. In a static test made before the present mesh generator, on the coarser mesh only and without weight, we applied the loads read from the figures of the paper to our shell. The deflection went from
   -1.44 m (the present coupled runs give -1.40 m) to -1.31 m, 60 % of the gap in that test. This is probably too high, because the loads read from the figures give 4.5 % less power than the paper states. It also depends on the pitching
-  moment, which the paper does not publish: we used our own, and with none the deflection is -1.41 m. Why their loads are lower, the wake model, the inputs or the deformation of their blade, we do not know.
+  moment, which the paper does not publish: we used our own, and with none the deflection is -1.41 m. The paper does not publish the inputs that would show why its loads are lower.
 - **Change of thrust: a limit of our model.** OpenFAST gives -13.2 % to -13.5 % with every set, close to the paper. Ours is about 2 points smaller, as in the comparison
   with OpenFAST above and for the same reason, the missing nonlinear twist.
 - **Change of power: not our structure.** OpenFAST gives -6.6 % to -7.1 %, and so do we, -6.7 %. The paper stands alone with -8.4 %. **The cause is not
-  established.** The obvious candidate is its free-vortex wake, but replacing the BEM of OpenFAST by its own free-vortex wake does not support it: with the smoothing of the vortices
+  in our model**: a linear shell and a nonlinear beam, in two independent codes, give the same change. What makes the paper differ cannot be decided from what it publishes. The obvious candidate is its free-vortex wake, but replacing the BEM of OpenFAST by its own free-vortex wake does not support it: with the smoothing of the vortices
   recommended for OpenFAST the change moves 0.6 points towards the paper, a third of the difference, and with the smoothing given in the paper it moves 2.1 points *away* from
   it. What remains are the unsteady airfoils of the paper and the inputs it does not state, such as the blade pitch and the averaging interval.
 
