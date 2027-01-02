@@ -201,7 +201,7 @@ couples bending with torsion. For this very blade, Gebauer et al. find the stron
   0.90 of the twist of the beam between 0.6 R and 0.9 R when the load is small. It adds 0.85 to 0.88. The estimate is not exact: under the edgewise load it gives 1.07 to 1.09, where the calculation gives 1.00 to 1.02.
 - **Under the edgewise load** (last column) nothing is left to explain from 0.4 R outwards. The ratio of 1.2 at 0.25 R is a difference of 0.001 deg.
 
-On N30 this calculation has been followed to half of the load, with the load on the caps. It agrees with N20 within 0.002 deg at all stations.
+On N30 this calculation was run with the load on the caps only. It reaches the full load and stays stable. From 0.2 R to 0.95 R the nonlinear part of the mean twist differs from that of N20 by at most 0.005 deg (the largest value of that part is 0.40 deg), and the change under the edgewise load by less than 3 % from 0.4 R outwards. The calculation with the load on the skin exists for N20 only.
 
 ### How exact is the beam?
 
@@ -238,7 +238,7 @@ The box between the webs keeps its shape within about 1 mm. At 30 % and 50 % no 
 
 - *That a nonlinear coupled solver would agree with OpenFAST.* It has not been built. Here the loads are given and do not react to the deformation.
 - *The size of the twist at 0.9 R.* It depends on the buckled skin: 1.2 deg of it under the mean load. A model with solid elements or with adhesive could buckle later and give less.
-- *N30 at full load.* We found no stable state there. The values at full load rest on N20 alone.
+- *N30 at full load, for the blade as built.* We found no stable state there. The values of the buckled blade at full load rest on N20 alone.
 - *Buckling of a built blade.* The model has no adhesive at the trailing edge, the load is not a surface pressure, and models made only of shells [exaggerate such waves](09-other-studies.md). The load at which the skin buckles must not be used for design.
 - *The effect of rotation.* The blade does not turn here, and the centrifugal load would stiffen it a little.
 
